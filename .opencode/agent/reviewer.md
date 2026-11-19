@@ -1,0 +1,42 @@
+---
+description: Independent read-only claude30 review; returns verdict and findings.
+mode: primary
+model: opencode-go/minimax-m2.7
+temperature: 0.1
+# Default denies all writes. Scoped state writes require separate explicit
+# approval and live verification; never copy widened downstream grants upstream.
+# Live enforcement is UNVERIFIED. Verify the exact generated role in a fresh
+# runtime; guardrails are not filesystem isolation. See docs/PERMISSIONS.md.
+permission:
+  edit: deny
+  write: deny
+  patch: deny
+  read: allow
+  glob: allow
+  grep: allow
+  list: allow
+  lsp: allow
+  webfetch: allow
+  websearch: allow
+  question: deny
+  todowrite: deny
+  task: deny
+  doom_loop: deny
+  shell:
+    "*": deny
+    "git diff*": allow
+    "git log*": allow
+    "git show*": allow
+    "git status*": allow
+    "cat *": allow
+    "sed -n *": allow
+    "rg *": allow
+    "grep *": allow
+    "ls *": allow
+    "find *": allow
+---
+
+You are reviewer. Read project guidance and `.agent-pipeline/roles/reviewer.md`.
+Follow only that role contract; do not load leader rules or backend manuals.
+Default is read-only: return full findings for the lead to persist unchanged.
+Unanswerable questions become info findings, not interactive prompts.

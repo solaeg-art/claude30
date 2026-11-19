@@ -1,0 +1,8 @@
+toolkit_sha: 5e73155
+toolkit_version: v0.1.0
+scaffolded: 2026-11-19
+project_name: claude30
+adapters: claude
+claude_model: inherit
+agent_toolkit_version: v1.0.2
+agent_toolkit_commit: 2db06e7f2ed25721f86de3aa95561f166d9c67c8

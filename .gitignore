@@ -1,0 +1,30 @@
+
+# local opencode server port written by scripts/team.sh
+.agent-pipeline/.oc-port
+
+# local opencode server password written by scripts/team.sh
+.agent-pipeline/.oc-password
+
+# local Claude session ids pinned per tmux session name by scripts/team.sh
+.agent-pipeline/.claude-session-id.*
+
+# per-call pipeline telemetry written by scripts/oc.sh
+.agent-pipeline/logs/
+
+# local Codex lead launch state
+.agent-pipeline/.codex-session-id.*
+
+# local Codex lead launch state
+.agent-pipeline/.codex-started.*
+
+# local Codex lead launch state
+.agent-pipeline/.codex-lead-lock.*
+
+# private bulk-layout migration backup/lock
+.agent-pipeline/.layout-backup-*/
+
+# private bulk-layout migration backup/lock
+.agent-pipeline/.layout-lock/
+
+# generated pipeline dispatch prompts
+.agent-pipeline/prompts/

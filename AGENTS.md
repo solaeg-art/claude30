@@ -1,0 +1,5 @@
+# claude30 — project guidance
+
+Read `CLAUDE.md` when present for project constraints.
+Follow the project's applicable architecture, style, and test guidance.
+If required project constraints are missing, ask before making assumptions.

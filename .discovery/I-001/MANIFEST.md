@@ -18,10 +18,10 @@ Blocked-on: none
 Latest-handoff: Requester confirmed restated idea (user-turn:2026-11-19/A i apporove): a web page where a customer who has placed an order chooses a delivery time slot, and the business can see which slots are booked. → next: business-analyst
 
 ## Profile
-Profile: unset
-Profile-triggers: unset
-Profile-rationale: unset
-Profile-receipt: none
+Profile: routine
+Profile-triggers: none
+Profile-rationale: Practice project, made-up data only, single user (Komy), no sign-in, no payment, no shop integration, no compliance frameworks
+Profile-receipt: Komy | user-turn:2026-11-19/routine, I can pick a slot and see it in my list
 Framing-receipt: none
 
 ## Data handling policy
@@ -72,7 +72,7 @@ Current-handoff: none
 | Q-002 | blocking | 1 | What is being delivered (e.g. groceries, furniture, flowers, laundry)? | sponsor | lead | before framing | answered | groceries | Komy; user-turn:2026-11-19/groceries, standalone page, made-up data, only me (confirmed: yes correct) |
 | Q-003 | blocking | 1 | Where does the order come from: slot picked during checkout on an existing online shop, later via a link (email/SMS), or a new standalone page? | sponsor | lead | before framing | answered | standalone page | Komy; user-turn:2026-11-19/groceries, standalone page, made-up data, only me (confirmed: yes correct) |
 | Q-004 | blocking | 1 | Will real customer details (names, addresses, phone numbers) be stored, or only made-up test data? | data-owner | lead | before profile | answered | made-up data | Komy; user-turn:2026-11-19/groceries, standalone page, made-up data, only me (confirmed: yes correct) |
-| Q-005 | blocking | 1 | What counts as success for this practice project: measure, target and date? | sponsor | lead | before framing | open | — | none |
+| Q-005 | blocking | 1 | What counts as success for this practice project: measure, target and date? | sponsor | lead | before framing | answered | I can pick a slot and see it in my list | Komy; user-turn:2026-11-19/routine, I can pick a slot and see it in my list |
 | Q-006 | blocking | 1 | Will real people other than Komy use the page, and do delivery or support roles exist? | sponsor | lead | before profile | answered | only me | Komy; user-turn:2026-11-19/groceries, standalone page, made-up data, only me (confirmed: yes correct) |
 | Q-007 | blocking | 1 | Who sees the booked slots, and must that view require sign-in? | product-owner | lead | before profile | answered | just me no sign-in | Komy; user-turn:2026-11-19/yes correct, just me no sign-in, agree, no deadline |
 | Q-008 | blocking | 1 | Confirm or reject candidate non-goals: no payment, no route planning, no shop changes, no customer messages. | sponsor | lead | before framing | answered | agree | Komy; user-turn:2026-11-19/yes correct, just me no sign-in, agree, no deadline |

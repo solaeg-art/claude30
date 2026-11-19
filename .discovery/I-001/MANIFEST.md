@@ -29,18 +29,24 @@ Allowed-providers: anthropic
 Prohibited-content: secrets,credentials,personal-data,payment-data,confidential-marked
 Redaction-rule: replace prohibited values with [REDACTED:<category>] before they reach model context or any artifact
 Compliance-frameworks: none
-Policy-receipt: none
-Policy-config-digest: none
+Policy-receipt: Komy | user-turn:2026-11-19/all roles are me, rules ok
+Policy-config-digest: sha256:70a1e411db96cd0912988eca4ddba1a4a3ce7e0ae677c6eb0efdeec98b0e5c76
 
 ## Repository
-Execution-repository: unset
-Base-sha: unset
+Execution-repository: none
+Base-sha: none
 Agent-toolkit-version: v1.0.2
 Agent-toolkit-commit: 2db06e7f2ed25721f86de3aa95561f166d9c67c8
 
 ## Capacities
 | Capacity | Human | Basis | Wording | Receipt |
 | --- | --- | --- | --- | --- |
+| sponsor | Komy | Solo practice project, requester stated they hold all roles after per-role explanation | all roles are me, rules ok | user-turn:2026-11-19/all roles are me, rules ok |
+| product-owner | Komy | Solo practice project, requester stated they hold all roles after per-role explanation | all roles are me, rules ok | user-turn:2026-11-19/all roles are me, rules ok |
+| architect | Komy | Solo practice project, requester stated they hold all roles after per-role explanation | all roles are me, rules ok | user-turn:2026-11-19/all roles are me, rules ok |
+| data-owner | Komy | Solo practice project, requester stated they hold all roles after per-role explanation | all roles are me, rules ok | user-turn:2026-11-19/all roles are me, rules ok |
+| risk-owner | Komy | Solo practice project, requester stated they hold all roles after per-role explanation | all roles are me, rules ok | user-turn:2026-11-19/all roles are me, rules ok |
+| delivery-rep | Komy | Solo practice project, requester stated they hold all roles after per-role explanation | all roles are me, rules ok | user-turn:2026-11-19/all roles are me, rules ok |
 
 ## Specialist consultations
 | Area | Required-by | Human specialist | Receipt |
@@ -62,9 +68,17 @@ Current-handoff: none
 ## Questions
 | ID | Class | Gate | Question | Answer-owner | Resolution-owner | Due | State | Answer | Receipt |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Q-001 | blocking | 1 | Whose business is this for: the requester's own business, a client's, or a personal/practice project? | sponsor | lead | before framing | open | — | none |
+| Q-001 | blocking | 1 | Whose business is this for: the requester's own business, a client's, or a personal/practice project? | sponsor | lead | before framing | answered | Pracice project | Komy; user-turn:2026-11-19/Pracice project |
 | Q-002 | blocking | 1 | What is being delivered (e.g. groceries, furniture, flowers, laundry)? | sponsor | lead | before framing | open | — | none |
 | Q-003 | blocking | 1 | Where does the order come from: slot picked during checkout on an existing online shop, later via a link (email/SMS), or a new standalone page? | sponsor | lead | before framing | open | — | none |
+| Q-004 | blocking | 1 | Will real customer details (names, addresses, phone numbers) be stored, or only made-up test data? | data-owner | lead | before profile | open | — | none |
+| Q-005 | blocking | 1 | What counts as success for this practice project: measure, target and date? | sponsor | lead | before framing | open | — | none |
+| Q-006 | blocking | 1 | Will real people other than Komy use the page, and do delivery or support roles exist? | sponsor | lead | before profile | open | — | none |
+| Q-007 | blocking | 1 | Who sees the booked slots, and must that view require sign-in? | product-owner | lead | before profile | open | — | none |
+| Q-008 | blocking | 1 | Confirm or reject candidate non-goals: no payment, no route planning, no shop changes, no customer messages. | sponsor | lead | before framing | open | — | none |
+| Q-009 | non-blocking | 1 | Guardrail: what must not get worse? | sponsor | lead | before framing | open | — | none |
+| Q-010 | non-blocking | 1 | Is there any urgency or deadline? | sponsor | lead | before framing | open | — | none |
+| Q-011 | non-blocking | 2 | Slot rules: slot length, slots per day, deliveries per slot, how far ahead customers can book. | product-owner | lead | before requirements freeze | open | — | none |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |

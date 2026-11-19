@@ -69,15 +69,15 @@ Current-handoff: none
 | ID | Class | Gate | Question | Answer-owner | Resolution-owner | Due | State | Answer | Receipt |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Q-001 | blocking | 1 | Whose business is this for: the requester's own business, a client's, or a personal/practice project? | sponsor | lead | before framing | answered | Pracice project | Komy; user-turn:2026-11-19/Pracice project |
-| Q-002 | blocking | 1 | What is being delivered (e.g. groceries, furniture, flowers, laundry)? | sponsor | lead | before framing | open | — | none |
-| Q-003 | blocking | 1 | Where does the order come from: slot picked during checkout on an existing online shop, later via a link (email/SMS), or a new standalone page? | sponsor | lead | before framing | open | — | none |
-| Q-004 | blocking | 1 | Will real customer details (names, addresses, phone numbers) be stored, or only made-up test data? | data-owner | lead | before profile | open | — | none |
+| Q-002 | blocking | 1 | What is being delivered (e.g. groceries, furniture, flowers, laundry)? | sponsor | lead | before framing | answered | groceries | Komy; user-turn:2026-11-19/groceries, standalone page, made-up data, only me (confirmed: yes correct) |
+| Q-003 | blocking | 1 | Where does the order come from: slot picked during checkout on an existing online shop, later via a link (email/SMS), or a new standalone page? | sponsor | lead | before framing | answered | standalone page | Komy; user-turn:2026-11-19/groceries, standalone page, made-up data, only me (confirmed: yes correct) |
+| Q-004 | blocking | 1 | Will real customer details (names, addresses, phone numbers) be stored, or only made-up test data? | data-owner | lead | before profile | answered | made-up data | Komy; user-turn:2026-11-19/groceries, standalone page, made-up data, only me (confirmed: yes correct) |
 | Q-005 | blocking | 1 | What counts as success for this practice project: measure, target and date? | sponsor | lead | before framing | open | — | none |
-| Q-006 | blocking | 1 | Will real people other than Komy use the page, and do delivery or support roles exist? | sponsor | lead | before profile | open | — | none |
-| Q-007 | blocking | 1 | Who sees the booked slots, and must that view require sign-in? | product-owner | lead | before profile | open | — | none |
-| Q-008 | blocking | 1 | Confirm or reject candidate non-goals: no payment, no route planning, no shop changes, no customer messages. | sponsor | lead | before framing | open | — | none |
+| Q-006 | blocking | 1 | Will real people other than Komy use the page, and do delivery or support roles exist? | sponsor | lead | before profile | answered | only me | Komy; user-turn:2026-11-19/groceries, standalone page, made-up data, only me (confirmed: yes correct) |
+| Q-007 | blocking | 1 | Who sees the booked slots, and must that view require sign-in? | product-owner | lead | before profile | answered | just me no sign-in | Komy; user-turn:2026-11-19/yes correct, just me no sign-in, agree, no deadline |
+| Q-008 | blocking | 1 | Confirm or reject candidate non-goals: no payment, no route planning, no shop changes, no customer messages. | sponsor | lead | before framing | answered | agree | Komy; user-turn:2026-11-19/yes correct, just me no sign-in, agree, no deadline |
 | Q-009 | non-blocking | 1 | Guardrail: what must not get worse? | sponsor | lead | before framing | open | — | none |
-| Q-010 | non-blocking | 1 | Is there any urgency or deadline? | sponsor | lead | before framing | open | — | none |
+| Q-010 | non-blocking | 1 | Is there any urgency or deadline? | sponsor | lead | before framing | answered | no deadline | Komy; user-turn:2026-11-19/yes correct, just me no sign-in, agree, no deadline |
 | Q-011 | non-blocking | 2 | Slot rules: slot length, slots per day, deliveries per slot, how far ahead customers can book. | product-owner | lead | before requirements freeze | open | — | none |
 
 ## Assumptions

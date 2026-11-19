@@ -79,6 +79,12 @@ Current-handoff: none
 | Q-009 | non-blocking | 1 | Guardrail: what must not get worse? | sponsor | lead | before framing | open | — | none |
 | Q-010 | non-blocking | 1 | Is there any urgency or deadline? | sponsor | lead | before framing | answered | no deadline | Komy; user-turn:2026-11-19/yes correct, just me no sign-in, agree, no deadline |
 | Q-011 | non-blocking | 2 | Slot rules: slot length, slots per day, deliveries per slot, how far ahead customers can book. | product-owner | lead | before requirements freeze | open | — | none |
+| Q-012 | blocking | 2 | How does a booking show which (made-up) order it is for? e.g. order number typed in, name, or nothing | product-owner | lead | before requirements freeze | open | — | none |
+| Q-013 | blocking | 2 | Should bookings still be listed after closing and reopening the page? | product-owner | lead | before requirements freeze | open | — | none |
+| Q-014 | non-blocking | 2 | Can a booking be changed or cancelled? | product-owner | lead | before requirements freeze | open | — | none |
+| Q-015 | non-blocking | 2 | Hide full slots or show them as full, and may one order book more than one slot? | product-owner | lead | before requirements freeze | open | — | none |
+| Q-016 | non-blocking | 2 | How close to a slot's start can it still be booked? | product-owner | lead | before requirements freeze | open | — | none |
+| Q-017 | non-blocking | 2 | Which device will the page be used on (e.g. Android tablet browser)? | product-owner | lead | before requirements freeze | open | — | none |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |

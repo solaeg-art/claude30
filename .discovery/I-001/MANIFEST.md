@@ -22,7 +22,7 @@ Profile: routine
 Profile-triggers: none
 Profile-rationale: Practice project, made-up data only, single user (Komy), no sign-in, no payment, no shop integration, no compliance frameworks
 Profile-receipt: Komy | user-turn:2026-11-19/routine, I can pick a slot and see it in my list
-Framing-receipt: none
+Framing-receipt: Komy | Confirmed | user-turn:2026-11-19/Confirmed
 
 ## Data handling policy
 Allowed-providers: anthropic

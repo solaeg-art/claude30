@@ -94,8 +94,16 @@ Q-026, SRC-023).
 
 ## Brownfield baseline
 Repository: https://github.com/solaeg-art/kenya-poultry at base SHA
-`caa931d839459d1e98657627053669b0752766c0` (inspected read-only; the local
-working branch is one docs-only commit ahead and was not used).
+`caa931d839459d1e98657627053669b0752766c0`, inspected read-only. Provenance
+(review 001, F-011): the researcher's repository evidence records were read
+from the local working tree at 315ec4d, one commit after the base SHA,
+because `git show` was not available to the researcher. That commit changes
+only two runbooks, docs/runbooks/droplet-deploy.md and
+docs/runbooks/hosted-staging.md (analyst's check), so SRC-008 may differ in
+detail from the base SHA. The analyst's own checks (routes, build checks,
+cookie settings, log settings, the SMS stop line) were read at the base SHA
+with `git show caa931d8:<path>`; each is marked "analyst's check" where it
+is used.
 
 **Boundaries.** One web application with server-rendered pages and no script
 framework (SRC-005, ADR-001 of the earlier initiative), plus one worker
@@ -165,44 +173,66 @@ resolved by komy's answers are kept with their resolution:
    ZIMA.") and is cut to 3 SMS segments (SRC-006, SRC-020). How tip text is
    shown on the web without changing the SMS text is a Gate 3 matter.
 3. **Content rule.** Resolved: the tip content rule binds the blog and
-   academy (Q-008).
-4. **Housing content and the split.** Resolved: general advice only; all
-   measurements and building specifications stay in I-002 (Q-014). Whether
-   non-building quantities (for example feed per bird) are also excluded is
-   open (Q-021).
+   academy (Q-008). Reused SMS tips were approved against that rule only,
+   not against the general-advice-only and supplier limits; whether they
+   are checked again before the web, and how one is kept off the web
+   without changing its SMS approval, is open (PQ-31, review 001 F-002).
+4. **Housing content and the split.** komy's answer: general advice
+   only; all measurements and building specifications stay in I-002
+   (Q-014). Whether "all measurements" also covers non-building quantities
+   (for example feed or water per bird, or a pack size) is open; the
+   analyst proposes Q-021 become blocking (review 001 F-004).
 5. **Wording checks.** Content may name brands and sites (Q-016), but the
    no-fee and no-money-path checks scan every application Python file and
    every page template, so words such as "fee", "M-Pesa" or "WhatsApp"
    written into code or templates would fail the build; content kept as data
-   is not scanned. Where content lives is a Gate 3 matter (SRC-009).
+   is not scanned. Where content lives is a Gate 3 matter (SRC-009). These
+   word lists are code rules, not content rules; whether komy wants them
+   applied to content is open (PQ-34). Whether articles may link to the
+   sites they name, and what links pass on, is open (PQ-36).
 6. **"No details kept" and measuring success.** Resolved in part: only an
    anonymous count per page per day; no cookies, no stored addresses
    (Q-015). The existing platform can set a session cookie, a
    form-protection cookie and a messages cookie (SRC-017); blog and academy
    pages must set none. The front page sets a form-protection cookie through
    its sign-in form, so a reader who follows the group-buying link to it
-   would receive one (Q-028). Resolved: komy's own visits are those made while
-   komy is signed in, so leaving them out needs nothing about readers (Q-019,
-   SRC-024). Distinct "readers" (Q-007)
-   are not counted; komy chose page visits instead (Q-019).
+   would receive one; whether that is acceptable is open, proposed blocking
+   (Q-028). komy's own visits are those made while komy is signed in
+   (Q-019, SRC-024); komy's checks while signed out, crawlers, link
+   checkers and reloads would still count, so what a visit is stays open
+   (PQ-33). Distinct "readers" (Q-007) are not counted; komy chose page
+   visits instead (Q-019). Whether server, proxy, container or hosting logs
+   record reader addresses was not checked by the researcher; the
+   analyst's check of the deploy files found no access log turned on, but
+   defaults and the hosting provider are unchecked and production hosting
+   is not defined (SRC-025); whether the rule covers such logs is open
+   (PQ-32).
 7. **Languages.** Resolved: English and Swahili (Q-010).
 8. **Link to group buying.** Resolved: pages link to group buying (Q-011);
    the link passes on nothing about the reader. Adding a link to the blog
    from an existing group-buying page would change that page (CON-001 in
    `02-requirements.md`); it was not requested.
-9. **Going public before production launch.** Resolved: allowed (Q-012).
-   The pages hold no reader data, but the group-buying link would lead to a
-   service not yet open to real farmers (Q-020).
-10. **Page weight.** Article pages with pictures may exceed the 100 KB
-    first-load budget, which is report-only today (SRC-005).
+9. **Going public before production launch.** Allowed (Q-012), but
+   production waits for LP-1 to LP-11 and every other copy must hold
+   made-up data only, so no copy is yet allowed to serve real content to
+   real readers. Which copy does, whether the preconditions or the made-up
+   data rule apply to it, and what the group-buying link does there are
+   open (PQ-30, Q-020; review 001 F-001).
+10. **Page weight and pictures.** Article pages with pictures may exceed
+    the 100 KB first-load budget, which is report-only today (SRC-005).
+    Whether the budget is pass or fail for the new pages, and whether
+    content may contain pictures at all, are open (PQ-37).
 11. **YouTube and "nothing identifying".** Resolved: tap to load. The
     YouTube player appears only after the reader taps play, and nothing goes
     to YouTube before that (Q-023). After the tap, YouTube receives the
     reader's device address and may set cookies; komy chose this. It is the
-    first outside service the public pages load (SRC-022).
+    first outside service the public pages load (SRC-022). Whether readers
+    are told this before tapping is open (PQ-35, review 001 F-008).
 12. **Is YouTube an integration?** Resolved: YouTube videos are allowed on
     the academy pages and are not a banned integration; komy re-confirmed
-    this after read-back (Q-024, SRC-024).
+    this after read-back (Q-024, SRC-024). The confirmed wording names
+    academy pages only; whether blog posts may show YouTube videos is open
+    (Q-029).
 13. **Video data cost.** Resolved: video loads only on tap; no length limit
     (Q-025).
 14. **Video languages.** Resolved: videos in English and Swahili (Q-026);
@@ -244,7 +274,9 @@ SRC-012, SRC-014):
   staging and hosted-staging copies.
 - No copying or reproduction of the third-party TikTok images or their
   layout (SRC-011).
-- No measurements or building specifications in content (SRC-019).
+- No measurements or building specifications in content: "all
+  measurements and building specifications stay in the farm planner"
+  (SRC-019); whether non-building quantities count is open (Q-021).
 - No medicine, vaccine product, dose or diagnosis in content (SRC-018).
 - No naming of group-buying suppliers in content (SRC-018).
 - No cookies, stored addresses or anything identifying about readers
@@ -280,13 +312,13 @@ requirement of I-001.
 
 ## GOAL-001 - Free public blog and web academy for any farmer in Kenya
 Owning-gate: 1
-Statement: Any farmer in Kenya, and the public, can read a blog and a web academy free of charge, without signing in and without entering or leaving any personal details, and without any change to the existing SMS group-buying platform.
+Statement: Any farmer in Kenya, and the public, can read a blog and a web academy free of charge, without signing in and without entering or leaving any personal details, and without changing the existing platform's behaviour, pages, SMS texts, rules, switches or tests (the same wording as CON-001).
 Source: SRC-001, SRC-014, SRC-015
 
 ## OUTCOME-001 - Farmers find answers in the public blog and web academy
 Owning-gate: 1
 Links: GOAL-001
-Metric: Page visits a month across all blog and web academy pages, taken from the anonymous visit counts per page per day (Q-007, Q-015, Q-019; SRC-018, SRC-021, SRC-024); visits made while komy is signed in are not counted
+Metric: Page visits a month across all blog and web academy pages, taken from the anonymous visit counts per page per day (Q-007, Q-015, Q-019; SRC-018, SRC-021, SRC-024); visits made while komy is signed in are not counted; what else counts as a visit (crawlers, checkers, reloads, error pages, taps on play, komy signed out) is unknown (PQ-33)
 Baseline: 0 blog articles and 0 web academy pages published (no blog or web academy at the base SHA, SRC-007); farmers ask komy questions weekly, no count (SRC-015)
 Target: 100 page visits a month, over the first 3 months after the pages go public (Q-019; SRC-021, SRC-024); no overall deadline (SRC-016)
-Guardrail: The existing group-buying platform does not change: every test and build check that passes at base SHA caa931d8 still passes unchanged, and no group-buying page, SMS text or rule changes (SRC-001, SRC-012); no fee, payment or messaging-app integration appears (SRC-009); no reader details are entered or kept, and no cookie or address is stored (SRC-014, SRC-018); no item gives medicine, dose, diagnosis, measurements or building specifications (SRC-018, SRC-019)
+Guardrail: The existing platform's behaviour, pages, SMS texts, rules, switches and tests do not change, and every test and build check that passes at base SHA caa931d8 still passes unchanged (SRC-001, SRC-012); no fee, payment or messaging-app integration appears (SRC-009); no reader details are entered or kept, and no cookie or address is stored (SRC-014, SRC-018); no item gives medicine, dose, diagnosis, measurements or building specifications (SRC-018, SRC-019)

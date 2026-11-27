@@ -98,6 +98,14 @@ Current-handoff: none
 | Q-027 | non-blocking | 2 | Must every video exist in both English and Swahili, or may a video be in one language, and are subtitles wanted? | product-owner | lead | Gate 2 | open | — | none |
 | Q-028 | non-blocking | 2 | The existing front page sets a form-protection cookie through its sign-in form, so a reader who follows the group-buying link gets one. Is that acceptable, given the front page stays unchanged? | data-owner | lead | Gate 2 | open | — | none |
 | Q-029 | non-blocking | 2 | Q-024 allows YouTube on academy pages. May blog posts also show YouTube videos (tap to load, as Q-023)? | product-owner | lead | Gate 2 | open | — | none |
+| Q-030 | blocking | 2 | Before the platform launches, where do the public blog and academy pages run (which copy, with real content), and what does the group-buying link do there? | sponsor | lead | Gate 2 | open | — | none |
+| Q-031 | blocking | 2 | Do approved SMS tips reach the web automatically, and how is a single tip kept off or taken off the web? | product-owner | lead | Gate 2 | open | — | none |
+| Q-032 | blocking | 2 | Do server, proxy, container and hosting-provider logs count as 'stored addresses' that must not exist for readers? | data-owner | lead | Gate 2 | open | — | none |
+| Q-033 | blocking | 2 | What counts as a page visit for the 100-a-month target (for example: search-engine robots, reloads, komy signed out)? | product-owner | lead | Gate 2 | open | — | none |
+| Q-034 | blocking | 2 | Must readers be told, before they tap play, that YouTube will receive their device's internet address? | data-owner | lead | Gate 2 | open | — | none |
+| Q-035 | blocking | 2 | May blog and academy content link to outside websites, and what may such links pass on (for example which page the reader came from)? | data-owner | lead | Gate 2 | open | — | none |
+| Q-036 | blocking | 2 | Is the 100 KB first-load page budget a pass/fail rule for these pages, and may articles and lessons contain pictures? | product-owner | lead | Gate 2 | open | — | none |
+| Q-037 | non-blocking | 2 | Should published content avoid words the built-in checks reject in code (for example 'fee', 'M-Pesa'), or should those checks not apply to published content? | product-owner | lead | Gate 2 | open | — | none |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |

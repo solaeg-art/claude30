@@ -6,7 +6,8 @@
 > recorded question (Q-) or a proposed question (PQ-NN; the lead assigns the
 > Q- id when it records it). Nothing here is decided by the analyst. Updated
 > with komy's answers to Q-007 to Q-016, Q-019 and Q-022 to Q-026 (SRC-018,
-> SRC-019, SRC-021, SRC-023).
+> SRC-019, SRC-021, SRC-023), and the re-confirmed Q-019 and Q-024
+> (SRC-024).
 
 ## Requester and context
 komy, the solo owner of the existing Kenya poultry group-buying platform, who
@@ -33,9 +34,9 @@ the question "who struggles today without such plans", asked before the
 split. What farmers ask about, how komy answers today, and whether articles
 would answer those questions are `unknown` (Q-017). komy's success target is
 100 page visits a month across all blog and academy pages, not counting
-komy's own visits, over the first 3 months after the pages go public (Q-007,
-Q-019; SRC-018, SRC-021), as recorded; komy's literal answer was "100
-page visits" and the other details are being re-confirmed (SRC-021).
+visits made while komy is signed in, over the first 3 months after the pages go public (Q-007,
+Q-019; SRC-018, SRC-021, SRC-024); komy confirmed after read-back that
+"komy's own visits" means visits made while komy is signed in (SRC-024).
 
 komy's answers that shape the scope (SRC-018, SRC-019): komy writes and
 approves all content; the SMS tip content rule applies; the academy reuses
@@ -49,7 +50,8 @@ group-buying supplier. The academy is mainly educational training videos
 that komy uploads to YouTube, plus written lessons and the reused SMS tips
 (Q-022, SRC-021). On video pages the YouTube player appears, and the video
 loads, only after the reader taps play, and nothing goes to YouTube before
-that tap; YouTube is allowed and is not a banned integration; there is no
+that tap; YouTube videos are allowed on the academy pages and are not a
+banned integration (re-confirmed, SRC-024); there is no
 video length limit; there will be videos in English and Swahili (Q-023 to
 Q-026, SRC-023).
 
@@ -179,9 +181,9 @@ resolved by komy's answers are kept with their resolution:
    form-protection cookie and a messages cookie (SRC-017); blog and academy
    pages must set none. The front page sets a form-protection cookie through
    its sign-in form, so a reader who follows the group-buying link to it
-   would receive one (PQ-28). Excluding komy's own visits (Q-019) needs a way
-   to tell komy apart while keeping nothing that identifies a reader; how is
-   not yet stated (Q-019 re-confirmation pending, SRC-021). Distinct "readers" (Q-007)
+   would receive one (Q-028). Resolved: komy's own visits are those made while
+   komy is signed in, so leaving them out needs nothing about readers (Q-019,
+   SRC-024). Distinct "readers" (Q-007)
    are not counted; komy chose page visits instead (Q-019).
 7. **Languages.** Resolved: English and Swahili (Q-010).
 8. **Link to group buying.** Resolved: pages link to group buying (Q-011);
@@ -198,10 +200,9 @@ resolved by komy's answers are kept with their resolution:
     to YouTube before that (Q-023). After the tap, YouTube receives the
     reader's device address and may set cookies; komy chose this. It is the
     first outside service the public pages load (SRC-022).
-12. **Is YouTube an integration?** Recorded as allowed, not one of the
-    banned integrations (Q-024), but komy's literal answer "yes" to "does
-    YouTube count as an outside integration" could be read the other way;
-    re-confirmation pending (SRC-023).
+12. **Is YouTube an integration?** Resolved: YouTube videos are allowed on
+    the academy pages and are not a banned integration; komy re-confirmed
+    this after read-back (Q-024, SRC-024).
 13. **Video data cost.** Resolved: video loads only on tap; no length limit
     (Q-025).
 14. **Video languages.** Resolved: videos in English and Swahili (Q-026);
@@ -285,7 +286,7 @@ Source: SRC-001, SRC-014, SRC-015
 ## OUTCOME-001 - Farmers find answers in the public blog and web academy
 Owning-gate: 1
 Links: GOAL-001
-Metric: Page visits a month across all blog and web academy pages, taken from the anonymous visit counts per page per day (Q-007, Q-015, Q-019; SRC-018, SRC-021); whether and how komy's own visits are left out is pending re-confirmation of Q-019
+Metric: Page visits a month across all blog and web academy pages, taken from the anonymous visit counts per page per day (Q-007, Q-015, Q-019; SRC-018, SRC-021, SRC-024); visits made while komy is signed in are not counted
 Baseline: 0 blog articles and 0 web academy pages published (no blog or web academy at the base SHA, SRC-007); farmers ask komy questions weekly, no count (SRC-015)
-Target: 100 page visits a month, over the first 3 months after the pages go public (Q-019, SRC-021); no overall deadline (SRC-016)
+Target: 100 page visits a month, over the first 3 months after the pages go public (Q-019; SRC-021, SRC-024); no overall deadline (SRC-016)
 Guardrail: The existing group-buying platform does not change: every test and build check that passes at base SHA caa931d8 still passes unchanged, and no group-buying page, SMS text or rule changes (SRC-001, SRC-012); no fee, payment or messaging-app integration appears (SRC-009); no reader details are entered or kept, and no cookie or address is stored (SRC-014, SRC-018); no item gives medicine, dose, diagnosis, measurements or building specifications (SRC-018, SRC-019)

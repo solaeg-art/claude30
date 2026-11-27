@@ -41,7 +41,8 @@ Q-019; SRC-018, SRC-021, SRC-024); komy confirmed after read-back that
 komy's answers that shape the scope (SRC-018, SRC-019): komy writes and
 approves all content; the SMS tip content rule applies; the academy reuses
 the SMS tips plus new lessons; pages in English and Swahili; pages link to
-group buying; pages may go public before the group-buying launch
+group buying (later a plain-text "coming soon" note with no link,
+Q-038); pages may go public before the group-buying launch
 preconditions are met; general advice only, with all measurements and
 building specifications kept in I-002 (later narrowed by Q-021 to building
 measurements only; feed and water amounts allowed, SRC-026); visits counted anonymously only (no
@@ -213,16 +214,18 @@ resolved by komy's answers are kept with their resolution:
    the link passes on nothing about the reader. Adding a link to the blog
    from an existing group-buying page would change that page (CON-001 in
    `02-requirements.md`); it was not requested.
-9. **Going public before production launch.** Resolved in part: the
-   blog and academy run on the Droplet test copy with real articles and
-   videos before launch; the test-copy rule becomes "real articles allowed,
-   still no real personal data"; the link says "coming soon" (Q-030,
-   Q-020; SRC-026). Q-030 also says the test copy's "test sign-in" stays
-   password-protected, but at the base SHA only the test-phones page has a
-   password; the front page and sign-in are open (SRC-027). On a public
-   copy, a real farmer could type a real phone number into the open first
-   sign-in step, which keeps it in the session (SRC-017). Open, proposed
-   blocking (PQ-38). What happens after launch is open (PQ-40).
+9. **Going public before production launch.** Resolved: the blog and
+   academy run on the Droplet test copy with real articles and videos
+   before launch; the test-copy rule becomes "real articles allowed, still
+   no real personal data" (Q-030). At the base SHA only test-phones had a
+   password there; the front page, sign-in and admin login were open
+   (SRC-027). komy chose: on the public test copy only the blog and academy
+   pages are open, the platform pages get a simple password, and "coming
+   soon" is plain text with no link (Q-038, SRC-028). This replaces the
+   link in Q-020 and makes the Q-028 front-page cookie case moot. Whether
+   the health page, uptime callback and SMS webhook stay open without the
+   password is open, non-blocking (PQ-41). What happens after launch is
+   open (Q-040).
 10. **Page weight and pictures.** Resolved: pictures allowed, small and
     compressed; the 100 KB first load is a pass/fail rule for the page
     itself, with videos loading only on tap (Q-036).
@@ -270,7 +273,8 @@ SRC-012, SRC-014):
 - No farmer or reader details entered or kept.
 - No change to the existing platform's behaviour, pages, SMS texts, rules,
   switches or tests (unless a later packet explicitly allows a test
-  change), except the test-copy rule komy changed (Q-030).
+  change), except two test-copy changes komy chose: real content allowed
+  (Q-030), and a simple password on the platform pages there (Q-038).
 - No fee, charge or subscription for readers or anyone else; the existing
   no-komy-fee rule stays.
 - No payment, SMS provider, credit-bureau or messaging-app integration.
@@ -299,8 +303,9 @@ analyst's trigger re-check for the narrowed scope, for the record:
   by the anonymous-count-only answer (Q-015). The platform keeps nothing
   about readers; YouTube receives reader information only after a reader
   chooses to tap play, after a note (Q-023, Q-034); technical logs with
-  addresses last at most 7 days (Q-032). A public test copy with an open
-  sign-in step could take in real phone numbers (PQ-38, RISK-014). The
+  addresses last at most 7 days (Q-032). On the public test copy, the platform
+  pages ask for a simple password, so real farmers cannot reach its sign-in
+  (Q-038, RISK-014). The
   sponsor may revisit the profile if any of these is judged a customer-data
   exposure.
 - Identity, payments, compliance, irreversible migration, blast radius: no

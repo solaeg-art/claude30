@@ -81,6 +81,11 @@ Current-handoff: none
 | Q-011 | non-blocking | 2 | Any link to group buying or to registered farmers? | product-owner | lead | Gate 2 | open | — | none |
 | Q-012 | non-blocking | 2 | Can these public pages go live before the platform's production launch preconditions are met? | sponsor | lead | Gate 2 | open | — | none |
 | Q-013 | non-blocking | 1 | Is there an urgency or a deadline? | sponsor | lead | Gate 1 | answered | No deadline | komy; user-turn:2026-11-27/B. Farmers ask me weekly. Yes. No deadline |
+| Q-014 | blocking | 2 | May blog or academy articles give housing dimensions, bird densities or building specifications? (If yes, the safety trigger may come back.) | sponsor | lead | Gate 2 | open | — | none |
+| Q-015 | blocking | 2 | Does 'no farmer details kept' also cover server-log addresses, cookies and anonymous visit counts, and may visits be counted to measure success (Q-007)? | data-owner | lead | Gate 2 | open | — | none |
+| Q-016 | blocking | 2 | May content name products, brands, prices, suppliers or other websites? | product-owner | lead | Gate 2 | open | — | none |
+| Q-017 | non-blocking | 2 | What do farmers ask each week, how does komy answer today, and how should the academy differ from the blog? | sponsor | lead | Gate 2 | open | — | none |
+| Q-018 | non-blocking | 2 | Who corrects or withdraws wrong content, and how fast? | product-owner | lead | Gate 2 | open | — | none |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |

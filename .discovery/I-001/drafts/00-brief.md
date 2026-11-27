@@ -4,7 +4,8 @@
 > (SRC-014); frozen into the requirements bundle. Every statement below traces
 > to a source in `01-stakeholders.md` (SRC-) or is marked `unknown` with a
 > recorded question (Q-) or a proposed question (PQ-NN; the lead assigns the
-> Q- id when it records it). Nothing here is decided by the analyst.
+> Q- id when it records it). Nothing here is decided by the analyst. Updated
+> with komy's answers to Q-007 to Q-016 (SRC-018, SRC-019).
 
 ## Requester and context
 komy, the solo owner of the existing Kenya poultry group-buying platform, who
@@ -29,8 +30,19 @@ without changing anything the group-buying platform does today.
 Evidence and its limits: the weekly-questions answer (SRC-015) was given to
 the question "who struggles today without such plans", asked before the
 split. What farmers ask about, how komy answers today, and whether articles
-would answer those questions are `unknown` (PQ-15). How success will be
-measured is `unknown` (Q-007).
+would answer those questions are `unknown` (Q-017). komy's success target is
+"100 readers a month within 3 months" (Q-007, SRC-018); how that is counted
+under the anonymous-count rule is open (PQ-19).
+
+komy's answers that shape the scope (SRC-018, SRC-019): komy writes and
+approves all content; the SMS tip content rule applies; the academy reuses
+the SMS tips plus new lessons; pages in English and Swahili; pages link to
+group buying; pages may go public before the group-buying launch
+preconditions are met; general advice only, with all measurements and
+building specifications kept in I-002; visits counted anonymously only (no
+cookies, no stored addresses, nothing identifying; a count per page per
+day); products, brands, prices and other sites may be named, never a
+group-buying supplier.
 
 ## Current state and evidence
 - **No blog exists.** No blog page, model or address at the base SHA
@@ -97,49 +109,52 @@ searches for words including "M-Pesa", "wallet" and "WhatsApp"); every
 farmer-facing SMS text needs English and Swahili.
 
 **Conflicts and tensions between the request and current reality** (for the
-designer and the owner; no source-level change is prescribed here):
-1. **Name collision.** "Academy" already names the SMS tips area with its own
-   approval and content rule. Whether the web academy reuses the SMS tips,
-   is separate content, or both is `unknown` (Q-008).
-2. **Content rule.** Whether the tip content rule (no medicine, vaccine
-   product, dose or diagnosis) also binds the blog and web academy is
-   `unknown` (Q-008).
-3. **Housing content and the split.** The split removed building plans to
-   remove the safety trigger (SRC-014). Whether articles may still give
-   housing guidance with dimensions, bird densities or specifications is
-   `unknown` (PQ-12); if they may, the safety question returns to the sponsor.
-4. **Wording checks.** The no-fee and no-messaging-app checks scan all code
-   and templates, so article wording such as "vet fees", a price, or a
-   "share on WhatsApp" link could fail the existing build checks depending on
-   where content lives (a Gate 3 matter) (SRC-009). Whether articles may name
-   prices, products, suppliers or other sites at all is `unknown` (PQ-14).
-5. **"No details kept" and measuring success.** No reader details may be
-   entered or kept (SRC-014), yet success must be measured (Q-007). Whether
-   visitors' technical traces (for example addresses in server logs, or an
-   anonymous visit count) count as "details" is `unknown` (PQ-13).
-6. **Languages.** Existing farmer-facing SMS texts must be in English and
-   Swahili. The language of the new web pages is `unknown` (Q-010).
-7. **Two kinds of "farmer".** Registered group-buying farmers are entered by
-   helpers; readers of the blog are anyone. Whether the pages link to group
-   buying or to registered farmers is `unknown` (Q-011).
-8. **Production is not live for real users yet.** Public pages for real
-   readers depend on production existing; whether these pages may go live
-   before the launch preconditions are met is `unknown` (Q-012).
-9. **Page weight.** Article pages with pictures may exceed the 100 KB
-   first-load budget, which is report-only today (SRC-005).
+designer and the owner; no source-level change is prescribed here). Items
+resolved by komy's answers are kept with their resolution:
+1. **Name collision.** "Academy" already names the SMS tips area. Resolved:
+   the web academy shows the approved SMS tips plus new lessons (Q-008); the
+   SMS tips area stays unchanged.
+2. **SMS-shaped tips on the web.** Every tip ends with the SMS stop line
+   ("To stop tips, reply TIPS OFF." / "Kusimamisha vidokezo, jibu VIDOKEZO
+   ZIMA.") and is cut to 3 SMS segments (SRC-006, SRC-020). How tip text is
+   shown on the web without changing the SMS text is a Gate 3 matter.
+3. **Content rule.** Resolved: the tip content rule binds the blog and
+   academy (Q-008).
+4. **Housing content and the split.** Resolved: general advice only; all
+   measurements and building specifications stay in I-002 (Q-014). Whether
+   non-building quantities (for example feed per bird) are also excluded is
+   open (PQ-21).
+5. **Wording checks.** Content may name brands and sites (Q-016), but the
+   no-fee and no-messaging-app checks scan all code and templates, so words
+   such as "M-Pesa" or "WhatsApp" could fail the existing build checks
+   depending on where content lives (a Gate 3 matter) (SRC-009).
+6. **"No details kept" and measuring success.** Resolved in part: only an
+   anonymous count per page per day; no cookies, no stored addresses
+   (Q-015). The existing platform sets sign-in session and form-protection
+   cookies (SRC-017); public pages must set none. Distinct "readers" (Q-007)
+   cannot be counted under this rule (PQ-19).
+7. **Languages.** Resolved: English and Swahili (Q-010).
+8. **Link to group buying.** Resolved: pages link to group buying (Q-011);
+   the link passes on nothing about the reader. Adding a link to the blog
+   from an existing group-buying page would change that page (CON-001 in
+   `02-requirements.md`); it was not requested.
+9. **Going public before production launch.** Resolved: allowed (Q-012).
+   The pages hold no reader data, but the group-buying link would lead to a
+   service not yet open to real farmers (PQ-20).
+10. **Page weight.** Article pages with pictures may exceed the 100 KB
+    first-load budget, which is report-only today (SRC-005).
 
 ## Affected users and stakeholders
 Full map in `01-stakeholders.md`. In short:
 - **Users:** readers of the blog and web academy: any farmer in Kenya and
   the public, without signing in (SRC-001, SRC-014).
-- **People whose work changes:** komy, as operator, likely author or approver
-  and support contact (SRC-003, SRC-006); who writes and who approves is
-  `unknown` (Q-008).
+- **People whose work changes:** komy, as operator, sole author and approver
+  and support contact (SRC-003, SRC-018).
 - **People who must not be affected:** existing group-buying parties
   (helpers, suppliers, pick-up points, registered farmers) (SRC-001, SRC-004).
 - **Possibly affected, not yet consulted:** registered vets and
-  para-professionals that health content would refer readers to (SRC-006);
-  possible outside authors or consultants (SRC-006, Q-008).
+  para-professionals that health content refers readers to (SRC-006,
+  SRC-018); group-buying suppliers, who must never be named (SRC-018).
 - **Decision authority:** komy holds all six capacities (SRC-003). No
   capacity is unassigned. No specialist consultation is recorded.
 
@@ -162,20 +177,21 @@ SRC-012, SRC-014):
   staging and hosted-staging copies.
 - No copying or reproduction of the third-party TikTok images or their
   layout (SRC-011).
-
-Not yet confirmed as non-goals (asked, not assumed): housing guidance with
-dimensions (PQ-12), medicine or veterinary advice (Q-008), naming products,
-prices or suppliers (PQ-14), links to group buying (Q-011).
+- No measurements or building specifications in content (SRC-019).
+- No medicine, vaccine product, dose or diagnosis in content (SRC-018).
+- No naming of group-buying suppliers in content (SRC-018).
+- No cookies, stored addresses or anything identifying about readers
+  (SRC-018).
 
 ## Profile recommendation
 Decided by the sponsor: **standard**, triggers none, after narrowing scope to
 the blog and web academy only (SRC-014; recorded in MANIFEST.md Profile). The
 analyst's trigger re-check for the narrowed scope, for the record:
-- Safety: removed by excluding building plans, **unless** housing guidance
-  with dimensions or specifications is allowed in articles (PQ-12), or
-  medicine and dose advice is allowed (Q-008).
-- Customer data: removed by "no farmer details entered or kept", subject to
-  what counts as details (PQ-13).
+- Safety: removed by excluding building plans; confirmed by the answers that
+  content gives general advice only (Q-014) and follows the tip content rule
+  (Q-008).
+- Customer data: removed by "no farmer details entered or kept"; confirmed
+  by the anonymous-count-only answer (Q-015).
 - Identity, payments, compliance, irreversible migration, blast radius: no
   new exposure identified for read-only public articles.
 Changing the profile is the sponsor's decision, not the analyst's.
@@ -200,7 +216,7 @@ Source: SRC-001, SRC-014, SRC-015
 ## OUTCOME-001 - Farmers find answers in the public blog and web academy
 Owning-gate: 1
 Links: GOAL-001
-Metric: unknown (Q-007); how it may be counted without keeping reader details is open (PQ-13)
+Metric: Readers a month across the blog and web academy (Q-007, SRC-018), counted only from anonymous visit counts per page per day (Q-015); whether "readers" means page visits, and whether komy's own visits count, is open (PQ-19)
 Baseline: 0 blog articles and 0 web academy pages published (no blog or web academy at the base SHA, SRC-007); farmers ask komy questions weekly, no count (SRC-015)
-Target: unknown (Q-007); no deadline (SRC-016)
-Guardrail: The existing group-buying platform does not change: every test and build check that passes at base SHA caa931d8 still passes unchanged, and no group-buying page, SMS text or rule changes (SRC-001, SRC-012); no fee, payment or messaging-app integration appears (SRC-009); no reader details are entered or kept (SRC-014)
+Target: 100 readers a month within 3 months (Q-007, SRC-018); the start of the 3 months (assumed to be going public, not confirmed) and the counting are open (PQ-19); no overall deadline (SRC-016)
+Guardrail: The existing group-buying platform does not change: every test and build check that passes at base SHA caa931d8 still passes unchanged, and no group-buying page, SMS text or rule changes (SRC-001, SRC-012); no fee, payment or messaging-app integration appears (SRC-009); no reader details are entered or kept, and no cookie or address is stored (SRC-014, SRC-018); no item gives medicine, dose, diagnosis, measurements or building specifications (SRC-018, SRC-019)

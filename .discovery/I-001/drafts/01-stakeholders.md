@@ -9,12 +9,12 @@
 ## Stakeholder map
 | Stakeholder | Interest | Affected how | Consulted how | Represented by |
 | --- | --- | --- | --- | --- |
-| Readers of the blog and web academy: any farmer in Kenya and the public, not signed in | unknown: not yet asked; komy reports they ask questions weekly (SRC-015, PQ-15) | Primary users; read published content; enter and leave no details (SRC-014) | not yet | unassigned (komy speaks as product-owner, not as a reader) |
-| komy as operator, author or approver, and support contact | stated by komy (SRC-001, SRC-014) | Likely writes or approves content and answers readers' questions; exact role open (Q-008) | interview (lead session) | komy |
-| Other content authors or consultants, if any | unknown (Q-008) | Would write or check articles; a consultant attribute exists on SMS tips but is empty (SRC-006) | not yet | unassigned |
-| Registered group-buying farmers | unknown | Must not be affected; may also read the pages; any link between pages and group buying is open (Q-011) | not yet | unassigned |
+| Readers of the blog and web academy: any farmer in Kenya and the public, not signed in | unknown: not yet asked; komy reports they ask questions weekly (SRC-015, Q-017) | Primary users; read published content in English or Swahili; enter and leave no details; only anonymous visit counts (SRC-014, SRC-018) | not yet | unassigned (komy speaks as product-owner, not as a reader) |
+| komy as operator, sole author and approver, and support contact | stated by komy (SRC-001, SRC-014, SRC-018) | Writes and approves all content, checks the content rules, reads visit counts, withdraws wrong items (Q-008) | interview (lead session) | komy |
+| Group-buying suppliers | unknown | Must never be named in content (Q-016); group buying is linked from the pages (Q-011) | not yet | unassigned |
+| Registered group-buying farmers | unknown | Must not be affected; may also read the pages; pages link to group buying but pass on nothing about the reader (Q-011) | not yet | unassigned |
 | Helpers, suppliers and pick-up points (existing parties) | unknown | Must not be affected; their pages and SMS stay as they are (SRC-001) | not yet | unassigned |
-| Registered vets and para-professionals | unknown | Readers with health problems may be referred to them if the tip content rule applies (SRC-006, Q-008) | not yet | unassigned |
+| Registered vets and para-professionals | unknown | Content refers readers with health problems to them under the tip content rule (SRC-006, Q-008) | not yet | unassigned |
 | Building team (planner, builder, reviewer, tester agents) | receive an approved packet | Execute the Now slice later | through the execution handoff | komy as delivery-rep |
 
 ## Decision rights
@@ -37,10 +37,13 @@ named.
 | --- | --- | --- |
 | Add-on | New pages added beside the existing platform; nothing existing changes | SRC-001 |
 | Blog | Public web pages of articles published by the platform | SRC-001, SRC-014 |
-| Web academy | Public learning pages on the web; distinct from the SMS tips academy until Q-008 says otherwise; how it differs from the blog is open (PQ-15) | SRC-001, SRC-006, SRC-014 |
+| Web academy | Public learning pages on the web showing komy's approved SMS tips plus new lessons; how it differs from the blog is open (Q-017) | SRC-001, SRC-006, SRC-014, SRC-018 |
 | SMS tips academy | The existing `apps/academy`: short bilingual tips komy writes and approves, sent by SMS weekly; switched off in Release 1 | SRC-006, SRC-013 |
 | Tip content rule | "General husbandry only: no medicine, vaccine product, dose or diagnosis, and health problems are referred to a registered vet or para-professional" | SRC-006 |
-| Reader details | Anything a reader would enter or the platform would keep about a reader; none allowed; whether technical traces count is open (PQ-13) | SRC-014 |
+| Reader details | Anything a reader would enter or the platform would keep about a reader, including cookies and addresses; none allowed | SRC-014, SRC-018 |
+| Anonymous visit count | The number of visits to one page on one day, with nothing that identifies a reader | SRC-018 |
+| General advice only | Content explains what and why but gives no measurements or building specifications; those belong to the I-002 farm planner | SRC-019 |
+| Group-buying supplier | A supplier taking part in the existing group buying; never named in content | SRC-004, SRC-018 |
 | Publish | Make a content item visible on the public pages | analyst's plain-language gloss |
 | Group buying | The existing SMS-first service where helpers place joint orders of feed and non-prescription items for farmers | SRC-004 |
 | Helper | An existing party who registers farmers and works orders on their behalf | SRC-004 |
@@ -77,6 +80,9 @@ warning, and layer, broiler and kienyeji as plan types.
 | SRC-012 | Lead's dispatch constraints and project CLAUDE.md (made-up data only outside production, no integrations, existing tests unchanged, owner non-technical on a tablet) | document | 2026-11-27 | high | Constraints, not stakeholder wishes |
 | SRC-013 | apps/core/switches.py at base SHA caa931d8 | repository | 2026-11-27 | high | Release 1: only group buying on; SMS tips off |
 | SRC-014 | Sponsor's split choice B: I-001 is a public blog and web academy only (any farmer in Kenya, web pages, free, no farmer details entered or kept, no building plans); planner to I-002; profile standard, triggers none ("confirmed, I-002 now") | interview | 2026-11-27 | high | MANIFEST.md Profile and Framing receipts |
-| SRC-015 | Q-006 answer: "Farmers ask me weekly." | interview | 2026-11-27 | medium | Given to the pre-split question about plans; topics and count not stated (PQ-15) |
+| SRC-015 | Q-006 answer: "Farmers ask me weekly." | interview | 2026-11-27 | medium | Given to the pre-split question about plans; topics and count not stated (Q-017) |
 | SRC-016 | Q-013 answer: "No deadline" | interview | 2026-11-27 | high | MANIFEST.md Questions |
 | SRC-017 | Search of apps, config and templates at base SHA caa931d8 for analytics, page-visit counting and cookies | repository | 2026-11-27 | high | No analytics or visit counting; cookies are sign-in session and form protection only (config/settings) |
+| SRC-018 | Answers to Q-007 (100 readers a month within 3 months), Q-008 (komy writes and approves; tip content rule applies; reuse tips plus new lessons), Q-010 (English and Swahili), Q-011 (yes, link), Q-012 (yes, go public early), Q-015 (anonymous visit counts only: no cookies, no stored addresses, nothing identifying; per page per day), Q-016 (may name products, brands, prices, sites; never a group-buying supplier) | interview | 2026-11-27 | high | MANIFEST.md Questions; read-back confirmed by komy |
+| SRC-019 | Answer to Q-014: general advice only; all measurements and building specifications stay in I-002 (replaced an earlier "Yes, with the warning" after the consequence was explained) | interview | 2026-11-27 | high | MANIFEST.md Questions |
+| SRC-020 | apps/sms/catalogue.py at base SHA caa931d8: SMS tip stop line in English and Swahili | repository | 2026-11-27 | high | Every approved tip ends with this line |

@@ -5,77 +5,85 @@
 > `Links` and `Verification` take comma-separated exact ids. Prose mentions do
 > not create edges.
 >
-> Status: **draft, not ready.** Blocking questions Q-007 and Q-008, and the
-> proposed blocking questions PQ-12, PQ-13 and PQ-14, are open; the nodes each
-> one blocks are listed under "Open items" below. Every `Priority` value is
-> the analyst's proposal for the product-owner (komy) to confirm or change at
-> the Gate 2 approval; none is decided.
+> Status: **draft, not ready.** Q-007 to Q-016 are answered (SRC-018,
+> SRC-019). One new proposed blocking question, PQ-19, remains: komy's target
+> "100 readers a month" cannot be counted as distinct readers under the
+> Q-015 rule (anonymous count per page per day, nothing identifying). It
+> blocks OUTCOME-001 (Target), RISK-005 and VER-011. Every `Priority` value
+> and every RISK `Treatment` is the analyst's proposal; komy has not
+> confirmed them (coordinator, 2026-11-27) and decides them at the Gate 2
+> approval.
 
 ## Open items
 | Question | Class | Blocks | What stays unknown until answered |
 | --- | --- | --- | --- |
-| Q-007 success measure | blocking | OUTCOME-001 (Metric, Target), RISK-005, VER-011 | What is measured, the target and the date |
-| Q-008 authorship, approval, tip content rule, reuse of SMS tips | blocking | BR-003, BR-004, BR-005, FR-004, FR-005, FR-008, NFR-002, RISK-002, RISK-004, VER-003, VER-004, VER-008 | Who writes, who approves, which content rule applies, whether SMS tips appear on the web |
-| PQ-12 (proposed) housing guidance with dimensions | blocking | BR-004, CON-003, RISK-001 | Whether articles may give dimensions, densities or specifications; possible profile impact |
-| PQ-13 (proposed) what counts as reader details | blocking | BR-002, FR-003, CON-004, RISK-005, VER-002 | Whether technical traces (server-log addresses, anonymous visit counts) are allowed |
-| PQ-14 (proposed) commercial mentions | blocking | BR-006, RISK-003, VER-012 | Whether articles may name products, brands, prices, suppliers or other sites |
-| Q-010 languages | non-blocking | FR-007, VER-010 | English, Swahili or both |
-| Q-011 link to group buying | non-blocking | BR-006, FR-001 | Whether pages point to group buying or registered farmers |
-| Q-012 going live before launch preconditions | non-blocking | BR-001, CON-001 | When real readers can see the pages |
-| PQ-15 (proposed) weekly topics, today's answers, blog vs academy | non-blocking | FR-002, OUTCOME-001 | What the first content covers; how the academy differs from the blog |
-| PQ-16 (proposed) correcting wrong content | non-blocking | FR-006, RISK-006 | Who notices, how fast it is corrected or withdrawn |
+| PQ-19 (proposed) what "100 readers a month" counts | blocking | OUTCOME-001 (Target), RISK-005, VER-011 | Whether the target means 100 page visits a month across all pages, whether komy's own visits count, and whether the 3 months start when the pages go public |
+| Q-017 weekly topics, today's answers, blog vs academy | non-blocking | FR-002 | What the first content covers; how new lessons are grouped or ordered |
+| Q-018 correcting wrong content | non-blocking | FR-006, RISK-006, RISK-008 | How fast wrong content is corrected or withdrawn (who: komy, per Q-008) |
+| PQ-20 (proposed) group-buying link before launch | non-blocking | FR-009, RISK-007 | What the link says while group buying is not yet open to real farmers |
+| PQ-21 (proposed) scope of "all measurements" | non-blocking | BR-004 | Whether non-building quantities (for example feed or water per bird) are also excluded |
 
 ## Current process
 1. A farmer with a question about poultry keeping asks komy; komy reports
-   this happens every week (SRC-015). How farmers reach komy (call, SMS, in
-   person, through a helper) and how komy answers is `unknown` (PQ-15).
+   this happens every week (SRC-015). How farmers reach komy and how komy
+   answers is `unknown` (Q-017).
 2. The platform has no public article or learning pages: the only public
    pages are the front page, sign-in, terms and health (SRC-007).
 3. The existing SMS tips academy lets komy alone write an English and a
-   Swahili tip, check it against the tip content rule, approve it and order
-   it for a weekly SMS send to registered farmers; editing an approved tip
-   clears its approval (SRC-006). This pillar is switched off in Release 1
-   (SRC-013), so no tips reach farmers today.
-4. Nothing about readers is collected today because there are no readers;
-   group-buying farmer records are entered by helpers and are unaffected
-   (SRC-004).
+   Swahili tip of at most 3 SMS segments ending with the stop line, check it
+   against the tip content rule, approve it and order it for a weekly SMS
+   send to registered farmers; editing an approved tip clears its approval
+   (SRC-006). This pillar is switched off in Release 1 (SRC-013), so no tips
+   reach farmers today.
+4. Nothing about readers is collected today because there are no readers,
+   and no page visits are counted (SRC-017).
 
 ## Target process
-1. An author writes a blog article or a web academy item. Who may author is
-   `unknown` (Q-008).
-2. The item is checked against the content rule that applies (the tip
-   content rule, another rule, or none: `unknown`, Q-008) and against the
-   housing and commercial-mention limits (`unknown`, PQ-12, PQ-14).
-3. The approver approves it; only then does it become public. Who approves
-   is `unknown` (Q-008). Whether approved SMS tips also appear on the web
-   academy is `unknown` (Q-008).
-4. Any reader in Kenya opens the blog or academy pages on the web, free,
-   without signing in, and reads. The reader enters nothing and nothing about
-   the reader is kept (SRC-014); what counts as "nothing kept" is open
-   (PQ-13). Pages appear in the language or languages set by Q-010.
-5. If an item turns out to be wrong, it is taken off the public pages or
-   corrected (PQ-16).
-6. Success is measured as Q-007 decides. The group-buying platform carries on
-   exactly as before (SRC-001, SRC-012).
+1. komy writes a blog article or a new academy lesson, in English and
+   Swahili (Q-008, Q-010; SRC-018).
+2. komy checks it against the tip content rule (no medicine, vaccine
+   product, dose or diagnosis; health problems referred to a registered vet
+   or para-professional), against the general-advice-only limit (no
+   measurements or building specifications; those belong to I-002), and
+   against the supplier limit (products, brands, prices and other sites may
+   be named, never a group-buying supplier) (SRC-018, SRC-019).
+3. komy approves it; only then does it become public (Q-008).
+4. The web academy shows komy's approved SMS tips as well as the new lessons
+   (Q-008). The SMS tips' writing, approval, switch and sending stay as they
+   are (CON-001).
+5. Any reader in Kenya opens the blog or academy on the web, free, without
+   signing in, and reads. Each page links to group buying (Q-011). The
+   reader enters nothing; no cookie is set, no address is stored and nothing
+   identifying is kept; the platform counts visits anonymously, per page per
+   day (Q-015).
+6. The pages may go public before the group-buying launch preconditions are
+   met (Q-012).
+7. komy reads the visit counts to judge the target (Q-007; exact counting
+   open in PQ-19). If an item is wrong, komy withdraws or corrects it
+   (Q-008; speed open in Q-018).
 
 ## Exceptions and manual fallbacks
 | Situation | What happens | Manual fallback |
 | --- | --- | --- |
-| Reader has no smartphone or no data bundle | Cannot read web pages | As today: ask komy (PQ-15); the SMS group buying is unchanged; SMS tips stay off in Release 1 (SRC-013) |
-| Reader wants to ask a question or comment | No form exists: no details are entered (SRC-014) | As today: ask komy by the existing route (PQ-15) |
-| Article touches a sick bird, medicine or dose | Depends on the content rule (Q-008) | If the tip rule applies: article refers the reader to a registered vet or para-professional (SRC-006) |
-| An error is found in a published item | Item is withdrawn or corrected (FR-006) | Until withdrawn, the wrong item stays visible; who notices and how fast is open (PQ-16) |
-| Approver (komy) is unavailable | Nothing new is published; published items stay as they are | None needed; no deadline (SRC-016) |
-| Content wording trips an existing build check (for example "WhatsApp" or a fee word) | The build fails or the wording must change (SRC-009) | Reword the item; any change to the checks themselves is outside this initiative (CON-001) |
+| Reader has no smartphone or no data bundle | Cannot read web pages | As today: ask komy (Q-017); the SMS group buying is unchanged; SMS tips stay off in Release 1 (SRC-013) |
+| Reader wants to ask a question or comment | No form exists: no details are entered (SRC-014) | As today: ask komy by the existing route (Q-017) |
+| Article touches a sick bird, medicine or dose | The tip content rule applies (Q-008) | The article refers the reader to a registered vet or para-professional (SRC-006) |
+| Reader wants house sizes, densities or building specifications | Not given: general advice only (Q-014) | The farm planner, once I-002 delivers it |
+| A reused SMS tip ends with the SMS stop line ("To stop tips, reply TIPS OFF.") | The line makes no sense on a web page (SRC-020) | How tip text is shown on the web is a Gate 3 matter; the SMS text itself does not change (CON-001) |
+| A supplier named in an article later joins group buying | The article now breaks the supplier limit (Q-016) | komy withdraws or edits the article (FR-006); how fast is open (Q-018) |
+| An error is found in a published item | komy withdraws or corrects it (FR-006) | Until withdrawn, the wrong item stays visible; speed open (Q-018) |
+| komy is unavailable | Nothing new is published; published items stay as they are | None needed; no deadline (SRC-016) |
+| Content wording trips an existing build check (for example a fee word or a messaging-app name) | The build fails or the wording must change, depending on where content lives (SRC-009, a Gate 3 matter) | Reword the item; any change to the checks themselves is outside this initiative (CON-001) |
 | A page fails to load | Reader sees an error | Reader tries later or asks komy; no other fallback identified |
-| Production is not yet live | Real readers cannot reach the pages | Depends on Q-012; test copies show made-up content only (SRC-008, SRC-012) |
+| Pages go public before group buying is open to real farmers | The group-buying link leads to a service not yet open (Q-012, Q-011) | Wording of the link meanwhile is open (PQ-20) |
+| Visit counting fails for a day | That day's counts are missing | komy judges the target on the days counted; no other fallback identified |
 
 ## BR-001 - Anyone in Kenya can read the blog and web academy free, without signing in
 Owning-gate: 2
 Links: OUTCOME-001
-Statement: Every published blog article and web academy item can be read by anyone, free of charge, without signing in or registering.
-Source: SRC-001, SRC-014
-Rationale: The sponsor scoped I-001 to free public pages for any farmer in Kenya.
+Statement: Every published blog article and web academy item can be read by anyone, free of charge, without signing in or registering, and the pages may go public before the group-buying launch preconditions are met.
+Source: SRC-001, SRC-014, SRC-018 (Q-012)
+Rationale: The sponsor scoped I-001 to free public pages for any farmer in Kenya and allowed them to go public early.
 Owner: product-owner
 Priority: must
 Consequence-of-omission: Readers who are not registered group-buying farmers could not read the content, defeating the purpose.
@@ -83,83 +91,83 @@ Example: A person in Kisumu who has never used the platform opens the blog and r
 Acceptance-oracle: A visitor with no account and no session can open every published item and sees no sign-in prompt and no charge.
 Assumptions: none
 Dependencies: CON-001
-Open-questions: Q-012
+Open-questions: none
 
-## BR-002 - No reader details are entered or kept
+## BR-002 - No reader details are entered or kept; visits are counted anonymously only
 Owning-gate: 2
 Links: OUTCOME-001
-Statement: No reader enters any personal details on the blog or web academy, and the platform keeps no details about readers.
-Source: SRC-014
-Rationale: The sponsor removed the customer-data trigger by excluding reader details; the profile decision rests on it.
+Statement: No reader enters any details; the platform sets no cookie for readers, stores no address and keeps nothing that identifies a reader; the only thing kept about reading is an anonymous count of visits per page per day.
+Source: SRC-014, SRC-018 (Q-015)
+Rationale: The sponsor removed the customer-data trigger by excluding reader details; the data-owner allowed anonymous counts so success can be measured.
 Owner: data-owner
 Priority: must
-Consequence-of-omission: Reader data would become personal data under the existing privacy rules and would reopen the profile decision.
-Example: A reader reads three articles and leaves; afterwards nothing on the platform records a name, phone number, location or other detail about that reader.
-Acceptance-oracle: No public blog or academy page offers any field for reader input, and no stored record about readers exists after visits; whether technical traces count is set by PQ-13.
+Consequence-of-omission: Reader data would become personal data under the existing privacy rules and would reopen the profile decision; or success could not be measured.
+Example: A reader reads three articles and leaves; afterwards the platform holds only the three pages' visit counts for that day, each one higher, and nothing else about that reader.
+Acceptance-oracle: After scripted visits, the only new stored data is per-page per-day counts; no cookie was set on any reader response and no address or other identifying value was stored.
 Assumptions: none
 Dependencies: none
-Open-questions: PQ-13 (proposed)
+Open-questions: none
 
-## BR-003 - Only content approved under the authorship and approval rule is public
+## BR-003 - Only content komy has approved is public
 Owning-gate: 2
 Links: OUTCOME-001
-Statement: A blog article or academy item becomes public only under the authorship and approval rule the product-owner sets; who may write and who approves is unknown (Q-008).
-Source: SRC-006, Q-008
-Rationale: Public advice to farmers carries the platform's name; the existing SMS tips already require komy's approval (SRC-006).
+Statement: komy writes and approves every blog article and academy lesson; an item becomes public only after komy approves it.
+Source: SRC-006, SRC-018 (Q-008)
+Rationale: Public advice to farmers carries the platform's name; the SMS tips already require komy's approval.
 Owner: product-owner
 Priority: must
 Consequence-of-omission: Unchecked or draft content could reach the public.
 Example: Given an article saved but not approved, when a reader opens the blog, then that article does not appear.
-Acceptance-oracle: unknown beyond "an unapproved item is never public" until Q-008 names the author and approver.
+Acceptance-oracle: An item komy has not approved never appears on a public page; only komy's account can approve or withdraw.
 Assumptions: none
 Dependencies: none
-Open-questions: Q-008
+Open-questions: none
 
-## BR-004 - Content follows the applicable content rule and housing limit
+## BR-004 - Content follows the tip content rule and gives general advice only
 Owning-gate: 2
 Links: OUTCOME-001
-Statement: Every published item obeys the content rule set for the blog and web academy (whether the tip content rule applies is unknown, Q-008) and the limit on housing guidance with dimensions or specifications (unknown, PQ-12).
-Source: SRC-006, SRC-014, Q-008
-Rationale: Medicine and dose advice, or building specifications, could harm birds or people and would reintroduce the safety trigger the split removed.
+Statement: Every published item follows the SMS tip content rule ("General husbandry only: no medicine, vaccine product, dose or diagnosis, and health problems are referred to a registered vet or para-professional") and gives general advice only: no house dimensions, bird densities or building specifications, which stay in I-002.
+Source: SRC-006, SRC-018 (Q-008), SRC-019 (Q-014)
+Rationale: Medicine and dose advice, or building measurements, could harm birds or people; the split removed the safety trigger on this basis.
 Owner: product-owner
 Priority: must
 Consequence-of-omission: Harmful or out-of-scope advice could be published, and the standard profile might no longer fit.
-Example: If the tip rule applies: an article on sick birds names no medicine or dose and refers the reader to a registered vet or para-professional.
-Acceptance-oracle: unknown until Q-008 and PQ-12 are answered.
+Example: An article on housing says why good airflow matters but gives no size or opening measurement; an article on sick birds names no medicine or dose and refers the reader to a registered vet or para-professional.
+Acceptance-oracle: No published item names a medicine, vaccine product, dose or diagnosis, or gives a house dimension, bird density or building specification; whether other quantities (for example feed per bird) are also excluded is open (PQ-21).
 Assumptions: none
-Dependencies: none
-Open-questions: Q-008, PQ-12 (proposed)
+Dependencies: CON-003
+Open-questions: PQ-21 (proposed)
 
-## BR-005 - The web academy's relationship to SMS tips is as the product-owner decides
+## BR-005 - The web academy shows approved SMS tips plus new lessons
 Owning-gate: 2
 Links: OUTCOME-001
-Statement: Whether the web academy shows the existing SMS tips, separate content, or both is unknown (Q-008); whichever is chosen, the SMS tips rules and sending stay unchanged.
-Source: SRC-006, SRC-013, Q-008
-Rationale: "Academy" already names the SMS tips area with its own rules; the two must not be confused or the SMS rules changed.
+Statement: The web academy shows komy's approved SMS tips and new web lessons; the SMS tips' writing, approval, switch and sending stay unchanged.
+Source: SRC-006, SRC-013, SRC-018 (Q-008)
+Rationale: komy chose to reuse tips and add lessons; the SMS tips area must not change.
 Owner: product-owner
 Priority: must
-Consequence-of-omission: Content could be duplicated or mismatched, or the SMS tips area could be changed by accident.
-Example: unknown until Q-008 is answered.
-Acceptance-oracle: unknown until Q-008 is answered; in every case, SMS tips tests at the base SHA still pass unchanged.
+Consequence-of-omission: komy would write the same advice twice, or the SMS tips area could change by accident.
+Example: Given an approved SMS tip "Clean water daily" and a new approved lesson, when a visitor opens the academy, then both are listed.
+Acceptance-oracle: Every approved SMS tip and every approved new lesson appears in the web academy; no unapproved tip appears; the SMS tips tests at the base SHA still pass unchanged.
 Assumptions: none
 Dependencies: CON-001
-Open-questions: Q-008
+Open-questions: none
 
-## BR-006 - Content does not name a fee, payment path or messaging app, and follows the commercial-mention limit
+## BR-006 - Content may name products, brands, prices and sites, never a group-buying supplier or a komy fee
 Owning-gate: 2
 Links: OUTCOME-001
 Verification: VER-012
-Statement: Published content states no komy fee, charge or subscription and promotes no payment, credit or messaging-app path; whether it may name products, brands, prices, suppliers, group buying or other sites is unknown (PQ-14, Q-011).
-Source: SRC-009, SRC-001, PQ-14
-Rationale: The platform's no-fee and no-money-path rules already bind all code and templates; the pages are free.
+Statement: Published content may name products, brands, prices and other websites, but never a supplier who is in group buying; it states no komy fee, charge or subscription.
+Source: SRC-009, SRC-018 (Q-016)
+Rationale: komy allowed commercial mentions except group-buying suppliers; the platform's no-fee rule binds everything.
 Owner: product-owner
 Priority: must
-Consequence-of-omission: Content could contradict the platform's no-fee promise or fail its build checks.
-Example: An article about feeding does not tell readers to "pay by M-Pesa" or "share on WhatsApp".
-Acceptance-oracle: No published item contains a komy fee word or a payment or messaging-app word as listed in the existing build checks; the remainder is unknown until PQ-14.
+Consequence-of-omission: An article could favour one group-buying supplier over others or contradict the no-fee promise.
+Example: An article may say "a 50 kg bag of layers mash from brand X costs about KES 3,000 in some shops"; it may not name a supplier that takes part in group buying.
+Acceptance-oracle: No published item names a supplier registered in group buying at the time of approval, and no item states a komy fee, charge or subscription.
 Assumptions: none
 Dependencies: CON-002
-Open-questions: PQ-14 (proposed), Q-011
+Open-questions: none
 
 ## FR-001 - Public blog pages
 Owning-gate: 2
@@ -175,119 +183,151 @@ Example: Given two published articles and one unpublished, when a visitor with n
 Acceptance-oracle: With no session, the blog list returns the published articles only and each article page shows its text with no sign-in prompt.
 Assumptions: none
 Dependencies: none
-Open-questions: Q-011
+Open-questions: none
 
 ## FR-002 - Public web academy pages
 Owning-gate: 2
-Links: BR-001
-Verification: VER-001
-Statement: The platform shows public web academy pages listing published academy items and a page for each item, open without sign-in; how items are grouped or ordered is unknown (PQ-15).
-Source: SRC-001, SRC-014
+Links: BR-001, BR-005
+Verification: VER-001, VER-008
+Statement: The platform shows public web academy pages listing approved SMS tips and approved new lessons, with a page for each, open without sign-in; how lessons are grouped or ordered, and how the academy differs from the blog, is open (Q-017).
+Source: SRC-001, SRC-014, SRC-018 (Q-008)
 Rationale: Delivers the academy part of the scope.
 Owner: product-owner
 Priority: must
 Consequence-of-omission: There is no web academy.
-Example: Given one published academy item, when a visitor with no session opens the academy, then the item is listed and opens.
-Acceptance-oracle: With no session, the academy pages return the published items only, each readable with no sign-in prompt.
+Example: Given one approved tip and one approved lesson, when a visitor with no session opens the academy, then both are listed and open.
+Acceptance-oracle: With no session, the academy pages return approved tips and lessons only, each readable with no sign-in prompt.
 Assumptions: none
 Dependencies: none
-Open-questions: PQ-15 (proposed)
+Open-questions: Q-017
 
-## FR-003 - No reader input on public content pages
+## FR-003 - No reader input, no cookies, nothing identifying stored
 Owning-gate: 2
 Links: BR-002
 Verification: VER-002
-Statement: Blog and academy pages offer no form, comment box, sign-up or contact field, and the platform stores nothing about readers.
-Source: SRC-014
-Rationale: Implements "no farmer details entered or kept".
+Statement: Blog and academy pages offer no form, comment box, sign-up or contact field; their responses set no cookie; the platform stores no reader address or other identifying value.
+Source: SRC-014, SRC-018 (Q-015)
+Rationale: Implements "no farmer details entered or kept" as komy defined it.
 Owner: data-owner
 Priority: must
-Consequence-of-omission: Reader details could be entered and kept.
-Example: Given any blog or academy page, when it is inspected, then it contains no input field.
-Acceptance-oracle: Inspection of every public blog and academy page finds zero input fields, and after scripted visits no new stored record about a reader exists; treatment of technical traces per PQ-13.
+Consequence-of-omission: Reader details could be entered or kept.
+Example: Given any blog or academy page, when a visitor with no session opens it, then the response sets no cookie and the page contains no input field.
+Acceptance-oracle: Inspection of every public blog and academy page finds zero input fields; responses to a visitor with no session carry zero cookies; after scripted visits, no stored value contains the visitor's address.
 Assumptions: none
 Dependencies: none
-Open-questions: PQ-13 (proposed)
+Open-questions: none
 
 ## FR-004 - Unapproved content is never public
 Owning-gate: 2
 Links: BR-003
 Verification: VER-003
-Statement: An item that has not been approved under the Q-008 rule, or whose approval was removed, never appears on a public page.
-Source: SRC-006, Q-008
-Rationale: Keeps drafts and unchecked edits away from readers, as the SMS tips do.
+Statement: An item komy has not approved, or whose approval was cleared, never appears on a public page; editing an approved item clears its approval until komy approves again, as SMS tips already do.
+Source: SRC-006, SRC-018 (Q-008)
+Rationale: Keeps drafts and unchecked edits away from readers; reused tips already behave this way. For blog articles and new lessons this mirrors the tips and is the analyst's proposal for komy to confirm at the Gate 2 approval.
 Owner: product-owner
 Priority: must
-Consequence-of-omission: Drafts could be read by the public.
-Example: Given an approved article, when its text is edited and not yet re-approved, then the public sees unknown (Q-008: previous approved text, or nothing).
-Acceptance-oracle: A draft item is absent from every public list and its page is not reachable; behaviour after an edit is unknown until Q-008.
+Consequence-of-omission: Drafts or unchecked edits could be read by the public.
+Example: Given an approved article, when komy edits its text, then the article leaves the public pages until komy approves it again.
+Acceptance-oracle: A draft item and an edited, not re-approved item are absent from every public list and their pages are not reachable.
 Assumptions: none
 Dependencies: none
-Open-questions: Q-008
+Open-questions: none
 
-## FR-005 - Content rule shown and confirmed at approval
+## FR-005 - Content rules shown and confirmed at approval
 Owning-gate: 2
-Links: BR-004
+Links: BR-004, BR-006
 Verification: VER-004
-Statement: When an item is approved, the applicable content rule and housing limit are shown in full and the approver confirms they were applied; which rule applies is unknown (Q-008, PQ-12).
-Source: SRC-006, Q-008
-Rationale: The SMS tips already show the tip rule in full at approval and record komy's confirmation (SRC-006).
+Statement: When komy approves a blog article or new lesson, the tip content rule, the general-advice-only limit and the no-group-buying-supplier limit are shown in full and komy confirms they were applied.
+Source: SRC-006, SRC-018 (Q-008, Q-016), SRC-019 (Q-014)
+Rationale: The SMS tips already show the tip rule in full at approval and record komy's confirmation.
 Owner: product-owner
 Priority: should
-Consequence-of-omission: Approvers could forget the rule; nothing would show it was applied.
-Example: If the tip rule applies: the approver sees "General husbandry only: no medicine, vaccine product, dose or diagnosis..." and confirms before approving.
-Acceptance-oracle: Approval cannot complete without the confirmation; rule text unknown until Q-008 and PQ-12.
+Consequence-of-omission: komy could forget a rule; nothing would show it was applied.
+Example: Before approving, komy sees the three rules and ticks that each was applied; without the tick, approval does not complete.
+Acceptance-oracle: Approval cannot complete without the confirmation, and the confirmation is recorded with the approval.
 Assumptions: none
 Dependencies: none
-Open-questions: Q-008, PQ-12 (proposed)
+Open-questions: none
 
-## FR-006 - Withdraw a published item
+## FR-006 - komy withdraws a published item
 Owning-gate: 2
 Links: BR-003
 Verification: VER-003
-Statement: The approver can take a published item off the public pages at once; who may do so and the expected speed are unknown (Q-008, PQ-16).
-Source: analyst exception sweep; to be confirmed by the product-owner (PQ-16)
-Rationale: A wrong article needs a way off the public pages.
+Statement: komy can take a published blog article or lesson off the public pages at once; how fast wrong content must be corrected is open (Q-018).
+Source: SRC-018 (Q-008); speed open in Q-018
+Rationale: A wrong article, or one naming a supplier who has since joined group buying, needs a way off the public pages.
 Owner: product-owner
 Priority: should
 Consequence-of-omission: A wrong item stays public until a code change.
-Example: Given a published article, when the approver withdraws it, then a visitor with no session no longer finds it in the list or at its address.
+Example: Given a published article, when komy withdraws it, then a visitor with no session no longer finds it in the list or at its address.
 Acceptance-oracle: After withdrawal the item is absent from every public list and its page is not reachable.
 Assumptions: none
 Dependencies: FR-004
-Open-questions: Q-008, PQ-16 (proposed)
+Open-questions: Q-018
 
-## FR-007 - Page language
+## FR-007 - Every item in English and Swahili
 Owning-gate: 2
 Links: BR-001
 Verification: VER-010
-Statement: Each public item is shown in the language or languages the product-owner sets; English, Swahili or both is unknown (Q-010).
-Source: SRC-009, Q-010
-Rationale: Every farmer-facing SMS text today is in English and Swahili.
+Statement: Every blog article and academy item is published in English and in Swahili, and the reader can choose either.
+Source: SRC-009, SRC-018 (Q-010)
+Rationale: komy chose both languages, matching every farmer-facing SMS text today.
 Owner: product-owner
-Priority: should
-Consequence-of-omission: Readers who read only one of the languages may be left out.
-Example: unknown until Q-010 is answered.
-Acceptance-oracle: Every published item exists in each language Q-010 requires.
+Priority: must
+Consequence-of-omission: Readers who read only one of the languages would be left out.
+Example: Given an approved article, when a reader switches to Swahili, then the Swahili text of the same article is shown.
+Acceptance-oracle: No item can be approved without both texts, and every published item shows in either language.
 Assumptions: none
 Dependencies: none
-Open-questions: Q-010
+Open-questions: none
 
-## FR-008 - Web academy follows the SMS-tips choice
+## FR-008 - Web academy reuses SMS tips without changing them
 Owning-gate: 2
 Links: BR-005
 Verification: VER-008
-Statement: The web academy shows SMS tips, separate items, or both, as Q-008 decides, without changing how SMS tips are written, approved, switched or sent.
-Source: SRC-006, SRC-013, Q-008
-Rationale: Implements BR-005.
+Statement: The web academy shows each approved SMS tip's English and Swahili text without changing how tips are written, approved, switched or sent; how the SMS stop line is treated on the web is a Gate 3 matter.
+Source: SRC-006, SRC-013, SRC-018 (Q-008), SRC-020
+Rationale: Implements the reuse choice while keeping the SMS tips area unchanged.
 Owner: product-owner
 Priority: must
-Consequence-of-omission: The relationship would be decided by accident in design.
-Example: unknown until Q-008 is answered.
-Acceptance-oracle: unknown until Q-008; in every case the SMS tips tests at the base SHA still pass unchanged.
+Consequence-of-omission: Tips would have to be written twice, or the SMS area could change.
+Example: Given the SMS tips switch is off and one tip is approved, when a visitor opens the academy, then the tip is shown on the web and no SMS is sent.
+Acceptance-oracle: Approved tips appear in the web academy whatever the SMS tips switch says; the SMS tips tests at the base SHA still pass unchanged.
 Assumptions: none
 Dependencies: CON-001
-Open-questions: Q-008
+Open-questions: none
+
+## FR-009 - Each page links to group buying
+Owning-gate: 2
+Links: BR-001
+Verification: VER-013
+Statement: Each blog and academy page shows a link to the group-buying service; the link passes on nothing about the reader; what it says before group buying is open to real farmers is open (PQ-20).
+Source: SRC-018 (Q-011)
+Rationale: komy wants readers to find group buying.
+Owner: product-owner
+Priority: should
+Consequence-of-omission: Readers would not learn about group buying from the pages.
+Example: Given any article page, when a reader taps the group-buying link, then the group-buying front page opens.
+Acceptance-oracle: Every public blog and academy page has the link, and following it carries no reader-identifying value.
+Assumptions: none
+Dependencies: CON-001
+Open-questions: PQ-20 (proposed)
+
+## FR-010 - Anonymous visit count per page per day
+Owning-gate: 2
+Links: BR-002
+Verification: VER-011
+Statement: The platform counts visits to each public blog and academy page per day, anonymously, and komy can see the counts per page per day and totalled per month.
+Source: SRC-018 (Q-007, Q-015)
+Rationale: Lets komy judge the success target without keeping reader details.
+Owner: data-owner
+Priority: must
+Consequence-of-omission: Success could not be shown.
+Example: Given 3 visits to article A and 2 to lesson B on 1 March, when komy opens the counts, then A shows 3 and B shows 2 for that day, and the month total includes 5.
+Acceptance-oracle: Scripted visits produce exactly matching per-page per-day counts and month totals, and nothing else is stored about the visits; whether komy's own visits are counted is open (PQ-19).
+Assumptions: none
+Dependencies: FR-003
+Open-questions: PQ-19 (proposed)
 
 ## NFR-001 - Article pages are light enough for low data use
 Owning-gate: 2
@@ -301,17 +341,29 @@ Scenario: A visitor with no session (source) opens a blog article or academy ite
 Measure: first-load transfer of at most 100 KB per page, the existing platform budget (SRC-005); whether it is enforced or report-only is for the product-owner to confirm
 Verification-method: measurement of transferred bytes per page on the test copy
 
-## NFR-002 - Publishing works from the owner's tablet
+## NFR-002 - Publishing works from komy's tablet
 Owning-gate: 2
-Links: FR-004, FR-005
+Links: FR-004, FR-005, FR-006
 Verification: VER-007
 Quality: usability
-Source: SRC-012, Q-008
+Source: SRC-012, SRC-018 (Q-008)
 Owner: product-owner
 Priority: should
-Scenario: The approver (komy, if Q-008 confirms) (source) writes, approves and withdraws an item (stimulus) from the Claude app's tablet environment with no PC (environment) in the back office (artifact); each step completes (response).
-Measure: 100% of authoring, approval and withdrawal steps complete on a tablet browser; 0 steps need a PC
+Scenario: komy (source) writes, approves and withdraws an item (stimulus) on a tablet with no PC (environment) in the back office (artifact); each step completes (response).
+Measure: 100% of writing, approval and withdrawal steps complete on a tablet browser; 0 steps need a PC
 Verification-method: manual check by komy on a tablet against the test copy
+
+## NFR-003 - Nothing identifying leaves a trace
+Owning-gate: 2
+Links: FR-003, FR-010
+Verification: VER-002
+Quality: privacy
+Source: SRC-018 (Q-015)
+Owner: data-owner
+Priority: must
+Scenario: 100 scripted visits from 10 different made-up addresses (source) read blog and academy pages (stimulus) on hosted staging (environment) across the application and its stored data (artifact); the pages are served and counted (response).
+Measure: 0 cookies set on reader responses, 0 stored occurrences of any of the 10 addresses, and stored counts that sum to exactly 100
+Verification-method: automated test plus inspection of stored data after the run
 
 ## CON-001 - The existing platform does not change
 Owning-gate: 2
@@ -326,19 +378,19 @@ Rationale: The request is an add-on; the existing platform serves real parties u
 Owning-gate: 2
 Links: BR-006
 Verification: VER-005
-Statement: No fee, charge or subscription for readers or anyone; no payment, SMS-provider, credit-bureau or messaging-app integration; the existing no-fee and no-money-path build checks stay in force.
-Source: SRC-001, SRC-009, SRC-012
+Statement: No fee, charge or subscription for readers or anyone; no payment, SMS-provider, credit-bureau or messaging-app integration; the existing no-fee and no-money-path build checks stay in force. Naming a brand or site in content (Q-016) is not an integration.
+Source: SRC-001, SRC-009, SRC-012, SRC-018
 Owner: product-owner
 Rationale: The sponsor asked for free pages; the existing platform's rules forbid fees and money paths.
 
-## CON-003 - No farm planner or building plans in I-001
+## CON-003 - No farm planner, building plans or measurements in I-001
 Owning-gate: 2
 Links: BR-004
 Verification: VER-009
-Statement: No page takes farm inputs or produces a farm plan, building layout or construction drawing; that work belongs to I-002.
-Source: SRC-014
+Statement: No page takes farm inputs or produces a farm plan, layout, drawing, dimensions or building specifications; that work belongs to I-002.
+Source: SRC-014, SRC-019
 Owner: sponsor
-Rationale: The sponsor's split removed the safety and customer-data triggers on this basis; the standard profile depends on it.
+Rationale: The sponsor's split and the Q-014 answer removed the safety trigger on this basis; the standard profile depends on it.
 
 ## CON-004 - Made-up data only outside production
 Owning-gate: 2
@@ -349,14 +401,14 @@ Source: SRC-004, SRC-012
 Owner: data-owner
 Rationale: An existing platform rule recorded by the earlier initiative.
 
-## RISK-001 - Housing guidance in articles reintroduces the safety impact
+## RISK-001 - Housing guidance drifts into measurements
 Owning-gate: 2
 Links: BR-004
 Verification: VER-004
-Statement: An article giving house dimensions, bird densities, ventilation or water specifications could be built from and harm people or birds, reintroducing the safety trigger the split removed (SRC-014).
+Statement: An article could slip from general advice into dimensions, densities or specifications that someone builds from, reintroducing the safety trigger the split removed (SRC-014, SRC-019).
 Likelihood: medium
 Impact: high
-Treatment: proposed reduce: the PQ-12 limit applied at approval (FR-005); treatment and acceptance are the risk-owner's decision
+Treatment: proposed reduce: the general-advice-only limit shown and confirmed at approval (FR-005); not confirmed by komy; acceptance is the risk-owner's decision
 Acceptance-owner: risk-owner
 Residual: yes
 
@@ -364,10 +416,10 @@ Residual: yes
 Owning-gate: 2
 Links: BR-004
 Verification: VER-004
-Statement: If no content rule binds the blog and academy, an article could name a medicine, vaccine product or dose that harms birds or readers.
-Likelihood: medium
+Statement: Despite the tip content rule, an article could name a medicine, vaccine product or dose, or read as a diagnosis, and harm birds or readers.
+Likelihood: low
 Impact: high
-Treatment: proposed reduce: the Q-008 content rule applied at approval (FR-005); treatment and acceptance are the risk-owner's decision
+Treatment: proposed reduce: the tip rule shown and confirmed at approval (FR-005); not confirmed by komy; acceptance is the risk-owner's decision
 Acceptance-owner: risk-owner
 Residual: yes
 
@@ -375,32 +427,32 @@ Residual: yes
 Owning-gate: 2
 Links: BR-006
 Verification: VER-005
-Statement: Everyday words such as "vet fees", "M-Pesa" or "WhatsApp" in content could fail the existing no-fee and no-money-path checks, blocking releases or tempting a change to the checks (SRC-009).
+Statement: Naming brands and sites is allowed (Q-016), but words such as "M-Pesa", "wallet" or "WhatsApp", or a fee word, in content could fail the existing no-fee and no-money-path checks, blocking releases or tempting a change to the checks (SRC-009).
 Likelihood: medium
 Impact: medium
-Treatment: proposed reduce: the PQ-14 limit and where content lives (a Gate 3 matter); acceptance is the risk-owner's decision
+Treatment: proposed reduce: where content lives is a Gate 3 matter; not confirmed by komy; acceptance is the risk-owner's decision
 Acceptance-owner: risk-owner
 Residual: yes
 
-## RISK-004 - Readers or the owner confuse the web academy with the SMS tips
+## RISK-004 - Reused tips read oddly on the web
 Owning-gate: 2
 Links: BR-005
 Verification: VER-008
-Statement: Using "academy" for both the SMS tips and the web pages could lead to content approved for one appearing in the other, or to changes in the SMS tips area (SRC-006).
-Likelihood: medium
-Impact: medium
-Treatment: proposed reduce: the Q-008 answer on reuse, carried into FR-008; acceptance is the risk-owner's decision
+Statement: Tips are written for SMS (3 segments, ending with "To stop tips, reply TIPS OFF.") and may read oddly or confuse web readers (SRC-006, SRC-020).
+Likelihood: high
+Impact: low
+Treatment: proposed reduce: Gate 3 decides how tip text shows on the web without changing the SMS text; not confirmed by komy; acceptance is the risk-owner's decision
 Acceptance-owner: risk-owner
 Residual: yes
 
-## RISK-005 - Success cannot be shown without keeping reader details
+## RISK-005 - The success target cannot be measured as stated
 Owning-gate: 2
 Links: OUTCOME-001
 Verification: VER-011
-Statement: With no success measure yet (Q-007) and no reader details allowed (SRC-014), there may be no way to show the pages help farmers; any visit counting may conflict with BR-002 (PQ-13).
+Statement: komy's target is "100 readers a month" (Q-007), but anonymous per-page per-day counts (Q-015) cannot tell distinct readers apart, and komy's own visits would inflate them; the target may be met or missed on a count that does not mean what komy intends (PQ-19).
 Likelihood: high
 Impact: medium
-Treatment: proposed reduce: answer Q-007 and PQ-13 together; acceptance is the risk-owner's decision
+Treatment: proposed reduce: answer PQ-19; not confirmed by komy; acceptance is the risk-owner's decision
 Acceptance-owner: risk-owner
 Residual: yes
 
@@ -408,10 +460,32 @@ Residual: yes
 Owning-gate: 2
 Links: BR-003
 Verification: VER-003
-Statement: With one owner holding every role (SRC-003), a wrong or outdated item may stay public until someone notices; who notices and how fast is unknown (PQ-16).
+Statement: With komy writing, approving and watching everything alone (SRC-003, SRC-018), a wrong or outdated item (for example an old price) may stay public until komy notices; how fast is open (Q-018).
 Likelihood: medium
 Impact: medium
-Treatment: proposed reduce: withdrawal (FR-006) and the PQ-16 answer; acceptance is the risk-owner's decision
+Treatment: proposed reduce: withdrawal (FR-006) and the Q-018 answer; not confirmed by komy; acceptance is the risk-owner's decision
+Acceptance-owner: risk-owner
+Residual: yes
+
+## RISK-007 - The group-buying link leads to a service not yet open
+Owning-gate: 2
+Links: FR-009
+Verification: VER-013
+Statement: The pages may go public before group buying is open to real farmers (Q-012), so readers following the link may find a service they cannot yet use (PQ-20).
+Likelihood: high
+Impact: low
+Treatment: proposed reduce: the PQ-20 wording; not confirmed by komy; acceptance is the risk-owner's decision
+Acceptance-owner: risk-owner
+Residual: yes
+
+## RISK-008 - A named supplier later joins group buying
+Owning-gate: 2
+Links: BR-006
+Verification: VER-012
+Statement: An article approved while it named a supplier outside group buying breaks the Q-016 limit once that supplier joins group buying, and nothing flags it.
+Likelihood: medium
+Impact: medium
+Treatment: proposed reduce: withdrawal or editing (FR-006) once noticed; not confirmed by komy; acceptance is the risk-owner's decision
 Acceptance-owner: risk-owner
 Residual: yes
 
@@ -421,21 +495,21 @@ Method: automated test: a client with no session requests the blog and academy l
 Environment: test environment with made-up content
 Evidence-owner: tester (building team)
 
-## VER-002 - No reader input and nothing kept about readers
+## VER-002 - No reader input, no cookies, nothing identifying kept
 Owning-gate: 2
-Method: inspection of every public blog and academy page for input fields, plus an automated test that stored records about readers are unchanged after scripted visits; non-production copies checked for made-up data only
+Method: inspection of every public blog and academy page for input fields; automated test of the NFR-003 scenario (cookies, stored addresses, count totals); non-production copies checked for made-up data only
 Environment: test environment and hosted staging
 Evidence-owner: tester (building team)
 
-## VER-003 - Unapproved and withdrawn items are not public
+## VER-003 - Unapproved, edited and withdrawn items are not public
 Owning-gate: 2
-Method: automated test covering draft, approved, edited-after-approval and withdrawn items
+Method: automated test covering draft, approved, edited-after-approval and withdrawn items, and that only komy's account can approve or withdraw
 Environment: test environment with made-up content
 Evidence-owner: tester (building team)
 
-## VER-004 - Content rule and housing limit applied at approval
+## VER-004 - Content rules applied at approval
 Owning-gate: 2
-Method: automated test that approval needs the confirmation, plus a manual review by the approver of the first published items against the Q-008 rule and the PQ-12 limit
+Method: automated test that approval needs the three-rule confirmation; manual review by komy of the first published items against the tip rule and the general-advice-only limit
 Environment: test environment, then hosted staging
 Evidence-owner: tester (building team); product-owner for the manual review
 
@@ -457,32 +531,38 @@ Method: manual check: komy writes, approves and withdraws a made-up item on a ta
 Environment: hosted staging
 Evidence-owner: product-owner
 
-## VER-008 - SMS tips relationship and isolation
+## VER-008 - SMS tips reuse and isolation
 Owning-gate: 2
-Method: automated test of the Q-008 reuse choice, plus the existing SMS tips tests running unchanged
+Method: automated test that approved tips (and no unapproved tips) appear in the web academy with the SMS tips switch off and on, plus the existing SMS tips tests running unchanged; manual look by komy at how reused tips read on the web
 Environment: test environment
-Evidence-owner: tester (building team)
+Evidence-owner: tester (building team); product-owner for the manual look
 
 ## VER-009 - Scope boundary inspection
 Owning-gate: 2
-Method: inspection of the delivered pages and the packet: no farm-input form, plan, layout or drawing exists
+Method: inspection of the delivered pages and the packet: no farm-input form, plan, layout, drawing, dimension or building specification exists
 Environment: hosted staging and the execution packet
 Evidence-owner: reviewer (building team)
 
 ## VER-010 - Language check
 Owning-gate: 2
-Method: automated test that each published item has text in every language Q-010 requires
+Method: automated test that approval needs both English and Swahili texts and that every published item shows in either language
 Environment: test environment
 Evidence-owner: tester (building team)
 
-## VER-011 - Success measure in place
+## VER-011 - Visit counts and success target
 Owning-gate: 2
-Method: inspection that the Q-007 measure can be produced without keeping reader details beyond what PQ-13 allows; method otherwise unknown until Q-007
-Environment: production, after launch
-Evidence-owner: sponsor
+Method: automated test that scripted visits produce matching per-page per-day counts and month totals; after going public, komy reads the month totals against the target as clarified by PQ-19
+Environment: test environment; then the live public pages for 3 months after going public
+Evidence-owner: tester (building team); sponsor for the target reading
 
-## VER-012 - Content wording check
+## VER-012 - Content wording and supplier check
 Owning-gate: 2
-Method: automated check of every published item against the existing no-fee and no-money-path word lists, plus a manual review of the first items against the PQ-14 limit
+Method: automated check of every published item against the existing no-fee and no-money-path word lists; manual check by komy at approval that no group-buying supplier is named
 Environment: test environment, then hosted staging
-Evidence-owner: tester (building team); product-owner for the manual review
+Evidence-owner: tester (building team); product-owner for the manual check
+
+## VER-013 - Group-buying link check
+Owning-gate: 2
+Method: automated test that every public blog and academy page has the link and that it carries no reader-identifying value; manual check of the link wording per PQ-20
+Environment: test environment and hosted staging
+Evidence-owner: tester (building team); product-owner for the wording

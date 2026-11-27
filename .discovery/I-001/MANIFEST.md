@@ -86,6 +86,9 @@ Current-handoff: none
 | Q-016 | blocking | 2 | May content name products, brands, prices, suppliers or other websites? | product-owner | lead | Gate 2 | answered | Yes, but no suppliers who are in group buying | komy; user-turn:2026-11-27/Q-007: 100 readers a month within 3 months. Q-008: I write and approve; same rule; reuse tips plus new lessons (read-back confirmed: Yes, all correct) |
 | Q-017 | non-blocking | 2 | What do farmers ask each week, how does komy answer today, and how should the academy differ from the blog? | sponsor | lead | Gate 2 | open | — | none |
 | Q-018 | non-blocking | 2 | Who corrects or withdraws wrong content, and how fast? | product-owner | lead | Gate 2 | open | — | none |
+| Q-019 | blocking | 2 | Q-007 target '100 readers a month': since only an anonymous count per page per day is kept, does it mean 100 page visits a month across all pages? Do komy's own visits count? Do the 3 months start when the pages go public? | sponsor | lead | Gate 2 | open | — | none |
+| Q-020 | non-blocking | 2 | What should the group-buying link say while group buying is not yet open to real farmers? | product-owner | lead | Gate 2 | open | — | none |
+| Q-021 | non-blocking | 2 | Does 'all measurements stay in the planner' also rule out non-building quantities such as feed or water per bird? | sponsor | lead | Gate 2 | open | — | none |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |

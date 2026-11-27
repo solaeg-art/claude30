@@ -18,11 +18,11 @@ Blocked-on: none
 Latest-handoff: Requester confirmed restated idea (user-turn:2026-11-27/yes, web pages, any farmer in Kenya): free public web page where any farmer in Kenya enters what they have and what they want and gets a farm plan and building layout, plus a blog and a web-page academy, as an add-on leaving the SMS group-buying platform unchanged. → next: business-analyst
 
 ## Profile
-Profile: unset
-Profile-triggers: unset
-Profile-rationale: unset
-Profile-receipt: none
-Framing-receipt: none
+Profile: standard
+Profile-triggers: none
+Profile-rationale: Scope narrowed by the sponsor (choice B) to a public blog and web academy only: no building plans (safety trigger removed), no farmer details entered or kept (customer-data trigger removed), no legal liability text on plans. The farm planner moves to its own sensitive initiative I-002. (narrowed scope: Farm planner removed from I-001 and moved to I-002; I-001 = blog and web academy only)
+Profile-receipt: komy | user-turn:2026-11-27/confirmed, I-002 now
+Framing-receipt: komy | Yes (problem worth planning further); scope confirmed as blog and web academy only: 'confirmed, I-002 now' | user-turn:2026-11-27/confirmed, I-002 now
 
 ## Data handling policy
 Allowed-providers: anthropic
@@ -69,18 +69,18 @@ Current-handoff: none
 | ID | Class | Gate | Question | Answer-owner | Resolution-owner | Due | State | Answer | Receipt |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Q-001 | blocking | 2 | What does the planner produce: a preliminary plan only, or something certified for construction? And after the farmer confirms the preliminary plan, what is the final design? | product-owner | lead | Gate 2 requirements | answered | preliminary then once confirmed by the farmer a final design / 3. Fuller and add warning message we are not responsible for any failures in the implementation | komy; user-turn:2026-11-27/3. Fuller and add warning message we are not responsible for any failures in the implementation |
-| Q-002 | blocking | 2 | Who supplies and checks the plan rules (house dimensions, bird densities, ventilation, water needs), and does that need a qualified specialist? | product-owner | lead | Gate 2 | open | — | none |
-| Q-003 | blocking | 2 | Are farmers' inputs and plans kept? If so, for how long, and how does a farmer come back to confirm the preliminary plan and get the final design? | data-owner | lead | Gate 2 | open | — | none |
-| Q-004 | blocking | 2 | What exact warning wording appears on plans, does a legal reviewer check it, and which Kenyan building, environment or livestock rules apply? | risk-owner | lead | Gate 2 | open | — | none |
-| Q-005 | blocking | 2 | What does the fuller final design add (for example bill of materials, costs and their price source, printable drawings), and which inputs and goals are collected from the farmer? | product-owner | lead | Gate 2 | open | — | none |
-| Q-006 | blocking | 1 | Who struggles today without such plans, how often, and how does komy know? | sponsor | lead | Gate 1 | open | — | none |
+| Q-002 | blocking | 2 | Who supplies and checks the plan rules (house dimensions, bird densities, ventilation, water needs), and does that need a qualified specialist? | product-owner | lead | Gate 2 | answered | Out of scope for I-001 after the sponsor's choice B (split); moved to I-002 farm planner. Owner: 'confirmed, I-002 now'. | komy; user-turn:2026-11-27/confirmed, I-002 now |
+| Q-003 | blocking | 2 | Are farmers' inputs and plans kept? If so, for how long, and how does a farmer come back to confirm the preliminary plan and get the final design? | data-owner | lead | Gate 2 | answered | Out of scope for I-001 after the sponsor's choice B (split); moved to I-002 farm planner. Owner: 'confirmed, I-002 now'. | komy; user-turn:2026-11-27/confirmed, I-002 now |
+| Q-004 | blocking | 2 | What exact warning wording appears on plans, does a legal reviewer check it, and which Kenyan building, environment or livestock rules apply? | risk-owner | lead | Gate 2 | answered | Out of scope for I-001 after the sponsor's choice B (split); moved to I-002 farm planner. Owner: 'confirmed, I-002 now'. | komy; user-turn:2026-11-27/confirmed, I-002 now |
+| Q-005 | blocking | 2 | What does the fuller final design add (for example bill of materials, costs and their price source, printable drawings), and which inputs and goals are collected from the farmer? | product-owner | lead | Gate 2 | answered | Out of scope for I-001 after the sponsor's choice B (split); moved to I-002 farm planner. Owner: 'confirmed, I-002 now'. | komy; user-turn:2026-11-27/confirmed, I-002 now |
+| Q-006 | blocking | 1 | Who struggles today without such plans, how often, and how does komy know? | sponsor | lead | Gate 1 | answered | Farmers ask me weekly. | komy; user-turn:2026-11-27/B. Farmers ask me weekly. Yes. No deadline |
 | Q-007 | blocking | 2 | What will be measured to show success, with what target and by what date? | sponsor | lead | Gate 2 | open | — | none |
 | Q-008 | blocking | 2 | Who writes and approves blog and academy content, does the SMS tips approval rule apply, and does the web academy reuse the SMS tips? | product-owner | lead | Gate 2 | open | — | none |
-| Q-009 | blocking | 2 | Which birds does the planner cover: layers only, or broilers and kienyeji (improved indigenous) too? | product-owner | lead | Gate 2 | open | — | none |
+| Q-009 | blocking | 2 | Which birds does the planner cover: layers only, or broilers and kienyeji (improved indigenous) too? | product-owner | lead | Gate 2 | answered | Out of scope for I-001 after the sponsor's choice B (split); moved to I-002 farm planner. Owner: 'confirmed, I-002 now'. | komy; user-turn:2026-11-27/confirmed, I-002 now |
 | Q-010 | non-blocking | 2 | Which languages for the web pages: English and Swahili? | product-owner | lead | Gate 2 | open | — | none |
 | Q-011 | non-blocking | 2 | Any link to group buying or to registered farmers? | product-owner | lead | Gate 2 | open | — | none |
 | Q-012 | non-blocking | 2 | Can these public pages go live before the platform's production launch preconditions are met? | sponsor | lead | Gate 2 | open | — | none |
-| Q-013 | non-blocking | 1 | Is there an urgency or a deadline? | sponsor | lead | Gate 1 | open | — | none |
+| Q-013 | non-blocking | 1 | Is there an urgency or a deadline? | sponsor | lead | Gate 1 | answered | No deadline | komy; user-turn:2026-11-27/B. Farmers ask me weekly. Yes. No deadline |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |

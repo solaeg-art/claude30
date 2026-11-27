@@ -29,18 +29,24 @@ Allowed-providers: anthropic
 Prohibited-content: secrets,credentials,personal-data,payment-data,confidential-marked
 Redaction-rule: replace prohibited values with [REDACTED:<category>] before they reach model context or any artifact
 Compliance-frameworks: none
-Policy-receipt: none
-Policy-config-digest: none
+Policy-receipt: komy | user-turn:2026-11-27/1. Correct 2.the default as they are 3. Fuller and add warning message
+Policy-config-digest: sha256:70a1e411db96cd0912988eca4ddba1a4a3ce7e0ae677c6eb0efdeec98b0e5c76
 
 ## Repository
-Execution-repository: unset
-Base-sha: unset
+Execution-repository: https://github.com/solaeg-art/kenya-poultry
+Base-sha: caa931d839459d1e98657627053669b0752766c0
 Agent-toolkit-version: v1.0.2
 Agent-toolkit-commit: 2db06e7f2ed25721f86de3aa95561f166d9c67c8
 
 ## Capacities
 | Capacity | Human | Basis | Wording | Receipt |
 | --- | --- | --- | --- | --- |
+| sponsor | komy | Solo owner of the platform; holds all six capacities after each was explained (asked 'Do you hold all six?', answered '1 yes', confirmed '1. Correct') | 1 yes; 1. Correct | user-turn:2026-11-27/1. Correct 2.the default as they are 3. Fuller and add warning message |
+| product-owner | komy | Solo owner of the platform; holds all six capacities after each was explained (asked 'Do you hold all six?', answered '1 yes', confirmed '1. Correct') | 1 yes; 1. Correct | user-turn:2026-11-27/1. Correct 2.the default as they are 3. Fuller and add warning message |
+| architect | komy | Solo owner of the platform; holds all six capacities after each was explained (asked 'Do you hold all six?', answered '1 yes', confirmed '1. Correct') | 1 yes; 1. Correct | user-turn:2026-11-27/1. Correct 2.the default as they are 3. Fuller and add warning message |
+| data-owner | komy | Solo owner of the platform; holds all six capacities after each was explained (asked 'Do you hold all six?', answered '1 yes', confirmed '1. Correct') | 1 yes; 1. Correct | user-turn:2026-11-27/1. Correct 2.the default as they are 3. Fuller and add warning message |
+| risk-owner | komy | Solo owner of the platform; holds all six capacities after each was explained (asked 'Do you hold all six?', answered '1 yes', confirmed '1. Correct') | 1 yes; 1. Correct | user-turn:2026-11-27/1. Correct 2.the default as they are 3. Fuller and add warning message |
+| delivery-rep | komy | Solo owner of the platform; holds all six capacities after each was explained (asked 'Do you hold all six?', answered '1 yes', confirmed '1. Correct') | 1 yes; 1. Correct | user-turn:2026-11-27/1. Correct 2.the default as they are 3. Fuller and add warning message |
 
 ## Specialist consultations
 | Area | Required-by | Human specialist | Receipt |
@@ -62,6 +68,7 @@ Current-handoff: none
 ## Questions
 | ID | Class | Gate | Question | Answer-owner | Resolution-owner | Due | State | Answer | Receipt |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Q-001 | blocking | 2 | What does the planner produce: a preliminary plan only, or something certified for construction? And after the farmer confirms the preliminary plan, what is the final design? | product-owner | lead | Gate 2 requirements | answered | preliminary then once confirmed by the farmer a final design / 3. Fuller and add warning message we are not responsible for any failures in the implementation | komy; user-turn:2026-11-27/3. Fuller and add warning message we are not responsible for any failures in the implementation |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |

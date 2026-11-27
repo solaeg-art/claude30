@@ -11,7 +11,7 @@
 | --- | --- | --- | --- | --- |
 | Readers of the blog and web academy: any farmer in Kenya and the public, not signed in | unknown: not yet asked; komy reports they ask questions weekly (SRC-015, Q-017) | Primary users; read published content in English or Swahili; enter and leave no details; only anonymous visit counts (SRC-014, SRC-018) | not yet | unassigned (komy speaks as product-owner, not as a reader) |
 | komy as operator, sole author and approver, and support contact | stated by komy (SRC-001, SRC-014, SRC-018) | Writes and approves all content, uploads training videos to YouTube, checks the content rules, reads visit counts, withdraws wrong items (Q-008, Q-022) | interview (lead session) | komy |
-| Video hosting service (YouTube) | not applicable: an outside service, not consulted | Hosts komy's training videos (Q-022); may receive information about readers who play them (PQ-23) | not applicable | not applicable |
+| Video hosting service (YouTube) | not applicable: an outside service, not consulted | Hosts komy's training videos (Q-022); receives the device address of readers who tap play, and may set cookies, only after that tap (Q-023); allowed (Q-024) | not applicable | not applicable |
 | Group-buying suppliers | unknown | Must never be named in content (Q-016); group buying is linked from the pages (Q-011) | not yet | unassigned |
 | Registered group-buying farmers | unknown | Must not be affected; may also read the pages; pages link to group buying but pass on nothing about the reader (Q-011) | not yet | unassigned |
 | Helpers, suppliers and pick-up points (existing parties) | unknown | Must not be affected; their pages and SMS stay as they are (SRC-001) | not yet | unassigned |
@@ -40,7 +40,7 @@ named.
 | Blog | Public web pages of articles published by the platform | SRC-001, SRC-014 |
 | Web academy | Public learning pages on the web: mainly komy's training videos hosted on YouTube, plus written lessons and approved SMS tips | SRC-001, SRC-006, SRC-014, SRC-018, SRC-021 |
 | Training video | An educational video komy records and uploads to YouTube and adds to the academy | SRC-021 |
-| Embedded player | A YouTube video player shown inside a platform page, as opposed to a link that opens YouTube; whether either is used is open (PQ-23, PQ-24) | analyst's plain-language gloss |
+| Tap to load | The YouTube player appears on a video page, and the video loads, only after the reader taps play; nothing goes to YouTube before that | SRC-023 |
 | SMS tips academy | The existing `apps/academy`: short bilingual tips komy writes and approves, sent by SMS weekly; switched off in Release 1 | SRC-006, SRC-013 |
 | Tip content rule | "General husbandry only: no medicine, vaccine product, dose or diagnosis, and health problems are referred to a registered vet or para-professional" | SRC-006 |
 | Reader details | Anything a reader would enter or the platform would keep about a reader, including cookies and addresses; none allowed | SRC-014, SRC-018 |
@@ -91,3 +91,4 @@ warning, and layer, broiler and kienyeji as plan types.
 | SRC-020 | apps/sms/catalogue.py at base SHA caa931d8: SMS tip stop line in English and Swahili | repository | 2026-11-27 | high | Every approved tip ends with this line |
 | SRC-021 | Answers to Q-019 (100 page visits a month across all blog and academy pages, komy's own visits not counted, first 3 months after going public) and Q-022 (academy mainly educational training videos; komy uploads; YouTube; also written lessons; reused SMS tips stay) | interview | 2026-11-27 | high | MANIFEST.md Questions |
 | SRC-022 | docs/evidence/first-load.md, first-load-slice-002.md, first-load-slice-003.md and docs/execution-plan.md at base SHA caa931d8 | repository | 2026-11-27 | high | Pages are self-contained server-rendered HTML with inline CSS and no script; nothing loaded from other sites |
+| SRC-023 | Answers to Q-023 (b, tap to load: nothing goes to YouTube before the reader taps play), Q-024 (YouTube allowed, not a banned integration), Q-025 (video loads only on tap; no length limit), Q-026 (there will be videos in English and Swahili) | interview | 2026-11-27 | high | MANIFEST.md Questions |

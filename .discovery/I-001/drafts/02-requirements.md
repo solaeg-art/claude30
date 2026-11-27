@@ -5,26 +5,22 @@
 > `Links` and `Verification` take comma-separated exact ids. Prose mentions do
 > not create edges.
 >
-> Status: **draft, not ready.** Q-007 to Q-016, Q-019 and Q-022 are answered
-> (SRC-018, SRC-019, SRC-021). Q-022 makes the academy mainly training videos
-> that komy uploads to YouTube. That raises four new proposed blocking
-> questions, PQ-23 to PQ-26, about YouTube and the "nothing identifying"
-> rule, YouTube as an integration, video data cost, and video languages. The
-> nodes each one blocks are listed under "Open items". Every `Priority` value
-> and every RISK `Treatment` is the analyst's proposal; komy has not
-> confirmed them and decides them at the Gate 2 approval.
+> Status: **ready for requirements review.** Every blocking question is
+> answered: Q-007 to Q-016, Q-019 and Q-022 to Q-026 (SRC-018, SRC-019,
+> SRC-021, SRC-023). The open questions left (Q-017, Q-018, Q-020, Q-021 and
+> the proposed PQ-27) are non-blocking. Every `Priority` value, every RISK
+> `Treatment`, FR-004's re-approval-after-edit rule and NFR-004's "0 bytes
+> before tap" measure are the analyst's proposals. komy has not confirmed
+> them and decides them at the Gate 2 approval.
 
 ## Open items
 | Question | Class | Blocks | What stays unknown until answered |
 | --- | --- | --- | --- |
-| PQ-23 (proposed) YouTube and "nothing identifying" | blocking | BR-002, FR-003, FR-011, NFR-003, RISK-009, RISK-010, VER-002, VER-014 | A YouTube player inside the page loads from YouTube, which then receives the reader's device address and may set cookies or other storage. Does the Q-015 rule cover what YouTube collects, and is a player inside the page, a plain link that opens YouTube, or another way acceptable? |
-| PQ-24 (proposed) is YouTube an integration | blocking | CON-002, CON-005, FR-011, RISK-009 | Whether showing or linking YouTube videos is allowed under the stated "no integrations" constraints, given that pages today load nothing from other sites |
-| PQ-25 (proposed) video data cost | blocking | NFR-001, NFR-004, RISK-011, VER-006 | Whether video may load only when the reader taps play, and any limit on video length, quality or size for farmers on phone data |
-| PQ-26 (proposed) video languages and subtitles | blocking | FR-007, VER-010 | Q-010 asks for every item in English and Swahili; for videos: spoken language, subtitles in both, or a separate video per language |
-| Q-017 weekly topics, today's answers, blog vs academy | non-blocking | FR-002 | What the first content covers; how lessons and videos are grouped or ordered |
+| Q-017 weekly topics, today's answers, blog vs academy | non-blocking | FR-002 | What the first content covers; how videos, lessons and tips are grouped or ordered |
 | Q-018 correcting wrong content | non-blocking | FR-006, RISK-006, RISK-008, RISK-012 | How fast wrong content is corrected or withdrawn (who: komy, per Q-008) |
 | Q-020 group-buying link before launch | non-blocking | FR-009, RISK-007 | What the link says while group buying is not yet open to real farmers |
 | Q-021 scope of "all measurements" | non-blocking | BR-004 | Whether non-building quantities (for example feed or water per bird) are also excluded |
+| PQ-27 (proposed) one video per language? | non-blocking | FR-007 | "There will be videos in English and Swahili" (Q-026): must every video exist in both languages, or may a video be in one language only, and are subtitles wanted? |
 
 ## Current process
 1. A farmer with a question about poultry keeping asks komy; komy reports
@@ -48,9 +44,7 @@
 1. komy writes a blog article or a written academy lesson, in English and
    Swahili (Q-008, Q-010; SRC-018). For the academy, which is mainly
    training videos, komy uploads each video to YouTube and adds it to the
-   academy (Q-022, SRC-021). How the video appears on the page (a player
-   inside the page or a link) is open (PQ-23, PQ-24); languages and
-   subtitles for videos are open (PQ-26).
+   academy (Q-022, SRC-021). Videos are in English and in Swahili (Q-026).
 2. komy checks it against the tip content rule (no medicine, vaccine
    product, dose or diagnosis; health problems referred to a registered vet
    or para-professional), against the general-advice-only limit (no
@@ -65,7 +59,9 @@
    signing in, and reads. Each page links to group buying (Q-011). The
    reader enters nothing; no cookie is set, no address is stored and nothing
    identifying is kept; the platform counts visits anonymously, per page per
-   day (Q-015).
+   day (Q-015). On a video page, the YouTube player appears and the video
+   loads only after the reader taps play; nothing goes to YouTube before
+   that tap (Q-023, Q-025). YouTube is allowed (Q-024).
 6. The pages may go public before the group-buying launch preconditions are
    met (Q-012).
 7. komy reads the visit counts to judge the target: 100 page visits a month
@@ -88,8 +84,9 @@
 | A page fails to load | Reader sees an error | Reader tries later or asks komy; no other fallback identified |
 | Pages go public before group buying is open to real farmers | The group-buying link leads to a service not yet open (Q-012, Q-011) | Wording of the link meanwhile is open (Q-020) |
 | A video is removed, made private or blocked on YouTube | The academy item shows no playable video | komy withdraws or replaces the item (FR-006); speed open (Q-018) |
-| YouTube is unreachable, or the reader cannot afford the video data | The video does not play | Reader uses written lessons, SMS tips or the blog; data limits open (PQ-25) |
-| YouTube shows other videos or adverts around or after komy's video | The reader may see content that breaks the tip content rule or names a group-buying supplier (RISK-010) | Depends on PQ-23 and PQ-24 |
+| YouTube is unreachable, or the reader cannot afford the video data | The video does not play; the reader paid nothing for video unless they tapped play (Q-025) | Reader uses written lessons, SMS tips or the blog; no length limit is set (Q-025) |
+| YouTube shows other videos or adverts around or after komy's video | After the tap, the reader may see content that breaks the tip content rule or names a group-buying supplier (RISK-010) | None identified; outside komy's control once YouTube is allowed (Q-024) |
+| Reader taps play | YouTube then receives the reader's device address and may set cookies (Q-023) | Reader who does not want that does not tap; written lessons and tips remain |
 | Visit counting fails for a day | That day's counts are missing | komy judges the target on the days counted; no other fallback identified |
 
 ## BR-001 - Anyone in Kenya can read the blog and web academy free, without signing in
@@ -110,17 +107,17 @@ Open-questions: none
 ## BR-002 - No reader details are entered or kept; visits are counted anonymously only
 Owning-gate: 2
 Links: OUTCOME-001
-Statement: No reader enters any details; the platform sets no cookie for readers, stores no address and keeps nothing that identifies a reader; the only thing kept about reading is an anonymous count of visits per page per day.
-Source: SRC-014, SRC-018 (Q-015)
+Statement: No reader enters any details; the platform sets no cookie for readers, stores no address and keeps nothing that identifies a reader; the only thing kept about reading is an anonymous count of visits per page per day. Nothing is sent to YouTube unless the reader taps play on a video.
+Source: SRC-014, SRC-018 (Q-015), SRC-023 (Q-023)
 Rationale: The sponsor removed the customer-data trigger by excluding reader details; the data-owner allowed anonymous counts so success can be measured.
 Owner: data-owner
 Priority: must
 Consequence-of-omission: Reader data would become personal data under the existing privacy rules and would reopen the profile decision; or success could not be measured.
 Example: A reader reads three articles and leaves; afterwards the platform holds only the three pages' visit counts for that day, each one higher, and nothing else about that reader.
-Acceptance-oracle: After scripted visits, the only new stored data is per-page per-day counts; no cookie was set on any reader response and no address or other identifying value was stored; what a video host such as YouTube may receive or store is open (PQ-23).
+Acceptance-oracle: After scripted visits, the only new stored data is per-page per-day counts; no cookie was set on any reader response and no address or other identifying value was stored; before a reader taps play, no request goes to YouTube (Q-023).
 Assumptions: none
 Dependencies: none
-Open-questions: PQ-23 (proposed)
+Open-questions: none
 
 ## BR-003 - Only content komy has approved is public
 Owning-gate: 2
@@ -162,10 +159,10 @@ Owner: product-owner
 Priority: must
 Consequence-of-omission: The academy would not offer what komy intends, or the SMS tips area could change by accident.
 Example: Given an approved video "Cleaning drinkers", an approved written lesson and an approved SMS tip, when a visitor opens the academy, then all three are listed.
-Acceptance-oracle: Every approved video, written lesson and SMS tip appears in the web academy; nothing unapproved appears; the SMS tips tests at the base SHA still pass unchanged; how a video is shown is open (PQ-23, PQ-24).
+Acceptance-oracle: Every approved video, written lesson and SMS tip appears in the web academy; nothing unapproved appears; the SMS tips tests at the base SHA still pass unchanged.
 Assumptions: none
 Dependencies: CON-001
-Open-questions: PQ-23 (proposed), PQ-24 (proposed)
+Open-questions: none
 
 ## BR-006 - Content may name products, brands, prices and sites, never a group-buying supplier or a komy fee
 Owning-gate: 2
@@ -219,17 +216,17 @@ Open-questions: Q-017
 Owning-gate: 2
 Links: BR-002
 Verification: VER-002
-Statement: Blog and academy pages offer no form, comment box, sign-up or contact field; their responses set no cookie; the platform stores no reader address or other identifying value.
-Source: SRC-014, SRC-018 (Q-015)
+Statement: Blog and academy pages offer no form, comment box, sign-up or contact field; their responses set no cookie; the platform stores no reader address or other identifying value; video pages contact YouTube only after the reader taps play.
+Source: SRC-014, SRC-018 (Q-015), SRC-023 (Q-023)
 Rationale: Implements "no farmer details entered or kept" as komy defined it.
 Owner: data-owner
 Priority: must
 Consequence-of-omission: Reader details could be entered or kept.
 Example: Given any blog or academy page, when a visitor with no session opens it, then the response sets no cookie and the page contains no input field.
-Acceptance-oracle: Inspection of every public blog and academy page finds zero input fields; responses to a visitor with no session carry zero cookies; after scripted visits, no stored value contains the visitor's address; whether this also covers a YouTube player on the page is open (PQ-23).
+Acceptance-oracle: Inspection of every public blog and academy page finds zero input fields; responses to a visitor with no session carry zero cookies; after scripted visits, no stored value contains the visitor's address; a video page makes no request to YouTube until play is tapped.
 Assumptions: none
 Dependencies: none
-Open-questions: PQ-23 (proposed)
+Open-questions: none
 
 ## FR-004 - Unapproved content is never public
 Owning-gate: 2
@@ -283,17 +280,17 @@ Open-questions: Q-018
 Owning-gate: 2
 Links: BR-001
 Verification: VER-010
-Statement: Every blog article, written lesson and SMS tip is published in English and in Swahili, and the reader can choose either; how videos meet the two-language rule (spoken language, subtitles, or one video per language) is open (PQ-26).
-Source: SRC-009, SRC-018 (Q-010)
+Statement: Every blog article, written lesson and SMS tip is published in English and in Swahili, and the reader can choose either; the academy offers videos in English and videos in Swahili, each labelled with its language.
+Source: SRC-009, SRC-018 (Q-010), SRC-023 (Q-026)
 Rationale: komy chose both languages, matching every farmer-facing SMS text today.
 Owner: product-owner
 Priority: must
-Consequence-of-omission: Readers who read only one of the languages would be left out.
-Example: Given an approved article, when a reader switches to Swahili, then the Swahili text of the same article is shown.
-Acceptance-oracle: No written item can be approved without both texts, and every published written item shows in either language; the oracle for videos is open (PQ-26).
+Consequence-of-omission: Readers who read or understand only one of the languages would be left out.
+Example: Given an approved article, when a reader switches to Swahili, then the Swahili text of the same article is shown; given a Swahili video, its listing says it is in Swahili.
+Acceptance-oracle: No written item can be approved without both texts, every published written item shows in either language, and every published video shows its language; whether every video must exist in both languages is open (PQ-27).
 Assumptions: none
 Dependencies: none
-Open-questions: PQ-26 (proposed)
+Open-questions: PQ-27 (proposed)
 
 ## FR-008 - Web academy reuses SMS tips without changing them
 Owning-gate: 2
@@ -347,17 +344,17 @@ Open-questions: none
 Owning-gate: 2
 Links: BR-005
 Verification: VER-014
-Statement: komy adds a training video that komy has uploaded to YouTube to the academy, with a title and description, and approves it under FR-005 before it is public; how the video appears to readers (a player inside the page, a link that opens YouTube, or another way) is open (PQ-23, PQ-24).
-Source: SRC-021 (Q-022)
+Statement: komy adds a training video that komy has uploaded to YouTube to the academy, with a title, description and language, and approves it under FR-005 before it is public; on the video page, the YouTube player appears and the video loads only after the reader taps play, and nothing goes to YouTube before that tap; no video length limit applies.
+Source: SRC-021 (Q-022), SRC-023 (Q-023, Q-024, Q-025)
 Rationale: Videos are the academy's main content and komy hosts them on YouTube.
 Owner: product-owner
 Priority: must
 Consequence-of-omission: The academy could not show its main content.
-Example: Given komy has uploaded "Cleaning drinkers" to YouTube, when komy adds it to the academy and approves it, then it appears in the academy list.
-Acceptance-oracle: An added, approved video appears in the academy; an added, unapproved video does not; the reader-side behaviour is open (PQ-23, PQ-24).
+Example: Given komy has uploaded "Cleaning drinkers" to YouTube and approved it in the academy, when a reader opens its page, then only the title, description and a play button show, and when the reader taps play, then the YouTube player loads and plays.
+Acceptance-oracle: An added, approved video appears in the academy and an unapproved one does not; opening an approved video page makes no request to YouTube; after tapping play, the video plays.
 Assumptions: none
 Dependencies: FR-004, FR-005
-Open-questions: PQ-23 (proposed), PQ-24 (proposed)
+Open-questions: none
 
 ## NFR-001 - Article pages are light enough for low data use
 Owning-gate: 2
@@ -368,7 +365,7 @@ Source: SRC-005
 Owner: product-owner
 Priority: should
 Scenario: A visitor with no session (source) opens a blog article, lesson, tip or video page for the first time (stimulus) on a phone with an empty cache (environment) on the public pages (artifact); the page loads (response).
-Measure: first-load transfer of at most 100 KB per page before any video plays, the existing platform budget (SRC-005); whether it is enforced or report-only, and whether it holds for video pages, is open (PQ-25)
+Measure: first-load transfer of at most 100 KB per page, video pages included, before any tap on play, the existing platform budget (SRC-005); whether it is enforced or report-only is for the product-owner to confirm
 Verification-method: measurement of transferred bytes per page on the test copy
 
 ## NFR-004 - Video costs the reader no data until they choose to play it
@@ -376,11 +373,11 @@ Owning-gate: 2
 Links: FR-011
 Verification: VER-006
 Quality: performance (data cost)
-Source: SRC-005, SRC-021 (Q-022); analyst's proposal pending PQ-25
+Source: SRC-005, SRC-021 (Q-022), SRC-023 (Q-025)
 Owner: product-owner
 Priority: should
 Scenario: A reader on phone data (source) opens a video page and does not tap play (stimulus) on a phone with an empty cache (environment) on the academy video page (artifact); the page shows the title, description and a way to play (response).
-Measure: 0 bytes of video transferred before the reader taps play (proposed); any limit on video length, quality or size is open (PQ-25)
+Measure: 0 bytes transferred from YouTube before the reader taps play (Q-023, Q-025); no video length limit (Q-025)
 Verification-method: measurement of transferred bytes on a video page with no tap, on the test copy
 
 ## NFR-002 - Publishing works from komy's tablet
@@ -404,7 +401,7 @@ Source: SRC-018 (Q-015)
 Owner: data-owner
 Priority: must
 Scenario: 100 scripted visits from 10 different made-up addresses (source) read blog and academy pages (stimulus) on hosted staging (environment) across the application and its stored data (artifact); the pages are served and counted (response).
-Measure: 0 cookies set on reader responses, 0 stored occurrences of any of the 10 addresses, and stored counts that sum to exactly 100; whether cookies or address collection by YouTube count against this is open (PQ-23)
+Measure: 0 cookies set on reader responses, 0 stored occurrences of any of the 10 addresses, and stored counts that sum to exactly 100; 0 requests to YouTube before play is tapped
 Verification-method: automated test plus inspection of stored data after the run
 
 ## CON-001 - The existing platform does not change
@@ -420,8 +417,8 @@ Rationale: The request is an add-on; the existing platform serves real parties u
 Owning-gate: 2
 Links: BR-006
 Verification: VER-005
-Statement: No fee, charge or subscription for readers or anyone; no payment, SMS-provider, credit-bureau or messaging-app integration; the existing no-fee and no-money-path build checks stay in force. Naming a brand or site in content (Q-016) is not an integration. Whether showing YouTube videos counts as an integration is open (PQ-24).
-Source: SRC-001, SRC-009, SRC-012, SRC-018
+Statement: No fee, charge or subscription for readers or anyone; no payment, SMS-provider, credit-bureau or messaging-app integration; the existing no-fee and no-money-path build checks stay in force. Naming a brand or site in content (Q-016) is not an integration, and showing or linking YouTube videos is allowed (Q-024).
+Source: SRC-001, SRC-009, SRC-012, SRC-018, SRC-023
 Owner: product-owner
 Rationale: The sponsor asked for free pages; the existing platform's rules forbid fees and money paths.
 
@@ -447,8 +444,8 @@ Rationale: An existing platform rule recorded by the earlier initiative.
 Owning-gate: 2
 Links: BR-005, FR-011
 Verification: VER-014
-Statement: Academy training videos are uploaded by komy and hosted on YouTube, not on the platform; whether this is allowed under the stated constraints is open (PQ-24).
-Source: SRC-021 (Q-022)
+Statement: Academy training videos are uploaded by komy and hosted on YouTube, not on the platform; YouTube is allowed and is not one of the banned integrations (Q-024).
+Source: SRC-021 (Q-022), SRC-023 (Q-024)
 Owner: product-owner
 Rationale: komy's stated choice of video host.
 
@@ -544,10 +541,10 @@ Residual: yes
 Owning-gate: 2
 Links: BR-002, FR-011
 Verification: VER-014
-Statement: Showing a YouTube video can let YouTube receive the reader's device address and set cookies or other storage, which may break the Q-015 rule that nothing identifying is kept, and adds an outside service to pages that today load nothing from other sites (SRC-022).
+Statement: After a reader taps play, YouTube receives the reader's device address and may set cookies or other storage; this is the first outside service the public pages load (SRC-022), and a mistake in design could make the player load before the tap.
 Likelihood: high
-Impact: medium
-Treatment: proposed reduce: decided by the answers to PQ-23 and PQ-24; not confirmed by komy; acceptance is the risk-owner's decision
+Impact: low
+Treatment: proposed reduce: tap to load (Q-023), checked by VER-014; what YouTube collects after the tap remains; not confirmed by komy; acceptance is the risk-owner's decision
 Acceptance-owner: risk-owner
 Residual: yes
 
@@ -558,7 +555,7 @@ Verification: VER-014
 Statement: Around or after komy's video, YouTube may show other videos or adverts that name medicines or doses, give building measurements or promote a group-buying supplier, which the content rules forbid for komy's own content.
 Likelihood: medium
 Impact: medium
-Treatment: proposed reduce: decided by the answers to PQ-23 and PQ-24; not confirmed by komy; acceptance is the risk-owner's decision
+Treatment: proposed accept: outside komy's control once YouTube is allowed (Q-024); not confirmed by komy; acceptance is the risk-owner's decision
 Acceptance-owner: risk-owner
 Residual: yes
 
@@ -566,10 +563,10 @@ Residual: yes
 Owning-gate: 2
 Links: FR-011
 Verification: VER-006
-Statement: Videos are far larger than the 100 KB page budget (SRC-005); farmers on phone data may pay for video they did not mean to load, or be unable to watch.
-Likelihood: high
+Statement: Videos are far larger than the 100 KB page budget (SRC-005) and have no length limit (Q-025); a farmer who taps play on phone data may pay more than expected, or be unable to watch.
+Likelihood: medium
 Impact: medium
-Treatment: proposed reduce: NFR-004 and the PQ-25 answer; not confirmed by komy; acceptance is the risk-owner's decision
+Treatment: proposed reduce: tap to load (NFR-004), so no video data is used without a tap; not confirmed by komy; acceptance is the risk-owner's decision
 Acceptance-owner: risk-owner
 Residual: yes
 
@@ -616,7 +613,7 @@ Evidence-owner: tester (building team)
 
 ## VER-006 - Page weight measured
 Owning-gate: 2
-Method: measurement of first-load transferred bytes, with an empty cache, for the blog list, one article, the academy list, one written lesson and one video page without tapping play
+Method: measurement of first-load transferred bytes, with an empty cache, for the blog list, one article, the academy list, one written lesson and one video page without tapping play, including bytes from YouTube (expected 0)
 Environment: hosted staging
 Evidence-owner: tester (building team)
 
@@ -640,7 +637,7 @@ Evidence-owner: reviewer (building team)
 
 ## VER-010 - Language check
 Owning-gate: 2
-Method: automated test that approval of a written item needs both English and Swahili texts and that every published written item shows in either language; video check per PQ-26
+Method: automated test that approval of a written item needs both English and Swahili texts and that every published written item shows in either language; every published video shows its language, and at least one English and one Swahili video are listed once videos are published
 Environment: test environment
 Evidence-owner: tester (building team)
 
@@ -664,6 +661,6 @@ Evidence-owner: tester (building team); product-owner for the wording
 
 ## VER-014 - Video checks
 Owning-gate: 2
-Method: automated test that an added, unapproved video is not public and an approved one is; inspection of what a video page loads from other sites and what cookies or storage appear, judged against the PQ-23 and PQ-24 answers; manual check by komy that each video plays and follows the content rules
+Method: automated test that an added, unapproved video is not public and an approved one is; inspection that a video page makes no request to YouTube and sets no cookie or storage before play is tapped, and that the player loads after the tap; manual check by komy that each video plays and follows the content rules
 Environment: test environment and hosted staging
 Evidence-owner: tester (building team); product-owner for the manual check

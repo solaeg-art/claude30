@@ -5,8 +5,8 @@
 > to a source in `01-stakeholders.md` (SRC-) or is marked `unknown` with a
 > recorded question (Q-) or a proposed question (PQ-NN; the lead assigns the
 > Q- id when it records it). Nothing here is decided by the analyst. Updated
-> with komy's answers to Q-007 to Q-016, Q-019 and Q-022 (SRC-018, SRC-019,
-> SRC-021).
+> with komy's answers to Q-007 to Q-016, Q-019 and Q-022 to Q-026 (SRC-018,
+> SRC-019, SRC-021, SRC-023).
 
 ## Requester and context
 komy, the solo owner of the existing Kenya poultry group-buying platform, who
@@ -46,7 +46,11 @@ cookies, no stored addresses, nothing identifying; a count per page per
 day); products, brands, prices and other sites may be named, never a
 group-buying supplier. The academy is mainly educational training videos
 that komy uploads to YouTube, plus written lessons and the reused SMS tips
-(Q-022, SRC-021).
+(Q-022, SRC-021). On video pages the YouTube player appears, and the video
+loads, only after the reader taps play, and nothing goes to YouTube before
+that tap; YouTube is allowed and is not a banned integration; there is no
+video length limit; there will be videos in English and Swahili (Q-023 to
+Q-026, SRC-023).
 
 ## Current state and evidence
 - **No blog exists.** No blog page, model or address at the base SHA
@@ -152,21 +156,20 @@ resolved by komy's answers are kept with their resolution:
    service not yet open to real farmers (Q-020).
 10. **Page weight.** Article pages with pictures may exceed the 100 KB
     first-load budget, which is report-only today (SRC-005).
-11. **YouTube and "nothing identifying".** komy hosts the academy videos on
-    YouTube (Q-022). A YouTube player inside a page loads from YouTube,
-    which then receives the reader's device address and may set cookies or
-    other storage. That may conflict with the Q-015 rule (PQ-23) and would
-    be the first outside service the public pages load (SRC-022).
-12. **Is YouTube an integration?** The stated constraints exclude payment,
-    SMS-provider, credit-bureau and messaging-app integrations (SRC-012);
-    whether YouTube falls outside them is open (PQ-24).
-13. **Video data cost.** A video is far larger than the 100 KB page budget;
-    farmers pay for phone data (PQ-25).
-14. **Video languages.** Every item must be in English and Swahili (Q-010);
-    how that applies to videos is open (PQ-26).
-15. **Content YouTube chooses.** YouTube may show other videos or adverts
-    around komy's video that the content rules would forbid (Q-008, Q-014,
-    Q-016).
+11. **YouTube and "nothing identifying".** Resolved: tap to load. The
+    YouTube player appears only after the reader taps play, and nothing goes
+    to YouTube before that (Q-023). After the tap, YouTube receives the
+    reader's device address and may set cookies; komy chose this. It is the
+    first outside service the public pages load (SRC-022).
+12. **Is YouTube an integration?** Resolved: allowed; not one of the banned
+    integrations (Q-024).
+13. **Video data cost.** Resolved: video loads only on tap; no length limit
+    (Q-025).
+14. **Video languages.** Resolved: videos in English and Swahili (Q-026);
+    whether every video must exist in both is open, non-blocking (PQ-27).
+15. **Content YouTube chooses.** After the tap, YouTube may show other
+    videos or adverts that the content rules would forbid for komy's own
+    content (Q-008, Q-014, Q-016).
 
 ## Affected users and stakeholders
 Full map in `01-stakeholders.md`. In short:
@@ -215,9 +218,10 @@ analyst's trigger re-check for the narrowed scope, for the record:
   content gives general advice only (Q-014) and follows the tip content rule
   (Q-008).
 - Customer data: removed by "no farmer details entered or kept"; confirmed
-  by the anonymous-count-only answer (Q-015), **unless** a YouTube video
-  lets an outside service receive or keep reader information (PQ-23,
-  PQ-24); the sponsor may then want to revisit the profile.
+  by the anonymous-count-only answer (Q-015). The platform keeps nothing
+  about readers; YouTube receives reader information only after a reader
+  chooses to tap play (Q-023). The sponsor may revisit the profile if that
+  is judged a customer-data exposure.
 - Identity, payments, compliance, irreversible migration, blast radius: no
   new exposure identified for read-only public articles.
 Changing the profile is the sponsor's decision, not the analyst's.

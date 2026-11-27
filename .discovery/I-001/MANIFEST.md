@@ -69,6 +69,18 @@ Current-handoff: none
 | ID | Class | Gate | Question | Answer-owner | Resolution-owner | Due | State | Answer | Receipt |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Q-001 | blocking | 2 | What does the planner produce: a preliminary plan only, or something certified for construction? And after the farmer confirms the preliminary plan, what is the final design? | product-owner | lead | Gate 2 requirements | answered | preliminary then once confirmed by the farmer a final design / 3. Fuller and add warning message we are not responsible for any failures in the implementation | komy; user-turn:2026-11-27/3. Fuller and add warning message we are not responsible for any failures in the implementation |
+| Q-002 | blocking | 2 | Who supplies and checks the plan rules (house dimensions, bird densities, ventilation, water needs), and does that need a qualified specialist? | product-owner | lead | Gate 2 | open | — | none |
+| Q-003 | blocking | 2 | Are farmers' inputs and plans kept? If so, for how long, and how does a farmer come back to confirm the preliminary plan and get the final design? | data-owner | lead | Gate 2 | open | — | none |
+| Q-004 | blocking | 2 | What exact warning wording appears on plans, does a legal reviewer check it, and which Kenyan building, environment or livestock rules apply? | risk-owner | lead | Gate 2 | open | — | none |
+| Q-005 | blocking | 2 | What does the fuller final design add (for example bill of materials, costs and their price source, printable drawings), and which inputs and goals are collected from the farmer? | product-owner | lead | Gate 2 | open | — | none |
+| Q-006 | blocking | 1 | Who struggles today without such plans, how often, and how does komy know? | sponsor | lead | Gate 1 | open | — | none |
+| Q-007 | blocking | 2 | What will be measured to show success, with what target and by what date? | sponsor | lead | Gate 2 | open | — | none |
+| Q-008 | blocking | 2 | Who writes and approves blog and academy content, does the SMS tips approval rule apply, and does the web academy reuse the SMS tips? | product-owner | lead | Gate 2 | open | — | none |
+| Q-009 | blocking | 2 | Which birds does the planner cover: layers only, or broilers and kienyeji (improved indigenous) too? | product-owner | lead | Gate 2 | open | — | none |
+| Q-010 | non-blocking | 2 | Which languages for the web pages: English and Swahili? | product-owner | lead | Gate 2 | open | — | none |
+| Q-011 | non-blocking | 2 | Any link to group buying or to registered farmers? | product-owner | lead | Gate 2 | open | — | none |
+| Q-012 | non-blocking | 2 | Can these public pages go live before the platform's production launch preconditions are met? | sponsor | lead | Gate 2 | open | — | none |
+| Q-013 | non-blocking | 1 | Is there an urgency or a deadline? | sponsor | lead | Gate 1 | open | — | none |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |

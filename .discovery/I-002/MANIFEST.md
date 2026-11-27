@@ -74,6 +74,18 @@ Current-handoff: none
 | Q-004 | blocking | 2 | What exact warning wording appears on plans, does a legal reviewer check it, and which Kenyan building, environment or livestock rules apply? | risk-owner | lead | Gate 2 | open | — | none |
 | Q-005 | blocking | 2 | What does the fuller final design add (for example bill of materials, costs and their price source, printable drawings), and which inputs and goals are collected from the farmer? | product-owner | lead | Gate 2 | open | — | none |
 | Q-006 | blocking | 2 | Which birds does the planner cover: layers only, or broilers and kienyeji (improved indigenous) too? | product-owner | lead | Gate 2 | open | — | none |
+| Q-007 | blocking | 2 | May farmers' inputs be sent to an outside (possibly overseas) AI service, and does the project rule 'allowed providers: anthropic' also bind the planner's own AI? | data-owner | lead | Gate 2 | open | — | none |
+| Q-008 | blocking | 2 | What may the AI decide by itself, and what must come from fixed, checked rules (for example bird densities, dimensions, quantities)? | product-owner | lead | Gate 2 | open | — | none |
+| Q-009 | blocking | 2 | Do plans cover structural parts (roof trusses, columns, foundations), or only layout and sizes? | risk-owner | lead | Gate 2 | open | — | none |
+| Q-010 | blocking | 2 | How does a farmer come back to confirm the preliminary plan without signing in, and may the planner ask for identifying details (name, phone, email)? | data-owner | lead | Gate 2 | open | — | none |
+| Q-011 | blocking | 2 | Does the SMS tips rule (no medicines, vaccines, doses or diagnoses) also bind the AI roadmap? | product-owner | lead | Gate 2 | open | — | none |
+| Q-012 | blocking | 2 | Who pays the AI's running costs, and what spending or usage limit applies? | sponsor | lead | Gate 2 | open | — | none |
+| Q-013 | blocking | 2 | What will be measured to show success, from what baseline, to what target, by when? | sponsor | lead | Gate 2 | open | — | none |
+| Q-014 | non-blocking | 2 | What do farmers ask komy about farm design today? | product-owner | lead | Gate 2 | open | — | none |
+| Q-015 | non-blocking | 2 | Which languages for the planner: English and Swahili? | product-owner | lead | Gate 2 | open | — | none |
+| Q-016 | non-blocking | 2 | Does a Kenyan legal reviewer check the warning and the data handling? | risk-owner | lead | Gate 2 | open | — | none |
+| Q-017 | non-blocking | 2 | May the planner go public before the platform's launch preconditions are met? | product-owner | lead | Gate 2 | open | — | none |
+| Q-018 | non-blocking | 1 | Is there a deadline? | sponsor | lead | Gate 1 | open | — | none |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |

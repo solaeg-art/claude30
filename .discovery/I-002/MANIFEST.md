@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: intake
-Current-owner: lead
+Status: discovery
+Current-owner: business-analyst
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: lead → initiative directory created → next: business-analyst (Gate 1 framing)
+Latest-handoff: Owner un-parked I-002 ('2. yes'; user-turn:2026-11-27/1. i upload the videos, youtube also there will be written lesson in the academy. yes 2. yes ; for this I-002 too, as for I-001 confirmed; q-019 100 page visits). Idea in the owner's words (user-turn:2026-11-27/what i need to do about the design of the poultry is to have a AI service): an AI service where the farmer adds the info he has (size of the area he needs to build on, money and other inputs) and the system prepares a design and plan for him to start, including the full roadmap by AI; preliminary plan first, fuller final design once the farmer confirms, with the not-responsible warning (Q-001). → next: business-analyst
 
 ## Profile
 Profile: unset
@@ -41,6 +41,12 @@ Agent-toolkit-commit: 2db06e7f2ed25721f86de3aa95561f166d9c67c8
 ## Capacities
 | Capacity | Human | Basis | Wording | Receipt |
 | --- | --- | --- | --- | --- |
+| sponsor | komy | Solo owner of the platform; confirmed holding all six capacities for I-002 as for I-001 after each was explained for I-001 | for this I-002 too, as for I-001 confirmed | user-turn:2026-11-27/1. i upload the videos, youtube also there will be written lesson in the academy. yes 2. yes ; for this I-002 too, as for I-001 confirmed; q-019 100 page visits |
+| product-owner | komy | Solo owner of the platform; confirmed holding all six capacities for I-002 as for I-001 after each was explained for I-001 | for this I-002 too, as for I-001 confirmed | user-turn:2026-11-27/1. i upload the videos, youtube also there will be written lesson in the academy. yes 2. yes ; for this I-002 too, as for I-001 confirmed; q-019 100 page visits |
+| architect | komy | Solo owner of the platform; confirmed holding all six capacities for I-002 as for I-001 after each was explained for I-001 | for this I-002 too, as for I-001 confirmed | user-turn:2026-11-27/1. i upload the videos, youtube also there will be written lesson in the academy. yes 2. yes ; for this I-002 too, as for I-001 confirmed; q-019 100 page visits |
+| data-owner | komy | Solo owner of the platform; confirmed holding all six capacities for I-002 as for I-001 after each was explained for I-001 | for this I-002 too, as for I-001 confirmed | user-turn:2026-11-27/1. i upload the videos, youtube also there will be written lesson in the academy. yes 2. yes ; for this I-002 too, as for I-001 confirmed; q-019 100 page visits |
+| risk-owner | komy | Solo owner of the platform; confirmed holding all six capacities for I-002 as for I-001 after each was explained for I-001 | for this I-002 too, as for I-001 confirmed | user-turn:2026-11-27/1. i upload the videos, youtube also there will be written lesson in the academy. yes 2. yes ; for this I-002 too, as for I-001 confirmed; q-019 100 page visits |
+| delivery-rep | komy | Solo owner of the platform; confirmed holding all six capacities for I-002 as for I-001 after each was explained for I-001 | for this I-002 too, as for I-001 confirmed | user-turn:2026-11-27/1. i upload the videos, youtube also there will be written lesson in the academy. yes 2. yes ; for this I-002 too, as for I-001 confirmed; q-019 100 page visits |
 
 ## Specialist consultations
 | Area | Required-by | Human specialist | Receipt |
@@ -62,7 +68,7 @@ Current-handoff: none
 ## Questions
 | ID | Class | Gate | Question | Answer-owner | Resolution-owner | Due | State | Answer | Receipt |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Q-001 | blocking | 2 | What does the planner produce: a preliminary plan only, or something certified for construction? And after the farmer confirms the preliminary plan, what is the final design? | product-owner | lead | Gate 2 | open | — | none |
+| Q-001 | blocking | 2 | What does the planner produce: a preliminary plan only, or something certified for construction? And after the farmer confirms the preliminary plan, what is the final design? | product-owner | lead | Gate 2 | answered | preliminary then once confirmed by the farmer a final design / 3. Fuller and add warning message we are not responsible for any failures in the implementation | komy; user-turn:2026-11-27/3. Fuller and add warning message we are not responsible for any failures in the implementation |
 | Q-002 | blocking | 2 | Who supplies and checks the plan rules (house dimensions, bird densities, ventilation, water needs), and does that need a qualified specialist? | product-owner | lead | Gate 2 | open | — | none |
 | Q-003 | blocking | 2 | Are farmers' inputs and plans kept? If so, for how long, and how does a farmer come back to confirm the preliminary plan and get the final design? | data-owner | lead | Gate 2 | open | — | none |
 | Q-004 | blocking | 2 | What exact warning wording appears on plans, does a legal reviewer check it, and which Kenyan building, environment or livestock rules apply? | risk-owner | lead | Gate 2 | open | — | none |
@@ -95,3 +101,4 @@ Coverage: not computed
 ## Transition log
 | When | From | To | Owner | Evidence |
 | --- | --- | --- | --- | --- |
+| 2026-11-27T21:55:54Z | intake | discovery | business-analyst | Owner un-parked I-002 ('2. yes'; user-turn:2026-11-27/1. i upload the videos, youtube also there will be written lesson in the academy. yes 2. yes ; for this I-002 too, as for I-001 confirmed; q-019 100 page visits). Idea in the owner's words (user-turn:2026-11-27/what i need to do about the design of the poultry is to have a AI service): an AI service where the farmer adds the info he has (size of the area he needs to build on, money and other inputs) and the system prepares a design and plan for him to start, including the full roadmap by AI; preliminary plan first, fuller final design once the farmer confirms, with the not-responsible warning (Q-001). |

@@ -95,6 +95,7 @@ Current-handoff: none
 | Q-025 | blocking | 2 | May a video load only when the reader taps play, and is there a limit on video length, quality or size because of phone data costs? | product-owner | lead | Gate 2 | answered | Videos load only when the farmer taps play: yes. Length limit: none. | komy; user-turn:2026-11-27/Q-023 b, Q-024 yes, Q-025 yes / Q-025 none |
 | Q-026 | blocking | 2 | For videos: which spoken language, subtitles in English and Swahili, or one video per language? | product-owner | lead | Gate 2 | answered | there will be videos in english and swahili | komy; user-turn:2026-11-27/Sensitive. Yes; Q-025 none, Q-026 there will be videos in english and swahili |
 | Q-027 | non-blocking | 2 | Must every video exist in both English and Swahili, or may a video be in one language, and are subtitles wanted? | product-owner | lead | Gate 2 | open | — | none |
+| Q-028 | non-blocking | 2 | The existing front page sets a form-protection cookie through its sign-in form, so a reader who follows the group-buying link gets one. Is that acceptable, given the front page stays unchanged? | data-owner | lead | Gate 2 | open | — | none |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |

@@ -34,7 +34,8 @@ split. What farmers ask about, how komy answers today, and whether articles
 would answer those questions are `unknown` (Q-017). komy's success target is
 100 page visits a month across all blog and academy pages, not counting
 komy's own visits, over the first 3 months after the pages go public (Q-007,
-Q-019; SRC-018, SRC-021).
+Q-019; SRC-018, SRC-021), as recorded; komy's literal answer was "100
+page visits" and the other details are being re-confirmed (SRC-021).
 
 komy's answers that shape the scope (SRC-018, SRC-019): komy writes and
 approves all content; the SMS tip content rule applies; the academy reuses
@@ -54,28 +55,40 @@ Q-026, SRC-023).
 
 ## Current state and evidence
 - **No blog exists.** No blog page, model or address at the base SHA
-  (SRC-007; confidence high).
-- **No public learning pages exist.** Public pages today are only the front
-  page, sign-in, terms and health (SRC-007; confidence high).
+  (SRC-007; confidence medium).
+- **No public learning pages exist.** Without the normal party sign-in, only
+  these are reachable today: the front page (with the first sign-in step),
+  the sign-in steps, sign-out, health, the SMS webhook and the uptime
+  callback (both need a secret in the address), and the built-in admin
+  login page. The terms page needs a signed-in party (SRC-007; confidence
+  medium).
 - **"Academy" today means SMS tips, not web pages.** `apps/academy` holds
   short English and Swahili tips that komy writes and approves, sent by SMS
   on one weekday, limited to 3 SMS segments, under a content rule: "General
   husbandry only: no medicine, vaccine product, dose or diagnosis, and health
   problems are referred to a registered vet or para-professional" (Q-093 of
   the earlier initiative), which komy confirms at each approval (SRC-006;
-  confidence high). The SMS tips switch is off in Release 1 (SRC-013;
-  confidence high). A "consultant" attribute on tips stays empty until a
-  later slice of the earlier initiative (SRC-006; confidence high).
+  confidence medium). The SMS tips switch is off in Release 1 (SRC-013;
+  confidence medium). A "consultant" attribute on tips stays empty until a
+  later slice of the earlier initiative (SRC-006; confidence medium).
 - **Farmers ask komy questions weekly** (SRC-015; confidence medium: the
   owner's own observation, no count or topic list).
 - **No videos and nothing from other sites.** Pages today are
   self-contained, with inline styling and no script, and load nothing from
-  another site (SRC-022; confidence high). No explicit rule against
+  another site (SRC-022; confidence medium). No explicit rule against
   third-party services was found beyond the no-integration constraints
   (SRC-009, SRC-012).
 - **No visit counting exists.** The base SHA has no analytics or page-visit
-  counting; the only cookies are the sign-in session and form-protection
-  cookies (SRC-017; confidence high).
+  counting (SRC-017; confidence medium).
+- **Cookies the platform can set today.** A sign-in session cookie (also
+  created when an anonymous visitor submits the first sign-in step, which
+  stores the entered phone in the session), a form-protection cookie (set
+  when a page shows a form; the front page shows the sign-in form), and, by
+  the web framework's default, a short-lived messages cookie when a page
+  shows a one-time notice (used after accepting terms) (SRC-017; confidence
+  medium: the messages point rests on the framework's documented default,
+  not a run). Sessions are saved on every request when not empty (analyst's
+  check of config/settings/base.py at the base SHA, SRC-017).
 
 ## Brownfield baseline
 Repository: https://github.com/solaeg-art/kenya-poultry at base SHA
@@ -91,9 +104,12 @@ roles), farmers (registration), sms, orders (group buying), ledger, privacy
 (party pages and komy's back office), academy (SMS tips), demo and test
 phones (SRC-004).
 
-**Interfaces.** Public: the front page (landing page with the first sign-in
-step), sign-in, terms, health, the SMS webhook. Everything else is behind a
-phone-code sign-in with one role per session; komy's back office also needs a
+**Interfaces.** Reachable without the normal party sign-in: the front page
+(landing page with the first sign-in step), the sign-in steps, sign-out,
+health, the SMS webhook and the uptime callback (each guarded by a secret
+in the address), and the built-in admin login page. The terms page needs a
+signed-in party. Everything else is behind a phone-code sign-in with one
+role per session; komy's back office also needs a
 second factor, and every SMS tip action is komy's alone behind it (SRC-006,
 SRC-007). Hosted staging adds a password-protected test-phones page (SRC-008).
 Page language markup today is English; every farmer-facing SMS text is in
@@ -110,16 +126,31 @@ data flow (SRC-014).
 staging and production. Every copy except production holds made-up data only;
 production waits for launch preconditions (LP-1 to LP-11) recorded through the
 earlier initiative (SRC-004, SRC-005, SRC-008). Every page response is sent
-with "do not store" caching (SRC-007). A 100 KB first-load budget is measured
+with "do not store" caching except static files, and this would also apply
+to new blog and academy pages unless a design changes it, so phones would
+re-download each page on every visit (SRC-007; how pages are cached is a
+Gate 3 matter). A 100 KB first-load budget is measured
 and reported, not enforced (SRC-005).
 
-**Automated rules that already guard the existing platform** (SRC-009): views,
-URL modules, admin and jobs may read farmer data only through the policy
-module; no code, template or model may name a komy fee, commission,
-subscription or levy except to state the no-fee rule; no code or template may
-name a payment, credit-bureau or messaging-app integration (the check
-searches for words including "M-Pesa", "wallet" and "WhatsApp"); every
-farmer-facing SMS text needs English and Swahili.
+**Automated rules that already guard the existing platform** (SRC-009; each
+fails the build when it finds anything):
+- *Scoped reads:* the "surface" code files (views, admin, job and URL
+  modules, view folders, management commands, and everything in the web
+  area) may read farmer data only through the policy module. This check
+  scans those Python files only, not templates or other code.
+- *No fee:* no line in any Python file of the application (except
+  migrations and the checks file itself) or any page template may name a
+  fee, commission, subscription, platform or service charge, or levy, except
+  in wording that states the rule (for example "no fee"); comment lines are
+  skipped. The same check covers SMS text templates and data field names.
+- *No money path:* no line in the same Python files and page templates may
+  name a payment, credit-bureau or messaging-app route (the word list
+  includes "M-Pesa", "wallet", "escrow", "payout" and "WhatsApp"), except in
+  lines that say "no payment".
+- Content kept as data rather than in code or page templates is not read by
+  the fee and money-path checks (analyst's check at the base SHA); where
+  content lives is a Gate 3 matter.
+- Every farmer-facing SMS text needs English and Swahili.
 
 **Conflicts and tensions between the request and current reality** (for the
 designer and the owner; no source-level change is prescribed here). Items
@@ -138,13 +169,19 @@ resolved by komy's answers are kept with their resolution:
    non-building quantities (for example feed per bird) are also excluded is
    open (Q-021).
 5. **Wording checks.** Content may name brands and sites (Q-016), but the
-   no-fee and no-messaging-app checks scan all code and templates, so words
-   such as "M-Pesa" or "WhatsApp" could fail the existing build checks
-   depending on where content lives (a Gate 3 matter) (SRC-009).
+   no-fee and no-money-path checks scan every application Python file and
+   every page template, so words such as "fee", "M-Pesa" or "WhatsApp"
+   written into code or templates would fail the build; content kept as data
+   is not scanned. Where content lives is a Gate 3 matter (SRC-009).
 6. **"No details kept" and measuring success.** Resolved in part: only an
    anonymous count per page per day; no cookies, no stored addresses
-   (Q-015). The existing platform sets sign-in session and form-protection
-   cookies (SRC-017); public pages must set none. Distinct "readers" (Q-007)
+   (Q-015). The existing platform can set a session cookie, a
+   form-protection cookie and a messages cookie (SRC-017); blog and academy
+   pages must set none. The front page sets a form-protection cookie through
+   its sign-in form, so a reader who follows the group-buying link to it
+   would receive one (PQ-28). Excluding komy's own visits (Q-019) needs a way
+   to tell komy apart while keeping nothing that identifies a reader; how is
+   not yet stated (Q-019 re-confirmation pending, SRC-021). Distinct "readers" (Q-007)
    are not counted; komy chose page visits instead (Q-019).
 7. **Languages.** Resolved: English and Swahili (Q-010).
 8. **Link to group buying.** Resolved: pages link to group buying (Q-011);
@@ -161,12 +198,14 @@ resolved by komy's answers are kept with their resolution:
     to YouTube before that (Q-023). After the tap, YouTube receives the
     reader's device address and may set cookies; komy chose this. It is the
     first outside service the public pages load (SRC-022).
-12. **Is YouTube an integration?** Resolved: allowed; not one of the banned
-    integrations (Q-024).
+12. **Is YouTube an integration?** Recorded as allowed, not one of the
+    banned integrations (Q-024), but komy's literal answer "yes" to "does
+    YouTube count as an outside integration" could be read the other way;
+    re-confirmation pending (SRC-023).
 13. **Video data cost.** Resolved: video loads only on tap; no length limit
     (Q-025).
 14. **Video languages.** Resolved: videos in English and Swahili (Q-026);
-    whether every video must exist in both is open, non-blocking (PQ-27).
+    whether every video must exist in both is open, non-blocking (Q-027).
 15. **Content YouTube chooses.** After the tap, YouTube may show other
     videos or adverts that the content rules would forbid for komy's own
     content (Q-008, Q-014, Q-016).
@@ -246,7 +285,7 @@ Source: SRC-001, SRC-014, SRC-015
 ## OUTCOME-001 - Farmers find answers in the public blog and web academy
 Owning-gate: 1
 Links: GOAL-001
-Metric: Page visits a month across all blog and web academy pages, not counting komy's own visits, taken from the anonymous visit counts per page per day (Q-007, Q-015, Q-019; SRC-018, SRC-021)
+Metric: Page visits a month across all blog and web academy pages, taken from the anonymous visit counts per page per day (Q-007, Q-015, Q-019; SRC-018, SRC-021); whether and how komy's own visits are left out is pending re-confirmation of Q-019
 Baseline: 0 blog articles and 0 web academy pages published (no blog or web academy at the base SHA, SRC-007); farmers ask komy questions weekly, no count (SRC-015)
 Target: 100 page visits a month, over the first 3 months after the pages go public (Q-019, SRC-021); no overall deadline (SRC-016)
 Guardrail: The existing group-buying platform does not change: every test and build check that passes at base SHA caa931d8 still passes unchanged, and no group-buying page, SMS text or rule changes (SRC-001, SRC-012); no fee, payment or messaging-app integration appears (SRC-009); no reader details are entered or kept, and no cookie or address is stored (SRC-014, SRC-018); no item gives medicine, dose, diagnosis, measurements or building specifications (SRC-018, SRC-019)

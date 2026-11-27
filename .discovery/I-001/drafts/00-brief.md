@@ -5,7 +5,8 @@
 > to a source in `01-stakeholders.md` (SRC-) or is marked `unknown` with a
 > recorded question (Q-) or a proposed question (PQ-NN; the lead assigns the
 > Q- id when it records it). Nothing here is decided by the analyst. Updated
-> with komy's answers to Q-007 to Q-016 (SRC-018, SRC-019).
+> with komy's answers to Q-007 to Q-016, Q-019 and Q-022 (SRC-018, SRC-019,
+> SRC-021).
 
 ## Requester and context
 komy, the solo owner of the existing Kenya poultry group-buying platform, who
@@ -31,8 +32,9 @@ Evidence and its limits: the weekly-questions answer (SRC-015) was given to
 the question "who struggles today without such plans", asked before the
 split. What farmers ask about, how komy answers today, and whether articles
 would answer those questions are `unknown` (Q-017). komy's success target is
-"100 readers a month within 3 months" (Q-007, SRC-018); how that is counted
-under the anonymous-count rule is open (PQ-19).
+100 page visits a month across all blog and academy pages, not counting
+komy's own visits, over the first 3 months after the pages go public (Q-007,
+Q-019; SRC-018, SRC-021).
 
 komy's answers that shape the scope (SRC-018, SRC-019): komy writes and
 approves all content; the SMS tip content rule applies; the academy reuses
@@ -42,7 +44,9 @@ preconditions are met; general advice only, with all measurements and
 building specifications kept in I-002; visits counted anonymously only (no
 cookies, no stored addresses, nothing identifying; a count per page per
 day); products, brands, prices and other sites may be named, never a
-group-buying supplier.
+group-buying supplier. The academy is mainly educational training videos
+that komy uploads to YouTube, plus written lessons and the reused SMS tips
+(Q-022, SRC-021).
 
 ## Current state and evidence
 - **No blog exists.** No blog page, model or address at the base SHA
@@ -60,6 +64,11 @@ group-buying supplier.
   later slice of the earlier initiative (SRC-006; confidence high).
 - **Farmers ask komy questions weekly** (SRC-015; confidence medium: the
   owner's own observation, no count or topic list).
+- **No videos and nothing from other sites.** Pages today are
+  self-contained, with inline styling and no script, and load nothing from
+  another site (SRC-022; confidence high). No explicit rule against
+  third-party services was found beyond the no-integration constraints
+  (SRC-009, SRC-012).
 - **No visit counting exists.** The base SHA has no analytics or page-visit
   counting; the only cookies are the sign-in session and form-protection
   cookies (SRC-017; confidence high).
@@ -123,7 +132,7 @@ resolved by komy's answers are kept with their resolution:
 4. **Housing content and the split.** Resolved: general advice only; all
    measurements and building specifications stay in I-002 (Q-014). Whether
    non-building quantities (for example feed per bird) are also excluded is
-   open (PQ-21).
+   open (Q-021).
 5. **Wording checks.** Content may name brands and sites (Q-016), but the
    no-fee and no-messaging-app checks scan all code and templates, so words
    such as "M-Pesa" or "WhatsApp" could fail the existing build checks
@@ -132,7 +141,7 @@ resolved by komy's answers are kept with their resolution:
    anonymous count per page per day; no cookies, no stored addresses
    (Q-015). The existing platform sets sign-in session and form-protection
    cookies (SRC-017); public pages must set none. Distinct "readers" (Q-007)
-   cannot be counted under this rule (PQ-19).
+   are not counted; komy chose page visits instead (Q-019).
 7. **Languages.** Resolved: English and Swahili (Q-010).
 8. **Link to group buying.** Resolved: pages link to group buying (Q-011);
    the link passes on nothing about the reader. Adding a link to the blog
@@ -140,9 +149,24 @@ resolved by komy's answers are kept with their resolution:
    `02-requirements.md`); it was not requested.
 9. **Going public before production launch.** Resolved: allowed (Q-012).
    The pages hold no reader data, but the group-buying link would lead to a
-   service not yet open to real farmers (PQ-20).
+   service not yet open to real farmers (Q-020).
 10. **Page weight.** Article pages with pictures may exceed the 100 KB
     first-load budget, which is report-only today (SRC-005).
+11. **YouTube and "nothing identifying".** komy hosts the academy videos on
+    YouTube (Q-022). A YouTube player inside a page loads from YouTube,
+    which then receives the reader's device address and may set cookies or
+    other storage. That may conflict with the Q-015 rule (PQ-23) and would
+    be the first outside service the public pages load (SRC-022).
+12. **Is YouTube an integration?** The stated constraints exclude payment,
+    SMS-provider, credit-bureau and messaging-app integrations (SRC-012);
+    whether YouTube falls outside them is open (PQ-24).
+13. **Video data cost.** A video is far larger than the 100 KB page budget;
+    farmers pay for phone data (PQ-25).
+14. **Video languages.** Every item must be in English and Swahili (Q-010);
+    how that applies to videos is open (PQ-26).
+15. **Content YouTube chooses.** YouTube may show other videos or adverts
+    around komy's video that the content rules would forbid (Q-008, Q-014,
+    Q-016).
 
 ## Affected users and stakeholders
 Full map in `01-stakeholders.md`. In short:
@@ -191,7 +215,9 @@ analyst's trigger re-check for the narrowed scope, for the record:
   content gives general advice only (Q-014) and follows the tip content rule
   (Q-008).
 - Customer data: removed by "no farmer details entered or kept"; confirmed
-  by the anonymous-count-only answer (Q-015).
+  by the anonymous-count-only answer (Q-015), **unless** a YouTube video
+  lets an outside service receive or keep reader information (PQ-23,
+  PQ-24); the sponsor may then want to revisit the profile.
 - Identity, payments, compliance, irreversible migration, blast radius: no
   new exposure identified for read-only public articles.
 Changing the profile is the sponsor's decision, not the analyst's.
@@ -216,7 +242,7 @@ Source: SRC-001, SRC-014, SRC-015
 ## OUTCOME-001 - Farmers find answers in the public blog and web academy
 Owning-gate: 1
 Links: GOAL-001
-Metric: Readers a month across the blog and web academy (Q-007, SRC-018), counted only from anonymous visit counts per page per day (Q-015); whether "readers" means page visits, and whether komy's own visits count, is open (PQ-19)
+Metric: Page visits a month across all blog and web academy pages, not counting komy's own visits, taken from the anonymous visit counts per page per day (Q-007, Q-015, Q-019; SRC-018, SRC-021)
 Baseline: 0 blog articles and 0 web academy pages published (no blog or web academy at the base SHA, SRC-007); farmers ask komy questions weekly, no count (SRC-015)
-Target: 100 readers a month within 3 months (Q-007, SRC-018); the start of the 3 months (assumed to be going public, not confirmed) and the counting are open (PQ-19); no overall deadline (SRC-016)
+Target: 100 page visits a month, over the first 3 months after the pages go public (Q-019, SRC-021); no overall deadline (SRC-016)
 Guardrail: The existing group-buying platform does not change: every test and build check that passes at base SHA caa931d8 still passes unchanged, and no group-buying page, SMS text or rule changes (SRC-001, SRC-012); no fee, payment or messaging-app integration appears (SRC-009); no reader details are entered or kept, and no cookie or address is stored (SRC-014, SRC-018); no item gives medicine, dose, diagnosis, measurements or building specifications (SRC-018, SRC-019)

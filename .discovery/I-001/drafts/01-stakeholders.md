@@ -10,7 +10,8 @@
 | Stakeholder | Interest | Affected how | Consulted how | Represented by |
 | --- | --- | --- | --- | --- |
 | Readers of the blog and web academy: any farmer in Kenya and the public, not signed in | unknown: not yet asked; komy reports they ask questions weekly (SRC-015, Q-017) | Primary users; read published content in English or Swahili; enter and leave no details; only anonymous visit counts (SRC-014, SRC-018) | not yet | unassigned (komy speaks as product-owner, not as a reader) |
-| komy as operator, sole author and approver, and support contact | stated by komy (SRC-001, SRC-014, SRC-018) | Writes and approves all content, checks the content rules, reads visit counts, withdraws wrong items (Q-008) | interview (lead session) | komy |
+| komy as operator, sole author and approver, and support contact | stated by komy (SRC-001, SRC-014, SRC-018) | Writes and approves all content, uploads training videos to YouTube, checks the content rules, reads visit counts, withdraws wrong items (Q-008, Q-022) | interview (lead session) | komy |
+| Video hosting service (YouTube) | not applicable: an outside service, not consulted | Hosts komy's training videos (Q-022); may receive information about readers who play them (PQ-23) | not applicable | not applicable |
 | Group-buying suppliers | unknown | Must never be named in content (Q-016); group buying is linked from the pages (Q-011) | not yet | unassigned |
 | Registered group-buying farmers | unknown | Must not be affected; may also read the pages; pages link to group buying but pass on nothing about the reader (Q-011) | not yet | unassigned |
 | Helpers, suppliers and pick-up points (existing parties) | unknown | Must not be affected; their pages and SMS stay as they are (SRC-001) | not yet | unassigned |
@@ -37,7 +38,9 @@ named.
 | --- | --- | --- |
 | Add-on | New pages added beside the existing platform; nothing existing changes | SRC-001 |
 | Blog | Public web pages of articles published by the platform | SRC-001, SRC-014 |
-| Web academy | Public learning pages on the web showing komy's approved SMS tips plus new lessons; how it differs from the blog is open (Q-017) | SRC-001, SRC-006, SRC-014, SRC-018 |
+| Web academy | Public learning pages on the web: mainly komy's training videos hosted on YouTube, plus written lessons and approved SMS tips | SRC-001, SRC-006, SRC-014, SRC-018, SRC-021 |
+| Training video | An educational video komy records and uploads to YouTube and adds to the academy | SRC-021 |
+| Embedded player | A YouTube video player shown inside a platform page, as opposed to a link that opens YouTube; whether either is used is open (PQ-23, PQ-24) | analyst's plain-language gloss |
 | SMS tips academy | The existing `apps/academy`: short bilingual tips komy writes and approves, sent by SMS weekly; switched off in Release 1 | SRC-006, SRC-013 |
 | Tip content rule | "General husbandry only: no medicine, vaccine product, dose or diagnosis, and health problems are referred to a registered vet or para-professional" | SRC-006 |
 | Reader details | Anything a reader would enter or the platform would keep about a reader, including cookies and addresses; none allowed | SRC-014, SRC-018 |
@@ -86,3 +89,5 @@ warning, and layer, broiler and kienyeji as plan types.
 | SRC-018 | Answers to Q-007 (100 readers a month within 3 months), Q-008 (komy writes and approves; tip content rule applies; reuse tips plus new lessons), Q-010 (English and Swahili), Q-011 (yes, link), Q-012 (yes, go public early), Q-015 (anonymous visit counts only: no cookies, no stored addresses, nothing identifying; per page per day), Q-016 (may name products, brands, prices, sites; never a group-buying supplier) | interview | 2026-11-27 | high | MANIFEST.md Questions; read-back confirmed by komy |
 | SRC-019 | Answer to Q-014: general advice only; all measurements and building specifications stay in I-002 (replaced an earlier "Yes, with the warning" after the consequence was explained) | interview | 2026-11-27 | high | MANIFEST.md Questions |
 | SRC-020 | apps/sms/catalogue.py at base SHA caa931d8: SMS tip stop line in English and Swahili | repository | 2026-11-27 | high | Every approved tip ends with this line |
+| SRC-021 | Answers to Q-019 (100 page visits a month across all blog and academy pages, komy's own visits not counted, first 3 months after going public) and Q-022 (academy mainly educational training videos; komy uploads; YouTube; also written lessons; reused SMS tips stay) | interview | 2026-11-27 | high | MANIFEST.md Questions |
+| SRC-022 | docs/evidence/first-load.md, first-load-slice-002.md, first-load-slice-003.md and docs/execution-plan.md at base SHA caa931d8 | repository | 2026-11-27 | high | Pages are self-contained server-rendered HTML with inline CSS and no script; nothing loaded from other sites |

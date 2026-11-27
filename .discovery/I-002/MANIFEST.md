@@ -33,8 +33,8 @@ Policy-receipt: komy | user-turn:2026-11-27/Q-023 b, Q-024 yes, Q-025 yes, I-002
 Policy-config-digest: sha256:70a1e411db96cd0912988eca4ddba1a4a3ce7e0ae677c6eb0efdeec98b0e5c76
 
 ## Repository
-Execution-repository: unset
-Base-sha: unset
+Execution-repository: https://github.com/solaeg-art/kenya-poultry
+Base-sha: caa931d839459d1e98657627053669b0752766c0
 Agent-toolkit-version: v1.0.2
 Agent-toolkit-commit: 2db06e7f2ed25721f86de3aa95561f166d9c67c8
 

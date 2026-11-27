@@ -18,11 +18,11 @@ Blocked-on: none
 Latest-handoff: Owner un-parked I-002 ('2. yes'; user-turn:2026-11-27/1. i upload the videos, youtube also there will be written lesson in the academy. yes 2. yes ; for this I-002 too, as for I-001 confirmed; q-019 100 page visits). Idea in the owner's words (user-turn:2026-11-27/what i need to do about the design of the poultry is to have a AI service): an AI service where the farmer adds the info he has (size of the area he needs to build on, money and other inputs) and the system prepares a design and plan for him to start, including the full roadmap by AI; preliminary plan first, fuller final design once the farmer confirms, with the not-responsible warning (Q-001). → next: business-analyst
 
 ## Profile
-Profile: unset
-Profile-triggers: unset
-Profile-rationale: unset
-Profile-receipt: none
-Framing-receipt: none
+Profile: sensitive
+Profile-triggers: safety,customer-data,compliance,security-privacy
+Profile-rationale: Analyst recommendation accepted by the sponsor: people may build from the plans (safety); farmers' details go to an AI service and may be kept (customer-data, security-privacy); the warning's legal standing and Kenyan building rules (compliance). sensitive_workflows=fail-closed: handoff authorization is refused until the project enables sensitive work; the sponsor was told this.
+Profile-receipt: komy | user-turn:2026-11-27/Sensitive. Yes; Q-025 none, Q-026 there will be videos in english and swahili
+Framing-receipt: komy | Yes (problem worth planning further) | user-turn:2026-11-27/Sensitive. Yes; Q-025 none, Q-026 there will be videos in english and swahili
 
 ## Data handling policy
 Allowed-providers: anthropic

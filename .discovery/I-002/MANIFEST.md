@@ -29,8 +29,8 @@ Allowed-providers: anthropic
 Prohibited-content: secrets,credentials,personal-data,payment-data,confidential-marked
 Redaction-rule: replace prohibited values with [REDACTED:<category>] before they reach model context or any artifact
 Compliance-frameworks: none
-Policy-receipt: none
-Policy-config-digest: none
+Policy-receipt: komy | user-turn:2026-11-27/Q-023 b, Q-024 yes, Q-025 yes, I-002 same defaults
+Policy-config-digest: sha256:70a1e411db96cd0912988eca4ddba1a4a3ce7e0ae677c6eb0efdeec98b0e5c76
 
 ## Repository
 Execution-repository: unset

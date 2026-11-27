@@ -210,10 +210,11 @@ resolved by komy's answers are kept with their resolution:
    firewall setup.sh turns on can record addresses of blocked visitors; and
    the hosting provider's logs are unchecked.
 7. **Languages.** Resolved: English and Swahili (Q-010).
-8. **Link to group buying.** Resolved: pages link to group buying (Q-011);
-   the link passes on nothing about the reader. Adding a link to the blog
-   from an existing group-buying page would change that page (CON-001 in
-   `02-requirements.md`); it was not requested.
+8. **Link to group buying.** Replaced: komy first asked for a link
+   (Q-011, Q-020); the pages now carry a plain-text "coming soon" note with
+   no link (Q-038). Adding a link to the blog from an existing group-buying
+   page would change that page (CON-001 in `02-requirements.md`); it was
+   not requested.
 9. **Going public before production launch.** Resolved: the blog and
    academy run on the Droplet test copy with real articles and videos
    before launch; the test-copy rule becomes "real articles allowed, still

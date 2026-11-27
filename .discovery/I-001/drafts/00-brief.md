@@ -43,7 +43,8 @@ approves all content; the SMS tip content rule applies; the academy reuses
 the SMS tips plus new lessons; pages in English and Swahili; pages link to
 group buying; pages may go public before the group-buying launch
 preconditions are met; general advice only, with all measurements and
-building specifications kept in I-002; visits counted anonymously only (no
+building specifications kept in I-002 (later narrowed by Q-021 to building
+measurements only; feed and water amounts allowed, SRC-026); visits counted anonymously only (no
 cookies, no stored addresses, nothing identifying; a count per page per
 day); products, brands, prices and other sites may be named, never a
 group-buying supplier. The academy is mainly educational training videos
@@ -133,7 +134,9 @@ SMS tip content is configuration that only komy changes, not farmer data
 data flow (SRC-014).
 
 **Deployment constraints.** Environments: local, staging, test, hosted
-staging and production. Every copy except production holds made-up data only;
+staging and production. Every copy except production holds made-up data only
+at the base SHA (komy changed this rule for blog and academy content on the
+Droplet test copy, Q-030);
 production waits for launch preconditions (LP-1 to LP-11) recorded through the
 earlier initiative (SRC-004, SRC-005, SRC-008). Every page response is sent
 with "do not store" caching except static files, and this would also apply
@@ -173,66 +176,66 @@ resolved by komy's answers are kept with their resolution:
    ZIMA.") and is cut to 3 SMS segments (SRC-006, SRC-020). How tip text is
    shown on the web without changing the SMS text is a Gate 3 matter.
 3. **Content rule.** Resolved: the tip content rule binds the blog and
-   academy (Q-008). Reused SMS tips were approved against that rule only,
-   not against the general-advice-only and supplier limits; whether they
-   are checked again before the web, and how one is kept off the web
-   without changing its SMS approval, is open (PQ-31, review 001 F-002).
-4. **Housing content and the split.** komy's answer: general advice
-   only; all measurements and building specifications stay in I-002
-   (Q-014). Whether "all measurements" also covers non-building quantities
-   (for example feed or water per bird, or a pack size) is open; the
-   analyst proposes Q-021 become blocking (review 001 F-004).
-5. **Wording checks.** Content may name brands and sites (Q-016), but the
-   no-fee and no-money-path checks scan every application Python file and
-   every page template, so words such as "fee", "M-Pesa" or "WhatsApp"
-   written into code or templates would fail the build; content kept as data
-   is not scanned. Where content lives is a Gate 3 matter (SRC-009). These
-   word lists are code rules, not content rules; whether komy wants them
-   applied to content is open (PQ-34). Whether articles may link to the
-   sites they name, and what links pass on, is open (PQ-36).
-6. **"No details kept" and measuring success.** Resolved in part: only an
-   anonymous count per page per day; no cookies, no stored addresses
-   (Q-015). The existing platform can set a session cookie, a
-   form-protection cookie and a messages cookie (SRC-017); blog and academy
-   pages must set none. The front page sets a form-protection cookie through
-   its sign-in form, so a reader who follows the group-buying link to it
-   would receive one; whether that is acceptable is open, proposed blocking
-   (Q-028). komy's own visits are those made while komy is signed in
-   (Q-019, SRC-024); komy's checks while signed out, crawlers, link
-   checkers and reloads would still count, so what a visit is stays open
-   (PQ-33). Distinct "readers" (Q-007) are not counted; komy chose page
-   visits instead (Q-019). Whether server, proxy, container or hosting logs
-   record reader addresses was not checked by the researcher; the
-   analyst's check of the deploy files found no access log turned on, but
-   defaults and the hosting provider are unchecked and production hosting
-   is not defined (SRC-025); whether the rule covers such logs is open
-   (PQ-32).
+   academy (Q-008). Reused SMS tips were approved against that rule only;
+   resolved: a tip appears on the web only when komy separately approves it
+   for the web, and withdrawing that approval leaves its SMS approval alone
+   (Q-031, SRC-026).
+4. **Housing content and the split.** Resolved: general advice only; only
+   building measurements and specifications are banned and stay in I-002;
+   feed and water amounts per bird are allowed (Q-014, Q-021; SRC-019,
+   SRC-026).
+5. **Wording checks.** Content may name brands and sites and link to them
+   (Q-016, Q-035), but the no-fee and no-money-path checks scan every
+   application Python file and every page template, so words such as "fee",
+   "M-Pesa" or "WhatsApp" written into code or templates would fail the
+   build; content kept as data is not scanned. Where content lives is a
+   Gate 3 matter (SRC-009). Whether komy wants the word lists applied to
+   content is open, non-blocking (Q-037). Outside links hide which page the
+   reader came from (Q-035).
+6. **"No details kept" and measuring success.** Only an anonymous count
+   per page per day; no cookies on blog and academy pages, no addresses in
+   application data (Q-015). The existing platform can set a session
+   cookie, a form-protection cookie and a messages cookie (SRC-017). The
+   "coming soon" link leads to the front page, which sets one
+   form-protection cookie; komy accepted this (Q-028). A visit is one page
+   opened by a real browser, not a search-engine robot, while komy is not
+   signed in; reloads within a few minutes do not count again (Q-019,
+   Q-033; the minutes are open, PQ-39). Technical logs with reader
+   addresses are allowed only if deleted within 7 days (Q-032). SRC-025
+   (low confidence on tool defaults) finds no access log turned on for the
+   web server or HTTPS front door. But container output is kept until the
+   container is removed unless rotation is set up; the settings' "kept 14
+   days by the host" has no matching setting in the deploy files; the
+   firewall setup.sh turns on can record addresses of blocked visitors; and
+   the hosting provider's logs are unchecked.
 7. **Languages.** Resolved: English and Swahili (Q-010).
 8. **Link to group buying.** Resolved: pages link to group buying (Q-011);
    the link passes on nothing about the reader. Adding a link to the blog
    from an existing group-buying page would change that page (CON-001 in
    `02-requirements.md`); it was not requested.
-9. **Going public before production launch.** Allowed (Q-012), but
-   production waits for LP-1 to LP-11 and every other copy must hold
-   made-up data only, so no copy is yet allowed to serve real content to
-   real readers. Which copy does, whether the preconditions or the made-up
-   data rule apply to it, and what the group-buying link does there are
-   open (PQ-30, Q-020; review 001 F-001).
-10. **Page weight and pictures.** Article pages with pictures may exceed
-    the 100 KB first-load budget, which is report-only today (SRC-005).
-    Whether the budget is pass or fail for the new pages, and whether
-    content may contain pictures at all, are open (PQ-37).
+9. **Going public before production launch.** Resolved in part: the
+   blog and academy run on the Droplet test copy with real articles and
+   videos before launch; the test-copy rule becomes "real articles allowed,
+   still no real personal data"; the link says "coming soon" (Q-030,
+   Q-020; SRC-026). Q-030 also says the test copy's "test sign-in" stays
+   password-protected, but at the base SHA only the test-phones page has a
+   password; the front page and sign-in are open (SRC-027). On a public
+   copy, a real farmer could type a real phone number into the open first
+   sign-in step, which keeps it in the session (SRC-017). Open, proposed
+   blocking (PQ-38). What happens after launch is open (PQ-40).
+10. **Page weight and pictures.** Resolved: pictures allowed, small and
+    compressed; the 100 KB first load is a pass/fail rule for the page
+    itself, with videos loading only on tap (Q-036).
 11. **YouTube and "nothing identifying".** Resolved: tap to load. The
     YouTube player appears only after the reader taps play, and nothing goes
     to YouTube before that (Q-023). After the tap, YouTube receives the
     reader's device address and may set cookies; komy chose this. It is the
-    first outside service the public pages load (SRC-022). Whether readers
-    are told this before tapping is open (PQ-35, review 001 F-008).
+    first outside service the public pages load (SRC-022). A short note
+    above each video tells readers this before they tap (Q-034).
 12. **Is YouTube an integration?** Resolved: YouTube videos are allowed on
     the academy pages and are not a banned integration; komy re-confirmed
-    this after read-back (Q-024, SRC-024). The confirmed wording names
-    academy pages only; whether blog posts may show YouTube videos is open
-    (Q-029).
+    this after read-back (Q-024, SRC-024). Blog posts may show YouTube
+    videos too, tap to load (Q-029).
 13. **Video data cost.** Resolved: video loads only on tap; no length limit
     (Q-025).
 14. **Video languages.** Resolved: videos in English and Swahili (Q-026);
@@ -265,35 +268,41 @@ SRC-012, SRC-014):
 - No farm planner, no farm plans, no building layouts or construction
   drawings (moved to I-002).
 - No farmer or reader details entered or kept.
-- No change to the SMS-first group-buying platform, its rules, its texts or
-  its existing tests (unless a later packet explicitly allows a test change).
+- No change to the existing platform's behaviour, pages, SMS texts, rules,
+  switches or tests (unless a later packet explicitly allows a test
+  change), except the test-copy rule komy changed (Q-030).
 - No fee, charge or subscription for readers or anyone else; the existing
   no-komy-fee rule stays.
 - No payment, SMS provider, credit-bureau or messaging-app integration.
-- No real personal data outside production; made-up data only in local,
-  staging and hosted-staging copies.
+- No real personal data outside production: farmer details, sign-ins and
+  group buying stay made-up on every other copy; real articles and videos
+  are allowed on the Droplet test copy (Q-030).
 - No copying or reproduction of the third-party TikTok images or their
   layout (SRC-011).
-- No measurements or building specifications in content: "all
-  measurements and building specifications stay in the farm planner"
-  (SRC-019); whether non-building quantities count is open (Q-021).
+- No building measurements or building specifications in content; they
+  stay in the farm planner; feed and water amounts are allowed (SRC-019,
+  SRC-026).
 - No medicine, vaccine product, dose or diagnosis in content (SRC-018).
 - No naming of group-buying suppliers in content (SRC-018).
-- No cookies, stored addresses or anything identifying about readers
-  (SRC-018).
+- No cookies on blog and academy pages, no reader addresses in
+  application data, no technical log with an address kept beyond 7 days,
+  nothing identifying about readers (SRC-018, SRC-026).
 
 ## Profile recommendation
 Decided by the sponsor: **standard**, triggers none, after narrowing scope to
 the blog and web academy only (SRC-014; recorded in MANIFEST.md Profile). The
 analyst's trigger re-check for the narrowed scope, for the record:
 - Safety: removed by excluding building plans; confirmed by the answers that
-  content gives general advice only (Q-014) and follows the tip content rule
-  (Q-008).
+  content gives no building measurements (Q-014, Q-021) and follows the tip
+  content rule (Q-008).
 - Customer data: removed by "no farmer details entered or kept"; confirmed
   by the anonymous-count-only answer (Q-015). The platform keeps nothing
   about readers; YouTube receives reader information only after a reader
-  chooses to tap play (Q-023). The sponsor may revisit the profile if that
-  is judged a customer-data exposure.
+  chooses to tap play, after a note (Q-023, Q-034); technical logs with
+  addresses last at most 7 days (Q-032). A public test copy with an open
+  sign-in step could take in real phone numbers (PQ-38, RISK-014). The
+  sponsor may revisit the profile if any of these is judged a customer-data
+  exposure.
 - Identity, payments, compliance, irreversible migration, blast radius: no
   new exposure identified for read-only public articles.
 Changing the profile is the sponsor's decision, not the analyst's.
@@ -318,7 +327,7 @@ Source: SRC-001, SRC-014, SRC-015
 ## OUTCOME-001 - Farmers find answers in the public blog and web academy
 Owning-gate: 1
 Links: GOAL-001
-Metric: Page visits a month across all blog and web academy pages, taken from the anonymous visit counts per page per day (Q-007, Q-015, Q-019; SRC-018, SRC-021, SRC-024); visits made while komy is signed in are not counted; what else counts as a visit (crawlers, checkers, reloads, error pages, taps on play, komy signed out) is unknown (PQ-33)
+Metric: Page visits a month across all blog and web academy pages, taken from the anonymous visit counts per page per day (Q-007, Q-015, Q-019; SRC-018, SRC-021, SRC-024). A visit is one page opened by a real browser, not a search-engine robot, while komy is not signed in; reloads within a few minutes do not count again (Q-033, SRC-026; minutes open, PQ-39)
 Baseline: 0 blog articles and 0 web academy pages published (no blog or web academy at the base SHA, SRC-007); farmers ask komy questions weekly, no count (SRC-015)
 Target: 100 page visits a month, over the first 3 months after the pages go public (Q-019; SRC-021, SRC-024); no overall deadline (SRC-016)
 Guardrail: The existing platform's behaviour, pages, SMS texts, rules, switches and tests do not change, and every test and build check that passes at base SHA caa931d8 still passes unchanged (SRC-001, SRC-012); no fee, payment or messaging-app integration appears (SRC-009); no reader details are entered or kept, and no cookie or address is stored (SRC-014, SRC-018); no item gives medicine, dose, diagnosis, measurements or building specifications (SRC-018, SRC-019)

@@ -106,6 +106,9 @@ Current-handoff: none
 | Q-035 | blocking | 2 | May blog and academy content link to outside websites, and what may such links pass on (for example which page the reader came from)? | data-owner | lead | Gate 2 | answered | yes hide: articles may link to outside websites, and those links hide which of our pages the reader came from | komy; user-turn:2026-11-27/1 a, 2 yes hide, 3 a, 4 a, 5 yes |
 | Q-036 | blocking | 2 | Is the 100 KB first-load page budget a pass/fail rule for these pages, and may articles and lessons contain pictures? | product-owner | lead | Gate 2 | answered | a: pictures allowed, small and compressed; the 100 KB first-load limit is a pass/fail rule for the page itself (videos load only on tap) | komy; user-turn:2026-11-27/1 a, 2 yes hide, 3 a, 4 a, 5 yes |
 | Q-037 | non-blocking | 2 | Should published content avoid words the built-in checks reject in code (for example 'fee', 'M-Pesa'), or should those checks not apply to published content? | product-owner | lead | Gate 2 | open | — | none |
+| Q-038 | blocking | 2 | On the now-public test copy only the test-phones page has a password; the front page and sign-in are open (correcting the lead's read-back of Q-030). Should the front page and sign-in get a password there? If so, where does the 'coming soon' link go? If not, a real farmer could type a real phone number into the open sign-in. | sponsor | lead | Gate 2 | open | — | none |
+| Q-039 | non-blocking | 2 | How many minutes is 'a few minutes' in the reload rule for counting visits? | product-owner | lead | Gate 2 | open | — | none |
+| Q-040 | non-blocking | 2 | After launch, do the pages move to production, and do the visit counts carry over? | sponsor | lead | Gate 2 | open | — | none |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |

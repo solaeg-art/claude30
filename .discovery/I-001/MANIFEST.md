@@ -10,12 +10,12 @@
 Initiative: I-001
 Title: Farm planner, blog and academy add-on for Kenyan poultry farmers
 Created: 2026-11-27T17:52:59Z
-Status: requirements-rework
-Current-owner: business-analyst
+Status: requirements-review
+Current-owner: independent-challenger
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: reviews/requirements-001.md CHANGES_REQUESTED: F-001..F-013 → next: business-analyst
+Latest-handoff: Requirements v002 frozen (sha256:599aebd3bdbdc78c51e8437d9ceded7fb7a2ac43b599c41ce56022cbf5bde57d) after rework of review 001; no blocking questions open → next: independent-challenger
 
 ## Profile
 Profile: standard
@@ -60,7 +60,8 @@ Current-handoff: none
 
 | Key | Type | Version | Hash | State |
 | --- | --- | --- | --- | --- |
-| requirements/v001 | requirements | v001 | sha256:1b4a738919fd7b4e4a6edbba2d898b9dfb87b5ad1d817ed65859b0e48fd7b850 | candidate |
+| requirements/v001 | requirements | v001 | sha256:1b4a738919fd7b4e4a6edbba2d898b9dfb87b5ad1d817ed65859b0e48fd7b850 | withdrawn |
+| requirements/v002 | requirements | v002 | sha256:599aebd3bdbdc78c51e8437d9ceded7fb7a2ac43b599c41ce56022cbf5bde57d | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -140,3 +141,4 @@ Coverage: not computed
 | 2026-11-27T17:53:04Z | intake | discovery | business-analyst | Requester confirmed restated idea (user-turn:2026-11-27/yes, web pages, any farmer in Kenya): free public web page where any farmer in Kenya enters what they have and what they want and gets a farm plan and building layout, plus a blog and a web-page academy, as an add-on leaving the SMS group-buying platform unchanged. |
 | 2026-11-27T22:28:28Z | discovery | requirements-review | independent-challenger | Requirements v001 frozen (sha256:1b4a738919fd7b4e4a6edbba2d898b9dfb87b5ad1d817ed65859b0e48fd7b850); analyst marked ready; no blocking questions open |
 | 2026-11-27T22:32:04Z | requirements-review | requirements-rework | business-analyst | reviews/requirements-001.md CHANGES_REQUESTED: F-001..F-013 |
+| 2026-11-27T23:28:42Z | requirements-rework | requirements-review | independent-challenger | Requirements v002 frozen (sha256:599aebd3bdbdc78c51e8437d9ceded7fb7a2ac43b599c41ce56022cbf5bde57d) after rework of review 001; no blocking questions open |

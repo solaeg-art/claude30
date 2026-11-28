@@ -149,6 +149,7 @@ Current-handoff: none
 | Q-067 | blocking | 2 | Confirm (a) 'removing a must' means FR-006 withdrawal of a published item is a must-have; (b) the Swahili for 'Group buying coming soon' (test copies only) is 'Ununuzi wa pamoja unakuja hivi karibuni'. | product-owner | lead | Gate 2 approval | answered | yes, yes: (a) removing a published item (FR-006) is a must-have; (b) 'Ununuzi wa pamoja unakuja hivi karibuni' | komy; user-turn:2026-11-28/yes, yes |
 | Q-068 | non-blocking | 3 | Can the platform's launch date be fixed in advance (DEC-009)? | product-owner | lead | Gate 3 | answered | No: the launch date isn't fixed in advance (DEC-009 Option B chosen) | komy; user-turn:2026-11-28/follow all recommendations; DEC-009 B because the date isn't fixed; Swahili first |
 | Q-069 | non-blocking | 3 | Which language should the 'Learn' link open first: English or Swahili (DEC-008)? | product-owner | lead | Gate 3 | answered | Swahili first | komy; user-turn:2026-11-28/follow all recommendations; DEC-009 B because the date isn't fixed; Swahili first |
+| Q-070 | non-blocking | 4 | Confirm the design choices: (a) the video play step counts as a page opening; (b) on production, reader pages stay hidden until the launch-day setting is set. | product-owner | lead | Gate 4 approval | open | — | none |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |

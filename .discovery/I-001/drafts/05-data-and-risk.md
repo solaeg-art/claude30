@@ -6,20 +6,20 @@
 > capacity through `pex.sh risk accept` before design approval; agents never
 > accept risk. Governing decisions: DEC-001 to DEC-010 (decided). Gate 2
 > risks RISK-001 to RISK-019 keep their treatments; the risks below are new
-> at design time. OPEN-1 to OPEN-4 are defined in `04-system-design.md` and
-> are komy's to decide.
+> at design time. komy's answers Q-070 to Q-073 (MANIFEST.md) are applied
+> throughout.
 
 ## Data concepts and ownership
 | Concept | Identifier | Relationships and states | Source of truth | Owning capacity |
 | --- | --- | --- | --- | --- |
-| Item (article, lesson, video entry) | random id | kind; placement; English and Swahili titles and texts (DEC-010 marks), or video id, title, description, language; content fingerprint over everything readers see (pictures included under OPEN-3 "yes"); withdrawn flag; published when an approval's fingerprint equals the current one and it is not withdrawn | Platform database | product-owner |
+| Item (article, lesson, video entry) | random id | kind; placement; English and Swahili titles and texts (DEC-010 marks), or video id, title, description, language; content fingerprint over everything readers see (pictures included, Q-071); withdrawn flag; published when an approval's fingerprint equals the current one and it is not withdrawn | Platform database | product-owner |
 | Picture | random id | belongs to one item; re-encoded bytes, format, size, caption per language; no original kept | Platform database (DEC-007) | data-owner |
 | Approval record | random id | one per approval of an item; four confirmations, fingerprint approved, time, komy's account id | Platform database | product-owner |
 | Web-tip approval | random id | links one existing SMS tip; four confirmations; fingerprint of the tip's two texts at approval; withdrawn flag; shown only while the fingerprint still matches (DEC-002) | Platform database | product-owner |
 | Daily count | page key + day | page key is a list, an item or the privacy note; Africa/Nairobi day; a number only | Platform database (DEC-003) | data-owner |
 | Launch-day setting | one record per copy | unset or a date; komy only, audited (DEC-009) | Each copy's database | product-owner |
 | Recorded launch date for seeds | code constant | empty until launch; filled by a release after launch (ADR-009) | Code | product-owner |
-| Fixed wordings catalogue | key + language | link wordings, video note, privacy note, labels (DEC-008); approval step OPEN-4 | Code | product-owner |
+| Fixed wordings catalogue | key + language | link wordings, video note, privacy note, labels (DEC-008); approved by komy as one list in chat before launch, recorded (Q-072) | Code | product-owner |
 | Supplier names (read, not stored) | existing party id | current supplier parties' organisation and contact names; read at approval, shown to komy only | Existing parties records | data-owner |
 | Audit events and alert emails | existing | content actions write events with record ids; withdrawals and deletions also send komy the existing alert email with item code and title | Existing event log; komy's mailbox | data-owner |
 
@@ -127,7 +127,7 @@ exit cost: pictures export to files or object storage with a one-off script
 | Learning which article a reader read through an outside link | No referrer (FR-013) |
 | Naming a supplier in a web tip, a caption or a link address | Supplier check on those fields (F-001) |
 | Naming a supplier with a spelling variant | komy's confirmation (FR-005); RISK-008 stays |
-| Adding a person's picture to an already approved item | Picture changes alter the fingerprint (OPEN-3 "yes") or the picture stays unpublished (OPEN-3 "no"); never public without a covering confirmation |
+| Adding a person's picture to an already approved item | Picture changes alter the fingerprint and clear approval (Q-071); never public without a covering confirmation |
 | Reaching a withdrawn person's picture by its address | "Picture access" rule (VER-106) |
 | Sending "TIPS OFF" from the web | The stop line is not shown (ADR-002) |
 
@@ -161,13 +161,10 @@ would be a specialist consultation the lead can request.
 | Restore republishes withdrawn items | Restore runbook step | Harmful item public again | Re-application from alert emails (VER-107) |
 | Sign-in codes stop (RISK-019) | komy cannot sign in | Publishing and withdrawal wait | FR-017 guide |
 
-## Effect of OPEN-2 on RISK-005 and VER-011 (F-015)
-If the play step counts (OPEN-2 "yes"), a reader who opens a video page and
-taps play adds 2 visits to that item, so the monthly total overstates
-readers more than RISK-005 says; the sponsor reads the target knowing this.
-VER-011's scripted expectation is then "one per page opening plus one per
-play step"; if it does not count, "one per page opening; play steps add
-nothing". The building team implements whichever komy decides at Q-070.
+## Play step and VER-011 (F-015)
+komy decided the play step is not counted; only the first opening of a page
+counts (Q-070). RISK-005 is therefore unchanged by videos. VER-011's
+scripted expectation: one count per page opening; play steps add nothing.
 
 ## RISK-101 - YouTube changes or refuses the privacy-enhanced embed
 Owning-gate: 4
@@ -187,7 +184,7 @@ Verification: VER-002, VER-104
 Statement: Caddy and gunicorn runtime and error output can carry client addresses even without access logs (SRC-025), so the 7-day promise rests on time-limited retention; the journal settings or the daily vacuum could stop working, or the unknown production host may not offer time-limited retention of application output.
 Likelihood: medium
 Impact: medium
-Treatment: reduce: journald log driver with 5-day retention, daily files and a daily vacuum timer, firewall logging off, oldest-entry status checked by VER-104 and the day-8 inspection; a host without time-limited retention is not chosen (Deployment)
+Treatment: reduce: journald log driver with 5-day retention, daily files and a daily vacuum timer, firewall logging off, oldest-entry status checked by VER-104 and the day-8 inspection; a host without time-limited deletion of our own application logs cannot be chosen (Q-073)
 Acceptance-owner: risk-owner
 Residual: yes
 
@@ -209,7 +206,7 @@ Verification: VER-103
 Statement: Each running copy needs the setting; after launch, a running test copy that nobody updates keeps showing "Group buying coming soon" until its operator sets the date, breaking FR-009's "every copy"; rebuilt copies are covered once the recorded launch date is released.
 Likelihood: medium
 Impact: low
-Treatment: reduce: seeds leave it unset before launch; on launch day komy sets production; within a day the building team releases the recorded launch date for seeds and the operator of each running test copy sets it (komy from the tablet where komy can sign in); VER-103 checks each copy after launch
+Treatment: reduce: seeds leave it unset before launch; on launch day komy sets production, which also makes the production pages public (Q-070); within a day the building team releases the recorded launch date for seeds and the operator of each running test copy sets it (komy from the tablet where komy can sign in); VER-103 checks each copy after launch
 Acceptance-owner: risk-owner
 Residual: yes
 
@@ -274,7 +271,7 @@ Evidence-owner: tester (building team)
 ## VER-103 - Launch-day setting drives the wording on every copy
 Owning-gate: 4
 Links: FR-009, BR-001
-Method: automated test with a controlled clock: unset or a future date shows the coming-soon wordings; from the date, the Join wordings; only komy can change the setting and each change writes an event; the seed leaves it unset while the recorded launch date is empty and sets it from that date once released; after launch, a recorded check on each running copy that it shows the Join wordings; if OPEN-1 is decided "hide", also that production reader pages answer not found until the date
+Method: automated test with a controlled clock: unset or a future date shows the coming-soon wordings; from the date, the Join wordings; only komy can change the setting and each change writes an event; the seed leaves it unset while the recorded launch date is empty and sets it from that date once released; after launch, a recorded check on each running copy that it shows the Join wordings; with production settings, that reader pages and pictures answer like a missing address until the setting is set and its date reached, and are served from then (Q-070)
 Environment: test environment; each running copy after launch
 Evidence-owner: tester (building team); product-owner for production
 
@@ -309,6 +306,13 @@ Evidence-owner: tester (building team)
 ## VER-108 - Approval binds to what komy saw
 Owning-gate: 4
 Links: FR-004, FR-005
-Method: automated test that approval is refused when the item's fingerprint changed after the approval page was opened; that any text, video field or placement change takes an approved item off the public pages; under OPEN-3 "yes", that adding, replacing or removing a picture does too (under "no", that a newly added picture is not served until a new approval); and that changing a tip's text clears its web approval while an SMS approval action does not
+Method: automated test that approval is refused when the item's fingerprint changed after the approval page was opened; that any text, video field or placement change takes an approved item off the public pages; that adding, replacing or removing a picture does too (Q-071); and that changing a tip's text clears its web approval while an SMS approval action does not
 Environment: test environment
 Evidence-owner: tester (building team)
+
+## VER-109 - Fixed reader wordings match the list komy approved
+Owning-gate: 4
+Links: FR-009, FR-012, FR-014
+Method: before launch the developer sends komy every catalogue wording in English and Swahili as one versioned list; komy's approval in chat is recorded with the list's version (Q-072); an automated test compares the catalogue with the approved list and fails on any difference
+Environment: test environment; the approval record
+Evidence-owner: product-owner for the approval; tester (building team) for the comparison

@@ -16,14 +16,16 @@
 > blog article, written lesson or training video entry; "web tip" is an SMS
 > tip approved for the web.
 >
-> **Open for komy (not decided by this design).** OPEN-1 (Q-070, F-004):
-> whether production hides reader pages until launch day. OPEN-2 (Q-070,
-> F-015): whether the play step counts as a page opening. OPEN-3 (F-003):
-> whether adding, replacing or removing a picture, or changing a video's
-> fields or the placement, clears approval; this design proposes "yes" as
-> the safe default. OPEN-4 (F-013): how komy approves the fixed reader
-> wordings held in code. Where the design depends on one, it says so and
-> shows both outcomes.
+> **komy's answers to the design-001 open points (recorded in MANIFEST.md).**
+> Q-070 (F-004, F-015): production hides the reader pages until komy sets
+> the launch-day setting, as a safety net consistent with the launch
+> definition (Q-057); tapping play does not count as a second visit, only
+> the first opening counts. Q-071 (F-003): adding, replacing or removing a
+> picture, or changing a video, clears approval. Q-072 (F-013): before
+> launch the developer sends komy all fixed reader wordings, English and
+> Swahili, as one list; komy approves in chat and the approval is recorded.
+> Q-073: a production host must allow time-limited deletion of our own
+> application logs, or it cannot be chosen.
 
 ## System context
 Actors: readers in Kenya who are not signed in; signed-in parties (helper,
@@ -103,9 +105,8 @@ condition for any production host:
   5.
 - Server disk snapshots, if the host offers them: kept 7 days or less, or
   not used (database backups are separate).
-- A production host that cannot provide time-limited retention of
-  application output we control does not meet CON-006 and must not be
-  chosen; its own logs (network, load balancer) are disclosed (FR-014).
+- A production host that cannot provide time-limited deletion of our own
+  application logs does not meet CON-006 and cannot be chosen (Q-073); its own logs (network, load balancer) are disclosed (FR-014).
 Test copies hold made-up content only (CON-004).
 
 ## Trust boundaries
@@ -169,8 +170,8 @@ From the repository at caa931d8:
    is written.
 4. **Counting.** See ADR-003. Counted: GETs (not HEAD) of reader list pages,
    item pages and the privacy note, whose user agent is not on the robot
-   list, from a session whose role is not komy. The play step is counted or
-   not depending on OPEN-2. One counter row per page key and Africa/Nairobi
+   list, from a session whose role is not komy. The play step is not
+   counted: only the first opening of the page counts (Q-070). One counter row per page key and Africa/Nairobi
    day, language-neutral, one upsert. A failed counter write is logged as a
    warning naming only the page key (no reader data) and does not fail the
    page (F-012).
@@ -202,8 +203,10 @@ From the repository at caa931d8:
 8. **Launch day.** komy sets the launch-day setting on a copy (ADR-009).
    Before that day the link reads "Group buying coming soon" /
    "Ununuzi wa pamoja unakuja hivi karibuni"; from that day "Join group
-   buying" / "Jiunge na ununuzi wa pamoja" (FR-009). OPEN-1: whether
-   production also hides reader pages until that day (see ADR-009).
+   buying" / "Jiunge na ununuzi wa pamoja" (FR-009). On production only
+   (identified by the platform's existing environment setting, which the
+   deploy settings set, not komy), reader pages and pictures answer like a
+   missing address until that day is set and reached (Q-070, ADR-009).
 
 ```mermaid
 sequenceDiagram
@@ -224,19 +227,16 @@ sequenceDiagram
 ## Approval and publication
 - **Content fingerprint.** Each item carries a fingerprint computed from
   everything a reader sees: kind, placement, both titles and texts, video
-  id, video title, description and language, and, under OPEN-3's proposed
-  "yes", the list of its pictures (ids and a hash of each picture's bytes)
+  id, video title, description and language, and the list of its pictures (ids and a hash of each picture's bytes)
   and their captions. It is recomputed in the same transaction as any
   change to the item or its pictures.
 - **Published** means: an approval record exists whose fingerprint equals
-  the item's current fingerprint, the item is not withdrawn, and (only if
-  OPEN-1 is decided "hide") the copy's launch day has been reached. "Edit
-  clears approval" (FR-004) is exactly "the fingerprint changed"; under
-  OPEN-3 "yes", adding, replacing or removing a picture, or changing any
-  video field or the placement, is an edit. If komy decides "no" for
-  pictures, the fingerprint omits pictures and a new picture is not public
-  until the item is approved again with it, so no picture is ever public
-  without a consent confirmation that covered it (FR-015).
+  the item's current fingerprint, the item is not withdrawn, and, on
+  production, the launch day has been set and reached (Q-070). "Edit
+  clears approval" (FR-004) is exactly "the fingerprint changed"; adding,
+  replacing or removing a picture, or changing any video field or the
+  placement, is an edit (Q-071), so no picture is ever public without a
+  consent confirmation that covered it (FR-015).
 - **Supplier check fields (F-001).** The check runs on: articles and
   lessons, both titles, both texts including link text and the host name of
   each link address, and picture captions; video entries, title,
@@ -252,7 +252,7 @@ sequenceDiagram
 A picture is returned to a reader only if it belongs to an item that is
 published at that moment and the picture was part of the item when it was last approved (ADR-011);
 every other picture address (draft, withdrawn, approval cleared, deleted,
-not yet launched where OPEN-1 applies, unknown id) answers exactly like a
+on production before launch day, unknown id) answers exactly like a
 missing address. komy sees all pictures through a komy-only back-office
 address. Verified by VER-106.
 
@@ -273,7 +273,7 @@ weight check (VER-102).
 | Edit after approval | — | Fingerprint changes in the same transaction; readers see the old version until commit, then nothing |
 | Picture upload | Corrupt, too large, too many pixels, unsupported | Refused; nothing stored; komy re-uploads |
 | Play step | YouTube refuses or unreachable | YouTube's own error in the player; written content still shows (RISK-012) |
-| Launch-day setting | Missing or wrong on a copy | Wrong wording on that copy (RISK-104) |
+| Launch-day setting | Missing or wrong on a copy | Wrong wording on that copy; on production the pages stay hidden until komy sets it (Q-070, RISK-104) |
 | Tip texts changed after web approval | — | Fingerprint differs, web tip not shown; no write into the tips table |
 | Restore | Withdrawals, clearings and deletions after the restore point are lost | Restore step below; RISK-108 |
 
@@ -308,7 +308,7 @@ setting, menu tab and "Learn" link, log retention settings; (2) pictures;
 (3) videos (after SPIKE-001); (4) web tips. Test copies show made-up items
 only. Before launch: the sign-in recovery guide (FR-017) is delivered and
 practised once (VER-017); VER-016 finds the host's log period; komy
-approves the fixed wordings (OPEN-4). On launch day komy sets the
+approves the fixed wordings as one list in chat (Q-072). On launch day komy sets the
 launch-day setting on production, then enters and approves the real items
 prepared on komy's own device (Q-055).
 
@@ -338,8 +338,12 @@ period. Cost owner: sponsor; added running cost is negligible.
 
 ## Fixed wordings and the privacy note's host period (F-013)
 Reader wordings (link wordings, FR-012 video note, FR-014 privacy note,
-labels) live in the two-language catalogue in code (DEC-008). How komy
-approves them is OPEN-4. Whatever komy decides, the path for the host's log
+labels) live in the two-language catalogue in code (DEC-008). Approval
+(Q-072): before launch the developer sends komy every catalogue wording,
+English and Swahili, as one list; komy approves in chat; the lead records
+the approval with the list's version; the release ships exactly that list,
+and a test compares the catalogue with it (VER-109). A later wording change
+repeats the step. The path for the host's log
 period is: VER-016's result (before launch) is written into the catalogue in
 a release, shown to komy on a test copy, and live on production from that
 release; until then the catalogue carries Q-061's plain sentence, which is
@@ -388,7 +392,7 @@ the building team, within the ADRs:
 - The play-step marker, the fingerprint's hash function, the pagination
   marker.
 - Reader page layout and styling within NFR-001.
-- Back-office labels and error messages (reader-facing wordings: OPEN-4).
+- Back-office labels and error messages (reader-facing wordings are approved by komy, Q-072).
 - Whole-word or substring supplier matching, as long as VER-012's examples
   are refused.
 
@@ -410,8 +414,8 @@ the building team, within the ADRs:
 | --- | --- |
 | F-001 | Flow 6 now refuses web approval when either web text names a supplier or is empty; "Approval and publication" lists the fields the supplier check reads per kind; Lineage and quality updated; ADR-002 |
 | F-002 | ADR-005 makes time-limited retention the load-bearing control: journald log driver for every container, journal kept 5 days with daily files and a daily vacuum timer, firewall logging off, snapshots 7 days or less; "no address written" is a secondary aim, not a claim; VER-104 checks the age limit is configured and the status file; SPIKE-003 covers Caddy and gunicorn error output; RISK-102 restated |
-| F-003 | Content fingerprint defines "edit"; picture and video changes count under OPEN-3's proposed "yes", left open for komy; VER-108 |
-| F-004 | Production hiding is no longer designed in; it is OPEN-1 (Q-070) for komy, with both outcomes shown in ADR-009 and how production is identified |
+| F-003 | Content fingerprint defines "edit"; picture and video changes clear approval (komy, Q-071); VER-108 |
+| F-004 | komy decided production hides reader pages and pictures until the launch-day setting is set and reached (Q-070); ADR-009 states how production is identified (existing environment setting from the deploy settings); VER-103 |
 | F-005 | ADR-009 states the rule per phase (seed unset before launch; after launch the date is recorded in code for seeds and set on each running copy); RISK-104 and VER-103 updated |
 | F-006 | Lists paginated at 10 text-only entries; VER-105 |
 | F-007 | ADR-006: a per-view in-memory upload handler with a 15 MB cap, shared settings unchanged; pixel caps and memory expectation stated; SPIKE-002 measures |
@@ -420,7 +424,7 @@ the building team, within the ADRs:
 | F-010 | "Existing logging and access rules" states the repository facts and the rules for reader views and the supplier read |
 | F-011 | Approval carries the fingerprint shown and is refused if it changed; web tips use a fingerprint of both texts instead of the change time |
 | F-012 | Warning log on counter-write failure; zero-count days marked |
-| F-013 | OPEN-4 for komy; the host-period path is stated |
+| F-013 | komy approves all fixed wordings as one list in chat before launch, recorded (Q-072); VER-109; the host-period path is stated |
 | F-014 | ADR-007 records why no-store is kept for pictures |
-| F-015 | OPEN-2 (Q-070) for komy; RISK-005 note and VER-011 expectations for both outcomes in `05-data-and-risk.md` |
+| F-015 | komy decided the play step is not counted (Q-070); VER-011 expectation stated in `05-data-and-risk.md` |
 | F-016 | ADR path corrected; menu change described as behaviour; size estimate removed |

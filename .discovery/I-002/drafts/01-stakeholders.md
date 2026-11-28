@@ -9,17 +9,17 @@
 ## Stakeholder map
 | Stakeholder | Interest | Affected how | Consulted how | Represented by |
 | --- | --- | --- | --- | --- |
-| Farmers in Kenya using the planner page, not signed in | unknown: not yet asked; komy reports farmers ask weekly (SRC-006, PQ-08) | Primary users; enter land size, money and other inputs; receive a preliminary plan, then a final design and roadmap after confirming; act on it at their own risk under the warning (SRC-001, SRC-002) | not yet | unassigned (komy speaks as product-owner, not as a farmer) |
-| komy as operator, rule owner and support contact | stated by komy (SRC-001, SRC-002) | Runs the service, pays its running cost (PQ-06), owns the plan rules (Q-002), answers farmers when a plan is wrong or fails | interview (lead session) | komy |
-| Builders and contractors (fundis) who build from a plan | unknown | Read and build from plans; structural detail depends on PQ-03 | not yet | unassigned |
-| Workers and family on farms built from plans | unknown | Work inside the structures; affected if a structure, ventilation or layout fails (PQ-03) | not yet | unassigned |
+| Farmers in Kenya using the planner page, not signed in | unknown: not yet asked; komy reports farmers ask weekly (SRC-006, Q-014) | Primary users; enter land size, money and other inputs; receive a preliminary plan, then a final design and roadmap after confirming; act on it at their own risk under the warning (SRC-001, SRC-002) | not yet | unassigned (komy speaks as product-owner, not as a farmer) |
+| komy as operator, rule owner and support contact | stated by komy (SRC-001, SRC-002) | Runs the service, pays its running cost (Q-012), owns the plan rules (Q-002), answers farmers when a plan is wrong or fails | interview (lead session) | komy |
+| Builders and contractors (fundis) who build from a plan | unknown | Read and build from plans; structural detail depends on Q-009 | not yet | unassigned |
+| Workers and family on farms built from plans | unknown | Work inside the structures; affected if a structure, ventilation or layout fails (Q-009) | not yet | unassigned |
 | Neighbours of farms built from plans | unknown | Affected by siting, manure and smell (SRC-005); rules open (Q-004) | not yet | unassigned |
 | Birds housed under a plan (welfare) | not applicable: represented through rules | Density, ventilation and water needs set by plan rules (Q-002) | not applicable | unassigned (no welfare specialist named) |
-| Registered vets and para-professionals | unknown | The existing tip rule refers health problems to them; whether the roadmap does too is open (SRC-013, PQ-05) | not yet | unassigned |
+| Registered vets and para-professionals | unknown | The existing tip rule refers health problems to them; whether the roadmap does too is open (SRC-013, Q-011) | not yet | unassigned |
 | Building, livestock-housing and veterinary specialists who would check plan rules | unknown | Would supply or check dimensions, densities, ventilation, water (Q-002) | not yet | unassigned |
-| Legal reviewer for the warning and data handling | unknown | Would advise whether the warning protects the platform and which Kenyan rules apply (Q-004, PQ-10) | not yet | unassigned |
+| Legal reviewer for the warning and data handling | unknown | Would advise whether the warning protects the platform and which Kenyan rules apply (Q-004, Q-016) | not yet | unassigned |
 | Kenyan authorities for building approval, environment, livestock and data protection | not applicable: regulators, not consulted | May require approvals or set rules plans must respect (Q-004) | not applicable | not applicable |
-| AI service provider | not applicable: an outside service, not chosen | Would receive farmer inputs to prepare plans, if allowed (PQ-01); choice is Gate 3 | not applicable | not applicable |
+| AI service provider | not applicable: an outside service, not chosen | Would receive farmer inputs to prepare plans, if allowed (Q-007); choice is Gate 3 | not applicable | not applicable |
 | Third-party creator of the 14 TikTok reference images | not applicable: not consulted | Owns the images komy used as inspiration; never reproduced (SRC-007) | not applicable | not applicable |
 | Registered group-buying farmers, helpers, suppliers and pick-up points | unknown | Must not be affected; their pages, SMS and rules stay as they are (SRC-001) | not yet | unassigned |
 | Building team (planner, builder, reviewer, tester agents) | receive an approved packet | Execute the Now slice later; handoff refused while sensitive work is fail-closed (`pex.config`) | through the execution handoff | komy as delivery-rep |
@@ -27,11 +27,11 @@
 ## Decision rights
 | Capacity | Decision scope | Human | Authority confirmed |
 | --- | --- | --- | --- |
-| sponsor | whether the planner is worth doing, priority, go/no-go, running-cost budget (PQ-06), profile | komy | user-turn:2026-11-27/"for this I-002 too, as for I-001 confirmed" (SRC-003) |
+| sponsor | whether the planner is worth doing, priority, go/no-go, running-cost budget (Q-012), profile | komy | user-turn:2026-11-27/"for this I-002 too, as for I-001 confirmed" (SRC-003) |
 | product-owner | scope, plan contents, inputs collected, requirement and slice approval, handoff authorization | komy | same receipt (SRC-003) |
 | architect | system boundaries and technology choices, including any AI provider at Gate 3 | komy | same receipt (SRC-003) |
-| data-owner | which farmer inputs may be collected, kept, sent to an AI service, and for how long (Q-003, PQ-01, PQ-04) | komy | same receipt (SRC-003) |
-| risk-owner | whether remaining safety, legal and wrong-plan risks are acceptable (Q-004, PQ-03) | komy | same receipt (SRC-003) |
+| data-owner | which farmer inputs may be collected, kept, sent to an AI service, and for how long (Q-003, Q-007, Q-010) | komy | same receipt (SRC-003) |
+| risk-owner | whether remaining safety, legal and wrong-plan risks are acceptable (Q-004, Q-009) | komy | same receipt (SRC-003) |
 | delivery-rep | whether slices are feasible to execute | komy | same receipt (SRC-003) |
 
 Data handling policy: project defaults confirmed by komy for I-002 (SRC-004):
@@ -45,16 +45,16 @@ named. No specialist consultation is recorded.
 | Farm planner | The free public AI page where a farmer enters what he has and receives a plan | SRC-001 |
 | Farmer inputs | What the farmer enters: the area he can build on, his money, and other inputs; the full list is open (Q-005) | SRC-001 |
 | Preliminary plan | The first, rough design and plan shown after the farmer enters his inputs | SRC-002 |
-| Confirm | The farmer saying yes to his preliminary plan so the final design can follow; how he returns is open (Q-003, PQ-04) | SRC-002 |
+| Confirm | The farmer saying yes to his preliminary plan so the final design can follow; how he returns is open (Q-003, Q-010) | SRC-002 |
 | Final design | The fuller design prepared after the farmer confirms; contents open (Q-005) | SRC-002 |
-| Roadmap | The step-by-step path to start, prepared by AI; contents open (Q-005, PQ-05) | SRC-001 |
+| Roadmap | The step-by-step path to start, prepared by AI; contents open (Q-005, Q-011) | SRC-001 |
 | Warning | The message on every plan: the platform is "not responsible for any failures in the implementation"; exact wording and legal standing open (Q-004) | SRC-002 |
 | Plan rules | Checked facts a plan must respect, such as house dimensions, bird densities, ventilation and water needs; source open (Q-002) | SRC-005 |
-| Structural parts | Parts of a building that carry weight: foundations, posts, roof, walls; whether plans cover them is open (PQ-03) | analyst's plain-language gloss |
+| Structural parts | Parts of a building that carry weight: foundations, posts, roof, walls; whether plans cover them is open (Q-009) | analyst's plain-language gloss |
 | Biosecurity entry | The controlled way into a poultry house that keeps disease out, named in earlier framing | SRC-005 |
 | Fundi | A local builder or craftsman | SRC-005 |
 | Layer, broiler, kienyeji | Egg-laying hens, meat chickens, and improved indigenous chickens; which the planner covers is open (Q-006) | SRC-011, Q-006 |
-| AI service | An outside computer service that writes text or works things out from what it is given; which one and what it may decide are open (PQ-01, PQ-02) | analyst's plain-language gloss |
+| AI service | An outside computer service that writes text or works things out from what it is given; which one and what it may decide are open (Q-007, Q-008) | analyst's plain-language gloss |
 | Add-on | New pages beside the existing platform; nothing existing changes | SRC-001 |
 | Group buying | The existing SMS-first service where helpers place joint orders of feed and other items for farmers | SRC-009 |
 | Made-up data | Invented people, numbers and farms used in every copy except production | SRC-008, SRC-009 |
@@ -69,13 +69,13 @@ named. No specialist consultation is recorded.
 | SRC-003 | Capacities receipt for I-002: "for this I-002 too, as for I-001 confirmed" | interview | 2026-11-27 | high | MANIFEST.md Capacities |
 | SRC-004 | Data handling policy receipt: "I-002 same defaults" | interview | 2026-11-27 | high | MANIFEST.md Data handling policy; governs planning artifacts and model use |
 | SRC-005 | I-001 drafts, "Moved to I-002" sections of `00-brief.md` and `01-stakeholders.md`, and the sponsor's split recorded there (I-001 SRC-014) | document | 2026-11-27 | medium | Earlier analyst framing; plan-content list (house, stores, water, manure shed, biosecurity entry, cages, ventilation, dimensioned floor plan) came from the original idea, not re-confirmed for I-002 |
-| SRC-006 | I-001 Q-006 answer "Farmers ask me weekly", given before the split to "who struggles today without such plans" (I-001 SRC-015) | interview | 2026-11-27 | medium | No count, no topic list (PQ-08) |
+| SRC-006 | I-001 Q-006 answer "Farmers ask me weekly", given before the split to "who struggles today without such plans" (I-001 SRC-015) | interview | 2026-11-27 | medium | No count, no topic list (Q-014) |
 | SRC-007 | 14 TikTok images of a 1,500-layer house concept, 30 m x 10 m, from a third-party poultry-farm account, shown by the owner (I-001 SRC-011) | web | 2026-11-27 | low | Inspiration only; third-party content; never copied or reproduced; not a source of plan rules; account handle not repeated here |
 | SRC-008 | Lead's dispatch constraints and project CLAUDE.md: made-up data only outside production, no real personal data, no SMS-provider, payment, credit-bureau or messaging-app integration, existing tests unchanged unless a packet allows it, owner non-technical on a tablet | document | 2026-11-27 | high | Constraints, not stakeholder wishes |
 | SRC-009 | README.md and docs/execution-plan.md at base SHA caa931d8: stack, worker, stand-ins, environments, launch preconditions LP-1 to LP-11, 100 KB report-only budget | repository | 2026-11-27 | high | Plan of an earlier initiative; binds the existing platform |
 | SRC-010 | apps/core/buildchecks.py at base SHA caa931d8: policy-module reads, no-fee words, money-path and messaging-app words, bilingual SMS catalogue | repository | 2026-11-27 | high | Checks scan all code and templates |
 | SRC-011 | apps/farmers/models.py and registration.py at base SHA caa931d8: farmer fields (county, location, segment broiler/layer/kienyeji, flock size, language, retain-until), notice versions with lawful basis, 500-bird broiler pilot limit | repository | 2026-11-27 | high | Group-buying registration, not the planner |
 | SRC-012 | config/urls.py, apps/web/urls.py, config/settings/base.py and the file tree at base SHA caa931d8: public routes (front, sign-in, terms, health, SMS webhook), everything else behind sign-in, 14-day session cookie; no planner, plan or design feature | repository | 2026-11-27 | high | |
-| SRC-013 | apps/academy/services.py at base SHA caa931d8: tip content rule "General husbandry only: no medicine, vaccine product, dose or diagnosis, and health problems are referred to a registered vet or para-professional" | repository | 2026-11-27 | high | Binds SMS tips; binding on the planner is open (PQ-05) |
+| SRC-013 | apps/academy/services.py at base SHA caa931d8: tip content rule "General husbandry only: no medicine, vaccine product, dose or diagnosis, and health problems are referred to a registered vet or para-professional" | repository | 2026-11-27 | high | Binds SMS tips; binding on the planner is open (Q-011) |
 | SRC-014 | apps/privacy (rights, deletion, retention, support) and apps/core/retention.py at base SHA caa931d8 | repository | 2026-11-27 | high | Existing privacy regime for registered parties |
 | SRC-015 | requirements.txt and a search of apps and config at base SHA caa931d8 for AI libraries and outbound web clients | repository | 2026-11-27 | high | Dependencies: Django, django-otp, gunicorn, psycopg, pytest, pytest-django, qrcode; no AI or outbound web client found |

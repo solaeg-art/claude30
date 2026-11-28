@@ -6,7 +6,7 @@
 > not create edges.
 >
 > Status: **ready for requirements review (pass 007).** Reviews 003 to 006 are
-> addressed below; Q-061 and Q-062 are answered (SRC-038). No blocking
+> addressed below; Q-061 is answered (SRC-038) and Q-062 was reopened and replaced (SRC-039). No blocking
 > question remains. komy reframed again, with read-back
 > confirmation (SRC-031). Q-030 is now option b: the blog and academy are
 > built inside the main platform as a new menu tab, one website. They go
@@ -26,7 +26,7 @@
 > non-blocking.
 >
 > F-029: the lead will read back each "all suggestions" answer (Q-042 to
-> Q-049, Q-053 to Q-055, Q-056 to Q-059, Q-060, Q-061 and Q-062, as they now stand below) to komy one at a time at the Gate 2
+> Q-049, Q-053 to Q-055, Q-056 to Q-059, Q-060, Q-061 and Q-062 (as replaced), as they now stand below) to komy one at a time at the Gate 2
 > approval. Every `Priority` value, every RISK `Treatment`, FR-004's
 > re-approval-after-edit rule and NFR-004's "0 bytes before tap" measure
 > are the analyst's proposals; komy decides them at that approval. Q-019
@@ -95,14 +95,14 @@
 | F-037 | The "no Kenyan host can" trigger and the analyst's precedence wording are gone. One rule everywhere: our own logs 7 days, always; the hosting company's own logs, the real period stated in the privacy note. BR-002's oracle, CON-006, NFR-003, VER-016, the brief's non-goal and the glossary carry the same rule | Q-058 option a (SRC-037) |
 | F-038 | FR-009: the wording follows launch day on every copy; before launch day every copy, test copies included, shows "Group buying coming soon"; from launch day every copy shows "Join group buying". komy sets the Swahili wording of both at the Gate 2 approval. Stakeholder rows and brief item 8 updated | Q-056 (SRC-035) |
 | F-039 | SRC-035 and SRC-036 register rows match their records (medium, evidence exists); SRC-036's provenance stated as above; the brief's non-goal now repeats CON-004's list | none (wording) |
-| F-040 | New exception row and RISK-019: if sign-in codes stop arriving, Q-060 points komy to the back-office recovery runbook, but that runbook covers a lost phone or authenticator, not an SMS outage (SRC-036, SRC-037); publishing and withdrawal then wait for SMS, or komy does the host-console step with step-by-step help from a Claude session | Q-060 (SRC-037), Q-062 (SRC-038) |
+| F-040 | New exception row and RISK-019: if sign-in codes stop arriving, Q-060 points komy to the back-office recovery runbook, but that runbook covers a lost phone or authenticator, not an SMS outage (SRC-036, SRC-037); publishing and withdrawal then wait for SMS, or komy does the host-console step alone from a guide written before launch | Q-060 (SRC-037), Q-062 (SRC-039) |
 
 ## Rework of review 006
 | Finding | What changed | Still open |
 | --- | --- | --- |
 | F-041 | BR-002, target process step 5, the brief's conflict 6 and profile reasoning, and the F-031 row now say: our own logs 7 days; the hosting company's own logs keep addresses for the host's own period, which we do not control; the profile reasoning names this for the sponsor at approval | Q-061 (SRC-038) |
 | F-042 | FR-014, VER-016, BR-002's oracle, CON-006 and the host-logs exception row: the privacy note says plainly "Our hosting company may keep visitor addresses in its own logs; we do not control how long"; the pages still go public whatever VER-016 finds | Q-061 (SRC-038) |
-| F-043 | RISK-006 and the F-040 row no longer say the runbook covers an SMS outage; Q-060 to Q-062 added to the read-back list; during an SMS outage komy does the host-console step with step-by-step help from a Claude session (RISK-019, SMS exception row) | Q-062 (SRC-038) |
+| F-043 | RISK-006 and the F-040 row no longer say the runbook covers an SMS outage; Q-060 to Q-062 added to the read-back list; during an SMS outage komy does the host-console step alone from a step-by-step guide a Claude session writes before launch, with nothing from the real server shown to a Claude session (RISK-019, SMS exception row) | Q-062 as replaced (SRC-039) |
 | F-044 | SRC-037 register row matches its record (medium, record exists). Every register row was checked against its evidence record: confidence matches for SRC-001 to SRC-037, and no row claims a missing record | none |
 
 ## Open items
@@ -222,7 +222,7 @@
 | Search engines or komy (signed out) open the pages | Robots are not counted; komy's signed-out visits and every reload are (Q-033) | None; RISK-005 |
 | Our own technical logs keep reader addresses longer than 7 days | The Q-032 promise and the privacy note are broken (RISK-013) | komy, as platform operator, applies the platform-wide log settings (Q-054) |
 | The hosting company keeps its own logs with reader addresses | Allowed; not a launch condition (Q-058); the pages go public anyway (Q-061) | The privacy note says plainly "Our hosting company may keep visitor addresses in its own logs; we do not control how long" (Q-061, FR-014) |
-| Sign-in codes stop arriving (SMS outage), so komy cannot sign in to publish or withdraw | A wrong item stays public until komy is back in (RISK-019) | The recovery runbook Q-060 points to covers a lost phone or authenticator, not SMS codes failing (SRC-036, SRC-037). komy does the technical host-console step with step-by-step help from a Claude session, as for the Droplet set-up (Q-062), or waits for SMS to return |
+| Sign-in codes stop arriving (SMS outage), so komy cannot sign in to publish or withdraw | A wrong item stays public until komy is back in (RISK-019) | The recovery runbook Q-060 points to covers a lost phone or authenticator, not SMS codes failing (SRC-036, SRC-037). komy waits for SMS to return, or does the technical host-console step: komy follows, alone, a step-by-step guide that a Claude session writes before launch; nothing from the real server is shown to a Claude session, and if stuck komy describes the problem in komy's own words, never pasting server output (Q-062 as replaced; data policy) |
 | The platform is restored after a fault | Blog and academy content, web approvals and visit counts come back with the rest of the platform (Q-046) | The platform's existing restore runbook (recovery point 1 hour, SRC-032) |
 | A picture shows a recognisable person who has not agreed | komy does not publish it (Q-047) | komy crops or replaces the picture; location data is removed automatically either way |
 | Visit counting fails for a day | That day's counts are missing | komy judges the target on the days counted |
@@ -747,7 +747,7 @@ Residual: yes
 Owning-gate: 2
 Links: BR-003
 Verification: VER-003
-Statement: With komy writing, approving and watching everything alone (SRC-003, SRC-018), a wrong or outdated item (for example an old price) may stay public until komy notices; how fast is open (Q-018). If sign-in codes stop arriving, komy cannot withdraw it until SMS works again or a host-console step lets komy in; the recovery runbook Q-060 points to does not cover an SMS outage (SRC-036, SRC-037), and komy does that step with step-by-step help from a Claude session (Q-062).
+Statement: With komy writing, approving and watching everything alone (SRC-003, SRC-018), a wrong or outdated item (for example an old price) may stay public until komy notices; how fast is open (Q-018). If sign-in codes stop arriving, komy cannot withdraw it until SMS works again or a host-console step lets komy in; the recovery runbook Q-060 points to does not cover an SMS outage (SRC-036, SRC-037), and for that step, komy follows, alone, a step-by-step guide that a Claude session writes before launch; nothing from the real server is shown to a Claude session, and if stuck komy describes the problem in komy's own words, never pasting server output (Q-062 as replaced; data policy).
 Likelihood: medium
 Impact: medium
 Treatment: proposed reduce: withdrawal (FR-006) and the Q-018 answer; not confirmed by komy; acceptance is the risk-owner's decision
@@ -868,10 +868,10 @@ Residual: yes
 Owning-gate: 2
 Links: BR-003, FR-006
 Verification: VER-003
-Statement: komy's back-office sign-in starts with a code sent by SMS (SRC-036). If codes stop arriving, the recovery runbook komy is pointed to (Q-060) covers only a lost phone or authenticator (SRC-037). So publishing, and withdrawing a wrong or harmful item, wait until SMS works again or need a technical host-console step that komy, working from a tablet, may not be able to do. komy does that step with step-by-step help from a Claude session, as for the Droplet set-up (Q-062).
+Statement: komy's back-office sign-in starts with a code sent by SMS (SRC-036). If codes stop arriving, the recovery runbook komy is pointed to (Q-060) covers only a lost phone or authenticator (SRC-037). So publishing, and withdrawing a wrong or harmful item, wait until SMS works again or need a technical host-console step that komy, working from a tablet, may not be able to do. For that step, komy follows, alone, a step-by-step guide that a Claude session writes before launch; nothing from the real server is shown to a Claude session, and if stuck komy describes the problem in komy's own words, never pasting server output (Q-062 as replaced; data policy).
 Likelihood: medium
 Impact: medium
-Treatment: proposed accept: wait for SMS to return, or komy does the host-console step with step-by-step help from a Claude session (Q-062); for komy as risk-owner to accept or refuse at the Gate 2 approval
+Treatment: proposed accept: wait for SMS to return, or komy does the host-console step alone from the pre-written guide (Q-062); a pre-launch check that the guide exists is proposed in VER-003; for komy as risk-owner to accept or refuse at the Gate 2 approval
 Acceptance-owner: risk-owner
 Residual: yes
 
@@ -889,7 +889,7 @@ Evidence-owner: tester (building team)
 
 ## VER-003 - Unapproved, edited and withdrawn items are not public
 Owning-gate: 2
-Method: automated test covering draft, approved, edited-after-approval and withdrawn items, and tips withdrawn from the web; test that writing, approving and withdrawing are possible only for komy's account after its second factor, and that every other role is refused
+Method: automated test covering draft, approved, edited-after-approval and withdrawn items, and tips withdrawn from the web; test that writing, approving and withdrawing are possible only for komy's account after its second factor, and that every other role is refused; before launch, inspection that the sign-in-recovery guide for an SMS outage exists and needs no server output to be shared
 Environment: test environment with made-up content
 Evidence-owner: tester (building team)
 

@@ -318,7 +318,7 @@ analyst's trigger re-check for the narrowed scope, for the record:
   reader sign-in, so no reader can enter personal data (Q-030 option 3).
   Pictures show people only with their agreement and carry no location
   data (Q-047). Whether existing privacy handling covers the site is open,
-  non-blocking (PQ-51). The
+  non-blocking (Q-051). The
   sponsor may revisit the profile if any of these is judged a customer-data
   exposure.
 - Identity, payments, compliance, irreversible migration, blast radius: no

@@ -9,8 +9,8 @@
 > every question raised by review 002 under the option 3 framing (Q-042 to
 > Q-049, SRC-030; Q-030 option 3 and Q-033, SRC-029). Q-020, Q-028, Q-038,
 > Q-039 and Q-041 are closed as moot. No blocking question remains. The
-> open questions (Q-017, Q-018, Q-027, Q-037, Q-040 and the proposed PQ-50
-> and PQ-51) are non-blocking. Q-019 and Q-024 were re-confirmed after
+> open questions (Q-017, Q-018, Q-027, Q-037, Q-040 and the proposed Q-050
+> and Q-051) are non-blocking. Q-019 and Q-024 were re-confirmed after
 > read-back (SRC-024); their earlier recorded answers survive only in the
 > planning repository's history (commit fb77912). Every `Priority` value,
 > every RISK `Treatment`, FR-004's re-approval-after-edit rule and NFR-004's
@@ -51,14 +51,14 @@
 | F-019 | NFR-005, RISK-016, exception row: articles, lessons, web approvals and visit counts survive a rebuild, with a weekly backup | Q-046 (SRC-030) |
 | F-020 | The brief's OUTCOME-001 guardrail bans building measurements only, matching Q-021 | none |
 | F-021 | SRC-028 register row corrected. The lead is asked to record in MANIFEST.md that Q-019 and Q-024 were reopened; Q-020, Q-028, Q-038, Q-039 and Q-041 are now closed as moot, each quoting its earlier answer | The lead, through pex.sh (outside the analyst's authority) |
-| F-022 | FR-015, CON-004, RISK-017: recognisable people only with their agreement; hidden location data removed from photos automatically | Q-047 (SRC-030); how agreement is recorded is open, PQ-50 (non-blocking) |
-| F-023 | FR-012, FR-014: a short privacy note on the 7-day logs and no cookies; the YouTube note also says YouTube learns which page the reader is on | Q-048 (SRC-030); whether existing privacy handling covers the site is open, PQ-51 (non-blocking) |
+| F-022 | FR-015, CON-004, RISK-017: recognisable people only with their agreement; hidden location data removed from photos automatically | Q-047 (SRC-030); how agreement is recorded is open, Q-050 (non-blocking) |
+| F-023 | FR-012, FR-014: a short privacy note on the 7-day logs, no site cookies for readers and YouTube's cookies after a tap; the YouTube note also says YouTube learns which page the reader is on | Q-048 (SRC-030); whether existing privacy handling covers the site is open, Q-051 (non-blocking) |
 
 ## Open items
 | Question | Class | Blocks | What stays unknown until answered |
 | --- | --- | --- | --- |
-| PQ-50 (proposed) recording people's agreement | non-blocking (data-owner) | FR-015 | Q-047 allows recognisable people only if they agreed. Is the agreement recorded, and if so where, given the public blog site holds no personal data? |
-| PQ-51 (proposed) privacy handling for the public blog site | non-blocking (data-owner) | BR-002, FR-014 | Do the platform's existing rights-request and breach-register procedures also cover the public blog site and its 7-day logs, or does the site need its own? |
+| Q-050 recording people's agreement | non-blocking (data-owner) | FR-015 | Q-047 allows recognisable people only if they agreed. Is the agreement recorded, and if so where, given the public blog site holds no personal data? |
+| Q-051 privacy handling for the public blog site | non-blocking (data-owner) | BR-002, FR-014 | Do the platform's existing rights-request and breach-register procedures also cover the public blog site and its 7-day logs, or does the site need its own? |
 | Q-040 after launch | non-blocking (sponsor) | BR-001, VER-011 | When the platform launches, does the public blog site stay separate or move into the platform, and do the visit counts carry over? |
 | Q-037 build-check word lists for content | non-blocking (product-owner) | BR-006, VER-012 | Should published content also avoid the code-level no-fee and no-money-path words, although Q-016 allows them? |
 | Q-017 weekly topics, today's answers, blog vs academy | non-blocking | FR-002 | What the first content covers; how videos, lessons and tips are grouped or ordered |
@@ -114,8 +114,9 @@
    and reads (Q-030 option 3, SRC-029). Each page carries a plain-text note,
    "Group buying coming soon", with no link (Q-049). A short privacy note
    says readers' internet addresses may be kept in logs for up to 7 days
-   and that no cookies are used (Q-048). The reader enters nothing; pages
-   set no cookie; the site stores no reader address; technical logs that
+   and that the site sets no cookies for readers (Q-048), and that YouTube may
+   set its own once a reader taps play. The reader enters nothing; pages
+   set no cookie for readers; the site stores no reader address; technical logs that
    include addresses are deleted within 7 days, on a host chosen to allow
    this (Q-032, Q-045); visits are counted anonymously, per page per day
    (Q-015). Outside links hide which page the reader came from (Q-035).
@@ -181,17 +182,17 @@ Open-questions: Q-040
 ## BR-002 - No reader details are entered or kept; visits are counted anonymously only
 Owning-gate: 2
 Links: OUTCOME-001
-Statement: No reader enters any details. Public blog site pages set no cookie, and the site stores no reader address and nothing that identifies a reader; the only thing it keeps about reading is an anonymous count of visits per page per day. Short-term technical logs that include readers' internet addresses are allowed only if deleted within 7 days. This covers every log that could hold one: the site's own output, web-server and proxy logs, firewall and other host logs, and logs kept by the hosting provider. The host is chosen so that readers' addresses are kept 7 days or less or such logs can be turned off (Q-045, CON-006). A short privacy note tells readers this and that no cookies are used (Q-048, FR-014). Nothing is sent to YouTube unless the reader taps play on a video. Outside links hide which page the reader came from. Pictures show recognisable people only if they agreed, and hidden location data is removed from photos (Q-047, FR-015).
+Statement: No reader enters any details. Public blog site pages set no cookie for readers (komy's publishing sign-in, Q-042, needs a cookie in komy's browser only; YouTube may set its own after a reader taps play, Q-023), and the site stores no reader address and nothing that identifies a reader; the only thing it keeps about reading is an anonymous count of visits per page per day. Short-term technical logs that include readers' internet addresses are allowed only if deleted within 7 days. This covers every log that could hold one: the site's own output, web-server and proxy logs, firewall and other host logs, and logs kept by the hosting provider. The host is chosen so that readers' addresses are kept 7 days or less or such logs can be turned off (Q-045, CON-006). A short privacy note tells readers this and that no cookies are used (Q-048, FR-014). Nothing is sent to YouTube unless the reader taps play on a video. Outside links hide which page the reader came from. Pictures show recognisable people only if they agreed, and hidden location data is removed from photos (Q-047, FR-015).
 Source: SRC-014, SRC-018 (Q-015), SRC-023 (Q-023), SRC-026 (Q-032, Q-035), SRC-029, SRC-030 (Q-045, Q-047, Q-048); how the deletion is done is a Gate 3 matter
 Rationale: The sponsor removed the customer-data trigger by excluding reader details; the data-owner allowed anonymous counts and short-lived technical logs.
 Owner: data-owner
 Priority: must
 Consequence-of-omission: Reader data would become personal data under the existing privacy rules and would reopen the profile decision; or success could not be measured.
 Example: A reader reads three articles and leaves; afterwards the site holds only the three pages' visit counts for that day, and 8 days later no log komy controls holds that reader's address.
-Acceptance-oracle: After scripted visits: the only new site data is per-page per-day counts; no page set a cookie; no site data holds a visitor's address; no log on the site or its host holds a visitor's address 7 days after the visit; before a reader taps play, no request goes to YouTube; following an outside link sends no referring page.
+Acceptance-oracle: After scripted visits by readers, who are never signed in: the only new site data is per-page per-day counts; no response to a reader set a cookie; komy's sign-in cookie is set only after komy signs in; no site data holds a visitor's address; no log on the site or its host holds a visitor's address 7 days after the visit; before a reader taps play, no request goes to YouTube; following an outside link sends no referring page.
 Assumptions: none
 Dependencies: none
-Open-questions: PQ-51 (proposed)
+Open-questions: Q-051
 
 ## BR-003 - Only content komy has approved is public
 Owning-gate: 2
@@ -290,14 +291,14 @@ Open-questions: Q-017
 Owning-gate: 2
 Links: BR-002
 Verification: VER-002
-Statement: Blog and academy pages offer no form, comment box, sign-up or contact field; their responses set no cookie; the platform stores no reader address or other identifying value; video pages contact YouTube only after the reader taps play.
+Statement: Blog and academy pages offer no form, comment box, sign-up or contact field; their responses to readers set no cookie (only komy's signed-in browser holds the publishing sign-in cookie, Q-042); the platform stores no reader address or other identifying value; video pages contact YouTube only after the reader taps play.
 Source: SRC-014, SRC-017, SRC-018 (Q-015), SRC-023 (Q-023)
 Rationale: Implements "no farmer details entered or kept" as komy defined it. The platform can set three kinds of cookie today (SRC-017); how the new pages avoid them is a Gate 3 matter.
 Owner: data-owner
 Priority: must
 Consequence-of-omission: Reader details could be entered or kept.
 Example: Given any blog or academy page, when a visitor with no session opens it, then the response sets no cookie and the page contains no input field.
-Acceptance-oracle: Inspection of every public blog and academy page finds zero input fields; responses to a visitor with no session carry zero cookies of any kind, including the session, form-protection and messages cookies the platform can set today (SRC-017); after scripted visits, no stored value contains the visitor's address; a video page makes no request to YouTube until play is tapped.
+Acceptance-oracle: Inspection of every public blog and academy page finds zero input fields; responses to a reader (a visitor who has not signed in as komy) carry zero cookies of any kind, including the session, form-protection and messages cookies the platform can set today (SRC-017); after scripted visits, no stored value contains the visitor's address; a video page makes no request to YouTube until play is tapped.
 Assumptions: none
 Dependencies: none
 Open-questions: none
@@ -466,17 +467,17 @@ Open-questions: none
 Owning-gate: 2
 Links: BR-002
 Verification: VER-002
-Statement: The public blog site shows a short privacy note, in English and Swahili, saying that readers' internet addresses may be kept in logs for up to 7 days and that no cookies are used.
-Source: SRC-030 (Q-048)
-Rationale: Readers are told the one trace their visit leaves.
+Statement: The public blog site shows a short privacy note, in English and Swahili, saying that readers' internet addresses may be kept in logs for up to 7 days, that the site sets no cookies for readers, and that YouTube may set its own cookies once a reader taps play on a video. komy's own publishing sign-in uses a cookie in komy's browser only, which does not concern readers.
+Source: SRC-030 (Q-048), SRC-023 (Q-023), SRC-030 (Q-042)
+Rationale: Readers are told the trace their visit leaves; Q-048's "no cookies are used" is stated precisely here (site cookies for readers: none; komy's sign-in: komy only; YouTube: after a tap), without changing the decision.
 Owner: data-owner
 Priority: must
 Consequence-of-omission: Readers would not know their address is kept briefly.
-Example: The note reads, for example, "We use no cookies. Our technical logs may keep your internet address for up to 7 days." Final wording is komy's at approval.
-Acceptance-oracle: The note can be reached from every public page, in both languages, and states the 7-day limit and that no cookies are used.
+Example: The note reads, for example, "This site sets no cookies for readers. Our technical logs may keep your internet address for up to 7 days. If you tap play on a video, YouTube may set its own cookies." Final wording is komy's at approval.
+Acceptance-oracle: The note can be reached from every public page, in both languages, and states the 7-day limit, that the site sets no cookies for readers, and that YouTube may set its own after a tap.
 Assumptions: none
 Dependencies: none
-Open-questions: PQ-51 (proposed)
+Open-questions: Q-051
 
 ## FR-015 - Pictures: people only with agreement; location data removed
 Owning-gate: 2
@@ -489,10 +490,10 @@ Owner: data-owner
 Priority: must
 Consequence-of-omission: A person's face or the exact place of a farm could be published.
 Example: Given komy uploads a photo taken on the tablet with its location recorded, when the photo is published, then the published file carries no location data.
-Acceptance-oracle: No published picture file carries location data; approval of an item with pictures includes komy's confirmation that every recognisable person agreed; how agreement is recorded is open (PQ-50).
+Acceptance-oracle: No published picture file carries location data; approval of an item with pictures includes komy's confirmation that every recognisable person agreed; how agreement is recorded is open (Q-050).
 Assumptions: none
 Dependencies: FR-005
-Open-questions: PQ-50 (proposed)
+Open-questions: Q-050
 
 ## FR-016 - Group-buying supplier list in the back office
 Owning-gate: 2
@@ -567,7 +568,7 @@ Source: SRC-018 (Q-015), SRC-026 (Q-032), SRC-029, SRC-030 (Q-045)
 Owner: data-owner
 Priority: must
 Scenario: 100 scripted visits from 10 different made-up addresses (source) read blog and academy pages (stimulus) on a copy of the public blog site holding made-up content (environment) across the site, its stored data, its own output, web-server and proxy logs, firewall and other host logs, and the hosting provider's logs (artifact); the pages are served and counted (response).
-Measure: 0 cookies of any kind set on any page; 0 occurrences of any of the 10 addresses in site data; 0 occurrences in any log on the site or its host 7 days after the run, including addresses of visitors a firewall blocked; 0 requests to YouTube before play is tapped; stored counts equal to the browser openings under the FR-010 definition (100 if none is by a robot or while signed in as komy)
+Measure: 0 cookies of any kind set by the site on any response to a reader (komy's sign-in cookie appears only in a browser signed in as komy; cookies YouTube sets after a tap are outside this count); 0 occurrences of any of the 10 addresses in site data; 0 occurrences in any log on the site or its host 7 days after the run, including addresses of visitors a firewall blocked; 0 requests to YouTube before play is tapped; stored counts equal to the browser openings under the FR-010 definition (100 if none is by a robot or while signed in as komy)
 Verification-method: automated test plus inspection of stored data on the day of the run and of logs on day 8
 
 ## CON-001 - Existing behaviour, pages, texts, rules, switches and tests do not change
@@ -819,7 +820,7 @@ Evidence-owner: tester (building team)
 
 ## VER-002 - No reader input, no cookies, nothing identifying kept
 Owning-gate: 2
-Method: inspection of every public blog and academy page for input fields; automated test of the NFR-003 scenario (session, form-protection, messages and any other cookies; stored addresses; count totals); inspection on day 8, for the scripted addresses, of container output, web-server and proxy logs, the host's firewall and other host logs, and what the hosting provider keeps (by the provider's documentation or support answer where the logs cannot be read); automated test that outside links send no referring page (FR-013); check that the platform's test copies hold made-up data only and no blog or academy content; automated test that published picture files carry no location data (FR-015); check that the privacy note (FR-014) is reachable from every page in both languages; inspection that the chosen host meets CON-006, by its settings or documentation
+Method: inspection of every public blog and academy page for input fields; automated test of the NFR-003 scenario (no session, form-protection, messages or other site cookie on any reader response, and the publishing sign-in cookie only after komy signs in; stored addresses; count totals); inspection on day 8, for the scripted addresses, of container output, web-server and proxy logs, the host's firewall and other host logs, and what the hosting provider keeps (by the provider's documentation or support answer where the logs cannot be read); automated test that outside links send no referring page (FR-013); check that the platform's test copies hold made-up data only and no blog or academy content; automated test that published picture files carry no location data (FR-015); check that the privacy note (FR-014) is reachable from every page in both languages; inspection that the chosen host meets CON-006, by its settings or documentation
 Environment: test environment and the public blog site
 Evidence-owner: tester (building team)
 

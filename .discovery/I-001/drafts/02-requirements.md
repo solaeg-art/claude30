@@ -5,9 +5,10 @@
 > `Links` and `Verification` take comma-separated exact ids. Prose mentions do
 > not create edges.
 >
-> Status: **ready for requirements review (pass 005).** Requirements reviews 003
-> (F-024 to F-029) and 004 (F-030 to F-035; owner answers Q-056 to Q-059,
-> SRC-035) are addressed below. komy reframed again, with read-back
+> Status: **ready for requirements review (pass 006).** Requirements reviews 003
+> (F-024 to F-029), 004 (F-030 to F-035; owner answers Q-056 to Q-059,
+> SRC-035) and 005 (F-036 to F-040; owner answers Q-045, Q-058 and Q-060
+> reopened or new, SRC-037) are addressed below. komy reframed again, with read-back
 > confirmation (SRC-031). Q-030 is now option b: the blog and academy are
 > built inside the main platform as a new menu tab, one website. They go
 > public only when the platform launches; until then, test copies show
@@ -46,7 +47,7 @@
 | Q-042 password plus authenticator code on the separate site | Simpler: komy uses the platform's existing back-office sign-in, unchanged: a code sent to komy's phone plus an authenticator code (SRC-036). Q-042's recorded "a password plus an authenticator code, like the back office today" described the back office inaccurately; the decision (komy only, second factor, no one else) is unchanged | SRC-031, SRC-036 |
 | Q-043 tips copied in by hand | Moot: tips are in the same platform; Q-031's separate web approval still applies; the row's wording is superseded by this table | SRC-031; RISK-018 removed |
 | Q-044 supplier list kept in the separate site's back office | Simpler: the check uses the platform's real group-buying supplier records (supplier parties); the row's wording is superseded by this table | SRC-031, SRC-032; FR-016 rewritten |
-| Q-045 choose a host keeping addresses 7 days or less | Moot as a host choice: the pages use the platform's host (Kenya for production). The Q-032 7-day rule still applies; a platform-wide log-settings change is allowed for it (Q-054) | SRC-031, SRC-033; CON-006 rewritten |
+| Q-045 choose a host keeping addresses 7 days or less | Replaced via Q-058 option a: no host-choice requirement on the hosting company's own logs; our own logs 7 days; the privacy note states the host's real period | SRC-037; CON-006 rewritten |
 | Q-046 survive a rebuild, weekly backup | Simpler: covered by the platform's existing backups (recovery point 1 hour, 30-day window; targets, with the production drill waiting for LP-11) and its quarterly restore drill, provided they include the new content and counts | SRC-031, SRC-032; NFR-005 rewritten |
 | Q-035 outside links hide the referring page | Still applies | Nothing about it depends on where the pages run |
 | Q-036 small pictures; 100 KB pass/fail | Still applies, to the new pages only; existing pages keep the report-only budget | CON-001 |
@@ -60,8 +61,9 @@
 | Q-041 machine addresses behind the test-copy password | Still moot (closed) | No new password on any test copy; its closing referred to option 3 and holds unchanged under option b |
 | Q-056 link wording from launch day | New: from launch day the link says "Join group buying"; on test copies before launch it says "Group buying coming soon" | SRC-035 |
 | Q-057 what "launch" is | New: the day komy switches the real platform on for real farmers, after the launch preconditions are met; the pages go public and the 3-month window starts that day | SRC-035 |
-| Q-058 host logs on the production host | New: a host meeting 7 days is a launch condition. Precedence: Q-032's 7-day deletion and Q-045's 7-day host requirement are the general rule; Q-058's fallback (the privacy note states the host's real period) applies only to the hosting provider's own logs, and only if no Kenyan host can meet 7 days; the platform's own logs always stay 7 days or less | SRC-035 |
+| Q-058 host logs on the production host | Replaced by option a (simplify): our own logs are deleted within 7 days, always; the hosting company's own logs are not a launch condition; the privacy note states honestly how long the host keeps them. The earlier launch condition, its "no Kenyan host can" fallback and the analyst's precedence wording are withdrawn | SRC-037 |
 | Q-059 front-page cookie via any route | New: the front page's one form-protection cookie is acceptable via any route, including the "Learn" link | SRC-035 |
+| Q-060 sign-in codes stop arriving | New: komy uses the platform's existing back-office recovery steps (the runbook for losing access to the phone or authenticator) | SRC-037, SRC-036 |
 | Q-053 way in for readers | New: a "Learn" link in the public front page's existing section bar, for everyone; the new tab in the menu for every signed-in role. This front-page change is allowed in addition to Q-052 | SRC-033 |
 | Q-055 preparing content before launch | Replaced: komy writes real articles and lessons before launch on komy's own device (for example Google Docs or tablet notes) and enters them in the platform at launch; the platform holds no real articles before launch, and test copies keep made-up articles only | SRC-034 |
 | Test-copy rule (ADR-003: made-up data only) | Applies unchanged: test copies show made-up articles only | SRC-031 |
@@ -84,7 +86,16 @@
 | F-032 | BR-002, the exception rows and the brief's guardrail: the front page's one cookie is accepted via any route, including "Learn" | Q-059 (SRC-035) |
 | F-033 | FR-009: "Join group buying" from launch day; "Group buying coming soon" only on test copies before launch; the Swahili text is set by komy at approval | Q-056 (SRC-035) |
 | F-034 | CON-004 now lists the supplier names the check reads; the brief no longer says the pages read none of the platform's data | none (wording) |
-| F-035 | SRC-034 register row, the glossary entries "Add-on" and "Test copy", RISK-008's title, VER-012's evidence owner, the F-029 row and VER-013's role list corrected; the back-office recovery runbook is now backed by the analyst's base-SHA check (SRC-036) | none (wording) |
+| F-035 | SRC-034 register row, the glossary entries "Add-on" and "Test copy", RISK-008's title, VER-012's evidence owner, the F-029 row and VER-013's role list corrected. The back-office recovery runbook is backed by SRC-036: its evidence record was read from the working tree at 315ec4d (medium); the analyst also read the runbook at the base SHA with `git show caa931d8:docs/runbooks/back-office-recovery.md` and found the same steps | none (wording) |
+
+## Rework of review 005
+| Finding | What changed | Resolved by |
+| --- | --- | --- |
+| F-036 | The host's own logs are no longer a launch condition, so nothing adds to the launch preconditions and the pages need no separate go-public control; BR-001's dependency on CON-006 is removed; Q-057's "the pages go public that day" stands | Q-058 and Q-045 option a (SRC-037) |
+| F-037 | The "no Kenyan host can" trigger and the analyst's precedence wording are gone. One rule everywhere: our own logs 7 days, always; the hosting company's own logs, the real period stated in the privacy note. BR-002's oracle, CON-006, NFR-003, VER-016, the brief's non-goal and the glossary carry the same rule | Q-058 option a (SRC-037) |
+| F-038 | FR-009: the wording follows launch day on every copy; before launch day every copy, test copies included, shows "Group buying coming soon"; from launch day every copy shows "Join group buying". komy sets the Swahili wording of both at the Gate 2 approval. Stakeholder rows and brief item 8 updated | Q-056 (SRC-035) |
+| F-039 | SRC-035 and SRC-036 register rows match their records (medium, evidence exists); SRC-036's provenance stated as above; the brief's non-goal now repeats CON-004's list | none (wording) |
+| F-040 | New exception row and RISK-006/RISK-015 note: if sign-in codes stop arriving, komy uses the existing back-office recovery runbook | Q-060 (SRC-037, SRC-036) |
 
 ## Open items
 | Question | Class | Blocks | What stays unknown until answered |
@@ -197,7 +208,9 @@
 | Reader follows the group-buying link, or opens the front page to use "Learn" | The front page's sign-in form sets one form-protection cookie (SRC-017) | Accepted via any route (Q-028, Q-059) |
 | Reader taps play | The note has told the reader that YouTube will see their internet address and the page (Q-034, Q-048) | A reader who does not want that does not tap |
 | Search engines or komy (signed out) open the pages | Robots are not counted; komy's signed-out visits and every reload are (Q-033) | None; RISK-005 |
-| Technical logs with reader addresses are not deleted within 7 days | The Q-032 promise and the privacy note are broken (RISK-013) | The platform's own logs: komy, as platform operator, applies the platform-wide log settings (Q-054); they always stay 7 days or less. The hosting provider's own logs: a host meeting 7 days is a launch condition; only if no Kenyan host can, the privacy note states the provider's real period for those logs (Q-058) |
+| Our own technical logs keep reader addresses longer than 7 days | The Q-032 promise and the privacy note are broken (RISK-013) | komy, as platform operator, applies the platform-wide log settings (Q-054) |
+| The hosting company keeps its own logs with reader addresses | Allowed; not a launch condition (Q-058) | The privacy note states how long the host keeps them (FR-014, VER-016) |
+| Sign-in codes stop arriving, so komy cannot sign in to publish or withdraw | A wrong item stays public until komy is back in | komy uses the platform's existing back-office recovery runbook (Q-060; docs/runbooks/back-office-recovery.md, SRC-036) |
 | The platform is restored after a fault | Blog and academy content, web approvals and visit counts come back with the rest of the platform (Q-046) | The platform's existing restore runbook (recovery point 1 hour, SRC-032) |
 | A picture shows a recognisable person who has not agreed | komy does not publish it (Q-047) | komy crops or replaces the picture; location data is removed automatically either way |
 | Visit counting fails for a day | That day's counts are missing | komy judges the target on the days counted |
@@ -214,20 +227,20 @@ Consequence-of-omission: Readers who are not registered group-buying farmers cou
 Example: After launch, a person in Kisumu who has never used the platform opens an article on the platform and reads it without any sign-in step.
 Acceptance-oracle: After launch, a visitor with no account and no session can open every published item and sees no sign-in prompt and no charge; the public front page's section bar shows a "Learn" link that opens the blog and academy; every signed-in role's menu shows the new tab; before launch, no real article is visible anywhere.
 Assumptions: none
-Dependencies: CON-001, CON-004, CON-006; the platform's launch
+Dependencies: CON-001, CON-004; the platform's launch
 Open-questions: none
 
 ## BR-002 - No reader details are entered or kept; visits are counted anonymously only
 Owning-gate: 2
 Links: OUTCOME-001
-Statement: No reader enters any details. Blog and academy pages set no cookie for readers who are not signed in. Signed-in platform users keep their existing sign-in cookie, as on every platform page, and komy's back-office sign-in (Q-042) is komy's alone. YouTube may set its own cookies after a reader taps play (Q-023). Visitors who are not signed in receive no cookie from these pages; the front page's one form-protection cookie is accepted via any route, including "Learn" (Q-028, Q-059). The platform stores no reader address, and nothing that records who read what, for readers and signed-in parties alike; the only thing it keeps about reading is an anonymous count of visits per page per day. Short-term technical logs that include readers' internet addresses are allowed only if deleted within 7 days; this is the general rule (Q-032, Q-045), and a host that allows it is a launch condition (Q-058). The only exception: if no Kenyan host can meet 7 days for the hosting provider's own logs, the privacy note states the provider's real period for those logs; the platform's own logs always stay 7 days or less (Q-058). This covers every log that could hold one on the platform's host (Kenya for production): the application's output, web-server and proxy logs, firewall and other host logs, and logs kept by the hosting provider. Outside links hide which page the reader came from. Pictures show recognisable people only if they agreed, and hidden location data is removed (Q-047, FR-015).
-Source: SRC-014, SRC-017, SRC-018 (Q-015), SRC-023 (Q-023), SRC-026 (Q-032, Q-035), SRC-030 (Q-047, Q-048), SRC-031, SRC-035 (Q-058, Q-059); how the deletion is done is a Gate 3 matter
+Statement: No reader enters any details. Blog and academy pages set no cookie for readers who are not signed in. Signed-in platform users keep their existing sign-in cookie, as on every platform page, and komy's back-office sign-in (Q-042) is komy's alone. YouTube may set its own cookies after a reader taps play (Q-023). Visitors who are not signed in receive no cookie from these pages; the front page's one form-protection cookie is accepted via any route, including "Learn" (Q-028, Q-059). The platform stores no reader address, and nothing that records who read what, for readers and signed-in parties alike; the only thing it keeps about reading is an anonymous count of visits per page per day. Technical logs: our own logs (application output, web server, proxy, firewall and anything else the platform controls) delete readers' addresses within 7 days, always; the hosting company's own logs are not a launch condition, and the privacy note states honestly how long the host keeps them (Q-058, Q-045). This covers every log that could hold one on the platform's host (Kenya for production): the application's output, web-server and proxy logs, firewall and other host logs, and logs kept by the hosting provider. Outside links hide which page the reader came from. Pictures show recognisable people only if they agreed, and hidden location data is removed (Q-047, FR-015).
+Source: SRC-014, SRC-017, SRC-018 (Q-015), SRC-023 (Q-023), SRC-026 (Q-032, Q-035), SRC-030 (Q-047, Q-048), SRC-031, SRC-035 (Q-059), SRC-037 (Q-045, Q-058); how the deletion is done is a Gate 3 matter
 Rationale: The sponsor removed the customer-data trigger by excluding reader details; the data-owner allowed anonymous counts and short-lived technical logs.
 Owner: data-owner
 Priority: must
 Consequence-of-omission: Reader data would become personal data under the existing privacy rules and would reopen the profile decision; or success could not be measured.
 Example: A signed-in helper and an anonymous reader each read the same article; afterwards the platform holds that page's count for the day, higher by two, and no record of which party read it; 8 days later no log holds the anonymous reader's address.
-Acceptance-oracle: After scripted visits: the only new data about reading is per-page per-day counts, with no party or account attached; no blog or academy response to a visitor who is not signed in set a cookie; no stored data holds a visitor's address; no log on the platform or its host holds a visitor's address 7 days after the visit; before a reader taps play, no request goes to YouTube; following an outside link sends no referring page.
+Acceptance-oracle: After scripted visits: the only new data about reading is per-page per-day counts, with no party or account attached; no blog or academy response to a visitor who is not signed in set a cookie; no stored data holds a visitor's address; none of our own logs holds a visitor's address 7 days after the visit; the hosting company's own logs keep it no longer than the period the privacy note states; before a reader taps play, no request goes to YouTube; following an outside link sends no referring page.
 Assumptions: none
 Dependencies: CON-006
 Open-questions: Q-051
@@ -425,14 +438,14 @@ Open-questions: none
 Owning-gate: 2
 Links: BR-001
 Verification: VER-013
-Statement: Each blog and academy page shows a link that opens the platform's public front page. From launch day it reads "Join group buying" (Q-056); on test copies before launch it reads "Group buying coming soon" (Q-020, Q-049). The Swahili wording of both is set by komy at approval. The link passes on nothing about the reader; the front page's one form-protection cookie is accepted (Q-028, Q-059).
+Statement: Each blog and academy page shows a link that opens the platform's public front page. The wording follows launch day, not the copy: before launch day every copy, test copies included, shows "Group buying coming soon" (Q-020, Q-049); from launch day every copy, test copies included, shows "Join group buying" (Q-056). komy sets the Swahili wording of both at the Gate 2 approval. The link passes on nothing about the reader; the front page's one form-protection cookie is accepted (Q-028, Q-059).
 Source: SRC-018 (Q-011), SRC-031 (Q-030 option b), SRC-033 (Q-028), SRC-034 (Q-020, Q-049), SRC-035 (Q-056, Q-059)
 Rationale: komy wants readers to find group buying, which is part of the same website, with wording that is true on the day readers see it.
 Owner: product-owner
 Priority: should
 Consequence-of-omission: Readers would not learn about group buying from the pages.
 Example: Given any article page on launch day, when a reader taps "Join group buying", then the platform's public front page opens.
-Acceptance-oracle: From launch, every public blog and academy page has the "Join group buying" link, and its Swahili wording as approved by komy; on test copies before launch, the link reads "Group buying coming soon"; it opens the public front page and carries no reader-identifying value.
+Acceptance-oracle: Before launch day every copy shows "Group buying coming soon"; from launch day every copy shows "Join group buying"; in Swahili, the wording komy set at the Gate 2 approval; the link opens the public front page and carries no reader-identifying value.
 Assumptions: none
 Dependencies: CON-001
 Open-questions: none
@@ -505,14 +518,14 @@ Open-questions: none
 Owning-gate: 2
 Links: BR-002
 Verification: VER-002
-Statement: The blog and academy pages show a short privacy note, in English and Swahili, saying that readers' internet addresses may be kept in logs for up to 7 days (and, only if no Kenyan host can meet 7 days for the hosting provider's own logs, how long the provider really keeps those, Q-058), that the pages set no cookies for readers who are not signed in, and that YouTube may set its own cookies once a reader taps play on a video.
-Source: SRC-030 (Q-048), SRC-023 (Q-023), SRC-031, SRC-035 (Q-058)
+Statement: The blog and academy pages show a short privacy note, in English and Swahili, saying that readers' internet addresses may be kept for up to 7 days in our own logs, and stating honestly how long the hosting company keeps them in its own logs (Q-058), that the pages set no cookies for readers who are not signed in, and that YouTube may set its own cookies once a reader taps play on a video.
+Source: SRC-030 (Q-048), SRC-023 (Q-023), SRC-031, SRC-037 (Q-058)
 Rationale: Readers are told the trace their visit leaves; Q-048's "no cookies are used" is stated precisely (no cookies from the pages for readers who are not signed in; signed-in platform users keep their existing sign-in cookie; YouTube may set its own after a tap), without changing the decision.
 Owner: data-owner
 Priority: must
 Consequence-of-omission: Readers would not know their address is kept briefly.
-Example: The note reads, for example, "These pages set no cookies for readers. Our technical logs may keep your internet address for up to 7 days. If you tap play on a video, YouTube may set its own cookies." Final wording is komy's at approval.
-Acceptance-oracle: The note can be reached from every blog and academy page, in both languages, and states the 7-day limit (plus, only if VER-016 finds no Kenyan host meeting 7 days for the provider's own logs, the provider's real period for those), that the pages set no cookies for readers who are not signed in, and that YouTube may set its own after a tap.
+Example: The note reads, for example, "These pages set no cookies for readers. Our own technical logs may keep your internet address for up to 7 days; our hosting company keeps its own logs for [period found by VER-016]. If you tap play on a video, YouTube may set its own cookies." Final wording is komy's at approval.
+Acceptance-oracle: The note can be reached from every blog and academy page, in both languages, and states the 7-day limit for our own logs and the hosting company's real period found by VER-016, that the pages set no cookies for readers who are not signed in, and that YouTube may set its own after a tap.
 Assumptions: none
 Dependencies: none
 Open-questions: Q-051
@@ -602,11 +615,11 @@ Owning-gate: 2
 Links: FR-003, FR-010
 Verification: VER-002
 Quality: privacy
-Source: SRC-018 (Q-015), SRC-026 (Q-032), SRC-029, SRC-031
+Source: SRC-018 (Q-015), SRC-026 (Q-032), SRC-029, SRC-031, SRC-037 (Q-058)
 Owner: data-owner
 Priority: must
 Scenario: 100 scripted visits from 10 different made-up addresses (source), some not signed in and some signed in as made-up helpers, read blog and academy pages (stimulus) on a test copy holding made-up articles (environment) across the platform, its stored data, its own output, web-server and proxy logs, firewall and other host logs, and the hosting provider's logs (artifact); the pages are served and counted (response).
-Measure: 0 cookies of any kind set on any blog or academy response to a visitor who is not signed in (signed-in visitors keep only their existing sign-in cookie; cookies YouTube sets after a tap are outside this count); 0 stored records linking a signed-in party to a page read; 0 occurrences of any of the 10 addresses in site data; 0 occurrences in any log on the platform or its host 7 days after the run, including addresses of visitors a firewall blocked; 0 requests to YouTube before play is tapped; stored counts equal to the browser openings under the FR-010 definition (100 if none is by a robot or while signed in as komy)
+Measure: 0 cookies of any kind set on any blog or academy response to a visitor who is not signed in (signed-in visitors keep only their existing sign-in cookie; cookies YouTube sets after a tap are outside this count); 0 stored records linking a signed-in party to a page read; 0 occurrences of any of the 10 addresses in site data; 0 occurrences in any of our own logs 7 days after the run, including addresses of visitors a firewall blocked; the hosting company's own logs are outside this count, their period being the one the privacy note states (Q-058); 0 requests to YouTube before play is tapped; stored counts equal to the browser openings under the FR-010 definition (100 if none is by a robot or while signed in as komy)
 Verification-method: automated test plus inspection of stored data on the day of the run and of logs on day 8
 
 ## CON-001 - Existing behaviour, pages, texts, rules, switches and tests do not change, except the new tab and pages
@@ -640,8 +653,8 @@ Rationale: The sponsor's split and the Q-014 answer removed the safety trigger o
 Owning-gate: 2
 Links: BR-002, BR-001
 Verification: VER-002
-Statement: The platform's test copies hold made-up data only, as before (ADR-003), and show made-up articles only until launch. In production, the blog and academy pages may involve only this personal data: pictures of recognisable people who agreed (Q-047); readers' internet addresses in technical logs for at most 7 days, except the hosting provider's own logs if no Kenyan host can meet 7 days, whose real period the privacy note states (Q-032, Q-058); komy's own existing account; and the names of suppliers registered in group buying, which the approval check reads from the platform's existing supplier records and shows to komy (FR-005, FR-016). Suppliers may be individual traders, so these names may be personal data; the pages publish none of them. They hold no reader details. The answer to Q-050 (how agreement is recorded) must stay within this list or be added to it by the data-owner.
-Source: SRC-004, SRC-012, SRC-026 (Q-032), SRC-030 (Q-047), SRC-031 (Q-030 option b), SRC-032, SRC-035 (Q-058)
+Statement: The platform's test copies hold made-up data only, as before (ADR-003), and show made-up articles only until launch. In production, the blog and academy pages may involve only this personal data: pictures of recognisable people who agreed (Q-047); readers' internet addresses in our own technical logs for at most 7 days, and in the hosting company's own logs for the period the privacy note states (Q-032, Q-058); komy's own existing account; and the names of suppliers registered in group buying, which the approval check reads from the platform's existing supplier records and shows to komy (FR-005, FR-016). Suppliers may be individual traders, so these names may be personal data; the pages publish none of them. They hold no reader details. The answer to Q-050 (how agreement is recorded) must stay within this list or be added to it by the data-owner.
+Source: SRC-004, SRC-012, SRC-026 (Q-032), SRC-030 (Q-047), SRC-031 (Q-030 option b), SRC-032, SRC-037 (Q-058)
 Owner: data-owner
 Rationale: Names exactly what the decisions allow, so that the profile reasoning and Q-051 rest on an exact list (review 003, F-027).
 
@@ -654,14 +667,14 @@ Source: SRC-021 (Q-022), SRC-024 (Q-024), SRC-026 (Q-029)
 Owner: product-owner
 Rationale: komy's stated choice of video host.
 
-## CON-006 - Reader addresses on the production host are kept 7 days or less: a launch condition
+## CON-006 - Our own logs keep reader addresses 7 days or less; the host's own logs are stated honestly
 Owning-gate: 2
 Links: BR-002
 Verification: VER-002, VER-016
-Statement: General rule (Q-032, Q-045): every log that could hold the internet address of a blog or academy reader keeps it for 7 days or less, or is turned off; a platform-wide change to log settings is allowed for it (Q-054), and choosing a host that allows it is a launch condition (Q-058). Exception, and only this one (Q-058): if no Kenyan host can meet 7 days for the hosting provider's own logs (for example network, load-balancer or attack-protection logs), the privacy note (FR-014) states the provider's real period for those logs. The platform's own logs (application output, web server, proxy, firewall settings komy controls) always stay 7 days or less. The production provider and its own logs are `unknown`; the only record is "Kenya for production" in the lead's read-back (SRC-031). No mechanism is chosen here.
-Source: SRC-026 (Q-032), SRC-030 (Q-045), SRC-031, SRC-025, SRC-033 (Q-054), SRC-035 (Q-058)
+Statement: Every log the platform controls that could hold the internet address of a blog or academy reader (application output, web server, proxy, firewall settings and the like) deletes it within 7 days, always (Q-032, Q-058); a platform-wide change to log settings is allowed for this (Q-054). The hosting company's own logs (for example network, load-balancer or attack-protection logs) are not a launch condition; the privacy note (FR-014) states honestly how long the host keeps them (Q-058, Q-045). The production hosting company and its retention are `unknown`; the only record is "Kenya for production" in the lead's read-back (SRC-031). No mechanism is chosen here.
+Source: SRC-026 (Q-032), SRC-031, SRC-025, SRC-033 (Q-054), SRC-037 (Q-045, Q-058)
 Owner: data-owner
-Rationale: The pages share the platform's host, and the platform's log settings cannot reach logs the provider keeps itself, so the promise holds only if the host is checked before launch.
+Rationale: komy controls the platform's own logs but not the hosting company's; the promise to readers is exact for the first and honest for the second.
 
 ## RISK-001 - Housing guidance drifts into measurements
 Owning-gate: 2
@@ -722,7 +735,7 @@ Residual: yes
 Owning-gate: 2
 Links: BR-003
 Verification: VER-003
-Statement: With komy writing, approving and watching everything alone (SRC-003, SRC-018), a wrong or outdated item (for example an old price) may stay public until komy notices; how fast is open (Q-018).
+Statement: With komy writing, approving and watching everything alone (SRC-003, SRC-018), a wrong or outdated item (for example an old price) may stay public until komy notices; how fast is open (Q-018). If sign-in codes stop arriving, komy cannot withdraw it until access is recovered with the existing back-office recovery runbook (Q-060, SRC-036).
 Likelihood: medium
 Impact: medium
 Treatment: proposed reduce: withdrawal (FR-006) and the Q-018 answer; not confirmed by komy; acceptance is the risk-owner's decision
@@ -799,10 +812,10 @@ Residual: yes
 Owning-gate: 2
 Links: BR-002
 Verification: VER-002
-Statement: The platform's application output, web server, proxy, firewall and other host logs, and its hosting provider (Kenya for production), may record readers' internet addresses. komy allows this only if they are deleted within 7 days (Q-032). SRC-025 describes the platform's own deploy files for the hosted test copy: container output is kept until removal unless rotated; the settings say application logs are "kept 14 days by the host", though they hold internal ids only; firewall logging can record blocked visitors. The production provider and its own logs are unknown (CON-006); VER-016 checks them before launch.
+Statement: The platform's application output, web server, proxy, firewall and other host logs, and its hosting provider (Kenya for production), may record readers' internet addresses. For our own logs komy allows this only if they are deleted within 7 days (Q-032, Q-058). SRC-025 describes the platform's own deploy files for the hosted test copy: container output is kept until removal unless rotated; the settings say application logs are "kept 14 days by the host", though they hold internal ids only; firewall logging can record blocked visitors. The hosting company's own logs are not a launch condition; their real period is found before launch (VER-016) and stated in the privacy note (Q-058).
 Likelihood: high
 Impact: medium
-Treatment: proposed reduce: CON-006 as a launch condition (Q-058), with the platform-wide log-settings change Q-054 allows, checked in VER-002 and VER-016; if no Kenyan host can, the note states the real retention; not confirmed by komy; acceptance is the risk-owner's decision
+Treatment: proposed reduce: 7-day deletion of our own logs with the platform-wide log settings Q-054 allows, checked in VER-002; for the hosting company's own logs, proposed accept with honest disclosure in the privacy note (Q-058), checked in VER-016; not confirmed by komy; acceptance is the risk-owner's decision
 Acceptance-owner: risk-owner
 Residual: yes
 
@@ -913,7 +926,7 @@ Evidence-owner: tester (building team) for the automated checks; product-owner (
 
 ## VER-013 - Group-buying link and way-in check
 Owning-gate: 2
-Method: automated test that every public blog and academy page links to group buying and that the link carries no reader-identifying value; check that the public front page's section bar has a "Learn" link that a visitor who is not signed in can follow to the blog and academy, and that the menu of every signed-in role (komy, helper, supplier, and pickup, shown as "Pickup agrovet", SRC-036) shows the new tab; check the link wording: "Join group buying" from launch, "Group buying coming soon" on test copies before launch
+Method: automated test that every public blog and academy page links to group buying and that the link carries no reader-identifying value; check that the public front page's section bar has a "Learn" link that a visitor who is not signed in can follow to the blog and academy, and that the menu of every signed-in role (komy, helper, supplier, and pickup, shown as "Pickup agrovet", SRC-036) shows the new tab; check the link wording: "Group buying coming soon" before launch day and "Join group buying" from launch day, on every copy, with komy's Swahili wording
 Environment: test environment
 Evidence-owner: tester (building team); product-owner for the wording
 
@@ -929,8 +942,9 @@ Method: the platform's existing restore drill (made-up data), extended so that b
 Environment: the restore drill's throwaway databases with made-up data
 Evidence-owner: tester (building team)
 
-## VER-016 - Production host log check before the pages go public
+## VER-016 - The hosting company's real log period, found before launch
 Owning-gate: 2
-Method: before launch, inspection of the production host's log settings and the provider's documentation or support answer for every log that could hold a reader's address (application output, web server, proxy, firewall, provider network, load-balancer and attack-protection logs); the platform's own logs must show 7 days or less, or off; for the provider's own logs the result is either "7 days or less, or off" or, only if no Kenyan host can meet that, the real period, which must then appear in the privacy note (FR-014)
+Method: before launch, inspection of the production hosting company's documentation or support answer for every log it keeps itself that could hold a reader's address (for example network, load-balancer and attack-protection logs), to find how long it keeps them; check that the privacy note (FR-014) states that period; check that our own logs are set to delete readers' addresses within 7 days. This is not a launch condition (Q-058)
 Environment: the production host, before launch
 Evidence-owner: data-owner (komy), with the building team supplying the settings and documentation
+

@@ -212,14 +212,18 @@ resolved by komy's answers are kept with their resolution:
    deploy files show how such logs are missed: container output kept
    until removal, application logs "kept 14 days by the host" (internal
    ids only), and firewall logging of blocked visitors. A platform-wide
-   change to log settings is allowed so that reader addresses are kept 7
-   days or less (Q-054, SRC-033). A short privacy note tells readers about the
+   change to log settings is allowed so that our own logs keep reader
+   addresses 7 days or less (Q-054, SRC-033); the hosting company's own
+   logs are not a launch condition, and the privacy note states how long
+   it keeps them (Q-058, SRC-037). A short privacy note tells readers about the
    7-day logs, that the pages set no cookies for readers, and that YouTube
    may set its own after a tap (Q-048; SRC-030).
 7. **Languages.** Resolved: English and Swahili (Q-010).
 8. **Link to group buying and the way in.** Under option b the pages go
-   public with the platform; each page carries a "Group buying coming
-   soon" link to the public front page (Q-011, Q-020, Q-049; SRC-034). The way in is
+   public with the platform; each page carries a link to the public front
+   page reading "Group buying coming soon" before launch day and "Join
+   group buying" from launch day, on every copy (Q-011, Q-020, Q-049,
+   Q-056; SRC-034, SRC-035). The way in is
    a new menu tab (Q-052). But the platform's menu appears only to
    signed-in parties, and the public front page has no menu (SRC-032).
    Resolved: a "Learn" link in the public front page's existing section bar
@@ -301,8 +305,10 @@ SRC-012, SRC-014):
 - No real personal data outside production, and only made-up articles on
   the platform's test copies until launch (Q-030 option b). In production
   the pages involve only this personal data: pictures of people who
-  agreed, reader addresses in technical logs for at most 7 days, and
-  komy's own existing account (CON-004).
+  agreed; reader addresses in our own technical logs for at most 7 days,
+  and in the hosting company's own logs for the period the privacy note
+  states; komy's own existing account; and the names of group-buying
+  suppliers the approval check reads, never published (CON-004).
 - No copying or reproduction of the third-party TikTok images or their
   layout (SRC-011).
 - No building measurements or building specifications in content; they
@@ -311,7 +317,7 @@ SRC-012, SRC-014):
 - No medicine, vaccine product, dose or diagnosis in content (SRC-018).
 - No naming of group-buying suppliers in content (SRC-018).
 - No cookies on blog and academy pages for visitors who are not signed
-  in, no reader addresses in stored data, no record of who read what, no technical log with an address kept beyond 7 days,
+  in, no reader addresses in stored data, no record of who read what, none of our own technical logs keeps an address beyond 7 days (the hosting company's own period is stated in the privacy note),
   nothing identifying about readers (SRC-018, SRC-026).
 
 ## Profile recommendation
@@ -365,4 +371,4 @@ Links: GOAL-001
 Metric: Page visits a month across all blog and web academy pages, taken from the anonymous visit counts per page per day (Q-007, Q-015, Q-019; SRC-018, SRC-021, SRC-024). A visit is one page opened by a real browser, not a search-engine robot, while komy is not signed in; every opening counts, reloads included (Q-033, SRC-029)
 Baseline: 0 blog articles and 0 web academy pages published (no blog or web academy at the base SHA, SRC-007); farmers ask komy questions weekly, no count (SRC-015)
 Target: 100 page visits a month, over the first 3 months after launch, the day komy switches the real platform on for real farmers after the launch preconditions are met (Q-019, Q-057; SRC-021, SRC-024, SRC-035); depends on the platform's launch, which has no date; no overall deadline (SRC-016)
-Guardrail: The existing platform's behaviour, pages, SMS texts, rules, switches and tests do not change, except the new menu tab and pages, the front page's "Learn" link and the platform-wide log settings (CON-001), and every test and build check that passes at base SHA caa931d8 still passes unchanged (SRC-001, SRC-012); no fee, payment or messaging-app integration appears (SRC-009); no reader details are entered or kept; the blog and academy pages set no cookie for readers who are not signed in, the front page's one form-protection cookie being accepted via any route including "Learn" (Q-028, Q-059); no reader address is stored, and technical logs keep it 7 days or less (Q-032, Q-045), except the hosting provider's own logs if no Kenyan host can meet 7 days, whose real period the privacy note states (Q-058) (SRC-014, SRC-018, SRC-035); no item gives medicine, dose, diagnosis, building measurements or building specifications; feed and water amounts are allowed (SRC-018, SRC-019, SRC-026 Q-021)
+Guardrail: The existing platform's behaviour, pages, SMS texts, rules, switches and tests do not change, except the new menu tab and pages, the front page's "Learn" link and the platform-wide log settings (CON-001), and every test and build check that passes at base SHA caa931d8 still passes unchanged (SRC-001, SRC-012); no fee, payment or messaging-app integration appears (SRC-009); no reader details are entered or kept; the blog and academy pages set no cookie for readers who are not signed in, the front page's one form-protection cookie being accepted via any route including "Learn" (Q-028, Q-059); no reader address is stored, our own technical logs keep it 7 days or less, and the privacy note states honestly how long the hosting company keeps it in its own logs (Q-032, Q-058) (SRC-014, SRC-018, SRC-035); no item gives medicine, dose, diagnosis, building measurements or building specifications; feed and water amounts are allowed (SRC-018, SRC-019, SRC-026 Q-021)

@@ -10,12 +10,12 @@
 Initiative: I-001
 Title: Farm planner, blog and academy add-on for Kenyan poultry farmers
 Created: 2026-11-27T17:52:59Z
-Status: requirements-rework
-Current-owner: business-analyst
+Status: requirements-review
+Current-owner: independent-challenger
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: reviews/requirements-004.md CHANGES_REQUESTED: F-030..F-035 (F-024..F-029 closed fixed) → next: business-analyst
+Latest-handoff: Requirements v005 frozen (sha256:6c71fe14cbe370627befb684f8ed4c87b215e5b538462079ab477de8381080f1) after rework of review 004; no blocking questions open → next: independent-challenger
 
 ## Profile
 Profile: standard
@@ -63,7 +63,8 @@ Current-handoff: none
 | requirements/v001 | requirements | v001 | sha256:1b4a738919fd7b4e4a6edbba2d898b9dfb87b5ad1d817ed65859b0e48fd7b850 | withdrawn |
 | requirements/v002 | requirements | v002 | sha256:599aebd3bdbdc78c51e8437d9ceded7fb7a2ac43b599c41ce56022cbf5bde57d | withdrawn |
 | requirements/v003 | requirements | v003 | sha256:1d3ca12f49c0603a6b6a4c29bd6f18aa3923ad06deb1a69e6048910d0a693d18 | withdrawn |
-| requirements/v004 | requirements | v004 | sha256:ad34c8b16f23801738c437e50c6ddaffe35cf13f9d9905a29ae8a3fcd610e69a | candidate |
+| requirements/v004 | requirements | v004 | sha256:ad34c8b16f23801738c437e50c6ddaffe35cf13f9d9905a29ae8a3fcd610e69a | withdrawn |
+| requirements/v005 | requirements | v005 | sha256:6c71fe14cbe370627befb684f8ed4c87b215e5b538462079ab477de8381080f1 | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -167,3 +168,4 @@ Coverage: not computed
 | 2026-11-28T03:59:09Z | requirements-review | requirements-rework | business-analyst | reviews/requirements-003.md CHANGES_REQUESTED: F-024..F-029 (F-001..F-023 closed fixed) |
 | 2026-11-28T05:56:55Z | requirements-rework | requirements-review | independent-challenger | Requirements v004 frozen (sha256:ad34c8b16f23801738c437e50c6ddaffe35cf13f9d9905a29ae8a3fcd610e69a) after rework of review 003 under the owner's reframing to option b (inside the platform); no blocking questions open |
 | 2026-11-28T05:59:38Z | requirements-review | requirements-rework | business-analyst | reviews/requirements-004.md CHANGES_REQUESTED: F-030..F-035 (F-024..F-029 closed fixed) |
+| 2026-11-28T06:15:51Z | requirements-rework | requirements-review | independent-challenger | Requirements v005 frozen (sha256:6c71fe14cbe370627befb684f8ed4c87b215e5b538462079ab477de8381080f1) after rework of review 004; no blocking questions open |

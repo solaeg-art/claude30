@@ -173,6 +173,7 @@ Current-handoff: none
 | DEC-008 | 3 | product-owner | decided | sha256:ca69fff9e4ef5710f1ebea6955affbbeb93b7f3a3cf1faee7b49c6e2984b1ac7 | none |
 | DEC-009 | 3 | product-owner | decided | sha256:f211089385e2b852019244bb014194ff781f83b8ec8259cbe740b4d4183a1044 | none |
 | DEC-010 | 3 | architect | decided | sha256:62d7f6d33d3173708d4879195b45d56ed08a0f70145642c4cf7f5708c4e02f32 | none |
+| DEC-011 | 4 | product-owner | proposed | sha256:fcbe7a5dd1c182b3e8452feb3714b0d23276df3e97fb956273073f52070cba3d | none |
 
 ## Risks
 | ID | Acceptance-owner | State | Human | Wording | Receipt | Risk-digest |

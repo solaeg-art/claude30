@@ -5,7 +5,7 @@
 > `Links` and `Verification` take comma-separated exact ids. Prose mentions do
 > not create edges.
 >
-> Status: **ready for requirements review (pass 010).** Reviews 003 to 009 are
+> Status: **ready for requirements review (pass 011).** Reviews 003 to 010 are
 > addressed below; Q-061 (SRC-038), Q-062 as replaced (SRC-039), Q-063
 > (SRC-040) and Q-064 (SRC-041) are answered. No blocking question
 > remains. komy reframed again, with read-back
@@ -26,11 +26,19 @@
 > the open questions (Q-017, Q-018, Q-027, Q-037, Q-050, Q-051) are
 > non-blocking.
 >
-> F-029: the lead will read back each "all suggestions" answer (Q-042 to
-> Q-049, Q-053 to Q-055, Q-056 to Q-059, Q-060, Q-061, Q-062 (as replaced), Q-063 and Q-064, as they now stand below) to komy one at a time at the Gate 2
-> approval. Every `Priority` value, every RISK `Treatment`, FR-004's
-> re-approval-after-edit rule and NFR-004's "0 bytes before tap" measure
-> are the analyst's proposals; komy decides them at that approval. Q-019
+> F-029: the lead read back the 16 "all suggestions" answers (Q-042 to
+> Q-049, Q-053 to Q-055, Q-056 to Q-059, Q-060, Q-061, Q-062 (as replaced),
+> Q-063 and Q-064, as they now stand below) to komy, who confirmed all 16
+> as correct (Q-065, SRC-042). That includes the change to Q-064 (a), from
+> "recorded as a risk at launch" to "decided by the risk-owner at the Gate 2
+> approval", which komy was told explicitly (closes F-054). komy also
+> confirmed every `Priority` value (raising FR-006 from should to must), the
+> RISK treatments as proposed, FR-004's re-approval-after-edit rule,
+> NFR-004's "0 bytes before tap" measure and the standard profile
+> (Q-065). Confirming a treatment is not accepting a risk: each residual
+> risk is still to be accepted or refused by the risk-owner and recorded
+> with `pex.sh risk accept`. The Swahili wording of "Join group buying" is
+> "Jiunge na ununuzi wa pamoja" (Q-066, SRC-042). Q-019
 > and Q-024 were re-confirmed after read-back (SRC-024); their earlier
 > answers survive in the planning repository's history (commit fb77912).
 >
@@ -118,7 +126,7 @@
 | --- | --- | --- |
 | F-048 | The register check against every evidence record was run as the last step of this pass | none |
 | F-049 | RISK-019, VER-017, FR-017 and the "not yet launched" row: launch does not wait for the practice; the missed-practice and untested-real-server parts are residual parts of RISK-019 for the risk-owner at the Gate 2 approval | Q-064 (SRC-041) |
-| F-050 | RISK-019 and RISK-006 now link to FR-017 and are verified by VER-017; FR-017's proposed priority is must, following its risks as FR-005 does | none |
+| F-050 | RISK-019 and RISK-006 now link to FR-017 and are verified by VER-017; FR-017's priority is must, following its risks as FR-005 does, confirmed by komy (Q-065) | none |
 | F-051 | FR-014: the 7-day, no-cookies and YouTube clauses apply always; only the host-period sentence is conditional; VER-017 says "practise once", per Q-063 | none |
 
 ## Rework of review 009
@@ -126,6 +134,11 @@
 | --- | --- | --- |
 | F-052 | FR-017's oracle now holds only tester-checkable facts; RISK-019 and VER-017 say komy's Q-064 answer proposes accepting, and the risk-owner decides at the Gate 2 approval with pex.sh risk accept | none |
 | F-053 | The possibly-missed practice is named now as a residual part of RISK-019 for the approval; if the risk-owner refuses, the requirement goes back for rework; nothing is recorded at launch | none |
+
+## Rework of review 010
+| Finding | What changed | Still open |
+| --- | --- | --- |
+| F-054 | RISK-019 and the status note's read-back list record that Q-064 (a) was moved from launch to the Gate 2 approval and that komy confirmed the change, told explicitly (Q-065) | none |
 
 ## Open items
 | Question | Class | Blocks | What stays unknown until answered |
@@ -394,8 +407,8 @@ Owning-gate: 2
 Links: BR-003
 Verification: VER-003
 Statement: An item komy has not approved, or whose approval was cleared, never appears on a public page, and before launch no real item exists or appears (real articles are entered only at launch, Q-055), while test copies show made-up published items for testing; editing an approved item clears its approval until komy approves again, as SMS tips already do.
-Source: SRC-006, SRC-018 (Q-008), SRC-034 (Q-055), SRC-035 (Q-057)
-Rationale: Keeps drafts and unchecked edits away from readers; reused tips already behave this way. For blog articles and new lessons this mirrors the tips and is the analyst's proposal for komy to confirm at the Gate 2 approval.
+Source: SRC-006, SRC-018 (Q-008), SRC-034 (Q-055), SRC-035 (Q-057), SRC-042 (Q-065)
+Rationale: Keeps drafts and unchecked edits away from readers; reused tips already behave this way. For blog articles and new lessons this mirrors the tips and was confirmed by komy (Q-065).
 Owner: product-owner
 Priority: must
 Consequence-of-omission: Drafts or unchecked edits could be read by the public.
@@ -426,10 +439,10 @@ Owning-gate: 2
 Links: BR-003
 Verification: VER-003
 Statement: komy can take a published blog article, lesson or video off the public pages at once, and can withdraw a tip's web approval without changing its SMS approval; this needs komy's back-office sign-in (Q-042, Q-052); how fast wrong content must be corrected is open (Q-018).
-Source: SRC-018 (Q-008), SRC-026 (Q-031); speed open in Q-018
+Source: SRC-018 (Q-008), SRC-026 (Q-031); speed open in Q-018; priority raised to must, SRC-042 (Q-065)
 Rationale: A wrong item, one naming a supplier who has since joined group buying, or a video no longer available on YouTube needs a way off the public pages.
 Owner: product-owner
-Priority: should
+Priority: must
 Consequence-of-omission: A wrong item stays public until a code change, or until the SMS tips area is changed, which CON-001 forbids.
 Example: Given a tip approved for SMS and for the web, when komy withdraws its web approval, then it leaves the web academy and is still approved for SMS.
 Acceptance-oracle: After withdrawal the item is absent from every public list and its page is not reachable; a withdrawn tip's SMS approval is unchanged.
@@ -473,14 +486,14 @@ Open-questions: none
 Owning-gate: 2
 Links: BR-001
 Verification: VER-013
-Statement: Each blog and academy page shows a link that opens the platform's public front page. The wording follows launch day, not the copy: before launch day every copy, test copies included, shows "Group buying coming soon" (Q-020, Q-049); from launch day every copy, test copies included, shows "Join group buying" (Q-056). komy sets the Swahili wording of both at the Gate 2 approval. The link passes on nothing about the reader; the front page's one form-protection cookie is accepted (Q-028, Q-059).
-Source: SRC-018 (Q-011), SRC-031 (Q-030 option b), SRC-033 (Q-028), SRC-034 (Q-020, Q-049), SRC-035 (Q-056, Q-059)
+Statement: Each blog and academy page shows a link that opens the platform's public front page. The wording follows launch day, not the copy: before launch day every copy, test copies included, shows "Group buying coming soon" (Q-020, Q-049); from launch day every copy, test copies included, shows "Join group buying" (Q-056). The Swahili of "Join group buying" is "Jiunge na ununuzi wa pamoja" (Q-066); komy sets the Swahili of "Group buying coming soon", which only test copies show before launch. The link passes on nothing about the reader; the front page's one form-protection cookie is accepted (Q-028, Q-059).
+Source: SRC-018 (Q-011), SRC-031 (Q-030 option b), SRC-033 (Q-028), SRC-034 (Q-020, Q-049), SRC-035 (Q-056, Q-059), SRC-042 (Q-066)
 Rationale: komy wants readers to find group buying, which is part of the same website, with wording that is true on the day readers see it.
 Owner: product-owner
 Priority: should
 Consequence-of-omission: Readers would not learn about group buying from the pages.
 Example: Given any article page on launch day, when a reader taps "Join group buying", then the platform's public front page opens.
-Acceptance-oracle: Before launch day every copy shows "Group buying coming soon"; from launch day every copy shows "Join group buying"; in Swahili, the wording komy set at the Gate 2 approval; the link opens the public front page and carries no reader-identifying value.
+Acceptance-oracle: Before launch day every copy shows "Group buying coming soon"; from launch day every copy shows "Join group buying"; in Swahili, "Jiunge na ununuzi wa pamoja" from launch day, and komy's wording for "coming soon" before it; the link opens the public front page and carries no reader-identifying value.
 Assumptions: none
 Dependencies: CON-001
 Open-questions: none
@@ -630,7 +643,7 @@ Owning-gate: 2
 Links: FR-011
 Verification: VER-006
 Quality: performance (data cost)
-Source: SRC-005, SRC-021 (Q-022), SRC-023 (Q-025)
+Source: SRC-005, SRC-021 (Q-022), SRC-023 (Q-025), SRC-042 (Q-065)
 Owner: product-owner
 Priority: should
 Scenario: A reader on phone data (source) opens a video page and does not tap play (stimulus) on a phone with an empty cache (environment) on the academy video page (artifact); the page shows the title, description and a way to play (response).
@@ -734,7 +747,7 @@ Verification: VER-004
 Statement: An article could slip from general advice into dimensions, densities or specifications that someone builds from, reintroducing the safety trigger the split removed (SRC-014, SRC-019).
 Likelihood: medium
 Impact: high
-Treatment: proposed reduce: the general-advice-only limit shown and confirmed at approval (FR-005); not confirmed by komy; acceptance is the risk-owner's decision
+Treatment: reduce (confirmed by komy, Q-065): the general-advice-only limit shown and confirmed at approval (FR-005); acceptance still to be recorded by the risk-owner with pex.sh risk accept
 Acceptance-owner: risk-owner
 Residual: yes
 
@@ -745,7 +758,7 @@ Verification: VER-004
 Statement: Despite the tip content rule, an article could name a medicine, vaccine product or dose, or read as a diagnosis, and harm birds or readers.
 Likelihood: low
 Impact: high
-Treatment: proposed reduce: the tip rule shown and confirmed at approval (FR-005); not confirmed by komy; acceptance is the risk-owner's decision
+Treatment: reduce (confirmed by komy, Q-065): the tip rule shown and confirmed at approval (FR-005); acceptance still to be recorded by the risk-owner with pex.sh risk accept
 Acceptance-owner: risk-owner
 Residual: yes
 
@@ -756,7 +769,7 @@ Verification: VER-005
 Statement: Naming brands and sites is allowed (Q-016), but words such as "M-Pesa", "wallet" or "WhatsApp", or a fee word, written into the new pages' code or templates fail the existing no-fee and no-money-path checks, which scan the whole platform, blocking releases or tempting a change to the checks; content kept as data is not scanned (SRC-009).
 Likelihood: medium
 Impact: medium
-Treatment: proposed reduce: where content lives is a Gate 3 matter; not confirmed by komy; acceptance is the risk-owner's decision
+Treatment: reduce (confirmed by komy, Q-065): where content lives is a Gate 3 matter; acceptance still to be recorded by the risk-owner with pex.sh risk accept
 Acceptance-owner: risk-owner
 Residual: yes
 
@@ -767,7 +780,7 @@ Verification: VER-008
 Statement: Tips are written for SMS (3 segments, ending with "To stop tips, reply TIPS OFF.") and may read oddly or confuse web readers (SRC-006, SRC-020).
 Likelihood: high
 Impact: low
-Treatment: proposed reduce: Gate 3 decides how tip text shows on the web without changing the SMS text; not confirmed by komy; acceptance is the risk-owner's decision
+Treatment: reduce (confirmed by komy, Q-065): Gate 3 decides how tip text shows on the web without changing the SMS text; acceptance still to be recorded by the risk-owner with pex.sh risk accept
 Acceptance-owner: risk-owner
 Residual: yes
 
@@ -778,7 +791,7 @@ Verification: VER-011
 Statement: The target is 100 page visits a month, not distinct readers. Search-engine robots are left out (Q-033), but every reload now counts (SRC-029), and so do a few readers opening many pages, automated clients that look like real browsers, and komy's own visits while signed out. With a target this small, it could be met without many farmers.
 Likelihood: high
 Impact: medium
-Treatment: proposed accept: komy chose this definition (Q-019, Q-033); not confirmed by komy; acceptance is the risk-owner's decision
+Treatment: accept (confirmed by komy, Q-065): komy chose this definition (Q-019, Q-033); acceptance still to be recorded by the risk-owner with pex.sh risk accept
 Acceptance-owner: risk-owner
 Residual: yes
 
@@ -789,7 +802,7 @@ Verification: VER-003, VER-017
 Statement: With komy writing, approving and watching everything alone (SRC-003, SRC-018), a wrong or outdated item (for example an old price) may stay public until komy notices; how fast is open (Q-018). If sign-in codes stop arriving, komy cannot withdraw it until SMS works again or a host-console step lets komy in; the recovery runbook Q-060 points to does not cover an SMS outage (SRC-036, SRC-037), and for that step, komy follows, alone, a step-by-step guide that a Claude session writes before launch; nothing from the real server is shown to a Claude session, and if stuck komy describes the problem in komy's own words, never pasting server output (Q-062 as replaced; data policy). The recovery guide is delivered and rehearsed before launch (FR-017, VER-017); if komy gets stuck, withdrawal waits until the sign-in texts work again (Q-063).
 Likelihood: medium
 Impact: medium
-Treatment: proposed reduce: withdrawal (FR-006) and the Q-018 answer; not confirmed by komy; acceptance is the risk-owner's decision
+Treatment: reduce (confirmed by komy, Q-065): withdrawal (FR-006) and the Q-018 answer; acceptance still to be recorded by the risk-owner with pex.sh risk accept
 Acceptance-owner: risk-owner
 Residual: yes
 
@@ -800,7 +813,7 @@ Verification: VER-013
 Statement: Readers who follow the group-buying link reach the platform's front page, but joining group buying needs a helper to register them (SRC-004); "any farmer in Kenya" reading the blog may expect to sign up there.
 Likelihood: medium
 Impact: low
-Treatment: proposed accept: existing group-buying rules unchanged (CON-001); not confirmed by komy; acceptance is the risk-owner's decision
+Treatment: accept (confirmed by komy, Q-065): existing group-buying rules unchanged (CON-001); acceptance still to be recorded by the risk-owner with pex.sh risk accept
 Acceptance-owner: risk-owner
 Residual: yes
 
@@ -811,7 +824,7 @@ Verification: VER-012
 Statement: The automatic supplier check reads text only, so a video that names a group-buying supplier aloud depends on komy's watching (FR-016); and an article approved while it named a supplier outside group buying breaks the Q-016 limit once that supplier joins.
 Likelihood: medium
 Impact: medium
-Treatment: proposed reduce: the platform's supplier records checked at approval (FR-016), komy's watching of videos (FR-005), and withdrawal or editing (FR-006) once a supplier joins; not confirmed by komy; acceptance is the risk-owner's decision
+Treatment: reduce (confirmed by komy, Q-065): the platform's supplier records checked at approval (FR-016), komy's watching of videos (FR-005), and withdrawal or editing (FR-006) once a supplier joins; acceptance still to be recorded by the risk-owner with pex.sh risk accept
 Acceptance-owner: risk-owner
 Residual: yes
 
@@ -822,7 +835,7 @@ Verification: VER-014
 Statement: After a reader taps play, YouTube receives the reader's device address and may set cookies or other storage; this is the first outside service the public pages load (SRC-022); a mistake in design could make the player load before the tap; and a reader who misses the FR-012 note may tap without knowing.
 Likelihood: high
 Impact: low
-Treatment: proposed reduce: tap to load (Q-023) and the FR-012 note, checked by VER-014; what YouTube collects after the tap remains; not confirmed by komy; acceptance is the risk-owner's decision
+Treatment: reduce (confirmed by komy, Q-065): tap to load (Q-023) and the FR-012 note, checked by VER-014; what YouTube collects after the tap remains; acceptance still to be recorded by the risk-owner with pex.sh risk accept
 Acceptance-owner: risk-owner
 Residual: yes
 
@@ -833,7 +846,7 @@ Verification: VER-014
 Statement: Around or after komy's video, YouTube may show other videos or adverts that name medicines or doses, give building measurements or promote a group-buying supplier, which the content rules forbid for komy's own content.
 Likelihood: medium
 Impact: medium
-Treatment: proposed accept: outside komy's control once YouTube is allowed (Q-024); not confirmed by komy; acceptance is the risk-owner's decision
+Treatment: accept (confirmed by komy, Q-065): outside komy's control once YouTube is allowed (Q-024); acceptance still to be recorded by the risk-owner with pex.sh risk accept
 Acceptance-owner: risk-owner
 Residual: yes
 
@@ -844,7 +857,7 @@ Verification: VER-006
 Statement: Videos are far larger than the 100 KB page budget (SRC-005) and have no length limit (Q-025); a farmer who taps play on phone data may pay more than expected, or be unable to watch.
 Likelihood: medium
 Impact: medium
-Treatment: proposed reduce: tap to load (NFR-004), so no video data is used without a tap; not confirmed by komy; acceptance is the risk-owner's decision
+Treatment: reduce (confirmed by komy, Q-065): tap to load (NFR-004), so no video data is used without a tap; acceptance still to be recorded by the risk-owner with pex.sh risk accept
 Acceptance-owner: risk-owner
 Residual: yes
 
@@ -855,7 +868,7 @@ Verification: VER-014
 Statement: A video removed, made private or blocked on YouTube leaves an academy item with nothing to play until komy notices (Q-018).
 Likelihood: medium
 Impact: low
-Treatment: proposed reduce: withdrawal or replacement (FR-006); not confirmed by komy; acceptance is the risk-owner's decision
+Treatment: reduce (confirmed by komy, Q-065): withdrawal or replacement (FR-006); acceptance still to be recorded by the risk-owner with pex.sh risk accept
 Acceptance-owner: risk-owner
 Residual: yes
 
@@ -866,7 +879,7 @@ Verification: VER-002
 Statement: The platform's application output, web server, proxy, firewall and other host logs, and its hosting provider (Kenya for production), may record readers' internet addresses. For our own logs komy allows this only if they are deleted within 7 days (Q-032, Q-058). SRC-025 describes the platform's own deploy files for the hosted test copy: container output is kept until removal unless rotated; the settings say application logs are "kept 14 days by the host", though they hold internal ids only; firewall logging can record blocked visitors. The hosting company's own logs are not a launch condition; their real period is found before launch (VER-016) and stated in the privacy note (Q-058).
 Likelihood: high
 Impact: medium
-Treatment: proposed reduce: 7-day deletion of our own logs with the platform-wide log settings Q-054 allows, checked in VER-002; for the hosting company's own logs, proposed accept with honest disclosure in the privacy note (Q-058), checked in VER-016; not confirmed by komy; acceptance is the risk-owner's decision
+Treatment: reduce (confirmed by komy, Q-065): 7-day deletion of our own logs with the platform-wide log settings Q-054 allows, checked in VER-002; for the hosting company's own logs, accept with honest disclosure in the privacy note (Q-058), checked in VER-016; acceptance still to be recorded by the risk-owner with pex.sh risk accept
 Acceptance-owner: risk-owner
 Residual: yes
 
@@ -877,7 +890,7 @@ Verification: VER-003
 Statement: Whoever holds komy's back-office access can publish to the public under the platform's name. The pages reuse komy's existing back-office sign-in unchanged, a code sent to komy's phone plus an authenticator code (Q-042, Q-052, SRC-036), so this risk is the same as the existing back-office risk, now with a public effect.
 Likelihood: low
 Impact: high
-Treatment: proposed reduce: the existing back-office sign-in and second factor, checked in VER-003; not confirmed by komy; acceptance is the risk-owner's decision
+Treatment: reduce (confirmed by komy, Q-065): the existing back-office sign-in and second factor, checked in VER-003; acceptance still to be recorded by the risk-owner with pex.sh risk accept
 Acceptance-owner: risk-owner
 Residual: yes
 
@@ -888,7 +901,7 @@ Verification: VER-015
 Statement: The platform holds the only copies of komy's articles, lessons, pictures and web approvals, and the visit counts the 3-month target reading depends on; if the platform's backups or restore drill leave the new content out, a fault could lose them.
 Likelihood: low
 Impact: high
-Treatment: proposed reduce: the platform's existing backups and restore drill, extended to the new content (NFR-005, VER-015); not confirmed by komy; acceptance is the risk-owner's decision
+Treatment: reduce (confirmed by komy, Q-065): the platform's existing backups and restore drill, extended to the new content (NFR-005, VER-015); acceptance still to be recorded by the risk-owner with pex.sh risk accept
 Acceptance-owner: risk-owner
 Residual: yes
 
@@ -899,7 +912,7 @@ Verification: VER-002
 Statement: A farm photo could show a recognisable farmer or helper, or carry the exact place it was taken inside the picture file, as tablet cameras commonly record, and publish personal data (review 002, F-022).
 Likelihood: low
 Impact: medium
-Treatment: proposed reduce: agreement confirmed at approval and automatic removal of location data (Q-047, FR-015); not confirmed by komy; acceptance is the risk-owner's decision
+Treatment: reduce (confirmed by komy, Q-065): agreement confirmed at approval and automatic removal of location data (Q-047, FR-015); acceptance still to be recorded by the risk-owner with pex.sh risk accept
 Acceptance-owner: risk-owner
 Residual: yes
 
@@ -907,10 +920,10 @@ Residual: yes
 Owning-gate: 2
 Links: BR-003, FR-006, FR-017
 Verification: VER-003, VER-017
-Statement: komy's back-office sign-in starts with a code sent by SMS (SRC-036). If codes stop arriving, the recovery runbook komy is pointed to (Q-060) covers only a lost phone or authenticator (SRC-037). So publishing, and withdrawing a wrong or harmful item, wait until SMS works again or need a technical host-console step that komy, working from a tablet, may not be able to do. For that step, komy follows, alone, a step-by-step guide that a Claude session writes before launch; nothing from the real server is shown to a Claude session, and if stuck komy describes the problem in komy's own words, never pasting server output (Q-062 as replaced; data policy). The guide is an I-001 deliverable (FR-017), practised once by komy alone on a test copy on the tablet before launch (VER-017). If komy gets stuck, publishing and withdrawal simply wait until the sign-in texts work again (Q-063). Residual parts, for the risk-owner to decide now at the Gate 2 approval: (1) the once-only practice runs on a test copy and does not cover reaching the real production host's console, so that part is untested; (2) the practice may not be done, or not finished, by launch, and launch does not wait for it (Q-064). For both, komy's Q-064 answer proposes accepting this; the risk-owner decides at the Gate 2 approval (recorded with pex.sh risk accept), and if the risk-owner refuses, the requirement goes back for rework. No acceptance is deferred to launch.
+Statement: komy's back-office sign-in starts with a code sent by SMS (SRC-036). If codes stop arriving, the recovery runbook komy is pointed to (Q-060) covers only a lost phone or authenticator (SRC-037). So publishing, and withdrawing a wrong or harmful item, wait until SMS works again or need a technical host-console step that komy, working from a tablet, may not be able to do. For that step, komy follows, alone, a step-by-step guide that a Claude session writes before launch; nothing from the real server is shown to a Claude session, and if stuck komy describes the problem in komy's own words, never pasting server output (Q-062 as replaced; data policy). The guide is an I-001 deliverable (FR-017), practised once by komy alone on a test copy on the tablet before launch (VER-017). If komy gets stuck, publishing and withdrawal simply wait until the sign-in texts work again (Q-063). Residual parts, for the risk-owner to decide now at the Gate 2 approval: (1) the once-only practice runs on a test copy and does not cover reaching the real production host's console, so that part is untested; (2) the practice may not be done, or not finished, by launch, and launch does not wait for it (Q-064). For both, komy's Q-064 answer proposes accepting this; the risk-owner decides at the Gate 2 approval (recorded with pex.sh risk accept), and if the risk-owner refuses, the requirement goes back for rework. No acceptance is deferred to launch. komy's Q-064 (a) said the missed practice would be recorded as a risk at launch; this record moves that decision to the Gate 2 approval, and komy confirmed the change after being told explicitly (Q-065, SRC-042).
 Likelihood: medium
 Impact: medium
-Treatment: proposed accept: wait for SMS to return, or komy does the host-console step alone from the pre-written guide (Q-062, FR-017); the two residual parts above as proposed by komy's Q-064 answer; for the risk-owner to accept or refuse at the Gate 2 approval with pex.sh risk accept
+Treatment: accept (confirmed by komy, Q-065): wait for SMS to return, or komy does the host-console step alone from the pre-written guide (Q-062, FR-017); the two residual parts above as komy's Q-064 answer proposes; acceptance still to be recorded by the risk-owner at the Gate 2 approval with pex.sh risk accept
 Acceptance-owner: risk-owner
 Residual: yes
 
@@ -988,7 +1001,7 @@ Evidence-owner: tester (building team) for the automated checks; product-owner (
 
 ## VER-013 - Group-buying link and way-in check
 Owning-gate: 2
-Method: automated test that every public blog and academy page links to group buying and that the link carries no reader-identifying value; check that the public front page's section bar has a "Learn" link that a visitor who is not signed in can follow to the blog and academy, and that the menu of every signed-in role (komy, helper, supplier, and pickup, shown as "Pickup agrovet", SRC-036) shows the new tab; check the link wording: "Group buying coming soon" before launch day and "Join group buying" from launch day, on every copy, with komy's Swahili wording
+Method: automated test that every public blog and academy page links to group buying and that the link carries no reader-identifying value; check that the public front page's section bar has a "Learn" link that a visitor who is not signed in can follow to the blog and academy, and that the menu of every signed-in role (komy, helper, supplier, and pickup, shown as "Pickup agrovet", SRC-036) shows the new tab; check the link wording: "Group buying coming soon" before launch day and "Join group buying" from launch day, on every copy, with "Jiunge na ununuzi wa pamoja" as the Swahili of "Join group buying"
 Environment: test environment
 Evidence-owner: tester (building team); product-owner for the wording
 

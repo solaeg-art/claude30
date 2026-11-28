@@ -324,7 +324,7 @@ SRC-012, SRC-014):
   nothing identifying about readers (SRC-018, SRC-026).
 
 ## Profile recommendation
-Decided by the sponsor: **standard**, triggers none, after narrowing scope to
+Decided by the sponsor: **standard**, triggers none (re-confirmed at the Gate 2 read-back, Q-065, SRC-042), after narrowing scope to
 the blog and web academy only (SRC-014; recorded in MANIFEST.md Profile). The
 analyst's trigger re-check for the narrowed scope, for the record:
 - Safety: removed by excluding building plans; confirmed by the answers that

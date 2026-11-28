@@ -10,12 +10,12 @@
 Initiative: I-001
 Title: Farm planner, blog and academy add-on for Kenyan poultry farmers
 Created: 2026-11-27T17:52:59Z
-Status: requirements-approval
-Current-owner: human:komy (product-owner)
+Status: requirements-approved
+Current-owner: system-designer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: reviews/requirements-011.md PASS (F-001..F-054 closed; F-055 low, non-blocking: VER-013 lacks the Swahili 'coming soon' wording) → next: human:komy (product-owner)
+Latest-handoff: requirements v011 approved by komy (product-owner) against sha256:859793a829779da58821b376ce561aa6c9ff2b7013b50011ee227adb26a72814 → next: system-designer
 
 ## Profile
 Profile: standard
@@ -53,7 +53,7 @@ Agent-toolkit-commit: 2db06e7f2ed25721f86de3aa95561f166d9c67c8
 | --- | --- | --- | --- |
 
 ## Baselines
-Current-requirements: none
+Current-requirements: v011
 Current-design: none
 Current-delivery: none
 Current-handoff: none
@@ -70,11 +70,12 @@ Current-handoff: none
 | requirements/v008 | requirements | v008 | sha256:a3ddf8ea01bcd877beb501db95dc082f29a6540a33592ab2afa0b31e6c19baab | withdrawn |
 | requirements/v009 | requirements | v009 | sha256:7b0d0f94f6bc41520618d89eeebe5db2e5e4ae4d4aadc97b46c266a14ef810f9 | withdrawn |
 | requirements/v010 | requirements | v010 | sha256:d7ad5a8ffde18d8ab0abea0f39c70bbe7b71b185a16475e85e352d9ac9e2d26f | withdrawn |
-| requirements/v011 | requirements | v011 | sha256:859793a829779da58821b376ce561aa6c9ff2b7013b50011ee227adb26a72814 | candidate |
+| requirements/v011 | requirements | v011 | sha256:859793a829779da58821b376ce561aa6c9ff2b7013b50011ee227adb26a72814 | approved |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| requirements/v011 | sha256:859793a829779da58821b376ce561aa6c9ff2b7013b50011ee227adb26a72814 | komy | product-owner | 2026-11-28T21:21:37Z | I approve requirements v011 sha256:859793a8. Accept RISK-005, RISK-007, RISK-010, RISK-019 | user-turn:2026-11-28/I approve requirements v011 sha256:859793a8. Accept RISK-005, RISK-007, RISK-010, RISK-019 | product-owner: the 51 requirements of v011 become the base for design, slicing and the build packet; reopening them later redoes the work built on them; residual risks RISK-005, RISK-007, RISK-010 and RISK-019 accepted separately; known low finding F-055 (VER-013 lacks the Swahili 'coming soon' wording) carried to the design stage |
 
 ## Questions
 | ID | Class | Gate | Question | Answer-owner | Resolution-owner | Due | State | Answer | Receipt |
@@ -158,9 +159,13 @@ Current-handoff: none
 ## Risks
 | ID | Acceptance-owner | State | Human | Wording | Receipt | Risk-digest |
 | --- | --- | --- | --- | --- | --- | --- |
+| RISK-005 | risk-owner | accepted | komy | I approve requirements v011 sha256:859793a8. Accept RISK-005, RISK-007, RISK-010, RISK-019 | user-turn:2026-11-28/I approve requirements v011 sha256:859793a8. Accept RISK-005, RISK-007, RISK-010, RISK-019 | sha256:bd50d379948671541dfb29471146cce88b85c7242cd6287ad33f44255c86192b |
+| RISK-007 | risk-owner | accepted | komy | I approve requirements v011 sha256:859793a8. Accept RISK-005, RISK-007, RISK-010, RISK-019 | user-turn:2026-11-28/I approve requirements v011 sha256:859793a8. Accept RISK-005, RISK-007, RISK-010, RISK-019 | sha256:8a650c9784047d75769779f73de22e4df188ef68538204b78c654f643d62fd7a |
+| RISK-010 | risk-owner | accepted | komy | I approve requirements v011 sha256:859793a8. Accept RISK-005, RISK-007, RISK-010, RISK-019 | user-turn:2026-11-28/I approve requirements v011 sha256:859793a8. Accept RISK-005, RISK-007, RISK-010, RISK-019 | sha256:ff5b36329512267cb40a482829c249e304731edb1707a28d7273250f0f7b6bf5 |
+| RISK-019 | risk-owner | accepted | komy | I approve requirements v011 sha256:859793a8. Accept RISK-005, RISK-007, RISK-010, RISK-019 | user-turn:2026-11-28/I approve requirements v011 sha256:859793a8. Accept RISK-005, RISK-007, RISK-010, RISK-019 | sha256:0e9e1dc0b0c8705ef49b16da933eeeae8268095a0562a1a38f2532cd5e55fc73 |
 
 ## Coverage
-Coverage: not computed
+Coverage: requirements v011 sha256:859793a829779da58821b376ce561aa6c9ff2b7013b50011ee227adb26a72814: stage=requirements nodes=70 outcomes=1 requirements=51 verified=51 sliced=0 tasks=0
 
 ## Invalidations
 | When | From-gate | Impact | Invalidated | Reason | Human | Receipt |
@@ -197,3 +202,4 @@ Coverage: not computed
 | 2026-11-28T16:29:29Z | requirements-approval | requirements-rework | business-analyst | Product owner requested one change before approving v010: FR-006 priority from should to must; all read-backs and other proposals confirmed (Q-065) — komy: "1-16 correct, removing a must, rest as proposed, standard confirmed" [user-turn:2026-11-28/1-16 correct, removing a must, rest as proposed, standard confirmed] |
 | 2026-11-28T21:18:37Z | requirements-rework | requirements-review | independent-challenger | Requirements v011 frozen (sha256:859793a829779da58821b376ce561aa6c9ff2b7013b50011ee227adb26a72814) after the product owner's requested changes at approval (Q-065..Q-067); no blocking questions open |
 | 2026-11-28T21:20:06Z | requirements-review | requirements-approval | human:komy (product-owner) | reviews/requirements-011.md PASS (F-001..F-054 closed; F-055 low, non-blocking: VER-013 lacks the Swahili 'coming soon' wording) |
+| 2026-11-28T21:21:37Z | requirements-approval | requirements-approved | system-designer | requirements v011 approved by komy (product-owner) against sha256:859793a829779da58821b376ce561aa6c9ff2b7013b50011ee227adb26a72814 |

@@ -16,11 +16,17 @@
 > blog article, written lesson or training video entry; "web tip" is an SMS
 > tip approved for the web.
 >
-> **komy's answers to the design-001 open points (recorded in MANIFEST.md).**
-> Q-070 (F-004, F-015): production hides the reader pages until komy sets
-> the launch-day setting, as a safety net consistent with the launch
-> definition (Q-057); tapping play does not count as a second visit, only
-> the first opening counts. Q-071 (F-003): adding, replacing or removing a
+> **komy's answers to the design-001 open points (Q-070 to Q-073; the
+> researcher records them as evidence with receipt and capacity, design-002
+> F-017).** Q-070 (F-004, F-015): komy asked that production hide the
+> reader pages until komy sets the launch-day setting, as a safety net. That
+> go-public control is a product decision, so it is proposed as DEC-011
+> (product-owner; agent recommendation Option A: hide pages, pictures, the
+> "Learn" link and the menu tab on production until launch day). This design
+> is written for Option A and lists what changes under Option B (no hiding).
+> DEC-011 must be decided before the design is approved. Also from Q-070: a
+> tap on play is not counted as another visit. Every page opening still
+> counts once, reloads included (FR-010). Q-071 (F-003): adding, replacing or removing a
 > picture, or changing a video, clears approval. Q-072 (F-013): before
 > launch the developer sends komy all fixed reader wordings, English and
 > Swahili, as one list; komy approves in chat and the approval is recorded.
@@ -68,7 +74,7 @@ the `web` process (gunicorn, Django), the `worker` process, PostgreSQL.
 | New content module (a new Django app inside the platform, separate from the existing academy app, ADR-001) | Items, pictures, approvals, web-tip approvals, daily counts, launch-day setting, reader pages, content back-office pages, text renderer, picture processing | Building team builds; komy operates |
 | Existing academy app (SMS tips) | None: read-only use of tip texts; its tables, rules and tests stay unchanged (CON-001, ADR-002) | Unchanged |
 | Existing parties app | None: supplier names are read through a read-only query of supplier parties (see "Existing logging and access rules") | Unchanged |
-| Existing web app | A new tab in the main menu for every signed-in role, and a "Learn" link in the public front page's section bar (CON-001 exceptions, Q-052, Q-053) | Building team |
+| Existing web app | A new tab in the main menu for every signed-in role, and a "Learn" link in the public front page's section bar (CON-001 exceptions, Q-052, Q-053); on production both appear only from launch day (DEC-011 Option A, F-021) | Building team |
 | Deploy files and host settings | Time-limited log retention (ADR-005), allowed by Q-054 | Building team; komy as operator |
 
 ## Integrations and public contracts
@@ -96,9 +102,19 @@ condition for any production host:
   rotate by size only and are not used.
 - Host journal: a journald drop-in with time-based file rotation (one file
   per day) and a maximum retention of 5 days, plus a daily timer that
-  vacuums entries older than 5 days, so nothing in the journal is older
-  than 6 days. The timer also writes the age of the oldest entry to a
-  status file that the setup check and the day-8 inspection read.
+  first rotates the active journal files, so they become archived files that
+  the vacuum can delete even on a quiet copy, then vacuums entries older
+  than 5 days. Nothing in the journal is then older than 6 days. After each
+  run the timer writes the age of the oldest remaining entry and the time of
+  the run to a status file.
+- Ongoing check (F-019): the status file is mounted read-only into the
+  worker container. A daily job in the new content module reads it and
+  raises the existing alert to komy (email and SMS) if the oldest entry is
+  older than 6 days, or if the file is missing or more than 2 days old,
+  which means the timer stopped. The job is added to the worker's job list,
+  so the existing heartbeat check also alerts if the job itself stops
+  running. Owner: komy as operator receives the alert. The building team
+  fixes the cause.
 - Firewall: firewall logging switched off on hosts we set up; any remaining
   kernel lines go to the journal and fall under the same limit; text log
   files under `/var/log` that could receive them are rotated daily, keeping
@@ -106,7 +122,7 @@ condition for any production host:
 - Server disk snapshots, if the host offers them: kept 7 days or less, or
   not used (database backups are separate).
 - A production host that cannot provide time-limited deletion of our own
-  application logs does not meet CON-006 and cannot be chosen (Q-073); its own logs (network, load balancer) are disclosed (FR-014).
+  application logs, with an age signal the ongoing check can read, does not meet CON-006 and cannot be chosen (Q-073); its own logs (network, load balancer) are disclosed (FR-014).
 Test copies hold made-up content only (CON-004).
 
 ## Trust boundaries
@@ -120,7 +136,7 @@ Test copies hold made-up content only (CON-004).
 | TB-F Content module to parties and tips data | Server code | Read-only queries | Supplier names read only at approval, never stored with the item, never shown to readers |
 
 ## Existing logging and access rules (F-010)
-From the repository at caa931d8:
+From the repository at caa931d8 (the designer's `git show` reads; the researcher is recording these facts as an evidence record, design-002 F-017):
 - The access log is written only by the policy module on a refused action,
   by one refusal in the evening checks, and for financing reads; no
   middleware writes it per request. The event log is written only by
@@ -170,8 +186,10 @@ From the repository at caa931d8:
    is written.
 4. **Counting.** See ADR-003. Counted: GETs (not HEAD) of reader list pages,
    item pages and the privacy note, whose user agent is not on the robot
-   list, from a session whose role is not komy. The play step is not
-   counted: only the first opening of the page counts (Q-070). One counter row per page key and Africa/Nairobi
+   list, from a session whose role is not komy. Every page opening counts
+   once, reloads included (FR-010); nothing recognises a returning reader.
+   The play step is a second request for a page already counted, so it adds
+   nothing (Q-070). One counter row per page key and Africa/Nairobi
    day, language-neutral, one upsert. A failed counter write is logged as a
    warning naming only the page key (no reader data) and does not fail the
    page (F-012).
@@ -195,18 +213,31 @@ From the repository at caa931d8:
    while the tip's current texts still produce that fingerprint, so any text
    change clears it and non-text saves (for example SMS approval actions)
    do not.
-7. **Withdrawal and deletion.** komy withdraws an item or a web tip, or
-   deletes a picture; the next request no longer returns it (no-store on
-   every page). Each such action also sends komy the existing alert email
-   with the item's code and title (no personal data), so a record exists
-   outside the database for the restore step (F-008).
+7. **Withdrawal, deletion and clearing notices (F-008, F-018).** The next
+   request no longer returns a withdrawn or deleted thing (every page is
+   sent with no-store). One trigger list is used everywhere (Observability,
+   RISK-108, VER-107). These actions each send komy a notice: withdrawing an
+   item, withdrawing a web tip, deleting a picture, and an edit that clears
+   an approved item's approval. The notice carries the kind of action, the
+   item's short code and title, and the time. It holds no personal data.
+   The notice is sent after the change is committed, using the platform's
+   existing alert function, which emails komy at once and queues an SMS to
+   komy. The SMS goes out through the worker with the existing SMS retries.
+   If the email fails, the change stands, since a withdrawal must never be
+   undone by a mail problem. komy then sees "notice email not sent" in the
+   back office, and the SMS still carries the record to komy's phone, outside
+   the database. A tip text changed in the SMS tips area sends no notice,
+   because that area stays unchanged (CON-001). After a restore the tip text
+   and its web approval go back together, to a version komy had approved.
 8. **Launch day.** komy sets the launch-day setting on a copy (ADR-009).
    Before that day the link reads "Group buying coming soon" /
    "Ununuzi wa pamoja unakuja hivi karibuni"; from that day "Join group
-   buying" / "Jiunge na ununuzi wa pamoja" (FR-009). On production only
-   (identified by the platform's existing environment setting, which the
-   deploy settings set, not komy), reader pages and pictures answer like a
-   missing address until that day is set and reached (Q-070, ADR-009).
+   buying" / "Jiunge na ununuzi wa pamoja" (FR-009). Under DEC-011 Option A,
+   on production only (recognised by the platform's existing environment
+   setting, which the deploy settings set, not komy), reader pages and
+   pictures answer like a missing address, and the "Learn" link and menu
+   tab are not shown, until that day is set and reached (F-021). Under
+   Option B, production behaves like the test copies.
 
 ```mermaid
 sequenceDiagram
@@ -244,6 +275,15 @@ sequenceDiagram
   covered by komy's watched confirmation, FR-016); web tips, both web texts
   as shown. Matching is case-insensitive on the organisation and contact
   name of every supplier party that has not ended.
+- **List summaries (F-022).** komy does not write a separate summary. Each
+  list entry's summary is made from the item's own reader-visible text, in
+  the page language. Articles and lessons use their text, video entries
+  their description, web tips their web text. The marks are removed, link
+  text is kept, link addresses and picture references are dropped, and the
+  result is cut at a word boundary to at most 200 characters. The summary
+  is therefore covered by the fingerprint, the supplier check and the
+  both-languages rule through the text it comes from, and an edit to the
+  text changes it.
 - **Both languages.** Written items need English and Swahili titles and
   texts (FR-007); video entries need one language label; web tips need
   both web texts non-empty.
@@ -252,7 +292,7 @@ sequenceDiagram
 A picture is returned to a reader only if it belongs to an item that is
 published at that moment and the picture was part of the item when it was last approved (ADR-011);
 every other picture address (draft, withdrawn, approval cleared, deleted,
-on production before launch day, unknown id) answers exactly like a
+on production before launch day under DEC-011 Option A, held after a restore, unknown id) answers exactly like a
 missing address. komy sees all pictures through a komy-only back-office
 address. Verified by VER-106.
 
@@ -275,7 +315,7 @@ weight check (VER-102).
 | Play step | YouTube refuses or unreachable | YouTube's own error in the player; written content still shows (RISK-012) |
 | Launch-day setting | Missing or wrong on a copy | Wrong wording on that copy; on production the pages stay hidden until komy sets it (Q-070, RISK-104) |
 | Tip texts changed after web approval | — | Fingerprint differs, web tip not shown; no write into the tips table |
-| Restore | Withdrawals, clearings and deletions after the restore point are lost | Restore step below; RISK-108 |
+| Restore | Withdrawals, clearings and deletions after the restore point are lost | Reader hold and re-application step below (ADR-012); RISK-108 |
 
 ## Observability
 | Signal | Tied to | Owner | Alert |
@@ -283,8 +323,8 @@ weight check (VER-102).
 | Daily counts per page and month totals, with zero-count days marked | FR-010, VER-011 | komy; sponsor reads the target | None; komy reads monthly |
 | Warning log line on a failed counter write (page key only) | FR-010 (F-012) | Building team; komy as operator | Visible in the error log; the day is marked on the counts page |
 | Application error log (no client address on purpose; time-limited retention) | NFR-003, CON-006 | Building team | Existing |
-| Journal oldest-entry age status file | CON-006, VER-104 | komy as operator; building team sets it up | Setup check fails if over 6 days |
-| Existing alert email on every withdrawal, approval clearing and picture deletion | FR-006, RISK-108 | komy | Informational |
+| Journal oldest-entry age and last timer run (status file) | CON-006, RISK-102, VER-104 | komy receives; building team fixes | Daily job raises the existing alert (email and SMS) if the oldest entry is over 6 days or the file is missing or over 2 days old; heartbeat alert if the job stops; setup check |
+| Notice (existing alert: email now, SMS through the worker) on each item withdrawal, web-tip withdrawal, picture deletion and approval-clearing edit (Flow 7) | FR-006, RISK-108, VER-107 | komy | Informational; "notice email not sent" shown in the back office on email failure |
 | Day-8 log inspection after scripted visits | CON-006, NFR-003, VER-002 | Tester | Fails the release |
 | Approval-time page weight figure | NFR-001, VER-102 | komy | Approval refused if over budget |
 
@@ -319,19 +359,35 @@ migrations; reversing them drops content, so take a backup first; content is
 otherwise restorable within the existing 1-hour recovery point (NFR-005).
 Log settings revert independently. Time to roll back code: under 1 hour.
 
-**After a database restore (F-008).** A restore to an earlier point also
-undoes withdrawals, approval clearings, web-tip withdrawals and picture
-deletions made after that point, so a withdrawn item could be public again.
-The restore runbook gains a step before the web process is started: komy
-opens the alert emails sent after the restore point (Flow 7) and re-applies
-each withdrawal and deletion from the tablet; the extended restore drill
-checks this step (VER-015, VER-107). Residual part: RISK-108.
+**After a database restore (F-008, F-018, ADR-012).** A restore to an
+earlier point also undoes item withdrawals, web-tip withdrawals, picture
+deletions and approval-clearing edits made after that point, so a
+withdrawn item could be public again. The steps, in an order that can
+actually run:
+1. In the existing restore shell step, before the web process starts, the
+   operator switches on the reader hold with one command. While the hold
+   is on, every reader page and picture on that copy answers "temporarily
+   unavailable", nothing is counted, and the "Learn" link and menu tab stay
+   as they are.
+2. The web process starts. komy signs in to the content back office, which
+   works normally during the hold.
+3. komy goes through the notices (email or SMS) sent after the restore
+   point. Each withdrawal and deletion is done again. For an
+   approval-clearing edit, the edit itself was lost and the older approved
+   version is back: komy either withdraws that item or makes the edit again,
+   which clears its approval again. The back office also lists every item
+   and web tip approved after the restore point, to help komy check.
+4. komy releases the hold from the back office (audited). Reader pages come
+   back.
+While the hold is on, readers see "temporarily unavailable" for as long as
+komy needs, inside the existing 12-hour recovery time. The extended restore
+drill runs these steps (VER-015, VER-107). Residual part: RISK-108.
 
 ## Operational ownership
 komy runs the pages as part of running the platform (Q-052): writing,
 approval, withdrawal, launch-day setting on production and, after launch,
 on each test copy komy can sign in to (ADR-009), monthly count reading,
-the post-restore re-application step. The building team owns code, tests,
+the post-restore re-application and hold release, receiving log-age alerts. The building team owns code, tests,
 deploy-file and host log settings, the recovery guide (FR-017), the
 day-8 inspection, and releases carrying approved wordings and the host
 period. Cost owner: sponsor; added running cost is negligible.
@@ -401,7 +457,7 @@ the building team, within the ADRs:
 | --- | --- | --- |
 | SPIKE-001 YouTube embed with origin-only iframe referrer on Android Chrome; 0 YouTube requests before the tap; what the nocookie player stores after play (SRC-044 low) | 2 hours | ADR-004; if it fails, DEC-004 Option C needs a superseding DEC decided by the data-owner |
 | SPIKE-002 Pillow re-encode of a tablet photo: no metadata left; page within 100 KB; under 5 s; peak memory per upload measured against the 100 MB expectation, through the in-memory upload handler | 3 hours | ADR-006, Capacity |
-| SPIKE-003 Log inventory on the hosted test copy with made-up addresses: which stores hold an address on day 0, explicitly including Caddy runtime and error output (for example failed secure-connection handshakes), gunicorn error output, Django, the kernel and firewall lines and the journal; and that the journald settings remove them by day 6 | 4 hours over 8 days | ADR-005, VER-104 |
+| SPIKE-003 Log inventory on the hosted test copy with made-up addresses: which stores hold an address on day 0, explicitly including Caddy runtime and error output (for example failed secure-connection handshakes), gunicorn error output, Django, the kernel and firewall lines and the journal; that on a quiet copy with almost no traffic the daily rotate-then-vacuum timer removes them by day 6; and that the daily job alerts when the timer is stopped | 4 hours over 8 days | ADR-005, VER-104 |
 | SPIKE-004 Zero `Set-Cookie` headers on reader responses through the existing middleware, signed out and signed in as a party (only the existing session cookie refresh allowed) | 1 hour | ADR-001, ADR-008 |
 
 ## Notes
@@ -428,3 +484,13 @@ the building team, within the ADRs:
 | F-014 | ADR-007 records why no-store is kept for pictures |
 | F-015 | komy decided the play step is not counted (Q-070); VER-011 expectation stated in `05-data-and-risk.md` |
 | F-016 | ADR path corrected; menu change described as behaviour; size estimate removed |
+
+## Rework of review design-002
+| Finding | What changed |
+| --- | --- |
+| F-017 | Production hiding is proposed as DEC-011 (product-owner; recommendation Option A), not taken from Q-070 as if it were a decision; DEC-009 is not superseded, because its wording rule is unchanged and DEC-011 adds to it; the researcher records Q-070 to Q-073 and the F-010 repository facts as evidence |
+| F-018 | Reader hold set in the restore shell step, then komy re-applies and releases from the back office (ADR-012); one trigger list for notices; sent after commit through the existing alert function (email now, SMS with worker retries); an email failure never undoes the change; lost clearings handled by withdrawing or editing again |
+| F-019 | The timer rotates the active journal files before vacuuming; the status file is read daily by a worker job that alerts komy through the existing alert channel, and the heartbeat covers the job itself; ADR-005 tells the data-owner that DEC-005 Option A's premise changed; SPIKE-003 checks a quiet copy |
+| F-020 | Flow 4 and ADR-003: every page opening counts once, reloads included; the play step adds nothing |
+| F-021 | On production the "Learn" link and menu tab follow the same rule as the pages (DEC-011 Option A); VER-103 |
+| F-022 | List summaries are made from the item's own text, description or web text, so the fingerprint, supplier check and both-languages rule cover them |

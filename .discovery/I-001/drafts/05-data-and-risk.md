@@ -6,8 +6,9 @@
 > capacity through `pex.sh risk accept` before design approval; agents never
 > accept risk. Governing decisions: DEC-001 to DEC-010 (decided). Gate 2
 > risks RISK-001 to RISK-019 keep their treatments; the risks below are new
-> at design time. komy's answers Q-070 to Q-073 (MANIFEST.md) are applied
-> throughout.
+> at design time. komy's answers Q-070 to Q-073 are applied (the researcher records
+> them as evidence). Production hiding is proposed as DEC-011 (Option A
+> recommended, undecided); this file is written for Option A.
 
 ## Data concepts and ownership
 | Concept | Identifier | Relationships and states | Source of truth | Owning capacity |
@@ -17,11 +18,12 @@
 | Approval record | random id | one per approval of an item; four confirmations, fingerprint approved, time, komy's account id | Platform database | product-owner |
 | Web-tip approval | random id | links one existing SMS tip; four confirmations; fingerprint of the tip's two texts at approval; withdrawn flag; shown only while the fingerprint still matches (DEC-002) | Platform database | product-owner |
 | Daily count | page key + day | page key is a list, an item or the privacy note; Africa/Nairobi day; a number only | Platform database (DEC-003) | data-owner |
-| Launch-day setting | one record per copy | unset or a date; komy only, audited (DEC-009) | Each copy's database | product-owner |
+| Launch-day setting | one record per copy | unset or a date; komy only, audited (DEC-009); on production also the go-public point (DEC-011 Option A) | Each copy's database | product-owner |
+| Reader hold | one record per copy | off or on; switched on by the operator's restore command, released by komy in the back office, audited (ADR-012) | Each copy's database | product-owner |
 | Recorded launch date for seeds | code constant | empty until launch; filled by a release after launch (ADR-009) | Code | product-owner |
 | Fixed wordings catalogue | key + language | link wordings, video note, privacy note, labels (DEC-008); approved by komy as one list in chat before launch, recorded (Q-072) | Code | product-owner |
 | Supplier names (read, not stored) | existing party id | current supplier parties' organisation and contact names; read at approval, shown to komy only | Existing parties records | data-owner |
-| Audit events and alert emails | existing | content actions write events with record ids; withdrawals and deletions also send komy the existing alert email with item code and title | Existing event log; komy's mailbox | data-owner |
+| Audit events and notices | existing | content actions write events with record ids; item withdrawals, web-tip withdrawals, picture deletions and approval-clearing edits also send komy a notice through the existing alert function (email at once, SMS through the worker), after commit, with action, item code, title and time | Existing event log; komy's mailbox and phone | data-owner |
 
 ## Classification, purpose and access
 | Concept | Classification | Purpose | Access |
@@ -78,10 +80,13 @@ pictures, approvals, web-tip approvals, counts and the launch-day setting
 after restore (VER-015). A restore loses everything after the restore
 point, including withdrawals, approval clearings, web-tip withdrawals and
 picture deletions, which could make a withdrawn item public again (F-008).
-Treatment: each of those actions sends komy the existing alert email; the
-restore runbook gains a step, before the web process starts, in which komy
-re-applies every withdrawal and deletion e-mailed after the restore point
-(VER-107); residual part RISK-108. The database holds no reader address, so
+Treatment (ADR-012): each of those actions sends komy a notice by email and
+SMS (Flow 7 in `04-system-design.md`). In the restore shell step the
+operator switches on the reader hold before the web process starts. komy
+then re-applies every withdrawal and deletion noticed after the restore
+point. For a lost approval-clearing edit, komy withdraws the item or makes
+the edit again. komy then releases the hold (VER-107). Residual part:
+RISK-108. The database holds no reader address, so
 no database backup keeps one (NFR-005); server disk snapshots that copy log
 files are kept 7 days or less or not used (ADR-005).
 
@@ -117,7 +122,7 @@ exit cost: pictures export to files or object storage with a one-off script
 | Readers' privacy | Cookies or records naming a signed-in reader | TB-A | Reader layout without forms or CSRF token; reader views write no session, event or access entry (F-010); tests (SPIKE-004, VER-002) |
 | Readers' privacy | Player loads before tap | TB-D | Nothing from YouTube in the first page (ADR-004, VER-014) |
 | Readers' privacy | Logs keep addresses beyond 7 days | Logs | Time-limited retention (ADR-005), VER-104, day-8 inspection (VER-002) |
-| Withdrawal | Restore republishes withdrawn items | Restore | Alert email record and re-application step (VER-107, RISK-108) |
+| Withdrawal | Restore republishes withdrawn items | Restore | Reader hold, notices by email and SMS, re-application step (ADR-012, VER-107, RISK-108) |
 | Availability | Flood of requests | TB-A | Existing front door; headroom; one upsert per view |
 
 ## Abuse cases
@@ -155,15 +160,16 @@ would be a specialist consultation the lead can request.
 | --- | --- | --- | --- |
 | Counter writes fail | Warning log line; zero-count day marked on the counts page (F-012) | Days missing for the target | Fix and redeploy; komy judges on counted days |
 | YouTube refuses embeds | VER-014, komy's check | Videos do not play | Superseding DEC for link-out |
-| Journal retention stops working | Oldest-entry status over 6 days (VER-104), day-8 inspection | 7-day promise broken (RISK-013) | Fix the timer or settings; vacuum; record under the breach runbook if needed |
+| Journal retention stops working | Daily job alerts komy (email and SMS) when the oldest entry is over 6 days or the status file is missing or stale; heartbeat alert if the job stops; day-8 inspection | 7-day promise broken (RISK-013) | Building team fixes the timer or settings and vacuums; record under the breach runbook if needed |
 | Pillow flaw announced | Dependency advisories | Upload path, komy-only | Update the dependency |
 | Launch-day setting missing or wrong | VER-103 wording check per copy | Wrong wording | komy or the copy's operator sets it |
-| Restore republishes withdrawn items | Restore runbook step | Harmful item public again | Re-application from alert emails (VER-107) |
+| Restore republishes withdrawn items | Restore runbook: reader hold on before the web process starts | Without the hold, a harmful item would be public again | Re-application from notices, then release (VER-107) |
 | Sign-in codes stop (RISK-019) | komy cannot sign in | Publishing and withdrawal wait | FR-017 guide |
 
 ## Play step and VER-011 (F-015)
-komy decided the play step is not counted; only the first opening of a page
-counts (Q-070). RISK-005 is therefore unchanged by videos. VER-011's
+Every page opening counts once, reloads included (FR-010); nothing
+recognises a returning reader. The play step is a second request for a page
+already counted, so it adds nothing (Q-070). RISK-005 is therefore unchanged by videos. VER-011's
 scripted expectation: one count per page opening; play steps add nothing.
 
 ## RISK-101 - YouTube changes or refuses the privacy-enhanced embed
@@ -184,7 +190,7 @@ Verification: VER-002, VER-104
 Statement: Caddy and gunicorn runtime and error output can carry client addresses even without access logs (SRC-025), so the 7-day promise rests on time-limited retention; the journal settings or the daily vacuum could stop working, or the unknown production host may not offer time-limited retention of application output.
 Likelihood: medium
 Impact: medium
-Treatment: reduce: journald log driver with 5-day retention, daily files and a daily vacuum timer, firewall logging off, oldest-entry status checked by VER-104 and the day-8 inspection; a host without time-limited deletion of our own application logs cannot be chosen (Q-073)
+Treatment: reduce: journald log driver; journal kept 5 days; a daily timer rotates the active files and then vacuums, so quiet copies are covered; firewall logging off; a daily worker job reads the oldest-entry status and alerts komy through the existing alert channel, and the heartbeat alerts if that job stops (VER-104); day-8 inspection; a host without time-limited deletion of our own application logs and an age signal cannot be chosen (Q-073). Note for the data-owner: DEC-005 Option A was chosen on the premise that the promise holds even if deletion fails. Error output can carry addresses, so that premise no longer holds. The promise now depends on the deletion timer, as DEC-005 Option B would have, and this residual risk is accepted knowing that (ADR-005)
 Acceptance-owner: risk-owner
 Residual: yes
 
@@ -206,7 +212,7 @@ Verification: VER-103
 Statement: Each running copy needs the setting; after launch, a running test copy that nobody updates keeps showing "Group buying coming soon" until its operator sets the date, breaking FR-009's "every copy"; rebuilt copies are covered once the recorded launch date is released.
 Likelihood: medium
 Impact: low
-Treatment: reduce: seeds leave it unset before launch; on launch day komy sets production, which also makes the production pages public (Q-070); within a day the building team releases the recorded launch date for seeds and the operator of each running test copy sets it (komy from the tablet where komy can sign in); VER-103 checks each copy after launch
+Treatment: reduce: seeds leave it unset before launch; on launch day komy sets production, which under DEC-011 Option A also makes the production pages, "Learn" link and menu tab appear; within a day the building team releases the recorded launch date for seeds, and the operator of each running test copy sets it (komy from the tablet where komy can sign in); VER-103 checks each copy after launch
 Acceptance-owner: risk-owner
 Residual: yes
 
@@ -217,7 +223,7 @@ Verification: VER-015
 Statement: If a pictured person withdraws agreement, komy deletes the picture at once, but point-in-time backups keep it for up to the 30-day window and a restore could bring it back.
 Likelihood: low
 Impact: low
-Treatment: reduce: the deletion sends komy an alert email and the restore step re-applies it (VER-107); otherwise accept
+Treatment: reduce: the deletion sends komy a notice by email and SMS, and the post-restore step re-applies it under the reader hold (ADR-012, VER-107); otherwise accept
 Acceptance-owner: risk-owner
 Residual: yes
 
@@ -247,10 +253,10 @@ Residual: no
 Owning-gate: 4
 Links: FR-006, BR-003
 Verification: VER-107
-Statement: A restore to up to 1 hour earlier undoes withdrawals, approval clearings and deletions made after the restore point; if komy misses an alert email or the step is skipped, a wrong or harmful item is public again.
+Statement: A restore to up to 1 hour earlier undoes item withdrawals, web-tip withdrawals, picture deletions and approval-clearing edits made after the restore point. Under the reader hold nothing is public until komy releases it, but if a notice is missed (email failed and SMS lost) or komy releases the hold too early, a wrong or harmful item is public again.
 Likelihood: low
 Impact: medium
-Treatment: reduce: alert email on every withdrawal, clearing and deletion; restore runbook step to re-apply them before the web process starts; drill check (VER-107)
+Treatment: reduce: a notice by email at once and SMS with worker retries for each of the four actions, sent after commit; the reader hold is switched on in the restore shell step before the web process starts; komy re-applies the actions, reviews the list of approvals made after the restore point, then releases the hold; drill check (VER-107)
 Acceptance-owner: risk-owner
 Residual: yes
 
@@ -271,14 +277,14 @@ Evidence-owner: tester (building team)
 ## VER-103 - Launch-day setting drives the wording on every copy
 Owning-gate: 4
 Links: FR-009, BR-001
-Method: automated test with a controlled clock: unset or a future date shows the coming-soon wordings; from the date, the Join wordings; only komy can change the setting and each change writes an event; the seed leaves it unset while the recorded launch date is empty and sets it from that date once released; after launch, a recorded check on each running copy that it shows the Join wordings; with production settings, that reader pages and pictures answer like a missing address until the setting is set and its date reached, and are served from then (Q-070)
+Method: automated test with a controlled clock: unset or a future date shows the coming-soon wordings; from the date, the Join wordings; only komy can change the setting and each change writes an event; the seed leaves it unset while the recorded launch date is empty and sets it from that date once released; after launch, a recorded check on each running copy that it shows the Join wordings; with production settings and DEC-011 Option A, that reader pages and pictures answer like a missing address and the "Learn" link and every signed-in role's menu tab are absent until the setting is set and its date reached, and all appear from then (F-021)
 Environment: test environment; each running copy after launch
 Evidence-owner: tester (building team); product-owner for production
 
 ## VER-104 - Log retention we control is time-limited and configured
 Owning-gate: 4
 Links: CON-006
-Method: build test that the deploy files set the journald log driver for every service, that the host setup installs the journal drop-in (5-day retention, daily files) and the daily vacuum timer, that firewall logging is switched off, and that no access log or client-address field is configured in Caddy, gunicorn or Django logging; setup check on each copy we run that the oldest-entry status is within 6 days; SPIKE-003's inventory, including Caddy and gunicorn error output, recorded as evidence
+Method: build test that the deploy files set the journald log driver for every service, that the host setup installs the journal drop-in (5-day retention, daily files) and the daily timer that rotates the active journal files and then vacuums, and that the status file is mounted read-only into the worker, that firewall logging is switched off, and that no access log or client-address field is configured in Caddy, gunicorn or Django logging; setup check on each copy we run that the oldest-entry status is within 6 days; SPIKE-003's inventory, including Caddy and gunicorn error output, recorded as evidence; automated test that the daily job raises the existing alert when the oldest entry is over 6 days and when the status file is missing or more than 2 days old
 Environment: continuous test run on the execution repository; each copy's setup
 Evidence-owner: tester (building team); data-owner for production
 
@@ -299,7 +305,7 @@ Evidence-owner: tester (building team)
 ## VER-107 - Restore re-applies withdrawals and deletions
 Owning-gate: 4
 Links: FR-006
-Method: restore drill extension: withdraw an item, clear an approval, withdraw a web tip and delete a picture after the restore point; restore; check that each action produced an alert email and that, after the runbook step, none of them is public
+Method: restore drill extension: after the restore point, withdraw an item, make an approval-clearing edit, withdraw a web tip and delete a picture; check that each produced a notice by email and a queued SMS, and that an email failure leaves the change in place with "notice email not sent" shown; restore and switch on the reader hold before starting the web process; check that reader pages and pictures answer "temporarily unavailable" and nothing is counted while the hold is on; re-apply the four actions as the runbook says, release the hold, and check that none of them is public
 Environment: restore drill throwaway databases with made-up data
 Evidence-owner: tester (building team)
 

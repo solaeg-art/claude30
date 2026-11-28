@@ -115,4 +115,3 @@ Residual-risks: none
 
 | Finding | Pass | Closure | Note |
 | --- | --- | --- | --- |
-| none | - | - | First design pass; there are no earlier design findings |

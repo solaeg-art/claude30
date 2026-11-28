@@ -10,12 +10,12 @@
 Initiative: I-001
 Title: Farm planner, blog and academy add-on for Kenyan poultry farmers
 Created: 2026-11-27T17:52:59Z
-Status: requirements-review
-Current-owner: independent-challenger
+Status: requirements-rework
+Current-owner: business-analyst
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: Requirements v006 frozen (sha256:cdb0c6c5a802c800f2ffcf04e59e394ef6a25b2954f7a485f208e8718214da78) after rework of review 005; no blocking questions open → next: independent-challenger
+Latest-handoff: reviews/requirements-006.md CHANGES_REQUESTED: F-041..F-044 (F-001..F-040 closed fixed) → next: business-analyst
 
 ## Profile
 Profile: standard
@@ -173,3 +173,4 @@ Coverage: not computed
 | 2026-11-28T06:15:51Z | requirements-rework | requirements-review | independent-challenger | Requirements v005 frozen (sha256:6c71fe14cbe370627befb684f8ed4c87b215e5b538462079ab477de8381080f1) after rework of review 004; no blocking questions open |
 | 2026-11-28T06:18:14Z | requirements-review | requirements-rework | business-analyst | reviews/requirements-005.md CHANGES_REQUESTED: F-036..F-040 (F-001..F-035 closed fixed) |
 | 2026-11-28T10:43:59Z | requirements-rework | requirements-review | independent-challenger | Requirements v006 frozen (sha256:cdb0c6c5a802c800f2ffcf04e59e394ef6a25b2954f7a485f208e8718214da78) after rework of review 005; no blocking questions open |
+| 2026-11-28T10:46:00Z | requirements-review | requirements-rework | business-analyst | reviews/requirements-006.md CHANGES_REQUESTED: F-041..F-044 (F-001..F-040 closed fixed) |

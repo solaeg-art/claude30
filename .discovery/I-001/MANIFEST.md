@@ -10,12 +10,12 @@
 Initiative: I-001
 Title: Farm planner, blog and academy add-on for Kenyan poultry farmers
 Created: 2026-11-27T17:52:59Z
-Status: requirements-approval
-Current-owner: human:komy (product-owner)
+Status: requirements-rework
+Current-owner: business-analyst
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: reviews/requirements-010.md PASS (F-001..F-053 closed; F-054 low, non-blocking: tell komy Q-064(a) timing changed at read-back) → next: human:komy (product-owner)
+Latest-handoff: Product owner requested one change before approving v010: FR-006 priority from should to must; all read-backs and other proposals confirmed (Q-065) — komy: "1-16 correct, removing a must, rest as proposed, standard confirmed" [user-turn:2026-11-28/1-16 correct, removing a must, rest as proposed, standard confirmed] → next: business-analyst
 
 ## Profile
 Profile: standard
@@ -142,6 +142,7 @@ Current-handoff: none
 | Q-062 | blocking | 2 | During an SMS outage, who carries out the technical host-console step to let komy publish or withdraw content? | product-owner | lead | Gate 2 | answered | a: before launch a Claude session writes a step-by-step guide for the sign-in-recovery host-console step; during an SMS outage komy follows it alone; nothing from the real server is shown to a Claude session; if stuck, komy describes the problem in own words, never pasting server output. (Earlier answer, now replaced: komy with live step-by-step help from a Claude session, 2026-11-28.) | komy; user-turn:2026-11-28/a, yes I-002 too |
 | Q-063 | blocking | 2 | Is the sign-in recovery guide (for an SMS outage) part of what I-001 delivers, is it rehearsed once on a test copy before launch, and if komy gets stuck does publishing simply wait for SMS to return? | product-owner | lead | Gate 2 | answered | suggestion: the sign-in recovery guide is part of what I-001 delivers; before launch komy practises it once on a test copy, on the tablet, to check it can be followed alone; if komy gets stuck, publishing and withdrawal simply wait until the sign-in texts work again | komy; user-turn:2026-11-28/Q-063 suggestion, I-002 all suggestions |
 | Q-064 | blocking | 2 | If the recovery-guide rehearsal (VER-017) is not done before launch, does the platform launch wait, or is it an accepted risk? And does komy accept that a rehearsal on a test copy is not an end-to-end test of the real server step? | risk-owner | lead | Gate 2 | answered | suggestions: (a) the platform launch does not wait for the recovery-guide practice; if it has not been done by launch, the missed practice is recorded as a risk komy accepts at launch; (b) komy knowingly accepts that a practice on a test copy is not an end-to-end test of the real server step | komy; user-turn:2026-11-28/Q-064 suggestions, I-002 all suggestions |
+| Q-065 | blocking | 2 | Gate 2 read-back: are the 16 'all suggestions' answers correct as they now stand (including Q-064(a) moved from launch to the Gate 2 approval), and does komy confirm the analyst's proposals (priorities, risk treatments, FR-004 re-approval after edit, NFR-004 no video data before tap) and the standard profile? | product-owner | lead | Gate 2 approval | answered | 1-16 correct (including the Q-064(a) change, told explicitly), removing a must (FR-006 withdrawal raised from should to must), rest as proposed (all other priorities, risk treatments as proposed, FR-004 re-approval after edit, NFR-004 no video data before tap), standard confirmed (profile stays standard despite the host's possibly unknown log period) | komy; user-turn:2026-11-28/1-16 correct, removing a must, rest as proposed, standard confirmed |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |
@@ -190,3 +191,4 @@ Coverage: not computed
 | 2026-11-28T16:21:52Z | requirements-review | requirements-rework | business-analyst | reviews/requirements-009.md CHANGES_REQUESTED: F-052, F-053 (F-001..F-051 closed fixed) |
 | 2026-11-28T16:22:28Z | requirements-rework | requirements-review | independent-challenger | Requirements v010 frozen (sha256:d7ad5a8ffde18d8ab0abea0f39c70bbe7b71b185a16475e85e352d9ac9e2d26f) after rework of review 009; no blocking questions open |
 | 2026-11-28T16:24:07Z | requirements-review | requirements-approval | human:komy (product-owner) | reviews/requirements-010.md PASS (F-001..F-053 closed; F-054 low, non-blocking: tell komy Q-064(a) timing changed at read-back) |
+| 2026-11-28T16:29:29Z | requirements-approval | requirements-rework | business-analyst | Product owner requested one change before approving v010: FR-006 priority from should to must; all read-backs and other proposals confirmed (Q-065) — komy: "1-16 correct, removing a must, rest as proposed, standard confirmed" [user-turn:2026-11-28/1-16 correct, removing a must, rest as proposed, standard confirmed] |

@@ -43,7 +43,9 @@ approves all content; the SMS tip content rule applies; the academy reuses
 the SMS tips plus new lessons; pages in English and Swahili; pages link to
 group buying (later a plain-text "coming soon" note with no link,
 Q-038); pages may go public before the group-buying launch
-preconditions are met; general advice only, with all measurements and
+preconditions are met, on a separate small public website just for the
+blog and academy, with real content and no test sign-ins (Q-030 option 3,
+SRC-029, replacing the earlier Droplet test copy choice); general advice only, with all measurements and
 building specifications kept in I-002 (later narrowed by Q-021 to building
 measurements only; feed and water amounts allowed, SRC-026); visits counted anonymously only (no
 cookies, no stored addresses, nothing identifying; a count per page per
@@ -136,8 +138,8 @@ data flow (SRC-014).
 
 **Deployment constraints.** Environments: local, staging, test, hosted
 staging and production. Every copy except production holds made-up data only
-at the base SHA (komy changed this rule for blog and academy content on the
-Droplet test copy, Q-030);
+(ADR-003; unchanged by I-001, whose real content goes on a separate public
+blog site, Q-030 option 3);
 production waits for launch preconditions (LP-1 to LP-11) recorded through the
 earlier initiative (SRC-004, SRC-005, SRC-008). Every page response is sent
 with "do not store" caching except static files, and this would also apply
@@ -196,40 +198,41 @@ resolved by komy's answers are kept with their resolution:
 6. **"No details kept" and measuring success.** Only an anonymous count
    per page per day; no cookies on blog and academy pages, no addresses in
    application data (Q-015). The existing platform can set a session
-   cookie, a form-protection cookie and a messages cookie (SRC-017). The
-   "coming soon" link leads to the front page, which sets one
-   form-protection cookie; komy accepted this (Q-028). A visit is one page
+   cookie, a form-protection cookie and a messages cookie (SRC-017); the
+   separate public blog site must set none. Its "coming soon" note has no
+   link, so the Q-028 front-page cookie case is moot. A visit is one page
    opened by a real browser, not a search-engine robot, while komy is not
-   signed in; reloads within a few minutes do not count again (Q-019,
-   Q-033; the minutes are open, PQ-39). Technical logs with reader
-   addresses are allowed only if deleted within 7 days (Q-032). SRC-025
-   (low confidence on tool defaults) finds no access log turned on for the
-   web server or HTTPS front door. But container output is kept until the
-   container is removed unless rotation is set up; the settings' "kept 14
-   days by the host" has no matching setting in the deploy files; the
-   firewall setup.sh turns on can record addresses of blocked visitors; and
-   the hosting provider's logs are unchecked.
+   signed in; every opening counts, reloads included (Q-019, Q-033;
+   SRC-029). Dropping the reload rule removes the need to recognise a
+   returning browser. Technical logs with reader addresses are allowed only
+   if deleted within 7 days (Q-032), on whatever host the public blog site
+   uses (a Gate 3 matter). SRC-025's findings about the Droplet test copy
+   show how such logs are missed: container output kept until removal, an
+   unbacked "14 days" comment, and firewall logging of blocked visitors.
+   What applies if the host keeps logs komy cannot delete is open (PQ-45).
+   Whether readers are told about the logs is open (PQ-48).
 7. **Languages.** Resolved: English and Swahili (Q-010).
 8. **Link to group buying.** Replaced: komy first asked for a link
    (Q-011, Q-020); the pages now carry a plain-text "coming soon" note with
    no link (Q-038). Adding a link to the blog from an existing group-buying
    page would change that page (CON-001 in `02-requirements.md`); it was
    not requested.
-9. **Going public before production launch.** Resolved: the blog and
-   academy run on the Droplet test copy with real articles and videos
-   before launch; the test-copy rule becomes "real articles allowed, still
-   no real personal data" (Q-030). At the base SHA only test-phones had a
-   password there; the front page, sign-in and admin login were open
-   (SRC-027). komy chose: on the public test copy only the blog and academy
-   pages are open, the platform pages get a simple password, and "coming
-   soon" is plain text with no link (Q-038, SRC-028). This replaces the
-   link in Q-020 and makes the Q-028 front-page cookie case moot. Whether
-   the health page, uptime callback and SMS webhook stay open without the
-   password is open, non-blocking (PQ-41). What happens after launch is
-   open (Q-040).
+9. **Going public before production launch.** Resolved by reframing:
+   a separate small public website just for the blog and academy (the
+   public blog site), with real content and no test sign-ins, before the
+   platform launches (Q-030 option 3, SRC-029). This replaces the Droplet
+   test copy. The test-copy rule (made-up data only) applies again
+   unchanged. The test-copy password (Q-038), the front-page cookie (Q-028)
+   and the open machine addresses (Q-041) are moot; so is the reload window
+   (Q-039). Still open, proposed blocking: how komy signs in to publish
+   there (PQ-42), how SMS tips reach it before launch (PQ-43), the supplier
+   list for the content check (PQ-44), and whether content and counts must
+   survive a rebuild (PQ-46). What happens after launch is open (Q-040).
 10. **Page weight and pictures.** Resolved: pictures allowed, small and
     compressed; the 100 KB first load is a pass/fail rule for the page
-    itself, with videos loading only on tap (Q-036).
+    itself, with videos loading only on tap (Q-036). Whether pictures may
+    show recognisable people, and whether location data inside picture
+    files must be removed, is open (PQ-47).
 11. **YouTube and "nothing identifying".** Resolved: tap to load. The
     YouTube player appears only after the reader taps play, and nothing goes
     to YouTube before that (Q-023). After the tap, YouTube receives the
@@ -274,14 +277,14 @@ SRC-012, SRC-014):
 - No farmer or reader details entered or kept.
 - No change to the existing platform's behaviour, pages, SMS texts, rules,
   switches or tests (unless a later packet explicitly allows a test
-  change), except two test-copy changes komy chose: real content allowed
-  (Q-030), and a simple password on the platform pages there (Q-038).
+  change); the public blog site is separate (Q-030 option 3).
 - No fee, charge or subscription for readers or anyone else; the existing
   no-komy-fee rule stays.
 - No payment, SMS provider, credit-bureau or messaging-app integration.
-- No real personal data outside production: farmer details, sign-ins and
-  group buying stay made-up on every other copy; real articles and videos
-  are allowed on the Droplet test copy (Q-030).
+- No real personal data outside production, and no real content on the
+  platform's test copies; real articles and videos go only on the public
+  blog site, which holds no personal data and no test sign-ins (Q-030
+  option 3).
 - No copying or reproduction of the third-party TikTok images or their
   layout (SRC-011).
 - No building measurements or building specifications in content; they
@@ -304,9 +307,10 @@ analyst's trigger re-check for the narrowed scope, for the record:
   by the anonymous-count-only answer (Q-015). The platform keeps nothing
   about readers; YouTube receives reader information only after a reader
   chooses to tap play, after a note (Q-023, Q-034); technical logs with
-  addresses last at most 7 days (Q-032). On the public test copy, the platform
-  pages ask for a simple password, so real farmers cannot reach its sign-in
-  (Q-038, RISK-014). The
+  addresses last at most 7 days (Q-032; host logs komy cannot delete open,
+  PQ-45). The public blog site has no reader sign-in, so no reader can
+  enter personal data (Q-030 option 3). Pictures (PQ-47) and reader
+  notices (PQ-48) are open. The
   sponsor may revisit the profile if any of these is judged a customer-data
   exposure.
 - Identity, payments, compliance, irreversible migration, blast radius: no
@@ -333,7 +337,7 @@ Source: SRC-001, SRC-014, SRC-015
 ## OUTCOME-001 - Farmers find answers in the public blog and web academy
 Owning-gate: 1
 Links: GOAL-001
-Metric: Page visits a month across all blog and web academy pages, taken from the anonymous visit counts per page per day (Q-007, Q-015, Q-019; SRC-018, SRC-021, SRC-024). A visit is one page opened by a real browser, not a search-engine robot, while komy is not signed in; reloads within a few minutes do not count again (Q-033, SRC-026; minutes open, PQ-39)
+Metric: Page visits a month across all blog and web academy pages, taken from the anonymous visit counts per page per day (Q-007, Q-015, Q-019; SRC-018, SRC-021, SRC-024). A visit is one page opened by a real browser, not a search-engine robot, while komy is not signed in; every opening counts, reloads included (Q-033, SRC-029)
 Baseline: 0 blog articles and 0 web academy pages published (no blog or web academy at the base SHA, SRC-007); farmers ask komy questions weekly, no count (SRC-015)
 Target: 100 page visits a month, over the first 3 months after the pages go public (Q-019; SRC-021, SRC-024); no overall deadline (SRC-016)
-Guardrail: The existing platform's behaviour, pages, SMS texts, rules, switches and tests do not change, and every test and build check that passes at base SHA caa931d8 still passes unchanged (SRC-001, SRC-012); no fee, payment or messaging-app integration appears (SRC-009); no reader details are entered or kept, and no cookie or address is stored (SRC-014, SRC-018); no item gives medicine, dose, diagnosis, measurements or building specifications (SRC-018, SRC-019)
+Guardrail: The existing platform's behaviour, pages, SMS texts, rules, switches and tests do not change, and every test and build check that passes at base SHA caa931d8 still passes unchanged (SRC-001, SRC-012); no fee, payment or messaging-app integration appears (SRC-009); no reader details are entered or kept, and no cookie or address is stored (SRC-014, SRC-018); no item gives medicine, dose, diagnosis, building measurements or building specifications; feed and water amounts are allowed (SRC-018, SRC-019, SRC-026 Q-021)

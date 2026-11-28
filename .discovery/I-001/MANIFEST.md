@@ -111,6 +111,14 @@ Current-handoff: none
 | Q-039 | non-blocking | 2 | How many minutes is 'a few minutes' in the reload rule for counting visits? | product-owner | lead | Gate 2 | open | — | none |
 | Q-040 | non-blocking | 2 | After launch, do the pages move to production, and do the visit counts carry over? | sponsor | lead | Gate 2 | open | — | none |
 | Q-041 | non-blocking | 2 | On the public test copy only blog and academy pages are open (Q-038). Do the health page, the uptime callback and the SMS webhook stay reachable without the new password? Each is guarded by a secret in its address or used by the host's health check. | product-owner | lead | Gate 2 | open | — | none |
+| Q-042 | blocking | 2 | On the separate public blog site, how does komy sign in to publish, is there a second step (like an authenticator code), and may anyone else hold access? | product-owner | lead | Gate 2 | open | — | none |
+| Q-043 | blocking | 2 | Before launch, how do approved SMS tips get onto the separate blog site? | product-owner | lead | Gate 2 | open | — | none |
+| Q-044 | blocking | 2 | Before launch, which suppliers count as 'in group buying' (whom articles must never name), and where is that list kept? | product-owner | lead | Gate 2 | open | — | none |
+| Q-045 | blocking | 2 | If the hosting company keeps readers' internet addresses longer than 7 days and komy cannot delete them, what applies (choose a host that doesn't, accept it, or something else)? | data-owner | lead | Gate 2 | open | — | none |
+| Q-046 | blocking | 2 | Must articles, lessons, web approvals and visit counts survive a rebuild of the site, and is a regular backup wanted? | product-owner | lead | Gate 2 | open | — | none |
+| Q-047 | blocking | 2 | May pictures show recognisable people, and must hidden location data be removed from photos before publishing? | data-owner | lead | Gate 2 | open | — | none |
+| Q-048 | blocking | 2 | Are readers told that their internet address may sit in logs for up to 7 days; does existing privacy handling cover the blog site; and should the video note also say YouTube learns which page they are on? | data-owner | lead | Gate 2 | open | — | none |
+| Q-049 | non-blocking | 2 | Keep 'Group buying coming soon' as plain text (no link) on the separate site? | product-owner | lead | Gate 2 | open | — | none |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |

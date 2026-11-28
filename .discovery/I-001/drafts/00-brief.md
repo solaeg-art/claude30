@@ -209,8 +209,10 @@ resolved by komy's answers are kept with their resolution:
    uses (a Gate 3 matter). SRC-025's findings about the Droplet test copy
    show how such logs are missed: container output kept until removal, an
    unbacked "14 days" comment, and firewall logging of blocked visitors.
-   What applies if the host keeps logs komy cannot delete is open (PQ-45).
-   Whether readers are told about the logs is open (PQ-48).
+   Resolved: the design stage must choose a host that keeps readers'
+   addresses 7 days or less or lets komy turn such logs off (Q-045), and a
+   short privacy note tells readers about the 7-day logs and that no
+   cookies are used (Q-048; SRC-030).
 7. **Languages.** Resolved: English and Swahili (Q-010).
 8. **Link to group buying.** Replaced: komy first asked for a link
    (Q-011, Q-020); the pages now carry a plain-text "coming soon" note with
@@ -224,15 +226,19 @@ resolved by komy's answers are kept with their resolution:
    test copy. The test-copy rule (made-up data only) applies again
    unchanged. The test-copy password (Q-038), the front-page cookie (Q-028)
    and the open machine addresses (Q-041) are moot; so is the reload window
-   (Q-039). Still open, proposed blocking: how komy signs in to publish
-   there (PQ-42), how SMS tips reach it before launch (PQ-43), the supplier
-   list for the content check (PQ-44), and whether content and counts must
-   survive a rebuild (PQ-46). What happens after launch is open (Q-040).
+   (Q-039); all five are closed as moot. Resolved (SRC-030): only komy
+   publishes, with a password plus an authenticator code (Q-042); before
+   launch komy copies tips in by hand and approves them for the web, with
+   no automatic link to the platform (Q-043); komy keeps the group-buying
+   supplier list in the site's back office (Q-044); content, web approvals
+   and counts survive a rebuild, with a weekly backup (Q-046); the
+   "coming soon" note stays plain text (Q-049). What happens after launch
+   is open (Q-040).
 10. **Page weight and pictures.** Resolved: pictures allowed, small and
     compressed; the 100 KB first load is a pass/fail rule for the page
-    itself, with videos loading only on tap (Q-036). Whether pictures may
-    show recognisable people, and whether location data inside picture
-    files must be removed, is open (PQ-47).
+    itself, with videos loading only on tap (Q-036). Pictures show
+    recognisable people only if they agreed; hidden location data is
+    removed from photos automatically (Q-047, SRC-030).
 11. **YouTube and "nothing identifying".** Resolved: tap to load. The
     YouTube player appears only after the reader taps play, and nothing goes
     to YouTube before that (Q-023). After the tap, YouTube receives the
@@ -307,10 +313,12 @@ analyst's trigger re-check for the narrowed scope, for the record:
   by the anonymous-count-only answer (Q-015). The platform keeps nothing
   about readers; YouTube receives reader information only after a reader
   chooses to tap play, after a note (Q-023, Q-034); technical logs with
-  addresses last at most 7 days (Q-032; host logs komy cannot delete open,
-  PQ-45). The public blog site has no reader sign-in, so no reader can
-  enter personal data (Q-030 option 3). Pictures (PQ-47) and reader
-  notices (PQ-48) are open. The
+  addresses last at most 7 days, on a host chosen to allow this, and a
+  privacy note says so (Q-032, Q-045, Q-048). The public blog site has no
+  reader sign-in, so no reader can enter personal data (Q-030 option 3).
+  Pictures show people only with their agreement and carry no location
+  data (Q-047). Whether existing privacy handling covers the site is open,
+  non-blocking (PQ-51). The
   sponsor may revisit the profile if any of these is judged a customer-data
   exposure.
 - Identity, payments, compliance, irreversible migration, blast radius: no

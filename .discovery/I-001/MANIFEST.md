@@ -119,6 +119,8 @@ Current-handoff: none
 | Q-047 | blocking | 2 | May pictures show recognisable people, and must hidden location data be removed from photos before publishing? | data-owner | lead | Gate 2 | answered | all suggestions: pictures may show recognisable people only if they have agreed; the site removes hidden location data from photos automatically | komy; user-turn:2026-11-28/all suggestions, close leftovers |
 | Q-048 | blocking | 2 | Are readers told that their internet address may sit in logs for up to 7 days; does existing privacy handling cover the blog site; and should the video note also say YouTube learns which page they are on? | data-owner | lead | Gate 2 | answered | all suggestions: yes, a short privacy note says readers' internet addresses may be kept in logs for up to 7 days and that no cookies are used; and the YouTube note also says YouTube learns which page the reader is on | komy; user-turn:2026-11-28/all suggestions, close leftovers |
 | Q-049 | non-blocking | 2 | Keep 'Group buying coming soon' as plain text (no link) on the separate site? | product-owner | lead | Gate 2 | answered | close leftovers: 'Group buying coming soon' stays as plain text with no link on the separate site | komy; user-turn:2026-11-28/all suggestions, close leftovers |
+| Q-050 | non-blocking | 2 | How is a pictured person's agreement recorded, given the public blog site holds no personal data? | data-owner | lead | Gate 2 | open | — | none |
+| Q-051 | non-blocking | 2 | Does the platform's existing privacy handling (rights requests, breach register) cover the public blog site and its 7-day logs? | data-owner | lead | Gate 2 | open | — | none |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |

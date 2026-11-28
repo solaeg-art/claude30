@@ -6,13 +6,13 @@
 > not create edges.
 >
 > Status: **Gate 2 draft, not ready for review.** Blocking questions still
-> open: Q-005, Q-013, Q-020, Q-021, Q-022, Q-023, plus new proposals Q-029
-> (blocking) and Q-030 below. Answers given as "all suggestions" (Q-003,
-> Q-007 to Q-010, Q-012 via SRC-017; Q-002, Q-004, Q-006, Q-011, Q-019 via
-> SRC-019) should be read back to komy one at a time at the Gate 2
-> approval. Every `Priority`, every RISK `Treatment`, `Likelihood` and
-> `Impact`, and every NFR number marked "analyst proposal" is the analyst's
-> proposal; komy decides them at that approval.
+> open: Q-023 (may komy see plans or only counts), plus new proposals PQ-31
+> and PQ-32 below, which come from the Q-005 answer. Answers given as "all
+> suggestions" (SRC-017, SRC-019, SRC-020) should be read back to komy one
+> at a time at the Gate 2 approval. Every `Priority`, every RISK
+> `Treatment`, `Likelihood` and `Impact`, and every NFR number marked
+> "analyst proposal" is the analyst's proposal; komy decides them at that
+> approval.
 >
 > Names used: **the planner** is the free public AI farm planner, a new tab
 > inside the main platform, one website with the same sign-in and backups
@@ -32,12 +32,15 @@
 4. The platform has no planner, plan record or AI (SRC-012, SRC-015).
 
 ## Target process
-1. The farmer opens the planner page without signing in (SRC-001, Q-010).
+1. The farmer opens the planner without signing in, from the "Farm
+   planner" link on the public front page; signed-in roles also see it as a
+   tab (Q-029, SRC-020).
 2. He sees the warning, in English and Swahili (Q-004): "This is a preliminary guide, not a construction or veterinary plan. Have it checked by a qualified fundi, engineer and vet before building. We are not responsible for how it is built or used." Whether
    he must tick to accept it is open (Q-027).
 3. He enters what he has: the area he can build on, his money, his county
-   (not his exact location), layers only at first (Q-006), and other
-   inputs (Q-005). He is never asked for his name or phone number (Q-007, Q-010).
+   (not his exact location), layers only at first (Q-006), and any other fixed choices (PQ-32). There
+   is no free-text box, only fixed choices and numbers (Q-021). He is never
+   asked for his name or phone number (Q-007, Q-010).
 4. The checked rules work out the numbers (house size, number of birds that
    fit the area and money, feed and water amounts) (Q-008). A qualified Kenyan livestock
    officer or vet writes or checks these rules once and komy approves them
@@ -48,13 +51,14 @@
 6. The farmer sees the preliminary plan: layout and sizes only, the warning,
    and a clear note to have the structure designed and checked by a
    qualified fundi or engineer (Q-009). He gets a private link (Q-010).
-7. Within 30 days he opens the private link, reviews the plan and confirms
+7. Within 30 days of his last visit he opens the private link, reviews the plan and confirms
    it (Q-001, Q-010).
-8. The planner prepares the fuller final design and full roadmap (contents
-   Q-005), following the SMS tips rule: no medicine names, vaccine doses or
+8. The planner prepares the fuller final design and full roadmap: a printable layout
+   drawing with sizes, a list of materials and the full step-by-step
+   roadmap, with no prices (Q-005, SRC-020), following the SMS tips rule: no medicine names, vaccine doses or
    diagnoses; it may say "plan your vaccinations with a vet" (Q-011). Again with the warning and structure note.
-9. After 30 days the farmer's inputs and plans are deleted (Q-003, Q-010;
-   start of the 30 days, Q-022).
+9. 30 days after the farmer's last visit to the plan, his inputs and plans
+   are deleted (Q-003, Q-010, Q-022).
 10. komy pays the AI cost, capped at KES 5,000 a month; when the cap is
     reached, the planner pauses until next month with a polite message
     (Q-012).
@@ -62,12 +66,13 @@
 ## Exceptions and manual fallbacks
 - **Inputs too small or out of range** (area or money cannot fit the
   smallest house the checked rules allow, or a bird type other than layers is asked about):
-  the planner says so plainly and shows no plan; it never guesses (FR-010).
+  the planner says so plainly and shows no plan; it never guesses (FR-009).
   The smallest values come from the checked rules (Q-002); broilers and
   kienyeji may be added later (Q-006). Fallback: the
   farmer asks komy, as today.
-- **AI unavailable or its text fails the check:** what the farmer sees is
-  open (Q-020): a plan with numbers only, or a "try again later" message.
+- **AI unavailable or its text fails the check:** the farmer sees "The
+  planner is busy, please try again later"; nothing that failed the check
+  is shown (Q-020, SRC-020).
 - **Monthly cap reached:** the planner pauses with a polite message until
   next month (Q-012). Whether farmers who already hold a preliminary plan
   may still confirm and get the final design is open (Q-024).
@@ -79,9 +84,8 @@
   (FR-004).
 - **Link forwarded to someone else:** anyone holding the link sees the plan
   (RISK-005).
-- **Farmer types his name or phone into a free-text box:** whether a free-
-  text box exists, and what stops such details reaching the AI, is open
-  (Q-021).
+- **Names or phone numbers typed in:** not possible; there is no free-text
+  box (Q-021).
 - **A plan is wrong and the farmer complains:** komy is the support contact
   (SRC-003); whether komy may see a farmer's plan to help is open (Q-023).
 
@@ -143,22 +147,22 @@ Example: Given a preliminary plan not yet confirmed, when the farmer opens his l
 Acceptance-oracle: A final design exists only for made-up plans that were confirmed.
 Assumptions: none
 Dependencies: none
-Open-questions: Q-005
+Open-questions: none
 
 ## BR-005 - Nothing identifying, county only, kept 30 days behind a private link
 Owning-gate: 2
 Links: OUTCOME-001
-Statement: The planner never asks for a name or phone number; only the county, never the exact location, is used; a farmer's inputs and plans are kept only so he can return by a private link, and are deleted after 30 days.
-Source: SRC-017 (Q-003, Q-007, Q-010)
+Statement: The planner never asks for a name or phone number; only the county, never the exact location, is used; a farmer's inputs and plans are kept only so he can return by a private link, and are deleted 30 days after his last visit to the plan; the form has no free-text box, only fixed choices and numbers.
+Source: SRC-017 (Q-003, Q-007, Q-010), SRC-020 (Q-021, Q-022)
 Rationale: komy chose to keep as little about farmers as possible while allowing the two-step flow.
 Owner: data-owner
 Priority: must
 Consequence-of-omission: Farmer details would be kept or sent to the AI beyond what the data-owner allowed.
-Example: Given a plan created on 1 March, when 30 days have passed, then its inputs and plans no longer exist and its link shows "expired".
-Acceptance-oracle: The planner's form has no name, phone or exact-location field; no stored plan is older than the 30-day limit.
+Example: Given a plan last visited on 1 March, when 30 days have passed with no visit, then its inputs and plans no longer exist and its link shows "expired".
+Acceptance-oracle: The planner's form has no free-text, name, phone or exact-location field; no stored plan's last visit is older than the 30-day limit.
 Assumptions: none
 Dependencies: none
-Open-questions: Q-021, Q-022, Q-023
+Open-questions: Q-023
 
 ## BR-006 - Free for farmers, AI cost capped at KES 5,000 a month
 Owning-gate: 2
@@ -179,8 +183,8 @@ Open-questions: Q-024
 Owning-gate: 2
 Links: BR-005, BR-004
 Verification: VER-001
-Statement: A public page, reachable without sign-in, collects the area the farmer can build on, his money in KES, his county from the list of Kenya's 47 counties, the other inputs fixed by Q-005 (layers only at first, Q-006), and has no name, phone or exact-location field.
-Source: SRC-001, SRC-017 (Q-007, Q-010), SRC-019 (Q-006, Q-019)
+Statement: A public page, reachable without sign-in, reached from a "Farm planner" link on the public front page and, for signed-in roles, a tab, collects the area the farmer can build on, his money in KES, his county from the list of Kenya's 47 counties, and any other fixed choices set by PQ-32 (layers only at first, Q-006), using only fixed choices and numbers, with no free-text, name, phone or exact-location field.
+Source: SRC-001, SRC-017 (Q-007, Q-010), SRC-019 (Q-006, Q-019), SRC-020 (Q-021, Q-029)
 Rationale: The flow starts from what the farmer has, without identifying him.
 Owner: product-owner
 Priority: must
@@ -189,7 +193,7 @@ Example: Given a visitor not signed in, when he opens the planner, then he sees 
 Acceptance-oracle: A client with no session gets the form; its fields are exactly the approved list.
 Assumptions: none
 Dependencies: none
-Open-questions: Q-005, Q-021, Q-029
+Open-questions: PQ-32
 
 ## FR-002 - Preliminary plan from checked numbers with AI explanation
 Owning-gate: 2
@@ -211,23 +215,23 @@ Open-questions: Q-015
 Owning-gate: 2
 Links: BR-002, BR-003
 Verification: VER-003
-Statement: Before showing AI-written text, the planner checks that every number in it matches a checked-rule number for those inputs that it contains no structural specification, and that it names no medicine, vaccine dose or diagnosis (Q-011); text that fails is not shown.
-Source: SRC-017 (Q-008, Q-009), SRC-019 (Q-011)
+Statement: Before showing AI-written text, the planner checks that every number in it matches a checked-rule number for those inputs that it contains no structural specification, and that it names no medicine, vaccine dose or diagnosis (Q-011); text that fails is not shown, and the farmer sees "The planner is busy, please try again later". The same message shows when the AI service does not answer.
+Source: SRC-017 (Q-008, Q-009), SRC-019 (Q-011), SRC-020 (Q-020)
 Rationale: The AI may write numbers or details it was told not to.
 Owner: risk-owner
 Priority: must
 Consequence-of-omission: An AI-invented density or structural detail reaches the farmer.
 Example: Given a stand-in AI that returns "keep 500 birds" when the rules give 300, when the plan is prepared, then that text is not shown.
-Acceptance-oracle: With a stand-in AI returning a wrong number, a structural specification, a medicine name, a vaccine dose or a diagnosis, the farmer never sees that text; a line saying "plan your vaccinations with a vet" is shown.
+Acceptance-oracle: With a stand-in AI returning a wrong number, a structural specification, a medicine name, a vaccine dose or a diagnosis, the farmer never sees that text; a line saying "plan your vaccinations with a vet" may be shown; with a failing or silent stand-in AI the farmer sees only the busy message.
 Assumptions: none
 Dependencies: FR-002
-Open-questions: Q-020
+Open-questions: none
 
 ## FR-004 - Private link to return
 Owning-gate: 2
 Links: BR-004, BR-005
 Verification: VER-004
-Statement: With each preliminary plan the farmer gets a private link; opening it within 30 days shows his plan and the confirm choice; after deletion it shows that the plan has expired and nothing of it.
+Statement: With each preliminary plan the farmer gets a private link; opening it within 30 days of the last visit shows his plan and the confirm choice; after deletion it shows that the plan has expired and nothing of it.
 Source: SRC-017 (Q-010)
 Rationale: The two-step flow needs a way back without a name or phone.
 Owner: product-owner
@@ -237,39 +241,39 @@ Example: Given a made-up plan created 10 days ago, when its link is opened, then
 Acceptance-oracle: A fresh link shows the plan; a link after deletion shows only the expired message.
 Assumptions: none
 Dependencies: FR-002
-Open-questions: Q-022, Q-026
+Open-questions: Q-026
 
 ## FR-005 - Final design and full roadmap after confirmation
 Owning-gate: 2
 Links: BR-004, BR-001, BR-002, BR-003
 Verification: VER-005
-Statement: When the farmer confirms his preliminary plan, the planner prepares the fuller final design and full roadmap with the contents fixed by Q-005, numbers from the checked rules, the warning and the structure note.
-Source: SRC-002 (Q-001)
+Statement: When the farmer confirms his preliminary plan, the planner prepares the fuller final design and full roadmap containing a printable layout drawing with sizes, a list of materials and the full step-by-step roadmap, with no prices, all numbers from the checked rules, the warning and the structure note.
+Source: SRC-002 (Q-001), SRC-020 (Q-005)
 Rationale: The fuller design is what the farmer starts from.
 Owner: product-owner
 Priority: must
 Consequence-of-omission: The farmer gets only a rough plan.
 Example: Given a confirmed made-up plan, when the farmer opens his link, then the final design and roadmap show, with the warning and structure note.
-Acceptance-oracle: For a confirmed fixture, the final design contains each content item approved under Q-005, and the warning and structure note.
+Acceptance-oracle: For a confirmed fixture, the final design contains a printable layout drawing with sizes, a materials list and the roadmap, no price or KES amount for materials, and the warning and structure note on the drawing and on the page.
 Assumptions: none
 Dependencies: FR-004
-Open-questions: Q-005
+Open-questions: PQ-31
 
 ## FR-006 - Deletion after 30 days
 Owning-gate: 2
 Links: BR-005
 Verification: VER-006
-Statement: Each farmer's inputs, plans and AI text are deleted 30 days after the start date fixed by Q-022, in every store the planner uses.
-Source: SRC-017 (Q-003, Q-010)
+Statement: Each farmer's inputs, plans and AI text are deleted 30 days after the farmer's last visit to his plan, in every store the planner uses.
+Source: SRC-017 (Q-003, Q-010), SRC-020 (Q-022)
 Rationale: komy allowed keeping only for the return visit.
 Owner: data-owner
 Priority: must
 Consequence-of-omission: Farmer inputs are kept longer than allowed.
-Example: Given a made-up plan whose 30 days ended yesterday, when the store is searched, then nothing of it is found.
-Acceptance-oracle: After the deletion run on a test copy, no plan past its 30 days is found.
+Example: Given a made-up plan last visited 31 days ago, when the store is searched, then nothing of it is found.
+Acceptance-oracle: After the deletion run on a test copy, no plan whose last visit is more than 30 days ago is found.
 Assumptions: none
 Dependencies: none
-Open-questions: Q-022
+Open-questions: none
 
 ## FR-007 - Only allowed fields go to the AI
 Owning-gate: 2
@@ -285,7 +289,7 @@ Example: Given a made-up request, when the planner calls the AI stand-in, then t
 Acceptance-oracle: Every request recorded by the AI stand-in over the fixture set holds only allowed fields.
 Assumptions: none
 Dependencies: none
-Open-questions: Q-021
+Open-questions: none
 
 ## FR-008 - Pause at the monthly cap
 Owning-gate: 2
@@ -319,6 +323,22 @@ Assumptions: none
 Dependencies: none
 Open-questions: none
 
+## FR-010 - Count of final designs a month
+Owning-gate: 2
+Links: BR-004
+Verification: VER-018
+Statement: The planner counts final designs produced in each calendar month, a count with nothing about any farmer, so komy can see progress toward 20 a month.
+Source: SRC-020 (Q-013)
+Rationale: The success measure needs a count that survives the 30-day deletion.
+Owner: sponsor
+Priority: must
+Consequence-of-omission: Success cannot be measured once plans are deleted.
+Example: Given 3 made-up final designs in June, when komy views the count, then June shows 3, also after those plans are deleted.
+Acceptance-oracle: After made-up plans are created and deleted, the monthly count still equals the number of final designs produced, and holds no inputs or links.
+Assumptions: none
+Dependencies: FR-005
+Open-questions: Q-023
+
 ## NFR-001 - Planner pages are light for phone data
 Owning-gate: 2
 Links: FR-001, FR-002
@@ -328,7 +348,7 @@ Source: SRC-009
 Owner: product-owner
 Priority: should
 Scenario: A farmer on a phone (source) opens the planner form or a plan (stimulus) on a test copy (environment), on the planner pages (artifact); the page loads (response).
-Measure: first load at most 100 KB per page, the platform's existing budget (drawings, if Q-005 adds them, measured separately)
+Measure: first load at most 100 KB per page, the platform's existing budget (the printable drawing measured separately)
 Verification-method: page-weight measurement
 
 ## NFR-002 - A plan appears without a long wait
@@ -352,7 +372,7 @@ Source: SRC-017 (Q-010)
 Owner: data-owner
 Priority: must
 Scenario: A daily check (source) looks for plans past their limit (stimulus) on a test copy (environment), in every planner store (artifact); none is found (response).
-Measure: 0 plans older than 31 days (30 days plus at most 1 day for the daily run; analyst proposal)
+Measure: 0 plans whose last visit is more than 31 days ago (30 days plus at most 1 day for the daily run; analyst proposal)
 Verification-method: automated test with a moved clock
 
 ## NFR-004 - Private links cannot be guessed
@@ -383,8 +403,8 @@ Verification-method: automated test with made-up costs
 Owning-gate: 2
 Links: OUTCOME-001
 Verification: VER-013
-Statement: No group-buying page, SMS text or rule changes, and every test and build check that passes at base SHA caa931d8 still passes unchanged, unless a later packet explicitly allows a change. Allowed exception: the planner is added inside the main platform as a new tab (one website, the same sign-in and backups); where the tab and any front-page link appear is open (Q-029).
-Source: SRC-001, SRC-008, SRC-019 (Q-019)
+Statement: No group-buying page, SMS text or rule changes, and every test and build check that passes at base SHA caa931d8 still passes unchanged, unless a later packet explicitly allows a change. Allowed exception: the planner is added inside the main platform as a new tab for every signed-in role (one website, the same sign-in and backups), and the public front page gets a "Farm planner" link for everyone (Q-019, Q-029).
+Source: SRC-001, SRC-008, SRC-019 (Q-019), SRC-020 (Q-029)
 Owner: sponsor
 Rationale: The planner is an add-on inside the platform.
 
@@ -536,7 +556,7 @@ Evidence-owner: tester (building team)
 
 ## VER-005 - Final design only after confirmation and with approved contents
 Owning-gate: 2
-Method: automated test plus product-owner inspection against the Q-005 list
+Method: automated test plus product-owner inspection against the Q-005 contents (drawing with sizes, materials list, roadmap, no prices)
 Environment: test copy with made-up data
 Evidence-owner: tester (building team); inspection by product-owner
 
@@ -612,12 +632,18 @@ Method: inspection: the Kenyan lawyer's check of the warning wording, recorded b
 Environment: not applicable: document review
 Evidence-owner: risk-owner
 
+## VER-018 - Monthly count survives deletion
+Owning-gate: 2
+Method: automated test with a moved clock: create, confirm and delete made-up plans, then read the monthly count
+Environment: test copy with made-up data
+Evidence-owner: tester (building team)
+
 ## Proposed questions
 Ranked by decision impact; the lead assigns Q- ids. Recorded open
-questions (Q-005, Q-013, Q-020 to Q-023 blocking; Q-014 to Q-018 and
-Q-024 to Q-028 non-blocking) are not repeated.
+questions (Q-023 blocking; Q-014 to Q-018, Q-024 to Q-028 and Q-030
+non-blocking) are not repeated.
 
 | PQ | Class | Gate | Question | Why it matters | Example answers | Answer owner | Due |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Q-029 | blocking | 2 | The menu shows only to signed-in people, and the planner is for farmers who do not sign in. How does a farmer reach the planner tab: a link on the public front page, a link from the blog and academy, or both? Which signed-in roles see the tab? | Sets the allowed change to existing pages (CON-001), as Q-053 did for I-001 | a) a "Planner" link on the front page next to "Learn", tab for every signed-in role; b) only from the blog and academy; c) other | product-owner | before Gate 2 approval |
-| Q-030 | non-blocking | 2 | If the fixed rules change later (for example adding broilers), must the same livestock officer or vet check the change before it goes live? | Keeps RISK-002's treatment true over time | a) yes, every change; b) only new bird types; c) komy alone | product-owner | before Gate 2 approval |
+| PQ-31 | blocking | 2 | The materials list gives quantities (for example iron sheets, timber, wire mesh). Who works out and checks those quantities? The livestock officer or vet checks bird densities, house sizes, feed and water (Q-002), not building materials. | Q-008 says every number comes from checked rules; materials have no checker yet | a) a qualified fundi or quantity surveyor checks the materials rules once, komy approves; b) materials listed by name only, no quantities; c) other | product-owner | before Gate 2 approval |
+| PQ-32 | blocking | 2 | The farmer enters his money, but plans carry no prices (Q-005). How should money shape the plan: for example a fixed cost-per-bird figure in the checked rules, money shown back only for his own reference, or the money question dropped? And what other fixed choices does the form ask (for example how many birds he wants, water source)? | Without prices the planner cannot turn money into a plan size; the form's fields are still unfixed | a) a checked cost-per-bird guide sets a top flock size; b) money not used for sizing; c) drop the money field; d) other | product-owner | before Gate 2 approval |

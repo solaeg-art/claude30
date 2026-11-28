@@ -16,9 +16,8 @@
 > blog article, written lesson or training video entry; "web tip" is an SMS
 > tip approved for the web.
 >
-> **komy's answers to the design-001 open points (Q-070 to Q-073; the
-> researcher records them as evidence with receipt and capacity, design-002
-> F-017).** Q-070 (F-004, F-015): komy asked that production hide the
+> **komy's answers to the design-001 open points (Q-070 to Q-073, evidence
+> SRC-046, medium, with receipt and capacity; design-002 F-017).** Q-070 (F-004, F-015): komy asked that production hide the
 > reader pages until komy sets the launch-day setting, as a safety net. That
 > go-public control is a product decision, so it is proposed as DEC-011
 > (product-owner; agent recommendation Option A: hide pages, pictures, the
@@ -136,11 +135,15 @@ Test copies hold made-up content only (CON-004).
 | TB-F Content module to parties and tips data | Server code | Read-only queries | Supplier names read only at approval, never stored with the item, never shown to readers |
 
 ## Existing logging and access rules (F-010)
-From the repository at caa931d8 (the designer's `git show` reads; the researcher is recording these facts as an evidence record, design-002 F-017):
-- The access log is written only by the policy module on a refused action,
-  by one refusal in the evening checks, and for financing reads; no
-  middleware writes it per request. The event log is written only by
-  explicit `audit.event` calls on state changes. The session middleware
+From the repository at caa931d8 (evidence SRC-047, medium; design-002 F-017):
+- Event-log and access-log entries are created only by the audit module's
+  two writers. Access entries are created by the policy module on a refused
+  action and by one refusal in the evening checks; financing reads would
+  also be access-logged, but none exist. Event entries are created only by
+  explicit `audit.event` calls on state changes. No middleware creates
+  either per request. The privacy deletion and retention code also changes
+  or deletes existing entries, but it creates none, so it cannot add a
+  record of a page read (SRC-047). The session middleware
   updates a signed-in user's last-seen time in the session row, which holds
   no page address.
 - Reader views therefore must not call the policy module's role checks
@@ -150,9 +153,12 @@ From the repository at caa931d8 (the designer's `git show` reads; the researcher
   0 records linking a party to a page read). Content back-office actions are
   komy's and are logged as events with record ids only, as tips are.
 - The `unscoped_reads` build check covers only models with the guarded
-  manager. The party model is not guarded (it uses the account and default
-  managers), so a read-only query of supplier parties in the new module's
-  service code does not trip it, and no build check changes (CON-001).
+  manager. Supplier (party) records are outside that check (SRC-047), so a
+  read-only query of supplier parties in the new module's service code
+  does not trip it, and no build check changes (CON-001). Because no build
+  check guards this read, the design limits it by rule: it runs only in the
+  content module's approval service, behind the komy check. Review and the
+  scoped-read tests of the new module confirm this.
   The policy module's header says komy, as controller, reads every record
   and only financing reads are access-logged, so komy's reading of supplier
   names at approval needs no access-log entry under the existing rules. The
@@ -222,7 +228,10 @@ From the repository at caa931d8 (the designer's `git show` reads; the researcher
    item's short code and title, and the time. It holds no personal data.
    The notice is sent after the change is committed, using the platform's
    existing alert function, which emails komy at once and queues an SMS to
-   komy. The SMS goes out through the worker with the existing SMS retries.
+   komy. The SMS is only queued: it leaves with the worker's next SMS send
+   job, about once a minute, then under the existing SMS retry rules
+   (SRC-047). A restore that happens before that job runs loses the queued
+   SMS, so for very recent actions the email is the only copy.
    If the email fails, the change stands, since a withdrawal must never be
    undone by a mail problem. komy then sees "notice email not sent" in the
    back office, and the SMS still carries the record to komy's phone, outside
@@ -324,7 +333,7 @@ weight check (VER-102).
 | Warning log line on a failed counter write (page key only) | FR-010 (F-012) | Building team; komy as operator | Visible in the error log; the day is marked on the counts page |
 | Application error log (no client address on purpose; time-limited retention) | NFR-003, CON-006 | Building team | Existing |
 | Journal oldest-entry age and last timer run (status file) | CON-006, RISK-102, VER-104 | komy receives; building team fixes | Daily job raises the existing alert (email and SMS) if the oldest entry is over 6 days or the file is missing or over 2 days old; heartbeat alert if the job stops; setup check |
-| Notice (existing alert: email now, SMS through the worker) on each item withdrawal, web-tip withdrawal, picture deletion and approval-clearing edit (Flow 7) | FR-006, RISK-108, VER-107 | komy | Informational; "notice email not sent" shown in the back office on email failure |
+| Notice (existing alert: email at once; SMS queued, sent by the next send job) on each item withdrawal, web-tip withdrawal, picture deletion and approval-clearing edit (Flow 7) | FR-006, RISK-108, VER-107 | komy | Informational; "notice email not sent" shown in the back office on email failure |
 | Day-8 log inspection after scripted visits | CON-006, NFR-003, VER-002 | Tester | Fails the release |
 | Approval-time page weight figure | NFR-001, VER-102 | komy | Approval refused if over budget |
 
@@ -489,7 +498,7 @@ the building team, within the ADRs:
 | Finding | What changed |
 | --- | --- |
 | F-017 | Production hiding is proposed as DEC-011 (product-owner; recommendation Option A), not taken from Q-070 as if it were a decision; DEC-009 is not superseded, because its wording rule is unchanged and DEC-011 adds to it; the researcher records Q-070 to Q-073 and the F-010 repository facts as evidence |
-| F-018 | Reader hold set in the restore shell step, then komy re-applies and releases from the back office (ADR-012); one trigger list for notices; sent after commit through the existing alert function (email now, SMS with worker retries); an email failure never undoes the change; lost clearings handled by withdrawing or editing again |
+| F-018 | Reader hold set in the restore shell step, then komy re-applies and releases from the back office (ADR-012); one trigger list for notices; sent after commit through the existing alert function (email now, SMS queued for the next send job, SRC-047); an email failure never undoes the change; lost clearings handled by withdrawing or editing again |
 | F-019 | The timer rotates the active journal files before vacuuming; the status file is read daily by a worker job that alerts komy through the existing alert channel, and the heartbeat covers the job itself; ADR-005 tells the data-owner that DEC-005 Option A's premise changed; SPIKE-003 checks a quiet copy |
 | F-020 | Flow 4 and ADR-003: every page opening counts once, reloads included; the play step adds nothing |
 | F-021 | On production the "Learn" link and menu tab follow the same rule as the pages (DEC-011 Option A); VER-103 |

@@ -6,8 +6,8 @@
 > capacity through `pex.sh risk accept` before design approval; agents never
 > accept risk. Governing decisions: DEC-001 to DEC-010 (decided). Gate 2
 > risks RISK-001 to RISK-019 keep their treatments; the risks below are new
-> at design time. komy's answers Q-070 to Q-073 are applied (the researcher records
-> them as evidence). Production hiding is proposed as DEC-011 (Option A
+> at design time. komy's answers Q-070 to Q-073 are applied (SRC-046);
+> repository facts behind the F-010 rules are SRC-047. Production hiding is proposed as DEC-011 (Option A
 > recommended, undecided); this file is written for Option A.
 
 ## Data concepts and ownership
@@ -23,7 +23,7 @@
 | Recorded launch date for seeds | code constant | empty until launch; filled by a release after launch (ADR-009) | Code | product-owner |
 | Fixed wordings catalogue | key + language | link wordings, video note, privacy note, labels (DEC-008); approved by komy as one list in chat before launch, recorded (Q-072) | Code | product-owner |
 | Supplier names (read, not stored) | existing party id | current supplier parties' organisation and contact names; read at approval, shown to komy only | Existing parties records | data-owner |
-| Audit events and notices | existing | content actions write events with record ids; item withdrawals, web-tip withdrawals, picture deletions and approval-clearing edits also send komy a notice through the existing alert function (email at once, SMS through the worker), after commit, with action, item code, title and time | Existing event log; komy's mailbox and phone | data-owner |
+| Audit events and notices | existing | content actions write events with record ids; item withdrawals, web-tip withdrawals, picture deletions and approval-clearing edits also send komy a notice through the existing alert function (email at once; SMS queued for the next send job, SRC-047), after commit, with action, item code, title and time | Existing event log; komy's mailbox and phone | data-owner |
 
 ## Classification, purpose and access
 | Concept | Classification | Purpose | Access |
@@ -256,7 +256,7 @@ Verification: VER-107
 Statement: A restore to up to 1 hour earlier undoes item withdrawals, web-tip withdrawals, picture deletions and approval-clearing edits made after the restore point. Under the reader hold nothing is public until komy releases it, but if a notice is missed (email failed and SMS lost) or komy releases the hold too early, a wrong or harmful item is public again.
 Likelihood: low
 Impact: medium
-Treatment: reduce: a notice by email at once and SMS with worker retries for each of the four actions, sent after commit; the reader hold is switched on in the restore shell step before the web process starts; komy re-applies the actions, reviews the list of approvals made after the restore point, then releases the hold; drill check (VER-107)
+Treatment: reduce: a notice for each of the four actions, sent by email at once and as a queued SMS that the next send job delivers (SRC-047), after commit; the reader hold is switched on in the restore shell step before the web process starts; komy re-applies the actions, reviews the list of approvals made after the restore point, then releases the hold; drill check (VER-107)
 Acceptance-owner: risk-owner
 Residual: yes
 

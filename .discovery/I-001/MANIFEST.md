@@ -10,12 +10,12 @@
 Initiative: I-001
 Title: Farm planner, blog and academy add-on for Kenyan poultry farmers
 Created: 2026-11-27T17:52:59Z
-Status: requirements-review
-Current-owner: independent-challenger
+Status: requirements-rework
+Current-owner: business-analyst
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: Requirements v008 frozen (sha256:a3ddf8ea01bcd877beb501db95dc082f29a6540a33592ab2afa0b31e6c19baab) after rework of review 007; no blocking questions open → next: independent-challenger
+Latest-handoff: reviews/requirements-008.md CHANGES_REQUESTED: F-048..F-051 (F-001..F-047 closed fixed) → next: business-analyst
 
 ## Profile
 Profile: standard
@@ -139,6 +139,7 @@ Current-handoff: none
 | Q-061 | blocking | 2 | If the hosting company's log period for reader addresses cannot be found, or has no limit, what does the privacy note say, and do the pages still go public? | data-owner | lead | Gate 2 | answered | all suggestions: the privacy note says plainly 'Our hosting company may keep visitor addresses in its own logs; we do not control how long'; the pages still go public | komy; user-turn:2026-11-28/all suggestions (Q-061, Q-062) |
 | Q-062 | blocking | 2 | During an SMS outage, who carries out the technical host-console step to let komy publish or withdraw content? | product-owner | lead | Gate 2 | answered | a: before launch a Claude session writes a step-by-step guide for the sign-in-recovery host-console step; during an SMS outage komy follows it alone; nothing from the real server is shown to a Claude session; if stuck, komy describes the problem in own words, never pasting server output. (Earlier answer, now replaced: komy with live step-by-step help from a Claude session, 2026-11-28.) | komy; user-turn:2026-11-28/a, yes I-002 too |
 | Q-063 | blocking | 2 | Is the sign-in recovery guide (for an SMS outage) part of what I-001 delivers, is it rehearsed once on a test copy before launch, and if komy gets stuck does publishing simply wait for SMS to return? | product-owner | lead | Gate 2 | answered | suggestion: the sign-in recovery guide is part of what I-001 delivers; before launch komy practises it once on a test copy, on the tablet, to check it can be followed alone; if komy gets stuck, publishing and withdrawal simply wait until the sign-in texts work again | komy; user-turn:2026-11-28/Q-063 suggestion, I-002 all suggestions |
+| Q-064 | blocking | 2 | If the recovery-guide rehearsal (VER-017) is not done before launch, does the platform launch wait, or is it an accepted risk? And does komy accept that a rehearsal on a test copy is not an end-to-end test of the real server step? | risk-owner | lead | Gate 2 | open | — | none |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |
@@ -182,3 +183,4 @@ Coverage: not computed
 | 2026-11-28T16:08:37Z | requirements-rework | requirements-review | independent-challenger | Requirements v007 frozen (sha256:971bd7c3c5f9128081f24ecc64b60c0b148fd545727b94c8b67ba8b5c3af693d) after rework of review 006; no blocking questions open |
 | 2026-11-28T16:10:41Z | requirements-review | requirements-rework | business-analyst | reviews/requirements-007.md CHANGES_REQUESTED: F-045..F-047 (F-001..F-044 closed fixed) |
 | 2026-11-28T16:13:41Z | requirements-rework | requirements-review | independent-challenger | Requirements v008 frozen (sha256:a3ddf8ea01bcd877beb501db95dc082f29a6540a33592ab2afa0b31e6c19baab) after rework of review 007; no blocking questions open |
+| 2026-11-28T16:15:56Z | requirements-review | requirements-rework | business-analyst | reviews/requirements-008.md CHANGES_REQUESTED: F-048..F-051 (F-001..F-047 closed fixed) |

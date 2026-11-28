@@ -174,8 +174,9 @@ owner and the designer; no source-level change is prescribed here):
     launch (SRC-018). Whether the planner also lives inside the platform,
     or apart from it, was open. Resolved by Q-019: inside the main platform
     as a tab, one website, the same sign-in and backups (SRC-019). How a
-    farmer who is not signed in reaches the tab is open (Q-029 in
-    `02-requirements.md`).
+    farmer who is not signed in reaches the tab is open (answered by Q-029: a
+    "Farm planner" link on the public front page, the tab for every
+    signed-in role, SRC-020).
 
 ## Affected users and stakeholders
 Full map in `01-stakeholders.md`. In short:
@@ -216,8 +217,8 @@ SRC-008):
   Q-010).
 - No medicine names, vaccine doses or diagnoses in the roadmap (Q-011).
 - No broiler or kienyeji plans at first (Q-006).
-- Not decided yet: what the final design adds, such as costs or drawings
-  (Q-005).
+- No prices in plans (Q-005).
+- No free-text box on the form (Q-021).
 
 ## Profile recommendation
 Decided by the sponsor: **sensitive**, triggers safety, customer-data,
@@ -254,7 +255,7 @@ Source: SRC-001, SRC-002, SRC-005, SRC-008
 ## OUTCOME-001 - Farmers start from a confirmed plan
 Owning-gate: 1
 Links: GOAL-001
-Metric: unknown (Q-013); candidate measures are offered to komy in Q-013, none chosen
-Baseline: 0 plans produced (no planner exists at base SHA caa931d8, SRC-012); farmers ask komy weekly, no count (SRC-006)
-Target: unknown (Q-013); deadline unknown (Q-018)
+Metric: final designs produced a month, counted without anything about any farmer (Q-013, SRC-020)
+Baseline: 0 final designs a month; 0 plans produced (no planner exists at base SHA caa931d8, SRC-012); farmers ask komy weekly, no count (SRC-006)
+Target: 20 final designs a month within 3 months of launch (Q-013, SRC-020); deadline unknown (Q-018)
 Guardrail: The SMS group-buying platform does not change: every test and build check that passes at base SHA caa931d8 still passes unchanged, and no group-buying page, SMS text or rule changes (SRC-001, SRC-008, SRC-010); no fee, payment, SMS-provider, credit-bureau or messaging-app integration appears (SRC-008, SRC-010); no plan is shown without the non-responsibility warning (SRC-002); no real personal data exists outside production (SRC-008); nothing of the third-party TikTok images is reproduced (SRC-007)

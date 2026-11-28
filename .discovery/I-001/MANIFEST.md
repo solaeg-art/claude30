@@ -10,12 +10,12 @@
 Initiative: I-001
 Title: Farm planner, blog and academy add-on for Kenyan poultry farmers
 Created: 2026-11-27T17:52:59Z
-Status: designing
-Current-owner: system-designer
+Status: design-review
+Current-owner: architecture-reviewer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: DEC-001..DEC-010 decided by komy (user-turn:2026-11-28/follow all recommendations; DEC-009 B because the date isn't fixed; Swahili first) → next: system-designer
+Latest-handoff: Design v001 frozen (sha256:40818eb523d6b9428e7cc59ddb8cc3e3a329f4b0a5d8cdaeedf001980edbe9e1) → next: architecture-reviewer
 
 ## Profile
 Profile: standard
@@ -71,6 +71,7 @@ Current-handoff: none
 | requirements/v009 | requirements | v009 | sha256:7b0d0f94f6bc41520618d89eeebe5db2e5e4ae4d4aadc97b46c266a14ef810f9 | withdrawn |
 | requirements/v010 | requirements | v010 | sha256:d7ad5a8ffde18d8ab0abea0f39c70bbe7b71b185a16475e85e352d9ac9e2d26f | withdrawn |
 | requirements/v011 | requirements | v011 | sha256:859793a829779da58821b376ce561aa6c9ff2b7013b50011ee227adb26a72814 | approved |
+| design/v001 | design | v001 | sha256:40818eb523d6b9428e7cc59ddb8cc3e3a329f4b0a5d8cdaeedf001980edbe9e1 | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -218,3 +219,4 @@ Coverage: requirements v011 sha256:859793a829779da58821b376ce561aa6c9ff2b7013b50
 | 2026-11-28T21:21:37Z | requirements-approval | requirements-approved | system-designer | requirements v011 approved by komy (product-owner) against sha256:859793a829779da58821b376ce561aa6c9ff2b7013b50011ee227adb26a72814 |
 | 2026-11-28T21:28:23Z | requirements-approved | options-review | lead (coordinating decisions owned by human:komy (architect); human:komy (data-owner); human:komy (product-owner)) | DEC-001..DEC-010 proposed; drafts/03-options.md written |
 | 2026-11-28T21:52:17Z | options-review | designing | system-designer | DEC-001..DEC-010 decided by komy (user-turn:2026-11-28/follow all recommendations; DEC-009 B because the date isn't fixed; Swahili first) |
+| 2026-11-28T21:57:04Z | designing | design-review | architecture-reviewer | Design v001 frozen (sha256:40818eb523d6b9428e7cc59ddb8cc3e3a329f4b0a5d8cdaeedf001980edbe9e1) |

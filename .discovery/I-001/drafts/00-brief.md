@@ -218,8 +218,8 @@ resolved by komy's answers are kept with their resolution:
    may set its own after a tap (Q-048; SRC-030).
 7. **Languages.** Resolved: English and Swahili (Q-010).
 8. **Link to group buying and the way in.** Under option b the pages go
-   public with the platform, when group buying is open, so Q-011's link
-   applies and the "coming soon" note (Q-020, Q-049) is moot. The way in is
+   public with the platform; each page carries a "Group buying coming
+   soon" link to the public front page (Q-011, Q-020, Q-049; SRC-034). The way in is
    a new menu tab (Q-052). But the platform's menu appears only to
    signed-in parties, and the public front page has no menu (SRC-032).
    Resolved: a "Learn" link in the public front page's existing section bar
@@ -239,7 +239,9 @@ resolved by komy's answers are kept with their resolution:
    of tips), Q-044 (moot: the real supplier records are used), Q-045 (moot
    as a host choice; the 7-day rule stays), Q-046 (met by the platform's
    backups) and Q-040 (moot). komy may prepare real articles and lessons
-   before launch as unpublished drafts in the platform (Q-055).
+   before launch on komy's own device (for example Google Docs or tablet
+   notes) and enters them in the platform at launch; test copies keep
+   made-up articles only (Q-055, SRC-034).
 10. **Page weight and pictures.** Resolved: pictures allowed, small and
     compressed; the 100 KB first load is a pass/fail rule for the page
     itself, with videos loading only on tap (Q-036). Pictures show

@@ -18,7 +18,8 @@
 > its backups and restore drill, its real group-buying supplier list, and
 > its host (Kenya for production). The "Re-derivation under option b"
 > table shows what each separate-site answer now means. Q-053 to Q-055 and
-> the reopened Q-028 are answered (SRC-033). No blocking question remains;
+> the reopened Q-028 are answered (SRC-033; Q-020, Q-049 and Q-055 settled
+> again, SRC-034). No blocking question remains;
 > the open questions (Q-017, Q-018, Q-027, Q-037, Q-050, Q-051) are
 > non-blocking.
 >
@@ -49,14 +50,14 @@
 | Q-036 small pictures; 100 KB pass/fail | Still applies, to the new pages only; existing pages keep the report-only budget | CON-001 |
 | Q-047 people only with agreement; location data removed (worded for the separate site) | Still applies, inside the platform | Q-050 (how agreement is recorded) must stay within CON-004 |
 | Q-048 privacy note (7-day logs, no cookies for readers; YouTube note names the page; worded for the separate site) | Still applies; "no cookies for readers" now means readers who are not signed in; signed-in platform users keep their existing sign-in cookie | SRC-017; Q-051 is simpler, because existing privacy handling is the platform's own |
-| Q-049 plain-text "coming soon" on the separate site | Moot: the pages go public with the platform, when group buying is open; Q-011 "yes, link" applies again | SRC-031 |
-| Q-020 "coming soon" link | Moot (already closed) | Replaced by Q-038, then Q-049, now by Q-011's link |
+| Q-049 plain-text "coming soon" on the separate site | Replaced: inside the platform, "Group buying coming soon" is a link to the public front page | SRC-034 |
+| Q-020 "coming soon" link | Replaced (same answer as Q-049): a "Group buying coming soon" link to the public front page; Q-028's cookie acceptance applies | SRC-034 |
 | Q-028 front-page cookie through the group-buying link | Reopened and re-answered: still acceptable; blog and academy pages set none for readers | SRC-033 |
 | Q-038 password on the public test copy | Still moot (closed) | No public test copy under option b |
 | Q-039 reload window | Still moot (closed) | Q-033 dropped the reload rule (SRC-029); its closing referred to the separate site, and holds unchanged under option b |
 | Q-041 machine addresses behind the test-copy password | Still moot (closed) | No new password on any test copy; its closing referred to option 3 and holds unchanged under option b |
 | Q-053 way in for readers | New: a "Learn" link in the public front page's existing section bar, for everyone; the new tab in the menu for every signed-in role. This front-page change is allowed in addition to Q-052 | SRC-033 |
-| Q-055 preparing content before launch | New: real articles and lessons may be prepared before launch as unpublished drafts in the platform; test copies still show made-up articles only | SRC-033 |
+| Q-055 preparing content before launch | Replaced: komy writes real articles and lessons before launch on komy's own device (for example Google Docs or tablet notes) and enters them in the platform at launch; the platform holds no real articles before launch, and test copies keep made-up articles only | SRC-034 |
 | Test-copy rule (ADR-003: made-up data only) | Applies unchanged: test copies show made-up articles only | SRC-031 |
 
 ## Rework of review 003
@@ -74,6 +75,7 @@
 | --- | --- | --- | --- |
 | Q-050 recording people's agreement | non-blocking (data-owner) | FR-015 | How agreement is recorded; the answer must stay within CON-004 |
 | Q-051 privacy handling | non-blocking (data-owner) | BR-002, FR-014 | Whether the platform's rights-request and breach-register procedures also cover the blog and academy pages and their 7-day logs (expected simpler under option b) |
+| PQ-56 (proposed) "coming soon" wording after group buying opens | non-blocking (product-owner) | FR-009 | The pages go public when the platform, and so group buying, launches; does the link keep saying "coming soon", and if not, when does it change? |
 | Q-037 build-check word lists for content | non-blocking (product-owner) | BR-006, VER-012 | Should published content also avoid the code-level no-fee and no-money-path words, although Q-016 allows them? |
 | Q-017 weekly topics, today's answers, blog vs academy | non-blocking | FR-002 | What the first content covers; how videos, lessons and tips are grouped or ordered |
 | Q-018 correcting wrong content | non-blocking | FR-006, RISK-006, RISK-008, RISK-012 | How fast wrong content is corrected or withdrawn |
@@ -143,8 +145,9 @@
 6. Until launch, test copies show made-up articles only (ADR-003, CON-004).
    The pages' content and counts are kept by the platform's existing
    backups and restore drill (Q-046, SRC-031, SRC-032). Before launch komy
-   may prepare real articles and lessons as unpublished drafts in the
-   platform; they become visible on launch day once approved (Q-055).
+   writes real articles and lessons on komy's own device (for example
+   Google Docs or tablet notes) and enters them in the platform at launch,
+   where they are approved as usual (Q-055, SRC-034).
 7. komy reads the visit counts to judge the target: 100 page visits a month
    across all blog and academy pages over the first 3 months after the
    pages go public, which is the platform's launch. A visit is one page
@@ -169,7 +172,7 @@
 | komy is unavailable or cannot sign in | Nothing new is published; published items stay as they are | The platform's existing back-office recovery applies (docs/runbooks/back-office-recovery.md at the base SHA) |
 | Content wording trips an existing build check | If the wording is in code or a template of the new pages, the build fails; content kept as data is not scanned (SRC-009) | Reword; any change to the checks is outside this initiative (CON-001) |
 | A page fails to load | Reader sees an error | Reader tries later or asks komy |
-| The platform is not yet launched | No reader can see the pages; test copies show made-up articles only (Q-030 option b) | Readers keep asking komy as today (Q-017); komy prepares real content as unpublished drafts (Q-055) |
+| The platform is not yet launched | No reader can see the pages; test copies show made-up articles only (Q-030 option b) | Readers keep asking komy as today (Q-017); komy writes real content on komy's own device and enters it at launch (Q-055) |
 | A video is removed, made private or blocked on YouTube | The item shows no playable video | komy withdraws or replaces the item (FR-006) |
 | YouTube is unreachable, or the reader cannot afford the video data | The video does not play; no video data is used unless the reader tapped play (Q-025) | Written lessons, SMS tips or the blog |
 | YouTube shows other videos or adverts around or after komy's video | After the tap, the reader may see content that breaks the content rules (RISK-010) | None identified; outside komy's control (Q-024) |
@@ -184,8 +187,8 @@
 ## BR-001 - Anyone in Kenya can read the blog and web academy free, without signing in
 Owning-gate: 2
 Links: OUTCOME-001
-Statement: Once the platform launches, every published blog article and web academy item can be read by anyone, free of charge, without signing in or registering. The blog and academy are new pages inside the platform, on one website (Q-030 option b, Q-052). Readers who are not signed in reach them through a "Learn" link in the public front page's existing section bar; every signed-in role reaches them through a new menu tab (Q-053). Until launch, test copies show made-up articles only, and komy may prepare real articles as unpublished drafts (Q-055).
-Source: SRC-001, SRC-014, SRC-031 (Q-012, Q-030 option b, Q-052), SRC-032, SRC-033 (Q-053, Q-055)
+Statement: Once the platform launches, every published blog article and web academy item can be read by anyone, free of charge, without signing in or registering. The blog and academy are new pages inside the platform, on one website (Q-030 option b, Q-052). Readers who are not signed in reach them through a "Learn" link in the public front page's existing section bar; every signed-in role reaches them through a new menu tab (Q-053). Until launch, the platform holds no real articles: test copies show made-up articles only, and komy writes real articles on komy's own device and enters them at launch (Q-055).
+Source: SRC-001, SRC-014, SRC-031 (Q-012, Q-030 option b, Q-052), SRC-032, SRC-033 (Q-053), SRC-034 (Q-055)
 Rationale: The sponsor scoped I-001 to free public pages for any farmer in Kenya, inside the platform komy already runs.
 Owner: product-owner
 Priority: must
@@ -324,8 +327,8 @@ Open-questions: none
 Owning-gate: 2
 Links: BR-003
 Verification: VER-003
-Statement: An item komy has not approved, or whose approval was cleared, never appears on a public page, and before launch no item appears at all, so real articles komy prepares then stay unpublished drafts (Q-055); editing an approved item clears its approval until komy approves again, as SMS tips already do.
-Source: SRC-006, SRC-018 (Q-008), SRC-033 (Q-055)
+Statement: An item komy has not approved, or whose approval was cleared, never appears on a public page, and before launch no item appears at all (real articles are entered only at launch, Q-055); editing an approved item clears its approval until komy approves again, as SMS tips already do.
+Source: SRC-006, SRC-018 (Q-008), SRC-034 (Q-055)
 Rationale: Keeps drafts and unchecked edits away from readers; reused tips already behave this way. For blog articles and new lessons this mirrors the tips and is the analyst's proposal for komy to confirm at the Gate 2 approval.
 Owner: product-owner
 Priority: must
@@ -404,17 +407,17 @@ Open-questions: none
 Owning-gate: 2
 Links: BR-001
 Verification: VER-013
-Statement: Each blog and academy page shows a link to the platform's group-buying service; the link passes on nothing about the reader. The pages go public with the platform, when group buying is open, so the earlier "coming soon" note (Q-020, Q-049) is moot.
-Source: SRC-018 (Q-011), SRC-031 (Q-030 option b)
+Statement: Each blog and academy page shows a link reading "Group buying coming soon" that opens the platform's public front page; the link passes on nothing about the reader, and the front page's one form-protection cookie is accepted (Q-028). Whether the wording changes once group buying is open to readers is not stated (PQ-56).
+Source: SRC-018 (Q-011), SRC-031 (Q-030 option b), SRC-033 (Q-028), SRC-034 (Q-020, Q-049)
 Rationale: komy wants readers to find group buying, which is part of the same website.
 Owner: product-owner
 Priority: should
 Consequence-of-omission: Readers would not learn about group buying from the pages.
-Example: Given any article page after launch, when a reader taps the group-buying link, then the platform's group-buying front page opens.
-Acceptance-oracle: Every public blog and academy page has the link, and following it carries no reader-identifying value.
+Example: Given any article page after launch, when a reader taps "Group buying coming soon", then the platform's public front page opens.
+Acceptance-oracle: Every public blog and academy page has the "Group buying coming soon" link in the page's language; it opens the public front page and carries no reader-identifying value.
 Assumptions: none
 Dependencies: CON-001
-Open-questions: none
+Open-questions: PQ-56 (proposed)
 
 ## FR-010 - Anonymous visit count per page per day
 Owning-gate: 2

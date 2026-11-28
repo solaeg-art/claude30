@@ -5,20 +5,21 @@
 > `Links` and `Verification` take comma-separated exact ids. Prose mentions do
 > not create edges.
 >
-> Status: **Gate 2 first draft, not ready for review.** Blocking questions
-> still open: Q-002, Q-004, Q-005, Q-006, Q-011, Q-013, plus the new
-> blocking proposals Q-019, Q-020, Q-021, Q-022 and Q-023 below. Answers to
-> Q-003, Q-007, Q-008, Q-009, Q-010 and Q-012 were given as "a, yes I-002
-> too" (accepting all suggestions, SRC-017); the lead should read each back
-> to komy at the Gate 2 approval. Every `Priority`, every RISK `Treatment`,
-> `Likelihood` and `Impact`, and every NFR number marked "analyst proposal"
-> is the analyst's proposal; komy decides them at that approval.
+> Status: **Gate 2 draft, not ready for review.** Blocking questions still
+> open: Q-005, Q-013, Q-020, Q-021, Q-022, Q-023, plus new proposals PQ-29
+> (blocking) and PQ-30 below. Answers given as "all suggestions" (Q-003,
+> Q-007 to Q-010, Q-012 via SRC-017; Q-002, Q-004, Q-006, Q-011, Q-019 via
+> SRC-019) should be read back to komy one at a time at the Gate 2
+> approval. Every `Priority`, every RISK `Treatment`, `Likelihood` and
+> `Impact`, and every NFR number marked "analyst proposal" is the analyst's
+> proposal; komy decides them at that approval.
 >
-> Names used: **the planner** is the free public AI farm planner page.
-> **Checked rules** are the fixed plan rules whose source is Q-002. **Test
-> copy** means local, staging, test and hosted-staging copies, which hold
-> made-up data only. Where the planner lives (inside the main platform, as
-> I-001 was decided, or apart) is open (Q-019); nothing below assumes either.
+> Names used: **the planner** is the free public AI farm planner, a new tab
+> inside the main platform, one website with the same sign-in and backups
+> (Q-019, SRC-019). **Checked rules** are the fixed plan rules a qualified
+> Kenyan livestock officer or vet writes or checks once and komy approves
+> (Q-002). **Test copy** means local, staging, test and hosted-staging
+> copies, which hold made-up data only. **The warning** is the Q-004 text.
 
 ## Current process
 1. A farmer who wants to start or build a poultry unit asks komy, weekly by
@@ -32,14 +33,15 @@
 
 ## Target process
 1. The farmer opens the planner page without signing in (SRC-001, Q-010).
-2. He sees the warning that the platform is not responsible for failures in
-   the implementation (Q-001; wording Q-004; whether he must accept it,
-   Q-027).
+2. He sees the warning, in English and Swahili (Q-004): "This is a preliminary guide, not a construction or veterinary plan. Have it checked by a qualified fundi, engineer and vet before building. We are not responsible for how it is built or used." Whether
+   he must tick to accept it is open (Q-027).
 3. He enters what he has: the area he can build on, his money, his county
-   (not his exact location), the birds he wants (Q-006) and other inputs
-   (Q-005). He is never asked for his name or phone number (Q-007, Q-010).
+   (not his exact location), layers only at first (Q-006), and other
+   inputs (Q-005). He is never asked for his name or phone number (Q-007, Q-010).
 4. The checked rules work out the numbers (house size, number of birds that
-   fit the area and money, feed and water amounts) (Q-008, Q-002).
+   fit the area and money, feed and water amounts) (Q-008). A qualified Kenyan livestock
+   officer or vet writes or checks these rules once and komy approves them
+   (Q-002).
 5. Claude writes the preliminary plan and roadmap around those numbers,
    explaining them, without changing them (Q-007, Q-008). The planner checks
    the text before showing it (FR-003).
@@ -49,7 +51,8 @@
 7. Within 30 days he opens the private link, reviews the plan and confirms
    it (Q-001, Q-010).
 8. The planner prepares the fuller final design and full roadmap (contents
-   Q-005; health content Q-011), again with the warning and structure note.
+   Q-005), following the SMS tips rule: no medicine names, vaccine doses or
+   diagnoses; it may say "plan your vaccinations with a vet" (Q-011). Again with the warning and structure note.
 9. After 30 days the farmer's inputs and plans are deleted (Q-003, Q-010;
    start of the 30 days, Q-022).
 10. komy pays the AI cost, capped at KES 5,000 a month; when the cap is
@@ -58,9 +61,10 @@
 
 ## Exceptions and manual fallbacks
 - **Inputs too small or out of range** (area or money cannot fit the
-  smallest house the checked rules allow, or a bird type is not covered):
+  smallest house the checked rules allow, or a bird type other than layers is asked about):
   the planner says so plainly and shows no plan; it never guesses (FR-010).
-  The smallest values come from the checked rules (Q-002). Fallback: the
+  The smallest values come from the checked rules (Q-002); broilers and
+  kienyeji may be added later (Q-006). Fallback: the
   farmer asks komy, as today.
 - **AI unavailable or its text fails the check:** what the farmer sees is
   open (Q-020): a plan with numbers only, or a "try again later" message.
@@ -84,32 +88,32 @@
 ## BR-001 - Every plan carries the non-responsibility warning
 Owning-gate: 2
 Links: OUTCOME-001
-Statement: Every preliminary plan and final design, on screen and in any form the farmer can keep, carries the warning that the platform is not responsible for any failures in the implementation.
-Source: SRC-002 (Q-001)
+Statement: Every preliminary plan and final design, on screen and in any form the farmer can keep, carries the warning in English and Swahili: "This is a preliminary guide, not a construction or veterinary plan. Have it checked by a qualified fundi, engineer and vet before building. We are not responsible for how it is built or used." A Kenyan lawyer checks the wording once before launch.
+Source: SRC-002 (Q-001), SRC-019 (Q-004)
 Rationale: komy wants it clear that plans are guidance, not a guaranteed or certified construction design.
 Owner: risk-owner
 Priority: must
 Consequence-of-omission: A farmer may treat a plan as guaranteed and hold komy responsible for losses.
 Example: Given a farmer's preliminary plan, when it is shown or saved, then the warning is visible on it.
-Acceptance-oracle: On every plan screen and every saved or printed form of a made-up plan, the warning text appears.
+Acceptance-oracle: On every plan screen and every saved or printed form of a made-up plan, the approved warning text appears word for word in English and in Swahili, and the lawyer's check is recorded before launch.
 Assumptions: none
 Dependencies: none
-Open-questions: Q-004, Q-016, Q-027
+Open-questions: Q-027
 
 ## BR-002 - Checked rules set every number; the AI only explains
 Owning-gate: 2
 Links: OUTCOME-001
-Statement: Every number in a plan (birds per square metre, house size, number of birds, feed and water amounts, and any quantity) comes from fixed, checked rules; the AI only explains those numbers and writes the plan and roadmap around them.
-Source: SRC-017 (Q-008)
+Statement: A qualified Kenyan livestock officer or vet writes or checks the fixed rules once (bird densities, house sizes, feed and water) and komy approves them. Every number in a plan (birds per square metre, house size, number of birds, feed and water amounts, and any quantity) comes from fixed, checked rules; the AI only explains those numbers and writes the plan and roadmap around them.
+Source: SRC-017 (Q-008), SRC-019 (Q-002)
 Rationale: Wrong numbers can harm birds and waste the farmer's money; fixed rules can be checked, AI text cannot be relied on to.
 Owner: product-owner
 Priority: must
 Consequence-of-omission: The AI could invent densities or sizes that overcrowd birds or overspend the farmer's money.
 Example: Given the checked rules give 300 birds for a made-up 60 square metre area, when the AI writes the plan, then the plan says 300 birds, never another number.
-Acceptance-oracle: For each made-up fixture, every number in the shown plan equals a number computed by the checked rules for those inputs.
+Acceptance-oracle: For each made-up fixture, every number in the shown plan equals a number computed by the checked rules for those inputs, and the rule set carries the livestock officer's or vet's check and komy's approval.
 Assumptions: none
 Dependencies: none
-Open-questions: Q-002, Q-006
+Open-questions: none
 
 ## BR-003 - Layout and sizes only, structure left to a qualified person
 Owning-gate: 2
@@ -175,17 +179,17 @@ Open-questions: Q-024
 Owning-gate: 2
 Links: BR-005, BR-004
 Verification: VER-001
-Statement: A public page, reachable without sign-in, collects the area the farmer can build on, his money in KES, his county from the list of Kenya's 47 counties, the bird type, and the other inputs fixed by Q-005, and has no name, phone or exact-location field.
-Source: SRC-001, SRC-017 (Q-007, Q-010)
+Statement: A public page, reachable without sign-in, collects the area the farmer can build on, his money in KES, his county from the list of Kenya's 47 counties, the other inputs fixed by Q-005 (layers only at first, Q-006), and has no name, phone or exact-location field.
+Source: SRC-001, SRC-017 (Q-007, Q-010), SRC-019 (Q-006, Q-019)
 Rationale: The flow starts from what the farmer has, without identifying him.
 Owner: product-owner
 Priority: must
 Consequence-of-omission: No plan can be prepared, or identifying details are collected.
-Example: Given a visitor not signed in, when he opens the planner, then he sees fields for area, money, county and bird type, and none for name or phone.
+Example: Given a visitor not signed in, when he opens the planner, then he sees fields for area, money and county, the planner says it covers layers, and there is none for name or phone.
 Acceptance-oracle: A client with no session gets the form; its fields are exactly the approved list.
 Assumptions: none
 Dependencies: none
-Open-questions: Q-005, Q-006, Q-019, Q-021
+Open-questions: Q-005, Q-021, PQ-29
 
 ## FR-002 - Preliminary plan from checked numbers with AI explanation
 Owning-gate: 2
@@ -201,23 +205,23 @@ Example: Given made-up inputs of 60 square metres, KES 200,000, Nakuru county an
 Acceptance-oracle: For each made-up fixture, the shown plan's numbers equal the rule outputs and the warning and structure note are present.
 Assumptions: none
 Dependencies: FR-001
-Open-questions: Q-002, Q-006, Q-015
+Open-questions: Q-015
 
 ## FR-003 - AI text is checked before it is shown
 Owning-gate: 2
 Links: BR-002, BR-003
 Verification: VER-003
-Statement: Before showing AI-written text, the planner checks that every number in it matches a checked-rule number for those inputs and that it contains no structural specification; text that fails is not shown.
-Source: SRC-017 (Q-008, Q-009)
+Statement: Before showing AI-written text, the planner checks that every number in it matches a checked-rule number for those inputs that it contains no structural specification, and that it names no medicine, vaccine dose or diagnosis (Q-011); text that fails is not shown.
+Source: SRC-017 (Q-008, Q-009), SRC-019 (Q-011)
 Rationale: The AI may write numbers or details it was told not to.
 Owner: risk-owner
 Priority: must
 Consequence-of-omission: An AI-invented density or structural detail reaches the farmer.
 Example: Given a stand-in AI that returns "keep 500 birds" when the rules give 300, when the plan is prepared, then that text is not shown.
-Acceptance-oracle: With a stand-in AI returning a wrong number or a structural specification, the farmer never sees that text.
+Acceptance-oracle: With a stand-in AI returning a wrong number, a structural specification, a medicine name, a vaccine dose or a diagnosis, the farmer never sees that text; a line saying "plan your vaccinations with a vet" is shown.
 Assumptions: none
 Dependencies: FR-002
-Open-questions: Q-020, Q-011
+Open-questions: Q-020
 
 ## FR-004 - Private link to return
 Owning-gate: 2
@@ -249,7 +253,7 @@ Example: Given a confirmed made-up plan, when the farmer opens his link, then th
 Acceptance-oracle: For a confirmed fixture, the final design contains each content item approved under Q-005, and the warning and structure note.
 Assumptions: none
 Dependencies: FR-004
-Open-questions: Q-005, Q-011
+Open-questions: Q-005
 
 ## FR-006 - Deletion after 30 days
 Owning-gate: 2
@@ -303,7 +307,7 @@ Open-questions: Q-024
 Owning-gate: 2
 Links: BR-002
 Verification: VER-009
-Statement: When the area or money cannot fit the smallest house the checked rules allow, or the bird type is not covered, the planner says so plainly and shows no plan.
+Statement: When the area or money cannot fit the smallest house the checked rules allow, or the farmer asks for birds other than layers, the planner says so plainly and shows no plan.
 Source: SRC-017 (Q-008)
 Rationale: The AI must not guess when the rules give no answer.
 Owner: product-owner
@@ -313,7 +317,7 @@ Example: Given made-up inputs below the rule minimum, when submitted, then the f
 Acceptance-oracle: For each below-minimum fixture, no plan and no AI request occur.
 Assumptions: none
 Dependencies: none
-Open-questions: Q-002, Q-006
+Open-questions: none
 
 ## NFR-001 - Planner pages are light for phone data
 Owning-gate: 2
@@ -379,10 +383,10 @@ Verification-method: automated test with made-up costs
 Owning-gate: 2
 Links: OUTCOME-001
 Verification: VER-013
-Statement: No group-buying page, SMS text or rule changes, and every test and build check that passes at base SHA caa931d8 still passes unchanged, unless a later packet explicitly allows a change; any exception for placement inside the platform depends on Q-019.
-Source: SRC-001, SRC-008
+Statement: No group-buying page, SMS text or rule changes, and every test and build check that passes at base SHA caa931d8 still passes unchanged, unless a later packet explicitly allows a change. Allowed exception: the planner is added inside the main platform as a new tab (one website, the same sign-in and backups); where the tab and any front-page link appear is open (PQ-29).
+Source: SRC-001, SRC-008, SRC-019 (Q-019)
 Owner: sponsor
-Rationale: The planner is an add-on.
+Rationale: The planner is an add-on inside the platform.
 
 ## CON-002 - No banned integrations
 Owning-gate: 2
@@ -447,7 +451,7 @@ Verification: VER-016
 Statement: A wrong density, ventilation or water rule overcrowds or harms birds and wastes the farmer's money, in every plan that uses it.
 Likelihood: medium
 Impact: high
-Treatment: proposed reduce: rules supplied and checked by a qualified person (Q-002); likelihood is a placeholder until Q-002 is answered; acceptance is the risk-owner's decision
+Treatment: proposed reduce: rules written or checked once by a qualified Kenyan livestock officer or vet and approved by komy (Q-002); a later rule change would need the same check (PQ-30); acceptance is the risk-owner's decision
 Acceptance-owner: risk-owner
 Residual: yes
 
@@ -469,7 +473,7 @@ Verification: VER-017
 Statement: Under Kenyan law the warning may not protect komy from claims, or plans may break building, environment or livestock rules.
 Likelihood: medium
 Impact: high
-Treatment: proposed reduce: legal review of the wording and rules (Q-004, Q-016); likelihood is a placeholder until those are answered; acceptance is the risk-owner's decision
+Treatment: proposed reduce: the approved wording, checked once by a Kenyan lawyer before launch (Q-004); whether the lawyer also checks data handling is open (Q-016); acceptance is the risk-owner's decision
 Acceptance-owner: risk-owner
 Residual: yes
 
@@ -497,12 +501,12 @@ Residual: yes
 
 ## RISK-007 - The roadmap gives medicine or vaccine advice
 Owning-gate: 2
-Links: FR-005
+Links: FR-005, FR-003
 Verification: VER-003
 Statement: A start-up roadmap names a medicine, vaccine product, dose or diagnosis, which could harm birds if wrong.
 Likelihood: medium
 Impact: high
-Treatment: unknown until Q-011 is answered; acceptance is the risk-owner's decision
+Treatment: proposed reduce: the SMS tips rule binds the roadmap (Q-011) and the text check removes medicine names, vaccine doses and diagnoses (FR-003); acceptance is the risk-owner's decision
 Acceptance-owner: risk-owner
 Residual: yes
 
@@ -520,7 +524,7 @@ Evidence-owner: tester (building team); inspection by product-owner
 
 ## VER-003 - Wrong AI text is never shown
 Owning-gate: 2
-Method: automated test with an AI stand-in returning wrong numbers, structural details and medicine words
+Method: automated test with an AI stand-in returning wrong numbers, structural details, medicine names, vaccine doses and diagnoses
 Environment: test copy with made-up data
 Evidence-owner: tester (building team)
 
@@ -598,30 +602,22 @@ Evidence-owner: product-owner
 
 ## VER-016 - Checked rules reviewed by a qualified person
 Owning-gate: 2
-Method: inspection: the rule set is signed off by the person named under Q-002
+Method: inspection: the rule set carries the written check of a qualified Kenyan livestock officer or vet and komy's recorded approval (Q-002)
 Environment: not applicable: review of the rule set
 Evidence-owner: product-owner
 
 ## VER-017 - Warning and rules reviewed
 Owning-gate: 2
-Method: inspection: legal review record, if Q-016 asks for one; otherwise risk-owner acceptance record
+Method: inspection: the Kenyan lawyer's check of the warning wording, recorded before launch (Q-004), and the shown text compared word for word with the approved English and Swahili wording
 Environment: not applicable: document review
 Evidence-owner: risk-owner
 
 ## Proposed questions
 Ranked by decision impact; the lead assigns Q- ids. Recorded open
-questions (Q-002, Q-004, Q-005, Q-006, Q-011, Q-013 blocking; Q-014 to
-Q-018 non-blocking) are not repeated.
+questions (Q-005, Q-013, Q-020 to Q-023 blocking; Q-014 to Q-018 and
+Q-024 to Q-028 non-blocking) are not repeated.
 
 | PQ | Class | Gate | Question | Why it matters | Example answers | Answer owner | Due |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Q-019 | blocking | 2 | Does the planner live inside the main platform, like the blog and academy (a new tab), or apart from it as its own site? | Decides which changes to the platform are allowed (CON-001), where it runs, who runs it, and when it can go public (Q-017) | a) inside, as another tab; b) a separate site linked from the platform; c) not sure, explain the difference | sponsor | before Gate 2 approval |
-| Q-020 | blocking | 2 | When the AI is down or its text fails the check, what does the farmer see? | Sets FR-003's fallback | a) the numbers only, without the AI explanation; b) "please try again later"; c) other | product-owner | before Gate 2 approval |
-| Q-021 | blocking | 2 | May the form have a free-text box for "other inputs"? If yes, should it be checked for names and phone numbers before anything goes to the AI? | Free text could carry a name or phone to the AI, against Q-007 | a) no free text, choices only; b) free text, phone-like and name-like text removed; c) free text with a warning not to type personal details | data-owner | before Gate 2 approval |
-| Q-022 | blocking | 2 | When do the 30 days start: when the preliminary plan is made, or again when the farmer confirms? | Sets FR-006; a farmer who confirms on day 29 may lose his final design next day | a) from the preliminary plan; b) restart on confirmation; c) restart on each visit | data-owner | before Gate 2 approval |
-| Q-023 | blocking | 2 | May komy see farmers' plans (to help a farmer who complains, or to improve the rules), and may komy see counts such as plans made a month? | Sets who can access kept plans and what Q-013 can measure | a) counts only, no plans; b) plans too, for support only; c) nothing | data-owner | before Gate 2 approval |
-| Q-024 | non-blocking | 2 | When the monthly cap is reached, may farmers who already have a preliminary plan still confirm it and get the final design? | Farmers mid-way could be stuck until next month | a) yes, only new plans pause; b) no, everything pauses | sponsor | before Gate 2 approval |
-| Q-025 | non-blocking | 2 | How long may a farmer wait for a plan to appear? | Sets NFR-002 (analyst proposed 60 seconds) | a) 30 seconds; b) 1 minute; c) 2 minutes | product-owner | before Gate 2 approval |
-| Q-026 | non-blocking | 2 | If a farmer loses his private link, is it acceptable that he must start again, since no name or phone is kept? | Confirms the lost-link fallback | a) yes; b) no, offer a way back (which would need some contact detail) | product-owner | before Gate 2 approval |
-| Q-027 | non-blocking | 2 | Must the farmer tick "I understand" to the warning before seeing a plan, or is showing it enough? | Shapes BR-001; may matter legally (Q-004) | a) tick before the first plan; b) shown on every plan, no tick | risk-owner | before Gate 2 approval |
-| Q-028 | non-blocking | 2 | Should there be a limit of plans per day or per visitor so misuse cannot use up the monthly cap? | Treats RISK-006 | a) yes, a small daily limit; b) no limit | sponsor | before Gate 2 approval |
+| PQ-29 | blocking | 2 | The menu shows only to signed-in people, and the planner is for farmers who do not sign in. How does a farmer reach the planner tab: a link on the public front page, a link from the blog and academy, or both? Which signed-in roles see the tab? | Sets the allowed change to existing pages (CON-001), as Q-053 did for I-001 | a) a "Planner" link on the front page next to "Learn", tab for every signed-in role; b) only from the blog and academy; c) other | product-owner | before Gate 2 approval |
+| PQ-30 | non-blocking | 2 | If the fixed rules change later (for example adding broilers), must the same livestock officer or vet check the change before it goes live? | Keeps RISK-002's treatment true over time | a) yes, every change; b) only new bird types; c) komy alone | product-owner | before Gate 2 approval |

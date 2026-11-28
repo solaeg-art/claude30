@@ -439,7 +439,7 @@ Owning-gate: 2
 Links: BR-003
 Verification: VER-003
 Statement: komy can take a published blog article, lesson or video off the public pages at once, and can withdraw a tip's web approval without changing its SMS approval; this needs komy's back-office sign-in (Q-042, Q-052); how fast wrong content must be corrected is open (Q-018).
-Source: SRC-018 (Q-008), SRC-026 (Q-031); speed open in Q-018; priority raised to must, SRC-042 (Q-065)
+Source: SRC-018 (Q-008), SRC-026 (Q-031); speed open in Q-018; priority must: komy's "removing a must" meant FR-006 is a must-have, SRC-042 (Q-065), SRC-043 (Q-067)
 Rationale: A wrong item, one naming a supplier who has since joined group buying, or a video no longer available on YouTube needs a way off the public pages.
 Owner: product-owner
 Priority: must
@@ -486,14 +486,14 @@ Open-questions: none
 Owning-gate: 2
 Links: BR-001
 Verification: VER-013
-Statement: Each blog and academy page shows a link that opens the platform's public front page. The wording follows launch day, not the copy: before launch day every copy, test copies included, shows "Group buying coming soon" (Q-020, Q-049); from launch day every copy, test copies included, shows "Join group buying" (Q-056). The Swahili of "Join group buying" is "Jiunge na ununuzi wa pamoja" (Q-066); komy sets the Swahili of "Group buying coming soon", which only test copies show before launch. The link passes on nothing about the reader; the front page's one form-protection cookie is accepted (Q-028, Q-059).
-Source: SRC-018 (Q-011), SRC-031 (Q-030 option b), SRC-033 (Q-028), SRC-034 (Q-020, Q-049), SRC-035 (Q-056, Q-059), SRC-042 (Q-066)
+Statement: Each blog and academy page shows a link that opens the platform's public front page. The wording follows launch day, not the copy: before launch day every copy, test copies included, shows "Group buying coming soon" (Q-020, Q-049); from launch day every copy, test copies included, shows "Join group buying" (Q-056). The Swahili of "Join group buying" is "Jiunge na ununuzi wa pamoja" (Q-066); the Swahili of "Group buying coming soon", which only test copies show before launch, is "Ununuzi wa pamoja unakuja hivi karibuni" (Q-067). The link passes on nothing about the reader; the front page's one form-protection cookie is accepted (Q-028, Q-059).
+Source: SRC-018 (Q-011), SRC-031 (Q-030 option b), SRC-033 (Q-028), SRC-034 (Q-020, Q-049), SRC-035 (Q-056, Q-059), SRC-042 (Q-066), SRC-043 (Q-067)
 Rationale: komy wants readers to find group buying, which is part of the same website, with wording that is true on the day readers see it.
 Owner: product-owner
 Priority: should
 Consequence-of-omission: Readers would not learn about group buying from the pages.
 Example: Given any article page on launch day, when a reader taps "Join group buying", then the platform's public front page opens.
-Acceptance-oracle: Before launch day every copy shows "Group buying coming soon"; from launch day every copy shows "Join group buying"; in Swahili, "Jiunge na ununuzi wa pamoja" from launch day, and komy's wording for "coming soon" before it; the link opens the public front page and carries no reader-identifying value.
+Acceptance-oracle: Before launch day every copy shows "Group buying coming soon"; from launch day every copy shows "Join group buying"; in Swahili, "Jiunge na ununuzi wa pamoja" from launch day, and "Ununuzi wa pamoja unakuja hivi karibuni" before it; the link opens the public front page and carries no reader-identifying value.
 Assumptions: none
 Dependencies: CON-001
 Open-questions: none

@@ -198,55 +198,29 @@ SRC-008):
   Q-005).
 
 ## Profile recommendation
-Recommendation: **sensitive**. The sponsor decides and records it with
-`pex.sh profile`. Objective triggers found (SYSTEM.md "Depth profiles"):
-- **Safety: yes.** Plans tell a farmer what to build and how many birds to
-  keep in it. A wrong size, density, ventilation or structural detail can
-  hurt people (a structure that fails) and birds (overcrowding, heat), and
-  the farmer may spend all his money on it (SRC-001, SRC-005). The warning
-  (SRC-002) does not remove the exposure; its legal standing is open
-  (Q-004).
-- **Customer data: likely yes.** Farmers enter their land size, money and
-  other inputs, possibly their location (SRC-001). If any of it is kept
-  (Q-003) or sent to an outside AI service (Q-007), this is customer data.
-- **Contractual or compliance exposure: likely yes.** Whether the
-  non-responsibility warning is effective under Kenyan law, and which Kenyan
-  building, environment, livestock and data-protection rules apply, is open
-  (Q-004, Q-016).
-- **Material privacy risk: possible.** Farmer inputs going to an outside AI
-  service, possibly outside Kenya (Q-007).
-- **Identity:** only if returning to confirm needs a sign-in (Q-003,
-  Q-010). **Payments:** none found; the budget is an input, not a payment.
-  **Irreversible migration:** none; an add-on with no change to existing
-  data. **High scale:** unknown; public and free for all of Kenya (Q-012).
+Decided by the sponsor: **sensitive**, triggers safety, customer-data,
+compliance and security-privacy (MANIFEST.md Profile; SRC-016). The
+analyst's recommendation and its trigger evidence, kept for the record:
+- **Safety:** plans tell a farmer what to build and how many birds to keep
+  (SRC-001, SRC-005). Q-008 and Q-009 narrow it (checked rules set the
+  numbers; layout and sizes only, structure checked by a qualified fundi or
+  engineer) but do not remove it.
+- **Customer data and security-privacy:** farmer inputs (land size, money,
+  county) go to Anthropic's Claude and are kept 30 days behind a private
+  link (Q-007, Q-010, SRC-017).
+- **Compliance:** the warning's legal standing and the Kenyan rules that
+  apply are open (Q-004, Q-016).
+- Identity, payments, irreversible migration: none found (no sign-in, no
+  name or phone asked; the budget is an input, not a payment; an add-on).
+Project policy keeps sensitive work fail-closed: the handoff to the building
+team is refused until the project enables sensitive workflows; the sponsor
+was told (SRC-016).
 
-Consequence the sponsor should know before choosing: project policy keeps
-sensitive work "fail-closed" (`sensitive_workflows=fail-closed` in
-`pex.config`), so a sensitive I-002 can be discovered and designed, but its
-handoff to the building team is refused until the project enables sensitive
-workflows. Narrowing scope to remove triggers (for example no structural
-content, no kept inputs) is the sponsor's decision; the safety trigger
-likely stays as long as plans give sizes or bird numbers. `pex.sh profile`
-refuses a lower profile while any trigger remains.
-
-## Proposed questions
-Ranked by decision impact. All new ones are PQ-NN; the lead assigns Q- ids.
-Recorded Q-002 to Q-006 stay open and are not repeated.
-
-| PQ | Class | Gate | Question | Why it matters | Example answers | Answer owner | Due |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| Q-007 | blocking | 2 | May what a farmer types in (land size, money, location, other inputs) be sent to an outside AI service, possibly one run outside Kenya? Does the "allowed providers: anthropic" setting also limit which AI service the planner may use? | Decides the data flow, the privacy trigger and which providers the architect may consider at Gate 3 | a) yes, any provider; b) yes, only the listed provider; c) yes, but only with nothing identifying; d) no outside AI | data-owner (komy) | before Gate 2 approval |
-| Q-008 | blocking | 2 | What may the AI work out on its own, and what must come from fixed, checked rules? For example: house size, birds per square metre, feeders and drinkers, ventilation openings, materials and their quantities, costs | Sets the line between AI text and checked numbers; drives safety risk and testing | a) AI writes words only, all numbers from checked rules; b) AI proposes numbers, rules check them; c) AI decides everything | product-owner and risk-owner (komy) | before Gate 2 approval |
-| Q-009 | blocking | 2 | Do plans cover structural parts (foundations, posts, roof, walls, cages that carry weight), or only layout and sizes, leaving structure to a qualified builder or engineer? | Structure is the largest safety exposure; decides whether a structural specialist must be consulted | a) layout and sizes only; b) structure too, checked by an engineer; c) structure as general advice only | risk-owner (komy) | before Gate 2 approval |
-| Q-010 | blocking | 2 | Without any sign-in, how should a farmer come back to say yes to his preliminary plan? May the planner ask for anything that identifies him (name, phone, exact location)? | The two-step flow needs a way back; identifying details bring customer-data and possibly identity triggers | a) one sitting only, nothing kept; b) a code to note down; c) phone number; d) sign-in as a registered farmer | data-owner (komy) | before Gate 2 approval (refines Q-003) |
-| Q-011 | blocking | 2 | Does the existing tip rule (no medicine, vaccine product, dose or diagnosis; refer health problems to a registered vet) also bind the planner's roadmap? | A start-up roadmap often includes vaccination; this decides whether it may | a) yes, same rule; b) roadmap may say "vaccinate, ask your vet" with no products or doses; c) other | product-owner and risk-owner (komy) | before Gate 2 approval |
-| Q-012 | blocking | 2 | Each AI plan costs money to produce, and the page is free. Who pays, and what monthly spending limit or per-farmer limit should apply? What happens when the limit is reached? | A free public AI page can run up costs or be misused | a) komy pays up to a fixed amount a month; b) a limit of plans per day; c) unknown yet | sponsor (komy) | before Gate 2 approval |
-| Q-013 | blocking | 2 | How will you know the planner is working? What number would you watch, starting from what, and what target by when? | Needed for the outcome's metric, baseline and target | a) plans produced a month; b) preliminary plans confirmed into final designs; c) farmers reporting they started building; d) fewer weekly design questions to komy | sponsor (komy) | before Gate 2 approval |
-| Q-014 | non-blocking | 2 | What do farmers ask you about each week when it comes to design, and what goes wrong for them today without a plan? | Grounds the problem in evidence and tells which plan parts matter most | a) house size and bird numbers; b) costs; c) building mistakes seen; d) other | product-owner (komy) | before Gate 2 approval |
-| Q-015 | non-blocking | 2 | Which languages does the planner use: English, Swahili, or both? | Sets every page and plan text | a) both; b) English only for now | product-owner (komy) | before Gate 2 approval |
-| Q-016 | non-blocking | 2 | Do you want a qualified Kenyan legal reviewer to check the warning and the data handling before plans go public? | Decides whether a legal specialist consultation is recorded; complements Q-004 | a) yes, before going public; b) later; c) no | risk-owner (komy) | before Gate 2 approval |
-| Q-017 | non-blocking | 2 | May the planner go public before the group-buying launch steps (LP-1 to LP-11) are done? | Affects whether real farmer inputs can exist before production is ready | a) yes; b) no, wait | product-owner (komy) | before Gate 2 approval |
-| Q-018 | non-blocking | 2 | Is there a deadline for the planner, and what does waiting cost farmers? | Urgency is unknown | a) no deadline; b) a planting or building season; c) a date | sponsor (komy) | before Gate 2 approval |
+## Questions raised at Gate 1
+The twelve questions proposed at Gate 1 are recorded as Q-007 to Q-018 in
+MANIFEST.md. Answered so far: Q-007, Q-008, Q-009, Q-010, Q-012 (SRC-017).
+Open: Q-011, Q-013 (blocking); Q-014 to Q-018 (non-blocking). Gate 2
+questions proposed later are listed in `02-requirements.md`.
 
 ## GOAL-001 - Free AI farm planner for any farmer in Kenya
 Owning-gate: 1

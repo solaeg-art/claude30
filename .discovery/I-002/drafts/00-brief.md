@@ -169,7 +169,7 @@ owner and the designer; no source-level change is prescribed here):
 14. **Where the planner lives.** I-001's blog and academy were decided to
     be built inside the main platform as a new menu tab, public only at
     launch (SRC-018). Whether the planner also lives inside the platform,
-    or apart from it, is open (PQ-19). Inside, it would be a change to the
+    or apart from it, is open (Q-019). Inside, it would be a change to the
     platform beyond "add-on"; apart, it needs its own host and running.
 
 ## Affected users and stakeholders

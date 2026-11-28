@@ -7,7 +7,7 @@
 >
 > Status: **Gate 2 first draft, not ready for review.** Blocking questions
 > still open: Q-002, Q-004, Q-005, Q-006, Q-011, Q-013, plus the new
-> blocking proposals PQ-19, PQ-21, PQ-23, PQ-24 and PQ-26 below. Answers to
+> blocking proposals Q-019, Q-020, Q-021, Q-022 and Q-023 below. Answers to
 > Q-003, Q-007, Q-008, Q-009, Q-010 and Q-012 were given as "a, yes I-002
 > too" (accepting all suggestions, SRC-017); the lead should read each back
 > to komy at the Gate 2 approval. Every `Priority`, every RISK `Treatment`,
@@ -18,7 +18,7 @@
 > **Checked rules** are the fixed plan rules whose source is Q-002. **Test
 > copy** means local, staging, test and hosted-staging copies, which hold
 > made-up data only. Where the planner lives (inside the main platform, as
-> I-001 was decided, or apart) is open (PQ-19); nothing below assumes either.
+> I-001 was decided, or apart) is open (Q-019); nothing below assumes either.
 
 ## Current process
 1. A farmer who wants to start or build a poultry unit asks komy, weekly by
@@ -34,7 +34,7 @@
 1. The farmer opens the planner page without signing in (SRC-001, Q-010).
 2. He sees the warning that the platform is not responsible for failures in
    the implementation (Q-001; wording Q-004; whether he must accept it,
-   PQ-27).
+   Q-027).
 3. He enters what he has: the area he can build on, his money, his county
    (not his exact location), the birds he wants (Q-006) and other inputs
    (Q-005). He is never asked for his name or phone number (Q-007, Q-010).
@@ -51,7 +51,7 @@
 8. The planner prepares the fuller final design and full roadmap (contents
    Q-005; health content Q-011), again with the warning and structure note.
 9. After 30 days the farmer's inputs and plans are deleted (Q-003, Q-010;
-   start of the 30 days, PQ-24).
+   start of the 30 days, Q-022).
 10. komy pays the AI cost, capped at KES 5,000 a month; when the cap is
     reached, the planner pauses until next month with a polite message
     (Q-012).
@@ -63,12 +63,12 @@
   The smallest values come from the checked rules (Q-002). Fallback: the
   farmer asks komy, as today.
 - **AI unavailable or its text fails the check:** what the farmer sees is
-  open (PQ-21): a plan with numbers only, or a "try again later" message.
+  open (Q-020): a plan with numbers only, or a "try again later" message.
 - **Monthly cap reached:** the planner pauses with a polite message until
   next month (Q-012). Whether farmers who already hold a preliminary plan
-  may still confirm and get the final design is open (PQ-20).
+  may still confirm and get the final design is open (Q-024).
 - **Private link lost:** with no name or phone kept, the plan cannot be
-  recovered; the farmer starts again (PQ-25 confirms whether that is
+  recovered; the farmer starts again (Q-026 confirms whether that is
   acceptable).
 - **Link opened after deletion:** the page says the plan has expired and
   invites the farmer to start again; nothing of the old plan remains
@@ -77,9 +77,9 @@
   (RISK-005).
 - **Farmer types his name or phone into a free-text box:** whether a free-
   text box exists, and what stops such details reaching the AI, is open
-  (PQ-23).
+  (Q-021).
 - **A plan is wrong and the farmer complains:** komy is the support contact
-  (SRC-003); whether komy may see a farmer's plan to help is open (PQ-26).
+  (SRC-003); whether komy may see a farmer's plan to help is open (Q-023).
 
 ## BR-001 - Every plan carries the non-responsibility warning
 Owning-gate: 2
@@ -94,7 +94,7 @@ Example: Given a farmer's preliminary plan, when it is shown or saved, then the 
 Acceptance-oracle: On every plan screen and every saved or printed form of a made-up plan, the warning text appears.
 Assumptions: none
 Dependencies: none
-Open-questions: Q-004, Q-016, PQ-27
+Open-questions: Q-004, Q-016, Q-027
 
 ## BR-002 - Checked rules set every number; the AI only explains
 Owning-gate: 2
@@ -154,7 +154,7 @@ Example: Given a plan created on 1 March, when 30 days have passed, then its inp
 Acceptance-oracle: The planner's form has no name, phone or exact-location field; no stored plan is older than the 30-day limit.
 Assumptions: none
 Dependencies: none
-Open-questions: PQ-23, PQ-24, PQ-26
+Open-questions: Q-021, Q-022, Q-023
 
 ## BR-006 - Free for farmers, AI cost capped at KES 5,000 a month
 Owning-gate: 2
@@ -169,7 +169,7 @@ Example: Given KES 5,000 of AI cost recorded in a month, when a farmer starts a 
 Acceptance-oracle: In a test copy with a lowered made-up cap, no AI request is made once recorded cost reaches the cap, and the pause message shows.
 Assumptions: none
 Dependencies: none
-Open-questions: PQ-20
+Open-questions: Q-024
 
 ## FR-001 - Planner form collects only allowed inputs
 Owning-gate: 2
@@ -185,7 +185,7 @@ Example: Given a visitor not signed in, when he opens the planner, then he sees 
 Acceptance-oracle: A client with no session gets the form; its fields are exactly the approved list.
 Assumptions: none
 Dependencies: none
-Open-questions: Q-005, Q-006, PQ-19, PQ-23
+Open-questions: Q-005, Q-006, Q-019, Q-021
 
 ## FR-002 - Preliminary plan from checked numbers with AI explanation
 Owning-gate: 2
@@ -217,7 +217,7 @@ Example: Given a stand-in AI that returns "keep 500 birds" when the rules give 3
 Acceptance-oracle: With a stand-in AI returning a wrong number or a structural specification, the farmer never sees that text.
 Assumptions: none
 Dependencies: FR-002
-Open-questions: PQ-21, Q-011
+Open-questions: Q-020, Q-011
 
 ## FR-004 - Private link to return
 Owning-gate: 2
@@ -233,7 +233,7 @@ Example: Given a made-up plan created 10 days ago, when its link is opened, then
 Acceptance-oracle: A fresh link shows the plan; a link after deletion shows only the expired message.
 Assumptions: none
 Dependencies: FR-002
-Open-questions: PQ-24, PQ-25
+Open-questions: Q-022, Q-026
 
 ## FR-005 - Final design and full roadmap after confirmation
 Owning-gate: 2
@@ -255,7 +255,7 @@ Open-questions: Q-005, Q-011
 Owning-gate: 2
 Links: BR-005
 Verification: VER-006
-Statement: Each farmer's inputs, plans and AI text are deleted 30 days after the start date fixed by PQ-24, in every store the planner uses.
+Statement: Each farmer's inputs, plans and AI text are deleted 30 days after the start date fixed by Q-022, in every store the planner uses.
 Source: SRC-017 (Q-003, Q-010)
 Rationale: komy allowed keeping only for the return visit.
 Owner: data-owner
@@ -265,7 +265,7 @@ Example: Given a made-up plan whose 30 days ended yesterday, when the store is s
 Acceptance-oracle: After the deletion run on a test copy, no plan past its 30 days is found.
 Assumptions: none
 Dependencies: none
-Open-questions: PQ-24
+Open-questions: Q-022
 
 ## FR-007 - Only allowed fields go to the AI
 Owning-gate: 2
@@ -281,7 +281,7 @@ Example: Given a made-up request, when the planner calls the AI stand-in, then t
 Acceptance-oracle: Every request recorded by the AI stand-in over the fixture set holds only allowed fields.
 Assumptions: none
 Dependencies: none
-Open-questions: PQ-23
+Open-questions: Q-021
 
 ## FR-008 - Pause at the monthly cap
 Owning-gate: 2
@@ -297,7 +297,7 @@ Example: Given recorded cost of KES 5,000 on 20 June, when a farmer starts a pla
 Acceptance-oracle: On a test copy with a lowered made-up cap, requests stop at the cap and resume after the month changes.
 Assumptions: none
 Dependencies: none
-Open-questions: PQ-20
+Open-questions: Q-024
 
 ## FR-009 - Plain message when inputs do not fit
 Owning-gate: 2
@@ -332,11 +332,11 @@ Owning-gate: 2
 Links: FR-002, FR-005
 Verification: VER-011
 Quality: performance (response time)
-Source: analyst proposal; komy decides (PQ-22)
+Source: analyst proposal; komy decides (Q-025)
 Owner: product-owner
 Priority: should
 Scenario: A farmer (source) submits valid inputs or confirms a plan (stimulus) on a test copy with the AI stand-in timed like the real service (environment), on the planner (artifact); the plan is shown (response).
-Measure: 95 percent of plans shown within 60 seconds (analyst proposal pending PQ-22)
+Measure: 95 percent of plans shown within 60 seconds (analyst proposal pending Q-025)
 Verification-method: timed test
 
 ## NFR-003 - Deletion happens on time
@@ -379,7 +379,7 @@ Verification-method: automated test with made-up costs
 Owning-gate: 2
 Links: OUTCOME-001
 Verification: VER-013
-Statement: No group-buying page, SMS text or rule changes, and every test and build check that passes at base SHA caa931d8 still passes unchanged, unless a later packet explicitly allows a change; any exception for placement inside the platform depends on PQ-19.
+Statement: No group-buying page, SMS text or rule changes, and every test and build check that passes at base SHA caa931d8 still passes unchanged, unless a later packet explicitly allows a change; any exception for placement inside the platform depends on Q-019.
 Source: SRC-001, SRC-008
 Owner: sponsor
 Rationale: The planner is an add-on.
@@ -491,7 +491,7 @@ Verification: VER-008
 Statement: Automated or repeated requests use the KES 5,000 cap early, pausing the planner for real farmers.
 Likelihood: medium
 Impact: medium
-Treatment: proposed reduce: a per-day or per-visitor limit, if komy wants one (PQ-28); acceptance is the risk-owner's decision
+Treatment: proposed reduce: a per-day or per-visitor limit, if komy wants one (Q-028); acceptance is the risk-owner's decision
 Acceptance-owner: risk-owner
 Residual: yes
 
@@ -615,13 +615,13 @@ Q-018 non-blocking) are not repeated.
 
 | PQ | Class | Gate | Question | Why it matters | Example answers | Answer owner | Due |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| PQ-19 | blocking | 2 | Does the planner live inside the main platform, like the blog and academy (a new tab), or apart from it as its own site? | Decides which changes to the platform are allowed (CON-001), where it runs, who runs it, and when it can go public (Q-017) | a) inside, as another tab; b) a separate site linked from the platform; c) not sure, explain the difference | sponsor | before Gate 2 approval |
-| PQ-21 | blocking | 2 | When the AI is down or its text fails the check, what does the farmer see? | Sets FR-003's fallback | a) the numbers only, without the AI explanation; b) "please try again later"; c) other | product-owner | before Gate 2 approval |
-| PQ-23 | blocking | 2 | May the form have a free-text box for "other inputs"? If yes, should it be checked for names and phone numbers before anything goes to the AI? | Free text could carry a name or phone to the AI, against Q-007 | a) no free text, choices only; b) free text, phone-like and name-like text removed; c) free text with a warning not to type personal details | data-owner | before Gate 2 approval |
-| PQ-24 | blocking | 2 | When do the 30 days start: when the preliminary plan is made, or again when the farmer confirms? | Sets FR-006; a farmer who confirms on day 29 may lose his final design next day | a) from the preliminary plan; b) restart on confirmation; c) restart on each visit | data-owner | before Gate 2 approval |
-| PQ-26 | blocking | 2 | May komy see farmers' plans (to help a farmer who complains, or to improve the rules), and may komy see counts such as plans made a month? | Sets who can access kept plans and what Q-013 can measure | a) counts only, no plans; b) plans too, for support only; c) nothing | data-owner | before Gate 2 approval |
-| PQ-20 | non-blocking | 2 | When the monthly cap is reached, may farmers who already have a preliminary plan still confirm it and get the final design? | Farmers mid-way could be stuck until next month | a) yes, only new plans pause; b) no, everything pauses | sponsor | before Gate 2 approval |
-| PQ-22 | non-blocking | 2 | How long may a farmer wait for a plan to appear? | Sets NFR-002 (analyst proposed 60 seconds) | a) 30 seconds; b) 1 minute; c) 2 minutes | product-owner | before Gate 2 approval |
-| PQ-25 | non-blocking | 2 | If a farmer loses his private link, is it acceptable that he must start again, since no name or phone is kept? | Confirms the lost-link fallback | a) yes; b) no, offer a way back (which would need some contact detail) | product-owner | before Gate 2 approval |
-| PQ-27 | non-blocking | 2 | Must the farmer tick "I understand" to the warning before seeing a plan, or is showing it enough? | Shapes BR-001; may matter legally (Q-004) | a) tick before the first plan; b) shown on every plan, no tick | risk-owner | before Gate 2 approval |
-| PQ-28 | non-blocking | 2 | Should there be a limit of plans per day or per visitor so misuse cannot use up the monthly cap? | Treats RISK-006 | a) yes, a small daily limit; b) no limit | sponsor | before Gate 2 approval |
+| Q-019 | blocking | 2 | Does the planner live inside the main platform, like the blog and academy (a new tab), or apart from it as its own site? | Decides which changes to the platform are allowed (CON-001), where it runs, who runs it, and when it can go public (Q-017) | a) inside, as another tab; b) a separate site linked from the platform; c) not sure, explain the difference | sponsor | before Gate 2 approval |
+| Q-020 | blocking | 2 | When the AI is down or its text fails the check, what does the farmer see? | Sets FR-003's fallback | a) the numbers only, without the AI explanation; b) "please try again later"; c) other | product-owner | before Gate 2 approval |
+| Q-021 | blocking | 2 | May the form have a free-text box for "other inputs"? If yes, should it be checked for names and phone numbers before anything goes to the AI? | Free text could carry a name or phone to the AI, against Q-007 | a) no free text, choices only; b) free text, phone-like and name-like text removed; c) free text with a warning not to type personal details | data-owner | before Gate 2 approval |
+| Q-022 | blocking | 2 | When do the 30 days start: when the preliminary plan is made, or again when the farmer confirms? | Sets FR-006; a farmer who confirms on day 29 may lose his final design next day | a) from the preliminary plan; b) restart on confirmation; c) restart on each visit | data-owner | before Gate 2 approval |
+| Q-023 | blocking | 2 | May komy see farmers' plans (to help a farmer who complains, or to improve the rules), and may komy see counts such as plans made a month? | Sets who can access kept plans and what Q-013 can measure | a) counts only, no plans; b) plans too, for support only; c) nothing | data-owner | before Gate 2 approval |
+| Q-024 | non-blocking | 2 | When the monthly cap is reached, may farmers who already have a preliminary plan still confirm it and get the final design? | Farmers mid-way could be stuck until next month | a) yes, only new plans pause; b) no, everything pauses | sponsor | before Gate 2 approval |
+| Q-025 | non-blocking | 2 | How long may a farmer wait for a plan to appear? | Sets NFR-002 (analyst proposed 60 seconds) | a) 30 seconds; b) 1 minute; c) 2 minutes | product-owner | before Gate 2 approval |
+| Q-026 | non-blocking | 2 | If a farmer loses his private link, is it acceptable that he must start again, since no name or phone is kept? | Confirms the lost-link fallback | a) yes; b) no, offer a way back (which would need some contact detail) | product-owner | before Gate 2 approval |
+| Q-027 | non-blocking | 2 | Must the farmer tick "I understand" to the warning before seeing a plan, or is showing it enough? | Shapes BR-001; may matter legally (Q-004) | a) tick before the first plan; b) shown on every plan, no tick | risk-owner | before Gate 2 approval |
+| Q-028 | non-blocking | 2 | Should there be a limit of plans per day or per visitor so misuse cannot use up the monthly cap? | Treats RISK-006 | a) yes, a small daily limit; b) no limit | sponsor | before Gate 2 approval |

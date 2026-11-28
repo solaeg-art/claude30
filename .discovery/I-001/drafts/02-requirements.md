@@ -5,12 +5,10 @@
 > `Links` and `Verification` take comma-separated exact ids. Prose mentions do
 > not create edges.
 >
-> Status: **in rework after requirements review 008 (F-048 to F-051); not
-> ready.** Reviews 003 to 007 are addressed below; Q-061 (SRC-038),
-> Q-062 as replaced (SRC-039) and Q-063 (SRC-040) are answered. One
-> blocking question is open: Q-064 (does an unfinished rehearsal hold up
-> launch or is it an accepted risk; does komy accept that a test-copy
-> rehearsal is not an end-to-end test of the real server step). komy reframed again, with read-back
+> Status: **ready for requirements review (pass 009).** Reviews 003 to 008 are
+> addressed below; Q-061 (SRC-038), Q-062 as replaced (SRC-039), Q-063
+> (SRC-040) and Q-064 (SRC-041) are answered. No blocking question
+> remains. komy reframed again, with read-back
 > confirmation (SRC-031). Q-030 is now option b: the blog and academy are
 > built inside the main platform as a new menu tab, one website. They go
 > public only when the platform launches; until then, test copies show
@@ -119,14 +117,13 @@
 | Finding | What changed | Still open |
 | --- | --- | --- |
 | F-048 | The register check against every evidence record was run as the last step of this pass | none |
-| F-049 | RISK-019, VER-017, FR-017 and the "not yet launched" exception row state that the test-copy practice does not reach the real server's console, and tie launch impact and acceptance to Q-064 | Q-064 (blocking) |
+| F-049 | RISK-019, VER-017, FR-017 and the "not yet launched" row: launch does not wait for the practice; if it is not done by launch, the missed practice is recorded as a risk komy accepts at launch; komy knowingly accepts that a test-copy practice is not an end-to-end test of the real server step | Q-064 (SRC-041) |
 | F-050 | RISK-019 and RISK-006 now link to FR-017 and are verified by VER-017; FR-017's proposed priority is must, following its risks as FR-005 does | none |
 | F-051 | FR-014: the 7-day, no-cookies and YouTube clauses apply always; only the host-period sentence is conditional; VER-017 says "practise once", per Q-063 | none |
 
 ## Open items
 | Question | Class | Blocks | What stays unknown until answered |
 | --- | --- | --- | --- |
-| Q-064 rehearsal and launch | blocking (product-owner, with risk-owner) | RISK-019, VER-017, FR-017, the "platform is not yet launched" exception row | If komy cannot finish the once-only rehearsal, does that hold up launch, or is it an accepted risk? Does komy accept that a rehearsal on a test copy is not an end-to-end test of the real server's host-console step? |
 | Q-050 recording people's agreement | non-blocking (data-owner) | FR-015 | How agreement is recorded; the answer must stay within CON-004 |
 | Q-051 privacy handling | non-blocking (data-owner) | BR-002, FR-014 | Whether the platform's rights-request and breach-register procedures also cover the blog and academy pages and their 7-day logs (expected simpler under option b) |
 | Q-037 build-check word lists for content | non-blocking (product-owner) | BR-006, VER-012 | Should published content also avoid the code-level no-fee and no-money-path words, although Q-016 allows them? |
@@ -232,7 +229,7 @@
 | komy is unavailable or cannot sign in | Nothing new is published; published items stay as they are | The platform's existing back-office recovery: a lost authenticator or phone is reset from the host console (docs/runbooks/back-office-recovery.md, SRC-036) |
 | Content wording trips an existing build check | If the wording is in code or a template of the new pages, the build fails; content kept as data is not scanned (SRC-009) | Reword; any change to the checks is outside this initiative (CON-001) |
 | A page fails to load | Reader sees an error | Reader tries later or asks komy |
-| The platform is not yet launched | No reader can see the pages; test copies show made-up articles only (Q-030 option b); komy practises the sign-in recovery guide once on a test copy (VER-017) | Readers keep asking komy as today (Q-017); komy writes real content on komy's own device and enters it at launch (Q-055); whether an unfinished practice holds up launch is open (Q-064) |
+| The platform is not yet launched | No reader can see the pages; test copies show made-up articles only (Q-030 option b); komy practises the sign-in recovery guide once on a test copy (VER-017) | Readers keep asking komy as today (Q-017); komy writes real content on komy's own device and enters it at launch (Q-055); launch does not wait for the practice; a missed practice is recorded as a risk komy accepts at launch (Q-064) |
 | A video is removed, made private or blocked on YouTube | The item shows no playable video | komy withdraws or replaces the item (FR-006) |
 | YouTube is unreachable, or the reader cannot afford the video data | The video does not play; no video data is used unless the reader tapped play (Q-025) | Written lessons, SMS tips or the blog |
 | YouTube shows other videos or adverts around or after komy's video | After the tap, the reader may see content that breaks the content rules (RISK-010) | None identified; outside komy's control (Q-024) |
@@ -599,16 +596,16 @@ Owning-gate: 2
 Links: BR-003
 Verification: VER-017
 Statement: I-001 delivers a step-by-step guide, written by a Claude session before launch, for the host-console step that lets komy sign in when sign-in texts stop arriving. komy follows it alone; nothing from the real server is shown to a Claude session, and if stuck komy describes the problem in komy's own words, never pasting server output. If komy gets stuck, publishing and withdrawal simply wait until the sign-in texts work again.
-Source: SRC-036, SRC-037, SRC-039 (Q-062), SRC-040 (Q-063)
+Source: SRC-036, SRC-037, SRC-039 (Q-062), SRC-040 (Q-063), SRC-041 (Q-064)
 Rationale: The existing recovery runbook does not cover an SMS outage, and komy must be able to withdraw a wrong item without outside help seeing server data. It is the proposed treatment of RISK-019 and part of RISK-006's, so its proposed priority follows theirs, as FR-005's does (review 008, F-050).
 Owner: product-owner
 Priority: must
 Consequence-of-omission: During an SMS outage a wrong or harmful item would stay public until the texts return.
 Example: Given sign-in texts are not arriving, when komy follows the guide on the tablet, then komy can sign in to the back office and withdraw an item.
-Acceptance-oracle: The guide exists before launch and asks for no server output to be shared; komy has practised it once alone on a test copy on the tablet (VER-017). Whether an unfinished practice holds up launch, and the fact that the practice does not reach the real server's console, wait on Q-064.
+Acceptance-oracle: The guide exists before launch and asks for no server output to be shared; komy has practised it once alone on a test copy on the tablet (VER-017). The platform launch does not wait for the practice; if it is not done by launch, the missed practice is recorded as a risk komy accepts at launch (Q-064). komy knowingly accepts that a practice on a test copy is not an end-to-end test of the real server's host-console step (Q-064).
 Assumptions: none
 Dependencies: none
-Open-questions: Q-064
+Open-questions: none
 
 ## NFR-001 - Article pages are light enough for low data use
 Owning-gate: 2
@@ -904,7 +901,7 @@ Residual: yes
 Owning-gate: 2
 Links: BR-003, FR-006, FR-017
 Verification: VER-003, VER-017
-Statement: komy's back-office sign-in starts with a code sent by SMS (SRC-036). If codes stop arriving, the recovery runbook komy is pointed to (Q-060) covers only a lost phone or authenticator (SRC-037). So publishing, and withdrawing a wrong or harmful item, wait until SMS works again or need a technical host-console step that komy, working from a tablet, may not be able to do. For that step, komy follows, alone, a step-by-step guide that a Claude session writes before launch; nothing from the real server is shown to a Claude session, and if stuck komy describes the problem in komy's own words, never pasting server output (Q-062 as replaced; data policy). The guide is an I-001 deliverable (FR-017), practised once by komy alone on a test copy on the tablet before launch (VER-017). If komy gets stuck, publishing and withdrawal simply wait until the sign-in texts work again (Q-063). For the risk-owner: the once-only practice runs on a test copy and does not cover reaching the real production host's console, so that part is untested; whether an unfinished practice holds up launch, and whether this gap is accepted, wait on Q-064.
+Statement: komy's back-office sign-in starts with a code sent by SMS (SRC-036). If codes stop arriving, the recovery runbook komy is pointed to (Q-060) covers only a lost phone or authenticator (SRC-037). So publishing, and withdrawing a wrong or harmful item, wait until SMS works again or need a technical host-console step that komy, working from a tablet, may not be able to do. For that step, komy follows, alone, a step-by-step guide that a Claude session writes before launch; nothing from the real server is shown to a Claude session, and if stuck komy describes the problem in komy's own words, never pasting server output (Q-062 as replaced; data policy). The guide is an I-001 deliverable (FR-017), practised once by komy alone on a test copy on the tablet before launch (VER-017). If komy gets stuck, publishing and withdrawal simply wait until the sign-in texts work again (Q-063). For the risk-owner: the once-only practice runs on a test copy and does not cover reaching the real production host's console, so that part is untested, which komy knowingly accepts (Q-064). Launch does not wait for the practice; if it is not done by launch, the missed practice is recorded as a risk komy accepts at launch (Q-064).
 Likelihood: medium
 Impact: medium
 Treatment: proposed accept: wait for SMS to return, or komy does the host-console step alone from the pre-written guide (Q-062); the guide delivered and rehearsed before launch (FR-017, VER-017); if komy gets stuck, wait for the sign-in texts (Q-063); for komy as risk-owner to accept or refuse at the Gate 2 approval
@@ -1009,6 +1006,6 @@ Evidence-owner: data-owner (komy), with the building team supplying the settings
 
 ## VER-017 - Recovery guide rehearsal
 Owning-gate: 2
-Method: manual drill before launch, done once (Q-063): komy, alone, on the tablet, follows the sign-in recovery guide on a test copy with made-up data, and the result (finished or stuck, and where) is recorded. The drill does not reach the real production host's console, which is not yet known (CON-006). Whether an unfinished drill holds up launch or is an accepted risk, and whether the real-server part stays untested, wait on Q-064
+Method: manual drill before launch, done once (Q-063): komy, alone, on the tablet, follows the sign-in recovery guide on a test copy with made-up data, and the result (finished or stuck, and where) is recorded. The drill does not reach the real production host's console, which is not yet known (CON-006). Launch does not wait for the drill; if it is not done by launch, the missed drill is recorded as a risk komy accepts at launch; the real-server part stays untested, which komy knowingly accepts (Q-064, SRC-041)
 Environment: a test copy with made-up data, before launch
 Evidence-owner: product-owner (komy)

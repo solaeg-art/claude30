@@ -174,7 +174,7 @@ owner and the designer; no source-level change is prescribed here):
     launch (SRC-018). Whether the planner also lives inside the platform,
     or apart from it, was open. Resolved by Q-019: inside the main platform
     as a tab, one website, the same sign-in and backups (SRC-019). How a
-    farmer who is not signed in reaches the tab is open (PQ-29 in
+    farmer who is not signed in reaches the tab is open (Q-029 in
     `02-requirements.md`).
 
 ## Affected users and stakeholders

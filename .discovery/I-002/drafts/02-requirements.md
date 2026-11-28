@@ -6,8 +6,8 @@
 > not create edges.
 >
 > Status: **Gate 2 draft, not ready for review.** Blocking questions still
-> open: Q-005, Q-013, Q-020, Q-021, Q-022, Q-023, plus new proposals PQ-29
-> (blocking) and PQ-30 below. Answers given as "all suggestions" (Q-003,
+> open: Q-005, Q-013, Q-020, Q-021, Q-022, Q-023, plus new proposals Q-029
+> (blocking) and Q-030 below. Answers given as "all suggestions" (Q-003,
 > Q-007 to Q-010, Q-012 via SRC-017; Q-002, Q-004, Q-006, Q-011, Q-019 via
 > SRC-019) should be read back to komy one at a time at the Gate 2
 > approval. Every `Priority`, every RISK `Treatment`, `Likelihood` and
@@ -189,7 +189,7 @@ Example: Given a visitor not signed in, when he opens the planner, then he sees 
 Acceptance-oracle: A client with no session gets the form; its fields are exactly the approved list.
 Assumptions: none
 Dependencies: none
-Open-questions: Q-005, Q-021, PQ-29
+Open-questions: Q-005, Q-021, Q-029
 
 ## FR-002 - Preliminary plan from checked numbers with AI explanation
 Owning-gate: 2
@@ -383,7 +383,7 @@ Verification-method: automated test with made-up costs
 Owning-gate: 2
 Links: OUTCOME-001
 Verification: VER-013
-Statement: No group-buying page, SMS text or rule changes, and every test and build check that passes at base SHA caa931d8 still passes unchanged, unless a later packet explicitly allows a change. Allowed exception: the planner is added inside the main platform as a new tab (one website, the same sign-in and backups); where the tab and any front-page link appear is open (PQ-29).
+Statement: No group-buying page, SMS text or rule changes, and every test and build check that passes at base SHA caa931d8 still passes unchanged, unless a later packet explicitly allows a change. Allowed exception: the planner is added inside the main platform as a new tab (one website, the same sign-in and backups); where the tab and any front-page link appear is open (Q-029).
 Source: SRC-001, SRC-008, SRC-019 (Q-019)
 Owner: sponsor
 Rationale: The planner is an add-on inside the platform.
@@ -451,7 +451,7 @@ Verification: VER-016
 Statement: A wrong density, ventilation or water rule overcrowds or harms birds and wastes the farmer's money, in every plan that uses it.
 Likelihood: medium
 Impact: high
-Treatment: proposed reduce: rules written or checked once by a qualified Kenyan livestock officer or vet and approved by komy (Q-002); a later rule change would need the same check (PQ-30); acceptance is the risk-owner's decision
+Treatment: proposed reduce: rules written or checked once by a qualified Kenyan livestock officer or vet and approved by komy (Q-002); a later rule change would need the same check (Q-030); acceptance is the risk-owner's decision
 Acceptance-owner: risk-owner
 Residual: yes
 
@@ -619,5 +619,5 @@ Q-024 to Q-028 non-blocking) are not repeated.
 
 | PQ | Class | Gate | Question | Why it matters | Example answers | Answer owner | Due |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| PQ-29 | blocking | 2 | The menu shows only to signed-in people, and the planner is for farmers who do not sign in. How does a farmer reach the planner tab: a link on the public front page, a link from the blog and academy, or both? Which signed-in roles see the tab? | Sets the allowed change to existing pages (CON-001), as Q-053 did for I-001 | a) a "Planner" link on the front page next to "Learn", tab for every signed-in role; b) only from the blog and academy; c) other | product-owner | before Gate 2 approval |
-| PQ-30 | non-blocking | 2 | If the fixed rules change later (for example adding broilers), must the same livestock officer or vet check the change before it goes live? | Keeps RISK-002's treatment true over time | a) yes, every change; b) only new bird types; c) komy alone | product-owner | before Gate 2 approval |
+| Q-029 | blocking | 2 | The menu shows only to signed-in people, and the planner is for farmers who do not sign in. How does a farmer reach the planner tab: a link on the public front page, a link from the blog and academy, or both? Which signed-in roles see the tab? | Sets the allowed change to existing pages (CON-001), as Q-053 did for I-001 | a) a "Planner" link on the front page next to "Learn", tab for every signed-in role; b) only from the blog and academy; c) other | product-owner | before Gate 2 approval |
+| Q-030 | non-blocking | 2 | If the fixed rules change later (for example adding broilers), must the same livestock officer or vet check the change before it goes live? | Keeps RISK-002's treatment true over time | a) yes, every change; b) only new bird types; c) komy alone | product-owner | before Gate 2 approval |

@@ -86,6 +86,16 @@ Current-handoff: none
 | Q-016 | non-blocking | 2 | Does a Kenyan legal reviewer check the warning and the data handling? | risk-owner | lead | Gate 2 | open | — | none |
 | Q-017 | non-blocking | 2 | May the planner go public before the platform's launch preconditions are met? | product-owner | lead | Gate 2 | open | — | none |
 | Q-018 | non-blocking | 1 | Is there a deadline? | sponsor | lead | Gate 1 | open | — | none |
+| Q-019 | blocking | 2 | Does the planner live inside the main platform as a tab (like the blog and academy, I-001), or apart? | sponsor | lead | Gate 2 | open | — | none |
+| Q-020 | blocking | 2 | What does the farmer see when the AI service is down, or when its text fails the safety check? | product-owner | lead | Gate 2 | open | — | none |
+| Q-021 | blocking | 2 | Is a free-text 'other inputs' box allowed, and how are names and phone numbers kept out of it? | data-owner | lead | Gate 2 | open | — | none |
+| Q-022 | blocking | 2 | When do the 30 days before deletion start (first plan, last visit, or final design)? | data-owner | lead | Gate 2 | open | — | none |
+| Q-023 | blocking | 2 | May komy see farmers' plans, or only counts of them? | data-owner | lead | Gate 2 | open | — | none |
+| Q-024 | non-blocking | 2 | When the monthly cap is reached, can farmers who already have a preliminary plan still confirm and get their final design? | sponsor | lead | Gate 2 | open | — | none |
+| Q-025 | non-blocking | 2 | How long may a farmer wait for a plan to appear? | product-owner | lead | Gate 2 | open | — | none |
+| Q-026 | non-blocking | 2 | If a farmer loses the private link, do they simply start again? | product-owner | lead | Gate 2 | open | — | none |
+| Q-027 | non-blocking | 2 | Must the farmer tick a box to accept the warning before seeing a plan? | risk-owner | lead | Gate 2 | open | — | none |
+| Q-028 | non-blocking | 2 | Is there a limit of plans per day (per device or overall)? | sponsor | lead | Gate 2 | open | — | none |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |

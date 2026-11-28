@@ -59,6 +59,9 @@ named. No specialist consultation is recorded.
 | Group buying | The existing SMS-first service where helpers place joint orders of feed and other items for farmers | SRC-009 |
 | Made-up data | Invented people, numbers and farms used in every copy except production | SRC-008, SRC-009 |
 | Profile | How much human interaction the planning gates need: routine, standard or sensitive; the sponsor sets it | Toolkit SYSTEM.md |
+| Private link | A web address given only to the farmer that opens his plan without signing in; works for 30 days | SRC-017 (Q-010) |
+| Monthly cap | The most komy pays for the AI in a month, KES 5,000; at the cap the planner pauses until next month | SRC-017 (Q-012) |
+| Structure note | The clear note on every plan to have the structure designed and checked by a qualified fundi or engineer | SRC-017 (Q-009) |
 | Fail-closed | Project setting under which a sensitive initiative cannot be handed to the building team until the project enables it | `.discovery/pex.config` |
 
 ## Source register

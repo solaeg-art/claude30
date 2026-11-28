@@ -63,7 +63,8 @@
 | Q-057 what "launch" is | New: the day komy switches the real platform on for real farmers, after the launch preconditions are met; the pages go public and the 3-month window starts that day | SRC-035 |
 | Q-058 host logs on the production host | Replaced by option a (simplify): our own logs are deleted within 7 days, always; the hosting company's own logs are not a launch condition; the privacy note states honestly how long the host keeps them. The earlier launch condition, its "no Kenyan host can" fallback and the analyst's precedence wording are withdrawn | SRC-037 |
 | Q-059 front-page cookie via any route | New: the front page's one form-protection cookie is acceptable via any route, including the "Learn" link | SRC-035 |
-| Q-060 sign-in codes stop arriving | New: komy uses the platform's existing back-office recovery steps (the runbook for losing access to the phone or authenticator) | SRC-037, SRC-036 |
+| Q-060 sign-in codes stop arriving | New: komy uses the platform's existing back-office recovery steps. The runbook covers a lost phone or authenticator, not SMS codes failing, so during an SMS outage publishing and withdrawal wait for SMS or need a host-console step (RISK-019) | SRC-037, SRC-036 |
+| Q-032 and Q-048 flat "7 days" | Refined by the later Q-058: the 7 days apply to our own logs; the hosting company's own logs are disclosed in the privacy note and are not a launch condition | SRC-037 |
 | Q-053 way in for readers | New: a "Learn" link in the public front page's existing section bar, for everyone; the new tab in the menu for every signed-in role. This front-page change is allowed in addition to Q-052 | SRC-033 |
 | Q-055 preparing content before launch | Replaced: komy writes real articles and lessons before launch on komy's own device (for example Google Docs or tablet notes) and enters them in the platform at launch; the platform holds no real articles before launch, and test copies keep made-up articles only | SRC-034 |
 | Test-copy rule (ADR-003: made-up data only) | Applies unchanged: test copies show made-up articles only | SRC-031 |
@@ -210,7 +211,7 @@
 | Search engines or komy (signed out) open the pages | Robots are not counted; komy's signed-out visits and every reload are (Q-033) | None; RISK-005 |
 | Our own technical logs keep reader addresses longer than 7 days | The Q-032 promise and the privacy note are broken (RISK-013) | komy, as platform operator, applies the platform-wide log settings (Q-054) |
 | The hosting company keeps its own logs with reader addresses | Allowed; not a launch condition (Q-058) | The privacy note states how long the host keeps them (FR-014, VER-016) |
-| Sign-in codes stop arriving, so komy cannot sign in to publish or withdraw | A wrong item stays public until komy is back in | komy uses the platform's existing back-office recovery runbook (Q-060; docs/runbooks/back-office-recovery.md, SRC-036) |
+| Sign-in codes stop arriving (SMS outage), so komy cannot sign in to publish or withdraw | A wrong item stays public until komy is back in (RISK-019) | Q-060: komy uses the platform's existing back-office recovery steps. That runbook covers a lost phone or authenticator, not SMS codes failing (SRC-036, SRC-037); so during an SMS outage, publishing and withdrawal wait for SMS to return or need a technical host-console step |
 | The platform is restored after a fault | Blog and academy content, web approvals and visit counts come back with the rest of the platform (Q-046) | The platform's existing restore runbook (recovery point 1 hour, SRC-032) |
 | A picture shows a recognisable person who has not agreed | komy does not publish it (Q-047) | komy crops or replaces the picture; location data is removed automatically either way |
 | Visit counting fails for a day | That day's counts are missing | komy judges the target on the days counted |
@@ -849,6 +850,17 @@ Statement: A farm photo could show a recognisable farmer or helper, or carry the
 Likelihood: low
 Impact: medium
 Treatment: proposed reduce: agreement confirmed at approval and automatic removal of location data (Q-047, FR-015); not confirmed by komy; acceptance is the risk-owner's decision
+Acceptance-owner: risk-owner
+Residual: yes
+
+## RISK-019 - An SMS outage blocks publishing and withdrawal
+Owning-gate: 2
+Links: BR-003, FR-006
+Verification: VER-003
+Statement: komy's back-office sign-in starts with a code sent by SMS (SRC-036). If codes stop arriving, the recovery runbook komy is pointed to (Q-060) covers only a lost phone or authenticator (SRC-037). So publishing, and withdrawing a wrong or harmful item, wait until SMS works again or need a technical host-console step that komy, working from a tablet, may not be able to do.
+Likelihood: medium
+Impact: medium
+Treatment: proposed accept: wait for SMS to return, or use the host-console step; for komy as risk-owner to accept or refuse at the Gate 2 approval
 Acceptance-owner: risk-owner
 Residual: yes
 

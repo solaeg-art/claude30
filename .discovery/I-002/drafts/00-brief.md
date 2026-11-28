@@ -53,8 +53,9 @@ know the planner helped are `unknown` (Q-014, Q-013).
   1,500-layer house concept, 30 m x 10 m (SRC-007; confidence low as a
   source of rules; inspiration only, never reproduced, and not evidence of
   correct sizes).
-- **Plan rules have no recorded source.** Who supplies and checks house
-  dimensions, bird densities, ventilation and water needs is open (Q-002).
+- **Plan rules have no recorded source.** Resolved by Q-002: a qualified Kenyan
+  livestock officer or vet writes or checks the fixed rules once and komy
+  approves them (SRC-019).
 
 ## Brownfield baseline
 Repository: https://github.com/solaeg-art/kenya-poultry at base SHA
@@ -145,11 +146,13 @@ owner and the designer; no source-level change is prescribed here):
    lives decides whether this bites; a Gate 3 matter.
 8. **Health in the roadmap.** A "full roadmap" for starting a flock may
    naturally include a vaccination programme. The existing SMS tip rule
-   forbids medicine, vaccine product, dose or diagnosis (SRC-013). Whether
-   that rule binds the planner is open (Q-011).
+   forbids medicine, vaccine product, dose or diagnosis (SRC-013). Resolved by
+   Q-011: the roadmap follows that rule and may say "plan your vaccinations
+   with a vet" (SRC-019).
 9. **Bird types.** The platform already knows broiler, layer and kienyeji
    farmers, with a 500-bird broiler limit in the group-buying pilot
-   (SRC-011). Which birds the planner covers is open (Q-006); the pilot
+   (SRC-011). Resolved by Q-006: layers only at first; broilers and kienyeji may follow
+   (SRC-019); the pilot
    limit is a group-buying rule and does not by itself bind the planner.
 10. **Prices and costs.** Group buying has posted supplier prices behind
     sign-in (SRC-012). Whether final-design costs use any price source, and
@@ -169,8 +172,10 @@ owner and the designer; no source-level change is prescribed here):
 14. **Where the planner lives.** I-001's blog and academy were decided to
     be built inside the main platform as a new menu tab, public only at
     launch (SRC-018). Whether the planner also lives inside the platform,
-    or apart from it, is open (Q-019). Inside, it would be a change to the
-    platform beyond "add-on"; apart, it needs its own host and running.
+    or apart from it, was open. Resolved by Q-019: inside the main platform
+    as a tab, one website, the same sign-in and backups (SRC-019). How a
+    farmer who is not signed in reaches the tab is open (PQ-29 in
+    `02-requirements.md`).
 
 ## Affected users and stakeholders
 Full map in `01-stakeholders.md`. In short:
@@ -209,8 +214,10 @@ SRC-008):
   qualified fundi or engineer (Q-009).
 - No name, phone number or exact location asked or sent to the AI (Q-007,
   Q-010).
-- Not decided yet: health content in the roadmap (Q-011), and what the
-  final design adds such as costs or drawings (Q-005).
+- No medicine names, vaccine doses or diagnoses in the roadmap (Q-011).
+- No broiler or kienyeji plans at first (Q-006).
+- Not decided yet: what the final design adds, such as costs or drawings
+  (Q-005).
 
 ## Profile recommendation
 Decided by the sponsor: **sensitive**, triggers safety, customer-data,
@@ -223,8 +230,9 @@ analyst's recommendation and its trigger evidence, kept for the record:
 - **Customer data and security-privacy:** farmer inputs (land size, money,
   county) go to Anthropic's Claude and are kept 30 days behind a private
   link (Q-007, Q-010, SRC-017).
-- **Compliance:** the warning's legal standing and the Kenyan rules that
-  apply are open (Q-004, Q-016).
+- **Compliance:** the warning's legal standing; reduced by Q-004 (approved
+  wording, checked once by a Kenyan lawyer before launch, SRC-019); whether
+  the lawyer also checks data handling is open (Q-016).
 - Identity, payments, irreversible migration: none found (no sign-in, no
   name or phone asked; the budget is an input, not a payment; an add-on).
 Project policy keeps sensitive work fail-closed: the handoff to the building
@@ -234,8 +242,9 @@ was told (SRC-016).
 ## Questions raised at Gate 1
 The twelve questions proposed at Gate 1 are recorded as Q-007 to Q-018 in
 MANIFEST.md. Answered so far: Q-007, Q-008, Q-009, Q-010, Q-012 (SRC-017).
-Open: Q-011, Q-013 (blocking); Q-014 to Q-018 (non-blocking). Gate 2
-questions proposed later are listed in `02-requirements.md`.
+Later answered: Q-011 (SRC-019). Open: Q-013 (blocking); Q-014 to Q-018
+(non-blocking). Gate 2 questions are recorded as Q-019 to Q-028 (Q-019
+answered, SRC-019); new proposals are listed in `02-requirements.md`.
 
 ## GOAL-001 - Free AI farm planner for any farmer in Kenya
 Owning-gate: 1

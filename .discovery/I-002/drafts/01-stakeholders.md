@@ -16,8 +16,8 @@
 | Neighbours of farms built from plans | unknown | Affected by siting, manure and smell (SRC-005); rules open (Q-004) | not yet | unassigned |
 | Birds housed under a plan (welfare) | not applicable: represented through rules | Density, ventilation and water needs set by plan rules (Q-002) | not applicable | unassigned (no welfare specialist named) |
 | Registered vets and para-professionals | unknown | The existing tip rule refers health problems to them; whether the roadmap does too is open (SRC-013, Q-011) | not yet | unassigned |
-| Building, livestock-housing and veterinary specialists who would check plan rules | unknown | Would supply or check dimensions, densities, ventilation, water (Q-002) | not yet | unassigned |
-| Legal reviewer for the warning and data handling | unknown | Would advise whether the warning protects the platform and which Kenyan rules apply (Q-004, Q-016) | not yet | unassigned |
+| Building, livestock-housing and veterinary specialists who would check plan rules | unknown | A qualified Kenyan livestock officer or vet writes or checks the fixed rules once; komy approves (Q-002) | not yet | unassigned (not yet named) |
+| Legal reviewer for the warning and data handling | unknown | A Kenyan lawyer checks the warning wording once before launch (Q-004); data handling review open (Q-016) | not yet | unassigned (not yet named) |
 | Kenyan authorities for building approval, environment, livestock and data protection | not applicable: regulators, not consulted | May require approvals or set rules plans must respect (Q-004) | not applicable | not applicable |
 | AI service provider (Anthropic's Claude, Q-007) | not applicable: an outside service, not consulted | Receives farmer inputs (no name, no phone, county only) to write plans and roadmaps around checked numbers (Q-007, Q-008) | not applicable | not applicable |
 | Third-party creator of the 14 TikTok reference images | not applicable: not consulted | Owns the images komy used as inspiration; never reproduced (SRC-007) | not applicable | not applicable |
@@ -48,7 +48,7 @@ named. No specialist consultation is recorded.
 | Confirm | The farmer saying yes to his preliminary plan so the final design can follow; how he returns is open (Q-003, Q-010) | SRC-002 |
 | Final design | The fuller design prepared after the farmer confirms; contents open (Q-005) | SRC-002 |
 | Roadmap | The step-by-step path to start, prepared by AI; contents open (Q-005, Q-011) | SRC-001 |
-| Warning | The message on every plan: the platform is "not responsible for any failures in the implementation"; exact wording and legal standing open (Q-004) | SRC-002 |
+| Warning | The message on every plan: the platform is "not responsible for any failures in the implementation"; wording fixed by Q-004 in English and Swahili, checked once by a Kenyan lawyer before launch | SRC-002 |
 | Plan rules | Checked facts a plan must respect, such as house dimensions, bird densities, ventilation and water needs; source open (Q-002) | SRC-005 |
 | Structural parts | Parts of a building that carry weight: foundations, posts, roof, walls; whether plans cover them is open (Q-009) | analyst's plain-language gloss |
 | Biosecurity entry | The controlled way into a poultry house that keeps disease out, named in earlier framing | SRC-005 |
@@ -85,3 +85,4 @@ named. No specialist consultation is recorded.
 | SRC-016 | Profile and framing receipt for I-002: "Sensitive. Yes" (profile sensitive, triggers safety, customer-data, compliance, security-privacy; problem worth planning further) | interview | 2026-11-27 | high | MANIFEST.md Profile |
 | SRC-017 | Answers "a, yes I-002 too" to Q-003, Q-007, Q-008, Q-009, Q-010 and Q-012: private link, no name or phone, deleted after 30 days; Anthropic's Claude only, county only; checked rules set the numbers, AI explains; layout and sizes only plus a structure-check note; komy pays, KES 5,000 a month cap, planner pauses with a polite message | interview | 2026-11-28 | high | MANIFEST.md Questions; "all suggestions" style answer, read-back advisable at Gate 2 approval |
 | SRC-018 | I-001 Q-030 and Q-052 answers: blog and academy built inside the main platform as a new menu tab, one website, public only at launch; komy runs it; existing pages, texts and SMS rules unchanged | interview | 2026-11-28 | high | I-001 MANIFEST.md; binds I-001 only; planner placement open (Q-019) |
+| SRC-019 | Answers "Q-063 suggestion, I-002 all suggestions" to Q-002 (livestock officer or vet writes or checks the rules once, komy approves), Q-004 (warning wording in English and Swahili, Kenyan lawyer checks once before launch), Q-006 (layers only at first), Q-011 (roadmap follows the SMS tips rule; may say "plan your vaccinations with a vet"), Q-019 (inside the main platform as a tab, one website, same sign-in and backups) | interview | 2026-11-28 | high | MANIFEST.md Questions; "all suggestions" style answer, read-back advisable at Gate 2 approval |

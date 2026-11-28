@@ -206,18 +206,21 @@ resolved by komy's answers are kept with their resolution:
    opened by a real browser, not a search-engine robot, while komy is not
    signed in; every opening counts, reloads included (Q-019, Q-033;
    SRC-029). Dropping the reload rule removes the need to recognise a
-   returning browser. Technical logs with reader addresses are allowed only
-   if deleted within 7 days (Q-032), on the platform's host (Kenya for
-   production, SRC-031). SRC-025's findings about the platform's own
+   returning browser. Our own technical logs must delete reader addresses
+   within 7 days (Q-032); the hosting company's own logs on the platform's
+   host (Kenya for production, SRC-031) may keep them for the host's own
+   period, which is disclosed, not bounded, and possibly unknown (Q-058;
+   what applies if it cannot be found or has no limit is open, Q-061). SRC-025's findings about the platform's own
    deploy files show how such logs are missed: container output kept
    until removal, application logs "kept 14 days by the host" (internal
    ids only), and firewall logging of blocked visitors. A platform-wide
    change to log settings is allowed so that our own logs keep reader
    addresses 7 days or less (Q-054, SRC-033); the hosting company's own
    logs are not a launch condition, and the privacy note states how long
-   it keeps them (Q-058, SRC-037). A short privacy note tells readers about the
-   7-day logs, that the pages set no cookies for readers, and that YouTube
-   may set its own after a tap (Q-048; SRC-030).
+   it keeps them (Q-058, SRC-037). A short privacy note tells readers about our
+   own 7-day logs and the host's own period, that the pages set no cookies
+   for readers, and that YouTube may set its own after a tap (Q-048, Q-058;
+   SRC-030, SRC-037).
 7. **Languages.** Resolved: English and Swahili (Q-010).
 8. **Link to group buying and the way in.** Under option b the pages go
    public with the platform; each page carries a link to the public front
@@ -330,13 +333,18 @@ analyst's trigger re-check for the narrowed scope, for the record:
 - Customer data: removed by "no farmer details entered or kept"; confirmed
   by the anonymous-count-only answer (Q-015). The platform keeps nothing
   about readers; YouTube receives reader information only after a reader
-  chooses to tap play, after a note (Q-023, Q-034); technical logs with
-  addresses last at most 7 days on the platform's host, and a
-  privacy note says so (Q-032, Q-048). Readers never sign in to read, and
+  chooses to tap play, after a note (Q-023, Q-034); our own technical
+  logs keep addresses at most 7 days (Q-032). **For the sponsor at
+  approval:** the hosting company's own logs may keep reader addresses for
+  a period not yet known, which is disclosed in the privacy note, not
+  bounded (Q-058); what applies if it cannot be found or has no limit is
+  open (Q-061). Readers never sign in to read, and
   the pages record nothing about which party read what. The exact
   personal data the pages may involve is listed in CON-004: pictures of
-  people who agreed (Q-047, no location data), reader addresses in logs
-  for at most 7 days, and komy's own account. Whether existing privacy
+  people who agreed (Q-047, no location data), reader addresses in our
+  own logs for at most 7 days and in the host's own logs for its disclosed
+  period, komy's own account, and the names of group-buying suppliers the
+  approval check reads. Whether existing privacy
   handling covers them is open, non-blocking (Q-051). The pages now sit
   inside a platform that holds real farmer data in production; the only
   platform data they read is the names of group-buying suppliers, for the

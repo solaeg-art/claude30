@@ -5,9 +5,12 @@
 > `Links` and `Verification` take comma-separated exact ids. Prose mentions do
 > not create edges.
 >
-> Status: **ready for requirements review (pass 007).** Reviews 003 to 006 are
-> addressed below; Q-061 is answered (SRC-038) and Q-062 was reopened and replaced (SRC-039). No blocking
-> question remains. komy reframed again, with read-back
+> Status: **in rework after requirements review 007 (F-045 to F-047); not
+> ready.** Reviews 003 to 006 are addressed below; Q-061 is answered
+> (SRC-038) and Q-062 was reopened and replaced (SRC-039). One blocking
+> question is open: Q-063 (whether the sign-in recovery guide is an I-001
+> deliverable, whether it is rehearsed once on a test copy before launch,
+> and whether publishing simply waits for SMS if komy gets stuck). komy reframed again, with read-back
 > confirmation (SRC-031). Q-030 is now option b: the blog and academy are
 > built inside the main platform as a new menu tab, one website. They go
 > public only when the platform launches; until then, test copies show
@@ -26,7 +29,7 @@
 > non-blocking.
 >
 > F-029: the lead will read back each "all suggestions" answer (Q-042 to
-> Q-049, Q-053 to Q-055, Q-056 to Q-059, Q-060, Q-061 and Q-062 (as replaced), as they now stand below) to komy one at a time at the Gate 2
+> Q-049, Q-053 to Q-055, Q-056 to Q-059, Q-060, Q-061, Q-062 (as replaced) and Q-063, as they now stand below) to komy one at a time at the Gate 2
 > approval. Every `Priority` value, every RISK `Treatment`, FR-004's
 > re-approval-after-edit rule and NFR-004's "0 bytes before tap" measure
 > are the analyst's proposals; komy decides them at that approval. Q-019
@@ -76,7 +79,7 @@
 | F-026 | VER-012 checks against the platform's registered group-buying suppliers. Videos are checked for supplier names by komy by watching (FR-005, RISK-008). The picture-consent confirmation is now the fourth confirmation in FR-005, checked in VER-004 | none |
 | F-027 | CON-004 and the brief now name exactly the personal data the pages may involve: pictures of people who agreed, reader addresses in technical logs for at most 7 days, and komy's own existing account. Q-050 must stay within that | Q-050, Q-051 (non-blocking) |
 | F-028 | "The platform shows/stores" is now correct under option b; FR-013 and CON-002 aligned (YouTube on academy and blog pages); RISK-013's description of SRC-025 corrected; SRC-029 register row corrected | none |
-| F-029 | Status note above: the lead reads back Q-042 to Q-049, Q-053 to Q-055 and Q-056 to Q-059 one at a time at approval | The lead, at approval |
+| F-029 | Status note above: the lead reads back Q-042 to Q-049, Q-053 to Q-055, Q-056 to Q-059 and Q-060 to Q-063 one at a time at approval | The lead, at approval |
 
 ## Rework of review 004
 | Finding | What changed | Resolved by |
@@ -105,9 +108,17 @@
 | F-043 | RISK-006 and the F-040 row no longer say the runbook covers an SMS outage; Q-060 to Q-062 added to the read-back list; during an SMS outage komy does the host-console step alone from a step-by-step guide a Claude session writes before launch, with nothing from the real server shown to a Claude session (RISK-019, SMS exception row) | Q-062 as replaced (SRC-039) |
 | F-044 | SRC-037 register row matches its record (medium, record exists). Every register row was checked against its evidence record: confidence matches for SRC-001 to SRC-037, and no row claims a missing record | none |
 
+## Rework of review 007
+| Finding | What changed | Still open |
+| --- | --- | --- |
+| F-045 | RISK-019, RISK-006, VER-003 and the SMS exception row now say the guide is untested and tie the open points to Q-063 | Q-063 (blocking, product-owner) |
+| F-046 | SRC-039 register row matches its record (medium, record exists); every register row SRC-001 to SRC-039 re-checked against its evidence record | none |
+| F-047 | BR-002, FR-014, CON-006, VER-016 and the host-logs exception rows: Q-061's plain sentence applies only when the host's period is unknown or unlimited; "the pages go public either way" is its own statement, not note content; F-029 row and read-back list include Q-060 to Q-063; glossary "Privacy note" refreshed | none |
+
 ## Open items
 | Question | Class | Blocks | What stays unknown until answered |
 | --- | --- | --- | --- |
+| Q-063 sign-in recovery guide | blocking (product-owner) | RISK-019, RISK-006, VER-003, the SMS exception row | Is the guide part of what I-001 delivers (and so traced as a requirement), is it rehearsed once on a test copy before launch by komy alone on a tablet, and if komy gets stuck does publishing simply wait for SMS to return? |
 | Q-050 recording people's agreement | non-blocking (data-owner) | FR-015 | How agreement is recorded; the answer must stay within CON-004 |
 | Q-051 privacy handling | non-blocking (data-owner) | BR-002, FR-014 | Whether the platform's rights-request and breach-register procedures also cover the blog and academy pages and their 7-day logs (expected simpler under option b) |
 | Q-037 build-check word lists for content | non-blocking (product-owner) | BR-006, VER-012 | Should published content also avoid the code-level no-fee and no-money-path words, although Q-016 allows them? |
@@ -221,8 +232,9 @@
 | Reader taps play | The note has told the reader that YouTube will see their internet address and the page (Q-034, Q-048) | A reader who does not want that does not tap |
 | Search engines or komy (signed out) open the pages | Robots are not counted; komy's signed-out visits and every reload are (Q-033) | None; RISK-005 |
 | Our own technical logs keep reader addresses longer than 7 days | The Q-032 promise and the privacy note are broken (RISK-013) | komy, as platform operator, applies the platform-wide log settings (Q-054) |
-| The hosting company keeps its own logs with reader addresses | Allowed; not a launch condition (Q-058); the pages go public anyway (Q-061) | The privacy note says plainly "Our hosting company may keep visitor addresses in its own logs; we do not control how long" (Q-061, FR-014) |
-| Sign-in codes stop arriving (SMS outage), so komy cannot sign in to publish or withdraw | A wrong item stays public until komy is back in (RISK-019) | The recovery runbook Q-060 points to covers a lost phone or authenticator, not SMS codes failing (SRC-036, SRC-037). komy waits for SMS to return, or does the technical host-console step: komy follows, alone, a step-by-step guide that a Claude session writes before launch; nothing from the real server is shown to a Claude session, and if stuck komy describes the problem in komy's own words, never pasting server output (Q-062 as replaced; data policy) |
+| The hosting company keeps its own logs with reader addresses | Allowed; not a launch condition (Q-058) | The privacy note states the host's period (FR-014, VER-016); only if that period is unknown or unlimited, it says plainly "Our hosting company may keep visitor addresses in its own logs; we do not control how long" instead (Q-061) |
+| The host's log period is unknown or unlimited at launch | The pages go public anyway (Q-061) | The privacy note carries Q-061's plain sentence (FR-014) |
+| Sign-in codes stop arriving (SMS outage), so komy cannot sign in to publish or withdraw | A wrong item stays public until komy is back in (RISK-019) | The recovery runbook Q-060 points to covers a lost phone or authenticator, not SMS codes failing (SRC-036, SRC-037). komy waits for SMS to return, or does the host-console step alone from a step-by-step guide a Claude session writes before launch, sharing no server output (Q-062). Whether the guide is delivered and rehearsed, and whether waiting for SMS is the fallback if komy gets stuck, is unknown (Q-063) |
 | The platform is restored after a fault | Blog and academy content, web approvals and visit counts come back with the rest of the platform (Q-046) | The platform's existing restore runbook (recovery point 1 hour, SRC-032) |
 | A picture shows a recognisable person who has not agreed | komy does not publish it (Q-047) | komy crops or replaces the picture; location data is removed automatically either way |
 | Visit counting fails for a day | That day's counts are missing | komy judges the target on the days counted |
@@ -245,7 +257,7 @@ Open-questions: none
 ## BR-002 - No reader details are entered or kept; visits are counted anonymously only
 Owning-gate: 2
 Links: OUTCOME-001
-Statement: No reader enters any details. Blog and academy pages set no cookie for readers who are not signed in. Signed-in platform users keep their existing sign-in cookie, as on every platform page, and komy's back-office sign-in (Q-042) is komy's alone. YouTube may set its own cookies after a reader taps play (Q-023). Visitors who are not signed in receive no cookie from these pages; the front page's one form-protection cookie is accepted via any route, including "Learn" (Q-028, Q-059). The platform stores no reader address, and nothing that records who read what, for readers and signed-in parties alike; the only thing it keeps about reading is an anonymous count of visits per page per day. Technical logs: our own logs (application output, web server, proxy, firewall and anything else the platform controls) delete readers' addresses within 7 days, always; the hosting company's own logs are not a launch condition, and the privacy note states honestly how long the host keeps them (Q-058, Q-045). So the 7 days bind every log the platform controls; the hosting company's own logs may keep them for the host's own period, which is disclosed in the privacy note, not bounded by us, and may be unknown or unlimited; the privacy note says plainly "Our hosting company may keep visitor addresses in its own logs; we do not control how long" (Q-061). Outside links hide which page the reader came from. Pictures show recognisable people only if they agreed, and hidden location data is removed (Q-047, FR-015).
+Statement: No reader enters any details. Blog and academy pages set no cookie for readers who are not signed in. Signed-in platform users keep their existing sign-in cookie, as on every platform page, and komy's back-office sign-in (Q-042) is komy's alone. YouTube may set its own cookies after a reader taps play (Q-023). Visitors who are not signed in receive no cookie from these pages; the front page's one form-protection cookie is accepted via any route, including "Learn" (Q-028, Q-059). The platform stores no reader address, and nothing that records who read what, for readers and signed-in parties alike; the only thing it keeps about reading is an anonymous count of visits per page per day. Technical logs: our own logs (application output, web server, proxy, firewall and anything else the platform controls) delete readers' addresses within 7 days, always; the hosting company's own logs are not a launch condition, and the privacy note states honestly how long the host keeps them (Q-058, Q-045). So the 7 days bind every log the platform controls; the hosting company's own logs may keep them for the host's own period, which the privacy note states; only if that period is unknown or unlimited does the note say plainly "Our hosting company may keep visitor addresses in its own logs; we do not control how long" (Q-061). The pages go public either way (Q-061). Outside links hide which page the reader came from. Pictures show recognisable people only if they agreed, and hidden location data is removed (Q-047, FR-015).
 Source: SRC-014, SRC-017, SRC-018 (Q-015), SRC-023 (Q-023), SRC-026 (Q-032, Q-035), SRC-030 (Q-047, Q-048), SRC-031, SRC-035 (Q-059), SRC-037 (Q-045, Q-058); how the deletion is done is a Gate 3 matter
 Rationale: The sponsor removed the customer-data trigger by excluding reader details; the data-owner allowed anonymous counts and short-lived technical logs.
 Owner: data-owner
@@ -530,7 +542,7 @@ Open-questions: none
 Owning-gate: 2
 Links: BR-002
 Verification: VER-002
-Statement: The blog and academy pages show a short privacy note, in English and Swahili, saying that readers' internet addresses may be kept for up to 7 days in our own logs, and stating honestly how long the hosting company keeps them in its own logs (Q-058); if that period is not known or has no limit, the note says plainly "Our hosting company may keep visitor addresses in its own logs; we do not control how long", and the pages still go public (Q-061), that the pages set no cookies for readers who are not signed in, and that YouTube may set its own cookies once a reader taps play on a video.
+Statement: The blog and academy pages show a short privacy note, in English and Swahili, saying that readers' internet addresses may be kept for up to 7 days in our own logs, and stating honestly how long the hosting company keeps them in its own logs (Q-058); only if that period is not known or has no limit, the note says plainly "Our hosting company may keep visitor addresses in its own logs; we do not control how long" instead (Q-061), that the pages set no cookies for readers who are not signed in, and that YouTube may set its own cookies once a reader taps play on a video. The pages go public whatever the host's period is (Q-061).
 Source: SRC-030 (Q-048), SRC-023 (Q-023), SRC-031, SRC-037 (Q-058)
 Rationale: Readers are told the trace their visit leaves; Q-048's "no cookies are used" is stated precisely (no cookies from the pages for readers who are not signed in; signed-in platform users keep their existing sign-in cookie; YouTube may set its own after a tap), without changing the decision.
 Owner: data-owner
@@ -683,7 +695,7 @@ Rationale: komy's stated choice of video host.
 Owning-gate: 2
 Links: BR-002
 Verification: VER-002, VER-016
-Statement: Every log the platform controls that could hold the internet address of a blog or academy reader (application output, web server, proxy, firewall settings and the like) deletes it within 7 days, always (Q-032, Q-058); a platform-wide change to log settings is allowed for this (Q-054). The hosting company's own logs (for example network, load-balancer or attack-protection logs) are not a launch condition; the privacy note (FR-014) states honestly how long the host keeps them (Q-058, Q-045). The production hosting company and its retention are `unknown`; the only record is "Kenya for production" in the lead's read-back (SRC-031). If that retention is not known or has no limit, the privacy note says plainly "Our hosting company may keep visitor addresses in its own logs; we do not control how long", and the pages still go public (Q-061). No mechanism is chosen here.
+Statement: Every log the platform controls that could hold the internet address of a blog or academy reader (application output, web server, proxy, firewall settings and the like) deletes it within 7 days, always (Q-032, Q-058); a platform-wide change to log settings is allowed for this (Q-054). The hosting company's own logs (for example network, load-balancer or attack-protection logs) are not a launch condition; the privacy note (FR-014) states honestly how long the host keeps them (Q-058, Q-045). The production hosting company and its retention are `unknown`; the only record is "Kenya for production" in the lead's read-back (SRC-031). Only if that retention is not known or has no limit, the privacy note says plainly "Our hosting company may keep visitor addresses in its own logs; we do not control how long" instead. The pages go public either way (Q-061). No mechanism is chosen here.
 Source: SRC-026 (Q-032), SRC-031, SRC-025, SRC-033 (Q-054), SRC-037 (Q-045, Q-058), SRC-038 (Q-061)
 Owner: data-owner
 Rationale: komy controls the platform's own logs but not the hosting company's; the promise to readers is exact for the first and honest for the second.
@@ -747,7 +759,7 @@ Residual: yes
 Owning-gate: 2
 Links: BR-003
 Verification: VER-003
-Statement: With komy writing, approving and watching everything alone (SRC-003, SRC-018), a wrong or outdated item (for example an old price) may stay public until komy notices; how fast is open (Q-018). If sign-in codes stop arriving, komy cannot withdraw it until SMS works again or a host-console step lets komy in; the recovery runbook Q-060 points to does not cover an SMS outage (SRC-036, SRC-037), and for that step, komy follows, alone, a step-by-step guide that a Claude session writes before launch; nothing from the real server is shown to a Claude session, and if stuck komy describes the problem in komy's own words, never pasting server output (Q-062 as replaced; data policy).
+Statement: With komy writing, approving and watching everything alone (SRC-003, SRC-018), a wrong or outdated item (for example an old price) may stay public until komy notices; how fast is open (Q-018). If sign-in codes stop arriving, komy cannot withdraw it until SMS works again or a host-console step lets komy in; the recovery runbook Q-060 points to does not cover an SMS outage (SRC-036, SRC-037), and for that step, komy follows, alone, a step-by-step guide that a Claude session writes before launch; nothing from the real server is shown to a Claude session, and if stuck komy describes the problem in komy's own words, never pasting server output (Q-062 as replaced; data policy). Whether the recovery guide is delivered and rehearsed, and whether waiting for SMS is the fallback, is unknown (Q-063).
 Likelihood: medium
 Impact: medium
 Treatment: proposed reduce: withdrawal (FR-006) and the Q-018 answer; not confirmed by komy; acceptance is the risk-owner's decision
@@ -868,10 +880,10 @@ Residual: yes
 Owning-gate: 2
 Links: BR-003, FR-006
 Verification: VER-003
-Statement: komy's back-office sign-in starts with a code sent by SMS (SRC-036). If codes stop arriving, the recovery runbook komy is pointed to (Q-060) covers only a lost phone or authenticator (SRC-037). So publishing, and withdrawing a wrong or harmful item, wait until SMS works again or need a technical host-console step that komy, working from a tablet, may not be able to do. For that step, komy follows, alone, a step-by-step guide that a Claude session writes before launch; nothing from the real server is shown to a Claude session, and if stuck komy describes the problem in komy's own words, never pasting server output (Q-062 as replaced; data policy).
+Statement: komy's back-office sign-in starts with a code sent by SMS (SRC-036). If codes stop arriving, the recovery runbook komy is pointed to (Q-060) covers only a lost phone or authenticator (SRC-037). So publishing, and withdrawing a wrong or harmful item, wait until SMS works again or need a technical host-console step that komy, working from a tablet, may not be able to do. For that step, komy follows, alone, a step-by-step guide that a Claude session writes before launch; nothing from the real server is shown to a Claude session, and if stuck komy describes the problem in komy's own words, never pasting server output (Q-062 as replaced; data policy). Whether the guide is an I-001 deliverable, whether it is rehearsed before launch, and whether the fallback when komy gets stuck is simply to wait for SMS are unknown (Q-063); until then the guide is untested.
 Likelihood: medium
 Impact: medium
-Treatment: proposed accept: wait for SMS to return, or komy does the host-console step alone from the pre-written guide (Q-062); a pre-launch check that the guide exists is proposed in VER-003; for komy as risk-owner to accept or refuse at the Gate 2 approval
+Treatment: proposed accept: wait for SMS to return, or komy does the host-console step alone from the pre-written guide (Q-062); whether the guide is delivered and rehearsed is unknown (Q-063); for komy as risk-owner to accept or refuse at the Gate 2 approval
 Acceptance-owner: risk-owner
 Residual: yes
 
@@ -889,7 +901,7 @@ Evidence-owner: tester (building team)
 
 ## VER-003 - Unapproved, edited and withdrawn items are not public
 Owning-gate: 2
-Method: automated test covering draft, approved, edited-after-approval and withdrawn items, and tips withdrawn from the web; test that writing, approving and withdrawing are possible only for komy's account after its second factor, and that every other role is refused; before launch, inspection that the sign-in-recovery guide for an SMS outage exists and needs no server output to be shared
+Method: automated test covering draft, approved, edited-after-approval and withdrawn items, and tips withdrawn from the web; test that writing, approving and withdrawing are possible only for komy's account after its second factor, and that every other role is refused; for the sign-in-recovery guide: whether it is an I-001 deliverable and is rehearsed on a test copy before launch is unknown (Q-063)
 Environment: test environment with made-up content
 Evidence-owner: tester (building team)
 
@@ -967,7 +979,7 @@ Evidence-owner: tester (building team)
 
 ## VER-016 - The hosting company's real log period, found before launch
 Owning-gate: 2
-Method: before launch, inspection of the production hosting company's documentation or support answer for every log it keeps itself that could hold a reader's address (for example network, load-balancer and attack-protection logs), to find how long it keeps them; check that the privacy note (FR-014) states that period; check that our own logs are set to delete readers' addresses within 7 days. This is not a launch condition (Q-058). If the period cannot be found, or the host keeps such logs with no limit, the note says plainly "Our hosting company may keep visitor addresses in its own logs; we do not control how long", and the pages still go public (Q-061)
+Method: before launch, inspection of the production hosting company's documentation or support answer for every log it keeps itself that could hold a reader's address (for example network, load-balancer and attack-protection logs), to find how long it keeps them; check that the privacy note (FR-014) states that period; check that our own logs are set to delete readers' addresses within 7 days. This is not a launch condition (Q-058). If the period cannot be found, or the host keeps such logs with no limit, the note says plainly "Our hosting company may keep visitor addresses in its own logs; we do not control how long" instead (Q-061); the pages go public either way
 Environment: the production host, before launch
 Evidence-owner: data-owner (komy), with the building team supplying the settings and documentation
 

@@ -10,12 +10,12 @@
 Initiative: I-001
 Title: Farm planner, blog and academy add-on for Kenyan poultry farmers
 Created: 2026-11-27T17:52:59Z
-Status: requirements-review
-Current-owner: independent-challenger
+Status: requirements-rework
+Current-owner: business-analyst
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: Requirements v007 frozen (sha256:971bd7c3c5f9128081f24ecc64b60c0b148fd545727b94c8b67ba8b5c3af693d) after rework of review 006; no blocking questions open → next: independent-challenger
+Latest-handoff: reviews/requirements-007.md CHANGES_REQUESTED: F-045..F-047 (F-001..F-044 closed fixed) → next: business-analyst
 
 ## Profile
 Profile: standard
@@ -137,6 +137,7 @@ Current-handoff: none
 | Q-060 | blocking | 2 | If sign-in codes stop arriving by SMS, how does komy sign in to publish or remove a harmful item? | product-owner | lead | Gate 2 | answered | suggestion: if sign-in codes stop arriving, komy uses the platform's existing back-office recovery steps (the runbook for losing access to the phone or authenticator) | komy; user-turn:2026-11-28/Q060 suggestions |
 | Q-061 | blocking | 2 | If the hosting company's log period for reader addresses cannot be found, or has no limit, what does the privacy note say, and do the pages still go public? | data-owner | lead | Gate 2 | answered | all suggestions: the privacy note says plainly 'Our hosting company may keep visitor addresses in its own logs; we do not control how long'; the pages still go public | komy; user-turn:2026-11-28/all suggestions (Q-061, Q-062) |
 | Q-062 | blocking | 2 | During an SMS outage, who carries out the technical host-console step to let komy publish or withdraw content? | product-owner | lead | Gate 2 | answered | a: before launch a Claude session writes a step-by-step guide for the sign-in-recovery host-console step; during an SMS outage komy follows it alone; nothing from the real server is shown to a Claude session; if stuck, komy describes the problem in own words, never pasting server output. (Earlier answer, now replaced: komy with live step-by-step help from a Claude session, 2026-11-28.) | komy; user-turn:2026-11-28/a, yes I-002 too |
+| Q-063 | blocking | 2 | Is the sign-in recovery guide (for an SMS outage) part of what I-001 delivers, is it rehearsed once on a test copy before launch, and if komy gets stuck does publishing simply wait for SMS to return? | product-owner | lead | Gate 2 | open | — | none |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |
@@ -178,3 +179,4 @@ Coverage: not computed
 | 2026-11-28T10:43:59Z | requirements-rework | requirements-review | independent-challenger | Requirements v006 frozen (sha256:cdb0c6c5a802c800f2ffcf04e59e394ef6a25b2954f7a485f208e8718214da78) after rework of review 005; no blocking questions open |
 | 2026-11-28T10:46:00Z | requirements-review | requirements-rework | business-analyst | reviews/requirements-006.md CHANGES_REQUESTED: F-041..F-044 (F-001..F-040 closed fixed) |
 | 2026-11-28T16:08:37Z | requirements-rework | requirements-review | independent-challenger | Requirements v007 frozen (sha256:971bd7c3c5f9128081f24ecc64b60c0b148fd545727b94c8b67ba8b5c3af693d) after rework of review 006; no blocking questions open |
+| 2026-11-28T16:10:41Z | requirements-review | requirements-rework | business-analyst | reviews/requirements-007.md CHANGES_REQUESTED: F-045..F-047 (F-001..F-044 closed fixed) |

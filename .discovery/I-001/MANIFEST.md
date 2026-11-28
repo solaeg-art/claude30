@@ -10,12 +10,12 @@
 Initiative: I-001
 Title: Farm planner, blog and academy add-on for Kenyan poultry farmers
 Created: 2026-11-27T17:52:59Z
-Status: requirements-rework
-Current-owner: business-analyst
+Status: requirements-review
+Current-owner: independent-challenger
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: reviews/requirements-002.md CHANGES_REQUESTED: F-014..F-023 (F-001..F-013 closed fixed) → next: business-analyst
+Latest-handoff: Requirements v003 frozen (sha256:1d3ca12f49c0603a6b6a4c29bd6f18aa3923ad06deb1a69e6048910d0a693d18) after rework of review 002 under the owner's reframing (Q-030 option 3); no blocking questions open → next: independent-challenger
 
 ## Profile
 Profile: standard
@@ -61,7 +61,8 @@ Current-handoff: none
 | Key | Type | Version | Hash | State |
 | --- | --- | --- | --- | --- |
 | requirements/v001 | requirements | v001 | sha256:1b4a738919fd7b4e4a6edbba2d898b9dfb87b5ad1d817ed65859b0e48fd7b850 | withdrawn |
-| requirements/v002 | requirements | v002 | sha256:599aebd3bdbdc78c51e8437d9ceded7fb7a2ac43b599c41ce56022cbf5bde57d | candidate |
+| requirements/v002 | requirements | v002 | sha256:599aebd3bdbdc78c51e8437d9ceded7fb7a2ac43b599c41ce56022cbf5bde57d | withdrawn |
+| requirements/v003 | requirements | v003 | sha256:1d3ca12f49c0603a6b6a4c29bd6f18aa3923ad06deb1a69e6048910d0a693d18 | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -153,3 +154,4 @@ Coverage: not computed
 | 2026-11-27T22:32:04Z | requirements-review | requirements-rework | business-analyst | reviews/requirements-001.md CHANGES_REQUESTED: F-001..F-013 |
 | 2026-11-27T23:28:42Z | requirements-rework | requirements-review | independent-challenger | Requirements v002 frozen (sha256:599aebd3bdbdc78c51e8437d9ceded7fb7a2ac43b599c41ce56022cbf5bde57d) after rework of review 001; no blocking questions open |
 | 2026-11-27T23:31:28Z | requirements-review | requirements-rework | business-analyst | reviews/requirements-002.md CHANGES_REQUESTED: F-014..F-023 (F-001..F-013 closed fixed) |
+| 2026-11-28T03:56:44Z | requirements-rework | requirements-review | independent-challenger | Requirements v003 frozen (sha256:1d3ca12f49c0603a6b6a4c29bd6f18aa3923ad06deb1a69e6048910d0a693d18) after rework of review 002 under the owner's reframing (Q-030 option 3); no blocking questions open |

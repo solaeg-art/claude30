@@ -211,9 +211,9 @@ resolved by komy's answers are kept with their resolution:
    production, SRC-031). SRC-025's findings about the platform's own
    deploy files show how such logs are missed: container output kept
    until removal, application logs "kept 14 days by the host" (internal
-   ids only), and firewall logging of blocked visitors. Whether meeting 7
-   days may change how the whole platform's logs are kept is open, due
-   before Gate 3 (PQ-54). A short privacy note tells readers about the
+   ids only), and firewall logging of blocked visitors. A platform-wide
+   change to log settings is allowed so that reader addresses are kept 7
+   days or less (Q-054, SRC-033). A short privacy note tells readers about the
    7-day logs, that the pages set no cookies for readers, and that YouTube
    may set its own after a tap (Q-048; SRC-030).
 7. **Languages.** Resolved: English and Swahili (Q-010).
@@ -222,8 +222,11 @@ resolved by komy's answers are kept with their resolution:
    applies and the "coming soon" note (Q-020, Q-049) is moot. The way in is
    a new menu tab (Q-052). But the platform's menu appears only to
    signed-in parties, and the public front page has no menu (SRC-032).
-   How a reader who is not signed in finds the pages, which may change the
-   front page, is open, proposed blocking (PQ-55).
+   Resolved: a "Learn" link in the public front page's existing section bar
+   (How it works, Services, For farmers, Your data) for everyone, and the
+   new tab in the menu for every signed-in role; this front-page change is
+   allowed in addition to Q-052 (Q-053, SRC-033). The group-buying link's
+   front-page cookie is accepted (Q-028, re-answered).
 9. **Going public.** Reframed again (SRC-031): the blog and academy are
    built inside the main platform as a new menu tab, one website, public
    only when the platform launches (Q-030 option b; Q-012 no longer allows
@@ -235,8 +238,8 @@ resolved by komy's answers are kept with their resolution:
    or moot: Q-042 (existing back-office sign-in), Q-043 (moot: no copying
    of tips), Q-044 (moot: the real supplier records are used), Q-045 (moot
    as a host choice; the 7-day rule stays), Q-046 (met by the platform's
-   backups) and Q-040 (moot). Whether komy may prepare real content before
-   launch is open, non-blocking (PQ-53).
+   backups) and Q-040 (moot). komy may prepare real articles and lessons
+   before launch as unpublished drafts in the platform (Q-055).
 10. **Page weight and pictures.** Resolved: pictures allowed, small and
     compressed; the 100 KB first load is a pass/fail rule for the page
     itself, with videos loading only on tap (Q-036). Pictures show
@@ -287,7 +290,9 @@ SRC-012, SRC-014):
 - No change to the existing platform's behaviour, pages, SMS texts, rules,
   switches or tests (unless the final packet explicitly allows a test
   change), except a new menu tab plus new blog and academy pages inside
-  the platform (Q-052).
+  the platform (Q-052), a "Learn" link in the public front page's section
+  bar (Q-053), and a platform-wide log-settings change for the 7-day rule
+  (Q-054).
 - No fee, charge or subscription for readers or anyone else; the existing
   no-komy-fee rule stays.
 - No payment, SMS provider, credit-bureau or messaging-app integration.

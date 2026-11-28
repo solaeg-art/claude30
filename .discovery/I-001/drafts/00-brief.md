@@ -41,11 +41,11 @@ Q-019; SRC-018, SRC-021, SRC-024); komy confirmed after read-back that
 komy's answers that shape the scope (SRC-018, SRC-019): komy writes and
 approves all content; the SMS tip content rule applies; the academy reuses
 the SMS tips plus new lessons; pages in English and Swahili; pages link to
-group buying (later a plain-text "coming soon" note with no link,
-Q-038); pages may go public before the group-buying launch
-preconditions are met, on a separate small public website just for the
-blog and academy, with real content and no test sign-ins (Q-030 option 3,
-SRC-029, replacing the earlier Droplet test copy choice); general advice only, with all measurements and
+group buying; the blog and academy are built inside the main platform
+as a new menu tab, one website, public only when the platform launches,
+with test copies showing made-up articles only until then (Q-030 option
+b, Q-012, Q-052; SRC-031, replacing the earlier separate-site and Droplet
+test copy choices); general advice only, with all measurements and
 building specifications kept in I-002 (later narrowed by Q-021 to building
 measurements only; feed and water amounts allowed, SRC-026); visits counted anonymously only (no
 cookies, no stored addresses, nothing identifying; a count per page per
@@ -138,8 +138,8 @@ data flow (SRC-014).
 
 **Deployment constraints.** Environments: local, staging, test, hosted
 staging and production. Every copy except production holds made-up data only
-(ADR-003; unchanged by I-001, whose real content goes on a separate public
-blog site, Q-030 option 3);
+(ADR-003; unchanged by I-001: test copies show made-up articles only
+until launch, Q-030 option b);
 production waits for launch preconditions (LP-1 to LP-11) recorded through the
 earlier initiative (SRC-004, SRC-005, SRC-008). Every page response is sent
 with "do not store" caching except static files, and this would also apply
@@ -199,41 +199,44 @@ resolved by komy's answers are kept with their resolution:
    per page per day; no cookies on blog and academy pages, no addresses in
    application data (Q-015). The existing platform can set a session
    cookie, a form-protection cookie and a messages cookie (SRC-017); the
-   separate public blog site must set none. Its "coming soon" note has no
-   link, so the Q-028 front-page cookie case is moot. A visit is one page
+   new blog and academy pages must set none for visitors who are not
+   signed in, while signed-in parties keep their existing sign-in cookie.
+   The group-buying link leads to the existing front page, which sets one
+   form-protection cookie; Q-028 recorded that as acceptable. A visit is one page
    opened by a real browser, not a search-engine robot, while komy is not
    signed in; every opening counts, reloads included (Q-019, Q-033;
    SRC-029). Dropping the reload rule removes the need to recognise a
    returning browser. Technical logs with reader addresses are allowed only
-   if deleted within 7 days (Q-032), on whatever host the public blog site
-   uses (a Gate 3 matter). SRC-025's findings about the Droplet test copy
-   show how such logs are missed: container output kept until removal, an
-   unbacked "14 days" comment, and firewall logging of blocked visitors.
-   Resolved: the design stage must choose a host that keeps readers'
-   addresses 7 days or less or lets komy turn such logs off (Q-045), and a
-   short privacy note tells readers about the 7-day logs and that no
-   cookies are used (Q-048; SRC-030).
+   if deleted within 7 days (Q-032), on the platform's host (Kenya for
+   production, SRC-031). SRC-025's findings about the platform's own
+   deploy files show how such logs are missed: container output kept
+   until removal, application logs "kept 14 days by the host" (internal
+   ids only), and firewall logging of blocked visitors. Whether meeting 7
+   days may change how the whole platform's logs are kept is open, due
+   before Gate 3 (PQ-54). A short privacy note tells readers about the
+   7-day logs, that the pages set no cookies for readers, and that YouTube
+   may set its own after a tap (Q-048; SRC-030).
 7. **Languages.** Resolved: English and Swahili (Q-010).
-8. **Link to group buying.** Replaced: komy first asked for a link
-   (Q-011, Q-020); the pages now carry a plain-text "coming soon" note with
-   no link (Q-038). Adding a link to the blog from an existing group-buying
-   page would change that page (CON-001 in `02-requirements.md`); it was
-   not requested.
-9. **Going public before production launch.** Resolved by reframing:
-   a separate small public website just for the blog and academy (the
-   public blog site), with real content and no test sign-ins, before the
-   platform launches (Q-030 option 3, SRC-029). This replaces the Droplet
-   test copy. The test-copy rule (made-up data only) applies again
-   unchanged. The test-copy password (Q-038), the front-page cookie (Q-028)
-   and the open machine addresses (Q-041) are moot; so is the reload window
-   (Q-039); all five are closed as moot. Resolved (SRC-030): only komy
-   publishes, with a password plus an authenticator code (Q-042); before
-   launch komy copies tips in by hand and approves them for the web, with
-   no automatic link to the platform (Q-043); komy keeps the group-buying
-   supplier list in the site's back office (Q-044); content, web approvals
-   and counts survive a rebuild, with a weekly backup (Q-046); the
-   "coming soon" note stays plain text (Q-049). What happens after launch
-   is open (Q-040).
+8. **Link to group buying and the way in.** Under option b the pages go
+   public with the platform, when group buying is open, so Q-011's link
+   applies and the "coming soon" note (Q-020, Q-049) is moot. The way in is
+   a new menu tab (Q-052). But the platform's menu appears only to
+   signed-in parties, and the public front page has no menu (SRC-032).
+   How a reader who is not signed in finds the pages, which may change the
+   front page, is open, proposed blocking (PQ-55).
+9. **Going public.** Reframed again (SRC-031): the blog and academy are
+   built inside the main platform as a new menu tab, one website, public
+   only when the platform launches (Q-030 option b; Q-012 no longer allows
+   an early start). komy runs them as part of running the platform
+   (Q-052). They reuse the back-office sign-in with its second factor, the
+   platform's backups (recovery point 1 hour, 30-day window) and quarterly
+   restore drill (SRC-032), its real group-buying supplier records, and its
+   host (Kenya for production). The separate-site answers become simpler
+   or moot: Q-042 (existing back-office sign-in), Q-043 (moot: no copying
+   of tips), Q-044 (moot: the real supplier records are used), Q-045 (moot
+   as a host choice; the 7-day rule stays), Q-046 (met by the platform's
+   backups) and Q-040 (moot). Whether komy may prepare real content before
+   launch is open, non-blocking (PQ-53).
 10. **Page weight and pictures.** Resolved: pictures allowed, small and
     compressed; the 100 KB first load is a pass/fail rule for the page
     itself, with videos loading only on tap (Q-036). Pictures show
@@ -282,15 +285,17 @@ SRC-012, SRC-014):
   drawings (moved to I-002).
 - No farmer or reader details entered or kept.
 - No change to the existing platform's behaviour, pages, SMS texts, rules,
-  switches or tests (unless a later packet explicitly allows a test
-  change); the public blog site is separate (Q-030 option 3).
+  switches or tests (unless the final packet explicitly allows a test
+  change), except a new menu tab plus new blog and academy pages inside
+  the platform (Q-052).
 - No fee, charge or subscription for readers or anyone else; the existing
   no-komy-fee rule stays.
 - No payment, SMS provider, credit-bureau or messaging-app integration.
-- No real personal data outside production, and no real content on the
-  platform's test copies; real articles and videos go only on the public
-  blog site, which holds no personal data and no test sign-ins (Q-030
-  option 3).
+- No real personal data outside production, and only made-up articles on
+  the platform's test copies until launch (Q-030 option b). In production
+  the pages involve only this personal data: pictures of people who
+  agreed, reader addresses in technical logs for at most 7 days, and
+  komy's own existing account (CON-004).
 - No copying or reproduction of the third-party TikTok images or their
   layout (SRC-011).
 - No building measurements or building specifications in content; they
@@ -298,8 +303,8 @@ SRC-012, SRC-014):
   SRC-026).
 - No medicine, vaccine product, dose or diagnosis in content (SRC-018).
 - No naming of group-buying suppliers in content (SRC-018).
-- No cookies on blog and academy pages, no reader addresses in
-  application data, no technical log with an address kept beyond 7 days,
+- No cookies on blog and academy pages for visitors who are not signed
+  in, no reader addresses in stored data, no record of who read what, no technical log with an address kept beyond 7 days,
   nothing identifying about readers (SRC-018, SRC-026).
 
 ## Profile recommendation
@@ -313,12 +318,15 @@ analyst's trigger re-check for the narrowed scope, for the record:
   by the anonymous-count-only answer (Q-015). The platform keeps nothing
   about readers; YouTube receives reader information only after a reader
   chooses to tap play, after a note (Q-023, Q-034); technical logs with
-  addresses last at most 7 days, on a host chosen to allow this, and a
-  privacy note says so (Q-032, Q-045, Q-048). The public blog site has no
-  reader sign-in, so no reader can enter personal data (Q-030 option 3).
-  Pictures show people only with their agreement and carry no location
-  data (Q-047). Whether existing privacy handling covers the site is open,
-  non-blocking (Q-051). The
+  addresses last at most 7 days on the platform's host, and a
+  privacy note says so (Q-032, Q-048). Readers never sign in to read, and
+  the pages record nothing about which party read what. The exact
+  personal data the pages may involve is listed in CON-004: pictures of
+  people who agreed (Q-047, no location data), reader addresses in logs
+  for at most 7 days, and komy's own account. Whether existing privacy
+  handling covers them is open, non-blocking (Q-051). The pages now sit
+  inside a platform that holds real farmer data in production, but they
+  read none of it (CON-001). The
   sponsor may revisit the profile if any of these is judged a customer-data
   exposure.
 - Identity, payments, compliance, irreversible migration, blast radius: no

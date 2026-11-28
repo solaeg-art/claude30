@@ -5,61 +5,72 @@
 > `Links` and `Verification` take comma-separated exact ids. Prose mentions do
 > not create edges.
 >
-> Status: **ready for requirements review (pass 003).** komy answered
-> every question raised by review 002 under the option 3 framing (Q-042 to
-> Q-049, SRC-030; Q-030 option 3 and Q-033, SRC-029). Q-020, Q-028, Q-038,
-> Q-039 and Q-041 are closed as moot. No blocking question remains. The
-> open questions (Q-017, Q-018, Q-027, Q-037, Q-040 and the proposed Q-050
-> and Q-051) are non-blocking. Q-019 and Q-024 were re-confirmed after
-> read-back (SRC-024); their earlier recorded answers survive only in the
-> planning repository's history (commit fb77912). Every `Priority` value,
-> every RISK `Treatment`, FR-004's re-approval-after-edit rule and NFR-004's
-> "0 bytes before tap" measure are the analyst's proposals. komy has not
-> confirmed them and decides them at the Gate 2 approval.
+> Status: **in rework after requirements review 003 (CHANGES_REQUESTED,
+> F-024 to F-029); not ready.** komy reframed again, with read-back
+> confirmation (SRC-031). Q-030 is now option b: the blog and academy are
+> built inside the main platform as a new menu tab, one website. They go
+> public only when the platform launches; until then, test copies show
+> made-up articles only. Q-012 no longer allows an early start. Q-052: komy
+> runs the pages as part of running the platform. The one allowed exception
+> to "no change to the existing platform" is a new menu tab plus new blog
+> and academy pages; existing pages, texts and SMS rules stay as they are.
+> The pages reuse the platform's back-office sign-in with authenticator,
+> its backups and restore drill, its real group-buying supplier list, and
+> its host (Kenya for production). The "Re-derivation under option b"
+> table shows what each separate-site answer now means. One proposed
+> blocking question remains for Gate 2 (PQ-55), and one is due before
+> Gate 3 (PQ-54).
 >
-> Name used throughout: **the public blog site** is the separate website of
-> Q-030 option 3. "Test copy" means only the existing platform copies
-> (local, staging, test, hosted staging), which are unchanged by I-001.
+> F-029: the lead will read back each "all suggestions" answer (Q-042 to
+> Q-049, as they now stand below) to komy one at a time at the Gate 2
+> approval. Every `Priority` value, every RISK `Treatment`, FR-004's
+> re-approval-after-edit rule and NFR-004's "0 bytes before tap" measure
+> are the analyst's proposals; komy decides them at that approval. Q-019
+> and Q-024 were re-confirmed after read-back (SRC-024); their earlier
+> answers survive in the planning repository's history (commit fb77912).
+>
+> Names used throughout: **the blog and academy pages** are the new pages
+> inside the platform. "Test copy" means the platform's local, staging,
+> test and hosted-staging copies, which hold made-up data only.
 
-## Re-derivation under option 3
-| Earlier answer or rule | Under option 3 | Why |
+## Re-derivation under option b
+| Earlier answer or rule | Under option b | Why |
 | --- | --- | --- |
-| Q-030 option c (Droplet test copy serves the public pages; test-copy rule becomes "real articles allowed") | Replaced | Q-030 is now option 3 (SRC-029) |
-| Test-copy rule (ADR-003: made-up data only on every non-production copy) | Applies again, unchanged | No real content goes on a platform test copy any more; CON-004 is back to the existing rule |
-| Q-038 password on the test copy's front page, sign-in and admin login | Moot; Q-038 closed | The test copy is no longer public; its pages stay as they are (CON-001) |
-| Q-038 "coming soon" as plain text with no link | Re-confirmed for the public blog site | Q-049 (SRC-030) |
-| Q-020 "coming soon" link to the front page | Moot; Q-020 closed | Replaced by Q-038, then Q-049; before launch the platform's front page exists only on test copies with made-up data |
-| Q-028 front-page cookie through the link | Moot; Q-028 closed | There is no link to the front page |
-| Q-041 machine addresses behind the new password | Moot; Q-041 closed | There is no new password on the test copy |
-| Q-039 reload window | Moot; Q-039 closed | Q-033 drops the reload rule (SRC-029) |
-| RISK-014 real phone numbers typed into the public test copy | Removed (id not reused) | The public blog site has no reader sign-in, and the test copy is not public |
-| CON-001 carve-outs for the test copy | Removed | The existing platform changes in no way |
-| SRC-025 log findings (Droplet deploy files) | No longer describe the public site | The host is a Gate 3 choice; komy's Q-045 sets the criterion: readers' addresses kept 7 days or less, or logs turned off (CON-006) |
-| SRC-027 open paths on hosted staging | No longer relevant to readers | Kept as background on the test copy |
-| Q-019 "not counting visits while komy is signed in" | Still applies, on the public blog site | komy signs in there with a password plus an authenticator code (Q-042) |
-| Q-031 separate web approval for SMS tips | Still applies | Before launch komy copies each tip in by hand and approves it for the web (Q-043) |
-| Q-032 7-day rule for technical logs | Still applies, to the public blog site and its host | Host criterion in CON-006 (Q-045) |
+| Q-030 option 3 (separate public blog site) and option c (Droplet test copy) | Replaced | Q-030 option b (SRC-031) |
+| Q-012 go public early | Replaced: public only when the platform launches | SRC-031 |
+| Q-040 after launch: move into the platform? | Moot | The pages are inside the platform from the start |
+| Q-042 password plus authenticator code on the separate site | Simpler: komy uses the platform's existing back-office sign-in with its second factor | SRC-031; SRC-007 |
+| Q-043 tips copied in by hand | Moot: tips are in the same platform; Q-031's separate web approval still applies | SRC-031; RISK-018 removed |
+| Q-044 supplier list kept in the separate site's back office | Simpler: the check uses the platform's real group-buying supplier records | SRC-031; FR-016 rewritten |
+| Q-045 choose a host keeping addresses 7 days or less | Moot as a host choice: the pages use the platform's host (Kenya for production). The Q-032 7-day rule still applies to reader addresses | SRC-031; CON-006 rewritten; PQ-54 |
+| Q-046 survive a rebuild, weekly backup | Simpler: covered by the platform's existing backups (recovery point 1 hour, 30-day window) and its quarterly restore drill, provided they include the new content and counts | SRC-031, SRC-032; NFR-005 rewritten |
+| Q-035 outside links hide the referring page | Still applies | Nothing about it depends on where the pages run |
+| Q-036 small pictures; 100 KB pass/fail | Still applies, to the new pages only; existing pages keep the report-only budget | CON-001 |
+| Q-047 people only with agreement; location data removed | Still applies | Q-050 (how agreement is recorded) must stay within CON-004 |
+| Q-048 privacy note (7-day logs, no cookies for readers; YouTube note names the page) | Still applies; "no cookies for readers" now means readers who are not signed in; signed-in platform users keep their existing sign-in cookie | SRC-017; Q-051 is simpler, because existing privacy handling is the platform's own |
+| Q-049 plain-text "coming soon" and Q-020 link | Moot: the pages go public with the platform, when group buying is open; Q-011 "yes, link" applies again | SRC-031 |
+| Q-028 front-page cookie through the link | Relevant again; its recorded answer (acceptable) is consistent with option b; the lead is asked to reopen it rather than treat it as moot | The front page is an existing page with its own cookie (CON-001) |
+| Q-038, Q-039, Q-041 | Still moot | No public test copy, no reload rule |
+| Test-copy rule (ADR-003: made-up data only) | Applies unchanged: test copies show made-up articles only | SRC-031 |
 
-## Rework of review 002
-| Finding | What changed | Resolved by |
+## Rework of review 003
+| Finding | What changed | Still open |
 | --- | --- | --- |
-| F-014 | BR-003, FR-006, NFR-002, RISK-015: only komy publishes, signing in to the public blog site with a password plus an authenticator code; no one else holds access | Q-042 (SRC-030) |
-| F-015 | FR-010, NFR-003, RISK-005: the reload rule is dropped; every page opened by a real browser, not a robot, while komy is not signed in counts | Q-033 (SRC-029) |
-| F-016 | One name, "the public blog site", is used throughout; no platform copy carries public content | Q-030 option 3 (SRC-029) |
-| F-017 | BR-006, FR-016, VER-012, RISK-008: komy keeps a short group-buying supplier list in the public blog site's back office, and the check uses it | Q-044 (SRC-030) |
-| F-018 | CON-006, BR-002, NFR-003, RISK-013: the host must keep readers' addresses 7 days or less, or let komy turn such logs off; this is a criterion for the design stage | Q-045 (SRC-030) |
-| F-019 | NFR-005, RISK-016, exception row: articles, lessons, web approvals and visit counts survive a rebuild, with a weekly backup | Q-046 (SRC-030) |
-| F-020 | The brief's OUTCOME-001 guardrail bans building measurements only, matching Q-021 | none |
-| F-021 | SRC-028 register row corrected. The lead is asked to record in MANIFEST.md that Q-019 and Q-024 were reopened; Q-020, Q-028, Q-038, Q-039 and Q-041 are now closed as moot, each quoting its earlier answer | The lead, through pex.sh (outside the analyst's authority) |
-| F-022 | FR-015, CON-004, RISK-017: recognisable people only with their agreement; hidden location data removed from photos automatically | Q-047 (SRC-030); how agreement is recorded is open, Q-050 (non-blocking) |
-| F-023 | FR-012, FR-014: a short privacy note on the 7-day logs, no site cookies for readers and YouTube's cookies after a tap; the YouTube note also says YouTube learns which page the reader is on | Q-048 (SRC-030); whether existing privacy handling covers the site is open, Q-051 (non-blocking) |
+| F-024 | Under option b there is no second website. komy runs the pages as part of running the platform (Q-052), using its existing backups, restore drill and host. The stakeholder map names komy as the platform operator. NFR-005, CON-006, RISK-013, RISK-016 and the exception rows now point to the platform's existing operations | PQ-54 (due before Gate 3) if meeting the 7-day rule needs a platform-wide log change |
+| F-025 | The pages live inside the platform, so CON-002's no-fee, no-money-path and no-integration rules and their build checks bind the new pages' code and templates. VER-005 now also covers the new pages. RISK-003 is about the new pages' templates | none |
+| F-026 | VER-012 checks against the platform's registered group-buying suppliers. Videos are checked for supplier names by komy by watching (FR-005, RISK-008). The picture-consent confirmation is now the fourth confirmation in FR-005, checked in VER-004 | none |
+| F-027 | CON-004 and the brief now name exactly the personal data the pages may involve: pictures of people who agreed, reader addresses in technical logs for at most 7 days, and komy's own existing account. Q-050 must stay within that | Q-050, Q-051 (non-blocking) |
+| F-028 | "The platform shows/stores" is now correct under option b; FR-013 and CON-002 aligned (YouTube on academy and blog pages); RISK-013's description of SRC-025 corrected; SRC-029 register row corrected | none |
+| F-029 | Status note above: the lead reads back Q-042 to Q-049 one at a time at approval | The lead, at approval |
 
 ## Open items
 | Question | Class | Blocks | What stays unknown until answered |
 | --- | --- | --- | --- |
-| Q-050 recording people's agreement | non-blocking (data-owner) | FR-015 | Q-047 allows recognisable people only if they agreed. Is the agreement recorded, and if so where, given the public blog site holds no personal data? |
-| Q-051 privacy handling for the public blog site | non-blocking (data-owner) | BR-002, FR-014 | Do the platform's existing rights-request and breach-register procedures also cover the public blog site and its 7-day logs, or does the site need its own? |
-| Q-040 after launch | non-blocking (sponsor) | BR-001, VER-011 | When the platform launches, does the public blog site stay separate or move into the platform, and do the visit counts carry over? |
+| PQ-55 (proposed) where readers find the new tab | proposed blocking, Gate 2 (product-owner) | BR-001, FR-001, FR-002, VER-001 | The platform's menu appears only to signed-in parties; the public front page has no menu (SRC-032). Readers who are not signed in would find no tab. Should the public front page get a way into the blog and academy, which changes that page within Q-052's "new menu tab" exception? Which signed-in roles (komy, helper, supplier, pick-up point) see the tab? |
+| PQ-54 (proposed) platform-wide log settings | proposed blocking, due before Gate 3 (data-owner) | CON-006, RISK-013 | Reader addresses on blog and academy visits must go within 7 days (Q-032). The platform's application logs are kept 14 days by the host but hold internal ids only (SRC-025). If the front-door or host logs can only meet 7 days by changing how the whole platform's logs are kept, is that change allowed, beyond Q-052's exception? |
+| PQ-53 (proposed) preparing real content before launch | non-blocking (product-owner) | BR-001 | Test copies show made-up articles only. May komy prepare real articles and videos before launch so they are ready on launch day, and where? |
+| Q-050 recording people's agreement | non-blocking (data-owner) | FR-015 | How agreement is recorded; the answer must stay within CON-004 |
+| Q-051 privacy handling | non-blocking (data-owner) | BR-002, FR-014 | Whether the platform's rights-request and breach-register procedures also cover the blog and academy pages and their 7-day logs (expected simpler under option b) |
 | Q-037 build-check word lists for content | non-blocking (product-owner) | BR-006, VER-012 | Should published content also avoid the code-level no-fee and no-money-path words, although Q-016 allows them? |
 | Q-017 weekly topics, today's answers, blog vs academy | non-blocking | FR-002 | What the first content covers; how videos, lessons and tips are grouped or ordered |
 | Q-018 correcting wrong content | non-blocking | FR-006, RISK-006, RISK-008, RISK-012 | How fast wrong content is corrected or withdrawn |
@@ -87,124 +98,124 @@
    (SRC-022).
 
 ## Target process
-1. komy signs in to the public blog site with a password plus an
-   authenticator code; no one else holds publishing access (Q-042). komy
-   writes a blog article or a written academy lesson, in English and
-   Swahili, with small, compressed pictures if wanted; pictures show
-   recognisable people only if they agreed, and the site removes hidden
-   location data from photos automatically (Q-008, Q-010, Q-036, Q-047).
-   For the academy, which is mainly training videos, komy uploads each
-   video to YouTube and adds it; blog posts may also show YouTube videos
-   (Q-022, Q-029). Videos are in English and in Swahili (Q-026).
+1. komy signs in to the platform's back office with its existing sign-in
+   and second factor (Q-042, Q-052; SRC-031). Through the new blog and
+   academy part of the platform, komy writes a blog article or a written
+   academy lesson, in English and Swahili. Pictures are small and
+   compressed; they show recognisable people only if they agreed, and
+   hidden location data is removed from photos automatically (Q-008, Q-010,
+   Q-036, Q-047). For the academy, which is mainly training videos, komy
+   uploads each video to YouTube and adds it; blog posts may also show
+   YouTube videos (Q-022, Q-029). Videos are in English and in Swahili
+   (Q-026).
 2. komy checks it against the tip content rule (no medicine, vaccine
    product, dose or diagnosis; health problems referred to a registered vet
    or para-professional), against the general-advice-only limit (no building
    measurements or specifications, which stay in I-002; feed and water
-   amounts per bird are allowed), and against the supplier limit (products,
-   brands, prices and other sites may be named and linked, never a supplier
-   on the group-buying supplier list komy keeps in the site's back office)
-   (SRC-018, SRC-019, SRC-026, SRC-030).
-3. komy approves it; only then does it become public (Q-008).
+   amounts per bird are allowed), against the supplier limit (products,
+   brands, prices and other sites may be named and linked, never a
+   supplier registered in the platform's group buying), and confirms that
+   every recognisable person in a picture agreed (SRC-018, SRC-019, SRC-026,
+   SRC-030, SRC-031).
+3. komy approves it; only then does it become visible, and only once the
+   platform has launched (Q-008, Q-030 option b).
 4. The web academy shows komy's approved training videos and written
-   lessons, and SMS tips that komy has copied in by hand and approved for
-   the web under the same checks; there is no automatic link to the
-   platform before launch (Q-031, Q-043). The SMS tips' writing, approval,
-   switch and sending in the platform stay as they are (CON-001).
-5. Any reader in Kenya opens the public blog site, free, without signing in,
-   and reads (Q-030 option 3, SRC-029). Each page carries a plain-text note,
-   "Group buying coming soon", with no link (Q-049). A short privacy note
-   says readers' internet addresses may be kept in logs for up to 7 days
-   and that the site sets no cookies for readers (Q-048), and that YouTube may
-   set its own once a reader taps play. The reader enters nothing; pages
-   set no cookie for readers; the site stores no reader address; technical logs that
-   include addresses are deleted within 7 days, on a host chosen to allow
-   this (Q-032, Q-045); visits are counted anonymously, per page per day
-   (Q-015). Outside links hide which page the reader came from (Q-035).
-   Above each video a short note says that playing it connects to YouTube,
-   which will see the reader's internet address and which page they are
-   on; the YouTube player appears and the video loads only after the
-   reader taps play (Q-023, Q-025, Q-034, Q-048).
-6. The public blog site goes public before the platform launches; the
-   platform and its test copies are unchanged and keep holding made-up data
-   only (CON-001, CON-004). Articles, lessons, web approvals and visit
-   counts survive a rebuild, with a weekly backup (Q-046). What happens
-   after launch is open (Q-040).
+   lessons, and those of the platform's SMS tips that komy has separately
+   approved for the web under the same checks (Q-031). The SMS tips'
+   writing, approval, switch and sending stay as they are (CON-001).
+5. After launch, any reader in Kenya opens the blog or academy pages of the
+   platform, free, without signing in, and reads; how a reader who is not
+   signed in finds them is open (PQ-55). Each page links to group buying
+   (Q-011). A short privacy note says readers' internet addresses may be
+   kept in logs for up to 7 days, that the pages set no cookies for readers
+   who are not signed in, and that YouTube may set its own after a tap
+   (Q-048). The reader enters nothing; the pages store no reader address;
+   technical logs with addresses are deleted within 7 days (Q-032); visits
+   are counted anonymously, per page per day (Q-015). Outside links hide
+   which page the reader came from (Q-035). Above each video a short note
+   says that playing it connects to YouTube, which will see the reader's
+   internet address and which page they are on; the video loads only after
+   the reader taps play (Q-023, Q-025, Q-034, Q-048).
+6. Until launch, test copies show made-up articles only (ADR-003, CON-004).
+   The pages' content and counts are kept by the platform's existing
+   backups and restore drill (Q-046, SRC-031, SRC-032).
 7. komy reads the visit counts to judge the target: 100 page visits a month
    across all blog and academy pages over the first 3 months after the
-   pages go public. A visit is one page opened by a real browser, not a
-   search-engine robot, while komy is not signed in; every opening counts,
-   reloads included (Q-019, Q-033; SRC-024, SRC-029). If an item is wrong,
-   komy withdraws or corrects it (Q-008; speed open in Q-018).
+   pages go public, which is the platform's launch. A visit is one page
+   opened by a real browser, not a search-engine robot, while komy is not
+   signed in; every opening counts, reloads included; visits by other
+   signed-in parties count, without recording who they are (Q-019, Q-033;
+   SRC-024, SRC-029). If an item is wrong, komy withdraws or corrects it
+   (Q-008; speed open in Q-018).
 
 ## Exceptions and manual fallbacks
 | Situation | What happens | Manual fallback |
 | --- | --- | --- |
-| Reader has no smartphone or no data bundle | Cannot read web pages | As today: ask komy (Q-017); the SMS group buying is unchanged; SMS tips stay off in Release 1 (SRC-013) |
-| Reader wants to ask a question or comment | No form exists: no details are entered (SRC-014) | As today: ask komy by the existing route (Q-017) |
+| Reader has no smartphone or no data bundle | Cannot read web pages | As today: ask komy (Q-017); SMS group buying is unchanged |
+| Reader wants to ask a question or comment | No form exists: no details are entered (SRC-014) | Ask komy by the existing route (Q-017) |
 | Article touches a sick bird, medicine or dose | The tip content rule applies (Q-008) | The article refers the reader to a registered vet or para-professional (SRC-006) |
 | Reader wants house sizes, densities or building specifications | Not given: no building measurements; those stay in I-002 (Q-014, Q-021) | The farm planner, once I-002 delivers it |
-| An SMS tip contains a building measurement or names a group-buying supplier | komy does not copy it in or approve it for the web (Q-031, Q-043); it can still go by SMS under its own rules | None needed; the platform is untouched (CON-001) |
-| komy edits a tip in the platform after copying it to the public blog site | The two copies differ (RISK-018) | komy copies the new text in by hand and approves it for the web again |
-| A supplier's group-buying status is not on komy's list at approval | The check passes, but the supplier may be in group buying (RISK-008) | komy updates the list in the back office and withdraws or edits affected items (FR-006, FR-016) |
+| An SMS tip contains a building measurement or names a group-buying supplier | komy does not approve it for the web (Q-031); it can still go by SMS under its own rules | None needed; the SMS approval is untouched (CON-001) |
 | A reused SMS tip ends with the SMS stop line ("To stop tips, reply TIPS OFF.") | The line makes no sense on a web page (SRC-020) | How tip text is shown on the web is a Gate 3 matter; the SMS text itself does not change (CON-001) |
 | A supplier named in an article later joins group buying | The article now breaks the supplier limit (Q-016) | komy withdraws or edits the article (FR-006); how fast is open (Q-018) |
+| A video names a group-buying supplier aloud | The automatic check reads text only (RISK-008) | komy watches each video before approval (FR-005) |
 | An error is found in a published item | komy withdraws or corrects it (FR-006) | Until withdrawn, the wrong item stays visible; speed open (Q-018) |
-| komy is unavailable | Nothing new is published; published items stay as they are | None needed; no deadline (SRC-016) |
-| Content wording trips an existing build check (for example a fee word or a messaging-app name) | If the wording is in application code or a page template, the build fails; content kept as data is not scanned (SRC-009); where content lives is a Gate 3 matter | Reword the item; any change to the checks themselves is outside this initiative (CON-001) |
-| A page fails to load | Reader sees an error | Reader tries later or asks komy; no other fallback identified |
-| Pages go public before group buying is open to real farmers | The public blog site runs on its own; a plain-text note says group buying is "coming soon" (Q-030 option 3, Q-038) | Readers keep asking komy as today (Q-017) |
-| komy cannot sign in to the public blog site (lost password or authenticator) | Nothing new is published; published items stay as they are | How komy regains access is a Gate 3 matter; no one else holds access (Q-042) |
-| A video is removed, made private or blocked on YouTube | The academy item shows no playable video | komy withdraws or replaces the item (FR-006); speed open (Q-018) |
-| YouTube is unreachable, or the reader cannot afford the video data | The video does not play; the reader paid nothing for video unless they tapped play (Q-025) | Reader uses written lessons, SMS tips or the blog; no length limit is set (Q-025) |
-| YouTube shows other videos or adverts around or after komy's video | After the tap, the reader may see content that breaks the tip content rule or names a group-buying supplier (RISK-010) | None identified; outside komy's control once YouTube is allowed (Q-024) |
-| Reader taps play | The note above the video has told the reader that YouTube will see their internet address (Q-034); YouTube then receives it and may set cookies (Q-023) | A reader who does not want that does not tap; written lessons and tips remain |
-| Search engines or komy (signed out) open the pages | Search-engine robots are not counted; komy's signed-out visits and every reload are (Q-033, SRC-029) | None; RISK-005 |
-| Technical logs with reader addresses are not deleted within 7 days | The Q-032 promise and the privacy note are broken (RISK-013) | For logs komy can reach: komy deletes them by hand (how is a Gate 3 matter); the host is chosen so that none are out of komy's reach (CON-006) |
-| The public blog site is rebuilt, moved or fails | Articles, lessons, web approvals and visit counts are restored (Q-046) | From the latest weekly backup; at most about a week of changes is lost (NFR-005) |
-| A picture shows a recognisable person who has not agreed | komy does not publish it (Q-047) | komy crops or replaces the picture; hidden location data is removed automatically either way |
-| Visit counting fails for a day | That day's counts are missing | komy judges the target on the days counted; no other fallback identified |
+| komy is unavailable or cannot sign in | Nothing new is published; published items stay as they are | The platform's existing back-office recovery applies (docs/runbooks/back-office-recovery.md at the base SHA) |
+| Content wording trips an existing build check | If the wording is in code or a template of the new pages, the build fails; content kept as data is not scanned (SRC-009) | Reword; any change to the checks is outside this initiative (CON-001) |
+| A page fails to load | Reader sees an error | Reader tries later or asks komy |
+| The platform is not yet launched | No reader can see the pages; test copies show made-up articles only (Q-030 option b) | Readers keep asking komy as today (Q-017); whether komy may prepare real content beforehand is open (PQ-53) |
+| A video is removed, made private or blocked on YouTube | The item shows no playable video | komy withdraws or replaces the item (FR-006) |
+| YouTube is unreachable, or the reader cannot afford the video data | The video does not play; no video data is used unless the reader tapped play (Q-025) | Written lessons, SMS tips or the blog |
+| YouTube shows other videos or adverts around or after komy's video | After the tap, the reader may see content that breaks the content rules (RISK-010) | None identified; outside komy's control (Q-024) |
+| Reader follows the group-buying link to the existing front page | The front page's sign-in form sets one form-protection cookie (SRC-017) | Existing behaviour, unchanged (CON-001); Q-028's recorded answer was "acceptable" |
+| Reader taps play | The note has told the reader that YouTube will see their internet address and the page (Q-034, Q-048) | A reader who does not want that does not tap |
+| Search engines or komy (signed out) open the pages | Robots are not counted; komy's signed-out visits and every reload are (Q-033) | None; RISK-005 |
+| Technical logs with reader addresses are not deleted within 7 days | The Q-032 promise and the privacy note are broken (RISK-013) | komy, as platform operator, follows the platform's existing operations; whether a platform-wide log change is allowed is open (PQ-54) |
+| The platform is restored after a fault | Blog and academy content, web approvals and visit counts come back with the rest of the platform (Q-046) | The platform's existing restore runbook (recovery point 1 hour, SRC-032) |
+| A picture shows a recognisable person who has not agreed | komy does not publish it (Q-047) | komy crops or replaces the picture; location data is removed automatically either way |
+| Visit counting fails for a day | That day's counts are missing | komy judges the target on the days counted |
 
 ## BR-001 - Anyone in Kenya can read the blog and web academy free, without signing in
 Owning-gate: 2
 Links: OUTCOME-001
-Statement: Every published blog article and web academy item can be read by anyone, free of charge, without signing in or registering, on a separate small public website for the blog and academy (the public blog site), with real content and no test sign-ins, before the platform launches. Content, web approvals and counts survive a rebuild, with a weekly backup (Q-046, NFR-005); what happens after launch is open (Q-040).
-Source: SRC-001, SRC-014, SRC-018 (Q-012), SRC-029 (Q-030 option 3), SRC-030 (Q-046)
-Rationale: The sponsor scoped I-001 to free public pages for any farmer in Kenya and chose a separate site so that no platform copy has to hold real content or become public.
+Statement: Once the platform launches, every published blog article and web academy item can be read by anyone, free of charge, without signing in or registering. The blog and academy are new pages inside the platform, reached through a new menu tab, on one website (Q-030 option b, Q-052). Until launch, test copies show made-up articles only. How a reader who is not signed in reaches the pages is unknown (PQ-55).
+Source: SRC-001, SRC-014, SRC-031 (Q-012, Q-030 option b, Q-052)
+Rationale: The sponsor scoped I-001 to free public pages for any farmer in Kenya, inside the platform komy already runs.
 Owner: product-owner
 Priority: must
 Consequence-of-omission: Readers who are not registered group-buying farmers could not read the content, defeating the purpose.
-Example: A person in Kisumu who has never used the platform opens the public blog site and reads an article without any sign-in step.
-Acceptance-oracle: On the public blog site, a visitor with no account and no session can open every published item and sees no sign-in prompt, no password prompt and no charge; the site offers no test sign-in and no platform page.
+Example: After launch, a person in Kisumu who has never used the platform opens an article on the platform and reads it without any sign-in step.
+Acceptance-oracle: After launch, a visitor with no account and no session can open every published item and sees no sign-in prompt and no charge; the route a non-signed-in visitor takes to reach the pages is checked to the PQ-55 answer; before launch, no real article is visible anywhere.
 Assumptions: none
 Dependencies: CON-001, CON-004
-Open-questions: Q-040
+Open-questions: PQ-55 (proposed), PQ-53 (proposed)
 
 ## BR-002 - No reader details are entered or kept; visits are counted anonymously only
 Owning-gate: 2
 Links: OUTCOME-001
-Statement: No reader enters any details. Public blog site pages set no cookie for readers (komy's publishing sign-in, Q-042, needs a cookie in komy's browser only; YouTube may set its own after a reader taps play, Q-023), and the site stores no reader address and nothing that identifies a reader; the only thing it keeps about reading is an anonymous count of visits per page per day. Short-term technical logs that include readers' internet addresses are allowed only if deleted within 7 days. This covers every log that could hold one: the site's own output, web-server and proxy logs, firewall and other host logs, and logs kept by the hosting provider. The host is chosen so that readers' addresses are kept 7 days or less or such logs can be turned off (Q-045, CON-006). A short privacy note tells readers this and that no cookies are used (Q-048, FR-014). Nothing is sent to YouTube unless the reader taps play on a video. Outside links hide which page the reader came from. Pictures show recognisable people only if they agreed, and hidden location data is removed from photos (Q-047, FR-015).
-Source: SRC-014, SRC-018 (Q-015), SRC-023 (Q-023), SRC-026 (Q-032, Q-035), SRC-029, SRC-030 (Q-045, Q-047, Q-048); how the deletion is done is a Gate 3 matter
+Statement: No reader enters any details. Blog and academy pages set no cookie for readers who are not signed in. Signed-in platform users keep their existing sign-in cookie, as on every platform page, and komy's back-office sign-in (Q-042) is komy's alone. YouTube may set its own cookies after a reader taps play (Q-023). The platform stores no reader address, and nothing that records who read what, for readers and signed-in parties alike; the only thing it keeps about reading is an anonymous count of visits per page per day. Short-term technical logs that include readers' internet addresses are allowed only if deleted within 7 days. This covers every log that could hold one on the platform's host (Kenya for production): the application's output, web-server and proxy logs, firewall and other host logs, and logs kept by the hosting provider. Outside links hide which page the reader came from. Pictures show recognisable people only if they agreed, and hidden location data is removed (Q-047, FR-015).
+Source: SRC-014, SRC-017, SRC-018 (Q-015), SRC-023 (Q-023), SRC-026 (Q-032, Q-035), SRC-030 (Q-047, Q-048), SRC-031; how the deletion is done is a Gate 3 matter
 Rationale: The sponsor removed the customer-data trigger by excluding reader details; the data-owner allowed anonymous counts and short-lived technical logs.
 Owner: data-owner
 Priority: must
 Consequence-of-omission: Reader data would become personal data under the existing privacy rules and would reopen the profile decision; or success could not be measured.
-Example: A reader reads three articles and leaves; afterwards the site holds only the three pages' visit counts for that day, and 8 days later no log komy controls holds that reader's address.
-Acceptance-oracle: After scripted visits by readers, who are never signed in: the only new site data is per-page per-day counts; no response to a reader set a cookie; komy's sign-in cookie is set only after komy signs in; no site data holds a visitor's address; no log on the site or its host holds a visitor's address 7 days after the visit; before a reader taps play, no request goes to YouTube; following an outside link sends no referring page.
+Example: A signed-in helper and an anonymous reader each read the same article; afterwards the platform holds that page's count for the day, higher by two, and no record of which party read it; 8 days later no log holds the anonymous reader's address.
+Acceptance-oracle: After scripted visits: the only new data about reading is per-page per-day counts, with no party or account attached; no blog or academy response to a visitor who is not signed in set a cookie; no stored data holds a visitor's address; no log on the platform or its host holds a visitor's address 7 days after the visit; before a reader taps play, no request goes to YouTube; following an outside link sends no referring page.
 Assumptions: none
-Dependencies: none
-Open-questions: Q-051
+Dependencies: CON-006
+Open-questions: Q-051, PQ-54 (proposed)
 
 ## BR-003 - Only content komy has approved is public
 Owning-gate: 2
 Links: OUTCOME-001
-Statement: komy writes and approves every blog article and academy lesson; an item becomes public only after komy approves it. Only komy publishes, signing in to the public blog site with a password plus an authenticator code, like the back office today; no one else holds access (Q-042).
-Source: SRC-006, SRC-018 (Q-008), SRC-029, SRC-030 (Q-042)
-Rationale: Public advice to farmers carries the platform's name; the SMS tips already require komy's approval.
+Statement: komy writes and approves every blog article and academy lesson; an item becomes public only after komy approves it. komy does this through the platform's existing back-office sign-in with its second factor; no one else holds this access (Q-042, Q-052).
+Source: SRC-006, SRC-007, SRC-018 (Q-008), SRC-030 (Q-042), SRC-031
+Rationale: Public advice to farmers carries the platform's name; the SMS tips already require komy's approval behind the same sign-in.
 Owner: product-owner
 Priority: must
 Consequence-of-omission: Unchecked or draft content could reach the public.
 Example: Given an article saved but not approved, when a reader opens the blog, then that article does not appear.
-Acceptance-oracle: An item komy has not approved never appears on a public page; writing, approving and withdrawing need komy's password and a valid authenticator code, a wrong code is refused, and no other way exists.
+Acceptance-oracle: An item komy has not approved never appears on a public page; writing, approving and withdrawing are possible only for komy's account after its second factor, and any other role is refused.
 Assumptions: none
 Dependencies: none
 Open-questions: none
@@ -227,14 +238,14 @@ Open-questions: none
 ## BR-005 - The web academy is mainly training videos, plus written lessons and web-approved SMS tips
 Owning-gate: 2
 Links: OUTCOME-001
-Statement: The web academy is mainly educational training videos that komy uploads to YouTube, and also holds written lessons and those SMS tips komy has separately approved for the web. Approving or withdrawing a tip for the web does not change its SMS approval, and the SMS tips' writing, approval, switch and sending stay unchanged. Before launch komy copies each tip in by hand and approves it for the web; there is no automatic link to the platform (Q-043).
-Source: SRC-006, SRC-013, SRC-018 (Q-008), SRC-021 (Q-022), SRC-026 (Q-031), SRC-029, SRC-030 (Q-043)
-Rationale: komy chose videos as the main way to teach and reuses tips, but only after checking each one for the web.
+Statement: The web academy is mainly educational training videos that komy uploads to YouTube, and also holds written lessons and those of the platform's SMS tips that komy has separately approved for the web. Approving or withdrawing a tip for the web does not change its SMS approval, and the SMS tips' writing, approval, switch and sending stay unchanged.
+Source: SRC-006, SRC-013, SRC-018 (Q-008), SRC-021 (Q-022), SRC-026 (Q-031), SRC-031
+Rationale: komy chose videos as the main way to teach and reuses tips from the same platform, but only after checking each one for the web.
 Owner: product-owner
 Priority: must
 Consequence-of-omission: The academy would not offer what komy intends, unchecked tips could reach the public, or the SMS tips area could change by accident.
-Example: Given an approved video "Cleaning drinkers", an approved written lesson, one tip approved for the web and one tip not approved for the web, when a visitor opens the academy, then the video, the lesson and the first tip are listed and the second tip is not.
-Acceptance-oracle: Every approved video and written lesson, and every copied tip approved for the web, appears in the web academy; no other tip appears; the public blog site makes no connection to the platform; the SMS tips tests at the base SHA still pass unchanged.
+Example: Given an approved video "Cleaning drinkers", an approved written lesson, one tip approved for the web and one tip approved only for SMS, when a visitor opens the academy, then the video, the lesson and the first tip are listed and the second tip is not.
+Acceptance-oracle: Every approved video and written lesson, and every tip approved for the web, appears in the web academy; no other tip appears; the SMS tips tests at the base SHA still pass unchanged.
 Assumptions: none
 Dependencies: CON-001
 Open-questions: none
@@ -244,13 +255,13 @@ Owning-gate: 2
 Links: OUTCOME-001
 Verification: VER-012
 Statement: Published content may name products, brands, prices and other websites, and may link to outside websites, but never names a supplier who is in group buying; it states no komy fee, charge or subscription. Whether content should also avoid the code-level build-check words is open (Q-037, non-blocking).
-Source: SRC-009, SRC-018 (Q-016), SRC-026 (Q-035), SRC-030 (Q-044)
+Source: SRC-009, SRC-018 (Q-016), SRC-026 (Q-035), SRC-031
 Rationale: komy allowed commercial mentions and outside links except group-buying suppliers; the platform's no-fee rule binds everything.
 Owner: product-owner
 Priority: must
 Consequence-of-omission: An article could favour one group-buying supplier over others or contradict the no-fee promise.
 Example: An article may say "a 50 kg bag of layers mash from brand X costs about KES 3,000 in some shops" and link to brand X's website; it may not name a supplier that takes part in group buying.
-Acceptance-oracle: No published item names a supplier on the group-buying supplier list in the public blog site's back office at the time of approval, and no item states a komy fee, charge or subscription.
+Acceptance-oracle: No published item names a supplier registered in the platform's group buying at the time of approval (by komy's watching, for what a video says aloud), and no item states a komy fee, charge or subscription.
 Assumptions: none
 Dependencies: CON-002, FR-016
 Open-questions: Q-037
@@ -259,9 +270,9 @@ Open-questions: Q-037
 Owning-gate: 2
 Links: BR-001
 Verification: VER-001
-Statement: The platform shows a public list of published blog articles and a page for each article, open without sign-in.
-Source: SRC-001, SRC-014
-Rationale: Delivers the blog part of the scope.
+Statement: The platform shows, under its new blog and academy tab, a public list of published blog articles and a page for each article, open without sign-in once the platform launches.
+Source: SRC-001, SRC-014, SRC-031 (Q-030 option b, Q-052)
+Rationale: Delivers the blog part of the scope, inside the platform.
 Owner: product-owner
 Priority: must
 Consequence-of-omission: There is no blog.
@@ -269,14 +280,14 @@ Example: Given two published articles and one unpublished, when a visitor with n
 Acceptance-oracle: With no session, the blog list returns the published articles only and each article page shows its text with no sign-in prompt.
 Assumptions: none
 Dependencies: none
-Open-questions: none
+Open-questions: PQ-55 (proposed)
 
 ## FR-002 - Public web academy pages
 Owning-gate: 2
 Links: BR-001, BR-005
 Verification: VER-001, VER-008
-Statement: The platform shows public web academy pages listing approved training videos, written lessons and SMS tips, with a page for each, open without sign-in; how items are grouped or ordered is open (Q-017).
-Source: SRC-001, SRC-014, SRC-018 (Q-008), SRC-021 (Q-022)
+Statement: The platform shows, under its new blog and academy tab, public web academy pages listing approved training videos, written lessons and web-approved SMS tips, with a page for each, open without sign-in once the platform launches; how items are grouped or ordered is open (Q-017).
+Source: SRC-001, SRC-014, SRC-018 (Q-008), SRC-021 (Q-022), SRC-031
 Rationale: Delivers the academy part of the scope.
 Owner: product-owner
 Priority: must
@@ -291,14 +302,14 @@ Open-questions: Q-017
 Owning-gate: 2
 Links: BR-002
 Verification: VER-002
-Statement: Blog and academy pages offer no form, comment box, sign-up or contact field; their responses to readers set no cookie (only komy's signed-in browser holds the publishing sign-in cookie, Q-042); the platform stores no reader address or other identifying value; video pages contact YouTube only after the reader taps play.
+Statement: Blog and academy pages offer no form, comment box, sign-up or contact field; their responses to visitors who are not signed in set no cookie (signed-in platform users keep their existing sign-in cookie, as on every platform page); the platform stores no reader address or other identifying value; video pages contact YouTube only after the reader taps play.
 Source: SRC-014, SRC-017, SRC-018 (Q-015), SRC-023 (Q-023)
 Rationale: Implements "no farmer details entered or kept" as komy defined it. The platform can set three kinds of cookie today (SRC-017); how the new pages avoid them is a Gate 3 matter.
 Owner: data-owner
 Priority: must
 Consequence-of-omission: Reader details could be entered or kept.
 Example: Given any blog or academy page, when a visitor with no session opens it, then the response sets no cookie and the page contains no input field.
-Acceptance-oracle: Inspection of every public blog and academy page finds zero input fields; responses to a reader (a visitor who has not signed in as komy) carry zero cookies of any kind, including the session, form-protection and messages cookies the platform can set today (SRC-017); after scripted visits, no stored value contains the visitor's address; a video page makes no request to YouTube until play is tapped.
+Acceptance-oracle: Inspection of every public blog and academy page finds zero input fields; responses to a visitor who is not signed in carry zero cookies of any kind, including the session, form-protection and messages cookies the platform can set today (SRC-017); after scripted visits, no stored value contains the visitor's address; a video page makes no request to YouTube until play is tapped.
 Assumptions: none
 Dependencies: none
 Open-questions: none
@@ -323,14 +334,14 @@ Open-questions: none
 Owning-gate: 2
 Links: BR-004, BR-006
 Verification: VER-004
-Statement: When komy approves a blog article, written lesson, training video, or an SMS tip for the web, the tip content rule, the no-building-measurements limit and the no-group-buying-supplier limit are shown in full, together with the current group-buying supplier list (FR-016), and komy confirms they were applied.
-Source: SRC-006, SRC-018 (Q-008, Q-016), SRC-019 (Q-014), SRC-026 (Q-021, Q-031)
+Statement: When komy approves a blog article, written lesson, training video, or an SMS tip for the web, the tip content rule, the no-building-measurements limit and the no-group-buying-supplier limit are shown in full, together with the platform's current list of group-buying suppliers (FR-016), and komy confirms they were applied, that every video was watched for them, and that every recognisable person in a picture agreed (four confirmations).
+Source: SRC-006, SRC-018 (Q-008, Q-016), SRC-019 (Q-014), SRC-026 (Q-021, Q-031), SRC-030 (Q-047), SRC-031
 Rationale: The SMS tips already show the tip rule in full at approval and record komy's confirmation. This is the proposed treatment of RISK-001 and RISK-002, so its proposed priority matches theirs.
 Owner: product-owner
 Priority: must
 Consequence-of-omission: komy could forget a rule; nothing would show it was applied; RISK-001 and RISK-002 would have no treatment.
-Example: Before approving a tip for the web, komy sees the three rules and ticks that each was applied; without the tick, web approval does not complete.
-Acceptance-oracle: No approval of an article, lesson, video or tip-for-the-web can complete without the confirmation, and the confirmation is recorded with the approval.
+Example: Before approving an article with a photo of a farmer, komy sees the rules and the supplier list and ticks the four confirmations; without them, approval does not complete.
+Acceptance-oracle: No approval of an article, lesson, video or tip-for-the-web can complete without the four confirmations (content rule, no building measurements, no group-buying supplier including in what a video says, consent of recognisable people), and the confirmations are recorded with the approval.
 Assumptions: none
 Dependencies: none
 Open-questions: none
@@ -339,7 +350,7 @@ Open-questions: none
 Owning-gate: 2
 Links: BR-003
 Verification: VER-003
-Statement: komy can take a published blog article, lesson or video off the public pages at once, and can withdraw a tip's web approval without changing its SMS approval; this needs komy's sign-in on the public blog site (Q-042); how fast wrong content must be corrected is open (Q-018).
+Statement: komy can take a published blog article, lesson or video off the public pages at once, and can withdraw a tip's web approval without changing its SMS approval; this needs komy's back-office sign-in (Q-042, Q-052); how fast wrong content must be corrected is open (Q-018).
 Source: SRC-018 (Q-008), SRC-026 (Q-031); speed open in Q-018
 Rationale: A wrong item, one naming a supplier who has since joined group buying, or a video no longer available on YouTube needs a way off the public pages.
 Owner: product-owner
@@ -371,46 +382,46 @@ Open-questions: Q-027
 Owning-gate: 2
 Links: BR-005
 Verification: VER-008
-Statement: komy approves an SMS tip for the web separately from its SMS approval; the web academy shows the English and Swahili text of web-approved tips only, without changing how tips are written, approved, switched or sent; before launch komy copies each tip in by hand, with no automatic link to the platform (Q-043); how the SMS stop line is treated on the web is a Gate 3 matter.
-Source: SRC-006, SRC-013, SRC-018 (Q-008), SRC-020, SRC-026 (Q-031), SRC-030 (Q-043)
-Rationale: Implements the reuse choice while keeping the SMS tips area unchanged.
+Statement: komy approves one of the platform's SMS tips for the web separately from its SMS approval; the web academy shows the English and Swahili text of web-approved tips only, without changing how tips are written, approved, switched or sent; how the SMS stop line is treated on the web is a Gate 3 matter.
+Source: SRC-006, SRC-013, SRC-018 (Q-008), SRC-020, SRC-026 (Q-031), SRC-031
+Rationale: Implements the reuse choice inside one platform while keeping the SMS tips area unchanged.
 Owner: product-owner
 Priority: must
 Consequence-of-omission: Tips would have to be written twice, unchecked tips could reach the web, or the SMS area could change.
-Example: Given komy has copied the tip "Clean water daily" in by hand, in English and Swahili, and approved it for the web, when a visitor opens the academy, then the tip is shown; a copied tip not yet approved for the web is not.
-Acceptance-oracle: Only copied tips approved for the web appear in the web academy; the public blog site makes no connection to the platform; the SMS tips tests at the base SHA still pass unchanged.
+Example: Given the SMS tips switch is off and one tip is approved for the web, when a visitor opens the academy after launch, then the tip is shown on the web and no SMS is sent.
+Acceptance-oracle: Web-approved tips appear in the web academy whatever the SMS tips switch says, and no other tip appears; the SMS tips tests at the base SHA still pass unchanged.
 Assumptions: none
 Dependencies: CON-001
 Open-questions: none
 
-## FR-009 - Each page carries a plain-text "coming soon" group-buying note
+## FR-009 - Each page links to group buying
 Owning-gate: 2
 Links: BR-001
 Verification: VER-013
-Statement: Each blog and academy page shows a plain-text note that group buying is "coming soon" until group buying opens; the note is not a link and sends the reader nowhere. komy re-confirmed this for the public blog site (Q-049).
-Source: SRC-018 (Q-011), SRC-028 (Q-038), SRC-030 (Q-049)
-Rationale: komy wants readers to know group buying is coming; before launch there is no public group-buying page to link to.
+Statement: Each blog and academy page shows a link to the platform's group-buying service; the link passes on nothing about the reader. The pages go public with the platform, when group buying is open, so the earlier "coming soon" note (Q-020, Q-049) is moot.
+Source: SRC-018 (Q-011), SRC-031 (Q-030 option b)
+Rationale: komy wants readers to find group buying, which is part of the same website.
 Owner: product-owner
 Priority: should
-Consequence-of-omission: Readers would not learn that group buying is coming.
-Example: Given any article page before group buying opens, when a reader looks at it, then it shows "Group buying: coming soon" as plain text, with nothing to tap.
-Acceptance-oracle: Every public blog and academy page shows the note, in the page's language, while group buying is not open, and the note contains no link.
+Consequence-of-omission: Readers would not learn about group buying from the pages.
+Example: Given any article page after launch, when a reader taps the group-buying link, then the platform's group-buying front page opens.
+Acceptance-oracle: Every public blog and academy page has the link, and following it carries no reader-identifying value.
 Assumptions: none
-Dependencies: none
+Dependencies: CON-001
 Open-questions: none
 
 ## FR-010 - Anonymous visit count per page per day
 Owning-gate: 2
 Links: BR-002
 Verification: VER-011
-Statement: The public blog site counts visits to each blog and academy page per day, anonymously. A visit is one page opened by a real browser, not a search-engine robot, while komy is not signed in; every opening counts, reloads included. komy can see the counts per page per day and the total across all pages per month.
-Source: SRC-018 (Q-007, Q-015), SRC-021, SRC-024 (Q-019), SRC-029 (Q-033), SRC-030 (Q-042, Q-046)
+Statement: The platform counts visits to each blog and academy page per day, anonymously. A visit is one page opened by a real browser, not a search-engine robot, while komy is not signed in; every opening counts, reloads included; visits by other signed-in parties count without recording who they are. komy can see the counts per page per day and the total across all pages per month in the back office.
+Source: SRC-018 (Q-007, Q-015), SRC-021, SRC-024 (Q-019), SRC-029 (Q-033), SRC-031
 Rationale: Lets komy judge the success target without keeping reader details; with no reload rule, nothing has to recognise a returning browser (review 002, F-015).
 Owner: data-owner
 Priority: must
 Consequence-of-omission: Success could not be shown.
 Example: Given a browser opens article A, reloads it 1 minute later, and a search-engine robot opens it too, when komy opens the counts, then article A shows 2 visits for that day.
-Acceptance-oracle: Scripted visits produce exactly matching per-page per-day counts and month totals; every opening by a browser counts, reloads included; visits while signed in as komy and requests from search-engine robots add nothing; nothing else is stored about the visits. Counts survive a rebuild (NFR-005).
+Acceptance-oracle: Scripted visits produce exactly matching per-page per-day counts and month totals; every opening by a browser counts, reloads included, including visits by signed-in helpers; visits while signed in as komy and requests from search-engine robots add nothing; nothing else is stored about the visits, and no event or access log entry names the visitor. Counts survive a restore (NFR-005).
 Assumptions: none
 Dependencies: FR-003
 Open-questions: none
@@ -419,7 +430,7 @@ Open-questions: none
 Owning-gate: 2
 Links: BR-005
 Verification: VER-014
-Statement: komy adds a training video that komy has uploaded to YouTube to the academy or to a blog post, with a title, description and language, and approves it under FR-005 before it is public; on the page, the YouTube player appears and the video loads only after the reader taps play, and nothing goes to YouTube before that tap; no video length limit applies.
+Statement: komy adds a training video that komy has uploaded to YouTube to the academy or to a blog post, with a title, description and language, and approves it under FR-005, after watching it, before it is public; on the page, the YouTube player appears and the video loads only after the reader taps play, and nothing goes to YouTube before that tap; no video length limit applies.
 Source: SRC-021 (Q-022), SRC-023 (Q-023, Q-025), SRC-024 (Q-024), SRC-026 (Q-029)
 Rationale: Videos are the academy's main content, komy hosts them on YouTube, and blog posts may show them too.
 Owner: product-owner
@@ -451,7 +462,7 @@ Open-questions: none
 Owning-gate: 2
 Links: BR-002, BR-006
 Verification: VER-002
-Statement: Content may link to outside websites; when a reader follows one, the outside site is not told which of the platform's pages the reader came from.
+Statement: Blog and academy content may link to outside websites; when a reader follows one, the outside site is not told which blog or academy page the reader came from.
 Source: SRC-026 (Q-035)
 Rationale: Keeps reading habits private while allowing useful links.
 Owner: data-owner
@@ -467,14 +478,14 @@ Open-questions: none
 Owning-gate: 2
 Links: BR-002
 Verification: VER-002
-Statement: The public blog site shows a short privacy note, in English and Swahili, saying that readers' internet addresses may be kept in logs for up to 7 days, that the site sets no cookies for readers, and that YouTube may set its own cookies once a reader taps play on a video. komy's own publishing sign-in uses a cookie in komy's browser only, which does not concern readers.
-Source: SRC-030 (Q-048), SRC-023 (Q-023), SRC-030 (Q-042)
-Rationale: Readers are told the trace their visit leaves; Q-048's "no cookies are used" is stated precisely here (site cookies for readers: none; komy's sign-in: komy only; YouTube: after a tap), without changing the decision.
+Statement: The blog and academy pages show a short privacy note, in English and Swahili, saying that readers' internet addresses may be kept in logs for up to 7 days, that the pages set no cookies for readers who are not signed in, and that YouTube may set its own cookies once a reader taps play on a video.
+Source: SRC-030 (Q-048), SRC-023 (Q-023), SRC-031
+Rationale: Readers are told the trace their visit leaves; Q-048's "no cookies are used" is stated precisely (no cookies from the pages for readers who are not signed in; signed-in platform users keep their existing sign-in cookie; YouTube may set its own after a tap), without changing the decision.
 Owner: data-owner
 Priority: must
 Consequence-of-omission: Readers would not know their address is kept briefly.
-Example: The note reads, for example, "This site sets no cookies for readers. Our technical logs may keep your internet address for up to 7 days. If you tap play on a video, YouTube may set its own cookies." Final wording is komy's at approval.
-Acceptance-oracle: The note can be reached from every public page, in both languages, and states the 7-day limit, that the site sets no cookies for readers, and that YouTube may set its own after a tap.
+Example: The note reads, for example, "These pages set no cookies for readers. Our technical logs may keep your internet address for up to 7 days. If you tap play on a video, YouTube may set its own cookies." Final wording is komy's at approval.
+Acceptance-oracle: The note can be reached from every blog and academy page, in both languages, and states the 7-day limit, that the pages set no cookies for readers who are not signed in, and that YouTube may set its own after a tap.
 Assumptions: none
 Dependencies: none
 Open-questions: Q-051
@@ -483,32 +494,32 @@ Open-questions: Q-051
 Owning-gate: 2
 Links: BR-002
 Verification: VER-002
-Statement: A picture may show a recognisable person only if that person has agreed; komy confirms this at approval. The site removes hidden location data from every uploaded photo automatically, before it is published.
+Statement: A picture may show a recognisable person only if that person has agreed; komy confirms this at approval (FR-005). The platform removes hidden location data from every uploaded photo automatically, before it is published.
 Source: SRC-030 (Q-047)
 Rationale: Keeps faces and farm locations out of public content without the person's say.
 Owner: data-owner
 Priority: must
 Consequence-of-omission: A person's face or the exact place of a farm could be published.
 Example: Given komy uploads a photo taken on the tablet with its location recorded, when the photo is published, then the published file carries no location data.
-Acceptance-oracle: No published picture file carries location data; approval of an item with pictures includes komy's confirmation that every recognisable person agreed; how agreement is recorded is open (Q-050).
+Acceptance-oracle: No published picture file carries location data; approval of an item with pictures cannot complete without komy's consent confirmation; how agreement is recorded is open (Q-050), and the answer must stay within CON-004.
 Assumptions: none
 Dependencies: FR-005
 Open-questions: Q-050
 
-## FR-016 - Group-buying supplier list in the back office
+## FR-016 - Supplier check uses the platform's group-buying suppliers
 Owning-gate: 2
 Links: BR-006
 Verification: VER-012
-Statement: komy keeps a short list of group-buying suppliers in the public blog site's back office; the supplier check at approval uses that list.
-Source: SRC-030 (Q-044)
-Rationale: Gives the supplier ban something to check against on a site that holds no group-buying data.
+Statement: At approval, the supplier check uses the platform's own records of suppliers registered in group buying (real in production, made-up on test copies); komy watches each video for supplier names, because what a video says aloud cannot be checked from text.
+Source: SRC-031 (Q-030 option b), SRC-030 (Q-044)
+Rationale: Inside the platform, the real supplier list already exists; a separate list (Q-044) is no longer needed.
 Owner: product-owner
 Priority: must
 Consequence-of-omission: The supplier check would rest on komy's memory.
-Example: Given "Supplier Y" is on the list, when komy approves an article naming Supplier Y, then the check flags it and approval does not complete.
-Acceptance-oracle: komy can add and remove names on the list; an item naming a listed supplier cannot be approved.
+Example: Given "Supplier Y" is registered in group buying, when komy approves an article naming Supplier Y, then the check flags it and approval does not complete.
+Acceptance-oracle: An article, lesson or tip whose text names a registered group-buying supplier cannot be approved; a video cannot be approved without komy's confirmation that it was watched for supplier names.
 Assumptions: none
-Dependencies: none
+Dependencies: FR-005
 Open-questions: none
 
 ## NFR-001 - Article pages are light enough for low data use
@@ -521,7 +532,7 @@ Owner: product-owner
 Priority: must
 Scenario: A visitor with no session (source) opens a blog article, lesson, tip or video page, with its pictures, for the first time (stimulus) on a phone with an empty cache (environment) on the public pages (artifact); the page loads (response).
 Measure: first-load transfer of at most 100 KB per page, pictures included, before any tap on play; a page over 100 KB fails (pass/fail, Q-036); videos are outside the measure because they load only on tap
-Verification-method: measurement of transferred bytes per page on the public blog site
+Verification-method: measurement of transferred bytes per page on a test copy with made-up articles
 
 ## NFR-004 - Video costs the reader no data until they choose to play it
 Owning-gate: 2
@@ -533,59 +544,59 @@ Owner: product-owner
 Priority: should
 Scenario: A reader on phone data (source) opens a video page and does not tap play (stimulus) on a phone with an empty cache (environment) on the academy video page (artifact); the page shows the title, description and a way to play (response).
 Measure: 0 bytes transferred from YouTube before the reader taps play (Q-023, Q-025); no video length limit (Q-025)
-Verification-method: measurement of transferred bytes on a video page with no tap, on the public blog site
+Verification-method: measurement of transferred bytes on a video page with no tap, on a test copy with made-up articles
 
-## NFR-005 - Content and counts survive a rebuild
+## NFR-005 - Content and counts are kept by the platform's backups
 Owning-gate: 2
 Links: BR-001, FR-010
 Verification: VER-015
 Quality: recoverability
-Source: SRC-030 (Q-046)
+Source: SRC-030 (Q-046), SRC-031, SRC-032
 Owner: product-owner
 Priority: must
-Scenario: The public blog site (source) is rebuilt or restored after a fault (stimulus) with its latest weekly backup (environment), covering articles, lessons, pictures, copied tips, web approvals, the supplier list and visit counts (artifact); the site comes back with them (response).
-Measure: after a rebuild, 100% of items, web approvals and counts present at the last backup are restored; backups taken at least every 7 days, so at most 7 days of changes can be lost; 0 reader addresses kept in any backup for more than 7 days (Q-032)
-Verification-method: restore drill from a backup on a copy holding made-up content
+Scenario: The platform (source) is restored after a fault (stimulus) under its existing backup and restore runbook (environment), covering blog articles, lessons, pictures, web approvals of tips and visit counts with the rest of the platform's data (artifact); the pages come back with them (response).
+Measure: after a restore, 100% of blog and academy items, web approvals and counts present at the restore point are back; the restore point is within the platform's existing 1-hour recovery point, which meets komy's weekly-backup answer; 0 reader addresses kept in any backup for more than 7 days (Q-032)
+Verification-method: the platform's existing restore drill, extended to include the new content and counts
 
 ## NFR-002 - Publishing works from komy's tablet
 Owning-gate: 2
 Links: FR-004, FR-005, FR-006
 Verification: VER-007
 Quality: usability
-Source: SRC-012, SRC-018 (Q-008), SRC-026 (Q-036), SRC-030 (Q-042, Q-044, Q-047)
+Source: SRC-012, SRC-018 (Q-008), SRC-026 (Q-036), SRC-030 (Q-047), SRC-031
 Owner: product-owner
 Priority: should
-Scenario: komy (source) signs in with password and authenticator code, writes an item with a picture, adds a video, copies in a tip, updates the supplier list, approves and withdraws an item (stimulus) on a tablet with no PC (environment) on the public blog site's publishing pages (artifact); each step completes (response).
-Measure: 100% of sign-in, writing, picture-adding, video-adding, tip-copying, supplier-list, approval and withdrawal steps complete on a tablet browser; 0 steps need a PC
-Verification-method: manual check by komy on a tablet against the public blog site
+Scenario: komy (source) signs in to the back office with its second factor, writes an item with a picture, adds a video, approves a tip for the web, approves and withdraws an item, and reads the visit counts (stimulus) on a tablet with no PC (environment) in the platform's back office (artifact); each step completes (response).
+Measure: 100% of sign-in, writing, picture-adding, video-adding, tip web-approval, approval, withdrawal and count-reading steps complete on a tablet browser; 0 steps need a PC
+Verification-method: manual check by komy on a tablet against a test copy with made-up articles
 
 ## NFR-003 - Nothing identifying leaves a lasting trace
 Owning-gate: 2
 Links: FR-003, FR-010
 Verification: VER-002
 Quality: privacy
-Source: SRC-018 (Q-015), SRC-026 (Q-032), SRC-029, SRC-030 (Q-045)
+Source: SRC-018 (Q-015), SRC-026 (Q-032), SRC-029, SRC-031
 Owner: data-owner
 Priority: must
-Scenario: 100 scripted visits from 10 different made-up addresses (source) read blog and academy pages (stimulus) on a copy of the public blog site holding made-up content (environment) across the site, its stored data, its own output, web-server and proxy logs, firewall and other host logs, and the hosting provider's logs (artifact); the pages are served and counted (response).
-Measure: 0 cookies of any kind set by the site on any response to a reader (komy's sign-in cookie appears only in a browser signed in as komy; cookies YouTube sets after a tap are outside this count); 0 occurrences of any of the 10 addresses in site data; 0 occurrences in any log on the site or its host 7 days after the run, including addresses of visitors a firewall blocked; 0 requests to YouTube before play is tapped; stored counts equal to the browser openings under the FR-010 definition (100 if none is by a robot or while signed in as komy)
+Scenario: 100 scripted visits from 10 different made-up addresses (source), some not signed in and some signed in as made-up helpers, read blog and academy pages (stimulus) on a test copy holding made-up articles (environment) across the platform, its stored data, its own output, web-server and proxy logs, firewall and other host logs, and the hosting provider's logs (artifact); the pages are served and counted (response).
+Measure: 0 cookies of any kind set on any blog or academy response to a visitor who is not signed in (signed-in visitors keep only their existing sign-in cookie; cookies YouTube sets after a tap are outside this count); 0 stored records linking a signed-in party to a page read; 0 occurrences of any of the 10 addresses in site data; 0 occurrences in any log on the platform or its host 7 days after the run, including addresses of visitors a firewall blocked; 0 requests to YouTube before play is tapped; stored counts equal to the browser openings under the FR-010 definition (100 if none is by a robot or while signed in as komy)
 Verification-method: automated test plus inspection of stored data on the day of the run and of logs on day 8
 
-## CON-001 - Existing behaviour, pages, texts, rules, switches and tests do not change
+## CON-001 - Existing behaviour, pages, texts, rules, switches and tests do not change, except the new tab and pages
 Owning-gate: 2
 Links: BR-001, BR-005
 Verification: VER-005
-Statement: The existing platform's behaviour, pages, SMS texts, rules, switches and tests do not change, on every copy; every test and build check that passes at base SHA caa931d8 still passes unchanged, unless a later packet explicitly allows a test change. The public blog site is separate (Q-030 option 3), so no existing page, password or test-copy rule changes for it.
-Source: SRC-001, SRC-012, SRC-029
+Statement: The existing platform's behaviour, pages, SMS texts, rules, switches and tests do not change. The one allowed exception is a new menu tab plus new blog and academy pages inside the platform (Q-052); whether the public front page also gets a way in is open (PQ-55). Every test and build check that passes at base SHA caa931d8 still passes unchanged, unless the final packet explicitly allows a test change. Shared settings may change only as far as the new pages need, without changing existing behaviour; any platform-wide log change waits on PQ-54.
+Source: SRC-001, SRC-012, SRC-031 (Q-052)
 Owner: product-owner
-Rationale: The request is an add-on; the existing platform serves real parties under recorded decisions. GOAL-001 uses the same wording.
+Rationale: The request is an add-on inside the platform; the existing platform serves real parties under recorded decisions. GOAL-001 uses the same wording.
 
 ## CON-002 - Free, with no money path or messaging-app integration
 Owning-gate: 2
 Links: BR-006
 Verification: VER-005
-Statement: No fee, charge or subscription for readers or anyone; no payment, SMS-provider, credit-bureau or messaging-app integration; the existing no-fee and no-money-path build checks stay in force. Naming a brand or site in content (Q-016) is not an integration; YouTube videos are allowed on the academy pages and are not a banned integration (Q-024).
-Source: SRC-001, SRC-009, SRC-012, SRC-018, SRC-024
+Statement: No fee, charge or subscription for readers or anyone; no payment, SMS-provider, credit-bureau or messaging-app integration; the existing no-fee and no-money-path build checks stay in force and, because the pages are inside the platform, also scan the new pages' code and templates. Naming a brand or site in content (Q-016) is not an integration; YouTube videos are allowed on academy and blog pages, tap to load, and are not a banned integration (Q-024, Q-029).
+Source: SRC-001, SRC-009, SRC-012, SRC-018, SRC-024, SRC-026 (Q-029), SRC-031
 Owner: product-owner
 Rationale: The sponsor asked for free pages; the existing platform's rules forbid fees and money paths.
 
@@ -598,32 +609,32 @@ Source: SRC-014, SRC-019
 Owner: sponsor
 Rationale: The sponsor's split and the Q-014 answer removed the safety trigger on this basis; the standard profile depends on it.
 
-## CON-004 - Made-up data only on the platform's test copies; no personal data on the public blog site
+## CON-004 - Made-up data only on test copies; the personal data the pages may involve is named
 Owning-gate: 2
 Links: BR-002, BR-001
 Verification: VER-002
-Statement: The platform's local, staging, test and hosted-staging copies hold made-up data only, as before (ADR-003); no real blog or academy content goes on them. The public blog site holds real articles, lessons, pictures and videos, and no real personal data: no reader details and no test sign-ins. Pictures show recognisable people only if they agreed, and hidden location data is removed (Q-047).
-Source: SRC-004, SRC-012, SRC-029 (Q-030 option 3), SRC-030 (Q-047)
+Statement: The platform's test copies hold made-up data only, as before (ADR-003), and show made-up articles only until launch. In production, the blog and academy pages may involve only this personal data: pictures of recognisable people who agreed (Q-047), readers' internet addresses in technical logs for at most 7 days (Q-032), and komy's own existing account. They hold no reader details. The answer to Q-050 (how agreement is recorded) must stay within this list or be added to it by the data-owner.
+Source: SRC-004, SRC-012, SRC-026 (Q-032), SRC-030 (Q-047), SRC-031 (Q-030 option b)
 Owner: data-owner
-Rationale: Option 3 keeps the earlier rule intact by putting real content on a separate site.
+Rationale: Names exactly what the decisions allow, so that the profile reasoning and Q-051 rest on an exact list (review 003, F-027).
 
 ## CON-005 - Videos are hosted on YouTube, uploaded by komy
 Owning-gate: 2
 Links: BR-005, FR-011
 Verification: VER-014
-Statement: Training videos are uploaded by komy and hosted on YouTube, not on the platform; YouTube videos are allowed on academy pages and blog posts, tap to load, and are not a banned integration.
+Statement: Training videos are uploaded by komy and hosted on YouTube, not on the platform; YouTube videos are allowed on academy and blog pages, tap to load, and are not a banned integration.
 Source: SRC-021 (Q-022), SRC-024 (Q-024), SRC-026 (Q-029)
 Owner: product-owner
 Rationale: komy's stated choice of video host.
 
-## CON-006 - The host keeps reader addresses 7 days or less, or lets logs be turned off
+## CON-006 - Reader addresses on the platform's host are kept 7 days or less
 Owning-gate: 2
 Links: BR-002
 Verification: VER-002
-Statement: The design stage must choose a host for the public blog site that keeps readers' internet addresses 7 days or less, or lets komy turn such logs off. No host is chosen here.
-Source: SRC-030 (Q-045), SRC-026 (Q-032)
+Statement: Every log on the platform's host (Kenya for production) that could hold the internet address of a blog or academy reader keeps it for 7 days or less, or is turned off. No mechanism is chosen here. Whether meeting this may change how the whole platform's logs are kept is open (PQ-54, due before Gate 3).
+Source: SRC-026 (Q-032), SRC-030 (Q-045), SRC-031, SRC-025
 Owner: data-owner
-Rationale: komy cannot delete logs only the host keeps; the 7-day promise to readers holds only if the host is chosen to allow it.
+Rationale: The pages share the platform's host, so the 7-day promise to readers holds only if that host's logs allow it.
 
 ## RISK-001 - Housing guidance drifts into measurements
 Owning-gate: 2
@@ -651,7 +662,7 @@ Residual: yes
 Owning-gate: 2
 Links: BR-006
 Verification: VER-005
-Statement: Naming brands and sites is allowed (Q-016), but words such as "M-Pesa", "wallet" or "WhatsApp", or a fee word, written into application code or page templates fail the existing no-fee and no-money-path checks, blocking releases or tempting a change to the checks; content kept as data is not scanned (SRC-009).
+Statement: Naming brands and sites is allowed (Q-016), but words such as "M-Pesa", "wallet" or "WhatsApp", or a fee word, written into the new pages' code or templates fail the existing no-fee and no-money-path checks, which scan the whole platform, blocking releases or tempting a change to the checks; content kept as data is not scanned (SRC-009).
 Likelihood: medium
 Impact: medium
 Treatment: proposed reduce: where content lives is a Gate 3 matter; not confirmed by komy; acceptance is the risk-owner's decision
@@ -691,14 +702,14 @@ Treatment: proposed reduce: withdrawal (FR-006) and the Q-018 answer; not confir
 Acceptance-owner: risk-owner
 Residual: yes
 
-## RISK-007 - Readers expect group buying that is not yet open
+## RISK-007 - Readers expect to join group buying directly
 Owning-gate: 2
 Links: FR-009
 Verification: VER-013
-Statement: The public blog site goes public before group buying is open to real farmers (Q-012, Q-030 option 3); readers who see "coming soon" may ask komy when it opens.
+Statement: Readers who follow the group-buying link reach the platform's front page, but joining group buying needs a helper to register them (SRC-004); "any farmer in Kenya" reading the blog may expect to sign up there.
 Likelihood: medium
 Impact: low
-Treatment: proposed accept: the plain-text "coming soon" note (Q-038, Q-049); not confirmed by komy; acceptance is the risk-owner's decision
+Treatment: proposed accept: existing group-buying rules unchanged (CON-001); not confirmed by komy; acceptance is the risk-owner's decision
 Acceptance-owner: risk-owner
 Residual: yes
 
@@ -706,10 +717,10 @@ Residual: yes
 Owning-gate: 2
 Links: BR-006
 Verification: VER-012
-Statement: The supplier check is only as good as komy's back-office list (Q-044); a supplier missing from it passes, and an article approved while it named a supplier outside group buying breaks the Q-016 limit once that supplier joins.
+Statement: The automatic supplier check reads text only, so a video that names a group-buying supplier aloud depends on komy's watching (FR-016); and an article approved while it named a supplier outside group buying breaks the Q-016 limit once that supplier joins.
 Likelihood: medium
 Impact: medium
-Treatment: proposed reduce: the back-office supplier list (FR-016), checked at approval (FR-005), and withdrawal or editing (FR-006) once a supplier is added; not confirmed by komy; acceptance is the risk-owner's decision
+Treatment: proposed reduce: the platform's supplier records checked at approval (FR-016), komy's watching of videos (FR-005), and withdrawal or editing (FR-006) once a supplier joins; not confirmed by komy; acceptance is the risk-owner's decision
 Acceptance-owner: risk-owner
 Residual: yes
 
@@ -761,32 +772,32 @@ Residual: yes
 Owning-gate: 2
 Links: BR-002
 Verification: VER-002
-Statement: The public blog site's own output, its web server, proxy, firewall and other host logs, and its hosting provider may record readers' internet addresses. komy allows this only if they are deleted within 7 days (Q-032). The host is not chosen (Gate 3). komy's criterion for the host (CON-006, Q-045) covers logs komy cannot delete. Evidence about the public blog site (SRC-025) shows such logs are easy to miss: container output kept until removal, an unbacked "14 days" comment, and firewall logging.
+Statement: The platform's application output, web server, proxy, firewall and other host logs, and its hosting provider (Kenya for production), may record readers' internet addresses. komy allows this only if they are deleted within 7 days (Q-032). SRC-025 describes the platform's own deploy files for the hosted test copy: container output is kept until removal unless rotated; the settings say application logs are "kept 14 days by the host", though they hold internal ids only; firewall logging can record blocked visitors. Production hosting logs were not checked.
 Likelihood: high
 Impact: medium
-Treatment: proposed reduce: the CON-006 host criterion and 7-day deletion of every log komy can reach, checked in VER-002; not confirmed by komy; acceptance is the risk-owner's decision
+Treatment: proposed reduce: CON-006 and the PQ-54 answer, checked in VER-002; not confirmed by komy; acceptance is the risk-owner's decision
 Acceptance-owner: risk-owner
 Residual: yes
 
-## RISK-015 - Publishing access to the public blog site is shared or taken over
+## RISK-015 - Publishing access is taken over
 Owning-gate: 2
 Links: BR-003
 Verification: VER-003
-Statement: Whoever holds komy's publishing access to the public blog site can publish to the public under the platform's name. Only komy holds access, with a password plus an authenticator code (Q-042); losing or leaking both would let someone else publish.
+Statement: Whoever holds komy's back-office access can publish to the public under the platform's name. The pages reuse komy's existing back-office sign-in with its second factor (Q-042, Q-052), so this risk is the same as the existing back-office risk, now with a public effect.
 Likelihood: low
 Impact: high
-Treatment: proposed reduce: password plus authenticator code (Q-042), checked in VER-003; not confirmed by komy; acceptance is the risk-owner's decision
+Treatment: proposed reduce: the existing back-office sign-in and second factor, checked in VER-003; not confirmed by komy; acceptance is the risk-owner's decision
 Acceptance-owner: risk-owner
 Residual: yes
 
 ## RISK-016 - Content or visit counts are lost
 Owning-gate: 2
 Links: BR-001, FR-010
-Verification: VER-011
-Statement: The public blog site holds the only published copies of komy's articles, lessons, pictures and web approvals, and the visit counts the 3-month target reading depends on. A rebuild, a move or a fault could lose them, and komy works alone from a tablet.
-Likelihood: medium
+Verification: VER-015
+Statement: The platform holds the only copies of komy's articles, lessons, pictures and web approvals, and the visit counts the 3-month target reading depends on; if the platform's backups or restore drill leave the new content out, a fault could lose them.
+Likelihood: low
 Impact: high
-Treatment: proposed reduce: survival of a rebuild and a weekly backup (Q-046, NFR-005), checked in VER-015; not confirmed by komy; acceptance is the risk-owner's decision
+Treatment: proposed reduce: the platform's existing backups and restore drill, extended to the new content (NFR-005, VER-015); not confirmed by komy; acceptance is the risk-owner's decision
 Acceptance-owner: risk-owner
 Residual: yes
 
@@ -801,17 +812,6 @@ Treatment: proposed reduce: agreement confirmed at approval and automatic remova
 Acceptance-owner: risk-owner
 Residual: yes
 
-## RISK-018 - Copied tips drift from the SMS tips
-Owning-gate: 2
-Links: BR-005
-Verification: VER-008
-Statement: Before launch komy copies tips in by hand (Q-043); a tip later edited in the platform, for example for a safety reason, keeps its old text on the public blog site until komy copies it again.
-Likelihood: medium
-Impact: low
-Treatment: proposed accept: komy re-copies edited tips; not confirmed by komy; acceptance is the risk-owner's decision
-Acceptance-owner: risk-owner
-Residual: yes
-
 ## VER-001 - Public pages open without sign-in
 Owning-gate: 2
 Method: automated test: a client with no session requests the blog and academy lists and item pages; published items return, drafts do not, no sign-in redirect
@@ -820,50 +820,50 @@ Evidence-owner: tester (building team)
 
 ## VER-002 - No reader input, no cookies, nothing identifying kept
 Owning-gate: 2
-Method: inspection of every public blog and academy page for input fields; automated test of the NFR-003 scenario (no session, form-protection, messages or other site cookie on any reader response, and the publishing sign-in cookie only after komy signs in; stored addresses; count totals); inspection on day 8, for the scripted addresses, of container output, web-server and proxy logs, the host's firewall and other host logs, and what the hosting provider keeps (by the provider's documentation or support answer where the logs cannot be read); automated test that outside links send no referring page (FR-013); check that the platform's test copies hold made-up data only and no blog or academy content; automated test that published picture files carry no location data (FR-015); check that the privacy note (FR-014) is reachable from every page in both languages; inspection that the chosen host meets CON-006, by its settings or documentation
-Environment: test environment and the public blog site
+Method: inspection of every public blog and academy page for input fields; automated test of the NFR-003 scenario (no session, form-protection, messages or other site cookie on any reader response, and the publishing sign-in cookie only after komy signs in; stored addresses; count totals); inspection on day 8, for the scripted addresses, of container output, web-server and proxy logs, the host's firewall and other host logs, and what the hosting provider keeps (by the provider's documentation or support answer where the logs cannot be read); automated test that outside links send no referring page (FR-013); check that the platform's test copies hold made-up data only and no blog or academy content; automated test that published picture files carry no location data (FR-015); check that the privacy note (FR-014) is reachable from every blog and academy page in both languages; check that no event or access log entry records who read a page; inspection that the platform's host meets CON-006, by its settings or documentation
+Environment: test environment
 Evidence-owner: tester (building team)
 
 ## VER-003 - Unapproved, edited and withdrawn items are not public
 Owning-gate: 2
-Method: automated test covering draft, approved, edited-after-approval and withdrawn items, and tips withdrawn from the web; test that writing, approving and withdrawing need komy's password and a valid authenticator code, that a wrong code is refused, and that no other way exists
+Method: automated test covering draft, approved, edited-after-approval and withdrawn items, and tips withdrawn from the web; test that writing, approving and withdrawing are possible only for komy's account after its second factor, and that every other role is refused
 Environment: test environment with made-up content
 Evidence-owner: tester (building team)
 
 ## VER-004 - Content rules applied at approval
 Owning-gate: 2
-Method: automated test that approval needs the three-rule confirmation; manual review by komy of the first published items, and of any SMS tips shown on the web, against the tip rule, the no-building-measurements limit and the supplier limit
-Environment: test environment, then the public blog site
+Method: automated test that approval needs all four confirmations (content rule, no building measurements, no group-buying supplier including in videos, consent of recognisable people); manual review by komy of the first published items, and of any SMS tips shown on the web, against the tip rule, the no-building-measurements limit and the supplier limit
+Environment: test environment, then production after launch
 Evidence-owner: tester (building team); product-owner for the manual review
 
 ## VER-005 - Existing platform unchanged and build checks pass
 Owning-gate: 2
-Method: automated: the full existing test suite and build checks from base SHA caa931d8 run unchanged and pass; a comparison shows no change to existing tests, SMS texts or switches
+Method: automated: the full existing test suite and build checks from base SHA caa931d8 run unchanged and pass, with the no-fee and no-money-path checks also covering the new pages' code and templates; a comparison shows no change to existing tests, SMS texts, rules or switches, and no change to existing pages beyond the new tab (and any way in that PQ-55 allows)
 Environment: continuous test run on the execution repository
 Evidence-owner: tester (building team)
 
 ## VER-006 - Page weight measured
 Owning-gate: 2
 Method: measurement of first-load transferred bytes, with an empty cache, for the blog list, one article, the academy list, one written lesson and one video page without tapping play, including bytes from YouTube (expected 0), and an article with pictures; any page over 100 KB fails
-Environment: the public blog site
+Environment: test copy with made-up articles
 Evidence-owner: tester (building team)
 
 ## VER-007 - Tablet publishing check
 Owning-gate: 2
 Method: manual check: komy writes an item, adds a made-up test video, approves and withdraws them on a tablet
-Environment: the public blog site
+Environment: test copy with made-up articles
 Evidence-owner: product-owner
 
 ## VER-008 - SMS tips reuse and isolation
 Owning-gate: 2
-Method: automated test that only copied tips approved for the web appear in the web academy, and that the public blog site makes no connection to the platform; the existing SMS tips tests running unchanged; manual look by komy at how reused tips read on the web
+Method: automated test that web-approved tips, and no other tips, appear in the web academy with the SMS tips switch off and on, and that approving or withdrawing a tip for the web leaves its SMS approval unchanged; the existing SMS tips tests running unchanged; manual look by komy at how reused tips read on the web
 Environment: test environment
 Evidence-owner: tester (building team); product-owner for the manual look
 
 ## VER-009 - Scope boundary inspection
 Owning-gate: 2
 Method: inspection of the delivered pages and the packet: no farm-input form, plan, layout, drawing, dimension or building specification exists
-Environment: the public blog site and the execution packet
+Environment: test environment and the execution packet
 Evidence-owner: reviewer (building team)
 
 ## VER-010 - Language check
@@ -874,30 +874,31 @@ Evidence-owner: tester (building team)
 
 ## VER-011 - Visit counts and success target
 Owning-gate: 2
-Method: automated test that scripted visits produce matching per-page per-day counts and month totals, that every browser opening counts, reloads included, and that visits signed in as komy and search-engine robot requests are not counted; check that counts survive a rebuild (VER-015); after going public, komy reads each month's total across all pages against 100 visits for the first 3 months
-Environment: test environment; then the public blog site for 3 months after going public (after launch: Q-040)
+Method: automated test that scripted visits produce matching per-page per-day counts and month totals, that every browser opening counts, reloads and signed-in helpers included, and that visits signed in as komy and search-engine robot requests are not counted; check that counts survive a restore (VER-015); after going public, komy reads each month's total across all pages against 100 visits for the first 3 months
+Environment: test environment; then production for the first 3 months after the platform launches
 Evidence-owner: tester (building team); sponsor for the target reading
 
 ## VER-012 - Content wording and supplier check
 Owning-gate: 2
-Method: automated check that no published item names a supplier registered in group buying or states a komy fee, charge or subscription; automated test that an item naming a supplier on the back-office list cannot be approved (FR-016); any word-list check of content only if komy decides it (Q-037)
-Environment: test environment, then the public blog site
+Method: automated test that an article, lesson or tip whose text names a supplier registered in the platform's group buying cannot be approved, and that no published item states a komy fee, charge or subscription (FR-016); check that video approval needs komy's watched-for-suppliers confirmation; any word-list check of content only if komy decides it (Q-037)
+Environment: test environment, then production after launch
 Evidence-owner: tester (building team); product-owner for the manual check
 
-## VER-013 - Group-buying note check
+## VER-013 - Group-buying link and way-in check
 Owning-gate: 2
-Method: automated test that every public blog and academy page shows the plain-text "coming soon" note, in the page's language, with no link (Q-049); inspection that the public blog site has no test sign-in and no platform page
-Environment: test environment and the public blog site
+Method: automated test that every public blog and academy page links to group buying and that the link carries no reader-identifying value; check, to the PQ-55 answer, that a visitor who is not signed in can reach the blog and academy pages and which signed-in roles see the new tab
+Environment: test environment
 Evidence-owner: tester (building team); product-owner for the wording
 
 ## VER-014 - Video checks
 Owning-gate: 2
 Method: automated test that an added, unapproved video is not public and an approved one is; check that the FR-012 note shows above every video, in the page's language, before any tap; inspection that a video page makes no request to YouTube and sets no cookie or storage before play is tapped, and that the player loads after the tap; manual check by komy that each video plays and follows the content rules
-Environment: test environment and the public blog site
+Environment: test environment
 Evidence-owner: tester (building team); product-owner for the manual check
 
-## VER-015 - Rebuild and backup drill
+## VER-015 - Restore drill includes the new content
 Owning-gate: 2
-Method: restore drill: rebuild a copy of the public blog site holding made-up content from its latest backup and check that every item, web approval, the supplier list and the visit counts are back; check that backups run at least every 7 days and keep no reader address beyond 7 days
-Environment: a copy of the public blog site holding made-up content
+Method: the platform's existing restore drill (made-up data), extended so that blog and academy items, pictures, web approvals of tips and visit counts are checked after the restore; check that no backup keeps a reader address beyond 7 days
+Environment: the restore drill's throwaway databases with made-up data
 Evidence-owner: tester (building team)
+

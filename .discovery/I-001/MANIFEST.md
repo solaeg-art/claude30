@@ -123,6 +123,9 @@ Current-handoff: none
 | Q-050 | non-blocking | 2 | How is a pictured person's agreement recorded, given the public blog site holds no personal data? | data-owner | lead | Gate 2 | open | — | none |
 | Q-051 | non-blocking | 2 | Does the platform's existing privacy handling (rights requests, breach register) cover the public blog site and its 7-day logs? | data-owner | lead | Gate 2 | open | — | none |
 | Q-052 | blocking | 2 | Who runs the blog and academy (backups, updates, log deletion, host rules), and which change to the existing platform is allowed? | sponsor | lead | Gate 2 | answered | komy runs it as part of running the main platform (i run it). Allowed exception to 'no change to the existing platform': a new menu tab plus new blog and academy pages inside the platform; existing pages, texts and SMS rules stay as they are; existing tests unchanged unless the final packet allows a change. (Read back and confirmed 'correct'.) | komy; user-turn:2026-11-28/i run it, but i need the website to be linked to the main platform like adding new additional tab / option b / correct |
+| Q-053 | blocking | 2 | The platform's menu shows only to signed-in parties and the public front page has none. How does a reader who is not signed in reach the blog and academy? May the front page change for this, and which roles see the new tab? | product-owner | lead | Gate 2 | open | — | none |
+| Q-054 | blocking | 3 | If keeping reader addresses 7 days or less needs a platform-wide change to log settings, is that allowed? | data-owner | lead | before Gate 3 | open | — | none |
+| Q-055 | non-blocking | 2 | May komy prepare real articles and lessons before launch, and where are they kept until then? | product-owner | lead | Gate 2 | open | — | none |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |

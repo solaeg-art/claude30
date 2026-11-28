@@ -10,12 +10,12 @@
 Initiative: I-001
 Title: Farm planner, blog and academy add-on for Kenyan poultry farmers
 Created: 2026-11-27T17:52:59Z
-Status: requirements-review
-Current-owner: independent-challenger
+Status: requirements-approval
+Current-owner: human:komy (product-owner)
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: Requirements v011 frozen (sha256:859793a829779da58821b376ce561aa6c9ff2b7013b50011ee227adb26a72814) after the product owner's requested changes at approval (Q-065..Q-067); no blocking questions open → next: independent-challenger
+Latest-handoff: reviews/requirements-011.md PASS (F-001..F-054 closed; F-055 low, non-blocking: VER-013 lacks the Swahili 'coming soon' wording) → next: human:komy (product-owner)
 
 ## Profile
 Profile: standard
@@ -196,3 +196,4 @@ Coverage: not computed
 | 2026-11-28T16:24:07Z | requirements-review | requirements-approval | human:komy (product-owner) | reviews/requirements-010.md PASS (F-001..F-053 closed; F-054 low, non-blocking: tell komy Q-064(a) timing changed at read-back) |
 | 2026-11-28T16:29:29Z | requirements-approval | requirements-rework | business-analyst | Product owner requested one change before approving v010: FR-006 priority from should to must; all read-backs and other proposals confirmed (Q-065) — komy: "1-16 correct, removing a must, rest as proposed, standard confirmed" [user-turn:2026-11-28/1-16 correct, removing a must, rest as proposed, standard confirmed] |
 | 2026-11-28T21:18:37Z | requirements-rework | requirements-review | independent-challenger | Requirements v011 frozen (sha256:859793a829779da58821b376ce561aa6c9ff2b7013b50011ee227adb26a72814) after the product owner's requested changes at approval (Q-065..Q-067); no blocking questions open |
+| 2026-11-28T21:20:06Z | requirements-review | requirements-approval | human:komy (product-owner) | reviews/requirements-011.md PASS (F-001..F-054 closed; F-055 low, non-blocking: VER-013 lacks the Swahili 'coming soon' wording) |

@@ -1,184 +1,204 @@
 # Data and risk
 
-> Author: system designer. Data is modelled before storage. Risks that remain
-> after treatment are marked `Residual: yes` and must be accepted or refused
-> by the named human capacity through `pex.sh risk accept` before design
-> approval; agents never accept risk. Governing decisions: DEC-001 to
-> DEC-010 (decided). Requirement risks RISK-001 to RISK-019 keep their Gate 2
-> treatments; the risks below are new at design time.
+> Author: system designer. Design pass 002, reworking review design-001.
+> Data is modelled before storage. Risks that remain after treatment are
+> marked `Residual: yes` and must be accepted or refused by the named human
+> capacity through `pex.sh risk accept` before design approval; agents never
+> accept risk. Governing decisions: DEC-001 to DEC-010 (decided). Gate 2
+> risks RISK-001 to RISK-019 keep their treatments; the risks below are new
+> at design time. OPEN-1 to OPEN-4 are defined in `04-system-design.md` and
+> are komy's to decide.
 
 ## Data concepts and ownership
 | Concept | Identifier | Relationships and states | Source of truth | Owning capacity |
 | --- | --- | --- | --- | --- |
-| Item (article, lesson, video entry) | random id | kind; English and Swahili title and text (light marks, DEC-010), or for a video: YouTube video id, title, description, language; placement (blog, academy, both); states: draft, approved, withdrawn; approval cleared by any edit | Platform database | product-owner |
-| Picture | random id | belongs to one item; re-encoded bytes, format, width, height, byte size; no original kept | Platform database (DEC-007) | data-owner |
-| Approval record | random id | one per approval of an item or a tip's web approval; four confirmations, time, komy's account id; superseded by the next approval; cleared by edit | Platform database | product-owner |
-| Tip web approval | random id | links one existing SMS tip; stores the tip's change time at approval; states: web-approved, cleared (tip changed), withdrawn; the tip's SMS approval is never touched (DEC-002) | Platform database | product-owner |
-| Daily count | page key + day | page key is a list page, an item, or the privacy note; day in Africa/Nairobi; a number only | Platform database (DEC-003) | data-owner |
-| Launch-day setting | single record per copy | unset or a date; changed only by komy, audited (DEC-009) | Platform database of each copy | product-owner |
-| Fixed wordings catalogue | key + language | link wordings, video note, privacy note, labels, in English and Swahili (DEC-008) | Code | product-owner |
+| Item (article, lesson, video entry) | random id | kind; placement; English and Swahili titles and texts (DEC-010 marks), or video id, title, description, language; content fingerprint over everything readers see (pictures included under OPEN-3 "yes"); withdrawn flag; published when an approval's fingerprint equals the current one and it is not withdrawn | Platform database | product-owner |
+| Picture | random id | belongs to one item; re-encoded bytes, format, size, caption per language; no original kept | Platform database (DEC-007) | data-owner |
+| Approval record | random id | one per approval of an item; four confirmations, fingerprint approved, time, komy's account id | Platform database | product-owner |
+| Web-tip approval | random id | links one existing SMS tip; four confirmations; fingerprint of the tip's two texts at approval; withdrawn flag; shown only while the fingerprint still matches (DEC-002) | Platform database | product-owner |
+| Daily count | page key + day | page key is a list, an item or the privacy note; Africa/Nairobi day; a number only | Platform database (DEC-003) | data-owner |
+| Launch-day setting | one record per copy | unset or a date; komy only, audited (DEC-009) | Each copy's database | product-owner |
+| Recorded launch date for seeds | code constant | empty until launch; filled by a release after launch (ADR-009) | Code | product-owner |
+| Fixed wordings catalogue | key + language | link wordings, video note, privacy note, labels (DEC-008); approval step OPEN-4 | Code | product-owner |
 | Supplier names (read, not stored) | existing party id | current supplier parties' organisation and contact names; read at approval, shown to komy only | Existing parties records | data-owner |
-| Audit events | existing | content actions write existing event-log entries with record ids only | Existing event log | data-owner |
+| Audit events and alert emails | existing | content actions write events with record ids; withdrawals and deletions also send komy the existing alert email with item code and title | Existing event log; komy's mailbox | data-owner |
 
 ## Classification, purpose and access
 | Concept | Classification | Purpose | Access |
 | --- | --- | --- | --- |
-| Published items and their pictures | Public | Reading | Anyone, after approval and, on production, from launch day |
-| Drafts, withdrawn items, approval records | Internal | Writing and accountability | komy only, through the back office |
-| Pictures of recognisable people | Personal data (CON-004), published only with agreement confirmed (FR-015) | Illustration | Public once approved; komy otherwise |
-| Supplier names | Possibly personal data (CON-004) | Approval check | Shown to komy at approval; never published or copied into content tables |
-| Daily counts | Anonymous aggregate, not personal data | Success target | komy in the back office |
-| Reader addresses | Personal data | None stored by the platform; only transient in memory to serve the request | Not written to any log we control (DEC-005) |
+| Published items and their pictures | Public | Reading | Anyone; pictures only under the "Picture access" rule |
+| Drafts, withdrawn or cleared items, their pictures, approval records | Internal | Writing and accountability | komy only |
+| Pictures of recognisable people | Personal data (CON-004), public only after a consent confirmation that covered the picture (FR-015, fingerprint) | Illustration | As above |
+| Supplier names | Possibly personal data (CON-004) | Approval check | komy at approval; never published or copied into content tables |
+| Daily counts | Anonymous aggregate | Success target | komy |
+| Reader addresses | Personal data | None stored by the platform | Only transiently in memory and in time-limited logs (ADR-005) |
 
 ## Retention, residency and deletion
-- Items, pictures, approval records, tip web approvals: kept while the
-  pages run; komy can delete a picture or draft; withdrawn items are kept
-  for the record. Deleting a picture removes its row at once; it then
-  remains only in database backups for up to the existing 30-day backup
-  window (RISK-105).
-- Daily counts: kept for the life of the pages (anonymous).
-- Reader addresses: written nowhere we control (DEC-005, ADR-005); every log
-  store we control keeps at most 6 days as a backstop; proof is VER-002's
-  day-8 inspection and VER-104's build test. The hosting company's own logs
-  follow its period, disclosed in the privacy note (FR-014, VER-016).
+- Items, pictures, approval records, web-tip approvals: kept while the
+  pages run; komy can delete drafts and pictures; withdrawn items are kept
+  for the record. A deleted picture remains in database backups for up to
+  the existing 30-day window (RISK-105).
+- Daily counts: kept for the life of the pages.
+- Reader addresses: not written on purpose by anything we control; every
+  log store we control is time-limited so that nothing in it is older than
+  6 days (ADR-005: journald for container output, 5-day journal retention
+  with daily files and a daily vacuum, firewall logging off, daily rotation
+  of any text log files, snapshots 7 days or less). Proof: VER-104 (the
+  limit is configured and the oldest-entry status is within 6 days) and
+  VER-002's day-8 inspection. The hosting company's own logs follow its own
+  period, disclosed in the privacy note (FR-014, VER-016).
 - Residency: wherever the platform database runs; "Kenya for production"
-  (SRC-031); the host itself is not chosen here (CON-006).
-- Audit events: existing retention rules of the event log.
+  (SRC-031); the host is not chosen here (CON-006).
+- Audit events: existing event-log retention.
 
 ## Lineage and quality
 - Content comes only from komy's typing or upload in the back office; real
-  content enters production only from launch day (Q-055).
-- Quality rules enforced at approval: both languages present (FR-007), no
-  current supplier name in title, texts or link text (FR-016), four
-  confirmations (FR-005), page weight within budget (VER-102); edits clear
-  approval (FR-004).
-- Pictures are derived from the upload by re-encoding; the original is never
-  kept, so no metadata lineage survives (FR-015).
-- Tip texts are read from the existing tips table; the web copy is derived at
-  display time by removing the exact stop line; a tip change clears the web
-  approval (DEC-002).
-- Counts are derived from served requests only; robot and komy requests are
-  excluded; reconciliation: VER-011's scripted visits.
+  content enters production only at launch (Q-055).
+- Item approval rules: fingerprint unchanged since the approval page was
+  opened; both languages for written items (FR-007); supplier check on the
+  fields listed in "Approval and publication" (FR-016); four confirmations
+  (FR-005); page weight within budget (VER-102).
+- Web-tip approval rules (F-001): both web texts non-empty; supplier check
+  on both web texts as shown; four confirmations; tip-text fingerprint
+  unchanged since the page was opened.
+- Pictures are derived by re-encoding; the original is never stored, so no
+  metadata survives (FR-015).
+- Web-tip texts are derived at display time by removing the exact stop line;
+  a change of either tip text clears the web approval through the
+  fingerprint (DEC-002).
+- Counts come from served requests only; robots and komy excluded;
+  reconciliation by VER-011's scripted visits.
 
 ## Backup, restore and recovery
-All new data lives in the existing platform database (DEC-007), so the
-existing backups (recovery point 1 hour, 30-day window, recovery time 12
-hours; targets, production drill waiting for LP-11) and the quarterly
-restore drill cover it (SRC-032, SRC-045). The drill is extended to check
-items, pictures, approval records, tip web approvals, counts and the
-launch-day setting after restore (VER-015). Counts and approvals made after
-the restore point are lost with the rest of the platform's data (komy
-re-approves; missing count hours are a known gap). The database holds no
-reader address, so no backup can keep one beyond 7 days (NFR-005); server
-disk snapshots that copy log files must also be kept 7 days or less or
-exclude logs (ADR-005).
+All new data lives in the existing platform database (DEC-007), covered by
+the existing backups (recovery point 1 hour, 30-day window, recovery time
+12 hours; targets, production drill waiting for LP-11) and the quarterly
+restore drill (SRC-032, SRC-045). The drill is extended to check items,
+pictures, approvals, web-tip approvals, counts and the launch-day setting
+after restore (VER-015). A restore loses everything after the restore
+point, including withdrawals, approval clearings, web-tip withdrawals and
+picture deletions, which could make a withdrawn item public again (F-008).
+Treatment: each of those actions sends komy the existing alert email; the
+restore runbook gains a step, before the web process starts, in which komy
+re-applies every withdrawal and deletion e-mailed after the restore point
+(VER-107); residual part RISK-108. The database holds no reader address, so
+no database backup keeps one (NFR-005); server disk snapshots that copy log
+files are kept 7 days or less or not used (ADR-005).
 
 ## Migration and reconciliation
-No existing data moves. New tables are added by additive migrations; the
-existing tips table is not altered (CON-001). Real content is entered by
-hand at launch from komy's own device (Q-055); nothing is imported.
-Reconciliation: after launch-day entry komy reviews each item's public page
-(VER-004 manual review). Irreversible: none; reversing the migrations deletes
-new data, so a backup is taken first.
+No existing data moves. New tables by additive migrations; the tips table
+is not altered (CON-001). Real content is entered by hand at launch
+(Q-055). Reconciliation: after launch-day entry komy reviews each item's
+public page (VER-004). After a restore: the re-application step above.
+Irreversible: none; reversing migrations deletes new data, so a backup is
+taken first.
 
 ## Database selection
 Access patterns: small reads of published items per page view; one upsert
-per counted view; rare writes by komy; picture bytes read per picture
-request; strong consistency needed so edits and withdrawals take effect on
-the next request. Chosen: the existing PostgreSQL database (governing
-DEC-007 for pictures, DEC-003 for counts, DEC-001 for content).
-Alternatives compared: a file or object store for pictures (DEC-007 Option
-B; rejected: needs a separate backup and restore step, can disagree with the
-database after a restore, and needs a storage provider on a host not yet
-chosen); a separate database for counts (rejected: second backup, no
-benefit at this volume). Migration and exit cost: pictures can be exported
-from the database to files or object storage with a one-off script (about a
-day of work); content tables export to any later tool with the same effort.
+per counted view; rare writes by komy; picture bytes per picture request;
+strong consistency so edits and withdrawals take effect on the next
+request. Chosen: the existing PostgreSQL database (governing DEC-007 for
+pictures, DEC-003 for counts, DEC-001 for content). Alternatives compared:
+a file or object store for pictures (DEC-007 Option B; rejected: separate
+backup and restore step, can disagree with the database after a restore,
+needs a storage provider on a host not yet chosen); a separate database for
+counts (rejected: second backup, no benefit at this volume). Migration and
+exit cost: pictures export to files or object storage with a one-off script
+(about a day); content tables export to any later tool with similar effort.
 
 ## Threat analysis
 | Asset | Threat | Entry point | Control |
 | --- | --- | --- | --- |
-| Publishing power | Account takeover (RISK-015) | TB-B | Existing phone code plus authenticator; komy-only policy checks; refusals logged |
-| Readers' browsers | Script injected through content | Item text, link addresses | Renderer escapes everything except the agreed marks; links limited to http and https; the reader layout carries no script (ADR-010) |
-| Web process | Crafted image (decompression bomb, parser flaw) | TB-C | Upload size cap, pixel cap, format allow-list, only komy can upload, Pillow kept current (RISK-103) |
-| Unpublished content | Enumeration of item ids | TB-A | Random ids; unpublished and missing ids give the same "not found" |
-| Readers' privacy | Cookies or identifiers set on reader responses | TB-A | Reader layout has no form and no CSRF token; no session writes; tests on every reader response (SPIKE-004, VER-002) |
-| Readers' privacy | Player loads before tap | TB-D | No YouTube address in the first page at all (ADR-004, VER-014) |
-| Readers' privacy | Logs keep addresses | Logs | ADR-005; VER-104; day-8 inspection (VER-002) |
-| Availability | Flood of requests | TB-A | Existing front door; capacity headroom; counting is one statement |
+| Publishing power | Account takeover (RISK-015) | TB-B | Existing phone code plus authenticator; komy-only checks; refusals logged |
+| Publishing integrity | An unseen change approved (second tab, race) | TB-B | Approval bound to the fingerprint shown (F-011) |
+| Readers' browsers | Script injected through content | Item text, link addresses | Renderer escapes everything except the agreed marks; links limited to http and https; no script in the reader layout (ADR-010) |
+| Web process | Crafted image or memory exhaustion | TB-C | 15 MB cap in the upload handler, pixel caps, reduced-size decoding, format allow-list, komy-only uploads, Pillow kept current (RISK-103) |
+| Unpublished content and pictures | Enumeration or direct picture addresses | TB-A | Random ids; "Picture access" rule; everything not published answers like a missing address (VER-106) |
+| Readers' privacy | Cookies or records naming a signed-in reader | TB-A | Reader layout without forms or CSRF token; reader views write no session, event or access entry (F-010); tests (SPIKE-004, VER-002) |
+| Readers' privacy | Player loads before tap | TB-D | Nothing from YouTube in the first page (ADR-004, VER-014) |
+| Readers' privacy | Logs keep addresses beyond 7 days | Logs | Time-limited retention (ADR-005), VER-104, day-8 inspection (VER-002) |
+| Withdrawal | Restore republishes withdrawn items | Restore | Alert email record and re-application step (VER-107, RISK-108) |
+| Availability | Flood of requests | TB-A | Existing front door; headroom; one upsert per view |
 
 ## Abuse cases
 | Abuse | Control |
 | --- | --- |
-| Inflating the visit count with scripted requests that look like browsers | Accepted in RISK-005 (Gate 2); robot list removes honest robots |
-| Using an outside link to learn which article a reader read | No referrer sent (FR-013) |
-| Getting a supplier promoted by writing its name slightly differently | komy's confirmation and watching (FR-005); RISK-008 stays |
-| Using a picture to publish a person without agreement | Confirmation at approval (FR-005); RISK-017 stays |
-| Reporting a fake "TIPS OFF" from the web | The stop line is not shown on the web (ADR-002) |
-| Leaving a copy on old wording to mislead testers | Launch-day setting check in each copy's setup (VER-103) |
+| Inflating the visit count with scripted browser-like requests | Accepted in RISK-005 (Gate 2); robot list removes honest robots |
+| Learning which article a reader read through an outside link | No referrer (FR-013) |
+| Naming a supplier in a web tip, a caption or a link address | Supplier check on those fields (F-001) |
+| Naming a supplier with a spelling variant | komy's confirmation (FR-005); RISK-008 stays |
+| Adding a person's picture to an already approved item | Picture changes alter the fingerprint (OPEN-3 "yes") or the picture stays unpublished (OPEN-3 "no"); never public without a covering confirmation |
+| Reaching a withdrawn person's picture by its address | "Picture access" rule (VER-106) |
+| Sending "TIPS OFF" from the web | The stop line is not shown (ADR-002) |
 
 ## Privacy
-Personal data involved stays within CON-004's list: pictures of people who
-agreed; reader addresses only transiently and in the host's own logs;
-komy's existing account; supplier names read at approval. The pages store
-no reader address and no record of who read what (BR-002). Agreement is
-recorded only as komy's confirmation on the approval record; no name of the
-person pictured is stored (within CON-004; Q-050 remains open with the
-data-owner). Subject requests: a person who withdraws agreement asks komy by
-the existing route; komy deletes the picture at once (backups keep it up to
-30 days, RISK-105); whether the platform's rights-request and breach
-procedures formally cover these pages stays open as Q-051 (non-blocking,
-data-owner). The privacy note (FR-014) states the 7-day limit, no cookies
-for readers not signed in, YouTube's own cookies after a tap, and the
-host's period or Q-061's sentence.
+Personal data stays within CON-004's list: pictures of people who agreed;
+reader addresses only transiently and in time-limited logs, and in the
+host's own logs; komy's existing account; supplier names read at approval.
+The pages store no reader address and no record of who read what (BR-002;
+F-010 rules). Agreement is recorded only as komy's confirmation on the
+approval record, covering the pictures in the approved fingerprint; no name
+of the person pictured is stored (Q-050 remains open with the data-owner).
+A person who withdraws agreement asks komy by the existing route; komy
+deletes the picture at once (backups keep it up to 30 days, RISK-105).
+Whether the platform's rights-request and breach procedures formally cover
+these pages stays open as Q-051 (non-blocking, data-owner).
 
 ## Compliance
 Not applicable: the initiative's data handling policy lists no compliance
 frameworks (MANIFEST "Compliance-frameworks: none"). The privacy promises
-above come from the approved requirements, not from a named framework; if the
-data-owner wants a legal check of the privacy note, that is a specialist
-consultation the lead can request.
+come from the approved requirements; a legal check of the privacy note
+would be a specialist consultation the lead can request.
 
 ## Failure modes
 | Failure | Detection | Impact | Recovery |
 | --- | --- | --- | --- |
-| Counting stops | Counts flat in the back office | Days missing for the target | Fix and redeploy; komy judges on counted days |
-| YouTube refuses embeds | VER-014, komy's check, reader reports | Videos do not play | Superseding DEC for link-out (DEC-004 Option C) |
-| A log store starts keeping addresses | Day-8 inspection, VER-104 | Promise broken (RISK-013) | Fix setting; delete the files; record under the breach runbook if needed |
-| Pillow flaw announced | Dependency advisories | Upload path exposed to komy's files only | Update the dependency |
-| Launch-day setting not set | Wording check per copy (VER-103) | Wrong wording; production pages hidden | komy sets it from the tablet |
+| Counter writes fail | Warning log line; zero-count day marked on the counts page (F-012) | Days missing for the target | Fix and redeploy; komy judges on counted days |
+| YouTube refuses embeds | VER-014, komy's check | Videos do not play | Superseding DEC for link-out |
+| Journal retention stops working | Oldest-entry status over 6 days (VER-104), day-8 inspection | 7-day promise broken (RISK-013) | Fix the timer or settings; vacuum; record under the breach runbook if needed |
+| Pillow flaw announced | Dependency advisories | Upload path, komy-only | Update the dependency |
+| Launch-day setting missing or wrong | VER-103 wording check per copy | Wrong wording | komy or the copy's operator sets it |
+| Restore republishes withdrawn items | Restore runbook step | Harmful item public again | Re-application from alert emails (VER-107) |
 | Sign-in codes stop (RISK-019) | komy cannot sign in | Publishing and withdrawal wait | FR-017 guide |
+
+## Effect of OPEN-2 on RISK-005 and VER-011 (F-015)
+If the play step counts (OPEN-2 "yes"), a reader who opens a video page and
+taps play adds 2 visits to that item, so the monthly total overstates
+readers more than RISK-005 says; the sponsor reads the target knowing this.
+VER-011's scripted expectation is then "one per page opening plus one per
+play step"; if it does not count, "one per page opening; play steps add
+nothing". The building team implements whichever komy decides at Q-070.
 
 ## RISK-101 - YouTube changes or refuses the privacy-enhanced embed
 Owning-gate: 4
 Links: FR-011, FR-012
 Verification: VER-014
-Statement: YouTube reportedly refuses embeds that send no referrer (SRC-044, low); the iframe therefore sends the site origin, which tells YouTube the site before play even starts once the reader taps; youtube-nocookie storage after play is unverified; YouTube may change embed rules again and stop videos playing.
+Statement: YouTube reportedly refuses embeds that send no referrer (SRC-044, low); the iframe therefore sends the site origin after the tap; storage by the nocookie player after play is unverified; YouTube may change embed rules again and stop videos playing.
 Likelihood: medium
 Impact: medium
 Treatment: reduce: origin-only referrer on the iframe only, tested in SPIKE-001; fallback is DEC-004 Option C through a superseding DEC
 Acceptance-owner: risk-owner
 Residual: yes
 
-## RISK-102 - A log store on the unknown production host keeps reader addresses
+## RISK-102 - A log store we control keeps reader addresses beyond 7 days
 Owning-gate: 4
 Links: BR-002, CON-006
 Verification: VER-002, VER-104
-Statement: ADR-005 relies on no component we control writing client addresses; the production host is unknown, and its default agents, firewall or snapshot settings may write or copy addresses beyond 7 days.
+Statement: Caddy and gunicorn runtime and error output can carry client addresses even without access logs (SRC-025), so the 7-day promise rests on time-limited retention; the journal settings or the daily vacuum could stop working, or the unknown production host may not offer time-limited retention of application output.
 Likelihood: medium
 Impact: medium
-Treatment: reduce: host requirements listed in Deployment, build test VER-104, day-8 inspection on the production host before launch (VER-002)
+Treatment: reduce: journald log driver with 5-day retention, daily files and a daily vacuum timer, firewall logging off, oldest-entry status checked by VER-104 and the day-8 inspection; a host without time-limited retention is not chosen (Deployment)
 Acceptance-owner: risk-owner
 Residual: yes
 
-## RISK-103 - A crafted image exploits the image library
+## RISK-103 - A crafted image exploits the image library or exhausts memory
 Owning-gate: 4
 Links: FR-015
 Verification: VER-002
-Statement: Image libraries have had security flaws triggered by crafted files; the upload path is the first place the platform parses binary files.
+Statement: Image libraries have had flaws triggered by crafted files, and large images can exhaust a worker's memory; the upload path is the platform's first parser of binary files.
 Likelihood: low
 Impact: medium
-Treatment: reduce: only komy can upload, size and pixel caps, format allow-list, dependency kept current
+Treatment: reduce: komy-only uploads, 15 MB cap in the upload handler, pixel caps, reduced-size decoding, format allow-list, dependency kept current; SPIKE-002 measures peak memory
 Acceptance-owner: risk-owner
 Residual: yes
 
@@ -186,10 +206,10 @@ Residual: yes
 Owning-gate: 4
 Links: FR-009, BR-001
 Verification: VER-103
-Statement: With DEC-009 Option B each copy needs the setting; a copy rebuilt or forgotten after launch shows "Group buying coming soon", breaking FR-009's "every copy"; on production, a missing setting keeps the pages hidden.
+Statement: Each running copy needs the setting; after launch, a running test copy that nobody updates keeps showing "Group buying coming soon" until its operator sets the date, breaking FR-009's "every copy"; rebuilt copies are covered once the recorded launch date is released.
 Likelihood: medium
 Impact: low
-Treatment: reduce: launch checklist step for production, setup step in every test-copy runbook and seed command, VER-103 check per copy
+Treatment: reduce: seeds leave it unset before launch; on launch day komy sets production; within a day the building team releases the recorded launch date for seeds and the operator of each running test copy sets it (komy from the tablet where komy can sign in); VER-103 checks each copy after launch
 Acceptance-owner: risk-owner
 Residual: yes
 
@@ -197,10 +217,10 @@ Residual: yes
 Owning-gate: 4
 Links: FR-015, BR-002
 Verification: VER-015
-Statement: If a pictured person withdraws agreement, komy deletes the picture at once, but the existing point-in-time backups keep it for up to the 30-day window and a restore could bring it back.
+Statement: If a pictured person withdraws agreement, komy deletes the picture at once, but point-in-time backups keep it for up to the 30-day window and a restore could bring it back.
 Likelihood: low
 Impact: low
-Treatment: reduce: after any restore, komy re-checks pictures deleted after the restore point (restore runbook step); otherwise accept
+Treatment: reduce: the deletion sends komy an alert email and the restore step re-applies it (VER-107); otherwise accept
 Acceptance-owner: risk-owner
 Residual: yes
 
@@ -208,28 +228,39 @@ Residual: yes
 Owning-gate: 4
 Links: FR-008
 Verification: VER-008
-Statement: The stop line is removed only when it matches exactly; a tip with a variant ending would show it on the web.
+Statement: The stop line is removed only on an exact match; a variant ending would show on the web.
 Likelihood: low
 Impact: low
-Treatment: reduce: the existing tip rule already refuses SMS approval unless the text ends with the exact line (SRC-020); komy sees the web rendering before web approval
+Treatment: reduce: the existing tip rule refuses SMS approval unless the text ends with the exact line (SRC-020); komy sees the web text before web approval
 Acceptance-owner: risk-owner
 Residual: no
 
-## RISK-107 - A cookie leaks onto reader responses through shared code
+## RISK-107 - A cookie or a record naming a reader leaks through shared code
 Owning-gate: 4
 Links: FR-003, BR-002
 Verification: VER-002
-Statement: Shared middleware, the signed-in layout's forms or a message added by shared code could set a session, form-protection or messages cookie on a reader response.
+Statement: Shared middleware, the signed-in layout's forms, a message, a role check that logs a refusal, or an event call could set a cookie on a reader response or store a record linking a party to a page read.
 Likelihood: medium
 Impact: medium
-Treatment: reduce: reader layout without forms or CSRF token, no session writes in reader views, automated test on every reader address (SPIKE-004, VER-002)
+Treatment: reduce: reader layout without forms or CSRF token; reader views make no session writes, no policy role checks and no event calls (F-010); automated tests on every reader address, signed out and signed in (SPIKE-004, VER-002)
 Acceptance-owner: risk-owner
 Residual: no
+
+## RISK-108 - A restore makes a withdrawn item public again
+Owning-gate: 4
+Links: FR-006, BR-003
+Verification: VER-107
+Statement: A restore to up to 1 hour earlier undoes withdrawals, approval clearings and deletions made after the restore point; if komy misses an alert email or the step is skipped, a wrong or harmful item is public again.
+Likelihood: low
+Impact: medium
+Treatment: reduce: alert email on every withdrawal, clearing and deletion; restore runbook step to re-apply them before the web process starts; drill check (VER-107)
+Acceptance-owner: risk-owner
+Residual: yes
 
 ## VER-101 - Swahili "coming soon" wording on every copy (F-055)
 Owning-gate: 4
 Links: FR-009
-Method: automated test that, before the launch-day setting's date, every reader page in Swahili shows the group-buying link as "Ununuzi wa pamoja unakuja hivi karibuni", and from that date as "Jiunge na ununuzi wa pamoja"; English "Group buying coming soon" and "Join group buying" likewise; carries review finding F-055, which VER-013 omits
+Method: automated test that, before the launch-day setting's date, every reader page in Swahili shows the group-buying link as "Ununuzi wa pamoja unakuja hivi karibuni", and from that date "Jiunge na ununuzi wa pamoja"; English "Group buying coming soon" and "Join group buying" likewise; carries review finding F-055, which VER-013 omits
 Environment: test environment
 Evidence-owner: tester (building team); product-owner for the wording
 
@@ -240,16 +271,44 @@ Method: automated test that approval of an item whose page (HTML plus pictures, 
 Environment: test environment
 Evidence-owner: tester (building team)
 
-## VER-103 - Launch-day setting drives wording and production visibility
+## VER-103 - Launch-day setting drives the wording on every copy
 Owning-gate: 4
 Links: FR-009, BR-001
-Method: automated test with a controlled clock: unset or future date shows "coming soon" wordings; from the date shows "Join" wordings; with production settings, reader pages answer not found until the date; only komy can change the setting and each change writes an audit event; checklist item in every copy's setup runbook
-Environment: test environment; each copy's setup
+Method: automated test with a controlled clock: unset or a future date shows the coming-soon wordings; from the date, the Join wordings; only komy can change the setting and each change writes an event; the seed leaves it unset while the recorded launch date is empty and sets it from that date once released; after launch, a recorded check on each running copy that it shows the Join wordings; if OPEN-1 is decided "hide", also that production reader pages answer not found until the date
+Environment: test environment; each running copy after launch
 Evidence-owner: tester (building team); product-owner for production
 
-## VER-104 - No log format we control includes the client address
+## VER-104 - Log retention we control is time-limited and configured
 Owning-gate: 4
 Links: CON-006
-Method: build test that the Django logging settings, the Caddyfile, the gunicorn command and the deploy files contain no access log or format field for the client address, and that container log retention and firewall logging settings in the deploy files meet ADR-005
-Environment: continuous test run on the execution repository
+Method: build test that the deploy files set the journald log driver for every service, that the host setup installs the journal drop-in (5-day retention, daily files) and the daily vacuum timer, that firewall logging is switched off, and that no access log or client-address field is configured in Caddy, gunicorn or Django logging; setup check on each copy we run that the oldest-entry status is within 6 days; SPIKE-003's inventory, including Caddy and gunicorn error output, recorded as evidence
+Environment: continuous test run on the execution repository; each copy's setup
+Evidence-owner: tester (building team); data-owner for production
+
+## VER-105 - List pages stay within the page budget
+Owning-gate: 4
+Links: NFR-001
+Method: automated measurement of the blog list and academy list pages with more than 10 published items whose titles and summaries are at their maximum lengths, in both languages: 10 entries per page, no pictures, each page under 100 KB
+Environment: test copy with made-up items
+Evidence-owner: tester (building team)
+
+## VER-106 - Pictures are reachable only while their item is published
+Owning-gate: 4
+Links: FR-004, FR-015
+Method: automated test that a picture address answers like a missing address for a draft item, a withdrawn item, an item whose approval was cleared, a deleted picture, a picture not in the item's approved fingerprint and an unknown id, and returns the picture for a published item; with no cookie set
+Environment: test environment
+Evidence-owner: tester (building team)
+
+## VER-107 - Restore re-applies withdrawals and deletions
+Owning-gate: 4
+Links: FR-006
+Method: restore drill extension: withdraw an item, clear an approval, withdraw a web tip and delete a picture after the restore point; restore; check that each action produced an alert email and that, after the runbook step, none of them is public
+Environment: restore drill throwaway databases with made-up data
+Evidence-owner: tester (building team)
+
+## VER-108 - Approval binds to what komy saw
+Owning-gate: 4
+Links: FR-004, FR-005
+Method: automated test that approval is refused when the item's fingerprint changed after the approval page was opened; that any text, video field or placement change takes an approved item off the public pages; under OPEN-3 "yes", that adding, replacing or removing a picture does too (under "no", that a newly added picture is not served until a new approval); and that changing a tip's text clears its web approval while an SMS approval action does not
+Environment: test environment
 Evidence-owner: tester (building team)

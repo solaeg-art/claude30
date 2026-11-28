@@ -1,27 +1,39 @@
 # System design
 
-> Author: system designer. Design follows approved requirements v011
+> Author: system designer. Design pass 002, reworking review design-001
+> (F-001 to F-016, see "Rework of review design-001" at the end). Follows
+> approved requirements v011
 > (sha256:859793a829779da58821b376ce561aa6c9ff2b7013b50011ee227adb26a72814)
-> and the decided records DEC-001 to DEC-010 (all decided by komy,
-> 2026-11-28). It never fills a human decision. Repository facts are from the
-> execution repository at base SHA caa931d839459d1e98657627053669b0752766c0
-> (SRC-045, and the designer's own `git show` reads). Diagrams: mermaid. ADRs
-> are in `drafts/adr/`. No production host is chosen: CON-006 keeps it
-> `unknown`; the design states what any host must provide.
+> and the decided records DEC-001 to DEC-010. It never fills a human
+> decision. Repository facts are from the execution repository at base SHA
+> caa931d839459d1e98657627053669b0752766c0 (SRC-025, SRC-045 and the
+> designer's own `git show` reads). Diagrams: mermaid. ADRs are in the `adr/`
+> folder beside this file. No production host is chosen (CON-006); the
+> design states what any host must provide.
 >
-> Names used below: "reader pages" are the new public blog and academy pages;
+> Names: "reader pages" are the new public blog and academy pages;
 > "content back office" is the new part of komy's back office; "item" is a
-> blog article, written lesson, training video entry, or web-approved tip.
+> blog article, written lesson or training video entry; "web tip" is an SMS
+> tip approved for the web.
+>
+> **Open for komy (not decided by this design).** OPEN-1 (Q-070, F-004):
+> whether production hides reader pages until launch day. OPEN-2 (Q-070,
+> F-015): whether the play step counts as a page opening. OPEN-3 (F-003):
+> whether adding, replacing or removing a picture, or changing a video's
+> fields or the placement, clears approval; this design proposes "yes" as
+> the safe default. OPEN-4 (F-013): how komy approves the fixed reader
+> wordings held in code. Where the design depends on one, it says so and
+> shows both outcomes.
 
 ## System context
 Actors: readers in Kenya who are not signed in; signed-in parties (helper,
 supplier, pickup agrovet); komy (sole writer, approver and operator);
-search-engine robots. External systems: YouTube (video host, reached only by
-the reader's browser after a tap, CON-005); outside websites linked from
-content (reached only by the reader's browser, with no referring page,
-FR-013); the SMS aggregator that delivers komy's sign-in code (existing,
-unchanged); the hosting company (unknown, CON-006). The boundary is the
-existing platform: one website, one database, one container image
+search-engine robots. External systems: YouTube (reached only by the
+reader's browser after a tap, CON-005); outside websites linked from content
+(reached only by the reader's browser, with no referring page, FR-013); the
+SMS aggregator that delivers komy's sign-in code and the existing alert
+channels (unchanged); the hosting company (unknown, CON-006). The boundary
+is the existing platform: one website, one database, one container image
 (DEC-001, ADR-001).
 
 ```mermaid
@@ -32,215 +44,332 @@ flowchart LR
   B[Search-engine robot] -->|HTTPS, not counted| P
   subgraph P[Existing platform - one website]
     LP[Reader pages /learn/sw/ and /learn/en/]
-    CB[Content back office under /komy/]
+    CB[Content back office, komy only]
     EX[Existing pages, SMS tips, group buying - unchanged]
     DB[(PostgreSQL - existing database)]
     LP --> DB
     CB --> DB
     EX --> DB
   end
+  CB -.->|existing alert email: withdrawals and deletions| KM[komy's mailbox]
   R -.->|only after tapping play| YT[YouTube privacy-enhanced player]
   R -.->|outside link, no referrer| OW[Outside websites]
   H[Hosting company - unknown] --- P
 ```
 
 ## Containers and boundaries
-No new deployable unit. The existing units keep their roles (compose.yaml at
-caa931d8): Caddy front door, the `web` process (gunicorn, Django), the
-`worker` process, PostgreSQL.
+No new deployable unit. Existing units keep their roles: Caddy front door,
+the `web` process (gunicorn, Django), the `worker` process, PostgreSQL.
 
 | Unit | New responsibility | Owner |
 | --- | --- | --- |
-| New content module (a new Django app inside the platform, separate from the existing academy app, ADR-001) | Items, pictures, web approvals of tips, approval confirmations, daily counts, launch-day setting, reader pages, content back-office pages, text renderer, picture processing | Building team builds; komy operates |
-| Existing academy app (SMS tips) | None: read-only use of tip texts and their "changed" time; its tables, rules and tests stay unchanged (CON-001, ADR-002) | Unchanged |
-| Existing parties app | None: a read-only service call returns current group-buying supplier names for the approval check (FR-016) | Unchanged except one read function if none exists; build check `unscoped_reads` must keep passing |
-| Existing web app | One new menu tab in `_nav.html` for every signed-in role; one "Learn" link in the front page's section bar (CON-001 exceptions, Q-052, Q-053) | Building team |
-| Deploy files and host settings | Log settings change allowed by Q-054 (ADR-005) | Building team; komy as operator |
+| New content module (a new Django app inside the platform, separate from the existing academy app, ADR-001) | Items, pictures, approvals, web-tip approvals, daily counts, launch-day setting, reader pages, content back-office pages, text renderer, picture processing | Building team builds; komy operates |
+| Existing academy app (SMS tips) | None: read-only use of tip texts; its tables, rules and tests stay unchanged (CON-001, ADR-002) | Unchanged |
+| Existing parties app | None: supplier names are read through a read-only query of supplier parties (see "Existing logging and access rules") | Unchanged |
+| Existing web app | A new tab in the main menu for every signed-in role, and a "Learn" link in the public front page's section bar (CON-001 exceptions, Q-052, Q-053) | Building team |
+| Deploy files and host settings | Time-limited log retention (ADR-005), allowed by Q-054 | Building team; komy as operator |
 
 ## Integrations and public contracts
 | Contract | Shape | Owner | Versioning |
 | --- | --- | --- | --- |
-| Reader page addresses | `/learn/sw/` and `/learn/en/` roots; blog list, academy list, item page per language, privacy note per language; "Learn" opens `/learn/sw/` (Q-069, ADR-008) | Building team | Public addresses; a later scheme change keeps redirects |
-| Play step | The item page address with a play marker; it renders the YouTube iframe (ADR-004) | Building team | Internal; may change |
-| YouTube embed | `https://www.youtube-nocookie.com/embed/<video id>` iframe, loaded only on the play step; the iframe carries its own referrer policy that sends the site origin only (SRC-044, ADR-004); no YouTube thumbnail, script or address appears before the tap | Building team; YouTube owns the player | YouTube may change embed rules: SPIKE-001, RISK-101 |
-| Outside links | Rendered with `rel="noopener noreferrer"`; page-level `Referrer-Policy: same-origin` stays the Django default (SRC-045), so outside sites get no referring page (FR-013) | Building team | n/a |
-| Supplier names | Read-only call into the parties app returning names of current supplier parties (organisation and contact name), used only at approval and shown only to komy (FR-005, FR-016, CON-004) | Building team | Internal |
-| Tip texts | Read-only access to existing tip records and their `updated_at` (FR-008, ADR-002) | Building team | Internal; the tips table is not altered |
+| Reader page addresses | `/learn/sw/` and `/learn/en/` roots; paginated blog list and academy list, item page, privacy note, each per language; "Learn" and the menu tab open `/learn/sw/` (Q-069, ADR-008) | Building team | Public; a later scheme change keeps redirects |
+| Play step | The item page address with a play marker; renders the YouTube iframe (ADR-004) | Building team | Internal |
+| YouTube embed | `https://www.youtube-nocookie.com/embed/<video id>` iframe, only on the play step, with an iframe-only referrer policy that sends the site origin (SRC-044, ADR-004); nothing from YouTube appears before the tap | Building team; YouTube owns the player | SPIKE-001, RISK-101 |
+| Outside links | `rel="noopener noreferrer"`; page-level `Referrer-Policy: same-origin` stays the Django default (SRC-045), so outside sites get no referring page (FR-013) | Building team | n/a |
+| Picture addresses | Random picture id per published picture; served only under the rule in "Picture access" | Building team | Internal |
+| Supplier names | Read-only query of current supplier parties' organisation and contact names, used only at approval, shown only to komy (FR-005, FR-016, CON-004) | Building team | Internal |
+| Tip texts | Read-only access to existing tip records' English and Swahili texts (FR-008, ADR-002) | Building team | Internal; tips table not altered |
 
 ## Deployment
-Same container image and process layout on every copy (local, staging,
-test, hosted staging, production). New tables arrive by ordinary additive
-migrations run as the schema owner (existing step). One new runtime
-dependency: Pillow, for picture re-encoding (DEC-006, ADR-006, Stack
-selection). Requirements on any host that runs a copy (production host
-unknown, CON-006): the database restore covers the new tables (they are in
-the same database); container output retained 6 days or less; firewall
-logging off, or its files kept 6 days or less; server disk snapshots, if
-any, kept 7 days or less or excluding log files (ADR-005). Test copies hold
-made-up content only (CON-004, ADR-003 of the platform).
+Same image and process layout on every copy (local, staging, test, hosted
+staging, production). New tables arrive by additive migrations run as the
+schema owner (existing step). One new runtime dependency: Pillow (DEC-006,
+ADR-006). The launch-day setting is per copy (ADR-009).
+
+Log retention (ADR-005), required on every copy we set up and as a
+condition for any production host:
+- Container output (web, worker, Caddy, database): the Docker `journald` log
+  driver for every service, so container output goes to the host's journal,
+  where age-based deletion exists. Docker's `json-file` and `local` drivers
+  rotate by size only and are not used.
+- Host journal: a journald drop-in with time-based file rotation (one file
+  per day) and a maximum retention of 5 days, plus a daily timer that
+  vacuums entries older than 5 days, so nothing in the journal is older
+  than 6 days. The timer also writes the age of the oldest entry to a
+  status file that the setup check and the day-8 inspection read.
+- Firewall: firewall logging switched off on hosts we set up; any remaining
+  kernel lines go to the journal and fall under the same limit; text log
+  files under `/var/log` that could receive them are rotated daily, keeping
+  5.
+- Server disk snapshots, if the host offers them: kept 7 days or less, or
+  not used (database backups are separate).
+- A production host that cannot provide time-limited retention of
+  application output we control does not meet CON-006 and must not be
+  chosen; its own logs (network, load balancer) are disclosed (FR-014).
+Test copies hold made-up content only (CON-004).
 
 ## Trust boundaries
 | Crossing | Who crosses | Authentication and authorisation | Control |
 | --- | --- | --- | --- |
-| TB-A Internet to reader pages | Anyone | None needed (BR-001) | Read-only GET pages; only published items are queried; unpublished ids answer exactly like missing ones; no input field (FR-003); no cookie set (ADR-001 rule, VER-002) |
-| TB-B Internet to content back office | komy only | Existing back-office sign-in: phone code plus authenticator, komy role, 12-hour session (SRC-036); every action through the policy module's komy check, refusals logged (BR-003) | Existing CSRF protection on forms; uploads accepted only here |
-| TB-C Upload to picture processing | komy's uploaded file (untrusted bytes) | Behind TB-B | Size cap, pixel cap, format allow-list, re-encode in memory, original never stored (ADR-006) |
-| TB-D Reader's browser to YouTube | Reader, after a tap | YouTube's own | Note above the player (FR-012); nothing sent before the tap (NFR-004) |
+| TB-A Internet to reader pages and pictures | Anyone | None (BR-001) | Read-only GET; only published items and their pictures are returned; anything else answers exactly like a missing address; no input field (FR-003); no cookie (ADR-001, VER-002) |
+| TB-B Internet to content back office | komy only | Existing back-office sign-in: phone code plus authenticator, komy role, 12-hour session (SRC-036); policy module's komy check, refusals logged (BR-003) | Existing CSRF protection; uploads only here |
+| TB-C Upload to picture processing | komy's uploaded file (untrusted bytes) | Behind TB-B | Size cap, pixel caps, format allow-list, in-memory handling, original never stored (ADR-006) |
+| TB-D Reader's browser to YouTube | Reader, after a tap | YouTube's own | FR-012 note; nothing before the tap (NFR-004) |
 | TB-E Platform to hosting company | Network traffic | Host's own | Disclosed in the privacy note (FR-014, VER-016) |
-| TB-F Content module to parties and tips data | Server code | Service functions only | Supplier names read only at approval, never stored with the item, never rendered to readers |
+| TB-F Content module to parties and tips data | Server code | Read-only queries | Supplier names read only at approval, never stored with the item, never shown to readers |
+
+## Existing logging and access rules (F-010)
+From the repository at caa931d8:
+- The access log is written only by the policy module on a refused action,
+  by one refusal in the evening checks, and for financing reads; no
+  middleware writes it per request. The event log is written only by
+  explicit `audit.event` calls on state changes. The session middleware
+  updates a signed-in user's last-seen time in the session row, which holds
+  no page address.
+- Reader views therefore must not call the policy module's role checks
+  (which log refusals) and must not write events. With that rule, a
+  signed-in party opening a reader page leaves no event-log or access-log
+  entry and no record of the page; this is tested (VER-002, NFR-003:
+  0 records linking a party to a page read). Content back-office actions are
+  komy's and are logged as events with record ids only, as tips are.
+- The `unscoped_reads` build check covers only models with the guarded
+  manager. The party model is not guarded (it uses the account and default
+  managers), so a read-only query of supplier parties in the new module's
+  service code does not trip it, and no build check changes (CON-001).
+  The policy module's header says komy, as controller, reads every record
+  and only financing reads are access-logged, so komy's reading of supplier
+  names at approval needs no access-log entry under the existing rules. The
+  query runs in the service layer behind the komy check, not in a reader
+  view.
 
 ## Runtime flows
 1. **Reader opens a page.** GET `/learn/sw/...`. The view loads published
-   items only (approved, not withdrawn, approval newer than the last edit)
-   and renders with the reader layout, which contains no form and no
-   `csrf_token`. If the request is counted (Flow 4) the day's counter is
-   added to. The response sets no cookie (the session stays empty, no CSRF
-   token is created, no message is added).
+   items only (see "Approval and publication") and renders with the reader
+   layout, which contains no form and no `csrf_token`. The response sets no
+   cookie: no session write, no CSRF token, no message. Lists are
+   paginated (see "Page weight of lists").
 2. **Reader plays a video.** The item page shows title, description, the
    FR-012 note in the page language and a play button that is an ordinary
    link to the play step. The play step renders the same page with the
-   privacy-enhanced iframe (autoplay requested; the reader may need a second
-   tap inside the player). Nothing from YouTube is named before this step.
-3. **komy writes and approves an item.** komy signs in, creates an item
-   with both language texts (DEC-010 marks), adds pictures (Flow 5) and/or a
-   YouTube video id with title, description and language. On "approve" the
-   page shows the content rule, the no-building-measurements limit, the
-   no-group-buying-supplier limit and the current supplier names in full;
-   approval completes only with all four confirmations, both texts present
-   (written items), no supplier name found in title, texts or link text,
-   and the page weight check passing (VER-102). The approval record stores
-   the confirmations, time and komy's account id; an audit event is
-   written. Any later edit clears the approval and confirmations.
-4. **Counting.** Counted: GET requests to reader list pages, item pages,
-   the play step and the privacy note, where the user agent is not
-   recognised as a robot, the request is not HEAD, and the session's role
-   is not komy. One counter row per page key per day (Africa/Nairobi day),
-   language-neutral; the row is created or incremented in one statement.
-   Nothing else about the request is stored or logged (ADR-003).
+   privacy-enhanced iframe (autoplay requested; a second tap inside the
+   player may be needed). Nothing from YouTube is named before this step.
+3. **komy writes and approves an item.** komy creates an item with both
+   language texts (DEC-010 marks), pictures (Flow 5) and/or a YouTube video
+   id with title, description and language, and a placement (blog,
+   academy). The approval page shows the content rule, the
+   no-building-measurements limit, the no-group-buying-supplier limit, the
+   current supplier names, the page weight and the item's rendered page,
+   and carries the item's content fingerprint as shown. Approval completes
+   only if: all four confirmations are ticked; both language texts are
+   present for written items; the supplier check (below) finds no name;
+   the page weight check passes (VER-102); and the fingerprint sent equals
+   the item's current fingerprint, otherwise it is refused with "the item
+   changed since you opened it" (F-011). The approval record stores the
+   confirmations, the fingerprint, the time and komy's account id; an event
+   is written.
+4. **Counting.** See ADR-003. Counted: GETs (not HEAD) of reader list pages,
+   item pages and the privacy note, whose user agent is not on the robot
+   list, from a session whose role is not komy. The play step is counted or
+   not depending on OPEN-2. One counter row per page key and Africa/Nairobi
+   day, language-neutral, one upsert. A failed counter write is logged as a
+   warning naming only the page key (no reader data) and does not fail the
+   page (F-012).
 5. **Picture upload.** komy uploads a photo in the content back office. The
-   web process checks size (at most 15 MB) and pixel count, opens it with
-   Pillow, applies orientation, drops every metadata block by writing a new
-   file from the pixels only, resizes to the configured maximum width and
-   compresses toward the per-picture byte budget, and stores only the
-   result in the database (ADR-006, ADR-007). The upload is refused with a
-   plain message on any failure.
-6. **Tip approved for the web.** komy opens an approved SMS tip's web page
-   in the content back office, sees the web rendering (the exact stop line
-   for each language removed at display time, ADR-002), the rules and the
-   supplier names, and confirms the four confirmations. The web-approval
-   record stores the tip's `updated_at` at approval; if the tip changes
-   later, the web approval is treated as cleared.
-7. **Withdrawal.** komy withdraws an item or a tip's web approval; the next
-   request no longer returns it (no cache: the platform sends no-store on
-   every page).
+   upload view keeps the file in memory only (see ADR-006: a per-view upload
+   handler with a 15 MB cap; the shared upload settings are not changed).
+   The file is checked (format allow-list JPEG and PNG, declared size at
+   most 50 megapixels for JPEG and 12 megapixels for PNG), decoded with
+   JPEG reduced-size decoding where the format allows, orientation applied,
+   written as a new file from the pixels only, resized and compressed
+   toward the per-picture budget, and only the result is stored (ADR-006,
+   ADR-007). Any failure refuses the upload with a plain message.
+6. **Web tip approval (F-001).** komy opens an SMS tip's web page in the
+   content back office and sees the web text exactly as readers will (each
+   language with its exact stop line removed, ADR-002), the rules, the
+   supplier names and the tip's text fingerprint. Approval completes only
+   if: both web texts are non-empty; the supplier check finds no name in
+   either web text; the four confirmations are ticked; and the fingerprint
+   sent equals the current fingerprint of the tip's two texts. The
+   web-approval record stores the fingerprint; the web tip is shown only
+   while the tip's current texts still produce that fingerprint, so any text
+   change clears it and non-text saves (for example SMS approval actions)
+   do not.
+7. **Withdrawal and deletion.** komy withdraws an item or a web tip, or
+   deletes a picture; the next request no longer returns it (no-store on
+   every page). Each such action also sends komy the existing alert email
+   with the item's code and title (no personal data), so a record exists
+   outside the database for the restore step (F-008).
 8. **Launch day.** komy sets the launch-day setting on a copy (ADR-009).
    Before that day the link reads "Group buying coming soon" /
    "Ununuzi wa pamoja unakuja hivi karibuni"; from that day "Join group
-   buying" / "Jiunge na ununuzi wa pamoja" (FR-009). On production only,
-   reader pages answer "not found" until the launch day is set and reached,
-   so nothing entered early is public before launch (BR-001).
+   buying" / "Jiunge na ununuzi wa pamoja" (FR-009). OPEN-1: whether
+   production also hides reader pages until that day (see ADR-009).
 
 ```mermaid
 sequenceDiagram
   participant K as komy (tablet)
   participant W as web process
   participant D as database
-  K->>W: approve item (4 confirmations)
-  W->>D: read item, supplier names, pictures
-  W->>W: both texts? supplier names? weight under budget?
+  K->>W: approve (4 confirmations, fingerprint as shown)
+  W->>D: lock item; read fingerprint, supplier names, pictures
+  W->>W: fingerprint unchanged? both texts? no supplier name? weight within budget?
   alt all checks pass
-    W->>D: approval record + audit event (one transaction)
+    W->>D: approval record with fingerprint + event (one transaction)
     W-->>K: approved
-  else a check fails
+  else any check fails
     W-->>K: not approved, reasons listed
   end
 ```
 
+## Approval and publication
+- **Content fingerprint.** Each item carries a fingerprint computed from
+  everything a reader sees: kind, placement, both titles and texts, video
+  id, video title, description and language, and, under OPEN-3's proposed
+  "yes", the list of its pictures (ids and a hash of each picture's bytes)
+  and their captions. It is recomputed in the same transaction as any
+  change to the item or its pictures.
+- **Published** means: an approval record exists whose fingerprint equals
+  the item's current fingerprint, the item is not withdrawn, and (only if
+  OPEN-1 is decided "hide") the copy's launch day has been reached. "Edit
+  clears approval" (FR-004) is exactly "the fingerprint changed"; under
+  OPEN-3 "yes", adding, replacing or removing a picture, or changing any
+  video field or the placement, is an edit. If komy decides "no" for
+  pictures, the fingerprint omits pictures and a new picture is not public
+  until the item is approved again with it, so no picture is ever public
+  without a consent confirmation that covered it (FR-015).
+- **Supplier check fields (F-001).** The check runs on: articles and
+  lessons, both titles, both texts including link text and the host name of
+  each link address, and picture captions; video entries, title,
+  description and the link host if any (what the video says aloud is
+  covered by komy's watched confirmation, FR-016); web tips, both web texts
+  as shown. Matching is case-insensitive on the organisation and contact
+  name of every supplier party that has not ended.
+- **Both languages.** Written items need English and Swahili titles and
+  texts (FR-007); video entries need one language label; web tips need
+  both web texts non-empty.
+
+## Picture access (F-009)
+A picture is returned to a reader only if it belongs to an item that is
+published at that moment and the picture was part of the item when it was last approved (ADR-011);
+every other picture address (draft, withdrawn, approval cleared, deleted,
+not yet launched where OPEN-1 applies, unknown id) answers exactly like a
+missing address. komy sees all pictures through a komy-only back-office
+address. Verified by VER-106.
+
+## Page weight of lists (F-006)
+Blog and academy lists show 10 entries per page, text only: title (at most
+120 characters), a summary (at most 200 characters), language label and
+date; no pictures; older entries on further pages linked by "older" and
+"newer". This bounds a list page at well under 100 KB regardless of the
+number of items (VER-105). Item pages are bounded by the approval-time
+weight check (VER-102).
+
 ## Failure, retry, idempotency and consistency
 | Flow | Failure | Behaviour |
 | --- | --- | --- |
-| Reader page | Database unavailable | Error page; nothing counted; reader retries (existing exception row) |
-| Counting | Counter write fails | The page is still served; that view is not counted (FR-010 exception "counting fails for a day"); the write is one upsert statement on a unique (page key, day) pair, so concurrent readers never create duplicates; no retry |
-| Approval | Any check fails or two approvals race | One database transaction with the item row locked (the tips pattern); a second identical approval is a no-op; nothing is half-approved |
-| Edit after approval | — | Edit and approval clearing in one transaction; readers see the old version until commit, then nothing (strong consistency, single database) |
-| Picture upload | Corrupt, too large, unsupported format, decompression bomb | Refused with a plain message; nothing stored; komy re-uploads (idempotent: a new picture row each time, unused pictures removable) |
-| Play step | YouTube refuses or is unreachable | The player shows YouTube's own error; written content still shows; komy withdraws or replaces (RISK-012) |
-| Launch-day setting | Not set on a copy | Copy shows "coming soon"; on production, reader pages stay hidden (RISK-104) |
-| Tip changed after web approval | — | Web approval treated as cleared at read time by comparing the stored `updated_at`; no write into the tips table |
+| Reader page | Database unavailable | Error page; nothing counted; reader retries |
+| Counting | Counter write fails | Page still served; warning logged with the page key only; no retry; the counts page marks days with zero counts (F-012) |
+| Approval | A check fails, the item changed since the page was opened, or two approvals race | One transaction with the item row locked; fingerprint mismatch refuses; a second identical approval is a no-op |
+| Edit after approval | — | Fingerprint changes in the same transaction; readers see the old version until commit, then nothing |
+| Picture upload | Corrupt, too large, too many pixels, unsupported | Refused; nothing stored; komy re-uploads |
+| Play step | YouTube refuses or unreachable | YouTube's own error in the player; written content still shows (RISK-012) |
+| Launch-day setting | Missing or wrong on a copy | Wrong wording on that copy (RISK-104) |
+| Tip texts changed after web approval | — | Fingerprint differs, web tip not shown; no write into the tips table |
+| Restore | Withdrawals, clearings and deletions after the restore point are lost | Restore step below; RISK-108 |
 
 ## Observability
 | Signal | Tied to | Owner | Alert |
 | --- | --- | --- | --- |
-| Daily counts per page and month totals in the content back office | FR-010, VER-011, OUTCOME target | komy (sponsor reads the target) | None; komy reads monthly |
-| Application error log (no client address, ADR-005) | NFR-003 | Building team; komy as operator | Existing error handling |
-| Existing heartbeat and uptime checks | Availability | komy | Existing alerts |
+| Daily counts per page and month totals, with zero-count days marked | FR-010, VER-011 | komy; sponsor reads the target | None; komy reads monthly |
+| Warning log line on a failed counter write (page key only) | FR-010 (F-012) | Building team; komy as operator | Visible in the error log; the day is marked on the counts page |
+| Application error log (no client address on purpose; time-limited retention) | NFR-003, CON-006 | Building team | Existing |
+| Journal oldest-entry age status file | CON-006, VER-104 | komy as operator; building team sets it up | Setup check fails if over 6 days |
+| Existing alert email on every withdrawal, approval clearing and picture deletion | FR-006, RISK-108 | komy | Informational |
 | Day-8 log inspection after scripted visits | CON-006, NFR-003, VER-002 | Tester | Fails the release |
-| Build test: no log format we control includes the client address | CON-006, VER-104 | Building team | Fails the build |
-| Approval-time page weight figure shown to komy | NFR-001, VER-102 | komy | Approval refused if over budget |
+| Approval-time page weight figure | NFR-001, VER-102 | komy | Approval refused if over budget |
 
 ## Capacity
-Target 100 page visits a month (OUTCOME-001). Design headroom: 10,000 reader
-page views a day on the existing two gunicorn workers, each view a handful of
-indexed reads plus one counter upsert. Content: up to 500 items and 1,000
-pictures of at most 60 KB each, about 60 MB in the database, well within the
-existing PostgreSQL. Counter table: one row per counted page per day, under
-200,000 rows over five years. Scaling trigger: median reader page time over
-500 ms on the host, or picture rows over 1 GB; then revisit DEC-007.
+Target 100 page visits a month (OUTCOME-001). Headroom: 10,000 reader page
+views a day on the existing two gunicorn workers; each view is a few indexed
+reads plus one upsert. Content: up to 500 items and 1,000 pictures of at
+most 60 KB, about 60 MB in the database. Counter rows: under 200,000 over
+five years. Upload memory: at most 15 MB held per upload plus decoding; with
+reduced-size JPEG decoding and the PNG cap, peak memory per upload is
+expected under 100 MB, and only komy uploads, so at most one at a time in
+practice; the host needs at least 1 GB of memory for the web container
+(SPIKE-002 measures the real peak). Scaling trigger: median reader page
+time over 500 ms, or picture rows over 1 GB; then revisit DEC-007.
 
 ## Rollout
-Slices are planned at Gate 5. Order proposed: (1) content module, written
-items, approval with confirmations and supplier check, reader pages,
-languages, privacy note, counting, launch-day setting, menu tab and "Learn"
-link; (2) pictures (Pillow, ADR-006); (3) videos (after SPIKE-001); (4) tips
-on the web. Test copies show made-up items only. On production, nothing is
-public until komy sets launch day (Flow 8); komy then enters the real items
-prepared on komy's own device (Q-055) and approves them. Before launch: the
-sign-in recovery guide (FR-017) is delivered and practised once (VER-017);
-VER-016 finds the host's log period for the privacy note.
+Slices are planned at Gate 5. Proposed order: (1) content module, written
+items, approval with fingerprint, confirmations and supplier check, reader
+pages with pagination, languages, privacy note, counting, launch-day
+setting, menu tab and "Learn" link, log retention settings; (2) pictures;
+(3) videos (after SPIKE-001); (4) web tips. Test copies show made-up items
+only. Before launch: the sign-in recovery guide (FR-017) is delivered and
+practised once (VER-017); VER-016 finds the host's log period; komy
+approves the fixed wordings (OPEN-4). On launch day komy sets the
+launch-day setting on production, then enters and approves the real items
+prepared on komy's own device (Q-055).
 
 ## Rollback
-Code: redeploy the previous image; the new tables stay and are unused.
-Removing the "Learn" link and tab hides the feature without data loss.
-Schema: migrations are additive; reversing them drops content, pictures and
-counts, so take a database backup first; content is otherwise restorable
-within the existing 1-hour recovery point (NFR-005). Time to roll back: under
-1 hour for code, matching the existing update runbook. Log settings
-(ADR-005) revert independently.
+Code: redeploy the previous image; new tables stay unused. Removing the
+"Learn" link and tab hides the feature without data loss. Schema: additive
+migrations; reversing them drops content, so take a backup first; content is
+otherwise restorable within the existing 1-hour recovery point (NFR-005).
+Log settings revert independently. Time to roll back code: under 1 hour.
+
+**After a database restore (F-008).** A restore to an earlier point also
+undoes withdrawals, approval clearings, web-tip withdrawals and picture
+deletions made after that point, so a withdrawn item could be public again.
+The restore runbook gains a step before the web process is started: komy
+opens the alert emails sent after the restore point (Flow 7) and re-applies
+each withdrawal and deletion from the tablet; the extended restore drill
+checks this step (VER-015, VER-107). Residual part: RISK-108.
 
 ## Operational ownership
 komy runs the pages as part of running the platform (Q-052): writing,
-approval, withdrawal, launch-day setting on production, monthly count
-reading, privacy note period (with VER-016). The building team owns code,
-tests, deploy-file changes, the recovery guide (FR-017) and the day-8 log
-inspection. Cost owner: sponsor; added running cost is negligible (no new
-service; slightly larger database and backups). Support path: as today,
-readers ask komy (Q-017).
+approval, withdrawal, launch-day setting on production and, after launch,
+on each test copy komy can sign in to (ADR-009), monthly count reading,
+the post-restore re-application step. The building team owns code, tests,
+deploy-file and host log settings, the recovery guide (FR-017), the
+day-8 inspection, and releases carrying approved wordings and the host
+period. Cost owner: sponsor; added running cost is negligible.
+
+## Fixed wordings and the privacy note's host period (F-013)
+Reader wordings (link wordings, FR-012 video note, FR-014 privacy note,
+labels) live in the two-language catalogue in code (DEC-008). How komy
+approves them is OPEN-4. Whatever komy decides, the path for the host's log
+period is: VER-016's result (before launch) is written into the catalogue in
+a release, shown to komy on a test copy, and live on production from that
+release; until then the catalogue carries Q-061's plain sentence, which is
+true whatever the host's period is.
 
 ## Stack selection
 The platform's stack is fixed and reused: Django 5.2, PostgreSQL 16,
-server-rendered pages with no script framework (SRC-005, SRC-045; governing
-DEC-001, which rejected a CMS package alternative and Django's built-in admin
-as alternatives). Only two stack choices are still open; both are compared
-below against the drivers in `03-options.md`.
+server-rendered pages without a script framework (SRC-005, SRC-045;
+governing DEC-001, which compared and rejected a CMS package alternative
+and Django's built-in admin). Two stack choices were open; both are
+compared against the drivers in `03-options.md`.
 
 **Image library for re-encoding (governing DEC-006).**
 
 | Criterion | Pillow (chosen) | pyvips (alternative) | ImageMagick via subprocess (alternative) |
 | --- | --- | --- | --- |
-| Requirements fit | Re-encode drops metadata; resize and quality control for NFR-001; orientation fix | Same, faster on large images | Same |
-| Organizational capability | Most common Python image library; easy for the building team | Less familiar | Shell calls, harder to test |
-| Operability | Ready-made wheels for the slim Python image, no system packages | Needs the libvips system library in the image | Needs ImageMagick system package and its policy file |
-| Support horizon | Actively maintained, regular security releases | Maintained | Maintained, frequent security advisories |
-| Lock-in | Low: one function wraps it | Low | Low |
-| Cost | Free; one dependency | Free; image grows | Free; image grows most |
-| Exit path | Replace the one wrapper function; stored pictures stay valid; exit cost under a day | same | same |
+| Requirements fit | Re-encode drops metadata; resize and quality for NFR-001; orientation; reduced-size JPEG decoding bounds memory | Same, lower memory by streaming | Same |
+| Organizational capability | Most common Python image library | Less familiar | Shell calls, harder to test |
+| Operability | Ready-made wheels for the slim Python image, no system packages | Needs the libvips system library | Needs the ImageMagick package and its policy file |
+| Support horizon | Actively maintained, regular security releases | Maintained | Maintained, frequent advisories |
+| Lock-in | Low: one wrapper function | Low | Low |
+| Cost | Free; one dependency | Free; larger image | Free; largest image |
+| Exit path | Replace the wrapper; stored pictures stay valid; exit cost under a day | same | same |
 
 **Text renderer for the light marks (governing DEC-010).**
 
 | Criterion | Own small renderer (chosen) | markdown-it-py with raw HTML off (alternative) |
 | --- | --- | --- |
-| Requirements fit | Exactly the agreed marks (paragraphs, headings, lists, links, picture references); every link gets `rel="noopener noreferrer"`; everything else escaped | Full Markdown; extra syntax komy does not need; link attributes via a plugin |
-| Organizational capability | About 150 lines with tests | Library knowledge |
+| Requirements fit | Exactly the agreed marks; every outside link gets `rel="noopener noreferrer"`; everything else escaped | Full Markdown; extra syntax; link attributes need a plugin |
+| Organizational capability | Small, fully tested code | Library knowledge |
 | Operability | No dependency to update | One dependency |
 | Support horizon | Ours | Maintained |
 | Lock-in | None: text stays plain | Low |
@@ -250,26 +379,48 @@ below against the drivers in `03-options.md`.
 ## Delegated to implementation
 Delegated by the architect capacity (komy) through DEC-001 and DEC-010, to
 the building team, within the ADRs:
-- Model and field names, the app's name, migration layout, template names.
-- Exact robot word list for user agents (ADR-003), kept in one place with a test.
-- Exact maximum picture width, quality settings and per-picture budget, as
-  long as VER-102 and VER-006 pass.
-- The exact play-step marker in the address.
-- Layout and styling of reader pages within NFR-001.
-- Wording of back-office labels and error messages (reader-facing wordings
-  are komy's at approval: FR-012, FR-014).
-- Whether the supplier match is on whole words or substrings, as long as
-  VER-012's examples are refused.
+- Model, field, app and template names; migration layout; how the menu tab
+  and "Learn" link are added, as long as only those two existing pages
+  change.
+- The robot word list (ADR-003), kept in one place with a test.
+- Maximum picture width, quality settings and per-picture budget, as long
+  as VER-102, VER-105 and VER-006 pass.
+- The play-step marker, the fingerprint's hash function, the pagination
+  marker.
+- Reader page layout and styling within NFR-001.
+- Back-office labels and error messages (reader-facing wordings: OPEN-4).
+- Whole-word or substring supplier matching, as long as VER-012's examples
+  are refused.
 
 ## Spikes carried
 | Spike | Timebox | Governs |
 | --- | --- | --- |
-| SPIKE-001 YouTube embed with origin-only iframe referrer on Android Chrome; 0 YouTube requests before the tap; what the nocookie player stores after play (SRC-044 low) | 2 hours | ADR-004; if it fails, the fallback is DEC-004 Option C, which needs a superseding DEC decided by the data-owner |
-| SPIKE-002 Pillow re-encode of a tablet photo: no metadata left, page under 100 KB, under 5 s | 3 hours | ADR-006 |
-| SPIKE-003 Log inventory on the hosted test copy with made-up addresses, day 0 and day 7 | 4 hours over 8 days | ADR-005 |
-| SPIKE-004 Zero `Set-Cookie` headers on reader responses through the existing middleware | 1 hour | ADR-001, ADR-008 |
+| SPIKE-001 YouTube embed with origin-only iframe referrer on Android Chrome; 0 YouTube requests before the tap; what the nocookie player stores after play (SRC-044 low) | 2 hours | ADR-004; if it fails, DEC-004 Option C needs a superseding DEC decided by the data-owner |
+| SPIKE-002 Pillow re-encode of a tablet photo: no metadata left; page within 100 KB; under 5 s; peak memory per upload measured against the 100 MB expectation, through the in-memory upload handler | 3 hours | ADR-006, Capacity |
+| SPIKE-003 Log inventory on the hosted test copy with made-up addresses: which stores hold an address on day 0, explicitly including Caddy runtime and error output (for example failed secure-connection handshakes), gunicorn error output, Django, the kernel and firewall lines and the journal; and that the journald settings remove them by day 6 | 4 hours over 8 days | ADR-005, VER-104 |
+| SPIKE-004 Zero `Set-Cookie` headers on reader responses through the existing middleware, signed out and signed in as a party (only the existing session cookie refresh allowed) | 1 hour | ADR-001, ADR-008 |
 
 ## Notes
 - F-055 (review requirements-011, low): VER-013 does not check the Swahili
-  "coming soon" wording. VER-101 in `05-data-and-risk.md` adds that check;
-  the approved requirements are not edited.
+  "coming soon" wording. VER-101 in `05-data-and-risk.md` adds it; the
+  approved requirements are not edited.
+
+## Rework of review design-001
+| Finding | What changed |
+| --- | --- |
+| F-001 | Flow 6 now refuses web approval when either web text names a supplier or is empty; "Approval and publication" lists the fields the supplier check reads per kind; Lineage and quality updated; ADR-002 |
+| F-002 | ADR-005 makes time-limited retention the load-bearing control: journald log driver for every container, journal kept 5 days with daily files and a daily vacuum timer, firewall logging off, snapshots 7 days or less; "no address written" is a secondary aim, not a claim; VER-104 checks the age limit is configured and the status file; SPIKE-003 covers Caddy and gunicorn error output; RISK-102 restated |
+| F-003 | Content fingerprint defines "edit"; picture and video changes count under OPEN-3's proposed "yes", left open for komy; VER-108 |
+| F-004 | Production hiding is no longer designed in; it is OPEN-1 (Q-070) for komy, with both outcomes shown in ADR-009 and how production is identified |
+| F-005 | ADR-009 states the rule per phase (seed unset before launch; after launch the date is recorded in code for seeds and set on each running copy); RISK-104 and VER-103 updated |
+| F-006 | Lists paginated at 10 text-only entries; VER-105 |
+| F-007 | ADR-006: a per-view in-memory upload handler with a 15 MB cap, shared settings unchanged; pixel caps and memory expectation stated; SPIKE-002 measures |
+| F-008 | Alert email on each withdrawal or deletion; restore runbook step; VER-107; RISK-108 |
+| F-009 | "Picture access" rule; VER-106 |
+| F-010 | "Existing logging and access rules" states the repository facts and the rules for reader views and the supplier read |
+| F-011 | Approval carries the fingerprint shown and is refused if it changed; web tips use a fingerprint of both texts instead of the change time |
+| F-012 | Warning log on counter-write failure; zero-count days marked |
+| F-013 | OPEN-4 for komy; the host-period path is stated |
+| F-014 | ADR-007 records why no-store is kept for pictures |
+| F-015 | OPEN-2 (Q-070) for komy; RISK-005 note and VER-011 expectations for both outcomes in `05-data-and-risk.md` |
+| F-016 | ADR path corrected; menu change described as behaviour; size estimate removed |

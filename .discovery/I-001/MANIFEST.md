@@ -151,6 +151,9 @@ Current-handoff: none
 | Q-068 | non-blocking | 3 | Can the platform's launch date be fixed in advance (DEC-009)? | product-owner | lead | Gate 3 | answered | No: the launch date isn't fixed in advance (DEC-009 Option B chosen) | komy; user-turn:2026-11-28/follow all recommendations; DEC-009 B because the date isn't fixed; Swahili first |
 | Q-069 | non-blocking | 3 | Which language should the 'Learn' link open first: English or Swahili (DEC-008)? | product-owner | lead | Gate 3 | answered | Swahili first | komy; user-turn:2026-11-28/follow all recommendations; DEC-009 B because the date isn't fixed; Swahili first |
 | Q-070 | non-blocking | 4 | Confirm the design choices: (a) the video play step counts as a page opening; (b) on production, reader pages stay hidden until the launch-day setting is set. | product-owner | lead | Gate 4 approval | open | — | none |
+| Q-071 | blocking | 4 | Does adding, replacing or removing a picture, or changing a video, clear approval so the item comes off until komy approves again? | product-owner | lead | Gate 4 | open | — | none |
+| Q-072 | blocking | 4 | How does komy approve the fixed reader wordings kept in code (for example the privacy note, video note, 'Learn' and link texts) in English and Swahili? | product-owner | lead | Gate 4 | open | — | none |
+| Q-073 | non-blocking | 4 | Accept the hosting rule that a production host must allow time-limited deletion of our own app logs, otherwise it cannot be chosen? | data-owner | lead | Gate 4 | open | — | none |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |

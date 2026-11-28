@@ -10,12 +10,12 @@
 Initiative: I-001
 Title: Farm planner, blog and academy add-on for Kenyan poultry farmers
 Created: 2026-11-27T17:52:59Z
-Status: requirements-rework
-Current-owner: business-analyst
+Status: requirements-review
+Current-owner: independent-challenger
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: Product owner requested one change before approving v010: FR-006 priority from should to must; all read-backs and other proposals confirmed (Q-065) — komy: "1-16 correct, removing a must, rest as proposed, standard confirmed" [user-turn:2026-11-28/1-16 correct, removing a must, rest as proposed, standard confirmed] → next: business-analyst
+Latest-handoff: Requirements v011 frozen (sha256:859793a829779da58821b376ce561aa6c9ff2b7013b50011ee227adb26a72814) after the product owner's requested changes at approval (Q-065..Q-067); no blocking questions open → next: independent-challenger
 
 ## Profile
 Profile: standard
@@ -69,7 +69,8 @@ Current-handoff: none
 | requirements/v007 | requirements | v007 | sha256:971bd7c3c5f9128081f24ecc64b60c0b148fd545727b94c8b67ba8b5c3af693d | withdrawn |
 | requirements/v008 | requirements | v008 | sha256:a3ddf8ea01bcd877beb501db95dc082f29a6540a33592ab2afa0b31e6c19baab | withdrawn |
 | requirements/v009 | requirements | v009 | sha256:7b0d0f94f6bc41520618d89eeebe5db2e5e4ae4d4aadc97b46c266a14ef810f9 | withdrawn |
-| requirements/v010 | requirements | v010 | sha256:d7ad5a8ffde18d8ab0abea0f39c70bbe7b71b185a16475e85e352d9ac9e2d26f | candidate |
+| requirements/v010 | requirements | v010 | sha256:d7ad5a8ffde18d8ab0abea0f39c70bbe7b71b185a16475e85e352d9ac9e2d26f | withdrawn |
+| requirements/v011 | requirements | v011 | sha256:859793a829779da58821b376ce561aa6c9ff2b7013b50011ee227adb26a72814 | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -194,3 +195,4 @@ Coverage: not computed
 | 2026-11-28T16:22:28Z | requirements-rework | requirements-review | independent-challenger | Requirements v010 frozen (sha256:d7ad5a8ffde18d8ab0abea0f39c70bbe7b71b185a16475e85e352d9ac9e2d26f) after rework of review 009; no blocking questions open |
 | 2026-11-28T16:24:07Z | requirements-review | requirements-approval | human:komy (product-owner) | reviews/requirements-010.md PASS (F-001..F-053 closed; F-054 low, non-blocking: tell komy Q-064(a) timing changed at read-back) |
 | 2026-11-28T16:29:29Z | requirements-approval | requirements-rework | business-analyst | Product owner requested one change before approving v010: FR-006 priority from should to must; all read-backs and other proposals confirmed (Q-065) — komy: "1-16 correct, removing a must, rest as proposed, standard confirmed" [user-turn:2026-11-28/1-16 correct, removing a must, rest as proposed, standard confirmed] |
+| 2026-11-28T21:18:37Z | requirements-rework | requirements-review | independent-challenger | Requirements v011 frozen (sha256:859793a829779da58821b376ce561aa6c9ff2b7013b50011ee227adb26a72814) after the product owner's requested changes at approval (Q-065..Q-067); no blocking questions open |

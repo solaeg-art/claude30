@@ -110,22 +110,27 @@ owner and the designer; no source-level change is prescribed here):
    send information to an outside service other than SMS (SRC-015). The
    project's "allowed providers: anthropic" setting governs the planning
    team's own model use (SRC-004); whether it also limits which AI service
-   the planner itself may send farmer inputs to is open (Q-007). Choosing a
-   provider is a Gate 3 architect decision, not made here.
+   the planner itself may send farmer inputs to is open (Q-007). Resolved
+   by Q-007: Anthropic's Claude only; no name or phone sent; county only,
+   not the exact location (SRC-017).
 2. **AI deciding safety-relevant numbers.** Plan contents named in earlier
    framing include house size, stores, water, manure shed, biosecurity
    entry, cages, ventilation and a dimensioned floor plan (SRC-005). Which
    of these the AI may work out itself, and which must come from checked
-   rules, is open (Q-008, Q-002).
+   rules, was open. Resolved by Q-008: fixed, checked rules set the numbers;
+   the AI only explains them and writes the plan and roadmap around them
+   (SRC-017). Who supplies and checks those rules is still open (Q-002).
 3. **Structure.** Whether plans cover structural parts (foundations, posts,
-   roof, walls) at all is open (Q-009); this decides much of the safety
-   exposure.
+   roof, walls) at all was open. Resolved by Q-009: layout and sizes only, plus a clear note to
+   have the structure designed and checked by a qualified fundi or engineer
+   (SRC-017).
 4. **Keeping inputs and coming back to confirm.** The two-step flow
    (preliminary, then final after the farmer confirms; SRC-002) needs the
    farmer to find his preliminary plan again. Public pages keep nothing about
    a visitor today, and sign-in exists only for registered parties
    (SRC-012). Whether inputs are kept, how long, and how the farmer returns
-   is open (Q-003, Q-010).
+   was open. Resolved by Q-003 and Q-010: a private link, no name or phone
+   asked, inputs and plans deleted after 30 days (SRC-017).
 5. **Existing privacy regime.** Registered farmer data lives under notices,
    lawful basis, retention dates, rights requests and deletion (SRC-011,
    SRC-014). Whether kept planner inputs join that regime, or stay apart
@@ -152,13 +157,20 @@ owner and the designer; no source-level change is prescribed here):
     suppliers would touch the group-buying platform (SRC-001).
 11. **Running cost of a free AI service.** The service is free and public
     (SRC-001); every AI plan costs komy money to produce, and nothing limits
-    use today. Who pays and what limit applies is open (Q-012).
+    use today. Who pays and what limit applies was open. Resolved by
+    Q-012: komy pays, capped at KES 5,000 a month; at the cap the planner
+    pauses until next month with a polite message (SRC-017).
 12. **Going public before launch.** Production waits for LP-1 to LP-11
     (SRC-009). Whether the planner may go public before those are met is
     open (Q-017).
 13. **Language and page weight.** Farmer-facing texts today are English and
     Swahili (SRC-010); the planner's languages are open (Q-015). Drawings
     may exceed the 100 KB page budget (SRC-009).
+14. **Where the planner lives.** I-001's blog and academy were decided to
+    be built inside the main platform as a new menu tab, public only at
+    launch (SRC-018). Whether the planner also lives inside the platform,
+    or apart from it, is open (PQ-19). Inside, it would be a change to the
+    platform beyond "add-on"; apart, it needs its own host and running.
 
 ## Affected users and stakeholders
 Full map in `01-stakeholders.md`. In short:
@@ -193,9 +205,12 @@ SRC-008):
   drawings or their layout; inspiration only (SRC-007).
 - No plan presented as certified, approved or guaranteed for construction:
   every plan carries the non-responsibility warning (SRC-002).
-- Not decided here and not a non-goal yet: whether structure, quantities,
-  costs, health schedules or drawings are in scope (Q-008, Q-009, Q-011,
-  Q-005).
+- No structural design: layout and sizes only; the structure is left to a
+  qualified fundi or engineer (Q-009).
+- No name, phone number or exact location asked or sent to the AI (Q-007,
+  Q-010).
+- Not decided yet: health content in the roadmap (Q-011), and what the
+  final design adds such as costs or drawings (Q-005).
 
 ## Profile recommendation
 Decided by the sponsor: **sensitive**, triggers safety, customer-data,

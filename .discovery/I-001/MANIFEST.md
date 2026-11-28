@@ -10,12 +10,12 @@
 Initiative: I-001
 Title: Farm planner, blog and academy add-on for Kenyan poultry farmers
 Created: 2026-11-27T17:52:59Z
-Status: options-review
-Current-owner: lead (coordinating decisions owned by human:komy (architect); human:komy (data-owner); human:komy (product-owner))
+Status: designing
+Current-owner: system-designer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: DEC-001..DEC-010 proposed; drafts/03-options.md written → next: lead (coordinating decisions owned by human:komy (architect); human:komy (data-owner); human:komy (product-owner))
+Latest-handoff: DEC-001..DEC-010 decided by komy (user-turn:2026-11-28/follow all recommendations; DEC-009 B because the date isn't fixed; Swahili first) → next: system-designer
 
 ## Profile
 Profile: standard
@@ -147,8 +147,8 @@ Current-handoff: none
 | Q-065 | blocking | 2 | Gate 2 read-back: are the 16 'all suggestions' answers correct as they now stand (including Q-064(a) moved from launch to the Gate 2 approval), and does komy confirm the analyst's proposals (priorities, risk treatments, FR-004 re-approval after edit, NFR-004 no video data before tap) and the standard profile? | product-owner | lead | Gate 2 approval | answered | 1-16 correct (including the Q-064(a) change, told explicitly), removing a must (FR-006 withdrawal raised from should to must), rest as proposed (all other priorities, risk treatments as proposed, FR-004 re-approval after edit, NFR-004 no video data before tap), standard confirmed (profile stays standard despite the host's possibly unknown log period) | komy; user-turn:2026-11-28/1-16 correct, removing a must, rest as proposed, standard confirmed |
 | Q-066 | blocking | 2 | What is the Swahili wording of the 'Join group buying' link? | product-owner | lead | Gate 2 approval | answered | Jiunge na ununuzi wa pamoja (confirmed: 'yes' to the lead's proposed wording) | komy; user-turn:2026-11-28/yes, push |
 | Q-067 | blocking | 2 | Confirm (a) 'removing a must' means FR-006 withdrawal of a published item is a must-have; (b) the Swahili for 'Group buying coming soon' (test copies only) is 'Ununuzi wa pamoja unakuja hivi karibuni'. | product-owner | lead | Gate 2 approval | answered | yes, yes: (a) removing a published item (FR-006) is a must-have; (b) 'Ununuzi wa pamoja unakuja hivi karibuni' | komy; user-turn:2026-11-28/yes, yes |
-| Q-068 | non-blocking | 3 | Can the platform's launch date be fixed in advance (DEC-009)? | product-owner | lead | Gate 3 | open | — | none |
-| Q-069 | non-blocking | 3 | Which language should the 'Learn' link open first: English or Swahili (DEC-008)? | product-owner | lead | Gate 3 | open | — | none |
+| Q-068 | non-blocking | 3 | Can the platform's launch date be fixed in advance (DEC-009)? | product-owner | lead | Gate 3 | answered | No: the launch date isn't fixed in advance (DEC-009 Option B chosen) | komy; user-turn:2026-11-28/follow all recommendations; DEC-009 B because the date isn't fixed; Swahili first |
+| Q-069 | non-blocking | 3 | Which language should the 'Learn' link open first: English or Swahili (DEC-008)? | product-owner | lead | Gate 3 | answered | Swahili first | komy; user-turn:2026-11-28/follow all recommendations; DEC-009 B because the date isn't fixed; Swahili first |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |
@@ -157,16 +157,16 @@ Current-handoff: none
 ## Decisions
 | ID | Owning-gate | Owner | State | Proposal-hash | Superseded-by |
 | --- | --- | --- | --- | --- | --- |
-| DEC-001 | 3 | architect | proposed | sha256:176aa2dd3fa56e300c51d7f1c1ecba347067a98979fae396b76bc463ebc2de03 | none |
-| DEC-002 | 3 | product-owner | proposed | sha256:9b2d65af0b201006896924ae8bfc7f4ffd8c157245c9ba0353c73615ef93b03f | none |
-| DEC-003 | 3 | data-owner | proposed | sha256:5c10298f8ce86054eba4b0a9e44eba4b0aa76fac82490152da00da99100fe743 | none |
-| DEC-004 | 3 | data-owner | proposed | sha256:bcd340d3db690f5d09301012079bc722e7d63293c24e4a3f125bf69c8fe364a2 | none |
-| DEC-005 | 3 | data-owner | proposed | sha256:296201d84e47d33d74113bee7a80ef7eb48c65521e708d810bdd2a316408d9ca | none |
-| DEC-006 | 3 | data-owner | proposed | sha256:ba01c5e1a2596b813c6cb677843d78291bbfa87ae0843bab2d56930d9205a63a | none |
-| DEC-007 | 3 | architect | proposed | sha256:203bc2ba5a8dad8230b99a0cc4c984eb75c9b1df944c49bb780526dba96c246a | none |
-| DEC-008 | 3 | product-owner | proposed | sha256:ca69fff9e4ef5710f1ebea6955affbbeb93b7f3a3cf1faee7b49c6e2984b1ac7 | none |
-| DEC-009 | 3 | product-owner | proposed | sha256:f211089385e2b852019244bb014194ff781f83b8ec8259cbe740b4d4183a1044 | none |
-| DEC-010 | 3 | architect | proposed | sha256:62d7f6d33d3173708d4879195b45d56ed08a0f70145642c4cf7f5708c4e02f32 | none |
+| DEC-001 | 3 | architect | decided | sha256:176aa2dd3fa56e300c51d7f1c1ecba347067a98979fae396b76bc463ebc2de03 | none |
+| DEC-002 | 3 | product-owner | decided | sha256:9b2d65af0b201006896924ae8bfc7f4ffd8c157245c9ba0353c73615ef93b03f | none |
+| DEC-003 | 3 | data-owner | decided | sha256:5c10298f8ce86054eba4b0a9e44eba4b0aa76fac82490152da00da99100fe743 | none |
+| DEC-004 | 3 | data-owner | decided | sha256:bcd340d3db690f5d09301012079bc722e7d63293c24e4a3f125bf69c8fe364a2 | none |
+| DEC-005 | 3 | data-owner | decided | sha256:296201d84e47d33d74113bee7a80ef7eb48c65521e708d810bdd2a316408d9ca | none |
+| DEC-006 | 3 | data-owner | decided | sha256:ba01c5e1a2596b813c6cb677843d78291bbfa87ae0843bab2d56930d9205a63a | none |
+| DEC-007 | 3 | architect | decided | sha256:203bc2ba5a8dad8230b99a0cc4c984eb75c9b1df944c49bb780526dba96c246a | none |
+| DEC-008 | 3 | product-owner | decided | sha256:ca69fff9e4ef5710f1ebea6955affbbeb93b7f3a3cf1faee7b49c6e2984b1ac7 | none |
+| DEC-009 | 3 | product-owner | decided | sha256:f211089385e2b852019244bb014194ff781f83b8ec8259cbe740b4d4183a1044 | none |
+| DEC-010 | 3 | architect | decided | sha256:62d7f6d33d3173708d4879195b45d56ed08a0f70145642c4cf7f5708c4e02f32 | none |
 
 ## Risks
 | ID | Acceptance-owner | State | Human | Wording | Receipt | Risk-digest |
@@ -216,3 +216,4 @@ Coverage: requirements v011 sha256:859793a829779da58821b376ce561aa6c9ff2b7013b50
 | 2026-11-28T21:20:06Z | requirements-review | requirements-approval | human:komy (product-owner) | reviews/requirements-011.md PASS (F-001..F-054 closed; F-055 low, non-blocking: VER-013 lacks the Swahili 'coming soon' wording) |
 | 2026-11-28T21:21:37Z | requirements-approval | requirements-approved | system-designer | requirements v011 approved by komy (product-owner) against sha256:859793a829779da58821b376ce561aa6c9ff2b7013b50011ee227adb26a72814 |
 | 2026-11-28T21:28:23Z | requirements-approved | options-review | lead (coordinating decisions owned by human:komy (architect); human:komy (data-owner); human:komy (product-owner)) | DEC-001..DEC-010 proposed; drafts/03-options.md written |
+| 2026-11-28T21:52:17Z | options-review | designing | system-designer | DEC-001..DEC-010 decided by komy (user-turn:2026-11-28/follow all recommendations; DEC-009 B because the date isn't fixed; Swahili first) |

@@ -332,8 +332,10 @@ analyst's trigger re-check for the narrowed scope, for the record:
   people who agreed (Q-047, no location data), reader addresses in logs
   for at most 7 days, and komy's own account. Whether existing privacy
   handling covers them is open, non-blocking (Q-051). The pages now sit
-  inside a platform that holds real farmer data in production, but they
-  read none of it (CON-001). The
+  inside a platform that holds real farmer data in production; the only
+  platform data they read is the names of group-buying suppliers, for the
+  approval check, which may be personal data for individual traders and is
+  never published (CON-004). The
   sponsor may revisit the profile if any of these is judged a customer-data
   exposure.
 - Identity, payments, compliance, irreversible migration, blast radius: no
@@ -362,5 +364,5 @@ Owning-gate: 1
 Links: GOAL-001
 Metric: Page visits a month across all blog and web academy pages, taken from the anonymous visit counts per page per day (Q-007, Q-015, Q-019; SRC-018, SRC-021, SRC-024). A visit is one page opened by a real browser, not a search-engine robot, while komy is not signed in; every opening counts, reloads included (Q-033, SRC-029)
 Baseline: 0 blog articles and 0 web academy pages published (no blog or web academy at the base SHA, SRC-007); farmers ask komy questions weekly, no count (SRC-015)
-Target: 100 page visits a month, over the first 3 months after the pages go public (Q-019; SRC-021, SRC-024); no overall deadline (SRC-016)
-Guardrail: The existing platform's behaviour, pages, SMS texts, rules, switches and tests do not change, and every test and build check that passes at base SHA caa931d8 still passes unchanged (SRC-001, SRC-012); no fee, payment or messaging-app integration appears (SRC-009); no reader details are entered or kept, and no cookie or address is stored (SRC-014, SRC-018); no item gives medicine, dose, diagnosis, building measurements or building specifications; feed and water amounts are allowed (SRC-018, SRC-019, SRC-026 Q-021)
+Target: 100 page visits a month, over the first 3 months after launch, the day komy switches the real platform on for real farmers after the launch preconditions are met (Q-019, Q-057; SRC-021, SRC-024, SRC-035); depends on the platform's launch, which has no date; no overall deadline (SRC-016)
+Guardrail: The existing platform's behaviour, pages, SMS texts, rules, switches and tests do not change, except the new menu tab and pages, the front page's "Learn" link and the platform-wide log settings (CON-001), and every test and build check that passes at base SHA caa931d8 still passes unchanged (SRC-001, SRC-012); no fee, payment or messaging-app integration appears (SRC-009); no reader details are entered or kept; the blog and academy pages set no cookie for readers who are not signed in, the front page's one form-protection cookie being accepted via any route including "Learn" (Q-028, Q-059); no reader address is stored, and technical logs keep it 7 days or less, or as long as the privacy note states (Q-032, Q-058) (SRC-014, SRC-018, SRC-035); no item gives medicine, dose, diagnosis, building measurements or building specifications; feed and water amounts are allowed (SRC-018, SRC-019, SRC-026 Q-021)

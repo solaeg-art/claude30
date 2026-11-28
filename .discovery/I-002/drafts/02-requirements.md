@@ -5,14 +5,13 @@
 > `Links` and `Verification` take comma-separated exact ids. Prose mentions do
 > not create edges.
 >
-> Status: **Gate 2 draft, not ready for review.** Blocking questions still
-> open: Q-023 (may komy see plans or only counts), plus new proposals PQ-31
-> and PQ-32 below, which come from the Q-005 answer. Answers given as "all
-> suggestions" (SRC-017, SRC-019, SRC-020) should be read back to komy one
-> at a time at the Gate 2 approval. Every `Priority`, every RISK
-> `Treatment`, `Likelihood` and `Impact`, and every NFR number marked
-> "analyst proposal" is the analyst's proposal; komy decides them at that
-> approval.
+> Status: **ready for requirements review (pass 001).** No blocking
+> question remains. Open non-blocking: Q-014 to Q-018, Q-024 to Q-028,
+> Q-030, and new PQ-33 below. Answers given as "all suggestions" (SRC-017,
+> SRC-019, SRC-020, SRC-021) should be read back to komy one at a time at
+> the Gate 2 approval. Every `Priority`, every RISK `Treatment`,
+> `Likelihood` and `Impact`, and every NFR number marked "analyst proposal"
+> is the analyst's proposal; komy decides them at that approval.
 >
 > Names used: **the planner** is the free public AI farm planner, a new tab
 > inside the main platform, one website with the same sign-in and backups
@@ -37,12 +36,16 @@
    tab (Q-029, SRC-020).
 2. He sees the warning, in English and Swahili (Q-004): "This is a preliminary guide, not a construction or veterinary plan. Have it checked by a qualified fundi, engineer and vet before building. We are not responsible for how it is built or used." Whether
    he must tick to accept it is open (Q-027).
-3. He enters what he has: the area he can build on, his money, his county
-   (not his exact location), layers only at first (Q-006), and any other fixed choices (PQ-32). There
+3. He enters, by fixed choices and numbers only: land size, county (not
+   his exact location), budget band (under KES 200,000; KES 200,000 to
+   500,000; over KES 500,000), target number of layers (layers only at
+   first, Q-006), water source (piped, borehole, rain tank, none) and power
+   (mains, solar, none) (Q-032, SRC-021). There
    is no free-text box, only fixed choices and numbers (Q-021). He is never
    asked for his name or phone number (Q-007, Q-010).
 4. The checked rules work out the numbers (house size, number of birds that
-   fit the area and money, feed and water amounts) (Q-008). A qualified Kenyan livestock
+   fit the land and the budget band, feed and water amounts; the budget band
+   suggests a matching flock size without listing prices, Q-032) (Q-008). A qualified Kenyan livestock
    officer or vet writes or checks these rules once and komy approves them
    (Q-002).
 5. Claude writes the preliminary plan and roadmap around those numbers,
@@ -55,7 +58,10 @@
    it (Q-001, Q-010).
 8. The planner prepares the fuller final design and full roadmap: a printable layout
    drawing with sizes, a list of materials and the full step-by-step
-   roadmap, with no prices (Q-005, SRC-020), following the SMS tips rule: no medicine names, vaccine doses or
+   roadmap, with no prices (Q-005, SRC-020); materials quantities come from
+   rules a qualified fundi or quantity surveyor checks once and komy
+   approves, and until then say "approximate; confirm with your fundi"
+   (Q-031, SRC-021), following the SMS tips rule: no medicine names, vaccine doses or
    diagnoses; it may say "plan your vaccinations with a vet" (Q-011). Again with the warning and structure note.
 9. 30 days after the farmer's last visit to the plan, his inputs and plans
    are deleted (Q-003, Q-010, Q-022).
@@ -64,7 +70,7 @@
     (Q-012).
 
 ## Exceptions and manual fallbacks
-- **Inputs too small or out of range** (area or money cannot fit the
+- **Inputs too small or out of range** (the land or budget band cannot fit the
   smallest house the checked rules allow, or a bird type other than layers is asked about):
   the planner says so plainly and shows no plan; it never guesses (FR-009).
   The smallest values come from the checked rules (Q-002); broilers and
@@ -87,7 +93,8 @@
 - **Names or phone numbers typed in:** not possible; there is no free-text
   box (Q-021).
 - **A plan is wrong and the farmer complains:** komy is the support contact
-  (SRC-003); whether komy may see a farmer's plan to help is open (Q-023).
+  (SRC-003); komy sees only counts and totals, never an individual plan (Q-023,
+  SRC-021), so komy helps from what the farmer tells him.
 
 ## BR-001 - Every plan carries the non-responsibility warning
 Owning-gate: 2
@@ -107,14 +114,14 @@ Open-questions: Q-027
 ## BR-002 - Checked rules set every number; the AI only explains
 Owning-gate: 2
 Links: OUTCOME-001
-Statement: A qualified Kenyan livestock officer or vet writes or checks the fixed rules once (bird densities, house sizes, feed and water) and komy approves them. Every number in a plan (birds per square metre, house size, number of birds, feed and water amounts, and any quantity) comes from fixed, checked rules; the AI only explains those numbers and writes the plan and roadmap around them.
-Source: SRC-017 (Q-008), SRC-019 (Q-002)
+Statement: A qualified Kenyan livestock officer or vet writes or checks the fixed rules once (bird densities, house sizes, feed and water), a qualified fundi or quantity surveyor checks the materials-quantity rules once, and komy approves them; until the materials rules are checked, the materials list says "approximate; confirm with your fundi". Every number in a plan (birds per square metre, house size, number of birds, feed and water amounts, and any quantity) comes from fixed, checked rules; the AI only explains those numbers and writes the plan and roadmap around them.
+Source: SRC-017 (Q-008), SRC-019 (Q-002), SRC-021 (Q-031, Q-032)
 Rationale: Wrong numbers can harm birds and waste the farmer's money; fixed rules can be checked, AI text cannot be relied on to.
 Owner: product-owner
 Priority: must
 Consequence-of-omission: The AI could invent densities or sizes that overcrowd birds or overspend the farmer's money.
 Example: Given the checked rules give 300 birds for a made-up 60 square metre area, when the AI writes the plan, then the plan says 300 birds, never another number.
-Acceptance-oracle: For each made-up fixture, every number in the shown plan equals a number computed by the checked rules for those inputs, and the rule set carries the livestock officer's or vet's check and komy's approval.
+Acceptance-oracle: For each made-up fixture, every number in the shown plan equals a number computed by the checked rules for those inputs, and the rule set carries the livestock officer's or vet's check, the fundi's or quantity surveyor's check of materials rules (or the materials list shows "approximate; confirm with your fundi"), and komy's approval.
 Assumptions: none
 Dependencies: none
 Open-questions: none
@@ -152,8 +159,8 @@ Open-questions: none
 ## BR-005 - Nothing identifying, county only, kept 30 days behind a private link
 Owning-gate: 2
 Links: OUTCOME-001
-Statement: The planner never asks for a name or phone number; only the county, never the exact location, is used; a farmer's inputs and plans are kept only so he can return by a private link, and are deleted 30 days after his last visit to the plan; the form has no free-text box, only fixed choices and numbers.
-Source: SRC-017 (Q-003, Q-007, Q-010), SRC-020 (Q-021, Q-022)
+Statement: The planner never asks for a name or phone number; only the county, never the exact location, is used; a farmer's inputs and plans are kept only so he can return by a private link, and are deleted 30 days after his last visit to the plan; the form has no free-text box, only fixed choices and numbers; komy sees only counts and totals, never an individual plan.
+Source: SRC-017 (Q-003, Q-007, Q-010), SRC-020 (Q-021, Q-022), SRC-021 (Q-023)
 Rationale: komy chose to keep as little about farmers as possible while allowing the two-step flow.
 Owner: data-owner
 Priority: must
@@ -162,7 +169,7 @@ Example: Given a plan last visited on 1 March, when 30 days have passed with no 
 Acceptance-oracle: The planner's form has no free-text, name, phone or exact-location field; no stored plan's last visit is older than the 30-day limit.
 Assumptions: none
 Dependencies: none
-Open-questions: Q-023
+Open-questions: none
 
 ## BR-006 - Free for farmers, AI cost capped at KES 5,000 a month
 Owning-gate: 2
@@ -183,17 +190,17 @@ Open-questions: Q-024
 Owning-gate: 2
 Links: BR-005, BR-004
 Verification: VER-001
-Statement: A public page, reachable without sign-in, reached from a "Farm planner" link on the public front page and, for signed-in roles, a tab, collects the area the farmer can build on, his money in KES, his county from the list of Kenya's 47 counties, and any other fixed choices set by PQ-32 (layers only at first, Q-006), using only fixed choices and numbers, with no free-text, name, phone or exact-location field.
-Source: SRC-001, SRC-017 (Q-007, Q-010), SRC-019 (Q-006, Q-019), SRC-020 (Q-021, Q-029)
+Statement: A public page, reachable without sign-in, reached from a "Farm planner" link on the public front page and, for signed-in roles, a tab, collects exactly: land size, county from the list of Kenya's 47 counties, budget band (under KES 200,000; KES 200,000 to 500,000; over KES 500,000), target number of layers, water source (piped, borehole, rain tank, none) and power (mains, solar, none) (layers only at first, Q-006), using only fixed choices and numbers, with no free-text, name, phone or exact-location field.
+Source: SRC-001, SRC-017 (Q-007, Q-010), SRC-019 (Q-006, Q-019), SRC-020 (Q-021, Q-029), SRC-021 (Q-032)
 Rationale: The flow starts from what the farmer has, without identifying him.
 Owner: product-owner
 Priority: must
 Consequence-of-omission: No plan can be prepared, or identifying details are collected.
-Example: Given a visitor not signed in, when he opens the planner, then he sees fields for area, money and county, the planner says it covers layers, and there is none for name or phone.
+Example: Given a visitor not signed in, when he opens the planner, then he sees exactly those six fields, the planner says it covers layers, and there is none for name or phone.
 Acceptance-oracle: A client with no session gets the form; its fields are exactly the approved list.
 Assumptions: none
 Dependencies: none
-Open-questions: PQ-32
+Open-questions: none
 
 ## FR-002 - Preliminary plan from checked numbers with AI explanation
 Owning-gate: 2
@@ -205,7 +212,7 @@ Rationale: The core of the request: a plan to start from what the farmer has.
 Owner: product-owner
 Priority: must
 Consequence-of-omission: No planner.
-Example: Given made-up inputs of 60 square metres, KES 200,000, Nakuru county and layers, when the farmer submits, then he sees a preliminary plan whose numbers match the checked rules, with the warning and the structure note.
+Example: Given made-up inputs of 60 square metres, Nakuru county, budget band KES 200,000 to 500,000, 300 target layers, borehole water and solar power, when the farmer submits, then he sees a preliminary plan whose numbers match the checked rules, with the warning and the structure note.
 Acceptance-oracle: For each made-up fixture, the shown plan's numbers equal the rule outputs and the warning and structure note are present.
 Assumptions: none
 Dependencies: FR-001
@@ -248,16 +255,16 @@ Owning-gate: 2
 Links: BR-004, BR-001, BR-002, BR-003
 Verification: VER-005
 Statement: When the farmer confirms his preliminary plan, the planner prepares the fuller final design and full roadmap containing a printable layout drawing with sizes, a list of materials and the full step-by-step roadmap, with no prices, all numbers from the checked rules, the warning and the structure note.
-Source: SRC-002 (Q-001), SRC-020 (Q-005)
+Source: SRC-002 (Q-001), SRC-020 (Q-005), SRC-021 (Q-031)
 Rationale: The fuller design is what the farmer starts from.
 Owner: product-owner
 Priority: must
 Consequence-of-omission: The farmer gets only a rough plan.
 Example: Given a confirmed made-up plan, when the farmer opens his link, then the final design and roadmap show, with the warning and structure note.
-Acceptance-oracle: For a confirmed fixture, the final design contains a printable layout drawing with sizes, a materials list and the roadmap, no price or KES amount for materials, and the warning and structure note on the drawing and on the page.
+Acceptance-oracle: For a confirmed fixture, the final design contains a printable layout drawing with sizes, a materials list and the roadmap, no price or KES amount for materials, materials quantities marked "approximate; confirm with your fundi" while the materials rules are unchecked, and the warning and structure note on the drawing and on the page.
 Assumptions: none
 Dependencies: FR-004
-Open-questions: PQ-31
+Open-questions: none
 
 ## FR-006 - Deletion after 30 days
 Owning-gate: 2
@@ -279,7 +286,7 @@ Open-questions: none
 Owning-gate: 2
 Links: BR-005, BR-002
 Verification: VER-007
-Statement: What is sent to Claude contains only the allowed inputs (area, money, county, bird type, the other approved inputs) and the checked-rule numbers, never a name, phone number or exact location.
+Statement: What is sent to Claude contains only the allowed inputs (land size, county, budget band, target number of layers, water source, power) and the checked-rule numbers, never a name, phone number or exact location.
 Source: SRC-017 (Q-007)
 Rationale: The data-owner allowed sending farmer details to Claude only on these terms.
 Owner: data-owner
@@ -311,7 +318,7 @@ Open-questions: Q-024
 Owning-gate: 2
 Links: BR-002
 Verification: VER-009
-Statement: When the area or money cannot fit the smallest house the checked rules allow, or the farmer asks for birds other than layers, the planner says so plainly and shows no plan.
+Statement: When the land size or budget band cannot fit the smallest house the checked rules allow, or the farmer asks for birds other than layers, the planner says so plainly and shows no plan.
 Source: SRC-017 (Q-008)
 Rationale: The AI must not guess when the rules give no answer.
 Owner: product-owner
@@ -327,8 +334,8 @@ Open-questions: none
 Owning-gate: 2
 Links: BR-004
 Verification: VER-018
-Statement: The planner counts final designs produced in each calendar month, a count with nothing about any farmer, so komy can see progress toward 20 a month.
-Source: SRC-020 (Q-013)
+Statement: The planner counts final designs produced in each calendar month, a count with nothing about any farmer, so komy can see progress toward 20 a month; komy sees only counts and totals, never an individual plan.
+Source: SRC-020 (Q-013), SRC-021 (Q-023)
 Rationale: The success measure needs a count that survives the 30-day deletion.
 Owner: sponsor
 Priority: must
@@ -337,7 +344,7 @@ Example: Given 3 made-up final designs in June, when komy views the count, then 
 Acceptance-oracle: After made-up plans are created and deleted, the monthly count still equals the number of final designs produced, and holds no inputs or links.
 Assumptions: none
 Dependencies: FR-005
-Open-questions: Q-023
+Open-questions: none
 
 ## NFR-001 - Planner pages are light for phone data
 Owning-gate: 2
@@ -501,7 +508,7 @@ Residual: yes
 Owning-gate: 2
 Links: BR-005
 Verification: VER-012
-Statement: A forwarded or overheard link lets another person see a farmer's area, money and county.
+Statement: A forwarded or overheard link lets another person see a farmer's land size, budget band and county.
 Likelihood: medium
 Impact: low
 Treatment: proposed accept with reduce: no name or phone kept, 30-day deletion (BR-005); acceptance is the risk-owner's decision
@@ -527,6 +534,17 @@ Statement: A start-up roadmap names a medicine, vaccine product, dose or diagnos
 Likelihood: medium
 Impact: high
 Treatment: proposed reduce: the SMS tips rule binds the roadmap (Q-011) and the text check removes medicine names, vaccine doses and diagnoses (FR-003); acceptance is the risk-owner's decision
+Acceptance-owner: risk-owner
+Residual: yes
+
+## RISK-008 - Materials quantities are wrong
+Owning-gate: 2
+Links: FR-005, BR-002
+Verification: VER-016
+Statement: A materials list over- or under-states quantities, so the farmer buys too much or too little, especially before the materials rules are checked.
+Likelihood: medium
+Impact: medium
+Treatment: proposed reduce: materials rules checked once by a qualified fundi or quantity surveyor, "approximate; confirm with your fundi" until then (Q-031); acceptance is the risk-owner's decision
 Acceptance-owner: risk-owner
 Residual: yes
 
@@ -622,7 +640,7 @@ Evidence-owner: product-owner
 
 ## VER-016 - Checked rules reviewed by a qualified person
 Owning-gate: 2
-Method: inspection: the rule set carries the written check of a qualified Kenyan livestock officer or vet and komy's recorded approval (Q-002)
+Method: inspection: the rule set carries the written check of a qualified Kenyan livestock officer or vet, the materials rules the check of a qualified fundi or quantity surveyor (or the "approximate" label is shown), and komy's recorded approval (Q-002, Q-031)
 Environment: not applicable: review of the rule set
 Evidence-owner: product-owner
 
@@ -640,10 +658,9 @@ Evidence-owner: tester (building team)
 
 ## Proposed questions
 Ranked by decision impact; the lead assigns Q- ids. Recorded open
-questions (Q-023 blocking; Q-014 to Q-018, Q-024 to Q-028 and Q-030
-non-blocking) are not repeated.
+questions (Q-014 to Q-018, Q-024 to Q-028 and Q-030, all non-blocking)
+are not repeated.
 
 | PQ | Class | Gate | Question | Why it matters | Example answers | Answer owner | Due |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| PQ-31 | blocking | 2 | The materials list gives quantities (for example iron sheets, timber, wire mesh). Who works out and checks those quantities? The livestock officer or vet checks bird densities, house sizes, feed and water (Q-002), not building materials. | Q-008 says every number comes from checked rules; materials have no checker yet | a) a qualified fundi or quantity surveyor checks the materials rules once, komy approves; b) materials listed by name only, no quantities; c) other | product-owner | before Gate 2 approval |
-| PQ-32 | blocking | 2 | The farmer enters his money, but plans carry no prices (Q-005). How should money shape the plan: for example a fixed cost-per-bird figure in the checked rules, money shown back only for his own reference, or the money question dropped? And what other fixed choices does the form ask (for example how many birds he wants, water source)? | Without prices the planner cannot turn money into a plan size; the form's fields are still unfixed | a) a checked cost-per-bird guide sets a top flock size; b) money not used for sizing; c) drop the money field; d) other | product-owner | before Gate 2 approval |
+| PQ-33 | non-blocking | 2 | Who checks the table that turns a budget band into a suggested flock size? The vet checks densities, sizes, feed and water (Q-002) and the fundi checks materials (Q-031); the budget-to-flock table has no named checker. | Q-008 says every number comes from checked rules | a) the vet or livestock officer, with the other rules; b) komy alone; c) the fundi or quantity surveyor | product-owner | before Gate 2 approval |

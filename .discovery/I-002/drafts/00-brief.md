@@ -121,7 +121,9 @@ owner and the designer; no source-level change is prescribed here):
    of these the AI may work out itself, and which must come from checked
    rules, was open. Resolved by Q-008: fixed, checked rules set the numbers;
    the AI only explains them and writes the plan and roadmap around them
-   (SRC-017). Who supplies and checks those rules is still open (Q-002).
+   (SRC-017). Resolved by Q-002 and Q-031: a livestock officer or vet
+   checks those rules, a fundi or quantity surveyor checks materials rules,
+   komy approves (SRC-019, SRC-021).
 3. **Structure.** Whether plans cover structural parts (foundations, posts,
    roof, walls) at all was open. Resolved by Q-009: layout and sizes only, plus a clear note to
    have the structure designed and checked by a qualified fundi or engineer
@@ -156,9 +158,9 @@ owner and the designer; no source-level change is prescribed here):
    (SRC-019); the pilot
    limit is a group-buying rule and does not by itself bind the planner.
 10. **Prices and costs.** Group buying has posted supplier prices behind
-    sign-in (SRC-012). Resolved by Q-005: no prices in plans (SRC-020). How the
-    farmer's money input shapes a plan without prices is open (PQ-32 in
-    `02-requirements.md`).
+    sign-in (SRC-012). Resolved by Q-005: no prices in plans (SRC-020). Resolved by
+    Q-032: a budget band shapes a suggested flock size without prices
+    (SRC-021).
 11. **Running cost of a free AI service.** The service is free and public
     (SRC-001); every AI plan costs komy money to produce, and nothing limits
     use today. Who pays and what limit applies was open. Resolved by
@@ -175,7 +177,7 @@ owner and the designer; no source-level change is prescribed here):
     launch (SRC-018). Whether the planner also lives inside the platform,
     or apart from it, was open. Resolved by Q-019: inside the main platform
     as a tab, one website, the same sign-in and backups (SRC-019). How a
-    farmer who is not signed in reaches the tab is open (answered by Q-029: a
+    farmer who is not signed in reaches the tab was open (answered by Q-029: a
     "Farm planner" link on the public front page, the tab for every
     signed-in role, SRC-020).
 
@@ -245,8 +247,9 @@ was told (SRC-016).
 The twelve questions proposed at Gate 1 are recorded as Q-007 to Q-018 in
 MANIFEST.md. Answered so far: Q-007, Q-008, Q-009, Q-010, Q-012 (SRC-017).
 Later answered: Q-011 (SRC-019), Q-013 (SRC-020). Open: Q-014 to Q-018
-(non-blocking). Gate 2 questions are recorded as Q-019 to Q-030; Q-023 is
-the only open blocking one; new proposals are in `02-requirements.md`.
+(non-blocking). Gate 2 questions are recorded as Q-019 to Q-030; none
+remains blocking (Q-023, Q-031, Q-032 answered, SRC-021); new proposals
+are in `02-requirements.md`.
 
 ## GOAL-001 - Free AI farm planner for any farmer in Kenya
 Owning-gate: 1

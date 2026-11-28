@@ -100,6 +100,7 @@ Current-handoff: none
 | Q-030 | non-blocking | 2 | Must the vet or livestock officer re-check later changes to the planner's fixed rules? | product-owner | lead | Gate 2 | open | — | none |
 | Q-031 | blocking | 2 | Who works out and checks the materials quantities in the final design (the vet or livestock officer checks only densities, sizes, feed and water)? | product-owner | lead | Gate 2 | answered | all suggestions: a qualified fundi or quantity surveyor checks the rules behind the materials quantities once, and komy approves them; until then the materials list says 'approximate; confirm with your fundi' | komy; user-turn:2026-11-28/all suggestions (I-002 Q-023, Q-031, Q-032) |
 | Q-032 | blocking | 2 | Since plans show no prices, how does the farmer's budget shape the plan, and which other fixed choices does the form ask? | product-owner | lead | Gate 2 | answered | all suggestions: the farmer picks a budget band (under KES 200,000; KES 200,000-500,000; over KES 500,000) and the plan suggests a matching flock size without listing prices; the form asks only fixed choices: land size, county, budget band, target number of layers, water source (piped, borehole, rain tank, none), power (mains, solar, none) | komy; user-turn:2026-11-28/all suggestions (I-002 Q-023, Q-031, Q-032) |
+| Q-033 | non-blocking | 2 | Who checks the table that turns a budget band into a suggested flock size? | product-owner | lead | Gate 2 | open | — | none |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |

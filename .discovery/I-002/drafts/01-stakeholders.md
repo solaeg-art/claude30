@@ -16,7 +16,7 @@
 | Neighbours of farms built from plans | unknown | Affected by siting, manure and smell (SRC-005); rules open (Q-004) | not yet | unassigned |
 | Birds housed under a plan (welfare) | not applicable: represented through rules | Density, ventilation and water needs set by plan rules (Q-002) | not applicable | unassigned (no welfare specialist named) |
 | Registered vets and para-professionals | unknown | The existing tip rule refers health problems to them; whether the roadmap does too is open (SRC-013, Q-011) | not yet | unassigned |
-| Building, livestock-housing and veterinary specialists who would check plan rules | unknown | A qualified Kenyan livestock officer or vet writes or checks the fixed rules once; komy approves (Q-002) | not yet | unassigned (not yet named) |
+| Building, livestock-housing and veterinary specialists who would check plan rules | unknown | A qualified Kenyan livestock officer or vet writes or checks the fixed rules once; a qualified fundi or quantity surveyor checks the materials rules once; komy approves (Q-002, Q-031) | not yet | unassigned (not yet named) |
 | Legal reviewer for the warning and data handling | unknown | A Kenyan lawyer checks the warning wording once before launch (Q-004); data handling review open (Q-016) | not yet | unassigned (not yet named) |
 | Kenyan authorities for building approval, environment, livestock and data protection | not applicable: regulators, not consulted | May require approvals or set rules plans must respect (Q-004) | not applicable | not applicable |
 | AI service provider (Anthropic's Claude, Q-007) | not applicable: an outside service, not consulted | Receives farmer inputs (no name, no phone, county only) to write plans and roadmaps around checked numbers (Q-007, Q-008) | not applicable | not applicable |
@@ -43,18 +43,18 @@ named. No specialist consultation is recorded.
 | Term | Meaning | Source |
 | --- | --- | --- |
 | Farm planner | The free public AI page where a farmer enters what he has and receives a plan | SRC-001 |
-| Farmer inputs | What the farmer enters: the area he can build on, his money, and other fixed choices only, no free text (Q-021); the full list is open (PQ-32) | SRC-001 |
+| Farmer inputs | What the farmer enters: the area he can build on, his money, exactly: land size, county, budget band, target number of layers, water source and power; fixed choices and numbers only (Q-021, Q-032) | SRC-001 |
 | Preliminary plan | The first, rough design and plan shown after the farmer enters his inputs | SRC-002 |
-| Confirm | The farmer saying yes to his preliminary plan so the final design can follow; how he returns is open (Q-003, Q-010) | SRC-002 |
+| Confirm | The farmer saying yes to his preliminary plan so the final design can follow; he returns by his private link (Q-010) | SRC-002, SRC-017 |
 | Final design | The fuller design prepared after the farmer confirms; a printable layout drawing with sizes, a materials list and the full roadmap, no prices (Q-005) | SRC-002 |
 | Roadmap | The step-by-step path to start, prepared by AI; follows the SMS tips rule (Q-011) | SRC-001 |
 | Warning | The message on every plan: the platform is "not responsible for any failures in the implementation"; wording fixed by Q-004 in English and Swahili, checked once by a Kenyan lawyer before launch | SRC-002 |
-| Plan rules | Checked facts a plan must respect, such as house dimensions, bird densities, ventilation and water needs; source open (Q-002) | SRC-005 |
-| Structural parts | Parts of a building that carry weight: foundations, posts, roof, walls; whether plans cover them is open (Q-009) | analyst's plain-language gloss |
+| Plan rules | Checked facts a plan must respect (house sizes, bird densities, feed, water, materials quantities); checked by a livestock officer or vet and a fundi or quantity surveyor, approved by komy | SRC-019, SRC-021 (Q-002, Q-031) |
+| Structural parts | Parts of a building that carry weight: foundations, posts, roof, walls; plans do not design them (Q-009) | SRC-017 |
 | Biosecurity entry | The controlled way into a poultry house that keeps disease out, named in earlier framing | SRC-005 |
 | Fundi | A local builder or craftsman | SRC-005 |
-| Layer, broiler, kienyeji | Egg-laying hens, meat chickens, and improved indigenous chickens; which the planner covers is open (Q-006) | SRC-011, Q-006 |
-| AI service | An outside computer service that writes text or works things out from what it is given; which one and what it may decide are open (Q-007, Q-008) | analyst's plain-language gloss |
+| Layer, broiler, kienyeji | Egg-laying hens, meat chickens, and improved indigenous chickens; the planner covers layers only at first (Q-006) | SRC-011, SRC-019 |
+| AI service | An outside computer service that writes text from what it is given; here Anthropic's Claude only, explaining numbers set by checked rules (Q-007, Q-008) | SRC-017 |
 | Add-on | New pages beside the existing platform; nothing existing changes | SRC-001 |
 | Group buying | The existing SMS-first service where helpers place joint orders of feed and other items for farmers | SRC-009 |
 | Made-up data | Invented people, numbers and farms used in every copy except production | SRC-008, SRC-009 |
@@ -62,6 +62,7 @@ named. No specialist consultation is recorded.
 | Private link | A web address given only to the farmer that opens his plan without signing in; works until 30 days after the last visit | SRC-017 (Q-010) |
 | Monthly cap | The most komy pays for the AI in a month, KES 5,000; at the cap the planner pauses until next month | SRC-017 (Q-012) |
 | Structure note | The clear note on every plan to have the structure designed and checked by a qualified fundi or engineer | SRC-017 (Q-009) |
+| Budget band | One of three money ranges the farmer picks (under KES 200,000; KES 200,000 to 500,000; over KES 500,000) that shapes the suggested flock size; no prices shown | SRC-021 (Q-032) |
 | Fail-closed | Project setting under which a sensitive initiative cannot be handed to the building team until the project enables it | `.discovery/pex.config` |
 
 ## Source register
@@ -86,4 +87,5 @@ named. No specialist consultation is recorded.
 | SRC-017 | Answers "a, yes I-002 too" to Q-003, Q-007, Q-008, Q-009, Q-010 and Q-012: private link, no name or phone, deleted after 30 days; Anthropic's Claude only, county only; checked rules set the numbers, AI explains; layout and sizes only plus a structure-check note; komy pays, KES 5,000 a month cap, planner pauses with a polite message | interview | 2026-11-28 | high | MANIFEST.md Questions; "all suggestions" style answer, read-back advisable at Gate 2 approval |
 | SRC-018 | I-001 Q-030 and Q-052 answers: blog and academy built inside the main platform as a new menu tab, one website, public only at launch; komy runs it; existing pages, texts and SMS rules unchanged | interview | 2026-11-28 | high | I-001 MANIFEST.md; binds I-001 only; planner placement open (Q-019) |
 | SRC-019 | Answers "Q-063 suggestion, I-002 all suggestions" to Q-002 (livestock officer or vet writes or checks the rules once, komy approves), Q-004 (warning wording in English and Swahili, Kenyan lawyer checks once before launch), Q-006 (layers only at first), Q-011 (roadmap follows the SMS tips rule; may say "plan your vaccinations with a vet"), Q-019 (inside the main platform as a tab, one website, same sign-in and backups) | interview | 2026-11-28 | high | MANIFEST.md Questions; "all suggestions" style answer, read-back advisable at Gate 2 approval |
-| SRC-020 | Answers "Q-064 suggestions, I-002 all suggestions" to Q-005 (final design adds a printable layout drawing with sizes, a materials list and the full roadmap; no prices), Q-013 (20 final designs a month within 3 months of launch), Q-020 (polite "The planner is busy, please try again later"; nothing that failed the check shown), Q-021 (no free-text box; fixed choices and numbers only), Q-022 (30 days from the farmer's last visit), Q-029 ("Farm planner" link on the public front page for everyone; tab for every signed-in role) | interview | 2026-11-28 | high | MANIFEST.md Questions; "all suggestions" style answer, read-back advisable at Gate 2 approval; the no-prices answer leaves the money input's use open (PQ-32) |
+| SRC-020 | Answers "Q-064 suggestions, I-002 all suggestions" to Q-005 (final design adds a printable layout drawing with sizes, a materials list and the full roadmap; no prices), Q-013 (20 final designs a month within 3 months of launch), Q-020 (polite "The planner is busy, please try again later"; nothing that failed the check shown), Q-021 (no free-text box; fixed choices and numbers only), Q-022 (30 days from the farmer's last visit), Q-029 ("Farm planner" link on the public front page for everyone; tab for every signed-in role) | interview | 2026-11-28 | high | MANIFEST.md Questions; "all suggestions" style answer, read-back advisable at Gate 2 approval; the no-prices answer leaves the money input's use open (Q-032) |
+| SRC-021 | Answers "all suggestions (I-002 Q-023, Q-031, Q-032)": Q-023 komy sees only counts and totals, never an individual plan; Q-031 a qualified fundi or quantity surveyor checks the materials-quantity rules once and komy approves, until then "approximate; confirm with your fundi"; Q-032 budget bands (under KES 200,000; KES 200,000-500,000; over KES 500,000) suggest a flock size without prices, form asks only land size, county, budget band, target layers, water source (piped, borehole, rain tank, none), power (mains, solar, none) | interview | 2026-11-28 | high | MANIFEST.md Questions; "all suggestions" style answer, read-back advisable at Gate 2 approval |

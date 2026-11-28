@@ -96,6 +96,8 @@ Current-handoff: none
 | Q-026 | non-blocking | 2 | If a farmer loses the private link, do they simply start again? | product-owner | lead | Gate 2 | open | — | none |
 | Q-027 | non-blocking | 2 | Must the farmer tick a box to accept the warning before seeing a plan? | risk-owner | lead | Gate 2 | open | — | none |
 | Q-028 | non-blocking | 2 | Is there a limit of plans per day (per device or overall)? | sponsor | lead | Gate 2 | open | — | none |
+| Q-029 | blocking | 2 | How does a farmer who is not signed in reach the planner tab (for example a link on the public front page), and which signed-in roles see the tab? | product-owner | lead | Gate 2 | open | — | none |
+| Q-030 | non-blocking | 2 | Must the vet or livestock officer re-check later changes to the planner's fixed rules? | product-owner | lead | Gate 2 | open | — | none |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |

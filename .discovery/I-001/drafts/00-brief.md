@@ -210,7 +210,7 @@ resolved by komy's answers are kept with their resolution:
    within 7 days (Q-032); the hosting company's own logs on the platform's
    host (Kenya for production, SRC-031) may keep them for the host's own
    period, which is disclosed, not bounded, and possibly unknown (Q-058;
-   what applies if it cannot be found or has no limit is open, Q-061). SRC-025's findings about the platform's own
+   if it is not known or has no limit, the privacy note says plainly "Our hosting company may keep visitor addresses in its own logs; we do not control how long", and the pages still go public, Q-061). SRC-025's findings about the platform's own
    deploy files show how such logs are missed: container output kept
    until removal, application logs "kept 14 days by the host" (internal
    ids only), and firewall logging of blocked visitors. A platform-wide
@@ -337,8 +337,8 @@ analyst's trigger re-check for the narrowed scope, for the record:
   logs keep addresses at most 7 days (Q-032). **For the sponsor at
   approval:** the hosting company's own logs may keep reader addresses for
   a period not yet known, which is disclosed in the privacy note, not
-  bounded (Q-058); what applies if it cannot be found or has no limit is
-  open (Q-061). Readers never sign in to read, and
+  bounded (Q-058); if it is not known or has no limit, the note says plainly
+  "Our hosting company may keep visitor addresses in its own logs; we do not control how long" (Q-061). Readers never sign in to read, and
   the pages record nothing about which party read what. The exact
   personal data the pages may involve is listed in CON-004: pictures of
   people who agreed (Q-047, no location data), reader addresses in our

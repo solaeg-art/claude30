@@ -36,8 +36,9 @@ add-on: the SMS group-buying platform stays as it is (SRC-001, SRC-008).
 Evidence and its limits: before the split, komy answered the question "who
 struggles today without such plans" with "Farmers ask me weekly" (SRC-006;
 confidence medium: komy's own observation, no count, no list of topics).
-What farmers do today instead, what goes wrong for them, and how komy would
-know the planner helped are `unknown` (Q-014, Q-013).
+What farmers do today instead and what goes wrong
+for them are `unknown` (Q-014). komy's success measure is 20 final designs
+a month within 3 months of launch (Q-013, SRC-020).
 
 ## Current state and evidence
 - **No planner exists.** The platform at the base SHA has no planner page,
@@ -155,9 +156,9 @@ owner and the designer; no source-level change is prescribed here):
    (SRC-019); the pilot
    limit is a group-buying rule and does not by itself bind the planner.
 10. **Prices and costs.** Group buying has posted supplier prices behind
-    sign-in (SRC-012). Whether final-design costs use any price source, and
-    which, is open (Q-005); using group-buying prices or naming its
-    suppliers would touch the group-buying platform (SRC-001).
+    sign-in (SRC-012). Resolved by Q-005: no prices in plans (SRC-020). How the
+    farmer's money input shapes a plan without prices is open (PQ-32 in
+    `02-requirements.md`).
 11. **Running cost of a free AI service.** The service is free and public
     (SRC-001); every AI plan costs komy money to produce, and nothing limits
     use today. Who pays and what limit applies was open. Resolved by
@@ -243,9 +244,9 @@ was told (SRC-016).
 ## Questions raised at Gate 1
 The twelve questions proposed at Gate 1 are recorded as Q-007 to Q-018 in
 MANIFEST.md. Answered so far: Q-007, Q-008, Q-009, Q-010, Q-012 (SRC-017).
-Later answered: Q-011 (SRC-019). Open: Q-013 (blocking); Q-014 to Q-018
-(non-blocking). Gate 2 questions are recorded as Q-019 to Q-028 (Q-019
-answered, SRC-019); new proposals are listed in `02-requirements.md`.
+Later answered: Q-011 (SRC-019), Q-013 (SRC-020). Open: Q-014 to Q-018
+(non-blocking). Gate 2 questions are recorded as Q-019 to Q-030; Q-023 is
+the only open blocking one; new proposals are in `02-requirements.md`.
 
 ## GOAL-001 - Free AI farm planner for any farmer in Kenya
 Owning-gate: 1

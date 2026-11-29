@@ -7,11 +7,18 @@
 >
 > Status: **ready for requirements review (pass 001).** No blocking
 > question remains. Open non-blocking: Q-014 to Q-018, Q-024 to Q-028,
-> Q-030, and new PQ-33 below. Answers given as "all suggestions" (SRC-017,
+> Q-030, Q-033, and new Q-034 and Q-035 below (raised after the evidence
+> review of SRC-001, SRC-008, SRC-010, SRC-012, SRC-019 and SRC-020). Answers given as "all suggestions" (SRC-017,
 > SRC-019, SRC-020, SRC-021) should be read back to komy one at a time at
 > the Gate 2 approval. Every `Priority`, every RISK `Treatment`,
 > `Likelihood` and `Impact`, and every NFR number marked "analyst proposal"
 > is the analyst's proposal; komy decides them at that approval.
+>
+> "Free", "public", "any farmer in Kenya", "add-on" and "group buying
+> unchanged" rest on the owner's confirmation of the combined idea in I-001
+> before the split, and "existing tests unchanged" on I-001's Q-052 and the
+> lead's dispatch (SRC-001, SRC-008); none is restated for I-002 yet
+> (Q-034).
 >
 > Names used: **the planner** is the free public AI farm planner, a new tab
 > inside the main platform, one website with the same sign-in and backups
@@ -33,7 +40,12 @@
 ## Target process
 1. The farmer opens the planner without signing in, from the "Farm
    planner" link on the public front page; signed-in roles also see it as a
-   tab (Q-029, SRC-020).
+   tab (Q-029, SRC-020). The front page is an existing page; adding this
+   link changes it, as Q-029 allows (CON-001). Today no public page takes
+   input from a visitor who is not signed in, other than the sign-in steps
+   and the admin login, and the existing terms page needs sign-in (SRC-012),
+   so everything the farmer must read, including the warning, is on the
+   planner pages themselves.
 2. He sees the warning, in English and Swahili (Q-004): "This is a preliminary guide, not a construction or veterinary plan. Have it checked by a qualified fundi, engineer and vet before building. We are not responsible for how it is built or used." Whether
    he must tick to accept it is open (Q-027).
 3. He enters, by fixed choices and numbers only: land size, county (not
@@ -61,8 +73,10 @@
    roadmap, with no prices (Q-005, SRC-020); materials quantities come from
    rules a qualified fundi or quantity surveyor checks once and komy
    approves, and until then say "approximate; confirm with your fundi"
-   (Q-031, SRC-021), following the SMS tips rule: no medicine names, vaccine doses or
-   diagnoses; it may say "plan your vaccinations with a vet" (Q-011). Again with the warning and structure note.
+   (Q-031, SRC-021), following the SMS tips rule in full: general husbandry
+   only, no medicine, vaccine product, dose or diagnosis, and health problems
+   referred to a registered vet or para-professional (Q-011, SRC-013); it may
+   say "plan your vaccinations with a vet" (Q-011). Again with the warning and structure note.
 9. 30 days after the farmer's last visit to the plan, his inputs and plans
    are deleted (Q-003, Q-010, Q-022).
 10. komy pays the AI cost, capped at KES 5,000 a month; when the cap is
@@ -175,7 +189,7 @@ Open-questions: none
 Owning-gate: 2
 Links: OUTCOME-001
 Statement: The planner is free for farmers; komy pays the AI cost up to KES 5,000 a month; when the cap is reached the planner pauses until next month and shows a polite message.
-Source: SRC-001, SRC-017 (Q-012)
+Source: SRC-001 ("free" carried over from I-001, Q-034), SRC-017 (Q-012)
 Rationale: A free public AI page must not run up costs komy cannot carry.
 Owner: sponsor
 Priority: must
@@ -184,7 +198,7 @@ Example: Given KES 5,000 of AI cost recorded in a month, when a farmer starts a 
 Acceptance-oracle: In a test copy with a lowered made-up cap, no AI request is made once recorded cost reaches the cap, and the pause message shows.
 Assumptions: none
 Dependencies: none
-Open-questions: Q-024
+Open-questions: Q-024, Q-034
 
 ## FR-001 - Planner form collects only allowed inputs
 Owning-gate: 2
@@ -222,17 +236,17 @@ Open-questions: Q-015
 Owning-gate: 2
 Links: BR-002, BR-003
 Verification: VER-003
-Statement: Before showing AI-written text, the planner checks that every number in it matches a checked-rule number for those inputs that it contains no structural specification, and that it names no medicine, vaccine dose or diagnosis (Q-011); text that fails is not shown, and the farmer sees "The planner is busy, please try again later". The same message shows when the AI service does not answer.
-Source: SRC-017 (Q-008, Q-009), SRC-019 (Q-011), SRC-020 (Q-020)
+Statement: Before showing AI-written text, the planner checks that every number in it matches a checked-rule number for those inputs, that it contains no structural specification, and that it names no medicine, vaccine product, dose or diagnosis (the SMS tips rule in full, Q-011, SRC-013); text that fails is not shown, and the farmer sees "The planner is busy, please try again later". The same message shows when the AI service does not answer.
+Source: SRC-013, SRC-017 (Q-008, Q-009), SRC-019 (Q-011), SRC-020 (Q-020)
 Rationale: The AI may write numbers or details it was told not to.
 Owner: risk-owner
 Priority: must
 Consequence-of-omission: An AI-invented density or structural detail reaches the farmer.
 Example: Given a stand-in AI that returns "keep 500 birds" when the rules give 300, when the plan is prepared, then that text is not shown.
-Acceptance-oracle: With a stand-in AI returning a wrong number, a structural specification, a medicine name, a vaccine dose or a diagnosis, the farmer never sees that text; a line saying "plan your vaccinations with a vet" may be shown; with a failing or silent stand-in AI the farmer sees only the busy message.
+Acceptance-oracle: With a stand-in AI returning a wrong number, a structural specification, a medicine name, a vaccine product name, a dose or a diagnosis, the farmer never sees that text; a line saying "plan your vaccinations with a vet" may be shown; with a failing or silent stand-in AI the farmer sees only the busy message.
 Assumptions: none
 Dependencies: FR-002
-Open-questions: none
+Open-questions: Q-035
 
 ## FR-004 - Private link to return
 Owning-gate: 2
@@ -254,17 +268,17 @@ Open-questions: Q-026
 Owning-gate: 2
 Links: BR-004, BR-001, BR-002, BR-003
 Verification: VER-005
-Statement: When the farmer confirms his preliminary plan, the planner prepares the fuller final design and full roadmap containing a printable layout drawing with sizes, a list of materials and the full step-by-step roadmap, with no prices, all numbers from the checked rules, the warning and the structure note.
-Source: SRC-002 (Q-001), SRC-020 (Q-005), SRC-021 (Q-031)
+Statement: When the farmer confirms his preliminary plan, the planner prepares the fuller final design and full roadmap containing a printable layout drawing with sizes, a list of materials and the full step-by-step roadmap, with no prices, all numbers from the checked rules, the warning and the structure note. The roadmap follows the SMS tips rule in full: general husbandry only, no medicine, vaccine product, dose or diagnosis, and wherever it mentions bird health it refers health problems to a registered vet or para-professional (for example "plan your vaccinations with a vet").
+Source: SRC-002 (Q-001), SRC-013, SRC-019 (Q-011), SRC-020 (Q-005), SRC-021 (Q-031)
 Rationale: The fuller design is what the farmer starts from.
 Owner: product-owner
 Priority: must
 Consequence-of-omission: The farmer gets only a rough plan.
 Example: Given a confirmed made-up plan, when the farmer opens his link, then the final design and roadmap show, with the warning and structure note.
-Acceptance-oracle: For a confirmed fixture, the final design contains a printable layout drawing with sizes, a materials list and the roadmap, no price or KES amount for materials, materials quantities marked "approximate; confirm with your fundi" while the materials rules are unchecked, and the warning and structure note on the drawing and on the page.
+Acceptance-oracle: For a confirmed fixture, the final design contains a printable layout drawing with sizes, a materials list and the roadmap, no price or KES amount for materials, materials quantities marked "approximate; confirm with your fundi" while the materials rules are unchecked, the warning and structure note on the drawing and on the page, no medicine, vaccine product, dose or diagnosis in the roadmap, and every roadmap step about bird health referring to a registered vet or para-professional.
 Assumptions: none
 Dependencies: FR-004
-Open-questions: none
+Open-questions: Q-035
 
 ## FR-006 - Deletion after 30 days
 Owning-gate: 2
@@ -410,16 +424,16 @@ Verification-method: automated test with made-up costs
 Owning-gate: 2
 Links: OUTCOME-001
 Verification: VER-013
-Statement: No group-buying page, SMS text or rule changes, and every test and build check that passes at base SHA caa931d8 still passes unchanged, unless a later packet explicitly allows a change. Allowed exception: the planner is added inside the main platform as a new tab for every signed-in role (one website, the same sign-in and backups), and the public front page gets a "Farm planner" link for everyone (Q-019, Q-029).
-Source: SRC-001, SRC-008, SRC-019 (Q-019), SRC-020 (Q-029)
+Statement: No group-buying page, SMS text or rule changes, and every test and build check that passes at base SHA caa931d8 still passes unchanged, unless a later packet explicitly allows a change. Allowed exception, which does change existing pages: the existing public front page gets a "Farm planner" link for everyone, and the navigation of signed-in pages gets a new planner tab for every signed-in role (one website, the same sign-in and backups) (Q-019, Q-029); nothing else on those pages changes. I-001's exception for its own tab and link (SRC-018) does not cover these I-002 changes; this statement is I-002's own allowance.
+Source: SRC-001 (add-on and group buying unchanged, carried over from I-001), SRC-008 (existing tests unchanged: I-001 Q-052 and the lead's dispatch, medium for I-002), SRC-010, SRC-019 (Q-019), SRC-020 (Q-029)
 Owner: sponsor
-Rationale: The planner is an add-on inside the platform.
+Rationale: The planner is an add-on inside the platform. The front-page and tab changes rest on owner answers (Q-019, Q-029, accepted as "all suggestions"); the "unchanged" rule and the "existing tests unchanged" rule are carried over from I-001 and need confirming for I-002 (Q-034).
 
 ## CON-002 - No banned integrations
 Owning-gate: 2
 Links: OUTCOME-001
 Verification: VER-013
-Statement: No SMS-provider, payment, credit-bureau or messaging-app integration, and the existing no-fee and money-path build checks keep passing.
+Statement: No SMS-provider, payment, credit-bureau or messaging-app integration, and the existing no-fee and money-path build checks keep passing. These checks scan every application Python file (other than migrations and the check file) and every HTML page template, so they cover the planner's own code and page texts.
 Source: SRC-008, SRC-010
 Owner: architect
 Rationale: Dispatch constraint and existing platform rule.
@@ -456,9 +470,9 @@ Owning-gate: 2
 Links: BR-006
 Verification: VER-013
 Statement: The planner charges farmers nothing.
-Source: SRC-001, SRC-010
+Source: SRC-001 ("free" carried over from I-001, Q-034), SRC-010, SRC-017 (Q-012)
 Owner: sponsor
-Rationale: Free service; existing no-fee rule.
+Rationale: Free service (komy pays the AI cost, Q-012); existing no-fee build check.
 
 ## RISK-001 - Someone builds an unsafe structure from a plan
 Owning-gate: 2
@@ -533,7 +547,7 @@ Verification: VER-003
 Statement: A start-up roadmap names a medicine, vaccine product, dose or diagnosis, which could harm birds if wrong.
 Likelihood: medium
 Impact: high
-Treatment: proposed reduce: the SMS tips rule binds the roadmap (Q-011) and the text check removes medicine names, vaccine doses and diagnoses (FR-003); acceptance is the risk-owner's decision
+Treatment: proposed reduce: the SMS tips rule binds the roadmap in full (Q-011, SRC-013), the text check withholds any medicine, vaccine product, dose or diagnosis (FR-003), and the roadmap refers health problems to a registered vet or para-professional (FR-005); acceptance is the risk-owner's decision
 Acceptance-owner: risk-owner
 Residual: yes
 
@@ -562,7 +576,7 @@ Evidence-owner: tester (building team); inspection by product-owner
 
 ## VER-003 - Wrong AI text is never shown
 Owning-gate: 2
-Method: automated test with an AI stand-in returning wrong numbers, structural details, medicine names, vaccine doses and diagnoses
+Method: automated test with an AI stand-in returning wrong numbers, structural details, medicine names, vaccine product names, doses and diagnoses
 Environment: test copy with made-up data
 Evidence-owner: tester (building team)
 
@@ -574,7 +588,7 @@ Evidence-owner: tester (building team)
 
 ## VER-005 - Final design only after confirmation and with approved contents
 Owning-gate: 2
-Method: automated test plus product-owner inspection against the Q-005 contents (drawing with sizes, materials list, roadmap, no prices)
+Method: automated test plus product-owner inspection against the Q-005 contents (drawing with sizes, materials list, roadmap, no prices) and the full SMS tips rule (Q-011: no medicine, vaccine product, dose or diagnosis; health problems referred to a registered vet or para-professional)
 Environment: test copy with made-up data
 Evidence-owner: tester (building team); inspection by product-owner
 
@@ -658,9 +672,10 @@ Evidence-owner: tester (building team)
 
 ## Proposed questions
 Ranked by decision impact; the lead assigns Q- ids. Recorded open
-questions (Q-014 to Q-018, Q-024 to Q-028 and Q-030, all non-blocking)
-are not repeated.
+questions (Q-014 to Q-018, Q-024 to Q-028, Q-030 and Q-033, all
+non-blocking) are not repeated. PQ-33 is recorded as Q-033.
 
 | PQ | Class | Gate | Question | Why it matters | Example answers | Answer owner | Due |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| PQ-33 | non-blocking | 2 | Who checks the table that turns a budget band into a suggested flock size? The vet checks densities, sizes, feed and water (Q-002) and the fundi checks materials (Q-031); the budget-to-flock table has no named checker. | Q-008 says every number comes from checked rules | a) the vet or livestock officer, with the other rules; b) komy alone; c) the fundi or quantity surveyor | product-owner | before Gate 2 approval |
+| Q-034 | non-blocking | 2 | For I-002, do these points confirmed for the combined idea in I-001 still hold: the planner is free for farmers; any farmer in Kenya may use it without signing in; it is an add-on, so group-buying pages, SMS texts and rules stay as they are, apart from the front-page "Farm planner" link and the signed-in tab; and existing tests stay unchanged unless the final packet allows a change? | GOAL-001, BR-006, CON-001 and CON-006 rest on I-001's confirmation (I-001 transition log, I-001 Q-052) and the lead's dispatch, not on an I-002 answer (SRC-001, SRC-008) | a) yes, all of them; b) yes, except existing tests may change where the packet says; c) it may charge farmers later | sponsor | before Gate 2 approval (read-back) |
+| Q-035 | non-blocking | 2 | The roadmap follows the SMS tips rule (Q-011). The full rule is: general husbandry only, no medicine, vaccine product, dose or diagnosis, and health problems referred to a registered vet or para-professional. Q-011's wording left out "vaccine product" and the referral. Should the roadmap follow the full rule? | FR-003 and FR-005 use the full rule (SRC-013); a narrower reading would let vaccine product names through | a) yes, the full rule; b) only what Q-011 says | product-owner | before Gate 2 approval (read-back) |

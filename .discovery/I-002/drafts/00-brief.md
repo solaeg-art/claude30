@@ -14,14 +14,15 @@ I-001 confirmed" (SRC-003). komy is non-technical and works from a tablet
 (SRC-008). The data handling policy is the project default (SRC-004). The
 idea was first raised inside I-001 and moved here by the sponsor's split
 (SRC-005). I-001 (public blog and web academy) is a separate initiative and
-is not changed by this one (SRC-001, SRC-005).
+is not changed by this one (SRC-005).
 
 ## Problem
 In the owner's words (SRC-001): "what i need to do about the design of the
-poultry is to have a AI service" where the farmer adds the information he
-has (the size of the area he needs to build on, money and other inputs) and
-the system prepares a design and plan for him to start, "including the full
-roadmap by AI". A preliminary plan comes first; once the farmer confirms it,
+poultry is to have a AI service". As restated by the lead in MANIFEST.md
+(SRC-001; no read-back of this restatement is recorded for I-002): the
+farmer adds the information he has (the size of the area he needs to build
+on, money and other inputs) and the system prepares a design and plan for
+him to start, including the full roadmap by AI. A preliminary plan comes first; once the farmer confirms it,
 a fuller final design follows, with the warning "we are not responsible for
 any failures in the implementation" (Q-001, SRC-002).
 
@@ -31,7 +32,12 @@ what to build or in what order. komy wants a free public web page where the
 farmer types in what he has and gets back, first, a rough plan, and then,
 after he says yes to it, a fuller design and a step-by-step roadmap, all
 prepared by AI, each carrying the non-responsibility warning. It is an
-add-on: the SMS group-buying platform stays as it is (SRC-001, SRC-008).
+add-on: the SMS group-buying platform stays as it is, apart from a "Farm
+planner" link on the public front page and a tab for signed-in roles
+(Q-019, Q-029). "Free", "public", "any farmer in Kenya", "add-on" and
+"group buying unchanged" come from the owner's confirmation of the
+combined idea in I-001, before the split (SRC-001); they have not been
+restated for I-002, and confirming them is proposed (Q-034).
 
 Evidence and its limits: before the split, komy answered the question "who
 struggles today without such plans" with "Farmers ask me weekly" (SRC-006;
@@ -72,12 +78,16 @@ farmers (registration), sms, orders (group buying), ledger, privacy, ops,
 web (party pages and komy's back office), academy (SMS tips), demo and test
 phones (SRC-009).
 
-**Interfaces.** Public without sign-in: the front page, sign-in, terms and
-health, plus the SMS webhook. Everything else (farmers, orders, prices,
-support, komy's back office) sits behind a phone-code sign-in with one role
-per session; komy's back office also needs a second factor (SRC-012). There
-is no public form today that accepts input from someone who is not signed
-in, other than the sign-in steps (SRC-012).
+**Interfaces.** Reachable without party sign-in: the front page, the
+sign-in steps (phone, then code), sign-out and health; the SMS webhook and
+an uptime callback, each with a token in the address; and the admin login,
+which has its own login (SRC-012). The terms page is not public: it needs a
+signed-in party, so a visitor who is not signed in cannot read it today
+(SRC-012). Everything else (farmers, orders, prices, support, komy's back
+office) sits behind a phone-code sign-in with one role per session; komy's
+back office also needs a second factor (SRC-012). There is no public form
+today that accepts input from a visitor who is not signed in, other than
+the sign-in steps and the admin login (SRC-012).
 
 **Data stores and flows.** One application database and a separate
 insert-only ledger store, both behind adapters; SMS goes through an adapter
@@ -86,8 +96,9 @@ are stored with name, county, location, bird type (broiler, layer or
 kienyeji), flock size and language, each record with a retain-until date
 (SRC-011). The platform keeps privacy notice versions stating a lawful
 basis, handles rights requests and deletion, and purges on retention dates
-(SRC-011, SRC-014). Farmer-data models are guarded: pages and jobs may read
-them only through the policy module (SRC-010). There is no outbound
+(SRC-011, SRC-014). Farmer-data models are guarded: page and job code (views, URL, admin
+and job modules, management commands and the web area) may read them only
+through the policy module (SRC-010). There is no outbound
 connection to any outside service except through the SMS adapter (SRC-009,
 SRC-015).
 
@@ -100,11 +111,13 @@ reported, not enforced (SRC-009). Sign-in session cookies last up to 14
 days (SRC-012).
 
 **Automated rules that already guard the platform** (SRC-010): the build
-fails if code or templates name a fee, commission, subscription or levy
-(except to state the no-fee rule), or name payment, credit-bureau or
-messaging-app terms (including "M-Pesa", "wallet", "WhatsApp", "payout",
-"escrow"); farmer data must be read through the policy module; every
-farmer-facing SMS text needs English and Swahili.
+fails if any application Python file (other than database migrations and
+the check file itself) or any HTML page template names a fee, commission,
+subscription or levy (except to state the no-fee rule), or names payment,
+credit-bureau or messaging-app terms (including "M-Pesa", "wallet",
+"WhatsApp", "payout", "escrow"; the dependency list is checked for these
+too); page and job code (not templates) must read farmer data through the
+policy module; every farmer-facing SMS text needs English and Swahili.
 
 **Conflicts and tensions between the request and current reality** (for the
 owner and the designer; no source-level change is prescribed here):
@@ -130,8 +143,9 @@ owner and the designer; no source-level change is prescribed here):
    (SRC-017).
 4. **Keeping inputs and coming back to confirm.** The two-step flow
    (preliminary, then final after the farmer confirms; SRC-002) needs the
-   farmer to find his preliminary plan again. Public pages keep nothing about
-   a visitor today, and sign-in exists only for registered parties
+   farmer to find his preliminary plan again. No public page today takes
+   input from a visitor who is not signed in, other than the sign-in steps
+   and the admin login, and sign-in exists only for registered parties
    (SRC-012). Whether inputs are kept, how long, and how the farmer returns
    was open. Resolved by Q-003 and Q-010: a private link, no name or phone
    asked, inputs and plans deleted after 30 days (SRC-017).
@@ -149,9 +163,13 @@ owner and the designer; no source-level change is prescribed here):
    lives decides whether this bites; a Gate 3 matter.
 8. **Health in the roadmap.** A "full roadmap" for starting a flock may
    naturally include a vaccination programme. The existing SMS tip rule
-   forbids medicine, vaccine product, dose or diagnosis (SRC-013). Resolved by
-   Q-011: the roadmap follows that rule and may say "plan your vaccinations
-   with a vet" (SRC-019).
+   reads: general husbandry only, no medicine, vaccine product, dose or
+   diagnosis, and health problems are referred to a registered vet or
+   para-professional (SRC-013). Resolved by Q-011: the roadmap follows that
+   rule and may say "plan your vaccinations with a vet" (SRC-019). Q-011's
+   own wording ("no medicine names, vaccine doses or diagnoses") is shorter
+   than the rule it adopts; the requirements use the full rule, and
+   confirming that is proposed (Q-035).
 9. **Bird types.** The platform already knows broiler, layer and kienyeji
    farmers, with a 500-bird broiler limit in the group-buying pilot
    (SRC-011). Resolved by Q-006: layers only at first; broilers and kienyeji may follow
@@ -162,7 +180,7 @@ owner and the designer; no source-level change is prescribed here):
     Q-032: a budget band shapes a suggested flock size without prices
     (SRC-021).
 11. **Running cost of a free AI service.** The service is free and public
-    (SRC-001); every AI plan costs komy money to produce, and nothing limits
+    (SRC-001, carried over from I-001; Q-034); every AI plan costs komy money to produce, and nothing limits
     use today. Who pays and what limit applies was open. Resolved by
     Q-012: komy pays, capped at KES 5,000 a month; at the cap the planner
     pauses until next month with a polite message (SRC-017).
@@ -179,12 +197,15 @@ owner and the designer; no source-level change is prescribed here):
     as a tab, one website, the same sign-in and backups (SRC-019). How a
     farmer who is not signed in reaches the tab was open (answered by Q-029: a
     "Farm planner" link on the public front page, the tab for every
-    signed-in role, SRC-020).
+    signed-in role, SRC-020). The front page is an existing page, so this
+    changes it; I-001's exception for its own tab and link (SRC-018) does
+    not cover I-002, so the I-002 requirements state their own allowance
+    (CON-001).
 
 ## Affected users and stakeholders
 Full map in `01-stakeholders.md`. In short:
 - **Users:** any farmer in Kenya using the free public planner page
-  (SRC-001).
+  (SRC-001, carried over from I-001, Q-034; Q-029).
 - **People whose work changes:** komy, as operator, rule owner and support
   contact for wrong or failed plans (SRC-003).
 - **People affected but not in the room:** builders (fundis) who build from
@@ -192,7 +213,7 @@ Full map in `01-stakeholders.md`. In short:
   birds' welfare; vets and para-professionals; the AI service provider;
   Kenyan building, environment and livestock authorities (SRC-005, Q-004).
 - **People who must not be affected:** existing group-buying parties and
-  registered farmers (SRC-001).
+  registered farmers (SRC-001, carried over from I-001; Q-034).
 - **Decision authority:** komy holds all six capacities (SRC-003). No
   specialist (legal, structural, livestock) is consulted yet (Q-002, Q-004).
 
@@ -202,9 +223,13 @@ also applies to I-002 has not been asked (Q-018).
 
 ## Non-goals
 From the owner's idea and the dispatch constraints (SRC-001, SRC-002,
-SRC-008):
+SRC-008). The first, third and fourth items rest on the I-001 confirmation
+of the combined idea, I-001's Q-052 and the lead's dispatch, not on an
+I-002 answer; confirming them for I-002 is proposed (Q-034):
 - No change to the SMS group-buying platform, its pages, SMS texts or rules,
-  and no change to its existing tests unless a later packet allows it.
+  and no change to its existing tests unless a later packet allows it;
+  the only changes to existing pages are the "Farm planner" link on the
+  public front page and the tab for signed-in roles (Q-019, Q-029).
 - No change to I-001 (blog and web academy).
 - No fee, charge or subscription for farmers; the planner is free.
 - No SMS-provider, payment, credit-bureau or messaging-app integration.
@@ -218,7 +243,9 @@ SRC-008):
   qualified fundi or engineer (Q-009).
 - No name, phone number or exact location asked or sent to the AI (Q-007,
   Q-010).
-- No medicine names, vaccine doses or diagnoses in the roadmap (Q-011).
+- No medicine, vaccine product, dose or diagnosis in the roadmap; health
+  problems are referred to a registered vet or para-professional (Q-011,
+  SRC-013).
 - No broiler or kienyeji plans at first (Q-006).
 - No prices in plans (Q-005).
 - No free-text box on the form (Q-021).
@@ -249,12 +276,15 @@ MANIFEST.md. Answered so far: Q-007, Q-008, Q-009, Q-010, Q-012 (SRC-017).
 Later answered: Q-011 (SRC-019), Q-013 (SRC-020). Open: Q-014 to Q-018
 (non-blocking). Gate 2 questions are recorded as Q-019 to Q-030; none
 remains blocking (Q-023, Q-031, Q-032 answered, SRC-021); new proposals
-are in `02-requirements.md`.
+are in `02-requirements.md`. Q-033 (budget-to-flock table checker) is
+recorded and open. Proposed after evidence review: Q-034 (confirm the
+I-001 carry-overs for I-002) and Q-035 (confirm the full tips rule for the
+roadmap), both non-blocking, in `02-requirements.md`.
 
 ## GOAL-001 - Free AI farm planner for any farmer in Kenya
 Owning-gate: 1
-Statement: Any farmer in Kenya can use a free public web page to enter what he has (the area he can build on, his money and other inputs) and receive an AI-prepared preliminary poultry design and plan, then, after he confirms it, a fuller final design with a full roadmap to start, each carrying the warning that the platform is not responsible for failures in the implementation, as an add-on that leaves the SMS group-buying platform unchanged.
-Source: SRC-001, SRC-002, SRC-005, SRC-008
+Statement: Any farmer in Kenya can use a free public web page to enter what he has (the area he can build on, his money and other inputs) and receive an AI-prepared preliminary poultry design and plan, then, after he confirms it, a fuller final design with a full roadmap to start, each carrying the warning that the platform is not responsible for failures in the implementation, as an add-on that leaves the SMS group-buying platform unchanged apart from a "Farm planner" link on the public front page and a tab for signed-in roles.
+Source: SRC-001 (free, public, any farmer in Kenya and add-on carried over from I-001; Q-034), SRC-002, SRC-005, SRC-008, SRC-019 (Q-019), SRC-020 (Q-029)
 
 ## OUTCOME-001 - Farmers start from a confirmed plan
 Owning-gate: 1
@@ -262,4 +292,4 @@ Links: GOAL-001
 Metric: final designs produced a month, counted without anything about any farmer (Q-013, SRC-020)
 Baseline: 0 final designs a month; 0 plans produced (no planner exists at base SHA caa931d8, SRC-012); farmers ask komy weekly, no count (SRC-006)
 Target: 20 final designs a month within 3 months of launch (Q-013, SRC-020); deadline unknown (Q-018)
-Guardrail: The SMS group-buying platform does not change: every test and build check that passes at base SHA caa931d8 still passes unchanged, and no group-buying page, SMS text or rule changes (SRC-001, SRC-008, SRC-010); no fee, payment, SMS-provider, credit-bureau or messaging-app integration appears (SRC-008, SRC-010); no plan is shown without the non-responsibility warning (SRC-002); no real personal data exists outside production (SRC-008); nothing of the third-party TikTok images is reproduced (SRC-007)
+Guardrail: The SMS group-buying platform does not change: every test and build check that passes at base SHA caa931d8 still passes unchanged, and no group-buying page, SMS text or rule changes, apart from the "Farm planner" link on the public front page and the tab for signed-in roles (SRC-001 and SRC-008, carried over from I-001 and its Q-052, Q-034; SRC-010; Q-019, Q-029); no fee, payment, SMS-provider, credit-bureau or messaging-app integration appears (SRC-008, SRC-010); no plan is shown without the non-responsibility warning (SRC-002); no real personal data exists outside production (SRC-008, SRC-009); nothing of the third-party TikTok images is reproduced (SRC-007)

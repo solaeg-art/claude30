@@ -10,12 +10,12 @@
 Initiative: I-001
 Title: Farm planner, blog and academy add-on for Kenyan poultry farmers
 Created: 2026-11-27T17:52:59Z
-Status: slicing
-Current-owner: delivery-slicer
+Status: delivery-approval
+Current-owner: human:komy (product-owner)
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: design v003 approved; delivery map drafted → next: delivery-slicer
+Latest-handoff: delivery v001 frozen; verify-handoff --delivery ok (60/60 requirements covered) → next: human:komy (product-owner)
 
 ## Profile
 Profile: standard
@@ -74,6 +74,7 @@ Current-handoff: none
 | design/v001 | design | v001 | sha256:40818eb523d6b9428e7cc59ddb8cc3e3a329f4b0a5d8cdaeedf001980edbe9e1 | withdrawn |
 | design/v002 | design | v002 | sha256:853cf575446ba58b2844149c2fb885fd201bf3acb1aca517a704df4b9813375f | withdrawn |
 | design/v003 | design | v003 | sha256:0d95a6c3b953439bb873be0380f64ddd5790530945f4b8b408ab32ad391a817f | approved |
+| delivery/v001 | delivery | v001 | sha256:d03d8e8a35b5337198727e222c585939166822309dd3f26b186a0a5b66d6e662 | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -257,3 +258,4 @@ Coverage: design v003 sha256:0d95a6c3b953439bb873be0380f64ddd5790530945f4b8b408a
 | 2026-11-29T16:35:44Z | design-review | design-approval | human:komy (architect) | reviews/design-003.md PASS; residual risks RISK-101..105, 108, 109 accepted by komy |
 | 2026-11-29T16:36:56Z | design-approval | design-approved | delivery-slicer | design v003 approved by komy (risk-owner) against sha256:0d95a6c3b953439bb873be0380f64ddd5790530945f4b8b408ab32ad391a817f |
 | 2026-11-29T16:44:09Z | design-approved | slicing | delivery-slicer | design v003 approved; delivery map drafted |
+| 2026-11-29T16:44:10Z | slicing | delivery-approval | human:komy (product-owner) | delivery v001 frozen; verify-handoff --delivery ok (60/60 requirements covered) |

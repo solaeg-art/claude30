@@ -10,12 +10,12 @@
 Initiative: I-001
 Title: Farm planner, blog and academy add-on for Kenyan poultry farmers
 Created: 2026-11-27T17:52:59Z
-Status: delivery-approval
-Current-owner: human:komy (product-owner)
+Status: slicing
+Current-owner: delivery-slicer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: delivery v001 frozen; verify-handoff --delivery ok (60/60 requirements covered) → next: human:komy (product-owner)
+Latest-handoff: delivery v001 approved by komy (product-owner,delivery-rep) against sha256:d03d8e8a35b5337198727e222c585939166822309dd3f26b186a0a5b66d6e662; draft the Now-slice handoff packet → next: delivery-slicer
 
 ## Profile
 Profile: standard
@@ -55,7 +55,7 @@ Agent-toolkit-commit: 2db06e7f2ed25721f86de3aa95561f166d9c67c8
 ## Baselines
 Current-requirements: v011
 Current-design: v003
-Current-delivery: none
+Current-delivery: v001
 Current-handoff: none
 
 | Key | Type | Version | Hash | State |
@@ -74,7 +74,7 @@ Current-handoff: none
 | design/v001 | design | v001 | sha256:40818eb523d6b9428e7cc59ddb8cc3e3a329f4b0a5d8cdaeedf001980edbe9e1 | withdrawn |
 | design/v002 | design | v002 | sha256:853cf575446ba58b2844149c2fb885fd201bf3acb1aca517a704df4b9813375f | withdrawn |
 | design/v003 | design | v003 | sha256:0d95a6c3b953439bb873be0380f64ddd5790530945f4b8b408ab32ad391a817f | approved |
-| delivery/v001 | delivery | v001 | sha256:d03d8e8a35b5337198727e222c585939166822309dd3f26b186a0a5b66d6e662 | candidate |
+| delivery/v001 | delivery | v001 | sha256:d03d8e8a35b5337198727e222c585939166822309dd3f26b186a0a5b66d6e662 | approved |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -82,6 +82,7 @@ Current-handoff: none
 | requirements/v011 | sha256:859793a829779da58821b376ce561aa6c9ff2b7013b50011ee227adb26a72814 | komy | product-owner | 2026-11-28T21:21:37Z | I approve requirements v011 sha256:859793a8. Accept RISK-005, RISK-007, RISK-010, RISK-019 | user-turn:2026-11-28/I approve requirements v011 sha256:859793a8. Accept RISK-005, RISK-007, RISK-010, RISK-019 | product-owner: the 51 requirements of v011 become the base for design, slicing and the build packet; reopening them later redoes the work built on them; residual risks RISK-005, RISK-007, RISK-010 and RISK-019 accepted separately; known low finding F-055 (VER-013 lacks the Swahili 'coming soon' wording) carried to the design stage |
 | design/v003 | sha256:0d95a6c3b953439bb873be0380f64ddd5790530945f4b8b408ab32ad391a817f | komy | architect | 2026-11-29T16:36:47Z | I approve design v003 sha256:0d95a6c3. Accept RISK-101, RISK-102, RISK-103, RISK-104, RISK-105, RISK-108, RISK-109 | user-turn:2026-11-29/I approve design v003 sha256:0d95a6c3. Accept RISK-101, RISK-102, RISK-103, RISK-104, RISK-105, RISK-108, RISK-109 | architect: design v003 (system design, data and risk, ADR-001..013, governed by DEC-001..011) becomes the base for slicing and the build packet; residual risks RISK-101, 102, 103, 104, 105, 108, 109 accepted with the approval and requirements-stage residual risks RISK-001..004, 006, 008, 009, 011..013, 015..017 accepted separately; known low findings F-023, F-024, F-025 carried to slicing; changing the design later redoes the slicing and packet built on it |
 | design/v003 | sha256:0d95a6c3b953439bb873be0380f64ddd5790530945f4b8b408ab32ad391a817f | komy | risk-owner | 2026-11-29T16:36:56Z | I approve design v003 sha256:0d95a6c3. Accept RISK-101, RISK-102, RISK-103, RISK-104, RISK-105, RISK-108, RISK-109 | user-turn:2026-11-29/I approve design v003 sha256:0d95a6c3. Accept RISK-101, RISK-102, RISK-103, RISK-104, RISK-105, RISK-108, RISK-109 | risk-owner: design v003 is approved with residual risks RISK-101, 102, 103, 104, 105, 108, 109 and the requirements-stage residual risks RISK-001..004, 006, 008, 009, 011..013, 015..017 accepted; these risks stay open and are watched through VER checks; a later design change re-opens the risk assessment |
+| delivery/v001 | sha256:d03d8e8a35b5337198727e222c585939166822309dd3f26b186a0a5b66d6e662 | komy | product-owner,delivery-rep | 2026-11-29T17:12:06Z | I approve delivery v001 sha256:d03d8e8a, order A. The plan is doable | user-turn:2026-11-29/1. I approve delivery v001 sha256:d03d8e8a, order A. The plan is doable, 2. group 2 confirmed, 3. Q-075 a, Q-074 public at once" reminder no | product-owner: the Now/Next/Later map of v001 becomes fixed, order A (SLICE-001 articles first, then SLICE-002..008, SLICE-009 at launch); only the Now slice gets an execution packet; changing the map later redoes packets built on it; delivery-rep: komy confirms the slices are feasible to execute (no estimates); residual risks already accepted; F-023, F-024, F-025 carried as stop-and-return conditions |
 
 ## Questions
 | ID | Class | Gate | Question | Answer-owner | Resolution-owner | Due | State | Answer | Receipt |
@@ -159,8 +160,8 @@ Current-handoff: none
 | Q-071 | blocking | 4 | Does adding, replacing or removing a picture, or changing a video, clear approval so the item comes off until komy approves again? | product-owner | lead | Gate 4 | answered | all suggestions: yes, adding, replacing or removing a picture, or changing a video, takes the item off the site until komy approves it again | komy; user-turn:2026-11-28/all suggestions (design questions) |
 | Q-072 | blocking | 4 | How does komy approve the fixed reader wordings kept in code (for example the privacy note, video note, 'Learn' and link texts) in English and Swahili? | product-owner | lead | Gate 4 | answered | all suggestions: before launch the developer sends komy all fixed reader wordings (privacy note, video note, 'Learn', link texts) in English and Swahili as one list; komy approves them in chat and the approval is recorded like other decisions | komy; user-turn:2026-11-28/all suggestions (design questions) |
 | Q-073 | non-blocking | 4 | Accept the hosting rule that a production host must allow time-limited deletion of our own app logs, otherwise it cannot be chosen? | data-owner | lead | Gate 4 | answered | all suggestions: yes, a production host must allow time-limited deletion of our own app logs, otherwise it cannot be chosen | komy; user-turn:2026-11-28/all suggestions (design questions) |
-| Q-074 | non-blocking | 4 | Before launch day, should komy's content back office on production show a reminder such as 'anything you approve here is public at once'? It would only lower the chance of RISK-109. | product-owner | lead | before design approval | open | — | none |
-| Q-075 | non-blocking | 5 | What title should an SMS tip show in the web academy list: the first words of the tip's own text (cut at a whole word, up to 120 characters) with the web-approval date; a short web title komy types when approving; or just 'Tip' plus the date? | product-owner | lead | before SLICE-006 packet | open | — | none |
+| Q-074 | non-blocking | 4 | Before launch day, should komy's content back office on production show a reminder such as 'anything you approve here is public at once'? It would only lower the chance of RISK-109. | product-owner | lead | before design approval | answered | no: no 'anything you approve here is public at once' reminder on production | komy; user-turn:2026-11-29/1. I approve delivery v001 sha256:d03d8e8a, order A. The plan is doable, 2. group 2 confirmed, 3. Q-075 a, Q-074 public at once" reminder no |
+| Q-075 | non-blocking | 5 | What title should an SMS tip show in the web academy list: the first words of the tip's own text (cut at a whole word, up to 120 characters) with the web-approval date; a short web title komy types when approving; or just 'Tip' plus the date? | product-owner | lead | before SLICE-006 packet | answered | a: the first words of the tip's own text, cut at a whole word, up to 120 characters, with the date komy approved it for the web | komy; user-turn:2026-11-29/1. I approve delivery v001 sha256:d03d8e8a, order A. The plan is doable, 2. group 2 confirmed, 3. Q-075 a, Q-074 public at once" reminder no |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |
@@ -210,7 +211,7 @@ Current-handoff: none
 | RISK-017 | risk-owner | accepted | komy | Accept RISK-001, RISK-002, RISK-003, RISK-004, RISK-006, RISK-008, RISK-009, RISK-011, RISK-012, RISK-013, RISK-015, RISK-016, RISK-017 | user-turn:2026-11-29/Accept RISK-001, RISK-002, RISK-003, RISK-004, RISK-006, RISK-008, RISK-009, RISK-011, RISK-012, RISK-013, RISK-015, RISK-016, RISK-017 | sha256:cef727d4381d57f52c202b1293f96d83096fae7d07f8361f38b53483b7311156 |
 
 ## Coverage
-Coverage: design v003 sha256:0d95a6c3b953439bb873be0380f64ddd5790530945f4b8b408ab32ad391a817f: stage=design nodes=113 outcomes=1 requirements=60 verified=60 sliced=0 tasks=0
+Coverage: delivery v001 sha256:d03d8e8a35b5337198727e222c585939166822309dd3f26b186a0a5b66d6e662: stage=delivery nodes=122 outcomes=1 requirements=60 verified=60 sliced=60 tasks=0
 
 ## Invalidations
 | When | From-gate | Impact | Invalidated | Reason | Human | Receipt |
@@ -259,3 +260,4 @@ Coverage: design v003 sha256:0d95a6c3b953439bb873be0380f64ddd5790530945f4b8b408a
 | 2026-11-29T16:36:56Z | design-approval | design-approved | delivery-slicer | design v003 approved by komy (risk-owner) against sha256:0d95a6c3b953439bb873be0380f64ddd5790530945f4b8b408ab32ad391a817f |
 | 2026-11-29T16:44:09Z | design-approved | slicing | delivery-slicer | design v003 approved; delivery map drafted |
 | 2026-11-29T16:44:10Z | slicing | delivery-approval | human:komy (product-owner) | delivery v001 frozen; verify-handoff --delivery ok (60/60 requirements covered) |
+| 2026-11-29T17:12:06Z | delivery-approval | slicing | delivery-slicer | delivery v001 approved by komy (product-owner,delivery-rep) against sha256:d03d8e8a35b5337198727e222c585939166822309dd3f26b186a0a5b66d6e662; draft the Now-slice handoff packet |

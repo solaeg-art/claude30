@@ -10,12 +10,12 @@
 Initiative: I-001
 Title: Farm planner, blog and academy add-on for Kenyan poultry farmers
 Created: 2026-11-27T17:52:59Z
-Status: slicing
-Current-owner: delivery-slicer
+Status: readiness-review
+Current-owner: independent-challenger
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: delivery v001 approved by komy (product-owner,delivery-rep) against sha256:d03d8e8a35b5337198727e222c585939166822309dd3f26b186a0a5b66d6e662; draft the Now-slice handoff packet → next: delivery-slicer
+Latest-handoff: handoff v001 frozen sha256:2d165513ee0141ad50c2c3e4c001ab7db5bbb7dce8fe7f1ec3e79ad870bfe7d1; platform copy at base caa931d → next: independent-challenger
 
 ## Profile
 Profile: standard
@@ -163,6 +163,8 @@ Current-handoff: none
 | Q-073 | non-blocking | 4 | Accept the hosting rule that a production host must allow time-limited deletion of our own app logs, otherwise it cannot be chosen? | data-owner | lead | Gate 4 | answered | all suggestions: yes, a production host must allow time-limited deletion of our own app logs, otherwise it cannot be chosen | komy; user-turn:2026-11-28/all suggestions (design questions) |
 | Q-074 | non-blocking | 4 | Before launch day, should komy's content back office on production show a reminder such as 'anything you approve here is public at once'? It would only lower the chance of RISK-109. | product-owner | lead | before design approval | answered | no: no 'anything you approve here is public at once' reminder on production | komy; user-turn:2026-11-29/1. I approve delivery v001 sha256:d03d8e8a, order A. The plan is doable, 2. group 2 confirmed, 3. Q-075 a, Q-074 public at once" reminder no |
 | Q-075 | non-blocking | 5 | What title should an SMS tip show in the web academy list: the first words of the tip's own text (cut at a whole word, up to 120 characters) with the web-approval date; a short web title komy types when approving; or just 'Tip' plus the date? | product-owner | lead | before SLICE-006 packet | answered | a: the first words of the tip's own text, cut at a whole word, up to 120 characters, with the date komy approved it for the web | komy; user-turn:2026-11-29/1. I approve delivery v001 sha256:d03d8e8a, order A. The plan is doable, 2. group 2 confirmed, 3. Q-075 a, Q-074 public at once" reminder no |
+| Q-076 | non-blocking | 6 | The platform copy in this session is one docs-only commit past the packet base; switch it back to main at caa931d (A), merge the docs commit into main and refresh the packet (B), or leave it (C)? | delivery-rep | lead | before readiness review | answered | 1 A: the lead switches the platform copy back to main at caa931d; nothing is lost | komy; user-turn:2026-11-29/1 A, 2 a, group 3 confirmed |
+| Q-077 | non-blocking | 6 | komy reaches the new writing pages by a saved bookmark on the tablet (a), or by a link on the back-office home page, which changes an existing page and reopens requirements (b)? | product-owner | lead | before readiness review | answered | 2 a: a saved bookmark on the tablet; TASK-006's tablet run checks it | komy; user-turn:2026-11-29/1 A, 2 a, group 3 confirmed |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |
@@ -262,3 +264,4 @@ Coverage: delivery v001 sha256:d03d8e8a35b5337198727e222c585939166822309dd3f26b1
 | 2026-11-29T16:44:09Z | design-approved | slicing | delivery-slicer | design v003 approved; delivery map drafted |
 | 2026-11-29T16:44:10Z | slicing | delivery-approval | human:komy (product-owner) | delivery v001 frozen; verify-handoff --delivery ok (60/60 requirements covered) |
 | 2026-11-29T17:12:06Z | delivery-approval | slicing | delivery-slicer | delivery v001 approved by komy (product-owner,delivery-rep) against sha256:d03d8e8a35b5337198727e222c585939166822309dd3f26b186a0a5b66d6e662; draft the Now-slice handoff packet |
+| 2026-11-29T17:58:14Z | slicing | readiness-review | independent-challenger | handoff v001 frozen sha256:2d165513ee0141ad50c2c3e4c001ab7db5bbb7dce8fe7f1ec3e79ad870bfe7d1; platform copy at base caa931d |

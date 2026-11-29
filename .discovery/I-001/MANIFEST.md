@@ -10,12 +10,12 @@
 Initiative: I-001
 Title: Farm planner, blog and academy add-on for Kenyan poultry farmers
 Created: 2026-11-27T17:52:59Z
-Status: design-approved
+Status: slicing
 Current-owner: delivery-slicer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: design v003 approved by komy (risk-owner) against sha256:0d95a6c3b953439bb873be0380f64ddd5790530945f4b8b408ab32ad391a817f → next: delivery-slicer
+Latest-handoff: design v003 approved; delivery map drafted → next: delivery-slicer
 
 ## Profile
 Profile: standard
@@ -159,6 +159,7 @@ Current-handoff: none
 | Q-072 | blocking | 4 | How does komy approve the fixed reader wordings kept in code (for example the privacy note, video note, 'Learn' and link texts) in English and Swahili? | product-owner | lead | Gate 4 | answered | all suggestions: before launch the developer sends komy all fixed reader wordings (privacy note, video note, 'Learn', link texts) in English and Swahili as one list; komy approves them in chat and the approval is recorded like other decisions | komy; user-turn:2026-11-28/all suggestions (design questions) |
 | Q-073 | non-blocking | 4 | Accept the hosting rule that a production host must allow time-limited deletion of our own app logs, otherwise it cannot be chosen? | data-owner | lead | Gate 4 | answered | all suggestions: yes, a production host must allow time-limited deletion of our own app logs, otherwise it cannot be chosen | komy; user-turn:2026-11-28/all suggestions (design questions) |
 | Q-074 | non-blocking | 4 | Before launch day, should komy's content back office on production show a reminder such as 'anything you approve here is public at once'? It would only lower the chance of RISK-109. | product-owner | lead | before design approval | open | — | none |
+| Q-075 | non-blocking | 5 | What title should an SMS tip show in the web academy list: the first words of the tip's own text (cut at a whole word, up to 120 characters) with the web-approval date; a short web title komy types when approving; or just 'Tip' plus the date? | product-owner | lead | before SLICE-006 packet | open | — | none |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |
@@ -255,3 +256,4 @@ Coverage: design v003 sha256:0d95a6c3b953439bb873be0380f64ddd5790530945f4b8b408a
 | 2026-11-29T16:25:16Z | design-rework | design-review | architecture-reviewer | design v003 frozen sha256:0d95a6c3b953439bb873be0380f64ddd5790530945f4b8b408ab32ad391a817f; DEC-011 decided (B) |
 | 2026-11-29T16:35:44Z | design-review | design-approval | human:komy (architect) | reviews/design-003.md PASS; residual risks RISK-101..105, 108, 109 accepted by komy |
 | 2026-11-29T16:36:56Z | design-approval | design-approved | delivery-slicer | design v003 approved by komy (risk-owner) against sha256:0d95a6c3b953439bb873be0380f64ddd5790530945f4b8b408ab32ad391a817f |
+| 2026-11-29T16:44:09Z | design-approved | slicing | delivery-slicer | design v003 approved; delivery map drafted |

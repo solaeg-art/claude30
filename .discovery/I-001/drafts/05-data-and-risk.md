@@ -1,14 +1,17 @@
 # Data and risk
 
-> Author: system designer. Design pass 002, reworking review design-001.
+> Author: system designer. Design pass 003, reworking review design-002 and
+> applying the decided DEC-011.
 > Data is modelled before storage. Risks that remain after treatment are
 > marked `Residual: yes` and must be accepted or refused by the named human
 > capacity through `pex.sh risk accept` before design approval; agents never
-> accept risk. Governing decisions: DEC-001 to DEC-010 (decided). Gate 2
+> accept risk. Governing decisions: DEC-001 to DEC-011 (decided). Gate 2
 > risks RISK-001 to RISK-019 keep their treatments; the risks below are new
-> at design time. komy's answers Q-070 to Q-073 are applied (SRC-046);
-> repository facts behind the F-010 rules are SRC-047. Production hiding is proposed as DEC-011 (Option A
-> recommended, undecided); this file is written for Option A.
+> at design time. komy's answers Q-070 to Q-073 are applied (SRC-046), except Q-070's production hiding, which DEC-011 decided against;
+> repository facts behind the F-010 rules are SRC-047. Production hiding was
+> proposed as DEC-011; komy decided Option B (no hiding, 2026-11-29), so this
+> file follows Option B: nothing on production waits for launch day,
+> and the residual part is RISK-109.
 
 ## Data concepts and ownership
 | Concept | Identifier | Relationships and states | Source of truth | Owning capacity |
@@ -18,7 +21,7 @@
 | Approval record | random id | one per approval of an item; four confirmations, fingerprint approved, time, komy's account id | Platform database | product-owner |
 | Web-tip approval | random id | links one existing SMS tip; four confirmations; fingerprint of the tip's two texts at approval; withdrawn flag; shown only while the fingerprint still matches (DEC-002) | Platform database | product-owner |
 | Daily count | page key + day | page key is a list, an item or the privacy note; Africa/Nairobi day; a number only | Platform database (DEC-003) | data-owner |
-| Launch-day setting | one record per copy | unset or a date; komy only, audited (DEC-009); on production also the go-public point (DEC-011 Option A) | Each copy's database | product-owner |
+| Launch-day setting | one record per copy | unset or a date; komy only, audited (DEC-009); drives the link wording only, on every copy, production included; it hides and shows nothing (DEC-011 Option B) | Each copy's database | product-owner |
 | Reader hold | one record per copy | off or on; switched on by the operator's restore command, released by komy in the back office, audited (ADR-012) | Each copy's database | product-owner |
 | Recorded launch date for seeds | code constant | empty until launch; filled by a release after launch (ADR-009) | Code | product-owner |
 | Fixed wordings catalogue | key + language | link wordings, video note, privacy note, labels (DEC-008); approved by komy as one list in chat before launch, recorded (Q-072) | Code | product-owner |
@@ -55,7 +58,9 @@
 
 ## Lineage and quality
 - Content comes only from komy's typing or upload in the back office; real
-  content enters production only at launch (Q-055).
+  content enters production only at launch (Q-055). Because production has
+  no go-public step (DEC-011 Option B), Q-055 is the only control that keeps
+  content off production's public pages before launch (RISK-109).
 - Item approval rules: fingerprint unchanged since the approval page was
   opened; both languages for written items (FR-007); supplier check on the
   fields listed in "Approval and publication" (FR-016); four confirmations
@@ -162,7 +167,8 @@ would be a specialist consultation the lead can request.
 | YouTube refuses embeds | VER-014, komy's check | Videos do not play | Superseding DEC for link-out |
 | Journal retention stops working | Daily job alerts komy (email and SMS) when the oldest entry is over 6 days or the status file is missing or stale; heartbeat alert if the job stops; day-8 inspection | 7-day promise broken (RISK-013) | Building team fixes the timer or settings and vacuums; record under the breach runbook if needed |
 | Pillow flaw announced | Dependency advisories | Upload path, komy-only | Update the dependency |
-| Launch-day setting missing or wrong | VER-103 wording check per copy | Wrong wording | komy or the copy's operator sets it |
+| Launch-day setting missing or wrong | VER-103 wording check per copy | Wrong link wording only | komy or the copy's operator sets it |
+| Item approved or tip web-approved on production before launch | VER-110 recorded check before and on launch day; any visit to the production reader pages | Content public before launch; BR-001's "before launch, no real article is visible anywhere" broken (RISK-109) | komy withdraws it at once; the next request no longer shows it (FR-006) |
 | Restore republishes withdrawn items | Restore runbook: reader hold on before the web process starts | Without the hold, a harmful item would be public again | Re-application from notices, then release (VER-107) |
 | Sign-in codes stop (RISK-019) | komy cannot sign in | Publishing and withdrawal wait | FR-017 guide |
 
@@ -207,12 +213,12 @@ Residual: yes
 
 ## RISK-104 - The launch-day setting is wrong or missing on a copy
 Owning-gate: 4
-Links: FR-009, BR-001
+Links: FR-009
 Verification: VER-103
 Statement: Each running copy needs the setting; after launch, a running test copy that nobody updates keeps showing "Group buying coming soon" until its operator sets the date, breaking FR-009's "every copy"; rebuilt copies are covered once the recorded launch date is released.
 Likelihood: medium
 Impact: low
-Treatment: reduce: seeds leave it unset before launch; on launch day komy sets production, which under DEC-011 Option A also makes the production pages, "Learn" link and menu tab appear; within a day the building team releases the recorded launch date for seeds, and the operator of each running test copy sets it (komy from the tablet where komy can sign in); VER-103 checks each copy after launch
+Treatment: reduce: seeds leave it unset before launch; on launch day komy sets production, which changes only the link wording there (DEC-011 Option B: it hides and shows nothing); within a day the building team releases the recorded launch date for seeds, and the operator of each running test copy sets it (komy from the tablet where komy can sign in); VER-103 checks each copy after launch
 Acceptance-owner: risk-owner
 Residual: yes
 
@@ -260,6 +266,17 @@ Treatment: reduce: a notice for each of the four actions, sent by email at once 
 Acceptance-owner: risk-owner
 Residual: yes
 
+## RISK-109 - An early approval on production publishes content before launch
+Owning-gate: 4
+Links: BR-001, FR-004, FR-001, FR-002, FR-008
+Verification: VER-110
+Statement: Under DEC-011 Option B production has no go-public step: the reader pages, pictures, "Learn" link and menu tab are public as soon as production runs, and an approval publishes at once. If komy enters and approves an item on production before launch, for example while practising, or web-approves one of production's real SMS tips, it is public on production before launch day, breaking BR-001's "before launch, no real article is visible anywhere" and FR-004's "before launch no real item exists or appears". Practice content may also be unfinished. Only Q-055 (real content is written on komy's own device and entered only at launch) prevents it; no technical control does.
+Likelihood: low
+Impact: medium
+Treatment: reduce (proposal for the risk-owner): (1) Q-055 stays the rule: nothing is entered, approved or web-approved on production before launch day; (2) all practice happens on a test copy, which shows made-up items only (FR-004, CON-004); (3) the before-launch steps (Rollout in `04-system-design.md`) say this in plain words; (4) VER-110: before launch and again on launch day, before komy enters the real items, a recorded check that production has no published item and no web-approved tip; (5) if anything is found, komy withdraws it at once and the next request no longer shows it (FR-006, every page sent with no-store). Not adopted: any production hiding or go-public control, because DEC-011 decided against it; reintroducing one would need a superseding DEC from the product-owner. A content back-office reminder on production before launch day ("anything you approve here is public at once") would reduce likelihood further, but it is a product behaviour not in the requirements, so it is offered as a question to the product-owner, not designed in. The remaining part, an early approval between checks, is residual
+Acceptance-owner: risk-owner
+Residual: yes
+
 ## VER-101 - Swahili "coming soon" wording on every copy (F-055)
 Owning-gate: 4
 Links: FR-009
@@ -277,9 +294,9 @@ Evidence-owner: tester (building team)
 ## VER-103 - Launch-day setting drives the wording on every copy
 Owning-gate: 4
 Links: FR-009, BR-001
-Method: automated test with a controlled clock: unset or a future date shows the coming-soon wordings; from the date, the Join wordings; only komy can change the setting and each change writes an event; the seed leaves it unset while the recorded launch date is empty and sets it from that date once released; after launch, a recorded check on each running copy that it shows the Join wordings; with production settings and DEC-011 Option A, that reader pages and pictures answer like a missing address and the "Learn" link and every signed-in role's menu tab are absent until the setting is set and its date reached, and all appear from then (F-021)
+Method: automated test with a controlled clock: unset or a future date shows the coming-soon wordings; from the date, the Join wordings; only komy can change the setting and each change writes an event; the seed leaves it unset while the recorded launch date is empty and sets it from that date once released; after launch, a recorded check on each running copy that it shows the Join wordings; and, run with production settings in the test environment, that the setting changes only the wording: published reader pages and pictures, the "Learn" link and every signed-in role's menu tab are served the same whether the setting is unset, in the future or reached (DEC-011 Option B, ADR-013, F-021). It no longer checks any production hiding
 Environment: test environment; each running copy after launch
-Evidence-owner: tester (building team); product-owner for production
+Evidence-owner: tester (building team); product-owner for the after-launch check on production
 
 ## VER-104 - Log retention we control is time-limited and configured
 Owning-gate: 4
@@ -322,3 +339,10 @@ Links: FR-009, FR-012, FR-014
 Method: before launch the developer sends komy every catalogue wording in English and Swahili as one versioned list; komy's approval in chat is recorded with the list's version (Q-072); an automated test compares the catalogue with the approved list and fails on any difference
 Environment: test environment; the approval record
 Evidence-owner: product-owner for the approval; tester (building team) for the comparison
+
+## VER-110 - Production publishes nothing before launch
+Owning-gate: 4
+Links: BR-001, FR-004
+Method: recorded check, before launch (once production runs, and at each release to production before launch) and again on launch day before komy enters the real items: the content back office on production lists no approved item and no web-approved tip, and the production blog and academy lists are empty; the result, with the date, is recorded as evidence; anything found is withdrawn at once (RISK-109)
+Environment: production, before launch and on launch day
+Evidence-owner: product-owner

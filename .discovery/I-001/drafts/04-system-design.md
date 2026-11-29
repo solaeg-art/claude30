@@ -1,10 +1,11 @@
 # System design
 
-> Author: system designer. Design pass 002, reworking review design-001
-> (F-001 to F-016, see "Rework of review design-001" at the end). Follows
-> approved requirements v011
+> Author: system designer. Design pass 003, reworking review design-002
+> (F-017 to F-022) and applying the decided DEC-011 (see "Rework of review
+> design-001", "Rework of review design-002" and "Applying DEC-011" at the
+> end). Follows approved requirements v011
 > (sha256:859793a829779da58821b376ce561aa6c9ff2b7013b50011ee227adb26a72814)
-> and the decided records DEC-001 to DEC-010. It never fills a human
+> and the decided records DEC-001 to DEC-011. It never fills a human
 > decision. Repository facts are from the execution repository at base SHA
 > caa931d839459d1e98657627053669b0752766c0 (SRC-025, SRC-045 and the
 > designer's own `git show` reads). Diagrams: mermaid. ADRs are in the `adr/`
@@ -17,14 +18,16 @@
 > tip approved for the web.
 >
 > **komy's answers to the design-001 open points (Q-070 to Q-073, evidence
-> SRC-046, medium, with receipt and capacity; design-002 F-017).** Q-070 (F-004, F-015): komy asked that production hide the
+> SRC-046, medium, with receipt and capacity; design-002 F-017).** Q-070 (F-004, F-015): komy first asked that production hide the
 > reader pages until komy sets the launch-day setting, as a safety net. That
-> go-public control is a product decision, so it is proposed as DEC-011
-> (product-owner; agent recommendation Option A: hide pages, pictures, the
-> "Learn" link and the menu tab on production until launch day). This design
-> is written for Option A and lists what changes under Option B (no hiding).
-> DEC-011 must be decided before the design is approved. Also from Q-070: a
-> tap on play is not counted as another visit. Every page opening still
+> go-public control is a product decision, so it was proposed as DEC-011
+> (product-owner). komy decided Option B on 2026-11-29 ("DEC-011 B. No
+> hiding. The pages are public as soon as the platform is."): no copy,
+> production included, hides the reader pages, pictures, the "Learn" link or
+> the menu tab, and the Q-070 safety net is not built. This design follows
+> Option B (ADR-013); the launch-day setting drives the link wording only
+> (DEC-009, ADR-009). What remains is RISK-109 in `05-data-and-risk.md`.
+> Also from Q-070: a tap on play is not counted as another visit. Every page opening still
 > counts once, reloads included (FR-010). Q-071 (F-003): adding, replacing or removing a
 > picture, or changing a video, clears approval. Q-072 (F-013): before
 > launch the developer sends komy all fixed reader wordings, English and
@@ -73,7 +76,7 @@ the `web` process (gunicorn, Django), the `worker` process, PostgreSQL.
 | New content module (a new Django app inside the platform, separate from the existing academy app, ADR-001) | Items, pictures, approvals, web-tip approvals, daily counts, launch-day setting, reader pages, content back-office pages, text renderer, picture processing | Building team builds; komy operates |
 | Existing academy app (SMS tips) | None: read-only use of tip texts; its tables, rules and tests stay unchanged (CON-001, ADR-002) | Unchanged |
 | Existing parties app | None: supplier names are read through a read-only query of supplier parties (see "Existing logging and access rules") | Unchanged |
-| Existing web app | A new tab in the main menu for every signed-in role, and a "Learn" link in the public front page's section bar (CON-001 exceptions, Q-052, Q-053); on production both appear only from launch day (DEC-011 Option A, F-021) | Building team |
+| Existing web app | A new tab in the main menu for every signed-in role, and a "Learn" link in the public front page's section bar (CON-001 exceptions, Q-052, Q-053); on every copy, production included, both show as soon as the copy runs the release that adds them, with no launch-day condition (DEC-011 Option B, ADR-013, F-021) | Building team |
 | Deploy files and host settings | Time-limited log retention (ADR-005), allowed by Q-054 | Building team; komy as operator |
 
 ## Integrations and public contracts
@@ -91,7 +94,9 @@ the `web` process (gunicorn, Django), the `worker` process, PostgreSQL.
 Same image and process layout on every copy (local, staging, test, hosted
 staging, production). New tables arrive by additive migrations run as the
 schema owner (existing step). One new runtime dependency: Pillow (DEC-006,
-ADR-006). The launch-day setting is per copy (ADR-009).
+ADR-006). The launch-day setting is per copy and drives the link wording
+only (ADR-009); nothing is hidden or shown by environment (DEC-011,
+ADR-013).
 
 Log retention (ADR-005), required on every copy we set up and as a
 condition for any production host:
@@ -241,12 +246,13 @@ From the repository at caa931d8 (evidence SRC-047, medium; design-002 F-017):
 8. **Launch day.** komy sets the launch-day setting on a copy (ADR-009).
    Before that day the link reads "Group buying coming soon" /
    "Ununuzi wa pamoja unakuja hivi karibuni"; from that day "Join group
-   buying" / "Jiunge na ununuzi wa pamoja" (FR-009). Under DEC-011 Option A,
-   on production only (recognised by the platform's existing environment
-   setting, which the deploy settings set, not komy), reader pages and
-   pictures answer like a missing address, and the "Learn" link and menu
-   tab are not shown, until that day is set and reached (F-021). Under
-   Option B, production behaves like the test copies.
+   buying" / "Jiunge na ununuzi wa pamoja" (FR-009). The setting changes
+   nothing else (DEC-011 Option B, ADR-013): on every copy, production
+   included, the reader pages, published pictures, the "Learn" link and the
+   menu tab are served whether the setting is set or not. If production
+   runs before launch day, its visitors and signed-in parties see the
+   "Learn" link, the tab and empty lists with the coming-soon wording;
+   anything komy approved there would be public at once (RISK-109).
 
 ```mermaid
 sequenceDiagram
@@ -271,8 +277,10 @@ sequenceDiagram
   and their captions. It is recomputed in the same transaction as any
   change to the item or its pictures.
 - **Published** means: an approval record exists whose fingerprint equals
-  the item's current fingerprint, the item is not withdrawn, and, on
-  production, the launch day has been set and reached (Q-070). "Edit
+  the item's current fingerprint and the item is not withdrawn. There is no
+  separate go-public step on any copy, production included (DEC-011 Option
+  B, ADR-013): approval publishes at once, so before launch nothing is
+  entered or approved on production (Q-055, RISK-109). "Edit
   clears approval" (FR-004) is exactly "the fingerprint changed"; adding,
   replacing or removing a picture, or changing any video field or the
   placement, is an edit (Q-071), so no picture is ever public without a
@@ -301,7 +309,7 @@ sequenceDiagram
 A picture is returned to a reader only if it belongs to an item that is
 published at that moment and the picture was part of the item when it was last approved (ADR-011);
 every other picture address (draft, withdrawn, approval cleared, deleted,
-on production before launch day under DEC-011 Option A, held after a restore, unknown id) answers exactly like a
+held after a restore, unknown id) answers exactly like a
 missing address. komy sees all pictures through a komy-only back-office
 address. Verified by VER-106.
 
@@ -322,7 +330,8 @@ weight check (VER-102).
 | Edit after approval | — | Fingerprint changes in the same transaction; readers see the old version until commit, then nothing |
 | Picture upload | Corrupt, too large, too many pixels, unsupported | Refused; nothing stored; komy re-uploads |
 | Play step | YouTube refuses or unreachable | YouTube's own error in the player; written content still shows (RISK-012) |
-| Launch-day setting | Missing or wrong on a copy | Wrong wording on that copy; on production the pages stay hidden until komy sets it (Q-070, RISK-104) |
+| Launch-day setting | Missing or wrong on a copy | Wrong link wording on that copy; nothing is hidden or shown by it (DEC-011, RISK-104) |
+| Early approval on production | komy enters and approves an item, or web-approves an SMS tip, on production before launch | Public at once, like any approval (DEC-011 Option B); komy withdraws it and the next request no longer shows it (FR-006); RISK-109, VER-110 |
 | Tip texts changed after web approval | — | Fingerprint differs, web tip not shown; no write into the tips table |
 | Restore | Withdrawals, clearings and deletions after the restore point are lost | Reader hold and re-application step below (ADR-012); RISK-108 |
 
@@ -357,9 +366,14 @@ setting, menu tab and "Learn" link, log retention settings; (2) pictures;
 (3) videos (after SPIKE-001); (4) web tips. Test copies show made-up items
 only. Before launch: the sign-in recovery guide (FR-017) is delivered and
 practised once (VER-017); VER-016 finds the host's log period; komy
-approves the fixed wordings as one list in chat (Q-072). On launch day komy sets the
-launch-day setting on production, then enters and approves the real items
-prepared on komy's own device (Q-055).
+approves the fixed wordings as one list in chat (Q-072). Releases reach
+production like any other copy: the "Learn" link, the tab and the (empty)
+reader pages are public on production from the release that adds them
+(DEC-011 Option B). Until launch day nothing is entered, approved or
+web-approved on production; komy practises on a test copy only (Q-055,
+RISK-109), and VER-110 records that production publishes nothing. On launch
+day komy sets the launch-day setting on production, then enters and
+approves the real items prepared on komy's own device (Q-055).
 
 ## Rollback
 Code: redeploy the previous image; new tables stay unused. Removing the
@@ -480,7 +494,7 @@ the building team, within the ADRs:
 | F-001 | Flow 6 now refuses web approval when either web text names a supplier or is empty; "Approval and publication" lists the fields the supplier check reads per kind; Lineage and quality updated; ADR-002 |
 | F-002 | ADR-005 makes time-limited retention the load-bearing control: journald log driver for every container, journal kept 5 days with daily files and a daily vacuum timer, firewall logging off, snapshots 7 days or less; "no address written" is a secondary aim, not a claim; VER-104 checks the age limit is configured and the status file; SPIKE-003 covers Caddy and gunicorn error output; RISK-102 restated |
 | F-003 | Content fingerprint defines "edit"; picture and video changes clear approval (komy, Q-071); VER-108 |
-| F-004 | komy decided production hides reader pages and pictures until the launch-day setting is set and reached (Q-070); ADR-009 states how production is identified (existing environment setting from the deploy settings); VER-103 |
+| F-004 | komy decided production hides reader pages and pictures until the launch-day setting is set and reached (Q-070); ADR-009 states how production is identified (existing environment setting from the deploy settings); VER-103. Pass 003: replaced by DEC-011 Option B (no hiding); see "Applying DEC-011" |
 | F-005 | ADR-009 states the rule per phase (seed unset before launch; after launch the date is recorded in code for seeds and set on each running copy); RISK-104 and VER-103 updated |
 | F-006 | Lists paginated at 10 text-only entries; VER-105 |
 | F-007 | ADR-006: a per-view in-memory upload handler with a 15 MB cap, shared settings unchanged; pixel caps and memory expectation stated; SPIKE-002 measures |
@@ -497,9 +511,18 @@ the building team, within the ADRs:
 ## Rework of review design-002
 | Finding | What changed |
 | --- | --- |
-| F-017 | Production hiding is proposed as DEC-011 (product-owner; recommendation Option A), not taken from Q-070 as if it were a decision; DEC-009 is not superseded, because its wording rule is unchanged and DEC-011 adds to it; the researcher records Q-070 to Q-073 and the F-010 repository facts as evidence |
+| F-017 | Production hiding was proposed as DEC-011 (product-owner; recommendation Option A), not taken from Q-070 as if it were a decision; komy decided Option B (no hiding) on 2026-11-29; DEC-009 is not superseded, because its wording rule is unchanged and DEC-011 adds to it; the researcher records Q-070 to Q-073 and the F-010 repository facts as evidence |
 | F-018 | Reader hold set in the restore shell step, then komy re-applies and releases from the back office (ADR-012); one trigger list for notices; sent after commit through the existing alert function (email now, SMS queued for the next send job, SRC-047); an email failure never undoes the change; lost clearings handled by withdrawing or editing again |
 | F-019 | The timer rotates the active journal files before vacuuming; the status file is read daily by a worker job that alerts komy through the existing alert channel, and the heartbeat covers the job itself; ADR-005 tells the data-owner that DEC-005 Option A's premise changed; SPIKE-003 checks a quiet copy |
 | F-020 | Flow 4 and ADR-003: every page opening counts once, reloads included; the play step adds nothing |
-| F-021 | On production the "Learn" link and menu tab follow the same rule as the pages (DEC-011 Option A); VER-103 |
+| F-021 | The "Learn" link and menu tab follow the same rule as the pages: under DEC-011 Option B nothing is hidden, so on every copy, production included, they show with the pages and never lead to "not found"; VER-103 checks that production settings hide nothing (ADR-013) |
 | F-022 | List summaries are made from the item's own text, description or web text, so the fingerprint, supplier check and both-languages rule cover them |
+
+## Applying DEC-011 (pass 003)
+| Where | What changed |
+| --- | --- |
+| Header, Containers, Deployment, Flow 8 | No production hiding: pages, pictures, "Learn" link and tab are served on every copy, production included; the launch-day setting drives the link wording only |
+| Approval and publication, Picture access | "Published" and the picture rule no longer have a production launch-day condition |
+| Failure table, Rollout | Early approval on production is public at once; nothing is entered or approved on production before launch (Q-055); VER-110 |
+| ADR-009, new ADR-013 | ADR-009 keeps the setting for wording only; ADR-013, governed by DEC-011, records that no go-public control exists |
+| `05-data-and-risk.md` | Launch-day setting concept, RISK-104 and VER-103 lose the production hiding part; new RISK-109 (early approval on production publishes before launch; only Q-055 prevents it) and VER-110 |

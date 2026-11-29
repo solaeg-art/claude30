@@ -10,12 +10,12 @@
 Initiative: I-001
 Title: Farm planner, blog and academy add-on for Kenyan poultry farmers
 Created: 2026-11-27T17:52:59Z
-Status: readiness-rework
-Current-owner: delivery-slicer
+Status: readiness-review
+Current-owner: independent-challenger
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: reviews/readiness-001.md NOT READY (9 findings) → next: delivery-slicer
+Latest-handoff: handoff v002 frozen sha256:ba9b1fd432f9f817d54f71108e12a857deddb25a3d7c40786e70ba08617cb4d6; readiness-001 findings addressed; Q-078..080 answered → next: independent-challenger
 
 ## Profile
 Profile: standard
@@ -75,7 +75,8 @@ Current-handoff: none
 | design/v002 | design | v002 | sha256:853cf575446ba58b2844149c2fb885fd201bf3acb1aca517a704df4b9813375f | withdrawn |
 | design/v003 | design | v003 | sha256:0d95a6c3b953439bb873be0380f64ddd5790530945f4b8b408ab32ad391a817f | approved |
 | delivery/v001 | delivery | v001 | sha256:d03d8e8a35b5337198727e222c585939166822309dd3f26b186a0a5b66d6e662 | approved |
-| handoff/v001 | handoff | v001 | sha256:2d165513ee0141ad50c2c3e4c001ab7db5bbb7dce8fe7f1ec3e79ad870bfe7d1 | candidate |
+| handoff/v001 | handoff | v001 | sha256:2d165513ee0141ad50c2c3e4c001ab7db5bbb7dce8fe7f1ec3e79ad870bfe7d1 | withdrawn |
+| handoff/v002 | handoff | v002 | sha256:ba9b1fd432f9f817d54f71108e12a857deddb25a3d7c40786e70ba08617cb4d6 | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -269,3 +270,4 @@ Coverage: delivery v001 sha256:d03d8e8a35b5337198727e222c585939166822309dd3f26b1
 | 2026-11-29T17:12:06Z | delivery-approval | slicing | delivery-slicer | delivery v001 approved by komy (product-owner,delivery-rep) against sha256:d03d8e8a35b5337198727e222c585939166822309dd3f26b186a0a5b66d6e662; draft the Now-slice handoff packet |
 | 2026-11-29T17:58:14Z | slicing | readiness-review | independent-challenger | handoff v001 frozen sha256:2d165513ee0141ad50c2c3e4c001ab7db5bbb7dce8fe7f1ec3e79ad870bfe7d1; platform copy at base caa931d |
 | 2026-11-29T18:04:54Z | readiness-review | readiness-rework | delivery-slicer | reviews/readiness-001.md NOT READY (9 findings) |
+| 2026-11-29T21:52:58Z | readiness-rework | readiness-review | independent-challenger | handoff v002 frozen sha256:ba9b1fd432f9f817d54f71108e12a857deddb25a3d7c40786e70ba08617cb4d6; readiness-001 findings addressed; Q-078..080 answered |

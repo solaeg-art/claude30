@@ -228,6 +228,7 @@ Coverage: handoff v002 sha256:ba9b1fd432f9f817d54f71108e12a857deddb25a3d7c40786e
 ## Execution handoff receipts
 | When | Key | Hash | Event | Detail |
 | --- | --- | --- | --- | --- |
+| 2026-11-29T22:00:24Z | handoff/v002 | sha256:ba9b1fd432f9f817d54f71108e12a857deddb25a3d7c40786e70ba08617cb4d6 | exported | commit=e7850060a22424c159dbb8f83b9b05284ca2d526 |
 
 ## Transition log
 | When | From | To | Owner | Evidence |

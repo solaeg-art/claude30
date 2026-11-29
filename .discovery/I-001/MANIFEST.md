@@ -10,12 +10,12 @@
 Initiative: I-001
 Title: Farm planner, blog and academy add-on for Kenyan poultry farmers
 Created: 2026-11-27T17:52:59Z
-Status: design-rework
-Current-owner: system-designer
+Status: design-review
+Current-owner: architecture-reviewer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: reviews/design-002.md CHANGES_REQUESTED: F-017..F-022 (F-001..F-016 closed fixed) → next: system-designer
+Latest-handoff: design v003 frozen sha256:0d95a6c3b953439bb873be0380f64ddd5790530945f4b8b408ab32ad391a817f; DEC-011 decided (B) → next: architecture-reviewer
 
 ## Profile
 Profile: standard
@@ -72,7 +72,8 @@ Current-handoff: none
 | requirements/v010 | requirements | v010 | sha256:d7ad5a8ffde18d8ab0abea0f39c70bbe7b71b185a16475e85e352d9ac9e2d26f | withdrawn |
 | requirements/v011 | requirements | v011 | sha256:859793a829779da58821b376ce561aa6c9ff2b7013b50011ee227adb26a72814 | approved |
 | design/v001 | design | v001 | sha256:40818eb523d6b9428e7cc59ddb8cc3e3a329f4b0a5d8cdaeedf001980edbe9e1 | withdrawn |
-| design/v002 | design | v002 | sha256:853cf575446ba58b2844149c2fb885fd201bf3acb1aca517a704df4b9813375f | candidate |
+| design/v002 | design | v002 | sha256:853cf575446ba58b2844149c2fb885fd201bf3acb1aca517a704df4b9813375f | withdrawn |
+| design/v003 | design | v003 | sha256:0d95a6c3b953439bb873be0380f64ddd5790530945f4b8b408ab32ad391a817f | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -229,3 +230,4 @@ Coverage: requirements v011 sha256:859793a829779da58821b376ce561aa6c9ff2b7013b50
 | 2026-11-28T22:01:53Z | design-review | design-rework | system-designer | reviews/design-001.md CHANGES_REQUESTED: F-001..F-016 |
 | 2026-11-28T22:08:16Z | design-rework | design-review | architecture-reviewer | Design v002 frozen (sha256:853cf575446ba58b2844149c2fb885fd201bf3acb1aca517a704df4b9813375f) after rework of design-001 |
 | 2026-11-28T22:11:51Z | design-review | design-rework | system-designer | reviews/design-002.md CHANGES_REQUESTED: F-017..F-022 (F-001..F-016 closed fixed) |
+| 2026-11-29T16:25:16Z | design-rework | design-review | architecture-reviewer | design v003 frozen sha256:0d95a6c3b953439bb873be0380f64ddd5790530945f4b8b408ab32ad391a817f; DEC-011 decided (B) |

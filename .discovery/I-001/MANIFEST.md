@@ -10,12 +10,12 @@
 Initiative: I-001
 Title: Farm planner, blog and academy add-on for Kenyan poultry farmers
 Created: 2026-11-27T17:52:59Z
-Status: design-review
-Current-owner: architecture-reviewer
+Status: design-approval
+Current-owner: human:komy (architect)
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: design v003 frozen sha256:0d95a6c3b953439bb873be0380f64ddd5790530945f4b8b408ab32ad391a817f; DEC-011 decided (B) → next: architecture-reviewer
+Latest-handoff: reviews/design-003.md PASS; residual risks RISK-101..105, 108, 109 accepted by komy → next: human:komy (architect)
 
 ## Profile
 Profile: standard
@@ -184,6 +184,13 @@ Current-handoff: none
 | RISK-007 | risk-owner | accepted | komy | I approve requirements v011 sha256:859793a8. Accept RISK-005, RISK-007, RISK-010, RISK-019 | user-turn:2026-11-28/I approve requirements v011 sha256:859793a8. Accept RISK-005, RISK-007, RISK-010, RISK-019 | sha256:8a650c9784047d75769779f73de22e4df188ef68538204b78c654f643d62fd7a |
 | RISK-010 | risk-owner | accepted | komy | I approve requirements v011 sha256:859793a8. Accept RISK-005, RISK-007, RISK-010, RISK-019 | user-turn:2026-11-28/I approve requirements v011 sha256:859793a8. Accept RISK-005, RISK-007, RISK-010, RISK-019 | sha256:ff5b36329512267cb40a482829c249e304731edb1707a28d7273250f0f7b6bf5 |
 | RISK-019 | risk-owner | accepted | komy | I approve requirements v011 sha256:859793a8. Accept RISK-005, RISK-007, RISK-010, RISK-019 | user-turn:2026-11-28/I approve requirements v011 sha256:859793a8. Accept RISK-005, RISK-007, RISK-010, RISK-019 | sha256:0e9e1dc0b0c8705ef49b16da933eeeae8268095a0562a1a38f2532cd5e55fc73 |
+| RISK-101 | risk-owner | accepted | komy | I approve design v003 sha256:0d95a6c3. Accept RISK-101, RISK-102, RISK-103, RISK-104, RISK-105, RISK-108, RISK-109 | user-turn:2026-11-29/I approve design v003 sha256:0d95a6c3. Accept RISK-101, RISK-102, RISK-103, RISK-104, RISK-105, RISK-108, RISK-109 | sha256:b732f4793f5cca1f3bcad178e75c5157f56b1f720442cd01c01f90b5447bfda5 |
+| RISK-102 | risk-owner | accepted | komy | I approve design v003 sha256:0d95a6c3. Accept RISK-101, RISK-102, RISK-103, RISK-104, RISK-105, RISK-108, RISK-109 | user-turn:2026-11-29/I approve design v003 sha256:0d95a6c3. Accept RISK-101, RISK-102, RISK-103, RISK-104, RISK-105, RISK-108, RISK-109 | sha256:4e5b40e801231444da657b390409148bbb865ad8c3031541fb229193c37c6193 |
+| RISK-103 | risk-owner | accepted | komy | I approve design v003 sha256:0d95a6c3. Accept RISK-101, RISK-102, RISK-103, RISK-104, RISK-105, RISK-108, RISK-109 | user-turn:2026-11-29/I approve design v003 sha256:0d95a6c3. Accept RISK-101, RISK-102, RISK-103, RISK-104, RISK-105, RISK-108, RISK-109 | sha256:e2bbf642d06bc49df327031f07b2d45cbbbdfdda7558062452b287a542e0446b |
+| RISK-104 | risk-owner | accepted | komy | I approve design v003 sha256:0d95a6c3. Accept RISK-101, RISK-102, RISK-103, RISK-104, RISK-105, RISK-108, RISK-109 | user-turn:2026-11-29/I approve design v003 sha256:0d95a6c3. Accept RISK-101, RISK-102, RISK-103, RISK-104, RISK-105, RISK-108, RISK-109 | sha256:d5de05e3ad58a4c05d9cb659436896b2eaef7e142a6b8aa7acf6b7e1a945679e |
+| RISK-105 | risk-owner | accepted | komy | I approve design v003 sha256:0d95a6c3. Accept RISK-101, RISK-102, RISK-103, RISK-104, RISK-105, RISK-108, RISK-109 | user-turn:2026-11-29/I approve design v003 sha256:0d95a6c3. Accept RISK-101, RISK-102, RISK-103, RISK-104, RISK-105, RISK-108, RISK-109 | sha256:4fc0974d2ab4879f241907aeef9b459ca50d3eeb5ac494bdc3e618c05b5df7af |
+| RISK-108 | risk-owner | accepted | komy | I approve design v003 sha256:0d95a6c3. Accept RISK-101, RISK-102, RISK-103, RISK-104, RISK-105, RISK-108, RISK-109 | user-turn:2026-11-29/I approve design v003 sha256:0d95a6c3. Accept RISK-101, RISK-102, RISK-103, RISK-104, RISK-105, RISK-108, RISK-109 | sha256:4929ab54ba87c88af60a4727fadd05f69cc97027b79bce8532c0b9cc2ec28663 |
+| RISK-109 | risk-owner | accepted | komy | I approve design v003 sha256:0d95a6c3. Accept RISK-101, RISK-102, RISK-103, RISK-104, RISK-105, RISK-108, RISK-109 | user-turn:2026-11-29/I approve design v003 sha256:0d95a6c3. Accept RISK-101, RISK-102, RISK-103, RISK-104, RISK-105, RISK-108, RISK-109 | sha256:6ea216158a5e70e05ae18a33c2e5591db23605ba31f730163ceb1e91d3bf9dc8 |
 
 ## Coverage
 Coverage: requirements v011 sha256:859793a829779da58821b376ce561aa6c9ff2b7013b50011ee227adb26a72814: stage=requirements nodes=70 outcomes=1 requirements=51 verified=51 sliced=0 tasks=0
@@ -231,3 +238,4 @@ Coverage: requirements v011 sha256:859793a829779da58821b376ce561aa6c9ff2b7013b50
 | 2026-11-28T22:08:16Z | design-rework | design-review | architecture-reviewer | Design v002 frozen (sha256:853cf575446ba58b2844149c2fb885fd201bf3acb1aca517a704df4b9813375f) after rework of design-001 |
 | 2026-11-28T22:11:51Z | design-review | design-rework | system-designer | reviews/design-002.md CHANGES_REQUESTED: F-017..F-022 (F-001..F-016 closed fixed) |
 | 2026-11-29T16:25:16Z | design-rework | design-review | architecture-reviewer | design v003 frozen sha256:0d95a6c3b953439bb873be0380f64ddd5790530945f4b8b408ab32ad391a817f; DEC-011 decided (B) |
+| 2026-11-29T16:35:44Z | design-review | design-approval | human:komy (architect) | reviews/design-003.md PASS; residual risks RISK-101..105, 108, 109 accepted by komy |

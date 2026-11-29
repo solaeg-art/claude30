@@ -10,12 +10,12 @@
 Initiative: I-001
 Title: Farm planner, blog and academy add-on for Kenyan poultry farmers
 Created: 2026-11-27T17:52:59Z
-Status: readiness-review
-Current-owner: independent-challenger
+Status: readiness-rework
+Current-owner: delivery-slicer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: handoff v001 frozen sha256:2d165513ee0141ad50c2c3e4c001ab7db5bbb7dce8fe7f1ec3e79ad870bfe7d1; platform copy at base caa931d → next: independent-challenger
+Latest-handoff: reviews/readiness-001.md NOT READY (9 findings) → next: delivery-slicer
 
 ## Profile
 Profile: standard
@@ -265,3 +265,4 @@ Coverage: delivery v001 sha256:d03d8e8a35b5337198727e222c585939166822309dd3f26b1
 | 2026-11-29T16:44:10Z | slicing | delivery-approval | human:komy (product-owner) | delivery v001 frozen; verify-handoff --delivery ok (60/60 requirements covered) |
 | 2026-11-29T17:12:06Z | delivery-approval | slicing | delivery-slicer | delivery v001 approved by komy (product-owner,delivery-rep) against sha256:d03d8e8a35b5337198727e222c585939166822309dd3f26b186a0a5b66d6e662; draft the Now-slice handoff packet |
 | 2026-11-29T17:58:14Z | slicing | readiness-review | independent-challenger | handoff v001 frozen sha256:2d165513ee0141ad50c2c3e4c001ab7db5bbb7dce8fe7f1ec3e79ad870bfe7d1; platform copy at base caa931d |
+| 2026-11-29T18:04:54Z | readiness-review | readiness-rework | delivery-slicer | reviews/readiness-001.md NOT READY (9 findings) |

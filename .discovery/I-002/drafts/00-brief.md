@@ -136,7 +136,10 @@ owner and the designer; no source-level change is prescribed here):
    the AI only explains them and writes the plan and roadmap around them
    (SRC-017). Resolved by Q-002 and Q-031: a livestock officer or vet
    checks those rules, a fundi or quantity surveyor checks materials rules,
-   komy approves (SRC-019, SRC-021).
+   komy approves (SRC-019, SRC-021). Still open after review F-003 and
+   F-004: which of the earlier plan elements the preliminary plan contains
+   and which housing system it covers (PQ-39), and who checks the budget
+   table (Q-033), ventilation sizes and roadmap timings (PQ-40).
 3. **Structure.** Whether plans cover structural parts (foundations, posts,
    roof, walls) at all was open. Resolved by Q-009: layout and sizes only, plus a clear note to
    have the structure designed and checked by a qualified fundi or engineer
@@ -151,8 +154,14 @@ owner and the designer; no source-level change is prescribed here):
    asked, inputs and plans deleted after 30 days (SRC-017).
 5. **Existing privacy regime.** Registered farmer data lives under notices,
    lawful basis, retention dates, rights requests and deletion (SRC-011,
-   SRC-014). Whether kept planner inputs join that regime, or stay apart
-   from it, is a data-owner question (Q-003) and a Gate 3 design matter.
+   SRC-014). Whether kept planner inputs (with the private link and the
+   visitor's internet address) count as personal data and join that
+   regime is **not** settled by the recorded Q-003 answer, which covers
+   only keeping and the 30 days. It is raised as a blocking data-owner
+   question (PQ-36), with the legal review of data handling (Q-016,
+   proposed blocking) and what the farmer is told before submitting
+   (FR-011; contact PQ-37). The only notice page today, terms, needs
+   sign-in (SRC-012). Review F-001.
 6. **Money as an input.** The farmer's budget is financial information
    about a person, not a payment. The project prohibits payment data and
    personal data in planning artifacts (SRC-004); what the planner may
@@ -188,7 +197,9 @@ owner and the designer; no source-level change is prescribed here):
     (SRC-009). Whether the planner may go public before those are met is
     open (Q-017).
 13. **Language and page weight.** Farmer-facing texts today are English and
-    Swahili (SRC-010); the planner's languages are open (Q-015). Drawings
+    Swahili (SRC-010); the planner's languages are open (Q-015, proposed
+    blocking); who writes and approves the Swahili warning is open
+    (PQ-42). Drawings
     may exceed the 100 KB page budget (SRC-009).
 14. **Where the planner lives.** I-001's blog and academy were decided to
     be built inside the main platform as a new menu tab, public only at
@@ -201,6 +212,19 @@ owner and the designer; no source-level change is prescribed here):
     changes it; I-001's exception for its own tab and link (SRC-018) does
     not cover I-002, so the I-002 requirements state their own allowance
     (CON-001).
+15. **Personal data outside Kenya.** At base SHA caa931d8 the platform's
+    component check fails when any component that stores or processes
+    personal data is outside Kenya, and its required components include
+    backups with the recovery archive and application logs
+    (apps/ops/inventory.py; analyst read, not yet an evidence record).
+    LP-1 asks for a Kenyan host with point-in-time recovery
+    (docs/evidence/SLICE-001-evidence.md). Claude may handle answers
+    outside Kenya (Q-007). How these fit depends on PQ-36; which copies
+    outlive the 30 days depends on PQ-38. Review F-001, F-002.
+16. **Siting and approval rules.** Q-004 also asked which Kenyan building,
+    environment or livestock rules apply; the recorded answer covers only
+    the warning. Siting distances, manure handling and county approval are
+    raised as PQ-43 (RISK-011). Review F-007.
 
 ## Affected users and stakeholders
 Full map in `01-stakeholders.md`. In short:
@@ -262,8 +286,11 @@ analyst's recommendation and its trigger evidence, kept for the record:
   county) go to Anthropic's Claude and are kept 30 days behind a private
   link (Q-007, Q-010, SRC-017).
 - **Compliance:** the warning's legal standing; reduced by Q-004 (approved
-  wording, checked once by a Kenyan lawyer before launch, SRC-019); whether
-  the lawyer also checks data handling is open (Q-016).
+  English wording, checked once by a Kenyan lawyer before launch, SRC-019;
+  the Swahili text is open, PQ-42); whether the lawyer also checks data
+  handling is open (Q-016, proposed blocking); the data-protection position
+  of planner answers is open (PQ-36); siting and approval rules are open
+  (PQ-43).
 - Identity, payments, irreversible migration: none found (no sign-in, no
   name or phone asked; the budget is an input, not a payment; an add-on).
 Project policy keeps sensitive work fail-closed: the handoff to the building
@@ -277,9 +304,22 @@ Later answered: Q-011 (SRC-019), Q-013 (SRC-020). Open: Q-014 to Q-018
 (non-blocking). Gate 2 questions are recorded as Q-019 to Q-030; none
 remains blocking (Q-023, Q-031, Q-032 answered, SRC-021); new proposals
 are in `02-requirements.md`. Q-033 (budget-to-flock table checker) is
-recorded and open. Proposed after evidence review: Q-034 (confirm the
+recorded and open. Recorded after evidence review: Q-034 (confirm the
 I-001 carry-overs for I-002) and Q-035 (confirm the full tips rule for the
-roadmap), both non-blocking, in `02-requirements.md`.
+roadmap). After requirements review pass 001, PQ-36 to PQ-49 are proposed
+and Q-015, Q-016, Q-033, Q-034 and Q-035 are proposed for reclassification
+to blocking, all in `02-requirements.md` ("Proposed questions",
+"Proposed reclassifications").
+
+## Proposed assumptions
+For the lead to record with a validation owner (MANIFEST Assumptions is
+empty). Review F-010, F-011.
+
+| PA | Assumption | Why it matters | Validation owner | How it could be checked |
+| --- | --- | --- | --- | --- |
+| PA-01 | Farmers who would use the planner can reach and use a web page on a phone with internet; the existing platform is SMS-first (SRC-009) | If false, OUTCOME-001 cannot be met however good the plans are | product-owner | ask a few farmers who ask komy today (Q-014), or count front-page visits to the planner link after launch |
+| PA-02 | The 20 final designs a month target is a suggestion komy accepted ("all suggestions", SRC-020) with no demand baseline: SRC-006 says "farmers ask me weekly" with no count | The target cannot be judged until a baseline exists | sponsor | Q-014 and the first 3 months of counts (FR-010) |
+| PA-03 | komy does not read planner records by direct database access; only the pages are checked (FR-013) | Q-023 promises counts only, but komy is the operator with database access | data-owner | komy confirms at the read-back (PQ-44) |
 
 ## GOAL-001 - Free AI farm planner for any farmer in Kenya
 Owning-gate: 1
@@ -291,5 +331,5 @@ Owning-gate: 1
 Links: GOAL-001
 Metric: final designs produced a month, counted without anything about any farmer (Q-013, SRC-020)
 Baseline: 0 final designs a month; 0 plans produced (no planner exists at base SHA caa931d8, SRC-012); farmers ask komy weekly, no count (SRC-006)
-Target: 20 final designs a month within 3 months of launch (Q-013, SRC-020); deadline unknown (Q-018)
-Guardrail: The SMS group-buying platform does not change: every test and build check that passes at base SHA caa931d8 still passes unchanged, and no group-buying page, SMS text or rule changes, apart from the "Farm planner" link on the public front page and the tab for signed-in roles (SRC-001 and SRC-008, carried over from I-001 and its Q-052, Q-034; SRC-010; Q-019, Q-029); no fee, payment, SMS-provider, credit-bureau or messaging-app integration appears (SRC-008, SRC-010); no plan is shown without the non-responsibility warning (SRC-002); no real personal data exists outside production (SRC-008, SRC-009); nothing of the third-party TikTok images is reproduced (SRC-007)
+Target: 20 final designs a month within 3 months of launch (Q-013, SRC-020); an accepted "all suggestions" target with no demand baseline (PA-02); deadline unknown (Q-018)
+Guardrail: The SMS group-buying platform does not change: every test and build check that passes at base SHA caa931d8 still passes unchanged, and no group-buying page, SMS text or rule changes, apart from the "Farm planner" link on the public front page and the tab for signed-in roles (SRC-001 and SRC-008, carried over from I-001 and its Q-052, Q-034; SRC-010; Q-019, Q-029); no fee, payment, SMS-provider, credit-bureau or messaging-app integration appears (SRC-008, SRC-010); no plan is shown without the non-responsibility warning (SRC-002); no real personal data exists outside production (SRC-008, SRC-009); nothing of the third-party TikTok images is reproduced (SRC-007). Harm and quality guardrails, counted with nothing about any farmer: the share of plans withheld by the text check stays at or below the limit decided in PQ-41 (proposed: komy alerted when more than 1 in 4 in a day, FR-012); wrong-plan reports are counted monthly and any report of harm to people or birds pauses new plans until the rule checker has looked (proposed, PQ-47); 0 plans shown with a number of a kind that has no checker (BR-002)

@@ -10,12 +10,12 @@
 Initiative: I-001
 Title: Farm planner, blog and academy add-on for Kenyan poultry farmers
 Created: 2026-11-27T17:52:59Z
-Status: handoff-approval
-Current-owner: human:komy (product-owner)
+Status: ready
+Current-owner: lead
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: reviews/readiness-002.md READY; F-001..F-009 fixed; F-010 low carried → next: human:komy (product-owner)
+Latest-handoff: handoff v002 approved by komy (product-owner) against sha256:ba9b1fd432f9f817d54f71108e12a857deddb25a3d7c40786e70ba08617cb4d6 → next: lead
 
 ## Profile
 Profile: standard
@@ -56,7 +56,7 @@ Agent-toolkit-commit: 2db06e7f2ed25721f86de3aa95561f166d9c67c8
 Current-requirements: v011
 Current-design: v003
 Current-delivery: v001
-Current-handoff: none
+Current-handoff: v002
 
 | Key | Type | Version | Hash | State |
 | --- | --- | --- | --- | --- |
@@ -76,7 +76,7 @@ Current-handoff: none
 | design/v003 | design | v003 | sha256:0d95a6c3b953439bb873be0380f64ddd5790530945f4b8b408ab32ad391a817f | approved |
 | delivery/v001 | delivery | v001 | sha256:d03d8e8a35b5337198727e222c585939166822309dd3f26b186a0a5b66d6e662 | approved |
 | handoff/v001 | handoff | v001 | sha256:2d165513ee0141ad50c2c3e4c001ab7db5bbb7dce8fe7f1ec3e79ad870bfe7d1 | withdrawn |
-| handoff/v002 | handoff | v002 | sha256:ba9b1fd432f9f817d54f71108e12a857deddb25a3d7c40786e70ba08617cb4d6 | candidate |
+| handoff/v002 | handoff | v002 | sha256:ba9b1fd432f9f817d54f71108e12a857deddb25a3d7c40786e70ba08617cb4d6 | approved |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -85,6 +85,7 @@ Current-handoff: none
 | design/v003 | sha256:0d95a6c3b953439bb873be0380f64ddd5790530945f4b8b408ab32ad391a817f | komy | architect | 2026-11-29T16:36:47Z | I approve design v003 sha256:0d95a6c3. Accept RISK-101, RISK-102, RISK-103, RISK-104, RISK-105, RISK-108, RISK-109 | user-turn:2026-11-29/I approve design v003 sha256:0d95a6c3. Accept RISK-101, RISK-102, RISK-103, RISK-104, RISK-105, RISK-108, RISK-109 | architect: design v003 (system design, data and risk, ADR-001..013, governed by DEC-001..011) becomes the base for slicing and the build packet; residual risks RISK-101, 102, 103, 104, 105, 108, 109 accepted with the approval and requirements-stage residual risks RISK-001..004, 006, 008, 009, 011..013, 015..017 accepted separately; known low findings F-023, F-024, F-025 carried to slicing; changing the design later redoes the slicing and packet built on it |
 | design/v003 | sha256:0d95a6c3b953439bb873be0380f64ddd5790530945f4b8b408ab32ad391a817f | komy | risk-owner | 2026-11-29T16:36:56Z | I approve design v003 sha256:0d95a6c3. Accept RISK-101, RISK-102, RISK-103, RISK-104, RISK-105, RISK-108, RISK-109 | user-turn:2026-11-29/I approve design v003 sha256:0d95a6c3. Accept RISK-101, RISK-102, RISK-103, RISK-104, RISK-105, RISK-108, RISK-109 | risk-owner: design v003 is approved with residual risks RISK-101, 102, 103, 104, 105, 108, 109 and the requirements-stage residual risks RISK-001..004, 006, 008, 009, 011..013, 015..017 accepted; these risks stay open and are watched through VER checks; a later design change re-opens the risk assessment |
 | delivery/v001 | sha256:d03d8e8a35b5337198727e222c585939166822309dd3f26b186a0a5b66d6e662 | komy | product-owner,delivery-rep | 2026-11-29T17:12:06Z | I approve delivery v001 sha256:d03d8e8a, order A. The plan is doable | user-turn:2026-11-29/1. I approve delivery v001 sha256:d03d8e8a, order A. The plan is doable, 2. group 2 confirmed, 3. Q-075 a, Q-074 public at once" reminder no | product-owner: the Now/Next/Later map of v001 becomes fixed, order A (SLICE-001 articles first, then SLICE-002..008, SLICE-009 at launch); only the Now slice gets an execution packet; changing the map later redoes packets built on it; delivery-rep: komy confirms the slices are feasible to execute (no estimates); residual risks already accepted; F-023, F-024, F-025 carried as stop-and-return conditions |
+| handoff/v002 | sha256:ba9b1fd432f9f817d54f71108e12a857deddb25a3d7c40786e70ba08617cb4d6 | komy | product-owner | 2026-11-29T22:00:11Z | I approve handoff v002 sha256:ba9b1fd4 | user-turn:2026-11-29/I approve handoff v002 sha256:ba9b1fd4, group 4 confirmed | product-owner: the SLICE-001 execution packet v002 (6 tasks, 30 criteria, base caa931d) is authorized for the building team; it may go on production or any internet-reachable copy only together with or after SLICE-002 (Q-080); stop conditions S1-S9 return work to planning; low finding F-010 (redirects without final slash) carried to task evidence; changing the packet later needs a new handoff |
 
 ## Questions
 | ID | Class | Gate | Question | Answer-owner | Resolution-owner | Due | State | Answer | Receipt |
@@ -218,7 +219,7 @@ Current-handoff: none
 | RISK-017 | risk-owner | accepted | komy | Accept RISK-001, RISK-002, RISK-003, RISK-004, RISK-006, RISK-008, RISK-009, RISK-011, RISK-012, RISK-013, RISK-015, RISK-016, RISK-017 | user-turn:2026-11-29/Accept RISK-001, RISK-002, RISK-003, RISK-004, RISK-006, RISK-008, RISK-009, RISK-011, RISK-012, RISK-013, RISK-015, RISK-016, RISK-017 | sha256:cef727d4381d57f52c202b1293f96d83096fae7d07f8361f38b53483b7311156 |
 
 ## Coverage
-Coverage: delivery v001 sha256:d03d8e8a35b5337198727e222c585939166822309dd3f26b186a0a5b66d6e662: stage=delivery nodes=122 outcomes=1 requirements=60 verified=60 sliced=60 tasks=0
+Coverage: handoff v002 sha256:ba9b1fd432f9f817d54f71108e12a857deddb25a3d7c40786e70ba08617cb4d6: stage=handoff nodes=128 outcomes=1 requirements=60 verified=60 sliced=60 tasks=6
 
 ## Invalidations
 | When | From-gate | Impact | Invalidated | Reason | Human | Receipt |
@@ -272,3 +273,4 @@ Coverage: delivery v001 sha256:d03d8e8a35b5337198727e222c585939166822309dd3f26b1
 | 2026-11-29T18:04:54Z | readiness-review | readiness-rework | delivery-slicer | reviews/readiness-001.md NOT READY (9 findings) |
 | 2026-11-29T21:52:58Z | readiness-rework | readiness-review | independent-challenger | handoff v002 frozen sha256:ba9b1fd432f9f817d54f71108e12a857deddb25a3d7c40786e70ba08617cb4d6; readiness-001 findings addressed; Q-078..080 answered |
 | 2026-11-29T21:56:20Z | readiness-review | handoff-approval | human:komy (product-owner) | reviews/readiness-002.md READY; F-001..F-009 fixed; F-010 low carried |
+| 2026-11-29T22:00:11Z | handoff-approval | ready | lead | handoff v002 approved by komy (product-owner) against sha256:ba9b1fd432f9f817d54f71108e12a857deddb25a3d7c40786e70ba08617cb4d6 |

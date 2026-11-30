@@ -211,8 +211,16 @@ owner and the designer; no source-level change is prescribed here):
     month with a polite message; komy sets the exchange rate by hand
     (Q-049, SRC-022, SRC-026).
 12. **Going public before launch.** Production waits for LP-1 to LP-11
-    (SRC-009). Whether the planner may go public before those are met is
-    open (Q-017).
+    (SRC-009, SRC-034): "No real farmer, party or personal data may enter
+    any environment until the packet's launch phases are met" (SRC-009).
+    Resolved by Q-017 (SRC-031): the planner goes public only once the
+    platform's launch preconditions are met, including signed processing
+    terms with Anthropic covering farmers' answers. The platform's LP-4
+    covers processor terms for the host, the ledger stores and the SMS
+    aggregator only (SRC-034), so the Anthropic terms are a planner
+    addition (LP-P7). Resolved by Q-059 (SRC-031): every expert check is
+    done before launch, and "approximate" labels appear only on test
+    copies (BR-009). Review F-016, F-017.
 13. **Language and page weight.** Farmer-facing texts today are English and
     Swahili (SRC-010); the planner is in both throughout (Q-015); a
     professional translator writes the Swahili warning, the lawyer checks
@@ -232,10 +240,10 @@ owner and the designer; no source-level change is prescribed here):
 15. **Personal data outside Kenya.** At base SHA caa931d8 the platform's
     component check fails when any component that stores or processes
     personal data is outside Kenya, and its required components include
-    backups with the recovery archive and application logs
-    (apps/ops/inventory.py; analyst read, not yet an evidence record).
-    LP-1 asks for a Kenyan host with point-in-time recovery
-    (docs/evidence/SLICE-001-evidence.md). Claude may handle answers
+    backups with the recovery archive and application logs (SRC-032,
+    proposed; apps/ops/inventory.py). LP-1 asks for a Kenyan host with
+    point-in-time recovery (SRC-034, proposed;
+    docs/evidence/SLICE-001-evidence.md). Claude may handle answers
     outside Kenya (Q-007). Resolved in principle by Q-036: a written,
     lawyer-checked exception for Claude. Copies: everything a farmer enters
     is gone within 31 days at most, backups age out on their own with the
@@ -245,9 +253,14 @@ owner and the designer; no source-level change is prescribed here):
     days, as for the blog and academy, and no backup keeps planner data
     beyond 31 days (Q-056, SRC-030). The 30 days in Q-022 is when a plan
     becomes due for deletion. The 31 days in Q-038 is the latest the daily
-    run removes it, so the two agree. Whether the backups' 31 days counts
-    from when each backup is made or from the farmer's last visit is
-    proposed as PQ-58 (blocking, before approval). Review F-001, F-002.
+    run removes it, so the two agree. Resolved by Q-058 (SRC-031): no copy
+    of a plan exists anywhere, backups included, more than 31 days after
+    the farmer's last visit, which keeps the Q-038 promise. Since the
+    platform shares one set of backups and a recovery archive (Q-019),
+    meeting this without changing how the rest of the platform is backed
+    up and restored is a Gate 3 and Gate 4 matter (RISK-014). What counts
+    as a "last visit" is proposed as PQ-60 (blocking, before the next
+    freeze). Review F-001, F-002, F-015, F-018.
 16. **Siting and approval rules.** Q-004 also asked which Kenyan building,
     environment or livestock rules apply; the recorded answer covers only
     the warning. Resolved by Q-043 (SRC-030): plans leave out siting
@@ -355,19 +368,21 @@ recorded as Q-036 to Q-049, and Q-050 was added; komy answered Q-015,
 Q-016 and Q-033 to Q-050 except Q-043 and Q-044 (SRC-022 to SRC-029).
 PQ-56 and PQ-57 were recorded as Q-056 and Q-057. komy then answered
 Q-043, Q-044 (its read-back was done as Q-051 to Q-054), Q-055, Q-056 and
-Q-057 (SRC-030). No recorded blocking question is open. Newly proposed:
-PQ-58 (blocking, due before Gate 2 approval), in `02-requirements.md`
-("Open questions").
+Q-057 (SRC-030). PQ-58 was recorded as Q-058; komy then answered Q-058,
+Q-017 and Q-059 (SRC-031). No recorded blocking question is open. Newly
+proposed: PQ-60 (blocking, due before the next requirements freeze), in
+`02-requirements.md` ("Open questions").
 
-## Proposed assumptions
-For the lead to record with a validation owner (MANIFEST Assumptions is
-empty). Review F-010, F-011.
+## Assumptions
+Proposed here as PA-01 to PA-03 and now recorded in MANIFEST.md as A-001
+to A-003 (cited by those ids in the requirements). A-003 is validated by
+komy (SRC-031); A-001 and A-002 are open. Review F-010, F-011.
 
-| PA | Assumption | Why it matters | Validation owner | How it could be checked |
+| Id | Assumption | Why it matters | Validation owner | How it could be checked |
 | --- | --- | --- | --- | --- |
-| PA-01 | Farmers who would use the planner can reach and use a web page on a phone with internet; the existing platform is SMS-first (SRC-009) | If false, OUTCOME-001 cannot be met however good the plans are | product-owner | ask a few farmers who ask komy today (Q-014), or count front-page visits to the planner link after launch |
-| PA-02 | The 20 final designs a month target is a suggestion komy accepted ("all suggestions", SRC-020) with no demand baseline: SRC-006 says "farmers ask me weekly" with no count | The target cannot be judged until a baseline exists | sponsor | Q-014 and the first 3 months of counts (FR-010) |
-| PA-03 | komy does not read planner records by direct database access; only the pages are checked (FR-013) | Q-023 promises counts only (confirmed at read-back, SRC-022), but komy is the operator with database access | data-owner | komy confirms when approving the requirements |
+| A-001 (PA-01) | Farmers who would use the planner can reach and use a web page on a phone with internet; the existing platform is SMS-first (SRC-009) | If false, OUTCOME-001 cannot be met however good the plans are | product-owner | ask a few farmers who ask komy today (Q-014), or count front-page visits to the planner link after launch |
+| A-002 (PA-02) | The 20 final designs a month target is a suggestion komy accepted ("all suggestions", SRC-020) with no demand baseline: SRC-006 says "farmers ask me weekly" with no count | The target cannot be judged until a baseline exists | sponsor | Q-014 and the first 3 months of counts (FR-010) |
+| A-003 (PA-03) | komy does not read planner records by direct database access; only the pages are checked (FR-013) | Q-023 promises counts only (confirmed at read-back, SRC-022), but komy is the operator with database access | data-owner | validated: komy reads planner records only through the planner's pages (SRC-031) |
 
 ## GOAL-001 - Free AI farm planner for any farmer in Kenya
 Owning-gate: 1
@@ -379,5 +394,5 @@ Owning-gate: 1
 Links: GOAL-001
 Metric: final designs produced a month, counted without anything about any farmer (Q-013, SRC-020, SRC-029)
 Baseline: 0 final designs a month; 0 plans produced (no planner exists at base SHA caa931d8, SRC-012); farmers ask komy weekly, no count (SRC-006)
-Target: 20 final designs a month within 3 months of launch (Q-013, SRC-020); an accepted "all suggestions" target with no demand baseline (PA-02); deadline unknown (Q-018)
+Target: 20 final designs a month within 3 months of launch (Q-013, SRC-020); an accepted "all suggestions" target with no demand baseline (A-002, open); deadline unknown (Q-018)
 Guardrail: The SMS group-buying platform does not change: every test and build check that passes at base SHA caa931d8 still passes unchanged, and no group-buying page, SMS text or rule changes, apart from the "Farm planner" link on the public front page and the tab for signed-in roles (SRC-001, SRC-008 and SRC-026, Q-034; SRC-010; Q-019, Q-029); no fee, payment, SMS-provider, credit-bureau or messaging-app integration appears (SRC-008, SRC-010); no plan is shown without the non-responsibility warning (SRC-002); no real personal data exists outside production (SRC-008, SRC-009); nothing of the third-party TikTok images is reproduced (SRC-007). Harm and quality guardrails, counted with nothing about any farmer: komy is alerted whenever more than 1 plan in 4 in a day is withheld by the text check (Q-041, SRC-025; FR-012); wrong-plan reports are counted monthly and any report of harm to people or birds pauses new plans until the rule checker has looked (Q-047, SRC-025; FR-014); 0 plans shown with a number of a kind that has no checker (BR-002)

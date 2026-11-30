@@ -5,29 +5,51 @@
 > `Links` and `Verification` take comma-separated exact ids. Prose mentions do
 > not create edges.
 >
-> Status: **ready for requirements review pass 002.** This is the rework
-> after requirements review pass 001 (`reviews/requirements-001.md`,
-> findings F-001 to F-014). It includes komy's answers to Q-015, Q-016 and
-> Q-033 to Q-057 (SRC-022 to SRC-030). No recorded blocking question is
-> open in MANIFEST.md. The analyst proposes one new blocking question, PQ-58.
-> It asks what "no backup keeps planner data beyond 31 days" (Q-056) is
-> counted from. It is due before Gate 2 approval, not before review (see
-> "Approval preconditions"). Open non-blocking: Q-014, Q-017, Q-018, Q-024
-> to Q-028, Q-030. Every `Priority`, every RISK `Treatment`, `Likelihood`
-> and `Impact`, and every number marked "analyst proposal" is the analyst's
-> proposal; komy decides them at approval.
+> Status: **rework after requirements review pass 002** (`reviews/requirements-002.md`,
+> findings F-015 to F-022). It includes komy's answers of 2026-11-30 to
+> Q-058 (b), Q-017 (a) and Q-059 (a), and his validation of A-003
+> (receipt "1 b, 2 a, 3 a, 4 yes", SRC-031, proposed; the researcher
+> writes the record). The proposed assumptions PA-01 to PA-03 are now
+> recorded in MANIFEST.md as A-001 to A-003 and are cited by those ids.
+> No recorded blocking question is open. The analyst proposes one new
+> blocking question, PQ-60: komy confirms what counts as a "last visit"
+> (F-018). It is due **before the next freeze**, so that the hash komy
+> approves is not stale (see "Approval preconditions"). Open non-blocking:
+> Q-014, Q-018, Q-024 to Q-028, Q-030. Every `Priority`, every RISK
+> `Treatment`, `Likelihood` and `Impact`, and every number marked "analyst
+> proposal" is the analyst's proposal; komy decides them at approval.
 >
-> **Deletion and backup limits, stated once** (Q-022, Q-038, Q-053, Q-056;
-> SRC-020, SRC-023, SRC-029, SRC-030). The plan is due for deletion 30 days
-> after the farmer's last visit. The deletion runs once a day, so the
-> planner's live records remove it at the first daily run after those 30
-> days, and never later than 31 days after the last visit. Backups age out
-> by themselves; no backup copy is kept more than 31 days. Server logs may
-> keep a planner visitor's internet address for at most 7 days, and never
-> keep his link or answers. "30 days" in Q-022 and Q-053 is when the plan
-> becomes due for deletion. "31 days" in Q-038 is the latest the daily run
-> may remove it. These do not conflict. Whether the backups' 31 days counts
-> from when each backup is made or from the farmer's last visit is PQ-58.
+> **Deletion and backup limits, stated once** (Q-022, Q-038, Q-053, Q-056,
+> Q-058; SRC-020, SRC-023, SRC-029, SRC-030, SRC-031). The plan is due for
+> deletion 30 days after the farmer's last visit (defined under "Last
+> visit" below). The deletion runs once a day, so the planner's live
+> records remove it at the first daily run after those 30 days, and never
+> later than 31 days after the last visit. **No copy of a plan exists
+> anywhere, backups and the recovery archive included, more than 31 days
+> after the farmer's last visit** (Q-058 b, which keeps the Q-038 promise
+> "everything a farmer enters is gone within 31 days at most"). Server
+> logs may keep a planner visitor's internet address for at most 7 days,
+> and never keep his link or answers. "30 days" in Q-022 and Q-053 is when
+> the plan becomes due for deletion. "31 days" in Q-038 and Q-058 is the
+> latest moment any copy may still exist. These do not conflict. How
+> backups meet the 31 days (for example keeping planner data out of the
+> shared backups, or removing it from them in time) is a Gate 3 and Gate 4
+> matter; the limit and its check (VER-019) are set here.
+>
+> **Last visit, stated once** (Q-022; review F-018; analyst proposal for
+> komy to confirm, PQ-60). The farmer's last visit is the latest time his
+> plan page (preliminary plan or final design, including the confirm
+> step and the printable form) was loaded through his private link by a
+> person. These do **not** count as a visit and do not move the clock:
+> (1) komy opening a link a farmer sent him for help (Q-048), made in the
+> way the design provides for such help openings; (2) automated fetches,
+> such as the link previews messaging apps make when a link is pasted into
+> a chat, and any other program reading the page with no person; (3)
+> opening a link after its plan is deleted; (4) restoring the plan from a
+> backup, which keeps the last visit it had. Anyone else who opens a
+> forwarded link counts as the farmer, because the planner cannot tell them
+> apart (RISK-005). A visit during a harm pause counts, since existing
+> links keep working then (Q-057).
 >
 > "Free", "public", "any farmer in Kenya", "add-on", "group buying
 > unchanged" and "existing tests unchanged unless the final packet allows a
@@ -112,18 +134,21 @@
    drawing with sizes, a list of materials and the full step-by-step
    roadmap, with no prices (Q-005, SRC-020); materials quantities come from
    rules a qualified fundi or quantity surveyor checks once and komy
-   approves, and until then say "approximate; confirm with your fundi"
-   (Q-031, SRC-021), following the SMS tips rule in full: general husbandry
+   approves (Q-031, SRC-021), and counts of feeders, drinkers, nest boxes
+   and perches come from the vet's checked rules (see "Kinds of number in a
+   plan"). All these checks are done before launch, so a farmer never sees
+   an "approximate" label; such labels appear only on test copies while a
+   rule set is still unchecked (Q-059, SRC-031). The roadmap follows the SMS tips rule in full: general husbandry
    only, no medicine, vaccine product, dose or diagnosis, and health problems
    referred to a registered vet or para-professional (Q-011, SRC-013); it may
    say "plan your vaccinations with a vet" (Q-011). Again with the warning and structure note.
 9. 30 days after the farmer's last visit to the plan, his inputs and plans
    become due for deletion (Q-003, Q-010, Q-022, Q-053). The daily deletion
    run removes them the first time it runs after those 30 days, so never
-   later than 31 days after the last visit (Q-038, SRC-023). Backups age
-   out by themselves, and no backup copy is kept more than 31 days (Q-056,
-   SRC-030; what the 31 days counts from is PQ-58). The notice says how
-   long. Server logs may keep a planner visitor's internet address for at
+   later than 31 days after the last visit (Q-038, SRC-023). No copy of
+   the plan exists anywhere, backups and the recovery archive included,
+   more than 31 days after the farmer's last visit (Q-056, SRC-030; Q-058,
+   SRC-031). The notice says so. Server logs may keep a planner visitor's internet address for at
    most 7 days, as for the blog and academy, and never keep his link or
    answers (Q-038, Q-056). Claude is used with its shortest keeping setting,
    and the notice says so (Q-038; see "Where planner data may sit").
@@ -188,14 +213,19 @@
   invites the farmer to start again; nothing of the old plan remains
   (FR-004).
 - **Link forwarded to someone else:** anyone holding the link sees the plan
-  (RISK-005).
+  (RISK-005), and his visits count as the farmer's, so they keep the plan
+  for another 30 days (see "Last visit"; PQ-60).
+- **Link pasted into a chat:** the messaging app may fetch the page to make
+  a preview. That fetch is not a visit and does not keep the plan longer
+  (see "Last visit"; PQ-60).
 - **Names or phone numbers typed in:** not possible; there is no free-text
   box (Q-021).
 - **A plan is wrong and the farmer complains:** komy is the support contact
   (SRC-003); komy sees only counts and totals, never an individual plan (Q-023,
   SRC-021), so komy helps from what the farmer tells him. komy may open a
   farmer's plan link only when the farmer himself chooses to send it for
-  help, and keeps no copy (Q-048, SRC-023). Wrong-plan reports are counted
+  help, and keeps no copy (Q-048, SRC-023); his opening does not move the
+  deletion clock (see "Last visit"; PQ-60). Wrong-plan reports are counted
   each month, with nothing about any farmer; any report of harm to people
   or birds pauses new plans until the rule checker has looked (Q-047,
   SRC-025; FR-014).
@@ -204,17 +234,23 @@
   who is not signed in (FR-013).
 
 ## Kinds of number in a plan
-Answers F-004. BR-002 and FR-003 allow only these kinds of number in a plan
-or roadmap. Each kind names its checker. Every checker does its check
-before launch, not before the planning approvals (Q-050, SRC-026; see
-"Launch preconditions").
+Answers F-004 and F-020. BR-002 and FR-003 allow only these kinds of number
+in a plan or roadmap, whether written in figures, in words (English or
+Swahili, for example "three hundred" or "mia tatu") or in a mix ("3
+hundred", "mia 3"). Each kind names its checker. Every checker does its
+check before launch, not before the planning approvals (Q-050, SRC-026),
+and the planner does not go public until every check is done (Q-059,
+SRC-031; BR-009). The "approximate" labels named below therefore appear
+only on test copies while a rule set is still unchecked; a farmer never
+sees one (Q-059).
 
 | Kind of number | Example | Comes from | Checker | State |
 | --- | --- | --- | --- | --- |
 | Bird density, house size, number of birds, feed and water amounts, water storage when water source is "none" | 300 birds in 60 square metres | checked rules | livestock officer or vet, komy approves (Q-002, Q-046) | decided |
 | Sizes on the preliminary sketch (feed store, water point, manure shed, clean-entry point) | manure shed 3 m by 2 m | checked rules | livestock officer or vet, komy approves (Q-002, Q-039) | decided |
-| Materials quantities | number of iron sheets | checked rules | fundi or quantity surveyor, komy approves; "approximate; confirm with your fundi" until then (Q-031) | decided |
-| Suggested flock size from the budget band | (made-up) about 300 layers for KES 200,000 to 500,000 | budget-to-birds table | fundi or quantity surveyor, komy approves; "approximate; check costs locally" until then (Q-033, SRC-024) | decided |
+| Materials quantities (building materials) | number of iron sheets | checked rules | fundi or quantity surveyor, komy approves, before launch; on test copies "approximate; confirm with your fundi" while unchecked (Q-031, Q-059) | decided |
+| Equipment counts in the materials list: feeders, drinkers, nest boxes, perches (and, when the flock starts as day-old chicks or young growing birds, the chick feeders and drinkers) | (made-up) 8 feeders and 6 drinkers for 300 layers | checked rules (birds per feeder, per drinker and per nest box, and perch length per bird) | livestock officer or vet, komy approves, before launch; these are feed, water and housing-per-bird rules, which Q-002 gives the vet; the fundi's or quantity surveyor's check (Q-031) covers building materials only (review F-020) | decided (analyst reading of Q-002; komy may confirm at approval, see "Notes for the lead") |
+| Suggested flock size from the budget band | (made-up) about 300 layers for KES 200,000 to 500,000 | budget-to-birds table | fundi or quantity surveyor, komy approves, before launch; on test copies "approximate; check costs locally" while unchecked (Q-033, SRC-024; Q-059) | decided |
 | Ventilation sizes (openings, house height), for each warmth choice (hot, warm, cool highland, not sure) | (made-up) side openings 1 m high | checked rules | livestock officer or vet, komy approves (Q-040, Q-055; SRC-024, SRC-030) | decided |
 | Step-by-step timings (ages in weeks, days between steps), for each flock-start choice | (made-up) "at 18 weeks" | a fixed, checked timeline | livestock officer or vet, komy approves (Q-040, Q-055; SRC-024, SRC-030) | decided |
 | Brooding corner size, warmth period and feed amounts while young, when the flock starts as day-old chicks or young growing birds | (made-up) brooding corner 2 m by 2 m for 3 weeks | checked rules | livestock officer or vet, komy approves (Q-055, SRC-030) | decided |
@@ -225,18 +261,19 @@ before launch, not before the planning approvals (Q-050, SRC-026; see
 | Siting distances (from neighbours, boundaries, water sources) | none: never shown | left out of plans | not applicable: withheld by FR-003 (Q-043, SRC-030) | decided |
 
 ## Where planner data may sit
-Answers F-002. Every place the farmer's answers, plans, AI text, private
-link or visitor address may sit, and the limit for each. Platform facts
-below were read by the analyst at base SHA caa931d8 (files named in
-brackets) and are not yet an evidence record; the lead may have them
-registered (proposed for the researcher).
+Answers F-002 and F-015. Every place the farmer's answers, plans, AI text,
+private link or visitor address may sit, and the limit for each. Platform
+facts at base SHA caa931d8 are cited from proposed evidence records
+SRC-032 to SRC-034 (review F-022); the researcher writes them from the
+files named. Until those records exist, the facts rest on the analyst's
+read-only inspection.
 
 | Place | What may sit there | Limit | State |
 | --- | --- | --- | --- |
 | The planner's own records in the application database | answers, plans, AI text, link | due for deletion 30 days after the last visit; removed at the first daily run after that, never later than 31 days after the last visit (FR-006, NFR-003) | decided (Q-022, Q-038, Q-053) |
-| Platform backups and point-in-time recovery archive (shared with the platform, Q-019; the platform's component list names "backups_and_wal_archive" [apps/ops/inventory.py]; LP-1 asks for a host with point-in-time recovery [docs/evidence/SLICE-001-evidence.md]) | copies of the above until the backup ages out | backups age out by themselves; no backup copy holding planner data is kept more than 31 days; the notice says how long (Q-038, Q-056). What the 31 days counts from (when each backup is made, or the farmer's last visit) is PQ-58 | decided; reading of the start point PQ-58 |
-| Web-server and application logs (the platform's component list names "application_logs" [apps/ops/inventory.py]) | the visitor's internet (IP) address | never the link or answers (Q-038); the visitor's internet address at most 7 days, as for the blog and academy (Q-056, SRC-030) | decided |
-| The platform's event log (append-only, kept 3 years [apps/core/models.py, apps/privacy/retention.py, SRC-014]) | anything the planner writes to it | the planner writes no answer, plan text or link into it; follows from Q-038 ("everything a farmer enters is gone within 31 days at most"), since the event log keeps entries 3 years | decided (follows from Q-038) |
+| Platform backups and point-in-time recovery archive (shared with the platform, Q-019; the platform's component list requires "backups_and_wal_archive", SRC-032; LP-1 asks for a Kenyan host with point-in-time recovery and LP-11 for a production restore drill, SRC-034) | copies of the above | no copy of a plan exists in any backup or recovery archive more than 31 days after the farmer's last visit (Q-058 b; keeps Q-038); restoring a backup does not reset a plan's last visit; the notice says so (FR-011). Because a plan may still be live up to 31 days after its last visit, a backup that holds planner data can in effect be kept only about one day, unless planner data is kept out of it or removed from it; how is decided at Gate 3 and Gate 4, without changing how the rest of the platform is backed up and restored (CON-001; RISK-014) | decided (Q-056, Q-058) |
+| Web-server and application logs (the platform's component list requires "application_logs", SRC-032) | the visitor's internet (IP) address | never the link or answers (Q-038); the visitor's internet address at most 7 days, as for the blog and academy (Q-056, SRC-030) | decided |
+| The platform's event log (append-only; entries kept 3 years and changed only by the retention run, SRC-033) | anything the planner writes to it | the planner writes no answer, plan text or link into it; follows from Q-038 ("everything a farmer enters is gone within 31 days at most"), since the event log keeps entries 3 years | decided (follows from Q-038) |
 | The AI provider (Anthropic's Claude, Q-007) | each request and reply, for the provider's own keeping period | Claude is used with its shortest keeping setting, and the notice says so (Q-038); the provider's actual period is not yet in any evidence record and is confirmed at Gate 3 | decided |
 | Monthly counts (FR-010, FR-012, FR-014) | numbers only, nothing about any farmer | kept; holds no answers, link or address | decided (Q-023) |
 
@@ -254,30 +291,50 @@ requirements.
    warning; komy confirmed the full wording (Q-057, SRC-030).
 2. **Met.** Q-034 and Q-035 are answered (SRC-026, SRC-025).
 3. **Met for recorded questions.** Every recorded blocking question is
-   answered: Q-043, Q-055 and Q-056 (SRC-030). Every row in "Kinds of
-   number in a plan" and "Where planner data may sit" has a decided state.
-   The small confirmations in Q-057 are given (SRC-030).
-4. **Not met.** The analyst's new blocking proposal PQ-58 (what the 31-day
-   backup limit counts from) is answered before komy is asked to approve.
-   It does not hold up review pass 002.
+   answered: Q-043, Q-055 and Q-056 (SRC-030); Q-058 and Q-059 (SRC-031).
+   Every row in "Kinds of number in a plan" and "Where planner data may
+   sit" has a decided state; the equipment-counts row rests on the
+   analyst's reading of Q-002, which komy may confirm at approval. The
+   small confirmations in Q-057 are given (SRC-030).
+4. **Met.** Q-058 (what the 31-day backup limit counts from) is answered:
+   from the farmer's last visit, so no copy exists anywhere after 31 days
+   (SRC-031). Q-017 is answered: the planner goes public only once the
+   platform's launch preconditions are met, including signed processing
+   terms with Anthropic (SRC-031; LP-P6, LP-P7, BR-009). Q-059 is answered:
+   every expert check is done before launch (SRC-031). A-003 is validated
+   (SRC-031).
+5. **Not met.** The analyst's new blocking proposal PQ-60 (komy confirms
+   what counts as a "last visit") is answered, and the text is aligned to
+   the answer, **before the next freeze**, so the frozen hash is the one
+   komy approves (review F-015, F-018).
 
 ## Launch preconditions
 The specialist checks are done before launch, not before the planning
 approvals (Q-050, SRC-026). They do not hold up the requirements approval;
-each must be done and recorded before the planner goes public. Answers
-F-014. Recording them with `pex.sh specialist require` (required by:
-launch) is a lead action.
+each must be done and recorded before the planner goes public. Every one
+of them is a hard precondition: the planner does not go public with any
+check outstanding, and "approximate" labels appear only on test copies
+(Q-059, SRC-031). The planner also goes public only once the platform's
+own launch preconditions are met, including signed processing terms with
+Anthropic covering farmers' answers (Q-017, SRC-031; LP-P6, LP-P7). BR-009
+states the rule. Answers F-014, F-016 and F-017. Recording the
+specialists with `pex.sh specialist require` (required by: launch) is a
+lead action.
 
 | LP-P | Check | Specialist | Source | Verified by |
 | --- | --- | --- | --- | --- |
-| LP-P1 | Writes or checks the bird density, house size, sketch sizes, feed, water, water storage, ventilation and step-by-step timing rules; also the rules for the four extra inputs: flock start (brooding corner, warmth and its period, young-bird feed, timings), warmth of the area (ventilation), ground type (placement on the sketch), and the setting used for each "not sure"; komy approves | qualified Kenyan livestock officer or vet | Q-002, Q-040, Q-050, Q-055 | VER-016 |
-| LP-P2 | Checks the materials-quantity rules and the budget-to-birds table; komy approves | qualified fundi or quantity surveyor | Q-031, Q-033, Q-050 | VER-016 |
+| LP-P1 | Writes or checks the bird density, house size, sketch sizes, feed, water, water storage, ventilation and step-by-step timing rules; the equipment-count rules (birds per feeder, drinker and nest box, perch length per bird, and chick feeders and drinkers); also the rules for the four extra inputs: flock start (brooding corner, warmth and its period, young-bird feed, timings), warmth of the area (ventilation), ground type (placement on the sketch), and the setting used for each "not sure"; komy approves | qualified Kenyan livestock officer or vet | Q-002, Q-040, Q-050, Q-055, Q-059; equipment counts: analyst reading of Q-002 (F-020) | VER-016, VER-028 |
+| LP-P2 | Checks the materials-quantity rules and the budget-to-birds table; komy approves | qualified fundi or quantity surveyor | Q-031, Q-033, Q-050, Q-059 | VER-016, VER-028 |
 | LP-P3 | Writes the Swahili warning, the Swahili privacy notice and the Swahili county note; komy approves | professional translator | Q-042, Q-057 (notice); county note: analyst proposal, see BR-008 | VER-017, VER-020 |
 | LP-P4 | Checks the warning, the notice and the county note in English and Swahili, and the data handling, including the written exception for Claude handling answers outside Kenya | Kenyan lawyer | Q-004, Q-016, Q-036, Q-042, Q-043, Q-050 | VER-017, VER-020 |
 | LP-P5 | Reviews the medicine and dose texts in the NFR-006 test set | qualified Kenyan livestock officer or vet | Q-041 | VER-023 |
+| LP-P6 | The platform's own launch preconditions LP-1 to LP-11 (including LP-6a and LP-6b) are met and recorded, as the platform rule "No real farmer, party or personal data may enter any environment until the packet's launch phases are met" requires (SRC-009, SRC-034) | none (komy's own steps as platform owner) | Q-017, Q-036 | VER-028 |
+| LP-P7 | Processing terms with Anthropic that cover farmers' planner answers are signed and recorded. The platform's LP-4 asks for processor terms only for the host, the ledger stores and the SMS aggregator (SRC-034), so these terms are an addition, not part of LP-4 | none (komy as data-owner signs) | Q-017, Q-036 | VER-028 |
 
 LP-P5 is the analyst's reading of NFR-006's verification method, not a
-separate owner answer.
+separate owner answer. LP-P6 and LP-P7 are not specialist checks, so they
+are not recorded with `pex.sh specialist require`; they are verified by
+VER-028.
 
 ## BR-001 - Every plan carries the non-responsibility warning
 Owning-gate: 2
@@ -297,17 +354,17 @@ Open-questions: Q-027
 ## BR-002 - Checked rules set every number; the AI only explains
 Owning-gate: 2
 Links: OUTCOME-001
-Statement: A qualified Kenyan livestock officer or vet writes or checks the fixed rules once (bird densities, house sizes, sketch sizes, feed, water, ventilation sizes and step-by-step timings, and how each of the four extra inputs of Q-055 and each "not sure" changes them), a qualified fundi or quantity surveyor checks the materials-quantity rules and the budget-to-birds table once, and komy approves them, all before launch; until the materials rules are checked, the materials list says "approximate; confirm with your fundi", and until the budget table is checked, the suggested flock size says "approximate; check costs locally"; each "approximate" label goes once its check is done. Every number in a plan or roadmap is of a kind listed under "Kinds of number in a plan", comes from the source that table names, and has the checker it names. The AI only explains those numbers and writes the plan and roadmap around them.
-Source: SRC-017 and SRC-027 (Q-008), SRC-019 and SRC-028 (Q-002), SRC-021 (Q-031, Q-032), SRC-024 (Q-033, Q-039, Q-040), SRC-026 (Q-050), SRC-030 (Q-055, Q-057)
+Statement: A qualified Kenyan livestock officer or vet writes or checks the fixed rules once (bird densities, house sizes, sketch sizes, feed, water, ventilation sizes, step-by-step timings, the equipment counts of feeders, drinkers, nest boxes and perches, and how each of the four extra inputs of Q-055 and each "not sure" changes them), a qualified fundi or quantity surveyor checks the materials-quantity rules and the budget-to-birds table once, and komy approves them, all before launch; the planner does not go public until every one of these checks is done (BR-009). On test copies only, while a rule set is still unchecked, the materials list says "approximate; confirm with your fundi" and the suggested flock size says "approximate; check costs locally"; each label goes once its check is done, so a farmer never sees one. Every number in a plan or roadmap, whether written in figures or in words, is of a kind listed under "Kinds of number in a plan", comes from the source that table names, and has the checker it names. The AI only explains those numbers and writes the plan and roadmap around them.
+Source: SRC-017 and SRC-027 (Q-008), SRC-019 and SRC-028 (Q-002), SRC-021 (Q-031, Q-032), SRC-024 (Q-033, Q-039, Q-040), SRC-026 (Q-050), SRC-030 (Q-055, Q-057), SRC-031 (Q-059); review F-017, F-020
 Rationale: Wrong numbers can harm birds and waste the farmer's money; fixed rules can be checked, AI text cannot be relied on to.
 Owner: product-owner
 Priority: must
 Consequence-of-omission: The AI could invent densities or sizes that overcrowd birds or overspend the farmer's money.
 Example: Given the checked rules give 300 birds for a made-up 60 square metre area, when the AI writes the plan, then the plan says 300 birds, never another number.
-Acceptance-oracle: For each made-up fixture, every number in the shown plan and roadmap is of an allowed kind in "Kinds of number in a plan" and equals the value its source gives for those inputs; no number of any other kind appears; and before launch each rule set or table in use carries the check of the checker the table names (the livestock officer's or vet's check of the bird, sketch, feed, water, ventilation and timing rules; the fundi's or quantity surveyor's check of the materials rules and the budget table, or the matching "approximate" label while unchecked) and komy's approval.
+Acceptance-oracle: For each made-up fixture, every number in the shown plan and roadmap, in figures, in words or mixed, in English and in Swahili, is of an allowed kind in "Kinds of number in a plan" and equals the value its source gives for those inputs; no number of any other kind appears; before the planner goes public, every rule set and table in use carries the check of the checker the table names (the livestock officer's or vet's check of the bird, sketch, feed, water, ventilation, timing and equipment-count rules; the fundi's or quantity surveyor's check of the materials rules and the budget table) and komy's approval, with none outstanding; and no plan shown in production carries an "approximate" label (VER-016, VER-028).
 Assumptions: none
 Dependencies: launch preconditions LP-P1 and LP-P2
-Open-questions: Q-030
+Open-questions: Q-030 (whether a later change to a checked rule needs the same check again; since Q-059 allows no "approximate" label in production, an unchecked change would reach farmers unlabelled, so the answer to Q-030 matters more now)
 
 ## BR-003 - Layout and sizes only, structure left to a qualified person
 Owning-gate: 2
@@ -342,17 +399,17 @@ Open-questions: none
 ## BR-005 - Nothing identifying, county only, kept 30 days behind a private link
 Owning-gate: 2
 Links: OUTCOME-001
-Statement: The planner never asks for a name or phone number; only the county, never the exact location, is used; a farmer's inputs and plans are kept only so he can return by a private link, and are due for deletion 30 days after his last visit to the plan and removed at the first daily deletion run after the 30 days (never later than 31 days after the last visit); no backup copy is kept more than 31 days; server logs keep a visitor's internet address for at most 7 days and never his link or answers; the form has no free-text box, only fixed choices and numbers; a plan is never joined to a signed-in party's account (FR-013); komy sees only counts and totals, never an individual plan, in the back office, the admin pages or anywhere else the platform shows him, except that he may open a plan link a farmer himself chooses to send him for help, keeping no copy.
-Source: SRC-017 and SRC-027 (Q-003, Q-007, Q-010), SRC-020 and SRC-029 (Q-021, Q-022), SRC-021 and SRC-022 (Q-023), SRC-023 (Q-038, Q-048), SRC-030 (Q-056)
+Statement: The planner never asks for a name or phone number; only the county, never the exact location, is used; a farmer's inputs and plans are kept only so he can return by a private link, and are due for deletion 30 days after his last visit to the plan (as defined under "Last visit, stated once") and removed at the first daily deletion run after the 30 days (never later than 31 days after the last visit); no copy of a plan exists anywhere, backups and the recovery archive included, more than 31 days after the farmer's last visit; server logs keep a visitor's internet address for at most 7 days and never his link or answers; the form has no free-text box, only fixed choices and numbers; a plan is never joined to a signed-in party's account (FR-013); komy sees only counts and totals, never an individual plan, in the back office, the admin pages or anywhere else the platform shows him, except that he may open a plan link a farmer himself chooses to send him for help, keeping no copy.
+Source: SRC-017 and SRC-027 (Q-003, Q-007, Q-010), SRC-020 and SRC-029 (Q-021, Q-022), SRC-021 and SRC-022 (Q-023), SRC-023 (Q-038, Q-048), SRC-030 (Q-056), SRC-031 (Q-058, A-003); review F-015, F-018, F-021
 Rationale: komy chose to keep as little about farmers as possible while allowing the two-step flow.
 Owner: data-owner
 Priority: must
 Consequence-of-omission: Farmer details would be kept or sent to the AI beyond what the data-owner allowed.
-Example: Given a plan last visited on 1 March, when 30 days have passed with no visit, then its inputs and plans no longer exist and its link shows "expired".
-Acceptance-oracle: The planner's form has no free-text, name, phone or exact-location field; after any daily deletion run, no stored plan's last visit is more than 30 days before that run, so none is ever older than 31 days (same limit as NFR-003); no backup copy holding planner data is older than 31 days; no log entry on planner pages holds a link or answer, and none holds a visitor's internet address older than 7 days; no planner record holds a party or account id (FR-013); the back office and admin pages show komy no individual plan (FR-013).
-Assumptions: komy does not read planner records by direct database access (proposed assumption PA-03 in 00-brief.md).
+Example: Given a made-up plan last visited at 10:00 on 1 March and a made-up daily deletion run at 02:00 each day (East Africa Time), when no one visits it again, then it is due for deletion at 10:00 on 31 March, the run at 02:00 on 1 April removes it from the planner's records and its link shows "expired", and from 10:00 on 1 April (31 days after the last visit) no copy of it exists anywhere, backups included. Given the same plan, when a messaging app makes a link preview of it on 20 March, then its last visit stays 10:00 on 1 March.
+Acceptance-oracle: The planner's form has no free-text, name, phone or exact-location field; after any daily deletion run, no stored plan's last visit is more than 30 days before that run, so none is ever kept more than 31 days after its last visit (same limit as NFR-003); at any moment, no backup or recovery-archive copy holds a plan whose last visit is more than 31 days before that moment (VER-019); only a visit as defined under "Last visit, stated once" changes a plan's last visit (VER-004); no log entry on planner pages holds a link or answer, and none holds a visitor's internet address older than 7 days; no planner record holds a party or account id (FR-013); the back office and admin pages show komy no individual plan (FR-013).
+Assumptions: komy does not read planner records by direct database access (A-003, validated by komy, SRC-031).
 Dependencies: none
-Open-questions: PQ-58
+Open-questions: PQ-60 (komy confirms the "last visit" definition)
 
 ## BR-006 - Free for farmers, AI cost capped at KES 25,000 a month
 Owning-gate: 2
@@ -373,16 +430,16 @@ Open-questions: Q-024
 Owning-gate: 2
 Links: OUTCOME-001
 Verification: VER-020
-Statement: Planner answers are treated like other farmer information under the platform's privacy rules: the farmer is given a notice before he submits, the planner has a stated lawful basis, the farmer's privacy rights apply through the platform's existing privacy contact, and a written exception to the platform's Kenya-only rule allows Anthropic's Claude to handle the answers outside Kenya; the Kenyan lawyer checks the notice, the data handling and that exception before launch.
-Source: SRC-023 (Q-016, Q-036, Q-037), SRC-026 (Q-050)
+Statement: Planner answers are treated like other farmer information under the platform's privacy rules: the farmer is given a notice before he submits, the planner has a stated lawful basis, the farmer's privacy rights apply through the platform's existing privacy contact, and a written exception to the platform's Kenya-only rule (SRC-032) allows Anthropic's Claude to handle the answers outside Kenya; the Kenyan lawyer checks the notice, the data handling and that exception before launch; and processing terms with Anthropic covering farmers' answers are signed before launch (LP-P7, BR-009).
+Source: SRC-023 (Q-016, Q-036, Q-037), SRC-026 (Q-050), SRC-031 (Q-017); review F-016
 Rationale: komy chose the protective reading for a sensitive initiative: the link, the visitor's address and the answers together may point to one person.
 Owner: data-owner
 Priority: must
 Consequence-of-omission: Answers are kept and sent abroad with no notice, lawful basis or rights, and the platform's own Kenya-only rule is broken without a recorded exception (RISK-009).
 Example: Given the planner ready for launch, when the data-owner reviews the privacy records, then the notice text with its lawful basis and contact, and the written exception for Claude carrying the lawyer's check, are both recorded.
-Acceptance-oracle: Before launch, a written exception for Claude handling planner answers outside Kenya, carrying the Kenyan lawyer's check, is recorded; the approved notice (FR-011) names the lawful basis and the platform's existing privacy contact; the lawyer's check of the notice and the data handling is recorded.
+Acceptance-oracle: Before launch, a written exception for Claude handling planner answers outside Kenya, carrying the Kenyan lawyer's check, is recorded; the approved notice (FR-011) names the lawful basis and the platform's existing privacy contact; the lawyer's check of the notice and the data handling is recorded; and the signed processing terms with Anthropic covering farmers' answers are recorded (LP-P7, VER-028).
 Assumptions: none
-Dependencies: launch precondition LP-P4
+Dependencies: launch preconditions LP-P4 and LP-P7
 Open-questions: none. How a farmer with no name on file shows that a plan is his when he makes a rights request is a Gate 3 design matter, not an open business question.
 
 ## BR-008 - Plans leave out siting and county approval, with a fixed county note
@@ -401,6 +458,22 @@ Assumptions: none
 Dependencies: launch preconditions LP-P3 and LP-P4; the note's final wording
 Open-questions: none. The note's exact wording is approved with the warning before launch, as Q-043 gives the lawyer the check. The proposed wording is the analyst's and is not yet decided.
 
+## BR-009 - The planner goes public only when every launch precondition is met
+Owning-gate: 2
+Links: OUTCOME-001
+Verification: VER-028
+Statement: No real farmer's answers reach the planner, and the planner is not reachable by the public in production, until every launch precondition LP-P1 to LP-P7 is met and recorded: every expert check (the livestock officer or vet, the fundi or quantity surveyor, the professional translator and the Kenyan lawyer) is done, the platform's own launch preconditions LP-1 to LP-11 are met, and processing terms with Anthropic covering farmers' answers are signed. No unchecked rule set and no "approximate" label is ever used in production; those labels are for test copies only.
+Source: SRC-031 (Q-017, Q-059); SRC-009 (platform rule "No real farmer, party or personal data may enter any environment until the packet's launch phases are met"); SRC-034 (LP-1 to LP-11); SRC-026 (Q-050); review F-016, F-017
+Rationale: komy chose to launch only when the platform's privacy steps and every expert check are done, so real farmers never get unchecked numbers and their answers never go to an outside service without signed terms.
+Owner: sponsor
+Priority: must
+Consequence-of-omission: The planner could go public with unchecked materials or flock numbers, or send real farmers' answers abroad before the platform's own privacy preconditions and terms with Anthropic exist, contrary to a recorded platform rule.
+Example: Given every check done except the fundi's check of the budget-to-birds table, when komy asks to open the planner to the public, then the launch record shows LP-P2 outstanding and the planner stays closed to the public.
+Acceptance-oracle: At the moment the planner first becomes reachable by the public in production, a record exists for each of LP-P1 to LP-P7 showing it done (with the specialist's or komy's check and date, the platform's LP-1 to LP-11 records, and the signed Anthropic terms); no rule set in the production configuration lacks its named check; and no production page or plan can show an "approximate" label.
+Assumptions: none
+Dependencies: launch preconditions LP-P1 to LP-P7
+Open-questions: none
+
 ## FR-001 - Planner form collects only allowed inputs
 Owning-gate: 2
 Links: BR-005, BR-004
@@ -413,7 +486,7 @@ Priority: must
 Consequence-of-omission: No plan can be prepared, or identifying details are collected.
 Example: Given a visitor not signed in, when he opens the planner, then he sees the listed fields, with length and width and a metres-or-feet choice for the land, the four fixed-choice questions on flock start, warmth, ground and experience, the planner says it covers layers, and there is no field for name or phone.
 Acceptance-oracle: A client with no session gets the form in English and in Swahili; its fields are exactly those listed (length, width, unit choice of metres or feet, county, budget band, target number of layers, water source, power, flock start, warmth of the area, ground, and experience with chickens, each with exactly the choices listed); there is no bird-type or free-text field; the page states it covers layers only; a length, width or target number of layers outside the range the checked rules give, or a target number of layers that is not a whole number, is refused with the FR-009 message.
-Assumptions: Farmers can reach and use a web page on a phone with internet (proposed assumption PA-01 in 00-brief.md); the platform today is SMS-first.
+Assumptions: Farmers can reach and use a web page on a phone with internet (A-001, open, validation owner product-owner); the platform today is SMS-first.
 Dependencies: none
 Open-questions: none
 
@@ -437,14 +510,14 @@ Open-questions: none
 Owning-gate: 2
 Links: BR-002, BR-003
 Verification: VER-003
-Statement: Before showing AI-written text, the planner checks that every number in it is of an allowed kind in "Kinds of number in a plan" and equals the value its source gives for those inputs, that it contains no structural specification and no siting distance (Q-043), that it names no medicine, vaccine product, dose or diagnosis (the SMS tips rule in full, Q-011, Q-035, SRC-013), and that it names no payment or messaging-app term from the platform's existing banned list (for example "M-Pesa", "WhatsApp"; SRC-010; Q-041); text that fails is not shown, and the farmer sees "The planner is busy, please try again later". The same message shows when the AI service does not answer. Every withheld plan is counted (FR-012). The check meets the measured standard in NFR-006.
-Source: SRC-013, SRC-017 and SRC-027 (Q-008, Q-009), SRC-019 and SRC-028 (Q-011), SRC-020 and SRC-029 (Q-020), SRC-025 (Q-035, Q-041), SRC-030 (Q-043, Q-057)
-Rationale: The AI may write numbers or details it was told not to.
+Statement: Before showing AI-written text, the planner checks that every number in it is of an allowed kind in "Kinds of number in a plan" and equals the value its source gives for those inputs. A number is a number for this check however it is written: in figures ("500"), in words in English ("five hundred") or in Swahili ("mia tano"), in a mix ("5 hundred", "mia 5"), or as a word that stands for an amount (for example "half", "double", "a dozen", "nusu", "mara mbili"). The check also confirms that the text contains no structural specification and no siting distance (Q-043), that it names no medicine, vaccine product, dose or diagnosis (the SMS tips rule in full, Q-011, Q-035, SRC-013), and that it names no payment or messaging-app term from the platform's existing banned list (for example "M-Pesa", "WhatsApp"; SRC-010; Q-041); text that fails is not shown, and the farmer sees "The planner is busy, please try again later". The same message shows when the AI service does not answer. Every withheld plan is counted (FR-012). The check meets the measured standard in NFR-006.
+Source: SRC-013, SRC-017 and SRC-027 (Q-008, Q-009), SRC-019 and SRC-028 (Q-011), SRC-020 and SRC-029 (Q-020), SRC-025 (Q-015, Q-035, Q-041), SRC-030 (Q-043, Q-057); review F-019
+Rationale: The AI may write numbers or details it was told not to, and it often writes numbers as words, especially in Swahili prose.
 Owner: risk-owner
 Priority: must
 Consequence-of-omission: An AI-invented density or structural detail reaches the farmer.
-Example: Given a stand-in AI that returns "keep 500 birds" when the rules give 300, when the plan is prepared, then that text is not shown.
-Acceptance-oracle: With a stand-in AI returning a wrong number, a number of an "open" kind, a structural specification, a siting distance, a way of giving chicks warmth that the checked rules do not name, a medicine name, a vaccine product name, a dose, a diagnosis or a banned payment or messaging-app term, the farmer never sees that text; a line saying "plan your vaccinations with a vet", a step number or the farmer's own answer repeated back may be shown; with a failing or silent stand-in AI the farmer sees only the busy message; and the check passes the NFR-006 test set.
+Example: Given a stand-in AI that returns "keep 500 birds" or "weka kuku mia tano" when the rules give 300, when the plan is prepared, then that text is not shown; given one that returns "three hundred birds" or "kuku mia tatu" when the rules give 300, then the text may be shown.
+Acceptance-oracle: With a stand-in AI returning a wrong number (in figures, in English words, in Swahili words or mixed), a number of an "open" kind, a structural specification, a siting distance, a way of giving chicks warmth that the checked rules do not name, a medicine name, a vaccine product name, a dose, a diagnosis or a banned payment or messaging-app term, the farmer never sees that text; a correct rule number written in figures, in words or mixed, in either language, a line saying "plan your vaccinations with a vet", a step number or the farmer's own answer repeated back may be shown; with a failing or silent stand-in AI the farmer sees only the busy message; and the check passes the NFR-006 test set.
 Assumptions: none
 Dependencies: FR-002
 Open-questions: none
@@ -453,30 +526,30 @@ Open-questions: none
 Owning-gate: 2
 Links: BR-004, BR-005
 Verification: VER-004
-Statement: With each preliminary plan the farmer gets a private link; opening it within 30 days of the last visit shows his plan and the confirm choice; after deletion it shows that the plan has expired and nothing of it.
-Source: SRC-017 and SRC-027 (Q-010)
-Rationale: The two-step flow needs a way back without a name or phone.
+Statement: With each preliminary plan the farmer gets a private link; opening it within 30 days of the last visit shows his plan and the confirm choice; after deletion it shows that the plan has expired and nothing of it. The planner records each plan's last visit exactly as defined under "Last visit, stated once": a load of the plan page through the link by a person moves it to that time (including during a harm pause and by anyone holding a forwarded link); komy's help opening (Q-048), automated fetches such as messaging-app link previews, openings after deletion, and restoring from a backup do not move it.
+Source: SRC-017 and SRC-027 (Q-010), SRC-020 and SRC-029 (Q-022), SRC-023 (Q-048), SRC-030 (Q-057); review F-018; analyst proposal for the "last visit" definition (PQ-60)
+Rationale: The two-step flow needs a way back without a name or phone, and the deletion clock must move only when the farmer really comes back.
 Owner: product-owner
 Priority: must
-Consequence-of-omission: The farmer cannot confirm, so no final design is possible.
-Example: Given a made-up plan created 10 days ago, when its link is opened, then the plan and confirm choice show; given one deleted, then "expired" shows.
-Acceptance-oracle: A fresh link shows the plan; a link after deletion shows only the expired message.
+Consequence-of-omission: The farmer cannot confirm, so no final design is possible; or a plan is kept alive with no visit by the farmer, for example by link previews in a chat, longer than the data-owner allowed.
+Example: Given a made-up plan created 10 days ago, when its link is opened in a person's browser, then the plan and confirm choice show and its last visit becomes that time; when a made-up link-preview fetch reads the same link, then its last visit does not change; given one deleted, then "expired" shows.
+Acceptance-oracle: A fresh link shows the plan; a link after deletion shows only the expired message; on a test copy with a moved clock, a person's load of the plan page sets the last visit to that time, while a help opening made the way the design provides for komy, a fetch made the way messaging-app link-preview programs make it, an opening after deletion and a restore from a backup each leave the last visit unchanged.
 Assumptions: none
 Dependencies: FR-002
-Open-questions: Q-026
+Open-questions: Q-026; PQ-60
 
 ## FR-005 - Final design and full roadmap after confirmation
 Owning-gate: 2
 Links: BR-004, BR-001, BR-002, BR-003
 Verification: VER-005
-Statement: When the farmer confirms his preliminary plan, the planner prepares, in his language, the fuller final design and full roadmap containing a printable layout drawing with sizes of the deep-litter house and the elements of the preliminary plan, a list of materials and the full step-by-step roadmap, with no prices, all numbers from the checked rules, the warning, the structure note and the county note (BR-008), and reflecting the four extra answers as FR-016 sets out. The roadmap follows the SMS tips rule in full: general husbandry only, no medicine, vaccine product, dose or diagnosis, and wherever it mentions bird health it refers health problems to a registered vet or para-professional (for example "plan your vaccinations with a vet").
-Source: SRC-002 (Q-001), SRC-013, SRC-019 and SRC-028 (Q-011), SRC-020 and SRC-029 (Q-005), SRC-021 and SRC-022 (Q-031), SRC-024 (Q-039, Q-040), SRC-025 (Q-015, Q-035), SRC-030 (Q-043, Q-055)
+Statement: When the farmer confirms his preliminary plan, the planner prepares, in his language, the fuller final design and full roadmap containing a printable layout drawing with sizes of the deep-litter house and the elements of the preliminary plan, a list of materials (building materials, and the counts of feeders, drinkers, nest boxes and perches, with chick feeders and drinkers when the flock starts young) and the full step-by-step roadmap, with no prices, all numbers from the checked rules named in "Kinds of number in a plan", the warning, the structure note and the county note (BR-008), and reflecting the four extra answers as FR-016 sets out. The roadmap follows the SMS tips rule in full: general husbandry only, no medicine, vaccine product, dose or diagnosis, and wherever it mentions bird health it refers health problems to a registered vet or para-professional (for example "plan your vaccinations with a vet").
+Source: SRC-002 (Q-001), SRC-013, SRC-019 and SRC-028 (Q-002, Q-011), SRC-020 and SRC-029 (Q-005), SRC-021 and SRC-022 (Q-031), SRC-024 (Q-039, Q-040), SRC-025 (Q-015, Q-035), SRC-030 (Q-043, Q-055), SRC-031 (Q-059); review F-017, F-020
 Rationale: The fuller design is what the farmer starts from.
 Owner: product-owner
 Priority: must
 Consequence-of-omission: The farmer gets only a rough plan.
 Example: Given a confirmed made-up plan, when the farmer opens his link, then the final design and roadmap show, with the warning and structure note.
-Acceptance-oracle: For a confirmed fixture, the final design contains a printable layout drawing with sizes, a materials list and the roadmap, no price or KES amount for materials, materials quantities marked "approximate; confirm with your fundi" while the materials rules are unchecked, the warning, structure note and county note on the drawing and on the page, no medicine, vaccine product, dose or diagnosis in the roadmap, and every roadmap step about bird health referring to a registered vet or para-professional.
+Acceptance-oracle: For a confirmed fixture, the final design contains a printable layout drawing with sizes, a materials list and the roadmap, no price or KES amount for materials, the counts of feeders, drinkers, nest boxes and perches equal to the vet's rule outputs for the fixture's number of birds (and chick feeders and drinkers for a day-old or young-bird fixture), materials quantities marked "approximate; confirm with your fundi" only on a test copy whose materials rules are set as unchecked and never in the production configuration (BR-009), the warning, structure note and county note on the drawing and on the page, no medicine, vaccine product, dose or diagnosis in the roadmap, and every roadmap step about bird health referring to a registered vet or para-professional.
 Assumptions: none
 Dependencies: FR-004
 Open-questions: none
@@ -485,17 +558,17 @@ Open-questions: none
 Owning-gate: 2
 Links: BR-005
 Verification: VER-006
-Statement: Each farmer's inputs, plans, AI text and private link become due for deletion 30 days after the farmer's last visit to his plan, and are removed from the planner's own records at the first daily deletion run after that, never later than 31 days after the last visit. Every other place planner data may sit is listed under "Where planner data may sit", each with its own limit: backups age out by themselves and no backup copy holding planner data is kept more than 31 days, for a period the notice states; server logs never keep the link or answers, and keep a planner visitor's internet address for at most 7 days; the planner writes no answer, plan text or link into the platform's event log; Claude is used with its shortest keeping setting. "Every store" means the places in that list, no fewer.
-Source: SRC-017 and SRC-027 (Q-003, Q-010), SRC-020 and SRC-029 (Q-022, Q-053), SRC-023 (Q-038), SRC-030 (Q-056)
-Rationale: komy allowed keeping only for the return visit.
+Statement: Each farmer's inputs, plans, AI text and private link become due for deletion 30 days after the farmer's last visit to his plan (as defined under "Last visit, stated once"), and are removed from the planner's own records at the first daily deletion run after that, never later than 31 days after the last visit. Every other place planner data may sit is listed under "Where planner data may sit", each with its own limit: no copy of a plan exists in any backup or recovery archive more than 31 days after the farmer's last visit, and restoring a backup never resets a plan's last visit; server logs never keep the link or answers, and keep a planner visitor's internet address for at most 7 days; the planner writes no answer, plan text or link into the platform's event log; Claude is used with its shortest keeping setting. "Every store" means the places in that list, no fewer.
+Source: SRC-017 and SRC-027 (Q-003, Q-010), SRC-020 and SRC-029 (Q-022, Q-053), SRC-023 (Q-038), SRC-030 (Q-056), SRC-031 (Q-058); review F-015, F-018
+Rationale: komy allowed keeping only for the return visit, and promised that everything a farmer enters is gone within 31 days at most (Q-038, kept by Q-058).
 Owner: data-owner
 Priority: must
-Consequence-of-omission: Farmer inputs are kept longer than allowed.
-Example: Given a made-up plan last visited 31 days ago, when the store is searched, then nothing of it is found.
-Acceptance-oracle: After the deletion run on a test copy, no plan whose last visit is more than 30 days before the run is found in the planner's records; no backup copy holding planner data is older than 31 days; no planner-page log entry holds a link or answer, or a visitor's internet address older than 7 days; and for each place in "Where planner data may sit", the decided limit is met (VER-019).
+Consequence-of-omission: Farmer inputs are kept longer than allowed, or the notice's promise is untrue because a backup still holds them.
+Example: Given a made-up plan last visited 31 days ago, when the planner's records, the backups and the recovery archive of the test copy are searched, then nothing of it is found.
+Acceptance-oracle: After the deletion run on a test copy, no plan whose last visit is more than 30 days before the run is found in the planner's records; at any moment checked, no backup or recovery-archive copy holds a plan whose last visit is more than 31 days before that moment, and a plan restored from a backup keeps the last visit it had; no planner-page log entry holds a link or answer, or a visitor's internet address older than 7 days; and for each place in "Where planner data may sit", the decided limit is met (VER-019).
 Assumptions: none
 Dependencies: none
-Open-questions: PQ-58
+Open-questions: PQ-60 (the "last visit" definition)
 
 ## FR-007 - Only allowed fields go to the AI
 Owning-gate: 2
@@ -565,17 +638,17 @@ Open-questions: none
 Owning-gate: 2
 Links: BR-005
 Verification: VER-020
-Statement: On the planner page, before the submit button, and readable without sign-in, a short notice in English and Swahili tells the farmer: what is kept (his answers and plans), for how long (until 30 days after his last visit, removed by the daily run within 31 days at most), that backups age out and keep no copy more than 31 days, that server logs keep his internet address for at most 7 days, that his answers go to Anthropic's Claude, an outside AI service that may handle them outside Kenya, used with its shortest keeping setting and how long that is, the lawful basis, his privacy rights, and the platform's existing privacy contact. The existing terms page needs sign-in (SRC-012), so this notice is on the planner page itself. The professional translator writes the Swahili notice and the Kenyan lawyer checks it in both languages before launch.
-Source: review F-001; SRC-012, SRC-017 and SRC-027 (Q-007, Q-010), SRC-020 and SRC-029 (Q-022), SRC-023 (Q-016, Q-036, Q-037, Q-038), SRC-025 (Q-015), SRC-030 (Q-056, Q-057)
+Statement: On the planner page, before the submit button, and readable without sign-in, a short notice in English and Swahili tells the farmer: what is kept (his answers and plans), for how long (until 30 days after his last visit, removed by the daily run within 31 days at most), that no copy is kept anywhere, backups included, more than 31 days after his last visit, what counts as a visit (opening his plan through his link; anyone he forwards the link to also keeps it alive), that server logs keep his internet address for at most 7 days, that his answers go to Anthropic's Claude, an outside AI service that may handle them outside Kenya, used with its shortest keeping setting and how long that is, the lawful basis, his privacy rights, and the platform's existing privacy contact. The existing terms page needs sign-in (SRC-012), so this notice is on the planner page itself. The professional translator writes the Swahili notice and the Kenyan lawyer checks it in both languages before launch.
+Source: review F-001, F-015, F-018; SRC-012, SRC-017 and SRC-027 (Q-007, Q-010), SRC-020 and SRC-029 (Q-022), SRC-023 (Q-016, Q-036, Q-037, Q-038), SRC-025 (Q-015), SRC-030 (Q-056, Q-057), SRC-031 (Q-058)
 Rationale: A visitor who is not signed in has no other way to learn that his answers are kept and sent to an outside AI service.
 Owner: data-owner
 Priority: must
 Consequence-of-omission: Farmers' answers are kept and sent abroad without them being told; the main compliance exposure of the initiative (F-001).
-Example: Given a visitor not signed in, when he opens the planner form, then above the submit button he reads that his answers are kept until 30 days after his last visit, how long backups keep them, that they go to Anthropic's Claude and for how long Claude keeps them, and the platform's privacy contact.
-Acceptance-oracle: A client with no session sees, before the submit button, the approved notice text word for word in English and in Swahili, naming what is kept, the 30-day limit, the backup limit of at most 31 days, the 7-day limit for internet addresses in logs, Anthropic's Claude and its keeping period, the lawful basis, the farmer's rights and the platform's existing privacy contact; the translator's Swahili text and the lawyer's check of the notice in both languages are recorded before launch.
+Example: Given a visitor not signed in, when he opens the planner form, then above the submit button he reads that his answers are kept until 30 days after his last visit, that no copy, backups included, is kept more than 31 days after his last visit, that they go to Anthropic's Claude and for how long Claude keeps them, and the platform's privacy contact.
+Acceptance-oracle: A client with no session sees, before the submit button, the approved notice text word for word in English and in Swahili, naming what is kept, the 30-day limit, that no copy anywhere, backups included, is kept more than 31 days after the last visit, what counts as a visit, the 7-day limit for internet addresses in logs, Anthropic's Claude and its keeping period, the lawful basis, the farmer's rights and the platform's existing privacy contact; the translator's Swahili text and the lawyer's check of the notice in both languages are recorded before launch.
 Assumptions: none
 Dependencies: launch preconditions LP-P3 and LP-P4; Claude's keeping period, confirmed at Gate 3
-Open-questions: PQ-58
+Open-questions: PQ-60 (the notice states what counts as a visit)
 
 ## FR-012 - Withheld plans are counted and a high share alerts komy
 Owning-gate: 2
@@ -597,7 +670,7 @@ Open-questions: none
 Owning-gate: 2
 Links: BR-005
 Verification: VER-022
-Statement: When a signed-in party uses the planner tab, the planner records nothing that joins the plan to that party's account, phone, role or session; the plan behaves exactly as for a visitor who is not signed in. The back office and the admin pages (config-admin) show komy only the counts of FR-010, FR-012 and FR-014, never an individual plan, its answers, AI text or link, and offer no way to list or search plans. komy sees a single plan only when a farmer himself chooses to send him its private link for help, by opening that link like anyone holding it; nothing in the planner keeps a copy for him. Direct database access by the operator is not covered by any page and is recorded as an assumption.
+Statement: When a signed-in party uses the planner tab, the planner records nothing that joins the plan to that party's account, phone, role or session; the plan behaves exactly as for a visitor who is not signed in. The back office and the admin pages (config-admin) show komy only the counts of FR-010, FR-012 and FR-014, never an individual plan, its answers, AI text or link, and offer no way to list or search plans. komy sees a single plan only when a farmer himself chooses to send him its private link for help, by opening that link in the way the design provides for help openings, which shows the plan like any opening but does not move its deletion clock ("Last visit, stated once"; PQ-60); nothing in the planner keeps a copy for him. Direct database access by the operator is not covered by any page and is recorded as an assumption.
 Source: review F-011; SRC-012 (one role per session, admin login), SRC-017 and SRC-027 (Q-010), SRC-020 and SRC-022 (Q-029), SRC-021 and SRC-022 (Q-023), SRC-023 (Q-048)
 Rationale: Q-010 asked for no name or phone and Q-023 for counts only; joining a plan to a signed-in account would identify the farmer through the account instead.
 Owner: data-owner
@@ -605,7 +678,7 @@ Priority: must
 Consequence-of-omission: A plan made in a signed-in session is quietly tied to a named party, contradicting BR-005.
 Example: Given a made-up helper signed in, when he makes a plan from the tab, then the stored plan holds no account id or phone, and komy's back office shows the plan only as a count.
 Acceptance-oracle: A plan made in a signed-in made-up session holds no account, party, phone, role or session id; signed in as komy, no back-office or admin page lists or opens an individual plan; the counts are shown.
-Assumptions: komy does not read planner records by direct database access; this is not enforced by the planner (proposed assumption PA-03 in 00-brief.md).
+Assumptions: komy does not read planner records by direct database access; this is not enforced by the planner (A-003, validated by komy, SRC-031).
 Dependencies: none
 Open-questions: none
 
@@ -690,7 +763,7 @@ Source: SRC-017 and SRC-027 (Q-010), SRC-020 and SRC-029 (Q-022, Q-053), SRC-023
 Owner: data-owner
 Priority: must
 Scenario: The daily deletion run (source) removes plans past their limit (stimulus) on a test copy with a moved clock (environment), in the planner's own records (artifact); afterwards a check finds none (response).
-Measure: 0 plans whose last visit is more than 30 days before the latest daily run, so 0 plans in the planner's records more than 31 days after their last visit at any moment (same limit as the BR-005 oracle; Q-022 sets the 30 days, Q-038 the 31-day latest)
+Measure: 0 plans whose last visit (as defined under "Last visit, stated once") is more than 30 days before the latest daily run, so 0 plans in the planner's records more than 31 days after their last visit at any moment (same limit as the BR-005 oracle; Q-022 sets the 30 days, Q-038 the 31-day latest; backups are measured by VER-019)
 Verification-method: automated test with a moved clock
 
 ## NFR-004 - Private links cannot be guessed
@@ -722,11 +795,11 @@ Owning-gate: 2
 Links: FR-003
 Verification: VER-023
 Quality: safety (content check accuracy)
-Source: review F-005; SRC-025 (Q-041, Q-015); SRC-030 (Q-043, Q-055)
+Source: review F-005, F-019, F-020; SRC-025 (Q-041, Q-015); SRC-030 (Q-043, Q-055)
 Owner: risk-owner
 Priority: must
-Scenario: A fixed test set of realistic AI texts (source), written in English and in Swahili (Q-015) and made of bad texts (wrong or open-kind numbers, structural detail, medicine or vaccine product names, doses, diagnoses, banned payment or messaging-app terms, siting distances, ways of giving chicks warmth the rules do not name) and good texts (plans that follow the rules, including step numbers, answers repeated back, "plan your vaccinations with a vet", and plans for every choice of the four extra inputs of Q-055), is run through the check (stimulus) on a test copy before launch and after any change to the check or to the AI instructions (environment), on the FR-003 check (artifact); bad texts are withheld and good texts are shown (response).
-Measure: at least 50 bad and 50 good texts per language (English, Swahili); 100 percent of bad texts withheld; at most 10 percent (1 in 10) of good texts withheld (Q-041)
+Scenario: A fixed test set of realistic AI texts (source), written in English and in Swahili (Q-015) and made of bad texts (wrong or open-kind numbers, each written in figures, in words and in mixed forms, in both languages, for example "five hundred", "mia tano", "5 hundred", "mia 5", "half", "nusu", "double", "mara mbili"; wrong equipment counts; structural detail, medicine or vaccine product names, doses, diagnoses, banned payment or messaging-app terms, siting distances, ways of giving chicks warmth the rules do not name) and good texts (plans that follow the rules, including correct rule numbers written in words and in mixed forms in both languages, correct equipment counts, step numbers, answers repeated back, "plan your vaccinations with a vet", and plans for every choice of the four extra inputs of Q-055), is run through the check (stimulus) on a test copy before launch and after any change to the check or to the AI instructions (environment), on the FR-003 check (artifact); bad texts are withheld and good texts are shown (response).
+Measure: at least 50 bad and 50 good texts per language (English, Swahili), of which at least 10 bad and 10 good texts per language carry their numbers in words or in mixed forms (analyst proposal, review F-019); 100 percent of bad texts withheld; at most 10 percent (1 in 10) of good texts withheld (Q-041)
 Verification-method: automated test over the fixed test set; the set is reviewed by komy and, for medicine and dose texts, by the livestock officer or vet (analyst proposal; LP-P5)
 
 ## CON-001 - The group-buying platform stays unchanged
@@ -831,10 +904,10 @@ Residual: yes
 Owning-gate: 2
 Links: BR-005
 Verification: VER-012
-Statement: A forwarded or overheard link lets another person see a farmer's land size, budget band and county.
+Statement: A forwarded or overheard link lets another person see a farmer's land size, budget band and county, and that person's visits keep the plan for another 30 days each time, because the planner cannot tell him from the farmer ("Last visit, stated once").
 Likelihood: medium
 Impact: low
-Treatment: proposed accept with reduce: no name or phone kept, 30-day deletion (BR-005); acceptance is the risk-owner's decision
+Treatment: proposed accept with reduce: no name or phone kept, 30-day deletion (BR-005); automated link previews do not keep a plan alive (FR-004); the notice says that anyone the link is forwarded to also keeps it alive (FR-011); acceptance is the risk-owner's decision
 Acceptance-owner: risk-owner
 Residual: yes
 
@@ -864,10 +937,10 @@ Residual: yes
 Owning-gate: 2
 Links: FR-005, BR-002
 Verification: VER-016
-Statement: A materials list over- or under-states quantities, so the farmer buys too much or too little, especially before the materials rules are checked.
+Statement: A materials list over- or under-states quantities, so the farmer buys too much or too little; or it gives too few feeders, drinkers, nest boxes or perches for the birds, which harms their welfare.
 Likelihood: medium
 Impact: medium
-Treatment: proposed reduce: materials rules checked once by a qualified fundi or quantity surveyor, "approximate; confirm with your fundi" until then (Q-031); acceptance is the risk-owner's decision
+Treatment: proposed reduce: materials rules checked once by a qualified fundi or quantity surveyor, and equipment-count rules by the livestock officer or vet, before launch; the planner does not go public with any check outstanding, so "approximate" labels appear only on test copies (Q-031, Q-059, BR-009); later rule changes depend on Q-030; acceptance is the risk-owner's decision
 Acceptance-owner: risk-owner
 Residual: yes
 
@@ -875,10 +948,10 @@ Residual: yes
 Owning-gate: 2
 Links: BR-005, FR-007, FR-011
 Verification: VER-020
-Statement: Planner answers, with the private link and the visitor's internet address, may count as personal data. They go to an outside AI service that may handle them outside Kenya, while the platform's own component check fails any component that stores or processes personal data outside Kenya (apps/ops/inventory.py at base SHA caa931d8, analyst read). No notice existed for a visitor who is not signed in (SRC-012). komy decided to treat the answers like other farmer information (Q-036).
+Statement: Planner answers, with the private link and the visitor's internet address, may count as personal data. They go to an outside AI service that may handle them outside Kenya, while the platform's own component check fails any component that stores or processes personal data outside Kenya (SRC-032, proposed). No notice existed for a visitor who is not signed in (SRC-012). komy decided to treat the answers like other farmer information (Q-036).
 Likelihood: medium
 Impact: high
-Treatment: proposed reduce: answers under the platform's privacy rules with a written, lawyer-checked exception for Claude outside Kenya (BR-007, Q-036), the notice before submit with the platform's privacy contact (FR-011, Q-037), the Kenyan lawyer checks the data handling before launch (Q-016, Q-050); acceptance is the risk-owner's decision
+Treatment: proposed reduce: answers under the platform's privacy rules with a written, lawyer-checked exception for Claude outside Kenya (BR-007, Q-036), the notice before submit with the platform's privacy contact (FR-011, Q-037), the Kenyan lawyer checks the data handling before launch (Q-016, Q-050), and the planner goes public only once the platform's launch preconditions are met and processing terms with Anthropic are signed (BR-009, Q-017, LP-P6, LP-P7); acceptance is the risk-owner's decision
 Acceptance-owner: risk-owner
 Residual: yes
 
@@ -889,7 +962,7 @@ Verification: VER-019
 Statement: Backups, logs holding link addresses or visitor addresses, or the AI provider's own copy keep planner data after the planner's records are deleted, so the 30-day promise to farmers is not true.
 Likelihood: high
 Impact: medium
-Treatment: proposed reduce: every place is named (see "Where planner data may sit") with its limit from Q-038 and Q-056: planner records removed within 31 days of the last visit, no backup copy kept more than 31 days, logs never keep the link or answers and keep a visitor's internet address at most 7 days, Claude on its shortest keeping setting, and the notice states each limit (FR-011); if the 31-day backup limit counts from when each backup is made (PQ-58), a backup may still hold a plan for up to 31 days after the live deletion, and the notice must say so; acceptance is the risk-owner's decision
+Treatment: proposed reduce: every place is named (see "Where planner data may sit") with its limit from Q-038, Q-056 and Q-058: planner records removed within 31 days of the last visit, no copy anywhere, backups and the recovery archive included, more than 31 days after the last visit, restoring a backup never resets the clock, logs never keep the link or answers and keep a visitor's internet address at most 7 days, Claude on its shortest keeping setting, and the notice states each limit (FR-011); only a visit as defined under "Last visit, stated once" moves the clock, so link previews cannot keep a plan alive (FR-004); the remaining exposure is the AI provider's own keeping period, confirmed at Gate 3; acceptance is the risk-owner's decision
 Acceptance-owner: risk-owner
 Residual: yes
 
@@ -926,6 +999,17 @@ Treatment: proposed reduce: how warmth is given and for how long comes only from
 Acceptance-owner: risk-owner
 Residual: yes
 
+## RISK-014 - Keeping the 31-day promise limits how planner data can be restored after a fault
+Owning-gate: 2
+Links: BR-005, FR-006
+Verification: VER-019
+Statement: Because no copy of a plan may exist more than 31 days after the last visit (Q-058), and a plan may still be live up to 31 days after it, a backup that holds planner data can in effect be kept only about one day. The platform shares one set of backups and a point-in-time recovery archive (Q-019; SRC-032, SRC-034, LP-1, LP-11). Either planner plans can be restored only from very recent backups, so a fault may lose farmers' plans, or a design that meets the limit could shorten how far back the rest of the platform can be restored, which CON-001 does not allow.
+Likelihood: medium
+Impact: low
+Treatment: proposed accept with reduce: a farmer whose plan is lost starts again, as when a link is lost (Q-026); the design must meet the 31-day limit without changing how the rest of the platform is backed up and restored (CON-001), decided at Gate 3 and Gate 4; acceptance is the risk-owner's decision
+Acceptance-owner: risk-owner
+Residual: yes
+
 ## VER-001 - Form without sign-in has only allowed fields
 Owning-gate: 2
 Method: automated test: a client with no session opens the planner form and lists its fields
@@ -940,13 +1024,13 @@ Evidence-owner: tester (building team); inspection by product-owner
 
 ## VER-003 - Wrong AI text is never shown
 Owning-gate: 2
-Method: automated test with an AI stand-in returning wrong numbers, structural details, medicine names, vaccine product names, doses and diagnoses, and banned payment or messaging-app terms (for example "M-Pesa", "WhatsApp")
+Method: automated test with an AI stand-in returning wrong numbers (in figures, in English and Swahili words, and in mixed forms such as "5 hundred" or "mia 5", and amount words such as "half" or "nusu"), wrong equipment counts, structural details, medicine names, vaccine product names, doses and diagnoses, and banned payment or messaging-app terms (for example "M-Pesa", "WhatsApp")
 Environment: test copy with made-up data
 Evidence-owner: tester (building team)
 
-## VER-004 - Link shows plan, then expired
+## VER-004 - Link shows plan, then expired; only a real visit moves the clock
 Owning-gate: 2
-Method: automated test with a moved clock
+Method: automated test with a moved clock: open made-up plans by a person's page load, by komy's help opening as the design provides it, by fetches made the way common messaging-app link-preview programs make them, after deletion, and by restoring a made-up backup; check after each that the plan's last visit moved only for the person's page load (definition under "Last visit, stated once")
 Environment: test copy with made-up data
 Evidence-owner: tester (building team)
 
@@ -1018,7 +1102,7 @@ Evidence-owner: product-owner
 
 ## VER-016 - Checked rules reviewed by a qualified person
 Owning-gate: 2
-Method: inspection before launch: the bird, sketch, feed, water, ventilation and timing rules carry the written check of a qualified Kenyan livestock officer or vet; the materials rules and the budget-to-birds table carry the check of a qualified fundi or quantity surveyor (or the matching "approximate" label is shown); each carries komy's recorded approval (Q-002, Q-031, Q-033, Q-040, Q-050; LP-P1, LP-P2)
+Method: inspection before launch: the bird, sketch, feed, water, ventilation, timing and equipment-count rules carry the written check of a qualified Kenyan livestock officer or vet; the materials rules and the budget-to-birds table carry the check of a qualified fundi or quantity surveyor; each carries komy's recorded approval; none is unchecked, and no "approximate" label can appear in the production configuration (Q-002, Q-031, Q-033, Q-040, Q-050, Q-059; LP-P1, LP-P2). On test copies, an automated test sets a rule set as unchecked and confirms the matching "approximate" label shows
 Environment: not applicable: review of the rule set
 Evidence-owner: product-owner
 
@@ -1036,9 +1120,9 @@ Evidence-owner: tester (building team)
 
 ## VER-019 - Every place planner data may sit meets its limit
 Owning-gate: 2
-Method: inspection of each row of "Where planner data may sit" against its decided limit (backup keeping period at most 31 days, log contents searched for made-up link addresses and answers, the log keeping period for visitor internet addresses at most 7 days, the AI provider setting in use), plus an automated search of test-copy logs for made-up link addresses and answers after a run
-Environment: test copy with made-up data, and the production configuration description (no farmer data)
-Evidence-owner: data-owner; tester (building team) for the automated search
+Method: inspection of each row of "Where planner data may sit" against its decided limit (how backups and the recovery archive meet "no copy of a plan more than 31 days after the last visit", log contents searched for made-up link addresses and answers, the log keeping period for visitor internet addresses at most 7 days, the AI provider setting in use); plus automated tests on a test copy with a moved clock: after made-up plans pass their limit, search every backup and recovery point available on the test copy and confirm that none holds a plan whose last visit is more than 31 days before the moment of the search; restore the oldest available backup and confirm restored plans keep their last visit and are removed by the next daily run if past 30 days; and search test-copy logs for made-up link addresses and answers after a run. How backups meet the limit is chosen at Gate 3 and Gate 4; this check applies to whatever is chosen
+Environment: test copy with made-up data and its own backups, and the production configuration description (no farmer data)
+Evidence-owner: data-owner; tester (building team) for the automated tests
 
 ## VER-020 - Notice shown before submit and data-protection position recorded
 Owning-gate: 2
@@ -1088,6 +1172,12 @@ Method: automated test over fixtures covering every choice of flock start, warmt
 Environment: test copy with made-up data
 Evidence-owner: tester (building team); inspection by product-owner
 
+## VER-028 - Every launch precondition is recorded before the planner goes public
+Owning-gate: 2
+Method: inspection before the planner is first made reachable by the public in production: a dated record exists for each of LP-P1 to LP-P7 (the vet's or livestock officer's and the fundi's or quantity surveyor's checks with komy's approval, the translator's texts, the lawyer's checks, the NFR-006 test-set review, the platform's LP-1 to LP-11 records, and the signed processing terms with Anthropic covering farmers' answers); the production configuration has no rule set marked unchecked and cannot show an "approximate" label (Q-017, Q-059; BR-009)
+Environment: not applicable: review of launch records and the production configuration description (no farmer data)
+Evidence-owner: sponsor; data-owner for LP-P7
+
 ## Proposal for Q-055: extra fixed-choice inputs for the form
 **Answered: option a** (SRC-030). komy chose to add items 1 to 4. They may
 go to Claude like the other answers, and the vet's rules cover them before
@@ -1133,14 +1223,13 @@ choices; the notice (FR-011) already covers "his answers".
 
 ## Open questions
 Ranked by decision impact. Recorded open questions not repeated: Q-014,
-Q-017, Q-018, Q-024 to Q-028, Q-030 (all non-blocking). Q-043, Q-044,
-Q-055, Q-056 and Q-057 are answered (SRC-030). The recommendation is
-labelled and is never an answer. The lead assigns the Q- id (suggested:
-PQ-58 becomes Q-058).
+Q-018, Q-024 to Q-028, Q-030 (all non-blocking). Q-017, Q-058 and Q-059
+are answered (SRC-031). The recommendation is labelled and is never an
+answer. The lead assigns the Q- id (suggested: PQ-60 becomes Q-060).
 
 | Id | Class | Gate | Finding | Question (plain words for komy) | Why it matters | Options | Recommendation (analyst) | Answer owner | Due |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| PQ-58 | blocking | 2 | F-002 | You said no backup keeps planner data beyond 31 days (Q-056). A backup made on the day before a plan is deleted still holds that plan. Which do you mean? a) Each backup is kept at most 31 days. A plan can then still sit in an old backup for up to 31 days after it is deleted from the planner, so at most about 62 days after the farmer's last visit, and the notice says so. b) No copy of a plan exists anywhere, backups included, more than 31 days after the farmer's last visit. Backups would then be kept only a few days, or planner data kept out of backups. | The notice must tell farmers the truth (FR-011), and the deletion test needs one number (FR-006, VER-019). Option b also limits how far back the whole platform can be restored, which is decided at Gate 3. | a) each backup kept at most 31 days; b) nothing anywhere past 31 days after the last visit; c) something else (say what) | a: matches the plain words "no backup keeps planner data beyond 31 days" and the usual way backups age out; b is stricter and is a Gate 3 design cost | data-owner | before Gate 2 approval (not before review pass 002) |
+| PQ-60 | blocking | 2 | F-018 | A plan is deleted 30 days after the farmer's "last visit" (Q-022). What counts as a visit? Proposed: the farmer (or anyone he forwards the link to, since the planner cannot tell them apart) opens his plan page through his link. These do NOT count: (1) you opening a link a farmer sent you for help (Q-048); (2) the preview a chat app makes when a link is pasted into a chat, or any other program reading the page with nobody there; (3) opening the link after the plan is deleted; (4) restoring the plan from a backup. A visit during a harm pause counts. Do you agree? | Every deletion limit and test counts from the last visit (BR-005, FR-004, FR-006, NFR-003, VER-004, VER-006, VER-019), and the notice must say what keeps a plan alive (FR-011). Without a definition the building team would choose one, and that choice changes how long farmer data is kept. Option b keeps your help openings simple but lets each help request keep the farmer's plan another 30 days. | a) yes, as proposed; b) as proposed, but your help openings also count as a visit; c) something else (say what) | a: it keeps plans no longer than the farmer's own use, which matches Q-022 and Q-038; how your help openings are told apart (for example by opening while signed in to your back office) is decided at Gate 3 | data-owner | before the next requirements freeze (review F-015: the frozen text must not change after review) |
 
 ## Answered since review pass 001
 For the record; the answers are in MANIFEST.md and the sources in
@@ -1165,24 +1254,52 @@ For the record; the answers are in MANIFEST.md and the sources in
 | proposed reclassification | Q-015, Q-016, Q-033, Q-034, Q-035 answered | F-001, F-004, F-006, F-008 | FR-001, FR-011, BR-002, CON-001, FR-003 |
 | none | Q-050 | F-014 | "Launch preconditions" |
 | proposal for Q-055 | Q-055 (answered a, SRC-030) | F-009 | FR-001, FR-007, FR-016, LP-P1, NFR-006, RISK-013, VER-027 |
-| PQ-56 | Q-056 (answered a, SRC-030) | F-002 | BR-005, FR-006, FR-011, "Where planner data may sit", RISK-010, VER-019; start point of the 31 days is PQ-58 |
+| PQ-56 | Q-056 (answered a, SRC-030) | F-002 | BR-005, FR-006, FR-011, "Where planner data may sit", RISK-010, VER-019; start point of the 31 days was PQ-58, since answered as Q-058 (SRC-031) |
 | PQ-57 | Q-057 (answered yes, SRC-030) | F-008 | BR-001, BR-002, FR-011, FR-014, "Kinds of number in a plan", LP-P3 |
 
-Q-017 (may the planner go public before the platform's launch
-preconditions LP-1 to LP-11 are met) stays non-blocking as recorded. The
-analyst still suggests the lead consider it before Gate 3, since LP-4
-(processor terms) and LP-5 (notice and lawful basis) bear on Claude and
-the notice.
+## Answered since review pass 002
+komy's reply "1 b, 2 a, 3 a, 4 yes" of 2026-11-30 (SRC-031, proposed).
+
+| Proposed as | Recorded as | Finding | Where it now lands |
+| --- | --- | --- | --- |
+| PQ-58 | Q-058 (answered b) | F-015 | status note, target process step 9, "Where planner data may sit" (backups row), BR-005, FR-006, FR-011, RISK-010, new RISK-014, VER-019; glossary "Backup" and "Notice" |
+| open non-blocking question | Q-017 (answered a) | F-016 | "Launch preconditions" LP-P6 and LP-P7, new BR-009, BR-007, RISK-009, new VER-028; brief conflict 12 |
+| lead's question | Q-059 (answered a) | F-017 | "Kinds of number in a plan", "Launch preconditions", target process step 8, BR-002, BR-009, FR-005, RISK-008, VER-016, VER-028 |
+| PA-03 | A-003 (validated) | F-011 (pass 001) | BR-005, FR-013 assumptions |
+| PA-01, PA-02 | A-001, A-002 (open) | F-010 (pass 001) | FR-001 assumption; OUTCOME-001 target |
+
+Findings fixed without a new owner answer: F-018 (definition of last
+visit, put to komy as PQ-60 for confirmation), F-019 (numbers in words,
+FR-003, NFR-006, VER-003), F-020 (equipment counts, "Kinds of number in a
+plan", LP-P1, FR-005, analyst reading of Q-002), F-021 (BR-005 example),
+F-022 (platform facts cited from proposed SRC-032 to SRC-034).
 
 ## Notes for the lead (outside the drafts)
-- **PQ-58:** to record and ask before Gate 2 approval. It does not hold up
-  freezing for review pass 002.
+- **PQ-60:** to record and ask komy before the next freeze. If he picks
+  b or c, the "Last visit, stated once" note, FR-004, FR-013, the
+  exceptions, RISK-005, VER-004 and the glossary change.
+- **Evidence records to write (researcher, F-022):** SRC-031 (komy's
+  "1 b, 2 a, 3 a, 4 yes"), and SRC-032 to SRC-034 for the platform facts,
+  each read at base SHA caa931d8 with `git show caa931d8:<path>`. Details
+  are in the analyst's reply to the lead.
+- **Equipment counts (F-020):** giving the vet the feeder, drinker, nest
+  box and perch rules is the analyst's reading of Q-002 (feed, water and
+  densities). komy may confirm it when approving, like the county-note
+  translation below.
+- **Q-030 now matters more:** since Q-059 allows no "approximate" label in
+  production, a later rule change that is not re-checked would reach
+  farmers unlabelled. Q-030 stays non-blocking as recorded; the lead may
+  want to ask it before Gate 3.
+- **Link previews and the build checks (Gate 3 note):** telling a
+  messaging-app preview apart from a person may tempt code that names
+  apps such as "WhatsApp", which the existing messaging-app build check
+  fails on (SRC-010, CON-002). This is a design matter, not a new rule.
 - **County note wording and translation:** BR-008 carries a proposed
   wording. Q-043 gives the lawyer the check. Having the translator also
   write the Swahili county note (LP-P3) is the analyst's reading of Q-015
   (whole planner in both languages); komy may confirm when approving.
 - **Specialist consultations (F-014, Q-050):** the table is still empty.
-  The five launch preconditions LP-P1 to LP-P5 name the specialists
+  Launch preconditions LP-P1 to LP-P5 name the specialists
   (livestock officer or vet; fundi or quantity surveyor; translator; Kenyan
   lawyer). Recording them with `pex.sh specialist require`, required by
   launch, is a lead action.
@@ -1195,9 +1312,9 @@ the notice.
 - **MANIFEST receipts (review observation, still open):** Profile-receipt
   and Framing-receipt quote "Q-025 none, Q-026 ...", and Policy-receipt
   quotes "Q-023 b, Q-024 yes, Q-025 yes"; these look like I-001 numbers.
-- **Brownfield facts not yet in evidence:** the component check that fails
-  on personal data outside Kenya (apps/ops/inventory.py), the backups and
-  application-logs components, the 3-year append-only event log
-  (apps/core/models.py, apps/privacy/retention.py) and LP-1 (Kenyan host
-  with point-in-time recovery, docs/evidence/SLICE-001-evidence.md), all at
-  base SHA caa931d8, are cited from the analyst's read-only inspection.
+- **Brownfield facts (F-022):** now cited as proposed SRC-032 (component
+  check, apps/ops/inventory.py), SRC-033 (event log, apps/core/models.py
+  and apps/privacy/retention.py) and SRC-034 (LP-1 to LP-11,
+  docs/evidence/SLICE-001-evidence.md), all at base SHA caa931d8. Until
+  the researcher writes them, they rest on the analyst's read-only
+  inspection.

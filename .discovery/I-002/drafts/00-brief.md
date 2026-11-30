@@ -240,10 +240,12 @@ owner and the designer; no source-level change is prescribed here):
 15. **Personal data outside Kenya.** At base SHA caa931d8 the platform's
     component check fails when any component that stores or processes
     personal data is outside Kenya, and its required components include
-    backups with the recovery archive and application logs (SRC-032,
-    proposed; apps/ops/inventory.py). LP-1 asks for a Kenyan host with
-    point-in-time recovery (SRC-034, proposed;
-    docs/evidence/SLICE-001-evidence.md). Claude may handle answers
+    backups with the recovery archive and application logs (SRC-032;
+    apps/ops/inventory.py). LP-1 asks for a Kenyan host with
+    point-in-time recovery (SRC-034;
+    docs/evidence/SLICE-001-evidence.md). Both records were read from the
+    platform's working tree with branch main at caa931d8; uncommitted
+    changes could not be ruled out. Claude may handle answers
     outside Kenya (Q-007). Resolved in principle by Q-036: a written,
     lawyer-checked exception for Claude. Copies: everything a farmer enters
     is gone within 31 days at most, backups age out on their own with the
@@ -258,9 +260,19 @@ owner and the designer; no source-level change is prescribed here):
     the farmer's last visit, which keeps the Q-038 promise. Since the
     platform shares one set of backups and a recovery archive (Q-019),
     meeting this without changing how the rest of the platform is backed
-    up and restored is a Gate 3 and Gate 4 matter (RISK-014). What counts
-    as a "last visit" is proposed as PQ-60 (blocking, before the next
-    freeze). Review F-001, F-002, F-015, F-018.
+    up and restored is a Gate 3 and Gate 4 matter (RISK-014). Resolved by
+    Q-060 (SRC-035): a "last visit" is a person loading the plan page
+    through the farmer's link (a forwarded link counts as the farmer);
+    komy's help openings, chat-app link previews, openings after deletion
+    and backup restores do not count. Q-060 speaks of a "30-day deletion
+    clock": that is when a plan becomes due for deletion, so it agrees with
+    the 31-day latest. Resolved by Q-061 (SRC-036): the 31-day promise
+    includes Anthropic's copy; Anthropic's keeping period must fit within
+    it, written into the signed terms (LP-P7) and checked before launch.
+    Whether ODPC registration and a DPIA, which the platform treats as
+    gating financing only (SRC-034), are needed for the planner is part of
+    the Kenyan lawyer's data-handling check (LP-P4). Review F-001, F-002,
+    F-015, F-018, F-023, F-024.
 16. **Siting and approval rules.** Q-004 also asked which Kenyan building,
     environment or livestock rules apply; the recorded answer covers only
     the warning. Resolved by Q-043 (SRC-030): plans leave out siting
@@ -338,8 +350,10 @@ analyst's recommendation and its trigger evidence, kept for the record:
   numbers; layout and sizes only, structure checked by a qualified fundi or
   engineer) but do not remove it.
 - **Customer data and security-privacy:** farmer inputs (land size, money,
-  county) go to Anthropic's Claude and are kept 30 days behind a private
-  link (Q-007, Q-010, SRC-017); treated like other farmer information under
+  county) go to Anthropic's Claude and are kept behind a private link,
+  due for deletion 30 days after the last visit, with no copy anywhere,
+  Anthropic's included, more than 31 days after it (Q-007, Q-010, SRC-017;
+  Q-058, Q-061, SRC-031, SRC-036); treated like other farmer information under
   the privacy rules (Q-036, SRC-023).
 - **Compliance:** the warning's legal standing; reduced by Q-004 and Q-042
   (approved English wording, Swahili by a professional translator, both
@@ -369,9 +383,10 @@ Q-016 and Q-033 to Q-050 except Q-043 and Q-044 (SRC-022 to SRC-029).
 PQ-56 and PQ-57 were recorded as Q-056 and Q-057. komy then answered
 Q-043, Q-044 (its read-back was done as Q-051 to Q-054), Q-055, Q-056 and
 Q-057 (SRC-030). PQ-58 was recorded as Q-058; komy then answered Q-058,
-Q-017 and Q-059 (SRC-031). No recorded blocking question is open. Newly
-proposed: PQ-60 (blocking, due before the next requirements freeze), in
-`02-requirements.md` ("Open questions").
+Q-017 and Q-059 (SRC-031). PQ-60 was recorded as Q-060 and answered
+(SRC-035). Q-061 was recorded by the lead after requirements review pass
+003 and answered (SRC-036). No blocking question is open, recorded or
+proposed.
 
 ## Assumptions
 Proposed here as PA-01 to PA-03 and now recorded in MANIFEST.md as A-001

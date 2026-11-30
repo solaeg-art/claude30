@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: requirements-review
-Current-owner: independent-challenger
+Status: requirements-rework
+Current-owner: business-analyst
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: requirements v003 frozen sha256:29c31ace7a6738ac194eea0cf33820ddaaaedc407dd093de0388d9128dc96ae6; review 002 findings addressed; Q-058..Q-060 answered → next: independent-challenger
+Latest-handoff: reviews/requirements-003.md CHANGES_REQUESTED (F-023, F-024) → next: business-analyst
 
 ## Profile
 Profile: sensitive
@@ -168,3 +168,4 @@ Coverage: not computed
 | 2026-11-30T10:41:45Z | requirements-rework | requirements-review | independent-challenger | requirements v002 frozen sha256:1e062b2bcc00f3086122039686536832ef94a1636cc1c56ae92a9f644ca6b081; review 001 findings addressed; Q-058 open (due before approval) |
 | 2026-11-30T10:44:45Z | requirements-review | requirements-rework | business-analyst | reviews/requirements-002.md CHANGES_REQUESTED (F-015..F-022) |
 | 2026-11-30T16:48:41Z | requirements-rework | requirements-review | independent-challenger | requirements v003 frozen sha256:29c31ace7a6738ac194eea0cf33820ddaaaedc407dd093de0388d9128dc96ae6; review 002 findings addressed; Q-058..Q-060 answered |
+| 2026-11-30T16:52:18Z | requirements-review | requirements-rework | business-analyst | reviews/requirements-003.md CHANGES_REQUESTED (F-023, F-024) |

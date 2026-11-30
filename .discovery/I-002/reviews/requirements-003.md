@@ -82,6 +82,20 @@ reopened. The rows below close every finding still open after pass 002.
 
 | Finding | Pass | Closure | Note |
 | --- | --- | --- | --- |
+| F-001 | 001 | fixed | Closed as fixed in requirements-002.md and not reopened. Q-036 and Q-037 are answered. BR-007 and FR-011 still carry the notice, lawful basis, privacy contact and the lawyer-checked exception for Claude in v003. The launch-timing part, raised as F-016, is now fixed too. |
+| F-002 | 001 | fixed | Closed as fixed in requirements-002.md and not reopened. "Where planner data may sit" names every place with its limit. The backup start-point part, raised as F-015, is now fixed. The AI provider's copy under the "anywhere" promise is raised as new F-024. |
+| F-003 | 001 | fixed | Closed as fixed in requirements-002.md and not reopened. In v003, FR-002 and FR-005 still state the Q-039 contents and deep litter only. |
+| F-004 | 001 | fixed | Closed as fixed in requirements-002.md and not reopened. "Kinds of number in a plan" lists every kind with its checker. Equipment counts (F-020) are now included. |
+| F-005 | 001 | fixed | Closed as fixed in requirements-002.md and not reopened. NFR-006 and FR-012 still measure the check, and numbers in words (F-019) are now covered. |
+| F-006 | 001 | fixed | Closed as fixed in requirements-002.md and not reopened. Q-015 and Q-042 are reflected in BR-001, LP-P3, LP-P4 and VER-017. |
+| F-007 | 001 | fixed | Closed as fixed in requirements-002.md and not reopened. BR-008, RISK-011 and VER-026 still carry Q-043. |
+| F-008 | 001 | fixed | Closed as fixed in requirements-002.md and not reopened. The read-back is recorded as Q-051 to Q-054. Approval preconditions 1 and 2 are met. The stale precondition 5 is raised as F-023. |
+| F-009 | 001 | fixed | Closed as fixed in requirements-002.md and not reopened. Units (Q-045), ranges from the checked rules and the FR-015 conflict behaviour (Q-046) are unchanged in v003. |
+| F-010 | 001 | fixed | Closed as fixed in requirements-002.md and not reopened. The guardrail counts (FR-012, FR-014) remain. PA-01 and PA-02 are now recorded in MANIFEST as A-001 and A-002. |
+| F-011 | 001 | fixed | Closed as fixed in requirements-002.md and not reopened. FR-013 and VER-022 remain, and A-003 is now validated by komy (SRC-031). |
+| F-012 | 001 | fixed | Closed as fixed in requirements-002.md and not reopened. Q-049 is reflected in BR-006, FR-008 and NFR-005 with the KES 25,000 cap and East Africa Time. |
+| F-013 | 001 | fixed | Closed as fixed in requirements-002.md and not reopened. The 30/31-day leftover in the BR-005 example (F-021) is now fixed. |
+| F-014 | 001 | fixed | Closed as fixed in requirements-002.md and not reopened. LP-P1 to LP-P5 name the specialists. CON-002's coverage is correct. Recording the specialists in MANIFEST is still a lead action (see observations). |
 | F-015 | 002 | fixed | Q-058 answered b (SRC-031), keeping the Q-038 promise. The backups row, BR-005, FR-006, FR-011, RISK-010, VER-019, target step 9 and the glossary "Backup" entry now state one limit: no copy in any backup or recovery archive more than 31 days after the last visit, and a restore does not reset the clock. The new RISK-014 names the restore trade-off and leaves only the method to Gate 3 and Gate 4. The AI provider's copy under the "anywhere" promise is raised separately as F-024. |
 | F-016 | 002 | fixed | Q-017 answered a (SRC-031). New LP-P6 (the platform's LP-1 to LP-11) and LP-P7 (signed processing terms with Anthropic, owner komy as data-owner) are added. New BR-009 states that no real farmer answers arrive and there is no public access until all of LP-P1 to LP-P7 are met, with VER-028. BR-007 and RISK-009 are updated. |
 | F-017 | 002 | fixed | Q-059 answered a (SRC-031): every expert check is done before launch, and "approximate" labels appear only on test copies. BR-002, BR-009, FR-005, VER-016, VER-028, the "Kinds of number" table and "Launch preconditions" now agree. |

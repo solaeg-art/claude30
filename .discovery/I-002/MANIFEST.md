@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: requirements-approved
-Current-owner: system-designer
+Status: options-review
+Current-owner: lead (coordinating decisions owned by human:komy (architect); human:komy (data-owner); human:komy (product-owner); human:komy (risk-owner); human:komy (sponsor))
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: requirements v004 approved by komy (product-owner) against sha256:5b981555f9759ba42d7d8503be29e1cafa4318391673efc15ba85effe84e7b64 → next: system-designer
+Latest-handoff: 03-options.md and DEC-001..010 proposed; verify-design --decisions ok → next: lead (coordinating decisions owned by human:komy (architect); human:komy (data-owner); human:komy (product-owner); human:komy (risk-owner); human:komy (sponsor))
 
 ## Profile
 Profile: sensitive
@@ -147,6 +147,16 @@ Current-handoff: none
 ## Decisions
 | ID | Owning-gate | Owner | State | Proposal-hash | Superseded-by |
 | --- | --- | --- | --- | --- | --- |
+| DEC-001 | 3 | data-owner | proposed | sha256:46df27ae061d5bd2a79788e309fdaf9bd2cea25f3a29253a285675f225a4f0f8 | none |
+| DEC-002 | 3 | architect | proposed | sha256:a86a40e38234b19fc9727ee0b286c6f6d79f0af73072b01c964c80d5632c8d75 | none |
+| DEC-003 | 3 | data-owner | proposed | sha256:d800f3c1a0bd80cd340e7382d2d4d660966d0d98c15e5941d565e9816a8fbf77 | none |
+| DEC-004 | 3 | architect | proposed | sha256:d2e6a6e777d5e2b71dd7cc5e6949908390052edf911c079454350a30b4921c23 | none |
+| DEC-005 | 3 | sponsor | proposed | sha256:477d204a2696df066d550502c5a54f94a4d936e754796ab9202edc9c0656ff7f | none |
+| DEC-006 | 3 | product-owner | proposed | sha256:31195edbb16f40ad91fa6fb1100c91b18a7a3369922be4e5647c26a44503ad12 | none |
+| DEC-007 | 3 | risk-owner | proposed | sha256:392a8c8ead8c64ead2e2956c8f0a4f819395008701cc06a82fb69eaf4d8a7179 | none |
+| DEC-008 | 3 | data-owner | proposed | sha256:8c1825fdf7202538113722a34814b7035248fc0be8b190de7a726929d20e624e | none |
+| DEC-009 | 3 | data-owner | proposed | sha256:aa69662c449b96fe7ab2808a0719468c74cfdf666e25591c194992f1776da793 | none |
+| DEC-010 | 3 | data-owner | proposed | sha256:ecb68d2549a09bc45dd319940715c75ad2c2ea80ba96850cf7c7d828dee52792 | none |
 
 ## Risks
 | ID | Acceptance-owner | State | Human | Wording | Receipt | Risk-digest |
@@ -176,3 +186,4 @@ Coverage: requirements v004 sha256:5b981555f9759ba42d7d8503be29e1cafa4318391673e
 | 2026-11-30T16:58:42Z | requirements-rework | requirements-review | independent-challenger | requirements v004 frozen sha256:5b981555f9759ba42d7d8503be29e1cafa4318391673efc15ba85effe84e7b64; F-023, F-024 addressed; Q-060, Q-061 answered |
 | 2026-11-30T17:00:46Z | requirements-review | requirements-approval | human:komy (product-owner) | reviews/requirements-004.md PASS; F-001..F-024 closed |
 | 2026-11-30T17:17:13Z | requirements-approval | requirements-approved | system-designer | requirements v004 approved by komy (product-owner) against sha256:5b981555f9759ba42d7d8503be29e1cafa4318391673efc15ba85effe84e7b64 |
+| 2026-11-30T17:28:31Z | requirements-approved | options-review | lead (coordinating decisions owned by human:komy (architect); human:komy (data-owner); human:komy (product-owner); human:komy (risk-owner); human:komy (sponsor)) | 03-options.md and DEC-001..010 proposed; verify-design --decisions ok |

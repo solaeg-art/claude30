@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: requirements-approval
-Current-owner: human:komy (product-owner)
+Status: requirements-approved
+Current-owner: system-designer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: reviews/requirements-004.md PASS; F-001..F-024 closed → next: human:komy (product-owner)
+Latest-handoff: requirements v004 approved by komy (product-owner) against sha256:5b981555f9759ba42d7d8503be29e1cafa4318391673efc15ba85effe84e7b64 → next: system-designer
 
 ## Profile
 Profile: sensitive
@@ -53,7 +53,7 @@ Agent-toolkit-commit: 2db06e7f2ed25721f86de3aa95561f166d9c67c8
 | --- | --- | --- | --- |
 
 ## Baselines
-Current-requirements: none
+Current-requirements: v004
 Current-design: none
 Current-delivery: none
 Current-handoff: none
@@ -63,11 +63,12 @@ Current-handoff: none
 | requirements/v001 | requirements | v001 | sha256:66cfad04148d921084a67ead857b6412785e14f4623c994140396f718d345be9 | withdrawn |
 | requirements/v002 | requirements | v002 | sha256:1e062b2bcc00f3086122039686536832ef94a1636cc1c56ae92a9f644ca6b081 | withdrawn |
 | requirements/v003 | requirements | v003 | sha256:29c31ace7a6738ac194eea0cf33820ddaaaedc407dd093de0388d9128dc96ae6 | withdrawn |
-| requirements/v004 | requirements | v004 | sha256:5b981555f9759ba42d7d8503be29e1cafa4318391673efc15ba85effe84e7b64 | candidate |
+| requirements/v004 | requirements | v004 | sha256:5b981555f9759ba42d7d8503be29e1cafa4318391673efc15ba85effe84e7b64 | approved |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| requirements/v004 | sha256:5b981555f9759ba42d7d8503be29e1cafa4318391673efc15ba85effe84e7b64 | komy | product-owner | 2026-11-30T17:17:13Z | I approve requirements v004 sha256:5b981555. The four points are confirmed | user-turn:2026-11-30/I approve requirements v004 sha256:5b981555. The four points are confirmed | product-owner: the requirements of v004 become the base for options, design, slicing and any packet; reopening them later redoes work built on them; residual risks RISK-001..RISK-014 are not accepted yet and go to the risk-owner at design approval; komy confirmed four analyst readings (vet checks equipment counts; translator writes the Swahili county note; lawyer says whether ODPC registration and a DPIA are needed; komy does the LP-P7 Anthropic keeping-period check); launch may be impossible if Anthropic offers no terms within 31 days; under sensitive_workflows=fail-closed the initiative cannot be handed to the building team until that setting changes |
 
 ## Questions
 | ID | Class | Gate | Question | Answer-owner | Resolution-owner | Due | State | Answer | Receipt |
@@ -150,7 +151,7 @@ Current-handoff: none
 | --- | --- | --- | --- | --- | --- | --- |
 
 ## Coverage
-Coverage: not computed
+Coverage: requirements v004 sha256:5b981555f9759ba42d7d8503be29e1cafa4318391673efc15ba85effe84e7b64: stage=requirements nodes=81 outcomes=1 requirements=51 verified=51 sliced=0 tasks=0
 
 ## Invalidations
 | When | From-gate | Impact | Invalidated | Reason | Human | Receipt |
@@ -172,3 +173,4 @@ Coverage: not computed
 | 2026-11-30T16:52:18Z | requirements-review | requirements-rework | business-analyst | reviews/requirements-003.md CHANGES_REQUESTED (F-023, F-024) |
 | 2026-11-30T16:58:42Z | requirements-rework | requirements-review | independent-challenger | requirements v004 frozen sha256:5b981555f9759ba42d7d8503be29e1cafa4318391673efc15ba85effe84e7b64; F-023, F-024 addressed; Q-060, Q-061 answered |
 | 2026-11-30T17:00:46Z | requirements-review | requirements-approval | human:komy (product-owner) | reviews/requirements-004.md PASS; F-001..F-024 closed |
+| 2026-11-30T17:17:13Z | requirements-approval | requirements-approved | system-designer | requirements v004 approved by komy (product-owner) against sha256:5b981555f9759ba42d7d8503be29e1cafa4318391673efc15ba85effe84e7b64 |

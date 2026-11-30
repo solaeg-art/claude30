@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: requirements-rework
-Current-owner: business-analyst
+Status: requirements-review
+Current-owner: independent-challenger
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: gate 2 reopened by komy: SRC-037: no Anthropic arrangement ends every kept copy within 31 days (flagged content up to 2 years, legal holds open-ended), so LP-P7 under Q-061 a can never be met; komy chose option A: the 31-day promise covers the platform only, and the notice states Anthropic's keeping honestly; invalidated: requirements/v004 → next: business-analyst
+Latest-handoff: requirements v005 frozen sha256:ff1700b354cb27e0ab0fff115374556f9904557975be969e47352b01683e639f after Gate 2 reopen (SRC-037, SRC-039) → next: independent-challenger
 
 ## Profile
 Profile: sensitive
@@ -64,6 +64,7 @@ Current-handoff: none
 | requirements/v002 | requirements | v002 | sha256:1e062b2bcc00f3086122039686536832ef94a1636cc1c56ae92a9f644ca6b081 | withdrawn |
 | requirements/v003 | requirements | v003 | sha256:29c31ace7a6738ac194eea0cf33820ddaaaedc407dd093de0388d9128dc96ae6 | withdrawn |
 | requirements/v004 | requirements | v004 | sha256:5b981555f9759ba42d7d8503be29e1cafa4318391673efc15ba85effe84e7b64 | invalidated |
+| requirements/v005 | requirements | v005 | sha256:ff1700b354cb27e0ab0fff115374556f9904557975be969e47352b01683e639f | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -190,3 +191,4 @@ Coverage: requirements v004 sha256:5b981555f9759ba42d7d8503be29e1cafa4318391673e
 | 2026-11-30T17:17:13Z | requirements-approval | requirements-approved | system-designer | requirements v004 approved by komy (product-owner) against sha256:5b981555f9759ba42d7d8503be29e1cafa4318391673efc15ba85effe84e7b64 |
 | 2026-11-30T17:28:31Z | requirements-approved | options-review | lead (coordinating decisions owned by human:komy (architect); human:komy (data-owner); human:komy (product-owner); human:komy (risk-owner); human:komy (sponsor)) | 03-options.md and DEC-001..010 proposed; verify-design --decisions ok |
 | 2026-11-30T23:01:18Z | options-review | requirements-rework | business-analyst | gate 2 reopened by komy: SRC-037: no Anthropic arrangement ends every kept copy within 31 days (flagged content up to 2 years, legal holds open-ended), so LP-P7 under Q-061 a can never be met; komy chose option A: the 31-day promise covers the platform only, and the notice states Anthropic's keeping honestly; invalidated: requirements/v004 |
+| 2026-11-30T23:08:51Z | requirements-rework | requirements-review | independent-challenger | requirements v005 frozen sha256:ff1700b354cb27e0ab0fff115374556f9904557975be969e47352b01683e639f after Gate 2 reopen (SRC-037, SRC-039) |

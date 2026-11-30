@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: requirements-rework
-Current-owner: business-analyst
+Status: requirements-review
+Current-owner: independent-challenger
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: reviews/requirements-003.md CHANGES_REQUESTED (F-023, F-024) → next: business-analyst
+Latest-handoff: requirements v004 frozen sha256:5b981555f9759ba42d7d8503be29e1cafa4318391673efc15ba85effe84e7b64; F-023, F-024 addressed; Q-060, Q-061 answered → next: independent-challenger
 
 ## Profile
 Profile: sensitive
@@ -62,7 +62,8 @@ Current-handoff: none
 | --- | --- | --- | --- | --- |
 | requirements/v001 | requirements | v001 | sha256:66cfad04148d921084a67ead857b6412785e14f4623c994140396f718d345be9 | withdrawn |
 | requirements/v002 | requirements | v002 | sha256:1e062b2bcc00f3086122039686536832ef94a1636cc1c56ae92a9f644ca6b081 | withdrawn |
-| requirements/v003 | requirements | v003 | sha256:29c31ace7a6738ac194eea0cf33820ddaaaedc407dd093de0388d9128dc96ae6 | candidate |
+| requirements/v003 | requirements | v003 | sha256:29c31ace7a6738ac194eea0cf33820ddaaaedc407dd093de0388d9128dc96ae6 | withdrawn |
+| requirements/v004 | requirements | v004 | sha256:5b981555f9759ba42d7d8503be29e1cafa4318391673efc15ba85effe84e7b64 | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -169,3 +170,4 @@ Coverage: not computed
 | 2026-11-30T10:44:45Z | requirements-review | requirements-rework | business-analyst | reviews/requirements-002.md CHANGES_REQUESTED (F-015..F-022) |
 | 2026-11-30T16:48:41Z | requirements-rework | requirements-review | independent-challenger | requirements v003 frozen sha256:29c31ace7a6738ac194eea0cf33820ddaaaedc407dd093de0388d9128dc96ae6; review 002 findings addressed; Q-058..Q-060 answered |
 | 2026-11-30T16:52:18Z | requirements-review | requirements-rework | business-analyst | reviews/requirements-003.md CHANGES_REQUESTED (F-023, F-024) |
+| 2026-11-30T16:58:42Z | requirements-rework | requirements-review | independent-challenger | requirements v004 frozen sha256:5b981555f9759ba42d7d8503be29e1cafa4318391673efc15ba85effe84e7b64; F-023, F-024 addressed; Q-060, Q-061 answered |

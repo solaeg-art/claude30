@@ -215,7 +215,13 @@ owner and the designer; no source-level change is prescribed here):
     any environment until the packet's launch phases are met" (SRC-009).
     Resolved by Q-017 (SRC-031): the planner goes public only once the
     platform's launch preconditions are met, including signed processing
-    terms with Anthropic covering farmers' answers. The platform's LP-4
+    terms with Anthropic covering farmers' answers. Anthropic's data
+    processing addendum is part of its Commercial Terms by reference, with
+    no separate signature step (SRC-037), so the requirements read "signed"
+    as "accepted in writing" (analyst reading; komy may confirm). The
+    Kenyan lawyer also checks the transfer of answers from Kenya under
+    those terms, since the addendum names no Kenya-specific transfer
+    mechanism (SRC-037; LP-P7). The platform's LP-4
     covers processor terms for the host, the ledger stores and the SMS
     aggregator only (SRC-034), so the Anthropic terms are a planner
     addition (LP-P7). Resolved by Q-059 (SRC-031): every expert check is
@@ -266,9 +272,18 @@ owner and the designer; no source-level change is prescribed here):
     komy's help openings, chat-app link previews, openings after deletion
     and backup restores do not count. Q-060 speaks of a "30-day deletion
     clock": that is when a plan becomes due for deletion, so it agrees with
-    the 31-day latest. Resolved by Q-061 (SRC-036): the 31-day promise
-    includes Anthropic's copy; Anthropic's keeping period must fit within
-    it, written into the signed terms (LP-P7) and checked before launch.
+    the 31-day latest. Q-061 was first answered (SRC-036): the 31-day
+    promise includes Anthropic's copy. Evidence then showed that no
+    published Anthropic arrangement ends every kept copy within 31 days:
+    standard keeping is 30 days, items flagged by Anthropic's automated
+    safety systems may be kept up to 2 years, and copies the law requires
+    have no stated end, even with zero data retention (SRC-037). komy
+    reopened Gate 2 and re-answered Q-061 (SRC-039): the 31-day no-copy
+    promise covers the platform only (planner records, backups and recovery
+    archive, logs); the notice states honestly that Anthropic normally
+    keeps what it receives for 30 days, may keep flagged items up to 2
+    years and copies required by law longer; farmers give no name or
+    phone; the lawyer checks the wording (RISK-015 for what remains).
     Whether ODPC registration and a DPIA, which the platform treats as
     gating financing only (SRC-034), are needed for the planner is part of
     the Kenyan lawyer's data-handling check (LP-P4). Review F-001, F-002,
@@ -351,9 +366,11 @@ analyst's recommendation and its trigger evidence, kept for the record:
   engineer) but do not remove it.
 - **Customer data and security-privacy:** farmer inputs (land size, money,
   county) go to Anthropic's Claude and are kept behind a private link,
-  due for deletion 30 days after the last visit, with no copy anywhere,
-  Anthropic's included, more than 31 days after it (Q-007, Q-010, SRC-017;
-  Q-058, Q-061, SRC-031, SRC-036); treated like other farmer information under
+  due for deletion 30 days after the last visit, with no platform copy
+  anywhere more than 31 days after it; Anthropic may keep what it receives
+  for 30 days normally, flagged items up to 2 years and copies required by
+  law longer, which the notice states (Q-007, Q-010, SRC-017; Q-058,
+  Q-061, SRC-031, SRC-037, SRC-039); treated like other farmer information under
   the privacy rules (Q-036, SRC-023).
 - **Compliance:** the warning's legal standing; reduced by Q-004 and Q-042
   (approved English wording, Swahili by a professional translator, both
@@ -385,8 +402,10 @@ Q-043, Q-044 (its read-back was done as Q-051 to Q-054), Q-055, Q-056 and
 Q-057 (SRC-030). PQ-58 was recorded as Q-058; komy then answered Q-058,
 Q-017 and Q-059 (SRC-031). PQ-60 was recorded as Q-060 and answered
 (SRC-035). Q-061 was recorded by the lead after requirements review pass
-003 and answered (SRC-036). No blocking question is open, recorded or
-proposed.
+003 and answered (SRC-036); after komy reopened Gate 2 on the evidence of
+SRC-037, it was re-answered (SRC-039). Q-064 (notice wording about
+Anthropic under a shorter arrangement) is proposed as non-blocking. No
+blocking question is open, recorded or proposed.
 
 ## Assumptions
 Proposed here as PA-01 to PA-03 and now recorded in MANIFEST.md as A-001

@@ -5,35 +5,55 @@
 > `Links` and `Verification` take comma-separated exact ids. Prose mentions do
 > not create edges.
 >
-> Status: **rework after requirements review pass 003** (`reviews/requirements-003.md`,
-> findings F-023 and F-024; F-001 to F-022 are closed). It includes
-> komy's answers of 2026-11-30 to Q-058 (b), Q-017 (a) and Q-059 (a), and
-> his validation of A-003 (receipt "1 b, 2 a, 3 a, 4 yes", SRC-031); his
-> answer to Q-060 (a, what counts as a "last visit"; receipt "Q-060 a,
-> push", SRC-035); and his answer to Q-061 (a, the 31-day promise covers
-> Anthropic's copy; receipt "Q-061 a, push", SRC-036). The assumptions
-> proposed as PA-01 to PA-03 are recorded in MANIFEST.md as A-001 to A-003
-> and are cited by those ids. **No blocking question is open, recorded or
-> proposed.** Open non-blocking: Q-014, Q-018, Q-024 to Q-028, Q-030.
+> Status: **rework after komy reopened Gate 2** (MANIFEST.md Invalidations,
+> 2026-11-30T23:01:18Z; requirements v004 invalidated; impact set BR-005,
+> BR-007, BR-009, FR-006, FR-011, RISK-009, RISK-010, VER-019, VER-020,
+> VER-028). Cause: the researcher's evidence SRC-037 shows that no
+> published Anthropic arrangement ends every kept copy within 31 days
+> (standard keeping 30 days; items flagged by Anthropic's automated safety
+> systems up to 2 years; copies the law requires with no stated end, even
+> with zero data retention). So LP-P7 under the earlier Q-061 answer (a)
+> could never be met. komy re-answered Q-061 (receipt "Reopen I-002
+> requirements, option A, push", SRC-039): the 31-day no-copy promise
+> covers the platform only (planner records, backups and recovery archive,
+> logs); the privacy notice states honestly that Anthropic normally keeps
+> what it receives for 30 days, may keep flagged items up to 2 years and
+> copies required by law longer; farmers give no name or phone; the lawyer
+> checks the wording. This rework changes only what follows from that
+> answer, plus SRC-038 (Anthropic's monthly spend limit) where it helps the
+> cap requirements; reviews 001 to 004 closed F-001 to F-024.
+> Earlier answers still included: Q-058 (b), Q-017 (a) and Q-059 (a), and
+> the validation of A-003 (receipt "1 b, 2 a, 3 a, 4 yes", SRC-031); Q-060
+> (a, what counts as a "last visit"; receipt "Q-060 a, push", SRC-035).
+> komy's first Q-061 answer (a, SRC-036) is superseded by SRC-039. The
+> assumptions proposed as PA-01 to PA-03 are recorded in MANIFEST.md as
+> A-001 to A-003 and are cited by those ids. **No blocking question is
+> open, recorded or proposed.** Open non-blocking: Q-014, Q-018, Q-024 to
+> Q-028, Q-030; Q-062 and Q-063 (Gate 3); proposed non-blocking: Q-064
+> (see "Open questions").
 > Every `Priority`, every RISK `Treatment`, `Likelihood` and `Impact`, and
 > every number marked "analyst proposal" is the analyst's proposal; komy
 > decides them at approval.
 >
 > **Deletion and backup limits, stated once** (Q-022, Q-038, Q-053, Q-056,
 > Q-058, Q-060, Q-061; SRC-020, SRC-023, SRC-029, SRC-030, SRC-031,
-> SRC-035, SRC-036). The plan is due for deletion 30 days after the
+> SRC-035, SRC-039). The plan is due for deletion 30 days after the
 > farmer's last visit (defined under "Last visit" below). The deletion
 > runs once a day, so the planner's live records remove it at the first
 > daily run after those 30 days, and never later than 31 days after the
-> last visit. **No copy of a plan exists anywhere, backups, the recovery
-> archive and Anthropic's copy included, more than 31 days after the
-> farmer's last visit** (Q-058 b, which keeps the Q-038 promise
-> "everything a farmer enters is gone within 31 days at most"; Q-061 a,
-> which puts Anthropic's copy inside the promise). Server logs may keep a
+> last visit. **No copy of a plan exists anywhere in the platform, its
+> planner records, backups, recovery archive and logs included, more than
+> 31 days after the farmer's last visit** (Q-058 b, which keeps the Q-038
+> promise "everything a farmer enters is gone within 31 days at most";
+> Q-061 as re-answered after SRC-037, SRC-039, which limits the promise to
+> the platform). Anthropic's copy is outside this promise and is stated
+> separately and honestly in the notice (see "Anthropic's copy, stated
+> once"). Server logs may keep a
 > planner visitor's internet address for at most 7 days, and never keep
 > his link or answers. "30 days" in Q-022, Q-053 and Q-060 (the "30-day
 > deletion clock") is when the plan becomes due for deletion. "31 days" in
-> Q-038, Q-058 and Q-061 is the latest moment any copy may still exist.
+> Q-038, Q-058 and Q-061 is the latest moment any copy in the platform may
+> still exist.
 > These do not conflict; every "30 days" and "31 days" in these
 > requirements is used in exactly these two senses. How backups meet the
 > 31 days (for example keeping planner data out of the shared backups, or
@@ -41,23 +61,47 @@
 > and its check (VER-019) are set here.
 >
 > **Anthropic's copy, stated once** (Q-017, Q-038, Q-061; SRC-031,
-> SRC-036; review F-024). Anthropic keeps each request the planner sends
-> to Claude (the farmer's answers and the checked numbers) and each reply
-> (the plan text) for its own keeping period. That copy is inside the
-> 31-day promise. So, as a launch condition: Anthropic's keeping period
-> for planner requests and replies, including any longer keeping Anthropic
-> reserves for some requests (for example for its own safety review), is
-> written into the signed processing terms (launch precondition LP-P7) and
-> ends no later than 31 days after the farmer's last visit. komy, as
-> data-owner, owns this condition; it is checked and recorded before
-> launch (VER-028, VER-019). A keeping period counted from each request
-> ends no later than the same period counted from the last visit,
-> provided the request is made no later than the last visit; whether every
-> request is (for example a final design prepared after the confirm step)
-> is a Gate 3 matter, and the check applies to whatever is chosen. If no
-> keeping period that fits is available in signed terms, LP-P7 is not met
-> and the planner does not go public (BR-009); changing the promise or the
-> AI service (CON-003) would need a new decision by komy.
+> SRC-037, SRC-039; review F-024, superseded in part by the Gate 2
+> reopen). Anthropic keeps each request the planner sends to Claude (the
+> farmer's answers and the checked numbers, never a name, phone number,
+> exact location, private link or internet address; FR-007) and each reply
+> (the plan text) for its own keeping period. That copy is **outside** the
+> platform's 31-day promise (Q-061, re-answered by komy after SRC-037,
+> SRC-039). What Anthropic publishes (SRC-037, retrieved 2026-11-30,
+> confidence medium): under standard keeping, requests and replies are kept
+> for 30 days; items flagged by Anthropic's automated trust and safety
+> systems may be kept for up to 2 years; copies the law requires are kept
+> with no stated end; and these exceptions apply "regardless of
+> arrangement", zero data retention included. No published page says the
+> customer is told when an item is flagged or held. So:
+> (1) Claude is used with its shortest keeping setting (Q-038); which
+> arrangement and setting that is, is decided at Gate 3 (DEC-001).
+> (2) The notice (FR-011) states Anthropic's keeping honestly, in komy's
+> words: Anthropic normally keeps what it receives for 30 days, may keep
+> flagged items for up to 2 years, and keeps copies required by law
+> longer. It never says that Anthropic's copy is gone within 31 days. The
+> statement must be true for the terms, keeping setting, model and
+> features production actually uses; whether the notice keeps the 30-day
+> wording if a shorter arrangement is used is Q-064.
+> (3) Farmers give no name or phone number (BR-005, FR-007), so what
+> Anthropic keeps carries none.
+> (4) The Kenyan lawyer checks the notice wording about Anthropic (LP-P4)
+> and the transfer of planner answers from Kenya to Anthropic under the
+> accepted terms (LP-P7). Anthropic's data processing addendum (DPA)
+> brings in the EU standard contractual clauses "to the extent required by
+> Applicable Data Protection Laws", with UK and Swiss addenda, but names no
+> Kenya-specific transfer mechanism (SRC-037).
+> (5) Anthropic's terms covering farmers' answers are accepted in writing
+> and recorded before launch (LP-P7, BR-009). SRC-037 shows that the DPA
+> is "incorporated into and forms part of" Anthropic's Commercial Terms,
+> with no separate signature step mentioned; Q-017's "signed processing
+> terms" is therefore read as "terms accepted in writing", by signature or
+> by accepting the Commercial Terms with their DPA (analyst reading; komy
+> may confirm at approval).
+> komy, as data-owner, owns LP-P7. What remains after these steps (flagged
+> or legally held copies kept up to 2 years or longer, the platform not
+> being told, and Anthropic possibly not keeping to its terms) is
+> RISK-015.
 >
 > **Last visit, stated once** (Q-022; Q-060 answered a by komy, SRC-035;
 > review F-018). The farmer's last visit is the latest time his
@@ -174,16 +218,26 @@
    SRC-031). The notice says so. Server logs may keep a planner visitor's internet address for at
    most 7 days, as for the blog and academy, and never keep his link or
    answers (Q-038, Q-056). Claude is used with its shortest keeping setting,
-   and the notice says so (Q-038). Anthropic's own copy is also gone no
-   later than 31 days after the last visit, through the signed terms
-   (Q-061, SRC-036; LP-P7; see "Anthropic's copy, stated once").
+   and the notice says so (Q-038). Anthropic's own copy is outside the
+   31-day promise: the notice says that Anthropic normally keeps what it
+   receives for 30 days, may keep flagged items for up to 2 years, and
+   keeps copies required by law longer (Q-061, SRC-037, SRC-039; see
+   "Anthropic's copy, stated once").
 10. komy pays the AI cost, capped at KES 25,000 a month (Q-012, raised at
     read-back, SRC-022). A plan starts only if it cannot push the month's
     spending past the cap; otherwise the planner pauses until next month
     with a polite message. komy sets the exchange rate by hand and checks it
     against the bill (Q-049, SRC-022, SRC-026). The month follows Kenya time
     (East Africa Time), as every day boundary in the platform does
-    (SRC-012, config/settings/base.py).
+    (SRC-012, config/settings/base.py). Anthropic's Console also offers a
+    monthly spend limit for the organization and for each workspace; when
+    it is reached, Anthropic refuses further requests until the limit is
+    raised or the month changes (SRC-038). That limit counts in US dollars
+    and Anthropic's months start at 00:00 UTC, and the documentation does
+    not say whether a request already running is cut off or how far spend
+    can pass the limit before it takes hold (SRC-038). So it can serve as a
+    second stop behind the planner's own check, not instead of it; whether
+    and at what level to set it is a Gate 3 matter.
 
 ## Exceptions and manual fallbacks
 - **Inputs too small or out of range** (the land or budget band cannot fit
@@ -299,7 +353,7 @@ be ruled out (retrieval note in each record).
 | Platform backups and point-in-time recovery archive (shared with the platform, Q-019; the platform's component list requires "backups_and_wal_archive", SRC-032; LP-1 asks for a Kenyan host with point-in-time recovery and LP-11 for a production restore drill, SRC-034) | copies of the above | no copy of a plan exists in any backup or recovery archive more than 31 days after the farmer's last visit (Q-058 b; keeps Q-038); restoring a backup does not reset a plan's last visit; the notice says so (FR-011). Because a plan may still be live up to 31 days after its last visit, a backup that holds planner data can in effect be kept only about one day, unless planner data is kept out of it or removed from it; how is decided at Gate 3 and Gate 4, without changing how the rest of the platform is backed up and restored (CON-001; RISK-014) | decided (Q-056, Q-058) |
 | Web-server and application logs (the platform's component list requires "application_logs", SRC-032) | the visitor's internet (IP) address | never the link or answers (Q-038); the visitor's internet address at most 7 days, as for the blog and academy (Q-056, SRC-030) | decided |
 | The platform's event log (append-only; entries kept 3 years and changed only by the retention run, SRC-033) | anything the planner writes to it | the planner writes no answer, plan text or link into it; follows from Q-038 ("everything a farmer enters is gone within 31 days at most"), since the event log keeps entries 3 years | decided (follows from Q-038) |
-| The AI provider (Anthropic's Claude, Q-007) | each request (the farmer's answers and the checked numbers) and each reply (the plan text), for Anthropic's own keeping period | no copy of a plan exists in Anthropic's keeping more than 31 days after the farmer's last visit (Q-061 a, SRC-036); Claude is used with its shortest keeping setting, and the notice says so (Q-038). Launch condition: the keeping period, its start point and any longer keeping Anthropic reserves are written into the signed terms (LP-P7) and fit within that limit; komy (data-owner) checks and records this before launch (VER-028, VER-019); otherwise the planner does not go public (BR-009). The period itself is not yet in any evidence record; it is read from the terms when they are signed | decided (Q-038, Q-061) |
+| The AI provider (Anthropic's Claude, Q-007) | each request (the farmer's answers and the checked numbers; never a name, phone number, exact location, private link or internet address, FR-007) and each reply (the plan text), for Anthropic's own keeping period | outside the platform's 31-day promise (Q-061, re-answered after SRC-037, SRC-039). Anthropic's published keeping: 30 days under standard keeping; flagged items up to 2 years; copies the law requires with no stated end, whatever the arrangement (SRC-037). Claude is used with its shortest keeping setting (Q-038). The notice states Anthropic's keeping honestly in komy's words (FR-011; "Anthropic's copy, stated once"). Launch condition: Anthropic's terms are accepted in writing and recorded, with the keeping setting production uses, and the Kenyan lawyer has checked the transfer from Kenya (LP-P7, VER-028); otherwise the planner does not go public (BR-009). What remains is RISK-015 | decided (Q-038, Q-061) |
 | Monthly counts (FR-010, FR-012, FR-014) | numbers only, nothing about any farmer | kept; holds no answers, link or address | decided (Q-023) |
 
 ## Approval preconditions
@@ -317,7 +371,8 @@ requirements.
 2. **Met.** Q-034 and Q-035 are answered (SRC-026, SRC-025).
 3. **Met.** Every recorded blocking question is answered: Q-043, Q-055
    and Q-056 (SRC-030); Q-058 and Q-059 (SRC-031); Q-060 (SRC-035);
-   Q-061 (SRC-036). No blocking question is proposed.
+   Q-061 (re-answered after the Gate 2 reopen, SRC-039). No blocking
+   question is proposed.
    Every row in "Kinds of number in a plan" and "Where planner data may
    sit" has a decided state; the equipment-counts row rests on the
    analyst's reading of Q-002, which komy may confirm at approval. The
@@ -325,8 +380,9 @@ requirements.
 4. **Met.** Q-058 (what the 31-day backup limit counts from) is answered:
    from the farmer's last visit, so no copy exists anywhere after 31 days
    (SRC-031). Q-017 is answered: the planner goes public only once the
-   platform's launch preconditions are met, including signed processing
-   terms with Anthropic (SRC-031; LP-P6, LP-P7, BR-009). Q-059 is answered:
+   platform's launch preconditions are met, including processing terms
+   with Anthropic (SRC-031; LP-P6, LP-P7, BR-009; "signed" read as
+   "accepted in writing", see "Anthropic's copy, stated once"). Q-059 is answered:
    every expert check is done before launch (SRC-031). A-003 is validated
    (SRC-031).
 5. **Met.** Q-060 (what counts as a "last visit") is answered a by komy
@@ -334,9 +390,15 @@ requirements.
    under "Last visit, stated once" word for word in substance, and the
    text cites it (review F-015, F-018, F-023).
 6. **Met.** Q-061 (whether the 31-day promise covers Anthropic's copy)
-   is answered a by komy (receipt "Q-061 a, push", SRC-036), and the text
-   is aligned to it ("Anthropic's copy, stated once", LP-P7, BR-005,
-   BR-009, FR-011, RISK-010; review F-024).
+   was first answered a (SRC-036). After SRC-037 showed that answer could
+   never be met, komy reopened Gate 2 and re-answered it: the promise
+   covers the platform only, and the notice states Anthropic's keeping
+   honestly (receipt "Reopen I-002 requirements, option A, push",
+   SRC-039). The text is aligned to the new answer ("Deletion and backup
+   limits, stated once", "Anthropic's copy, stated once", target process
+   step 9, "Where planner data may sit", LP-P7, BR-005, BR-007, BR-009,
+   FR-006, FR-011, RISK-009, RISK-010, new RISK-015, VER-019, VER-020,
+   VER-028).
 
 ## Launch preconditions
 The specialist checks are done before launch, not before the planning
@@ -345,8 +407,9 @@ each must be done and recorded before the planner goes public. Every one
 of them is a hard precondition: the planner does not go public with any
 check outstanding, and "approximate" labels appear only on test copies
 (Q-059, SRC-031). The planner also goes public only once the platform's
-own launch preconditions are met, including signed processing terms with
-Anthropic covering farmers' answers (Q-017, SRC-031; LP-P6, LP-P7). BR-009
+own launch preconditions are met, including processing terms with
+Anthropic covering farmers' answers, accepted in writing (Q-017, SRC-031,
+SRC-037; LP-P6, LP-P7). BR-009
 states the rule. Answers F-014, F-016 and F-017. Recording the
 specialists with `pex.sh specialist require` (required by: launch) is a
 lead action.
@@ -359,12 +422,14 @@ lead action.
 | LP-P4 | Checks the warning, the notice and the county note in English and Swahili, and the data handling, including the written exception for Claude handling answers outside Kenya. As part of the data-handling check, the lawyer also states whether ODPC registration (with the Office of the Data Protection Commissioner, Kenya's data regulator) and a DPIA (data protection impact assessment) are needed before the planner launches, given that the planner sends personal data abroad and that the platform's own build treats both as outside the build, gating financing only (SRC-034). If the lawyer says either is needed, whether it becomes a launch precondition is komy's decision | Kenyan lawyer | Q-004, Q-016, Q-036, Q-042, Q-043, Q-050; ODPC registration and DPIA: analyst reading of Q-016 (review pass 003 observation), komy may confirm at approval | VER-017, VER-020 |
 | LP-P5 | Reviews the medicine and dose texts in the NFR-006 test set | qualified Kenyan livestock officer or vet | Q-041 | VER-023 |
 | LP-P6 | The platform's own launch preconditions LP-1 to LP-11 (including LP-6a and LP-6b) are met and recorded, as the platform rule "No real farmer, party or personal data may enter any environment until the packet's launch phases are met" requires (SRC-009). SRC-034 quotes LP-1, LP-4, LP-5, LP-6a, LP-6b and LP-11. LP-2, LP-3 and LP-7 to LP-10 are in the same section of the platform's evidence file but are not quoted in any record yet; a record quoting them is still needed (see "Notes for the lead") | none (komy's own steps as platform owner) | Q-017, Q-036; SRC-034 for the quoted items | VER-028 |
-| LP-P7 | Processing terms with Anthropic that cover farmers' planner answers are signed and recorded. The terms state Anthropic's keeping period for planner requests and replies, what it counts from, and any longer keeping Anthropic reserves (for example for its own safety review); and komy's dated check records that this period ends no later than 31 days after the farmer's last visit for every request the planner makes, and that the production configuration uses the setting the terms name ("Anthropic's copy, stated once"). If no such period is available, LP-P7 is not met. The platform's LP-4 asks for processor terms only for the host, the ledger stores and the SMS aggregator (SRC-034), so these terms are an addition, not part of LP-4 | none (owner: komy as data-owner, who signs and checks) | Q-017 (SRC-031), Q-036, Q-061 (SRC-036) | VER-028, VER-019 |
+| LP-P7 | (a) Processing terms with Anthropic that cover farmers' planner answers are accepted in writing and recorded, naming the version and date accepted: by signature, or by accepting Anthropic's Commercial Terms, into which the DPA is incorporated by reference with no separate signature step (SRC-037). (b) komy's dated check records which keeping arrangement and setting production uses (the shortest available, Q-038), and that the notice's statement of Anthropic's keeping (normally 30 days, flagged items up to 2 years, copies required by law longer; FR-011) is true for those terms and for the setting, model and features production uses ("Anthropic's copy, stated once"). (c) The Kenyan lawyer's dated check of the transfer of planner answers from Kenya to Anthropic under the accepted terms is recorded; the DPA names the EU standard contractual clauses with UK and Swiss addenda and no Kenya-specific transfer mechanism (SRC-037). If the lawyer's check does not clear the transfer, LP-P7 is not met and what follows is komy's decision. The platform's LP-4 asks for processor terms only for the host, the ledger stores and the SMS aggregator (SRC-034), so these terms are an addition, not part of LP-4 | Kenyan lawyer for (c), the same lawyer as LP-P4; owner: komy as data-owner, who accepts the terms and does check (b) | Q-016, Q-017 (SRC-031), Q-036, Q-038, Q-061 (SRC-039); facts SRC-037 | VER-028, VER-019, VER-020 |
 
 LP-P5 is the analyst's reading of NFR-006's verification method, not a
-separate owner answer. LP-P6 and LP-P7 are not specialist checks, so they
-are not recorded with `pex.sh specialist require`; they are verified by
-VER-028.
+separate owner answer. LP-P6 is not a specialist check, so it is not
+recorded with `pex.sh specialist require`. LP-P7 is komy's own step except
+for its part (c), the lawyer's transfer check, which falls to the Kenyan
+lawyer already named for LP-P4 (Q-016: the lawyer checks the data
+handling); both are verified by VER-028.
 
 ## BR-001 - Every plan carries the non-responsibility warning
 Owning-gate: 2
@@ -426,19 +491,19 @@ Assumptions: none
 Dependencies: none
 Open-questions: none
 
-## BR-005 - Nothing identifying, county only, due for deletion 30 days after the last visit, no copy anywhere after 31
+## BR-005 - Nothing identifying, county only, due for deletion 30 days after the last visit, no platform copy after 31
 Owning-gate: 2
 Links: OUTCOME-001
-Statement: The planner never asks for a name or phone number; only the county, never the exact location, is used; a farmer's inputs and plans are kept only so he can return by a private link, and are due for deletion 30 days after his last visit to the plan (as defined under "Last visit, stated once") and removed at the first daily deletion run after the 30 days (never later than 31 days after the last visit); no copy of a plan exists anywhere, backups, the recovery archive and Anthropic's copy included, more than 31 days after the farmer's last visit, so Anthropic's keeping period for planner requests and replies fits within that limit and is written into the signed terms ("Anthropic's copy, stated once", LP-P7); server logs keep a visitor's internet address for at most 7 days and never his link or answers; the form has no free-text box, only fixed choices and numbers; a plan is never joined to a signed-in party's account (FR-013); komy sees only counts and totals, never an individual plan, in the back office, the admin pages or anywhere else the platform shows him, except that he may open a plan link a farmer himself chooses to send him for help, keeping no copy.
-Source: SRC-017 and SRC-027 (Q-003, Q-007, Q-010), SRC-020 and SRC-029 (Q-021, Q-022), SRC-021 and SRC-022 (Q-023), SRC-023 (Q-038, Q-048), SRC-030 (Q-056), SRC-031 (Q-058, A-003), SRC-035 (Q-060), SRC-036 (Q-061); review F-015, F-018, F-021, F-023, F-024
-Rationale: komy chose to keep as little about farmers as possible while allowing the two-step flow.
+Statement: The planner never asks for a name or phone number; only the county, never the exact location, is used; a farmer's inputs and plans are kept only so he can return by a private link, and are due for deletion 30 days after his last visit to the plan (as defined under "Last visit, stated once") and removed at the first daily deletion run after the 30 days (never later than 31 days after the last visit); no copy of a plan exists anywhere in the platform, its planner records, backups, recovery archive and logs included, more than 31 days after the farmer's last visit; Anthropic's copy is outside this promise and is stated honestly in the notice (FR-011, "Anthropic's copy, stated once"); server logs keep a visitor's internet address for at most 7 days and never his link or answers; the form has no free-text box, only fixed choices and numbers; a plan is never joined to a signed-in party's account (FR-013); komy sees only counts and totals, never an individual plan, in the back office, the admin pages or anywhere else the platform shows him, except that he may open a plan link a farmer himself chooses to send him for help, keeping no copy.
+Source: SRC-017 and SRC-027 (Q-003, Q-007, Q-010), SRC-020 and SRC-029 (Q-021, Q-022), SRC-021 and SRC-022 (Q-023), SRC-023 (Q-038, Q-048), SRC-030 (Q-056), SRC-031 (Q-058, A-003), SRC-035 (Q-060), SRC-039 (Q-061 re-answered after SRC-037; supersedes SRC-036); review F-015, F-018, F-021, F-023, F-024
+Rationale: komy chose to keep as little about farmers as possible while allowing the two-step flow; the 31-day promise covers only what the platform controls, because no Anthropic arrangement ends every kept copy within 31 days (SRC-037).
 Owner: data-owner
 Priority: must
 Consequence-of-omission: Farmer details would be kept or sent to the AI beyond what the data-owner allowed.
-Example: Given a made-up plan last visited at 10:00 on 1 March and a made-up daily deletion run at 02:00 each day (East Africa Time), when no one visits it again, then it is due for deletion at 10:00 on 31 March, the run at 02:00 on 1 April removes it from the planner's records and its link shows "expired", and from 10:00 on 1 April (31 days after the last visit) no copy of it exists anywhere, backups and Anthropic's copy included. Given the same plan, when a messaging app makes a link preview of it on 20 March, then its last visit stays 10:00 on 1 March.
-Acceptance-oracle: The planner's form has no free-text, name, phone or exact-location field; after any daily deletion run, no stored plan's last visit is more than 30 days before that run, so none is ever kept more than 31 days after its last visit (same limit as NFR-003); at any moment, no backup or recovery-archive copy holds a plan whose last visit is more than 31 days before that moment (VER-019); before launch, the signed Anthropic terms state a keeping period, and komy's recorded check shows it ends no later than 31 days after the last visit for every request the planner makes (LP-P7, VER-028, VER-019); only a visit as defined under "Last visit, stated once" changes a plan's last visit (VER-004); no log entry on planner pages holds a link or answer, and none holds a visitor's internet address older than 7 days; no planner record holds a party or account id (FR-013); the back office and admin pages show komy no individual plan (FR-013).
+Example: Given a made-up plan last visited at 10:00 on 1 March and a made-up daily deletion run at 02:00 each day (East Africa Time), when no one visits it again, then it is due for deletion at 10:00 on 31 March, the run at 02:00 on 1 April removes it from the planner's records and its link shows "expired", and from 10:00 on 1 April (31 days after the last visit) no copy of it exists anywhere in the platform, backups, the recovery archive and logs included. Given the same plan, when a messaging app makes a link preview of it on 20 March, then its last visit stays 10:00 on 1 March.
+Acceptance-oracle: The planner's form has no free-text, name, phone or exact-location field; after any daily deletion run, no stored plan's last visit is more than 30 days before that run, so none is ever kept more than 31 days after its last visit (same limit as NFR-003); at any moment, no backup or recovery-archive copy holds a plan whose last visit is more than 31 days before that moment (VER-019); Anthropic's copy is not part of this limit, and what the notice says about it is checked under FR-011 (VER-020); only a visit as defined under "Last visit, stated once" changes a plan's last visit (VER-004); no log entry on planner pages holds a link or answer, and none holds a visitor's internet address older than 7 days; no planner record holds a party or account id (FR-013); the back office and admin pages show komy no individual plan (FR-013).
 Assumptions: komy does not read planner records by direct database access (A-003, validated by komy, SRC-031).
-Dependencies: launch precondition LP-P7 (Anthropic's keeping period in the signed terms)
+Dependencies: none (Anthropic's copy is handled by FR-011 and LP-P7)
 Open-questions: none
 
 ## BR-006 - Free for farmers, AI cost capped at KES 25,000 a month
@@ -453,21 +518,21 @@ Consequence-of-omission: Uncapped cost from heavy use or misuse.
 Example: Given KES 25,000 of AI cost recorded in a month, when a farmer starts a new plan, then he sees the pause message and no AI request is made.
 Acceptance-oracle: In a test copy with a lowered made-up cap, no AI request is made when the recorded cost plus the most one plan can cost would pass the cap, the pause message shows, and the month's recorded cost never passes the cap.
 Assumptions: none
-Dependencies: none
+Dependencies: none. Anthropic's Console monthly spend limit (SRC-038) may add a second stop at Anthropic's side; it counts in US dollars on UTC months and does not replace this rule (see target process step 10).
 Open-questions: Q-024
 
 ## BR-007 - Planner answers fall under the platform's privacy rules
 Owning-gate: 2
 Links: OUTCOME-001
 Verification: VER-020
-Statement: Planner answers are treated like other farmer information under the platform's privacy rules: the farmer is given a notice before he submits, the planner has a stated lawful basis, the farmer's privacy rights apply through the platform's existing privacy contact, and a written exception to the platform's Kenya-only rule (SRC-032) allows Anthropic's Claude to handle the answers outside Kenya; the Kenyan lawyer checks the notice, the data handling and that exception before launch; and processing terms with Anthropic covering farmers' answers are signed before launch (LP-P7, BR-009).
-Source: SRC-023 (Q-016, Q-036, Q-037), SRC-026 (Q-050), SRC-031 (Q-017); review F-016
+Statement: Planner answers are treated like other farmer information under the platform's privacy rules: the farmer is given a notice before he submits, the planner has a stated lawful basis, the farmer's privacy rights apply through the platform's existing privacy contact, and a written exception to the platform's Kenya-only rule (SRC-032) allows Anthropic's Claude to handle the answers outside Kenya; the Kenyan lawyer checks the notice (including what it says about Anthropic's keeping), the data handling and that exception before launch; processing terms with Anthropic covering farmers' answers are accepted in writing before launch; and the lawyer checks the transfer of the answers from Kenya to Anthropic under those terms, since Anthropic's DPA names no Kenya-specific transfer mechanism (SRC-037; LP-P7, BR-009).
+Source: SRC-023 (Q-016, Q-036, Q-037), SRC-026 (Q-050), SRC-031 (Q-017), SRC-037 (DPA incorporated in the Commercial Terms; transfer clauses), SRC-039 (Q-061: the lawyer checks the wording); review F-016
 Rationale: komy chose the protective reading for a sensitive initiative: the link, the visitor's address and the answers together may point to one person.
 Owner: data-owner
 Priority: must
 Consequence-of-omission: Answers are kept and sent abroad with no notice, lawful basis or rights, and the platform's own Kenya-only rule is broken without a recorded exception (RISK-009).
 Example: Given the planner ready for launch, when the data-owner reviews the privacy records, then the notice text with its lawful basis and contact, and the written exception for Claude carrying the lawyer's check, are both recorded.
-Acceptance-oracle: Before launch, a written exception for Claude handling planner answers outside Kenya, carrying the Kenyan lawyer's check, is recorded; the approved notice (FR-011) names the lawful basis and the platform's existing privacy contact; the lawyer's check of the notice and the data handling is recorded; and the signed processing terms with Anthropic covering farmers' answers are recorded (LP-P7, VER-028).
+Acceptance-oracle: Before launch, a written exception for Claude handling planner answers outside Kenya, carrying the Kenyan lawyer's check, is recorded; the approved notice (FR-011) names the lawful basis and the platform's existing privacy contact; the lawyer's check of the notice and the data handling is recorded; the processing terms with Anthropic covering farmers' answers, accepted in writing, are recorded with their version and date; and the lawyer's check of the transfer of planner answers from Kenya to Anthropic under those terms is recorded (LP-P7, VER-028).
 Assumptions: none
 Dependencies: launch preconditions LP-P4 and LP-P7
 Open-questions: none. How a farmer with no name on file shows that a plan is his when he makes a rights request is a Gate 3 design matter, not an open business question.
@@ -492,14 +557,14 @@ Open-questions: none. The note's exact wording is approved with the warning befo
 Owning-gate: 2
 Links: OUTCOME-001
 Verification: VER-028
-Statement: No real farmer's answers reach the planner, and the planner is not reachable by the public in production, until every launch precondition LP-P1 to LP-P7 is met and recorded: every expert check (the livestock officer or vet, the fundi or quantity surveyor, the professional translator and the Kenyan lawyer) is done, the platform's own launch preconditions LP-1 to LP-11 are met, and processing terms with Anthropic covering farmers' answers are signed, with a keeping period that ends within 31 days of the farmer's last visit (Q-061). No unchecked rule set and no "approximate" label is ever used in production; those labels are for test copies only.
-Source: SRC-031 (Q-017, Q-059); SRC-036 (Q-061); SRC-009 (platform rule "No real farmer, party or personal data may enter any environment until the packet's launch phases are met"); SRC-034 (LP-1 to LP-11); SRC-026 (Q-050); review F-016, F-017
-Rationale: komy chose to launch only when the platform's privacy steps and every expert check are done, so real farmers never get unchecked numbers and their answers never go to an outside service without signed terms.
+Statement: No real farmer's answers reach the planner, and the planner is not reachable by the public in production, until every launch precondition LP-P1 to LP-P7 is met and recorded: every expert check (the livestock officer or vet, the fundi or quantity surveyor, the professional translator and the Kenyan lawyer) is done, the platform's own launch preconditions LP-1 to LP-11 are met, and processing terms with Anthropic covering farmers' answers are accepted in writing, the Kenyan lawyer has checked the transfer of answers from Kenya under them, and komy has checked that the notice's statement of Anthropic's keeping is true for the terms and the setting production uses (LP-P7; Q-061). No unchecked rule set and no "approximate" label is ever used in production; those labels are for test copies only.
+Source: SRC-031 (Q-017, Q-059); SRC-039 (Q-061, re-answered; supersedes SRC-036); SRC-037 (how Anthropic's terms are accepted, transfer clauses); SRC-009 (platform rule "No real farmer, party or personal data may enter any environment until the packet's launch phases are met"); SRC-034 (LP-1 to LP-11); SRC-026 (Q-050); review F-016, F-017
+Rationale: komy chose to launch only when the platform's privacy steps and every expert check are done, so real farmers never get unchecked numbers and their answers never go to an outside service without accepted terms.
 Owner: sponsor
 Priority: must
 Consequence-of-omission: The planner could go public with unchecked materials or flock numbers, or send real farmers' answers abroad before the platform's own privacy preconditions and terms with Anthropic exist, contrary to a recorded platform rule.
 Example: Given every check done except the fundi's check of the budget-to-birds table, when komy asks to open the planner to the public, then the launch record shows LP-P2 outstanding and the planner stays closed to the public.
-Acceptance-oracle: At the moment the planner first becomes reachable by the public in production, a record exists for each of LP-P1 to LP-P7 showing it done (with the specialist's or komy's check and date, the platform's LP-1 to LP-11 records, and the signed Anthropic terms with komy's keeping-period check); no rule set in the production configuration lacks its named check; and no production page or plan can show an "approximate" label.
+Acceptance-oracle: At the moment the planner first becomes reachable by the public in production, a record exists for each of LP-P1 to LP-P7 showing it done (with the specialist's or komy's check and date, the platform's LP-1 to LP-11 records, the accepted Anthropic terms with their version and date, komy's check that the notice's statement of Anthropic's keeping is true for them and for the production setting, and the lawyer's transfer check); no rule set in the production configuration lacks its named check; and no production page or plan can show an "approximate" label.
 Assumptions: none
 Dependencies: launch preconditions LP-P1 to LP-P7
 Open-questions: none
@@ -588,9 +653,9 @@ Open-questions: none
 Owning-gate: 2
 Links: BR-005
 Verification: VER-006
-Statement: Each farmer's inputs, plans, AI text and private link become due for deletion 30 days after the farmer's last visit to his plan (as defined under "Last visit, stated once"), and are removed from the planner's own records at the first daily deletion run after that, never later than 31 days after the last visit. Every other place planner data may sit is listed under "Where planner data may sit", each with its own limit: no copy of a plan exists in any backup or recovery archive more than 31 days after the farmer's last visit, and restoring a backup never resets a plan's last visit; server logs never keep the link or answers, and keep a planner visitor's internet address for at most 7 days; the planner writes no answer, plan text or link into the platform's event log; Claude is used with its shortest keeping setting, and Anthropic's copy is gone no later than 31 days after the last visit through the signed terms (LP-P7). "Every store" means the places in that list, no fewer.
-Source: SRC-017 and SRC-027 (Q-003, Q-010), SRC-020 and SRC-029 (Q-022, Q-053), SRC-023 (Q-038), SRC-030 (Q-056), SRC-031 (Q-058), SRC-035 (Q-060), SRC-036 (Q-061); review F-015, F-018, F-024
-Rationale: komy allowed keeping only for the return visit, and promised that everything a farmer enters is gone within 31 days at most (Q-038, kept by Q-058).
+Statement: Each farmer's inputs, plans, AI text and private link become due for deletion 30 days after the farmer's last visit to his plan (as defined under "Last visit, stated once"), and are removed from the planner's own records at the first daily deletion run after that, never later than 31 days after the last visit. Every other place planner data may sit is listed under "Where planner data may sit", each with its own limit: no copy of a plan exists in any backup or recovery archive more than 31 days after the farmer's last visit, and restoring a backup never resets a plan's last visit; server logs never keep the link or answers, and keep a planner visitor's internet address for at most 7 days; the planner writes no answer, plan text or link into the platform's event log; Claude is used with its shortest keeping setting, and Anthropic's copy, which is outside the 31-day limit, is stated honestly in the notice (FR-011, "Anthropic's copy, stated once"). "Every store" means the platform's places in that list, no fewer; the AI provider row has its own limit.
+Source: SRC-017 and SRC-027 (Q-003, Q-010), SRC-020 and SRC-029 (Q-022, Q-053), SRC-023 (Q-038), SRC-030 (Q-056), SRC-031 (Q-058), SRC-035 (Q-060), SRC-039 (Q-061 re-answered after SRC-037; supersedes SRC-036); review F-015, F-018, F-024
+Rationale: komy allowed keeping only for the return visit, and promised that everything a farmer enters is gone from the platform within 31 days at most (Q-038, kept by Q-058; limited to the platform by Q-061, SRC-039).
 Owner: data-owner
 Priority: must
 Consequence-of-omission: Farmer inputs are kept longer than allowed, or the notice's promise is untrue because a backup still holds them.
@@ -629,7 +694,7 @@ Consequence-of-omission: Costs exceed what komy agreed to pay.
 Example: Given a made-up cap of KES 100, a made-up most-per-request cost of KES 10 and recorded cost of KES 95 on 20 June, when a farmer starts a plan, then he sees the pause message and no request is made; at 00:00 East Africa Time on 1 July planning resumes.
 Acceptance-oracle: On a test copy with a lowered made-up cap, no request is made that could take the month past the cap, the recorded month's cost never passes the cap, each cost is stored with the rate used, and requests resume at the month change in East Africa Time.
 Assumptions: none
-Dependencies: none
+Dependencies: none. Anthropic's own spend limit, if set, refuses requests once reached (HTTP 400 for a limit komy sets, HTTP 429 at the account tier's cap; SRC-038); the planner treats such a refusal like any failed AI request (FR-003 busy message), and its own KES check still decides when to pause.
 Open-questions: Q-024
 
 ## FR-009 - Plain message when inputs do not fit
@@ -668,17 +733,17 @@ Open-questions: none
 Owning-gate: 2
 Links: BR-005
 Verification: VER-020
-Statement: On the planner page, before the submit button, and readable without sign-in, a short notice in English and Swahili tells the farmer: what is kept (his answers and plans), for how long (until 30 days after his last visit, removed by the daily run within 31 days at most), that no copy is kept anywhere, backups and Anthropic's copy included, more than 31 days after his last visit, what counts as a visit (opening his plan through his link; anyone he forwards the link to also keeps it alive), that server logs keep his internet address for at most 7 days, that his answers go to Anthropic's Claude, an outside AI service that may handle them outside Kenya, used with its shortest keeping setting, and how long Anthropic keeps them, as written in the signed terms (LP-P7), which ends within the same 31 days, the lawful basis, his privacy rights, and the platform's existing privacy contact. The existing terms page needs sign-in (SRC-012), so this notice is on the planner page itself. The professional translator writes the Swahili notice and the Kenyan lawyer checks it in both languages before launch.
-Source: review F-001, F-015, F-018, F-024; SRC-012, SRC-017 and SRC-027 (Q-007, Q-010), SRC-020 and SRC-029 (Q-022), SRC-023 (Q-016, Q-036, Q-037, Q-038), SRC-025 (Q-015), SRC-030 (Q-056, Q-057), SRC-031 (Q-058), SRC-035 (Q-060), SRC-036 (Q-061)
+Statement: On the planner page, before the submit button, and readable without sign-in, a short notice in English and Swahili tells the farmer: what is kept (his answers and plans), for how long (until 30 days after his last visit, removed by the daily run within 31 days at most), that the platform keeps no copy anywhere, backups, the recovery archive and logs included, more than 31 days after his last visit, what counts as a visit (opening his plan through his link; anyone he forwards the link to also keeps it alive), that server logs keep his internet address for at most 7 days, that his answers go to Anthropic's Claude, an outside AI service that may handle them outside Kenya, used with its shortest keeping setting, that he is asked for no name or phone number, and, stated honestly and separately from the 31-day promise, that Anthropic normally keeps what it receives for 30 days, may keep items its safety systems flag for up to 2 years, and keeps copies required by law longer, the lawful basis, his privacy rights, and the platform's existing privacy contact. The notice never says that Anthropic's copy is gone within 31 days. The existing terms page needs sign-in (SRC-012), so this notice is on the planner page itself. The professional translator writes the Swahili notice and the Kenyan lawyer checks it, including the wording about Anthropic, in both languages before launch.
+Source: review F-001, F-015, F-018, F-024; SRC-012, SRC-017 and SRC-027 (Q-007, Q-010), SRC-020 and SRC-029 (Q-022), SRC-023 (Q-016, Q-036, Q-037, Q-038), SRC-025 (Q-015), SRC-030 (Q-056, Q-057), SRC-031 (Q-058), SRC-035 (Q-060), SRC-039 (Q-061 re-answered: the notice wording about Anthropic; supersedes SRC-036), SRC-037 (Anthropic's published keeping)
 Rationale: A visitor who is not signed in has no other way to learn that his answers are kept and sent to an outside AI service.
 Owner: data-owner
 Priority: must
 Consequence-of-omission: Farmers' answers are kept and sent abroad without them being told; the main compliance exposure of the initiative (F-001).
-Example: Given a visitor not signed in, when he opens the planner form, then above the submit button he reads that his answers are kept until 30 days after his last visit, that no copy, backups and Anthropic's copy included, is kept more than 31 days after his last visit, that they go to Anthropic's Claude and for how long Anthropic keeps them, and the platform's privacy contact.
-Acceptance-oracle: A client with no session sees, before the submit button, the approved notice text word for word in English and in Swahili, naming what is kept, the 30-day due-for-deletion point, that no copy anywhere, backups and Anthropic's copy included, is kept more than 31 days after the last visit, what counts as a visit, the 7-day limit for internet addresses in logs, Anthropic's Claude and its keeping period, the lawful basis, the farmer's rights and the platform's existing privacy contact; the keeping period the notice states for Anthropic equals the period in the signed terms (LP-P7) and ends within 31 days of the last visit; the translator's Swahili text and the lawyer's check of the notice in both languages are recorded before launch.
+Example: Given a visitor not signed in, when he opens the planner form, then above the submit button he reads that his answers are kept until 30 days after his last visit, that the platform keeps no copy, backups included, more than 31 days after his last visit, that they go to Anthropic's Claude, which normally keeps what it receives for 30 days, may keep flagged items for up to 2 years and keeps copies required by law longer, and the platform's privacy contact.
+Acceptance-oracle: A client with no session sees, before the submit button, the approved notice text word for word in English and in Swahili, naming what is kept, the 30-day due-for-deletion point, that the platform keeps no copy anywhere, backups, the recovery archive and logs included, more than 31 days after the last visit, what counts as a visit, the 7-day limit for internet addresses in logs, Anthropic's Claude, that no name or phone number is asked, Anthropic's normal 30-day keeping, its keeping of flagged items for up to 2 years and of copies required by law for longer, the lawful basis, the farmer's rights and the platform's existing privacy contact; no sentence of the notice says or implies that Anthropic's copy is gone within 31 days; komy's dated check that the statement about Anthropic is true for the accepted terms and the setting production uses is recorded (LP-P7); the translator's Swahili text and the lawyer's check of the notice in both languages, including the wording about Anthropic, are recorded before launch.
 Assumptions: none
-Dependencies: launch preconditions LP-P3, LP-P4 and LP-P7 (the notice states the keeping period written in the signed Anthropic terms)
-Open-questions: none
+Dependencies: launch preconditions LP-P3, LP-P4 and LP-P7 (the statement about Anthropic must be true for the accepted terms and the production setting)
+Open-questions: Q-064 (non-blocking: the wording about Anthropic if Gate 3 chooses an arrangement that normally keeps less than 30 days)
 
 ## FR-012 - Withheld plans are counted and a high share alerts komy
 Owning-gate: 2
@@ -981,18 +1046,18 @@ Verification: VER-020
 Statement: Planner answers, with the private link and the visitor's internet address, may count as personal data. They go to an outside AI service that may handle them outside Kenya, while the platform's own component check fails any component that stores or processes personal data outside Kenya (SRC-032). No notice existed for a visitor who is not signed in (SRC-012). komy decided to treat the answers like other farmer information (Q-036).
 Likelihood: medium
 Impact: high
-Treatment: proposed reduce: answers under the platform's privacy rules with a written, lawyer-checked exception for Claude outside Kenya (BR-007, Q-036), the notice before submit with the platform's privacy contact (FR-011, Q-037), the Kenyan lawyer checks the data handling before launch (Q-016, Q-050), and the planner goes public only once the platform's launch preconditions are met and processing terms with Anthropic, including a keeping period that ends within 31 days of the last visit, are signed (BR-009, Q-017, Q-061, LP-P6, LP-P7); the lawyer also says whether ODPC registration and a DPIA are needed before launch (LP-P4); acceptance is the risk-owner's decision
+Treatment: proposed reduce: answers under the platform's privacy rules with a written, lawyer-checked exception for Claude outside Kenya (BR-007, Q-036), the notice before submit with the platform's privacy contact (FR-011, Q-037), the Kenyan lawyer checks the data handling before launch (Q-016, Q-050), and the planner goes public only once the platform's launch preconditions are met, processing terms with Anthropic are accepted in writing, and the lawyer has checked the transfer of answers from Kenya under them, since Anthropic's DPA names the EU standard contractual clauses with UK and Swiss addenda and no Kenya-specific transfer mechanism (BR-009, Q-017, LP-P6, LP-P7; SRC-037); the notice states Anthropic's keeping honestly (FR-011, Q-061, SRC-039); the lawyer also says whether ODPC registration and a DPIA are needed before launch (LP-P4); Anthropic's longer keeping of flagged or legally held copies is RISK-015; acceptance is the risk-owner's decision
 Acceptance-owner: risk-owner
 Residual: yes
 
-## RISK-010 - Copies of planner data outlive the 31-day promise
+## RISK-010 - Platform copies of planner data outlive the 31-day promise
 Owning-gate: 2
 Links: BR-005, FR-006
-Verification: VER-019, VER-028
-Statement: Backups, logs holding link addresses or visitor addresses, or Anthropic's own copy keep planner data after the planner's records are deleted, so the promise to farmers that no copy exists anywhere more than 31 days after the last visit is not true.
+Verification: VER-019
+Statement: Backups, the recovery archive, or logs holding link addresses or visitor addresses keep planner data after the planner's records are deleted, so the promise to farmers that the platform keeps no copy anywhere more than 31 days after the last visit is not true. (Anthropic's copy is outside the promise since Q-061 was re-answered, SRC-039; its longer keeping is RISK-015.)
 Likelihood: high
 Impact: medium
-Treatment: proposed reduce: every place is named (see "Where planner data may sit") with its limit from Q-038, Q-056 and Q-058: planner records removed within 31 days of the last visit, no copy anywhere, backups and the recovery archive included, more than 31 days after the last visit, restoring a backup never resets the clock, logs never keep the link or answers and keep a visitor's internet address at most 7 days, Claude on its shortest keeping setting, and the notice states each limit (FR-011); only a visit as defined under "Last visit, stated once" moves the clock, so link previews cannot keep a plan alive (FR-004); Anthropic's keeping period is written into the signed terms and checked by komy before launch to end within 31 days of the last visit, or the planner does not go public (Q-061, LP-P7, BR-009); what remains is that Anthropic might not keep to its signed terms, which the platform cannot check from outside; acceptance is the risk-owner's decision
+Treatment: proposed reduce: every place is named (see "Where planner data may sit") with its limit from Q-038, Q-056 and Q-058: planner records removed within 31 days of the last visit, no copy anywhere, backups and the recovery archive included, more than 31 days after the last visit, restoring a backup never resets the clock, logs never keep the link or answers and keep a visitor's internet address at most 7 days, Claude on its shortest keeping setting, and the notice states each limit (FR-011); only a visit as defined under "Last visit, stated once" moves the clock, so link previews cannot keep a plan alive (FR-004); how backups and the recovery archive meet the limit is decided at Gate 3 and Gate 4 and checked by VER-019 (RISK-014); acceptance is the risk-owner's decision
 Acceptance-owner: risk-owner
 Residual: yes
 
@@ -1037,6 +1102,17 @@ Statement: Because no copy of a plan may exist more than 31 days after the last 
 Likelihood: medium
 Impact: low
 Treatment: proposed accept with reduce: a farmer whose plan is lost starts again, as when a link is lost (Q-026); the design must meet the 31-day limit without changing how the rest of the platform is backed up and restored (CON-001), decided at Gate 3 and Gate 4; acceptance is the risk-owner's decision
+Acceptance-owner: risk-owner
+Residual: yes
+
+## RISK-015 - Anthropic keeps flagged or legally held planner copies up to 2 years or longer
+Owning-gate: 2
+Links: FR-011, FR-007, BR-007
+Verification: VER-007, VER-020, VER-028
+Statement: Anthropic may keep a planner request (the farmer's answers and the checked numbers) and its reply (the plan text) for up to 2 years if its automated trust and safety systems flag it, and with no stated end where the law requires, whatever arrangement is used, zero data retention included (SRC-037). No published page says the customer is told when this happens, so neither komy nor the farmer would know which plans are kept, and the platform cannot check from outside that Anthropic keeps to its terms. These copies sit abroad, outside the platform's 31-day promise (Q-061, SRC-039). Likelihood is proposed low because SRC-037 does not say how often flagging happens and plans are ordinary farm texts; impact is proposed medium because the copies hold land size, budget band, county and the other fixed-choice answers, never a name, phone number, exact location, private link or internet address, but are kept abroad far longer than the platform's own promise.
+Likelihood: low
+Impact: medium
+Treatment: proposed accept with reduce: only the allowed fields are sent, never a name, phone number, exact location, link or internet address (FR-007, CON-003); Claude is used with its shortest keeping setting (Q-038); the notice tells the farmer honestly before he submits that Anthropic normally keeps what it receives for 30 days, may keep flagged items up to 2 years and keeps copies required by law longer, and the lawyer checks that wording (FR-011, LP-P4, Q-061); terms are accepted in writing and the lawyer checks the transfer from Kenya before launch (LP-P7, BR-007); acceptance is the risk-owner's decision
 Acceptance-owner: risk-owner
 Residual: yes
 
@@ -1150,13 +1226,13 @@ Evidence-owner: tester (building team)
 
 ## VER-019 - Every place planner data may sit meets its limit
 Owning-gate: 2
-Method: inspection of each row of "Where planner data may sit" against its decided limit (how backups and the recovery archive meet "no copy of a plan more than 31 days after the last visit", log contents searched for made-up link addresses and answers, the log keeping period for visitor internet addresses at most 7 days; for the AI provider, that the keeping period and start point in the signed LP-P7 terms, including any longer keeping Anthropic reserves, end no later than 31 days after the last visit for every request the planner makes, and that the production configuration uses the setting the terms name); plus automated tests on a test copy with a moved clock: after made-up plans pass their limit, search every backup and recovery point available on the test copy and confirm that none holds a plan whose last visit is more than 31 days before the moment of the search; restore the oldest available backup and confirm restored plans keep their last visit and are removed by the next daily run if past 30 days; and search test-copy logs for made-up link addresses and answers after a run. How backups meet the limit is chosen at Gate 3 and Gate 4; this check applies to whatever is chosen
+Method: inspection of each row of "Where planner data may sit" against its decided limit (how backups and the recovery archive meet "no copy of a plan more than 31 days after the last visit", log contents searched for made-up link addresses and answers, the log keeping period for visitor internet addresses at most 7 days; for the AI provider, which is outside the 31-day limit (Q-061, SRC-039), that the production configuration uses the keeping setting recorded under LP-P7 and that only the allowed fields are sent, as VER-007 also tests); plus automated tests on a test copy with a moved clock: after made-up plans pass their limit, search every backup and recovery point available on the test copy and confirm that none holds a plan whose last visit is more than 31 days before the moment of the search; restore the oldest available backup and confirm restored plans keep their last visit and are removed by the next daily run if past 30 days; and search test-copy logs for made-up link addresses and answers after a run. How backups meet the limit is chosen at Gate 3 and Gate 4; this check applies to whatever is chosen
 Environment: test copy with made-up data and its own backups, and the production configuration description (no farmer data)
 Evidence-owner: data-owner; tester (building team) for the automated tests
 
 ## VER-020 - Notice shown before submit and data-protection position recorded
 Owning-gate: 2
-Method: automated test: a client with no session opens the planner form and finds the approved notice text, in English and Swahili, before the submit button; inspection: the written exception for Claude outside Kenya and the lawyer's check of the notice and data handling (including the lawyer's statement on ODPC registration and a DPIA) are recorded before launch, and the Anthropic keeping period the notice states equals the one in the signed terms (Q-016, Q-036, Q-061; LP-P4, LP-P7)
+Method: automated test: a client with no session opens the planner form and finds the approved notice text, in English and Swahili, before the submit button; inspection: the written exception for Claude outside Kenya and the lawyer's check of the notice and data handling (including the lawyer's statement on ODPC registration and a DPIA) are recorded before launch; the notice states Anthropic's normal 30-day keeping, its keeping of flagged items for up to 2 years and of copies required by law for longer, and nowhere says Anthropic's copy is gone within 31 days; komy's dated check that this statement is true for the accepted terms and the production setting, and the lawyer's check of that wording and of the transfer from Kenya, are recorded (Q-016, Q-036, Q-061; LP-P4, LP-P7; SRC-037, SRC-039)
 Environment: test copy with made-up data; document review
 Evidence-owner: tester (building team); inspection by data-owner
 
@@ -1204,7 +1280,7 @@ Evidence-owner: tester (building team); inspection by product-owner
 
 ## VER-028 - Every launch precondition is recorded before the planner goes public
 Owning-gate: 2
-Method: inspection before the planner is first made reachable by the public in production: a dated record exists for each of LP-P1 to LP-P7 (the vet's or livestock officer's and the fundi's or quantity surveyor's checks with komy's approval, the translator's texts, the lawyer's checks, the NFR-006 test-set review, the platform's LP-1 to LP-11 records, and the signed processing terms with Anthropic covering farmers' answers, with komy's dated check that the keeping period in them ends no later than 31 days after the last visit); the production configuration has no rule set marked unchecked and cannot show an "approximate" label (Q-017, Q-059, Q-061; BR-009)
+Method: inspection before the planner is first made reachable by the public in production: a dated record exists for each of LP-P1 to LP-P7 (the vet's or livestock officer's and the fundi's or quantity surveyor's checks with komy's approval, the translator's texts, the lawyer's checks, the NFR-006 test-set review, the platform's LP-1 to LP-11 records, and for LP-P7 the processing terms with Anthropic covering farmers' answers, accepted in writing, with their version and date, the keeping setting production uses, komy's dated check that the notice's statement of Anthropic's keeping is true for them, and the Kenyan lawyer's dated check of the transfer from Kenya); the production configuration has no rule set marked unchecked and cannot show an "approximate" label (Q-017, Q-059, Q-061; BR-009)
 Environment: not applicable: review of launch records and the production configuration description (no farmer data)
 Evidence-owner: sponsor; data-owner for LP-P7
 
@@ -1252,11 +1328,33 @@ LP-P1 grows for 1, 2 and 3; the NFR-006 test set covers texts for the new
 choices; the notice (FR-011) already covers "his answers".
 
 ## Open questions
-No question is proposed in this rework. Recorded open questions, not
-repeated here: Q-014, Q-018, Q-024 to Q-028, Q-030 (all non-blocking).
+One non-blocking question is proposed in this rework (Q-064, below).
+Recorded open questions, not repeated here: Q-014, Q-018, Q-024 to Q-028,
+Q-030 (all non-blocking); Q-062 and Q-063 (Gate 3, non-blocking).
 Q-017, Q-058 and Q-059 are answered (SRC-031); Q-060 (proposed as PQ-60)
-is answered (SRC-035); Q-061 is answered (SRC-036). No blocking question
-is open.
+is answered (SRC-035); Q-061 is re-answered after the Gate 2 reopen
+(SRC-039; the earlier answer, SRC-036, is superseded). No blocking
+question is open.
+
+### Q-064 - Notice wording about Anthropic under a shorter arrangement
+- Class: non-blocking
+- Gate: 3
+- Question: komy's Q-061 answer has the notice say that Anthropic
+  "normally keeps what it receives for 30 days". If Gate 3 chooses an
+  arrangement under which Anthropic normally keeps less (for example zero
+  data retention, DEC-001 Option B; SRC-037), should the notice (a) state
+  the shorter normal period of that arrangement, still with the flagged
+  (up to 2 years) and legal (longer) exceptions, or (b) keep the 30-day
+  wording as an upper limit?
+- Why it matters: FR-011 and LP-P7 require the statement to be true for
+  the terms and setting production uses; (b) overstates the normal keeping
+  but needs no rewrite if the arrangement changes; (a) is exact but must
+  be rewritten, retranslated and rechecked by the lawyer if it changes.
+- Example answers: (a) state the shorter period; (b) keep "normally 30
+  days".
+- Answer owner: data-owner (komy)
+- Due by: before the DEC-001 decision; only matters if DEC-001 Option B
+  (or another arrangement keeping less than 30 days) is chosen.
 
 ## Answered since review pass 001
 For the record; the answers are in MANIFEST.md and the sources in
@@ -1319,11 +1417,46 @@ source register); LP-P4 names ODPC registration and the DPIA in the
 lawyer's data-handling check (analyst reading of Q-016); LP-P6 says which
 platform items SRC-034 quotes and which still need a record.
 
+## Answered since the Gate 2 reopen
+komy reopened Gate 2 on 2026-11-30 after SRC-037 and re-answered Q-061
+(receipt "Reopen I-002 requirements, option A, push", SRC-039). "push" is
+an instruction to save work, not part of the answer.
+
+| Proposed as | Recorded as | Finding | Where it now lands |
+| --- | --- | --- | --- |
+| lead's re-ask after SRC-037 | Q-061 (re-answered: option A, platform-only promise, honest notice) | Invalidations row 2026-11-30T23:01:18Z | status note, "Deletion and backup limits, stated once", "Anthropic's copy, stated once", target process step 9, "Where planner data may sit" (AI provider row), approval preconditions 4 and 6, "Launch preconditions" intro and LP-P7, BR-005, BR-007, BR-009, FR-006, FR-011, RISK-009, RISK-010, new RISK-015, VER-019, VER-020, VER-028; glossary "Notice", "Launch precondition", "Flagged item"; AI provider and legal reviewer rows of the stakeholder map; brief conflicts 12 and 15 and profile recommendation |
+| none (evidence SRC-038) | none | none | target process step 10, BR-006 and FR-008 dependencies (Anthropic's monthly spend limit as a possible second stop) |
+
 ## Notes for the lead (outside the drafts)
-- **Who checks Anthropic's keeping period:** SRC-036 notes that the Q-061
-  answer does not say who performs the pre-launch check. These drafts give
-  it to komy as data-owner, who already owns LP-P7 (Q-017 rework). Put
-  this in komy's approval brief so he can confirm or change it.
+- **SRC-039 must be on file before the freeze:** these drafts cite
+  SRC-039 (komy's re-answer to Q-061) as the receipt for the reopen. The
+  researcher was writing it at the time of this rework; its source
+  register row in `01-stakeholders.md` is written from MANIFEST.md Q-061
+  and should be checked against the record once it exists.
+- **Who checks the notice against Anthropic's terms (LP-P7 b):** komy's
+  re-answer does not say. These drafts keep it with komy as data-owner,
+  who already owns LP-P7, and give the transfer check (LP-P7 c) to the
+  Kenyan lawyer named in LP-P4, as Q-016 gives the lawyer the data
+  handling. Put both in komy's approval brief so he can confirm or change
+  them.
+- **"Signed" read as "accepted in writing" (Q-017):** SRC-037 shows
+  Anthropic's DPA is part of its Commercial Terms by reference, with no
+  signature step mentioned. The drafts read Q-017's "signed processing
+  terms" as terms accepted in writing (signature or online acceptance).
+  komy may confirm at approval.
+- **Downstream drafts still say Anthropic's copy is within 31 days:**
+  `03-options.md` and DEC-001 (title, problem and recommendation) are
+  built on the superseded Q-061 answer; they are outside the analyst's
+  write paths. The designer and lead need to rework them after this
+  freeze. SRC-037 also notes that Covered Models (Fable 5.x, Mythos 5.x)
+  require 30-day keeping and that some features keep longer (Files API
+  until deleted), which matters for DEC-001 and for keeping the notice
+  true (LP-P7 b).
+- **Trace check fails on template files:** `pex.sh trace I-002 --stage
+  requirements` reports placeholder ids in `05-data-and-risk.md`,
+  `06-delivery-map.md` and `07-execution-handoff.md` (unfilled templates,
+  outside the analyst's write paths); the requirements files themselves
+  pass `verify-requirements.sh`.
 - **Platform items not yet quoted (LP-P6):** SRC-034 quotes LP-1, LP-4,
   LP-5, LP-6a, LP-6b and LP-11 only. A record quoting LP-2, LP-3 and LP-7
   to LP-10 from the same section of docs/evidence/SLICE-001-evidence.md
@@ -1337,10 +1470,10 @@ platform items SRC-034 quotes and which still need a record.
   (analyst reading of Q-015), and the lawyer's statement on ODPC
   registration and a DPIA inside LP-P4 (analyst reading of Q-016) are
   analyst readings that komy may confirm when approving.
-- **If Anthropic's terms offer no fitting keeping period:** LP-P7 is not
-  met and the planner stays closed (BR-009). Narrowing the promise or using
-  another AI service (CON-003) would be a new decision for komy; no
-  question is proposed now, because it arises only if the terms fail.
+- **Residual risk for komy's design approval:** RISK-015 (Anthropic may
+  keep flagged items up to 2 years and legally held copies longer, without
+  telling the platform) is new; like RISK-001 to RISK-014 it goes to the
+  risk-owner, not accepted by these drafts.
 - **Q-030 now matters more:** since Q-059 allows no "approximate" label in
   production, a later rule change that is not re-checked would reach
   farmers unlabelled. Q-030 stays non-blocking as recorded; the lead may

@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: requirements-review
-Current-owner: independent-challenger
+Status: requirements-rework
+Current-owner: business-analyst
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: requirements v005 frozen sha256:ff1700b354cb27e0ab0fff115374556f9904557975be969e47352b01683e639f after Gate 2 reopen (SRC-037, SRC-039) → next: independent-challenger
+Latest-handoff: reviews/requirements-005.md CHANGES_REQUESTED (F-025..F-029) → next: business-analyst
 
 ## Profile
 Profile: sensitive
@@ -138,6 +138,8 @@ Current-handoff: none
 | Q-062 | non-blocking | 3 | Does a sealed copy of a plan that nobody can open without the farmer's link count as 'no copy' under Q-058 b? (only matters if DEC-003 Option B is chosen) | data-owner | lead | before DEC-003 decision | open | — | none |
 | Q-063 | non-blocking | 3 | May the platform's Kenya-only component check (apps/ops/inventory.py) be extended to accept a recorded exception for Claude, and, if needed, the deploy-files test be changed, as exceptions to CON-001? (only matters if DEC-010 Option A or DEC-004 Option B is chosen) | sponsor | lead | before DEC-010 decision | open | — | none |
 | Q-064 | non-blocking | 3 | If Gate 3 picks an arrangement where Anthropic normally keeps less than 30 days (for example zero data retention), should the notice state that shorter period (a), or keep the 'normally 30 days' wording as an upper limit (b)? | data-owner | lead | before DEC-001 decision | open | — | none |
+| Q-065 | blocking | 2 | Q-038 said Claude is used with its 'shortest keeping setting', but an ordinary account has nothing below 30 days; shorter needs Anthropic's approval. What does 'shortest' mean: (a) the standard 30 days is acceptable; komy may apply for zero retention, and launch does not wait for it; the notice states whichever applies; (b) zero retention must be granted before launch; (c) other | data-owner | lead | before next requirements freeze | open | — | none |
+| Q-066 | blocking | 2 | Confirm the notice wording about Anthropic (the reviewer noted komy chose only 'option A'): 'The plan text is written by Anthropic's AI, Claude. Anthropic normally keeps what it receives for 30 days, may keep items its safety systems flag for up to 2 years, and keeps copies longer when the law requires. We never send your name or phone number.' Also: may Anthropic's 'safeguards' arrangement, which stores sealed copies in a storage space komy owns outside Kenya, ever be used (yes / no)? | data-owner | lead | before next requirements freeze | open | — | none |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |
@@ -192,3 +194,4 @@ Coverage: requirements v004 sha256:5b981555f9759ba42d7d8503be29e1cafa4318391673e
 | 2026-11-30T17:28:31Z | requirements-approved | options-review | lead (coordinating decisions owned by human:komy (architect); human:komy (data-owner); human:komy (product-owner); human:komy (risk-owner); human:komy (sponsor)) | 03-options.md and DEC-001..010 proposed; verify-design --decisions ok |
 | 2026-11-30T23:01:18Z | options-review | requirements-rework | business-analyst | gate 2 reopened by komy: SRC-037: no Anthropic arrangement ends every kept copy within 31 days (flagged content up to 2 years, legal holds open-ended), so LP-P7 under Q-061 a can never be met; komy chose option A: the 31-day promise covers the platform only, and the notice states Anthropic's keeping honestly; invalidated: requirements/v004 |
 | 2026-11-30T23:08:51Z | requirements-rework | requirements-review | independent-challenger | requirements v005 frozen sha256:ff1700b354cb27e0ab0fff115374556f9904557975be969e47352b01683e639f after Gate 2 reopen (SRC-037, SRC-039) |
+| 2026-11-30T23:13:04Z | requirements-review | requirements-rework | business-analyst | reviews/requirements-005.md CHANGES_REQUESTED (F-025..F-029) |

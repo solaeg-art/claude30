@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: options-review
-Current-owner: lead (coordinating decisions owned by human:komy (architect); human:komy (data-owner); human:komy (product-owner); human:komy (risk-owner); human:komy (sponsor))
+Status: requirements-rework
+Current-owner: business-analyst
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: 03-options.md and DEC-001..010 proposed; verify-design --decisions ok → next: lead (coordinating decisions owned by human:komy (architect); human:komy (data-owner); human:komy (product-owner); human:komy (risk-owner); human:komy (sponsor))
+Latest-handoff: gate 2 reopened by komy: SRC-037: no Anthropic arrangement ends every kept copy within 31 days (flagged content up to 2 years, legal holds open-ended), so LP-P7 under Q-061 a can never be met; komy chose option A: the 31-day promise covers the platform only, and the notice states Anthropic's keeping honestly; invalidated: requirements/v004 → next: business-analyst
 
 ## Profile
 Profile: sensitive
@@ -63,7 +63,7 @@ Current-handoff: none
 | requirements/v001 | requirements | v001 | sha256:66cfad04148d921084a67ead857b6412785e14f4623c994140396f718d345be9 | withdrawn |
 | requirements/v002 | requirements | v002 | sha256:1e062b2bcc00f3086122039686536832ef94a1636cc1c56ae92a9f644ca6b081 | withdrawn |
 | requirements/v003 | requirements | v003 | sha256:29c31ace7a6738ac194eea0cf33820ddaaaedc407dd093de0388d9128dc96ae6 | withdrawn |
-| requirements/v004 | requirements | v004 | sha256:5b981555f9759ba42d7d8503be29e1cafa4318391673efc15ba85effe84e7b64 | approved |
+| requirements/v004 | requirements | v004 | sha256:5b981555f9759ba42d7d8503be29e1cafa4318391673efc15ba85effe84e7b64 | invalidated |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -133,7 +133,7 @@ Current-handoff: none
 | Q-058 | blocking | 2 | What do the 31 days for backups count from: each backup is kept at most 31 days, so a plan may sit in an old backup up to about 62 days after the farmer's last visit and the notice says so (a); or no copy of a plan exists anywhere more than 31 days after the last visit (b)? | data-owner | lead | before Gate 2 approval | answered | 1 b: no copy of a plan exists anywhere, backups included, more than 31 days after the farmer's last visit (keeps the Q-038 promise) | komy; user-turn:2026-11-30/1 b, 2 a, 3 a, 4 yes |
 | Q-059 | blocking | 2 | May the planner launch before the fundi or quantity surveyor has checked the materials and budget-to-birds rules, showing 'approximate' labels meanwhile (b); or must all expert checks be done before launch (a)? | product-owner | lead | before Gate 2 approval | answered | 3 a: every expert check (vet or livestock officer, fundi or quantity surveyor, translator, Kenyan lawyer) is done before launch; 'approximate' labels appear only on test copies | komy; user-turn:2026-11-30/1 b, 2 a, 3 a, 4 yes |
 | Q-060 | blocking | 2 | What counts as the farmer's 'last visit' that starts the 30-day deletion clock: a person loading the plan page through the link (a forwarded link counts as the farmer); komy's help openings, chat-app link previews, openings after deletion and backup restores do not count (a); the same but komy's help openings also count (b); or something else (c)? | data-owner | lead | before next requirements freeze | answered | a: a visit is a person loading the plan page through the farmer's link (a forwarded link counts as the farmer); komy's help openings, chat-app link previews, openings after deletion and backup restores do not count | komy; user-turn:2026-11-30/Q-060 a, push |
-| Q-061 | blocking | 2 | Does the promise 'no copy of a plan exists anywhere more than 31 days after the farmer's last visit' include Anthropic's copy? (a) Yes: Anthropic's keeping period must fit within it, written into the signed terms (LP-P7) and checked before launch; (b) No: the promise and notice cover the platform only, and Anthropic's period is stated separately in the notice | data-owner | lead | before next requirements freeze | answered | a: yes, the 31-day promise includes Anthropic's copy; Anthropic's keeping period must fit within it, written into the signed terms (LP-P7) and checked before launch | komy; user-turn:2026-11-30/Q-061 a, push |
+| Q-061 | blocking | 2 | Does the promise 'no copy of a plan exists anywhere more than 31 days after the farmer's last visit' include Anthropic's copy? (a) Yes: Anthropic's keeping period must fit within it, written into the signed terms (LP-P7) and checked before launch; (b) No: the promise and notice cover the platform only, and Anthropic's period is stated separately in the notice | data-owner | lead | before next requirements freeze | answered | option A (after SRC-037): the 31-day no-copy promise covers the platform only (planner records, backups, logs); the privacy notice states honestly that Anthropic normally keeps what it receives for 30 days and may keep flagged items up to 2 years (and copies required by law longer); farmers give no name or phone; the lawyer checks the wording. Earlier answer: a: yes, the 31-day promise includes Anthropic's copy; Anthropic's keeping period must fit within it, written into the signed terms (LP-P7) and checked before launch | komy; user-turn:2026-11-30/Reopen I-002 requirements, option A, push |
 | Q-062 | non-blocking | 3 | Does a sealed copy of a plan that nobody can open without the farmer's link count as 'no copy' under Q-058 b? (only matters if DEC-003 Option B is chosen) | data-owner | lead | before DEC-003 decision | open | — | none |
 | Q-063 | non-blocking | 3 | May the platform's Kenya-only component check (apps/ops/inventory.py) be extended to accept a recorded exception for Claude, and, if needed, the deploy-files test be changed, as exceptions to CON-001? (only matters if DEC-010 Option A or DEC-004 Option B is chosen) | sponsor | lead | before DEC-010 decision | open | — | none |
 
@@ -168,6 +168,7 @@ Coverage: requirements v004 sha256:5b981555f9759ba42d7d8503be29e1cafa4318391673e
 ## Invalidations
 | When | From-gate | Impact | Invalidated | Reason | Human | Receipt |
 | --- | --- | --- | --- | --- | --- | --- |
+| 2026-11-30T23:01:18Z | 2 | BR-005,BR-007,BR-009,FR-006,FR-011,RISK-009,RISK-010,VER-019,VER-020,VER-028 | requirements/v004 | SRC-037: no Anthropic arrangement ends every kept copy within 31 days (flagged content up to 2 years, legal holds open-ended), so LP-P7 under Q-061 a can never be met; komy chose option A: the 31-day promise covers the platform only, and the notice states Anthropic's keeping honestly | komy | user-turn:2026-11-30/Reopen I-002 requirements, option A, push |
 
 ## Execution handoff receipts
 | When | Key | Hash | Event | Detail |
@@ -187,3 +188,4 @@ Coverage: requirements v004 sha256:5b981555f9759ba42d7d8503be29e1cafa4318391673e
 | 2026-11-30T17:00:46Z | requirements-review | requirements-approval | human:komy (product-owner) | reviews/requirements-004.md PASS; F-001..F-024 closed |
 | 2026-11-30T17:17:13Z | requirements-approval | requirements-approved | system-designer | requirements v004 approved by komy (product-owner) against sha256:5b981555f9759ba42d7d8503be29e1cafa4318391673efc15ba85effe84e7b64 |
 | 2026-11-30T17:28:31Z | requirements-approved | options-review | lead (coordinating decisions owned by human:komy (architect); human:komy (data-owner); human:komy (product-owner); human:komy (risk-owner); human:komy (sponsor)) | 03-options.md and DEC-001..010 proposed; verify-design --decisions ok |
+| 2026-11-30T23:01:18Z | options-review | requirements-rework | business-analyst | gate 2 reopened by komy: SRC-037: no Anthropic arrangement ends every kept copy within 31 days (flagged content up to 2 years, legal holds open-ended), so LP-P7 under Q-061 a can never be met; komy chose option A: the 31-day promise covers the platform only, and the notice states Anthropic's keeping honestly; invalidated: requirements/v004 |

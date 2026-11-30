@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: requirements-rework
-Current-owner: business-analyst
+Status: requirements-review
+Current-owner: independent-challenger
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: reviews/requirements-002.md CHANGES_REQUESTED (F-015..F-022) → next: business-analyst
+Latest-handoff: requirements v003 frozen sha256:29c31ace7a6738ac194eea0cf33820ddaaaedc407dd093de0388d9128dc96ae6; review 002 findings addressed; Q-058..Q-060 answered → next: independent-challenger
 
 ## Profile
 Profile: sensitive
@@ -61,7 +61,8 @@ Current-handoff: none
 | Key | Type | Version | Hash | State |
 | --- | --- | --- | --- | --- |
 | requirements/v001 | requirements | v001 | sha256:66cfad04148d921084a67ead857b6412785e14f4623c994140396f718d345be9 | withdrawn |
-| requirements/v002 | requirements | v002 | sha256:1e062b2bcc00f3086122039686536832ef94a1636cc1c56ae92a9f644ca6b081 | candidate |
+| requirements/v002 | requirements | v002 | sha256:1e062b2bcc00f3086122039686536832ef94a1636cc1c56ae92a9f644ca6b081 | withdrawn |
+| requirements/v003 | requirements | v003 | sha256:29c31ace7a6738ac194eea0cf33820ddaaaedc407dd093de0388d9128dc96ae6 | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -165,3 +166,4 @@ Coverage: not computed
 | 2026-11-29T04:45:34Z | requirements-review | requirements-rework | business-analyst | reviews/requirements-001.md CHANGES_REQUESTED (14 findings) |
 | 2026-11-30T10:41:45Z | requirements-rework | requirements-review | independent-challenger | requirements v002 frozen sha256:1e062b2bcc00f3086122039686536832ef94a1636cc1c56ae92a9f644ca6b081; review 001 findings addressed; Q-058 open (due before approval) |
 | 2026-11-30T10:44:45Z | requirements-review | requirements-rework | business-analyst | reviews/requirements-002.md CHANGES_REQUESTED (F-015..F-022) |
+| 2026-11-30T16:48:41Z | requirements-rework | requirements-review | independent-challenger | requirements v003 frozen sha256:29c31ace7a6738ac194eea0cf33820ddaaaedc407dd093de0388d9128dc96ae6; review 002 findings addressed; Q-058..Q-060 answered |

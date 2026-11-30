@@ -132,6 +132,9 @@ Current-handoff: none
 ## Assumptions
 | ID | Assumption | Validation-owner | State |
 | --- | --- | --- | --- |
+| A-001 | PA-01: Farmers who would use the planner can reach and use a web page on a phone with internet; the existing platform is SMS-first (SRC-009) | product-owner | open |
+| A-002 | PA-02: The 20 final designs a month target is an accepted suggestion with no demand baseline (SRC-020, SRC-006) | sponsor | open |
+| A-003 | PA-03: komy does not read planner records by direct database access; only the pages are checked (FR-013, Q-023) | data-owner | open |
 
 ## Decisions
 | ID | Owning-gate | Owner | State | Proposal-hash | Superseded-by |

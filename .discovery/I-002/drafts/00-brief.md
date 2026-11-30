@@ -198,7 +198,10 @@ owner and the designer; no source-level change is prescribed here):
     Q-032: a budget band shapes a suggested flock size without prices
     (SRC-021); the fundi or quantity surveyor checks that table (Q-033,
     SRC-024). At read-back komy asked to widen Q-032's list of form inputs
-    (Q-055, open).
+    (SRC-022). He chose four extra fixed-choice inputs: how the flock
+    starts, how warm the area is, what the ground is like, and whether he
+    has kept chickens before. They may go to Claude, and the vet's rules
+    cover them before launch (Q-055, SRC-030).
 11. **Running cost of a free AI service.** The service is free and public
     (SRC-001; Q-034, SRC-026); every AI plan costs komy money to produce, and nothing limits
     use today. Who pays and what limit applies was open. Resolved by
@@ -237,16 +240,27 @@ owner and the designer; no source-level change is prescribed here):
     lawyer-checked exception for Claude. Copies: everything a farmer enters
     is gone within 31 days at most, backups age out on their own with the
     period in the notice, server logs never keep the link or answers,
-    Claude on its shortest keeping setting (Q-038, SRC-023). Still open:
-    the visitor's internet address in logs, and whether a backup may
-    outlive 31 days (PQ-56). Review F-001, F-002.
+    Claude on its shortest keeping setting (Q-038, SRC-023). Since then:
+    server logs keep a planner visitor's internet address for at most 7
+    days, as for the blog and academy, and no backup keeps planner data
+    beyond 31 days (Q-056, SRC-030). The 30 days in Q-022 is when a plan
+    becomes due for deletion. The 31 days in Q-038 is the latest the daily
+    run removes it, so the two agree. Whether the backups' 31 days counts
+    from when each backup is made or from the farmer's last visit is
+    proposed as PQ-58 (blocking, before approval). Review F-001, F-002.
 16. **Siting and approval rules.** Q-004 also asked which Kenyan building,
     environment or livestock rules apply; the recorded answer covers only
-    the warning. Siting distances, manure handling and county approval are
-    recorded as Q-043, blocking and still open (RISK-011). Review F-007.
+    the warning. Resolved by Q-043 (SRC-030): plans leave out siting
+    distances and county approval. Every plan carries a fixed note to check
+    with the county, and the lawyer checks that note (BR-008, RISK-011).
+    The recorded Q-043 asked about siting and county approval only. The
+    manure shed's place and size come from the vet's rules (Q-039, Q-055).
+    Review F-007.
 17. **More form inputs.** At read-back komy asked for more useful inputs
-    on the form (Q-055, SRC-022), open and blocking; the analyst's
-    proposal is in `02-requirements.md` ("Proposal for Q-055").
+    on the form (SRC-022). Resolved by Q-055 (SRC-030): four fixed-choice
+    inputs were added (flock start, warmth of the area, ground, experience),
+    all covered by the vet's rules before launch (FR-016). Day-old chicks
+    with no power raise a warmth safety point (RISK-013).
 
 ## Affected users and stakeholders
 Full map in `01-stakeholders.md`. In short:
@@ -299,6 +313,8 @@ komy has confirmed them for I-002 (Q-034, SRC-026):
   deep litter only (Q-039).
 - No prices in plans (Q-005).
 - No free-text box on the form (Q-021).
+- No siting distances and no county-approval advice in plans; a fixed note
+  tells the farmer to check with his county (Q-043).
 
 ## Profile recommendation
 Decided by the sponsor: **sensitive**, triggers safety, customer-data,
@@ -316,7 +332,8 @@ analyst's recommendation and its trigger evidence, kept for the record:
   (approved English wording, Swahili by a professional translator, both
   checked once by a Kenyan lawyer before launch, SRC-019, SRC-025); the
   lawyer also checks the notice and data handling (Q-016, SRC-023); siting
-  and approval rules are open (Q-043).
+  and approval are left out of plans, with a lawyer-checked county note
+  (Q-043, SRC-030).
 - Identity, payments, irreversible migration: none found (no sign-in, no
   name or phone asked; the budget is an input, not a payment; an add-on).
 Project policy keeps sensitive work fail-closed: the handoff to the building
@@ -335,10 +352,12 @@ recorded and is now answered (SRC-024). Recorded after evidence review: Q-034 (c
 I-001 carry-overs for I-002) and Q-035 (confirm the full tips rule for the
 roadmap). After requirements review pass 001, PQ-36 to PQ-49 were
 recorded as Q-036 to Q-049, and Q-050 was added; komy answered Q-015,
-Q-016 and Q-033 to Q-050 except Q-043 (open) and Q-044 (its read-back was
-done as Q-051 to Q-054; the lead closes it) (SRC-022 to SRC-029). Q-055
-(extra form inputs) is open and blocking. Newly proposed: PQ-56 (blocking)
-and PQ-57 (non-blocking), in `02-requirements.md` ("Open questions").
+Q-016 and Q-033 to Q-050 except Q-043 and Q-044 (SRC-022 to SRC-029).
+PQ-56 and PQ-57 were recorded as Q-056 and Q-057. komy then answered
+Q-043, Q-044 (its read-back was done as Q-051 to Q-054), Q-055, Q-056 and
+Q-057 (SRC-030). No recorded blocking question is open. Newly proposed:
+PQ-58 (blocking, due before Gate 2 approval), in `02-requirements.md`
+("Open questions").
 
 ## Proposed assumptions
 For the lead to record with a validation owner (MANIFEST Assumptions is

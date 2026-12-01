@@ -4,21 +4,19 @@
 > approved requirements v012
 > (sha256:e4247b602d1fe8c577638dadef2d96931ffaf100fb3d6664a5b322f2f6305ef9)
 > and the decided records DEC-002, DEC-003, DEC-006, DEC-007, DEC-008,
-> DEC-010, DEC-011, DEC-012, DEC-014, DEC-015 and DEC-016 (all Option A,
-> decided by komy). DEC-001, DEC-004, DEC-005 and DEC-009 are superseded and
-> not used. **DEC-013 no longer fits v012** (see `03-options.md`, "Re-check
-> against v012") and is replaced by the proposed **DEC-017** (sponsor).
-> Everything in this design that depends on DEC-017 is marked
-> **"pending DEC-017"** and is written for its recommended Option A; if komy
-> chooses Option B, those parts change as DEC-017 Option B describes. This
-> design never fills a human decision.
+> DEC-010, DEC-011, DEC-012, DEC-014, DEC-015, DEC-016 and DEC-017 (all
+> Option A, decided by komy). DEC-001, DEC-004, DEC-005, DEC-009 and DEC-013
+> are superseded and not used; **DEC-017** (sponsor, Option A: one money
+> ledger in the platform database) replaces DEC-013, which no longer fitted
+> v012 (see `03-options.md`, "Re-check against v012"). This design never
+> fills a human decision.
 >
-> Evidence: SRC-001 to SRC-051. Repository facts come from the execution
+> Evidence: SRC-001 to SRC-052. Repository facts come from the execution
 > repository read with `git show` at base SHA
 > caa931d839459d1e98657627053669b0752766c0, labelled "designer read at
 > caa931d8". I-001's approved design v003 is reused where it applies and
 > named each time. Diagrams: mermaid. ADRs are in `adr/` beside this file.
-> No production host is chosen yet (platform LP-1); the design states what
+> No production host is chosen yet (platform LP-1, SRC-034); the design states what
 > any host must provide.
 >
 > Names: **planner pages** are the new public pages; **planner database**
@@ -47,8 +45,9 @@ back the most that plan could cost **and** the most its final design could
 cost, so a farmer who has a preliminary plan can always get his final
 design without the month passing KES 25,000. New preliminary plans stop a
 little earlier to make that possible. When you change the exchange rate,
-all money kept back is re-valued at once. Exactly where that kept-back
-money is written down is the one new choice for you (DEC-017).
+all money kept back is re-valued at once. As you chose in DEC-017, that
+kept-back money is written down in one money ledger in the main database,
+under a random reference that says nothing about the farmer.
 
 Limits: at most 60 new plans a day in total (exact) and 5 a day from one
 internet address (the setting is 5; in practice one address can sometimes
@@ -63,15 +62,14 @@ After you resume, kept-back plans are shown if their rules did not change,
 or made again if they did; plans already shown that used a wrong rule
 carry a notice and are made again when the farmer next opens them.
 
-What needs you before this design can be frozen for review: decide DEC-017
-(recommended: Option A) and confirm that it replaces DEC-013. At design
-approval you also decide, as risk-owner, whether to accept the residual
-risks listed in `05-data-and-risk.md`.
+Nothing more is needed from you before this design is frozen for review.
+At design approval you decide, as risk-owner, whether to accept the
+residual risks listed in `05-data-and-risk.md`.
 
 ## How the answers since Gate 3 land
 | Answer | Where it lands in this design |
 | --- | --- |
-| Q-024 with Q-074 A: the cap stays exact; every preliminary plan sets aside its final design's most-cost | Flows 2, 4 and 11, "Money rules", ADR-007 (pending DEC-017) |
+| Q-024 with Q-074 A: the cap stays exact; every preliminary plan sets aside its final design's most-cost | Flows 2, 4 and 11, "Money rules", ADR-007 (DEC-017) |
 | Q-028 with Q-069 and Q-073: 5 a day per internet address (configured; about 10 accepted in practice), 60 a day overall (exact) | Flow 2, "Capacity", ADR-013 (DEC-015) |
 | Q-030 and Q-075: the vet re-checks the LP-P1 tables, the fundi or quantity surveyor the LP-P2 tables, komy approves each version | ADR-003: sign-off records name the version and the checker's capacity; production refuses a table signed by the wrong checker |
 | Q-063: the Kenya-only check may be extended; the deploy-files test is not changed | ADR-010; "Deployment" |
@@ -96,18 +94,18 @@ are design-stage checks defined in `05-data-and-risk.md`.
 | BR-003 layout and sizes only | Rule tables hold no structural values; structure note fixed on every plan; the check's structural word list | ADR-003, ADR-004 | VER-002, VER-003 |
 | BR-004 preliminary first, final after confirm | Plan states (flow 4); confirm is a button on the plan page | ADR-012 | VER-005 |
 | BR-005 nothing identifying, deletion, no platform copy after 31 days | No identity read; planner database with no backup; hourly deletion; token never in logs; counts only | ADR-001, ADR-002, ADR-005 | VER-004, VER-006, VER-019, VER-022, VER-201 |
-| BR-006 free, exact KES 25,000 cap with set-asides | Money rules: hold, set-aside, settle, release, re-value, carry-over; daily limits; Anthropic backstop (pending DEC-017) | ADR-007, ADR-013 | VER-008, VER-030 |
+| BR-006 free, exact KES 25,000 cap with set-asides | Money rules: hold, set-aside, settle, release, re-value, carry-over; daily limits; Anthropic backstop (DEC-017) | ADR-007, ADR-013 | VER-008, VER-030 |
 | BR-007 privacy rules, exception, terms | Notice on the form; rights on the plan page; inventory exception; LP-P7 record | ADR-008, ADR-009, ADR-010 | VER-020, VER-028 |
 | BR-008 county note, no siting | County note fixed on every plan; siting-distance list in the check | ADR-004 | VER-017, VER-026 |
-| BR-009 public only after every launch precondition | Production switch off until VER-028 (DEC-016); startup refusals | ADR-003, ADR-008, ADR-014 | VER-028, VER-204 |
+| BR-009 public only after every launch precondition | Production switch off until VER-028 (DEC-016), which records LP-P1 to LP-P7 (LP-P6: platform LP-1 to LP-11, SRC-034, SRC-052); startup refusals | ADR-003, ADR-008, ADR-014 | VER-028, VER-204 |
 | FR-001 form with allowed inputs only | Fixed-choice form, no free text; ranges from the rule tables | ADR-003 | VER-001 |
 | FR-002 preliminary plan | Flow 2 | ADR-003, ADR-004, ADR-006 | VER-002 |
 | FR-003 AI text checked | The check (layout, slots, number reader, lists), also for every remake | ADR-004 | VER-003, VER-023 |
 | FR-004 private link and visits | Light page with "Open my plan" and "Open for help"; only "Open my plan" and "Confirm" move the clock | ADR-005 | VER-004, VER-012 |
 | FR-005 final design and roadmap | Flow 4; printable drawing generated from rule numbers | ADR-004, ADR-011 | VER-005 |
-| FR-006 deletion | Hourly deletion job in the planner database, releasing set-asides (pending DEC-017) | ADR-002, ADR-007 | VER-006, VER-019 |
+| FR-006 deletion | Hourly deletion job in the planner database, releasing set-asides (DEC-017) | ADR-002, ADR-007 | VER-006, VER-019 |
 | FR-007 only allowed fields to Claude | Request builder takes only the named inputs and rule outputs, also for remakes | ADR-006 | VER-007 |
-| FR-008 exact cap, set-asides, releases, re-valuation, remakes | "Money rules" and flows 2, 4, 11, 13, 14 (pending DEC-017) | ADR-007 | VER-008 |
+| FR-008 exact cap, set-asides, releases, re-valuation, remakes | "Money rules" and flows 2, 4, 11, 13, 14 (DEC-017) | ADR-007 | VER-008 |
 | FR-009 plain message when inputs do not fit | Rule engine refuses before any Claude call | ADR-003 | VER-009 |
 | FR-010 monthly count of final designs | Daily counter rows in the platform database (I-001 ADR-003 pattern); each plan's first final design counted once | ADR-002, ADR-012 | VER-018 |
 | FR-011 notice before submit | Notice block on the form from the approved catalogue; Anthropic sentence chosen by the recorded arrangement | ADR-008 | VER-020 |
@@ -122,7 +120,7 @@ are design-stage checks defined in `05-data-and-risk.md`.
 | NFR-002 plan within 60 seconds (95 percent) | Time budget per call; SPIKE-003 measures | ADR-006 | VER-011 |
 | NFR-003 deletion on time | Hourly job; heartbeat alert after 3 hours | ADR-002 | VER-006 |
 | NFR-004 links cannot be guessed | 256-bit random token; only its hash stored | ADR-005 | VER-012 |
-| NFR-005 spend never passes the cap | One locked check per request over recorded cost, holds and set-asides (pending DEC-017) | ADR-007 | VER-008 |
+| NFR-005 spend never passes the cap | One locked check per request over recorded cost, holds and set-asides (DEC-017) | ADR-007 | VER-008 |
 | NFR-006 check accuracy | Fixed test set in the build, rerun on every change | ADR-004 | VER-023 |
 | CON-001 platform unchanged | Only the listed existing files change, each named under "Order of edits to shared files"; existing tests unchanged | ADR-001, ADR-010 | VER-013 |
 | CON-002 no banned integrations | Planner code reuses the money-path pattern by reference; no messaging-app names | ADR-004, ADR-005 | VER-013 |
@@ -141,7 +139,7 @@ the exchange rate and resumes after a harm pause); programs that fetch
 links (chat-app previews, robots). External systems: Anthropic's Claude API
 (outside Kenya, the only AI service, CON-003); the existing alert channels
 (email and the SMS outbox to komy's own number, unchanged); the hosting
-company (not chosen, LP-1); the building team, which releases corrected
+company (not chosen, LP-1, SRC-034); the building team, which releases corrected
 rule tables after the checkers' re-checks (FR-017). The boundary is the
 existing platform: one website, one image, the existing web and worker
 processes (DEC-002), plus one new data store, the planner database
@@ -177,13 +175,13 @@ store (DEC-003).
 | Unit | New responsibility | Owner |
 | --- | --- | --- |
 | New planner module (a new Django app inside the platform, ADR-001) | Form, rule engine, rule-table loader and sign-off check, Claude client, the check, plan pages, held results and remakes, rights section, deletion and tidy-up job, counters, money rules, komy's planner page | Building team builds; komy operates |
-| Planner database (new store, ADR-002) | Plans only: inputs, rule outputs, each result's text and the table versions it used, held results, token hash, state, last visit, confirm choice, set-aside reference and amount (pending DEC-017), remake attempts of the day | Building team builds; komy as data-owner; host runs it in Kenya |
-| Platform database (existing) | New tables for counts, the money ledger and month rows (pending DEC-017), cost entries, the exchange rate, harm-pause records and findings, the arrangement record; nothing about any farmer | Building team; komy |
+| Planner database (new store, ADR-002) | Plans only: inputs, rule outputs, each result's text and the table versions it used, held results, token hash, state, last visit, confirm choice, set-aside reference and amount (DEC-017), remake attempts of the day | Building team builds; komy as data-owner; host runs it in Kenya |
+| Platform database (existing) | New tables for counts, the money ledger and month rows (DEC-017), cost entries, the exchange rate, harm-pause records and findings, the arrangement record; nothing about any farmer | Building team; komy |
 | Existing web process | Runs planner pages, including remakes started by "Open my plan"; gets threads and a longer timeout through its environment settings (ADR-006); holds the per-address day counts in memory (DEC-015) | Building team; komy as operator |
 | Existing worker process | Runs two new planner jobs from the job list (hourly deletion with money tidy-up; daily summary acting on the 1st) | Building team |
 | Existing web app (front page and menu) | "Farm planner" link on the public front page, opening `/planner/sw/`; planner tab for every signed-in role (CON-001 allowance; Q-071) | Building team |
 | Existing ops module (`apps/ops/inventory.py`) | Accepts a recorded exception for a component outside Kenya (ADR-010; Q-063) | Building team |
-| Anthropic organization (external, configured) | A planner workspace with its own key and its own monthly spend limit as a backstop (DEC-011; DEC-013's backstop carried into DEC-017) | komy sets it up and keeps the LP-P7 record |
+| Anthropic organization (external, configured) | A planner workspace with its own key and its own monthly spend limit as a backstop (DEC-011; DEC-013's backstop, kept by DEC-017) | komy sets it up and keeps the LP-P7 record |
 
 The planner module may use only these shared pieces: the base page layout,
 the menu include, I-001's two-language catalogue pattern, the alert
@@ -278,7 +276,7 @@ flowchart TB
 | TB-9 Building team release to production | Building team | Existing release path | Startup check refuses any rule table or word list without a matching sign-off by the right checker capacity and komy's approval (FR-017) |
 
 ## Money rules
-(pending DEC-017; written for its Option A)
+(DEC-017 Option A: one money ledger in the platform database)
 
 - **Amounts.** A step's most-cost is its prompt and reply limits at the
   price table, in US dollars: a preliminary plan step and a final design
@@ -319,7 +317,7 @@ flowchart TB
   older than 2 hours whose reference no live plan holds (a lost planner
   database, a crash between two steps).
 - **Backstop.** A monthly spend limit on the planner workspace about a
-  quarter above the cap at komy's rate (DEC-013's choice, carried in
+  quarter above the cap at komy's rate (DEC-013's backstop, kept by
   DEC-017); reaching it raises alert (c).
 
 ## Runtime flows
@@ -343,7 +341,7 @@ flowchart TB
       address today, DEC-015); concurrency limit (4 calls running).
    d. Rule engine computes every plan number from the signed-off tables
       (FR-002, FR-015, FR-016), with each table's version and fingerprint.
-   e. The one check (pending DEC-017): lock the month row; if the hold and
+   e. The one check (DEC-017): lock the month row; if the hold and
       set-aside do not fit, the monthly pause message and no call;
       otherwise write both ledger entries and add one to the day's overall
       start count in the same transaction; add one running start for the
@@ -391,7 +389,7 @@ flowchart TB
    what is kept, until when, that no platform copy outlives 31 days, the
    Anthropic sentence for the recorded arrangement, and "Delete my plan
    now" with a confirm step; deletion removes the plan row at once and
-   releases its set-aside (DEC-014, ADR-009; release pending DEC-017).
+   releases its set-aside (DEC-014, ADR-009; release by DEC-017).
 7. **Deletion and tidy-up job.** Hourly worker job: delete every plan
    (held results included) whose last visit is more than 30 days ago, and
    every "writing" row older than one hour; release their set-asides; then
@@ -423,11 +421,11 @@ flowchart TB
    new month row but does not end the pause.
 10. **Month change.** The first check after 00:00 EAT on the 1st creates
     the new month row with the cap; open holds and set-asides carry
-    (pending DEC-017). A daily job, acting on the 1st, sends komy the
+    (DEC-017). A daily job, acting on the 1st, sends komy the
     previous month's counts and cost and reminds him to check the rate
     against Anthropic's bill (Q-049).
 11. **Exchange-rate change.** komy enters a new rate; it applies to every
-    open amount at once (pending DEC-017); the page shows the open amounts
+    open amount at once (DEC-017); the page shows the open amounts
     at the new rate and warns if they no longer fit under the cap, in which
     case no request starts until they fit or the month changes.
 12. **Held results (Q-077 b).** A request already running when a harm
@@ -536,9 +534,9 @@ recorded versions), not separate states.
 | Any Claude request | Check withholds the text | No retry; busy message; counted as withheld; alert (a) if the day's share passes 1 in 4 |
 | Submit | Planner database unavailable | Busy message before any hold or call; error logged without the address; nothing counted as requested |
 | Submit | Platform database unavailable | Existing error page; no call |
-| The one check | Many requests at once near the cap | One locked month row serialises every check, so recorded cost plus open amounts never passes the cap (pending DEC-017) |
+| The one check | Many requests at once near the cap | One locked month row serialises every check, so recorded cost plus open amounts never passes the cap (DEC-017) |
 | The one check | No reply, so the actual cost is unknown | The most-cost is recorded (safe side); the rest of the hold is nil; a preliminary start releases its set-aside |
-| The one check | Process dies between hold and settle | The hourly tidy-up records the most-cost for holds older than the budget plus 10 minutes and releases them; set-asides with no live plan after 2 hours are released (pending DEC-017) |
+| The one check | Process dies between hold and settle | The hourly tidy-up records the most-cost for holds older than the budget plus 10 minutes and releases them; set-asides with no live plan after 2 hours are released (DEC-017) |
 | Confirm or remake | Set-aside plus free room does not cover the attempt (after a failed attempt or a raised rate) | The cap wins: monthly pause message, no request; plan, confirm choice and set-aside stay; retried after the month changes (FR-008) |
 | Remake | Visit while a remake runs; fourth attempt in an EAT day | Busy message, no request (FR-014) |
 | Resume | A table found wrong still loaded at that version or lower | Resume refused with the reason; the pause holds; alert to komy |
@@ -553,7 +551,7 @@ recorded versions), not separate states.
 
 Consistency model: the planner database and the platform database are
 separate, with no cross-database transaction. Money is decided in the
-platform database alone (pending DEC-017: one locked check, ledger entries
+platform database alone (DEC-017: one locked check, ledger entries
 in the same transaction); the plan row is written after the money step, so
 the worst inconsistency is money kept for a plan that does not exist, given
 back by the hourly tidy-up (safe side: new plans may pause a little early,
@@ -655,7 +653,7 @@ Slices are planned at Gate 5. Proposed order, each releasable alone:
    DEC-016).
 2. **Final design:** confirm, final roadmap, printable drawing, rights
    section and "Delete my plan now".
-3. **Money, limits and alerts (pending DEC-017):** ledger, the one check,
+3. **Money, limits and alerts (DEC-017):** ledger, the one check,
    set-asides, releases, rate re-valuation, tidy-up, daily limits,
    refusal classes, alerts (a) to (c), monthly summary. SPIKE-003 measures
    real costs on a spike copy.
@@ -665,7 +663,9 @@ Slices are planned at Gate 5. Proposed order, each releasable alone:
    checks, the planner database on the production host (SPIKE-006), signed
    rule tables and word lists, the approved wording list and texts in both
    languages, the NFR-006 set at the agreed size.
-Launch (BR-009): after VER-028 records LP-P1 to LP-P7, the operator turns
+Launch (BR-009): after VER-028 records LP-P1 to LP-P7 (LP-P6 being the
+platform's own launch steps LP-1 to LP-11, quoted in SRC-034 and SRC-052),
+the operator turns
 on the production switch (DEC-016). Under `sensitive_workflows=fail-closed`
 none of this can be handed to the building team until the project enables
 sensitive work.
@@ -704,8 +704,8 @@ rows, the rate, harm-pause records and findings return to the restore
 point. Plans are unaffected (separate store, not restored), and no plan's
 last visit changes (FR-004). The restore runbook gets planner steps,
 before the web process starts: re-create the set-aside entry for every live
-plan whose reference is missing, from the amount the plan records (pending
-DEC-017); compare the month row with Anthropic's usage page; and re-record
+plan whose reference is missing, from the amount the plan records
+(DEC-017); compare the month row with Anthropic's usage page; and re-record
 any harm report and finding made after the restore point (komy's alerts
 list them), so the pause and the resume refusal hold.
 
@@ -756,11 +756,14 @@ change: one setting plus a rerun of the NFR-006 set and the LP-P7 (b)(v)
 truth check; a price change also changes the most-costs of new holds and
 set-asides.
 
-**Money ledger (pending DEC-017).** Option A (a ledger in the platform
-database) against the alternative Option B (set-asides with the plan in the
-planner database, totals only in the platform database) is compared in
-DEC-017; exit cost either way is a one-off move of at most 31 days of
-amounts.
+**Money ledger (governing DEC-017, Option A decided by the sponsor).**
+Option A (one ledger in the platform database, chosen) was compared in
+DEC-017 against the alternative Option B (set-asides with the plan in the
+planner database, totals only in the platform database). Option A keeps the
+cap exact with one locked check in one database; its price is one small
+ledger row per waiting plan under a random reference and the hourly
+tidy-up (RISK-211). Exit cost: a one-off move of at most 31 days of
+amounts to Option B's layout.
 
 **Printable drawing (governing DEC-002).**
 
@@ -792,12 +795,12 @@ Exit cost: the reader sits behind one function.
 | SPIKE-004 Web process under threads (3 hours) | The building team's first job (Q-072 a), replacing DEC-012's "before Gate 4 approval" | Before slice 1; stop-and-return condition | ADR-006, VER-202 | Building stops; back to planning: DEC-012's fallback (a new service) changes the deploy-files test, which Q-063 excluded, so a new sponsor answer is needed |
 | SPIKE-003 Cost and time per request (3 hours) | When komy's Anthropic organization exists; made-up inputs, spike key, non-Covered models | Before Gate 5 sizes slice 3 | Most-costs, backstop value, time budget, model choice (ADR-006, ADR-007) | Most-costs change; daily limits stay as komy set them; the step-10 arithmetic is redone for komy |
 | SPIKE-005 Plan addresses in logs (2 hours) | On the hosted test copy in slice 1 | Slice 1 acceptance | ADR-005, VER-201 | Add the missing redaction or response rule before slice 1 is accepted |
-| SPIKE-006 Host snapshots and the planner database (2 hours) | Once the production host is chosen (LP-1) | Before the production planner database is created; part of VER-019 | ADR-002 | Another Kenyan host for the planner database, or back to DEC-003 |
+| SPIKE-006 Host snapshots and the planner database (2 hours) | Once the production host is chosen (LP-1, SRC-034) | Before the production planner database is created; part of VER-019 | ADR-002 | Another Kenyan host for the planner database, or back to DEC-003 |
 
 ## Delegated to implementation
 Delegated by the architect capacity (komy) through DEC-002 and DEC-012,
-by the product-owner through DEC-006, and by the sponsor through DEC-013's
-backstop (carried into DEC-017), to the building team, within the ADRs:
+by the product-owner through DEC-006, and by the sponsor through DEC-017
+(which keeps DEC-013's backstop), to the building team, within the ADRs:
 - Model, field, app, template and URL-name details; migration layout; how
   the link and tab are added, within "Order of edits to shared files".
 - The concurrency-limit mechanism, as long as at most 4 calls run at once
@@ -810,20 +813,19 @@ backstop (carried into DEC-017), to the building team, within the ADRs:
   record's file format, within ADR-003's required content.
 - How the ledger re-values amounts (dollars converted at each check, or
   rewritten at the rate change), as long as FR-008 oracle (9) holds
-  (pending DEC-017).
+  (DEC-017).
 - SVG drawing style within NFR-001's measure for the drawing.
 - Back-office labels; farmer-facing wordings come from the wording list.
 - Alert de-duplication windows, within "Observability".
 
 ## Questions for komy
-None open from this design. Q-069 to Q-073 are answered and applied. The
-one open choice is the proposed decision DEC-017 (sponsor).
+None open from this design. Q-069 to Q-073 are answered and applied, and
+DEC-017 is decided (Option A).
 
 ## Notes for the lead
-- **DEC-017 replaces DEC-013.** Propose DEC-017; once komy decides it,
-  he confirms the supersession of DEC-013 as sponsor. ADR-007 then names
-  its decided option, and the "pending DEC-017" marks are removed or
-  rewritten for Option B.
+- **DEC-017 replaces DEC-013.** komy decided DEC-017 Option A as sponsor
+  and DEC-013 is superseded; ADR-007 names DEC-017 as its governing
+  decision and this design is settled on Option A.
 - **Base for "existing tests unchanged".** VER-013 compares with caa931d8.
   I-001's merged tests are newer; this design treats them as unchangeable
   too (RISK-207). The lead decides the I-002 packet's Base-sha at Gate 6.
@@ -835,12 +837,13 @@ one open choice is the proposed decision DEC-017 (sponsor).
   the lawyer; recording them (`pex.sh specialist require`) is a lead
   action. The design also recommends the lawyer reads 05 "Privacy"
   (in-memory use of internet addresses, DEC-015).
-- **LP-P6 record.** A record quoting the platform's LP-2, LP-3 and LP-7 to
-  LP-10 is still needed before VER-028.
+- **LP-P6 record.** SRC-052 quotes the platform's LP-2, LP-3 and LP-7 to
+  LP-10; with SRC-034 (LP-1, LP-4, LP-5, LP-6a, LP-6b, LP-11) every item
+  LP-P6 requires is quoted from repository text. Neither record shows the
+  steps as done; VER-028 records that before launch.
 
 ## Readiness for design review
-Not ready to freeze. One item remains: DEC-017 proposed by the lead and
-decided by the sponsor, with DEC-013's supersession confirmed. Until then
-the structural check reports ADR-007's governing decision as not decided,
-which is the expected and only finding. Everything else (DEC-015, DEC-016,
-Q-069 to Q-073, the v012 requirement changes) is applied.
+Ready to freeze for design review. DEC-017 is decided (Option A) and
+supersedes DEC-013; ADR-007 is settled on it; LP-P6 is covered by SRC-034
+and SRC-052. Everything else (DEC-015, DEC-016, Q-069 to Q-073, the v012
+requirement changes) is applied.

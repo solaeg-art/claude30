@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: requirements-review
-Current-owner: independent-challenger
+Status: requirements-rework
+Current-owner: business-analyst
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: requirements v008 frozen sha256:af2ade12bfea86df498f375cd9bcde9d57874edfdd75e47e9bada752dd2c9643; F-030..F-033 addressed; Q-074, Q-075 answered → next: independent-challenger
+Latest-handoff: reviews/requirements-008.md CHANGES_REQUESTED (F-034..F-037) → next: business-analyst
 
 ## Profile
 Profile: sensitive
@@ -230,3 +230,4 @@ Coverage: requirements v006 sha256:6661835ac6f99c5a4c8344f7e1c8b6668041827d299ab
 | 2026-12-01T11:37:41Z | requirements-rework | requirements-rework | business-analyst | gate 2 reopened by komy: Widened reopen (review 007 F-030, F-031): carry komy's Q-024 (final designs after the cap, reconciled by Q-074 A), Q-028 with Q-069/Q-073 (daily plan limits) and Q-030 (vet re-checks every rule change) into the requirements; invalidated: requirements/v006 |
 | 2026-12-01T11:53:58Z | requirements-rework | requirements-rework | business-analyst | gate 2 reopened by komy: Q-075 yes: the fundi or quantity surveyor re-checks every later change to the materials rules and the budget-to-birds table; RISK-008 (materials quantities wrong) and the re-check requirement must carry it; invalidated: requirements/v006 |
 | 2026-12-01T11:56:03Z | requirements-rework | requirements-review | independent-challenger | requirements v008 frozen sha256:af2ade12bfea86df498f375cd9bcde9d57874edfdd75e47e9bada752dd2c9643; F-030..F-033 addressed; Q-074, Q-075 answered |
+| 2026-12-01T12:00:16Z | requirements-review | requirements-rework | business-analyst | reviews/requirements-008.md CHANGES_REQUESTED (F-034..F-037) |

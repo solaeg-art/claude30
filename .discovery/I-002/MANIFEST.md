@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: designing
-Current-owner: system-designer
+Status: requirements-rework
+Current-owner: business-analyst
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: Gate 3 decisions decided by komy: DEC-002, 003, 006, 007, 008, 010, 011, 012, 013, 014 (DEC-001, 004, 005, 009 superseded) → next: system-designer
+Latest-handoff: gate 2 reopened by komy: Q-068 yes (alert when Anthropic refuses because prepaid credit is used up) changes FR-012 (c), its oracle and VER-021; komy chose to reopen the requirements for this change (6 a); invalidated: requirements/v006 → next: business-analyst
 
 ## Profile
 Profile: sensitive
@@ -65,7 +65,7 @@ Current-handoff: none
 | requirements/v003 | requirements | v003 | sha256:29c31ace7a6738ac194eea0cf33820ddaaaedc407dd093de0388d9128dc96ae6 | withdrawn |
 | requirements/v004 | requirements | v004 | sha256:5b981555f9759ba42d7d8503be29e1cafa4318391673efc15ba85effe84e7b64 | invalidated |
 | requirements/v005 | requirements | v005 | sha256:ff1700b354cb27e0ab0fff115374556f9904557975be969e47352b01683e639f | withdrawn |
-| requirements/v006 | requirements | v006 | sha256:6661835ac6f99c5a4c8344f7e1c8b6668041827d299ab9ae1b96447275654d0d | approved |
+| requirements/v006 | requirements | v006 | sha256:6661835ac6f99c5a4c8344f7e1c8b6668041827d299ab9ae1b96447275654d0d | invalidated |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -144,9 +144,10 @@ Current-handoff: none
 | Q-066 | blocking | 2 | Confirm the notice wording about Anthropic (the reviewer noted komy chose only 'option A'): 'The plan text is written by Anthropic's AI, Claude. Anthropic normally keeps what it receives for 30 days, may keep items its safety systems flag for up to 2 years, and keeps copies longer when the law requires. We never send your name or phone number.' Also: may Anthropic's 'safeguards' arrangement, which stores sealed copies in a storage space komy owns outside Kenya, ever be used (yes / no)? | data-owner | lead | before next requirements freeze | answered | wording confirmed: 'The plan text is written by Anthropic's AI, Claude. Anthropic normally keeps what it receives for 30 days, may keep items its safety systems flag for up to 2 years, and keeps copies longer when the law requires. We never send your name or phone number.' Safeguards: no, Anthropic's safeguards arrangement (sealed copies in a komy-owned store outside Kenya) is never used | komy; user-turn:2026-12-01/Q-065 a, Q-066 wording confirmed, safeguards no, push |
 | Q-067 | non-blocking | 4 | May this record set prove Anthropic's standard 30-day keeping under LP-P7 (b)(i): the accepted Commercial Terms version and date; a dated Console capture showing the setting, or showing no zero retention active plus komy's statement that no grant exists; a dated copy of Anthropic's live retention page; the planner workspace name? | data-owner | lead | before Gate 4 approval | answered | yes: the record set (accepted Commercial Terms version and date; dated Console capture showing no zero retention active, plus komy's statement that no grant exists; dated copy of Anthropic's live retention page; planner workspace name) proves standard keeping (read back as group 1 and confirmed) | komy; user-turn:2026-12-01/group 1 confirmed |
 | Q-068 | non-blocking | 4 | Should the immediate alert (FR-012 c) also fire when Anthropic refuses because the prepaid credit is used up, which lasts until credit is added? A yes changes FR-012's check (a small requirements change). | risk-owner | lead | before Gate 4 approval | answered | yes: the immediate alert (FR-012 c) also fires when Anthropic refuses because the prepaid credit is used up (read back as group 3 and confirmed) | komy; user-turn:2026-12-01/group 3 confirmed, push |
-| Q-069 | non-blocking | 4 | Daily caps (Q-028): at most 5 new plans a day per internet address and 60 a day overall? | sponsor | lead | before Gate 4 approval | open | — | none |
-| Q-070 | non-blocking | 4 | Are the planner's other fixed wordings (labels, buttons, messages) approved by komy as one two-language list, as I-001's Q-072? | product-owner | lead | before Gate 4 approval | open | — | none |
-| Q-071 | non-blocking | 4 | Do the 'Farm planner' link and tab open the Swahili planner first, as 'Learn' does? | product-owner | lead | before Gate 4 approval | open | — | none |
+| Q-069 | non-blocking | 4 | Daily caps (Q-028): at most 5 new plans a day per internet address and 60 a day overall? | sponsor | lead | before Gate 4 approval | answered | 3 yes: at most 5 new plans a day per internet address and 60 a day overall | komy; user-turn:2026-12-01/1 A, 2 A, 3 yes, 4 yes, 5 yes, 6 a, 7 a, push |
+| Q-070 | non-blocking | 4 | Are the planner's other fixed wordings (labels, buttons, messages) approved by komy as one two-language list, as I-001's Q-072? | product-owner | lead | before Gate 4 approval | answered | 4 yes: the planner's other fixed wordings are approved by komy as one two-language list, as I-001's Q-072 | komy; user-turn:2026-12-01/1 A, 2 A, 3 yes, 4 yes, 5 yes, 6 a, 7 a, push |
+| Q-071 | non-blocking | 4 | Do the 'Farm planner' link and tab open the Swahili planner first, as 'Learn' does? | product-owner | lead | before Gate 4 approval | answered | 5 yes: the 'Farm planner' link and tab open the Swahili planner first, as 'Learn' does | komy; user-turn:2026-12-01/1 A, 2 A, 3 yes, 4 yes, 5 yes, 6 a, 7 a, push |
+| Q-072 | non-blocking | 4 | SPIKE-004 (web process under threads) and SPIKE-002 (Swahili and English number reader): run before Gate 4 approval, or carried as the building team's first job with stop-and-return if either fails? | architect | lead | before Gate 4 approval | answered | 7 a: both become the building team's first job, with stop-and-return to planning if either fails | komy; user-turn:2026-12-01/1 A, 2 A, 3 yes, 4 yes, 5 yes, 6 a, 7 a, push |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |
@@ -172,8 +173,8 @@ Current-handoff: none
 | DEC-012 | 3 | architect | decided | sha256:3ad4caaaaef8e8fe6fd40271657ab1eb657042aa8d1fb21798a5437274af82b3 | none |
 | DEC-013 | 3 | sponsor | decided | sha256:42d5b811e2bf6eee08db96c609fcd50a3d30e9b59e14b06faf2666cf263b32a3 | none |
 | DEC-014 | 3 | data-owner | decided | sha256:3d2f4c5341b06d4b3490fd5689bde48f7c1964f4210eb6812e8eb5cd45ced4af | none |
-| DEC-015 | 4 | data-owner | proposed | sha256:6f0153dcae5b5deb30eea43e0f6b2e3daf8b8e711cb2710327cfd7fb93108556 | none |
-| DEC-016 | 4 | sponsor | proposed | sha256:febc9ed57b02647fab5bba3e7b0f09a4cadae78ac7677221d1028586c4cae239 | none |
+| DEC-015 | 4 | data-owner | decided | sha256:6f0153dcae5b5deb30eea43e0f6b2e3daf8b8e711cb2710327cfd7fb93108556 | none |
+| DEC-016 | 4 | sponsor | decided | sha256:febc9ed57b02647fab5bba3e7b0f09a4cadae78ac7677221d1028586c4cae239 | none |
 
 ## Risks
 | ID | Acceptance-owner | State | Human | Wording | Receipt | Risk-digest |
@@ -186,6 +187,7 @@ Coverage: requirements v006 sha256:6661835ac6f99c5a4c8344f7e1c8b6668041827d299ab
 | When | From-gate | Impact | Invalidated | Reason | Human | Receipt |
 | --- | --- | --- | --- | --- | --- | --- |
 | 2026-11-30T23:01:18Z | 2 | BR-005,BR-007,BR-009,FR-006,FR-011,RISK-009,RISK-010,VER-019,VER-020,VER-028 | requirements/v004 | SRC-037: no Anthropic arrangement ends every kept copy within 31 days (flagged content up to 2 years, legal holds open-ended), so LP-P7 under Q-061 a can never be met; komy chose option A: the 31-day promise covers the platform only, and the notice states Anthropic's keeping honestly | komy | user-turn:2026-11-30/Reopen I-002 requirements, option A, push |
+| 2026-12-01T08:17:07Z | 2 | FR-012,VER-021,RISK-012 | requirements/v006 | Q-068 yes (alert when Anthropic refuses because prepaid credit is used up) changes FR-012 (c), its oracle and VER-021; komy chose to reopen the requirements for this change (6 a) | komy | user-turn:2026-12-01/1 A, 2 A, 3 yes, 4 yes, 5 yes, 6 a, 7 a, push |
 
 ## Execution handoff receipts
 | When | Key | Hash | Event | Detail |
@@ -213,3 +215,4 @@ Coverage: requirements v006 sha256:6661835ac6f99c5a4c8344f7e1c8b6668041827d299ab
 | 2026-12-01T04:49:15Z | requirements-approval | requirements-approved | system-designer | requirements v006 approved by komy (product-owner) against sha256:6661835ac6f99c5a4c8344f7e1c8b6668041827d299ab9ae1b96447275654d0d |
 | 2026-12-01T04:57:06Z | requirements-approved | options-review | lead (coordinating decisions owned by human:komy (architect); human:komy (data-owner); human:komy (product-owner); human:komy (risk-owner); human:komy (sponsor)) | 03-options.md refreshed for v006; DEC-011..014 proposed (superseding DEC-001, 004, 005, 009 pending owner) |
 | 2026-12-01T07:46:14Z | options-review | designing | system-designer | Gate 3 decisions decided by komy: DEC-002, 003, 006, 007, 008, 010, 011, 012, 013, 014 (DEC-001, 004, 005, 009 superseded) |
+| 2026-12-01T08:17:07Z | designing | requirements-rework | business-analyst | gate 2 reopened by komy: Q-068 yes (alert when Anthropic refuses because prepaid credit is used up) changes FR-012 (c), its oracle and VER-021; komy chose to reopen the requirements for this change (6 a); invalidated: requirements/v006 |

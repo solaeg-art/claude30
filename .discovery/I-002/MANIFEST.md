@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: requirements-approved
-Current-owner: system-designer
+Status: options-review
+Current-owner: lead (coordinating decisions owned by human:komy (architect); human:komy (data-owner); human:komy (product-owner); human:komy (risk-owner); human:komy (sponsor))
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: requirements v006 approved by komy (product-owner) against sha256:6661835ac6f99c5a4c8344f7e1c8b6668041827d299ab9ae1b96447275654d0d → next: system-designer
+Latest-handoff: 03-options.md refreshed for v006; DEC-011..014 proposed (superseding DEC-001, 004, 005, 009 pending owner) → next: lead (coordinating decisions owned by human:komy (architect); human:komy (data-owner); human:komy (product-owner); human:komy (risk-owner); human:komy (sponsor))
 
 ## Profile
 Profile: sensitive
@@ -142,6 +142,7 @@ Current-handoff: none
 | Q-064 | non-blocking | 3 | If Gate 3 picks an arrangement where Anthropic normally keeps less than 30 days (for example zero data retention), should the notice state that shorter period (a), or keep the 'normally 30 days' wording as an upper limit (b)? | data-owner | lead | before DEC-001 decision | answered | a: if Anthropic grants zero retention, the notice states that shorter period | komy; user-turn:2026-12-01/I approve requirements v006 sha256:6661835a. The points are confirmed, Q-064 a. |
 | Q-065 | blocking | 2 | Q-038 said Claude is used with its 'shortest keeping setting', but an ordinary account has nothing below 30 days; shorter needs Anthropic's approval. What does 'shortest' mean: (a) the standard 30 days is acceptable; komy may apply for zero retention, and launch does not wait for it; the notice states whichever applies; (b) zero retention must be granted before launch; (c) other | data-owner | lead | before next requirements freeze | answered | a: the standard 30-day keeping is acceptable; komy may apply to Anthropic for zero retention, but launch does not wait for it; the notice states whichever applies | komy; user-turn:2026-12-01/Q-065 a, Q-066 wording confirmed, safeguards no, push |
 | Q-066 | blocking | 2 | Confirm the notice wording about Anthropic (the reviewer noted komy chose only 'option A'): 'The plan text is written by Anthropic's AI, Claude. Anthropic normally keeps what it receives for 30 days, may keep items its safety systems flag for up to 2 years, and keeps copies longer when the law requires. We never send your name or phone number.' Also: may Anthropic's 'safeguards' arrangement, which stores sealed copies in a storage space komy owns outside Kenya, ever be used (yes / no)? | data-owner | lead | before next requirements freeze | answered | wording confirmed: 'The plan text is written by Anthropic's AI, Claude. Anthropic normally keeps what it receives for 30 days, may keep items its safety systems flag for up to 2 years, and keeps copies longer when the law requires. We never send your name or phone number.' Safeguards: no, Anthropic's safeguards arrangement (sealed copies in a komy-owned store outside Kenya) is never used | komy; user-turn:2026-12-01/Q-065 a, Q-066 wording confirmed, safeguards no, push |
+| Q-067 | non-blocking | 4 | May this record set prove Anthropic's standard 30-day keeping under LP-P7 (b)(i): the accepted Commercial Terms version and date; a dated Console capture showing the setting, or showing no zero retention active plus komy's statement that no grant exists; a dated copy of Anthropic's live retention page; the planner workspace name? | data-owner | lead | before Gate 4 approval | open | — | none |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |
@@ -163,6 +164,10 @@ Current-handoff: none
 | DEC-008 | 3 | data-owner | proposed | sha256:8c1825fdf7202538113722a34814b7035248fc0be8b190de7a726929d20e624e | none |
 | DEC-009 | 3 | data-owner | proposed | sha256:aa69662c449b96fe7ab2808a0719468c74cfdf666e25591c194992f1776da793 | none |
 | DEC-010 | 3 | data-owner | proposed | sha256:ecb68d2549a09bc45dd319940715c75ad2c2ea80ba96850cf7c7d828dee52792 | none |
+| DEC-011 | 3 | data-owner | proposed | sha256:b89dd7368a41db475c6c5bae8d129b5d46379e769ee6c58961f65b431398faf3 | none |
+| DEC-012 | 3 | architect | proposed | sha256:3ad4caaaaef8e8fe6fd40271657ab1eb657042aa8d1fb21798a5437274af82b3 | none |
+| DEC-013 | 3 | sponsor | proposed | sha256:42d5b811e2bf6eee08db96c609fcd50a3d30e9b59e14b06faf2666cf263b32a3 | none |
+| DEC-014 | 3 | data-owner | proposed | sha256:3d2f4c5341b06d4b3490fd5689bde48f7c1964f4210eb6812e8eb5cd45ced4af | none |
 
 ## Risks
 | ID | Acceptance-owner | State | Human | Wording | Receipt | Risk-digest |
@@ -200,3 +205,4 @@ Coverage: requirements v006 sha256:6661835ac6f99c5a4c8344f7e1c8b6668041827d299ab
 | 2026-12-01T01:13:56Z | requirements-rework | requirements-review | independent-challenger | requirements v006 frozen sha256:6661835ac6f99c5a4c8344f7e1c8b6668041827d299ab9ae1b96447275654d0d; F-025..F-029 addressed; Q-065, Q-066 answered |
 | 2026-12-01T01:17:14Z | requirements-review | requirements-approval | human:komy (product-owner) | reviews/requirements-006.md PASS; F-001..F-029 closed |
 | 2026-12-01T04:49:15Z | requirements-approval | requirements-approved | system-designer | requirements v006 approved by komy (product-owner) against sha256:6661835ac6f99c5a4c8344f7e1c8b6668041827d299ab9ae1b96447275654d0d |
+| 2026-12-01T04:57:06Z | requirements-approved | options-review | lead (coordinating decisions owned by human:komy (architect); human:komy (data-owner); human:komy (product-owner); human:komy (risk-owner); human:komy (sponsor)) | 03-options.md refreshed for v006; DEC-011..014 proposed (superseding DEC-001, 004, 005, 009 pending owner) |

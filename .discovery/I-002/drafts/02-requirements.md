@@ -39,8 +39,9 @@
 > open, recorded or proposed.** Open non-blocking: Q-014, Q-018 and
 > Q-025 to Q-027; Q-062 (Gate 3). Q-024, Q-028, Q-030 and Q-063 are
 > answered (receipt "group 3 confirmed, push"); Q-064 is answered a (at
-> the v006 approval); Q-074 is answered A (SRC-045); see "Open questions"
-> and "Answered since the second Gate 2 reopen".
+> the v006 approval); Q-074 is answered A (SRC-045); Q-075 is answered
+> yes (SRC-046); see "Open questions" and "Answered since the second Gate
+> 2 reopen".
 > **Second Gate 2 reopen (Q-068).** komy reopened Gate 2 again after
 > requirements v006 was approved (MANIFEST.md Invalidations,
 > 2026-12-01T08:17:07Z; requirements v006 invalidated; impact set FR-012,
@@ -92,6 +93,18 @@
 > in line (F-032); FR-012 (c) now names its lasting forms, adds HTTP 403
 > `permission_error`, and gives a rule for any refusal in neither list
 > (F-033).
+> **Third widening (Q-075).** komy answered Q-075 yes and the reopen was
+> widened to RISK-008 (MANIFEST.md Invalidations, 2026-12-01T11:53:58Z;
+> requirements v006 invalidated; impact set RISK-008; receipt "Q-075 yes,
+> push", SRC-046). Cause: Q-030 names only the vet's fixed rules (LP-P1).
+> komy's answer: the fundi or quantity surveyor also re-checks every later
+> change to the materials rules and the budget-to-birds table (the LP-P2
+> list) before farmers see them. FR-017 and VER-029 now cover both lists
+> (the vet or livestock officer for LP-P1, the fundi or quantity surveyor
+> for LP-P2, komy approving each, with a dated record naming the exact
+> version); BR-002 states it; RISK-008's treatment no longer says "later
+> rule changes depend on Q-030", and RISK-002's treatment no longer
+> points to Q-075 as open.
 > Every `Priority`, every RISK `Treatment`, `Likelihood` and `Impact`, and
 > every number marked "analyst proposal" is the analyst's proposal; komy
 > decides them at approval.
@@ -632,17 +645,17 @@ Open-questions: Q-027
 ## BR-002 - Checked rules set every number; the AI only explains
 Owning-gate: 2
 Links: OUTCOME-001
-Statement: A qualified Kenyan livestock officer or vet writes or checks the fixed rules once (bird densities, house sizes, sketch sizes, feed, water, ventilation sizes, step-by-step timings, the equipment counts of feeders, drinkers, nest boxes and perches, and how each of the four extra inputs of Q-055 and each "not sure" changes them), a qualified fundi or quantity surveyor checks the materials-quantity rules and the budget-to-birds table once, and komy approves them, all before launch; the planner does not go public until every one of these checks is done (BR-009). After launch, the vet or livestock officer re-checks every later change to the fixed rules he or she checks (the LP-P1 list), and komy approves it, before any plan shown to a farmer uses the changed rule (Q-030; FR-017). On test copies only, while a rule set is still unchecked, the materials list says "approximate; confirm with your fundi" and the suggested flock size says "approximate; check costs locally"; each label goes once its check is done, so a farmer never sees one. Every number in a plan or roadmap, whether written in figures or in words, is of a kind listed under "Kinds of number in a plan", comes from the source that table names, and has the checker it names. The AI only explains those numbers and writes the plan and roadmap around them.
-Source: SRC-017 and SRC-027 (Q-008), SRC-019 and SRC-028 (Q-002), SRC-021 (Q-031, Q-032), SRC-024 (Q-033, Q-039, Q-040), SRC-026 (Q-050), SRC-030 (Q-055, Q-057), SRC-031 (Q-059); MANIFEST.md Questions row Q-030 (answered yes, receipt "group 3 confirmed, push"); review F-017, F-020, F-031
+Statement: A qualified Kenyan livestock officer or vet writes or checks the fixed rules once (bird densities, house sizes, sketch sizes, feed, water, ventilation sizes, step-by-step timings, the equipment counts of feeders, drinkers, nest boxes and perches, and how each of the four extra inputs of Q-055 and each "not sure" changes them), a qualified fundi or quantity surveyor checks the materials-quantity rules and the budget-to-birds table once, and komy approves them, all before launch; the planner does not go public until every one of these checks is done (BR-009). After launch, the vet or livestock officer re-checks every later change to the fixed rules he or she checks (the LP-P1 list), and the fundi or quantity surveyor re-checks every later change to the materials-quantity rules and the budget-to-birds table (the LP-P2 list), and komy approves each, before any plan shown to a farmer uses the changed rule or table (Q-030, Q-075; FR-017). On test copies only, while a rule set is still unchecked, the materials list says "approximate; confirm with your fundi" and the suggested flock size says "approximate; check costs locally"; each label goes once its check is done, so a farmer never sees one. Every number in a plan or roadmap, whether written in figures or in words, is of a kind listed under "Kinds of number in a plan", comes from the source that table names, and has the checker it names. The AI only explains those numbers and writes the plan and roadmap around them.
+Source: SRC-017 and SRC-027 (Q-008), SRC-019 and SRC-028 (Q-002), SRC-021 (Q-031, Q-032), SRC-024 (Q-033, Q-039, Q-040), SRC-026 (Q-050), SRC-030 (Q-055, Q-057), SRC-031 (Q-059); MANIFEST.md Questions row Q-030 (answered yes, receipt "group 3 confirmed, push"); SRC-046 (Q-075 yes); review F-017, F-020, F-031
 Rationale: Wrong numbers can harm birds and waste the farmer's money; fixed rules can be checked, AI text cannot be relied on to.
 Owner: product-owner
 Priority: must
 Consequence-of-omission: The AI could invent densities or sizes that overcrowd birds or overspend the farmer's money.
 Example: Given the checked rules give 300 birds for a made-up 60 square metre area, when the AI writes the plan, then the plan says 300 birds, never another number.
-Acceptance-oracle: For each made-up fixture, every number in the shown plan and roadmap, in figures, in words or mixed, in English and in Swahili, is of an allowed kind in "Kinds of number in a plan" and equals the value its source gives for those inputs; no number of any other kind appears; before the planner goes public, every rule set and table in use carries the check of the checker the table names (the livestock officer's or vet's check of the bird, sketch, feed, water, ventilation, timing and equipment-count rules; the fundi's or quantity surveyor's check of the materials rules and the budget table) and komy's approval, with none outstanding; no plan shown in production carries an "approximate" label (VER-016, VER-028); and after launch, no plan shown to a farmer uses a changed fixed rule that lacks the vet's or livestock officer's re-check and komy's approval (FR-017, VER-029).
+Acceptance-oracle: For each made-up fixture, every number in the shown plan and roadmap, in figures, in words or mixed, in English and in Swahili, is of an allowed kind in "Kinds of number in a plan" and equals the value its source gives for those inputs; no number of any other kind appears; before the planner goes public, every rule set and table in use carries the check of the checker the table names (the livestock officer's or vet's check of the bird, sketch, feed, water, ventilation, timing and equipment-count rules; the fundi's or quantity surveyor's check of the materials rules and the budget table) and komy's approval, with none outstanding; no plan shown in production carries an "approximate" label (VER-016, VER-028); and after launch, no plan shown to a farmer uses a changed rule or table that lacks the re-check of the checker the LP-P1 or LP-P2 list names and komy's approval (FR-017, VER-029).
 Assumptions: none
 Dependencies: launch preconditions LP-P1 and LP-P2
-Open-questions: none. Q-030 is answered yes (FR-017). Whether the fundi or quantity surveyor also re-checks later changes to the materials rules and the budget-to-birds table is not covered by Q-030, which names the vet's fixed rules; proposed as Q-075 (see "Open questions").
+Open-questions: none. Q-030 (the vet's rules) and Q-075 (the fundi's or quantity surveyor's rules and table, SRC-046) are answered yes (FR-017).
 
 ## BR-003 - Layout and sizes only, structure left to a qualified person
 Owning-gate: 2
@@ -1008,21 +1021,21 @@ Assumptions: none
 Dependencies: launch precondition LP-P1 (the vet's rules for the four inputs)
 Open-questions: none
 
-## FR-017 - A changed fixed rule reaches farmers only after the vet's re-check
+## FR-017 - A changed fixed rule or table reaches farmers only after its checker's re-check
 Owning-gate: 2
 Links: BR-002
 Verification: VER-029
-Statement: After launch, every change to a fixed rule the vet or livestock officer checks (the rules listed under LP-P1: bird density, house size, sketch sizes, feed, water, water storage, ventilation, step-by-step timings, equipment counts, and the rules for the four extra inputs and each "not sure") is re-checked by a qualified Kenyan livestock officer or vet and approved by komy before any plan shown to a farmer uses it. Each re-check and approval is recorded with its date and names the exact version of the rules it covers. Production never uses a version of these rules that lacks such a record, and never shows an "approximate" label in its place (Q-059).
-Source: MANIFEST.md Questions row Q-030 (answered yes, receipt "group 3 confirmed, push": the vet or livestock officer re-checks every later change to the planner's fixed rules); SRC-019 and SRC-028 (Q-002); SRC-031 (Q-059); review F-031
-Rationale: The checked rules set every number a farmer sees (BR-002); an unchecked change would reach every later plan, unlabelled, because production shows no "approximate" label (Q-059).
+Statement: After launch, (a) every change to a fixed rule the vet or livestock officer checks (the rules listed under LP-P1: bird density, house size, sketch sizes, feed, water, water storage, ventilation, step-by-step timings, equipment counts, and the rules for the four extra inputs and each "not sure") is re-checked by a qualified Kenyan livestock officer or vet (Q-030), and (b) every change to the materials-quantity rules or the budget-to-birds table (the LP-P2 list) is re-checked by a qualified fundi or quantity surveyor (Q-075); in both cases komy approves the change before any plan shown to a farmer uses it. Each re-check and approval is recorded with its date and names the exact version of the rules or table it covers. Production never uses a version of these rules or this table that lacks such a record, and never shows an "approximate" label in its place (Q-059).
+Source: MANIFEST.md Questions row Q-030 (answered yes, receipt "group 3 confirmed, push": the vet or livestock officer re-checks every later change to the planner's fixed rules); SRC-046 (Q-075 yes, receipt "Q-075 yes, push": the fundi or quantity surveyor also re-checks every later change to the materials rules and the budget-to-birds table before farmers see them); SRC-019 and SRC-028 (Q-002); SRC-021 (Q-031); SRC-024 (Q-033); SRC-031 (Q-059); review F-031
+Rationale: The checked rules and the budget-to-birds table set every number a farmer sees (BR-002); an unchecked change would reach every later plan, unlabelled, because production shows no "approximate" label (Q-059).
 Owner: product-owner
 Priority: must
-Consequence-of-omission: A wrong changed density, ventilation or warmth rule overcrowds or harms birds in every plan made after the change, with nobody qualified having looked (RISK-002).
-Example: Given production using a made-up rule version 3 with a density of 5 birds per square metre, when komy changes it to 6 birds per square metre as version 4, then every plan keeps using version 3 until the vet's dated re-check and komy's approval of version 4 are recorded, and only then do plans show the version 4 numbers.
-Acceptance-oracle: On a test copy, a changed made-up rule version without a recorded re-check and approval is never used for a plan, and the same version with both recorded is used; and, by inspection of the production rule records, every version of these rules used in production since launch carries the vet's or livestock officer's dated re-check and komy's dated approval naming that version.
+Consequence-of-omission: A wrong changed density, ventilation or warmth rule overcrowds or harms birds, and a wrong changed materials rule or budget-to-birds row makes farmers buy too much or too little or plan a flock they cannot afford, in every plan made after the change, with nobody qualified having looked (RISK-002, RISK-008).
+Example: Given production using a made-up rule version 3 with a density of 5 birds per square metre, when komy changes it to 6 birds per square metre as version 4, then every plan keeps using version 3 until the vet's dated re-check and komy's approval of version 4 are recorded, and only then do plans show the version 4 numbers. Likewise, given a made-up budget-to-birds table version 2, when komy changes one row as version 3, then plans keep using version 2 until the fundi's or quantity surveyor's dated re-check and komy's approval of version 3 are recorded.
+Acceptance-oracle: On a test copy, for a vet-checked rule set and for each of the materials rules and the budget-to-birds table, a changed made-up version without a recorded re-check and approval is never used for a plan, a version whose re-check is by the wrong checker is never used, and the same version with the right checker's re-check and komy's approval recorded is used; and, by inspection of the production records, every version of these rules and of this table used in production since launch carries the dated re-check of the checker its list names (LP-P1: livestock officer or vet; LP-P2: fundi or quantity surveyor) and komy's dated approval, each naming that version.
 Assumptions: none
 Dependencies: launch precondition LP-P1 (the first check)
-Open-questions: none for the vet's rules. Q-075 asks whether the fundi or quantity surveyor likewise re-checks later changes to the materials rules and the budget-to-birds table, which Q-030 does not name.
+Open-questions: none. Q-030 and Q-075 are answered yes.
 
 ## FR-018 - Daily limits on new plans, with a polite message
 Owning-gate: 2
@@ -1184,7 +1197,7 @@ Verification: VER-016, VER-029
 Statement: A wrong density, ventilation or water rule overcrowds or harms birds and wastes the farmer's money, in every plan that uses it.
 Likelihood: medium
 Impact: high
-Treatment: proposed reduce: rules written or checked once by a qualified Kenyan livestock officer or vet and approved by komy (Q-002); ventilation sizes and step-by-step timings checked by the same vet or livestock officer (Q-040); the budget table checked by the fundi or quantity surveyor (Q-033); all checks done before launch (Q-050); every later change to the vet's fixed rules re-checked by the vet or livestock officer and approved by komy before farmers see it (Q-030, FR-017); harm reports pause new plans until the checker has looked (FR-014, Q-047); whether the fundi re-checks later changes to the materials rules and budget table is Q-075; acceptance is the risk-owner's decision
+Treatment: proposed reduce: rules written or checked once by a qualified Kenyan livestock officer or vet and approved by komy (Q-002); ventilation sizes and step-by-step timings checked by the same vet or livestock officer (Q-040); the budget table checked by the fundi or quantity surveyor (Q-033); all checks done before launch (Q-050); every later change to the vet's fixed rules re-checked by the vet or livestock officer and approved by komy before farmers see it (Q-030, FR-017); harm reports pause new plans until the checker has looked (FR-014, Q-047); every later change to the materials rules and the budget table re-checked by the fundi or quantity surveyor and approved by komy before farmers see it (Q-075, FR-017); acceptance is the risk-owner's decision
 Acceptance-owner: risk-owner
 Residual: yes
 
@@ -1245,12 +1258,12 @@ Residual: yes
 
 ## RISK-008 - Materials quantities are wrong
 Owning-gate: 2
-Links: FR-005, BR-002
-Verification: VER-016
+Links: FR-005, BR-002, FR-017
+Verification: VER-016, VER-029
 Statement: A materials list over- or under-states quantities, so the farmer buys too much or too little; or it gives too few feeders, drinkers, nest boxes or perches for the birds, which harms their welfare.
 Likelihood: medium
 Impact: medium
-Treatment: proposed reduce: materials rules checked once by a qualified fundi or quantity surveyor, and equipment-count rules by the livestock officer or vet, before launch; the planner does not go public with any check outstanding, so "approximate" labels appear only on test copies (Q-031, Q-059, BR-009); later rule changes depend on Q-030; acceptance is the risk-owner's decision
+Treatment: proposed reduce: materials rules checked once by a qualified fundi or quantity surveyor, and equipment-count rules by the livestock officer or vet, before launch; the planner does not go public with any check outstanding, so "approximate" labels appear only on test copies (Q-031, Q-059, BR-009); after launch, every later change to the materials rules or the budget-to-birds table is re-checked by the fundi or quantity surveyor (Q-075) and every later change to the equipment-count rules by the livestock officer or vet (Q-030), each approved by komy with a dated record naming the exact version, before any plan shown to a farmer uses it (FR-017, VER-029); acceptance is the risk-owner's decision
 Acceptance-owner: risk-owner
 Residual: yes
 
@@ -1499,9 +1512,9 @@ Method: inspection before the planner is first made reachable by the public in p
 Environment: not applicable: review of launch records and the production configuration description (no farmer data)
 Evidence-owner: sponsor; data-owner for LP-P7
 
-## VER-029 - A changed fixed rule is used only after the vet's re-check
+## VER-029 - A changed fixed rule or table is used only after its checker's re-check
 Owning-gate: 2
-Method: automated test on a test copy: introduce a changed made-up version of a vet-checked rule set with no re-check record and confirm no plan uses it; add the vet's re-check and komy's approval for that exact version and confirm plans use it; plus inspection, after each rule change in production and at each review of the rule records, that every version of the vet's fixed rules used since launch carries the vet's or livestock officer's dated re-check and komy's dated approval naming that version (Q-030; FR-017)
+Method: automated test on a test copy, run once for a vet-checked rule set (LP-P1), once for the materials rules and once for the budget-to-birds table (LP-P2): introduce a changed made-up version with no re-check record and confirm no plan uses it; add a re-check by the wrong checker (the fundi for an LP-P1 rule, the vet for an LP-P2 rule or table) and confirm no plan uses it; add the right checker's re-check and komy's approval for that exact version and confirm plans use it; plus inspection, after each change in production and at each review of the rule records, that every version of the LP-P1 rules, the materials rules and the budget-to-birds table used since launch carries the dated re-check of the checker its list names (livestock officer or vet; fundi or quantity surveyor) and komy's dated approval, each naming that version (Q-030, Q-075; FR-017)
 Environment: test copy with made-up data; review of the production rule records (no farmer data)
 Evidence-owner: tester (building team) for the automated test; product-owner for the inspection
 
@@ -1555,7 +1568,7 @@ LP-P1 grows for 1, 2 and 3; the NFR-006 test set covers texts for the new
 choices; the notice (FR-011) already covers "his answers".
 
 ## Open questions
-One question is proposed in this rework (Q-075, below). Recorded open
+No question is proposed in this rework. Recorded open
 questions, not repeated here: Q-014, Q-018 and Q-025 to Q-027 (all
 non-blocking); Q-062 (Gate 3, non-blocking). Q-017, Q-058 and Q-059 are
 answered (SRC-031); Q-060 (proposed as PQ-60) is answered (SRC-035);
@@ -1563,8 +1576,9 @@ Q-061 is re-answered after the Gate 2 reopen (SRC-039; the earlier
 answer, SRC-036, is superseded); Q-065 and Q-066 are answered, and Q-038
 is updated by Q-065 a (SRC-040); Q-024, Q-028, Q-030 and Q-063 are
 answered (receipt "group 3 confirmed, push"); Q-064 is answered a at the
-v006 approval; Q-074 is answered A (SRC-045). No blocking question is
-open.
+v006 approval; Q-074 is answered A (SRC-045); Q-075 is answered yes
+(SRC-046; see "Answered since the second Gate 2 reopen"). No blocking
+question is open.
 
 ### Q-064 - Notice wording about Anthropic under zero data retention (answered a)
 komy answered "Q-064 a" when he approved requirements v006 (MANIFEST.md
@@ -1574,28 +1588,13 @@ an upper limit. The sentence itself is written when a grant exists, and
 is translated and lawyer-checked before production uses that arrangement
 ("Anthropic's copy, stated once" item (2), FR-011, LP-P7 (b)(iv)).
 
-### Q-075 - Does the fundi or quantity surveyor re-check later changes to the materials rules and the budget-to-birds table?
-- Class: non-blocking
-- Gate: 2
-- Question: Q-030 says the vet or livestock officer re-checks every later
-  change to the planner's fixed rules. The materials-quantity rules and
-  the budget-to-birds table are checked once by the fundi or quantity
-  surveyor (Q-031, Q-033), not by the vet. When one of those changes
-  after launch, must the fundi or quantity surveyor re-check it before
-  farmers see it?
-- Why it matters: production shows no "approximate" label (Q-059), so an
-  unchecked change to materials quantities or the suggested flock size
-  would reach farmers unlabelled (RISK-002, RISK-008). A yes would extend
-  FR-017 and VER-029 to those rules.
-- Example answers: (a) yes, the fundi or quantity surveyor re-checks every
-  later change to the materials rules and the budget table, and komy
-  approves, as for the vet's rules; (b) komy alone approves later changes
-  to those rules; (c) those rules are never changed after launch without
-  a new launch-style check.
-- Answer owner: product-owner (komy)
-- Due by: before the requirements are next approved
-
-Ranked by decision impact: Q-075 is the only proposal.
+### Q-075 - Fundi or quantity surveyor re-checks later changes (answered yes)
+Proposed in the previous rework and recorded by the lead as Q-075. komy
+answered yes (receipt "Q-075 yes, push", SRC-046): the fundi or quantity
+surveyor also re-checks every later change to the materials rules and the
+budget-to-birds table before farmers see them, and the reopen was widened
+to RISK-008 (MANIFEST.md Invalidations row 2026-12-01T11:53:58Z). Carried
+by BR-002, FR-017, VER-029, RISK-002 and RISK-008.
 
 ## Answered since review pass 001
 For the record; the answers are in MANIFEST.md and the sources in
@@ -1724,13 +1723,22 @@ carry (review F-030 to F-032).
 | --- | --- | --- | --- |
 | lead's question after review pass 007 | Q-074 (answered A: the cap stays exact; each preliminary plan sets aside enough for its final design; new preliminary plans stop earlier; SRC-045) | F-030 | status note, target process step 10, exception "Monthly cap reached", BR-006, FR-008, NFR-005, VER-008, RISK-006 |
 | recorded Gate 2 question | Q-024 (answered yes, receipt "group 3 confirmed, push"; reconciled by Q-074 A) | F-030 | as Q-074; FR-018 (final designs not limited by the daily limits) |
-| recorded Gate 2 question | Q-030 (answered yes, receipt "group 3 confirmed, push") | F-031 | BR-002, new FR-017, new VER-029, RISK-002; Q-075 proposed for the fundi's rules |
+| recorded Gate 2 question | Q-030 (answered yes, receipt "group 3 confirmed, push") | F-031 | BR-002, new FR-017, new VER-029, RISK-002; Q-075 proposed for the fundi's rules (now answered; see below) |
 | recorded Gate 2 question, numbers at Gate 4 | Q-028 (answered yes, receipt "group 3 confirmed, push"), Q-069 (5 per address, 60 overall; SRC-043), Q-073 (about 10 per address in practice; 60 exact; SRC-044), Q-070 (fixed wordings as one list; SRC-043) | F-031 | target process step 10, exception "Daily limit reached", new FR-018, new VER-030, BR-006 dependencies, RISK-006 |
 | recorded Gate 3 question | Q-063 (answered yes, receipt "group 3 confirmed, push") | F-032 | status note and "Open questions" only; it concerns the platform's component check (Gate 3) and changes no requirement |
 | recorded Gate 3 question | Q-064 (answered a at the v006 approval) | F-032 | status note, "Anthropic's copy, stated once" item (2), approval precondition 7, LP-P7 (b)(iv), FR-011, "Open questions"; brief |
 | none (v006 approval) | FR-012 (b) and (c) confirmed by komy | F-032 | exception "AI unavailable or its text fails the check", FR-012, RISK-012, "Notes for the lead" |
 | none (MANIFEST.md Decisions) | DEC-001 superseded by DEC-011 | F-032 | "Anthropic's copy, stated once" item (7), "Notes for the lead" |
 | none (evidence SRC-042) | none | F-033 | exception "AI unavailable or its text fails the check", FR-012 (c) and its oracle (HTTP 403 `permission_error`; rule for unlisted refusals), RISK-012, VER-021 |
+
+komy then answered Q-075 yes, which widened the reopen to RISK-008
+(MANIFEST.md Invalidations row 2026-12-01T11:53:58Z; impact set RISK-008;
+receipt "Q-075 yes, push", SRC-046). "push" is an instruction to save
+work, not part of the answer.
+
+| Proposed as | Recorded as | Finding | Where it now lands |
+| --- | --- | --- | --- |
+| Q-075 (proposed in the previous rework, after F-031) | Q-075 (answered yes: the fundi or quantity surveyor also re-checks every later change to the materials rules and the budget-to-birds table before farmers see them; reopen widened to RISK-008; SRC-046) | F-031 | status note, BR-002 (statement, source, oracle, open questions), FR-017 (title, statement (b), source, rationale, consequence, example, oracle), VER-029, RISK-002 treatment, RISK-008 (links, verification, treatment), "Open questions" |
 
 ## Notes for the lead (outside the drafts)
 - **SRC-039 and SRC-040 are on file:** both records exist in
@@ -1748,13 +1756,11 @@ carry (review F-030 to F-032).
   preliminary plan; final designs are not limited daily" (FR-018) are
   analyst readings of komy's answers; put them to him so he can confirm
   or change them.
-- **Q-075 (fundi re-check of later changes):** proposed under "Open
-  questions"; the lead records it if it agrees.
-- **RISK-008 still says "later rule changes depend on Q-030":** RISK-008
-  is outside the widened impact set, so this rework did not edit it
-  (review F-031 asked for it to match). If the lead wants it aligned
-  (to FR-017 and Q-075), it needs komy to widen the reopen again or to
-  accept it as a status-text fix.
+- **Q-075 and RISK-008:** Q-075 is answered yes (SRC-046) and the
+  reopen was widened to RISK-008, so RISK-008 now follows FR-017 and
+  VER-029 and no longer says "later rule changes depend on Q-030". The
+  SRC-046 register row in `01-stakeholders.md` was drafted while the
+  record was being written; check it against `evidence/SRC-046.md`.
 - **Zero retention and the notice (analyst reading of Q-065 a with
   Q-016):** these drafts let production move to a granted zero-retention
   arrangement only together with the notice sentence Q-064 settles,

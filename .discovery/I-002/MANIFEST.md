@@ -142,7 +142,7 @@ Current-handoff: none
 | Q-064 | non-blocking | 3 | If Gate 3 picks an arrangement where Anthropic normally keeps less than 30 days (for example zero data retention), should the notice state that shorter period (a), or keep the 'normally 30 days' wording as an upper limit (b)? | data-owner | lead | before DEC-001 decision | answered | a: if Anthropic grants zero retention, the notice states that shorter period | komy; user-turn:2026-12-01/I approve requirements v006 sha256:6661835a. The points are confirmed, Q-064 a. |
 | Q-065 | blocking | 2 | Q-038 said Claude is used with its 'shortest keeping setting', but an ordinary account has nothing below 30 days; shorter needs Anthropic's approval. What does 'shortest' mean: (a) the standard 30 days is acceptable; komy may apply for zero retention, and launch does not wait for it; the notice states whichever applies; (b) zero retention must be granted before launch; (c) other | data-owner | lead | before next requirements freeze | answered | a: the standard 30-day keeping is acceptable; komy may apply to Anthropic for zero retention, but launch does not wait for it; the notice states whichever applies | komy; user-turn:2026-12-01/Q-065 a, Q-066 wording confirmed, safeguards no, push |
 | Q-066 | blocking | 2 | Confirm the notice wording about Anthropic (the reviewer noted komy chose only 'option A'): 'The plan text is written by Anthropic's AI, Claude. Anthropic normally keeps what it receives for 30 days, may keep items its safety systems flag for up to 2 years, and keeps copies longer when the law requires. We never send your name or phone number.' Also: may Anthropic's 'safeguards' arrangement, which stores sealed copies in a storage space komy owns outside Kenya, ever be used (yes / no)? | data-owner | lead | before next requirements freeze | answered | wording confirmed: 'The plan text is written by Anthropic's AI, Claude. Anthropic normally keeps what it receives for 30 days, may keep items its safety systems flag for up to 2 years, and keeps copies longer when the law requires. We never send your name or phone number.' Safeguards: no, Anthropic's safeguards arrangement (sealed copies in a komy-owned store outside Kenya) is never used | komy; user-turn:2026-12-01/Q-065 a, Q-066 wording confirmed, safeguards no, push |
-| Q-067 | non-blocking | 4 | May this record set prove Anthropic's standard 30-day keeping under LP-P7 (b)(i): the accepted Commercial Terms version and date; a dated Console capture showing the setting, or showing no zero retention active plus komy's statement that no grant exists; a dated copy of Anthropic's live retention page; the planner workspace name? | data-owner | lead | before Gate 4 approval | open | — | none |
+| Q-067 | non-blocking | 4 | May this record set prove Anthropic's standard 30-day keeping under LP-P7 (b)(i): the accepted Commercial Terms version and date; a dated Console capture showing the setting, or showing no zero retention active plus komy's statement that no grant exists; a dated copy of Anthropic's live retention page; the planner workspace name? | data-owner | lead | before Gate 4 approval | answered | yes: the record set (accepted Commercial Terms version and date; dated Console capture showing no zero retention active, plus komy's statement that no grant exists; dated copy of Anthropic's live retention page; planner workspace name) proves standard keeping (read back as group 1 and confirmed) | komy; user-turn:2026-12-01/group 1 confirmed |
 | Q-068 | non-blocking | 4 | Should the immediate alert (FR-012 c) also fire when Anthropic refuses because the prepaid credit is used up, which lasts until credit is added? A yes changes FR-012's check (a small requirements change). | risk-owner | lead | before Gate 4 approval | open | — | none |
 
 ## Assumptions
@@ -155,17 +155,17 @@ Current-handoff: none
 ## Decisions
 | ID | Owning-gate | Owner | State | Proposal-hash | Superseded-by |
 | --- | --- | --- | --- | --- | --- |
-| DEC-001 | 3 | data-owner | proposed | sha256:46df27ae061d5bd2a79788e309fdaf9bd2cea25f3a29253a285675f225a4f0f8 | none |
-| DEC-002 | 3 | architect | proposed | sha256:a86a40e38234b19fc9727ee0b286c6f6d79f0af73072b01c964c80d5632c8d75 | none |
-| DEC-003 | 3 | data-owner | proposed | sha256:d800f3c1a0bd80cd340e7382d2d4d660966d0d98c15e5941d565e9816a8fbf77 | none |
-| DEC-004 | 3 | architect | proposed | sha256:d2e6a6e777d5e2b71dd7cc5e6949908390052edf911c079454350a30b4921c23 | none |
-| DEC-005 | 3 | sponsor | proposed | sha256:477d204a2696df066d550502c5a54f94a4d936e754796ab9202edc9c0656ff7f | none |
+| DEC-001 | 3 | data-owner | superseded | sha256:46df27ae061d5bd2a79788e309fdaf9bd2cea25f3a29253a285675f225a4f0f8 | DEC-011 |
+| DEC-002 | 3 | architect | decided | sha256:a86a40e38234b19fc9727ee0b286c6f6d79f0af73072b01c964c80d5632c8d75 | none |
+| DEC-003 | 3 | data-owner | decided | sha256:d800f3c1a0bd80cd340e7382d2d4d660966d0d98c15e5941d565e9816a8fbf77 | none |
+| DEC-004 | 3 | architect | superseded | sha256:d2e6a6e777d5e2b71dd7cc5e6949908390052edf911c079454350a30b4921c23 | DEC-012 |
+| DEC-005 | 3 | sponsor | superseded | sha256:477d204a2696df066d550502c5a54f94a4d936e754796ab9202edc9c0656ff7f | DEC-013 |
 | DEC-006 | 3 | product-owner | proposed | sha256:31195edbb16f40ad91fa6fb1100c91b18a7a3369922be4e5647c26a44503ad12 | none |
 | DEC-007 | 3 | risk-owner | proposed | sha256:392a8c8ead8c64ead2e2956c8f0a4f819395008701cc06a82fb69eaf4d8a7179 | none |
 | DEC-008 | 3 | data-owner | proposed | sha256:8c1825fdf7202538113722a34814b7035248fc0be8b190de7a726929d20e624e | none |
-| DEC-009 | 3 | data-owner | proposed | sha256:aa69662c449b96fe7ab2808a0719468c74cfdf666e25591c194992f1776da793 | none |
+| DEC-009 | 3 | data-owner | superseded | sha256:aa69662c449b96fe7ab2808a0719468c74cfdf666e25591c194992f1776da793 | DEC-014 |
 | DEC-010 | 3 | data-owner | proposed | sha256:ecb68d2549a09bc45dd319940715c75ad2c2ea80ba96850cf7c7d828dee52792 | none |
-| DEC-011 | 3 | data-owner | proposed | sha256:b89dd7368a41db475c6c5bae8d129b5d46379e769ee6c58961f65b431398faf3 | none |
+| DEC-011 | 3 | data-owner | decided | sha256:b89dd7368a41db475c6c5bae8d129b5d46379e769ee6c58961f65b431398faf3 | none |
 | DEC-012 | 3 | architect | proposed | sha256:3ad4caaaaef8e8fe6fd40271657ab1eb657042aa8d1fb21798a5437274af82b3 | none |
 | DEC-013 | 3 | sponsor | proposed | sha256:42d5b811e2bf6eee08db96c609fcd50a3d30e9b59e14b06faf2666cf263b32a3 | none |
 | DEC-014 | 3 | data-owner | proposed | sha256:3d2f4c5341b06d4b3490fd5689bde48f7c1964f4210eb6812e8eb5cd45ced4af | none |

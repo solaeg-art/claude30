@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: requirements-review
-Current-owner: independent-challenger
+Status: requirements-rework
+Current-owner: business-analyst
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: requirements v010 frozen sha256:a79961cb00601763db58f22f30b6b7a79aff39219304d2265d0234feb39a9ed0; F-038..F-040 addressed; Q-079, Q-080 answered; OUTCOME-001 aligned → next: independent-challenger
+Latest-handoff: reviews/requirements-010.md CHANGES_REQUESTED (F-041) → next: business-analyst
 
 ## Profile
 Profile: sensitive
@@ -160,6 +160,7 @@ Current-handoff: none
 | Q-078 | blocking | 2 | If the rule checker finds a rule wrong and it is changed during the harm pause (FR-017), what happens to a held result built from the old rule after the resume: (a) shown as written; (b) remade under the new rule (a new AI request and its cost); (c) shown only if the rule it used did not change, otherwise remade? | risk-owner | lead | before next requirements freeze | answered | c: a held result is shown after the resume only if the rule it used was not changed during the pause; otherwise it is made again under the corrected rule (a new AI request and its cost) | komy; user-turn:2026-12-01/Q-078 c, push |
 | Q-079 | blocking | 2 | If the rule checker finds a rule wrong during a harm pause, may komy resume before a corrected rule version is re-checked and approved (FR-017)? (a) No: the pause lasts until the corrected version is re-checked and approved, then held results built on the old rule are remade (Q-078 c); (b) Yes, komy may resume earlier, and plans on the wrong rule are withheld until the correction | risk-owner | lead | before next requirements freeze | answered | 1 a: no; the pause lasts until the corrected rule version has been re-checked and approved (FR-017); then held results built on the old rule are remade (Q-078 c) | komy; user-turn:2026-12-01/1 a, 2 yes, 3 carry on, push |
 | Q-080 | non-blocking | 2 | After many review passes, is the framing of I-002 (a free AI farm planner inside the platform) the problem, or should requirements work carry on as framed? | sponsor | lead | before next requirements freeze | answered | 3 carry on: the framing is not the problem; requirements work carries on as framed | komy; user-turn:2026-12-01/1 a, 2 yes, 3 carry on, push |
+| Q-081 | blocking | 2 | When a rule is found wrong after a harm report (Q-079), what does a farmer see when he opens a plan already shown to him that used that rule? (a) a fixed notice that the plan used a rule since corrected, and the plan is remade at his next visit under the corrected rule (cap and limits apply); (b) the fixed notice only, no remake; (c) no change, named as a residual risk in RISK-002 | risk-owner | lead | before next requirements freeze | open | — | none |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |
@@ -247,3 +248,4 @@ Coverage: requirements v006 sha256:6661835ac6f99c5a4c8344f7e1c8b6668041827d299ab
 | 2026-12-01T16:06:43Z | requirements-review | requirements-rework | business-analyst | reviews/requirements-009.md CHANGES_REQUESTED (F-038..F-040) |
 | 2026-12-01T16:38:51Z | requirements-rework | discovery | business-analyst | gate 1 reopened by komy: Widened reopen (2 yes): OUTCOME-001's guardrail says a harm report 'pauses new plans'; it must also cover final designs (Q-076 a); invalidated: requirements/v006 |
 | 2026-12-01T16:43:03Z | discovery | requirements-review | independent-challenger | requirements v010 frozen sha256:a79961cb00601763db58f22f30b6b7a79aff39219304d2265d0234feb39a9ed0; F-038..F-040 addressed; Q-079, Q-080 answered; OUTCOME-001 aligned |
+| 2026-12-01T16:45:52Z | requirements-review | requirements-rework | business-analyst | reviews/requirements-010.md CHANGES_REQUESTED (F-041) |

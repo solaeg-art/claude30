@@ -39,6 +39,19 @@
 > open, recorded or proposed.** Open non-blocking: Q-014, Q-018, Q-024 to
 > Q-028, Q-030; Q-062, Q-063 and Q-064 (Gate 3; Q-064 is recorded in
 > MANIFEST.md, see "Open questions").
+> **Second Gate 2 reopen (Q-068).** komy reopened Gate 2 again after
+> requirements v006 was approved (MANIFEST.md Invalidations,
+> 2026-12-01T08:17:07Z; requirements v006 invalidated; impact set FR-012,
+> VER-021, RISK-012; receipt "1 A, 2 A, 3 yes, 4 yes, 5 yes, 6 a, 7 a,
+> push", item "6 a", SRC-043). Cause: komy answered Q-068 yes (receipt
+> "group 3 confirmed, push"): the immediate alert FR-012 (c) also fires
+> when Anthropic refuses because the prepaid credit is used up. Anthropic
+> publishes no HTTP status for an empty prepaid balance (SRC-042). This
+> rework changes only FR-012 (c) and its oracle, VER-021, RISK-012's
+> treatment and the matching exceptions line ("AI unavailable or its text
+> fails the check"). The requirements say which lasting refusals the alert
+> must catch, not how the planner recognises them. Review pass 006 closed
+> F-001 to F-029.
 > Every `Priority`, every RISK `Treatment`, `Likelihood` and `Impact`, and
 > every number marked "analyst proposal" is the analyst's proposal; komy
 > decides them at approval.
@@ -352,7 +365,8 @@
   about any farmer. komy is alerted if more than 1 plan in 4 is withheld
   by the check in a day (Q-041, SRC-025), if more than 1 plan in 4 is not
   made because Anthropic refused or did not answer in a day, and at once
-  when Anthropic refuses because a spend limit or cap is reached, the key
+  when Anthropic refuses because a spend limit or cap is reached, the
+  prepaid credit is used up or billing fails (Q-068, SRC-043), the key
   is not accepted or the account is suspended, since those refusals last
   until someone acts (FR-012; the last two triggers are an analyst
   proposal, review F-026). So neither a check that blocks every plan nor
@@ -837,14 +851,14 @@ Open-questions: Q-064 (recorded, open, non-blocking, Gate 3: the sentence about 
 Owning-gate: 2
 Links: BR-002, FR-003, BR-006
 Verification: VER-021
-Statement: The planner counts, per day and per month, plans requested, plans withheld because the AI text failed the check, and plans not made because the AI service refused or did not answer, with nothing about any farmer; komy sees these counts with the FR-010 count. komy is alerted when (a) more than 1 plan in 4 requested in one day is withheld by the check (Q-041); (b) more than 1 plan in 4 requested in one day is not made because the AI service refused or did not answer (for example an outage); and (c) at once, on the first refusal, when Anthropic refuses a request because a spend limit or the account tier's cap is reached, the key is not accepted, or the account is suspended, because such a refusal lasts until komy acts or Anthropic's month changes (SRC-038). Triggers (b) and (c) are an analyst proposal (review F-026), using Q-041's 1-in-4 share for (b); komy settles them at approval.
-Source: review F-005, F-010, F-026; SRC-020 and SRC-029 (Q-020), SRC-021 and SRC-022 (Q-023), SRC-025 (Q-041), SRC-038 (Anthropic's spend limit, tier cap and their refusals); triggers (b) and (c): analyst proposal
+Statement: The planner counts, per day and per month, plans requested, plans withheld because the AI text failed the check, and plans not made because the AI service refused or did not answer, with nothing about any farmer; komy sees these counts with the FR-010 count. komy is alerted when (a) more than 1 plan in 4 requested in one day is withheld by the check (Q-041); (b) more than 1 plan in 4 requested in one day is not made because the AI service refused or did not answer (for example an outage); and (c) at once, on the first refusal, when Anthropic refuses a request because a spend limit or the account tier's cap is reached, the prepaid credit is used up or billing fails, the key is not accepted, or the account is suspended, because such a refusal lasts until komy acts (for example adds credit) or Anthropic's month changes (SRC-038, SRC-042). The used-up prepaid credit case is komy's answer to Q-068 (yes, SRC-043). Anthropic publishes no HTTP status for an empty prepaid balance (SRC-042), so alert (c) must catch that refusal whatever form Anthropic gives it; how the planner recognises each lasting refusal is a design matter. Triggers (b) and (c) are an analyst proposal (review F-026), using Q-041's 1-in-4 share for (b); komy settles them at approval.
+Source: review F-005, F-010, F-026; SRC-020 and SRC-029 (Q-020), SRC-021 and SRC-022 (Q-023), SRC-025 (Q-041), SRC-038 (Anthropic's spend limit, tier cap and their refusals), SRC-042 (Anthropic's published refusal forms; no status for an empty prepaid balance), SRC-043 (Q-068: alert (c) also covers used-up prepaid credit); triggers (b) and (c): analyst proposal, with the credit case added by Q-068
 Rationale: A check that blocks every plan, or a refusal at Anthropic such as a reached spend limit, would otherwise stop the service silently, and the farmer would only see "busy".
 Owner: risk-owner
 Priority: must
 Consequence-of-omission: The planner can stop serving farmers for weeks with nobody noticing.
 Example: Given 8 made-up plan requests on one day and a stand-in AI whose text fails the check 3 times, when the day's counts are read, then they show 8 requested and 3 withheld, and komy is alerted (3 of 8 is more than 1 in 4). Given a stand-in AI that answers its first request of 2 June with the refusal Anthropic gives when a spend limit komy set is reached, when that request is made, then the farmer sees the busy message and komy is alerted then, without waiting for the day's share.
-Acceptance-oracle: With a stand-in AI failing, refusing or not answering a known number of requests, the daily and monthly counts equal those numbers and hold no inputs, links or addresses; alert (a) fires exactly when the withheld share in a day passes 1 in 4; alert (b) fires exactly when the share of plans not made because the stand-in refused or did not answer passes 1 in 4 in a day; alert (c) fires on the first stand-in refusal that carries Anthropic's spend-limit (HTTP 400 usage-limit message), tier-cap (HTTP 429 while paused), key-not-accepted or account-suspended form, and on no other answer.
+Acceptance-oracle: With a stand-in AI failing, refusing or not answering a known number of requests, the daily and monthly counts equal those numbers and hold no inputs, links or addresses; alert (a) fires exactly when the withheld share in a day passes 1 in 4; alert (b) fires exactly when the share of plans not made because the stand-in refused or did not answer passes 1 in 4 in a day; alert (c) fires on the first stand-in refusal in each lasting form, one at a time: spend limit komy set (HTTP 400 `invalid_request_error`, message starting "You have reached your specified API usage limits" or "You have reached your specified workspace API usage limits", SRC-038, SRC-042); tier cap (HTTP 429 `rate_limit_error` with `error.details.error_code` `enforced_spend_limit_reached` and no `retry-after`, SRC-038); billing failure (HTTP 402 `billing_error`, SRC-042); prepaid credit used up (Q-068, SRC-043), given once as HTTP 402 `billing_error` and once as HTTP 400 `invalid_request_error` with a credit-balance message such as "Credit balance is too low", since Anthropic publishes no status for it (SRC-042); key not accepted (HTTP 401 `authentication_error`, SRC-042); account suspended (HTTP 400 with "This organization has been disabled", or `error_code` `organization_on_hold`, SRC-042); and alert (c) does not fire on a short failure: no answer or timeout, HTTP 429 `rate_limit_error` with `retry-after`, HTTP 500 `api_error`, HTTP 504 `timeout_error`, or HTTP 529 or 503 `overloaded_error` (SRC-042).
 Assumptions: none
 Dependencies: FR-003
 Open-questions: none
@@ -1167,7 +1181,7 @@ Verification: VER-021
 Statement: An over-strict check withholds ordinary plans, or Anthropic refuses or does not answer requests (a reached spend limit or tier cap, an expired key, a suspended account, an outage; SRC-038), so farmers only ever see "The planner is busy" and the service stops without anyone noticing, possibly for weeks.
 Likelihood: medium
 Impact: medium
-Treatment: proposed reduce: the allowed kinds of number are listed ("Kinds of number in a plan"), the check is measured on good texts (NFR-006), and withheld plans and plans not made because Anthropic refused or did not answer are counted, with alerts to komy on a high share and at once on a spend-limit, cap, key or account refusal (FR-012; the latter triggers are an analyst proposal, review F-026); acceptance is the risk-owner's decision
+Treatment: proposed reduce: the allowed kinds of number are listed ("Kinds of number in a plan"), the check is measured on good texts (NFR-006), and withheld plans and plans not made because Anthropic refused or did not answer are counted, with alerts to komy on a high share and at once on a spend-limit, cap, billing, used-up prepaid credit, key or account refusal (FR-012; the latter triggers are an analyst proposal, review F-026, with the used-up credit case added by Q-068, SRC-043; Anthropic publishes no status for an empty prepaid balance, SRC-042, so the alert covers that refusal in each form the oracle names); acceptance is the risk-owner's decision
 Acceptance-owner: risk-owner
 Residual: yes
 
@@ -1326,7 +1340,7 @@ Evidence-owner: tester (building team); inspection by data-owner
 
 ## VER-021 - Withheld plans counted and alert fires
 Owning-gate: 2
-Method: automated test with a stand-in AI whose text fails the check, which refuses or does not answer, for known shares of requests, reading the daily and monthly counts and checking alerts (a) and (b); and a stand-in AI giving each refusal form of FR-012 (c) (spend limit set by komy, tier cap, key not accepted, account suspended) once, checking that alert (c) fires on the first such refusal and not on an ordinary failure
+Method: automated test with a stand-in AI whose text fails the check, which refuses or does not answer, for known shares of requests, reading the daily and monthly counts and checking alerts (a) and (b); and a stand-in AI giving each lasting refusal form named in FR-012's oracle once (spend limit set by komy, tier cap, billing failure, prepaid credit used up both as HTTP 402 `billing_error` and as HTTP 400 with a credit-balance message, key not accepted, account suspended; SRC-038, SRC-042; the credit case by Q-068, SRC-043), checking that alert (c) fires on the first such refusal, and each short failure form named there once, checking that alert (c) does not fire
 Environment: test copy with made-up data
 Evidence-owner: tester (building team)
 
@@ -1539,6 +1553,18 @@ lawyer's statement on ODPC registration and a DPIA) now cite that
 confirmation (MANIFEST.md Approvals, requirements/v004, receipt "I approve
 requirements v004 sha256:5b981555. The four points are confirmed"); Q-064
 is described as recorded and open, not proposed.
+
+## Answered since the second Gate 2 reopen
+komy answered Q-068 yes (receipt "group 3 confirmed, push"), then chose
+to reopen the requirements for that change with "6 a" (MANIFEST.md
+Invalidations row 2026-12-01T08:17:07Z; receipt "1 A, 2 A, 3 yes, 4 yes,
+5 yes, 6 a, 7 a, push", SRC-043). "push" is an instruction to save work,
+not part of any answer. The other items in that turn (DEC-015, DEC-016,
+Q-069 to Q-072) belong to Gate 4 and do not change these requirements.
+
+| Proposed as | Recorded as | Finding | Where it now lands |
+| --- | --- | --- | --- |
+| lead's question after SRC-042 | Q-068 (answered yes; Gate 2 reopened by "6 a", SRC-043) | none | status note, exceptions "AI unavailable or its text fails the check", FR-012 (c), its source and acceptance oracle, RISK-012 treatment, VER-021 |
 
 ## Notes for the lead (outside the drafts)
 - **SRC-039 and SRC-040 are on file:** both records exist in

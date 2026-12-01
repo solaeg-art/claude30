@@ -105,6 +105,29 @@
 > version); BR-002 states it; RISK-008's treatment no longer says "later
 > rule changes depend on Q-030", and RISK-002's treatment no longer
 > points to Q-075 as open.
+> **Rework after review pass 008 (F-034 to F-037).** No new owner answer
+> and no new reopen; every change falls on nodes already in the recorded
+> impact sets (MANIFEST.md Invalidations rows since 2026-12-01T08:17:07Z)
+> or on nodes new in this reopen (FR-017, FR-018, VER-029, VER-030).
+> F-034: a preliminary start that produces no shown plan (busy, refused,
+> no answer or failed check) releases at once what it held beyond its
+> actual cost and the whole amount set aside for its final design; this
+> follows from Q-074 A, since an amount is set aside only for a plan that
+> exists (BR-006, FR-008, NFR-005, VER-008, step 10, "Monthly cap
+> reached"). F-035: when komy changes the exchange rate, amounts held and
+> set aside are re-valued at the new rate; if they no longer fit, the cap
+> wins, the farmer sees the pause message, tries after the month changes
+> and keeps his plan; NFR-005's "0 refused" and FR-008 oracles (1) and
+> (3) exclude this case (analyst reading of Q-074 A with Q-049). F-036:
+> FR-018 and RISK-006 state that farmers sharing an internet address
+> share its limit (DEC-015, Q-073), and propose that failed starts count
+> toward the overall 60 but not the per-address 5 (analyst proposal for
+> komy). F-037: FR-011 is back to its v006 wording; Q-064 a stays in the
+> prose sections. Also: FR-017 depends on LP-P2 as well as LP-P1, and
+> step 10 has a worked example of how much of the cap waiting plans hold
+> back, using the Gate 4 draft's design estimates. FR-014 (harm pause) is
+> unchanged while the lead asks komy whether final designs also pause
+> during a harm pause.
 > Every `Priority`, every RISK `Treatment`, `Likelihood` and `Impact`, and
 > every number marked "analyst proposal" is the analyst's proposal; komy
 > decides them at approval.
@@ -360,9 +383,40 @@
     until next month, once the room left covers only what is set aside;
     farmers who already hold a preliminary plan can still confirm and get
     their final design, and the cap stays exact (Q-024 as settled by
-    Q-074 A, SRC-045; BR-006, FR-008). New plans are also limited per day
-    (FR-018; Q-028, Q-069, Q-073). komy sets the exchange rate by hand and checks it
-    against the bill (Q-049, SRC-022, SRC-026). The month follows Kenya time
+    Q-074 A, SRC-045; BR-006, FR-008). A start that produces no shown
+    preliminary plan (busy, refused, no answer or failed check) gives back
+    at once what it held beyond its actual cost and what it set aside for
+    its final design, since an amount is set aside only for a plan that
+    exists (follows from Q-074 A; review F-034). New plans are also limited
+    per day (FR-018; Q-028, Q-069, Q-073). komy sets the exchange rate by
+    hand and checks it against the bill (Q-049, SRC-022, SRC-026); when he
+    changes it, the amounts held and set aside are re-valued at the new
+    rate, and if they then no longer fit under the cap, the cap wins (see
+    "Monthly cap reached"; analyst reading, review F-035).
+    **How much of the cap waiting plans hold back (worked example, review
+    pass 008 observation).** The figures are **design estimates** from the
+    Gate 4 draft (`04-system-design.md`, "Capacity"), not approved and to
+    be replaced by SPIKE-003; they use the designer's assumed rate of about
+    KES 130 per US dollar, not komy's. The most a preliminary plan or a
+    final design can cost is about KES 8 each; a preliminary plan is
+    estimated to cost about KES 3.4 and a final design about KES 6.2. So
+    each waiting preliminary plan holds back about KES 8. (a) If about 100
+    preliminary plans are waiting at once, they hold back about KES 800,
+    about 3 percent of the KES 25,000 cap; at the target of 20 final
+    designs a month (A-002) the design puts the total under KES 1,000.
+    (b) At the most the daily limit allows, 60 new plans every day with
+    none confirmed, about 1,800 plans are waiting at once (60 a day for
+    30 days), holding back about KES 14,400, about 58 percent of the cap,
+    carried from month to month; farmers' return visits that keep plans
+    alive longer would raise this. The month's own spending on those
+    plans, at the estimated KES 3.4 each, is about KES 6,100, so recorded
+    plus held back stays about KES 20,500 and new plans would not pause.
+    (c) If instead every preliminary plan cost its full KES 8, the month
+    would record about KES 480 a day, and new preliminary plans would
+    pause during about day 23 of such a month (22 days x KES 480 = KES
+    10,560, plus KES 14,400 held back, plus KES 16 for the next plan and
+    its final design, is KES 24,976). This is the analyst's arithmetic on
+    the design's estimates, for komy's approval brief. The month follows Kenya time
     (East Africa Time), as every day boundary in the platform does
     (SRC-012, config/settings/base.py). Anthropic's Console also offers a
     monthly spend limit for the organization and for each workspace; when
@@ -446,20 +500,34 @@
   already holds a preliminary plan can still confirm it and get his
   final design, from the amount set aside for it (BR-006, FR-008). What
   is set aside for plans still waiting at the month change counts
-  against the new month's cap. Fallback when a final design still cannot
-  be made: if an attempt at the final design fails (busy message) and
-  what is left of its set-aside amount plus the free room under the cap
-  does not cover another attempt, or komy's hand-set exchange rate has
-  changed so that it no longer does, the farmer sees the polite pause
-  message for his final design and can try again after the month
-  changes; his preliminary plan and its confirm choice stay, under the
-  usual 30-day rule (analyst reading of Q-074 A, review F-030). The
-  pause message is one of the fixed wordings komy approves (Q-070).
+  against the new month's cap. A start that produces no shown
+  preliminary plan (busy, refused, no answer or failed check) keeps
+  nothing set aside: its actual cost stays recorded, and the rest of
+  what it held and the whole amount set aside for its final design are
+  released at once (follows from Q-074 A; review F-034). When komy
+  changes the exchange rate, every amount held or set aside is re-valued
+  at the new rate (analyst reading of Q-074 A with Q-049, review F-035).
+  Fallback when a final design still cannot be made: if an attempt at
+  the final design fails (busy message) and what is left of its
+  set-aside amount plus the free room under the cap does not cover
+  another attempt, or a rate change has re-valued the amounts set aside
+  so that they no longer fit under the cap, the cap wins: the farmer
+  sees the polite pause message for his final design and can try again
+  after the month changes; his preliminary plan and its confirm choice
+  stay, under the usual 30-day rule (analyst reading of Q-074 A, review
+  F-030, F-035). The pause message is one of the fixed wordings komy
+  approves (Q-070).
 - **Daily limit reached:** at most 5 new plans a day from one internet
   address and at most 60 new plans a day overall, by Kenya day (Q-028,
   Q-069, SRC-043). The per-address count may in practice let one address
   reach about 10 in a day, which komy accepted; the overall 60 stays
-  exact (Q-073, SRC-044). When a limit is reached, the farmer sees a
+  exact (Q-073, SRC-044). Farmers sharing one internet address share
+  its limit, so one farmer's plans can turn away another on the same
+  connection (DEC-015). Every start that reaches the AI counts toward
+  the overall 60, even if it produces no plan; only starts that produce
+  a shown plan count toward the per-address 5 (analyst proposal for
+  komy to confirm at approval, review F-036). So during an Anthropic
+  outage, farmers retrying can use up the day's 60. When a limit is reached, the farmer sees a
   polite fixed message, in his language, that no new plan can be started
   today and that he can try again tomorrow; its English and Swahili
   wording is part of the fixed-wording list komy approves (Q-070). No AI
@@ -705,17 +773,17 @@ Open-questions: none
 ## BR-006 - Free for farmers, AI cost capped at KES 25,000 a month
 Owning-gate: 2
 Links: OUTCOME-001
-Statement: The planner is free for farmers; komy pays the AI cost up to KES 25,000 a month, never more, and the cap stays exact; every preliminary plan sets aside enough of the cap for its final design; a new preliminary plan starts only if the month's recorded cost, plus everything set aside for final designs not yet made, plus the most the new plan and its final design can cost, stays within the cap; otherwise new preliminary plans pause until the next month (Kenya time) with a polite message, while every farmer who already holds a preliminary plan can still confirm it and get his final design within the cap; komy sets the exchange rate by hand and checks it against the bill.
+Statement: The planner is free for farmers; komy pays the AI cost up to KES 25,000 a month, never more, and the cap stays exact; every preliminary plan sets aside enough of the cap for its final design; a new preliminary plan starts only if the month's recorded cost, plus everything held or set aside for plans already started, plus the most the new plan and its final design can cost, stays within the cap; otherwise new preliminary plans pause until the next month (Kenya time) with a polite message, while every farmer who already holds a preliminary plan can still confirm it and get his final design within the cap; a start that produces no shown preliminary plan keeps nothing set aside, since an amount is set aside only for a plan that exists (follows from Q-074 A); komy sets the exchange rate by hand and checks it against the bill, and when he changes it the amounts held and set aside are re-valued at the new rate; if they then no longer fit under the cap, the cap wins: a farmer whose final design is not covered sees the pause message, tries again after the month changes, and keeps his plan (analyst reading of Q-074 A with Q-049, review F-035).
 Source: SRC-001 and SRC-026 ("free", Q-034), SRC-017 and SRC-022 (Q-012, KES 25,000 at read-back), SRC-022 and SRC-026 (Q-049), MANIFEST.md Questions row Q-024 (answered yes, receipt "group 3 confirmed, push"), SRC-045 (Q-074 A: keep the cap exact, set aside enough for each final design, stop new preliminary plans earlier); review F-030
 Rationale: A free public AI page must not run up costs komy cannot carry, and a farmer who got a preliminary plan should not be left without the final design he was promised (Q-024, Q-074 A).
 Owner: sponsor
 Priority: must
 Consequence-of-omission: Uncapped cost from heavy use or misuse; or farmers who confirmed a preliminary plan are refused their final design at the cap.
 Example: Given a made-up cap of KES 100, a most-per-preliminary-plan cost of KES 4 and a most-per-final-design cost of KES 6, KES 83 recorded and KES 12 set aside for two waiting preliminary plans, when a farmer starts a new plan, then he sees the pause message and no AI request is made (83 + 12 + 4 + 6 = 105, over 100); when one of the two waiting farmers confirms his plan, then his final design is made from the KES 6 set aside for it.
-Acceptance-oracle: In a test copy with a lowered made-up cap and made-up most-costs: at every moment the month's recorded cost plus the amounts set aside is at most the cap; no new preliminary plan request is made when recorded cost plus amounts set aside plus the most a preliminary plan and its final design can cost would pass the cap, and the pause message shows; while new plans are paused, the first attempt at the final design for every waiting preliminary plan is made; and the month's recorded cost never passes the cap (FR-008, NFR-005, VER-008).
+Acceptance-oracle: In a test copy with a lowered made-up cap and made-up most-costs: at every moment the month's recorded cost plus the amounts held and set aside is at most the cap, except straight after komy raises the exchange rate and re-valuation alone lifts it above (then no request starts until it fits again or the month changes); no new preliminary plan request is made when recorded cost plus amounts held and set aside plus the most a preliminary plan and its final design can cost would pass the cap, and the pause message shows; a start that produces no shown plan holds and sets aside nothing once it has ended; while new plans are paused, the first attempt at the final design for every waiting preliminary plan is made, except in that rate-change case, where the pause message shows and the plan stays; and the month's recorded cost never passes the cap (FR-008, NFR-005, VER-008).
 Assumptions: none
 Dependencies: none. Anthropic's Console monthly spend limit (SRC-038) may add a second stop at Anthropic's side; it counts in US dollars on UTC months, which start at 03:00 East Africa Time on the 1st, 3 hours after the planner's month, and does not replace this rule; a refusal from it alerts komy (FR-012) (see target process step 10). Daily limits on new plans (FR-018) keep misuse from using the cap early (RISK-006).
-Open-questions: none. Q-024 is answered yes and reconciled with the exact cap by Q-074 A (SRC-045).
+Open-questions: none. Q-024 is answered yes and reconciled with the exact cap by Q-074 A (SRC-045). The readings of Q-074 A listed under FR-008 go to komy's approval brief.
 
 ## BR-007 - Planner answers fall under the platform's privacy rules
 Owning-gate: 2
@@ -881,17 +949,17 @@ Open-questions: none
 Owning-gate: 2
 Links: BR-006
 Verification: VER-008
-Statement: The planner records the AI cost of each request in KES, converted at an exchange rate komy sets by hand and checks against the bill, kept recorded with the cost. When it starts a preliminary plan, it sets aside, against the month's KES 25,000 cap, the most that plan's final design can cost. Before each new preliminary plan it checks that the month's recorded cost, plus everything set aside for final designs not yet made, plus the most the new plan and its final design can cost, stays within the cap; if not, it makes no request, shows a polite pause message, and resumes new preliminary plans on the first day of the next month at midnight Kenya time (East Africa Time, the platform's time zone; SRC-012). When a farmer confirms a preliminary plan, the first attempt at its final design is paid from the amount set aside for it, so it is made even while new preliminary plans are paused. An amount set aside is released when the final design is shown or the plan is deleted. Amounts set aside for plans still waiting at the month change count against the new month's cap (analyst reading of Q-074 A, review F-030). No request of any kind starts if it could take the month's recorded cost past the cap: if a first attempt at a final design fails and what is left of its set-aside amount plus the free room under the cap does not cover another attempt, or the exchange rate komy set has changed so that it no longer does, the farmer sees the pause message for his final design and can try again after the month changes, and his preliminary plan stays.
+Statement: The planner records the AI cost of each request in KES, converted at an exchange rate komy sets by hand and checks against the bill, kept recorded with the cost. Before each new preliminary plan it checks that the month's recorded cost, plus everything held or set aside for plans already started, plus the most the new plan and its final design can cost, stays within the KES 25,000 cap; if not, it makes no request, shows a polite pause message, and resumes new preliminary plans on the first day of the next month at midnight Kenya time (East Africa Time, the platform's time zone; SRC-012). When the check passes and the preliminary plan starts, the planner holds the most that preliminary request can cost and sets aside, against the cap, the most that plan's final design can cost; when the request ends, the hold is replaced by the request's actual cost. A start that produces no shown preliminary plan (the AI service is busy, refuses or does not answer, or its text fails the FR-003 check) leaves no plan for the farmer to confirm, so at that moment the rest of its hold beyond the actual cost incurred and the whole amount set aside for its final design are both released, and the actual cost stays recorded; this follows from Q-074 A, since an amount is set aside only for a plan that exists (review F-034). When a farmer confirms a preliminary plan, the first attempt at its final design is paid from the amount set aside for it, so it is made even while new preliminary plans are paused. An amount set aside is released when the final design is shown or the plan is deleted. Amounts set aside for plans still waiting at the month change count against the new month's cap (analyst reading of Q-074 A, review F-030). When komy changes the exchange rate, every amount held or set aside is re-valued at the new rate from that moment (analyst reading of Q-074 A with Q-049, review F-035). No request of any kind starts if it could take the month's recorded cost past the cap: an attempt at a final design, first or later, starts only if the amount set aside for it plus the free room under the cap (the cap minus the month's recorded cost and everything held or set aside, its own amount included) covers the most that attempt can cost at the current rate. So if a first attempt fails and what is left no longer covers another, or a rate change has re-valued the amounts set aside so that they no longer fit under the cap, the cap wins: the farmer sees the pause message for his final design and can try again after the month changes, and his preliminary plan and its confirm choice stay, under the usual 30-day rule.
 Source: SRC-017 and SRC-022 (Q-012), SRC-022 and SRC-026 (Q-049), MANIFEST.md Questions row Q-024 (answered yes, receipt "group 3 confirmed, push"), SRC-045 (Q-074 A); review F-030
 Rationale: komy's cost limit stays exact, and every farmer who has a preliminary plan can still get his final design (Q-024 as settled by Q-074 A).
 Owner: sponsor
 Priority: must
-Consequence-of-omission: Costs exceed what komy agreed to pay, or farmers holding a preliminary plan are refused their final design at the cap.
-Example: Given a made-up cap of KES 100, a most-per-preliminary-plan cost of KES 4, a most-per-final-design cost of KES 6, KES 83 recorded and KES 12 set aside for two waiting preliminary plans on 20 June, when a new farmer starts a plan, then he sees the pause message and no request is made (83 + 12 + 4 + 6 = 105); when one waiting farmer confirms, then his final design request is made from his KES 6, it costs KES 5, the record shows KES 88 spent and KES 6 set aside (94, within 100); on 1 July at 00:00 East Africa Time new preliminary plans resume, with the remaining KES 6 still set aside against July's cap.
-Acceptance-oracle: On a test copy with a lowered made-up cap and made-up most-costs: (1) at every moment, the month's recorded cost plus the amounts set aside is at most the cap; (2) no new preliminary plan request is made when the check in the statement fails, and the pause message shows; (3) while new preliminary plans are paused, confirming any waiting preliminary plan makes its first final-design request; (4) after a failed final-design attempt, another attempt is made only when the check still passes, and otherwise the pause message shows and the plan and its confirm choice stay; (5) an amount set aside is released when its final design is shown or its plan is deleted, and amounts for plans still waiting at the month change count against the new month; (6) the recorded month's cost never passes the cap; (7) each cost is stored with the rate used; and (8) new preliminary plans resume at the month change in East Africa Time.
+Consequence-of-omission: Costs exceed what komy agreed to pay; farmers holding a preliminary plan are refused their final design at the cap; or amounts set aside for starts that never produced a plan stay set aside and pause new plans for real farmers.
+Example: Given a made-up cap of KES 100, a most-per-preliminary-plan cost of KES 4, a most-per-final-design cost of KES 6, KES 83 recorded and KES 12 set aside for two waiting preliminary plans on 20 June, when a new farmer starts a plan, then he sees the pause message and no request is made (83 + 12 + 4 + 6 = 105); when one waiting farmer confirms, then his final design request is made from his KES 6, it costs KES 5, the record shows KES 88 spent and KES 6 set aside (94, within 100); on 1 July at 00:00 East Africa Time new preliminary plans resume, with the remaining KES 6 still set aside against July's cap. Given instead KES 60 recorded and KES 12 set aside, when a new start passes the check (60 + 12 + 4 + 6 = 82), then KES 4 is held and KES 6 set aside for it; when its text then fails the check after costing KES 3, then the farmer sees the busy message, KES 63 is recorded, the other KES 1 of the hold and its KES 6 are released at once, and recorded plus set aside is KES 75.
+Acceptance-oracle: On a test copy with a lowered made-up cap and made-up most-costs: (1) at every moment, the month's recorded cost plus the amounts held and set aside is at most the cap, except straight after komy raises the exchange rate, when re-valuation alone may lift it above the cap; then no request of any kind starts until it is within the cap again or the month changes; (2) no new preliminary plan request is made when the check in the statement fails, and the pause message shows; (3) while new preliminary plans are paused, confirming any waiting preliminary plan makes its first final-design request, except in the rate-change case of (1), where the pause message shows for his final design and the plan and its confirm choice stay; (4) after a failed final-design attempt, another attempt is made only when the check still passes, and otherwise the pause message shows and the plan and its confirm choice stay; (5) an amount set aside is released when its final design is shown or its plan is deleted, and amounts for plans still waiting at the month change count against the new month; (6) for a preliminary start that produces no shown plan (busy, refused, no answer or failed check), its hold beyond the actual cost and the whole amount set aside for its final design are released at once, and its actual cost stays recorded; (7) the recorded month's cost never passes the cap; (8) each cost is stored with the rate used; (9) after komy changes the exchange rate, every amount held or set aside equals its most-cost at the new rate; and (10) new preliminary plans resume at the month change in East Africa Time.
 Assumptions: none
 Dependencies: none. Anthropic's own spend limit, if set, refuses requests once reached (HTTP 400 for a limit komy sets, HTTP 429 at the account tier's cap; SRC-038); the planner treats such a refusal like any failed AI request (FR-003 busy message), komy is alerted (FR-012), and its own KES check still decides when to pause. Anthropic's month starts at 00:00 UTC on the 1st, which is 03:00 East Africa Time, so a limit or cap reached at Anthropic can still refuse requests for the first 3 hours of the planner's new month (SRC-038). The most a preliminary plan and a final design can cost are design figures (Gate 4).
-Open-questions: none. Q-024 is answered yes and reconciled by Q-074 A (SRC-045); the carry-over of set-aside amounts across the month change and the handling of a failed final-design attempt are the analyst's reading of Q-074 A, which komy may confirm at approval.
+Open-questions: none. Q-024 is answered yes and reconciled by Q-074 A (SRC-045). For komy's approval brief: the carry-over of set-aside amounts across the month change, the handling of a failed final-design attempt, and the re-valuing of amounts held or set aside when komy changes the rate (with the cap winning over a set-aside that no longer fits) are the analyst's reading of Q-074 A; the release of everything held or set aside for a start that produces no shown plan follows from Q-074 A (an amount is set aside only for a plan that exists). komy may confirm or change each at approval.
 
 ## FR-009 - Plain message when inputs do not fit
 Owning-gate: 2
@@ -929,17 +997,17 @@ Open-questions: none
 Owning-gate: 2
 Links: BR-005
 Verification: VER-020
-Statement: On the planner page, before the submit button, and readable without sign-in, a short notice in English and Swahili tells the farmer: what is kept (his answers and plans), for how long (until 30 days after his last visit, removed by the daily run within 31 days at most), that the platform keeps no copy anywhere, backups, the recovery archive and logs included, more than 31 days after his last visit, what counts as a visit (opening his plan through his link; anyone he forwards the link to also keeps it alive), that server logs keep his internet address for at most 7 days, that his answers go to Anthropic's Claude, an outside AI service that may handle them outside Kenya, that he is asked for no name or phone number, and, stated honestly and separately from the 31-day promise, Anthropic's keeping for the arrangement production uses (Q-038 as updated by Q-065 a: "the notice states whichever applies"). Under Anthropic's standard 30-day keeping, the English notice contains komy's confirmed sentence word for word (Q-066, SRC-040): "The plan text is written by Anthropic's AI, Claude. Anthropic normally keeps what it receives for 30 days, may keep items its safety systems flag for up to 2 years, and keeps copies longer when the law requires. We never send your name or phone number." Under zero data retention granted by Anthropic, the sentence states that shorter period (Q-064 a, answered at the v006 approval), and production does not use that arrangement until that sentence is written, approved and checked like the rest of the notice. The notice also gives the lawful basis, his privacy rights, and the platform's existing privacy contact. The notice never says that Anthropic's copy is gone within 31 days. The existing terms page needs sign-in (SRC-012), so this notice is on the planner page itself. The professional translator writes the Swahili notice and the Kenyan lawyer checks it, including the wording about Anthropic, in both languages before launch.
+Statement: On the planner page, before the submit button, and readable without sign-in, a short notice in English and Swahili tells the farmer: what is kept (his answers and plans), for how long (until 30 days after his last visit, removed by the daily run within 31 days at most), that the platform keeps no copy anywhere, backups, the recovery archive and logs included, more than 31 days after his last visit, what counts as a visit (opening his plan through his link; anyone he forwards the link to also keeps it alive), that server logs keep his internet address for at most 7 days, that his answers go to Anthropic's Claude, an outside AI service that may handle them outside Kenya, that he is asked for no name or phone number, and, stated honestly and separately from the 31-day promise, Anthropic's keeping for the arrangement production uses (Q-038 as updated by Q-065 a: "the notice states whichever applies"). Under Anthropic's standard 30-day keeping, the English notice contains komy's confirmed sentence word for word (Q-066, SRC-040): "The plan text is written by Anthropic's AI, Claude. Anthropic normally keeps what it receives for 30 days, may keep items its safety systems flag for up to 2 years, and keeps copies longer when the law requires. We never send your name or phone number." Under zero data retention granted by Anthropic, the sentence is the one Q-064 settles, and production does not use that arrangement until that sentence is approved and checked like the rest of the notice. The notice also gives the lawful basis, his privacy rights, and the platform's existing privacy contact. The notice never says that Anthropic's copy is gone within 31 days. The existing terms page needs sign-in (SRC-012), so this notice is on the planner page itself. The professional translator writes the Swahili notice and the Kenyan lawyer checks it, including the wording about Anthropic, in both languages before launch.
 Source: review F-001, F-015, F-018, F-024; SRC-012, SRC-017 and SRC-027 (Q-007, Q-010), SRC-020 and SRC-029 (Q-022), SRC-023 (Q-016, Q-036, Q-037, Q-038), SRC-025 (Q-015), SRC-030 (Q-056, Q-057), SRC-031 (Q-058), SRC-035 (Q-060), SRC-039 (Q-061 re-answered: the notice states Anthropic's keeping separately; supersedes SRC-036), SRC-040 (Q-066: komy's confirmed wording of the sentence about Anthropic; Q-065 a and the updated Q-038: the notice states whichever arrangement applies), SRC-037 (Anthropic's published keeping); review F-025, F-028
 Rationale: A visitor who is not signed in has no other way to learn that his answers are kept and sent to an outside AI service.
 Owner: data-owner
 Priority: must
 Consequence-of-omission: Farmers' answers are kept and sent abroad without them being told; the main compliance exposure of the initiative (F-001).
 Example: Given a visitor not signed in, when he opens the planner form, then above the submit button he reads that his answers are kept until 30 days after his last visit, that the platform keeps no copy, backups included, more than 31 days after his last visit, that they go to Anthropic's Claude, and, with production on Anthropic's standard 30-day keeping, the sentence "The plan text is written by Anthropic's AI, Claude. Anthropic normally keeps what it receives for 30 days, may keep items its safety systems flag for up to 2 years, and keeps copies longer when the law requires. We never send your name or phone number.", and the platform's privacy contact.
-Acceptance-oracle: A client with no session sees, before the submit button, the approved notice text word for word in English and in Swahili, naming what is kept, the 30-day due-for-deletion point, that the platform keeps no copy anywhere, backups, the recovery archive and logs included, more than 31 days after the last visit, what counts as a visit, the 7-day limit for internet addresses in logs, Anthropic's Claude, that no name or phone number is asked, the lawful basis, the farmer's rights and the platform's existing privacy contact; the sentence about Anthropic is word for word the one for the arrangement recorded under LP-P7 (b): with standard 30-day keeping, komy's confirmed Q-066 sentence; with granted zero data retention, the approved sentence stating that shorter period (Q-064 a); no sentence of the notice says or implies that Anthropic's copy is gone within 31 days, or that Claude uses a "shortest" keeping setting; komy's dated check that the sentence about Anthropic matches the arrangement in use and is true for the accepted terms and that arrangement is recorded (LP-P7 b); the translator's Swahili text and the lawyer's check of the notice in both languages, including the wording about Anthropic, are recorded before launch.
+Acceptance-oracle: A client with no session sees, before the submit button, the approved notice text word for word in English and in Swahili, naming what is kept, the 30-day due-for-deletion point, that the platform keeps no copy anywhere, backups, the recovery archive and logs included, more than 31 days after the last visit, what counts as a visit, the 7-day limit for internet addresses in logs, Anthropic's Claude, that no name or phone number is asked, the lawful basis, the farmer's rights and the platform's existing privacy contact; the sentence about Anthropic is word for word the one for the arrangement recorded under LP-P7 (b): with standard 30-day keeping, komy's confirmed Q-066 sentence; with granted zero data retention, the sentence Q-064 settles; no sentence of the notice says or implies that Anthropic's copy is gone within 31 days, or that Claude uses a "shortest" keeping setting; komy's dated check that the sentence about Anthropic matches the arrangement in use and is true for the accepted terms and that arrangement is recorded (LP-P7 b); the translator's Swahili text and the lawyer's check of the notice in both languages, including the wording about Anthropic, are recorded before launch.
 Assumptions: none
 Dependencies: launch preconditions LP-P3, LP-P4 and LP-P7 (the statement about Anthropic must be true for the accepted terms and the production setting)
-Open-questions: none. Q-064 is answered a (MANIFEST.md Approvals, requirements/v006): under granted zero data retention the notice states that shorter period; the sentence itself is written, translated and lawyer-checked when a grant exists, and until then production stays on standard keeping with komy's confirmed sentence.
+Open-questions: Q-064 (recorded, open, non-blocking, Gate 3: the sentence about Anthropic if Anthropic grants zero data retention; until it is answered, production stays on standard keeping with komy's confirmed sentence)
 
 ## FR-012 - Withheld plans are counted and a high share alerts komy
 Owning-gate: 2
@@ -1034,21 +1102,21 @@ Consequence-of-omission: A wrong changed density, ventilation or warmth rule ove
 Example: Given production using a made-up rule version 3 with a density of 5 birds per square metre, when komy changes it to 6 birds per square metre as version 4, then every plan keeps using version 3 until the vet's dated re-check and komy's approval of version 4 are recorded, and only then do plans show the version 4 numbers. Likewise, given a made-up budget-to-birds table version 2, when komy changes one row as version 3, then plans keep using version 2 until the fundi's or quantity surveyor's dated re-check and komy's approval of version 3 are recorded.
 Acceptance-oracle: On a test copy, for a vet-checked rule set and for each of the materials rules and the budget-to-birds table, a changed made-up version without a recorded re-check and approval is never used for a plan, a version whose re-check is by the wrong checker is never used, and the same version with the right checker's re-check and komy's approval recorded is used; and, by inspection of the production records, every version of these rules and of this table used in production since launch carries the dated re-check of the checker its list names (LP-P1: livestock officer or vet; LP-P2: fundi or quantity surveyor) and komy's dated approval, each naming that version.
 Assumptions: none
-Dependencies: launch precondition LP-P1 (the first check)
+Dependencies: launch preconditions LP-P1 and LP-P2 (the first checks of the vet's rules and of the materials rules and the budget-to-birds table)
 Open-questions: none. Q-030 and Q-075 are answered yes.
 
 ## FR-018 - Daily limits on new plans, with a polite message
 Owning-gate: 2
 Links: BR-006
 Verification: VER-030
-Statement: The planner starts at most 60 new plans a day overall and at most 5 new plans a day from one internet address, counted by Kenya day (from midnight East Africa Time; SRC-012). The overall limit of 60 is exact. The per-address limit may in practice let one address reach about 10 new plans in a day, because the counting komy accepted is kept by each web process separately and a restart resets it (Q-073; DEC-015); no stricter per-address bound is required. A "new plan" is a new preliminary plan for which an AI request is started; opening an existing plan, confirming it and getting the final design are not limited, so a daily limit never stops a farmer who holds a preliminary plan from getting his final design (Q-024; analyst reading of Q-069, review F-031). When a limit is reached, the planner makes no AI request and shows a polite fixed message, in the farmer's language, that no new plan can be started today and that he can try again tomorrow; its English and Swahili wording is part of the list of fixed wordings komy approves (Q-070). How an internet address is counted, and that this adds no place where planner data may sit, is DEC-015's matter (Gate 4).
-Source: MANIFEST.md Questions row Q-028 (answered yes, receipt "group 3 confirmed, push": a daily cap per device and overall); SRC-043 (Q-069: at most 5 new plans a day per internet address and 60 a day overall; Q-070: fixed wordings approved by komy as one two-language list); SRC-044 (Q-073: up to about 10 per address in practice is acceptable; the overall 60 stays exact); SRC-012 (Kenya day); review F-031
+Statement: The planner starts at most 60 new plans a day overall and at most 5 new plans a day from one internet address, counted by Kenya day (from midnight East Africa Time; SRC-012). The overall limit of 60 is exact. The per-address limit may in practice let one address reach about 10 new plans in a day, because the counting komy accepted is kept by each web process separately and a restart resets it (Q-073; DEC-015); no stricter per-address bound is required. Farmers who reach the planner from one shared internet address (people on one shared connection and, by the designer's unverified background knowledge, many mobile users whose operator shares addresses) share the per-address limit: one farmer's plans can turn away another on the same address (DEC-015, "people sharing one connection count together"; Q-073). A "new plan" is a new preliminary plan for which an AI request is started. Every such start counts toward the overall 60, whether or not it produces a shown plan (the AI service busy, refusing or not answering, or its text failing the FR-003 check), because each start can cost money; only starts that produce a shown preliminary plan count toward the per-address 5, so a farmer is not turned away by his own failed attempts (analyst proposal for komy to confirm at approval, review F-036; Q-069 does not settle it). A submit turned away before any AI request is made (by a daily limit or a pause) counts toward neither limit. Opening an existing plan, confirming it and getting the final design are not limited, so a daily limit never stops a farmer who holds a preliminary plan from getting his final design (Q-024; analyst reading of Q-069, review F-031). When a limit is reached, the planner makes no AI request and shows a polite fixed message, in the farmer's language, that no new plan can be started today and that he can try again tomorrow; its English and Swahili wording is part of the list of fixed wordings komy approves (Q-070). How an internet address is counted, and that this adds no place where planner data may sit, is DEC-015's matter (Gate 4).
+Source: MANIFEST.md Questions row Q-028 (answered yes, receipt "group 3 confirmed, push": a daily cap per device and overall); DEC-015 (Cons and Record: farmers sharing an address share the limit); SRC-043 (Q-069: at most 5 new plans a day per internet address and 60 a day overall; Q-070: fixed wordings approved by komy as one two-language list); SRC-044 (Q-073: up to about 10 per address in practice is acceptable; the overall 60 stays exact); SRC-012 (Kenya day); review F-031, F-036
 Rationale: Automated or repeated requests must not use up the monthly cap early and pause the planner for real farmers (RISK-006).
 Owner: sponsor
 Priority: must
 Consequence-of-omission: One person or a script can start hundreds of plans in a day, emptying the month's budget so that new farmers see the monthly pause for the rest of the month.
-Example: Given 60 new plans already started today from made-up addresses, when a 61st farmer submits valid inputs at 15:00 East Africa Time, then he sees the daily-limit message and no AI request is made; given the same day, when a farmer who got a preliminary plan yesterday confirms it, then his final design is made; at 00:00 East Africa Time the next day, new plans start again.
-Acceptance-oracle: On a test copy with made-up requests: within one web process and with no restart, the 6th new plan in a Kenya day from one internet address gets the daily-limit message and makes no AI request; across all web processes and restarts, the 61st new plan in a Kenya day, from any address, gets the daily-limit message and makes no AI request; confirming an existing preliminary plan and getting its final design are never refused by either limit; both limits reset at midnight East Africa Time; and the message shown is the approved English or Swahili wording from komy's fixed-wording list (Q-070).
+Example: Given 60 new plans already started today from made-up addresses, when a 61st farmer submits valid inputs at 15:00 East Africa Time, then he sees the daily-limit message and no AI request is made; given the same day, when a farmer who got a preliminary plan yesterday confirms it, then his final design is made; at 00:00 East Africa Time the next day, new plans start again. Given two made-up farmers behind one shared internet address, when the first has got 5 preliminary plans today, then the second sees the daily-limit message on the same web process. Given a made-up farmer whose first 3 starts today end in the busy message during an outage, when he starts again, then his address still has 5 starts left, while the day's overall count has risen by 3.
+Acceptance-oracle: On a test copy with made-up requests: within one web process and with no restart, the 6th new plan in a Kenya day from one internet address gets the daily-limit message and makes no AI request, and a start from that address whose AI request fails (busy, refused, no answer or failed check) does not count toward its 5 but does count toward the overall 60; across all web processes and restarts, the 61st new plan in a Kenya day, from any address, gets the daily-limit message and makes no AI request; confirming an existing preliminary plan and getting its final design are never refused by either limit; both limits reset at midnight East Africa Time; and the message shown is the approved English or Swahili wording from komy's fixed-wording list (Q-070).
 Assumptions: none
 Dependencies: FR-001; DEC-015 (Gate 4) for how an internet address is counted; the fixed-wording list (Q-070)
 Open-questions: none
@@ -1109,8 +1177,8 @@ Quality: cost
 Source: SRC-017 and SRC-022 (Q-012), SRC-022 and SRC-026 (Q-049), MANIFEST.md Questions row Q-024 (answered yes), SRC-045 (Q-074 A)
 Owner: sponsor
 Priority: must
-Scenario: Many farmers (source) request new plans and confirm waiting preliminary plans near the cap, across a month change (stimulus) on a test copy with a lowered made-up cap (environment), on the planner (artifact); new preliminary plans stop once the room left covers only the amounts set aside for final designs, and confirmed plans still get their final design (response).
-Measure: recorded AI cost for any month at most KES 25,000 (on the test copy, at most the lowered cap), with no request started that could pass it (Q-049); at every moment, the month's recorded cost plus the amounts set aside for final designs at most the cap; 0 waiting preliminary plans whose first final-design attempt is refused because of the cap (Q-024, Q-074 A)
+Scenario: Many farmers (source) request new plans, some of which produce no plan (busy, refused, no answer or failed check), and confirm waiting preliminary plans near the cap, across a month change (stimulus) on a test copy with a lowered made-up cap (environment), on the planner (artifact); new preliminary plans stop once the room left covers only the amounts held and set aside, starts that produce no plan give back what they held and set aside at once, and confirmed plans still get their final design (response).
+Measure: recorded AI cost for any month at most KES 25,000 (on the test copy, at most the lowered cap), with no request started that could pass it (Q-049); at every moment, the month's recorded cost plus the amounts held and set aside at most the cap, except straight after komy raises the exchange rate and re-valuation alone lifts it above the cap (FR-008); 0 amounts still held or set aside for a preliminary start that produced no shown plan once that start has ended (Q-074 A); 0 waiting preliminary plans whose first final-design attempt is refused because of the cap, not counting plans whose amounts komy's rate change has re-valued so that they no longer fit under the cap, which see the pause message and keep their plan (Q-024, Q-074 A; analyst reading, review F-035)
 Verification-method: automated test with made-up costs
 
 ## NFR-006 - The AI text check catches bad text without blocking good text
@@ -1238,10 +1306,10 @@ Residual: yes
 Owning-gate: 2
 Links: BR-006, FR-018
 Verification: VER-008, VER-030
-Statement: Automated or repeated requests use the KES 25,000 cap early, pausing the planner for real farmers.
+Statement: Automated or repeated requests use the KES 25,000 cap early, pausing the planner for real farmers. The daily limits that treat this (FR-018) also turn real farmers away in two ways: farmers who share one internet address share its limit of 5, so one farmer's plans can turn away another on the same connection (DEC-015, which also notes, as the designer's unverified background knowledge, that many Kenyan mobile users share addresses through their operator; Q-073); and every start that reaches the AI counts toward the overall 60 even when it produces no plan, so during an Anthropic outage or a run of failed checks, farmers retrying can use up the day's 60 before the service is back.
 Likelihood: medium
 Impact: medium
-Treatment: proposed reduce: daily limits on new plans, at most 5 a day from one internet address (in practice up to about 10, which komy accepted) and exactly 60 a day overall (Q-028, Q-069, Q-073; FR-018); the amount set aside for each final design keeps farmers who already hold a preliminary plan able to get their final design even when misuse has used up the room for new plans (Q-024, Q-074 A; FR-008); a script that changes its internet address is still stopped by the overall limit, but can use up the day's 60 plans for real farmers; acceptance is the risk-owner's decision
+Treatment: proposed reduce: daily limits on new plans, at most 5 a day from one internet address (in practice up to about 10, which komy accepted) and exactly 60 a day overall (Q-028, Q-069, Q-073; FR-018); the amount set aside for each final design keeps farmers who already hold a preliminary plan able to get their final design even when misuse has used up the room for new plans (Q-024, Q-074 A; FR-008); a script that changes its internet address is still stopped by the overall limit, but can use up the day's 60 plans for real farmers; failed starts count toward the overall 60, which protects the budget, but not toward the per-address 5, so a farmer is not shut out by his own failed attempts (analyst proposal for komy to confirm at approval, review F-036); what remains is that farmers on a shared address, and farmers retrying during an outage once the day's 60 is used, are told to try again the next day (FR-018 message), and an outage alerts komy (FR-012 (b), (c)); acceptance is the risk-owner's decision
 Acceptance-owner: risk-owner
 Residual: yes
 
@@ -1386,9 +1454,9 @@ Method: automated test recording every request at the AI stand-in, plus inspecti
 Environment: test copy with made-up data
 Evidence-owner: tester (building team); inspection by data-owner
 
-## VER-008 - Cap stays exact, final designs stay paid for, and new plans resume next month
+## VER-008 - Cap stays exact, final designs stay paid for, failed starts give back their amounts, and new plans resume next month
 Owning-gate: 2
-Method: automated test with a lowered made-up cap, made-up most-costs for a preliminary plan and a final design, and a moved clock: start preliminary plans until new ones pause, checking after every request that the recorded cost plus the amounts set aside is at most the cap and that the pause shows exactly when the FR-008 check fails; confirm each waiting plan while new plans are paused and check its first final-design request is made; make a final-design attempt fail and check a further attempt is made only when the check passes, otherwise the pause message shows and the plan stays; delete a waiting plan and check its amount is released; cross a month change in East Africa Time with plans still waiting and check their amounts count against the new month and new plans resume at 00:00; check each cost is stored with its rate
+Method: automated test with a lowered made-up cap, made-up most-costs for a preliminary plan and a final design, and a moved clock: start preliminary plans until new ones pause, checking after every request that the recorded cost plus the amounts held and set aside is at most the cap and that the pause shows exactly when the FR-008 check fails; make preliminary starts produce no plan, once each by a busy or silent stand-in, a refusal, a timeout and a text that fails the FR-003 check, and check after each that its actual cost stays recorded and the rest of its hold and the whole amount set aside for its final design are released at once; confirm each waiting plan while new plans are paused and check its first final-design request is made; raise komy's exchange rate and check every amount held or set aside is re-valued at the new rate, and, with the rate raised so that the re-valued amounts no longer fit under the cap, confirm a waiting plan and check that no request is made, the pause message shows, the plan and its confirm choice stay, and the attempt is made after the month changes; make a final-design attempt fail and check a further attempt is made only when the check passes, otherwise the pause message shows and the plan stays; delete a waiting plan and check its amount is released; cross a month change in East Africa Time with plans still waiting and check their amounts count against the new month and new plans resume at 00:00; check each cost is stored with its rate
 Environment: test copy with made-up data
 Evidence-owner: tester (building team)
 
@@ -1520,7 +1588,7 @@ Evidence-owner: tester (building team) for the automated test; product-owner for
 
 ## VER-030 - Daily limits and their message
 Owning-gate: 2
-Method: automated test with made-up requests and a moved clock: from one internet address in one web process with no restart, start 5 new plans and check the 6th gets the daily-limit message and no AI request; from many addresses, across two web processes and a restart, check the 61st new plan of the Kenya day gets the message and no AI request; with both limits reached, confirm an existing preliminary plan and check its final design is made; cross midnight East Africa Time and check new plans start again; plus product-owner inspection that the message shown, in English and in Swahili, is the wording approved in komy's fixed-wording list (Q-028, Q-069, Q-070, Q-073; FR-018)
+Method: automated test with made-up requests and a moved clock: from one internet address in one web process with no restart, start 5 new plans and check the 6th gets the daily-limit message and no AI request; from a fresh address, make starts whose AI request fails (busy, refused, no answer, failed check) and check they do not count toward that address's 5 but do count toward the overall 60; from many addresses, across two web processes and a restart, check the 61st new plan of the Kenya day gets the message and no AI request; with both limits reached, confirm an existing preliminary plan and check its final design is made; cross midnight East Africa Time and check new plans start again; plus product-owner inspection that the message shown, in English and in Swahili, is the wording approved in komy's fixed-wording list (Q-028, Q-069, Q-070, Q-073; FR-018; failed starts: analyst proposal, review F-036)
 Environment: test copy with made-up data
 Evidence-owner: tester (building team); inspection by product-owner
 
@@ -1586,7 +1654,12 @@ Approvals, requirements/v006): if Anthropic grants zero retention, the
 notice states that shorter period, not the confirmed 30-day sentence as
 an upper limit. The sentence itself is written when a grant exists, and
 is translated and lawyer-checked before production uses that arrangement
-("Anthropic's copy, stated once" item (2), FR-011, LP-P7 (b)(iv)).
+("Anthropic's copy, stated once" item (2), LP-P7 (b)(iv)). FR-011 keeps
+its v006 wording, which refers to "the sentence Q-064 settles" and still
+lists Q-064 as open in its Open-questions field: no recorded impact set
+of this reopen includes FR-011, so it is not edited (review pass 008,
+F-037). Q-064 a is the settled answer; the lead may ask komy to widen the
+reopen to FR-011 if its field should say so.
 
 ### Q-075 - Fundi or quantity surveyor re-checks later changes (answered yes)
 Proposed in the previous rework and recorded by the lead as Q-075. komy
@@ -1726,7 +1799,7 @@ carry (review F-030 to F-032).
 | recorded Gate 2 question | Q-030 (answered yes, receipt "group 3 confirmed, push") | F-031 | BR-002, new FR-017, new VER-029, RISK-002; Q-075 proposed for the fundi's rules (now answered; see below) |
 | recorded Gate 2 question, numbers at Gate 4 | Q-028 (answered yes, receipt "group 3 confirmed, push"), Q-069 (5 per address, 60 overall; SRC-043), Q-073 (about 10 per address in practice; 60 exact; SRC-044), Q-070 (fixed wordings as one list; SRC-043) | F-031 | target process step 10, exception "Daily limit reached", new FR-018, new VER-030, BR-006 dependencies, RISK-006 |
 | recorded Gate 3 question | Q-063 (answered yes, receipt "group 3 confirmed, push") | F-032 | status note and "Open questions" only; it concerns the platform's component check (Gate 3) and changes no requirement |
-| recorded Gate 3 question | Q-064 (answered a at the v006 approval) | F-032 | status note, "Anthropic's copy, stated once" item (2), approval precondition 7, LP-P7 (b)(iv), FR-011, "Open questions"; brief |
+| recorded Gate 3 question | Q-064 (answered a at the v006 approval) | F-032 | status note, "Anthropic's copy, stated once" item (2), approval precondition 7, LP-P7 (b)(iv), "Open questions"; brief. FR-011 was also changed in v008; after review pass 008 (F-037) it is back to its v006 wording, since no recorded impact set lists it |
 | none (v006 approval) | FR-012 (b) and (c) confirmed by komy | F-032 | exception "AI unavailable or its text fails the check", FR-012, RISK-012, "Notes for the lead" |
 | none (MANIFEST.md Decisions) | DEC-001 superseded by DEC-011 | F-032 | "Anthropic's copy, stated once" item (7), "Notes for the lead" |
 | none (evidence SRC-042) | none | F-033 | exception "AI unavailable or its text fails the check", FR-012 (c) and its oracle (HTTP 403 `permission_error`; rule for unlisted refusals), RISK-012, VER-021 |
@@ -1740,6 +1813,18 @@ work, not part of the answer.
 | --- | --- | --- | --- |
 | Q-075 (proposed in the previous rework, after F-031) | Q-075 (answered yes: the fundi or quantity surveyor also re-checks every later change to the materials rules and the budget-to-birds table before farmers see them; reopen widened to RISK-008; SRC-046) | F-031 | status note, BR-002 (statement, source, oracle, open questions), FR-017 (title, statement (b), source, rationale, consequence, example, oracle), VER-029, RISK-002 treatment, RISK-008 (links, verification, treatment), "Open questions" |
 
+## Answered since review pass 008
+No new owner answer. Review pass 008 (F-034 to F-037) is addressed within
+the recorded impact sets; the readings below go to komy's approval brief.
+
+| Proposed as | Recorded as | Finding | Where it now lands |
+| --- | --- | --- | --- |
+| none (follows from Q-074 A: an amount is set aside only for a plan that exists) | none | F-034 | status note, target process step 10, exception "Monthly cap reached", BR-006 (statement, oracle), FR-008 (statement, consequence, example, oracle (1) and (6), open questions), NFR-005 (scenario, measure), VER-008 (title, method) |
+| none (analyst reading of Q-074 A with Q-049; for komy's approval brief) | none | F-035 | status note, target process step 10, exception "Monthly cap reached", BR-006 (statement, oracle), FR-008 (statement, oracle (1), (3) and (9), open questions), NFR-005 (measure), VER-008 (method) |
+| none (DEC-015 and Q-073 for shared addresses; analyst proposal on failed starts, for komy to confirm at approval) | none | F-036 | status note, exception "Daily limit reached", FR-018 (statement, source, example, oracle), VER-030 (method), RISK-006 (statement, treatment) |
+| none | none | F-037 | FR-011 returned to its v006 wording (statement, oracle, open questions); Q-064 a kept in the status note, "Anthropic's copy, stated once" item (2), approval precondition 7, LP-P7 (b)(iv), "Open questions" and the "Answered since" tables |
+| none (review pass 008 observations) | none | none | FR-017 dependencies (LP-P1 and LP-P2); target process step 10 (worked example of how much of the cap waiting plans hold back, from the Gate 4 draft's design estimates) |
+
 ## Notes for the lead (outside the drafts)
 - **SRC-039 and SRC-040 are on file:** both records exist in
   `evidence/`, and their source register rows in `01-stakeholders.md` are
@@ -1752,10 +1837,27 @@ work, not part of the answer.
   names the gap.
 - **For komy's approval brief (Q-074 A and Q-069 readings):** the
   carry-over of set-aside amounts across the month change, the handling
-  of a failed final-design attempt (FR-008), and "a new plan is a new
-  preliminary plan; final designs are not limited daily" (FR-018) are
-  analyst readings of komy's answers; put them to him so he can confirm
-  or change them.
+  of a failed final-design attempt, the re-valuing of amounts held and
+  set aside when he changes the exchange rate, with the cap winning when
+  they no longer fit (FR-008, review F-035), "a new plan is a new
+  preliminary plan; final designs are not limited daily" (FR-018), and
+  "failed starts count toward the overall 60 but not toward the
+  per-address 5" (FR-018, review F-036) are analyst readings or
+  proposals; the release of everything held or set aside for a start
+  that produces no plan follows from Q-074 A (FR-008, review F-034). Put
+  them to him so he can confirm or change them. The worked example in
+  target process step 10 shows him how much of the cap waiting plans
+  may hold back (design estimates).
+- **FR-011 and Q-064 (review F-037):** FR-011 is back to its v006 wording,
+  so its Open-questions field still reads "Q-064 (recorded, open ...)"
+  although Q-064 is answered a. If komy wants the node itself to say
+  so, he can widen the reopen to FR-011; otherwise Q-064 a stands in the
+  prose sections only.
+- **FR-014 and final designs during a harm pause:** not changed in this
+  rework; the lead is asking komy whether final designs also pause
+  during a harm pause (review pass 008 observation). FR-008 and FR-018
+  still say final designs are always attempted, which a "yes" would
+  change (FR-014 is outside the recorded impact sets).
 - **Q-075 and RISK-008:** Q-075 is answered yes (SRC-046) and the
   reopen was widened to RISK-008, so RISK-008 now follows FR-017 and
   VER-029 and no longer says "later rule changes depend on Q-030". The

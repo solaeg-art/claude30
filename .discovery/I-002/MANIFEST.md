@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: requirements-review
-Current-owner: independent-challenger
+Status: requirements-rework
+Current-owner: business-analyst
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: requirements v011 frozen sha256:9bb279fb5b1bdf6e6843987119ef72e89d7c8680ffe3bf2b421c40e1b83d7eaf; F-041 addressed; Q-081 answered → next: independent-challenger
+Latest-handoff: reviews/requirements-011.md CHANGES_REQUESTED (F-042..F-044) → next: business-analyst
 
 ## Profile
 Profile: sensitive
@@ -251,3 +251,4 @@ Coverage: requirements v006 sha256:6661835ac6f99c5a4c8344f7e1c8b6668041827d299ab
 | 2026-12-01T16:43:03Z | discovery | requirements-review | independent-challenger | requirements v010 frozen sha256:a79961cb00601763db58f22f30b6b7a79aff39219304d2265d0234feb39a9ed0; F-038..F-040 addressed; Q-079, Q-080 answered; OUTCOME-001 aligned |
 | 2026-12-01T16:45:52Z | requirements-review | requirements-rework | business-analyst | reviews/requirements-010.md CHANGES_REQUESTED (F-041) |
 | 2026-12-01T17:02:31Z | requirements-rework | requirements-review | independent-challenger | requirements v011 frozen sha256:9bb279fb5b1bdf6e6843987119ef72e89d7c8680ffe3bf2b421c40e1b83d7eaf; F-041 addressed; Q-081 answered |
+| 2026-12-01T17:05:54Z | requirements-review | requirements-rework | business-analyst | reviews/requirements-011.md CHANGES_REQUESTED (F-042..F-044) |

@@ -256,7 +256,8 @@ owner and the designer; no source-level change is prescribed here):
     lawyer-checked exception for Claude. Copies: everything a farmer enters
     is gone within 31 days at most, backups age out on their own with the
     period in the notice, server logs never keep the link or answers,
-    Claude on its shortest keeping setting (Q-038, SRC-023). Since then:
+    Claude on its shortest keeping setting (Q-038, SRC-023; that phrase
+    is since replaced by Q-065 a, see below). Since then:
     server logs keep a planner visitor's internet address for at most 7
     days, as for the blog and academy, and no backup keeps planner data
     beyond 31 days (Q-056, SRC-030). The 30 days in Q-022 is when a plan
@@ -284,6 +285,12 @@ owner and the designer; no source-level change is prescribed here):
     keeps what it receives for 30 days, may keep flagged items up to 2
     years and copies required by law longer; farmers give no name or
     phone; the lawyer checks the wording (RISK-015 for what remains).
+    Resolved by Q-065 a and Q-066 (SRC-040): Claude runs on Anthropic's
+    standard 30-day keeping unless Anthropic grants zero retention, which
+    komy may apply for but launch does not wait for; the notice states
+    whichever applies, and komy confirmed its exact sentence about
+    Anthropic; Anthropic's Enterprise Frontier Safeguards arrangement,
+    which needs a komy-owned store outside Kenya, is never used.
     Whether ODPC registration and a DPIA, which the platform treats as
     gating financing only (SRC-034), are needed for the planner is part of
     the Kenyan lawyer's data-handling check (LP-P4). Review F-001, F-002,
@@ -387,8 +394,9 @@ was told (SRC-016).
 ## Questions raised at Gate 1
 The twelve questions proposed at Gate 1 are recorded as Q-007 to Q-018 in
 MANIFEST.md. Answered so far: Q-007, Q-008, Q-009, Q-010, Q-012 (SRC-017).
-Later answered: Q-011 (SRC-019), Q-013 (SRC-020). Open: Q-014 to Q-018
-(non-blocking); Q-015 and Q-016 are since answered (SRC-025, SRC-023).
+Later answered: Q-011 (SRC-019), Q-013 (SRC-020), Q-015 (SRC-025),
+Q-016 (SRC-023) and Q-017 (SRC-031). Open: Q-014 and Q-018
+(non-blocking).
 Gate 2 questions are recorded as Q-019 to Q-030; none
 remains blocking (Q-023, Q-031, Q-032 answered, SRC-021); new proposals
 are in `02-requirements.md`. Q-033 (budget-to-flock table checker) was
@@ -404,7 +412,11 @@ Q-017 and Q-059 (SRC-031). PQ-60 was recorded as Q-060 and answered
 (SRC-035). Q-061 was recorded by the lead after requirements review pass
 003 and answered (SRC-036); after komy reopened Gate 2 on the evidence of
 SRC-037, it was re-answered (SRC-039). Q-064 (notice wording about
-Anthropic under a shorter arrangement) is proposed as non-blocking. No
+Anthropic under zero data retention) is recorded as an open
+non-blocking Gate 3 question. After requirements review pass 005, Q-065
+(what "shortest keeping setting" means) and Q-066 (exact notice wording
+about Anthropic; Enterprise Frontier Safeguards never used) were recorded
+and answered, and Q-038 was updated by Q-065 a (SRC-040). No
 blocking question is open, recorded or proposed.
 
 ## Assumptions

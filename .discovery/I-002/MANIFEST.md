@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: requirements-approval
-Current-owner: human:komy (product-owner)
+Status: requirements-approved
+Current-owner: system-designer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: reviews/requirements-012.md PASS; F-001..F-044 closed → next: human:komy (product-owner)
+Latest-handoff: requirements v012 approved by komy (product-owner) against sha256:e4247b602d1fe8c577638dadef2d96931ffaf100fb3d6664a5b322f2f6305ef9 → next: system-designer
 
 ## Profile
 Profile: sensitive
@@ -53,7 +53,7 @@ Agent-toolkit-commit: 2db06e7f2ed25721f86de3aa95561f166d9c67c8
 | --- | --- | --- | --- |
 
 ## Baselines
-Current-requirements: v006
+Current-requirements: v012
 Current-design: none
 Current-delivery: none
 Current-handoff: none
@@ -71,13 +71,14 @@ Current-handoff: none
 | requirements/v009 | requirements | v009 | sha256:c5adaa572cc5cd8adc2e4fcad5a32447b91ce5bcd315b3dd9a31e6272dced2fa | withdrawn |
 | requirements/v010 | requirements | v010 | sha256:a79961cb00601763db58f22f30b6b7a79aff39219304d2265d0234feb39a9ed0 | withdrawn |
 | requirements/v011 | requirements | v011 | sha256:9bb279fb5b1bdf6e6843987119ef72e89d7c8680ffe3bf2b421c40e1b83d7eaf | withdrawn |
-| requirements/v012 | requirements | v012 | sha256:e4247b602d1fe8c577638dadef2d96931ffaf100fb3d6664a5b322f2f6305ef9 | candidate |
+| requirements/v012 | requirements | v012 | sha256:e4247b602d1fe8c577638dadef2d96931ffaf100fb3d6664a5b322f2f6305ef9 | approved |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | requirements/v004 | sha256:5b981555f9759ba42d7d8503be29e1cafa4318391673efc15ba85effe84e7b64 | komy | product-owner | 2026-11-30T17:17:13Z | I approve requirements v004 sha256:5b981555. The four points are confirmed | user-turn:2026-11-30/I approve requirements v004 sha256:5b981555. The four points are confirmed | product-owner: the requirements of v004 become the base for options, design, slicing and any packet; reopening them later redoes work built on them; residual risks RISK-001..RISK-014 are not accepted yet and go to the risk-owner at design approval; komy confirmed four analyst readings (vet checks equipment counts; translator writes the Swahili county note; lawyer says whether ODPC registration and a DPIA are needed; komy does the LP-P7 Anthropic keeping-period check); launch may be impossible if Anthropic offers no terms within 31 days; under sensitive_workflows=fail-closed the initiative cannot be handed to the building team until that setting changes |
 | requirements/v006 | sha256:6661835ac6f99c5a4c8344f7e1c8b6668041827d299ab9ae1b96447275654d0d | komy | product-owner | 2026-12-01T04:49:15Z | I approve requirements v006 sha256:6661835a. The points are confirmed, Q-064 a. | user-turn:2026-12-01/I approve requirements v006 sha256:6661835a. The points are confirmed, Q-064 a. | product-owner: the requirements of v006 become the base for options, design, slicing and any packet; reopening them later redoes work built on them; komy confirmed the FR-012 alerts (b) and (c), Q-064 a, komy owns LP-P7 (b) and the lawyer LP-P7 (c), and 'signed' read as 'accepted in writing'; the notice sentence's 'what it receives' goes to the lawyer's check and any change returns to komy; residual risks RISK-001..RISK-015 are not accepted yet and go to the risk-owner at design approval; DEC-001 must be replaced before Gate 3 decisions; under sensitive_workflows=fail-closed the initiative cannot be handed to the building team until that setting changes |
+| requirements/v012 | sha256:e4247b602d1fe8c577638dadef2d96931ffaf100fb3d6664a5b322f2f6305ef9 | komy | product-owner | 2026-12-01T17:37:04Z | I approve requirements v012 sha256:e4247b60. The points are confirmed. | user-turn:2026-12-01/I approve requirements v012 sha256:e4247b60. The points are confirmed. | product-owner: requirements v012 become the base for the design and later gates; komy confirmed the analyst readings on money (month change, release, failed starts, exchange rate, remade final designs waiting), daily limits (failed starts count toward 60 only; remakes exempt but bounded 1 per visit and 3 per plan per day), harm pause (komy records findings by hand at once; corrected-rules notice; outside-pause corrections without notice) and counting (each final design counts once); residual risks RISK-001..RISK-015 go to the risk-owner at design approval; under sensitive_workflows=fail-closed the initiative cannot be handed to the building team until that setting changes |
 
 ## Questions
 | ID | Class | Gate | Question | Answer-owner | Resolution-owner | Due | State | Answer | Receipt |
@@ -196,7 +197,7 @@ Current-handoff: none
 | --- | --- | --- | --- | --- | --- | --- |
 
 ## Coverage
-Coverage: requirements v006 sha256:6661835ac6f99c5a4c8344f7e1c8b6668041827d299ab9ae1b96447275654d0d: stage=requirements nodes=83 outcomes=1 requirements=52 verified=52 sliced=0 tasks=0
+Coverage: requirements v012 sha256:e4247b602d1fe8c577638dadef2d96931ffaf100fb3d6664a5b322f2f6305ef9: stage=requirements nodes=91 outcomes=1 requirements=54 verified=54 sliced=0 tasks=0
 
 ## Invalidations
 | When | From-gate | Impact | Invalidated | Reason | Human | Receipt |
@@ -255,3 +256,4 @@ Coverage: requirements v006 sha256:6661835ac6f99c5a4c8344f7e1c8b6668041827d299ab
 | 2026-12-01T17:05:54Z | requirements-review | requirements-rework | business-analyst | reviews/requirements-011.md CHANGES_REQUESTED (F-042..F-044) |
 | 2026-12-01T17:09:15Z | requirements-rework | requirements-review | independent-challenger | requirements v012 frozen sha256:e4247b602d1fe8c577638dadef2d96931ffaf100fb3d6664a5b322f2f6305ef9; F-042..F-044 addressed |
 | 2026-12-01T17:12:13Z | requirements-review | requirements-approval | human:komy (product-owner) | reviews/requirements-012.md PASS; F-001..F-044 closed |
+| 2026-12-01T17:37:04Z | requirements-approval | requirements-approved | system-designer | requirements v012 approved by komy (product-owner) against sha256:e4247b602d1fe8c577638dadef2d96931ffaf100fb3d6664a5b322f2f6305ef9 |

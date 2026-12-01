@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: design-approved
+Status: slicing
 Current-owner: delivery-slicer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: design v002 approved by komy (data-owner) against sha256:7a77129f5231f24893b3b7e5516188bb4cfa756c9897a419f9ed73c8c5348c5f → next: delivery-slicer
+Latest-handoff: design v002 approved; delivery map drafted → next: delivery-slicer
 
 ## Profile
 Profile: sensitive
@@ -171,6 +171,11 @@ Current-handoff: none
 | Q-081 | blocking | 2 | When a rule is found wrong after a harm report (Q-079), what does a farmer see when he opens a plan already shown to him that used that rule? (a) a fixed notice that the plan used a rule since corrected, and the plan is remade at his next visit under the corrected rule (cap and limits apply); (b) the fixed notice only, no remake; (c) no change, named as a residual risk in RISK-002 | risk-owner | lead | before next requirements freeze | answered | a: a plan already shown that used a rule later found wrong shows a fixed notice that it used a rule since corrected, and is remade under the corrected rule at the farmer's next visit (cap and limits apply) | komy; user-turn:2026-12-01/Q-081 a, push |
 | Q-082 | blocking | 4 | Who can actually log in to the live server and carry out repair steps (restore, switch the planner off or on, release a corrected rule), and how quickly can they act? | sponsor | lead | before Gate 4 approval | answered | only komy can log in to the live server and do repair steps; he can act the same day | komy; user-turn:2026-12-01/Q-082 only me, same day, Q-083 a |
 | Q-083 | non-blocking | 4 | How long are the planner's records in the main database kept (cost entries, harm-pause records, findings, rate changes): (a) 3 years like the platform's event log (recommended); (b) 1 year; (c) other? | data-owner | lead | before Gate 4 approval | answered | a: the planner's records in the main database (cost entries, harm-pause records, findings, rate changes) are kept 3 years, like the platform's event log | komy; user-turn:2026-12-01/Q-082 only me, same day, Q-083 a |
+| Q-084 | non-blocking | 5 | Order of slices: hand over the two technical tests (SPIKE-004, SPIKE-002) on their own first (A, recommended), or fold them into the start of SLICE-002 (B)? | product-owner | lead | before the SLICE-001 packet | open | — | none |
+| Q-085 | non-blocking | 4 | F-016: a word list changes during a harm pause. (A) keep the approved design: held plans are made again (recommended); (B) only a changed rule table means remake, as FR-014 says; (C) re-run the check on the held plan with the new lists, no new AI request (design change) | risk-owner | lead | before the SLICE-006 packet | open | — | none |
+| Q-086 | non-blocking | 5 | Who can deploy to the hosted test copy and change its settings: (A) komy himself, guided step by step by an AI session (recommended); (B) a helper he names; (C) nobody yet, so the hosted part waits | sponsor | lead | before the SLICE-001 packet | open | — | none |
+| Q-087 | non-blocking | 5 | When will komy's Anthropic account exist for SPIKE-003 (real costs): (A) any time before SLICE-007, money work uses estimates until then (recommended); (B) before SLICE-004 | sponsor | lead | before the SLICE-004 packet | open | — | none |
+| Q-088 | non-blocking | 4 | The restore instructions (docs/runbooks/restore.md) are not on ADR-015's shared-files list: (A) reopen ADR-015 briefly to add them (recommended); (B) keep the planner's restore steps in a separate document | architect | lead | before the SLICE-004 packet | open | — | none |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |
@@ -299,3 +304,4 @@ Coverage: design v002 sha256:7a77129f5231f24893b3b7e5516188bb4cfa756c9897a419f9e
 | 2026-12-01T18:31:49Z | design-rework | design-review | architecture-reviewer | design v002 frozen sha256:7a77129f5231f24893b3b7e5516188bb4cfa756c9897a419f9ed73c8c5348c5f; design-001 findings addressed; Q-082, Q-083 open |
 | 2026-12-01T18:55:03Z | design-review | design-approval | human:komy (architect) | reviews/design-002.md PASS; Q-082, Q-083 answered; F-015..F-018 low, carried to slicing |
 | 2026-12-01T19:03:59Z | design-approval | design-approved | delivery-slicer | design v002 approved by komy (data-owner) against sha256:7a77129f5231f24893b3b7e5516188bb4cfa756c9897a419f9ed73c8c5348c5f |
+| 2026-12-01T19:13:50Z | design-approved | slicing | delivery-slicer | design v002 approved; delivery map drafted |

@@ -412,8 +412,10 @@ Q-017 and Q-059 (SRC-031). PQ-60 was recorded as Q-060 and answered
 (SRC-035). Q-061 was recorded by the lead after requirements review pass
 003 and answered (SRC-036); after komy reopened Gate 2 on the evidence of
 SRC-037, it was re-answered (SRC-039). Q-064 (notice wording about
-Anthropic under zero data retention) is recorded as an open
-non-blocking Gate 3 question. After requirements review pass 005, Q-065
+Anthropic under zero data retention) was recorded as a non-blocking
+Gate 3 question and answered a when komy approved requirements v006: if
+Anthropic grants zero retention, the notice states that shorter period
+(MANIFEST.md Approvals, requirements/v006). After requirements review pass 005, Q-065
 (what "shortest keeping setting" means) and Q-066 (exact notice wording
 about Anthropic; Enterprise Frontier Safeguards never used) were recorded
 and answered, and Q-038 was updated by Q-065 a (SRC-040). No

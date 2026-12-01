@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: design-review
-Current-owner: architecture-reviewer
+Status: design-rework
+Current-owner: system-designer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: design v001 frozen sha256:ed4bf5c52cac9713573aba242c6f912cd31710ed4c93b60133d090c3183691e4 against requirements v012; DEC-002..017 decided → next: architecture-reviewer
+Latest-handoff: reviews/design-001.md CHANGES_REQUESTED (14 findings) → next: system-designer
 
 ## Profile
 Profile: sensitive
@@ -262,3 +262,4 @@ Coverage: requirements v012 sha256:e4247b602d1fe8c577638dadef2d96931ffaf100fb3d6
 | 2026-12-01T17:50:41Z | requirements-approved | options-review | human:komy (sponsor) | decisions re-checked against requirements v012; DEC-017 proposed to supersede DEC-013 |
 | 2026-12-01T18:06:14Z | options-review | designing | system-designer | DEC-017 decided (A) superseding DEC-013; all other Gate 3 decisions re-checked against v012 and still fit |
 | 2026-12-01T18:08:48Z | designing | design-review | architecture-reviewer | design v001 frozen sha256:ed4bf5c52cac9713573aba242c6f912cd31710ed4c93b60133d090c3183691e4 against requirements v012; DEC-002..017 decided |
+| 2026-12-01T18:13:57Z | design-review | design-rework | system-designer | reviews/design-001.md CHANGES_REQUESTED (14 findings) |

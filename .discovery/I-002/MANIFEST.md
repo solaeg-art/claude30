@@ -15,7 +15,7 @@ Current-owner: business-analyst
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: gate 2 reopened by komy: Widened reopen (Q-076 a): final designs also wait during a harm pause (FR-014); and FR-011's open-questions field is brought up to date (Q-064 answered a); invalidated: requirements/v006 → next: business-analyst
+Latest-handoff: gate 2 reopened by komy: Widened reopen (1 yes): VER-024 is FR-014's own test and changes with Q-076 a; invalidated: requirements/v006 → next: business-analyst
 
 ## Profile
 Profile: sensitive
@@ -154,6 +154,7 @@ Current-handoff: none
 | Q-074 | blocking | 2 | Q-024 yes (final designs after the monthly cap) conflicts with 'never more than KES 25,000'. (A) Keep the cap exact: every preliminary plan sets aside enough for its final design, new preliminary plans stop earlier, so finals are always paid for within the cap; (B) final designs may go a little over the cap | sponsor | lead | before next requirements freeze | answered | A: keep the KES 25,000 cap exact; every preliminary plan sets aside enough for its final design; new preliminary plans stop earlier so every farmer with a preliminary plan can still get his final design without passing the cap | komy; user-turn:2026-12-01/widen, Q-024 A, push |
 | Q-075 | blocking | 2 | Q-030 covers only the vet's rules. Does the fundi or quantity surveyor also re-check every later change to the materials rules and the budget-to-birds table before farmers see them (yes, recommended; this widens the reopen to RISK-008), or not? | product-owner | lead | before next requirements freeze | answered | yes: the fundi or quantity surveyor also re-checks every later change to the materials rules and the budget-to-birds table before farmers see them; this widens the reopen to RISK-008 | komy; user-turn:2026-12-01/Q-075 yes, push |
 | Q-076 | blocking | 2 | During a harm pause (Q-047, Q-057), do final designs also wait, since they use the rules the harm report may concern? (a) yes, final designs wait too; farmers can still open and read existing plans; (b) no, only new preliminary plans pause | risk-owner | lead | before next requirements freeze | answered | a: during a harm pause final designs also wait; farmers can still open and read their existing plans | komy; user-turn:2026-12-01/a, widen, push |
+| Q-077 | blocking | 2 | When a harm report arrives while a preliminary plan or final design is already being written, is the result still shown (a) or held back with the pause message until the rule checker has looked (b)? | risk-owner | lead | before next requirements freeze | answered | b: held back; the farmer sees the pause message, keeps his plan, and gets the result once the rule checker has looked | komy; user-turn:2026-12-01/1 yes, 2 b, push |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |
@@ -198,6 +199,7 @@ Coverage: requirements v006 sha256:6661835ac6f99c5a4c8344f7e1c8b6668041827d299ab
 | 2026-12-01T11:37:41Z | 2 | BR-002,BR-006,FR-008,NFR-005,VER-008,RISK-002,RISK-006 | requirements/v006 | Widened reopen (review 007 F-030, F-031): carry komy's Q-024 (final designs after the cap, reconciled by Q-074 A), Q-028 with Q-069/Q-073 (daily plan limits) and Q-030 (vet re-checks every rule change) into the requirements | komy | user-turn:2026-12-01/widen, Q-024 A, push |
 | 2026-12-01T11:53:58Z | 2 | RISK-008 | requirements/v006 | Q-075 yes: the fundi or quantity surveyor re-checks every later change to the materials rules and the budget-to-birds table; RISK-008 (materials quantities wrong) and the re-check requirement must carry it | komy | user-turn:2026-12-01/Q-075 yes, push |
 | 2026-12-01T15:52:32Z | 2 | FR-014,FR-011 | requirements/v006 | Widened reopen (Q-076 a): final designs also wait during a harm pause (FR-014); and FR-011's open-questions field is brought up to date (Q-064 answered a) | komy | user-turn:2026-12-01/a, widen, push |
+| 2026-12-01T15:56:07Z | 2 | VER-024 | requirements/v006 | Widened reopen (1 yes): VER-024 is FR-014's own test and changes with Q-076 a | komy | user-turn:2026-12-01/1 yes, 2 b, push |
 
 ## Execution handoff receipts
 | When | Key | Hash | Event | Detail |
@@ -234,3 +236,4 @@ Coverage: requirements v006 sha256:6661835ac6f99c5a4c8344f7e1c8b6668041827d299ab
 | 2026-12-01T11:56:03Z | requirements-rework | requirements-review | independent-challenger | requirements v008 frozen sha256:af2ade12bfea86df498f375cd9bcde9d57874edfdd75e47e9bada752dd2c9643; F-030..F-033 addressed; Q-074, Q-075 answered |
 | 2026-12-01T12:00:16Z | requirements-review | requirements-rework | business-analyst | reviews/requirements-008.md CHANGES_REQUESTED (F-034..F-037) |
 | 2026-12-01T15:52:32Z | requirements-rework | requirements-rework | business-analyst | gate 2 reopened by komy: Widened reopen (Q-076 a): final designs also wait during a harm pause (FR-014); and FR-011's open-questions field is brought up to date (Q-064 answered a); invalidated: requirements/v006 |
+| 2026-12-01T15:56:08Z | requirements-rework | requirements-rework | business-analyst | gate 2 reopened by komy: Widened reopen (1 yes): VER-024 is FR-014's own test and changes with Q-076 a; invalidated: requirements/v006 |

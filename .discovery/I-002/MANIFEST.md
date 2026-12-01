@@ -144,6 +144,9 @@ Current-handoff: none
 | Q-066 | blocking | 2 | Confirm the notice wording about Anthropic (the reviewer noted komy chose only 'option A'): 'The plan text is written by Anthropic's AI, Claude. Anthropic normally keeps what it receives for 30 days, may keep items its safety systems flag for up to 2 years, and keeps copies longer when the law requires. We never send your name or phone number.' Also: may Anthropic's 'safeguards' arrangement, which stores sealed copies in a storage space komy owns outside Kenya, ever be used (yes / no)? | data-owner | lead | before next requirements freeze | answered | wording confirmed: 'The plan text is written by Anthropic's AI, Claude. Anthropic normally keeps what it receives for 30 days, may keep items its safety systems flag for up to 2 years, and keeps copies longer when the law requires. We never send your name or phone number.' Safeguards: no, Anthropic's safeguards arrangement (sealed copies in a komy-owned store outside Kenya) is never used | komy; user-turn:2026-12-01/Q-065 a, Q-066 wording confirmed, safeguards no, push |
 | Q-067 | non-blocking | 4 | May this record set prove Anthropic's standard 30-day keeping under LP-P7 (b)(i): the accepted Commercial Terms version and date; a dated Console capture showing the setting, or showing no zero retention active plus komy's statement that no grant exists; a dated copy of Anthropic's live retention page; the planner workspace name? | data-owner | lead | before Gate 4 approval | answered | yes: the record set (accepted Commercial Terms version and date; dated Console capture showing no zero retention active, plus komy's statement that no grant exists; dated copy of Anthropic's live retention page; planner workspace name) proves standard keeping (read back as group 1 and confirmed) | komy; user-turn:2026-12-01/group 1 confirmed |
 | Q-068 | non-blocking | 4 | Should the immediate alert (FR-012 c) also fire when Anthropic refuses because the prepaid credit is used up, which lasts until credit is added? A yes changes FR-012's check (a small requirements change). | risk-owner | lead | before Gate 4 approval | answered | yes: the immediate alert (FR-012 c) also fires when Anthropic refuses because the prepaid credit is used up (read back as group 3 and confirmed) | komy; user-turn:2026-12-01/group 3 confirmed, push |
+| Q-069 | non-blocking | 4 | Daily caps (Q-028): at most 5 new plans a day per internet address and 60 a day overall? | sponsor | lead | before Gate 4 approval | open | — | none |
+| Q-070 | non-blocking | 4 | Are the planner's other fixed wordings (labels, buttons, messages) approved by komy as one two-language list, as I-001's Q-072? | product-owner | lead | before Gate 4 approval | open | — | none |
+| Q-071 | non-blocking | 4 | Do the 'Farm planner' link and tab open the Swahili planner first, as 'Learn' does? | product-owner | lead | before Gate 4 approval | open | — | none |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |
@@ -169,6 +172,8 @@ Current-handoff: none
 | DEC-012 | 3 | architect | decided | sha256:3ad4caaaaef8e8fe6fd40271657ab1eb657042aa8d1fb21798a5437274af82b3 | none |
 | DEC-013 | 3 | sponsor | decided | sha256:42d5b811e2bf6eee08db96c609fcd50a3d30e9b59e14b06faf2666cf263b32a3 | none |
 | DEC-014 | 3 | data-owner | decided | sha256:3d2f4c5341b06d4b3490fd5689bde48f7c1964f4210eb6812e8eb5cd45ced4af | none |
+| DEC-015 | 4 | data-owner | proposed | sha256:6f0153dcae5b5deb30eea43e0f6b2e3daf8b8e711cb2710327cfd7fb93108556 | none |
+| DEC-016 | 4 | sponsor | proposed | sha256:febc9ed57b02647fab5bba3e7b0f09a4cadae78ac7677221d1028586c4cae239 | none |
 
 ## Risks
 | ID | Acceptance-owner | State | Human | Wording | Receipt | Risk-digest |

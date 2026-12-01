@@ -15,7 +15,7 @@ Current-owner: business-analyst
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: reviews/requirements-007.md CHANGES_REQUESTED (F-030..F-033) → next: business-analyst
+Latest-handoff: gate 2 reopened by komy: Widened reopen (review 007 F-030, F-031): carry komy's Q-024 (final designs after the cap, reconciled by Q-074 A), Q-028 with Q-069/Q-073 (daily plan limits) and Q-030 (vet re-checks every rule change) into the requirements; invalidated: requirements/v006 → next: business-analyst
 
 ## Profile
 Profile: sensitive
@@ -66,7 +66,7 @@ Current-handoff: none
 | requirements/v004 | requirements | v004 | sha256:5b981555f9759ba42d7d8503be29e1cafa4318391673efc15ba85effe84e7b64 | invalidated |
 | requirements/v005 | requirements | v005 | sha256:ff1700b354cb27e0ab0fff115374556f9904557975be969e47352b01683e639f | withdrawn |
 | requirements/v006 | requirements | v006 | sha256:6661835ac6f99c5a4c8344f7e1c8b6668041827d299ab9ae1b96447275654d0d | invalidated |
-| requirements/v007 | requirements | v007 | sha256:04dd1340a8caed4d52dbc658908347fe88292a4aefef4439c912dc6b3be63a3b | candidate |
+| requirements/v007 | requirements | v007 | sha256:04dd1340a8caed4d52dbc658908347fe88292a4aefef4439c912dc6b3be63a3b | withdrawn |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -150,6 +150,7 @@ Current-handoff: none
 | Q-071 | non-blocking | 4 | Do the 'Farm planner' link and tab open the Swahili planner first, as 'Learn' does? | product-owner | lead | before Gate 4 approval | answered | 5 yes: the 'Farm planner' link and tab open the Swahili planner first, as 'Learn' does | komy; user-turn:2026-12-01/1 A, 2 A, 3 yes, 4 yes, 5 yes, 6 a, 7 a, push |
 | Q-072 | non-blocking | 4 | SPIKE-004 (web process under threads) and SPIKE-002 (Swahili and English number reader): run before Gate 4 approval, or carried as the building team's first job with stop-and-return if either fails? | architect | lead | before Gate 4 approval | answered | 7 a: both become the building team's first job, with stop-and-return to planning if either fails | komy; user-turn:2026-12-01/1 A, 2 A, 3 yes, 4 yes, 5 yes, 6 a, 7 a, push |
 | Q-073 | non-blocking | 4 | DEC-015 A lets one internet address get up to about 10 plans a day in practice (two web processes count separately; a restart resets the counts), not exactly 5; the overall 60 a day stays exact. Is that acceptable? | data-owner | lead | before Gate 4 approval | answered | 2 yes: acceptable; DEC-015 A stays | komy; user-turn:2026-12-01/1 yes, 2 yes, push |
+| Q-074 | blocking | 2 | Q-024 yes (final designs after the monthly cap) conflicts with 'never more than KES 25,000'. (A) Keep the cap exact: every preliminary plan sets aside enough for its final design, new preliminary plans stop earlier, so finals are always paid for within the cap; (B) final designs may go a little over the cap | sponsor | lead | before next requirements freeze | answered | A: keep the KES 25,000 cap exact; every preliminary plan sets aside enough for its final design; new preliminary plans stop earlier so every farmer with a preliminary plan can still get his final design without passing the cap | komy; user-turn:2026-12-01/widen, Q-024 A, push |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |
@@ -191,6 +192,7 @@ Coverage: requirements v006 sha256:6661835ac6f99c5a4c8344f7e1c8b6668041827d299ab
 | 2026-11-30T23:01:18Z | 2 | BR-005,BR-007,BR-009,FR-006,FR-011,RISK-009,RISK-010,VER-019,VER-020,VER-028 | requirements/v004 | SRC-037: no Anthropic arrangement ends every kept copy within 31 days (flagged content up to 2 years, legal holds open-ended), so LP-P7 under Q-061 a can never be met; komy chose option A: the 31-day promise covers the platform only, and the notice states Anthropic's keeping honestly | komy | user-turn:2026-11-30/Reopen I-002 requirements, option A, push |
 | 2026-12-01T08:17:07Z | 2 | FR-012,VER-021,RISK-012 | requirements/v006 | Q-068 yes (alert when Anthropic refuses because prepaid credit is used up) changes FR-012 (c), its oracle and VER-021; komy chose to reopen the requirements for this change (6 a) | komy | user-turn:2026-12-01/1 A, 2 A, 3 yes, 4 yes, 5 yes, 6 a, 7 a, push |
 | 2026-12-01T11:20:17Z | 2 | VER-019,VER-028 | requirements/v006 | Widened reopen (1 yes): LP-P7 (b)(i), VER-019 and VER-028 check a Console 'Standard data retention' setting that SRC-041 shows ordinary accounts do not have; align them to komy's Q-067 record set | komy | user-turn:2026-12-01/1 yes, 2 yes, push |
+| 2026-12-01T11:37:41Z | 2 | BR-002,BR-006,FR-008,NFR-005,VER-008,RISK-002,RISK-006 | requirements/v006 | Widened reopen (review 007 F-030, F-031): carry komy's Q-024 (final designs after the cap, reconciled by Q-074 A), Q-028 with Q-069/Q-073 (daily plan limits) and Q-030 (vet re-checks every rule change) into the requirements | komy | user-turn:2026-12-01/widen, Q-024 A, push |
 
 ## Execution handoff receipts
 | When | Key | Hash | Event | Detail |
@@ -222,3 +224,4 @@ Coverage: requirements v006 sha256:6661835ac6f99c5a4c8344f7e1c8b6668041827d299ab
 | 2026-12-01T11:20:17Z | requirements-rework | requirements-rework | business-analyst | gate 2 reopened by komy: Widened reopen (1 yes): LP-P7 (b)(i), VER-019 and VER-028 check a Console 'Standard data retention' setting that SRC-041 shows ordinary accounts do not have; align them to komy's Q-067 record set; invalidated: requirements/v006 |
 | 2026-12-01T11:22:16Z | requirements-rework | requirements-review | independent-challenger | requirements v007 frozen sha256:04dd1340a8caed4d52dbc658908347fe88292a4aefef4439c912dc6b3be63a3b after the second Gate 2 reopen (Q-068 alert; widened to the Q-067 proof) |
 | 2026-12-01T11:25:45Z | requirements-review | requirements-rework | business-analyst | reviews/requirements-007.md CHANGES_REQUESTED (F-030..F-033) |
+| 2026-12-01T11:37:41Z | requirements-rework | requirements-rework | business-analyst | gate 2 reopened by komy: Widened reopen (review 007 F-030, F-031): carry komy's Q-024 (final designs after the cap, reconciled by Q-074 A), Q-028 with Q-069/Q-073 (daily plan limits) and Q-030 (vet re-checks every rule change) into the requirements; invalidated: requirements/v006 |

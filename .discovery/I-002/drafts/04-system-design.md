@@ -13,7 +13,7 @@
 > v012 (see `03-options.md`, "Re-check against v012"). This design never
 > fills a human decision.
 >
-> Evidence: SRC-001 to SRC-052. Repository facts come from the execution
+> Evidence: SRC-001 to SRC-057. Repository facts come from the execution
 > repository read with `git show` at base SHA
 > caa931d839459d1e98657627053669b0752766c0, labelled "designer read at
 > caa931d8". I-001's approved design v003 is reused where it applies and
@@ -219,7 +219,7 @@ order, SMS-content or privacy-rights module (DEC-002 risk treatment).
 | The wording list (Q-070) | One English and Swahili catalogue of the planner's other fixed wordings: busy, monthly pause, harm-pause new-plan and confirm messages, daily-limit message, expired page, the notice "used a rule since corrected", the notice "made under corrected rules", buttons and labels; its fingerprint carries komy's approval record. The warning, the privacy notice and the county note stay with the translator and lawyer (LP-P3, LP-P4) | product-owner approves | A changed entry is a new fingerprint and a new approval |
 | Inventory exception | A component outside Kenya passes only if it names an exception id found in the code-held exception list, which cites the lawyer-checked record; shown as "allowed by exception" (ADR-010) | data-owner | List changes need a release |
 | Alerts | `alerts.send(kind, message)` with counts only; kinds for alerts (a), (b), (c), harm pause recorded, resume refused, resume not finished, a missing exchange rate, the visitor address missing from the front door, and a stopped job (heartbeat) | Building team | Existing function unchanged |
-| Visitor address from the front door (ADR-013) | The planner reads the visitor's address from the rightmost entry of `X-Forwarded-For` only when the connection comes from a configured trusted front-door address (production and the hosted test copy: the Caddy container on the private compose network); otherwise it uses the connection's own address. Caddy 2's `reverse_proxy`, as configured at caa931d8 with no trusted proxies, sets that header from the connection it received and does not pass on a value the visitor sent (designer background knowledge, unverified; VER-203 checks it on the hosted test copy); the rightmost-entry rule is correct whether Caddy replaces or appends. The Caddy file is not changed | Building team; the host's front door at LP-1 if production does not use Caddy | A different front door at LP-1 names its header and trusted address in the same setting and reruns VER-203 |
+| Visitor address from the front door (ADR-013) | The planner reads the visitor's address from the rightmost entry of `X-Forwarded-For` only when the connection comes from a configured trusted front-door address (production and the hosted test copy: the Caddy container on the private compose network); otherwise it uses the connection's own address. The Caddyfile at caa931d8 is a bare `reverse_proxy web:8000` with no `trusted_proxies` (SRC-053), and Caddy 2's `reverse_proxy` by default sets or augments `X-Forwarded-For` and ignores incoming `X-Forwarded-*` values to prevent spoofing (SRC-056); no platform code reads `X-Forwarded-For` today (SRC-054). The rightmost-entry rule is correct whether Caddy replaces or appends. The Caddy file is not changed. Scope gap: SRC-053's Caddyfile and compose file are for the hosted test copy; the repository holds no production front-door file, so this rule is established only for the hosted test copy and is re-checked on the production front door when the production host is chosen (SPIKE-006, VER-203) | Building team; the host's front door at LP-1 if production does not use Caddy | A different front door at LP-1 names its header and trusted address in the same setting and reruns VER-203 |
 | Money settings (ADR-007) | The model, the price per word-piece read and written, and the prompt and reply limits of each step, together with their fingerprint; the platform database records the fingerprint in force; a release that changes it carries the re-sizing step of flow 17 | Building team; sponsor's cap | A change is a release with the re-sizing step; refused while re-sized amounts would not fit |
 
 ## Deployment
@@ -246,7 +246,13 @@ schema owner (existing step).
   afterwards (VER-205).
 - **Logs.** I-001's ADR-005 applies unchanged: every container logs to the
   host journal, kept 5 days, with an age signal; no access log in Caddy,
-  gunicorn or Django. The planner adds its own rules in ADR-005.
+  gunicorn or Django. The planner adds its own rules in ADR-005. Production
+  logging sends the root logger to the console at INFO and does not lower
+  `django.request` (SRC-054), and Django 5.2 logs every 4xx and 5xx
+  response to `django.request` as "<reason>: <path>" (SRC-057). Not
+  established by the evidence: whether Caddy or gunicorn write access logs
+  by default as the platform runs them; the "no access log" statement rests
+  on I-001's ADR-005 and is checked by SPIKE-005's log inventory (RISK-201).
 - **Production public switch (DEC-016, ADR-014).** A production setting,
   off by default, without which production serves no planner page, no
   front-page link and no tab; it can be on only when the startup checks
@@ -257,7 +263,9 @@ schema owner (existing step).
   page from the wording list, identical for every planner address and
   language; nothing is read from the request, nothing is counted, no
   request to Claude starts, and because the status is 200, Django writes
-  no "not found" line carrying the address (ADR-005, ADR-014). The planner's
+  no "not found" line carrying the address (Django 5.2 logs only 4xx and
+  5xx responses to `django.request`, SRC-057; production does not lower
+  that logger, SRC-054) (ADR-005, ADR-014). The planner's
   log redaction filter stays installed in every switch state. The hourly
   and daily planner jobs (deletion, recovery of stopped attempts, finishing
   a resume, money tidy-up, retention, monthly summary) and the heartbeat run
@@ -304,7 +312,7 @@ flowchart TB
 ## Trust boundaries
 | Crossing | Who crosses | Authentication and authorisation | Control |
 | --- | --- | --- | --- |
-| TB-0 Front door (Caddy) to web process | Every visitor's request, relayed | The web process trusts the forwarded visitor address only from the configured front-door address (ADR-013) | The web port is not published (designer read at caa931d8: `deploy/server/compose.yaml` publishes only Caddy's 80 and 443); a visitor-supplied `X-Forwarded-For` is not trusted; HTTPS ends at Caddy, which already sets `X-Forwarded-Proto` (existing) |
+| TB-0 Front door (Caddy) to web process | Every visitor's request, relayed | The web process trusts the forwarded visitor address only from the configured front-door address (ADR-013) | On the hosted test copy the web port is not published (`deploy/server/compose.yaml` publishes only Caddy's 80 and 443, SRC-053); production's front door is not in the repository yet and is re-checked under SPIKE-006; a visitor-supplied `X-Forwarded-For` is not trusted; HTTPS ends at Caddy, which already sets `X-Forwarded-Proto` (existing) |
 | TB-1 Internet to planner form and submit | Anyone | None (FR-001) | Fixed fields validated server-side against the rule tables; no free text; form token claimed once (unique) for idempotency; daily limits (FR-018, DEC-015); concurrency limit; harm pause, overall daily limit and cap checked inside the one locked step before any call; no cookie set; form protection (CSRF) switched off only on the public planner POST addresses, because they carry no ambient credential |
 | TB-2 Internet to plan link and its buttons | Whoever holds the link | The 256-bit token is the only authorisation (FR-004, NFR-004); the planner service enters `policy.system_scope` only after the token matches | GET shows only the light page; buttons POST the token in the body; unknown and deleted tokens get the same 200 "expired" page; no cookie; only "Open my plan" can start a remake |
 | TB-3 Signed-in session to planner pages | Signed-in party | Existing session is present but never read by planner code | Planner code does not touch `request.user`, the session or the policy module's role checks (ADR-001) |
@@ -949,8 +957,9 @@ planner switch must be off first. Time to roll back code: under 1 hour.
 
 After a platform database restore: counts, ledger, cost records, month
 rows, the rate, harm-pause records and findings return to the restore
-point; spending, starts, reports and rate changes after it are lost from the
-record. Plans are unaffected (separate store, not restored), and no plan's
+point (the platform's RPO 1 hour, RTO 12 hours and 30-day window,
+SRC-055); spending, starts, reports and rate changes after it are lost from
+the record. Plans are unaffected (separate store, not restored), and no plan's
 last visit changes (FR-004). The restore runbook (`docs/runbooks/restore.md`)
 gains these planner steps, corrective, in this order (F-006):
 1. Keep the production switch off when the web process starts again (the
@@ -1004,8 +1013,8 @@ database server.
 **Who acts in production, and how fast (F-014).** The building team is AI
 agent sessions and holds no production access of its own; the platform's
 own runbooks name komy as the maintainer after the MVP, with at least one
-maintenance session a month (designer read at caa931d8:
-`docs/runbooks/README.md`, its Q-075). Who can log in to the host console
+maintenance session a month (SRC-055, quoting `docs/runbooks/README.md`
+and its Q-075). Who can log in to the host console
 and the servers, and how quickly that person can act, is a human fact this
 design cannot settle, so it is asked as PQ-82. Until it is answered, the
 times below are the targets the design assumes, not assured ones; the gap
@@ -1087,7 +1096,7 @@ Exit cost: the reader sits behind one function.
 | SPIKE-004 Web process under threads (3 hours) | The building team's first job (Q-072 a), replacing DEC-012's "before Gate 4 approval" | Before slice 1; stop-and-return condition | ADR-006, VER-202 | Building stops; back to planning: DEC-012's fallback (a new service) changes the deploy-files test, which Q-063 excluded, so a new sponsor answer is needed |
 | SPIKE-003 Cost and time per request (3 hours) | When komy's Anthropic organization exists; made-up inputs, spike key, non-Covered models | Before Gate 5 sizes slice 3 | Most-costs, backstop value, time budget, model choice (ADR-006, ADR-007) | Most-costs change; daily limits stay as komy set them; the step-10 arithmetic is redone for komy |
 | SPIKE-005 Plan addresses in logs (2 hours) | On the hosted test copy in slice 1 | Slice 1 acceptance | ADR-005, VER-201 | Add the missing redaction or response rule before slice 1 is accepted |
-| SPIKE-006 Host snapshots and the planner database (2 hours) | Once the production host is chosen (LP-1, SRC-034) | Before the production planner database is created; part of VER-019 | ADR-002 | Another Kenyan host for the planner database, or back to DEC-003 |
+| SPIKE-006 Host snapshots, the planner database and the production front door (2 hours plus 1 hour) | Once the production host is chosen (LP-1, SRC-034) | Before the production planner database is created; part of VER-019 and VER-203 | ADR-002, ADR-013 | Another Kenyan host for the planner database, or back to DEC-003; if the production front door does not set the visitor address in a header the planner can trust from a fixed front-door address (SRC-053 covers only the hosted test copy), the trusted address and header are configured for it and VER-203's distinct-address and forged-header checks are rerun on production before launch, or the per-address rule returns to planning |
 
 ## Delegated to implementation
 Delegated by the architect capacity (komy) through DEC-002 and DEC-012,
@@ -1198,13 +1207,16 @@ Proposed here for the lead to record; neither is decided by this design.
   LP-10; with SRC-034 (LP-1, LP-4, LP-5, LP-6a, LP-6b, LP-11) every item
   LP-P6 requires is quoted from repository text. Neither record shows the
   steps as done; VER-028 records that before launch.
-- **Evidence not yet recorded as SRC.** The design cites, as "designer read
-  at caa931d8", `deploy/server/Caddyfile`, `deploy/server/compose.yaml`,
-  `config/settings/production.py`, `docs/runbooks/restore.md` and
-  `docs/runbooks/README.md`, and, as unverified background knowledge,
-  Caddy 2's handling of `X-Forwarded-For` and Django's logging of every
-  response with a status of 400 or more. The lead may record them as
-  evidence.
+- **Evidence recorded since the rework.** SRC-053 (front door, hosted test
+  copy only), SRC-054 (production logging; nothing reads
+  `X-Forwarded-For`), SRC-055 (restore runbook targets; komy as
+  maintainer), SRC-056 (Caddy `X-Forwarded-For` defaults) and SRC-057
+  (Django logs 4xx and 5xx with the path) are cited where the design relies
+  on them (F-004, F-006, F-008, F-014; ADR-005, ADR-013, ADR-014). Two gaps
+  stay open and are stated where they matter: the production front door is
+  not in the repository (re-checked under SPIKE-006 and VER-203), and
+  whether Caddy or gunicorn write access logs by default is not established
+  (RISK-201, SPIKE-005).
 
 ## Readiness for design review
 Ready to freeze for design review pass 002 once the lead records PQ-82 and

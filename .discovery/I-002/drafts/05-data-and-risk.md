@@ -137,8 +137,7 @@ notice sentence for zero retention (Q-064 a) is written with that in mind
   other platform function is unaffected. Farmers start again; nothing tells
   a farmer his plan was lost other than the "expired" page.
 - **Platform database: unchanged.** The existing 30-day point-in-time
-  recovery (RPO 1 hour, RTO 12 hours, designer read of
-  `docs/runbooks/restore.md` at caa931d8) covers counts, cost entries, the
+  recovery (RPO 1 hour, RTO 12 hours, 30-day window, SRC-055) covers counts, cost entries, the
   month rows, the ledger, the rate, harm-pause records, findings and the
   arrangement record. A restore never brings back a plan, so "a restore does not reset the last
   visit" holds by construction (FR-004).
@@ -335,7 +334,7 @@ Verification: VER-019, VER-201
 Statement: An error line, a security warning or a library's request log writes a plan-link address or an answer into a log, so a copy sits outside the planner database (logs are kept 5 days, so within 31 days, but BR-005 says logs never keep the link or answers).
 Likelihood: medium
 Impact: low
-Treatment: reduce: tokens only in GET addresses that always answer 200, also with the production switch off (every planner address then answers the same 200 "not available" page, ADR-014); every action posts the token in the form body to a fixed address; a redaction filter on Django's request and security loggers replaces planner tokens, installed in every switch state; the AI client library's request logging is lowered to warnings; planner code logs only error class, status and code, never message bodies; SPIKE-005 and VER-201 search the logs, with the switch on and off
+Treatment: reduce: tokens only in GET addresses that always answer 200, also with the production switch off (every planner address then answers the same 200 "not available" page, ADR-014); every action posts the token in the form body to a fixed address; a redaction filter on Django's request and security loggers replaces planner tokens, installed in every switch state; the AI client library's request logging is lowered to warnings; planner code logs only error class, status and code, never message bodies; SPIKE-005 and VER-201 search the logs, with the switch on and off. Production does not lower `django.request` (SRC-054), which logs every 4xx and 5xx response with its path (SRC-057), hence the always-200 answers. Not established: whether Caddy or gunicorn write access logs by default as the platform runs them; the treatment relies on I-001's ADR-005 statement that they do not, and SPIKE-005's log inventory must confirm it on the hosted test copy and, once chosen, on the production host
 Acceptance-owner: risk-owner
 Residual: yes
 
@@ -485,7 +484,7 @@ Evidence-owner: tester (building team)
 
 ## VER-203 - Per-address counts stay in memory and a burst cannot pass 5
 Owning-gate: 4
-Method: automated test with a moved clock, in one web process: 8 submits at once from one address with a slowed stand-in start at most 5 Claude requests; turned-away submits are counted and make no Claude call; the address is taken from the rightmost `X-Forwarded-For` entry only when the connection comes from the configured front-door address, and from the connection otherwise; inspection that no table, file or log holds the per-address counts (DEC-015 A); on the hosted test copy behind the unchanged Caddy file: submits from two real, different client addresses are counted separately, and a submit carrying a forged `X-Forwarded-For` is counted under its real address; FR-018's other cases are VER-030
+Method: automated test with a moved clock, in one web process: 8 submits at once from one address with a slowed stand-in start at most 5 Claude requests; turned-away submits are counted and make no Claude call; the address is taken from the rightmost `X-Forwarded-For` entry only when the connection comes from the configured front-door address, and from the connection otherwise; inspection that no table, file or log holds the per-address counts (DEC-015 A); on the hosted test copy behind the unchanged Caddy file (SRC-053, SRC-056): submits from two real, different client addresses are counted separately, and a submit carrying a forged `X-Forwarded-For` is counted under its real address; the same two checks are repeated on the production front door once the production host is chosen (SPIKE-006), since the repository holds no production front-door file; FR-018's other cases are VER-030
 Environment: test copy with made-up data
 Evidence-owner: tester (building team)
 

@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: requirements-rework
-Current-owner: business-analyst
+Status: requirements-review
+Current-owner: independent-challenger
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: reviews/requirements-011.md CHANGES_REQUESTED (F-042..F-044) → next: business-analyst
+Latest-handoff: requirements v012 frozen sha256:e4247b602d1fe8c577638dadef2d96931ffaf100fb3d6664a5b322f2f6305ef9; F-042..F-044 addressed → next: independent-challenger
 
 ## Profile
 Profile: sensitive
@@ -70,7 +70,8 @@ Current-handoff: none
 | requirements/v008 | requirements | v008 | sha256:af2ade12bfea86df498f375cd9bcde9d57874edfdd75e47e9bada752dd2c9643 | withdrawn |
 | requirements/v009 | requirements | v009 | sha256:c5adaa572cc5cd8adc2e4fcad5a32447b91ce5bcd315b3dd9a31e6272dced2fa | withdrawn |
 | requirements/v010 | requirements | v010 | sha256:a79961cb00601763db58f22f30b6b7a79aff39219304d2265d0234feb39a9ed0 | withdrawn |
-| requirements/v011 | requirements | v011 | sha256:9bb279fb5b1bdf6e6843987119ef72e89d7c8680ffe3bf2b421c40e1b83d7eaf | candidate |
+| requirements/v011 | requirements | v011 | sha256:9bb279fb5b1bdf6e6843987119ef72e89d7c8680ffe3bf2b421c40e1b83d7eaf | withdrawn |
+| requirements/v012 | requirements | v012 | sha256:e4247b602d1fe8c577638dadef2d96931ffaf100fb3d6664a5b322f2f6305ef9 | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -252,3 +253,4 @@ Coverage: requirements v006 sha256:6661835ac6f99c5a4c8344f7e1c8b6668041827d299ab
 | 2026-12-01T16:45:52Z | requirements-review | requirements-rework | business-analyst | reviews/requirements-010.md CHANGES_REQUESTED (F-041) |
 | 2026-12-01T17:02:31Z | requirements-rework | requirements-review | independent-challenger | requirements v011 frozen sha256:9bb279fb5b1bdf6e6843987119ef72e89d7c8680ffe3bf2b421c40e1b83d7eaf; F-041 addressed; Q-081 answered |
 | 2026-12-01T17:05:54Z | requirements-review | requirements-rework | business-analyst | reviews/requirements-011.md CHANGES_REQUESTED (F-042..F-044) |
+| 2026-12-01T17:09:15Z | requirements-rework | requirements-review | independent-challenger | requirements v012 frozen sha256:e4247b602d1fe8c577638dadef2d96931ffaf100fb3d6664a5b322f2f6305ef9; F-042..F-044 addressed |

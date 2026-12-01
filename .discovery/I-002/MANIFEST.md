@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: options-review
-Current-owner: lead (coordinating decisions owned by human:komy (architect); human:komy (data-owner); human:komy (product-owner); human:komy (risk-owner); human:komy (sponsor))
+Status: designing
+Current-owner: system-designer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: 03-options.md refreshed for v006; DEC-011..014 proposed (superseding DEC-001, 004, 005, 009 pending owner) → next: lead (coordinating decisions owned by human:komy (architect); human:komy (data-owner); human:komy (product-owner); human:komy (risk-owner); human:komy (sponsor))
+Latest-handoff: Gate 3 decisions decided by komy: DEC-002, 003, 006, 007, 008, 010, 011, 012, 013, 014 (DEC-001, 004, 005, 009 superseded) → next: system-designer
 
 ## Profile
 Profile: sensitive
@@ -207,3 +207,4 @@ Coverage: requirements v006 sha256:6661835ac6f99c5a4c8344f7e1c8b6668041827d299ab
 | 2026-12-01T01:17:14Z | requirements-review | requirements-approval | human:komy (product-owner) | reviews/requirements-006.md PASS; F-001..F-029 closed |
 | 2026-12-01T04:49:15Z | requirements-approval | requirements-approved | system-designer | requirements v006 approved by komy (product-owner) against sha256:6661835ac6f99c5a4c8344f7e1c8b6668041827d299ab9ae1b96447275654d0d |
 | 2026-12-01T04:57:06Z | requirements-approved | options-review | lead (coordinating decisions owned by human:komy (architect); human:komy (data-owner); human:komy (product-owner); human:komy (risk-owner); human:komy (sponsor)) | 03-options.md refreshed for v006; DEC-011..014 proposed (superseding DEC-001, 004, 005, 009 pending owner) |
+| 2026-12-01T07:46:14Z | options-review | designing | system-designer | Gate 3 decisions decided by komy: DEC-002, 003, 006, 007, 008, 010, 011, 012, 013, 014 (DEC-001, 004, 005, 009 superseded) |

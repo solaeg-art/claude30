@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: requirements-rework
-Current-owner: business-analyst
+Status: requirements-review
+Current-owner: independent-challenger
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: gate 2 reopened by komy: Widened reopen (1 yes): VER-024 is FR-014's own test and changes with Q-076 a; invalidated: requirements/v006 → next: business-analyst
+Latest-handoff: requirements v009 frozen sha256:c5adaa572cc5cd8adc2e4fcad5a32447b91ce5bcd315b3dd9a31e6272dced2fa; F-034..F-037 addressed; Q-076, Q-077, Q-078 answered → next: independent-challenger
 
 ## Profile
 Profile: sensitive
@@ -68,6 +68,7 @@ Current-handoff: none
 | requirements/v006 | requirements | v006 | sha256:6661835ac6f99c5a4c8344f7e1c8b6668041827d299ab9ae1b96447275654d0d | invalidated |
 | requirements/v007 | requirements | v007 | sha256:04dd1340a8caed4d52dbc658908347fe88292a4aefef4439c912dc6b3be63a3b | withdrawn |
 | requirements/v008 | requirements | v008 | sha256:af2ade12bfea86df498f375cd9bcde9d57874edfdd75e47e9bada752dd2c9643 | withdrawn |
+| requirements/v009 | requirements | v009 | sha256:c5adaa572cc5cd8adc2e4fcad5a32447b91ce5bcd315b3dd9a31e6272dced2fa | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -238,3 +239,4 @@ Coverage: requirements v006 sha256:6661835ac6f99c5a4c8344f7e1c8b6668041827d299ab
 | 2026-12-01T12:00:16Z | requirements-review | requirements-rework | business-analyst | reviews/requirements-008.md CHANGES_REQUESTED (F-034..F-037) |
 | 2026-12-01T15:52:32Z | requirements-rework | requirements-rework | business-analyst | gate 2 reopened by komy: Widened reopen (Q-076 a): final designs also wait during a harm pause (FR-014); and FR-011's open-questions field is brought up to date (Q-064 answered a); invalidated: requirements/v006 |
 | 2026-12-01T15:56:08Z | requirements-rework | requirements-rework | business-analyst | gate 2 reopened by komy: Widened reopen (1 yes): VER-024 is FR-014's own test and changes with Q-076 a; invalidated: requirements/v006 |
+| 2026-12-01T16:02:45Z | requirements-rework | requirements-review | independent-challenger | requirements v009 frozen sha256:c5adaa572cc5cd8adc2e4fcad5a32447b91ce5bcd315b3dd9a31e6272dced2fa; F-034..F-037 addressed; Q-076, Q-077, Q-078 answered |

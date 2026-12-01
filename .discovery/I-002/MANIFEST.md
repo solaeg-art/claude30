@@ -15,7 +15,7 @@ Current-owner: business-analyst
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: gate 2 reopened by komy: Q-068 yes (alert when Anthropic refuses because prepaid credit is used up) changes FR-012 (c), its oracle and VER-021; komy chose to reopen the requirements for this change (6 a); invalidated: requirements/v006 → next: business-analyst
+Latest-handoff: gate 2 reopened by komy: Widened reopen (1 yes): LP-P7 (b)(i), VER-019 and VER-028 check a Console 'Standard data retention' setting that SRC-041 shows ordinary accounts do not have; align them to komy's Q-067 record set; invalidated: requirements/v006 → next: business-analyst
 
 ## Profile
 Profile: sensitive
@@ -148,6 +148,7 @@ Current-handoff: none
 | Q-070 | non-blocking | 4 | Are the planner's other fixed wordings (labels, buttons, messages) approved by komy as one two-language list, as I-001's Q-072? | product-owner | lead | before Gate 4 approval | answered | 4 yes: the planner's other fixed wordings are approved by komy as one two-language list, as I-001's Q-072 | komy; user-turn:2026-12-01/1 A, 2 A, 3 yes, 4 yes, 5 yes, 6 a, 7 a, push |
 | Q-071 | non-blocking | 4 | Do the 'Farm planner' link and tab open the Swahili planner first, as 'Learn' does? | product-owner | lead | before Gate 4 approval | answered | 5 yes: the 'Farm planner' link and tab open the Swahili planner first, as 'Learn' does | komy; user-turn:2026-12-01/1 A, 2 A, 3 yes, 4 yes, 5 yes, 6 a, 7 a, push |
 | Q-072 | non-blocking | 4 | SPIKE-004 (web process under threads) and SPIKE-002 (Swahili and English number reader): run before Gate 4 approval, or carried as the building team's first job with stop-and-return if either fails? | architect | lead | before Gate 4 approval | answered | 7 a: both become the building team's first job, with stop-and-return to planning if either fails | komy; user-turn:2026-12-01/1 A, 2 A, 3 yes, 4 yes, 5 yes, 6 a, 7 a, push |
+| Q-073 | non-blocking | 4 | DEC-015 A lets one internet address get up to about 10 plans a day in practice (two web processes count separately; a restart resets the counts), not exactly 5; the overall 60 a day stays exact. Is that acceptable? | data-owner | lead | before Gate 4 approval | answered | 2 yes: acceptable; DEC-015 A stays | komy; user-turn:2026-12-01/1 yes, 2 yes, push |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |
@@ -188,6 +189,7 @@ Coverage: requirements v006 sha256:6661835ac6f99c5a4c8344f7e1c8b6668041827d299ab
 | --- | --- | --- | --- | --- | --- | --- |
 | 2026-11-30T23:01:18Z | 2 | BR-005,BR-007,BR-009,FR-006,FR-011,RISK-009,RISK-010,VER-019,VER-020,VER-028 | requirements/v004 | SRC-037: no Anthropic arrangement ends every kept copy within 31 days (flagged content up to 2 years, legal holds open-ended), so LP-P7 under Q-061 a can never be met; komy chose option A: the 31-day promise covers the platform only, and the notice states Anthropic's keeping honestly | komy | user-turn:2026-11-30/Reopen I-002 requirements, option A, push |
 | 2026-12-01T08:17:07Z | 2 | FR-012,VER-021,RISK-012 | requirements/v006 | Q-068 yes (alert when Anthropic refuses because prepaid credit is used up) changes FR-012 (c), its oracle and VER-021; komy chose to reopen the requirements for this change (6 a) | komy | user-turn:2026-12-01/1 A, 2 A, 3 yes, 4 yes, 5 yes, 6 a, 7 a, push |
+| 2026-12-01T11:20:17Z | 2 | VER-019,VER-028 | requirements/v006 | Widened reopen (1 yes): LP-P7 (b)(i), VER-019 and VER-028 check a Console 'Standard data retention' setting that SRC-041 shows ordinary accounts do not have; align them to komy's Q-067 record set | komy | user-turn:2026-12-01/1 yes, 2 yes, push |
 
 ## Execution handoff receipts
 | When | Key | Hash | Event | Detail |
@@ -216,3 +218,4 @@ Coverage: requirements v006 sha256:6661835ac6f99c5a4c8344f7e1c8b6668041827d299ab
 | 2026-12-01T04:57:06Z | requirements-approved | options-review | lead (coordinating decisions owned by human:komy (architect); human:komy (data-owner); human:komy (product-owner); human:komy (risk-owner); human:komy (sponsor)) | 03-options.md refreshed for v006; DEC-011..014 proposed (superseding DEC-001, 004, 005, 009 pending owner) |
 | 2026-12-01T07:46:14Z | options-review | designing | system-designer | Gate 3 decisions decided by komy: DEC-002, 003, 006, 007, 008, 010, 011, 012, 013, 014 (DEC-001, 004, 005, 009 superseded) |
 | 2026-12-01T08:17:07Z | designing | requirements-rework | business-analyst | gate 2 reopened by komy: Q-068 yes (alert when Anthropic refuses because prepaid credit is used up) changes FR-012 (c), its oracle and VER-021; komy chose to reopen the requirements for this change (6 a); invalidated: requirements/v006 |
+| 2026-12-01T11:20:17Z | requirements-rework | requirements-rework | business-analyst | gate 2 reopened by komy: Widened reopen (1 yes): LP-P7 (b)(i), VER-019 and VER-028 check a Console 'Standard data retention' setting that SRC-041 shows ordinary accounts do not have; align them to komy's Q-067 record set; invalidated: requirements/v006 |

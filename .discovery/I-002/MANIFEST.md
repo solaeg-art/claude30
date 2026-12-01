@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: requirements-approval
-Current-owner: human:komy (product-owner)
+Status: requirements-approved
+Current-owner: system-designer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: reviews/requirements-006.md PASS; F-001..F-029 closed → next: human:komy (product-owner)
+Latest-handoff: requirements v006 approved by komy (product-owner) against sha256:6661835ac6f99c5a4c8344f7e1c8b6668041827d299ab9ae1b96447275654d0d → next: system-designer
 
 ## Profile
 Profile: sensitive
@@ -53,7 +53,7 @@ Agent-toolkit-commit: 2db06e7f2ed25721f86de3aa95561f166d9c67c8
 | --- | --- | --- | --- |
 
 ## Baselines
-Current-requirements: v004
+Current-requirements: v006
 Current-design: none
 Current-delivery: none
 Current-handoff: none
@@ -65,12 +65,13 @@ Current-handoff: none
 | requirements/v003 | requirements | v003 | sha256:29c31ace7a6738ac194eea0cf33820ddaaaedc407dd093de0388d9128dc96ae6 | withdrawn |
 | requirements/v004 | requirements | v004 | sha256:5b981555f9759ba42d7d8503be29e1cafa4318391673efc15ba85effe84e7b64 | invalidated |
 | requirements/v005 | requirements | v005 | sha256:ff1700b354cb27e0ab0fff115374556f9904557975be969e47352b01683e639f | withdrawn |
-| requirements/v006 | requirements | v006 | sha256:6661835ac6f99c5a4c8344f7e1c8b6668041827d299ab9ae1b96447275654d0d | candidate |
+| requirements/v006 | requirements | v006 | sha256:6661835ac6f99c5a4c8344f7e1c8b6668041827d299ab9ae1b96447275654d0d | approved |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | requirements/v004 | sha256:5b981555f9759ba42d7d8503be29e1cafa4318391673efc15ba85effe84e7b64 | komy | product-owner | 2026-11-30T17:17:13Z | I approve requirements v004 sha256:5b981555. The four points are confirmed | user-turn:2026-11-30/I approve requirements v004 sha256:5b981555. The four points are confirmed | product-owner: the requirements of v004 become the base for options, design, slicing and any packet; reopening them later redoes work built on them; residual risks RISK-001..RISK-014 are not accepted yet and go to the risk-owner at design approval; komy confirmed four analyst readings (vet checks equipment counts; translator writes the Swahili county note; lawyer says whether ODPC registration and a DPIA are needed; komy does the LP-P7 Anthropic keeping-period check); launch may be impossible if Anthropic offers no terms within 31 days; under sensitive_workflows=fail-closed the initiative cannot be handed to the building team until that setting changes |
+| requirements/v006 | sha256:6661835ac6f99c5a4c8344f7e1c8b6668041827d299ab9ae1b96447275654d0d | komy | product-owner | 2026-12-01T04:49:15Z | I approve requirements v006 sha256:6661835a. The points are confirmed, Q-064 a. | user-turn:2026-12-01/I approve requirements v006 sha256:6661835a. The points are confirmed, Q-064 a. | product-owner: the requirements of v006 become the base for options, design, slicing and any packet; reopening them later redoes work built on them; komy confirmed the FR-012 alerts (b) and (c), Q-064 a, komy owns LP-P7 (b) and the lawyer LP-P7 (c), and 'signed' read as 'accepted in writing'; the notice sentence's 'what it receives' goes to the lawyer's check and any change returns to komy; residual risks RISK-001..RISK-015 are not accepted yet and go to the risk-owner at design approval; DEC-001 must be replaced before Gate 3 decisions; under sensitive_workflows=fail-closed the initiative cannot be handed to the building team until that setting changes |
 
 ## Questions
 | ID | Class | Gate | Question | Answer-owner | Resolution-owner | Due | State | Answer | Receipt |
@@ -138,7 +139,7 @@ Current-handoff: none
 | Q-061 | blocking | 2 | Does the promise 'no copy of a plan exists anywhere more than 31 days after the farmer's last visit' include Anthropic's copy? (a) Yes: Anthropic's keeping period must fit within it, written into the signed terms (LP-P7) and checked before launch; (b) No: the promise and notice cover the platform only, and Anthropic's period is stated separately in the notice | data-owner | lead | before next requirements freeze | answered | option A (after SRC-037): the 31-day no-copy promise covers the platform only (planner records, backups, logs); the privacy notice states honestly that Anthropic normally keeps what it receives for 30 days and may keep flagged items up to 2 years (and copies required by law longer); farmers give no name or phone; the lawyer checks the wording. Earlier answer: a: yes, the 31-day promise includes Anthropic's copy; Anthropic's keeping period must fit within it, written into the signed terms (LP-P7) and checked before launch | komy; user-turn:2026-11-30/Reopen I-002 requirements, option A, push |
 | Q-062 | non-blocking | 3 | Does a sealed copy of a plan that nobody can open without the farmer's link count as 'no copy' under Q-058 b? (only matters if DEC-003 Option B is chosen) | data-owner | lead | before DEC-003 decision | open | — | none |
 | Q-063 | non-blocking | 3 | May the platform's Kenya-only component check (apps/ops/inventory.py) be extended to accept a recorded exception for Claude, and, if needed, the deploy-files test be changed, as exceptions to CON-001? (only matters if DEC-010 Option A or DEC-004 Option B is chosen) | sponsor | lead | before DEC-010 decision | open | — | none |
-| Q-064 | non-blocking | 3 | If Gate 3 picks an arrangement where Anthropic normally keeps less than 30 days (for example zero data retention), should the notice state that shorter period (a), or keep the 'normally 30 days' wording as an upper limit (b)? | data-owner | lead | before DEC-001 decision | open | — | none |
+| Q-064 | non-blocking | 3 | If Gate 3 picks an arrangement where Anthropic normally keeps less than 30 days (for example zero data retention), should the notice state that shorter period (a), or keep the 'normally 30 days' wording as an upper limit (b)? | data-owner | lead | before DEC-001 decision | answered | a: if Anthropic grants zero retention, the notice states that shorter period | komy; user-turn:2026-12-01/I approve requirements v006 sha256:6661835a. The points are confirmed, Q-064 a. |
 | Q-065 | blocking | 2 | Q-038 said Claude is used with its 'shortest keeping setting', but an ordinary account has nothing below 30 days; shorter needs Anthropic's approval. What does 'shortest' mean: (a) the standard 30 days is acceptable; komy may apply for zero retention, and launch does not wait for it; the notice states whichever applies; (b) zero retention must be granted before launch; (c) other | data-owner | lead | before next requirements freeze | answered | a: the standard 30-day keeping is acceptable; komy may apply to Anthropic for zero retention, but launch does not wait for it; the notice states whichever applies | komy; user-turn:2026-12-01/Q-065 a, Q-066 wording confirmed, safeguards no, push |
 | Q-066 | blocking | 2 | Confirm the notice wording about Anthropic (the reviewer noted komy chose only 'option A'): 'The plan text is written by Anthropic's AI, Claude. Anthropic normally keeps what it receives for 30 days, may keep items its safety systems flag for up to 2 years, and keeps copies longer when the law requires. We never send your name or phone number.' Also: may Anthropic's 'safeguards' arrangement, which stores sealed copies in a storage space komy owns outside Kenya, ever be used (yes / no)? | data-owner | lead | before next requirements freeze | answered | wording confirmed: 'The plan text is written by Anthropic's AI, Claude. Anthropic normally keeps what it receives for 30 days, may keep items its safety systems flag for up to 2 years, and keeps copies longer when the law requires. We never send your name or phone number.' Safeguards: no, Anthropic's safeguards arrangement (sealed copies in a komy-owned store outside Kenya) is never used | komy; user-turn:2026-12-01/Q-065 a, Q-066 wording confirmed, safeguards no, push |
 
@@ -168,7 +169,7 @@ Current-handoff: none
 | --- | --- | --- | --- | --- | --- | --- |
 
 ## Coverage
-Coverage: requirements v004 sha256:5b981555f9759ba42d7d8503be29e1cafa4318391673efc15ba85effe84e7b64: stage=requirements nodes=81 outcomes=1 requirements=51 verified=51 sliced=0 tasks=0
+Coverage: requirements v006 sha256:6661835ac6f99c5a4c8344f7e1c8b6668041827d299ab9ae1b96447275654d0d: stage=requirements nodes=83 outcomes=1 requirements=52 verified=52 sliced=0 tasks=0
 
 ## Invalidations
 | When | From-gate | Impact | Invalidated | Reason | Human | Receipt |
@@ -198,3 +199,4 @@ Coverage: requirements v004 sha256:5b981555f9759ba42d7d8503be29e1cafa4318391673e
 | 2026-11-30T23:13:04Z | requirements-review | requirements-rework | business-analyst | reviews/requirements-005.md CHANGES_REQUESTED (F-025..F-029) |
 | 2026-12-01T01:13:56Z | requirements-rework | requirements-review | independent-challenger | requirements v006 frozen sha256:6661835ac6f99c5a4c8344f7e1c8b6668041827d299ab9ae1b96447275654d0d; F-025..F-029 addressed; Q-065, Q-066 answered |
 | 2026-12-01T01:17:14Z | requirements-review | requirements-approval | human:komy (product-owner) | reviews/requirements-006.md PASS; F-001..F-029 closed |
+| 2026-12-01T04:49:15Z | requirements-approval | requirements-approved | system-designer | requirements v006 approved by komy (product-owner) against sha256:6661835ac6f99c5a4c8344f7e1c8b6668041827d299ab9ae1b96447275654d0d |

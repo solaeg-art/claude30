@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: requirements-rework
-Current-owner: business-analyst
+Status: requirements-review
+Current-owner: independent-challenger
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: reviews/requirements-010.md CHANGES_REQUESTED (F-041) → next: business-analyst
+Latest-handoff: requirements v011 frozen sha256:9bb279fb5b1bdf6e6843987119ef72e89d7c8680ffe3bf2b421c40e1b83d7eaf; F-041 addressed; Q-081 answered → next: independent-challenger
 
 ## Profile
 Profile: sensitive
@@ -69,7 +69,8 @@ Current-handoff: none
 | requirements/v007 | requirements | v007 | sha256:04dd1340a8caed4d52dbc658908347fe88292a4aefef4439c912dc6b3be63a3b | withdrawn |
 | requirements/v008 | requirements | v008 | sha256:af2ade12bfea86df498f375cd9bcde9d57874edfdd75e47e9bada752dd2c9643 | withdrawn |
 | requirements/v009 | requirements | v009 | sha256:c5adaa572cc5cd8adc2e4fcad5a32447b91ce5bcd315b3dd9a31e6272dced2fa | withdrawn |
-| requirements/v010 | requirements | v010 | sha256:a79961cb00601763db58f22f30b6b7a79aff39219304d2265d0234feb39a9ed0 | candidate |
+| requirements/v010 | requirements | v010 | sha256:a79961cb00601763db58f22f30b6b7a79aff39219304d2265d0234feb39a9ed0 | withdrawn |
+| requirements/v011 | requirements | v011 | sha256:9bb279fb5b1bdf6e6843987119ef72e89d7c8680ffe3bf2b421c40e1b83d7eaf | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -249,3 +250,4 @@ Coverage: requirements v006 sha256:6661835ac6f99c5a4c8344f7e1c8b6668041827d299ab
 | 2026-12-01T16:38:51Z | requirements-rework | discovery | business-analyst | gate 1 reopened by komy: Widened reopen (2 yes): OUTCOME-001's guardrail says a harm report 'pauses new plans'; it must also cover final designs (Q-076 a); invalidated: requirements/v006 |
 | 2026-12-01T16:43:03Z | discovery | requirements-review | independent-challenger | requirements v010 frozen sha256:a79961cb00601763db58f22f30b6b7a79aff39219304d2265d0234feb39a9ed0; F-038..F-040 addressed; Q-079, Q-080 answered; OUTCOME-001 aligned |
 | 2026-12-01T16:45:52Z | requirements-review | requirements-rework | business-analyst | reviews/requirements-010.md CHANGES_REQUESTED (F-041) |
+| 2026-12-01T17:02:31Z | requirements-rework | requirements-review | independent-challenger | requirements v011 frozen sha256:9bb279fb5b1bdf6e6843987119ef72e89d7c8680ffe3bf2b421c40e1b83d7eaf; F-041 addressed; Q-081 answered |

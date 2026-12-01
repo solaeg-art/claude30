@@ -40,8 +40,9 @@
 > Q-025 to Q-027; Q-062 (Gate 3). Q-024, Q-028, Q-030 and Q-063 are
 > answered (receipt "group 3 confirmed, push"); Q-064 is answered a (at
 > the v006 approval); Q-074 is answered A (SRC-045); Q-075 is answered
-> yes (SRC-046); see "Open questions" and "Answered since the second Gate
-> 2 reopen".
+> yes (SRC-046); Q-076 is answered a (SRC-047); see "Open questions",
+> "Answered since the second Gate 2 reopen" and "Answered since review
+> pass 008".
 > **Second Gate 2 reopen (Q-068).** komy reopened Gate 2 again after
 > requirements v006 was approved (MANIFEST.md Invalidations,
 > 2026-12-01T08:17:07Z; requirements v006 invalidated; impact set FR-012,
@@ -125,9 +126,28 @@
 > komy). F-037: FR-011 is back to its v006 wording; Q-064 a stays in the
 > prose sections. Also: FR-017 depends on LP-P2 as well as LP-P1, and
 > step 10 has a worked example of how much of the cap waiting plans hold
-> back, using the Gate 4 draft's design estimates. FR-014 (harm pause) is
-> unchanged while the lead asks komy whether final designs also pause
-> during a harm pause.
+> back, using the Gate 4 draft's design estimates. FR-014 (harm pause) was
+> left unchanged in that rework while the lead asked komy whether final
+> designs also pause during a harm pause.
+> **Fourth widening (Q-076; FR-014, FR-011).** komy answered Q-076 a and
+> widened the reopen to FR-014 and FR-011 (MANIFEST.md Invalidations,
+> 2026-12-01T15:52:32Z; requirements v006 invalidated; impact set FR-014,
+> FR-011; receipt "a, widen, push", SRC-047). Cause: the review pass 008
+> observation that final designs kept being made during a harm pause from
+> the very rules the harm report may concern. komy's answer: during a harm
+> pause final designs also wait; farmers can still open and read their
+> existing plans. FR-014 (statement, source, example, oracle, dependencies,
+> open questions) now pauses both new preliminary plans and final designs
+> until the rule checker has looked and komy resumes; existing links keep
+> working and show existing plans; a farmer who confirms during the pause
+> sees a polite fixed message from komy's Q-070 list and keeps his plan,
+> its confirm choice and the amount set aside for its final design; the
+> set-aside amounts stay set aside during the pause, and a month change
+> follows FR-008's existing rules but does not end the pause. VER-024
+> tests this; the exception "A plan is wrong and the farmer complains"
+> and RISK-002's treatment restate it. FR-011's Open-questions field now
+> shows Q-064 as answered a; its statement and oracle keep their v006
+> wording.
 > Every `Priority`, every RISK `Treatment`, `Likelihood` and `Impact`, and
 > every number marked "analyst proposal" is the analyst's proposal; komy
 > decides them at approval.
@@ -555,8 +575,11 @@
   help, and keeps no copy (Q-048, SRC-023); his opening does not move the
   deletion clock (see "Last visit"; Q-060, SRC-035). Wrong-plan reports are counted
   each month, with nothing about any farmer; any report of harm to people
-  or birds pauses new plans until the rule checker has looked (Q-047,
-  SRC-025; FR-014).
+  or birds pauses new plans and final designs until the rule checker has
+  looked, while farmers can still open and read their existing plans; a
+  farmer who confirms during the pause sees a polite fixed message and
+  keeps his plan and the amount set aside for its final design (Q-047,
+  SRC-025; Q-076 a, SRC-047; FR-014).
 - **A signed-in party uses the planner:** the plan is not joined to the
   party's account or session identity; it behaves exactly as for a visitor
   who is not signed in (FR-013).
@@ -1007,7 +1030,7 @@ Example: Given a visitor not signed in, when he opens the planner form, then abo
 Acceptance-oracle: A client with no session sees, before the submit button, the approved notice text word for word in English and in Swahili, naming what is kept, the 30-day due-for-deletion point, that the platform keeps no copy anywhere, backups, the recovery archive and logs included, more than 31 days after the last visit, what counts as a visit, the 7-day limit for internet addresses in logs, Anthropic's Claude, that no name or phone number is asked, the lawful basis, the farmer's rights and the platform's existing privacy contact; the sentence about Anthropic is word for word the one for the arrangement recorded under LP-P7 (b): with standard 30-day keeping, komy's confirmed Q-066 sentence; with granted zero data retention, the sentence Q-064 settles; no sentence of the notice says or implies that Anthropic's copy is gone within 31 days, or that Claude uses a "shortest" keeping setting; komy's dated check that the sentence about Anthropic matches the arrangement in use and is true for the accepted terms and that arrangement is recorded (LP-P7 b); the translator's Swahili text and the lawyer's check of the notice in both languages, including the wording about Anthropic, are recorded before launch.
 Assumptions: none
 Dependencies: launch preconditions LP-P3, LP-P4 and LP-P7 (the statement about Anthropic must be true for the accepted terms and the production setting)
-Open-questions: Q-064 (recorded, open, non-blocking, Gate 3: the sentence about Anthropic if Anthropic grants zero data retention; until it is answered, production stays on standard keeping with komy's confirmed sentence)
+Open-questions: none. Q-064 is answered a (at the v006 approval: MANIFEST.md Approvals, requirements/v006): if Anthropic grants zero data retention, the notice states that shorter period; the sentence itself is written, translated and lawyer-checked when a grant exists, and until then production stays on standard keeping with komy's confirmed sentence (reopen widened to FR-011's open-questions field, SRC-047)
 
 ## FR-012 - Withheld plans are counted and a high share alerts komy
 Owning-gate: 2
@@ -1041,21 +1064,21 @@ Assumptions: komy does not read planner records by direct database access; this 
 Dependencies: none
 Open-questions: none
 
-## FR-014 - Wrong-plan reports are counted, and a harm report pauses new plans
+## FR-014 - Wrong-plan reports are counted, and a harm report pauses new plans and final designs
 Owning-gate: 2
 Links: BR-002, BR-003
 Verification: VER-024
-Statement: komy can record each wrong-plan report a farmer makes to him as a count, with nothing about any farmer, and sees the monthly total with the FR-010 and FR-012 counts. When a report says people or birds were harmed, komy records it as a harm report, and new plans pause, with the polite pause message, until the rule checker named in "Kinds of number in a plan" for the part concerned has looked and komy resumes the planner. During the pause existing private links keep working and only new plans pause (Q-057).
-Source: SRC-025 (Q-047), SRC-030 (Q-057); review F-010
+Statement: komy can record each wrong-plan report a farmer makes to him as a count, with nothing about any farmer, and sees the monthly total with the FR-010 and FR-012 counts. When a report says people or birds were harmed, komy records it as a harm report. From then until the rule checker named in "Kinds of number in a plan" for the part concerned has looked and komy resumes the planner, the planner starts no AI request for a new preliminary plan and none for a final design (Q-047; Q-076 a, SRC-047). During the pause existing private links keep working: a farmer can still open and read his existing preliminary plan or final design, and such an opening counts as a visit ("Last visit, stated once"; Q-057, Q-076 a). A farmer who starts a new plan sees the polite pause message. A farmer who confirms his preliminary plan during the pause sees a polite fixed message, in his language; no AI request is made; he keeps his preliminary plan, its confirm choice and the amount set aside for its final design (FR-008), and he can confirm again once komy resumes. The English and Swahili wording of that message is part of the list of fixed wordings komy approves (Q-070). The pause does not change FR-008's cap rules: amounts set aside for waiting preliminary plans stay set aside during the pause and are released only as FR-008 says (when the final design is shown or the plan is deleted, including a plan deleted under the usual 30-day rule during the pause); a month change during the pause follows FR-008 (amounts set aside for waiting plans count against the new month's cap, and komy's exchange-rate changes re-value them as usual), but it does not end the harm pause, so new preliminary plans do not resume at the month change while a harm pause holds. After komy resumes, a final-design attempt is paid from its set-aside amount and checked exactly as FR-008 says. Where FR-008 and FR-018 say a final design is made while new preliminary plans are paused at the cap or limited daily, a harm pause still stops it (Q-076 a).
+Source: SRC-025 (Q-047), SRC-030 (Q-057), SRC-047 (Q-076 a: final designs also wait during a harm pause; farmers can still open and read their existing plans); SRC-043 (Q-070: fixed wordings as one two-language list); SRC-045 (Q-074 A, the set-aside amounts of FR-008); review F-010; review pass 008 observation "Harm pause and final designs"
 Rationale: Success must not be reported while harm is being reported; a pause stops a wrong rule from reaching more farmers.
 Owner: risk-owner
 Priority: must
 Consequence-of-omission: A rule that hurts birds or people keeps producing plans while komy waits for the checker.
-Example: Given 2 made-up wrong-plan reports in June and then a harm report on 20 June, when a farmer starts a new plan on 21 June, then he sees the pause message; June's count shows 3 reports; after komy resumes on 25 June new plans start again.
-Acceptance-oracle: On a test copy, recorded reports appear only as monthly counts with no inputs, links or addresses; after a harm report is recorded no new AI request is made and the pause message shows for new plans until komy resumes, while an existing made-up plan link still opens its plan; after resume, plans start again.
+Example: Given 2 made-up wrong-plan reports in June, then a harm report on 20 June, and a made-up farmer A holding a preliminary plan with a made-up KES 6 set aside for its final design, when a farmer starts a new plan on 21 June, then he sees the pause message and no AI request is made; when A opens his link on 21 June, then he reads his preliminary plan; when A confirms it, then he sees the fixed message from komy's list, no AI request is made, and his plan, its confirm choice and the KES 6 set aside stay; June's count shows 3 reports; on 1 July the pause still holds, no new preliminary plan starts, and A's KES 6 counts against July's cap; after komy resumes on 3 July, new plans start again, and when A confirms, his final-design request is made from his KES 6.
+Acceptance-oracle: On a test copy with made-up data and a moved clock: (1) recorded reports appear only as monthly counts with no inputs, links or addresses; (2) after a harm report is recorded and until komy resumes, no AI request starts for a new preliminary plan or for a final design: a new-plan submit shows the pause message, and confirming a waiting made-up preliminary plan shows the approved fixed message from komy's list (Q-070) while the plan, its confirm choice and the amount set aside for it stay unchanged; (3) during the pause an existing made-up preliminary-plan link and an existing made-up final-design link each still open and show their plan; (4) during the pause, the amounts set aside for waiting preliminary plans change only by the releases FR-008 names (for example a waiting plan deleted under the 30-day rule); a month change during the pause leaves the pause in place, starts no new preliminary plan, and counts the amounts set aside for waiting plans against the new month; (5) after komy resumes, new plans start again and confirming the waiting preliminary plan makes its final-design request from its set-aside amount under FR-008's checks.
 Assumptions: none
-Dependencies: none
-Open-questions: none
+Dependencies: FR-008 (the amounts set aside for waiting preliminary plans); the fixed-wording list (Q-070)
+Open-questions: none. Q-076 is answered a (SRC-047).
 
 ## FR-015 - Too many layers, no water or no power still get a plan
 Owning-gate: 2
@@ -1265,7 +1288,7 @@ Verification: VER-016, VER-029
 Statement: A wrong density, ventilation or water rule overcrowds or harms birds and wastes the farmer's money, in every plan that uses it.
 Likelihood: medium
 Impact: high
-Treatment: proposed reduce: rules written or checked once by a qualified Kenyan livestock officer or vet and approved by komy (Q-002); ventilation sizes and step-by-step timings checked by the same vet or livestock officer (Q-040); the budget table checked by the fundi or quantity surveyor (Q-033); all checks done before launch (Q-050); every later change to the vet's fixed rules re-checked by the vet or livestock officer and approved by komy before farmers see it (Q-030, FR-017); harm reports pause new plans until the checker has looked (FR-014, Q-047); every later change to the materials rules and the budget table re-checked by the fundi or quantity surveyor and approved by komy before farmers see it (Q-075, FR-017); acceptance is the risk-owner's decision
+Treatment: proposed reduce: rules written or checked once by a qualified Kenyan livestock officer or vet and approved by komy (Q-002); ventilation sizes and step-by-step timings checked by the same vet or livestock officer (Q-040); the budget table checked by the fundi or quantity surveyor (Q-033); all checks done before launch (Q-050); every later change to the vet's fixed rules re-checked by the vet or livestock officer and approved by komy before farmers see it (Q-030, FR-017); harm reports pause new plans and final designs until the checker has looked (FR-014, Q-047, Q-076 a); every later change to the materials rules and the budget table re-checked by the fundi or quantity surveyor and approved by komy before farmers see it (Q-075, FR-017); acceptance is the risk-owner's decision
 Acceptance-owner: risk-owner
 Residual: yes
 
@@ -1550,9 +1573,9 @@ Method: automated run of the NFR-006 test set through the FR-003 check, reportin
 Environment: test copy with made-up data
 Evidence-owner: tester (building team); review by risk-owner
 
-## VER-024 - Wrong-plan reports counted; a harm report pauses new plans
+## VER-024 - Wrong-plan reports counted; a harm report pauses new plans and final designs
 Owning-gate: 2
-Method: automated test: record made-up wrong-plan and harm reports, read the monthly count, start a plan during the pause and after komy resumes
+Method: automated test with made-up data and a moved clock: record made-up wrong-plan and harm reports and read the monthly count; during the pause, start a new plan and check the pause message shows and no AI request is made; open an existing preliminary-plan link and an existing final-design link and check each shows its plan; confirm a waiting preliminary plan and check the approved fixed message shows, no AI request is made, and the plan, its confirm choice and its set-aside amount stay; cross a month change during the pause and check the pause holds, no new preliminary plan starts and the set-aside amounts count against the new month; after komy resumes, check new plans start and confirming the waiting plan makes its final-design request from its set-aside amount
 Environment: test copy with made-up data
 Evidence-owner: tester (building team)
 
@@ -1645,7 +1668,8 @@ answer, SRC-036, is superseded); Q-065 and Q-066 are answered, and Q-038
 is updated by Q-065 a (SRC-040); Q-024, Q-028, Q-030 and Q-063 are
 answered (receipt "group 3 confirmed, push"); Q-064 is answered a at the
 v006 approval; Q-074 is answered A (SRC-045); Q-075 is answered yes
-(SRC-046; see "Answered since the second Gate 2 reopen"). No blocking
+(SRC-046; see "Answered since the second Gate 2 reopen"); Q-076 is
+answered a (SRC-047; see "Answered since review pass 008"). No blocking
 question is open.
 
 ### Q-064 - Notice wording about Anthropic under zero data retention (answered a)
@@ -1654,12 +1678,11 @@ Approvals, requirements/v006): if Anthropic grants zero retention, the
 notice states that shorter period, not the confirmed 30-day sentence as
 an upper limit. The sentence itself is written when a grant exists, and
 is translated and lawyer-checked before production uses that arrangement
-("Anthropic's copy, stated once" item (2), LP-P7 (b)(iv)). FR-011 keeps
-its v006 wording, which refers to "the sentence Q-064 settles" and still
-lists Q-064 as open in its Open-questions field: no recorded impact set
-of this reopen includes FR-011, so it is not edited (review pass 008,
-F-037). Q-064 a is the settled answer; the lead may ask komy to widen the
-reopen to FR-011 if its field should say so.
+("Anthropic's copy, stated once" item (2), LP-P7 (b)(iv)). FR-011's
+statement and oracle keep their v006 wording, which refers to "the
+sentence Q-064 settles" (review pass 008, F-037). komy widened the reopen
+to FR-011 (SRC-047), so its Open-questions field now shows Q-064 as
+answered a.
 
 ### Q-075 - Fundi or quantity surveyor re-checks later changes (answered yes)
 Proposed in the previous rework and recorded by the lead as Q-075. komy
@@ -1825,6 +1848,16 @@ the recorded impact sets; the readings below go to komy's approval brief.
 | none | none | F-037 | FR-011 returned to its v006 wording (statement, oracle, open questions); Q-064 a kept in the status note, "Anthropic's copy, stated once" item (2), approval precondition 7, LP-P7 (b)(iv), "Open questions" and the "Answered since" tables |
 | none (review pass 008 observations) | none | none | FR-017 dependencies (LP-P1 and LP-P2); target process step 10 (worked example of how much of the cap waiting plans hold back, from the Gate 4 draft's design estimates) |
 
+komy then answered Q-076 a and widened the reopen to FR-014 and FR-011
+with "a, widen" (MANIFEST.md Invalidations row 2026-12-01T15:52:32Z;
+impact set FR-014, FR-011; receipt "a, widen, push", SRC-047). "push" is
+an instruction to save work, not part of the answer.
+
+| Proposed as | Recorded as | Finding | Where it now lands |
+| --- | --- | --- | --- |
+| lead's question after the review pass 008 observation "Harm pause and final designs" | Q-076 (answered a: during a harm pause final designs also wait; farmers can still open and read their existing plans; reopen widened to FR-014 and FR-011; SRC-047) | none | status note, exception "A plan is wrong and the farmer complains", FR-014 (title, statement, source, example, oracle, dependencies, open questions), VER-024 (title, method), RISK-002 treatment |
+| recorded Gate 3 question | Q-064 (answered a at the v006 approval; FR-011 added to the reopen by "widen", SRC-047) | F-037 | FR-011 Open-questions field only (statement and oracle keep their v006 wording); "Open questions" subsection Q-064 |
+
 ## Notes for the lead (outside the drafts)
 - **SRC-039 and SRC-040 are on file:** both records exist in
   `evidence/`, and their source register rows in `01-stakeholders.md` are
@@ -1848,16 +1881,16 @@ the recorded impact sets; the readings below go to komy's approval brief.
   them to him so he can confirm or change them. The worked example in
   target process step 10 shows him how much of the cap waiting plans
   may hold back (design estimates).
-- **FR-011 and Q-064 (review F-037):** FR-011 is back to its v006 wording,
-  so its Open-questions field still reads "Q-064 (recorded, open ...)"
-  although Q-064 is answered a. If komy wants the node itself to say
-  so, he can widen the reopen to FR-011; otherwise Q-064 a stands in the
-  prose sections only.
-- **FR-014 and final designs during a harm pause:** not changed in this
-  rework; the lead is asking komy whether final designs also pause
-  during a harm pause (review pass 008 observation). FR-008 and FR-018
-  still say final designs are always attempted, which a "yes" would
-  change (FR-014 is outside the recorded impact sets).
+- **FR-011 and Q-064 (review F-037):** komy widened the reopen to FR-011
+  (SRC-047); only its Open-questions field changed (Q-064 answered a);
+  its statement and oracle keep their v006 wording.
+- **FR-014 and final designs during a harm pause (Q-076 a, SRC-047):**
+  FR-014 now pauses final designs too. FR-008 and FR-018 are not edited;
+  FR-014 says that a harm pause stops a final design where they say one
+  is made while new plans are paused at the cap or limited daily. VER-024
+  (FR-014's planned test) is changed to test this, but is not itself in
+  the recorded impact set (FR-014, FR-011); the lead may need to record
+  it, as with F-037.
 - **Q-075 and RISK-008:** Q-075 is answered yes (SRC-046) and the
   reopen was widened to RISK-008, so RISK-008 now follows FR-017 and
   VER-029 and no longer says "later rule changes depend on Q-030". The

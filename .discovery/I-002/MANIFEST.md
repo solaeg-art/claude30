@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: designing
-Current-owner: system-designer
+Status: design-review
+Current-owner: architecture-reviewer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: DEC-017 decided (A) superseding DEC-013; all other Gate 3 decisions re-checked against v012 and still fit → next: system-designer
+Latest-handoff: design v001 frozen sha256:ed4bf5c52cac9713573aba242c6f912cd31710ed4c93b60133d090c3183691e4 against requirements v012; DEC-002..017 decided → next: architecture-reviewer
 
 ## Profile
 Profile: sensitive
@@ -72,6 +72,7 @@ Current-handoff: none
 | requirements/v010 | requirements | v010 | sha256:a79961cb00601763db58f22f30b6b7a79aff39219304d2265d0234feb39a9ed0 | withdrawn |
 | requirements/v011 | requirements | v011 | sha256:9bb279fb5b1bdf6e6843987119ef72e89d7c8680ffe3bf2b421c40e1b83d7eaf | withdrawn |
 | requirements/v012 | requirements | v012 | sha256:e4247b602d1fe8c577638dadef2d96931ffaf100fb3d6664a5b322f2f6305ef9 | approved |
+| design/v001 | design | v001 | sha256:ed4bf5c52cac9713573aba242c6f912cd31710ed4c93b60133d090c3183691e4 | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -260,3 +261,4 @@ Coverage: requirements v012 sha256:e4247b602d1fe8c577638dadef2d96931ffaf100fb3d6
 | 2026-12-01T17:37:04Z | requirements-approval | requirements-approved | system-designer | requirements v012 approved by komy (product-owner) against sha256:e4247b602d1fe8c577638dadef2d96931ffaf100fb3d6664a5b322f2f6305ef9 |
 | 2026-12-01T17:50:41Z | requirements-approved | options-review | human:komy (sponsor) | decisions re-checked against requirements v012; DEC-017 proposed to supersede DEC-013 |
 | 2026-12-01T18:06:14Z | options-review | designing | system-designer | DEC-017 decided (A) superseding DEC-013; all other Gate 3 decisions re-checked against v012 and still fit |
+| 2026-12-01T18:08:48Z | designing | design-review | architecture-reviewer | design v001 frozen sha256:ed4bf5c52cac9713573aba242c6f912cd31710ed4c93b60133d090c3183691e4 against requirements v012; DEC-002..017 decided |

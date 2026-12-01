@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: slicing
-Current-owner: delivery-slicer
+Status: delivery-approval
+Current-owner: human:komy (product-owner)
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: design v002 approved; delivery map drafted → next: delivery-slicer
+Latest-handoff: delivery v001 frozen sha256:45a5945cfd32f68df90a19dcd34ed1688de82d1d0ef94a48a86d06782f37aa70; verify-handoff --delivery ok (67/67 requirements sliced) → next: human:komy (product-owner)
 
 ## Profile
 Profile: sensitive
@@ -74,6 +74,7 @@ Current-handoff: none
 | requirements/v012 | requirements | v012 | sha256:e4247b602d1fe8c577638dadef2d96931ffaf100fb3d6664a5b322f2f6305ef9 | approved |
 | design/v001 | design | v001 | sha256:ed4bf5c52cac9713573aba242c6f912cd31710ed4c93b60133d090c3183691e4 | withdrawn |
 | design/v002 | design | v002 | sha256:7a77129f5231f24893b3b7e5516188bb4cfa756c9897a419f9ed73c8c5348c5f | approved |
+| delivery/v001 | delivery | v001 | sha256:45a5945cfd32f68df90a19dcd34ed1688de82d1d0ef94a48a86d06782f37aa70 | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -305,3 +306,4 @@ Coverage: design v002 sha256:7a77129f5231f24893b3b7e5516188bb4cfa756c9897a419f9e
 | 2026-12-01T18:55:03Z | design-review | design-approval | human:komy (architect) | reviews/design-002.md PASS; Q-082, Q-083 answered; F-015..F-018 low, carried to slicing |
 | 2026-12-01T19:03:59Z | design-approval | design-approved | delivery-slicer | design v002 approved by komy (data-owner) against sha256:7a77129f5231f24893b3b7e5516188bb4cfa756c9897a419f9ed73c8c5348c5f |
 | 2026-12-01T19:13:50Z | design-approved | slicing | delivery-slicer | design v002 approved; delivery map drafted |
+| 2026-12-01T19:13:51Z | slicing | delivery-approval | human:komy (product-owner) | delivery v001 frozen sha256:45a5945cfd32f68df90a19dcd34ed1688de82d1d0ef94a48a86d06782f37aa70; verify-handoff --delivery ok (67/67 requirements sliced) |

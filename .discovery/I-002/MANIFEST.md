@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: requirements-rework
-Current-owner: business-analyst
+Status: requirements-review
+Current-owner: independent-challenger
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: gate 2 reopened by komy: Widened reopen (1 yes): LP-P7 (b)(i), VER-019 and VER-028 check a Console 'Standard data retention' setting that SRC-041 shows ordinary accounts do not have; align them to komy's Q-067 record set; invalidated: requirements/v006 → next: business-analyst
+Latest-handoff: requirements v007 frozen sha256:04dd1340a8caed4d52dbc658908347fe88292a4aefef4439c912dc6b3be63a3b after the second Gate 2 reopen (Q-068 alert; widened to the Q-067 proof) → next: independent-challenger
 
 ## Profile
 Profile: sensitive
@@ -66,6 +66,7 @@ Current-handoff: none
 | requirements/v004 | requirements | v004 | sha256:5b981555f9759ba42d7d8503be29e1cafa4318391673efc15ba85effe84e7b64 | invalidated |
 | requirements/v005 | requirements | v005 | sha256:ff1700b354cb27e0ab0fff115374556f9904557975be969e47352b01683e639f | withdrawn |
 | requirements/v006 | requirements | v006 | sha256:6661835ac6f99c5a4c8344f7e1c8b6668041827d299ab9ae1b96447275654d0d | invalidated |
+| requirements/v007 | requirements | v007 | sha256:04dd1340a8caed4d52dbc658908347fe88292a4aefef4439c912dc6b3be63a3b | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -219,3 +220,4 @@ Coverage: requirements v006 sha256:6661835ac6f99c5a4c8344f7e1c8b6668041827d299ab
 | 2026-12-01T07:46:14Z | options-review | designing | system-designer | Gate 3 decisions decided by komy: DEC-002, 003, 006, 007, 008, 010, 011, 012, 013, 014 (DEC-001, 004, 005, 009 superseded) |
 | 2026-12-01T08:17:07Z | designing | requirements-rework | business-analyst | gate 2 reopened by komy: Q-068 yes (alert when Anthropic refuses because prepaid credit is used up) changes FR-012 (c), its oracle and VER-021; komy chose to reopen the requirements for this change (6 a); invalidated: requirements/v006 |
 | 2026-12-01T11:20:17Z | requirements-rework | requirements-rework | business-analyst | gate 2 reopened by komy: Widened reopen (1 yes): LP-P7 (b)(i), VER-019 and VER-028 check a Console 'Standard data retention' setting that SRC-041 shows ordinary accounts do not have; align them to komy's Q-067 record set; invalidated: requirements/v006 |
+| 2026-12-01T11:22:16Z | requirements-rework | requirements-review | independent-challenger | requirements v007 frozen sha256:04dd1340a8caed4d52dbc658908347fe88292a4aefef4439c912dc6b3be63a3b after the second Gate 2 reopen (Q-068 alert; widened to the Q-067 proof) |

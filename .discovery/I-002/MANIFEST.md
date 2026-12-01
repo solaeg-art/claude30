@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: design-approval
-Current-owner: human:komy (architect)
+Status: design-approved
+Current-owner: delivery-slicer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: reviews/design-002.md PASS; Q-082, Q-083 answered; F-015..F-018 low, carried to slicing → next: human:komy (architect)
+Latest-handoff: design v002 approved by komy (data-owner) against sha256:7a77129f5231f24893b3b7e5516188bb4cfa756c9897a419f9ed73c8c5348c5f → next: delivery-slicer
 
 ## Profile
 Profile: sensitive
@@ -54,7 +54,7 @@ Agent-toolkit-commit: 2db06e7f2ed25721f86de3aa95561f166d9c67c8
 
 ## Baselines
 Current-requirements: v012
-Current-design: none
+Current-design: v002
 Current-delivery: none
 Current-handoff: none
 
@@ -73,7 +73,7 @@ Current-handoff: none
 | requirements/v011 | requirements | v011 | sha256:9bb279fb5b1bdf6e6843987119ef72e89d7c8680ffe3bf2b421c40e1b83d7eaf | withdrawn |
 | requirements/v012 | requirements | v012 | sha256:e4247b602d1fe8c577638dadef2d96931ffaf100fb3d6664a5b322f2f6305ef9 | approved |
 | design/v001 | design | v001 | sha256:ed4bf5c52cac9713573aba242c6f912cd31710ed4c93b60133d090c3183691e4 | withdrawn |
-| design/v002 | design | v002 | sha256:7a77129f5231f24893b3b7e5516188bb4cfa756c9897a419f9ed73c8c5348c5f | candidate |
+| design/v002 | design | v002 | sha256:7a77129f5231f24893b3b7e5516188bb4cfa756c9897a419f9ed73c8c5348c5f | approved |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -83,6 +83,7 @@ Current-handoff: none
 | requirements/v012 | sha256:e4247b602d1fe8c577638dadef2d96931ffaf100fb3d6664a5b322f2f6305ef9 | komy | product-owner | 2026-12-01T17:37:04Z | I approve requirements v012 sha256:e4247b60. The points are confirmed. | user-turn:2026-12-01/I approve requirements v012 sha256:e4247b60. The points are confirmed. | product-owner: requirements v012 become the base for the design and later gates; komy confirmed the analyst readings on money (month change, release, failed starts, exchange rate, remade final designs waiting), daily limits (failed starts count toward 60 only; remakes exempt but bounded 1 per visit and 3 per plan per day), harm pause (komy records findings by hand at once; corrected-rules notice; outside-pause corrections without notice) and counting (each final design counts once); residual risks RISK-001..RISK-015 go to the risk-owner at design approval; under sensitive_workflows=fail-closed the initiative cannot be handed to the building team until that setting changes |
 | design/v002 | sha256:7a77129f5231f24893b3b7e5516188bb4cfa756c9897a419f9ed73c8c5348c5f | komy | architect | 2026-12-01T19:03:26Z | I approve design v002 sha256:7a77129f. The three points are confirmed. | user-turn:2026-12-01/I approve design v002 sha256:7a77129f. The three points are confirmed. | architect: design v002 (system design, data and risk, ADR-001..ADR-015, governed by DEC-002, 003, 006, 007, 008, 010, 011, 012, 014, 015, 016, 017) becomes the base for slicing and any packet; komy confirmed the 200 'not available' page as DEC-016's hiding, the stop on new plans for the rest of a same-day restore, and the production front-door re-check (SPIKE-006, VER-203); low findings F-015..F-018 carried to slicing; changing the design later redoes work built on it |
 | design/v002 | sha256:7a77129f5231f24893b3b7e5516188bb4cfa756c9897a419f9ed73c8c5348c5f | komy | risk-owner | 2026-12-01T19:03:27Z | I approve design v002 sha256:7a77129f. The three points are confirmed. | user-turn:2026-12-01/I approve design v002 sha256:7a77129f. The three points are confirmed. | risk-owner: design v002 approved with residual risks RISK-001..RISK-015 and RISK-201..206, 208..213 accepted by komy in four groups; Q-082: only komy can act in production, the same day (RISK-213); these risks stay open and are watched through their VER checks; under sensitive_workflows=fail-closed the initiative cannot be handed to the building team until that setting changes |
+| design/v002 | sha256:7a77129f5231f24893b3b7e5516188bb4cfa756c9897a419f9ed73c8c5348c5f | komy | data-owner | 2026-12-01T19:03:58Z | As data-owner, I approve design v002 sha256:7a77129f. | user-turn:2026-12-01/As data-owner, I approve design v002 sha256:7a77129f. | data-owner: the data design of v002 is fixed: planner database with no backups (DEC-003), 31-day platform promise, Anthropic's standard 30-day keeping with the confirmed notice (DEC-011, Q-066), per-address counts in memory only (DEC-015), money ledger rows with random references (DEC-017), planner records in the main database kept 3 years (Q-083); changing the data design later redoes work built on it |
 
 ## Questions
 | ID | Class | Gate | Question | Answer-owner | Resolution-owner | Due | State | Answer | Receipt |
@@ -231,7 +232,7 @@ Current-handoff: none
 | RISK-213 | risk-owner | accepted | komy | Accept RISK-208, RISK-209, RISK-210, RISK-212, RISK-213 | user-turn:2026-12-01/Accept RISK-208, RISK-209, RISK-210, RISK-212, RISK-213 | sha256:65ccc85f9839ab3dcad8658a5e9078149de3bb2ec9483077eefef465743da9bf |
 
 ## Coverage
-Coverage: requirements v012 sha256:e4247b602d1fe8c577638dadef2d96931ffaf100fb3d6664a5b322f2f6305ef9: stage=requirements nodes=91 outcomes=1 requirements=54 verified=54 sliced=0 tasks=0
+Coverage: design v002 sha256:7a77129f5231f24893b3b7e5516188bb4cfa756c9897a419f9ed73c8c5348c5f: stage=design nodes=141 outcomes=1 requirements=67 verified=67 sliced=0 tasks=0
 
 ## Invalidations
 | When | From-gate | Impact | Invalidated | Reason | Human | Receipt |
@@ -297,3 +298,4 @@ Coverage: requirements v012 sha256:e4247b602d1fe8c577638dadef2d96931ffaf100fb3d6
 | 2026-12-01T18:13:57Z | design-review | design-rework | system-designer | reviews/design-001.md CHANGES_REQUESTED (14 findings) |
 | 2026-12-01T18:31:49Z | design-rework | design-review | architecture-reviewer | design v002 frozen sha256:7a77129f5231f24893b3b7e5516188bb4cfa756c9897a419f9ed73c8c5348c5f; design-001 findings addressed; Q-082, Q-083 open |
 | 2026-12-01T18:55:03Z | design-review | design-approval | human:komy (architect) | reviews/design-002.md PASS; Q-082, Q-083 answered; F-015..F-018 low, carried to slicing |
+| 2026-12-01T19:03:59Z | design-approval | design-approved | delivery-slicer | design v002 approved by komy (data-owner) against sha256:7a77129f5231f24893b3b7e5516188bb4cfa756c9897a419f9ed73c8c5348c5f |

@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: requirements-approved
-Current-owner: system-designer
+Status: options-review
+Current-owner: human:komy (sponsor)
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: requirements v012 approved by komy (product-owner) against sha256:e4247b602d1fe8c577638dadef2d96931ffaf100fb3d6664a5b322f2f6305ef9 → next: system-designer
+Latest-handoff: decisions re-checked against requirements v012; DEC-017 proposed to supersede DEC-013 → next: human:komy (sponsor)
 
 ## Profile
 Profile: sensitive
@@ -191,6 +191,7 @@ Current-handoff: none
 | DEC-014 | 3 | data-owner | decided | sha256:3d2f4c5341b06d4b3490fd5689bde48f7c1964f4210eb6812e8eb5cd45ced4af | none |
 | DEC-015 | 4 | data-owner | decided | sha256:6f0153dcae5b5deb30eea43e0f6b2e3daf8b8e711cb2710327cfd7fb93108556 | none |
 | DEC-016 | 4 | sponsor | decided | sha256:febc9ed57b02647fab5bba3e7b0f09a4cadae78ac7677221d1028586c4cae239 | none |
+| DEC-017 | 3 | sponsor | proposed | sha256:27beea130e9f6a0ccf5c84588a4b5a7d1ebe3f24060865973be784a322d1038d | none |
 
 ## Risks
 | ID | Acceptance-owner | State | Human | Wording | Receipt | Risk-digest |
@@ -257,3 +258,4 @@ Coverage: requirements v012 sha256:e4247b602d1fe8c577638dadef2d96931ffaf100fb3d6
 | 2026-12-01T17:09:15Z | requirements-rework | requirements-review | independent-challenger | requirements v012 frozen sha256:e4247b602d1fe8c577638dadef2d96931ffaf100fb3d6664a5b322f2f6305ef9; F-042..F-044 addressed |
 | 2026-12-01T17:12:13Z | requirements-review | requirements-approval | human:komy (product-owner) | reviews/requirements-012.md PASS; F-001..F-044 closed |
 | 2026-12-01T17:37:04Z | requirements-approval | requirements-approved | system-designer | requirements v012 approved by komy (product-owner) against sha256:e4247b602d1fe8c577638dadef2d96931ffaf100fb3d6664a5b322f2f6305ef9 |
+| 2026-12-01T17:50:41Z | requirements-approved | options-review | human:komy (sponsor) | decisions re-checked against requirements v012; DEC-017 proposed to supersede DEC-013 |

@@ -200,6 +200,13 @@ Current-handoff: none
 ## Risks
 | ID | Acceptance-owner | State | Human | Wording | Receipt | Risk-digest |
 | --- | --- | --- | --- | --- | --- | --- |
+| RISK-001 | risk-owner | accepted | komy | Accept RISK-001, RISK-002, RISK-003, RISK-004, RISK-007, RISK-008, RISK-011 | user-turn:2026-12-01/Accept RISK-001, RISK-002, RISK-003, RISK-004, RISK-007, RISK-008, RISK-011 | sha256:0894d3e52d5a1b4c6b3abb6abfe26f130d962eb152ff7d21bb3f57993b847889 |
+| RISK-002 | risk-owner | accepted | komy | Accept RISK-001, RISK-002, RISK-003, RISK-004, RISK-007, RISK-008, RISK-011 | user-turn:2026-12-01/Accept RISK-001, RISK-002, RISK-003, RISK-004, RISK-007, RISK-008, RISK-011 | sha256:9156667dbff0e9fd57218e79dc1b6ea2d76e01faafe12fe339d37b2e00c21a4c |
+| RISK-003 | risk-owner | accepted | komy | Accept RISK-001, RISK-002, RISK-003, RISK-004, RISK-007, RISK-008, RISK-011 | user-turn:2026-12-01/Accept RISK-001, RISK-002, RISK-003, RISK-004, RISK-007, RISK-008, RISK-011 | sha256:6025fe3cb832240c19b2f6e93ee05aac0f52c3999ec65df45d34dd72305815af |
+| RISK-004 | risk-owner | accepted | komy | Accept RISK-001, RISK-002, RISK-003, RISK-004, RISK-007, RISK-008, RISK-011 | user-turn:2026-12-01/Accept RISK-001, RISK-002, RISK-003, RISK-004, RISK-007, RISK-008, RISK-011 | sha256:23304c887bdecda88269acbbbbadb7ab033deaa852fbdea634b13ee54324d26f |
+| RISK-007 | risk-owner | accepted | komy | Accept RISK-001, RISK-002, RISK-003, RISK-004, RISK-007, RISK-008, RISK-011 | user-turn:2026-12-01/Accept RISK-001, RISK-002, RISK-003, RISK-004, RISK-007, RISK-008, RISK-011 | sha256:76d6148fec7ba6f1e5b31f917d229105369c4e17914673e8c79efa8a055b1e06 |
+| RISK-008 | risk-owner | accepted | komy | Accept RISK-001, RISK-002, RISK-003, RISK-004, RISK-007, RISK-008, RISK-011 | user-turn:2026-12-01/Accept RISK-001, RISK-002, RISK-003, RISK-004, RISK-007, RISK-008, RISK-011 | sha256:bdf68480db4b9a01af6b9305581e964c494b4a1fc9c3f56a28a0e1b081954b01 |
+| RISK-011 | risk-owner | accepted | komy | Accept RISK-001, RISK-002, RISK-003, RISK-004, RISK-007, RISK-008, RISK-011 | user-turn:2026-12-01/Accept RISK-001, RISK-002, RISK-003, RISK-004, RISK-007, RISK-008, RISK-011 | sha256:c1a12b3fbabb987c6abc5fa2761234018ccc3c9241407ed9b4916db964e204b1 |
 
 ## Coverage
 Coverage: requirements v012 sha256:e4247b602d1fe8c577638dadef2d96931ffaf100fb3d6664a5b322f2f6305ef9: stage=requirements nodes=91 outcomes=1 requirements=54 verified=54 sliced=0 tasks=0

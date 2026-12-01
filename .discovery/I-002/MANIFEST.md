@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: requirements-review
-Current-owner: independent-challenger
+Status: requirements-approval
+Current-owner: human:komy (product-owner)
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: requirements v012 frozen sha256:e4247b602d1fe8c577638dadef2d96931ffaf100fb3d6664a5b322f2f6305ef9; F-042..F-044 addressed → next: independent-challenger
+Latest-handoff: reviews/requirements-012.md PASS; F-001..F-044 closed → next: human:komy (product-owner)
 
 ## Profile
 Profile: sensitive
@@ -254,3 +254,4 @@ Coverage: requirements v006 sha256:6661835ac6f99c5a4c8344f7e1c8b6668041827d299ab
 | 2026-12-01T17:02:31Z | requirements-rework | requirements-review | independent-challenger | requirements v011 frozen sha256:9bb279fb5b1bdf6e6843987119ef72e89d7c8680ffe3bf2b421c40e1b83d7eaf; F-041 addressed; Q-081 answered |
 | 2026-12-01T17:05:54Z | requirements-review | requirements-rework | business-analyst | reviews/requirements-011.md CHANGES_REQUESTED (F-042..F-044) |
 | 2026-12-01T17:09:15Z | requirements-rework | requirements-review | independent-challenger | requirements v012 frozen sha256:e4247b602d1fe8c577638dadef2d96931ffaf100fb3d6664a5b322f2f6305ef9; F-042..F-044 addressed |
+| 2026-12-01T17:12:13Z | requirements-review | requirements-approval | human:komy (product-owner) | reviews/requirements-012.md PASS; F-001..F-044 closed |

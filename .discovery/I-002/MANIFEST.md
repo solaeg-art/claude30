@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: requirements-review
-Current-owner: independent-challenger
+Status: requirements-rework
+Current-owner: business-analyst
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: requirements v007 frozen sha256:04dd1340a8caed4d52dbc658908347fe88292a4aefef4439c912dc6b3be63a3b after the second Gate 2 reopen (Q-068 alert; widened to the Q-067 proof) → next: independent-challenger
+Latest-handoff: reviews/requirements-007.md CHANGES_REQUESTED (F-030..F-033) → next: business-analyst
 
 ## Profile
 Profile: sensitive
@@ -221,3 +221,4 @@ Coverage: requirements v006 sha256:6661835ac6f99c5a4c8344f7e1c8b6668041827d299ab
 | 2026-12-01T08:17:07Z | designing | requirements-rework | business-analyst | gate 2 reopened by komy: Q-068 yes (alert when Anthropic refuses because prepaid credit is used up) changes FR-012 (c), its oracle and VER-021; komy chose to reopen the requirements for this change (6 a); invalidated: requirements/v006 |
 | 2026-12-01T11:20:17Z | requirements-rework | requirements-rework | business-analyst | gate 2 reopened by komy: Widened reopen (1 yes): LP-P7 (b)(i), VER-019 and VER-028 check a Console 'Standard data retention' setting that SRC-041 shows ordinary accounts do not have; align them to komy's Q-067 record set; invalidated: requirements/v006 |
 | 2026-12-01T11:22:16Z | requirements-rework | requirements-review | independent-challenger | requirements v007 frozen sha256:04dd1340a8caed4d52dbc658908347fe88292a4aefef4439c912dc6b3be63a3b after the second Gate 2 reopen (Q-068 alert; widened to the Q-067 proof) |
+| 2026-12-01T11:25:45Z | requirements-review | requirements-rework | business-analyst | reviews/requirements-007.md CHANGES_REQUESTED (F-030..F-033) |

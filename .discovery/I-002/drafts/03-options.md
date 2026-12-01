@@ -1,5 +1,23 @@
 # Options analysis
 
+> **Re-check against requirements v012 (2026-12-01).** komy approved
+> requirements v012
+> (sha256:e4247b602d1fe8c577638dadef2d96931ffaf100fb3d6664a5b322f2f6305ef9)
+> after the Gate 3 decisions were made. v012 changes FR-008 (money set
+> aside for every final design within the exact cap, release on a failed
+> start, re-valuation at a rate change, remakes), FR-012 (lasting refusals
+> including used-up credit, HTTP 403 and any refusal not in the short
+> list), FR-014 (harm pause over final designs, held results, remakes,
+> notices, komy's finding record), new FR-017 (re-checks by the vet and the
+> fundi or quantity surveyor), new FR-018 (daily limits), VER-019 and
+> VER-028 (Q-067 record set) and OUTCOME-001. Each decided record was
+> re-read against v012; the result is under "Re-check against v012" below.
+> One record no longer fits: **DEC-013 is replaced by the new proposal
+> DEC-017** (Supersedes: DEC-013). Every other decided record still fits.
+> The rest of this file is the Gate 3 analysis against v006 and is kept as
+> written; its decision drivers D7 and D13 are read with the v012 wording
+> of FR-008 and FR-012.
+>
 > Author: system designer. Decision drivers come first, technologies second.
 > Each material choice is a `decisions/DEC-NNN.md` record, proposed with
 > `pex.sh propose`. Once proposed, a decision record is append-only: a
@@ -237,6 +255,7 @@ that can prove a recommendation wrong. The research questions are above.
 | DEC-012 | How and where Claude is called, including refusals | architect | new; supersedes DEC-004 | In the farmer's own request, in the existing web process with threads, a longer timeout and a planner limit; lasting refusals never retried and alerted (medium, SPIKE-004) |
 | DEC-013 | How the monthly cap is kept, and the Anthropic-side limit | sponsor | new; supersedes DEC-005 | Hold the most a plan can cost, settle to actual, plus a spend limit on the planner workspace about a quarter above the cap as a backstop (medium) |
 | DEC-014 | How a farmer with no name on file uses his rights | data-owner | new; supersedes DEC-009 | The link is the proof: plan page shows what is kept, repeats the sentence about Anthropic, and offers immediate deletion (high) |
+| DEC-017 | How the cap keeps money set aside for every final design, re-values it at a rate change and pays for remakes (v012) | sponsor | new after the v012 re-check; supersedes DEC-013 | One money ledger in the platform database under random references, amounts in dollars re-valued at every check, hourly tidy-up; DEC-013's backstop kept (medium) |
 
 How the recommendations fit together: DEC-003 Option A works with every
 DEC-012 option; DEC-003 Option B would force DEC-012 to an in-request call
@@ -309,7 +328,35 @@ are not re-proposed.
   besides SMS (SRC-015); its name must not match the money-path build
   pattern, and the dependency is listed in requirements.txt.
 
+## Re-check against v012
+| DEC | Owner | Verdict | Reason |
+| --- | --- | --- | --- |
+| DEC-002 planner module inside the platform | architect | still fits | No v012 change touches the module boundary; new flows (held results, remakes, findings) live inside the planner module and komy's planner page |
+| DEC-003 separate planner database, no backup | data-owner | still fits | Held results and the rule versions each result used are plan data and live with the plan; money and counts stay in the platform database as its consequences say. Where the per-plan set-aside is written is DEC-017's choice |
+| DEC-006 rule tables as fingerprinted files with sign-off | product-owner | still fits | It was decided on the strict reading of Q-030, which komy then gave (and Q-075 for the fundi's list); FR-017's "dated re-check and approval naming the exact version" is its sign-off record; FR-014's "versions each result used" is its per-plan fingerprint. New consequence for the design approval brief, not a change of choice: a corrected table reaches production only by a release, so a harm pause after a rule is found wrong lasts until the building team releases the re-checked version (Q-079 a); named as RISK-210 |
+| DEC-007 fixed rule-based check | risk-owner | still fits | Remakes pass the same check; the new notices are fixed texts the page adds, not Claude's text |
+| DEC-008 "Open my plan" button | data-owner | still fits | FR-014 itself names DEC-008's button press as the only opening that starts a remake |
+| DEC-010 inventory exception | data-owner | still fits | Nothing in v012 touches it |
+| DEC-011 standard keeping, apply for zero retention | data-owner | still fits | VER-019 and VER-028 now use the Q-067 record set, which DEC-011 Option A's consequences already pointed to |
+| DEC-012 Claude called in the farmer's request | architect | still fits | Remakes run in the farmer's "Open my plan" request and held results end in the request that started them, both within its design; FR-012's wider lasting list matches "lasting refusals never retried and alerted" (408, 409 and a 429 without `retry-after` now count as lasting, because FR-012's short list does not name them). Its consequence "SPIKE-004 must pass before Gate 4 is approved" was changed by komy himself as architect through Q-072 a (the building team's first job, stop-and-return); its fallback (Option B) is then decided back in planning, which matches the acknowledged "Option B is the fallback". The lead may still choose to re-propose it if a record-level change is wanted |
+| DEC-013 hold and settle, backstop | sponsor | **no longer fits; superseded by DEC-017 (proposed)** | Decided on v006. Its text keeps the whole month on one row, says Q-024 would not change the choice, and offers an Option B (fixed charge, never settled) that FR-008 v012 rules out ("the hold is replaced by the request's actual cost"); it says nothing of set-asides, their release, carry-over, re-valuation or remakes |
+| DEC-014 rights on the plan page | data-owner | still fits | "Delete my plan now" also releases the plan's set-aside (FR-008), a design consequence only |
+| DEC-015 per-address count in memory | data-owner | still fits | FR-018 is built on it, with Q-073 accepting about 10 per address in practice; FR-018's rule that only shown starts count toward 5 is applied inside the in-memory counter |
+| DEC-016 production switch | sponsor | still fits | Nothing in v012 touches it |
+
+DEC-017 keeps DEC-013's backstop and its hold-and-settle idea, adds what
+FR-008 v012 fixes, and asks one real question: where the money set aside
+for each plan is written (Option A: a ledger in the platform database,
+recommended, medium; Option B: with the plan in the planner database).
+Decision drivers: D7 (exact cap, now with set-asides), D1 (what the
+platform database and its backups may hold), D11 (no manual steps for
+komy).
+
 ## Readiness for options review
+- **v012 re-check (current):** to propose (lead, `pex.sh propose`):
+  DEC-017. Then komy, as sponsor and DEC-013's owner, decides DEC-017 and
+  confirms the supersession of DEC-013 (`pex.sh decision-supersede`). No
+  other record needs re-deciding.
 - Structural check: `scripts/pex/verify-design.sh --decisions
   .discovery/I-002/decisions` run on all fourteen records (result in the
   designer's reply).

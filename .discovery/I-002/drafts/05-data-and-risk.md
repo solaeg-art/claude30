@@ -1,7 +1,10 @@
 # Data and risk
 
-> Author: system designer. Design pass 001 for I-002 (Gate 4), with
-> `04-system-design.md`. Data is modelled before storage is chosen.
+> Author: system designer. Design pass 002 for I-002 (Gate 4), with
+> `04-system-design.md`, against approved requirements v012
+> (sha256:e4247b602d1fe8c577638dadef2d96931ffaf100fb3d6664a5b322f2f6305ef9).
+> Parts that depend on the proposed DEC-017 (which replaces DEC-013) are
+> marked **"pending DEC-017"** and written for its recommended Option A. Data is modelled before storage is chosen.
 > Profile `sensitive`: threats, abuse cases, privacy, trust boundaries and
 > recovery are never "not applicable". Risks that remain after treatment
 > are marked `Residual: yes` and go to the risk-owner (komy) for
@@ -14,40 +17,52 @@
 
 ## In plain words, for komy
 A plan holds only the farmer's fixed answers, the checked numbers, Claude's
-words, a scrambled form of his link and the time he last opened it. It
+words (including a result kept back during a harm pause), which version of
+each checked table it used, a scrambled form of his link and the time he
+last opened it. It
 sits in its own database that is never backed up, and is gone within an
 hour of 30 days passing without a visit, or at once if he presses "Delete
-my plan now". Your counts and costs hold numbers only. Anthropic keeps its
+my plan now". Your counts, costs and the money kept aside for final designs hold
+numbers only; the money record points to a plan only by a random
+reference, never to the farmer or his link (pending DEC-017). Anthropic keeps its
 own copy for its own period, as the notice says. The main dangers that
 remain are the ones you already know from the requirements (a farmer
 building without a fundi, a wrong rule, unsafe advice slipping past the
 check, Anthropic's longer keeping of flagged items), plus a few the design
 adds, such as a host quietly taking disk snapshots of the planner database,
-or many phones sharing one internet address hitting the daily limit. Each
+many phones sharing one internet address hitting the daily limit, a harm
+pause that lasts until the building team releases a corrected table, or
+many remade plans after a widely used table is found wrong. Each
 is listed below with what reduces it; you decide whether to accept what is
 left.
 
 ## Data concepts and ownership
 | Concept | Identifier | Holds | States | Source of truth | Owning capacity |
 | --- | --- | --- | --- | --- | --- |
-| Plan | Internal id; the plan link's token is held only as its SHA-256 hash | The twelve allowed answers, the language, the rule outputs, the fingerprints of the rule tables and word lists used, preliminary text, final text, state, created time, last visit | writing, preliminary, confirming, final; then deleted | Planner database | data-owner |
+| Plan | Internal id; the plan link's token is held only as its SHA-256 hash | The twelve allowed answers, the language, the rule outputs, for each result (preliminary, final, held) its text and the version and fingerprint of every table and word list it used, state, confirm choice, last visit, set-aside reference and dollar amount (pending DEC-017), remake attempts of the EAT day, a "made under corrected rules" flag, a "first final design counted" flag | writing, preliminary, held preliminary, remake due, confirming, final, held final; then deleted | Planner database | data-owner |
 | Form token | 256-bit random value in the form page; becomes the plan link's secret on submit | Nothing until submit; afterwards only its hash in the plan | issued (not stored), used | The farmer's page; hash in the plan | data-owner |
-| Rule table | File name and content fingerprint | Densities, sizes, feed, water, ventilation per warmth choice, timings per flock start, brooding, placement per ground, equipment counts, materials, budget band to flock size, each "not sure" setting, smallest and largest inputs | unchecked (test copies only), signed off | Files kept with the code | product-owner |
-| Sign-off record | Table fingerprint | Checker capacity, check date, komy's approval date, the checker's written check reference | filed | Files kept with the code | product-owner |
+| Rule table | File name, version number and content fingerprint; belongs to the LP-P1 or LP-P2 list | Densities, sizes, feed, water, ventilation per warmth choice, timings per flock start, brooding, placement per ground, equipment counts, materials, budget band to flock size, each "not sure" setting, smallest and largest inputs | unchecked (test copies only), signed off | Files kept with the code | product-owner |
+| Sign-off record | Table, version and fingerprint | Checker capacity (must match the table's list), check date, komy's approval date, the checker's written check reference | filed | Files kept with the code | product-owner |
+| Wording list (Q-070) | Fingerprint | The planner's other fixed wordings in English and Swahili, with komy's approval record | unapproved, approved | Files kept with the code | product-owner |
 | Word list | File name and fingerprint | Medicine, vaccine product, dose, diagnosis, structural, siting-distance and warmth-method terms in both languages | unchecked, signed off | Files kept with the code | risk-owner |
-| Daily counter row | EAT date | Numbers: requested, withheld, not made, turned away by each limit, invalid inputs, final designs, wrong-plan reports, harm reports | open for the day | Platform database | sponsor |
-| Month row | EAT month | Cap, spent, open holds, reserve | open, closed | Platform database | sponsor |
+| Daily counter row | EAT date | Numbers: overall starts (FR-018's 60), requested, withheld, not made, remake attempts, turned away by each limit and pause, invalid inputs, final designs, wrong-plan reports, harm reports | open for the day | Platform database | sponsor |
+| Month row | EAT month | Cap and recorded KES cost; the lock every money check takes | open, closed | Platform database | sponsor |
+| Ledger entry (pending DEC-017) | Random reference (not the token, not the plan id) | Kind (hold or set-aside), dollar amount, created and released dates | open, released | Platform database | sponsor |
 | Cost entry | Internal id | EAT date, step kind (preliminary or final), model, word-pieces read and written, dollar cost, rate, KES cost; no plan id and no time of day | settled | Platform database | sponsor |
 | Exchange rate | Effective date | KES per dollar set by komy | current, past | Platform database | sponsor |
-| Harm pause | Single row | On or off, set and cleared times | on, off | Platform database | risk-owner |
+| Harm-pause record | Internal id | Opened time, resumed time, refused resume attempts (times only) | open, resumed | Platform database | risk-owner |
+| Finding | Harm-pause id | "No table found wrong", or each table name, version and fingerprint found wrong; recorded time | recorded | Platform database | risk-owner |
 | Arrangement record | Single row | Which Anthropic keeping arrangement production uses (standard 30-day or granted zero retention) and the LP-P7 (b) record date | one of two values | Platform database; set by release with komy's record | data-owner |
-| Per-device day counter | Keyed by the internet address, only in web-process memory (if DEC-015 Option A is chosen) | A count for the current EAT day | forgotten at day end or restart | Memory only | data-owner |
+| Per-address day counter | Keyed by the internet address, only in web-process memory (DEC-015 A) | Shown starts and running starts for the current EAT day | forgotten at day end or restart | Memory only | data-owner |
 | Anthropic's copy | none on our side | Each request and reply under Anthropic's keeping | outside the platform | Anthropic | data-owner (LP-P7) |
 
-Relationships: a plan links to the rule-table and word-list fingerprints it
-used (so a harm report can be traced to a table version, FR-014). No
-platform-database row refers to a plan, and no plan refers to an account,
-party, session or address (FR-013).
+Relationships: each result of a plan links to the table and word-list
+versions it used (so a harm report can be traced to a version, held
+results compared at resume and notices computed, FR-014). A finding links
+to table versions, never to a plan. The only platform-database row that
+refers to a plan is its open set-aside ledger entry, by a random reference
+held in the plan (pending DEC-017; under DEC-017 Option B none would). No
+plan refers to an account, party, session or address (FR-013).
 
 ## Classification, purpose and access
 | Concept | Classification | Purpose | Who and what may access |
@@ -56,18 +71,19 @@ party, session or address (FR-013).
 | Form token and plan link | Secret (authorises access to one plan) | Return access | The farmer and anyone he forwards it to (RISK-005); stored only as a hash |
 | Request to Claude | Personal data leaving Kenya under the recorded exception | Write the plan text | Planner client only; allowed fields and rule outputs only (FR-007) |
 | Rule tables, sign-offs, word lists | Internal, not personal | Every number and every check | Building team edits; checkers review; komy approves |
-| Counters, month row, cost entries, rate, harm pause, arrangement | Internal, not personal | Success measure, cap, alerts, launch record | komy's planner page (komy check); worker jobs |
-| Per-device day counter | Personal data processed in memory for misuse control (DEC-015) | Daily per-device cap | Web process memory only |
+| Counters, month rows, ledger entries, cost entries, rate, harm-pause records, findings, arrangement | Internal, not personal (a ledger entry's random reference identifies no person and, once its plan is deleted, points to nothing) | Success measure, cap, alerts, harm pause, launch record | komy's planner page (komy check); worker jobs |
+| Wording list | Internal, public once shown | Fixed messages and labels | Building team edits; komy approves |
+| Per-address day counter | Personal data processed in memory for misuse control (DEC-015) | Daily per-address limit (FR-018) | Web process memory only |
 
 ## Retention, residency and deletion
 | Place | What sits there | Limit and how it is met | Residency | Proof |
 | --- | --- | --- | --- | --- |
-| Planner database | Plans | Hourly job deletes 30 days after the last visit; "writing" rows older than one hour deleted; "Delete my plan now" deletes at once; never later than 31 days after the last visit | Kenya (production host) | VER-006, VER-019 |
+| Planner database | Plans, including held results | Hourly job deletes 30 days after the last visit; "writing" rows older than one hour deleted; "Delete my plan now" deletes at once; never later than 31 days after the last visit; a held result whose versions changed is removed at the resume | Kenya (production host) | VER-006, VER-019, VER-024 |
 | Planner database backups, recovery archive, snapshots | Nothing: none exist (DEC-003) | Host settings off; `archive_mode` checked at startup | Kenya | VER-019, VER-204, SPIKE-006 |
-| Platform database and its 30-day recovery archive | No plan data; counts, costs, settings only | Unchanged platform backup (CON-001) | Kenya | VER-019 (search of a test-copy backup for made-up answers and tokens) |
+| Platform database and its 30-day recovery archive | No plan data; counts, costs, ledger entries with random references, harm-pause records, findings, settings | Unchanged platform backup (CON-001); a released ledger entry may stay in backups up to 30 days and holds no answer, text, link or address | Kenya | VER-019 (search of a test-copy backup for made-up answers and tokens) |
 | Web, worker and front-door logs | No token, answer or plan text by rule; the visitor's address may appear in error output | Journal kept 5 days (I-001 ADR-005), within the 7-day limit; token kept out of POST addresses; plan-link GETs always 200; redaction filter | Kenya | VER-019, VER-201, SPIKE-005 |
 | Platform event log (kept 3 years) | Only komy's back-office actions, with ids and counts | Planner writes no answer, text or link there | Kenya | VER-019 |
-| Web-process memory | Per-device day counts (DEC-015 Option A) | Forgotten at the end of the EAT day or on restart; never written | Kenya | VER-203 |
+| Web-process memory | Per-address day counts (DEC-015 A) | Forgotten at the end of the EAT day or on restart; never written | Kenya | VER-203 |
 | Alerts (email, SMS to komy) | Kind and counts only | Existing alert retention | Existing | VER-021 |
 | Anthropic | Requests and replies | Outside the platform's promise; standard 30-day keeping or granted zero retention; flagged items up to 2 years; legal holds longer (SRC-037, SRC-041); the notice says so | Outside Kenya, under the recorded exception | LP-P7 record, VER-020, VER-028 |
 | Any store komy owns for Anthropic's copies | Nothing: Enterprise Frontier Safeguards is never used (Q-066) | None configured | n/a | VER-019 |
@@ -96,10 +112,15 @@ notice sentence for zero retention (Q-064 a) is written with that in mind
 - Quality rules on rule tables (ADR-003): every choice of every input has a
   row, including each "not sure"; smallest and largest values exist; unit
   columns are present; the build test fails on a gap.
-- Reconciliation: monthly, komy compares the month row's spent total with
+- Every result stores the table versions it used; the version-and-checker
+  sign-off is enforced at startup (FR-017), so any shown number can be
+  traced to a dated re-check by the right checker.
+- Reconciliation: monthly, komy compares the month's recorded cost with
   Anthropic's bill (Q-049); a difference beyond the rate's drift is
-  RISK-209's signal. Counts are reconciled against nothing else on
-  purpose: plans are deleted.
+  RISK-209's signal. Hourly, the tidy-up reconciles open set-asides with
+  live plans and releases those whose plan is gone (pending DEC-017).
+  Counts are reconciled against nothing else on purpose: plans are
+  deleted.
 
 ## Backup, restore and recovery
 - **Planner database: no backup by design (DEC-003).** RPO for plans: all
@@ -112,13 +133,16 @@ notice sentence for zero retention (Q-064 a) is written with that in mind
 - **Platform database: unchanged.** The existing 30-day point-in-time
   recovery (RPO 1 hour, RTO 12 hours, designer read of
   `docs/runbooks/restore.md` at caa931d8) covers counts, cost entries, the
-  month row, the rate, the harm-pause flag and the arrangement record. A
-  restore never brings back a plan, so "a restore does not reset the last
+  month rows, the ledger, the rate, harm-pause records, findings and the
+  arrangement record. A restore never brings back a plan, so "a restore does not reset the last
   visit" holds by construction (FR-004).
-- **After a platform restore:** the restore runbook gains the planner step
-  in `04-system-design.md` ("Rollback"): re-check the month row against
-  Anthropic's usage page and re-set the harm pause if a harm report came
-  after the restore point.
+- **After a platform restore:** the restore runbook gains the planner
+  steps in `04-system-design.md` ("Rollback"): re-create missing set-aside
+  entries from the live plans (pending DEC-017), re-check the month row
+  against Anthropic's usage page, and re-record any harm report and finding
+  made after the restore point, so the pause and the resume refusal hold.
+- **Planner database lost:** the hourly tidy-up releases the set-asides of
+  the lost plans within about 3 hours (pending DEC-017).
 - **Restore drill:** the platform's LP-11 drill also confirms that the
   restored database holds no planner record (VER-019).
 - **Rule tables and word lists** are in the code history and every release
@@ -128,7 +152,8 @@ notice sentence for zero retention (Q-064 a) is written with that in mind
 No existing data moves: the platform has no planner, plan or AI data at
 caa931d8 (SRC-012, SRC-015). New platform tables arrive by additive
 migrations; the planner database is created empty. Reconciliation is
-limited to the monthly cost check above. Irreversible steps: dropping the
+limited to the monthly cost check and the hourly set-aside tidy-up
+above. Irreversible steps: dropping the
 planner database loses live plans (accepted outcome); nothing else is
 irreversible.
 
@@ -139,7 +164,7 @@ bulk by age; at most a few thousand live rows; strong consistency per row;
 no reporting queries; the store must keep no copy beyond the live data and
 must sit in Kenya. Counts and money need a transactional row lock and must
 survive a lost planner store, so they go in the existing platform database
-(DEC-003, DEC-013).
+(DEC-003; the money ledger pending DEC-017).
 
 | Criterion | Separate PostgreSQL 16 server, no backup (chosen) | SQLite file on the web host, no backup (alternative) | In-memory store such as Redis with persistence off (alternative) |
 | --- | --- | --- | --- |
@@ -167,30 +192,35 @@ cap, someone holding a forwarded link, an insider with database access
 | Crossing | Threat | Control |
 | --- | --- | --- |
 | TB-1 form | Tampering with fields (values outside choices, huge numbers, script text) | Server-side validation against fixed choices and rule ranges; no free text; output escaped |
-| TB-1 form | Resource exhaustion: scripted submits to burn the cap or tie up threads | Per-device and overall daily caps; concurrency limit of 4; hold before call; monthly cap; backstop at Anthropic (RISK-006, RISK-204) |
+| TB-1 form | Resource exhaustion: scripted submits to burn the cap or tie up threads | Overall daily limit (exact) and per-address limit counting running starts (FR-018, ADR-013); concurrency limit of 4; the one money check before every call; backstop at Anthropic (RISK-006, RISK-204) |
 | TB-2 link | Guessing links (information disclosure) | 256-bit tokens, hash at rest; uniform 200 "expired" page; 100,000-try test (NFR-004, VER-012) |
 | TB-2 link | Link leaked by previews, logs or referrers | Light page shows no plan content; token never in POST addresses; redaction filter; no outside links or resources on planner pages; same-origin referrer policy (ADR-005, RISK-201) |
 | TB-2 link | A forwarded link used by another person, including "Delete my plan now" | Accepted in the requirements (RISK-005); confirm step on delete |
 | TB-3 session | Plan joined to a signed-in identity | Planner code never reads the session, account or role; test with every role (VER-022) |
 | TB-4 back office | komy's page listing plans (disclosure) | No query path: planner models reachable only through the planner service; komy page reads counters only (FR-013) |
+| TB-4 back office | A stolen or mistaken back-office session records a harm report (denial of service) or a false "no table found wrong" finding to resume early (tampering) | Existing komy sign-in; each action is an audited event with ids only; a resume with a table recorded wrong is refused until a newer signed version is loaded; a pause can be resumed only after a finding |
+| TB-9 release | A changed table released without the right checker's re-check (tampering with plan numbers) | Startup refuses an unsigned version or a sign-off by the wrong checker capacity (FR-017, VER-029) |
 | TB-5 to Anthropic | Identifying data sent (disclosure) | Request builder takes only named fields; test records every request (FR-007, VER-007) |
 | TB-5 to Anthropic | Workspace key stolen (spoofing, cost) | Key only in the production environment; backstop limit on the workspace; key not in logs; komy can revoke it in the Console |
 | TB-6 reply | Claude's text carries markup, a wrong number or unsafe advice (tampering via the model, prompt injection is not possible from inputs because there is no free text) | Escaping; layout parse; slot fill; number reader; word lists; failing text never shown (FR-003) |
 | TB-7 store | Insider reads plans directly | Not enforced by the planner (A-003, validated); production credentials held by the operator only |
 | TB-8 host | Snapshots or backups copy plans silently | Host settings, startup check of `archive_mode`, SPIKE-006 and VER-019 (RISK-202) |
-| Repudiation | komy's actions (rate, reports, resume, switch) disputed | Events with ids and counts, existing audit module |
+| Repudiation | komy's actions (rate, reports, findings, resume, switch) disputed | Events with ids and counts, existing audit module |
 | Privilege | Planner code used to reach farmer data | Planner imports no farmer module; guarded managers raise on unscoped reads; build checks unchanged |
 
 ## Abuse cases
 | Abuse | Control |
 | --- | --- |
-| Free-tier exploitation: a script requests plans all day to empty komy's month | Overall daily cap (60) bounds the burn to about KES 480 a day; the month cannot empty early; per-device cap; monthly cap; alert when the overall cap is reached (counted as turned away) |
-| Rotating addresses to dodge the per-device cap | The overall cap still holds; per-device is only a first filter (RISK-204) |
+| Free-tier exploitation: a script requests plans all day to empty komy's month | Overall daily limit (60, exact) bounds the burn to about KES 480 a day plus KES 480 set aside; at estimated costs the month does not pause, at worst-case costs new plans pause around day 23 (04 "Capacity"); waiting farmers keep their final designs (set-asides); turned-away counts shown to komy |
+| Rotating addresses to dodge the per-address limit | The overall limit still holds; the per-address limit is only a first filter (RISK-204) |
+| Firing many submits at once from one address to pass 5 | Running starts count toward the address's 5 until they end (ADR-013) |
+| Pressing "Open my plan" repeatedly to make remakes after a correction | One remake request per press, none while one runs, at most 3 per plan per EAT day, each through the money check (FR-014) |
+| A farmer's own failed starts used to lock him out | Failed starts do not count toward his address's 5 (FR-018) |
 | Enumerating links to harvest plans | 256-bit tokens; uniform response; no listing |
 | Using the planner as a free general writing service | No free text; inputs are fixed choices; the reply must pass the layout and number check or is withheld |
 | Social engineering komy into reading or changing a plan | komy can only open a link a farmer sends; there is no edit function; no copy kept (Q-048) |
 | A farmer or competitor files fake harm reports to pause the planner | Only komy records reports; he judges a report before recording it; the pause is lifted by komy after the checker looks (FR-014) |
-| Re-submitting to get a different plan text after a withheld one | Allowed; each try counts toward caps and costs a hold |
+| Re-submitting to get a different plan text after a withheld one | Allowed; each try counts toward the overall 60 and costs a hold; it does not count toward the address's 5 |
 | Printing a plan and presenting it as a certified design | Warning, structure note and county note printed on the drawing in both languages (BR-001, BR-003, BR-008; RISK-004 residual) |
 
 ## Privacy
@@ -216,8 +246,8 @@ cap, someone holding a forwarded link, an insider with database access
   (ADR-010) and accepted terms (LP-P7).
 - **Human specialist:** the Kenyan lawyer named in LP-P4 and LP-P7 (c) is
   required; the design recommends the lawyer also reads this section and
-  DEC-015's outcome, since the per-device limit processes internet
-  addresses.
+  DEC-015's outcome, since the per-address limit processes internet
+  addresses in memory.
 
 ## Compliance
 The initiative's data handling policy lists no compliance framework
@@ -239,8 +269,12 @@ LP-P4; the design adds no legal judgement of its own.
 | Check withholds most texts | Withheld share over 1 in 4 | Busy message | Building team fixes lists or prompt; NFR-006 rerun | komy, alert (a) |
 | Planner database lost | Errors and busy message; error log | All live plans lost | Recreate empty within 4 hours | komy by alert; building team |
 | Deletion job stops | Heartbeat after 3 hours | Plans could pass 31 days after about 23 hours | Fix and rerun; catches up | komy, heartbeat alert |
-| Monthly cap reached | Month row | New plans pause; finals continue from reserve | Next EAT month | Shown on komy's page |
-| Harm report | komy records it | New plans and finals pause | komy resumes after the checker | komy |
+| Monthly cap reached | The one check | New preliminary plans pause; final designs continue from their set-asides | Next EAT month | Shown on komy's page |
+| Rate raised so that set-asides no longer fit | The one check; warning on komy's page | No request of any kind until they fit or the month changes; farmers keep their plans | komy lowers the rate if it was wrong, or waits for the month | komy |
+| Crash between money and plan steps | Hourly tidy-up | Money kept back for a plan that is gone; new plans may pause a little early | Tidy-up releases it (pending DEC-017) | Run row numbers |
+| Harm report | komy records it | New plans, final designs and remakes pause; running results held | komy records the finding and resumes after the checker (and after a corrected table is released if one was wrong) | komy |
+| Resume refused | Resume button | Pause continues | Building team releases the re-checked table; komy resumes | komy, alert |
+| Many remakes after a widely used table is found wrong | Remake attempts and turned-away counts | Busy messages at peak; cap used earlier that month | Remakes spread over farmers' visits; month change | komy |
 | Exchange rate unset | Check before each plan | No plans | komy sets it | komy, daily alert |
 | Unsigned rule table or list in production | Startup check | Planner does not start | File the sign-off, release | Building team; komy |
 | Arrangement and notice sentence out of step | Startup check | Planner does not start | Release the matching sentence or correct the record | Building team; komy |
@@ -254,19 +288,19 @@ design adds treatments, it accepts nothing.
 | Risk | Design treatment added | What remains | Residual | Acceptance owner |
 | --- | --- | --- | --- | --- |
 | RISK-001 unsafe structure | Rule tables hold no structural values; structural word list in the check; structure note on every page and drawing | A farmer may still build without a fundi | yes | risk-owner |
-| RISK-002 wrong rules | Fingerprinted tables, sign-off enforced at startup, re-check of every change (Q-030), plans store the table version for tracing, harm pause | The checked rule itself may be wrong | yes | risk-owner |
+| RISK-002 wrong rules | Versioned tables, sign-off by the right checker enforced at startup (FR-017), results store the versions used, harm pause over new plans and final designs, held results, findings, resume refusal, notices and remakes (ADR-012) | The checked rule itself may be wrong; farmers who do not return and printed copies are not reached; a rule found wrong outside a harm pause gives shown plans no notice (requirements residual) | yes | risk-owner |
 | RISK-003 invented numbers or advice | Slots for numbers; every number read and compared; reviewed lists; NFR-006 set in the build | Unforeseen phrasing of unsafe advice | yes | risk-owner |
 | RISK-004 warning may not protect | Warning on page, print and drawing, both languages, fixed text | Legal effect under Kenyan law | yes | risk-owner |
 | RISK-005 link reaches someone else | Light page shows no content to previews; delete needs a confirm step | A person with the link sees, keeps alive or deletes the plan | yes | risk-owner |
-| RISK-006 cap used up by misuse | Overall and per-device daily caps (PQ-069, DEC-015), concurrency limit | Address rotation within the overall cap; real farmers turned away on a misuse day | yes | risk-owner |
+| RISK-006 cap used up by misuse | Overall 60 exact and per-address 5 (about 10 in practice, Q-073), set-asides keep waiting farmers' final designs paid, concurrency limit | Address rotation within the overall limit; real farmers turned away on a misuse day or after outage retries use the day's 60 | yes | risk-owner |
 | RISK-007 medicine or vaccine advice | Medicine, vaccine product, dose and diagnosis lists reviewed by the vet (LP-P5); referral sentence allowed | Unforeseen phrasing | yes | risk-owner |
-| RISK-008 wrong materials or equipment counts | Tables signed by the fundi or the vet; every count is a rule output | The checked rule itself may be wrong | yes | risk-owner |
+| RISK-008 wrong materials or equipment counts | Tables signed by the fundi or quantity surveyor (LP-P2) or the vet (equipment counts, LP-P1), each version re-checked by the right checker (FR-017); every count is a rule output | The checked rule itself may be wrong | yes | risk-owner |
 | RISK-009 data abroad without a decided position | Inventory exception (ADR-010), notice, rights section, LP-P7 record, production switch (DEC-016) | Lawyer's view of the transfer and ODPC/DPIA outcome | yes | risk-owner |
 | RISK-010 platform copies outlive 31 days | No-backup planner database, hourly deletion, token kept out of logs, redaction, 5-day journal | Host behaviour outside our view until SPIKE-006 (RISK-202) and error output not caught by the filter (RISK-201) | yes | risk-owner |
 | RISK-011 siting and approval | County note fixed; siting-distance list | A farmer may not check with his county | yes | risk-owner |
-| RISK-012 silent blocking | Outcome counts; alerts (a), (b), (c) with refusal classes including credit used up | Refusal forms Anthropic changes or does not publish (RISK-205) | yes | risk-owner |
+| RISK-012 silent blocking | Outcome counts including remakes; alerts (a), (b), (c); every refusal outside FR-012's short list raises (c) | A lasting problem that Anthropic reports in a short-failure form (RISK-205) | yes | risk-owner |
 | RISK-013 unsafe warmth for chicks | Warmth only from rule tables; warmth-method list in the check | Farmer's own choices on the ground | yes | risk-owner |
-| RISK-014 restore limits | Planner store separate; platform restore unchanged; 4-hour recreate | A lost planner database loses every live plan | yes | risk-owner |
+| RISK-014 restore limits | Planner store separate; platform restore unchanged; 4-hour recreate; the tidy-up gives back the lost plans' set-asides (pending DEC-017) | A lost planner database loses every live plan | yes | risk-owner |
 | RISK-015 Anthropic's longer keeping | Only allowed fields sent; honest sentence chosen by the recorded arrangement; zero-retention application (DEC-011) | Flagged items up to 2 years, legal holds longer, not told | yes | risk-owner |
 
 ## RISK-201 - A plan link or answer reaches a log we keep
@@ -298,29 +332,29 @@ Verification: VER-013, VER-202
 Statement: Running the web process with threads exposes platform code that is not thread-safe, or planner calls fill the request slots, so sign-in, orders or helper pages slow down or fail.
 Likelihood: low
 Impact: high
-Treatment: reduce: at most 4 Claude calls at once out of 16 slots; a 90-second budget per plan step; SPIKE-004 runs the full existing suite under threads and measures sign-in under 4 waiting plans before Gate 4 approval (DEC-012); the switch (DEC-016) or the thread setting can be reverted without a release
+Treatment: reduce: at most 4 Claude calls at once out of 16 slots, remakes included; a 90-second budget per request; SPIKE-004 runs the full existing suite under threads and measures sign-in under 4 waiting plans as the building team's first job, and building stops and returns to planning if it fails (Q-072 a, DEC-012); the switch (DEC-016) or the thread setting can be reverted without a release
 Acceptance-owner: risk-owner
 Residual: yes
 
-## RISK-204 - The per-device daily limit turns away real farmers who share an address
+## RISK-204 - The per-address daily limit turns away real farmers who share an address, and lets one address past 5
 Owning-gate: 4
-Links: BR-006, FR-001
-Verification: VER-203
-Statement: Many phones in Kenya reach the internet through shared addresses, so farmers behind one address may together reach 5 plans in a day and be turned away; or a script rotates addresses and the per-device limit does nothing.
+Links: BR-006, FR-018, RISK-006
+Verification: VER-203, VER-030
+Statement: Many phones in Kenya reach the internet through shared addresses (designer background knowledge, unverified), so farmers behind one address may together reach the configured 5 shown plans in a day and be turned away; a script that rotates addresses is not stopped by the per-address limit; and because the count lives in each web process's memory, one address may reach about 10 in a day (Q-073).
 Likelihood: medium
 Impact: low
-Treatment: reduce: the overall cap is the real protection; the per-device number allows several tries (PQ-069); turned-away counts are shown to komy so he can ask for a change; the message invites the farmer to try tomorrow
+Treatment: reduce: the overall 60 is the exact protection; the configured limit is 5 and about 10 is the enforcement looseness komy accepted (Q-073); only shown starts count, so a farmer's own failed starts never lock him out (FR-018); running starts count until they end, so a burst from one address cannot pass 5 in one process; turned-away counts are shown to komy; the fixed message invites the farmer to try tomorrow
 Acceptance-owner: risk-owner
 Residual: yes
 
-## RISK-205 - A lasting refusal is not recognised, so komy is not alerted at once
+## RISK-205 - A lasting problem at Anthropic arrives as a short-failure form, so komy is not alerted at once
 Owning-gate: 4
-Links: FR-012
+Links: FR-012, RISK-012
 Verification: VER-021
-Statement: Anthropic changes its error forms or uses one that is not published (for example for an empty prepaid balance or an archived workspace, SRC-042), so a lasting refusal is treated as a short failure and only alert (b) fires, at the end of a day's share.
-Likelihood: medium
+Statement: FR-012 makes every refusal outside its short list lasting, so a new or unpublished form already raises alert (c). What remains is a lasting problem that Anthropic reports as a form in the short list (for example a long outage answered with 529, or a network block that looks like no answer), which raises only alert (b) at the end of a day's share; and the reverse, an occasional new short form raising an unneeded alert (c).
+Likelihood: low
 Impact: medium
-Treatment: reduce: classes decided by status, type and code rather than message wording; every unclassified HTTP 400 and every 401, 402 and 403 treated as lasting; alert (b) remains as the second net; the stand-in tests every published form
+Treatment: reduce: classes decided by status, type and code from FR-012's list, never by message wording; alert (b) remains as the second net for short-form failures; the stand-in tests every listed form and an unlisted one (VER-021); an unneeded alert (c) is preferred to a missed one (FR-012)
 Acceptance-owner: risk-owner
 Residual: yes
 
@@ -361,10 +395,43 @@ Residual: yes
 Owning-gate: 4
 Links: BR-006, FR-008
 Verification: VER-008
-Statement: A wrong price table or an exchange rate that drifts lets the real spend pass KES 25,000 while the planner's record stays under it, or makes the final-design reserve too small so a farmer waits for his final design at the cap.
+Statement: A wrong price table or an exchange rate that drifts lets the real spend pass KES 25,000 while the planner's record stays under it; or komy's correction of the rate re-values the set-asides so that they no longer fit, and farmers wait until the next month for their final designs (FR-008's "cap wins").
 Likelihood: medium
 Impact: low
-Treatment: reduce: holds use the step's maximum sizes; komy checks the record against the bill monthly with a reminder (Q-049); the backstop spend limit on the planner workspace stops spending at Anthropic about a quarter above the cap; lasting refusals alert at once
+Treatment: reduce: holds and set-asides use the step's maximum sizes; unknown costs are recorded at the most; amounts are kept in dollars so a rate change re-values them exactly (pending DEC-017); komy's page warns when a new rate leaves them over the cap; komy checks the record against the bill monthly with a reminder (Q-049); the backstop spend limit on the planner workspace stops spending at Anthropic about a quarter above the cap; lasting refusals alert at once
+Acceptance-owner: risk-owner
+Residual: yes
+
+## RISK-210 - A harm pause after a rule is found wrong lasts until the building team releases the corrected table
+Owning-gate: 4
+Links: FR-014, FR-017, RISK-002
+Verification: VER-024, VER-029
+Statement: Rule tables are files kept with the code (DEC-006), so a corrected version reaches production only by a release; under Q-079 a komy cannot resume until it is loaded. If the building team is slow or unavailable, new plans and final designs stay paused for longer than the checker's work alone would need.
+Likelihood: medium
+Impact: medium
+Treatment: reduce: the release of a corrected table is a small, routine change (one file, its sign-off and approval) with the startup check as its only gate; komy's page shows why a resume is refused; farmers can still read their plans and keep their set-asides during the pause; a database-backed table editor (DEC-006 Option B) would shorten it but is not chosen
+Acceptance-owner: risk-owner
+Residual: yes
+
+## RISK-211 - Money set aside for a plan stays kept back after the plan is gone, or the platform database holds plan-linked records
+Owning-gate: 4
+Links: FR-008, NFR-005, BR-005, RISK-014
+Verification: VER-008, VER-206
+Statement: Pending DEC-017 (Option A). A crash between the platform database step and the planner database step, or a lost planner database, leaves set-aside entries with no plan, so new preliminary plans pause earlier than needed until the tidy-up releases them; and each waiting plan's ledger entry, with its random reference, amounts and dates, sits in the platform database and its 30-day backups.
+Likelihood: low
+Impact: low
+Treatment: reduce: the tidy-up runs hourly and releases set-asides older than 2 hours with no live plan; errors are always on the safe side (never past the cap); the reference is random, is not the token or plan id, and after the plan's deletion points to nothing; cost entries keep no plan reference; DEC-017 Option B would remove the plan-linked rows at the price of a harder exact check
+Acceptance-owner: risk-owner
+Residual: yes
+
+## RISK-212 - After a widely used table is found wrong, remakes crowd out new plans
+Owning-gate: 4
+Links: FR-014, FR-008, BR-006, RISK-002
+Verification: VER-024
+Statement: Every live plan that used the wrong version is remade at its farmer's next press of "Open my plan"; remakes of shown final designs draw only on free room under the cap and all remakes share the 4-call limit, so in that month new preliminary plans may pause earlier and farmers may see the busy message more often.
+Likelihood: low
+Impact: medium
+Treatment: reduce: remakes start only at farmers' own presses, so they spread over visits; one request per press and at most 3 per plan per EAT day; each passes the one money check, so the cap stays exact; komy sees remake attempts and turned-away counts; the trade-off was confirmed by komy at the v012 approval
 Acceptance-owner: risk-owner
 Residual: yes
 
@@ -380,15 +447,15 @@ Method: automated test: run the full existing suite with the web process's threa
 Environment: test copy with made-up data
 Evidence-owner: tester (building team)
 
-## VER-203 - Daily caps hold and per-device counts are never written
+## VER-203 - Per-address counts stay in memory and a burst cannot pass 5
 Owning-gate: 4
-Method: automated test with a moved clock: the per-device limit turns away the sixth plan from one address in an EAT day and allows it the next day; the overall limit turns away the sixty-first plan; turned-away plans are counted and make no Claude call; inspection that no table, file or log holds the per-device counts (if DEC-015 Option A is chosen)
+Method: automated test with a moved clock, in one web process: 8 submits at once from one address with a slowed stand-in start at most 5 Claude requests; turned-away submits are counted and make no Claude call; inspection that no table, file or log holds the per-address counts (DEC-015 A); FR-018's other cases are VER-030
 Environment: test copy with made-up data
 Evidence-owner: tester (building team)
 
 ## VER-204 - Production refuses to run the planner when a launch condition is broken
 Owning-gate: 4
-Method: automated test with production settings: startup refuses with an unsigned rule table or word list, a recorded arrangement outside the two allowed, the zero-retention arrangement without its approved sentence, a Covered Model configured, or a planner database server reporting its recovery archive on; and with the public switch off (if DEC-016 Option A is chosen) no planner page, link or tab is served
+Method: automated test with production settings: startup refuses with an unsigned rule table or word list, a sign-off by the wrong checker capacity for the table's list, an unapproved wording list, a recorded arrangement outside the two allowed, the zero-retention arrangement without its approved sentence, a Covered Model configured, or a planner database server reporting its recovery archive on; and with the public switch off (DEC-016 A) no planner page, link or tab is served
 Environment: test environment with production settings and made-up data
 Evidence-owner: tester (building team)
 
@@ -397,3 +464,9 @@ Owning-gate: 4
 Method: inspection of each test copy's environment (no planner workspace key; the AI client set to the stand-in) and an automated test that, with the test settings, submitting a plan makes no outbound request; the spike run's key is recorded as removed after the spike
 Environment: every test copy
 Evidence-owner: data-owner
+
+## VER-206 - Money kept back for a plan that is gone is given back, and a restore re-creates set-asides
+Owning-gate: 4
+Method: pending DEC-017 (Option A). Automated test on a test copy with made-up plans and a moved clock: kill the process between the money step and the plan insert, and between the plan deletion and the set-aside release, and check that after the next hourly run no open set-aside lacks a live plan and no hold is older than the budget plus 10 minutes; drop the test planner database and check its set-asides are released within the next run; restore the platform database to an earlier point and check the runbook step re-creates the set-aside of every live plan; after each step check recorded cost plus open amounts never passed the cap
+Environment: test copy with made-up data
+Evidence-owner: tester (building team)

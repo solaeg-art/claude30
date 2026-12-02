@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: readiness-review
-Current-owner: independent-challenger
+Status: readiness-rework
+Current-owner: delivery-slicer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: handoff v001 frozen sha256:8be4acaebf6fd57c7098d78acfcfaf9c29295207cc61cd3e7b9b9e219ced8fdc; platform copy at base caa931d → next: independent-challenger
+Latest-handoff: reviews/readiness-001.md NOT READY (9 findings) → next: delivery-slicer
 
 ## Profile
 Profile: sensitive
@@ -319,3 +319,4 @@ Coverage: delivery v002 sha256:53f084194fca5a9c2f6d69aa05edfe3073753af087beabf0c
 | 2026-12-02T06:49:55Z | slicing | delivery-approval | human:komy (product-owner) | delivery v002 frozen sha256:53f084194fca5a9c2f6d69aa05edfe3073753af087beabf0ca097b67cb3a2ced (SLICE-001 test-only waiting address, Q-089 A) |
 | 2026-12-02T11:38:58Z | delivery-approval | slicing | delivery-slicer | delivery v002 approved by komy (product-owner,delivery-rep) against sha256:53f084194fca5a9c2f6d69aa05edfe3073753af087beabf0ca097b67cb3a2ced; draft the Now-slice handoff packet |
 | 2026-12-02T11:39:46Z | slicing | readiness-review | independent-challenger | handoff v001 frozen sha256:8be4acaebf6fd57c7098d78acfcfaf9c29295207cc61cd3e7b9b9e219ced8fdc; platform copy at base caa931d |
+| 2026-12-02T11:45:36Z | readiness-review | readiness-rework | delivery-slicer | reviews/readiness-001.md NOT READY (9 findings) |

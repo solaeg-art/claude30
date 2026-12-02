@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: readiness-rework
-Current-owner: delivery-slicer
+Status: readiness-review
+Current-owner: independent-challenger
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: reviews/readiness-002.md NOT READY (F-010) → next: delivery-slicer
+Latest-handoff: handoff v003 frozen sha256:3ff52c7c39f1ef8c021737e4cf930140669455a11adf01c280e94d335d474766; F-010 addressed by Q-093 A → next: independent-challenger
 
 ## Profile
 Profile: sensitive
@@ -77,7 +77,8 @@ Current-handoff: none
 | delivery/v001 | delivery | v001 | sha256:45a5945cfd32f68df90a19dcd34ed1688de82d1d0ef94a48a86d06782f37aa70 | invalidated |
 | delivery/v002 | delivery | v002 | sha256:53f084194fca5a9c2f6d69aa05edfe3073753af087beabf0ca097b67cb3a2ced | approved |
 | handoff/v001 | handoff | v001 | sha256:8be4acaebf6fd57c7098d78acfcfaf9c29295207cc61cd3e7b9b9e219ced8fdc | withdrawn |
-| handoff/v002 | handoff | v002 | sha256:ea19e8b77804eef739f1b939dcdb371b774bd6f274b568c1cb69f5d90398a144 | candidate |
+| handoff/v002 | handoff | v002 | sha256:ea19e8b77804eef739f1b939dcdb371b774bd6f274b568c1cb69f5d90398a144 | withdrawn |
+| handoff/v003 | handoff | v003 | sha256:3ff52c7c39f1ef8c021737e4cf930140669455a11adf01c280e94d335d474766 | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -326,3 +327,4 @@ Coverage: delivery v002 sha256:53f084194fca5a9c2f6d69aa05edfe3073753af087beabf0c
 | 2026-12-02T11:45:36Z | readiness-review | readiness-rework | delivery-slicer | reviews/readiness-001.md NOT READY (9 findings) |
 | 2026-12-02T12:03:01Z | readiness-rework | readiness-review | independent-challenger | handoff v002 frozen sha256:ea19e8b77804eef739f1b939dcdb371b774bd6f274b568c1cb69f5d90398a144; readiness-001 findings addressed; Q-091 B, Q-092 A |
 | 2026-12-02T12:05:58Z | readiness-review | readiness-rework | delivery-slicer | reviews/readiness-002.md NOT READY (F-010) |
+| 2026-12-02T12:23:18Z | readiness-rework | readiness-review | independent-challenger | handoff v003 frozen sha256:3ff52c7c39f1ef8c021737e4cf930140669455a11adf01c280e94d335d474766; F-010 addressed by Q-093 A |

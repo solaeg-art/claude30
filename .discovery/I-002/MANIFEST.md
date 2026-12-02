@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: readiness-review
-Current-owner: independent-challenger
+Status: readiness-rework
+Current-owner: delivery-slicer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: handoff v002 frozen sha256:ea19e8b77804eef739f1b939dcdb371b774bd6f274b568c1cb69f5d90398a144; readiness-001 findings addressed; Q-091 B, Q-092 A → next: independent-challenger
+Latest-handoff: reviews/readiness-002.md NOT READY (F-010) → next: delivery-slicer
 
 ## Profile
 Profile: sensitive
@@ -186,6 +186,7 @@ Current-handoff: none
 | Q-090 | non-blocking | 6 | Should komy, or a Swahili speaker he trusts, read a sample of the Swahili test sentences before SPIKE-002's result counts? | product-owner | lead | before SPIKE-002's result is used | answered | yes: komy or a Swahili speaker he trusts reads a sample (about 20) of the Swahili test sentences before SPIKE-002's result counts | komy; user-turn:2026-12-02/Q-089 A, Q-090 yes |
 | Q-091 | blocking | 6 | During SPIKE-004 the temporary test address on the hosted test copy can be reached from the internet; only someone with a secret kept on that server could use it, the copy holds made-up data only, and the worst outcome is redoing the test. (A) register it as its own risk, which komy accepts; (B) no separate risk entry, the protection is enough | risk-owner | lead | before the SLICE-001 packet re-freeze | answered | B: no separate risk entry; the protection is enough (the address answers only requests carrying a secret kept on the test server, the copy holds made-up data only, the address is removed when the copy is put back). Earlier answer: A: register the temporary test address's exposure during SPIKE-004 as its own risk, which komy accepts | komy; user-turn:2026-12-02/Q-091 B, push |
 | Q-092 | non-blocking | 6 | If the planned way to switch on the test address (a test-only start file switched on by one new setting) cannot be made to work, may the team instead change the test-copy-only address list file on a never-merged test branch? (A) no, stop and ask komy then; (B) yes, as a fallback only | product-owner | lead | during SLICE-001, only if needed | answered | A: no fallback; if the planned way to switch on the test address does not work, the team stops and asks komy | komy; user-turn:2026-12-02/Q-091 A, Q-092 A, push |
+| Q-093 | blocking | 6 | The platform's sign-in code check (apps/core/codes.py) has an existing race: simultaneous wrong codes can be miscounted, so the 5-try limit can be beaten, and threads make it worse; it would likely turn SPIKE-004 into a 'no'. (A) fix the existing sign-in race first, as a small separate platform fix by the building team with its own test, then run SLICE-001 against the fixed code; (B) treat it as a known existing defect: AC5 reports it to komy and it does not count against threads; (C) drop the sign-in burst from SPIKE-004 | architect | lead | before the SLICE-001 packet re-freeze | open | — | none |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |
@@ -324,3 +325,4 @@ Coverage: delivery v002 sha256:53f084194fca5a9c2f6d69aa05edfe3073753af087beabf0c
 | 2026-12-02T11:39:46Z | slicing | readiness-review | independent-challenger | handoff v001 frozen sha256:8be4acaebf6fd57c7098d78acfcfaf9c29295207cc61cd3e7b9b9e219ced8fdc; platform copy at base caa931d |
 | 2026-12-02T11:45:36Z | readiness-review | readiness-rework | delivery-slicer | reviews/readiness-001.md NOT READY (9 findings) |
 | 2026-12-02T12:03:01Z | readiness-rework | readiness-review | independent-challenger | handoff v002 frozen sha256:ea19e8b77804eef739f1b939dcdb371b774bd6f274b568c1cb69f5d90398a144; readiness-001 findings addressed; Q-091 B, Q-092 A |
+| 2026-12-02T12:05:58Z | readiness-review | readiness-rework | delivery-slicer | reviews/readiness-002.md NOT READY (F-010) |

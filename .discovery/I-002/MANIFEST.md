@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: slicing
-Current-owner: delivery-slicer
+Status: readiness-review
+Current-owner: independent-challenger
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: delivery v002 approved by komy (product-owner,delivery-rep) against sha256:53f084194fca5a9c2f6d69aa05edfe3073753af087beabf0ca097b67cb3a2ced; draft the Now-slice handoff packet → next: delivery-slicer
+Latest-handoff: handoff v001 frozen sha256:8be4acaebf6fd57c7098d78acfcfaf9c29295207cc61cd3e7b9b9e219ced8fdc; platform copy at base caa931d → next: independent-challenger
 
 ## Profile
 Profile: sensitive
@@ -76,6 +76,7 @@ Current-handoff: none
 | design/v002 | design | v002 | sha256:7a77129f5231f24893b3b7e5516188bb4cfa756c9897a419f9ed73c8c5348c5f | approved |
 | delivery/v001 | delivery | v001 | sha256:45a5945cfd32f68df90a19dcd34ed1688de82d1d0ef94a48a86d06782f37aa70 | invalidated |
 | delivery/v002 | delivery | v002 | sha256:53f084194fca5a9c2f6d69aa05edfe3073753af087beabf0ca097b67cb3a2ced | approved |
+| handoff/v001 | handoff | v001 | sha256:8be4acaebf6fd57c7098d78acfcfaf9c29295207cc61cd3e7b9b9e219ced8fdc | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -317,3 +318,4 @@ Coverage: delivery v002 sha256:53f084194fca5a9c2f6d69aa05edfe3073753af087beabf0c
 | 2026-12-02T06:48:36Z | slicing | slicing | delivery-slicer | gate 5 reopened by komy: Q-089 A: SLICE-001 allows one temporary, test-only waiting address on the hosted test copy for SPIKE-004 (VER-202); delivery v001 said no planner route on any copy; invalidated: delivery/v001 |
 | 2026-12-02T06:49:55Z | slicing | delivery-approval | human:komy (product-owner) | delivery v002 frozen sha256:53f084194fca5a9c2f6d69aa05edfe3073753af087beabf0ca097b67cb3a2ced (SLICE-001 test-only waiting address, Q-089 A) |
 | 2026-12-02T11:38:58Z | delivery-approval | slicing | delivery-slicer | delivery v002 approved by komy (product-owner,delivery-rep) against sha256:53f084194fca5a9c2f6d69aa05edfe3073753af087beabf0ca097b67cb3a2ced; draft the Now-slice handoff packet |
+| 2026-12-02T11:39:46Z | slicing | readiness-review | independent-challenger | handoff v001 frozen sha256:8be4acaebf6fd57c7098d78acfcfaf9c29295207cc61cd3e7b9b9e219ced8fdc; platform copy at base caa931d |

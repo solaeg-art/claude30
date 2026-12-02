@@ -15,7 +15,7 @@ Current-owner: delivery-slicer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: delivery v001 approved by komy (product-owner,delivery-rep) against sha256:45a5945cfd32f68df90a19dcd34ed1688de82d1d0ef94a48a86d06782f37aa70; draft the Now-slice handoff packet → next: delivery-slicer
+Latest-handoff: gate 5 reopened by komy: Q-089 A: SLICE-001 allows one temporary, test-only waiting address on the hosted test copy for SPIKE-004 (VER-202); delivery v001 said no planner route on any copy; invalidated: delivery/v001 → next: delivery-slicer
 
 ## Profile
 Profile: sensitive
@@ -74,7 +74,7 @@ Current-handoff: none
 | requirements/v012 | requirements | v012 | sha256:e4247b602d1fe8c577638dadef2d96931ffaf100fb3d6664a5b322f2f6305ef9 | approved |
 | design/v001 | design | v001 | sha256:ed4bf5c52cac9713573aba242c6f912cd31710ed4c93b60133d090c3183691e4 | withdrawn |
 | design/v002 | design | v002 | sha256:7a77129f5231f24893b3b7e5516188bb4cfa756c9897a419f9ed73c8c5348c5f | approved |
-| delivery/v001 | delivery | v001 | sha256:45a5945cfd32f68df90a19dcd34ed1688de82d1d0ef94a48a86d06782f37aa70 | approved |
+| delivery/v001 | delivery | v001 | sha256:45a5945cfd32f68df90a19dcd34ed1688de82d1d0ef94a48a86d06782f37aa70 | invalidated |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -178,8 +178,8 @@ Current-handoff: none
 | Q-086 | non-blocking | 5 | Who can deploy to the hosted test copy and change its settings: (A) komy himself, guided step by step by an AI session (recommended); (B) a helper he names; (C) nobody yet, so the hosted part waits | sponsor | lead | before the SLICE-001 packet | answered | A: komy deploys to the hosted test copy and changes its settings himself, guided step by step by an AI session | komy; user-turn:2026-12-02/I approve delivery v001 sha256:45a5945c, Q-084 A. The plan is doable. Q-085 A, Q-086 A, Q-087 A, Q-088 A. |
 | Q-087 | non-blocking | 5 | When will komy's Anthropic account exist for SPIKE-003 (real costs): (A) any time before SLICE-007, money work uses estimates until then (recommended); (B) before SLICE-004 | sponsor | lead | before the SLICE-004 packet | answered | A: komy's Anthropic account may come any time before SLICE-007; money work uses estimated costs until then, real figures later through the re-sizing step | komy; user-turn:2026-12-02/I approve delivery v001 sha256:45a5945c, Q-084 A. The plan is doable. Q-085 A, Q-086 A, Q-087 A, Q-088 A. |
 | Q-088 | non-blocking | 4 | The restore instructions (docs/runbooks/restore.md) are not on ADR-015's shared-files list: (A) reopen ADR-015 briefly to add them (recommended); (B) keep the planner's restore steps in a separate document | architect | lead | before the SLICE-004 packet | answered | A: reopen ADR-015 briefly to add docs/runbooks/restore.md under the 'each adds only its own lines' rule, before the SLICE-004 packet | komy; user-turn:2026-12-02/I approve delivery v001 sha256:45a5945c, Q-084 A. The plan is doable. Q-085 A, Q-086 A, Q-087 A, Q-088 A. |
-| Q-089 | blocking | 5 | SPIKE-004's hosted test needs a place for waiting requests, but delivery v001 forbids any planner route in SLICE-001. (A) allow one temporary, test-only waiting address on the hosted test copy only, switched on by a setting there, keeping no data, contacting nothing outside, linked from nowhere, never merged to main and removed when the copy is put back (small Gate 5 reopen to change that one line of the map); (B) move the hosted measurement to SLICE-002 (a 'no' would come after the first planner slice is built) | product-owner | lead | before the SLICE-001 packet freeze | open | — | none |
-| Q-090 | non-blocking | 6 | Should komy, or a Swahili speaker he trusts, read a sample of the Swahili test sentences before SPIKE-002's result counts? | product-owner | lead | before SPIKE-002's result is used | open | — | none |
+| Q-089 | blocking | 5 | SPIKE-004's hosted test needs a place for waiting requests, but delivery v001 forbids any planner route in SLICE-001. (A) allow one temporary, test-only waiting address on the hosted test copy only, switched on by a setting there, keeping no data, contacting nothing outside, linked from nowhere, never merged to main and removed when the copy is put back (small Gate 5 reopen to change that one line of the map); (B) move the hosted measurement to SLICE-002 (a 'no' would come after the first planner slice is built) | product-owner | lead | before the SLICE-001 packet freeze | answered | A: allow one temporary, test-only waiting address on the hosted test copy only (switched on by a setting there, keeps no data, contacts nothing outside, linked from nowhere, never merged to main, removed when the copy is put back); this changes one line of delivery v001, which komy re-approves | komy; user-turn:2026-12-02/Q-089 A, Q-090 yes |
+| Q-090 | non-blocking | 6 | Should komy, or a Swahili speaker he trusts, read a sample of the Swahili test sentences before SPIKE-002's result counts? | product-owner | lead | before SPIKE-002's result is used | answered | yes: komy or a Swahili speaker he trusts reads a sample (about 20) of the Swahili test sentences before SPIKE-002's result counts | komy; user-turn:2026-12-02/Q-089 A, Q-090 yes |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |
@@ -254,6 +254,7 @@ Coverage: delivery v001 sha256:45a5945cfd32f68df90a19dcd34ed1688de82d1d0ef94a48a
 | 2026-12-01T15:52:32Z | 2 | FR-014,FR-011 | requirements/v006 | Widened reopen (Q-076 a): final designs also wait during a harm pause (FR-014); and FR-011's open-questions field is brought up to date (Q-064 answered a) | komy | user-turn:2026-12-01/a, widen, push |
 | 2026-12-01T15:56:07Z | 2 | VER-024 | requirements/v006 | Widened reopen (1 yes): VER-024 is FR-014's own test and changes with Q-076 a | komy | user-turn:2026-12-01/1 yes, 2 b, push |
 | 2026-12-01T16:38:51Z | 1 | OUTCOME-001 | requirements/v006 | Widened reopen (2 yes): OUTCOME-001's guardrail says a harm report 'pauses new plans'; it must also cover final designs (Q-076 a) | komy | user-turn:2026-12-01/1 a, 2 yes, 3 carry on, push |
+| 2026-12-02T06:48:36Z | 5 | SLICE-001 | delivery/v001 | Q-089 A: SLICE-001 allows one temporary, test-only waiting address on the hosted test copy for SPIKE-004 (VER-202); delivery v001 said no planner route on any copy | komy | user-turn:2026-12-02/Q-089 A, Q-090 yes |
 
 ## Execution handoff receipts
 | When | Key | Hash | Event | Detail |
@@ -311,3 +312,4 @@ Coverage: delivery v001 sha256:45a5945cfd32f68df90a19dcd34ed1688de82d1d0ef94a48a
 | 2026-12-01T19:13:50Z | design-approved | slicing | delivery-slicer | design v002 approved; delivery map drafted |
 | 2026-12-01T19:13:51Z | slicing | delivery-approval | human:komy (product-owner) | delivery v001 frozen sha256:45a5945cfd32f68df90a19dcd34ed1688de82d1d0ef94a48a86d06782f37aa70; verify-handoff --delivery ok (67/67 requirements sliced) |
 | 2026-12-02T03:58:19Z | delivery-approval | slicing | delivery-slicer | delivery v001 approved by komy (product-owner,delivery-rep) against sha256:45a5945cfd32f68df90a19dcd34ed1688de82d1d0ef94a48a86d06782f37aa70; draft the Now-slice handoff packet |
+| 2026-12-02T06:48:36Z | slicing | slicing | delivery-slicer | gate 5 reopened by komy: Q-089 A: SLICE-001 allows one temporary, test-only waiting address on the hosted test copy for SPIKE-004 (VER-202); delivery v001 said no planner route on any copy; invalidated: delivery/v001 |

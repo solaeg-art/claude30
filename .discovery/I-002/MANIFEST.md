@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: readiness-review
-Current-owner: independent-challenger
+Status: handoff-approval
+Current-owner: human:komy (product-owner)
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: handoff v003 frozen sha256:3ff52c7c39f1ef8c021737e4cf930140669455a11adf01c280e94d335d474766; F-010 addressed by Q-093 A → next: independent-challenger
+Latest-handoff: reviews/readiness-003.md READY WITH ACCEPTED RISKS; F-001..F-010 fixed; F-011, F-012 for the refreshed packet → next: human:komy (product-owner)
 
 ## Profile
 Profile: sensitive
@@ -328,3 +328,4 @@ Coverage: delivery v002 sha256:53f084194fca5a9c2f6d69aa05edfe3073753af087beabf0c
 | 2026-12-02T12:03:01Z | readiness-rework | readiness-review | independent-challenger | handoff v002 frozen sha256:ea19e8b77804eef739f1b939dcdb371b774bd6f274b568c1cb69f5d90398a144; readiness-001 findings addressed; Q-091 B, Q-092 A |
 | 2026-12-02T12:05:58Z | readiness-review | readiness-rework | delivery-slicer | reviews/readiness-002.md NOT READY (F-010) |
 | 2026-12-02T12:23:18Z | readiness-rework | readiness-review | independent-challenger | handoff v003 frozen sha256:3ff52c7c39f1ef8c021737e4cf930140669455a11adf01c280e94d335d474766; F-010 addressed by Q-093 A |
+| 2026-12-02T12:26:33Z | readiness-review | handoff-approval | human:komy (product-owner) | reviews/readiness-003.md READY WITH ACCEPTED RISKS; F-001..F-010 fixed; F-011, F-012 for the refreshed packet |

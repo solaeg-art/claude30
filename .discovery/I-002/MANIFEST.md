@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: slicing
-Current-owner: delivery-slicer
+Status: delivery-approval
+Current-owner: human:komy (product-owner)
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: gate 5 reopened by komy: Q-089 A: SLICE-001 allows one temporary, test-only waiting address on the hosted test copy for SPIKE-004 (VER-202); delivery v001 said no planner route on any copy; invalidated: delivery/v001 → next: delivery-slicer
+Latest-handoff: delivery v002 frozen sha256:53f084194fca5a9c2f6d69aa05edfe3073753af087beabf0ca097b67cb3a2ced (SLICE-001 test-only waiting address, Q-089 A) → next: human:komy (product-owner)
 
 ## Profile
 Profile: sensitive
@@ -75,6 +75,7 @@ Current-handoff: none
 | design/v001 | design | v001 | sha256:ed4bf5c52cac9713573aba242c6f912cd31710ed4c93b60133d090c3183691e4 | withdrawn |
 | design/v002 | design | v002 | sha256:7a77129f5231f24893b3b7e5516188bb4cfa756c9897a419f9ed73c8c5348c5f | approved |
 | delivery/v001 | delivery | v001 | sha256:45a5945cfd32f68df90a19dcd34ed1688de82d1d0ef94a48a86d06782f37aa70 | invalidated |
+| delivery/v002 | delivery | v002 | sha256:53f084194fca5a9c2f6d69aa05edfe3073753af087beabf0ca097b67cb3a2ced | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -313,3 +314,4 @@ Coverage: delivery v001 sha256:45a5945cfd32f68df90a19dcd34ed1688de82d1d0ef94a48a
 | 2026-12-01T19:13:51Z | slicing | delivery-approval | human:komy (product-owner) | delivery v001 frozen sha256:45a5945cfd32f68df90a19dcd34ed1688de82d1d0ef94a48a86d06782f37aa70; verify-handoff --delivery ok (67/67 requirements sliced) |
 | 2026-12-02T03:58:19Z | delivery-approval | slicing | delivery-slicer | delivery v001 approved by komy (product-owner,delivery-rep) against sha256:45a5945cfd32f68df90a19dcd34ed1688de82d1d0ef94a48a86d06782f37aa70; draft the Now-slice handoff packet |
 | 2026-12-02T06:48:36Z | slicing | slicing | delivery-slicer | gate 5 reopened by komy: Q-089 A: SLICE-001 allows one temporary, test-only waiting address on the hosted test copy for SPIKE-004 (VER-202); delivery v001 said no planner route on any copy; invalidated: delivery/v001 |
+| 2026-12-02T06:49:55Z | slicing | delivery-approval | human:komy (product-owner) | delivery v002 frozen sha256:53f084194fca5a9c2f6d69aa05edfe3073753af087beabf0ca097b67cb3a2ced (SLICE-001 test-only waiting address, Q-089 A) |

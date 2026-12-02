@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: delivery-approval
-Current-owner: human:komy (product-owner)
+Status: slicing
+Current-owner: delivery-slicer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: delivery v002 frozen sha256:53f084194fca5a9c2f6d69aa05edfe3073753af087beabf0ca097b67cb3a2ced (SLICE-001 test-only waiting address, Q-089 A) → next: human:komy (product-owner)
+Latest-handoff: delivery v002 approved by komy (product-owner,delivery-rep) against sha256:53f084194fca5a9c2f6d69aa05edfe3073753af087beabf0ca097b67cb3a2ced; draft the Now-slice handoff packet → next: delivery-slicer
 
 ## Profile
 Profile: sensitive
@@ -55,7 +55,7 @@ Agent-toolkit-commit: 2db06e7f2ed25721f86de3aa95561f166d9c67c8
 ## Baselines
 Current-requirements: v012
 Current-design: v002
-Current-delivery: v001
+Current-delivery: v002
 Current-handoff: none
 
 | Key | Type | Version | Hash | State |
@@ -75,7 +75,7 @@ Current-handoff: none
 | design/v001 | design | v001 | sha256:ed4bf5c52cac9713573aba242c6f912cd31710ed4c93b60133d090c3183691e4 | withdrawn |
 | design/v002 | design | v002 | sha256:7a77129f5231f24893b3b7e5516188bb4cfa756c9897a419f9ed73c8c5348c5f | approved |
 | delivery/v001 | delivery | v001 | sha256:45a5945cfd32f68df90a19dcd34ed1688de82d1d0ef94a48a86d06782f37aa70 | invalidated |
-| delivery/v002 | delivery | v002 | sha256:53f084194fca5a9c2f6d69aa05edfe3073753af087beabf0ca097b67cb3a2ced | candidate |
+| delivery/v002 | delivery | v002 | sha256:53f084194fca5a9c2f6d69aa05edfe3073753af087beabf0ca097b67cb3a2ced | approved |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -87,6 +87,7 @@ Current-handoff: none
 | design/v002 | sha256:7a77129f5231f24893b3b7e5516188bb4cfa756c9897a419f9ed73c8c5348c5f | komy | risk-owner | 2026-12-01T19:03:27Z | I approve design v002 sha256:7a77129f. The three points are confirmed. | user-turn:2026-12-01/I approve design v002 sha256:7a77129f. The three points are confirmed. | risk-owner: design v002 approved with residual risks RISK-001..RISK-015 and RISK-201..206, 208..213 accepted by komy in four groups; Q-082: only komy can act in production, the same day (RISK-213); these risks stay open and are watched through their VER checks; under sensitive_workflows=fail-closed the initiative cannot be handed to the building team until that setting changes |
 | design/v002 | sha256:7a77129f5231f24893b3b7e5516188bb4cfa756c9897a419f9ed73c8c5348c5f | komy | data-owner | 2026-12-01T19:03:58Z | As data-owner, I approve design v002 sha256:7a77129f. | user-turn:2026-12-01/As data-owner, I approve design v002 sha256:7a77129f. | data-owner: the data design of v002 is fixed: planner database with no backups (DEC-003), 31-day platform promise, Anthropic's standard 30-day keeping with the confirmed notice (DEC-011, Q-066), per-address counts in memory only (DEC-015), money ledger rows with random references (DEC-017), planner records in the main database kept 3 years (Q-083); changing the data design later redoes work built on it |
 | delivery/v001 | sha256:45a5945cfd32f68df90a19dcd34ed1688de82d1d0ef94a48a86d06782f37aa70 | komy | product-owner,delivery-rep | 2026-12-02T03:58:19Z | I approve delivery v001 sha256:45a5945c, Q-084 A. The plan is doable. | user-turn:2026-12-02/I approve delivery v001 sha256:45a5945c, Q-084 A. The plan is doable. Q-085 A, Q-086 A, Q-087 A, Q-088 A. | product-owner: the Now/Next/Later map v001 is fixed: SLICE-001 the two technical tests (Q-084 A), then SLICE-002..007 on test copies with made-up data, SLICE-008 launch; only the Now slice gets a packet; delivery-rep: komy confirms the slices are feasible (no estimates); Q-088 A means a small Gate 4 reopen of ADR-015 before the SLICE-004 packet, which will reopen this map for re-approval; under sensitive_workflows=fail-closed no packet can be authorized for the building team until that setting changes |
+| delivery/v002 | sha256:53f084194fca5a9c2f6d69aa05edfe3073753af087beabf0ca097b67cb3a2ced | komy | product-owner,delivery-rep | 2026-12-02T11:38:58Z | I approve delivery v002 sha256:53f08419. The plan is doable. | user-turn:2026-12-02/I approve delivery v002 sha256:53f08419. The plan is doable. | product-owner: delivery v002 fixes the map with SLICE-001's one temporary, test-only waiting address on the hosted test copy (Q-089 A); everything else as v001 (Q-084 A order); only the Now slice gets a packet; delivery-rep: komy confirms the slices are feasible (no estimates); the ADR-015 reopen (Q-088 A) before the SLICE-004 packet will reopen this map again; under sensitive_workflows=fail-closed no packet can be authorized for the building team |
 
 ## Questions
 | ID | Class | Gate | Question | Answer-owner | Resolution-owner | Due | State | Answer | Receipt |
@@ -242,7 +243,7 @@ Current-handoff: none
 | RISK-213 | risk-owner | accepted | komy | Accept RISK-208, RISK-209, RISK-210, RISK-212, RISK-213 | user-turn:2026-12-01/Accept RISK-208, RISK-209, RISK-210, RISK-212, RISK-213 | sha256:65ccc85f9839ab3dcad8658a5e9078149de3bb2ec9483077eefef465743da9bf |
 
 ## Coverage
-Coverage: delivery v001 sha256:45a5945cfd32f68df90a19dcd34ed1688de82d1d0ef94a48a86d06782f37aa70: stage=delivery nodes=149 outcomes=1 requirements=67 verified=67 sliced=67 tasks=0
+Coverage: delivery v002 sha256:53f084194fca5a9c2f6d69aa05edfe3073753af087beabf0ca097b67cb3a2ced: stage=delivery nodes=149 outcomes=1 requirements=67 verified=67 sliced=67 tasks=0
 
 ## Invalidations
 | When | From-gate | Impact | Invalidated | Reason | Human | Receipt |
@@ -315,3 +316,4 @@ Coverage: delivery v001 sha256:45a5945cfd32f68df90a19dcd34ed1688de82d1d0ef94a48a
 | 2026-12-02T03:58:19Z | delivery-approval | slicing | delivery-slicer | delivery v001 approved by komy (product-owner,delivery-rep) against sha256:45a5945cfd32f68df90a19dcd34ed1688de82d1d0ef94a48a86d06782f37aa70; draft the Now-slice handoff packet |
 | 2026-12-02T06:48:36Z | slicing | slicing | delivery-slicer | gate 5 reopened by komy: Q-089 A: SLICE-001 allows one temporary, test-only waiting address on the hosted test copy for SPIKE-004 (VER-202); delivery v001 said no planner route on any copy; invalidated: delivery/v001 |
 | 2026-12-02T06:49:55Z | slicing | delivery-approval | human:komy (product-owner) | delivery v002 frozen sha256:53f084194fca5a9c2f6d69aa05edfe3073753af087beabf0ca097b67cb3a2ced (SLICE-001 test-only waiting address, Q-089 A) |
+| 2026-12-02T11:38:58Z | delivery-approval | slicing | delivery-slicer | delivery v002 approved by komy (product-owner,delivery-rep) against sha256:53f084194fca5a9c2f6d69aa05edfe3073753af087beabf0ca097b67cb3a2ced; draft the Now-slice handoff packet |

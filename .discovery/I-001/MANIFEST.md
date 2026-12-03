@@ -68,9 +68,9 @@ Current-handoff: none
 ## Questions
 | ID | Class | Gate | Question | Answer-owner | Resolution-owner | Due | State | Answer | Receipt |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Q-001 | blocking | 1 | What kind of small clinics is the product for? | sponsor | lead | before framing | open | — | none |
-| Q-002 | blocking | 1 | Which market comes first: Qatar, Kenya, or both at once, and are both meant as launch markets? | sponsor | lead | before framing | open | — | none |
-| Q-003 | non-blocking | 1 | Does the requester have any connection to healthcare or nutrition, such as working in the field or knowing clinic owners? | sponsor | lead | before requirements | open | — | none |
+| Q-001 | blocking | 1 | What kind of small clinics is the product for? | sponsor | lead | before framing | answered | yes - small private nutrition clinics where a dietitian sees patients, kitchen side excluded | requester; user-turn:2026-12-03 yes, c, none |
+| Q-002 | blocking | 1 | Which market comes first: Qatar, Kenya, or both at once, and are both meant as launch markets? | sponsor | lead | before framing | answered | c - both Qatar and Kenya from day one | requester; user-turn:2026-12-03 yes, c, none |
+| Q-003 | non-blocking | 1 | Does the requester have any connection to healthcare or nutrition, such as working in the field or knowing clinic owners? | sponsor | lead | before requirements | answered | none | requester; user-turn:2026-12-03 yes, c, none |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |

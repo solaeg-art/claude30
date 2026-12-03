@@ -10,12 +10,12 @@
 Initiative: I-001
 Title: Farm planner, blog and academy add-on for Kenyan poultry farmers
 Created: 2026-11-27T17:52:59Z
-Status: ready
-Current-owner: lead
+Status: readiness-rework
+Current-owner: delivery-slicer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: handoff v003 approved by komy (product-owner) against sha256:0f1f9e6387fcdf9b719833b988ec3d1f1565c18e5167ea369a7bc3928bdb5925 → next: lead
+Latest-handoff: drift: base f044329 -> 3dfa2ac (TASK-002 merged); slicer to assess changed paths → next: delivery-slicer
 
 ## Profile
 Profile: standard
@@ -34,7 +34,7 @@ Policy-config-digest: sha256:70a1e411db96cd0912988eca4ddba1a4a3ce7e0ae677c6eb0ef
 
 ## Repository
 Execution-repository: /home/user/nakuru-poultry-platform
-Base-sha: f0443299d8a8e972d9ce48410899fe5c941e9dba
+Base-sha: 3dfa2acd7b642578d8f39ea7d7cf8d4eec757bf0
 Agent-toolkit-version: v1.0.2
 Agent-toolkit-commit: 2db06e7f2ed25721f86de3aa95561f166d9c67c8
 
@@ -77,7 +77,7 @@ Current-handoff: v003
 | delivery/v001 | delivery | v001 | sha256:d03d8e8a35b5337198727e222c585939166822309dd3f26b186a0a5b66d6e662 | approved |
 | handoff/v001 | handoff | v001 | sha256:2d165513ee0141ad50c2c3e4c001ab7db5bbb7dce8fe7f1ec3e79ad870bfe7d1 | withdrawn |
 | handoff/v002 | handoff | v002 | sha256:ba9b1fd432f9f817d54f71108e12a857deddb25a3d7c40786e70ba08617cb4d6 | invalidated |
-| handoff/v003 | handoff | v003 | sha256:0f1f9e6387fcdf9b719833b988ec3d1f1565c18e5167ea369a7bc3928bdb5925 | approved |
+| handoff/v003 | handoff | v003 | sha256:0f1f9e6387fcdf9b719833b988ec3d1f1565c18e5167ea369a7bc3928bdb5925 | invalidated |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -233,6 +233,7 @@ Coverage: handoff v003 sha256:0f1f9e6387fcdf9b719833b988ec3d1f1565c18e5167ea369a
 | 2026-11-29T22:00:24Z | handoff/v002 | sha256:ba9b1fd432f9f817d54f71108e12a857deddb25a3d7c40786e70ba08617cb4d6 | exported | commit=e7850060a22424c159dbb8f83b9b05284ca2d526 |
 | 2026-12-03T09:34:04Z | handoff/v002 | sha256:ba9b1fd432f9f817d54f71108e12a857deddb25a3d7c40786e70ba08617cb4d6 | rejected | route=readiness-rework; source=execution T-001 against exported commit e7850060a22424c159dbb8f83b9b05284ca2d526 (handoff v002 sha256:ba9b1fd432f9f817d54f71108e12a857deddb25a3d7c40786e70ba08617cb4d6); reason=Repository drift before execution planning of TASK-002: platform main moved caa931d -> f044329 (merge of TASK-001 work, commit c27e43b, kenya-poultry pull request 2); check-drift reports 6 changed paths, all TASK-001 in-scope files |
 | 2026-12-03T09:53:16Z | handoff/v003 | sha256:0f1f9e6387fcdf9b719833b988ec3d1f1565c18e5167ea369a7bc3928bdb5925 | exported | commit=e198883d3a9e4f7d087297917c0b2de54484dd26 |
+| 2026-12-03T18:18:03Z | handoff/v003 | sha256:0f1f9e6387fcdf9b719833b988ec3d1f1565c18e5167ea369a7bc3928bdb5925 | rejected | route=readiness-rework; source=execution T-002 against exported commit e198883 (handoff v003 sha256:0f1f9e6387fcdf9b719833b988ec3d1f1565c18e5167ea369a7bc3928bdb5925); reason=Repository drift before execution planning of TASK-003: platform main moved f044329 -> 3dfa2ac (merge of TASK-002 work, commit 3d34ae6, kenya-poultry pull request 3); check-drift reports 13 changed paths, all TASK-002 in-scope files |
 
 ## Transition log
 | When | From | To | Owner | Evidence |
@@ -284,3 +285,5 @@ Coverage: handoff v003 sha256:0f1f9e6387fcdf9b719833b988ec3d1f1565c18e5167ea369a
 | 2026-12-03T09:37:38Z | readiness-rework | readiness-review | independent-challenger | packet-only drift refresh: Base-sha f044329 (TASK-001 merged, review PASS, 290/290); slicer assessed no approved outcome, constraint or interface affected |
 | 2026-12-03T09:40:19Z | readiness-review | handoff-approval | human:komy (product-owner) | reviews/readiness-003.md READY; F-001..F-009 fixed, F-010 withdrawn/re-raised as F-012 (low); F-011 low |
 | 2026-12-03T09:53:06Z | handoff-approval | ready | lead | handoff v003 approved by komy (product-owner) against sha256:0f1f9e6387fcdf9b719833b988ec3d1f1565c18e5167ea369a7bc3928bdb5925 |
+| 2026-12-03T18:18:03Z | ready | handoff-rejected | lead | execution rejected handoff/v003: Repository drift before execution planning of TASK-003: platform main moved f044329 -> 3dfa2ac (merge of TASK-002 work, commit 3d34ae6, kenya-poultry pull request 3); check-drift reports 13 changed paths, all TASK-002 in-scope files (route readiness-rework) |
+| 2026-12-03T18:18:07Z | handoff-rejected | readiness-rework | delivery-slicer | drift: base f044329 -> 3dfa2ac (TASK-002 merged); slicer to assess changed paths |

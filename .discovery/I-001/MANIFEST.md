@@ -10,12 +10,12 @@
 Initiative: I-001
 Title: Farm planner, blog and academy add-on for Kenyan poultry farmers
 Created: 2026-11-27T17:52:59Z
-Status: ready
-Current-owner: lead
+Status: readiness-rework
+Current-owner: delivery-slicer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: handoff v002 approved by komy (product-owner) against sha256:ba9b1fd432f9f817d54f71108e12a857deddb25a3d7c40786e70ba08617cb4d6 → next: lead
+Latest-handoff: drift: base caa931d -> f044329 (TASK-001 merged); slicer to assess changed paths → next: delivery-slicer
 
 ## Profile
 Profile: standard
@@ -33,8 +33,8 @@ Policy-receipt: komy | user-turn:2026-11-27/1. Correct 2.the default as they are
 Policy-config-digest: sha256:70a1e411db96cd0912988eca4ddba1a4a3ce7e0ae677c6eb0efdeec98b0e5c76
 
 ## Repository
-Execution-repository: https://github.com/solaeg-art/kenya-poultry
-Base-sha: caa931d839459d1e98657627053669b0752766c0
+Execution-repository: /home/user/nakuru-poultry-platform
+Base-sha: f0443299d8a8e972d9ce48410899fe5c941e9dba
 Agent-toolkit-version: v1.0.2
 Agent-toolkit-commit: 2db06e7f2ed25721f86de3aa95561f166d9c67c8
 
@@ -76,7 +76,7 @@ Current-handoff: v002
 | design/v003 | design | v003 | sha256:0d95a6c3b953439bb873be0380f64ddd5790530945f4b8b408ab32ad391a817f | approved |
 | delivery/v001 | delivery | v001 | sha256:d03d8e8a35b5337198727e222c585939166822309dd3f26b186a0a5b66d6e662 | approved |
 | handoff/v001 | handoff | v001 | sha256:2d165513ee0141ad50c2c3e4c001ab7db5bbb7dce8fe7f1ec3e79ad870bfe7d1 | withdrawn |
-| handoff/v002 | handoff | v002 | sha256:ba9b1fd432f9f817d54f71108e12a857deddb25a3d7c40786e70ba08617cb4d6 | approved |
+| handoff/v002 | handoff | v002 | sha256:ba9b1fd432f9f817d54f71108e12a857deddb25a3d7c40786e70ba08617cb4d6 | invalidated |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -229,6 +229,7 @@ Coverage: handoff v002 sha256:ba9b1fd432f9f817d54f71108e12a857deddb25a3d7c40786e
 | When | Key | Hash | Event | Detail |
 | --- | --- | --- | --- | --- |
 | 2026-11-29T22:00:24Z | handoff/v002 | sha256:ba9b1fd432f9f817d54f71108e12a857deddb25a3d7c40786e70ba08617cb4d6 | exported | commit=e7850060a22424c159dbb8f83b9b05284ca2d526 |
+| 2026-12-03T09:34:04Z | handoff/v002 | sha256:ba9b1fd432f9f817d54f71108e12a857deddb25a3d7c40786e70ba08617cb4d6 | rejected | route=readiness-rework; source=execution T-001 against exported commit e7850060a22424c159dbb8f83b9b05284ca2d526 (handoff v002 sha256:ba9b1fd432f9f817d54f71108e12a857deddb25a3d7c40786e70ba08617cb4d6); reason=Repository drift before execution planning of TASK-002: platform main moved caa931d -> f044329 (merge of TASK-001 work, commit c27e43b, kenya-poultry pull request 2); check-drift reports 6 changed paths, all TASK-001 in-scope files |
 
 ## Transition log
 | When | From | To | Owner | Evidence |
@@ -275,3 +276,5 @@ Coverage: handoff v002 sha256:ba9b1fd432f9f817d54f71108e12a857deddb25a3d7c40786e
 | 2026-11-29T21:52:58Z | readiness-rework | readiness-review | independent-challenger | handoff v002 frozen sha256:ba9b1fd432f9f817d54f71108e12a857deddb25a3d7c40786e70ba08617cb4d6; readiness-001 findings addressed; Q-078..080 answered |
 | 2026-11-29T21:56:20Z | readiness-review | handoff-approval | human:komy (product-owner) | reviews/readiness-002.md READY; F-001..F-009 fixed; F-010 low carried |
 | 2026-11-29T22:00:11Z | handoff-approval | ready | lead | handoff v002 approved by komy (product-owner) against sha256:ba9b1fd432f9f817d54f71108e12a857deddb25a3d7c40786e70ba08617cb4d6 |
+| 2026-12-03T09:34:04Z | ready | handoff-rejected | lead | execution rejected handoff/v002: Repository drift before execution planning of TASK-002: platform main moved caa931d -> f044329 (merge of TASK-001 work, commit c27e43b, kenya-poultry pull request 2); check-drift reports 6 changed paths, all TASK-001 in-scope files (route readiness-rework) |
+| 2026-12-03T09:34:04Z | handoff-rejected | readiness-rework | delivery-slicer | drift: base caa931d -> f044329 (TASK-001 merged); slicer to assess changed paths |

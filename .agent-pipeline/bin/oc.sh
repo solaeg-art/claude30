@@ -264,7 +264,8 @@ oc_api() { "$TIMEOUT_BIN" 10 "$REPO_ROOT/.agent-pipeline/bin/oc-api.sh" "$@" --s
 # (default page size well under this project's total session count), but
 # newest-first ordering means a just-created session is always on this page.
 list_session_ids() {
-  oc_api GET /api/session --param limit=100 --param order=desc \
+  # OpenCode 1.19 lists `opencode run` sessions under /session, not /api/session.
+  oc_api GET /session \
     | grep -o '"id":"ses_[^"]*"' | cut -d'"' -f4
 }
 
@@ -284,7 +285,8 @@ resolve_new_session() {
 # picks by max(time.created) itself, client-side, over whatever came back.
 # Selecting by creation time avoids dependence on response ordering.
 latest_message_json() {
-  oc_api GET "/api/session/$1/message" --param order=desc --param limit=1 | python3 -c '
+  # OpenCode 1.19: run messages are under /session/<id>/message (/api/... is empty).
+  oc_api GET "/session/$1/message" | python3 -c '
 import json, sys
 try:
     d = json.load(sys.stdin)
@@ -423,7 +425,7 @@ USED_SESSION="$WATCH_SID"
 {
   TELEMETRY_DIR="$REPO_ROOT/.agent-pipeline/logs/$TASK_ID"
   if mkdir -p "$TELEMETRY_DIR" 2>/dev/null; then
-    "$TIMEOUT_BIN" 10 "$REPO_ROOT/.agent-pipeline/bin/oc-api.sh" GET "/api/session/${USED_SESSION:-none}" --server "$SERVER" 2>/dev/null | python3 -c '
+    "$TIMEOUT_BIN" 10 "$REPO_ROOT/.agent-pipeline/bin/oc-api.sh" GET "/session/${USED_SESSION:-none}" --server "$SERVER" 2>/dev/null | python3 -c '
 import json, sys, datetime
 extra = {}
 try:
@@ -480,7 +482,7 @@ if [ -n "$KILL_REASON" ] || [ "$STATUS" -eq 124 ]; then
   [ -n "$KILL_REASON" ] || KILL_REASON="ceiling"
   ABORT_SESSION="${WATCH_SID:-$USED_SESSION}"
   if [ -n "$ABORT_SESSION" ]; then
-    "$TIMEOUT_BIN" 10 "$REPO_ROOT/.agent-pipeline/bin/oc-api.sh" POST "/api/session/$ABORT_SESSION/interrupt" --server "$SERVER" >/dev/null 2>&1 || true
+    "$TIMEOUT_BIN" 10 "$REPO_ROOT/.agent-pipeline/bin/oc-api.sh" POST "/session/$ABORT_SESSION/abort" --server "$SERVER" >/dev/null 2>&1 || true
     ABORT_NOTE="Requested interruption of server-side session $ABORT_SESSION. Confirm the turn stopped before retrying."
   else
     ABORT_NOTE="No session id was known to abort. If this session gets reused, check it isn't still running server-side before sending the next message."

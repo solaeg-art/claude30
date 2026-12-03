@@ -232,6 +232,7 @@ Coverage: handoff v003 sha256:0f1f9e6387fcdf9b719833b988ec3d1f1565c18e5167ea369a
 | --- | --- | --- | --- | --- |
 | 2026-11-29T22:00:24Z | handoff/v002 | sha256:ba9b1fd432f9f817d54f71108e12a857deddb25a3d7c40786e70ba08617cb4d6 | exported | commit=e7850060a22424c159dbb8f83b9b05284ca2d526 |
 | 2026-12-03T09:34:04Z | handoff/v002 | sha256:ba9b1fd432f9f817d54f71108e12a857deddb25a3d7c40786e70ba08617cb4d6 | rejected | route=readiness-rework; source=execution T-001 against exported commit e7850060a22424c159dbb8f83b9b05284ca2d526 (handoff v002 sha256:ba9b1fd432f9f817d54f71108e12a857deddb25a3d7c40786e70ba08617cb4d6); reason=Repository drift before execution planning of TASK-002: platform main moved caa931d -> f044329 (merge of TASK-001 work, commit c27e43b, kenya-poultry pull request 2); check-drift reports 6 changed paths, all TASK-001 in-scope files |
+| 2026-12-03T09:53:16Z | handoff/v003 | sha256:0f1f9e6387fcdf9b719833b988ec3d1f1565c18e5167ea369a7bc3928bdb5925 | exported | commit=e198883d3a9e4f7d087297917c0b2de54484dd26 |
 
 ## Transition log
 | When | From | To | Owner | Evidence |

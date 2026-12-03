@@ -29,8 +29,8 @@ Allowed-providers: anthropic
 Prohibited-content: secrets,credentials,personal-data,payment-data,confidential-marked
 Redaction-rule: replace prohibited values with [REDACTED:<category>] before they reach model context or any artifact
 Compliance-frameworks: none
-Policy-receipt: none
-Policy-config-digest: none
+Policy-receipt: requester | user-turn:2026-12-03 agree
+Policy-config-digest: sha256:70a1e411db96cd0912988eca4ddba1a4a3ce7e0ae677c6eb0efdeec98b0e5c76
 
 ## Repository
 Execution-repository: unset
@@ -41,6 +41,12 @@ Agent-toolkit-commit: 2db06e7f2ed25721f86de3aa95561f166d9c67c8
 ## Capacities
 | Capacity | Human | Basis | Wording | Receipt |
 | --- | --- | --- | --- | --- |
+| sponsor | requester | Solo personal project, requester holds all six capacities after each was explained | I hold all six | user-turn:2026-12-03 I hold all six |
+| product-owner | requester | Solo personal project, requester holds all six capacities after each was explained | I hold all six | user-turn:2026-12-03 I hold all six |
+| architect | requester | Solo personal project, requester holds all six capacities after each was explained | I hold all six | user-turn:2026-12-03 I hold all six |
+| data-owner | requester | Solo personal project, requester holds all six capacities after each was explained | I hold all six | user-turn:2026-12-03 I hold all six |
+| risk-owner | requester | Solo personal project, requester holds all six capacities after each was explained | I hold all six | user-turn:2026-12-03 I hold all six |
+| delivery-rep | requester | Solo personal project, requester holds all six capacities after each was explained | I hold all six | user-turn:2026-12-03 I hold all six |
 
 ## Specialist consultations
 | Area | Required-by | Human specialist | Receipt |
@@ -62,6 +68,9 @@ Current-handoff: none
 ## Questions
 | ID | Class | Gate | Question | Answer-owner | Resolution-owner | Due | State | Answer | Receipt |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Q-001 | blocking | 1 | What kind of small clinics is the product for? | sponsor | lead | before framing | open | — | none |
+| Q-002 | blocking | 1 | Which market comes first: Qatar, Kenya, or both at once, and are both meant as launch markets? | sponsor | lead | before framing | open | — | none |
+| Q-003 | non-blocking | 1 | Does the requester have any connection to healthcare or nutrition, such as working in the field or knowing clinic owners? | sponsor | lead | before requirements | open | — | none |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |

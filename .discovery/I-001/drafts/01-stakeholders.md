@@ -8,10 +8,10 @@
 ## Stakeholder map
 | Stakeholder | Interest | Affected how | Consulted how | Represented by |
 | --- | --- | --- | --- | --- |
-| Requester | Holds every decision capacity; wants a worth-it verdict | Bears the cost, effort, and legal accountability of any build | Direct conversation with the lead (Q-001..Q-003, 2026-12-03) | requester |
-| Dietitians and nutritionists in small private clinics, Qatar | Would be the main daily users (Q-001, Q-002); licensed by MOPH (SRC-003) | Their record-keeping and planning work would change | not yet (PQ-05) | unassigned |
-| Dietitians and nutritionists in small private clinics, Kenya | Would be the main daily users (Q-001, Q-002); registered with KNDI (SRC-003) | Their record-keeping and planning work would change | not yet (PQ-05) | unassigned |
-| Clinic owners or managers, both countries | Would pay (confirmed restated idea); in Kenya also data controllers who must register with the ODPC (SRC-004) | New recurring cost; compliance duties for their own records | not yet (PQ-05) | unassigned |
+| Requester | Holds every decision capacity; wants a worth-it verdict, mainly for learning, spending at most USD 1,000 before deciding (Q-004) | Bears the cost, effort, and legal accountability of any build | Direct conversation with the lead (Q-001..Q-007, 2026-12-03) | requester |
+| Dietitians and nutritionists in small private clinics, Qatar | Would be the main daily users (Q-001, Q-002); licensed by MOPH (SRC-003) | Their record-keeping and planning work would change | not before the verdict: sponsor cannot arrange conversations (Q-007); desk research only | unassigned |
+| Dietitians and nutritionists in small private clinics, Kenya | Would be the main daily users (Q-001, Q-002); registered with KNDI (SRC-003) | Their record-keeping and planning work would change | not before the verdict: sponsor cannot arrange conversations (Q-007); desk research only | unassigned |
+| Clinic owners or managers, both countries | Would pay (confirmed restated idea); in Kenya also data controllers who must register with the ODPC (SRC-004) | New recurring cost; compliance duties for their own records | not before the verdict: sponsor cannot arrange conversations (Q-007); desk research only | unassigned |
 | Clinic front-desk or admin staff | unknown whether they would use it (PQ-08); SRC-003 assumes some clinics have one, unmeasured | Possibly booking, invoicing, or record handling | not yet | unassigned |
 | Clinic patients (data subjects) | Their health and nutrition records would be held; health data is a protected category in both countries (SRC-004) | Privacy exposure; possible direct use (PQ-08); possible harm from wrong advice (PQ-07) | not yet | unassigned |
 | Parents or guardians of child patients | unknown whether this group exists in target clinics (PQ-09); children's data is a special category in Qatar (SRC-004) | Would act for the patient | not yet | unassigned |
@@ -68,11 +68,13 @@ field, each traced to where the term comes from.
 | GCC | Gulf Cooperation Council: six Gulf states, Qatar among them | AI summary |
 | Profile / sensitive trigger | Review depth (routine, standard, sensitive) / an objective feature, such as health data, that forces sensitive | SYSTEM.md |
 | Worth-it verdict | The sponsor's recorded go or no-go decision on building | requester (confirmed restated idea) |
+| Local angle | What would set the product apart: local language, local foods and local payments, rather than a lower price | requester (Q-005) |
+| Desk research | Finding facts from published sources only, without talking to clinics; gives lower confidence | requester (Q-007); SRC-002, SRC-003 |
 
 ## Source register
 | Source | Title | Type | Date | Confidence | Notes |
 | --- | --- | --- | --- | --- | --- |
-| Requester | Confirmed restated idea and answers Q-001..Q-003 | interview | 2026-12-03 | high | Recorded in MANIFEST with receipts; states intent, not market facts |
+| Requester | Confirmed restated idea, answers Q-001..Q-007, and profile decision | interview | 2026-12-03 | high | Recorded in MANIFEST with receipts; states intent, not market facts |
 | AI summary | Third-party AI summary of Menu Logistics benefits, pasted by the requester | document | unknown | low | Origin and incentives unknown; its four benefit claims were checked by SRC-001 and remain unverified; never cited as evidence |
 | SRC-001 | Menu Logistics Clinical Dietetic Workbench: offer, audience, price, deployment, outcome claims | web | retrieved 2026-12-03 | low | Primary pages not reachable; search excerpts only; outcome claims are vendor advocacy; company founding facts conflict |
 | SRC-002 | Competitor scan: small-clinic dietitian software, prices, languages, Qatar and Kenya availability | web | retrieved 2026-12-03 | medium | Prices conflict between aggregators; review sites earn from vendors; absence of local competitors is an absence-of-results finding |

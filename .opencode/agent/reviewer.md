@@ -12,6 +12,10 @@ permission:
   write: deny
   patch: deny
   read: allow
+  # T-002 only (owner-approved 2026-12-03); remove at task close.
+  external_directory:
+    "/home/user/nakuru-poultry-platform/**": allow
+    "/home/user/nakuru-poultry-platform": allow
   glob: allow
   grep: allow
   list: allow
@@ -34,6 +38,10 @@ permission:
     "grep *": allow
     "ls *": allow
     "find *": allow
+    "git -C /home/user/nakuru-poultry-platform status*": allow
+    "git -C /home/user/nakuru-poultry-platform diff*": allow
+    "git -C /home/user/nakuru-poultry-platform log*": allow
+    "git -C /home/user/nakuru-poultry-platform show*": allow
 ---
 
 You are reviewer. Read project guidance and `.agent-pipeline/roles/reviewer.md`.

@@ -14,6 +14,7 @@ permission:
   read: allow
   # T-002 only (owner-approved 2026-12-03); remove at task close.
   external_directory:
+    "*": deny
     "/home/user/nakuru-poultry-platform/**": allow
     "/home/user/nakuru-poultry-platform": allow
   glob: allow

@@ -59,6 +59,7 @@ permission:
   read: allow
   # T-002 only (owner-approved 2026-12-03); remove at task close.
   external_directory:
+    "*": deny
     "/home/user/nakuru-poultry-platform/**": allow
     "/home/user/nakuru-poultry-platform": allow
     "/home/user/bin/*": allow
@@ -76,7 +77,7 @@ permission:
   # fresh runtime, including refused actions; --auto needs separate consent.
   # Guardrails, not filesystem isolation. See toolkit docs/PERMISSIONS.md.
   shell:
-    "*": ask
+    "*": deny
     "node *": allow
     "npm test*": allow
     "npm run *": allow

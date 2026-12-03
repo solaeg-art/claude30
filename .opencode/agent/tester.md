@@ -7,6 +7,7 @@ permission:
   read: allow
   # T-002 only (owner-approved 2026-12-03); remove at task close.
   external_directory:
+    "*": deny
     "/home/user/nakuru-poultry-platform/**": allow
     "/home/user/nakuru-poultry-platform": allow
     "/home/user/bin/*": allow
@@ -33,7 +34,7 @@ permission:
   # source writes in a fresh runtime. Shell/install scripts bypass edit scope;
   # use disposable environments. Logging is not filesystem isolation.
   shell:
-    "*": ask
+    "*": deny
     "node *": allow
     "npm test*": allow
     "npm run test*": allow

@@ -10,12 +10,12 @@
 Initiative: I-001
 Title: Farm planner, blog and academy add-on for Kenyan poultry farmers
 Created: 2026-11-27T17:52:59Z
-Status: readiness-rework
-Current-owner: delivery-slicer
+Status: readiness-review
+Current-owner: independent-challenger
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: drift: base caa931d -> f044329 (TASK-001 merged); slicer to assess changed paths → next: delivery-slicer
+Latest-handoff: packet-only drift refresh: Base-sha f044329 (TASK-001 merged, review PASS, 290/290); slicer assessed no approved outcome, constraint or interface affected → next: independent-challenger
 
 ## Profile
 Profile: standard
@@ -77,6 +77,7 @@ Current-handoff: v002
 | delivery/v001 | delivery | v001 | sha256:d03d8e8a35b5337198727e222c585939166822309dd3f26b186a0a5b66d6e662 | approved |
 | handoff/v001 | handoff | v001 | sha256:2d165513ee0141ad50c2c3e4c001ab7db5bbb7dce8fe7f1ec3e79ad870bfe7d1 | withdrawn |
 | handoff/v002 | handoff | v002 | sha256:ba9b1fd432f9f817d54f71108e12a857deddb25a3d7c40786e70ba08617cb4d6 | invalidated |
+| handoff/v003 | handoff | v003 | sha256:0f1f9e6387fcdf9b719833b988ec3d1f1565c18e5167ea369a7bc3928bdb5925 | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -278,3 +279,4 @@ Coverage: handoff v002 sha256:ba9b1fd432f9f817d54f71108e12a857deddb25a3d7c40786e
 | 2026-11-29T22:00:11Z | handoff-approval | ready | lead | handoff v002 approved by komy (product-owner) against sha256:ba9b1fd432f9f817d54f71108e12a857deddb25a3d7c40786e70ba08617cb4d6 |
 | 2026-12-03T09:34:04Z | ready | handoff-rejected | lead | execution rejected handoff/v002: Repository drift before execution planning of TASK-002: platform main moved caa931d -> f044329 (merge of TASK-001 work, commit c27e43b, kenya-poultry pull request 2); check-drift reports 6 changed paths, all TASK-001 in-scope files (route readiness-rework) |
 | 2026-12-03T09:34:04Z | handoff-rejected | readiness-rework | delivery-slicer | drift: base caa931d -> f044329 (TASK-001 merged); slicer to assess changed paths |
+| 2026-12-03T09:37:38Z | readiness-rework | readiness-review | independent-challenger | packet-only drift refresh: Base-sha f044329 (TASK-001 merged, review PASS, 290/290); slicer assessed no approved outcome, constraint or interface affected |

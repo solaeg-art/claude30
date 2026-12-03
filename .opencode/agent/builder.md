@@ -4,40 +4,10 @@ mode: primary
 model: opencode-go/glm-5.3-flash
 temperature: 0.1
 permission:
-  # T-001 only (owner-approved 2026-12-03); remove at task close.
-  edit:
-    "*": allow
-    "../nakuru-poultry-platform/**": deny
-    "../nakuru-poultry-platform/apps/content/__init__.py": allow
-    "../nakuru-poultry-platform/apps/content/urls.py": allow
-    "../nakuru-poultry-platform/apps/content/views.py": allow
-    "../nakuru-poultry-platform/templates/content/reader_layout.html": allow
-    "../nakuru-poultry-platform/config/urls.py": allow
-    "../nakuru-poultry-platform/tests/test_content_reader_cookies.py": allow
-  write:
-    "*": allow
-    "../nakuru-poultry-platform/**": deny
-    "../nakuru-poultry-platform/apps/content/__init__.py": allow
-    "../nakuru-poultry-platform/apps/content/urls.py": allow
-    "../nakuru-poultry-platform/apps/content/views.py": allow
-    "../nakuru-poultry-platform/templates/content/reader_layout.html": allow
-    "../nakuru-poultry-platform/config/urls.py": allow
-    "../nakuru-poultry-platform/tests/test_content_reader_cookies.py": allow
-  patch:
-    "*": allow
-    "../nakuru-poultry-platform/**": deny
-    "../nakuru-poultry-platform/apps/content/__init__.py": allow
-    "../nakuru-poultry-platform/apps/content/urls.py": allow
-    "../nakuru-poultry-platform/apps/content/views.py": allow
-    "../nakuru-poultry-platform/templates/content/reader_layout.html": allow
-    "../nakuru-poultry-platform/config/urls.py": allow
-    "../nakuru-poultry-platform/tests/test_content_reader_cookies.py": allow
+  edit: allow
+  write: allow
+  patch: allow
   read: allow
-  # T-001 only (owner-approved 2026-12-03); remove at task close.
-  external_directory:
-    "/home/user/nakuru-poultry-platform/**": allow
-    "/home/user/nakuru-poultry-platform": allow
-    "/home/user/bin/*": allow
   glob: allow
   grep: allow
   list: allow
@@ -67,11 +37,6 @@ permission:
     "git diff*": allow
     "git log*": allow
     "git show*": allow
-    "/home/user/bin/nakuru-test*": allow
-    "git -C /home/user/nakuru-poultry-platform status*": allow
-    "git -C /home/user/nakuru-poultry-platform diff*": allow
-    "git -C /home/user/nakuru-poultry-platform log*": allow
-    "git -C /home/user/nakuru-poultry-platform show*": allow
     "rm -rf /*": deny
     "sudo *": deny
     "curl *": deny

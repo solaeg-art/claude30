@@ -43,7 +43,7 @@
 # permissions or enable --auto automatically after a timeout.
 # Live deny enforcement is UNVERIFIED for every generated role/version, with
 # or without --auto. Verify the exact generated file in a fresh runtime:
-#   opencode api GET /api/agent --server <url> --param directory=<repo-root>
+#   .agent-pipeline/bin/oc-api.sh GET /api/agent --server <url> --param directory=<repo-root>
 # Inspect resolved rules and attempt safe allowed/disallowed actions in a
 # disposable project. Cached configuration and altered scratch copies are not
 # evidence. Permission blocks are guardrails, not a hard sandbox boundary.
@@ -67,7 +67,7 @@
 # A progressing run is left alone until the absolute ceiling.
 #
 # Transcript output may be buffered; it is not a reliable idle signal.
-# Poll through authenticated `opencode api`, and reverify message fingerprints
+# Poll through authenticated oc-api.sh, and reverify message fingerprints
 # and completion markers after runtime upgrades. See docs/OC-TIMEOUT-WATCHDOG.md
 # in the toolkit checkout for the current contract and manual checks.
 #
@@ -222,7 +222,7 @@ fi
 # avoid. This also validates OPENCODE_PASSWORD — v2 answers 200 with the web
 # UI's HTML on a bare `curl "$SERVER"` regardless of auth, so a plain
 # reachability probe alone would not have caught a missing/wrong password.
-if ! "$TIMEOUT_BIN" 10 opencode api GET /api/session --server "$SERVER" --param limit=1 >/dev/null 2>&1; then
+if ! "$TIMEOUT_BIN" 10 "$REPO_ROOT/.agent-pipeline/bin/oc-api.sh" GET /api/session --server "$SERVER" --param limit=1 >/dev/null 2>&1; then
   die "no opencode server (or bad OPENCODE_PASSWORD) at $SERVER — start one with:
      OPENCODE_PASSWORD=\"\$(cat .agent-pipeline/.oc-password)\" opencode serve --port 4096
      (or run .agent-pipeline/bin/team.sh, which starts it in pane 1 with the password wired up)"
@@ -256,9 +256,9 @@ AUTO_ARGS=()
 # md5 of stdin, portable across macOS (`md5`) and Linux (`md5sum`).
 _md5() { if command -v md5 >/dev/null 2>&1; then md5 -q; else md5sum | cut -d' ' -f1; fi; }
 
-# `opencode api` uses the exported authentication context. Bound every poll so
+# oc-api.sh uses the exported authentication context. Bound every poll so
 # an unresponsive API cannot wedge the watchdog itself.
-oc_api() { "$TIMEOUT_BIN" 10 opencode api "$@" --server "$SERVER" 2>/dev/null; }
+oc_api() { "$TIMEOUT_BIN" 10 "$REPO_ROOT/.agent-pipeline/bin/oc-api.sh" "$@" --server "$SERVER" 2>/dev/null; }
 
 # Every current session id, newest first (empty on any error). v2 paginates
 # (default page size well under this project's total session count), but
@@ -336,7 +336,7 @@ set +e
 # the watchdog itself enforces the real OC_TIMEOUT ceiling below.
 printf '%s' "$PROMPT" | "$TIMEOUT_BIN" "$((CEIL_SECS + 300))" \
   opencode run \
-    --server "$SERVER" \
+    --attach "$SERVER" \
     --agent "$AGENT" \
     --model "$MODEL" \
     ${SESSION_ARGS[@]+"${SESSION_ARGS[@]}"} \
@@ -392,6 +392,26 @@ set -e
 cat "$RAW_TMP" >&3
 exec 3>&-
 
+# OpenCode 1.19 can exit 0 after the provider refused the request (for
+# example a model blocked by the account's region setting): the only sign is
+# an {"type":"error"} event in the stream. Never report that as success.
+if [ "$STATUS" -eq 0 ] && [ -z "$KILL_REASON" ]; then
+  RUN_ERROR="$(python3 -c '
+import json, sys
+for line in open(sys.argv[1]):
+    try: e = json.loads(line)
+    except ValueError: continue
+    if isinstance(e, dict) and e.get("type") == "error":
+        err = e.get("error") or {}
+        msg = (err.get("data") or {}).get("message") or err.get("name") or "unknown error"
+        print(msg); break
+' "$RAW_TMP" 2>/dev/null || true)"
+  if [ -n "$RUN_ERROR" ]; then
+    printf '%s\n' "oc.sh: the model run reported an error: $RUN_ERROR" >&2
+    STATUS=1
+  fi
+fi
+
 # Report the session id actually used, whatever the outcome, so the caller can
 # persist it and continue the same session on the next call for this task/role. The
 # watchdog resolves it even for a fresh run; fall back to the raw stream.
@@ -403,7 +423,7 @@ USED_SESSION="$WATCH_SID"
 {
   TELEMETRY_DIR="$REPO_ROOT/.agent-pipeline/logs/$TASK_ID"
   if mkdir -p "$TELEMETRY_DIR" 2>/dev/null; then
-    "$TIMEOUT_BIN" 10 opencode api GET "/api/session/${USED_SESSION:-none}" --server "$SERVER" 2>/dev/null | python3 -c '
+    "$TIMEOUT_BIN" 10 "$REPO_ROOT/.agent-pipeline/bin/oc-api.sh" GET "/api/session/${USED_SESSION:-none}" --server "$SERVER" 2>/dev/null | python3 -c '
 import json, sys, datetime
 extra = {}
 try:
@@ -460,7 +480,7 @@ if [ -n "$KILL_REASON" ] || [ "$STATUS" -eq 124 ]; then
   [ -n "$KILL_REASON" ] || KILL_REASON="ceiling"
   ABORT_SESSION="${WATCH_SID:-$USED_SESSION}"
   if [ -n "$ABORT_SESSION" ]; then
-    "$TIMEOUT_BIN" 10 opencode api POST "/api/session/$ABORT_SESSION/interrupt" --server "$SERVER" >/dev/null 2>&1 || true
+    "$TIMEOUT_BIN" 10 "$REPO_ROOT/.agent-pipeline/bin/oc-api.sh" POST "/api/session/$ABORT_SESSION/interrupt" --server "$SERVER" >/dev/null 2>&1 || true
     ABORT_NOTE="Requested interruption of server-side session $ABORT_SESSION. Confirm the turn stopped before retrying."
   else
     ABORT_NOTE="No session id was known to abort. If this session gets reused, check it isn't still running server-side before sending the next message."
@@ -489,7 +509,7 @@ oc.sh: ABORTED — $WHY (agent=$AGENT model=$MODEL)
   $HINT
 
   Reproduce interactively to watch it run:
-    opencode run --server $SERVER --agent $AGENT --model $MODEL "<prompt>"
+    opencode run --attach $SERVER --agent $AGENT --model $MODEL "<prompt>"
 
 MSG
   exit 124

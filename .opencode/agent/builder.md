@@ -37,7 +37,7 @@ permission:
   external_directory:
     "/home/user/nakuru-poultry-platform/**": allow
     "/home/user/nakuru-poultry-platform": allow
-    "/home/user/bin/nakuru-test": allow
+    "/home/user/bin/*": allow
   glob: allow
   grep: allow
   list: allow

@@ -22,7 +22,7 @@ Profile: sensitive
 Profile-triggers: regulated-data,customer-data,compliance,security-privacy
 Profile-rationale: Product would store patient health and nutrition records under Qatar and Kenya health-data rules
 Profile-receipt: requester | user-turn:2026-12-03 5: sensitive then yes
-Framing-receipt: none
+Framing-receipt: requester | confirm | user-turn:2026-12-03 confirm
 
 ## Data handling policy
 Allowed-providers: anthropic

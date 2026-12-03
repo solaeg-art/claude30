@@ -5,12 +5,8 @@ model: opencode-go/deepseek-v4.1-flash
 temperature: 0.1
 permission:
   read: allow
-  # T-002 only (owner-approved 2026-12-03); remove at task close.
-  external_directory:
-    "*": deny
-    "/home/user/nakuru-poultry-platform/**": allow
-    "/home/user/nakuru-poultry-platform": allow
-    "/home/user/bin/*": allow
+  # Unlisted outside folders are refused (deny, not ask: an unanswered ask ends a run).
+  external_directory: deny
   glob: allow
   grep: allow
   list: allow
@@ -48,11 +44,6 @@ permission:
     "ls *": allow
     "find *": allow
     "mkdir *": allow
-    "/home/user/bin/nakuru-test*": allow
-    "git -C /home/user/nakuru-poultry-platform status*": allow
-    "git -C /home/user/nakuru-poultry-platform diff*": allow
-    "git -C /home/user/nakuru-poultry-platform log*": allow
-    "git -C /home/user/nakuru-poultry-platform show*": allow
     "sudo *": deny
     "rm -rf /*": deny
 ---

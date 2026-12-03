@@ -4,65 +4,12 @@ mode: primary
 model: opencode-go/glm-5.3-flash
 temperature: 0.1
 permission:
-  # T-002 only (owner-approved 2026-12-03); remove at task close.
-  edit:
-    "*": allow
-    "../nakuru-poultry-platform/**": deny
-    "../nakuru-poultry-platform/config/settings/base.py": allow
-    "../nakuru-poultry-platform/config/urls.py": allow
-    "../nakuru-poultry-platform/apps/content/models.py": allow
-    "../nakuru-poultry-platform/apps/content/migrations/__init__.py": allow
-    "../nakuru-poultry-platform/apps/content/migrations/0001_initial.py": allow
-    "../nakuru-poultry-platform/apps/content/render.py": allow
-    "../nakuru-poultry-platform/apps/content/services.py": allow
-    "../nakuru-poultry-platform/apps/content/backoffice.py": allow
-    "../nakuru-poultry-platform/apps/content/backoffice_urls.py": allow
-    "../nakuru-poultry-platform/templates/content/preview.html": allow
-    "../nakuru-poultry-platform/templates/content/item_form.html": allow
-    "../nakuru-poultry-platform/templates/content/item_list.html": allow
-    "../nakuru-poultry-platform/tests/test_content_backoffice.py": allow
-    "../nakuru-poultry-platform/tests/test_content_render.py": allow
-  write:
-    "*": allow
-    "../nakuru-poultry-platform/**": deny
-    "../nakuru-poultry-platform/config/settings/base.py": allow
-    "../nakuru-poultry-platform/config/urls.py": allow
-    "../nakuru-poultry-platform/apps/content/models.py": allow
-    "../nakuru-poultry-platform/apps/content/migrations/__init__.py": allow
-    "../nakuru-poultry-platform/apps/content/migrations/0001_initial.py": allow
-    "../nakuru-poultry-platform/apps/content/render.py": allow
-    "../nakuru-poultry-platform/apps/content/services.py": allow
-    "../nakuru-poultry-platform/apps/content/backoffice.py": allow
-    "../nakuru-poultry-platform/apps/content/backoffice_urls.py": allow
-    "../nakuru-poultry-platform/templates/content/preview.html": allow
-    "../nakuru-poultry-platform/templates/content/item_form.html": allow
-    "../nakuru-poultry-platform/templates/content/item_list.html": allow
-    "../nakuru-poultry-platform/tests/test_content_backoffice.py": allow
-    "../nakuru-poultry-platform/tests/test_content_render.py": allow
-  patch:
-    "*": allow
-    "../nakuru-poultry-platform/**": deny
-    "../nakuru-poultry-platform/config/settings/base.py": allow
-    "../nakuru-poultry-platform/config/urls.py": allow
-    "../nakuru-poultry-platform/apps/content/models.py": allow
-    "../nakuru-poultry-platform/apps/content/migrations/__init__.py": allow
-    "../nakuru-poultry-platform/apps/content/migrations/0001_initial.py": allow
-    "../nakuru-poultry-platform/apps/content/render.py": allow
-    "../nakuru-poultry-platform/apps/content/services.py": allow
-    "../nakuru-poultry-platform/apps/content/backoffice.py": allow
-    "../nakuru-poultry-platform/apps/content/backoffice_urls.py": allow
-    "../nakuru-poultry-platform/templates/content/preview.html": allow
-    "../nakuru-poultry-platform/templates/content/item_form.html": allow
-    "../nakuru-poultry-platform/templates/content/item_list.html": allow
-    "../nakuru-poultry-platform/tests/test_content_backoffice.py": allow
-    "../nakuru-poultry-platform/tests/test_content_render.py": allow
+  edit: allow
+  write: allow
+  patch: allow
   read: allow
-  # T-002 only (owner-approved 2026-12-03); remove at task close.
-  external_directory:
-    "*": deny
-    "/home/user/nakuru-poultry-platform/**": allow
-    "/home/user/nakuru-poultry-platform": allow
-    "/home/user/bin/*": allow
+  # Unlisted outside folders are refused (deny, not ask: an unanswered ask ends a run).
+  external_directory: deny
   glob: allow
   grep: allow
   list: allow
@@ -92,11 +39,6 @@ permission:
     "git diff*": allow
     "git log*": allow
     "git show*": allow
-    "/home/user/bin/nakuru-test*": allow
-    "git -C /home/user/nakuru-poultry-platform status*": allow
-    "git -C /home/user/nakuru-poultry-platform diff*": allow
-    "git -C /home/user/nakuru-poultry-platform log*": allow
-    "git -C /home/user/nakuru-poultry-platform show*": allow
     "rm -rf /*": deny
     "sudo *": deny
     "curl *": deny

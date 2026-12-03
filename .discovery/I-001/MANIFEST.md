@@ -18,10 +18,10 @@ Blocked-on: none
 Latest-handoff: Requester confirmed the restated idea on 2026-12-03: clinics pay, goal is a worth-it verdict → next: business-analyst
 
 ## Profile
-Profile: unset
-Profile-triggers: unset
-Profile-rationale: unset
-Profile-receipt: none
+Profile: sensitive
+Profile-triggers: regulated-data,customer-data,compliance,security-privacy
+Profile-rationale: Product would store patient health and nutrition records under Qatar and Kenya health-data rules
+Profile-receipt: requester | user-turn:2026-12-03 5: sensitive then yes
 Framing-receipt: none
 
 ## Data handling policy
@@ -71,10 +71,10 @@ Current-handoff: none
 | Q-001 | blocking | 1 | What kind of small clinics is the product for? | sponsor | lead | before framing | answered | yes - small private nutrition clinics where a dietitian sees patients, kitchen side excluded | requester; user-turn:2026-12-03 yes, c, none |
 | Q-002 | blocking | 1 | Which market comes first: Qatar, Kenya, or both at once, and are both meant as launch markets? | sponsor | lead | before framing | answered | c - both Qatar and Kenya from day one | requester; user-turn:2026-12-03 yes, c, none |
 | Q-003 | non-blocking | 1 | Does the requester have any connection to healthcare or nutrition, such as working in the field or knowing clinic owners? | sponsor | lead | before requirements | answered | none | requester; user-turn:2026-12-03 yes, c, none |
-| Q-004 | blocking | 1 | What would make this worth it to you, how sure do the facts need to be, and what is the most money and time you will spend before deciding? | sponsor | lead | before framing | open | — | none |
-| Q-005 | blocking | 1 | Existing tools already cost about USD 19 to 69 a month. Is cheaper and simpler still the idea, or is the real angle local language, local foods, or local payments such as M-Pesa? | sponsor | lead | before framing | open | — | none |
-| Q-006 | blocking | 1 | By when is the verdict needed, and does anything make now the right time or waiting costly? | sponsor | lead | before framing | open | — | none |
-| Q-007 | blocking | 2 | Can the sponsor arrange short conversations with a few clinic owners or dietitians in Qatar and in Kenya before the verdict? | sponsor | lead | before requirements approval | open | — | none |
+| Q-004 | blocking | 1 | What would make this worth it to you, how sure do the facts need to be, and what is the most money and time you will spend before deciding? | sponsor | lead | before framing | answered | mainly learning, max USD 1,000 spent before deciding (confirmed with yes) | requester; user-turn:2026-12-03 1: mainly learning, max 1,000 then yes |
+| Q-005 | blocking | 1 | Existing tools already cost about USD 19 to 69 a month. Is cheaper and simpler still the idea, or is the real angle local language, local foods, or local payments such as M-Pesa? | sponsor | lead | before framing | answered | local - angle is local language, local foods and local payments, not price (confirmed with yes) | requester; user-turn:2026-12-03 2: local then yes |
+| Q-006 | blocking | 1 | By when is the verdict needed, and does anything make now the right time or waiting costly? | sponsor | lead | before framing | answered | no deadline (confirmed with yes) | requester; user-turn:2026-12-03 3: no deadline then yes |
+| Q-007 | blocking | 2 | Can the sponsor arrange short conversations with a few clinic owners or dietitians in Qatar and in Kenya before the verdict? | sponsor | lead | before requirements approval | answered | no - cannot arrange clinic conversations, accepts lower confidence from desk research (confirmed with yes) | requester; user-turn:2026-12-03 4: no then yes |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |

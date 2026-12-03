@@ -10,12 +10,12 @@
 Initiative: I-001
 Title: Small-clinic nutrition software: is a simpler Menu Logistics-style product worth building?
 Created: 2026-12-03T10:25:22Z
-Status: discovery
-Current-owner: business-analyst
+Status: cancelled
+Current-owner: lead
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: Requester confirmed the restated idea on 2026-12-03: clinics pay, goal is a worth-it verdict → next: business-analyst
+Latest-handoff: Sponsor verdict no-go for now, option A. Reasons: small market, established competitors at USD 19-69 a month, health-data compliance cost in Qatar and Kenya far above the USD 1,000 limit, local angle unproven without clinic conversations. Evidence SRC-001 to SRC-004 kept — requester: "a" [user-turn:2026-12-03 a] → next: lead
 
 ## Profile
 Profile: sensitive
@@ -103,3 +103,4 @@ Coverage: not computed
 | When | From | To | Owner | Evidence |
 | --- | --- | --- | --- | --- |
 | 2026-12-03T10:25:28Z | intake | discovery | business-analyst | Requester confirmed the restated idea on 2026-12-03: clinics pay, goal is a worth-it verdict |
+| 2026-12-03T18:24:18Z | discovery | cancelled | lead | Sponsor verdict no-go for now, option A. Reasons: small market, established competitors at USD 19-69 a month, health-data compliance cost in Qatar and Kenya far above the USD 1,000 limit, local angle unproven without clinic conversations. Evidence SRC-001 to SRC-004 kept — requester: "a" [user-turn:2026-12-03 a] |

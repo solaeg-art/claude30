@@ -10,12 +10,12 @@
 Initiative: I-001
 Title: Farm planner, blog and academy add-on for Kenyan poultry farmers
 Created: 2026-11-27T17:52:59Z
-Status: delivery-approval
-Current-owner: human:komy (product-owner)
+Status: slicing
+Current-owner: delivery-slicer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: delivery v002 bookkeeping only: RISK-201 node (accepted cosmetic two-line Sign in) linked from SLICE-001, Not-applicable on SLICE-003/006/007/009; no other change; frozen sha256:35bb9e81b40c659d2133cd31d721ce1fe1bcd492e6c4c972b33ac21c0cf1e8bf → next: human:komy (product-owner)
+Latest-handoff: delivery v002 approved by komy (delivery-rep) against sha256:35bb9e81b40c659d2133cd31d721ce1fe1bcd492e6c4c972b33ac21c0cf1e8bf; draft the Now-slice handoff packet → next: delivery-slicer
 
 ## Profile
 Profile: standard
@@ -55,7 +55,7 @@ Agent-toolkit-commit: 2db06e7f2ed25721f86de3aa95561f166d9c67c8
 ## Baselines
 Current-requirements: v011
 Current-design: v003
-Current-delivery: v001
+Current-delivery: v002
 Current-handoff: v010
 
 | Key | Type | Version | Hash | State |
@@ -86,7 +86,7 @@ Current-handoff: v010
 | handoff/v009 | handoff | v009 | sha256:f218af34495cf9039691c559e62a8d12e35a4c0f54606eea1fb23096b95991c5 | withdrawn |
 | handoff/v010 | handoff | v010 | sha256:c40e9afd43eb21841f2abe0273a15b7903b70dda328191dddb390c124308fd03 | invalidated |
 | handoff/v011 | handoff | v011 | sha256:e93b6306962b11c9dc73514b993764e39f9ee0e76bf049c4fd5cc7d448e112c5 | withdrawn |
-| delivery/v002 | delivery | v002 | sha256:35bb9e81b40c659d2133cd31d721ce1fe1bcd492e6c4c972b33ac21c0cf1e8bf | candidate |
+| delivery/v002 | delivery | v002 | sha256:35bb9e81b40c659d2133cd31d721ce1fe1bcd492e6c4c972b33ac21c0cf1e8bf | approved |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -103,6 +103,7 @@ Current-handoff: v010
 | handoff/v007 | sha256:284dc06bfb8d4ce4c8df796e72fa1ff2dfd3b6515c0fe14fbadd8b178ee68fd4 | komy | product-owner | 2026-12-04T06:15:24Z | I approve handoff v007 sha256:284dc06bfb8d4ce4c8df796e72fa1ff2dfd3b6515c0fe14fbadd8b178ee68fd4 | user-turn:2026-12-04/I approve handoff v007 sha256:284dc06b | product-owner: execution may build TASK-005 against base 8c0c05b; outcomes, criteria and scope of TASK-005 and TASK-006 as in handoff v007 |
 | handoff/v010 | sha256:c40e9afd43eb21841f2abe0273a15b7903b70dda328191dddb390c124308fd03 | komy | product-owner | 2026-12-04T07:41:34Z | I approve handoff v010 sha256:c40e9afd43eb21841f2abe0273a15b7903b70dda328191dddb390c124308fd03 | user-turn:2026-12-04/I approve handoff v010 sha256:c40e9afd43eb21841f2abe0273a15b7903b70dda328191dddb390c124308fd03 | product-owner: fixes execution packet v010 at Base-sha ddabe5b for the remaining Now-slice tasks TASK-008 (front-page top bar fits 320px and up, spacing and sizes only, owner sees Sign in size before merge) then TASK-006 (release checks); residual risk: SLICE-001 may not fully close until SLICE-002 if the tablet run needs an internet-reachable copy; reversible: each task lands as a separate pull request; a later change to platform main or to requirements/design invalidates this packet |
 | delivery/v002 | sha256:35bb9e81b40c659d2133cd31d721ce1fe1bcd492e6c4c972b33ac21c0cf1e8bf | komy | product-owner | 2026-12-04T08:50:03Z | I approve delivery v002 sha256:35bb9e81b40c659d2133cd31d721ce1fe1bcd492e6c4c972b33ac21c0cf1e8bf. Accept RISK-201 | user-turn:2026-12-04/I approve delivery v002 sha256:35bb9e81b40c659d2133cd31d721ce1fe1bcd492e6c4c972b33ac21c0cf1e8bf. Accept RISK-201 | product-owner: fixes delivery map v002 (v001 plus RISK-201 linked from SLICE-001 and Not-applicable on SLICE-003/006/007/009); residual risk: RISK-201 accepted separately; reversible: a later map revision; a later change to requirements or design invalidates this map |
+| delivery/v002 | sha256:35bb9e81b40c659d2133cd31d721ce1fe1bcd492e6c4c972b33ac21c0cf1e8bf | komy | delivery-rep | 2026-12-04T08:52:28Z | I approve delivery v002 sha256:35bb9e81b40c659d2133cd31d721ce1fe1bcd492e6c4c972b33ac21c0cf1e8bf as delivery representative. The plan is doable | user-turn:2026-12-04/I approve delivery v002 sha256:35bb9e81b40c659d2133cd31d721ce1fe1bcd492e6c4c972b33ac21c0cf1e8bf as delivery representative. The plan is doable | delivery-rep: confirms delivery map v002 (unchanged slices plus RISK-201 bookkeeping) is doable; residual risk: RISK-201 accepted; reversible: a later map revision; a later change to requirements or design invalidates this map |
 
 ## Questions
 | ID | Class | Gate | Question | Answer-owner | Resolution-owner | Due | State | Answer | Receipt |
@@ -237,7 +238,7 @@ Current-handoff: v010
 | RISK-201 | risk-owner | accepted | komy | I approve delivery v002 sha256:35bb9e81b40c659d2133cd31d721ce1fe1bcd492e6c4c972b33ac21c0cf1e8bf. Accept RISK-201 | user-turn:2026-12-04/I approve delivery v002 sha256:35bb9e81b40c659d2133cd31d721ce1fe1bcd492e6c4c972b33ac21c0cf1e8bf. Accept RISK-201 | sha256:13d9a07f1d5ab2bae8cb71aa478ecfd6cd62badc9c452c184a7690751543d95b |
 
 ## Coverage
-Coverage: handoff v010 sha256:c40e9afd43eb21841f2abe0273a15b7903b70dda328191dddb390c124308fd03: stage=handoff nodes=130 outcomes=1 requirements=60 verified=60 sliced=60 tasks=8
+Coverage: delivery v002 sha256:35bb9e81b40c659d2133cd31d721ce1fe1bcd492e6c4c972b33ac21c0cf1e8bf: stage=delivery nodes=123 outcomes=1 requirements=61 verified=61 sliced=61 tasks=0
 
 ## Invalidations
 | When | From-gate | Impact | Invalidated | Reason | Human | Receipt |
@@ -349,3 +350,4 @@ Coverage: handoff v010 sha256:c40e9afd43eb21841f2abe0273a15b7903b70dda328191dddb
 | 2026-12-04T08:43:27Z | handoff-approval | readiness-rework | delivery-slicer | Owner sent handoff v011 back for bookkeeping only (readiness-011 F-023): define the accepted cosmetic residual (Sign in on two lines at 421-427 and 860-870px at Base-sha 0fcc222) as a RISK node with Acceptance-owner risk-owner so komy can accept it by id; nothing else changes. — komy: "Yes, add the risk number (Recommended)" [user-turn:2026-12-04/Yes, add the risk number (Recommended)] |
 | 2026-12-04T08:45:51Z | readiness-rework | slicing | delivery-slicer | gate 5 reopened by komy: Bookkeeping only (readiness-011 F-023): link new gate-6 RISK-201 (accepted cosmetic two-line Sign in at 421-427 and 860-870px) from SLICE-001 and record Not-applicable on SLICE-003, -006, -007, -009 so the residual can be accepted by id; no other map change; invalidated: delivery/v001 handoff/v010 |
 | 2026-12-04T08:47:31Z | slicing | delivery-approval | human:komy (product-owner) | delivery v002 bookkeeping only: RISK-201 node (accepted cosmetic two-line Sign in) linked from SLICE-001, Not-applicable on SLICE-003/006/007/009; no other change; frozen sha256:35bb9e81b40c659d2133cd31d721ce1fe1bcd492e6c4c972b33ac21c0cf1e8bf |
+| 2026-12-04T08:52:28Z | delivery-approval | slicing | delivery-slicer | delivery v002 approved by komy (delivery-rep) against sha256:35bb9e81b40c659d2133cd31d721ce1fe1bcd492e6c4c972b33ac21c0cf1e8bf; draft the Now-slice handoff packet |

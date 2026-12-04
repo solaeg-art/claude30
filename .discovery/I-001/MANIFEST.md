@@ -10,12 +10,12 @@
 Initiative: I-001
 Title: Farm planner, blog and academy add-on for Kenyan poultry farmers
 Created: 2026-11-27T17:52:59Z
-Status: handoff-approval
-Current-owner: human:komy (product-owner)
+Status: ready
+Current-owner: lead
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: reviews/readiness-007.md READY (0 new findings; F-018 withdrawn) → next: human:komy (product-owner)
+Latest-handoff: handoff v007 approved by komy (product-owner) against sha256:284dc06bfb8d4ce4c8df796e72fa1ff2dfd3b6515c0fe14fbadd8b178ee68fd4 → next: lead
 
 ## Profile
 Profile: standard
@@ -56,7 +56,7 @@ Agent-toolkit-commit: 2db06e7f2ed25721f86de3aa95561f166d9c67c8
 Current-requirements: v011
 Current-design: v003
 Current-delivery: v001
-Current-handoff: v006
+Current-handoff: v007
 
 | Key | Type | Version | Hash | State |
 | --- | --- | --- | --- | --- |
@@ -81,7 +81,7 @@ Current-handoff: v006
 | handoff/v004 | handoff | v004 | sha256:1a90204bf71eca0a9cda3611ec6dbe5db1f92b4e675f44d91cf2abcde0be6c0b | invalidated |
 | handoff/v005 | handoff | v005 | sha256:fb435cb011c157d0995d2f392322c249b851e0c08ef9eb9499cb1776d8998512 | invalidated |
 | handoff/v006 | handoff | v006 | sha256:84c4693d6fe95917fa0dc52e7c2d2c05ca50c6fbf8d7239853e41ceccac8e938 | invalidated |
-| handoff/v007 | handoff | v007 | sha256:284dc06bfb8d4ce4c8df796e72fa1ff2dfd3b6515c0fe14fbadd8b178ee68fd4 | candidate |
+| handoff/v007 | handoff | v007 | sha256:284dc06bfb8d4ce4c8df796e72fa1ff2dfd3b6515c0fe14fbadd8b178ee68fd4 | approved |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -95,6 +95,7 @@ Current-handoff: v006
 | handoff/v004 | sha256:1a90204bf71eca0a9cda3611ec6dbe5db1f92b4e675f44d91cf2abcde0be6c0b | komy | product-owner | 2026-12-03T18:24:19Z | I approve handoff v004 sha256:1a90204bf71eca0a9cda3611ec6dbe5db1f92b4e675f44d91cf2abcde0be6c0b | user-turn:2026-12-03/I approve handoff v004 sha256:1a90204b | product-owner: execution may plan TASK-003 against base 3dfa2ac; outcomes, criteria and scope of TASK-003..006 unchanged from v003; F-013 and F-014 left open as low, non-blocking |
 | handoff/v005 | sha256:fb435cb011c157d0995d2f392322c249b851e0c08ef9eb9499cb1776d8998512 | komy | product-owner | 2026-12-04T01:38:07Z | I approve handoff v005 sha256:fb435cb011c157d0995d2f392322c249b851e0c08ef9eb9499cb1776d8998512 | user-turn:2026-12-04/I approve handoff v005 sha256:fb435cb0 | product-owner: execution may plan TASK-004 against base 8012592; outcomes, criteria and scope of TASK-004..006 unchanged from v004; F-015, F-016 and F-017 left open as low, non-blocking |
 | handoff/v006 | sha256:84c4693d6fe95917fa0dc52e7c2d2c05ca50c6fbf8d7239853e41ceccac8e938 | komy | product-owner | 2026-12-04T05:31:54Z | I approve handoff v006 sha256:84c4693d6fe95917fa0dc52e7c2d2c05ca50c6fbf8d7239853e41ceccac8e938 | user-turn:2026-12-04/I approve handoff v006 sha256:84c4693d | product-owner: execution may plan TASK-005 or TASK-007 against base 9f211cd; outcomes, criteria and scope of TASK-005, TASK-006 and TASK-007 as in handoff v006; F-018 (flaky-test allowance vs 'zero failures') left for task planning |
+| handoff/v007 | sha256:284dc06bfb8d4ce4c8df796e72fa1ff2dfd3b6515c0fe14fbadd8b178ee68fd4 | komy | product-owner | 2026-12-04T06:15:24Z | I approve handoff v007 sha256:284dc06bfb8d4ce4c8df796e72fa1ff2dfd3b6515c0fe14fbadd8b178ee68fd4 | user-turn:2026-12-04/I approve handoff v007 sha256:284dc06b | product-owner: execution may build TASK-005 against base 8c0c05b; outcomes, criteria and scope of TASK-005 and TASK-006 as in handoff v007 |
 
 ## Questions
 | ID | Class | Gate | Question | Answer-owner | Resolution-owner | Due | State | Answer | Receipt |
@@ -228,7 +229,7 @@ Current-handoff: v006
 | RISK-017 | risk-owner | accepted | komy | Accept RISK-001, RISK-002, RISK-003, RISK-004, RISK-006, RISK-008, RISK-009, RISK-011, RISK-012, RISK-013, RISK-015, RISK-016, RISK-017 | user-turn:2026-11-29/Accept RISK-001, RISK-002, RISK-003, RISK-004, RISK-006, RISK-008, RISK-009, RISK-011, RISK-012, RISK-013, RISK-015, RISK-016, RISK-017 | sha256:cef727d4381d57f52c202b1293f96d83096fae7d07f8361f38b53483b7311156 |
 
 ## Coverage
-Coverage: handoff v006 sha256:84c4693d6fe95917fa0dc52e7c2d2c05ca50c6fbf8d7239853e41ceccac8e938: stage=handoff nodes=129 outcomes=1 requirements=60 verified=60 sliced=60 tasks=7
+Coverage: handoff v007 sha256:284dc06bfb8d4ce4c8df796e72fa1ff2dfd3b6515c0fe14fbadd8b178ee68fd4: stage=handoff nodes=129 outcomes=1 requirements=60 verified=60 sliced=60 tasks=7
 
 ## Invalidations
 | When | From-gate | Impact | Invalidated | Reason | Human | Receipt |
@@ -317,3 +318,4 @@ Coverage: handoff v006 sha256:84c4693d6fe95917fa0dc52e7c2d2c05ca50c6fbf8d7239853
 | 2026-12-04T06:08:55Z | handoff-rejected | readiness-rework | delivery-slicer | drift: base 9f211cd -> 8c0c05b (TASK-007 merged); slicer to assess changed paths |
 | 2026-12-04T06:13:06Z | readiness-rework | readiness-review | independent-challenger | packet-only drift refresh: Base-sha 8c0c05b (TASK-007 merged, review PASS, 364/364, CI passed); slicer assessed no approved outcome, constraint or interface affected |
 | 2026-12-04T06:14:56Z | readiness-review | handoff-approval | human:komy (product-owner) | reviews/readiness-007.md READY (0 new findings; F-018 withdrawn) |
+| 2026-12-04T06:15:24Z | handoff-approval | ready | lead | handoff v007 approved by komy (product-owner) against sha256:284dc06bfb8d4ce4c8df796e72fa1ff2dfd3b6515c0fe14fbadd8b178ee68fd4 |

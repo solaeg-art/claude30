@@ -10,12 +10,12 @@
 Initiative: I-001
 Title: Farm planner, blog and academy add-on for Kenyan poultry farmers
 Created: 2026-11-27T17:52:59Z
-Status: handoff-approval
-Current-owner: human:komy (product-owner)
+Status: ready-with-accepted-risks
+Current-owner: lead
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: reviews/readiness-015.md READY WITH ACCEPTED RISKS (F-024 fixed; F-025 medium: receipt text for RISK-110/111 shortened, komy's own message did contain the Accept words, to be restated at handoff approval; F-026 low carried to execution: TASK-010 not done until AC4 passes on a build with both tasks) → next: human:komy (product-owner)
+Latest-handoff: handoff v015 approved by komy (product-owner,risk-owner) against sha256:f5785fde0f49282fefcd7dd84debdb3ba6067577e0526c85a094480cf65b4fe1 → next: lead
 
 ## Profile
 Profile: standard
@@ -56,7 +56,7 @@ Agent-toolkit-commit: 2db06e7f2ed25721f86de3aa95561f166d9c67c8
 Current-requirements: v017
 Current-design: v008
 Current-delivery: v004
-Current-handoff: v013
+Current-handoff: v015
 
 | Key | Type | Version | Hash | State |
 | --- | --- | --- | --- | --- |
@@ -103,7 +103,7 @@ Current-handoff: v013
 | design/v007 | design | v007 | sha256:8fe4046a1a9e660348cde9f9a6ce910fdd8c08d70de733ba1ced85e2c1adc0cb | withdrawn |
 | design/v008 | design | v008 | sha256:e8fba84262f885d8de1bd919b65b6e6f5336dc189c9cc12712c932f405a5ad03 | approved |
 | delivery/v004 | delivery | v004 | sha256:701c8af45d4460d3d69c7fb3fd3848c01d42a5e7ba24db3b1e5470d328424d21 | approved |
-| handoff/v015 | handoff | v015 | sha256:f5785fde0f49282fefcd7dd84debdb3ba6067577e0526c85a094480cf65b4fe1 | candidate |
+| handoff/v015 | handoff | v015 | sha256:f5785fde0f49282fefcd7dd84debdb3ba6067577e0526c85a094480cf65b4fe1 | approved |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -129,6 +129,7 @@ Current-handoff: v013
 | requirements/v017 | sha256:dadaef86f87ffa1ed02f386fc4929e2fc80b8f21eaae9cb8d9adc7654c969259 | komy | product-owner | 2026-12-04T12:38:22Z | I approve requirements v017 sha256:dadaef86 | user-turn:2026-12-04/I approve requirements v017 sha256:dadaef86 | product-owner: requirements v017 (CON-001 exception: shared signed-in top bar and menu may change so pages fit 320/768 px; pre-initiative menu items and labels kept; every signed-in page no worse than caa931d8; 1280 px unchanged) become the base; design, delivery and handoff are reworked against them and come back for approval |
 | design/v008 | sha256:e8fba84262f885d8de1bd919b65b6e6f5336dc189c9cc12712c932f405a5ad03 | komy | architect,risk-owner | 2026-12-04T13:13:24Z | I approve design v008 sha256:e8fba842. Accept RISK-101, RISK-102, RISK-103, RISK-104, RISK-105, RISK-108, RISK-109, RISK-110, RISK-111 | user-turn:2026-12-04/I approve design v008 sha256:e8fba842 | architect: design v008 becomes the fixed design baseline (ADR-014 top bar/menu, switch-over width at least ~1143 px with a scrollbar and at most 1280, labels on one line); delivery slicing restarts against it; changes remain reversible by a new design version, and any later design change invalidates delivery and handoff built on v008; risk-owner: RISK-101..105, 108..111 accepted as residual (incl. RISK-110 unsampled page, RISK-111 wide-screen overhang ~51/30 px with a build stop if larger); a change to any accepted risk's wording needs re-acceptance |
 | delivery/v004 | sha256:701c8af45d4460d3d69c7fb3fd3848c01d42a5e7ba24db3b1e5470d328424d21 | komy | product-owner,delivery-rep | 2026-12-04T13:17:43Z | I approve delivery v004 sha256:701c8af4 as product owner and delivery representative. The plan is doable | user-turn:2026-12-04/I approve delivery v004 sha256:701c8af4 as product owner and delivery representative. The plan is doable | product-owner: delivery v004 (SLICE-001 now includes the small-screen top bar/menu task before the T-008 AC2 re-run; exact overhang limits 51/30/0 px with stop to product-owner; later slices unchanged) becomes the base for the execution packet; a later change invalidates the packet; delivery-rep: the plan is doable |
+| handoff/v015 | sha256:f5785fde0f49282fefcd7dd84debdb3ba6067577e0526c85a094480cf65b4fe1 | komy | product-owner,risk-owner | 2026-12-04T13:27:32Z | I approve handoff v015 sha256:f5785fde as product owner and risk owner. Accept RISK-110 and RISK-111 with the 51, 30, 0 and 0 pixel limits | user-turn:2026-12-04/I approve handoff v015 sha256:f5785fde as product owner and risk owner. Accept RISK-110 and RISK-111 with the 51, 30, 0 and 0 pixel limits | product-owner: handoff v015 (SLICE-001; TASK-009 top bar/menu per ADR-014, TASK-010 phone cards, then T-008 AC2 re-run; exact overhang limits komy 51, helper 30, supplier 0, pickup 0 px with stop to product-owner) is released to the building team; a later change invalidates it; risk-owner: proceeds with residual risks RISK-001, 002, 003, 006, 007, 008, 015, 109, 110, 111, 201 accepted (RISK-110 and RISK-111 restated in komy's own words, readiness-015 F-025) |
 
 ## Questions
 | ID | Class | Gate | Question | Answer-owner | Resolution-owner | Due | State | Answer | Receipt |
@@ -276,7 +277,7 @@ Current-handoff: v013
 | RISK-111 | risk-owner | accepted | komy | I approve handoff v015 sha256:f5785fde as product owner and risk owner. Accept RISK-110 and RISK-111 with the 51, 30, 0 and 0 pixel limits | user-turn:2026-12-04/I approve handoff v015 sha256:f5785fde as product owner and risk owner. Accept RISK-110 and RISK-111 with the 51, 30, 0 and 0 pixel limits | sha256:5beeca78e1ab554ec910c44123a58e118a4e142cd0323ca99639f89ef39613bf |
 
 ## Coverage
-Coverage: delivery v004 sha256:701c8af45d4460d3d69c7fb3fd3848c01d42a5e7ba24db3b1e5470d328424d21: stage=delivery nodes=128 outcomes=1 requirements=63 verified=63 sliced=63 tasks=0
+Coverage: handoff v015 sha256:f5785fde0f49282fefcd7dd84debdb3ba6067577e0526c85a094480cf65b4fe1: stage=handoff nodes=138 outcomes=1 requirements=63 verified=63 sliced=63 tasks=10
 
 ## Invalidations
 | When | From-gate | Impact | Invalidated | Reason | Human | Receipt |
@@ -443,3 +444,4 @@ Coverage: delivery v004 sha256:701c8af45d4460d3d69c7fb3fd3848c01d42a5e7ba24db3b1
 | 2026-12-04T13:17:43Z | delivery-approval | slicing | delivery-slicer | delivery v004 approved by komy (product-owner,delivery-rep) against sha256:701c8af45d4460d3d69c7fb3fd3848c01d42a5e7ba24db3b1e5470d328424d21; draft the Now-slice handoff packet |
 | 2026-12-04T13:22:27Z | slicing | readiness-review | independent-challenger | handoff v015 frozen sha256:f5785fde0f49282fefcd7dd84debdb3ba6067577e0526c85a094480cf65b4fe1 against delivery v004 (TASK-009 top bar/menu, TASK-010 phone cards; F-024 route (a)) |
 | 2026-12-04T13:25:22Z | readiness-review | handoff-approval | human:komy (product-owner) | reviews/readiness-015.md READY WITH ACCEPTED RISKS (F-024 fixed; F-025 medium: receipt text for RISK-110/111 shortened, komy's own message did contain the Accept words, to be restated at handoff approval; F-026 low carried to execution: TASK-010 not done until AC4 passes on a build with both tasks) |
+| 2026-12-04T13:27:32Z | handoff-approval | ready-with-accepted-risks | lead | handoff v015 approved by komy (product-owner,risk-owner) against sha256:f5785fde0f49282fefcd7dd84debdb3ba6067577e0526c85a094480cf65b4fe1 |

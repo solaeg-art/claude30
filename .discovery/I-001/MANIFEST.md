@@ -10,12 +10,12 @@
 Initiative: I-001
 Title: Farm planner, blog and academy add-on for Kenyan poultry farmers
 Created: 2026-11-27T17:52:59Z
-Status: ready-with-accepted-risks
-Current-owner: lead
+Status: readiness-rework
+Current-owner: delivery-slicer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: handoff v013 approved by komy (product-owner,risk-owner) against sha256:150dc20337abd8a671e192c77e44625c748126937c4dccab9d3813dac8cfb60a → next: lead
+Latest-handoff: packet-only: TASK-006 AC2 failure at 320/768 px needs a fix task in SLICE-001 (owner Q-085, Q-086); requirements v013, design v005, delivery v003 unchanged → next: delivery-slicer
 
 ## Profile
 Profile: standard
@@ -93,7 +93,7 @@ Current-handoff: v013
 | design/v004 | design | v004 | sha256:a0d4097fbde3915aeea5ad4634d4e75ea1d8a976b412501aab6232b72efd2e44 | withdrawn |
 | design/v005 | design | v005 | sha256:e95817690f947b04a3841044f389e67ed4021d639223ddbbb793a1696f19e3e2 | approved |
 | delivery/v003 | delivery | v003 | sha256:5d1ba6c224ab006ef14fc4e8011c898f1b34be9af01895a976ff3e1df66a334d | approved |
-| handoff/v013 | handoff | v013 | sha256:150dc20337abd8a671e192c77e44625c748126937c4dccab9d3813dac8cfb60a | approved |
+| handoff/v013 | handoff | v013 | sha256:150dc20337abd8a671e192c77e44625c748126937c4dccab9d3813dac8cfb60a | invalidated |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -204,6 +204,8 @@ Current-handoff: v013
 | Q-082 | non-blocking | 2 | Should the automated browser run for NFR-002/VER-007 check both a phone-sized and a computer-sized screen? | product-owner | business-analyst | Gate 2 approval | answered | Phone and computer (Recommended): test at a small phone width (320 pixels) and at a normal computer width | komy; user-turn:2026-12-04/Screen sizes: Phone and computer (Recommended) |
 | Q-083 | non-blocking | 2 | Read-back: VER-007 becomes an automated browser test by the building team's tester, with no hand check by komy. Correct? | product-owner | business-analyst | Gate 2 approval | answered | Yes, that's right | komy; user-turn:2026-12-04/Who checks: Yes, that's right |
 | Q-084 | non-blocking | 2 | Which screen widths should the automated browser run for NFR-002/VER-007 test (reviewer F-058, F-059: no tablet width; 1280 unconfirmed)? | product-owner | business-analyst | Gate 2 approval | answered | Phone, tablet, computer (Recommended): 320 pixels (small phone), 768 pixels (tablet) and 1280 pixels (normal computer) | komy; user-turn:2026-12-04/Test sizes: Phone, tablet, computer (Recommended) |
+| Q-085 | non-blocking | 6 | How may the fix for the signed-in top bar/main menu overflow at 768 px (and Sign out at 320 px) change the layout? | product-owner | delivery-slicer | handoff approval | answered | Bottom menu on tablets too (Recommended): use the existing phone-style bottom menu on tablet-sized screens as well, and tighten the phone top bar so Sign out fits; computers keep today's top menu | komy; user-turn:2026-12-04/Menu fix: Bottom menu on tablets too (Recommended) |
+| Q-086 | non-blocking | 6 | How may the fix for the content back-office written-items list on phones change it? | product-owner | delivery-slicer | handoff approval | answered | Stack as cards on phones (Recommended): on small screens each article shows as a card with its details and links underneath each other, so nothing needs sideways swiping | komy; user-turn:2026-12-04/Article list: Stack as cards on phones (Recommended) |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |
@@ -282,6 +284,7 @@ Coverage: handoff v013 sha256:150dc20337abd8a671e192c77e44625c748126937c4dccab9d
 | 2026-12-04T08:33:23Z | handoff/v010 | sha256:c40e9afd43eb21841f2abe0273a15b7903b70dda328191dddb390c124308fd03 | rejected | route=readiness-rework; source=execution T-007 against exported handoff v010 sha256:c40e9afd43eb21841f2abe0273a15b7903b70dda328191dddb390c124308fd03; reason=Repository drift before execution planning of TASK-006: platform main moved ddabe5b -> 0fcc222 (merge of TASK-008 work, commit 9f7a07a, kenya-poultry pull request 8) |
 | 2026-12-04T09:06:38Z | handoff/v012 | sha256:55c96d310f9b4cdbeedbf751366664d37a5a498a790066dc458079059064a865 | exported | commit=624e08b6818f3919b19f440d94402b7a0784ce27 |
 | 2026-12-04T11:25:05Z | handoff/v013 | sha256:150dc20337abd8a671e192c77e44625c748126937c4dccab9d3813dac8cfb60a | exported | commit=627329a6e4f5ff095db6aa0a278e75c9d903f6a2 |
+| 2026-12-04T12:05:37Z | handoff/v013 | sha256:150dc20337abd8a671e192c77e44625c748126937c4dccab9d3813dac8cfb60a | rejected | route=readiness-rework; source=execution T-008 runs 2-3 against exported handoff v013 sha256:150dc20337abd8a671e192c77e44625c748126937c4dccab9d3813dac8cfb60a; reason=TASK-006 AC2 (VER-007) automated run failed at 320 and 768 px: the shared signed-in top bar/main menu overflows the screen on every back-office page (S4), and the content back-office written-items table puts Approve and preview links past the screen on phones; reader, front and sign-in pages fit; 1280 px passes all steps. Owner: find all then fix; menu: bottom menu on tablets too; article list: stack as cards on phones |
 
 ## Transition log
 | When | From | To | Owner | Evidence |
@@ -393,3 +396,5 @@ Coverage: handoff v013 sha256:150dc20337abd8a671e192c77e44625c748126937c4dccab9d
 | 2026-12-04T11:22:25Z | slicing | readiness-review | independent-challenger | handoff v013 frozen sha256:150dc20337abd8a671e192c77e44625c748126937c4dccab9d3813dac8cfb60a against requirements v013, design v005, delivery v003; TASK-006 AC2 now the tester's automated VER-007 run |
 | 2026-12-04T11:24:11Z | readiness-review | handoff-approval | human:komy (product-owner) | reviews/readiness-013.md READY WITH ACCEPTED RISKS on handoff v013 sha256:150dc20337abd8a671e192c77e44625c748126937c4dccab9d3813dac8cfb60a |
 | 2026-12-04T11:24:42Z | handoff-approval | ready-with-accepted-risks | lead | handoff v013 approved by komy (product-owner,risk-owner) against sha256:150dc20337abd8a671e192c77e44625c748126937c4dccab9d3813dac8cfb60a |
+| 2026-12-04T12:05:37Z | ready-with-accepted-risks | handoff-rejected | lead | execution rejected handoff/v013: TASK-006 AC2 (VER-007) automated run failed at 320 and 768 px: the shared signed-in top bar/main menu overflows the screen on every back-office page (S4), and the content back-office written-items table puts Approve and preview links past the screen on phones; reader, front and sign-in pages fit; 1280 px passes all steps. Owner: find all then fix; menu: bottom menu on tablets too; article list: stack as cards on phones (route readiness-rework) |
+| 2026-12-04T12:05:52Z | handoff-rejected | readiness-rework | delivery-slicer | packet-only: TASK-006 AC2 failure at 320/768 px needs a fix task in SLICE-001 (owner Q-085, Q-086); requirements v013, design v005, delivery v003 unchanged |

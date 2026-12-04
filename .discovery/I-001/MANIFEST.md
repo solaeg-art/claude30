@@ -10,12 +10,12 @@
 Initiative: I-001
 Title: Farm planner, blog and academy add-on for Kenyan poultry farmers
 Created: 2026-11-27T17:52:59Z
-Status: design-review
-Current-owner: architecture-reviewer
+Status: design-rework
+Current-owner: system-designer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: design v007 frozen sha256:8fe4046a1a9e660348cde9f9a6ce910fdd8c08d70de733ba1ced85e2c1adc0cb → next: architecture-reviewer
+Latest-handoff: reviews/design-007.md CHANGES_REQUESTED (F-032) → next: system-designer
 
 ## Profile
 Profile: standard
@@ -427,3 +427,4 @@ Coverage: requirements v017 sha256:dadaef86f87ffa1ed02f386fc4929e2fc80b8f21eaae9
 | 2026-12-04T12:42:32Z | designing | design-review | architecture-reviewer | design v006 frozen sha256:349a7e22b6301daa4a4203edf6101ac00d2e160515dda861a1f553f6eda30488 against requirements v017 (ADR-014 top bar/menu per Q-085; RISK-110; DEC-013 decided) |
 | 2026-12-04T12:45:54Z | design-review | design-rework | system-designer | reviews/design-006.md CHANGES_REQUESTED (F-030, F-031) |
 | 2026-12-04T12:56:15Z | design-rework | design-review | architecture-reviewer | design v007 frozen sha256:8fe4046a1a9e660348cde9f9a6ce910fdd8c08d70de733ba1ced85e2c1adc0cb |
+| 2026-12-04T12:58:46Z | design-review | design-rework | system-designer | reviews/design-007.md CHANGES_REQUESTED (F-032) |

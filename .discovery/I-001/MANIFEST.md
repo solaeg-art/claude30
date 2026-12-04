@@ -10,12 +10,12 @@
 Initiative: I-001
 Title: Farm planner, blog and academy add-on for Kenyan poultry farmers
 Created: 2026-11-27T17:52:59Z
-Status: design-approval
-Current-owner: human:komy (architect)
+Status: design-approved
+Current-owner: delivery-slicer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: reviews/design-005.md PASS on v005 sha256:e95817690f947b04a3841044f389e67ed4021d639223ddbbb793a1696f19e3e2 → next: human:komy (architect)
+Latest-handoff: design v005 approved by komy (architect,risk-owner) against sha256:e95817690f947b04a3841044f389e67ed4021d639223ddbbb793a1696f19e3e2 → next: delivery-slicer
 
 ## Profile
 Profile: standard
@@ -54,7 +54,7 @@ Agent-toolkit-commit: 2db06e7f2ed25721f86de3aa95561f166d9c67c8
 
 ## Baselines
 Current-requirements: v013
-Current-design: v003
+Current-design: v005
 Current-delivery: v002
 Current-handoff: v012
 
@@ -91,7 +91,7 @@ Current-handoff: v012
 | requirements/v012 | requirements | v012 | sha256:ebf1fd9f198e3b1499b113974903271a9e5c15ee50c69acef634c724d908db57 | withdrawn |
 | requirements/v013 | requirements | v013 | sha256:5aec079482ec69934926563f217348bce2f571e1dc8b2191b7c48dead565cca9 | approved |
 | design/v004 | design | v004 | sha256:a0d4097fbde3915aeea5ad4634d4e75ea1d8a976b412501aab6232b72efd2e44 | withdrawn |
-| design/v005 | design | v005 | sha256:e95817690f947b04a3841044f389e67ed4021d639223ddbbb793a1696f19e3e2 | candidate |
+| design/v005 | design | v005 | sha256:e95817690f947b04a3841044f389e67ed4021d639223ddbbb793a1696f19e3e2 | approved |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -111,6 +111,7 @@ Current-handoff: v012
 | delivery/v002 | sha256:35bb9e81b40c659d2133cd31d721ce1fe1bcd492e6c4c972b33ac21c0cf1e8bf | komy | delivery-rep | 2026-12-04T08:52:28Z | I approve delivery v002 sha256:35bb9e81b40c659d2133cd31d721ce1fe1bcd492e6c4c972b33ac21c0cf1e8bf as delivery representative. The plan is doable | user-turn:2026-12-04/I approve delivery v002 sha256:35bb9e81b40c659d2133cd31d721ce1fe1bcd492e6c4c972b33ac21c0cf1e8bf as delivery representative. The plan is doable | delivery-rep: confirms delivery map v002 (unchanged slices plus RISK-201 bookkeeping) is doable; residual risk: RISK-201 accepted; reversible: a later map revision; a later change to requirements or design invalidates this map |
 | handoff/v012 | sha256:55c96d310f9b4cdbeedbf751366664d37a5a498a790066dc458079059064a865 | komy | product-owner,risk-owner | 2026-12-04T09:06:36Z | I approve handoff v012 sha256:55c96d310f9b4cdbeedbf751366664d37a5a498a790066dc458079059064a865 as product owner and risk owner | user-turn:2026-12-04/I approve handoff v012 sha256:55c96d310f9b4cdbeedbf751366664d37a5a498a790066dc458079059064a865 as product owner and risk owner | product-owner: fixes execution packet v012 at Base-sha 0fcc222 for the remaining Now-slice task TASK-006 (release checks); risk-owner: residual risks RISK-001, 002, 003, 006, 007, 008, 015, 109 and RISK-201 (two-line Sign in at 421-427 and 860-870px) stay accepted; reversible: TASK-006 lands as its own pull request; a later change to platform main, requirements, design or delivery invalidates this packet |
 | requirements/v013 | sha256:5aec079482ec69934926563f217348bce2f571e1dc8b2191b7c48dead565cca9 | komy | product-owner | 2026-12-04T10:35:12Z | I approve requirements v013 sha256:5aec0794. Accept RISK-019 | user-turn:2026-12-04/I approve requirements v013 sha256:5aec0794. Accept RISK-019 | product-owner: the 51 requirements of v013 (tablet promise replaced by any-browser promise checked automatically at 320/768/1280 px) become the base again; design, delivery and handoff are reworked against them and come back for approval |
+| design/v005 | sha256:e95817690f947b04a3841044f389e67ed4021d639223ddbbb793a1696f19e3e2 | komy | architect,risk-owner | 2026-12-04T10:57:28Z | I approve design v005 sha256:e9581769. Accept RISK-101, RISK-102, RISK-103, RISK-104, RISK-105, RISK-108, RISK-109 | user-turn:2026-12-04/I approve design v005 sha256:e9581769. Accept RISK-101, RISK-102, RISK-103, RISK-104, RISK-105, RISK-108, RISK-109 | architect: design v005 (any-browser publishing, VER-007 automated at 320/768/1280 px, governed by DEC-001..012) becomes the base for slicing and the build packet; risk-owner: residual risks RISK-101, 102, 103, 104, 105, 108, 109 accepted with design v005 |
 
 ## Questions
 | ID | Class | Gate | Question | Answer-owner | Resolution-owner | Due | State | Answer | Receipt |
@@ -226,7 +227,7 @@ Current-handoff: v012
 | RISK-005 | risk-owner | accepted | komy | I approve requirements v011 sha256:859793a8. Accept RISK-005, RISK-007, RISK-010, RISK-019 | user-turn:2026-11-28/I approve requirements v011 sha256:859793a8. Accept RISK-005, RISK-007, RISK-010, RISK-019 | sha256:bd50d379948671541dfb29471146cce88b85c7242cd6287ad33f44255c86192b |
 | RISK-007 | risk-owner | accepted | komy | I approve requirements v011 sha256:859793a8. Accept RISK-005, RISK-007, RISK-010, RISK-019 | user-turn:2026-11-28/I approve requirements v011 sha256:859793a8. Accept RISK-005, RISK-007, RISK-010, RISK-019 | sha256:8a650c9784047d75769779f73de22e4df188ef68538204b78c654f643d62fd7a |
 | RISK-010 | risk-owner | accepted | komy | I approve requirements v011 sha256:859793a8. Accept RISK-005, RISK-007, RISK-010, RISK-019 | user-turn:2026-11-28/I approve requirements v011 sha256:859793a8. Accept RISK-005, RISK-007, RISK-010, RISK-019 | sha256:ff5b36329512267cb40a482829c249e304731edb1707a28d7273250f0f7b6bf5 |
-| RISK-019 | risk-owner | accepted | komy | I approve requirements v013 sha256:5aec0794. Accept RISK-019 | user-turn:2026-12-04/I approve requirements v013 sha256:5aec0794. Accept RISK-019 | sha256:0b1ac145cf484b6499168142b6877a5a33ae58291738e969bc3656b19df9e324 |
+| RISK-019 | risk-owner | accepted | komy | Accept RISK-019 as worded in requirements v013 | user-turn:2026-12-04/Accept RISK-019 as worded in requirements v013 | sha256:d183ccb2a8b8e7c9aaa4623167e7657a6269072576856239c6ac47a2e73e484a |
 | RISK-101 | risk-owner | accepted | komy | I approve design v005 sha256:e9581769. Accept RISK-101, RISK-102, RISK-103, RISK-104, RISK-105, RISK-108, RISK-109 | user-turn:2026-12-04/I approve design v005 sha256:e9581769. Accept RISK-101, RISK-102, RISK-103, RISK-104, RISK-105, RISK-108, RISK-109 | sha256:b732f4793f5cca1f3bcad178e75c5157f56b1f720442cd01c01f90b5447bfda5 |
 | RISK-102 | risk-owner | accepted | komy | I approve design v005 sha256:e9581769. Accept RISK-101, RISK-102, RISK-103, RISK-104, RISK-105, RISK-108, RISK-109 | user-turn:2026-12-04/I approve design v005 sha256:e9581769. Accept RISK-101, RISK-102, RISK-103, RISK-104, RISK-105, RISK-108, RISK-109 | sha256:4e5b40e801231444da657b390409148bbb865ad8c3031541fb229193c37c6193 |
 | RISK-103 | risk-owner | accepted | komy | I approve design v005 sha256:e9581769. Accept RISK-101, RISK-102, RISK-103, RISK-104, RISK-105, RISK-108, RISK-109 | user-turn:2026-12-04/I approve design v005 sha256:e9581769. Accept RISK-101, RISK-102, RISK-103, RISK-104, RISK-105, RISK-108, RISK-109 | sha256:e2bbf642d06bc49df327031f07b2d45cbbbdfdda7558062452b287a542e0446b |
@@ -250,7 +251,7 @@ Current-handoff: v012
 | RISK-201 | risk-owner | accepted | komy | I approve delivery v002 sha256:35bb9e81b40c659d2133cd31d721ce1fe1bcd492e6c4c972b33ac21c0cf1e8bf. Accept RISK-201 | user-turn:2026-12-04/I approve delivery v002 sha256:35bb9e81b40c659d2133cd31d721ce1fe1bcd492e6c4c972b33ac21c0cf1e8bf. Accept RISK-201 | sha256:13d9a07f1d5ab2bae8cb71aa478ecfd6cd62badc9c452c184a7690751543d95b |
 
 ## Coverage
-Coverage: requirements v013 sha256:5aec079482ec69934926563f217348bce2f571e1dc8b2191b7c48dead565cca9: stage=requirements nodes=70 outcomes=1 requirements=51 verified=51 sliced=0 tasks=0
+Coverage: design v005 sha256:e95817690f947b04a3841044f389e67ed4021d639223ddbbb793a1696f19e3e2: stage=design nodes=114 outcomes=1 requirements=60 verified=60 sliced=0 tasks=0
 
 ## Invalidations
 | When | From-gate | Impact | Invalidated | Reason | Human | Receipt |
@@ -380,3 +381,4 @@ Coverage: requirements v013 sha256:5aec079482ec69934926563f217348bce2f571e1dc8b2
 | 2026-12-04T10:45:01Z | design-review | design-rework | system-designer | reviews/design-004.md CHANGES_REQUESTED (F-026..F-029, all low) |
 | 2026-12-04T10:48:05Z | design-rework | design-review | architecture-reviewer | design v005 frozen sha256:e95817690f947b04a3841044f389e67ed4021d639223ddbbb793a1696f19e3e2 against requirements v013 (reworks design-004 F-026..F-029) |
 | 2026-12-04T10:50:09Z | design-review | design-approval | human:komy (architect) | reviews/design-005.md PASS on v005 sha256:e95817690f947b04a3841044f389e67ed4021d639223ddbbb793a1696f19e3e2 |
+| 2026-12-04T10:57:28Z | design-approval | design-approved | delivery-slicer | design v005 approved by komy (architect,risk-owner) against sha256:e95817690f947b04a3841044f389e67ed4021d639223ddbbb793a1696f19e3e2 |

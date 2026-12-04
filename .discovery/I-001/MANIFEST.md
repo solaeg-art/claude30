@@ -10,12 +10,12 @@
 Initiative: I-001
 Title: Farm planner, blog and academy add-on for Kenyan poultry farmers
 Created: 2026-11-27T17:52:59Z
-Status: readiness-rework
-Current-owner: delivery-slicer
+Status: readiness-review
+Current-owner: independent-challenger
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: readiness-009 NOT READY: F-020 (TASK-008 unclear whether brand/tagline/Sign in may shrink or hide; no brand check) and F-021 (AC1 widths leave gaps 361-859px). Owner answered F-020 2026-12-04: 'Spacing and sizes only (Recommended)'. → next: delivery-slicer
+Latest-handoff: TASK-008 rework for readiness-009: F-020 owner answer 'Spacing and sizes only (Recommended)' written into S4/TASK-008 plus AC7 brand visibility; F-021 AC1 is a 1px sweep 320-861 plus 1280; Base-sha ddabe5b unchanged; frozen handoff v010 sha256:c40e9afd43eb21841f2abe0273a15b7903b70dda328191dddb390c124308fd03 → next: independent-challenger
 
 ## Profile
 Profile: standard
@@ -83,7 +83,8 @@ Current-handoff: v007
 | handoff/v006 | handoff | v006 | sha256:84c4693d6fe95917fa0dc52e7c2d2c05ca50c6fbf8d7239853e41ceccac8e938 | invalidated |
 | handoff/v007 | handoff | v007 | sha256:284dc06bfb8d4ce4c8df796e72fa1ff2dfd3b6515c0fe14fbadd8b178ee68fd4 | invalidated |
 | handoff/v008 | handoff | v008 | sha256:0dc961a5a92f2940a14078d105ce40e159db0fda079c881f763642a85f24b8fa | withdrawn |
-| handoff/v009 | handoff | v009 | sha256:f218af34495cf9039691c559e62a8d12e35a4c0f54606eea1fb23096b95991c5 | candidate |
+| handoff/v009 | handoff | v009 | sha256:f218af34495cf9039691c559e62a8d12e35a4c0f54606eea1fb23096b95991c5 | withdrawn |
+| handoff/v010 | handoff | v010 | sha256:c40e9afd43eb21841f2abe0273a15b7903b70dda328191dddb390c124308fd03 | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -330,3 +331,4 @@ Coverage: handoff v007 sha256:284dc06bfb8d4ce4c8df796e72fa1ff2dfd3b6515c0fe14fba
 | 2026-12-04T07:27:27Z | handoff-approval | readiness-rework | delivery-slicer | Owner declined handoff v008 over readiness-008 F-019 (confirmed by lead measurement: at ddabe5b the front page is 350px wide at 320px and 340px viewports, Sign in right edge 350; caa931d fits, 320px scrollWidth 320, Sign in 318). Owner chose to fix it now: add a fix task before TASK-006, allowing a top-bar change (S4) and an update to TASK-005's protected test tests/test_content_learn_links.py. — komy: "Fix it now (Recommended)" [user-turn:2026-12-04/Fix it now (Recommended)] |
 | 2026-12-04T07:32:51Z | readiness-rework | readiness-review | independent-challenger | packet revision after owner declined v008: new TASK-008 (front-page top bar fits 320px+ with Learn link, 6 ACs) before TASK-006; F-019 measurements and owner decision recorded; S4 and protected-test exception for TASK-008 only; residual-risk line corrected; Base-sha ddabe5b unchanged; frozen handoff v009 sha256:f218af34495cf9039691c559e62a8d12e35a4c0f54606eea1fb23096b95991c5 |
 | 2026-12-04T07:35:48Z | readiness-review | readiness-rework | delivery-slicer | readiness-009 NOT READY: F-020 (TASK-008 unclear whether brand/tagline/Sign in may shrink or hide; no brand check) and F-021 (AC1 widths leave gaps 361-859px). Owner answered F-020 2026-12-04: 'Spacing and sizes only (Recommended)'. |
+| 2026-12-04T07:38:30Z | readiness-rework | readiness-review | independent-challenger | TASK-008 rework for readiness-009: F-020 owner answer 'Spacing and sizes only (Recommended)' written into S4/TASK-008 plus AC7 brand visibility; F-021 AC1 is a 1px sweep 320-861 plus 1280; Base-sha ddabe5b unchanged; frozen handoff v010 sha256:c40e9afd43eb21841f2abe0273a15b7903b70dda328191dddb390c124308fd03 |

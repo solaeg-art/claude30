@@ -12,7 +12,7 @@
 > DEC-010 stand as decided after the NFR-002 change, so pass 004 changes no
 > decision, ADR choice or risk. It never fills a human
 > decision. Repository facts are from the execution repository at base SHA
-> caa931d839459d1e98657627053669b0752766c0 (SRC-025, SRC-045 and the
+> caa931d839459d1e98657627053669b0752766c0 (SRC-025, SRC-045, SRC-050 and the
 > designer's own `git show` reads). Diagrams: mermaid. ADRs are in the `adr/`
 > folder beside this file. No production host is chosen (CON-006); the
 > design states what any host must provide.
@@ -170,7 +170,8 @@ From the repository at caa931d8 (evidence SRC-047, medium; design-002 F-017):
   content module's approval service, behind the komy check. Review and the
   scoped-read tests of the new module confirm this.
   The policy module's header (`apps/core/policy.py` lines 15-16 at
-  caa931d8, designer's `git show` read) states the rule: "komy: as
+  caa931d8; SRC-050, medium, with the designer's `git show` read at caa931d8
+  showing the same text) states the rule: "komy: as
   controller, reads every record in the back office; nothing is hidden from
   komy (financing reads would be access-logged; none exist)". Current
   behaviour matches it: only refusals are access-logged (SRC-047 claim 2).
@@ -245,7 +246,7 @@ From the repository at caa931d8 (evidence SRC-047, medium; design-002 F-017):
    komy. **No de-duplication:** every notice is sent with no de-duplication
    key and no window. The existing function skips an alert only when both a
    key and a window are given (`apps/core/alerts.py` lines 15-24 at
-   caa931d8, designer's read), so two notices close together, even for the
+   caa931d8; SRC-050, medium, confirmed by the designer's read), so two notices close together, even for the
    same item, are both sent. Each notice also names its action, item code and
    time, so no two are identical. The SMS is only queued: it leaves with the worker's next SMS send
    job, about once a minute, then under the existing SMS retry rules
@@ -255,7 +256,7 @@ From the repository at caa931d8 (evidence SRC-047, medium; design-002 F-017):
    undone by a mail problem. **The SMS is still queued when the email
    fails.** The existing function sends the email before it queues the SMS,
    so an email error raised there would stop the SMS (`apps/core/alerts.py`
-   lines 25-29 at caa931d8). The content module's notice step therefore
+   lines 25-29 at caa931d8; SRC-050). The content module's notice step therefore
    catches the email failure and queues the SMS through the existing outbox
    itself, with the same kind and message, without changing the shared alert
    function (CON-001). komy then sees "notice email not sent" in the back
@@ -323,8 +324,8 @@ sequenceDiagram
   text changes it.
 - **Web tip list title and date (F-029).** A web tip's list entry never
   shows the tip's existing `title` field, which is a single, one-language
-  internal name (`apps/academy/models.py` line 17 at caa931d8, designer's
-  read) that the supplier check and the both-languages rule do not read.
+  internal name (`apps/academy/models.py` line 17 at caa931d8; SRC-050,
+  medium, confirmed by the designer's read) that the supplier check and the both-languages rule do not read.
   Its list title is the start of the web text in the page language, made
   the same way as the summary (marks removed, cut at a word boundary to at
   most 120 characters). The title, the web-tip page heading and the summary
@@ -607,8 +608,8 @@ choice, data rule and residual risk of v003 stands.
 F-027, F-028 and F-029 restate design-003's F-023, F-024 and F-025, which the reviewer withdrew only to restate them; all four are fixed here.
 | Finding | What changed |
 | --- | --- |
-| F-027 (was F-023) | Flow 7: every notice is sent with no de-duplication key or window, so the existing alert function never skips one (alerts.py lines 15-24 at caa931d8, designer's read); because that function emails before it queues the SMS (lines 25-29), the content module catches an email failure and queues the SMS itself through the existing outbox, with the shared function unchanged (CON-001); ADR-012 says the same; VER-107 now checks two notices within a minute and the SMS after an email failure. RISK-108's wording is unchanged, because its treatment already promises a notice by email and a queued SMS for each action |
-| F-028 (was F-024) | "Existing logging and access rules" quotes the rule from the policy module's header (policy.py lines 15-16 at caa931d8, designer's `git show` read) and notes that current behaviour (SRC-047 claim 2) matches it |
-| F-029 (was F-025) | New "Web tip list title and date": the title comes from the start of the web text in the page language (never the tip's one-language internal `title` field), so the fingerprint, supplier check and both-languages rule cover it; the date is the current web approval's time; "Page weight of lists" points to it |
+| F-027 (was F-023) | Flow 7: every notice is sent with no de-duplication key or window, so the existing alert function never skips one (alerts.py lines 15-24 at caa931d8; SRC-050 and the designer's read); because that function emails before it queues the SMS (lines 25-29; SRC-050), the content module catches an email failure and queues the SMS itself through the existing outbox, with the shared function unchanged (CON-001); ADR-012 says the same; VER-107 now checks two notices within a minute and the SMS after an email failure. RISK-108's wording is unchanged, because its treatment already promises a notice by email and a queued SMS for each action |
+| F-028 (was F-024) | "Existing logging and access rules" quotes the rule from the policy module's header (policy.py lines 15-16 at caa931d8; SRC-050 and the designer's `git show` read) and notes that current behaviour (SRC-047 claim 2) matches it |
+| F-029 (was F-025) | New "Web tip list title and date": the title comes from the start of the web text in the page language (never the tip's one-language internal `title` field, SRC-050), so the fingerprint, supplier check and both-languages rule cover it; the date is the current web approval's time; "Page weight of lists" points to it |
 | F-026 | The headers of this file and `05-data-and-risk.md` list DEC-001 to DEC-012 as decided and state DEC-012's decision (Option A, komy, product-owner, 2026-12-04); `03-options.md` shows DEC-012 as decided |
 

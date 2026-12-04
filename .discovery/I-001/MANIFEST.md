@@ -10,12 +10,12 @@
 Initiative: I-001
 Title: Farm planner, blog and academy add-on for Kenyan poultry farmers
 Created: 2026-11-27T17:52:59Z
-Status: readiness-review
-Current-owner: independent-challenger
+Status: handoff-approval
+Current-owner: human:komy (product-owner)
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: packet refresh: Base-sha 9f211cd (TASK-004 merged, review PASS, 360/360); slicer assessed drift packet-only; added owner-approved TASK-007 (weight figure measures the real reader item page; T-004 Q2 option (a)); no blocking questions → next: independent-challenger
+Latest-handoff: reviews/readiness-006.md READY (F-018 low, non-blocking; F-015, F-017 closed) → next: human:komy (product-owner)
 
 ## Profile
 Profile: standard
@@ -307,3 +307,4 @@ Coverage: handoff v005 sha256:fb435cb011c157d0995d2f392322c249b851e0c08ef9eb9499
 | 2026-12-04T05:23:18Z | ready | handoff-rejected | lead | execution rejected handoff/v005: Repository drift before execution planning of the next task: platform main moved 8012592 -> 9f211cd (merge of TASK-004 work, commit c687b9e, kenya-poultry pull request 5); the owner also approved (T-004 Q2 option (a), 2026-12-04) a separate small task to align the approval page's weight measure with the real reader item page, to run after TASK-004 and before TASK-006, which the packet must now carry (route readiness-rework) |
 | 2026-12-04T05:23:18Z | handoff-rejected | readiness-rework | delivery-slicer | drift: base 8012592 -> 9f211cd (TASK-004 merged); slicer to assess changed paths and add the owner-approved weight-alignment task |
 | 2026-12-04T05:29:27Z | readiness-rework | readiness-review | independent-challenger | packet refresh: Base-sha 9f211cd (TASK-004 merged, review PASS, 360/360); slicer assessed drift packet-only; added owner-approved TASK-007 (weight figure measures the real reader item page; T-004 Q2 option (a)); no blocking questions |
+| 2026-12-04T05:31:25Z | readiness-review | handoff-approval | human:komy (product-owner) | reviews/readiness-006.md READY (F-018 low, non-blocking; F-015, F-017 closed) |

@@ -1,7 +1,8 @@
 # Data and risk
 
 > Author: system designer. Design pass 007 (review design-006) adds RISK-111,
-> the accepted overhang (Q-088, SRC-055). Design pass 006 (requirements v017) added
+> the accepted overhang (Q-088, SRC-055), with figures updated for komy's
+> Q-089 answer (labels on one line, SRC-056). Design pass 006 (requirements v017) added
 > RISK-110 for the shared signed-in bar and menu layout change (ADR-014);
 > every other risk keeps its wording. Design pass 004 changed only VER-101's F-055
 > wording for requirements v013 (tablet promise dropped; see "Applying
@@ -299,14 +300,14 @@ Treatment: reduce: one shared-layout room-below rule, sized to the menu's full h
 Acceptance-owner: risk-owner
 Residual: yes
 
-## RISK-111 - komy's and helper's top bar runs slightly past its row on wide screens
+## RISK-111 - komy's and helper's top bar runs past its row on wide screens
 Owning-gate: 4
 Links: BR-001, CON-001
 Verification: VER-005
-Statement: With the Learn tab as built, komy's and helper's top bar content ends 13 and 30 pixels past the bar's 64rem inner row at 1100 to 1440 pixels. At caa931d8, before the tab, every role's content fitted inside that row from 1024 pixels (SRC-055). The bar is still within the screen: no sideways scroll, no label wrapped, nothing hidden. It is a small visible change on computers from the pre-initiative layout, beyond the added tab itself.
+Statement: With the Learn tab added and every top-bar label kept on one line as at caa931d8 (Q-089), komy's top bar content ends about 51 pixels past the bar's 64rem inner row at 1280 pixels (at about 1203 pixels, against the row's 1152 edge) and helper's 30 pixels (SRC-056, SRC-055). At caa931d8, before the tab, every role's content fitted inside that row from 1024 pixels (SRC-055). At 0fcc222 as built, komy's overhang was 13 pixels only because its "Back office" label wrapped onto two lines (SRC-056). The bar is still within the screen at 1280 pixels and wider: no sideways scroll, no label on two lines, nothing hidden. It is a visible change on computers from the pre-initiative layout, beyond the added tab itself.
 Likelihood: high
 Impact: low
-Treatment: accept (komy's Q-088 answer, "Accept the small overhang"): counted as part of adding the Learn tab and recorded as a small known cosmetic issue, with no other change on computers. Tablets and small laptops get the bottom menu until the bar fits the screen (ADR-014). VER-005 counts it as part of the allowed new-tab difference at 1280 pixels. The acceptance itself is still to be recorded by the risk-owner at design approval with pex.sh risk accept
+Treatment: accept (komy's Q-088 answer, "Accept the small overhang", and Q-089 answer, "Keep it on one line", which accepts komy's overhang growing to about 51 pixels at 1280): counted as part of adding the Learn tab and recorded as a known cosmetic issue, with no other change on computers beyond keeping labels on one line. Screens narrower than the switch-over width (at least about 1126 pixels) get the bottom menu (ADR-014). VER-005 counts the overhang as part of the allowed new-tab difference at 1280 pixels and expects every label on one line, as at caa931d8. The acceptance itself is still to be recorded by the risk-owner at design approval with pex.sh risk accept
 Acceptance-owner: risk-owner
 Residual: yes
 

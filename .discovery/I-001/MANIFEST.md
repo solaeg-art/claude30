@@ -10,12 +10,12 @@
 Initiative: I-001
 Title: Farm planner, blog and academy add-on for Kenyan poultry farmers
 Created: 2026-11-27T17:52:59Z
-Status: ready
-Current-owner: lead
+Status: readiness-rework
+Current-owner: delivery-slicer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: handoff v007 approved by komy (product-owner) against sha256:284dc06bfb8d4ce4c8df796e72fa1ff2dfd3b6515c0fe14fbadd8b178ee68fd4 → next: lead
+Latest-handoff: drift: base 8c0c05b -> ddabe5b (TASK-005 merged); slicer to assess changed paths → next: delivery-slicer
 
 ## Profile
 Profile: standard
@@ -34,7 +34,7 @@ Policy-config-digest: sha256:70a1e411db96cd0912988eca4ddba1a4a3ce7e0ae677c6eb0ef
 
 ## Repository
 Execution-repository: /home/user/nakuru-poultry-platform
-Base-sha: 8c0c05b2fd2f3e143e419839ac9aea4262b636f1
+Base-sha: ddabe5b0389b0a77844d4b4b212eaee31743705d
 Agent-toolkit-version: v1.0.2
 Agent-toolkit-commit: 2db06e7f2ed25721f86de3aa95561f166d9c67c8
 
@@ -81,7 +81,7 @@ Current-handoff: v007
 | handoff/v004 | handoff | v004 | sha256:1a90204bf71eca0a9cda3611ec6dbe5db1f92b4e675f44d91cf2abcde0be6c0b | invalidated |
 | handoff/v005 | handoff | v005 | sha256:fb435cb011c157d0995d2f392322c249b851e0c08ef9eb9499cb1776d8998512 | invalidated |
 | handoff/v006 | handoff | v006 | sha256:84c4693d6fe95917fa0dc52e7c2d2c05ca50c6fbf8d7239853e41ceccac8e938 | invalidated |
-| handoff/v007 | handoff | v007 | sha256:284dc06bfb8d4ce4c8df796e72fa1ff2dfd3b6515c0fe14fbadd8b178ee68fd4 | approved |
+| handoff/v007 | handoff | v007 | sha256:284dc06bfb8d4ce4c8df796e72fa1ff2dfd3b6515c0fe14fbadd8b178ee68fd4 | invalidated |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -249,6 +249,7 @@ Coverage: handoff v007 sha256:284dc06bfb8d4ce4c8df796e72fa1ff2dfd3b6515c0fe14fba
 | 2026-12-04T05:32:03Z | handoff/v006 | sha256:84c4693d6fe95917fa0dc52e7c2d2c05ca50c6fbf8d7239853e41ceccac8e938 | exported | commit=d3f1d4c5b4050669a3ef2dfca5020a7f53d02113 |
 | 2026-12-04T06:08:55Z | handoff/v006 | sha256:84c4693d6fe95917fa0dc52e7c2d2c05ca50c6fbf8d7239853e41ceccac8e938 | rejected | route=readiness-rework; source=execution T-005 against exported commit ca8d23b (handoff v006 sha256:84c4693d6fe95917fa0dc52e7c2d2c05ca50c6fbf8d7239853e41ceccac8e938); reason=Repository drift before execution of TASK-005: platform main moved 9f211cd -> 8c0c05b (merge of TASK-007 work, commit 1658679, kenya-poultry pull request 6) |
 | 2026-12-04T06:15:25Z | handoff/v007 | sha256:284dc06bfb8d4ce4c8df796e72fa1ff2dfd3b6515c0fe14fbadd8b178ee68fd4 | exported | commit=92e8351bd197c9a47a0d5d6b2a7951727d8ce9c1 |
+| 2026-12-04T07:16:30Z | handoff/v007 | sha256:284dc06bfb8d4ce4c8df796e72fa1ff2dfd3b6515c0fe14fbadd8b178ee68fd4 | rejected | route=readiness-rework; source=execution T-006 against exported commit f74b9be (handoff v007 sha256:284dc06bfb8d4ce4c8df796e72fa1ff2dfd3b6515c0fe14fbadd8b178ee68fd4); reason=Repository drift before execution planning of TASK-006: platform main moved 8c0c05b -> ddabe5b (merge of TASK-005 work, commit 9d4480b, kenya-poultry pull request 7) |
 
 ## Transition log
 | When | From | To | Owner | Evidence |
@@ -320,3 +321,5 @@ Coverage: handoff v007 sha256:284dc06bfb8d4ce4c8df796e72fa1ff2dfd3b6515c0fe14fba
 | 2026-12-04T06:13:06Z | readiness-rework | readiness-review | independent-challenger | packet-only drift refresh: Base-sha 8c0c05b (TASK-007 merged, review PASS, 364/364, CI passed); slicer assessed no approved outcome, constraint or interface affected |
 | 2026-12-04T06:14:56Z | readiness-review | handoff-approval | human:komy (product-owner) | reviews/readiness-007.md READY (0 new findings; F-018 withdrawn) |
 | 2026-12-04T06:15:24Z | handoff-approval | ready | lead | handoff v007 approved by komy (product-owner) against sha256:284dc06bfb8d4ce4c8df796e72fa1ff2dfd3b6515c0fe14fbadd8b178ee68fd4 |
+| 2026-12-04T07:16:30Z | ready | handoff-rejected | lead | execution rejected handoff/v007: Repository drift before execution planning of TASK-006: platform main moved 8c0c05b -> ddabe5b (merge of TASK-005 work, commit 9d4480b, kenya-poultry pull request 7) (route readiness-rework) |
+| 2026-12-04T07:16:30Z | handoff-rejected | readiness-rework | delivery-slicer | drift: base 8c0c05b -> ddabe5b (TASK-005 merged); slicer to assess changed paths |

@@ -10,12 +10,12 @@
 Initiative: I-001
 Title: Farm planner, blog and academy add-on for Kenyan poultry farmers
 Created: 2026-11-27T17:52:59Z
-Status: designing
-Current-owner: system-designer
+Status: design-review
+Current-owner: architecture-reviewer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: DEC-013 decided by komy: Option A → next: system-designer
+Latest-handoff: design v006 frozen sha256:349a7e22b6301daa4a4203edf6101ac00d2e160515dda861a1f553f6eda30488 against requirements v017 (ADR-014 top bar/menu per Q-085; RISK-110; DEC-013 decided) → next: architecture-reviewer
 
 ## Profile
 Profile: standard
@@ -99,6 +99,7 @@ Current-handoff: v013
 | requirements/v015 | requirements | v015 | sha256:5ccafef6c0b2f3baf1b654ac2a266a7898b3f9d880bff784342a5f86a0d21347 | withdrawn |
 | requirements/v016 | requirements | v016 | sha256:19328b7ca21fede10cb9881784705156af1de029bb064c3bf81e4eb195a45516 | withdrawn |
 | requirements/v017 | requirements | v017 | sha256:dadaef86f87ffa1ed02f386fc4929e2fc80b8f21eaae9cb8d9adc7654c969259 | approved |
+| design/v006 | design | v006 | sha256:349a7e22b6301daa4a4203edf6101ac00d2e160515dda861a1f553f6eda30488 | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -420,3 +421,4 @@ Coverage: requirements v017 sha256:dadaef86f87ffa1ed02f386fc4929e2fc80b8f21eaae9
 | 2026-12-04T12:38:22Z | requirements-approval | requirements-approved | system-designer | requirements v017 approved by komy (product-owner) against sha256:dadaef86f87ffa1ed02f386fc4929e2fc80b8f21eaae9cb8d9adc7654c969259 |
 | 2026-12-04T12:41:28Z | requirements-approved | options-review | human:komy (product-owner) | DEC-013 proposed (direction after CON-001 top bar exception); drafts/03-options.md updated |
 | 2026-12-04T12:41:59Z | options-review | designing | system-designer | DEC-013 decided by komy: Option A |
+| 2026-12-04T12:42:32Z | designing | design-review | architecture-reviewer | design v006 frozen sha256:349a7e22b6301daa4a4203edf6101ac00d2e160515dda861a1f553f6eda30488 against requirements v017 (ADR-014 top bar/menu per Q-085; RISK-110; DEC-013 decided) |

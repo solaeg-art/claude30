@@ -10,9 +10,12 @@
 > Data is modelled before storage. Risks that remain after treatment are
 > marked `Residual: yes` and must be accepted or refused by the named human
 > capacity through `pex.sh risk accept` before design approval; agents never
-> accept risk. Governing decisions: DEC-001 to DEC-012 (decided; DEC-012
+> accept risk. Governing decisions: DEC-001 to DEC-013 (decided; DEC-012
 > decided by komy as product-owner on 2026-12-04, Option A: DEC-001 to
-> DEC-010 stand after the NFR-002 change). Gate 2
+> DEC-010 stand after the NFR-002 change; DEC-013 decided by komy as
+> product-owner on 2026-12-04, Option A ("Keep all, Learn as built"):
+> DEC-001 to DEC-012 stand, ADR-014 applies Q-085, the Learn tab stays as
+> built). Gate 2
 > risks RISK-001 to RISK-019 keep their treatments; the risks below are new
 > at design time. komy's answers Q-070 to Q-073 are applied (SRC-046), except Q-070's production hiding, which DEC-011 decided against;
 > repository facts behind the F-010 rules are SRC-047. Production hiding was

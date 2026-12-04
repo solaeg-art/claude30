@@ -3,16 +3,17 @@
 > Author: system designer. Design pass 006: design v005 updated only for
 > requirements v017, whose CON-001 now allows the shared signed-in top bar
 > and menu layout to change so pages fit 320 and 768 pixels (see "Applying
-> requirements v017" at the end; governing DEC-013, proposed). Pass 005
+> requirements v017" at the end; governing DEC-013, decided). Pass 005
 > reworked review design-004; pass 004 applied requirements v013, where komy
 > dropped the tablet promise (see "Applying requirements v013"); pass 003 reworked review
 > design-002 (F-017 to F-022) and applied the decided DEC-011 (see "Rework of
 > review design-001", "Rework of review design-002" and "Applying DEC-011").
 > Follows approved requirements v017
 > (sha256:dadaef86f87ffa1ed02f386fc4929e2fc80b8f21eaae9cb8d9adc7654c969259)
-> and the decided records DEC-001 to DEC-012, plus DEC-013 (proposed to the
-> product-owner; recommendation Option A, keep DEC-001 to DEC-012, apply
-> Q-085 as ADR-014 and keep the Learn tab as built). DEC-012 was decided by komy
+> and the decided records DEC-001 to DEC-013. DEC-013 was decided by komy
+> as product-owner on 2026-12-04, Option A ("Keep all, Learn as built"):
+> DEC-001 to DEC-012 stand, ADR-014 applies Q-085, and the Learn tab stays
+> as TASK-005 built it. DEC-012 was decided by komy
 > as product-owner on 2026-12-04, Option A ("Keep them all"): DEC-001 to
 > DEC-010 stand as decided after the NFR-002 change, so pass 004 changes no
 > decision, ADR choice or risk. It never fills a human
@@ -672,13 +673,14 @@ F-027, F-028 and F-029 restate design-003's F-023, F-024 and F-025, which the re
 ## Applying requirements v017 (pass 006)
 Requirements v017 replaced v013 after komy added a bounded CON-001
 exception for the shared signed-in top bar and menu layout (SRC-051 to
-SRC-054). Only the places below changed. DEC-013 asks the product-owner to
-confirm that DEC-001 to DEC-012 stand and that the design may settle the
-Learn tab details.
+SRC-054). Only the places below changed. DEC-013, decided by komy as
+product-owner on 2026-12-04 (Option A, "Keep all, Learn as built"), keeps
+DEC-001 to DEC-012 and lets the design apply Q-085 and keep the Learn tab
+as built.
 
 | Where | What changed |
 | --- | --- |
-| Header | Follows requirements v017; DEC-013 (proposed) governs ADR-014; SRC-052 and SRC-053 added |
+| Header | Follows requirements v017; DEC-013 (decided, Option A, komy, 2026-12-04) governs ADR-014; SRC-052 and SRC-053 added |
 | Containers, "Existing web app" | Adds the small-screen bar and menu layout as a CON-001 exception |
 | New section "Signed-in top bar and menu on small screens" | Q-085 approach: bottom menu up to a tablet-and-up switch-over width chosen at implementation, 1280 pixels as at caa931d8, tighter phone top bar, room below the content so the fixed menu never covers a control; the Learn tab kept as TASK-005 built it; VER-005 run against a caa931d8 copy; Q-086 cards |
 | New ADR-014 | Records that layout, governed by DEC-013 |

@@ -77,7 +77,7 @@ content only (D15), and has a result that can prove the recommendation wrong.
 | DEC-009 | How each copy knows launch day for the link wording | product-owner | A launch date in the code, released to every copy before launch day; Option B (back-office setting) if the date cannot be fixed in advance (low) |
 | DEC-010 | How article and lesson text is written and formatted | architect | Plain paragraphs plus a few marks for headings, lists, links and pictures, rendered by the platform (medium) |
 | DEC-012 | Gate 3 direction after the NFR-002 change (requirements v013) | product-owner | Keep DEC-001 to DEC-010 as decided: no chosen option relied on the tablet; only their reason wording is out of date (high). **Decided** by komy (product-owner), 2026-12-04: Option A ("Keep them all") |
-| DEC-013 | Gate 3 direction after the CON-001 top bar exception (requirements v017) | product-owner | Keep DEC-001 to DEC-012; the design applies Q-085 (ADR-014) and keeps the Learn tab as TASK-005 built it (high). Proposed, not yet decided |
+| DEC-013 | Gate 3 direction after the CON-001 top bar exception (requirements v017) | product-owner | Keep DEC-001 to DEC-012; the design applies Q-085 (ADR-014) and keeps the Learn tab as TASK-005 built it (high). **Decided** by komy (product-owner), 2026-12-04: Option A ("Keep all, Learn as built") |
 
 ## Notes for Gate 4
 - F-055 (review requirements-011, low, non-blocking): VER-013's method checks
@@ -119,5 +119,5 @@ address to the design. No decided option relied on the old CON-001 wording.
 | --- | --- |
 | Inputs | Requirements v017; SRC-050 to SRC-054 |
 | D1 | Names the new exception and its bounds |
-| Decision records | New DEC-013 (product-owner, proposed): keep DEC-001 to DEC-012 and let the design apply Q-085 and keep the Learn tab as built, or put the Learn tab's label, icon and place to the product-owner |
+| Decision records | New DEC-013 (product-owner), decided by komy on 2026-12-04 as Option A ("Keep all, Learn as built"): DEC-001 to DEC-012 stand, the design applies Q-085 (ADR-014) and keeps the Learn tab as TASK-005 built it |
 

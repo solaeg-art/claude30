@@ -10,12 +10,12 @@
 Initiative: I-001
 Title: Farm planner, blog and academy add-on for Kenyan poultry farmers
 Created: 2026-11-27T17:52:59Z
-Status: slicing
-Current-owner: delivery-slicer
+Status: readiness-review
+Current-owner: independent-challenger
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: delivery v002 approved by komy (delivery-rep) against sha256:35bb9e81b40c659d2133cd31d721ce1fe1bcd492e6c4c972b33ac21c0cf1e8bf; draft the Now-slice handoff packet → next: delivery-slicer
+Latest-handoff: packet refresh on delivery v002: Base-sha 0fcc222 (TASK-008 merged); RISK-201 (two-line Sign in at 421-427 and 860-870px) defined in delivery v002 and accepted by komy as risk-owner; TASK-006 unchanged; frozen handoff v012 sha256:55c96d310f9b4cdbeedbf751366664d37a5a498a790066dc458079059064a865 → next: independent-challenger
 
 ## Profile
 Profile: standard
@@ -87,6 +87,7 @@ Current-handoff: v010
 | handoff/v010 | handoff | v010 | sha256:c40e9afd43eb21841f2abe0273a15b7903b70dda328191dddb390c124308fd03 | invalidated |
 | handoff/v011 | handoff | v011 | sha256:e93b6306962b11c9dc73514b993764e39f9ee0e76bf049c4fd5cc7d448e112c5 | withdrawn |
 | delivery/v002 | delivery | v002 | sha256:35bb9e81b40c659d2133cd31d721ce1fe1bcd492e6c4c972b33ac21c0cf1e8bf | approved |
+| handoff/v012 | handoff | v012 | sha256:55c96d310f9b4cdbeedbf751366664d37a5a498a790066dc458079059064a865 | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -351,3 +352,4 @@ Coverage: delivery v002 sha256:35bb9e81b40c659d2133cd31d721ce1fe1bcd492e6c4c972b
 | 2026-12-04T08:45:51Z | readiness-rework | slicing | delivery-slicer | gate 5 reopened by komy: Bookkeeping only (readiness-011 F-023): link new gate-6 RISK-201 (accepted cosmetic two-line Sign in at 421-427 and 860-870px) from SLICE-001 and record Not-applicable on SLICE-003, -006, -007, -009 so the residual can be accepted by id; no other map change; invalidated: delivery/v001 handoff/v010 |
 | 2026-12-04T08:47:31Z | slicing | delivery-approval | human:komy (product-owner) | delivery v002 bookkeeping only: RISK-201 node (accepted cosmetic two-line Sign in) linked from SLICE-001, Not-applicable on SLICE-003/006/007/009; no other change; frozen sha256:35bb9e81b40c659d2133cd31d721ce1fe1bcd492e6c4c972b33ac21c0cf1e8bf |
 | 2026-12-04T08:52:28Z | delivery-approval | slicing | delivery-slicer | delivery v002 approved by komy (delivery-rep) against sha256:35bb9e81b40c659d2133cd31d721ce1fe1bcd492e6c4c972b33ac21c0cf1e8bf; draft the Now-slice handoff packet |
+| 2026-12-04T08:53:19Z | slicing | readiness-review | independent-challenger | packet refresh on delivery v002: Base-sha 0fcc222 (TASK-008 merged); RISK-201 (two-line Sign in at 421-427 and 860-870px) defined in delivery v002 and accepted by komy as risk-owner; TASK-006 unchanged; frozen handoff v012 sha256:55c96d310f9b4cdbeedbf751366664d37a5a498a790066dc458079059064a865 |

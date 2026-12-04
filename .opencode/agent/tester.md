@@ -6,7 +6,12 @@ temperature: 0.1
 permission:
   read: allow
   # Unlisted outside folders are refused (deny, not ask: an unanswered ask ends a run).
-  external_directory: deny
+  # T-009 only (owner-approved 2026-12-04 "Tester, these tasks only"); remove at task close.
+  external_directory:
+    "*": deny
+    "/home/user/nakuru-poultry-platform/**": allow
+    "/home/user/nakuru-poultry-platform": allow
+    "/home/user/bin/*": allow
   glob: allow
   grep: allow
   list: allow
@@ -17,11 +22,13 @@ permission:
     "e2e/**": allow
     ".agent-pipeline/tasks/T-*.md": allow
     ".agent-pipeline/logs/T-008/ac2/**": allow
+    ".agent-pipeline/logs/T-009/**": allow
   write:
     "*": deny
     "e2e/**": allow
     ".agent-pipeline/tasks/T-*.md": allow
     ".agent-pipeline/logs/T-008/ac2/**": allow
+    ".agent-pipeline/logs/T-009/**": allow
   patch: deny
   question: deny
   todowrite: allow
@@ -36,6 +43,13 @@ permission:
     "*": deny
     "node *": allow
     "env -u https_proxy -u HTTPS_PROXY -u http_proxy -u HTTP_PROXY node .agent-pipeline/logs/T-008/ac2/*": allow
+    # T-009 only (owner-approved 2026-12-04); remove at task close.
+    "env -u https_proxy -u HTTPS_PROXY -u http_proxy -u HTTP_PROXY node .agent-pipeline/logs/T-009/*": allow
+    "/home/user/bin/nakuru-test*": allow
+    "git -C /home/user/nakuru-poultry-platform status*": allow
+    "git -C /home/user/nakuru-poultry-platform diff*": allow
+    "git -C /home/user/nakuru-poultry-platform log*": allow
+    "git -C /home/user/nakuru-poultry-platform show*": allow
     "npm test*": allow
     "npm run test*": allow
     "npm install *": allow

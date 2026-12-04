@@ -10,12 +10,12 @@
 Initiative: I-001
 Title: Farm planner, blog and academy add-on for Kenyan poultry farmers
 Created: 2026-11-27T17:52:59Z
-Status: readiness-review
-Current-owner: independent-challenger
+Status: requirements-rework
+Current-owner: business-analyst
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: handoff v014 frozen sha256:2e59e138970dfbf5abc93ebabdd0c0cf92e2a34048762178236b86d4c412ade1: new TASK-009 (small-screen fix: bottom menu on tablets, phone top bar, article cards; owner Q-085, Q-086) carried as an S4 widening as for F-019/TASK-008; TASK-006 AC2 reruns after it → next: independent-challenger
+Latest-handoff: gate 2 reopened by komy: readiness-014 F-024: the small-screen fix (TASK-009, owner Q-085) changes the shared signed-in top bar and menu on every signed-in page, beyond CON-001's exceptions; owner chose to add an explicit CON-001 exception so pages fit phones and tablets; invalidated: requirements/v013 design/v005 delivery/v003 handoff/v013 → next: business-analyst
 
 ## Profile
 Profile: standard
@@ -89,12 +89,12 @@ Current-handoff: v013
 | delivery/v002 | delivery | v002 | sha256:35bb9e81b40c659d2133cd31d721ce1fe1bcd492e6c4c972b33ac21c0cf1e8bf | invalidated |
 | handoff/v012 | handoff | v012 | sha256:55c96d310f9b4cdbeedbf751366664d37a5a498a790066dc458079059064a865 | invalidated |
 | requirements/v012 | requirements | v012 | sha256:ebf1fd9f198e3b1499b113974903271a9e5c15ee50c69acef634c724d908db57 | withdrawn |
-| requirements/v013 | requirements | v013 | sha256:5aec079482ec69934926563f217348bce2f571e1dc8b2191b7c48dead565cca9 | approved |
+| requirements/v013 | requirements | v013 | sha256:5aec079482ec69934926563f217348bce2f571e1dc8b2191b7c48dead565cca9 | invalidated |
 | design/v004 | design | v004 | sha256:a0d4097fbde3915aeea5ad4634d4e75ea1d8a976b412501aab6232b72efd2e44 | withdrawn |
-| design/v005 | design | v005 | sha256:e95817690f947b04a3841044f389e67ed4021d639223ddbbb793a1696f19e3e2 | approved |
-| delivery/v003 | delivery | v003 | sha256:5d1ba6c224ab006ef14fc4e8011c898f1b34be9af01895a976ff3e1df66a334d | approved |
+| design/v005 | design | v005 | sha256:e95817690f947b04a3841044f389e67ed4021d639223ddbbb793a1696f19e3e2 | invalidated |
+| delivery/v003 | delivery | v003 | sha256:5d1ba6c224ab006ef14fc4e8011c898f1b34be9af01895a976ff3e1df66a334d | invalidated |
 | handoff/v013 | handoff | v013 | sha256:150dc20337abd8a671e192c77e44625c748126937c4dccab9d3813dac8cfb60a | invalidated |
-| handoff/v014 | handoff | v014 | sha256:2e59e138970dfbf5abc93ebabdd0c0cf92e2a34048762178236b86d4c412ade1 | candidate |
+| handoff/v014 | handoff | v014 | sha256:2e59e138970dfbf5abc93ebabdd0c0cf92e2a34048762178236b86d4c412ade1 | withdrawn |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -265,6 +265,7 @@ Coverage: handoff v013 sha256:150dc20337abd8a671e192c77e44625c748126937c4dccab9d
 | --- | --- | --- | --- | --- | --- | --- |
 | 2026-12-04T08:45:51Z | 5 | SLICE-001,SLICE-003,SLICE-006,SLICE-007,SLICE-009 | delivery/v001 handoff/v010 | Bookkeeping only (readiness-011 F-023): link new gate-6 RISK-201 (accepted cosmetic two-line Sign in at 421-427 and 860-870px) from SLICE-001 and record Not-applicable on SLICE-003, -006, -007, -009 so the residual can be accepted by id; no other map change | komy | user-turn:2026-12-04/Yes, update the map (Recommended) |
 | 2026-12-04T09:51:55Z | 2 | NFR-002,VER-007 | requirements/v011 design/v003 delivery/v002 handoff/v012 | Owner dropped the tablet publishing promise; replace NFR-002 with a works-in-any-normal-web-browser promise (phone, tablet or computer) with no device-specific hand test | komy | user-turn:2026-12-04/Drop the tablet promise; Works on any device; Yes, reopen the requirements |
+| 2026-12-04T12:14:54Z | 2 | CON-001,NFR-002,VER-007 | requirements/v013 design/v005 delivery/v003 handoff/v013 | readiness-014 F-024: the small-screen fix (TASK-009, owner Q-085) changes the shared signed-in top bar and menu on every signed-in page, beyond CON-001's exceptions; owner chose to add an explicit CON-001 exception so pages fit phones and tablets | komy | user-turn:2026-12-04/Menu scope: Change the rule properly (Recommended) |
 
 ## Execution handoff receipts
 | When | Key | Hash | Event | Detail |
@@ -400,3 +401,4 @@ Coverage: handoff v013 sha256:150dc20337abd8a671e192c77e44625c748126937c4dccab9d
 | 2026-12-04T12:05:37Z | ready-with-accepted-risks | handoff-rejected | lead | execution rejected handoff/v013: TASK-006 AC2 (VER-007) automated run failed at 320 and 768 px: the shared signed-in top bar/main menu overflows the screen on every back-office page (S4), and the content back-office written-items table puts Approve and preview links past the screen on phones; reader, front and sign-in pages fit; 1280 px passes all steps. Owner: find all then fix; menu: bottom menu on tablets too; article list: stack as cards on phones (route readiness-rework) |
 | 2026-12-04T12:05:52Z | handoff-rejected | readiness-rework | delivery-slicer | packet-only: TASK-006 AC2 failure at 320/768 px needs a fix task in SLICE-001 (owner Q-085, Q-086); requirements v013, design v005, delivery v003 unchanged |
 | 2026-12-04T12:12:30Z | readiness-rework | readiness-review | independent-challenger | handoff v014 frozen sha256:2e59e138970dfbf5abc93ebabdd0c0cf92e2a34048762178236b86d4c412ade1: new TASK-009 (small-screen fix: bottom menu on tablets, phone top bar, article cards; owner Q-085, Q-086) carried as an S4 widening as for F-019/TASK-008; TASK-006 AC2 reruns after it |
+| 2026-12-04T12:14:54Z | readiness-review | requirements-rework | business-analyst | gate 2 reopened by komy: readiness-014 F-024: the small-screen fix (TASK-009, owner Q-085) changes the shared signed-in top bar and menu on every signed-in page, beyond CON-001's exceptions; owner chose to add an explicit CON-001 exception so pages fit phones and tablets; invalidated: requirements/v013 design/v005 delivery/v003 handoff/v013 |

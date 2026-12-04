@@ -10,12 +10,12 @@
 Initiative: I-001
 Title: Farm planner, blog and academy add-on for Kenyan poultry farmers
 Created: 2026-11-27T17:52:59Z
-Status: readiness-review
-Current-owner: independent-challenger
+Status: readiness-rework
+Current-owner: delivery-slicer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: packet revision after owner declined v008: new TASK-008 (front-page top bar fits 320px+ with Learn link, 6 ACs) before TASK-006; F-019 measurements and owner decision recorded; S4 and protected-test exception for TASK-008 only; residual-risk line corrected; Base-sha ddabe5b unchanged; frozen handoff v009 sha256:f218af34495cf9039691c559e62a8d12e35a4c0f54606eea1fb23096b95991c5 → next: independent-challenger
+Latest-handoff: readiness-009 NOT READY: F-020 (TASK-008 unclear whether brand/tagline/Sign in may shrink or hide; no brand check) and F-021 (AC1 widths leave gaps 361-859px). Owner answered F-020 2026-12-04: 'Spacing and sizes only (Recommended)'. → next: delivery-slicer
 
 ## Profile
 Profile: standard
@@ -329,3 +329,4 @@ Coverage: handoff v007 sha256:284dc06bfb8d4ce4c8df796e72fa1ff2dfd3b6515c0fe14fba
 | 2026-12-04T07:27:26Z | readiness-review | handoff-approval | human:komy (product-owner) | readiness-008 READY WITH ACCEPTED RISKS (F-019 medium: front page sideways scroll at 320px). Lead measured it: ddabe5b scrollWidth 350 at 320px and 340px viewports, caa931d fits. Put to owner as a decision. |
 | 2026-12-04T07:27:27Z | handoff-approval | readiness-rework | delivery-slicer | Owner declined handoff v008 over readiness-008 F-019 (confirmed by lead measurement: at ddabe5b the front page is 350px wide at 320px and 340px viewports, Sign in right edge 350; caa931d fits, 320px scrollWidth 320, Sign in 318). Owner chose to fix it now: add a fix task before TASK-006, allowing a top-bar change (S4) and an update to TASK-005's protected test tests/test_content_learn_links.py. — komy: "Fix it now (Recommended)" [user-turn:2026-12-04/Fix it now (Recommended)] |
 | 2026-12-04T07:32:51Z | readiness-rework | readiness-review | independent-challenger | packet revision after owner declined v008: new TASK-008 (front-page top bar fits 320px+ with Learn link, 6 ACs) before TASK-006; F-019 measurements and owner decision recorded; S4 and protected-test exception for TASK-008 only; residual-risk line corrected; Base-sha ddabe5b unchanged; frozen handoff v009 sha256:f218af34495cf9039691c559e62a8d12e35a4c0f54606eea1fb23096b95991c5 |
+| 2026-12-04T07:35:48Z | readiness-review | readiness-rework | delivery-slicer | readiness-009 NOT READY: F-020 (TASK-008 unclear whether brand/tagline/Sign in may shrink or hide; no brand check) and F-021 (AC1 widths leave gaps 361-859px). Owner answered F-020 2026-12-04: 'Spacing and sizes only (Recommended)'. |

@@ -10,12 +10,12 @@
 Initiative: I-001
 Title: Farm planner, blog and academy add-on for Kenyan poultry farmers
 Created: 2026-11-27T17:52:59Z
-Status: readiness-rework
-Current-owner: delivery-slicer
+Status: readiness-review
+Current-owner: independent-challenger
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: packet-only: TASK-006 AC2 failure at 320/768 px needs a fix task in SLICE-001 (owner Q-085, Q-086); requirements v013, design v005, delivery v003 unchanged → next: delivery-slicer
+Latest-handoff: handoff v014 frozen sha256:2e59e138970dfbf5abc93ebabdd0c0cf92e2a34048762178236b86d4c412ade1: new TASK-009 (small-screen fix: bottom menu on tablets, phone top bar, article cards; owner Q-085, Q-086) carried as an S4 widening as for F-019/TASK-008; TASK-006 AC2 reruns after it → next: independent-challenger
 
 ## Profile
 Profile: standard
@@ -94,6 +94,7 @@ Current-handoff: v013
 | design/v005 | design | v005 | sha256:e95817690f947b04a3841044f389e67ed4021d639223ddbbb793a1696f19e3e2 | approved |
 | delivery/v003 | delivery | v003 | sha256:5d1ba6c224ab006ef14fc4e8011c898f1b34be9af01895a976ff3e1df66a334d | approved |
 | handoff/v013 | handoff | v013 | sha256:150dc20337abd8a671e192c77e44625c748126937c4dccab9d3813dac8cfb60a | invalidated |
+| handoff/v014 | handoff | v014 | sha256:2e59e138970dfbf5abc93ebabdd0c0cf92e2a34048762178236b86d4c412ade1 | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -398,3 +399,4 @@ Coverage: handoff v013 sha256:150dc20337abd8a671e192c77e44625c748126937c4dccab9d
 | 2026-12-04T11:24:42Z | handoff-approval | ready-with-accepted-risks | lead | handoff v013 approved by komy (product-owner,risk-owner) against sha256:150dc20337abd8a671e192c77e44625c748126937c4dccab9d3813dac8cfb60a |
 | 2026-12-04T12:05:37Z | ready-with-accepted-risks | handoff-rejected | lead | execution rejected handoff/v013: TASK-006 AC2 (VER-007) automated run failed at 320 and 768 px: the shared signed-in top bar/main menu overflows the screen on every back-office page (S4), and the content back-office written-items table puts Approve and preview links past the screen on phones; reader, front and sign-in pages fit; 1280 px passes all steps. Owner: find all then fix; menu: bottom menu on tablets too; article list: stack as cards on phones (route readiness-rework) |
 | 2026-12-04T12:05:52Z | handoff-rejected | readiness-rework | delivery-slicer | packet-only: TASK-006 AC2 failure at 320/768 px needs a fix task in SLICE-001 (owner Q-085, Q-086); requirements v013, design v005, delivery v003 unchanged |
+| 2026-12-04T12:12:30Z | readiness-rework | readiness-review | independent-challenger | handoff v014 frozen sha256:2e59e138970dfbf5abc93ebabdd0c0cf92e2a34048762178236b86d4c412ade1: new TASK-009 (small-screen fix: bottom menu on tablets, phone top bar, article cards; owner Q-085, Q-086) carried as an S4 widening as for F-019/TASK-008; TASK-006 AC2 reruns after it |

@@ -10,12 +10,12 @@
 Initiative: I-001
 Title: Farm planner, blog and academy add-on for Kenyan poultry farmers
 Created: 2026-11-27T17:52:59Z
-Status: readiness-rework
-Current-owner: delivery-slicer
+Status: readiness-review
+Current-owner: independent-challenger
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: drift: base 8c0c05b -> ddabe5b (TASK-005 merged); slicer to assess changed paths → next: delivery-slicer
+Latest-handoff: packet-only drift refresh: Base-sha ddabe5b (TASK-005 merged via kenya-poultry PR 7, review PASS x2, 370/370, CI passed); owner S4 'option 1' 420px gap rule and two-test flaky allowance recorded; TASK-006 AC2 now names the two Learn steps assigned by TASK-005; requirements v011, design v003, delivery v001 unchanged; frozen handoff v008 sha256:0dc961a5a92f2940a14078d105ce40e159db0fda079c881f763642a85f24b8fa → next: independent-challenger
 
 ## Profile
 Profile: standard
@@ -82,6 +82,7 @@ Current-handoff: v007
 | handoff/v005 | handoff | v005 | sha256:fb435cb011c157d0995d2f392322c249b851e0c08ef9eb9499cb1776d8998512 | invalidated |
 | handoff/v006 | handoff | v006 | sha256:84c4693d6fe95917fa0dc52e7c2d2c05ca50c6fbf8d7239853e41ceccac8e938 | invalidated |
 | handoff/v007 | handoff | v007 | sha256:284dc06bfb8d4ce4c8df796e72fa1ff2dfd3b6515c0fe14fbadd8b178ee68fd4 | invalidated |
+| handoff/v008 | handoff | v008 | sha256:0dc961a5a92f2940a14078d105ce40e159db0fda079c881f763642a85f24b8fa | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -323,3 +324,4 @@ Coverage: handoff v007 sha256:284dc06bfb8d4ce4c8df796e72fa1ff2dfd3b6515c0fe14fba
 | 2026-12-04T06:15:24Z | handoff-approval | ready | lead | handoff v007 approved by komy (product-owner) against sha256:284dc06bfb8d4ce4c8df796e72fa1ff2dfd3b6515c0fe14fbadd8b178ee68fd4 |
 | 2026-12-04T07:16:30Z | ready | handoff-rejected | lead | execution rejected handoff/v007: Repository drift before execution planning of TASK-006: platform main moved 8c0c05b -> ddabe5b (merge of TASK-005 work, commit 9d4480b, kenya-poultry pull request 7) (route readiness-rework) |
 | 2026-12-04T07:16:30Z | handoff-rejected | readiness-rework | delivery-slicer | drift: base 8c0c05b -> ddabe5b (TASK-005 merged); slicer to assess changed paths |
+| 2026-12-04T07:23:09Z | readiness-rework | readiness-review | independent-challenger | packet-only drift refresh: Base-sha ddabe5b (TASK-005 merged via kenya-poultry PR 7, review PASS x2, 370/370, CI passed); owner S4 'option 1' 420px gap rule and two-test flaky allowance recorded; TASK-006 AC2 now names the two Learn steps assigned by TASK-005; requirements v011, design v003, delivery v001 unchanged; frozen handoff v008 sha256:0dc961a5a92f2940a14078d105ce40e159db0fda079c881f763642a85f24b8fa |

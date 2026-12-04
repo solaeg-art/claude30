@@ -10,12 +10,12 @@
 Initiative: I-001
 Title: Farm planner, blog and academy add-on for Kenyan poultry farmers
 Created: 2026-11-27T17:52:59Z
-Status: readiness-rework
-Current-owner: delivery-slicer
+Status: readiness-review
+Current-owner: independent-challenger
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: drift: base 3dfa2ac -> 8012592 (TASK-003 merged); slicer to assess changed paths → next: delivery-slicer
+Latest-handoff: packet-only drift refresh: Base-sha 8012592 (TASK-003 merged, review PASS, 342/342); slicer assessed no approved outcome, constraint or interface affected → next: independent-challenger
 
 ## Profile
 Profile: standard
@@ -79,6 +79,7 @@ Current-handoff: v004
 | handoff/v002 | handoff | v002 | sha256:ba9b1fd432f9f817d54f71108e12a857deddb25a3d7c40786e70ba08617cb4d6 | invalidated |
 | handoff/v003 | handoff | v003 | sha256:0f1f9e6387fcdf9b719833b988ec3d1f1565c18e5167ea369a7bc3928bdb5925 | invalidated |
 | handoff/v004 | handoff | v004 | sha256:1a90204bf71eca0a9cda3611ec6dbe5db1f92b4e675f44d91cf2abcde0be6c0b | invalidated |
+| handoff/v005 | handoff | v005 | sha256:fb435cb011c157d0995d2f392322c249b851e0c08ef9eb9499cb1776d8998512 | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -296,3 +297,4 @@ Coverage: handoff v004 sha256:1a90204bf71eca0a9cda3611ec6dbe5db1f92b4e675f44d91c
 | 2026-12-03T18:24:19Z | handoff-approval | ready | lead | handoff v004 approved by komy (product-owner) against sha256:1a90204bf71eca0a9cda3611ec6dbe5db1f92b4e675f44d91cf2abcde0be6c0b |
 | 2026-12-04T01:32:07Z | ready | handoff-rejected | lead | execution rejected handoff/v004: Repository drift before execution planning of TASK-004: platform main moved 3dfa2ac -> 8012592 (merge of TASK-003 work, commit 1cd6840, kenya-poultry pull request 4); check-drift reports 9 changed paths, all TASK-003 in-scope files (route readiness-rework) |
 | 2026-12-04T01:32:07Z | handoff-rejected | readiness-rework | delivery-slicer | drift: base 3dfa2ac -> 8012592 (TASK-003 merged); slicer to assess changed paths |
+| 2026-12-04T01:35:32Z | readiness-rework | readiness-review | independent-challenger | packet-only drift refresh: Base-sha 8012592 (TASK-003 merged, review PASS, 342/342); slicer assessed no approved outcome, constraint or interface affected |

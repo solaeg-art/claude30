@@ -303,8 +303,9 @@ SRC-012, SRC-014):
   bar (Q-053), a platform-wide log-settings change for the 7-day rule
   (Q-054), and the layout of the shared signed-in top bar and main menu so
   that they fit phones and tablets, with computers keeping today's top
-  menu, no change to menu items, labels, texts or behaviour, and every
-  role's existing pages left no worse (CON-001, SRC-051, SRC-052).
+  menu, no change to the pre-initiative menu items, labels, texts or
+  behaviour, and every role's existing pages left no worse than at base
+  SHA caa931d8 (CON-001, SRC-051, SRC-052, SRC-053).
 - No fee, charge or subscription for readers or anyone else; the existing
   no-komy-fee rule stays.
 - No payment, SMS provider, credit-bureau or messaging-app integration.

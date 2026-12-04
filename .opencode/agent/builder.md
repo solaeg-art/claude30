@@ -62,7 +62,7 @@ permission:
   # Live enforcement is UNVERIFIED. Verify the exact generated artifact in a
   # fresh runtime, including refused actions; --auto needs separate consent.
   # Guardrails, not filesystem isolation. See toolkit docs/PERMISSIONS.md.
-  shell:
+  bash:
     "*": deny
     "/home/user/bin/nakuru-test*": allow
     "git -C /home/user/nakuru-poultry-platform status*": allow

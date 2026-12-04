@@ -28,7 +28,7 @@ permission:
   todowrite: deny
   task: deny
   doom_loop: deny
-  shell:
+  bash:
     "*": deny
     "git -C /home/user/nakuru-poultry-platform status*": allow
     "git -C /home/user/nakuru-poultry-platform diff*": allow

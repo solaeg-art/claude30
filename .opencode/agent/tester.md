@@ -34,7 +34,7 @@ permission:
   # Live enforcement is UNVERIFIED. Verify exact test/state grants and denied
   # source writes in a fresh runtime. Shell/install scripts bypass edit scope;
   # use disposable environments. Logging is not filesystem isolation.
-  shell:
+  bash:
     "*": deny
     "/home/user/bin/nakuru-test*": allow
     "git -C /home/user/nakuru-poultry-platform status*": allow

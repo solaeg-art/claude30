@@ -10,12 +10,12 @@
 Initiative: I-001
 Title: Farm planner, blog and academy add-on for Kenyan poultry farmers
 Created: 2026-11-27T17:52:59Z
-Status: design-review
-Current-owner: architecture-reviewer
+Status: design-rework
+Current-owner: system-designer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: design v004 frozen sha256:a0d4097fbde3915aeea5ad4634d4e75ea1d8a976b412501aab6232b72efd2e44 against requirements v013 → next: architecture-reviewer
+Latest-handoff: reviews/design-004.md CHANGES_REQUESTED (F-026..F-029, all low) → next: system-designer
 
 ## Profile
 Profile: standard
@@ -376,3 +376,4 @@ Coverage: requirements v013 sha256:5aec079482ec69934926563f217348bce2f571e1dc8b2
 | 2026-12-04T10:40:59Z | requirements-approved | options-review | human:komy (product-owner) | DEC-012 proposed (Gate 3 direction after NFR-002 change); drafts/03-options.md updated |
 | 2026-12-04T10:41:27Z | options-review | designing | system-designer | DEC-012 decided by komy: Option A |
 | 2026-12-04T10:41:30Z | designing | design-review | architecture-reviewer | design v004 frozen sha256:a0d4097fbde3915aeea5ad4634d4e75ea1d8a976b412501aab6232b72efd2e44 against requirements v013 |
+| 2026-12-04T10:45:01Z | design-review | design-rework | system-designer | reviews/design-004.md CHANGES_REQUESTED (F-026..F-029, all low) |

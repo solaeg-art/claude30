@@ -24,13 +24,13 @@ a new serious problem. Design-003 raised three low findings (F-023, F-024,
 F-025). Design v004 does not address any of them: 04-system-design.md says
 "every decision, ADR choice, data rule and residual risk of v003 stands", the
 Flow 7, "Existing logging and access rules" and "Page weight of lists" text is
-unchanged, and SRC-047 has the same hash as in v003. Under discovery-flow.md
-"Independent review rules", every earlier finding must be closed as fixed,
-withdrawn, disputed or accepted-risk, and "anything else keeps the gate
-closed". None of those values honestly applies: the findings still hold, the
-author gave no reason to dispute them, and no human accepted a risk for them.
-Each fix is a sentence or an evidence quote, so one short rework pass should
-close them together with F-026.
+unchanged, and SRC-047 has the same hash as in v003. None of fixed, disputed
+or accepted-risk honestly applies to them. So they are closed as "withdrawn"
+only so they can be restated, unchanged in substance, as new open findings
+F-027, F-028 and F-029. **They are not resolved.** This is the same procedure
+as F-055 being restated as F-056 at the requirements gate. Each fix is a
+sentence or an evidence quote, so one short rework pass should close them
+together with F-026.
 
 ## Findings
 
@@ -39,6 +39,24 @@ close them together with F-026.
 - Problem: The bundled DEC-012 shows komy decided Option A ("Keep them all") as product-owner at 10:41:27Z, one second before the freeze. The three design files still describe DEC-012 as a pending question, and both headers list only DEC-001 to DEC-011 as the governing decided records. The design's content does follow Option A: no option, ADR or risk changed. But the text that approvers read does not record the decision this pass rests on.
 - Why it matters: The design-approval brief and the slicer read these headers to learn which decisions govern the design. A reader who sees DEC-012 as still open could think the DEC-010 question (visual editor) is unresolved, or that pass 004 went ahead before the product-owner answered.
 - Requested change: State in the design headers and in 03-options.md that DEC-012 is decided (Option A, product-owner, with its date), and list it with the governing decisions.
+
+### F-027 - [low] (restates F-023, not resolved) The post-restore notices rely on two behaviours of the existing alert function that the evidence does not show
+- Where: 04-system-design.md Flow 7 and Observability (notice row); ADR-012; 05-data-and-risk.md RISK-108; VER-107; evidence SRC-047 claim 5
+- Problem: Unchanged since design-003. SRC-047 says the alert function "creates the row (unless a duplicate falls inside the dedupe window)" and takes a `dedupe_key`. The design does not say which key a notice uses, so a second notice within the window could be silently skipped. Flow 7 also says that when the email fails "the SMS still carries the record". SRC-047 shows the function calls `send_mail` synchronously before it queues the SMS. It does not show whether an email error stops the SMS from being queued.
+- Why it matters: After a restore, the notices are komy's only list of withdrawals and deletions to re-apply. A skipped notice can make a withdrawn item public again when komy releases the reader hold. That is the RISK-108 case, through a cause RISK-108 does not name.
+- Requested change: State that every notice is unique per action, so it is never deduplicated, and that the SMS is queued even when the email fails. Extend VER-107 to check two notices sent close together and the SMS after an email failure.
+
+### F-028 - [low] (restates F-024, not resolved) The policy-header rule behind "komy's supplier read needs no access-log entry" has no evidence
+- Where: 04-system-design.md "Existing logging and access rules" (last paragraph); evidence SRC-047
+- Problem: Unchanged since design-003. The design says "The policy module's header says komy, as controller, reads every record and only financing reads are access-logged". SRC-047 quotes only current behaviour (successful reads create no access-log entry). It does not quote the header or the rule it states.
+- Why it matters: Whether komy's reading of supplier names (possibly personal data, CON-004) must be access-logged is a rule, not just current behaviour. Right now the rule rests on the designer's reading alone.
+- Requested change: Add the header text, or the rule it states, to the evidence. Or say that the conclusion rests only on current behaviour (SRC-047 claim 2).
+
+### F-029 - [low] (restates F-025, not resolved) Where a web tip's list title comes from is not stated
+- Where: 04-system-design.md "Page weight of lists" and "List summaries (F-022)"
+- Problem: Unchanged since design-003. Every list entry shows a title (at most 120 characters) and a date. The design never says where a web tip's title and date come from: an existing tip field, the tip's text, or the web-approval time.
+- Why it matters: If a builder uses an existing tip field that is not one of the two checked texts, readers see text that the tip fingerprint, the supplier check and the both-languages rule do not cover. That is the same gap F-022 closed for summaries.
+- Requested change: State where a web tip's list title and date come from. If the title is not taken from the two texts already checked, bring it under the fingerprint and the supplier check.
 
 ## Checks on the v013 changes (no finding)
 
@@ -70,9 +88,9 @@ close them together with F-026.
 | F-005 | 001 | fixed | Closed in pass 003. ADR-009 has the same hash. RISK-104 is worded as before. |
 | F-006 | 001 | fixed | Closed in pass 003. |
 | F-007 | 001 | fixed | Closed in pass 003. ADR-006 has the same hash. |
-| F-008 | 001 | fixed | Closed in pass 003. ADR-012 has the same hash. The leftover alert-function detail is F-023, still open. |
+| F-008 | 001 | fixed | Closed in pass 003. ADR-012 has the same hash. The leftover alert-function detail is now open as F-027. |
 | F-009 | 001 | fixed | Closed in pass 003. |
-| F-010 | 001 | fixed | Closed in pass 003. The leftover policy-header claim is F-024, still open. |
+| F-010 | 001 | fixed | Closed in pass 003. The leftover policy-header claim is now open as F-028. |
 | F-011 | 001 | fixed | Closed in pass 003. |
 | F-012 | 001 | fixed | Closed in pass 003. |
 | F-013 | 001 | fixed | Closed in pass 003. |
@@ -84,7 +102,7 @@ close them together with F-026.
 | F-019 | 002 | fixed | Closed in pass 003. |
 | F-020 | 002 | fixed | Closed in pass 003. |
 | F-021 | 002 | fixed | Closed in pass 003. |
-| F-022 | 002 | fixed | Closed in pass 003. The leftover web-tip title is F-025, still open. |
-| F-023 | 003 | not closed (keeps the gate closed) | Not addressed in v004. Flow 7 still says "the SMS still carries the record" after an email failure, and still says nothing about the notice's dedupe key. SRC-047 is unchanged, and VER-107 still does not test two notices sent close together. Requested change as in design-003. |
-| F-024 | 003 | not closed (keeps the gate closed) | Not addressed in v004. "Existing logging and access rules" still cites the policy module's header, and SRC-047 still does not quote it. Requested change as in design-003: quote the header, or base the conclusion only on current behaviour. |
-| F-025 | 003 | not closed (keeps the gate closed) | Not addressed in v004. "Page weight of lists" and "List summaries" still do not say where a web tip's list title and date come from. Requested change as in design-003. |
+| F-022 | 002 | fixed | Closed in pass 003. The leftover web-tip title is now open as F-029. |
+| F-023 | 003 | withdrawn | Withdrawn only so it can be restated as F-027. NOT resolved: v004 left Flow 7, VER-107 and SRC-047 unchanged. Its substance stays open under F-027. |
+| F-024 | 003 | withdrawn | Withdrawn only so it can be restated as F-028. NOT resolved: "Existing logging and access rules" still cites the policy header without evidence. Its substance stays open under F-028. |
+| F-025 | 003 | withdrawn | Withdrawn only so it can be restated as F-029. NOT resolved: the web tip's list title and date source is still unstated. Its substance stays open under F-029. |

@@ -7,7 +7,10 @@
 > review design-001", "Rework of review design-002" and "Applying DEC-011").
 > Follows approved requirements v013
 > (sha256:5aec079482ec69934926563f217348bce2f571e1dc8b2191b7c48dead565cca9)
-> and the decided records DEC-001 to DEC-011. It never fills a human
+> and the decided records DEC-001 to DEC-012. DEC-012 was decided by komy
+> as product-owner on 2026-12-04, Option A ("Keep them all"): DEC-001 to
+> DEC-010 stand as decided after the NFR-002 change, so pass 004 changes no
+> decision, ADR choice or risk. It never fills a human
 > decision. Repository facts are from the execution repository at base SHA
 > caa931d839459d1e98657627053669b0752766c0 (SRC-025, SRC-045 and the
 > designer's own `git show` reads). Diagrams: mermaid. ADRs are in the `adr/`
@@ -166,9 +169,13 @@ From the repository at caa931d8 (evidence SRC-047, medium; design-002 F-017):
   check guards this read, the design limits it by rule: it runs only in the
   content module's approval service, behind the komy check. Review and the
   scoped-read tests of the new module confirm this.
-  The policy module's header says komy, as controller, reads every record
-  and only financing reads are access-logged, so komy's reading of supplier
-  names at approval needs no access-log entry under the existing rules. The
+  The policy module's header (`apps/core/policy.py` lines 15-16 at
+  caa931d8, designer's `git show` read) states the rule: "komy: as
+  controller, reads every record in the back office; nothing is hidden from
+  komy (financing reads would be access-logged; none exist)". Current
+  behaviour matches it: only refusals are access-logged (SRC-047 claim 2).
+  So komy's reading of supplier names at approval needs no access-log entry
+  under the existing rules. The
   query runs in the service layer behind the komy check, not in a reader
   view.
 
@@ -235,14 +242,25 @@ From the repository at caa931d8 (evidence SRC-047, medium; design-002 F-017):
    item's short code and title, and the time. It holds no personal data.
    The notice is sent after the change is committed, using the platform's
    existing alert function, which emails komy at once and queues an SMS to
-   komy. The SMS is only queued: it leaves with the worker's next SMS send
+   komy. **No de-duplication:** every notice is sent with no de-duplication
+   key and no window. The existing function skips an alert only when both a
+   key and a window are given (`apps/core/alerts.py` lines 15-24 at
+   caa931d8, designer's read), so two notices close together, even for the
+   same item, are both sent. Each notice also names its action, item code and
+   time, so no two are identical. The SMS is only queued: it leaves with the worker's next SMS send
    job, about once a minute, then under the existing SMS retry rules
    (SRC-047). A restore that happens before that job runs loses the queued
    SMS, so for very recent actions the email is the only copy.
    If the email fails, the change stands, since a withdrawal must never be
-   undone by a mail problem. komy then sees "notice email not sent" in the
-   back office, and the SMS still carries the record to komy's phone, outside
-   the database. A tip text changed in the SMS tips area sends no notice,
+   undone by a mail problem. **The SMS is still queued when the email
+   fails.** The existing function sends the email before it queues the SMS,
+   so an email error raised there would stop the SMS (`apps/core/alerts.py`
+   lines 25-29 at caa931d8). The content module's notice step therefore
+   catches the email failure and queues the SMS through the existing outbox
+   itself, with the same kind and message, without changing the shared alert
+   function (CON-001). komy then sees "notice email not sent" in the back
+   office, and the SMS carries the record to komy's phone, outside the
+   database. A tip text changed in the SMS tips area sends no notice,
    because that area stays unchanged (CON-001). After a restore the tip text
    and its web approval go back together, to a version komy had approved.
 8. **Launch day.** komy sets the launch-day setting on a copy (ADR-009).
@@ -303,6 +321,17 @@ sequenceDiagram
   is therefore covered by the fingerprint, the supplier check and the
   both-languages rule through the text it comes from, and an edit to the
   text changes it.
+- **Web tip list title and date (F-025).** A web tip's list entry never
+  shows the tip's existing `title` field, which is a single, one-language
+  internal name (`apps/academy/models.py` line 17 at caa931d8, designer's
+  read) that the supplier check and the both-languages rule do not read.
+  Its list title is the start of the web text in the page language, made
+  the same way as the summary (marks removed, cut at a word boundary to at
+  most 120 characters). The title, the web-tip page heading and the summary
+  therefore all come from the two web texts that the tip fingerprint, the
+  supplier check and the both-languages rule cover. Its date is the time of
+  its current web approval (the web-approval record), which is not reader
+  text.
 - **Both languages.** Written items need English and Swahili titles and
   texts (FR-007); video entries need one language label; web tips need
   both web texts non-empty.
@@ -317,8 +346,8 @@ address. Verified by VER-106.
 
 ## Page weight of lists (F-006)
 Blog and academy lists show 10 entries per page, text only: title (at most
-120 characters), a summary (at most 200 characters), language label and
-date; no pictures; older entries on further pages linked by "older" and
+120 characters; for web tips, see "Web tip list title and date"), a
+summary (at most 200 characters), language label and date; no pictures; older entries on further pages linked by "older" and
 "newer". This bounds a list page at well under 100 KB regardless of the
 number of items (VER-105). Item pages are bounded by the approval-time
 weight check (VER-102).

@@ -10,12 +10,12 @@
 Initiative: I-001
 Title: Farm planner, blog and academy add-on for Kenyan poultry farmers
 Created: 2026-11-27T17:52:59Z
-Status: readiness-review
-Current-owner: independent-challenger
+Status: handoff-approval
+Current-owner: human:komy (product-owner)
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: handoff v015 frozen sha256:f5785fde0f49282fefcd7dd84debdb3ba6067577e0526c85a094480cf65b4fe1 against delivery v004 (TASK-009 top bar/menu, TASK-010 phone cards; F-024 route (a)) → next: independent-challenger
+Latest-handoff: reviews/readiness-015.md READY WITH ACCEPTED RISKS (F-024 fixed; F-025 medium: receipt text for RISK-110/111 shortened, komy's own message did contain the Accept words, to be restated at handoff approval; F-026 low carried to execution: TASK-010 not done until AC4 passes on a build with both tasks) → next: human:komy (product-owner)
 
 ## Profile
 Profile: standard
@@ -442,3 +442,4 @@ Coverage: delivery v004 sha256:701c8af45d4460d3d69c7fb3fd3848c01d42a5e7ba24db3b1
 | 2026-12-04T13:17:00Z | slicing | delivery-approval | human:komy (product-owner) | delivery v004 frozen sha256:701c8af45d4460d3d69c7fb3fd3848c01d42a5e7ba24db3b1e5470d328424d21 against requirements v017 and design v008 (TASK-009 small-screen bar/menu in SLICE-001) |
 | 2026-12-04T13:17:43Z | delivery-approval | slicing | delivery-slicer | delivery v004 approved by komy (product-owner,delivery-rep) against sha256:701c8af45d4460d3d69c7fb3fd3848c01d42a5e7ba24db3b1e5470d328424d21; draft the Now-slice handoff packet |
 | 2026-12-04T13:22:27Z | slicing | readiness-review | independent-challenger | handoff v015 frozen sha256:f5785fde0f49282fefcd7dd84debdb3ba6067577e0526c85a094480cf65b4fe1 against delivery v004 (TASK-009 top bar/menu, TASK-010 phone cards; F-024 route (a)) |
+| 2026-12-04T13:25:22Z | readiness-review | handoff-approval | human:komy (product-owner) | reviews/readiness-015.md READY WITH ACCEPTED RISKS (F-024 fixed; F-025 medium: receipt text for RISK-110/111 shortened, komy's own message did contain the Accept words, to be restated at handoff approval; F-026 low carried to execution: TASK-010 not done until AC4 passes on a build with both tasks) |

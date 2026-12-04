@@ -6,7 +6,12 @@ temperature: 0.1
 permission:
   read: allow
   # Unlisted outside folders are refused (deny, not ask: an unanswered ask ends a run).
-  external_directory: deny
+  # T-003 only (owner-approved 2026-12-04); remove at task close.
+  external_directory:
+    "*": deny
+    "/home/user/nakuru-poultry-platform/**": allow
+    "/home/user/nakuru-poultry-platform": allow
+    "/home/user/bin/*": allow
   glob: allow
   grep: allow
   list: allow
@@ -31,6 +36,11 @@ permission:
   # use disposable environments. Logging is not filesystem isolation.
   shell:
     "*": deny
+    "/home/user/bin/nakuru-test*": allow
+    "git -C /home/user/nakuru-poultry-platform status*": allow
+    "git -C /home/user/nakuru-poultry-platform diff*": allow
+    "git -C /home/user/nakuru-poultry-platform log*": allow
+    "git -C /home/user/nakuru-poultry-platform show*": allow
     "node *": allow
     "npm test*": allow
     "npm run test*": allow

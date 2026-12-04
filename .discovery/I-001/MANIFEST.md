@@ -10,12 +10,12 @@
 Initiative: I-001
 Title: Farm planner, blog and academy add-on for Kenyan poultry farmers
 Created: 2026-11-27T17:52:59Z
-Status: ready-with-accepted-risks
-Current-owner: lead
+Status: requirements-rework
+Current-owner: business-analyst
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: handoff v012 approved by komy (product-owner,risk-owner) against sha256:55c96d310f9b4cdbeedbf751366664d37a5a498a790066dc458079059064a865 → next: lead
+Latest-handoff: gate 2 reopened by komy: Owner dropped the tablet publishing promise; replace NFR-002 with a works-in-any-normal-web-browser promise (phone, tablet or computer) with no device-specific hand test; invalidated: requirements/v011 design/v003 delivery/v002 handoff/v012 → next: business-analyst
 
 ## Profile
 Profile: standard
@@ -70,10 +70,10 @@ Current-handoff: v012
 | requirements/v008 | requirements | v008 | sha256:a3ddf8ea01bcd877beb501db95dc082f29a6540a33592ab2afa0b31e6c19baab | withdrawn |
 | requirements/v009 | requirements | v009 | sha256:7b0d0f94f6bc41520618d89eeebe5db2e5e4ae4d4aadc97b46c266a14ef810f9 | withdrawn |
 | requirements/v010 | requirements | v010 | sha256:d7ad5a8ffde18d8ab0abea0f39c70bbe7b71b185a16475e85e352d9ac9e2d26f | withdrawn |
-| requirements/v011 | requirements | v011 | sha256:859793a829779da58821b376ce561aa6c9ff2b7013b50011ee227adb26a72814 | approved |
+| requirements/v011 | requirements | v011 | sha256:859793a829779da58821b376ce561aa6c9ff2b7013b50011ee227adb26a72814 | invalidated |
 | design/v001 | design | v001 | sha256:40818eb523d6b9428e7cc59ddb8cc3e3a329f4b0a5d8cdaeedf001980edbe9e1 | withdrawn |
 | design/v002 | design | v002 | sha256:853cf575446ba58b2844149c2fb885fd201bf3acb1aca517a704df4b9813375f | withdrawn |
-| design/v003 | design | v003 | sha256:0d95a6c3b953439bb873be0380f64ddd5790530945f4b8b408ab32ad391a817f | approved |
+| design/v003 | design | v003 | sha256:0d95a6c3b953439bb873be0380f64ddd5790530945f4b8b408ab32ad391a817f | invalidated |
 | delivery/v001 | delivery | v001 | sha256:d03d8e8a35b5337198727e222c585939166822309dd3f26b186a0a5b66d6e662 | invalidated |
 | handoff/v001 | handoff | v001 | sha256:2d165513ee0141ad50c2c3e4c001ab7db5bbb7dce8fe7f1ec3e79ad870bfe7d1 | withdrawn |
 | handoff/v002 | handoff | v002 | sha256:ba9b1fd432f9f817d54f71108e12a857deddb25a3d7c40786e70ba08617cb4d6 | invalidated |
@@ -86,8 +86,8 @@ Current-handoff: v012
 | handoff/v009 | handoff | v009 | sha256:f218af34495cf9039691c559e62a8d12e35a4c0f54606eea1fb23096b95991c5 | withdrawn |
 | handoff/v010 | handoff | v010 | sha256:c40e9afd43eb21841f2abe0273a15b7903b70dda328191dddb390c124308fd03 | invalidated |
 | handoff/v011 | handoff | v011 | sha256:e93b6306962b11c9dc73514b993764e39f9ee0e76bf049c4fd5cc7d448e112c5 | withdrawn |
-| delivery/v002 | delivery | v002 | sha256:35bb9e81b40c659d2133cd31d721ce1fe1bcd492e6c4c972b33ac21c0cf1e8bf | approved |
-| handoff/v012 | handoff | v012 | sha256:55c96d310f9b4cdbeedbf751366664d37a5a498a790066dc458079059064a865 | approved |
+| delivery/v002 | delivery | v002 | sha256:35bb9e81b40c659d2133cd31d721ce1fe1bcd492e6c4c972b33ac21c0cf1e8bf | invalidated |
+| handoff/v012 | handoff | v012 | sha256:55c96d310f9b4cdbeedbf751366664d37a5a498a790066dc458079059064a865 | invalidated |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -246,6 +246,7 @@ Coverage: handoff v012 sha256:55c96d310f9b4cdbeedbf751366664d37a5a498a790066dc45
 | When | From-gate | Impact | Invalidated | Reason | Human | Receipt |
 | --- | --- | --- | --- | --- | --- | --- |
 | 2026-12-04T08:45:51Z | 5 | SLICE-001,SLICE-003,SLICE-006,SLICE-007,SLICE-009 | delivery/v001 handoff/v010 | Bookkeeping only (readiness-011 F-023): link new gate-6 RISK-201 (accepted cosmetic two-line Sign in at 421-427 and 860-870px) from SLICE-001 and record Not-applicable on SLICE-003, -006, -007, -009 so the residual can be accepted by id; no other map change | komy | user-turn:2026-12-04/Yes, update the map (Recommended) |
+| 2026-12-04T09:51:55Z | 2 | NFR-002,VER-007 | requirements/v011 design/v003 delivery/v002 handoff/v012 | Owner dropped the tablet publishing promise; replace NFR-002 with a works-in-any-normal-web-browser promise (phone, tablet or computer) with no device-specific hand test | komy | user-turn:2026-12-04/Drop the tablet promise; Works on any device; Yes, reopen the requirements |
 
 ## Execution handoff receipts
 | When | Key | Hash | Event | Detail |
@@ -357,3 +358,4 @@ Coverage: handoff v012 sha256:55c96d310f9b4cdbeedbf751366664d37a5a498a790066dc45
 | 2026-12-04T08:53:19Z | slicing | readiness-review | independent-challenger | packet refresh on delivery v002: Base-sha 0fcc222 (TASK-008 merged); RISK-201 (two-line Sign in at 421-427 and 860-870px) defined in delivery v002 and accepted by komy as risk-owner; TASK-006 unchanged; frozen handoff v012 sha256:55c96d310f9b4cdbeedbf751366664d37a5a498a790066dc458079059064a865 |
 | 2026-12-04T08:54:53Z | readiness-review | handoff-approval | human:komy (product-owner) | readiness-012 READY WITH ACCEPTED RISKS (F-023 closed; RISK-201 accepted in MANIFEST) on frozen handoff v012 sha256:55c96d310f9b4cdbeedbf751366664d37a5a498a790066dc458079059064a865 |
 | 2026-12-04T09:06:36Z | handoff-approval | ready-with-accepted-risks | lead | handoff v012 approved by komy (product-owner,risk-owner) against sha256:55c96d310f9b4cdbeedbf751366664d37a5a498a790066dc458079059064a865 |
+| 2026-12-04T09:51:55Z | ready-with-accepted-risks | requirements-rework | business-analyst | gate 2 reopened by komy: Owner dropped the tablet publishing promise; replace NFR-002 with a works-in-any-normal-web-browser promise (phone, tablet or computer) with no device-specific hand test; invalidated: requirements/v011 design/v003 delivery/v002 handoff/v012 |

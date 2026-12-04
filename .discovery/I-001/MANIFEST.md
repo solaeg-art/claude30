@@ -264,6 +264,7 @@ Coverage: handoff v012 sha256:55c96d310f9b4cdbeedbf751366664d37a5a498a790066dc45
 | 2026-12-04T07:16:30Z | handoff/v007 | sha256:284dc06bfb8d4ce4c8df796e72fa1ff2dfd3b6515c0fe14fbadd8b178ee68fd4 | rejected | route=readiness-rework; source=execution T-006 against exported commit f74b9be (handoff v007 sha256:284dc06bfb8d4ce4c8df796e72fa1ff2dfd3b6515c0fe14fbadd8b178ee68fd4); reason=Repository drift before execution planning of TASK-006: platform main moved 8c0c05b -> ddabe5b (merge of TASK-005 work, commit 9d4480b, kenya-poultry pull request 7) |
 | 2026-12-04T07:41:35Z | handoff/v010 | sha256:c40e9afd43eb21841f2abe0273a15b7903b70dda328191dddb390c124308fd03 | exported | commit=8dd06a00a6bd29eebfa3d1ec6d0943096a20d4ab |
 | 2026-12-04T08:33:23Z | handoff/v010 | sha256:c40e9afd43eb21841f2abe0273a15b7903b70dda328191dddb390c124308fd03 | rejected | route=readiness-rework; source=execution T-007 against exported handoff v010 sha256:c40e9afd43eb21841f2abe0273a15b7903b70dda328191dddb390c124308fd03; reason=Repository drift before execution planning of TASK-006: platform main moved ddabe5b -> 0fcc222 (merge of TASK-008 work, commit 9f7a07a, kenya-poultry pull request 8) |
+| 2026-12-04T09:06:38Z | handoff/v012 | sha256:55c96d310f9b4cdbeedbf751366664d37a5a498a790066dc458079059064a865 | exported | commit=624e08b6818f3919b19f440d94402b7a0784ce27 |
 
 ## Transition log
 | When | From | To | Owner | Evidence |

@@ -10,12 +10,12 @@
 Initiative: I-001
 Title: Farm planner, blog and academy add-on for Kenyan poultry farmers
 Created: 2026-11-27T17:52:59Z
-Status: handoff-approval
-Current-owner: human:komy (product-owner)
+Status: ready
+Current-owner: lead
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: readiness-010 READY (F-020, F-021 closed; F-022 low non-blocking: Sign in reduction size unbounded, recorded for reviewer and owner) on frozen handoff v010 sha256:c40e9afd43eb21841f2abe0273a15b7903b70dda328191dddb390c124308fd03 → next: human:komy (product-owner)
+Latest-handoff: handoff v010 approved by komy (product-owner) against sha256:c40e9afd43eb21841f2abe0273a15b7903b70dda328191dddb390c124308fd03 → next: lead
 
 ## Profile
 Profile: standard
@@ -56,7 +56,7 @@ Agent-toolkit-commit: 2db06e7f2ed25721f86de3aa95561f166d9c67c8
 Current-requirements: v011
 Current-design: v003
 Current-delivery: v001
-Current-handoff: v007
+Current-handoff: v010
 
 | Key | Type | Version | Hash | State |
 | --- | --- | --- | --- | --- |
@@ -84,7 +84,7 @@ Current-handoff: v007
 | handoff/v007 | handoff | v007 | sha256:284dc06bfb8d4ce4c8df796e72fa1ff2dfd3b6515c0fe14fbadd8b178ee68fd4 | invalidated |
 | handoff/v008 | handoff | v008 | sha256:0dc961a5a92f2940a14078d105ce40e159db0fda079c881f763642a85f24b8fa | withdrawn |
 | handoff/v009 | handoff | v009 | sha256:f218af34495cf9039691c559e62a8d12e35a4c0f54606eea1fb23096b95991c5 | withdrawn |
-| handoff/v010 | handoff | v010 | sha256:c40e9afd43eb21841f2abe0273a15b7903b70dda328191dddb390c124308fd03 | candidate |
+| handoff/v010 | handoff | v010 | sha256:c40e9afd43eb21841f2abe0273a15b7903b70dda328191dddb390c124308fd03 | approved |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -99,6 +99,7 @@ Current-handoff: v007
 | handoff/v005 | sha256:fb435cb011c157d0995d2f392322c249b851e0c08ef9eb9499cb1776d8998512 | komy | product-owner | 2026-12-04T01:38:07Z | I approve handoff v005 sha256:fb435cb011c157d0995d2f392322c249b851e0c08ef9eb9499cb1776d8998512 | user-turn:2026-12-04/I approve handoff v005 sha256:fb435cb0 | product-owner: execution may plan TASK-004 against base 8012592; outcomes, criteria and scope of TASK-004..006 unchanged from v004; F-015, F-016 and F-017 left open as low, non-blocking |
 | handoff/v006 | sha256:84c4693d6fe95917fa0dc52e7c2d2c05ca50c6fbf8d7239853e41ceccac8e938 | komy | product-owner | 2026-12-04T05:31:54Z | I approve handoff v006 sha256:84c4693d6fe95917fa0dc52e7c2d2c05ca50c6fbf8d7239853e41ceccac8e938 | user-turn:2026-12-04/I approve handoff v006 sha256:84c4693d | product-owner: execution may plan TASK-005 or TASK-007 against base 9f211cd; outcomes, criteria and scope of TASK-005, TASK-006 and TASK-007 as in handoff v006; F-018 (flaky-test allowance vs 'zero failures') left for task planning |
 | handoff/v007 | sha256:284dc06bfb8d4ce4c8df796e72fa1ff2dfd3b6515c0fe14fbadd8b178ee68fd4 | komy | product-owner | 2026-12-04T06:15:24Z | I approve handoff v007 sha256:284dc06bfb8d4ce4c8df796e72fa1ff2dfd3b6515c0fe14fbadd8b178ee68fd4 | user-turn:2026-12-04/I approve handoff v007 sha256:284dc06b | product-owner: execution may build TASK-005 against base 8c0c05b; outcomes, criteria and scope of TASK-005 and TASK-006 as in handoff v007 |
+| handoff/v010 | sha256:c40e9afd43eb21841f2abe0273a15b7903b70dda328191dddb390c124308fd03 | komy | product-owner | 2026-12-04T07:41:34Z | I approve handoff v010 sha256:c40e9afd43eb21841f2abe0273a15b7903b70dda328191dddb390c124308fd03 | user-turn:2026-12-04/I approve handoff v010 sha256:c40e9afd43eb21841f2abe0273a15b7903b70dda328191dddb390c124308fd03 | product-owner: fixes execution packet v010 at Base-sha ddabe5b for the remaining Now-slice tasks TASK-008 (front-page top bar fits 320px and up, spacing and sizes only, owner sees Sign in size before merge) then TASK-006 (release checks); residual risk: SLICE-001 may not fully close until SLICE-002 if the tablet run needs an internet-reachable copy; reversible: each task lands as a separate pull request; a later change to platform main or to requirements/design invalidates this packet |
 
 ## Questions
 | ID | Class | Gate | Question | Answer-owner | Resolution-owner | Due | State | Answer | Receipt |
@@ -232,7 +233,7 @@ Current-handoff: v007
 | RISK-017 | risk-owner | accepted | komy | Accept RISK-001, RISK-002, RISK-003, RISK-004, RISK-006, RISK-008, RISK-009, RISK-011, RISK-012, RISK-013, RISK-015, RISK-016, RISK-017 | user-turn:2026-11-29/Accept RISK-001, RISK-002, RISK-003, RISK-004, RISK-006, RISK-008, RISK-009, RISK-011, RISK-012, RISK-013, RISK-015, RISK-016, RISK-017 | sha256:cef727d4381d57f52c202b1293f96d83096fae7d07f8361f38b53483b7311156 |
 
 ## Coverage
-Coverage: handoff v007 sha256:284dc06bfb8d4ce4c8df796e72fa1ff2dfd3b6515c0fe14fbadd8b178ee68fd4: stage=handoff nodes=129 outcomes=1 requirements=60 verified=60 sliced=60 tasks=7
+Coverage: handoff v010 sha256:c40e9afd43eb21841f2abe0273a15b7903b70dda328191dddb390c124308fd03: stage=handoff nodes=130 outcomes=1 requirements=60 verified=60 sliced=60 tasks=8
 
 ## Invalidations
 | When | From-gate | Impact | Invalidated | Reason | Human | Receipt |
@@ -333,3 +334,4 @@ Coverage: handoff v007 sha256:284dc06bfb8d4ce4c8df796e72fa1ff2dfd3b6515c0fe14fba
 | 2026-12-04T07:35:48Z | readiness-review | readiness-rework | delivery-slicer | readiness-009 NOT READY: F-020 (TASK-008 unclear whether brand/tagline/Sign in may shrink or hide; no brand check) and F-021 (AC1 widths leave gaps 361-859px). Owner answered F-020 2026-12-04: 'Spacing and sizes only (Recommended)'. |
 | 2026-12-04T07:38:30Z | readiness-rework | readiness-review | independent-challenger | TASK-008 rework for readiness-009: F-020 owner answer 'Spacing and sizes only (Recommended)' written into S4/TASK-008 plus AC7 brand visibility; F-021 AC1 is a 1px sweep 320-861 plus 1280; Base-sha ddabe5b unchanged; frozen handoff v010 sha256:c40e9afd43eb21841f2abe0273a15b7903b70dda328191dddb390c124308fd03 |
 | 2026-12-04T07:40:24Z | readiness-review | handoff-approval | human:komy (product-owner) | readiness-010 READY (F-020, F-021 closed; F-022 low non-blocking: Sign in reduction size unbounded, recorded for reviewer and owner) on frozen handoff v010 sha256:c40e9afd43eb21841f2abe0273a15b7903b70dda328191dddb390c124308fd03 |
+| 2026-12-04T07:41:34Z | handoff-approval | ready | lead | handoff v010 approved by komy (product-owner) against sha256:c40e9afd43eb21841f2abe0273a15b7903b70dda328191dddb390c124308fd03 |

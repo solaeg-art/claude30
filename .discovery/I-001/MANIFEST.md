@@ -10,12 +10,12 @@
 Initiative: I-001
 Title: Farm planner, blog and academy add-on for Kenyan poultry farmers
 Created: 2026-11-27T17:52:59Z
-Status: design-approved
+Status: slicing
 Current-owner: delivery-slicer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: design v008 approved by komy (architect,risk-owner) against sha256:e8fba84262f885d8de1bd919b65b6e6f5336dc189c9cc12712c932f405a5ad03 → next: delivery-slicer
+Latest-handoff: design v008 approved; delivery v003 invalidated; rework delivery against design v008 (adds small-screen top bar/menu work per ADR-014) → next: delivery-slicer
 
 ## Profile
 Profile: standard
@@ -435,3 +435,4 @@ Coverage: design v008 sha256:e8fba84262f885d8de1bd919b65b6e6f5336dc189c9cc12712c
 | 2026-12-04T12:59:57Z | design-rework | design-review | architecture-reviewer | design v008 frozen sha256:e8fba84262f885d8de1bd919b65b6e6f5336dc189c9cc12712c932f405a5ad03 |
 | 2026-12-04T13:01:23Z | design-review | design-approval | human:komy (architect) | reviews/design-008.md PASS (F-032 fixed; F-001..F-032 closed) |
 | 2026-12-04T13:13:24Z | design-approval | design-approved | delivery-slicer | design v008 approved by komy (architect,risk-owner) against sha256:e8fba84262f885d8de1bd919b65b6e6f5336dc189c9cc12712c932f405a5ad03 |
+| 2026-12-04T13:13:30Z | design-approved | slicing | delivery-slicer | design v008 approved; delivery v003 invalidated; rework delivery against design v008 (adds small-screen top bar/menu work per ADR-014) |

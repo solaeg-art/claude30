@@ -302,9 +302,9 @@ SRC-012, SRC-014):
   the platform (Q-052), a "Learn" link in the public front page's section
   bar (Q-053), a platform-wide log-settings change for the 7-day rule
   (Q-054), and the layout of the shared signed-in top bar and main menu so
-  that signed-in pages fit phones and tablets, with computers keeping
-  today's top menu and no change to menu items, texts or behaviour (CON-001,
-  SRC-051).
+  that they fit phones and tablets, with computers keeping today's top
+  menu, no change to menu items, labels, texts or behaviour, and every
+  role's existing pages left no worse (CON-001, SRC-051, SRC-052).
 - No fee, charge or subscription for readers or anyone else; the existing
   no-komy-fee rule stays.
 - No payment, SMS provider, credit-bureau or messaging-app integration.

@@ -10,12 +10,12 @@
 Initiative: I-001
 Title: Farm planner, blog and academy add-on for Kenyan poultry farmers
 Created: 2026-11-27T17:52:59Z
-Status: requirements-review
-Current-owner: independent-challenger
+Status: requirements-approval
+Current-owner: human:komy (product-owner)
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: requirements v017 frozen sha256:dadaef86f87ffa1ed02f386fc4929e2fc80b8f21eaae9cb8d9adc7654c969259 (reworks requirements-016 F-066, F-067) → next: independent-challenger
+Latest-handoff: reviews/requirements-017.md PASS on v017 sha256:dadaef86f87ffa1ed02f386fc4929e2fc80b8f21eaae9cb8d9adc7654c969259 → next: human:komy (product-owner)
 
 ## Profile
 Profile: standard
@@ -414,3 +414,4 @@ Coverage: handoff v013 sha256:150dc20337abd8a671e192c77e44625c748126937c4dccab9d
 | 2026-12-04T12:32:02Z | requirements-rework | requirements-review | independent-challenger | requirements v016 frozen sha256:19328b7ca21fede10cb9881784705156af1de029bb064c3bf81e4eb195a45516 (reworks requirements-015 F-063..F-065; Q-087/SRC-054) |
 | 2026-12-04T12:34:11Z | requirements-review | requirements-rework | business-analyst | reviews/requirements-016.md CHANGES_REQUESTED (F-066, F-067) |
 | 2026-12-04T12:34:52Z | requirements-rework | requirements-review | independent-challenger | requirements v017 frozen sha256:dadaef86f87ffa1ed02f386fc4929e2fc80b8f21eaae9cb8d9adc7654c969259 (reworks requirements-016 F-066, F-067) |
+| 2026-12-04T12:36:19Z | requirements-review | requirements-approval | human:komy (product-owner) | reviews/requirements-017.md PASS on v017 sha256:dadaef86f87ffa1ed02f386fc4929e2fc80b8f21eaae9cb8d9adc7654c969259 |

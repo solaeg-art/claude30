@@ -10,12 +10,12 @@
 Initiative: I-001
 Title: Farm planner, blog and academy add-on for Kenyan poultry farmers
 Created: 2026-11-27T17:52:59Z
-Status: requirements-review
-Current-owner: independent-challenger
+Status: requirements-rework
+Current-owner: business-analyst
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: requirements v012 frozen sha256:ebf1fd9f198e3b1499b113974903271a9e5c15ee50c69acef634c724d908db57 → next: independent-challenger
+Latest-handoff: reviews/requirements-012.md CHANGES_REQUESTED (F-056..F-059) → next: business-analyst
 
 ## Profile
 Profile: standard
@@ -194,6 +194,7 @@ Current-handoff: v012
 | Q-081 | non-blocking | 2 | Now the tablet promise is gone, where does komy practise the sign-in recovery guide once before launch (FR-017, RISK-019, VER-017)? | product-owner | business-analyst | Gate 2 approval | answered | Any device (Recommended) | komy; user-turn:2026-12-04/Practice run: Any device (Recommended) |
 | Q-082 | non-blocking | 2 | Should the automated browser run for NFR-002/VER-007 check both a phone-sized and a computer-sized screen? | product-owner | business-analyst | Gate 2 approval | answered | Phone and computer (Recommended): test at a small phone width (320 pixels) and at a normal computer width | komy; user-turn:2026-12-04/Screen sizes: Phone and computer (Recommended) |
 | Q-083 | non-blocking | 2 | Read-back: VER-007 becomes an automated browser test by the building team's tester, with no hand check by komy. Correct? | product-owner | business-analyst | Gate 2 approval | answered | Yes, that's right | komy; user-turn:2026-12-04/Who checks: Yes, that's right |
+| Q-084 | non-blocking | 2 | Which screen widths should the automated browser run for NFR-002/VER-007 test (reviewer F-058, F-059: no tablet width; 1280 unconfirmed)? | product-owner | business-analyst | Gate 2 approval | answered | Phone, tablet, computer (Recommended): 320 pixels (small phone), 768 pixels (tablet) and 1280 pixels (normal computer) | komy; user-turn:2026-12-04/Test sizes: Phone, tablet, computer (Recommended) |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |
@@ -364,3 +365,4 @@ Coverage: handoff v012 sha256:55c96d310f9b4cdbeedbf751366664d37a5a498a790066dc45
 | 2026-12-04T09:06:36Z | handoff-approval | ready-with-accepted-risks | lead | handoff v012 approved by komy (product-owner,risk-owner) against sha256:55c96d310f9b4cdbeedbf751366664d37a5a498a790066dc458079059064a865 |
 | 2026-12-04T09:51:55Z | ready-with-accepted-risks | requirements-rework | business-analyst | gate 2 reopened by komy: Owner dropped the tablet publishing promise; replace NFR-002 with a works-in-any-normal-web-browser promise (phone, tablet or computer) with no device-specific hand test; invalidated: requirements/v011 design/v003 delivery/v002 handoff/v012 |
 | 2026-12-04T09:58:55Z | requirements-rework | requirements-review | independent-challenger | requirements v012 frozen sha256:ebf1fd9f198e3b1499b113974903271a9e5c15ee50c69acef634c724d908db57 |
+| 2026-12-04T10:01:35Z | requirements-review | requirements-rework | business-analyst | reviews/requirements-012.md CHANGES_REQUESTED (F-056..F-059) |

@@ -10,12 +10,12 @@
 Initiative: I-001
 Title: Farm planner, blog and academy add-on for Kenyan poultry farmers
 Created: 2026-11-27T17:52:59Z
-Status: design-approval
-Current-owner: human:komy (architect)
+Status: design-approved
+Current-owner: delivery-slicer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: reviews/design-008.md PASS (F-032 fixed; F-001..F-032 closed) → next: human:komy (architect)
+Latest-handoff: design v008 approved by komy (architect,risk-owner) against sha256:e8fba84262f885d8de1bd919b65b6e6f5336dc189c9cc12712c932f405a5ad03 → next: delivery-slicer
 
 ## Profile
 Profile: standard
@@ -54,7 +54,7 @@ Agent-toolkit-commit: 2db06e7f2ed25721f86de3aa95561f166d9c67c8
 
 ## Baselines
 Current-requirements: v017
-Current-design: v005
+Current-design: v008
 Current-delivery: v003
 Current-handoff: v013
 
@@ -101,7 +101,7 @@ Current-handoff: v013
 | requirements/v017 | requirements | v017 | sha256:dadaef86f87ffa1ed02f386fc4929e2fc80b8f21eaae9cb8d9adc7654c969259 | approved |
 | design/v006 | design | v006 | sha256:349a7e22b6301daa4a4203edf6101ac00d2e160515dda861a1f553f6eda30488 | withdrawn |
 | design/v007 | design | v007 | sha256:8fe4046a1a9e660348cde9f9a6ce910fdd8c08d70de733ba1ced85e2c1adc0cb | withdrawn |
-| design/v008 | design | v008 | sha256:e8fba84262f885d8de1bd919b65b6e6f5336dc189c9cc12712c932f405a5ad03 | candidate |
+| design/v008 | design | v008 | sha256:e8fba84262f885d8de1bd919b65b6e6f5336dc189c9cc12712c932f405a5ad03 | approved |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -125,6 +125,7 @@ Current-handoff: v013
 | delivery/v003 | sha256:5d1ba6c224ab006ef14fc4e8011c898f1b34be9af01895a976ff3e1df66a334d | komy | product-owner,delivery-rep | 2026-12-04T11:21:32Z | I approve delivery v003 sha256:5d1ba6c2 as product owner and delivery representative. The plan is doable | user-turn:2026-12-04/I approve delivery v003 sha256:5d1ba6c2 as product owner and delivery representative. The plan is doable | product-owner: delivery v003 (same slices and order; VER-007 automated per slice at 320/768/1280 px, SPIKE-001 on Android Chrome, SLICE-006 links NFR-002) becomes the base for the execution packet; delivery-rep: the plan is doable |
 | handoff/v013 | sha256:150dc20337abd8a671e192c77e44625c748126937c4dccab9d3813dac8cfb60a | komy | product-owner,risk-owner | 2026-12-04T11:24:42Z | I approve handoff v013 sha256:150dc203 as product owner and risk owner | user-turn:2026-12-04/I approve handoff v013 sha256:150dc203 as product owner and risk owner | product-owner: handoff v013 (SLICE-001; TASK-006 AC2 now the tester's automated VER-007 run at 320/768/1280 px) is released to the building team; risk-owner: proceeds with residual risks RISK-001, 002, 003, 006, 007, 008, 015, 109, 201 accepted |
 | requirements/v017 | sha256:dadaef86f87ffa1ed02f386fc4929e2fc80b8f21eaae9cb8d9adc7654c969259 | komy | product-owner | 2026-12-04T12:38:22Z | I approve requirements v017 sha256:dadaef86 | user-turn:2026-12-04/I approve requirements v017 sha256:dadaef86 | product-owner: requirements v017 (CON-001 exception: shared signed-in top bar and menu may change so pages fit 320/768 px; pre-initiative menu items and labels kept; every signed-in page no worse than caa931d8; 1280 px unchanged) become the base; design, delivery and handoff are reworked against them and come back for approval |
+| design/v008 | sha256:e8fba84262f885d8de1bd919b65b6e6f5336dc189c9cc12712c932f405a5ad03 | komy | architect,risk-owner | 2026-12-04T13:13:24Z | I approve design v008 sha256:e8fba842. Accept RISK-101, RISK-102, RISK-103, RISK-104, RISK-105, RISK-108, RISK-109, RISK-110, RISK-111 | user-turn:2026-12-04/I approve design v008 sha256:e8fba842 | architect: design v008 becomes the fixed design baseline (ADR-014 top bar/menu, switch-over width at least ~1143 px with a scrollbar and at most 1280, labels on one line); delivery slicing restarts against it; changes remain reversible by a new design version, and any later design change invalidates delivery and handoff built on v008; risk-owner: RISK-101..105, 108..111 accepted as residual (incl. RISK-110 unsampled page, RISK-111 wide-screen overhang ~51/30 px with a build stop if larger); a change to any accepted risk's wording needs re-acceptance |
 
 ## Questions
 | ID | Class | Gate | Question | Answer-owner | Resolution-owner | Due | State | Answer | Receipt |
@@ -272,7 +273,7 @@ Current-handoff: v013
 | RISK-111 | risk-owner | accepted | komy | I approve design v008 sha256:e8fba842. Accept RISK-101, RISK-102, RISK-103, RISK-104, RISK-105, RISK-108, RISK-109, RISK-110, RISK-111 | user-turn:2026-12-04/I approve design v008 sha256:e8fba842 | sha256:5beeca78e1ab554ec910c44123a58e118a4e142cd0323ca99639f89ef39613bf |
 
 ## Coverage
-Coverage: requirements v017 sha256:dadaef86f87ffa1ed02f386fc4929e2fc80b8f21eaae9cb8d9adc7654c969259: stage=requirements nodes=70 outcomes=1 requirements=51 verified=51 sliced=0 tasks=0
+Coverage: design v008 sha256:e8fba84262f885d8de1bd919b65b6e6f5336dc189c9cc12712c932f405a5ad03: stage=design nodes=118 outcomes=1 requirements=62 verified=62 sliced=0 tasks=0
 
 ## Invalidations
 | When | From-gate | Impact | Invalidated | Reason | Human | Receipt |
@@ -433,3 +434,4 @@ Coverage: requirements v017 sha256:dadaef86f87ffa1ed02f386fc4929e2fc80b8f21eaae9
 | 2026-12-04T12:58:46Z | design-review | design-rework | system-designer | reviews/design-007.md CHANGES_REQUESTED (F-032) |
 | 2026-12-04T12:59:57Z | design-rework | design-review | architecture-reviewer | design v008 frozen sha256:e8fba84262f885d8de1bd919b65b6e6f5336dc189c9cc12712c932f405a5ad03 |
 | 2026-12-04T13:01:23Z | design-review | design-approval | human:komy (architect) | reviews/design-008.md PASS (F-032 fixed; F-001..F-032 closed) |
+| 2026-12-04T13:13:24Z | design-approval | design-approved | delivery-slicer | design v008 approved by komy (architect,risk-owner) against sha256:e8fba84262f885d8de1bd919b65b6e6f5336dc189c9cc12712c932f405a5ad03 |

@@ -10,12 +10,12 @@
 Initiative: I-001
 Title: Farm planner, blog and academy add-on for Kenyan poultry farmers
 Created: 2026-11-27T17:52:59Z
-Status: requirements-approval
-Current-owner: human:komy (product-owner)
+Status: requirements-approved
+Current-owner: system-designer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: reviews/requirements-017.md PASS on v017 sha256:dadaef86f87ffa1ed02f386fc4929e2fc80b8f21eaae9cb8d9adc7654c969259 → next: human:komy (product-owner)
+Latest-handoff: requirements v017 approved by komy (product-owner) against sha256:dadaef86f87ffa1ed02f386fc4929e2fc80b8f21eaae9cb8d9adc7654c969259 → next: system-designer
 
 ## Profile
 Profile: standard
@@ -53,7 +53,7 @@ Agent-toolkit-commit: 2db06e7f2ed25721f86de3aa95561f166d9c67c8
 | --- | --- | --- | --- |
 
 ## Baselines
-Current-requirements: v013
+Current-requirements: v017
 Current-design: v005
 Current-delivery: v003
 Current-handoff: v013
@@ -98,7 +98,7 @@ Current-handoff: v013
 | requirements/v014 | requirements | v014 | sha256:8ac5ec0c045e414fe291f85c2a4a0aadd68a0bca3e547485228bc4668cb02271 | withdrawn |
 | requirements/v015 | requirements | v015 | sha256:5ccafef6c0b2f3baf1b654ac2a266a7898b3f9d880bff784342a5f86a0d21347 | withdrawn |
 | requirements/v016 | requirements | v016 | sha256:19328b7ca21fede10cb9881784705156af1de029bb064c3bf81e4eb195a45516 | withdrawn |
-| requirements/v017 | requirements | v017 | sha256:dadaef86f87ffa1ed02f386fc4929e2fc80b8f21eaae9cb8d9adc7654c969259 | candidate |
+| requirements/v017 | requirements | v017 | sha256:dadaef86f87ffa1ed02f386fc4929e2fc80b8f21eaae9cb8d9adc7654c969259 | approved |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -121,6 +121,7 @@ Current-handoff: v013
 | design/v005 | sha256:e95817690f947b04a3841044f389e67ed4021d639223ddbbb793a1696f19e3e2 | komy | architect,risk-owner | 2026-12-04T10:57:28Z | I approve design v005 sha256:e9581769. Accept RISK-101, RISK-102, RISK-103, RISK-104, RISK-105, RISK-108, RISK-109 | user-turn:2026-12-04/I approve design v005 sha256:e9581769. Accept RISK-101, RISK-102, RISK-103, RISK-104, RISK-105, RISK-108, RISK-109 | architect: design v005 (any-browser publishing, VER-007 automated at 320/768/1280 px, governed by DEC-001..012) becomes the base for slicing and the build packet; risk-owner: residual risks RISK-101, 102, 103, 104, 105, 108, 109 accepted with design v005 |
 | delivery/v003 | sha256:5d1ba6c224ab006ef14fc4e8011c898f1b34be9af01895a976ff3e1df66a334d | komy | product-owner,delivery-rep | 2026-12-04T11:21:32Z | I approve delivery v003 sha256:5d1ba6c2 as product owner and delivery representative. The plan is doable | user-turn:2026-12-04/I approve delivery v003 sha256:5d1ba6c2 as product owner and delivery representative. The plan is doable | product-owner: delivery v003 (same slices and order; VER-007 automated per slice at 320/768/1280 px, SPIKE-001 on Android Chrome, SLICE-006 links NFR-002) becomes the base for the execution packet; delivery-rep: the plan is doable |
 | handoff/v013 | sha256:150dc20337abd8a671e192c77e44625c748126937c4dccab9d3813dac8cfb60a | komy | product-owner,risk-owner | 2026-12-04T11:24:42Z | I approve handoff v013 sha256:150dc203 as product owner and risk owner | user-turn:2026-12-04/I approve handoff v013 sha256:150dc203 as product owner and risk owner | product-owner: handoff v013 (SLICE-001; TASK-006 AC2 now the tester's automated VER-007 run at 320/768/1280 px) is released to the building team; risk-owner: proceeds with residual risks RISK-001, 002, 003, 006, 007, 008, 015, 109, 201 accepted |
+| requirements/v017 | sha256:dadaef86f87ffa1ed02f386fc4929e2fc80b8f21eaae9cb8d9adc7654c969259 | komy | product-owner | 2026-12-04T12:38:22Z | I approve requirements v017 sha256:dadaef86 | user-turn:2026-12-04/I approve requirements v017 sha256:dadaef86 | product-owner: requirements v017 (CON-001 exception: shared signed-in top bar and menu may change so pages fit 320/768 px; pre-initiative menu items and labels kept; every signed-in page no worse than caa931d8; 1280 px unchanged) become the base; design, delivery and handoff are reworked against them and come back for approval |
 
 ## Questions
 | ID | Class | Gate | Question | Answer-owner | Resolution-owner | Due | State | Answer | Receipt |
@@ -263,7 +264,7 @@ Current-handoff: v013
 | RISK-201 | risk-owner | accepted | komy | I approve delivery v002 sha256:35bb9e81b40c659d2133cd31d721ce1fe1bcd492e6c4c972b33ac21c0cf1e8bf. Accept RISK-201 | user-turn:2026-12-04/I approve delivery v002 sha256:35bb9e81b40c659d2133cd31d721ce1fe1bcd492e6c4c972b33ac21c0cf1e8bf. Accept RISK-201 | sha256:13d9a07f1d5ab2bae8cb71aa478ecfd6cd62badc9c452c184a7690751543d95b |
 
 ## Coverage
-Coverage: handoff v013 sha256:150dc20337abd8a671e192c77e44625c748126937c4dccab9d3813dac8cfb60a: stage=handoff nodes=132 outcomes=1 requirements=61 verified=61 sliced=61 tasks=8
+Coverage: requirements v017 sha256:dadaef86f87ffa1ed02f386fc4929e2fc80b8f21eaae9cb8d9adc7654c969259: stage=requirements nodes=70 outcomes=1 requirements=51 verified=51 sliced=0 tasks=0
 
 ## Invalidations
 | When | From-gate | Impact | Invalidated | Reason | Human | Receipt |
@@ -415,3 +416,4 @@ Coverage: handoff v013 sha256:150dc20337abd8a671e192c77e44625c748126937c4dccab9d
 | 2026-12-04T12:34:11Z | requirements-review | requirements-rework | business-analyst | reviews/requirements-016.md CHANGES_REQUESTED (F-066, F-067) |
 | 2026-12-04T12:34:52Z | requirements-rework | requirements-review | independent-challenger | requirements v017 frozen sha256:dadaef86f87ffa1ed02f386fc4929e2fc80b8f21eaae9cb8d9adc7654c969259 (reworks requirements-016 F-066, F-067) |
 | 2026-12-04T12:36:19Z | requirements-review | requirements-approval | human:komy (product-owner) | reviews/requirements-017.md PASS on v017 sha256:dadaef86f87ffa1ed02f386fc4929e2fc80b8f21eaae9cb8d9adc7654c969259 |
+| 2026-12-04T12:38:22Z | requirements-approval | requirements-approved | system-designer | requirements v017 approved by komy (product-owner) against sha256:dadaef86f87ffa1ed02f386fc4929e2fc80b8f21eaae9cb8d9adc7654c969259 |

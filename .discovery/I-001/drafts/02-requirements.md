@@ -144,8 +144,7 @@
 | Change | What changed | Still open |
 | --- | --- | --- |
 | NFR-002 | komy dropped the tablet promise (SRC-048). NFR-002 keeps its id, links (FR-004, FR-005, FR-006), owner and priority, and now says publishing works in a normal web browser on a phone, tablet or computer, with no device-specific promise and no hand test on each device; its measure is an automated run in a standard web browser | Whether the automated run should name screen widths (proposed question to the lead) |
-| VER-007 | Retired, id not reused: it was a hand check by komy on a tablet | none |
-| VER-018 | New: automated browser test of every NFR-002 step on a test copy, run by the building team's tester; no hand run on a particular device | none |
+| VER-007 | Same id, rewritten from "Tablet publishing check" (a hand check by komy on a tablet, evidence owner product-owner) to "Publishing steps pass in a normal web browser": an automated browser test of every NFR-002 step on a test copy, run by the building team's tester; no hand run on a particular device. The id is kept so that NFR-002 stays verified by the same node and later-stage references (TASK-006) still resolve; their content is reworked at those gates | none |
 | Not changed | FR-017, RISK-019 and VER-017 still say komy practises the sign-in recovery guide once on the tablet, because that is komy's recorded Q-063 answer (SRC-040), not a publishing promise; the brief's "works from a tablet" and the tablet examples describe komy's situation, not a promise | Whether the recovery-guide practice must still be on the tablet (proposed question to the lead) |
 
 ## Open items
@@ -673,7 +672,7 @@ Verification-method: the platform's existing restore drill, extended to include 
 ## NFR-002 - Publishing works in a normal web browser, on any device
 Owning-gate: 2
 Links: FR-004, FR-005, FR-006
-Verification: VER-018
+Verification: VER-007
 Quality: usability
 Source: SRC-048, SRC-012, SRC-018 (Q-008), SRC-026 (Q-036), SRC-030 (Q-047), SRC-031
 Owner: product-owner
@@ -971,6 +970,12 @@ Method: measurement of first-load transferred bytes, with an empty cache, for th
 Environment: test copy with made-up articles
 Evidence-owner: tester (building team)
 
+## VER-007 - Publishing steps pass in a normal web browser
+Owning-gate: 2
+Method: automated browser test: in a standard web browser, a made-up komy signs in with the phone code and authenticator code, writes an item with a picture, adds a made-up test video, approves a tip for the web, approves and withdraws an item, and reads the visit counts; every step must complete, and none may need an app, a plug-in, an installation or a particular device. No hand run on a particular device is part of this check (SRC-048). Rewritten 2026-12-04: it was a hand check by komy on a tablet
+Environment: test copy with made-up articles
+Evidence-owner: tester (building team)
+
 ## VER-008 - SMS tips reuse and isolation
 Owning-gate: 2
 Method: automated test that web-approved tips, and no other tips, appear in the web academy with the SMS tips switch off and on, and that approving or withdrawing a tip for the web leaves its SMS approval unchanged; the existing SMS tips tests running unchanged; manual look by komy at how reused tips read on the web
@@ -1024,12 +1029,6 @@ Owning-gate: 2
 Method: before launch, inspection of the production hosting company's documentation or support answer for every log it keeps itself that could hold a reader's address (for example network, load-balancer and attack-protection logs), to find how long it keeps them; check that the privacy note (FR-014) states that period; check that our own logs are set to delete readers' addresses within 7 days. This is not a launch condition (Q-058). If the period cannot be found, or the host keeps such logs with no limit, the note says plainly "Our hosting company may keep visitor addresses in its own logs; we do not control how long" instead (Q-061); the pages go public either way
 Environment: the production host, before launch
 Evidence-owner: data-owner (komy), with the building team supplying the settings and documentation
-
-## VER-018 - Publishing steps pass in a normal web browser
-Owning-gate: 2
-Method: automated browser test: in a standard web browser, a made-up komy signs in with the phone code and authenticator code, writes an item with a picture, adds a made-up test video, approves a tip for the web, approves and withdraws an item, and reads the visit counts; every step must complete, and none may need an app, a plug-in, an installation or a particular device. No hand run on a particular device is part of this check (SRC-048). Replaces the retired VER-007 (tablet publishing check)
-Environment: test copy with made-up articles
-Evidence-owner: tester (building team)
 
 ## VER-017 - Recovery guide rehearsal
 Owning-gate: 2

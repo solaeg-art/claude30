@@ -240,6 +240,7 @@ Coverage: handoff v005 sha256:fb435cb011c157d0995d2f392322c249b851e0c08ef9eb9499
 | 2026-12-03T18:18:03Z | handoff/v003 | sha256:0f1f9e6387fcdf9b719833b988ec3d1f1565c18e5167ea369a7bc3928bdb5925 | rejected | route=readiness-rework; source=execution T-002 against exported commit e198883 (handoff v003 sha256:0f1f9e6387fcdf9b719833b988ec3d1f1565c18e5167ea369a7bc3928bdb5925); reason=Repository drift before execution planning of TASK-003: platform main moved f044329 -> 3dfa2ac (merge of TASK-002 work, commit 3d34ae6, kenya-poultry pull request 3); check-drift reports 13 changed paths, all TASK-002 in-scope files |
 | 2026-12-03T18:24:21Z | handoff/v004 | sha256:1a90204bf71eca0a9cda3611ec6dbe5db1f92b4e675f44d91cf2abcde0be6c0b | exported | commit=01b933527a56c6f42d3c8f3ec62551c2a1c20e99 |
 | 2026-12-04T01:32:07Z | handoff/v004 | sha256:1a90204bf71eca0a9cda3611ec6dbe5db1f92b4e675f44d91cf2abcde0be6c0b | rejected | route=readiness-rework; source=execution T-003 against exported commit 01b9335 (handoff v004 sha256:1a90204bf71eca0a9cda3611ec6dbe5db1f92b4e675f44d91cf2abcde0be6c0b); reason=Repository drift before execution planning of TASK-004: platform main moved 3dfa2ac -> 8012592 (merge of TASK-003 work, commit 1cd6840, kenya-poultry pull request 4); check-drift reports 9 changed paths, all TASK-003 in-scope files |
+| 2026-12-04T01:38:08Z | handoff/v005 | sha256:fb435cb011c157d0995d2f392322c249b851e0c08ef9eb9499cb1776d8998512 | exported | commit=3a849f558c87bc34f787e736277f62915b90ce0e |
 
 ## Transition log
 | When | From | To | Owner | Evidence |

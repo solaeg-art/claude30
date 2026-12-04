@@ -10,12 +10,12 @@
 Initiative: I-001
 Title: Farm planner, blog and academy add-on for Kenyan poultry farmers
 Created: 2026-11-27T17:52:59Z
-Status: design-review
-Current-owner: architecture-reviewer
+Status: design-approval
+Current-owner: human:komy (architect)
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: design v008 frozen sha256:e8fba84262f885d8de1bd919b65b6e6f5336dc189c9cc12712c932f405a5ad03 → next: architecture-reviewer
+Latest-handoff: reviews/design-008.md PASS (F-032 fixed; F-001..F-032 closed) → next: human:komy (architect)
 
 ## Profile
 Profile: standard
@@ -430,3 +430,4 @@ Coverage: requirements v017 sha256:dadaef86f87ffa1ed02f386fc4929e2fc80b8f21eaae9
 | 2026-12-04T12:56:15Z | design-rework | design-review | architecture-reviewer | design v007 frozen sha256:8fe4046a1a9e660348cde9f9a6ce910fdd8c08d70de733ba1ced85e2c1adc0cb |
 | 2026-12-04T12:58:46Z | design-review | design-rework | system-designer | reviews/design-007.md CHANGES_REQUESTED (F-032) |
 | 2026-12-04T12:59:57Z | design-rework | design-review | architecture-reviewer | design v008 frozen sha256:e8fba84262f885d8de1bd919b65b6e6f5336dc189c9cc12712c932f405a5ad03 |
+| 2026-12-04T13:01:23Z | design-review | design-approval | human:komy (architect) | reviews/design-008.md PASS (F-032 fixed; F-001..F-032 closed) |

@@ -10,12 +10,12 @@
 Initiative: I-001
 Title: Farm planner, blog and academy add-on for Kenyan poultry farmers
 Created: 2026-11-27T17:52:59Z
-Status: delivery-approval
-Current-owner: human:komy (product-owner)
+Status: slicing
+Current-owner: delivery-slicer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: delivery v003 frozen sha256:5d1ba6c224ab006ef14fc4e8011c898f1b34be9af01895a976ff3e1df66a334d; tablet promise replaced (VER-007 automated per slice at 320/768/1280 px; SPIKE-001 on Android Chrome); SLICE-006 links NFR-002; verify-handoff --delivery ok → next: human:komy (product-owner)
+Latest-handoff: delivery v003 approved by komy (product-owner,delivery-rep) against sha256:5d1ba6c224ab006ef14fc4e8011c898f1b34be9af01895a976ff3e1df66a334d; draft the Now-slice handoff packet → next: delivery-slicer
 
 ## Profile
 Profile: standard
@@ -55,7 +55,7 @@ Agent-toolkit-commit: 2db06e7f2ed25721f86de3aa95561f166d9c67c8
 ## Baselines
 Current-requirements: v013
 Current-design: v005
-Current-delivery: v002
+Current-delivery: v003
 Current-handoff: v012
 
 | Key | Type | Version | Hash | State |
@@ -92,7 +92,7 @@ Current-handoff: v012
 | requirements/v013 | requirements | v013 | sha256:5aec079482ec69934926563f217348bce2f571e1dc8b2191b7c48dead565cca9 | approved |
 | design/v004 | design | v004 | sha256:a0d4097fbde3915aeea5ad4634d4e75ea1d8a976b412501aab6232b72efd2e44 | withdrawn |
 | design/v005 | design | v005 | sha256:e95817690f947b04a3841044f389e67ed4021d639223ddbbb793a1696f19e3e2 | approved |
-| delivery/v003 | delivery | v003 | sha256:5d1ba6c224ab006ef14fc4e8011c898f1b34be9af01895a976ff3e1df66a334d | candidate |
+| delivery/v003 | delivery | v003 | sha256:5d1ba6c224ab006ef14fc4e8011c898f1b34be9af01895a976ff3e1df66a334d | approved |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -113,6 +113,7 @@ Current-handoff: v012
 | handoff/v012 | sha256:55c96d310f9b4cdbeedbf751366664d37a5a498a790066dc458079059064a865 | komy | product-owner,risk-owner | 2026-12-04T09:06:36Z | I approve handoff v012 sha256:55c96d310f9b4cdbeedbf751366664d37a5a498a790066dc458079059064a865 as product owner and risk owner | user-turn:2026-12-04/I approve handoff v012 sha256:55c96d310f9b4cdbeedbf751366664d37a5a498a790066dc458079059064a865 as product owner and risk owner | product-owner: fixes execution packet v012 at Base-sha 0fcc222 for the remaining Now-slice task TASK-006 (release checks); risk-owner: residual risks RISK-001, 002, 003, 006, 007, 008, 015, 109 and RISK-201 (two-line Sign in at 421-427 and 860-870px) stay accepted; reversible: TASK-006 lands as its own pull request; a later change to platform main, requirements, design or delivery invalidates this packet |
 | requirements/v013 | sha256:5aec079482ec69934926563f217348bce2f571e1dc8b2191b7c48dead565cca9 | komy | product-owner | 2026-12-04T10:35:12Z | I approve requirements v013 sha256:5aec0794. Accept RISK-019 | user-turn:2026-12-04/I approve requirements v013 sha256:5aec0794. Accept RISK-019 | product-owner: the 51 requirements of v013 (tablet promise replaced by any-browser promise checked automatically at 320/768/1280 px) become the base again; design, delivery and handoff are reworked against them and come back for approval |
 | design/v005 | sha256:e95817690f947b04a3841044f389e67ed4021d639223ddbbb793a1696f19e3e2 | komy | architect,risk-owner | 2026-12-04T10:57:28Z | I approve design v005 sha256:e9581769. Accept RISK-101, RISK-102, RISK-103, RISK-104, RISK-105, RISK-108, RISK-109 | user-turn:2026-12-04/I approve design v005 sha256:e9581769. Accept RISK-101, RISK-102, RISK-103, RISK-104, RISK-105, RISK-108, RISK-109 | architect: design v005 (any-browser publishing, VER-007 automated at 320/768/1280 px, governed by DEC-001..012) becomes the base for slicing and the build packet; risk-owner: residual risks RISK-101, 102, 103, 104, 105, 108, 109 accepted with design v005 |
+| delivery/v003 | sha256:5d1ba6c224ab006ef14fc4e8011c898f1b34be9af01895a976ff3e1df66a334d | komy | product-owner,delivery-rep | 2026-12-04T11:21:32Z | I approve delivery v003 sha256:5d1ba6c2 as product owner and delivery representative. The plan is doable | user-turn:2026-12-04/I approve delivery v003 sha256:5d1ba6c2 as product owner and delivery representative. The plan is doable | product-owner: delivery v003 (same slices and order; VER-007 automated per slice at 320/768/1280 px, SPIKE-001 on Android Chrome, SLICE-006 links NFR-002) becomes the base for the execution packet; delivery-rep: the plan is doable |
 
 ## Questions
 | ID | Class | Gate | Question | Answer-owner | Resolution-owner | Due | State | Answer | Receipt |
@@ -252,7 +253,7 @@ Current-handoff: v012
 | RISK-201 | risk-owner | accepted | komy | I approve delivery v002 sha256:35bb9e81b40c659d2133cd31d721ce1fe1bcd492e6c4c972b33ac21c0cf1e8bf. Accept RISK-201 | user-turn:2026-12-04/I approve delivery v002 sha256:35bb9e81b40c659d2133cd31d721ce1fe1bcd492e6c4c972b33ac21c0cf1e8bf. Accept RISK-201 | sha256:13d9a07f1d5ab2bae8cb71aa478ecfd6cd62badc9c452c184a7690751543d95b |
 
 ## Coverage
-Coverage: design v005 sha256:e95817690f947b04a3841044f389e67ed4021d639223ddbbb793a1696f19e3e2: stage=design nodes=114 outcomes=1 requirements=60 verified=60 sliced=0 tasks=0
+Coverage: delivery v003 sha256:5d1ba6c224ab006ef14fc4e8011c898f1b34be9af01895a976ff3e1df66a334d: stage=delivery nodes=124 outcomes=1 requirements=61 verified=61 sliced=61 tasks=0
 
 ## Invalidations
 | When | From-gate | Impact | Invalidated | Reason | Human | Receipt |
@@ -385,3 +386,4 @@ Coverage: design v005 sha256:e95817690f947b04a3841044f389e67ed4021d639223ddbbb79
 | 2026-12-04T10:57:28Z | design-approval | design-approved | delivery-slicer | design v005 approved by komy (architect,risk-owner) against sha256:e95817690f947b04a3841044f389e67ed4021d639223ddbbb793a1696f19e3e2 |
 | 2026-12-04T11:04:48Z | design-approved | slicing | delivery-slicer | design v005 approved; delivery map reworked for requirements v013/design v005 |
 | 2026-12-04T11:04:48Z | slicing | delivery-approval | human:komy (product-owner) | delivery v003 frozen sha256:5d1ba6c224ab006ef14fc4e8011c898f1b34be9af01895a976ff3e1df66a334d; tablet promise replaced (VER-007 automated per slice at 320/768/1280 px; SPIKE-001 on Android Chrome); SLICE-006 links NFR-002; verify-handoff --delivery ok |
+| 2026-12-04T11:21:32Z | delivery-approval | slicing | delivery-slicer | delivery v003 approved by komy (product-owner,delivery-rep) against sha256:5d1ba6c224ab006ef14fc4e8011c898f1b34be9af01895a976ff3e1df66a334d; draft the Now-slice handoff packet |

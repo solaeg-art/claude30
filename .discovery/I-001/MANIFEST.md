@@ -10,12 +10,12 @@
 Initiative: I-001
 Title: Farm planner, blog and academy add-on for Kenyan poultry farmers
 Created: 2026-11-27T17:52:59Z
-Status: readiness-review
-Current-owner: independent-challenger
+Status: readiness-rework
+Current-owner: delivery-slicer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: packet-only drift refresh: Base-sha 0fcc222 (TASK-008 merged via kenya-poultry PR 8, review PASS, 370/370, lead 543-width sweep, main CI green after one allowed re-run); TASK-008 exceptions used up; owner accepted cosmetic residual (Sign in two lines at 421-427 and 860-870, measured vs caa931d 320-354) 'Accept it for now (Recommended)'; requirements v011, design v003, delivery v001 unchanged; frozen handoff v011 sha256:e93b6306962b11c9dc73514b993764e39f9ee0e76bf049c4fd5cc7d448e112c5 → next: independent-challenger
+Latest-handoff: Owner sent handoff v011 back for bookkeeping only (readiness-011 F-023): define the accepted cosmetic residual (Sign in on two lines at 421-427 and 860-870px at Base-sha 0fcc222) as a RISK node with Acceptance-owner risk-owner so komy can accept it by id; nothing else changes. — komy: "Yes, add the risk number (Recommended)" [user-turn:2026-12-04/Yes, add the risk number (Recommended)] → next: delivery-slicer
 
 ## Profile
 Profile: standard
@@ -341,3 +341,5 @@ Coverage: handoff v010 sha256:c40e9afd43eb21841f2abe0273a15b7903b70dda328191dddb
 | 2026-12-04T08:33:23Z | ready | handoff-rejected | lead | execution rejected handoff/v010: Repository drift before execution planning of TASK-006: platform main moved ddabe5b -> 0fcc222 (merge of TASK-008 work, commit 9f7a07a, kenya-poultry pull request 8) (route readiness-rework) |
 | 2026-12-04T08:33:24Z | handoff-rejected | readiness-rework | delivery-slicer | execution rejection after TASK-008 merged (PR 8, 0fcc222); drift limited to templates/web/landing.html and tests/test_content_learn_links.py (T-007 scope) |
 | 2026-12-04T08:40:27Z | readiness-rework | readiness-review | independent-challenger | packet-only drift refresh: Base-sha 0fcc222 (TASK-008 merged via kenya-poultry PR 8, review PASS, 370/370, lead 543-width sweep, main CI green after one allowed re-run); TASK-008 exceptions used up; owner accepted cosmetic residual (Sign in two lines at 421-427 and 860-870, measured vs caa931d 320-354) 'Accept it for now (Recommended)'; requirements v011, design v003, delivery v001 unchanged; frozen handoff v011 sha256:e93b6306962b11c9dc73514b993764e39f9ee0e76bf049c4fd5cc7d448e112c5 |
+| 2026-12-04T08:43:27Z | readiness-review | handoff-approval | human:komy (product-owner) | readiness-011 READY WITH ACCEPTED RISKS on v011 sha256:e93b6306962b11c9dc73514b993764e39f9ee0e76bf049c4fd5cc7d448e112c5; residual (two-line Sign in) has no RISK id (F-023), so approval cannot name it; put to owner |
+| 2026-12-04T08:43:27Z | handoff-approval | readiness-rework | delivery-slicer | Owner sent handoff v011 back for bookkeeping only (readiness-011 F-023): define the accepted cosmetic residual (Sign in on two lines at 421-427 and 860-870px at Base-sha 0fcc222) as a RISK node with Acceptance-owner risk-owner so komy can accept it by id; nothing else changes. — komy: "Yes, add the risk number (Recommended)" [user-turn:2026-12-04/Yes, add the risk number (Recommended)] |

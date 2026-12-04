@@ -10,12 +10,12 @@
 Initiative: I-001
 Title: Farm planner, blog and academy add-on for Kenyan poultry farmers
 Created: 2026-11-27T17:52:59Z
-Status: handoff-approval
-Current-owner: human:komy (product-owner)
+Status: ready-with-accepted-risks
+Current-owner: lead
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: readiness-012 READY WITH ACCEPTED RISKS (F-023 closed; RISK-201 accepted in MANIFEST) on frozen handoff v012 sha256:55c96d310f9b4cdbeedbf751366664d37a5a498a790066dc458079059064a865 → next: human:komy (product-owner)
+Latest-handoff: handoff v012 approved by komy (product-owner,risk-owner) against sha256:55c96d310f9b4cdbeedbf751366664d37a5a498a790066dc458079059064a865 → next: lead
 
 ## Profile
 Profile: standard
@@ -56,7 +56,7 @@ Agent-toolkit-commit: 2db06e7f2ed25721f86de3aa95561f166d9c67c8
 Current-requirements: v011
 Current-design: v003
 Current-delivery: v002
-Current-handoff: v010
+Current-handoff: v012
 
 | Key | Type | Version | Hash | State |
 | --- | --- | --- | --- | --- |
@@ -87,7 +87,7 @@ Current-handoff: v010
 | handoff/v010 | handoff | v010 | sha256:c40e9afd43eb21841f2abe0273a15b7903b70dda328191dddb390c124308fd03 | invalidated |
 | handoff/v011 | handoff | v011 | sha256:e93b6306962b11c9dc73514b993764e39f9ee0e76bf049c4fd5cc7d448e112c5 | withdrawn |
 | delivery/v002 | delivery | v002 | sha256:35bb9e81b40c659d2133cd31d721ce1fe1bcd492e6c4c972b33ac21c0cf1e8bf | approved |
-| handoff/v012 | handoff | v012 | sha256:55c96d310f9b4cdbeedbf751366664d37a5a498a790066dc458079059064a865 | candidate |
+| handoff/v012 | handoff | v012 | sha256:55c96d310f9b4cdbeedbf751366664d37a5a498a790066dc458079059064a865 | approved |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -105,6 +105,7 @@ Current-handoff: v010
 | handoff/v010 | sha256:c40e9afd43eb21841f2abe0273a15b7903b70dda328191dddb390c124308fd03 | komy | product-owner | 2026-12-04T07:41:34Z | I approve handoff v010 sha256:c40e9afd43eb21841f2abe0273a15b7903b70dda328191dddb390c124308fd03 | user-turn:2026-12-04/I approve handoff v010 sha256:c40e9afd43eb21841f2abe0273a15b7903b70dda328191dddb390c124308fd03 | product-owner: fixes execution packet v010 at Base-sha ddabe5b for the remaining Now-slice tasks TASK-008 (front-page top bar fits 320px and up, spacing and sizes only, owner sees Sign in size before merge) then TASK-006 (release checks); residual risk: SLICE-001 may not fully close until SLICE-002 if the tablet run needs an internet-reachable copy; reversible: each task lands as a separate pull request; a later change to platform main or to requirements/design invalidates this packet |
 | delivery/v002 | sha256:35bb9e81b40c659d2133cd31d721ce1fe1bcd492e6c4c972b33ac21c0cf1e8bf | komy | product-owner | 2026-12-04T08:50:03Z | I approve delivery v002 sha256:35bb9e81b40c659d2133cd31d721ce1fe1bcd492e6c4c972b33ac21c0cf1e8bf. Accept RISK-201 | user-turn:2026-12-04/I approve delivery v002 sha256:35bb9e81b40c659d2133cd31d721ce1fe1bcd492e6c4c972b33ac21c0cf1e8bf. Accept RISK-201 | product-owner: fixes delivery map v002 (v001 plus RISK-201 linked from SLICE-001 and Not-applicable on SLICE-003/006/007/009); residual risk: RISK-201 accepted separately; reversible: a later map revision; a later change to requirements or design invalidates this map |
 | delivery/v002 | sha256:35bb9e81b40c659d2133cd31d721ce1fe1bcd492e6c4c972b33ac21c0cf1e8bf | komy | delivery-rep | 2026-12-04T08:52:28Z | I approve delivery v002 sha256:35bb9e81b40c659d2133cd31d721ce1fe1bcd492e6c4c972b33ac21c0cf1e8bf as delivery representative. The plan is doable | user-turn:2026-12-04/I approve delivery v002 sha256:35bb9e81b40c659d2133cd31d721ce1fe1bcd492e6c4c972b33ac21c0cf1e8bf as delivery representative. The plan is doable | delivery-rep: confirms delivery map v002 (unchanged slices plus RISK-201 bookkeeping) is doable; residual risk: RISK-201 accepted; reversible: a later map revision; a later change to requirements or design invalidates this map |
+| handoff/v012 | sha256:55c96d310f9b4cdbeedbf751366664d37a5a498a790066dc458079059064a865 | komy | product-owner,risk-owner | 2026-12-04T09:06:36Z | I approve handoff v012 sha256:55c96d310f9b4cdbeedbf751366664d37a5a498a790066dc458079059064a865 as product owner and risk owner | user-turn:2026-12-04/I approve handoff v012 sha256:55c96d310f9b4cdbeedbf751366664d37a5a498a790066dc458079059064a865 as product owner and risk owner | product-owner: fixes execution packet v012 at Base-sha 0fcc222 for the remaining Now-slice task TASK-006 (release checks); risk-owner: residual risks RISK-001, 002, 003, 006, 007, 008, 015, 109 and RISK-201 (two-line Sign in at 421-427 and 860-870px) stay accepted; reversible: TASK-006 lands as its own pull request; a later change to platform main, requirements, design or delivery invalidates this packet |
 
 ## Questions
 | ID | Class | Gate | Question | Answer-owner | Resolution-owner | Due | State | Answer | Receipt |
@@ -239,7 +240,7 @@ Current-handoff: v010
 | RISK-201 | risk-owner | accepted | komy | I approve delivery v002 sha256:35bb9e81b40c659d2133cd31d721ce1fe1bcd492e6c4c972b33ac21c0cf1e8bf. Accept RISK-201 | user-turn:2026-12-04/I approve delivery v002 sha256:35bb9e81b40c659d2133cd31d721ce1fe1bcd492e6c4c972b33ac21c0cf1e8bf. Accept RISK-201 | sha256:13d9a07f1d5ab2bae8cb71aa478ecfd6cd62badc9c452c184a7690751543d95b |
 
 ## Coverage
-Coverage: delivery v002 sha256:35bb9e81b40c659d2133cd31d721ce1fe1bcd492e6c4c972b33ac21c0cf1e8bf: stage=delivery nodes=123 outcomes=1 requirements=61 verified=61 sliced=61 tasks=0
+Coverage: handoff v012 sha256:55c96d310f9b4cdbeedbf751366664d37a5a498a790066dc458079059064a865: stage=handoff nodes=131 outcomes=1 requirements=61 verified=61 sliced=61 tasks=8
 
 ## Invalidations
 | When | From-gate | Impact | Invalidated | Reason | Human | Receipt |
@@ -354,3 +355,4 @@ Coverage: delivery v002 sha256:35bb9e81b40c659d2133cd31d721ce1fe1bcd492e6c4c972b
 | 2026-12-04T08:52:28Z | delivery-approval | slicing | delivery-slicer | delivery v002 approved by komy (delivery-rep) against sha256:35bb9e81b40c659d2133cd31d721ce1fe1bcd492e6c4c972b33ac21c0cf1e8bf; draft the Now-slice handoff packet |
 | 2026-12-04T08:53:19Z | slicing | readiness-review | independent-challenger | packet refresh on delivery v002: Base-sha 0fcc222 (TASK-008 merged); RISK-201 (two-line Sign in at 421-427 and 860-870px) defined in delivery v002 and accepted by komy as risk-owner; TASK-006 unchanged; frozen handoff v012 sha256:55c96d310f9b4cdbeedbf751366664d37a5a498a790066dc458079059064a865 |
 | 2026-12-04T08:54:53Z | readiness-review | handoff-approval | human:komy (product-owner) | readiness-012 READY WITH ACCEPTED RISKS (F-023 closed; RISK-201 accepted in MANIFEST) on frozen handoff v012 sha256:55c96d310f9b4cdbeedbf751366664d37a5a498a790066dc458079059064a865 |
+| 2026-12-04T09:06:36Z | handoff-approval | ready-with-accepted-risks | lead | handoff v012 approved by komy (product-owner,risk-owner) against sha256:55c96d310f9b4cdbeedbf751366664d37a5a498a790066dc458079059064a865 |

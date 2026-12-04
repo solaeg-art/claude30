@@ -5,12 +5,16 @@
 > `pex.sh propose`. Once proposed, a decision record is append-only: a
 > revision is a new DEC that names the one it supersedes.
 >
-> Inputs: approved requirements v013
+> Inputs: approved requirements v017
+> (sha256:dadaef86f87ffa1ed02f386fc4929e2fc80b8f21eaae9cb8d9adc7654c969259),
+> which adds a bounded CON-001 exception for the shared signed-in top bar
+> and menu layout (see "Applying requirements v017" at the end) to
+> requirements v013
 > (sha256:5aec079482ec69934926563f217348bce2f571e1dc8b2191b7c48dead565cca9),
 > which differs from the v011 these options were first written against only
 > where komy dropped the tablet promise (NFR-002, VER-007, FR-017, RISK-019,
 > VER-017) and in VER-013's Swahili wording (see "Applying requirements
-> v013" at the end); its evidence SRC-001 to SRC-043, SRC-048 and SRC-049; and the execution repository read by the
+> v013" at the end); its evidence SRC-001 to SRC-043 and SRC-048 to SRC-054; and the execution repository read by the
 > designer with `git show` at base SHA caa931d839459d1e98657627053669b0752766c0.
 > No production host is chosen here: CON-006 records the production hosting
 > company as `unknown`, and every option below is written to work on any host
@@ -22,7 +26,7 @@ options.
 
 | # | Driver | From | Why it decides between paths |
 | --- | --- | --- | --- |
-| D1 | Inside the one platform, as a new tab and pages; nothing else in the platform changes, every existing test and build check passes unchanged | CON-001, BR-001, FR-001, FR-002, VER-005 | Rules out a separate site or product; favours additions in new modules over edits to existing apps, tables, settings and the built-in admin allow-list |
+| D1 | Inside the one platform, as a new tab and pages; nothing else in the platform changes except CON-001's other exceptions (the front page's "Learn" link, log settings, and since v017 the shared signed-in top bar and menu layout so it fits 320 and 768 pixels, bounded by CON-001 (a) to (f)); every existing test and build check passes unchanged | CON-001, BR-001, FR-001, FR-002, VER-005 | Rules out a separate site or product; favours additions in new modules over edits to existing apps, tables, settings and the built-in admin allow-list |
 | D2 | Only komy, through the existing back-office sign-in (phone code plus authenticator), writes, approves and withdraws; any other role is refused | BR-003, FR-004, FR-006, RISK-015 | A content tool with its own sign-in, users or password would add a second way in |
 | D3 | Approval carries four confirmations, the supplier check against the platform's own supplier records, both language texts, and edit-clears-approval | FR-004, FR-005, FR-007, FR-016, VER-004, VER-012 | The approval step must be ours to shape; generic editors do not enforce it |
 | D4 | Readers who are not signed in get no cookie; nothing identifying is stored; only per-page per-day counts are kept | BR-002, FR-003, FR-010, NFR-003 | Excludes analytics services and anything that keeps a language or visit state in a cookie or session |
@@ -73,6 +77,7 @@ content only (D15), and has a result that can prove the recommendation wrong.
 | DEC-009 | How each copy knows launch day for the link wording | product-owner | A launch date in the code, released to every copy before launch day; Option B (back-office setting) if the date cannot be fixed in advance (low) |
 | DEC-010 | How article and lesson text is written and formatted | architect | Plain paragraphs plus a few marks for headings, lists, links and pictures, rendered by the platform (medium) |
 | DEC-012 | Gate 3 direction after the NFR-002 change (requirements v013) | product-owner | Keep DEC-001 to DEC-010 as decided: no chosen option relied on the tablet; only their reason wording is out of date (high). **Decided** by komy (product-owner), 2026-12-04: Option A ("Keep them all") |
+| DEC-013 | Gate 3 direction after the CON-001 top bar exception (requirements v017) | product-owner | Keep DEC-001 to DEC-012; the design applies Q-085 (ADR-014) and keeps the Learn tab as TASK-005 built it (high). Proposed, not yet decided |
 
 ## Notes for Gate 4
 - F-055 (review requirements-011, low, non-blocking): VER-013's method checks
@@ -104,3 +109,15 @@ Option A on 2026-12-04: DEC-001 to DEC-010 stand as decided.
 | SPIKE-001 | Runs on Android Chrome by the building team, no longer on komy's tablet (no hand check by komy, Q-083, SRC-049) |
 | Notes for Gate 4, F-055 | Records that VER-013 now names both Swahili wordings |
 | Decision records | New DEC-012 (product-owner), decided by komy on 2026-12-04 as Option A: DEC-001 to DEC-010 stand after the NFR-002 change, DEC-010 is not reopened; DEC-001 to DEC-011 are not edited |
+
+## Applying requirements v017
+CON-001 now allows the shared signed-in top bar and menu layout to change
+within bounds (a) to (f), and leaves the Learn tab's label, icon, place and
+address to the design. No decided option relied on the old CON-001 wording.
+
+| Where | What changed |
+| --- | --- |
+| Inputs | Requirements v017; SRC-050 to SRC-054 |
+| D1 | Names the new exception and its bounds |
+| Decision records | New DEC-013 (product-owner, proposed): keep DEC-001 to DEC-012 and let the design apply Q-085 and keep the Learn tab as built, or put the Learn tab's label, icon and place to the product-owner |
+

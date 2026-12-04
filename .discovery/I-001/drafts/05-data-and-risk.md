@@ -1,6 +1,8 @@
 # Data and risk
 
-> Author: system designer. Design pass 004 changes only VER-101's F-055
+> Author: system designer. Design pass 006 (requirements v017) adds only
+> RISK-110 for the shared signed-in bar and menu layout change (ADR-014);
+> every other risk keeps its wording. Design pass 004 changed only VER-101's F-055
 > wording for requirements v013 (tablet promise dropped; see "Applying
 > requirements v013" in `04-system-design.md`); every risk, including
 > RISK-104, keeps its v003 wording. Pass 003 reworked review design-002 and
@@ -279,6 +281,17 @@ Statement: Under DEC-011 Option B production has no go-public step: the reader p
 Likelihood: low
 Impact: medium
 Treatment: reduce (proposal for the risk-owner): (1) Q-055 stays the rule: nothing is entered, approved or web-approved on production before launch day; (2) all practice happens on a test copy, which shows made-up items only (FR-004, CON-004); (3) the before-launch steps (Rollout in `04-system-design.md`) say this in plain words; (4) VER-110: before launch and again on launch day, before komy enters the real items, a recorded check that production has no published item and no web-approved tip; (5) if anything is found, komy withdraws it at once and the next request no longer shows it (FR-006, every page sent with no-store). Not adopted: any production hiding or go-public control, because DEC-011 decided against it; reintroducing one would need a superseding DEC from the product-owner. A content back-office reminder on production before launch day ("anything you approve here is public at once") would reduce likelihood further, but it is a product behaviour not in the requirements, so it is offered as a question to the product-owner, not designed in. The remaining part, an early approval between checks, is residual
+Acceptance-owner: risk-owner
+Residual: yes
+
+## RISK-110 - A page outside VER-005's sample has a control under the bottom menu or a wider bar
+Owning-gate: 4
+Links: BR-001, CON-001, NFR-002
+Verification: VER-005
+Statement: The bottom menu now also shows at tablet widths for every role (ADR-014, Q-085), on pages that until now showed top tabs there. The shared room-below rule keeps the last control clear on ordinary pages, but a signed-in page with its own fixed, sticky or floating element, or an unusually tall bar at some width between the three checked widths, could leave a control under the menu or the bar wider than the screen. VER-005 checks only a named sample of pages at 320, 768 and 1280 pixels (CON-001 (f) states this limit), so such a page for helper, supplier or pickup agrovet could go unnoticed.
+Likelihood: low
+Impact: low
+Treatment: reduce: one shared-layout room-below rule, sized to the menu's full height including the safe-area inset, so every page gets it; switch-over width chosen so the top tabs show only where every role's bar fits; VER-005's sample includes one form-ending page per role scrolled to the bottom, compared with caa931d8; the residual part, an unsampled page with its own fixed element, remains
 Acceptance-owner: risk-owner
 Residual: yes
 

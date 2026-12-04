@@ -10,12 +10,12 @@
 Initiative: I-001
 Title: Farm planner, blog and academy add-on for Kenyan poultry farmers
 Created: 2026-11-27T17:52:59Z
-Status: requirements-approved
-Current-owner: system-designer
+Status: options-review
+Current-owner: human:komy (product-owner)
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: requirements v017 approved by komy (product-owner) against sha256:dadaef86f87ffa1ed02f386fc4929e2fc80b8f21eaae9cb8d9adc7654c969259 → next: system-designer
+Latest-handoff: DEC-013 proposed (direction after CON-001 top bar exception); drafts/03-options.md updated → next: human:komy (product-owner)
 
 ## Profile
 Profile: standard
@@ -233,6 +233,7 @@ Current-handoff: v013
 | DEC-010 | 3 | architect | decided | sha256:62d7f6d33d3173708d4879195b45d56ed08a0f70145642c4cf7f5708c4e02f32 | none |
 | DEC-011 | 4 | product-owner | decided | sha256:fcbe7a5dd1c182b3e8452feb3714b0d23276df3e97fb956273073f52070cba3d | none |
 | DEC-012 | 3 | product-owner | decided | sha256:116bc481028b3f3cd9e284cddd78fe8c5e892021b3b087571bdc1d95c06f49a0 | none |
+| DEC-013 | 3 | product-owner | proposed | sha256:406f106b076df5969fa4660cfdd7c44d4c8d5f683e41e46c13831c1c154aae1b | none |
 
 ## Risks
 | ID | Acceptance-owner | State | Human | Wording | Receipt | Risk-digest |
@@ -417,3 +418,4 @@ Coverage: requirements v017 sha256:dadaef86f87ffa1ed02f386fc4929e2fc80b8f21eaae9
 | 2026-12-04T12:34:52Z | requirements-rework | requirements-review | independent-challenger | requirements v017 frozen sha256:dadaef86f87ffa1ed02f386fc4929e2fc80b8f21eaae9cb8d9adc7654c969259 (reworks requirements-016 F-066, F-067) |
 | 2026-12-04T12:36:19Z | requirements-review | requirements-approval | human:komy (product-owner) | reviews/requirements-017.md PASS on v017 sha256:dadaef86f87ffa1ed02f386fc4929e2fc80b8f21eaae9cb8d9adc7654c969259 |
 | 2026-12-04T12:38:22Z | requirements-approval | requirements-approved | system-designer | requirements v017 approved by komy (product-owner) against sha256:dadaef86f87ffa1ed02f386fc4929e2fc80b8f21eaae9cb8d9adc7654c969259 |
+| 2026-12-04T12:41:28Z | requirements-approved | options-review | human:komy (product-owner) | DEC-013 proposed (direction after CON-001 top bar exception); drafts/03-options.md updated |

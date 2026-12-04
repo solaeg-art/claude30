@@ -1,18 +1,24 @@
 # System design
 
-> Author: system designer. Design pass 004: approved design v003 updated
-> only for requirements v013, where komy dropped the tablet promise (see
-> "Applying requirements v013" at the end); pass 003 reworked review
+> Author: system designer. Design pass 006: design v005 updated only for
+> requirements v017, whose CON-001 now allows the shared signed-in top bar
+> and menu layout to change so pages fit 320 and 768 pixels (see "Applying
+> requirements v017" at the end; governing DEC-013, proposed). Pass 005
+> reworked review design-004; pass 004 applied requirements v013, where komy
+> dropped the tablet promise (see "Applying requirements v013"); pass 003 reworked review
 > design-002 (F-017 to F-022) and applied the decided DEC-011 (see "Rework of
 > review design-001", "Rework of review design-002" and "Applying DEC-011").
-> Follows approved requirements v013
-> (sha256:5aec079482ec69934926563f217348bce2f571e1dc8b2191b7c48dead565cca9)
-> and the decided records DEC-001 to DEC-012. DEC-012 was decided by komy
+> Follows approved requirements v017
+> (sha256:dadaef86f87ffa1ed02f386fc4929e2fc80b8f21eaae9cb8d9adc7654c969259)
+> and the decided records DEC-001 to DEC-012, plus DEC-013 (proposed to the
+> product-owner; recommendation Option A, keep DEC-001 to DEC-012, apply
+> Q-085 as ADR-014 and keep the Learn tab as built). DEC-012 was decided by komy
 > as product-owner on 2026-12-04, Option A ("Keep them all"): DEC-001 to
 > DEC-010 stand as decided after the NFR-002 change, so pass 004 changes no
 > decision, ADR choice or risk. It never fills a human
 > decision. Repository facts are from the execution repository at base SHA
-> caa931d839459d1e98657627053669b0752766c0 (SRC-025, SRC-045, SRC-050 and the
+> caa931d839459d1e98657627053669b0752766c0 (SRC-025, SRC-045, SRC-050,
+> SRC-052, SRC-053 and the
 > designer's own `git show` reads). Diagrams: mermaid. ADRs are in the `adr/`
 > folder beside this file. No production host is chosen (CON-006); the
 > design states what any host must provide.
@@ -81,7 +87,7 @@ the `web` process (gunicorn, Django), the `worker` process, PostgreSQL.
 | New content module (a new Django app inside the platform, separate from the existing academy app, ADR-001) | Items, pictures, approvals, web-tip approvals, daily counts, launch-day setting, reader pages, content back-office pages, text renderer, picture processing | Building team builds; komy operates |
 | Existing academy app (SMS tips) | None: read-only use of tip texts; its tables, rules and tests stay unchanged (CON-001, ADR-002) | Unchanged |
 | Existing parties app | None: supplier names are read through a read-only query of supplier parties (see "Existing logging and access rules") | Unchanged |
-| Existing web app | A new tab in the main menu for every signed-in role, and a "Learn" link in the public front page's section bar (CON-001 exceptions, Q-052, Q-053); on every copy, production included, both show as soon as the copy runs the release that adds them, with no launch-day condition (DEC-011 Option B, ADR-013, F-021) | Building team |
+| Existing web app | A new tab in the main menu for every signed-in role, a "Learn" link in the public front page's section bar, and the small-screen layout of the shared signed-in top bar and menu (CON-001 exceptions, Q-052, Q-053, Q-085; ADR-014, "Signed-in top bar and menu on small screens"); on every copy, production included, both show as soon as the copy runs the release that adds them, with no launch-day condition (DEC-011 Option B, ADR-013, F-021) | Building team |
 | Deploy files and host settings | Time-limited log retention (ADR-005), allowed by Q-054 | Building team; komy as operator |
 
 ## Integrations and public contracts
@@ -421,8 +427,10 @@ adds a made-up video, web-approves a made-up tip, approves and withdraws an
 item, and reads the visit counts. Nothing device-specific is designed for
 this: the content back office is server-rendered plain forms with no
 script framework and a normal file field for pictures (ADR-001, ADR-006,
-ADR-010), so no app, plug-in or installation is needed; each step's
-controls must stay usable at 320 pixels. The browser tool is the tester's
+ADR-010), so no app, plug-in or installation is needed; each
+step is complete only when every control it uses is visible and within
+the screen width and its pages need no sideways scrolling (NFR-002 as in
+requirements v017). The browser tool is the tester's
 and is not added to the platform's runtime image, so CON-001 and VER-005
 are unaffected. No hand run by komy on any device is part of VER-007; the
 recovery-guide practice (VER-017) is separate, once, by komy on any device.
@@ -466,6 +474,47 @@ the post-restore re-application and hold release, receiving log-age alerts. The 
 (including VER-007's automated browser run), deploy-file and host log settings, the recovery guide (FR-017), the
 day-8 inspection, and releases carrying approved wordings and the host
 period. Cost owner: sponsor; added running cost is negligible.
+
+## Signed-in top bar and menu on small screens (CON-001, Q-085)
+Requirements v017 allows the shared signed-in top bar and main menu layout
+to change, bounded by CON-001 (a) to (f); ADR-014 records the design.
+- **Today (caa931d8).** Both menus are built from one per-role list: top
+  tabs from 760 pixels, a fixed bottom menu below that, with 6.5rem of room
+  below the content while the bottom menu shows (SRC-052). The top bar
+  already ran past the screen at 320 pixels for every role and at 768
+  pixels for komy, helper and supplier; the Learn tab widened komy's
+  768-pixel bar from 942 to 1037 pixels; its effect for the other roles is
+  unmeasured (SRC-053).
+- **Change (komy's Q-085 answer).** The existing bottom menu is used up to a
+  tablet-and-up switch-over width chosen at implementation: above 768
+  pixels, at or above the width every role's full top bar with the Learn
+  tab needs, and at most 1280 pixels. At 1280 pixels the bar and tabs are
+  as at caa931d8, with only the Learn tab added. At phone widths the top bar
+  is tightened by layout only, so the name chip and "Sign out" fit within
+  320 pixels; no text changes.
+- **Room below the content.** Wherever the bottom menu shows, the content
+  area keeps at least the menu's full height, including the safe-area inset,
+  of room below it, so the last control on every page can be scrolled clear
+  of the fixed menu (CON-001 (f)). This is one shared-layout rule, so it
+  covers every signed-in page, not only VER-005's sample; pages with their
+  own fixed or floating elements are the remaining gap (RISK-110).
+- **What stays.** The one per-role list keeps every pre-initiative item,
+  order, visible label, icon and destination by construction (CON-001 (d)).
+  Only the shared base layout and styles change; no page body, text, front
+  page, pre-code sign-in page or existing test changes (CON-001 (e)).
+- **The Learn tab (CON-001 (d) leaves it to the design).** It stays as
+  TASK-005 built it at 0fcc222 (SRC-052): label "Learn", the "doc" icon,
+  last in every role's menu, address /learn/sw/ (Q-069, ADR-008), the same
+  name as the front page's "Learn" link (Q-053).
+- **Checking it (VER-005).** The tester runs two copies side by side, the
+  candidate and caa931d8, with made-up data and one made-up account per
+  role. VER-005 compares the same page at the same width on both, on its
+  named sample, at 320, 768 and 1280 pixels. caa931d8 has no "Learn" item
+  and no content pages; the comparison allows only those differences and
+  the bar and menu layout.
+- **The written-items list on phones (Q-086).** It shows each article as a
+  card in the new content back office, which CON-001 already allows. The
+  card layout is delegated to implementation, within VER-007.
 
 ## Fixed wordings and the privacy note's host period (F-013)
 Reader wordings (link wordings, FR-012 video note, FR-014 privacy note,
@@ -515,8 +564,13 @@ compared against the drivers in `03-options.md`.
 Delegated by the architect capacity (komy) through DEC-001 and DEC-010, to
 the building team, within the ADRs:
 - Model, field, app and template names; migration layout; how the menu tab
-  and "Learn" link are added, as long as only those two existing pages
-  change.
+  and "Learn" link are added. Existing templates and styles change only for
+  the menu tab, the front page's "Learn" link and the shared signed-in top
+  bar and menu layout within CON-001 (a) to (f) and ADR-014.
+- The bottom menu's switch-over width and the phone top bar's tightening,
+  within ADR-014.
+- How VER-005's running copy of caa931d8 is set up, as long as it holds
+  made-up data only and is never production.
 - The robot word list (ADR-003), kept in one place with a test.
 - Maximum picture width, quality settings and per-picture budget, as long
   as VER-102, VER-105 and VER-006 pass.
@@ -524,7 +578,9 @@ the building team, within the ADRs:
   marker.
 - Reader page layout and styling within NFR-001.
 - Content back-office layout, as long as VER-007 passes at 320, 768 and
-  1280 pixels.
+  1280 pixels; on phone widths the written-items list shows each article
+  as a card with its details and links stacked (komy's Q-086 answer,
+  SRC-051).
 - The browser-automation tool for VER-007 and where its run lives, as long
   as it uses a standard web browser on a test copy with made-up data and
   adds nothing to the platform's runtime image.
@@ -612,4 +668,22 @@ F-027, F-028 and F-029 restate design-003's F-023, F-024 and F-025, which the re
 | F-028 (was F-024) | "Existing logging and access rules" quotes the rule from the policy module's header (policy.py lines 15-16 at caa931d8; SRC-050 and the designer's `git show` read) and notes that current behaviour (SRC-047 claim 2) matches it |
 | F-029 (was F-025) | New "Web tip list title and date": the title comes from the start of the web text in the page language (never the tip's one-language internal `title` field, SRC-050), so the fingerprint, supplier check and both-languages rule cover it; the date is the current web approval's time; "Page weight of lists" points to it |
 | F-026 | The headers of this file and `05-data-and-risk.md` list DEC-001 to DEC-012 as decided and state DEC-012's decision (Option A, komy, product-owner, 2026-12-04); `03-options.md` shows DEC-012 as decided |
+
+## Applying requirements v017 (pass 006)
+Requirements v017 replaced v013 after komy added a bounded CON-001
+exception for the shared signed-in top bar and menu layout (SRC-051 to
+SRC-054). Only the places below changed. DEC-013 asks the product-owner to
+confirm that DEC-001 to DEC-012 stand and that the design may settle the
+Learn tab details.
+
+| Where | What changed |
+| --- | --- |
+| Header | Follows requirements v017; DEC-013 (proposed) governs ADR-014; SRC-052 and SRC-053 added |
+| Containers, "Existing web app" | Adds the small-screen bar and menu layout as a CON-001 exception |
+| New section "Signed-in top bar and menu on small screens" | Q-085 approach: bottom menu up to a tablet-and-up switch-over width chosen at implementation, 1280 pixels as at caa931d8, tighter phone top bar, room below the content so the fixed menu never covers a control; the Learn tab kept as TASK-005 built it; VER-005 run against a caa931d8 copy; Q-086 cards |
+| New ADR-014 | Records that layout, governed by DEC-013 |
+| Rollout, VER-007 paragraph | "Complete step" as in v017 NFR-002: every control visible and within the screen width, no sideways scrolling |
+| Delegated to implementation | "Only those two existing pages change" replaced by the CON-001 (a) to (f) bounds; switch-over width and phone bar tightening; the caa931d8 comparison copy; Q-086 cards within the content back-office layout |
+| `05-data-and-risk.md` | New RISK-110 (residual, risk-owner): a page outside VER-005's sample with its own fixed or floating element could have a control under the bottom menu |
+| `03-options.md` | Inputs, D1 and DEC-013 |
 

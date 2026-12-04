@@ -10,12 +10,12 @@
 Initiative: I-001
 Title: Farm planner, blog and academy add-on for Kenyan poultry farmers
 Created: 2026-11-27T17:52:59Z
-Status: readiness-review
-Current-owner: independent-challenger
+Status: handoff-approval
+Current-owner: human:komy (product-owner)
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: TASK-008 rework for readiness-009: F-020 owner answer 'Spacing and sizes only (Recommended)' written into S4/TASK-008 plus AC7 brand visibility; F-021 AC1 is a 1px sweep 320-861 plus 1280; Base-sha ddabe5b unchanged; frozen handoff v010 sha256:c40e9afd43eb21841f2abe0273a15b7903b70dda328191dddb390c124308fd03 → next: independent-challenger
+Latest-handoff: readiness-010 READY (F-020, F-021 closed; F-022 low non-blocking: Sign in reduction size unbounded, recorded for reviewer and owner) on frozen handoff v010 sha256:c40e9afd43eb21841f2abe0273a15b7903b70dda328191dddb390c124308fd03 → next: human:komy (product-owner)
 
 ## Profile
 Profile: standard
@@ -332,3 +332,4 @@ Coverage: handoff v007 sha256:284dc06bfb8d4ce4c8df796e72fa1ff2dfd3b6515c0fe14fba
 | 2026-12-04T07:32:51Z | readiness-rework | readiness-review | independent-challenger | packet revision after owner declined v008: new TASK-008 (front-page top bar fits 320px+ with Learn link, 6 ACs) before TASK-006; F-019 measurements and owner decision recorded; S4 and protected-test exception for TASK-008 only; residual-risk line corrected; Base-sha ddabe5b unchanged; frozen handoff v009 sha256:f218af34495cf9039691c559e62a8d12e35a4c0f54606eea1fb23096b95991c5 |
 | 2026-12-04T07:35:48Z | readiness-review | readiness-rework | delivery-slicer | readiness-009 NOT READY: F-020 (TASK-008 unclear whether brand/tagline/Sign in may shrink or hide; no brand check) and F-021 (AC1 widths leave gaps 361-859px). Owner answered F-020 2026-12-04: 'Spacing and sizes only (Recommended)'. |
 | 2026-12-04T07:38:30Z | readiness-rework | readiness-review | independent-challenger | TASK-008 rework for readiness-009: F-020 owner answer 'Spacing and sizes only (Recommended)' written into S4/TASK-008 plus AC7 brand visibility; F-021 AC1 is a 1px sweep 320-861 plus 1280; Base-sha ddabe5b unchanged; frozen handoff v010 sha256:c40e9afd43eb21841f2abe0273a15b7903b70dda328191dddb390c124308fd03 |
+| 2026-12-04T07:40:24Z | readiness-review | handoff-approval | human:komy (product-owner) | readiness-010 READY (F-020, F-021 closed; F-022 low non-blocking: Sign in reduction size unbounded, recorded for reviewer and owner) on frozen handoff v010 sha256:c40e9afd43eb21841f2abe0273a15b7903b70dda328191dddb390c124308fd03 |

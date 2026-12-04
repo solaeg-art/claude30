@@ -10,12 +10,12 @@
 Initiative: I-001
 Title: Farm planner, blog and academy add-on for Kenyan poultry farmers
 Created: 2026-11-27T17:52:59Z
-Status: slicing
-Current-owner: delivery-slicer
+Status: delivery-approval
+Current-owner: human:komy (product-owner)
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: gate 5 reopened by komy: Bookkeeping only (readiness-011 F-023): link new gate-6 RISK-201 (accepted cosmetic two-line Sign in at 421-427 and 860-870px) from SLICE-001 and record Not-applicable on SLICE-003, -006, -007, -009 so the residual can be accepted by id; no other map change; invalidated: delivery/v001 handoff/v010 → next: delivery-slicer
+Latest-handoff: delivery v002 bookkeeping only: RISK-201 node (accepted cosmetic two-line Sign in) linked from SLICE-001, Not-applicable on SLICE-003/006/007/009; no other change; frozen sha256:35bb9e81b40c659d2133cd31d721ce1fe1bcd492e6c4c972b33ac21c0cf1e8bf → next: human:komy (product-owner)
 
 ## Profile
 Profile: standard
@@ -86,6 +86,7 @@ Current-handoff: v010
 | handoff/v009 | handoff | v009 | sha256:f218af34495cf9039691c559e62a8d12e35a4c0f54606eea1fb23096b95991c5 | withdrawn |
 | handoff/v010 | handoff | v010 | sha256:c40e9afd43eb21841f2abe0273a15b7903b70dda328191dddb390c124308fd03 | invalidated |
 | handoff/v011 | handoff | v011 | sha256:e93b6306962b11c9dc73514b993764e39f9ee0e76bf049c4fd5cc7d448e112c5 | withdrawn |
+| delivery/v002 | delivery | v002 | sha256:35bb9e81b40c659d2133cd31d721ce1fe1bcd492e6c4c972b33ac21c0cf1e8bf | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -345,3 +346,4 @@ Coverage: handoff v010 sha256:c40e9afd43eb21841f2abe0273a15b7903b70dda328191dddb
 | 2026-12-04T08:43:27Z | readiness-review | handoff-approval | human:komy (product-owner) | readiness-011 READY WITH ACCEPTED RISKS on v011 sha256:e93b6306962b11c9dc73514b993764e39f9ee0e76bf049c4fd5cc7d448e112c5; residual (two-line Sign in) has no RISK id (F-023), so approval cannot name it; put to owner |
 | 2026-12-04T08:43:27Z | handoff-approval | readiness-rework | delivery-slicer | Owner sent handoff v011 back for bookkeeping only (readiness-011 F-023): define the accepted cosmetic residual (Sign in on two lines at 421-427 and 860-870px at Base-sha 0fcc222) as a RISK node with Acceptance-owner risk-owner so komy can accept it by id; nothing else changes. — komy: "Yes, add the risk number (Recommended)" [user-turn:2026-12-04/Yes, add the risk number (Recommended)] |
 | 2026-12-04T08:45:51Z | readiness-rework | slicing | delivery-slicer | gate 5 reopened by komy: Bookkeeping only (readiness-011 F-023): link new gate-6 RISK-201 (accepted cosmetic two-line Sign in at 421-427 and 860-870px) from SLICE-001 and record Not-applicable on SLICE-003, -006, -007, -009 so the residual can be accepted by id; no other map change; invalidated: delivery/v001 handoff/v010 |
+| 2026-12-04T08:47:31Z | slicing | delivery-approval | human:komy (product-owner) | delivery v002 bookkeeping only: RISK-201 node (accepted cosmetic two-line Sign in) linked from SLICE-001, Not-applicable on SLICE-003/006/007/009; no other change; frozen sha256:35bb9e81b40c659d2133cd31d721ce1fe1bcd492e6c4c972b33ac21c0cf1e8bf |

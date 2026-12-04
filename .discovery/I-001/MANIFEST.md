@@ -10,12 +10,12 @@
 Initiative: I-001
 Title: Farm planner, blog and academy add-on for Kenyan poultry farmers
 Created: 2026-11-27T17:52:59Z
-Status: slicing
-Current-owner: delivery-slicer
+Status: delivery-approval
+Current-owner: human:komy (product-owner)
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: design v008 approved; delivery v003 invalidated; rework delivery against design v008 (adds small-screen top bar/menu work per ADR-014) → next: delivery-slicer
+Latest-handoff: delivery v004 frozen sha256:701c8af45d4460d3d69c7fb3fd3848c01d42a5e7ba24db3b1e5470d328424d21 against requirements v017 and design v008 (TASK-009 small-screen bar/menu in SLICE-001) → next: human:komy (product-owner)
 
 ## Profile
 Profile: standard
@@ -102,6 +102,7 @@ Current-handoff: v013
 | design/v006 | design | v006 | sha256:349a7e22b6301daa4a4203edf6101ac00d2e160515dda861a1f553f6eda30488 | withdrawn |
 | design/v007 | design | v007 | sha256:8fe4046a1a9e660348cde9f9a6ce910fdd8c08d70de733ba1ced85e2c1adc0cb | withdrawn |
 | design/v008 | design | v008 | sha256:e8fba84262f885d8de1bd919b65b6e6f5336dc189c9cc12712c932f405a5ad03 | approved |
+| delivery/v004 | delivery | v004 | sha256:701c8af45d4460d3d69c7fb3fd3848c01d42a5e7ba24db3b1e5470d328424d21 | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -436,3 +437,4 @@ Coverage: design v008 sha256:e8fba84262f885d8de1bd919b65b6e6f5336dc189c9cc12712c
 | 2026-12-04T13:01:23Z | design-review | design-approval | human:komy (architect) | reviews/design-008.md PASS (F-032 fixed; F-001..F-032 closed) |
 | 2026-12-04T13:13:24Z | design-approval | design-approved | delivery-slicer | design v008 approved by komy (architect,risk-owner) against sha256:e8fba84262f885d8de1bd919b65b6e6f5336dc189c9cc12712c932f405a5ad03 |
 | 2026-12-04T13:13:30Z | design-approved | slicing | delivery-slicer | design v008 approved; delivery v003 invalidated; rework delivery against design v008 (adds small-screen top bar/menu work per ADR-014) |
+| 2026-12-04T13:17:00Z | slicing | delivery-approval | human:komy (product-owner) | delivery v004 frozen sha256:701c8af45d4460d3d69c7fb3fd3848c01d42a5e7ba24db3b1e5470d328424d21 against requirements v017 and design v008 (TASK-009 small-screen bar/menu in SLICE-001) |

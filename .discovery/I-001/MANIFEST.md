@@ -10,12 +10,12 @@
 Initiative: I-001
 Title: Farm planner, blog and academy add-on for Kenyan poultry farmers
 Created: 2026-11-27T17:52:59Z
-Status: design-review
-Current-owner: architecture-reviewer
+Status: design-approval
+Current-owner: human:komy (architect)
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: design v005 frozen sha256:e95817690f947b04a3841044f389e67ed4021d639223ddbbb793a1696f19e3e2 against requirements v013 (reworks design-004 F-026..F-029) → next: architecture-reviewer
+Latest-handoff: reviews/design-005.md PASS on v005 sha256:e95817690f947b04a3841044f389e67ed4021d639223ddbbb793a1696f19e3e2 → next: human:komy (architect)
 
 ## Profile
 Profile: standard
@@ -379,3 +379,4 @@ Coverage: requirements v013 sha256:5aec079482ec69934926563f217348bce2f571e1dc8b2
 | 2026-12-04T10:41:30Z | designing | design-review | architecture-reviewer | design v004 frozen sha256:a0d4097fbde3915aeea5ad4634d4e75ea1d8a976b412501aab6232b72efd2e44 against requirements v013 |
 | 2026-12-04T10:45:01Z | design-review | design-rework | system-designer | reviews/design-004.md CHANGES_REQUESTED (F-026..F-029, all low) |
 | 2026-12-04T10:48:05Z | design-rework | design-review | architecture-reviewer | design v005 frozen sha256:e95817690f947b04a3841044f389e67ed4021d639223ddbbb793a1696f19e3e2 against requirements v013 (reworks design-004 F-026..F-029) |
+| 2026-12-04T10:50:09Z | design-review | design-approval | human:komy (architect) | reviews/design-005.md PASS on v005 sha256:e95817690f947b04a3841044f389e67ed4021d639223ddbbb793a1696f19e3e2 |

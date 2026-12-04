@@ -10,12 +10,12 @@
 Initiative: I-001
 Title: Farm planner, blog and academy add-on for Kenyan poultry farmers
 Created: 2026-11-27T17:52:59Z
-Status: requirements-review
-Current-owner: independent-challenger
+Status: requirements-rework
+Current-owner: business-analyst
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: requirements v016 frozen sha256:19328b7ca21fede10cb9881784705156af1de029bb064c3bf81e4eb195a45516 (reworks requirements-015 F-063..F-065; Q-087/SRC-054) → next: independent-challenger
+Latest-handoff: reviews/requirements-016.md CHANGES_REQUESTED (F-066, F-067) → next: business-analyst
 
 ## Profile
 Profile: standard
@@ -411,3 +411,4 @@ Coverage: handoff v013 sha256:150dc20337abd8a671e192c77e44625c748126937c4dccab9d
 | 2026-12-04T12:23:01Z | requirements-rework | requirements-review | independent-challenger | requirements v015 frozen sha256:5ccafef6c0b2f3baf1b654ac2a266a7898b3f9d880bff784342a5f86a0d21347 (reworks requirements-014 F-060..F-062) |
 | 2026-12-04T12:27:27Z | requirements-review | requirements-rework | business-analyst | reviews/requirements-015.md CHANGES_REQUESTED (F-063..F-065) |
 | 2026-12-04T12:32:02Z | requirements-rework | requirements-review | independent-challenger | requirements v016 frozen sha256:19328b7ca21fede10cb9881784705156af1de029bb064c3bf81e4eb195a45516 (reworks requirements-015 F-063..F-065; Q-087/SRC-054) |
+| 2026-12-04T12:34:11Z | requirements-review | requirements-rework | business-analyst | reviews/requirements-016.md CHANGES_REQUESTED (F-066, F-067) |

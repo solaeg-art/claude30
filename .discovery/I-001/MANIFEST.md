@@ -10,12 +10,12 @@
 Initiative: I-001
 Title: Farm planner, blog and academy add-on for Kenyan poultry farmers
 Created: 2026-11-27T17:52:59Z
-Status: readiness-review
-Current-owner: independent-challenger
+Status: handoff-approval
+Current-owner: human:komy (product-owner)
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: handoff v013 frozen sha256:150dc20337abd8a671e192c77e44625c748126937c4dccab9d3813dac8cfb60a against requirements v013, design v005, delivery v003; TASK-006 AC2 now the tester's automated VER-007 run → next: independent-challenger
+Latest-handoff: reviews/readiness-013.md READY WITH ACCEPTED RISKS on handoff v013 sha256:150dc20337abd8a671e192c77e44625c748126937c4dccab9d3813dac8cfb60a → next: human:komy (product-owner)
 
 ## Profile
 Profile: standard
@@ -389,3 +389,4 @@ Coverage: delivery v003 sha256:5d1ba6c224ab006ef14fc4e8011c898f1b34be9af01895a97
 | 2026-12-04T11:04:48Z | slicing | delivery-approval | human:komy (product-owner) | delivery v003 frozen sha256:5d1ba6c224ab006ef14fc4e8011c898f1b34be9af01895a976ff3e1df66a334d; tablet promise replaced (VER-007 automated per slice at 320/768/1280 px; SPIKE-001 on Android Chrome); SLICE-006 links NFR-002; verify-handoff --delivery ok |
 | 2026-12-04T11:21:32Z | delivery-approval | slicing | delivery-slicer | delivery v003 approved by komy (product-owner,delivery-rep) against sha256:5d1ba6c224ab006ef14fc4e8011c898f1b34be9af01895a976ff3e1df66a334d; draft the Now-slice handoff packet |
 | 2026-12-04T11:22:25Z | slicing | readiness-review | independent-challenger | handoff v013 frozen sha256:150dc20337abd8a671e192c77e44625c748126937c4dccab9d3813dac8cfb60a against requirements v013, design v005, delivery v003; TASK-006 AC2 now the tester's automated VER-007 run |
+| 2026-12-04T11:24:11Z | readiness-review | handoff-approval | human:komy (product-owner) | reviews/readiness-013.md READY WITH ACCEPTED RISKS on handoff v013 sha256:150dc20337abd8a671e192c77e44625c748126937c4dccab9d3813dac8cfb60a |

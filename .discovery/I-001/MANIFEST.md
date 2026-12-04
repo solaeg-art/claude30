@@ -10,12 +10,12 @@
 Initiative: I-001
 Title: Farm planner, blog and academy add-on for Kenyan poultry farmers
 Created: 2026-11-27T17:52:59Z
-Status: options-review
-Current-owner: human:komy (product-owner)
+Status: design-review
+Current-owner: architecture-reviewer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: DEC-012 proposed (Gate 3 direction after NFR-002 change); drafts/03-options.md updated → next: human:komy (product-owner)
+Latest-handoff: design v004 frozen sha256:a0d4097fbde3915aeea5ad4634d4e75ea1d8a976b412501aab6232b72efd2e44 against requirements v013 → next: architecture-reviewer
 
 ## Profile
 Profile: standard
@@ -90,6 +90,7 @@ Current-handoff: v012
 | handoff/v012 | handoff | v012 | sha256:55c96d310f9b4cdbeedbf751366664d37a5a498a790066dc458079059064a865 | invalidated |
 | requirements/v012 | requirements | v012 | sha256:ebf1fd9f198e3b1499b113974903271a9e5c15ee50c69acef634c724d908db57 | withdrawn |
 | requirements/v013 | requirements | v013 | sha256:5aec079482ec69934926563f217348bce2f571e1dc8b2191b7c48dead565cca9 | approved |
+| design/v004 | design | v004 | sha256:a0d4097fbde3915aeea5ad4634d4e75ea1d8a976b412501aab6232b72efd2e44 | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -216,7 +217,7 @@ Current-handoff: v012
 | DEC-009 | 3 | product-owner | decided | sha256:f211089385e2b852019244bb014194ff781f83b8ec8259cbe740b4d4183a1044 | none |
 | DEC-010 | 3 | architect | decided | sha256:62d7f6d33d3173708d4879195b45d56ed08a0f70145642c4cf7f5708c4e02f32 | none |
 | DEC-011 | 4 | product-owner | decided | sha256:fcbe7a5dd1c182b3e8452feb3714b0d23276df3e97fb956273073f52070cba3d | none |
-| DEC-012 | 3 | product-owner | proposed | sha256:116bc481028b3f3cd9e284cddd78fe8c5e892021b3b087571bdc1d95c06f49a0 | none |
+| DEC-012 | 3 | product-owner | decided | sha256:116bc481028b3f3cd9e284cddd78fe8c5e892021b3b087571bdc1d95c06f49a0 | none |
 
 ## Risks
 | ID | Acceptance-owner | State | Human | Wording | Receipt | Risk-digest |
@@ -373,3 +374,5 @@ Coverage: requirements v013 sha256:5aec079482ec69934926563f217348bce2f571e1dc8b2
 | 2026-12-04T10:05:16Z | requirements-review | requirements-approval | human:komy (product-owner) | reviews/requirements-013.md PASS on v013 sha256:5aec079482ec69934926563f217348bce2f571e1dc8b2191b7c48dead565cca9 |
 | 2026-12-04T10:35:12Z | requirements-approval | requirements-approved | system-designer | requirements v013 approved by komy (product-owner) against sha256:5aec079482ec69934926563f217348bce2f571e1dc8b2191b7c48dead565cca9 |
 | 2026-12-04T10:40:59Z | requirements-approved | options-review | human:komy (product-owner) | DEC-012 proposed (Gate 3 direction after NFR-002 change); drafts/03-options.md updated |
+| 2026-12-04T10:41:27Z | options-review | designing | system-designer | DEC-012 decided by komy: Option A |
+| 2026-12-04T10:41:30Z | designing | design-review | architecture-reviewer | design v004 frozen sha256:a0d4097fbde3915aeea5ad4634d4e75ea1d8a976b412501aab6232b72efd2e44 against requirements v013 |

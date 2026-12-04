@@ -143,9 +143,10 @@
 ## Rework of the 2026-12-04 reopening (tablet promise dropped)
 | Change | What changed | Still open |
 | --- | --- | --- |
-| NFR-002 | komy dropped the tablet promise (SRC-048). NFR-002 keeps its id, links (FR-004, FR-005, FR-006), owner and priority, and now says publishing works in a normal web browser on a phone, tablet or computer, with no device-specific promise and no hand test on each device; its measure is an automated run in a standard web browser | Whether the automated run should name screen widths (proposed question to the lead) |
-| VER-007 | Same id, rewritten from "Tablet publishing check" (a hand check by komy on a tablet, evidence owner product-owner) to "Publishing steps pass in a normal web browser": an automated browser test of every NFR-002 step on a test copy, run by the building team's tester; no hand run on a particular device. The id is kept so that NFR-002 stays verified by the same node and later-stage references (TASK-006) still resolve; their content is reworked at those gates | none |
-| Not changed | FR-017, RISK-019 and VER-017 still say komy practises the sign-in recovery guide once on the tablet, because that is komy's recorded Q-063 answer (SRC-040), not a publishing promise; the brief's "works from a tablet" and the tablet examples describe komy's situation, not a promise | Whether the recovery-guide practice must still be on the tablet (proposed question to the lead) |
+| NFR-002 | komy dropped the tablet promise (SRC-048). NFR-002 keeps its id, links (FR-004, FR-005, FR-006), owner and priority, and now says publishing works in a normal web browser on a phone, tablet or computer, with no device-specific promise and no hand test on each device; its measure is an automated run in a standard web browser at a 320-pixel phone width and a 1280-pixel computer width (Q-082; 1280 is the analyst's choice for "normal computer width") | komy to confirm 1280 pixels at the Gate 2 read-back |
+| VER-007 | Same id, rewritten from "Tablet publishing check" (a hand check by komy on a tablet, evidence owner product-owner) to "Publishing steps pass in a normal web browser": an automated browser test of every NFR-002 step on a test copy, run by the building team's tester; no hand run on a particular device; komy confirmed this read-back (Q-083); it runs at both Q-082 screen widths. The id is kept so that NFR-002 stays verified by the same node and later-stage references (TASK-006) still resolve; their content is reworked at those gates | none |
+| FR-017, RISK-019, VER-017 | The once-before-launch practice of the sign-in recovery guide is now on any device, not the tablet (Q-081 replaces that part of Q-063, SRC-040). RISK-019's "komy, working from a tablet" stays: it describes komy's situation, not a promise | none |
+| Not changed | The brief's "works from a tablet" and the tablet examples (FR-015, Q-055) describe komy's situation, not a promise | none |
 
 ## Open items
 | Question | Class | Blocks | What stays unknown until answered |
@@ -622,13 +623,13 @@ Owning-gate: 2
 Links: BR-003
 Verification: VER-017
 Statement: I-001 delivers a step-by-step guide, written by a Claude session before launch, for the host-console step that lets komy sign in when sign-in texts stop arriving. komy follows it alone; nothing from the real server is shown to a Claude session, and if stuck komy describes the problem in komy's own words, never pasting server output. If komy gets stuck, publishing and withdrawal simply wait until the sign-in texts work again.
-Source: SRC-036, SRC-037, SRC-039 (Q-062), SRC-040 (Q-063), SRC-041 (Q-064)
+Source: SRC-036, SRC-037, SRC-039 (Q-062), SRC-040 (Q-063), SRC-041 (Q-064), Q-081
 Rationale: The existing recovery runbook does not cover an SMS outage, and komy must be able to withdraw a wrong item without outside help seeing server data. It is the proposed treatment of RISK-019 and part of RISK-006's, so its proposed priority follows theirs, as FR-005's does (review 008, F-050).
 Owner: product-owner
 Priority: must
 Consequence-of-omission: During an SMS outage a wrong or harmful item would stay public until the texts return.
-Example: Given sign-in texts are not arriving, when komy follows the guide on the tablet, then komy can sign in to the back office and withdraw an item.
-Acceptance-oracle: The guide exists before launch and asks for no server output to be shared; a record shows whether komy practised it once alone on a test copy on the tablet, and whether komy finished (VER-017).
+Example: Given sign-in texts are not arriving, when komy follows the guide on a device of komy's choice, then komy can sign in to the back office and withdraw an item.
+Acceptance-oracle: The guide exists before launch and asks for no server output to be shared; a record shows whether komy practised it once alone on a test copy, on any device (Q-081), and whether komy finished (VER-017).
 Assumptions: none
 Dependencies: none
 Open-questions: none
@@ -674,11 +675,11 @@ Owning-gate: 2
 Links: FR-004, FR-005, FR-006
 Verification: VER-007
 Quality: usability
-Source: SRC-048, SRC-012, SRC-018 (Q-008), SRC-026 (Q-036), SRC-030 (Q-047), SRC-031
+Source: SRC-048, Q-082, Q-083, SRC-012, SRC-018 (Q-008), SRC-026 (Q-036), SRC-030 (Q-047), SRC-031
 Owner: product-owner
 Priority: should
 Scenario: komy (source) signs in to the back office with the phone code and authenticator code, writes an item with a picture, adds a video, approves a tip for the web, approves and withdraws an item, and reads the visit counts (stimulus) in a normal web browser, whether on a phone, a tablet or a computer, with no particular device named (environment) in the platform's back office (artifact); each step completes (response). There is no device-specific promise and no hand test on each device (SRC-048).
-Measure: 100% of sign-in, writing, picture-adding, video-adding, tip web-approval, approval, withdrawal and count-reading steps complete in an automated run in a standard web browser; 0 steps need an app, a plug-in, an installation or a particular device; 0 hand runs on a particular device are needed to pass
+Measure: 100% of sign-in, writing, picture-adding, video-adding, tip web-approval, approval, withdrawal and count-reading steps complete in an automated run in a standard web browser at each of two screen widths: a small phone width of 320 pixels (Q-082) and a computer width of 1280 pixels (analyst's choice for Q-082's "normal computer width"; komy to confirm at the Gate 2 read-back); 0 steps need an app, a plug-in, an installation or a particular device; 0 hand runs on a particular device are needed to pass
 Verification-method: automated browser test of every listed step against a test copy with made-up articles; no manual check on a particular device
 
 ## NFR-003 - Nothing identifying leaves a lasting trace
@@ -927,7 +928,7 @@ Residual: yes
 Owning-gate: 2
 Links: BR-003, FR-006, FR-017
 Verification: VER-003, VER-017
-Statement: komy's back-office sign-in starts with a code sent by SMS (SRC-036). If codes stop arriving, the recovery runbook komy is pointed to (Q-060) covers only a lost phone or authenticator (SRC-037). So publishing, and withdrawing a wrong or harmful item, wait until SMS works again or need a technical host-console step that komy, working from a tablet, may not be able to do. For that step, komy follows, alone, a step-by-step guide that a Claude session writes before launch; nothing from the real server is shown to a Claude session, and if stuck komy describes the problem in komy's own words, never pasting server output (Q-062 as replaced; data policy). The guide is an I-001 deliverable (FR-017), practised once by komy alone on a test copy on the tablet before launch (VER-017). If komy gets stuck, publishing and withdrawal simply wait until the sign-in texts work again (Q-063). Residual parts, for the risk-owner to decide now at the Gate 2 approval: (1) the once-only practice runs on a test copy and does not cover reaching the real production host's console, so that part is untested; (2) the practice may not be done, or not finished, by launch, and launch does not wait for it (Q-064). For both, komy's Q-064 answer proposes accepting this; the risk-owner decides at the Gate 2 approval (recorded with pex.sh risk accept), and if the risk-owner refuses, the requirement goes back for rework. No acceptance is deferred to launch. komy's Q-064 (a) said the missed practice would be recorded as a risk at launch; this record moves that decision to the Gate 2 approval, and komy confirmed the change after being told explicitly (Q-065, SRC-042).
+Statement: komy's back-office sign-in starts with a code sent by SMS (SRC-036). If codes stop arriving, the recovery runbook komy is pointed to (Q-060) covers only a lost phone or authenticator (SRC-037). So publishing, and withdrawing a wrong or harmful item, wait until SMS works again or need a technical host-console step that komy, working from a tablet, may not be able to do. For that step, komy follows, alone, a step-by-step guide that a Claude session writes before launch; nothing from the real server is shown to a Claude session, and if stuck komy describes the problem in komy's own words, never pasting server output (Q-062 as replaced; data policy). The guide is an I-001 deliverable (FR-017), practised once by komy alone on a test copy, on any device, before launch (VER-017; Q-081 replaced "on the tablet" from Q-063). If komy gets stuck, publishing and withdrawal simply wait until the sign-in texts work again (Q-063). Residual parts, for the risk-owner to decide now at the Gate 2 approval: (1) the once-only practice runs on a test copy and does not cover reaching the real production host's console, so that part is untested; (2) the practice may not be done, or not finished, by launch, and launch does not wait for it (Q-064). For both, komy's Q-064 answer proposes accepting this; the risk-owner decides at the Gate 2 approval (recorded with pex.sh risk accept), and if the risk-owner refuses, the requirement goes back for rework. No acceptance is deferred to launch. komy's Q-064 (a) said the missed practice would be recorded as a risk at launch; this record moves that decision to the Gate 2 approval, and komy confirmed the change after being told explicitly (Q-065, SRC-042).
 Likelihood: medium
 Impact: medium
 Treatment: accept (confirmed by komy, Q-065): wait for SMS to return, or komy does the host-console step alone from the pre-written guide (Q-062, FR-017); the two residual parts above as komy's Q-064 answer proposes; acceptance still to be recorded by the risk-owner at the Gate 2 approval with pex.sh risk accept
@@ -972,7 +973,7 @@ Evidence-owner: tester (building team)
 
 ## VER-007 - Publishing steps pass in a normal web browser
 Owning-gate: 2
-Method: automated browser test: in a standard web browser, a made-up komy signs in with the phone code and authenticator code, writes an item with a picture, adds a made-up test video, approves a tip for the web, approves and withdraws an item, and reads the visit counts; every step must complete, and none may need an app, a plug-in, an installation or a particular device. No hand run on a particular device is part of this check (SRC-048). Rewritten 2026-12-04: it was a hand check by komy on a tablet
+Method: automated browser test, run at a 320-pixel phone width and at a 1280-pixel computer width (320 from Q-082; 1280 is the analyst's choice for Q-082's "normal computer width", komy to confirm at the Gate 2 read-back): in a standard web browser, a made-up komy signs in with the phone code and authenticator code, writes an item with a picture, adds a made-up test video, approves a tip for the web, approves and withdraws an item, and reads the visit counts; every step must complete, and none may need an app, a plug-in, an installation or a particular device. No hand run on a particular device is part of this check (SRC-048). Rewritten 2026-12-04: it was a hand check by komy on a tablet; komy confirmed the automated check by the building team's tester, with no hand check by komy (Q-083)
 Environment: test copy with made-up articles
 Evidence-owner: tester (building team)
 
@@ -1032,6 +1033,6 @@ Evidence-owner: data-owner (komy), with the building team supplying the settings
 
 ## VER-017 - Recovery guide rehearsal
 Owning-gate: 2
-Method: manual drill before launch, done once (Q-063): komy, alone, on the tablet, follows the sign-in recovery guide on a test copy with made-up data, and the result (finished or stuck, and where) is recorded. The drill does not reach the real production host's console, which is not yet known (CON-006). Launch does not wait for the drill (Q-064). That the drill may be missed or unfinished by launch, and that the real-server part stays untested, are residual parts of RISK-019, decided by the risk-owner at the Gate 2 approval, not at launch
+Method: manual drill before launch, done once (Q-063): komy, alone, on any device (Q-081; Q-063 said the tablet), follows the sign-in recovery guide on a test copy with made-up data, and the result (finished or stuck, and where) is recorded. The drill does not reach the real production host's console, which is not yet known (CON-006). Launch does not wait for the drill (Q-064). That the drill may be missed or unfinished by launch, and that the real-server part stays untested, are residual parts of RISK-019, decided by the risk-owner at the Gate 2 approval, not at launch
 Environment: a test copy with made-up data, before launch
 Evidence-owner: product-owner (komy)

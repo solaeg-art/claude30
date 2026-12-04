@@ -10,12 +10,12 @@
 Initiative: I-001
 Title: Farm planner, blog and academy add-on for Kenyan poultry farmers
 Created: 2026-11-27T17:52:59Z
-Status: design-rework
-Current-owner: system-designer
+Status: design-review
+Current-owner: architecture-reviewer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: reviews/design-007.md CHANGES_REQUESTED (F-032) → next: system-designer
+Latest-handoff: design v008 frozen sha256:e8fba84262f885d8de1bd919b65b6e6f5336dc189c9cc12712c932f405a5ad03 → next: architecture-reviewer
 
 ## Profile
 Profile: standard
@@ -100,7 +100,8 @@ Current-handoff: v013
 | requirements/v016 | requirements | v016 | sha256:19328b7ca21fede10cb9881784705156af1de029bb064c3bf81e4eb195a45516 | withdrawn |
 | requirements/v017 | requirements | v017 | sha256:dadaef86f87ffa1ed02f386fc4929e2fc80b8f21eaae9cb8d9adc7654c969259 | approved |
 | design/v006 | design | v006 | sha256:349a7e22b6301daa4a4203edf6101ac00d2e160515dda861a1f553f6eda30488 | withdrawn |
-| design/v007 | design | v007 | sha256:8fe4046a1a9e660348cde9f9a6ce910fdd8c08d70de733ba1ced85e2c1adc0cb | candidate |
+| design/v007 | design | v007 | sha256:8fe4046a1a9e660348cde9f9a6ce910fdd8c08d70de733ba1ced85e2c1adc0cb | withdrawn |
+| design/v008 | design | v008 | sha256:e8fba84262f885d8de1bd919b65b6e6f5336dc189c9cc12712c932f405a5ad03 | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -428,3 +429,4 @@ Coverage: requirements v017 sha256:dadaef86f87ffa1ed02f386fc4929e2fc80b8f21eaae9
 | 2026-12-04T12:45:54Z | design-review | design-rework | system-designer | reviews/design-006.md CHANGES_REQUESTED (F-030, F-031) |
 | 2026-12-04T12:56:15Z | design-rework | design-review | architecture-reviewer | design v007 frozen sha256:8fe4046a1a9e660348cde9f9a6ce910fdd8c08d70de733ba1ced85e2c1adc0cb |
 | 2026-12-04T12:58:46Z | design-review | design-rework | system-designer | reviews/design-007.md CHANGES_REQUESTED (F-032) |
+| 2026-12-04T12:59:57Z | design-rework | design-review | architecture-reviewer | design v008 frozen sha256:e8fba84262f885d8de1bd919b65b6e6f5336dc189c9cc12712c932f405a5ad03 |

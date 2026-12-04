@@ -28,12 +28,6 @@ permission:
   # T-010 only (owner-approved 2026-12-04); remove at task close.
   external_directory:
     "*": deny
-    # T-010 only (owner-approved 2026-12-04); remove at task close.
-    "/home/user/bin/nakuru-test*": allow
-    "git -C /home/user/nakuru-poultry-platform status*": allow
-    "git -C /home/user/nakuru-poultry-platform diff*": allow
-    "git -C /home/user/nakuru-poultry-platform log*": allow
-    "git -C /home/user/nakuru-poultry-platform show*": allow
     "/home/user/nakuru-poultry-platform/**": allow
     "/home/user/nakuru-poultry-platform": allow
     "/home/user/bin/*": allow
@@ -52,6 +46,12 @@ permission:
   # Guardrails, not filesystem isolation. See toolkit docs/PERMISSIONS.md.
   bash:
     "*": deny
+    # T-010 only (owner-approved 2026-12-04); remove at task close.
+    "/home/user/bin/nakuru-test*": allow
+    "git -C /home/user/nakuru-poultry-platform status*": allow
+    "git -C /home/user/nakuru-poultry-platform diff*": allow
+    "git -C /home/user/nakuru-poultry-platform log*": allow
+    "git -C /home/user/nakuru-poultry-platform show*": allow
     "node *": allow
     "npm test*": allow
     "npm run *": allow

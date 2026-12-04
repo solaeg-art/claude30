@@ -10,12 +10,12 @@
 Initiative: I-001
 Title: Farm planner, blog and academy add-on for Kenyan poultry farmers
 Created: 2026-11-27T17:52:59Z
-Status: requirements-review
-Current-owner: independent-challenger
+Status: requirements-rework
+Current-owner: business-analyst
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: requirements v014 frozen sha256:8ac5ec0c045e414fe291f85c2a4a0aadd68a0bca3e547485228bc4668cb02271 (CON-001 top bar/menu exception; NFR-002/VER-007 complete-step rule; VER-005) → next: independent-challenger
+Latest-handoff: reviews/requirements-014.md CHANGES_REQUESTED (F-060..F-062) → next: business-analyst
 
 ## Profile
 Profile: standard
@@ -404,3 +404,4 @@ Coverage: handoff v013 sha256:150dc20337abd8a671e192c77e44625c748126937c4dccab9d
 | 2026-12-04T12:12:30Z | readiness-rework | readiness-review | independent-challenger | handoff v014 frozen sha256:2e59e138970dfbf5abc93ebabdd0c0cf92e2a34048762178236b86d4c412ade1: new TASK-009 (small-screen fix: bottom menu on tablets, phone top bar, article cards; owner Q-085, Q-086) carried as an S4 widening as for F-019/TASK-008; TASK-006 AC2 reruns after it |
 | 2026-12-04T12:14:54Z | readiness-review | requirements-rework | business-analyst | gate 2 reopened by komy: readiness-014 F-024: the small-screen fix (TASK-009, owner Q-085) changes the shared signed-in top bar and menu on every signed-in page, beyond CON-001's exceptions; owner chose to add an explicit CON-001 exception so pages fit phones and tablets; invalidated: requirements/v013 design/v005 delivery/v003 handoff/v013 |
 | 2026-12-04T12:17:58Z | requirements-rework | requirements-review | independent-challenger | requirements v014 frozen sha256:8ac5ec0c045e414fe291f85c2a4a0aadd68a0bca3e547485228bc4668cb02271 (CON-001 top bar/menu exception; NFR-002/VER-007 complete-step rule; VER-005) |
+| 2026-12-04T12:20:11Z | requirements-review | requirements-rework | business-analyst | reviews/requirements-014.md CHANGES_REQUESTED (F-060..F-062) |

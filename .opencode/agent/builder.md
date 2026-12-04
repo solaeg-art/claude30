@@ -4,27 +4,36 @@ mode: primary
 model: opencode-go/glm-5.3-flash
 temperature: 0.1
 permission:
-  # T-009 only (owner-approved 2026-12-04); remove at task close.
+  # T-010 only (owner-approved 2026-12-04); remove at task close.
   edit:
     "*": allow
     "../nakuru-poultry-platform/**": deny
-    "../nakuru-poultry-platform/templates/web/_styles.html": allow
-    "../nakuru-poultry-platform/templates/web/base.html": allow
+    "../nakuru-poultry-platform/apps/content/backoffice.py": allow
+    "../nakuru-poultry-platform/templates/content/item_list.html": allow
+    "../nakuru-poultry-platform/tests/test_content_backoffice_cards.py": allow
   write:
     "*": allow
     "../nakuru-poultry-platform/**": deny
-    "../nakuru-poultry-platform/templates/web/_styles.html": allow
-    "../nakuru-poultry-platform/templates/web/base.html": allow
+    "../nakuru-poultry-platform/apps/content/backoffice.py": allow
+    "../nakuru-poultry-platform/templates/content/item_list.html": allow
+    "../nakuru-poultry-platform/tests/test_content_backoffice_cards.py": allow
   patch:
     "*": allow
     "../nakuru-poultry-platform/**": deny
-    "../nakuru-poultry-platform/templates/web/_styles.html": allow
-    "../nakuru-poultry-platform/templates/web/base.html": allow
+    "../nakuru-poultry-platform/apps/content/backoffice.py": allow
+    "../nakuru-poultry-platform/templates/content/item_list.html": allow
+    "../nakuru-poultry-platform/tests/test_content_backoffice_cards.py": allow
   read: allow
   # Unlisted outside folders are refused (deny, not ask: an unanswered ask ends a run).
-  # T-009 only (owner-approved 2026-12-04); remove at task close.
+  # T-010 only (owner-approved 2026-12-04); remove at task close.
   external_directory:
     "*": deny
+    # T-010 only (owner-approved 2026-12-04); remove at task close.
+    "/home/user/bin/nakuru-test*": allow
+    "git -C /home/user/nakuru-poultry-platform status*": allow
+    "git -C /home/user/nakuru-poultry-platform diff*": allow
+    "git -C /home/user/nakuru-poultry-platform log*": allow
+    "git -C /home/user/nakuru-poultry-platform show*": allow
     "/home/user/nakuru-poultry-platform/**": allow
     "/home/user/nakuru-poultry-platform": allow
     "/home/user/bin/*": allow
@@ -43,11 +52,6 @@ permission:
   # Guardrails, not filesystem isolation. See toolkit docs/PERMISSIONS.md.
   bash:
     "*": deny
-    "/home/user/bin/nakuru-test*": allow
-    "git -C /home/user/nakuru-poultry-platform status*": allow
-    "git -C /home/user/nakuru-poultry-platform diff*": allow
-    "git -C /home/user/nakuru-poultry-platform log*": allow
-    "git -C /home/user/nakuru-poultry-platform show*": allow
     "node *": allow
     "npm test*": allow
     "npm run *": allow

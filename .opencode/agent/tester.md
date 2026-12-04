@@ -11,14 +11,17 @@ permission:
   grep: allow
   list: allow
   lsp: allow
+  # T-008 AC2 only (owner-approved 2026-12-04 "Tester, this task only"); remove at task close.
   edit:
     "*": deny
     "e2e/**": allow
     ".agent-pipeline/tasks/T-*.md": allow
+    ".agent-pipeline/logs/T-008/ac2/**": allow
   write:
     "*": deny
     "e2e/**": allow
     ".agent-pipeline/tasks/T-*.md": allow
+    ".agent-pipeline/logs/T-008/ac2/**": allow
   patch: deny
   question: deny
   todowrite: allow
@@ -32,6 +35,7 @@ permission:
   bash:
     "*": deny
     "node *": allow
+    "env -u https_proxy -u HTTPS_PROXY -u http_proxy -u HTTP_PROXY node .agent-pipeline/logs/T-008/ac2/*": allow
     "npm test*": allow
     "npm run test*": allow
     "npm install *": allow

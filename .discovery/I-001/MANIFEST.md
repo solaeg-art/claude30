@@ -10,12 +10,12 @@
 Initiative: I-001
 Title: Farm planner, blog and academy add-on for Kenyan poultry farmers
 Created: 2026-11-27T17:52:59Z
-Status: design-rework
-Current-owner: system-designer
+Status: design-review
+Current-owner: architecture-reviewer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: reviews/design-004.md CHANGES_REQUESTED (F-026..F-029, all low) → next: system-designer
+Latest-handoff: design v005 frozen sha256:e95817690f947b04a3841044f389e67ed4021d639223ddbbb793a1696f19e3e2 against requirements v013 (reworks design-004 F-026..F-029) → next: architecture-reviewer
 
 ## Profile
 Profile: standard
@@ -90,7 +90,8 @@ Current-handoff: v012
 | handoff/v012 | handoff | v012 | sha256:55c96d310f9b4cdbeedbf751366664d37a5a498a790066dc458079059064a865 | invalidated |
 | requirements/v012 | requirements | v012 | sha256:ebf1fd9f198e3b1499b113974903271a9e5c15ee50c69acef634c724d908db57 | withdrawn |
 | requirements/v013 | requirements | v013 | sha256:5aec079482ec69934926563f217348bce2f571e1dc8b2191b7c48dead565cca9 | approved |
-| design/v004 | design | v004 | sha256:a0d4097fbde3915aeea5ad4634d4e75ea1d8a976b412501aab6232b72efd2e44 | candidate |
+| design/v004 | design | v004 | sha256:a0d4097fbde3915aeea5ad4634d4e75ea1d8a976b412501aab6232b72efd2e44 | withdrawn |
+| design/v005 | design | v005 | sha256:e95817690f947b04a3841044f389e67ed4021d639223ddbbb793a1696f19e3e2 | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -377,3 +378,4 @@ Coverage: requirements v013 sha256:5aec079482ec69934926563f217348bce2f571e1dc8b2
 | 2026-12-04T10:41:27Z | options-review | designing | system-designer | DEC-012 decided by komy: Option A |
 | 2026-12-04T10:41:30Z | designing | design-review | architecture-reviewer | design v004 frozen sha256:a0d4097fbde3915aeea5ad4634d4e75ea1d8a976b412501aab6232b72efd2e44 against requirements v013 |
 | 2026-12-04T10:45:01Z | design-review | design-rework | system-designer | reviews/design-004.md CHANGES_REQUESTED (F-026..F-029, all low) |
+| 2026-12-04T10:48:05Z | design-rework | design-review | architecture-reviewer | design v005 frozen sha256:e95817690f947b04a3841044f389e67ed4021d639223ddbbb793a1696f19e3e2 against requirements v013 (reworks design-004 F-026..F-029) |

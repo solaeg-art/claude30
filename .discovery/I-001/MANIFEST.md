@@ -10,12 +10,12 @@
 Initiative: I-001
 Title: Farm planner, blog and academy add-on for Kenyan poultry farmers
 Created: 2026-11-27T17:52:59Z
-Status: readiness-review
-Current-owner: independent-challenger
+Status: handoff-approval
+Current-owner: human:komy (product-owner)
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: packet refresh on delivery v002: Base-sha 0fcc222 (TASK-008 merged); RISK-201 (two-line Sign in at 421-427 and 860-870px) defined in delivery v002 and accepted by komy as risk-owner; TASK-006 unchanged; frozen handoff v012 sha256:55c96d310f9b4cdbeedbf751366664d37a5a498a790066dc458079059064a865 → next: independent-challenger
+Latest-handoff: readiness-012 READY WITH ACCEPTED RISKS (F-023 closed; RISK-201 accepted in MANIFEST) on frozen handoff v012 sha256:55c96d310f9b4cdbeedbf751366664d37a5a498a790066dc458079059064a865 → next: human:komy (product-owner)
 
 ## Profile
 Profile: standard
@@ -353,3 +353,4 @@ Coverage: delivery v002 sha256:35bb9e81b40c659d2133cd31d721ce1fe1bcd492e6c4c972b
 | 2026-12-04T08:47:31Z | slicing | delivery-approval | human:komy (product-owner) | delivery v002 bookkeeping only: RISK-201 node (accepted cosmetic two-line Sign in) linked from SLICE-001, Not-applicable on SLICE-003/006/007/009; no other change; frozen sha256:35bb9e81b40c659d2133cd31d721ce1fe1bcd492e6c4c972b33ac21c0cf1e8bf |
 | 2026-12-04T08:52:28Z | delivery-approval | slicing | delivery-slicer | delivery v002 approved by komy (delivery-rep) against sha256:35bb9e81b40c659d2133cd31d721ce1fe1bcd492e6c4c972b33ac21c0cf1e8bf; draft the Now-slice handoff packet |
 | 2026-12-04T08:53:19Z | slicing | readiness-review | independent-challenger | packet refresh on delivery v002: Base-sha 0fcc222 (TASK-008 merged); RISK-201 (two-line Sign in at 421-427 and 860-870px) defined in delivery v002 and accepted by komy as risk-owner; TASK-006 unchanged; frozen handoff v012 sha256:55c96d310f9b4cdbeedbf751366664d37a5a498a790066dc458079059064a865 |
+| 2026-12-04T08:54:53Z | readiness-review | handoff-approval | human:komy (product-owner) | readiness-012 READY WITH ACCEPTED RISKS (F-023 closed; RISK-201 accepted in MANIFEST) on frozen handoff v012 sha256:55c96d310f9b4cdbeedbf751366664d37a5a498a790066dc458079059064a865 |

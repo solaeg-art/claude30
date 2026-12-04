@@ -5,7 +5,7 @@
 > `Links` and `Verification` take comma-separated exact ids. Prose mentions do
 > not create edges.
 >
-> Status: **ready for requirements review (pass 011).** Reviews 003 to 010 are
+> Status: **ready for requirements review (pass 012).** Reviews 003 to 010 are
 > addressed below; Q-061 (SRC-038), Q-062 as replaced (SRC-039), Q-063
 > (SRC-040) and Q-064 (SRC-041) are answered. No blocking question
 > remains. komy reframed again, with read-back
@@ -139,6 +139,14 @@
 | Finding | What changed | Still open |
 | --- | --- | --- |
 | F-054 | RISK-019 and the status note's read-back list record that Q-064 (a) was moved from launch to the Gate 2 approval and that komy confirmed the change, told explicitly (Q-065) | none |
+
+## Rework of the 2026-12-04 reopening (tablet promise dropped)
+| Change | What changed | Still open |
+| --- | --- | --- |
+| NFR-002 | komy dropped the tablet promise (SRC-048). NFR-002 keeps its id, links (FR-004, FR-005, FR-006), owner and priority, and now says publishing works in a normal web browser on a phone, tablet or computer, with no device-specific promise and no hand test on each device; its measure is an automated run in a standard web browser | Whether the automated run should name screen widths (proposed question to the lead) |
+| VER-007 | Retired, id not reused: it was a hand check by komy on a tablet | none |
+| VER-018 | New: automated browser test of every NFR-002 step on a test copy, run by the building team's tester; no hand run on a particular device | none |
+| Not changed | FR-017, RISK-019 and VER-017 still say komy practises the sign-in recovery guide once on the tablet, because that is komy's recorded Q-063 answer (SRC-040), not a publishing promise; the brief's "works from a tablet" and the tablet examples describe komy's situation, not a promise | Whether the recovery-guide practice must still be on the tablet (proposed question to the lead) |
 
 ## Open items
 | Question | Class | Blocks | What stays unknown until answered |
@@ -662,17 +670,17 @@ Scenario: The platform (source) is restored after a fault (stimulus) under its e
 Measure: after a restore, 100% of blog and academy items, web approvals and counts present at the restore point are back; the restore point is within the platform's existing 1-hour recovery point, which meets komy's weekly-backup answer; 0 reader addresses kept in any backup for more than 7 days (Q-032)
 Verification-method: the platform's existing restore drill, extended to include the new content and counts
 
-## NFR-002 - Publishing works from komy's tablet
+## NFR-002 - Publishing works in a normal web browser, on any device
 Owning-gate: 2
 Links: FR-004, FR-005, FR-006
-Verification: VER-007
+Verification: VER-018
 Quality: usability
-Source: SRC-012, SRC-018 (Q-008), SRC-026 (Q-036), SRC-030 (Q-047), SRC-031
+Source: SRC-048, SRC-012, SRC-018 (Q-008), SRC-026 (Q-036), SRC-030 (Q-047), SRC-031
 Owner: product-owner
 Priority: should
-Scenario: komy (source) signs in to the back office with the phone code and authenticator code, writes an item with a picture, adds a video, approves a tip for the web, approves and withdraws an item, and reads the visit counts (stimulus) on a tablet with no PC (environment) in the platform's back office (artifact); each step completes (response).
-Measure: 100% of sign-in, writing, picture-adding, video-adding, tip web-approval, approval, withdrawal and count-reading steps complete on a tablet browser; 0 steps need a PC
-Verification-method: manual check by komy on a tablet against a test copy with made-up articles
+Scenario: komy (source) signs in to the back office with the phone code and authenticator code, writes an item with a picture, adds a video, approves a tip for the web, approves and withdraws an item, and reads the visit counts (stimulus) in a normal web browser, whether on a phone, a tablet or a computer, with no particular device named (environment) in the platform's back office (artifact); each step completes (response). There is no device-specific promise and no hand test on each device (SRC-048).
+Measure: 100% of sign-in, writing, picture-adding, video-adding, tip web-approval, approval, withdrawal and count-reading steps complete in an automated run in a standard web browser; 0 steps need an app, a plug-in, an installation or a particular device; 0 hand runs on a particular device are needed to pass
+Verification-method: automated browser test of every listed step against a test copy with made-up articles; no manual check on a particular device
 
 ## NFR-003 - Nothing identifying leaves a lasting trace
 Owning-gate: 2
@@ -963,12 +971,6 @@ Method: measurement of first-load transferred bytes, with an empty cache, for th
 Environment: test copy with made-up articles
 Evidence-owner: tester (building team)
 
-## VER-007 - Tablet publishing check
-Owning-gate: 2
-Method: manual check: komy writes an item, adds a made-up test video, approves and withdraws them on a tablet
-Environment: test copy with made-up articles
-Evidence-owner: product-owner
-
 ## VER-008 - SMS tips reuse and isolation
 Owning-gate: 2
 Method: automated test that web-approved tips, and no other tips, appear in the web academy with the SMS tips switch off and on, and that approving or withdrawing a tip for the web leaves its SMS approval unchanged; the existing SMS tips tests running unchanged; manual look by komy at how reused tips read on the web
@@ -1022,6 +1024,12 @@ Owning-gate: 2
 Method: before launch, inspection of the production hosting company's documentation or support answer for every log it keeps itself that could hold a reader's address (for example network, load-balancer and attack-protection logs), to find how long it keeps them; check that the privacy note (FR-014) states that period; check that our own logs are set to delete readers' addresses within 7 days. This is not a launch condition (Q-058). If the period cannot be found, or the host keeps such logs with no limit, the note says plainly "Our hosting company may keep visitor addresses in its own logs; we do not control how long" instead (Q-061); the pages go public either way
 Environment: the production host, before launch
 Evidence-owner: data-owner (komy), with the building team supplying the settings and documentation
+
+## VER-018 - Publishing steps pass in a normal web browser
+Owning-gate: 2
+Method: automated browser test: in a standard web browser, a made-up komy signs in with the phone code and authenticator code, writes an item with a picture, adds a made-up test video, approves a tip for the web, approves and withdraws an item, and reads the visit counts; every step must complete, and none may need an app, a plug-in, an installation or a particular device. No hand run on a particular device is part of this check (SRC-048). Replaces the retired VER-007 (tablet publishing check)
+Environment: test copy with made-up articles
+Evidence-owner: tester (building team)
 
 ## VER-017 - Recovery guide rehearsal
 Owning-gate: 2

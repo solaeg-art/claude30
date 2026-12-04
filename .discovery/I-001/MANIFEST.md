@@ -10,12 +10,12 @@
 Initiative: I-001
 Title: Farm planner, blog and academy add-on for Kenyan poultry farmers
 Created: 2026-11-27T17:52:59Z
-Status: ready
-Current-owner: lead
+Status: readiness-review
+Current-owner: independent-challenger
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: handoff v005 approved by komy (product-owner) against sha256:fb435cb011c157d0995d2f392322c249b851e0c08ef9eb9499cb1776d8998512 → next: lead
+Latest-handoff: packet refresh: Base-sha 9f211cd (TASK-004 merged, review PASS, 360/360); slicer assessed drift packet-only; added owner-approved TASK-007 (weight figure measures the real reader item page; T-004 Q2 option (a)); no blocking questions → next: independent-challenger
 
 ## Profile
 Profile: standard
@@ -34,7 +34,7 @@ Policy-config-digest: sha256:70a1e411db96cd0912988eca4ddba1a4a3ce7e0ae677c6eb0ef
 
 ## Repository
 Execution-repository: /home/user/nakuru-poultry-platform
-Base-sha: 80125923323d36d4d089a95349d860e130c9364e
+Base-sha: 9f211cd312c7019c48df58bfc2403fde6a8aa23a
 Agent-toolkit-version: v1.0.2
 Agent-toolkit-commit: 2db06e7f2ed25721f86de3aa95561f166d9c67c8
 
@@ -79,7 +79,8 @@ Current-handoff: v005
 | handoff/v002 | handoff | v002 | sha256:ba9b1fd432f9f817d54f71108e12a857deddb25a3d7c40786e70ba08617cb4d6 | invalidated |
 | handoff/v003 | handoff | v003 | sha256:0f1f9e6387fcdf9b719833b988ec3d1f1565c18e5167ea369a7bc3928bdb5925 | invalidated |
 | handoff/v004 | handoff | v004 | sha256:1a90204bf71eca0a9cda3611ec6dbe5db1f92b4e675f44d91cf2abcde0be6c0b | invalidated |
-| handoff/v005 | handoff | v005 | sha256:fb435cb011c157d0995d2f392322c249b851e0c08ef9eb9499cb1776d8998512 | approved |
+| handoff/v005 | handoff | v005 | sha256:fb435cb011c157d0995d2f392322c249b851e0c08ef9eb9499cb1776d8998512 | invalidated |
+| handoff/v006 | handoff | v006 | sha256:84c4693d6fe95917fa0dc52e7c2d2c05ca50c6fbf8d7239853e41ceccac8e938 | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -241,6 +242,7 @@ Coverage: handoff v005 sha256:fb435cb011c157d0995d2f392322c249b851e0c08ef9eb9499
 | 2026-12-03T18:24:21Z | handoff/v004 | sha256:1a90204bf71eca0a9cda3611ec6dbe5db1f92b4e675f44d91cf2abcde0be6c0b | exported | commit=01b933527a56c6f42d3c8f3ec62551c2a1c20e99 |
 | 2026-12-04T01:32:07Z | handoff/v004 | sha256:1a90204bf71eca0a9cda3611ec6dbe5db1f92b4e675f44d91cf2abcde0be6c0b | rejected | route=readiness-rework; source=execution T-003 against exported commit 01b9335 (handoff v004 sha256:1a90204bf71eca0a9cda3611ec6dbe5db1f92b4e675f44d91cf2abcde0be6c0b); reason=Repository drift before execution planning of TASK-004: platform main moved 3dfa2ac -> 8012592 (merge of TASK-003 work, commit 1cd6840, kenya-poultry pull request 4); check-drift reports 9 changed paths, all TASK-003 in-scope files |
 | 2026-12-04T01:38:08Z | handoff/v005 | sha256:fb435cb011c157d0995d2f392322c249b851e0c08ef9eb9499cb1776d8998512 | exported | commit=3a849f558c87bc34f787e736277f62915b90ce0e |
+| 2026-12-04T05:23:18Z | handoff/v005 | sha256:fb435cb011c157d0995d2f392322c249b851e0c08ef9eb9499cb1776d8998512 | rejected | route=readiness-rework; source=execution T-004 against exported commit 3a849f5 (handoff v005 sha256:fb435cb011c157d0995d2f392322c249b851e0c08ef9eb9499cb1776d8998512); reason=Repository drift before execution planning of the next task: platform main moved 8012592 -> 9f211cd (merge of TASK-004 work, commit c687b9e, kenya-poultry pull request 5); the owner also approved (T-004 Q2 option (a), 2026-12-04) a separate small task to align the approval page's weight measure with the real reader item page, to run after TASK-004 and before TASK-006, which the packet must now carry |
 
 ## Transition log
 | When | From | To | Owner | Evidence |
@@ -302,3 +304,6 @@ Coverage: handoff v005 sha256:fb435cb011c157d0995d2f392322c249b851e0c08ef9eb9499
 | 2026-12-04T01:35:32Z | readiness-rework | readiness-review | independent-challenger | packet-only drift refresh: Base-sha 8012592 (TASK-003 merged, review PASS, 342/342); slicer assessed no approved outcome, constraint or interface affected |
 | 2026-12-04T01:37:40Z | readiness-review | handoff-approval | human:komy (product-owner) | reviews/readiness-005.md READY (F-015, F-016, F-017 low, non-blocking) |
 | 2026-12-04T01:38:07Z | handoff-approval | ready | lead | handoff v005 approved by komy (product-owner) against sha256:fb435cb011c157d0995d2f392322c249b851e0c08ef9eb9499cb1776d8998512 |
+| 2026-12-04T05:23:18Z | ready | handoff-rejected | lead | execution rejected handoff/v005: Repository drift before execution planning of the next task: platform main moved 8012592 -> 9f211cd (merge of TASK-004 work, commit c687b9e, kenya-poultry pull request 5); the owner also approved (T-004 Q2 option (a), 2026-12-04) a separate small task to align the approval page's weight measure with the real reader item page, to run after TASK-004 and before TASK-006, which the packet must now carry (route readiness-rework) |
+| 2026-12-04T05:23:18Z | handoff-rejected | readiness-rework | delivery-slicer | drift: base 8012592 -> 9f211cd (TASK-004 merged); slicer to assess changed paths and add the owner-approved weight-alignment task |
+| 2026-12-04T05:29:27Z | readiness-rework | readiness-review | independent-challenger | packet refresh: Base-sha 9f211cd (TASK-004 merged, review PASS, 360/360); slicer assessed drift packet-only; added owner-approved TASK-007 (weight figure measures the real reader item page; T-004 Q2 option (a)); no blocking questions |

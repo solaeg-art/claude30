@@ -10,12 +10,12 @@
 Initiative: I-001
 Title: Farm planner, blog and academy add-on for Kenyan poultry farmers
 Created: 2026-11-27T17:52:59Z
-Status: requirements-rework
-Current-owner: business-analyst
+Status: requirements-review
+Current-owner: independent-challenger
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: reviews/requirements-012.md CHANGES_REQUESTED (F-056..F-059) → next: business-analyst
+Latest-handoff: requirements v013 frozen sha256:5aec079482ec69934926563f217348bce2f571e1dc8b2191b7c48dead565cca9 → next: independent-challenger
 
 ## Profile
 Profile: standard
@@ -88,7 +88,8 @@ Current-handoff: v012
 | handoff/v011 | handoff | v011 | sha256:e93b6306962b11c9dc73514b993764e39f9ee0e76bf049c4fd5cc7d448e112c5 | withdrawn |
 | delivery/v002 | delivery | v002 | sha256:35bb9e81b40c659d2133cd31d721ce1fe1bcd492e6c4c972b33ac21c0cf1e8bf | invalidated |
 | handoff/v012 | handoff | v012 | sha256:55c96d310f9b4cdbeedbf751366664d37a5a498a790066dc458079059064a865 | invalidated |
-| requirements/v012 | requirements | v012 | sha256:ebf1fd9f198e3b1499b113974903271a9e5c15ee50c69acef634c724d908db57 | candidate |
+| requirements/v012 | requirements | v012 | sha256:ebf1fd9f198e3b1499b113974903271a9e5c15ee50c69acef634c724d908db57 | withdrawn |
+| requirements/v013 | requirements | v013 | sha256:5aec079482ec69934926563f217348bce2f571e1dc8b2191b7c48dead565cca9 | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -366,3 +367,4 @@ Coverage: handoff v012 sha256:55c96d310f9b4cdbeedbf751366664d37a5a498a790066dc45
 | 2026-12-04T09:51:55Z | ready-with-accepted-risks | requirements-rework | business-analyst | gate 2 reopened by komy: Owner dropped the tablet publishing promise; replace NFR-002 with a works-in-any-normal-web-browser promise (phone, tablet or computer) with no device-specific hand test; invalidated: requirements/v011 design/v003 delivery/v002 handoff/v012 |
 | 2026-12-04T09:58:55Z | requirements-rework | requirements-review | independent-challenger | requirements v012 frozen sha256:ebf1fd9f198e3b1499b113974903271a9e5c15ee50c69acef634c724d908db57 |
 | 2026-12-04T10:01:35Z | requirements-review | requirements-rework | business-analyst | reviews/requirements-012.md CHANGES_REQUESTED (F-056..F-059) |
+| 2026-12-04T10:03:56Z | requirements-rework | requirements-review | independent-challenger | requirements v013 frozen sha256:5aec079482ec69934926563f217348bce2f571e1dc8b2191b7c48dead565cca9 |

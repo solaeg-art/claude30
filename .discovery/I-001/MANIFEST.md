@@ -10,12 +10,12 @@
 Initiative: I-001
 Title: Farm planner, blog and academy add-on for Kenyan poultry farmers
 Created: 2026-11-27T17:52:59Z
-Status: design-approved
-Current-owner: delivery-slicer
+Status: delivery-approval
+Current-owner: human:komy (product-owner)
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: design v005 approved by komy (architect,risk-owner) against sha256:e95817690f947b04a3841044f389e67ed4021d639223ddbbb793a1696f19e3e2 → next: delivery-slicer
+Latest-handoff: delivery v003 frozen sha256:5d1ba6c224ab006ef14fc4e8011c898f1b34be9af01895a976ff3e1df66a334d; tablet promise replaced (VER-007 automated per slice at 320/768/1280 px; SPIKE-001 on Android Chrome); SLICE-006 links NFR-002; verify-handoff --delivery ok → next: human:komy (product-owner)
 
 ## Profile
 Profile: standard
@@ -92,6 +92,7 @@ Current-handoff: v012
 | requirements/v013 | requirements | v013 | sha256:5aec079482ec69934926563f217348bce2f571e1dc8b2191b7c48dead565cca9 | approved |
 | design/v004 | design | v004 | sha256:a0d4097fbde3915aeea5ad4634d4e75ea1d8a976b412501aab6232b72efd2e44 | withdrawn |
 | design/v005 | design | v005 | sha256:e95817690f947b04a3841044f389e67ed4021d639223ddbbb793a1696f19e3e2 | approved |
+| delivery/v003 | delivery | v003 | sha256:5d1ba6c224ab006ef14fc4e8011c898f1b34be9af01895a976ff3e1df66a334d | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -382,3 +383,5 @@ Coverage: design v005 sha256:e95817690f947b04a3841044f389e67ed4021d639223ddbbb79
 | 2026-12-04T10:48:05Z | design-rework | design-review | architecture-reviewer | design v005 frozen sha256:e95817690f947b04a3841044f389e67ed4021d639223ddbbb793a1696f19e3e2 against requirements v013 (reworks design-004 F-026..F-029) |
 | 2026-12-04T10:50:09Z | design-review | design-approval | human:komy (architect) | reviews/design-005.md PASS on v005 sha256:e95817690f947b04a3841044f389e67ed4021d639223ddbbb793a1696f19e3e2 |
 | 2026-12-04T10:57:28Z | design-approval | design-approved | delivery-slicer | design v005 approved by komy (architect,risk-owner) against sha256:e95817690f947b04a3841044f389e67ed4021d639223ddbbb793a1696f19e3e2 |
+| 2026-12-04T11:04:48Z | design-approved | slicing | delivery-slicer | design v005 approved; delivery map reworked for requirements v013/design v005 |
+| 2026-12-04T11:04:48Z | slicing | delivery-approval | human:komy (product-owner) | delivery v003 frozen sha256:5d1ba6c224ab006ef14fc4e8011c898f1b34be9af01895a976ff3e1df66a334d; tablet promise replaced (VER-007 automated per slice at 320/768/1280 px; SPIKE-001 on Android Chrome); SLICE-006 links NFR-002; verify-handoff --delivery ok |

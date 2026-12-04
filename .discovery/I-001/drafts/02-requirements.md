@@ -5,7 +5,11 @@
 > `Links` and `Verification` take comma-separated exact ids. Prose mentions do
 > not create edges.
 >
-> Status: **ready for requirements review (pass 013).** Gate 2 was reopened
+> Status: **ready for requirements review (pass 014).** Gate 2 was reopened
+> again on 2026-12-04 (readiness-014 F-024): CON-001 gains a bounded
+> exception for the layout of the shared signed-in top bar and main menu,
+> so that signed-in pages fit phones and tablets (SRC-051); NFR-002 and
+> VER-007 now say what "fits" means. Before that, Gate 2 was reopened
 > on 2026-12-04 because komy dropped the tablet publishing promise (SRC-048);
 > NFR-002 and VER-007 are rewritten, and Q-081 to Q-084 are answered
 > (SRC-049), so no question from the reopening remains open. Reviews 003 to
@@ -19,6 +23,8 @@
 > runs the pages as part of running the platform. The one allowed exception
 > to "no change to the existing platform" is a new menu tab plus new blog
 > and academy pages; existing pages, texts and SMS rules stay as they are.
+> (Later answers added the front page's "Learn" link, the log settings and,
+> on 2026-12-04, the small-screen top bar and menu layout; see CON-001.)
 > The pages reuse the platform's existing back-office sign-in (a code sent
 > to komy's phone plus an authenticator code, SRC-036),
 > its backups and restore drill, its real group-buying supplier list, and
@@ -158,6 +164,15 @@
 | F-057 | New register row SRC-049 (researcher's record of Q-081 to Q-084, keeping komy's picked labels apart from the lead's question and option texts). NFR-002, VER-007, FR-017, RISK-019 and VER-017 cite SRC-049 instead of bare question ids. SRC-049 shows komy was told in plain words that the tester's automated run replaces komy's hand check and was offered keeping a hand check (Q-083); the SRC-048 register row now points to SRC-049 for that point, which SRC-048 lists as not shown | none |
 | F-058 | The 1280-pixel width is no longer the analyst's choice: komy picked the option with 320, 768 and 1280 pixels (Q-084, SRC-049). "komy to confirm" is gone from NFR-002, VER-007 and the rework table; the status note covers the reopening, and no question from it is open | none |
 | F-059 | NFR-002's measure and VER-007 add a 768-pixel tablet width, by komy's choice (Q-084, SRC-049) | none |
+
+## Rework of the second 2026-12-04 reopening (readiness-014 F-024, top bar and menu)
+| Change | What changed | Still open |
+| --- | --- | --- |
+| CON-001 | Same id and links. New fourth exception, by komy's choice "Change the rule properly" (SRC-051): the layout of the shared signed-in top bar and main menu may change so that signed-in pages fit phones and tablets. Bounded to (a) that bar and where the menu is shown, for every role; (b) only what is needed for no sideways scrolling at NFR-002's 320 and 768 pixel widths (Q-084, SRC-049; the pixel figures are not komy's words in SRC-051); (c) computers keep today's top menu, checked at 1280 pixels; (d) the same menu items, labels and destinations, name chip and "Sign out", and no change to any text or behaviour; (e) no front-page, sign-in-page or existing-test change. Q-085's bottom menu on tablet-sized screens and tighter phone top bar is named as the intended fix, not required as a mechanism. The Q-054 log-settings exception is kept. The Q-086 article cards are in the new content back-office pages, already allowed, so they need no exception (SRC-051). Title widened; Rationale records the T-008 finding (768 pixels: bar to 1037; 320 pixels: "Sign out" to 356) | none |
+| NFR-002 | Measure now says what a complete step is: every control it uses is visible and within the screen width, and its pages have no sideways scrolling (scrolling down allowed), from the lead-written options komy picked, "fit phones and tablets" and "so nothing needs sideways swiping" (SRC-051). This is the same tolerance as the approved packet's TASK-006 AC2, now stated at Gate 2 so that CON-001's "fit" has one meaning. Widths, owner, priority and links unchanged | none |
+| VER-007 | Method carries the same "complete step" rule; widths, method, environment and evidence owner unchanged | none |
+| VER-005 | The comparison of existing pages now allows the CON-001 top bar and menu layout change, and checks that at 1280 pixels the bar and menu are as today apart from the new tab, and that menu items, labels, destinations, name chip and "Sign out" are unchanged at every width | none |
+| Brief, stakeholders | The brief's non-goal and OUTCOME-001 guardrail, the existing-parties row and the "Add-on" glossary entry list the new exception; SRC-051 register row added | none |
 
 ## Open items
 | Question | Class | Blocks | What stays unknown until answered |
@@ -686,11 +701,11 @@ Owning-gate: 2
 Links: FR-004, FR-005, FR-006
 Verification: VER-007
 Quality: usability
-Source: SRC-048, SRC-049 (Q-082, Q-083, Q-084), SRC-012, SRC-018 (Q-008), SRC-026 (Q-036), SRC-030 (Q-047), SRC-031
+Source: SRC-048, SRC-049 (Q-082, Q-083, Q-084), SRC-051 (pages fit phones and tablets), SRC-012, SRC-018 (Q-008), SRC-026 (Q-036), SRC-030 (Q-047), SRC-031
 Owner: product-owner
 Priority: should
 Scenario: komy (source) signs in to the back office with the phone code and authenticator code, writes an item with a picture, adds a video, approves a tip for the web, approves and withdraws an item, and reads the visit counts (stimulus) in a normal web browser, whether on a phone, a tablet or a computer, with no particular device named (environment) in the platform's back office (artifact); each step completes (response). There is no device-specific promise and no hand test on each device (SRC-048).
-Measure: 100% of sign-in, writing, picture-adding, video-adding, tip web-approval, approval, withdrawal and count-reading steps complete in an automated run in a standard web browser at each of three screen widths: 320 pixels (small phone), 768 pixels (tablet) and 1280 pixels (normal computer) (Q-084, SRC-049); 0 steps need an app, a plug-in, an installation or a particular device; 0 hand runs on a particular device are needed to pass
+Measure: 100% of sign-in, writing, picture-adding, video-adding, tip web-approval, approval, withdrawal and count-reading steps complete in an automated run in a standard web browser at each of three screen widths: 320 pixels (small phone), 768 pixels (tablet) and 1280 pixels (normal computer) (Q-084, SRC-049); a step counts as complete only if every control it uses is visible and lies within the screen width and every page it opens fits the screen with no sideways scrolling (scrolling down is allowed), following the options komy picked: pages "fit phones and tablets" (scope choice) and "so nothing needs sideways swiping" (Q-086); both texts were written by the lead (SRC-051); 0 steps need an app, a plug-in, an installation or a particular device; 0 hand runs on a particular device are needed to pass
 Verification-method: automated browser test of every listed step against a test copy with made-up articles; no manual check on a particular device
 
 ## NFR-003 - Nothing identifying leaves a lasting trace
@@ -705,14 +720,14 @@ Scenario: 100 scripted visits from 10 different made-up addresses (source), some
 Measure: 0 cookies of any kind set on any blog or academy response to a visitor who is not signed in (signed-in visitors keep only their existing sign-in cookie; cookies YouTube sets after a tap are outside this count); 0 stored records linking a signed-in party to a page read; 0 occurrences of any of the 10 addresses in site data; 0 occurrences in any of our own logs 7 days after the run, including addresses of visitors a firewall blocked; the hosting company's own logs are outside this count, their period being the one the privacy note states (Q-058); 0 requests to YouTube before play is tapped; stored counts equal to the browser openings under the FR-010 definition (100 if none is by a robot or while signed in as komy)
 Verification-method: automated test plus inspection of stored data on the day of the run and of logs on day 8
 
-## CON-001 - Existing behaviour, pages, texts, rules, switches and tests do not change, except the new tab and pages
+## CON-001 - Existing behaviour, pages, texts, rules, switches and tests do not change, except the new tab and pages and the small-screen top bar
 Owning-gate: 2
 Links: BR-001, BR-005
 Verification: VER-005
-Statement: The existing platform's behaviour, pages, SMS texts, rules, switches and tests do not change. The allowed exceptions are: a new menu tab plus new blog and academy pages inside the platform (Q-052); a "Learn" link in the public front page's existing section bar (Q-053); and a platform-wide change to log settings so that reader addresses are kept 7 days or less (Q-054). Every test and build check that passes at base SHA caa931d8 still passes unchanged, unless the final packet explicitly allows a test change. Shared settings may otherwise change only as far as the new pages need, without changing existing behaviour.
-Source: SRC-001, SRC-012, SRC-031 (Q-052), SRC-033 (Q-053, Q-054)
+Statement: The existing platform's behaviour, pages, SMS texts, rules, switches and tests do not change. The allowed exceptions are: a new menu tab plus new blog and academy pages inside the platform (Q-052); a "Learn" link in the public front page's existing section bar (Q-053); a platform-wide change to log settings so that reader addresses are kept 7 days or less (Q-054); and the layout of the shared signed-in top bar and main menu, so that signed-in pages fit phones and tablets (komy's choice "Change the rule properly", 2026-12-04, SRC-051). That last exception is bounded: (a) it covers only the layout of the bar shown at the top of every signed-in page for every role (komy, helper, supplier, pickup agrovet), with the main menu, the name chip and "Sign out", and where the main menu is shown; (b) it allows only what is needed so that every signed-in page fits the screen with no sideways scrolling at NFR-002's phone and tablet widths, 320 and 768 pixels (Q-084, SRC-049); komy's Q-085 answer describes the intended fix: the existing phone-style bottom menu on tablet-sized screens as well, and a tighter phone top bar so "Sign out" fits (SRC-051); (c) computers keep today's top menu (SRC-051): at NFR-002's computer width, 1280 pixels, the top bar and main menu look and work as they do today, with the new menu tab; where between the tablet and computer widths the layout changes over is not set here; (d) every role's menu keeps the same items, labels and destinations, the name chip and "Sign out" stay on every signed-in page and work as today, and no text or behaviour of any page changes; (e) the public front page and the sign-in pages shown before the phone code is accepted are not covered (the authenticator-code page, which already shows the signed-in top bar, is covered) (the front page's "Learn" link exception above is unchanged), and the exception allows no change to any existing test. Every test and build check that passes at base SHA caa931d8 still passes unchanged, unless the final packet explicitly allows a test change. Shared settings may otherwise change only as far as the new pages need, without changing existing behaviour.
+Source: SRC-001, SRC-012, SRC-031 (Q-052), SRC-033 (Q-053, Q-054), SRC-051 (top bar and menu exception; Q-085), SRC-049 (Q-084 widths)
 Owner: product-owner
-Rationale: The request is an add-on inside the platform; the existing platform serves real parties under recorded decisions. GOAL-001 uses the same wording.
+Rationale: The request is an add-on inside the platform; the existing platform serves real parties under recorded decisions. GOAL-001 uses the same wording. The top bar and menu exception exists because the automated VER-007 run (building team T-008, 2026-12-04) found the shared signed-in top bar wider than the screen on every signed-in back-office page at 768 pixels (to 1037 pixels) and at 320 pixels ("Sign out" to 356 pixels), a problem that predates the blog and academy work; NFR-002 cannot be met at those widths while the bar stays as it is (readiness-014 F-024), and komy chose to change this rule rather than record the fix as within scope or drop it (SRC-051).
 
 ## CON-002 - Free, with no money path or messaging-app integration
 Owning-gate: 2
@@ -972,7 +987,7 @@ Evidence-owner: tester (building team); product-owner for the manual review
 
 ## VER-005 - Existing platform unchanged and build checks pass
 Owning-gate: 2
-Method: automated: the full existing test suite and build checks from base SHA caa931d8 run unchanged and pass, with the no-fee and no-money-path checks also covering the new pages' code and templates; a comparison shows no change to existing tests, SMS texts, rules or switches, and no change to existing pages beyond the new menu tab and the front page's "Learn" link, nor to shared settings beyond what the new pages need and the Q-054 log settings
+Method: automated: the full existing test suite and build checks from base SHA caa931d8 run unchanged and pass, with the no-fee and no-money-path checks also covering the new pages' code and templates; a comparison shows no change to existing tests, SMS texts, rules or switches, and no change to existing pages beyond the new menu tab, the front page's "Learn" link and the layout of the shared signed-in top bar and main menu allowed by CON-001 (at 1280 pixels that bar and menu compare equal to today apart from the new tab; at every width each role's menu items, labels and destinations, the name chip and "Sign out" are unchanged), nor to shared settings beyond what the new pages need and the Q-054 log settings
 Environment: continuous test run on the execution repository
 Evidence-owner: tester (building team)
 
@@ -984,7 +999,7 @@ Evidence-owner: tester (building team)
 
 ## VER-007 - Publishing steps pass in a normal web browser
 Owning-gate: 2
-Method: automated browser test, run at each of three screen widths, 320 pixels (small phone), 768 pixels (tablet) and 1280 pixels (normal computer) (Q-084, SRC-049): in a standard web browser, a made-up komy signs in with the phone code and authenticator code, writes an item with a picture, adds a made-up test video, approves a tip for the web, approves and withdraws an item, and reads the visit counts; every step must complete, and none may need an app, a plug-in, an installation or a particular device. No hand run on a particular device is part of this check (SRC-048). Rewritten 2026-12-04: it was a hand check by komy on a tablet; komy confirmed the automated check by the building team's tester, with no hand check by komy (Q-083, SRC-049)
+Method: automated browser test, run at each of three screen widths, 320 pixels (small phone), 768 pixels (tablet) and 1280 pixels (normal computer) (Q-084, SRC-049): in a standard web browser, a made-up komy signs in with the phone code and authenticator code, writes an item with a picture, adds a made-up test video, approves a tip for the web, approves and withdraws an item, and reads the visit counts; every step must complete, a step being complete only if every control it uses is visible and within the screen width and every page it opens has no sideways scrolling (scrolling down allowed; NFR-002, SRC-051), and none may need an app, a plug-in, an installation or a particular device. No hand run on a particular device is part of this check (SRC-048). Rewritten 2026-12-04: it was a hand check by komy on a tablet; komy confirmed the automated check by the building team's tester, with no hand check by komy (Q-083, SRC-049)
 Environment: test copy with made-up articles
 Evidence-owner: tester (building team)
 

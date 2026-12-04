@@ -300,8 +300,11 @@ SRC-012, SRC-014):
   switches or tests (unless the final packet explicitly allows a test
   change), except a new menu tab plus new blog and academy pages inside
   the platform (Q-052), a "Learn" link in the public front page's section
-  bar (Q-053), and a platform-wide log-settings change for the 7-day rule
-  (Q-054).
+  bar (Q-053), a platform-wide log-settings change for the 7-day rule
+  (Q-054), and the layout of the shared signed-in top bar and main menu so
+  that signed-in pages fit phones and tablets, with computers keeping
+  today's top menu and no change to menu items, texts or behaviour (CON-001,
+  SRC-051).
 - No fee, charge or subscription for readers or anyone else; the existing
   no-komy-fee rule stays.
 - No payment, SMS provider, credit-bureau or messaging-app integration.
@@ -379,4 +382,4 @@ Links: GOAL-001
 Metric: Page visits a month across all blog and web academy pages, taken from the anonymous visit counts per page per day (Q-007, Q-015, Q-019; SRC-018, SRC-021, SRC-024). A visit is one page opened by a real browser, not a search-engine robot, while komy is not signed in; every opening counts, reloads included (Q-033, SRC-029)
 Baseline: 0 blog articles and 0 web academy pages published (no blog or web academy at the base SHA, SRC-007); farmers ask komy questions weekly, no count (SRC-015)
 Target: 100 page visits a month, over the first 3 months after launch, the day komy switches the real platform on for real farmers after the launch preconditions are met (Q-019, Q-057; SRC-021, SRC-024, SRC-035); depends on the platform's launch, which has no date; no overall deadline (SRC-016)
-Guardrail: The existing platform's behaviour, pages, SMS texts, rules, switches and tests do not change, except the new menu tab and pages, the front page's "Learn" link and the platform-wide log settings (CON-001), and every test and build check that passes at base SHA caa931d8 still passes unchanged (SRC-001, SRC-012); no fee, payment or messaging-app integration appears (SRC-009); no reader details are entered or kept; the blog and academy pages set no cookie for readers who are not signed in, the front page's one form-protection cookie being accepted via any route including "Learn" (Q-028, Q-059); no reader address is stored, our own technical logs keep it 7 days or less, and the privacy note states honestly how long the hosting company keeps it in its own logs (Q-032, Q-058) (SRC-014, SRC-018, SRC-035); no item gives medicine, dose, diagnosis, building measurements or building specifications; feed and water amounts are allowed (SRC-018, SRC-019, SRC-026 Q-021)
+Guardrail: The existing platform's behaviour, pages, SMS texts, rules, switches and tests do not change, except the new menu tab and pages, the front page's "Learn" link, the platform-wide log settings and the small-screen layout of the shared signed-in top bar and main menu (CON-001, SRC-051), and every test and build check that passes at base SHA caa931d8 still passes unchanged (SRC-001, SRC-012); no fee, payment or messaging-app integration appears (SRC-009); no reader details are entered or kept; the blog and academy pages set no cookie for readers who are not signed in, the front page's one form-protection cookie being accepted via any route including "Learn" (Q-028, Q-059); no reader address is stored, our own technical logs keep it 7 days or less, and the privacy note states honestly how long the hosting company keeps it in its own logs (Q-032, Q-058) (SRC-014, SRC-018, SRC-035); no item gives medicine, dose, diagnosis, building measurements or building specifications; feed and water amounts are allowed (SRC-018, SRC-019, SRC-026 Q-021)

@@ -12,6 +12,7 @@ permission:
     "/home/user/nakuru-poultry-platform/**": allow
     "/home/user/nakuru-poultry-platform": allow
     "/home/user/bin/*": allow
+    "/home/user/nakuru-base-check/**": allow
   glob: allow
   grep: allow
   list: allow

@@ -1,6 +1,7 @@
 # System design
 
-> Author: system designer. Design pass 006: design v005 updated only for
+> Author: system designer. Design pass 007 reworks review design-006 (F-030,
+> F-031; see "Rework of review design-006" at the end). Design pass 006: design v005 updated only for
 > requirements v017, whose CON-001 now allows the shared signed-in top bar
 > and menu layout to change so pages fit 320 and 768 pixels (see "Applying
 > requirements v017" at the end; governing DEC-013, decided). Pass 005
@@ -486,13 +487,45 @@ to change, bounded by CON-001 (a) to (f); ADR-014 records the design.
   pixels for komy, helper and supplier; the Learn tab widened komy's
   768-pixel bar from 942 to 1037 pixels; its effect for the other roles is
   unmeasured (SRC-053).
-- **Change (komy's Q-085 answer).** The existing bottom menu is used up to a
-  tablet-and-up switch-over width chosen at implementation: above 768
-  pixels, at or above the width every role's full top bar with the Learn
-  tab needs, and at most 1280 pixels. At 1280 pixels the bar and tabs are
-  as at caa931d8, with only the Learn tab added. At phone widths the top bar
-  is tightened by layout only, so the name chip and "Sign out" fit within
-  320 pixels; no text changes.
+- **Measured widths (SRC-055).** The lead measured every role's bar at
+  760 to 1440 pixels on caa931d8 and on 0fcc222.
+  - At caa931d8 every bar fits inside its 64rem row from 1024 pixels.
+  - With the Learn tab as built, komy's bar content ends 13 pixels and
+    helper's 30 pixels past that row at 1100 to 1440 pixels. There is still
+    no sideways scroll and no tab label wraps.
+  - On screen, komy's bar fits from about 1053 pixels and helper's from
+    about 1070. Supplier's fits from 1000, and pickup's at every width from
+    760.
+- **"Fits".** The bar's content is within the screen width: no sideways
+  scrolling, and nothing cut off or wrapped onto a second line. It does not
+  mean within the 64rem row.
+- **Change (komy's Q-085 and Q-088 answers).**
+  - The existing bottom menu is used below a switch-over width. That width
+    is at least the widest role's measured need, about 1070 pixels for
+    helper (SRC-055), and at most 1280 pixels.
+  - The building team re-checks this as a measured condition: every role's
+    bar fits the screen at the chosen width and at 1280 pixels, and the
+    bottom menu shows at 768 pixels.
+  - At 1280 pixels and wider the bar and tabs stay exactly as built at
+    0fcc222: caa931d8 plus the Learn tab, including komy's and helper's
+    small overhang past the 64rem row. komy accepted that overhang as part
+    of adding the Learn tab, a known cosmetic issue, with no other change on
+    computers (Q-088, RISK-111).
+  - At phone widths the top bar is tightened by layout only, so the name
+    chip and "Sign out" fit within 320 pixels; no text changes.
+- **Options not taken.** Q-085 also offered "Let the menu wrap" (keep the
+  top menu and let it flow onto a second line); komy declined it (SRC-051).
+  CON-001 did not rule it out. DEC-013's "only one viable layout" wording is
+  superseded on this point by ADR-014; its decision stands.
+- **If the conditions cannot be met.** This covers three cases: no
+  switch-over width up to 1280 pixels where every role's bar fits the
+  screen; a bar that does not fit the screen at 1280 pixels; or keeping
+  1280 pixels as built needing any change. In each case the building team
+  stops and the question goes back through the lead to the product-owner.
+  The builder does not change the tab or the 1280-pixel layout. The
+  fallbacks for the product-owner are the Learn tab's details (DEC-013
+  Option B ground), the declined wrapping option, or a Gate 2 reopen of
+  CON-001 (c).
 - **Room below the content.** Wherever the bottom menu shows, the content
   area keeps at least the menu's full height, including the safe-area inset,
   of room below it, so the last control on every page can be scrolled clear
@@ -568,8 +601,12 @@ the building team, within the ADRs:
   and "Learn" link are added. Existing templates and styles change only for
   the menu tab, the front page's "Learn" link and the shared signed-in top
   bar and menu layout within CON-001 (a) to (f) and ADR-014.
-- The bottom menu's switch-over width and the phone top bar's tightening,
-  within ADR-014.
+- The bottom menu's exact switch-over width, at least the widest role's
+  measured need (about 1070 pixels, SRC-055) and at most 1280 pixels,
+  re-measured in the build for every role; and the phone top bar's
+  tightening, within ADR-014. If the measured conditions fail, the build
+  stops and returns to the product-owner (see "If the conditions cannot be
+  met").
 - How VER-005's running copy of caa931d8 is set up, as long as it holds
   made-up data only and is never production.
 - The robot word list (ADR-003), kept in one place with a test.
@@ -688,4 +725,10 @@ as built.
 | Delegated to implementation | "Only those two existing pages change" replaced by the CON-001 (a) to (f) bounds; switch-over width and phone bar tightening; the caa931d8 comparison copy; Q-086 cards within the content back-office layout |
 | `05-data-and-risk.md` | New RISK-110 (residual, risk-owner): a page outside VER-005's sample with its own fixed or floating element could have a control under the bottom menu |
 | `03-options.md` | Inputs, D1 and DEC-013 |
+
+## Rework of review design-006 (pass 007)
+| Finding | What changed |
+| --- | --- |
+| F-030 | Measured, not assumed: SRC-055 (lead, every role at 760 to 1440 pixels on caa931d8 and 0fcc222). "Fits" is defined as within the screen: no sideways scroll, nothing cut off or wrapped. The switch-over width is at least the widest role's measured need (about 1070 pixels) and at most 1280, a condition the build re-checks for every role. At 1280 pixels and wider the bar stays as built at 0fcc222 (caa931d8 plus Learn), including komy's and helper's 13- and 30-pixel overhang past the 64rem row, which komy accepted as part of adding the tab (Q-088); new residual RISK-111 for the risk-owner. If the conditions cannot be met, the build stops and the question returns to the product-owner. Changed: ADR-014, "Signed-in top bar and menu on small screens", "Delegated to implementation", `05-data-and-risk.md` RISK-111 |
+| F-031 | ADR-014 and the small-screen section record "Let the menu wrap" as offered in Q-085 and declined by komy (SRC-051), not ruled out by CON-001; DEC-013's "only one viable layout" wording is superseded on that point by ADR-014 (DEC-013 is not edited; its decision stands) |
 

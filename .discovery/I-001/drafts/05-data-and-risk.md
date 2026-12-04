@@ -1,6 +1,7 @@
 # Data and risk
 
-> Author: system designer. Design pass 006 (requirements v017) adds only
+> Author: system designer. Design pass 007 (review design-006) adds RISK-111,
+> the accepted overhang (Q-088, SRC-055). Design pass 006 (requirements v017) added
 > RISK-110 for the shared signed-in bar and menu layout change (ADR-014);
 > every other risk keeps its wording. Design pass 004 changed only VER-101's F-055
 > wording for requirements v013 (tablet promise dropped; see "Applying
@@ -295,6 +296,17 @@ Statement: The bottom menu now also shows at tablet widths for every role (ADR-0
 Likelihood: low
 Impact: low
 Treatment: reduce: one shared-layout room-below rule, sized to the menu's full height including the safe-area inset, so every page gets it; switch-over width chosen so the top tabs show only where every role's bar fits; VER-005's sample includes one form-ending page per role scrolled to the bottom, compared with caa931d8; the residual part, an unsampled page with its own fixed element, remains
+Acceptance-owner: risk-owner
+Residual: yes
+
+## RISK-111 - komy's and helper's top bar runs slightly past its row on wide screens
+Owning-gate: 4
+Links: BR-001, CON-001
+Verification: VER-005
+Statement: With the Learn tab as built, komy's and helper's top bar content ends 13 and 30 pixels past the bar's 64rem inner row at 1100 to 1440 pixels. At caa931d8, before the tab, every role's content fitted inside that row from 1024 pixels (SRC-055). The bar is still within the screen: no sideways scroll, no label wrapped, nothing hidden. It is a small visible change on computers from the pre-initiative layout, beyond the added tab itself.
+Likelihood: high
+Impact: low
+Treatment: accept (komy's Q-088 answer, "Accept the small overhang"): counted as part of adding the Learn tab and recorded as a small known cosmetic issue, with no other change on computers. Tablets and small laptops get the bottom menu until the bar fits the screen (ADR-014). VER-005 counts it as part of the allowed new-tab difference at 1280 pixels. The acceptance itself is still to be recorded by the risk-owner at design approval with pex.sh risk accept
 Acceptance-owner: risk-owner
 Residual: yes
 

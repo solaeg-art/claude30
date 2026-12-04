@@ -8,7 +8,9 @@
 > Data is modelled before storage. Risks that remain after treatment are
 > marked `Residual: yes` and must be accepted or refused by the named human
 > capacity through `pex.sh risk accept` before design approval; agents never
-> accept risk. Governing decisions: DEC-001 to DEC-011 (decided). Gate 2
+> accept risk. Governing decisions: DEC-001 to DEC-012 (decided; DEC-012
+> decided by komy as product-owner on 2026-12-04, Option A: DEC-001 to
+> DEC-010 stand after the NFR-002 change). Gate 2
 > risks RISK-001 to RISK-019 keep their treatments; the risks below are new
 > at design time. komy's answers Q-070 to Q-073 are applied (SRC-046), except Q-070's production hiding, which DEC-011 decided against;
 > repository facts behind the F-010 rules are SRC-047. Production hiding was
@@ -325,7 +327,7 @@ Evidence-owner: tester (building team)
 ## VER-107 - Restore re-applies withdrawals and deletions
 Owning-gate: 4
 Links: FR-006
-Method: restore drill extension: after the restore point, withdraw an item, make an approval-clearing edit, withdraw a web tip and delete a picture; check that each produced a notice by email and a queued SMS, and that an email failure leaves the change in place with "notice email not sent" shown; restore and switch on the reader hold before starting the web process; check that reader pages and pictures answer "temporarily unavailable" and nothing is counted while the hold is on; re-apply the four actions as the runbook says, release the hold, and check that none of them is public
+Method: restore drill extension: after the restore point, withdraw an item, make an approval-clearing edit, withdraw a web tip and delete a picture; check that each produced a notice by email and a queued SMS; withdraw two items within the same minute and check that two notices (two emails, two queued SMS) were produced, none skipped; make the email fail and check that the change stays in place, "notice email not sent" is shown, and the SMS is still queued (F-027); restore and switch on the reader hold before starting the web process; check that reader pages and pictures answer "temporarily unavailable" and nothing is counted while the hold is on; re-apply the four actions as the runbook says, release the hold, and check that none of them is public
 Environment: restore drill throwaway databases with made-up data
 Evidence-owner: tester (building team)
 

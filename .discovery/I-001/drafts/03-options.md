@@ -72,7 +72,7 @@ content only (D15), and has a result that can prove the recommendation wrong.
 | DEC-008 | How the reader chooses English or Swahili and how fixed wordings are held | product-owner | Language in the page address; fixed wordings in a small two-language catalogue; `USE_I18N` stays off (high) |
 | DEC-009 | How each copy knows launch day for the link wording | product-owner | A launch date in the code, released to every copy before launch day; Option B (back-office setting) if the date cannot be fixed in advance (low) |
 | DEC-010 | How article and lesson text is written and formatted | architect | Plain paragraphs plus a few marks for headings, lists, links and pictures, rendered by the platform (medium) |
-| DEC-012 | Gate 3 direction after the NFR-002 change (requirements v013) | product-owner | Keep DEC-001 to DEC-010 as decided: no chosen option relied on the tablet; only their reason wording is out of date (high) |
+| DEC-012 | Gate 3 direction after the NFR-002 change (requirements v013) | product-owner | Keep DEC-001 to DEC-010 as decided: no chosen option relied on the tablet; only their reason wording is out of date (high). **Decided** by komy (product-owner), 2026-12-04: Option A ("Keep them all") |
 
 ## Notes for Gate 4
 - F-055 (review requirements-011, low, non-blocking): VER-013's method checks
@@ -93,8 +93,9 @@ content only (D15), and has a result that can prove the recommendation wrong.
 
 ## Applying requirements v013
 Only what the dropped tablet promise and VER-013's rewording change; no
-existing option, recommendation or decision record changes. DEC-012 puts
-the question "do the decided records still stand?" to the product-owner.
+existing option, recommendation or decision record changes. DEC-012 asked
+the product-owner whether the decided records still stand; komy decided
+Option A on 2026-12-04: DEC-001 to DEC-010 stand as decided.
 
 | Where | What changed |
 | --- | --- |
@@ -102,4 +103,4 @@ the question "do the decided records still stand?" to the product-owner.
 | D14 | From "komy works alone from a tablet, no PC" to NFR-002's any-device, normal-browser promise checked by an automated browser run at 320, 768 and 1280 pixels (VER-007, tester); still penalises anything outside a normal web browser, so every DEC's comparison stands |
 | SPIKE-001 | Runs on Android Chrome by the building team, no longer on komy's tablet (no hand check by komy, Q-083, SRC-049) |
 | Notes for Gate 4, F-055 | Records that VER-013 now names both Swahili wordings |
-| Decision records | New DEC-012 (product-owner) asks whether DEC-001 to DEC-010 stand after the NFR-002 change or DEC-010 is reopened; DEC-001 to DEC-011 are not edited |
+| Decision records | New DEC-012 (product-owner), decided by komy on 2026-12-04 as Option A: DEC-001 to DEC-010 stand after the NFR-002 change, DEC-010 is not reopened; DEC-001 to DEC-011 are not edited |

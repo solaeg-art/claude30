@@ -321,7 +321,7 @@ sequenceDiagram
   is therefore covered by the fingerprint, the supplier check and the
   both-languages rule through the text it comes from, and an edit to the
   text changes it.
-- **Web tip list title and date (F-025).** A web tip's list entry never
+- **Web tip list title and date (F-029).** A web tip's list entry never
   shows the tip's existing `title` field, which is a single, one-language
   internal name (`apps/academy/models.py` line 17 at caa931d8, designer's
   read) that the supplier check and the both-languages rule do not read.
@@ -602,3 +602,13 @@ choice, data rule and residual risk of v003 stands.
 | `03-options.md` | Inputs, D14, SPIKE-001 and the F-055 note |
 | `05-data-and-risk.md` | VER-101's F-055 wording only |
 | Not changed on purpose | RISK-104 and ADR-009 say komy sets the launch-day setting "from the tablet": that describes komy's situation, as the brief and RISK-019 still do, and the setting is a back-office action that works in any normal web browser. RISK-104 is kept word for word so its accepted wording stands. SPIKE-002's "tablet photo" is a test input, not a promise |
+
+## Rework of review design-004 (pass 005)
+F-027, F-028 and F-029 restate design-003's F-023, F-024 and F-025, which the reviewer withdrew only to restate them; all four are fixed here.
+| Finding | What changed |
+| --- | --- |
+| F-027 (was F-023) | Flow 7: every notice is sent with no de-duplication key or window, so the existing alert function never skips one (alerts.py lines 15-24 at caa931d8, designer's read); because that function emails before it queues the SMS (lines 25-29), the content module catches an email failure and queues the SMS itself through the existing outbox, with the shared function unchanged (CON-001); ADR-012 says the same; VER-107 now checks two notices within a minute and the SMS after an email failure. RISK-108's wording is unchanged, because its treatment already promises a notice by email and a queued SMS for each action |
+| F-028 (was F-024) | "Existing logging and access rules" quotes the rule from the policy module's header (policy.py lines 15-16 at caa931d8, designer's `git show` read) and notes that current behaviour (SRC-047 claim 2) matches it |
+| F-029 (was F-025) | New "Web tip list title and date": the title comes from the start of the web text in the page language (never the tip's one-language internal `title` field), so the fingerprint, supplier check and both-languages rule cover it; the date is the current web approval's time; "Page weight of lists" points to it |
+| F-026 | The headers of this file and `05-data-and-risk.md` list DEC-001 to DEC-012 as decided and state DEC-012's decision (Option A, komy, product-owner, 2026-12-04); `03-options.md` shows DEC-012 as decided |
+

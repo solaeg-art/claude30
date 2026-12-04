@@ -2,7 +2,9 @@
 
 > Author: system designer. Design pass 007 (review design-006) adds RISK-111,
 > the accepted overhang (Q-088, SRC-055), with figures updated for komy's
-> Q-089 answer (labels on one line, SRC-056). Design pass 006 (requirements v017) added
+> Q-089 answer (labels on one line, SRC-056); pass 008 (review design-007)
+> notes that the 51-pixel figure comes from an injected style and adds the
+> build's real-overhang report. Design pass 006 (requirements v017) added
 > RISK-110 for the shared signed-in bar and menu layout change (ADR-014);
 > every other risk keeps its wording. Design pass 004 changed only VER-101's F-055
 > wording for requirements v013 (tablet promise dropped; see "Applying
@@ -307,7 +309,7 @@ Verification: VER-005
 Statement: With the Learn tab added and every top-bar label kept on one line as at caa931d8 (Q-089), komy's top bar content ends about 51 pixels past the bar's 64rem inner row at 1280 pixels (at about 1203 pixels, against the row's 1152 edge) and helper's 30 pixels (SRC-056, SRC-055). At caa931d8, before the tab, every role's content fitted inside that row from 1024 pixels (SRC-055). At 0fcc222 as built, komy's overhang was 13 pixels only because its "Back office" label wrapped onto two lines (SRC-056). The bar is still within the screen at 1280 pixels and wider: no sideways scroll, no label on two lines, nothing hidden. It is a visible change on computers from the pre-initiative layout, beyond the added tab itself.
 Likelihood: high
 Impact: low
-Treatment: accept (komy's Q-088 answer, "Accept the small overhang", and Q-089 answer, "Keep it on one line", which accepts komy's overhang growing to about 51 pixels at 1280): counted as part of adding the Learn tab and recorded as a known cosmetic issue, with no other change on computers beyond keeping labels on one line. Screens narrower than the switch-over width (at least about 1126 pixels) get the bottom menu (ADR-014). VER-005 counts the overhang as part of the allowed new-tab difference at 1280 pixels and expects every label on one line, as at caa931d8. The acceptance itself is still to be recorded by the risk-owner at design approval with pex.sh risk accept
+Treatment: accept (komy's Q-088 answer, "Accept the small overhang", and Q-089 answer, "Keep it on one line", which accepts komy's overhang growing to about 51 pixels at 1280): counted as part of adding the Learn tab and recorded as a known cosmetic issue, with no other change on computers beyond keeping labels on one line. Screens narrower than the switch-over width (at least about 1126 pixels) get the bottom menu (ADR-014). VER-005 counts the overhang as part of the allowed new-tab difference at 1280 pixels and expects every label on one line, as at caa931d8. The 51-pixel figure came from a style injected in the browser on a demo copy, not a code change (SRC-056), so the build measures and reports every role's real overhang at 1280 pixels; if it is larger than what komy accepted (about 51 pixels for komy, 30 for helper), the build stops and the question returns through the lead to the product-owner (ADR-014). The acceptance itself is still to be recorded by the risk-owner at design approval with pex.sh risk accept
 Acceptance-owner: risk-owner
 Residual: yes
 

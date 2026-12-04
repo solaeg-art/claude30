@@ -1,10 +1,12 @@
 # System design
 
-> Author: system designer. Design pass 003, reworking review design-002
-> (F-017 to F-022) and applying the decided DEC-011 (see "Rework of review
-> design-001", "Rework of review design-002" and "Applying DEC-011" at the
-> end). Follows approved requirements v011
-> (sha256:859793a829779da58821b376ce561aa6c9ff2b7013b50011ee227adb26a72814)
+> Author: system designer. Design pass 004: approved design v003 updated
+> only for requirements v013, where komy dropped the tablet promise (see
+> "Applying requirements v013" at the end); pass 003 reworked review
+> design-002 (F-017 to F-022) and applied the decided DEC-011 (see "Rework of
+> review design-001", "Rework of review design-002" and "Applying DEC-011").
+> Follows approved requirements v013
+> (sha256:5aec079482ec69934926563f217348bce2f571e1dc8b2191b7c48dead565cca9)
 > and the decided records DEC-001 to DEC-011. It never fills a human
 > decision. Repository facts are from the execution repository at base SHA
 > caa931d839459d1e98657627053669b0752766c0 (SRC-025, SRC-045 and the
@@ -50,7 +52,7 @@ is the existing platform: one website, one database, one container image
 flowchart LR
   R[Reader, not signed in] -->|HTTPS, no cookie set| P
   S[Signed-in party] -->|HTTPS, existing sign-in cookie| P
-  K[komy on tablet] -->|phone code + authenticator| P
+  K[komy, normal web browser on any device] -->|phone code + authenticator| P
   B[Search-engine robot] -->|HTTPS, not counted| P
   subgraph P[Existing platform - one website]
     LP[Reader pages /learn/sw/ and /learn/en/]
@@ -256,7 +258,7 @@ From the repository at caa931d8 (evidence SRC-047, medium; design-002 F-017):
 
 ```mermaid
 sequenceDiagram
-  participant K as komy (tablet)
+  participant K as komy (web browser)
   participant W as web process
   participant D as database
   K->>W: approve (4 confirmations, fingerprint as shown)
@@ -375,6 +377,26 @@ RISK-109), and VER-110 records that production publishes nothing. On launch
 day komy sets the launch-day setting on production, then enters and
 approves the real items prepared on komy's own device (Q-055).
 
+**Publishing check in a normal web browser (NFR-002, VER-007).** komy no
+longer checks publishing by hand on a tablet (SRC-048; Q-083, SRC-049).
+The building team's tester runs VER-007 as an automated run in a standard
+web browser at 320, 768 and 1280 pixels wide, on a test copy with made-up
+items only (CON-004, D15), before the slices that carry the publishing
+steps are accepted. A made-up komy signs in with a phone code read from the
+SMS stand-in that test copies already use and that never contacts a real
+network (`apps/sms/standin.py` and the demo phone page at caa931d8,
+designer's `git show` read), and an authenticator code from the made-up
+komy's test authenticator; it then writes an item with a made-up picture,
+adds a made-up video, web-approves a made-up tip, approves and withdraws an
+item, and reads the visit counts. Nothing device-specific is designed for
+this: the content back office is server-rendered plain forms with no
+script framework and a normal file field for pictures (ADR-001, ADR-006,
+ADR-010), so no app, plug-in or installation is needed; each step's
+controls must stay usable at 320 pixels. The browser tool is the tester's
+and is not added to the platform's runtime image, so CON-001 and VER-005
+are unaffected. No hand run by komy on any device is part of VER-007; the
+recovery-guide practice (VER-017) is separate, once, by komy on any device.
+
 ## Rollback
 Code: redeploy the previous image; new tables stay unused. Removing the
 "Learn" link and tab hides the feature without data loss. Schema: additive
@@ -410,8 +432,8 @@ drill runs these steps (VER-015, VER-107). Residual part: RISK-108.
 komy runs the pages as part of running the platform (Q-052): writing,
 approval, withdrawal, launch-day setting on production and, after launch,
 on each test copy komy can sign in to (ADR-009), monthly count reading,
-the post-restore re-application and hold release, receiving log-age alerts. The building team owns code, tests,
-deploy-file and host log settings, the recovery guide (FR-017), the
+the post-restore re-application and hold release, receiving log-age alerts. The building team owns code, tests
+(including VER-007's automated browser run), deploy-file and host log settings, the recovery guide (FR-017), the
 day-8 inspection, and releases carrying approved wordings and the host
 period. Cost owner: sponsor; added running cost is negligible.
 
@@ -471,6 +493,11 @@ the building team, within the ADRs:
 - The play-step marker, the fingerprint's hash function, the pagination
   marker.
 - Reader page layout and styling within NFR-001.
+- Content back-office layout, as long as VER-007 passes at 320, 768 and
+  1280 pixels.
+- The browser-automation tool for VER-007 and where its run lives, as long
+  as it uses a standard web browser on a test copy with made-up data and
+  adds nothing to the platform's runtime image.
 - Back-office labels and error messages (reader-facing wordings are approved by komy, Q-072).
 - Whole-word or substring supplier matching, as long as VER-012's examples
   are refused.
@@ -484,9 +511,11 @@ the building team, within the ADRs:
 | SPIKE-004 Zero `Set-Cookie` headers on reader responses through the existing middleware, signed out and signed in as a party (only the existing session cookie refresh allowed) | 1 hour | ADR-001, ADR-008 |
 
 ## Notes
-- F-055 (review requirements-011, low): VER-013 does not check the Swahili
-  "coming soon" wording. VER-101 in `05-data-and-risk.md` adds it; the
-  approved requirements are not edited.
+- F-055 (review requirements-011, low): VER-013 did not check the Swahili
+  "coming soon" wording. VER-101 in `05-data-and-risk.md` added it.
+  Requirements v013 now names both Swahili wordings in VER-013 (F-055,
+  F-056); VER-101 stays as the design's check that each copy follows the
+  launch-day setting in both languages.
 
 ## Rework of review design-001
 | Finding | What changed |
@@ -526,3 +555,21 @@ the building team, within the ADRs:
 | Failure table, Rollout | Early approval on production is public at once; nothing is entered or approved on production before launch (Q-055); VER-110 |
 | ADR-009, new ADR-013 | ADR-009 keeps the setting for wording only; ADR-013, governed by DEC-011, records that no go-public control exists |
 | `05-data-and-risk.md` | Launch-day setting concept, RISK-104 and VER-103 lose the production hiding part; new RISK-109 (early approval on production publishes before launch; only Q-055 prevents it) and VER-110 |
+
+## Applying requirements v013 (pass 004)
+Requirements v013 replaced v011 after komy dropped the tablet promise
+(SRC-048, SRC-049). Only the places below changed; every decision, ADR
+choice, data rule and residual risk of v003 stands.
+
+| Where | What changed |
+| --- | --- |
+| Header | Follows requirements v013 |
+| System context diagram, approval sequence diagram | komy is drawn using a normal web browser on any device, not a tablet |
+| Rollout | New paragraph "Publishing check in a normal web browser": VER-007 is the tester's automated browser run at 320, 768 and 1280 pixels on a test copy, sign-in through the existing SMS stand-in; no hand check by komy |
+| Operational ownership | The building team owns VER-007's automated run |
+| Delegated to implementation | Content back-office layout within VER-007's three widths; the browser-automation tool, kept out of the runtime image |
+| Notes | F-055: VER-013 now names both Swahili wordings; VER-101 stays |
+| ADR-004, ADR-010 | "on the tablet" and "tablet text areas" replaced by Android Chrome and plain text areas in a normal web browser |
+| `03-options.md` | Inputs, D14, SPIKE-001 and the F-055 note |
+| `05-data-and-risk.md` | VER-101's F-055 wording only |
+| Not changed on purpose | RISK-104 and ADR-009 say komy sets the launch-day setting "from the tablet": that describes komy's situation, as the brief and RISK-019 still do, and the setting is a back-office action that works in any normal web browser. RISK-104 is kept word for word so its accepted wording stands. SPIKE-002's "tablet photo" is a test input, not a promise |

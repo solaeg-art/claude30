@@ -1,7 +1,10 @@
 # Data and risk
 
-> Author: system designer. Design pass 003, reworking review design-002 and
-> applying the decided DEC-011.
+> Author: system designer. Design pass 004 changes only VER-101's F-055
+> wording for requirements v013 (tablet promise dropped; see "Applying
+> requirements v013" in `04-system-design.md`); every risk, including
+> RISK-104, keeps its v003 wording. Pass 003 reworked review design-002 and
+> applied the decided DEC-011.
 > Data is modelled before storage. Risks that remain after treatment are
 > marked `Residual: yes` and must be accepted or refused by the named human
 > capacity through `pex.sh risk accept` before design approval; agents never
@@ -280,7 +283,7 @@ Residual: yes
 ## VER-101 - Swahili "coming soon" wording on every copy (F-055)
 Owning-gate: 4
 Links: FR-009
-Method: automated test that, before the launch-day setting's date, every reader page in Swahili shows the group-buying link as "Ununuzi wa pamoja unakuja hivi karibuni", and from that date "Jiunge na ununuzi wa pamoja"; English "Group buying coming soon" and "Join group buying" likewise; carries review finding F-055, which VER-013 omits
+Method: automated test that, before the launch-day setting's date, every reader page in Swahili shows the group-buying link as "Ununuzi wa pamoja unakuja hivi karibuni", and from that date "Jiunge na ununuzi wa pamoja"; English "Group buying coming soon" and "Join group buying" likewise; carries review finding F-055; requirements v013 now names both Swahili wordings in VER-013 (F-055, F-056), and VER-101 stays as the design's check that each copy follows the launch-day setting in both languages
 Environment: test environment
 Evidence-owner: tester (building team); product-owner for the wording
 

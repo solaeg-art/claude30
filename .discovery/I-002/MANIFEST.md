@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: readiness-review
-Current-owner: independent-challenger
+Status: handoff-approval
+Current-owner: human:komy (product-owner)
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: handoff v005 frozen sha256:711b3642b9da6ca35305648fea93cb3eb24964483324e9c1fda7f7176919d81a; readiness-004 F-013 (Q-096 one re-run in TASK-001 AC1, S1, S3) and F-014 (RISK-214 named, accepted by komy as Q-097) addressed → next: independent-challenger
+Latest-handoff: reviews/readiness-005.md READY WITH ACCEPTED RISKS; F-001..F-014 fixed; F-015, F-016 low, explained to the owner at approval → next: human:komy (product-owner)
 
 ## Profile
 Profile: sensitive
@@ -340,3 +340,4 @@ Coverage: delivery v002 sha256:53f084194fca5a9c2f6d69aa05edfe3073753af087beabf0c
 | 2026-12-05T04:39:51Z | readiness-review | handoff-approval | human:komy (product-owner) | reviews/readiness-004.md READY WITH ACCEPTED RISKS; F-001..F-012 fixed; F-013 (Q-096) and F-014 (sensitive_workflows enabled without the live acceptance run) for the owner before approval |
 | 2026-12-05T04:41:05Z | handoff-approval | readiness-rework | delivery-slicer | readiness-004 F-013: owner answered Q-096 yes (one re-run for the two known flaky tests in TASK-001 AC1, S1, S3); F-014: owner accepted the risk of sensitive_workflows=enabled without the live acceptance run; packet to name that residual risk — komy: "Yes, allow one re-run (Recommended)" [user-turn:2026-12-05/Yes, allow one re-run (Recommended)] |
 | 2026-12-05T04:44:23Z | readiness-rework | readiness-review | independent-challenger | handoff v005 frozen sha256:711b3642b9da6ca35305648fea93cb3eb24964483324e9c1fda7f7176919d81a; readiness-004 F-013 (Q-096 one re-run in TASK-001 AC1, S1, S3) and F-014 (RISK-214 named, accepted by komy as Q-097) addressed |
+| 2026-12-05T04:45:51Z | readiness-review | handoff-approval | human:komy (product-owner) | reviews/readiness-005.md READY WITH ACCEPTED RISKS; F-001..F-014 fixed; F-015, F-016 low, explained to the owner at approval |

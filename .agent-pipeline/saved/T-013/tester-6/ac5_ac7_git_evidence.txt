@@ -1,0 +1,38 @@
+# T-013 pass 8 read-only AC5/AC7 git evidence
+
+$ git -C /tmp/opencode/kenya-poultry-ac7 rev-parse origin/main
+3d70a84c1dfb80278ca5a67ac576834a3b9ff460
+exit: 0
+
+$ git -C /tmp/opencode/kenya-poultry-ac7 rev-parse 3d70a84c1dfb80278ca5a67ac576834a3b9ff460
+3d70a84c1dfb80278ca5a67ac576834a3b9ff460
+exit: 0
+
+$ git -C /tmp/opencode/kenya-poultry-ac7 diff --name-status 3d70a84c1dfb80278ca5a67ac576834a3b9ff460 ca0a38f69f8d66b1793931d96c695b6d94a0450e
+A	spike004/__init__.py
+A	spike004/gunicorn_spike.py
+A	spike004/waiting.py
+A	spike004/worker.py
+A	tests/test_spike004_start_config.py
+A	tests/test_spike004_waiting.py
+exit: 0
+
+$ git -C /tmp/opencode/kenya-poultry-ac7 ls-tree -r --name-only origin/main -- spike004 tests/test_spike004_waiting.py tests/test_spike004_start_config.py
+(empty)
+exit: 0
+
+$ git -C /tmp/opencode/kenya-poultry-ac7 diff --name-status 3d70a84c1dfb80278ca5a67ac576834a3b9ff460 ca0a38f69f8d66b1793931d96c695b6d94a0450e -- requirements.txt
+(empty)
+exit: 0
+
+$ git -C /tmp/opencode/kenya-poultry-ac7 show ca0a38f69f8d66b1793931d96c695b6d94a0450e:spike004/waiting.py
+imports: import fcntl | import hmac | import logging | import os | import time
+exit: 0
+
+$ git -C /tmp/opencode/kenya-poultry-ac7 show ca0a38f69f8d66b1793931d96c695b6d94a0450e:spike004/worker.py
+imports: from gunicorn.workers.gthread import ThreadWorker | from spike004 import waiting
+exit: 0
+
+$ git -C /tmp/opencode/kenya-poultry-ac7 show ca0a38f69f8d66b1793931d96c695b6d94a0450e:spike004/gunicorn_spike.py
+imports: import os
+exit: 0

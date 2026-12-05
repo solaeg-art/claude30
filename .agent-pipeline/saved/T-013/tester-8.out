@@ -1,0 +1,9 @@
+oc.sh: agent=tester model=opencode-go/deepseek-v4.1-flash ceiling=1500s idle=600s server=http://localhost:4096 session=ses_db8bb3cdeffe2JaLOSPaX0MDmz auto=0
+oc.sh: session=ses_db8bb3cdeffe2JaLOSPaX0MDmz
+**T-013 tester pass 8 — DONE.**
+
+- **Run 3** added under Test results: AC4 (roles/worker loop/log tolerance, including the 17:24:09 `Control server error … /home/app` start-up line and that it also appears at 18:50:58 in the normal build → pre-existing), AC5 (`no AI key names`; spike imports only stdlib+gunicorn, `time.sleep` stand-in, no outbound; `requirements.txt` unchanged), AC6 (before/after equal: commit `caa931d`, 21 names, sha256 `8ce4e836…`, switch count 0, threads 1/timeout 30/`sync`, roles web/worker; waiting address 404 identical to `/spike004-nope/` with and without the real secret; `/health/` 200, `/signin/` 200, helper `/orders/` 200, order page 200 after put-back), AC7 (six `A` paths only; `origin/main` = Base-sha; none on main).
+- AC-by-AC summary: **AC1–AC7 met**, with the weaker burst isolation noted (accounts 001–003 reused with a pre-requested fresh code) and **5 bursts instead of 20** by the owner's choice; AC4(b) per-minute pass lines were not in the step-12 filter (noted).
+- `run_notes.md` updated with the **komy read-outs** section; evidence saved (`ac5_ac7_git_evidence.txt`, `check_after_putback*.meta.json`).
+- Latest handoff updated. No server read-out outstanding; no new measurement; SPIKE-004 answer left to the lead.
+- Next: **lead/reviewer** (evidence review; lead writes the SPIKE-004 answer).

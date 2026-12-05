@@ -1,0 +1,23 @@
+$ hosted_load.py --mode sequential --base-url http://127.0.0.1:18012 --clients 4 --helper-clients 2 --rounds 2 --sleep 0.02 --phones-path /demo/phones/ --phones-no-password --helper-phone +254799100005 --out /home/user/claude30/.agent-pipeline/logs/T-013/tester-1/evidence/dryrun/load_sequential.json
+
+STDOUT:
+{
+  "mode": "sequential",
+  "base_url": "http://127.0.0.1:18012",
+  "clients": 4,
+  "helper_clients": 2,
+  "rounds": 2,
+  "sleep_between_requests_s": 0.02,
+  "duration_s": 5.16,
+  "request_count": 104,
+  "status_counts": {
+    "200": 96,
+    "400": 8
+  },
+  "http_5xx": [],
+  "errors": [],
+  "pass": true
+}
+
+
+STDERR:

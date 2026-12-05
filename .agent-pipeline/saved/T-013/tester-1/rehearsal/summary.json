@@ -1,0 +1,165 @@
+{
+  "generated": "local rehearsal, 2026-12-05",
+  "not_evidence_for_any_ac": true,
+  "environment": {
+    "platform": "/home/user/nakuru-poultry-platform",
+    "branch": "t-013-spike004",
+    "commit": "ca0a38f",
+    "settings_module": "config.settings.demo (demo databases)",
+    "db_role": "NAKURU_PROCESS=owner (local env file has owner credentials only; same deviation T-012 recorded; not evidence for AC4(a))",
+    "ports": "127.0.0.1:18011 (switch on), 127.0.0.1:18012 (switch absent)",
+    "secret": "throwaway secrets.token_hex(16), never printed; removed at cleanup"
+  },
+  "items": {
+    "1_start": {
+      "pass": true,
+      "worker_class": "worker_class                       = spike004.worker.Spike004ThreadWorker",
+      "worker_pids": [
+        2256,
+        2257
+      ],
+      "health": {
+        "status": 200,
+        "body_len": 16,
+        "elapsed_s": 0.285
+      }
+    },
+    "2_four_holds": {
+      "pass": true,
+      "count_while_held": [
+        4,
+        4,
+        4
+      ],
+      "fifth": {
+        "status": 503,
+        "body": "SPIKE-004 BUSY",
+        "elapsed_s": 0.004
+      },
+      "pages": {
+        "signin": {
+          "status": 200,
+          "elapsed_s": 0.003
+        },
+        "health": {
+          "status": 200,
+          "elapsed_s": 0.013
+        }
+      },
+      "held": [
+        {
+          "index": 0,
+          "elapsed_s": 60.365,
+          "error": null,
+          "status": 200,
+          "body": "SPIKE-004 DONE",
+          "marker_done": true
+        },
+        {
+          "index": 1,
+          "elapsed_s": 60.244,
+          "error": null,
+          "status": 200,
+          "body": "SPIKE-004 DONE",
+          "marker_done": true
+        },
+        {
+          "index": 2,
+          "elapsed_s": 60.124,
+          "error": null,
+          "status": 200,
+          "body": "SPIKE-004 DONE",
+          "marker_done": true
+        },
+        {
+          "index": 3,
+          "elapsed_s": 60.004,
+          "error": null,
+          "status": 200,
+          "body": "SPIKE-004 DONE",
+          "marker_done": true
+        }
+      ],
+      "served_pids": [
+        2256,
+        2257,
+        2257,
+        2257
+      ],
+      "both_workers_served": true
+    },
+    "3_secret": {
+      "demo_debug_true": {
+        "pass_literal": false,
+        "note": "demo DEBUG=True technical 404 echoes the path; only the echoed path differs, status is identical (local artifact)",
+        "checks": {
+          "no_secret_matches_unknown": false,
+          "wrong_secret_matches_unknown": false,
+          "no_secret_same_body_bytes": false,
+          "wrong_secret_same_body_bytes": false,
+          "status_identical": true,
+          "demo_debug_echo_only_difference": true
+        }
+      },
+      "debug_false_hosted_shape": {
+        "pass": true,
+        "checks": {
+          "no_secret_matches_unknown": true,
+          "wrong_secret_matches_unknown": true,
+          "no_secret_same_body_bytes": true,
+          "wrong_secret_same_body_bytes": true,
+          "status_identical": true,
+          "demo_debug_echo_only_difference": true
+        }
+      }
+    },
+    "4_killed_worker_reclaim": {
+      "pass": true,
+      "killed_worker_pid": 2256,
+      "replacement_worker_pid": 2843,
+      "new_holds_reached_4": true,
+      "fifth": {
+        "status": 503,
+        "body": "SPIKE-004 BUSY",
+        "elapsed_s": 0.003
+      },
+      "error_log_lines": [
+        "[2026-12-05 08:03:48 +0000] [2255] [ERROR] Worker (pid:2256) was sent SIGKILL! Perhaps out of memory?",
+        "[2026-12-05 08:03:48 +0000] [2843] [INFO] Booting worker with pid: 2843",
+        "[2026-12-05 08:03:48 +0000] [2255] [INFO] Control socket listening at /root/.gunicorn/gunicorn.ctl"
+      ]
+    },
+    "5_failfast": {
+      "pass": true,
+      "returncode": 1,
+      "contains_hex_secret": false,
+      "message_tail": "RuntimeError: SPIKE-004: the spike start configuration is selected but the switch carries no secret of at least 128 random bits; add --env SPIKE004_SECRET=<at least 32 hex characters> to GUNICORN_CMD_ARGS"
+    },
+    "6_switch_absent": {
+      "pass": true,
+      "checks": {
+        "no_secret_matches_unknown": true,
+        "with_secret_matches_unknown": true,
+        "health_ok": true
+      },
+      "health": {
+        "status": 200,
+        "elapsed_s": 0.017
+      }
+    },
+    "7_cleanup": {
+      "done": true,
+      "processes": "every started gunicorn stopped by recorded pid; pgrep empty",
+      "removed": [
+        "/tmp/spike004-rehearsal-secret",
+        "/tmp/spike004-state"
+      ],
+      "platform_git": "clean, branch t-013-spike004"
+    }
+  },
+  "all_pass": true,
+  "findings": [
+    "No spike defect found locally. The only item-3 body difference was the demo DEBUG=True 404 echoing the requested path; under DEBUG=False (the hosted shape) the bodies are byte-identical.",
+    "The local copy had to run NAKURU_PROCESS=owner because the prepared env file has only owner credentials; the waiting-address behaviour does not depend on the database role."
+  ]
+}

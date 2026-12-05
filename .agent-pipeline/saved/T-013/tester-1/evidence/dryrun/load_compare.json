@@ -1,0 +1,21 @@
+{
+  "mode": "compare",
+  "sequential": "/home/user/claude30/.agent-pipeline/logs/T-013/tester-1/evidence/dryrun/load_sequential.json",
+  "concurrent": "/home/user/claude30/.agent-pipeline/logs/T-013/tester-1/evidence/dryrun/load_concurrent.json",
+  "request_count": 104,
+  "mismatches": [],
+  "mismatch_count": 0,
+  "status_counts_sequential": {
+    "200": 96,
+    "400": 8
+  },
+  "status_counts_concurrent": {
+    "200": 96,
+    "400": 8
+  },
+  "checks": {
+    "zero_5xx_both": true,
+    "same_status_every_request": true
+  },
+  "pass": true
+}

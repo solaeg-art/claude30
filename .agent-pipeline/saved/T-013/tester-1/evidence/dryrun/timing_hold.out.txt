@@ -1,0 +1,112 @@
+$ hosted_timing.py --base-url http://127.0.0.1:18012 --mode hold --hold-rounds 1 --hold-grace 2 --signin-phone +254799300001 --phones-path /demo/phones/ --phones-no-password --helper-phone +254799100005 --out /home/user/claude30/.agent-pipeline/logs/T-013/tester-1/evidence/dryrun/timing_hold.json
+
+STDOUT:
+{
+  "mode": "hold",
+  "base_url": "http://127.0.0.1:18012",
+  "signin_phone": "+254799300001",
+  "helper_phone": "+254799100005",
+  "helper_signin": {
+    "status": 302
+  },
+  "order_path": "/orders/2132d6dc-0e1e-4740-9f35-c960ddacbede/",
+  "hold_grace_s": 2.0,
+  "rounds": [
+    {
+      "round": 1,
+      "first_hold_started_monotonic": 2150.139,
+      "fifth_at_offset_s": 2.022,
+      "timed_finished_offset_s": 2.14,
+      "window_close_offset_s": 50.0,
+      "holds_ended_offset_s": 60.368,
+      "fifth": {
+        "status": 503,
+        "body": "SPIKE-004 BUSY",
+        "elapsed_s": 0.004,
+        "content_encoding": "gzip"
+      },
+      "held": [
+        {
+          "index": 0,
+          "status": 200,
+          "elapsed_s": 60.005,
+          "done": true,
+          "content_encoding": "gzip"
+        },
+        {
+          "index": 1,
+          "status": 200,
+          "elapsed_s": 60.005,
+          "done": true,
+          "content_encoding": "gzip"
+        },
+        {
+          "index": 2,
+          "status": 200,
+          "elapsed_s": 60.006,
+          "done": true,
+          "content_encoding": "gzip"
+        },
+        {
+          "index": 3,
+          "status": 200,
+          "elapsed_s": 60.007,
+          "done": true,
+          "content_encoding": "gzip"
+        }
+      ],
+      "timed": [
+        {
+          "method": "GET",
+          "path": "/signin/",
+          "status": 200,
+          "elapsed_s": 0.003,
+          "content_encoding": "gzip",
+          "url": "http://127.0.0.1:18012/signin/",
+          "error": null
+        },
+        {
+          "method": "POST",
+          "path": "/signin/",
+          "status": 200,
+          "elapsed_s": 0.033,
+          "content_encoding": "gzip",
+          "url": "http://127.0.0.1:18012/signin/",
+          "error": null
+        },
+        {
+          "method": "GET",
+          "path": "/orders/",
+          "status": 200,
+          "elapsed_s": 0.032,
+          "content_encoding": "gzip",
+          "url": "http://127.0.0.1:18012/orders/",
+          "error": null
+        },
+        {
+          "method": "GET",
+          "path": "/orders/2132d6dc-0e1e-4740-9f35-c960ddacbede/",
+          "status": 200,
+          "elapsed_s": 0.049,
+          "content_encoding": "gzip",
+          "url": "http://127.0.0.1:18012/orders/2132d6dc-0e1e-4740-9f35-c960ddacbede/",
+          "error": null
+        }
+      ],
+      "checks": {
+        "fifth_503_busy": true,
+        "fifth_under_2s": true,
+        "four_held_done": true,
+        "held_in_58_65": true,
+        "timed_inside_window": true,
+        "timed_under_2s": true,
+        "timed_statuses_normal": true
+      },
+      "pass": true
+    }
+  ],
+  "pass": true
+}
+
+
+STDERR:

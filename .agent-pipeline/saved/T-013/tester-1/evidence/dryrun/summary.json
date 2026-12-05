@@ -1,0 +1,347 @@
+{
+  "base_url": "http://127.0.0.1:18012",
+  "runs": [
+    {
+      "name": "timing_baseline",
+      "script": "hosted_timing.py",
+      "exit": 0,
+      "elapsed_s": 0.98,
+      "summary": {
+        "mode": "baseline",
+        "base_url": "http://127.0.0.1:18012",
+        "signin_phone": "+254799300001",
+        "helper_phone": "+254799100005",
+        "helper_signin": {
+          "status": 302,
+          "path": "/signin/code/"
+        },
+        "order_path": "/orders/2132d6dc-0e1e-4740-9f35-c960ddacbede/",
+        "rounds": 2,
+        "sets": [
+          [
+            {
+              "method": "GET",
+              "path": "/signin/",
+              "status": 200,
+              "elapsed_s": 0.004,
+              "content_encoding": "gzip",
+              "url": "http://127.0.0.1:18012/signin/",
+              "error": null
+            },
+            {
+              "method": "POST",
+              "path": "/signin/",
+              "status": 200,
+              "elapsed_s": 0.04,
+              "content_encoding": "gzip",
+              "url": "http://127.0.0.1:18012/signin/",
+              "error": null
+            },
+            {
+              "method": "GET",
+              "path": "/orders/",
+              "status": 200,
+              "elapsed_s": 0.024,
+              "content_encoding": "gzip",
+              "url": "http://127.0.0.1:18012/orders/",
+              "error": null
+            },
+            {
+              "method": "GET",
+              "path": "/orders/2132d6dc-0e1e-4740-9f35-c960ddacbede/",
+              "status": 200,
+              "elapsed_s": 0.044,
+              "content_encoding": "gzip",
+              "url": "http://127.0.0.1:18012/orders/2132d6dc-0e1e-4740-9f35-c960ddacbede/",
+              "error": null
+            }
+          ],
+          [
+            {
+              "method": "GET",
+              "path": "/signin/",
+              "status": 200,
+              "elapsed_s": 0.013,
+              "content_encoding": "gzip",
+              "url": "http://127.0.0.1:18012/signin/",
+              "error": null
+            },
+            {
+              "method": "POST",
+              "path": "/signin/",
+              "status": 200,
+              "elapsed_s": 0.026,
+              "content_encoding": "gzip",
+              "url": "http://127.0.0.1:18012/signin/",
+              "error": null
+            },
+            {
+              "method": "GET",
+              "path": "/orders/",
+              "status": 200,
+              "elapsed_s": 0.023,
+              "content_encoding": "gzip",
+              "url": "http://127.0.0.1:18012/orders/",
+              "error": null
+            },
+            {
+              "method": "GET",
+              "path": "/orders/2132d6dc-0e1e-4740-9f35-c960ddacbede/",
+              "status": 200,
+              "elapsed_s": 0.045,
+              "content_encoding": "gzip",
+              "url": "http://127.0.0.1:18012/orders/2132d6dc-0e1e-4740-9f35-c960ddacbede/",
+              "error": null
+            }
+          ]
+        ],
+        "summary": {
+          "requests": 8,
+          "max_s": 0.045,
+          "median_s": 0.025
+        },
+        "checks": {
+          "all_statuses_normal": true,
+          "every_time_under_2s": true,
+          "order_page_timed": true,
+          "helper_signed_in": true
+        },
+        "pass": true
+      },
+      "stderr_tail": []
+    },
+    {
+      "name": "timing_hold",
+      "script": "hosted_timing.py",
+      "exit": 0,
+      "elapsed_s": 61.187,
+      "summary": {
+        "mode": "hold",
+        "base_url": "http://127.0.0.1:18012",
+        "signin_phone": "+254799300001",
+        "helper_phone": "+254799100005",
+        "helper_signin": {
+          "status": 302
+        },
+        "order_path": "/orders/2132d6dc-0e1e-4740-9f35-c960ddacbede/",
+        "hold_grace_s": 2.0,
+        "rounds": [
+          {
+            "round": 1,
+            "first_hold_started_monotonic": 2150.139,
+            "fifth_at_offset_s": 2.022,
+            "timed_finished_offset_s": 2.14,
+            "window_close_offset_s": 50.0,
+            "holds_ended_offset_s": 60.368,
+            "fifth": {
+              "status": 503,
+              "body": "SPIKE-004 BUSY",
+              "elapsed_s": 0.004,
+              "content_encoding": "gzip"
+            },
+            "held": [
+              {
+                "index": 0,
+                "status": 200,
+                "elapsed_s": 60.005,
+                "done": true,
+                "content_encoding": "gzip"
+              },
+              {
+                "index": 1,
+                "status": 200,
+                "elapsed_s": 60.005,
+                "done": true,
+                "content_encoding": "gzip"
+              },
+              {
+                "index": 2,
+                "status": 200,
+                "elapsed_s": 60.006,
+                "done": true,
+                "content_encoding": "gzip"
+              },
+              {
+                "index": 3,
+                "status": 200,
+                "elapsed_s": 60.007,
+                "done": true,
+                "content_encoding": "gzip"
+              }
+            ],
+            "timed": [
+              {
+                "method": "GET",
+                "path": "/signin/",
+                "status": 200,
+                "elapsed_s": 0.003,
+                "content_encoding": "gzip",
+                "url": "http://127.0.0.1:18012/signin/",
+                "error": null
+              },
+              {
+                "method": "POST",
+                "path": "/signin/",
+                "status": 200,
+                "elapsed_s": 0.033,
+                "content_encoding": "gzip",
+                "url": "http://127.0.0.1:18012/signin/",
+                "error": null
+              },
+              {
+                "method": "GET",
+                "path": "/orders/",
+                "status": 200,
+                "elapsed_s": 0.032,
+                "content_encoding": "gzip",
+                "url": "http://127.0.0.1:18012/orders/",
+                "error": null
+              },
+              {
+                "method": "GET",
+                "path": "/orders/2132d6dc-0e1e-4740-9f35-c960ddacbede/",
+                "status": 200,
+                "elapsed_s": 0.049,
+                "content_encoding": "gzip",
+                "url": "http://127.0.0.1:18012/orders/2132d6dc-0e1e-4740-9f35-c960ddacbede/",
+                "error": null
+              }
+            ],
+            "checks": {
+              "fifth_503_busy": true,
+              "fifth_under_2s": true,
+              "four_held_done": true,
+              "held_in_58_65": true,
+              "timed_inside_window": true,
+              "timed_under_2s": true,
+              "timed_statuses_normal": true
+            },
+            "pass": true
+          }
+        ],
+        "pass": true
+      },
+      "stderr_tail": []
+    },
+    {
+      "name": "load_sequential",
+      "script": "hosted_load.py",
+      "exit": 0,
+      "elapsed_s": 7.24,
+      "summary": {
+        "mode": "sequential",
+        "base_url": "http://127.0.0.1:18012",
+        "clients": 4,
+        "helper_clients": 2,
+        "rounds": 2,
+        "sleep_between_requests_s": 0.02,
+        "duration_s": 5.16,
+        "request_count": 104,
+        "status_counts": {
+          "200": 96,
+          "400": 8
+        },
+        "http_5xx": [],
+        "errors": [],
+        "pass": true
+      },
+      "stderr_tail": []
+    },
+    {
+      "name": "load_concurrent",
+      "script": "hosted_load.py",
+      "exit": 0,
+      "elapsed_s": 3.781,
+      "summary": {
+        "mode": "concurrent",
+        "base_url": "http://127.0.0.1:18012",
+        "clients": 4,
+        "helper_clients": 2,
+        "rounds": 2,
+        "sleep_between_requests_s": 0.02,
+        "duration_s": 1.565,
+        "request_count": 104,
+        "status_counts": {
+          "200": 96,
+          "400": 8
+        },
+        "http_5xx": [],
+        "errors": [],
+        "pass": true
+      },
+      "stderr_tail": []
+    },
+    {
+      "name": "load_compare",
+      "script": "hosted_load.py",
+      "exit": 0,
+      "elapsed_s": 0.076,
+      "summary": {
+        "mode": "compare",
+        "sequential": "/home/user/claude30/.agent-pipeline/logs/T-013/tester-1/evidence/dryrun/load_sequential.json",
+        "concurrent": "/home/user/claude30/.agent-pipeline/logs/T-013/tester-1/evidence/dryrun/load_concurrent.json",
+        "request_count": 104,
+        "mismatches": [],
+        "mismatch_count": 0,
+        "status_counts_sequential": {
+          "200": 96,
+          "400": 8
+        },
+        "status_counts_concurrent": {
+          "200": 96,
+          "400": 8
+        },
+        "checks": {
+          "zero_5xx_both": true,
+          "same_status_every_request": true
+        },
+        "pass": true
+      },
+      "stderr_tail": []
+    },
+    {
+      "name": "bursts",
+      "script": "hosted_bursts.py",
+      "exit": 0,
+      "elapsed_s": 6.36,
+      "summary": null,
+      "stderr_tail": []
+    },
+    {
+      "name": "timing_secret_check",
+      "script": "hosted_timing.py",
+      "exit": 0,
+      "elapsed_s": 0.09,
+      "summary": {
+        "mode": "secret-check",
+        "unknown": {
+          "status": 404,
+          "body": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <title>Not Found</title>\n</head>\n<body>\n  <h1>Not Found</h1><p>The requested resource was not found on this server.</p>\n</body>\n</html>"
+        },
+        "no_secret": {
+          "status": 404,
+          "body": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <title>Not Found</title>\n</head>\n<body>\n  <h1>Not Found</h1><p>The requested resource was not found on this server.</p>\n</body>\n</html>"
+        },
+        "wrong_secret": {
+          "status": 404,
+          "body": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <title>Not Found</title>\n</head>\n<body>\n  <h1>Not Found</h1><p>The requested resource was not found on this server.</p>\n</body>\n</html>"
+        },
+        "checks": {
+          "no_secret_matches_unknown": true,
+          "wrong_secret_matches_unknown": true
+        },
+        "pass": true
+      },
+      "stderr_tail": []
+    }
+  ],
+  "proxy_ready": true,
+  "gzip_proof": {
+    "content_encoding": "gzip",
+    "decoded_body_prefix": "{\"status\": \"ok\"}",
+    "decoded_ok": true
+  },
+  "phase_a_start": 0,
+  "phase_b_start": 0,
+  "all_passed": true
+}

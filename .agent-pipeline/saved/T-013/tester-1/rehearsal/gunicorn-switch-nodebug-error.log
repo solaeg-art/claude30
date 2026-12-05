@@ -1,0 +1,15 @@
+[2026-12-05 08:27:35 +0000] [10026] [INFO] Starting gunicorn 27.0.1
+[2026-12-05 08:27:35 +0000] [10026] [INFO] Listening at: http://127.0.0.1:18011 (10026)
+[2026-12-05 08:27:35 +0000] [10026] [INFO] Using worker: spike004.worker.Spike004ThreadWorker
+[2026-12-05 08:27:35 +0000] [10027] [INFO] Booting worker with pid: 10027
+[2026-12-05 08:27:35 +0000] [10028] [INFO] Booting worker with pid: 10028
+[2026-12-05 08:27:35 +0000] [10026] [INFO] Control socket listening at /root/.gunicorn/gunicorn.ctl
+2026-12-05 11:27:35,474 WARNING django.request Not Found: /spike004-nope/
+2026-12-05 11:27:35,477 WARNING django.request Not Found: /spike004-wait/
+2026-12-05 11:27:35,479 WARNING django.request Not Found: /spike004-wait/
+[2026-12-05 08:27:36 +0000] [10026] [INFO] Handling signal: term
+[2026-12-05 11:27:36 +0300] [10028] [INFO] Worker exiting (pid: 10028)
+[2026-12-05 11:27:36 +0300] [10027] [INFO] Worker exiting (pid: 10027)
+[2026-12-05 08:27:37 +0000] [10026] [INFO] Worker (pid:10027) was sent SIGTERM!
+[2026-12-05 08:27:37 +0000] [10026] [INFO] Worker (pid:10028) was sent SIGTERM!
+[2026-12-05 08:27:37 +0000] [10026] [INFO] Shutting down: Master

@@ -1,0 +1,673 @@
+# T-013 builder pass 2 — F-1 and F-2 fixed (review pass 1); all new spike files as new-file diffs
+#
+# Repository: /home/user/nakuru-poultry-platform, branch t-013-spike004 at
+# Base-sha 3d70a84c1dfb80278ca5a67ac576834a3b9ff460 (never merged).
+# New files only (AC7): git status lists them as untracked; no file that
+# exists at Base-sha is modified, renamed or deleted.
+#
+# Changes since builder-1.patch (F-1, F-2 only; F-3 to F-12 carried):
+#   F-1  spike004/waiting.py: the shared 4-slot limit now keeps one marker
+#        file per slot (slot.1 ... slot.4), each naming its holder's pid and
+#        process start time; a slot counts as taken only while that exact
+#        process is still running, so a killed worker's (SIGKILL/OOM/arbiter
+#        kill) slots are reclaimed by the next request instead of staying
+#        taken. Acquisition stays race-free across processes under the
+#        flock; the busy answer stays immediate; the limit stays exactly 4
+#        across both web workers. limit.count is kept as a read-out of the
+#        slot state for komy's guide (F-8): `cat /tmp/spike004-state/limit.count`,
+#        rewritten under the lock whenever the slots change; the markers are
+#        the authoritative state.
+#   F-2  spike004/waiting.py: a failing slot release is contained (one
+#        warning line, no traceback) so the DONE answer always goes out.
+#   tests/test_spike004_waiting.py: three new tests - a slot held by a dead
+#        process is reclaimed, a marker with a recycled pid is reclaimed,
+#        and a raising release still returns the DONE answer.
+#   Unchanged from pass 1: spike004/__init__.py, spike004/worker.py,
+#   spike004/gunicorn_spike.py, tests/test_spike004_start_config.py.
+#
+# Switch (one new app.env entry on the hosted copy, removed at put-back):
+#   GUNICORN_CMD_ARGS="--threads 8 --timeout 120 --config spike004/gunicorn_spike.py --env SPIKE004_SECRET=<secret>"
+
+diff --git a/spike004/__init__.py b/spike004/__init__.py
+new file mode 100644
+index 0000000..7d87ce8
+--- /dev/null
++++ b/spike004/__init__.py
+@@ -0,0 +1,8 @@
++"""Spike-only package for T-013 (SPIKE-004 hosted part, packet Q-089 A).
++
++Everything here is new on the never-merged spike branch t-013-spike004 and is
++put on the hosted test copy only for the one measurement. No file that exists
++at Base-sha is touched (TASK-002 AC7): with the switch absent, a copy running
++this branch behaves exactly as main at Base-sha. Never merged to main;
++removed from the copy at put-back (AC6).
++"""
+
+diff --git a/spike004/waiting.py b/spike004/waiting.py
+new file mode 100644
+index 0000000..11e469c
+--- /dev/null
++++ b/spike004/waiting.py
+@@ -0,0 +1,229 @@
++"""The temporary, test-only waiting address (T-013, packet Q-089 A).
++
++One URL path answers in front of the platform WSGI application:
++
++- only requests carrying the secret (header ``X-Spike004-Key``, compared
++  constant-time against the secret the switch carries) are answered; every
++  other request - including this path without or with a wrong secret - is
++  passed to the platform unchanged, so it gets exactly the answer an unknown
++  address gets;
++- a secret-carrying request is held for ``HOLD_SECONDS`` on a stand-in
++  (``time.sleep``: no outbound connection, nothing stored, no personal
++  data), while at most ``LIMIT`` requests across both web workers are held
++  at once; the slots are shared between the worker processes through one
++  marker file per slot under /tmp, each naming the process that holds it
++  (pid and start time), so a slot counts as taken only while that exact
++  process is still running and a killed worker's slots are reclaimed by the
++  next request instead of staying taken; the database is not used (no
++  table, no migration);
++- beyond the limit the request is turned away at once with the busy answer.
++
++``limit.count`` in the same directory is a read-out of the slot state for
++the guide (how many slots are taken), rewritten under the lock whenever the
++slots change; the markers are the authoritative state.
++
++The busy and done bodies carry the fixed texts F-007 fixes. The address is
++switched on only by the spike start configuration (spike004/gunicorn_spike.py,
++selected from the environment); without the switch this module never loads
++and the copy behaves exactly as main at Base-sha. Removed at put-back.
++"""
++import fcntl
++import hmac
++import logging
++import os
++import time
++
++WAIT_PATH = "/spike004-wait/"
++SECRET_HEADER = "HTTP_X_SPIKE004_KEY"  # WSGI name of the X-Spike004-Key header
++SECRET_VAR = "SPIKE004_SECRET"  # carried by the switch (--env SPIKE004_SECRET=...)
++HOLD_SECONDS = 60.0  # the stand-in waits 60 seconds (VER-202)
++LIMIT = 4  # at most 4 waiting requests across both web workers (ADR-006)
++BUSY = "SPIKE-004 BUSY"  # fixed busy text (F-007)
++DONE = "SPIKE-004 DONE"  # fixed done text (F-007)
++
++# Where the shared hold state lives: one marker file per slot (slot.1 ...
++# slot.4) plus the guide's read-out (limit.count), under /tmp inside the web
++# container, shared by both worker processes. A marker holds nothing but its
++# holder's pid and start time. Tests point this at their own directory by
++# monkeypatching the name.
++_STATE_DIR = "/tmp/spike004-state"
++_LOCK_FILE = "limit.lock"
++_COUNT_FILE = "limit.count"
++
++
++def _paths():
++    return os.path.join(_STATE_DIR, _LOCK_FILE), os.path.join(_STATE_DIR, _COUNT_FILE)
++
++
++def _slot_path(slot):
++    return os.path.join(_STATE_DIR, f"slot.{slot}")
++
++
++def _read(path):
++    try:
++        with open(path) as f:
++            return f.read().strip()
++    except FileNotFoundError:
++        return ""
++
++
++def _write(path, content):
++    with open(path, "w") as f:
++        f.write(content)
++
++
++def _proc_start_time(pid):
++    """The process's start time (/proc/<pid>/stat field 22), 0 if unknown."""
++    try:
++        with open(f"/proc/{pid}/stat") as f:
++            return int(f.read().rsplit(")", 1)[1].split()[19])
++    except (OSError, ValueError, IndexError):
++        return 0
++
++
++def _marker():
++    """This process's marker content: its pid and start time, so a recycled
++    pid cannot keep a dead holder's slot."""
++    return f"{os.getpid()} {_proc_start_time(os.getpid())}"
++
++
++def _marker_alive(content):
++    """A marker counts as taken only while the exact process it names is
++    still running (start time checked too, so a recycled pid does not keep
++    a dead holder's slot)."""
++    try:
++        pid_text, start_text = content.split()
++        pid, start = int(pid_text), int(start_text)
++    except ValueError:
++        return False
++    if pid <= 0:
++        return False
++    try:
++        os.kill(pid, 0)
++    except ProcessLookupError:
++        return False
++    except PermissionError:
++        return True  # the process exists
++    now = _proc_start_time(pid)
++    return start == 0 or now == start or now == 0
++
++
++def _alive_slots():
++    """The slots whose markers name a running process."""
++    alive = []
++    for slot in range(1, LIMIT + 1):
++        content = _read(_slot_path(slot))
++        if content and _marker_alive(content):
++            alive.append(slot)
++    return alive
++
++
++def _count():
++    """How many slots are taken right now (locked read; used by tests)."""
++    os.makedirs(_STATE_DIR, exist_ok=True)
++    lock_path, _ = _paths()
++    with open(lock_path, "a+") as lock:
++        fcntl.flock(lock, fcntl.LOCK_EX)
++        return len(_alive_slots())
++
++
++def _refresh_count(count_path):
++    """Rewrite the guide's read-out (F-8): how many slots are taken."""
++    _write(count_path, str(len(_alive_slots())))
++
++
++def _try_acquire():
++    """Take one of the LIMIT hold slots, shared across the web worker
++    processes; returns the slot number, or None when all slots are taken by
++    running processes. A slot whose holder has died is reclaimed here (F-1);
++    the flock keeps this race-free across processes."""
++    os.makedirs(_STATE_DIR, exist_ok=True)
++    lock_path, count_path = _paths()
++    with open(lock_path, "a+") as lock:
++        fcntl.flock(lock, fcntl.LOCK_EX)
++        marker = _marker()
++        taken = None
++        for slot in range(1, LIMIT + 1):
++            content = _read(_slot_path(slot))
++            if content and _marker_alive(content):
++                continue
++            _write(_slot_path(slot), marker)
++            taken = slot
++            break
++        _refresh_count(count_path)
++        return taken
++
++
++def _release(slot):
++    """Give back the hold slot this request took. Only the holder's own
++    marker is removed, so a slot another process has taken in the meantime
++    (possible only after this process was thought dead) is left alone."""
++    lock_path, count_path = _paths()
++    with open(lock_path, "a+") as lock:
++        fcntl.flock(lock, fcntl.LOCK_EX)
++        path = _slot_path(slot)
++        if _read(path) == _marker():
++            os.unlink(path)
++        _refresh_count(count_path)
++
++
++def wrap(app):
++    """Put the waiting address in front of the platform WSGI application.
++
++    Without the secret in the process environment (the switch carries it) the
++    application is returned unchanged: nothing is intercepted and the copy
++    behaves exactly as main at Base-sha.
++    """
++    secret = os.environ.get(SECRET_VAR, "")
++    if not secret:
++        return app
++    return WaitingAddress(app, secret)
++
++
++class WaitingAddress:
++    """WSGI wrapper: only the waiting path with the secret is answered."""
++
++    def __init__(self, app, secret):
++        self.app = app
++        self._secret = secret.encode("utf-8")
++
++    def __call__(self, environ, start_response):
++        if environ.get("PATH_INFO", "") != WAIT_PATH:
++            return self.app(environ, start_response)
++        provided = environ.get(SECRET_HEADER, "").encode("utf-8")
++        if not provided or not hmac.compare_digest(provided, self._secret):
++            # Not carrying the secret: the same answer as an unknown address,
++            # produced by the platform itself.
++            return self.app(environ, start_response)
++        return self._hold(start_response)
++
++    def _hold(self, start_response):
++        slot = _try_acquire()
++        if slot is None:
++            return _answer(start_response, "503 Service Unavailable", BUSY)
++        try:
++            time.sleep(HOLD_SECONDS)
++        finally:
++            # A failing release must never swallow the answer or raise a
++            # traceback (F-2): the slot is lost either way, the answer still
++            # goes out. One warning line, no traceback, so the log reading
++            # (AC4) can tell it apart from a server error.
++            try:
++                _release(slot)
++            except Exception:  # noqa: BLE001 - contained on purpose
++                logging.getLogger(__name__).warning(
++                    "SPIKE-004: could not release hold slot %s", slot
++                )
++        return _answer(start_response, "200 OK", DONE)
++
++
++def _answer(start_response, status, text):
++    body = (text + "\n").encode("ascii")
++    start_response(
++        status,
++        [
++            ("Content-Type", "text/plain; charset=utf-8"),
++            ("Content-Length", str(len(body))),
++        ],
++    )
++    return [body]
+
+diff --git a/spike004/worker.py b/spike004/worker.py
+new file mode 100644
+index 0000000..43d90ee
+--- /dev/null
++++ b/spike004/worker.py
+@@ -0,0 +1,17 @@
++"""Spike-only gunicorn worker (T-013, packet route (c)).
++
++The normal threaded worker with one difference: the WSGI application it loads
++is wrapped by spike004.waiting, which puts the waiting address in front of
++the platform. Selected only by the spike start configuration
++(spike004/gunicorn_spike.py); without the switch gunicorn uses its own worker
++and this module never loads.
++"""
++from gunicorn.workers.gthread import ThreadWorker
++
++from spike004 import waiting
++
++
++class Spike004ThreadWorker(ThreadWorker):
++    def load_wsgi(self):
++        super().load_wsgi()
++        self.wsgi = waiting.wrap(self.wsgi)
+
+diff --git a/spike004/gunicorn_spike.py b/spike004/gunicorn_spike.py
+new file mode 100644
+index 0000000..05181a3
+--- /dev/null
++++ b/spike004/gunicorn_spike.py
+@@ -0,0 +1,43 @@
++"""Spike-only gunicorn start configuration (T-013, packet route (c)).
++
++gunicorn reads this file only when the copy's app.env adds the switch, that
++is when GUNICORN_CMD_ARGS contains ``--config spike004/gunicorn_spike.py``.
++It is not named gunicorn.conf.py and does not sit in gunicorn's working
++folder (/app), so gunicorn never picks it up by itself (readiness-002). With
++the switch absent the copy behaves exactly as main at Base-sha.
++
++The switch is one app.env entry that selects this file and carries the
++waiting address's secret, sharing the line with the thread and timeout
++values because GUNICORN_CMD_ARGS is the one way to pass values to gunicorn:
++
++    GUNICORN_CMD_ARGS="--threads 8 --timeout 120 --config spike004/gunicorn_spike.py --env SPIKE004_SECRET=<secret>"
++
++The secret is generated on the server with at least 128 random bits (32 hex
++characters or more) and is never written in evidence. The worker process
++reads the same app.env, does not start gunicorn and ignores the entry.
++"""
++import os
++
++# The thread and timeout values are not set here: they arrive on the same
++# GUNICORN_CMD_ARGS line (--threads 8 --timeout 120), as T-012 confirmed.
++
++# Fail fast, before any worker starts, rather than silently running without
++# the waiting address: the switch must carry the secret. The switch line
++# itself is checked here because gunicorn applies --env to the process
++# environment only later, when the arbiter starts.
++_SECRET = ""
++for _part in os.environ.get("GUNICORN_CMD_ARGS", "").split():
++    if _part.startswith("SPIKE004_SECRET="):
++        _SECRET = _part.split("=", 1)[1]
++if len(_SECRET) < 32:
++    raise RuntimeError(
++        "SPIKE-004: the spike start configuration is selected but the switch "
++        "carries no secret of at least 128 random bits; add "
++        "--env SPIKE004_SECRET=<at least 32 hex characters> to GUNICORN_CMD_ARGS"
++    )
++
++# The waiting address is put in front of the platform by the spike worker: a
++# gthread worker whose loaded WSGI application is wrapped by spike004.waiting
++# so that only the waiting path with the secret is answered. Nothing else
++# differs from the normal threaded worker.
++worker_class = "spike004.worker.Spike004ThreadWorker"
+
+diff --git a/tests/test_spike004_waiting.py b/tests/test_spike004_waiting.py
+new file mode 100644
+index 0000000..9d81a5e
+--- /dev/null
++++ b/tests/test_spike004_waiting.py
+@@ -0,0 +1,248 @@
++"""T-013 spike tests: the waiting address behaves locally as TASK-002 AC3
++requires - busy beyond 4, secret required, unknown-address answer, and no
++change when the switch is absent - and the hold slots survive a killed
++holder (a dead process's slot is reclaimed) and a failing release (the
++answer still goes out). All data is synthetic; the stand-in holds are
++shortened by monkeypatching so the tests stay quick, and the shared slot
++state lives in a per-test directory. The tests call the wrapped WSGI
++application directly (as gunicorn's worker would), not through Django's test
++client, because the waiting address sits in front of Django."""
++import io
++import os
++import secrets
++import subprocess
++import threading
++import time
++
++import pytest
++from django.core.wsgi import get_wsgi_application
++
++from spike004 import waiting
++
++# A synthetic test secret (generated here, never a real one).
++SECRET = secrets.token_hex(16)
++HOLD = 0.5  # shortened stand-in hold for the tests
++
++
++@pytest.fixture
++def state(tmp_path, monkeypatch):
++    """A private directory for the shared hold count."""
++    monkeypatch.setattr(waiting, "_STATE_DIR", str(tmp_path / "state"))
++    return tmp_path / "state"
++
++
++@pytest.fixture
++def hold_fast(monkeypatch):
++    monkeypatch.setattr(waiting, "HOLD_SECONDS", HOLD)
++
++
++@pytest.fixture
++def switch_on(monkeypatch):
++    """The switch is on: the secret is in the process environment."""
++    monkeypatch.setenv(waiting.SECRET_VAR, SECRET)
++
++
++@pytest.fixture
++def django_app():
++    return get_wsgi_application()
++
++
++def call(app, path, key=None):
++    """One WSGI request to the wrapped application; returns (status, body)."""
++    environ = {
++        "REQUEST_METHOD": "GET",
++        "PATH_INFO": path,
++        "QUERY_STRING": "",
++        "SERVER_NAME": "testserver",
++        "SERVER_PORT": "80",
++        "SERVER_PROTOCOL": "HTTP/1.1",
++        "wsgi.version": (1, 0),
++        "wsgi.url_scheme": "http",
++        "wsgi.input": io.BytesIO(b""),
++        "wsgi.errors": io.StringIO(),
++        "wsgi.multithread": True,
++        "wsgi.multiprocess": True,
++        "wsgi.run_once": False,
++    }
++    if key is not None:
++        environ[waiting.SECRET_HEADER] = key
++    captured = {}
++
++    def start_response(status, headers, exc_info=None):
++        captured["status"] = status
++
++    body = b"".join(app(environ, start_response))
++    return captured["status"], body
++
++
++def hold_in_threads(app, n=4):
++    """Send n secret-carrying requests to the waiting address, each in its
++    own thread (as two web workers would hold them); returns the threads, the
++    per-thread results and errors. Results are filled when the threads end."""
++    results = [None] * n
++    errors = []
++
++    def holder(i):
++        started = time.monotonic()
++        try:
++            status, body = call(app, waiting.WAIT_PATH, key=SECRET)
++            results[i] = (status, body, time.monotonic() - started)
++        except Exception as exc:  # noqa: BLE001 - recorded and asserted on
++            errors.append(exc)
++
++    threads = [threading.Thread(target=holder, args=(i,)) for i in range(n)]
++    for thread in threads:
++        thread.start()
++    return threads, results, errors
++
++
++def wait_until_held(n=4, timeout=10.0):
++    """Wait until the shared count shows n held requests."""
++    deadline = time.monotonic() + timeout
++    while time.monotonic() < deadline:
++        if waiting._count() == n:
++            return
++        time.sleep(0.01)
++    raise AssertionError(f"the {n} requests were not held in time")
++
++
++def join_holders(threads, results, errors):
++    for thread in threads:
++        thread.join(timeout=30)
++    for thread in threads:
++        assert not thread.is_alive(), "a held request did not finish"
++    assert not errors, f"a held request raised: {errors!r}"
++
++
++def dead_pid():
++    """A pid that is certainly not running: a finished helper process's."""
++    proc = subprocess.Popen(["true"])
++    proc.wait()
++    return proc.pid
++
++
++def write_marker(slot, content):
++    os.makedirs(waiting._STATE_DIR, exist_ok=True)
++    waiting._write(waiting._slot_path(slot), content)
++
++
++# --- busy beyond 4 ---------------------------------------------------------
++
++
++def test_fifth_request_turned_away_at_once_while_four_are_held(
++    state, hold_fast, switch_on, django_app
++):
++    app = waiting.wrap(django_app)
++    threads, results, errors = hold_in_threads(app)
++    try:
++        wait_until_held()
++        assert waiting._count() == 4
++        started = time.monotonic()
++        status, body = call(app, waiting.WAIT_PATH, key=SECRET)
++        elapsed = time.monotonic() - started
++        assert status == "503 Service Unavailable"
++        assert b"SPIKE-004 BUSY" in body
++        assert elapsed < 2.0, "the busy answer must come at once"
++        assert waiting._count() == 4, "the fifth request took no hold slot"
++    finally:
++        join_holders(threads, results, errors)
++    # Each of the 4 held requests waited out the stand-in and was answered,
++    # and every slot was given back.
++    for status, body, held_for in results:
++        assert status == "200 OK"
++        assert b"SPIKE-004 DONE" in body
++        assert held_for >= HOLD, "the stand-in did not wait out the hold"
++    assert waiting._count() == 0
++
++
++# --- secret required -------------------------------------------------------
++
++
++@pytest.mark.django_db
++def test_without_the_secret_the_waiting_path_answers_as_an_unknown_address(
++    state, switch_on, django_app
++):
++    app = waiting.wrap(django_app)
++    waiting_status, waiting_body = call(app, waiting.WAIT_PATH)
++    unknown_status, unknown_body = call(app, "/not-a-real-page/")
++    assert waiting_status == unknown_status == "404 Not Found"
++    assert waiting_body == unknown_body
++
++
++@pytest.mark.django_db
++def test_with_a_wrong_secret_the_waiting_path_answers_as_an_unknown_address(
++    state, switch_on, django_app
++):
++    app = waiting.wrap(django_app)
++    wrong_status, wrong_body = call(app, waiting.WAIT_PATH, key="not-the-secret")
++    unknown_status, unknown_body = call(app, "/not-a-real-page/")
++    assert wrong_status == unknown_status == "404 Not Found"
++    assert wrong_body == unknown_body
++
++
++# --- switch absent = no change ---------------------------------------------
++
++
++@pytest.mark.django_db
++def test_without_the_switch_nothing_is_wrapped_and_nothing_is_answered(
++    state, django_app, monkeypatch
++):
++    monkeypatch.delenv(waiting.SECRET_VAR, raising=False)
++    app = waiting.wrap(django_app)
++    assert app is django_app, "without the secret the application is unchanged"
++    # Even a secret-carrying request reaches the platform: the same answer an
++    # unknown address gets.
++    status, _ = call(app, waiting.WAIT_PATH, key=SECRET)
++    unknown_status, _ = call(app, "/not-a-real-page/")
++    assert status == unknown_status == "404 Not Found"
++
++
++# --- a killed holder's slot is reclaimed (F-1) ------------------------------
++
++
++def test_a_slot_held_by_a_dead_process_is_reclaimed(
++    state, hold_fast, switch_on, django_app
++):
++    # All four slots carry markers of a process that is not running any more
++    # (as after a killed worker): none of them counts as taken.
++    dead = dead_pid()
++    for slot in range(1, waiting.LIMIT + 1):
++        write_marker(slot, f"{dead} 12345")
++    app = waiting.wrap(django_app)
++    threads, results, errors = hold_in_threads(app, n=1)
++    try:
++        # The request is not turned away: it takes a reclaimed slot and is
++        # held, and only its own live marker counts as taken.
++        wait_until_held(n=1)
++        assert waiting._count() == 1
++    finally:
++        join_holders(threads, results, errors)
++    status, body, held_for = results[0]
++    assert status == "200 OK"
++    assert b"SPIKE-004 DONE" in body
++    assert held_for >= HOLD
++    assert waiting._count() == 0
++
++
++def test_a_marker_with_a_recycled_pid_is_reclaimed(state):
++    # A marker naming a process that IS running but with a start time that is
++    # not its own (the pid was recycled): it does not count as taken either.
++    for slot in range(1, waiting.LIMIT + 1):
++        write_marker(slot, f"{os.getpid()} 1")
++    assert waiting._try_acquire() is not None, "a recycled pid must not keep a slot"
++
++
++# --- a failing release still answers (F-2) ----------------------------------
++
++
++def test_a_failing_release_still_answers_done(
++    state, hold_fast, switch_on, django_app, monkeypatch
++):
++    def broken_release(slot):
++        raise OSError("state directory gone")
++
++    monkeypatch.setattr(waiting, "_release", broken_release)
++    app = waiting.wrap(django_app)
++    status, body = call(app, waiting.WAIT_PATH, key=SECRET)
++    assert status == "200 OK"
++    assert b"SPIKE-004 DONE" in body
+
+diff --git a/tests/test_spike004_start_config.py b/tests/test_spike004_start_config.py
+new file mode 100644
+index 0000000..627be33
+--- /dev/null
++++ b/tests/test_spike004_start_config.py
+@@ -0,0 +1,57 @@
++"""T-013 spike tests: the spike-only start configuration is selected only by
++the switch and is never picked up by gunicorn by itself (readiness-002), and
++it selects a worker that is the normal threaded worker with the waiting
++address in front."""
++from pathlib import Path
++
++import pytest
++from gunicorn.config import get_default_config_file
++from gunicorn.workers.gthread import ThreadWorker
++
++REPO = Path(__file__).resolve().parent.parent
++CONFIG = REPO / "spike004" / "gunicorn_spike.py"
++
++SWITCH_WITH_SECRET = (
++    "--threads 8 --timeout 120 --config spike004/gunicorn_spike.py "
++    "--env SPIKE004_SECRET=" + "ab" * 16
++)
++
++
++def load_config_file():
++    namespace = {}
++    exec(compile(CONFIG.read_text(), str(CONFIG), "exec"), namespace)
++    return namespace
++
++
++def test_gunicorn_does_not_pick_the_spike_configuration_up_by_itself():
++    # gunicorn auto-loads only a file named gunicorn.conf.py from its working
++    # folder; the spike configuration has another name in another folder, and
++    # nothing with that name sits at the repository root.
++    assert CONFIG.name != "gunicorn.conf.py"
++    assert CONFIG.parent.name == "spike004"
++    assert get_default_config_file() is None
++
++
++def test_the_switch_selects_the_spike_worker(monkeypatch):
++    monkeypatch.setenv("GUNICORN_CMD_ARGS", SWITCH_WITH_SECRET)
++    namespace = load_config_file()
++    assert namespace["worker_class"] == "spike004.worker.Spike004ThreadWorker"
++    from spike004.worker import Spike004ThreadWorker
++
++    assert issubclass(Spike004ThreadWorker, ThreadWorker)
++
++
++def test_the_switch_must_carry_a_secret_of_at_least_128_bits(monkeypatch):
++    monkeypatch.setenv(
++        "GUNICORN_CMD_ARGS",
++        "--threads 8 --timeout 120 --config spike004/gunicorn_spike.py",
++    )
++    with pytest.raises(RuntimeError):
++        load_config_file()
++    monkeypatch.setenv(
++        "GUNICORN_CMD_ARGS",
++        "--threads 8 --timeout 120 --config spike004/gunicorn_spike.py "
++        "--env SPIKE004_SECRET=too-short",
++    )
++    with pytest.raises(RuntimeError):
++        load_config_file()

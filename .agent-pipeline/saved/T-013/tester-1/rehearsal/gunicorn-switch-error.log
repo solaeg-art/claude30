@@ -1,0 +1,104 @@
+[2026-12-05 08:26:13 +0000] [9122] [INFO] Starting gunicorn 27.0.1
+[2026-12-05 08:26:13 +0000] [9122] [INFO] Listening at: http://127.0.0.1:18011 (9122)
+[2026-12-05 08:26:13 +0000] [9122] [INFO] Using worker: spike004.worker.Spike004ThreadWorker
+[2026-12-05 08:26:13 +0000] [9123] [INFO] Booting worker with pid: 9123
+[2026-12-05 08:26:13 +0000] [9124] [INFO] Booting worker with pid: 9124
+[2026-12-05 08:26:13 +0000] [9122] [INFO] Control socket listening at /root/.gunicorn/gunicorn.ctl
+Bad Request: /signin/code/
+2026-12-05 11:27:17,932 WARNING django.request Bad Request: /signin/code/
+Bad Request: /signin/code/
+2026-12-05 11:27:18,674 WARNING django.request Bad Request: /signin/code/
+Bad Request: /signin/code/
+2026-12-05 11:27:19,445 WARNING django.request Bad Request: /signin/code/
+Bad Request: /signin/code/
+2026-12-05 11:27:20,161 WARNING django.request Bad Request: /signin/code/
+Bad Request: /signin/code/
+2026-12-05 11:27:20,794 WARNING django.request Bad Request: /signin/code/
+Bad Request: /signin/code/
+2026-12-05 11:27:21,364 WARNING django.request Bad Request: /signin/code/
+Bad Request: /signin/code/
+2026-12-05 11:27:21,883 WARNING django.request Bad Request: /signin/code/
+Bad Request: /signin/code/
+2026-12-05 11:27:22,452 WARNING django.request Bad Request: /signin/code/
+Bad Request: /signin/code/
+2026-12-05 11:27:25,216 WARNING django.request Bad Request: /signin/code/
+Bad Request: /signin/code/
+2026-12-05 11:27:25,222 WARNING django.request Bad Request: /signin/code/
+Bad Request: /signin/code/
+2026-12-05 11:27:25,314 WARNING django.request Bad Request: /signin/code/
+Bad Request: /signin/code/
+2026-12-05 11:27:25,328 WARNING django.request Bad Request: /signin/code/
+Bad Request: /signin/code/
+2026-12-05 11:27:25,836 WARNING django.request Bad Request: /signin/code/
+Bad Request: /signin/code/
+2026-12-05 11:27:25,837 WARNING django.request Bad Request: /signin/code/
+Bad Request: /signin/code/
+2026-12-05 11:27:26,113 WARNING django.request Bad Request: /signin/code/
+Bad Request: /signin/code/
+2026-12-05 11:27:26,128 WARNING django.request Bad Request: /signin/code/
+Bad Request: /signin/code/
+2026-12-05 11:27:28,473 WARNING django.request Bad Request: /signin/code/
+Bad Request: /signin/code/
+2026-12-05 11:27:28,672 WARNING django.request Bad Request: /signin/code/
+Bad Request: /signin/code/
+2026-12-05 11:27:28,877 WARNING django.request Bad Request: /signin/code/
+Bad Request: /signin/code/
+2026-12-05 11:27:29,082 WARNING django.request Bad Request: /signin/code/
+Bad Request: /signin/code/
+2026-12-05 11:27:29,421 WARNING django.request Bad Request: /signin/code/
+Bad Request: /signin/code/
+2026-12-05 11:27:29,423 WARNING django.request Bad Request: /signin/code/
+Bad Request: /signin/code/
+2026-12-05 11:27:29,423 WARNING django.request Bad Request: /signin/code/
+Bad Request: /signin/code/
+2026-12-05 11:27:29,437 WARNING django.request Bad Request: /signin/code/
+Bad Request: /signin/code/
+2026-12-05 11:27:29,438 WARNING django.request Bad Request: /signin/code/
+Bad Request: /signin/code/
+2026-12-05 11:27:29,440 WARNING django.request Bad Request: /signin/code/
+Bad Request: /signin/code/
+2026-12-05 11:27:29,444 WARNING django.request Bad Request: /signin/code/
+Bad Request: /signin/code/
+2026-12-05 11:27:29,445 WARNING django.request Bad Request: /signin/code/
+Bad Request: /signin/code/
+2026-12-05 11:27:29,450 WARNING django.request Bad Request: /signin/code/
+Bad Request: /signin/code/
+2026-12-05 11:27:29,455 WARNING django.request Bad Request: /signin/code/
+Bad Request: /signin/code/
+2026-12-05 11:27:29,482 WARNING django.request Bad Request: /signin/code/
+Bad Request: /signin/code/
+2026-12-05 11:27:29,488 WARNING django.request Bad Request: /signin/code/
+Bad Request: /signin/code/
+2026-12-05 11:27:29,492 WARNING django.request Bad Request: /signin/code/
+Bad Request: /signin/code/
+2026-12-05 11:27:29,499 WARNING django.request Bad Request: /signin/code/
+Bad Request: /signin/code/
+2026-12-05 11:27:29,500 WARNING django.request Bad Request: /signin/code/
+Bad Request: /signin/code/
+2026-12-05 11:27:29,502 WARNING django.request Bad Request: /signin/code/
+Bad Request: /signin/code/
+2026-12-05 11:27:29,540 WARNING django.request Bad Request: /signin/code/
+Bad Request: /signin/code/
+2026-12-05 11:27:30,333 WARNING django.request Bad Request: /signin/code/
+Bad Request: /signin/code/
+2026-12-05 11:27:30,552 WARNING django.request Bad Request: /signin/code/
+Bad Request: /signin/code/
+2026-12-05 11:27:30,777 WARNING django.request Bad Request: /signin/code/
+Bad Request: /signin/code/
+2026-12-05 11:27:30,981 WARNING django.request Bad Request: /signin/code/
+Bad Request: /signin/code/
+2026-12-05 11:27:32,099 WARNING django.request Bad Request: /signin/code/
+Bad Request: /signin/code/
+2026-12-05 11:27:32,303 WARNING django.request Bad Request: /signin/code/
+Bad Request: /signin/code/
+2026-12-05 11:27:32,512 WARNING django.request Bad Request: /signin/code/
+Bad Request: /signin/code/
+2026-12-05 11:27:32,713 WARNING django.request Bad Request: /signin/code/
+Bad Request: /signin/code/
+2026-12-05 11:27:32,948 WARNING django.request Bad Request: /signin/code/
+Bad Request: /signin/code/
+2026-12-05 11:27:32,984 WARNING django.request Bad Request: /signin/code/
+[2026-12-05 08:27:33 +0000] [9122] [INFO] Handling signal: term
+[2026-12-05 11:27:33 +0300] [9124] [INFO] Worker exiting (pid: 9124)
+[2026-12-05 11:27:33 +0300] [9123] [INFO] Worker exiting (pid: 9123)
+[2026-12-05 08:27:33 +0000] [9122] [INFO] Shutting down: Master

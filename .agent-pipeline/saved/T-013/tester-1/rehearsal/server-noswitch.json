@@ -1,0 +1,36 @@
+{
+  "mode": "noswitch",
+  "label": "noswitch",
+  "settings_module": "config.settings.staging",
+  "bind": "127.0.0.1:18012",
+  "master_pid": 3485,
+  "launcher_pid": 3485,
+  "worker_pids": [
+    3486,
+    3487
+  ],
+  "workers": [
+    {
+      "pid": 3486,
+      "cmd": "/home/user/.venvs/nakuru/bin/python3.12 /home/user/.venvs/nakuru/bin/gunicorn config.wsgi --bind 127.0.0.1:18012 --workers 2 --pid /home/user/claude30/.agent-pipeline/logs/T-013/tester-1/rehearsal/gunicorn-noswitch.pid --error-logfile /home/user/claude30/.agent-pipeline/logs/T-013/tester-1/rehearsal/gunicorn-noswitch-error.log --access-logfile /home/user/claude30/.agent-pipeline/logs/T-013/tester-1/rehearsal/gunicorn-noswitch-access.log --access-logformat %(p)s %(t)s \"%(r)s\" %(s)s %(b)s %(L)s --capture-output"
+    },
+    {
+      "pid": 3487,
+      "cmd": "/home/user/.venvs/nakuru/bin/python3.12 /home/user/.venvs/nakuru/bin/gunicorn config.wsgi --bind 127.0.0.1:18012 --workers 2 --pid /home/user/claude30/.agent-pipeline/logs/T-013/tester-1/rehearsal/gunicorn-noswitch.pid --error-logfile /home/user/claude30/.agent-pipeline/logs/T-013/tester-1/rehearsal/gunicorn-noswitch-error.log --access-logfile /home/user/claude30/.agent-pipeline/logs/T-013/tester-1/rehearsal/gunicorn-noswitch-access.log --access-logformat %(p)s %(t)s \"%(r)s\" %(s)s %(b)s %(L)s --capture-output"
+    }
+  ],
+  "health": {
+    "status": 200,
+    "body_len": 16,
+    "elapsed_s": 0.283
+  },
+  "pidfile": "/home/user/claude30/.agent-pipeline/logs/T-013/tester-1/rehearsal/gunicorn-noswitch.pid",
+  "logs": {
+    "error": "/home/user/claude30/.agent-pipeline/logs/T-013/tester-1/rehearsal/gunicorn-noswitch-error.log",
+    "access": "/home/user/claude30/.agent-pipeline/logs/T-013/tester-1/rehearsal/gunicorn-noswitch-access.log",
+    "launcher": "/home/user/claude30/.agent-pipeline/logs/T-013/tester-1/rehearsal/gunicorn-noswitch-launcher.log"
+  },
+  "secret_file": null,
+  "gunicorn_exit": null,
+  "started_at": "2026-12-05T08:05:55+0000"
+}

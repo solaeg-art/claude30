@@ -1,0 +1,70 @@
+{
+  "mode": "simultaneous",
+  "base_url": "http://127.0.0.1:18012",
+  "limit_bursts": 1,
+  "exact_bursts": 2,
+  "phones_reserved": 1,
+  "bursts": [
+    {
+      "kind": "limit",
+      "exact_index": null,
+      "phone": "+254799100005",
+      "fresh_code_requested": true,
+      "wrong_sends": 20,
+      "wrong_status_counts": {
+        "400": 20
+      },
+      "wrong_errors": [],
+      "right_code_answer": "refused",
+      "right_code_status": 400,
+      "oracle": "pass",
+      "isolation": {
+        "reserved_phone": true,
+        "fresh_code_requested": true,
+        "code_value_written_to_evidence": false
+      }
+    },
+    {
+      "kind": "exact",
+      "exact_index": 1,
+      "phone": "+254799100005",
+      "fresh_code_requested": true,
+      "wrong_sends": 4,
+      "wrong_status_counts": {
+        "400": 4
+      },
+      "wrong_errors": [],
+      "fifth_wrong_status": null,
+      "right_code_answer": "accepted",
+      "right_code_status": 302,
+      "oracle": "pass",
+      "isolation": {
+        "reserved_phone": true,
+        "fresh_code_requested": true,
+        "code_value_written_to_evidence": false
+      }
+    },
+    {
+      "kind": "exact",
+      "exact_index": 2,
+      "phone": "+254799100005",
+      "fresh_code_requested": true,
+      "wrong_sends": 4,
+      "wrong_status_counts": {
+        "400": 4
+      },
+      "wrong_errors": [],
+      "fifth_wrong_status": 400,
+      "right_code_answer": "refused",
+      "right_code_status": 400,
+      "oracle": "pass",
+      "isolation": {
+        "reserved_phone": true,
+        "fresh_code_requested": true,
+        "code_value_written_to_evidence": false
+      }
+    }
+  ],
+  "all_oracles_pass": true,
+  "oracle_failures": []
+}

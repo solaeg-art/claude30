@@ -274,6 +274,7 @@ Coverage: handoff v005 sha256:711b3642b9da6ca35305648fea93cb3eb24964483324e9c1fd
 ## Execution handoff receipts
 | When | Key | Hash | Event | Detail |
 | --- | --- | --- | --- | --- |
+| 2026-12-05T04:48:28Z | handoff/v005 | sha256:711b3642b9da6ca35305648fea93cb3eb24964483324e9c1fda7f7176919d81a | exported | commit=183d8d8f02b69311aad416a9c52449ab103d9d6c |
 
 ## Transition log
 | When | From | To | Owner | Evidence |

@@ -1,0 +1,21 @@
+{
+  "argv": [
+    "/home/user/claude30/.agent-pipeline/logs/T-013/tester-4/run_hosted_script.py",
+    "/home/user/claude30/.agent-pipeline/logs/T-013/tester-1/scripts/hosted_timing.py",
+    "--base-url",
+    "https://139-59-189-18.sslip.io",
+    "--mode",
+    "baseline",
+    "--rounds",
+    "10",
+    "--helper-phone",
+    "+254799200101",
+    "--signin-phone",
+    "+254799320001",
+    "--out",
+    "/home/user/claude30/.agent-pipeline/logs/T-013/tester-6/baseline_run2.json"
+  ],
+  "utc_start": "2026-12-05T17:41:46.825Z",
+  "utc_end": "2026-12-05T17:42:13.215Z",
+  "exit_code": 0
+}

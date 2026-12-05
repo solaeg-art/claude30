@@ -1,0 +1,19 @@
+{
+  "argv": [
+    "/home/user/claude30/.agent-pipeline/logs/T-013/tester-4/run_hosted_script.py",
+    "/home/user/claude30/.agent-pipeline/logs/T-013/tester-1/scripts/hosted_load.py",
+    "--base-url",
+    "https://139-59-189-18.sslip.io",
+    "--mode",
+    "compare",
+    "--compare-with",
+    "/home/user/claude30/.agent-pipeline/logs/T-013/tester-6/load_sequential.json",
+    "--current",
+    "/home/user/claude30/.agent-pipeline/logs/T-013/tester-6/load_concurrent.json",
+    "--out",
+    "/home/user/claude30/.agent-pipeline/logs/T-013/tester-6/load_compare.json"
+  ],
+  "utc_start": "2026-12-05T18:15:48.031Z",
+  "utc_end": "2026-12-05T18:15:48.144Z",
+  "exit_code": 0
+}

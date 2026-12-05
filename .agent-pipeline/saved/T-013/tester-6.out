@@ -1,0 +1,14 @@
+oc.sh: agent=tester model=opencode-go/deepseek-v4.1-flash ceiling=2400s idle=600s server=http://localhost:4096 session=new auto=0
+oc.sh: session=ses_db8bb3cdeffe2JaLOSPaX0MDmz
+
+oc.sh: ABORTED — the run hit the absolute 2400s ceiling while still active (agent=tester model=opencode-go/deepseek-v4.1-flash)
+
+  Requested interruption of server-side session ses_db8bb3cdeffe2JaLOSPaX0MDmz. Confirm the turn stopped before retrying.
+
+  If the job is legitimately this long, raise OC_TIMEOUT (seconds) for
+  this dispatch. Inspect runtime/API health as well: a ceiling hit alone does
+  not prove productive work or a successful cancellation.
+
+  Reproduce interactively to watch it run:
+    opencode run --attach http://localhost:4096 --agent tester --model opencode-go/deepseek-v4.1-flash "<prompt>"
+

@@ -1,0 +1,316 @@
+{
+  "mode": "baseline",
+  "base_url": "https://139-59-189-18.sslip.io",
+  "signin_phone": "+254799320001",
+  "helper_phone": "+254799200101",
+  "helper_signin": {
+    "status": 400,
+    "path": "/signin/code/"
+  },
+  "order_path": "",
+  "rounds": 10,
+  "sets": [
+    [
+      {
+        "method": "GET",
+        "path": "/signin/",
+        "status": 200,
+        "elapsed_s": 0.532,
+        "content_encoding": "gzip",
+        "url": "https://139-59-189-18.sslip.io/signin/",
+        "error": null
+      },
+      {
+        "method": "POST",
+        "path": "/signin/",
+        "status": 200,
+        "elapsed_s": 0.714,
+        "content_encoding": "gzip",
+        "url": "https://139-59-189-18.sslip.io/signin/",
+        "error": null
+      },
+      {
+        "method": "GET",
+        "path": "/orders/",
+        "status": 200,
+        "elapsed_s": 0.906,
+        "content_encoding": "gzip",
+        "url": "https://139-59-189-18.sslip.io/orders/",
+        "error": null
+      }
+    ],
+    [
+      {
+        "method": "GET",
+        "path": "/signin/",
+        "status": 200,
+        "elapsed_s": 0.363,
+        "content_encoding": "gzip",
+        "url": "https://139-59-189-18.sslip.io/signin/",
+        "error": null
+      },
+      {
+        "method": "POST",
+        "path": "/signin/",
+        "status": 200,
+        "elapsed_s": 0.981,
+        "content_encoding": "gzip",
+        "url": "https://139-59-189-18.sslip.io/signin/",
+        "error": null
+      },
+      {
+        "method": "GET",
+        "path": "/orders/",
+        "status": 200,
+        "elapsed_s": 0.694,
+        "content_encoding": "gzip",
+        "url": "https://139-59-189-18.sslip.io/orders/",
+        "error": null
+      }
+    ],
+    [
+      {
+        "method": "GET",
+        "path": "/signin/",
+        "status": 200,
+        "elapsed_s": 0.352,
+        "content_encoding": "gzip",
+        "url": "https://139-59-189-18.sslip.io/signin/",
+        "error": null
+      },
+      {
+        "method": "POST",
+        "path": "/signin/",
+        "status": 200,
+        "elapsed_s": 0.704,
+        "content_encoding": "gzip",
+        "url": "https://139-59-189-18.sslip.io/signin/",
+        "error": null
+      },
+      {
+        "method": "GET",
+        "path": "/orders/",
+        "status": 200,
+        "elapsed_s": 0.693,
+        "content_encoding": "gzip",
+        "url": "https://139-59-189-18.sslip.io/orders/",
+        "error": null
+      }
+    ],
+    [
+      {
+        "method": "GET",
+        "path": "/signin/",
+        "status": 200,
+        "elapsed_s": 0.369,
+        "content_encoding": "gzip",
+        "url": "https://139-59-189-18.sslip.io/signin/",
+        "error": null
+      },
+      {
+        "method": "POST",
+        "path": "/signin/",
+        "status": 200,
+        "elapsed_s": 0.703,
+        "content_encoding": "gzip",
+        "url": "https://139-59-189-18.sslip.io/signin/",
+        "error": null
+      },
+      {
+        "method": "GET",
+        "path": "/orders/",
+        "status": 200,
+        "elapsed_s": 0.787,
+        "content_encoding": "gzip",
+        "url": "https://139-59-189-18.sslip.io/orders/",
+        "error": null
+      }
+    ],
+    [
+      {
+        "method": "GET",
+        "path": "/signin/",
+        "status": 200,
+        "elapsed_s": 0.375,
+        "content_encoding": "gzip",
+        "url": "https://139-59-189-18.sslip.io/signin/",
+        "error": null
+      },
+      {
+        "method": "POST",
+        "path": "/signin/",
+        "status": 200,
+        "elapsed_s": 0.777,
+        "content_encoding": "gzip",
+        "url": "https://139-59-189-18.sslip.io/signin/",
+        "error": null
+      },
+      {
+        "method": "GET",
+        "path": "/orders/",
+        "status": 200,
+        "elapsed_s": 0.809,
+        "content_encoding": "gzip",
+        "url": "https://139-59-189-18.sslip.io/orders/",
+        "error": null
+      }
+    ],
+    [
+      {
+        "method": "GET",
+        "path": "/signin/",
+        "status": 200,
+        "elapsed_s": 0.358,
+        "content_encoding": "gzip",
+        "url": "https://139-59-189-18.sslip.io/signin/",
+        "error": null
+      },
+      {
+        "method": "POST",
+        "path": "/signin/",
+        "status": 200,
+        "elapsed_s": 0.779,
+        "content_encoding": "gzip",
+        "url": "https://139-59-189-18.sslip.io/signin/",
+        "error": null
+      },
+      {
+        "method": "GET",
+        "path": "/orders/",
+        "status": 200,
+        "elapsed_s": 0.714,
+        "content_encoding": "gzip",
+        "url": "https://139-59-189-18.sslip.io/orders/",
+        "error": null
+      }
+    ],
+    [
+      {
+        "method": "GET",
+        "path": "/signin/",
+        "status": 200,
+        "elapsed_s": 0.352,
+        "content_encoding": "gzip",
+        "url": "https://139-59-189-18.sslip.io/signin/",
+        "error": null
+      },
+      {
+        "method": "POST",
+        "path": "/signin/",
+        "status": 200,
+        "elapsed_s": 0.687,
+        "content_encoding": "gzip",
+        "url": "https://139-59-189-18.sslip.io/signin/",
+        "error": null
+      },
+      {
+        "method": "GET",
+        "path": "/orders/",
+        "status": 200,
+        "elapsed_s": 0.698,
+        "content_encoding": "gzip",
+        "url": "https://139-59-189-18.sslip.io/orders/",
+        "error": null
+      }
+    ],
+    [
+      {
+        "method": "GET",
+        "path": "/signin/",
+        "status": 200,
+        "elapsed_s": 0.349,
+        "content_encoding": "gzip",
+        "url": "https://139-59-189-18.sslip.io/signin/",
+        "error": null
+      },
+      {
+        "method": "POST",
+        "path": "/signin/",
+        "status": 200,
+        "elapsed_s": 0.732,
+        "content_encoding": "gzip",
+        "url": "https://139-59-189-18.sslip.io/signin/",
+        "error": null
+      },
+      {
+        "method": "GET",
+        "path": "/orders/",
+        "status": 200,
+        "elapsed_s": 0.832,
+        "content_encoding": "gzip",
+        "url": "https://139-59-189-18.sslip.io/orders/",
+        "error": null
+      }
+    ],
+    [
+      {
+        "method": "GET",
+        "path": "/signin/",
+        "status": 200,
+        "elapsed_s": 0.352,
+        "content_encoding": "gzip",
+        "url": "https://139-59-189-18.sslip.io/signin/",
+        "error": null
+      },
+      {
+        "method": "POST",
+        "path": "/signin/",
+        "status": 200,
+        "elapsed_s": 0.752,
+        "content_encoding": "gzip",
+        "url": "https://139-59-189-18.sslip.io/signin/",
+        "error": null
+      },
+      {
+        "method": "GET",
+        "path": "/orders/",
+        "status": 200,
+        "elapsed_s": 0.698,
+        "content_encoding": "gzip",
+        "url": "https://139-59-189-18.sslip.io/orders/",
+        "error": null
+      }
+    ],
+    [
+      {
+        "method": "GET",
+        "path": "/signin/",
+        "status": 200,
+        "elapsed_s": 0.346,
+        "content_encoding": "gzip",
+        "url": "https://139-59-189-18.sslip.io/signin/",
+        "error": null
+      },
+      {
+        "method": "POST",
+        "path": "/signin/",
+        "status": 200,
+        "elapsed_s": 0.689,
+        "content_encoding": "gzip",
+        "url": "https://139-59-189-18.sslip.io/signin/",
+        "error": null
+      },
+      {
+        "method": "GET",
+        "path": "/orders/",
+        "status": 200,
+        "elapsed_s": 0.691,
+        "content_encoding": "gzip",
+        "url": "https://139-59-189-18.sslip.io/orders/",
+        "error": null
+      }
+    ]
+  ],
+  "summary": {
+    "requests": 30,
+    "max_s": 0.981,
+    "median_s": 0.696
+  },
+  "checks": {
+    "all_statuses_normal": true,
+    "every_time_under_2s": true,
+    "order_page_timed": false,
+    "helper_signed_in": false
+  },
+  "pass": false
+}

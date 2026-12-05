@@ -142,7 +142,17 @@ Cost per delivered photo, assuming ~3 tries: about KES 15-25 in AI cost plus a 1
 Q-001 answered by owner (2026-12-05): "No contacts yet". Owner chose the 90-day
 test below over the 14-day test ("correct, b"). Assumption A-001 records what it tests.
 
-## 8. 90-day validation test (owner's choice, starting from zero contacts)
+## Owner decision (2026-12-05), replaces the test below
+
+Owner: "no i miss understand the 14 days test. i need to build the app without
+validating the market i will market it once its live and take the risk", then
+"A, build directly". So: no validation test; build the MVP in section 3 directly
+with `/feature`, one piece at a time. The owner accepts the market risk (A-001 stays
+untested until after launch). The discovery gates stop here, because the MVP has
+sensitive triggers (phone login, payments, customer photos) and sensitive handoff
+is fail-closed in this release. The 90-day plan below is kept for reference only.
+
+## 8. 90-day validation test (NOT chosen, reference only)
 
 Rule for all 90 days: **no app is built.** You make the staged photos yourself with an
 existing AI tool (about $20-40/month) and deliver them by WhatsApp. Use only photos you

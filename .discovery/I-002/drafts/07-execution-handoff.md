@@ -8,18 +8,22 @@
 > makes them contractual. The execution planner owns file scope and
 > estimates. Each task has 1 to 7 acceptance criteria.
 >
-> Sensitive profile, `sensitive_workflows=fail-closed`: this packet can be
-> written, frozen and reviewed, but it cannot be authorized for handoff to
-> the building team until the project enables sensitive work (MANIFEST.md
-> "Profile"; `pex.config`).
+> Sensitive profile: the project now enables sensitive work
+> (`.discovery/pex.config` `sensitive_workflows=enabled`, komy, commit
+> 2aa7731, recorded in MANIFEST.md "Latest-handoff"), so this packet can be
+> frozen, reviewed and, once komy approves it, authorized for handoff.
 >
 > Refresh of handoff v003 (sha256:3ff52c7c39f1ef8c021737e4cf930140669455a11adf01c280e94d335d474766)
 > for repository drift: platform main moved from caa931d8 to 8888047 when
-> I-001's SLICE-001 (the Learn add-on) was merged. The drift is assessed in
-> "Drift assessment" below as packet-only. The only other content changes
-> settle readiness-003 F-011 and F-012 (TASK-001 AC4, AC5, Delegated-choices,
-> Documentation, S1, S10) and add the Learn reader pages, now on main, to the
-> threaded run (TASK-001 AC4).
+> I-001's SLICE-001 (the Learn add-on) was merged, and then to 3d70a84 when
+> the separate sign-in fix (Q-093 A; building-team task T-011, pull request
+> 11) was merged. Komy chose to wait for the fix before freezing (Q-094,
+> "Sign-in fix first"). Both drifts are assessed below as packet-only. Other
+> content changes: readiness-003 F-011 and F-012 settled (TASK-001 AC4, AC5,
+> Delegated-choices, Documentation, S1, S10); the Learn reader pages, now on
+> main, added to the threaded run (TASK-001 AC4); the Q-093 A precondition
+> recorded as met at Base-sha (Task order, S7, S10, TASK-001); T-011
+> reviewer notes carried as notes ("Notes from the sign-in fix (T-011)").
 
 ## Packet
 Initiative: I-002
@@ -29,26 +33,28 @@ Delivery-baseline: v002 sha256:53f084194fca5a9c2f6d69aa05edfe3073753af087beabf0c
 Slice: SLICE-001
 Repository: /home/user/nakuru-poultry-platform
 Target-branch: main
-Base-sha: 8888047de0ed579b11f8f6a7bdef2a6cff67ca4f
+Base-sha: 3d70a84c1dfb80278ca5a67ac576834a3b9ff460
 Clean-tree-policy: Execution starts from a clean working tree checked out at Base-sha, which is main both in the clone (local main, checked out, HEAD) and on the remote (origin refs/heads/main, read with git ls-remote); work happens on new branches from that commit. Anything merged back to main adds new files only. Any spike-only build put on the hosted test copy for TASK-002 is never merged to main (Q-089 A). The branch ccr-647dda21-ltic1h (315ec4d, runbook text only) is not the base and is not merged by this work. For the toolkit's drift check to pass, the clone at Repository must have HEAD at Base-sha when the packet enters readiness review and when it is exported (see "Repository and base").
-Prohibited-paths: changes to, renaming or deletion of any file that exists at Base-sha, on any branch or copy, including the never-merged spike branch used for TASK-002. New files may be added only: for anything merged to main, for the number reader, its sentence set, new tests and evidence; on the never-merged spike branch, also for the spike-only start configuration, waiting address and stand-in described in "Waiting address on the hosted test copy". Named so there is no doubt: deploy/ (deploy/server/compose.yaml with its gunicorn command, Caddyfile, setup.sh, update.sh, initdb/, inventory.example.json); every file under tests/ at Base-sha, including tests/test_server_deploy_files.py, conftest.py, factories.py and the eleven tests/test_content_*.py files I-001 merged; I-001's Learn code and pages (apps/content/, templates/content/) and the shared files it changed (templates/web/landing.html, templates/web/_nav.html, templates/web/_styles.html); apps/core/codes.py (the separate sign-in fix under Q-093 A changes it, never this slice); .github/workflows/; requirements.txt, Dockerfile and pyproject.toml; everything under config/ (config/settings/, config/urls.py, config/urls_hosted_staging.py, config/wsgi.py); apps/web/urls.py; apps/core/buildchecks.py; every existing migration. On the hosted test copy, the server-side settings file (app.env, the one setup.sh writes and git never holds) may receive new entries only, for the duration of the measurement only: the web process's thread and timeout values, and the waiting-address switch with its secret (see "Waiting address on the hosted test copy"); no existing entry is changed or removed, DJANGO_SETTINGS_MODULE included. Everything is removed at put-back (TASK-002 AC6).
+Prohibited-paths: changes to, renaming or deletion of any file that exists at Base-sha, on any branch or copy, including the never-merged spike branch used for TASK-002. New files may be added only: for anything merged to main, for the number reader, its sentence set, new tests and evidence; on the never-merged spike branch, also for the spike-only start configuration, waiting address and stand-in described in "Waiting address on the hosted test copy". Named so there is no doubt: deploy/ (deploy/server/compose.yaml with its gunicorn command, Caddyfile, setup.sh, update.sh, initdb/, inventory.example.json); every file under tests/ at Base-sha, including tests/test_server_deploy_files.py, conftest.py, factories.py, the eleven tests/test_content_*.py files I-001 merged and tests/test_codes_concurrency.py, merged with the sign-in fix; I-001's Learn code and pages (apps/content/, templates/content/) and the shared files it changed (templates/web/landing.html, templates/web/_nav.html, templates/web/_styles.html); apps/core/codes.py (changed only by the separate sign-in fix under Q-093 A, merged before Base-sha in 3d70a84; this slice never changes it); .github/workflows/; requirements.txt, Dockerfile and pyproject.toml; everything under config/ (config/settings/, config/urls.py, config/urls_hosted_staging.py, config/wsgi.py); apps/web/urls.py; apps/core/buildchecks.py; every existing migration. On the hosted test copy, the server-side settings file (app.env, the one setup.sh writes and git never holds) may receive new entries only, for the duration of the measurement only: the web process's thread and timeout values, and the waiting-address switch with its secret (see "Waiting address on the hosted test copy"); no existing entry is changed or removed, DJANGO_SETTINGS_MODULE included. Everything is removed at put-back (TASK-002 AC6).
 Agent-toolkit-version: v1.0.2
 Agent-toolkit-commit: 2db06e7f2ed25721f86de3aa95561f166d9c67c8
-Build-test-constraints: Django 5.2 on Python 3.12, PostgreSQL 16 and gunicorn as pinned in requirements.txt at Base-sha; the build is the existing CI workflow (python -m pytest --create-db with the throwaway CI roles and synthetic data); every test and build check present at Base-sha must pass unchanged (CON-001, VER-013). The design states that VER-013 compares with caa931d8 and that I-001's merged tests are treated as unchangeable too (design v002 "Base for existing tests unchanged", ADR-015, RISK-207); Base-sha holds every test file of caa931d8 byte-identical plus I-001's eleven new test files, so comparing over the test ids at Base-sha covers both; no new runtime or test dependency (the design chose own code for the number reader, not a library); no Anthropic key, no AI key and no outbound call on any copy, in any test or in the spike (CON-004, RISK-208, VER-205); no real names, phone numbers, plan texts or personal data anywhere: tests, fixtures, sentences, evidence, the hosted test copy (CON-004 and the data handling policy); no SMS-provider, payment, credit-bureau or messaging-app integration (CON-002); no planner page, route, link, tab, table, migration or database on any copy (delivery v002 SLICE-001), except the one temporary, test-only waiting address Q-089 A allows on the hosted test copy; secrets of the hosted test copy (its settings files, tokens in addresses, the test-phones password, komy's authenticator link) never appear in evidence or model context and are written as [REDACTED:secrets]
+Build-test-constraints: Django 5.2 on Python 3.12, PostgreSQL 16 and gunicorn as pinned in requirements.txt at Base-sha; the build is the existing CI workflow (python -m pytest --create-db with the throwaway CI roles and synthetic data); every test and build check present at Base-sha must pass unchanged (CON-001, VER-013). The design states that VER-013 compares with caa931d8 and that I-001's merged tests are treated as unchangeable too (design v002 "Base for existing tests unchanged", ADR-015, RISK-207); Base-sha holds every test file of caa931d8 byte-identical plus I-001's eleven new test files and the sign-in fix's new tests/test_codes_concurrency.py (50 files under tests/; 441 tests collected, 375 from 8888047 plus 66 new, all passing per T-011's tester run and main CI after the merge), so comparing over the test ids at Base-sha covers all of them; no new runtime or test dependency (the design chose own code for the number reader, not a library); no Anthropic key, no AI key and no outbound call on any copy, in any test or in the spike (CON-004, RISK-208, VER-205); no real names, phone numbers, plan texts or personal data anywhere: tests, fixtures, sentences, evidence, the hosted test copy (CON-004 and the data handling policy); no SMS-provider, payment, credit-bureau or messaging-app integration (CON-002); no planner page, route, link, tab, table, migration or database on any copy (delivery v002 SLICE-001), except the one temporary, test-only waiting address Q-089 A allows on the hosted test copy; secrets of the hosted test copy (its settings files, tokens in addresses, the test-phones password, komy's authenticator link) never appear in evidence or model context and are written as [REDACTED:secrets]
 Handoff-consumption: git-reference
 
 ## Repository and base
-Read on 2026-12-04 with read-only commands in /home/user/nakuru-poultry-platform.
+Read on 2026-12-05 with read-only commands in /home/user/nakuru-poultry-platform.
 
 | Ref | Commit | Relation to Base-sha |
 | --- | --- | --- |
-| Remote main (git ls-remote origin, at writing time) | 8888047de0ed579b11f8f6a7bdef2a6cff67ca4f | Equal: no drift on the target branch |
-| Remote HEAD (same call) | 8888047de0ed579b11f8f6a7bdef2a6cff67ca4f | Equal |
-| Clone HEAD (`.git/HEAD` is `ref: refs/heads/main`; working tree clean) | 8888047de0ed579b11f8f6a7bdef2a6cff67ca4f | Equal |
-| Clone's local main and origin/main refs | 8888047de0ed579b11f8f6a7bdef2a6cff67ca4f | Equal |
-| Previous base (handoff v003) | caa931d839459d1e98657627053669b0752766c0 | Ancestor of Base-sha (git merge-base --is-ancestor); changes assessed in "Drift assessment" |
+| Remote main (git ls-remote origin, at writing time) | 3d70a84c1dfb80278ca5a67ac576834a3b9ff460 | Equal: no drift on the target branch |
+| Remote HEAD (same call) | 3d70a84c1dfb80278ca5a67ac576834a3b9ff460 | Equal |
+| Clone HEAD (`git symbolic-ref HEAD` is `refs/heads/main`; working tree clean) | 3d70a84c1dfb80278ca5a67ac576834a3b9ff460 | Equal |
+| Clone's local main and origin/main refs | 3d70a84c1dfb80278ca5a67ac576834a3b9ff460 | Equal |
+| Previous draft base (this refresh's first pass) | 8888047de0ed579b11f8f6a7bdef2a6cff67ca4f | Ancestor of Base-sha (git merge-base --is-ancestor); changes assessed in "Drift assessment (8888047 -> 3d70a84)" |
+| Previous frozen base (handoff v003) | caa931d839459d1e98657627053669b0752766c0 | Ancestor of Base-sha; changes assessed in both drift sections |
 | Branch ccr-647dda21-ltic1h (remote) | 315ec4d183cbc7462bb1879853dd63a9d5f98ce9 | Not in Base-sha's history; one commit after caa931d8, runbook text only; assessed packet-only before (I-001 Gate 5, I-002 delivery map "Repository drift"); not the base and not merged by this work |
 | refs/pull/1/head to refs/pull/10/head (remote) | 12638bd, c27e43b, 3d34ae6, 1cd6840, c687b9e, 1658679, 9d4480b, 9f7a07a, e0fee58, 6eb7f20 | Every one already inside Base-sha's history: no drift |
+| refs/pull/11/head and branch t-011-signin-race (remote) | 115616be653f438dc7445cef30c828314a5f6744 | The sign-in fix commit; parent of the merge commit 3d70a84, so inside Base-sha's history |
 | I-001 task branches t-001 to t-010 (local; t-003, t-009, t-010 also remote) | their heads are the pull-request heads above | Already inside Base-sha's history |
 
 Address used and why (as I-001's packet did): the packet's `Repository` is
@@ -67,27 +73,38 @@ existing sign-in race in apps/core/codes.py (see "Approvals and
 residual-risk acceptance") is fixed first, as a small separate platform fix
 by the building team with its own test, and that fix is merged to main
 before SLICE-001 executes. The fix is not part of this packet; this packet
-does not describe how it is made and does not know its commit.
+does not describe how it is made.
 
-Status at Base-sha (checked read-only, not assumed): **still outstanding.**
-apps/core/codes.py at 8888047 is byte-identical to caa931d8 (`git diff
-caa931d8 8888047 -- apps/core` is empty; the file's only commit is the
-platform scaffold 7ccdf2f); `check()` still reads the attempt count, adds 1
-and saves it with no lock. No branch or pull request on origin carries a
-change to it. So Base-sha 8888047 does not contain the fix, and this
-packet is not executed at it: no task of SLICE-001 starts (S10). Once the
-fix is on main, main moves again and the drift rule applies again (S7): the
-slicer lists the changed paths between 8888047 and the new main, assesses
-them, and, if the refresh is packet-only, the packet is refreshed on the new
-main commit as its new Base-sha (new frozen handoff candidate, a new
-readiness review and re-authorization, as the rules require). If the
-changed paths touch more than the sign-in check and its new test, or touch
-an approved outcome, constraint or interface, the slicer reports them as
-material for the lead. The SHA is never substituted silently. After that
-refresh, "Base-sha" in every criterion means the new commit, which includes
-the fix.
+Status at Base-sha (checked read-only, not assumed): **met.** The fix was
+made as building-team task T-011 (record `.agent-pipeline/tasks/T-011.md`,
+status done) and merged by pull request solaeg-art/kenya-poultry#11 as merge
+commit 3d70a84c1dfb80278ca5a67ac576834a3b9ff460 (fix commit 115616b), which
+is Base-sha; main CI passed on the merge (T-011 Decisions log, 2026-12-05).
+Evidence recorded in T-011 (tester run 1 and review pass 1, verdict PASS):
+- the change is apps/core/codes.py only, plus the new test file
+  tests/test_codes_concurrency.py (`git diff --name-status 8888047 3d70a84`,
+  read here: `M apps/core/codes.py`, `A tests/test_codes_concurrency.py`);
+  `check()` now runs inside one database transaction and reads the code row
+  with a row lock, so simultaneous checks of one code take turns; `issue`,
+  `MAX_ATTEMPTS = 5`, the 15-minute life and the callers are unchanged;
+- the new tests fail on the old code and pass on the fix: on the old
+  codes.py the exact-count test (4 simultaneous wrong codes, stored count
+  must be 4) failed 20 of 20 (stored 1 or 2) and the limit test (12
+  simultaneous wrong codes, at most 5 may be answered "wrong") failed 20 of
+  20 (all 12 answered "wrong"); on the fix all 66 tests in the file passed
+  (6 one-at-a-time cases plus 20 repeats each of the exact-count, limit and
+  correct-code-used-once tests);
+- the full suite passed with the fix: 441 tests collected and passed (375
+  present at 8888047 plus the 66 new), zero failures.
 
-I-001's SLICE-001 is now merged (pull requests 2 to 10, I-001 tasks T-001 to
+This is the fix this packet waited for: no more refresh is needed for it.
+"Base-sha" in every criterion means 3d70a84, which includes the fix. The
+T-011 tests ran codes.check directly in the test process, with the fast
+test password hasher; they do not replace TASK-001 AC5, which checks the
+limit through the sign-in pages on a running copy, threaded and not (see
+"Notes from the sign-in fix (T-011)").
+
+I-001's SLICE-001 is merged too (pull requests 2 to 10, I-001 tasks T-001 to
 T-010): main at Base-sha holds the Learn pages, komy's content back office
 and their tests. Any further merge to main before this packet is executed
 moves main again and stop condition S7 applies.
@@ -135,6 +152,88 @@ bear on the later slice that adds the "Farm planner" link and tab (RISK-207;
 ADR-015's width check; delivery v002 SLICE-002 packet-watch), whose packet
 should read them at its own base.
 
+## Drift assessment (8888047 -> 3d70a84)
+`pex.sh check-drift I-002` (read-only, 2026-12-05) reported DRIFT: HEAD
+3d70a84 differs from the frozen handoff v003's Base-sha caa931d8 (the check
+compares with the last frozen packet, not with this draft). It listed 41
+changed paths: the 39 assessed above plus apps/core/codes.py and
+tests/test_codes_concurrency.py. `git diff --name-status 8888047 3d70a84`
+lists exactly those two; `git log 8888047..3d70a84` shows only 115616b
+("T-011: sign-in code 5-try limit holds under simultaneous tries") and its
+merge 3d70a84 (pull request 11).
+
+| Path | Kind | Bearing on I-002 |
+| --- | --- | --- |
+| apps/core/codes.py | modified (+26/-15: `check()` wrapped in one transaction, code row read with a row lock; docstring) | This is the change Q-093 A asked for and this packet waited for (precondition in "Repository and base"; S10; TASK-001 AC5). It is a prohibited path for SLICE-001 and stays one. No I-002 outcome, constraint or interface is defined on it; MAX_ATTEMPTS, the 15-minute life, `issue`, the result values and the callers' messages are unchanged (T-011 review pass 1, AC1), so every AC5 oracle (code deleted after the fifth wrong try, right code refused, stored count of wrong tries) reads the same as before, now on fixed code |
+| tests/test_codes_concurrency.py | added (180 lines, 66 tests) | The fix's own test. It becomes an existing test for this packet: prohibited path, part of TASK-001 AC1's Base-sha test ids, unchanged (CON-001). It starts threads on separate database connections that call codes.check directly; this changes the statement in TASK-001 that no existing test starts threads (corrected there); it is still not a test of the web process under threads |
+
+Not changed between the two commits: everything else, including deploy/,
+config/, .github/, requirements.txt, Dockerfile, pyproject.toml, apps/ apart
+from apps/core/codes.py, templates/, and every one of the 49 test files
+present at 8888047.
+
+Verdict: **packet-only.** The two changed paths are exactly the sign-in
+check and its new test, as the earlier draft required for a packet-only
+refresh; they touch no approved I-002 outcome, constraint or interface, and
+they settle the Q-093 A precondition. Changes made in this packet because
+of the drift: Base-sha and the "Repository and base" table; the
+precondition marked met; Task order, S7 and S10 no longer wait for the fix;
+TASK-001 AC5 reads "Base-sha" as the fixed code; the existing-test counts
+and prohibited paths include tests/test_codes_concurrency.py; TASK-001's
+statements about threads in the existing suite corrected; T-011's reviewer
+notes carried as notes below.
+
+### Notes from the sign-in fix (T-011)
+Carried from T-011 review pass 1 for the building team's planner and
+tester. They are notes, not new scope: no criterion, stop condition or
+delegated choice changes because of them, and none threatens a packet
+criterion, for the reasons given.
+
+- F-2 (minor), the password check runs while the code row is locked. In
+  `check()` the code's hash is verified inside the locked transaction.
+  With Django's default PBKDF2 password hasher (every settings module except
+  the test settings, which use a fast MD5 hasher), simultaneous checks of
+  one code take turns at about one hash each, each holding a request thread
+  and a database connection while it waits, and PostgreSQL's default lock
+  and statement timeouts are off, so nothing cuts the wait short. Bearing:
+  TASK-001 AC5 configuration (iii) sends 20 codes at once for one code on
+  the threaded copy during the AC4 run, so for a few seconds a burst can
+  fill some or all of the 16 request slots and AC4 requests can wait. This
+  threatens no criterion: AC4 and AC5 judge statuses, error lines and code
+  state, not speed; the longest wait is about 20 hash checks, far below the
+  120-second worker timeout of ADR-006; and a server error, worker timeout
+  or status difference that does appear is still judged exactly as AC4,
+  AC5, S1 and S10 say. TASK-002's timed requests send no sign-in code (only
+  GET /signin/ and the phone step), so F-2 does not enter its 2-second
+  measurement. Practical points within existing delegated choices: the
+  tester records which settings module, and so which password hasher, the
+  local copy runs (with the test settings F-2 does not show at all); and
+  the request scripts' own client timeouts are set long enough (at least
+  the chosen worker timeout) that a client giving up is not mistaken for a
+  status difference. Fixing F-2 (verify before locking, or a lock timeout)
+  is a platform change outside this slice; it is not needed for SLICE-001.
+- Finding for docs, `codes.issue` is not atomic: it deletes and creates in
+  two separate steps, so two simultaneous issues for one account and
+  purpose could leave two live codes, of which `check` consumes only one.
+  Bearing: none on a criterion. At Base-sha `issue` is called only by the
+  SMS worker while sending a queued code message (apps/sms/outbox.py), one
+  message at a time; TASK-001 AC5 uses one fresh account and one issued code
+  per burst with no code send waiting at its start (its isolation rule), so
+  two live codes cannot arise there. In AC4, where sign-in steps for one
+  made-up account may repeat, a wrong code and a missing code get the same
+  answer at Base-sha (status 400, "The code is wrong or has expired. Ask for
+  a new code."), so a second live code could not change a status AC4
+  compares.
+- Finding for docs, lock order: the SMS worker locks the outbox row and
+  then, through `issue`, the code row; no path locks a code row before an
+  outbox row, so there is no deadlock today. Bearing: none on a criterion.
+  During AC4 the worker's `issue` for an account can wait briefly behind a
+  check holding that account's code row (F-2); TASK-001 AC3 and TASK-002
+  AC4 only require that the worker keeps running its job loop. SLICE-001
+  adds no code that takes either lock. For the lead (not this slice): later
+  planner slices that touch sign-in or the send queue should keep this
+  order; their packets should read it at their own base.
+
 ## Blocking questions
 none
 
@@ -147,7 +246,8 @@ none
 - Q-085, Q-087 and Q-088 (answered A) do not apply to this slice: they bind SLICE-006, SLICE-007 and the SLICE-004 packet. ADR-015's reopen (Q-088) is not needed here, because this slice edits no shared file.
 - Q-025 (non-blocking, open): how long a farmer may wait for a plan. Not settled here; the 60-second stand-in delay is VER-202's test condition, not a target.
 - Q-090 (answered yes; receipt user-turn:2026-12-02/Q-089 A, Q-090 yes): komy, or a Swahili speaker he trusts, reads about 20 of the Swahili sentences before SPIKE-002's result counts. TASK-003's evidence records the reading (who read, which sentences, and any sentence found unnatural, with what was done about it); until it is recorded, the SPIKE-002 result is not used.
-- Q-093 (answered A, blocking until answered; receipt user-turn:2026-12-02/Q-093 A, push): the existing sign-in race is fixed first by a separate platform fix with its own test, and SLICE-001 runs against the fixed code (precondition in "Repository and base"; TASK-001 AC5). At Base-sha 8888047 the fix is not yet merged; this packet therefore still waits for it and for one more refresh (S7, S10).
+- Q-093 (answered A, blocking until answered; receipt user-turn:2026-12-02/Q-093 A, push): the existing sign-in race is fixed first by a separate platform fix with its own test, and SLICE-001 runs against the fixed code (precondition in "Repository and base"; TASK-001 AC5). Met: the fix (T-011) is merged as Base-sha 3d70a84, with its tests shown to fail on the old code and pass on the fix, and the full suite of 441 passing.
+- Q-094 (answered "Sign-in fix first"; receipt user-turn:2026-12-04/Sign-in fix first (Recommended)): the refreshed packet is frozen only after the sign-in fix merges, to avoid a second drift refresh. The fix is now merged, and this packet is cut on it.
 - Coverage of the sentence set: TASK-003 AC1 requires every kind of number listed in requirements v012 "Kinds of number in a plan" in both languages (sizes with units and "by", counts, ages and periods, step numbers, ranges, figures with thousands separators, Swahili large-number words such as "laki" and "elfu", decimals and fractions). What remains is that Claude may write a number in a form or spelling the set does not contain. The reader may not recognise it; a number it does not recognise is not compared, so a wrong number in that form could reach the farmer. That is RISK-003 (the AI text contains an invented number) and bears on NFR-006's rule that 100 percent of bad texts are withheld; it is tested later by the NFR-006 test set (VER-023, SLICE-002 and SLICE-007), whose bad texts carry numbers in words and mixed forms in both languages. It falls within RISK-003's statement, which komy accepted as risk-owner (MANIFEST.md "Risks"). It is not a RISK-012 matter (RISK-012 is the check blocking too many good plans) and it is not a new risk.
 - Network time on the hosted test: the 2-second limit is measured from a client outside the server, so internet delay counts toward it. Each measurement attempt records a no-load baseline right before its loaded run; if the baseline alone is over 2 seconds, that attempt is invalid, not a "no". A single slow loaded request is handled by TASK-002's attempt rule (in its Constraints), which never relaxes the 2-second limit (VER-202).
 
@@ -162,7 +262,7 @@ Residual risks accepted by komy as risk-owner (MANIFEST.md "Risks"), linked to t
 
 One further residual exposure is named here, with komy (risk-owner) as its acceptance owner. While the waiting address is switched on during TASK-002 (only for the measurement, on the hosted test copy only, which holds made-up data only), it is reachable from the internet. This packet reduces it: the address answers only requests that carry the secret set with its switch in the copy's server-side settings file (never written in evidence); every other request gets the same answer as an unknown address (TASK-002 AC3), and the address is gone after put-back (TASK-002 AC6). What remains is that someone who has the secret, or a fault in the stand-in, could fill request slots on the test copy for that time. That would skew or invalidate the measurement (an invalid attempt under TASK-002's attempt rule, S8); it cannot reach real data, production or main. RISK-203 and RISK-208 do not cover it. Q-091 (answered B by komy as risk-owner; receipt user-turn:2026-12-02/Q-091 B, push): no separate risk entry is needed; the protection is enough (the address answers only requests carrying a secret kept on the test server, the copy holds made-up data only, and the address is removed when the copy is put back). This packet therefore introduces no new RISK entry. Execution never accepts a risk.
 
-Existing platform defect, named for its owner (readiness-002 F-010): the sign-in code check in apps/core/codes.py at caa931d8, unchanged at 8888047, reads a code's attempt count, adds 1 and saves it with no lock (MAX_ATTEMPTS = 5), and its caller adds none. Wrong codes sent at the same moment can therefore be miscounted, so the 5-try limit can be beaten; this is so today with 2 workers and would be much worse with threads. Owner: komy (architect and risk-owner). Under Q-093 A (receipt user-turn:2026-12-02/Q-093 A, push) it is fixed before SLICE-001 executes, as a small separate platform fix by the building team with its own test. That fix is not part of SLICE-001 or of this packet (precondition in "Repository and base"); until it is merged, the weakness exists on main and on every copy.
+Existing platform defect, named for its owner (readiness-002 F-010), now fixed: the sign-in code check in apps/core/codes.py at caa931d8, unchanged at 8888047, read a code's attempt count, added 1 and saved it with no lock (MAX_ATTEMPTS = 5), and its caller added none, so wrong codes sent at the same moment could be miscounted and the 5-try limit beaten. Owner: komy (architect and risk-owner). Under Q-093 A (receipt user-turn:2026-12-02/Q-093 A, push) it was fixed before SLICE-001 executes, as a small separate platform fix by the building team with its own test (T-011, merged as Base-sha 3d70a84; evidence in "Repository and base"). That fix is not part of SLICE-001 or of this packet. TASK-001 AC5 checks the fixed limit on running copies; if a one-at-a-time or unthreaded burst fails there, S10 applies. The fix's remaining review notes (F-2 and two findings for docs) are named in "Notes from the sign-in fix (T-011)"; none is a new risk for this slice and none needs acceptance here.
 
 ## Change control
 Material requirement or design changes found during execution return to the owning gate through the pre-execution lead (`pex.sh reject` / `pex.sh invalidate`). Execution never absorbs them silently.
@@ -176,13 +276,13 @@ Execution stops the affected task and reports to the pre-execution lead, with th
 - S4 (delivery v002 SLICE-001): meeting a criterion needs a planner page, route, link, tab, table, migration or database on any copy, or a change to any existing page or behaviour, beyond the waiting address Q-089 A allows.
 - S5: any new runtime or test dependency, new permission, new outside service or outbound connection is needed. This packet allows none.
 - S6 (CON-004): any step needs real data, or the hosted test copy is found to hold anything that is not made-up.
-- S7: `pex.sh check-drift I-002` reports drift before execution planning (for example after the separate sign-in fix, or any further I-001 work, is merged to main). Reject to readiness rework; the slicer assesses the changed paths. Never substitute a SHA.
+- S7: `pex.sh check-drift I-002` reports drift before execution planning (any merge to main after Base-sha 3d70a84, for example further I-001 work or another platform fix). Reject to readiness rework; the slicer assesses the changed paths. Never substitute a SHA.
 - S8 (measurement validity, not a "no"): the hosted test copy is not available; komy cannot carry out a hosted step; the waiting address cannot be made to answer by the route fixed in "Waiting address on the hosted test copy" (no other route may be tried and no fallback is pre-approved: Q-092 A, komy: building stops and the lead asks komy what to do next); or TASK-002's attempt rule ends "invalid" (five attempts without a valid result, for example because every baseline is over 2 seconds from the chosen client). Report to the lead; the local parts (TASK-001, TASK-003) are unaffected.
 - S9: the approved design does not say something a criterion needs and no delegated choice covers it. Ask through the lead; do not guess.
-- S10 (Q-093 A; existing platform defects, not a "no"): the separate sign-in fix is not yet merged to main, or the packet has not yet been refreshed on it and re-authorized (no task starts); in TASK-001 AC5 any one-at-a-time or unthreaded burst does not meet its oracle (the fix does not hold); or TASK-001 AC4 finds a difference that the same run without threads also shows. Stop and report to the lead with the evidence. SPIKE-004 is written neither yes nor no until komy decides. Such a defect is fixed, if he so decides, by a separate job as under Q-093 A, never inside this slice.
+- S10 (Q-093 A; existing platform defects, not a "no"): the code being executed does not contain the separate sign-in fix (Base-sha 3d70a84 does; a main without it would also be drift, S7); in TASK-001 AC5 any one-at-a-time or unthreaded burst does not meet its oracle (the fix does not hold on a running copy); or TASK-001 AC4 finds a difference that the same run without threads also shows. Stop and report to the lead with the evidence. SPIKE-004 is written neither yes nor no until komy decides. Such a defect is fixed, if he so decides, by a separate job as under Q-093 A, never inside this slice.
 
 ### Existing tests (CON-001)
-Checked read-only at Base-sha: `tests/test_server_deploy_files.py` reads `deploy/server/compose.yaml` and `setup.sh` and asserts the four services (db, web, worker, caddy), the web and worker blocks and the hosted-staging settings line in setup.sh; the web command in compose.yaml is `gunicorn config.wsgi --bind 0.0.0.0:8000 --workers 2`, with no thread or timeout option, and both app processes read the same server-side settings file. None of these may change; all of them are byte-identical at 8888047 and caa931d8. Base-sha also holds I-001's eleven tests/test_content_*.py files, which are existing tests for this packet (design v002, RISK-207). **Existing tests this packet allows to change: none.** Every file under `tests/` at Base-sha stays byte-identical; new tests go in new files.
+Checked read-only at Base-sha: `tests/test_server_deploy_files.py` reads `deploy/server/compose.yaml` and `setup.sh` and asserts the four services (db, web, worker, caddy), the web and worker blocks and the hosted-staging settings line in setup.sh; the web command in compose.yaml is `gunicorn config.wsgi --bind 0.0.0.0:8000 --workers 2`, with no thread or timeout option, and both app processes read the same server-side settings file. None of these may change; all of them are byte-identical at 3d70a84, 8888047 and caa931d8. Base-sha also holds I-001's eleven tests/test_content_*.py files (design v002, RISK-207) and the sign-in fix's tests/test_codes_concurrency.py (Q-093 A, T-011), which are existing tests for this packet: 50 files under tests/, 441 tests collected (T-011 tester run 1: 375 present at 8888047 plus 66 new, all passing). The suite runs inside the test process, not in gunicorn; one existing file, tests/test_codes_concurrency.py, starts threads that call the sign-in code check directly on separate database connections, with the fast test password hasher. **Existing tests this packet allows to change: none.** Every file under `tests/` at Base-sha stays byte-identical; new tests go in new files.
 
 ### Waiting address on the hosted test copy (Q-089 A, delivery v002 SLICE-001)
 Read-only facts at Base-sha: the hosted test copy's address list is fixed by `ROOT_URLCONF = "config.urls_hosted_staging"` in config/settings/hosted_staging.py; installed apps and middleware are fixed in config/settings/base.py; the web and worker processes both read the copy's server-side settings file app.env (compose `env_file`), which setup.sh writes with `DJANGO_SETTINGS_MODULE=config.settings.hosted_staging`; only the web process starts gunicorn; the image's working folder is /app. No existing setting adds an address. So a new address can answer only by (a) editing an existing file, (b) pointing DJANGO_SETTINGS_MODULE at another settings module, or (c) putting the address in front of the platform from the web process's gunicorn, through a start configuration selected from the environment.
@@ -205,7 +305,7 @@ In every case, yes or no, the copy is put back to exactly its state before the t
 - Nothing is sent to Anthropic; no key exists on any copy (VER-205).
 
 ### Task order
-No task starts before the precondition in "Repository and base" holds: the separate sign-in fix is merged to main and this packet has been refreshed on it and re-authorized (S10). Then TASK-001 and TASK-003 can start at once and run in either order; neither needs the hosted test copy. TASK-002 starts only after TASK-001 passes (Q-089 is answered A). The slice's result is two written answers: SPIKE-004 is "yes" only if TASK-001 and TASK-002 both pass; SPIKE-002 is "yes" only if TASK-003 passes. On a "no", S1 or S2 applies and nothing else in I-002 is built.
+The precondition in "Repository and base" holds at Base-sha 3d70a84: the separate sign-in fix is merged. As for any packet, no task starts until this refreshed packet is frozen, reviewed and authorized, and `pex.sh check-drift I-002` shows no drift (S7). Then TASK-001 and TASK-003 can start at once and run in either order; neither needs the hosted test copy. TASK-002 starts only after TASK-001 passes (Q-089 is answered A). The slice's result is two written answers: SPIKE-004 is "yes" only if TASK-001 and TASK-002 both pass; SPIKE-002 is "yes" only if TASK-003 passes. On a "no", S1 or S2 applies and nothing else in I-002 is built.
 
 ## TASK-001 - SPIKE-004 local part: thread settings through the environment only, platform pages safe under threads, existing suite unchanged
 Owning-gate: 6
@@ -218,29 +318,29 @@ Business-value: confirms or refutes DEC-012 Option A before anything is built on
 Risk-class: standard
 Risk-class-rationale: it changes no code and no file, but its answer decides whether the approved design holds; a "no" returns to planning
 Smallest-viable-slice: environment values only; the existing suite and build checks run twice (at Base-sha, then with the values); one threaded run of platform pages under concurrent made-up requests, compared with the same requests one at a time and with the same concurrent run without threads; the running process's settings inspected once with and once without the values
-Why-not-smaller: the existing suite runs in one thread inside the test process (Django's test client under `python -m pytest --create-db`; no test at Base-sha starts gunicorn, a live server or threads), so it cannot show thread safety by itself; the threaded run is the part that does (RISK-203, DEC-012's named risk). Without the suite runs, a change in existing behaviour could hide; without the inspection, the values might not reach gunicorn
+Why-not-smaller: the existing suite runs inside the test process (Django's test client under `python -m pytest --create-db`; no test at Base-sha starts gunicorn or a live server; the only one that starts threads, tests/test_codes_concurrency.py from the sign-in fix, calls the sign-in code check directly, not through the web process), so it cannot show the web process's thread safety by itself; the threaded run is the part that does (RISK-203, DEC-012's named risk). Without the suite runs, a change in existing behaviour could hide; without the inspection, the values might not reach gunicorn
 Blast-radius: none for users; only the copies used for the spike get the values, and removing them is the rollback
 In-scope: the thread and timeout values in the web process's environment; the two suite runs and their comparison; the threaded run of platform pages under concurrent made-up requests on a local copy, its one-at-a-time and unthreaded comparisons, and its log reading; the inspection of the running web process's worker type, worker count, thread count and timeout; the worker process shown unaffected; rollback by removing the values
 Out-of-scope: any change to the compose file, Caddy, setup.sh, update.sh, the deploy-files test, settings files or platform code; the hosted timing (TASK-002); any planner code
 Fixed-decisions: DEC-012 Option A and ADR-006 (the web process keeps its 2 workers and gets threads, about 8 each, and a 120-second worker timeout, set in its environment, not the compose file); Q-063 (the deploy-files test is not changed); design "Base for existing tests unchanged" (VER-013 compares with caa931d8, and I-001's merged tests are unchangeable too; every test file of caa931d8 is byte-identical at Base-sha, so AC1 over the test ids at Base-sha covers both); delivery v002 packet-watch (if the values cannot be reached without changing the compose file or the deploy-files test, that is a SPIKE-004 "no")
 Delegated-choices: how the values are passed through the environment; the exact thread count and timeout within ADR-006 (design "Delegated to implementation"), provided every run is reported and a pass with values other than 8 threads and 120 seconds is reported as such; where the local inspection runs; the request tool and script for the threaded run, within AC4 and AC5 (it adds no dependency to requirements.txt; a tool used only on the tester's machine is recorded in the evidence); how the AC5 burst accounts are kept out of the AC4 script and how that isolation is recorded, within AC5; how the tester learns each burst's right code (for example the local send queue or the existing test-phones page), never written in evidence; which existing settings module the local copy runs (an existing one, unchanged); how the made-up data for the threaded run is created (with the existing factories or the back office, unchanged); test and evidence layout
-Constraints: CON-001 (no existing file changed; every existing test unchanged); CON-004 (made-up data only); RISK-203 (thread safety of platform code); VER-205 (no key, no outbound call). What AC1 shows and does not show (F-001): AC1 runs the existing suite in one thread inside the test process; the thread and timeout values do not change how it runs. It shows that the values' presence and the spike branch break nothing existing (VER-013). It does not show thread safety; AC4 and AC5 do, by running platform pages in a threaded gunicorn process with many requests at once. No criterion is to be described as "the suite run under threads"
+Constraints: CON-001 (no existing file changed; every existing test unchanged); CON-004 (made-up data only); RISK-203 (thread safety of platform code); VER-205 (no key, no outbound call). What AC1 shows and does not show (F-001): AC1 runs the existing suite inside the test process, not in gunicorn (one existing file, tests/test_codes_concurrency.py, starts its own threads to call the sign-in code check directly); the thread and timeout values do not change how it runs. It shows that the values' presence and the spike branch break nothing existing (VER-013). It does not show thread safety; AC4 and AC5 do, by running platform pages in a threaded gunicorn process with many requests at once. No criterion is to be described as "the suite run under threads"
 Permissions-and-dependencies: none
 Migration: none
 Rollout: values only on the copies used for the spike, and removed from each at the end (packet "End state of the hosted test copy after TASK-002"); SLICE-002's packet decides whether they go back on (delivery v002)
 Rollback: remove the environment values and restart the web process
 Observability: none beyond the recorded evidence
 Documentation: the evidence: both suite runs with counts and test ids, and the new tests reported separately; the values used; the threaded run's script, request counts, concurrency, duration, per-request statuses compared with the one-at-a-time and unthreaded runs, and the web log reading; for every AC5 burst, its kind and configuration, the stored count of wrong tries read after each exact-count burst, the code state and the right-code answer at its end, and its isolation record (the account's reservation, no other request naming it, no waiting send at the start, start and end times within the code's life), with codes and secrets never shown; the inspection output with secrets redacted; and the rollback check
-Open-questions: none
+Open-questions: one non-blocking question for komy (architect), raised 2026-12-05 for the lead to log and number. The building team's records (T-010, T-011) name two known intermittent existing tests, tests/test_task001_access.py::test_ac2_supplier_scope and tests/test_task008_ops.py::test_ac1_alert_payloads_and_health_page_carry_no_personal_data, and komy allowed one full re-run for them in those tasks. AC1's tolerance here is zero with no re-run, and a run-2 failure is S1/S3. Should AC1 allow the same rule (a lone failure of one of these two, nothing else failing, counts as passing if one full `--create-db` re-run passes, both runs recorded)? Until answered, AC1, S1 and S3 stand as written: a failure of either test in run 2 stops TASK-001 and goes to the lead with the evidence
 
 ### Acceptance criteria
 | AC | Criterion | Verification | Environment | Fixtures | Tolerance | Method | Evidence owner |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| AC1 | The full existing test suite and build checks are run with the existing CI command at Base-sha (run 1) and at the spike branch head with the thread and timeout values present in the test process's environment (run 2); this run is in one thread inside the test process and is not a thread-safety check (see Constraints). Over the test ids that exist at Base-sha: every id that passes in run 1 passes in run 2 (none failing, erroring, newly skipped, deselected or missing). Tests added on the spike branch are listed separately with their results and are not part of this comparison | VER-013 | test environment (CI settings, PostgreSQL 16) | the existing synthetic CI data and factories, unchanged | zero failures and zero errors among the Base-sha test ids in run 2; zero Base-sha test ids that pass in run 1 and not in run 2 | automated: the existing CI command run twice, results compared by test id | tester (building team) |
+| AC1 | The full existing test suite and build checks are run with the existing CI command at Base-sha (run 1) and at the spike branch head with the thread and timeout values present in the test process's environment (run 2); this run is inside the test process, not in gunicorn, and is not a thread-safety check of the web process (see Constraints). Over the test ids that exist at Base-sha (441 at 3d70a84, including the 66 in tests/test_codes_concurrency.py): every id that passes in run 1 passes in run 2 (none failing, erroring, newly skipped, deselected or missing). Tests added on the spike branch are listed separately with their results and are not part of this comparison | VER-013 | test environment (CI settings, PostgreSQL 16) | the existing synthetic CI data and factories, unchanged | zero failures and zero errors among the Base-sha test ids in run 2; zero Base-sha test ids that pass in run 1 and not in run 2 | automated: the existing CI command run twice, results compared by test id | tester (building team) |
 | AC2 | `git diff --name-status <Base-sha> <spike branch head>` lists no modified, deleted or renamed path; in particular deploy/server/compose.yaml, deploy/server/setup.sh and tests/test_server_deploy_files.py are byte-identical to Base-sha | VER-013 | the repository | none | zero modified, deleted or renamed paths | git diff inspection | tester (building team) |
 | AC3 | A web process started from the unchanged compose file's web command, with the values only in its environment, reports the threaded worker type, 2 workers, the chosen thread count and the chosen timeout; the same start without the values reports the previous worker type, no threads and the previous timeout; the worker process, which reads the same server-side settings file, starts and runs its job loop as before | VER-202 | a copy started from the unchanged compose file (the hosted test copy may be used, run by komy with guidance, Q-086 A) | made-up data only | exact match to the chosen values; worker unchanged | inspection of the running processes' startup output and settings, secrets redacted | tester (building team) |
 | AC4 | Threaded run of platform pages. A local copy (not the hosted test copy) is started with the unchanged compose file's web command (2 workers) and the thread and timeout values in its environment, on PostgreSQL 16 with made-up data. A made-up request script sends at least 2,000 requests from at least 16 clients at once (the 16 request slots), for at least 2 minutes, mixing at least: GET /, GET /signin/, the sign-in phone step posted for made-up numbers, the sign-in code step with wrong codes, the Learn reader pages merged by I-001 (GET /learn/sw/, GET /learn/en/, and the blog and academy list pages in both languages), and, as made-up signed-in helpers, the order list, one order's page and the farmer list. The sign-in steps in this mix use only made-up accounts and numbers that belong to no AC5 burst (readiness-003 F-012). Each request returns the status the same request returns when the same script is run one request at a time against the same copy; the web output for the run shows no server error, traceback, worker timeout or worker restart | VER-202 | local copy started from the unchanged compose web command; PostgreSQL 16; no outbound connection | made-up helpers, numbers, group and orders only | zero responses with a status that differs from the one-at-a-time run; zero 5xx responses; zero such log lines. The same concurrent script is also run against the same copy without the values (no threads). A difference that also appears there is an existing platform defect, not a thread result: it is recorded, TASK-001 stops and the lead takes it to komy (S10), following Q-093 A (an existing defect is fixed first by a separate job, and SLICE-001 then runs against the fixed code); it is neither counted as a thread failure nor ignored. Sign-in code limits are judged by AC5 | automated concurrent request script, results compared per request; reading of the web output, secrets redacted | tester (building team) |
-| AC5 | Sign-in limit on the fixed code (Q-093 A). Against Base-sha after the refresh that includes the separate sign-in fix, two kinds of burst are sent in each of three configurations: (i) one at a time; (ii) all of a burst's codes at the same moment to the copy started without the values (2 workers, no threads); (iii) all of a burst's codes at the same moment to the threaded copy, during the AC4 run. Limit bursts, 10 per configuration: 20 wrong codes for one made-up account's current sign-in code; afterwards the code row no longer exists and the right code is refused (the platform's 5-try limit, MAX_ATTEMPTS = 5). Exact-count bursts, 10 per configuration (readiness-003 F-011): 4 wrong codes for one made-up account's current sign-in code; afterwards the code still exists and its stored count of wrong tries, as the fixed code stores it, read from the database read-only, equals exactly 4; then, in exact-count bursts 1, 3, 5, 7 and 9, the right code is sent alone and is accepted, and in bursts 2, 4, 6, 8 and 10 one more wrong code is sent alone, after which the code row no longer exists and the right code is refused. Isolation (readiness-003 F-012): every burst uses a fresh made-up account and code reserved for that burst alone; from the code's issue to the end of the burst no other request names that account (the AC4 script and every other client exclude it); when the burst starts, its code has been issued and no code send for that account is waiting; the burst ends within the code's 15-minute life. Each burst's isolation is recorded | VER-202 | as AC4 | one fresh, reserved made-up account and code per burst | 60 of 60 bursts meet their oracle (limit: code gone, right code refused; exact count: stored count 4 and code present, then right code accepted, or fifth wrong code deleting it and right code refused). Combination, unchanged from v003: all 60 pass, AC5 holds; any burst in (i) or (ii) fails, the fix does not hold, AC5 is not judged and S10 applies (not a "no"); all bursts in (i) and (ii) pass and any burst in (iii) fails, a thread failure and S1 applies. No burst is repeated or dropped, with one exception: a burst whose isolation record shows another request naming its account, a waiting send at its start, or a code past its life is invalid; it is recorded with the reason, is neither a pass nor a fail, and is replaced by a new burst of the same kind on a fresh account. Every burst, valid or invalid, is recorded | automated bursts, then the code state and stored count read through the sign-in pages and the database read-only; isolation shown from the request scripts' logs and the send queue read read-only | tester (building team) |
+| AC5 | Sign-in limit on the fixed code (Q-093 A). Against Base-sha 3d70a84, which contains the separate sign-in fix (T-011, pull request 11), two kinds of burst are sent in each of three configurations: (i) one at a time; (ii) all of a burst's codes at the same moment to the copy started without the values (2 workers, no threads); (iii) all of a burst's codes at the same moment to the threaded copy, during the AC4 run. Limit bursts, 10 per configuration: 20 wrong codes for one made-up account's current sign-in code; afterwards the code row no longer exists and the right code is refused (the platform's 5-try limit, MAX_ATTEMPTS = 5). Exact-count bursts, 10 per configuration (readiness-003 F-011): 4 wrong codes for one made-up account's current sign-in code; afterwards the code still exists and its stored count of wrong tries, as the fixed code stores it, read from the database read-only, equals exactly 4; then, in exact-count bursts 1, 3, 5, 7 and 9, the right code is sent alone and is accepted, and in bursts 2, 4, 6, 8 and 10 one more wrong code is sent alone, after which the code row no longer exists and the right code is refused. Isolation (readiness-003 F-012): every burst uses a fresh made-up account and code reserved for that burst alone; from the code's issue to the end of the burst no other request names that account (the AC4 script and every other client exclude it); when the burst starts, its code has been issued and no code send for that account is waiting; the burst ends within the code's 15-minute life. Each burst's isolation is recorded | VER-202 | as AC4 | one fresh, reserved made-up account and code per burst | 60 of 60 bursts meet their oracle (limit: code gone, right code refused; exact count: stored count 4 and code present, then right code accepted, or fifth wrong code deleting it and right code refused). Combination, unchanged from v003: all 60 pass, AC5 holds; any burst in (i) or (ii) fails, the fix does not hold, AC5 is not judged and S10 applies (not a "no"); all bursts in (i) and (ii) pass and any burst in (iii) fails, a thread failure and S1 applies. No burst is repeated or dropped, with one exception: a burst whose isolation record shows another request naming its account, a waiting send at its start, or a code past its life is invalid; it is recorded with the reason, is neither a pass nor a fail, and is replaced by a new burst of the same kind on a fresh account. Every burst, valid or invalid, is recorded | automated bursts, then the code state and stored count read through the sign-in pages and the database read-only; isolation shown from the request scripts' logs and the send queue read read-only | tester (building team) |
 
 ## TASK-002 - SPIKE-004 hosted part: sign-in and group-buying stay quick while 4 plans wait
 Owning-gate: 6

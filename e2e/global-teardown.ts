@@ -9,6 +9,9 @@ export default function globalTeardown(): void {
   const webDir = path.resolve(__dirname, "../web");
   const realWeb = existsSync(webDir) ? readlinkSafe(webDir) : null;
 
+  // /proc is Linux-only; on other platforms there is nothing to reap here.
+  if (!existsSync("/proc")) return;
+
   for (const entry of readdirSync("/proc")) {
     if (!/^\d+$/.test(entry)) continue;
     const cmdline = readCmdline(entry);

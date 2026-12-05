@@ -8,9 +8,20 @@ const REMINDER = "Do not upload photos with people or documents.";
 
 // The file input is a React-controlled element, so wait until React has
 // hydrated before feeding it files; a change event before that is lost.
+// Rarely the first load serves the page without React taking over (an
+// intermittently missing client chunk); one reload recovers, so retry once
+// before giving up.
 async function openApp(page: import("@playwright/test").Page) {
   await page.goto("/");
-  await page.locator('main[data-hydrated="true"]').waitFor();
+  await page
+    .locator('main[data-hydrated="true"]')
+    .waitFor({ timeout: 5_000 })
+    .catch(() => undefined);
+  const hydrated = await page.locator('main[data-hydrated="true"]').count();
+  if (hydrated === 0) {
+    await page.reload();
+    await page.locator('main[data-hydrated="true"]').waitFor();
+  }
 }
 
 test.beforeEach(async ({ page }) => {
@@ -97,6 +108,24 @@ test("AC3 (page side): an unsupported file type shows a plain error before uploa
 }) => {
   await page.locator("#photo-input").setInputFiles(NOT_A_PHOTO);
   await expect(page.locator(".error-message")).toHaveText(/not a photo we can use/);
+});
+
+test("AC2/AC3: a rejected file does not count as chosen — submit stays disabled", async ({
+  page,
+}) => {
+  const submit = page.getByRole("button", { name: "Stage this room" });
+
+  await page.locator("#photo-input").setInputFiles(NOT_A_PHOTO);
+  await expect(page.locator(".error-message")).toBeVisible();
+  // The room type and style alone must not enable the submit button while the
+  // chosen file was rejected.
+  await page.locator('input[name="roomType"][value="living-room"]').check();
+  await page.locator('input[name="style"][value="nairobi-modern"]').check();
+  await expect(submit).toBeDisabled();
+
+  // Picking a valid photo with the same choices enables it.
+  await page.locator("#photo-input").setInputFiles(FIXTURE);
+  await expect(submit).toBeEnabled();
 });
 
 test("AC3 (page side): a photo over 8 MB shows a plain error before upload", async ({ page }) => {

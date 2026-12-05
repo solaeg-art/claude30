@@ -10,7 +10,6 @@ const webDir = path.resolve(__dirname, "../web");
 
 export default defineConfig({
   testDir: __dirname,
-  globalSetup: "./global-setup.ts",
   globalTeardown: "./global-teardown.ts",
   timeout: 30_000,
   retries: 0,
@@ -22,7 +21,7 @@ export default defineConfig({
     {
       // Happy path: server runs with the mock provider (STAGE_PROVIDER=mock).
       name: "mock",
-      testMatch: /stage\.spec\.ts/,
+      testMatch: /(stage|adapter|in-memory)\.spec\.ts/,
       use: { baseURL: "http://127.0.0.1:3100" },
     },
     {
@@ -35,22 +34,26 @@ export default defineConfig({
       use: { baseURL: "http://127.0.0.1:3101" },
     },
   ],
+  // Playwright starts both webServers before global setup would run, so the
+  // first server builds the app itself (always a fresh build, warm or cold
+  // checkout) and the second waits for the build marker before starting.
   webServer: [
     {
-      command: "npm run start -- --port 3100 --hostname 127.0.0.1",
+      command: "npm run build && npm run start -- --port 3100 --hostname 127.0.0.1",
       cwd: webDir,
       port: 3100,
       env: { ...process.env, NEXT_TELEMETRY_DISABLED: "1", STAGE_PROVIDER: "mock" },
       reuseExistingServer: false,
-      timeout: 60_000,
+      timeout: 120_000,
     },
     {
-      command: "npm run start -- --port 3101 --hostname 127.0.0.1",
+      command:
+        "sh -c 'i=0; while [ $i -lt 240 ] && [ ! -f .next/BUILD_ID ]; do i=$((i+1)); sleep 0.5; done; exec npm run start -- --port 3101 --hostname 127.0.0.1'",
       cwd: webDir,
       port: 3101,
       env: { ...process.env, NEXT_TELEMETRY_DISABLED: "1", STAGE_PROVIDER: "" },
       reuseExistingServer: false,
-      timeout: 60_000,
+      timeout: 120_000,
     },
   ],
 });

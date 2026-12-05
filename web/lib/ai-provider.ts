@@ -32,16 +32,19 @@ export function buildStagingPrompt(roomType: string, style: string): string {
 }
 
 /**
- * Runs the staging request through the configured provider.
+ * Runs the staging request through the configured provider. The prompt is
+ * always built here from the chosen room type and style and handed to the
+ * provider call, so the real provider cannot be wired later without it.
  *
  * STAGE_PROVIDER=mock  -> returns a fixed sample image, no network call.
  * anything else        -> real provider path (stub, see below).
  */
 export async function stageImage(input: StageInput): Promise<Buffer> {
+  const prompt = buildStagingPrompt(input.roomType, input.style);
   if (process.env.STAGE_PROVIDER === "mock") {
-    return mockStage(input);
+    return mockStage(input, prompt);
   }
-  return realProviderStage(input);
+  return realProviderStage(input, prompt);
 }
 
 // ---------------------------------------------------------------------------
@@ -50,7 +53,12 @@ export async function stageImage(input: StageInput): Promise<Buffer> {
 
 let mockImageCache: Buffer | null = null;
 
-async function mockStage(_input: StageInput): Promise<Buffer> {
+/**
+ * The mock ignores the prompt and the uploaded image: it always returns the
+ * same fixed sample. It receives the prompt anyway so its signature matches
+ * the real provider function, and it makes no network call.
+ */
+async function mockStage(_input: StageInput, _prompt: string): Promise<Buffer> {
   if (!mockImageCache) {
     mockImageCache = await buildMockStagedImage();
   }
@@ -100,11 +108,12 @@ async function buildMockStagedImage(): Promise<Buffer> {
 
 /**
  * The real provider will be FLUX Kontext via fal.ai (owner-approved), called
- * with plain `fetch` in a later task once the API key is available. Until then
- * this stub always fails with a plain-English message.
+ * with plain `fetch` in a later task once the API key is available. The prompt
+ * is already built by `stageImage` and arrives here ready to send. Until the
+ * real call lands, this stub always fails with a plain-English message.
  *
  * Never log the image data, the API key or the provider response body here.
  */
-async function realProviderStage(_input: StageInput): Promise<Buffer> {
+async function realProviderStage(_input: StageInput, _prompt: string): Promise<Buffer> {
   throw new Error("AI service is not set up yet");
 }

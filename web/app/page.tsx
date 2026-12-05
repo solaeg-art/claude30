@@ -36,7 +36,10 @@ export default function Page() {
 
   function onFileChosen(event: React.ChangeEvent<HTMLInputElement>) {
     const chosen = event.target.files?.[0] ?? null;
-    setFile(chosen);
+    // A file that fails the checks does not count as chosen: `file` stays
+    // unset, so the submit button remains disabled until a usable photo is
+    // picked (with the same room type and style).
+    setFile(null);
     setErrorMsg("");
     setStatus("idle");
     if (!chosen) return;
@@ -44,10 +47,14 @@ export default function Page() {
     if (!ACCEPTED_TYPES.includes(chosen.type)) {
       setErrorMsg(MESSAGES.wrongType);
       setStatus("error");
-    } else if (chosen.size > MAX_UPLOAD_BYTES) {
+      return;
+    }
+    if (chosen.size > MAX_UPLOAD_BYTES) {
       setErrorMsg(MESSAGES.tooLarge);
       setStatus("error");
+      return;
     }
+    setFile(chosen);
   }
 
   async function onSubmit(event: React.FormEvent) {

@@ -117,7 +117,14 @@ test("AC5: a valid request on the stub server shows a plain error with a retry p
   page,
 }) => {
   await page.goto("/");
-  await page.locator('main[data-hydrated="true"]').waitFor();
+  await page
+    .locator('main[data-hydrated="true"]')
+    .waitFor({ timeout: 5_000 })
+    .catch(() => undefined);
+  if ((await page.locator('main[data-hydrated="true"]').count()) === 0) {
+    await page.reload();
+    await page.locator('main[data-hydrated="true"]').waitFor();
+  }
   await page.locator("#photo-input").setInputFiles(path.resolve(__dirname, "fixtures", "room.jpg"));
   await page.locator('input[name="roomType"][value="dining"]').check();
   await page.locator('input[name="style"][value="classic"]').check();

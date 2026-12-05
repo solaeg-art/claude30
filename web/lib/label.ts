@@ -20,7 +20,10 @@ export async function addStagedLabel(image: Buffer): Promise<Buffer> {
   const padX = Math.round(stripHeight * 0.45);
   const margin = Math.round(stripHeight * 0.3);
 
-  // Rough text width estimate; sharp (SVG) will clip overflow inside the strip.
+  // The strip is sized from an estimated text width, and the <text> element
+  // carries textLength so the label is squeezed to fit the strip even if the
+  // system substitutes a wider font (an SVG <rect> does not clip its
+  // siblings, so the text must be constrained directly).
   const textWidth = Math.round(LABEL_TEXT.length * fontSize * 0.52);
   const stripWidth = textWidth + padX * 2;
   const stripX = margin;
@@ -29,7 +32,7 @@ export async function addStagedLabel(image: Buffer): Promise<Buffer> {
 
   const overlay = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}">
   <rect x="${stripX}" y="${stripY}" width="${stripWidth}" height="${stripHeight}" rx="4" fill="#000000" fill-opacity="0.72"/>
-  <text x="${stripX + padX}" y="${textBaseline}" font-family="DejaVu Sans, sans-serif" font-size="${fontSize}" font-weight="bold" fill="#ffffff">${LABEL_TEXT}</text>
+  <text x="${stripX + padX}" y="${textBaseline}" font-family="DejaVu Sans, sans-serif" font-size="${fontSize}" font-weight="bold" fill="#ffffff" textLength="${textWidth}" lengthAdjust="spacingAndGlyphs">${LABEL_TEXT}</text>
 </svg>`;
 
   return sharp(image)

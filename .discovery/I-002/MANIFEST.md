@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: readiness-review
-Current-owner: independent-challenger
+Status: handoff-approval
+Current-owner: human:komy (product-owner)
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: handoff v004 frozen sha256:ee5cb4d960b0ac548525eb591682cd8a577a90e1120050567ca3ee517a906e10; packet-only drift refresh on platform main 3d70a84 (I-001 SLICE-001 + T-011 sign-in fix); Q-093 A precondition met (PR 11); readiness-003 F-011, F-012 addressed → next: independent-challenger
+Latest-handoff: reviews/readiness-004.md READY WITH ACCEPTED RISKS; F-001..F-012 fixed; F-013 (Q-096) and F-014 (sensitive_workflows enabled without the live acceptance run) for the owner before approval → next: human:komy (product-owner)
 
 ## Profile
 Profile: sensitive
@@ -335,3 +335,4 @@ Coverage: delivery v002 sha256:53f084194fca5a9c2f6d69aa05edfe3073753af087beabf0c
 | 2026-12-02T12:26:33Z | readiness-review | handoff-approval | human:komy (product-owner) | reviews/readiness-003.md READY WITH ACCEPTED RISKS; F-001..F-010 fixed; F-011, F-012 for the refreshed packet |
 | 2026-12-04T18:36:23Z | handoff-approval | readiness-rework | delivery-slicer | repository drift: platform main moved caa931d -> 8888047 (I-001 SLICE-001 merged); packet v003 needs a refresh on the current main; sensitive_workflows enabled by komy in pex.config commit 2aa7731 — komy: "Yes, send v003 back (Recommended)" [user-turn:2026-12-04/Yes, send v003 back (Recommended)] |
 | 2026-12-05T04:37:07Z | readiness-rework | readiness-review | independent-challenger | handoff v004 frozen sha256:ee5cb4d960b0ac548525eb591682cd8a577a90e1120050567ca3ee517a906e10; packet-only drift refresh on platform main 3d70a84 (I-001 SLICE-001 + T-011 sign-in fix); Q-093 A precondition met (PR 11); readiness-003 F-011, F-012 addressed |
+| 2026-12-05T04:39:51Z | readiness-review | handoff-approval | human:komy (product-owner) | reviews/readiness-004.md READY WITH ACCEPTED RISKS; F-001..F-012 fixed; F-013 (Q-096) and F-014 (sensitive_workflows enabled without the live acceptance run) for the owner before approval |

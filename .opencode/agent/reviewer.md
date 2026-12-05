@@ -13,7 +13,12 @@ permission:
   patch: deny
   read: allow
   # Unlisted outside folders are refused (deny, not ask: an unanswered ask ends a run).
-  external_directory: deny
+  # T-012 only (owner-approved 2026-12-05); remove at task close.
+  external_directory:
+    "*": deny
+    "/home/user/nakuru-poultry-platform/**": allow
+    "/home/user/nakuru-poultry-platform": allow
+    "/home/user/bin/*": allow
   glob: allow
   grep: allow
   list: allow
@@ -26,6 +31,10 @@ permission:
   doom_loop: deny
   bash:
     "*": deny
+    "git -C /home/user/nakuru-poultry-platform status*": allow
+    "git -C /home/user/nakuru-poultry-platform diff*": allow
+    "git -C /home/user/nakuru-poultry-platform log*": allow
+    "git -C /home/user/nakuru-poultry-platform show*": allow
     "git diff*": allow
     "git log*": allow
     "git show*": allow

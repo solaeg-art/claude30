@@ -1,7 +1,7 @@
 ---
 description: Runs claude30 tests and records coverage/triage; never fixes source.
 mode: primary
-model: opencode-go/deepseek-v4-flash
+model: opencode-go/deepseek-v4.1-flash
 temperature: 0.1
 permission:
   read: allow

@@ -4,9 +4,9 @@ scaffolded:    2026-11-19
 project_name:  claude30
 claude_model:  sonnet
 builder_model: opencode-go/glm-5.3-flash
-reviewer_model: opencode-go/minimax-m2.7
-reviewer_fallback_model: opencode-go/deepseek-v4-flash
-tester_model:  opencode-go/deepseek-v4-flash
+reviewer_model: opencode-go/minimax-m3
+reviewer_fallback_model: opencode-go/deepseek-v4.1-flash
+tester_model:  opencode-go/deepseek-v4.1-flash
 test_dir:      e2e
 leader_tools:  claude
 extras:        none

@@ -1,7 +1,7 @@
 ---
 description: Independent read-only claude30 review; returns verdict and findings.
 mode: primary
-model: opencode-go/minimax-m2.7
+model: opencode-go/minimax-m3
 temperature: 0.1
 # Default denies all writes. Scoped state writes require separate explicit
 # approval and live verification; never copy widened downstream grants upstream.

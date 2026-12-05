@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: handoff-approval
-Current-owner: human:komy (product-owner)
+Status: readiness-rework
+Current-owner: delivery-slicer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: reviews/readiness-004.md READY WITH ACCEPTED RISKS; F-001..F-012 fixed; F-013 (Q-096) and F-014 (sensitive_workflows enabled without the live acceptance run) for the owner before approval → next: human:komy (product-owner)
+Latest-handoff: readiness-004 F-013: owner answered Q-096 yes (one re-run for the two known flaky tests in TASK-001 AC1, S1, S3); F-014: owner accepted the risk of sensitive_workflows=enabled without the live acceptance run; packet to name that residual risk — komy: "Yes, allow one re-run (Recommended)" [user-turn:2026-12-05/Yes, allow one re-run (Recommended)] → next: delivery-slicer
 
 ## Profile
 Profile: sensitive
@@ -191,7 +191,7 @@ Current-handoff: none
 | Q-093 | blocking | 6 | The platform's sign-in code check (apps/core/codes.py) has an existing race: simultaneous wrong codes can be miscounted, so the 5-try limit can be beaten, and threads make it worse; it would likely turn SPIKE-004 into a 'no'. (A) fix the existing sign-in race first, as a small separate platform fix by the building team with its own test, then run SLICE-001 against the fixed code; (B) treat it as a known existing defect: AC5 reports it to komy and it does not count against threads; (C) drop the sign-in burst from SPIKE-004 | architect | lead | before the SLICE-001 packet re-freeze | answered | A: fix the existing sign-in race first, as a small separate platform fix by the building team with its own test; SLICE-001 then runs against the fixed code | komy; user-turn:2026-12-02/Q-093 A, push |
 | Q-094 | non-blocking | 6 | Freeze and review the refreshed packet now, or wait until the separate sign-in attempt-counter fix (Q-093 A precondition) merges, to avoid a second drift refresh? | product-owner | lead | before freezing handoff v004 | answered | Sign-in fix first (Recommended) | komy; user-turn:2026-12-04/Sign-in fix first (Recommended) |
 | Q-095 | non-blocking | 6 | ADR-015's list of I-001 edits misses the 420-pixel landing rule and the _styles.html change (signed-in tabs from 1152 px). No I-002 decision changes, but the later slice adding the planner link and tab (RISK-207) depends on them. Record as a note for that slice? | architect | lead | before the slice adding the planner link and tab | open | — | none |
-| Q-096 | non-blocking | 6 | Should TASK-001 AC1 get the same one-re-run rule for the two known flaky tests (tests/test_task001_access.py::test_ac2_supplier_scope, tests/test_task008_ops.py::test_ac1_alert_payloads_and_health_page_carry_no_personal_data) that komy allowed in T-010 and T-011? Until answered, AC1, S1 and S3 stand as written (fail-closed). | architect | lead | before the building team plans TASK-001 | open | — | none |
+| Q-096 | non-blocking | 6 | Should TASK-001 AC1 get the same one-re-run rule for the two known flaky tests (tests/test_task001_access.py::test_ac2_supplier_scope, tests/test_task008_ops.py::test_ac1_alert_payloads_and_health_page_carry_no_personal_data) that komy allowed in T-010 and T-011? Until answered, AC1, S1 and S3 stand as written (fail-closed). | architect | lead | before the building team plans TASK-001 | answered | Yes, allow one re-run (Recommended) | komy; user-turn:2026-12-05/Yes, allow one re-run (Recommended) |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |
@@ -336,3 +336,4 @@ Coverage: delivery v002 sha256:53f084194fca5a9c2f6d69aa05edfe3073753af087beabf0c
 | 2026-12-04T18:36:23Z | handoff-approval | readiness-rework | delivery-slicer | repository drift: platform main moved caa931d -> 8888047 (I-001 SLICE-001 merged); packet v003 needs a refresh on the current main; sensitive_workflows enabled by komy in pex.config commit 2aa7731 — komy: "Yes, send v003 back (Recommended)" [user-turn:2026-12-04/Yes, send v003 back (Recommended)] |
 | 2026-12-05T04:37:07Z | readiness-rework | readiness-review | independent-challenger | handoff v004 frozen sha256:ee5cb4d960b0ac548525eb591682cd8a577a90e1120050567ca3ee517a906e10; packet-only drift refresh on platform main 3d70a84 (I-001 SLICE-001 + T-011 sign-in fix); Q-093 A precondition met (PR 11); readiness-003 F-011, F-012 addressed |
 | 2026-12-05T04:39:51Z | readiness-review | handoff-approval | human:komy (product-owner) | reviews/readiness-004.md READY WITH ACCEPTED RISKS; F-001..F-012 fixed; F-013 (Q-096) and F-014 (sensitive_workflows enabled without the live acceptance run) for the owner before approval |
+| 2026-12-05T04:41:05Z | handoff-approval | readiness-rework | delivery-slicer | readiness-004 F-013: owner answered Q-096 yes (one re-run for the two known flaky tests in TASK-001 AC1, S1, S3); F-014: owner accepted the risk of sensitive_workflows=enabled without the live acceptance run; packet to name that residual risk — komy: "Yes, allow one re-run (Recommended)" [user-turn:2026-12-05/Yes, allow one re-run (Recommended)] |

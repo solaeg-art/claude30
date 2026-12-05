@@ -1,0 +1,19 @@
+**Outcome (hosted pass 4):** no attempt could start.
+
+| AC | Result |
+| --- | --- |
+| AC1 | **Not met / not run** — blocked before baseline. |
+| AC2 | **Not met / not run** — no hold started. |
+| AC3 | **Not met** — the no/wrong-secret sub-check **passed**; the 4-held/fifth-busy/DONE hold was not run. |
+
+**Attempt count:** 0. No hold windows, held requests, busy answers, or per-page timed counts.
+
+**UTC windows:** secret-check ran `2026-12-05T16:52:01.654736Z`–`16:52:03.291924Z` (exit 0; unknown/no-secret/wrong-secret all 404 with identical decoded bodies; earlier identical run at `16:50:36Z`). Blocker identified around `16:51:17Z`. The real `SPIKE004_SECRET` was not exercised — secret-check only sends no/wrong secret, and the hold did not run.
+
+**Blocker:** the session’s `NAKURU_TEST_PHONES_PASSWORD` is a **14-byte** value, but hosted staging requires at least 16 bytes (`config/settings/hosted_staging.py:33-34`), and `/test-phones/` rejects it with 403 “That password is not right.” Without that page the helper cannot read a sign-in code, so no valid baseline or hold can run. I stopped without switching method. This is a credential/test-harness blocker, not a SPIKE-004 “no.”
+
+**Separate HTTPS finding:** the tester-1 client sends no `Origin`/`Referer`, so its POSTs to the hosted HTTPS copy get 403 CSRF. I wrote `tester-4/run_hosted_script.py`, which adds those headers and calls the unchanged tester-1 scripts; it was validated by running the secret-check through it, and the same patch got the test-phones unlock POST past CSRF to the password check. The next pass should use it or an equivalent fix.
+
+**Record:** added `### Run 1 (hosted) — blocked before baseline` under `## Test results`; updated the Latest handoff and set status `blocked` / owner `lead` / Blocked since `2026-12-05T16:51:17Z`. Acceptance ledger left untouched. Evidence under `.agent-pipeline/logs/T-013/tester-4/`.
+
+**Next step for lead:** set the correct `NAKURU_TEST_PHONES_PASSWORD` as a cloud environment variable (loaded at session start), restart the session, and re-run the attempt. Confirm `SPIKE004_SECRET` too, since only the hold will exercise it. No secret values were printed; only the hosted address was contacted; no server changes.

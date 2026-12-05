@@ -4,12 +4,31 @@ mode: primary
 model: opencode-go/glm-5.3-flash
 temperature: 0.1
 permission:
-  edit: allow
-  write: allow
-  patch: allow
+  # T-013 only (owner-approved 2026-12-05); remove at task close.
+  edit:
+    "*": allow
+    "../nakuru-poultry-platform/**": deny
+    "../nakuru-poultry-platform/spike004/**": allow
+    "../nakuru-poultry-platform/tests/test_spike004_*.py": allow
+  write:
+    "*": allow
+    "../nakuru-poultry-platform/**": deny
+    "../nakuru-poultry-platform/spike004/**": allow
+    "../nakuru-poultry-platform/tests/test_spike004_*.py": allow
+  patch:
+    "*": allow
+    "../nakuru-poultry-platform/**": deny
+    "../nakuru-poultry-platform/spike004/**": allow
+    "../nakuru-poultry-platform/tests/test_spike004_*.py": allow
   read: allow
   # Unlisted outside folders are refused (deny, not ask: an unanswered ask ends a run).
-  external_directory: deny
+  # T-013 only (owner-approved 2026-12-05); remove at task close.
+  external_directory:
+    "*": deny
+    "/home/user/nakuru-poultry-platform/**": allow
+    "/home/user/nakuru-poultry-platform": allow
+    "/home/user/bin/*": allow
+    "/home/user/.venvs/nakuru/**": allow
   glob: allow
   grep: allow
   list: allow
@@ -25,6 +44,11 @@ permission:
   # Guardrails, not filesystem isolation. See toolkit docs/PERMISSIONS.md.
   bash:
     "*": deny
+    "/home/user/bin/nakuru-test*": allow
+    "git -C /home/user/nakuru-poultry-platform status*": allow
+    "git -C /home/user/nakuru-poultry-platform diff*": allow
+    "git -C /home/user/nakuru-poultry-platform log*": allow
+    "git -C /home/user/nakuru-poultry-platform show*": allow
     "node *": allow
     "npm test*": allow
     "npm run *": allow

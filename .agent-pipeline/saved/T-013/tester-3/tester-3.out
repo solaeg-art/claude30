@@ -1,0 +1,15 @@
+**Verdict: NOT FAIR for 5 accounts reused 4 times with the current scripts.** The minimum fair with today’s scripts is **20 distinct accounts** (one per burst). Five would become fair only after a script change that waits for a new SMS message; no argument change fixes it.
+
+**1. Fresh, single live code?**
+- Platform side: yes, at SMS-send time. `start_signin()` only queues an outbox SMS (`apps/parties/auth.py:27-43`); the code is generated when the worker sends it (`apps/sms/outbox.py:81-146`, issue at `:112-115`). `codes.issue()` deletes older rows for the same purpose/owner and creates one (`apps/core/codes.py:15-27`). Attempts live on that row (`apps/core/models.py:128-143`) and are reset by a new issue; `check()` deletes the row on success or after 5 wrong tries (`apps/core/codes.py:37-54`). There is **no per-account/per-number request limit** — the only limit is `MAX_ATTEMPTS=5` per code row (`:12,48`).
+- Client side: no. The test-phones page keeps every SMS body for 24 h (`apps/testphones/inbox.py:18,31-42`), and `read_code()` returns the first 6-digit code in the newest message without waiting for a message newer than its own request (`hosted_common.py:173-194,197-216`). With a reused account, the previous burst’s code SMS is still there; `run_burst()` (`hosted_bursts.py:107-172`) can read that stale code. A late worker send can also leave a different live code row mid-burst. So the oracle becomes timing-dependent: especially the odd exact-count bursts (`:144-154`) can fail on a stale “right” code; limit/even bursts can pass for the wrong reason. Sign-in sessions do not carry over — each burst makes a fresh `Session` (`:108`).
+
+**2. Sequential?** Yes. The burst loop runs one `run_burst()` at a time (`hosted_bursts.py:197-211`); the simultaneous wrong-code sends are within one burst by design (`:53-76`). The same account is reused only every 5 bursts, never in two bursts at once. The load uses the fixture helper, not the burst phones. Only running two burst processes would break this.
+
+**3. Minimum fair:** 20 distinct accounts with the current scripts. Any reuse is unsafe for the same stale-SMS reason. If 5 are wanted, `read_code()` needs a small code change: record the newest message marker before `POST /signin/`, then wait for a newer message before parsing the code; that needs a dry-run, which is not possible now.
+
+**4. Files:** Because the verdict is NOT FAIR, I did not write the 5-account `burst-phones.txt` or `step4b.md`. The pass-2 `tester-2/burst-phones.txt` already holds the fair 20-account list. No argument-only fix exists.
+
+Separate caveat: the simultaneous wrong-code oracles need the locked `check()` in the spike branch (Base-sha `3d70a84`); `caa931d`’s unlocked `check()` can race the attempt counter. The bursts must run on the spike commit, not on `caa931d` — independent of the 5-vs-20 question.
+
+Written under `.agent-pipeline/logs/T-013/tester-3/analysis.md`. No hosted requests, server changes, task-record edits, or secret values.

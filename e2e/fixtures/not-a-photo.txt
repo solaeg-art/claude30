@@ -1,2 +1,0 @@
-This is a plain text file, not a photo.
-It is a test fixture for the "unsupported file type" rejection case.

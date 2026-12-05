@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: readiness-rework
-Current-owner: delivery-slicer
+Status: readiness-review
+Current-owner: independent-challenger
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: readiness-004 F-013: owner answered Q-096 yes (one re-run for the two known flaky tests in TASK-001 AC1, S1, S3); F-014: owner accepted the risk of sensitive_workflows=enabled without the live acceptance run; packet to name that residual risk — komy: "Yes, allow one re-run (Recommended)" [user-turn:2026-12-05/Yes, allow one re-run (Recommended)] → next: delivery-slicer
+Latest-handoff: handoff v005 frozen sha256:711b3642b9da6ca35305648fea93cb3eb24964483324e9c1fda7f7176919d81a; readiness-004 F-013 (Q-096 one re-run in TASK-001 AC1, S1, S3) and F-014 (RISK-214 named, accepted by komy as Q-097) addressed → next: independent-challenger
 
 ## Profile
 Profile: sensitive
@@ -79,7 +79,8 @@ Current-handoff: none
 | handoff/v001 | handoff | v001 | sha256:8be4acaebf6fd57c7098d78acfcfaf9c29295207cc61cd3e7b9b9e219ced8fdc | withdrawn |
 | handoff/v002 | handoff | v002 | sha256:ea19e8b77804eef739f1b939dcdb371b774bd6f274b568c1cb69f5d90398a144 | withdrawn |
 | handoff/v003 | handoff | v003 | sha256:3ff52c7c39f1ef8c021737e4cf930140669455a11adf01c280e94d335d474766 | withdrawn |
-| handoff/v004 | handoff | v004 | sha256:ee5cb4d960b0ac548525eb591682cd8a577a90e1120050567ca3ee517a906e10 | candidate |
+| handoff/v004 | handoff | v004 | sha256:ee5cb4d960b0ac548525eb591682cd8a577a90e1120050567ca3ee517a906e10 | withdrawn |
+| handoff/v005 | handoff | v005 | sha256:711b3642b9da6ca35305648fea93cb3eb24964483324e9c1fda7f7176919d81a | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -338,3 +339,4 @@ Coverage: delivery v002 sha256:53f084194fca5a9c2f6d69aa05edfe3073753af087beabf0c
 | 2026-12-05T04:37:07Z | readiness-rework | readiness-review | independent-challenger | handoff v004 frozen sha256:ee5cb4d960b0ac548525eb591682cd8a577a90e1120050567ca3ee517a906e10; packet-only drift refresh on platform main 3d70a84 (I-001 SLICE-001 + T-011 sign-in fix); Q-093 A precondition met (PR 11); readiness-003 F-011, F-012 addressed |
 | 2026-12-05T04:39:51Z | readiness-review | handoff-approval | human:komy (product-owner) | reviews/readiness-004.md READY WITH ACCEPTED RISKS; F-001..F-012 fixed; F-013 (Q-096) and F-014 (sensitive_workflows enabled without the live acceptance run) for the owner before approval |
 | 2026-12-05T04:41:05Z | handoff-approval | readiness-rework | delivery-slicer | readiness-004 F-013: owner answered Q-096 yes (one re-run for the two known flaky tests in TASK-001 AC1, S1, S3); F-014: owner accepted the risk of sensitive_workflows=enabled without the live acceptance run; packet to name that residual risk — komy: "Yes, allow one re-run (Recommended)" [user-turn:2026-12-05/Yes, allow one re-run (Recommended)] |
+| 2026-12-05T04:44:23Z | readiness-rework | readiness-review | independent-challenger | handoff v005 frozen sha256:711b3642b9da6ca35305648fea93cb3eb24964483324e9c1fda7f7176919d81a; readiness-004 F-013 (Q-096 one re-run in TASK-001 AC1, S1, S3) and F-014 (RISK-214 named, accepted by komy as Q-097) addressed |

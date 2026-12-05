@@ -1,0 +1,9 @@
+Failed to read config file: spike004/gunicorn_spike.py
+Traceback (most recent call last):
+  File "/home/user/.venvs/nakuru/lib/python3.12/site-packages/gunicorn/app/base.py", line 111, in get_config_from_filename
+    spec.loader.exec_module(mod)
+  File "<frozen importlib._bootstrap_external>", line 995, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/home/user/nakuru-poultry-platform/spike004/gunicorn_spike.py", line 33, in <module>
+    raise RuntimeError(
+RuntimeError: SPIKE-004: the spike start configuration is selected but the switch carries no secret of at least 128 random bits; add --env SPIKE004_SECRET=<at least 32 hex characters> to GUNICORN_CMD_ARGS

@@ -1,0 +1,31 @@
+Source: OpenCode server-side transcript of tester session ses_db8bb3cdeffe2JaLOSPaX0MDmz (pass 6), read by the lead via oc-api.sh after the run; tool part output verbatim (no codes in it).
+command: node /home/user/claude30/.agent-pipeline/logs/T-013/tester-6/run_record.js /home/user/claude30/.agent-pipeline/logs/T-013/tester-6/bursts.meta.json /home/user/claude30/.agent-pipeline/logs/T-013/tester-4/run_hosted_script.py /home/user/claude30/.agent-pipeline/logs/T-013/tester-1/scripts/hosted_bursts.py --base-url https://139-59-189-18.sslip.io --mode simultaneous --limit-bursts 2 --exact-bursts 3 --phones-file /home/user/claude30/.agent-pipeline/logs/T-013/burst-phones-5.txt --out /home/user/claude30/.agent-pipeline/logs/T-013/tester-6/bursts.json
+tool start 2026-12-05T18:15:54.993000Z end 2026-12-05T18:18:37.670000Z
+burst 01 limit phone#0 oracle=pass
+burst 02 limit phone#1 oracle=pass
+burst 03 exact phone#2 oracle=pass
+
+
+<shell_metadata>
+User aborted the command
+</shell_metadata>
+Source: OpenCode server-side transcript of tester session ses_db8bb3cdeffe2JaLOSPaX0MDmz (pass 6), read by the lead via oc-api.sh after the run; tool part output verbatim (no codes in it).
+command: node /home/user/claude30/.agent-pipeline/logs/T-013/tester-6/run_record.js /home/user/claude30/.agent-pipeline/logs/T-013/tester-6/prewarm_bursts.meta.json /home/user/claude30/.agent-pipeline/logs/T-013/tester-6/prewarm_bursts.py
+tool start 2026-12-05T18:24:46.789000Z end 2026-12-05T18:24:52.603000Z
+utc_start=2026-12-05T18:24:46Z
+phone_index=0 request_status=200 code_requested=True
+phone_index=1 request_status=200 code_requested=True
+phone_index=2 request_status=200 code_requested=True
+phone_index=3 request_status=200 code_requested=True
+phone_index=4 request_status=200 code_requested=True
+utc_end=2026-12-05T18:24:52Z
+[run_record] utc_start=2026-12-05T18:24:46.856Z utc_end=2026-12-05T18:24:52.593Z exit_code=0
+
+Source: OpenCode server-side transcript of tester session ses_db8bb3cdeffe2JaLOSPaX0MDmz (pass 6), read by the lead via oc-api.sh after the run; tool part output verbatim (no codes in it).
+command: None
+tool start 2026-12-05T18:29:17.664000Z end 2026-12-05T18:29:17.670000Z
+Wrote file successfully.
+Source: OpenCode server-side transcript of tester session ses_db8bb3cdeffe2JaLOSPaX0MDmz (pass 6), read by the lead via oc-api.sh after the run; tool part output verbatim (no codes in it).
+command: None
+tool start 2026-12-05T19:00:17.987000Z end 2026-12-05T19:00:18.003000Z
+Edit applied successfully.

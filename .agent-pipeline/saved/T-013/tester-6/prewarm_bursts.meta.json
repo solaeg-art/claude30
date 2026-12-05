@@ -1,0 +1,8 @@
+{
+  "argv": [
+    "/home/user/claude30/.agent-pipeline/logs/T-013/tester-6/prewarm_bursts.py"
+  ],
+  "utc_start": "2026-12-05T18:24:46.856Z",
+  "utc_end": "2026-12-05T18:24:52.593Z",
+  "exit_code": 0
+}

@@ -1,0 +1,133 @@
+{
+  "item": "rehearsal item 2: 4 real 60 s holds, fifth busy, pages quick",
+  "port": 18011,
+  "count_samples": [
+    0,
+    1,
+    1,
+    2,
+    2,
+    3,
+    3,
+    3,
+    4
+  ],
+  "count_while_held": [
+    4,
+    4,
+    4
+  ],
+  "fifth": {
+    "status": 503,
+    "body": "SPIKE-004 BUSY",
+    "elapsed_s": 0.004
+  },
+  "pages": {
+    "signin": {
+      "status": 200,
+      "elapsed_s": 0.003
+    },
+    "health": {
+      "status": 200,
+      "elapsed_s": 0.013
+    }
+  },
+  "held": [
+    {
+      "index": 0,
+      "elapsed_s": 60.365,
+      "error": null,
+      "status": 200,
+      "body": "SPIKE-004 DONE",
+      "marker_done": true
+    },
+    {
+      "index": 1,
+      "elapsed_s": 60.244,
+      "error": null,
+      "status": 200,
+      "body": "SPIKE-004 DONE",
+      "marker_done": true
+    },
+    {
+      "index": 2,
+      "elapsed_s": 60.124,
+      "error": null,
+      "status": 200,
+      "body": "SPIKE-004 DONE",
+      "marker_done": true
+    },
+    {
+      "index": 3,
+      "elapsed_s": 60.004,
+      "error": null,
+      "status": 200,
+      "body": "SPIKE-004 DONE",
+      "marker_done": true
+    }
+  ],
+  "held_threads_alive_after_join": 0,
+  "wait_access_lines": [
+    "<2257> [05/Dec/2026:11:02:07 +0300] \"GET /spike004-wait/ HTTP/1.1\" 503 15 0.001910",
+    "<2257> [05/Dec/2026:11:02:07 +0300] \"GET /signin/ HTTP/1.1\" 200 11919 0.002715",
+    "<2257> [05/Dec/2026:11:02:07 +0300] \"GET /health/ HTTP/1.1\" 200 16 0.012702",
+    "<2256> [05/Dec/2026:11:03:06 +0300] \"GET /spike004-wait/ HTTP/1.1\" 200 15 60.002069",
+    "<2257> [05/Dec/2026:11:03:06 +0300] \"GET /spike004-wait/ HTTP/1.1\" 200 15 60.002200",
+    "<2257> [05/Dec/2026:11:03:06 +0300] \"GET /spike004-wait/ HTTP/1.1\" 200 15 60.002456",
+    "<2257> [05/Dec/2026:11:03:06 +0300] \"GET /spike004-wait/ HTTP/1.1\" 200 15 60.002066"
+  ],
+  "wait_records": [
+    {
+      "pid": 2257,
+      "status": 503,
+      "bytes": 15,
+      "elapsed_s": 0.00191,
+      "line": "<2257> [05/Dec/2026:11:02:07 +0300] \"GET /spike004-wait/ HTTP/1.1\" 503 15 0.001910"
+    },
+    {
+      "pid": 2256,
+      "status": 200,
+      "bytes": 15,
+      "elapsed_s": 60.002069,
+      "line": "<2256> [05/Dec/2026:11:03:06 +0300] \"GET /spike004-wait/ HTTP/1.1\" 200 15 60.002069"
+    },
+    {
+      "pid": 2257,
+      "status": 200,
+      "bytes": 15,
+      "elapsed_s": 60.0022,
+      "line": "<2257> [05/Dec/2026:11:03:06 +0300] \"GET /spike004-wait/ HTTP/1.1\" 200 15 60.002200"
+    },
+    {
+      "pid": 2257,
+      "status": 200,
+      "bytes": 15,
+      "elapsed_s": 60.002456,
+      "line": "<2257> [05/Dec/2026:11:03:06 +0300] \"GET /spike004-wait/ HTTP/1.1\" 200 15 60.002456"
+    },
+    {
+      "pid": 2257,
+      "status": 200,
+      "bytes": 15,
+      "elapsed_s": 60.002066,
+      "line": "<2257> [05/Dec/2026:11:03:06 +0300] \"GET /spike004-wait/ HTTP/1.1\" 200 15 60.002066"
+    }
+  ],
+  "wait_served_pids": [
+    2256,
+    2257,
+    2257,
+    2257
+  ],
+  "checks": {
+    "count_read_4": true,
+    "count_stable_4": true,
+    "held_all_4": true,
+    "held_in_58_65": true,
+    "fifth_503": true,
+    "fifth_under_2s": true,
+    "pages_normal": true,
+    "both_workers_served": true
+  },
+  "pass": true
+}

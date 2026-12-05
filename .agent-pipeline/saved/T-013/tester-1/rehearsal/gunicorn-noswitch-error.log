@@ -1,0 +1,15 @@
+[2026-12-05 08:05:55 +0000] [3485] [INFO] Starting gunicorn 27.0.1
+[2026-12-05 08:05:55 +0000] [3485] [INFO] Listening at: http://127.0.0.1:18012 (3485)
+[2026-12-05 08:05:55 +0000] [3485] [INFO] Using worker: sync
+[2026-12-05 08:05:55 +0000] [3486] [INFO] Booting worker with pid: 3486
+[2026-12-05 08:05:55 +0000] [3487] [INFO] Booting worker with pid: 3487
+[2026-12-05 08:05:55 +0000] [3485] [INFO] Control socket listening at /root/.gunicorn/gunicorn.ctl
+2026-12-05 11:05:57,785 WARNING django.request Not Found: /spike004-nope/
+2026-12-05 11:05:57,809 WARNING django.request Not Found: /spike004-wait/
+2026-12-05 11:05:57,811 WARNING django.request Not Found: /spike004-wait/
+[2026-12-05 11:06:00 +0300] [3486] [INFO] Worker exiting (pid: 3486)
+[2026-12-05 08:06:00 +0000] [3485] [INFO] Handling signal: term
+[2026-12-05 11:06:00 +0300] [3487] [INFO] Worker exiting (pid: 3487)
+[2026-12-05 08:06:00 +0000] [3485] [INFO] Worker (pid:3486) was sent SIGTERM!
+[2026-12-05 08:06:00 +0000] [3485] [INFO] Worker (pid:3487) was sent SIGTERM!
+[2026-12-05 08:06:00 +0000] [3485] [INFO] Shutting down: Master

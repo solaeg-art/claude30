@@ -1,0 +1,24 @@
+{
+  "item": "rehearsal item 1: switch line starts, health ok, spike worker, 2 workers",
+  "bind": "127.0.0.1:18011",
+  "master_pid": 2255,
+  "worker_pids": [
+    2256,
+    2257
+  ],
+  "worker_class_line": "worker_class                       = spike004.worker.Spike004ThreadWorker",
+  "health": {
+    "status": 200,
+    "body_len": 16,
+    "elapsed_s": 0.285
+  },
+  "print_config_exit": 0,
+  "print_config_stderr_tail": [],
+  "checks": {
+    "print_config_exit_0": true,
+    "worker_class_is_spike": true,
+    "two_worker_pids": true,
+    "health_ok": true
+  },
+  "pass": true
+}

@@ -1,0 +1,49 @@
+Preparation pass complete. Files are under `.agent-pipeline/logs/T-013/tester-2/` only:
+
+- `guide.md` — revised guide
+- `report.md` — this report in file form
+- `burst-phones.txt` — 20 reserved burst phones
+
+No hosted requests, no server changes, no task-record edit, no secret values printed or written.
+
+## What changed in the guide
+
+- **Step 4 is now exact tap-by-tap fixtures for AC1**, derived from the `caa931d` code: pickup agrovet party, supplier party, helper party, product if none usable, group, open order, and one farmer registered by the helper. The farmer is required because `policy.orders` shows a helper only open orders of groups whose farmers chose that helper (`HelperChoice`, created by `registration.register`); without it the helper sees “No orders.”
+- Each sub-step states expected result and paste-back; a reusable `/test-phones/` code-reading procedure is included for every party sign-in; the only literal UI-label correction found was `/test-phones/` **Open** (not “Unlock”).
+- **Step 7 uses the existing `/root/spike004-secret`**: `SECRET=$(cat /root/spike004-secret)`, checked for presence/length/format without printing, appended to the one `GUNICORN_CMD_ARGS` line; no new secret and no cloud-settings step.
+- LEAD table filled where settleable. Step 6 uses the public fetch URL and the lead-named reviewed commit, not the pass-1 `ca0a38f`.
+- Added Step 4b for the optional 20 reserved burst accounts.
+
+## Fixture list (made-up)
+
+| Fixture | Name | Phone |
+| --- | --- | --- |
+| Helper | `Spike004 Helper` | `+254799200101` |
+| Supplier | `Spike004 Feeds` | `+254799200102` |
+| Pickup agrovet | `Spike004 Agrovet` | `+254799200103` |
+| Farmer | `Spike004 Farmer` | `+254799200104` |
+| Group | `Spike004 Group` | — |
+| Product | `Spike004 Feed` (Feed, bags) | — |
+| Open order | same product/group, locked 1000, delivery 100, date today+10 days, min 1 | — |
+| Burst accounts (20) | `Spike004 Burst 01`…`20` | `+254799400001`–`+254799400020` |
+| Load sign-in numbers (no accounts) | — | `+254799310000`–`+254799310015` |
+| Timed sign-in phone (no account) | — | `+254799320001` |
+
+## Open `[ask lead]` items
+
+1. **Exact spike commit for Step 6** — the reviewed builder-2 code needs a new commit/push; the current branch tip `ca0a38f` is pass 1 and predates the F-1/F-2 fix.
+2. **Burst accounts** — confirm the 20-phone list/count and whether those helper-role accounts already exist; if not, komy must create them (Step 4b). A smaller repeat would depart from the approved 10 limit + 10 exact default.
+3. **Who removes the `SPIKE004_SECRET` cloud value at the end** (test-phones password stays).
+4. **Before-state commit for put-back** — already recorded; the lead should paste the recorded value into Step 15.
+
+## Script-argument changes
+
+No script source was changed. Hosted run needs:
+
+- `--helper-phone +254799200101` on `hosted_timing.py` and `hosted_load.py` (default is the demo-seed helper `+254799100005`).
+- `--signin-phone +254799320001` and `--signin-phone-prefix +2547993100` to use the reserved no-account blocks.
+- `--hold-grace 20` so komy can read `limit.count` before the fifth request; `--hold-rounds 10` for 10 counted requests per page.
+- `hosted_bursts.py --phones-file …/burst-phones.txt`; no `--phones-no-password`.
+- Secrets/password remain environment-only; never on the command line.
+
+No local dry-run was possible in this pass; no local copy is running.

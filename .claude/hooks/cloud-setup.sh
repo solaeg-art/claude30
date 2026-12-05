@@ -46,7 +46,7 @@ PW_FILE="$ROOT/.agent-pipeline/.oc-password"
 printf '%s\n' "$PORT" > "$ROOT/.agent-pipeline/.oc-port"
 mkdir -p "$ROOT/.agent-pipeline/logs"
 
-( cd "$ROOT" && OPENCODE_PASSWORD="$(cat "$PW_FILE")" nohup opencode serve --port "$PORT" \
+( cd "$ROOT" && OPENCODE_PASSWORD="$(cat "$PW_FILE")" OPENCODE_SERVER_PASSWORD="$(cat "$PW_FILE")" nohup opencode serve --port "$PORT" \
     > "$ROOT/.agent-pipeline/logs/opencode-serve.log" 2>&1 & )
 
 for _ in $(seq 1 20); do

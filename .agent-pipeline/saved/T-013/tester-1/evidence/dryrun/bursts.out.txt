@@ -1,0 +1,15 @@
+$ hosted_bursts.py --base-url http://127.0.0.1:18012 --mode simultaneous --limit-bursts 1 --exact-bursts 2 --phones-path /demo/phones/ --phones-no-password --helper-phone +254799100005 --out /home/user/claude30/.agent-pipeline/logs/T-013/tester-1/evidence/dryrun/bursts.json
+
+STDOUT:
+burst 01 limit phone#0 oracle=pass
+burst 02 exact phone#0 oracle=pass
+burst 03 exact phone#0 oracle=pass
+{
+  "mode": "simultaneous",
+  "phones_reserved": 1,
+  "all_oracles_pass": true,
+  "oracle_failures": []
+}
+
+
+STDERR:

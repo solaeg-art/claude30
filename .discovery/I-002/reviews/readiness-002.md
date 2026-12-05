@@ -1,0 +1,44 @@
+# Review - readiness pass 002
+
+> Written by the independent reviewer only, into `reviews/<gate>-<NNN>.md`.
+> Inputs are the frozen candidate, the review charter, the project's own
+> guidance, and prior numbered findings, never the author's working
+> transcript. The reviewer never edits the artifact under review and never
+> approves it. A later pass closes every earlier finding by number.
+
+Gate: readiness
+Pass: 002
+Reviewer-role: independent-challenger
+Fresh-context: yes
+Candidate: baselines/handoff/v002
+Candidate-hash: sha256:ea19e8b77804eef739f1b939dcdb371b774bd6f274b568c1cb69f5d90398a144
+Inputs: .discovery/I-002/baselines/handoff/v002/ (artifacts/07-execution-handoff.md, artifacts/decisions/DEC-007.md, artifacts/decisions/DEC-012.md, MANIFEST.md); the approved parents it names (requirements v012 "Kinds of number in a plan"; design v002 and delivery v002 searched for the points below) under .discovery/I-002/baselines/; .discovery/I-002/MANIFEST.md (only to check the cited answers Q-089 to Q-092, their receipts, the risk acceptances and the frozen hash); charter .discovery/_toolkit/roles/independent-challenger.md; .discovery/_toolkit/discovery-flow.md (Gate 6); template .discovery/_toolkit/templates/initiative/REVIEW.md; CLAUDE.md; earlier pass reviews/readiness-001.md; platform repository /home/user/nakuru-poultry-platform read-only at caa931d8 (deploy/server/compose.yaml, config/settings/, apps/core/codes.py, apps/parties/auth.py, callers of codes.check). No drafts or author reasoning were used. The aggregate hash could not be recomputed here (no shell); it matches the one in the dispatch and in MANIFEST.md (Latest-handoff and the 2026-12-02T12:03:01Z transition row).
+Verdict: NOT READY
+Residual-risks: none
+
+Checks that hold: the packet header, repository, target branch and base SHA are unchanged from v001 and still read caa931d8; blocking questions are none; Q-091 (B) and Q-092 (A) are answered by komy with receipts in MANIFEST.md; the waiting-address route (c) is workable as described: the compose web command is `gunicorn config.wsgi --bind 0.0.0.0:8000 --workers 2` with `env_file: app.env`, so a start configuration and thread values can arrive through the environment without touching an existing file; Prohibited-paths, TASK-002 Out-of-scope, AC6 and AC7 now agree; every task has 5 to 7 criteria, each with environment, fixtures, tolerance, method and evidence owner; TASK-003 AC1 now carries every kind in requirements v012 "Kinds of number in a plan"; the sensitive fail-closed limit is stated; linked residual risks RISK-003, RISK-012, RISK-203 and RISK-208 are accepted by komy in MANIFEST.md. Nine earlier findings are fixed. One new finding blocks.
+
+## Findings
+
+### F-010 - [high] TASK-001 AC5 will very likely fail because of an existing unlocked counter in the sign-in code check, and one run of a race decides whether that counts as a thread failure
+- Where: .discovery/I-002/baselines/handoff/v002/artifacts/07-execution-handoff.md, TASK-001 AC5 (and AC4's "already present at Base-sha" rule); S1 third bullet; TASK-002 AC6 (SPIKE-004 is "yes" only if TASK-001 AC1 to AC5 hold)
+- Problem: At caa931d8, `apps/core/codes.py` `check()` reads the code row with `.first()`, adds 1 to `attempts` in Python, and saves it, with no row lock; `ATOMIC_REQUESTS` is False (config/settings/base.py) and the sign-in caller (`apps/parties/auth.py` `finish_signin`) adds no lock. `MAX_ATTEMPTS = 5` deletes the row on the fifth counted wrong code. Sent one at a time, AC5's 20 wrong codes delete the code after the fifth, so the right code is no longer accepted. Sent at once to 16 threads, most of them read `attempts` before any of them saves, so updates are lost (the password-hash check is slow, which widens the overlap). The row will very likely survive with a low count, and the right code will still be accepted. With 2 unthreaded workers, at most two checks overlap, so the count almost always reaches 5. AC5 says a difference counts as a thread failure unless "the same burst without threads also shows" it. That depends on how one unthreaded run happened to interleave. The predictable result is SPIKE-004 "no" under S1, which sends I-002 back to planning for DEC-012 Option B and a new sponsor answer. The cause is a defect in existing code that the packet forbids touching (CON-001, Prohibited-paths), and a row lock could fix it. Neither the design v002 nor delivery v002 baselines mention this counter. The packet does not say whether a pre-existing race that threads make much worse means Option A fails, or is a defect to report and handle separately. It also gives one run per configuration for a result that depends on timing.
+- Why it matters: AC5 is a stop-or-go criterion for DEC-012, and every later slice rests on it. As written, the tester decides the outcome by reading one sample of a race and judging whether the unthreaded run "also shows" it. The real decision is whether a fixable sign-in weakness should cost the approved design. That is an architecture and risk decision for komy, and execution would be making it by accident. The same race also means that today, under threads, far more than 5 guesses per sign-in code would get through. That affects security for the whole platform, whatever SPIKE-004 decides.
+- Requested change: Before re-freezing, the lead takes this to komy (architect and risk-owner). He decides what a difference traced to an existing unlocked counter means for SPIKE-004: a "no" (Option B), or a pre-existing defect that is reported and handled outside this slice while SPIKE-004 is judged on everything else. The packet records his answer and makes AC5, AC4's "already present" rule and S1 follow it. Make the comparison repeatable: name how many bursts each configuration (threaded, unthreaded, one at a time) gets and how their results combine, so one lucky or unlucky interleaving cannot decide the result. Also make sure the security weakness reaches komy as a named risk or defect report with an owner, whatever he decides about the spike.
+
+## Closure of earlier findings
+> One row per finding from every earlier pass. Closure is exactly one of fixed,
+> withdrawn, disputed (the note answers the author's reason) or accepted-risk
+> (the note cites the RISK-NNN a human accepted with pex.sh risk accept).
+
+| Finding | Pass | Closure | Note |
+| --- | --- | --- | --- |
+| F-001 | 001 | fixed | TASK-001 Constraints now say AC1 is single-threaded and not a thread-safety check, and that no criterion may be called "the suite run under threads". New AC4 (threaded gunicorn, at least 16 clients, at least 2,000 requests, compared with one-at-a-time and unthreaded runs) and AC5 (sign-in burst) run platform code under concurrency. A new issue in AC5 is raised separately as F-010. |
+| F-002 | 001 | fixed | "Waiting address on the hosted test copy" fixes route (c): new files only on the spike branch, new app.env entries only, DJANGO_SETTINGS_MODULE unchanged. Q-092 A (no fallback, stop and ask komy) is under S8. Prohibited-paths, TASK-002 Out-of-scope, AC6 and AC7 agree. |
+| F-003 | 001 | fixed | TASK-003 AC1 (2) requires at least 5 sentences per language for every kind in requirements v012 "Kinds of number in a plan", including "by" sizes, ages and periods, step counts, ranges, thousands separators, laki/elfu/milioni, and decimals and fractions. The remaining gap is now filed under RISK-003 and NFR-006 (accepted by komy) and no longer under RISK-012. |
+| F-004 | 001 | fixed | TASK-002 Constraints define client-side timing, sequential timed requests, the hold window (opens after the fifth gets the busy answer, closes at 50 seconds), repeated holds, and an attempt rule (invalid, pass, fail, two confirming attempts, at most five, S8). The 2.0-second limit is unchanged. |
+| F-005 | 001 | fixed | The contradiction is gone. The exposure is named with komy (risk-owner) as its owner, and his answer Q-091 B ("no separate risk entry; the protection is enough", receipt user-turn:2026-12-02/Q-091 B, push) is recorded in MANIFEST.md and cited in the packet. The secret and the unknown-address answer are checked in TASK-002 AC3. |
+| F-006 | 001 | fixed | TASK-001 AC1 compares only test ids that exist at Base-sha and lists new tests separately. |
+| F-007 | 001 | fixed | The busy answer is HTTP 503 with the body marker `SPIKE-004 BUSY`; a held request's answer is 200 with `SPIKE-004 DONE`. Both are checked in TASK-002 AC3. |
+| F-008 | 001 | fixed | "End state of the hosted test copy after TASK-002" says the copy goes back to its earlier commit and earlier app.env entries, and the thread values do not stay. TASK-002 AC6 checks entry names, the file fingerprint and the process settings. |
+| F-009 | 001 | fixed | TASK-003 AC7 requires a confirmation before the re-score for every post-run change, by komy or (for Swahili) the Q-090 reader, and never by the reader's builder. An unconfirmed change does not count. |

@@ -1,0 +1,110 @@
+{
+  "item": "rehearsal item 4: killed worker reclaim (F-1)",
+  "master_pid": 2255,
+  "workers_before": [
+    2256,
+    2257
+  ],
+  "killed_worker_pid": 2256,
+  "kill_time": "2026-12-05T08:03:48+0000",
+  "replacement_worker_pid": 2843,
+  "replacement_wait": [
+    {
+      "t": 0.0,
+      "workers": [
+        2256,
+        2257
+      ]
+    },
+    {
+      "t": 0.5,
+      "workers": [
+        2257,
+        2843
+      ]
+    }
+  ],
+  "old_holds_reached_4": true,
+  "old_count_seen": [
+    0,
+    1,
+    1,
+    2,
+    2,
+    3,
+    3,
+    3,
+    4
+  ],
+  "old_held": [
+    {
+      "index": 0,
+      "status": 200,
+      "body": "SPIKE-004 DONE",
+      "error": null,
+      "elapsed_s": 60.652
+    },
+    {
+      "index": 1,
+      "status": 200,
+      "body": "SPIKE-004 DONE",
+      "error": null,
+      "elapsed_s": 60.532
+    },
+    {
+      "index": 2,
+      "status": 200,
+      "body": "SPIKE-004 DONE",
+      "error": null,
+      "elapsed_s": 60.41
+    },
+    {
+      "index": 3,
+      "status": null,
+      "body": "",
+      "error": "RemoteDisconnected: Remote end closed connection without response",
+      "elapsed_s": null
+    }
+  ],
+  "old_threads_alive_after_join": 0,
+  "count_after_old_holds": [
+    0
+  ],
+  "new_holds_reached_4": true,
+  "new_count_seen": [
+    0,
+    1,
+    1,
+    2,
+    2,
+    3,
+    3,
+    3,
+    4
+  ],
+  "fifth": {
+    "status": 503,
+    "body": "SPIKE-004 BUSY",
+    "elapsed_s": 0.003
+  },
+  "error_log_lines": [
+    "[2026-12-05 08:03:48 +0000] [2255] [ERROR] Worker (pid:2256) was sent SIGKILL! Perhaps out of memory?",
+    "[2026-12-05 08:03:48 +0000] [2843] [INFO] Booting worker with pid: 2843",
+    "[2026-12-05 08:03:48 +0000] [2255] [INFO] Control socket listening at /root/.gunicorn/gunicorn.ctl"
+  ],
+  "access_log_lines": [
+    "<2257> [05/Dec/2026:11:04:48 +0300] \"GET /spike004-wait/ HTTP/1.1\" 200 15 60.003428",
+    "<2257> [05/Dec/2026:11:04:48 +0300] \"GET /spike004-wait/ HTTP/1.1\" 200 15 60.002946",
+    "<2257> [05/Dec/2026:11:04:48 +0300] \"GET /spike004-wait/ HTTP/1.1\" 200 15 60.002100"
+  ],
+  "checks": {
+    "old_holds_reached_4": true,
+    "killed_one_worker": true,
+    "worker_replaced": true,
+    "old_slots_freed": true,
+    "new_holds_reached_4": true,
+    "fifth_503_busy": true,
+    "fifth_under_2s": true
+  },
+  "pass": true
+}

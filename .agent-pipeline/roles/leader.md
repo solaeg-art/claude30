@@ -100,7 +100,10 @@ through oc.sh. Roles, harnesses, and model providers are separate concepts.
    increments Review loop count when routing back, never the worker. A finding
    with no concrete code defect/no code change could address routes to test
    without spending a code-fix loop; record the reason. Minor defects do not
-   qualify. Resolve disputes by numbered written evidence and log adjudication;
+   qualify. After a PASS verdict, do not spend a review loop on its minor
+   findings: go on to test, record them in the Decisions log and carry them to
+   a later task or packet notes; fix them in this task only if the human asks
+   (owner rule, 2026-12-03). Loops are kept for CHANGES_REQUESTED. Resolve disputes by numbered written evidence and log adjudication;
    unsettled disagreements go to the human.
 5. Populate the tester role row and dispatch required suites/routed checks.
    Tester reports, never fixes. Real failures return to implementer; the lead

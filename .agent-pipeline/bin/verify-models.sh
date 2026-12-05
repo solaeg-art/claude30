@@ -41,7 +41,7 @@ fi
 ATTEMPT=1
 while :; do
   # File redirection avoids CLI output truncation observed with large catalogs.
-  "$TIMEOUT_BIN" 10 opencode api GET /api/model --server "$SERVER" \
+  "$TIMEOUT_BIN" 10 "$REPO_ROOT/.agent-pipeline/bin/oc-api.sh" GET /api/model --server "$SERVER" \
     --param directory="$REPO_ROOT" > "$CATALOG" 2>/dev/null \
     || die "catalog unavailable at $SERVER (server/auth/timeout); no ids verified"
   RC=0
@@ -69,7 +69,8 @@ try:
         raise ValueError("data is not an array")
     have = {}
     for row in rows:
-        provider, model = row["providerID"], row["modelID"]
+        # OpenCode 1.19 names the model field "id"; older servers used "modelID".
+        provider, model = row["providerID"], row.get("modelID", row.get("id"))
         if not isinstance(provider, str) or not isinstance(model, str):
             raise ValueError("invalid model id")
         if not isinstance(row.get("enabled"), bool) or not isinstance(row.get("variants"), list):

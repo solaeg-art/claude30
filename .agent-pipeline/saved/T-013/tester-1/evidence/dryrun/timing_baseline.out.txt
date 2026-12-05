@@ -1,0 +1,108 @@
+$ hosted_timing.py --base-url http://127.0.0.1:18012 --mode baseline --rounds 2 --signin-phone +254799300001 --phones-path /demo/phones/ --phones-no-password --helper-phone +254799100005 --out /home/user/claude30/.agent-pipeline/logs/T-013/tester-1/evidence/dryrun/timing_baseline.json
+
+STDOUT:
+{
+  "mode": "baseline",
+  "base_url": "http://127.0.0.1:18012",
+  "signin_phone": "+254799300001",
+  "helper_phone": "+254799100005",
+  "helper_signin": {
+    "status": 302,
+    "path": "/signin/code/"
+  },
+  "order_path": "/orders/2132d6dc-0e1e-4740-9f35-c960ddacbede/",
+  "rounds": 2,
+  "sets": [
+    [
+      {
+        "method": "GET",
+        "path": "/signin/",
+        "status": 200,
+        "elapsed_s": 0.004,
+        "content_encoding": "gzip",
+        "url": "http://127.0.0.1:18012/signin/",
+        "error": null
+      },
+      {
+        "method": "POST",
+        "path": "/signin/",
+        "status": 200,
+        "elapsed_s": 0.04,
+        "content_encoding": "gzip",
+        "url": "http://127.0.0.1:18012/signin/",
+        "error": null
+      },
+      {
+        "method": "GET",
+        "path": "/orders/",
+        "status": 200,
+        "elapsed_s": 0.024,
+        "content_encoding": "gzip",
+        "url": "http://127.0.0.1:18012/orders/",
+        "error": null
+      },
+      {
+        "method": "GET",
+        "path": "/orders/2132d6dc-0e1e-4740-9f35-c960ddacbede/",
+        "status": 200,
+        "elapsed_s": 0.044,
+        "content_encoding": "gzip",
+        "url": "http://127.0.0.1:18012/orders/2132d6dc-0e1e-4740-9f35-c960ddacbede/",
+        "error": null
+      }
+    ],
+    [
+      {
+        "method": "GET",
+        "path": "/signin/",
+        "status": 200,
+        "elapsed_s": 0.013,
+        "content_encoding": "gzip",
+        "url": "http://127.0.0.1:18012/signin/",
+        "error": null
+      },
+      {
+        "method": "POST",
+        "path": "/signin/",
+        "status": 200,
+        "elapsed_s": 0.026,
+        "content_encoding": "gzip",
+        "url": "http://127.0.0.1:18012/signin/",
+        "error": null
+      },
+      {
+        "method": "GET",
+        "path": "/orders/",
+        "status": 200,
+        "elapsed_s": 0.023,
+        "content_encoding": "gzip",
+        "url": "http://127.0.0.1:18012/orders/",
+        "error": null
+      },
+      {
+        "method": "GET",
+        "path": "/orders/2132d6dc-0e1e-4740-9f35-c960ddacbede/",
+        "status": 200,
+        "elapsed_s": 0.045,
+        "content_encoding": "gzip",
+        "url": "http://127.0.0.1:18012/orders/2132d6dc-0e1e-4740-9f35-c960ddacbede/",
+        "error": null
+      }
+    ]
+  ],
+  "summary": {
+    "requests": 8,
+    "max_s": 0.045,
+    "median_s": 0.025
+  },
+  "checks": {
+    "all_statuses_normal": true,
+    "every_time_under_2s": true,
+    "order_page_timed": true,
+    "helper_signed_in": true
+  },
+  "pass": true
+}
+
+
+STDERR:

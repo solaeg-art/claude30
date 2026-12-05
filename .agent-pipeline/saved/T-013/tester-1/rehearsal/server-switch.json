@@ -1,0 +1,36 @@
+{
+  "mode": "switch",
+  "label": "switch",
+  "settings_module": "config.settings.demo",
+  "bind": "127.0.0.1:18011",
+  "master_pid": 9122,
+  "launcher_pid": 9122,
+  "worker_pids": [
+    9123,
+    9124
+  ],
+  "workers": [
+    {
+      "pid": 9123,
+      "cmd": "/home/user/.venvs/nakuru/bin/python3.12 /home/user/.venvs/nakuru/bin/gunicorn config.wsgi --bind 127.0.0.1:18011 --workers 2 --pid /home/user/claude30/.agent-pipeline/logs/T-013/tester-1/rehearsal/gunicorn-switch.pid --error-logfile /home/user/claude30/.agent-pipeline/logs/T-013/tester-1/rehearsal/gunicorn-switch-error.log --access-logfile /home/user/claude30/.agent-pipeline/logs/T-013/tester-1/rehearsal/gunicorn-switch-access.log --access-logformat %(p)s %(t)s \"%(r)s\" %(s)s %(b)s %(L)s --capture-output"
+    },
+    {
+      "pid": 9124,
+      "cmd": "/home/user/.venvs/nakuru/bin/python3.12 /home/user/.venvs/nakuru/bin/gunicorn config.wsgi --bind 127.0.0.1:18011 --workers 2 --pid /home/user/claude30/.agent-pipeline/logs/T-013/tester-1/rehearsal/gunicorn-switch.pid --error-logfile /home/user/claude30/.agent-pipeline/logs/T-013/tester-1/rehearsal/gunicorn-switch-error.log --access-logfile /home/user/claude30/.agent-pipeline/logs/T-013/tester-1/rehearsal/gunicorn-switch-access.log --access-logformat %(p)s %(t)s \"%(r)s\" %(s)s %(b)s %(L)s --capture-output"
+    }
+  ],
+  "health": {
+    "status": 200,
+    "body_len": 16,
+    "elapsed_s": 0.275
+  },
+  "pidfile": "/home/user/claude30/.agent-pipeline/logs/T-013/tester-1/rehearsal/gunicorn-switch.pid",
+  "logs": {
+    "error": "/home/user/claude30/.agent-pipeline/logs/T-013/tester-1/rehearsal/gunicorn-switch-error.log",
+    "access": "/home/user/claude30/.agent-pipeline/logs/T-013/tester-1/rehearsal/gunicorn-switch-access.log",
+    "launcher": "/home/user/claude30/.agent-pipeline/logs/T-013/tester-1/rehearsal/gunicorn-switch-launcher.log"
+  },
+  "secret_file": "/tmp/spike004-rehearsal-secret",
+  "gunicorn_exit": null,
+  "started_at": "2026-12-05T08:26:13+0000"
+}

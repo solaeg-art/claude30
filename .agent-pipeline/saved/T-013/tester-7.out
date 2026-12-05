@@ -1,0 +1,9 @@
+oc.sh: agent=tester model=opencode-go/deepseek-v4.1-flash ceiling=1800s idle=600s server=http://localhost:4096 session=ses_db8bb3cdeffe2JaLOSPaX0MDmz auto=0
+oc.sh: session=ses_db8bb3cdeffe2JaLOSPaX0MDmz
+**T-013 tester pass 7 — DONE. All 5 bursts PASS (5/5).**
+
+- Bursts: UTC 18:26:26.965–18:27:09.916; limit 001/002, exact 003/004/005; both exact outcomes covered. Pass-6 stop: bursts 01–03 had completed (`oracle=pass`), no `bursts.json` was written; burst 04 may have requested a code, no attempts captured. Pass-7 reused accounts 001–003 (only five exist) — recorded as weaker isolation.
+- Pass-6 hosted results recorded: AC1 met (baseline 40 requests, max 0.986 s; run 1 invalid from stale SMS code), AC2 met (10 holds, max 0.974 s), AC3 met (fifth 503 BUSY 0.53–0.72 s, held 200 DONE 60.34–60.75 s, secret checks pass), AC4(c) tests met (2080×16 clients, 154 s concurrent vs 1021 s sequential, 0/2080 mismatches, 0 5xx).
+- Evidence: `.agent-pipeline/logs/T-013/tester-6/run_notes.md` + JSON/meta. Task record Test results Run 2 and Latest handoff updated.
+- Still pending komy: step 11 count log, step 12 logs (AC4 a/b), step 14 AC5 names, step 15/16 put-back (AC6). AC5 settings, AC6, AC7 not tester-verified here.
+- Next: **lead** (review evidence; then komy step 12/14, put-back, and the SPIKE-004 answer).

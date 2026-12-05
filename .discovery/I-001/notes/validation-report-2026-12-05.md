@@ -139,4 +139,74 @@ Cost per delivered photo, assuming ~3 tries: about KES 15-25 in AI cost plus a 1
 
 **Riskiest assumption to test first:** that Kenyan agents will **pay** (KES 1,500+) for staged photos instead of using free AI tools or nothing.
 
-Open question Q-001 (does the owner already have agent contacts?) is still unanswered.
+Q-001 answered by owner (2026-12-05): "No contacts yet". Owner chose the 90-day
+test below over the 14-day test ("correct, b"). Assumption A-001 records what it tests.
+
+## 8. 90-day validation test (owner's choice, starting from zero contacts)
+
+Rule for all 90 days: **no app is built.** You make the staged photos yourself with an
+existing AI tool (about $20-40/month) and deliver them by WhatsApp. Use only photos you
+took yourself or that the agent sent you with permission. Every photo carries a
+"Virtually staged" label.
+
+### Before day 1 (one weekend)
+- WhatsApp Business number, one-page landing page, Paystack account (national ID + bank or M-Pesa).
+- 10 before/after samples from empty rooms you photographed with the owner's permission.
+- A simple tracking sheet with one row per person: name of agency, area, date met, sample sent, paid (KES), bought again, where they heard of you.
+- Short privacy note and terms (label rule, no people or documents in photos, photo-rights promise).
+
+### Stage 1 — Days 1-30: will anyone pay? (hand-selling)
+| Action | Detail |
+| --- | --- |
+| Find agents | Each week, call or WhatsApp 20 agents whose listings on BuyRentKenya/Jiji show **empty rooms**; offer to restage 2 photos of that exact listing for free. |
+| Walk-ins | 2 half-days a week in Kilimani, Kileleshwa, Westlands, Ruaka, Syokimau agency offices. |
+| Groups | One before/after post a week in KPRA and Facebook property groups (follow group rules). |
+| Close | After the free sample: "KES 1,500 for your next 10 photos, paid by M-Pesa." |
+
+| Day-30 measure | Pass | Fail |
+| --- | --- | --- |
+| People contacted | ≥ 80 | < 40 |
+| Took the free sample | ≥ 20 | < 10 |
+| **Paid at least KES 1,500** | **≥ 5** | **≤ 1 → stop or change the idea** |
+| Photos accepted with no "you changed the room" complaint | ≥ 80% | < 60% |
+
+2-4 payers: change one thing only (price, or who you sell to, e.g. property managers or developers instead of agents) and run 2 more weeks before stage 2.
+
+### Stage 2 — Days 31-60: do they come back at the real price?
+| Action | Detail |
+| --- | --- |
+| No more free samples for existing customers | Sell bundles at full price. |
+| Price test | Offer new people either KES 300 per photo or the KES 1,500 bundle; see which sells more. |
+| Keep finding | 15 new contacts a week. |
+| Time log | Record minutes spent per photo, so we know what the app must automate. |
+| Legal check | One short consultation with a Kenyan lawyer on data-office (ODPC) registration and labelling, before revenue grows. |
+
+| Day-60 measure | Pass | Fail |
+| --- | --- | --- |
+| Paying customers in total | ≥ 10 | < 5 |
+| Stage-1 payers who bought again | ≥ 40% | < 20% |
+| Money collected in days 31-60 | ≥ KES 15,000 (~$115) | < KES 6,000 |
+| Your time per delivered photo | ≤ 10 min | > 30 min (quality problem) |
+
+### Stage 3 — Days 61-90: can it grow without your visits?
+| Action | Detail |
+| --- | --- |
+| Referrals | Free 10-photo bundle for each customer who brings a paying agent. |
+| Content | 2 short before/after videos a week (TikTok, Facebook, WhatsApp Status). |
+| Partners | Ask 2-3 property photographers to resell staging to their clients for a cut. |
+| Stop visiting | No walk-ins in the last 3 weeks: see what arrives on its own. |
+
+| Day-90 measure | Pass → build the app (`/discover I-001`, then `/feature`) | Fail |
+| --- | --- | --- |
+| Paying customers in total | ≥ 20 | < 10 |
+| Money collected in days 61-90 | ≥ KES 30,000 (~$230) | < KES 12,000 |
+| New customers who came without a visit | ≥ 5 | 0 |
+| Monthly tool + data costs as share of revenue | ≤ 30% | > 60% |
+
+### Budget for 90 days (USD, estimates)
+AI tool $60-120 · transport and printing $100 · domain $15 · lawyer consult: unknown, get a quote.
+Expected total: about $200-250 plus the lawyer, inside the $500 launch budget.
+
+### Bring back when you return
+Your tracking sheet totals for each stage, the price-test result, minutes per photo,
+and the lawyer's answer. These become evidence for the framing step.

@@ -68,11 +68,12 @@ Current-handoff: none
 ## Questions
 | ID | Class | Gate | Question | Answer-owner | Resolution-owner | Due | State | Answer | Receipt |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Q-001 | blocking | 1 | Do you already have contacts with Kenyan real-estate agents or property managers, or any sign they want this? | sponsor | lead | before framing (Gate 1) | open | — | none |
+| Q-001 | blocking | 1 | Do you already have contacts with Kenyan real-estate agents or property managers, or any sign they want this? | sponsor | lead | before framing (Gate 1) | answered | No contacts yet | Owner; user-turn:2026-12-05/No contacts yet, I'll run the 90-day test first |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |
 | --- | --- | --- | --- |
+| A-001 | Kenyan agents, property managers or developers will pay at least KES 1,500 for virtually staged photos instead of using free AI tools or nothing. To be tested by the owner's 90-day hand-selling test. | sponsor | open |
 
 ## Decisions
 | ID | Owning-gate | Owner | State | Proposal-hash | Superseded-by |

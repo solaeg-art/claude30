@@ -42,8 +42,8 @@ belong in this shareable file.
 | Planner | Matching verified lead harness | Checkable spec/scope; task record only, never source/outcomes |
 | Implementer | OpenCode builder: `opencode-go/glm-5.3-flash` | Approved source, patch, decisions; never criteria/outcomes or commits |
 | Optional implementer | Claude senior-dev: `sonnet`, or Codex codex-dev with resolved runtime model | Explicit per-task choice and verified dispatch; never both implementers |
-| Reviewer | `opencode-go/minimax-m2.7`; fallback `opencode-go/deepseek-v4-flash` | Independent-family review, per-AC citations and numbered findings; source read-only |
-| Tester | `opencode-go/deepseek-v4-flash` | Commands, authorship, AC coverage, failure triage; never source fixes or acceptance |
+| Reviewer | `opencode-go/minimax-m3`; fallback `opencode-go/deepseek-v4.1-flash` | Independent-family review, per-AC citations and numbered findings; source read-only |
+| Tester | `opencode-go/deepseek-v4.1-flash` | Commands, authorship, AC coverage, failure triage; never source fixes or acceptance |
 
 Role, harness, and model provider are different: adding another OpenCode provider
 normally changes assignments, not team rules. Different provider names/apps do
@@ -123,8 +123,8 @@ transcripts are diagnostic only. Load optional skills only when useful.
 
 ## Dispatch invariants
 
-Assignments: builder `opencode-go/glm-5.3-flash`; reviewer `opencode-go/minimax-m2.7`;
-reviewer fallback `opencode-go/deepseek-v4-flash`; tester `opencode-go/deepseek-v4-flash`.
+Assignments: builder `opencode-go/glm-5.3-flash`; reviewer `opencode-go/minimax-m3`;
+reviewer fallback `opencode-go/deepseek-v4.1-flash`; tester `opencode-go/deepseek-v4.1-flash`.
 They must match provenance and runtime assignments; report drift.
 Load only the selected backend's `.agent-pipeline/adapters/<backend>.md` before
 its first use: OpenCode provider/model → opencode; codex/<id> → codex;
@@ -173,7 +173,7 @@ through oc.sh. Roles, harnesses, and model providers are separate concepts.
    renewed approval. A second bounce goes to the human, never another planner lap.
 2. Resolve actual served implementer/reviewer model-maker families. Different
    providers/harnesses or two OpenAI-family models are not independent review.
-   If the primary shares the author family, consider fallback `opencode-go/deepseek-v4-flash`;
+   If the primary shares the author family, consider fallback `opencode-go/deepseek-v4.1-flash`;
    dispatch only if approved and independently resolved, and record why.
    If neither is independent or identity is unknown, stop. A fallback of `none`
    is disabled: stop for an approved assignment, never dispatch it.

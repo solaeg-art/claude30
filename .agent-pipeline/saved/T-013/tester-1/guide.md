@@ -25,9 +25,9 @@ The lead will fill in the places marked **LEAD:** before this is sent to you.
 | Item | Value |
 | --- | --- |
 | The site address | `https://139-59-189-18.sslip.io` (check it is still this) |
-| The platform folder on the droplet | `LEAD:` (for example `~/nakuru-poultry-platform`) |
-| The spike branch name and exact commit | `LEAD:` (branch `t-013-spike004`, commit `ca0a38f…`) |
-| How the spike commit reaches the server (fetch/token) | `LEAD:` |
+| The platform folder on the droplet | `/root/nakuru-poultry-platform` (= `~/nakuru-poultry-platform` as root; from docs/runbooks/droplet-deploy.md) |
+| The spike branch name and exact commit | branch `t-013-spike004`, commit `ca0a38f69f8d66b1793931d96c695b6d94a0450e` (checked on GitHub by the lead) |
+| How the spike commit reaches the server (fetch/token) | `git fetch https://github.com/solaeg-art/kenya-poultry t-013-spike004` (the repository is public; no token) |
 | The made-up helper phone for the timed order pages | `LEAD:` (made-up, not a secret) |
 | A free made-up number range for the load's sign-in phone step (no live code/limit) | `LEAD:` (the tester passes it as a prefix; made-up numbers only) |
 | How many reserved made-up accounts the bursts use, and their phones | `LEAD:` (the tester reads them from a file; made-up, not secrets) |

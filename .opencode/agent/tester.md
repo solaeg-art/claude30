@@ -6,7 +6,7 @@ temperature: 0.1
 permission:
   read: allow
   # Unlisted outside folders are refused (deny, not ask: an unanswered ask ends a run).
-  # T-014 only (owner-approved 2026-12-06); remove at task close. Phase 1: set writer.
+  # T-014 only (owner-approved 2026-12-06); remove at task close.
   external_directory:
     "*": deny
     "/home/user/nakuru-poultry-platform/**": allow
@@ -20,19 +20,13 @@ permission:
     "*": deny
     "e2e/**": allow
     ".agent-pipeline/tasks/T-*.md": allow
-    # T-014 only (owner-approved 2026-12-06); remove at task close. Phase 1: set writer.
-    "/home/user/nakuru-poultry-platform/apps/numreader/sentence_set/en.json": allow
-    "/home/user/nakuru-poultry-platform/apps/numreader/sentence_set/sw.json": allow
-    "/home/user/nakuru-poultry-platform/tests/test_numreader_set.py": allow
+    # T-014 only (owner-approved 2026-12-06); remove at task close.
     ".agent-pipeline/logs/T-014/**": allow
   write:
     "*": deny
     "e2e/**": allow
     ".agent-pipeline/tasks/T-*.md": allow
-    # T-014 only (owner-approved 2026-12-06); remove at task close. Phase 1: set writer.
-    "/home/user/nakuru-poultry-platform/apps/numreader/sentence_set/en.json": allow
-    "/home/user/nakuru-poultry-platform/apps/numreader/sentence_set/sw.json": allow
-    "/home/user/nakuru-poultry-platform/tests/test_numreader_set.py": allow
+    # T-014 only (owner-approved 2026-12-06); remove at task close.
     ".agent-pipeline/logs/T-014/**": allow
   patch: deny
   question: deny

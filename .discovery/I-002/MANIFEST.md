@@ -15,7 +15,7 @@ Current-owner: delivery-slicer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: gate 5 reopened by komy: SLICE-001 done (SPIKE-004 yes T-012 T-013, SPIKE-002 yes T-014), re-slice so SLICE-002 becomes Now and plan its packet; invalidated: delivery/v002 handoff/v006 → next: delivery-slicer
+Latest-handoff: delivery v003 approved by komy (product-owner,delivery-rep) against sha256:111e72c6c85097609fce8f7c568e069a3358d54e8285ecf1b5c77810d6af0d1e; draft the Now-slice handoff packet → next: delivery-slicer
 
 ## Profile
 Profile: sensitive
@@ -55,7 +55,7 @@ Agent-toolkit-commit: 2db06e7f2ed25721f86de3aa95561f166d9c67c8
 ## Baselines
 Current-requirements: v012
 Current-design: v002
-Current-delivery: v002
+Current-delivery: v003
 Current-handoff: v006
 
 | Key | Type | Version | Hash | State |
@@ -82,6 +82,7 @@ Current-handoff: v006
 | handoff/v004 | handoff | v004 | sha256:ee5cb4d960b0ac548525eb591682cd8a577a90e1120050567ca3ee517a906e10 | withdrawn |
 | handoff/v005 | handoff | v005 | sha256:711b3642b9da6ca35305648fea93cb3eb24964483324e9c1fda7f7176919d81a | invalidated |
 | handoff/v006 | handoff | v006 | sha256:9a9b6ad78b1ebe5715e7a7d4ac0f7ddd4e37a0b8f6a0bac4f29078c0f3fbb002 | invalidated |
+| delivery/v003 | delivery | v003 | sha256:111e72c6c85097609fce8f7c568e069a3358d54e8285ecf1b5c77810d6af0d1e | approved |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -96,6 +97,7 @@ Current-handoff: v006
 | delivery/v002 | sha256:53f084194fca5a9c2f6d69aa05edfe3073753af087beabf0ca097b67cb3a2ced | komy | product-owner,delivery-rep | 2026-12-02T11:38:58Z | I approve delivery v002 sha256:53f08419. The plan is doable. | user-turn:2026-12-02/I approve delivery v002 sha256:53f08419. The plan is doable. | product-owner: delivery v002 fixes the map with SLICE-001's one temporary, test-only waiting address on the hosted test copy (Q-089 A); everything else as v001 (Q-084 A order); only the Now slice gets a packet; delivery-rep: komy confirms the slices are feasible (no estimates); the ADR-015 reopen (Q-088 A) before the SLICE-004 packet will reopen this map again; under sensitive_workflows=fail-closed no packet can be authorized for the building team |
 | handoff/v005 | sha256:711b3642b9da6ca35305648fea93cb3eb24964483324e9c1fda7f7176919d81a | komy | product-owner,risk-owner | 2026-12-05T04:48:18Z | Approve v005 (Recommended) | user-turn:2026-12-05/Approve v005 (Recommended) | product-owner: packet v005 becomes the building team's contract for SLICE-001 (TASK-001 threads test, TASK-002 hosted waiting test, TASK-003 number reader); changes need a new version and readiness pass; nothing launched, made-up data only; risk-owner: RISK-003, RISK-012, RISK-203, RISK-208 and RISK-214 (accepted as Q-097) stay open as residual risks while the spikes run; reversible because no real data or launch is involved; F-015 failures outside the re-run rule go to the owner, not a silent no |
 | handoff/v006 | sha256:9a9b6ad78b1ebe5715e7a7d4ac0f7ddd4e37a0b8f6a0bac4f29078c0f3fbb002 | komy | product-owner,risk-owner | 2026-12-06T16:11:27Z | Approve v006 (Recommended) | user-turn:2026-12-06/Approve v006 (Recommended) | product-owner: packet v006 becomes the building team's contract for SLICE-001 on Base-sha 92c84b4, TASK-001 and TASK-002 stay done at 3d70a84 (Q-099), only TASK-003 number reader remains, new files only, made-up data, reachable from no page, PR 13 held until TASK-003 is done (Q-098), changes need a new version and readiness pass, readiness-006 F-017 and F-018 low carried to the building team in writing. risk-owner: RISK-003, RISK-012, RISK-203, RISK-208 and RISK-214 (Q-097) stay open as residual risks while the spike runs, reversible because nothing launches and no real data is used |
+| delivery/v003 | sha256:111e72c6c85097609fce8f7c568e069a3358d54e8285ecf1b5c77810d6af0d1e | komy | product-owner,delivery-rep | 2026-12-06T17:52:15Z | Approve v003 (Recommended) | user-turn:2026-12-06/Approve v003 (Recommended) | product-owner: SLICE-001 recorded done, SLICE-002 becomes Now with order SLICE-003 to SLICE-008 unchanged, SLICE-002 closes the reader's three known limits before any farmer-facing check relies on it, hosted checks wait for I-001 log deletion (Q-101 A), reader merged to main now with PR 13 (Q-102 B), changes need a map reopen, nothing launches and production keeps the planner switched off. delivery-rep: confirms SLICE-002 is feasible, no estimates committed, execution team owns estimates |
 
 ## Questions
 | ID | Class | Gate | Question | Answer-owner | Resolution-owner | Due | State | Answer | Receipt |
@@ -194,12 +196,14 @@ Current-handoff: v006
 | Q-092 | non-blocking | 6 | If the planned way to switch on the test address (a test-only start file switched on by one new setting) cannot be made to work, may the team instead change the test-copy-only address list file on a never-merged test branch? (A) no, stop and ask komy then; (B) yes, as a fallback only | product-owner | lead | during SLICE-001, only if needed | answered | A: no fallback; if the planned way to switch on the test address does not work, the team stops and asks komy | komy; user-turn:2026-12-02/Q-091 A, Q-092 A, push |
 | Q-093 | blocking | 6 | The platform's sign-in code check (apps/core/codes.py) has an existing race: simultaneous wrong codes can be miscounted, so the 5-try limit can be beaten, and threads make it worse; it would likely turn SPIKE-004 into a 'no'. (A) fix the existing sign-in race first, as a small separate platform fix by the building team with its own test, then run SLICE-001 against the fixed code; (B) treat it as a known existing defect: AC5 reports it to komy and it does not count against threads; (C) drop the sign-in burst from SPIKE-004 | architect | lead | before the SLICE-001 packet re-freeze | answered | A: fix the existing sign-in race first, as a small separate platform fix by the building team with its own test; SLICE-001 then runs against the fixed code | komy; user-turn:2026-12-02/Q-093 A, push |
 | Q-094 | non-blocking | 6 | Freeze and review the refreshed packet now, or wait until the separate sign-in attempt-counter fix (Q-093 A precondition) merges, to avoid a second drift refresh? | product-owner | lead | before freezing handoff v004 | answered | Sign-in fix first (Recommended) | komy; user-turn:2026-12-04/Sign-in fix first (Recommended) |
-| Q-095 | non-blocking | 6 | ADR-015's list of I-001 edits misses the 420-pixel landing rule and the _styles.html change (signed-in tabs from 1152 px). No I-002 decision changes, but the later slice adding the planner link and tab (RISK-207) depends on them. Record as a note for that slice? | architect | lead | before the slice adding the planner link and tab | open | — | none |
+| Q-095 | non-blocking | 6 | ADR-015's list of I-001 edits misses the 420-pixel landing rule and the _styles.html change (signed-in tabs from 1152 px). No I-002 decision changes, but the later slice adding the planner link and tab (RISK-207) depends on them. Record as a note for that slice? | architect | lead | before the slice adding the planner link and tab | answered | Yes, note for stage 2 (Recommended) | komy; user-turn:2026-12-06/Yes, note for stage 2 (Recommended) |
 | Q-096 | non-blocking | 6 | Should TASK-001 AC1 get the same one-re-run rule for the two known flaky tests (tests/test_task001_access.py::test_ac2_supplier_scope, tests/test_task008_ops.py::test_ac1_alert_payloads_and_health_page_carry_no_personal_data) that komy allowed in T-010 and T-011? Until answered, AC1, S1 and S3 stand as written (fail-closed). | architect | lead | before the building team plans TASK-001 | answered | Yes, allow one re-run (Recommended) | komy; user-turn:2026-12-05/Yes, allow one re-run (Recommended) |
 | Q-097 | blocking | 6 | Do you (sponsor and risk-owner) accept the risk of lifting the safety lock for high-risk projects (sensitive_workflows=enabled in .discovery/pex.config, 2026-12-04) without the toolkit's live sensitive acceptance run, so the planning team's role write boundaries and reviewer independence for I-002 are instructions, not observed enforcement (packet RISK-214, prose)? | risk-owner | lead | before approve handoff | answered | Yes, I accept this risk | komy; user-turn:2026-12-05/Yes, I accept this risk |
 | Q-098 | blocking | 6 | Open pull request 13 changes two existing tests named in the Q-096 rule. Merge it before the refreshed packet is frozen (another refresh) or hold it until TASK-003 is done? | komy (product-owner) | lead | before handoff freeze | answered | Hold #13 until later (Recommended) | komy (product-owner); user-turn:2026-12-06/Hold #13 until later (Recommended) |
 | Q-099 | blocking | 6 | Do TASK-001 and TASK-002, executed and passed at 3d70a84 before the runbook-only drift, stand as done without re-running, so only TASK-003 runs from 92c84b4? | product-owner | lead | before handoff freeze | answered | Yes, they stay done (Recommended) | komy; user-turn:2026-12-06/Yes, they stay done (Recommended) |
 | Q-100 | blocking | 6 | Should pull request 13 (two existing base tests changed) be merged before the SLICE-002 packet is frozen? | komy | lead | before SLICE-002 handoff freeze | answered | Merge #13 first (Recommended) | komy; user-turn:2026-12-06/Merge #13 first (Recommended) |
+| Q-101 | blocking | 5 | Delivery v003 question 7: SLICE-002's three hosted-server checks (log inventory, VER-201 hosted cases, VER-202 with real planner pages) wait for I-001's SLICE-002 log deletion on that server (A), or move to SLICE-005's hosted sitting (B, map change)? | komy | lead | delivery v003 approval | answered | A: wait for log deletion (Recommended) | komy; user-turn:2026-12-06/A: wait for log deletion (Recommended) |
+| Q-102 | blocking | 6 | Delivery v003 question 6: does the SPIKE-002 reader branch t-014-spike002 reach main with SLICE-002's first work after its three known limits are closed (A), or is it merged to main now together with pull request 13, the SLICE-002 packet then explicitly allowing changes to the reader and its tests (B)? | komy | lead | before SLICE-002 handoff freeze | answered | B: merge now with #13 | komy; user-turn:2026-12-06/B: merge now with #13 |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |
@@ -261,7 +265,7 @@ Current-handoff: v006
 | RISK-213 | risk-owner | accepted | komy | Accept RISK-208, RISK-209, RISK-210, RISK-212, RISK-213 | user-turn:2026-12-01/Accept RISK-208, RISK-209, RISK-210, RISK-212, RISK-213 | sha256:65ccc85f9839ab3dcad8658a5e9078149de3bb2ec9483077eefef465743da9bf |
 
 ## Coverage
-Coverage: handoff v006 sha256:9a9b6ad78b1ebe5715e7a7d4ac0f7ddd4e37a0b8f6a0bac4f29078c0f3fbb002: stage=handoff nodes=152 outcomes=1 requirements=67 verified=67 sliced=67 tasks=3
+Coverage: delivery v003 sha256:111e72c6c85097609fce8f7c568e069a3358d54e8285ecf1b5c77810d6af0d1e: stage=delivery nodes=148 outcomes=1 requirements=67 verified=67 sliced=67 tasks=0
 
 ## Invalidations
 | When | From-gate | Impact | Invalidated | Reason | Human | Receipt |
@@ -358,3 +362,5 @@ Coverage: handoff v006 sha256:9a9b6ad78b1ebe5715e7a7d4ac0f7ddd4e37a0b8f6a0bac4f2
 | 2026-12-06T16:10:53Z | readiness-review | handoff-approval | human:komy (product-owner) | readiness-006 READY WITH ACCEPTED RISKS on v006 sha256:9a9b6ad78b1ebe5715e7a7d4ac0f7ddd4e37a0b8f6a0bac4f29078c0f3fbb002, F-017 and F-018 low |
 | 2026-12-06T16:11:27Z | handoff-approval | ready-with-accepted-risks | lead | handoff v006 approved by komy (product-owner,risk-owner) against sha256:9a9b6ad78b1ebe5715e7a7d4ac0f7ddd4e37a0b8f6a0bac4f29078c0f3fbb002 |
 | 2026-12-06T17:36:00Z | ready-with-accepted-risks | slicing | delivery-slicer | gate 5 reopened by komy: SLICE-001 done (SPIKE-004 yes T-012 T-013, SPIKE-002 yes T-014), re-slice so SLICE-002 becomes Now and plan its packet; invalidated: delivery/v002 handoff/v006 |
+| 2026-12-06T17:44:40Z | slicing | delivery-approval | human:komy (product-owner) | delivery v003 frozen sha256:111e72c6c85097609fce8f7c568e069a3358d54e8285ecf1b5c77810d6af0d1e, SLICE-001 done (both spikes yes), SLICE-002 now |
+| 2026-12-06T17:52:15Z | delivery-approval | slicing | delivery-slicer | delivery v003 approved by komy (product-owner,delivery-rep) against sha256:111e72c6c85097609fce8f7c568e069a3358d54e8285ecf1b5c77810d6af0d1e; draft the Now-slice handoff packet |

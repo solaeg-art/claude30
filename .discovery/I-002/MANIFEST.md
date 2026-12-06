@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: readiness-rework
-Current-owner: delivery-slicer
+Status: readiness-review
+Current-owner: independent-challenger
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: execution rejection 2026-12-06: TASK-004 AC3 versus AC4 contradiction on en-nf-009, packet-only fix → next: delivery-slicer
+Latest-handoff: handoff v009 frozen sha256:91b9d16c42c7915baa61de6d9efdc55dec03f308321e29b0b3a5ce38fbd6b45d, TASK-004 AC4 corrected per Q-106 after execution rejection of v008 → next: independent-challenger
 
 ## Profile
 Profile: sensitive
@@ -85,6 +85,7 @@ Current-handoff: v008
 | delivery/v003 | delivery | v003 | sha256:111e72c6c85097609fce8f7c568e069a3358d54e8285ecf1b5c77810d6af0d1e | approved |
 | handoff/v007 | handoff | v007 | sha256:8354db9c124b61ea31cc50de944b1484dc3c189ba0817c225fbc0a2221d64a26 | withdrawn |
 | handoff/v008 | handoff | v008 | sha256:b3ed08b57dc90a2fe35415d094603e6f17ff22d3415296d28d4c81b98464f5c0 | invalidated |
+| handoff/v009 | handoff | v009 | sha256:91b9d16c42c7915baa61de6d9efdc55dec03f308321e29b0b3a5ce38fbd6b45d | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -380,3 +381,4 @@ Coverage: handoff v008 sha256:b3ed08b57dc90a2fe35415d094603e6f17ff22d3415296d28d
 | 2026-12-06T18:34:59Z | handoff-approval | ready-with-accepted-risks | lead | handoff v008 approved by komy (product-owner,risk-owner) against sha256:b3ed08b57dc90a2fe35415d094603e6f17ff22d3415296d28d4c81b98464f5c0 |
 | 2026-12-06T18:59:51Z | ready-with-accepted-risks | handoff-rejected | lead | execution rejected handoff/v008: TASK-004 AC4 requires the eleventh-hour sentence to return 11, but it is frozen-set number-free sentence en-nf-009 that AC3 requires to pass unchanged and byte-identical, so AC3 and AC4 cannot both hold (route readiness-rework) |
 | 2026-12-06T18:59:54Z | handoff-rejected | readiness-rework | delivery-slicer | execution rejection 2026-12-06: TASK-004 AC3 versus AC4 contradiction on en-nf-009, packet-only fix |
+| 2026-12-06T19:01:33Z | readiness-rework | readiness-review | independent-challenger | handoff v009 frozen sha256:91b9d16c42c7915baa61de6d9efdc55dec03f308321e29b0b3a5ce38fbd6b45d, TASK-004 AC4 corrected per Q-106 after execution rejection of v008 |

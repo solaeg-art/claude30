@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: readiness-rework
-Current-owner: delivery-slicer
+Status: readiness-review
+Current-owner: independent-challenger
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: execution rejection 2026-12-06: drift 3d70a84 to 92c84b4, two runbook docs changed, slicer assesses for packet-only refresh → next: delivery-slicer
+Latest-handoff: handoff v006 frozen sha256:9a9b6ad78b1ebe5715e7a7d4ac0f7ddd4e37a0b8f6a0bac4f29078c0f3fbb002, packet-only drift refresh 3d70a84 to 92c84b4, Q-098 and Q-099 answered → next: independent-challenger
 
 ## Profile
 Profile: sensitive
@@ -81,6 +81,7 @@ Current-handoff: v005
 | handoff/v003 | handoff | v003 | sha256:3ff52c7c39f1ef8c021737e4cf930140669455a11adf01c280e94d335d474766 | withdrawn |
 | handoff/v004 | handoff | v004 | sha256:ee5cb4d960b0ac548525eb591682cd8a577a90e1120050567ca3ee517a906e10 | withdrawn |
 | handoff/v005 | handoff | v005 | sha256:711b3642b9da6ca35305648fea93cb3eb24964483324e9c1fda7f7176919d81a | invalidated |
+| handoff/v006 | handoff | v006 | sha256:9a9b6ad78b1ebe5715e7a7d4ac0f7ddd4e37a0b8f6a0bac4f29078c0f3fbb002 | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -349,3 +350,4 @@ Coverage: handoff v005 sha256:711b3642b9da6ca35305648fea93cb3eb24964483324e9c1fd
 | 2026-12-05T04:48:18Z | handoff-approval | ready-with-accepted-risks | lead | handoff v005 approved by komy (product-owner,risk-owner) against sha256:711b3642b9da6ca35305648fea93cb3eb24964483324e9c1fda7f7176919d81a |
 | 2026-12-06T16:02:40Z | ready-with-accepted-risks | handoff-rejected | lead | execution rejected handoff/v005: S7 drift: execution repository main moved from Base-sha 3d70a84 to 92c84b4 (PR 12, two runbook documentation files only), check-drift reports DRIFT before TASK-003 planning, slicer to assess changed paths (route readiness-rework) |
 | 2026-12-06T16:02:43Z | handoff-rejected | readiness-rework | delivery-slicer | execution rejection 2026-12-06: drift 3d70a84 to 92c84b4, two runbook docs changed, slicer assesses for packet-only refresh |
+| 2026-12-06T16:08:37Z | readiness-rework | readiness-review | independent-challenger | handoff v006 frozen sha256:9a9b6ad78b1ebe5715e7a7d4ac0f7ddd4e37a0b8f6a0bac4f29078c0f3fbb002, packet-only drift refresh 3d70a84 to 92c84b4, Q-098 and Q-099 answered |

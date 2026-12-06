@@ -322,23 +322,21 @@ the spike branches predate pull request 12; that is an effect of the base
 move, not a change by the spike, and nothing those criteria protect
 differs between the two commits. The tasks stay in the packet unchanged so
 the trace (SLICE-001, SPIKE-004, `pex.sh map`) remains complete. TASK-003
-(SPIKE-002) is the only task still to run, from Base-sha 92c84b4. Whether
-the building team records TASK-001 and TASK-002 as carried over from the
-v005 authorization is for the lead (proposed question below).
+(SPIKE-002) is the only task still to run, from Base-sha 92c84b4. Q-099
+(answered "Yes, they stay done (Recommended)" by komy; receipt
+user-turn:2026-12-06/Yes, they stay done (Recommended)): TASK-001 and
+TASK-002 stand as done at 3d70a84 and are not re-run.
 
-### For the lead (proposed questions; no decision taken here)
-- Carry-over: please confirm with komy, through the readiness review, that
-  TASK-001 and TASK-002 stand as executed at 3d70a84 and are not re-run
-  under this packet (non-blocking for TASK-003, which needs neither).
+### Pull request 13 and other notes for the lead
 - Pull request 13 (open, "Base tests: flock-size check ignores digits
   inside UUIDs (needs komy's approval)") changes tests/test_task001_access.py
   and tests/test_task008_ops.py, the two tests named in the Q-096 one-re-run
   rule, which are existing tests under CON-001 and VER-013. It is not on
-  main and is not part of this drift. If it merges before TASK-003's
-  execution planning, S7 applies again, and that drift would likely be
-  material (CON-001, VER-013, Q-096 wording in TASK-001 AC1, S1, S3). A
-  question for komy in the manner of Q-094: merge pull request 13 before
-  this packet is frozen, or hold it until TASK-003 is done.
+  main and is not part of this drift. Q-098 (answered "Hold #13 until later
+  (Recommended)" by komy; receipt user-turn:2026-12-06/Hold #13 until later
+  (Recommended)): pull request 13 stays unmerged until TASK-003 is done. If
+  it is merged earlier anyway, S7 applies, and that drift would likely be
+  material (CON-001, VER-013, Q-096 wording in TASK-001 AC1, S1, S3).
 - The read-only deploy key now on the internet-reachable test copy is a
   platform operations matter outside I-002; the lead may wish to make the
   data-owner aware. No I-002 risk entry is proposed.
@@ -416,7 +414,7 @@ In every case, yes or no, the copy is put back to exactly its state before the t
 - Nothing is sent to Anthropic; no key exists on any copy (VER-205).
 
 ### Task order
-The precondition in "Repository and base" holds at Base-sha 92c84b4: the separate sign-in fix is merged (3d70a84). TASK-001 and TASK-002 were executed at 3d70a84 under handoff v005 (T-012, T-013, done; SPIKE-004 yes) and are not re-run (see "Tasks already executed at 3d70a84"); TASK-003 remains. As for any packet, no task starts until this refreshed packet is frozen, reviewed and authorized, and `pex.sh check-drift I-002` shows no drift (S7). Then TASK-001 and TASK-003 can start at once and run in either order; neither needs the hosted test copy. TASK-002 starts only after TASK-001 passes (Q-089 is answered A). The slice's result is two written answers: SPIKE-004 is "yes" only if TASK-001 and TASK-002 both pass; SPIKE-002 is "yes" only if TASK-003 passes. On a "no", S1 or S2 applies and nothing else in I-002 is built.
+The precondition in "Repository and base" holds at Base-sha 92c84b4: the separate sign-in fix is merged (3d70a84). TASK-001 and TASK-002 were executed at 3d70a84 under handoff v005 (T-012, T-013, done; SPIKE-004 yes) and are not re-run (Q-099; see "Tasks already executed at 3d70a84"); TASK-003 remains. As for any packet, no task starts until this refreshed packet is frozen, reviewed and authorized, and `pex.sh check-drift I-002` shows no drift (S7). Then TASK-001 and TASK-003 can start at once and run in either order; neither needs the hosted test copy. TASK-002 starts only after TASK-001 passes (Q-089 is answered A). The slice's result is two written answers: SPIKE-004 is "yes" only if TASK-001 and TASK-002 both pass; SPIKE-002 is "yes" only if TASK-003 passes. On a "no", S1 or S2 applies and nothing else in I-002 is built.
 
 ## TASK-001 - SPIKE-004 local part: thread settings through the environment only, platform pages safe under threads, existing suite unchanged
 Owning-gate: 6

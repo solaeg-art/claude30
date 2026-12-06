@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: ready-with-accepted-risks
-Current-owner: lead
+Status: readiness-rework
+Current-owner: delivery-slicer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: handoff v008 approved by komy (product-owner,risk-owner) against sha256:b3ed08b57dc90a2fe35415d094603e6f17ff22d3415296d28d4c81b98464f5c0 → next: lead
+Latest-handoff: execution rejection 2026-12-06: TASK-004 AC3 versus AC4 contradiction on en-nf-009, packet-only fix → next: delivery-slicer
 
 ## Profile
 Profile: sensitive
@@ -84,7 +84,7 @@ Current-handoff: v008
 | handoff/v006 | handoff | v006 | sha256:9a9b6ad78b1ebe5715e7a7d4ac0f7ddd4e37a0b8f6a0bac4f29078c0f3fbb002 | invalidated |
 | delivery/v003 | delivery | v003 | sha256:111e72c6c85097609fce8f7c568e069a3358d54e8285ecf1b5c77810d6af0d1e | approved |
 | handoff/v007 | handoff | v007 | sha256:8354db9c124b61ea31cc50de944b1484dc3c189ba0817c225fbc0a2221d64a26 | withdrawn |
-| handoff/v008 | handoff | v008 | sha256:b3ed08b57dc90a2fe35415d094603e6f17ff22d3415296d28d4c81b98464f5c0 | approved |
+| handoff/v008 | handoff | v008 | sha256:b3ed08b57dc90a2fe35415d094603e6f17ff22d3415296d28d4c81b98464f5c0 | invalidated |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -210,6 +210,7 @@ Current-handoff: v008
 | Q-103 | blocking | 6 | Q-103: with the planner switch on, two I-001 tests in tests/test_content_learn_links.py fail because they expect exactly today's front-page and menu entries plus Learn. (A) the CI run keeps the switch off as production does until launch, no test changes. (B) change the two tests after a small ADR-015 reopen. | komy | lead | before SLICE-002 handoff freeze | answered | A: tests run with planner off (Recommended) | komy; user-turn:2026-12-06/A: tests run with planner off (Recommended) |
 | Q-104 | blocking | 6 | Q-104 (readiness-007 F-019): templates/web/landing.html line 136 holds the whole section bar including I-001's Learn link. How does ADR-015 own-lines apply to inserting the Farm planner link in that bar? (A) the planner link is inserted on that line before the closing nav, every existing character of the line including I-001's Learn link stays byte-identical, and that is checked instead of added-lines-only (architect reading, no design change). (B) reopen ADR-015. | komy | lead | before SLICE-002 handoff freeze | answered | Edit the line, keep Learn intact (Recommended) | komy; user-turn:2026-12-06/Edit the line, keep Learn intact (Recommended) |
 | Q-105 | blocking | 6 | Q-105 (readiness-007 F-020): TASK-005 AC4 asks for the same cookies as the Learn page, which checks whether the visitor is signed in, while the packet's fixed decision says planner views never read the user or session. (A) design wins: planner pages set no cookie for any visitor and never read identity, AC4 reworded. (B) copy Learn, bending the no-identity rule, which needs a design reopen. | komy | lead | before SLICE-002 handoff freeze | answered | No cookies, no identity look (Recommended) | komy; user-turn:2026-12-06/No cookies, no identity look (Recommended) |
+| Q-106 | blocking | 6 | Q-106: TASK-004 AC4 says the sentence The eleventh-hour repair saved the roof returns 11, but it is frozen-set number-free sentence en-nf-009, which AC3 keeps byte-identical and passing. Is eleventh-hour read as no number (an idiom, frozen set unchanged) or as 11 (frozen set expected value changes)? | komy | lead | before refreshed SLICE-002 handoff freeze | answered | No number: it's an expression (Recommended) | komy; user-turn:2026-12-06/No number: it's an expression (Recommended) |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |
@@ -294,6 +295,7 @@ Coverage: handoff v008 sha256:b3ed08b57dc90a2fe35415d094603e6f17ff22d3415296d28d
 | 2026-12-06T16:02:40Z | handoff/v005 | sha256:711b3642b9da6ca35305648fea93cb3eb24964483324e9c1fda7f7176919d81a | rejected | route=readiness-rework; source=export commit=183d8d8f02b69311aad416a9c52449ab103d9d6c, building-team feature TASK-003 preflight 2026-12-06, check-drift DRIFT; reason=S7 drift: execution repository main moved from Base-sha 3d70a84 to 92c84b4 (PR 12, two runbook documentation files only), check-drift reports DRIFT before TASK-003 planning, slicer to assess changed paths |
 | 2026-12-06T16:11:38Z | handoff/v006 | sha256:9a9b6ad78b1ebe5715e7a7d4ac0f7ddd4e37a0b8f6a0bac4f29078c0f3fbb002 | exported | commit=77a1df54888e8d28a7c87e273e96ff08fda12484 |
 | 2026-12-06T18:35:12Z | handoff/v008 | sha256:b3ed08b57dc90a2fe35415d094603e6f17ff22d3415296d28d4c81b98464f5c0 | exported | commit=d80c47a4fa2955e1ef40b61204735edab3f8d361 |
+| 2026-12-06T18:59:51Z | handoff/v008 | sha256:b3ed08b57dc90a2fe35415d094603e6f17ff22d3415296d28d4c81b98464f5c0 | rejected | route=readiness-rework; source=export commit=d80c47a4fa2955e1ef40b61204735edab3f8d361, building-team T-015 planner pass 1, 2026-12-06; reason=TASK-004 AC4 requires the eleventh-hour sentence to return 11, but it is frozen-set number-free sentence en-nf-009 that AC3 requires to pass unchanged and byte-identical, so AC3 and AC4 cannot both hold |
 
 ## Transition log
 | When | From | To | Owner | Evidence |
@@ -376,3 +378,5 @@ Coverage: handoff v008 sha256:b3ed08b57dc90a2fe35415d094603e6f17ff22d3415296d28d
 | 2026-12-06T18:28:09Z | readiness-rework | readiness-review | independent-challenger | handoff v008 frozen sha256:b3ed08b57dc90a2fe35415d094603e6f17ff22d3415296d28d4c81b98464f5c0, readiness-007 F-019 (Q-104), F-020 (Q-105), F-021 addressed |
 | 2026-12-06T18:31:41Z | readiness-review | handoff-approval | human:komy (product-owner) | readiness-008 READY WITH ACCEPTED RISKS on v008 sha256:b3ed08b57dc90a2fe35415d094603e6f17ff22d3415296d28d4c81b98464f5c0, F-022 low |
 | 2026-12-06T18:34:59Z | handoff-approval | ready-with-accepted-risks | lead | handoff v008 approved by komy (product-owner,risk-owner) against sha256:b3ed08b57dc90a2fe35415d094603e6f17ff22d3415296d28d4c81b98464f5c0 |
+| 2026-12-06T18:59:51Z | ready-with-accepted-risks | handoff-rejected | lead | execution rejected handoff/v008: TASK-004 AC4 requires the eleventh-hour sentence to return 11, but it is frozen-set number-free sentence en-nf-009 that AC3 requires to pass unchanged and byte-identical, so AC3 and AC4 cannot both hold (route readiness-rework) |
+| 2026-12-06T18:59:54Z | handoff-rejected | readiness-rework | delivery-slicer | execution rejection 2026-12-06: TASK-004 AC3 versus AC4 contradiction on en-nf-009, packet-only fix |

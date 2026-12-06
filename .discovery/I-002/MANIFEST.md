@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: readiness-review
-Current-owner: independent-challenger
+Status: readiness-rework
+Current-owner: delivery-slicer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: handoff v007 frozen sha256:8354db9c124b61ea31cc50de944b1484dc3c189ba0817c225fbc0a2221d64a26, SLICE-002 packet on base 7d076b3, Q-100 Q-101 Q-102 Q-103 answered → next: independent-challenger
+Latest-handoff: readiness-007 NOT READY: F-019 high (landing.html line 136 shared section bar vs added-lines-only), F-020 medium (cookie parity vs no request.user), F-021 low (email backend) → next: delivery-slicer
 
 ## Profile
 Profile: sensitive
@@ -206,6 +206,8 @@ Current-handoff: v006
 | Q-101 | blocking | 5 | Delivery v003 question 7: SLICE-002's three hosted-server checks (log inventory, VER-201 hosted cases, VER-202 with real planner pages) wait for I-001's SLICE-002 log deletion on that server (A), or move to SLICE-005's hosted sitting (B, map change)? | komy | lead | delivery v003 approval | answered | A: wait for log deletion (Recommended) | komy; user-turn:2026-12-06/A: wait for log deletion (Recommended) |
 | Q-102 | blocking | 6 | Delivery v003 question 6: does the SPIKE-002 reader branch t-014-spike002 reach main with SLICE-002's first work after its three known limits are closed (A), or is it merged to main now together with pull request 13, the SLICE-002 packet then explicitly allowing changes to the reader and its tests (B)? | komy | lead | before SLICE-002 handoff freeze | answered | B: merge now with #13 | komy; user-turn:2026-12-06/B: merge now with #13 |
 | Q-103 | blocking | 6 | Q-103: with the planner switch on, two I-001 tests in tests/test_content_learn_links.py fail because they expect exactly today's front-page and menu entries plus Learn. (A) the CI run keeps the switch off as production does until launch, no test changes. (B) change the two tests after a small ADR-015 reopen. | komy | lead | before SLICE-002 handoff freeze | answered | A: tests run with planner off (Recommended) | komy; user-turn:2026-12-06/A: tests run with planner off (Recommended) |
+| Q-104 | blocking | 6 | Q-104 (readiness-007 F-019): templates/web/landing.html line 136 holds the whole section bar including I-001's Learn link. How does ADR-015 own-lines apply to inserting the Farm planner link in that bar? (A) the planner link is inserted on that line before the closing nav, every existing character of the line including I-001's Learn link stays byte-identical, and that is checked instead of added-lines-only (architect reading, no design change). (B) reopen ADR-015. | komy | lead | before SLICE-002 handoff freeze | answered | Edit the line, keep Learn intact (Recommended) | komy; user-turn:2026-12-06/Edit the line, keep Learn intact (Recommended) |
+| Q-105 | blocking | 6 | Q-105 (readiness-007 F-020): TASK-005 AC4 asks for the same cookies as the Learn page, which checks whether the visitor is signed in, while the packet's fixed decision says planner views never read the user or session. (A) design wins: planner pages set no cookie for any visitor and never read identity, AC4 reworded. (B) copy Learn, bending the no-identity rule, which needs a design reopen. | komy | lead | before SLICE-002 handoff freeze | answered | No cookies, no identity look (Recommended) | komy; user-turn:2026-12-06/No cookies, no identity look (Recommended) |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |
@@ -367,3 +369,4 @@ Coverage: delivery v003 sha256:111e72c6c85097609fce8f7c568e069a3358d54e8285ecf1b
 | 2026-12-06T17:44:40Z | slicing | delivery-approval | human:komy (product-owner) | delivery v003 frozen sha256:111e72c6c85097609fce8f7c568e069a3358d54e8285ecf1b5c77810d6af0d1e, SLICE-001 done (both spikes yes), SLICE-002 now |
 | 2026-12-06T17:52:15Z | delivery-approval | slicing | delivery-slicer | delivery v003 approved by komy (product-owner,delivery-rep) against sha256:111e72c6c85097609fce8f7c568e069a3358d54e8285ecf1b5c77810d6af0d1e; draft the Now-slice handoff packet |
 | 2026-12-06T18:19:31Z | slicing | readiness-review | independent-challenger | handoff v007 frozen sha256:8354db9c124b61ea31cc50de944b1484dc3c189ba0817c225fbc0a2221d64a26, SLICE-002 packet on base 7d076b3, Q-100 Q-101 Q-102 Q-103 answered |
+| 2026-12-06T18:23:22Z | readiness-review | readiness-rework | delivery-slicer | readiness-007 NOT READY: F-019 high (landing.html line 136 shared section bar vs added-lines-only), F-020 medium (cookie parity vs no request.user), F-021 low (email backend) |

@@ -6,12 +6,7 @@ temperature: 0.1
 permission:
   read: allow
   # Unlisted outside folders are refused (deny, not ask: an unanswered ask ends a run).
-  # T-014 only (owner-approved 2026-12-06); remove at task close.
-  external_directory:
-    "*": deny
-    "/home/user/nakuru-poultry-platform/**": allow
-    "/home/user/nakuru-poultry-platform": allow
-    "/home/user/.venvs/nakuru/**": allow
+  external_directory: deny
   glob: allow
   grep: allow
   list: allow
@@ -20,40 +15,22 @@ permission:
     "*": deny
     "e2e/**": allow
     ".agent-pipeline/tasks/T-*.md": allow
-    # T-014 only (owner-approved 2026-12-06); remove at task close.
-    "/home/user/nakuru-poultry-platform/docs/evidence/SPIKE-002-evidence.md": allow
-    ".agent-pipeline/logs/T-014/**": allow
   write:
     "*": deny
     "e2e/**": allow
     ".agent-pipeline/tasks/T-*.md": allow
-    # T-014 only (owner-approved 2026-12-06); remove at task close.
-    "/home/user/nakuru-poultry-platform/docs/evidence/SPIKE-002-evidence.md": allow
-    ".agent-pipeline/logs/T-014/**": allow
   patch: deny
   question: deny
   todowrite: allow
   task: deny
   doom_loop: deny
-  # T-014 only (owner-approved 2026-12-06): made-up sentences, no fetching; remove at task close.
-  webfetch: deny
+  webfetch: allow
   websearch: deny
   # Live enforcement is UNVERIFIED. Verify exact test/state grants and denied
   # source writes in a fresh runtime. Shell/install scripts bypass edit scope;
   # use disposable environments. Logging is not filesystem isolation.
   bash:
     "*": deny
-    # T-014 only (owner-approved 2026-12-06); remove at task close.
-    "git -C /home/user/nakuru-poultry-platform status*": allow
-    "git -C /home/user/nakuru-poultry-platform diff*": allow
-    "git -C /home/user/nakuru-poultry-platform log*": allow
-    "git -C /home/user/nakuru-poultry-platform show*": allow
-    "/home/user/.venvs/nakuru/bin/python -m pytest /home/user/nakuru-poultry-platform/tests/test_numreader_set.py*": allow
-    "git -C /home/user/nakuru-poultry-platform ls-files*": allow
-    "git -C /home/user/nakuru-poultry-platform rev-parse*": allow
-    "gh run list*": allow
-    "gh run view*": allow
-    "gh api repos/solaeg-art/kenya-poultry/actions/*": allow
     "node *": allow
     "npm test*": allow
     "npm run test*": allow
@@ -69,8 +46,6 @@ permission:
     "mkdir *": allow
     "sudo *": deny
     "rm -rf /*": deny
-    # T-014: no shell redirection (builder-1 wrote files through cat redirection).
-    "*>*": deny
 ---
 
 You are tester. Read project guidance and `.agent-pipeline/roles/tester.md`.

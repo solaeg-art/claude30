@@ -339,7 +339,7 @@ set +e
 # the watchdog itself enforces the real OC_TIMEOUT ceiling below.
 printf '%s' "$PROMPT" | "$TIMEOUT_BIN" "$((CEIL_SECS + 300))" \
   opencode run \
-    --attach "$SERVER" \
+    --server "$SERVER" \
     --agent "$AGENT" \
     --model "$MODEL" \
     ${SESSION_ARGS[@]+"${SESSION_ARGS[@]}"} \
@@ -512,7 +512,7 @@ oc.sh: ABORTED — $WHY (agent=$AGENT model=$MODEL)
   $HINT
 
   Reproduce interactively to watch it run:
-    opencode run --attach $SERVER --agent $AGENT --model $MODEL "<prompt>"
+    opencode run --server $SERVER --agent $AGENT --model $MODEL "<prompt>"
 
 MSG
   exit 124

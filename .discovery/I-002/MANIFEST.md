@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: ready-with-accepted-risks
-Current-owner: lead
+Status: readiness-rework
+Current-owner: delivery-slicer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: handoff v005 approved by komy (product-owner,risk-owner) against sha256:711b3642b9da6ca35305648fea93cb3eb24964483324e9c1fda7f7176919d81a → next: lead
+Latest-handoff: execution rejection 2026-12-06: drift 3d70a84 to 92c84b4, two runbook docs changed, slicer assesses for packet-only refresh → next: delivery-slicer
 
 ## Profile
 Profile: sensitive
@@ -80,7 +80,7 @@ Current-handoff: v005
 | handoff/v002 | handoff | v002 | sha256:ea19e8b77804eef739f1b939dcdb371b774bd6f274b568c1cb69f5d90398a144 | withdrawn |
 | handoff/v003 | handoff | v003 | sha256:3ff52c7c39f1ef8c021737e4cf930140669455a11adf01c280e94d335d474766 | withdrawn |
 | handoff/v004 | handoff | v004 | sha256:ee5cb4d960b0ac548525eb591682cd8a577a90e1120050567ca3ee517a906e10 | withdrawn |
-| handoff/v005 | handoff | v005 | sha256:711b3642b9da6ca35305648fea93cb3eb24964483324e9c1fda7f7176919d81a | approved |
+| handoff/v005 | handoff | v005 | sha256:711b3642b9da6ca35305648fea93cb3eb24964483324e9c1fda7f7176919d81a | invalidated |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -275,6 +275,7 @@ Coverage: handoff v005 sha256:711b3642b9da6ca35305648fea93cb3eb24964483324e9c1fd
 | When | Key | Hash | Event | Detail |
 | --- | --- | --- | --- | --- |
 | 2026-12-05T04:48:28Z | handoff/v005 | sha256:711b3642b9da6ca35305648fea93cb3eb24964483324e9c1fda7f7176919d81a | exported | commit=183d8d8f02b69311aad416a9c52449ab103d9d6c |
+| 2026-12-06T16:02:40Z | handoff/v005 | sha256:711b3642b9da6ca35305648fea93cb3eb24964483324e9c1fda7f7176919d81a | rejected | route=readiness-rework; source=export commit=183d8d8f02b69311aad416a9c52449ab103d9d6c, building-team feature TASK-003 preflight 2026-12-06, check-drift DRIFT; reason=S7 drift: execution repository main moved from Base-sha 3d70a84 to 92c84b4 (PR 12, two runbook documentation files only), check-drift reports DRIFT before TASK-003 planning, slicer to assess changed paths |
 
 ## Transition log
 | When | From | To | Owner | Evidence |
@@ -344,3 +345,5 @@ Coverage: handoff v005 sha256:711b3642b9da6ca35305648fea93cb3eb24964483324e9c1fd
 | 2026-12-05T04:44:23Z | readiness-rework | readiness-review | independent-challenger | handoff v005 frozen sha256:711b3642b9da6ca35305648fea93cb3eb24964483324e9c1fda7f7176919d81a; readiness-004 F-013 (Q-096 one re-run in TASK-001 AC1, S1, S3) and F-014 (RISK-214 named, accepted by komy as Q-097) addressed |
 | 2026-12-05T04:45:51Z | readiness-review | handoff-approval | human:komy (product-owner) | reviews/readiness-005.md READY WITH ACCEPTED RISKS; F-001..F-014 fixed; F-015, F-016 low, explained to the owner at approval |
 | 2026-12-05T04:48:18Z | handoff-approval | ready-with-accepted-risks | lead | handoff v005 approved by komy (product-owner,risk-owner) against sha256:711b3642b9da6ca35305648fea93cb3eb24964483324e9c1fda7f7176919d81a |
+| 2026-12-06T16:02:40Z | ready-with-accepted-risks | handoff-rejected | lead | execution rejected handoff/v005: S7 drift: execution repository main moved from Base-sha 3d70a84 to 92c84b4 (PR 12, two runbook documentation files only), check-drift reports DRIFT before TASK-003 planning, slicer to assess changed paths (route readiness-rework) |
+| 2026-12-06T16:02:43Z | handoff-rejected | readiness-rework | delivery-slicer | execution rejection 2026-12-06: drift 3d70a84 to 92c84b4, two runbook docs changed, slicer assesses for packet-only refresh |

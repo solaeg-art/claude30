@@ -280,6 +280,7 @@ Coverage: handoff v006 sha256:9a9b6ad78b1ebe5715e7a7d4ac0f7ddd4e37a0b8f6a0bac4f2
 | --- | --- | --- | --- | --- |
 | 2026-12-05T04:48:28Z | handoff/v005 | sha256:711b3642b9da6ca35305648fea93cb3eb24964483324e9c1fda7f7176919d81a | exported | commit=183d8d8f02b69311aad416a9c52449ab103d9d6c |
 | 2026-12-06T16:02:40Z | handoff/v005 | sha256:711b3642b9da6ca35305648fea93cb3eb24964483324e9c1fda7f7176919d81a | rejected | route=readiness-rework; source=export commit=183d8d8f02b69311aad416a9c52449ab103d9d6c, building-team feature TASK-003 preflight 2026-12-06, check-drift DRIFT; reason=S7 drift: execution repository main moved from Base-sha 3d70a84 to 92c84b4 (PR 12, two runbook documentation files only), check-drift reports DRIFT before TASK-003 planning, slicer to assess changed paths |
+| 2026-12-06T16:11:38Z | handoff/v006 | sha256:9a9b6ad78b1ebe5715e7a7d4ac0f7ddd4e37a0b8f6a0bac4f29078c0f3fbb002 | exported | commit=77a1df54888e8d28a7c87e273e96ff08fda12484 |
 
 ## Transition log
 | When | From | To | Owner | Evidence |

@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: handoff-approval
-Current-owner: human:komy (product-owner)
+Status: ready-with-accepted-risks
+Current-owner: lead
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: readiness-008 READY WITH ACCEPTED RISKS on v008 sha256:b3ed08b57dc90a2fe35415d094603e6f17ff22d3415296d28d4c81b98464f5c0, F-022 low → next: human:komy (product-owner)
+Latest-handoff: handoff v008 approved by komy (product-owner,risk-owner) against sha256:b3ed08b57dc90a2fe35415d094603e6f17ff22d3415296d28d4c81b98464f5c0 → next: lead
 
 ## Profile
 Profile: sensitive
@@ -56,7 +56,7 @@ Agent-toolkit-commit: 2db06e7f2ed25721f86de3aa95561f166d9c67c8
 Current-requirements: v012
 Current-design: v002
 Current-delivery: v003
-Current-handoff: v006
+Current-handoff: v008
 
 | Key | Type | Version | Hash | State |
 | --- | --- | --- | --- | --- |
@@ -84,7 +84,7 @@ Current-handoff: v006
 | handoff/v006 | handoff | v006 | sha256:9a9b6ad78b1ebe5715e7a7d4ac0f7ddd4e37a0b8f6a0bac4f29078c0f3fbb002 | invalidated |
 | delivery/v003 | delivery | v003 | sha256:111e72c6c85097609fce8f7c568e069a3358d54e8285ecf1b5c77810d6af0d1e | approved |
 | handoff/v007 | handoff | v007 | sha256:8354db9c124b61ea31cc50de944b1484dc3c189ba0817c225fbc0a2221d64a26 | withdrawn |
-| handoff/v008 | handoff | v008 | sha256:b3ed08b57dc90a2fe35415d094603e6f17ff22d3415296d28d4c81b98464f5c0 | candidate |
+| handoff/v008 | handoff | v008 | sha256:b3ed08b57dc90a2fe35415d094603e6f17ff22d3415296d28d4c81b98464f5c0 | approved |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -100,6 +100,7 @@ Current-handoff: v006
 | handoff/v005 | sha256:711b3642b9da6ca35305648fea93cb3eb24964483324e9c1fda7f7176919d81a | komy | product-owner,risk-owner | 2026-12-05T04:48:18Z | Approve v005 (Recommended) | user-turn:2026-12-05/Approve v005 (Recommended) | product-owner: packet v005 becomes the building team's contract for SLICE-001 (TASK-001 threads test, TASK-002 hosted waiting test, TASK-003 number reader); changes need a new version and readiness pass; nothing launched, made-up data only; risk-owner: RISK-003, RISK-012, RISK-203, RISK-208 and RISK-214 (accepted as Q-097) stay open as residual risks while the spikes run; reversible because no real data or launch is involved; F-015 failures outside the re-run rule go to the owner, not a silent no |
 | handoff/v006 | sha256:9a9b6ad78b1ebe5715e7a7d4ac0f7ddd4e37a0b8f6a0bac4f29078c0f3fbb002 | komy | product-owner,risk-owner | 2026-12-06T16:11:27Z | Approve v006 (Recommended) | user-turn:2026-12-06/Approve v006 (Recommended) | product-owner: packet v006 becomes the building team's contract for SLICE-001 on Base-sha 92c84b4, TASK-001 and TASK-002 stay done at 3d70a84 (Q-099), only TASK-003 number reader remains, new files only, made-up data, reachable from no page, PR 13 held until TASK-003 is done (Q-098), changes need a new version and readiness pass, readiness-006 F-017 and F-018 low carried to the building team in writing. risk-owner: RISK-003, RISK-012, RISK-203, RISK-208 and RISK-214 (Q-097) stay open as residual risks while the spike runs, reversible because nothing launches and no real data is used |
 | delivery/v003 | sha256:111e72c6c85097609fce8f7c568e069a3358d54e8285ecf1b5c77810d6af0d1e | komy | product-owner,delivery-rep | 2026-12-06T17:52:15Z | Approve v003 (Recommended) | user-turn:2026-12-06/Approve v003 (Recommended) | product-owner: SLICE-001 recorded done, SLICE-002 becomes Now with order SLICE-003 to SLICE-008 unchanged, SLICE-002 closes the reader's three known limits before any farmer-facing check relies on it, hosted checks wait for I-001 log deletion (Q-101 A), reader merged to main now with PR 13 (Q-102 B), changes need a map reopen, nothing launches and production keeps the planner switched off. delivery-rep: confirms SLICE-002 is feasible, no estimates committed, execution team owns estimates |
+| handoff/v008 | sha256:b3ed08b57dc90a2fe35415d094603e6f17ff22d3415296d28d4c81b98464f5c0 | komy | product-owner,risk-owner | 2026-12-06T18:34:59Z | Approve v008 (Recommended) | user-turn:2026-12-06/Approve v008 (Recommended) | product-owner: packet v008 becomes the building team's contract for SLICE-002 on Base-sha 7d076b3 (TASK-004 to TASK-010, 47 criteria), test copies and made-up data only, production gets the planner switched off, TASK-010 waits for I-001 log deletion and a drift refresh (Q-101 A), changes need a new version and readiness pass, readiness-008 F-022 low passed to the building team at handover. risk-owner: RISK-001 to RISK-005, RISK-007, RISK-008, RISK-010 to RISK-014, RISK-201, RISK-203, RISK-206, RISK-208 and RISK-214 (Q-097) stay open as residual risks, and the named TASK-010 exposure (planner briefly on during the hosted sitting, fixed-choice answers only, stand-in only, banner, switched off at the end, stray plans reported under S6) is accepted, reversible because nothing launches |
 
 ## Questions
 | ID | Class | Gate | Question | Answer-owner | Resolution-owner | Due | State | Answer | Receipt |
@@ -270,7 +271,7 @@ Current-handoff: v006
 | RISK-213 | risk-owner | accepted | komy | Accept RISK-208, RISK-209, RISK-210, RISK-212, RISK-213 | user-turn:2026-12-01/Accept RISK-208, RISK-209, RISK-210, RISK-212, RISK-213 | sha256:65ccc85f9839ab3dcad8658a5e9078149de3bb2ec9483077eefef465743da9bf |
 
 ## Coverage
-Coverage: delivery v003 sha256:111e72c6c85097609fce8f7c568e069a3358d54e8285ecf1b5c77810d6af0d1e: stage=delivery nodes=148 outcomes=1 requirements=67 verified=67 sliced=67 tasks=0
+Coverage: handoff v008 sha256:b3ed08b57dc90a2fe35415d094603e6f17ff22d3415296d28d4c81b98464f5c0: stage=handoff nodes=155 outcomes=1 requirements=67 verified=67 sliced=67 tasks=7
 
 ## Invalidations
 | When | From-gate | Impact | Invalidated | Reason | Human | Receipt |
@@ -373,3 +374,4 @@ Coverage: delivery v003 sha256:111e72c6c85097609fce8f7c568e069a3358d54e8285ecf1b
 | 2026-12-06T18:23:22Z | readiness-review | readiness-rework | delivery-slicer | readiness-007 NOT READY: F-019 high (landing.html line 136 shared section bar vs added-lines-only), F-020 medium (cookie parity vs no request.user), F-021 low (email backend) |
 | 2026-12-06T18:28:09Z | readiness-rework | readiness-review | independent-challenger | handoff v008 frozen sha256:b3ed08b57dc90a2fe35415d094603e6f17ff22d3415296d28d4c81b98464f5c0, readiness-007 F-019 (Q-104), F-020 (Q-105), F-021 addressed |
 | 2026-12-06T18:31:41Z | readiness-review | handoff-approval | human:komy (product-owner) | readiness-008 READY WITH ACCEPTED RISKS on v008 sha256:b3ed08b57dc90a2fe35415d094603e6f17ff22d3415296d28d4c81b98464f5c0, F-022 low |
+| 2026-12-06T18:34:59Z | handoff-approval | ready-with-accepted-risks | lead | handoff v008 approved by komy (product-owner,risk-owner) against sha256:b3ed08b57dc90a2fe35415d094603e6f17ff22d3415296d28d4c81b98464f5c0 |

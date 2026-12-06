@@ -14,7 +14,15 @@ Candidate: baselines/handoff/v008
 Candidate-hash: sha256:b3ed08b57dc90a2fe35415d094603e6f17ff22d3415296d28d4c81b98464f5c0
 Inputs: .discovery/I-002/baselines/handoff/v008/ (MANIFEST.md; artifacts/07-execution-handoff.md read in full; the DEC files listed only). Charter .discovery/_toolkit/roles/independent-challenger.md; template .discovery/_toolkit/templates/initiative/REVIEW.md; CLAUDE.md; .discovery/pex.config. Earlier pass reviews/readiness-007.md read in full. Its closure table carries F-001 to F-018, and it raised F-019 to F-021. In the initiative MANIFEST.md I read only the question rows Q-103, Q-104 and Q-105 and the transition rows, to confirm the receipts the packet cites. The execution clone /home/user/nakuru-poultry-platform was read with file reads only (no shell): templates/web/landing.html lines 130-141; config/settings/base.py (MIDDLEWARE, session settings, LOGGING, DEBUG); the EMAIL_/DEBUG/ADMINS lines of every config/settings module; apps/parties/middleware.py; apps/content/views.py (_FrozenSession, _respond, the cookieless response classes); apps/web/context.py; tests/test_content_reader_cookies.py (visitor states); deploy/server/compose.yaml (web command, env_file). Not checked here: the aggregate hash (no shell; it matches the dispatch and MANIFEST.md line 18), `git ls-remote`, and the CI run logs. The dispatch contained no drafts or author reasoning, and none were used.
 Verdict: READY WITH ACCEPTED RISKS
-Residual-risks: RISK-001, RISK-002, RISK-003, RISK-004, RISK-005, RISK-007, RISK-008, RISK-010, RISK-011, RISK-012, RISK-013, RISK-014, RISK-201, RISK-203, RISK-206, RISK-208 (MANIFEST "Risks", linked to SLICE-002); RISK-214, in prose, accepted as Q-097; the TASK-010 hosted-exposure statement, in prose and not yet a RISK entry. komy (risk-owner, and data-owner for the TASK-010 exposure) is the acceptance owner for every item. This verdict only names them. A human accepts them. The lead also tells komy that MANIFEST "Profile-rationale" still shows the fail-closed wording, as the packet header says.
+Residual-risks: RISK-001, RISK-002, RISK-003, RISK-004, RISK-005, RISK-007, RISK-008, RISK-010, RISK-011, RISK-012, RISK-013, RISK-014, RISK-201, RISK-203, RISK-206, RISK-208
+
+## Residual risks named for the human decision
+
+- The ids in the `Residual-risks:` header are the MANIFEST "Risks" entries the packet links to SLICE-002.
+- RISK-214 is named only in prose in the packet. `sensitive_workflows=enabled` was set without the toolkit's live acceptance run. komy accepted it as Q-097. It has no MANIFEST "Risks" entry, so it is listed here rather than in the header.
+- The TASK-010 exposure is also named only in prose and has no RISK entry. During the sitting, the planner is switched on on the internet-reachable hosted test copy, so a stranger could enter real answers. If komy wants it recorded as a risk entry, the lead records it before approval.
+- komy (risk-owner, and data-owner for the TASK-010 exposure) is the acceptance owner for every item above. This verdict only names them; a human accepts them.
+- The lead also tells komy that MANIFEST "Profile-rationale" still shows the fail-closed wording, as the packet header says.
 
 ## What v008 changed, checked against the repository
 

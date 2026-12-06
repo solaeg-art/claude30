@@ -21,6 +21,9 @@ permission:
   patch:
     "*": allow
     "/home/user/nakuru-poultry-platform/**": deny
+    "/home/user/nakuru-poultry-platform/apps/numreader/__init__.py": allow
+    "/home/user/nakuru-poultry-platform/apps/numreader/reader.py": allow
+    "/home/user/nakuru-poultry-platform/tests/test_numreader_score.py": allow
   read: allow
   # Unlisted outside folders are refused (deny, not ask: an unanswered ask ends a run).
   # T-014 only (owner-approved 2026-12-06); remove at task close.
@@ -67,6 +70,8 @@ permission:
     "git log*": allow
     "git show*": allow
     "rm -rf /*": deny
+    # T-014: no shell redirection (builder-1 wrote files through cat redirection).
+    "*>*": deny
     "sudo *": deny
     "curl *": deny
     "git commit*": deny

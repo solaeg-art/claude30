@@ -13,13 +13,18 @@ permission:
   patch: deny
   read: allow
   # Unlisted outside folders are refused (deny, not ask: an unanswered ask ends a run).
-  external_directory: deny
+  # T-014 only (owner-approved 2026-12-06); remove at task close.
+  external_directory:
+    "*": deny
+    "/home/user/nakuru-poultry-platform/**": allow
+    "/home/user/nakuru-poultry-platform": allow
   glob: allow
   grep: allow
   list: allow
   lsp: allow
-  webfetch: allow
-  websearch: allow
+  # T-014 only: no outbound; remove at task close.
+  webfetch: deny
+  websearch: deny
   question: deny
   todowrite: deny
   task: deny
@@ -36,6 +41,13 @@ permission:
     "grep *": allow
     "ls *": allow
     "find *": allow
+    # T-014 only (owner-approved 2026-12-06); remove at task close.
+    "git -C /home/user/nakuru-poultry-platform status*": allow
+    "git -C /home/user/nakuru-poultry-platform diff*": allow
+    "git -C /home/user/nakuru-poultry-platform log*": allow
+    "git -C /home/user/nakuru-poultry-platform show*": allow
+    # T-014: no shell redirection (a builder wrote files through cat redirection).
+    "*>*": deny
 ---
 
 You are reviewer. Read project guidance and `.agent-pipeline/roles/reviewer.md`.

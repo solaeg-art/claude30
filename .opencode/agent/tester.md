@@ -62,6 +62,8 @@ permission:
     "mkdir *": allow
     "sudo *": deny
     "rm -rf /*": deny
+    # T-014: no shell redirection (builder-1 wrote files through cat redirection).
+    "*>*": deny
 ---
 
 You are tester. Read project guidance and `.agent-pipeline/roles/tester.md`.

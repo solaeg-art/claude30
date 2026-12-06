@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: readiness-review
-Current-owner: independent-challenger
+Status: handoff-approval
+Current-owner: human:komy (product-owner)
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: handoff v008 frozen sha256:b3ed08b57dc90a2fe35415d094603e6f17ff22d3415296d28d4c81b98464f5c0, readiness-007 F-019 (Q-104), F-020 (Q-105), F-021 addressed → next: independent-challenger
+Latest-handoff: readiness-008 READY WITH ACCEPTED RISKS on v008 sha256:b3ed08b57dc90a2fe35415d094603e6f17ff22d3415296d28d4c81b98464f5c0, F-022 low → next: human:komy (product-owner)
 
 ## Profile
 Profile: sensitive
@@ -372,3 +372,4 @@ Coverage: delivery v003 sha256:111e72c6c85097609fce8f7c568e069a3358d54e8285ecf1b
 | 2026-12-06T18:19:31Z | slicing | readiness-review | independent-challenger | handoff v007 frozen sha256:8354db9c124b61ea31cc50de944b1484dc3c189ba0817c225fbc0a2221d64a26, SLICE-002 packet on base 7d076b3, Q-100 Q-101 Q-102 Q-103 answered |
 | 2026-12-06T18:23:22Z | readiness-review | readiness-rework | delivery-slicer | readiness-007 NOT READY: F-019 high (landing.html line 136 shared section bar vs added-lines-only), F-020 medium (cookie parity vs no request.user), F-021 low (email backend) |
 | 2026-12-06T18:28:09Z | readiness-rework | readiness-review | independent-challenger | handoff v008 frozen sha256:b3ed08b57dc90a2fe35415d094603e6f17ff22d3415296d28d4c81b98464f5c0, readiness-007 F-019 (Q-104), F-020 (Q-105), F-021 addressed |
+| 2026-12-06T18:31:41Z | readiness-review | handoff-approval | human:komy (product-owner) | readiness-008 READY WITH ACCEPTED RISKS on v008 sha256:b3ed08b57dc90a2fe35415d094603e6f17ff22d3415296d28d4c81b98464f5c0, F-022 low |

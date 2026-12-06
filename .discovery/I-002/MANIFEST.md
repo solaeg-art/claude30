@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: ready-with-accepted-risks
-Current-owner: lead
+Status: slicing
+Current-owner: delivery-slicer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: handoff v006 approved by komy (product-owner,risk-owner) against sha256:9a9b6ad78b1ebe5715e7a7d4ac0f7ddd4e37a0b8f6a0bac4f29078c0f3fbb002 → next: lead
+Latest-handoff: gate 5 reopened by komy: SLICE-001 done (SPIKE-004 yes T-012 T-013, SPIKE-002 yes T-014), re-slice so SLICE-002 becomes Now and plan its packet; invalidated: delivery/v002 handoff/v006 → next: delivery-slicer
 
 ## Profile
 Profile: sensitive
@@ -75,13 +75,13 @@ Current-handoff: v006
 | design/v001 | design | v001 | sha256:ed4bf5c52cac9713573aba242c6f912cd31710ed4c93b60133d090c3183691e4 | withdrawn |
 | design/v002 | design | v002 | sha256:7a77129f5231f24893b3b7e5516188bb4cfa756c9897a419f9ed73c8c5348c5f | approved |
 | delivery/v001 | delivery | v001 | sha256:45a5945cfd32f68df90a19dcd34ed1688de82d1d0ef94a48a86d06782f37aa70 | invalidated |
-| delivery/v002 | delivery | v002 | sha256:53f084194fca5a9c2f6d69aa05edfe3073753af087beabf0ca097b67cb3a2ced | approved |
+| delivery/v002 | delivery | v002 | sha256:53f084194fca5a9c2f6d69aa05edfe3073753af087beabf0ca097b67cb3a2ced | invalidated |
 | handoff/v001 | handoff | v001 | sha256:8be4acaebf6fd57c7098d78acfcfaf9c29295207cc61cd3e7b9b9e219ced8fdc | withdrawn |
 | handoff/v002 | handoff | v002 | sha256:ea19e8b77804eef739f1b939dcdb371b774bd6f274b568c1cb69f5d90398a144 | withdrawn |
 | handoff/v003 | handoff | v003 | sha256:3ff52c7c39f1ef8c021737e4cf930140669455a11adf01c280e94d335d474766 | withdrawn |
 | handoff/v004 | handoff | v004 | sha256:ee5cb4d960b0ac548525eb591682cd8a577a90e1120050567ca3ee517a906e10 | withdrawn |
 | handoff/v005 | handoff | v005 | sha256:711b3642b9da6ca35305648fea93cb3eb24964483324e9c1fda7f7176919d81a | invalidated |
-| handoff/v006 | handoff | v006 | sha256:9a9b6ad78b1ebe5715e7a7d4ac0f7ddd4e37a0b8f6a0bac4f29078c0f3fbb002 | approved |
+| handoff/v006 | handoff | v006 | sha256:9a9b6ad78b1ebe5715e7a7d4ac0f7ddd4e37a0b8f6a0bac4f29078c0f3fbb002 | invalidated |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -199,6 +199,7 @@ Current-handoff: v006
 | Q-097 | blocking | 6 | Do you (sponsor and risk-owner) accept the risk of lifting the safety lock for high-risk projects (sensitive_workflows=enabled in .discovery/pex.config, 2026-12-04) without the toolkit's live sensitive acceptance run, so the planning team's role write boundaries and reviewer independence for I-002 are instructions, not observed enforcement (packet RISK-214, prose)? | risk-owner | lead | before approve handoff | answered | Yes, I accept this risk | komy; user-turn:2026-12-05/Yes, I accept this risk |
 | Q-098 | blocking | 6 | Open pull request 13 changes two existing tests named in the Q-096 rule. Merge it before the refreshed packet is frozen (another refresh) or hold it until TASK-003 is done? | komy (product-owner) | lead | before handoff freeze | answered | Hold #13 until later (Recommended) | komy (product-owner); user-turn:2026-12-06/Hold #13 until later (Recommended) |
 | Q-099 | blocking | 6 | Do TASK-001 and TASK-002, executed and passed at 3d70a84 before the runbook-only drift, stand as done without re-running, so only TASK-003 runs from 92c84b4? | product-owner | lead | before handoff freeze | answered | Yes, they stay done (Recommended) | komy; user-turn:2026-12-06/Yes, they stay done (Recommended) |
+| Q-100 | blocking | 6 | Should pull request 13 (two existing base tests changed) be merged before the SLICE-002 packet is frozen? | komy | lead | before SLICE-002 handoff freeze | answered | Merge #13 first (Recommended) | komy; user-turn:2026-12-06/Merge #13 first (Recommended) |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |
@@ -274,6 +275,7 @@ Coverage: handoff v006 sha256:9a9b6ad78b1ebe5715e7a7d4ac0f7ddd4e37a0b8f6a0bac4f2
 | 2026-12-01T15:56:07Z | 2 | VER-024 | requirements/v006 | Widened reopen (1 yes): VER-024 is FR-014's own test and changes with Q-076 a | komy | user-turn:2026-12-01/1 yes, 2 b, push |
 | 2026-12-01T16:38:51Z | 1 | OUTCOME-001 | requirements/v006 | Widened reopen (2 yes): OUTCOME-001's guardrail says a harm report 'pauses new plans'; it must also cover final designs (Q-076 a) | komy | user-turn:2026-12-01/1 a, 2 yes, 3 carry on, push |
 | 2026-12-02T06:48:36Z | 5 | SLICE-001 | delivery/v001 | Q-089 A: SLICE-001 allows one temporary, test-only waiting address on the hosted test copy for SPIKE-004 (VER-202); delivery v001 said no planner route on any copy | komy | user-turn:2026-12-02/Q-089 A, Q-090 yes |
+| 2026-12-06T17:36:00Z | 5 | SLICE-001,SLICE-002 | delivery/v002 handoff/v006 | SLICE-001 done (SPIKE-004 yes T-012 T-013, SPIKE-002 yes T-014), re-slice so SLICE-002 becomes Now and plan its packet | komy | user-turn:2026-12-06/Yes, reopen it (Recommended) |
 
 ## Execution handoff receipts
 | When | Key | Hash | Event | Detail |
@@ -355,3 +357,4 @@ Coverage: handoff v006 sha256:9a9b6ad78b1ebe5715e7a7d4ac0f7ddd4e37a0b8f6a0bac4f2
 | 2026-12-06T16:08:37Z | readiness-rework | readiness-review | independent-challenger | handoff v006 frozen sha256:9a9b6ad78b1ebe5715e7a7d4ac0f7ddd4e37a0b8f6a0bac4f29078c0f3fbb002, packet-only drift refresh 3d70a84 to 92c84b4, Q-098 and Q-099 answered |
 | 2026-12-06T16:10:53Z | readiness-review | handoff-approval | human:komy (product-owner) | readiness-006 READY WITH ACCEPTED RISKS on v006 sha256:9a9b6ad78b1ebe5715e7a7d4ac0f7ddd4e37a0b8f6a0bac4f29078c0f3fbb002, F-017 and F-018 low |
 | 2026-12-06T16:11:27Z | handoff-approval | ready-with-accepted-risks | lead | handoff v006 approved by komy (product-owner,risk-owner) against sha256:9a9b6ad78b1ebe5715e7a7d4ac0f7ddd4e37a0b8f6a0bac4f29078c0f3fbb002 |
+| 2026-12-06T17:36:00Z | ready-with-accepted-risks | slicing | delivery-slicer | gate 5 reopened by komy: SLICE-001 done (SPIKE-004 yes T-012 T-013, SPIKE-002 yes T-014), re-slice so SLICE-002 becomes Now and plan its packet; invalidated: delivery/v002 handoff/v006 |

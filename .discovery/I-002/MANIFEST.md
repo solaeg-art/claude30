@@ -298,6 +298,7 @@ Coverage: handoff v009 sha256:91b9d16c42c7915baa61de6d9efdc55dec03f308321e29b0b3
 | 2026-12-06T16:11:38Z | handoff/v006 | sha256:9a9b6ad78b1ebe5715e7a7d4ac0f7ddd4e37a0b8f6a0bac4f29078c0f3fbb002 | exported | commit=77a1df54888e8d28a7c87e273e96ff08fda12484 |
 | 2026-12-06T18:35:12Z | handoff/v008 | sha256:b3ed08b57dc90a2fe35415d094603e6f17ff22d3415296d28d4c81b98464f5c0 | exported | commit=d80c47a4fa2955e1ef40b61204735edab3f8d361 |
 | 2026-12-06T18:59:51Z | handoff/v008 | sha256:b3ed08b57dc90a2fe35415d094603e6f17ff22d3415296d28d4c81b98464f5c0 | rejected | route=readiness-rework; source=export commit=d80c47a4fa2955e1ef40b61204735edab3f8d361, building-team T-015 planner pass 1, 2026-12-06; reason=TASK-004 AC4 requires the eleventh-hour sentence to return 11, but it is frozen-set number-free sentence en-nf-009 that AC3 requires to pass unchanged and byte-identical, so AC3 and AC4 cannot both hold |
+| 2026-12-06T23:12:49Z | handoff/v009 | sha256:91b9d16c42c7915baa61de6d9efdc55dec03f308321e29b0b3a5ce38fbd6b45d | exported | commit=059e8669e8032322d6595496b16897edd4ec77c1 |
 
 ## Transition log
 | When | From | To | Owner | Evidence |

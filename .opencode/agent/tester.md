@@ -21,18 +21,27 @@ permission:
     "*": deny
     ".agent-pipeline/tasks/T-*.md": deny
     "/home/user/nakuru-poultry-platform/**": deny
+    "/home/user/nakuru-poultry-platform/apps/numreader/forms_set/en.json": allow
+    "/home/user/nakuru-poultry-platform/apps/numreader/forms_set/sw.json": allow
+    "/home/user/nakuru-poultry-platform/tests/test_numreader_forms.py": allow
     ".agent-pipeline/logs/T-015/**": allow
 # T-015 only (owner-approved 2026-12-06); remove at task close.
   write:
     "*": deny
     ".agent-pipeline/tasks/T-*.md": deny
     "/home/user/nakuru-poultry-platform/**": deny
+    "/home/user/nakuru-poultry-platform/apps/numreader/forms_set/en.json": allow
+    "/home/user/nakuru-poultry-platform/apps/numreader/forms_set/sw.json": allow
+    "/home/user/nakuru-poultry-platform/tests/test_numreader_forms.py": allow
     ".agent-pipeline/logs/T-015/**": allow
 # T-015 only (owner-approved 2026-12-06); remove at task close.
   patch:
     "*": deny
     ".agent-pipeline/tasks/T-*.md": deny
     "/home/user/nakuru-poultry-platform/**": deny
+    "/home/user/nakuru-poultry-platform/apps/numreader/forms_set/en.json": allow
+    "/home/user/nakuru-poultry-platform/apps/numreader/forms_set/sw.json": allow
+    "/home/user/nakuru-poultry-platform/tests/test_numreader_forms.py": allow
     ".agent-pipeline/logs/T-015/**": allow
   question: deny
   todowrite: allow

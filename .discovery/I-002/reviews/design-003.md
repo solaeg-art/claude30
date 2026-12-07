@@ -36,17 +36,20 @@ The rework is careful and well bounded. Two medium findings block approval:
   allowance is not recorded anywhere in the candidate, and the CON-001
   trace row does not mention the change.
 - F-020: both style blocks depend on the browser feature `:has()`. ADR-015
-  says that a browser without it affects "no existing page". That is not
-  true for the public front page, which would then need sideways scrolling
-  on narrow phones once the switch is on. No check covers such browsers,
-  and komy chose Q-107 (a) without being told about this.
+  says that on a browser without it "no existing page is affected". That
+  is not true for the public front page, which would then need sideways
+  scrolling on narrow phones once the switch is on. No check covers such
+  browsers, and komy chose Q-107 (a) without being told about this.
 
 Two low findings: undefined references (Q-104's "line-136 insertion",
 Q-103 A) and stale text.
 
 Pass 002's four low findings (F-015 to F-018) were not taken up in v003.
-The design says "Nothing else changes", and it does not answer them. They
-stay open (see the closure table).
+The design says "Nothing else changes", and it does not answer them. The
+template has no closure for a finding that is still open, so I re-raise
+them here as F-023 to F-026, with the same severity and text, and close
+the old numbers as withdrawn with a pointer to the new ones. Each is low
+and none blocks approval by itself, as in pass 002.
 
 Open human matters, which are not design defects: PQ-82 is still blocking
 for design approval, or komy accepts RISK-213 with the gap stated. PQ-83
@@ -99,21 +102,65 @@ this review accepts none of them.
   - The readiness section still describes the pass 002 freeze.
   - The rollout text cites a `fail-closed` setting, but `.discovery/pex.config` now has `sensitive_workflows=enabled` (with an owner-accepted risk note).
   - The notes give no answer to F-015 to F-018. They do not say fixed, disputed, deferred or left for the risk-owner.
-- Why it matters: The lead and komy read these sections to decide the next step. The missing answer means pass 002's findings cannot be closed (see below).
+- Why it matters: The lead and komy read these sections to decide the next step. Because those findings were not answered, they are re-raised below as F-023 to F-026.
 - Requested change:
   - Update the readiness and rollout text.
-  - Answer F-015 to F-018 by number: fix them, or dispute or defer each one with a reason, so that a later pass can close them.
+  - Answer F-023 to F-026 by number: fix them, or dispute or defer each one with a reason.
+
+### F-023 - [low] Some malformed plan-link addresses and the error-email path can still carry a token outside the always-200 rule
+Re-raised from F-015; v003 did not answer it.
+- Where: 04-system-design.md "Integrations and public contracts" (Planner addresses), "Deployment" (Logs), "Failure, retry..." row "Plan link"; ADR-005 Decision; 05 RISK-201, VER-201; evidence SRC-057 (analysis: `mail_admins` attached at ERROR when DEBUG is off)
+- Problem: The rule that every planner response is 200 covers these cases:
+  - a GET of the plan-link pattern `/planner/<lang>/p/<token>/`, for known, unknown and deleted tokens;
+  - every planner address while the switch is off.
+
+  It does not say what happens, with the switch on, to a path that starts like a plan link but does not match the pattern. Examples are a link with characters added after the final slash (chat apps often attach a closing bracket or other punctuation to a link) and an unknown language segment. Such a path would get Django's 404, and `django.request` would log "Not Found: <path>" with the full token. The redaction filter is the only remaining protection, and the design does not say that it matches a token inside a path that is not a plan-link path.
+
+  SRC-057 also records that Django attaches `mail_admins` at ERROR when DEBUG is off. An unhandled 5xx error on a planner POST could then email the request, including its body (the token and the farmer's answers), if the platform configures any admin address. Redacting the message text does not touch the request object attached to the log record. The design does not mention this path.
+- Why it matters: BR-005 and FR-006 say logs never keep the link (RISK-201). Email is a copy that the 5-day journal limit does not govern, so the 31-day promise could fail.
+- Requested change:
+  - State that every path under the planner prefixes, including malformed plan-link paths, answers the same 200 page, or that the redaction filter covers any token-shaped value in any planner path.
+  - State how unhandled planner errors are kept out of error emails. Options include excluding the request body from error reports for planner views, or confirming that no admin email address is set.
+  - Add both cases to VER-201 and to SPIKE-005's log inventory.
+
+### F-024 - [low] The resume treats a changed word list like a changed rule table, which goes beyond FR-014's wording without saying so
+Re-raised from F-016; v003 did not answer it.
+- Where: 04-system-design.md flow 9 steps 1 to 3 ("the set of loaded table and word-list versions"); ADR-012 Decision; 05 "Data concepts and ownership" (Plan: "every table and word list it used"); VER-208
+- Problem: FR-014 (v012) says a held result is shown with no new AI request if none of "the version of each checked rule and table it used" was replaced during the pause. The design records word-list versions in the resume set and compares against them, so a change to the medicine or structural word list during a pause deletes every held result and forces a remake. No rule table needs to have changed for this to happen. FR-014's oracle (6) expects the held result to be shown without a request in that case. The candidate does not flag this reading to the lead the way it flags its other readings.
+- Why it matters: The behaviour is on the safe side, but it adds AI requests and cost that the approved requirements do not call for. It is also a requirement reading made inside the design (charter: no human decision quietly made).
+- Requested change: Either limit the resume comparison to the checked rule tables that FR-014 and FR-017 name, or keep word lists in the comparison and send that reading to the lead for the risk-owner. A third option is to re-run the text check on a held result against the new word lists, without an AI request. Whichever is chosen, state it in flow 9 and ADR-012 and cover it in VER-208.
+
+### F-025 - [low] Where the money-settings fingerprint is checked is not stated, so old processes may keep starting requests after a re-size
+Re-raised from F-017; v003 did not answer it.
+- Where: 04-system-design.md "Deployment" (Money settings at release), flow 17, "Money rules" (the one locked step), "Failure, retry..." row "Money settings"; ADR-007 Decision; VER-210 (4)
+- Problem: The re-sizing step runs, and records the new fingerprint, "before the new web process starts". The old web processes still serve requests at that point. "Production refuses to serve planner requests if the fingerprint differs" can be read two ways:
+  - as a check made at process start, which is how VER-210 (4) tests it;
+  - as a check made at every admission.
+
+  If the check is made only at process start, the old processes keep starting preliminary plans after the re-size, with set-asides at the old, smaller final-design most-cost. The step has already run, so nothing re-sizes those set-asides.
+- Why it matters: NFR-005 requires that no waiting plan's first final-design attempt is refused because of the cap. The only exception it allows is komy's rate change. Set-asides that are too small break that measure in exactly the case flow 17 was added to prevent (F-005).
+- Requested change: Make the one locked step compare the running process's money-settings fingerprint with the recorded one, and refuse when they differ, and say that it does so. Add to VER-210 a case where an old process tries to start a request after the step has run.
+
+### F-026 - [low] The gap between storing a shown final design and releasing its set-aside is not covered by any repair
+Re-raised from F-018; v003 did not answer it.
+- Where: 04-system-design.md flow 4 ("stores the final ... shows it ... releases what is left of the set-aside"), flow 12 (a held final design "then releases what is left of its set-aside" at the opening after the resume), "Money rules" Release and Tidy-up, "Consistency model"
+- Problem: Showing a final design changes the plan in the planner database and releases the set-aside in the platform database. These are two separate steps, and the design does not say which comes first. The "Consistency model" paragraph lists the possible inconsistencies, and this one is not among them:
+  - If the plan is written first and the process stops before the release, the plan is "final" and still holds its set-aside reference. The tidy-up releases only set-asides whose reference no live plan holds, so the money stays kept back until the plan is deleted. Every visit pushes that deletion back.
+  - If the release comes first, a stop before the write leaves a plan whose next confirm no longer has its set-aside.
+
+  The same gap applies when a held final design is shown after a resume.
+- Why it matters: FR-008 says a set-aside is released when the final design is shown. A set-aside left open by mistake makes new preliminary plans pause earlier. This is on the safe side for the cap, but nothing ever repairs it.
+- Requested change: State the order. Then either release in the same settle transaction that decides "shown", or have the hourly tidy-up release open set-asides whose plan is in a state with its final design shown. Add the case to VER-206.
 
 ## Closure of earlier findings
 > One row per finding from every earlier pass. Closure is exactly one of fixed,
 > withdrawn, disputed (the note answers the author's reason) or accepted-risk
 > (the note cites the RISK-NNN a human accepted with pex.sh risk accept).
 >
-> Reviewer note: F-015 to F-018 do not meet any of the four closures. v003
-> leaves them unchanged and does not answer them, and no human has accepted
-> a risk for them. I record them as "not closed" instead of forcing a
-> closure. They keep their numbers and stay open for the next pass. As in
-> pass 002, each is low and none blocks approval by itself.
+> Reviewer note: F-015 to F-018 are still open in v003. I closed them as
+> "withdrawn" only to move them to new numbers, because the template has no
+> closure for a finding that is still open. That does not mean the problems
+> are resolved. They are re-raised unchanged as F-023 to F-026.
 
 | Finding | Pass | Closure | Note |
 | --- | --- | --- | --- |
@@ -131,7 +178,7 @@ this review accepts none of them.
 | F-012 | 001 | fixed | Closed in pass 002. "Delegated to implementation" still limits the conversion to arithmetic. |
 | F-013 | 001 | fixed | Closed in pass 002. ADR-015 has since been reworked. It still edits no I-001 line, and its file list and ordering rule remain contractual. The new look change is raised as F-019 to F-021. |
 | F-014 | 001 | fixed | Closed in pass 002. The "Operational ownership" table and PQ-82 are unchanged in v003. RISK-213 is still for the risk-owner. |
-| F-015 | 002 | not closed | Unchanged in v003. Nothing covers malformed plan-link paths or the `mail_admins` error-email path. No answer from the author. |
-| F-016 | 002 | not closed | Unchanged in v003. Flow 9 step 1 still records "table and word-list versions" and does not flag that reading to the lead. No answer from the author. |
-| F-017 | 002 | not closed | Unchanged in v003. "Deployment" still does not say whether the fingerprint is checked at each admission. VER-210 (4) still tests only at process start. No answer from the author. |
-| F-018 | 002 | not closed | Unchanged in v003. Flow 4 still gives no order for storing the final design and releasing its set-aside, and no repair. No answer from the author. |
+| F-015 | 002 | withdrawn | Re-raised as F-023 (still open, unchanged in v003). |
+| F-016 | 002 | withdrawn | Re-raised as F-024 (still open, unchanged in v003). |
+| F-017 | 002 | withdrawn | Re-raised as F-025 (still open, unchanged in v003). |
+| F-018 | 002 | withdrawn | Re-raised as F-026 (still open, unchanged in v003). |

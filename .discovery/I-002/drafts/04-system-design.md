@@ -928,7 +928,7 @@ written stay delegated to each packet.
 
 | File | I-001's change (its approved records) | I-002's change |
 | --- | --- | --- |
-| `templates/web/landing.html` | "Learn" link in the section bar, and its own display rule that keeps that one link visible below 860 CSS pixels while the four existing section links stay hidden (handoff v002 TASK-005, Q-078 (a)); the 420-pixel rule that tightens the top bar's spacing (Q-095) | "Farm planner" link in the same bar, opening `/planner/sw/` (Q-071), shown only when the production switch is on (DEC-016), with its own display rule that applies only to the planner link, and one added `@media (max-width:420px)` fit block matching only a top bar that holds the planner link (PQ-107); I-001's link and rules are not edited |
+| `templates/web/landing.html` | "Learn" link in the section bar, and its own display rule that keeps that one link visible below 860 CSS pixels while the four existing section links stay hidden (handoff v002 TASK-005, Q-078 (a)); the 420-pixel rule that tightens the top bar's spacing (Q-095) | "Farm planner" link in the same bar, opening `/planner/sw/` (Q-071), shown only when the production switch is on (DEC-016), with its own display rule that applies only to the planner link, and one added `@media (max-width:420px)` block matching only a top bar that holds the planner link, drawing the brand name and section links slightly smaller (not below .8rem; nothing hidden; Q-107 (a)); I-001's link and rules are not edited |
 | `templates/web/_nav.html` | "Learn" tab in each role's menu (TASK-005) | One planner tab per role's menu, shown only when the switch is on; komy's tab opens komy's planner page, the other roles' tabs open `/planner/sw/` |
 | `templates/web/_styles.html` | Signed-in menu fit (commit e0fee58, at 7d076b3): bottom bar below 1152 CSS pixels, top tabs from 1152 with every label on one line (Q-095) | One added `@media (min-width:1152px)` block before `</style>`, matching only a menu that holds the planner tab, setting only tab spacing and label size above ADR-015's floors; no existing line changes |
 | `apps/core/jobs.py` | I-001's daily log-age job (design v003, ADR-005) | The two planner jobs (hourly; daily); entries in the job list only |
@@ -1162,42 +1162,28 @@ Proposed here for the lead to record; neither is decided by this design.
   ledger's entries are not part of this question: an open entry lives only
   as long as its plan, and a released one is deleted within about an hour
   (05 "Retention, residency and deletion").
-- **PQ-107** (class: blocking for design approval; Gate 4; answer-owner:
-  product-owner; asked of komy in plain words, with the T-020 screenshot
-  at 360 pixels): "On phones the front page already hides the small line
-  under the name ('Feed and inputs, bought together'); the screenshot shows
-  only 'Kenya group buying'. So hiding it gives no room, and the 'Farm
-  planner' link still does not fit. On phones up to 420 pixels wide, and
-  only while the planner shows, which would you like? (a) the name 'Kenya
-  group buying' and the two top links are drawn a little smaller, like the
-  signed-in pages already do on phones; nothing is hidden or reworded;
-  (b) the name's words are hidden and only the green bird sign stays, which
-  still leads home; (c) neither: building stays stopped, and the 'Farm
-  planner' link cannot be on the front page for phones, which would reopen
-  the requirements (Q-029)." Designer recommendation: (a), confidence
-  medium: it keeps the brand readable and matches what I-001 chose for its
-  own fit (sizes and spacing only, nothing hidden); whether it fits is
-  proven only by the width check, and a failure returns to planning, where
-  (b) remains. Until answered, ADR-015 is written for (a) with (b) as the
-  stated alternative.
+- **Q-107** (blocking for design approval; Gate 4; answer-owner:
+  product-owner): answered by komy, (a) "Slightly smaller text
+  (Recommended)": on phones up to 420 pixels, while the "Farm planner" link
+  shows, the brand name and the top links are drawn a little smaller and
+  nothing is hidden. ADR-015 carries it with its limits (one
+  `@media (max-width:420px)` block of added lines in `landing.html` only,
+  text not below .8rem, section-bar gap not below .5rem) and VER-211's
+  proof.
 
 ## Notes for the lead
 - **Design rework after execution (T-020, TASK-009, S4; design v002
   invalidated 2026-12-07).** Changed: ADR-015 (file list adds
   `templates/web/_styles.html` with exact limits; front-page fit block;
   proof), "Order of edits to shared files", "Delegated to implementation",
-  PQ-107, and in 05 RISK-207's treatment and the new VER-211. Nothing else
-  changes. Facts behind it, read by the designer: T-020's Decisions log
-  rows of 2026-12-07 and its open question 11, the two screenshots under
-  `screenshots/T-020/`, and `templates/web/_styles.html`,
+  Q-107 (answered (a)), and in 05 RISK-207's treatment and the new VER-211.
+  Nothing else changes. Facts behind it, read by the designer: T-020's
+  Decisions log rows of 2026-12-07 and its open question 11, the two
+  screenshots under `screenshots/T-020/`, and `templates/web/_styles.html`,
   `templates/web/landing.html` and `templates/web/_nav.html` at 7d076b3
-  (unchanged up to 6e967f8). The lead may record these as evidence. One
-  disagreement with the stop report, for the lead to route: the senior
-  developer's row says the brand "with its tagline" takes about 195 pixels,
-  but the tagline is already hidden below 521 pixels at the Base-sha, so
-  the owner's "tagline hidden on narrow phones" cannot make room; PQ-107
-  asks komy instead of assuming. The tab part follows komy's answer as
-  given. No DEC is proposed: DEC-002 still governs and no decided option
+  (unchanged up to 6e967f8). The lead may record these as evidence. The
+  tab part follows komy's answer as given; the front-page part follows
+  Q-107 (a). No DEC is proposed: DEC-002 still governs and no decided option
   changes. The delivery map (SLICE-002) and the packet (TASK-009 AC2, S4,
   Prohibited-paths) are the slicer's to update after design approval.
 - **Design review pass 001, by finding.**

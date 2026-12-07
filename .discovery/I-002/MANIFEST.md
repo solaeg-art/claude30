@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: design-rework
-Current-owner: system-designer
+Status: design-review
+Current-owner: architecture-reviewer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: gate 4 reopened by komy: Owner allows one small, limited change to the shared page style file (tighter wide-screen top tabs, front-page brand tagline hidden on narrow phones) so the Planner tab and the Farm planner link fit. ADR-015's file list and S4 must change.; invalidated: design/v002 delivery/v003 handoff/v009 → next: system-designer
+Latest-handoff: design v003 frozen (sha256:c6721db0fd8e611e0c793a7316ad628867661e84e8b9474141ebe8bdc52fa59b): ADR-015 rework for the S4 width-check failure, Q-107 answered → next: architecture-reviewer
 
 ## Profile
 Profile: sensitive
@@ -86,6 +86,7 @@ Current-handoff: v009
 | handoff/v007 | handoff | v007 | sha256:8354db9c124b61ea31cc50de944b1484dc3c189ba0817c225fbc0a2221d64a26 | withdrawn |
 | handoff/v008 | handoff | v008 | sha256:b3ed08b57dc90a2fe35415d094603e6f17ff22d3415296d28d4c81b98464f5c0 | invalidated |
 | handoff/v009 | handoff | v009 | sha256:91b9d16c42c7915baa61de6d9efdc55dec03f308321e29b0b3a5ce38fbd6b45d | invalidated |
+| design/v003 | design | v003 | sha256:c6721db0fd8e611e0c793a7316ad628867661e84e8b9474141ebe8bdc52fa59b | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -391,3 +392,4 @@ Coverage: handoff v009 sha256:91b9d16c42c7915baa61de6d9efdc55dec03f308321e29b0b3
 | 2026-12-06T23:12:38Z | handoff-approval | ready-with-accepted-risks | lead | handoff v009 approved by komy (product-owner,risk-owner) against sha256:91b9d16c42c7915baa61de6d9efdc55dec03f308321e29b0b3a5ce38fbd6b45d |
 | 2026-12-07T17:52:09Z | ready-with-accepted-risks | handoff-rejected | lead | execution rejected handoff/v009: TASK-009 stopped under S4: the AC2 width check fails with I-002's own lines. The front page overflows to 378 px at 360 px with the Farm planner link, and the komy and helper wide-screen top tabs overflow at 1152 and 1280 px with the seventh Planner tab. The fix needs an edit to the shared style file templates/web/_styles.html, which ADR-015 does not list. (route design-rework) |
 | 2026-12-07T17:52:17Z | handoff-rejected | design-rework | system-designer | gate 4 reopened by komy: Owner allows one small, limited change to the shared page style file (tighter wide-screen top tabs, front-page brand tagline hidden on narrow phones) so the Planner tab and the Farm planner link fit. ADR-015's file list and S4 must change.; invalidated: design/v002 delivery/v003 handoff/v009 |
+| 2026-12-07T17:59:28Z | design-rework | design-review | architecture-reviewer | design v003 frozen (sha256:c6721db0fd8e611e0c793a7316ad628867661e84e8b9474141ebe8bdc52fa59b): ADR-015 rework for the S4 width-check failure, Q-107 answered |

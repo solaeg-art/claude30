@@ -4,7 +4,7 @@ mode: primary
 model: opencode-go/glm-5.3-flash
 temperature: 0.1
 permission:
-# T-015 only (owner-approved 2026-12-06); remove at task close.
+# T-016 only (owner-approved 2026-12-07); remove at task close.
   edit:
     "*": allow
     "/home/user/nakuru-poultry-platform/**": deny
@@ -13,7 +13,7 @@ permission:
     "/home/user/nakuru-poultry-platform/tests/test_planner_*.py": allow
     "/home/user/nakuru-poultry-platform/config/settings/base.py": allow
     "/home/user/nakuru-poultry-platform/config/urls.py": allow
-# T-015 only (owner-approved 2026-12-06); remove at task close.
+# T-016 only (owner-approved 2026-12-07); remove at task close.
   write:
     "*": allow
     "/home/user/nakuru-poultry-platform/**": deny
@@ -22,7 +22,7 @@ permission:
     "/home/user/nakuru-poultry-platform/tests/test_planner_*.py": allow
     "/home/user/nakuru-poultry-platform/config/settings/base.py": allow
     "/home/user/nakuru-poultry-platform/config/urls.py": allow
-# T-015 only (owner-approved 2026-12-06); remove at task close.
+# T-016 only (owner-approved 2026-12-07); remove at task close.
   patch:
     "*": allow
     "/home/user/nakuru-poultry-platform/**": deny
@@ -33,7 +33,7 @@ permission:
     "/home/user/nakuru-poultry-platform/config/urls.py": allow
   read: allow
   # Unlisted outside folders are refused (deny, not ask: an unanswered ask ends a run).
-  # T-015 only (owner-approved 2026-12-06); remove at task close.
+  # T-016 only (owner-approved 2026-12-07); remove at task close.
   external_directory:
     "*": deny
     "/home/user/nakuru-poultry-platform/**": allow
@@ -55,7 +55,7 @@ permission:
   # Guardrails, not filesystem isolation. See toolkit docs/PERMISSIONS.md.
   bash:
     "*": deny
-    # T-015 only (owner-approved 2026-12-06); remove at task close.
+    # T-016 only (owner-approved 2026-12-07); remove at task close.
     "git -C /home/user/nakuru-poultry-platform status*": allow
     "git -C /home/user/nakuru-poultry-platform diff*": allow
     "git -C /home/user/nakuru-poultry-platform log*": allow

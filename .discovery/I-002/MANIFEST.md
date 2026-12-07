@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: design-review
-Current-owner: architecture-reviewer
+Status: design-approval
+Current-owner: human:komy (architect)
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: design v005 frozen (sha256:8949ef18147eec355d804201c22fa20ddc55a09ef6f57d0194231e40a27a2c63): answers design-004 F-027, F-028 → next: architecture-reviewer
+Latest-handoff: design-005 PASS (F-029 to F-031 low, non-blocking) → next: human:komy (architect)
 
 ## Profile
 Profile: sensitive
@@ -217,6 +217,7 @@ Current-handoff: v009
 | Q-105 | blocking | 6 | Q-105 (readiness-007 F-020): TASK-005 AC4 asks for the same cookies as the Learn page, which checks whether the visitor is signed in, while the packet's fixed decision says planner views never read the user or session. (A) design wins: planner pages set no cookie for any visitor and never read identity, AC4 reworded. (B) copy Learn, bending the no-identity rule, which needs a design reopen. | komy | lead | before SLICE-002 handoff freeze | answered | No cookies, no identity look (Recommended) | komy; user-turn:2026-12-06/No cookies, no identity look (Recommended) |
 | Q-106 | blocking | 6 | Q-106: TASK-004 AC4 says the sentence The eleventh-hour repair saved the roof returns 11, but it is frozen-set number-free sentence en-nf-009, which AC3 keeps byte-identical and passing. Is eleventh-hour read as no number (an idiom, frozen set unchanged) or as 11 (frozen set expected value changes)? | komy | lead | before refreshed SLICE-002 handoff freeze | answered | No number: it's an expression (Recommended) | komy; user-turn:2026-12-06/No number: it's an expression (Recommended) |
 | Q-107 | blocking | 4 | PQ-107: the front page overflows at 360 px with the Farm planner link, and hiding the tagline makes no room because the shared style already hides it below 521 px. With the planner showing, on phones up to 420 px: (a) draw the brand name and top links slightly smaller, nothing hidden, (b) show only the bird sign instead of the brand name, or (c) no change, which reopens the requirements (Q-029)? | product-owner | lead | before design approval | answered | Slightly smaller text (Recommended): the brand name and the top links are drawn a little smaller on narrow phones while the Farm planner link shows, nothing hidden | komy; user-turn:2026-12-07/Slightly smaller text (Recommended) |
+| Q-108 | non-blocking | 4 | Q-083 a named cost entries, harm-pause records, findings and rate changes. Keep the planner's counters, monthly totals and money-settings records 3 years too? They hold nothing about any farmer. | data-owner | lead | before design approval | answered | Yes, 3 years (Recommended) | komy; user-turn:2026-12-07/Yes, 3 years (Recommended) |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |
@@ -259,7 +260,7 @@ Current-handoff: v009
 | RISK-005 | risk-owner | accepted | komy | Accept RISK-005, RISK-009, RISK-010, RISK-014, RISK-015, RISK-201, RISK-206, RISK-211 | user-turn:2026-12-01/Accept RISK-005, RISK-009, RISK-010, RISK-014, RISK-015, RISK-201, RISK-206, RISK-211 | sha256:a01b39216690baa24e1be8e288a05c7e669c0ee9b16118fa1edd853b310813ca |
 | RISK-009 | risk-owner | accepted | komy | Accept RISK-005, RISK-009, RISK-010, RISK-014, RISK-015, RISK-201, RISK-206, RISK-211 | user-turn:2026-12-01/Accept RISK-005, RISK-009, RISK-010, RISK-014, RISK-015, RISK-201, RISK-206, RISK-211 | sha256:20a677c48ef404f6798308cc1d0412871f295124d1a67b790e528b47172a33b5 |
 | RISK-010 | risk-owner | accepted | komy | Accept RISK-005, RISK-009, RISK-010, RISK-014, RISK-015, RISK-201, RISK-206, RISK-211 | user-turn:2026-12-01/Accept RISK-005, RISK-009, RISK-010, RISK-014, RISK-015, RISK-201, RISK-206, RISK-211 | sha256:b9fb609f580b04f1e2e17a8a9f7868f82553e8d767628cc34fe78c54f1e1deff |
-| RISK-014 | risk-owner | accepted | komy | Accept RISK-005, RISK-009, RISK-010, RISK-014, RISK-015, RISK-201, RISK-206, RISK-211 | user-turn:2026-12-01/Accept RISK-005, RISK-009, RISK-010, RISK-014, RISK-015, RISK-201, RISK-206, RISK-211 | sha256:236bbe651cc0c4cee9df762c3e1f5579e235a296b661f44d6fa8660531126bf9 |
+| RISK-014 | risk-owner | accepted | komy | Accept all three (Recommended) | user-turn:2026-12-07/Accept all three (Recommended) | sha256:236bbe651cc0c4cee9df762c3e1f5579e235a296b661f44d6fa8660531126bf9 |
 | RISK-015 | risk-owner | accepted | komy | Accept RISK-005, RISK-009, RISK-010, RISK-014, RISK-015, RISK-201, RISK-206, RISK-211 | user-turn:2026-12-01/Accept RISK-005, RISK-009, RISK-010, RISK-014, RISK-015, RISK-201, RISK-206, RISK-211 | sha256:5cf27c09cffd2385d303fdc6cafa1227fb8a643f70a51296b79ff156e5e2cd7f |
 | RISK-201 | risk-owner | accepted | komy | Accept RISK-005, RISK-009, RISK-010, RISK-014, RISK-015, RISK-201, RISK-206, RISK-211 | user-turn:2026-12-01/Accept RISK-005, RISK-009, RISK-010, RISK-014, RISK-015, RISK-201, RISK-206, RISK-211 | sha256:f68958df4fe372314b4102a5f992d24323a0ce99c6db3cfb7f759a6739e342ad |
 | RISK-206 | risk-owner | accepted | komy | Accept RISK-005, RISK-009, RISK-010, RISK-014, RISK-015, RISK-201, RISK-206, RISK-211 | user-turn:2026-12-01/Accept RISK-005, RISK-009, RISK-010, RISK-014, RISK-015, RISK-201, RISK-206, RISK-211 | sha256:5455b854846174606dc3ab5085a4aa368e8d2842c9fbef5b5e6c04fef9d314a9 |
@@ -273,9 +274,9 @@ Current-handoff: v009
 | RISK-205 | risk-owner | accepted | komy | Accept RISK-006, RISK-012, RISK-013, RISK-202, RISK-203, RISK-204, RISK-205 | user-turn:2026-12-01/Accept RISK-006, RISK-012, RISK-013, RISK-202, RISK-203, RISK-204, RISK-205 | sha256:b55848b40d856e2025f265004142d9d9d0d2ee01697dd178113def6362cf810c |
 | RISK-208 | risk-owner | accepted | komy | Accept RISK-208, RISK-209, RISK-210, RISK-212, RISK-213 | user-turn:2026-12-01/Accept RISK-208, RISK-209, RISK-210, RISK-212, RISK-213 | sha256:775fbd863f00766c9628d35a1a73162f375d4d586d6f05f4a3a5874da39836c9 |
 | RISK-209 | risk-owner | accepted | komy | Accept RISK-208, RISK-209, RISK-210, RISK-212, RISK-213 | user-turn:2026-12-01/Accept RISK-208, RISK-209, RISK-210, RISK-212, RISK-213 | sha256:4e4585e462788b00fafb2ebfae4991dfd4259b9d4a0407491ac311fb39ca27db |
-| RISK-210 | risk-owner | accepted | komy | Accept RISK-208, RISK-209, RISK-210, RISK-212, RISK-213 | user-turn:2026-12-01/Accept RISK-208, RISK-209, RISK-210, RISK-212, RISK-213 | sha256:37973e80bec4fce6faa095389b9c8626891246aa2820aa83ba8f029063ad0fe7 |
+| RISK-210 | risk-owner | accepted | komy | Accept all three (Recommended) | user-turn:2026-12-07/Accept all three (Recommended) | sha256:5947ed79bfc92c9a958ac631ed8d87f888ce656c03b08ea28e66e35baf4686a7 |
 | RISK-212 | risk-owner | accepted | komy | Accept RISK-208, RISK-209, RISK-210, RISK-212, RISK-213 | user-turn:2026-12-01/Accept RISK-208, RISK-209, RISK-210, RISK-212, RISK-213 | sha256:6d7b218cbaca76dab60e55af1f93fab8e0aa4a591542b4620344a6a86a93ba84 |
-| RISK-213 | risk-owner | accepted | komy | Accept RISK-208, RISK-209, RISK-210, RISK-212, RISK-213 | user-turn:2026-12-01/Accept RISK-208, RISK-209, RISK-210, RISK-212, RISK-213 | sha256:65ccc85f9839ab3dcad8658a5e9078149de3bb2ec9483077eefef465743da9bf |
+| RISK-213 | risk-owner | accepted | komy | Accept all three (Recommended) | user-turn:2026-12-07/Accept all three (Recommended) | sha256:33b13582b75f6f8bd66fb92a26d763fd758645da92356b1d825f7d373d1eb590 |
 
 ## Coverage
 Coverage: handoff v009 sha256:91b9d16c42c7915baa61de6d9efdc55dec03f308321e29b0b3a5ce38fbd6b45d: stage=handoff nodes=155 outcomes=1 requirements=67 verified=67 sliced=67 tasks=7
@@ -399,3 +400,4 @@ Coverage: handoff v009 sha256:91b9d16c42c7915baa61de6d9efdc55dec03f308321e29b0b3
 | 2026-12-07T18:07:02Z | design-rework | design-review | architecture-reviewer | design v004 frozen (sha256:8bc1b3b29dc1cb6b48e41e69ad670beec6fa653a6601228c0ef1d1e2e689bbf5): answers design-003 F-019 to F-026 |
 | 2026-12-07T18:10:14Z | design-review | design-rework | system-designer | design-004 CHANGES_REQUESTED: F-027 (medium), F-028 (low) |
 | 2026-12-07T18:12:41Z | design-rework | design-review | architecture-reviewer | design v005 frozen (sha256:8949ef18147eec355d804201c22fa20ddc55a09ef6f57d0194231e40a27a2c63): answers design-004 F-027, F-028 |
+| 2026-12-07T18:15:58Z | design-review | design-approval | human:komy (architect) | design-005 PASS (F-029 to F-031 low, non-blocking) |

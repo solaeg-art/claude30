@@ -11,12 +11,14 @@ Pass: 005
 Reviewer-role: architecture-reviewer
 Fresh-context: yes
 Candidate: baselines/design/v005
-Candidate-hash: sha256:8949ef18147eec355d804201c22fa20ddc55a09ef6f57d0194231e40a27a2c63 (as given by the lead; I have no shell, so I did not recompute it. The per-file hashes in v005/MANIFEST.md were read, not re-verified.)
+Candidate-hash: sha256:8949ef18147eec355d804201c22fa20ddc55a09ef6f57d0194231e40a27a2c63
 Inputs: .discovery/I-002/baselines/design/v005/ (MANIFEST.md; 04-system-design.md in full; 05-data-and-risk.md in full; adr/ADR-015.md in full; evidence/SRC-055.md; searches across all v005 artifacts for stale PQ-82 and PQ-83 text, assumed times, "building team" as a production actor, and CSP or inline-style rules); .discovery/I-002/baselines/requirements/v012/artifacts/02-requirements.md (searched for retention); .discovery/_toolkit/roles/architecture-reviewer.md; .discovery/_toolkit/templates/initiative/REVIEW.md; CLAUDE.md; .discovery/pex.config; .discovery/I-002/reviews/design-001.md to design-004.md (design-004 read in full; the earlier passes through design-004's closure table). Not read: the other ADRs, DECs and evidence files in full, the live MANIFEST (Questions, Invalidations, receipts), the T-020 task record and screenshots, and the platform repository. These are outside this charter's inputs. So the receipts for Q-082, Q-083 and Q-107, the register entries E-1 to E-5, and the claim that the shared templates hold no `!important` rule at 7d076b3 were not checked against their sources.
 Verdict: PASS
 Residual-risks: none
 
 ## Summary for the lead
+
+Hash note: the candidate hash above is as given by the lead. I have no shell, so I did not recompute it. The per-file hashes in v005/MANIFEST.md were read, not re-verified.
 
 v005 fixes both findings from pass 004:
 - **F-027 (medium): fixed.** Q-082 and Q-083 are now treated as answered everywhere, with their exact recorded wording and receipt.

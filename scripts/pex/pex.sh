@@ -332,7 +332,7 @@ risk_scope() { # → artifact dirs of the latest recorded candidates and current
     v="$(latest_ver "$t")"
     [ -z "$v" ] || printf '%s\n' "$(artifacts "$t" "$v")"
     v="$(current_ver "$t")"
-    [ "$v" = "none" ] || [ "$v" = "$(latest_ver "$t")" ] || printf '%s\n' "$(artifacts "$t" "$v")"
+    [ "$v" = "none" ] || [ "$v" = "$(latest_ver "$t")" ] || [ "$(bl_state "$t" "$v")" = "invalidated" ] || printf '%s\n' "$(artifacts "$t" "$v")"
   done
 }
 risk_field() { # rid field dirs... → first value of that field on the RISK node

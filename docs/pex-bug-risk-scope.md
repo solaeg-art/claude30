@@ -22,3 +22,12 @@ Found 2026-12-07 on I-002 (design reopened from gate 4 after execution stop S4).
 
 The guard hook (`.claude/hooks/pex-guard.sh`) rightly refuses edits to the installed `scripts/pex/*`; the fix belongs in the
 toolkit source, then a toolkit update brings it here.
+
+## Applied here (owner-authorized)
+
+2026-12-07: komy answered "Yes, apply this one fix (Recommended)". The one line above was applied to this project's installed
+scripts/pex/pex.sh by a one-time script (the guard blocks agent edits of that file by design). The installed file is byte-identical
+to the toolkit source at commit 5e73155 with this one line changed; the toolkit's own suite (test/run-all.sh) passes with it.
+RISK-014, RISK-210 and RISK-213 were then re-accepted (same receipt) and design v005 approved. Upstream
+(MShokry/business-agent-toolkit) still needs the fix: this session has no write access there, and the toolkit has no update path
+for an installed project (init.sh never overwrites).

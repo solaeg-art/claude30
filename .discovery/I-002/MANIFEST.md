@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: ready-with-accepted-risks
-Current-owner: lead
+Status: design-rework
+Current-owner: system-designer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: handoff v013 approved by komy (product-owner,risk-owner) against sha256:454d25889bba6c09dba06b8ebbec3c6c856a5447603fd086998f754ed7a18919 → next: lead
+Latest-handoff: gate 4 reopened by komy: Owner chose to fix the 421 to 479 px front-page overflow before finishing TASK-009. The narrow-phone fit bound must change from 420 to 479 px.; invalidated: design/v005 delivery/v004 handoff/v013 → next: system-designer
 
 ## Profile
 Profile: sensitive
@@ -88,12 +88,12 @@ Current-handoff: v013
 | handoff/v009 | handoff | v009 | sha256:91b9d16c42c7915baa61de6d9efdc55dec03f308321e29b0b3a5ce38fbd6b45d | invalidated |
 | design/v003 | design | v003 | sha256:c6721db0fd8e611e0c793a7316ad628867661e84e8b9474141ebe8bdc52fa59b | withdrawn |
 | design/v004 | design | v004 | sha256:8bc1b3b29dc1cb6b48e41e69ad670beec6fa653a6601228c0ef1d1e2e689bbf5 | withdrawn |
-| design/v005 | design | v005 | sha256:8949ef18147eec355d804201c22fa20ddc55a09ef6f57d0194231e40a27a2c63 | approved |
-| delivery/v004 | delivery | v004 | sha256:79bb5784201d6ad1f2f833259285629cbe9e7c8e4dd0149b3f054a28f2228e80 | approved |
+| design/v005 | design | v005 | sha256:8949ef18147eec355d804201c22fa20ddc55a09ef6f57d0194231e40a27a2c63 | invalidated |
+| delivery/v004 | delivery | v004 | sha256:79bb5784201d6ad1f2f833259285629cbe9e7c8e4dd0149b3f054a28f2228e80 | invalidated |
 | handoff/v010 | handoff | v010 | sha256:e54b733eaaf50ddec20d311dcb9bdb1f720f9e062e64af3f22b98458c7d97ff2 | withdrawn |
 | handoff/v011 | handoff | v011 | sha256:4eec14f055df81907949beabd00ec2b480eeb85448d3f7d053a9a0cdb774ee68 | withdrawn |
 | handoff/v012 | handoff | v012 | sha256:5c9c4671b6adeb0d1935b0a9cdcba802ddad85c550e922843c8b4e29df9584d7 | withdrawn |
-| handoff/v013 | handoff | v013 | sha256:454d25889bba6c09dba06b8ebbec3c6c856a5447603fd086998f754ed7a18919 | approved |
+| handoff/v013 | handoff | v013 | sha256:454d25889bba6c09dba06b8ebbec3c6c856a5447603fd086998f754ed7a18919 | invalidated |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -305,6 +305,7 @@ Coverage: handoff v013 sha256:454d25889bba6c09dba06b8ebbec3c6c856a5447603fd08699
 | 2026-12-02T06:48:36Z | 5 | SLICE-001 | delivery/v001 | Q-089 A: SLICE-001 allows one temporary, test-only waiting address on the hosted test copy for SPIKE-004 (VER-202); delivery v001 said no planner route on any copy | komy | user-turn:2026-12-02/Q-089 A, Q-090 yes |
 | 2026-12-06T17:36:00Z | 5 | SLICE-001,SLICE-002 | delivery/v002 handoff/v006 | SLICE-001 done (SPIKE-004 yes T-012 T-013, SPIKE-002 yes T-014), re-slice so SLICE-002 becomes Now and plan its packet | komy | user-turn:2026-12-06/Yes, reopen it (Recommended) |
 | 2026-12-07T17:52:17Z | 4 | ADR-015,RISK-207,SLICE-002,TASK-009 | design/v002 delivery/v003 handoff/v009 | Owner allows one small, limited change to the shared page style file (tighter wide-screen top tabs, front-page brand tagline hidden on narrow phones) so the Planner tab and the Farm planner link fit. ADR-015's file list and S4 must change. | komy | user-turn:2026-12-07/Yes, reopen the design (Recommended) |
+| 2026-12-07T22:57:12Z | 4 | ADR-015,VER-211,RISK-207,SLICE-002,TASK-009 | design/v005 delivery/v004 handoff/v013 | Owner chose to fix the 421 to 479 px front-page overflow before finishing TASK-009. The narrow-phone fit bound must change from 420 to 479 px. | komy | user-turn:2026-12-07/Fix it first |
 
 ## Execution handoff receipts
 | When | Key | Hash | Event | Detail |
@@ -317,6 +318,7 @@ Coverage: handoff v013 sha256:454d25889bba6c09dba06b8ebbec3c6c856a5447603fd08699
 | 2026-12-06T23:12:49Z | handoff/v009 | sha256:91b9d16c42c7915baa61de6d9efdc55dec03f308321e29b0b3a5ce38fbd6b45d | exported | commit=059e8669e8032322d6595496b16897edd4ec77c1 |
 | 2026-12-07T17:52:09Z | handoff/v009 | sha256:91b9d16c42c7915baa61de6d9efdc55dec03f308321e29b0b3a5ce38fbd6b45d | rejected | route=design-rework; source=execution T-020, kenya-poultry branch t-020-task009 from 6e967f8, handoff v009 export 059e866 sha256:91b9d16c42c7915baa61de6d9efdc55dec03f308321e29b0b3a5ce38fbd6b45d; reason=TASK-009 stopped under S4: the AC2 width check fails with I-002's own lines. The front page overflows to 378 px at 360 px with the Farm planner link, and the komy and helper wide-screen top tabs overflow at 1152 and 1280 px with the seventh Planner tab. The fix needs an edit to the shared style file templates/web/_styles.html, which ADR-015 does not list. |
 | 2026-12-07T18:50:45Z | handoff/v013 | sha256:454d25889bba6c09dba06b8ebbec3c6c856a5447603fd086998f754ed7a18919 | exported | commit=d5af9f10bc36a1d61bf4ffab808bc2626d8ffda5 |
+| 2026-12-07T22:57:10Z | handoff/v013 | sha256:454d25889bba6c09dba06b8ebbec3c6c856a5447603fd086998f754ed7a18919 | rejected | route=design-rework; source=execution T-020 pass 2, kenya-poultry branch t-020-task009, handoff v013 export d5af9f1 sha256:454d25889bba6c09dba06b8ebbec3c6c856a5447603fd086998f754ed7a18919; reason=TASK-009 pass 2: with the planner switch on, the front page is 472 px wide at every width from 421 to 479 px, so Sign in needs sideways scrolling on large phones. The narrow-phone fit block is bounded at exactly max-width 420px by ADR-015 v005. Switch off fits everywhere. Measured by the lead in Chromium. |
 
 ## Transition log
 | When | From | To | Owner | Evidence |
@@ -421,3 +423,5 @@ Coverage: handoff v013 sha256:454d25889bba6c09dba06b8ebbec3c6c856a5447603fd08699
 | 2026-12-07T18:46:51Z | readiness-rework | readiness-review | independent-challenger | handoff v013 frozen, answers readiness-010 F-024 (measured fit) and F-025 |
 | 2026-12-07T18:48:57Z | readiness-review | handoff-approval | human:komy (product-owner) | readiness-011 READY WITH ACCEPTED RISKS (F-026 low, non-blocking) |
 | 2026-12-07T18:50:39Z | handoff-approval | ready-with-accepted-risks | lead | handoff v013 approved by komy (product-owner,risk-owner) against sha256:454d25889bba6c09dba06b8ebbec3c6c856a5447603fd086998f754ed7a18919 |
+| 2026-12-07T22:57:10Z | ready-with-accepted-risks | handoff-rejected | lead | execution rejected handoff/v013: TASK-009 pass 2: with the planner switch on, the front page is 472 px wide at every width from 421 to 479 px, so Sign in needs sideways scrolling on large phones. The narrow-phone fit block is bounded at exactly max-width 420px by ADR-015 v005. Switch off fits everywhere. Measured by the lead in Chromium. (route design-rework) |
+| 2026-12-07T22:57:12Z | handoff-rejected | design-rework | system-designer | gate 4 reopened by komy: Owner chose to fix the 421 to 479 px front-page overflow before finishing TASK-009. The narrow-phone fit bound must change from 420 to 479 px.; invalidated: design/v005 delivery/v004 handoff/v013 |

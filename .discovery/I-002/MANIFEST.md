@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: ready-with-accepted-risks
-Current-owner: lead
+Status: design-rework
+Current-owner: system-designer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: handoff v009 approved by komy (product-owner,risk-owner) against sha256:91b9d16c42c7915baa61de6d9efdc55dec03f308321e29b0b3a5ce38fbd6b45d → next: lead
+Latest-handoff: gate 4 reopened by komy: Owner allows one small, limited change to the shared page style file (tighter wide-screen top tabs, front-page brand tagline hidden on narrow phones) so the Planner tab and the Farm planner link fit. ADR-015's file list and S4 must change.; invalidated: design/v002 delivery/v003 handoff/v009 → next: system-designer
 
 ## Profile
 Profile: sensitive
@@ -73,7 +73,7 @@ Current-handoff: v009
 | requirements/v011 | requirements | v011 | sha256:9bb279fb5b1bdf6e6843987119ef72e89d7c8680ffe3bf2b421c40e1b83d7eaf | withdrawn |
 | requirements/v012 | requirements | v012 | sha256:e4247b602d1fe8c577638dadef2d96931ffaf100fb3d6664a5b322f2f6305ef9 | approved |
 | design/v001 | design | v001 | sha256:ed4bf5c52cac9713573aba242c6f912cd31710ed4c93b60133d090c3183691e4 | withdrawn |
-| design/v002 | design | v002 | sha256:7a77129f5231f24893b3b7e5516188bb4cfa756c9897a419f9ed73c8c5348c5f | approved |
+| design/v002 | design | v002 | sha256:7a77129f5231f24893b3b7e5516188bb4cfa756c9897a419f9ed73c8c5348c5f | invalidated |
 | delivery/v001 | delivery | v001 | sha256:45a5945cfd32f68df90a19dcd34ed1688de82d1d0ef94a48a86d06782f37aa70 | invalidated |
 | delivery/v002 | delivery | v002 | sha256:53f084194fca5a9c2f6d69aa05edfe3073753af087beabf0ca097b67cb3a2ced | invalidated |
 | handoff/v001 | handoff | v001 | sha256:8be4acaebf6fd57c7098d78acfcfaf9c29295207cc61cd3e7b9b9e219ced8fdc | withdrawn |
@@ -82,10 +82,10 @@ Current-handoff: v009
 | handoff/v004 | handoff | v004 | sha256:ee5cb4d960b0ac548525eb591682cd8a577a90e1120050567ca3ee517a906e10 | withdrawn |
 | handoff/v005 | handoff | v005 | sha256:711b3642b9da6ca35305648fea93cb3eb24964483324e9c1fda7f7176919d81a | invalidated |
 | handoff/v006 | handoff | v006 | sha256:9a9b6ad78b1ebe5715e7a7d4ac0f7ddd4e37a0b8f6a0bac4f29078c0f3fbb002 | invalidated |
-| delivery/v003 | delivery | v003 | sha256:111e72c6c85097609fce8f7c568e069a3358d54e8285ecf1b5c77810d6af0d1e | approved |
+| delivery/v003 | delivery | v003 | sha256:111e72c6c85097609fce8f7c568e069a3358d54e8285ecf1b5c77810d6af0d1e | invalidated |
 | handoff/v007 | handoff | v007 | sha256:8354db9c124b61ea31cc50de944b1484dc3c189ba0817c225fbc0a2221d64a26 | withdrawn |
 | handoff/v008 | handoff | v008 | sha256:b3ed08b57dc90a2fe35415d094603e6f17ff22d3415296d28d4c81b98464f5c0 | invalidated |
-| handoff/v009 | handoff | v009 | sha256:91b9d16c42c7915baa61de6d9efdc55dec03f308321e29b0b3a5ce38fbd6b45d | approved |
+| handoff/v009 | handoff | v009 | sha256:91b9d16c42c7915baa61de6d9efdc55dec03f308321e29b0b3a5ce38fbd6b45d | invalidated |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -289,6 +289,7 @@ Coverage: handoff v009 sha256:91b9d16c42c7915baa61de6d9efdc55dec03f308321e29b0b3
 | 2026-12-01T16:38:51Z | 1 | OUTCOME-001 | requirements/v006 | Widened reopen (2 yes): OUTCOME-001's guardrail says a harm report 'pauses new plans'; it must also cover final designs (Q-076 a) | komy | user-turn:2026-12-01/1 a, 2 yes, 3 carry on, push |
 | 2026-12-02T06:48:36Z | 5 | SLICE-001 | delivery/v001 | Q-089 A: SLICE-001 allows one temporary, test-only waiting address on the hosted test copy for SPIKE-004 (VER-202); delivery v001 said no planner route on any copy | komy | user-turn:2026-12-02/Q-089 A, Q-090 yes |
 | 2026-12-06T17:36:00Z | 5 | SLICE-001,SLICE-002 | delivery/v002 handoff/v006 | SLICE-001 done (SPIKE-004 yes T-012 T-013, SPIKE-002 yes T-014), re-slice so SLICE-002 becomes Now and plan its packet | komy | user-turn:2026-12-06/Yes, reopen it (Recommended) |
+| 2026-12-07T17:52:17Z | 4 | ADR-015,RISK-207,SLICE-002,TASK-009 | design/v002 delivery/v003 handoff/v009 | Owner allows one small, limited change to the shared page style file (tighter wide-screen top tabs, front-page brand tagline hidden on narrow phones) so the Planner tab and the Farm planner link fit. ADR-015's file list and S4 must change. | komy | user-turn:2026-12-07/Yes, reopen the design (Recommended) |
 
 ## Execution handoff receipts
 | When | Key | Hash | Event | Detail |
@@ -299,6 +300,7 @@ Coverage: handoff v009 sha256:91b9d16c42c7915baa61de6d9efdc55dec03f308321e29b0b3
 | 2026-12-06T18:35:12Z | handoff/v008 | sha256:b3ed08b57dc90a2fe35415d094603e6f17ff22d3415296d28d4c81b98464f5c0 | exported | commit=d80c47a4fa2955e1ef40b61204735edab3f8d361 |
 | 2026-12-06T18:59:51Z | handoff/v008 | sha256:b3ed08b57dc90a2fe35415d094603e6f17ff22d3415296d28d4c81b98464f5c0 | rejected | route=readiness-rework; source=export commit=d80c47a4fa2955e1ef40b61204735edab3f8d361, building-team T-015 planner pass 1, 2026-12-06; reason=TASK-004 AC4 requires the eleventh-hour sentence to return 11, but it is frozen-set number-free sentence en-nf-009 that AC3 requires to pass unchanged and byte-identical, so AC3 and AC4 cannot both hold |
 | 2026-12-06T23:12:49Z | handoff/v009 | sha256:91b9d16c42c7915baa61de6d9efdc55dec03f308321e29b0b3a5ce38fbd6b45d | exported | commit=059e8669e8032322d6595496b16897edd4ec77c1 |
+| 2026-12-07T17:52:09Z | handoff/v009 | sha256:91b9d16c42c7915baa61de6d9efdc55dec03f308321e29b0b3a5ce38fbd6b45d | rejected | route=design-rework; source=execution T-020, kenya-poultry branch t-020-task009 from 6e967f8, handoff v009 export 059e866 sha256:91b9d16c42c7915baa61de6d9efdc55dec03f308321e29b0b3a5ce38fbd6b45d; reason=TASK-009 stopped under S4: the AC2 width check fails with I-002's own lines. The front page overflows to 378 px at 360 px with the Farm planner link, and the komy and helper wide-screen top tabs overflow at 1152 and 1280 px with the seventh Planner tab. The fix needs an edit to the shared style file templates/web/_styles.html, which ADR-015 does not list. |
 
 ## Transition log
 | When | From | To | Owner | Evidence |
@@ -386,3 +388,5 @@ Coverage: handoff v009 sha256:91b9d16c42c7915baa61de6d9efdc55dec03f308321e29b0b3
 | 2026-12-06T19:01:33Z | readiness-rework | readiness-review | independent-challenger | handoff v009 frozen sha256:91b9d16c42c7915baa61de6d9efdc55dec03f308321e29b0b3a5ce38fbd6b45d, TASK-004 AC4 corrected per Q-106 after execution rejection of v008 |
 | 2026-12-06T23:11:24Z | readiness-review | handoff-approval | human:komy (product-owner) | readiness-009 READY WITH ACCEPTED RISKS on v009 sha256:91b9d16c42c7915baa61de6d9efdc55dec03f308321e29b0b3a5ce38fbd6b45d, F-023 low |
 | 2026-12-06T23:12:38Z | handoff-approval | ready-with-accepted-risks | lead | handoff v009 approved by komy (product-owner,risk-owner) against sha256:91b9d16c42c7915baa61de6d9efdc55dec03f308321e29b0b3a5ce38fbd6b45d |
+| 2026-12-07T17:52:09Z | ready-with-accepted-risks | handoff-rejected | lead | execution rejected handoff/v009: TASK-009 stopped under S4: the AC2 width check fails with I-002's own lines. The front page overflows to 378 px at 360 px with the Farm planner link, and the komy and helper wide-screen top tabs overflow at 1152 and 1280 px with the seventh Planner tab. The fix needs an edit to the shared style file templates/web/_styles.html, which ADR-015 does not list. (route design-rework) |
+| 2026-12-07T17:52:17Z | handoff-rejected | design-rework | system-designer | gate 4 reopened by komy: Owner allows one small, limited change to the shared page style file (tighter wide-screen top tabs, front-page brand tagline hidden on narrow phones) so the Planner tab and the Farm planner link fit. ADR-015's file list and S4 must change.; invalidated: design/v002 delivery/v003 handoff/v009 |

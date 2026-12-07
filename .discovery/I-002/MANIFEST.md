@@ -15,7 +15,7 @@ Current-owner: delivery-slicer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: design v006 approved, refresh delivery map and TASK-009 packet for the 479.98 px bound → next: delivery-slicer
+Latest-handoff: delivery v005 approved by komy (product-owner,delivery-rep) against sha256:8dc097321a0b8a56f0cbcf645691e700dc34e938c6a57d6ad0363c8fb5deb9e0; draft the Now-slice handoff packet → next: delivery-slicer
 
 ## Profile
 Profile: sensitive
@@ -55,7 +55,7 @@ Agent-toolkit-commit: 2db06e7f2ed25721f86de3aa95561f166d9c67c8
 ## Baselines
 Current-requirements: v012
 Current-design: v006
-Current-delivery: v004
+Current-delivery: v005
 Current-handoff: v013
 
 | Key | Type | Version | Hash | State |
@@ -95,6 +95,7 @@ Current-handoff: v013
 | handoff/v012 | handoff | v012 | sha256:5c9c4671b6adeb0d1935b0a9cdcba802ddad85c550e922843c8b4e29df9584d7 | withdrawn |
 | handoff/v013 | handoff | v013 | sha256:454d25889bba6c09dba06b8ebbec3c6c856a5447603fd086998f754ed7a18919 | invalidated |
 | design/v006 | design | v006 | sha256:38e621b1cc30e25e9eec57a07c62cee48d51f37abd6c66b0a84f2382f1713242 | approved |
+| delivery/v005 | delivery | v005 | sha256:8dc097321a0b8a56f0cbcf645691e700dc34e938c6a57d6ad0363c8fb5deb9e0 | approved |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -116,6 +117,7 @@ Current-handoff: v013
 | delivery/v004 | sha256:79bb5784201d6ad1f2f833259285629cbe9e7c8e4dd0149b3f054a28f2228e80 | komy | product-owner,delivery-rep | 2026-12-07T18:34:31Z | Approve v004 (Recommended) | user-turn:2026-12-07/Approve v004 (Recommended) | product-owner: the slice order and outcomes stay as approved, SLICE-002 now carries ADR-015 v005's style blocks and VER-211 checks, and a later change would redo the TASK-009 packet. delivery-rep: TASK-004 to TASK-008 stay merged, TASK-009 resumes from its saved branch t-020-task009 under the new limits, feasibility confirmed, estimates stay with the building team. |
 | handoff/v013 | sha256:454d25889bba6c09dba06b8ebbec3c6c856a5447603fd086998f754ed7a18919 | komy | product-owner,risk-owner | 2026-12-07T18:50:39Z | Approve v013 (Recommended) | user-turn:2026-12-07/Approve v013 (Recommended) | product-owner: packet v013 becomes the building team's contract for TASK-009 (resuming from branch t-020-task009 under ADR-015 v005 limits) and TASK-010, and a later change needs another packet refresh. risk-owner: the 16 carried risks and the same-day repair risks stay accepted as worded, and none is newly accepted by this approval. |
 | design/v006 | sha256:38e621b1cc30e25e9eec57a07c62cee48d51f37abd6c66b0a84f2382f1713242 | komy | architect,risk-owner,data-owner | 2026-12-07T23:01:12Z | Yes, approve v006 (Recommended) | user-turn:2026-12-07/Yes, approve v006 (Recommended) | architect: the narrow-phone fit rule now applies up to 479.98 px (Q-107 a widened by komy), binding on the building team, reversible line by line, and a later change would redo the slicing and TASK-009 packet. risk-owner: risk wording unchanged from v005 except RISK-207, which has no residual. data-owner: no data change from v005. |
+| delivery/v005 | sha256:8dc097321a0b8a56f0cbcf645691e700dc34e938c6a57d6ad0363c8fb5deb9e0 | komy | product-owner,delivery-rep | 2026-12-07T23:04:06Z | Approve v005 (Recommended) | user-turn:2026-12-07/Approve v005 (Recommended) | product-owner: slice order and outcomes unchanged, SLICE-002 now carries the 479.98 px phone bound from design v006, and a later change would redo the TASK-009 packet. delivery-rep: TASK-009 resumes from branch t-020-task009 at 1b63e92, feasibility confirmed, estimates stay with the building team. |
 
 ## Questions
 | ID | Class | Gate | Question | Answer-owner | Resolution-owner | Due | State | Answer | Receipt |
@@ -291,7 +293,7 @@ Current-handoff: v013
 | RISK-213 | risk-owner | accepted | komy | Accept all three (Recommended) | user-turn:2026-12-07/Accept all three (Recommended) | sha256:ee91e09b3f902bb3664b95e578947fb1058180107695066a35722ab2953d29d2 |
 
 ## Coverage
-Coverage: design v006 sha256:38e621b1cc30e25e9eec57a07c62cee48d51f37abd6c66b0a84f2382f1713242: stage=design nodes=142 outcomes=1 requirements=67 verified=67 sliced=0 tasks=0
+Coverage: delivery v005 sha256:8dc097321a0b8a56f0cbcf645691e700dc34e938c6a57d6ad0363c8fb5deb9e0: stage=delivery nodes=149 outcomes=1 requirements=67 verified=67 sliced=67 tasks=0
 
 ## Invalidations
 | When | From-gate | Impact | Invalidated | Reason | Human | Receipt |
@@ -431,3 +433,5 @@ Coverage: design v006 sha256:38e621b1cc30e25e9eec57a07c62cee48d51f37abd6c66b0a84
 | 2026-12-07T23:00:37Z | design-review | design-approval | human:komy (architect) | design-006 PASS (F-032 to F-036 low, non-blocking) |
 | 2026-12-07T23:01:12Z | design-approval | design-approved | delivery-slicer | design v006 approved by komy (architect,risk-owner,data-owner) against sha256:38e621b1cc30e25e9eec57a07c62cee48d51f37abd6c66b0a84f2382f1713242 |
 | 2026-12-07T23:01:12Z | design-approved | slicing | delivery-slicer | design v006 approved, refresh delivery map and TASK-009 packet for the 479.98 px bound |
+| 2026-12-07T23:03:52Z | slicing | delivery-approval | human:komy (product-owner) | delivery v005 frozen, SLICE-002 cites design v006 and the 479.98 px bound, order unchanged |
+| 2026-12-07T23:04:06Z | delivery-approval | slicing | delivery-slicer | delivery v005 approved by komy (product-owner,delivery-rep) against sha256:8dc097321a0b8a56f0cbcf645691e700dc34e938c6a57d6ad0363c8fb5deb9e0; draft the Now-slice handoff packet |

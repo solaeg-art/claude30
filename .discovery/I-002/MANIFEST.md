@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: design-rework
-Current-owner: system-designer
+Status: design-review
+Current-owner: architecture-reviewer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: design-004 CHANGES_REQUESTED: F-027 (medium), F-028 (low) → next: system-designer
+Latest-handoff: design v005 frozen (sha256:8949ef18147eec355d804201c22fa20ddc55a09ef6f57d0194231e40a27a2c63): answers design-004 F-027, F-028 → next: architecture-reviewer
 
 ## Profile
 Profile: sensitive
@@ -87,7 +87,8 @@ Current-handoff: v009
 | handoff/v008 | handoff | v008 | sha256:b3ed08b57dc90a2fe35415d094603e6f17ff22d3415296d28d4c81b98464f5c0 | invalidated |
 | handoff/v009 | handoff | v009 | sha256:91b9d16c42c7915baa61de6d9efdc55dec03f308321e29b0b3a5ce38fbd6b45d | invalidated |
 | design/v003 | design | v003 | sha256:c6721db0fd8e611e0c793a7316ad628867661e84e8b9474141ebe8bdc52fa59b | withdrawn |
-| design/v004 | design | v004 | sha256:8bc1b3b29dc1cb6b48e41e69ad670beec6fa653a6601228c0ef1d1e2e689bbf5 | candidate |
+| design/v004 | design | v004 | sha256:8bc1b3b29dc1cb6b48e41e69ad670beec6fa653a6601228c0ef1d1e2e689bbf5 | withdrawn |
+| design/v005 | design | v005 | sha256:8949ef18147eec355d804201c22fa20ddc55a09ef6f57d0194231e40a27a2c63 | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -397,3 +398,4 @@ Coverage: handoff v009 sha256:91b9d16c42c7915baa61de6d9efdc55dec03f308321e29b0b3
 | 2026-12-07T18:03:22Z | design-review | design-rework | system-designer | design-003 CHANGES_REQUESTED: F-019, F-020 (medium, blocking), F-021, F-022, F-023 to F-026 (low) |
 | 2026-12-07T18:07:02Z | design-rework | design-review | architecture-reviewer | design v004 frozen (sha256:8bc1b3b29dc1cb6b48e41e69ad670beec6fa653a6601228c0ef1d1e2e689bbf5): answers design-003 F-019 to F-026 |
 | 2026-12-07T18:10:14Z | design-review | design-rework | system-designer | design-004 CHANGES_REQUESTED: F-027 (medium), F-028 (low) |
+| 2026-12-07T18:12:41Z | design-rework | design-review | architecture-reviewer | design v005 frozen (sha256:8949ef18147eec355d804201c22fa20ddc55a09ef6f57d0194231e40a27a2c63): answers design-004 F-027, F-028 |

@@ -1,7 +1,9 @@
 # Data and risk
 
-> Author: system designer. Design pass 003 for I-002 (Gate 4), the rework
-> after design review pass 001 (F-001 to F-014), with
+> Author: system designer. Design pass 006 for I-002 (Gate 4): the design
+> approved as v002, the ADR-015 rework after execution stop S4 (2026-12-07)
+> and the reworks after design reviews 003 (F-019 to F-026) and 004 (F-027,
+> F-028), with
 > `04-system-design.md`, against approved requirements v012
 > (sha256:e4247b602d1fe8c577638dadef2d96931ffaf100fb3d6664a5b322f2f6305ef9).
 > The money ledger follows the decided DEC-017 Option A (one ledger in the
@@ -34,8 +36,8 @@ adds, such as a host quietly taking disk snapshots of the planner database,
 many phones sharing one internet address hitting the daily limit, a harm
 pause that lasts until the building team releases a corrected table, or
 many remade plans after a widely used table is found wrong, or repair
-steps on the live server waiting for whoever can log in to it (PQ-82,
-RISK-213). Each is listed below with what reduces it; you decide whether
+steps on the live server waiting for you, since only you can log in to it
+and you act the same day (Q-082, RISK-213). Each is listed below with what reduces it; you decide whether
 to accept what is left.
 
 ## Data concepts and ownership
@@ -83,7 +85,7 @@ plan refers to an account, party, session or address (FR-013).
 | --- | --- | --- | --- | --- |
 | Planner database | Plans, including held results | Hourly job deletes 30 days after the last visit, in every production switch state; a first plan whose attempt stopped is deleted when cleared (at most about an hour after it stopped, flow 16); "Delete my plan now" deletes at once, even while a request runs; never later than 31 days after the last visit; a held result whose versions changed is removed in the resume's step 2, before the pause ends | Kenya (production host) | VER-006, VER-019, VER-024, VER-204, VER-206, VER-208 |
 | Planner database backups, recovery archive, snapshots | Nothing: none exist (DEC-003) | Host settings off; `archive_mode` checked at startup | Kenya | VER-019, VER-204, SPIKE-006 |
-| Platform database, live (F-011) | Ledger entries; counters, month rows, cost entries, exchange rates, money settings records, harm-pause records, findings, the arrangement record | Open ledger entries live as long as their plan (at most 31 days, plus the 2-hour tidy-up); released entries are deleted by the next hourly run. Every other planner record is kept for the period komy sets in PQ-83 (proposed: 3 years, like the platform's event log), then deleted by the daily planner job; until PQ-83 is answered no deletion is built for them, and they hold nothing about any farmer. The arrangement record is a single current row | Kenya | VER-019, VER-206 |
+| Platform database, live (F-011) | Ledger entries; counters, month rows, cost entries, exchange rates, money settings records, harm-pause records, findings, the arrangement record | Open ledger entries live as long as their plan (at most 31 days, plus the 2-hour tidy-up); released entries are deleted by the next hourly run. Every other planner record is kept 3 years, like the platform's event log (Q-083 a, komy; user-turn:2026-12-01/Q-082 only me, same day, Q-083 a), and the daily planner job deletes each record once it is more than 3 years old; they hold nothing about any farmer. Q-083 a names cost entries, harm-pause records, findings and rate changes; the design applies the same period to the planner's counters, month rows and money-settings records, which the question also covered and which likewise hold nothing about a farmer. The arrangement record is a single current row | Kenya | VER-019, VER-206 |
 | Platform database backups and 30-day recovery archive | Copies of the live rows above | Unchanged platform backup (CON-001); a released ledger entry may stay in backups up to 30 days and holds no answer, text, link or address | Kenya | VER-019 (search of a test-copy backup for made-up answers and tokens) |
 | Web, worker and front-door logs | No token, answer or plan text by rule; the visitor's address may appear in error output | Journal kept 5 days (I-001 ADR-005), within the 7-day limit; token kept out of POST addresses; plan-link GETs always 200, also with the production switch off (every planner address then answers the fixed 200 "not available" page); redaction filter installed in every switch state | Kenya | VER-019, VER-201, VER-204, SPIKE-005 |
 | Platform event log (kept 3 years) | Only komy's back-office actions, with ids and counts | Planner writes no answer, text or link there | Kenya | VER-019 |
@@ -129,11 +131,13 @@ notice sentence for zero retention (Q-064 a) is written with that in mind
 ## Backup, restore and recovery
 - **Planner database: no backup by design (DEC-003).** RPO for plans: all
   live plans may be lost (RISK-014, accepted with reduce in the
-  requirements, still for the risk-owner). RTO target: an empty planner
-  database is recreated from migrations within 4 hours by whoever PQ-82
-  names, with a building-team session (04 "Operational ownership"); the
-  target is assumed, not assured, until PQ-82 is answered (RISK-213).
-  Until then the planner shows the busy message and alerts komy; every
+  requirements, still for the risk-owner). RTO: an empty planner database
+  is recreated from migrations by komy, the only person who can log in to
+  the live server, the same day (Q-082), running the runbook's
+  schema-owner command from his tablet while a building-team session
+  guides him (04 "Operational ownership"). The earlier 4-hour target no
+  longer holds; "same day" is komy's own answer, not an assured time
+  (RISK-213). Until it is done the planner shows the busy message and alerts komy; every
   other platform function is unaffected. Farmers start again; nothing tells
   a farmer his plan was lost other than the "expired" page.
 - **Platform database: unchanged.** The existing 30-day point-in-time
@@ -286,7 +290,7 @@ LP-P4; the design adds no legal judgement of its own.
 | Anthropic outage | Short-failure share over 1 in 4 in a day | Busy message | Automatic when Anthropic returns | komy, alert (b) |
 | Lasting refusal (limit, credit, key, disabled) | First refusal | Busy message for every plan | komy acts in the Console | komy, alert (c) at once |
 | Check withholds most texts | Withheld share over 1 in 4 | Busy message | Building team fixes lists or prompt; NFR-006 rerun | komy, alert (a) |
-| Planner database lost | Errors and busy message; error log | All live plans lost | Recreate empty, target 4 hours (pending PQ-82) | komy by alert; whoever PQ-82 names |
+| Planner database lost | Errors and busy message; error log | All live plans lost | Recreate empty, same day (Q-082) | komy by alert; komy recreates it, guided by a building-team session |
 | Deletion job stops | Heartbeat after 3 hours | Plans could pass 31 days after about 23 hours | Fix and rerun; catches up | komy, heartbeat alert |
 | Monthly cap reached | The one check | New preliminary plans pause; final designs continue from their set-asides | Next EAT month | Shown on komy's page |
 | Rate raised so that set-asides no longer fit | The one check; warning on komy's page | No request of any kind until they fit or the month changes; farmers keep their plans | komy lowers the rate if it was wrong, or waits for the month | komy |
@@ -295,7 +299,7 @@ LP-P4; the design adds no legal judgement of its own.
 | Resume step 2 or 3 fails | Pause left "resuming" | The harm pause lasts longer; nothing that must not be shown is shown | "Finish resume" or the hourly retry | komy, alert |
 | Money-settings re-sizing refused | The release step refuses | The release waits; the old model, prices and limits stay in use (if a price rose, RISK-209) | Retry after waiting plans clear or the month changes | Building team; komy's page |
 | Visitor address missing from the front door | Warning and daily alert | Every visitor shares one per-address count; farmers turned away after 5 a day per process | Fix the front-door setting (LP-1) | Building team; komy |
-| Platform database restored | Restore runbook | Recorded cost and day count behind reality | The six planner steps (04 "Rollback") | komy; whoever PQ-82 names |
+| Platform database restored | Restore runbook | Recorded cost and day count behind reality | The six planner steps (04 "Rollback"), same day (Q-082) | komy for every step, guided by a building-team session |
 | Harm report | komy records it | New plans, final designs and remakes pause; running results held | komy records the finding and resumes after the checker (and after a corrected table is released if one was wrong) | komy |
 | Resume refused | Resume button | Pause continues | Building team releases the re-checked table; komy resumes | komy, alert |
 | Many remakes after a widely used table is found wrong | Remake attempts and turned-away counts | Busy messages at peak; cap used earlier that month | Remakes spread over farmers' visits; month change | komy |
@@ -324,7 +328,7 @@ design adds treatments, it accepts nothing.
 | RISK-011 siting and approval | County note fixed; siting-distance list | A farmer may not check with his county | yes | risk-owner |
 | RISK-012 silent blocking | Outcome counts including remakes; alerts (a), (b), (c); every refusal outside FR-012's short list raises (c) | A lasting problem that Anthropic reports in a short-failure form (RISK-205) | yes | risk-owner |
 | RISK-013 unsafe warmth for chicks | Warmth only from rule tables; warmth-method list in the check | Farmer's own choices on the ground | yes | risk-owner |
-| RISK-014 restore limits | Planner store separate; platform restore unchanged apart from the corrective planner steps; recreate target 4 hours; the tidy-up gives back the lost plans' set-asides (DEC-017) | A lost planner database loses every live plan; the 4-hour target depends on who can act in production (PQ-82, RISK-213) | yes | risk-owner |
+| RISK-014 restore limits | Planner store separate; platform restore unchanged apart from the corrective planner steps; komy recreates an empty planner database the same day, guided by a building-team session (Q-082); the tidy-up gives back the lost plans' set-asides (DEC-017) | A lost planner database loses every live plan; the earlier 4-hour recreate target no longer holds: the planner may stay on the busy message for the rest of the day, because only komy can act (Q-082, RISK-213) | yes | risk-owner |
 | RISK-015 Anthropic's longer keeping | Only allowed fields sent; honest sentence chosen by the recorded arrangement; zero-retention application (DEC-011) | Flagged items up to 2 years, legal holds longer, not told | yes | risk-owner |
 
 ## RISK-201 - A plan link or answer reaches a log we keep
@@ -430,10 +434,10 @@ Residual: yes
 Owning-gate: 4
 Links: FR-014, FR-017, RISK-002
 Verification: VER-024, VER-029, VER-208
-Statement: Rule tables are files kept with the code (DEC-006), so a corrected version reaches production only by a release; under Q-079 a komy cannot resume until it is loaded. If nobody with production access can put the release live quickly (PQ-82, RISK-213), or a resume is left unfinished, new plans and final designs stay paused for longer than the checker's work alone would need.
+Statement: Rule tables are files kept with the code (DEC-006), so a corrected version reaches production only by a release; under Q-079 a komy cannot resume until it is loaded. Only komy can put the release live, the same day (Q-082, RISK-213); if he cannot that day, or a resume is left unfinished, new plans and final designs stay paused for longer than the checker's work alone would need.
 Likelihood: medium
 Impact: medium
-Treatment: reduce: the release of a corrected table is a small, routine change (one file, its sign-off and approval) with the startup check as its only gate, with an assumed target of 2 working days after the checker's re-check (04 "Operational ownership", pending PQ-82); komy's page shows why a resume is refused and when a resume is unfinished, and the hourly job retries an unfinished resume; farmers can still read their plans and keep their set-asides during the pause; a database-backed table editor (DEC-006 Option B) would shorten it but is not chosen
+Treatment: reduce: the release of a corrected table is a small, routine change (one file, its sign-off and approval) with the startup check as its only gate, put live by komy, with a building-team session preparing the release and guiding him, the same day as the checker's written re-check and komy's approval (Q-082; 04 "Operational ownership"); komy's page shows why a resume is refused and when a resume is unfinished, and the hourly job retries an unfinished resume; farmers can still read their plans and keep their set-asides during the pause; a database-backed table editor (DEC-006 Option B) would shorten it but is not chosen
 Acceptance-owner: risk-owner
 Residual: yes
 
@@ -459,14 +463,14 @@ Treatment: reduce: remakes start only at farmers' own presses, so they spread ov
 Acceptance-owner: risk-owner
 Residual: yes
 
-## RISK-213 - Repair steps on the live server wait for a person whose access and speed are not established
+## RISK-213 - Repair steps on the live server wait for komy, the only person who can do them
 Owning-gate: 4
 Links: RISK-014, FR-014, FR-008, NFR-005, NFR-003
 Verification: VER-206
-Statement: Several production steps need someone who can log in to the host console and the servers: recreating a lost planner database, the planner steps after a platform restore, putting a corrected rule table live during a harm pause, the money-settings re-sizing step and inspecting host snapshots. The building team is AI agent sessions with no production access of its own, komy is solo, non-technical and works from a tablet, and the platform's runbooks name komy as maintainer with at least one maintenance session a month. Until PQ-82 is answered, the 4-hour recreate target, the 2-working-day release target and the restore steps are assumptions, so the planner may stay closed or paused for longer.
+Statement: Several production steps need someone who can log in to the host console and the servers: recreating a lost planner database, the planner steps after a platform restore, putting a corrected rule table live during a harm pause, the money-settings re-sizing step and inspecting host snapshots. The building team is AI agent sessions with no production access of its own, komy is solo, non-technical and works from a tablet, and the platform's runbooks name komy as maintainer with at least one maintenance session a month. komy answered Q-082: only he can log in to the live server and do repair steps, and he can act the same day (user-turn:2026-12-01/Q-082 only me, same day, Q-083 a). Every step therefore waits for komy, done from his tablet with a building-team session guiding him; "same day" replaces the earlier assumed 1-hour, 4-hour and 2-working-day targets and is not an assured time, so the planner may stay closed, busy or paused for the rest of a day, or longer if komy is unavailable.
 Likelihood: medium
 Impact: medium
-Treatment: reduce: every step that can be automatic is (stopped attempts, the money tidy-up, finishing a resume, deletion, all hourly; the switch-off page needs only an environment setting); the planner fails closed while a step waits (busy, pause or "not available" message; no spend past the cap; deletion keeps running); each step is written into the runbook with its commands; PQ-82 asks komy who acts and how fast, and the answer replaces the assumed times
+Treatment: reduce: every step that can be automatic is (stopped attempts, the money tidy-up, finishing a resume, deletion, all hourly; the switch-off page needs only an environment setting); the planner fails closed while a step waits (busy, pause or "not available" message; no spend past the cap; deletion keeps running); each step is written into the runbook with its exact commands so that komy can run it with a building-team session guiding him and checking each output; response time "same day" (Q-082) in 04 "Operational ownership"
 Acceptance-owner: risk-owner
 Residual: yes
 
@@ -537,6 +541,6 @@ Evidence-owner: tester (building team)
 ## VER-211 - With the planner switch off every shared page looks as at the Base-sha, and with it on the link and tab fit within ADR-015's limits
 Owning-gate: 4
 Links: CON-001, FR-001, RISK-207
-Method: (1) `git diff <Base-sha>`: `templates/web/_styles.html` shows added lines only, all immediately before `</style>`, forming one `@media (min-width:1152px)` block; `templates/web/_nav.html` added lines only (the marker line first); `templates/web/landing.html` added lines plus the one Q-104 insertion on the section-bar line (deleting the inserted text gives back the Base-sha's line byte for byte), its added style lines being the planner link's display rule and one `@media (max-width:420px)` block; (2) automated test in a new file: every selector of the two blocks starts from the planner marker class through `~`, none contains `:has(`, `:is(`, `:where(` or another functional pseudo-class, only the properties ADR-015 lists appear, each value is at or above its floor (tab and front-page text not below .8rem), the bounds are exactly `min-width:1152px` and `max-width:420px`, and the marker and planner classes appear only in the planner's own partials; (3) real-browser width check with the switch off at 320, 360, 420, 421, 600, 800, 1151, 1152 and 1280 CSS pixels on the front page and each role's signed-in page: each top-bar and menu element's box and computed `display`, `font-size`, `padding` and `gap` equal the same recording from a clean checkout of the Base-sha with the same made-up data; (4) the same check with the switch on: I-001's TASK-005 AC7 cases with the planner link at 320, 360, 420, 600, 800 and 1280 pixels, with brand and link font sizes at or above .8rem up to 420 and equal to the Base-sha from 421; each role's menu at 360, 600, 800, 1151, 1152 and 1280 pixels with every entry on screen without sideways scrolling, tab values at or above their floors from 1152 and equal to the Base-sha at 1151 and below; (5) the switch-on front-page cases of (4) repeated in a second browser engine the machine provides (WebKit or Firefox beside Chromium); any failure is a stop-and-return (ADR-015)
+Method: (1) `git diff <Base-sha>`: `templates/web/_styles.html` shows added lines only, all immediately before `</style>`, forming one `@media (min-width:1152px)` block; `templates/web/_nav.html` added lines only (the marker line first); `templates/web/landing.html` added lines plus the one Q-104 insertion on the section-bar line (deleting the inserted text gives back the Base-sha's line byte for byte), its added style lines being the planner link's display rule and one `@media (max-width:420px)` block; (2) automated test in a new file: every selector of the two blocks starts from the planner marker class through `~`, none contains `:has(`, `:is(`, `:where(` or another functional pseudo-class, only the properties ADR-015 lists appear, each value is at or above its floor (tab and front-page text not below .8rem), the bounds are exactly `min-width:1152px` and `max-width:420px`, and the marker and planner classes appear only in the planner's own partials; (3) real-browser width check with the switch off at 320, 360, 420, 421, 600, 800, 1151, 1152 and 1280 CSS pixels on the front page and each role's signed-in page: each top-bar and menu element's box and computed `display`, `font-size`, `padding` and `gap` equal the same recording from a clean checkout of the Base-sha with the same made-up data; (4) the same check with the switch on: I-001's TASK-005 AC7 cases with the planner link at 320, 360, 420, 600, 800 and 1280 pixels, with brand and link font sizes at or above .8rem up to 420 and equal to the Base-sha from 421; each role's menu at 360, 600, 800, 1151, 1152 and 1280 pixels with every entry on screen without sideways scrolling, tab values at or above their floors from 1152 and equal to the Base-sha at 1151 and below; at every switch-on width each planner marker has computed `display:none` and no layout box, and, wherever no fit block applies (front page from 421, menus at 1151 and below), removing the marker elements from the rendered page in the browser changes no top-bar or menu element's box (design-004 F-028); (5) the switch-on front-page cases of (4) repeated in a second browser engine the machine provides (WebKit or Firefox beside Chromium); any failure is a stop-and-return (ADR-015)
 Environment: local copy with made-up roles and a current browser engine; the Base-sha recording from a clean scratch checkout
 Evidence-owner: tester (building team)

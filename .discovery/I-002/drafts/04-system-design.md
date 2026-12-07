@@ -1,10 +1,10 @@
 # System design
 
-> Author: system designer. Design pass 005 for I-002 (Gate 4): the design
+> Author: system designer. Design pass 006 for I-002 (Gate 4): the design
 > approved as v002, the limited rework of ADR-015 after execution stop S4
-> on TASK-009 (2026-12-07), and the rework after design review pass 003
-> (`reviews/design-003.md`, F-019 to F-026); closure by number for passes
-> 001 and 003 under "Notes for the lead". Follows the
+> on TASK-009 (2026-12-07), and the reworks after design reviews 003
+> (`reviews/design-003.md`, F-019 to F-026) and 004 (`reviews/design-004.md`,
+> F-027, F-028); closure by number under "Notes for the lead". Follows the
 > approved requirements v012
 > (sha256:e4247b602d1fe8c577638dadef2d96931ffaf100fb3d6664a5b322f2f6305ef9)
 > and the decided records DEC-002, DEC-003, DEC-006, DEC-007, DEC-008,
@@ -79,11 +79,13 @@ be restored from its backup, new plans stop for the rest of that day, you
 read the planner's Claude spending from Anthropic's website so it can be
 written back, and you turn the planner on again yourself.
 
-Two things are needed from you (see "Questions for komy"): who can
-actually log in to the live server and do repair steps, and how fast
-(PQ-82); and how long the planner's counts and money records are kept
-(PQ-83). At design approval you decide, as risk-owner, whether to accept
-the residual risks listed in `05-data-and-risk.md`.
+You told us that only you can log in to the live server and do repair
+steps, and that you can act the same day (Q-082), and that the planner's
+records in the main database are kept 3 years (Q-083 a). So every repair
+step on the live server is yours, done the same day, with an AI building
+session guiding you step by step from the written instructions. At design
+approval you decide, as risk-owner, whether to accept the residual risks
+listed in `05-data-and-risk.md`.
 
 ## How the answers since Gate 3 land
 | Answer | Where it lands in this design |
@@ -99,6 +101,9 @@ the residual risks listed in `05-data-and-risk.md`.
 | Q-072 a: SPIKE-004 and SPIKE-002 are the building team's first job, with stop-and-return to planning if either fails | "Spikes placed", "Rollout" |
 | Q-076 a, Q-077 b, Q-078 c, Q-079 a, Q-081 a: harm pause covers final designs, held results, remakes, findings and notices | Flows 9 and 12 to 14, ADR-012 |
 | Q-080: the framing stands | no design change |
+| Q-082: "only komy can log in to the live server and do repair steps; he can act the same day" (receipt user-turn:2026-12-01/Q-082 only me, same day, Q-083 a) | "Operational ownership" (komy performs every production step, same day, guided by a building-team session), "Rollback", 05 "Backup, restore and recovery", "Failure modes", RISK-014, RISK-210, RISK-213 |
+| Q-083 a: "the planner's records in the main database (cost entries, harm-pause records, findings, rate changes) are kept 3 years, like the platform's event log" (same receipt) | 05 "Retention, residency and deletion" (deleted by the daily planner job after 3 years), "Capacity" |
+| Q-107 a: on phones up to 420 pixels, while the "Farm planner" link shows, the brand name and top links are slightly smaller, nothing hidden (receipt user-turn:2026-12-07/Slightly smaller text (Recommended)) | ADR-015, "Order of edits to shared files", VER-211 |
 
 ## Requirement trace
 Every approved requirement and requirement-stage risk, with the design
@@ -197,7 +202,7 @@ store (DEC-003).
 | Planner database (new store, ADR-002) | Plans only: inputs, rule outputs, each result's text and the table versions it used, held results, token hash, state, last visit, confirm choice, set-aside reference and amount (DEC-017), remake attempts of the day | Building team builds; komy as data-owner; host runs it in Kenya |
 | Platform database (existing) | New tables for counts, the money ledger and month rows (DEC-017), cost entries, the exchange rate, harm-pause records and findings, the arrangement record; nothing about any farmer | Building team; komy |
 | Existing web process | Runs planner pages, including remakes started by "Open my plan", and komy's planner page (with the platform's existing form protection and komy check, ADR-005); gets threads and a longer timeout through its environment settings (ADR-006); holds the per-address day counts in memory (DEC-015), keyed by the visitor address the front door reports (ADR-013) | Building team; komy as operator |
-| Existing worker process | Runs two new planner jobs from the job list: hourly (deletion, recovery of stopped attempts, finishing an unfinished resume, money tidy-up, deletion of released ledger entries) and daily (summary acting on the 1st; retention of the planner's platform-database records, PQ-83); both run whatever the production switch state (ADR-014) | Building team |
+| Existing worker process | Runs two new planner jobs from the job list: hourly (deletion, recovery of stopped attempts, finishing an unfinished resume, money tidy-up, deletion of released ledger entries) and daily (summary acting on the 1st; deletion of the planner's platform-database records older than 3 years, Q-083 a); both run whatever the production switch state (ADR-014) | Building team |
 | Existing web app (front page and menu) | "Farm planner" link on the public front page, opening `/planner/sw/`; planner tab for every signed-in role (CON-001 allowance; Q-071) | Building team |
 | Existing ops module (`apps/ops/inventory.py`) | Accepts a recorded exception for a component outside Kenya (ADR-010; Q-063) | Building team |
 | Anthropic organization (external, configured) | A planner workspace with its own key and its own monthly spend limit as a backstop (DEC-011; DEC-013's backstop, kept by DEC-017) | komy sets it up and keeps the LP-P7 record |
@@ -912,8 +917,7 @@ baseline (A-002).
   MB. Platform database: one counter row per day, one cost row per Claude
   request and one ledger entry per open hold or set-aside (about 1,800 at
   most; released entries are deleted within about an hour); under 30,000
-  new rows a year, kept for the period PQ-83 settles (proposed 3 years,
-  under 100,000 rows).
+  new rows a year, kept 3 years (Q-083 a), under 100,000 rows.
 - **Scaling triggers.** Plan time 95th percentile over 60 seconds, the
   concurrency limit turning away more than 1 plan in 20 on any day, or the
   overall limit reached on 3 days in a month: revisit the limits, the
@@ -1072,21 +1076,30 @@ database server.
 agent sessions and holds no production access of its own; the platform's
 own runbooks name komy as the maintainer after the MVP, with at least one
 maintenance session a month (SRC-055, quoting `docs/runbooks/README.md`
-and its Q-075). Who can log in to the host console
-and the servers, and how quickly that person can act, is a human fact this
-design cannot settle, so it is asked as PQ-82. Until it is answered, the
-times below are the targets the design assumes, not assured ones; the gap
-is part of RISK-213 for the risk-owner.
+and its Q-075). komy answered Q-082: "only komy can log in to the live
+server and do repair steps; he can act the same day" (receipt
+user-turn:2026-12-01/Q-082 only me, same day, Q-083 a), and accepted
+RISK-213 as risk-owner (user-turn:2026-12-01/Accept RISK-208, RISK-209,
+RISK-210, RISK-212, RISK-213). So komy performs every production step
+below. **How:** komy is non-technical and works from a tablet, so each
+step that needs the host console or a schema-owner command is written in
+the runbook with its exact commands, and komy runs it from his tablet in
+the host's web console while a building-team AI session (Claude Code)
+guides him step by step and checks each output; the session itself holds
+no production access. **When:** "same day" means komy starts the step on
+the same EAT day as the alert or decision, and the planner fails closed
+until it is done. The earlier assumed times (1 hour, 4 hours, 2 working
+days) are replaced by "same day"; none of them is assured (RISK-213).
 
-| Production step | Needs | Performed by | Assumed response (pending PQ-82) |
+| Production step | Needs | Performed by | Response (Q-082) |
 | --- | --- | --- | --- |
-| Turn the production switch off (first rollback step) | Production environment setting | komy, or whoever PQ-82 names | within 1 hour of an alert or decision |
-| Recreate an empty planner database (RISK-014) | Host console, database server, schema-owner command | whoever PQ-82 names, with a building-team session | within 4 hours (planner shows the busy message meanwhile; the rest of the platform is unaffected) |
-| Platform restore planner steps 1 to 6 above | Host console, schema-owner commands, Anthropic Console, back office | steps 1, 2, 4: whoever PQ-82 names; steps 3, 5, 6: komy | within the platform's 12-hour RTO; the planner stays closed until step 6 |
-| Release a corrected rule table during a harm pause (RISK-210) | Release path to production | whoever PQ-82 names, with a building-team session | within 2 working days after the checker's written re-check and komy's approval |
-| Run the money-settings re-sizing step (flow 17) | Release path, schema-owner command | as for releases | with the release |
-| Inspect `archive_mode` and host snapshots (VER-019, SPIKE-006) | Host console, database server | whoever PQ-82 names; komy as data-owner reads the record | before launch, and after any host change |
-| Finish an unfinished resume | komy's planner page | komy (the hourly job also retries) | at his next look after the alert |
+| Turn the production switch off (first rollback step) | Production environment setting | komy, guided by a building-team session | same day as the alert or decision |
+| Recreate an empty planner database (RISK-014) | Host console, database server, schema-owner command | komy, guided by a building-team session | same day (planner shows the busy message meanwhile; the rest of the platform is unaffected) |
+| Platform restore planner steps 1 to 6 above | Host console, schema-owner commands, Anthropic Console, back office | komy for every step; steps 1, 2 and 4 guided by a building-team session | same day, within the platform's 12-hour RTO where the platform's runbook sets it; the planner stays closed until step 6 |
+| Release a corrected rule table during a harm pause (RISK-210) | Release path to production | komy, with a building-team session preparing the release | same day as the checker's written re-check and komy's approval |
+| Run the money-settings re-sizing step (flow 17) | Release path, schema-owner command | komy, guided, as part of the release | with the release |
+| Inspect `archive_mode` and host snapshots (VER-019, SPIKE-006) | Host console, database server | komy, guided; komy as data-owner reads the record | before launch, and after any host change |
+| Finish an unfinished resume | komy's planner page | komy (the hourly job also retries) | same day as the alert |
 
 ## Stack selection
 The platform stack is fixed and reused: Django 5.2, PostgreSQL 16,
@@ -1186,37 +1199,20 @@ by the product-owner through DEC-006, and by the sponsor through DEC-017
 - Alert de-duplication windows, within "Observability".
 
 ## Questions for komy
-Proposed here for the lead to record; neither is decided by this design.
+No question is open for this design. The three questions this design
+raised are answered and recorded in MANIFEST.md:
 
-- **PQ-82** (class: blocking for design approval; Gate 4; answer-owner:
-  sponsor; asked of komy in plain words): "When something on the live
-  website needs a repair step (switching the planner off, making a new
-  empty plan store, the extra steps after restoring the main database from
-  its backup, putting a corrected rule table live), who can actually log
-  in to the hosting company's console and the server to do it, and how
-  quickly can that person usually start? (a) you yourself, with an AI
-  building session to guide you, usually within a day; (b) a named
-  technical helper you trust, within a number of hours you tell us; (c)
-  nobody is arranged yet." The answer fixes the response times in
-  "Operational ownership", the planner database RTO (RISK-014), how long a
-  harm pause can last (RISK-210) and RISK-213. Designer recommendation:
-  none; this is a fact about komy's arrangements, not a design choice.
-- **PQ-83** (class: non-blocking; Gate 4; due before Gate 4 approval;
-  answer-owner: data-owner): "How long should the planner's own records in
-  the main database be kept: daily counts, monthly totals, the record of
-  each Claude cost and the exchange rate used, harm reports and the
-  checker's findings? None of them holds anything about a farmer. (a) 3
-  years, like the platform's own event log, then deleted automatically;
-  (b) as long as the platform runs; (c) another period you name." Designer
-  recommendation: (a), confidence medium, because it covers the 3-month
-  success check, every bill comparison and any later look at a safety
-  event, and matches the platform's existing 3-year period. The money
-  ledger's entries are not part of this question: an open entry lives only
-  as long as its plan, and a released one is deleted within about an hour
-  (05 "Retention, residency and deletion").
-- **Q-107** (blocking for design approval; Gate 4; answer-owner:
-  product-owner): answered by komy, (a) "Slightly smaller text
-  (Recommended)": on phones up to 420 pixels, while the "Farm planner" link
+- **Q-082** (sponsor): answered "only komy can log in to the live server
+  and do repair steps; he can act the same day" (komy;
+  user-turn:2026-12-01/Q-082 only me, same day, Q-083 a). Lands in
+  "Operational ownership", RISK-014, RISK-210 and RISK-213.
+- **Q-083** (data-owner): answered (a) "the planner's records in the main
+  database (cost entries, harm-pause records, findings, rate changes) are
+  kept 3 years, like the platform's event log" (same receipt). Lands in 05
+  "Retention, residency and deletion".
+- **Q-107** (product-owner): answered by komy, (a) "Slightly smaller text
+  (Recommended)" (user-turn:2026-12-07/Slightly smaller text
+  (Recommended)): on phones up to 420 pixels, while the "Farm planner" link
   shows, the brand name and the top links are drawn a little smaller and
   nothing is hidden. ADR-015 carries it with its limits (one
   `@media (max-width:420px)` block of added lines in `landing.html` only,
@@ -1236,7 +1232,12 @@ Proposed here for the lead to record; neither is decided by this design.
   decided option changes. The delivery map (SLICE-002) and the packet
   (TASK-009 AC2, S4, Prohibited-paths, and the explicit naming of E-3 and
   Q-107 (a)) are the slicer's to update after design approval.
-- **Design review pass 003, by finding.**
+- **Risk acceptances to re-confirm.** RISK-014's row, RISK-210 and RISK-213
+  now state Q-082's "same day" in place of the assumed times; komy's
+  acceptances of 2026-12-01 were given against the earlier wording. Whether
+  they carry over is for the lead and komy as risk-owner; this design
+  accepts nothing.
+- **Design review passes 003 and 004, by finding.**
 
 | Finding | Answer | Where |
 | --- | --- | --- |
@@ -1247,6 +1248,8 @@ Proposed here for the lead to record; neither is decided by this design.
 | F-023 malformed plan-link paths, error email | Fixed. A catch-all route answers every other path under `/planner/` with the same 200 page (no 404 line); public planner views catch their own errors; the redaction filter on `django.request` and `django.security` removes the request object and token-shaped path values for planner paths before any handler, `mail_admins` included | "Integrations" planner addresses; "Deployment" logs; ADR-005; 05 VER-201 (malformed paths, forced error with a made-up admin address), SPIKE-005 inventory |
 | F-024 word list in the resume | Fixed by limiting the comparison to the checked rule tables FR-014 names; a held result with unchanged tables is checked again against the current word lists without an AI request, and only one that fails is deleted and remade (Q-020: nothing that failed the check is shown). No reading is left for the lead | Flow 9 steps 1 to 3; ADR-012; 05 VER-208 (6) |
 | F-025 where the fingerprint is checked | Fixed. The one locked step compares the running process's fingerprint with the recorded one at every admission, as its first check | "Money rules" (locked step (0)); "Deployment" money settings; ADR-007; 05 VER-210 (5) |
+| F-027 Q-082 and Q-083 not carried in (design-004) | Fixed. Both answers land with their exact recorded wording and receipt; komy performs every production step, same day, from his tablet with a building-team session guiding him and checking each output; the 1-hour, 4-hour and 2-working-day assumptions are replaced by "same day" and RISK-014 and RISK-213 say the 4-hour target no longer holds; 3-year retention with deletion by the daily job; open questions emptied, Q-107 shown as answered; headers updated. The design applies Q-083's 3 years also to counters, month rows and money-settings records, which the question covered but the recorded answer does not list; stated in 05 for the lead | "In plain words", "How the answers since Gate 3 land", worker row, "Capacity", "Operational ownership", "Questions for komy"; 05 header, "In plain words", "Retention", "Backup, restore and recovery", "Failure modes", RISK-014 row, RISK-210, RISK-213 |
+| F-028 marker zero size (design-004) | Fixed both ways: the marker carries an inline `display:none` besides `hidden`, which no non-`!important` rule overrides (the shared templates hold none at 7d076b3); and VER-211 (4) checks with the switch on that each marker has no box and that removing it changes no element's box where no fit block applies | ADR-015 Decision and Consequences; 05 VER-211 (4) |
 | F-026 show versus release | Fixed. Order: write the plan as final shown, then release; the hourly tidy-up releases any open set-aside whose live plan has its final design shown; same for a held final design shown after a resume | "Money rules" Release and Tidy-up; flows 4 and 12; ADR-007; 05 VER-206 (8) |
 - **Design review pass 001, by finding.**
 
@@ -1262,10 +1265,10 @@ Proposed here for the lead to record; neither is decided by this design.
 | F-008 visitor address | "Integrations" (rightmost `X-Forwarded-For` only from the trusted front door; Caddy file unchanged); TB-0; ADR-013; VER-203 hosted-copy check |
 | F-009 komy's actions and CSRF | TB-1, TB-4, flow 8; ADR-005; 05 threat row; VER-209 |
 | F-010 counting a held final design | Flow 12 "Counting" (once, when produced: stored shown or held, in that moment's EAT month); ADR-012 |
-| F-011 retention of platform rows | 05 "Retention, residency and deletion" (released ledger entries deleted within about an hour; other records kept for PQ-83's period, proposed 3 years); PQ-83 |
+| F-011 retention of platform rows | 05 "Retention, residency and deletion" (released ledger entries deleted within about an hour; other records kept 3 years, Q-083 a, then deleted by the daily planner job) |
 | F-012 re-valuation method | "Delegated to implementation" now limited to arithmetic; "Money rules" Rate change states DEC-017 Record 2's mechanism. No superseding DEC is needed |
 | F-013 shared-file edits | ADR-015 (new), "Order of edits to shared files" cut to the file list, each initiative's own lines, and the ordering rule; I-002 adds its own display rule and never edits I-001's; checked against I-001 design v003 and handoff v002 TASK-005 |
-| F-014 who acts in production | "Operational ownership" table with assumed times; PQ-82 to komy; RISK-213 (new) and RISK-014, RISK-210 name the gap |
+| F-014 who acts in production | "Operational ownership" table: komy performs every step, same day, guided by a building-team session (Q-082); RISK-213 (accepted by komy) and RISK-014, RISK-210 state it |
 
 - **No disagreement with any finding.** None is withdrawn or disputed.
 - **DEC-016 reading (F-004).** With the switch off, planner addresses now
@@ -1311,11 +1314,10 @@ Proposed here for the lead to record; neither is decided by this design.
   (RISK-201, SPIKE-005).
 
 ## Readiness for design review
-Ready to freeze for design review pass 004. Findings F-001 to F-014 were
-closed in pass 002; design-003's F-019 to F-026 are answered by number
-under "Notes for the lead". PQ-82 and PQ-83 were answered for design v002
-(Q-082: only komy can log in to the live server and do repair steps, the
-same day; Q-083 a: 3 years; receipt user-turn:2026-12-01/Q-082 only me,
-same day, Q-083 a), and komy accepted RISK-213 as risk-owner
-(user-turn:2026-12-01/Accept RISK-208, RISK-209, RISK-210, RISK-212,
-RISK-213). Q-107 is answered (a). No question is open for this design.
+Ready to freeze for design review pass 005. Findings F-001 to F-014 were
+closed in pass 002; design-003's F-019 to F-026 and design-004's F-027 and
+F-028 are answered by number under "Notes for the lead". Q-082, Q-083 and
+Q-107 are answered and land in the design ("How the answers since Gate 3
+land"); komy accepted RISK-213 as risk-owner (user-turn:2026-12-01/Accept
+RISK-208, RISK-209, RISK-210, RISK-212, RISK-213). No question is open for
+this design.

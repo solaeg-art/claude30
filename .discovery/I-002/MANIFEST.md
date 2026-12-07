@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: design-approved
+Status: slicing
 Current-owner: delivery-slicer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: design v005 approved by komy (architect,risk-owner,data-owner) against sha256:8949ef18147eec355d804201c22fa20ddc55a09ef6f57d0194231e40a27a2c63 → next: delivery-slicer
+Latest-handoff: design v005 approved, refresh the delivery map for ADR-015 v005 (SLICE-002, TASK-009) → next: delivery-slicer
 
 ## Profile
 Profile: sensitive
@@ -403,3 +403,4 @@ Coverage: design v005 sha256:8949ef18147eec355d804201c22fa20ddc55a09ef6f57d01942
 | 2026-12-07T18:12:41Z | design-rework | design-review | architecture-reviewer | design v005 frozen (sha256:8949ef18147eec355d804201c22fa20ddc55a09ef6f57d0194231e40a27a2c63): answers design-004 F-027, F-028 |
 | 2026-12-07T18:15:58Z | design-review | design-approval | human:komy (architect) | design-005 PASS (F-029 to F-031 low, non-blocking) |
 | 2026-12-07T18:28:12Z | design-approval | design-approved | delivery-slicer | design v005 approved by komy (architect,risk-owner,data-owner) against sha256:8949ef18147eec355d804201c22fa20ddc55a09ef6f57d0194231e40a27a2c63 |
+| 2026-12-07T18:28:38Z | design-approved | slicing | delivery-slicer | design v005 approved, refresh the delivery map for ADR-015 v005 (SLICE-002, TASK-009) |

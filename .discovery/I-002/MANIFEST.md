@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: slicing
-Current-owner: delivery-slicer
+Status: readiness-review
+Current-owner: independent-challenger
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: delivery v005 approved by komy (product-owner,delivery-rep) against sha256:8dc097321a0b8a56f0cbcf645691e700dc34e938c6a57d6ad0363c8fb5deb9e0; draft the Now-slice handoff packet → next: delivery-slicer
+Latest-handoff: handoff v014 frozen, TASK-009 narrow-phone bound 479.98 px from design v006 and delivery v005 → next: independent-challenger
 
 ## Profile
 Profile: sensitive
@@ -96,6 +96,7 @@ Current-handoff: v013
 | handoff/v013 | handoff | v013 | sha256:454d25889bba6c09dba06b8ebbec3c6c856a5447603fd086998f754ed7a18919 | invalidated |
 | design/v006 | design | v006 | sha256:38e621b1cc30e25e9eec57a07c62cee48d51f37abd6c66b0a84f2382f1713242 | approved |
 | delivery/v005 | delivery | v005 | sha256:8dc097321a0b8a56f0cbcf645691e700dc34e938c6a57d6ad0363c8fb5deb9e0 | approved |
+| handoff/v014 | handoff | v014 | sha256:21f63d0b46b2c9b92b6806ad1c208c056ba7ee24d4d4728af0a089fc80674233 | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -435,3 +436,4 @@ Coverage: delivery v005 sha256:8dc097321a0b8a56f0cbcf645691e700dc34e938c6a57d6ad
 | 2026-12-07T23:01:12Z | design-approved | slicing | delivery-slicer | design v006 approved, refresh delivery map and TASK-009 packet for the 479.98 px bound |
 | 2026-12-07T23:03:52Z | slicing | delivery-approval | human:komy (product-owner) | delivery v005 frozen, SLICE-002 cites design v006 and the 479.98 px bound, order unchanged |
 | 2026-12-07T23:04:06Z | delivery-approval | slicing | delivery-slicer | delivery v005 approved by komy (product-owner,delivery-rep) against sha256:8dc097321a0b8a56f0cbcf645691e700dc34e938c6a57d6ad0363c8fb5deb9e0; draft the Now-slice handoff packet |
+| 2026-12-07T23:04:26Z | slicing | readiness-review | independent-challenger | handoff v014 frozen, TASK-009 narrow-phone bound 479.98 px from design v006 and delivery v005 |

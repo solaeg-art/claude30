@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: readiness-rework
-Current-owner: delivery-slicer
+Status: readiness-review
+Current-owner: independent-challenger
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: readiness-010 NOT READY: F-024 (high), F-025 (low) → next: delivery-slicer
+Latest-handoff: handoff v013 frozen, answers readiness-010 F-024 (measured fit) and F-025 → next: independent-challenger
 
 ## Profile
 Profile: sensitive
@@ -92,7 +92,8 @@ Current-handoff: v009
 | delivery/v004 | delivery | v004 | sha256:79bb5784201d6ad1f2f833259285629cbe9e7c8e4dd0149b3f054a28f2228e80 | approved |
 | handoff/v010 | handoff | v010 | sha256:e54b733eaaf50ddec20d311dcb9bdb1f720f9e062e64af3f22b98458c7d97ff2 | withdrawn |
 | handoff/v011 | handoff | v011 | sha256:4eec14f055df81907949beabd00ec2b480eeb85448d3f7d053a9a0cdb774ee68 | withdrawn |
-| handoff/v012 | handoff | v012 | sha256:5c9c4671b6adeb0d1935b0a9cdcba802ddad85c550e922843c8b4e29df9584d7 | candidate |
+| handoff/v012 | handoff | v012 | sha256:5c9c4671b6adeb0d1935b0a9cdcba802ddad85c550e922843c8b4e29df9584d7 | withdrawn |
+| handoff/v013 | handoff | v013 | sha256:454d25889bba6c09dba06b8ebbec3c6c856a5447603fd086998f754ed7a18919 | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -225,6 +226,7 @@ Current-handoff: v009
 | Q-107 | blocking | 4 | PQ-107: the front page overflows at 360 px with the Farm planner link, and hiding the tagline makes no room because the shared style already hides it below 521 px. With the planner showing, on phones up to 420 px: (a) draw the brand name and top links slightly smaller, nothing hidden, (b) show only the bird sign instead of the brand name, or (c) no change, which reopens the requirements (Q-029)? | product-owner | lead | before design approval | answered | Slightly smaller text (Recommended): the brand name and the top links are drawn a little smaller on narrow phones while the Farm planner link shows, nothing hidden | komy; user-turn:2026-12-07/Slightly smaller text (Recommended) |
 | Q-108 | non-blocking | 4 | Q-083 a named cost entries, harm-pause records, findings and rate changes. Keep the planner's counters, monthly totals and money-settings records 3 years too? They hold nothing about any farmer. | data-owner | lead | before design approval | answered | Yes, 3 years (Recommended) | komy; user-turn:2026-12-07/Yes, 3 years (Recommended) |
 | Q-109 | non-blocking | 5 | Q-085 A (2026-12-02) chose to remake every held plan when a word list changes during a harm pause. Design v005 (answering review finding F-024) instead re-checks held plans against the new word list with no AI request and remakes only those that fail. Keep v005's re-check, or keep remaking all as in Q-085 A (which reopens the design)? | risk-owner | lead | before the SLICE-006 packet | answered | Re-check, remake only failures (Recommended) | komy; user-turn:2026-12-07/Re-check, remake only failures (Recommended) |
+| Q-110 | non-blocking | 6 | On 320 px phones, with the planner link and the narrow-phone fit, Farm planner and Sign in each wrap onto two lines (screenshots/T-020/front-320-with-fit.png). Acceptable? | product-owner | lead | before handoff approval | answered | Acceptable (Recommended) | komy; user-turn:2026-12-07/Acceptable (Recommended) |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |
@@ -414,3 +416,4 @@ Coverage: delivery v004 sha256:79bb5784201d6ad1f2f833259285629cbe9e7c8e4dd0149b3
 | 2026-12-07T18:34:31Z | delivery-approval | slicing | delivery-slicer | delivery v004 approved by komy (product-owner,delivery-rep) against sha256:79bb5784201d6ad1f2f833259285629cbe9e7c8e4dd0149b3f054a28f2228e80; draft the Now-slice handoff packet |
 | 2026-12-07T18:40:37Z | slicing | readiness-review | independent-challenger | handoff v012 frozen (sha256:5c9c4671b6adeb0d1935b0a9cdcba802ddad85c550e922843c8b4e29df9584d7), Base-sha 6e967f8, TASK-009 rework for design v005 |
 | 2026-12-07T18:45:44Z | readiness-review | readiness-rework | delivery-slicer | readiness-010 NOT READY: F-024 (high), F-025 (low) |
+| 2026-12-07T18:46:51Z | readiness-rework | readiness-review | independent-challenger | handoff v013 frozen, answers readiness-010 F-024 (measured fit) and F-025 |

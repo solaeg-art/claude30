@@ -103,7 +103,7 @@ listed in `05-data-and-risk.md`.
 | Q-080: the framing stands | no design change |
 | Q-082: "only komy can log in to the live server and do repair steps; he can act the same day" (receipt user-turn:2026-12-01/Q-082 only me, same day, Q-083 a) | "Operational ownership" (komy performs every production step, same day, guided by a building-team session), "Rollback", 05 "Backup, restore and recovery", "Failure modes", RISK-014, RISK-210, RISK-213 |
 | Q-083 a: "the planner's records in the main database (cost entries, harm-pause records, findings, rate changes) are kept 3 years, like the platform's event log" (same receipt) | 05 "Retention, residency and deletion" (deleted by the daily planner job after 3 years), "Capacity" |
-| Q-107 a: on phones up to 420 pixels, while the "Farm planner" link shows, the brand name and top links are slightly smaller, nothing hidden (receipt user-turn:2026-12-07/Slightly smaller text (Recommended)) | ADR-015, "Order of edits to shared files", VER-211 |
+| Q-107 a: on phones up to 420 pixels, while the "Farm planner" link shows, the brand name and top links are slightly smaller, nothing hidden (receipt user-turn:2026-12-07/Slightly smaller text (Recommended)); widened to phones up to 479 pixels by komy's "Fix it first" (user-turn 2026-12-07, E-7) after the 421-to-479 overflow (E-6) | ADR-015, "Order of edits to shared files", VER-211 |
 
 ## Requirement trace
 Every approved requirement and requirement-stage risk, with the design
@@ -146,7 +146,7 @@ are design-stage checks defined in `05-data-and-risk.md`.
 | NFR-004 links cannot be guessed | 256-bit random token; only its hash stored | ADR-005 | VER-012 |
 | NFR-005 spend never passes the cap | One locked check per request over recorded cost, holds and set-asides (DEC-017); set-asides not yet drawn on are re-sized when the model, price table or reply limit changes, and the change waits if they would not fit; corrective restore step | ADR-007 | VER-008, VER-206, VER-210 |
 | NFR-006 check accuracy | Fixed test set in the build, rerun on every change | ADR-004 | VER-023 |
-| CON-001 platform unchanged | Only the listed existing files change, each named under "Order of edits to shared files"; each initiative changes only its own lines, apart from the one Q-104 insertion on the section-bar line; existing tests and I-001's tests unchanged; the Caddy file unchanged. With the switch off every shared page looks as at the Base-sha. With the switch on, besides the link and tab, the look of existing tabs (every role, from 1152 pixels) and of the front-page top bar (brand name and section links, up to 420 pixels) changes within ADR-015's limits, under komy's recorded allowance (E-3) and Q-107 (a), through CON-001's "unless a later packet explicitly allows a change" clause; the packet must name that allowance explicitly | ADR-001, ADR-010, ADR-015 | VER-013, VER-211 |
+| CON-001 platform unchanged | Only the listed existing files change, each named under "Order of edits to shared files"; each initiative changes only its own lines, apart from the one Q-104 insertion on the section-bar line; existing tests and I-001's tests unchanged; the Caddy file unchanged. With the switch off every shared page looks as at the Base-sha. With the switch on, besides the link and tab, the look of existing tabs (every role, from 1152 pixels) and of the front-page top bar (brand name and section links, up to 479 pixels) changes within ADR-015's limits, under komy's recorded allowance (E-3), Q-107 (a) and its widening to 479 pixels (E-7), through CON-001's "unless a later packet explicitly allows a change" clause; the packet must name that allowance explicitly | ADR-001, ADR-010, ADR-015 | VER-013, VER-211 |
 | CON-002 no banned integrations | Planner code reuses the money-path pattern by reference; no messaging-app names | ADR-004, ADR-005 | VER-013 |
 | CON-003 Claude only | One AI client, Anthropic only, planner workspace | ADR-006, ADR-008 | VER-007 |
 | CON-004 made-up data outside production | Test copies use the AI stand-in; real Claude only in production and in marked spike runs with made-up inputs | ADR-006 | VER-014, VER-205 |
@@ -967,7 +967,7 @@ written stay delegated to each packet.
 
 | File | I-001's change (its approved records) | I-002's change |
 | --- | --- | --- |
-| `templates/web/landing.html` | "Learn" link in the section bar, and its own display rule that keeps that one link visible below 860 CSS pixels while the four existing section links stay hidden (handoff v002 TASK-005, Q-078 (a)); the 420-pixel rule that tightens the top bar's spacing (Q-095) | "Farm planner" link inserted on the section-bar line just before its closing `</nav>` (Q-104: deleting the insertion gives back the Base-sha line byte for byte), opening `/planner/sw/` (Q-071), shown only when the production switch is on (DEC-016), with its own display rule that applies only to the planner link; one added marker line directly before the `<header class="lp-top">` line, rendering a hidden empty element only with the switch on; one added `@media (max-width:420px)` block whose selectors start from that marker through `~`, drawing the brand name and section links slightly smaller (not below .8rem; nothing hidden; Q-107 (a)); I-001's link and rules are not edited |
+| `templates/web/landing.html` | "Learn" link in the section bar, and its own display rule that keeps that one link visible below 860 CSS pixels while the four existing section links stay hidden (handoff v002 TASK-005, Q-078 (a)); the 420-pixel rule that tightens the top bar's spacing (Q-095) | "Farm planner" link inserted on the section-bar line just before its closing `</nav>` (Q-104: deleting the insertion gives back the Base-sha line byte for byte), opening `/planner/sw/` (Q-071), shown only when the production switch is on (DEC-016), with its own display rule that applies only to the planner link; one added marker line directly before the `<header class="lp-top">` line, rendering a hidden empty element only with the switch on; one added `@media (max-width:479.98px)` block whose selectors start from that marker through `~`, drawing the brand name and section links slightly smaller (not below .8rem; nothing hidden; Q-107 (a), widened to 479 pixels, E-6, E-7); this is I-002's own rule, separate from I-001's 420-pixel spacing rule; I-001's link and rules are not edited |
 | `templates/web/_nav.html` | "Learn" tab in each role's menu (TASK-005) | One added first line rendering the hidden planner marker only with the switch on; one planner tab per role's menu, shown only when the switch is on; komy's tab opens komy's planner page, the other roles' tabs open `/planner/sw/` |
 | `templates/web/_styles.html` | Signed-in menu fit (commit e0fee58, at 7d076b3): bottom bar below 1152 CSS pixels, top tabs from 1152 with every label on one line (Q-095) | One added `@media (min-width:1152px)` block before `</style>`, selectors `.tabs .<marker> ~ a` only (no `:has()`), setting only tab-link side padding, icon gap and label size above ADR-015's floors (E-3); no existing line changes |
 | `apps/core/jobs.py` | I-001's daily log-age job (design v003, ADR-005) | The two planner jobs (hourly; daily); entries in the job list only |
@@ -984,7 +984,8 @@ other's lines unchanged; the only edit of an existing line is the Q-104
 insertion. I-001's tests are treated by I-002 like existing tests:
 unchanged and passing (RISK-207), with the switch off in the build's test
 run (Q-103 A). I-001's TASK-005 AC7 width check is repeated with the
-planner link present at 320, 360, 420, 600, 800 and 1280 CSS pixels, and
+planner link present at 320, 360, 420, 421, 428, 430, 440, 460, 472,
+479, 480, 600, 800 and 1280 CSS pixels, and
 each role's menu is checked with the planner tab at 360, 600, 800, 1151,
 1152 and 1280 (VER-211); if they
 cannot fit within ADR-015's limits, building stops and returns to planning
@@ -1005,6 +1006,8 @@ change no design statement.
 | E-3 | komy's allowance of a small shared-style change | T-020 Decisions log, lead row of 2026-12-07 (owner: "Small shared-style change (Recommended)"); MANIFEST "Invalidations" 2026-12-07T17:52:17Z, from gate 4, by komy, receipt user-turn:2026-12-07/Yes, reopen the design (Recommended), reason "Owner allows one small, limited change to the shared page style file ... so the Planner tab and the Farm planner link fit" | The wide-screen tab fit in `_styles.html` and keeping the tab and link everywhere |
 | E-4 | Q-107 | MANIFEST "Questions" Q-107, answered (a) by komy (product-owner), receipt user-turn:2026-12-07/Slightly smaller text (Recommended) | The narrow-phone front-page fit: brand name and top links slightly smaller, nothing hidden |
 | E-5 | Shared files at the packet's Base-sha | Execution repository, `templates/web/_styles.html`, `templates/web/landing.html`, `templates/web/_nav.html`, `templates/web/base.html` read with `git show` at 7d076b3 (unchanged up to 6e967f8); `_styles.html` last changed by e0fee58 | The existing tab breakpoint (1152), the tab and bottom-bar rules, I-001's 860- and 420-pixel rules, the section-bar line, both menus including `_nav.html`, and that no existing rule selects by child position in the menus or the front-page header |
+| E-6 | T-020 pass 2 width measurement | T-020 execution, branch t-020-task009 at 1b63e92, measured by the lead in Chromium (as reported by the coordinator on 2026-12-07; the lead to record it in `.agent-pipeline/tasks/T-020.md`) | With the switch on and the v005 blocks, front-page scroll width 472 at every window from 421 to 479, "Sign in" extending to 472; fits at 420 and below and at 480 and above; switch off fits everywhere |
+| E-7 | komy's direction on the bound | Owner answer "Fix it first", user-turn 2026-12-07, with the Gate 4 reopen invalidating design v005 (MANIFEST "Invalidations") | The narrow-phone block's bound moves from 420 to 479 pixels; I-001's 420-pixel rule unchanged |
 
 ## Rollback
 Code: redeploy the previous image; new tables stay unused; turning the
@@ -1214,8 +1217,11 @@ raised are answered and recorded in MANIFEST.md:
   (Recommended)" (user-turn:2026-12-07/Slightly smaller text
   (Recommended)): on phones up to 420 pixels, while the "Farm planner" link
   shows, the brand name and the top links are drawn a little smaller and
-  nothing is hidden. ADR-015 carries it with its limits (one
-  `@media (max-width:420px)` block of added lines in `landing.html` only,
+  nothing is hidden. komy later widened the bound to 479 pixels ("Fix it
+  first", user-turn 2026-12-07, E-7) after T-020 pass 2 measured the
+  front page overflowing from 421 to 479 pixels (E-6). ADR-015 carries it
+  with its limits (one `@media (max-width:479.98px)` block of added lines
+  in `landing.html` only, separate from I-001's 420-pixel rule,
   text not below .8rem, section-bar gap not below .5rem) and VER-211's
   proof.
 
@@ -1232,6 +1238,14 @@ raised are answered and recorded in MANIFEST.md:
   decided option changes. The delivery map (SLICE-002) and the packet
   (TASK-009 AC2, S4, Prohibited-paths, and the explicit naming of E-3 and
   Q-107 (a)) are the slicer's to update after design approval.
+- **Bound rework after T-020 pass 2 (design v005 invalidated 2026-12-07).**
+  Only the narrow-phone block's bound changes: `max-width:420px` becomes
+  `max-width:479.98px` (E-6, E-7), with VER-211's front-page widths, RISK-207
+  and the 420 quotes in this file updated; I-001's own 420-pixel rule is
+  unchanged and named as a separate rule. One reading for the lead: a scroll
+  width of 472 would by itself overflow only windows below 472; E-6 reports
+  overflow up to 479, so the design covers the whole reported range and
+  VER-211 checks 472 and 479 explicitly.
 - **Risk acceptances to re-confirm.** RISK-014's row, RISK-210 and RISK-213
   now state Q-082's "same day" in place of the assumed times; komy's
   acceptances of 2026-12-01 were given against the earlier wording. Whether

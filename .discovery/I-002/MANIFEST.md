@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: design-rework
-Current-owner: system-designer
+Status: design-review
+Current-owner: architecture-reviewer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: gate 4 reopened by komy: Owner chose to fix the 421 to 479 px front-page overflow before finishing TASK-009. The narrow-phone fit bound must change from 420 to 479 px.; invalidated: design/v005 delivery/v004 handoff/v013 → next: system-designer
+Latest-handoff: design v006 frozen (sha256:38e621b1cc30e25e9eec57a07c62cee48d51f37abd6c66b0a84f2382f1713242), narrow-phone bound 420 to 479.98 px → next: architecture-reviewer
 
 ## Profile
 Profile: sensitive
@@ -94,6 +94,7 @@ Current-handoff: v013
 | handoff/v011 | handoff | v011 | sha256:4eec14f055df81907949beabd00ec2b480eeb85448d3f7d053a9a0cdb774ee68 | withdrawn |
 | handoff/v012 | handoff | v012 | sha256:5c9c4671b6adeb0d1935b0a9cdcba802ddad85c550e922843c8b4e29df9584d7 | withdrawn |
 | handoff/v013 | handoff | v013 | sha256:454d25889bba6c09dba06b8ebbec3c6c856a5447603fd086998f754ed7a18919 | invalidated |
+| design/v006 | design | v006 | sha256:38e621b1cc30e25e9eec57a07c62cee48d51f37abd6c66b0a84f2382f1713242 | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -425,3 +426,4 @@ Coverage: handoff v013 sha256:454d25889bba6c09dba06b8ebbec3c6c856a5447603fd08699
 | 2026-12-07T18:50:39Z | handoff-approval | ready-with-accepted-risks | lead | handoff v013 approved by komy (product-owner,risk-owner) against sha256:454d25889bba6c09dba06b8ebbec3c6c856a5447603fd086998f754ed7a18919 |
 | 2026-12-07T22:57:10Z | ready-with-accepted-risks | handoff-rejected | lead | execution rejected handoff/v013: TASK-009 pass 2: with the planner switch on, the front page is 472 px wide at every width from 421 to 479 px, so Sign in needs sideways scrolling on large phones. The narrow-phone fit block is bounded at exactly max-width 420px by ADR-015 v005. Switch off fits everywhere. Measured by the lead in Chromium. (route design-rework) |
 | 2026-12-07T22:57:12Z | handoff-rejected | design-rework | system-designer | gate 4 reopened by komy: Owner chose to fix the 421 to 479 px front-page overflow before finishing TASK-009. The narrow-phone fit bound must change from 420 to 479 px.; invalidated: design/v005 delivery/v004 handoff/v013 |
+| 2026-12-07T22:58:53Z | design-rework | design-review | architecture-reviewer | design v006 frozen (sha256:38e621b1cc30e25e9eec57a07c62cee48d51f37abd6c66b0a84f2382f1713242), narrow-phone bound 420 to 479.98 px |

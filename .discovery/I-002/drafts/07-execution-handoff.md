@@ -94,7 +94,7 @@
 Initiative: I-002
 Requirements-baseline: v012 sha256:e4247b602d1fe8c577638dadef2d96931ffaf100fb3d6664a5b322f2f6305ef9
 Design-baseline: v006 sha256:38e621b1cc30e25e9eec57a07c62cee48d51f37abd6c66b0a84f2382f1713242
-Delivery-baseline: v005 sha256:PENDING-copy-from-MANIFEST-after-delivery-v005-approval
+Delivery-baseline: v005 sha256:8dc097321a0b8a56f0cbcf645691e700dc34e938c6a57d6ad0363c8fb5deb9e0
 Slice: SLICE-002
 Repository: /home/user/nakuru-poultry-platform
 Target-branch: main
@@ -250,7 +250,7 @@ none
 ## Approvals and residual-risk acceptance
 - requirements/v012 sha256:e4247b602d1fe8c577638dadef2d96931ffaf100fb3d6664a5b322f2f6305ef9: approved by komy (product-owner) on 2026-12-01T17:37:04Z
 - design/v006 sha256:38e621b1cc30e25e9eec57a07c62cee48d51f37abd6c66b0a84f2382f1713242: approved by komy (architect,risk-owner,data-owner) on 2026-12-07T23:01:12Z
-- delivery/v005: PENDING, to be copied from MANIFEST.md "Approvals" once komy approves it
+- delivery/v005 sha256:8dc097321a0b8a56f0cbcf645691e700dc34e938c6a57d6ad0363c8fb5deb9e0: approved by komy (product-owner,delivery-rep) on 2026-12-07T23:04:06Z
 
 Residual risks accepted by komy as risk-owner (MANIFEST.md "Risks"), linked to this slice: RISK-001, RISK-002, RISK-003, RISK-004, RISK-005, RISK-007, RISK-008, RISK-010, RISK-011, RISK-012, RISK-013, RISK-014 (re-accepted 2026-12-07 with design v005's same-day wording), RISK-201, RISK-203, RISK-206, RISK-208. RISK-207 (I-001 and I-002 edits undoing each other) has no residual in design v005; it is treated by ADR-015 v005 and checked here (TASK-009 AC1, AC2, AC5, AC7). Execution never accepts a risk.
 

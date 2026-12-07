@@ -1,8 +1,10 @@
 # System design
 
-> Author: system designer. Design pass 003 for I-002 (Gate 4), the rework
-> after design review pass 001 (`reviews/design-001.md`, F-001 to F-014;
-> closure by number under "Notes for the lead"). Follows the
+> Author: system designer. Design pass 004 for I-002 (Gate 4): pass 003
+> (the rework after design review pass 001, `reviews/design-001.md`, F-001
+> to F-014; closure by number under "Notes for the lead") plus the limited
+> rework of ADR-015 after execution stop S4 on TASK-009 (2026-12-07; see
+> "Notes for the lead"). Follows the
 > approved requirements v012
 > (sha256:e4247b602d1fe8c577638dadef2d96931ffaf100fb3d6664a5b322f2f6305ef9)
 > and the decided records DEC-002, DEC-003, DEC-006, DEC-007, DEC-008,
@@ -926,8 +928,9 @@ written stay delegated to each packet.
 
 | File | I-001's change (its approved records) | I-002's change |
 | --- | --- | --- |
-| `templates/web/landing.html` | "Learn" link in the section bar, and its own display rule that keeps that one link visible below 860 CSS pixels while the four existing section links stay hidden (handoff v002 TASK-005, Q-078 (a)) | "Farm planner" link in the same bar, opening `/planner/sw/` (Q-071), shown only when the production switch is on (DEC-016), with its own display rule that applies only to the planner link; I-001's link and display rule are not edited |
+| `templates/web/landing.html` | "Learn" link in the section bar, and its own display rule that keeps that one link visible below 860 CSS pixels while the four existing section links stay hidden (handoff v002 TASK-005, Q-078 (a)); the 420-pixel rule that tightens the top bar's spacing (Q-095) | "Farm planner" link in the same bar, opening `/planner/sw/` (Q-071), shown only when the production switch is on (DEC-016), with its own display rule that applies only to the planner link, and one added `@media (max-width:420px)` fit block matching only a top bar that holds the planner link (PQ-107); I-001's link and rules are not edited |
 | `templates/web/_nav.html` | "Learn" tab in each role's menu (TASK-005) | One planner tab per role's menu, shown only when the switch is on; komy's tab opens komy's planner page, the other roles' tabs open `/planner/sw/` |
+| `templates/web/_styles.html` | Signed-in menu fit (commit e0fee58, at 7d076b3): bottom bar below 1152 CSS pixels, top tabs from 1152 with every label on one line (Q-095) | One added `@media (min-width:1152px)` block before `</style>`, matching only a menu that holds the planner tab, setting only tab spacing and label size above ADR-015's floors; no existing line changes |
 | `apps/core/jobs.py` | I-001's daily log-age job (design v003, ADR-005) | The two planner jobs (hourly; daily); entries in the job list only |
 | `config/settings/base.py` | I-001's content app in the installed apps | Planner app in the installed apps; planner database alias with defaults needing no new value in the build; planner router ahead of the existing audit router |
 | `config/urls.py` | `/learn/` routes | `/planner/` and `/komy/planner/` routes |
@@ -941,8 +944,11 @@ lines to the file as at caa931d8 and whichever merges second keeps the
 other's lines unchanged. I-001's tests are treated by I-002 like existing
 tests: unchanged and passing (RISK-207). I-001's TASK-005 AC7 width check
 (360, 600, 800 and 1280 CSS pixels) is repeated with the planner link
-present; if the two links cannot both show without sideways scrolling,
-building stops and returns to planning (ADR-015).
+present, and each role's menu is checked with the planner tab; if they
+cannot fit within ADR-015's limits, building stops and returns to planning
+(ADR-015). With the switch off, the top bar and menu of every shared page
+are recorded equal to the Base-sha element for element (VER-211), so the
+shared style change is seen only where the planner shows.
 
 ## Rollback
 Code: redeploy the previous image; new tables stay unused; turning the
@@ -1103,7 +1109,9 @@ Delegated by the architect capacity (komy) through DEC-002 and DEC-012,
 by the product-owner through DEC-006, and by the sponsor through DEC-017
 (which keeps DEC-013's backstop), to the building team, within the ADRs:
 - Model, field, app, template and URL-name details; migration layout; how
-  the link, its display rule and the tab are written, within ADR-015.
+  the link, its display rule and the tab are written, and the exact
+  values of the two planner-only fit blocks above their floors, within
+  ADR-015.
 - The concurrency-limit mechanism, as long as at most 4 calls run at once
   across processes.
 - Exact thread count, worker timeout and per-call timeouts within the
@@ -1154,8 +1162,44 @@ Proposed here for the lead to record; neither is decided by this design.
   ledger's entries are not part of this question: an open entry lives only
   as long as its plan, and a released one is deleted within about an hour
   (05 "Retention, residency and deletion").
+- **PQ-107** (class: blocking for design approval; Gate 4; answer-owner:
+  product-owner; asked of komy in plain words, with the T-020 screenshot
+  at 360 pixels): "On phones the front page already hides the small line
+  under the name ('Feed and inputs, bought together'); the screenshot shows
+  only 'Kenya group buying'. So hiding it gives no room, and the 'Farm
+  planner' link still does not fit. On phones up to 420 pixels wide, and
+  only while the planner shows, which would you like? (a) the name 'Kenya
+  group buying' and the two top links are drawn a little smaller, like the
+  signed-in pages already do on phones; nothing is hidden or reworded;
+  (b) the name's words are hidden and only the green bird sign stays, which
+  still leads home; (c) neither: building stays stopped, and the 'Farm
+  planner' link cannot be on the front page for phones, which would reopen
+  the requirements (Q-029)." Designer recommendation: (a), confidence
+  medium: it keeps the brand readable and matches what I-001 chose for its
+  own fit (sizes and spacing only, nothing hidden); whether it fits is
+  proven only by the width check, and a failure returns to planning, where
+  (b) remains. Until answered, ADR-015 is written for (a) with (b) as the
+  stated alternative.
 
 ## Notes for the lead
+- **Design rework after execution (T-020, TASK-009, S4; design v002
+  invalidated 2026-12-07).** Changed: ADR-015 (file list adds
+  `templates/web/_styles.html` with exact limits; front-page fit block;
+  proof), "Order of edits to shared files", "Delegated to implementation",
+  PQ-107, and in 05 RISK-207's treatment and the new VER-211. Nothing else
+  changes. Facts behind it, read by the designer: T-020's Decisions log
+  rows of 2026-12-07 and its open question 11, the two screenshots under
+  `screenshots/T-020/`, and `templates/web/_styles.html`,
+  `templates/web/landing.html` and `templates/web/_nav.html` at 7d076b3
+  (unchanged up to 6e967f8). The lead may record these as evidence. One
+  disagreement with the stop report, for the lead to route: the senior
+  developer's row says the brand "with its tagline" takes about 195 pixels,
+  but the tagline is already hidden below 521 pixels at the Base-sha, so
+  the owner's "tagline hidden on narrow phones" cannot make room; PQ-107
+  asks komy instead of assuming. The tab part follows komy's answer as
+  given. No DEC is proposed: DEC-002 still governs and no decided option
+  changes. The delivery map (SLICE-002) and the packet (TASK-009 AC2, S4,
+  Prohibited-paths) are the slicer's to update after design approval.
 - **Design review pass 001, by finding.**
 
 | Finding | Where it is answered |

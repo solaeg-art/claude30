@@ -396,11 +396,11 @@ Residual: yes
 ## RISK-207 - I-001 and I-002 edits to the same files undo each other
 Owning-gate: 4
 Links: CON-001, FR-001
-Verification: VER-013
-Statement: The front page, the menu, the job list or the settings are edited by both initiatives; one change overwrites the other, or I-001's newer tests fail because of I-002's link or tab.
+Verification: VER-013, VER-211
+Statement: The front page, the menu, the shared style file, the job list or the settings are edited by both initiatives; one change overwrites the other, I-001's newer tests fail because of I-002's link or tab, or the shared style change alters how existing pages look.
 Likelihood: medium
 Impact: low
-Treatment: reduce: ADR-015, checked against I-001's approved design v003 and handoff v002 (TASK-005): I-002 starts from the commit with I-001's merged edits; each initiative adds only its own lines and edits none of the other's; the planner link has its own narrow-screen display rule and I-001's rule is not edited; I-001's TASK-005 AC7 width check is repeated with the planner link present, and building stops and returns to planning if both links cannot show; I-001's tests are kept unchanged and must pass
+Treatment: reduce: ADR-015, checked against I-001's approved design v003 and handoff v002 (TASK-005) and the shared files at 7d076b3: I-002 starts from the commit with I-001's merged edits; each initiative adds only its own lines and edits none of the other's; the planner link has its own narrow-screen display rule and I-001's rules (below 860 pixels and at 420 pixels) are not edited; the one `_styles.html` block (tab fit from 1152 pixels) and the front page's narrow-phone fit block are added lines only, set only the listed properties above their floors, and every selector needs planner markup that is not rendered with the switch off; with the switch off, the top bar and menu of the front page and every role's page are recorded equal to the Base-sha element for element (VER-211); I-001's TASK-005 AC7 width check and the menu width check are repeated with the planner link and tab present, and building stops and returns to planning if they cannot pass within ADR-015's limits; I-001's tests are kept unchanged and must pass
 Acceptance-owner: risk-owner
 Residual: no
 
@@ -532,4 +532,11 @@ Owning-gate: 4
 Links: FR-008, NFR-005, RISK-209
 Method: automated test on a test copy with a lowered made-up cap and made-up prices, beside VER-008: with waiting plans whose set-asides are not drawn on, one drawn on, and a running hold, run the re-sizing step with (1) higher most-costs that fit: every untouched set-aside equals the new final-design most-cost, the drawn one and the hold are unchanged, the fingerprint is recorded, and each waiting plan's first final-design attempt then starts; (2) higher most-costs that would not fit: nothing changes, the step refuses, and the old settings stay in use; (3) lower most-costs: untouched set-asides shrink and the step succeeds; (4) the web process started with settings whose fingerprint differs from the recorded one: planner requests get the busy message and komy is alerted
 Environment: test copy with made-up data
+Evidence-owner: tester (building team)
+
+## VER-211 - With the planner switch off every shared page looks as at the Base-sha, and with it on the link and tab fit within ADR-015's limits
+Owning-gate: 4
+Links: CON-001, FR-001, RISK-207
+Method: (1) `git diff <Base-sha>`: `templates/web/_styles.html` shows added lines only, all immediately before `</style>`, forming one `@media (min-width:1152px)` block; `templates/web/_nav.html` added lines only; `templates/web/landing.html` added lines plus Q-104's line-136 insertion; (2) automated test in a new file: every selector in I-002's added style lines (the `_styles.html` block and `landing.html`'s fit and display rules) carries the planner-only `:has(` hook or the planner link's own class, only the properties ADR-015 lists appear, each value is at or above its floor, and the hook classes appear only in the planner's own partials; (3) real-browser width check with the switch off at 320, 360, 600, 800, 1151, 1152 and 1280 CSS pixels on the front page and each role's signed-in page: each top-bar and menu element's box and computed `display`, `font-size`, `padding` and `gap` equal the same recording from a clean checkout of the Base-sha with the same made-up data; (4) the same check with the switch on: I-001's TASK-005 AC7 cases with the planner link at 360, 600, 800 and 1280 pixels (320 recorded), each role's menu at 360, 600, 800, 1151, 1152 and 1280 pixels with every entry on screen without sideways scrolling, and the computed tab values at or above their floors; any failure is a stop-and-return (ADR-015)
+Environment: local copy with made-up roles and a current browser engine; the Base-sha recording from a clean scratch checkout
 Evidence-owner: tester (building team)

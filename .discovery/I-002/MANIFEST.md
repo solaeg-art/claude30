@@ -15,7 +15,7 @@ Current-owner: delivery-slicer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: design v005 approved, refresh the delivery map for ADR-015 v005 (SLICE-002, TASK-009) → next: delivery-slicer
+Latest-handoff: delivery v004 approved by komy (product-owner,delivery-rep) against sha256:79bb5784201d6ad1f2f833259285629cbe9e7c8e4dd0149b3f054a28f2228e80; draft the Now-slice handoff packet → next: delivery-slicer
 
 ## Profile
 Profile: sensitive
@@ -55,7 +55,7 @@ Agent-toolkit-commit: 2db06e7f2ed25721f86de3aa95561f166d9c67c8
 ## Baselines
 Current-requirements: v012
 Current-design: v005
-Current-delivery: v003
+Current-delivery: v004
 Current-handoff: v009
 
 | Key | Type | Version | Hash | State |
@@ -89,6 +89,7 @@ Current-handoff: v009
 | design/v003 | design | v003 | sha256:c6721db0fd8e611e0c793a7316ad628867661e84e8b9474141ebe8bdc52fa59b | withdrawn |
 | design/v004 | design | v004 | sha256:8bc1b3b29dc1cb6b48e41e69ad670beec6fa653a6601228c0ef1d1e2e689bbf5 | withdrawn |
 | design/v005 | design | v005 | sha256:8949ef18147eec355d804201c22fa20ddc55a09ef6f57d0194231e40a27a2c63 | approved |
+| delivery/v004 | delivery | v004 | sha256:79bb5784201d6ad1f2f833259285629cbe9e7c8e4dd0149b3f054a28f2228e80 | approved |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -107,6 +108,7 @@ Current-handoff: v009
 | handoff/v008 | sha256:b3ed08b57dc90a2fe35415d094603e6f17ff22d3415296d28d4c81b98464f5c0 | komy | product-owner,risk-owner | 2026-12-06T18:34:59Z | Approve v008 (Recommended) | user-turn:2026-12-06/Approve v008 (Recommended) | product-owner: packet v008 becomes the building team's contract for SLICE-002 on Base-sha 7d076b3 (TASK-004 to TASK-010, 47 criteria), test copies and made-up data only, production gets the planner switched off, TASK-010 waits for I-001 log deletion and a drift refresh (Q-101 A), changes need a new version and readiness pass, readiness-008 F-022 low passed to the building team at handover. risk-owner: RISK-001 to RISK-005, RISK-007, RISK-008, RISK-010 to RISK-014, RISK-201, RISK-203, RISK-206, RISK-208 and RISK-214 (Q-097) stay open as residual risks, and the named TASK-010 exposure (planner briefly on during the hosted sitting, fixed-choice answers only, stand-in only, banner, switched off at the end, stray plans reported under S6) is accepted, reversible because nothing launches |
 | handoff/v009 | sha256:91b9d16c42c7915baa61de6d9efdc55dec03f308321e29b0b3a5ce38fbd6b45d | komy | product-owner,risk-owner | 2026-12-06T23:12:37Z | Approve v009 (Recommended) | user-turn:2026-12-06/Approve v009 (Recommended) | product-owner: packet v009 (v008 with TASK-004 AC4 corrected per Q-106, eleventh-hour gives no number) becomes the building team's contract for SLICE-002 on Base-sha 7d076b3, test copies and made-up data only, production gets the planner switched off, TASK-010 waits for I-001 log deletion and a drift refresh (Q-101 A), changes need a new version and readiness pass, readiness-009 F-023 low passed to the building team at handover. risk-owner: RISK-001 to RISK-005, RISK-007, RISK-008, RISK-010 to RISK-014, RISK-201, RISK-203, RISK-206, RISK-208 and RISK-214 (Q-097) stay open, and the named TASK-010 exposure stays accepted, reversible because nothing launches |
 | design/v005 | sha256:8949ef18147eec355d804201c22fa20ddc55a09ef6f57d0194231e40a27a2c63 | komy | architect,risk-owner,data-owner | 2026-12-07T18:28:12Z | Approve design v005 (Recommended) | user-turn:2026-12-07/Approve design v005 (Recommended) | architect: ADR-015 now lets I-002 add one limited block to the shared style file and one to the front page, binding on the building team, reversible line by line, and a later change would redo the slicing and TASK-009 packet. risk-owner: RISK-014, RISK-210 and RISK-213 accepted with same-day repairs by komy, not an assured time, and RISK-207 has no residual. data-owner: the planner's non-farmer records, including counters, month rows and money-settings records, are kept 3 years and then deleted by the daily job. |
+| delivery/v004 | sha256:79bb5784201d6ad1f2f833259285629cbe9e7c8e4dd0149b3f054a28f2228e80 | komy | product-owner,delivery-rep | 2026-12-07T18:34:31Z | Approve v004 (Recommended) | user-turn:2026-12-07/Approve v004 (Recommended) | product-owner: the slice order and outcomes stay as approved, SLICE-002 now carries ADR-015 v005's style blocks and VER-211 checks, and a later change would redo the TASK-009 packet. delivery-rep: TASK-004 to TASK-008 stay merged, TASK-009 resumes from its saved branch t-020-task009 under the new limits, feasibility confirmed, estimates stay with the building team. |
 
 ## Questions
 | ID | Class | Gate | Question | Answer-owner | Resolution-owner | Due | State | Answer | Receipt |
@@ -219,6 +221,7 @@ Current-handoff: v009
 | Q-106 | blocking | 6 | Q-106: TASK-004 AC4 says the sentence The eleventh-hour repair saved the roof returns 11, but it is frozen-set number-free sentence en-nf-009, which AC3 keeps byte-identical and passing. Is eleventh-hour read as no number (an idiom, frozen set unchanged) or as 11 (frozen set expected value changes)? | komy | lead | before refreshed SLICE-002 handoff freeze | answered | No number: it's an expression (Recommended) | komy; user-turn:2026-12-06/No number: it's an expression (Recommended) |
 | Q-107 | blocking | 4 | PQ-107: the front page overflows at 360 px with the Farm planner link, and hiding the tagline makes no room because the shared style already hides it below 521 px. With the planner showing, on phones up to 420 px: (a) draw the brand name and top links slightly smaller, nothing hidden, (b) show only the bird sign instead of the brand name, or (c) no change, which reopens the requirements (Q-029)? | product-owner | lead | before design approval | answered | Slightly smaller text (Recommended): the brand name and the top links are drawn a little smaller on narrow phones while the Farm planner link shows, nothing hidden | komy; user-turn:2026-12-07/Slightly smaller text (Recommended) |
 | Q-108 | non-blocking | 4 | Q-083 a named cost entries, harm-pause records, findings and rate changes. Keep the planner's counters, monthly totals and money-settings records 3 years too? They hold nothing about any farmer. | data-owner | lead | before design approval | answered | Yes, 3 years (Recommended) | komy; user-turn:2026-12-07/Yes, 3 years (Recommended) |
+| Q-109 | non-blocking | 5 | Q-085 A (2026-12-02) chose to remake every held plan when a word list changes during a harm pause. Design v005 (answering review finding F-024) instead re-checks held plans against the new word list with no AI request and remakes only those that fail. Keep v005's re-check, or keep remaking all as in Q-085 A (which reopens the design)? | risk-owner | lead | before the SLICE-006 packet | answered | Re-check, remake only failures (Recommended) | komy; user-turn:2026-12-07/Re-check, remake only failures (Recommended) |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |
@@ -280,7 +283,7 @@ Current-handoff: v009
 | RISK-213 | risk-owner | accepted | komy | Accept all three (Recommended) | user-turn:2026-12-07/Accept all three (Recommended) | sha256:ee91e09b3f902bb3664b95e578947fb1058180107695066a35722ab2953d29d2 |
 
 ## Coverage
-Coverage: design v005 sha256:8949ef18147eec355d804201c22fa20ddc55a09ef6f57d0194231e40a27a2c63: stage=design nodes=142 outcomes=1 requirements=67 verified=67 sliced=0 tasks=0
+Coverage: delivery v004 sha256:79bb5784201d6ad1f2f833259285629cbe9e7c8e4dd0149b3f054a28f2228e80: stage=delivery nodes=149 outcomes=1 requirements=67 verified=67 sliced=67 tasks=0
 
 ## Invalidations
 | When | From-gate | Impact | Invalidated | Reason | Human | Receipt |
@@ -404,3 +407,5 @@ Coverage: design v005 sha256:8949ef18147eec355d804201c22fa20ddc55a09ef6f57d01942
 | 2026-12-07T18:15:58Z | design-review | design-approval | human:komy (architect) | design-005 PASS (F-029 to F-031 low, non-blocking) |
 | 2026-12-07T18:28:12Z | design-approval | design-approved | delivery-slicer | design v005 approved by komy (architect,risk-owner,data-owner) against sha256:8949ef18147eec355d804201c22fa20ddc55a09ef6f57d0194231e40a27a2c63 |
 | 2026-12-07T18:28:38Z | design-approved | slicing | delivery-slicer | design v005 approved, refresh the delivery map for ADR-015 v005 (SLICE-002, TASK-009) |
+| 2026-12-07T18:34:02Z | slicing | delivery-approval | human:komy (product-owner) | delivery v004 frozen (sha256:79bb5784201d6ad1f2f833259285629cbe9e7c8e4dd0149b3f054a28f2228e80), SLICE-002 updated for design v005, order unchanged |
+| 2026-12-07T18:34:31Z | delivery-approval | slicing | delivery-slicer | delivery v004 approved by komy (product-owner,delivery-rep) against sha256:79bb5784201d6ad1f2f833259285629cbe9e7c8e4dd0149b3f054a28f2228e80; draft the Now-slice handoff packet |

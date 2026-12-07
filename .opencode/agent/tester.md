@@ -21,18 +21,21 @@ permission:
     "*": deny
     ".agent-pipeline/tasks/T-*.md": deny
     "/home/user/nakuru-poultry-platform/**": deny
+    "/home/user/nakuru-poultry-platform/docs/evidence/TASK-004-evidence.md": allow
     ".agent-pipeline/logs/T-015/**": allow
 # T-015 only (owner-approved 2026-12-06); remove at task close.
   write:
     "*": deny
     ".agent-pipeline/tasks/T-*.md": deny
     "/home/user/nakuru-poultry-platform/**": deny
+    "/home/user/nakuru-poultry-platform/docs/evidence/TASK-004-evidence.md": allow
     ".agent-pipeline/logs/T-015/**": allow
 # T-015 only (owner-approved 2026-12-06); remove at task close.
   patch:
     "*": deny
     ".agent-pipeline/tasks/T-*.md": deny
     "/home/user/nakuru-poultry-platform/**": deny
+    "/home/user/nakuru-poultry-platform/docs/evidence/TASK-004-evidence.md": allow
     ".agent-pipeline/logs/T-015/**": allow
   question: deny
   todowrite: allow
@@ -52,7 +55,12 @@ permission:
     "git -C /home/user/nakuru-poultry-platform show*": allow
     "git -C /home/user/nakuru-poultry-platform ls-files*": allow
     "git -C /home/user/nakuru-poultry-platform rev-parse*": allow
+    "/home/user/.venvs/nakuru/bin/python -m pytest /home/user/nakuru-poultry-platform/tests/test_numreader_set.py*": allow
+    "/home/user/.venvs/nakuru/bin/python -m pytest /home/user/nakuru-poultry-platform/tests/test_numreader_score.py*": allow
     "/home/user/.venvs/nakuru/bin/python -m pytest /home/user/nakuru-poultry-platform/tests/test_numreader_forms.py*": allow
+    "gh run list*": allow
+    "gh run view*": allow
+    "gh api repos/solaeg-art/kenya-poultry/actions/*": allow
     "sudo *": deny
     "rm -rf /*": deny
     "*>*": deny

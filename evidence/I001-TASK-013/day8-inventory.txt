@@ -8,12 +8,17 @@ Reuses the day-0 script (T-022 step 22) with the day-8 fixes:
   * the whole current content of each store is searched, any date (the day-8
     rule counts a run-id or documentation-address marker wherever it occurs),
     and each hit is printed with its entry date;
-  * syslog-style dates without a year follow the year rule (F-039);
+  * syslog-style dates without a year follow the year rule (F-039); the oldest
+    line is the minimum date found in the file, not merely the first;
+  * wtmp, btmp and lastlog dates are read through last -F -f, lastb -F -f and
+    lastlog as the packet says; only counts and dates are printed, never a
+    user name or an address;
   * the sending-address search is recorded as "not applicable: not captured
     at day 0" (F-052); no keyed prefix is derived and no outside service is
     used;
   * the key file is only inspected, never created, never read, never printed;
-  * the journal and the container output are streamed, not held in memory.
+  * the journal and the container output are streamed, and each has a
+    wall-clock deadline: a stalled read is stopped and prints STOP AND ASK.
 
 Prints counts, file names, entry dates and sha256-12 marker prefixes only:
 never a log line, never an internet address, never a secret.
@@ -28,6 +33,7 @@ import os
 import re
 import subprocess
 import sys
+import threading
 import time
 
 KEY_PATH = "/root/.nakuru-mark-hmac"
@@ -35,9 +41,24 @@ TS = re.compile(r"^(\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d)")
 TIMEJSON = re.compile(r'"time"\s*:\s*"(\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d)')
 JEPOCH = re.compile(r"^(\d{9,11})(?:\.\d+)?(?:\s|$)")
 SYS = re.compile(r"^\s*([A-Z][a-z]{2})\s+(\d{1,2})\s+(\d\d:\d\d:\d\d)\b")
+DATE_LAST = re.compile(
+    r"(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)\s+"
+    r"(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s+"
+    r"(\d{1,2})\s+(\d\d):(\d\d):(\d\d)"
+    r"(?:\s+[+-]\d\d:?\d\d)?\s+(\d{4})")
+MONTHS = {"Jan": 1, "Feb": 2, "Mar": 3, "Apr": 4, "May": 5, "Jun": 6,
+          "Jul": 7, "Aug": 8, "Sep": 9, "Oct": 10, "Nov": 11, "Dec": 12}
 LOG_NAMES = ("syslog", "kern.log", "ufw.log", "messages")
 PROJECT = "nakuru-test"
 HIT_LIMIT = 5000
+READ_DEADLINE = 600
+ACCOUNT_FILES = (
+    ("/var/log/wtmp",
+     ["env", "LC_ALL=C", "last", "-F", "-f", "/var/log/wtmp"]),
+    ("/var/log/btmp",
+     ["env", "LC_ALL=C", "lastb", "-F", "-f", "/var/log/btmp"]),
+    ("/var/log/lastlog", ["env", "LC_ALL=C", "lastlog"]),
+)
 RUNID = ""
 DOCS = []
 RIDP = ""
@@ -96,16 +117,19 @@ def entry_epoch(line, mtime):
         except ValueError:
             return None
     match = SYS.match(line)
-    if match:
+    if match and mtime is not None:
+        month = MONTHS.get(match.group(1))
+        if month is None:
+            return None
+        hh, mm, ss = match.group(3).split(":")
         year = time.gmtime(mtime).tm_year
         values = []
         for candidate in (year, year - 1):
             try:
-                values.append(calendar.timegm(time.strptime(
-                    "%d %s %d %s" % (candidate, match.group(1),
-                                     int(match.group(2)), match.group(3)),
-                    "%Y %b %d %H:%M:%S")))
-            except ValueError:
+                values.append(calendar.timegm(
+                    (candidate, month, int(match.group(2)),
+                     int(hh), int(mm), int(ss), 0, 0, 0)))
+            except (ValueError, OverflowError):
                 continue
         if not values:
             return None
@@ -144,7 +168,7 @@ def open_lines(path):
         return
 
 
-def scan_one(line, mtime=0):
+def scan_one(line, mtime):
     rid = doc = redacted = notfound = 0
     hits = []
     if RUNID and RUNID in line:
@@ -162,7 +186,7 @@ def scan_one(line, mtime=0):
     return rid, doc, redacted, notfound, hits
 
 
-def scan_stream(lines, mtime=0):
+def scan_stream(lines, mtime):
     rid = doc = redacted = notfound = 0
     hits = []
     count = 0
@@ -180,7 +204,7 @@ def scan_stream(lines, mtime=0):
     return rid, doc, redacted, notfound, hits, count
 
 
-def scan(lines, mtime=0):
+def scan(lines, mtime):
     r = scan_stream(lines, mtime)
     return r[0], r[1], r[2], r[3], r[4]
 
@@ -238,6 +262,22 @@ def open_stream(cmd, merge=True):
         return None
 
 
+def start_deadline(proc):
+    state = {"timed_out": False, "error": False}
+
+    def killer():
+        state["timed_out"] = True
+        try:
+            proc.kill()
+        except Exception:
+            pass
+
+    timer = threading.Timer(READ_DEADLINE, killer)
+    timer.daemon = True
+    timer.start()
+    return timer, state
+
+
 def close_stream(proc):
     if proc is None:
         return 1
@@ -251,11 +291,38 @@ def close_stream(proc):
         return 1
 
 
+def scan_process(proc):
+    timer, state = start_deadline(proc)
+    rid = doc = redacted = notfound = 0
+    hits = []
+    count = 0
+    try:
+        for line in proc.stdout:
+            count += 1
+            r, d, red, nf, h = scan_one(line, None)
+            rid += r
+            doc += d
+            redacted += red
+            notfound += nf
+            if h:
+                room = HIT_LIMIT - len(hits)
+                if room > 0:
+                    hits.extend(h[:room])
+    except Exception:
+        state["error"] = True
+    finally:
+        timer.cancel()
+        code = close_stream(proc)
+    return (rid, doc, redacted, notfound, hits, count,
+            state["timed_out"] or state["error"], code)
+
+
 def journal_scan():
-    cmd = ["journalctl", "-q", "--no-pager", "-o", "short-unix"]
-    proc = open_stream(cmd, merge=False)
+    proc = open_stream(["journalctl", "-q", "--no-pager",
+                        "-o", "short-unix"], merge=False)
     if proc is None:
         return None
+    timer, state = start_deadline(proc)
     entries = 0
     oldest = None
     rid = doc = redacted = notfound = 0
@@ -272,7 +339,7 @@ def journal_scan():
                         oldest = int(match.group(1))
                     except ValueError:
                         oldest = None
-            r, d, red, nf, h = scan_one(line)
+            r, d, red, nf, h = scan_one(line, None)
             rid += r
             doc += d
             redacted += red
@@ -283,29 +350,36 @@ def journal_scan():
                     hits.extend(h[:room])
             if "UFW" in line or "ufw" in line:
                 fw_count += 1
-                fr, fd, _a, _b, fh = scan_one(line)
+                fr, fd, _a, _b, fh = scan_one(line, None)
                 fw_rid += fr
                 fw_doc += fd
                 if fh:
                     room = HIT_LIMIT - len(fw_hits)
                     if room > 0:
                         fw_hits.extend(fh[:room])
+    except Exception:
+        state["error"] = True
     finally:
+        timer.cancel()
         close_stream(proc)
     return (entries, oldest, rid, doc, redacted, notfound, hits,
-            fw_count, fw_rid, fw_doc, fw_hits)
+            fw_count, fw_rid, fw_doc, fw_hits,
+            state["timed_out"] or state["error"])
 
 
 def container_scan(name):
     proc = open_stream(["docker", "logs", "-t", name], merge=True)
     if proc is None:
-        return "docker logs unavailable", 0, 0, 0, 0, []
-    rid, doc, redacted, notfound, hits, count = scan_stream(proc.stdout)
-    code = close_stream(proc)
+        return "docker logs unavailable", 0, 0, 0, 0, [], False
+    (rid, doc, redacted, notfound, hits, count, timed_out,
+     code) = scan_process(proc)
+    if timed_out:
+        return ("docker logs -t, stdout+stderr, TIMED OUT after %d s"
+                % READ_DEADLINE, rid, doc, redacted, notfound, hits, True)
     if code != 0 and count == 0:
-        return "docker logs unavailable", 0, 0, 0, 0, []
+        return "docker logs unavailable", 0, 0, 0, 0, [], False
     return ("docker logs -t, stdout+stderr, all output", rid, doc,
-            redacted, notfound, hits)
+            redacted, notfound, hits, False)
 
 
 def container_rows():
@@ -353,14 +427,53 @@ def leftover_logs():
 
 def oldest_entry(path):
     mtime = mtime_or_now(path)
+    oldest = None
     try:
         for line in open_lines(path):
             epoch = entry_epoch(line, mtime)
-            if epoch is not None:
-                return epoch
+            if epoch is not None and (oldest is None or epoch < oldest):
+                oldest = epoch
     except Exception:
         pass
-    return None
+    return oldest
+
+
+def parse_tool_dates(lines):
+    found = set()
+    for line in lines:
+        for match in DATE_LAST.finditer(line):
+            mon, day, hh, mm, ss, year = match.groups()
+            month = MONTHS.get(mon)
+            if month is None:
+                continue
+            try:
+                found.add(calendar.timegm(
+                    (int(year), month, int(day), int(hh), int(mm), int(ss),
+                     0, 0, 0)))
+            except (ValueError, OverflowError):
+                continue
+    return sorted(found)
+
+
+def account_dates(path, cmd):
+    if not os.path.isfile(path):
+        return "file absent", [], []
+    code, lines = run_code(cmd)
+    if code != 0:
+        return "date source failed: %s" % " ".join(cmd), [], []
+    dates = parse_tool_dates(lines)
+    marker_dates = set()
+    for line in lines:
+        if (RUNID and RUNID in line) or any(a in line for a in DOCS):
+            marker_dates.update(parse_tool_dates([line]))
+    if dates:
+        detail = ("date source: %s | distinct dates: %d | oldest %s | "
+                  "newest %s"
+                  % (" ".join(cmd), len(dates), iso(dates[0]),
+                     iso(dates[-1])))
+    else:
+        detail = ("date source: %s | no dated records" % " ".join(cmd))
+    return detail, dates, sorted(marker_dates)
 
 
 def main():
@@ -398,6 +511,10 @@ def main():
     out("year rule (F-039): a syslog-style date takes the year from the "
         "file's modification time; if that would put the line after the "
         "file, the previous year is used.")
+    out("account files: wtmp, btmp and lastlog dates are read through last, "
+        "lastb and lastlog; only counts and dates are printed.")
+    out("read deadline: each streaming read stops after %d s and prints "
+        "STOP AND ASK." % READ_DEADLINE)
     out("key file: %s" % key_state())
     out("now: %s (@%d)" % (iso(int(time.time())), int(time.time())))
 
@@ -408,7 +525,7 @@ def main():
         rid = doc = 0
     else:
         (entries, oldest, rid, doc, redacted, notfound, hits,
-         fw_count, fw_rid, fw_doc, fw_hits) = result
+         fw_count, fw_rid, fw_doc, fw_hits, timed_out) = result
         out("entries searched: %d | run id occurrences: %d | "
             "documentation-address occurrences: %d | [REDACTED] lines with "
             "run id: %d"
@@ -416,6 +533,9 @@ def main():
         out("journal total (AUTHORITATIVE): run id %d | docs %d"
             % (rid, doc))
         print_hits(hits, "the journal")
+        if timed_out:
+            out("  STOP AND ASK: the journal read did not finish within %d "
+                "seconds; these counts are partial" % READ_DEADLINE)
         if entries == 0:
             out("journal: no entries returned -- STOP AND ASK")
         elif oldest is None:
@@ -434,11 +554,14 @@ def main():
         out("  no containers of project %s -- STOP AND ASK" % PROJECT)
     for row in rows:
         name, state = (row.split("\t") + ["?"])[:2]
-        source, crid, cdoc, cred, cnf, chits = container_scan(name)
+        source, crid, cdoc, cred, cnf, chits, cto = container_scan(name)
         out("  %s [%s, %s]: run id %d | docs %d | [REDACTED]+run id %d | "
             "Not Found+run id %d"
             % (name, state, source, crid, cdoc, cred, cnf))
         print_hits(chits, name)
+        if cto:
+            out("    STOP AND ASK: this container's log read did not finish "
+                "within %d seconds; its counts are partial" % READ_DEADLINE)
         if crid == 0:
             if rid:
                 out("    cross-check: run id 0 per-container; journal total %d "
@@ -458,7 +581,7 @@ def main():
                     "either")
 
     kernel = run(["journalctl", "-q", "-k", "--no-pager", "-o", "short-unix"])
-    krid, kdoc, _kr, _kn, khits = scan(kernel)
+    krid, kdoc, _kr, _kn, khits = scan(kernel, None)
     out("kernel lines: %d | run id %d | docs %d"
         % (len(kernel), krid, kdoc))
     print_hits(khits, "the kernel lines")
@@ -506,7 +629,7 @@ def main():
         mtime = mtime_or_now(path)
         crid, cdoc, _cr, _cn, chits = scan(open_lines(path), mtime)
         oldest = oldest_entry(path)
-        out("  %s | first dated line %s (%s old) | size %d | run id %d | "
+        out("  %s | oldest dated line %s (%s old) | size %d | run id %d | "
             "docs %d"
             % (path,
                iso(oldest) if oldest is not None else "none",
@@ -528,11 +651,34 @@ def main():
                                            mtime_or_now(path))
         if orid or odoc:
             bad.append((path, orid, odoc, ohits))
+    account_info = {}
+    for path, cmd in ACCOUNT_FILES:
+        detail, dates, marker_dates = account_dates(path, cmd)
+        account_info[path] = (detail, dates, marker_dates)
+        out("  %s | %s" % (path, detail))
     if bad:
         for path, orid, odoc, ohits in bad:
             out("  MARKER in %s: run id %d | docs %d"
                 % (path, orid, odoc))
             print_hits(ohits, path)
+            if path in account_info:
+                _detail, dates, marker_dates = account_info[path]
+                if marker_dates:
+                    out("    dates on records that carry a marker (dates "
+                        "only): %s"
+                        % ", ".join(iso(d) for d in marker_dates[:100]))
+                    if len(marker_dates) > 100:
+                        out("    + %d more dates" % (len(marker_dates) - 100))
+                elif dates:
+                    out("    dates in this account file (no names or "
+                        "addresses): %s"
+                        % ", ".join(iso(d) for d in dates[:100]))
+                    if len(dates) > 100:
+                        out("    + %d more dates" % (len(dates) - 100))
+                    out("    the marker did not appear in the tool's printed "
+                        "records; the exact record cannot be dated without a "
+                        "user name or address")
+                out("    the raw hit counts as undated and as found")
         out("  STOP AND ASK (S4): a marker is in an out-of-scope store; "
             "delete nothing.")
     else:

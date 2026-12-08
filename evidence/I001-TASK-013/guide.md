@@ -291,25 +291,31 @@ container's output, the four text logs and every other `/var/log` file,
 compressed copies included. Do not interrupt it and do not run anything else
 while it works. The journal normally holds only the last 5 days, so a day-0
 marker can appear there only if the limit failed; the text logs and their
-rotated copies are searched in full.
+rotated copies are searched in full. The command prints nothing while it
+reads. If nothing has appeared for **10 minutes** after the header, press
+Ctrl-C and tell the lead; the script also stops a stalled read itself after
+10 minutes and prints `STOP AND ASK`.
 
-**How to read the output** (about 45 to 60 short lines). It prints **counts,
-file names, entry dates and short hash prefixes only** — never a log line and
-never an internet address:
+**How to read the output** (about 50 to 70 short lines). It prints **counts,
+file names, entry dates, account-file dates and short hash prefixes only** —
+never a log line, never a user name and never an internet address:
 
 - the header: the day-0 window, `sending-address search: not applicable: not
   captured at day 0 (F-052)`, the marker fingerprints (the run id's
-  sha256-12 is `1783cce8e3ef`), `key file: present`, and `now:`;
+  sha256-12 is `1783cce8e3ef`), the account-file note, the read deadline,
+  `key file: present`, and `now:`;
 - `== (a) journal ==`: `run id occurrences: 0`, `documentation-address
   occurrences: 0`, `[REDACTED] lines with run id: 0`; the journal total line
   says **AUTHORITATIVE: run id 0 | docs 0**; the journal's oldest entry is
   **6 days old or less**;
 - `per container (both output channels)`: each of the four containers shows
   `run id 0 | docs 0`, and each `0` is followed by a **cross-check** line
-  naming the journal total. That is expected: a per-container 0 is accepted
-  only beside the journal total, and the journal total is authoritative
-  (on day 0 the per-container read gave 0 because it missed the error
-  channel; this script reads both channels);
+  that states the journal total (the number when it is above 0, or "and 0 in
+  the journal total" when it is 0). That is expected: a per-container 0 is
+  accepted only beside the journal total, and the `AUTHORITATIVE` line in the
+  journal block is the total that counts (on day 0 the per-container read
+  gave 0 because it missed the error channel; this script reads both
+  channels);
 - `kernel lines: ... | run id 0 | docs 0`;
 - `firewall lines in the journal: ... | run id 0 | docs 0` (firewall logging
   is off by design);
@@ -317,9 +323,16 @@ never an internet address:
   `json-file/local log files with content: 0`;
 - `== (c) text logs ==`: for every file that exists (syslog, kern.log,
   ufw.log and any rotated or compressed copies; `messages` may not exist),
-  `first dated line ... (X old)` is **6 days or less**, and `run id 0 | docs 0`;
+  the `oldest dated line ... (X old)` is **6 days or less**, and
+  `run id 0 | docs 0`;
 - `== other /var/log files ==`: `0 of N files hold a run-id or
-  documentation-address marker`;
+  documentation-address marker`. It also prints one line for each of `wtmp`,
+  `btmp` and `lastlog`: the date source (`last -F -f`, `lastb -F -f`,
+  `lastlog`), the number of distinct dates, and the oldest and newest date.
+  **Only counts and dates are printed — never a user name and never an
+  address.** A raw marker in one of these three files is shown as `undated`
+  (which counts as found), with the dates on the records that carry it, or
+  the file's dates when the tool's output does not show the marker;
 - `== result ==`: the sender line, the authoritative totals, the marker
   fingerprints, and `done.`
 
@@ -328,8 +341,8 @@ year: it takes the year from the file's modification time, and if that would
 put the line after the file, it uses the previous year. You do not calculate
 anything.
 
-**Paste back:** the whole output. It has no address and no log line. Do not
-paste anything else from the screen.
+**Paste back:** the whole output. It has no address, no user name and no log
+line. Do not paste anything else from the screen.
 
 **Stop rules:**
 
@@ -337,7 +350,10 @@ paste anything else from the screen.
   not 0, or a hit dated `undated` (an undated occurrence counts as found):
   **stop** and tell the lead at once (S3; or S4 if the hit is in an
   "other `/var/log` file"). Delete nothing;
-- a store whose first dated line is **older than 6 days**: stop (S3);
+- a marker in `wtmp`, `btmp` or `lastlog` (S4): stop; the script shows dates
+  only (the marker records' dates when the tool output shows them, otherwise
+  the file's dates) and never a user name or address;
+- a store whose **oldest dated line** is **older than 6 days**: stop (S3);
 - a container not on `journald`, or `json-file/local log files with content`
   not 0: stop and record it (do not delete the file);
 - `key file: ABSENT`: stop and tell the lead (it must exist until the last
@@ -449,7 +465,7 @@ run.
 | --- | --- |
 | commit identifiers | a password, key or token |
 | the journal-limit configuration lines | setting values or file contents |
-| counts, dates, ages, status words | a log line or a page body |
+| counts, dates, ages, status words | a log line, a user name or a page body |
 | file names and the marker hash prefixes | the **sending** machine's address |
 | the inventory's whole output | a snapshot's contents or account details |
 

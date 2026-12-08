@@ -10,12 +10,12 @@
 Initiative: I-001
 Title: Farm planner, blog and academy add-on for Kenyan poultry farmers
 Created: 2026-11-27T17:52:59Z
-Status: readiness-review
-Current-owner: independent-challenger
+Status: readiness-rework
+Current-owner: delivery-slicer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: handoff v017 frozen for SLICE-002, 3 tasks, Base-sha 5c2df1c → next: independent-challenger
+Latest-handoff: readiness-016 NOT READY: F-027 (high), F-028 to F-031 (medium), F-032, F-033 (low) → next: delivery-slicer
 
 ## Profile
 Profile: standard
@@ -459,3 +459,4 @@ Coverage: delivery v005 sha256:3b477e3527cf9e52c6954b5dad6cc78b1218119e09bfae35e
 | 2026-12-08T00:30:11Z | slicing | delivery-approval | human:komy (product-owner) | delivery map frozen with SLICE-002 as Now and SLICE-001 done, drift to 5c2df1c packet-only for SLICE-002 |
 | 2026-12-08T00:31:11Z | delivery-approval | slicing | delivery-slicer | delivery v005 approved by komy (product-owner,delivery-rep) against sha256:3b477e3527cf9e52c6954b5dad6cc78b1218119e09bfae35eabc6c154563f5c5; draft the Now-slice handoff packet |
 | 2026-12-08T00:37:10Z | slicing | readiness-review | independent-challenger | handoff v017 frozen for SLICE-002, 3 tasks, Base-sha 5c2df1c |
+| 2026-12-08T00:39:53Z | readiness-review | readiness-rework | delivery-slicer | readiness-016 NOT READY: F-027 (high), F-028 to F-031 (medium), F-032, F-033 (low) |

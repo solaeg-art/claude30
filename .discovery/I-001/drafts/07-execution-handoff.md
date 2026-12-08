@@ -16,7 +16,7 @@ Requirements-baseline: v017 sha256:dadaef86f87ffa1ed02f386fc4929e2fc80b8f21eaae9
 Design-baseline: v008 sha256:e8fba84262f885d8de1bd919b65b6e6f5336dc189c9cc12712c932f405a5ad03
 Delivery-baseline: v005 sha256:3b477e3527cf9e52c6954b5dad6cc78b1218119e09bfae35eabc6c154563f5c5
 Slice: SLICE-002
-Repository: /home/user/nakuru-poultry-platform (clone of GitHub solaeg-art/kenya-poultry; origin is https://github.com/solaeg-art/kenya-poultry, read 2026-12-08)
+Repository: /home/user/nakuru-poultry-platform
 Target-branch: main
 Base-sha: 5c2df1c33439b992c7eb8421dfcf0308b7bd21fc
 Clean-tree-policy: Execution starts from a clean working tree checked out at Base-sha, which is main in the clone (HEAD, local main and origin/main all equal Base-sha, `git status --porcelain` empty, read 2026-12-08); work happens on a new branch from that commit and merges back to main by pull request. Base-sha is the merge of kenya-poultry pull request 20 (I-002 TASK-009); since the previous I-001 base 0fcc222 it carries SLICE-001's last two tasks (pull requests 9 and 10), the sign-in fix (11), and I-002's work (12 to 20). Every CON-001 comparison in this packet is made against Base-sha. For `pex.sh check-drift I-001` to pass, MANIFEST.md "Base-sha" must equal this value (it still reads 0fcc222 when this draft was written; the lead records the new base with `pex.sh repo`), and the clone's HEAD must equal Base-sha when the packet enters readiness review and when it is exported.
@@ -27,7 +27,7 @@ Build-test-constraints: Django 5.2 on Python 3.12 and PostgreSQL 16, Docker Comp
 Handoff-consumption: git-reference
 
 ## Repository and base
-Read 2026-12-08 with read-only commands in /home/user/nakuru-poultry-platform.
+Read 2026-12-08 with read-only commands in /home/user/nakuru-poultry-platform, a clone of GitHub solaeg-art/kenya-poultry (origin https://github.com/solaeg-art/kenya-poultry).
 
 | Ref | Commit | Relation to Base-sha |
 | --- | --- | --- |

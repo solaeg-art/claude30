@@ -10,12 +10,12 @@
 Initiative: I-001
 Title: Farm planner, blog and academy add-on for Kenyan poultry farmers
 Created: 2026-11-27T17:52:59Z
-Status: readiness-review
-Current-owner: independent-challenger
+Status: ready-with-accepted-risks
+Current-owner: lead
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: handoff v020 frozen, packet-only drift refresh to 5f8cca0 (TASK-011's own merge) → next: independent-challenger
+Latest-handoff: handoff v020 approved by komy (product-owner,risk-owner) against sha256:aa142bd19d386f02665cc6523dabeef3627a0031111901974a229aeba559cb0d → next: lead
 
 ## Profile
 Profile: standard
@@ -56,7 +56,7 @@ Agent-toolkit-commit: 2db06e7f2ed25721f86de3aa95561f166d9c67c8
 Current-requirements: v017
 Current-design: v008
 Current-delivery: v005
-Current-handoff: v019
+Current-handoff: v020
 
 | Key | Type | Version | Hash | State |
 | --- | --- | --- | --- | --- |
@@ -109,7 +109,7 @@ Current-handoff: v019
 | handoff/v017 | handoff | v017 | sha256:4e3d1e4a2c7861ac112bd670e2df5fe241fc3e7d431cf5262377efb9b3a2a0da | withdrawn |
 | handoff/v018 | handoff | v018 | sha256:7df0cc15388cb8a5a367e1dfba3d7ac469f33f4f447fbca4313e17162706f3e1 | withdrawn |
 | handoff/v019 | handoff | v019 | sha256:7afc72400e33d3b26b9d1e61313904a8c98f4df446f13e39ffa2cfbff8538e94 | invalidated |
-| handoff/v020 | handoff | v020 | sha256:aa142bd19d386f02665cc6523dabeef3627a0031111901974a229aeba559cb0d | candidate |
+| handoff/v020 | handoff | v020 | sha256:aa142bd19d386f02665cc6523dabeef3627a0031111901974a229aeba559cb0d | approved |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -138,6 +138,7 @@ Current-handoff: v019
 | handoff/v015 | sha256:f5785fde0f49282fefcd7dd84debdb3ba6067577e0526c85a094480cf65b4fe1 | komy | product-owner,risk-owner | 2026-12-04T13:27:32Z | I approve handoff v015 sha256:f5785fde as product owner and risk owner. Accept RISK-110 and RISK-111 with the 51, 30, 0 and 0 pixel limits | user-turn:2026-12-04/I approve handoff v015 sha256:f5785fde as product owner and risk owner. Accept RISK-110 and RISK-111 with the 51, 30, 0 and 0 pixel limits | product-owner: handoff v015 (SLICE-001; TASK-009 top bar/menu per ADR-014, TASK-010 phone cards, then T-008 AC2 re-run; exact overhang limits komy 51, helper 30, supplier 0, pickup 0 px with stop to product-owner) is released to the building team; a later change invalidates it; risk-owner: proceeds with residual risks RISK-001, 002, 003, 006, 007, 008, 015, 109, 110, 111, 201 accepted (RISK-110 and RISK-111 restated in komy's own words, readiness-015 F-025) |
 | delivery/v005 | sha256:3b477e3527cf9e52c6954b5dad6cc78b1218119e09bfae35eabc6c154563f5c5 | komy | product-owner,delivery-rep | 2026-12-08T00:31:11Z | Approve v005 (Recommended) | user-turn:2026-12-08/Approve v005 (Recommended) | product-owner: SLICE-002 (logs forget readers' internet addresses within 7 days) is the Now slice and SLICE-001 is recorded done, order and outcomes unchanged, and a later change would redo the SLICE-002 packet. delivery-rep: feasible, including SPIKE-003's 8-day quiet-copy test, estimates stay with the building team. |
 | handoff/v019 | sha256:7afc72400e33d3b26b9d1e61313904a8c98f4df446f13e39ffa2cfbff8538e94 | komy | product-owner,risk-owner | 2026-12-08T00:52:06Z | Approve v019 (Recommended) | user-turn:2026-12-08/Approve v019 (Recommended) | product-owner: packet v019 is the building team's contract for SLICE-002 (TASK-011 build, TASK-012 guided deployment and day-0 inventory, TASK-013 day-8 result), and a later change needs a packet refresh. risk-owner: RISK-013 and RISK-102 stay accepted as worded, and readiness-018 F-038 and F-039 are carried to the building team. |
+| handoff/v020 | sha256:aa142bd19d386f02665cc6523dabeef3627a0031111901974a229aeba559cb0d | komy | product-owner,risk-owner | 2026-12-08T14:25:46Z | Approve v020 (Recommended) | user-turn:2026-12-08/Approve v020 (Recommended) | product-owner: packet v020 (Base-sha 5f8cca0, TASK-011 done) is the contract for TASK-012 and TASK-013, unchanged from v019, and this packet's own merges are the expected drift. risk-owner: RISK-013 and RISK-102 stay accepted as worded, and readiness-019 F-040 to F-043 are carried to the TASK-012 sitting. |
 
 ## Questions
 | ID | Class | Gate | Question | Answer-owner | Resolution-owner | Due | State | Answer | Receipt |
@@ -290,7 +291,7 @@ Current-handoff: v019
 | RISK-111 | risk-owner | accepted | komy | I approve handoff v015 sha256:f5785fde as product owner and risk owner. Accept RISK-110 and RISK-111 with the 51, 30, 0 and 0 pixel limits | user-turn:2026-12-04/I approve handoff v015 sha256:f5785fde as product owner and risk owner. Accept RISK-110 and RISK-111 with the 51, 30, 0 and 0 pixel limits | sha256:5beeca78e1ab554ec910c44123a58e118a4e142cd0323ca99639f89ef39613bf |
 
 ## Coverage
-Coverage: handoff v019 sha256:7afc72400e33d3b26b9d1e61313904a8c98f4df446f13e39ffa2cfbff8538e94: stage=handoff nodes=131 outcomes=1 requirements=63 verified=63 sliced=63 tasks=3
+Coverage: handoff v020 sha256:aa142bd19d386f02665cc6523dabeef3627a0031111901974a229aeba559cb0d: stage=handoff nodes=131 outcomes=1 requirements=63 verified=63 sliced=63 tasks=3
 
 ## Invalidations
 | When | From-gate | Impact | Invalidated | Reason | Human | Receipt |
@@ -475,3 +476,5 @@ Coverage: handoff v019 sha256:7afc72400e33d3b26b9d1e61313904a8c98f4df446f13e39ff
 | 2026-12-08T14:22:26Z | ready-with-accepted-risks | handoff-rejected | lead | execution rejected handoff/v019: S7 drift before TASK-012: main moved from 5c2df1c to 5f8cca0 by this packet's own TASK-011 merge (PR 21) only. Packet-only refresh of Base-sha needed. (route readiness-rework) |
 | 2026-12-08T14:22:27Z | handoff-rejected | readiness-rework | delivery-slicer | S7 drift before TASK-012: only TASK-011's own merge (PR 21, 5f8cca0), packet-only refresh |
 | 2026-12-08T14:23:35Z | readiness-rework | readiness-review | independent-challenger | handoff v020 frozen, packet-only drift refresh to 5f8cca0 (TASK-011's own merge) |
+| 2026-12-08T14:25:37Z | readiness-review | handoff-approval | human:komy (product-owner) | readiness-019 READY WITH ACCEPTED RISKS (F-040 to F-042 low, F-043 medium non-blocking, handled by the reviewed T-022 guide) |
+| 2026-12-08T14:25:46Z | handoff-approval | ready-with-accepted-risks | lead | handoff v020 approved by komy (product-owner,risk-owner) against sha256:aa142bd19d386f02665cc6523dabeef3627a0031111901974a229aeba559cb0d |

@@ -52,6 +52,8 @@ permission:
     "git -C /home/user/nakuru-poultry-platform show*": allow
     "git -C /home/user/nakuru-poultry-platform ls-files*": allow
     "git -C /home/user/nakuru-poultry-platform rev-parse*": allow
+    "bash -n /home/user/claude30/.agent-pipeline/logs/T-022/*": allow
+    "python3 -I -m py_compile /home/user/claude30/.agent-pipeline/logs/T-022/*": allow
     "sudo *": deny
     "rm -rf /*": deny
     "*>*": deny

@@ -10,12 +10,12 @@
 Initiative: I-001
 Title: Farm planner, blog and academy add-on for Kenyan poultry farmers
 Created: 2026-11-27T17:52:59Z
-Status: ready-with-accepted-risks
-Current-owner: lead
+Status: readiness-rework
+Current-owner: delivery-slicer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: handoff v019 approved by komy (product-owner,risk-owner) against sha256:7afc72400e33d3b26b9d1e61313904a8c98f4df446f13e39ffa2cfbff8538e94 → next: lead
+Latest-handoff: S7 drift before TASK-012: only TASK-011's own merge (PR 21, 5f8cca0), packet-only refresh → next: delivery-slicer
 
 ## Profile
 Profile: standard
@@ -108,7 +108,7 @@ Current-handoff: v019
 | handoff/v016 | handoff | v016 | sha256:5e9bb214efbb4bc3fb64021d66a36e2032febe392d40d5543ef388dab270c3e0 | withdrawn |
 | handoff/v017 | handoff | v017 | sha256:4e3d1e4a2c7861ac112bd670e2df5fe241fc3e7d431cf5262377efb9b3a2a0da | withdrawn |
 | handoff/v018 | handoff | v018 | sha256:7df0cc15388cb8a5a367e1dfba3d7ac469f33f4f447fbca4313e17162706f3e1 | withdrawn |
-| handoff/v019 | handoff | v019 | sha256:7afc72400e33d3b26b9d1e61313904a8c98f4df446f13e39ffa2cfbff8538e94 | approved |
+| handoff/v019 | handoff | v019 | sha256:7afc72400e33d3b26b9d1e61313904a8c98f4df446f13e39ffa2cfbff8538e94 | invalidated |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -321,6 +321,7 @@ Coverage: handoff v019 sha256:7afc72400e33d3b26b9d1e61313904a8c98f4df446f13e39ff
 | 2026-12-04T12:05:37Z | handoff/v013 | sha256:150dc20337abd8a671e192c77e44625c748126937c4dccab9d3813dac8cfb60a | rejected | route=readiness-rework; source=execution T-008 runs 2-3 against exported handoff v013 sha256:150dc20337abd8a671e192c77e44625c748126937c4dccab9d3813dac8cfb60a; reason=TASK-006 AC2 (VER-007) automated run failed at 320 and 768 px: the shared signed-in top bar/main menu overflows the screen on every back-office page (S4), and the content back-office written-items table puts Approve and preview links past the screen on phones; reader, front and sign-in pages fit; 1280 px passes all steps. Owner: find all then fix; menu: bottom menu on tablets too; article list: stack as cards on phones |
 | 2026-12-04T13:27:34Z | handoff/v015 | sha256:f5785fde0f49282fefcd7dd84debdb3ba6067577e0526c85a094480cf65b4fe1 | exported | commit=46620acbd1ea32567e1b857b360134f8952c4a5e |
 | 2026-12-08T00:52:08Z | handoff/v019 | sha256:7afc72400e33d3b26b9d1e61313904a8c98f4df446f13e39ffa2cfbff8538e94 | exported | commit=6346c8a1cdb9c03ded5f3b2bddc6c70c7ebc01cc |
+| 2026-12-08T14:22:26Z | handoff/v019 | sha256:7afc72400e33d3b26b9d1e61313904a8c98f4df446f13e39ffa2cfbff8538e94 | rejected | route=readiness-rework; source=execution T-022 (TASK-012), check-drift I-001 at 5f8cca0, handoff v019 export 6346c8a sha256:7afc72400e33d3b26b9d1e61313904a8c98f4df446f13e39ffa2cfbff8538e94; reason=S7 drift before TASK-012: main moved from 5c2df1c to 5f8cca0 by this packet's own TASK-011 merge (PR 21) only. Packet-only refresh of Base-sha needed. |
 
 ## Transition log
 | When | From | To | Owner | Evidence |
@@ -470,3 +471,5 @@ Coverage: handoff v019 sha256:7afc72400e33d3b26b9d1e61313904a8c98f4df446f13e39ff
 | 2026-12-08T00:48:39Z | readiness-rework | readiness-review | independent-challenger | handoff v019 frozen, answers readiness-017 F-034 to F-037 |
 | 2026-12-08T00:51:26Z | readiness-review | handoff-approval | human:komy (product-owner) | readiness-018 READY WITH ACCEPTED RISKS (F-038, F-039 low, non-blocking) |
 | 2026-12-08T00:52:06Z | handoff-approval | ready-with-accepted-risks | lead | handoff v019 approved by komy (product-owner,risk-owner) against sha256:7afc72400e33d3b26b9d1e61313904a8c98f4df446f13e39ffa2cfbff8538e94 |
+| 2026-12-08T14:22:26Z | ready-with-accepted-risks | handoff-rejected | lead | execution rejected handoff/v019: S7 drift before TASK-012: main moved from 5c2df1c to 5f8cca0 by this packet's own TASK-011 merge (PR 21) only. Packet-only refresh of Base-sha needed. (route readiness-rework) |
+| 2026-12-08T14:22:27Z | handoff-rejected | readiness-rework | delivery-slicer | S7 drift before TASK-012: only TASK-011's own merge (PR 21, 5f8cca0), packet-only refresh |

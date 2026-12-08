@@ -10,12 +10,12 @@
 Initiative: I-001
 Title: Farm planner, blog and academy add-on for Kenyan poultry farmers
 Created: 2026-11-27T17:52:59Z
-Status: readiness-review
-Current-owner: independent-challenger
+Status: ready-with-accepted-risks
+Current-owner: lead
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: handoff v023 frozen sha256:27cb336b7e10fb17bdf4ae1cd068e46fe6e7479a4e452c71b2ac74001e3e6b12, narrow test-rename exception for the F-047 fix, TASK-012 done (v022 failed the format check) → next: independent-challenger
+Latest-handoff: handoff v023 approved by komy (product-owner,risk-owner) against sha256:27cb336b7e10fb17bdf4ae1cd068e46fe6e7479a4e452c71b2ac74001e3e6b12 → next: lead
 
 ## Profile
 Profile: standard
@@ -56,7 +56,7 @@ Agent-toolkit-commit: 2db06e7f2ed25721f86de3aa95561f166d9c67c8
 Current-requirements: v017
 Current-design: v008
 Current-delivery: v005
-Current-handoff: v021
+Current-handoff: v023
 
 | Key | Type | Version | Hash | State |
 | --- | --- | --- | --- | --- |
@@ -112,7 +112,7 @@ Current-handoff: v021
 | handoff/v020 | handoff | v020 | sha256:aa142bd19d386f02665cc6523dabeef3627a0031111901974a229aeba559cb0d | invalidated |
 | handoff/v021 | handoff | v021 | sha256:7a2ab5feceb754bb8170b697b458da2ca091220118baf83ef6abe76bc43f9a57 | invalidated |
 | handoff/v022 | handoff | v022 | sha256:c02d30514fdc2385c0bf5093cf0cf78bd94854a9e416f0a7154990d64e1df6f9 | withdrawn |
-| handoff/v023 | handoff | v023 | sha256:27cb336b7e10fb17bdf4ae1cd068e46fe6e7479a4e452c71b2ac74001e3e6b12 | candidate |
+| handoff/v023 | handoff | v023 | sha256:27cb336b7e10fb17bdf4ae1cd068e46fe6e7479a4e452c71b2ac74001e3e6b12 | approved |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -143,6 +143,7 @@ Current-handoff: v021
 | handoff/v019 | sha256:7afc72400e33d3b26b9d1e61313904a8c98f4df446f13e39ffa2cfbff8538e94 | komy | product-owner,risk-owner | 2026-12-08T00:52:06Z | Approve v019 (Recommended) | user-turn:2026-12-08/Approve v019 (Recommended) | product-owner: packet v019 is the building team's contract for SLICE-002 (TASK-011 build, TASK-012 guided deployment and day-0 inventory, TASK-013 day-8 result), and a later change needs a packet refresh. risk-owner: RISK-013 and RISK-102 stay accepted as worded, and readiness-018 F-038 and F-039 are carried to the building team. |
 | handoff/v020 | sha256:aa142bd19d386f02665cc6523dabeef3627a0031111901974a229aeba559cb0d | komy | product-owner,risk-owner | 2026-12-08T14:25:46Z | Approve v020 (Recommended) | user-turn:2026-12-08/Approve v020 (Recommended) | product-owner: packet v020 (Base-sha 5f8cca0, TASK-011 done) is the contract for TASK-012 and TASK-013, unchanged from v019, and this packet's own merges are the expected drift. risk-owner: RISK-013 and RISK-102 stay accepted as worded, and readiness-019 F-040 to F-043 are carried to the TASK-012 sitting. |
 | handoff/v021 | sha256:7a2ab5feceb754bb8170b697b458da2ca091220118baf83ef6abe76bc43f9a57 | komy | product-owner,risk-owner | 2026-12-08T16:32:29Z | Approve v021 (Recommended) | user-turn:2026-12-08-approve-v021 | product-owner: TASK-012 sitting resumes on ead8dee with the before listings taken ahead of the redeploy, the duplicate-test fix follows after the sitting. risk-owner: RISK-013 and RISK-102 stay accepted as before |
+| handoff/v023 | sha256:27cb336b7e10fb17bdf4ae1cd068e46fe6e7479a4e452c71b2ac74001e3e6b12 | komy | product-owner,risk-owner | 2026-12-08T18:41:19Z | Approve v023 (Recommended) | user-turn:2026-12-08-approve-v023 | product-owner: the duplicate TASK-011 test is fixed under the narrow exception before TASK-013, F-052 is settled at the next drift refresh. risk-owner: RISK-013 and RISK-102 stay accepted as before |
 
 ## Questions
 | ID | Class | Gate | Question | Answer-owner | Resolution-owner | Due | State | Answer | Receipt |
@@ -295,7 +296,7 @@ Current-handoff: v021
 | RISK-111 | risk-owner | accepted | komy | I approve handoff v015 sha256:f5785fde as product owner and risk owner. Accept RISK-110 and RISK-111 with the 51, 30, 0 and 0 pixel limits | user-turn:2026-12-04/I approve handoff v015 sha256:f5785fde as product owner and risk owner. Accept RISK-110 and RISK-111 with the 51, 30, 0 and 0 pixel limits | sha256:5beeca78e1ab554ec910c44123a58e118a4e142cd0323ca99639f89ef39613bf |
 
 ## Coverage
-Coverage: handoff v021 sha256:7a2ab5feceb754bb8170b697b458da2ca091220118baf83ef6abe76bc43f9a57: stage=handoff nodes=131 outcomes=1 requirements=63 verified=63 sliced=63 tasks=3
+Coverage: handoff v023 sha256:27cb336b7e10fb17bdf4ae1cd068e46fe6e7479a4e452c71b2ac74001e3e6b12: stage=handoff nodes=131 outcomes=1 requirements=63 verified=63 sliced=63 tasks=3
 
 ## Invalidations
 | When | From-gate | Impact | Invalidated | Reason | Human | Receipt |
@@ -494,3 +495,5 @@ Coverage: handoff v021 sha256:7a2ab5feceb754bb8170b697b458da2ca091220118baf83ef6
 | 2026-12-08T18:36:10Z | ready-with-accepted-risks | handoff-rejected | lead | execution rejected handoff/v021: Owner chose to fix readiness-020 F-047 (tests/test_log_limits_deploy.py has two functions with the same name, so one TASK-011 test never runs) before TASK-013. Renaming it changes an existing test, which Prohibited-paths (1) forbids at Base-sha ead8dee (F-046). Packet needs an explicit exception for TASK-011 follow-up fixes (route readiness-rework) |
 | 2026-12-08T18:36:12Z | handoff-rejected | readiness-rework | delivery-slicer | packet-only: add an exception to Prohibited-paths (1) for TASK-011 follow-up fixes (rename the duplicate test, F-046 and F-047), no criterion change |
 | 2026-12-08T18:37:20Z | readiness-rework | readiness-review | independent-challenger | handoff v023 frozen sha256:27cb336b7e10fb17bdf4ae1cd068e46fe6e7479a4e452c71b2ac74001e3e6b12, narrow test-rename exception for the F-047 fix, TASK-012 done (v022 failed the format check) |
+| 2026-12-08T18:41:15Z | readiness-review | handoff-approval | human:komy (product-owner) | readiness-021 READY WITH ACCEPTED RISKS (F-052 medium carried to the drift refresh after the F-047 fix, F-053 to F-056 low) |
+| 2026-12-08T18:41:19Z | handoff-approval | ready-with-accepted-risks | lead | handoff v023 approved by komy (product-owner,risk-owner) against sha256:27cb336b7e10fb17bdf4ae1cd068e46fe6e7479a4e452c71b2ac74001e3e6b12 |

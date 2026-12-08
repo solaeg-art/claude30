@@ -10,12 +10,12 @@
 Initiative: I-001
 Title: Farm planner, blog and academy add-on for Kenyan poultry farmers
 Created: 2026-11-27T17:52:59Z
-Status: ready-with-accepted-risks
-Current-owner: lead
+Status: slicing
+Current-owner: delivery-slicer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: handoff v015 approved by komy (product-owner,risk-owner) against sha256:f5785fde0f49282fefcd7dd84debdb3ba6067577e0526c85a094480cf65b4fe1 → next: lead
+Latest-handoff: gate 5 reopened by komy: SLICE-001 is built and merged (T-001 to T-010). Owner moves the Now slice to SLICE-002 (logs forget readers' internet addresses within 7 days), which I-002 TASK-010 needs first.; invalidated: delivery/v004 handoff/v015 → next: delivery-slicer
 
 ## Profile
 Profile: standard
@@ -102,8 +102,8 @@ Current-handoff: v015
 | design/v006 | design | v006 | sha256:349a7e22b6301daa4a4203edf6101ac00d2e160515dda861a1f553f6eda30488 | withdrawn |
 | design/v007 | design | v007 | sha256:8fe4046a1a9e660348cde9f9a6ce910fdd8c08d70de733ba1ced85e2c1adc0cb | withdrawn |
 | design/v008 | design | v008 | sha256:e8fba84262f885d8de1bd919b65b6e6f5336dc189c9cc12712c932f405a5ad03 | approved |
-| delivery/v004 | delivery | v004 | sha256:701c8af45d4460d3d69c7fb3fd3848c01d42a5e7ba24db3b1e5470d328424d21 | approved |
-| handoff/v015 | handoff | v015 | sha256:f5785fde0f49282fefcd7dd84debdb3ba6067577e0526c85a094480cf65b4fe1 | approved |
+| delivery/v004 | delivery | v004 | sha256:701c8af45d4460d3d69c7fb3fd3848c01d42a5e7ba24db3b1e5470d328424d21 | invalidated |
+| handoff/v015 | handoff | v015 | sha256:f5785fde0f49282fefcd7dd84debdb3ba6067577e0526c85a094480cf65b4fe1 | invalidated |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -286,6 +286,7 @@ Coverage: handoff v015 sha256:f5785fde0f49282fefcd7dd84debdb3ba6067577e0526c85a0
 | 2026-12-04T08:45:51Z | 5 | SLICE-001,SLICE-003,SLICE-006,SLICE-007,SLICE-009 | delivery/v001 handoff/v010 | Bookkeeping only (readiness-011 F-023): link new gate-6 RISK-201 (accepted cosmetic two-line Sign in at 421-427 and 860-870px) from SLICE-001 and record Not-applicable on SLICE-003, -006, -007, -009 so the residual can be accepted by id; no other map change | komy | user-turn:2026-12-04/Yes, update the map (Recommended) |
 | 2026-12-04T09:51:55Z | 2 | NFR-002,VER-007 | requirements/v011 design/v003 delivery/v002 handoff/v012 | Owner dropped the tablet publishing promise; replace NFR-002 with a works-in-any-normal-web-browser promise (phone, tablet or computer) with no device-specific hand test | komy | user-turn:2026-12-04/Drop the tablet promise; Works on any device; Yes, reopen the requirements |
 | 2026-12-04T12:14:54Z | 2 | CON-001,NFR-002,VER-007 | requirements/v013 design/v005 delivery/v003 handoff/v013 | readiness-014 F-024: the small-screen fix (TASK-009, owner Q-085) changes the shared signed-in top bar and menu on every signed-in page, beyond CON-001's exceptions; owner chose to add an explicit CON-001 exception so pages fit phones and tablets | komy | user-turn:2026-12-04/Menu scope: Change the rule properly (Recommended) |
+| 2026-12-08T00:24:27Z | 5 | SLICE-001,SLICE-002 | delivery/v004 handoff/v015 | SLICE-001 is built and merged (T-001 to T-010). Owner moves the Now slice to SLICE-002 (logs forget readers' internet addresses within 7 days), which I-002 TASK-010 needs first. | komy | user-turn:2026-12-08/Yes, reopen for SLICE-002 (Recommended) |
 
 ## Execution handoff receipts
 | When | Key | Hash | Event | Detail |
@@ -447,3 +448,4 @@ Coverage: handoff v015 sha256:f5785fde0f49282fefcd7dd84debdb3ba6067577e0526c85a0
 | 2026-12-04T13:22:27Z | slicing | readiness-review | independent-challenger | handoff v015 frozen sha256:f5785fde0f49282fefcd7dd84debdb3ba6067577e0526c85a094480cf65b4fe1 against delivery v004 (TASK-009 top bar/menu, TASK-010 phone cards; F-024 route (a)) |
 | 2026-12-04T13:25:22Z | readiness-review | handoff-approval | human:komy (product-owner) | reviews/readiness-015.md READY WITH ACCEPTED RISKS (F-024 fixed; F-025 medium: receipt text for RISK-110/111 shortened, komy's own message did contain the Accept words, to be restated at handoff approval; F-026 low carried to execution: TASK-010 not done until AC4 passes on a build with both tasks) |
 | 2026-12-04T13:27:32Z | handoff-approval | ready-with-accepted-risks | lead | handoff v015 approved by komy (product-owner,risk-owner) against sha256:f5785fde0f49282fefcd7dd84debdb3ba6067577e0526c85a094480cf65b4fe1 |
+| 2026-12-08T00:24:27Z | ready-with-accepted-risks | slicing | delivery-slicer | gate 5 reopened by komy: SLICE-001 is built and merged (T-001 to T-010). Owner moves the Now slice to SLICE-002 (logs forget readers' internet addresses within 7 days), which I-002 TASK-010 needs first.; invalidated: delivery/v004 handoff/v015 |

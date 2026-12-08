@@ -10,12 +10,12 @@
 Initiative: I-001
 Title: Farm planner, blog and academy add-on for Kenyan poultry farmers
 Created: 2026-11-27T17:52:59Z
-Status: readiness-rework
-Current-owner: delivery-slicer
+Status: readiness-review
+Current-owner: independent-challenger
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: S7 drift before TASK-012: only TASK-011's own merge (PR 21, 5f8cca0), packet-only refresh → next: delivery-slicer
+Latest-handoff: handoff v020 frozen, packet-only drift refresh to 5f8cca0 (TASK-011's own merge) → next: independent-challenger
 
 ## Profile
 Profile: standard
@@ -34,7 +34,7 @@ Policy-config-digest: sha256:70a1e411db96cd0912988eca4ddba1a4a3ce7e0ae677c6eb0ef
 
 ## Repository
 Execution-repository: /home/user/nakuru-poultry-platform
-Base-sha: 5c2df1c33439b992c7eb8421dfcf0308b7bd21fc
+Base-sha: 5f8cca0712258096e496c0046a69db7067c165e4
 Agent-toolkit-version: v1.0.2
 Agent-toolkit-commit: 2db06e7f2ed25721f86de3aa95561f166d9c67c8
 
@@ -109,6 +109,7 @@ Current-handoff: v019
 | handoff/v017 | handoff | v017 | sha256:4e3d1e4a2c7861ac112bd670e2df5fe241fc3e7d431cf5262377efb9b3a2a0da | withdrawn |
 | handoff/v018 | handoff | v018 | sha256:7df0cc15388cb8a5a367e1dfba3d7ac469f33f4f447fbca4313e17162706f3e1 | withdrawn |
 | handoff/v019 | handoff | v019 | sha256:7afc72400e33d3b26b9d1e61313904a8c98f4df446f13e39ffa2cfbff8538e94 | invalidated |
+| handoff/v020 | handoff | v020 | sha256:aa142bd19d386f02665cc6523dabeef3627a0031111901974a229aeba559cb0d | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -473,3 +474,4 @@ Coverage: handoff v019 sha256:7afc72400e33d3b26b9d1e61313904a8c98f4df446f13e39ff
 | 2026-12-08T00:52:06Z | handoff-approval | ready-with-accepted-risks | lead | handoff v019 approved by komy (product-owner,risk-owner) against sha256:7afc72400e33d3b26b9d1e61313904a8c98f4df446f13e39ffa2cfbff8538e94 |
 | 2026-12-08T14:22:26Z | ready-with-accepted-risks | handoff-rejected | lead | execution rejected handoff/v019: S7 drift before TASK-012: main moved from 5c2df1c to 5f8cca0 by this packet's own TASK-011 merge (PR 21) only. Packet-only refresh of Base-sha needed. (route readiness-rework) |
 | 2026-12-08T14:22:27Z | handoff-rejected | readiness-rework | delivery-slicer | S7 drift before TASK-012: only TASK-011's own merge (PR 21, 5f8cca0), packet-only refresh |
+| 2026-12-08T14:23:35Z | readiness-rework | readiness-review | independent-challenger | handoff v020 frozen, packet-only drift refresh to 5f8cca0 (TASK-011's own merge) |

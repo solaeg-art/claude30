@@ -320,6 +320,7 @@ Coverage: handoff v019 sha256:7afc72400e33d3b26b9d1e61313904a8c98f4df446f13e39ff
 | 2026-12-04T11:25:05Z | handoff/v013 | sha256:150dc20337abd8a671e192c77e44625c748126937c4dccab9d3813dac8cfb60a | exported | commit=627329a6e4f5ff095db6aa0a278e75c9d903f6a2 |
 | 2026-12-04T12:05:37Z | handoff/v013 | sha256:150dc20337abd8a671e192c77e44625c748126937c4dccab9d3813dac8cfb60a | rejected | route=readiness-rework; source=execution T-008 runs 2-3 against exported handoff v013 sha256:150dc20337abd8a671e192c77e44625c748126937c4dccab9d3813dac8cfb60a; reason=TASK-006 AC2 (VER-007) automated run failed at 320 and 768 px: the shared signed-in top bar/main menu overflows the screen on every back-office page (S4), and the content back-office written-items table puts Approve and preview links past the screen on phones; reader, front and sign-in pages fit; 1280 px passes all steps. Owner: find all then fix; menu: bottom menu on tablets too; article list: stack as cards on phones |
 | 2026-12-04T13:27:34Z | handoff/v015 | sha256:f5785fde0f49282fefcd7dd84debdb3ba6067577e0526c85a094480cf65b4fe1 | exported | commit=46620acbd1ea32567e1b857b360134f8952c4a5e |
+| 2026-12-08T00:52:08Z | handoff/v019 | sha256:7afc72400e33d3b26b9d1e61313904a8c98f4df446f13e39ffa2cfbff8538e94 | exported | commit=6346c8a1cdb9c03ded5f3b2bddc6c70c7ebc01cc |
 
 ## Transition log
 | When | From | To | Owner | Evidence |

@@ -10,12 +10,12 @@
 Initiative: I-001
 Title: Farm planner, blog and academy add-on for Kenyan poultry farmers
 Created: 2026-11-27T17:52:59Z
-Status: readiness-rework
-Current-owner: delivery-slicer
+Status: readiness-review
+Current-owner: independent-challenger
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: readiness-016 NOT READY: F-027 (high), F-028 to F-031 (medium), F-032, F-033 (low) → next: delivery-slicer
+Latest-handoff: handoff v018 frozen, answers readiness-016 F-027 to F-033 → next: independent-challenger
 
 ## Profile
 Profile: standard
@@ -106,7 +106,8 @@ Current-handoff: v015
 | handoff/v015 | handoff | v015 | sha256:f5785fde0f49282fefcd7dd84debdb3ba6067577e0526c85a094480cf65b4fe1 | invalidated |
 | delivery/v005 | delivery | v005 | sha256:3b477e3527cf9e52c6954b5dad6cc78b1218119e09bfae35eabc6c154563f5c5 | approved |
 | handoff/v016 | handoff | v016 | sha256:5e9bb214efbb4bc3fb64021d66a36e2032febe392d40d5543ef388dab270c3e0 | withdrawn |
-| handoff/v017 | handoff | v017 | sha256:4e3d1e4a2c7861ac112bd670e2df5fe241fc3e7d431cf5262377efb9b3a2a0da | candidate |
+| handoff/v017 | handoff | v017 | sha256:4e3d1e4a2c7861ac112bd670e2df5fe241fc3e7d431cf5262377efb9b3a2a0da | withdrawn |
+| handoff/v018 | handoff | v018 | sha256:7df0cc15388cb8a5a367e1dfba3d7ac469f33f4f447fbca4313e17162706f3e1 | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -460,3 +461,4 @@ Coverage: delivery v005 sha256:3b477e3527cf9e52c6954b5dad6cc78b1218119e09bfae35e
 | 2026-12-08T00:31:11Z | delivery-approval | slicing | delivery-slicer | delivery v005 approved by komy (product-owner,delivery-rep) against sha256:3b477e3527cf9e52c6954b5dad6cc78b1218119e09bfae35eabc6c154563f5c5; draft the Now-slice handoff packet |
 | 2026-12-08T00:37:10Z | slicing | readiness-review | independent-challenger | handoff v017 frozen for SLICE-002, 3 tasks, Base-sha 5c2df1c |
 | 2026-12-08T00:39:53Z | readiness-review | readiness-rework | delivery-slicer | readiness-016 NOT READY: F-027 (high), F-028 to F-031 (medium), F-032, F-033 (low) |
+| 2026-12-08T00:42:59Z | readiness-rework | readiness-review | independent-challenger | handoff v018 frozen, answers readiness-016 F-027 to F-033 |

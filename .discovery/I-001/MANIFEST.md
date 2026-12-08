@@ -10,12 +10,12 @@
 Initiative: I-001
 Title: Farm planner, blog and academy add-on for Kenyan poultry farmers
 Created: 2026-11-27T17:52:59Z
-Status: readiness-review
-Current-owner: independent-challenger
+Status: ready-with-accepted-risks
+Current-owner: lead
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: handoff v024 frozen sha256:4c1961c569309f66426476af8e41f3869bd13ec7ced8495bb4f9ccadb6832544, packet-only drift refresh to 3d1aca6, F-052 rule proposed for komy → next: independent-challenger
+Latest-handoff: handoff v024 approved by komy (product-owner,risk-owner,data-owner) against sha256:4c1961c569309f66426476af8e41f3869bd13ec7ced8495bb4f9ccadb6832544 → next: lead
 
 ## Profile
 Profile: standard
@@ -56,7 +56,7 @@ Agent-toolkit-commit: 2db06e7f2ed25721f86de3aa95561f166d9c67c8
 Current-requirements: v017
 Current-design: v008
 Current-delivery: v005
-Current-handoff: v023
+Current-handoff: v024
 
 | Key | Type | Version | Hash | State |
 | --- | --- | --- | --- | --- |
@@ -113,7 +113,7 @@ Current-handoff: v023
 | handoff/v021 | handoff | v021 | sha256:7a2ab5feceb754bb8170b697b458da2ca091220118baf83ef6abe76bc43f9a57 | invalidated |
 | handoff/v022 | handoff | v022 | sha256:c02d30514fdc2385c0bf5093cf0cf78bd94854a9e416f0a7154990d64e1df6f9 | withdrawn |
 | handoff/v023 | handoff | v023 | sha256:27cb336b7e10fb17bdf4ae1cd068e46fe6e7479a4e452c71b2ac74001e3e6b12 | invalidated |
-| handoff/v024 | handoff | v024 | sha256:4c1961c569309f66426476af8e41f3869bd13ec7ced8495bb4f9ccadb6832544 | candidate |
+| handoff/v024 | handoff | v024 | sha256:4c1961c569309f66426476af8e41f3869bd13ec7ced8495bb4f9ccadb6832544 | approved |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -145,6 +145,7 @@ Current-handoff: v023
 | handoff/v020 | sha256:aa142bd19d386f02665cc6523dabeef3627a0031111901974a229aeba559cb0d | komy | product-owner,risk-owner | 2026-12-08T14:25:46Z | Approve v020 (Recommended) | user-turn:2026-12-08/Approve v020 (Recommended) | product-owner: packet v020 (Base-sha 5f8cca0, TASK-011 done) is the contract for TASK-012 and TASK-013, unchanged from v019, and this packet's own merges are the expected drift. risk-owner: RISK-013 and RISK-102 stay accepted as worded, and readiness-019 F-040 to F-043 are carried to the TASK-012 sitting. |
 | handoff/v021 | sha256:7a2ab5feceb754bb8170b697b458da2ca091220118baf83ef6abe76bc43f9a57 | komy | product-owner,risk-owner | 2026-12-08T16:32:29Z | Approve v021 (Recommended) | user-turn:2026-12-08-approve-v021 | product-owner: TASK-012 sitting resumes on ead8dee with the before listings taken ahead of the redeploy, the duplicate-test fix follows after the sitting. risk-owner: RISK-013 and RISK-102 stay accepted as before |
 | handoff/v023 | sha256:27cb336b7e10fb17bdf4ae1cd068e46fe6e7479a4e452c71b2ac74001e3e6b12 | komy | product-owner,risk-owner | 2026-12-08T18:41:19Z | Approve v023 (Recommended) | user-turn:2026-12-08-approve-v023 | product-owner: the duplicate TASK-011 test is fixed under the narrow exception before TASK-013, F-052 is settled at the next drift refresh. risk-owner: RISK-013 and RISK-102 stay accepted as before |
+| handoff/v024 | sha256:4c1961c569309f66426476af8e41f3869bd13ec7ced8495bb4f9ccadb6832544 | komy | product-owner,risk-owner,data-owner | 2026-12-08T19:27:47Z | Approve v024 and the rule (Recommended). The day-8 sender-address search is recorded as not applicable, not captured at day 0, and the made-up markers and the 8-day age check decide the result | user-turn:2026-12-08-approve-v024 | product-owner: TASK-013 runs on 3d1aca6 around 2026-12-16. risk-owner: RISK-013 and RISK-102 stay accepted as before. data-owner: the F-052 rule holds for TASK-013, the sender part is not applicable because no sender address was captured at day 0 |
 
 ## Questions
 | ID | Class | Gate | Question | Answer-owner | Resolution-owner | Due | State | Answer | Receipt |
@@ -297,7 +298,7 @@ Current-handoff: v023
 | RISK-111 | risk-owner | accepted | komy | I approve handoff v015 sha256:f5785fde as product owner and risk owner. Accept RISK-110 and RISK-111 with the 51, 30, 0 and 0 pixel limits | user-turn:2026-12-04/I approve handoff v015 sha256:f5785fde as product owner and risk owner. Accept RISK-110 and RISK-111 with the 51, 30, 0 and 0 pixel limits | sha256:5beeca78e1ab554ec910c44123a58e118a4e142cd0323ca99639f89ef39613bf |
 
 ## Coverage
-Coverage: handoff v023 sha256:27cb336b7e10fb17bdf4ae1cd068e46fe6e7479a4e452c71b2ac74001e3e6b12: stage=handoff nodes=131 outcomes=1 requirements=63 verified=63 sliced=63 tasks=3
+Coverage: handoff v024 sha256:4c1961c569309f66426476af8e41f3869bd13ec7ced8495bb4f9ccadb6832544: stage=handoff nodes=131 outcomes=1 requirements=63 verified=63 sliced=63 tasks=3
 
 ## Invalidations
 | When | From-gate | Impact | Invalidated | Reason | Human | Receipt |
@@ -503,3 +504,5 @@ Coverage: handoff v023 sha256:27cb336b7e10fb17bdf4ae1cd068e46fe6e7479a4e452c71b2
 | 2026-12-08T19:09:05Z | ready-with-accepted-risks | handoff-rejected | lead | execution rejected handoff/v023: S7 drift after the planned F-047 fix: main moved from ead8dee to 3d1aca6 (kenya-poultry pull request 23, T-024, tests/test_log_limits_deploy.py only). Also settle readiness-021 F-052 (sender address not captured at day 0) before TASK-013 (route readiness-rework) |
 | 2026-12-08T19:09:06Z | handoff-rejected | readiness-rework | delivery-slicer | packet-only drift (T-024 test-only fix, pull request 23) plus F-052 rule for the uncaptured sender address |
 | 2026-12-08T19:10:58Z | readiness-rework | readiness-review | independent-challenger | handoff v024 frozen sha256:4c1961c569309f66426476af8e41f3869bd13ec7ced8495bb4f9ccadb6832544, packet-only drift refresh to 3d1aca6, F-052 rule proposed for komy |
+| 2026-12-08T19:27:44Z | readiness-review | handoff-approval | human:komy (product-owner) | readiness-022 READY WITH ACCEPTED RISKS (F-057 medium, the F-052 rule decided by komy as data-owner with this approval, F-058 and F-059 low) |
+| 2026-12-08T19:27:47Z | handoff-approval | ready-with-accepted-risks | lead | handoff v024 approved by komy (product-owner,risk-owner,data-owner) against sha256:4c1961c569309f66426476af8e41f3869bd13ec7ced8495bb4f9ccadb6832544 |

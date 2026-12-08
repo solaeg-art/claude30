@@ -10,12 +10,12 @@
 Initiative: I-001
 Title: Farm planner, blog and academy add-on for Kenyan poultry farmers
 Created: 2026-11-27T17:52:59Z
-Status: readiness-review
-Current-owner: independent-challenger
+Status: readiness-rework
+Current-owner: delivery-slicer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: handoff v018 frozen, answers readiness-016 F-027 to F-033 → next: independent-challenger
+Latest-handoff: readiness-017 NOT READY: F-034 (high), F-035 answered by komy Q-094, F-036 answered by komy accepting RISK-102, F-037 (low) → next: delivery-slicer
 
 ## Profile
 Profile: standard
@@ -232,6 +232,7 @@ Current-handoff: v015
 | Q-091 | non-blocking | 6 | Which version does the internet test server run now? On 2026-12-05 it was put back to caa931d (before the Learn pages). If it now shows the Learn link on its front page without SLICE-002's log deletion, that breaks Q-080 a, and the data-owner decides what to do. | data-owner | lead | before the SLICE-002 packet is approved | answered | Yes, Learn shows: the internet test server already shows the Learn link, without SLICE-002's log deletion | komy; user-turn:2026-12-08/Yes, Learn shows |
 | Q-092 | non-blocking | 6 | Until SLICE-002 is deployed, the internet test server shows the Learn pages without the 7-day log deletion (Q-091). Put it back to the version before Learn, or leave it and accept that readers' addresses may stay in its logs past 7 days until SLICE-002 is deployed? | data-owner | lead | now | answered | Leave it, accept for now (Recommended). It is a test copy with a made-up-data notice and few visitors. Addresses may stay in its logs past 7 days until SLICE-002 is deployed, which is done as early as possible. | komy; user-turn:2026-12-08/Leave it, accept for now (Recommended) |
 | Q-093 | non-blocking | 6 | Does the internet test server update itself from GitHub main, or was it updated by hand after 2026-12-05? komy answered Not sure (user-turn:2026-12-08, Not sure). To be checked at the next guided server sitting, because a self-updating copy takes every merge to main, including the planner code with its switch off. | data-owner | lead | next guided server sitting | open | — | none |
+| Q-094 | blocking | 6 | ADR-005 says any text log files are rotated daily keeping 5. Does the daily rotation cover only the logs that can hold visitor addresses (journal, container logs, syslog, kern.log, ufw.log, messages), leaving other system logs such as auth.log on the server's own settings, or every text log? | architect | lead | before handoff approval | answered | Only logs with visitor addresses (Recommended) | komy; user-turn:2026-12-08/Only logs with visitor addresses (Recommended) |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |
@@ -262,7 +263,7 @@ Current-handoff: v015
 | RISK-010 | risk-owner | accepted | komy | I approve requirements v011 sha256:859793a8. Accept RISK-005, RISK-007, RISK-010, RISK-019 | user-turn:2026-11-28/I approve requirements v011 sha256:859793a8. Accept RISK-005, RISK-007, RISK-010, RISK-019 | sha256:ff5b36329512267cb40a482829c249e304731edb1707a28d7273250f0f7b6bf5 |
 | RISK-019 | risk-owner | accepted | komy | Accept RISK-019 as worded in requirements v013 | user-turn:2026-12-04/Accept RISK-019 as worded in requirements v013 | sha256:d183ccb2a8b8e7c9aaa4623167e7657a6269072576856239c6ac47a2e73e484a |
 | RISK-101 | risk-owner | accepted | komy | I approve design v008 sha256:e8fba842. Accept RISK-101, RISK-102, RISK-103, RISK-104, RISK-105, RISK-108, RISK-109, RISK-110, RISK-111 | user-turn:2026-12-04/I approve design v008 sha256:e8fba842 | sha256:b732f4793f5cca1f3bcad178e75c5157f56b1f720442cd01c01f90b5447bfda5 |
-| RISK-102 | risk-owner | accepted | komy | I approve design v008 sha256:e8fba842. Accept RISK-101, RISK-102, RISK-103, RISK-104, RISK-105, RISK-108, RISK-109, RISK-110, RISK-111 | user-turn:2026-12-04/I approve design v008 sha256:e8fba842 | sha256:4e5b40e801231444da657b390409148bbb865ad8c3031541fb229193c37c6193 |
+| RISK-102 | risk-owner | accepted | komy | Accept RISK-102 | user-turn:2026-12-08/Accept RISK-102 | sha256:4e5b40e801231444da657b390409148bbb865ad8c3031541fb229193c37c6193 |
 | RISK-103 | risk-owner | accepted | komy | I approve design v008 sha256:e8fba842. Accept RISK-101, RISK-102, RISK-103, RISK-104, RISK-105, RISK-108, RISK-109, RISK-110, RISK-111 | user-turn:2026-12-04/I approve design v008 sha256:e8fba842 | sha256:e2bbf642d06bc49df327031f07b2d45cbbbdfdda7558062452b287a542e0446b |
 | RISK-104 | risk-owner | accepted | komy | I approve design v008 sha256:e8fba842. Accept RISK-101, RISK-102, RISK-103, RISK-104, RISK-105, RISK-108, RISK-109, RISK-110, RISK-111 | user-turn:2026-12-04/I approve design v008 sha256:e8fba842 | sha256:d5de05e3ad58a4c05d9cb659436896b2eaef7e142a6b8aa7acf6b7e1a945679e |
 | RISK-105 | risk-owner | accepted | komy | I approve design v008 sha256:e8fba842. Accept RISK-101, RISK-102, RISK-103, RISK-104, RISK-105, RISK-108, RISK-109, RISK-110, RISK-111 | user-turn:2026-12-04/I approve design v008 sha256:e8fba842 | sha256:4fc0974d2ab4879f241907aeef9b459ca50d3eeb5ac494bdc3e618c05b5df7af |
@@ -462,3 +463,4 @@ Coverage: delivery v005 sha256:3b477e3527cf9e52c6954b5dad6cc78b1218119e09bfae35e
 | 2026-12-08T00:37:10Z | slicing | readiness-review | independent-challenger | handoff v017 frozen for SLICE-002, 3 tasks, Base-sha 5c2df1c |
 | 2026-12-08T00:39:53Z | readiness-review | readiness-rework | delivery-slicer | readiness-016 NOT READY: F-027 (high), F-028 to F-031 (medium), F-032, F-033 (low) |
 | 2026-12-08T00:42:59Z | readiness-rework | readiness-review | independent-challenger | handoff v018 frozen, answers readiness-016 F-027 to F-033 |
+| 2026-12-08T00:47:05Z | readiness-review | readiness-rework | delivery-slicer | readiness-017 NOT READY: F-034 (high), F-035 answered by komy Q-094, F-036 answered by komy accepting RISK-102, F-037 (low) |

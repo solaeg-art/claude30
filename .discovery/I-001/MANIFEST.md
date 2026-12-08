@@ -15,7 +15,7 @@ Current-owner: lead
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: handoff v015 approved by komy (product-owner,risk-owner) against sha256:f5785fde0f49282fefcd7dd84debdb3ba6067577e0526c85a094480cf65b4fe1 → next: lead
+Latest-handoff: handoff v021 approved by komy (product-owner,risk-owner) against sha256:7a2ab5feceb754bb8170b697b458da2ca091220118baf83ef6abe76bc43f9a57 → next: lead
 
 ## Profile
 Profile: standard
@@ -34,7 +34,7 @@ Policy-config-digest: sha256:70a1e411db96cd0912988eca4ddba1a4a3ce7e0ae677c6eb0ef
 
 ## Repository
 Execution-repository: /home/user/nakuru-poultry-platform
-Base-sha: 0fcc222af75387d04d05afa60416f5526815fe63
+Base-sha: ead8dee2399bec3b2f54e8ddb97a2b842336e3f1
 Agent-toolkit-version: v1.0.2
 Agent-toolkit-commit: 2db06e7f2ed25721f86de3aa95561f166d9c67c8
 
@@ -55,8 +55,8 @@ Agent-toolkit-commit: 2db06e7f2ed25721f86de3aa95561f166d9c67c8
 ## Baselines
 Current-requirements: v017
 Current-design: v008
-Current-delivery: v004
-Current-handoff: v015
+Current-delivery: v005
+Current-handoff: v021
 
 | Key | Type | Version | Hash | State |
 | --- | --- | --- | --- | --- |
@@ -102,8 +102,15 @@ Current-handoff: v015
 | design/v006 | design | v006 | sha256:349a7e22b6301daa4a4203edf6101ac00d2e160515dda861a1f553f6eda30488 | withdrawn |
 | design/v007 | design | v007 | sha256:8fe4046a1a9e660348cde9f9a6ce910fdd8c08d70de733ba1ced85e2c1adc0cb | withdrawn |
 | design/v008 | design | v008 | sha256:e8fba84262f885d8de1bd919b65b6e6f5336dc189c9cc12712c932f405a5ad03 | approved |
-| delivery/v004 | delivery | v004 | sha256:701c8af45d4460d3d69c7fb3fd3848c01d42a5e7ba24db3b1e5470d328424d21 | approved |
-| handoff/v015 | handoff | v015 | sha256:f5785fde0f49282fefcd7dd84debdb3ba6067577e0526c85a094480cf65b4fe1 | approved |
+| delivery/v004 | delivery | v004 | sha256:701c8af45d4460d3d69c7fb3fd3848c01d42a5e7ba24db3b1e5470d328424d21 | invalidated |
+| handoff/v015 | handoff | v015 | sha256:f5785fde0f49282fefcd7dd84debdb3ba6067577e0526c85a094480cf65b4fe1 | invalidated |
+| delivery/v005 | delivery | v005 | sha256:3b477e3527cf9e52c6954b5dad6cc78b1218119e09bfae35eabc6c154563f5c5 | approved |
+| handoff/v016 | handoff | v016 | sha256:5e9bb214efbb4bc3fb64021d66a36e2032febe392d40d5543ef388dab270c3e0 | withdrawn |
+| handoff/v017 | handoff | v017 | sha256:4e3d1e4a2c7861ac112bd670e2df5fe241fc3e7d431cf5262377efb9b3a2a0da | withdrawn |
+| handoff/v018 | handoff | v018 | sha256:7df0cc15388cb8a5a367e1dfba3d7ac469f33f4f447fbca4313e17162706f3e1 | withdrawn |
+| handoff/v019 | handoff | v019 | sha256:7afc72400e33d3b26b9d1e61313904a8c98f4df446f13e39ffa2cfbff8538e94 | invalidated |
+| handoff/v020 | handoff | v020 | sha256:aa142bd19d386f02665cc6523dabeef3627a0031111901974a229aeba559cb0d | invalidated |
+| handoff/v021 | handoff | v021 | sha256:7a2ab5feceb754bb8170b697b458da2ca091220118baf83ef6abe76bc43f9a57 | approved |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -130,6 +137,10 @@ Current-handoff: v015
 | design/v008 | sha256:e8fba84262f885d8de1bd919b65b6e6f5336dc189c9cc12712c932f405a5ad03 | komy | architect,risk-owner | 2026-12-04T13:13:24Z | I approve design v008 sha256:e8fba842. Accept RISK-101, RISK-102, RISK-103, RISK-104, RISK-105, RISK-108, RISK-109, RISK-110, RISK-111 | user-turn:2026-12-04/I approve design v008 sha256:e8fba842 | architect: design v008 becomes the fixed design baseline (ADR-014 top bar/menu, switch-over width at least ~1143 px with a scrollbar and at most 1280, labels on one line); delivery slicing restarts against it; changes remain reversible by a new design version, and any later design change invalidates delivery and handoff built on v008; risk-owner: RISK-101..105, 108..111 accepted as residual (incl. RISK-110 unsampled page, RISK-111 wide-screen overhang ~51/30 px with a build stop if larger); a change to any accepted risk's wording needs re-acceptance |
 | delivery/v004 | sha256:701c8af45d4460d3d69c7fb3fd3848c01d42a5e7ba24db3b1e5470d328424d21 | komy | product-owner,delivery-rep | 2026-12-04T13:17:43Z | I approve delivery v004 sha256:701c8af4 as product owner and delivery representative. The plan is doable | user-turn:2026-12-04/I approve delivery v004 sha256:701c8af4 as product owner and delivery representative. The plan is doable | product-owner: delivery v004 (SLICE-001 now includes the small-screen top bar/menu task before the T-008 AC2 re-run; exact overhang limits 51/30/0 px with stop to product-owner; later slices unchanged) becomes the base for the execution packet; a later change invalidates the packet; delivery-rep: the plan is doable |
 | handoff/v015 | sha256:f5785fde0f49282fefcd7dd84debdb3ba6067577e0526c85a094480cf65b4fe1 | komy | product-owner,risk-owner | 2026-12-04T13:27:32Z | I approve handoff v015 sha256:f5785fde as product owner and risk owner. Accept RISK-110 and RISK-111 with the 51, 30, 0 and 0 pixel limits | user-turn:2026-12-04/I approve handoff v015 sha256:f5785fde as product owner and risk owner. Accept RISK-110 and RISK-111 with the 51, 30, 0 and 0 pixel limits | product-owner: handoff v015 (SLICE-001; TASK-009 top bar/menu per ADR-014, TASK-010 phone cards, then T-008 AC2 re-run; exact overhang limits komy 51, helper 30, supplier 0, pickup 0 px with stop to product-owner) is released to the building team; a later change invalidates it; risk-owner: proceeds with residual risks RISK-001, 002, 003, 006, 007, 008, 015, 109, 110, 111, 201 accepted (RISK-110 and RISK-111 restated in komy's own words, readiness-015 F-025) |
+| delivery/v005 | sha256:3b477e3527cf9e52c6954b5dad6cc78b1218119e09bfae35eabc6c154563f5c5 | komy | product-owner,delivery-rep | 2026-12-08T00:31:11Z | Approve v005 (Recommended) | user-turn:2026-12-08/Approve v005 (Recommended) | product-owner: SLICE-002 (logs forget readers' internet addresses within 7 days) is the Now slice and SLICE-001 is recorded done, order and outcomes unchanged, and a later change would redo the SLICE-002 packet. delivery-rep: feasible, including SPIKE-003's 8-day quiet-copy test, estimates stay with the building team. |
+| handoff/v019 | sha256:7afc72400e33d3b26b9d1e61313904a8c98f4df446f13e39ffa2cfbff8538e94 | komy | product-owner,risk-owner | 2026-12-08T00:52:06Z | Approve v019 (Recommended) | user-turn:2026-12-08/Approve v019 (Recommended) | product-owner: packet v019 is the building team's contract for SLICE-002 (TASK-011 build, TASK-012 guided deployment and day-0 inventory, TASK-013 day-8 result), and a later change needs a packet refresh. risk-owner: RISK-013 and RISK-102 stay accepted as worded, and readiness-018 F-038 and F-039 are carried to the building team. |
+| handoff/v020 | sha256:aa142bd19d386f02665cc6523dabeef3627a0031111901974a229aeba559cb0d | komy | product-owner,risk-owner | 2026-12-08T14:25:46Z | Approve v020 (Recommended) | user-turn:2026-12-08/Approve v020 (Recommended) | product-owner: packet v020 (Base-sha 5f8cca0, TASK-011 done) is the contract for TASK-012 and TASK-013, unchanged from v019, and this packet's own merges are the expected drift. risk-owner: RISK-013 and RISK-102 stay accepted as worded, and readiness-019 F-040 to F-043 are carried to the TASK-012 sitting. |
+| handoff/v021 | sha256:7a2ab5feceb754bb8170b697b458da2ca091220118baf83ef6abe76bc43f9a57 | komy | product-owner,risk-owner | 2026-12-08T16:32:29Z | Approve v021 (Recommended) | user-turn:2026-12-08-approve-v021 | product-owner: TASK-012 sitting resumes on ead8dee with the before listings taken ahead of the redeploy, the duplicate-test fix follows after the sitting. risk-owner: RISK-013 and RISK-102 stay accepted as before |
 
 ## Questions
 | ID | Class | Gate | Question | Answer-owner | Resolution-owner | Due | State | Answer | Receipt |
@@ -224,6 +235,10 @@ Current-handoff: v015
 | Q-088 | non-blocking | 4 | design-006 F-030: with the Learn tab as built, komy's and helper's top bar content runs 13 and 30 px past its 64rem row at 1280 px (no sideways scroll, nothing hidden; SRC-055). Accept that overhang as part of adding the tab, or tighten tab spacing on all screens? | product-owner | system-designer | design approval | answered | Accept the small overhang (Recommended): count it as part of adding the Learn tab; record it as a small known cosmetic issue komy accepts; no other change on computers; tablets and small laptops get the bottom menu until the bar fits the screen | komy; user-turn:2026-12-04/Wide screens: Accept the small overhang (Recommended) |
 | Q-089 | non-blocking | 4 | Learn tab makes komy's 'Back office' label wrap to two lines on computer screens (one line at caa931d8). Keep it on one line (bar runs ~51 px past its row at 1280, on screen; bottom menu below ~1126 px) or accept the two-line label as built? | product-owner | system-designer | before design freeze pass 007 | answered | Keep it on one line (Recommended): the label stays on one line as before; komy's bar sticks out a bit further past its usual edge (about 50 px at 1280), still fully on screen; screens narrower than about 1,130 px (tablets, small laptops) get the bottom menu. | komy; user-turn:2026-12-04/Keep it on one line (Recommended) |
 | Q-090 | non-blocking | 6 | TASK-009 (T-009) S10(d): komy's top-bar overhang at 1280 px measured 51.453 CSS px against the accepted exact limit of 51 (the 51 was the lead's rounded what-if reading, SRC-056). Accept 51.453, shave it off with a spacing change at 1280, or return to the fallbacks? | product-owner | product-owner | before T-009 closes | answered | Accept 51.45 pixels (Recommended): half a pixel is invisible; raise komy's limit to 51.5 pixels for this; nothing else changes, and the menu fix goes ahead. | komy; user-turn:2026-12-04/Accept 51.45 pixels (Recommended) |
+| Q-091 | non-blocking | 6 | Which version does the internet test server run now? On 2026-12-05 it was put back to caa931d (before the Learn pages). If it now shows the Learn link on its front page without SLICE-002's log deletion, that breaks Q-080 a, and the data-owner decides what to do. | data-owner | lead | before the SLICE-002 packet is approved | answered | Yes, Learn shows: the internet test server already shows the Learn link, without SLICE-002's log deletion | komy; user-turn:2026-12-08/Yes, Learn shows |
+| Q-092 | non-blocking | 6 | Until SLICE-002 is deployed, the internet test server shows the Learn pages without the 7-day log deletion (Q-091). Put it back to the version before Learn, or leave it and accept that readers' addresses may stay in its logs past 7 days until SLICE-002 is deployed? | data-owner | lead | now | answered | Leave it, accept for now (Recommended). It is a test copy with a made-up-data notice and few visitors. Addresses may stay in its logs past 7 days until SLICE-002 is deployed, which is done as early as possible. | komy; user-turn:2026-12-08/Leave it, accept for now (Recommended) |
+| Q-093 | non-blocking | 6 | Does the internet test server update itself from GitHub main, or was it updated by hand after 2026-12-05? komy answered Not sure (user-turn:2026-12-08, Not sure). To be checked at the next guided server sitting, because a self-updating copy takes every merge to main, including the planner code with its switch off. | data-owner | lead | next guided server sitting | open | — | none |
+| Q-094 | blocking | 6 | ADR-005 says any text log files are rotated daily keeping 5. Does the daily rotation cover only the logs that can hold visitor addresses (journal, container logs, syslog, kern.log, ufw.log, messages), leaving other system logs such as auth.log on the server's own settings, or every text log? | architect | lead | before handoff approval | answered | Only logs with visitor addresses (Recommended) | komy; user-turn:2026-12-08/Only logs with visitor addresses (Recommended) |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |
@@ -254,7 +269,7 @@ Current-handoff: v015
 | RISK-010 | risk-owner | accepted | komy | I approve requirements v011 sha256:859793a8. Accept RISK-005, RISK-007, RISK-010, RISK-019 | user-turn:2026-11-28/I approve requirements v011 sha256:859793a8. Accept RISK-005, RISK-007, RISK-010, RISK-019 | sha256:ff5b36329512267cb40a482829c249e304731edb1707a28d7273250f0f7b6bf5 |
 | RISK-019 | risk-owner | accepted | komy | Accept RISK-019 as worded in requirements v013 | user-turn:2026-12-04/Accept RISK-019 as worded in requirements v013 | sha256:d183ccb2a8b8e7c9aaa4623167e7657a6269072576856239c6ac47a2e73e484a |
 | RISK-101 | risk-owner | accepted | komy | I approve design v008 sha256:e8fba842. Accept RISK-101, RISK-102, RISK-103, RISK-104, RISK-105, RISK-108, RISK-109, RISK-110, RISK-111 | user-turn:2026-12-04/I approve design v008 sha256:e8fba842 | sha256:b732f4793f5cca1f3bcad178e75c5157f56b1f720442cd01c01f90b5447bfda5 |
-| RISK-102 | risk-owner | accepted | komy | I approve design v008 sha256:e8fba842. Accept RISK-101, RISK-102, RISK-103, RISK-104, RISK-105, RISK-108, RISK-109, RISK-110, RISK-111 | user-turn:2026-12-04/I approve design v008 sha256:e8fba842 | sha256:4e5b40e801231444da657b390409148bbb865ad8c3031541fb229193c37c6193 |
+| RISK-102 | risk-owner | accepted | komy | Accept RISK-102 | user-turn:2026-12-08/Accept RISK-102 | sha256:4e5b40e801231444da657b390409148bbb865ad8c3031541fb229193c37c6193 |
 | RISK-103 | risk-owner | accepted | komy | I approve design v008 sha256:e8fba842. Accept RISK-101, RISK-102, RISK-103, RISK-104, RISK-105, RISK-108, RISK-109, RISK-110, RISK-111 | user-turn:2026-12-04/I approve design v008 sha256:e8fba842 | sha256:e2bbf642d06bc49df327031f07b2d45cbbbdfdda7558062452b287a542e0446b |
 | RISK-104 | risk-owner | accepted | komy | I approve design v008 sha256:e8fba842. Accept RISK-101, RISK-102, RISK-103, RISK-104, RISK-105, RISK-108, RISK-109, RISK-110, RISK-111 | user-turn:2026-12-04/I approve design v008 sha256:e8fba842 | sha256:d5de05e3ad58a4c05d9cb659436896b2eaef7e142a6b8aa7acf6b7e1a945679e |
 | RISK-105 | risk-owner | accepted | komy | I approve design v008 sha256:e8fba842. Accept RISK-101, RISK-102, RISK-103, RISK-104, RISK-105, RISK-108, RISK-109, RISK-110, RISK-111 | user-turn:2026-12-04/I approve design v008 sha256:e8fba842 | sha256:4fc0974d2ab4879f241907aeef9b459ca50d3eeb5ac494bdc3e618c05b5df7af |
@@ -278,7 +293,7 @@ Current-handoff: v015
 | RISK-111 | risk-owner | accepted | komy | I approve handoff v015 sha256:f5785fde as product owner and risk owner. Accept RISK-110 and RISK-111 with the 51, 30, 0 and 0 pixel limits | user-turn:2026-12-04/I approve handoff v015 sha256:f5785fde as product owner and risk owner. Accept RISK-110 and RISK-111 with the 51, 30, 0 and 0 pixel limits | sha256:5beeca78e1ab554ec910c44123a58e118a4e142cd0323ca99639f89ef39613bf |
 
 ## Coverage
-Coverage: handoff v015 sha256:f5785fde0f49282fefcd7dd84debdb3ba6067577e0526c85a094480cf65b4fe1: stage=handoff nodes=138 outcomes=1 requirements=63 verified=63 sliced=63 tasks=10
+Coverage: handoff v021 sha256:7a2ab5feceb754bb8170b697b458da2ca091220118baf83ef6abe76bc43f9a57: stage=handoff nodes=131 outcomes=1 requirements=63 verified=63 sliced=63 tasks=3
 
 ## Invalidations
 | When | From-gate | Impact | Invalidated | Reason | Human | Receipt |
@@ -286,6 +301,7 @@ Coverage: handoff v015 sha256:f5785fde0f49282fefcd7dd84debdb3ba6067577e0526c85a0
 | 2026-12-04T08:45:51Z | 5 | SLICE-001,SLICE-003,SLICE-006,SLICE-007,SLICE-009 | delivery/v001 handoff/v010 | Bookkeeping only (readiness-011 F-023): link new gate-6 RISK-201 (accepted cosmetic two-line Sign in at 421-427 and 860-870px) from SLICE-001 and record Not-applicable on SLICE-003, -006, -007, -009 so the residual can be accepted by id; no other map change | komy | user-turn:2026-12-04/Yes, update the map (Recommended) |
 | 2026-12-04T09:51:55Z | 2 | NFR-002,VER-007 | requirements/v011 design/v003 delivery/v002 handoff/v012 | Owner dropped the tablet publishing promise; replace NFR-002 with a works-in-any-normal-web-browser promise (phone, tablet or computer) with no device-specific hand test | komy | user-turn:2026-12-04/Drop the tablet promise; Works on any device; Yes, reopen the requirements |
 | 2026-12-04T12:14:54Z | 2 | CON-001,NFR-002,VER-007 | requirements/v013 design/v005 delivery/v003 handoff/v013 | readiness-014 F-024: the small-screen fix (TASK-009, owner Q-085) changes the shared signed-in top bar and menu on every signed-in page, beyond CON-001's exceptions; owner chose to add an explicit CON-001 exception so pages fit phones and tablets | komy | user-turn:2026-12-04/Menu scope: Change the rule properly (Recommended) |
+| 2026-12-08T00:24:27Z | 5 | SLICE-001,SLICE-002 | delivery/v004 handoff/v015 | SLICE-001 is built and merged (T-001 to T-010). Owner moves the Now slice to SLICE-002 (logs forget readers' internet addresses within 7 days), which I-002 TASK-010 needs first. | komy | user-turn:2026-12-08/Yes, reopen for SLICE-002 (Recommended) |
 
 ## Execution handoff receipts
 | When | Key | Hash | Event | Detail |
@@ -308,6 +324,11 @@ Coverage: handoff v015 sha256:f5785fde0f49282fefcd7dd84debdb3ba6067577e0526c85a0
 | 2026-12-04T11:25:05Z | handoff/v013 | sha256:150dc20337abd8a671e192c77e44625c748126937c4dccab9d3813dac8cfb60a | exported | commit=627329a6e4f5ff095db6aa0a278e75c9d903f6a2 |
 | 2026-12-04T12:05:37Z | handoff/v013 | sha256:150dc20337abd8a671e192c77e44625c748126937c4dccab9d3813dac8cfb60a | rejected | route=readiness-rework; source=execution T-008 runs 2-3 against exported handoff v013 sha256:150dc20337abd8a671e192c77e44625c748126937c4dccab9d3813dac8cfb60a; reason=TASK-006 AC2 (VER-007) automated run failed at 320 and 768 px: the shared signed-in top bar/main menu overflows the screen on every back-office page (S4), and the content back-office written-items table puts Approve and preview links past the screen on phones; reader, front and sign-in pages fit; 1280 px passes all steps. Owner: find all then fix; menu: bottom menu on tablets too; article list: stack as cards on phones |
 | 2026-12-04T13:27:34Z | handoff/v015 | sha256:f5785fde0f49282fefcd7dd84debdb3ba6067577e0526c85a094480cf65b4fe1 | exported | commit=46620acbd1ea32567e1b857b360134f8952c4a5e |
+| 2026-12-08T00:52:08Z | handoff/v019 | sha256:7afc72400e33d3b26b9d1e61313904a8c98f4df446f13e39ffa2cfbff8538e94 | exported | commit=6346c8a1cdb9c03ded5f3b2bddc6c70c7ebc01cc |
+| 2026-12-08T14:22:26Z | handoff/v019 | sha256:7afc72400e33d3b26b9d1e61313904a8c98f4df446f13e39ffa2cfbff8538e94 | rejected | route=readiness-rework; source=execution T-022 (TASK-012), check-drift I-001 at 5f8cca0, handoff v019 export 6346c8a sha256:7afc72400e33d3b26b9d1e61313904a8c98f4df446f13e39ffa2cfbff8538e94; reason=S7 drift before TASK-012: main moved from 5c2df1c to 5f8cca0 by this packet's own TASK-011 merge (PR 21) only. Packet-only refresh of Base-sha needed. |
+| 2026-12-08T14:25:49Z | handoff/v020 | sha256:aa142bd19d386f02665cc6523dabeef3627a0031111901974a229aeba559cb0d | exported | commit=0af9b3f289fbe64fc64eb02097d9f89ac9f64a35 |
+| 2026-12-08T16:19:55Z | handoff/v020 | sha256:aa142bd19d386f02665cc6523dabeef3627a0031111901974a229aeba559cb0d | rejected | route=readiness-rework; source=export 0af9b3f289fbe64fc64eb02097d9f89ac9f64a35 vs kenya-poultry merge ead8dee2399bec3b2f54e8ddb97a2b842336e3f1 (pull request 22), building record .agent-pipeline/tasks/T-023.md; reason=S7 check-drift before resuming TASK-012 (T-022 sitting paused at step 10d) found main ead8dee vs Base-sha 5f8cca0. Changed paths are only the T-023 fix to TASK-011 (kenya-poultry pull request 22, apply-host.sh, nakuru-logs.logrotate, tests/test_log_limits_deploy.py) |
+| 2026-12-08T16:32:35Z | handoff/v021 | sha256:7a2ab5feceb754bb8170b697b458da2ca091220118baf83ef6abe76bc43f9a57 | exported | commit=39d5287ccfb208fbca10779d27e15a2c1ba16acd |
 
 ## Transition log
 | When | From | To | Owner | Evidence |
@@ -447,3 +468,23 @@ Coverage: handoff v015 sha256:f5785fde0f49282fefcd7dd84debdb3ba6067577e0526c85a0
 | 2026-12-04T13:22:27Z | slicing | readiness-review | independent-challenger | handoff v015 frozen sha256:f5785fde0f49282fefcd7dd84debdb3ba6067577e0526c85a094480cf65b4fe1 against delivery v004 (TASK-009 top bar/menu, TASK-010 phone cards; F-024 route (a)) |
 | 2026-12-04T13:25:22Z | readiness-review | handoff-approval | human:komy (product-owner) | reviews/readiness-015.md READY WITH ACCEPTED RISKS (F-024 fixed; F-025 medium: receipt text for RISK-110/111 shortened, komy's own message did contain the Accept words, to be restated at handoff approval; F-026 low carried to execution: TASK-010 not done until AC4 passes on a build with both tasks) |
 | 2026-12-04T13:27:32Z | handoff-approval | ready-with-accepted-risks | lead | handoff v015 approved by komy (product-owner,risk-owner) against sha256:f5785fde0f49282fefcd7dd84debdb3ba6067577e0526c85a094480cf65b4fe1 |
+| 2026-12-08T00:24:27Z | ready-with-accepted-risks | slicing | delivery-slicer | gate 5 reopened by komy: SLICE-001 is built and merged (T-001 to T-010). Owner moves the Now slice to SLICE-002 (logs forget readers' internet addresses within 7 days), which I-002 TASK-010 needs first.; invalidated: delivery/v004 handoff/v015 |
+| 2026-12-08T00:30:11Z | slicing | delivery-approval | human:komy (product-owner) | delivery map frozen with SLICE-002 as Now and SLICE-001 done, drift to 5c2df1c packet-only for SLICE-002 |
+| 2026-12-08T00:31:11Z | delivery-approval | slicing | delivery-slicer | delivery v005 approved by komy (product-owner,delivery-rep) against sha256:3b477e3527cf9e52c6954b5dad6cc78b1218119e09bfae35eabc6c154563f5c5; draft the Now-slice handoff packet |
+| 2026-12-08T00:37:10Z | slicing | readiness-review | independent-challenger | handoff v017 frozen for SLICE-002, 3 tasks, Base-sha 5c2df1c |
+| 2026-12-08T00:39:53Z | readiness-review | readiness-rework | delivery-slicer | readiness-016 NOT READY: F-027 (high), F-028 to F-031 (medium), F-032, F-033 (low) |
+| 2026-12-08T00:42:59Z | readiness-rework | readiness-review | independent-challenger | handoff v018 frozen, answers readiness-016 F-027 to F-033 |
+| 2026-12-08T00:47:05Z | readiness-review | readiness-rework | delivery-slicer | readiness-017 NOT READY: F-034 (high), F-035 answered by komy Q-094, F-036 answered by komy accepting RISK-102, F-037 (low) |
+| 2026-12-08T00:48:39Z | readiness-rework | readiness-review | independent-challenger | handoff v019 frozen, answers readiness-017 F-034 to F-037 |
+| 2026-12-08T00:51:26Z | readiness-review | handoff-approval | human:komy (product-owner) | readiness-018 READY WITH ACCEPTED RISKS (F-038, F-039 low, non-blocking) |
+| 2026-12-08T00:52:06Z | handoff-approval | ready-with-accepted-risks | lead | handoff v019 approved by komy (product-owner,risk-owner) against sha256:7afc72400e33d3b26b9d1e61313904a8c98f4df446f13e39ffa2cfbff8538e94 |
+| 2026-12-08T14:22:26Z | ready-with-accepted-risks | handoff-rejected | lead | execution rejected handoff/v019: S7 drift before TASK-012: main moved from 5c2df1c to 5f8cca0 by this packet's own TASK-011 merge (PR 21) only. Packet-only refresh of Base-sha needed. (route readiness-rework) |
+| 2026-12-08T14:22:27Z | handoff-rejected | readiness-rework | delivery-slicer | S7 drift before TASK-012: only TASK-011's own merge (PR 21, 5f8cca0), packet-only refresh |
+| 2026-12-08T14:23:35Z | readiness-rework | readiness-review | independent-challenger | handoff v020 frozen, packet-only drift refresh to 5f8cca0 (TASK-011's own merge) |
+| 2026-12-08T14:25:37Z | readiness-review | handoff-approval | human:komy (product-owner) | readiness-019 READY WITH ACCEPTED RISKS (F-040 to F-042 low, F-043 medium non-blocking, handled by the reviewed T-022 guide) |
+| 2026-12-08T14:25:46Z | handoff-approval | ready-with-accepted-risks | lead | handoff v020 approved by komy (product-owner,risk-owner) against sha256:aa142bd19d386f02665cc6523dabeef3627a0031111901974a229aeba559cb0d |
+| 2026-12-08T16:19:55Z | ready-with-accepted-risks | handoff-rejected | lead | execution rejected handoff/v020: S7 check-drift before resuming TASK-012 (T-022 sitting paused at step 10d) found main ead8dee vs Base-sha 5f8cca0. Changed paths are only the T-023 fix to TASK-011 (kenya-poultry pull request 22, apply-host.sh, nakuru-logs.logrotate, tests/test_log_limits_deploy.py) (route readiness-rework) |
+| 2026-12-08T16:19:57Z | handoff-rejected | readiness-rework | delivery-slicer | packet-only drift: only TASK-011's own follow-up fix (T-023, pull request 22) changed three in-scope paths |
+| 2026-12-08T16:22:18Z | readiness-rework | readiness-review | independent-challenger | handoff v021 frozen sha256:7a2ab5feceb754bb8170b697b458da2ca091220118baf83ef6abe76bc43f9a57, packet-only drift refresh to ead8dee |
+| 2026-12-08T16:32:25Z | readiness-review | handoff-approval | human:komy (product-owner) | readiness-020 READY WITH ACCEPTED RISKS (F-044 medium handled in the resumed T-022 steps by taking the before listings ahead of the redeploy, F-045 to F-051 low, F-046 and F-047 carried to a follow-up before TASK-013) |
+| 2026-12-08T16:32:29Z | handoff-approval | ready-with-accepted-risks | lead | handoff v021 approved by komy (product-owner,risk-owner) against sha256:7a2ab5feceb754bb8170b697b458da2ca091220118baf83ef6abe76bc43f9a57 |

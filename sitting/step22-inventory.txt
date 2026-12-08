@@ -1,0 +1,338 @@
+python3 - 1796750710 1796751391 DAY0-04be8429a937a83c 192.0.2.109,198.51.100.192,203.0.113.136,2001:db8::6a6b:97f5 <<'PY'
+"""T-022 day-0 store inventory (CON-006, SPIKE-003 day 0). Read-only.
+
+Prints counts, file names, and keyed-hash prefixes only: never a log line,
+never an internet address, never a secret.
+"""
+import bz2
+import calendar
+import glob
+import gzip
+import hashlib
+import hmac
+import ipaddress
+import lzma
+import os
+import re
+import subprocess
+import sys
+import time
+
+KEY_PATH = "/root/.nakuru-mark-hmac"
+CAND = re.compile(
+    r"(?<![\d.])(?:\d{1,3}\.){3}\d{1,3}(?![\d.])"
+    r"|[0-9A-Fa-f]*:[0-9A-Fa-f:]+")
+TS = re.compile(r"^(\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d)(?:\.\d+)?Z?(?:\s|$)")
+STAMP = re.compile(
+    r"^\s*([A-Z][a-z]{2}\s+\d{1,2}\s+\d\d:\d\d:\d\d|\d{4}-\d\d-\d\d[T ]\d\d:\d\d:\d\d)")
+LOG_NAMES = ("syslog", "kern.log", "ufw.log", "messages")
+PROJECT = "nakuru-test"
+K = b""
+RUNID = ""
+DOCS = []
+
+def out(*parts):
+    print(*parts)
+
+def addresses(text):
+    found = set()
+    for token in CAND.findall(text):
+        candidates = [token]
+        if ":" in token:
+            head, _, tail = token.rpartition(":")
+            if tail.isdigit() and len(tail) <= 5:
+                candidates.append(head)
+            pieces = token.split(":")
+            for index in range(len(pieces) - 1, 0, -1):
+                candidates.append(":".join(pieces[:index]))
+        for candidate in candidates:
+            try:
+                found.add(str(ipaddress.ip_address(candidate)))
+            except ValueError:
+                continue
+    return found
+
+def iso(epoch):
+    try:
+        return subprocess.run(["date", "-u", "-d", "@%d" % epoch,
+                               "+%Y-%m-%dT%H:%M:%SZ"],
+                              capture_output=True, text=True,
+                              timeout=10).stdout.strip()
+    except Exception:
+        return "?"
+
+def line_epoch(line):
+    match = TS.match(line)
+    if not match:
+        return None
+    try:
+        return calendar.timegm(
+            time.strptime(match.group(1), "%Y-%m-%dT%H:%M:%S"))
+    except ValueError:
+        return None
+
+def strip_epoch(line):
+    match = TS.match(line)
+    return line[match.end():] if match else line
+
+def run_code(cmd):
+    try:
+        proc = subprocess.run(cmd, capture_output=True, text=True,
+                              errors="replace", timeout=900)
+        return proc.returncode, proc.stdout.splitlines()
+    except Exception:
+        return 1, []
+
+def run(cmd):
+    return run_code(cmd)[1]
+
+def key():
+    created = False
+    if not os.path.exists(KEY_PATH):
+        fd = os.open(KEY_PATH, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+        try:
+            os.write(fd, os.urandom(32).hex().encode("ascii"))
+        finally:
+            os.close(fd)
+        created = True
+    with open(KEY_PATH, "rb") as handle:
+        return handle.read().strip(), created
+
+def tag(value):
+    return hmac.new(K, value.encode("utf-8", "replace"),
+                    hashlib.sha256).hexdigest()[:12]
+
+def tags_in(text):
+    return {tag(a) for a in addresses(text)}
+
+def journal(since, until, extra=None):
+    cmd = ["journalctl", "-q", "--no-pager", "-o", "cat",
+           "--since", "@%d" % since, "--until", "@%d" % until]
+    if extra:
+        cmd.extend(extra)
+    return run(cmd)
+
+def container_lines(name, since, until):
+    code, lines = run_code(["docker", "logs", "-t", name])
+    if code == 0:
+        stamped = [(line_epoch(line), line) for line in lines]
+        stamped = [(t, line) for t, line in stamped if t is not None]
+        if stamped:
+            kept = [strip_epoch(line) for t, line in stamped
+                    if since <= t <= until]
+            return "docker logs (timestamped, windowed)", kept
+        if not lines:
+            return "docker logs (timestamped, windowed)", []
+    return "journalctl fallback", journal(since, until,
+                                          ["CONTAINER_NAME=" + name])
+
+def open_lines(path):
+    if path.endswith(".gz"):
+        opener = gzip.open
+    elif path.endswith(".bz2"):
+        opener = bz2.open
+    elif path.endswith(".xz"):
+        opener = lzma.open
+    else:
+        opener = open
+    try:
+        with opener(path, "rt", errors="replace") as handle:
+            for line in handle:
+                yield line
+    except Exception:
+        return
+
+def oldest_stamp(path):
+    try:
+        for index, line in enumerate(open_lines(path)):
+            match = STAMP.match(line)
+            if match:
+                return match.group(1)
+            if index > 5000:
+                break
+    except Exception:
+        pass
+    return "-"
+
+def summarize(lines, prefixes):
+    rid = doc = sender = redacted = notfound = 0
+    for line in lines:
+        if RUNID and RUNID in line:
+            rid += line.count(RUNID)
+            if "[REDACTED]" in line:
+                redacted += 1
+            if "Not Found" in line:
+                notfound += 1
+        for address in DOCS:
+            if address in line:
+                doc += line.count(address)
+        if prefixes and (tags_in(line) & prefixes):
+            sender += 1
+    return rid, doc, sender, redacted, notfound
+
+def store_c_files():
+    found = []
+    for name in LOG_NAMES:
+        found.extend(p for p in glob.glob("/var/log/" + name + "*")
+                     if os.path.isfile(p))
+    return sorted(set(found))
+
+def other_files():
+    root = "/var/log/journal"
+    found = []
+    for base, dirs, files in os.walk("/var/log"):
+        if base == root or base.startswith(root + "/"):
+            dirs[:] = []
+            continue
+        for name in files:
+            if any(name == log or name.startswith(log + ".")
+                   for log in LOG_NAMES):
+                continue
+            found.append(os.path.join(base, name))
+    return sorted(found)
+
+def container_rows():
+    return run(["docker", "ps", "-a",
+                "--filter", "label=com.docker.compose.project=" + PROJECT,
+                "--format", "{{.Names}}\t{{.State}}"])
+
+def service_container(service):
+    for row in container_rows():
+        name = row.split("\t")[0]
+        if name == PROJECT + "-" + service + "-1" or ("-" + service + "-") in name:
+            return name
+    return ""
+
+def leftover_logs():
+    found = []
+    for base, _dirs, files in os.walk("/var/lib/docker/containers"):
+        for name in files:
+            path = os.path.join(base, name)
+            if "local-logs" in base or name.endswith("-json.log"):
+                try:
+                    if os.path.getsize(path) > 0:
+                        found.append(path)
+                except OSError:
+                    pass
+    return found
+
+def main():
+    global K, RUNID, DOCS
+    if len(sys.argv) < 5:
+        out("usage: python3 - SINCE CUTOFF RUNID DOCS [PREFIXES]")
+        return 2
+    since, until = int(sys.argv[1]), int(sys.argv[2])
+    RUNID = sys.argv[3].strip()
+    DOCS = [d.strip() for d in sys.argv[4].split(",") if d.strip()]
+    given = [p.strip() for p in sys.argv[5].split(",") if p.strip()] \
+        if len(sys.argv) > 5 else []
+    if len(RUNID) < 16 or not DOCS:
+        out("run id or documentation addresses missing")
+        return 2
+
+    K, created = key()
+    out("T-022 day-0 store inventory (read-only)")
+    out("window: @%d (%s) .. @%d (%s)"
+        % (since, iso(since), until, iso(until)))
+    out("run id sha256-12: %s" % hashlib.sha256(RUNID.encode()).hexdigest()[:12])
+    out("key file: %s (root-only, never printed)"
+        % ("created now" if created else "already present"))
+
+    journal_all = journal(since, until)
+    prefixes = set(given)
+    mode_label = "keyed HMAC (server-side)"
+    if prefixes:
+        out("sender-address keyed prefixes (recorded on day 0, replay): %d %s"
+            % (len(prefixes), ",".join(sorted(prefixes))))
+    else:
+        caddy_name = service_container("caddy") or "caddy"
+        source, caddy_lines = container_lines(caddy_name, since, until)
+        prefixes = set()
+        for line in caddy_lines:
+            prefixes |= tags_in(line)
+        if prefixes:
+            out("sender-address keyed prefixes (from all addresses in the "
+                "caddy output, %s): %d %s"
+                % (source, len(prefixes), ",".join(sorted(prefixes))))
+        else:
+            mode_label = "none captured"
+            out("sender-address: NOT CAPTURED (no address in the caddy output "
+                "for the window); the run-id and documentation markers still "
+                "stand. Record this outcome; AC4 notes it. No outside service "
+                "is used.")
+
+    rid, docs, sender, redacted, notfound = summarize(journal_all, prefixes)
+    out("== (a) journal ==")
+    out("entries: %d | run id occurrences: %d | documentation-address "
+        "occurrences: %d | [REDACTED] lines with run id: %d | "
+        "sender-address lines: %d"
+        % (len(journal_all), rid, docs, redacted, sender))
+    out("per container:")
+    for row in container_rows():
+        name, state = (row.split("\t") + ["?"])[:2]
+        source, lines = container_lines(name, since, until)
+        crid, cdocs, csender, cred, cnf = summarize(lines, prefixes)
+        out("  %s [%s, %s]: run id %d | docs %d | [REDACTED]+run id %d | "
+            "Not Found+run id %d | sender lines %d"
+            % (name, state, source, crid, cdocs, cred, cnf, csender))
+    kernel = run(["journalctl", "-q", "-k", "--no-pager", "-o", "cat",
+                  "--since", "@%d" % since, "--until", "@%d" % until])
+    krid, kdocs, ksender, _a, _b = summarize(kernel, prefixes)
+    out("kernel lines: %d | run id %d | docs %d | sender %d"
+        % (len(kernel), krid, kdocs, ksender))
+    fw = [line for line in journal_all if "UFW" in line or "ufw" in line]
+    out("firewall lines in the journal: %d" % len(fw))
+    for path in ("/var/log/journal", "/run/log/journal"):
+        out("%s: %s" % (path, "present" if os.path.isdir(path) else "absent"))
+    out("journal disk: %s" % " ".join(run(["journalctl", "--disk-usage"])))
+
+    out("== (b) container log files ==")
+    rows = container_rows()
+    if not rows:
+        out("no containers of project %s" % PROJECT)
+    for row in rows:
+        name, state = (row.split("\t") + ["?"])[:2]
+        driver = "".join(run(["docker", "inspect", "-f",
+                              "{{.HostConfig.LogConfig.Type}}",
+                              name])).strip()
+        out("  %s | %s | %s" % (name, state, driver or "unknown"))
+    left = leftover_logs()
+    out("json-file/local log files with content: %d" % len(left))
+    for path in left[:10]:
+        out("  %s" % path)
+
+    out("== (c) text logs ==")
+    files = store_c_files()
+    if not files:
+        out("no syslog / kern.log / ufw.log / messages file exists")
+    for path in files:
+        crid, cdocs, csender, _a, _b = summarize(open_lines(path), prefixes)
+        out("  %s | first stamp %s | size %d | run id %d | docs %d | sender %d"
+            % (path, oldest_stamp(path), os.path.getsize(path),
+               crid, cdocs, csender))
+
+    out("== other /var/log files ==")
+    others = other_files()
+    bad = []
+    for path in others:
+        orid, odocs, osender, _a, _b = summarize(open_lines(path), prefixes)
+        if orid or odocs or osender:
+            bad.append((path, orid, odocs, osender))
+    if bad:
+        for path, orid, odocs, osender in bad:
+            out("  MARKER in %s: run id %d | docs %d | sender %d"
+                % (path, orid, odocs, osender))
+    else:
+        out("  0 of %d files hold a run-id, documentation-address or "
+            "sender-address marker" % len(others))
+
+    out("== result ==")
+    out("sender mode: %s" % mode_label)
+    out("sender prefixes: %s" % ",".join(sorted(prefixes)))
+    out("run id sha256-12: %s" % hashlib.sha256(RUNID.encode()).hexdigest()[:12])
+    out("done.")
+    return 0
+
+if __name__ == "__main__":
+    sys.exit(main())
+PY

@@ -21,11 +21,14 @@
 > settled by CON-001's fourth exception and ADR-014). WIP limit: 1 Now slice
 > (`pex.config` `wip_active_slices=1`). Execution repository base when this
 > map was first cut: caa931d839459d1e98657627053669b0752766c0; see
-> "Repository drift" at the end. This revision (v004 candidate) changes the
-> approved map v003 only where requirements v017 and design v008 add the
-> small-screen signed-in top bar and menu work; see "Changes for
-> requirements v017 and design v008" at the end. The earlier change record
-> for v013 and v005 is kept below it unchanged.
+> "Repository drift" at the end. This revision (v005 candidate) changes the
+> approved map v004 only because SLICE-001 is built and merged and komy
+> reopened Gate 5 on 2026-12-08 to make SLICE-002 the Now slice
+> (invalidation of delivery v004 and handoff v015, "Yes, reopen for
+> SLICE-002 (Recommended)"); requirements v017 and design v008 are
+> unchanged. See "Changes for the SLICE-002 reopen" at the end. The earlier
+> change records for v013 and v005 and for v017 and v008 are kept above it
+> unchanged.
 >
 > Standing rules that bind every slice: made-up data only on every copy we
 > build or test (CON-004); no SMS-provider, payment, credit-bureau or
@@ -47,37 +50,61 @@
 > open, non-blocking product-owner question and no slice builds it. If komy
 > later says yes, it becomes a requirements change, not slice work.
 
-## Now
-**SLICE-001 - komy publishes a two-language written article or lesson, and
-anyone reads it free, without signing in, leaving no trace.**
+## Done
+Done slices keep their id and order number so earlier packets and building
+records still trace to them. The toolkit's slice horizons are only now,
+next and later, and SLICE-001 is the only slice that links BR-004, FR-003,
+FR-013, CON-002, CON-003, RISK-001, RISK-002, RISK-003, RISK-015, RISK-107,
+RISK-110, RISK-111, RISK-201 and ADR-014. So its slice record below is kept
+in full, with `Horizon: later` only because no "done" value exists, and a
+`Done:` field saying so. It is not later work and gets no packet.
 
-Why first: it is the smallest release in which the main outcome happens end
-to end (komy writes, checks, approves and withdraws; a reader finds and reads).
-It also tests the two riskiest assumptions in the platform itself: that reader
-pages can be served through the existing shared code with zero cookies and no
-record of who read what (SPIKE-004, RISK-107), and that approval bound to what
-komy saw works in a normal web browser on any device, shown by the building
-team's automated browser run at 320, 768 and 1280 pixels (ADR-011, NFR-002,
-VER-007), where a step counts only if every control it uses is on screen and
-no page scrolls sideways. That run failed at 320 and 768 pixels on the
-shared signed-in top bar and menu (T-008, readiness-014), so this slice now
-also carries the small-screen top bar and menu change komy chose (Q-085,
-Q-088, Q-089; CON-001 (a) to (f); ADR-014) as its own piece of work, before
-the publishing run is repeated. Every later slice adds a
-kind of content or a safeguard to what this slice builds. Under DEC-011
-Option B the "Learn" link, the menu tab and the (empty) reader pages are
-public on every copy from this slice's release, so this slice carries the
-reader-side privacy rules and the VER-110 "production publishes nothing"
-check from its first release.
+### SLICE-001 (order 1) - komy publishes a two-language written article or lesson, and anyone reads it free, without signing in, leaving no trace: done
+Built under handoffs v002 to v015 (each approved by komy) as building-team
+tasks T-001 to T-010, all at status done with their records in
+`.agent-pipeline/tasks/T-001.md` to `T-010.md`, merged to
+solaeg-art/kenya-poultry main. The last two pieces were the small-screen
+top bar and menu (T-009, packet TASK-009, pull request 9, merge 13e123c)
+and the written-items cards on phones (T-010, packet TASK-010, pull request
+10, merge 8888047). The closing release check (T-008, packet TASK-006) then
+passed AC2, the repeated VER-007 run, at 320, 768 and 1280 pixels on a test
+copy of 8888047 (Run 4, 2026-12-04, review PASS), so the three
+SLICE-001-internal dependency rows of map v004 are closed. komy's top-bar
+overhang at 1280 pixels measured 51.453 CSS pixels; komy as product-owner
+raised the limit to 51.5 for it (Q-090), so the stop route of ADR-014 was
+used once and answered, and nothing else changed.
+
+Still binding after it is done: Q-080 (a). SLICE-001 may run on production
+or on any internet-reachable copy, the hosted test copy included, only
+together with or after SLICE-002 on that same copy. This is one reason
+SLICE-002 is Now.
+
+## Now
+**SLICE-002 - Our own logs forget readers' internet addresses within 7
+days.**
+
+Why now: komy moved the Now slice here when reopening Gate 5 on
+2026-12-08; it was already next in the approved order (order 2), so no
+order changes. Three facts make it the right next slice. (1) Its proof,
+SPIKE-003, needs 8 calendar days on the hosted test copy, and its result can
+rule out a production host (Q-073), so it should start early. (2) Under
+Q-080 (a) SLICE-001, now built, may not run on the hosted test copy or
+production until SLICE-002 runs on that same copy. (3) I-002's TASK-010
+(hosted log inventory and timing) waits until this slice's log deletion is
+merged and running on the hosted test copy (I-001 Q-080 (a); I-002 Q-101
+A; I-002 handoff v014 TASK-010 precondition). The slice changes no page and
+adds no menu item, so ADR-014 and CON-001's fourth exception are not
+touched.
+
+Why SLICE-001 went first (map v001 to v004) is recorded in the approved
+baselines and is not repeated here.
 
 ## Next
 Ordered at outcome level by the product owner's review (proposal below;
-order 2 to 8). All of SLICE-002 to SLICE-008 must be done before launch day
-(SLICE-009). Their order is a proposal for komy to confirm.
+order 3 to 8, unchanged from map v004). All of SLICE-002 to SLICE-008 must
+be done before launch day (SLICE-009). Their order is a proposal for komy
+to confirm.
 
-2. SLICE-002 - Our own logs forget readers' internet addresses within 7 days
-   (starts early because its proof, SPIKE-003, needs 8 calendar days on the
-   hosted test copy, and its result can rule out a production host).
 3. SLICE-003 - Readers watch komy's training videos only after tapping play
    (SPIKE-001 first: a yes/no test on Android Chrome, run by the building
    team; a "no" needs a new decision from the data-owner before the rest of
@@ -103,14 +130,19 @@ order 2 to 8). All of SLICE-002 to SLICE-008 must be done before launch day
    be scheduled until the platform's own launch preconditions and the
    production host (CON-006, unknown) are known.
 
+SLICE-001's record below also carries `Horizon: later`, only because the
+toolkit has no "done" horizon (see "Done"); it is finished work, not later
+work.
+
 ## Dependencies and decoupling
 | Dependent slice | Depends on | Why | How to decouple |
 | --- | --- | --- | --- |
-| SLICE-002 to SLICE-007 | SLICE-001 | They add to the content module, reader layout, approval and fingerprint that SLICE-001 builds | SLICE-002 and SLICE-008 need nothing from SLICE-001 except SLICE-002's daily log-age job, which can live in any module; both can start independently if the WIP limit is raised |
-| SLICE-001 closing check (the repeat of the publishing run, VER-007; building-team task T-008, packet TASK-006 AC2) | SLICE-001's small-screen top bar and menu work (ADR-014) | T-008 is built and its AC2 failed only on the shared signed-in top bar and menu at 320 and 768 pixels; the repeat can pass only on a release that carries the fix | Inside one slice, so no decoupling across slices: T-008's AC1, AC3 and AC4 evidence stands and does not wait; only AC2 is repeated, in full at all three widths, after the fix is merged |
-| SLICE-001 small-screen work's comparison check (VER-005) | A running copy of the pre-initiative platform caa931d8 with the same made-up accounts (ADR-014 Consequences) | VER-005 compares each sampled page at the same width with caa931d8 | Setting up that copy is delegated to implementation (made-up data only, never production); it gates the VER-005 evidence, not the build of the change |
-| SLICE-001 small-screen work | ADR-014's measured conditions holding in the build | The switch-over width, the fit with a vertical scrollbar, 1280 pixels as built plus one-line labels, and the overhang at 1280 are measured at build | None inside the slice: if any condition fails, the building team stops and the question returns through the lead to the product-owner (ADR-014); the fallbacks are the product-owner's (Learn tab details, the declined wrapping option, or a Gate 2 reopen of CON-001 (c)). SLICE-002 and SLICE-008 can proceed meanwhile only if the WIP limit is raised |
-| SLICE-002 log-age alert | Existing alert function and worker heartbeat | ADR-005 raises the existing alert | None needed: both exist at the base SHA (SRC-047) |
+| SLICE-003 to SLICE-007 | SLICE-001 (done) | They add to the content module, reader layout, approval and fingerprint that SLICE-001 built | Met: SLICE-001 is merged on main (8888047 and later). SLICE-002 and SLICE-008 never needed it, except that ADR-005 places SLICE-002's daily log-age job in the content module, which now exists |
+| SLICE-001 on the hosted test copy, production or any internet-reachable copy | SLICE-002 running on that same copy (Q-080 (a)) | The privacy note promises 7-day log deletion, which only SLICE-002 delivers | None: komy chose (a) over accepting the gap or changing the note. Deploying SLICE-002 to a copy brings SLICE-001 with it in the same image, which (a) allows |
+| I-002 TASK-010, hosted log inventory and timing (outside this initiative) | SLICE-002's log deletion merged and running on the hosted test copy (I-002 Q-101 A; I-002 handoff v014 TASK-010 precondition) | I-002's hosted checks must see the same log limits the platform will run with | I-002 Q-101 B (move those checks to I-002 SLICE-005's hosted sitting) was offered and komy declined it. This map does not change for it; it only makes SLICE-002 the Now slice |
+| SLICE-002 log-age alert | Existing alert function and worker heartbeat | ADR-005 raises the existing alert | None needed: both exist at the base SHA (SRC-047), and re-read at 5c2df1c the alert record (`apps/core/models.py`) and the heartbeat job are unchanged; the worker's job list only gained I-002's hourly planner sweep |
+| SLICE-002 proof (SPIKE-003, VER-002 day-8 inspection) | 8 calendar days on the hosted test copy with made-up addresses | The deletion must be shown to work on a quiet copy | None inside the slice; the build and VER-104's build tests do not wait for it, only the slice's close does |
+| SLICE-001 closing check and small-screen work (map v004 rows) | - | Closed: T-009 and T-010 merged, T-008 AC2 passed at 320, 768 and 1280 pixels, ADR-014's overhang stop answered by komy (Q-090) | Not needed any more |
 | SLICE-003 video play | SPIKE-001 result | ADR-004 holds only if YouTube plays with an origin-only referrer on Android Chrome | If SPIKE-001 fails, the rest of SLICE-003 stops; DEC-004 Option C (link out to YouTube) needs a superseding DEC from the data-owner; SLICE-004 to SLICE-008 continue unaffected |
 | SLICE-004 pictures | SPIKE-002 result; Pillow as the one new dependency (DEC-006) | Memory and page weight must be measured before the upload view is trusted | If SPIKE-002 shows more than the expected memory, the slice stops and returns to Gate 4 (Capacity, ADR-006); SLICE-005 onward continue |
 | SLICE-006 web-tip list title | Answer to the list-title question below (F-025) | The design does not say where a web tip's list title and date come from | Constrain the title to text already covered by the fingerprint and supplier check (see SLICE-006); komy's answer only picks among options that meet that constraint |
@@ -121,8 +153,9 @@ order 2 to 8). All of SLICE-002 to SLICE-008 must be done before launch day
 ## SLICE-001 - komy publishes a two-language written article or lesson, and anyone reads it free, without signing in, leaving no trace
 Owning-gate: 5
 Links: OUTCOME-001, BR-001, BR-002, BR-003, BR-004, BR-006, FR-001, FR-002, FR-003, FR-004, FR-005, FR-006, FR-007, FR-009, FR-013, FR-014, FR-016, NFR-001, NFR-002, NFR-003, CON-001, CON-002, CON-003, CON-004, RISK-001, RISK-002, RISK-003, RISK-006, RISK-007, RISK-008, RISK-015, RISK-107, RISK-109, RISK-110, RISK-111, RISK-201, ADR-001, ADR-008, ADR-010, ADR-011, ADR-013, ADR-014
-Horizon: now
+Horizon: later
 Order: 1
+Done: yes - built and merged as building-team tasks T-001 to T-010 under handoffs v002 to v015; T-008 AC2 (VER-007) passed at 320, 768 and 1280 pixels on 8888047. Horizon reads later only because the toolkit has no done value; no packet will be written for this slice. The text below is the v004 record, kept unchanged as the description of what was built. Q-080 (a) still binds its rollout to internet-reachable copies (see "Done")
 Actor-outcome: komy, signed in to the existing back office in a normal web browser on any device, writes a blog article or a written academy lesson in English and Swahili with the agreed light marks and outside links, sees the content rule, the no-building-measurements limit, the supplier limit and the current group-buying supplier names, ticks the four confirmations and approves; any visitor with no account opens /learn/sw/ or /learn/en/ from the front page's "Learn" link (signed-in roles from the new menu tab), reads the paginated lists and the item in either language, reaches the privacy note, and sees a "Group buying coming soon" link to the front page; nothing is stored about the reader and no cookie is set; an edit takes the item off the public pages until komy approves again; komy withdraws an item and the next request no longer shows it; every publishing step completes at 320, 768 and 1280 pixels with every control it uses on screen and no page scrolling sideways, because every signed-in role's top bar and menu fit phones and tablets (bottom menu below a switch-over width, tighter phone top bar) while computers keep the top menu as today plus the Learn tab.
 Includes: Data: new content module with additive migrations only (items, approval records, the content fingerprint over everything readers see), existing tips, parties and other tables not altered; supplier names read only at approval behind the komy check and never stored with the item. Security: content back office behind the existing phone-code plus authenticator sign-in and the policy module's komy check, every other role refused (VER-003); renderer escapes everything except the agreed marks and allows only http and https links with noopener noreferrer (ADR-010); reader pages answer anything not published exactly like a missing address. Privacy: reader layout with no form and no form-protection token; reader views make no session writes, no policy role checks and no event calls (design "Existing logging and access rules"); zero Set-Cookie headers on every reader response signed out, and only the existing session cookie signed in (SPIKE-004 first, then VER-002); privacy note in both languages carrying Q-061's plain host sentence until VER-016's result is known. Page weight: 10 text-only entries per list page with the 120 and 200 character limits (VER-105); approval refused above 100 KB per page (VER-102). Group-buying link: shows the before-launch wordings in both languages on every copy (FR-009, VER-101 before-launch part); the launch-day setting and the "Join" wordings come in SLICE-009. Existing pages: only the new menu tab, the front page's "Learn" link and the shared signed-in top bar and menu layout change (CON-001 exceptions, the last bounded by (a) to (f) and ADR-014; see "Small-screen top bar and menu" below). Content back-office list on phones: the written-items list shows each article as a card with its details and links stacked (Q-086), inside the new content back office (design v008 "Delegated to implementation"; no CON-001 exception needed). Observability: content actions write events with record ids only, as tips do. Rollout: same image on every copy; reader pages, "Learn" link and tab are public from this release (DEC-011 Option B, ADR-013); test copies carry made-up items only; from the first release that reaches production, the VER-110 check that production lists no approved item. Rollback: redeploy the previous image; new tables stay unused; removing the link and tab hides the feature. Verification: VER-001, VER-002 (cookies, input fields, stored values, outside-link referrer, privacy note reachability, no event or access record of a page read, made-up data on test copies), VER-003 (item and role parts), VER-004 (automated four-confirmation part), VER-005 (existing tests and build checks from caa931d8 unchanged and passing; the page-by-page comparison with a running caa931d8 copy, one made-up account per role, at 320, 768 and 1280 pixels, on the named sample including one form-ending page per role scrolled to the bottom; menu items, order, labels, icons and destinations per CON-001 (d); at 1280 pixels the Learn tab and its measured overhang the only allowed difference, every label on one line), VER-006 (text pages), VER-007 (written-item steps: sign-in, writing, approval, edit and withdrawal, in the building team's tester's automated run in a standard web browser at 320, 768 and 1280 pixels on a test copy with made-up items, a step complete only if every control it uses is visible and within the screen width and no page it opens scrolls sideways; no hand run by komy; repeated in full after the small-screen work is merged), VER-009, VER-010 (written items), VER-012 (text and fee parts), VER-013, VER-101 (before-launch part), VER-102, VER-105, VER-108 (text and placement parts), VER-110.
 Small-screen-top-bar-and-menu: Outcome: on a phone or a tablet, every signed-in role (komy, helper, supplier, pickup agrovet) sees its top bar and menu within the screen, with no sideways scrolling and no control under the menu, and komy's publishing steps work at 320 and 768 pixels; on a computer the top menu looks as it does today plus the Learn tab. Shape: the Gate 6 packet carries it as its own task in this slice (proposed TASK-009; the id is the packet's), separate from the release-check task whose run failed (TASK-006, building-team task T-008), and merged before T-008's AC2 is repeated. The written-items cards (Q-086) are content back-office layout already in this slice; the packet may put them in the same task or a sibling task, as long as both merge before that repeat. Fixed by ADR-014 and DEC-013 (not choices for the builder): the existing bottom menu below a switch-over width that is at least the widest role's measured need plus a classic vertical scrollbar (about 1143 pixels) and at most 1280 pixels; at 1280 pixels and wider, the bar and tabs as built at Base-sha 0fcc222 with one change only, every top-bar label on one line as at caa931d8; at phone widths the top bar tightened by layout only, nothing removed or reworded; room below the content at least the bottom menu's full height including the safe-area inset wherever it shows; both menus from the one per-role list, so items, order, labels, icons and destinations stay as at caa931d8, plus the Learn tab as built ("Learn", "doc" icon, last, /learn/sw/); only the shared base layout and shared styles change, with no page body, text, front page, pre-code sign-in page or existing test changed (CON-001 (e)). Delegated (design v008): the exact switch-over width inside that range, how the phone bar is tightened, and how the caa931d8 comparison copy is set up. Acceptance outcomes the packet's criteria must carry, all measured by the building team's tester, none judged by the builder: (1) every role's bar fits the screen (no sideways scrolling, nothing cut off, every label on one line) at the chosen switch-over width and at 1280 pixels, each measured on a page tall enough to scroll with a classic vertical scrollbar taking page width; any sideways scrolling is a failure, never a pass; (2) the bottom menu shows at 768 pixels and at every width below the switch-over width, and the top tabs at and above it; (3) at 320 and 768 pixels, CON-001 (f) holds on VER-005's sample against the same page at the same width at caa931d8, including the last control of each sampled page scrolled clear of the bottom menu; (4) at 1280 pixels the build measures and records every role's real overhang of the bar's content past its 64rem row, in CSS pixels as read, with method and screenshot. Overhang rule, with no silent tolerance (review design-008 pass note): the accepted figures are the ones komy accepted, 51 pixels for komy and 30 for helper (Q-088, Q-089, RISK-111), and 0 for supplier and pickup agrovet, which do not overhang at 0fcc222 (SRC-055). A reading at or below those figures passes. Any reading above them, by any amount, including a fraction of a pixel, and any reading the tester cannot state as one figure at or below them (for example readings that differ between runs or browsers), is not rounded, averaged or judged "about the same": the build stops and the question returns through the lead to the product-owner, who either accepts the measured figure or chooses a fallback (ADR-014). The packet may name a wider allowance only if the product-owner gives one in their own words before the packet is frozen; otherwise these figures are exact. The same stop route applies to every other ADR-014 stop case: no switch-over width up to 1280 pixels that passes (1); any role's bar not fitting at 1280 pixels; or keeping 1280 pixels as built needing any change other than one-line labels. Residual risks: RISK-110 (an unsampled page with its own fixed or floating element) and RISK-111 (the wide-screen overhang) accepted by komy as risk-owner at design v008 approval; nothing new is accepted here.
@@ -134,10 +167,11 @@ Not-applicable: CON-006 - own-log retention is delivered by SLICE-002 before lau
 ## SLICE-002 - Our own logs forget readers' internet addresses within 7 days
 Owning-gate: 5
 Links: OUTCOME-001, BR-002, NFR-003, NFR-005, CON-006, RISK-013, RISK-102, ADR-005
-Horizon: next
+Horizon: now
 Order: 2
 Actor-outcome: a reader's internet address is gone from every log the platform controls within 7 days on every copy we set up, and komy is alerted by the existing alert (email and SMS) if the deletion stops working; tests the critical assumption that a quiet copy really drops old lines (SPIKE-003, 8 days).
 Includes: Data: no new stored data except the log-age status file; no access log or client-address field configured in Caddy, gunicorn or Django. Operations: journald log driver for every service, journal kept 5 days with daily files, a daily timer that rotates then vacuums and writes the status file, firewall logging off on hosts we set up, daily rotation of text log files, disk snapshots 7 days or less or not used (ADR-005, Q-054 allows the platform-wide change). Observability: daily worker job raises the existing alert if the oldest entry is over 6 days or the status file is missing or over 2 days old, and the existing heartbeat covers the job. Verification: SPIKE-003 on the hosted test copy with made-up addresses, VER-104, VER-002 day-8 inspection, NFR-003's log part. Rollout: deploy-file and host-setup change on each copy we run; komy as operator receives the alerts; production host choice must meet Q-073 (time-limited deletion with an age signal) or it cannot be chosen. Rollback: log settings revert independently of the application.
+Packet-watch: from the 2026-12-08 drift read (see "Repository drift"); points for Gate 6, none of them changes this slice's outcome, links or order. (1) Existing tests now read `deploy/server/compose.yaml`: besides `tests/test_server_deploy_files.py` (present at 0fcc222), I-002's `tests/test_planner_concurrency.py` and `tests/test_planner_threads.py` parse the web service's gunicorn command line and assert that the file carries no `--threads`, `--timeout` or `GUNICORN_CMD_ARGS`. The journald log-driver change must leave all of them passing unchanged (CON-001), or the packet must say explicitly that a test may change. (2) I-002's planner app installs a log filter at start (`apps/planner/logs.py`, TASK-008) that removes internet addresses from Django's own log records platform-wide. It serves ADR-005's secondary aim but is not the time limit: SPIKE-003's day-0 inventory records what each store holds with the filter in place, and Caddy, gunicorn, kernel and firewall output are outside it. VER-104's "no client-address field configured in Django logging" still holds at 5c2df1c (the LOGGING setting is unchanged). (3) The hosted test copy is now updated from GitHub `main` through the browser console (`docs/runbooks/droplet-deploy.md`, added 2026-12-06), so deploying this slice there deploys everything on `main`, including SLICE-001 (allowed together with this slice by Q-080 (a)) and I-002's merged work, whose state on that copy is I-002's business. The host-setup part of this slice (journal drop-in, timer, firewall logging, status file) must be written into that runbook route as well as the PC route. (4) The platform's LOGGING comment says application logs are "kept 14 days by the host"; after this slice the host keeps 5 days (ADR-005), so the packet should say whether that comment and the runbooks are corrected in this slice. (5) Base-sha: MANIFEST.md still records 0fcc222; execution repository HEAD, local `main` and `origin/main` are 5c2df1c33439b992c7eb8421dfcf0308b7bd21fc (read 2026-12-08). The packet records the base it actually uses; the lead updates the manifest.
 Dependencies: none
 Not-applicable: RISK-005 - counting is SLICE-005; CON-004 - this slice adds no data the pages involve beyond what SLICE-001 already carries; RISK-009 - YouTube is SLICE-003; RISK-017 - pictures are SLICE-004; RISK-105 - picture backups are covered in SLICE-004 and SLICE-007; RISK-107 - reader-response cookies and records are SLICE-001; ADR-003 - counting is SLICE-005; ADR-004 - videos are SLICE-003; ADR-007 - picture storage is SLICE-004; ADR-012 - the reader hold is SLICE-007; RISK-016 - content backup coverage is SLICE-007
 
@@ -260,6 +294,41 @@ Re-read on 2026-12-04 for this revision (read-only): execution repository
 Base-sha to HEAD is empty, and `pex.sh check-drift I-001` reports that HEAD
 matches the Base-sha. No drift.
 
+Re-read on 2026-12-08 for this revision (read-only, for what SLICE-002
+touches): execution repository `/home/user/nakuru-poultry-platform`, HEAD,
+local `main` and `origin/main` all equal
+`5c2df1c33439b992c7eb8421dfcf0308b7bd21fc`; MANIFEST.md "Base-sha" is
+still `0fcc222af75387d04d05afa60416f5526815fe63`, and `pex.sh check-drift
+I-001` reports DRIFT. First-parent merges since 0fcc222: pull requests 9
+and 10 (I-001 SLICE-001, T-009 and T-010), 11 (sign-in fix), 12 and 13,
+14 (I-002 SPIKE-002 reader) and 15 to 20 (I-002 TASK-004 to TASK-009).
+`git diff --name-only 0fcc222 5c2df1c` lists 214 paths. Against what
+SLICE-002 touches:
+
+| Area SLICE-002 changes or relies on | Changed since 0fcc222? | Finding |
+| --- | --- | --- |
+| Deploy files `deploy/server/` (compose, Caddyfile, setup, update) and the image's gunicorn command | No | Unchanged; the journald driver, Caddy and gunicorn settings start from the same files ADR-005 was designed on |
+| Django `LOGGING` in `config/settings/base.py` | No (the file changed only for the planner app, its database and router) | No access log or client-address field configured, as ADR-005 and VER-104 expect |
+| Existing alert record and worker heartbeat (`apps/core/models.py`, `apps/core/jobs.py`) | Alert no; job list one added line | I-002's hourly `planner_sweep` joined the job list; adding a daily log-age job is still additive |
+| Content module (`apps/content/`) | Yes, by SLICE-001's T-010 (written-items cards) | Exists, so ADR-005's daily job has its home |
+| Django log records | Yes: new `apps/planner/logs.py` filter (I-002 TASK-008) | Removes addresses from Django's records; additive, does not replace the time limit (Packet-watch (2)) |
+| Tests reading deploy files | Yes: new I-002 tests read `compose.yaml` | Must stay passing (Packet-watch (1)) |
+| Hosted test copy runbook `docs/runbooks/droplet-deploy.md` | Yes: browser-console update from GitHub `main` | SLICE-002's host setup must fit this route (Packet-watch (3)) |
+| Everything else (I-002 planner, reader, evidence files, front page and shared layout edits under I-002 ADR-015) | Yes | Touches no SLICE-002 interface, constraint or outcome |
+
+Verdict for SLICE-002: **packet-only**. No changed path touches an
+approved interface, constraint (CON-001 to CON-006) or outcome that
+SLICE-002 delivers; the Gate 6 packet records base 5c2df1c (or the HEAD it
+actually reads) and carries the Packet-watch points. Outside SLICE-002 and
+not material to it: I-002's planner tab and front-page link and its
+wide-screen tab tightening (`templates/web/_nav.html`, `_styles.html`,
+`landing.html`, shown only while I-002's planner switch is on) change the
+shared signed-in bar that ADR-014 measured. That change is governed by
+I-002's own ADR-015; no I-001 slice adds a menu item, so this map is
+unchanged, but the standing-rule sentence that ADR-014's measured widths
+"stay valid for the whole map" holds only for the bar without the planner
+tab.
+
 ## Changes for requirements v013 and design v005
 Approved delivery map v002 was invalidated when komy dropped the tablet
 publishing promise (requirements v013, SRC-048, SRC-049; design v005;
@@ -303,3 +372,24 @@ following changed.
 | SLICE-003, SLICE-004, SLICE-006, SLICE-007, SLICE-009 Not-applicable | ADR-014 and RISK-110 (and RISK-111 where it shares a link) recorded with reasons: the change is SLICE-001's and these slices add no menu item or bar change |
 | Repository drift | 2026-12-04 read added: HEAD equals Base-sha 0fcc222, no drift |
 | Not changed on purpose | RISK-201 (accepted, front page, which ADR-014 does not touch); SLICE-002 to SLICE-009 outcomes, order and horizons; the v013 and v005 change record above; 07-execution-handoff.md (Gate 6, not part of this revision) |
+
+## Changes for the SLICE-002 reopen
+Approved delivery map v004 was invalidated from Gate 5 on 2026-12-08
+(komy: "Yes, reopen for SLICE-002 (Recommended)"): SLICE-001 is built and
+merged, and the Now slice moves to SLICE-002, which I-002's TASK-010 needs
+first. Requirements v017, design v008, DEC-001 to DEC-013 and every
+accepted risk are unchanged. Slices, outcomes, links, Not-applicable
+records and the order 1 to 9 are unchanged. Only the following changed.
+
+| Item | Change |
+| --- | --- |
+| Header | Revision note for the v005 candidate |
+| New section Done | SLICE-001 recorded as done, with its building records (T-001 to T-010), the merges that closed it (13e123c, 8888047), the T-008 AC2 pass and Q-090; Q-080 (a) noted as still binding |
+| Now | SLICE-002, with why now: komy's reopen, SPIKE-003's 8 days, Q-080 (a), and I-002 TASK-010 waiting on it. SLICE-001's "why first" text is left to the approved baselines |
+| Next | SLICE-002 moved out; SLICE-003 to SLICE-008 unchanged, order 3 to 8 |
+| Later | A note that SLICE-001's record reads `Horizon: later` only because the toolkit has no done value; SLICE-009 unchanged |
+| Dependencies | The SLICE-002-to-SLICE-007 row now reads SLICE-003 to SLICE-007 on SLICE-001 (done, met); new rows for Q-080 (a), for I-002 TASK-010 depending on SLICE-002 (outside this initiative), and for SPIKE-003's 8 days; the alert-and-heartbeat row re-checked at 5c2df1c; the three SLICE-001-internal rows of v004 merged into one closed row |
+| SLICE-001 | `Horizon: now` to `later` and a new `Done:` field; every other field kept as in v004 |
+| SLICE-002 | `Horizon: next` to `now` and a new `Packet-watch` field from the drift read; Links, Actor-outcome, Includes, Dependencies and Not-applicable unchanged |
+| Repository drift | 2026-12-08 read added: HEAD 5c2df1c, 214 changed paths since 0fcc222, assessed against SLICE-002: packet-only |
+| Not changed on purpose | SLICE-003 to SLICE-009 records; RISK-201; earlier change records; 07-execution-handoff.md (still the v015 SLICE-001 packet; Gate 6 rewrites it after this map is approved) |

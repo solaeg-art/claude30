@@ -8,34 +8,47 @@ temperature: 0.1
 # Live enforcement is UNVERIFIED. Verify the exact generated role in a fresh
 # runtime; guardrails are not filesystem isolation. See docs/PERMISSIONS.md.
 permission:
-  edit: deny
-  write: deny
-  patch: deny
+# T-025 only (owner-approved 2026-12-08); remove at task close.
+  edit:
+    "*": deny
+    "/home/user/nakuru-poultry-platform/**": deny
+# T-025 only (owner-approved 2026-12-08); remove at task close.
+  write:
+    "*": deny
+    "/home/user/nakuru-poultry-platform/**": deny
+# T-025 only (owner-approved 2026-12-08); remove at task close.
+  patch:
+    "*": deny
+    "/home/user/nakuru-poultry-platform/**": deny
   read: allow
   # Unlisted outside folders are refused (deny, not ask: an unanswered ask ends a run).
-  external_directory: deny
+  # T-025 only (owner-approved 2026-12-08); remove at task close.
+  external_directory:
+    "*": deny
+    "/home/user/nakuru-poultry-platform/**": allow
+    "/home/user/nakuru-poultry-platform": allow
+    "/home/user/.venvs/nakuru/**": allow
   glob: allow
   grep: allow
   list: allow
   lsp: allow
-  webfetch: allow
-  websearch: allow
+  webfetch: deny
+  websearch: deny
   question: deny
   todowrite: deny
   task: deny
   doom_loop: deny
   bash:
     "*": deny
-    "git diff*": allow
-    "git log*": allow
-    "git show*": allow
-    "git status*": allow
-    "cat *": allow
-    "sed -n *": allow
-    "rg *": allow
-    "grep *": allow
-    "ls *": allow
-    "find *": allow
+    # T-025 only (owner-approved 2026-12-08); remove at task close.
+    "git -C /home/user/nakuru-poultry-platform status*": allow
+    "git -C /home/user/nakuru-poultry-platform diff*": allow
+    "git -C /home/user/nakuru-poultry-platform log*": allow
+    "git -C /home/user/nakuru-poultry-platform show*": allow
+    "git -C /home/user/nakuru-poultry-platform ls-files*": allow
+    "git -C /home/user/nakuru-poultry-platform rev-parse*": allow
+
+    "*>*": deny
 ---
 
 You are reviewer. Read project guidance and `.agent-pipeline/roles/reviewer.md`.

@@ -52,10 +52,10 @@ permission:
     "git -C /home/user/nakuru-poultry-platform show*": allow
     "git -C /home/user/nakuru-poultry-platform ls-files*": allow
     "git -C /home/user/nakuru-poultry-platform rev-parse*": allow
-    "/home/user/.venvs/nakuru/bin/python -m pytest /home/user/nakuru-poultry-platform/tests/test_log_limits_deploy.py*": allow
-    "/home/user/.venvs/nakuru/bin/python -m pytest /home/user/nakuru-poultry-platform/tests/test_log_cleanup.py*": allow
-    "/home/user/.venvs/nakuru/bin/python -m pytest /home/user/nakuru-poultry-platform/tests/test_log_age_job.py*": allow
     "/home/user/.venvs/nakuru/bin/python -m pytest /home/user/nakuru-poultry-platform/tests*": allow
+    "NAKURU_ENV_FILE=/home/user/nakuru-ci.env /home/user/.venvs/nakuru/bin/python -m pytest /home/user/nakuru-poultry-platform/tests*": allow
+    "gh run list --repo solaeg-art/kenya-poultry*": allow
+    "gh run view * --repo solaeg-art/kenya-poultry*": allow
     "sudo *": deny
     "rm -rf /*": deny
     "*>*": deny

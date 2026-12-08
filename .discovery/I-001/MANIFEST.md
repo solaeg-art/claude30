@@ -10,12 +10,12 @@
 Initiative: I-001
 Title: Farm planner, blog and academy add-on for Kenyan poultry farmers
 Created: 2026-11-27T17:52:59Z
-Status: ready-with-accepted-risks
-Current-owner: lead
+Status: readiness-rework
+Current-owner: delivery-slicer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: handoff v021 approved by komy (product-owner,risk-owner) against sha256:7a2ab5feceb754bb8170b697b458da2ca091220118baf83ef6abe76bc43f9a57 → next: lead
+Latest-handoff: packet-only: add an exception to Prohibited-paths (1) for TASK-011 follow-up fixes (rename the duplicate test, F-046 and F-047), no criterion change → next: delivery-slicer
 
 ## Profile
 Profile: standard
@@ -110,7 +110,8 @@ Current-handoff: v021
 | handoff/v018 | handoff | v018 | sha256:7df0cc15388cb8a5a367e1dfba3d7ac469f33f4f447fbca4313e17162706f3e1 | withdrawn |
 | handoff/v019 | handoff | v019 | sha256:7afc72400e33d3b26b9d1e61313904a8c98f4df446f13e39ffa2cfbff8538e94 | invalidated |
 | handoff/v020 | handoff | v020 | sha256:aa142bd19d386f02665cc6523dabeef3627a0031111901974a229aeba559cb0d | invalidated |
-| handoff/v021 | handoff | v021 | sha256:7a2ab5feceb754bb8170b697b458da2ca091220118baf83ef6abe76bc43f9a57 | approved |
+| handoff/v021 | handoff | v021 | sha256:7a2ab5feceb754bb8170b697b458da2ca091220118baf83ef6abe76bc43f9a57 | invalidated |
+| handoff/v022 | handoff | v022 | sha256:c02d30514fdc2385c0bf5093cf0cf78bd94854a9e416f0a7154990d64e1df6f9 | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -329,6 +330,7 @@ Coverage: handoff v021 sha256:7a2ab5feceb754bb8170b697b458da2ca091220118baf83ef6
 | 2026-12-08T14:25:49Z | handoff/v020 | sha256:aa142bd19d386f02665cc6523dabeef3627a0031111901974a229aeba559cb0d | exported | commit=0af9b3f289fbe64fc64eb02097d9f89ac9f64a35 |
 | 2026-12-08T16:19:55Z | handoff/v020 | sha256:aa142bd19d386f02665cc6523dabeef3627a0031111901974a229aeba559cb0d | rejected | route=readiness-rework; source=export 0af9b3f289fbe64fc64eb02097d9f89ac9f64a35 vs kenya-poultry merge ead8dee2399bec3b2f54e8ddb97a2b842336e3f1 (pull request 22), building record .agent-pipeline/tasks/T-023.md; reason=S7 check-drift before resuming TASK-012 (T-022 sitting paused at step 10d) found main ead8dee vs Base-sha 5f8cca0. Changed paths are only the T-023 fix to TASK-011 (kenya-poultry pull request 22, apply-host.sh, nakuru-logs.logrotate, tests/test_log_limits_deploy.py) |
 | 2026-12-08T16:32:35Z | handoff/v021 | sha256:7a2ab5feceb754bb8170b697b458da2ca091220118baf83ef6abe76bc43f9a57 | exported | commit=39d5287ccfb208fbca10779d27e15a2c1ba16acd |
+| 2026-12-08T18:36:10Z | handoff/v021 | sha256:7a2ab5feceb754bb8170b697b458da2ca091220118baf83ef6abe76bc43f9a57 | rejected | route=readiness-rework; source=export 39d5287ccfb208fbca10779d27e15a2c1ba16acd, readiness-020 F-046 and F-047, building record .agent-pipeline/tasks/T-022.md (closed), clone at ead8dee2399bec3b2f54e8ddb97a2b842336e3f1; reason=Owner chose to fix readiness-020 F-047 (tests/test_log_limits_deploy.py has two functions with the same name, so one TASK-011 test never runs) before TASK-013. Renaming it changes an existing test, which Prohibited-paths (1) forbids at Base-sha ead8dee (F-046). Packet needs an explicit exception for TASK-011 follow-up fixes |
 
 ## Transition log
 | When | From | To | Owner | Evidence |
@@ -488,3 +490,5 @@ Coverage: handoff v021 sha256:7a2ab5feceb754bb8170b697b458da2ca091220118baf83ef6
 | 2026-12-08T16:22:18Z | readiness-rework | readiness-review | independent-challenger | handoff v021 frozen sha256:7a2ab5feceb754bb8170b697b458da2ca091220118baf83ef6abe76bc43f9a57, packet-only drift refresh to ead8dee |
 | 2026-12-08T16:32:25Z | readiness-review | handoff-approval | human:komy (product-owner) | readiness-020 READY WITH ACCEPTED RISKS (F-044 medium handled in the resumed T-022 steps by taking the before listings ahead of the redeploy, F-045 to F-051 low, F-046 and F-047 carried to a follow-up before TASK-013) |
 | 2026-12-08T16:32:29Z | handoff-approval | ready-with-accepted-risks | lead | handoff v021 approved by komy (product-owner,risk-owner) against sha256:7a2ab5feceb754bb8170b697b458da2ca091220118baf83ef6abe76bc43f9a57 |
+| 2026-12-08T18:36:10Z | ready-with-accepted-risks | handoff-rejected | lead | execution rejected handoff/v021: Owner chose to fix readiness-020 F-047 (tests/test_log_limits_deploy.py has two functions with the same name, so one TASK-011 test never runs) before TASK-013. Renaming it changes an existing test, which Prohibited-paths (1) forbids at Base-sha ead8dee (F-046). Packet needs an explicit exception for TASK-011 follow-up fixes (route readiness-rework) |
+| 2026-12-08T18:36:12Z | handoff-rejected | readiness-rework | delivery-slicer | packet-only: add an exception to Prohibited-paths (1) for TASK-011 follow-up fixes (rename the duplicate test, F-046 and F-047), no criterion change |

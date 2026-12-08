@@ -324,6 +324,7 @@ Coverage: handoff v020 sha256:aa142bd19d386f02665cc6523dabeef3627a0031111901974a
 | 2026-12-04T13:27:34Z | handoff/v015 | sha256:f5785fde0f49282fefcd7dd84debdb3ba6067577e0526c85a094480cf65b4fe1 | exported | commit=46620acbd1ea32567e1b857b360134f8952c4a5e |
 | 2026-12-08T00:52:08Z | handoff/v019 | sha256:7afc72400e33d3b26b9d1e61313904a8c98f4df446f13e39ffa2cfbff8538e94 | exported | commit=6346c8a1cdb9c03ded5f3b2bddc6c70c7ebc01cc |
 | 2026-12-08T14:22:26Z | handoff/v019 | sha256:7afc72400e33d3b26b9d1e61313904a8c98f4df446f13e39ffa2cfbff8538e94 | rejected | route=readiness-rework; source=execution T-022 (TASK-012), check-drift I-001 at 5f8cca0, handoff v019 export 6346c8a sha256:7afc72400e33d3b26b9d1e61313904a8c98f4df446f13e39ffa2cfbff8538e94; reason=S7 drift before TASK-012: main moved from 5c2df1c to 5f8cca0 by this packet's own TASK-011 merge (PR 21) only. Packet-only refresh of Base-sha needed. |
+| 2026-12-08T14:25:49Z | handoff/v020 | sha256:aa142bd19d386f02665cc6523dabeef3627a0031111901974a229aeba559cb0d | exported | commit=0af9b3f289fbe64fc64eb02097d9f89ac9f64a35 |
 
 ## Transition log
 | When | From | To | Owner | Evidence |

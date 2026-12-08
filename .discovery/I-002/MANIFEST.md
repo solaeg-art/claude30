@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: ready-with-accepted-risks
-Current-owner: lead
+Status: readiness-rework
+Current-owner: delivery-slicer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: handoff v014 approved by komy (product-owner,risk-owner) against sha256:21f63d0b46b2c9b92b6806ad1c208c056ba7ee24d4d4728af0a089fc80674233 → next: lead
+Latest-handoff: drift assessment needed (TASK-009 and I-001 SLICE-002 merges), planner migration mismatch, planner database already exists on the copy, TASK-010 to run after I-001 TASK-013 → next: delivery-slicer
 
 ## Profile
 Profile: sensitive
@@ -33,8 +33,8 @@ Policy-receipt: komy | user-turn:2026-11-27/Q-023 b, Q-024 yes, Q-025 yes, I-002
 Policy-config-digest: sha256:70a1e411db96cd0912988eca4ddba1a4a3ce7e0ae677c6eb0efdeec98b0e5c76
 
 ## Repository
-Execution-repository: https://github.com/solaeg-art/kenya-poultry
-Base-sha: caa931d839459d1e98657627053669b0752766c0
+Execution-repository: /home/user/nakuru-poultry-platform
+Base-sha: 3d1aca69e4bb0599939902be429436914f1d70e7
 Agent-toolkit-version: v1.0.2
 Agent-toolkit-commit: 2db06e7f2ed25721f86de3aa95561f166d9c67c8
 
@@ -96,7 +96,7 @@ Current-handoff: v014
 | handoff/v013 | handoff | v013 | sha256:454d25889bba6c09dba06b8ebbec3c6c856a5447603fd086998f754ed7a18919 | invalidated |
 | design/v006 | design | v006 | sha256:38e621b1cc30e25e9eec57a07c62cee48d51f37abd6c66b0a84f2382f1713242 | approved |
 | delivery/v005 | delivery | v005 | sha256:8dc097321a0b8a56f0cbcf645691e700dc34e938c6a57d6ad0363c8fb5deb9e0 | approved |
-| handoff/v014 | handoff | v014 | sha256:21f63d0b46b2c9b92b6806ad1c208c056ba7ee24d4d4728af0a089fc80674233 | approved |
+| handoff/v014 | handoff | v014 | sha256:21f63d0b46b2c9b92b6806ad1c208c056ba7ee24d4d4728af0a089fc80674233 | invalidated |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -326,6 +326,7 @@ Coverage: handoff v014 sha256:21f63d0b46b2c9b92b6806ad1c208c056ba7ee24d4d4728af0
 | 2026-12-07T18:50:45Z | handoff/v013 | sha256:454d25889bba6c09dba06b8ebbec3c6c856a5447603fd086998f754ed7a18919 | exported | commit=d5af9f10bc36a1d61bf4ffab808bc2626d8ffda5 |
 | 2026-12-07T22:57:10Z | handoff/v013 | sha256:454d25889bba6c09dba06b8ebbec3c6c856a5447603fd086998f754ed7a18919 | rejected | route=design-rework; source=execution T-020 pass 2, kenya-poultry branch t-020-task009, handoff v013 export d5af9f1 sha256:454d25889bba6c09dba06b8ebbec3c6c856a5447603fd086998f754ed7a18919; reason=TASK-009 pass 2: with the planner switch on, the front page is 472 px wide at every width from 421 to 479 px, so Sign in needs sideways scrolling on large phones. The narrow-phone fit block is bounded at exactly max-width 420px by ADR-015 v005. Switch off fits everywhere. Measured by the lead in Chromium. |
 | 2026-12-07T23:07:31Z | handoff/v014 | sha256:21f63d0b46b2c9b92b6806ad1c208c056ba7ee24d4d4728af0a089fc80674233 | exported | commit=5bc83973170c247179da981fdd5e1479205a1810 |
+| 2026-12-08T20:52:13Z | handoff/v014 | sha256:21f63d0b46b2c9b92b6806ad1c208c056ba7ee24d4d4728af0a089fc80674233 | rejected | route=readiness-rework; source=export 5bc83973170c247179da981fdd5e1479205a1810 (sha256:21f63d0b46b2c9b92b6806ad1c208c056ba7ee24d4d4728af0a089fc80674233) vs kenya-poultry main 3d1aca69e4bb0599939902be429436914f1d70e7, building record .agent-pipeline/tasks/T-022.md; reason=S7 drift before TASK-010: main moved from 6e967f8 to 3d1aca6 (I-002 TASK-009 merge, pull request 20, and I-001 SLICE-002 work, pull requests 21 to 23, incl. host log steps now run by update.sh). Also found on the hosted copy and locally: planner models do not match the planner migrations (makemigrations would create planner 0005, Delete model Plan and Alter field id on arrangement), and the planner database was created empty on the copy during I-001 TASK-012 (T-022). Owner wants TASK-010 prepared now and run after I-001 TASK-013 (day 8, 2026-12-16) |
 
 ## Transition log
 | When | From | To | Owner | Evidence |
@@ -441,3 +442,5 @@ Coverage: handoff v014 sha256:21f63d0b46b2c9b92b6806ad1c208c056ba7ee24d4d4728af0
 | 2026-12-07T23:04:26Z | slicing | readiness-review | independent-challenger | handoff v014 frozen, TASK-009 narrow-phone bound 479.98 px from design v006 and delivery v005 |
 | 2026-12-07T23:06:55Z | readiness-review | handoff-approval | human:komy (product-owner) | readiness-012 READY WITH ACCEPTED RISKS (F-027, F-028 low), F-028 measured by the lead: fits 320 to 600 px in Chromium and Firefox |
 | 2026-12-07T23:07:29Z | handoff-approval | ready-with-accepted-risks | lead | handoff v014 approved by komy (product-owner,risk-owner) against sha256:21f63d0b46b2c9b92b6806ad1c208c056ba7ee24d4d4728af0a089fc80674233 |
+| 2026-12-08T20:52:13Z | ready-with-accepted-risks | handoff-rejected | lead | execution rejected handoff/v014: S7 drift before TASK-010: main moved from 6e967f8 to 3d1aca6 (I-002 TASK-009 merge, pull request 20, and I-001 SLICE-002 work, pull requests 21 to 23, incl. host log steps now run by update.sh). Also found on the hosted copy and locally: planner models do not match the planner migrations (makemigrations would create planner 0005, Delete model Plan and Alter field id on arrangement), and the planner database was created empty on the copy during I-001 TASK-012 (T-022). Owner wants TASK-010 prepared now and run after I-001 TASK-013 (day 8, 2026-12-16) (route readiness-rework) |
+| 2026-12-08T20:52:14Z | handoff-rejected | readiness-rework | delivery-slicer | drift assessment needed (TASK-009 and I-001 SLICE-002 merges), planner migration mismatch, planner database already exists on the copy, TASK-010 to run after I-001 TASK-013 |

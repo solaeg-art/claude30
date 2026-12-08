@@ -409,8 +409,9 @@ def main():
     else:
         (entries, oldest, rid, doc, redacted, notfound, hits,
          fw_count, fw_rid, fw_doc, fw_hits) = result
-        out("entries: %d | run id occurrences: %d | documentation-address "
-            "occurrences: %d | [REDACTED] lines with run id: %d"
+        out("entries searched: %d | run id occurrences: %d | "
+            "documentation-address occurrences: %d | [REDACTED] lines with "
+            "run id: %d"
             % (entries, rid, doc, redacted))
         out("journal total (AUTHORITATIVE): run id %d | docs %d"
             % (rid, doc))

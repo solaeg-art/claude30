@@ -35,10 +35,10 @@ If the lead has not confirmed the first four, do not start.
 
 ## The five rules for the whole sitting
 
-1. **Never paste a password, a key, a token, or the sending machine's
-   internet address into the chat.** The commands below are written so that
-   they cannot print one. If a command ever shows one, stop and tell the lead
-   — do not copy it.
+1. **Never paste a password, a key, a token, a log line, or the sending
+   machine's internet address into the chat.** The commands below are written
+   so that they cannot print one. If a command ever shows one, stop and tell
+   the lead — do not copy it.
 2. **Made-up data only.** The copy holds made-up test data. If you see
    anything that looks real, stop and tell the lead before going on.
 3. **Only this copy.** Nothing here touches production (which does not exist
@@ -104,6 +104,9 @@ documentation-address markers carry the day-8 result.
 **Paste back:** one line, for example: "Markers received; no sending address
 expected."
 
+**Stop rule:** if a marker the lead gives you differs from the table above (the
+task record), stop and say which one; do not search for a different value.
+
 ## Step 3. The version and every deployment since day 0 (AC3)
 
 ```
@@ -133,7 +136,9 @@ stat -c '%y' /root/nakuru-poultry-platform/.git/FETCH_HEAD 2>/dev/null
 - `FETCH_HEAD`: about 2026-12-08 (the day-0 deploy), not later.
 
 **Paste back:** the commit, the branch, "clean" or the file names, the reflog
-lines, the container lines, and the `FETCH_HEAD` date.
+lines, the container lines, and the `FETCH_HEAD` date. Also say in one line
+whether you or anyone deployed the copy after 2026-12-08 (the lead records the
+answer).
 
 **Stop rule (AC3):** if the commit is not `ead8dee`, or the reflog shows a move
 after 2026-12-08T17:36:31Z, or any container was created after
@@ -160,7 +165,8 @@ lines plus the container list):**
 
 - `Journal: the oldest entry is ... old.` — **6 days or less**;
 - `Text logs: the oldest entry is ... old.` — **6 days or less**;
-- `Daily run: last ran ... ago.` — **less than 1 day 2 hours**;
+- `Daily run: last ran ... ago.` — today's or yesterday's run (**less than
+  1 day 2 hours**); the per-run timer freshness is checked in step 7;
 - `Log driver of each container:` — **journald** for `db`, `web`, `worker`,
   `caddy`;
 - `Firewall logging: off`;
@@ -171,13 +177,16 @@ lines plus the container list):**
 **Paste back:** the whole output of the check (it has no secret and no
 address) and the four container lines.
 
-**Stop rule (AC3):** if the check differs from day 0 in any of these
-(driver, journal limit, timer, firewall logging off), **stop**: the 8-day
-window is void and restarts. Do not change a setting to get past it.
+**Stop rule (AC3):** if the check differs from day 0 in any of the four
+things AC3 compares (the journal and text-log ages, the log drivers, the
+timer or the firewall logging), **stop**: the 8-day window is void and
+restarts. The journal's configured limit is checked separately in step 5. Do
+not change a setting to get past it.
 
-**Stop rule (S3):** if `Journal` or `Text logs` is **older than 6 days**,
-stop and tell the lead at once (the daily deletion did not keep the limit).
-Do not delete or rotate anything by hand.
+**Stop rule (S3):** if `Journal` or `Text logs` is **older than 6 days**, or
+`Daily run` is **1 day 2 hours or more**, stop and tell the lead at once (the
+daily deletion did not keep the limit, or the daily run was missed). Do not
+delete or rotate anything by hand.
 
 ## Step 5. The journal limit (AC2)
 
@@ -219,11 +228,13 @@ lead at once. Do not start the service to catch up.
 
 **(7a) The run records.** From the step-4 output, find the block
 `Last 10 runs of the daily log-age job:` and check it. It should show **one
-row for each date from 2026-12-08 (Nairobi time) to today**, each row saying
-the run finished, the oldest-entry age it read (**6 days or less**), the timer
-time it read (**less than 1 day 2 hours before the row**), and no alert. If
-the list does not reach 2026-12-08, stop and ask the lead for the full run
-record (one read-only command); do not guess.
+row for each date from 2026-12-08 (Nairobi time) up to the most recent
+completed run** (today's row appears after about 04:00 Nairobi; a missing row
+for today before then is not a missed day). Each row should say the run
+finished, the oldest-entry age it read (**6 days or less**), the timer time it
+read (**less than 1 day 2 hours before the row**), and no alert. If the list
+does not reach 2026-12-08, stop and ask the lead for the full run record (one
+read-only command); do not guess.
 
 **(7b) The alerts.** Count the job's alerts and show their dates and kinds:
 
@@ -235,17 +246,20 @@ docker compose exec -T worker python manage.py shell -c "from apps.core.models i
 **What you should see:** `count 1`, and the only alert is the one you caused on
 day 0 as a test, dated **2026-12-08T17:22:27Z**, with the fixed message about
 a missing status file. Nothing newer. (On this test copy the alert email and
-SMS do not reach you; the database record is the evidence.)
+SMS do not reach you; the database record is the evidence.) If the count is 0,
+say so and ask the lead: the day-0 test record is missing. If it is more than
+1, note every date; any alert after the day-0 test one is a step 7 stop.
 
 **Paste back:** the "Last 10 runs" block, and the alert count with each
 alert's date and kind. If a message ever contains something that looks like an
 internet address, do not paste it — say so and stop.
 
-**Stop rule (S3):** if a date from 2026-12-08 to today has **no row**, or a row
-did not finish, or an oldest-entry age is **over 6 days**, or a timer time is
-**1 day 2 hours or more** before its row, or an alert was raised **after** the
-day-0 test alert (and the lead cannot explain it), stop and tell the lead at
-once. Record the row or date; do not fix anything.
+**Stop rule (S3):** if a date from 2026-12-08 up to the most recent completed
+run has **no row**, or a row did not finish, or an oldest-entry age is **over
+6 days**, or a timer time is **1 day 2 hours or more** before its row, or an
+alert was raised **after** the day-0 test alert (and the lead cannot explain
+it), stop and tell the lead at once. Record the row or date; do not fix
+anything.
 
 ---
 
@@ -255,7 +269,9 @@ once. Record the row or date; do not fix anything.
 
 The lead gives you the block `day8-inventory.txt`. It is one command: the
 first line, then the whole Python block, then the line `PY` on its own. Paste
-it once, from the first line to the final `PY`. It only reads.
+it once, from the first line to the final `PY`. It only reads. Unlike the
+day-0 script, it does **not** create the key file; it only reports whether it
+is present.
 
 The first line is exactly (the values are the recorded day-0 window, run id
 and four made-up addresses; keep them):
@@ -273,7 +289,9 @@ PY
 It may take a few minutes: it reads the whole current journal, every
 container's output, the four text logs and every other `/var/log` file,
 compressed copies included. Do not interrupt it and do not run anything else
-while it works.
+while it works. The journal normally holds only the last 5 days, so a day-0
+marker can appear there only if the limit failed; the text logs and their
+rotated copies are searched in full.
 
 **How to read the output** (about 45 to 60 short lines). It prints **counts,
 file names, entry dates and short hash prefixes only** — never a log line and
@@ -364,6 +382,9 @@ without pass or fail. You do not look it up and nothing is judged here.
 
 **Paste back:** nothing. When the lead sends the line, read it in step 11.
 
+**Stop rule:** none here — the field is recorded without pass or fail; if no
+source can be found, the record says "not found".
+
 ## Step 11. Read the SPIKE-003 result (AC4)
 
 When every step above is recorded, the lead sends you **one line** beginning
@@ -411,10 +432,11 @@ test -e /root/.nakuru-mark-hmac && echo "still there" || echo "gone"
 
 **Paste back:** the `stat` line and `gone`.
 
-**Stop rule:** if `rm` prints an error, or the last line is `still there`,
-stop and tell the lead. Do not retry with another flag and do not delete
-anything else. If any earlier step stopped on a marker, a missed run or a
-snapshot, do **not** delete the key; the lead decides.
+**Stop rule:** if the `stat` command printed an error because the file is
+already missing, or `rm` prints an error, or the last line is `still there`,
+stop and tell the lead before doing anything else. Do not retry with another
+flag and do not delete anything else. If any earlier step stopped on a marker,
+a missed run or a snapshot, do **not** delete the key; the lead decides.
 
 After `gone`, tell the lead "Sitting done; key file gone." Nothing else is
 run.
@@ -426,7 +448,7 @@ run.
 | Always paste back | Never paste |
 | --- | --- |
 | commit identifiers | a password, key or token |
-| setting entry **names** and the two configuration lines | setting values or file contents |
+| the journal-limit configuration lines | setting values or file contents |
 | counts, dates, ages, status words | a log line or a page body |
 | file names and the marker hash prefixes | the **sending** machine's address |
 | the inventory's whole output | a snapshot's contents or account details |
@@ -441,6 +463,9 @@ and say what you see in words. Stopping is always safe.
 | S1 | the server clock is before 2026-12-15T21:00:00Z | stop; the 8 days are not complete |
 | S3 | any day-0 marker is found, an oldest entry is over 6 days, or a daily run is missed | record the yes/no result and tell the lead at once; change nothing |
 | S4 | a marker is in an "other `/var/log` file", or a snapshot is over 7 days or was made in the window | record it and tell the lead; delete or reclassify nothing |
+| S5 | a step would need a new tool, permission or outside service | stop; this sitting allows none |
 | S6 | anything looks like a real address, personal data or real content | stop; hashes and made-up values only |
+| S7 | the drift check for I-001 before the sitting is not clean | do not start; the lead returns it to readiness |
+| S8 | the approved design does not say something a step needs | ask the lead; do not guess |
 | S9 | a step would show a secret, change a settings entry, or need access you do not hold | stop that step and tell the lead |
 | AC3 | the commit moved, a container was created after the run started, or the check differs | stop and let the lead decide whether the window restarts |

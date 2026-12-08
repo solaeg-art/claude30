@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: readiness-rework
-Current-owner: delivery-slicer
+Status: readiness-review
+Current-owner: independent-challenger
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: drift assessment needed (TASK-009 and I-001 SLICE-002 merges), planner migration mismatch, planner database already exists on the copy, TASK-010 to run after I-001 TASK-013 → next: delivery-slicer
+Latest-handoff: handoff v015 frozen, packet-only drift refresh to 3d1aca6, new TASK-011 migration fix, TASK-010 runs now and leaves the planner on (komy's choice, risk decision at approval) → next: independent-challenger
 
 ## Profile
 Profile: sensitive
@@ -97,6 +97,7 @@ Current-handoff: v014
 | design/v006 | design | v006 | sha256:38e621b1cc30e25e9eec57a07c62cee48d51f37abd6c66b0a84f2382f1713242 | approved |
 | delivery/v005 | delivery | v005 | sha256:8dc097321a0b8a56f0cbcf645691e700dc34e938c6a57d6ad0363c8fb5deb9e0 | approved |
 | handoff/v014 | handoff | v014 | sha256:21f63d0b46b2c9b92b6806ad1c208c056ba7ee24d4d4728af0a089fc80674233 | invalidated |
+| handoff/v015 | handoff | v015 | sha256:4252cf198ec878c12feaae246ed0d243854f6438137d7451ea5ae140bbabe3f3 | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -444,3 +445,4 @@ Coverage: handoff v014 sha256:21f63d0b46b2c9b92b6806ad1c208c056ba7ee24d4d4728af0
 | 2026-12-07T23:07:29Z | handoff-approval | ready-with-accepted-risks | lead | handoff v014 approved by komy (product-owner,risk-owner) against sha256:21f63d0b46b2c9b92b6806ad1c208c056ba7ee24d4d4728af0a089fc80674233 |
 | 2026-12-08T20:52:13Z | ready-with-accepted-risks | handoff-rejected | lead | execution rejected handoff/v014: S7 drift before TASK-010: main moved from 6e967f8 to 3d1aca6 (I-002 TASK-009 merge, pull request 20, and I-001 SLICE-002 work, pull requests 21 to 23, incl. host log steps now run by update.sh). Also found on the hosted copy and locally: planner models do not match the planner migrations (makemigrations would create planner 0005, Delete model Plan and Alter field id on arrangement), and the planner database was created empty on the copy during I-001 TASK-012 (T-022). Owner wants TASK-010 prepared now and run after I-001 TASK-013 (day 8, 2026-12-16) (route readiness-rework) |
 | 2026-12-08T20:52:14Z | handoff-rejected | readiness-rework | delivery-slicer | drift assessment needed (TASK-009 and I-001 SLICE-002 merges), planner migration mismatch, planner database already exists on the copy, TASK-010 to run after I-001 TASK-013 |
+| 2026-12-08T20:59:45Z | readiness-rework | readiness-review | independent-challenger | handoff v015 frozen, packet-only drift refresh to 3d1aca6, new TASK-011 migration fix, TASK-010 runs now and leaves the planner on (komy's choice, risk decision at approval) |

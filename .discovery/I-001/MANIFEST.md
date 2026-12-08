@@ -10,12 +10,12 @@
 Initiative: I-001
 Title: Farm planner, blog and academy add-on for Kenyan poultry farmers
 Created: 2026-11-27T17:52:59Z
-Status: slicing
-Current-owner: delivery-slicer
+Status: readiness-review
+Current-owner: independent-challenger
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: delivery v005 approved by komy (product-owner,delivery-rep) against sha256:3b477e3527cf9e52c6954b5dad6cc78b1218119e09bfae35eabc6c154563f5c5; draft the Now-slice handoff packet → next: delivery-slicer
+Latest-handoff: handoff v017 frozen for SLICE-002, 3 tasks, Base-sha 5c2df1c → next: independent-challenger
 
 ## Profile
 Profile: standard
@@ -105,7 +105,8 @@ Current-handoff: v015
 | delivery/v004 | delivery | v004 | sha256:701c8af45d4460d3d69c7fb3fd3848c01d42a5e7ba24db3b1e5470d328424d21 | invalidated |
 | handoff/v015 | handoff | v015 | sha256:f5785fde0f49282fefcd7dd84debdb3ba6067577e0526c85a094480cf65b4fe1 | invalidated |
 | delivery/v005 | delivery | v005 | sha256:3b477e3527cf9e52c6954b5dad6cc78b1218119e09bfae35eabc6c154563f5c5 | approved |
-| handoff/v016 | handoff | v016 | sha256:5e9bb214efbb4bc3fb64021d66a36e2032febe392d40d5543ef388dab270c3e0 | candidate |
+| handoff/v016 | handoff | v016 | sha256:5e9bb214efbb4bc3fb64021d66a36e2032febe392d40d5543ef388dab270c3e0 | withdrawn |
+| handoff/v017 | handoff | v017 | sha256:4e3d1e4a2c7861ac112bd670e2df5fe241fc3e7d431cf5262377efb9b3a2a0da | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -457,3 +458,4 @@ Coverage: delivery v005 sha256:3b477e3527cf9e52c6954b5dad6cc78b1218119e09bfae35e
 | 2026-12-08T00:24:27Z | ready-with-accepted-risks | slicing | delivery-slicer | gate 5 reopened by komy: SLICE-001 is built and merged (T-001 to T-010). Owner moves the Now slice to SLICE-002 (logs forget readers' internet addresses within 7 days), which I-002 TASK-010 needs first.; invalidated: delivery/v004 handoff/v015 |
 | 2026-12-08T00:30:11Z | slicing | delivery-approval | human:komy (product-owner) | delivery map frozen with SLICE-002 as Now and SLICE-001 done, drift to 5c2df1c packet-only for SLICE-002 |
 | 2026-12-08T00:31:11Z | delivery-approval | slicing | delivery-slicer | delivery v005 approved by komy (product-owner,delivery-rep) against sha256:3b477e3527cf9e52c6954b5dad6cc78b1218119e09bfae35eabc6c154563f5c5; draft the Now-slice handoff packet |
+| 2026-12-08T00:37:10Z | slicing | readiness-review | independent-challenger | handoff v017 frozen for SLICE-002, 3 tasks, Base-sha 5c2df1c |

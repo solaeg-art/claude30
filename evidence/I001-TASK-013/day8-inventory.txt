@@ -1,0 +1,554 @@
+python3 - 1796750710 1796751391 DAY0-04be8429a937a83c 192.0.2.109,198.51.100.192,203.0.113.136,2001:db8::6a6b:97f5 <<'PY'
+"""T-025 day-8 store inventory (CON-006, SPIKE-003 day 8). Read-only.
+
+Reuses the day-0 script (T-022 step 22) with the day-8 fixes:
+  * docker logs is read with BOTH output channels (stdout and stderr);
+  * a per-container count of 0 is cross-checked against the journal total,
+    and the journal total is named as authoritative;
+  * the whole current content of each store is searched, any date (the day-8
+    rule counts a run-id or documentation-address marker wherever it occurs),
+    and each hit is printed with its entry date;
+  * syslog-style dates without a year follow the year rule (F-039);
+  * the sending-address search is recorded as "not applicable: not captured
+    at day 0" (F-052); no keyed prefix is derived and no outside service is
+    used;
+  * the key file is only inspected, never created, never read, never printed;
+  * the journal and the container output are streamed, not held in memory.
+
+Prints counts, file names, entry dates and sha256-12 marker prefixes only:
+never a log line, never an internet address, never a secret.
+"""
+import bz2
+import calendar
+import glob
+import gzip
+import hashlib
+import lzma
+import os
+import re
+import subprocess
+import sys
+import time
+
+KEY_PATH = "/root/.nakuru-mark-hmac"
+TS = re.compile(r"^(\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d)")
+TIMEJSON = re.compile(r'"time"\s*:\s*"(\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d)')
+JEPOCH = re.compile(r"^(\d{9,11})(?:\.\d+)?(?:\s|$)")
+SYS = re.compile(r"^\s*([A-Z][a-z]{2})\s+(\d{1,2})\s+(\d\d:\d\d:\d\d)\b")
+LOG_NAMES = ("syslog", "kern.log", "ufw.log", "messages")
+PROJECT = "nakuru-test"
+HIT_LIMIT = 5000
+RUNID = ""
+DOCS = []
+RIDP = ""
+DOCP = []
+
+
+def out(*parts):
+    print(*parts)
+
+
+def sha12(text):
+    return hashlib.sha256(text.encode("utf-8", "replace")).hexdigest()[:12]
+
+
+def iso(epoch):
+    try:
+        return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(epoch))
+    except (ValueError, OSError):
+        return "?"
+
+
+def ago(epoch):
+    if epoch is None:
+        return "?"
+    delta = int(time.time()) - int(epoch)
+    if delta < 0:
+        return "in the future (%d s)" % (-delta)
+    return "%d d %d h" % (delta // 86400, (delta % 86400) // 3600)
+
+
+def run_code(cmd):
+    try:
+        proc = subprocess.run(cmd, capture_output=True, text=True,
+                              errors="replace", timeout=900)
+        return proc.returncode, proc.stdout.splitlines()
+    except Exception:
+        return 1, []
+
+
+def run(cmd):
+    return run_code(cmd)[1]
+
+
+def entry_epoch(line, mtime):
+    match = TS.match(line)
+    if match:
+        try:
+            return calendar.timegm(time.strptime(match.group(1),
+                                                 "%Y-%m-%dT%H:%M:%S"))
+        except ValueError:
+            return None
+    match = JEPOCH.match(line)
+    if match:
+        try:
+            return int(match.group(1))
+        except ValueError:
+            return None
+    match = SYS.match(line)
+    if match:
+        year = time.gmtime(mtime).tm_year
+        values = []
+        for candidate in (year, year - 1):
+            try:
+                values.append(calendar.timegm(time.strptime(
+                    "%d %s %d %s" % (candidate, match.group(1),
+                                     int(match.group(2)), match.group(3)),
+                    "%Y %b %d %H:%M:%S")))
+            except ValueError:
+                continue
+        if not values:
+            return None
+        if len(values) > 1 and values[0] > mtime:
+            return values[1]
+        return values[0]
+    match = TIMEJSON.search(line)
+    if match:
+        try:
+            return calendar.timegm(time.strptime(match.group(1),
+                                                 "%Y-%m-%dT%H:%M:%S"))
+        except ValueError:
+            return None
+    return None
+
+
+def entry_when(line, mtime):
+    epoch = entry_epoch(line, mtime)
+    return iso(epoch) if epoch is not None else "undated"
+
+
+def open_lines(path):
+    if path.endswith(".gz"):
+        opener = gzip.open
+    elif path.endswith(".bz2"):
+        opener = bz2.open
+    elif path.endswith(".xz"):
+        opener = lzma.open
+    else:
+        opener = open
+    try:
+        with opener(path, "rt", errors="replace") as handle:
+            for line in handle:
+                yield line
+    except Exception:
+        return
+
+
+def scan_one(line, mtime=0):
+    rid = doc = redacted = notfound = 0
+    hits = []
+    if RUNID and RUNID in line:
+        rid = line.count(RUNID)
+        hits.append(("run-id " + RIDP, entry_when(line, mtime), rid))
+        if "[REDACTED]" in line:
+            redacted += 1
+        if "Not Found" in line:
+            notfound += 1
+    for address, prefix in zip(DOCS, DOCP):
+        if address in line:
+            count = line.count(address)
+            doc += count
+            hits.append(("doc " + prefix, entry_when(line, mtime), count))
+    return rid, doc, redacted, notfound, hits
+
+
+def scan_stream(lines, mtime=0):
+    rid = doc = redacted = notfound = 0
+    hits = []
+    count = 0
+    for line in lines:
+        count += 1
+        r, d, red, nf, h = scan_one(line, mtime)
+        rid += r
+        doc += d
+        redacted += red
+        notfound += nf
+        if h:
+            room = HIT_LIMIT - len(hits)
+            if room > 0:
+                hits.extend(h[:room])
+    return rid, doc, redacted, notfound, hits, count
+
+
+def scan(lines, mtime=0):
+    r = scan_stream(lines, mtime)
+    return r[0], r[1], r[2], r[3], r[4]
+
+
+def print_hits(hits, label):
+    if not hits:
+        return
+    out("  HITS in %s (marker sha256-12 | entry date UTC | count):" % label)
+    for name, when, count in hits[:40]:
+        out("    %s | %s | %d" % (name, when, count))
+    if len(hits) > 40:
+        out("    + %d more hits" % (len(hits) - 40))
+    if len(hits) >= HIT_LIMIT:
+        out("    at least %d hits; only this many were stored, the counts "
+            "above are exact" % HIT_LIMIT)
+    out("  STOP AND ASK (S3/S4): a day-0 marker is present here.")
+
+
+def size(path):
+    try:
+        return os.path.getsize(path)
+    except OSError:
+        return -1
+
+
+def mtime_or_now(path):
+    try:
+        return os.path.getmtime(path)
+    except OSError:
+        return time.time()
+
+
+def key_state():
+    try:
+        st = os.stat(KEY_PATH)
+        return ("present (mode %o, %d bytes; never read or printed)"
+                % (st.st_mode & 0o777, st.st_size))
+    except OSError:
+        return ("ABSENT -- STOP AND ASK the lead (it must exist until the "
+                "last step)")
+
+
+def open_stream(cmd, merge=True):
+    try:
+        if merge:
+            proc = subprocess.Popen(
+                cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                text=True, errors="replace")
+        else:
+            proc = subprocess.Popen(
+                cmd, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+                text=True, errors="replace")
+        return proc
+    except Exception:
+        return None
+
+
+def close_stream(proc):
+    if proc is None:
+        return 1
+    try:
+        proc.stdout.close()
+    except Exception:
+        pass
+    try:
+        return proc.wait()
+    except Exception:
+        return 1
+
+
+def journal_scan():
+    cmd = ["journalctl", "-q", "--no-pager", "-o", "short-unix"]
+    proc = open_stream(cmd, merge=False)
+    if proc is None:
+        return None
+    entries = 0
+    oldest = None
+    rid = doc = redacted = notfound = 0
+    hits = []
+    fw_count = fw_rid = fw_doc = 0
+    fw_hits = []
+    try:
+        for line in proc.stdout:
+            entries += 1
+            if oldest is None:
+                match = JEPOCH.match(line)
+                if match:
+                    try:
+                        oldest = int(match.group(1))
+                    except ValueError:
+                        oldest = None
+            r, d, red, nf, h = scan_one(line)
+            rid += r
+            doc += d
+            redacted += red
+            notfound += nf
+            if h:
+                room = HIT_LIMIT - len(hits)
+                if room > 0:
+                    hits.extend(h[:room])
+            if "UFW" in line or "ufw" in line:
+                fw_count += 1
+                fr, fd, _a, _b, fh = scan_one(line)
+                fw_rid += fr
+                fw_doc += fd
+                if fh:
+                    room = HIT_LIMIT - len(fw_hits)
+                    if room > 0:
+                        fw_hits.extend(fh[:room])
+    finally:
+        close_stream(proc)
+    return (entries, oldest, rid, doc, redacted, notfound, hits,
+            fw_count, fw_rid, fw_doc, fw_hits)
+
+
+def container_scan(name):
+    proc = open_stream(["docker", "logs", "-t", name], merge=True)
+    if proc is None:
+        return "docker logs unavailable", 0, 0, 0, 0, []
+    rid, doc, redacted, notfound, hits, count = scan_stream(proc.stdout)
+    code = close_stream(proc)
+    if code != 0 and count == 0:
+        return "docker logs unavailable", 0, 0, 0, 0, []
+    return ("docker logs -t, stdout+stderr, all output", rid, doc,
+            redacted, notfound, hits)
+
+
+def container_rows():
+    return run(["docker", "ps", "-a",
+                "--filter", "label=com.docker.compose.project=" + PROJECT,
+                "--format", "{{.Names}}\t{{.State}}"])
+
+
+def store_c_files():
+    found = []
+    for name in LOG_NAMES:
+        found.extend(p for p in glob.glob("/var/log/" + name + "*")
+                     if os.path.isfile(p))
+    return sorted(set(found))
+
+
+def other_files():
+    root = "/var/log/journal"
+    found = []
+    for base, dirs, files in os.walk("/var/log"):
+        if base == root or base.startswith(root + "/"):
+            dirs[:] = []
+            continue
+        for name in files:
+            if any(name == log or name.startswith(log + ".")
+                   for log in LOG_NAMES):
+                continue
+            found.append(os.path.join(base, name))
+    return sorted(found)
+
+
+def leftover_logs():
+    found = []
+    for base, _dirs, files in os.walk("/var/lib/docker/containers"):
+        for name in files:
+            path = os.path.join(base, name)
+            if "local-logs" in base or name.endswith("-json.log"):
+                try:
+                    if os.path.getsize(path) > 0:
+                        found.append(path)
+                except OSError:
+                    pass
+    return found
+
+
+def oldest_entry(path):
+    mtime = mtime_or_now(path)
+    try:
+        for line in open_lines(path):
+            epoch = entry_epoch(line, mtime)
+            if epoch is not None:
+                return epoch
+    except Exception:
+        pass
+    return None
+
+
+def main():
+    global RUNID, DOCS, RIDP, DOCP
+    if len(sys.argv) < 5:
+        out("usage: python3 - START_SECONDS CUTOFF_SECONDS RUNID "
+            "DOC1,DOC2,DOC3,DOC4")
+        return 2
+    try:
+        start, cutoff = int(sys.argv[1]), int(sys.argv[2])
+    except ValueError:
+        out("START_SECONDS and CUTOFF_SECONDS must be whole seconds")
+        return 2
+    RUNID = sys.argv[3].strip()
+    DOCS = [d.strip() for d in sys.argv[4].split(",") if d.strip()]
+    if len(RUNID) < 16 or not DOCS:
+        out("run id or documentation addresses missing")
+        return 2
+    RIDP = sha12(RUNID)
+    DOCP = [sha12(d) for d in DOCS]
+    if len(sys.argv) > 5 and sys.argv[5].strip():
+        out("note: a fifth argument was given and ignored: the day-0 sending "
+            "address was not captured, so there is no keyed prefix (F-052).")
+
+    out("T-025 day-8 store inventory (read-only)")
+    out("day-0 run window: @%d (%s) .. @%d (%s)"
+        % (start, iso(start), cutoff, iso(cutoff)))
+    out("search: whole current content of every store, any date (the day-8 "
+        "rule counts a run-id or documentation-address marker wherever and "
+        "whenever it occurs; an undated hit counts as found).")
+    out("sending-address search: not applicable: not captured at day 0 "
+        "(F-052).")
+    out("markers (sha256-12): run-id %s; docs %s"
+        % (RIDP, ",".join(DOCP)))
+    out("year rule (F-039): a syslog-style date takes the year from the "
+        "file's modification time; if that would put the line after the "
+        "file, the previous year is used.")
+    out("key file: %s" % key_state())
+    out("now: %s (@%d)" % (iso(int(time.time())), int(time.time())))
+
+    result = journal_scan()
+    out("== (a) journal ==")
+    if result is None:
+        out("journal: journalctl could not be started -- STOP AND ASK")
+        rid = doc = 0
+    else:
+        (entries, oldest, rid, doc, redacted, notfound, hits,
+         fw_count, fw_rid, fw_doc, fw_hits) = result
+        out("entries: %d | run id occurrences: %d | documentation-address "
+            "occurrences: %d | [REDACTED] lines with run id: %d"
+            % (entries, rid, doc, redacted))
+        out("journal total (AUTHORITATIVE): run id %d | docs %d"
+            % (rid, doc))
+        print_hits(hits, "the journal")
+        if entries == 0:
+            out("journal: no entries returned -- STOP AND ASK")
+        elif oldest is None:
+            out("journal oldest entry: date not readable -- STOP AND ASK (an "
+                "undated store counts as found)")
+        else:
+            out("journal oldest entry: %s (age %s)"
+                % (iso(oldest), ago(oldest)))
+            if int(time.time()) - oldest > 6 * 86400:
+                out("  STOP AND ASK (S3): the journal's oldest entry is older "
+                    "than 6 days")
+
+    out("per container (both output channels):")
+    rows = container_rows()
+    if not rows:
+        out("  no containers of project %s -- STOP AND ASK" % PROJECT)
+    for row in rows:
+        name, state = (row.split("\t") + ["?"])[:2]
+        source, crid, cdoc, cred, cnf, chits = container_scan(name)
+        out("  %s [%s, %s]: run id %d | docs %d | [REDACTED]+run id %d | "
+            "Not Found+run id %d"
+            % (name, state, source, crid, cdoc, cred, cnf))
+        print_hits(chits, name)
+        if crid == 0:
+            if rid:
+                out("    cross-check: run id 0 per-container; journal total %d "
+                    "-- the journal total is AUTHORITATIVE, the per-container "
+                    "read is best-effort" % rid)
+            else:
+                out("    cross-check: run id 0 per-container and 0 in the "
+                    "journal total -- no run-id marker in either")
+        if cdoc == 0:
+            if doc:
+                out("    cross-check: docs 0 per-container; journal total %d "
+                    "-- the journal total is AUTHORITATIVE, the per-container "
+                    "read is best-effort" % doc)
+            else:
+                out("    cross-check: docs 0 per-container and 0 in the "
+                    "journal total -- no documentation-address marker in "
+                    "either")
+
+    kernel = run(["journalctl", "-q", "-k", "--no-pager", "-o", "short-unix"])
+    krid, kdoc, _kr, _kn, khits = scan(kernel)
+    out("kernel lines: %d | run id %d | docs %d"
+        % (len(kernel), krid, kdoc))
+    print_hits(khits, "the kernel lines")
+
+    out("firewall lines in the journal: %d | run id %d | docs %d"
+        % (fw_count if result is not None else 0,
+           fw_rid if result is not None else 0,
+           fw_doc if result is not None else 0))
+    if result is not None:
+        print_hits(fw_hits, "the firewall lines")
+
+    for path in ("/var/log/journal", "/run/log/journal"):
+        out("%s: %s" % (path, "present" if os.path.isdir(path) else "absent"))
+    out("journal disk: %s" % " ".join(run(["journalctl", "--disk-usage"])))
+
+    out("== (b) container log files ==")
+    if not rows:
+        out("no containers of project %s" % PROJECT)
+    for row in rows:
+        name, state = (row.split("\t") + ["?"])[:2]
+        driver = "".join(run(["docker", "inspect", "-f",
+                              "{{.HostConfig.LogConfig.Type}}",
+                              name])).strip()
+        out("  %s | %s | %s" % (name, state, driver or "unknown"))
+        if driver != "journald":
+            out("  STOP AND ASK: a container is not on journald (or its "
+                "driver could not be read)")
+    left = leftover_logs()
+    out("json-file/local log files with content: %d" % len(left))
+    for path in left[:20]:
+        lrid, ldoc, _lr, _ln, lhits = scan(open_lines(path),
+                                           mtime_or_now(path))
+        out("  %s | run id %d | docs %d" % (path, lrid, ldoc))
+        print_hits(lhits, path)
+    if left:
+        out("  report this count (expected 0) and STOP AND ASK if a marker "
+            "is present")
+
+    out("== (c) text logs ==")
+    files = store_c_files()
+    if not files:
+        out("no syslog / kern.log / ufw.log / messages file exists -- "
+            "STOP AND ASK")
+    for path in files:
+        mtime = mtime_or_now(path)
+        crid, cdoc, _cr, _cn, chits = scan(open_lines(path), mtime)
+        oldest = oldest_entry(path)
+        out("  %s | first dated line %s (%s old) | size %d | run id %d | "
+            "docs %d"
+            % (path,
+               iso(oldest) if oldest is not None else "none",
+               ago(oldest) if oldest is not None else "?",
+               size(path), crid, cdoc))
+        print_hits(chits, path)
+        if oldest is None:
+            out("    STOP AND ASK: no dated line found (an undated store "
+                "counts as found)")
+        elif int(time.time()) - oldest > 6 * 86400:
+            out("    STOP AND ASK (S3): this file's oldest line is older "
+                "than 6 days")
+
+    out("== other /var/log files ==")
+    others = other_files()
+    bad = []
+    for path in others:
+        orid, odoc, _or, _on, ohits = scan(open_lines(path),
+                                           mtime_or_now(path))
+        if orid or odoc:
+            bad.append((path, orid, odoc, ohits))
+    if bad:
+        for path, orid, odoc, ohits in bad:
+            out("  MARKER in %s: run id %d | docs %d"
+                % (path, orid, odoc))
+            print_hits(ohits, path)
+        out("  STOP AND ASK (S4): a marker is in an out-of-scope store; "
+            "delete nothing.")
+    else:
+        out("  0 of %d files hold a run-id or documentation-address marker"
+            % len(others))
+
+    out("== result ==")
+    out("sending-address: not applicable: not captured at day 0 (F-052)")
+    out("journal totals (AUTHORITATIVE): run id %d | docs %d" % (rid, doc))
+    out("markers (sha256-12): run-id %s; docs %s"
+        % (RIDP, ",".join(DOCP)))
+    out("expected in every store: 0 found occurrences. Any HITS line above "
+        "is a STOP AND ASK (S3/S4); delete nothing.")
+    out("done.")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+PY

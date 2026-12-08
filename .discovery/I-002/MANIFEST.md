@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: readiness-review
-Current-owner: independent-challenger
+Status: handoff-approval
+Current-owner: human:komy (product-owner)
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: handoff v015 frozen, packet-only drift refresh to 3d1aca6, new TASK-011 migration fix, TASK-010 runs now and leaves the planner on (komy's choice, risk decision at approval) → next: independent-challenger
+Latest-handoff: readiness-013 READY WITH ACCEPTED RISKS, F-029 to F-031 medium and F-032 low. komy saw the F-031 facts before deciding. F-029 goes into the TASK-011 building spec, F-030 end is recorded with the approval and in the coming I-001 update → next: human:komy (product-owner)
 
 ## Profile
 Profile: sensitive
@@ -446,3 +446,4 @@ Coverage: handoff v014 sha256:21f63d0b46b2c9b92b6806ad1c208c056ba7ee24d4d4728af0
 | 2026-12-08T20:52:13Z | ready-with-accepted-risks | handoff-rejected | lead | execution rejected handoff/v014: S7 drift before TASK-010: main moved from 6e967f8 to 3d1aca6 (I-002 TASK-009 merge, pull request 20, and I-001 SLICE-002 work, pull requests 21 to 23, incl. host log steps now run by update.sh). Also found on the hosted copy and locally: planner models do not match the planner migrations (makemigrations would create planner 0005, Delete model Plan and Alter field id on arrangement), and the planner database was created empty on the copy during I-001 TASK-012 (T-022). Owner wants TASK-010 prepared now and run after I-001 TASK-013 (day 8, 2026-12-16) (route readiness-rework) |
 | 2026-12-08T20:52:14Z | handoff-rejected | readiness-rework | delivery-slicer | drift assessment needed (TASK-009 and I-001 SLICE-002 merges), planner migration mismatch, planner database already exists on the copy, TASK-010 to run after I-001 TASK-013 |
 | 2026-12-08T20:59:45Z | readiness-rework | readiness-review | independent-challenger | handoff v015 frozen, packet-only drift refresh to 3d1aca6, new TASK-011 migration fix, TASK-010 runs now and leaves the planner on (komy's choice, risk decision at approval) |
+| 2026-12-08T21:06:09Z | readiness-review | handoff-approval | human:komy (product-owner) | readiness-013 READY WITH ACCEPTED RISKS, F-029 to F-031 medium and F-032 low. komy saw the F-031 facts before deciding. F-029 goes into the TASK-011 building spec, F-030 end is recorded with the approval and in the coming I-001 update |

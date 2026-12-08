@@ -10,12 +10,12 @@
 Initiative: I-001
 Title: Farm planner, blog and academy add-on for Kenyan poultry farmers
 Created: 2026-11-27T17:52:59Z
-Status: ready-with-accepted-risks
-Current-owner: lead
+Status: readiness-review
+Current-owner: independent-challenger
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: handoff v023 approved by komy (product-owner,risk-owner) against sha256:27cb336b7e10fb17bdf4ae1cd068e46fe6e7479a4e452c71b2ac74001e3e6b12 → next: lead
+Latest-handoff: handoff v024 frozen sha256:4c1961c569309f66426476af8e41f3869bd13ec7ced8495bb4f9ccadb6832544, packet-only drift refresh to 3d1aca6, F-052 rule proposed for komy → next: independent-challenger
 
 ## Profile
 Profile: standard
@@ -34,7 +34,7 @@ Policy-config-digest: sha256:70a1e411db96cd0912988eca4ddba1a4a3ce7e0ae677c6eb0ef
 
 ## Repository
 Execution-repository: /home/user/nakuru-poultry-platform
-Base-sha: ead8dee2399bec3b2f54e8ddb97a2b842336e3f1
+Base-sha: 3d1aca69e4bb0599939902be429436914f1d70e7
 Agent-toolkit-version: v1.0.2
 Agent-toolkit-commit: 2db06e7f2ed25721f86de3aa95561f166d9c67c8
 
@@ -112,7 +112,8 @@ Current-handoff: v023
 | handoff/v020 | handoff | v020 | sha256:aa142bd19d386f02665cc6523dabeef3627a0031111901974a229aeba559cb0d | invalidated |
 | handoff/v021 | handoff | v021 | sha256:7a2ab5feceb754bb8170b697b458da2ca091220118baf83ef6abe76bc43f9a57 | invalidated |
 | handoff/v022 | handoff | v022 | sha256:c02d30514fdc2385c0bf5093cf0cf78bd94854a9e416f0a7154990d64e1df6f9 | withdrawn |
-| handoff/v023 | handoff | v023 | sha256:27cb336b7e10fb17bdf4ae1cd068e46fe6e7479a4e452c71b2ac74001e3e6b12 | approved |
+| handoff/v023 | handoff | v023 | sha256:27cb336b7e10fb17bdf4ae1cd068e46fe6e7479a4e452c71b2ac74001e3e6b12 | invalidated |
+| handoff/v024 | handoff | v024 | sha256:4c1961c569309f66426476af8e41f3869bd13ec7ced8495bb4f9ccadb6832544 | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -334,6 +335,7 @@ Coverage: handoff v023 sha256:27cb336b7e10fb17bdf4ae1cd068e46fe6e7479a4e452c71b2
 | 2026-12-08T16:32:35Z | handoff/v021 | sha256:7a2ab5feceb754bb8170b697b458da2ca091220118baf83ef6abe76bc43f9a57 | exported | commit=39d5287ccfb208fbca10779d27e15a2c1ba16acd |
 | 2026-12-08T18:36:10Z | handoff/v021 | sha256:7a2ab5feceb754bb8170b697b458da2ca091220118baf83ef6abe76bc43f9a57 | rejected | route=readiness-rework; source=export 39d5287ccfb208fbca10779d27e15a2c1ba16acd, readiness-020 F-046 and F-047, building record .agent-pipeline/tasks/T-022.md (closed), clone at ead8dee2399bec3b2f54e8ddb97a2b842336e3f1; reason=Owner chose to fix readiness-020 F-047 (tests/test_log_limits_deploy.py has two functions with the same name, so one TASK-011 test never runs) before TASK-013. Renaming it changes an existing test, which Prohibited-paths (1) forbids at Base-sha ead8dee (F-046). Packet needs an explicit exception for TASK-011 follow-up fixes |
 | 2026-12-08T18:41:25Z | handoff/v023 | sha256:27cb336b7e10fb17bdf4ae1cd068e46fe6e7479a4e452c71b2ac74001e3e6b12 | exported | commit=0e82b99c63aaeaeac4fd8a9ec783f620024e88ee |
+| 2026-12-08T19:09:05Z | handoff/v023 | sha256:27cb336b7e10fb17bdf4ae1cd068e46fe6e7479a4e452c71b2ac74001e3e6b12 | rejected | route=readiness-rework; source=export 0e82b99c63aaeaeac4fd8a9ec783f620024e88ee vs kenya-poultry merge 3d1aca69e4bb0599939902be429436914f1d70e7 (pull request 23), building record .agent-pipeline/tasks/T-024.md; reason=S7 drift after the planned F-047 fix: main moved from ead8dee to 3d1aca6 (kenya-poultry pull request 23, T-024, tests/test_log_limits_deploy.py only). Also settle readiness-021 F-052 (sender address not captured at day 0) before TASK-013 |
 
 ## Transition log
 | When | From | To | Owner | Evidence |
@@ -498,3 +500,6 @@ Coverage: handoff v023 sha256:27cb336b7e10fb17bdf4ae1cd068e46fe6e7479a4e452c71b2
 | 2026-12-08T18:37:20Z | readiness-rework | readiness-review | independent-challenger | handoff v023 frozen sha256:27cb336b7e10fb17bdf4ae1cd068e46fe6e7479a4e452c71b2ac74001e3e6b12, narrow test-rename exception for the F-047 fix, TASK-012 done (v022 failed the format check) |
 | 2026-12-08T18:41:15Z | readiness-review | handoff-approval | human:komy (product-owner) | readiness-021 READY WITH ACCEPTED RISKS (F-052 medium carried to the drift refresh after the F-047 fix, F-053 to F-056 low) |
 | 2026-12-08T18:41:19Z | handoff-approval | ready-with-accepted-risks | lead | handoff v023 approved by komy (product-owner,risk-owner) against sha256:27cb336b7e10fb17bdf4ae1cd068e46fe6e7479a4e452c71b2ac74001e3e6b12 |
+| 2026-12-08T19:09:05Z | ready-with-accepted-risks | handoff-rejected | lead | execution rejected handoff/v023: S7 drift after the planned F-047 fix: main moved from ead8dee to 3d1aca6 (kenya-poultry pull request 23, T-024, tests/test_log_limits_deploy.py only). Also settle readiness-021 F-052 (sender address not captured at day 0) before TASK-013 (route readiness-rework) |
+| 2026-12-08T19:09:06Z | handoff-rejected | readiness-rework | delivery-slicer | packet-only drift (T-024 test-only fix, pull request 23) plus F-052 rule for the uncaptured sender address |
+| 2026-12-08T19:10:58Z | readiness-rework | readiness-review | independent-challenger | handoff v024 frozen sha256:4c1961c569309f66426476af8e41f3869bd13ec7ced8495bb4f9ccadb6832544, packet-only drift refresh to 3d1aca6, F-052 rule proposed for komy |

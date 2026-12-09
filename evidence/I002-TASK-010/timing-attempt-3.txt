@@ -1,3 +1,20 @@
 ATTEMPT 3 start 2026-12-09T18:39:22Z host 139-59-189-18.sslip.io
 tokens sha256-12: cb0992855bad 57a45fa3b394 a1964002e985 53d40bee9bd2 069ae48f94af
 BASELINE signin_get   statuses [200] max 0.444 ok
+BASELINE signin_phone statuses [302] max 0.342 ok
+BASELINE order_list   statuses [302] max 0.315 ok
+BASELINE order_page   statuses [302] max 0.318 ok
+BASELINE home         statuses [200] max 0.459 ok
+FIFTH status 200 seconds 0.347 busy True
+HOLD window last request at 24.620 seconds after the first send
+HOLD PAGE signin_get   counted 10/10 ok 10 ok
+HOLD PAGE signin_phone counted 10/10 ok 10 ok
+HOLD PAGE order_list   counted 10/10 ok 10 ok
+HOLD PAGE order_page   counted 10/10 ok 10 ok
+HOLD PAGE home         counted 10/10 ok 10 ok
+HELD 1 status 200 seconds 60.494 shown True ok
+HELD 2 status 200 seconds 60.441 shown True ok
+HELD 3 status 200 seconds 60.480 shown True ok
+HELD 4 status 200 seconds 60.488 shown True ok
+ATTEMPT 3 end 2026-12-09T18:40:45Z
+ATTEMPT 3 SUMMARY baseline_ok True counted_ok True pages_ok True fifth_ok True held_ok True

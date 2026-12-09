@@ -19,3 +19,5 @@ Lead relay of komy's console sitting. Made-up data only; no secrets, no sending-
 
 ## Resume (2026-12-09, after T-028)
 - Lead: guide revised (tester-4) and read; check-drift I-002 to be run before step 6.
+- Resume R.1-R.7: variables set (ADDR, RUNID, TOK0-TOK3), echo shows both.
+- Resume step 6 (about 15:53 UTC): fast-forward 1edc74c..b7fd1c8 (3 new files); log settings installed; build ok; platform migrate 'Applying planner.0005_planner_database_rights... OK' (recorded on the platform database); no planner models warning; worker and web Started, caddy Running, db Healthy; clean-up removed 0, vacuum 0B; 'Updated.'; no error. The update line was pasted again at the prompt afterwards (not run; komy told to clear it). Screenshots R6-78..80.png.

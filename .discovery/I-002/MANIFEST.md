@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: ready-with-accepted-risks
-Current-owner: lead
+Status: readiness-rework
+Current-owner: delivery-slicer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: handoff v016 approved by komy (product-owner,risk-owner,data-owner,architect) against sha256:8e5e19950e2bae1f86287feac1ff695a0b69188862f6678f94a98bbf4b449718 → next: lead
+Latest-handoff: add a fix task before TASK-010 resumes: grant the app role rights in the planner database (tables and future tables), with a test that uses the web role, TASK-010 resumes from its deploy step after the merge → next: delivery-slicer
 
 ## Profile
 Profile: sensitive
@@ -98,7 +98,7 @@ Current-handoff: v016
 | delivery/v005 | delivery | v005 | sha256:8dc097321a0b8a56f0cbcf645691e700dc34e938c6a57d6ad0363c8fb5deb9e0 | approved |
 | handoff/v014 | handoff | v014 | sha256:21f63d0b46b2c9b92b6806ad1c208c056ba7ee24d4d4728af0a089fc80674233 | invalidated |
 | handoff/v015 | handoff | v015 | sha256:4252cf198ec878c12feaae246ed0d243854f6438137d7451ea5ae140bbabe3f3 | invalidated |
-| handoff/v016 | handoff | v016 | sha256:8e5e19950e2bae1f86287feac1ff695a0b69188862f6678f94a98bbf4b449718 | approved |
+| handoff/v016 | handoff | v016 | sha256:8e5e19950e2bae1f86287feac1ff695a0b69188862f6678f94a98bbf4b449718 | invalidated |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -334,6 +334,7 @@ Coverage: handoff v016 sha256:8e5e19950e2bae1f86287feac1ff695a0b69188862f6678f94
 | 2026-12-08T21:07:19Z | handoff/v015 | sha256:4252cf198ec878c12feaae246ed0d243854f6438137d7451ea5ae140bbabe3f3 | exported | commit=8ff06e66963118575582dbccd0dd3cea4482852e |
 | 2026-12-09T01:33:58Z | handoff/v015 | sha256:4252cf198ec878c12feaae246ed0d243854f6438137d7451ea5ae140bbabe3f3 | rejected | route=readiness-rework; source=export 8ff06e66963118575582dbccd0dd3cea4482852e vs kenya-poultry merge 1edc74c2abb34be9d22b55c2ecaf6cc3997e04ff (pull request 24), building record .agent-pipeline/tasks/T-026.md; reason=S7 drift after TASK-011: main moved from 3d1aca6 to 1edc74c (kenya-poultry pull request 24, T-026, the planner migration fix by owner decision a). TASK-010 needs the refreshed Base-sha and komy's recorded widened-exposure decision in place of the empty field (readiness-013 F-032) |
 | 2026-12-09T01:44:51Z | handoff/v016 | sha256:8e5e19950e2bae1f86287feac1ff695a0b69188862f6678f94a98bbf4b449718 | exported | commit=7740c5cd0cfe390dc8c0798bfdf2abb79099fa20 |
+| 2026-12-09T10:40:10Z | handoff/v016 | sha256:8e5e19950e2bae1f86287feac1ff695a0b69188862f6678f94a98bbf4b449718 | rejected | route=readiness-rework; source=export 7740c5cd0cfe390dc8c0798bfdf2abb79099fa20, building record .agent-pipeline/tasks/T-027.md, relay record evidence/I002-TASK-010/sitting.md, copy at 1edc74c2abb34be9d22b55c2ecaf6cc3997e04ff; reason=TASK-010 sitting step 13 on the hosted copy: every planner request answered 500 and no plan was saved. The web role has no rights on planner_plan in the planner database (has_table_privilege SELECT and INSERT false, no grants on the table). The planner database setup never grants the app role rights on planner tables, and the build tests run as the owner, so CI missed it. komy chose switch off and a proper fix. Planner switched off again |
 
 ## Transition log
 | When | From | To | Owner | Evidence |
@@ -459,3 +460,5 @@ Coverage: handoff v016 sha256:8e5e19950e2bae1f86287feac1ff695a0b69188862f6678f94
 | 2026-12-09T01:39:12Z | readiness-rework | readiness-review | independent-challenger | handoff v016 frozen, packet-only drift to 1edc74c (TASK-011 merged, main CI 48205860311 success), komy's widened-exposure decision filled into TASK-010 |
 | 2026-12-09T01:44:38Z | readiness-review | handoff-approval | human:komy (product-owner) | readiness-014 READY WITH ACCEPTED RISKS, F-033 medium decided by komy with this approval (switch off at the first planned new day-8 date), F-034 and F-035 low, komy keeps decision (a) knowing the process-wide wrapper during migration commands |
 | 2026-12-09T01:44:42Z | handoff-approval | ready-with-accepted-risks | lead | handoff v016 approved by komy (product-owner,risk-owner,data-owner,architect) against sha256:8e5e19950e2bae1f86287feac1ff695a0b69188862f6678f94a98bbf4b449718 |
+| 2026-12-09T10:40:10Z | ready-with-accepted-risks | handoff-rejected | lead | execution rejected handoff/v016: TASK-010 sitting step 13 on the hosted copy: every planner request answered 500 and no plan was saved. The web role has no rights on planner_plan in the planner database (has_table_privilege SELECT and INSERT false, no grants on the table). The planner database setup never grants the app role rights on planner tables, and the build tests run as the owner, so CI missed it. komy chose switch off and a proper fix. Planner switched off again (route readiness-rework) |
+| 2026-12-09T10:40:11Z | handoff-rejected | readiness-rework | delivery-slicer | add a fix task before TASK-010 resumes: grant the app role rights in the planner database (tables and future tables), with a test that uses the web role, TASK-010 resumes from its deploy step after the merge |

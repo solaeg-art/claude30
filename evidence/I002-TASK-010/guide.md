@@ -4,7 +4,8 @@ This is the sitting for TASK-010 of the farm-planner work (I-002). You will put
 the newest version on the internet test copy (the DigitalOcean server), check
 that the planner's own database is empty, switch the planner on, prove that no
 plan link or answer appears in any log, prove that the site stays quick while
-four plans are being made, and leave the planner **on** with made-up data only.
+four plans are being made, and leave the planner **on** (komy's decision: no end
+date).
 
 Read it one step at a time. **Do not run several steps at once.** After each
 step, paste back only what the step asks for. The lead checks each answer
@@ -45,15 +46,17 @@ Every command that changes `app.env` is written as a single line for this
 reason; paste those one line at a time.
 
 **One more rule, for this sitting only:** from the moment the planner is
-switched on (step 12) until the switch-off, anyone on the internet can use the
-planner there. You accepted this on 2026-12-08 ("Widened exposure") and again
-with handoff v016 on 2026-12-09. The next section says exactly what that means.
+switched on (step 12), with no end date, anyone on the internet can use the
+planner there. You accepted this on 2026-12-08 ("Widened exposure") and widened
+it with the v018 approval on 2026-12-09 (no end date; you may switch it off at
+any time). The next section says exactly what that means.
 
 ---
 
 ## Read this before you switch it on
 
-You are accepting, for the period from this sitting until the switch-off:
+You are accepting, from the switch-on with no end date (you may switch it off
+at any time):
 
 - **Data:** a stranger may type real farm answers into the form, so the copy
   could hold farm details that are not made up. Nobody checks each plan during
@@ -72,11 +75,10 @@ AI key is on the copy, so nothing leaves the copy; the "Pilot test copy" banner
 and the "approximate" labels show; plans delete themselves 30 days after the
 last visit; and this sitting checks the plans at its end.
 
-**When it ends:** the planner stays **on** after this sitting. It goes off on
-the first planned new day-8 date of I-001's new 8-day test — about 8 days after
-the go-live time you record at the end — even if I-001's count restarts after a
-rebuild. You may switch it off earlier at any time. This sitting does **not**
-switch it off.
+**When it ends:** it does not have a planned end. The planner stays **on**
+after this sitting with no end date (komy's v018 decision); I-001's new test
+does **not** switch it off. You may switch it off at any time. This sitting
+does **not** switch it off.
 
 If you are not comfortable with that, stop now and tell the lead; the switch
 stays off and the lead takes it from there.
@@ -89,10 +91,11 @@ stays off and the lead takes it from there.
 | --- | --- |
 | The copy's public address | `https://139-59-189-18.sslip.io` — check this is still the address; if not, use the one you are given |
 | The platform folder on the server | `/root/nakuru-poultry-platform` |
-| The commit this sitting deploys | `1edc74c2abb34be9d22b55c2ecaf6cc3997e04ff` (short: `1edc74c`) |
-| The commit recorded in step 1 | recorded at the sitting (expected `ead8dee2399bec3b2f54e8ddb97a2b842336e3f1`) — this is the rollback version |
-| GitHub's `main` before the sitting | the lead runs `pex.sh check-drift I-002`: main must still be `1edc74c`; if it moved, stop (S7) |
-| CI on `1edc74c` | GitHub run 48205860311, `completed` / `success` (tester read it 2026-12-09). If the lead cannot confirm this, stop (S3) |
+| The commit this resumed sitting deploys | `b7fd1c8b9ddc13ce05a63b856a4233b3af5439ae` (short: `b7fd1c8`) |
+| The copy before the resumed deploy | `1edc74c2abb34be9d22b55c2ecaf6cc3997e04ff` (the paused sitting's deploy); this is the rollback version (`ead8dee` remains the paused sitting's earlier base) |
+| GitHub's `main` before the resumed sitting | the lead runs `pex.sh check-drift I-002`: main must still be `b7fd1c8`; if it moved, stop (S7) |
+| CI on `b7fd1c8` | GitHub run 48337501715, `completed` / `success` (tester read it 2026-12-09). If the lead cannot confirm this, stop (S3) |
+| CI on `1edc74c` (the paused base) | GitHub run 48205860311, `completed` / `success`; recorded from the paused sitting |
 | The made-up run id | `T010-5c1e9a7d2b64` |
 | The made-up log-run token | `4f3c2a19b8d7e6054f3c2a19b8d7e6054f3c2a19b8d7e6054f3c2a19b8d7e605` |
 | The made-up switch-off-run token | 64 zeros: `0000000000000000000000000000000000000000000000000000000000000000` |
@@ -108,8 +111,8 @@ credentials: they are safe to type and they identify this sitting's requests.
 They are still never pasted back from a log or a page; the search prints only
 their short fingerprints.
 
-The lead has also run `pex.sh check-drift I-002` before the sitting (S7) and
-will run it again at the end (expected: main still `1edc74c`).
+The lead has also run `pex.sh check-drift I-002` before the resumed sitting (S7)
+and will run it again at the end (expected: main still `b7fd1c8`).
 
 The timed order pages are requested **without signing in**, so they answer the
 sign-in redirect (`302`). That is deliberate: no password and no sign-in code
@@ -155,7 +158,30 @@ the names.
 
 ---
 
+## Resuming on 2026-12-09 (after the pause at step 13)
+
+The sitting paused at step 13 on 2026-12-09 because the web role had no rights
+on `planner_plan`. T-028 fixed that (migration 0005, merged as `b7fd1c8`). The
+copy now runs `1edc74c` with the switch off (the `NAKURU_PLANNER_PUBLIC` line was
+removed) and the `GUNICORN_CMD_ARGS` line still present. The planner database is
+empty (0 plans).
+
+- **Steps 1-5 and 10-11 already passed and are not repeated.** Do not run them
+  again. Their pasted results stay as the record.
+- **Start at step 6** and run steps 6, 7, 8, 9, 11a, 12, 13, 14, 15, 16, 17,
+  18, 19, 20, 21.
+- **Set the console variables again** (the console was reconnected): rerun the
+  `ADDR`, `RUNID`, `TOK0`-`TOK3` block above before step 6.
+- **Set `RUN_WINDOW_START` again just before the resumed switch-on** (step 12),
+  not before step 11. Step 19's search covers this new window; the paused
+  sitting's step-11 start is not used.
+
+---
+
 # Part A — record the before-state (nothing is changed)
+
+> Steps 1-5 passed on 2026-12-09 and are not repeated on the resume. They are
+> kept below as the record; do not run them again.
 
 ## Step 1. Open the server console and record the version
 
@@ -287,13 +313,14 @@ planner link is already visible, **stop** before the deploy.
 
 ---
 
-# Part B — deploy `main` at `1edc74c` (AC1, start state)
+# Part B — deploy `main` at `b7fd1c8` (AC1, resumed start state)
 
 ## Step 6. Deploy by the browser-console route, host step as normal
 
-This is the runbook's own line, unchanged, with the read-only deploy key. It
-downloads `main`, applies the host log settings, rebuilds, updates the database
-and restarts. It takes several minutes and ends with `Updated.`
+This is the runbook's own line, unchanged, with the read-only deploy key. On the
+resume it fast-forwards the copy from `1edc74c` to `b7fd1c8`, applies the host
+log settings, rebuilds, updates the database and restarts. It takes several
+minutes and ends with `Updated.` (one command, one line):
 
 ```
 cd /root/nakuru-poultry-platform && GIT_SSH_COMMAND="ssh -i /root/.ssh/github_deploy -o StrictHostKeyChecking=accept-new" git pull --ff-only git@github.com:solaeg-art/kenya-poultry.git main && SKIP_PULL=1 bash deploy/server/update.sh
@@ -306,9 +333,13 @@ front door; runs the log clean-up. The host step is the one I-001 added and
 you chose to run it as normal (no `SKIP_HOST`).
 
 **What you should see:** build output, the database changes, and finally
-`Updated.`
+`Updated.` The deploy's own migrate runs on the **platform** database and prints
+`Applying planner.0005_planner_database_rights... OK` (recorded only there; it
+runs no statement on the platform database). Record that line; the real planner
+migration is step 8.
 
-**Paste back:** the last 5 lines; whether `Updated.` appeared; whether any line
+**Paste back:** the last 5 lines; whether `Updated.` appeared and whether the
+`Applying planner.0005_planner_database_rights... OK` line appeared; whether any line
 contained `error` or `Traceback` (say "one line said error"; do not paste a
 line that looks like a secret). Also say whether you saw this exact line:
 
@@ -319,7 +350,7 @@ Your models in app(s): 'planner' have changes that are not yet reflected in a mi
 **Stop at the first of these:**
 
 - **The planner warning line above appears:** **stop** and report under S9
-  before the switch goes on. The deploy at `1edc74c` must not print it.
+  before the switch goes on. The deploy at `b7fd1c8` must not print it.
 - **`Permission denied (publickey)`:** the deploy key is missing. Stop; do not
   try a password or another key.
 - **`Not possible to fast-forward` / `refusing to merge`:** stop; do not force.
@@ -332,51 +363,48 @@ Do not run any later step until the lead has read this paste-back.
 
 ## Step 7. Confirm the new version is running
 
-```
-cd /root/nakuru-poultry-platform
-git rev-parse HEAD
-cd deploy/server
-docker compose ps
-```
+Run these **one line at a time**:
 
-**What you should see:** `1edc74c2abb34be9d22b55c2ecaf6cc3997e04ff`, and four
+1. `cd /root/nakuru-poultry-platform`
+2. `git rev-parse HEAD`
+3. `cd deploy/server`
+4. `docker compose ps`
+
+**What you should see:** `b7fd1c8b9ddc13ce05a63b856a4233b3af5439ae`, and four
 containers `Up` (`db` also `healthy`).
 
 **Paste back:** the commit and the four container lines (names and states).
 
-**If not:** if the commit is not `1edc74c`, or a container is not up, **stop**.
+**If not:** if the commit is not `b7fd1c8`, or a container is not up, **stop**.
 Do not pull again or restart anything on your own.
 
-## Step 8. Confirm the planner database exists and has nothing to migrate
+## Step 8. Let the planner database exist and apply migration 0005
 
-The planner database was created empty on 2026-12-08 and migrations 0001 to
-0004 were applied there. TASK-011 added no migration, so this is a check, not a
-change.
+The planner database was created empty on 2026-12-08; migrations 0001 to 0004
+were applied there. TASK-012's `0005_planner_database_rights` is the only new
+planner migration (grant statements only, no table change). Run these **one line
+at a time**:
 
-```
-cd /root/nakuru-poultry-platform/deploy/server
-docker compose run --rm -T -e NAKURU_PROCESS=owner web python manage.py create_planner_database
-docker compose run --rm -T -e NAKURU_PROCESS=owner web python manage.py migrate --database planner --noinput
-```
+1. `cd /root/nakuru-poultry-platform/deploy/server`
+2. `docker compose run --rm -T -e NAKURU_PROCESS=owner web python manage.py create_planner_database`
+3. `docker compose run --rm -T -e NAKURU_PROCESS=owner web python manage.py migrate --database planner --noinput`
 
 **What you should see:** `planner database nakuru_planner already exists`, then
-`No migrations to apply.`
+`Applying planner.0005_planner_database_rights... OK`.
 
 **Paste back:** both result lines.
 
-**If not:** if the command says it **created** the database, or says a
-migration **would** be applied or was applied, **stop** and report. The packet
-expects the database to exist and no planner migration.
+**If not:** if the command says it **created** the database, or the migration
+line is not `Applying planner.0005_planner_database_rights... OK`, **stop** and
+report. Do not continue to the switch.
 
 ## Step 9. The planner database, again, after the deploy
 
-Read-only, before the switch goes on:
+Read-only, before the switch goes on. Run these **one line at a time**:
 
-```
-cd /root/nakuru-poultry-platform/deploy/server
-docker compose exec -T db psql -U postgres -d nakuru_planner -c '\dt'
-docker compose exec -T db psql -U postgres -d nakuru_planner -tAc "SELECT count(*) FROM planner_plan"
-```
+1. `cd /root/nakuru-poultry-platform/deploy/server`
+2. `docker compose exec -T db psql -U postgres -d nakuru_planner -c '\dt'`
+3. `docker compose exec -T db psql -U postgres -d nakuru_planner -tAc "SELECT count(*) FROM planner_plan"`
 
 **What you should see:** the same table list as step 4 and `0` plans.
 
@@ -389,7 +417,7 @@ leave the switch off, and report.
 
 # Part C — the log places, the switch-off run, then switch on
 
-## Step 10. Record every place the copy keeps logs (AC2, SPIKE-005 inventory)
+## Step 10. Record every place the copy keeps logs (AC2, SPIKE-005 inventory; passed 2026-12-09, not repeated)
 
 This is the inventory of places and periods. Nothing here changes anything.
 
@@ -465,7 +493,7 @@ file-based one writing to `/app/var/mail` inside the web container (lost on
 restart). Visitor addresses are in the journal and the syslog copies only, both
 not over 5 days — the 7-day rule holds.
 
-## Step 11. The run with the switch off
+## Step 11. The run with the switch off (passed 2026-12-09; not repeated)
 
 The switch is still off. Every planner address must answer the same fixed
 "not available" page. These requests carry made-up tokens in their paths; they
@@ -481,14 +509,12 @@ echo "window starts @$RUN_WINDOW_START"
 
 Then the run:
 
-```
-for p in "/planner/en/submit/" "/planner/en/p/$TOK0/" "/planner/en/p/${TOK0})/" "/planner/en/p/${TOK0}./" "/planner/en/p/${TOK0}]/" "/planner/xx/$RUNID/" "/planner/en/p/$TOK0/extra/"; do
-  printf '%s ' "$p"
-  curl -s -o /dev/null -w '%{http_code}\n' --max-time 15 "$ADDR$p"
-done
-curl -s --max-time 15 -X POST --data "form_token=$TOK0&length=10&width=6&unit=metres&county=Nakuru&budget_band=k200k_to_500k&layers=300&water_source=borehole&power=solar&flock_start=ready_to_lay&warmth=warm&ground=flat_dry&experience=first_time" -o /dev/null -w 'POST submit %{http_code}\n' "$ADDR/planner/en/submit/"
-curl -s --max-time 15 "$ADDR/planner/en/" | grep -c 'The farm planner is not available right now' | sed 's/^/not-available page: /'
-```
+1. `for p in "/planner/en/submit/" "/planner/en/p/$TOK0/" "/planner/en/p/${TOK0})/" "/planner/en/p/${TOK0}./" "/planner/en/p/${TOK0}]/" "/planner/xx/$RUNID/" "/planner/en/p/$TOK0/extra/"; do printf '%s ' "$p"; curl -g -s -o /dev/null -w '%{http_code}\n' --max-time 15 "$ADDR$p"; done`
+2. `curl -s --max-time 15 -X POST --data "form_token=$TOK0&length=10&width=6&unit=metres&county=Nakuru&budget_band=k200k_to_500k&layers=300&water_source=borehole&power=solar&flock_start=ready_to_lay&warmth=warm&ground=flat_dry&experience=first_time" -o /dev/null -w 'POST submit %{http_code}\n' "$ADDR/planner/en/submit/"`
+3. `curl -s --max-time 15 "$ADDR/planner/en/" | grep -c 'The farm planner is not available right now' | sed 's/^/not-available page: /'`
+
+The `-g` on the loop's `curl` stops curl treating `]` as a glob; it is required
+for the `]` path (the paused sitting's defect).
 
 **What you should see:** `200` on every line, and `not-available page: 1` (this
 string appears once; the page's title also says "not available", so do not grep
@@ -499,43 +525,60 @@ for the shorter phrase).
 **If not:** any status is not `200`, or the page text is not found, **stop** —
 the switch is not off, or the copy is not the version this guide expects.
 
-## Step 12. Switch the planner on, and set the thread and timeout values
+## Step 11a. The planner database rights before the switch (new on resume)
 
-This adds **new entries only** to `app.env`; it never changes or removes an
-existing line. The switch route is the packet's: `NAKURU_PLANNER_PUBLIC=on`.
-The thread values are the ones the repository's runs use:
-`--threads 8 --timeout 120`.
+This is the check readiness-016 F-039 asks for: **all four** table rights for
+**both** logins and schema `USAGE` for **both**. Run these **one line at a
+time**:
 
-```
-cd /root/nakuru-poultry-platform/deploy/server
-printf '\n' >> app.env
-printf 'GUNICORN_CMD_ARGS=--threads 8 --timeout 120\n' >> app.env
-printf 'NAKURU_PLANNER_PUBLIC=on\n' >> app.env
-grep -oE '^(GUNICORN_CMD_ARGS|NAKURU_PLANNER_PUBLIC)' app.env | sort -u
-docker compose up -d --wait --force-recreate web worker
-docker compose ps
-```
+1. `cd /root/nakuru-poultry-platform/deploy/server`
+2. `docker compose exec -T db psql -U postgres -d nakuru_planner -tAc "SELECT 'web', has_table_privilege('nakuru_web','planner_plan','SELECT'), has_table_privilege('nakuru_web','planner_plan','INSERT'), has_table_privilege('nakuru_web','planner_plan','UPDATE'), has_table_privilege('nakuru_web','planner_plan','DELETE'), has_schema_privilege('nakuru_web','public','USAGE')"`
+3. `docker compose exec -T db psql -U postgres -d nakuru_planner -tAc "SELECT 'worker', has_table_privilege('nakuru_worker','planner_plan','SELECT'), has_table_privilege('nakuru_worker','planner_plan','INSERT'), has_table_privilege('nakuru_worker','planner_plan','UPDATE'), has_table_privilege('nakuru_worker','planner_plan','DELETE'), has_schema_privilege('nakuru_worker','public','USAGE')"`
 
-The value is written **without quotes** on purpose: every Compose version
-passes an unquoted `env_file` value with spaces through unchanged, so gunicorn
-receives `--threads 8 --timeout 120`. (A quoted value depends on the Compose
-version stripping the quotes, which is not recorded for this copy.)
+**What you should see:** `web|t|t|t|t|t` and `worker|t|t|t|t|t` (the labels may
+print with spaces). Every value must be `t`; the order is SELECT, INSERT, UPDATE,
+DELETE, schema USAGE.
 
-**What you should see:** exactly the two new names, `GUNICORN_CMD_ARGS` and
-`NAKURU_PLANNER_PUBLIC`; the web and worker recreated; both `Up`.
+**Paste back:** both lines.
 
-Then check the switch and the process (AC5):
+**If not:** any `f` is a stop before the switch; report it and do not continue.
 
-```
-docker compose exec -T web python manage.py shell -c "from apps.planner.views import public_on; print('switch on:', public_on())"
-docker compose exec -T web sh -c 'tr "\0" "\n" < /proc/1/cmdline; echo; echo "children:"; cat /proc/1/task/1/children 2>/dev/null | wc -w; tr "\0" "\n" < /proc/1/environ | grep "^GUNICORN_CMD_ARGS="'
-WEB=$(docker compose ps --format '{{.Name}}' web)
-CID=$(docker compose ps -q web)
-STARTED=$(date -d "$(docker inspect -f '{{.State.StartedAt}}' "$CID")" +%s)
-journalctl -q --no-pager --since "@$STARTED" CONTAINER_NAME="$WEB" | grep -E 'Using worker|Booting worker' | tail -5
-journalctl -q --no-pager --since "@$STARTED" CONTAINER_NAME="$WEB" | grep -c 'Booting worker'
-curl -s -o /dev/null -w 'form %{http_code}\n' --max-time 15 "$ADDR/planner/en/"
-```
+## Step 12. Switch the planner on (the thread values are already set)
+
+The `GUNICORN_CMD_ARGS` line is already in `app.env` from the paused sitting and
+must **not** be added again. This step checks it is there exactly once, checks
+the switch name is absent, and adds only `NAKURU_PLANNER_PUBLIC=on`. Run these
+**one line at a time**:
+
+1. `date -u +%FT%TZ`
+2. `RUN_WINDOW_START=$(date +%s); echo "window starts @$RUN_WINDOW_START"`
+3. `cd /root/nakuru-poultry-platform/deploy/server`
+4. `grep -c '^GUNICORN_CMD_ARGS=' app.env`
+5. `grep -c '^NAKURU_PLANNER_PUBLIC=' app.env`
+6. `printf 'NAKURU_PLANNER_PUBLIC=on\n' >> app.env`
+7. `grep -oE '^(GUNICORN_CMD_ARGS|NAKURU_PLANNER_PUBLIC)' app.env | sort -u`
+8. `docker compose up -d --wait --force-recreate web worker`
+9. `docker compose ps`
+
+**What you should see:** `1` from item 4 (the thread values are there once), `0`
+from item 5 (the switch is off), then the two names; the web and worker
+recreated; both `Up`. The thread value stays unquoted
+(`GUNICORN_CMD_ARGS=--threads 8 --timeout 120`), so every Compose version passes
+it through unchanged.
+
+**Paste back:** the window start (both formats), the two counts, the two names,
+and the two container lines.
+
+**If not:** if item 4 is not `1` or item 5 is not `0`, **stop**; do not add a
+duplicate or edit an existing line. If either container is not `Up`, stop.
+
+Then check the switch and the process (AC5). Run these **one line at a time**:
+
+1. `docker compose exec -T web python manage.py shell -c "from apps.planner.views import public_on; print('switch on:', public_on())"`
+2. `docker compose exec -T web sh -c 'tr "\0" "\n" < /proc/1/cmdline; echo; echo "children:"; cat /proc/1/task/1/children 2>/dev/null | wc -w; tr "\0" "\n" < /proc/1/environ | grep "^GUNICORN_CMD_ARGS="'`
+3. `WEB=$(docker compose ps --format '{{.Name}}' web); CID=$(docker compose ps -q web); STARTED=$(date -d "$(docker inspect -f '{{.State.StartedAt}}' "$CID")" +%s); journalctl -q --no-pager --since "@$STARTED" CONTAINER_NAME="$WEB" | grep -E 'Using worker|Booting worker' | tail -5`
+4. `WEB=$(docker compose ps --format '{{.Name}}' web); CID=$(docker compose ps -q web); STARTED=$(date -d "$(docker inspect -f '{{.State.StartedAt}}' "$CID")" +%s); journalctl -q --no-pager --since "@$STARTED" CONTAINER_NAME="$WEB" | grep -c 'Booting worker'`
+5. `curl -s -o /dev/null -w 'form %{http_code}\n' --max-time 15 "$ADDR/planner/en/"`
 
 **What you should see:** `switch on: True`; the gunicorn command line
 (`gunicorn config.wsgi --bind 0.0.0.0:8000 --workers 2` — gunicorn parses the
@@ -575,20 +618,21 @@ This sends one real made-up plan and every planner path the packet lists, then
 prints statuses only. The token is the made-up value set at the start; the plan
 page shows its private link with that token.
 
-```
-printf 'submit '; curl -s --max-time 90 -o /dev/null -w '%{http_code}\n' -X POST --data "form_token=$TOK1&length=10&width=6&unit=metres&county=Nakuru&budget_band=k200k_to_500k&layers=300&water_source=borehole&power=solar&flock_start=ready_to_lay&warmth=warm&ground=flat_dry&experience=first_time" "$ADDR/planner/en/submit/"
-for p in "/planner/en/p/$TOK1/" "/planner/en/p/${TOK1}x/" "/planner/en/p/${TOK1})/" "/planner/en/p/${TOK1}./" "/planner/en/p/${TOK1}]/" "/planner/en/p/$TOK1/)" "/planner/en/p/$TOK1/./" "/planner/en/p/$TOK1/]/" "/planner/xx/$RUNID/" "/planner/en/p/$TOK1/extra/"; do
-  printf '%s ' "$p"
-  curl -s -o /dev/null -w '%{http_code}\n' --max-time 15 "$ADDR$p"
-done
-printf 'open '; curl -s -o /dev/null -w '%{http_code}\n' --max-time 15 -X POST --data "form_token=$TOK1" "$ADDR/planner/en/open/"
-printf 'help '; curl -s -o /dev/null -w '%{http_code}\n' --max-time 15 -X POST --data "form_token=$TOK1" "$ADDR/planner/en/help/"
-curl -s --max-time 15 -X POST --data "form_token=$TOK1" "$ADDR/planner/en/open/" | grep -c 'Your preliminary plan' | sed 's/^/plan shown: /'
-```
+Run these **one line at a time**:
+
+1. `printf 'submit '; curl -s --max-time 90 -o /dev/null -w '%{http_code}\n' -X POST --data "form_token=$TOK1&length=10&width=6&unit=metres&county=Nakuru&budget_band=k200k_to_500k&layers=300&water_source=borehole&power=solar&flock_start=ready_to_lay&warmth=warm&ground=flat_dry&experience=first_time" "$ADDR/planner/en/submit/"`
+2. `for p in "/planner/en/p/$TOK1/" "/planner/en/p/${TOK1}x/" "/planner/en/p/${TOK1})/" "/planner/en/p/${TOK1}./" "/planner/en/p/${TOK1}]/" "/planner/en/p/$TOK1/)" "/planner/en/p/$TOK1/./" "/planner/en/p/$TOK1/]/" "/planner/xx/$RUNID/" "/planner/en/p/$TOK1/extra/"; do printf '%s ' "$p"; curl -g -s -o /dev/null -w '%{http_code}\n' --max-time 15 "$ADDR$p"; done`
+3. `printf 'open '; curl -s -o /dev/null -w '%{http_code}\n' --max-time 15 -X POST --data "form_token=$TOK1" "$ADDR/planner/en/open/"`
+4. `printf 'help '; curl -s -o /dev/null -w '%{http_code}\n' --max-time 15 -X POST --data "form_token=$TOK1" "$ADDR/planner/en/help/"`
+5. `curl -s --max-time 15 -X POST --data "form_token=$TOK1" "$ADDR/planner/en/open/" | grep -c 'Your preliminary plan' | sed 's/^/plan shown: /'`
+
+The `-g` on the loop's `curl` is required for the two paths containing `]`. Do
+not send a `]` path with plain `curl`; it treats the brackets as a glob.
 
 **What you should see:** `submit 200`; `200` for the link, the mistyped link
-(one extra `x`), the three punctuation variants, the unknown language, and the
-extra segment; `open 200`; `help 200`; `plan shown: 1`.
+(one extra `x`), the punctuation variants (inside the token and after its last
+slash), the unknown language, and the extra segment; `open 200`; `help 200`;
+`plan shown: 1`.
 
 **Paste back:** all the status lines and the last number.
 
@@ -596,12 +640,11 @@ extra segment; `open 200`; `help 200`; `plan shown: 1`.
 report. Do not "fix" a path or repeat the submit with the same token and hope
 for a different answer.
 
-Then record the plan's creation time (no ids, no tokens):
+Then record the plan's creation time (no ids, no tokens). Run these **one line
+at a time**:
 
-```
-cd /root/nakuru-poultry-platform/deploy/server
-docker compose exec -T db psql -U postgres -d nakuru_planner -c "SELECT created_at AT TIME ZONE 'UTC' AS created_utc FROM planner_plan ORDER BY created_at"
-```
+1. `cd /root/nakuru-poultry-platform/deploy/server`
+2. `docker compose exec -T db psql -U postgres -d nakuru_planner -c "SELECT created_at AT TIME ZONE 'UTC' AS created_utc FROM planner_plan ORDER BY created_at"`
 
 **Paste back:** the timestamps. **Good result:** exactly one row, just now.
 
@@ -615,23 +658,20 @@ It cannot be on under production settings.
 First prove, read-only, that the target database name does not exist — otherwise
 the "error" would be a real planner database:
 
-```
-cd /root/nakuru-poultry-platform/deploy/server
-docker compose exec -T db psql -U postgres -tAc "SELECT count(*) FROM pg_database WHERE datname='nakuru_planner_error'"
-```
+1. `cd /root/nakuru-poultry-platform/deploy/server`
+2. `docker compose exec -T db psql -U postgres -tAc "SELECT count(*) FROM pg_database WHERE datname='nakuru_planner_error'"`
 
 **What you should see:** `0`. **If not:** stop; do not use this route.
 
-Then add the entry and run the two failing requests:
+Then add the entry and run the two failing requests. Run these **one line at a
+time**:
 
-```
-cd /root/nakuru-poultry-platform/deploy/server
-printf 'NAKURU_DB_PLANNER_NAME=nakuru_planner_error\n' >> app.env
-docker compose up -d --wait --force-recreate web worker
-printf 'GET '; curl -s -o /dev/null -w '%{http_code}\n' --max-time 20 "$ADDR/planner/en/p/$TOK1/"
-printf 'POST '; curl -s -o /dev/null -w '%{http_code}\n' --max-time 20 -X POST --data "form_token=$TOK3&length=10&width=6&unit=metres&county=Nakuru&budget_band=k200k_to_500k&layers=300&water_source=borehole&power=solar&flock_start=ready_to_lay&warmth=warm&ground=flat_dry&experience=first_time" "$ADDR/planner/en/submit/"
-docker compose exec -T web python manage.py shell -c "from django.conf import settings; print('admins:', len(settings.ADMINS)); print('mail backend:', settings.EMAIL_BACKEND)"
-```
+1. `cd /root/nakuru-poultry-platform/deploy/server`
+2. `printf 'NAKURU_DB_PLANNER_NAME=nakuru_planner_error\n' >> app.env`
+3. `docker compose up -d --wait --force-recreate web worker`
+4. `printf 'GET '; curl -s -o /dev/null -w '%{http_code}\n' --max-time 20 "$ADDR/planner/en/p/$TOK1/"`
+5. `printf 'POST '; curl -s -o /dev/null -w '%{http_code}\n' --max-time 20 -X POST --data "form_token=$TOK3&length=10&width=6&unit=metres&county=Nakuru&budget_band=k200k_to_500k&layers=300&water_source=borehole&power=solar&flock_start=ready_to_lay&warmth=warm&ground=flat_dry&experience=first_time" "$ADDR/planner/en/submit/"`
+6. `docker compose exec -T web python manage.py shell -c "from django.conf import settings; print('admins:', len(settings.ADMINS)); print('mail backend:', settings.EMAIL_BACKEND)"`
 
 **What you should see:** `GET 500` and `POST 500`; `admins: 0`; a mail-backend
 name. With no admin address set, Django sends no error email; the mail backend
@@ -647,9 +687,7 @@ Do not try to "fix" it while the line is set.
 
 Check the error email place (file-based staging backend), names only:
 
-```
-docker compose exec -T web sh -c 'ls -1 /app/var/mail 2>/dev/null | wc -l'
-```
+1. `docker compose exec -T web sh -c 'ls -1 /app/var/mail 2>/dev/null | wc -l'`
 
 **What you should see:** `0`.
 
@@ -666,14 +704,12 @@ recorded state.
 On the success path, run this removal block now (and use the same block on
 every failure path):
 
-```
-cd /root/nakuru-poultry-platform/deploy/server
-sed -i '/^NAKURU_DB_PLANNER_NAME=nakuru_planner_error$/d' app.env
-grep -c '^NAKURU_DB_PLANNER_NAME=' app.env
-docker compose up -d --wait --force-recreate web worker
-curl -s -o /dev/null -w 'form %{http_code}\n' --max-time 15 "$ADDR/planner/en/"
-docker compose exec -T web python manage.py shell -c "from apps.planner.views import public_on; print('switch on:', public_on())"
-```
+1. `cd /root/nakuru-poultry-platform/deploy/server`
+2. `sed -i '/^NAKURU_DB_PLANNER_NAME=nakuru_planner_error$/d' app.env`
+3. `grep -c '^NAKURU_DB_PLANNER_NAME=' app.env`
+4. `docker compose up -d --wait --force-recreate web worker`
+5. `curl -s -o /dev/null -w 'form %{http_code}\n' --max-time 15 "$ADDR/planner/en/"`
+6. `docker compose exec -T web python manage.py shell -c "from apps.planner.views import public_on; print('switch on:', public_on())"`
 
 **What you should see:** `0` from the count (the line is gone), `form 200` and
 `switch on: True`.
@@ -694,11 +730,9 @@ checks after each attempt. The tester runs `timing.py` (the same file kept in
 
 ## Step 15. Set the 60-second stand-in delay
 
-```
-cd /root/nakuru-poultry-platform/deploy/server
-printf 'NAKURU_PLANNER_STANDIN_DELAY=60\n' >> app.env
-docker compose up -d --wait --force-recreate web worker
-```
+1. `cd /root/nakuru-poultry-platform/deploy/server`
+2. `printf 'NAKURU_PLANNER_STANDIN_DELAY=60\n' >> app.env`
+3. `docker compose up -d --wait --force-recreate web worker`
 
 **What you should see:** the two containers recreated and `Up`. No need to open
 the planner; the delay only affects plan submits.
@@ -711,12 +745,8 @@ the planner; the delay only affects plan submits.
 
 Before the attempt, record its start:
 
-```
-date -u +%FT%TZ
-START=$(date +%s)
-FIRST_ATTEMPT_START=${FIRST_ATTEMPT_START:-$START}
-echo "attempt starts @$START (first attempt @$FIRST_ATTEMPT_START)"
-```
+1. `date -u +%FT%TZ`
+2. `START=$(date +%s); FIRST_ATTEMPT_START=${FIRST_ATTEMPT_START:-$START}; echo "attempt starts @$START (first attempt @$FIRST_ATTEMPT_START)"`
 
 The lead tells you the tester is sending. The tester runs, from one machine
 outside the server, `python3 timing.py --address 139-59-189-18.sslip.io
@@ -735,27 +765,23 @@ The script's last line prints `baseline_ok`, `counted_ok`, `pages_ok`,
 planner's hourly job once, while the plans wait. It runs in the worker and does
 not touch the four call slots:
 
-```
-cd /root/nakuru-poultry-platform/deploy/server
-docker compose exec -T worker python manage.py shell -c "from apps.core import jobs; print('body:', jobs.run_now('planner_sweep')); print('slot:', jobs.run_due(only=['planner_sweep']))"
-docker compose exec -T worker python manage.py shell -c "from apps.core.models import JobRun; r = JobRun.objects.filter(job='planner_sweep').order_by('-started_at').first(); print(r.started_at, r.finished_at, r.ok, r.counts)"
-```
+1. `cd /root/nakuru-poultry-platform/deploy/server`
+2. `docker compose exec -T worker python manage.py shell -c "from apps.core import jobs; print('body:', jobs.run_now('planner_sweep')); print('slot:', jobs.run_due(only=['planner_sweep']))"`
+3. `docker compose exec -T worker python manage.py shell -c "from apps.core.models import JobRun; r = JobRun.objects.filter(job='planner_sweep').order_by('-started_at').first(); print(r.started_at, r.finished_at, r.ok, r.counts)"`
 
 When the lead says the attempt has finished, record the end and check the
 server:
 
-```
-date -u +%FT%TZ
-END=$(date +%s)
-echo "attempt ends @$END"
-cd /root/nakuru-poultry-platform/deploy/server
-WEB=$(docker compose ps --format '{{.Name}}' web)
-WORKER=$(docker compose ps --format '{{.Name}}' worker)
-journalctl -q --no-pager --since "@$START" --until "@$END" CONTAINER_NAME="$WEB" | grep -cE 'Traceback|ERROR|Worker timeout|Booting worker|Shutting down' | sed 's/^/web bad lines: /'
-journalctl -q --no-pager --since "@$START" --until "@$END" CONTAINER_NAME="$WORKER" | grep -cE 'Traceback|ERROR|Worker timeout|Booting worker|Shutting down' | sed 's/^/worker bad lines: /'
-docker compose ps
-docker inspect -f '{{.State.Status}} restarts={{.RestartCount}}' "$WORKER"
-```
+Run these **one line at a time**:
+
+1. `date -u +%FT%TZ`
+2. `END=$(date +%s); echo "attempt ends @$END"`
+3. `cd /root/nakuru-poultry-platform/deploy/server`
+4. `WEB=$(docker compose ps --format '{{.Name}}' web); WORKER=$(docker compose ps --format '{{.Name}}' worker)`
+5. `journalctl -q --no-pager --since "@$START" --until "@$END" CONTAINER_NAME="$WEB" | grep -cE 'Traceback|ERROR|Worker timeout|Booting worker|Shutting down' | sed 's/^/web bad lines: /'`
+6. `journalctl -q --no-pager --since "@$START" --until "@$END" CONTAINER_NAME="$WORKER" | grep -cE 'Traceback|ERROR|Worker timeout|Booting worker|Shutting down' | sed 's/^/worker bad lines: /'`
+7. `docker compose ps`
+8. `docker inspect -f '{{.State.Status}} restarts={{.RestartCount}}' "$WORKER"`
 
 **What you should see:** `web bad lines: 0` and `worker bad lines: 0` for the
 attempt window; the four containers up; `running restarts=0`.
@@ -804,29 +830,24 @@ Before removing the delay, check the whole window from the first attempt to the
 end of the last hold (this is AC4's window; the forced-error lines from step 14
 are earlier and are not part of it):
 
-```
-FIRST_ATTEMPT_START=${FIRST_ATTEMPT_START:-FIRST_ATTEMPT_EPOCH}  # replace FIRST_ATTEMPT_EPOCH if reconnected
-END_ALL=$(date +%s)
-echo "timing window @$FIRST_ATTEMPT_START .. @$END_ALL"
-cd /root/nakuru-poultry-platform/deploy/server
-WEB=$(docker compose ps --format '{{.Name}}' web)
-WORKER=$(docker compose ps --format '{{.Name}}' worker)
-journalctl -q --no-pager --since "@$FIRST_ATTEMPT_START" --until "@$END_ALL" CONTAINER_NAME="$WEB" | grep -cE 'Traceback|ERROR|Worker timeout|Booting worker|Shutting down' | sed 's/^/whole-window web bad lines: /'
-journalctl -q --no-pager --since "@$FIRST_ATTEMPT_START" --until "@$END_ALL" CONTAINER_NAME="$WORKER" | grep -cE 'Traceback|ERROR|Worker timeout|Booting worker|Shutting down' | sed 's/^/whole-window worker bad lines: /'
-docker inspect -f '{{.State.Status}} restarts={{.RestartCount}}' "$WORKER"
-```
+Run these **one line at a time**:
+
+1. `FIRST_ATTEMPT_START=${FIRST_ATTEMPT_START:-FIRST_ATTEMPT_EPOCH}; END_ALL=$(date +%s); echo "timing window @$FIRST_ATTEMPT_START .. @$END_ALL"` (replace `FIRST_ATTEMPT_EPOCH` if the console was reconnected)
+2. `cd /root/nakuru-poultry-platform/deploy/server`
+3. `WEB=$(docker compose ps --format '{{.Name}}' web); WORKER=$(docker compose ps --format '{{.Name}}' worker)`
+4. `journalctl -q --no-pager --since "@$FIRST_ATTEMPT_START" --until "@$END_ALL" CONTAINER_NAME="$WEB" | grep -cE 'Traceback|ERROR|Worker timeout|Booting worker|Shutting down' | sed 's/^/whole-window web bad lines: /'`
+5. `journalctl -q --no-pager --since "@$FIRST_ATTEMPT_START" --until "@$END_ALL" CONTAINER_NAME="$WORKER" | grep -cE 'Traceback|ERROR|Worker timeout|Booting worker|Shutting down' | sed 's/^/whole-window worker bad lines: /'`
+6. `docker inspect -f '{{.State.Status}} restarts={{.RestartCount}}' "$WORKER"`
 
 **What you should see:** `0` and `0`, and `running restarts=0`. Any other
 number is **S10**: stop.
 
 Then remove the delay and confirm the planner is fast again:
 
-```
-cd /root/nakuru-poultry-platform/deploy/server
-sed -i '/^NAKURU_PLANNER_STANDIN_DELAY=60$/d' app.env
-grep -c '^NAKURU_PLANNER_STANDIN_DELAY=' app.env
-docker compose up -d --wait --force-recreate web worker
-```
+1. `cd /root/nakuru-poultry-platform/deploy/server`
+2. `sed -i '/^NAKURU_PLANNER_STANDIN_DELAY=60$/d' app.env`
+3. `grep -c '^NAKURU_PLANNER_STANDIN_DELAY=' app.env`
+4. `docker compose up -d --wait --force-recreate web worker`
 
 **What you should see:** `0` from the count before the restart. **If not:**
 stop; the delay line is still there.
@@ -834,10 +855,8 @@ stop; the delay line is still there.
 Then one final made-up plan, with a fresh made-up token (this is also AC6's
 "the form and a made-up plan answer normally"):
 
-```
-printf 'final submit '; curl -s -o /dev/null -w '%{http_code}\n' --max-time 30 -X POST --data "form_token=$TOK2&length=10&width=6&unit=metres&county=Nakuru&budget_band=k200k_to_500k&layers=300&water_source=borehole&power=solar&flock_start=ready_to_lay&warmth=warm&ground=flat_dry&experience=first_time" "$ADDR/planner/en/submit/"
-curl -s --max-time 30 -X POST --data "form_token=$TOK2" "$ADDR/planner/en/open/" | grep -c 'Your preliminary plan' | sed 's/^/plan shown: /'
-```
+1. `printf 'final submit '; curl -s -o /dev/null -w '%{http_code}\n' --max-time 30 -X POST --data "form_token=$TOK2&length=10&width=6&unit=metres&county=Nakuru&budget_band=k200k_to_500k&layers=300&water_source=borehole&power=solar&flock_start=ready_to_lay&warmth=warm&ground=flat_dry&experience=first_time" "$ADDR/planner/en/submit/"`
+2. `curl -s --max-time 30 -X POST --data "form_token=$TOK2" "$ADDR/planner/en/open/" | grep -c 'Your preliminary plan' | sed 's/^/plan shown: /'`
 
 **What you should see:** `final submit 200` within a second or two (not 60),
 and `plan shown: 1`.
@@ -863,17 +882,20 @@ value and the stand-in answer's two opening phrases. `Nakuru` and `300` are not
 separate terms because they are common enough to appear for other reasons; the
 token and the distinctive values identify this sitting's requests.
 
-Set the window: the start is `$RUN_WINDOW_START` (recorded in step 11, before
-the switch-off run; it covers every run of the sitting); the end is now.
+Set the window: the start is `$RUN_WINDOW_START` (recorded in **step 12**, just
+before the resumed switch-on; it covers every resumed run); the end is now.
 `$ATTEMPTS` is the number of timing attempts actually run (1 to 5; the search
 generates their tokens itself). If the console was reconnected, set the start
-from the recorded number and set the attempt count by hand:
+from the recorded number and set the attempt count by hand. Run the setup **one
+line at a time**:
 
+1. `ATTEMPTS=ATTEMPTS_RUN` (replace `ATTEMPTS_RUN` with the number run, 1 to 5)
+2. `SEARCH_START=${RUN_WINDOW_START:-RESUME_START_EPOCH}` (replace `RESUME_START_EPOCH` if reconnected)
+3. `SEARCH_END=$(date +%s); echo "window @$SEARCH_START .. @$SEARCH_END"`
+
+Then paste this block as one block; its first line is the command and the rest
+is the program (the one non-command block; use the paste rule above):
 ```
-ATTEMPTS=ATTEMPTS_RUN        # replace with the number run, 1 to 5
-SEARCH_START=${RUN_WINDOW_START:-SWITCHOFF_EPOCH}  # replace if reconnected
-SEARCH_END=$(date +%s)
-echo "window @$SEARCH_START .. @$SEARCH_END"
 python3 - "$SEARCH_START" "$SEARCH_END" "$TOK0,$TOK1,$TOK2,$TOK3,$RUNID,borehole,ready_to_lay,k200k_to_500k,flat_dry,first_time,metres,solar,The house is,Each day the birds need" "$ATTEMPTS" <<'PY'
 import glob
 import gzip
@@ -979,16 +1001,16 @@ and tell the lead with the store name and fingerprint. Do not repeat the run to
 
 **(20a) Settings: names, the unchanged-lines fingerprint, no key:**
 
-```
-cd /root/nakuru-poultry-platform/deploy/server
-BEFORE_N=${BEFORE_N:-BEFORE_LINES}   # replace BEFORE_LINES with step 2's count if reconnected
-grep -oE '^[A-Za-z_][A-Za-z0-9_]*' .env app.env | sort
-wc -l < app.env
-head -n "$BEFORE_N" app.env | sha256sum
-sha256sum .env app.env
-grep -Eo '^[A-Za-z_][A-Za-z0-9_]*' .env app.env | grep -Ei 'anthropic|claude|openai|api_key' || echo 'no AI key name'
-docker compose exec -T web python manage.py shell -c "from django.conf import settings; from apps.planner import client; print('ai credential set:', bool(getattr(settings, 'PLANNER_AI_CREDENTIAL', None))); print('client LIVE:', client.LIVE); print('admins:', len(settings.ADMINS))"
-```
+Run these **one line at a time**:
+
+1. `cd /root/nakuru-poultry-platform/deploy/server`
+2. `BEFORE_N=${BEFORE_N:-BEFORE_LINES}` (replace `BEFORE_LINES` with step 2's count, 22, if reconnected)
+3. `grep -oE '^[A-Za-z_][A-Za-z0-9_]*' .env app.env | sort`
+4. `wc -l < app.env`
+5. `head -n "$BEFORE_N" app.env | sha256sum`
+6. `sha256sum .env app.env`
+7. `grep -Eo '^[A-Za-z_][A-Za-z0-9_]*' .env app.env | grep -Ei 'anthropic|claude|openai|api_key' || echo 'no AI key name'`
+8. `docker compose exec -T web python manage.py shell -c "from django.conf import settings; from apps.planner import client; print('ai credential set:', bool(getattr(settings, 'PLANNER_AI_CREDENTIAL', None))); print('client LIVE:', client.LIVE); print('admins:', len(settings.ADMINS))"`
 
 **Good result:** the before-names are all still there; the only new names are
 `GUNICORN_CMD_ARGS` and `NAKURU_PLANNER_PUBLIC` (the delay and error names are
@@ -997,11 +1019,11 @@ gone); `head -n "$BEFORE_N"` gives **exactly** the step-2 fingerprint;
 
 **(20b) Plans: count and creation times, no rows from anyone else:**
 
-```
-docker compose exec -T db psql -U postgres -d nakuru_planner -c '\dt'
-docker compose exec -T db psql -U postgres -d nakuru_planner -tAc "SELECT count(*) FROM planner_plan"
-docker compose exec -T db psql -U postgres -d nakuru_planner -c "SELECT created_at AT TIME ZONE 'UTC' AS created_utc FROM planner_plan ORDER BY created_at"
-```
+Run these **one line at a time**:
+
+1. `docker compose exec -T db psql -U postgres -d nakuru_planner -c '\dt'`
+2. `docker compose exec -T db psql -U postgres -d nakuru_planner -tAc "SELECT count(*) FROM planner_plan"`
+3. `docker compose exec -T db psql -U postgres -d nakuru_planner -c "SELECT created_at AT TIME ZONE 'UTC' AS created_utc FROM planner_plan ORDER BY created_at"`
 
 **Good result:** the table list is the same as step 4; the count is the number
 of plans this sitting made (one from step 13, four for each timing attempt that
@@ -1011,26 +1033,21 @@ held, one from step 18); every creation time is one of the runs.
 the lead the count and times. Under S6 the extra rows are deleted and reported;
 with the lead's go-ahead, list them and delete only those exact rows:
 
-```
-docker compose exec -T db psql -U postgres -d nakuru_planner -c "SELECT id, created_at AT TIME ZONE 'UTC' AS created_utc FROM planner_plan ORDER BY created_at"
-docker compose exec -T db psql -U postgres -d nakuru_planner -c "DELETE FROM planner_plan WHERE id = 'THE_ID'"
-```
+1. `docker compose exec -T db psql -U postgres -d nakuru_planner -c "SELECT id, created_at AT TIME ZONE 'UTC' AS created_utc FROM planner_plan ORDER BY created_at"`
+2. `docker compose exec -T db psql -U postgres -d nakuru_planner -c "DELETE FROM planner_plan WHERE id = 'THE_ID'"`
 
 Never delete a row whose creation time matches one of this sitting's runs, and
 never empty the table with a bare `DELETE`.
 
 **(20c) Switch state and the final check:**
 
-```
-docker compose exec -T web python manage.py shell -c "from apps.planner.views import public_on; print('switch on:', public_on())"
-curl -s -o /dev/null -w 'form %{http_code}\n' --max-time 15 "$ADDR/planner/en/"
-docker compose ps
-docker compose exec -T web sh -c 'tr "\0" "\n" < /proc/1/cmdline; echo; echo "children:"; cat /proc/1/task/1/children 2>/dev/null | wc -w; tr "\0" "\n" < /proc/1/environ | grep "^GUNICORN_CMD_ARGS="'
-WEB=$(docker compose ps --format '{{.Name}}' web)
-CID=$(docker compose ps -q web)
-STARTED=$(date -d "$(docker inspect -f '{{.State.StartedAt}}' "$CID")" +%s)
-journalctl -q --no-pager --since "@$STARTED" CONTAINER_NAME="$WEB" | grep -c 'Booting worker'
-```
+Run these **one line at a time**:
+
+1. `docker compose exec -T web python manage.py shell -c "from apps.planner.views import public_on; print('switch on:', public_on())"`
+2. `curl -s -o /dev/null -w 'form %{http_code}\n' --max-time 15 "$ADDR/planner/en/"`
+3. `docker compose ps`
+4. `docker compose exec -T web sh -c 'tr "\0" "\n" < /proc/1/cmdline; echo; echo "children:"; cat /proc/1/task/1/children 2>/dev/null | wc -w; tr "\0" "\n" < /proc/1/environ | grep "^GUNICORN_CMD_ARGS="'`
+5. `WEB=$(docker compose ps --format '{{.Name}}' web); CID=$(docker compose ps -q web); STARTED=$(date -d "$(docker inspect -f '{{.State.StartedAt}}' "$CID")" +%s); journalctl -q --no-pager --since "@$STARTED" CONTAINER_NAME="$WEB" | grep -c 'Booting worker'`
 
 **Good result:** `switch on: True`; `form 200`; four containers up;
 `--workers 2`; `children: 2` (or `0` if the children file is not exposed; then
@@ -1039,15 +1056,13 @@ the two boot lines are authoritative); two `Booting worker` lines in the count;
 
 **(20d) The go-live time and the commits:**
 
-```
-cd /root/nakuru-poultry-platform
-git rev-parse HEAD
-date -u +%FT%TZ
-date +%s
-timedatectl | grep -E 'Time zone|Local time|Universal time'
-```
+1. `cd /root/nakuru-poultry-platform`
+2. `git rev-parse HEAD`
+3. `date -u +%FT%TZ`
+4. `date +%s`
+5. `timedatectl | grep -E 'Time zone|Local time|Universal time'`
 
-**What you should see:** `1edc74c…`; one UTC time; its second-number; the
+**What you should see:** `b7fd1c8…`; one UTC time; its second-number; the
 server's time zone (probably `Etc/UTC`).
 
 **Paste back:** (20a) the names, line count and fingerprints, and the key lines;
@@ -1066,18 +1081,19 @@ times/ids) — this is the only deletion allowed in this sitting.
 Send one short message:
 
 - "Sitting done."
-- the commit before (`ead8dee…`) and after (`1edc74c…`);
+- the commit before the resumed deploy (`1edc74c…`) and after (`b7fd1c8…`);
 - the go-live time in UTC (both formats) and the server's time zone;
 - the switch state (`on`) and the thread values seen;
 - the plan count and creation times;
 - the log search result (`ZERO MATCHES`), or the match and where;
 - the timing result the lead recorded (attempts and outcome);
-- the standing note: **the planner stays on; do not switch it off.**
+- the standing note: **the planner stays on with no end date; do not switch it
+  off.**
 
-The lead records the result, copies the go-live facts to I-001 for its new day
-0, and notes the switch-off date in I-002. **Do not change the copy after this
-sitting.** If anything must be redeployed later, its commit is recorded, and
-the planner stays on until the switch-off date.
+The lead records the result and copies the go-live facts to I-001 for its new
+day 0. **Do not change the copy after this sitting.** If anything must be
+redeployed later, its commit is recorded, and the planner stays on with no end
+date until komy chooses to switch it off.
 
 ---
 
@@ -1091,31 +1107,28 @@ not drop or rename the planner database.**
    by the exact line it wrote. If you only need the switch off, run the first
    `sed` and the restart, then stop here.
 
-```
-cd /root/nakuru-poultry-platform/deploy/server
-sed -i '/^NAKURU_PLANNER_PUBLIC=on$/d' app.env
-sed -i '/^GUNICORN_CMD_ARGS=--threads 8 --timeout 120$/d' app.env
-sed -i '/^NAKURU_PLANNER_STANDIN_DELAY=60$/d' app.env
-sed -i '/^NAKURU_DB_PLANNER_NAME=nakuru_planner_error$/d' app.env
-grep -cE '^(NAKURU_PLANNER_PUBLIC|GUNICORN_CMD_ARGS|NAKURU_PLANNER_STANDIN_DELAY|NAKURU_DB_PLANNER_NAME)=' app.env
-docker compose up -d --wait --force-recreate web worker
-curl -s "$ADDR/planner/en/" | grep -c 'The farm planner is not available right now'
-```
+1. `cd /root/nakuru-poultry-platform/deploy/server`
+2. `sed -i '/^NAKURU_PLANNER_PUBLIC=on$/d' app.env`
+3. `sed -i '/^GUNICORN_CMD_ARGS=--threads 8 --timeout 120$/d' app.env`
+4. `sed -i '/^NAKURU_PLANNER_STANDIN_DELAY=60$/d' app.env`
+5. `sed -i '/^NAKURU_DB_PLANNER_NAME=nakuru_planner_error$/d' app.env`
+6. `grep -cE '^(NAKURU_PLANNER_PUBLIC|GUNICORN_CMD_ARGS|NAKURU_PLANNER_STANDIN_DELAY|NAKURU_DB_PLANNER_NAME)=' app.env`
+7. `docker compose up -d --wait --force-recreate web worker`
+8. `curl -s "$ADDR/planner/en/" | grep -c 'The farm planner is not available right now'`
 
 **What you should see:** `0` from the count (no temporary name is left) and `1`
 from the not-available page. **If not:** stop and tell the lead; do not proceed
 with a temporary entry still present. Restarting here makes the switch off and
-restores the settings exactly as they were before step 12.
+removes every entry this task added (the pre-task settings are restored).
 
-2. **Put the code back to the step-1 commit** (replace `STEP1_COMMIT` with the
-   full identifier recorded in step 1, expected `ead8dee…`):
+2. **Put the code back to the commit before the resumed deploy** (the packet
+   allows `1edc74c` or `ead8dee`; use the full identifier recorded before the
+   resumed deploy, expected `1edc74c…`). Run these **one line at a time**:
 
-```
-cd /root/nakuru-poultry-platform
-git checkout STEP1_COMMIT
-git rev-parse HEAD
-SKIP_PULL=1 SKIP_HOST=1 bash deploy/server/update.sh
-```
+1. `cd /root/nakuru-poultry-platform`
+2. `git checkout BEFORE_COMMIT` (replace with the full identifier recorded before the resumed deploy, expected `1edc74c…`)
+3. `git rev-parse HEAD`
+4. `SKIP_PULL=1 SKIP_HOST=1 bash deploy/server/update.sh`
 
 `SKIP_HOST=1` avoids re-running the host log step (it was already applied by
 this sitting's deploy). If `git checkout` refuses, **stop**; never use
@@ -1127,9 +1140,10 @@ this sitting's deploy). If `git checkout` refuses, **stop**; never use
    shows `1`.
 
 **What rollback does not undo:** the plans already made in this sitting stay on
-the copy (they are made-up; they delete themselves 30 days after the last
-visit), and the platform database changes already applied by `update.sh` stay.
-TASK-011 added no migration, so the planner database needs nothing.
+the copy (made-up; they delete themselves 30 days after the last visit), and the
+platform database changes already applied by `update.sh` stay. TASK-011 and
+TASK-012 change no table, so the planner database needs nothing; the rights
+0005 gave and its migration record may stay.
 
 Record what was rolled back and why. If the whole deployment is abandoned, the
 lead decides what else to note; do not delete anything else by hand.

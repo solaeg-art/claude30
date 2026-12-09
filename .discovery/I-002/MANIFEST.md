@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: readiness-review
-Current-owner: independent-challenger
+Status: ready-with-accepted-risks
+Current-owner: lead
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: handoff v016 frozen, packet-only drift to 1edc74c (TASK-011 merged, main CI 48205860311 success), komy's widened-exposure decision filled into TASK-010 → next: independent-challenger
+Latest-handoff: handoff v016 approved by komy (product-owner,risk-owner,data-owner,architect) against sha256:8e5e19950e2bae1f86287feac1ff695a0b69188862f6678f94a98bbf4b449718 → next: lead
 
 ## Profile
 Profile: sensitive
@@ -56,7 +56,7 @@ Agent-toolkit-commit: 2db06e7f2ed25721f86de3aa95561f166d9c67c8
 Current-requirements: v012
 Current-design: v006
 Current-delivery: v005
-Current-handoff: v015
+Current-handoff: v016
 
 | Key | Type | Version | Hash | State |
 | --- | --- | --- | --- | --- |
@@ -98,7 +98,7 @@ Current-handoff: v015
 | delivery/v005 | delivery | v005 | sha256:8dc097321a0b8a56f0cbcf645691e700dc34e938c6a57d6ad0363c8fb5deb9e0 | approved |
 | handoff/v014 | handoff | v014 | sha256:21f63d0b46b2c9b92b6806ad1c208c056ba7ee24d4d4728af0a089fc80674233 | invalidated |
 | handoff/v015 | handoff | v015 | sha256:4252cf198ec878c12feaae246ed0d243854f6438137d7451ea5ae140bbabe3f3 | invalidated |
-| handoff/v016 | handoff | v016 | sha256:8e5e19950e2bae1f86287feac1ff695a0b69188862f6678f94a98bbf4b449718 | candidate |
+| handoff/v016 | handoff | v016 | sha256:8e5e19950e2bae1f86287feac1ff695a0b69188862f6678f94a98bbf4b449718 | approved |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -123,6 +123,7 @@ Current-handoff: v015
 | delivery/v005 | sha256:8dc097321a0b8a56f0cbcf645691e700dc34e938c6a57d6ad0363c8fb5deb9e0 | komy | product-owner,delivery-rep | 2026-12-07T23:04:06Z | Approve v005 (Recommended) | user-turn:2026-12-07/Approve v005 (Recommended) | product-owner: slice order and outcomes unchanged, SLICE-002 now carries the 479.98 px phone bound from design v006, and a later change would redo the TASK-009 packet. delivery-rep: TASK-009 resumes from branch t-020-task009 at 1b63e92, feasibility confirmed, estimates stay with the building team. |
 | handoff/v014 | sha256:21f63d0b46b2c9b92b6806ad1c208c056ba7ee24d4d4728af0a089fc80674233 | komy | product-owner,risk-owner | 2026-12-07T23:07:29Z | Approve v014 (Recommended) | user-turn:2026-12-07/Approve v014 (Recommended) | product-owner: packet v014 is the building team's contract for TASK-009 (resuming from t-020-task009 at 1b63e92 with the 479.98 px phone bound, measured to fit in Chromium and Firefox) and TASK-010, and a later change needs another packet refresh. risk-owner: the carried risks stay accepted as worded, and none is newly accepted by this approval. |
 | handoff/v015 | sha256:4252cf198ec878c12feaae246ed0d243854f6438137d7451ea5ae140bbabe3f3 | komy | product-owner,risk-owner,data-owner | 2026-12-08T21:07:13Z | Approve v015 (Recommended). Widened exposure: Accept, until the new day-8 check (Recommended), knowing a visitor gets a plan from unchecked made-up rules, there is no usage limit, and visitor addresses stay in the server log up to 5 days | user-turn:2026-12-08-approve-i002-v015 | product-owner: TASK-011 migration fix first, then TASK-010 go-live on the hosted test copy without waiting for I-001's day 8. risk-owner: the planner stays on after TASK-010 until I-001's new day-8 check, then is switched off, komy may switch it off earlier. data-owner: strangers may enter real farm answers on a copy meant for made-up data, unchecked plan by plan, until that switch-off |
+| handoff/v016 | sha256:8e5e19950e2bae1f86287feac1ff695a0b69188862f6678f94a98bbf4b449718 | komy | product-owner,risk-owner,data-owner,architect | 2026-12-09T01:44:42Z | Keep (a), approve v016 (Recommended). Switch-off: Off at the first planned date (Recommended), the planner goes off on the first new day-8 date even if the 8-day count restarts | user-turn:2026-12-09-approve-i002-v016 | product-owner: TASK-010 go-live on the hosted test copy runs now. risk-owner: the planner stays on after TASK-010 and goes off on the first planned new day-8 date, about 8 days after go-live, even if I-001's count restarts, komy may switch it off earlier. data-owner: exposure as accepted with v015, bounded by that date. architect: decision (a) kept, knowing the hook wraps Django's ProjectState.from_apps process-wide only while makemigrations or migrate run |
 
 ## Questions
 | ID | Class | Gate | Question | Answer-owner | Resolution-owner | Due | State | Answer | Receipt |
@@ -298,7 +299,7 @@ Current-handoff: v015
 | RISK-213 | risk-owner | accepted | komy | Accept all three (Recommended) | user-turn:2026-12-07/Accept all three (Recommended) | sha256:ee91e09b3f902bb3664b95e578947fb1058180107695066a35722ab2953d29d2 |
 
 ## Coverage
-Coverage: handoff v015 sha256:4252cf198ec878c12feaae246ed0d243854f6438137d7451ea5ae140bbabe3f3: stage=handoff nodes=157 outcomes=1 requirements=67 verified=67 sliced=67 tasks=8
+Coverage: handoff v016 sha256:8e5e19950e2bae1f86287feac1ff695a0b69188862f6678f94a98bbf4b449718: stage=handoff nodes=157 outcomes=1 requirements=67 verified=67 sliced=67 tasks=8
 
 ## Invalidations
 | When | From-gate | Impact | Invalidated | Reason | Human | Receipt |
@@ -455,3 +456,5 @@ Coverage: handoff v015 sha256:4252cf198ec878c12feaae246ed0d243854f6438137d7451ea
 | 2026-12-09T01:33:58Z | ready-with-accepted-risks | handoff-rejected | lead | execution rejected handoff/v015: S7 drift after TASK-011: main moved from 3d1aca6 to 1edc74c (kenya-poultry pull request 24, T-026, the planner migration fix by owner decision a). TASK-010 needs the refreshed Base-sha and komy's recorded widened-exposure decision in place of the empty field (readiness-013 F-032) (route readiness-rework) |
 | 2026-12-09T01:33:59Z | handoff-rejected | readiness-rework | delivery-slicer | packet-only drift (TASK-011 merged, pull request 24) and komy's recorded widened-exposure decision into TASK-010 |
 | 2026-12-09T01:39:12Z | readiness-rework | readiness-review | independent-challenger | handoff v016 frozen, packet-only drift to 1edc74c (TASK-011 merged, main CI 48205860311 success), komy's widened-exposure decision filled into TASK-010 |
+| 2026-12-09T01:44:38Z | readiness-review | handoff-approval | human:komy (product-owner) | readiness-014 READY WITH ACCEPTED RISKS, F-033 medium decided by komy with this approval (switch off at the first planned new day-8 date), F-034 and F-035 low, komy keeps decision (a) knowing the process-wide wrapper during migration commands |
+| 2026-12-09T01:44:42Z | handoff-approval | ready-with-accepted-risks | lead | handoff v016 approved by komy (product-owner,risk-owner,data-owner,architect) against sha256:8e5e19950e2bae1f86287feac1ff695a0b69188862f6678f94a98bbf4b449718 |

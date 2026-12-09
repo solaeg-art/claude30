@@ -23,6 +23,7 @@ permission:
     "/home/user/nakuru-poultry-platform/**": deny
     ".agent-pipeline/logs/T-027/**": allow
     "evidence/I002-TASK-010/guide.md": allow
+    "evidence/I002-TASK-010/timing.py": allow
 # T-027 only (owner-approved 2026-12-09); remove at task close.
   write:
     "*": deny
@@ -30,6 +31,7 @@ permission:
     "/home/user/nakuru-poultry-platform/**": deny
     ".agent-pipeline/logs/T-027/**": allow
     "evidence/I002-TASK-010/guide.md": allow
+    "evidence/I002-TASK-010/timing.py": allow
 # T-027 only (owner-approved 2026-12-09); remove at task close.
   patch:
     "*": deny
@@ -37,6 +39,7 @@ permission:
     "/home/user/nakuru-poultry-platform/**": deny
     ".agent-pipeline/logs/T-027/**": allow
     "evidence/I002-TASK-010/guide.md": allow
+    "evidence/I002-TASK-010/timing.py": allow
   question: deny
   todowrite: allow
   task: deny

@@ -18,6 +18,7 @@ import argparse
 import datetime
 import hashlib
 import http.client
+import re
 import ssl
 import threading
 import time
@@ -72,6 +73,72 @@ def safe(host, method, path, body=None, timeout=150):
         return None, "", 999.0, str(exc)
 
 
+def signin_phone(host, phone, timeout=20):
+    """Time only the POST /signin/ phone step.
+
+    The GET /signin/ is preparation and is not counted: it supplies the
+    csrftoken cookie (Set-Cookie) and the form's csrfmiddlewaretoken. The POST
+    then carries that cookie, the form token and the HTTPS Referer Django
+    requires. 0700000000 normalises to +254700000000; for an unknown number
+    apps.parties.auth.start_signin returns None and queues no code or SMS (a
+    known account would queue one only to the copy's test-phones stand-in).
+    The view still writes the visitor's session phone (a made-up value) and
+    returns the 302 to the code page.
+    """
+    ctx = ssl.create_default_context()
+    try:
+        conn = http.client.HTTPSConnection(host, 443, timeout=timeout, context=ctx)
+        try:
+            conn.request("GET", "/signin/")
+            resp = conn.getresponse()
+            html = resp.read().decode("utf-8", "replace")
+            set_cookies = [value for name, value in resp.getheaders()
+                           if name.lower() == "set-cookie"]
+        finally:
+            conn.close()
+    except Exception as exc:  # noqa: BLE001 - record it, never crash the attempt
+        return None, "", 999.0, "csrf GET: %s" % exc
+
+    cookie = ""
+    for item in set_cookies:
+        first = item.split(";", 1)[0].strip()
+        if first.startswith("csrftoken="):
+            cookie = first[len("csrftoken="):]
+    match = re.search(r'name="csrfmiddlewaretoken" value="([^"]+)"', html)
+    token = match.group(1) if match else ""
+    if not cookie or not token:
+        return None, "", 999.0, "csrf token not found"
+
+    body = urlencode({"phone": phone, "csrfmiddlewaretoken": token})
+    headers = {
+        "Content-Type": "application/x-www-form-urlencoded",
+        "Cookie": "csrftoken=" + cookie,
+        "Referer": "https://%s/signin/" % host,
+    }
+    ctx = ssl.create_default_context()
+    started = time.perf_counter()
+    try:
+        conn = http.client.HTTPSConnection(host, 443, timeout=timeout, context=ctx)
+        try:
+            conn.request("POST", "/signin/", body=body, headers=headers)
+            resp = conn.getresponse()
+            data = resp.read()
+            status = resp.status
+            text = data.decode("utf-8", "replace")
+        finally:
+            conn.close()
+    except Exception as exc:  # noqa: BLE001
+        return None, "", 999.0, str(exc)
+    return status, text, time.perf_counter() - started, None
+
+
+def page_request(name, host, method, path, body, timeout=20):
+    """One timed page request; the phone step prepares CSRF then times POST."""
+    if name == "signin_phone":
+        return signin_phone(host, body["phone"], timeout)
+    return safe(host, method, path, body, timeout)
+
+
 def token(attempt, index):
     return hashlib.sha256(("T010-timing-%d-%d" % (attempt, index)).encode()).hexdigest()
 
@@ -94,7 +161,8 @@ def main():
     for name, method, path, body, expected in PAGES:
         rows = []
         for _ in range(BASELINE_COUNT):
-            status, _text, secs, error = safe(host, method, path, body, timeout=20)
+            status, _text, secs, error = page_request(
+                name, host, method, path, body, timeout=20)
             rows.append((status, secs, error))
         worst = max(secs for _s, secs, _e in rows)
         statuses = sorted({s for s, _secs, _e in rows},
@@ -145,7 +213,8 @@ def main():
     hold_rows = []
     for name, method, path, body, _expected in PAGES:
         for _ in range(HOLD_PAGE_COUNT):
-            status, _text, secs, error = safe(host, method, path, body, timeout=20)
+            status, _text, secs, error = page_request(
+                name, host, method, path, body, timeout=20)
             offset = time.monotonic() - sent_at
             inside = offset < 50.0
             hold_rows.append((name, status, secs, offset, inside, error))

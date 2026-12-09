@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: readiness-rework
-Current-owner: delivery-slicer
+Status: readiness-review
+Current-owner: independent-challenger
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: packet-only drift (TASK-012 merged, pull request 25) and komy's no-end-date decision into TASK-010 → next: delivery-slicer
+Latest-handoff: handoff v019 frozen, packet-only drift to b7fd1c8 (TASK-012 merged, main CI 48337501715 success), komy's no-end-date decision written into TASK-010 → next: independent-challenger
 
 ## Profile
 Profile: sensitive
@@ -101,6 +101,7 @@ Current-handoff: v018
 | handoff/v016 | handoff | v016 | sha256:8e5e19950e2bae1f86287feac1ff695a0b69188862f6678f94a98bbf4b449718 | invalidated |
 | handoff/v017 | handoff | v017 | sha256:599d0f8706887027ddaf417ebf2666265dcdcd8c78d68f4018cca8a0368b217e | withdrawn |
 | handoff/v018 | handoff | v018 | sha256:34ba3c0d95316a6a1c661d6693c805dce327c61ae1719399af503e27ea2c05cb | invalidated |
+| handoff/v019 | handoff | v019 | sha256:7f1936adf76dcf2a9832bbe589104685c66a17eb9f0b26fbd946844f318269ea | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -472,3 +473,4 @@ Coverage: handoff v018 sha256:34ba3c0d95316a6a1c661d6693c805dce327c61ae1719399af
 | 2026-12-09T14:52:01Z | handoff-approval | ready-with-accepted-risks | lead | handoff v018 approved by komy (product-owner,risk-owner,data-owner) against sha256:34ba3c0d95316a6a1c661d6693c805dce327c61ae1719399af503e27ea2c05cb |
 | 2026-12-09T15:32:12Z | ready-with-accepted-risks | handoff-rejected | lead | execution rejected handoff/v018: S7 drift after TASK-012: main moved from 1edc74c to b7fd1c8 (kenya-poultry pull request 25, T-028, the planner rights migration). TASK-010 needs the refreshed Base-sha and komy's v018 decision written in: the planner stays on with no end date (readiness-015 F-036) (route readiness-rework) |
 | 2026-12-09T15:32:13Z | handoff-rejected | readiness-rework | delivery-slicer | packet-only drift (TASK-012 merged, pull request 25) and komy's no-end-date decision into TASK-010 |
+| 2026-12-09T15:37:30Z | readiness-rework | readiness-review | independent-challenger | handoff v019 frozen, packet-only drift to b7fd1c8 (TASK-012 merged, main CI 48337501715 success), komy's no-end-date decision written into TASK-010 |

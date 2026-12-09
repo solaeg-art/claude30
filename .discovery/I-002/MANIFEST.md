@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: ready-with-accepted-risks
-Current-owner: lead
+Status: readiness-rework
+Current-owner: delivery-slicer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: handoff v018 approved by komy (product-owner,risk-owner,data-owner) against sha256:34ba3c0d95316a6a1c661d6693c805dce327c61ae1719399af503e27ea2c05cb → next: lead
+Latest-handoff: packet-only drift (TASK-012 merged, pull request 25) and komy's no-end-date decision into TASK-010 → next: delivery-slicer
 
 ## Profile
 Profile: sensitive
@@ -34,7 +34,7 @@ Policy-config-digest: sha256:70a1e411db96cd0912988eca4ddba1a4a3ce7e0ae677c6eb0ef
 
 ## Repository
 Execution-repository: /home/user/nakuru-poultry-platform
-Base-sha: 1edc74c2abb34be9d22b55c2ecaf6cc3997e04ff
+Base-sha: b7fd1c8b9ddc13ce05a63b856a4233b3af5439ae
 Agent-toolkit-version: v1.0.2
 Agent-toolkit-commit: 2db06e7f2ed25721f86de3aa95561f166d9c67c8
 
@@ -100,7 +100,7 @@ Current-handoff: v018
 | handoff/v015 | handoff | v015 | sha256:4252cf198ec878c12feaae246ed0d243854f6438137d7451ea5ae140bbabe3f3 | invalidated |
 | handoff/v016 | handoff | v016 | sha256:8e5e19950e2bae1f86287feac1ff695a0b69188862f6678f94a98bbf4b449718 | invalidated |
 | handoff/v017 | handoff | v017 | sha256:599d0f8706887027ddaf417ebf2666265dcdcd8c78d68f4018cca8a0368b217e | withdrawn |
-| handoff/v018 | handoff | v018 | sha256:34ba3c0d95316a6a1c661d6693c805dce327c61ae1719399af503e27ea2c05cb | approved |
+| handoff/v018 | handoff | v018 | sha256:34ba3c0d95316a6a1c661d6693c805dce327c61ae1719399af503e27ea2c05cb | invalidated |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -339,6 +339,7 @@ Coverage: handoff v018 sha256:34ba3c0d95316a6a1c661d6693c805dce327c61ae1719399af
 | 2026-12-09T01:44:51Z | handoff/v016 | sha256:8e5e19950e2bae1f86287feac1ff695a0b69188862f6678f94a98bbf4b449718 | exported | commit=7740c5cd0cfe390dc8c0798bfdf2abb79099fa20 |
 | 2026-12-09T10:40:10Z | handoff/v016 | sha256:8e5e19950e2bae1f86287feac1ff695a0b69188862f6678f94a98bbf4b449718 | rejected | route=readiness-rework; source=export 7740c5cd0cfe390dc8c0798bfdf2abb79099fa20, building record .agent-pipeline/tasks/T-027.md, relay record evidence/I002-TASK-010/sitting.md, copy at 1edc74c2abb34be9d22b55c2ecaf6cc3997e04ff; reason=TASK-010 sitting step 13 on the hosted copy: every planner request answered 500 and no plan was saved. The web role has no rights on planner_plan in the planner database (has_table_privilege SELECT and INSERT false, no grants on the table). The planner database setup never grants the app role rights on planner tables, and the build tests run as the owner, so CI missed it. komy chose switch off and a proper fix. Planner switched off again |
 | 2026-12-09T14:52:06Z | handoff/v018 | sha256:34ba3c0d95316a6a1c661d6693c805dce327c61ae1719399af503e27ea2c05cb | exported | commit=f0310521f0da0d858c6db810c9343dd3ce972349 |
+| 2026-12-09T15:32:12Z | handoff/v018 | sha256:34ba3c0d95316a6a1c661d6693c805dce327c61ae1719399af503e27ea2c05cb | rejected | route=readiness-rework; source=export f0310521f0da0d858c6db810c9343dd3ce972349 vs kenya-poultry merge b7fd1c8b9ddc13ce05a63b856a4233b3af5439ae (pull request 25), building record .agent-pipeline/tasks/T-028.md; reason=S7 drift after TASK-012: main moved from 1edc74c to b7fd1c8 (kenya-poultry pull request 25, T-028, the planner rights migration). TASK-010 needs the refreshed Base-sha and komy's v018 decision written in: the planner stays on with no end date (readiness-015 F-036) |
 
 ## Transition log
 | When | From | To | Owner | Evidence |
@@ -469,3 +470,5 @@ Coverage: handoff v018 sha256:34ba3c0d95316a6a1c661d6693c805dce327c61ae1719399af
 | 2026-12-09T10:46:47Z | readiness-rework | readiness-review | independent-challenger | handoff v018 frozen, new TASK-012 grant fix before TASK-010 resumes, Base-sha unchanged 1edc74c, v017 failed the format check |
 | 2026-12-09T14:51:55Z | readiness-review | handoff-approval | human:komy (product-owner) | readiness-015 READY WITH ACCEPTED RISKS, F-036 medium (komy now decided no end date, to be written into the packet at the TASK-010 refresh after TASK-012 merges), F-037 medium and F-038 low carried into the TASK-012 building spec |
 | 2026-12-09T14:52:01Z | handoff-approval | ready-with-accepted-risks | lead | handoff v018 approved by komy (product-owner,risk-owner,data-owner) against sha256:34ba3c0d95316a6a1c661d6693c805dce327c61ae1719399af503e27ea2c05cb |
+| 2026-12-09T15:32:12Z | ready-with-accepted-risks | handoff-rejected | lead | execution rejected handoff/v018: S7 drift after TASK-012: main moved from 1edc74c to b7fd1c8 (kenya-poultry pull request 25, T-028, the planner rights migration). TASK-010 needs the refreshed Base-sha and komy's v018 decision written in: the planner stays on with no end date (readiness-015 F-036) (route readiness-rework) |
+| 2026-12-09T15:32:13Z | handoff-rejected | readiness-rework | delivery-slicer | packet-only drift (TASK-012 merged, pull request 25) and komy's no-end-date decision into TASK-010 |

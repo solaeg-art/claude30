@@ -531,9 +531,9 @@ docker compose exec -T web python manage.py shell -c "from apps.planner.views im
 docker compose exec -T web sh -c 'tr "\0" "\n" < /proc/1/cmdline; echo; echo "children:"; cat /proc/1/task/1/children 2>/dev/null | wc -w; tr "\0" "\n" < /proc/1/environ | grep "^GUNICORN_CMD_ARGS="'
 WEB=$(docker compose ps --format '{{.Name}}' web)
 CID=$(docker compose ps -q web)
-STARTED=$(docker inspect -f '{{.State.StartedAt}}' "$CID")
-journalctl -q --no-pager --since "$STARTED" CONTAINER_NAME="$WEB" | grep -E 'Using worker|Booting worker' | tail -5
-journalctl -q --no-pager --since "$STARTED" CONTAINER_NAME="$WEB" | grep -c 'Booting worker'
+STARTED=$(date -d "$(docker inspect -f '{{.State.StartedAt}}' "$CID")" +%s)
+journalctl -q --no-pager --since "@$STARTED" CONTAINER_NAME="$WEB" | grep -E 'Using worker|Booting worker' | tail -5
+journalctl -q --no-pager --since "@$STARTED" CONTAINER_NAME="$WEB" | grep -c 'Booting worker'
 curl -s -o /dev/null -w 'form %{http_code}\n' --max-time 15 "$ADDR/planner/en/"
 ```
 
@@ -1028,8 +1028,8 @@ docker compose ps
 docker compose exec -T web sh -c 'tr "\0" "\n" < /proc/1/cmdline; echo; echo "children:"; cat /proc/1/task/1/children 2>/dev/null | wc -w; tr "\0" "\n" < /proc/1/environ | grep "^GUNICORN_CMD_ARGS="'
 WEB=$(docker compose ps --format '{{.Name}}' web)
 CID=$(docker compose ps -q web)
-STARTED=$(docker inspect -f '{{.State.StartedAt}}' "$CID")
-journalctl -q --no-pager --since "$STARTED" CONTAINER_NAME="$WEB" | grep -c 'Booting worker'
+STARTED=$(date -d "$(docker inspect -f '{{.State.StartedAt}}' "$CID")" +%s)
+journalctl -q --no-pager --since "@$STARTED" CONTAINER_NAME="$WEB" | grep -c 'Booting worker'
 ```
 
 **Good result:** `switch on: True`; `form 200`; four containers up;

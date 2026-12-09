@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: readiness-review
-Current-owner: independent-challenger
+Status: ready-with-accepted-risks
+Current-owner: lead
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: handoff v018 frozen, new TASK-012 grant fix before TASK-010 resumes, Base-sha unchanged 1edc74c, v017 failed the format check → next: independent-challenger
+Latest-handoff: handoff v018 approved by komy (product-owner,risk-owner,data-owner) against sha256:34ba3c0d95316a6a1c661d6693c805dce327c61ae1719399af503e27ea2c05cb → next: lead
 
 ## Profile
 Profile: sensitive
@@ -56,7 +56,7 @@ Agent-toolkit-commit: 2db06e7f2ed25721f86de3aa95561f166d9c67c8
 Current-requirements: v012
 Current-design: v006
 Current-delivery: v005
-Current-handoff: v016
+Current-handoff: v018
 
 | Key | Type | Version | Hash | State |
 | --- | --- | --- | --- | --- |
@@ -100,7 +100,7 @@ Current-handoff: v016
 | handoff/v015 | handoff | v015 | sha256:4252cf198ec878c12feaae246ed0d243854f6438137d7451ea5ae140bbabe3f3 | invalidated |
 | handoff/v016 | handoff | v016 | sha256:8e5e19950e2bae1f86287feac1ff695a0b69188862f6678f94a98bbf4b449718 | invalidated |
 | handoff/v017 | handoff | v017 | sha256:599d0f8706887027ddaf417ebf2666265dcdcd8c78d68f4018cca8a0368b217e | withdrawn |
-| handoff/v018 | handoff | v018 | sha256:34ba3c0d95316a6a1c661d6693c805dce327c61ae1719399af503e27ea2c05cb | candidate |
+| handoff/v018 | handoff | v018 | sha256:34ba3c0d95316a6a1c661d6693c805dce327c61ae1719399af503e27ea2c05cb | approved |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -126,6 +126,7 @@ Current-handoff: v016
 | handoff/v014 | sha256:21f63d0b46b2c9b92b6806ad1c208c056ba7ee24d4d4728af0a089fc80674233 | komy | product-owner,risk-owner | 2026-12-07T23:07:29Z | Approve v014 (Recommended) | user-turn:2026-12-07/Approve v014 (Recommended) | product-owner: packet v014 is the building team's contract for TASK-009 (resuming from t-020-task009 at 1b63e92 with the 479.98 px phone bound, measured to fit in Chromium and Firefox) and TASK-010, and a later change needs another packet refresh. risk-owner: the carried risks stay accepted as worded, and none is newly accepted by this approval. |
 | handoff/v015 | sha256:4252cf198ec878c12feaae246ed0d243854f6438137d7451ea5ae140bbabe3f3 | komy | product-owner,risk-owner,data-owner | 2026-12-08T21:07:13Z | Approve v015 (Recommended). Widened exposure: Accept, until the new day-8 check (Recommended), knowing a visitor gets a plan from unchecked made-up rules, there is no usage limit, and visitor addresses stay in the server log up to 5 days | user-turn:2026-12-08-approve-i002-v015 | product-owner: TASK-011 migration fix first, then TASK-010 go-live on the hosted test copy without waiting for I-001's day 8. risk-owner: the planner stays on after TASK-010 until I-001's new day-8 check, then is switched off, komy may switch it off earlier. data-owner: strangers may enter real farm answers on a copy meant for made-up data, unchecked plan by plan, until that switch-off |
 | handoff/v016 | sha256:8e5e19950e2bae1f86287feac1ff695a0b69188862f6678f94a98bbf4b449718 | komy | product-owner,risk-owner,data-owner,architect | 2026-12-09T01:44:42Z | Keep (a), approve v016 (Recommended). Switch-off: Off at the first planned date (Recommended), the planner goes off on the first new day-8 date even if the 8-day count restarts | user-turn:2026-12-09-approve-i002-v016 | product-owner: TASK-010 go-live on the hosted test copy runs now. risk-owner: the planner stays on after TASK-010 and goes off on the first planned new day-8 date, about 8 days after go-live, even if I-001's count restarts, komy may switch it off earlier. data-owner: exposure as accepted with v015, bounded by that date. architect: decision (a) kept, knowing the hook wraps Django's ProjectState.from_apps process-wide only while makemigrations or migrate run |
+| handoff/v018 | sha256:34ba3c0d95316a6a1c661d6693c805dce327c61ae1719399af503e27ea2c05cb | komy | product-owner,risk-owner,data-owner | 2026-12-09T14:52:00Z | Approve v018 (Recommended). Switch-off: never go off. Confirmed: Yes, keep it on with no end date, knowing strangers could keep entering real farm details with no usage limit on a copy meant for made-up data only, plans come from unchecked made-up rules, and plans delete themselves 30 days after their last visit | user-turn:2026-12-09-approve-i002-v018 | product-owner: TASK-012 grant fix first, then TASK-010 resumes from its deploy step. risk-owner: after a successful TASK-010 the planner stays on on the hosted test copy with no end date, replacing the v016 end at the first planned day-8 date, komy may switch it off at any time. data-owner: the widened exposure has no end date, the made-up-data-only rule of the test copy no longer holds for the planner while it is on |
 
 ## Questions
 | ID | Class | Gate | Question | Answer-owner | Resolution-owner | Due | State | Answer | Receipt |
@@ -301,7 +302,7 @@ Current-handoff: v016
 | RISK-213 | risk-owner | accepted | komy | Accept all three (Recommended) | user-turn:2026-12-07/Accept all three (Recommended) | sha256:ee91e09b3f902bb3664b95e578947fb1058180107695066a35722ab2953d29d2 |
 
 ## Coverage
-Coverage: handoff v016 sha256:8e5e19950e2bae1f86287feac1ff695a0b69188862f6678f94a98bbf4b449718: stage=handoff nodes=157 outcomes=1 requirements=67 verified=67 sliced=67 tasks=8
+Coverage: handoff v018 sha256:34ba3c0d95316a6a1c661d6693c805dce327c61ae1719399af503e27ea2c05cb: stage=handoff nodes=158 outcomes=1 requirements=67 verified=67 sliced=67 tasks=9
 
 ## Invalidations
 | When | From-gate | Impact | Invalidated | Reason | Human | Receipt |
@@ -465,3 +466,5 @@ Coverage: handoff v016 sha256:8e5e19950e2bae1f86287feac1ff695a0b69188862f6678f94
 | 2026-12-09T10:40:10Z | ready-with-accepted-risks | handoff-rejected | lead | execution rejected handoff/v016: TASK-010 sitting step 13 on the hosted copy: every planner request answered 500 and no plan was saved. The web role has no rights on planner_plan in the planner database (has_table_privilege SELECT and INSERT false, no grants on the table). The planner database setup never grants the app role rights on planner tables, and the build tests run as the owner, so CI missed it. komy chose switch off and a proper fix. Planner switched off again (route readiness-rework) |
 | 2026-12-09T10:40:11Z | handoff-rejected | readiness-rework | delivery-slicer | add a fix task before TASK-010 resumes: grant the app role rights in the planner database (tables and future tables), with a test that uses the web role, TASK-010 resumes from its deploy step after the merge |
 | 2026-12-09T10:46:47Z | readiness-rework | readiness-review | independent-challenger | handoff v018 frozen, new TASK-012 grant fix before TASK-010 resumes, Base-sha unchanged 1edc74c, v017 failed the format check |
+| 2026-12-09T14:51:55Z | readiness-review | handoff-approval | human:komy (product-owner) | readiness-015 READY WITH ACCEPTED RISKS, F-036 medium (komy now decided no end date, to be written into the packet at the TASK-010 refresh after TASK-012 merges), F-037 medium and F-038 low carried into the TASK-012 building spec |
+| 2026-12-09T14:52:01Z | handoff-approval | ready-with-accepted-risks | lead | handoff v018 approved by komy (product-owner,risk-owner,data-owner) against sha256:34ba3c0d95316a6a1c661d6693c805dce327c61ae1719399af503e27ea2c05cb |

@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: ready-with-accepted-risks
-Current-owner: lead
+Status: readiness-rework
+Current-owner: delivery-slicer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: handoff v015 approved by komy (product-owner,risk-owner,data-owner) against sha256:4252cf198ec878c12feaae246ed0d243854f6438137d7451ea5ae140bbabe3f3 → next: lead
+Latest-handoff: packet-only drift (TASK-011 merged, pull request 24) and komy's recorded widened-exposure decision into TASK-010 → next: delivery-slicer
 
 ## Profile
 Profile: sensitive
@@ -34,7 +34,7 @@ Policy-config-digest: sha256:70a1e411db96cd0912988eca4ddba1a4a3ce7e0ae677c6eb0ef
 
 ## Repository
 Execution-repository: /home/user/nakuru-poultry-platform
-Base-sha: 3d1aca69e4bb0599939902be429436914f1d70e7
+Base-sha: 1edc74c2abb34be9d22b55c2ecaf6cc3997e04ff
 Agent-toolkit-version: v1.0.2
 Agent-toolkit-commit: 2db06e7f2ed25721f86de3aa95561f166d9c67c8
 
@@ -97,7 +97,7 @@ Current-handoff: v015
 | design/v006 | design | v006 | sha256:38e621b1cc30e25e9eec57a07c62cee48d51f37abd6c66b0a84f2382f1713242 | approved |
 | delivery/v005 | delivery | v005 | sha256:8dc097321a0b8a56f0cbcf645691e700dc34e938c6a57d6ad0363c8fb5deb9e0 | approved |
 | handoff/v014 | handoff | v014 | sha256:21f63d0b46b2c9b92b6806ad1c208c056ba7ee24d4d4728af0a089fc80674233 | invalidated |
-| handoff/v015 | handoff | v015 | sha256:4252cf198ec878c12feaae246ed0d243854f6438137d7451ea5ae140bbabe3f3 | approved |
+| handoff/v015 | handoff | v015 | sha256:4252cf198ec878c12feaae246ed0d243854f6438137d7451ea5ae140bbabe3f3 | invalidated |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -330,6 +330,7 @@ Coverage: handoff v015 sha256:4252cf198ec878c12feaae246ed0d243854f6438137d7451ea
 | 2026-12-07T23:07:31Z | handoff/v014 | sha256:21f63d0b46b2c9b92b6806ad1c208c056ba7ee24d4d4728af0a089fc80674233 | exported | commit=5bc83973170c247179da981fdd5e1479205a1810 |
 | 2026-12-08T20:52:13Z | handoff/v014 | sha256:21f63d0b46b2c9b92b6806ad1c208c056ba7ee24d4d4728af0a089fc80674233 | rejected | route=readiness-rework; source=export 5bc83973170c247179da981fdd5e1479205a1810 (sha256:21f63d0b46b2c9b92b6806ad1c208c056ba7ee24d4d4728af0a089fc80674233) vs kenya-poultry main 3d1aca69e4bb0599939902be429436914f1d70e7, building record .agent-pipeline/tasks/T-022.md; reason=S7 drift before TASK-010: main moved from 6e967f8 to 3d1aca6 (I-002 TASK-009 merge, pull request 20, and I-001 SLICE-002 work, pull requests 21 to 23, incl. host log steps now run by update.sh). Also found on the hosted copy and locally: planner models do not match the planner migrations (makemigrations would create planner 0005, Delete model Plan and Alter field id on arrangement), and the planner database was created empty on the copy during I-001 TASK-012 (T-022). Owner wants TASK-010 prepared now and run after I-001 TASK-013 (day 8, 2026-12-16) |
 | 2026-12-08T21:07:19Z | handoff/v015 | sha256:4252cf198ec878c12feaae246ed0d243854f6438137d7451ea5ae140bbabe3f3 | exported | commit=8ff06e66963118575582dbccd0dd3cea4482852e |
+| 2026-12-09T01:33:58Z | handoff/v015 | sha256:4252cf198ec878c12feaae246ed0d243854f6438137d7451ea5ae140bbabe3f3 | rejected | route=readiness-rework; source=export 8ff06e66963118575582dbccd0dd3cea4482852e vs kenya-poultry merge 1edc74c2abb34be9d22b55c2ecaf6cc3997e04ff (pull request 24), building record .agent-pipeline/tasks/T-026.md; reason=S7 drift after TASK-011: main moved from 3d1aca6 to 1edc74c (kenya-poultry pull request 24, T-026, the planner migration fix by owner decision a). TASK-010 needs the refreshed Base-sha and komy's recorded widened-exposure decision in place of the empty field (readiness-013 F-032) |
 
 ## Transition log
 | When | From | To | Owner | Evidence |
@@ -450,3 +451,5 @@ Coverage: handoff v015 sha256:4252cf198ec878c12feaae246ed0d243854f6438137d7451ea
 | 2026-12-08T20:59:45Z | readiness-rework | readiness-review | independent-challenger | handoff v015 frozen, packet-only drift refresh to 3d1aca6, new TASK-011 migration fix, TASK-010 runs now and leaves the planner on (komy's choice, risk decision at approval) |
 | 2026-12-08T21:06:09Z | readiness-review | handoff-approval | human:komy (product-owner) | readiness-013 READY WITH ACCEPTED RISKS, F-029 to F-031 medium and F-032 low. komy saw the F-031 facts before deciding. F-029 goes into the TASK-011 building spec, F-030 end is recorded with the approval and in the coming I-001 update |
 | 2026-12-08T21:07:13Z | handoff-approval | ready-with-accepted-risks | lead | handoff v015 approved by komy (product-owner,risk-owner,data-owner) against sha256:4252cf198ec878c12feaae246ed0d243854f6438137d7451ea5ae140bbabe3f3 |
+| 2026-12-09T01:33:58Z | ready-with-accepted-risks | handoff-rejected | lead | execution rejected handoff/v015: S7 drift after TASK-011: main moved from 3d1aca6 to 1edc74c (kenya-poultry pull request 24, T-026, the planner migration fix by owner decision a). TASK-010 needs the refreshed Base-sha and komy's recorded widened-exposure decision in place of the empty field (readiness-013 F-032) (route readiness-rework) |
+| 2026-12-09T01:33:59Z | handoff-rejected | readiness-rework | delivery-slicer | packet-only drift (TASK-011 merged, pull request 24) and komy's recorded widened-exposure decision into TASK-010 |

@@ -151,13 +151,19 @@ def main():
             hold_rows.append((name, status, secs, offset, inside, error))
     window_last = max(row[3] for row in hold_rows) if hold_rows else 0.0
     print("HOLD window last request at %.3f seconds after the first send" % window_last)
+    counted_ok = True
+    pages_ok = True
     for name, _method, _path, _body, _expected in PAGES:
         rows = [row for row in hold_rows if row[0] == name]
         inside = [row for row in rows if row[4]]
         good = [row for row in inside
                 if row[1] == baseline[name] and row[2] <= ORDER_LIMIT_SECONDS]
-        print("HOLD PAGE %-12s counted %d/%d ok %d" % (
-            name, len(inside), len(rows), len(good)))
+        enough = len(inside) >= HOLD_PAGE_COUNT
+        counted_ok = counted_ok and enough
+        pages_ok = pages_ok and enough and len(good) == len(inside)
+        print("HOLD PAGE %-12s counted %d/%d ok %d %s" % (
+            name, len(inside), len(rows), len(good),
+            "ok" if (enough and len(good) == len(inside)) else "BAD"))
 
     for thread in threads:
         thread.join(timeout=150)
@@ -187,6 +193,7 @@ def main():
 
     print("ATTEMPT", args.attempt, "end", now_utc())
     print("ATTEMPT", args.attempt, "SUMMARY baseline_ok", baseline_ok,
+          "counted_ok", counted_ok, "pages_ok", pages_ok,
           "fifth_ok", fifth_ok, "held_ok", held_ok)
 
 

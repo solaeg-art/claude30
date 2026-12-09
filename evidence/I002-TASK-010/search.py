@@ -4,6 +4,11 @@ Usage (on the hosted copy, from /root/nakuru-poultry-platform):
 
     python3 search.py START_EPOCH END_EPOCH "TERM1,TERM2,..." [ATTEMPTS]
 
+The guide's term list is: the four made-up tokens, the run id, the distinctive
+submitted values (borehole, ready_to_lay, k200k_to_500k, flat_dry, first_time,
+metres, solar) and the stand-in answer's opening phrases ("The house is",
+"Each day the birds need"). `Nakuru` and `300` are left out as too common.
+
 START_EPOCH/END_EPOCH bound the journal search. ATTEMPTS (0 to 5) adds the
 deterministic timing tokens sha256("T010-timing-<attempt>-<i>") for i 0..4.
 

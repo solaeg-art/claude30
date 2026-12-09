@@ -22,18 +22,21 @@ permission:
     ".agent-pipeline/tasks/T-*.md": deny
     "/home/user/nakuru-poultry-platform/**": deny
     ".agent-pipeline/logs/T-026/**": allow
+    "/home/user/nakuru-poultry-platform/docs/evidence/TASK-011-evidence.md": allow
 # T-026 only (owner-approved 2026-12-08); remove at task close.
   write:
     "*": deny
     ".agent-pipeline/tasks/T-*.md": deny
     "/home/user/nakuru-poultry-platform/**": deny
     ".agent-pipeline/logs/T-026/**": allow
+    "/home/user/nakuru-poultry-platform/docs/evidence/TASK-011-evidence.md": allow
 # T-026 only (owner-approved 2026-12-08); remove at task close.
   patch:
     "*": deny
     ".agent-pipeline/tasks/T-*.md": deny
     "/home/user/nakuru-poultry-platform/**": deny
     ".agent-pipeline/logs/T-026/**": allow
+    "/home/user/nakuru-poultry-platform/docs/evidence/TASK-011-evidence.md": allow
   question: deny
   todowrite: allow
   task: deny

@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: readiness-rework
-Current-owner: delivery-slicer
+Status: readiness-review
+Current-owner: independent-challenger
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: readiness-017 NOT READY on handoff v020: F-041 high (local Docker route for TASK-013 AC1-AC4, SKIP_HOST), F-042 to F-043 medium, F-044 to F-048 low, slicer to rework the packet → next: delivery-slicer
+Latest-handoff: handoff v021 frozen: closes readiness-017 F-041 to F-048 (Docker daemon required for TASK-013 local checks with SKIP_HOST=1, komy decides AC3 remaining exposure at merge, step 19 rerun window starts after AC7, known line by D19 facts, logging-only settings, I-001 hand-off note, decision sources cited), Base-sha b7fd1c8 unchanged → next: independent-challenger
 
 ## Profile
 Profile: sensitive
@@ -102,7 +102,8 @@ Current-handoff: v019
 | handoff/v017 | handoff | v017 | sha256:599d0f8706887027ddaf417ebf2666265dcdcd8c78d68f4018cca8a0368b217e | withdrawn |
 | handoff/v018 | handoff | v018 | sha256:34ba3c0d95316a6a1c661d6693c805dce327c61ae1719399af503e27ea2c05cb | invalidated |
 | handoff/v019 | handoff | v019 | sha256:7f1936adf76dcf2a9832bbe589104685c66a17eb9f0b26fbd946844f318269ea | invalidated |
-| handoff/v020 | handoff | v020 | sha256:83fda115ddc960e1ce8fd9762c79d2b27018be14de97cd8f8f592c6a38a1fd8c | candidate |
+| handoff/v020 | handoff | v020 | sha256:83fda115ddc960e1ce8fd9762c79d2b27018be14de97cd8f8f592c6a38a1fd8c | withdrawn |
+| handoff/v021 | handoff | v021 | sha256:139b7c552cfd00a34d30ef5d2a59027d026f975d7ed55f6f2e6d96b22c9779de | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -484,3 +485,4 @@ Coverage: handoff v019 sha256:7f1936adf76dcf2a9832bbe589104685c66a17eb9f0b26fbd9
 | 2026-12-09T23:33:21Z | handoff-rejected | readiness-rework | delivery-slicer | add a fix task before TASK-010 resumes: stop PostgreSQL writing planner statement text (with submitted answers) into its logs when a planner database statement fails, for the planner database only, set by the planner database setup, with a test, TASK-010 resumes from its deploy step after the merge and reruns the step 19 log search with planner on throughout (komy) |
 | 2026-12-09T23:46:18Z | readiness-rework | readiness-review | independent-challenger | handoff v020 frozen: new TASK-013 server-wide PostgreSQL error-log settings for both databases via the db service start-up settings in deploy/server/compose.yaml (komy: Database setting for all), TASK-010 second resume from deploy then step 19 rerun and new AC7, AC6 rule kept (komy: Keep the rule), Base-sha b7fd1c8 unchanged |
 | 2026-12-09T23:54:41Z | readiness-review | readiness-rework | delivery-slicer | readiness-017 NOT READY on handoff v020: F-041 high (local Docker route for TASK-013 AC1-AC4, SKIP_HOST), F-042 to F-043 medium, F-044 to F-048 low, slicer to rework the packet |
+| 2026-12-09T23:58:34Z | readiness-rework | readiness-review | independent-challenger | handoff v021 frozen: closes readiness-017 F-041 to F-048 (Docker daemon required for TASK-013 local checks with SKIP_HOST=1, komy decides AC3 remaining exposure at merge, step 19 rerun window starts after AC7, known line by D19 facts, logging-only settings, I-001 hand-off note, decision sources cited), Base-sha b7fd1c8 unchanged |

@@ -99,6 +99,7 @@ Current-handoff: v016
 | handoff/v014 | handoff | v014 | sha256:21f63d0b46b2c9b92b6806ad1c208c056ba7ee24d4d4728af0a089fc80674233 | invalidated |
 | handoff/v015 | handoff | v015 | sha256:4252cf198ec878c12feaae246ed0d243854f6438137d7451ea5ae140bbabe3f3 | invalidated |
 | handoff/v016 | handoff | v016 | sha256:8e5e19950e2bae1f86287feac1ff695a0b69188862f6678f94a98bbf4b449718 | invalidated |
+| handoff/v017 | handoff | v017 | sha256:599d0f8706887027ddaf417ebf2666265dcdcd8c78d68f4018cca8a0368b217e | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |

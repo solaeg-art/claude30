@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: readiness-review
-Current-owner: independent-challenger
+Status: readiness-rework
+Current-owner: delivery-slicer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: handoff v020 frozen: new TASK-013 server-wide PostgreSQL error-log settings for both databases via the db service start-up settings in deploy/server/compose.yaml (komy: Database setting for all), TASK-010 second resume from deploy then step 19 rerun and new AC7, AC6 rule kept (komy: Keep the rule), Base-sha b7fd1c8 unchanged → next: independent-challenger
+Latest-handoff: readiness-017 NOT READY on handoff v020: F-041 high (local Docker route for TASK-013 AC1-AC4, SKIP_HOST), F-042 to F-043 medium, F-044 to F-048 low, slicer to rework the packet → next: delivery-slicer
 
 ## Profile
 Profile: sensitive
@@ -483,3 +483,4 @@ Coverage: handoff v019 sha256:7f1936adf76dcf2a9832bbe589104685c66a17eb9f0b26fbd9
 | 2026-12-09T23:33:15Z | ready-with-accepted-risks | handoff-rejected | lead | execution rejected handoff/v019: TASK-010 sitting step 19 on the hosted copy: the log search found the seven submitted planner answers once in the system log, written by the database container at 2026-12-09T10:23:37Z during the paused step 13 run, when a planner save failed for lack of rights. PostgreSQL's default error logging writes the failing INSERT statement with its values into the db container log, kept by the journal and syslog. Normal saves write nothing and the resumed window is clean. Made-up values only. komy chose a proper fix with the planner staying on (route readiness-rework) |
 | 2026-12-09T23:33:21Z | handoff-rejected | readiness-rework | delivery-slicer | add a fix task before TASK-010 resumes: stop PostgreSQL writing planner statement text (with submitted answers) into its logs when a planner database statement fails, for the planner database only, set by the planner database setup, with a test, TASK-010 resumes from its deploy step after the merge and reruns the step 19 log search with planner on throughout (komy) |
 | 2026-12-09T23:46:18Z | readiness-rework | readiness-review | independent-challenger | handoff v020 frozen: new TASK-013 server-wide PostgreSQL error-log settings for both databases via the db service start-up settings in deploy/server/compose.yaml (komy: Database setting for all), TASK-010 second resume from deploy then step 19 rerun and new AC7, AC6 rule kept (komy: Keep the rule), Base-sha b7fd1c8 unchanged |
+| 2026-12-09T23:54:41Z | readiness-review | readiness-rework | delivery-slicer | readiness-017 NOT READY on handoff v020: F-041 high (local Docker route for TASK-013 AC1-AC4, SKIP_HOST), F-042 to F-043 medium, F-044 to F-048 low, slicer to rework the packet |

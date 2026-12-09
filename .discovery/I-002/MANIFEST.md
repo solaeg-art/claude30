@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: readiness-rework
-Current-owner: delivery-slicer
+Status: readiness-review
+Current-owner: independent-challenger
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: add a fix task before TASK-010 resumes: grant the app role rights in the planner database (tables and future tables), with a test that uses the web role, TASK-010 resumes from its deploy step after the merge → next: delivery-slicer
+Latest-handoff: handoff v018 frozen, new TASK-012 grant fix before TASK-010 resumes, Base-sha unchanged 1edc74c, v017 failed the format check → next: independent-challenger
 
 ## Profile
 Profile: sensitive
@@ -99,7 +99,8 @@ Current-handoff: v016
 | handoff/v014 | handoff | v014 | sha256:21f63d0b46b2c9b92b6806ad1c208c056ba7ee24d4d4728af0a089fc80674233 | invalidated |
 | handoff/v015 | handoff | v015 | sha256:4252cf198ec878c12feaae246ed0d243854f6438137d7451ea5ae140bbabe3f3 | invalidated |
 | handoff/v016 | handoff | v016 | sha256:8e5e19950e2bae1f86287feac1ff695a0b69188862f6678f94a98bbf4b449718 | invalidated |
-| handoff/v017 | handoff | v017 | sha256:599d0f8706887027ddaf417ebf2666265dcdcd8c78d68f4018cca8a0368b217e | candidate |
+| handoff/v017 | handoff | v017 | sha256:599d0f8706887027ddaf417ebf2666265dcdcd8c78d68f4018cca8a0368b217e | withdrawn |
+| handoff/v018 | handoff | v018 | sha256:34ba3c0d95316a6a1c661d6693c805dce327c61ae1719399af503e27ea2c05cb | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -463,3 +464,4 @@ Coverage: handoff v016 sha256:8e5e19950e2bae1f86287feac1ff695a0b69188862f6678f94
 | 2026-12-09T01:44:42Z | handoff-approval | ready-with-accepted-risks | lead | handoff v016 approved by komy (product-owner,risk-owner,data-owner,architect) against sha256:8e5e19950e2bae1f86287feac1ff695a0b69188862f6678f94a98bbf4b449718 |
 | 2026-12-09T10:40:10Z | ready-with-accepted-risks | handoff-rejected | lead | execution rejected handoff/v016: TASK-010 sitting step 13 on the hosted copy: every planner request answered 500 and no plan was saved. The web role has no rights on planner_plan in the planner database (has_table_privilege SELECT and INSERT false, no grants on the table). The planner database setup never grants the app role rights on planner tables, and the build tests run as the owner, so CI missed it. komy chose switch off and a proper fix. Planner switched off again (route readiness-rework) |
 | 2026-12-09T10:40:11Z | handoff-rejected | readiness-rework | delivery-slicer | add a fix task before TASK-010 resumes: grant the app role rights in the planner database (tables and future tables), with a test that uses the web role, TASK-010 resumes from its deploy step after the merge |
+| 2026-12-09T10:46:47Z | readiness-rework | readiness-review | independent-challenger | handoff v018 frozen, new TASK-012 grant fix before TASK-010 resumes, Base-sha unchanged 1edc74c, v017 failed the format check |

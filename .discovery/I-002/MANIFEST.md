@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: ready-with-accepted-risks
-Current-owner: lead
+Status: readiness-rework
+Current-owner: delivery-slicer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: handoff v019 approved by komy (product-owner,risk-owner,data-owner) against sha256:7f1936adf76dcf2a9832bbe589104685c66a17eb9f0b26fbd946844f318269ea → next: lead
+Latest-handoff: add a fix task before TASK-010 resumes: stop PostgreSQL writing planner statement text (with submitted answers) into its logs when a planner database statement fails, for the planner database only, set by the planner database setup, with a test, TASK-010 resumes from its deploy step after the merge and reruns the step 19 log search with planner on throughout (komy) → next: delivery-slicer
 
 ## Profile
 Profile: sensitive
@@ -101,7 +101,7 @@ Current-handoff: v019
 | handoff/v016 | handoff | v016 | sha256:8e5e19950e2bae1f86287feac1ff695a0b69188862f6678f94a98bbf4b449718 | invalidated |
 | handoff/v017 | handoff | v017 | sha256:599d0f8706887027ddaf417ebf2666265dcdcd8c78d68f4018cca8a0368b217e | withdrawn |
 | handoff/v018 | handoff | v018 | sha256:34ba3c0d95316a6a1c661d6693c805dce327c61ae1719399af503e27ea2c05cb | invalidated |
-| handoff/v019 | handoff | v019 | sha256:7f1936adf76dcf2a9832bbe589104685c66a17eb9f0b26fbd946844f318269ea | approved |
+| handoff/v019 | handoff | v019 | sha256:7f1936adf76dcf2a9832bbe589104685c66a17eb9f0b26fbd946844f318269ea | invalidated |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -343,6 +343,7 @@ Coverage: handoff v019 sha256:7f1936adf76dcf2a9832bbe589104685c66a17eb9f0b26fbd9
 | 2026-12-09T14:52:06Z | handoff/v018 | sha256:34ba3c0d95316a6a1c661d6693c805dce327c61ae1719399af503e27ea2c05cb | exported | commit=f0310521f0da0d858c6db810c9343dd3ce972349 |
 | 2026-12-09T15:32:12Z | handoff/v018 | sha256:34ba3c0d95316a6a1c661d6693c805dce327c61ae1719399af503e27ea2c05cb | rejected | route=readiness-rework; source=export f0310521f0da0d858c6db810c9343dd3ce972349 vs kenya-poultry merge b7fd1c8b9ddc13ce05a63b856a4233b3af5439ae (pull request 25), building record .agent-pipeline/tasks/T-028.md; reason=S7 drift after TASK-012: main moved from 1edc74c to b7fd1c8 (kenya-poultry pull request 25, T-028, the planner rights migration). TASK-010 needs the refreshed Base-sha and komy's v018 decision written in: the planner stays on with no end date (readiness-015 F-036) |
 | 2026-12-09T15:40:47Z | handoff/v019 | sha256:7f1936adf76dcf2a9832bbe589104685c66a17eb9f0b26fbd946844f318269ea | exported | commit=8efa250b92058c72b229964aceec74ab7c220fff |
+| 2026-12-09T23:33:15Z | handoff/v019 | sha256:7f1936adf76dcf2a9832bbe589104685c66a17eb9f0b26fbd946844f318269ea | rejected | route=readiness-rework; source=export 8efa250b92058c72b229964aceec74ab7c220fff, building record .agent-pipeline/tasks/T-027.md, relay record evidence/I002-TASK-010/sitting.md, copy at b7fd1c8b9ddc13ce05a63b856a4233b3af5439ae; reason=TASK-010 sitting step 19 on the hosted copy: the log search found the seven submitted planner answers once in the system log, written by the database container at 2026-12-09T10:23:37Z during the paused step 13 run, when a planner save failed for lack of rights. PostgreSQL's default error logging writes the failing INSERT statement with its values into the db container log, kept by the journal and syslog. Normal saves write nothing and the resumed window is clean. Made-up values only. komy chose a proper fix with the planner staying on |
 
 ## Transition log
 | When | From | To | Owner | Evidence |
@@ -478,3 +479,5 @@ Coverage: handoff v019 sha256:7f1936adf76dcf2a9832bbe589104685c66a17eb9f0b26fbd9
 | 2026-12-09T15:37:30Z | readiness-rework | readiness-review | independent-challenger | handoff v019 frozen, packet-only drift to b7fd1c8 (TASK-012 merged, main CI 48337501715 success), komy's no-end-date decision written into TASK-010 |
 | 2026-12-09T15:40:41Z | readiness-review | handoff-approval | human:komy (product-owner) | readiness-016 READY WITH ACCEPTED RISKS, F-039 low handled in the resumed guide by checking all four rights and schema use for both web and worker logins, F-040 low goes to the I-001 packet update |
 | 2026-12-09T15:40:45Z | handoff-approval | ready-with-accepted-risks | lead | handoff v019 approved by komy (product-owner,risk-owner,data-owner) against sha256:7f1936adf76dcf2a9832bbe589104685c66a17eb9f0b26fbd946844f318269ea |
+| 2026-12-09T23:33:15Z | ready-with-accepted-risks | handoff-rejected | lead | execution rejected handoff/v019: TASK-010 sitting step 19 on the hosted copy: the log search found the seven submitted planner answers once in the system log, written by the database container at 2026-12-09T10:23:37Z during the paused step 13 run, when a planner save failed for lack of rights. PostgreSQL's default error logging writes the failing INSERT statement with its values into the db container log, kept by the journal and syslog. Normal saves write nothing and the resumed window is clean. Made-up values only. komy chose a proper fix with the planner staying on (route readiness-rework) |
+| 2026-12-09T23:33:21Z | handoff-rejected | readiness-rework | delivery-slicer | add a fix task before TASK-010 resumes: stop PostgreSQL writing planner statement text (with submitted answers) into its logs when a planner database statement fails, for the planner database only, set by the planner database setup, with a test, TASK-010 resumes from its deploy step after the merge and reruns the step 19 log search with planner on throughout (komy) |

@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: readiness-rework
-Current-owner: delivery-slicer
+Status: readiness-review
+Current-owner: independent-challenger
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: packet-only drift (TASK-011 merged, pull request 24) and komy's recorded widened-exposure decision into TASK-010 → next: delivery-slicer
+Latest-handoff: handoff v016 frozen, packet-only drift to 1edc74c (TASK-011 merged, main CI 48205860311 success), komy's widened-exposure decision filled into TASK-010 → next: independent-challenger
 
 ## Profile
 Profile: sensitive
@@ -98,6 +98,7 @@ Current-handoff: v015
 | delivery/v005 | delivery | v005 | sha256:8dc097321a0b8a56f0cbcf645691e700dc34e938c6a57d6ad0363c8fb5deb9e0 | approved |
 | handoff/v014 | handoff | v014 | sha256:21f63d0b46b2c9b92b6806ad1c208c056ba7ee24d4d4728af0a089fc80674233 | invalidated |
 | handoff/v015 | handoff | v015 | sha256:4252cf198ec878c12feaae246ed0d243854f6438137d7451ea5ae140bbabe3f3 | invalidated |
+| handoff/v016 | handoff | v016 | sha256:8e5e19950e2bae1f86287feac1ff695a0b69188862f6678f94a98bbf4b449718 | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -453,3 +454,4 @@ Coverage: handoff v015 sha256:4252cf198ec878c12feaae246ed0d243854f6438137d7451ea
 | 2026-12-08T21:07:13Z | handoff-approval | ready-with-accepted-risks | lead | handoff v015 approved by komy (product-owner,risk-owner,data-owner) against sha256:4252cf198ec878c12feaae246ed0d243854f6438137d7451ea5ae140bbabe3f3 |
 | 2026-12-09T01:33:58Z | ready-with-accepted-risks | handoff-rejected | lead | execution rejected handoff/v015: S7 drift after TASK-011: main moved from 3d1aca6 to 1edc74c (kenya-poultry pull request 24, T-026, the planner migration fix by owner decision a). TASK-010 needs the refreshed Base-sha and komy's recorded widened-exposure decision in place of the empty field (readiness-013 F-032) (route readiness-rework) |
 | 2026-12-09T01:33:59Z | handoff-rejected | readiness-rework | delivery-slicer | packet-only drift (TASK-011 merged, pull request 24) and komy's recorded widened-exposure decision into TASK-010 |
+| 2026-12-09T01:39:12Z | readiness-rework | readiness-review | independent-challenger | handoff v016 frozen, packet-only drift to 1edc74c (TASK-011 merged, main CI 48205860311 success), komy's widened-exposure decision filled into TASK-010 |

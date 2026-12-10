@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: readiness-review
-Current-owner: independent-challenger
+Status: ready-with-accepted-risks
+Current-owner: lead
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: handoff v025 frozen: packet-only drift to 8c5f960 (TASK-014 merged, pull request 27, main CI 48470134153 success), TASK-014 marked done, readiness-021 F-066 to F-068 addressed (corrected PANIC acceptance at the v024 approval, line-number citations, gap-count label), TASK-010 criteria unchanged → next: independent-challenger
+Latest-handoff: handoff v025 approved by komy (product-owner,risk-owner,data-owner) against sha256:a32a8b254935963ff9b8ff08013f7742a697fff624f5e7b3f1cc6246ed4cec4c → next: lead
 
 ## Profile
 Profile: sensitive
@@ -56,7 +56,7 @@ Agent-toolkit-commit: 2db06e7f2ed25721f86de3aa95561f166d9c67c8
 Current-requirements: v012
 Current-design: v006
 Current-delivery: v005
-Current-handoff: v024
+Current-handoff: v025
 
 | Key | Type | Version | Hash | State |
 | --- | --- | --- | --- | --- |
@@ -107,7 +107,7 @@ Current-handoff: v024
 | handoff/v022 | handoff | v022 | sha256:0f2ddb56535813e15dd79345eb5a5025a18377b553ec5acd00ff02a1d5e62a00 | invalidated |
 | handoff/v023 | handoff | v023 | sha256:111fdb27fd0763944c83c9e24ef212cb49f2a7929cf6786d6196749ed5335077 | withdrawn |
 | handoff/v024 | handoff | v024 | sha256:7a0e777fe41f58d3f3265444b96f60b3ac7d0195991ea47951fdbf1330e9b917 | invalidated |
-| handoff/v025 | handoff | v025 | sha256:a32a8b254935963ff9b8ff08013f7742a697fff624f5e7b3f1cc6246ed4cec4c | candidate |
+| handoff/v025 | handoff | v025 | sha256:a32a8b254935963ff9b8ff08013f7742a697fff624f5e7b3f1cc6246ed4cec4c | approved |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -138,6 +138,7 @@ Current-handoff: v024
 | handoff/v021 | sha256:139b7c552cfd00a34d30ef5d2a59027d026f975d7ed55f6f2e6d96b22c9779de | komy | product-owner,risk-owner,data-owner | 2026-12-10T00:05:13Z | Approve (Recommended) | user-turn:2026-12-10-approve-i002-v021 | product-owner: TASK-013 (server-wide database error-log settings for both databases) is built before TASK-010 resumes from its deploy step and reruns the step 19 log search. risk-owner: readiness-018 F-049 to F-053 accepted, the builder stops and reports if the local practice setup cannot run safely, the planner stays on with no end date. data-owner: plans not made by the tester are deleted at the end of the sitting, any remaining exposure from an error message itself is decided at the TASK-013 merge |
 | handoff/v022 | sha256:0f2ddb56535813e15dd79345eb5a5025a18377b553ec5acd00ff02a1d5e62a00 | komy | product-owner,risk-owner,data-owner | 2026-12-10T00:21:07Z | Approve (Recommended) | user-turn:2026-12-10-approve-i002-v022 | product-owner: TASK-013 is built with the local-only build allowance before TASK-010 resumes from its deploy step and reruns the step 19 log search. risk-owner: readiness-019 F-054 to F-059 accepted, the builder stops and reports if the build fails even with the allowance, the planner stays on with no end date. data-owner: as in v021, local practice files never committed and no proxy credential in evidence |
 | handoff/v024 | sha256:7a0e777fe41f58d3f3265444b96f60b3ac7d0195991ea47951fdbf1330e9b917 | komy | product-owner,risk-owner,data-owner | 2026-12-10T01:43:39Z | Approve (Recommended), and for the PANIC-with-statement risk on the corrected basis: Yes, accept (Recommended) | user-turn:2026-12-10-approve-i002-v024 | product-owner: TASK-014 (log_min_messages=log on the db service) is built before TASK-010 resumes from its deploy step and reruns the step 19 log search. risk-owner: readiness-021 F-066 to F-068 accepted, a PANIC during a planner save would leave the answers in the db log unnoticed for about 5 to 6 days, the planner stays on with no end date. data-owner: no ERROR or WARNING lines in the db log, routine notes kept, plans not made by the tester deleted at the end of the sitting |
+| handoff/v025 | sha256:a32a8b254935963ff9b8ff08013f7742a697fff624f5e7b3f1cc6246ed4cec4c | komy | product-owner,risk-owner,data-owner | 2026-12-10T04:23:52Z | Approve (Recommended) | user-turn:2026-12-10-approve-i002-v025 | product-owner: TASK-010 resumes from its deploy step on 8c5f960, AC7 checks the three database log settings on the copy, then the step 19 log search is rerun and steps 20 to 21 finish. risk-owner: readiness-022 F-069 and F-070 accepted, the planner stays on with no end date, the PANIC residual as accepted at the v024 approval. data-owner: as in v024 |
 
 ## Questions
 | ID | Class | Gate | Question | Answer-owner | Resolution-owner | Due | State | Answer | Receipt |
@@ -313,7 +314,7 @@ Current-handoff: v024
 | RISK-213 | risk-owner | accepted | komy | Accept all three (Recommended) | user-turn:2026-12-07/Accept all three (Recommended) | sha256:ee91e09b3f902bb3664b95e578947fb1058180107695066a35722ab2953d29d2 |
 
 ## Coverage
-Coverage: handoff v024 sha256:7a0e777fe41f58d3f3265444b96f60b3ac7d0195991ea47951fdbf1330e9b917: stage=handoff nodes=160 outcomes=1 requirements=67 verified=67 sliced=67 tasks=11
+Coverage: handoff v025 sha256:a32a8b254935963ff9b8ff08013f7742a697fff624f5e7b3f1cc6246ed4cec4c: stage=handoff nodes=160 outcomes=1 requirements=67 verified=67 sliced=67 tasks=11
 
 ## Invalidations
 | When | From-gate | Impact | Invalidated | Reason | Human | Receipt |
@@ -516,3 +517,5 @@ Coverage: handoff v024 sha256:7a0e777fe41f58d3f3265444b96f60b3ac7d0195991ea47951
 | 2026-12-10T04:12:18Z | ready-with-accepted-risks | handoff-rejected | lead | execution rejected handoff/v024: S7 drift after TASK-014: main moved from 246c188 to 8c5f960 (kenya-poultry pull request 27, T-030, log_min_messages=log on the db service, merged by komy's approval). TASK-010 needs the refreshed Base-sha and TASK-014 marked done before its second resume (route readiness-rework) |
 | 2026-12-10T04:12:19Z | handoff-rejected | readiness-rework | delivery-slicer | packet-only drift to 8c5f960 (TASK-014 merged, pull request 27), TASK-014 marked done, TASK-010 resumes from its deploy step with all three settings |
 | 2026-12-10T04:18:05Z | readiness-rework | readiness-review | independent-challenger | handoff v025 frozen: packet-only drift to 8c5f960 (TASK-014 merged, pull request 27, main CI 48470134153 success), TASK-014 marked done, readiness-021 F-066 to F-068 addressed (corrected PANIC acceptance at the v024 approval, line-number citations, gap-count label), TASK-010 criteria unchanged |
+| 2026-12-10T04:23:48Z | readiness-review | handoff-approval | human:komy (product-owner) | readiness-022 READY WITH ACCEPTED RISKS on v025: F-069 low (TASK-014 evidence cites the first PANIC answer, line 47, not the corrected v024 acceptance), F-070 low (TASK-014 criteria the tester did not re-run, now recorded in T-030 Test results, first independent check is TASK-010 AC7), accepted by komy with this approval — komy: "Approve (Recommended)" [user-turn:2026-12-10-approve-i002-v025] |
+| 2026-12-10T04:23:52Z | handoff-approval | ready-with-accepted-risks | lead | handoff v025 approved by komy (product-owner,risk-owner,data-owner) against sha256:a32a8b254935963ff9b8ff08013f7742a697fff624f5e7b3f1cc6246ed4cec4c |

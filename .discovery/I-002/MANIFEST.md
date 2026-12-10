@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: ready-with-accepted-risks
-Current-owner: lead
+Status: readiness-rework
+Current-owner: delivery-slicer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: handoff v021 approved by komy (product-owner,risk-owner,data-owner) against sha256:139b7c552cfd00a34d30ef5d2a59027d026f975d7ed55f6f2e6d96b22c9779de → next: lead
+Latest-handoff: add one local-only, never-committed build allowance to TASK-013's local environment: the session CA in the build context, a local Dockerfile variant that only adds the CA and PIP_CERT, build network host and proxy build arguments, applied through the same local override from the first b7fd1c8 start through the update.sh run, written up in the evidence (komy: Allow a local tweak) → next: delivery-slicer
 
 ## Profile
 Profile: sensitive
@@ -103,7 +103,7 @@ Current-handoff: v021
 | handoff/v018 | handoff | v018 | sha256:34ba3c0d95316a6a1c661d6693c805dce327c61ae1719399af503e27ea2c05cb | invalidated |
 | handoff/v019 | handoff | v019 | sha256:7f1936adf76dcf2a9832bbe589104685c66a17eb9f0b26fbd946844f318269ea | invalidated |
 | handoff/v020 | handoff | v020 | sha256:83fda115ddc960e1ce8fd9762c79d2b27018be14de97cd8f8f592c6a38a1fd8c | withdrawn |
-| handoff/v021 | handoff | v021 | sha256:139b7c552cfd00a34d30ef5d2a59027d026f975d7ed55f6f2e6d96b22c9779de | approved |
+| handoff/v021 | handoff | v021 | sha256:139b7c552cfd00a34d30ef5d2a59027d026f975d7ed55f6f2e6d96b22c9779de | invalidated |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -348,6 +348,7 @@ Coverage: handoff v021 sha256:139b7c552cfd00a34d30ef5d2a59027d026f975d7ed55f6f2e
 | 2026-12-09T15:40:47Z | handoff/v019 | sha256:7f1936adf76dcf2a9832bbe589104685c66a17eb9f0b26fbd946844f318269ea | exported | commit=8efa250b92058c72b229964aceec74ab7c220fff |
 | 2026-12-09T23:33:15Z | handoff/v019 | sha256:7f1936adf76dcf2a9832bbe589104685c66a17eb9f0b26fbd946844f318269ea | rejected | route=readiness-rework; source=export 8efa250b92058c72b229964aceec74ab7c220fff, building record .agent-pipeline/tasks/T-027.md, relay record evidence/I002-TASK-010/sitting.md, copy at b7fd1c8b9ddc13ce05a63b856a4233b3af5439ae; reason=TASK-010 sitting step 19 on the hosted copy: the log search found the seven submitted planner answers once in the system log, written by the database container at 2026-12-09T10:23:37Z during the paused step 13 run, when a planner save failed for lack of rights. PostgreSQL's default error logging writes the failing INSERT statement with its values into the db container log, kept by the journal and syslog. Normal saves write nothing and the resumed window is clean. Made-up values only. komy chose a proper fix with the planner staying on |
 | 2026-12-10T00:05:28Z | handoff/v021 | sha256:139b7c552cfd00a34d30ef5d2a59027d026f975d7ed55f6f2e6d96b22c9779de | exported | commit=bc917e50e4dafbc6282290a830b1a400f0a1d7f2 |
+| 2026-12-10T00:10:25Z | handoff/v021 | sha256:139b7c552cfd00a34d30ef5d2a59027d026f975d7ed55f6f2e6d96b22c9779de | rejected | route=readiness-rework; source=export bc917e50e4dafbc6282290a830b1a400f0a1d7f2, building record .agent-pipeline/tasks/T-029.md (spec draft, open question 2), build clone at b7fd1c8b9ddc13ce05a63b856a4233b3af5439ae; reason=TASK-013 build environment (readiness-018 F-049 realised): the app image build fails in this cloud build session because pip inside docker build cannot reach the network through the session proxy and does not trust its certificate. The lead proved a local-only workaround on a scratch copy of b7fd1c8: the session CA copied into the build context, PIP_CERT set, build network host and the proxy passed as a build argument, image built. komy chose: Allow a local tweak (Recommended), never committed, written up in the evidence |
 
 ## Transition log
 | When | From | To | Owner | Evidence |
@@ -490,3 +491,5 @@ Coverage: handoff v021 sha256:139b7c552cfd00a34d30ef5d2a59027d026f975d7ed55f6f2e
 | 2026-12-09T23:58:34Z | readiness-rework | readiness-review | independent-challenger | handoff v021 frozen: closes readiness-017 F-041 to F-048 (Docker daemon required for TASK-013 local checks with SKIP_HOST=1, komy decides AC3 remaining exposure at merge, step 19 rerun window starts after AC7, known line by D19 facts, logging-only settings, I-001 hand-off note, decision sources cited), Base-sha b7fd1c8 unchanged |
 | 2026-12-10T00:05:05Z | readiness-review | handoff-approval | human:komy (product-owner) | readiness-018 READY WITH ACCEPTED RISKS on v021, F-049 and F-050 medium (local build setup: downloads may be refused, safe start of the local copy not spelled out, builder stops and reports), F-051 to F-053 low, accepted by komy with this approval — komy: "Approve (Recommended)" [user-turn:2026-12-10-approve-i002-v021] |
 | 2026-12-10T00:05:13Z | handoff-approval | ready-with-accepted-risks | lead | handoff v021 approved by komy (product-owner,risk-owner,data-owner) against sha256:139b7c552cfd00a34d30ef5d2a59027d026f975d7ed55f6f2e6d96b22c9779de |
+| 2026-12-10T00:10:25Z | ready-with-accepted-risks | handoff-rejected | lead | execution rejected handoff/v021: TASK-013 build environment (readiness-018 F-049 realised): the app image build fails in this cloud build session because pip inside docker build cannot reach the network through the session proxy and does not trust its certificate. The lead proved a local-only workaround on a scratch copy of b7fd1c8: the session CA copied into the build context, PIP_CERT set, build network host and the proxy passed as a build argument, image built. komy chose: Allow a local tweak (Recommended), never committed, written up in the evidence (route readiness-rework) |
+| 2026-12-10T00:10:29Z | handoff-rejected | readiness-rework | delivery-slicer | add one local-only, never-committed build allowance to TASK-013's local environment: the session CA in the build context, a local Dockerfile variant that only adds the CA and PIP_CERT, build network host and proxy build arguments, applied through the same local override from the first b7fd1c8 start through the update.sh run, written up in the evidence (komy: Allow a local tweak) |

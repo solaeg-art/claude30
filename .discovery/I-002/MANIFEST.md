@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: readiness-review
-Current-owner: independent-challenger
+Status: ready-with-accepted-risks
+Current-owner: lead
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: handoff v022 frozen: one narrow change from v021, a local-only never-committed build allowance in TASK-013's local environment (session CA, Dockerfile variant adding only the CA and PIP_CERT, build network host, proxy build arguments, one override file) after readiness-018 F-049 happened (komy: Allow a local tweak), stop only if the build fails even so, Base-sha b7fd1c8 → next: independent-challenger
+Latest-handoff: handoff v022 approved by komy (product-owner,risk-owner,data-owner) against sha256:0f2ddb56535813e15dd79345eb5a5025a18377b553ec5acd00ff02a1d5e62a00 → next: lead
 
 ## Profile
 Profile: sensitive
@@ -56,7 +56,7 @@ Agent-toolkit-commit: 2db06e7f2ed25721f86de3aa95561f166d9c67c8
 Current-requirements: v012
 Current-design: v006
 Current-delivery: v005
-Current-handoff: v021
+Current-handoff: v022
 
 | Key | Type | Version | Hash | State |
 | --- | --- | --- | --- | --- |
@@ -104,7 +104,7 @@ Current-handoff: v021
 | handoff/v019 | handoff | v019 | sha256:7f1936adf76dcf2a9832bbe589104685c66a17eb9f0b26fbd946844f318269ea | invalidated |
 | handoff/v020 | handoff | v020 | sha256:83fda115ddc960e1ce8fd9762c79d2b27018be14de97cd8f8f592c6a38a1fd8c | withdrawn |
 | handoff/v021 | handoff | v021 | sha256:139b7c552cfd00a34d30ef5d2a59027d026f975d7ed55f6f2e6d96b22c9779de | invalidated |
-| handoff/v022 | handoff | v022 | sha256:0f2ddb56535813e15dd79345eb5a5025a18377b553ec5acd00ff02a1d5e62a00 | candidate |
+| handoff/v022 | handoff | v022 | sha256:0f2ddb56535813e15dd79345eb5a5025a18377b553ec5acd00ff02a1d5e62a00 | approved |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -133,6 +133,7 @@ Current-handoff: v021
 | handoff/v018 | sha256:34ba3c0d95316a6a1c661d6693c805dce327c61ae1719399af503e27ea2c05cb | komy | product-owner,risk-owner,data-owner | 2026-12-09T14:52:00Z | Approve v018 (Recommended). Switch-off: never go off. Confirmed: Yes, keep it on with no end date, knowing strangers could keep entering real farm details with no usage limit on a copy meant for made-up data only, plans come from unchecked made-up rules, and plans delete themselves 30 days after their last visit | user-turn:2026-12-09-approve-i002-v018 | product-owner: TASK-012 grant fix first, then TASK-010 resumes from its deploy step. risk-owner: after a successful TASK-010 the planner stays on on the hosted test copy with no end date, replacing the v016 end at the first planned day-8 date, komy may switch it off at any time. data-owner: the widened exposure has no end date, the made-up-data-only rule of the test copy no longer holds for the planner while it is on |
 | handoff/v019 | sha256:7f1936adf76dcf2a9832bbe589104685c66a17eb9f0b26fbd946844f318269ea | komy | product-owner,risk-owner,data-owner | 2026-12-09T15:40:45Z | Approve v019 (Recommended) | user-turn:2026-12-09-approve-i002-v019 | product-owner: TASK-010 resumes from its deploy step on b7fd1c8. risk-owner: the v018 decision stands, the planner stays on with no end date after a successful TASK-010. data-owner: as in v018 |
 | handoff/v021 | sha256:139b7c552cfd00a34d30ef5d2a59027d026f975d7ed55f6f2e6d96b22c9779de | komy | product-owner,risk-owner,data-owner | 2026-12-10T00:05:13Z | Approve (Recommended) | user-turn:2026-12-10-approve-i002-v021 | product-owner: TASK-013 (server-wide database error-log settings for both databases) is built before TASK-010 resumes from its deploy step and reruns the step 19 log search. risk-owner: readiness-018 F-049 to F-053 accepted, the builder stops and reports if the local practice setup cannot run safely, the planner stays on with no end date. data-owner: plans not made by the tester are deleted at the end of the sitting, any remaining exposure from an error message itself is decided at the TASK-013 merge |
+| handoff/v022 | sha256:0f2ddb56535813e15dd79345eb5a5025a18377b553ec5acd00ff02a1d5e62a00 | komy | product-owner,risk-owner,data-owner | 2026-12-10T00:21:07Z | Approve (Recommended) | user-turn:2026-12-10-approve-i002-v022 | product-owner: TASK-013 is built with the local-only build allowance before TASK-010 resumes from its deploy step and reruns the step 19 log search. risk-owner: readiness-019 F-054 to F-059 accepted, the builder stops and reports if the build fails even with the allowance, the planner stays on with no end date. data-owner: as in v021, local practice files never committed and no proxy credential in evidence |
 
 ## Questions
 | ID | Class | Gate | Question | Answer-owner | Resolution-owner | Due | State | Answer | Receipt |
@@ -308,7 +309,7 @@ Current-handoff: v021
 | RISK-213 | risk-owner | accepted | komy | Accept all three (Recommended) | user-turn:2026-12-07/Accept all three (Recommended) | sha256:ee91e09b3f902bb3664b95e578947fb1058180107695066a35722ab2953d29d2 |
 
 ## Coverage
-Coverage: handoff v021 sha256:139b7c552cfd00a34d30ef5d2a59027d026f975d7ed55f6f2e6d96b22c9779de: stage=handoff nodes=159 outcomes=1 requirements=67 verified=67 sliced=67 tasks=10
+Coverage: handoff v022 sha256:0f2ddb56535813e15dd79345eb5a5025a18377b553ec5acd00ff02a1d5e62a00: stage=handoff nodes=159 outcomes=1 requirements=67 verified=67 sliced=67 tasks=10
 
 ## Invalidations
 | When | From-gate | Impact | Invalidated | Reason | Human | Receipt |
@@ -495,3 +496,5 @@ Coverage: handoff v021 sha256:139b7c552cfd00a34d30ef5d2a59027d026f975d7ed55f6f2e
 | 2026-12-10T00:10:25Z | ready-with-accepted-risks | handoff-rejected | lead | execution rejected handoff/v021: TASK-013 build environment (readiness-018 F-049 realised): the app image build fails in this cloud build session because pip inside docker build cannot reach the network through the session proxy and does not trust its certificate. The lead proved a local-only workaround on a scratch copy of b7fd1c8: the session CA copied into the build context, PIP_CERT set, build network host and the proxy passed as a build argument, image built. komy chose: Allow a local tweak (Recommended), never committed, written up in the evidence (route readiness-rework) |
 | 2026-12-10T00:10:29Z | handoff-rejected | readiness-rework | delivery-slicer | add one local-only, never-committed build allowance to TASK-013's local environment: the session CA in the build context, a local Dockerfile variant that only adds the CA and PIP_CERT, build network host and proxy build arguments, applied through the same local override from the first b7fd1c8 start through the update.sh run, written up in the evidence (komy: Allow a local tweak) |
 | 2026-12-10T00:11:49Z | readiness-rework | readiness-review | independent-challenger | handoff v022 frozen: one narrow change from v021, a local-only never-committed build allowance in TASK-013's local environment (session CA, Dockerfile variant adding only the CA and PIP_CERT, build network host, proxy build arguments, one override file) after readiness-018 F-049 happened (komy: Allow a local tweak), stop only if the build fails even so, Base-sha b7fd1c8 |
+| 2026-12-10T00:21:00Z | readiness-review | handoff-approval | human:komy (product-owner) | readiness-019 READY WITH ACCEPTED RISKS on v022, F-054 low (lead since built through docker compose build with a local override at b7fd1c8 on a scratch copy, image built), F-055 low, F-056 medium and F-057 to F-059 low (carried from F-050 to F-053, local practice setup), all accepted by komy with this approval — komy: "Approve (Recommended)" [user-turn:2026-12-10-approve-i002-v022] |
+| 2026-12-10T00:21:07Z | handoff-approval | ready-with-accepted-risks | lead | handoff v022 approved by komy (product-owner,risk-owner,data-owner) against sha256:0f2ddb56535813e15dd79345eb5a5025a18377b553ec5acd00ff02a1d5e62a00 |

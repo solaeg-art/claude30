@@ -20,10 +20,10 @@ Also named here, outside the Residual-risks field because none has a RISK id. Th
 - The widened exposure with no end date (komy's v018 approval), unchanged.
 - Until TASK-013 is on the copy, the planner is public and any failing planner database statement writes a visitor's answers into the db container log (5 days in the journal, 5 rotations in syslog). Unchanged; "Named exposure" within RISK-201.
 - TASK-013 AC3's remaining exposure (an error's own primary message can carry a value that validation does not stop), routed to komy as data-owner at the merge approval. Unchanged; a decision still to come.
-- F-050 to F-053, unchanged in v022. komy accepted them with the v021 approval (MANIFEST row 493), against v021's hash and without a RISK id. The lead should put them to komy again with the v022 approval.
+- F-056 to F-059, which restate readiness-018's F-050 to F-053 against v022. komy accepted those with the v021 approval (MANIFEST row 493), against v021's hash and without a RISK id. The lead should put F-056 to F-059 to komy with the v022 approval.
 - RISK-214 (Q-097), in prose, as before.
 
-READY WITH ACCEPTED RISKS means no finding below forces the building planner to invent a business or architecture decision. The new allowance is tight in what it may change, and it does not change what AC1 to AC4 prove. The two new findings are low: one is the likely next stop (the fix was proven with `docker build`, not through Compose), and one is about leak paths that rest on care rather than on a check. This review approves nothing.
+READY WITH ACCEPTED RISKS means no finding below forces the building planner to invent a business or architecture decision. The new allowance is tight in what it may change, and it does not change what AC1 to AC4 prove. The two findings new in substance are low: one is the likely next stop (the fix was proven with `docker build`, not through Compose), and one is about leak paths that rest on care rather than on a check. F-056 (medium) and F-057 to F-059 (low) carry readiness-018's F-050 to F-053 forward, updated for v022. They are about the local build environment and how the building planner bounds it. This review approves nothing.
 
 ## What v022 changed, checked
 
@@ -35,7 +35,7 @@ READY WITH ACCEPTED RISKS means no finding below forces the building planner to 
   - The CA is put in the certificate folder but nothing in the variant runs a trust-store update, and the app makes no outbound call (AI stand-in). So the running processes trust nothing new in practice.
 - **It cannot change what AC1 (b) proves about the update.sh path.**
   - SKIP_BUILD stays out. "No pre-built image is used and the build still runs inside update.sh" keeps update.sh line 17 (`compose build web`) in the path. This settles readiness-018 F-049's question about building beforehand.
-  - "Applied the same way from the first start at b7fd1c8 through the update.sh run" means the override does not appear between the two ends, so it cannot be what causes the db recreate. That answers half of F-052's second point.
+  - "Applied the same way from the first start at b7fd1c8 through the update.sh run" means the override does not appear between the two ends, so it cannot be what causes the db recreate. That answers half of readiness-018 F-052's second point (now F-058).
   - Because the override is now needed for *every* build here, leaving it out at any step makes the build fail and stops the task. It cannot pass quietly.
   - The untracked files survive `git checkout` from b7fd1c8 to the final head. TASK-013 may not touch the Dockerfile, so the variant is still "tracked Dockerfile plus two lines" at both ends.
 - **It fits Compose and update.sh at b7fd1c8.**
@@ -43,7 +43,7 @@ READY WITH ACCEPTED RISKS means no finding below forces the building planner to 
   - Compose merges an override's `build:` keys (`dockerfile`, `network`, `args`) into compose.yaml's `build: {context: ../..}` for web (line 12, via the `x-app` anchor).
   - Docker's predefined proxy build arguments (`HTTP_PROXY`, `HTTPS_PROXY`, `NO_PROXY` and lower-case forms) need no `ARG` line, which fits "only two added lines". They are also kept out of the image history by default.
   - worker shares the image `nakuru-platform:local`. update.sh builds web only, and line 20 reuses that image, so overriding web's build is enough.
-  - Two things are not shown: Compose's handling of `network: host` on this machine, and the effect of an explicit `-f` at the first start. See F-054 and the F-052 row.
+  - Two things are not shown: Compose's handling of `network: host` on this machine, and the effect of an explicit `-f` at the first start. See F-054 and F-056.
 - **Proxy credential.** The Constraints line forbids any secret or proxy credential in the evidence. But the evidence must hold the override's "full text", and nothing says the proxy has to be written as a variable rather than as its value (F-055).
 - **Stop rule.** "The app image's build fails even with the local build allowance" is now a named stop, reported to the lead as under S3. This closes the main part of F-049. A missing Compose plugin is still not named (F-054).
 - **The outbound-connection rule.** Build-test-constraints forbids an outbound connection "on any copy, in any test or run". The build's pip install was already implied by update.sh line 17 in v021, and the CI installs the same way. The allowance only lets that existing step pass through the session proxy. I read the rule as covering running copies and the AI key (CON-004, RISK-208, VER-205), not image builds. No finding.
@@ -69,6 +69,40 @@ READY WITH ACCEPTED RISKS means no finding below forces the building planner to 
   4. The Documentation field still lists only "any logging-driver override in full". It does not list the CA file's path, the Dockerfile variant's diff, the build network or the build arguments that the Constraints line requires in the evidence.
 - Why it matters: A leak would be a committed file on main or a credential in the evidence. Either could happen without any criterion failing. The fixes cost a few words.
 - Requested change: Require the override to name the proxy only by interpolation (for example `${HTTPS_PROXY}`), using Docker's predefined proxy argument names, so its full text can be recorded word for word with no credential. Say the values come from the session's existing environment and are not an added command-line extra. Require the three paths to be listed in the clone's local `.git/info/exclude` (never committed), or named in the evidence's `git diff --name-status` check as absent. Bring the Documentation field into line with the Constraints line.
+
+### F-056 - [medium] How the local copies are first started is not limited: setup.sh as root changes the build machine, Caddy may ask a public certificate service for a certificate, and an explicit `-f` would skip the override (restates readiness-018 F-050 for v022)
+- Where: TASK-013 Constraints ("the db service is started from deploy/server/compose.yaml ... with local .env and app.env holding made-up values only"; the `SKIP_HOST=1` rule, written for update.sh only; the override "applied the same way from the first start at b7fd1c8 through the `update.sh` run"); AC1 (a) and (b). Against: deploy/server/setup.sh lines 24 to 66 and 120; deploy/server/Caddyfile lines 3 to 8; update.sh line 9 (no `-f`); Build-test-constraints ("no outbound connection on any copy, in any test or run"; "komy's authenticator link ... written as [REDACTED:secrets]"). Unchanged in v022 apart from the override point.
+- Problem:
+  1. AC1 (b) needs a working copy at Base-sha, and the repository's own way to start one is setup.sh. Run as root without `SKIP_SYSTEM=1`, setup.sh installs packages, turns on the ufw firewall, runs `apply-host.sh settings` (the journald and logrotate changes the packet keeps away from the build machine), and may add swap and edit /etc/fstab.
+  2. setup.sh accepts only a web address shaped like a domain, which becomes SITE_ADDRESS. With CADDY_GLOBAL empty (the Caddyfile says tests set it to `local_certs`), Caddy tries to get a certificate from a public certificate service. That is an outbound connection the packet forbids.
+  3. setup.sh line 120 prints a (made-up) authenticator link, which the packet lists as a secret.
+  4. New in v022: the override must be in place "from the first start". If that start is made by hand with an explicit `-f compose.yaml`, Compose does not read `compose.override.yaml`. The build then fails and stops the task, not by design.
+  5. The packet does not say whether setup.sh may be used, or with which switches.
+- Why it matters: The obvious first step can break the packet's own rules: that the build machine's log and firewall settings are never touched, and that no outbound connection is made. And the new allowance can fail at its first step. The builder has to work out the safe route alone.
+- Requested change: Name how the Base-sha and fresh local copies are started: setup.sh with `SKIP_SYSTEM=1`, or the same compose steps by hand, recorded. Either way, use the same file discovery as update.sh (no `-f`; from deploy/server/ or with `--project-directory`), so the override applies. Require `CADDY_GLOBAL=local_certs` or a local-only site address, so that no certificate request leaves the machine. Require any printed authenticator link to be redacted.
+
+### F-057 - [low] The allowance for a service that fails to start is wider than its example, and it does not require web and worker to be shown running after the upgrade (restates readiness-018 F-051, unchanged in v022)
+- Where: TASK-013 Constraints ("a service unrelated to the database that cannot start locally (for example Caddy, for its ports) is recorded and does not fail AC1 provided update.sh's db recreate and migrate steps completed"). Against: update.sh lines 5 and 20 (`set -euo pipefail`; `compose up -d web worker caddy`).
+- Problem:
+  1. "Unrelated to the database" can be read to cover web or worker, and both connect to the database.
+  2. Under `set -e`, any failure at line 20 ends update.sh with a non-zero exit status and no "Updated.". The packet does not say what the tester records in that case.
+  3. Nothing in TASK-013 shows that web and worker come back up after the db container is recreated. TASK-010's deploy depends on exactly that, with the planner on.
+- Requested change: Limit the allowance to Caddy by name. Require the tester to record update.sh's exit status and the line that failed, and to show web and worker running (and healthy where a check exists) after the run, for example with `compose ps`. Any other service that fails is a stop.
+
+### F-058 - [low] How the override is applied is still not named, and the db recreate's cause is not recorded (restates readiness-018 F-052, partly answered in v022)
+- Where: TASK-013 Constraints ("one local-only compose override file is allowed, its full text recorded in the evidence and never committed"; "The override is applied the same way from the first start at b7fd1c8 through the `update.sh` run"; "both are recorded and are the only things allowed besides 'no other command typed'"). Against: update.sh line 9 (`docker compose --project-directory "$HERE"`, no `-f`); .gitignore (covers `.env` and `*.env`, not an override file).
+- Answered in v022: the override is applied the same way from the first b7fd1c8 start through the update.sh run. Since every build now needs it, leaving it out fails loudly. So the override can no longer be what causes the db recreate between the two ends.
+- Problem:
+  1. The method is still not named. In practice it can only be the untracked `compose.override.yaml` in deploy/server/, which update.sh reads by itself, because a `COMPOSE_FILE` variable would be an extra that the "only things allowed" sentence excludes. .gitignore does not cover that file (see F-055).
+  2. The db container id before and after update.sh, and the definition difference that caused the recreate, are not required in the evidence.
+- Requested change: Name the method (the untracked override file in deploy/server/, listed in the evidence with its full text and removed afterwards). Record the db container id before and after update.sh, and the definition difference that caused the recreate.
+
+### F-059 - [low] AC3's decision by komy has no path for a refusal, and the logging allowance could admit a setting that hides the error line the Outcome keeps (restates readiness-018 F-053, unchanged in v022)
+- Where: TASK-013 Outcome ("the server still logs that an error happened, with the error's own primary message"; "which komy as data-owner decides at the merge approval"); AC3 ("the merge waits for that decision"); Prohibited-paths' TASK-013 allowance ("another `log_*` parameter only if it is strictly needed to keep submitted values out of the server's log and reduces what the server writes").
+- Problem:
+  1. If komy does not accept a remaining exposure, the packet does not say what follows: a stop to the lead, a further setting, or a change to validation.
+  2. Raising `log_min_messages` above `error` reduces output and keeps values out, so it fits the allowance's words. It would also remove the primary message that the Outcome and the Risk-class-rationale ("too much hides errors") keep. A builder trying to avoid the refusal case could reach for it.
+- Requested change: State that a refusal by komy at the merge approval is S9, routed to the lead with the class's evidence, and that the builder does not pick a fix. Exclude from the allowance any setting that stops the error line itself (for example `log_min_messages` above `error`).
 
 ## Closure of earlier findings
 > One row per finding from every earlier pass. Closure is exactly one of fixed,
@@ -122,13 +156,13 @@ READY WITH ACCEPTED RISKS means no finding below forces the building planner to 
 | F-043 | 017 | fixed | As readiness-018 recorded; unchanged. |
 | F-044 | 017 | fixed | As readiness-018 recorded; unchanged. |
 | F-045 | 017 | fixed | As readiness-018 recorded; unchanged. |
-| F-046 | 017 | fixed | As readiness-018 recorded; the `log_min_messages` corner stays F-053. |
+| F-046 | 017 | fixed | As readiness-018 recorded; the `log_min_messages` corner stays open, now as F-059. |
 | F-047 | 017 | fixed | As readiness-018 recorded; unchanged. |
 | F-048 | 017 | fixed | As readiness-018 recorded. The new 2026-12-10 decision follows the same pattern: its words are in the relay record's line 45, with no receipt yet. |
 | F-049 | 018 | fixed | The failed build happened as predicted. v022 answers it. A build failure even with the allowance is a named stop. Building beforehand is excluded ("no pre-built image ... the build still runs inside update.sh"), so SKIP_BUILD stays out. The way to build here is bounded to four listed local-only items, by komy's decision. Not yet shown: the Compose path itself and `docker compose version`; and a missing Compose plugin is still not a named stop. Both are carried as F-054. |
-| F-050 | 018 | open (carried, medium) | Not closed and not accepted by this review. Unchanged in v022: the first start of the Base-sha and fresh copies is still not named (setup.sh with or without `SKIP_SYSTEM=1`, Caddy's certificate request). This now matters for one more reason. If the first start is made by hand with an explicit `-f compose.yaml`, Compose does not read `compose.override.yaml`. The build then fails (a stop), but not by design. komy's acceptance with the v021 approval (MANIFEST row 493) was against v021's hash and has no RISK id. To be put to komy with the v022 approval. |
-| F-051 | 018 | open (carried, low) | Not closed and not accepted by this review. Unchanged in v022. komy's acceptance with the v021 approval (row 493) was against v021's hash and has no RISK id. To be put to komy with the v022 approval. |
-| F-052 | 018 | open (carried, low) | Not closed and not accepted by this review. Partly answered in v022: the override is now applied the same way from the first b7fd1c8 start through the update.sh run, and since every build needs it, leaving it out fails loudly. Still open: the method is not named (in practice the untracked `compose.override.yaml` in deploy/server/, because update.sh has no `-f` and COMPOSE_FILE would be an excluded extra); .gitignore does not cover it (F-055); and the db container id before and after update.sh is not required. komy's acceptance with the v021 approval (row 493) was against v021's hash and has no RISK id. To be put to komy with the v022 approval. |
-| F-053 | 018 | open (carried, low) | Not closed and not accepted by this review. Unchanged in v022. komy's acceptance with the v021 approval (row 493) was against v021's hash and has no RISK id. To be put to komy with the v022 approval. |
+| F-050 | 018 | withdrawn | Superseded by F-056 (medium), which restates it against v022 and adds the explicit `-f` point. Not accepted by this review. komy's acceptance with the v021 approval (MANIFEST row 493) was against v021's hash and has no RISK id. |
+| F-051 | 018 | withdrawn | Superseded by F-057 (low), which restates it unchanged against v022. Not accepted by this review. komy's acceptance with the v021 approval (row 493) was against v021's hash and has no RISK id. |
+| F-052 | 018 | withdrawn | Superseded by F-058 (low), which restates it against v022 with the part v022 answered. Not accepted by this review. komy's acceptance with the v021 approval (row 493) was against v021's hash and has no RISK id. |
+| F-053 | 018 | withdrawn | Superseded by F-059 (low), which restates it unchanged against v022. Not accepted by this review. komy's acceptance with the v021 approval (row 493) was against v021's hash and has no RISK id. |
 
 Verdict: READY WITH ACCEPTED RISKS

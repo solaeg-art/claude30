@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: readiness-review
-Current-owner: independent-challenger
+Status: handoff-approval
+Current-owner: human:komy (product-owner)
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: handoff v031 frozen: closes readiness-027 F-089 to F-091 (start-up step wrapped so no error stops the worker, daily run wrapped inside the sweep, test fallback only in a pytest session and never for manage.py commands, once-a-day key for the disagreement alert) → next: independent-challenger
+Latest-handoff: readiness-028 READY WITH ACCEPTED RISKS on v031: F-092 low (still try komy's alert when the check errors) and F-093 low (the one new planner log line is the allowed exception), carried to the builders, accepted by komy with this approval — komy: "Approve (Recommended)" [user-turn:2026-12-10-approve-i002-v031] → next: human:komy (product-owner)
 
 ## Profile
 Profile: sensitive
@@ -577,3 +577,4 @@ Coverage: delivery v006 sha256:991a60910468f494e49c3630c44289e9c6d75b54c250f8ccf
 | 2026-12-10T13:36:28Z | readiness-rework | readiness-review | independent-challenger | handoff v030 frozen: closes readiness-026 F-086 to F-088 (start-up run in the planner ready step only for the worker command with NAKURU_PROCESS worker, test fallback only under the test settings, stale label and once-a-day dedupe key) |
 | 2026-12-10T13:40:16Z | readiness-review | readiness-rework | delivery-slicer | readiness-027 NOT READY on v030: F-089 medium (an error in the start-up run must never stop the worker), F-090 and F-091 low |
 | 2026-12-10T13:41:08Z | readiness-rework | readiness-review | independent-challenger | handoff v031 frozen: closes readiness-027 F-089 to F-091 (start-up step wrapped so no error stops the worker, daily run wrapped inside the sweep, test fallback only in a pytest session and never for manage.py commands, once-a-day key for the disagreement alert) |
+| 2026-12-10T13:44:40Z | readiness-review | handoff-approval | human:komy (product-owner) | readiness-028 READY WITH ACCEPTED RISKS on v031: F-092 low (still try komy's alert when the check errors) and F-093 low (the one new planner log line is the allowed exception), carried to the builders, accepted by komy with this approval — komy: "Approve (Recommended)" [user-turn:2026-12-10-approve-i002-v031] |

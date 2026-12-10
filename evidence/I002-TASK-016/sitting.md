@@ -35,3 +35,14 @@ DigitalOcean page path, no console login address).
 
 - Lead, 16:09:04Z, from the cloud session: GET /planner/en/ 200 with one hidden form_token (the form, not the busy message, so a pass
   record exists); budget option values k200k_to_500k and over_500k only, no under_200k.
+- K15 (komy): "Limits list check: pass; checked 2026-12-10 19:02 EAT; age 0 h 7 min; release unknown; fingerprint cd6f068ec536."
+  Pass at 16:02 UTC, within 6 minutes of the worker start (~16:01-16:02Z). (A first try with a typo, "exec -T docker web", only
+  printed 'service "docker" is not running'; nothing ran.)
+
+## Part 4 — AC2 (lead, cloud session)
+
+- L2: program sha256 e18fea476ff9… (matches), run with python3 -I from the scratchpad copy of evidence/I002-TASK-016/i002_t016_lead.py.
+- L3 output (exit 0): form en 200; budget values en k200k_to_500k,over_500k; labels "KES 200,000 to 500,000 | Over KES 500,000";
+  length/width step any; form sw 200; values sw k200k_to_500k,over_500k; labels "KES 200,000 hadi 500,000 | Zaidi ya KES 500,000";
+  length/width step any; front 200, "For helpers, suppliers, pickup agrovets and the platform team." True, "Contact the platform" True,
+  "Contact komy" False; signin 200, For helpers True, Contact komy False. AC2 PASS. (Lines print per language, form status first.)

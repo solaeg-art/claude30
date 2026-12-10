@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: readiness-rework
-Current-owner: delivery-slicer
+Status: readiness-review
+Current-owner: independent-challenger
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: add one local-only, never-committed build allowance to TASK-013's local environment: the session CA in the build context, a local Dockerfile variant that only adds the CA and PIP_CERT, build network host and proxy build arguments, applied through the same local override from the first b7fd1c8 start through the update.sh run, written up in the evidence (komy: Allow a local tweak) → next: delivery-slicer
+Latest-handoff: handoff v022 frozen: one narrow change from v021, a local-only never-committed build allowance in TASK-013's local environment (session CA, Dockerfile variant adding only the CA and PIP_CERT, build network host, proxy build arguments, one override file) after readiness-018 F-049 happened (komy: Allow a local tweak), stop only if the build fails even so, Base-sha b7fd1c8 → next: independent-challenger
 
 ## Profile
 Profile: sensitive
@@ -104,6 +104,7 @@ Current-handoff: v021
 | handoff/v019 | handoff | v019 | sha256:7f1936adf76dcf2a9832bbe589104685c66a17eb9f0b26fbd946844f318269ea | invalidated |
 | handoff/v020 | handoff | v020 | sha256:83fda115ddc960e1ce8fd9762c79d2b27018be14de97cd8f8f592c6a38a1fd8c | withdrawn |
 | handoff/v021 | handoff | v021 | sha256:139b7c552cfd00a34d30ef5d2a59027d026f975d7ed55f6f2e6d96b22c9779de | invalidated |
+| handoff/v022 | handoff | v022 | sha256:0f2ddb56535813e15dd79345eb5a5025a18377b553ec5acd00ff02a1d5e62a00 | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -493,3 +494,4 @@ Coverage: handoff v021 sha256:139b7c552cfd00a34d30ef5d2a59027d026f975d7ed55f6f2e
 | 2026-12-10T00:05:13Z | handoff-approval | ready-with-accepted-risks | lead | handoff v021 approved by komy (product-owner,risk-owner,data-owner) against sha256:139b7c552cfd00a34d30ef5d2a59027d026f975d7ed55f6f2e6d96b22c9779de |
 | 2026-12-10T00:10:25Z | ready-with-accepted-risks | handoff-rejected | lead | execution rejected handoff/v021: TASK-013 build environment (readiness-018 F-049 realised): the app image build fails in this cloud build session because pip inside docker build cannot reach the network through the session proxy and does not trust its certificate. The lead proved a local-only workaround on a scratch copy of b7fd1c8: the session CA copied into the build context, PIP_CERT set, build network host and the proxy passed as a build argument, image built. komy chose: Allow a local tweak (Recommended), never committed, written up in the evidence (route readiness-rework) |
 | 2026-12-10T00:10:29Z | handoff-rejected | readiness-rework | delivery-slicer | add one local-only, never-committed build allowance to TASK-013's local environment: the session CA in the build context, a local Dockerfile variant that only adds the CA and PIP_CERT, build network host and proxy build arguments, applied through the same local override from the first b7fd1c8 start through the update.sh run, written up in the evidence (komy: Allow a local tweak) |
+| 2026-12-10T00:11:49Z | readiness-rework | readiness-review | independent-challenger | handoff v022 frozen: one narrow change from v021, a local-only never-committed build allowance in TASK-013's local environment (session CA, Dockerfile variant adding only the CA and PIP_CERT, build network host, proxy build arguments, one override file) after readiness-018 F-049 happened (komy: Allow a local tweak), stop only if the build fails even so, Base-sha b7fd1c8 |

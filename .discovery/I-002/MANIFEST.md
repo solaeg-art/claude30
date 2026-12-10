@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: design-rework
-Current-owner: system-designer
+Status: design-review
+Current-owner: architecture-reviewer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: design-008 CHANGES_REQUESTED on v008: F-047 medium (land line missing when another answer is also wrong), F-048 and F-049 low → next: system-designer
+Latest-handoff: design v009 frozen: closes design-008 F-047 to F-049 (land judged whenever length and width fit, six sentences fixed, bounded build test) → next: architecture-reviewer
 
 ## Profile
 Profile: sensitive
@@ -111,7 +111,8 @@ Current-handoff: v025
 | requirements/v013 | requirements | v013 | sha256:980d7eafac71079000fd51f7c5874ff61200653f647206a8319eb13ec8e8aeb8 | withdrawn |
 | requirements/v014 | requirements | v014 | sha256:0560ac34ce213424c23301fe14e88e0fa2f816980c39e395aa4d886d71038cc2 | approved |
 | design/v007 | design | v007 | sha256:70b86043e9884328890a37f796b693d06b77c2f20cdc48d0bb3229b892b6b410 | withdrawn |
-| design/v008 | design | v008 | sha256:b8ba16ec7521988d6cc93f09a8f1afb67224eea3b01c2cafc7c456468689597d | candidate |
+| design/v008 | design | v008 | sha256:b8ba16ec7521988d6cc93f09a8f1afb67224eea3b01c2cafc7c456468689597d | withdrawn |
+| design/v009 | design | v009 | sha256:b0eec285cf05cdd8d7b67382d10faaba4128dc21df10d6125c19829076b95929 | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -549,3 +550,4 @@ Coverage: requirements v014 sha256:0560ac34ce213424c23301fe14e88e0fa2f816980c39e
 | 2026-12-10T12:26:48Z | design-review | design-rework | system-designer | design-007 CHANGES_REQUESTED on v007: F-037 and F-038 medium (drift checks per other answers, disagreement messages), F-039 to F-046 low |
 | 2026-12-10T12:36:49Z | design-rework | design-review | architecture-reviewer | design v008 frozen: closes design-007 F-037 to F-046 under DEC-018 Option B (dependency statement, full sweeps, per-answer engine probes, off-list budget refused by the form list, wrong copy closes only new submits, flow order, VER-213, alerts to komy) |
 | 2026-12-10T12:42:43Z | design-review | design-rework | system-designer | design-008 CHANGES_REQUESTED on v008: F-047 medium (land line missing when another answer is also wrong), F-048 and F-049 low |
+| 2026-12-10T12:46:06Z | design-rework | design-review | architecture-reviewer | design v009 frozen: closes design-008 F-047 to F-049 (land judged whenever length and width fit, six sentences fixed, bounded build test) |

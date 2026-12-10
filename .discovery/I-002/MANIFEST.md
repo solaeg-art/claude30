@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: design-review
-Current-owner: architecture-reviewer
+Status: design-rework
+Current-owner: system-designer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: design v007 frozen for requirements v014 and DEC-018 Option B: separate answer-limits validator with signed copy and drift checks, ADR-016 rewritten, ADR-003 changed, RISK-215, VER-212 → next: architecture-reviewer
+Latest-handoff: design-007 CHANGES_REQUESTED on v007: F-037 and F-038 medium (drift checks per other answers, disagreement messages), F-039 to F-046 low → next: system-designer
 
 ## Profile
 Profile: sensitive
@@ -545,3 +545,4 @@ Coverage: requirements v014 sha256:0560ac34ce213424c23301fe14e88e0fa2f816980c39e
 | 2026-12-10T12:13:24Z | requirements-approved | options-review | human:komy (architect) | DEC-018 proposed for FR-009 in requirements v014: how the planner names the answers that do not fit |
 | 2026-12-10T12:15:05Z | options-review | designing | system-designer | DEC-018 decided by komy: Option B, a separate validator with its own copy of the limits, design drafts to be rewritten for it |
 | 2026-12-10T12:20:18Z | designing | design-review | architecture-reviewer | design v007 frozen for requirements v014 and DEC-018 Option B: separate answer-limits validator with signed copy and drift checks, ADR-016 rewritten, ADR-003 changed, RISK-215, VER-212 |
+| 2026-12-10T12:26:48Z | design-review | design-rework | system-designer | design-007 CHANGES_REQUESTED on v007: F-037 and F-038 medium (drift checks per other answers, disagreement messages), F-039 to F-046 low |

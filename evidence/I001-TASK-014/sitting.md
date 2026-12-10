@@ -28,3 +28,4 @@ Screenshots D0-4-5.png, D0-5-6.png, D0-6b-8.png.
 - 2026-12-10 (komy, PQ-115 land-size line): "Yes, like that (Recommended)" ("Land size: too small for the house and the other places the plan needs. The smallest land the planner can plan for here is about 8 by 4 metres.", numbers for the farmer's ground answer and unit).
 - 2026-12-10 (komy): T-032 Swahili lines (15, 'jukwaa' pattern): "Approve (Recommended)".
 - 2026-12-10 (komy, DEC-018 how the planner works out which answers do not fit): "Option B" (a separate checker with its own copy of the limits; the lead's recommendation was A).
+- 2026-12-10 (komy): T-032 merge "Yes, merge (Recommended)"; PR 28 merged as 593bcaf.

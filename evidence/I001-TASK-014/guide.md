@@ -455,6 +455,13 @@ sending machine in between.
 
 ## Step 10. Remove the 2026-12-08 key file and make a new root-only one
 
+**Do not run any part of this step before the cut-off.** On 2026-12-10 the old
+key was removed early by mistake (about 10:58Z, before the 11:04:54Z cut-off);
+it was safe because no request reached the copy, but the lead had to have 10.1
+and 10.2 run again after the cut-off. If the old key is removed early, stop,
+tell the lead, and complete the swap after the cut-off; do not run the inventory
+until the new key exists.
+
 This is the only file change in the sitting. It prints metadata only; the key's
 contents are never printed.
 

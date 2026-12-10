@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: requirements-review
-Current-owner: independent-challenger
+Status: requirements-approved
+Current-owner: system-designer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: requirements v014 frozen: closes requirements-013 F-045 to F-050 (land-size clause and PQ-115 answered by komy, budget line kept for a raised band, two-band listings, VER-001 checks choices, line-number citations, PQ-114 consistent), Q-111 to Q-114 recorded and answered by komy → next: independent-challenger
+Latest-handoff: requirements v014 approved by komy (product-owner) against sha256:0560ac34ce213424c23301fe14e88e0fa2f816980c39e395aa4d886d71038cc2 → next: system-designer
 
 ## Profile
 Profile: sensitive
@@ -53,7 +53,7 @@ Agent-toolkit-commit: 2db06e7f2ed25721f86de3aa95561f166d9c67c8
 | --- | --- | --- | --- |
 
 ## Baselines
-Current-requirements: v012
+Current-requirements: v014
 Current-design: v006
 Current-delivery: v005
 Current-handoff: v025
@@ -109,7 +109,7 @@ Current-handoff: v025
 | handoff/v024 | handoff | v024 | sha256:7a0e777fe41f58d3f3265444b96f60b3ac7d0195991ea47951fdbf1330e9b917 | invalidated |
 | handoff/v025 | handoff | v025 | sha256:a32a8b254935963ff9b8ff08013f7742a697fff624f5e7b3f1cc6246ed4cec4c | invalidated |
 | requirements/v013 | requirements | v013 | sha256:980d7eafac71079000fd51f7c5874ff61200653f647206a8319eb13ec8e8aeb8 | withdrawn |
-| requirements/v014 | requirements | v014 | sha256:0560ac34ce213424c23301fe14e88e0fa2f816980c39e395aa4d886d71038cc2 | candidate |
+| requirements/v014 | requirements | v014 | sha256:0560ac34ce213424c23301fe14e88e0fa2f816980c39e395aa4d886d71038cc2 | approved |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -141,6 +141,7 @@ Current-handoff: v025
 | handoff/v022 | sha256:0f2ddb56535813e15dd79345eb5a5025a18377b553ec5acd00ff02a1d5e62a00 | komy | product-owner,risk-owner,data-owner | 2026-12-10T00:21:07Z | Approve (Recommended) | user-turn:2026-12-10-approve-i002-v022 | product-owner: TASK-013 is built with the local-only build allowance before TASK-010 resumes from its deploy step and reruns the step 19 log search. risk-owner: readiness-019 F-054 to F-059 accepted, the builder stops and reports if the build fails even with the allowance, the planner stays on with no end date. data-owner: as in v021, local practice files never committed and no proxy credential in evidence |
 | handoff/v024 | sha256:7a0e777fe41f58d3f3265444b96f60b3ac7d0195991ea47951fdbf1330e9b917 | komy | product-owner,risk-owner,data-owner | 2026-12-10T01:43:39Z | Approve (Recommended), and for the PANIC-with-statement risk on the corrected basis: Yes, accept (Recommended) | user-turn:2026-12-10-approve-i002-v024 | product-owner: TASK-014 (log_min_messages=log on the db service) is built before TASK-010 resumes from its deploy step and reruns the step 19 log search. risk-owner: readiness-021 F-066 to F-068 accepted, a PANIC during a planner save would leave the answers in the db log unnoticed for about 5 to 6 days, the planner stays on with no end date. data-owner: no ERROR or WARNING lines in the db log, routine notes kept, plans not made by the tester deleted at the end of the sitting |
 | handoff/v025 | sha256:a32a8b254935963ff9b8ff08013f7742a697fff624f5e7b3f1cc6246ed4cec4c | komy | product-owner,risk-owner,data-owner | 2026-12-10T04:23:52Z | Approve (Recommended) | user-turn:2026-12-10-approve-i002-v025 | product-owner: TASK-010 resumes from its deploy step on 8c5f960, AC7 checks the three database log settings on the copy, then the step 19 log search is rerun and steps 20 to 21 finish. risk-owner: readiness-022 F-069 and F-070 accepted, the planner stays on with no end date, the PANIC residual as accepted at the v024 approval. data-owner: as in v024 |
+| requirements/v014 | sha256:0560ac34ce213424c23301fe14e88e0fa2f816980c39e395aa4d886d71038cc2 | komy | product-owner | 2026-12-10T12:02:11Z | Approve as is (Recommended) | user-turn:2026-12-10-approve-i002-req-v014 | product-owner: FR-001 offers two budget bands (under KES 200,000 removed), FR-009 names each answer that does not fit with the allowed range in the farmer's unit and a land-size line, readiness notes F-051 to F-053 accepted |
 
 ## Questions
 | ID | Class | Gate | Question | Answer-owner | Resolution-owner | Due | State | Answer | Receipt |
@@ -320,7 +321,7 @@ Current-handoff: v025
 | RISK-213 | risk-owner | accepted | komy | Accept all three (Recommended) | user-turn:2026-12-07/Accept all three (Recommended) | sha256:ee91e09b3f902bb3664b95e578947fb1058180107695066a35722ab2953d29d2 |
 
 ## Coverage
-Coverage: handoff v025 sha256:a32a8b254935963ff9b8ff08013f7742a697fff624f5e7b3f1cc6246ed4cec4c: stage=handoff nodes=160 outcomes=1 requirements=67 verified=67 sliced=67 tasks=11
+Coverage: requirements v014 sha256:0560ac34ce213424c23301fe14e88e0fa2f816980c39e395aa4d886d71038cc2: stage=requirements nodes=91 outcomes=1 requirements=54 verified=54 sliced=0 tasks=0
 
 ## Invalidations
 | When | From-gate | Impact | Invalidated | Reason | Human | Receipt |
@@ -537,3 +538,5 @@ Coverage: handoff v025 sha256:a32a8b254935963ff9b8ff08013f7742a697fff624f5e7b3f1
 | 2026-12-10T11:51:34Z | requirements-review | requirements-rework | business-analyst | requirements-013 CHANGES_REQUESTED on v013: F-045 high (land-fit refusal from the sketch places not covered, shown numbers not always accepted), F-046 medium, F-047 to F-050 low |
 | 2026-12-10T11:51:46Z | requirements-rework | requirements-rework | business-analyst | gate 2 reopened by komy: requirements-013 F-048: VER-001 must check the budget band's choices after komy removed the under KES 200,000 band on 2026-12-10; invalidated: requirements/v012 design/v006 delivery/v005 handoff/v025 |
 | 2026-12-10T11:56:37Z | requirements-rework | requirements-review | independent-challenger | requirements v014 frozen: closes requirements-013 F-045 to F-050 (land-size clause and PQ-115 answered by komy, budget line kept for a raised band, two-band listings, VER-001 checks choices, line-number citations, PQ-114 consistent), Q-111 to Q-114 recorded and answered by komy |
+| 2026-12-10T12:02:08Z | requirements-review | requirements-approval | human:komy (product-owner) | requirements-014 PASS on v014, F-051 to F-053 low accepted by komy with this approval — komy: "Approve as is (Recommended)" [user-turn:2026-12-10-approve-i002-req-v014] |
+| 2026-12-10T12:02:11Z | requirements-approval | requirements-approved | system-designer | requirements v014 approved by komy (product-owner) against sha256:0560ac34ce213424c23301fe14e88e0fa2f816980c39e395aa4d886d71038cc2 |

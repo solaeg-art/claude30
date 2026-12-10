@@ -15,7 +15,7 @@ Current-owner: delivery-slicer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: design v009 approved: slice the FR-001 and FR-009 change (separate validator) as a new task before TASK-010-style deploy, refresh the delivery map and the packet to Base-sha 593bcaf, carry design-009 F-050 to F-052 → next: delivery-slicer
+Latest-handoff: delivery v006 approved by komy (product-owner,delivery-rep) against sha256:991a60910468f494e49c3630c44289e9c6d75b54c250f8ccf8b655a79f33f8c6; draft the Now-slice handoff packet → next: delivery-slicer
 
 ## Profile
 Profile: sensitive
@@ -55,7 +55,7 @@ Agent-toolkit-commit: 2db06e7f2ed25721f86de3aa95561f166d9c67c8
 ## Baselines
 Current-requirements: v014
 Current-design: v009
-Current-delivery: v005
+Current-delivery: v006
 Current-handoff: v025
 
 | Key | Type | Version | Hash | State |
@@ -113,6 +113,7 @@ Current-handoff: v025
 | design/v007 | design | v007 | sha256:70b86043e9884328890a37f796b693d06b77c2f20cdc48d0bb3229b892b6b410 | withdrawn |
 | design/v008 | design | v008 | sha256:b8ba16ec7521988d6cc93f09a8f1afb67224eea3b01c2cafc7c456468689597d | withdrawn |
 | design/v009 | design | v009 | sha256:b0eec285cf05cdd8d7b67382d10faaba4128dc21df10d6125c19829076b95929 | approved |
+| delivery/v006 | delivery | v006 | sha256:991a60910468f494e49c3630c44289e9c6d75b54c250f8ccf8b655a79f33f8c6 | approved |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -146,6 +147,7 @@ Current-handoff: v025
 | handoff/v025 | sha256:a32a8b254935963ff9b8ff08013f7742a697fff624f5e7b3f1cc6246ed4cec4c | komy | product-owner,risk-owner,data-owner | 2026-12-10T04:23:52Z | Approve (Recommended) | user-turn:2026-12-10-approve-i002-v025 | product-owner: TASK-010 resumes from its deploy step on 8c5f960, AC7 checks the three database log settings on the copy, then the step 19 log search is rerun and steps 20 to 21 finish. risk-owner: readiness-022 F-069 and F-070 accepted, the planner stays on with no end date, the PANIC residual as accepted at the v024 approval. data-owner: as in v024 |
 | requirements/v014 | sha256:0560ac34ce213424c23301fe14e88e0fa2f816980c39e395aa4d886d71038cc2 | komy | product-owner | 2026-12-10T12:02:11Z | Approve as is (Recommended) | user-turn:2026-12-10-approve-i002-req-v014 | product-owner: FR-001 offers two budget bands (under KES 200,000 removed), FR-009 names each answer that does not fit with the allowed range in the farmer's unit and a land-size line, readiness notes F-051 to F-053 accepted |
 | design/v009 | sha256:b0eec285cf05cdd8d7b67382d10faaba4128dc21df10d6125c19829076b95929 | komy | architect,risk-owner,data-owner | 2026-12-10T12:50:40Z | Approve (Recommended) | user-turn:2026-12-10-approve-i002-design-v009 | architect: separate answer-limits validator beside the untouched engine (DEC-018 Option B, ADR-016), the engine's signed rules win when only the validator refuses. risk-owner: RISK-215, RISK-210, RISK-213 accepted, design-009 F-050 to F-052 carried to slicing. data-owner: refusal lines use fixed approved wording only, no farmer value echoed, logging and redaction unchanged |
+| delivery/v006 | sha256:991a60910468f494e49c3630c44289e9c6d75b54c250f8ccf8b655a79f33f8c6 | komy | product-owner,delivery-rep | 2026-12-10T13:05:49Z | Approve (Recommended) | user-turn:2026-12-10-approve-i002-delivery-v006 | product-owner: SLICE-002 gains TASK-015 (separate validator, per-answer messages, two budget bands) and TASK-016 (hosted deploy and check with the T-032 wording), the new message lines are read by komy or a trusted Swahili speaker before the test copy (Before the test copy (Recommended)). delivery-rep: the I-001 8-day window restarts after TASK-016's deploy |
 
 ## Questions
 | ID | Class | Gate | Question | Answer-owner | Resolution-owner | Due | State | Answer | Receipt |
@@ -327,7 +329,7 @@ Current-handoff: v025
 | RISK-215 | risk-owner | accepted | komy | Accept (Recommended) | user-turn:2026-12-10-accept-risk-215-210-213 | sha256:9406daa4cd87492084eed1c8c356ece1cc1a6d9b28000119129cfa51a3536dae |
 
 ## Coverage
-Coverage: design v009 sha256:b0eec285cf05cdd8d7b67382d10faaba4128dc21df10d6125c19829076b95929: stage=design nodes=147 outcomes=1 requirements=68 verified=68 sliced=0 tasks=0
+Coverage: delivery v006 sha256:991a60910468f494e49c3630c44289e9c6d75b54c250f8ccf8b655a79f33f8c6: stage=delivery nodes=154 outcomes=1 requirements=68 verified=68 sliced=68 tasks=0
 
 ## Invalidations
 | When | From-gate | Impact | Invalidated | Reason | Human | Receipt |
@@ -556,3 +558,5 @@ Coverage: design v009 sha256:b0eec285cf05cdd8d7b67382d10faaba4128dc21df10d6125c1
 | 2026-12-10T12:50:34Z | design-review | design-approval | human:komy (architect) | design-009 PASS on v009, F-050 to F-052 low carried to slicing, komy confirmed reading 2 (the engine's signed rules win, plan goes ahead when only the validator refuses, never for an off-list budget), RISK-215 RISK-210 RISK-213 accepted by komy — komy: "Approve (Recommended)" [user-turn:2026-12-10-approve-i002-design-v009] |
 | 2026-12-10T12:50:40Z | design-approval | design-approved | delivery-slicer | design v009 approved by komy (architect,risk-owner,data-owner) against sha256:b0eec285cf05cdd8d7b67382d10faaba4128dc21df10d6125c19829076b95929 |
 | 2026-12-10T12:50:46Z | design-approved | slicing | delivery-slicer | design v009 approved: slice the FR-001 and FR-009 change (separate validator) as a new task before TASK-010-style deploy, refresh the delivery map and the packet to Base-sha 593bcaf, carry design-009 F-050 to F-052 |
+| 2026-12-10T13:05:45Z | slicing | delivery-approval | human:komy (product-owner) | delivery v006 frozen: FR-001 and FR-009 change kept in SLICE-002 (TASK-015 build, TASK-016 hosted deploy and check), design-009 F-050 to F-052 carried, Base-sha 593bcaf |
+| 2026-12-10T13:05:49Z | delivery-approval | slicing | delivery-slicer | delivery v006 approved by komy (product-owner,delivery-rep) against sha256:991a60910468f494e49c3630c44289e9c6d75b54c250f8ccf8b655a79f33f8c6; draft the Now-slice handoff packet |

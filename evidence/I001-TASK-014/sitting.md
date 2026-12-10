@@ -30,3 +30,4 @@ Screenshots D0-4-5.png, D0-5-6.png, D0-6b-8.png.
 - 2026-12-10 (komy, DEC-018 how the planner works out which answers do not fit): "Option B" (a separate checker with its own copy of the limits; the lead's recommendation was A).
 - 2026-12-10 (komy): T-032 merge "Yes, merge (Recommended)"; PR 28 merged as 593bcaf.
 - 2026-12-10 (komy, I-002 design v009): reading 2 "Yes, plan goes ahead (Recommended)"; risks RISK-215, RISK-210, RISK-213 "Accept (Recommended)"; design "Approve (Recommended)".
+- 2026-12-10 (komy, I-002 delivery v006): "Approve (Recommended)"; delivery question 9: "Before the test copy (Recommended)" (komy or a trusted Swahili speaker reads the new message lines before they go onto the test copy; formal sign-off of the full list before launch). Question 10 answered by the lead: the 13 was the lead's relay of the designer's earlier count; the design's 16 per language stands.

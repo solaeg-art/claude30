@@ -340,9 +340,16 @@ def db_name():
 def db_counts(start, stop):
     counts = {kind: 0 for kind in KINDS}
     other = total = marker = 0
+    first = last = None
     for line in read_cmd(journal_cmd(start, stop,
                                      ["CONTAINER_NAME=" + db_name()])):
         total += 1
+        stamp = re.match(r"^(\d{9,11})(?:\.\d+)?\s", line)
+        if stamp:
+            when = int(stamp.group(1))
+            if first is None:
+                first = when
+            last = when
         match = KIND.search(line)
         if match:
             counts[match.group(1)] += 1
@@ -353,6 +360,9 @@ def db_counts(start, stop):
     out("== db container journal (deploy end to cut-off) ==")
     out("lines: %d | %s" % (
         total, " | ".join("%s %d" % (kind, counts[kind]) for kind in KINDS)))
+    out("db window: first entry %s | last entry %s"
+        % (iso(first) if first is not None else "none",
+           iso(last) if last is not None else "none"))
     out("other: %d | lines holding a day-0 marker: %d" % (other, marker))
     if total == 0:
         out("STOP AND ASK: the db journal window returned 0 lines")

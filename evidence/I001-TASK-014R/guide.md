@@ -133,9 +133,9 @@ seconds, and `Time zone: Etc/UTC` (or `UTC`).
 lines.
 
 **Stop (AC1/S8):** if the time zone is not `Etc/UTC`, stop and tell the lead.
-If the UTC time is **before `2026-12-10T21:00:00Z`** (1796936400), do not start
-the run: the gate is not open yet; wait and ask the lead. If the UTC time is
-**`2026-12-11T21:00:00Z` or later**, stop: the cut-off would set day 0 to
+The before-checks in Part A may be done before the gate; only the scripted
+visits in Part B wait for `2026-12-10T21:00:00Z` (1796936400). If the UTC time
+is **`2026-12-11T21:00:00Z` or later**, stop: the cut-off would set day 0 to
 2026-12-12. Do not start the run later than the lead's schedule.
 
 ## Step 2. Confirm the version and that nothing moved since the deploy
@@ -164,8 +164,8 @@ Do not pull, checkout or repair anything.
 
 This is the day-8 baseline (F-060, F-065): it lets the day-8 check tell a
 planner switch recreation (same commit, same app image) from a rebuild. Each box
-is separate and starts with its own `cd`; it prints short image-id prefixes only,
-never a secret.
+is separate and starts with its own `cd`; it prints short container-id and
+image-id prefixes only, never a secret.
 
 **Box 3a. The containers, with a line count.**
 
@@ -187,21 +187,24 @@ Expected creation times: `web` and `worker` were recreated at the
 **Box 3b. Each container's image id.**
 
 ```
-cd /root/nakuru-poultry-platform && for c in $(docker ps -aq --filter label=com.docker.compose.project=nakuru-test); do docker inspect -f '{{.Name}} | image {{.Config.Image}} | {{.Image}} | created {{.Created}}' "$c"; done | sed -E 's/(sha256:.{12})[0-9a-f]+/\1/g'
+cd /root/nakuru-poultry-platform && for c in $(docker ps -aq --filter label=com.docker.compose.project=nakuru-test); do docker inspect -f '{{.Name}} | id {{.Id}} | image {{.Config.Image}} | {{.Image}} | created {{.Created}}' "$c"; done | sed -E 's/(sha256:.{12})[0-9a-f]+/\1/g; s/\b([0-9a-f]{12})[0-9a-f]{52}\b/\1/g'
 ```
 
-**What you should see:** one line per container, its image name, the image-id
-prefix and the container's creation time. Every container's creation time must
-be **at or before `2026-12-10T16:07:41Z`**.
+**What you should see:** one line per container, its container-id prefix (12
+hex), its image name, the image-id prefix and the container's creation time.
+Every container's creation time must be **at or before `2026-12-10T16:07:41Z`**.
+Record every container's 12-hex id prefix.
 
 - `web` and `worker`: the app image `nakuru-platform:local`, a **new** image id
-  (12-hex prefix) created at about **2026-12-10T16:01 to 16:02Z**. T-031's app
-  image `sha256:990c99d1f359` is **no longer** the baseline. If the app image
-  is still `sha256:990c99d1f359`, or its creation time is not about 16:01 to
-  16:02Z, say so and stop.
-- `db`: the same container as since the `07:34:32Z` deploy (id begins
+  (12-hex prefix) created at about **2026-12-10T16:01 to 16:02Z**; their
+  container ids are new and recorded as 12-hex prefixes. T-031's app image
+  `sha256:990c99d1f359` is **no longer** the baseline. If the app image is still
+  `sha256:990c99d1f359`, or its creation time is not about 16:01 to 16:02Z, say
+  so and stop.
+- `db`: the same container as since the `07:34:32Z` deploy (its id begins
   `cf9011434b0b`), image `postgres:16` `sha256:3950ad7c3148`.
-- `caddy`: image `caddy:2` `sha256:4851e54a46b2`, created `2026-12-08T14:55:35`.
+- `caddy`: image `caddy:2` `sha256:4851e54a46b2`, created `2026-12-08T14:55:35`;
+  its container id is recorded as a 12-hex prefix.
 
 The line count equals Box 3a's container count.
 
@@ -218,10 +221,14 @@ and a created time. The app image's created time is about 2026-12-10T16:01 to
 `2026-11-05T19:37:08Z`.
 
 **Paste back:** the three boxes' output. Say the three line counts (4 or 5
-container lines, the same number of image-id lines, 3 image lines).
+container lines, the same number of container-id/image-id lines, 3 image lines)
+and the container-id prefixes from Box 3b.
 
 **Stop (AC1):** if any container was created **after** `2026-12-10T16:07:41Z`,
-say its name and time and **stop**. A later recreation is listed with its cause;
+say its name and time and **stop**. Also **stop and tell the lead** if the `db`
+container's id does not begin `cf9011434b0b`, or if `db` or `caddy` was created
+after `2026-12-10T07:34:32Z` (both are expected unchanged since that deploy). A
+later recreation is listed with its cause;
 a recorded planner switch (same commit, same app image) is not a deployment, but
 the lead decides. If you cannot tell the cause, stop. If a **service** container
 is not up, stop. A truncated paste shows fewer lines than the counts: press
@@ -910,9 +917,16 @@ def db_name():
 def db_counts(start, stop):
     counts = {kind: 0 for kind in KINDS}
     other = total = marker = 0
+    first = last = None
     for line in read_cmd(journal_cmd(start, stop,
                                      ["CONTAINER_NAME=" + db_name()])):
         total += 1
+        stamp = re.match(r"^(\d{9,11})(?:\.\d+)?\s", line)
+        if stamp:
+            when = int(stamp.group(1))
+            if first is None:
+                first = when
+            last = when
         match = KIND.search(line)
         if match:
             counts[match.group(1)] += 1
@@ -923,6 +937,9 @@ def db_counts(start, stop):
     out("== db container journal (deploy end to cut-off) ==")
     out("lines: %d | %s" % (
         total, " | ".join("%s %d" % (kind, counts[kind]) for kind in KINDS)))
+    out("db window: first entry %s | last entry %s"
+        % (iso(first) if first is not None else "none",
+           iso(last) if last is not None else "none"))
     out("other: %d | lines holding a day-0 marker: %d" % (other, marker))
     if total == 0:
         out("STOP AND ASK: the db journal window returned 0 lines")
@@ -1116,8 +1133,8 @@ sha256sum /root/t035-inventory.py; wc -l /root/t035-inventory.py
 ```
 
 **What you should see:** the full sha256
-`bf2e75db4ed6176af593b83a671987e20a395df70ef14ca5a1487645b5b4f1a2`
-(first 12: `bf2e75db4ed6`) and `534 /root/t035-inventory.py`.
+`e11f4d0f5e81ee0e6a8fb72273b4a6ee60394265aecd7d07ae3da33c9a6dfcfd`
+(first 12: `e11f4d0f5e81`) and `544 /root/t035-inventory.py`.
 
 **Stop:** if either value differs, **do not run the program**. Remove it with
 `rm /root/t035-inventory.py` and tell the lead.
@@ -1151,7 +1168,7 @@ The output is about 60 to 90 short lines. Read it with the lead. It contains:
 - the header: the run end, the cut-off, the deploy end (the db counts start),
   `day 0 (Africa/Nairobi date of the cut-off): 2026-12-11`, the server's time
   zone, the marker sha256-12 values, and
-  `key file: present (mode 600, 64 bytes)`;
+  `key file: present (mode 600, 64 bytes; never printed)`;
 - `== (a) journal ==`: entries searched, **run id occurrences**, documentation-
   address occurrences, `[REDACTED] lines with run id` (the planner filter's
   removals), the **journal total (AUTHORITATIVE)**, and the journal's oldest
@@ -1229,19 +1246,22 @@ the output stopped before these blocks, do not rerun; tell the lead.
 - `== db container journal (deploy end to cut-off) ==`
   `lines: … | LOG … | FATAL … | PANIC … | ERROR 0 | WARNING 0 | STATEMENT 0 |
   DETAIL 0`
+  `db window: first entry … | last entry … (timestamps only)`
   `other: … | lines holding a day-0 marker: 0`
   The window starts at the end of the **2026-12-10T07:34:32Z** deploy (the db
   container was not recreated since then) and ends at the cut-off. The expected
   counts for `ERROR`, `WARNING`, `STATEMENT` and `DETAIL` are **0**. `LOG`,
   `FATAL`, `PANIC` and `other` are recorded as they are (routine start-up,
-  checkpoint and recovery lines are LOG).
+  checkpoint and recovery lines are LOG). The **first and last entry** timestamps
+  are the entry date for the S6 note; they are timestamps only, no line content.
 - the known pre-fix line, by file, date, tag and length only, or:
   `known pre-fix line: gone (not found in the text logs)`.
   The file is **the file the program names**; the known content is dated
   `2026-12-09T10:23:37`, tag `0cfb38edafb5[3801]` (expected `/var/log/syslog.1`
-  while the nightly rotation keeps it). The length is **the length the program
-  reports** (on 2026-12-10 it reported 162, the shorter ERROR companion of the
-  same failed insert; the 934-character STATEMENT line sits beside it). A
+  or a rotated copy (for example `syslog.2.gz`), whichever the program names).
+  The length is **the length the program reports** (on 2026-12-10 it reported
+  162, the shorter ERROR companion of the same failed insert; the 934-character
+  STATEMENT line sits beside it). A
   different file or length is recorded, not a mismatch. It is **known earlier
   content, not a day-0 marker**, and ages out with rotation.
 
@@ -1255,7 +1275,8 @@ the output stopped before these blocks, do not rerun; tell the lead.
 - Expected 0 ERROR, WARNING, STATEMENT and DETAIL lines. **Any other count is
   recorded and reported to the lead for I-002 the same day**; do not delete it.
 - **S6 trigger:** any STATEMENT or PANIC line of the db container in the window,
-  and the known pre-fix line, are recorded by store, date and count only. The
+  and the known pre-fix line, are recorded by store, date and count only. Use the
+  `db window` first/last entry timestamps as the entry date for a db line. The
   lead tells I-002's lead. Do not read the line.
 - **Stop:** if `lines holding a day-0 marker` is not 0 (the program prints
   `STOP AND ASK`), stop and tell the lead. It is an I-001 stop only in that
@@ -1306,11 +1327,13 @@ says to delete a snapshot made in the window (as the owner decided on
 
 ## Step 17. Tell the lead the sitting is done
 
-Send one short message with: the before-check facts; the run start, run end,
-cut-off and time zone; the inventory's key counts; the db counts and the known
-line; the snapshots/backups; and **day 0 = 2026-12-11; earliest day 8 =
-2026-12-19**. If the inventory printed sending-address prefixes, say so and
-note that the TASK-013 script needs updating before 2026-12-19. Say that the new
+Send one short message with: the before-check facts; that the lead sent the
+scripted visits from the cloud session's machine, not from komy's tablet; the
+run start, run end, cut-off and time zone; the inventory's key counts; the db
+counts and the known line; the snapshots/backups; and **day 0 = 2026-12-11;
+earliest day 8 = 2026-12-19**. If the inventory printed sending-address
+prefixes, say so and note that the TASK-013 script needs updating before
+2026-12-19. Say that the new
 key file is present, root-only, and stays until TASK-013 ends; the planner stays
 **on**; and the copy must not be changed during the 8 days.
 

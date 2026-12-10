@@ -29,3 +29,4 @@ Screenshots D0-4-5.png, D0-5-6.png, D0-6b-8.png.
 - 2026-12-10 (komy): T-032 Swahili lines (15, 'jukwaa' pattern): "Approve (Recommended)".
 - 2026-12-10 (komy, DEC-018 how the planner works out which answers do not fit): "Option B" (a separate checker with its own copy of the limits; the lead's recommendation was A).
 - 2026-12-10 (komy): T-032 merge "Yes, merge (Recommended)"; PR 28 merged as 593bcaf.
+- 2026-12-10 (komy, I-002 design v009): reading 2 "Yes, plan goes ahead (Recommended)"; risks RISK-215, RISK-210, RISK-213 "Accept (Recommended)"; design "Approve (Recommended)".

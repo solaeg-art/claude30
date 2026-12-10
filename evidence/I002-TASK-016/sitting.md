@@ -22,3 +22,16 @@ DigitalOcean page path, no console login address).
   Built. db Healthy/Running (not recreated). staticfiles.W004 only. Applying farmers.0006_notice_platform_wording... OK; Applying
   planner.0006_limits_check_and_counts... OK. No planner model-change warning. db Healthy, worker Started, web Started, caddy Running.
   Clean-up removed 0/0, vacuum 0B. 'Updated.' No error, Traceback, Permission denied or Stopped line. Screenshots S8a-c.
+- K11 (komy's box 9): deploy end 2026-12-10T16:07:41Z (1796918861) — the time read after komy's paste; handed to I-001 as the deploy
+  end. (Update itself printed 'Updated.' a little earlier; web/worker created ~16:01-16:02.)
+- K9 (box 10): HEAD 1756d3c5e3c9eb47913f6513d4eab1c386cfd8ad.
+- K10 (box 11): caddy Up 2 days; db Up 9 hours (healthy), not recreated; web and worker created 6 minutes ago, Up.
+- K12 (box 12): planner database: Applying farmers.0006_notice_platform_wording... OK; Applying planner.0006_limits_check_and_counts...
+  OK (recorded only); staticfiles.W004 only.
+- K13 (box 13): nakuru_planner tables: django_migrations, planner_plan (2 rows); owner nakuru_owner.
+- K14 (box 14): db container cf9011434b0b… same as K6.
+
+## Part 3 — first drift-check pass
+
+- Lead, 16:09:04Z, from the cloud session: GET /planner/en/ 200 with one hidden form_token (the form, not the busy message, so a pass
+  record exists); budget option values k200k_to_500k and over_500k only, no under_200k.

@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: readiness-rework
-Current-owner: delivery-slicer
+Status: readiness-review
+Current-owner: independent-challenger
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: readiness-025 NOT READY on v028: F-082 to F-084 medium (startup check inside web workers can block the site, startup alert writes the database, recovery after a failure), F-085 low → next: delivery-slicer
+Latest-handoff: handoff v029 frozen: closes readiness-025 F-082 to F-085 (drift check only in the background worker writing a status record per fingerprint, web reads the record, latest record wins, worker-only alert, test runner in-process, TASK-016 waits for a pass with a three-option stop route) → next: independent-challenger
 
 ## Profile
 Profile: sensitive
@@ -116,7 +116,8 @@ Current-handoff: v025
 | delivery/v006 | delivery | v006 | sha256:991a60910468f494e49c3630c44289e9c6d75b54c250f8ccf8b655a79f33f8c6 | approved |
 | handoff/v026 | handoff | v026 | sha256:7ea10f9a2a3d2d5965dfe91f2e36d3bc167003fa5e487d9902b208fc0fcfa7d8 | withdrawn |
 | handoff/v027 | handoff | v027 | sha256:3eb5bb515dcf17d386d98bc88d2adfcd9461567c5b4d9698216072b3298e676f | withdrawn |
-| handoff/v028 | handoff | v028 | sha256:c2423d2e8146104e28d5cbd0d868d671e26e696653575322a0bf4c608d8d02c8 | candidate |
+| handoff/v028 | handoff | v028 | sha256:c2423d2e8146104e28d5cbd0d868d671e26e696653575322a0bf4c608d8d02c8 | withdrawn |
+| handoff/v029 | handoff | v029 | sha256:45eb988f1e0b484901ffa185a3cd8674e07e236137b8c82d2475474dc7b0fad1 | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -569,3 +570,4 @@ Coverage: delivery v006 sha256:991a60910468f494e49c3630c44289e9c6d75b54c250f8ccf
 | 2026-12-10T13:21:24Z | readiness-review | readiness-rework | delivery-slicer | readiness-024 NOT READY on v027: F-078 and F-079 medium (planner migrate output lists every app, startup check versus unchanged tests and migrate process), F-080 and F-081 low |
 | 2026-12-10T13:23:09Z | readiness-rework | readiness-review | independent-challenger | handoff v028 frozen: closes readiness-024 F-078 to F-081 (planner migrate records every new migration, startup check in-process skipped in management commands within 60 s, daily failure record in the main database accepted by the lead as consistent with ADR-016, sqlmigrate by kind, startup pass shown on komy's page with a stop route) |
 | 2026-12-10T13:27:59Z | readiness-review | readiness-rework | delivery-slicer | readiness-025 NOT READY on v028: F-082 to F-084 medium (startup check inside web workers can block the site, startup alert writes the database, recovery after a failure), F-085 low |
+| 2026-12-10T13:30:02Z | readiness-rework | readiness-review | independent-challenger | handoff v029 frozen: closes readiness-025 F-082 to F-085 (drift check only in the background worker writing a status record per fingerprint, web reads the record, latest record wins, worker-only alert, test runner in-process, TASK-016 waits for a pass with a three-option stop route) |

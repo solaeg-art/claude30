@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: slicing
-Current-owner: delivery-slicer
+Status: readiness-review
+Current-owner: independent-challenger
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: delivery v006 approved by komy (product-owner,delivery-rep) against sha256:991a60910468f494e49c3630c44289e9c6d75b54c250f8ccf8b655a79f33f8c6; draft the Now-slice handoff packet → next: delivery-slicer
+Latest-handoff: handoff v026 frozen: TASK-015 (separate validator, per-answer messages, two bands, drift checks) and TASK-016 (hosted deploy and check after komy's reading of the new lines), Base-sha 593bcaf, delivery v006, design v009, requirements v014 → next: independent-challenger
 
 ## Profile
 Profile: sensitive
@@ -114,6 +114,7 @@ Current-handoff: v025
 | design/v008 | design | v008 | sha256:b8ba16ec7521988d6cc93f09a8f1afb67224eea3b01c2cafc7c456468689597d | withdrawn |
 | design/v009 | design | v009 | sha256:b0eec285cf05cdd8d7b67382d10faaba4128dc21df10d6125c19829076b95929 | approved |
 | delivery/v006 | delivery | v006 | sha256:991a60910468f494e49c3630c44289e9c6d75b54c250f8ccf8b655a79f33f8c6 | approved |
+| handoff/v026 | handoff | v026 | sha256:7ea10f9a2a3d2d5965dfe91f2e36d3bc167003fa5e487d9902b208fc0fcfa7d8 | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -560,3 +561,4 @@ Coverage: delivery v006 sha256:991a60910468f494e49c3630c44289e9c6d75b54c250f8ccf
 | 2026-12-10T12:50:46Z | design-approved | slicing | delivery-slicer | design v009 approved: slice the FR-001 and FR-009 change (separate validator) as a new task before TASK-010-style deploy, refresh the delivery map and the packet to Base-sha 593bcaf, carry design-009 F-050 to F-052 |
 | 2026-12-10T13:05:45Z | slicing | delivery-approval | human:komy (product-owner) | delivery v006 frozen: FR-001 and FR-009 change kept in SLICE-002 (TASK-015 build, TASK-016 hosted deploy and check), design-009 F-050 to F-052 carried, Base-sha 593bcaf |
 | 2026-12-10T13:05:49Z | delivery-approval | slicing | delivery-slicer | delivery v006 approved by komy (product-owner,delivery-rep) against sha256:991a60910468f494e49c3630c44289e9c6d75b54c250f8ccf8b655a79f33f8c6; draft the Now-slice handoff packet |
+| 2026-12-10T13:06:37Z | slicing | readiness-review | independent-challenger | handoff v026 frozen: TASK-015 (separate validator, per-answer messages, two bands, drift checks) and TASK-016 (hosted deploy and check after komy's reading of the new lines), Base-sha 593bcaf, delivery v006, design v009, requirements v014 |

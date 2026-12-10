@@ -38,3 +38,4 @@ Screenshots D0-4-5.png, D0-5-6.png, D0-6b-8.png.
 - 2026-12-10 (komy, I-002 packet v032): "Approve (Recommended)".
 - 2026-12-10 (komy, T-034 spec): "Approve (Recommended)".
 - 2026-12-10 (komy, T-034 close): "Accept and close (Recommended)" — log-search STOP accepted as chance matches before the deploy.
+- 2026-12-10 (komy, I-001 v026): "Approve, 11 Dec (Recommended)" — day 0 on 2026-12-11, day 8 on 2026-12-19 or later.

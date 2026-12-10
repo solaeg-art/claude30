@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: requirements-review
-Current-owner: independent-challenger
+Status: requirements-rework
+Current-owner: business-analyst
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: requirements v013 frozen: FR-001 budget band under KES 200,000 removed, FR-009 names each answer that does not fit with the allowed range in the farmer's unit (komy 2026-12-10), VER-009 widened, PQ-114 open non-blocking → next: independent-challenger
+Latest-handoff: gate 2 reopened by komy: requirements-013 F-048: VER-001 must check the budget band's choices after komy removed the under KES 200,000 band on 2026-12-10; invalidated: requirements/v012 design/v006 delivery/v005 handoff/v025 → next: business-analyst
 
 ## Profile
 Profile: sensitive
@@ -108,7 +108,7 @@ Current-handoff: v025
 | handoff/v023 | handoff | v023 | sha256:111fdb27fd0763944c83c9e24ef212cb49f2a7929cf6786d6196749ed5335077 | withdrawn |
 | handoff/v024 | handoff | v024 | sha256:7a0e777fe41f58d3f3265444b96f60b3ac7d0195991ea47951fdbf1330e9b917 | invalidated |
 | handoff/v025 | handoff | v025 | sha256:a32a8b254935963ff9b8ff08013f7742a697fff624f5e7b3f1cc6246ed4cec4c | invalidated |
-| requirements/v013 | requirements | v013 | sha256:980d7eafac71079000fd51f7c5874ff61200653f647206a8319eb13ec8e8aeb8 | candidate |
+| requirements/v013 | requirements | v013 | sha256:980d7eafac71079000fd51f7c5874ff61200653f647206a8319eb13ec8e8aeb8 | withdrawn |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -335,6 +335,7 @@ Coverage: handoff v025 sha256:a32a8b254935963ff9b8ff08013f7742a697fff624f5e7b3f1
 | 2026-12-10T11:38:38Z | 2 | FR-009 | requirements/v012 design/v006 delivery/v005 handoff/v025 | komy asked on 2026-12-10, after a browser submit on the live test copy was refused with the general message: yes, make the message say which answer is wrong. FR-009 must name the answer or answers that do not fit and the allowed range or choice, in English and Swahili, still with no AI request and no plan. komy chose to put it on the copy as soon as it is built, restarting the I-001 8-day window | komy | user-turn:2026-12-10-fr009-name-the-answer |
 | 2026-12-10T11:43:45Z | 2 | FR-001,FR-009 | requirements/v012 design/v006 delivery/v005 handoff/v025 | komy 2026-12-10 on the FR-009 wording questions: budget refusal answered Remove the choice (take the under KES 200,000 budget band off the form), which changes FR-001's fields, and Yes, like that (Recommended) for the FR-009 message (heading line, one line per wrong answer with the allowed range in the farmer's unit, the number not repeated) | komy | user-turn:2026-12-10-fr001-remove-under-200k |
 | 2026-12-10T11:45:39Z | 2 | FR-001,FR-009,VER-009 | requirements/v012 design/v006 delivery/v005 handoff/v025 | VER-009 covers only below-minimum answers and must cover the reworked FR-009 (one line per wrong answer with the allowed range, both languages, the removed budget band) that komy asked for on 2026-12-10 | komy | user-turn:2026-12-10-fr009-name-the-answer |
+| 2026-12-10T11:51:45Z | 2 | FR-001,FR-009,VER-009,VER-001 | requirements/v012 design/v006 delivery/v005 handoff/v025 | requirements-013 F-048: VER-001 must check the budget band's choices after komy removed the under KES 200,000 band on 2026-12-10 | komy | user-turn:2026-12-10-fr001-remove-under-200k |
 
 ## Execution handoff receipts
 | When | Key | Hash | Event | Detail |
@@ -528,3 +529,5 @@ Coverage: handoff v025 sha256:a32a8b254935963ff9b8ff08013f7742a697fff624f5e7b3f1
 | 2026-12-10T11:43:46Z | requirements-rework | requirements-rework | business-analyst | gate 2 reopened by komy: komy 2026-12-10 on the FR-009 wording questions: budget refusal answered Remove the choice (take the under KES 200,000 budget band off the form), which changes FR-001's fields, and Yes, like that (Recommended) for the FR-009 message (heading line, one line per wrong answer with the allowed range in the farmer's unit, the number not repeated); invalidated: requirements/v012 design/v006 delivery/v005 handoff/v025 |
 | 2026-12-10T11:45:40Z | requirements-rework | requirements-rework | business-analyst | gate 2 reopened by komy: VER-009 covers only below-minimum answers and must cover the reworked FR-009 (one line per wrong answer with the allowed range, both languages, the removed budget band) that komy asked for on 2026-12-10; invalidated: requirements/v012 design/v006 delivery/v005 handoff/v025 |
 | 2026-12-10T11:46:10Z | requirements-rework | requirements-review | independent-challenger | requirements v013 frozen: FR-001 budget band under KES 200,000 removed, FR-009 names each answer that does not fit with the allowed range in the farmer's unit (komy 2026-12-10), VER-009 widened, PQ-114 open non-blocking |
+| 2026-12-10T11:51:34Z | requirements-review | requirements-rework | business-analyst | requirements-013 CHANGES_REQUESTED on v013: F-045 high (land-fit refusal from the sketch places not covered, shown numbers not always accepted), F-046 medium, F-047 to F-050 low |
+| 2026-12-10T11:51:46Z | requirements-rework | requirements-rework | business-analyst | gate 2 reopened by komy: requirements-013 F-048: VER-001 must check the budget band's choices after komy removed the under KES 200,000 band on 2026-12-10; invalidated: requirements/v012 design/v006 delivery/v005 handoff/v025 |

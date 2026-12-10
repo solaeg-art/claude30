@@ -391,6 +391,7 @@ Coverage: handoff v032 sha256:97a233d54f506b7dc4e20307ddecd02f4dcaba1d611fbabed1
 | 2026-12-10T04:24:01Z | handoff/v025 | sha256:a32a8b254935963ff9b8ff08013f7742a697fff624f5e7b3f1cc6246ed4cec4c | exported | commit=9b16d994705e7efe429bd223663f51fe9d3cedab |
 | 2026-12-10T13:46:01Z | handoff/v031 | sha256:649f7bff13ee37b459e8c2724c55de0ed105eb2d19ee8209eb8acaab92f8569d | exported | commit=6f5fbae63bb1cb26d97158d2fa4f1b29e569fe64 |
 | 2026-12-10T15:04:56Z | handoff/v031 | sha256:649f7bff13ee37b459e8c2724c55de0ed105eb2d19ee8209eb8acaab92f8569d | rejected | route=readiness-rework; source=export 6f5fbae63bb1cb26d97158d2fa4f1b29e569fe64 vs kenya-poultry merge 1756d3c5e3c9eb47913f6513d4eab1c386cfd8ad (pull request 29), building record .agent-pipeline/tasks/T-033.md; reason=S7 drift after TASK-015: main moved from 593bcaf to 1756d3c (kenya-poultry pull request 29, T-033, merged by komy's approval). TASK-016 needs the refreshed Base-sha and TASK-015 marked done before the hosted deploy and check |
+| 2026-12-10T15:16:27Z | handoff/v032 | sha256:97a233d54f506b7dc4e20307ddecd02f4dcaba1d611fbabed15ce32be836e6a2 | exported | commit=de52bb30a9f263f4f3c4e4193923cf4374ac5871 |
 
 ## Transition log
 | When | From | To | Owner | Evidence |

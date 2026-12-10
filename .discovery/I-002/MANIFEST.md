@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: design-review
-Current-owner: architecture-reviewer
+Status: design-rework
+Current-owner: system-designer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: design v008 frozen: closes design-007 F-037 to F-046 under DEC-018 Option B (dependency statement, full sweeps, per-answer engine probes, off-list budget refused by the form list, wrong copy closes only new submits, flow order, VER-213, alerts to komy) → next: architecture-reviewer
+Latest-handoff: design-008 CHANGES_REQUESTED on v008: F-047 medium (land line missing when another answer is also wrong), F-048 and F-049 low → next: system-designer
 
 ## Profile
 Profile: sensitive
@@ -548,3 +548,4 @@ Coverage: requirements v014 sha256:0560ac34ce213424c23301fe14e88e0fa2f816980c39e
 | 2026-12-10T12:20:18Z | designing | design-review | architecture-reviewer | design v007 frozen for requirements v014 and DEC-018 Option B: separate answer-limits validator with signed copy and drift checks, ADR-016 rewritten, ADR-003 changed, RISK-215, VER-212 |
 | 2026-12-10T12:26:48Z | design-review | design-rework | system-designer | design-007 CHANGES_REQUESTED on v007: F-037 and F-038 medium (drift checks per other answers, disagreement messages), F-039 to F-046 low |
 | 2026-12-10T12:36:49Z | design-rework | design-review | architecture-reviewer | design v008 frozen: closes design-007 F-037 to F-046 under DEC-018 Option B (dependency statement, full sweeps, per-answer engine probes, off-list budget refused by the form list, wrong copy closes only new submits, flow order, VER-213, alerts to komy) |
+| 2026-12-10T12:42:43Z | design-review | design-rework | system-designer | design-008 CHANGES_REQUESTED on v008: F-047 medium (land line missing when another answer is also wrong), F-048 and F-049 low |

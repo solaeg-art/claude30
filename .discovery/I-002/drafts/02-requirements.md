@@ -285,30 +285,49 @@
 > FR-009; receipt user-turn:2026-12-10-fr009-name-the-answer). Cause:
 > his own browser submit on the live test copy was refused with the one
 > general FR-009 message, which does not say which answer was refused.
-> His words, written as the last line of
+> His words, written on line 25 of
 > `evidence/I001-TASK-014/sitting.md`: "yes, make the message say which
-> answer is wrong". This rework changes only FR-009 (title, statement,
-> source, rationale, consequence, example, oracle, dependencies, open
-> questions) and the matching prose in "Exceptions and manual fallbacks"
-> ("Inputs too small or out of range"). The limits themselves are not
-> changed. komy then answered the three questions proposed here
-> (receipt user-turn:2026-12-10-fr001-remove-under-200k; written copy
-> on the last line of `evidence/I001-TASK-014/sitting.md`): PQ-111 and
-> PQ-112 "Yes, like that (Recommended)" (a heading line, then one line
-> per wrong answer with the allowed range in the farmer's unit, his
-> number not repeated, feet rounded as proposed); PQ-113 "Remove the
-> choice" (the "under KES 200,000" budget band is taken off the form).
-> The lead widened the reopen to FR-001 and FR-009 (MANIFEST.md
-> Invalidations, 2026-12-10T11:43:45Z). So FR-001's statement, source
-> and oracle now list two budget bands; FR-009 drops its budget clause
-> (c) and oracle case (10), and case (15) is now layers not a whole
-> number plus length too short. The fixed-texts example in "Kinds of
-> number in a plan" no longer quotes the removed band. One non-blocking
-> question is proposed: PQ-114 (what a submit still sending the old
-> band sees). The lead then widened the reopen to VER-009 (MANIFEST.md
-> Invalidations, 2026-12-10T11:45:39Z; impact set FR-001, FR-009,
-> VER-009), so VER-009's title and method now run every FR-009 case in
-> both languages.
+> answer is wrong". komy then answered the questions proposed in this
+> rework (receipt user-turn:2026-12-10-fr001-remove-under-200k; written
+> copy on lines 26 and 27 of the same file): PQ-111 and PQ-112 "Yes,
+> like that (Recommended)" (a heading line, then one line per wrong
+> answer with the allowed range in the farmer's unit, his number not
+> repeated, feet rounded as proposed); PQ-113 "Remove the choice" (the
+> "under KES 200,000" budget band is taken off the form); PQ-114
+> "\"Choose a listed budget\" (Recommended)" (heading line, then
+> "Budget: choose one of the listed budgets."). The lead widened the
+> reopen to FR-001, FR-009, VER-009 and VER-001 (MANIFEST.md
+> Invalidations, 2026-12-10T11:43:45Z, 11:45:39Z and 11:51:45Z). Against
+> v012: FR-001 lists two budget bands instead of three; v012's FR-009
+> refused "the land or budget band" that "cannot fit the smallest
+> house" with one general message, and the new FR-009 names each answer
+> that does not fit with its own line; the former budget case is
+> removed while the checked rules' lowest band is "KES 200,000 to
+> 500,000", with a budget line kept for the case a later table change
+> raises it; VER-009, which ran below-minimum fixtures only, now runs
+> every FR-009 case in both languages; VER-001 also checks each field's
+> choices. The fixed-texts example in "Kinds of number in a plan", the
+> target process step 3 and the `01-stakeholders.md` glossary row
+> "Budget band" no longer list the removed band. The limits themselves
+> are not changed.
+> **Rework after review pass 013 (F-045 to F-050).** F-045: the rules
+> also refuse land that is in range but cannot hold the smallest house
+> with the other places the plan needs, judged on its longer and
+> shorter sides and the ground answer; FR-009 now has a "Land size"
+> line for that, giving the smallest land for that ground answer
+> (wording proposed as PQ-115), and its promise is narrowed: a value
+> at each shown limit is accepted provided the other answers fit;
+> every refusal names at least one answer. F-046: see above (budget
+> line kept). F-047: step 3 and the glossary row fixed. F-048: VER-001
+> checks choices. F-049: komy's words are cited by line (25, 26 and 27
+> of `evidence/I001-TASK-014/sitting.md`) and by MANIFEST.md
+> Invalidations rows; the oracle cases are numbered without gaps;
+> PQ-111 to PQ-115 go into MANIFEST.md Questions through `pex.sh`
+> (lead). F-050: the old budget value shows the heading line, the
+> budget line and a line for any other wrong answer. Out of scope: the
+> rename of "komy" to "the platform" on farmer-facing pages and SMS and
+> the privacy-page contact line recorded on line 26 of the same file
+> are a separate building task (T-032), outside this reopen.
 > Every `Priority`, every RISK `Treatment`, `Likelihood` and `Impact`, and
 > every number marked "analyst proposal" is the analyst's proposal; komy
 > decides them at approval.
@@ -489,8 +508,9 @@
    existing privacy contact (FR-011; Q-036, Q-037, Q-038, SRC-023).
 3. He enters, by fixed choices and numbers only: land size as the length
    and width of the space he can build on, in metres or feet (he picks)
-   (Q-045, SRC-024), county (not his exact location), budget band (under
-   KES 200,000; KES 200,000 to 500,000; over KES 500,000), target number of
+   (Q-045, SRC-024), county (not his exact location), budget band (KES
+   200,000 to 500,000; over KES 500,000; the earlier "under KES 200,000"
+   choice was removed by komy, "Remove the choice", FR-001), target number of
    layers (layers only at first, Q-006), water source (piped, borehole,
    rain tank, none) and power (mains, solar, none) (Q-032, SRC-021). At
    komy's request (Q-055, SRC-030) the form also asks four fixed-choice
@@ -620,14 +640,19 @@
     FR-012 (review F-026).
 
 ## Exceptions and manual fallbacks
-- **Inputs too small or out of range** (the land cannot fit the smallest
-  house the checked rules allow, or land size or target number of layers
-  is not a whole number inside the range the checked rules allow): the
-  planner says so plainly, naming each answer that does not fit and what
-  is allowed for it, and shows no plan; it never guesses (FR-009). The
-  form no longer offers a budget band under KES 200,000 (komy, "Remove
-  the choice"), so the budget band cannot fail; a submit that still
-  sends that old value is refused as a choice not on the list (FR-009). The smallest and largest values come from the checked
+- **Inputs too small or out of range** (the length or width is outside
+  its range or smaller than the smallest house, the land cannot hold the
+  smallest house with the other places the plan needs, or the target
+  number of layers is not a whole number inside the range the checked
+  rules allow): the planner says so plainly, naming each answer that
+  does not fit and what is allowed for it, and shows no plan; it never
+  guesses (FR-009). The form no longer offers a budget band under KES
+  200,000 (komy, "Remove the choice"), so the budget band cannot fail
+  while the checked rules' lowest band is "KES 200,000 to 500,000"; if a
+  later checked table raises it, FR-009's budget line applies. A submit
+  that still sends the removed value is refused as a choice not on the
+  list, with the line "Budget: choose one of the listed budgets."
+  (FR-009). The smallest and largest values come from the checked
   rules (Q-002, Q-033). Fallback: the farmer asks komy, as today.
   Length and width given in feet are converted to metres before the rules
   are applied, and the plan shows sizes in the unit the farmer picked
@@ -1036,7 +1061,7 @@ Owning-gate: 2
 Links: BR-005, BR-004
 Verification: VER-001
 Statement: A public page in English and Swahili, reachable without sign-in, reached from a "Farm planner" link on the public front page and, for signed-in roles, a tab, collects exactly: land size as the length and width of the space the farmer can build on, each a number, in metres or feet (the farmer picks the unit), county from the list of Kenya's 47 counties, budget band (KES 200,000 to 500,000; over KES 500,000; the earlier "under KES 200,000" choice is removed, komy "Remove the choice"), target number of layers (a whole number), water source (piped, borehole, rain tank, none), power (mains, solar, none), how the flock starts (day-old chicks; young growing birds; birds ready to lay; not sure), how warm the area is (hot; warm; cool highland; not sure), what the ground is like (flat and dry; sloping; gets wet after rain; not sure) and whether he has kept chickens before (first time; a few home chickens; kept layers), using only fixed choices and numbers, with no free-text, name, phone, exact-location or bird-type field; the page states that it covers layers only (Q-006). The allowed smallest and largest length, width and target number of layers come from the checked rules (Q-002, Q-033); a value outside them gets the FR-009 message.
-Source: SRC-001, SRC-017 and SRC-027 (Q-007, Q-010), SRC-019 and SRC-028 (Q-006, Q-019), SRC-020 and SRC-029 (Q-021), SRC-020 and SRC-022 (Q-029), SRC-021 and SRC-022 (Q-032), SRC-030 (Q-055), SRC-024 (Q-045), SRC-025 (Q-015); MANIFEST.md Invalidations row 2026-12-10T11:43:45Z (komy, receipt user-turn:2026-12-10-fr001-remove-under-200k: "Remove the choice", the "under KES 200,000" band taken off the form; written copy: last line of `evidence/I001-TASK-014/sitting.md`)
+Source: SRC-001, SRC-017 and SRC-027 (Q-007, Q-010), SRC-019 and SRC-028 (Q-006, Q-019), SRC-020 and SRC-029 (Q-021), SRC-020 and SRC-022 (Q-029), SRC-021 and SRC-022 (Q-032), SRC-030 (Q-055), SRC-024 (Q-045), SRC-025 (Q-015); MANIFEST.md Invalidations row 2026-12-10T11:43:45Z (komy, receipt user-turn:2026-12-10-fr001-remove-under-200k: "Remove the choice", the "under KES 200,000" band taken off the form; written copy: line 26 of `evidence/I001-TASK-014/sitting.md`)
 Rationale: The flow starts from what the farmer has, without identifying him.
 Owner: product-owner
 Priority: must
@@ -1163,17 +1188,17 @@ Open-questions: none. Q-024 is answered yes and reconciled by Q-074 A (SRC-045).
 Owning-gate: 2
 Links: BR-002
 Verification: VER-009
-Statement: When the farmer's answers do not fit the checked rules, the planner makes no AI request, shows no plan, and shows a plain message in the farmer's language (English or Swahili): first the heading line "Some answers do not fit the rules, so the planner makes no plan:", then one line for each answer that does not fit, naming the answer and giving the range the checked rules allow for it (for example "Length: must be from 3 to 30 metres."). An answer does not fit when: (a) the length or width is outside the range the checked rules allow, or is smaller than the smallest house the checked rules allow (the house's length for the length, its width for the width); (b) the target number of layers is not a whole number, or is outside the range the checked rules allow; or (d) the length, width or target number of layers is empty or cannot be read as a number. (The earlier clause (c), a budget band below the lowest allowed band, is removed: the form no longer offers "under KES 200,000", FR-001, so the budget band cannot fail.) Every answer that does not fit gets its line, not only the first, and no answer that fits gets one. The numbers come from the checked rules, never typed into the wording, and are the ones that really pass: for the length and width the range and the smallest house are taken together. Sizes are given in the unit the farmer picked (metres or feet); in feet, the smallest value is rounded up and the largest rounded down to one decimal place, so any number shown is accepted. The farmer's own number is not repeated back, and the message repeats no free text (the form has none, FR-001). A submit that sends a budget band not on the form's list (for example "under KES 200,000" from a form opened before the change) is refused as a choice not on the list: no AI request and no plan; whether its message names the budget (proposed: "Budget: choose one of the listed budgets.") or uses the general wording is open (PQ-114). The exact English and Swahili wordings join the list of fixed wordings komy approves (Q-070). The limits themselves are unchanged and come from the checked rules (Q-002, Q-033). (Birds other than layers cannot be asked for: the form has no bird-type field, FR-001. Asking for more layers than fit is not an error: FR-015.)
-Source: MANIFEST.md Invalidations row 2026-12-10T11:38:38Z (komy, receipt user-turn:2026-12-10-fr009-name-the-answer: "yes, make the message say which answer is wrong", after his own browser submit on the live test copy was refused with the general message); MANIFEST.md Invalidations row 2026-12-10T11:43:45Z (komy, receipt user-turn:2026-12-10-fr001-remove-under-200k: "Yes, like that (Recommended)" to PQ-111 and PQ-112, "Remove the choice" to PQ-113); written copy of both: last lines of `evidence/I001-TASK-014/sitting.md`; SRC-017 and SRC-027 (Q-008), SRC-024 (Q-045, Q-046), SRC-043 (Q-070)
+Statement: When the farmer's answers do not fit the checked rules, the planner makes no AI request, shows no plan, and shows a plain message in the farmer's language (English or Swahili): first the heading line "Some answers do not fit the rules, so the planner makes no plan:", then one line for each answer that does not fit, naming the answer and giving the range the checked rules allow for it (for example "Length: must be from 3 to 30 metres."). An answer does not fit when: (a) the length or width is outside the range the checked rules allow, or is smaller than the smallest house the checked rules allow (the house's length for the length, its width for the width); the line gives the range with the smallest house taken into account; (b) the target number of layers is not a whole number, or is outside the range the checked rules allow; (c) the length, width or target number of layers is empty or cannot be read as a number; (d) the length and width each fit under (a), but the land, judged on its longer and shorter sides and for the farmer's ground answer, cannot hold the smallest house together with the other places the plan needs (feed store, water point, manure shed and clean-entry point at their rule sizes and placement for that ground); the line names the land size and gives the smallest land, longer side by shorter side, that the checked rules can plan for with that ground answer (proposed wording "Land size: too small for the house and the other places the plan needs. The smallest land the planner can plan for here is about 8 by 4 metres.", PQ-115); or (e) the budget band is one the form offers but the checked rules' lowest band does not allow; the line names the budget and gives the smallest band the planner can plan for. The budget band cannot fail while the checked rules' lowest band is "KES 200,000 to 500,000", the lower of the two bands FR-001 offers since komy removed "under KES 200,000"; (e) applies only if a later checked table raises that lowest band, and its line is kept in the message set for that case. The land under (d) is judged only once the length and width each fit, so a farmer who corrects a length or width may next see the land-size line. Every answer that does not fit gets its line, not only the first, and no answer that fits gets one. Every refusal of the farmer's answers names at least one answer: the heading line never appears alone. The numbers come from the checked rules, never typed into the wording. Sizes are given in the unit the farmer picked (metres or feet); in feet, a smallest value is rounded up and a largest value rounded down to one decimal place. A value at each limit a line shows passes that line's check, provided the other answers fit; the land as a whole is then judged under (d). The farmer's own number is not repeated back, and the message repeats no free text (the form has none, FR-001). A submit that sends a budget band not on the form's list (for example "under KES 200,000" from a form opened before the change) is refused as a choice not on the list, with no AI request and no plan: the message is the heading line, then "Budget: choose one of the listed budgets." (PQ-114, komy), then a line for each other answer that does not fit (one line per wrong answer, PQ-112). The exact English and Swahili wordings, including the land-size line and the budget lines, join the list of fixed wordings komy approves (Q-070). The limits themselves are unchanged and come from the checked rules (Q-002, Q-033). (Birds other than layers cannot be asked for: the form has no bird-type field, FR-001. Asking for more layers than fit is not an error: FR-015.)
+Source: MANIFEST.md Invalidations row 2026-12-10T11:38:38Z (komy, receipt user-turn:2026-12-10-fr009-name-the-answer: "yes, make the message say which answer is wrong", after his own browser submit on the live test copy was refused with the general message); MANIFEST.md Invalidations row 2026-12-10T11:43:45Z (komy, receipt user-turn:2026-12-10-fr001-remove-under-200k: "Yes, like that (Recommended)" to PQ-111 and PQ-112, "Remove the choice" to PQ-113); written copy: `evidence/I001-TASK-014/sitting.md` line 25 (the request), line 26 (PQ-111 to PQ-113) and line 27 (PQ-114: "\"Choose a listed budget\" (Recommended)", heading line then "Budget: choose one of the listed budgets."); review requirements-013 F-045 (the land-fit refusal, read from `apps/planner/engine.py` at Base-sha 8c5f960); SRC-017 and SRC-027 (Q-008), SRC-024 (Q-045, Q-046), SRC-043 (Q-070)
 Rationale: The AI must not guess when the rules give no answer, and a farmer can only correct an answer he is told is wrong; komy's own refused submit did not say which one.
 Owner: product-owner
 Priority: must
 Consequence-of-omission: The farmer gets an invented plan; or he is refused again and again without knowing which answer to change, and gives up or asks komy.
-Example: Given made-up rules allowing a length of 2 to 30 m, a width of 1.5 to 12 m, a smallest house of 3 m by 2 m and 20 to 5000 layers, when a farmer submits 2.5 m by 6 m, 300 layers and "KES 200,000 to 500,000", then he sees the heading line and one line, "Length: must be from 3 to 30 metres.", no plan, and no AI request is made; when he submits 8 ft by 20 ft instead, then the one line names the length and gives "from 9.9 to 98.4 feet"; when he submits 2.5 m by 6 m and 150.5 layers, then he sees two lines, one for the length and one for the number of layers ("a whole number from 20 to 5000"), none for the width, and his 2.5 or 150.5 appears nowhere in the message.
-Acceptance-oracle: On a test copy with made-up rules, each fixture below is submitted once in English and once in Swahili; for each, no plan is shown, the AI stand-in records no request, and the message shown is the approved heading line followed by exactly one line for each answer listed for that fixture and no other, each in its approved wording from komy's fixed-wording list (Q-070) in the page's language, with no number the farmer typed. Each fixture is otherwise valid. One failing answer: (1) length below the range; (2) length above the range; (3) length inside the range but shorter than the smallest house's length; (4) width below the range; (5) width above the range; (6) width inside the range but narrower than the smallest house's width; (7) layers below the range; (8) layers above the range; (9) layers not a whole number; (10) removed (the budget band can no longer fail); (11) length empty; (12) width that cannot be read as a number; (13) layers that cannot be read as a number; (14) length in feet shorter than the smallest house's length, where the line gives its range in feet, the smallest value rounded up and the largest rounded down to one decimal place. Two failing answers: (15) layers not a whole number and length shorter than the smallest house's length, where the message has a line for each and none for the width. Old value: (16) budget band "under KES 200,000" sent with otherwise valid answers, where the message is the one PQ-114 settles. For every line, each number equals the checked rules' limit for that answer (for the length and width, the range and smallest house taken together) in the farmer's unit, and submitting a value at each number shown is accepted.
+Example: Given made-up rules allowing a length of 2 to 30 m, a width of 1.5 to 12 m, a smallest house of 3 m by 2 m and 20 to 5000 layers, when a farmer submits 2.5 m by 6 m, 300 layers and "KES 200,000 to 500,000", then he sees the heading line and one line, "Length: must be from 3 to 30 metres.", no plan, and no AI request is made; when he submits 8 ft by 20 ft instead, then the one line names the length and gives "from 9.9 to 98.4 feet"; when he submits 2.5 m by 6 m and 150.5 layers, then he sees two lines, one for the length and one for the number of layers ("a whole number from 20 to 5000"), none for the width, and his 2.5 or 150.5 appears nowhere in the message. When he then submits 3 m by 6 m, 300 layers, flat and dry ground, then the length and width each fit, but the land cannot hold the smallest house with the other places, so he sees the heading line and one land-size line giving the smallest land as about 8 by 4 metres, and no line for the length or width.
+Acceptance-oracle: On a test copy with made-up rules, each fixture below is submitted once in English and once in Swahili; for each, no plan is shown, the AI stand-in records no request, and the message shown is the approved heading line followed by exactly one line for each answer listed for that fixture and no other, each in its approved wording from komy's fixed-wording list (Q-070) in the page's language, with no number the farmer typed; no fixture shows the heading line alone. Each fixture is otherwise valid. One failing answer: (1) length below the range; (2) length above the range; (3) length inside the range but shorter than the smallest house's length; (4) width below the range; (5) width above the range; (6) width inside the range but narrower than the smallest house's width; (7) layers below the range; (8) layers above the range; (9) layers not a whole number; (10) length empty; (11) width that cannot be read as a number; (12) layers that cannot be read as a number; (13) length in feet shorter than the smallest house's length, where the line gives its range in feet, the smallest value rounded up and the largest rounded down to one decimal place; (14) length and width each fitting their own lines but land too small for the smallest house with the other places on flat and dry ground (with the test copy's made-up rules, 3 m by 6 m), where the one line names the land size and gives the smallest land for flat and dry ground, longer side by shorter side; (15) as (14) in feet, where the smallest land is given in feet, each side rounded up to one decimal place; (16) as (14) with a ground answer whose rules need more room (with the test copy's made-up rules, sloping), where the smallest land given is the one for that ground answer. Two failing answers: (17) layers not a whole number and length shorter than the smallest house's length, where the message has a line for each and none for the width. Budget: (18) budget band "under KES 200,000" sent with otherwise valid answers, where the one line is "Budget: choose one of the listed budgets."; (19) budget band "under KES 200,000" with layers not a whole number, where the message has the budget line and the layers line; (20) on a test copy whose made-up rules raise the lowest band to "over KES 500,000", budget band "KES 200,000 to 500,000", where the one line names the budget and gives "over KES 500,000" as the smallest band. For every line, each number equals the checked rules' limit for that answer in the farmer's unit (for the length and width under (a), the range and smallest house taken together; for the land, the smallest land for the fixture's ground answer); a value at each limit a line shows, with the other answers fitting, passes that line's check; and the smallest land shown, submitted with the same ground answer and otherwise valid answers, makes a plan.
 Assumptions: none
-Dependencies: FR-001 (the budget choices); the fixed-wording list (Q-070); the checked rules' ranges and smallest house (Q-002, Q-033)
-Open-questions: PQ-114 (proposed, non-blocking; see "Open questions"). PQ-111, PQ-112 and PQ-113 are answered (MANIFEST.md Invalidations row 2026-12-10T11:43:45Z).
+Dependencies: FR-001 (the budget choices); the fixed-wording list (Q-070); the checked rules' ranges, smallest house, lowest band, and the sizes and placement of the other places by ground (Q-002, Q-033, Q-055)
+Open-questions: PQ-115 (proposed, non-blocking; see "Open questions"). PQ-111, PQ-112, PQ-113 and PQ-114 are answered (MANIFEST.md Invalidations row 2026-12-10T11:43:45Z; `evidence/I001-TASK-014/sitting.md` lines 26 and 27); the lead records PQ-111 to PQ-115 as MANIFEST.md Questions rows.
 
 ## FR-010 - Count of final designs a month
 Owning-gate: 2
@@ -1610,9 +1635,9 @@ Treatment: proposed accept with reduce: only the allowed fields are sent, never 
 Acceptance-owner: risk-owner
 Residual: yes
 
-## VER-001 - Form without sign-in has only allowed fields
+## VER-001 - Form without sign-in has only allowed fields and choices
 Owning-gate: 2
-Method: automated test: a client with no session opens the planner form and lists its fields
+Method: automated test: a client with no session opens the planner form in English and in Swahili, lists its fields, and checks each fixed-choice field's choices against FR-001, including that the budget band offers exactly "KES 200,000 to 500,000" and "over KES 500,000" and no "under KES 200,000"
 Environment: test copy with made-up data
 Evidence-owner: tester (building team)
 
@@ -1660,7 +1685,7 @@ Evidence-owner: tester (building team)
 
 ## VER-009 - Each answer that does not fit gets its line, with no plan and no AI request
 Owning-gate: 2
-Method: automated test running FR-009's fixtures (1) to (9) and (11) to (16) (case (10) is removed), each once in English and once in Swahili, checking for each: no plan is shown; the AI stand-in received nothing; for fixtures (1) to (9) and (11) to (15), the message is the approved heading line followed by exactly one line per answer the fixture lists and none for any other answer, each in the approved Q-070 wording in the page's language; every number in a line equals the checked rules' limit for that answer (for the length and width, the range and the smallest house taken together) in the farmer's unit, with feet rounded as FR-009 says (smallest up, largest down, one decimal place), and a value at each number shown is accepted when submitted; no number the farmer typed appears in the message; and for fixture (16), the budget band "under KES 200,000" sent with otherwise valid answers, the message is the one PQ-114 settles
+Method: automated test running every FR-009 fixture, (1) to (20), each once in English and once in Swahili, checking for each: no plan is shown; the AI stand-in received nothing; the message is the approved heading line followed by exactly one line per answer the fixture lists and none for any other answer, each in the approved Q-070 wording in the page's language, and never the heading line alone; every number in a line equals the checked rules' limit for that answer in the farmer's unit (for the length and width, the range and the smallest house taken together; for the land, the smallest land for the fixture's ground answer, longer side by shorter side), with feet rounded as FR-009 says (smallest up, largest down, one decimal place); a value at each limit a line shows, with the other answers fitting, passes that line's check, and the smallest land shown, with the same ground answer and otherwise valid answers, makes a plan; no number the farmer typed appears in the message; for fixtures (18) and (19), the budget line is "Budget: choose one of the listed budgets." and, in (19), the layers line also appears; and for fixture (20), on a test copy whose made-up rules raise the lowest band, the budget line gives the smallest band the planner can plan for
 Environment: test copy with made-up data
 Evidence-owner: tester (building team)
 
@@ -1834,9 +1859,10 @@ LP-P1 grows for 1, 2 and 3; the NFR-006 test set covers texts for the new
 choices; the notice (FR-011) already covers "his answers".
 
 ## Open questions
-One non-blocking question is proposed in the FR-009 rework (third Gate
-2 reopen): PQ-114. PQ-111 to PQ-113, proposed earlier in this rework,
-are answered (below). The lead assigns recorded ids. Recorded open
+One non-blocking question is proposed in the FR-009 rework after review
+pass 013: PQ-115. PQ-111 to PQ-114, proposed earlier in this rework,
+are answered (below). The lead records PQ-111 to PQ-115 as MANIFEST.md
+Questions rows through `pex.sh` (F-049). Recorded open
 questions, not repeated here: Q-014, Q-018 and Q-025 to Q-027 (all
 non-blocking); Q-062 (Gate 3, non-blocking). Q-017, Q-058 and Q-059 are
 answered (SRC-031); Q-060 (proposed as PQ-60) is answered (SRC-035);
@@ -1852,7 +1878,47 @@ answered a and Q-080 is answered "carry on" (SRC-050; see "Answered
 since review pass 009"); Q-081 is answered a (SRC-051; see "Answered
 since review pass 010"). No blocking question is open.
 
-### PQ-114 - What a submit still sending "under KES 200,000" sees
+### PQ-115 - Wording of the land-size line when the land cannot hold the house and the other places
+Class: non-blocking. Gate: 2. Answer owner: product-owner (komy).
+Due: before the building team's packet for this change is frozen, with
+the rest of the FR-009 wordings for the Q-070 list.
+Question: when the length and width each fit, but the land is too small
+for the smallest house together with the feed store, water point,
+manure shed and clean-entry point (judged on its longer and shorter
+sides and on the ground answer), what does the line say?
+Why it matters: review requirements-013 F-045 found that the rules
+refuse such land, and that the v013 FR-009 gave this refusal no line.
+A farmer who followed "Length: must be from 3 to 30 metres." and
+entered 3 m by 6 m on flat, dry ground would be refused again, with
+only the heading line. The smallest land depends on the ground answer
+(with the test copy's made-up rules, 8 by 4 metres on flat or "not
+sure" ground and 9 by 4 metres on sloping or wet ground), so this line
+names the land, not one side, and its numbers depend on the ground,
+which goes beyond what komy was shown under PQ-111.
+Example answers: (a) "Land size: too small for the house and the other
+places the plan needs. The smallest land the planner can plan for here
+is about 8 by 4 metres."; (b) as (a), without the numbers ("Land size:
+too small for the house and the other places the plan needs."); (c) as
+(a), and also naming the ground answer ("... for flat and dry
+ground ...").
+Recommended default: (a). The numbers come from the checked rules for
+his ground answer, longer side by shorter side, in his unit, each side
+rounded up to one decimal place in feet; "about" covers that rounding.
+The Swahili line joins the Q-070 list. The budget line kept for a
+raised lowest band (FR-009 (e)) also joins that list; proposed English:
+"Budget: the planner cannot plan for this budget. The smallest budget
+it can plan for is <band>."
+
+### PQ-114 - What a submit still sending "under KES 200,000" sees (answered: choose a listed budget)
+Answer: "\"Choose a listed budget\" (Recommended)" (komy, 2026-12-10,
+direct user turn relayed by the lead; written copy on line 27 of
+`evidence/I001-TASK-014/sitting.md`): the heading line, then "Budget:
+choose one of the listed budgets.". When the same submit also has
+other wrong answers, each gets its own line as well, as PQ-112's one
+line per wrong answer gives (review requirements-013 F-050; for komy's
+approval brief). The general wording of v012 is no longer used for the
+farmer's answers. Carried by FR-009 (statement, oracle (18) and (19))
+and VER-009.
 Class: non-blocking. Gate: 2. Answer owner: product-owner (komy).
 Due: before the building team's packet for this change is frozen, with
 the rest of the FR-009 wordings for the Q-070 list.
@@ -1860,7 +1926,7 @@ Question: after "under KES 200,000" is taken off the form, a form opened
 before the change (or a saved page) can still send it. It is refused as
 a choice not on the list, with no plan and no AI request. Should the
 message have a line naming the budget, or show the general wording?
-Why it matters: FR-009's oracle case (16) checks this message, so the
+Why it matters: FR-009's oracle checks this message, so the
 build cannot be checked without it; a farmer with an old open form who
 sees only the general wording will not know the budget is the answer to
 change.
@@ -1876,10 +1942,14 @@ joins the Q-070 list.
 ### PQ-111 - Does the FR-009 message give the allowed numbers? (answered: yes, like that)
 Answer: "Yes, like that (Recommended)" (komy, 2026-12-10, receipt
 user-turn:2026-12-10-fr001-remove-under-200k; MANIFEST.md Invalidations
-row 2026-12-10T11:43:45Z; written copy on the last line of
+row 2026-12-10T11:43:45Z; written copy on line 26 of
 `evidence/I001-TASK-014/sitting.md`): the allowed range is given in the
 farmer's unit, and the feet rounding below stands. Carried by FR-009
-(statement, example, oracle).
+(statement, example, oracle). Review requirements-013 F-045 found that
+the default's "any number shown is always accepted" does not hold
+against the rules as built; FR-009 now says a value at each shown limit
+passes that line's check provided the other answers fit, and the land
+as a whole gets its own line (PQ-115).
 Class: non-blocking. Gate: 2. Answer owner: product-owner (komy).
 Due: at the approval of the requirements version that carries this
 FR-009, so the wordings can join the Q-070 list before the build.
@@ -1934,8 +2004,10 @@ languages together.
 ### PQ-113 - How the budget refusal is worded (answered: remove the choice)
 Answer: "Remove the choice" (same turn and receipt as PQ-111): the
 "under KES 200,000" band is taken off the form, so FR-001 lists only
-"KES 200,000 to 500,000" and "over KES 500,000" and the budget band can
-no longer fail FR-009. The lead widened the reopen to FR-001 (MANIFEST.md
+"KES 200,000 to 500,000" and "over KES 500,000"; the budget band
+cannot fail FR-009 while the checked rules' lowest band is "KES 200,000
+to 500,000" (review requirements-013 F-046; FR-009 keeps a budget line
+for a later raise). The lead widened the reopen to FR-001 (MANIFEST.md
 Invalidations row 2026-12-10T11:43:45Z). Carried by FR-001 (statement,
 source, oracle), FR-009 (statement, example, oracle, dependencies), the
 exception "Inputs too small or out of range" and the fixed-texts row of
@@ -2205,28 +2277,46 @@ and its observations are addressed within the recorded impact sets
 
 ## Notes for the lead (outside the drafts)
 - **FR-009 rework (third Gate 2 reopen, 2026-12-10):**
-  - VER-009 is now in the impact set (MANIFEST.md Invalidations,
-    2026-12-10T11:45:39Z) and has been rewritten as proposed: it runs
-    FR-009's fixtures (1) to (9) and (11) to (16) in English and
-    Swahili and checks the heading line, one line per listed answer,
-    the numbers shown, that no number the farmer typed appears, case
-    (16) and that the AI stand-in received nothing. VER-001 (FR-001's
-    check) needs no change: it checks the form's fields and choices
-    against FR-001.
-  - PQ-114 stays open and non-blocking (recommended default: the
-    heading line, then "Budget: choose one of the listed budgets.").
-  - For komy's approval brief, these are analyst readings of "make the
+  - VER-009 (widened 2026-12-10T11:45:39Z) runs every FR-009 fixture,
+    (1) to (20), in English and Swahili. VER-001 (widened
+    2026-12-10T11:51:45Z, review requirements-013 F-048) now checks
+    each field's choices in both languages, including that "under KES
+    200,000" is absent.
+  - Questions: PQ-111 to PQ-114 are answered (sitting.md lines 26 and
+    27); PQ-115 (land-size line wording) is open and non-blocking.
+    Please record PQ-111 to PQ-115 as MANIFEST.md Questions rows
+    (review F-049 (iii)).
+  - For komy's approval brief: (1) analyst readings of "make the
     message say which answer is wrong": every failing answer is named,
     not only the first; an empty or unreadable length, width or number
-    of layers is also named (FR-009 (d)), since it is an answer that is
-    wrong. He can confirm or change each. (Taking the range and the
-    smallest house together for the length and width was part of the
-    PQ-111 default he accepted.)
+    of layers is also named (FR-009 (c)). (2) Review F-045: the
+    PQ-111 promise "any number shown is always accepted" did not hold
+    against the rules as built, because the rules also need room on
+    the land for the other places, judged on the longer and shorter
+    sides and the ground answer. FR-009 now promises only that a value
+    at each shown limit passes that line's check provided the other
+    answers fit, and gives the land as a whole its own line (PQ-115).
+    The land is judged only once the length and width each fit, so a
+    farmer who corrects one may then see the land-size line. (3)
+    Review F-046: the budget band cannot fail only while the checked
+    rules' lowest band is "KES 200,000 to 500,000"; FR-009 keeps a
+    budget line, (e), for a later checked table that raises it,
+    instead of making it a constraint on the checker. (4) PQ-114: an
+    old budget value plus other wrong answers lists every wrong answer
+    (one line each, from PQ-112). He can confirm or change each.
+  - Out of scope: the rename of "komy" to "the platform" on
+    farmer-facing pages and SMS, and the privacy-page contact line
+    (sitting.md line 26), are a separate building task, T-032, outside
+    this reopen (review pass 013 observation).
+  - Observation for Gate 4 (review pass 013): in metres the shown
+    numbers are the rule limits unrounded, and the form's number step
+    is 0.1 (`apps/planner/fields.py`); a checked limit with two decimals
+    could be refused by a phone browser's own check. A design matter.
   - Not covered by FR-009, for Gate 4: the code at Base-sha 8c5f960
     shows the same general message for a submit that has no form token
     and for a fixed-choice value outside its list
     (`apps/planner/views.py` submit; `apps/planner/validate.py`). Apart
-    from the old budget value (FR-009 case 16, PQ-114), neither is an
+    from the old budget value (FR-009 oracle (18) and (19), PQ-114), neither is an
     answer the farmer can give through the form, so FR-009 asks nothing
     of them; which message they get is a design matter. At that SHA the
     removed band is also refused by the rule engine's lowest-band check

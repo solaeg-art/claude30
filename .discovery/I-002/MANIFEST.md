@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: requirements-rework
-Current-owner: business-analyst
+Status: requirements-review
+Current-owner: independent-challenger
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: gate 2 reopened by komy: requirements-013 F-048: VER-001 must check the budget band's choices after komy removed the under KES 200,000 band on 2026-12-10; invalidated: requirements/v012 design/v006 delivery/v005 handoff/v025 → next: business-analyst
+Latest-handoff: requirements v014 frozen: closes requirements-013 F-045 to F-050 (land-size clause and PQ-115 answered by komy, budget line kept for a raised band, two-band listings, VER-001 checks choices, line-number citations, PQ-114 consistent), Q-111 to Q-114 recorded and answered by komy → next: independent-challenger
 
 ## Profile
 Profile: sensitive
@@ -109,6 +109,7 @@ Current-handoff: v025
 | handoff/v024 | handoff | v024 | sha256:7a0e777fe41f58d3f3265444b96f60b3ac7d0195991ea47951fdbf1330e9b917 | invalidated |
 | handoff/v025 | handoff | v025 | sha256:a32a8b254935963ff9b8ff08013f7742a697fff624f5e7b3f1cc6246ed4cec4c | invalidated |
 | requirements/v013 | requirements | v013 | sha256:980d7eafac71079000fd51f7c5874ff61200653f647206a8319eb13ec8e8aeb8 | withdrawn |
+| requirements/v014 | requirements | v014 | sha256:0560ac34ce213424c23301fe14e88e0fa2f816980c39e395aa4d886d71038cc2 | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -254,6 +255,10 @@ Current-handoff: v025
 | Q-108 | non-blocking | 4 | Q-083 a named cost entries, harm-pause records, findings and rate changes. Keep the planner's counters, monthly totals and money-settings records 3 years too? They hold nothing about any farmer. | data-owner | lead | before design approval | answered | Yes, 3 years (Recommended) | komy; user-turn:2026-12-07/Yes, 3 years (Recommended) |
 | Q-109 | non-blocking | 5 | Q-085 A (2026-12-02) chose to remake every held plan when a word list changes during a harm pause. Design v005 (answering review finding F-024) instead re-checks held plans against the new word list with no AI request and remakes only those that fail. Keep v005's re-check, or keep remaking all as in Q-085 A (which reopens the design)? | risk-owner | lead | before the SLICE-006 packet | answered | Re-check, remake only failures (Recommended) | komy; user-turn:2026-12-07/Re-check, remake only failures (Recommended) |
 | Q-110 | non-blocking | 6 | On 320 px phones, with the planner link and the narrow-phone fit, Farm planner and Sign in each wrap onto two lines (screenshots/T-020/front-320-with-fit.png). Acceptable? | product-owner | lead | before handoff approval | answered | Acceptable (Recommended) | komy; user-turn:2026-12-07/Acceptable (Recommended) |
+| Q-111 | non-blocking | 2 | PQ-111/PQ-112: does the FR-009 message show the allowed numbers, and in what wording (heading line, one line per wrong answer, farmer's unit, number not repeated) | product-owner | business-analyst | requirements approval | answered | Yes, like that (Recommended) | komy; user-turn:2026-12-10-fr009-wording |
+| Q-112 | non-blocking | 2 | PQ-113: how the budget refusal is worded, or whether the under KES 200,000 band is removed from the form | product-owner | business-analyst | requirements approval | answered | Remove the choice | komy; user-turn:2026-12-10-fr001-remove-under-200k |
+| Q-113 | non-blocking | 2 | PQ-114: what a submit still sending the removed under KES 200,000 band sees | product-owner | business-analyst | requirements approval | answered | "Choose a listed budget" (Recommended) | komy; user-turn:2026-12-10-pq114-old-budget |
+| Q-114 | non-blocking | 2 | PQ-115: what the land-size line says when the land cannot hold the smallest house plus the other places the plan needs | product-owner | business-analyst | requirements approval | answered | Yes, like that (Recommended) | komy; user-turn:2026-12-10-pq115-land-line |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |
@@ -531,3 +536,4 @@ Coverage: handoff v025 sha256:a32a8b254935963ff9b8ff08013f7742a697fff624f5e7b3f1
 | 2026-12-10T11:46:10Z | requirements-rework | requirements-review | independent-challenger | requirements v013 frozen: FR-001 budget band under KES 200,000 removed, FR-009 names each answer that does not fit with the allowed range in the farmer's unit (komy 2026-12-10), VER-009 widened, PQ-114 open non-blocking |
 | 2026-12-10T11:51:34Z | requirements-review | requirements-rework | business-analyst | requirements-013 CHANGES_REQUESTED on v013: F-045 high (land-fit refusal from the sketch places not covered, shown numbers not always accepted), F-046 medium, F-047 to F-050 low |
 | 2026-12-10T11:51:46Z | requirements-rework | requirements-rework | business-analyst | gate 2 reopened by komy: requirements-013 F-048: VER-001 must check the budget band's choices after komy removed the under KES 200,000 band on 2026-12-10; invalidated: requirements/v012 design/v006 delivery/v005 handoff/v025 |
+| 2026-12-10T11:56:37Z | requirements-rework | requirements-review | independent-challenger | requirements v014 frozen: closes requirements-013 F-045 to F-050 (land-size clause and PQ-115 answered by komy, budget line kept for a raised band, two-band listings, VER-001 checks choices, line-number citations, PQ-114 consistent), Q-111 to Q-114 recorded and answered by komy |

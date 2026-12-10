@@ -607,12 +607,14 @@
     FR-012 (review F-026).
 
 ## Exceptions and manual fallbacks
-- **Inputs too small or out of range** (the land or budget band cannot fit
-  the smallest house the checked rules allow, or land size or target
-  number of layers is not a whole number inside the range the checked
-  rules allow): the planner says so plainly, naming each answer that does
-  not fit and what is allowed for it, and shows no plan; it never
-  guesses (FR-009). The smallest and largest values come from the checked
+- **Inputs too small or out of range** (the land cannot fit the smallest
+  house the checked rules allow, or land size or target number of layers
+  is not a whole number inside the range the checked rules allow): the
+  planner says so plainly, naming each answer that does not fit and what
+  is allowed for it, and shows no plan; it never guesses (FR-009). The
+  form no longer offers a budget band under KES 200,000 (komy, "Remove
+  the choice"), so the budget band cannot fail; a submit that still
+  sends that old value is refused as a choice not on the list (FR-009). The smallest and largest values come from the checked
   rules (Q-002, Q-033). Fallback: the farmer asks komy, as today.
   Length and width given in feet are converted to metres before the rules
   are applied, and the plan shows sizes in the unit the farmer picked
@@ -768,7 +770,7 @@ sees one (Q-059).
 | Placement on the sketch by ground type (no structural sizes) | (made-up) manure shed 10 m downhill of the house | checked rules | livestock officer or vet, komy approves (Q-055, SRC-030) | decided |
 | Step numbers and counts of steps | "Step 3 of 8" | the roadmap's own order | none needed (Q-057, SRC-030) | decided |
 | The farmer's own answers repeated back | "your budget band: KES 200,000 to 500,000" | the form | none needed (Q-057, SRC-030) | decided |
-| Fixed texts (the warning, notice, county note, budget band labels) | "under KES 200,000" | approved fixed texts | lawyer checks the warning, the notice and the county note in both languages (Q-004, Q-016, Q-042, Q-043, Q-057) | decided |
+| Fixed texts (the warning, notice, county note, budget band labels) | "over KES 500,000" | approved fixed texts | lawyer checks the warning, the notice and the county note in both languages (Q-004, Q-016, Q-042, Q-043, Q-057) | decided |
 | Siting distances (from neighbours, boundaries, water sources) | none: never shown | left out of plans | not applicable: withheld by FR-003 (Q-043, SRC-030) | decided |
 
 ## Where planner data may sit
@@ -1020,14 +1022,14 @@ Open-questions: none
 Owning-gate: 2
 Links: BR-005, BR-004
 Verification: VER-001
-Statement: A public page in English and Swahili, reachable without sign-in, reached from a "Farm planner" link on the public front page and, for signed-in roles, a tab, collects exactly: land size as the length and width of the space the farmer can build on, each a number, in metres or feet (the farmer picks the unit), county from the list of Kenya's 47 counties, budget band (under KES 200,000; KES 200,000 to 500,000; over KES 500,000), target number of layers (a whole number), water source (piped, borehole, rain tank, none), power (mains, solar, none), how the flock starts (day-old chicks; young growing birds; birds ready to lay; not sure), how warm the area is (hot; warm; cool highland; not sure), what the ground is like (flat and dry; sloping; gets wet after rain; not sure) and whether he has kept chickens before (first time; a few home chickens; kept layers), using only fixed choices and numbers, with no free-text, name, phone, exact-location or bird-type field; the page states that it covers layers only (Q-006). The allowed smallest and largest length, width and target number of layers come from the checked rules (Q-002, Q-033); a value outside them gets the FR-009 message.
-Source: SRC-001, SRC-017 and SRC-027 (Q-007, Q-010), SRC-019 and SRC-028 (Q-006, Q-019), SRC-020 and SRC-029 (Q-021), SRC-020 and SRC-022 (Q-029), SRC-021 and SRC-022 (Q-032), SRC-030 (Q-055), SRC-024 (Q-045), SRC-025 (Q-015)
+Statement: A public page in English and Swahili, reachable without sign-in, reached from a "Farm planner" link on the public front page and, for signed-in roles, a tab, collects exactly: land size as the length and width of the space the farmer can build on, each a number, in metres or feet (the farmer picks the unit), county from the list of Kenya's 47 counties, budget band (KES 200,000 to 500,000; over KES 500,000; the earlier "under KES 200,000" choice is removed, komy "Remove the choice"), target number of layers (a whole number), water source (piped, borehole, rain tank, none), power (mains, solar, none), how the flock starts (day-old chicks; young growing birds; birds ready to lay; not sure), how warm the area is (hot; warm; cool highland; not sure), what the ground is like (flat and dry; sloping; gets wet after rain; not sure) and whether he has kept chickens before (first time; a few home chickens; kept layers), using only fixed choices and numbers, with no free-text, name, phone, exact-location or bird-type field; the page states that it covers layers only (Q-006). The allowed smallest and largest length, width and target number of layers come from the checked rules (Q-002, Q-033); a value outside them gets the FR-009 message.
+Source: SRC-001, SRC-017 and SRC-027 (Q-007, Q-010), SRC-019 and SRC-028 (Q-006, Q-019), SRC-020 and SRC-029 (Q-021), SRC-020 and SRC-022 (Q-029), SRC-021 and SRC-022 (Q-032), SRC-030 (Q-055), SRC-024 (Q-045), SRC-025 (Q-015); MANIFEST.md Invalidations row 2026-12-10T11:43:45Z (komy, receipt user-turn:2026-12-10-fr001-remove-under-200k: "Remove the choice", the "under KES 200,000" band taken off the form; written copy: last line of `evidence/I001-TASK-014/sitting.md`)
 Rationale: The flow starts from what the farmer has, without identifying him.
 Owner: product-owner
 Priority: must
 Consequence-of-omission: No plan can be prepared, or identifying details are collected.
 Example: Given a visitor not signed in, when he opens the planner, then he sees the listed fields, with length and width and a metres-or-feet choice for the land, the four fixed-choice questions on flock start, warmth, ground and experience, the planner says it covers layers, and there is no field for name or phone.
-Acceptance-oracle: A client with no session gets the form in English and in Swahili; its fields are exactly those listed (length, width, unit choice of metres or feet, county, budget band, target number of layers, water source, power, flock start, warmth of the area, ground, and experience with chickens, each with exactly the choices listed); there is no bird-type or free-text field; the page states it covers layers only; a length, width or target number of layers outside the range the checked rules give, or a target number of layers that is not a whole number, is refused with the FR-009 message.
+Acceptance-oracle: A client with no session gets the form in English and in Swahili; its fields are exactly those listed (length, width, unit choice of metres or feet, county, budget band, target number of layers, water source, power, flock start, warmth of the area, ground, and experience with chickens, each with exactly the choices listed, so the budget band offers only "KES 200,000 to 500,000" and "over KES 500,000" and no "under KES 200,000"); there is no bird-type or free-text field; the page states it covers layers only; a length, width or target number of layers outside the range the checked rules give, or a target number of layers that is not a whole number, is refused with the FR-009 message.
 Assumptions: Farmers can reach and use a web page on a phone with internet (A-001, open, validation owner product-owner); the platform today is SMS-first.
 Dependencies: none
 Open-questions: none

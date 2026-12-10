@@ -503,31 +503,41 @@ have 10.1 and 10.2 run again after the cut-off. **Do not repeat that mistake.**
 If the old key is removed early, stop, tell the lead, and complete the swap
 after the cut-off; do not run the inventory until the new key exists.
 
+Before this step, write down the **run end** and **cut-off** from Part B (run
+end + 600). The lead sends the two boxes below with `CUTOFF` replaced by the
+cut-off number. **Do not paste them with the word `CUTOFF` still in them**
+(they refuse to run in that case). **Each box checks the gate itself** and
+refuses to run before the cut-off.
+
 This is the only file change in the sitting. It prints metadata only; the key's
 contents are never printed.
 
 ```
-rm -f /root/.nakuru-mark-hmac; test -e /root/.nakuru-mark-hmac && echo "still there" || echo "old key gone"
+CUT=CUTOFF; NOW=$(date +%s); case "$CUT" in ''|*[!0-9]*) echo "STOP: CUTOFF has not been replaced with the cut-off number; do not remove the key";; *) if [ "$NOW" -lt "$CUT" ]; then echo "STOP: the cut-off ($CUT) has not passed (now $NOW); do not remove the key"; else rm -f /root/.nakuru-mark-hmac; test -e /root/.nakuru-mark-hmac && echo "still there" || echo "old key gone"; fi;; esac
 ```
 
-**What you should see:** `old key gone` (the previous run's key is gone).
+**What you should see:** `old key gone` (the previous run's key is gone). If
+the box prints `STOP: …`, **do not remove or create anything**: wait, tell the
+lead, and run the box again only after the cut-off (or after the lead replaces
+`CUTOFF`).
 
-Then make the new key:
+Then make the new key (run this only after the box above printed `old key gone`):
 
 ```
-umask 077; head -c 32 /dev/urandom | od -An -tx1 | tr -d ' \n' > /root/.nakuru-mark-hmac; chmod 600 /root/.nakuru-mark-hmac; stat -c '%n | %s bytes | mode %a | owner %U | changed %y' /root/.nakuru-mark-hmac
+CUT=CUTOFF; NOW=$(date +%s); case "$CUT" in ''|*[!0-9]*) echo "STOP: CUTOFF has not been replaced with the cut-off number; do not make the new key";; *) if [ "$NOW" -lt "$CUT" ]; then echo "STOP: the cut-off ($CUT) has not passed (now $NOW); do not make the new key"; elif [ -e /root/.nakuru-mark-hmac ]; then echo "STOP: the old key is still there; do not make a new one"; else umask 077; head -c 32 /dev/urandom | od -An -tx1 | tr -d ' \n' > /root/.nakuru-mark-hmac; chmod 600 /root/.nakuru-mark-hmac; stat -c '%n | %s bytes | mode %a | owner %U | changed %y' /root/.nakuru-mark-hmac; fi;; esac
 ```
 
 **What you should see:** `/root/.nakuru-mark-hmac | 64 bytes | mode 600 |
 owner root | changed …` (the time is now, on 2026-12-11 Nairobi / late
-2026-12-10 or 2026-12-11 UTC).
+2026-12-10 or 2026-12-11 UTC). If the box prints `STOP`, do not run it again
+until the lead says so.
 
 **Paste back:** `old key gone` and the `stat` line. **Never** run `cat` on the
 key and never paste its contents.
 
-**Stop (S9):** if the old-key line says `still there`, or the new file is not
-64 bytes / mode 600 / owner root, stop and tell the lead. Do not retry with
-another flag.
+**Stop (S9):** if the old-key line says `still there`, the new-key box prints
+`STOP`, or the new file is not 64 bytes / mode 600 / owner root, stop and tell
+the lead. Do not retry with another flag.
 
 ## Step 11. Record the run end and the cut-off
 
@@ -1287,11 +1297,12 @@ The day-0 run started at the **run start** the lead's box printed (recorded in
 step 14), and the cut-off is the time recorded in step 11.
 
 **Stop (S4):** if Backups are **On**, or any snapshot was made **in the
-run-to-cut-off window**, or any snapshot is **older than 7 days** (created
-before 2026-12-04), **stop** and tell the lead. Do not delete or reclassify
-anything. If the lead says to delete a snapshot made in the window (as the owner
-decided on 2026-12-08), use the Delete button and record the deletion; otherwise
-stop.
+run-to-cut-off window**, or any snapshot is **older than 7 days at the sitting**
+(late on 2026-12-10 UTC that is created before 2026-12-03; after midnight UTC on
+2026-12-11, before 2026-12-04; report the created dates and the lead decides),
+**stop** and tell the lead. Do not delete or reclassify anything. If the lead
+says to delete a snapshot made in the window (as the owner decided on
+2026-12-08), use the Delete button and record the deletion; otherwise stop.
 
 ## Step 17. Tell the lead the sitting is done
 

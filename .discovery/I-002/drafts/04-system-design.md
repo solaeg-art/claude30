@@ -1,12 +1,14 @@
 # System design
 
-> Author: system designer. Design pass 007 for I-002 (Gate 4): the design
+> Author: system designer. Design pass 008 for I-002 (Gate 4): the design
 > approved as v002, the limited rework of ADR-015 after execution stop S4
 > on TASK-009 (2026-12-07), the reworks after design reviews 003
 > (`reviews/design-003.md`, F-019 to F-026) and 004 (`reviews/design-004.md`,
-> F-027, F-028), and the FR-001 and FR-009 rework after the third Gate 2
-> reopen (2026-12-10; ADR-016); closure by number under "Notes for the
-> lead". Follows the approved requirements v014
+> F-027, F-028), the FR-001 and FR-009 rework after the third Gate 2
+> reopen (2026-12-10; ADR-016, DEC-018 Option B), and the rework after
+> design reviews 005 (F-029 to F-031), 006 (F-032 to F-036) and 007
+> (`reviews/design-007.md`, F-037 to F-046); closure by number under
+> "Notes for the lead". Follows the approved requirements v014
 > (sha256:0560ac34ce213424c23301fe14e88e0fa2f816980c39e395aa4d886d71038cc2)
 > and the decided records DEC-002, DEC-003, DEC-006, DEC-007, DEC-008,
 > DEC-010, DEC-011, DEC-012, DEC-014, DEC-015, DEC-016 and DEC-017 (all
@@ -31,7 +33,8 @@
 > edits to shared files (ADR-015). Diagrams: mermaid. ADRs are in `adr/`
 > beside this file.
 > No production host is chosen yet (platform LP-1, SRC-034); the design states what
-> any host must provide.
+> any host must provide, including the tablet console H-CONSOLE
+> ("Operational ownership").
 >
 > Names: **planner pages** are the new public pages; **planner database**
 > is the separate store for plans (DEC-003); **platform database** is the
@@ -71,7 +74,11 @@ Harm reports: when you record one, new plans and final designs stop;
 farmers can still read their plans. Any plan that was being written at
 that moment is kept back. When the rule checker reports, you record what
 he found. If a rule was wrong, you cannot resume until a corrected,
-re-checked table is in place, which needs a release by the building team.
+re-checked table is in place: a building-team session prepares the
+release and you put it live. If the corrected table changes a limit that
+farmers are shown, the checker also re-checks the short list of limits
+(DEC-018); if it changes none, his written check says so and no second
+file is needed.
 After you resume, kept-back plans are shown if their rules did not change,
 or made again if they did; plans already shown that used a wrong rule
 carry a notice and are made again when the farmer next opens them. When
@@ -80,12 +87,19 @@ must never be shown; the pause ends only when that is finished.
 
 Answers that do not fit: as you chose in DEC-018, a separate checker with
 its own short list of limits tells the farmer which answers do not fit,
-and the existing planner code is not touched. The vet signs that list
-together with the tables, and the build and the live website both refuse
-to run if the list and the tables ever disagree. The tables still decide
-whether a plan is made. If the two ever disagree on a farmer's answers, he
-still gets a line naming the land or his answers, the event is counted and
-you are alerted. He sees one line for each answer to
+and the existing planner code is not touched. The vet signs that list.
+Each build, and each start of the live website, compares the list with the
+tables: it tries every choice a farmer can make, and several land shapes
+near each limit, with the real planner, and recomputes each number. If
+the list fails that comparison, only new plans stop (the form shows the
+busy message and you get an SMS and email); farmers can still open,
+confirm and read their plans. These checks prove the list for every
+choice and for land sizes on a fine grid, not for every possible number,
+so on each refusal the planner also asks the real planner, one answer at
+a time, which answers it refuses. The farmer is told exactly those
+answers, each with a range the real planner has just accepted, and if
+the list and the planner disagree you get an SMS and email. The tables
+still decide whether a plan is made. He sees one line for each answer to
 change, with the allowed range in his own unit (feet rounded so the shown
 number is always accepted), in English or Swahili, built only from
 wordings you approve; his own number is never written back, nothing is
@@ -128,7 +142,7 @@ listed in `05-data-and-risk.md`.
 | Q-082: "only komy can log in to the live server and do repair steps; he can act the same day" (receipt user-turn:2026-12-01/Q-082 only me, same day, Q-083 a) | "Operational ownership" (komy performs every production step, same day, guided by a building-team session), "Rollback", 05 "Backup, restore and recovery", "Failure modes", RISK-014, RISK-210, RISK-213 |
 | Q-083 a: "the planner's records in the main database (cost entries, harm-pause records, findings, rate changes) are kept 3 years, like the platform's event log" (same receipt) | 05 "Retention, residency and deletion" (deleted by the daily planner job after 3 years), "Capacity" |
 | Q-111 to Q-114 (requirements v014, approved 2026-12-10, receipt user-turn:2026-12-10-approve-i002-req-v014): heading line, one line per wrong answer with the allowed range in the farmer's unit and his number not repeated (Q-111); "under KES 200,000" removed from the form (Q-112); "Budget: choose one of the listed budgets." for an old value (Q-113); the land-size line (Q-114); review 014 F-051 to F-053 accepted with the approval; DEC-018 Option B (komy, architect, user-turn:2026-12-10-dec018-option-b): a separate validator with its own signed copy of the limits, the engine untouched | ADR-016, ADR-003; flow 2a; "Integrations and public contracts" (wording list); 05 "Lineage and quality", RISK-215, VER-212 |
-| Q-107 a: on phones up to 420 pixels, while the "Farm planner" link shows, the brand name and top links are slightly smaller, nothing hidden (receipt user-turn:2026-12-07/Slightly smaller text (Recommended)); widened to phones up to 479 pixels by komy's "Fix it first" (user-turn 2026-12-07, E-7) after the 421-to-479 overflow (E-6) | ADR-015, "Order of edits to shared files", VER-211 |
+| Q-107 a: on phones up to 420 pixels, while the "Farm planner" link shows, the brand name and top links are slightly smaller, nothing hidden (receipt user-turn:2026-12-07/Slightly smaller text (Recommended)); widened to phones up to 479.98 pixels by komy's "Fix it first" (receipt user-turn:2026-12-07/Fix it first, E-7; confirmed in his design v006 approval, user-turn:2026-12-07/Yes, approve v006 (Recommended)) after the front-page overflow measured from 421 to 471 pixels (E-6, corrected in T-020.md) | ADR-015, "Order of edits to shared files", VER-211 |
 
 ## Requirement trace
 Every approved requirement and requirement-stage risk, with the design
@@ -155,7 +169,7 @@ are design-stage checks defined in `05-data-and-risk.md`.
 | FR-006 deletion | Hourly deletion job in the planner database, releasing set-asides (DEC-017); runs whatever the production switch state; a request still running for a deleted plan settles its money and discards its result | ADR-002, ADR-007, ADR-014 | VER-006, VER-019, VER-204, VER-206 |
 | FR-007 only allowed fields to Claude | Request builder takes only the named inputs and rule outputs, also for remakes | ADR-006 | VER-007 |
 | FR-008 exact cap, set-asides, releases, re-valuation, remakes | "Money rules" and flows 2, 4, 11, 13, 14, 16, 17 (DEC-017); recovery of stopped attempts; set-asides re-sized when the money settings change | ADR-007 | VER-008, VER-206, VER-207, VER-210 |
-| FR-009 plain message naming each answer that does not fit | A separate validator reads its own signed copy of the answer limits (DEC-018 Option B) and lists each answer that does not fit, (a) to (e); the untouched engine still decides whether a plan is made; the page writes the heading line and one line per answer, in fixed order, from approved wording entries filled only with numbers from the copy (feet: smallest up, largest down, one decimal; land sides up); old budget value gets the budget-choice line; if the engine refuses where the validator found no matching answer, the general land or answers line is shown (never the heading alone), counted and alerted; all before the token is claimed, so no AI request; build and startup refuse a copy that disagrees with the engine's tables, including the smallest land for each ground answer | ADR-016, ADR-003, DEC-018 | VER-009, VER-212 |
+| FR-009 plain message naming each answer that does not fit | A separate validator reads its own signed copy of the answer limits (DEC-018 Option B); the untouched engine runs once and decides whether a plan is made, and is asked one answer at a time which answers it refuses; the page writes the heading line and one line per answer the engine refuses, in fixed order, from approved wording entries filled only with numbers from the copy, or recomputed from the loaded tables, that the engine has just accepted (feet: smallest up, largest down, one decimal; land sides up); an off-list budget value is always refused with the budget-choice line; all before the token is claimed, so no AI request; build and startup drift checks sweep every fixed-choice value and land shapes near each limit and close new submits only when they fail. FR-009 exception, only on drift the checks did not catch and stated in RISK-215: a line may name its answer without a range when neither the copy's nor the recomputed range is accepted by the engine; every disagreement is counted and alerted to komy | ADR-016, ADR-003, DEC-018 | VER-009, VER-212 |
 | FR-010 monthly count of final designs | Daily counter rows in the platform database (I-001 ADR-003 pattern); each plan's first final design counted once, at the moment it is produced (stored shown or held), in that moment's EAT month | ADR-002, ADR-012 | VER-018, VER-208 |
 | FR-011 notice before submit | Notice block on the form from the approved catalogue; Anthropic sentence chosen by the recorded arrangement | ADR-008 | VER-020 |
 | FR-012 counts and alerts | Outcome counters including remakes; alerts (a), (b), (c); short-failure list exactly as FR-012, everything else lasting | ADR-006 | VER-021 |
@@ -187,8 +201,10 @@ the exchange rate and resumes after a harm pause); programs that fetch
 links (chat-app previews, robots). External systems: Anthropic's Claude API
 (outside Kenya, the only AI service, CON-003); the existing alert channels
 (email and the SMS outbox to komy's own number, unchanged); the hosting
-company (not chosen, LP-1, SRC-034); the building team, which releases corrected
-rule tables after the checkers' re-checks (FR-017). The boundary is the
+company (not chosen, LP-1, SRC-034); the building team (AI sessions with
+no production access and no alert channel), which prepares releases, for
+example corrected rule tables after the checkers' re-checks (FR-017), that
+komy puts live (Q-082). The boundary is the
 existing platform: one website, one image, the existing web and worker
 processes (DEC-002), plus one new data store, the planner database
 (DEC-003).
@@ -212,7 +228,8 @@ flowchart LR
   end
   PP -->|allowed fields and rule numbers only, planner workspace key| A[Anthropic Claude API, outside Kenya]
   P -.->|existing alert: email and SMS, counts only| KM[komy]
-  BT[Building team] -->|release with re-checked, signed tables| P
+  BT[Building team, no production access] -->|prepares a release with re-checked, signed tables| KM
+  KM -->|puts the release live from the tablet| P
   H[Hosting company in Kenya - not chosen] --- P
 ```
 
@@ -249,9 +266,9 @@ order, SMS-content or privacy-rights module (DEC-002 risk treatment).
 | Rule tables and sign-off records | Plain tables kept with the code; each table has a version number and fingerprint and belongs to the LP-P1 or LP-P2 list; each sign-off record names table, version, fingerprint, checker capacity, check date, written check reference and komy's approval date (ADR-003) | product-owner approves; building team files | Every change is a new version and a new sign-off (Q-030, Q-075, FR-017) |
 | Answer-limits copy (ADR-016, DEC-018 Option B) | One file in the same table format, in its own folder beside the engine's rule tables and outside the folder the engine's loader reads; holds the length, width and layers ranges as shown, the smallest land for each ground answer (longer by shorter), and the lowest offered band key, in metres, plus the name, version and fingerprint of each engine table it was checked against; on the LP-P1 list, signed off like a rule table | product-owner approves; the vet or livestock officer checks; building team files | A new version with every new version of the ranges table, `sketch_sizes`, `placement` or `house`, re-checked and approved with them; build and startup refuse it when it disagrees with the loaded tables |
 | Word lists of the check | Medicine, vaccine product, dose, diagnosis, structural, siting-distance and warmth-method lists as data files, signed off like rule tables; the money-path pattern reused by reference (ADR-004) | risk-owner approves; vet reviews medicine and dose lists (LP-P5) | Same as rule tables |
-| The wording list (Q-070) | One English and Swahili catalogue of the planner's other fixed wordings: busy, monthly pause, harm-pause new-plan and confirm messages, daily-limit message, expired page, the notice "used a rule since corrected", the notice "made under corrected rules", buttons and labels; FR-009's heading line and its lines for length, width and land size (each in a metres and a feet form), budget choice, budget band and layers, with named number or band slots only, the general land line and general answers line without numbers (shown when the engine refuses an answer the validator did not name), and the "form could not be read" message (ADR-016); the general "inputs do not fit" message and the "under KES 200,000" label are removed; its fingerprint carries komy's approval record. The warning, the privacy notice and the county note stay with the translator and lawyer (LP-P3, LP-P4) | product-owner approves | A changed entry is a new fingerprint and a new approval |
+| The wording list (Q-070) | One English and Swahili catalogue of the planner's other fixed wordings: busy, monthly pause, harm-pause new-plan and confirm messages, daily-limit message, expired page, the notice "used a rule since corrected", the notice "made under corrected rules", buttons and labels; FR-009's heading line and its lines for length, width and land size (each in a metres and a feet form), budget choice, budget band and layers, with named number or band slots only, one "no range" line per answer (length, width, land, budget band, layers) naming it without numbers, used only on drift the checks missed, and the "form could not be read" message (ADR-016); the general "inputs do not fit" message and the "under KES 200,000" label are removed; its fingerprint carries komy's approval record. The warning, the privacy notice and the county note stay with the translator and lawyer (LP-P3, LP-P4) | product-owner approves | A changed entry is a new fingerprint and a new approval |
 | Inventory exception | A component outside Kenya passes only if it names an exception id found in the code-held exception list, which cites the lawyer-checked record; shown as "allowed by exception" (ADR-010) | data-owner | List changes need a release |
-| Alerts | `alerts.send(kind, message)` with counts only; kinds for alerts (a), (b), (c), harm pause recorded, resume refused, resume not finished, a missing exchange rate, the visitor address missing from the front door, a stopped job (heartbeat), and "refusal disagreement" (the FR-009 validator and the engine disagreed on a submit, ADR-016) | Building team | Existing function unchanged |
+| Alerts | `alerts.send(kind, message)` with counts only; kinds for alerts (a), (b), (c), harm pause recorded, resume refused, resume not finished, a missing exchange rate, the visitor address missing from the front door, a stopped job (heartbeat), and "refusal disagreement" (the FR-009 validator and the engine disagreed on a submit, ADR-016), and "limits list check failed" (the answer-limits copy failed its sign-off or drift check, so new submits are closed); every kind reaches komy only, by email and the SMS outbox to his own number; the building team has no alert channel | Building team builds; komy receives | Existing function unchanged |
 | Visitor address from the front door (ADR-013) | The planner reads the visitor's address from the rightmost entry of `X-Forwarded-For` only when the connection comes from a configured trusted front-door address (production and the hosted test copy: the Caddy container on the private compose network); otherwise it uses the connection's own address. The Caddyfile at caa931d8 is a bare `reverse_proxy web:8000` with no `trusted_proxies` (SRC-053), and Caddy 2's `reverse_proxy` by default sets or augments `X-Forwarded-For` and ignores incoming `X-Forwarded-*` values to prevent spoofing (SRC-056); no platform code reads `X-Forwarded-For` today (SRC-054). The rightmost-entry rule is correct whether Caddy replaces or appends. The Caddy file is not changed. Scope gap: SRC-053's Caddyfile and compose file are for the hosted test copy; the repository holds no production front-door file, so this rule is established only for the hosted test copy and is re-checked on the production front door when the production host is chosen (SPIKE-006, VER-203) | Building team; the host's front door at LP-1 if production does not use Caddy | A different front door at LP-1 names its header and trusted address in the same setting and reruns VER-203 |
 | Money settings (ADR-007) | The model, the price per word-piece read and written, and the prompt and reply limits of each step, together with their fingerprint; the platform database records the fingerprint in force; a release that changes it carries the re-sizing step of flow 17 | Building team; sponsor's cap | A change is a release with the re-sizing step; refused while re-sized amounts would not fit |
 
@@ -335,10 +352,26 @@ schema owner (existing step).
   of the two allowed or its notice sentence is not approved; if the
   configured model is a Covered Model; or if the planner database server
   reports its recovery archive on (`archive_mode`). Disk snapshots cannot
-  be seen from inside and are inspected under VER-019 (VER-204).
+  be seen from inside and are inspected under VER-019 (VER-204). The FR-009
+  answer-limits copy's checks (its sign-off and the drift checks, ADR-016
+  (8)) are not among these: when they fail, the planner still starts and
+  only new submits are closed (the form and the submit address show the
+  busy message, counted as turned away, no request). Plan links, "Open my
+  plan", "Open for help", confirm, final designs, remakes, "Delete my plan
+  now", komy's page and the jobs all keep working, because none of them
+  reads the copy. komy gets an alert by SMS and email at startup and at
+  most once a day while it lasts.
 - **Releasing a corrected table during a harm pause.** A corrected table
-  is an ordinary release: new version file, the checker's sign-off and
-  komy's approval filed with it, startup check passes. The release does not
+  is an ordinary release that a building-team session prepares and komy
+  puts live: new version file, the checker's sign-off and komy's approval
+  filed with it, startup check passes. If the table is the ranges table,
+  `sketch_sizes`, `placement` or `house`, the FR-009 copy is handled in the
+  same release. If the drift checks show that none of its numbers changes,
+  the checker's written check for the table states that the copy (by
+  version) is unaffected, and the copy is kept with no second file or
+  sign-off. If a number changes, a new copy version is checked by the same
+  checker and approved by komy with the table (ADR-016 (3)). Even if the
+  copy is late or wrong, only new submits stay closed. The release does not
   end the pause; only komy's resume does (flow 9).
 
 ```mermaid
@@ -461,8 +494,18 @@ flowchart TB
   most-cost) and open set-asides older than 2 hours whose reference no live
   plan holds (a lost planner database, a crash between deleting a plan and
   releasing its set-aside), and every open set-aside whose live plan has its
-  final design shown (a crash between showing and releasing, F-026). It
-  then deletes ledger entries that were
+  final design shown (a crash between showing and releasing, F-026). A
+  set-aside counts as orphaned only when the planner database answers and
+  holds no live plan with its reference. While the planner database cannot
+  be reached (down, or lost and not yet recreated), the tidy-up releases no
+  set-aside at all and records the failed reach in its run row; holds
+  older than the time budget plus 10 minutes are still released, because
+  they need no planner-database read. So a temporary outage never takes a
+  waiting farmer's set-aside away (FR-008). After a lost planner database
+  is recreated empty, the lost plans' set-asides are released by the first
+  hourly run at which they are older than 2 hours, so within about 3
+  hours after the recreation (design-005 F-031, design-006 F-034,
+  design-007 F-044). It then deletes ledger entries that were
   released before the run, so a released entry lives in the live database
   for at most about an hour (backups keep it up to 30 days, 05 "Retention,
   residency and deletion").
@@ -476,7 +519,9 @@ flowchart TB
    block above the submit button (FR-011), and a hidden fresh 256-bit form
    token that becomes the plan link's secret. Nothing is stored. If a harm
    pause or the monthly cap is in force, the form shows the matching fixed
-   message from the wording list instead of the submit button.
+   message from the wording list instead of the submit button; while the
+   FR-009 answer-limits copy fails its sign-off or drift check, it shows
+   the busy message instead (ADR-016 (8)).
 2. **Submit and preliminary plan.** POST to the fixed submit address with
    the fields and the form token.
    a. Validate fields (FR-001, FR-009; ADR-016), before anything is stored,
@@ -484,33 +529,53 @@ flowchart TB
       call and no plan. (i) A missing form token, or a fixed-choice answer
       other than the budget band that is not on its list (which the form
       cannot send), gets the fixed "form could not be read" message, never
-      the heading line alone. (ii) Otherwise the separate validator
-      (DEC-018 Option B) reads only its signed answer-limits copy and lists
-      each answer that does not fit: (a) length or width unreadable, or
-      outside its range as shown (the range taken together with the
-      smallest house), by label; (b) and (c) layers unreadable, not whole,
-      or outside its range; (d) only when length and width both fit, the
-      land: its longer side below the copy's longer side for the ground
-      answer, or its shorter side below the copy's shorter side; (e) a
-      budget value not offered (budget-choice line) or an offered band
-      below the copy's lowest band (budget-band line). (iii) Then the
-      unchanged engine computes the plan's numbers, as at 8c5f960, still
-      before the token is claimed; it alone decides whether a plan is made.
-      If both refuse, the page shows the heading line and the validator's
-      lines in the order length, width, land, budget, layers, each from its
-      approved wording entry in the page's language, its slots filled only
-      from the copy's numbers (feet: smallest rounded up, largest rounded
-      down, one decimal; land sides rounded up) or the band's approved
-      label. If the engine refuses where the validator named no matching
-      answer (the validator found everything fits; or a land refusal with
-      no land line; or a range refusal with only a land line), the general
-      land line or the general answers line is shown or added, never the
-      heading line alone, and one "validator and engine disagree" is
-      counted and alerted (at most once a day). If the validator refuses
-      but the engine would plan, the plan goes ahead and the disagreement
-      is counted and alerted. Every refusal counts one invalid input and
-      stores nothing else. A table gap in the engine keeps the neutral
-      "not planned" message, uncounted.
+      the heading line alone. While the answer-limits copy is failing its
+      sign-off or drift checks, every submit gets the busy message here,
+      counted as turned away (ADR-016 (8)). (ii) A budget value that is not
+      one of the form's offered choices (the removed "under KES 200,000",
+      or any other) is refused here by the form list itself, whatever the
+      copy or the engine say: the message always carries the budget-choice
+      line, and the other answers are still checked below, so each other
+      wrong answer gets its line too (FR-009, Q-113; design-007 F-039).
+      (iii) The separate validator (DEC-018 Option B) reads only its signed
+      answer-limits copy and lists the answers it finds do not fit: (a)
+      length or width unreadable, or outside its range as shown (the range
+      taken together with the smallest house), by label; (b) and (c) layers
+      unreadable, not whole, or outside its range; (d) only when length and
+      width both fit, the land: its longer side below the copy's longer
+      side for the ground answer, or its shorter side below the copy's
+      shorter side; (e) an offered band below the copy's lowest band. (iv)
+      The unchanged engine then runs once, here, before the token is
+      claimed: `rule_plan` on the submitted answers. Its result (the plan's
+      numbers, or a refusal, or a table gap) is the only engine run for
+      this submit; step d uses it. When it refuses, or when the validator
+      listed anything, the engine is also asked one answer at a time which
+      answers it refuses (ADR-016 (7)). For length, width, layers and an
+      offered budget band, `inputs_out_of_range` runs with that one answer
+      as submitted and every other answer replaced by the fit set (values
+      the startup check proved the engine accepts, in the farmer's unit).
+      The land counts as refused when `inputs_out_of_range` passes on the
+      submitted answers and `rule_plan` raised `RuleOutOfRange`. (v)
+      Outcome. If the engine made a plan and no off-list budget was sent,
+      the plan goes ahead even if the validator listed answers. Otherwise
+      the page shows the heading line, the budget-choice line if (ii)
+      applied, and one line for each answer the engine refuses, in the
+      order length, width, land, budget, layers. Each line is its approved
+      wording entry in the page's language, with the range from the copy
+      (feet: smallest rounded up, largest rounded down, one decimal; land
+      sides rounded up) when the engine accepts that range's shown
+      limit(s) with the farmer's other answers. Otherwise the range is
+      recomputed from the loaded engine tables by ADR-016 (2)'s definitions
+      and used if the engine accepts it. Only if neither is accepted does
+      the line name the answer without a range (the answer's "no range"
+      entry). An answer the validator listed but the engine accepts gets no
+      line. Any difference between the validator's list and the engine's,
+      or any range taken from the recomputation or left out, adds one to
+      the "validator and engine disagree" count. komy is alerted through
+      the existing alert route (SMS to his number and email), at most once
+      a day. Every refusal counts one invalid input and stores nothing
+      else. A table gap keeps the neutral "not planned" message, uncounted,
+      and creates no plan row.
    b. Claim the token: insert the plan in state "writing" in the planner
       database, with fresh random set-aside and hold references, the
       running attempt set to that hold reference, its start time, and last
@@ -530,8 +595,11 @@ flowchart TB
       per-address limit (this web process's memory shows 5 shown starts
       plus running starts for the address today, DEC-015); concurrency
       limit (4 calls running). These reads are not exact; step e decides.
-   d. Rule engine computes every plan number from the signed-off tables
-      (FR-002, FR-015, FR-016), with each table's version and fingerprint.
+   d. The plan numbers are the result of step a (iv)'s single engine run
+      from the signed-off tables (FR-002, FR-015, FR-016), with each
+      table's version and fingerprint. They are not recomputed, so no
+      refusal or table gap can appear after the token is claimed
+      (design-007 F-041).
    e. The one locked step (DEC-017, "Money rules"): lock the month row;
       re-check the harm pause and the day's overall count, then the money
       check; if any refuses, its message, a "turned away" count, the plan
@@ -604,8 +672,10 @@ flowchart TB
    whose last visit is more than 30 days ago and release their set-asides,
    running request or not (flow 6); clear every stopped attempt (flow 16);
    finish a resume left unfinished (flow 9); then the money tidy-up of
-   "Money rules", including deletion of released ledger entries; record
-   the numbers deleted, cleared and released in the job's run row. Hourly
+   "Money rules", including deletion of released ledger entries, which
+   releases no set-aside as orphaned while the planner database cannot be
+   reached; record the numbers deleted, cleared and released, and any
+   failed reach of the planner database, in the job's run row. Hourly
    runs meet "first daily run, never later than 31 days" with about 23
    hours of margin; the heartbeat alerts after 3 hours without a completed
    run (NFR-003).
@@ -734,9 +804,9 @@ flowchart TB
     stops with its process is cleared by flow 16 the same way. A noticed
     preliminary plan cannot be confirmed until its remake is shown.
 15. **Arrangement change.** If Anthropic grants zero retention in writing
-    (DEC-011), komy repeats LP-P7 (b); the building team releases the
-    approved Q-064 a sentence; the recorded arrangement setting is changed
-    in the same step; the startup check refuses any mismatch (ADR-008).
+    (DEC-011), komy repeats LP-P7 (b); a building-team session prepares
+    the release with the approved Q-064 a sentence and komy puts it live;
+    komy changes the recorded arrangement setting in the same step; the startup check refuses any mismatch (ADR-008).
 16. **Stopped attempts (F-001).** Every request that writes for a plan
     (submit, confirm, remake) first sets the plan's running attempt (its
     hold reference) and its start time under a lock on the plan row. An
@@ -771,8 +841,9 @@ flowchart TB
     the current rate against the cap, and records the new settings'
     fingerprint, all in one transaction. If the total would not fit, it
     changes nothing and the release waits (the running release continues);
-    the building team retries after waiting plans are confirmed or deleted,
-    or after the month changes and the recorded cost starts again at zero.
+    komy, guided by a building-team session, retries the step after
+    waiting plans are confirmed or deleted, or after the month changes and
+    the recorded cost starts again at zero.
     A lower most-cost always fits. komy sees the change and the re-sized
     total on his planner page.
 
@@ -784,12 +855,15 @@ sequenceDiagram
   participant PDB as Planner database
   participant A as Anthropic
   F->>W: POST submit (fields, form token)
-  W->>W: validate fields
+  W->>W: validate fields: form list, FR-009 validator, one rule engine run, per-answer engine asks
+  alt answers do not fit, table gap or form not read
+    W-->>F: FR-009 lines, neutral or fixed message (nothing stored, no call)
+  end
   W->>PDB: claim token: insert plan "writing" with running attempt (unique hash)
   alt token already claimed
     W-->>F: that plan, or busy message
   end
-  W->>W: fast turn-aways (pause, daily limits, concurrency), rule engine
+  W->>W: fast turn-aways (pause, daily limits, concurrency)
   W->>DB: lock month row; re-check pause and day count; money check; hold + set-aside; day start count +1
   alt refused inside the lock
     W->>PDB: delete plan row
@@ -851,13 +925,14 @@ the harm pause in the platform database, not of a plan.
 | Any Claude request | Any other refusal (lasting: the classes below, and every form not in the short list) | Never retried (client library retries off); busy message; counted as "not made"; alert (c) at once on the first of each form, repeated for the same form at most once in 6 hours |
 | Any Claude request | Check withholds the text | No retry; busy message; counted as withheld; alert (a) if the day's share passes 1 in 4 |
 | Submit | Answers that do not fit, a form opened before the band removal, a missing token or a tampered choice | Refused at flow 2a before the token is claimed: FR-009's heading line and one line per answer, the budget-choice line for the removed band, or the "form could not be read" message; one invalid input counted, nothing stored, no call; a resubmit after correcting is a fresh submit with the same token, since nothing was claimed |
-| Submit | The validator's copy and the engine disagree on a farmer's answers (drift that passed the build and startup checks, or an engine refusal reason the copy does not describe) | The engine decides: a refusal names at least the general land or answers line, never the heading alone; an engine "fits" makes the plan; the "validator and engine disagree" count rises and alert "refusal disagreement" goes out at most once a day; the building team corrects the copy or the tables through a re-checked release (ADR-016) |
+| Submit | The validator's copy and the engine disagree on a farmer's answers (drift that passed the build and startup checks, or an engine refusal reason the copy does not describe) | The engine decides, answer by answer: each answer the unchanged engine refuses gets its line, with the copy's range if the engine accepts it, else the range recomputed from the loaded tables if the engine accepts that, else the answer's "no range" line; answers only the validator refused get no line; an engine "fits" makes the plan unless an off-list budget was sent; the "validator and engine disagree" count rises (both refusing on different answers included) and komy gets alert "refusal disagreement" by SMS and email at most once a day; komy opens a building-team session, which prepares the corrected copy or table for the checker's re-check, and komy puts the release live (ADR-016) |
+| Startup | The answer-limits copy is unsigned, or fails a drift check | The planner still starts; only new submits get the busy message (counted as turned away); plan reading, confirm, final designs, remakes, delete and jobs continue; komy is alerted by SMS and email at startup and at most once a day; recovery as the row above (ADR-016 (8)) |
 | Submit | Planner database unavailable | The token cannot be claimed: busy message before any hold or call; error logged without the address; nothing counted as requested |
 | Submit | Platform database unavailable | Existing error page; no call |
 | The one locked step | Many requests at once near the cap, a harm report or a rate change at the same moment | One locked month row serialises every admission and every writer of the pause, the day count, the rate and the ledger, so recorded cost plus open amounts never passes the cap and no request is admitted after a harm report commits (DEC-017; F-002) |
 | The one check | No reply, so the actual cost is unknown | The most-cost is recorded (safe side); the rest of the hold is nil; a preliminary start releases its set-aside |
 | Any attempt (submit, confirm, remake) | Process dies after the plan's running attempt is set (before, during or after the call) | The attempt counts as running for at most 5 minutes; then the next press on the plan or the hourly sweep clears it and returns the plan to its starting state (flow 16): "writing" is deleted and its set-aside released, "confirming" returns to "preliminary", "writing_remake" returns with its remake still due; its hold is released at its most-cost; counted once as "not made" (F-001) |
-| Any attempt | Process dies after the money step and its plan is gone (deleted meanwhile, or the planner database lost) | The hourly tidy-up records the most-cost for holds older than the budget plus 10 minutes and releases them; set-asides with no live plan after 2 hours are released (DEC-017) |
+| Any attempt | Process dies after the money step and its plan is gone (deleted meanwhile, or the planner database lost) | The hourly tidy-up records the most-cost for holds older than the budget plus 10 minutes and releases them; set-asides with no live plan after 2 hours are released (DEC-017), but only when the planner database answers; while it cannot be reached no set-aside is released, and after a lost database is recreated empty the lost plans' set-asides go within about 3 hours of the recreation (F-044) |
 | Any attempt | The request was only slow, not dead, and ends after its attempt was cleared | Its settle finds its hold released and records nothing; its result is discarded, never stored or shown |
 | Delete | "Delete my plan now" or the 30-day deletion while a request for the plan runs | Plan row deleted and set-aside released at once; the running request settles its own hold, gives nothing back to the released set-aside, writes nothing and discards its result; not counted under FR-010 |
 | Confirm or remake | Set-aside plus free room does not cover the attempt (after a failed attempt or a raised rate) | The cap wins: monthly pause message, no request; plan, confirm choice and set-aside stay; retried after the month changes (FR-008) |
@@ -914,7 +989,8 @@ only label the alert:
 | Signal | Tied to | Owner | Alert |
 | --- | --- | --- | --- |
 | Daily and monthly counts: requested (every Claude request, remakes included), withheld, not made (refused or silent), remake attempts, turned away by each daily limit, by concurrency, by harm pause and by the monthly cap, invalid inputs, final designs (each plan once) | FR-010, FR-012, FR-014, FR-018, OUTCOME-001 | komy reads; sponsor reads the target | (a) withheld share over 1 in 4 in an EAT day; (b) not-made share over 1 in 4 in a day; each at most once a day |
-| FR-009 "validator and engine disagree" count (ADR-016) | FR-009, RISK-215 | building team fixes; komy receives | Alert "refusal disagreement" on the first in an EAT day, at most once a day |
+| FR-009 "validator and engine disagree" count (ADR-016) | FR-009, RISK-215 | komy receives (SMS and email, the existing route) and opens a building-team session to prepare the fix | Alert "refusal disagreement" on the first in an EAT day, at most once a day |
+| FR-009 answer-limits copy failing its sign-off or drift check (new submits closed) | FR-009, FR-017, RISK-215 | komy receives (SMS and email) | Alert "limits list check failed" at startup and at most once a day while it lasts |
 | Lasting refusal by form | FR-012 (c), RISK-012 | komy receives; building team fixes the cause | At once on the first, then at most once in 6 hours per form |
 | Month: recorded cost; open holds and set-asides at the current rate; cost entries with the rate used | FR-008, NFR-005, Q-049 | komy | Monthly summary on the 1st with a reminder to check the bill; a warning on the page when open amounts no longer fit after a rate change |
 | Exchange rate age | FR-008 | komy | Daily alert while unset |
@@ -1025,8 +1101,9 @@ the disagreement count and alert, and the build drift test, so no copy
 shows a line without its check. The engine, its loader and its rule tables
 are not changed. A form page opened before that release may still send the
 removed band and gets the budget-choice line. Before launch, the copy is
-checked and signed with the tables (slice 5), and the production startup
-drift check is part of the startup checks. Rollback is the previous
+checked and signed with the tables (slice 5). The production drift check
+runs at startup and daily, and closes only new submits when it fails
+(ADR-016 (8)); it is not one of the switch's startup checks. Rollback is the previous
 release; refusals store nothing, so no data needs undoing.
 
 ## Order of edits to shared files
@@ -1076,8 +1153,8 @@ change no design statement.
 | E-3 | komy's allowance of a small shared-style change | T-020 Decisions log, lead row of 2026-12-07 (owner: "Small shared-style change (Recommended)"); MANIFEST "Invalidations" 2026-12-07T17:52:17Z, from gate 4, by komy, receipt user-turn:2026-12-07/Yes, reopen the design (Recommended), reason "Owner allows one small, limited change to the shared page style file ... so the Planner tab and the Farm planner link fit" | The wide-screen tab fit in `_styles.html` and keeping the tab and link everywhere |
 | E-4 | Q-107 | MANIFEST "Questions" Q-107, answered (a) by komy (product-owner), receipt user-turn:2026-12-07/Slightly smaller text (Recommended) | The narrow-phone front-page fit: brand name and top links slightly smaller, nothing hidden |
 | E-5 | Shared files at the packet's Base-sha | Execution repository, `templates/web/_styles.html`, `templates/web/landing.html`, `templates/web/_nav.html`, `templates/web/base.html` read with `git show` at 7d076b3 (unchanged up to 6e967f8); `_styles.html` last changed by e0fee58 | The existing tab breakpoint (1152), the tab and bottom-bar rules, I-001's 860- and 420-pixel rules, the section-bar line, both menus including `_nav.html`, and that no existing rule selects by child position in the menus or the front-page header |
-| E-6 | T-020 pass 2 width measurement | T-020 execution, branch t-020-task009 at 1b63e92, measured by the lead in Chromium (as reported by the coordinator on 2026-12-07; the lead to record it in `.agent-pipeline/tasks/T-020.md`) | With the switch on and the v005 blocks, front-page scroll width 472 at every window from 421 to 479, "Sign in" extending to 472; fits at 420 and below and at 480 and above; switch off fits everywhere |
-| E-7 | komy's direction on the bound | Owner answer "Fix it first", user-turn 2026-12-07, with the Gate 4 reopen invalidating design v005 (MANIFEST "Invalidations") | The narrow-phone block's bound moves from 420 to 479 pixels; I-001's 420-pixel rule unchanged |
+| E-6 | T-020 pass 2 width measurement | Recorded in `.agent-pipeline/tasks/T-020.md`, decision-log rows dated 2026-12-07 (lead, owner decision: "scroll width 472 at every width 421-479 px ... fits at 420 and below and 480 and above; switch off fits everywhere"; and the lead's correction row: "472 px wide at every sampled width from 421 to 470 px (samples 421, 428, 430, 440, 450, 460, 470) and fits at 480 ... the overflow range is 421-471 px, not 421-479"); branch t-020-task009 at 1b63e92, Chromium | With the switch on and the v005 blocks, front-page scroll width 472 at every sampled window from 421 to 470, so windows 421 to 471 overflow; fits at 420 and below and at 480; switch off fits everywhere. The 479.98-pixel bound covers the corrected range with margin, and VER-211 checks 472 and 479 explicitly |
+| E-7 | komy's direction on the bound | MANIFEST "Invalidations" row 2026-12-07T22:57:12Z, Human komy, receipt user-turn:2026-12-07/Fix it first, which answered the question "fix the 421 to 479 px front-page overflow before finishing TASK-009, or finish first?" with the stated consequence "the narrow-phone fit bound must change from 420 to 479 px"; confirmed by komy's approval of design v006 as architect (MANIFEST "Approvals", 2026-12-07T23:01:12Z, receipt user-turn:2026-12-07/Yes, approve v006 (Recommended): "the narrow-phone fit rule now applies up to 479.98 px (Q-107 a widened by komy)") | The narrow-phone block's bound moves from 420 to 479.98 pixels; I-001's 420-pixel rule unchanged |
 
 ## Rollback
 Code: redeploy the previous image; new tables stay unused; turning the
@@ -1164,12 +1241,29 @@ the same EAT day as the alert or decision, and the planner fails closed
 until it is done. The earlier assumed times (1 hour, 4 hours, 2 working
 days) are replaced by "same day"; none of them is assured (RISK-213).
 
+**Host requirement H-CONSOLE (design-005 F-029, design-006 F-032,
+design-007 F-042).** Any production host, and the database servers it
+runs, must provide a browser-based console that works on komy's Android
+tablet with no other device. It must give schema-owner access to both the
+platform database server and the planner database server, a way to change
+the production environment settings (the planner switch among them) and
+restart the web process, and a way to read `archive_mode` and the host's
+snapshot and backup settings. It is checked when the host is chosen (LP-1),
+as part of SPIKE-006; a host without it is not used for the planner. The
+way of working is rehearsed by VER-213: komy performs the switch-off and
+the recreate of an empty planner database from his tablet on the hosted
+test copy, guided by a building-team session, and repeats both on the
+production host once chosen, before launch. Until VER-213 passes, RISK-213
+says the treatment is not rehearsed.
+
 | Production step | Needs | Performed by | Response (Q-082) |
 | --- | --- | --- | --- |
 | Turn the production switch off (first rollback step) | Production environment setting | komy, guided by a building-team session | same day as the alert or decision |
 | Recreate an empty planner database (RISK-014) | Host console, database server, schema-owner command | komy, guided by a building-team session | same day (planner shows the busy message meanwhile; the rest of the platform is unaffected) |
 | Platform restore planner steps 1 to 6 above | Host console, schema-owner commands, Anthropic Console, back office | komy for every step; steps 1, 2 and 4 guided by a building-team session | same day, within the platform's 12-hour RTO where the platform's runbook sets it; the planner stays closed until step 6 |
-| Release a corrected rule table during a harm pause (RISK-210) | Release path to production | komy, with a building-team session preparing the release | same day as the checker's written re-check and komy's approval |
+| Release a corrected rule table during a harm pause (RISK-210) | Release path to production | a building-team session prepares the release (with the FR-009 copy unchanged if the drift checks show its numbers unaffected and the checker's written check says so, or a new copy version checked and approved with the table, ADR-016 (3)); komy puts it live | same day as the checker's written re-check and komy's approval; a late or wrong copy closes only new submits |
+| Act on a "refusal disagreement" or "limits list check failed" alert (ADR-016) | komy's alert; release path | komy opens a building-team session, which prepares the corrected copy or table for the checker's re-check; komy puts the release live | same day as the checker's re-check; meanwhile refusals still name each answer the engine refuses (disagreement) or new submits stay closed (failed check) |
+| Correct a stopped deletion job (NFR-003) | Worker process, host console | komy, guided by a building-team session | same day as the heartbeat alert |
 | Run the money-settings re-sizing step (flow 17) | Release path, schema-owner command | komy, guided, as part of the release | with the release |
 | Inspect `archive_mode` and host snapshots (VER-019, SPIKE-006) | Host console, database server | komy, guided; komy as data-owner reads the record | before launch, and after any host change |
 | Finish an unfinished resume | komy's planner page | komy (the hourly job also retries) | same day as the alert |
@@ -1240,7 +1334,7 @@ Exit cost: the reader sits behind one function.
 | SPIKE-004 Web process under threads (3 hours) | The building team's first job (Q-072 a), replacing DEC-012's "before Gate 4 approval" | Before slice 1; stop-and-return condition | ADR-006, VER-202 | Building stops; back to planning: DEC-012's fallback (a new service) changes the deploy-files test, which Q-063 excluded, so a new sponsor answer is needed |
 | SPIKE-003 Cost and time per request (3 hours) | When komy's Anthropic organization exists; made-up inputs, spike key, non-Covered models | Before Gate 5 sizes slice 3 | Most-costs, backstop value, time budget, model choice (ADR-006, ADR-007) | Most-costs change; daily limits stay as komy set them; the step-10 arithmetic is redone for komy |
 | SPIKE-005 Plan addresses in logs (2 hours) | On the hosted test copy in slice 1 | Slice 1 acceptance | ADR-005, VER-201 | Add the missing redaction or response rule before slice 1 is accepted |
-| SPIKE-006 Host snapshots, the planner database and the production front door (2 hours plus 1 hour) | Once the production host is chosen (LP-1, SRC-034) | Before the production planner database is created; part of VER-019 and VER-203 | ADR-002, ADR-013 | Another Kenyan host for the planner database, or back to DEC-003; if the production front door does not set the visitor address in a header the planner can trust from a fixed front-door address (SRC-053 covers only the hosted test copy), the trusted address and header are configured for it and VER-203's distinct-address and forged-header checks are rerun on production before launch, or the per-address rule returns to planning |
+| SPIKE-006 Host snapshots, the planner database, the production front door and the tablet console (2 hours plus 1 hour plus 1 hour) | Once the production host is chosen (LP-1, SRC-034) | Before the production planner database is created; part of VER-019, VER-203 and VER-213 | ADR-002, ADR-013, "Operational ownership" (H-CONSOLE) | Another Kenyan host for the planner database, or back to DEC-003; a host without H-CONSOLE is not used for the planner; if the production front door does not set the visitor address in a header the planner can trust from a fixed front-door address (SRC-053 covers only the hosted test copy), the trusted address and header are configured for it and VER-203's distinct-address and forged-header checks are rerun on production before launch, or the per-address rule returns to planning |
 
 ## Delegated to implementation
 Delegated by the architect capacity (komy) through DEC-002 and DEC-012,
@@ -1298,9 +1392,11 @@ MANIFEST.md:
   (Recommended)" (user-turn:2026-12-07/Slightly smaller text
   (Recommended)): on phones up to 420 pixels, while the "Farm planner" link
   shows, the brand name and the top links are drawn a little smaller and
-  nothing is hidden. komy later widened the bound to 479 pixels ("Fix it
-  first", user-turn 2026-12-07, E-7) after T-020 pass 2 measured the
-  front page overflowing from 421 to 479 pixels (E-6). ADR-015 carries it
+  nothing is hidden. komy later widened the bound to 479.98 pixels ("Fix
+  it first", receipt user-turn:2026-12-07/Fix it first, E-7, confirmed in
+  his design v006 approval) after T-020 pass 2 measured the front page
+  overflowing from 421 to 471 pixels (E-6, as corrected in T-020.md; first
+  reported as 421 to 479). ADR-015 carries it
   with its limits (one `@media (max-width:479.98px)` block of added lines
   in `landing.html` only, separate from I-001's 420-pixel rule,
   text not below .8rem, section-bar gap not below .5rem) and VER-211's
@@ -1345,15 +1441,35 @@ MANIFEST.md:
   Consequences, RISK-215 and VER-212 (4 by 20 case recorded).
 - **Readings for the lead.** (1) The "form could not be read" refusal
   still counts one invalid input, as the general message did at 8c5f960.
-  (2) When the validator refuses but the engine would plan, the design
-  lets the plan go ahead, because the engine's tables are the signed rules
-  and the copy only words refusals; the case is counted and alerted. If
-  komy would rather refuse in that case, it is a small change to ADR-016
-  (7)(iii). (3) An `Infinity` or `NaN` entry is "unreadable" (clause (c)),
-  as `engine._decimal` already treats it. (4) The extra re-check work: the
-  vet or livestock officer checks one more file (the copy) with every
-  change to the ranges table, `sketch_sizes`, `placement` or `house`, and
-  komy approves it with them; this is recorded in ADR-003 and ADR-016.
+  (2) For komy to confirm (design-007 summary): when only the validator
+  refuses and the engine would plan, the plan goes ahead, because the
+  engine's tables are the signed rules; the case is counted and alerted.
+  The one exception is an off-list budget value, which is always refused
+  (F-039). If komy would rather refuse in that case too, it is a small
+  change to ADR-016 (7). (3) An `Infinity` or `NaN` entry is "unreadable"
+  (clause (c)), as `engine._decimal` already treats it. (4) The extra
+  re-check work: the copy needs a new version and the checker's re-check
+  only when a table change alters one of its numbers. When no number
+  changes, the checker's written check for the table states the copy is
+  unaffected (ADR-016 (3), F-040). (5) Two designer-read facts the design
+  now relies on, stated in ADR-016 (2): `inputs_out_of_range` holds the
+  smallest-house comparison (the design-007 observation), and each of its
+  conditions reads one answer plus the unit, which is what makes the
+  one-answer-at-a-time engine asks exact.
+- **Design reviews 005, 006 and 007, by finding.**
+
+| Finding | Answer | Where |
+| --- | --- | --- |
+| F-029, F-032, F-042 tablet console | Fixed. Host requirement H-CONSOLE (browser console on komy's Android tablet with schema-owner access to both database servers, environment settings, web restart, `archive_mode` and snapshot settings), checked at LP-1 within SPIKE-006; a host without it is not used. New VER-213: komy performs the switch-off and the empty planner database recreate from his tablet, guided by a session, on the hosted test copy and later on the production host; RISK-213 says the treatment is not rehearsed until VER-213 passes | "Operational ownership" (H-CONSOLE), header, "Spikes placed" SPIKE-006; 05 "Backup, restore and recovery", RISK-213, VER-213 |
+| F-030, F-033, F-043 building team in production and alerts | Fixed. Each named location now says the building team prepares and komy puts live or performs, guided: flow 17 (komy retries), "In plain words", "System context" text and diagram (building team to komy to the platform), flow 15, RISK-210 title and statement, ADR-003 Consequences, 05 "In plain words", 05 "Deletion job stops" (komy, guided). New FR-009 locations: ADR-016 (7), the Observability rows, the failure-table rows and 05's failure-mode row say komy receives the alert by SMS and email (the existing route; the building team has no alert channel) and opens a building-team session. The alerts contract row says every kind reaches komy only | as listed; "Operational ownership" (new rows for disagreement alerts and a stopped deletion job) |
+| F-031, F-034, F-044 tidy-up with the planner database unreachable | Fixed. A set-aside is orphaned only when the planner database answers and holds no live plan with its reference; unreachable means nothing is released (holds still are) and the run row records it; after a lost database is recreated empty, release within about 3 hours of the recreation. VER-206 (5) now separates unreachable for over 2 hours (nothing released) from recreated empty | "Money rules" Tidy-up, flow 7, failure table; 05 "Backup, restore and recovery", RISK-014 row, VER-206 (5) |
+| F-035, F-045 E-6 and E-7 | Fixed. E-6 now cites its record in `.agent-pipeline/tasks/T-020.md` (2026-12-07 rows, including the lead's correction to 421-471 px). E-7 now cites the MANIFEST Invalidations row 2026-12-07T22:57:12Z with receipt user-turn:2026-12-07/Fix it first and the question it answered, and komy's design v006 approval stating "up to 479.98 px (Q-107 a widened by komy)", receipt user-turn:2026-12-07/Yes, approve v006 (Recommended). The 479.98 bound covers the corrected range | "Sources for the shared-style rework", "How the answers land" Q-107 row, "Questions for komy" Q-107 |
+| F-036, F-046 headers and notes | Fixed. Both headers name reviews 005, 006 and 007; this table answers F-029 to F-046 by number; "Readiness" names pass 008 | 04 and 05 headers; "Readiness" |
+| F-037 drift checks prove only what they probe | Fixed. ADR-016 (2) states, as read at 8c5f960, which answers and which table key columns determine the range and land outcomes (unit, length, width, layers, budget band for the range; unit, length, width and ground for the land; `sketch_sizes` keyed by element only, `placement` by ground and element). The drift checks now (a) fail if any of those tables' headers or key sets differ from that set, and (b) probe the engine for every value of every fixed-choice answer: the full product of all fixed-choice answers except county in the build test, and in production each answer's every value in turn for every ground and unit, plus every county once. Land shapes: the corner, each side 0.001 m less, each side at its limit with the other side large (in both label orders where the ranges allow), and a 0.5 m grid up to the ranges' largest values in the build. The remaining assumption (land between grid points) is stated in RISK-215. "In plain words" now says what the checks prove | ADR-016 (2), (8); 05 "Lineage and quality", RISK-215, VER-212 (1), (2) |
+| F-038 disagreement paths and FR-009 | Fixed as the reviewer suggested, within Option B. The unchanged engine is asked one answer at a time (`inputs_out_of_range` with that answer kept and the others from the startup-proved fit set; the land by `rule_plan`), so the farmer is told exactly the answers the engine refuses. Each range shown is accepted by the engine with his other answers just before it is shown, from the copy or else recomputed from the loaded tables. The general lines are gone; only a "no range" line naming the answer remains, for drift the checks missed, stated as an FR-009 exception in the trace row, ADR-016 Consequences and RISK-215. Any difference between the two lists, including both refusing on different answers, is counted and alerted to komy (SMS and email). The "reconciles" sentence is corrected | ADR-016 (7); flow 2a (iv), (v); trace row FR-009; failure table; 05 "Lineage and quality", failure modes, RISK-215, VER-212 (3) |
+| F-039 off-list budget under the override | Fixed. An off-list budget value is refused by the form list in flow 2a (ii), whatever the copy or the engine say, with the budget-choice line plus a line for each other answer the engine refuses; VER-212 (3) adds a stricter copy and an engine that would plan | ADR-016 (4), (7); flow 2a (ii); VER-212 (3) |
+| F-040 RISK-210 and what a drift refusal closes | Fixed with the preferred design. A failed copy sign-off or drift check closes only new submits (busy message, turned away count, SMS and email to komy); plan reading, confirm, final designs, remakes, delete, komy's page and the jobs continue, because none reads the copy. ADR-014's switch checks exclude it. The optional relief is adopted: a table change that alters no copy number keeps the copy, with the checker's written check stating it is unaffected and the drift checks passing; otherwise a new copy version is re-checked with the table. RISK-210, "Releasing a corrected table" and the operational row name this | ADR-016 (3), (8); ADR-014; "Deployment" (startup checks, releasing a corrected table); "Operational ownership"; 05 RISK-210 |
+| F-041 flow-2 order | Fixed. Flow 2a (iv) is the single engine run, before the token is claimed; 2d uses its result and recomputes nothing; a table gap at 2a gives the neutral message with no plan row; the sequence diagram puts the checks and the engine before the claim | flow 2a, 2d; sequence diagram |
 - **Design rework after execution (T-020, TASK-009, S4; design v002
   invalidated 2026-12-07) and after design review pass 003.** Changed:
   ADR-015, ADR-005, ADR-007, ADR-012; in this file the CON-001 trace row,
@@ -1456,10 +1572,11 @@ MANIFEST.md:
   (RISK-201, SPIKE-005).
 
 ## Readiness for design review
-Ready to freeze for design review pass 007, against requirements v014:
+Ready to freeze for design review pass 008, against requirements v014:
 the FR-001 and FR-009 rework for DEC-018 Option B (ADR-016, RISK-215,
-VER-212) is described
-under "Notes for the lead". Earlier: findings F-001 to F-014 were
+VER-212, VER-213) and design reviews 005, 006 and 007 (F-029 to F-046)
+are answered by number under "Notes for the lead", none handed on
+unanswered. Earlier: findings F-001 to F-014 were
 closed in pass 002; design-003's F-019 to F-026 and design-004's F-027 and
 F-028 are answered by number under "Notes for the lead". Q-082, Q-083 and
 Q-107 are answered and land in the design ("How the answers since Gate 3

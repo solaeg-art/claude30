@@ -305,8 +305,10 @@
 > number plus length too short. The fixed-texts example in "Kinds of
 > number in a plan" no longer quotes the removed band. One non-blocking
 > question is proposed: PQ-114 (what a submit still sending the old
-> band sees). VER-009 must change to cover the new cases and is outside
-> the impact set; see "Notes for the lead".
+> band sees). The lead then widened the reopen to VER-009 (MANIFEST.md
+> Invalidations, 2026-12-10T11:45:39Z; impact set FR-001, FR-009,
+> VER-009), so VER-009's title and method now run every FR-009 case in
+> both languages.
 > Every `Priority`, every RISK `Treatment`, `Likelihood` and `Impact`, and
 > every number marked "analyst proposal" is the analyst's proposal; komy
 > decides them at approval.
@@ -1656,9 +1658,9 @@ Method: automated test with a lowered made-up cap, made-up most-costs for a prel
 Environment: test copy with made-up data
 Evidence-owner: tester (building team)
 
-## VER-009 - Inputs below the minimum get a message and no plan
+## VER-009 - Each answer that does not fit gets its line, with no plan and no AI request
 Owning-gate: 2
-Method: automated test over below-minimum fixtures, checking the AI stand-in received nothing
+Method: automated test running FR-009's fixtures (1) to (9) and (11) to (16) (case (10) is removed), each once in English and once in Swahili, checking for each: no plan is shown; the AI stand-in received nothing; for fixtures (1) to (9) and (11) to (15), the message is the approved heading line followed by exactly one line per answer the fixture lists and none for any other answer, each in the approved Q-070 wording in the page's language; every number in a line equals the checked rules' limit for that answer (for the length and width, the range and the smallest house taken together) in the farmer's unit, with feet rounded as FR-009 says (smallest up, largest down, one decimal place), and a value at each number shown is accepted when submitted; no number the farmer typed appears in the message; and for fixture (16), the budget band "under KES 200,000" sent with otherwise valid answers, the message is the one PQ-114 settles
 Environment: test copy with made-up data
 Evidence-owner: tester (building team)
 
@@ -2203,22 +2205,16 @@ and its observations are addressed within the recorded impact sets
 
 ## Notes for the lead (outside the drafts)
 - **FR-009 rework (third Gate 2 reopen, 2026-12-10):**
-  - VER-009 must change, and is outside the impact set (FR-001,
-    FR-009), so it is not edited. Its title ("Inputs below the minimum
-    get a message and no plan") and method ("automated test over
-    below-minimum fixtures") cover only below-minimum cases; they do
-    not cover above-maximum, non-whole, unreadable, feet or two-answer
-    cases, the old budget value (case 16), the per-answer lines and
-    numbers, or both languages. Please widen the reopen to VER-009.
-    Proposed once widened: title "Each answer that does not fit gets
-    its line, with no plan and no AI request"; method "automated test
-    running FR-009's fixtures (1) to (9) and (11) to (16), each in
-    English and Swahili, checking the heading line, exactly one line
-    per listed answer in the approved Q-070 wording, numbers equal to
-    the checked rules' limits in the farmer's unit (feet rounded as
-    FR-009 says), no number the farmer typed, and that the AI stand-in
-    received nothing". VER-001 (FR-001's check) needs no change: it
-    checks the form's fields and choices against FR-001.
+  - VER-009 is now in the impact set (MANIFEST.md Invalidations,
+    2026-12-10T11:45:39Z) and has been rewritten as proposed: it runs
+    FR-009's fixtures (1) to (9) and (11) to (16) in English and
+    Swahili and checks the heading line, one line per listed answer,
+    the numbers shown, that no number the farmer typed appears, case
+    (16) and that the AI stand-in received nothing. VER-001 (FR-001's
+    check) needs no change: it checks the form's fields and choices
+    against FR-001.
+  - PQ-114 stays open and non-blocking (recommended default: the
+    heading line, then "Budget: choose one of the listed budgets.").
   - For komy's approval brief, these are analyst readings of "make the
     message say which answer is wrong": every failing answer is named,
     not only the first; an empty or unreadable length, width or number

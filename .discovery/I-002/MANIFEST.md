@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: handoff-approval
-Current-owner: human:komy (product-owner)
+Status: ready-with-accepted-risks
+Current-owner: lead
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: readiness-028 READY WITH ACCEPTED RISKS on v031: F-092 low (still try komy's alert when the check errors) and F-093 low (the one new planner log line is the allowed exception), carried to the builders, accepted by komy with this approval — komy: "Approve (Recommended)" [user-turn:2026-12-10-approve-i002-v031] → next: human:komy (product-owner)
+Latest-handoff: handoff v031 approved by komy (product-owner,risk-owner,data-owner) against sha256:649f7bff13ee37b459e8c2724c55de0ed105eb2d19ee8209eb8acaab92f8569d → next: lead
 
 ## Profile
 Profile: sensitive
@@ -56,7 +56,7 @@ Agent-toolkit-commit: 2db06e7f2ed25721f86de3aa95561f166d9c67c8
 Current-requirements: v014
 Current-design: v009
 Current-delivery: v006
-Current-handoff: v025
+Current-handoff: v031
 
 | Key | Type | Version | Hash | State |
 | --- | --- | --- | --- | --- |
@@ -119,7 +119,7 @@ Current-handoff: v025
 | handoff/v028 | handoff | v028 | sha256:c2423d2e8146104e28d5cbd0d868d671e26e696653575322a0bf4c608d8d02c8 | withdrawn |
 | handoff/v029 | handoff | v029 | sha256:45eb988f1e0b484901ffa185a3cd8674e07e236137b8c82d2475474dc7b0fad1 | withdrawn |
 | handoff/v030 | handoff | v030 | sha256:4f502264b734df7b52ea09660b5196dda161b8d6c753fabbb55270e5eef00092 | withdrawn |
-| handoff/v031 | handoff | v031 | sha256:649f7bff13ee37b459e8c2724c55de0ed105eb2d19ee8209eb8acaab92f8569d | candidate |
+| handoff/v031 | handoff | v031 | sha256:649f7bff13ee37b459e8c2724c55de0ed105eb2d19ee8209eb8acaab92f8569d | approved |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -154,6 +154,7 @@ Current-handoff: v025
 | requirements/v014 | sha256:0560ac34ce213424c23301fe14e88e0fa2f816980c39e395aa4d886d71038cc2 | komy | product-owner | 2026-12-10T12:02:11Z | Approve as is (Recommended) | user-turn:2026-12-10-approve-i002-req-v014 | product-owner: FR-001 offers two budget bands (under KES 200,000 removed), FR-009 names each answer that does not fit with the allowed range in the farmer's unit and a land-size line, readiness notes F-051 to F-053 accepted |
 | design/v009 | sha256:b0eec285cf05cdd8d7b67382d10faaba4128dc21df10d6125c19829076b95929 | komy | architect,risk-owner,data-owner | 2026-12-10T12:50:40Z | Approve (Recommended) | user-turn:2026-12-10-approve-i002-design-v009 | architect: separate answer-limits validator beside the untouched engine (DEC-018 Option B, ADR-016), the engine's signed rules win when only the validator refuses. risk-owner: RISK-215, RISK-210, RISK-213 accepted, design-009 F-050 to F-052 carried to slicing. data-owner: refusal lines use fixed approved wording only, no farmer value echoed, logging and redaction unchanged |
 | delivery/v006 | sha256:991a60910468f494e49c3630c44289e9c6d75b54c250f8ccf8b655a79f33f8c6 | komy | product-owner,delivery-rep | 2026-12-10T13:05:49Z | Approve (Recommended) | user-turn:2026-12-10-approve-i002-delivery-v006 | product-owner: SLICE-002 gains TASK-015 (separate validator, per-answer messages, two budget bands) and TASK-016 (hosted deploy and check with the T-032 wording), the new message lines are read by komy or a trusted Swahili speaker before the test copy (Before the test copy (Recommended)). delivery-rep: the I-001 8-day window restarts after TASK-016's deploy |
+| handoff/v031 | sha256:649f7bff13ee37b459e8c2724c55de0ed105eb2d19ee8209eb8acaab92f8569d | komy | product-owner,risk-owner,data-owner | 2026-12-10T13:45:54Z | Approve (Recommended) | user-turn:2026-12-10-approve-i002-v031 | product-owner: TASK-015 builds the separate validator, per-answer messages and two budget bands, then TASK-016 deploys with the T-032 wording and the I-001 window restarts. risk-owner: readiness-028 F-092 and F-093 carried to the builders, the planner stays on with no end date. data-owner: komy or a trusted Swahili speaker reads the new lines before merge, no farmer value echoed or logged |
 
 ## Questions
 | ID | Class | Gate | Question | Answer-owner | Resolution-owner | Due | State | Answer | Receipt |
@@ -335,7 +336,7 @@ Current-handoff: v025
 | RISK-215 | risk-owner | accepted | komy | Accept (Recommended) | user-turn:2026-12-10-accept-risk-215-210-213 | sha256:9406daa4cd87492084eed1c8c356ece1cc1a6d9b28000119129cfa51a3536dae |
 
 ## Coverage
-Coverage: delivery v006 sha256:991a60910468f494e49c3630c44289e9c6d75b54c250f8ccf8b655a79f33f8c6: stage=delivery nodes=154 outcomes=1 requirements=68 verified=68 sliced=68 tasks=0
+Coverage: handoff v031 sha256:649f7bff13ee37b459e8c2724c55de0ed105eb2d19ee8209eb8acaab92f8569d: stage=handoff nodes=167 outcomes=1 requirements=68 verified=68 sliced=68 tasks=13
 
 ## Invalidations
 | When | From-gate | Impact | Invalidated | Reason | Human | Receipt |
@@ -578,3 +579,4 @@ Coverage: delivery v006 sha256:991a60910468f494e49c3630c44289e9c6d75b54c250f8ccf
 | 2026-12-10T13:40:16Z | readiness-review | readiness-rework | delivery-slicer | readiness-027 NOT READY on v030: F-089 medium (an error in the start-up run must never stop the worker), F-090 and F-091 low |
 | 2026-12-10T13:41:08Z | readiness-rework | readiness-review | independent-challenger | handoff v031 frozen: closes readiness-027 F-089 to F-091 (start-up step wrapped so no error stops the worker, daily run wrapped inside the sweep, test fallback only in a pytest session and never for manage.py commands, once-a-day key for the disagreement alert) |
 | 2026-12-10T13:44:40Z | readiness-review | handoff-approval | human:komy (product-owner) | readiness-028 READY WITH ACCEPTED RISKS on v031: F-092 low (still try komy's alert when the check errors) and F-093 low (the one new planner log line is the allowed exception), carried to the builders, accepted by komy with this approval — komy: "Approve (Recommended)" [user-turn:2026-12-10-approve-i002-v031] |
+| 2026-12-10T13:45:55Z | handoff-approval | ready-with-accepted-risks | lead | handoff v031 approved by komy (product-owner,risk-owner,data-owner) against sha256:649f7bff13ee37b459e8c2724c55de0ed105eb2d19ee8209eb8acaab92f8569d |

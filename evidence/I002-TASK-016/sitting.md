@@ -64,3 +64,14 @@ DigitalOcean page path, no console login address).
   6622e19bc3fc, 2bcc9b6cc8c6 (all as the guide's table); valid-en f0a7a46cb8b1: 200 PASS plan shown=True; window end
   2026-12-10T16:14:45Z (1796919285); summary refusals=10 passed=all valid=1. Every refusal page: exact heading + lines, no plan link,
   no echoed marker.
+
+## Part 7 — after the scripted run (komy)
+
+- K20: plan count 24 (23 + the run's one plan; no other new plan).
+- K21: 24 rows = K19's 23 + 2026-12-10 16:14:45.887367 UTC, prefix f0a7a46cb8b1 (inside the run window 16:14:40-16:14:45Z).
+  No refusal created a plan.
+- B3 (planner page, status "pass; checked 19:02 EAT; age 0 h 15 min; release unknown; fingerprint cd6f068ec536"): day 2026-12-10
+  asked for 8 (+1), withheld 0, not made 0, turned away four running 1 (+0), refused as not fitting 21 (+10), limits list check
+  failed 0 (+0), disagree 0 (+0). Month 2026-12: 25 / 0 / 0 / 5 / 28 / 0 / 0. Exactly the expected differences; no visitor activity
+  in the run window.
+- K22: not in the screenshots; asked again (since deploy start 1796918489).

@@ -13,4 +13,12 @@ DigitalOcean page path, no console login address).
 - K4: no AI key name.
 - K5: switch on: True; client LIVE: False; ai credential set: False; admins: 0.
 - K6: db container cf9011434b0b… (the same container as since the TASK-010 second resume deploy).
-- K7: pending (komy's step 7 output was not in the screenshot; asked again right before the deploy).
+- K7: deploy start 2026-12-10T16:01:29Z (1796918489).
+
+## Part 2 — deploy
+
+- K8: fast-forward 8c5f960..1756d3c, 40 files changed (3475+, 127-), incl. farmers 0006, planner 0006, answer_limits.csv, driftcheck.py,
+  limitsgate.py, refusals.py, validator.py, refusal_wording.json. Log settings installed. WARN buildx (harmless); build finished; web
+  Built. db Healthy/Running (not recreated). staticfiles.W004 only. Applying farmers.0006_notice_platform_wording... OK; Applying
+  planner.0006_limits_check_and_counts... OK. No planner model-change warning. db Healthy, worker Started, web Started, caddy Running.
+  Clean-up removed 0/0, vacuum 0B. 'Updated.' No error, Traceback, Permission denied or Stopped line. Screenshots S8a-c.

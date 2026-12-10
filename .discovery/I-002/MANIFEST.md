@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: readiness-rework
-Current-owner: delivery-slicer
+Status: readiness-review
+Current-owner: independent-challenger
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: packet-only drift to 1756d3c (TASK-015 merged, pull request 29), TASK-015 marked done, TASK-016 names its migrations from TASK-015 evidence → next: delivery-slicer
+Latest-handoff: handoff v032 frozen: packet-only drift to 1756d3c (TASK-015 merged, pull request 29, main CI 48575693406 success), TASK-015 marked done, TASK-016 names farmers.0006 and planner.0006, its reading precondition met → next: independent-challenger
 
 ## Profile
 Profile: sensitive
@@ -120,6 +120,7 @@ Current-handoff: v031
 | handoff/v029 | handoff | v029 | sha256:45eb988f1e0b484901ffa185a3cd8674e07e236137b8c82d2475474dc7b0fad1 | withdrawn |
 | handoff/v030 | handoff | v030 | sha256:4f502264b734df7b52ea09660b5196dda161b8d6c753fabbb55270e5eef00092 | withdrawn |
 | handoff/v031 | handoff | v031 | sha256:649f7bff13ee37b459e8c2724c55de0ed105eb2d19ee8209eb8acaab92f8569d | invalidated |
+| handoff/v032 | handoff | v032 | sha256:97a233d54f506b7dc4e20307ddecd02f4dcaba1d611fbabed15ce32be836e6a2 | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -584,3 +585,4 @@ Coverage: handoff v031 sha256:649f7bff13ee37b459e8c2724c55de0ed105eb2d19ee8209eb
 | 2026-12-10T13:45:55Z | handoff-approval | ready-with-accepted-risks | lead | handoff v031 approved by komy (product-owner,risk-owner,data-owner) against sha256:649f7bff13ee37b459e8c2724c55de0ed105eb2d19ee8209eb8acaab92f8569d |
 | 2026-12-10T15:04:56Z | ready-with-accepted-risks | handoff-rejected | lead | execution rejected handoff/v031: S7 drift after TASK-015: main moved from 593bcaf to 1756d3c (kenya-poultry pull request 29, T-033, merged by komy's approval). TASK-016 needs the refreshed Base-sha and TASK-015 marked done before the hosted deploy and check (route readiness-rework) |
 | 2026-12-10T15:04:57Z | handoff-rejected | readiness-rework | delivery-slicer | packet-only drift to 1756d3c (TASK-015 merged, pull request 29), TASK-015 marked done, TASK-016 names its migrations from TASK-015 evidence |
+| 2026-12-10T15:11:08Z | readiness-rework | readiness-review | independent-challenger | handoff v032 frozen: packet-only drift to 1756d3c (TASK-015 merged, pull request 29, main CI 48575693406 success), TASK-015 marked done, TASK-016 names farmers.0006 and planner.0006, its reading precondition met |

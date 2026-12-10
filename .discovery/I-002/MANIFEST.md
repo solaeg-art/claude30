@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: readiness-review
-Current-owner: independent-challenger
+Status: ready-with-accepted-risks
+Current-owner: lead
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: handoff v032 frozen: packet-only drift to 1756d3c (TASK-015 merged, pull request 29, main CI 48575693406 success), TASK-015 marked done, TASK-016 names farmers.0006 and planner.0006, its reading precondition met → next: independent-challenger
+Latest-handoff: handoff v032 approved by komy (product-owner,risk-owner,data-owner) against sha256:97a233d54f506b7dc4e20307ddecd02f4dcaba1d611fbabed15ce32be836e6a2 → next: lead
 
 ## Profile
 Profile: sensitive
@@ -56,7 +56,7 @@ Agent-toolkit-commit: 2db06e7f2ed25721f86de3aa95561f166d9c67c8
 Current-requirements: v014
 Current-design: v009
 Current-delivery: v006
-Current-handoff: v031
+Current-handoff: v032
 
 | Key | Type | Version | Hash | State |
 | --- | --- | --- | --- | --- |
@@ -120,7 +120,7 @@ Current-handoff: v031
 | handoff/v029 | handoff | v029 | sha256:45eb988f1e0b484901ffa185a3cd8674e07e236137b8c82d2475474dc7b0fad1 | withdrawn |
 | handoff/v030 | handoff | v030 | sha256:4f502264b734df7b52ea09660b5196dda161b8d6c753fabbb55270e5eef00092 | withdrawn |
 | handoff/v031 | handoff | v031 | sha256:649f7bff13ee37b459e8c2724c55de0ed105eb2d19ee8209eb8acaab92f8569d | invalidated |
-| handoff/v032 | handoff | v032 | sha256:97a233d54f506b7dc4e20307ddecd02f4dcaba1d611fbabed15ce32be836e6a2 | candidate |
+| handoff/v032 | handoff | v032 | sha256:97a233d54f506b7dc4e20307ddecd02f4dcaba1d611fbabed15ce32be836e6a2 | approved |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -156,6 +156,7 @@ Current-handoff: v031
 | design/v009 | sha256:b0eec285cf05cdd8d7b67382d10faaba4128dc21df10d6125c19829076b95929 | komy | architect,risk-owner,data-owner | 2026-12-10T12:50:40Z | Approve (Recommended) | user-turn:2026-12-10-approve-i002-design-v009 | architect: separate answer-limits validator beside the untouched engine (DEC-018 Option B, ADR-016), the engine's signed rules win when only the validator refuses. risk-owner: RISK-215, RISK-210, RISK-213 accepted, design-009 F-050 to F-052 carried to slicing. data-owner: refusal lines use fixed approved wording only, no farmer value echoed, logging and redaction unchanged |
 | delivery/v006 | sha256:991a60910468f494e49c3630c44289e9c6d75b54c250f8ccf8b655a79f33f8c6 | komy | product-owner,delivery-rep | 2026-12-10T13:05:49Z | Approve (Recommended) | user-turn:2026-12-10-approve-i002-delivery-v006 | product-owner: SLICE-002 gains TASK-015 (separate validator, per-answer messages, two budget bands) and TASK-016 (hosted deploy and check with the T-032 wording), the new message lines are read by komy or a trusted Swahili speaker before the test copy (Before the test copy (Recommended)). delivery-rep: the I-001 8-day window restarts after TASK-016's deploy |
 | handoff/v031 | sha256:649f7bff13ee37b459e8c2724c55de0ed105eb2d19ee8209eb8acaab92f8569d | komy | product-owner,risk-owner,data-owner | 2026-12-10T13:45:54Z | Approve (Recommended) | user-turn:2026-12-10-approve-i002-v031 | product-owner: TASK-015 builds the separate validator, per-answer messages and two budget bands, then TASK-016 deploys with the T-032 wording and the I-001 window restarts. risk-owner: readiness-028 F-092 and F-093 carried to the builders, the planner stays on with no end date. data-owner: komy or a trusted Swahili speaker reads the new lines before merge, no farmer value echoed or logged |
+| handoff/v032 | sha256:97a233d54f506b7dc4e20307ddecd02f4dcaba1d611fbabed15ce32be836e6a2 | komy | product-owner,risk-owner,data-owner | 2026-12-10T15:16:21Z | Approve (Recommended) | user-turn:2026-12-10-approve-i002-v032 | product-owner: TASK-016 deploys 1756d3c (TASK-015 and the T-032 wording) on the hosted copy and checks it, the I-001 window restarts after the deploy. risk-owner: readiness-029 F-094 to F-096 carried to the TASK-016 guide, the planner stays on with no end date. data-owner: made-up values only, visitor activity recorded separately and never a failure |
 
 ## Questions
 | ID | Class | Gate | Question | Answer-owner | Resolution-owner | Due | State | Answer | Receipt |
@@ -337,7 +338,7 @@ Current-handoff: v031
 | RISK-215 | risk-owner | accepted | komy | Accept (Recommended) | user-turn:2026-12-10-accept-risk-215-210-213 | sha256:9406daa4cd87492084eed1c8c356ece1cc1a6d9b28000119129cfa51a3536dae |
 
 ## Coverage
-Coverage: handoff v031 sha256:649f7bff13ee37b459e8c2724c55de0ed105eb2d19ee8209eb8acaab92f8569d: stage=handoff nodes=167 outcomes=1 requirements=68 verified=68 sliced=68 tasks=13
+Coverage: handoff v032 sha256:97a233d54f506b7dc4e20307ddecd02f4dcaba1d611fbabed15ce32be836e6a2: stage=handoff nodes=167 outcomes=1 requirements=68 verified=68 sliced=68 tasks=13
 
 ## Invalidations
 | When | From-gate | Impact | Invalidated | Reason | Human | Receipt |
@@ -586,3 +587,5 @@ Coverage: handoff v031 sha256:649f7bff13ee37b459e8c2724c55de0ed105eb2d19ee8209eb
 | 2026-12-10T15:04:56Z | ready-with-accepted-risks | handoff-rejected | lead | execution rejected handoff/v031: S7 drift after TASK-015: main moved from 593bcaf to 1756d3c (kenya-poultry pull request 29, T-033, merged by komy's approval). TASK-016 needs the refreshed Base-sha and TASK-015 marked done before the hosted deploy and check (route readiness-rework) |
 | 2026-12-10T15:04:57Z | handoff-rejected | readiness-rework | delivery-slicer | packet-only drift to 1756d3c (TASK-015 merged, pull request 29), TASK-015 marked done, TASK-016 names its migrations from TASK-015 evidence |
 | 2026-12-10T15:11:08Z | readiness-rework | readiness-review | independent-challenger | handoff v032 frozen: packet-only drift to 1756d3c (TASK-015 merged, pull request 29, main CI 48575693406 success), TASK-015 marked done, TASK-016 names farmers.0006 and planner.0006, its reading precondition met |
+| 2026-12-10T15:16:17Z | readiness-review | handoff-approval | human:komy (product-owner) | readiness-029 READY WITH ACCEPTED RISKS on v032: F-094 to F-096 low (release unknown on komy's page, wait for the first pass before AC2, two line citations), carried to the TASK-016 guide, accepted by komy with this approval — komy: "Approve (Recommended)" [user-turn:2026-12-10-approve-i002-v032] |
+| 2026-12-10T15:16:21Z | handoff-approval | ready-with-accepted-risks | lead | handoff v032 approved by komy (product-owner,risk-owner,data-owner) against sha256:97a233d54f506b7dc4e20307ddecd02f4dcaba1d611fbabed15ce32be836e6a2 |

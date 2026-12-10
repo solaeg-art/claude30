@@ -35,3 +35,4 @@ Screenshots D0-4-5.png, D0-5-6.png, D0-6b-8.png.
 - 2026-12-10 (komy, T-033 spec): "Approve as one task (Recommended)".
 - 2026-12-10 (komy, T-033 / TASK-015 pre-merge reading of the 16 English and 16 Swahili lines in the task record): "Approve (Recommended)" (read naturally and say the same in both languages).
 - 2026-12-10 (komy, T-033 merge): "Yes, merge (Recommended)"; PR 29 merged as 1756d3c.
+- 2026-12-10 (komy, I-002 packet v032): "Approve (Recommended)".

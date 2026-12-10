@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: readiness-rework
-Current-owner: delivery-slicer
+Status: readiness-review
+Current-owner: independent-challenger
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: packet-only drift to 8c5f960 (TASK-014 merged, pull request 27), TASK-014 marked done, TASK-010 resumes from its deploy step with all three settings → next: delivery-slicer
+Latest-handoff: handoff v025 frozen: packet-only drift to 8c5f960 (TASK-014 merged, pull request 27, main CI 48470134153 success), TASK-014 marked done, readiness-021 F-066 to F-068 addressed (corrected PANIC acceptance at the v024 approval, line-number citations, gap-count label), TASK-010 criteria unchanged → next: independent-challenger
 
 ## Profile
 Profile: sensitive
@@ -107,6 +107,7 @@ Current-handoff: v024
 | handoff/v022 | handoff | v022 | sha256:0f2ddb56535813e15dd79345eb5a5025a18377b553ec5acd00ff02a1d5e62a00 | invalidated |
 | handoff/v023 | handoff | v023 | sha256:111fdb27fd0763944c83c9e24ef212cb49f2a7929cf6786d6196749ed5335077 | withdrawn |
 | handoff/v024 | handoff | v024 | sha256:7a0e777fe41f58d3f3265444b96f60b3ac7d0195991ea47951fdbf1330e9b917 | invalidated |
+| handoff/v025 | handoff | v025 | sha256:a32a8b254935963ff9b8ff08013f7742a697fff624f5e7b3f1cc6246ed4cec4c | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -514,3 +515,4 @@ Coverage: handoff v024 sha256:7a0e777fe41f58d3f3265444b96f60b3ac7d0195991ea47951
 | 2026-12-10T01:43:39Z | handoff-approval | ready-with-accepted-risks | lead | handoff v024 approved by komy (product-owner,risk-owner,data-owner) against sha256:7a0e777fe41f58d3f3265444b96f60b3ac7d0195991ea47951fdbf1330e9b917 |
 | 2026-12-10T04:12:18Z | ready-with-accepted-risks | handoff-rejected | lead | execution rejected handoff/v024: S7 drift after TASK-014: main moved from 246c188 to 8c5f960 (kenya-poultry pull request 27, T-030, log_min_messages=log on the db service, merged by komy's approval). TASK-010 needs the refreshed Base-sha and TASK-014 marked done before its second resume (route readiness-rework) |
 | 2026-12-10T04:12:19Z | handoff-rejected | readiness-rework | delivery-slicer | packet-only drift to 8c5f960 (TASK-014 merged, pull request 27), TASK-014 marked done, TASK-010 resumes from its deploy step with all three settings |
+| 2026-12-10T04:18:05Z | readiness-rework | readiness-review | independent-challenger | handoff v025 frozen: packet-only drift to 8c5f960 (TASK-014 merged, pull request 27, main CI 48470134153 success), TASK-014 marked done, readiness-021 F-066 to F-068 addressed (corrected PANIC acceptance at the v024 approval, line-number citations, gap-count label), TASK-010 criteria unchanged |

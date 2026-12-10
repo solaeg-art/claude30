@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: readiness-review
-Current-owner: independent-challenger
+Status: readiness-rework
+Current-owner: delivery-slicer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: handoff v026 frozen: TASK-015 (separate validator, per-answer messages, two bands, drift checks) and TASK-016 (hosted deploy and check after komy's reading of the new lines), Base-sha 593bcaf, delivery v006, design v009, requirements v014 → next: independent-challenger
+Latest-handoff: readiness-023 NOT READY on v026: F-071 to F-074 medium (migrations at deploy, visitor-proof counts, wording-slot engine test, production drift check), F-075 to F-077 low, packet-only fixes → next: delivery-slicer
 
 ## Profile
 Profile: sensitive
@@ -562,3 +562,4 @@ Coverage: delivery v006 sha256:991a60910468f494e49c3630c44289e9c6d75b54c250f8ccf
 | 2026-12-10T13:05:45Z | slicing | delivery-approval | human:komy (product-owner) | delivery v006 frozen: FR-001 and FR-009 change kept in SLICE-002 (TASK-015 build, TASK-016 hosted deploy and check), design-009 F-050 to F-052 carried, Base-sha 593bcaf |
 | 2026-12-10T13:05:49Z | delivery-approval | slicing | delivery-slicer | delivery v006 approved by komy (product-owner,delivery-rep) against sha256:991a60910468f494e49c3630c44289e9c6d75b54c250f8ccf8b655a79f33f8c6; draft the Now-slice handoff packet |
 | 2026-12-10T13:06:37Z | slicing | readiness-review | independent-challenger | handoff v026 frozen: TASK-015 (separate validator, per-answer messages, two bands, drift checks) and TASK-016 (hosted deploy and check after komy's reading of the new lines), Base-sha 593bcaf, delivery v006, design v009, requirements v014 |
+| 2026-12-10T13:13:41Z | readiness-review | readiness-rework | delivery-slicer | readiness-023 NOT READY on v026: F-071 to F-074 medium (migrations at deploy, visitor-proof counts, wording-slot engine test, production drift check), F-075 to F-077 low, packet-only fixes |

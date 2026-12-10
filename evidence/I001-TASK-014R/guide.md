@@ -7,7 +7,8 @@ The sitting is on **2026-12-11** (Nairobi). The run sets day 0; the day-8 check
 is then due on **2026-12-19 or later** (Nairobi dates).
 
 The copy already runs the right code (Base-sha `1756d3c`), deployed on
-2026-12-10; the last deploy ended at `2026-12-10T16:07:41Z`. Nothing on the
+2026-12-10; the last deploy ended at `2026-12-10T16:07:41Z` (epoch
+1796918861). Nothing on the
 server is deployed, rebuilt, restarted, cleaned up or changed. The only changes
 are the made-up log lines from the scripted visits the lead sends, and the
 key-file swap in Part C (the previous run's key, made `2026-12-10T11:08:10Z`, is
@@ -148,7 +149,8 @@ cd /root/nakuru-poultry-platform && git rev-parse HEAD && git branch --show-curr
 - `main`, or a blank line (detached at the same commit);
 - nothing after `git status --porcelain` ("clean");
 - the reflog's newest moves dated **2026-12-10 16:01 to 16:07** (the deploy
-  that ended at `2026-12-10T16:07:41Z`). Nothing dated after 16:07:41Z.
+  that ended at `2026-12-10T16:07:41Z`, epoch 1796918861). Nothing dated after
+  16:07:41Z.
 
 **Paste back:** the commit, the branch, "clean" or the file names, and the
 reflog lines.

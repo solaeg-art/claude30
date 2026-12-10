@@ -37,3 +37,4 @@ Screenshots D0-4-5.png, D0-5-6.png, D0-6b-8.png.
 - 2026-12-10 (komy, T-033 merge): "Yes, merge (Recommended)"; PR 29 merged as 1756d3c.
 - 2026-12-10 (komy, I-002 packet v032): "Approve (Recommended)".
 - 2026-12-10 (komy, T-034 spec): "Approve (Recommended)".
+- 2026-12-10 (komy, T-034 close): "Accept and close (Recommended)" — log-search STOP accepted as chance matches before the deploy.

@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: ready-with-accepted-risks
-Current-owner: lead
+Status: readiness-rework
+Current-owner: delivery-slicer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: handoff v022 approved by komy (product-owner,risk-owner,data-owner) against sha256:0f2ddb56535813e15dd79345eb5a5025a18377b553ec5acd00ff02a1d5e62a00 → next: lead
+Latest-handoff: add follow-up TASK-014 before TASK-010 resumes: the db service also stops writing ERROR-level lines (server-wide, start-up setting, komy: Merge, then close gap), packet-only drift to 246c188 (TASK-013 merged), TASK-010 resumes after TASK-014's merge from its deploy step → next: delivery-slicer
 
 ## Profile
 Profile: sensitive
@@ -34,7 +34,7 @@ Policy-config-digest: sha256:70a1e411db96cd0912988eca4ddba1a4a3ce7e0ae677c6eb0ef
 
 ## Repository
 Execution-repository: /home/user/nakuru-poultry-platform
-Base-sha: b7fd1c8b9ddc13ce05a63b856a4233b3af5439ae
+Base-sha: 246c1887560a5656281835a14601549517626b4c
 Agent-toolkit-version: v1.0.2
 Agent-toolkit-commit: 2db06e7f2ed25721f86de3aa95561f166d9c67c8
 
@@ -104,7 +104,7 @@ Current-handoff: v022
 | handoff/v019 | handoff | v019 | sha256:7f1936adf76dcf2a9832bbe589104685c66a17eb9f0b26fbd946844f318269ea | invalidated |
 | handoff/v020 | handoff | v020 | sha256:83fda115ddc960e1ce8fd9762c79d2b27018be14de97cd8f8f592c6a38a1fd8c | withdrawn |
 | handoff/v021 | handoff | v021 | sha256:139b7c552cfd00a34d30ef5d2a59027d026f975d7ed55f6f2e6d96b22c9779de | invalidated |
-| handoff/v022 | handoff | v022 | sha256:0f2ddb56535813e15dd79345eb5a5025a18377b553ec5acd00ff02a1d5e62a00 | approved |
+| handoff/v022 | handoff | v022 | sha256:0f2ddb56535813e15dd79345eb5a5025a18377b553ec5acd00ff02a1d5e62a00 | invalidated |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -352,6 +352,7 @@ Coverage: handoff v022 sha256:0f2ddb56535813e15dd79345eb5a5025a18377b553ec5acd00
 | 2026-12-10T00:05:28Z | handoff/v021 | sha256:139b7c552cfd00a34d30ef5d2a59027d026f975d7ed55f6f2e6d96b22c9779de | exported | commit=bc917e50e4dafbc6282290a830b1a400f0a1d7f2 |
 | 2026-12-10T00:10:25Z | handoff/v021 | sha256:139b7c552cfd00a34d30ef5d2a59027d026f975d7ed55f6f2e6d96b22c9779de | rejected | route=readiness-rework; source=export bc917e50e4dafbc6282290a830b1a400f0a1d7f2, building record .agent-pipeline/tasks/T-029.md (spec draft, open question 2), build clone at b7fd1c8b9ddc13ce05a63b856a4233b3af5439ae; reason=TASK-013 build environment (readiness-018 F-049 realised): the app image build fails in this cloud build session because pip inside docker build cannot reach the network through the session proxy and does not trust its certificate. The lead proved a local-only workaround on a scratch copy of b7fd1c8: the session CA copied into the build context, PIP_CERT set, build network host and the proxy passed as a build argument, image built. komy chose: Allow a local tweak (Recommended), never committed, written up in the evidence |
 | 2026-12-10T00:21:16Z | handoff/v022 | sha256:0f2ddb56535813e15dd79345eb5a5025a18377b553ec5acd00ff02a1d5e62a00 | exported | commit=691c11455941dd7961a62aa67df28ca81345de3d |
+| 2026-12-10T01:12:30Z | handoff/v022 | sha256:0f2ddb56535813e15dd79345eb5a5025a18377b553ec5acd00ff02a1d5e62a00 | rejected | route=readiness-rework; source=export 691c11455941dd7961a62aa67df28ca81345de3d, kenya-poultry merge 246c1887560a5656281835a14601549517626b4c (pull request 26), building record .agent-pipeline/tasks/T-029.md; reason=TASK-013 merged (kenya-poultry pull request 26, 246c188, building record .agent-pipeline/tasks/T-029.md). At the merge approval komy as data-owner refused TASK-013 AC3's remaining exposure (an invalid-input error message can quote the bad value, planner none found, platform not shown for every view): Not acceptable. Asked to reconcile with the merge, komy chose: Merge, then close gap (Recommended), a follow-up task that stops the database writing error lines at all, before the TASK-010 sitting finishes, knowing database error lines are then lost for diagnosis while the website's own logs stay. Also packet drift: main moved from b7fd1c8 to 246c188 |
 
 ## Transition log
 | When | From | To | Owner | Evidence |
@@ -499,3 +500,5 @@ Coverage: handoff v022 sha256:0f2ddb56535813e15dd79345eb5a5025a18377b553ec5acd00
 | 2026-12-10T00:11:49Z | readiness-rework | readiness-review | independent-challenger | handoff v022 frozen: one narrow change from v021, a local-only never-committed build allowance in TASK-013's local environment (session CA, Dockerfile variant adding only the CA and PIP_CERT, build network host, proxy build arguments, one override file) after readiness-018 F-049 happened (komy: Allow a local tweak), stop only if the build fails even so, Base-sha b7fd1c8 |
 | 2026-12-10T00:21:00Z | readiness-review | handoff-approval | human:komy (product-owner) | readiness-019 READY WITH ACCEPTED RISKS on v022, F-054 low (lead since built through docker compose build with a local override at b7fd1c8 on a scratch copy, image built), F-055 low, F-056 medium and F-057 to F-059 low (carried from F-050 to F-053, local practice setup), all accepted by komy with this approval — komy: "Approve (Recommended)" [user-turn:2026-12-10-approve-i002-v022] |
 | 2026-12-10T00:21:07Z | handoff-approval | ready-with-accepted-risks | lead | handoff v022 approved by komy (product-owner,risk-owner,data-owner) against sha256:0f2ddb56535813e15dd79345eb5a5025a18377b553ec5acd00ff02a1d5e62a00 |
+| 2026-12-10T01:12:30Z | ready-with-accepted-risks | handoff-rejected | lead | execution rejected handoff/v022: TASK-013 merged (kenya-poultry pull request 26, 246c188, building record .agent-pipeline/tasks/T-029.md). At the merge approval komy as data-owner refused TASK-013 AC3's remaining exposure (an invalid-input error message can quote the bad value, planner none found, platform not shown for every view): Not acceptable. Asked to reconcile with the merge, komy chose: Merge, then close gap (Recommended), a follow-up task that stops the database writing error lines at all, before the TASK-010 sitting finishes, knowing database error lines are then lost for diagnosis while the website's own logs stay. Also packet drift: main moved from b7fd1c8 to 246c188 (route readiness-rework) |
+| 2026-12-10T01:12:32Z | handoff-rejected | readiness-rework | delivery-slicer | add follow-up TASK-014 before TASK-010 resumes: the db service also stops writing ERROR-level lines (server-wide, start-up setting, komy: Merge, then close gap), packet-only drift to 246c188 (TASK-013 merged), TASK-010 resumes after TASK-014's merge from its deploy step |

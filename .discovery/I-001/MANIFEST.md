@@ -10,12 +10,12 @@
 Initiative: I-001
 Title: Farm planner, blog and academy add-on for Kenyan poultry farmers
 Created: 2026-11-27T17:52:59Z
-Status: ready-with-accepted-risks
-Current-owner: lead
+Status: readiness-rework
+Current-owner: delivery-slicer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: handoff v025 approved by komy (product-owner,risk-owner,data-owner) against sha256:85e581f2baed4068b31af672c0f6f071903d8907a9962eebc661cfcf14a5796a → next: lead
+Latest-handoff: packet-only drift refresh to 1756d3c (pull requests 28 and 29), record the TASK-014 day-0 window of 2026-12-10 as superseded, new day 0 after the 2026-12-10T16:07:41Z TASK-016 deploy with the planner live, TASK-013 day 8 on 2026-12-18 or later (counted from the new day 0), carry readiness-023 F-060 to F-064 → next: delivery-slicer
 
 ## Profile
 Profile: standard
@@ -34,7 +34,7 @@ Policy-config-digest: sha256:70a1e411db96cd0912988eca4ddba1a4a3ce7e0ae677c6eb0ef
 
 ## Repository
 Execution-repository: /home/user/nakuru-poultry-platform
-Base-sha: 8c5f96020960c0ad9e9f309ce403512e22b3e5a1
+Base-sha: 1756d3c5e3c9eb47913f6513d4eab1c386cfd8ad
 Agent-toolkit-version: v1.0.2
 Agent-toolkit-commit: 2db06e7f2ed25721f86de3aa95561f166d9c67c8
 
@@ -114,7 +114,7 @@ Current-handoff: v025
 | handoff/v022 | handoff | v022 | sha256:c02d30514fdc2385c0bf5093cf0cf78bd94854a9e416f0a7154990d64e1df6f9 | withdrawn |
 | handoff/v023 | handoff | v023 | sha256:27cb336b7e10fb17bdf4ae1cd068e46fe6e7479a4e452c71b2ac74001e3e6b12 | invalidated |
 | handoff/v024 | handoff | v024 | sha256:4c1961c569309f66426476af8e41f3869bd13ec7ced8495bb4f9ccadb6832544 | invalidated |
-| handoff/v025 | handoff | v025 | sha256:85e581f2baed4068b31af672c0f6f071903d8907a9962eebc661cfcf14a5796a | approved |
+| handoff/v025 | handoff | v025 | sha256:85e581f2baed4068b31af672c0f6f071903d8907a9962eebc661cfcf14a5796a | invalidated |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -342,6 +342,7 @@ Coverage: handoff v025 sha256:85e581f2baed4068b31af672c0f6f071903d8907a9962eebc6
 | 2026-12-08T19:27:52Z | handoff/v024 | sha256:4c1961c569309f66426476af8e41f3869bd13ec7ced8495bb4f9ccadb6832544 | exported | commit=39551b6695fa9c17a079b4efbe6b94062250c9ec |
 | 2026-12-10T08:38:26Z | handoff/v024 | sha256:4c1961c569309f66426476af8e41f3869bd13ec7ced8495bb4f9ccadb6832544 | rejected | route=readiness-rework; source=export 39551b6695fa9c17a079b4efbe6b94062250c9ec, building records .agent-pipeline/tasks/T-025.md and T-027.md, relay record evidence/I002-TASK-010/sitting.md, kenya-poultry main 8c5f96020960c0ad9e9f309ce403512e22b3e5a1; reason=On komy's instruction the day-8 test (TASK-013 of this packet, building record T-025) was stopped and the planner made live first (I-002 TASK-010, T-027, done 2026-12-10: planner public with no end date since 2026-12-09T16:01:03Z). The hosted copy has since changed: kenya-poultry main moved from 3d1aca6 to 8c5f960 (pull requests 24 to 27: planner migration fix, planner database rights, database error-log settings), last deployed 2026-12-10T07:34:32Z. The 8-day count must restart with a new day 0 after that deploy and include the planner (readiness-016 F-040, I-002 readiness-019 F-047) |
 | 2026-12-10T09:02:11Z | handoff/v025 | sha256:85e581f2baed4068b31af672c0f6f071903d8907a9962eebc661cfcf14a5796a | exported | commit=9e50bcadfa5d5f565057b094010c30e77de35ec7 |
+| 2026-12-10T19:25:53Z | handoff/v025 | sha256:85e581f2baed4068b31af672c0f6f071903d8907a9962eebc661cfcf14a5796a | rejected | route=readiness-rework; source=export commit=9e50bcadfa5d5f565057b094010c30e77de35ec7 (handoff/v025), execution: claude30 .agent-pipeline/tasks/T-034.md and evidence/I002-TASK-016/sitting.md (I-002 TASK-016 hosted deploy, done 2026-12-10); reason=The hosted copy changed after the TASK-014 day-0 sitting: kenya-poultry main moved from 8c5f960 to 1756d3c (pull requests 28 and 29: the platform wording and the clearer planner refusals, I-002 TASK-015) and was deployed on 2026-12-10 by I-002 TASK-016, deploy end 2026-12-10T16:07:41Z (1796918861), with the planner kept on. komy chose that the 8-day window restarts after this deploy (Add as soon as ready), so a new day 0 after 16:07:41Z is needed |
 
 ## Transition log
 | When | From | To | Owner | Evidence |
@@ -516,3 +517,5 @@ Coverage: handoff v025 sha256:85e581f2baed4068b31af672c0f6f071903d8907a9962eebc6
 | 2026-12-10T08:50:48Z | readiness-rework | readiness-review | independent-challenger | handoff v025 frozen: packet-only drift to 8c5f960 (I-002 pull requests 24 to 27), stopped day-8 window recorded, new TASK-014 day-0 sitting on 2026-12-10 with the planner live, TASK-013 day 8 on 2026-12-18 or later, komy's four 2026-12-10 answers written in |
 | 2026-12-10T09:02:00Z | readiness-review | handoff-approval | human:komy (product-owner) | readiness-023 READY WITH ACCEPTED RISKS on v025: F-060 medium (T-025 guide rules clash with the live planner, fixed before day 8, TASK-014 records what TASK-013 needs), F-061 to F-064 low, check-drift lists exactly the 11 paths the drift assessment covers, accepted by komy with this approval — komy: "Approve (Recommended)" [user-turn:2026-12-10-approve-i001-v025] |
 | 2026-12-10T09:02:04Z | handoff-approval | ready-with-accepted-risks | lead | handoff v025 approved by komy (product-owner,risk-owner,data-owner) against sha256:85e581f2baed4068b31af672c0f6f071903d8907a9962eebc661cfcf14a5796a |
+| 2026-12-10T19:25:53Z | ready-with-accepted-risks | handoff-rejected | lead | execution rejected handoff/v025: The hosted copy changed after the TASK-014 day-0 sitting: kenya-poultry main moved from 8c5f960 to 1756d3c (pull requests 28 and 29: the platform wording and the clearer planner refusals, I-002 TASK-015) and was deployed on 2026-12-10 by I-002 TASK-016, deploy end 2026-12-10T16:07:41Z (1796918861), with the planner kept on. komy chose that the 8-day window restarts after this deploy (Add as soon as ready), so a new day 0 after 16:07:41Z is needed (route readiness-rework) |
+| 2026-12-10T19:25:58Z | handoff-rejected | readiness-rework | delivery-slicer | packet-only drift refresh to 1756d3c (pull requests 28 and 29), record the TASK-014 day-0 window of 2026-12-10 as superseded, new day 0 after the 2026-12-10T16:07:41Z TASK-016 deploy with the planner live, TASK-013 day 8 on 2026-12-18 or later (counted from the new day 0), carry readiness-023 F-060 to F-064 |

@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: readiness-rework
-Current-owner: delivery-slicer
+Status: readiness-review
+Current-owner: independent-challenger
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: readiness-023 NOT READY on v026: F-071 to F-074 medium (migrations at deploy, visitor-proof counts, wording-slot engine test, production drift check), F-075 to F-077 low, packet-only fixes → next: delivery-slicer
+Latest-handoff: handoff v027 frozen: closes readiness-023 F-071 to F-077 (expected migrations at deploy, per-run and window-difference checks safe with visitors, new wordings outside the engine slot test, runtime drift check on every copy with a 5 minute limit, T-032 strings checked, pre-merge reading, record wording) → next: independent-challenger
 
 ## Profile
 Profile: sensitive
@@ -114,7 +114,8 @@ Current-handoff: v025
 | design/v008 | design | v008 | sha256:b8ba16ec7521988d6cc93f09a8f1afb67224eea3b01c2cafc7c456468689597d | withdrawn |
 | design/v009 | design | v009 | sha256:b0eec285cf05cdd8d7b67382d10faaba4128dc21df10d6125c19829076b95929 | approved |
 | delivery/v006 | delivery | v006 | sha256:991a60910468f494e49c3630c44289e9c6d75b54c250f8ccf8b655a79f33f8c6 | approved |
-| handoff/v026 | handoff | v026 | sha256:7ea10f9a2a3d2d5965dfe91f2e36d3bc167003fa5e487d9902b208fc0fcfa7d8 | candidate |
+| handoff/v026 | handoff | v026 | sha256:7ea10f9a2a3d2d5965dfe91f2e36d3bc167003fa5e487d9902b208fc0fcfa7d8 | withdrawn |
+| handoff/v027 | handoff | v027 | sha256:3eb5bb515dcf17d386d98bc88d2adfcd9461567c5b4d9698216072b3298e676f | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -563,3 +564,4 @@ Coverage: delivery v006 sha256:991a60910468f494e49c3630c44289e9c6d75b54c250f8ccf
 | 2026-12-10T13:05:49Z | delivery-approval | slicing | delivery-slicer | delivery v006 approved by komy (product-owner,delivery-rep) against sha256:991a60910468f494e49c3630c44289e9c6d75b54c250f8ccf8b655a79f33f8c6; draft the Now-slice handoff packet |
 | 2026-12-10T13:06:37Z | slicing | readiness-review | independent-challenger | handoff v026 frozen: TASK-015 (separate validator, per-answer messages, two bands, drift checks) and TASK-016 (hosted deploy and check after komy's reading of the new lines), Base-sha 593bcaf, delivery v006, design v009, requirements v014 |
 | 2026-12-10T13:13:41Z | readiness-review | readiness-rework | delivery-slicer | readiness-023 NOT READY on v026: F-071 to F-074 medium (migrations at deploy, visitor-proof counts, wording-slot engine test, production drift check), F-075 to F-077 low, packet-only fixes |
+| 2026-12-10T13:16:37Z | readiness-rework | readiness-review | independent-challenger | handoff v027 frozen: closes readiness-023 F-071 to F-077 (expected migrations at deploy, per-run and window-difference checks safe with visitors, new wordings outside the engine slot test, runtime drift check on every copy with a 5 minute limit, T-032 strings checked, pre-merge reading, record wording) |

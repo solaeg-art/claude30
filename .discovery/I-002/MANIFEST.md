@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: ready-with-accepted-risks
-Current-owner: lead
+Status: requirements-rework
+Current-owner: business-analyst
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: handoff v025 approved by komy (product-owner,risk-owner,data-owner) against sha256:a32a8b254935963ff9b8ff08013f7742a697fff624f5e7b3f1cc6246ed4cec4c → next: lead
+Latest-handoff: gate 2 reopened by komy: komy asked on 2026-12-10, after a browser submit on the live test copy was refused with the general message: yes, make the message say which answer is wrong. FR-009 must name the answer or answers that do not fit and the allowed range or choice, in English and Swahili, still with no AI request and no plan. komy chose to put it on the copy as soon as it is built, restarting the I-001 8-day window; invalidated: requirements/v012 design/v006 delivery/v005 handoff/v025 → next: business-analyst
 
 ## Profile
 Profile: sensitive
@@ -71,7 +71,7 @@ Current-handoff: v025
 | requirements/v009 | requirements | v009 | sha256:c5adaa572cc5cd8adc2e4fcad5a32447b91ce5bcd315b3dd9a31e6272dced2fa | withdrawn |
 | requirements/v010 | requirements | v010 | sha256:a79961cb00601763db58f22f30b6b7a79aff39219304d2265d0234feb39a9ed0 | withdrawn |
 | requirements/v011 | requirements | v011 | sha256:9bb279fb5b1bdf6e6843987119ef72e89d7c8680ffe3bf2b421c40e1b83d7eaf | withdrawn |
-| requirements/v012 | requirements | v012 | sha256:e4247b602d1fe8c577638dadef2d96931ffaf100fb3d6664a5b322f2f6305ef9 | approved |
+| requirements/v012 | requirements | v012 | sha256:e4247b602d1fe8c577638dadef2d96931ffaf100fb3d6664a5b322f2f6305ef9 | invalidated |
 | design/v001 | design | v001 | sha256:ed4bf5c52cac9713573aba242c6f912cd31710ed4c93b60133d090c3183691e4 | withdrawn |
 | design/v002 | design | v002 | sha256:7a77129f5231f24893b3b7e5516188bb4cfa756c9897a419f9ed73c8c5348c5f | invalidated |
 | delivery/v001 | delivery | v001 | sha256:45a5945cfd32f68df90a19dcd34ed1688de82d1d0ef94a48a86d06782f37aa70 | invalidated |
@@ -94,8 +94,8 @@ Current-handoff: v025
 | handoff/v011 | handoff | v011 | sha256:4eec14f055df81907949beabd00ec2b480eeb85448d3f7d053a9a0cdb774ee68 | withdrawn |
 | handoff/v012 | handoff | v012 | sha256:5c9c4671b6adeb0d1935b0a9cdcba802ddad85c550e922843c8b4e29df9584d7 | withdrawn |
 | handoff/v013 | handoff | v013 | sha256:454d25889bba6c09dba06b8ebbec3c6c856a5447603fd086998f754ed7a18919 | invalidated |
-| design/v006 | design | v006 | sha256:38e621b1cc30e25e9eec57a07c62cee48d51f37abd6c66b0a84f2382f1713242 | approved |
-| delivery/v005 | delivery | v005 | sha256:8dc097321a0b8a56f0cbcf645691e700dc34e938c6a57d6ad0363c8fb5deb9e0 | approved |
+| design/v006 | design | v006 | sha256:38e621b1cc30e25e9eec57a07c62cee48d51f37abd6c66b0a84f2382f1713242 | invalidated |
+| delivery/v005 | delivery | v005 | sha256:8dc097321a0b8a56f0cbcf645691e700dc34e938c6a57d6ad0363c8fb5deb9e0 | invalidated |
 | handoff/v014 | handoff | v014 | sha256:21f63d0b46b2c9b92b6806ad1c208c056ba7ee24d4d4728af0a089fc80674233 | invalidated |
 | handoff/v015 | handoff | v015 | sha256:4252cf198ec878c12feaae246ed0d243854f6438137d7451ea5ae140bbabe3f3 | invalidated |
 | handoff/v016 | handoff | v016 | sha256:8e5e19950e2bae1f86287feac1ff695a0b69188862f6678f94a98bbf4b449718 | invalidated |
@@ -107,7 +107,7 @@ Current-handoff: v025
 | handoff/v022 | handoff | v022 | sha256:0f2ddb56535813e15dd79345eb5a5025a18377b553ec5acd00ff02a1d5e62a00 | invalidated |
 | handoff/v023 | handoff | v023 | sha256:111fdb27fd0763944c83c9e24ef212cb49f2a7929cf6786d6196749ed5335077 | withdrawn |
 | handoff/v024 | handoff | v024 | sha256:7a0e777fe41f58d3f3265444b96f60b3ac7d0195991ea47951fdbf1330e9b917 | invalidated |
-| handoff/v025 | handoff | v025 | sha256:a32a8b254935963ff9b8ff08013f7742a697fff624f5e7b3f1cc6246ed4cec4c | approved |
+| handoff/v025 | handoff | v025 | sha256:a32a8b254935963ff9b8ff08013f7742a697fff624f5e7b3f1cc6246ed4cec4c | invalidated |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -331,6 +331,7 @@ Coverage: handoff v025 sha256:a32a8b254935963ff9b8ff08013f7742a697fff624f5e7b3f1
 | 2026-12-06T17:36:00Z | 5 | SLICE-001,SLICE-002 | delivery/v002 handoff/v006 | SLICE-001 done (SPIKE-004 yes T-012 T-013, SPIKE-002 yes T-014), re-slice so SLICE-002 becomes Now and plan its packet | komy | user-turn:2026-12-06/Yes, reopen it (Recommended) |
 | 2026-12-07T17:52:17Z | 4 | ADR-015,RISK-207,SLICE-002,TASK-009 | design/v002 delivery/v003 handoff/v009 | Owner allows one small, limited change to the shared page style file (tighter wide-screen top tabs, front-page brand tagline hidden on narrow phones) so the Planner tab and the Farm planner link fit. ADR-015's file list and S4 must change. | komy | user-turn:2026-12-07/Yes, reopen the design (Recommended) |
 | 2026-12-07T22:57:12Z | 4 | ADR-015,VER-211,RISK-207,SLICE-002,TASK-009 | design/v005 delivery/v004 handoff/v013 | Owner chose to fix the 421 to 479 px front-page overflow before finishing TASK-009. The narrow-phone fit bound must change from 420 to 479 px. | komy | user-turn:2026-12-07/Fix it first |
+| 2026-12-10T11:38:38Z | 2 | FR-009 | requirements/v012 design/v006 delivery/v005 handoff/v025 | komy asked on 2026-12-10, after a browser submit on the live test copy was refused with the general message: yes, make the message say which answer is wrong. FR-009 must name the answer or answers that do not fit and the allowed range or choice, in English and Swahili, still with no AI request and no plan. komy chose to put it on the copy as soon as it is built, restarting the I-001 8-day window | komy | user-turn:2026-12-10-fr009-name-the-answer |
 
 ## Execution handoff receipts
 | When | Key | Hash | Event | Detail |
@@ -520,3 +521,4 @@ Coverage: handoff v025 sha256:a32a8b254935963ff9b8ff08013f7742a697fff624f5e7b3f1
 | 2026-12-10T04:18:05Z | readiness-rework | readiness-review | independent-challenger | handoff v025 frozen: packet-only drift to 8c5f960 (TASK-014 merged, pull request 27, main CI 48470134153 success), TASK-014 marked done, readiness-021 F-066 to F-068 addressed (corrected PANIC acceptance at the v024 approval, line-number citations, gap-count label), TASK-010 criteria unchanged |
 | 2026-12-10T04:23:48Z | readiness-review | handoff-approval | human:komy (product-owner) | readiness-022 READY WITH ACCEPTED RISKS on v025: F-069 low (TASK-014 evidence cites the first PANIC answer, line 47, not the corrected v024 acceptance), F-070 low (TASK-014 criteria the tester did not re-run, now recorded in T-030 Test results, first independent check is TASK-010 AC7), accepted by komy with this approval — komy: "Approve (Recommended)" [user-turn:2026-12-10-approve-i002-v025] |
 | 2026-12-10T04:23:52Z | handoff-approval | ready-with-accepted-risks | lead | handoff v025 approved by komy (product-owner,risk-owner,data-owner) against sha256:a32a8b254935963ff9b8ff08013f7742a697fff624f5e7b3f1cc6246ed4cec4c |
+| 2026-12-10T11:38:38Z | ready-with-accepted-risks | requirements-rework | business-analyst | gate 2 reopened by komy: komy asked on 2026-12-10, after a browser submit on the live test copy was refused with the general message: yes, make the message say which answer is wrong. FR-009 must name the answer or answers that do not fit and the allowed range or choice, in English and Swahili, still with no AI request and no plan. komy chose to put it on the copy as soon as it is built, restarting the I-001 8-day window; invalidated: requirements/v012 design/v006 delivery/v005 handoff/v025 |

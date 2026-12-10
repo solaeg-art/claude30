@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: ready-with-accepted-risks
-Current-owner: lead
+Status: readiness-rework
+Current-owner: delivery-slicer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: handoff v024 approved by komy (product-owner,risk-owner,data-owner) against sha256:7a0e777fe41f58d3f3265444b96f60b3ac7d0195991ea47951fdbf1330e9b917 → next: lead
+Latest-handoff: packet-only drift to 8c5f960 (TASK-014 merged, pull request 27), TASK-014 marked done, TASK-010 resumes from its deploy step with all three settings → next: delivery-slicer
 
 ## Profile
 Profile: sensitive
@@ -34,7 +34,7 @@ Policy-config-digest: sha256:70a1e411db96cd0912988eca4ddba1a4a3ce7e0ae677c6eb0ef
 
 ## Repository
 Execution-repository: /home/user/nakuru-poultry-platform
-Base-sha: 246c1887560a5656281835a14601549517626b4c
+Base-sha: 8c5f96020960c0ad9e9f309ce403512e22b3e5a1
 Agent-toolkit-version: v1.0.2
 Agent-toolkit-commit: 2db06e7f2ed25721f86de3aa95561f166d9c67c8
 
@@ -106,7 +106,7 @@ Current-handoff: v024
 | handoff/v021 | handoff | v021 | sha256:139b7c552cfd00a34d30ef5d2a59027d026f975d7ed55f6f2e6d96b22c9779de | invalidated |
 | handoff/v022 | handoff | v022 | sha256:0f2ddb56535813e15dd79345eb5a5025a18377b553ec5acd00ff02a1d5e62a00 | invalidated |
 | handoff/v023 | handoff | v023 | sha256:111fdb27fd0763944c83c9e24ef212cb49f2a7929cf6786d6196749ed5335077 | withdrawn |
-| handoff/v024 | handoff | v024 | sha256:7a0e777fe41f58d3f3265444b96f60b3ac7d0195991ea47951fdbf1330e9b917 | approved |
+| handoff/v024 | handoff | v024 | sha256:7a0e777fe41f58d3f3265444b96f60b3ac7d0195991ea47951fdbf1330e9b917 | invalidated |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -357,6 +357,7 @@ Coverage: handoff v024 sha256:7a0e777fe41f58d3f3265444b96f60b3ac7d0195991ea47951
 | 2026-12-10T00:21:16Z | handoff/v022 | sha256:0f2ddb56535813e15dd79345eb5a5025a18377b553ec5acd00ff02a1d5e62a00 | exported | commit=691c11455941dd7961a62aa67df28ca81345de3d |
 | 2026-12-10T01:12:30Z | handoff/v022 | sha256:0f2ddb56535813e15dd79345eb5a5025a18377b553ec5acd00ff02a1d5e62a00 | rejected | route=readiness-rework; source=export 691c11455941dd7961a62aa67df28ca81345de3d, kenya-poultry merge 246c1887560a5656281835a14601549517626b4c (pull request 26), building record .agent-pipeline/tasks/T-029.md; reason=TASK-013 merged (kenya-poultry pull request 26, 246c188, building record .agent-pipeline/tasks/T-029.md). At the merge approval komy as data-owner refused TASK-013 AC3's remaining exposure (an invalid-input error message can quote the bad value, planner none found, platform not shown for every view): Not acceptable. Asked to reconcile with the merge, komy chose: Merge, then close gap (Recommended), a follow-up task that stops the database writing error lines at all, before the TASK-010 sitting finishes, knowing database error lines are then lost for diagnosis while the website's own logs stay. Also packet drift: main moved from b7fd1c8 to 246c188 |
 | 2026-12-10T01:43:48Z | handoff/v024 | sha256:7a0e777fe41f58d3f3265444b96f60b3ac7d0195991ea47951fdbf1330e9b917 | exported | commit=9fb814eafac7dd0592dede9bcd42a85541c5cf19 |
+| 2026-12-10T04:12:17Z | handoff/v024 | sha256:7a0e777fe41f58d3f3265444b96f60b3ac7d0195991ea47951fdbf1330e9b917 | rejected | route=readiness-rework; source=export 9fb814eafac7dd0592dede9bcd42a85541c5cf19 vs kenya-poultry merge 8c5f96020960c0ad9e9f309ce403512e22b3e5a1 (pull request 27), building record .agent-pipeline/tasks/T-030.md; reason=S7 drift after TASK-014: main moved from 246c188 to 8c5f960 (kenya-poultry pull request 27, T-030, log_min_messages=log on the db service, merged by komy's approval). TASK-010 needs the refreshed Base-sha and TASK-014 marked done before its second resume |
 
 ## Transition log
 | When | From | To | Owner | Evidence |
@@ -511,3 +512,5 @@ Coverage: handoff v024 sha256:7a0e777fe41f58d3f3265444b96f60b3ac7d0195991ea47951
 | 2026-12-10T01:30:45Z | readiness-rework | readiness-review | independent-challenger | handoff v024 frozen: closes readiness-020 F-060 to F-065 (TASK-014 value log_min_messages=log by komy: Gentler keep notes, PANIC-with-statement residual accepted by komy under RISK-201, pin tightened, forced FATAL in each capture, stale wording and I-001 note fixed, gap count split), Base-sha 246c188 |
 | 2026-12-10T01:43:25Z | readiness-review | handoff-approval | human:komy (product-owner) | readiness-021 READY WITH ACCEPTED RISKS on v024: F-066 medium (PANIC-with-statement acceptance re-put to komy on the corrected basis: unnoticed, not deletable line by line, ages out in about 5 to 6 days, komy: Yes, accept), F-067 and F-068 low (citation lines, gap-count label), all accepted by komy with this approval — komy: "Approve (Recommended)" [user-turn:2026-12-10-approve-i002-v024] |
 | 2026-12-10T01:43:39Z | handoff-approval | ready-with-accepted-risks | lead | handoff v024 approved by komy (product-owner,risk-owner,data-owner) against sha256:7a0e777fe41f58d3f3265444b96f60b3ac7d0195991ea47951fdbf1330e9b917 |
+| 2026-12-10T04:12:18Z | ready-with-accepted-risks | handoff-rejected | lead | execution rejected handoff/v024: S7 drift after TASK-014: main moved from 246c188 to 8c5f960 (kenya-poultry pull request 27, T-030, log_min_messages=log on the db service, merged by komy's approval). TASK-010 needs the refreshed Base-sha and TASK-014 marked done before its second resume (route readiness-rework) |
+| 2026-12-10T04:12:19Z | handoff-rejected | readiness-rework | delivery-slicer | packet-only drift to 8c5f960 (TASK-014 merged, pull request 27), TASK-014 marked done, TASK-010 resumes from its deploy step with all three settings |

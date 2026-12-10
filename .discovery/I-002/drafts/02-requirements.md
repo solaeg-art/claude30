@@ -291,11 +291,22 @@
 > source, rationale, consequence, example, oracle, dependencies, open
 > questions) and the matching prose in "Exceptions and manual fallbacks"
 > ("Inputs too small or out of range"). The limits themselves are not
-> changed. FR-001 is not edited: its "the FR-009 message" still points
-> to FR-009, which now says what that message contains. VER-009 is not
-> edited because it is outside the impact set; see "Notes for the lead".
-> Three non-blocking questions are proposed (PQ-111 to PQ-113, "Open
-> questions").
+> changed. komy then answered the three questions proposed here
+> (receipt user-turn:2026-12-10-fr001-remove-under-200k; written copy
+> on the last line of `evidence/I001-TASK-014/sitting.md`): PQ-111 and
+> PQ-112 "Yes, like that (Recommended)" (a heading line, then one line
+> per wrong answer with the allowed range in the farmer's unit, his
+> number not repeated, feet rounded as proposed); PQ-113 "Remove the
+> choice" (the "under KES 200,000" budget band is taken off the form).
+> The lead widened the reopen to FR-001 and FR-009 (MANIFEST.md
+> Invalidations, 2026-12-10T11:43:45Z). So FR-001's statement, source
+> and oracle now list two budget bands; FR-009 drops its budget clause
+> (c) and oracle case (10), and case (15) is now layers not a whole
+> number plus length too short. The fixed-texts example in "Kinds of
+> number in a plan" no longer quotes the removed band. One non-blocking
+> question is proposed: PQ-114 (what a submit still sending the old
+> band sees). VER-009 must change to cover the new cases and is outside
+> the impact set; see "Notes for the lead".
 > Every `Priority`, every RISK `Treatment`, `Likelihood` and `Impact`, and
 > every number marked "analyst proposal" is the analyst's proposal; komy
 > decides them at approval.
@@ -1150,17 +1161,17 @@ Open-questions: none. Q-024 is answered yes and reconciled by Q-074 A (SRC-045).
 Owning-gate: 2
 Links: BR-002
 Verification: VER-009
-Statement: When the farmer's answers do not fit the checked rules, the planner makes no AI request, shows no plan, and shows a plain message in the farmer's language (English or Swahili) that names each answer that does not fit and says what is allowed for it. An answer does not fit when: (a) the length or width is outside the range the checked rules allow, or is smaller than the smallest house the checked rules allow (the house's length for the length, its width for the width); (b) the target number of layers is not a whole number, or is outside the range the checked rules allow; (c) the budget band is below the lowest band the checked rules allow; or (d) the length, width or target number of layers is empty or cannot be read as a number. Every answer that does not fit is named, not only the first, and no answer that fits is named. What the message says is allowed is what the checked rules would accept for that answer, never a wider range. Where the message gives a size, it gives it in the unit the farmer picked (metres or feet). The message repeats no free text (the form has none, FR-001). Whether the message gives the allowed numbers (PQ-111), its exact wording (PQ-112) and the wording of the budget refusal (PQ-113) are open; its English and Swahili wordings join the list of fixed wordings komy approves (Q-070). The limits themselves are unchanged and come from the checked rules (Q-002, Q-033). (Birds other than layers cannot be asked for: the form has no bird-type field, FR-001. Asking for more layers than fit is not an error: FR-015.)
-Source: MANIFEST.md Invalidations row 2026-12-10T11:38:38Z (komy, receipt user-turn:2026-12-10-fr009-name-the-answer: "yes, make the message say which answer is wrong", after his own browser submit on the live test copy was refused with the general message; written copy: last line of `evidence/I001-TASK-014/sitting.md`); SRC-017 and SRC-027 (Q-008), SRC-024 (Q-045, Q-046), SRC-043 (Q-070)
+Statement: When the farmer's answers do not fit the checked rules, the planner makes no AI request, shows no plan, and shows a plain message in the farmer's language (English or Swahili): first the heading line "Some answers do not fit the rules, so the planner makes no plan:", then one line for each answer that does not fit, naming the answer and giving the range the checked rules allow for it (for example "Length: must be from 3 to 30 metres."). An answer does not fit when: (a) the length or width is outside the range the checked rules allow, or is smaller than the smallest house the checked rules allow (the house's length for the length, its width for the width); (b) the target number of layers is not a whole number, or is outside the range the checked rules allow; or (d) the length, width or target number of layers is empty or cannot be read as a number. (The earlier clause (c), a budget band below the lowest allowed band, is removed: the form no longer offers "under KES 200,000", FR-001, so the budget band cannot fail.) Every answer that does not fit gets its line, not only the first, and no answer that fits gets one. The numbers come from the checked rules, never typed into the wording, and are the ones that really pass: for the length and width the range and the smallest house are taken together. Sizes are given in the unit the farmer picked (metres or feet); in feet, the smallest value is rounded up and the largest rounded down to one decimal place, so any number shown is accepted. The farmer's own number is not repeated back, and the message repeats no free text (the form has none, FR-001). A submit that sends a budget band not on the form's list (for example "under KES 200,000" from a form opened before the change) is refused as a choice not on the list: no AI request and no plan; whether its message names the budget (proposed: "Budget: choose one of the listed budgets.") or uses the general wording is open (PQ-114). The exact English and Swahili wordings join the list of fixed wordings komy approves (Q-070). The limits themselves are unchanged and come from the checked rules (Q-002, Q-033). (Birds other than layers cannot be asked for: the form has no bird-type field, FR-001. Asking for more layers than fit is not an error: FR-015.)
+Source: MANIFEST.md Invalidations row 2026-12-10T11:38:38Z (komy, receipt user-turn:2026-12-10-fr009-name-the-answer: "yes, make the message say which answer is wrong", after his own browser submit on the live test copy was refused with the general message); MANIFEST.md Invalidations row 2026-12-10T11:43:45Z (komy, receipt user-turn:2026-12-10-fr001-remove-under-200k: "Yes, like that (Recommended)" to PQ-111 and PQ-112, "Remove the choice" to PQ-113); written copy of both: last lines of `evidence/I001-TASK-014/sitting.md`; SRC-017 and SRC-027 (Q-008), SRC-024 (Q-045, Q-046), SRC-043 (Q-070)
 Rationale: The AI must not guess when the rules give no answer, and a farmer can only correct an answer he is told is wrong; komy's own refused submit did not say which one.
 Owner: product-owner
 Priority: must
 Consequence-of-omission: The farmer gets an invented plan; or he is refused again and again without knowing which answer to change, and gives up or asks komy.
-Example: Given made-up rules allowing a length of 2 to 30 m, a width of 1.5 to 12 m, a smallest house of 3 m by 2 m, 20 to 5000 layers and budget bands from "KES 200,000 to 500,000" up, when a farmer submits 2.5 m by 6 m, 300 layers and "KES 200,000 to 500,000", then he sees a message that names the length only and says what length is allowed, no plan, and no AI request is made; when he submits 8 ft by 20 ft instead, then the message names the length only and any size it gives is in feet; when he submits 10 m by 6 m, 150.5 layers and "under KES 200,000", then the message names the number of layers and the budget band, each with what is allowed, and does not name the length or width.
-Acceptance-oracle: On a test copy with made-up rules, each fixture below is submitted once in English and once in Swahili; for each, no plan is shown, the AI stand-in records no request, and the message shown names exactly the answers listed for that fixture and no other, each in its approved wording from komy's fixed-wording list (Q-070) in the page's language. Each fixture is otherwise valid. One failing answer: (1) length below the range; (2) length above the range; (3) length inside the range but shorter than the smallest house's length; (4) width below the range; (5) width above the range; (6) width inside the range but narrower than the smallest house's width; (7) layers below the range; (8) layers above the range; (9) layers not a whole number; (10) budget band below the lowest allowed band; (11) length empty; (12) width that cannot be read as a number; (13) layers that cannot be read as a number; (14) length in feet shorter than the smallest house's length, where every size the message gives is in feet. Two failing answers: (15) layers not a whole number and budget band below the lowest allowed band, where the message names both. For every fixture, what the message says is allowed is accepted by the planner when submitted as that answer, and, if the message gives numbers (PQ-111), each equals the checked rules' limit for that answer in the farmer's unit, rounded as PQ-111 settles.
+Example: Given made-up rules allowing a length of 2 to 30 m, a width of 1.5 to 12 m, a smallest house of 3 m by 2 m and 20 to 5000 layers, when a farmer submits 2.5 m by 6 m, 300 layers and "KES 200,000 to 500,000", then he sees the heading line and one line, "Length: must be from 3 to 30 metres.", no plan, and no AI request is made; when he submits 8 ft by 20 ft instead, then the one line names the length and gives "from 9.9 to 98.4 feet"; when he submits 2.5 m by 6 m and 150.5 layers, then he sees two lines, one for the length and one for the number of layers ("a whole number from 20 to 5000"), none for the width, and his 2.5 or 150.5 appears nowhere in the message.
+Acceptance-oracle: On a test copy with made-up rules, each fixture below is submitted once in English and once in Swahili; for each, no plan is shown, the AI stand-in records no request, and the message shown is the approved heading line followed by exactly one line for each answer listed for that fixture and no other, each in its approved wording from komy's fixed-wording list (Q-070) in the page's language, with no number the farmer typed. Each fixture is otherwise valid. One failing answer: (1) length below the range; (2) length above the range; (3) length inside the range but shorter than the smallest house's length; (4) width below the range; (5) width above the range; (6) width inside the range but narrower than the smallest house's width; (7) layers below the range; (8) layers above the range; (9) layers not a whole number; (10) removed (the budget band can no longer fail); (11) length empty; (12) width that cannot be read as a number; (13) layers that cannot be read as a number; (14) length in feet shorter than the smallest house's length, where the line gives its range in feet, the smallest value rounded up and the largest rounded down to one decimal place. Two failing answers: (15) layers not a whole number and length shorter than the smallest house's length, where the message has a line for each and none for the width. Old value: (16) budget band "under KES 200,000" sent with otherwise valid answers, where the message is the one PQ-114 settles. For every line, each number equals the checked rules' limit for that answer (for the length and width, the range and smallest house taken together) in the farmer's unit, and submitting a value at each number shown is accepted.
 Assumptions: none
-Dependencies: the fixed-wording list (Q-070); the checked rules' ranges, smallest house and lowest budget band (Q-002, Q-033)
-Open-questions: PQ-111, PQ-112, PQ-113 (proposed in this rework, all non-blocking; see "Open questions")
+Dependencies: FR-001 (the budget choices); the fixed-wording list (Q-070); the checked rules' ranges and smallest house (Q-002, Q-033)
+Open-questions: PQ-114 (proposed, non-blocking; see "Open questions"). PQ-111, PQ-112 and PQ-113 are answered (MANIFEST.md Invalidations row 2026-12-10T11:43:45Z).
 
 ## FR-010 - Count of final designs a month
 Owning-gate: 2
@@ -1821,9 +1832,9 @@ LP-P1 grows for 1, 2 and 3; the NFR-006 test set covers texts for the new
 choices; the notice (FR-011) already covers "his answers".
 
 ## Open questions
-Three non-blocking questions are proposed in the FR-009 rework (third
-Gate 2 reopen), ranked by decision impact: PQ-111, PQ-112, PQ-113. The
-lead assigns their recorded ids. Recorded open
+One non-blocking question is proposed in the FR-009 rework (third Gate
+2 reopen): PQ-114. PQ-111 to PQ-113, proposed earlier in this rework,
+are answered (below). The lead assigns recorded ids. Recorded open
 questions, not repeated here: Q-014, Q-018 and Q-025 to Q-027 (all
 non-blocking); Q-062 (Gate 3, non-blocking). Q-017, Q-058 and Q-059 are
 answered (SRC-031); Q-060 (proposed as PQ-60) is answered (SRC-035);
@@ -1839,7 +1850,34 @@ answered a and Q-080 is answered "carry on" (SRC-050; see "Answered
 since review pass 009"); Q-081 is answered a (SRC-051; see "Answered
 since review pass 010"). No blocking question is open.
 
-### PQ-111 - Does the FR-009 message give the allowed numbers?
+### PQ-114 - What a submit still sending "under KES 200,000" sees
+Class: non-blocking. Gate: 2. Answer owner: product-owner (komy).
+Due: before the building team's packet for this change is frozen, with
+the rest of the FR-009 wordings for the Q-070 list.
+Question: after "under KES 200,000" is taken off the form, a form opened
+before the change (or a saved page) can still send it. It is refused as
+a choice not on the list, with no plan and no AI request. Should the
+message have a line naming the budget, or show the general wording?
+Why it matters: FR-009's oracle case (16) checks this message, so the
+build cannot be checked without it; a farmer with an old open form who
+sees only the general wording will not know the budget is the answer to
+change.
+Example answers: (a) the FR-009 heading line, then "Budget: choose one
+of the listed budgets."; (b) the general wording used today ("These
+inputs do not fit the rules, so the planner makes no plan. Please check
+your numbers and the budget band, then try again."); (c) as (a), and
+the line also lists the two budgets.
+Recommended default: (a). It follows komy's "say which answer is
+wrong", uses his approved heading-line pattern, and its Swahili line
+joins the Q-070 list.
+
+### PQ-111 - Does the FR-009 message give the allowed numbers? (answered: yes, like that)
+Answer: "Yes, like that (Recommended)" (komy, 2026-12-10, receipt
+user-turn:2026-12-10-fr001-remove-under-200k; MANIFEST.md Invalidations
+row 2026-12-10T11:43:45Z; written copy on the last line of
+`evidence/I001-TASK-014/sitting.md`): the allowed range is given in the
+farmer's unit, and the feet rounding below stands. Carried by FR-009
+(statement, example, oracle).
 Class: non-blocking. Gate: 2. Answer owner: product-owner (komy).
 Due: at the approval of the requirements version that carries this
 FR-009, so the wordings can join the Q-070 list before the build.
@@ -1862,7 +1900,14 @@ taken together (with the test copy's made-up rules, length "from 3 to
 up and the largest rounded down to one decimal place (3 m shows as
 "9.9 feet", not "9.8"), so any number shown is always accepted.
 
-### PQ-112 - Exact wording of the FR-009 message, in English and Swahili
+### PQ-112 - Exact wording of the FR-009 message, in English and Swahili (answered: yes, like that)
+Answer: "Yes, like that (Recommended)" (same turn and receipt as
+PQ-111): the heading line "Some answers do not fit the rules, so the
+planner makes no plan:", then one line per wrong answer with the
+allowed range in the farmer's unit (for example "Length: must be from 3
+to 30 metres."), in English and Swahili; the farmer's own number is not
+repeated back; the exact Swahili text joins komy's Q-070 fixed-wording
+list. Carried by FR-009 (statement, example, oracle).
 Class: non-blocking. Gate: 2. Answer owner: product-owner (komy), who
 approves fixed wordings as one two-language list (Q-070).
 Due: before the building team's packet for this change is frozen.
@@ -1884,7 +1929,16 @@ into the page. The Swahili lines are written the same way as the other
 fixed Swahili wordings on the Q-070 list, and komy approves both
 languages together.
 
-### PQ-113 - How the budget refusal is worded
+### PQ-113 - How the budget refusal is worded (answered: remove the choice)
+Answer: "Remove the choice" (same turn and receipt as PQ-111): the
+"under KES 200,000" band is taken off the form, so FR-001 lists only
+"KES 200,000 to 500,000" and "over KES 500,000" and the budget band can
+no longer fail FR-009. The lead widened the reopen to FR-001 (MANIFEST.md
+Invalidations row 2026-12-10T11:43:45Z). Carried by FR-001 (statement,
+source, oracle), FR-009 (statement, example, oracle, dependencies), the
+exception "Inputs too small or out of range" and the fixed-texts row of
+"Kinds of number in a plan". What an old form still sending the removed
+value sees is PQ-114.
 Class: non-blocking. Gate: 2. Answer owner: product-owner (komy).
 Due: with PQ-112.
 Question: the "under KES 200,000" band is always refused, and the
@@ -2149,33 +2203,43 @@ and its observations are addressed within the recorded impact sets
 
 ## Notes for the lead (outside the drafts)
 - **FR-009 rework (third Gate 2 reopen, 2026-12-10):**
-  - VER-009 ("Inputs below the minimum get a message and no plan";
-    method "automated test over below-minimum fixtures") is outside the
-    impact set and is not edited. It already under-covers the v012
-    oracle (no above-maximum or non-whole fixtures) and does not check
-    that the message names the right answer or that both languages are
-    tried. Recommended: ask komy to widen the reopen to VER-009, with
-    a title such as "Each answer that does not fit is named, with no
-    plan and no AI request" and a method running FR-009's fixtures (1)
-    to (15) in English and Swahili, checking the named answers against
-    the approved wordings and that the AI stand-in received nothing.
+  - VER-009 must change, and is outside the impact set (FR-001,
+    FR-009), so it is not edited. Its title ("Inputs below the minimum
+    get a message and no plan") and method ("automated test over
+    below-minimum fixtures") cover only below-minimum cases; they do
+    not cover above-maximum, non-whole, unreadable, feet or two-answer
+    cases, the old budget value (case 16), the per-answer lines and
+    numbers, or both languages. Please widen the reopen to VER-009.
+    Proposed once widened: title "Each answer that does not fit gets
+    its line, with no plan and no AI request"; method "automated test
+    running FR-009's fixtures (1) to (9) and (11) to (16), each in
+    English and Swahili, checking the heading line, exactly one line
+    per listed answer in the approved Q-070 wording, numbers equal to
+    the checked rules' limits in the farmer's unit (feet rounded as
+    FR-009 says), no number the farmer typed, and that the AI stand-in
+    received nothing". VER-001 (FR-001's check) needs no change: it
+    checks the form's fields and choices against FR-001.
   - For komy's approval brief, these are analyst readings of "make the
     message say which answer is wrong": every failing answer is named,
     not only the first; an empty or unreadable length, width or number
     of layers is also named (FR-009 (d)), since it is an answer that is
-    wrong; and what the message says is allowed is never wider than what
-    the rules accept, so for the length and width the range and the
-    smallest house are taken together. He can confirm or change each.
+    wrong. He can confirm or change each. (Taking the range and the
+    smallest house together for the length and width was part of the
+    PQ-111 default he accepted.)
   - Not covered by FR-009, for Gate 4: the code at Base-sha 8c5f960
     shows the same general message for a submit that has no form token
     and for a fixed-choice value outside its list
-    (`apps/planner/views.py` submit; `apps/planner/validate.py`). Neither
-    is an answer the farmer can give through the form, so FR-009 asks
-    nothing of them; which message they get is a design matter.
-  - FR-001 is not edited: its statement and oracle say a value outside
-    the range "gets" or "is refused with the FR-009 message", which
-    still holds. The PQ-45 row in "Answered since review pass 001" is a
-    historical record and is not edited.
+    (`apps/planner/views.py` submit; `apps/planner/validate.py`). Apart
+    from the old budget value (FR-009 case 16, PQ-114), neither is an
+    answer the farmer can give through the form, so FR-009 asks nothing
+    of them; which message they get is a design matter. At that SHA the
+    removed band is also refused by the rule engine's lowest-band check
+    (`apps/planner/engine.py`, `inputs_out_of_range`); how the old value
+    is refused after the change is a design matter.
+  - FR-001's "a value outside them gets the FR-009 message" still
+    holds and is unchanged; FR-001 changes only for the budget choices.
+    The PQ-45 row in "Answered since review pass 001" is a historical
+    record and is not edited.
 - **SRC-039 and SRC-040 are on file:** both records exist in
   `evidence/`, and their source register rows in `01-stakeholders.md` are
   written from them.

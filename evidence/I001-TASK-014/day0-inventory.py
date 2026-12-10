@@ -444,14 +444,14 @@ def main():
         % (sha12(RUNID), ",".join(sha12(d) for d in DOCS)))
     out("now: %s" % iso(int(time.time())))
 
-    count, rid, doc, red, fw, fwrid, fwdoc, oldest = journal_scan()
+    count, rid, doc, red, fw, fwrid, fwdoc, joldest = journal_scan()
     out("== (a) journal ==")
     out("entries searched: %d | run id occurrences: %d | "
         "documentation-address occurrences: %d | [REDACTED] lines with "
         "run id: %d" % (count, rid, doc, red))
     out("journal total (AUTHORITATIVE): run id %d | docs %d" % (rid, doc))
-    out("journal oldest entry: %s (%s old)" % (iso(oldest), ago(oldest)))
-    if oldest is not None and int(time.time()) - oldest > 6 * 86400:
+    out("journal oldest entry: %s (%s old)" % (iso(joldest), ago(joldest)))
+    if joldest is not None and int(time.time()) - joldest > 6 * 86400:
         out("REPORT TO LEAD (S3): the journal oldest entry is older than 6 days")
 
     krid, kdoc, _kred, kcount = scan(

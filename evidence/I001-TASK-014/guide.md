@@ -955,14 +955,14 @@ def main():
         % (sha12(RUNID), ",".join(sha12(d) for d in DOCS)))
     out("now: %s" % iso(int(time.time())))
 
-    count, rid, doc, red, fw, fwrid, fwdoc, oldest = journal_scan()
+    count, rid, doc, red, fw, fwrid, fwdoc, joldest = journal_scan()
     out("== (a) journal ==")
     out("entries searched: %d | run id occurrences: %d | "
         "documentation-address occurrences: %d | [REDACTED] lines with "
         "run id: %d" % (count, rid, doc, red))
     out("journal total (AUTHORITATIVE): run id %d | docs %d" % (rid, doc))
-    out("journal oldest entry: %s (%s old)" % (iso(oldest), ago(oldest)))
-    if oldest is not None and int(time.time()) - oldest > 6 * 86400:
+    out("journal oldest entry: %s (%s old)" % (iso(joldest), ago(joldest)))
+    if joldest is not None and int(time.time()) - joldest > 6 * 86400:
         out("REPORT TO LEAD (S3): the journal oldest entry is older than 6 days")
 
     krid, kdoc, _kred, kcount = scan(
@@ -1055,8 +1055,8 @@ sha256sum /root/t031-inventory.py; wc -l /root/t031-inventory.py
 ```
 
 **What you should see:** the full sha256
-`8c8da6cbf873063b9c42b6a939eefb1e1dd2298ccf256650666e355aec40a68f`
-(first 12: `8c8da6cbf873`) and `532 /root/t031-inventory.py`.
+`184417a2338425a2e42cc18133420af0124f1c677b04252aa7f5d915be55700f`
+(first 12: `184417a23384`) and `532 /root/t031-inventory.py`.
 
 **Stop:** if either value differs, **do not run the program**. Remove it with
 `rm /root/t031-inventory.py` and tell the lead.

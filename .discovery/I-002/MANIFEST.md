@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: designing
-Current-owner: system-designer
+Status: design-review
+Current-owner: architecture-reviewer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: DEC-018 decided by komy: Option B, a separate validator with its own copy of the limits, design drafts to be rewritten for it → next: system-designer
+Latest-handoff: design v007 frozen for requirements v014 and DEC-018 Option B: separate answer-limits validator with signed copy and drift checks, ADR-016 rewritten, ADR-003 changed, RISK-215, VER-212 → next: architecture-reviewer
 
 ## Profile
 Profile: sensitive
@@ -110,6 +110,7 @@ Current-handoff: v025
 | handoff/v025 | handoff | v025 | sha256:a32a8b254935963ff9b8ff08013f7742a697fff624f5e7b3f1cc6246ed4cec4c | invalidated |
 | requirements/v013 | requirements | v013 | sha256:980d7eafac71079000fd51f7c5874ff61200653f647206a8319eb13ec8e8aeb8 | withdrawn |
 | requirements/v014 | requirements | v014 | sha256:0560ac34ce213424c23301fe14e88e0fa2f816980c39e395aa4d886d71038cc2 | approved |
+| design/v007 | design | v007 | sha256:70b86043e9884328890a37f796b693d06b77c2f20cdc48d0bb3229b892b6b410 | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -543,3 +544,4 @@ Coverage: requirements v014 sha256:0560ac34ce213424c23301fe14e88e0fa2f816980c39e
 | 2026-12-10T12:02:11Z | requirements-approval | requirements-approved | system-designer | requirements v014 approved by komy (product-owner) against sha256:0560ac34ce213424c23301fe14e88e0fa2f816980c39e395aa4d886d71038cc2 |
 | 2026-12-10T12:13:24Z | requirements-approved | options-review | human:komy (architect) | DEC-018 proposed for FR-009 in requirements v014: how the planner names the answers that do not fit |
 | 2026-12-10T12:15:05Z | options-review | designing | system-designer | DEC-018 decided by komy: Option B, a separate validator with its own copy of the limits, design drafts to be rewritten for it |
+| 2026-12-10T12:20:18Z | designing | design-review | architecture-reviewer | design v007 frozen for requirements v014 and DEC-018 Option B: separate answer-limits validator with signed copy and drift checks, ADR-016 rewritten, ADR-003 changed, RISK-215, VER-212 |

@@ -10,7 +10,10 @@
 > (sha256:0560ac34ce213424c23301fe14e88e0fa2f816980c39e395aa4d886d71038cc2)
 > and the decided records DEC-002, DEC-003, DEC-006, DEC-007, DEC-008,
 > DEC-010, DEC-011, DEC-012, DEC-014, DEC-015, DEC-016 and DEC-017 (all
-> Option A, decided by komy). DEC-001, DEC-004, DEC-005, DEC-009 and DEC-013
+> Option A, decided by komy), and DEC-018 (architect, Option B, decided by
+> komy 2026-12-10, receipt user-turn:2026-12-10-dec018-option-b: a
+> separate FR-009 validator with its own copy of the limits, the engine
+> untouched). DEC-001, DEC-004, DEC-005, DEC-009 and DEC-013
 > are superseded and not used; **DEC-017** (sponsor, Option A: one money
 > ledger in the platform database) replaces DEC-013, which no longer fitted
 > v012 (see `03-options.md`, "Re-check against v012"). This design never
@@ -75,9 +78,14 @@ carry a notice and are made again when the farmer next opens them. When
 you press "Resume", the planner first removes every kept-back plan that
 must never be shown; the pause ends only when that is finished.
 
-Answers that do not fit: the same checked tables that size the plan also
-decide which answers do not fit, so the limits the farmer is told are
-always the limits the planner uses. He sees one line for each answer to
+Answers that do not fit: as you chose in DEC-018, a separate checker with
+its own short list of limits tells the farmer which answers do not fit,
+and the existing planner code is not touched. The vet signs that list
+together with the tables, and the build and the live website both refuse
+to run if the list and the tables ever disagree. The tables still decide
+whether a plan is made. If the two ever disagree on a farmer's answers, he
+still gets a line naming the land or his answers, the event is counted and
+you are alerted. He sees one line for each answer to
 change, with the allowed range in his own unit (feet rounded so the shown
 number is always accepted), in English or Swahili, built only from
 wordings you approve; his own number is never written back, nothing is
@@ -119,7 +127,7 @@ listed in `05-data-and-risk.md`.
 | Q-080: the framing stands | no design change |
 | Q-082: "only komy can log in to the live server and do repair steps; he can act the same day" (receipt user-turn:2026-12-01/Q-082 only me, same day, Q-083 a) | "Operational ownership" (komy performs every production step, same day, guided by a building-team session), "Rollback", 05 "Backup, restore and recovery", "Failure modes", RISK-014, RISK-210, RISK-213 |
 | Q-083 a: "the planner's records in the main database (cost entries, harm-pause records, findings, rate changes) are kept 3 years, like the platform's event log" (same receipt) | 05 "Retention, residency and deletion" (deleted by the daily planner job after 3 years), "Capacity" |
-| Q-111 to Q-114 (requirements v014, approved 2026-12-10, receipt user-turn:2026-12-10-approve-i002-req-v014): heading line, one line per wrong answer with the allowed range in the farmer's unit and his number not repeated (Q-111); "under KES 200,000" removed from the form (Q-112); "Budget: choose one of the listed budgets." for an old value (Q-113); the land-size line (Q-114); review 014 F-051 to F-053 accepted with the approval | ADR-016, ADR-003; flow 2a; "Integrations and public contracts" (wording list); 05 "Lineage and quality", RISK-215, VER-212 |
+| Q-111 to Q-114 (requirements v014, approved 2026-12-10, receipt user-turn:2026-12-10-approve-i002-req-v014): heading line, one line per wrong answer with the allowed range in the farmer's unit and his number not repeated (Q-111); "under KES 200,000" removed from the form (Q-112); "Budget: choose one of the listed budgets." for an old value (Q-113); the land-size line (Q-114); review 014 F-051 to F-053 accepted with the approval; DEC-018 Option B (komy, architect, user-turn:2026-12-10-dec018-option-b): a separate validator with its own signed copy of the limits, the engine untouched | ADR-016, ADR-003; flow 2a; "Integrations and public contracts" (wording list); 05 "Lineage and quality", RISK-215, VER-212 |
 | Q-107 a: on phones up to 420 pixels, while the "Farm planner" link shows, the brand name and top links are slightly smaller, nothing hidden (receipt user-turn:2026-12-07/Slightly smaller text (Recommended)); widened to phones up to 479 pixels by komy's "Fix it first" (user-turn 2026-12-07, E-7) after the 421-to-479 overflow (E-6) | ADR-015, "Order of edits to shared files", VER-211 |
 
 ## Requirement trace
@@ -139,7 +147,7 @@ are design-stage checks defined in `05-data-and-risk.md`.
 | BR-007 privacy rules, exception, terms | Notice on the form; rights on the plan page; inventory exception; LP-P7 record | ADR-008, ADR-009, ADR-010 | VER-020, VER-028 |
 | BR-008 county note, no siting | County note fixed on every plan; siting-distance list in the check | ADR-004 | VER-017, VER-026 |
 | BR-009 public only after every launch precondition | Production switch off until VER-028 (DEC-016), which records LP-P1 to LP-P7 (LP-P6: platform LP-1 to LP-11, SRC-034, SRC-052); startup refusals | ADR-003, ADR-008, ADR-014 | VER-028, VER-204 |
-| FR-001 form with allowed inputs only | Fixed-choice form, no free text; ranges from the rule tables; budget band offers only "KES 200,000 to 500,000" and "over KES 500,000", the removed band's choice and label deleted; length and width accept any decimal so every shown limit can be typed | ADR-003, ADR-016 | VER-001, VER-212 |
+| FR-001 form with allowed inputs only | Fixed-choice form, no free text; ranges from the rule tables; the form's offered budget choices are only "KES 200,000 to 500,000" and "over KES 500,000", the removed band's label deleted, while the engine's band order list stays unchanged; length and width accept any decimal so every shown limit can be typed | ADR-003, ADR-016 | VER-001, VER-212 |
 | FR-002 preliminary plan | Flow 2 | ADR-003, ADR-004, ADR-006 | VER-002 |
 | FR-003 AI text checked | The check (layout, slots, number reader, lists), also for every remake | ADR-004 | VER-003, VER-023 |
 | FR-004 private link and visits | Light page with "Open my plan" and "Open for help"; only "Open my plan" and "Confirm" move the clock | ADR-005 | VER-004, VER-012 |
@@ -147,7 +155,7 @@ are design-stage checks defined in `05-data-and-risk.md`.
 | FR-006 deletion | Hourly deletion job in the planner database, releasing set-asides (DEC-017); runs whatever the production switch state; a request still running for a deleted plan settles its money and discards its result | ADR-002, ADR-007, ADR-014 | VER-006, VER-019, VER-204, VER-206 |
 | FR-007 only allowed fields to Claude | Request builder takes only the named inputs and rule outputs, also for remakes | ADR-006 | VER-007 |
 | FR-008 exact cap, set-asides, releases, re-valuation, remakes | "Money rules" and flows 2, 4, 11, 13, 14, 16, 17 (DEC-017); recovery of stopped attempts; set-asides re-sized when the money settings change | ADR-007 | VER-008, VER-206, VER-207, VER-210 |
-| FR-009 plain message naming each answer that does not fit | One rule-engine evaluation over the loaded tables lists each answer that does not fit, (a) to (e), with its limits; the plan computation refuses exactly when that list is not empty; the page writes the heading line and one line per answer, in fixed order, from approved wording entries filled only with table-derived numbers (feet: smallest up, largest down, one decimal; land sides up); old budget value gets the budget-choice line; all before the token is claimed, so no AI request; startup refuses tables whose shown limits do not pass | ADR-016, ADR-003 | VER-009, VER-212 |
+| FR-009 plain message naming each answer that does not fit | A separate validator reads its own signed copy of the answer limits (DEC-018 Option B) and lists each answer that does not fit, (a) to (e); the untouched engine still decides whether a plan is made; the page writes the heading line and one line per answer, in fixed order, from approved wording entries filled only with numbers from the copy (feet: smallest up, largest down, one decimal; land sides up); old budget value gets the budget-choice line; if the engine refuses where the validator found no matching answer, the general land or answers line is shown (never the heading alone), counted and alerted; all before the token is claimed, so no AI request; build and startup refuse a copy that disagrees with the engine's tables, including the smallest land for each ground answer | ADR-016, ADR-003, DEC-018 | VER-009, VER-212 |
 | FR-010 monthly count of final designs | Daily counter rows in the platform database (I-001 ADR-003 pattern); each plan's first final design counted once, at the moment it is produced (stored shown or held), in that moment's EAT month | ADR-002, ADR-012 | VER-018, VER-208 |
 | FR-011 notice before submit | Notice block on the form from the approved catalogue; Anthropic sentence chosen by the recorded arrangement | ADR-008 | VER-020 |
 | FR-012 counts and alerts | Outcome counters including remakes; alerts (a), (b), (c); short-failure list exactly as FR-012, everything else lasting | ADR-006 | VER-021 |
@@ -214,7 +222,7 @@ store (DEC-003).
 
 | Unit | New responsibility | Owner |
 | --- | --- | --- |
-| New planner module (a new Django app inside the platform, ADR-001) | Form, rule engine, rule-table loader and sign-off check, Claude client, the check, plan pages, held results and remakes, rights section, deletion and tidy-up job, counters, money rules, komy's planner page | Building team builds; komy operates |
+| New planner module (a new Django app inside the platform, ADR-001) | Form, rule engine, rule-table loader and sign-off check, the FR-009 validator with its signed answer-limits copy and drift check (ADR-016, DEC-018), Claude client, the check, plan pages, held results and remakes, rights section, deletion and tidy-up job, counters, money rules, komy's planner page | Building team builds; komy operates |
 | Planner database (new store, ADR-002) | Plans only: inputs, rule outputs, each result's text and the table versions it used, held results, token hash, state, last visit, confirm choice, set-aside reference and amount (DEC-017), remake attempts of the day | Building team builds; komy as data-owner; host runs it in Kenya |
 | Platform database (existing) | New tables for counts, the money ledger and month rows (DEC-017), cost entries, the exchange rate, harm-pause records and findings, the arrangement record; nothing about any farmer | Building team; komy |
 | Existing web process | Runs planner pages, including remakes started by "Open my plan", and komy's planner page (with the platform's existing form protection and komy check, ADR-005); gets threads and a longer timeout through its environment settings (ADR-006); holds the per-address day counts in memory (DEC-015), keyed by the visitor address the front door reports (ADR-013) | Building team; komy as operator |
@@ -239,10 +247,11 @@ order, SMS-content or privacy-rights module (DEC-002 risk treatment).
 | Reply layout | Claude replies in a fixed sectioned layout with numbers written as named slots; anything else is withheld (ADR-004) | Building team | Changes rerun the NFR-006 set |
 | Refusal classes | FR-012's short-failure list, exactly; every other refusal is lasting (table under "Failure, retry, idempotency and consistency") | Building team | Anthropic may add forms (SRC-042); a new form is lasting by default |
 | Rule tables and sign-off records | Plain tables kept with the code; each table has a version number and fingerprint and belongs to the LP-P1 or LP-P2 list; each sign-off record names table, version, fingerprint, checker capacity, check date, written check reference and komy's approval date (ADR-003) | product-owner approves; building team files | Every change is a new version and a new sign-off (Q-030, Q-075, FR-017) |
+| Answer-limits copy (ADR-016, DEC-018 Option B) | One file in the same table format, in its own folder beside the engine's rule tables and outside the folder the engine's loader reads; holds the length, width and layers ranges as shown, the smallest land for each ground answer (longer by shorter), and the lowest offered band key, in metres, plus the name, version and fingerprint of each engine table it was checked against; on the LP-P1 list, signed off like a rule table | product-owner approves; the vet or livestock officer checks; building team files | A new version with every new version of the ranges table, `sketch_sizes`, `placement` or `house`, re-checked and approved with them; build and startup refuse it when it disagrees with the loaded tables |
 | Word lists of the check | Medicine, vaccine product, dose, diagnosis, structural, siting-distance and warmth-method lists as data files, signed off like rule tables; the money-path pattern reused by reference (ADR-004) | risk-owner approves; vet reviews medicine and dose lists (LP-P5) | Same as rule tables |
-| The wording list (Q-070) | One English and Swahili catalogue of the planner's other fixed wordings: busy, monthly pause, harm-pause new-plan and confirm messages, daily-limit message, expired page, the notice "used a rule since corrected", the notice "made under corrected rules", buttons and labels; FR-009's heading line and its lines for length, width and land size (each in a metres and a feet form), budget choice, budget band and layers, with named number or band slots only, and the "form could not be read" message (ADR-016); the general "inputs do not fit" message and the "under KES 200,000" label are removed; its fingerprint carries komy's approval record. The warning, the privacy notice and the county note stay with the translator and lawyer (LP-P3, LP-P4) | product-owner approves | A changed entry is a new fingerprint and a new approval |
+| The wording list (Q-070) | One English and Swahili catalogue of the planner's other fixed wordings: busy, monthly pause, harm-pause new-plan and confirm messages, daily-limit message, expired page, the notice "used a rule since corrected", the notice "made under corrected rules", buttons and labels; FR-009's heading line and its lines for length, width and land size (each in a metres and a feet form), budget choice, budget band and layers, with named number or band slots only, the general land line and general answers line without numbers (shown when the engine refuses an answer the validator did not name), and the "form could not be read" message (ADR-016); the general "inputs do not fit" message and the "under KES 200,000" label are removed; its fingerprint carries komy's approval record. The warning, the privacy notice and the county note stay with the translator and lawyer (LP-P3, LP-P4) | product-owner approves | A changed entry is a new fingerprint and a new approval |
 | Inventory exception | A component outside Kenya passes only if it names an exception id found in the code-held exception list, which cites the lawyer-checked record; shown as "allowed by exception" (ADR-010) | data-owner | List changes need a release |
-| Alerts | `alerts.send(kind, message)` with counts only; kinds for alerts (a), (b), (c), harm pause recorded, resume refused, resume not finished, a missing exchange rate, the visitor address missing from the front door, and a stopped job (heartbeat) | Building team | Existing function unchanged |
+| Alerts | `alerts.send(kind, message)` with counts only; kinds for alerts (a), (b), (c), harm pause recorded, resume refused, resume not finished, a missing exchange rate, the visitor address missing from the front door, a stopped job (heartbeat), and "refusal disagreement" (the FR-009 validator and the engine disagreed on a submit, ADR-016) | Building team | Existing function unchanged |
 | Visitor address from the front door (ADR-013) | The planner reads the visitor's address from the rightmost entry of `X-Forwarded-For` only when the connection comes from a configured trusted front-door address (production and the hosted test copy: the Caddy container on the private compose network); otherwise it uses the connection's own address. The Caddyfile at caa931d8 is a bare `reverse_proxy web:8000` with no `trusted_proxies` (SRC-053), and Caddy 2's `reverse_proxy` by default sets or augments `X-Forwarded-For` and ignores incoming `X-Forwarded-*` values to prevent spoofing (SRC-056); no platform code reads `X-Forwarded-For` today (SRC-054). The rightmost-entry rule is correct whether Caddy replaces or appends. The Caddy file is not changed. Scope gap: SRC-053's Caddyfile and compose file are for the hosted test copy; the repository holds no production front-door file, so this rule is established only for the hosted test copy and is re-checked on the production front door when the production host is chosen (SPIKE-006, VER-203) | Building team; the host's front door at LP-1 if production does not use Caddy | A different front door at LP-1 names its header and trusted address in the same setting and reruns VER-203 |
 | Money settings (ADR-007) | The model, the price per word-piece read and written, and the prompt and reply limits of each step, together with their fingerprint; the platform database records the fingerprint in force; a release that changes it carries the re-sizing step of flow 17 | Building team; sponsor's cap | A change is a release with the re-sizing step; refused while re-sized amounts would not fit |
 
@@ -350,7 +359,7 @@ flowchart TB
 | Crossing | Who crosses | Authentication and authorisation | Control |
 | --- | --- | --- | --- |
 | TB-0 Front door (Caddy) to web process | Every visitor's request, relayed | The web process trusts the forwarded visitor address only from the configured front-door address (ADR-013) | On the hosted test copy the web port is not published (`deploy/server/compose.yaml` publishes only Caddy's 80 and 443, SRC-053); production's front door is not in the repository yet and is re-checked under SPIKE-006; a visitor-supplied `X-Forwarded-For` is not trusted; HTTPS ends at Caddy, which already sets `X-Forwarded-Proto` (existing) |
-| TB-1 Internet to planner form and submit | Anyone | None (FR-001) | Fixed fields validated server-side against the rule tables; refusal lines composed only from approved wordings and table-derived numbers, never from a submitted value (ADR-016); no free text; form token claimed once (unique) for idempotency; daily limits (FR-018, DEC-015); concurrency limit; harm pause, overall daily limit and cap checked inside the one locked step before any call; no cookie set; form protection (CSRF) switched off only on the public planner POST addresses, because they carry no ambient credential |
+| TB-1 Internet to planner form and submit | Anyone | None (FR-001) | Fixed fields validated server-side against the rule tables; refusal lines composed only from approved wordings and numbers from the signed answer-limits copy, never from a submitted value (ADR-016); no free text; form token claimed once (unique) for idempotency; daily limits (FR-018, DEC-015); concurrency limit; harm pause, overall daily limit and cap checked inside the one locked step before any call; no cookie set; form protection (CSRF) switched off only on the public planner POST addresses, because they carry no ambient credential |
 | TB-2 Internet to plan link and its buttons | Whoever holds the link | The 256-bit token is the only authorisation (FR-004, NFR-004); the planner service enters `policy.system_scope` only after the token matches | GET shows only the light page; buttons POST the token in the body; unknown and deleted tokens get the same 200 "expired" page; no cookie; only "Open my plan" can start a remake |
 | TB-3 Signed-in session to planner pages | Signed-in party | Existing session is present but never read by planner code | Planner code does not touch `request.user`, the session or the policy module's role checks (ADR-001) |
 | TB-4 komy to komy's planner page | komy only | Existing back-office sign-in with its second factor and the policy module's komy check | Every action (record wrong-plan report, harm report, finding, resume, finish resume, set the exchange rate) is a POST that keeps the platform's existing form protection (CSRF), unchanged; the exemption of TB-1 never applies here; counts, rate, reports, finding, resume; resume refused by the planner while a table found wrong has no newer signed version; events with ids and counts only (VER-209) |
@@ -358,7 +367,7 @@ flowchart TB
 | TB-6 Anthropic reply to the farmer's screen | Claude's text (untrusted) | none | Layout parse, slot fill, number reader, word lists; failing text never shown (FR-003); text is HTML-escaped |
 | TB-7 Planner module to planner database | Server code | Planner database credentials; guarded manager on planner models, reachable only through the planner service | No other module can list plans; komy has no page that lists plans (FR-013; A-003) |
 | TB-8 Platform to hosting company | Network and disks | Host's own | Planner database host settings: no backup, archive or snapshot (SPIKE-006, VER-019) |
-| TB-9 Building team release to production | Building team | Existing release path | Startup check refuses any rule table or word list without a matching sign-off by the right checker capacity and komy's approval (FR-017) |
+| TB-9 Building team release to production | Building team | Existing release path | Startup check refuses any rule table, word list or the answer-limits copy without a matching sign-off by the right checker capacity and komy's approval (FR-017), and refuses a copy that disagrees with the loaded tables (ADR-016) |
 
 ## Money rules
 (DEC-017 Option A: one money ledger in the platform database)
@@ -475,25 +484,33 @@ flowchart TB
       call and no plan. (i) A missing form token, or a fixed-choice answer
       other than the budget band that is not on its list (which the form
       cannot send), gets the fixed "form could not be read" message, never
-      the heading line alone. (ii) Otherwise the rule engine's one
-      evaluation over the loaded tables lists each answer that does not
-      fit: (a) length or width unreadable, or outside its range taken
-      together with the smallest house, by label; (b) and (c) layers
-      unreadable, not whole, or outside its range; (d) only when length and
-      width both fit, the land, judged on its longer and shorter sides for
-      the ground answer, too small for the smallest house with the places
-      of that ground's placement rows; (e) a budget value not offered
-      (budget-choice line) or an offered band below the table's lowest band
-      (budget-band line). A non-empty list shows the heading line and one
-      line per entry in the order length, width, land, budget, layers,
-      each from its approved wording entry in the page's language, its
-      slots filled only from the entry's table-derived numbers (feet:
-      smallest rounded up, largest rounded down, one decimal; land sides
-      rounded up) or the band's approved label. Both (i) and (ii) count one
-      invalid input and store nothing else. (iii) The plan computation in
-      step d runs the same evaluation first; a refusal there after an empty
-      list is treated as a table fault (neutral "not planned" message,
-      nothing counted), which the build test makes unreachable.
+      the heading line alone. (ii) Otherwise the separate validator
+      (DEC-018 Option B) reads only its signed answer-limits copy and lists
+      each answer that does not fit: (a) length or width unreadable, or
+      outside its range as shown (the range taken together with the
+      smallest house), by label; (b) and (c) layers unreadable, not whole,
+      or outside its range; (d) only when length and width both fit, the
+      land: its longer side below the copy's longer side for the ground
+      answer, or its shorter side below the copy's shorter side; (e) a
+      budget value not offered (budget-choice line) or an offered band
+      below the copy's lowest band (budget-band line). (iii) Then the
+      unchanged engine computes the plan's numbers, as at 8c5f960, still
+      before the token is claimed; it alone decides whether a plan is made.
+      If both refuse, the page shows the heading line and the validator's
+      lines in the order length, width, land, budget, layers, each from its
+      approved wording entry in the page's language, its slots filled only
+      from the copy's numbers (feet: smallest rounded up, largest rounded
+      down, one decimal; land sides rounded up) or the band's approved
+      label. If the engine refuses where the validator named no matching
+      answer (the validator found everything fits; or a land refusal with
+      no land line; or a range refusal with only a land line), the general
+      land line or the general answers line is shown or added, never the
+      heading line alone, and one "validator and engine disagree" is
+      counted and alerted (at most once a day). If the validator refuses
+      but the engine would plan, the plan goes ahead and the disagreement
+      is counted and alerted. Every refusal counts one invalid input and
+      stores nothing else. A table gap in the engine keeps the neutral
+      "not planned" message, uncounted.
    b. Claim the token: insert the plan in state "writing" in the planner
       database, with fresh random set-aside and hold references, the
       running attempt set to that hold reference, its start time, and last
@@ -834,6 +851,7 @@ the harm pause in the platform database, not of a plan.
 | Any Claude request | Any other refusal (lasting: the classes below, and every form not in the short list) | Never retried (client library retries off); busy message; counted as "not made"; alert (c) at once on the first of each form, repeated for the same form at most once in 6 hours |
 | Any Claude request | Check withholds the text | No retry; busy message; counted as withheld; alert (a) if the day's share passes 1 in 4 |
 | Submit | Answers that do not fit, a form opened before the band removal, a missing token or a tampered choice | Refused at flow 2a before the token is claimed: FR-009's heading line and one line per answer, the budget-choice line for the removed band, or the "form could not be read" message; one invalid input counted, nothing stored, no call; a resubmit after correcting is a fresh submit with the same token, since nothing was claimed |
+| Submit | The validator's copy and the engine disagree on a farmer's answers (drift that passed the build and startup checks, or an engine refusal reason the copy does not describe) | The engine decides: a refusal names at least the general land or answers line, never the heading alone; an engine "fits" makes the plan; the "validator and engine disagree" count rises and alert "refusal disagreement" goes out at most once a day; the building team corrects the copy or the tables through a re-checked release (ADR-016) |
 | Submit | Planner database unavailable | The token cannot be claimed: busy message before any hold or call; error logged without the address; nothing counted as requested |
 | Submit | Platform database unavailable | Existing error page; no call |
 | The one locked step | Many requests at once near the cap, a harm report or a rate change at the same moment | One locked month row serialises every admission and every writer of the pause, the day count, the rate and the ledger, so recorded cost plus open amounts never passes the cap and no request is admitted after a harm report commits (DEC-017; F-002) |
@@ -896,6 +914,7 @@ only label the alert:
 | Signal | Tied to | Owner | Alert |
 | --- | --- | --- | --- |
 | Daily and monthly counts: requested (every Claude request, remakes included), withheld, not made (refused or silent), remake attempts, turned away by each daily limit, by concurrency, by harm pause and by the monthly cap, invalid inputs, final designs (each plan once) | FR-010, FR-012, FR-014, FR-018, OUTCOME-001 | komy reads; sponsor reads the target | (a) withheld share over 1 in 4 in an EAT day; (b) not-made share over 1 in 4 in a day; each at most once a day |
+| FR-009 "validator and engine disagree" count (ADR-016) | FR-009, RISK-215 | building team fixes; komy receives | Alert "refusal disagreement" on the first in an EAT day, at most once a day |
 | Lasting refusal by form | FR-012 (c), RISK-012 | komy receives; building team fixes the cause | At once on the first, then at most once in 6 hours per form |
 | Month: recorded cost; open holds and set-asides at the current rate; cost entries with the rate used | FR-008, NFR-005, Q-049 | komy | Monthly summary on the 1st with a reminder to check the bill; a warning on the page when open amounts no longer fit after a rate change |
 | Exchange rate age | FR-008 | komy | Daily alert while unset |
@@ -998,14 +1017,17 @@ the toolkit's live sensitive acceptance run; komy accepted that risk as
 risk-owner (Q-097, receipt user-turn:2026-12-05/Yes, I accept this risk;
 packet RISK-214), so approved packets can be handed to the building team.
 
-FR-009 and FR-001 rework (requirements v014, ADR-016): one release on the
-test copies carries the evaluation, the removed budget band (form, wording
-entry and budget-to-birds row), the ranges table's lowest band named by
-key (a new made-up table version), the new wording entries and the build
-and startup table checks together, so no copy shows a line without its
-check. A form page opened before that release may still send the removed
-band and gets the budget-choice line. Rollback is the previous release;
-refusals store nothing, so no data needs undoing.
+FR-009 and FR-001 rework (requirements v014, ADR-016, DEC-018 Option B):
+one release on the test copies carries the validator, its made-up
+answer-limits copy (unchecked, matching the made-up tables), the form's
+offered budget choices without the removed band, the new wording entries,
+the disagreement count and alert, and the build drift test, so no copy
+shows a line without its check. The engine, its loader and its rule tables
+are not changed. A form page opened before that release may still send the
+removed band and gets the budget-choice line. Before launch, the copy is
+checked and signed with the tables (slice 5), and the production startup
+drift check is part of the startup checks. Rollback is the previous
+release; refusals store nothing, so no data needs undoing.
 
 ## Order of edits to shared files
 Both initiatives change the same existing files. ADR-015 makes the
@@ -1247,17 +1269,20 @@ by the product-owner through DEC-006, and by the sponsor through DEC-017
   re-sizing step of flow 17.
 - SVG drawing style within NFR-001's measure for the drawing.
 - Back-office labels; farmer-facing wordings come from the wording list.
-- For FR-009 (ADR-016): the names and shape of the evaluation and its
-  entries, the wording keys and slot names, the ranges table's column for
-  the lowest band key, and how the build test walks the tables, as long as
-  ADR-016's clauses, rounding, line order, "no submitted value reaches the
-  composing step" and table checks hold.
+- For FR-009 (ADR-016, DEC-018 Option B): the validator module's name,
+  the names and shape of its entries, the answer-limits copy's folder,
+  file name and column layout, the wording keys and slot names, and how
+  the drift test walks the tables, as long as the engine, its loader and
+  its rule tables stay unchanged and ADR-016's clauses, rounding, line
+  order, "no submitted value reaches the composing step", sign-off and
+  drift checks hold.
 - Alert de-duplication windows, within "Observability".
 
 ## Questions for komy
 No question is open for this design. The FR-009 rework raises none: its
-wordings, including the "form could not be read" message for submits the
-form cannot send, join the Q-070 list komy approves as a whole. The three
+wordings, including the "form could not be read" message and the two
+general lines, join the Q-070 list komy approves as a whole, and DEC-018
+is decided (Option B). The three
 questions this design raised earlier are answered and recorded in
 MANIFEST.md:
 
@@ -1283,35 +1308,52 @@ MANIFEST.md:
 
 ## Notes for the lead
 - **FR-001 and FR-009 rework (requirements v014; design v006 invalidated
-  2026-12-10).** New ADR-016, governed by DEC-018 (proposed
-  2026-12-10, owner architect; Option A, one evaluation over the same
-  loaded tables, recommended), with DEC-006 still governing the tables.
-  ADR-016 holds as drafted only if komy decides DEC-018 Option A; Option B
-  rewrites ADR-016, RISK-215 and VER-212. Changed:
-  ADR-003 (Links, Decision: per-answer limits from the same tables, lowest
-  band by key, startup table check); in this file the header, "In plain
-  words", "How the answers since Gate 3 land" (Q-111 to Q-114), the FR-001
-  and FR-009 trace rows, TB-1, "Integrations" (wording list), flow 2a, the
-  failure table's submit row, "Rollout", "Delegated to implementation" and
-  "Readiness"; in 05 the header, "In plain words", the rule-table and
-  wording-list concept rows, "Lineage and quality", TB-1, an abuse row,
+  2026-12-10).** New ADR-016, governed by DEC-018, which komy decided
+  as architect: Option B, a separate validator with its own copy of the
+  limits, the engine untouched (Record 2, receipt
+  user-turn:2026-12-10-dec018-option-b; the agent had recommended Option
+  A). DEC-006 still governs the tables. ADR-016, RISK-215 and VER-212 are
+  written for Option B, as the decision's acknowledged consequences say.
+  Changed: ADR-003 (Links; Decision: the engine alone decides, and the copy
+  is signed off by the same rule and drift-checked at startup;
+  Consequences); in this file the header, "In plain words", "How the
+  answers since Gate 3 land" (Q-111 to Q-114, DEC-018), the FR-001 and
+  FR-009 trace rows, TB-1, "Integrations" (wording list, the
+  answer-limits copy, the alert kind), flow 2a, two submit rows in the
+  failure table, "Observability", "Rollout", "Delegated to implementation"
+  and "Readiness"; in 05 the header, "In plain words", a new answer-limits
+  copy concept and the counter, rule-table, sign-off and wording-list
+  rows, classification, "Lineage and quality", TB-1, TB-9, an abuse row,
   "Privacy", "Failure modes", new RISK-215 and VER-212. The delivery map
   and packet are the slicer's to update after design approval.
+- **What Option B leaves untouched, and why it matters.** The engine
+  compares the band's position in `fields.BUDGET_BANDS` with the ranges
+  table's `lowest_budget_band` (1). So that list keeps all three bands, and
+  only the form's offered choices drop "under KES 200,000"; the engine
+  then still refuses the old value on its own. The ranges table and
+  `budget_birds` (with its `under_200k` row) stay as they are.
 - **Review-014 observations handed to Gate 4, by item.** "About" in the
   land line: metres unrounded, so the Swahili entry must not soften it
   (for the Q-070 list). Smallest land in general: defined as max(L, S) by
-  S (ADR-016 (2)(d)). Refusals outside FR-009's lines: own "form could not
+  S, stored in the copy per ground answer and checked against the engine
+  (ADR-016 (2), (8)). Refusals outside FR-009's lines: own "form could not
   be read" message, never the heading alone. Budget index after removal:
-  the ranges table names the lowest band by key. Review-013 metres step:
+  the engine's three-band order list is kept unchanged, and the copy names
+  the lowest offered band by key, checked against the engine. Review-013 metres step:
   length and width accept any decimal. F-051 and F-052, accepted by komy
   with the approval, are implemented as approved and stated in ADR-016's
   Consequences, RISK-215 and VER-212 (4 by 20 case recorded).
 - **Readings for the lead.** (1) The "form could not be read" refusal
   still counts one invalid input, as the general message did at 8c5f960.
-  (2) The `under_200k` row leaves the made-up budget-to-birds table, so the
-  table matches the form; on test copies this is a new made-up version,
-  with no sign-off involved. (3) An `Infinity` or `NaN` entry is
-  "unreadable" (clause (c)), as `engine._decimal` already treats it.
+  (2) When the validator refuses but the engine would plan, the design
+  lets the plan go ahead, because the engine's tables are the signed rules
+  and the copy only words refusals; the case is counted and alerted. If
+  komy would rather refuse in that case, it is a small change to ADR-016
+  (7)(iii). (3) An `Infinity` or `NaN` entry is "unreadable" (clause (c)),
+  as `engine._decimal` already treats it. (4) The extra re-check work: the
+  vet or livestock officer checks one more file (the copy) with every
+  change to the ranges table, `sketch_sizes`, `placement` or `house`, and
+  komy approves it with them; this is recorded in ADR-003 and ADR-016.
 - **Design rework after execution (T-020, TASK-009, S4; design v002
   invalidated 2026-12-07) and after design review pass 003.** Changed:
   ADR-015, ADR-005, ADR-007, ADR-012; in this file the CON-001 trace row,
@@ -1415,7 +1457,8 @@ MANIFEST.md:
 
 ## Readiness for design review
 Ready to freeze for design review pass 007, against requirements v014:
-the FR-001 and FR-009 rework (ADR-016, RISK-215, VER-212) is described
+the FR-001 and FR-009 rework for DEC-018 Option B (ADR-016, RISK-215,
+VER-212) is described
 under "Notes for the lead". Earlier: findings F-001 to F-014 were
 closed in pass 002; design-003's F-019 to F-026 and design-004's F-027 and
 F-028 are answered by number under "Notes for the lead". Q-082, Q-083 and

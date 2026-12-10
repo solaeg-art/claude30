@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: requirements-approved
+Status: designing
 Current-owner: system-designer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: requirements v014 approved by komy (product-owner) against sha256:0560ac34ce213424c23301fe14e88e0fa2f816980c39e395aa4d886d71038cc2 → next: system-designer
+Latest-handoff: DEC-018 decided by komy: Option B, a separate validator with its own copy of the limits, design drafts to be rewritten for it → next: system-designer
 
 ## Profile
 Profile: sensitive
@@ -288,6 +288,7 @@ Current-handoff: v025
 | DEC-015 | 4 | data-owner | decided | sha256:6f0153dcae5b5deb30eea43e0f6b2e3daf8b8e711cb2710327cfd7fb93108556 | none |
 | DEC-016 | 4 | sponsor | decided | sha256:febc9ed57b02647fab5bba3e7b0f09a4cadae78ac7677221d1028586c4cae239 | none |
 | DEC-017 | 3 | sponsor | decided | sha256:27beea130e9f6a0ccf5c84588a4b5a7d1ebe3f24060865973be784a322d1038d | none |
+| DEC-018 | 3 | architect | decided | sha256:9b0df7f9d74456e01c4cb71aaf157e3a617d88ac04d4524c1f89f1afa4c1afc1 | none |
 
 ## Risks
 | ID | Acceptance-owner | State | Human | Wording | Receipt | Risk-digest |
@@ -540,3 +541,5 @@ Coverage: requirements v014 sha256:0560ac34ce213424c23301fe14e88e0fa2f816980c39e
 | 2026-12-10T11:56:37Z | requirements-rework | requirements-review | independent-challenger | requirements v014 frozen: closes requirements-013 F-045 to F-050 (land-size clause and PQ-115 answered by komy, budget line kept for a raised band, two-band listings, VER-001 checks choices, line-number citations, PQ-114 consistent), Q-111 to Q-114 recorded and answered by komy |
 | 2026-12-10T12:02:08Z | requirements-review | requirements-approval | human:komy (product-owner) | requirements-014 PASS on v014, F-051 to F-053 low accepted by komy with this approval — komy: "Approve as is (Recommended)" [user-turn:2026-12-10-approve-i002-req-v014] |
 | 2026-12-10T12:02:11Z | requirements-approval | requirements-approved | system-designer | requirements v014 approved by komy (product-owner) against sha256:0560ac34ce213424c23301fe14e88e0fa2f816980c39e395aa4d886d71038cc2 |
+| 2026-12-10T12:13:24Z | requirements-approved | options-review | human:komy (architect) | DEC-018 proposed for FR-009 in requirements v014: how the planner names the answers that do not fit |
+| 2026-12-10T12:15:05Z | options-review | designing | system-designer | DEC-018 decided by komy: Option B, a separate validator with its own copy of the limits, design drafts to be rewritten for it |

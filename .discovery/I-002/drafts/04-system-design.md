@@ -1283,8 +1283,11 @@ MANIFEST.md:
 
 ## Notes for the lead
 - **FR-001 and FR-009 rework (requirements v014; design v006 invalidated
-  2026-12-10).** New ADR-016 (governed by DEC-006, the rule-table
-  decision; no decided option changes, so no DEC is proposed). Changed:
+  2026-12-10).** New ADR-016, governed by DEC-018 (proposed
+  2026-12-10, owner architect; Option A, one evaluation over the same
+  loaded tables, recommended), with DEC-006 still governing the tables.
+  ADR-016 holds as drafted only if komy decides DEC-018 Option A; Option B
+  rewrites ADR-016, RISK-215 and VER-212. Changed:
   ADR-003 (Links, Decision: per-answer limits from the same tables, lowest
   band by key, startup table check); in this file the header, "In plain
   words", "How the answers since Gate 3 land" (Q-111 to Q-114), the FR-001

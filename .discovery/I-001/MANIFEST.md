@@ -10,12 +10,12 @@
 Initiative: I-001
 Title: Farm planner, blog and academy add-on for Kenyan poultry farmers
 Created: 2026-11-27T17:52:59Z
-Status: readiness-rework
-Current-owner: delivery-slicer
+Status: readiness-review
+Current-owner: independent-challenger
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: record the stopped day-8 test, refresh Base-sha to 8c5f960, new day 0 after the 2026-12-10T07:34:32Z deploy including the live planner (F-040), carry I-002's hand-off notes (db log content after TASK-013/014, visitors' plans under S6) → next: delivery-slicer
+Latest-handoff: handoff v025 frozen: packet-only drift to 8c5f960 (I-002 pull requests 24 to 27), stopped day-8 window recorded, new TASK-014 day-0 sitting on 2026-12-10 with the planner live, TASK-013 day 8 on 2026-12-18 or later, komy's four 2026-12-10 answers written in → next: independent-challenger
 
 ## Profile
 Profile: standard
@@ -114,6 +114,7 @@ Current-handoff: v024
 | handoff/v022 | handoff | v022 | sha256:c02d30514fdc2385c0bf5093cf0cf78bd94854a9e416f0a7154990d64e1df6f9 | withdrawn |
 | handoff/v023 | handoff | v023 | sha256:27cb336b7e10fb17bdf4ae1cd068e46fe6e7479a4e452c71b2ac74001e3e6b12 | invalidated |
 | handoff/v024 | handoff | v024 | sha256:4c1961c569309f66426476af8e41f3869bd13ec7ced8495bb4f9ccadb6832544 | invalidated |
+| handoff/v025 | handoff | v025 | sha256:85e581f2baed4068b31af672c0f6f071903d8907a9962eebc661cfcf14a5796a | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -510,3 +511,4 @@ Coverage: handoff v024 sha256:4c1961c569309f66426476af8e41f3869bd13ec7ced8495bb4
 | 2026-12-08T19:27:47Z | handoff-approval | ready-with-accepted-risks | lead | handoff v024 approved by komy (product-owner,risk-owner,data-owner) against sha256:4c1961c569309f66426476af8e41f3869bd13ec7ced8495bb4f9ccadb6832544 |
 | 2026-12-10T08:38:26Z | ready-with-accepted-risks | handoff-rejected | lead | execution rejected handoff/v024: On komy's instruction the day-8 test (TASK-013 of this packet, building record T-025) was stopped and the planner made live first (I-002 TASK-010, T-027, done 2026-12-10: planner public with no end date since 2026-12-09T16:01:03Z). The hosted copy has since changed: kenya-poultry main moved from 3d1aca6 to 8c5f960 (pull requests 24 to 27: planner migration fix, planner database rights, database error-log settings), last deployed 2026-12-10T07:34:32Z. The 8-day count must restart with a new day 0 after that deploy and include the planner (readiness-016 F-040, I-002 readiness-019 F-047) (route readiness-rework) |
 | 2026-12-10T08:38:28Z | handoff-rejected | readiness-rework | delivery-slicer | record the stopped day-8 test, refresh Base-sha to 8c5f960, new day 0 after the 2026-12-10T07:34:32Z deploy including the live planner (F-040), carry I-002's hand-off notes (db log content after TASK-013/014, visitors' plans under S6) |
+| 2026-12-10T08:50:48Z | readiness-rework | readiness-review | independent-challenger | handoff v025 frozen: packet-only drift to 8c5f960 (I-002 pull requests 24 to 27), stopped day-8 window recorded, new TASK-014 day-0 sitting on 2026-12-10 with the planner live, TASK-013 day 8 on 2026-12-18 or later, komy's four 2026-12-10 answers written in |

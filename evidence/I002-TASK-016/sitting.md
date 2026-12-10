@@ -92,3 +92,15 @@ DigitalOcean page path, no console login address).
 - K26: rm done (a second "rm" was typed at the prompt but not entered).
 - Lead: S9 by the guide's letter; follow-up = read-only per-file count with file modification times (no content), to show whether any
   file with a match was written after the deploy start.
+- Follow-up (komy, read-only, run twice, same counts; first paste lost to the ^[[200~ console artefact, nothing ran): files under
+  /var/log (journal excluded) with any term, count + last-written time (UTC), no content:
+  auth.log.2.gz 7 (11-28T23:59Z); syslog.3.gz 14 (12-08T17:14Z); ufw.log.1 8 (12-08T14:54Z); syslog.1 123 (12-10T00:00:10Z);
+  sysstat/sar09 1 (12-10T00:07Z); sysstat/sar05 1 (12-06T00:07Z); sysstat/sar06 4 (12-07T00:07Z); dmesg.1.gz 51 (12-01T06:52Z);
+  syslog.2.gz 22 (12-09T00:00Z); dmesg.0 62 (12-03T06:32Z); auth.log.1 15 (12-05T23:59Z); kern.log.2.gz 10 (12-08T16:40Z);
+  syslog 30 (12-10T18:54Z then 18:56Z); auth.log 8 (12-10T18:53Z then 18:55Z).
+  Reading: the 119 undated lines = sar05 1 + sar06 4 + sar09 1 + dmesg.1.gz 51 + dmesg.0 62 (= 119 exactly); every one of those files
+  was last written before the deploy start (16:01:29Z), so none of their lines can come from the run. The only files written after
+  the deploy start are syslog and auth.log, whose lines are timestamped; the program put all their matches before the window
+  (inside-window 0), and their counts did not change between the two follow-up runs. Conclusion: no made-up value from the run is in
+  any log; the STOP came from chance matches of the non-distinctive markers 4471 and 2.4001 in older system records. To be shown
+  to komy for acceptance at the close.

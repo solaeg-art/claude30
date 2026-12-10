@@ -436,9 +436,9 @@ end (the two lines after `run end:`).
 `/planner/en/` **200**; `/test-phones/` **200 with its password form** (no
 password typed); `/planner/sw/` 200 if present, otherwise 404 (record it); the
 three `/x/<documentation-address>-<run id>` paths **404**; the `/x/[...]` path
-may answer 404 (record it). **Any `000` or any `5xx` is a stop**: the visit did
-not reach the copy. **`/test-phones/` answering anything other than 200 with its
-password form is S9: stop and ask.**
+may answer 404 (or 400; record it). **Any `000` or any `5xx` is a stop**: the
+visit did not reach the copy. **`/test-phones/` answering anything other than 200
+with its password form is S9: stop and ask.**
 
 **Expected probe exits:** the `tls_probe_exit` and the three `port_*_exit`
 values are recorded as facts, not pass/fail. The three blocked ports normally
@@ -1095,14 +1095,14 @@ The output is about 60 to 90 short lines. Read it with the lead. It contains:
   removals), the **journal total (AUTHORITATIVE)**, and the journal's oldest
   entry (6 days or less). Because three paths carry a documentation IPv4
   address **and** the run id, `[REDACTED] lines with run id` should be **at
-  least 3**; if it is 0, stop and tell the lead (the filter's redaction was not
-  observed). The plain documentation-address count may be 0 in the journal
-  because the filter removed them — that is the point.
-- `per container (journal read by container name)`: for each of the four
-  containers, `run id ... | docs ... | [REDACTED]+run id ...`, read from the
-  journal by `CONTAINER_NAME`. This is the container's own output; a
-  per-container `0` is accepted only beside the journal total. If the journal
-  total is above 0, the journal total is the one that counts.
+  least 3**; if it is less than 3, stop and tell the lead (the filter's
+  redaction was not observed). The plain documentation-address count may be 0
+  in the journal because the filter removed them — that is the point.
+- `per container (journal read by container name)`: for each listed container,
+  `run id ... | docs ... | [REDACTED]+run id ...`, read from the journal by
+  `CONTAINER_NAME`. This is the container's own output; a per-container `0` is
+  accepted only beside the journal total. If the journal total is above 0, the
+  journal total is the one that counts.
 - `kernel lines ... | run id ... | docs ...` and `firewall lines in the
   journal ...` (firewall logging is off by design, so 0 is expected);
 - `== (b) container log files ==`: every listed container on **journald**;
@@ -1125,10 +1125,10 @@ The output is about 60 to 90 short lines. Read it with the lead. It contains:
   the store and counts; delete nothing.
 - **S4:** a marker in `wtmp`, `btmp` or `lastlog` (shown as an “other file”
   marker): stop; only counts and dates are recorded, never a name or address.
-- **Read failure:** any `STOP AND ASK` line about a read deadline, `the journal
-  returned 0 entries`, or `the journal oldest entry cannot be read`: **stop**.
-  A failed read is not a zero result. Do not run the program again without the
-  lead.
+- **Read failure:** any `STOP AND ASK` line about a read deadline (`a read did
+  not finish within 600 seconds`), `the journal returned 0 entries`, or `the
+  journal oldest entry cannot be read`: **stop**. A failed read is not a zero
+  result. Do not run the program again without the lead.
 - **AC1/S3:** a `REPORT TO LEAD (S3)` line (an oldest entry is over 6 days in
   the inventory) is recorded and told to the lead; the Step 6b before-check is
   the gate. Do not delete or rotate anything; the lead decides.
@@ -1181,9 +1181,10 @@ the output stopped before these blocks, do not rerun; tell the lead.
 **Paste back:** the db block and the known-line line.
 
 **Stop / report:**
-- If the db block says `lines: 0` or `STOP AND ASK: the db journal window
-  returned 0 lines`, **stop**: a failed read is not a zero result. Tell the
-  lead; do not rerun.
+- If the db block says `lines: 0`, `STOP AND ASK: the db journal window
+  returned 0 lines`, or any other `STOP AND ASK` line from the db read,
+  **stop**: a failed or partial read is not a zero result. Tell the lead; do not
+  rerun.
 - Expected 0 ERROR, WARNING, STATEMENT and DETAIL lines. **Any other count is
   recorded and reported to the lead for I-002 the same day**; do not delete it.
 - **S6 trigger:** any STATEMENT or PANIC line of the db container in the window,

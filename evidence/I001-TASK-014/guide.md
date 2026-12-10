@@ -44,7 +44,7 @@ clock is 19:30Z or later when Part B starts, or a cut-off would fall at or after
 
 If the lead has not confirmed these, do not start.
 
-## The five rules for the whole sitting
+## The rules for the whole sitting
 
 1. **Never paste a password, a key, a token, a log line, a setting value, or
    the sending machine's internet address into the chat.** The commands below
@@ -61,6 +61,11 @@ If the lead has not confirmed these, do not start.
 5. **Stopping is safe.** No database, volume, snapshot or backup is changed. The
    only change in the sitting is the key-file swap in Part C, and the log lines
    the lead's visits add.
+6. **If a paste goes wrong, clear it before anything else.** The browser console
+   sometimes inserts `^[[200~` at the start of a pasted block or leaves an
+   unfinished `>` prompt. If you see either, press **Ctrl-C once**, clear the
+   line, and paste the block again from its first line. Never run a
+   half-finished block.
 
 **Screenshots:** send a screenshot only when a step asks. Do **not** keep or
 send a screenshot that shows the console's sign-in address (the `ssh …` line at
@@ -82,12 +87,15 @@ the documentation ranges, not real addresses.
 | DOC4 | `2001:db8::5e7a:9c31` | `a52ae7085db1` |
 
 The hash prefix is a reference, **not** a search key. The lead's scripted
-visits carry the run id in every request's path, query and user-agent, and the
-four made-up addresses in paths and headers a log might record. The real public
-address of the one sending machine (the cloud session's machine) is a marker
-too, but it is **never typed or printed**: it is recorded only as a keyed hash
-prefix, and only if a log entry that also carries this run id recorded it. If no
-such entry exists, the evidence says **"not applicable: not captured"**.
+visits carry the run id in the path or query of every request and in every
+user-agent. The three documentation IPv4 addresses are put in the **same path**
+as the run id in three requests, so Django's own log record holds both and the
+planner filter's redaction is visible. The IPv6 address is in a request header
+only, so it may appear in no store; the inventory records that as 0. The real
+public address of the one sending machine (the cloud session's machine) is a
+marker too, but it is **never typed or printed**: it is recorded only as a keyed
+hash prefix, and only if a log entry that also carries this run id recorded it.
+If no such entry exists, the evidence says **"not applicable: not captured"**.
 
 ---
 
@@ -140,29 +148,54 @@ Do not pull, checkout or repair anything.
 ## Step 3. Record every container's creation time and the image ids
 
 This is the day-8 baseline (F-060): it lets the day-8 check tell a planner
-switch recreation (same commit, same app image) from a rebuild. It prints short
-image-id prefixes only, never a secret.
+switch recreation (same commit, same app image) from a rebuild. Each box is
+separate and starts with its own `cd`; it prints short image-id prefixes only,
+never a secret.
+
+**Box 3a. The containers, with a line count.**
 
 ```
-cd /root/nakuru-poultry-platform && docker ps -a --filter label=com.docker.compose.project=nakuru-test --format '{{.Names}} | {{.CreatedAt}} | {{.Status}}' && for c in $(docker ps -aq --filter label=com.docker.compose.project=nakuru-test); do docker inspect -f '{{.Name}} | image {{.Config.Image}} | {{.Image}} | created {{.Created}}' "$c"; done | sed -E 's/(sha256:.{12})[0-9a-f]+/\1/g' && for i in $(docker ps -aq --filter label=com.docker.compose.project=nakuru-test | xargs -r docker inspect -f '{{.Image}}' | sort -u); do docker image inspect -f '{{.Id}} | created {{.Created}}' "$i"; done | sed -E 's/(sha256:.{12})[0-9a-f]+/\1/g'
+cd /root/nakuru-poultry-platform && docker ps -a --filter label=com.docker.compose.project=nakuru-test --format '{{.Names}} | {{.CreatedAt}} | {{.Status}}' | awk '{print} END {print "container lines:", NR}'
 ```
 
-**What you should see:**
-- four containers (`db`, `web`, `worker`, `caddy`), all `Up` (db `healthy`);
-- every container's creation time **at or before `2026-12-10T07:34:32Z`**. The
-  db container was recreated by that deploy (its id begins `cf9011434b0b`); web
-  and worker were recreated then; caddy is older (from 2026-12-08);
-- three image prefixes with creation times: the app image used by web and
-  worker (the same id), the `postgres:16` image, and the caddy image.
+**What you should see:** four service containers (`db`, `web`, `worker`,
+`caddy`), all `Up` (db `healthy`), and `container lines: 4`. An exited one-off
+container from an earlier `migrate` run may also appear: record it, and the
+count may be 5. It is not a stop unless it was created after `07:34:32Z` or a
+service container is not up.
 
-**Paste back:** the four container lines, the image lines (prefixes and created
-times), and the db container's short id.
+**Box 3b. Each container's image id.**
+
+```
+cd /root/nakuru-poultry-platform && for c in $(docker ps -aq --filter label=com.docker.compose.project=nakuru-test); do docker inspect -f '{{.Name}} | image {{.Config.Image}} | {{.Image}} | created {{.Created}}' "$c"; done | sed -E 's/(sha256:.{12})[0-9a-f]+/\1/g'
+```
+
+**What you should see:** one line per container, its image name, the image-id
+prefix and the container's creation time. Every container's creation time must
+be **at or before `2026-12-10T07:34:32Z`**. The db container was recreated by
+that deploy (its id begins `cf9011434b0b`); web and worker were recreated then;
+caddy is older (from 2026-12-08). The line count equals Box 3a's container
+count.
+
+**Box 3c. The image ids with their creation times.**
+
+```
+cd /root/nakuru-poultry-platform && for i in $(docker ps -aq --filter label=com.docker.compose.project=nakuru-test | xargs -r docker inspect -f '{{.Image}}' | sort -u); do docker image inspect -f '{{.Id}} | created {{.Created}}' "$i"; done | sed -E 's/(sha256:.{12})[0-9a-f]+/\1/g'
+```
+
+**What you should see:** three image lines (the app image used by web and
+worker, the `postgres:16` image, and the caddy image), each with a 12-hex prefix
+and a created time.
+
+**Paste back:** the three boxes' output. Say the three line counts (4 or 5
+container lines, the same number of image-id lines, 3 image lines).
 
 **Stop (AC1):** if any container was created **after** `07:34:32Z`, say its
 name and time and **stop**. A later recreation is listed with its cause; a
 recorded planner switch (same commit, same app image) is not a deployment, but
-the lead decides. If you cannot tell the cause, stop. If a container is not up,
-stop.
+the lead decides. If you cannot tell the cause, stop. If a **service** container
+is not up, stop. A truncated paste shows fewer lines than the counts: press
+Ctrl-C once, clear the line and paste that box again.
 
 ## Step 4. Confirm the planner switch is on
 
@@ -210,6 +243,11 @@ cd /root/nakuru-poultry-platform/deploy/server && grep -oE '^[A-Za-z_][A-Za-z0-9
   **`8ce4e836ae2c43b09bb9880bc5c8d54e064a4dad796d562f8d93eea669303d5e`**;
   `GUNICORN_CMD_ARGS` count **1**; `NAKURU_PLANNER_PUBLIC` count **1**.
 
+The two sha256 values and the 23-name count are **carried from the 2026-12-10
+final check** (I-002 TASK-010), not re-derived here. Compare the values the box
+prints with them; both must be identical. The `app.env` first-22-lines hash
+proves every pre-existing line is unchanged without showing a value.
+
 **Paste back:** the two name lists, the line counts, the two sha256 values, and
 the two counts.
 
@@ -248,7 +286,7 @@ not start the timer or service to catch up.
 This prints only file names and timestamps, never a log line.
 
 ```
-printf 'journal oldest: '; date -u -d @$(journalctl -q --no-pager -o short-unix | sed -n '1p' | cut -d' ' -f1) +%FT%TZ; for f in /var/log/syslog* /var/log/kern.log* /var/log/ufw.log* /var/log/messages*; do [ -f "$f" ] || continue; printf '%s | ' "$f"; zcat -f "$f" 2>/dev/null | grep -m1 -oE '^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}|^[A-Z][a-z]{2} +[0-9]+ [0-9]{2}:[0-9]{2}:[0-9]{2}' || echo 'no dated line'; done
+printf 'journal oldest: '; date -u -d @$(journalctl -q --no-pager -o short-unix | head -n 1 | cut -d. -f1) +%FT%TZ; for f in /var/log/syslog* /var/log/kern.log* /var/log/ufw.log* /var/log/messages*; do [ -f "$f" ] || continue; printf '%s | ' "$f"; zcat -f "$f" 2>/dev/null | grep -m1 -oE '^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}|^[A-Z][a-z]{2} +[0-9]+ [0-9]{2}:[0-9]{2}:[0-9]{2}' || echo 'no dated line'; done
 ```
 
 **What you should see:** the journal's oldest date, then each existing
@@ -259,9 +297,11 @@ takes the file's year (the year rule, F-039). `messages` may not exist.
 
 **Paste back:** the journal line and the file lines.
 
-**Stop (AC1/S3):** if the journal or any file is older than 2026-12-04, **stop**
+**Stop (AC1):** if the journal or any file is older than 2026-12-04, **stop**
 and tell the lead: the daily deletion is not keeping the limit, and the run does
-not start.
+not start. If a date is exactly 2026-12-04 and the inventory later reports it is
+over 6 days old, record it and tell the lead; that is the exact 6-day boundary,
+not a missed deletion, and the lead decides. Do not delete or rotate anything.
 
 ## Step 7. Check the timer
 
@@ -287,9 +327,10 @@ This prints kinds and times only, never a message or an address.
 cd /root/nakuru-poultry-platform/deploy/server && docker compose exec -T worker python manage.py shell -c "from apps.core.models import Alert; q = Alert.objects.filter(kind__in=['log_age','heartbeat']); print('count', q.count()); [print(a.at.isoformat(), '|', a.kind) for a in q.order_by('at')]"
 ```
 
-**What you should see:** `count 1`, and one `log_age` alert at
-`2026-12-08T17:22:27Z` (the day-0 test alert from 2026-12-08). This is **the new
-baseline**: day 8 compares with what you record now, not with 2026-12-08.
+**What you should see:** `count 1 or more`. At least the `log_age` alert at
+`2026-12-08T17:22:27Z` (the day-0 test alert) should be there; there may be
+more, because the copy has been recreated since. This is **the new baseline**:
+day 8 compares with what you record now, not with 2026-12-08.
 
 **Paste back:** the count and every alert's time and kind. If an alert appears
 that is newer than the last daily run and says something in its kind or time
@@ -301,10 +342,10 @@ do not paste it.
 
 ## Step 9. Tell the lead the before-checks are done
 
-Send one short message: "AC1 done", with the commit, the time zone, the four
-container times, the image prefixes, the entry counts and hashes, the check
-result, the timer result and the alert baseline. **Do not start the run.** The
-lead decides whether the before-checks pass.
+Send one short message: "AC1 done", with the commit, the time zone, the
+container lines and their counts, the image prefixes, the entry counts and
+hashes, the check result, the timer result and the alert baseline. **Do not
+start the run.** The lead decides whether the before-checks pass.
 
 **Stop (S7):** the lead runs `pex.sh check-drift I-001` before the sitting. If
 it is not clean, the lead does not start; you do not run anything.
@@ -313,6 +354,16 @@ it is not clean, the lead does not start; you do not run anything.
 
 # Part B — the pause and the scripted visits, about 20 to 25 minutes
 
+**First, check the clock.** Paste:
+
+```
+date -u +%FT%TZ; date +%s
+```
+
+**Stop (time):** if the UTC time is **19:30Z or later**, stop: there is not
+enough time for the run and its 10-minute cut-off before 21:00Z. Tell the lead;
+no day 0 is set. Do not send the visits.
+
 **Stop here. Nothing is run on the server during this part.**
 
 1. Tell the lead: **"Ready for the visits."**
@@ -320,10 +371,11 @@ it is not clean, the lead does not start; you do not run anything.
    do not send them, and you do not use your tablet or browser for them.
 3. The visits use exactly the marker set in the table above, made fresh for this
    run and never used before or after:
-   - the run id, a random string of at least 16 characters, in every request's
-     path, query and user-agent;
-   - the four made-up documentation-range addresses, in paths and headers a log
-     might record;
+   - the run id, a random string of at least 16 characters, in the **path or
+     query of every request** and in every user-agent;
+   - the three documentation IPv4 addresses in the **same path** as the run id
+     in three requests, so Django's own record holds both; the IPv6 address in
+     a request header a log might record (it may appear in no store);
    - the real public address of the sending machine only as a keyed hash
      prefix, and only on an entry that also carries the run id. No store,
      setting or capture is added to record it.
@@ -336,23 +388,28 @@ it is not clean, the lead does not start; you do not run anything.
    and the public planner pages. **Nothing is submitted** (no form post), and no
    plan is opened, counted or read. A page that submits nothing is the whole
    planner part.
-5. Failed secure-connection handshakes and requests the firewall blocks may be
-   included, as in the 2026-12-08 run, so Caddy, gunicorn, Django, kernel and
-   firewall lines are each exercised. They are optional; the lead decides.
+5. The lead's box also sends **one plain-HTTP request to port 443** (so Caddy
+   logs a handshake error) and **connection attempts to ports 21, 25 and 8080**
+   (so the firewall and kernel lines are exercised), as on 2026-12-08. These are
+   plain requests and connection attempts: they submit no form and open no plan.
 
-**When the lead says the last visit is sent**, paste this box at once to record
-the run's end by the server's clock:
+**When the lead says the last visit is sent**, paste this box at once. It prints
+the run end and the cut-off by the server's clock and checks the 21:00Z limit:
 
 ```
-date -u +%FT%TZ; date +%s
+END=$(date +%s); CUT=$((END+600)); echo "run end: $(date -u -d @$END +%FT%TZ) ($END)"; echo "cut-off: $(date -u -d @$CUT +%FT%TZ) ($CUT)"; if [ "$CUT" -ge 1796936400 ]; then echo "STOP: the cut-off is at or after 2026-12-10T21:00:00Z"; else echo "cut-off is before 21:00Z"; fi
 ```
 
-**Paste back:** the UTC time and the seconds number. That is the **run end**.
-The **cut-off** is exactly 10 minutes later: the seconds number plus 600.
+**Paste back:** the run end, the cut-off and the last line.
 
-Then **wait 10 minutes and send nothing** — the lead sends nothing from the
-sending machine, and you run nothing that opens the website or sends a request.
-The cut-off is the end of the wait. Tell the lead when the cut-off is reached.
+**Stop (time):** if the last line is `STOP: …`, **stop before the key swap**.
+The day-0 run cannot finish before 21:00Z; tell the lead; no day 0 is set and no
+result is claimed. Do not delete or create the key file.
+
+If the cut-off is before 21:00Z, **wait 10 minutes and send nothing** — the lead
+sends nothing from the sending machine, and you run nothing that opens the
+website or sends a request. The cut-off is the end of the wait. Tell the lead
+when the cut-off is reached.
 
 **Stop (S6):** if anything you see looks like a real person's data or a real
 address, stop and tell the lead. Do not copy it.
@@ -363,15 +420,31 @@ the lead; the date is asked again. Do not send them from your own connection.
 ## For the lead only — the visit set (komy does not run this)
 
 The lead sets the copy's address in `ADDR` from its own record; the address is
-never stored in the evidence. One paste, statuses only, no submission:
+never stored in the evidence. One paste; it prints the run start, the status of
+each request, the probe exits and the run end. It submits nothing and opens no
+plan:
 
 ```
-ADDR='https://…'; RUNID='DAY0-6b1e4f9a2c7d8350'; D0='192.0.2.147'; D1='198.51.100.73'; D2='203.0.113.219'; D3='2001:db8::5e7a:9c31'; UA="T031 $RUNID"; for p in "/?m=$RUNID&d=$D0" "/learn/sw/?m=$RUNID" "/learn/en/?m=$RUNID" "/signin/?m=$RUNID" "/test-phones/" "/planner/en/" "/planner/sw/" "/x/$D0" "/x/$D1" "/x/$D2" "/planner/en/p/${RUNID}]/" "/x/[$RUNID]/"; do printf '%s ' "$p"; curl -g -s -o /dev/null -w '%{http_code}\n' --max-time 20 -A "$UA" -H "X-Mark: $D3" "$ADDR$p"; done
+ADDR='https://…'; RUNID='DAY0-6b1e4f9a2c7d8350'; D0='192.0.2.147'; D1='198.51.100.73'; D2='203.0.113.219'; D3='2001:db8::5e7a:9c31'; UA="T031 $RUNID"; HOST=${ADDR#https://}; HOST=${HOST%%/*}; echo "run start:"; date -u +%FT%TZ; date +%s; for p in "/?m=$RUNID&d=$D0" "/learn/sw/?m=$RUNID" "/learn/en/?m=$RUNID" "/signin/?m=$RUNID" "/test-phones/?m=$RUNID" "/planner/en/?m=$RUNID" "/planner/sw/?m=$RUNID" "/x/$D0-$RUNID" "/x/$D1-$RUNID" "/x/$D2-$RUNID" "/x/[$RUNID]/"; do printf '%s ' "$p"; curl -g -s -o /dev/null -w '%{http_code}\n' --max-time 20 -A "$UA" -H "X-Mark: $D3" "$ADDR$p"; done; echo "tls_probe:"; curl -s -o /dev/null --max-time 15 "http://$HOST:443/"; echo "tls_probe_exit $?"; for port in 21 25 8080; do curl -s -o /dev/null --max-time 5 "telnet://$HOST:$port" </dev/null; echo "port_${port}_exit $?"; done; echo "run end:"; date -u +%FT%TZ; date +%s
 ```
 
 `curl -g` is required for every path with `]`; plain `curl` treats the brackets
-as a glob. Record the last request's UTC time. Do not post to
-`/planner/en/submit/`, and do not open or read a plan. Then tell komy "sent".
+as a glob. Record the run start (the two lines after `run start:`) and the run
+end (the two lines after `run end:`).
+
+**Expected statuses:** `/`, `/learn/sw/`, `/learn/en/`, `/signin/` and
+`/planner/en/` **200**; `/test-phones/` **200 with its password form** (no
+password typed); `/planner/sw/` 200 if present, otherwise 404 (record it); the
+three `/x/<documentation-address>-<run id>` paths **404**; the `/x/[...]` path
+may answer 404 (record it). **Any `000` or any `5xx` is a stop**: the visit did
+not reach the copy. **`/test-phones/` answering anything other than 200 with its
+password form is S9: stop and ask.**
+
+**Expected probe exits:** the `tls_probe_exit` and the three `port_*_exit`
+values are recorded as facts, not pass/fail. The three blocked ports normally
+exit non-zero (7 or 28); a connected port exits 0. If any blocked port
+connects, stop and tell the lead. The probes submit nothing and open no plan.
+Then tell komy "sent".
 
 ---
 
@@ -427,9 +500,10 @@ cut-off for `CUTOFF`.
 
 This program only reads. It prints counts, file names, dates and short
 sha256/HMAC prefixes — never a log line, a value, a key, a token or an address.
-It reads the whole journal, every container's output (both channels), the text
-logs and every other `/var/log` file, compressed copies included, and it counts
-the db container's lines by kind. It may take a few minutes.
+It reads the whole journal, then each container's output from the journal by
+its container name (both output channels are in the journal), the text logs and
+every other `/var/log` file, compressed copies included, and it counts the db
+container's lines by kind. It may take a few minutes.
 
 **Box 12a.** Paste this whole block, from `cat` to the final `PY`:
 
@@ -458,6 +532,7 @@ import os
 import re
 import subprocess
 import sys
+import threading
 import time
 
 KEY = "/root/.nakuru-mark-hmac"
@@ -466,6 +541,7 @@ LOGS = ("syslog", "kern.log", "ufw.log", "messages")
 KNOWN_TS = "2026-12-09T10:23:37"
 KNOWN_TAG = "0cfb38edafb5[3801]"
 KINDS = ("LOG", "FATAL", "PANIC", "ERROR", "WARNING", "STATEMENT", "DETAIL")
+READ_DEADLINE = 600
 CAND = re.compile(
     r"(?<![\d.])(?:\d{1,3}\.){3}\d{1,3}(?![\d.])"
     r"|[0-9A-Fa-f]*:[0-9A-Fa-f:]+")
@@ -476,6 +552,7 @@ MONTHS = {"Jan": 1, "Feb": 2, "Mar": 3, "Apr": 4, "May": 5, "Jun": 6,
           "Jul": 7, "Aug": 8, "Sep": 9, "Oct": 10, "Nov": 11, "Dec": 12}
 RUNID = ""
 DOCS = []
+DOCSET = set()
 KEYB = b""
 SENDER = set()
 
@@ -519,6 +596,11 @@ def addresses(text):
             except ValueError:
                 continue
     return found
+
+
+def is_doc_prefix(address):
+    return any(doc == address or doc.startswith(address)
+               for doc in DOCSET)
 
 
 def tag(address):
@@ -588,15 +670,31 @@ def read_cmd(cmd, merge=False):
             text=True, errors="replace")
     except Exception:
         return
+    state = {"timed_out": False}
+
+    def killer():
+        state["timed_out"] = True
+        try:
+            proc.kill()
+        except Exception:
+            pass
+
+    timer = threading.Timer(READ_DEADLINE, killer)
+    timer.daemon = True
+    timer.start()
     try:
         for line in proc.stdout:
             yield line
     finally:
+        timer.cancel()
         try:
             proc.stdout.close()
         except Exception:
             pass
         proc.wait()
+    if state["timed_out"]:
+        out("STOP AND ASK: a read did not finish within %d seconds"
+            % READ_DEADLINE)
 
 
 def run(cmd):
@@ -615,7 +713,7 @@ def scan_line(line):
         if "[REDACTED]" in line:
             red = 1
         for address in addresses(line):
-            if address not in DOCS:
+            if not is_doc_prefix(address):
                 SENDER.add(address)
     for address in DOCS:
         doc += line.count(address)
@@ -663,6 +761,10 @@ def journal_scan():
             fw += 1
             fwrid += r
             fwdoc += d
+    if count == 0:
+        out("STOP AND ASK: the journal returned 0 entries")
+    if oldest is None:
+        out("STOP AND ASK: the journal oldest entry cannot be read")
     return count, rid, doc, red, fw, fwrid, fwdoc, oldest
 
 
@@ -678,7 +780,7 @@ def containers():
 
 def container_scan(name):
     rid, doc, red, count = scan(
-        read_cmd(["docker", "logs", "-t", name], merge=True))
+        read_cmd(journal_cmd(None, None, ["CONTAINER_NAME=" + name])))
     return rid, doc, red, count
 
 
@@ -733,7 +835,7 @@ def known_line():
             if KNOWN_TS in line and KNOWN_TAG in line:
                 out("known pre-fix line: %s | date %s | tag %s | length %d "
                     "(known earlier content, not a day-0 marker)"
-                    % (path, KNOWN_TS, KNOWN_TAG, len(line.rstrip())))
+                    % (path, KNOWN_TS, KNOWN_TAG, len(line.rstrip("\n"))))
                 return
     out("known pre-fix line: gone (not found in the text logs)")
 
@@ -762,6 +864,8 @@ def db_counts(start, stop):
     out("lines: %d | %s" % (
         total, " | ".join("%s %d" % (kind, counts[kind]) for kind in KINDS)))
     out("other: %d | lines holding a day-0 marker: %d" % (other, marker))
+    if total == 0:
+        out("STOP AND ASK: the db journal window returned 0 lines")
     if marker:
         out("STOP AND ASK: a db line in the window holds a day-0 marker")
 
@@ -781,7 +885,8 @@ def sender_report():
         if any(address in line for address in SENDER):
             only += 1
     for name, _state in containers():
-        for line in read_cmd(["docker", "logs", "-t", name], merge=True):
+        for line in read_cmd(journal_cmd(None, None,
+                                         ["CONTAINER_NAME=" + name])):
             if RUNID and RUNID in line:
                 continue
             if any(address in line for address in SENDER):
@@ -811,7 +916,7 @@ def load_key():
 
 
 def main():
-    global RUNID, DOCS, KEYB
+    global RUNID, DOCS, DOCSET, KEYB
     if len(sys.argv) < 6:
         out("usage: python3 /root/t031-inventory.py DEPLOY_EPOCH RUN_END "
             "CUTOFF RUNID DOCS")
@@ -825,6 +930,13 @@ def main():
         return 2
     RUNID = sys.argv[4].strip()
     DOCS = [d.strip() for d in sys.argv[5].split(",") if d.strip()]
+    DOCSET.clear()
+    for address in DOCS:
+        DOCSET.add(address)
+        try:
+            DOCSET.add(str(ipaddress.ip_address(address)))
+        except ValueError:
+            pass
     if len(RUNID) < 16 or len(DOCS) < 4:
         out("STOP AND ASK: the run id or the four addresses are missing")
         return 2
@@ -851,7 +963,7 @@ def main():
     out("journal total (AUTHORITATIVE): run id %d | docs %d" % (rid, doc))
     out("journal oldest entry: %s (%s old)" % (iso(oldest), ago(oldest)))
     if oldest is not None and int(time.time()) - oldest > 6 * 86400:
-        out("STOP AND ASK (S3): the journal oldest entry is older than 6 days")
+        out("REPORT TO LEAD (S3): the journal oldest entry is older than 6 days")
 
     krid, kdoc, _kred, kcount = scan(
         read_cmd(["journalctl", "-q", "-k", "--no-pager", "-o",
@@ -860,7 +972,7 @@ def main():
     out("firewall lines in the journal: %d | run id %d | docs %d"
         % (fw, fwrid, fwdoc))
 
-    out("per container (both output channels):")
+    out("per container (journal read by container name):")
     for name, state in containers():
         crid, cdoc, cred, ccount = container_scan(name)
         out("  %s [%s]: run id %d | docs %d | [REDACTED]+run id %d"
@@ -898,7 +1010,7 @@ def main():
                          ago(old) if old is not None else "?",
                          os.path.getsize(path), crid, cdoc))
         if old is not None and int(time.time()) - old > 6 * 86400:
-            out("  STOP AND ASK (S3): this file is older than 6 days")
+            out("  REPORT TO LEAD (S3): this file is older than 6 days")
 
     out("== other /var/log files ==")
     others = other_files()
@@ -932,6 +1044,10 @@ if __name__ == "__main__":
 PY
 ```
 
+**If the paste breaks:** if the console shows an unfinished `>` prompt or
+`^[[200~`, press **Ctrl-C once**, clear the line, and paste the block again
+from its first line before running Box 12b. Never run a half-written file.
+
 **Box 12b.** Check that the program arrived whole. Paste this line:
 
 ```
@@ -939,8 +1055,8 @@ sha256sum /root/t031-inventory.py; wc -l /root/t031-inventory.py
 ```
 
 **What you should see:** the full sha256
-`57b1c5bff0ff87714b57897b36fba513a99c4634a729c5653b827c6493806524`
-(first 12: `57b1c5bff0ff`) and `494 /root/t031-inventory.py`.
+`8c8da6cbf873063b9c42b6a939eefb1e1dd2298ccf256650666e355aec40a68f`
+(first 12: `8c8da6cbf873`) and `532 /root/t031-inventory.py`.
 
 **Stop:** if either value differs, **do not run the program**. Remove it with
 `rm /root/t031-inventory.py` and tell the lead.
@@ -954,8 +1070,9 @@ values are already inside the line. Do not paste it with the words `RUN_END` or
 python3 /root/t031-inventory.py 1796888072 RUN_END CUTOFF DAY0-6b1e4f9a2c7d8350 192.0.2.147,198.51.100.73,203.0.113.219,2001:db8::5e7a:9c31
 ```
 
-If nothing has appeared for 10 minutes, press Ctrl-C and tell the lead; the
-program also stops a stalled read itself and prints `STOP AND ASK`.
+If no new line has appeared for 10 minutes after the header, press Ctrl-C and
+tell the lead; the program also stops a stalled read itself after 10 minutes and
+prints `STOP AND ASK`.
 
 **Box 12d.** Remove the program:
 
@@ -976,14 +1093,19 @@ The output is about 60 to 90 short lines. Read it with the lead. It contains:
 - `== (a) journal ==`: entries searched, **run id occurrences**, documentation-
   address occurrences, `[REDACTED] lines with run id` (the planner filter's
   removals), the **journal total (AUTHORITATIVE)**, and the journal's oldest
-  entry (6 days or less);
-- `per container (both output channels)`: for each of the four containers,
-  `run id ... | docs ... | [REDACTED]+run id ...`, and a cross-check line. A
-  per-container `0` is accepted only beside the journal total; if the journal
+  entry (6 days or less). Because three paths carry a documentation IPv4
+  address **and** the run id, `[REDACTED] lines with run id` should be **at
+  least 3**; if it is 0, stop and tell the lead (the filter's redaction was not
+  observed). The plain documentation-address count may be 0 in the journal
+  because the filter removed them — that is the point.
+- `per container (journal read by container name)`: for each of the four
+  containers, `run id ... | docs ... | [REDACTED]+run id ...`, read from the
+  journal by `CONTAINER_NAME`. This is the container's own output; a
+  per-container `0` is accepted only beside the journal total. If the journal
   total is above 0, the journal total is the one that counts.
 - `kernel lines ... | run id ... | docs ...` and `firewall lines in the
   journal ...` (firewall logging is off by design, so 0 is expected);
-- `== (b) container log files ==`: four containers on **journald**;
+- `== (b) container log files ==`: every listed container on **journald**;
   `json-file/local log files with content: 0`;
 - `== (c) text logs ==`: for every file that exists (`syslog`, `kern.log`,
   `ufw.log`, and any rotated or compressed copies; `messages` may not exist),
@@ -1003,9 +1125,13 @@ The output is about 60 to 90 short lines. Read it with the lead. It contains:
   the store and counts; delete nothing.
 - **S4:** a marker in `wtmp`, `btmp` or `lastlog` (shown as an “other file”
   marker): stop; only counts and dates are recorded, never a name or address.
-- **AC1/S3:** the journal's or a text log's oldest entry is older than 6 days
-  (the output prints `STOP AND ASK (S3)`): stop; the daily deletion is not
-  keeping the limit.
+- **Read failure:** any `STOP AND ASK` line about a read deadline, `the journal
+  returned 0 entries`, or `the journal oldest entry cannot be read`: **stop**.
+  A failed read is not a zero result. Do not run the program again without the
+  lead.
+- **AC1/S3:** a `REPORT TO LEAD (S3)` line (an oldest entry is over 6 days in
+  the inventory) is recorded and told to the lead; the Step 6b before-check is
+  the gate. Do not delete or rotate anything; the lead decides.
 - **S8:** a container is not on journald, or a store cannot be read: stop and
   tell the lead. Do not delete or repair anything.
 - A per-container `0` on its own is **not** a stop when the cross-check line
@@ -1014,15 +1140,17 @@ The output is about 60 to 90 short lines. Read it with the lead. It contains:
 
 ## Step 14. Record the run window, cut-off and day 0
 
-From steps 11 and 13, write down for the lead: **run end** (UTC and seconds),
-**cut-off** (UTC and seconds), the server's time zone, and **day 0 =
-2026-12-10**. The earliest day-8 date is **2026-12-18** (Africa/Nairobi).
+From steps 11 and 13, and the lead's `run start` lines, write down for the lead:
+**run start** (UTC and seconds), **run end** (UTC and seconds), **cut-off** (UTC
+and seconds), the server's time zone, and **day 0 = 2026-12-10**. The earliest
+day-8 date is **2026-12-18** (Africa/Nairobi).
 
-**Paste back:** those four facts.
+**Paste back:** those five facts.
 
 **Stop:** if the cut-off is at or after `2026-12-10T21:00:00Z`, tell the lead:
 the run cannot set day 0 today, and no result is claimed. Do not delete the key
-file; the lead decides.
+file; the lead decides. This should already have stopped the sitting at the
+Part B run-end box, before the key swap.
 
 ---
 
@@ -1044,13 +1172,18 @@ the output stopped before these blocks, do not rerun; tell the lead.
   start-up, checkpoint and recovery lines are LOG).
 - the known pre-fix line, by file, date, tag and length only, or:
   `known pre-fix line: gone (not found in the text logs)`.
-  On 2026-12-10 it was in `/var/log/syslog.1`, dated `2026-12-09T10:23:37`,
-  tag `0cfb38edafb5[3801]`, length **934**. It is **known earlier content, not
-  a day-0 marker**.
+  The file is **the file the program names**; expected `/var/log/syslog.1` after
+  the nightly rotation, dated `2026-12-09T10:23:37`, tag `0cfb38edafb5[3801]`,
+  length **934** (or the length the program reports). A different file or
+  length is recorded, not a mismatch. It is **known earlier content, not a
+  day-0 marker**.
 
 **Paste back:** the db block and the known-line line.
 
 **Stop / report:**
+- If the db block says `lines: 0` or `STOP AND ASK: the db journal window
+  returned 0 lines`, **stop**: a failed read is not a zero result. Tell the
+  lead; do not rerun.
 - Expected 0 ERROR, WARNING, STATEMENT and DETAIL lines. **Any other count is
   recorded and reported to the lead for I-002 the same day**; do not delete it.
 - **S6 trigger:** any STATEMENT or PANIC line of the db container in the window,
@@ -1060,6 +1193,14 @@ the output stopped before these blocks, do not rerun; tell the lead.
   `STOP AND ASK`), stop and tell the lead. It is an I-001 stop only in that
   case; otherwise the count is a finding for I-002.
 - If the known line is gone, record “gone”; that is not a stop.
+- **Sending-address prefix:** the program prints `sending-address keyed
+  prefixes (HMAC-SHA256-12): N …` or `not applicable: not captured`. If it
+  prints prefixes, record them. **The reviewed TASK-013 day-8 script as it
+  stands cannot use them**: it hardcodes "not applicable: not captured at day
+  0" and ignores a fifth argument. The lead must update that script before
+  2026-12-18 if a prefix appears. The likely result on this copy is "not
+  captured" (no access log; firewall logging off; the Caddy error line carries
+  no run id), in which case nothing is needed.
 
 ---
 
@@ -1084,8 +1225,8 @@ keep a screenshot that shows the console's sign-in address.
 “Backups: On/Off. Snapshots: none / N, with each created date and size. Any made
 in the run-to-cut-off window: yes/no. Any older than 7 days: yes/no.”
 
-The day-0 run started when the lead sent the first visit (the lead gives you
-that time), and the cut-off is the time recorded in step 11.
+The day-0 run started at the **run start** the lead's box printed (recorded in
+step 14), and the cut-off is the time recorded in step 11.
 
 **Stop (S4):** if Backups are **On**, or any snapshot was made **in the
 run-to-cut-off window**, or any snapshot is **older than 7 days** (created
@@ -1096,11 +1237,13 @@ stop.
 
 ## Step 17. Tell the lead the sitting is done
 
-Send one short message with: the before-check facts; the run end, cut-off and
-time zone; the inventory's key counts; the db counts and the known line; the
-snapshots/backups; and **day 0 = 2026-12-10; earliest day 8 = 2026-12-18**. Say
-that the new key file is present, root-only, and stays until TASK-013 ends; the
-planner stays **on**; and the copy must not be changed during the 8 days.
+Send one short message with: the before-check facts; the run start, run end,
+cut-off and time zone; the inventory's key counts; the db counts and the known
+line; the snapshots/backups; and **day 0 = 2026-12-10; earliest day 8 =
+2026-12-18**. If the inventory printed sending-address prefixes, say so and
+note that the TASK-013 script needs updating before 2026-12-18. Say that the new
+key file is present, root-only, and stays until TASK-013 ends; the planner stays
+**on**; and the copy must not be changed during the 8 days.
 
 Nothing else is run. Do not delete the key file (that is TASK-013's last step).
 
@@ -1126,9 +1269,10 @@ and say what you see in words. Stopping is always safe.
 | S1 | a build or test check that passed at Base-sha fails (this sitting runs no tests; the lead's pre-checks might) | stop; the owner decides through the lead |
 | AC1/S7 | the lead's drift check is not clean, or the clock is 19:30Z or later at Part B | do not start; tell the lead |
 | AC1 | the commit is not `8c5f960…`, the folder is not clean, the reflog moved after `2026-12-10T07:34:32Z`, a container was created after it without a recorded cause, the entry names/hashes differ, the planner switch is off, or the one-command check differs | stop; do not start the run; the lead decides |
-| AC1 | the journal or a text log's oldest entry is over 6 days | stop; the run does not start |
+| AC1 | the journal or a text log's oldest entry is over 6 days at the before-check | stop; the run does not start |
+| Read failure | a read deadline, 0 journal entries, an unreadable journal oldest, or 0 db lines | stop; a failed read is not a zero result |
 | S2 | a step needs a different log mechanism or setting change | stop; return to the lead |
-| S3 | the daily timer missed a run, or (after day 0) a day-0 marker is found | stop; record; tell the lead |
+| S3 | the daily timer missed a run; in the inventory an oldest entry is over 6 days (a `REPORT TO LEAD (S3)` line) | stop/report; the Step 6b gate decides; a day-0 marker in an expected store is not a stop on day 0 |
 | S4 | a marker is in an “other `/var/log` file”, a container log file outside the journal exists, a store outside the list holds an address, or a snapshot is over 7 days or made in the window | stop; record; delete or reclassify nothing |
 | S5 | a step needs a new tool, permission or outside service | stop; this sitting allows none |
 | S6 | anything looks like a real person's data or a real address; or a db STATEMENT/PANIC line or the known pre-fix line | stop (or record only store/date/count for the db line); tell the lead |

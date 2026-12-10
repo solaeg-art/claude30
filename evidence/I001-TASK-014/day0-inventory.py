@@ -21,6 +21,7 @@ import os
 import re
 import subprocess
 import sys
+import threading
 import time
 
 KEY = "/root/.nakuru-mark-hmac"
@@ -29,6 +30,7 @@ LOGS = ("syslog", "kern.log", "ufw.log", "messages")
 KNOWN_TS = "2026-12-09T10:23:37"
 KNOWN_TAG = "0cfb38edafb5[3801]"
 KINDS = ("LOG", "FATAL", "PANIC", "ERROR", "WARNING", "STATEMENT", "DETAIL")
+READ_DEADLINE = 600
 CAND = re.compile(
     r"(?<![\d.])(?:\d{1,3}\.){3}\d{1,3}(?![\d.])"
     r"|[0-9A-Fa-f]*:[0-9A-Fa-f:]+")
@@ -39,6 +41,7 @@ MONTHS = {"Jan": 1, "Feb": 2, "Mar": 3, "Apr": 4, "May": 5, "Jun": 6,
           "Jul": 7, "Aug": 8, "Sep": 9, "Oct": 10, "Nov": 11, "Dec": 12}
 RUNID = ""
 DOCS = []
+DOCSET = set()
 KEYB = b""
 SENDER = set()
 
@@ -82,6 +85,11 @@ def addresses(text):
             except ValueError:
                 continue
     return found
+
+
+def is_doc_prefix(address):
+    return any(doc == address or doc.startswith(address)
+               for doc in DOCSET)
 
 
 def tag(address):
@@ -151,15 +159,31 @@ def read_cmd(cmd, merge=False):
             text=True, errors="replace")
     except Exception:
         return
+    state = {"timed_out": False}
+
+    def killer():
+        state["timed_out"] = True
+        try:
+            proc.kill()
+        except Exception:
+            pass
+
+    timer = threading.Timer(READ_DEADLINE, killer)
+    timer.daemon = True
+    timer.start()
     try:
         for line in proc.stdout:
             yield line
     finally:
+        timer.cancel()
         try:
             proc.stdout.close()
         except Exception:
             pass
         proc.wait()
+    if state["timed_out"]:
+        out("STOP AND ASK: a read did not finish within %d seconds"
+            % READ_DEADLINE)
 
 
 def run(cmd):
@@ -178,7 +202,7 @@ def scan_line(line):
         if "[REDACTED]" in line:
             red = 1
         for address in addresses(line):
-            if address not in DOCS:
+            if not is_doc_prefix(address):
                 SENDER.add(address)
     for address in DOCS:
         doc += line.count(address)
@@ -226,6 +250,10 @@ def journal_scan():
             fw += 1
             fwrid += r
             fwdoc += d
+    if count == 0:
+        out("STOP AND ASK: the journal returned 0 entries")
+    if oldest is None:
+        out("STOP AND ASK: the journal oldest entry cannot be read")
     return count, rid, doc, red, fw, fwrid, fwdoc, oldest
 
 
@@ -241,7 +269,7 @@ def containers():
 
 def container_scan(name):
     rid, doc, red, count = scan(
-        read_cmd(["docker", "logs", "-t", name], merge=True))
+        read_cmd(journal_cmd(None, None, ["CONTAINER_NAME=" + name])))
     return rid, doc, red, count
 
 
@@ -296,7 +324,7 @@ def known_line():
             if KNOWN_TS in line and KNOWN_TAG in line:
                 out("known pre-fix line: %s | date %s | tag %s | length %d "
                     "(known earlier content, not a day-0 marker)"
-                    % (path, KNOWN_TS, KNOWN_TAG, len(line.rstrip())))
+                    % (path, KNOWN_TS, KNOWN_TAG, len(line.rstrip("\n"))))
                 return
     out("known pre-fix line: gone (not found in the text logs)")
 
@@ -325,6 +353,8 @@ def db_counts(start, stop):
     out("lines: %d | %s" % (
         total, " | ".join("%s %d" % (kind, counts[kind]) for kind in KINDS)))
     out("other: %d | lines holding a day-0 marker: %d" % (other, marker))
+    if total == 0:
+        out("STOP AND ASK: the db journal window returned 0 lines")
     if marker:
         out("STOP AND ASK: a db line in the window holds a day-0 marker")
 
@@ -344,7 +374,8 @@ def sender_report():
         if any(address in line for address in SENDER):
             only += 1
     for name, _state in containers():
-        for line in read_cmd(["docker", "logs", "-t", name], merge=True):
+        for line in read_cmd(journal_cmd(None, None,
+                                         ["CONTAINER_NAME=" + name])):
             if RUNID and RUNID in line:
                 continue
             if any(address in line for address in SENDER):
@@ -374,7 +405,7 @@ def load_key():
 
 
 def main():
-    global RUNID, DOCS, KEYB
+    global RUNID, DOCS, DOCSET, KEYB
     if len(sys.argv) < 6:
         out("usage: python3 /root/t031-inventory.py DEPLOY_EPOCH RUN_END "
             "CUTOFF RUNID DOCS")
@@ -388,6 +419,13 @@ def main():
         return 2
     RUNID = sys.argv[4].strip()
     DOCS = [d.strip() for d in sys.argv[5].split(",") if d.strip()]
+    DOCSET.clear()
+    for address in DOCS:
+        DOCSET.add(address)
+        try:
+            DOCSET.add(str(ipaddress.ip_address(address)))
+        except ValueError:
+            pass
     if len(RUNID) < 16 or len(DOCS) < 4:
         out("STOP AND ASK: the run id or the four addresses are missing")
         return 2
@@ -414,7 +452,7 @@ def main():
     out("journal total (AUTHORITATIVE): run id %d | docs %d" % (rid, doc))
     out("journal oldest entry: %s (%s old)" % (iso(oldest), ago(oldest)))
     if oldest is not None and int(time.time()) - oldest > 6 * 86400:
-        out("STOP AND ASK (S3): the journal oldest entry is older than 6 days")
+        out("REPORT TO LEAD (S3): the journal oldest entry is older than 6 days")
 
     krid, kdoc, _kred, kcount = scan(
         read_cmd(["journalctl", "-q", "-k", "--no-pager", "-o",
@@ -423,7 +461,7 @@ def main():
     out("firewall lines in the journal: %d | run id %d | docs %d"
         % (fw, fwrid, fwdoc))
 
-    out("per container (both output channels):")
+    out("per container (journal read by container name):")
     for name, state in containers():
         crid, cdoc, cred, ccount = container_scan(name)
         out("  %s [%s]: run id %d | docs %d | [REDACTED]+run id %d"
@@ -461,7 +499,7 @@ def main():
                          ago(old) if old is not None else "?",
                          os.path.getsize(path), crid, cdoc))
         if old is not None and int(time.time()) - old > 6 * 86400:
-            out("  STOP AND ASK (S3): this file is older than 6 days")
+            out("  REPORT TO LEAD (S3): this file is older than 6 days")
 
     out("== other /var/log files ==")
     others = other_files()

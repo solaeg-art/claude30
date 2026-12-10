@@ -33,3 +33,4 @@ Screenshots D0-4-5.png, D0-5-6.png, D0-6b-8.png.
 - 2026-12-10 (komy, I-002 delivery v006): "Approve (Recommended)"; delivery question 9: "Before the test copy (Recommended)" (komy or a trusted Swahili speaker reads the new message lines before they go onto the test copy; formal sign-off of the full list before launch). Question 10 answered by the lead: the 13 was the lead's relay of the designer's earlier count; the design's 16 per language stands.
 - 2026-12-10 (komy, I-002 packet v031): "Approve (Recommended)".
 - 2026-12-10 (komy, T-033 spec): "Approve as one task (Recommended)".
+- 2026-12-10 (komy, T-033 / TASK-015 pre-merge reading of the 16 English and 16 Swahili lines in the task record): "Approve (Recommended)" (read naturally and say the same in both languages).

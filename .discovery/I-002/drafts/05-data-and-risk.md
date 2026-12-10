@@ -1,11 +1,12 @@
 # Data and risk
 
-> Author: system designer. Design pass 006 for I-002 (Gate 4): the design
-> approved as v002, the ADR-015 rework after execution stop S4 (2026-12-07)
-> and the reworks after design reviews 003 (F-019 to F-026) and 004 (F-027,
-> F-028), with
-> `04-system-design.md`, against approved requirements v012
-> (sha256:e4247b602d1fe8c577638dadef2d96931ffaf100fb3d6664a5b322f2f6305ef9).
+> Author: system designer. Design pass 007 for I-002 (Gate 4): the design
+> approved as v002, the ADR-015 rework after execution stop S4 (2026-12-07),
+> the reworks after design reviews 003 (F-019 to F-026) and 004 (F-027,
+> F-028), and the FR-001 and FR-009 rework (2026-12-10; ADR-016, RISK-215,
+> VER-212), with
+> `04-system-design.md`, against approved requirements v014
+> (sha256:0560ac34ce213424c23301fe14e88e0fa2f816980c39e395aa4d886d71038cc2).
 > The money ledger follows the decided DEC-017 Option A (one ledger in the
 > platform database), which replaces DEC-013. Data is modelled before storage is chosen.
 > Profile `sensitive`: threats, abuse cases, privacy, trust boundaries and
@@ -37,7 +38,9 @@ many phones sharing one internet address hitting the daily limit, a harm
 pause that lasts until the building team releases a corrected table, or
 many remade plans after a widely used table is found wrong, or repair
 steps on the live server waiting for you, since only you can log in to it
-and you act the same day (Q-082, RISK-213). Each is listed below with what reduces it; you decide whether
+and you act the same day (Q-082, RISK-213), or a limit shown to a farmer
+whose answer does not fit being wrong (RISK-215). A refused answer leaves
+nothing behind but one count, and the refusal never repeats what he typed. Each is listed below with what reduces it; you decide whether
 to accept what is left.
 
 ## Data concepts and ownership
@@ -45,9 +48,9 @@ to accept what is left.
 | --- | --- | --- | --- | --- | --- |
 | Plan | Internal id; the plan link's token is held only as its SHA-256 hash, unique | The twelve allowed answers, the language, the rule outputs, for each result (preliminary, final, held) its text and the version and fingerprint of every table and word list it used, state, confirm choice, last visit, set-aside reference and dollar amount and whether it was drawn on (DEC-017), the running attempt (a hold reference) and its start time while a request runs, remake attempts of the EAT day, a "made under corrected rules" flag, a "first final design counted" flag | writing, preliminary, held preliminary, remake due, confirming, writing remake, final, held final; then deleted | Planner database | data-owner |
 | Form token | 256-bit random value in the form page; becomes the plan link's secret on submit | Nothing until submit; afterwards only its hash in the plan | issued (not stored), used | The farmer's page; hash in the plan | data-owner |
-| Rule table | File name, version number and content fingerprint; belongs to the LP-P1 or LP-P2 list | Densities, sizes, feed, water, ventilation per warmth choice, timings per flock start, brooding, placement per ground, equipment counts, materials, budget band to flock size, each "not sure" setting, smallest and largest inputs | unchecked (test copies only), signed off | Files kept with the code | product-owner |
+| Rule table | File name, version number and content fingerprint; belongs to the LP-P1 or LP-P2 list | Densities, sizes, feed, water, ventilation per warmth choice, timings per flock start, brooding, placement per ground, equipment counts, materials, budget band to flock size (offered bands only), each "not sure" setting, smallest and largest inputs, the smallest house and the lowest budget band named by its key; FR-009's shown limits are computed from these, never stored separately (ADR-016) | unchecked (test copies only), signed off | Files kept with the code | product-owner |
 | Sign-off record | Table, version and fingerprint | Checker capacity (must match the table's list), check date, komy's approval date, the checker's written check reference | filed | Files kept with the code | product-owner |
-| Wording list (Q-070) | Fingerprint | The planner's other fixed wordings in English and Swahili, with komy's approval record | unapproved, approved | Files kept with the code | product-owner |
+| Wording list (Q-070) | Fingerprint | The planner's other fixed wordings in English and Swahili, with komy's approval record; includes FR-009's heading line, its per-answer lines (length, width and land size in metres and in feet, budget choice, budget band, layers) with named number or band slots only, and the "form could not be read" message; no longer the general "inputs do not fit" message or the "under KES 200,000" label (ADR-016) | unapproved, approved | Files kept with the code | product-owner |
 | Word list | File name and fingerprint | Medicine, vaccine product, dose, diagnosis, structural, siting-distance and warmth-method terms in both languages | unchecked, signed off | Files kept with the code | risk-owner |
 | Daily counter row | EAT date | Numbers: overall starts (FR-018's 60), requested, withheld, not made, remake attempts, turned away by each limit and pause, invalid inputs, final designs, wrong-plan reports, harm reports | open for the day | Platform database | sponsor |
 | Month row | EAT month | Cap and recorded KES cost; the lock every money check takes | open, closed | Platform database | sponsor |
@@ -105,8 +108,25 @@ notice sentence for zero retention (Q-064 a) is written with that in mind
 ## Lineage and quality
 - Inputs come only from fixed choices and numbers; server-side validation
   refuses anything outside the choices or the rule tables' ranges (FR-001,
-  FR-009). Feet are converted to metres before rules run; the plan shows
-  the farmer's unit.
+  FR-009). Feet are converted to metres (exactly 0.3048 per foot) before
+  rules run; the plan shows the farmer's unit.
+- FR-009's refusal lines (ADR-016) have one lineage: the rule engine's one
+  evaluation over the loaded tables, the same versions and fingerprints the
+  plan would use, produces each failing answer's limits; the plan
+  computation refuses exactly when that list is not empty. A shown metre
+  limit is the table value (or the sum computed for the land) unrounded; a
+  feet limit is rounded inward (smallest up, largest down, land sides up,
+  one decimal) and confirmed to pass when converted back. The composing
+  step gets only these entries and approved wording entries, never a
+  submitted value. A refusal is not stored; it adds one to the day's
+  invalid-input count.
+- Quality rules for FR-009 (ADR-016 (6)), in the build and at production
+  startup, in metres and feet: each line's range is not empty and its
+  shown limits pass their own check; for every ground answer the smallest
+  land shown passes every check and makes a plan; the lowest band key is an
+  offered band; the budget-to-birds table has a row for every offered band
+  and none other; each FR-009 wording entry in both languages uses only the
+  slots its line supplies.
 - Every plan number is a rule output computed from signed-off tables; each
   plan stores the fingerprints used, so any plan number can be recomputed
   and traced to the table version and its checker (BR-002, FR-014).
@@ -209,7 +229,7 @@ cap, someone holding a forwarded link, an insider with database access
 | Crossing | Threat | Control |
 | --- | --- | --- |
 | TB-0 front door | Spoofing the visitor address with a forged `X-Forwarded-For` to dodge the per-address limit, or every visitor counted as the front door's address | The forwarded address is read only from the trusted front-door address, rightmost entry; a missing header is alerted; VER-203 checks both on the hosted test copy (ADR-013) |
-| TB-1 form | Tampering with fields (values outside choices, huge numbers, script text) | Server-side validation against fixed choices and rule ranges; no free text; output escaped |
+| TB-1 form | Tampering with fields (values outside choices, huge numbers, script text) | Server-side validation against fixed choices and rule ranges; no free text; output escaped; refusal lines are composed only from approved wordings and table-derived numbers, so no submitted value is reflected into the page (ADR-016); a tampered non-budget choice or a missing token gets the fixed "form could not be read" message |
 | TB-1 form | Double submit racing past idempotency (resource exhaustion of the 60 and the cap) | Token hash unique; the token is claimed before any money step, so a second tap holds nothing and counts nothing (VER-207) |
 | TB-1 form | Resource exhaustion: scripted submits to burn the cap or tie up threads | Overall daily limit (exact) and per-address limit counting running starts (FR-018, ADR-013); concurrency limit of 4; the one money check before every call; backstop at Anthropic (RISK-006, RISK-204) |
 | TB-2 link | Guessing links (information disclosure) | 256-bit tokens, hash at rest; uniform 200 "expired" page; 100,000-try test (NFR-004, VER-012) |
@@ -237,6 +257,7 @@ cap, someone holding a forwarded link, an insider with database access
 | Firing many submits at once from one address to pass 5 | Running starts count toward the address's 5 until they end (ADR-013) |
 | Pressing "Open my plan" repeatedly to make remakes after a correction | One remake request per press, none while one runs, at most 3 per plan per EAT day, each through the money check (FR-014) |
 | A farmer's own failed starts used to lock him out | Failed starts do not count toward his address's 5 (FR-018) |
+| Submitting many wrong answers to read the rule limits, or to load the server | The limits are not secret and are the checked rules' own; each refusal is decided before any token, money or Claude step, costs no AI spend and adds one invalid-input count; the overall daily limit is not touched |
 | Enumerating links to harvest plans | 256-bit tokens; uniform response; no listing |
 | Using the planner as a free general writing service | No free text; inputs are fixed choices; the reply must pass the layout and number check or is withheld |
 | Social engineering komy into reading or changing a plan | komy can only open a link a farmer sends; there is no edit function; no copy kept (Q-048) |
@@ -254,7 +275,10 @@ cap, someone holding a forwarded link, an insider with database access
 - **Purpose and minimisation:** answers are kept only to let the farmer
   return and confirm; Claude receives only the allowed fields and the rule
   outputs (FR-007); the link is stored only as a hash; counts hold numbers
-  only; cost entries hold the date, not the time.
+  only; cost entries hold the date, not the time. A refused submit
+  (FR-009) stores nothing but one count, sends nothing to Claude, writes
+  no log line of its own, and its message repeats none of the farmer's
+  numbers (ADR-016).
 - **Lawful basis and notice:** stated in the approved notice before submit
   (FR-011), checked by the lawyer (LP-P4); the Anthropic sentence follows
   the recorded arrangement (ADR-008).
@@ -305,6 +329,8 @@ LP-P4; the design adds no legal judgement of its own.
 | Many remakes after a widely used table is found wrong | Remake attempts and turned-away counts | Busy messages at peak; cap used earlier that month | Remakes spread over farmers' visits; month change | komy |
 | Exchange rate unset | Check before each plan | No plans | komy sets it | komy, daily alert |
 | Unsigned rule table or list in production | Startup check | Planner does not start | File the sign-off, release | Building team; komy |
+| A table version whose FR-009 limits do not pass their own check, or whose smallest land for a ground answer makes no plan (RISK-215) | Build test; startup check (ADR-016 (6)) | Build fails, or the planner does not start | The checker corrects the table; re-check and release (FR-017) | Building team; komy |
+| A FR-009 wording entry whose slots do not match its line | Wording-list test in the build | Build fails | Correct the entry; komy re-approves the list (Q-070) | Building team; komy |
 | Arrangement and notice sentence out of step | Startup check | Planner does not start | Release the matching sentence or correct the record | Building team; komy |
 | Web threads exhausted | Concurrency limit turning away plans; slow pages | Busy message for planner; platform pages keep their slots | Tune limits (SPIKE-004) | Building team |
 | Host snapshot found on planner database | VER-019 inspection | Copies may outlive 31 days | Turn off and delete snapshots | komy as data-owner |
@@ -474,6 +500,17 @@ Treatment: reduce: every step that can be automatic is (stopped attempts, the mo
 Acceptance-owner: risk-owner
 Residual: yes
 
+## RISK-215 - A limit shown in a FR-009 refusal line is wrong, or following it does not lead to a plan
+Owning-gate: 4
+Links: FR-009, FR-001, FR-017, RISK-002
+Verification: VER-009, VER-212
+Statement: A line could give a number the planner would itself refuse (a feet value rounded the wrong way, a limit kept apart from the table the plan uses, the budget comparison shifted when a band was removed), a smallest land that still makes no plan, or a band other than the lowest the tables allow; the farmer is then refused again, or told a limit that is not the rule. Two parts remain by komy's choice at the v014 approval: on the made-up tables a side entered at its shown lower limit is always refused by the land line, because the shorter side needs 4 m (review 014 F-051); and the length and width are judged by their labels, so land 20 by 4 m entered as length 4, width 20 gets the width line while 20 by 4 plans (F-052). The checked rule itself may be wrong (RISK-002).
+Likelihood: low
+Impact: low
+Treatment: reduce: one evaluation over the loaded tables gives both the refusal lines and the plan's own refusal, so they cannot disagree (ADR-016 (1)); feet rounded inward and each shown value converted back and checked; the lowest band named by key; the build test and the production startup check refuse a table version whose shown limits do not pass or whose smallest land makes no plan (ADR-016 (6)); VER-009 and VER-212 check every line's numbers against the tables and that the smallest land makes a plan
+Acceptance-owner: risk-owner
+Residual: yes
+
 ## VER-201 - No plan link or answer in any log we keep
 Owning-gate: 4
 Method: automated test: open, press, expire, mistype and delete made-up plan links, cause a server error on planner addresses, then search the captured Django, gunicorn and Caddy output for the made-up tokens and answers; repeat with the production switch off after made-up plans exist (every planner address, GET and POST, answers the same 200 "not available" page and no log line holds a made-up token); with the switch on, malformed planner paths (a made-up plan link with `)`, `.` or `]` added after its last slash, an unknown language segment, an extra path segment) answer 200 and no log line holds the made-up token; with a made-up admin address and an in-memory mail backend, an error forced inside a public planner GET and POST sends no email holding a made-up token, form value or answer, and no `django.request` ERROR record holds a request object for a planner path (design-003 F-023); inspection: SPIKE-005's log inventory on the hosted test copy recorded as evidence, including whether an admin email address is set and the error-email path
@@ -543,4 +580,11 @@ Owning-gate: 4
 Links: CON-001, FR-001, RISK-207
 Method: (1) `git diff <Base-sha>`: `templates/web/_styles.html` shows added lines only, all immediately before `</style>`, forming one `@media (min-width:1152px)` block; `templates/web/_nav.html` added lines only (the marker line first); `templates/web/landing.html` added lines plus the one Q-104 insertion on the section-bar line (deleting the inserted text gives back the Base-sha's line byte for byte), its added style lines being the planner link's display rule and one `@media (max-width:479.98px)` block; (2) automated test in a new file: every selector of the two blocks starts from the planner marker class through `~`, none contains `:has(`, `:is(`, `:where(` or another functional pseudo-class, only the properties ADR-015 lists appear, each value is at or above its floor (tab and front-page text not below .8rem), the bounds are exactly `min-width:1152px` and `max-width:479.98px`, I-001's separate `max-width:420px` rule is byte-identical to the Base-sha, and the marker and planner classes appear only in the planner's own partials; (3) real-browser width check with the switch off at 320, 360, 420, 421, 479, 480, 600, 800, 1151, 1152 and 1280 CSS pixels on the front page and each role's signed-in page: each top-bar and menu element's box and computed `display`, `font-size`, `padding` and `gap` equal the same recording from a clean checkout of the Base-sha with the same made-up data; (4) the same check with the switch on: I-001's TASK-005 AC7 cases with the planner link at 320, 360, 420, 421, 428, 430, 440, 460, 472, 479, 480, 600, 800 and 1280 pixels (page scroll width not above the window and "Sign in" wholly inside it at each), with brand and link font sizes at or above .8rem up to 479 and equal to the Base-sha from 480; each role's menu at 360, 600, 800, 1151, 1152 and 1280 pixels with every entry on screen without sideways scrolling, tab values at or above their floors from 1152 and equal to the Base-sha at 1151 and below; at every switch-on width each planner marker has computed `display:none` and no layout box, and, wherever no fit block applies (front page from 480, menus at 1151 and below), removing the marker elements from the rendered page in the browser changes no top-bar or menu element's box (design-004 F-028); (5) the switch-on front-page cases of (4) repeated in a second browser engine the machine provides (WebKit or Firefox beside Chromium); any failure is a stop-and-return (ADR-015)
 Environment: local copy with made-up roles and a current browser engine; the Base-sha recording from a clean scratch checkout
+Evidence-owner: tester (building team)
+
+## VER-212 - FR-009 lines come from the same evaluation as the plan, echo nothing typed, and the shown limits pass on every table
+Owning-gate: 4
+Links: FR-009, FR-001, RISK-215, RISK-201
+Method: beside VER-009 and VER-001, which belong to the approved requirements: automated tests on a test copy with made-up rules and the AI stand-in: (1) over a grid of length, width, unit, ground, budget and layers values (each limit, one tenth inside and outside it, empty, unreadable, `NaN`, `Infinity`, exponent forms), the plan computation refuses exactly when the evaluation's list is not empty, and the lines shown equal that list; (2) with toggled made-up tables (a different smallest house, place sizes, ranges with two decimals in metres, a lowest band raised to "over KES 500,000"), the shown numbers follow the table without any other change, the startup check passes, every shown metre limit and the feet limits converted back pass their line, and for each ground answer the smallest land shown, in metres and in feet, makes a plan; (3) a made-up table whose smallest land for one ground exceeds the length or width range, or whose lowest band key is not offered, fails the build test and the startup check with production settings; (4) land 20 by 4 m entered as length 4, width 20 shows the width line only, and as length 20, width 4 makes a plan (as approved, review 014 F-052); a 3 m length on flat and dry ground with a 6 m width shows the land line only (F-051); (5) with submitted values chosen as distinctive made-up numbers and a crafted choice value carrying markup, no response body, captured log line or stored row holds them, the composing step's inputs (inspection of the planner module) take no submitted value, and no planner row or ledger entry is created by a refusal; (6) a submit with no form token, or with an off-list unit, county or ground, shows the "form could not be read" message, never the heading line alone, counts one invalid input and records no stand-in request; (7) the length and width inputs on the form accept a two-decimal value in a current browser
+Environment: test copy with made-up data and the AI stand-in; production settings for the startup check in (3)
 Evidence-owner: tester (building team)

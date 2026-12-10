@@ -46,3 +46,21 @@ DigitalOcean page path, no console login address).
   length/width step any; form sw 200; values sw k200k_to_500k,over_500k; labels "KES 200,000 hadi 500,000 | Zaidi ya KES 500,000";
   length/width step any; front 200, "For helpers, suppliers, pickup agrovets and the platform team." True, "Contact the platform" True,
   "Contact komy" False; signin 200, For helpers True, Contact komy False. AC2 PASS. (Lines print per language, form status first.)
+
+## Part 5 — before the scripted run (komy)
+
+- K18: plan count 23.
+- K19: 23 rows; 22 from 2026-12-09 (16:04:03 .. 23:19:44 UTC, as carried) plus one new row 2026-12-10 16:05:33.713052 UTC, prefix
+  3a56d9b6278b — made after the first pass (16:02Z) and before the run: a visitor's plan (or komy's own), recorded separately, not
+  touched, not part of the run.
+- B2 (komy's planner page, 19:13 EAT approx): status line "pass; checked 2026-12-10 19:02 EAT; age 0 h 11 min; release unknown;
+  fingerprint cd6f068ec536". Day 2026-12-10: asked for 7, withheld 0, not made 0, turned away (four running) 1, refused as not fitting
+  11, turned away (limits list check failed) 0, validator and engine disagree 0. Month 2026-12: 24 / 0 / 0 / 5 / 18 / 0 / 0.
+
+## Part 6 — AC3/AC4 scripted submits (lead, cloud session)
+
+- L4 output (exit 0): window start 2026-12-10T16:14:40Z (1796919280); f1/f9/f14/f18 en+sw 200 PASS lines=2; f17 en+sw 200 PASS lines=3;
+  marker prefixes ebfd6f98f3ca, 68fad9ee1e78, 2f0ecf196741, 344ab5da931d, 6e32ebfe670d, a4172803611e, 741419515a44, 98b90ed79b65,
+  6622e19bc3fc, 2bcc9b6cc8c6 (all as the guide's table); valid-en f0a7a46cb8b1: 200 PASS plan shown=True; window end
+  2026-12-10T16:14:45Z (1796919285); summary refusals=10 passed=all valid=1. Every refusal page: exact heading + lines, no plan link,
+  no echoed marker.

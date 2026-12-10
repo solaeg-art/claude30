@@ -50,7 +50,7 @@ def out(*parts):
 def iso(epoch):
     try:
         return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(epoch))
-    except (ValueError, OSError):
+    except (ValueError, OSError, TypeError):
         return "?"
 
 

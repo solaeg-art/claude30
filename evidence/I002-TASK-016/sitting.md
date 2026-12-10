@@ -75,3 +75,20 @@ DigitalOcean page path, no console login address).
   failed 0 (+0), disagree 0 (+0). Month 2026-12: 25 / 0 / 0 / 5 / 28 / 0 / 0. Exactly the expected differences; no visitor activity
   in the run window.
 - K22: not in the screenshots; asked again (since deploy start 1796918489).
+- K22 (from deploy start 1796918489): alerts since deploy start: 0; kinds: [].
+
+## Part 8 — AC5 log search
+
+- K23/K24: program pasted (heredoc echo shows a garbled tail line, normal for this console); sha256 12c50a3039412397bc44ad2e47764da1ac2f1e220866307020dcec76fd0327a0, 144 lines (matches).
+- K25 (window @1796918489 2026-12-10T16:01:29Z .. @1796919285 16:14:45Z): db new-window ERROR 0, WARNING 0, STATEMENT 0, DETAIL 0;
+  journal (all) 0 matches; journal worker/web/db/caddy 0 matches each. Text logs: before-window lines 237, inside-window lines 0,
+  undated lines 119 → RESULT: STOP (by the guide's rule: any undated match).
+  Term fingerprints (lead computed): 2.6001 409d37fa0d24; 443.57 a9eeee09bb47; 4471 067ea1716caf; 2.4001 a0dfc134767e;
+  444.53 73cfb2310fba; under_200k e7f207f0a6fd. Every visible line is 067ea1716caf (4471) or a0dfc134767e (2.4001): digit strings
+  that occur by chance in older auth/syslog/ufw lines (dated 2026-11-29 .. 2026-12-10T09:50Z, all before the deploy) and in sysstat
+  binary day files sar05, sar06, sar09 (undated by the program; the file names are days 5, 6, 9 — before today; no sar10 line seen).
+  komy missed the middle of the output (too long), so the remaining undated lines are not seen. The tester had flagged 4471 as a
+  non-distinctive marker. The made-up markers 2.6001, 443.57, 444.53 and under_200k were not seen anywhere.
+- K26: rm done (a second "rm" was typed at the prompt but not entered).
+- Lead: S9 by the guide's letter; follow-up = read-only per-file count with file modification times (no content), to show whether any
+  file with a match was written after the deploy start.

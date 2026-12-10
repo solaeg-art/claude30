@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: readiness-rework
-Current-owner: delivery-slicer
+Status: readiness-review
+Current-owner: independent-challenger
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: add follow-up TASK-014 before TASK-010 resumes: the db service also stops writing ERROR-level lines (server-wide, start-up setting, komy: Merge, then close gap), packet-only drift to 246c188 (TASK-013 merged), TASK-010 resumes after TASK-014's merge from its deploy step → next: delivery-slicer
+Latest-handoff: handoff v023 frozen: packet-only drift to 246c188 (TASK-013 merged, pull request 26), new TASK-014 log_min_messages on the db service start-up settings so no ERROR-level line is written (komy: Not acceptable to TASK-013's remaining exposure, then Merge, then close gap), TASK-010 resumes after TASK-014 with AC7 checking all three settings → next: independent-challenger
 
 ## Profile
 Profile: sensitive
@@ -105,6 +105,7 @@ Current-handoff: v022
 | handoff/v020 | handoff | v020 | sha256:83fda115ddc960e1ce8fd9762c79d2b27018be14de97cd8f8f592c6a38a1fd8c | withdrawn |
 | handoff/v021 | handoff | v021 | sha256:139b7c552cfd00a34d30ef5d2a59027d026f975d7ed55f6f2e6d96b22c9779de | invalidated |
 | handoff/v022 | handoff | v022 | sha256:0f2ddb56535813e15dd79345eb5a5025a18377b553ec5acd00ff02a1d5e62a00 | invalidated |
+| handoff/v023 | handoff | v023 | sha256:111fdb27fd0763944c83c9e24ef212cb49f2a7929cf6786d6196749ed5335077 | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -502,3 +503,4 @@ Coverage: handoff v022 sha256:0f2ddb56535813e15dd79345eb5a5025a18377b553ec5acd00
 | 2026-12-10T00:21:07Z | handoff-approval | ready-with-accepted-risks | lead | handoff v022 approved by komy (product-owner,risk-owner,data-owner) against sha256:0f2ddb56535813e15dd79345eb5a5025a18377b553ec5acd00ff02a1d5e62a00 |
 | 2026-12-10T01:12:30Z | ready-with-accepted-risks | handoff-rejected | lead | execution rejected handoff/v022: TASK-013 merged (kenya-poultry pull request 26, 246c188, building record .agent-pipeline/tasks/T-029.md). At the merge approval komy as data-owner refused TASK-013 AC3's remaining exposure (an invalid-input error message can quote the bad value, planner none found, platform not shown for every view): Not acceptable. Asked to reconcile with the merge, komy chose: Merge, then close gap (Recommended), a follow-up task that stops the database writing error lines at all, before the TASK-010 sitting finishes, knowing database error lines are then lost for diagnosis while the website's own logs stay. Also packet drift: main moved from b7fd1c8 to 246c188 (route readiness-rework) |
 | 2026-12-10T01:12:32Z | handoff-rejected | readiness-rework | delivery-slicer | add follow-up TASK-014 before TASK-010 resumes: the db service also stops writing ERROR-level lines (server-wide, start-up setting, komy: Merge, then close gap), packet-only drift to 246c188 (TASK-013 merged), TASK-010 resumes after TASK-014's merge from its deploy step |
+| 2026-12-10T01:19:37Z | readiness-rework | readiness-review | independent-challenger | handoff v023 frozen: packet-only drift to 246c188 (TASK-013 merged, pull request 26), new TASK-014 log_min_messages on the db service start-up settings so no ERROR-level line is written (komy: Not acceptable to TASK-013's remaining exposure, then Merge, then close gap), TASK-010 resumes after TASK-014 with AC7 checking all three settings |

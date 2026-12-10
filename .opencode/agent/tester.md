@@ -6,7 +6,7 @@ temperature: 0.1
 permission:
   read: allow
   # Unlisted outside folders are refused (deny, not ask: an unanswered ask ends a run).
-  # T-027 only (owner-approved 2026-12-09); remove at task close.
+  # T-029 only (owner-approved 2026-12-10); remove at task close.
   external_directory:
     "*": deny
     "/home/user/nakuru-poultry-platform/**": allow
@@ -16,30 +16,24 @@ permission:
   grep: allow
   list: allow
   lsp: allow
-# T-027 only (owner-approved 2026-12-09); remove at task close.
+# T-029 only (owner-approved 2026-12-10); remove at task close.
   edit:
     "*": deny
     ".agent-pipeline/tasks/T-*.md": deny
     "/home/user/nakuru-poultry-platform/**": deny
-    ".agent-pipeline/logs/T-027/**": allow
-    "evidence/I002-TASK-010/guide.md": allow
-    "evidence/I002-TASK-010/timing.py": allow
-# T-027 only (owner-approved 2026-12-09); remove at task close.
+    ".agent-pipeline/logs/T-029/tester-1-run.md": allow
+# T-029 only (owner-approved 2026-12-10); remove at task close.
   write:
     "*": deny
     ".agent-pipeline/tasks/T-*.md": deny
     "/home/user/nakuru-poultry-platform/**": deny
-    ".agent-pipeline/logs/T-027/**": allow
-    "evidence/I002-TASK-010/guide.md": allow
-    "evidence/I002-TASK-010/timing.py": allow
-# T-027 only (owner-approved 2026-12-09); remove at task close.
+    ".agent-pipeline/logs/T-029/tester-1-run.md": allow
+# T-029 only (owner-approved 2026-12-10); remove at task close.
   patch:
     "*": deny
     ".agent-pipeline/tasks/T-*.md": deny
     "/home/user/nakuru-poultry-platform/**": deny
-    ".agent-pipeline/logs/T-027/**": allow
-    "evidence/I002-TASK-010/guide.md": allow
-    "evidence/I002-TASK-010/timing.py": allow
+    ".agent-pipeline/logs/T-029/tester-1-run.md": allow
   question: deny
   todowrite: allow
   task: deny
@@ -51,13 +45,20 @@ permission:
   # use disposable environments. Logging is not filesystem isolation.
   bash:
     "*": deny
-    # T-027 only (owner-approved 2026-12-09); remove at task close.
+    # T-029 only (owner-approved 2026-12-10); remove at task close.
     "git -C /home/user/nakuru-poultry-platform status*": allow
     "git -C /home/user/nakuru-poultry-platform diff*": allow
     "git -C /home/user/nakuru-poultry-platform log*": allow
     "git -C /home/user/nakuru-poultry-platform show*": allow
     "git -C /home/user/nakuru-poultry-platform ls-files*": allow
     "git -C /home/user/nakuru-poultry-platform rev-parse*": allow
+    "/home/user/.venvs/nakuru/bin/python -m pytest /home/user/nakuru-poultry-platform/tests*": allow
+    "NAKURU_ENV_FILE=/home/user/nakuru-ci.env /home/user/.venvs/nakuru/bin/python -m pytest /home/user/nakuru-poultry-platform/tests*": allow
+    "NAKURU_ENV_FILE=/home/user/nakuru-ci.env /home/user/.venvs/nakuru/bin/python /home/user/nakuru-poultry-platform/manage.py makemigrations --check --dry-run*": allow
+    "docker run -d --rm --name t029-tester -e POSTGRES_PASSWORD=madeup-t029 postgres:16 *": allow
+    "docker exec t029-tester psql *": allow
+    "docker logs t029-tester*": allow
+    "docker stop t029-tester": allow
     "sudo *": deny
     "rm -rf /*": deny
     "*>*": deny

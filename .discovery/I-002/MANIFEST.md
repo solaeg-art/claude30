@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: readiness-review
-Current-owner: independent-challenger
+Status: readiness-rework
+Current-owner: delivery-slicer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: handoff v030 frozen: closes readiness-026 F-086 to F-088 (start-up run in the planner ready step only for the worker command with NAKURU_PROCESS worker, test fallback only under the test settings, stale label and once-a-day dedupe key) → next: independent-challenger
+Latest-handoff: readiness-027 NOT READY on v030: F-089 medium (an error in the start-up run must never stop the worker), F-090 and F-091 low → next: delivery-slicer
 
 ## Profile
 Profile: sensitive
@@ -574,3 +574,4 @@ Coverage: delivery v006 sha256:991a60910468f494e49c3630c44289e9c6d75b54c250f8ccf
 | 2026-12-10T13:30:02Z | readiness-rework | readiness-review | independent-challenger | handoff v029 frozen: closes readiness-025 F-082 to F-085 (drift check only in the background worker writing a status record per fingerprint, web reads the record, latest record wins, worker-only alert, test runner in-process, TASK-016 waits for a pass with a three-option stop route) |
 | 2026-12-10T13:35:05Z | readiness-review | readiness-rework | delivery-slicer | readiness-026 NOT READY on v029: F-086 high (no allowed start point for the worker's start-up run), F-087 medium (test-runner fallback versus no record means closed), F-088 low |
 | 2026-12-10T13:36:28Z | readiness-rework | readiness-review | independent-challenger | handoff v030 frozen: closes readiness-026 F-086 to F-088 (start-up run in the planner ready step only for the worker command with NAKURU_PROCESS worker, test fallback only under the test settings, stale label and once-a-day dedupe key) |
+| 2026-12-10T13:40:16Z | readiness-review | readiness-rework | delivery-slicer | readiness-027 NOT READY on v030: F-089 medium (an error in the start-up run must never stop the worker), F-090 and F-091 low |

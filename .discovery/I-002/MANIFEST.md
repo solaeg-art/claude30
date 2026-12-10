@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: design-approved
+Status: slicing
 Current-owner: delivery-slicer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: design v009 approved by komy (architect,risk-owner,data-owner) against sha256:b0eec285cf05cdd8d7b67382d10faaba4128dc21df10d6125c19829076b95929 → next: delivery-slicer
+Latest-handoff: design v009 approved: slice the FR-001 and FR-009 change (separate validator) as a new task before TASK-010-style deploy, refresh the delivery map and the packet to Base-sha 593bcaf, carry design-009 F-050 to F-052 → next: delivery-slicer
 
 ## Profile
 Profile: sensitive
@@ -34,7 +34,7 @@ Policy-config-digest: sha256:70a1e411db96cd0912988eca4ddba1a4a3ce7e0ae677c6eb0ef
 
 ## Repository
 Execution-repository: /home/user/nakuru-poultry-platform
-Base-sha: 8c5f96020960c0ad9e9f309ce403512e22b3e5a1
+Base-sha: 593bcaf411c929747cc6ef7e25a1b01a51fd59ff
 Agent-toolkit-version: v1.0.2
 Agent-toolkit-commit: 2db06e7f2ed25721f86de3aa95561f166d9c67c8
 
@@ -555,3 +555,4 @@ Coverage: design v009 sha256:b0eec285cf05cdd8d7b67382d10faaba4128dc21df10d6125c1
 | 2026-12-10T12:46:06Z | design-rework | design-review | architecture-reviewer | design v009 frozen: closes design-008 F-047 to F-049 (land judged whenever length and width fit, six sentences fixed, bounded build test) |
 | 2026-12-10T12:50:34Z | design-review | design-approval | human:komy (architect) | design-009 PASS on v009, F-050 to F-052 low carried to slicing, komy confirmed reading 2 (the engine's signed rules win, plan goes ahead when only the validator refuses, never for an off-list budget), RISK-215 RISK-210 RISK-213 accepted by komy — komy: "Approve (Recommended)" [user-turn:2026-12-10-approve-i002-design-v009] |
 | 2026-12-10T12:50:40Z | design-approval | design-approved | delivery-slicer | design v009 approved by komy (architect,risk-owner,data-owner) against sha256:b0eec285cf05cdd8d7b67382d10faaba4128dc21df10d6125c19829076b95929 |
+| 2026-12-10T12:50:46Z | design-approved | slicing | delivery-slicer | design v009 approved: slice the FR-001 and FR-009 change (separate validator) as a new task before TASK-010-style deploy, refresh the delivery map and the packet to Base-sha 593bcaf, carry design-009 F-050 to F-052 |

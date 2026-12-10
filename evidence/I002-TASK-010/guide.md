@@ -91,11 +91,12 @@ stays off and the lead takes it from there.
 | --- | --- |
 | The copy's public address | `https://139-59-189-18.sslip.io` — check this is still the address; if not, use the one you are given |
 | The platform folder on the server | `/root/nakuru-poultry-platform` |
-| The commit this resumed sitting deploys | `b7fd1c8b9ddc13ce05a63b856a4233b3af5439ae` (short: `b7fd1c8`) |
-| The copy before the resumed deploy | `1edc74c2abb34be9d22b55c2ecaf6cc3997e04ff` (the paused sitting's deploy); this is the rollback version (`ead8dee` remains the paused sitting's earlier base) |
-| GitHub's `main` before the resumed sitting | the lead runs `pex.sh check-drift I-002`: main must still be `b7fd1c8`; if it moved, stop (S7) |
-| CI on `b7fd1c8` | GitHub run 48337501715, `completed` / `success` (tester read it 2026-12-09). If the lead cannot confirm this, stop (S3) |
-| CI on `1edc74c` (the paused base) | GitHub run 48205860311, `completed` / `success`; recorded from the paused sitting |
+| The commit this **second-resume** sitting deploys | `8c5f96020960c0ad9e9f309ce403512e22b3e5a1` (short: `8c5f960`) |
+| The copy before the second-resume deploy | `b7fd1c8b9ddc13ce05a63b856a4233b3af5439ae` (the first resume's deploy); rollback versions allowed: `b7fd1c8`, `246c188`, `1edc74c`, `ead8dee`, with the switch off |
+| GitHub's `main` before the second-resume sitting | the lead runs `pex.sh check-drift I-002`: main must still be `8c5f960`; if it moved, stop (S7) |
+| CI on `8c5f960` | GitHub run 48470134153, `completed` / `success` (tester read it 2026-12-10). If the lead cannot confirm this, stop (S3) |
+| CI on `b7fd1c8` (first resume) | GitHub run 48337501715, `completed` / `success`; recorded from the first resume |
+| CI on `1edc74c` (paused base) | GitHub run 48205860311, `completed` / `success`; recorded from the paused sitting |
 | The made-up run id | `T010-5c1e9a7d2b64` |
 | The made-up log-run token | `4f3c2a19b8d7e6054f3c2a19b8d7e6054f3c2a19b8d7e6054f3c2a19b8d7e605` |
 | The made-up switch-off-run token | 64 zeros: `0000000000000000000000000000000000000000000000000000000000000000` |
@@ -104,15 +105,15 @@ stays off and the lead takes it from there.
 | The made-up answers | length 10, width 6, metres, Nakuru, KES 200,000 to 500,000, 300 layers, borehole, solar, birds ready to lay, warm, flat and dry, first time |
 | The timed pages | `GET /signin/`, the sign-in phone step (`POST /signin/`), `GET /orders/`, `GET /orders/<made-up id>/`, plus `GET /` |
 | The timing client | the tester's session, from one machine outside the server (you watch) |
-| The 60-second delay | set only for the timing, then removed |
+| The 60-second delay | already removed after the timing (steps 15-18) |
 
 The tokens and the run id in this table are **made-up test values**, not
 credentials: they are safe to type and they identify this sitting's requests.
 They are still never pasted back from a log or a page; the search prints only
 their short fingerprints.
 
-The lead has also run `pex.sh check-drift I-002` before the resumed sitting (S7)
-and will run it again at the end (expected: main still `b7fd1c8`).
+The lead has also run `pex.sh check-drift I-002` before the second-resume
+sitting (S7) and will run it again at the end (expected: main still `8c5f960`).
 
 The timed order pages are requested **without signing in**, so they answer the
 sign-in redirect (`302`). That is deliberate: no password and no sign-in code
@@ -175,6 +176,379 @@ empty (0 plans).
 - **Set `RUN_WINDOW_START` again just before the resumed switch-on** (step 12),
   not before step 11. Step 19's search covers this new window; the paused
   sitting's step-11 start is not used.
+
+> **The second resume below supersedes this list.** Steps 12-18 were run and
+> passed on 2026-12-09; they are not repeated. Use the second-resume boxes only.
+
+---
+
+## Second resume (after TASK-013 and TASK-014) — 2026-12-10
+
+The sitting stopped at step 19 on 2026-12-09: one `/var/log/syslog` line dated
+`2026-12-09T10:23:37Z` (tag `0cfb38edafb5[3801]`, length 934, the db container
+`nakuru-test-db-1`) held seven made-up form answers. PostgreSQL wrote the failed
+planner INSERT from the paused step 13 run. TASK-013 and TASK-014 are merged;
+main is `8c5f960`. The db service now starts PostgreSQL with
+`log_min_error_statement=panic`, `log_error_verbosity=terse` and
+`log_min_messages=log`. The planner stays **ON** throughout (no switch-off).
+Steps 1-18 passed and are **not repeated**. Run `6R, 7R, 8R, AC7R, GAPR, 19R,
+20R, 21R` in that order. Console variables are lost on reconnect: every box is
+self-contained, and values from an earlier box are typed into the later box.
+
+### 6R. Deploy to `8c5f960` (db recreated, volume kept)
+
+1. `cd /root/nakuru-poultry-platform/deploy/server && docker compose ps -q db` — write down the **old db container id**.
+2. `date -u +%FT%TZ` — write down the deploy start (UTC).
+3. `date +%s` — write down the deploy start (epoch).
+4. `cd /root/nakuru-poultry-platform && GIT_SSH_COMMAND="ssh -i /root/.ssh/github_deploy -o StrictHostKeyChecking=accept-new" git pull --ff-only git@github.com:solaeg-art/kenya-poultry.git main && SKIP_PULL=1 bash deploy/server/update.sh`
+5. `cd /root/nakuru-poultry-platform/deploy/server && docker compose ps -q db` — write down the **new db container id**.
+6. `date -u +%FT%TZ` — write down the deploy end (UTC).
+7. `date +%s` — write down the deploy end (epoch).
+8. `cd /root/nakuru-poultry-platform/deploy/server && docker compose ps`
+
+**What you should see:** the pull fast-forwards `b7fd1c8..8c5f960`; the build;
+`No migrations to apply.` from update.sh's own platform-database migrate (the
+second resume adds no migration); the db service recreated with its **data
+volume kept** (a restart of a few seconds; requests may fail briefly); web,
+worker and caddy recreated; `Updated.`; no planner migration warning line.
+
+**Paste back:** the old and new db ids, both times, the last 5 lines, whether
+`Updated.` and `No migrations to apply.` appeared, the four container lines, and
+whether any line said `error` or `Traceback`.
+
+**If not:** not a fast-forward, `Permission denied`, a planner migration
+warning, an error, a missing volume, or a container not up: **stop**. Do not
+pull again or repair by hand.
+
+### 7R. Confirm the version running
+
+1. `cd /root/nakuru-poultry-platform && git rev-parse HEAD`
+2. `cd /root/nakuru-poultry-platform/deploy/server && docker compose ps`
+3. `cd /root/nakuru-poultry-platform/deploy/server && docker inspect -f '{{.Config.Image}}' "$(docker compose ps -q db)"`
+4. `cd /root/nakuru-poultry-platform/deploy/server && docker inspect -f '{{range .Mounts}}{{.Name}} {{end}}' "$(docker compose ps -q db)"`
+5. `cd /root/nakuru-poultry-platform/deploy/server && docker compose exec -T db psql -U postgres -d nakuru_planner -tAc "SELECT count(*) FROM planner_plan"` — record the plan count for AC7.
+
+**What you should see:** `8c5f96020960c0ad9e9f309ce403512e22b3e5a1`; four
+containers up (`db` also healthy); `postgres:16`; the data volume name
+`nakuru-test_dbdata`; the planner plan count (recorded, not compared with zero).
+**If not:** stop.
+
+### 8R. The planner migrate on the recreated db
+
+1. `cd /root/nakuru-poultry-platform/deploy/server && docker compose run --rm -T -e NAKURU_PROCESS=owner web python manage.py migrate --database planner --noinput`
+
+**What you should see:** `No migrations to apply.` (TASK-013 and TASK-014 add
+no migration; every table, row, role and right is kept). **If not:** stop.
+
+### AC7R. Read the three settings on both databases as the web and worker logins
+
+This is the new AC7. Each box is one command; it uses the running process's own
+Django connections, so the web box reads as `nakuru_web` and the worker box as
+`nakuru_worker`, each on `default` (platform) and `planner` databases.
+
+1. One command (web):
+```
+cd /root/nakuru-poultry-platform/deploy/server && docker compose exec -T web python manage.py shell -c "from django.db import connections
+for alias in ('default','planner'):
+    with connections[alias].cursor() as cur:
+        cur.execute(\"SELECT current_setting('log_min_messages'), current_setting('log_min_error_statement'), current_setting('log_error_verbosity'), current_setting('log_statement')\")
+        row = cur.fetchone()
+        print(alias, 'log_min_messages=', row[0], 'log_min_error_statement=', row[1], 'log_error_verbosity=', row[2], 'log_statement=', row[3])"
+```
+2. One command (worker), same body:
+```
+cd /root/nakuru-poultry-platform/deploy/server && docker compose exec -T worker python manage.py shell -c "from django.db import connections
+for alias in ('default','planner'):
+    with connections[alias].cursor() as cur:
+        cur.execute(\"SELECT current_setting('log_min_messages'), current_setting('log_min_error_statement'), current_setting('log_error_verbosity'), current_setting('log_statement')\")
+        row = cur.fetchone()
+        print(alias, 'log_min_messages=', row[0], 'log_min_error_statement=', row[1], 'log_error_verbosity=', row[2], 'log_statement=', row[3])"
+```
+3. `date -u +%FT%TZ` — write down the AC7 pass time.
+4. `date +%s` — this number is **AC7_EPOCH**, the AC7 pass time and the new window's start.
+
+**What you should see:** four result lines (web default, web planner, worker
+default, worker planner), each with `log_min_messages= log`,
+`log_min_error_statement= panic`, `log_error_verbosity= terse`,
+`log_statement= none`. **If any value differs:** stop and report under S9; the
+switch stays as komy's decision has it (on). Do not change a database setting by
+hand.
+
+### GAPR. The gap count, @1796858560 to AC7_EPOCH (counts only)
+
+Over the db container's journal, by container name (`nakuru-test-db-1`, which
+covers both the old and new container ids), from `@1796858560` to the AC7 epoch
+printed by AC7R. Replace `AC7_EPOCH` with that number in each box.
+
+1. `journalctl -q --no-pager --since "@1796858560" --until "@AC7_EPOCH" CONTAINER_NAME=nakuru-test-db-1 | grep -c 'planner_plan'`
+2. `journalctl -q --no-pager --since "@1796858560" --until "@AC7_EPOCH" CONTAINER_NAME=nakuru-test-db-1 | grep -E 'STATEMENT|DETAIL' | grep -v 'planner_plan' | wc -l`
+3. `journalctl -q --no-pager --since "@1796858560" --until "@AC7_EPOCH" CONTAINER_NAME=nakuru-test-db-1 | python3 -c "import hashlib,sys; base='0000000000000000000000000000000000000000000000000000000000000000,4f3c2a19b8d7e6054f3c2a19b8d7e6054f3c2a19b8d7e6054f3c2a19b8d7e605,9a8b7c6d5e4f30219a8b7c6d5e4f30219a8b7c6d5e4f30219a8b7c6d5e4f3021,aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,T010-5c1e9a7d2b64,borehole,ready_to_lay,k200k_to_500k,flat_dry,first_time,metres,solar,The house is,Each day the birds need'.split(','); terms=base+[hashlib.sha256(('T010-timing-%d-%d'%(a,i)).encode()).hexdigest() for a in range(1,6) for i in range(5)]; print(sum(1 for l in sys.stdin if any(t in l for t in terms)))"`
+
+**Paste back:** the three counts and the two db container ids (6R/7R). These
+are the packet's three figures. A gap line is reported, not a stop (it is
+before the new window); any line **inside** the new window is a stop.
+
+### 19R. The step 19 rerun (new window from AC7_EPOCH)
+
+The console proved this route: paste the program as a `cat` block, check it,
+run it once with all values inline, then remove it. Do not run the old step 19.
+
+1. Paste this block as one block (the first and last lines are the heredoc):
+```
+cat > /root/t027-search.py <<'PY'
+"""T-027 (I-002 TASK-010) second-resume log search. Read-only; counts only.
+
+Usage (on the hosted copy):
+
+    python3 /root/t027-search.py NEW_START END GAP_START DB_NAME OLD_DB NEW_DB TERMS
+
+NEW_START is the AC7 pass epoch (the new window's start); END is now; GAP_START
+is 1796858560; DB_NAME is nakuru-test-db-1; OLD_DB and NEW_DB are the db
+container ids before and after the second-resume deploy; TERMS is the
+comma-separated term list (the five timing attempts' tokens are added here).
+
+It prints counts and short sha256 prefixes only: never a log line, a token, a
+value, an address or a timestamp's message content. A match dated inside the
+new window, or an undated match, is a stop. Known and other pre-window text-log
+lines are reported by timestamp, tag, length and term fingerprints.
+"""
+import datetime
+import glob
+import gzip
+import hashlib
+import os
+import re
+import subprocess
+import sys
+
+new_start = int(sys.argv[1])
+end = int(sys.argv[2])
+gap_start = int(sys.argv[3])
+db_name = sys.argv[4]
+old_db = sys.argv[5]
+new_db = sys.argv[6]
+terms = [t for t in sys.argv[7].split(",") if t]
+for attempt in range(1, 6):
+    for index in range(5):
+        terms.append(hashlib.sha256(
+            ("T010-timing-%d-%d" % (attempt, index)).encode()).hexdigest())
+terms = list(dict.fromkeys(terms))
+label = {t: hashlib.sha256(t.encode()).hexdigest()[:12] for t in terms}
+logs = ("syslog", "kern.log", "ufw.log", "messages")
+known_ts = "2026-12-09T10:23:37"
+known_tag = "0cfb38edafb5[3801]"
+
+
+def iso(epoch):
+    return datetime.datetime.fromtimestamp(
+        epoch, datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def scan(lines):
+    counts = {t: 0 for t in terms}
+    for line in lines:
+        for term in terms:
+            if term in line:
+                counts[term] += 1
+    return counts
+
+
+def journal(start, stop, *extra):
+    cmd = ["journalctl", "-q", "--no-pager", "-o", "cat",
+           "--since", "@%d" % start, "--until", "@%d" % stop] + list(extra)
+    try:
+        proc = subprocess.run(cmd, capture_output=True, text=True,
+                              errors="replace", timeout=900)
+        return proc.stdout.splitlines()
+    except Exception:
+        return []
+
+
+def lines_of(path):
+    opener = gzip.open if path.endswith(".gz") else open
+    try:
+        with opener(path, "rt", errors="replace") as handle:
+            for line in handle:
+                yield line
+    except Exception:
+        return
+
+
+def show(name, counts):
+    hits = {label[t]: c for t, c in counts.items() if c}
+    if hits:
+        print("MATCH", name, hits)
+        return True
+    print("ok", name, "0 matches")
+    return False
+
+
+def ts_of(line):
+    match = re.match(r"^(\d{4}-\d\d-\d\d[T ]\d\d:\d\d:\d\d)", line)
+    if not match:
+        return None
+    try:
+        moment = datetime.datetime.strptime(
+            match.group(1).replace(" ", "T"), "%Y-%m-%dT%H:%M:%S")
+        return int(moment.replace(tzinfo=datetime.timezone.utc).timestamp())
+    except ValueError:
+        return None
+
+
+def tag_of(line):
+    match = re.search(r"([0-9a-f]{12}\[\d+\])", line)
+    return match.group(1) if match else "?"
+
+
+def hits_of(line):
+    return sorted(label[t] for t in terms if t in line)
+
+
+print("window @%d (%s) .. @%d (%s)" % (
+    new_start, iso(new_start), end, iso(end)))
+print("gap @%d (%s) .. @%d (%s)" % (
+    gap_start, iso(gap_start), new_start, iso(new_start)))
+print("db=%s ids=%s,%s" % (db_name, old_db, new_db))
+
+gap_lines = journal(gap_start, new_start, "CONTAINER_NAME=" + db_name)
+print("gap planner_plan lines: %d" % sum(
+    1 for line in gap_lines if "planner_plan" in line))
+print("gap other STATEMENT/DETAIL lines: %d" % sum(
+    1 for line in gap_lines
+    if ("STATEMENT" in line or "DETAIL" in line) and "planner_plan" not in line))
+print("gap search-term lines: %d" % sum(
+    1 for line in gap_lines if any(term in line for term in terms)))
+
+db_new = journal(new_start, end, "CONTAINER_NAME=" + db_name)
+for kind in ("ERROR", "WARNING", "STATEMENT", "DETAIL"):
+    print("db new-window %s lines: %d" % (
+        kind, sum(1 for line in db_new if kind in line)))
+
+bad = show("journal (all)", scan(journal(new_start, end)))
+try:
+    names = subprocess.run(
+        ["docker", "ps", "-a", "--filter",
+         "label=com.docker.compose.project=nakuru-test",
+         "--format", "{{.Names}}"],
+        capture_output=True, text=True, timeout=30).stdout.split()
+except Exception:
+    names = []
+for name in names:
+    bad |= show("journal " + name,
+                scan(journal(new_start, end, "CONTAINER_NAME=" + name)))
+
+text_files = []
+for pattern in ("/var/log/syslog*", "/var/log/kern.log*",
+                "/var/log/ufw.log*", "/var/log/messages*"):
+    text_files.extend(p for p in glob.glob(pattern) if os.path.isfile(p))
+others = []
+for base, dirs, files in os.walk("/var/log"):
+    if base == "/var/log/journal" or base.startswith("/var/log/journal/"):
+        dirs[:] = []
+        continue
+    for name in files:
+        if any(name == log or name.startswith(log + ".") for log in logs):
+            continue
+        others.append(os.path.join(base, name))
+
+known = before = inside = undated = 0
+for path in sorted(set(text_files) | set(others)):
+    for line in lines_of(path):
+        if not any(term in line for term in terms):
+            continue
+        moment = ts_of(line)
+        length = len(line.rstrip("\n"))
+        fingerprints = hits_of(line)
+        if moment is None:
+            undated += 1
+            print("UNDATED MATCH", path, "length", length,
+                  "terms", fingerprints)
+        elif iso(moment).startswith(known_ts) and known_tag in line:
+            known += 1
+            print("KNOWN", path, "timestamp", iso(moment),
+                  "tag", tag_of(line), "length", length,
+                  "terms", fingerprints)
+        elif moment >= new_start:
+            inside += 1
+            print("MATCH INSIDE NEW WINDOW", path, "timestamp", iso(moment),
+                  "tag", tag_of(line), "length", length,
+                  "terms", fingerprints)
+        else:
+            before += 1
+            print("BEFORE NEW WINDOW", path, "timestamp", iso(moment),
+                  "tag", tag_of(line), "length", length,
+                  "terms", fingerprints)
+
+print("known lines: %d" % known)
+print("before-new-window lines: %d" % before)
+print("inside-new-window lines: %d" % inside)
+print("undated lines: %d" % undated)
+print("RESULT:", "STOP" if (bad or inside or undated)
+      else "ZERO MATCHES IN NEW WINDOW; PRE-WINDOW LINES REPORTED")
+PY
+```
+2. `sha256sum /root/t027-search.py; wc -l /root/t027-search.py`
+   **What you should see:** the full sha256 `b916508ebfc65045311ddfbf4fd3e1f06e7f02a5cbe2984c5993165116bc3713` (first 12: `b916508ebfc6`) and `189 /root/t027-search.py`. If either differs, **stop**; do not run the program.
+3. One line, all values inline (replace `AC7_EPOCH`, `OLD_DB`, `NEW_DB` with the values from AC7R, 6R and 7R; keep the quoted term list):
+   `python3 /root/t027-search.py AC7_EPOCH "$(date +%s)" 1796858560 nakuru-test-db-1 OLD_DB NEW_DB "0000000000000000000000000000000000000000000000000000000000000000,4f3c2a19b8d7e6054f3c2a19b8d7e6054f3c2a19b8d7e6054f3c2a19b8d7e605,9a8b7c6d5e4f30219a8b7c6d5e4f30219a8b7c6d5e4f30219a8b7c6d5e4f3021,aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,T010-5c1e9a7d2b64,borehole,ready_to_lay,k200k_to_500k,flat_dry,first_time,metres,solar,The house is,Each day the birds need"`
+4. `rm /root/t027-search.py`
+
+**What you should see:** the gap figures (they should match GAPR), `db
+new-window ERROR/WARNING/STATEMENT/DETAIL` counts (expected `0`), `ok … 0
+matches` for the journal and each container, and the text-log part with:
+- one `KNOWN` line: `/var/log/syslog`, timestamp `2026-12-09T10:23:37Z`, tag
+  `0cfb38edafb5[3801]`, length `934`, seven term fingerprints (the seven
+  submitted values; no token, run id, timing token or stand-in phrase);
+- any `BEFORE NEW WINDOW` line dated before the AC7 epoch, reported with its
+  timestamp/tag/length/fingerprints (not a stop);
+- `inside-new-window lines: 0`, `undated lines: 0`, and `RESULT: ZERO MATCHES
+  IN NEW WINDOW; PRE-WINDOW LINES REPORTED`.
+No line content is printed.
+
+**Paste back:** the whole output (counts, timestamps, tags, length and
+fingerprints only).
+
+**If not:** any `MATCH` in the journal, any `MATCH INSIDE NEW WINDOW`, any
+`UNDATED MATCH`, or an `inside-new-window lines` count above 0 is a **stop**:
+do not delete anything; tell the lead with the store, timestamp, tag, length and
+fingerprints. A `BEFORE NEW WINDOW` line is reported, not a stop. Any `db
+new-window` count above 0 is recorded and told to the lead; do not delete.
+
+### 20R. End state, AC6 plans, and the go-live time
+
+1. `cd /root/nakuru-poultry-platform/deploy/server && docker compose exec -T db psql -U postgres -d nakuru_planner -tAc "SELECT count(*) FROM planner_plan"`
+2. `cd /root/nakuru-poultry-platform/deploy/server && docker compose exec -T db psql -U postgres -d nakuru_planner -c "SELECT id, created_at AT TIME ZONE 'UTC' AS created_utc FROM planner_plan ORDER BY created_at"`
+3. Compare the count and times with the scripted runs (step 13, the timing attempts, step 18) and with any visitor plans made while the planner was on during the pause. Under AC6 and komy's "Keep the rule": plans not made by the tester are counted and deleted at the end; with the lead's go-ahead delete only those exact ids:
+   `cd /root/nakuru-poultry-platform/deploy/server && docker compose exec -T db psql -U postgres -d nakuru_planner -c "DELETE FROM planner_plan WHERE id = 'THE_ID'"`
+   Record the number deleted and report it under S6. Never delete a tester row.
+4. `cd /root/nakuru-poultry-platform/deploy/server && docker compose exec -T web python manage.py shell -c "from apps.planner.views import public_on; print('switch on:', public_on())"`
+5. `curl -s -o /dev/null -w 'form %{http_code}\n' --max-time 15 "https://139-59-189-18.sslip.io/planner/en/"`
+6. `cd /root/nakuru-poultry-platform && git rev-parse HEAD`
+7. `date -u +%FT%TZ`
+8. `date +%s`
+9. `timedatectl | grep -E 'Time zone|Local time|Universal time'`
+
+**What you should see:** the plan count and times; `switch on: True`; `form
+200`; `8c5f960…`; the **go-live time** (UTC and epoch) and the server's time
+zone. The planner stays on **with no end date** (komy's v018 decision); this
+sitting does not switch it off. Record the go-live time and the plan count for
+I-001.
+
+**If not:** a plan not made by the tester is deleted and reported under S6; a
+switch not on, a form not 200, or a setting entry left behind is a stop.
+
+### 21R. Tell the lead the sitting is done
+
+Send one short message: "Sitting done."; the commit before the second-resume
+deploy (`b7fd1c8…`) and after (`8c5f960…`); the go-live time in UTC (both
+formats) and the time zone; the switch state (`on`) and that it has no end date;
+the plan count, times and any deleted rows; AC7's values and `AC7_EPOCH`; the
+gap's three counts; the search result with the known line and any pre-window
+lines; the timing result; and **the planner stays on with no end date; do not
+switch it off.**
+
+The lead records the result and copies the go-live facts to I-001 for its new
+day 0 (after this deploy). **Do not change the copy after this sitting.**
 
 ---
 
@@ -870,17 +1244,20 @@ removed — **stop** and re-check the names; do not continue.
 
 # Part F — close the sitting
 
-## Step 19. The log inventory search (AC2)
+## Step 19. The log inventory search (AC2) — **STOPPED 2026-12-09; DO NOT RUN**
+
+> This first-resume step stopped on the known syslog line. The operative rerun
+> is **19R** in the second-resume section above; its inline program is the one
+> that runs. The text below is kept as the record of what stopped.
 
 This is a read-only search of every place the copy keeps logs. It prints counts
 and short fingerprints only; it never prints a log line or a token.
 
-The inline block below is the copy that runs; `search.py` in
-`evidence/I002-TASK-010/` is the reference copy kept identical for review. The
-terms cover the four made-up tokens, the run id, every distinctive submitted
-value and the stand-in answer's two opening phrases. `Nakuru` and `300` are not
-separate terms because they are common enough to appear for other reasons; the
-token and the distinctive values identify this sitting's requests.
+The block below is the **stopped** first-resume program; do not run it. The
+operative program is the inline block in **19R** above. (The terms cover the
+four made-up tokens, the run id, every distinctive submitted value and the
+stand-in answer's two opening phrases; `Nakuru` and `300` are not separate terms
+because they are common enough to appear for other reasons.)
 
 Set the window: the start is `$RUN_WINDOW_START` (recorded in **step 12**, just
 before the resumed switch-on; it covers every resumed run); the end is now.
@@ -997,7 +1374,7 @@ log line or address).
 and tell the lead with the store name and fingerprint. Do not repeat the run to
 "clean" it.
 
-## Step 20. The end state and the go-live record (AC1, AC6)
+## Step 20. The end state and the go-live record (AC1, AC6) — first-resume record; use 20R
 
 **(20a) Settings: names, the unchanged-lines fingerprint, no key:**
 
@@ -1076,7 +1453,7 @@ before the lead says so. Any plan not made by this sitting is reported under
 S6; the lead then says whether to delete exactly those rows (by their creation
 times/ids) — this is the only deletion allowed in this sitting.
 
-## Step 21. Tell the lead the sitting is done
+## Step 21. Tell the lead the sitting is done — first-resume record; use 21R
 
 Send one short message:
 

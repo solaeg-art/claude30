@@ -104,3 +104,16 @@ DigitalOcean page path, no console login address).
   (inside-window 0), and their counts did not change between the two follow-up runs. Conclusion: no made-up value from the run is in
   any log; the STOP came from chance matches of the non-distinctive markers 4471 and 2.4001 in older system records. To be shown
   to komy for acceptance at the close.
+- K27 (box 28): default user= nakuru_web log_min_messages= log log_min_error_statement= panic log_error_verbosity= terse; planner the same.
+
+## Part 9 — AC6 end state
+
+- K30 (box 29): HEAD 1756d3c5e3c9eb47913f6513d4eab1c386cfd8ad.
+- K32 (box 30): the same 7 .env + 23 app.env names as K2.
+- K33 (box 31): app.env 25 lines; .env a3d5c3b5a7a0…ffe1; app.env 49d8a9a529a8…7606 — identical to K3.
+- K34 (box 32): no AI key name.
+- K35 (box 33): switch on: True; client LIVE: False; ai credential set: False; admins: 0.
+- K31 (box 34): end of checks 2026-12-10T19:19:54Z (1796930394).
+- Lead: form 200 at the end (cloud session); GitHub main still 1756d3c5e3c9eb47913f6513d4eab1c386cfd8ad (git ls-remote; the pex
+  check-drift call was refused by the tool guard in this session, so the same fact was read directly).
+- Planner stays on with no end date. Deploy end for I-001's new day 0: 2026-12-10T16:07:41Z (1796918861).

@@ -10,12 +10,12 @@
 Initiative: I-001
 Title: Farm planner, blog and academy add-on for Kenyan poultry farmers
 Created: 2026-11-27T17:52:59Z
-Status: readiness-review
-Current-owner: independent-challenger
+Status: ready-with-accepted-risks
+Current-owner: lead
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: handoff v025 frozen: packet-only drift to 8c5f960 (I-002 pull requests 24 to 27), stopped day-8 window recorded, new TASK-014 day-0 sitting on 2026-12-10 with the planner live, TASK-013 day 8 on 2026-12-18 or later, komy's four 2026-12-10 answers written in → next: independent-challenger
+Latest-handoff: handoff v025 approved by komy (product-owner,risk-owner,data-owner) against sha256:85e581f2baed4068b31af672c0f6f071903d8907a9962eebc661cfcf14a5796a → next: lead
 
 ## Profile
 Profile: standard
@@ -56,7 +56,7 @@ Agent-toolkit-commit: 2db06e7f2ed25721f86de3aa95561f166d9c67c8
 Current-requirements: v017
 Current-design: v008
 Current-delivery: v005
-Current-handoff: v024
+Current-handoff: v025
 
 | Key | Type | Version | Hash | State |
 | --- | --- | --- | --- | --- |
@@ -114,7 +114,7 @@ Current-handoff: v024
 | handoff/v022 | handoff | v022 | sha256:c02d30514fdc2385c0bf5093cf0cf78bd94854a9e416f0a7154990d64e1df6f9 | withdrawn |
 | handoff/v023 | handoff | v023 | sha256:27cb336b7e10fb17bdf4ae1cd068e46fe6e7479a4e452c71b2ac74001e3e6b12 | invalidated |
 | handoff/v024 | handoff | v024 | sha256:4c1961c569309f66426476af8e41f3869bd13ec7ced8495bb4f9ccadb6832544 | invalidated |
-| handoff/v025 | handoff | v025 | sha256:85e581f2baed4068b31af672c0f6f071903d8907a9962eebc661cfcf14a5796a | candidate |
+| handoff/v025 | handoff | v025 | sha256:85e581f2baed4068b31af672c0f6f071903d8907a9962eebc661cfcf14a5796a | approved |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -147,6 +147,7 @@ Current-handoff: v024
 | handoff/v021 | sha256:7a2ab5feceb754bb8170b697b458da2ca091220118baf83ef6abe76bc43f9a57 | komy | product-owner,risk-owner | 2026-12-08T16:32:29Z | Approve v021 (Recommended) | user-turn:2026-12-08-approve-v021 | product-owner: TASK-012 sitting resumes on ead8dee with the before listings taken ahead of the redeploy, the duplicate-test fix follows after the sitting. risk-owner: RISK-013 and RISK-102 stay accepted as before |
 | handoff/v023 | sha256:27cb336b7e10fb17bdf4ae1cd068e46fe6e7479a4e452c71b2ac74001e3e6b12 | komy | product-owner,risk-owner | 2026-12-08T18:41:19Z | Approve v023 (Recommended) | user-turn:2026-12-08-approve-v023 | product-owner: the duplicate TASK-011 test is fixed under the narrow exception before TASK-013, F-052 is settled at the next drift refresh. risk-owner: RISK-013 and RISK-102 stay accepted as before |
 | handoff/v024 | sha256:4c1961c569309f66426476af8e41f3869bd13ec7ced8495bb4f9ccadb6832544 | komy | product-owner,risk-owner,data-owner | 2026-12-08T19:27:47Z | Approve v024 and the rule (Recommended). The day-8 sender-address search is recorded as not applicable, not captured at day 0, and the made-up markers and the 8-day age check decide the result | user-turn:2026-12-08-approve-v024 | product-owner: TASK-013 runs on 3d1aca6 around 2026-12-16. risk-owner: RISK-013 and RISK-102 stay accepted as before. data-owner: the F-052 rule holds for TASK-013, the sender part is not applicable because no sender address was captured at day 0 |
+| handoff/v025 | sha256:85e581f2baed4068b31af672c0f6f071903d8907a9962eebc661cfcf14a5796a | komy | product-owner,risk-owner,data-owner | 2026-12-10T09:02:04Z | Approve (Recommended), with komy's four 2026-12-10 answers: Today, 10 Dec (Recommended), Yes, same rule (Recommended), Still counts (Recommended), Planner's own rule (Recommended) | user-turn:2026-12-10-approve-i001-v025 | product-owner: TASK-014 day-0 sitting on 2026-12-10 with the planner live, TASK-013 day 8 on 2026-12-18 or later. risk-owner: readiness-023 F-060 to F-064 accepted, the day-8 guide is revised before 2026-12-18, a planner switch-off is recorded and does not restart the window. data-owner: if no sending address is recorded the check is not applicable as for the 2026-12-08 window, visitors' plans are left to the planner's 30-day deletion |
 
 ## Questions
 | ID | Class | Gate | Question | Answer-owner | Resolution-owner | Due | State | Answer | Receipt |
@@ -299,7 +300,7 @@ Current-handoff: v024
 | RISK-111 | risk-owner | accepted | komy | I approve handoff v015 sha256:f5785fde as product owner and risk owner. Accept RISK-110 and RISK-111 with the 51, 30, 0 and 0 pixel limits | user-turn:2026-12-04/I approve handoff v015 sha256:f5785fde as product owner and risk owner. Accept RISK-110 and RISK-111 with the 51, 30, 0 and 0 pixel limits | sha256:5beeca78e1ab554ec910c44123a58e118a4e142cd0323ca99639f89ef39613bf |
 
 ## Coverage
-Coverage: handoff v024 sha256:4c1961c569309f66426476af8e41f3869bd13ec7ced8495bb4f9ccadb6832544: stage=handoff nodes=131 outcomes=1 requirements=63 verified=63 sliced=63 tasks=3
+Coverage: handoff v025 sha256:85e581f2baed4068b31af672c0f6f071903d8907a9962eebc661cfcf14a5796a: stage=handoff nodes=132 outcomes=1 requirements=63 verified=63 sliced=63 tasks=4
 
 ## Invalidations
 | When | From-gate | Impact | Invalidated | Reason | Human | Receipt |
@@ -512,3 +513,5 @@ Coverage: handoff v024 sha256:4c1961c569309f66426476af8e41f3869bd13ec7ced8495bb4
 | 2026-12-10T08:38:26Z | ready-with-accepted-risks | handoff-rejected | lead | execution rejected handoff/v024: On komy's instruction the day-8 test (TASK-013 of this packet, building record T-025) was stopped and the planner made live first (I-002 TASK-010, T-027, done 2026-12-10: planner public with no end date since 2026-12-09T16:01:03Z). The hosted copy has since changed: kenya-poultry main moved from 3d1aca6 to 8c5f960 (pull requests 24 to 27: planner migration fix, planner database rights, database error-log settings), last deployed 2026-12-10T07:34:32Z. The 8-day count must restart with a new day 0 after that deploy and include the planner (readiness-016 F-040, I-002 readiness-019 F-047) (route readiness-rework) |
 | 2026-12-10T08:38:28Z | handoff-rejected | readiness-rework | delivery-slicer | record the stopped day-8 test, refresh Base-sha to 8c5f960, new day 0 after the 2026-12-10T07:34:32Z deploy including the live planner (F-040), carry I-002's hand-off notes (db log content after TASK-013/014, visitors' plans under S6) |
 | 2026-12-10T08:50:48Z | readiness-rework | readiness-review | independent-challenger | handoff v025 frozen: packet-only drift to 8c5f960 (I-002 pull requests 24 to 27), stopped day-8 window recorded, new TASK-014 day-0 sitting on 2026-12-10 with the planner live, TASK-013 day 8 on 2026-12-18 or later, komy's four 2026-12-10 answers written in |
+| 2026-12-10T09:02:00Z | readiness-review | handoff-approval | human:komy (product-owner) | readiness-023 READY WITH ACCEPTED RISKS on v025: F-060 medium (T-025 guide rules clash with the live planner, fixed before day 8, TASK-014 records what TASK-013 needs), F-061 to F-064 low, check-drift lists exactly the 11 paths the drift assessment covers, accepted by komy with this approval — komy: "Approve (Recommended)" [user-turn:2026-12-10-approve-i001-v025] |
+| 2026-12-10T09:02:04Z | handoff-approval | ready-with-accepted-risks | lead | handoff v025 approved by komy (product-owner,risk-owner,data-owner) against sha256:85e581f2baed4068b31af672c0f6f071903d8907a9962eebc661cfcf14a5796a |

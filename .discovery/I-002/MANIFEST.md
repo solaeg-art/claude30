@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: readiness-review
-Current-owner: independent-challenger
+Status: readiness-rework
+Current-owner: delivery-slicer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: handoff v023 frozen: packet-only drift to 246c188 (TASK-013 merged, pull request 26), new TASK-014 log_min_messages on the db service start-up settings so no ERROR-level line is written (komy: Not acceptable to TASK-013's remaining exposure, then Merge, then close gap), TASK-010 resumes after TASK-014 with AC7 checking all three settings → next: independent-challenger
+Latest-handoff: readiness-020 NOT READY on handoff v023: F-060 high (log versus fatal for owner), F-061 medium (PANIC still carries the statement, owner decision now), F-062 to F-065 low → next: delivery-slicer
 
 ## Profile
 Profile: sensitive
@@ -504,3 +504,4 @@ Coverage: handoff v022 sha256:0f2ddb56535813e15dd79345eb5a5025a18377b553ec5acd00
 | 2026-12-10T01:12:30Z | ready-with-accepted-risks | handoff-rejected | lead | execution rejected handoff/v022: TASK-013 merged (kenya-poultry pull request 26, 246c188, building record .agent-pipeline/tasks/T-029.md). At the merge approval komy as data-owner refused TASK-013 AC3's remaining exposure (an invalid-input error message can quote the bad value, planner none found, platform not shown for every view): Not acceptable. Asked to reconcile with the merge, komy chose: Merge, then close gap (Recommended), a follow-up task that stops the database writing error lines at all, before the TASK-010 sitting finishes, knowing database error lines are then lost for diagnosis while the website's own logs stay. Also packet drift: main moved from b7fd1c8 to 246c188 (route readiness-rework) |
 | 2026-12-10T01:12:32Z | handoff-rejected | readiness-rework | delivery-slicer | add follow-up TASK-014 before TASK-010 resumes: the db service also stops writing ERROR-level lines (server-wide, start-up setting, komy: Merge, then close gap), packet-only drift to 246c188 (TASK-013 merged), TASK-010 resumes after TASK-014's merge from its deploy step |
 | 2026-12-10T01:19:37Z | readiness-rework | readiness-review | independent-challenger | handoff v023 frozen: packet-only drift to 246c188 (TASK-013 merged, pull request 26), new TASK-014 log_min_messages on the db service start-up settings so no ERROR-level line is written (komy: Not acceptable to TASK-013's remaining exposure, then Merge, then close gap), TASK-010 resumes after TASK-014 with AC7 checking all three settings |
+| 2026-12-10T01:27:03Z | readiness-review | readiness-rework | delivery-slicer | readiness-020 NOT READY on handoff v023: F-060 high (log versus fatal for owner), F-061 medium (PANIC still carries the statement, owner decision now), F-062 to F-065 low |

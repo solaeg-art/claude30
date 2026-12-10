@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: readiness-review
-Current-owner: independent-challenger
+Status: readiness-rework
+Current-owner: delivery-slicer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: handoff v029 frozen: closes readiness-025 F-082 to F-085 (drift check only in the background worker writing a status record per fingerprint, web reads the record, latest record wins, worker-only alert, test runner in-process, TASK-016 waits for a pass with a three-option stop route) → next: independent-challenger
+Latest-handoff: readiness-026 NOT READY on v029: F-086 high (no allowed start point for the worker's start-up run), F-087 medium (test-runner fallback versus no record means closed), F-088 low → next: delivery-slicer
 
 ## Profile
 Profile: sensitive
@@ -571,3 +571,4 @@ Coverage: delivery v006 sha256:991a60910468f494e49c3630c44289e9c6d75b54c250f8ccf
 | 2026-12-10T13:23:09Z | readiness-rework | readiness-review | independent-challenger | handoff v028 frozen: closes readiness-024 F-078 to F-081 (planner migrate records every new migration, startup check in-process skipped in management commands within 60 s, daily failure record in the main database accepted by the lead as consistent with ADR-016, sqlmigrate by kind, startup pass shown on komy's page with a stop route) |
 | 2026-12-10T13:27:59Z | readiness-review | readiness-rework | delivery-slicer | readiness-025 NOT READY on v028: F-082 to F-084 medium (startup check inside web workers can block the site, startup alert writes the database, recovery after a failure), F-085 low |
 | 2026-12-10T13:30:02Z | readiness-rework | readiness-review | independent-challenger | handoff v029 frozen: closes readiness-025 F-082 to F-085 (drift check only in the background worker writing a status record per fingerprint, web reads the record, latest record wins, worker-only alert, test runner in-process, TASK-016 waits for a pass with a three-option stop route) |
+| 2026-12-10T13:35:05Z | readiness-review | readiness-rework | delivery-slicer | readiness-026 NOT READY on v029: F-086 high (no allowed start point for the worker's start-up run), F-087 medium (test-runner fallback versus no record means closed), F-088 low |

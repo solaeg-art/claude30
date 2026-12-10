@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: readiness-review
-Current-owner: independent-challenger
+Status: ready-with-accepted-risks
+Current-owner: lead
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: handoff v021 frozen: closes readiness-017 F-041 to F-048 (Docker daemon required for TASK-013 local checks with SKIP_HOST=1, komy decides AC3 remaining exposure at merge, step 19 rerun window starts after AC7, known line by D19 facts, logging-only settings, I-001 hand-off note, decision sources cited), Base-sha b7fd1c8 unchanged → next: independent-challenger
+Latest-handoff: handoff v021 approved by komy (product-owner,risk-owner,data-owner) against sha256:139b7c552cfd00a34d30ef5d2a59027d026f975d7ed55f6f2e6d96b22c9779de → next: lead
 
 ## Profile
 Profile: sensitive
@@ -56,7 +56,7 @@ Agent-toolkit-commit: 2db06e7f2ed25721f86de3aa95561f166d9c67c8
 Current-requirements: v012
 Current-design: v006
 Current-delivery: v005
-Current-handoff: v019
+Current-handoff: v021
 
 | Key | Type | Version | Hash | State |
 | --- | --- | --- | --- | --- |
@@ -103,7 +103,7 @@ Current-handoff: v019
 | handoff/v018 | handoff | v018 | sha256:34ba3c0d95316a6a1c661d6693c805dce327c61ae1719399af503e27ea2c05cb | invalidated |
 | handoff/v019 | handoff | v019 | sha256:7f1936adf76dcf2a9832bbe589104685c66a17eb9f0b26fbd946844f318269ea | invalidated |
 | handoff/v020 | handoff | v020 | sha256:83fda115ddc960e1ce8fd9762c79d2b27018be14de97cd8f8f592c6a38a1fd8c | withdrawn |
-| handoff/v021 | handoff | v021 | sha256:139b7c552cfd00a34d30ef5d2a59027d026f975d7ed55f6f2e6d96b22c9779de | candidate |
+| handoff/v021 | handoff | v021 | sha256:139b7c552cfd00a34d30ef5d2a59027d026f975d7ed55f6f2e6d96b22c9779de | approved |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -131,6 +131,7 @@ Current-handoff: v019
 | handoff/v016 | sha256:8e5e19950e2bae1f86287feac1ff695a0b69188862f6678f94a98bbf4b449718 | komy | product-owner,risk-owner,data-owner,architect | 2026-12-09T01:44:42Z | Keep (a), approve v016 (Recommended). Switch-off: Off at the first planned date (Recommended), the planner goes off on the first new day-8 date even if the 8-day count restarts | user-turn:2026-12-09-approve-i002-v016 | product-owner: TASK-010 go-live on the hosted test copy runs now. risk-owner: the planner stays on after TASK-010 and goes off on the first planned new day-8 date, about 8 days after go-live, even if I-001's count restarts, komy may switch it off earlier. data-owner: exposure as accepted with v015, bounded by that date. architect: decision (a) kept, knowing the hook wraps Django's ProjectState.from_apps process-wide only while makemigrations or migrate run |
 | handoff/v018 | sha256:34ba3c0d95316a6a1c661d6693c805dce327c61ae1719399af503e27ea2c05cb | komy | product-owner,risk-owner,data-owner | 2026-12-09T14:52:00Z | Approve v018 (Recommended). Switch-off: never go off. Confirmed: Yes, keep it on with no end date, knowing strangers could keep entering real farm details with no usage limit on a copy meant for made-up data only, plans come from unchecked made-up rules, and plans delete themselves 30 days after their last visit | user-turn:2026-12-09-approve-i002-v018 | product-owner: TASK-012 grant fix first, then TASK-010 resumes from its deploy step. risk-owner: after a successful TASK-010 the planner stays on on the hosted test copy with no end date, replacing the v016 end at the first planned day-8 date, komy may switch it off at any time. data-owner: the widened exposure has no end date, the made-up-data-only rule of the test copy no longer holds for the planner while it is on |
 | handoff/v019 | sha256:7f1936adf76dcf2a9832bbe589104685c66a17eb9f0b26fbd946844f318269ea | komy | product-owner,risk-owner,data-owner | 2026-12-09T15:40:45Z | Approve v019 (Recommended) | user-turn:2026-12-09-approve-i002-v019 | product-owner: TASK-010 resumes from its deploy step on b7fd1c8. risk-owner: the v018 decision stands, the planner stays on with no end date after a successful TASK-010. data-owner: as in v018 |
+| handoff/v021 | sha256:139b7c552cfd00a34d30ef5d2a59027d026f975d7ed55f6f2e6d96b22c9779de | komy | product-owner,risk-owner,data-owner | 2026-12-10T00:05:13Z | Approve (Recommended) | user-turn:2026-12-10-approve-i002-v021 | product-owner: TASK-013 (server-wide database error-log settings for both databases) is built before TASK-010 resumes from its deploy step and reruns the step 19 log search. risk-owner: readiness-018 F-049 to F-053 accepted, the builder stops and reports if the local practice setup cannot run safely, the planner stays on with no end date. data-owner: plans not made by the tester are deleted at the end of the sitting, any remaining exposure from an error message itself is decided at the TASK-013 merge |
 
 ## Questions
 | ID | Class | Gate | Question | Answer-owner | Resolution-owner | Due | State | Answer | Receipt |
@@ -306,7 +307,7 @@ Current-handoff: v019
 | RISK-213 | risk-owner | accepted | komy | Accept all three (Recommended) | user-turn:2026-12-07/Accept all three (Recommended) | sha256:ee91e09b3f902bb3664b95e578947fb1058180107695066a35722ab2953d29d2 |
 
 ## Coverage
-Coverage: handoff v019 sha256:7f1936adf76dcf2a9832bbe589104685c66a17eb9f0b26fbd946844f318269ea: stage=handoff nodes=158 outcomes=1 requirements=67 verified=67 sliced=67 tasks=9
+Coverage: handoff v021 sha256:139b7c552cfd00a34d30ef5d2a59027d026f975d7ed55f6f2e6d96b22c9779de: stage=handoff nodes=159 outcomes=1 requirements=67 verified=67 sliced=67 tasks=10
 
 ## Invalidations
 | When | From-gate | Impact | Invalidated | Reason | Human | Receipt |
@@ -486,3 +487,5 @@ Coverage: handoff v019 sha256:7f1936adf76dcf2a9832bbe589104685c66a17eb9f0b26fbd9
 | 2026-12-09T23:46:18Z | readiness-rework | readiness-review | independent-challenger | handoff v020 frozen: new TASK-013 server-wide PostgreSQL error-log settings for both databases via the db service start-up settings in deploy/server/compose.yaml (komy: Database setting for all), TASK-010 second resume from deploy then step 19 rerun and new AC7, AC6 rule kept (komy: Keep the rule), Base-sha b7fd1c8 unchanged |
 | 2026-12-09T23:54:41Z | readiness-review | readiness-rework | delivery-slicer | readiness-017 NOT READY on handoff v020: F-041 high (local Docker route for TASK-013 AC1-AC4, SKIP_HOST), F-042 to F-043 medium, F-044 to F-048 low, slicer to rework the packet |
 | 2026-12-09T23:58:34Z | readiness-rework | readiness-review | independent-challenger | handoff v021 frozen: closes readiness-017 F-041 to F-048 (Docker daemon required for TASK-013 local checks with SKIP_HOST=1, komy decides AC3 remaining exposure at merge, step 19 rerun window starts after AC7, known line by D19 facts, logging-only settings, I-001 hand-off note, decision sources cited), Base-sha b7fd1c8 unchanged |
+| 2026-12-10T00:05:05Z | readiness-review | handoff-approval | human:komy (product-owner) | readiness-018 READY WITH ACCEPTED RISKS on v021, F-049 and F-050 medium (local build setup: downloads may be refused, safe start of the local copy not spelled out, builder stops and reports), F-051 to F-053 low, accepted by komy with this approval — komy: "Approve (Recommended)" [user-turn:2026-12-10-approve-i002-v021] |
+| 2026-12-10T00:05:13Z | handoff-approval | ready-with-accepted-risks | lead | handoff v021 approved by komy (product-owner,risk-owner,data-owner) against sha256:139b7c552cfd00a34d30ef5d2a59027d026f975d7ed55f6f2e6d96b22c9779de |

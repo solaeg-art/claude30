@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: readiness-review
-Current-owner: independent-challenger
+Status: readiness-rework
+Current-owner: delivery-slicer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: handoff v027 frozen: closes readiness-023 F-071 to F-077 (expected migrations at deploy, per-run and window-difference checks safe with visitors, new wordings outside the engine slot test, runtime drift check on every copy with a 5 minute limit, T-032 strings checked, pre-merge reading, record wording) → next: independent-challenger
+Latest-handoff: readiness-024 NOT READY on v027: F-078 and F-079 medium (planner migrate output lists every app, startup check versus unchanged tests and migrate process), F-080 and F-081 low → next: delivery-slicer
 
 ## Profile
 Profile: sensitive
@@ -565,3 +565,4 @@ Coverage: delivery v006 sha256:991a60910468f494e49c3630c44289e9c6d75b54c250f8ccf
 | 2026-12-10T13:06:37Z | slicing | readiness-review | independent-challenger | handoff v026 frozen: TASK-015 (separate validator, per-answer messages, two bands, drift checks) and TASK-016 (hosted deploy and check after komy's reading of the new lines), Base-sha 593bcaf, delivery v006, design v009, requirements v014 |
 | 2026-12-10T13:13:41Z | readiness-review | readiness-rework | delivery-slicer | readiness-023 NOT READY on v026: F-071 to F-074 medium (migrations at deploy, visitor-proof counts, wording-slot engine test, production drift check), F-075 to F-077 low, packet-only fixes |
 | 2026-12-10T13:16:37Z | readiness-rework | readiness-review | independent-challenger | handoff v027 frozen: closes readiness-023 F-071 to F-077 (expected migrations at deploy, per-run and window-difference checks safe with visitors, new wordings outside the engine slot test, runtime drift check on every copy with a 5 minute limit, T-032 strings checked, pre-merge reading, record wording) |
+| 2026-12-10T13:21:24Z | readiness-review | readiness-rework | delivery-slicer | readiness-024 NOT READY on v027: F-078 and F-079 medium (planner migrate output lists every app, startup check versus unchanged tests and migrate process), F-080 and F-081 low |

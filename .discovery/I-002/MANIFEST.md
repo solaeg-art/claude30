@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: readiness-review
-Current-owner: independent-challenger
+Status: readiness-rework
+Current-owner: delivery-slicer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: handoff v028 frozen: closes readiness-024 F-078 to F-081 (planner migrate records every new migration, startup check in-process skipped in management commands within 60 s, daily failure record in the main database accepted by the lead as consistent with ADR-016, sqlmigrate by kind, startup pass shown on komy's page with a stop route) → next: independent-challenger
+Latest-handoff: readiness-025 NOT READY on v028: F-082 to F-084 medium (startup check inside web workers can block the site, startup alert writes the database, recovery after a failure), F-085 low → next: delivery-slicer
 
 ## Profile
 Profile: sensitive
@@ -568,3 +568,4 @@ Coverage: delivery v006 sha256:991a60910468f494e49c3630c44289e9c6d75b54c250f8ccf
 | 2026-12-10T13:16:37Z | readiness-rework | readiness-review | independent-challenger | handoff v027 frozen: closes readiness-023 F-071 to F-077 (expected migrations at deploy, per-run and window-difference checks safe with visitors, new wordings outside the engine slot test, runtime drift check on every copy with a 5 minute limit, T-032 strings checked, pre-merge reading, record wording) |
 | 2026-12-10T13:21:24Z | readiness-review | readiness-rework | delivery-slicer | readiness-024 NOT READY on v027: F-078 and F-079 medium (planner migrate output lists every app, startup check versus unchanged tests and migrate process), F-080 and F-081 low |
 | 2026-12-10T13:23:09Z | readiness-rework | readiness-review | independent-challenger | handoff v028 frozen: closes readiness-024 F-078 to F-081 (planner migrate records every new migration, startup check in-process skipped in management commands within 60 s, daily failure record in the main database accepted by the lead as consistent with ADR-016, sqlmigrate by kind, startup pass shown on komy's page with a stop route) |
+| 2026-12-10T13:27:59Z | readiness-review | readiness-rework | delivery-slicer | readiness-025 NOT READY on v028: F-082 to F-084 medium (startup check inside web workers can block the site, startup alert writes the database, recovery after a failure), F-085 low |

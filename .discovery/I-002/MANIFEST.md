@@ -15,7 +15,7 @@ Current-owner: delivery-slicer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: gate 5 reopened by komy: Q-176: komy declined handoff v035 as written, the new planner goes on the hosted test copy as soon as SLICE-009 is built and checked without waiting for the I-001 day-8 sitting, code joins main as each task passes, the current I-001 8-day test is stopped and restarts after the deploy, one guided sitting; invalidated: delivery/v008 handoff/v032 → next: delivery-slicer
+Latest-handoff: delivery v009 approved by komy (product-owner,delivery-rep) against sha256:a572feaae4d6bbab31a3eefd240d19d3bd75464052abf535479721ae3074fa04; draft the Now-slice handoff packet → next: delivery-slicer
 
 ## Profile
 Profile: sensitive
@@ -55,7 +55,7 @@ Agent-toolkit-commit: 2db06e7f2ed25721f86de3aa95561f166d9c67c8
 ## Baselines
 Current-requirements: v026
 Current-design: v015
-Current-delivery: v008
+Current-delivery: v009
 Current-handoff: v032
 
 | Key | Type | Version | Hash | State |
@@ -144,6 +144,7 @@ Current-handoff: v032
 | design/v015 | design | v015 | sha256:cddb973923350431642542fd85db554e47b63685770f1c9f141c3b511b40c9bd | approved |
 | delivery/v008 | delivery | v008 | sha256:38d7dad6c53f95a78d85bda1e334d66b99005f5c06da4ad41b6076143bb0e8b2 | invalidated |
 | handoff/v035 | handoff | v035 | sha256:9bf52e5a03043d22b1b80258d8889a65c337416276050b8fb5e1fe911c200deb | withdrawn |
+| delivery/v009 | delivery | v009 | sha256:a572feaae4d6bbab31a3eefd240d19d3bd75464052abf535479721ae3074fa04 | approved |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -187,6 +188,7 @@ Current-handoff: v032
 | delivery/v007 | sha256:4e54f359c74b9a30a58cc2912a466a83d756baff9d7b086c8186c2258d271e1d | komy | product-owner,delivery-rep | 2026-12-11T17:56:10Z | Approve, doable (Recommended): delivery map v007 with SLICE-009 Now | user-turn:2026-12-11/Plan: Approve, doable (Recommended) | product-owner: SLICE-009 is the Now slice and SLICE-010 to SLICE-016 follow in the stated order, reversible until the handoff is approved. delivery-rep: komy confirms the plan is doable, approving each step and doing the guided sittings, with code joining main after the I-001 day-8 sitting. |
 | design/v015 | sha256:cddb973923350431642542fd85db554e47b63685770f1c9f141c3b511b40c9bd | komy | architect,risk-owner,data-owner | 2026-12-11T18:14:50Z | Approve and accept (Recommended): design v015 with the one named svg assertion exception | user-turn:2026-12-11/Design v15: Approve and accept (Recommended) | architect: design v015 is the fixed basis for slicing and building, the only change from v014 is the one named test assertion exception, reversible until handoff approval. risk-owner: RISK-223 accepted in its v015 wording, other acceptances stand. data-owner: no change to farmer data handling from v014. |
 | delivery/v008 | sha256:38d7dad6c53f95a78d85bda1e334d66b99005f5c06da4ad41b6076143bb0e8b2 | komy | product-owner,delivery-rep | 2026-12-11T18:17:38Z | Approve, doable (Recommended): delivery map v008, same slices as v007, citing design v015 | user-turn:2026-12-11/Plan v8: Approve, doable (Recommended) | product-owner: SLICE-009 is the Now slice and SLICE-010 to SLICE-016 follow in the stated order, reversible until the handoff is approved. delivery-rep: komy confirms the plan is doable, approving each step and doing the guided sittings, with code joining main after the I-001 day-8 sitting. |
+| delivery/v009 | sha256:a572feaae4d6bbab31a3eefd240d19d3bd75464052abf535479721ae3074fa04 | komy | product-owner,delivery-rep | 2026-12-11T18:53:16Z | Approve, doable (Recommended): delivery map v009, same slices, Q-176 timing | user-turn:2026-12-11/Plan v9: Approve, doable (Recommended) | product-owner: SLICE-009 is the Now slice, merged task by task and deployed to the hosted test copy once built and checked, the I-001 8-day test restarts after that deploy, reversible until the handoff is approved. delivery-rep: komy confirms the plan is doable, approving each step and doing one guided sitting. |
 
 ## Questions
 | ID | Class | Gate | Question | Answer-owner | Resolution-owner | Due | State | Answer | Receipt |
@@ -471,7 +473,7 @@ Current-handoff: v032
 | RISK-226 | risk-owner | accepted | komy | Accept all (Recommended): design risks RISK-201 to RISK-226 as written in design v014 plus RISK-016 and RISK-017 | user-turn:2026-12-11/Risks: Accept all (Recommended) design v014 | sha256:2fc0e5af98ade5659bdcfaa5aec8cad59c13d2dd2534e74714a09388742ae7da |
 
 ## Coverage
-Coverage: delivery v008 sha256:38d7dad6c53f95a78d85bda1e334d66b99005f5c06da4ad41b6076143bb0e8b2: stage=delivery nodes=213 outcomes=1 requirements=98 verified=98 sliced=98 tasks=0
+Coverage: delivery v009 sha256:a572feaae4d6bbab31a3eefd240d19d3bd75464052abf535479721ae3074fa04: stage=delivery nodes=213 outcomes=1 requirements=98 verified=98 sliced=98 tasks=0
 
 ## Invalidations
 | When | From-gate | Impact | Invalidated | Reason | Human | Receipt |
@@ -791,3 +793,5 @@ Coverage: delivery v008 sha256:38d7dad6c53f95a78d85bda1e334d66b99005f5c06da4ad41
 | 2026-12-11T18:18:08Z | slicing | readiness-review | independent-challenger | handoff v035 frozen sha256:9bf52e5a03043d22b1b80258d8889a65c337416276050b8fb5e1fe911c200deb for SLICE-009 after readiness-030 rework, design v015, delivery v008 |
 | 2026-12-11T18:21:31Z | readiness-review | handoff-approval | human:komy (product-owner) | review readiness-031 READY WITH ACCEPTED RISKS on handoff v035 sha256:9bf52e5a03043d22b1b80258d8889a65c337416276050b8fb5e1fe911c200deb |
 | 2026-12-11T18:50:17Z | handoff-approval | slicing | delivery-slicer | gate 5 reopened by komy: Q-176: komy declined handoff v035 as written, the new planner goes on the hosted test copy as soon as SLICE-009 is built and checked without waiting for the I-001 day-8 sitting, code joins main as each task passes, the current I-001 8-day test is stopped and restarts after the deploy, one guided sitting; invalidated: delivery/v008 handoff/v032 |
+| 2026-12-11T18:52:44Z | slicing | delivery-approval | human:komy (product-owner) | delivery v009 frozen, same slices as v008, Q-176 timing |
+| 2026-12-11T18:53:16Z | delivery-approval | slicing | delivery-slicer | delivery v009 approved by komy (product-owner,delivery-rep) against sha256:a572feaae4d6bbab31a3eefd240d19d3bd75464052abf535479721ae3074fa04; draft the Now-slice handoff packet |

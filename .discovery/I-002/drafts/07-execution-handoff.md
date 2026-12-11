@@ -44,7 +44,7 @@
 Initiative: I-002
 Requirements-baseline: v026 sha256:18ebe37a26c54b3a94bb2d859ed63db6f924f6ca21620acf99e66bd90a15478c
 Design-baseline: v015 sha256:cddb973923350431642542fd85db554e47b63685770f1c9f141c3b511b40c9bd
-Delivery-baseline: v008 sha256:38d7dad6c53f95a78d85bda1e334d66b99005f5c06da4ad41b6076143bb0e8b2
+Delivery-baseline: v009 sha256:a572feaae4d6bbab31a3eefd240d19d3bd75464052abf535479721ae3074fa04
 Slice: SLICE-009
 Repository: /home/user/nakuru-poultry-platform
 Target-branch: main

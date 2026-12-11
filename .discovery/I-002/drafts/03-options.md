@@ -42,11 +42,12 @@
 > by SPIKE-011), DEC-014 (privacy rights through the link), DEC-015 (daily
 > limits), DEC-016 (production switch), DEC-017 (Claude cap ledger; the
 > picture budget follows the same pattern as a separate pot under DEC-020).
-> No longer fit: **DEC-006** (its sign-off record names a vet or fundi before
-> use; Q-030, Q-075, Q-118 changed that), now superseded, with DEC-037
-> governing the tables; and the separate-validator decision of 2026-12-10
-> (Option B, a copy of limits that Q-115 removed), now superseded, with
-> DEC-031 governing FR-009.
+> No longer fit: the earlier tables-sign-off record (its sign-off record
+> names a vet or fundi before use; Q-030, Q-075, Q-118 changed that), now
+> superseded, with DEC-037 governing the tables; and the separate-validator
+> decision of 2026-12-10 (Option B, a copy of limits that Q-115 removed),
+> now superseded, with DEC-031 governing FR-009. Superseded records are
+> named in MANIFEST.md "Decisions" and are not cited here by id.
 
 ## Decision drivers
 Grouped by the choice they decide. Ids are from requirements v022.
@@ -143,3 +144,12 @@ claim. None sends anything real to any outside company.
 | DEC-032 | A, the worker makes the pictures | ADR-020 |
 | DEC-033 | A, the planner writes every number | ADR-023 |
 | DEC-038 | A, one shared status record | ADR-021 |
+| DEC-039 | A, no backup picture company (decided 2026-12-11, Record 2) | ADR-022 (5), ADR-020 |
+
+**Answer recorded after design review design-010 (Gate 4, pass 011).**
+Q-169 (sponsor, answered by komy): release the picture set-aside of a plan
+not confirmed within 7 days; a farmer who confirms later gets pictures only
+if the picture budget then has room. It refines how DEC-020's amounts are
+held, not the amounts, so DEC-020 stands. It changes approved requirement
+rules, so the design builds it as a setting kept off until a small Gate 2
+reopen (04 "Notes for the lead").

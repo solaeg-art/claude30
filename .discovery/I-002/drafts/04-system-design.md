@@ -1,11 +1,14 @@
 # System design
 
-> Author: system designer. **Gate 4 for the reworked planner**, pass 010
-> (first pass after komy reopened Gate 1 on 2026-12-11 and approved
-> requirements v022). It replaces design v009, which was invalidated by that
+> Author: system designer. **Gate 4 for the reworked planner**, pass 011:
+> the rework of pass 010 (design v010) after review design-010
+> (CHANGES_REQUESTED, F-053 to F-062), against the same approved
+> requirements v022. Pass 010 was the first pass after komy reopened Gate 1
+> on 2026-12-11. It replaces design v009, which was invalidated by that
 > reopen and stays frozen in `baselines/design/v009/` for reference; parts of
 > v009 that still hold are restated here, not referenced, so this file
-> stands alone.
+> stands alone. Each finding's resolution is in "Review design-010
+> findings" near the end.
 >
 > **Inputs.** Approved requirements v022
 > (sha256:504faf231a070d09ade89d453f5d87929e67ee7489988cc76be7d869ed39c45b,
@@ -22,12 +25,15 @@
 > rest), DEC-037 (tables as files with a chat refresh), DEC-031 (plain form
 > checks), DEC-032 (the background worker makes pictures), DEC-033 (the
 > planner writes every number), DEC-038 (one shared picture-company status
-> record). DEC-035, DEC-036, DEC-037 and DEC-038 are word-for-word
+> record) and DEC-039 (no backup picture company, Option A, decided by komy
+> on 2026-12-11). DEC-035, DEC-036, DEC-037 and DEC-038 are word-for-word
 > reissues, with only the launch-condition labels removed from `Links:`, of
-> records komy decided on 2026-12-11. DEC-006 and the separate-validator decision of 2026-12-10 are
-> superseded (their successors, after a word-for-word reissue, are DEC-037
-> and DEC-031) and govern nothing here; superseded first issues are not
-> cited, because the design bundle snapshots every record it cites. This
+> records komy decided on 2026-12-11. The earlier tables-sign-off record and
+> the separate-validator decision of 2026-12-10 are superseded (their
+> current successors are DEC-037 and DEC-031) and govern nothing here;
+> superseded records are not cited by id, because the design bundle
+> snapshots every record it cites. komy's answers Q-164 to Q-167 and Q-169
+> (sponsor, the picture-pot pause) are used as recorded in MANIFEST.md. This
 > design fills no human decision.
 >
 > **Repository.** The execution repository read with `git show` and `git
@@ -96,8 +102,17 @@ phone never talks to OpenAI) and deleted with the plan.
 Money: Claude stays inside KES 25,000 a month and pictures inside about KES
 6,000 a month, each kept exact the same way: every new plan keeps back the
 most its step 2 text and its pictures can cost, so a farmer who got step 1
-can always get step 2. If either pot is full, new plans pause until next
-month.
+can always get step 2. If the Claude pot is full, new plans pause until
+next month. The picture pot is different: under the rules you approved, the
+picture money of a farmer who never confirms stays kept back until his plan
+is deleted, 30 days after his last visit. So if many farmers start and few
+confirm, the picture pot can stay full, and new plans stay paused, for
+about a month, even across the month change. You answered this (Q-169):
+free the picture money after 7 days without a yes, and a farmer who says
+yes later gets pictures only if there is room then. That changes rules you
+approved, so the design is ready for it but keeps it switched off until the
+lead reopens those few requirements and you approve them. Your page shows
+how many plans hold picture money and when the oldest is freed.
 
 The picture company: OpenAI receives only house sizes, bird types and
 numbers, part names and the county. The test copies never send it anything
@@ -105,13 +120,20 @@ real; they use a stand-in picture. One recorded status (DEC-038) holds your
 risk acceptance, the lawyer's view and the three privacy steps; pictures
 start in production only when your acceptance and the lawyer's written view
 are recorded, and stop by themselves 1 month after launch (DEC-036) unless
-all three steps are done.
+all three steps are done. The launch moment is written by production
+itself, kept in two databases and then in the status record, so no
+restore or switching off and on can move the stop later. If you clear the
+OpenAI key to stop pictures, farmers see "use the measured drawing" and no
+picture money is kept back; the made-up test picture only ever appears on
+test copies.
 
-You answered the four questions this design raised (Q-164 to Q-167). One
-of them, naming the good case in the "money comes back" sentence and
-putting the months first, changes a rule you approved in the requirements,
-so the lead will ask you to reopen that one small part before the new
-wording is used. Each risk the design adds is listed in
+You answered the four questions this design raised (Q-164 to Q-167) and
+the review's budget question (Q-169). Two answers change rules you
+approved in the requirements: naming the good case in the "money comes
+back" sentence with the months first (Q-165 (a)), and freeing picture
+money after 7 days (Q-169). The lead will ask you to reopen those small
+parts; until you approve them, the planner keeps the approved rules. Each
+risk the design adds is listed in
 `05-data-and-risk.md`; you decide, as risk-owner, whether to accept what is
 left.
 
@@ -129,6 +151,8 @@ left.
 | DEC-032 the worker makes pictures | ADR-020; flow 11; VER-216 |
 | DEC-033 the planner writes every number | ADR-023, ADR-004; flows 2 and 4; VER-023 |
 | DEC-038 one shared status record | ADR-021; flow 12; ADR-010; VER-217 |
+| DEC-039 no backup picture company (Option A, decided) | ADR-022 (5), ADR-020; failed pictures show the fixed line and retry at counted visits |
+| Q-169 (sponsor) free unconfirmed picture money after 7 days | ADR-019 (dormant money setting until a Gate 2 reopen); flow 7; RISK-225; "Notes for the lead" |
 | Observation: ready-to-lay first egg | ADR-017 (5); Q-164 (a) |
 | Observation: restock month as a deadline | ADR-017 (9); Q-165 (b) |
 | Observation: restock past month 36 label, and the A end for a restock the good case does not reach | ADR-017 (9); VER-214 (pinned expected lines) |
@@ -184,15 +208,15 @@ design-stage checks in `05-data-and-risk.md`.
 | FR-022 our drawing | Site plan and 3D-style views | ADR-011 | VER-034 |
 | FR-023 up to 3 pictures | Worker picture job; retries at counted visits; stop handling | ADR-020, ADR-021 | VER-035 |
 | FR-024 only allowed fields to the picture company; browser never contacts it | Request builder; pictures served from the platform | ADR-022, ADR-020 | VER-036 |
-| FR-025 picture budget pause | Picture pot | ADR-019 | VER-037 |
-| FR-026 hosted test copy sends nothing real | Test copies hold no picture key; stand-in only | ADR-022, ADR-021 | VER-038 |
+| FR-025 picture budget pause | Picture pot; pause length shown honestly and signalled on komy's page; Q-169 release dormant until its reopen | ADR-019 | VER-037, VER-220 |
+| FR-026 hosted test copy sends nothing real | Test copies hold no picture key; stand-in only off production, never in production | ADR-022, ADR-021 | VER-038, VER-217 |
 | NFR-001 light pages | Server pages without script; drawing as inline SVG; pictures compressed | ADR-011, ADR-020 | VER-010 |
-| NFR-002 result time | 90-second Claude budget; pictures in parallel in the worker | ADR-006, ADR-020 | VER-011 |
+| NFR-002 result time | 90-second Claude budget; pictures in parallel in the worker; the Confirm request waits up to 110 seconds after the press for its pictures; measured as pages sent with all pictures | ADR-006, ADR-020 | VER-011, VER-216 |
 | NFR-003 deletion on time | Hourly sweep in every switch state | ADR-002, ADR-014 | VER-006 |
 | NFR-004 links not guessable | 256-bit token, hash stored; picture keys 128-bit, hash stored | ADR-005 | VER-012 |
 | NFR-005 Claude spend within the cap | Claude pot | ADR-007 | VER-008 |
 | NFR-006 check accuracy | Fixed test set in the build | ADR-004 | VER-023 |
-| NFR-007 picture spend within the budget | Picture pot | ADR-019 | VER-037 |
+| NFR-007 picture spend within the budget | Picture pot | ADR-019 | VER-037, VER-220 |
 | CON-001 platform unchanged | Shared-file edits listed in "Order of edits to shared files"; planner tests changed only as packets name them | ADR-015, ADR-018 | VER-013, VER-211, VER-219 |
 | CON-002 no banned integrations | Fixed cost lines pass the build checks; no new dependency | ADR-004, ADR-022 | VER-013 |
 | CON-003 Claude plus one picture company | Two clients only; the picture client calls one configured company | ADR-006, ADR-022 | VER-007, VER-036 |
@@ -248,8 +272,8 @@ No new deployable unit and no new process (DEC-002, DEC-012, DEC-032).
 | Unit | Responsibility in this design | Owner |
 | --- | --- | --- |
 | Planner module (`apps/planner`, ADR-001) | Form and checks (ADR-016), engine and how-much-fits (ADR-024), money count (ADR-017), page layouts with fixed lines and slots (ADR-023), the check (ADR-004), Claude client (ADR-006), picture client and job (ADR-020, ADR-022), status-record gate (ADR-021), drawing (ADR-011), plan pages, rights, harm pause and remakes (ADR-012), sweeps, counts, komy's planner page | Building team builds; komy operates |
-| Planner database (ADR-002) | Plans: inputs, engine and count outputs, results with versions used, held results, pictures and their keys, token hash, states, last visit, set-aside references | komy as data-owner |
-| Platform database | Counters, month rows (Claude and picture amounts), the ledger of holds and set-asides for both pots, cost entries for both, exchange rate, money settings, harm pause and findings, the arrangement record, the planner's public-since time | komy |
+| Planner database (ADR-002) | Plans: inputs, engine and count outputs, results with versions used, held results, pictures and their keys, token hash, states, last visit, set-aside references; the one-row launch record (second copy of the launch time and the first real sending time, ADR-021 (2), (8)) | komy as data-owner |
+| Platform database | Counters, month rows (Claude and picture amounts), the ledger of holds and set-asides for both pots, cost entries for both, exchange rate, money settings, harm pause and findings, the arrangement record, the planner's launch time and first real sending time, the 3 picture-call leases | komy |
 | Web process | Planner pages; Claude in the page request (DEC-012); per-address counts in memory (DEC-015) | Building team |
 | Worker process | Hourly planner sweep; the picture job's loop (ADR-020); daily retention and summary | Building team |
 | Ops module (`apps/ops/inventory.py`) | Exception path for Claude (DEC-010) and the picture company's interim state (DEC-038) | Building team |
@@ -269,11 +293,11 @@ imports no group-buying, farmer, party, order, SMS-content or rights module.
 | Reply layout (DEC-033) | Named explanation sections; every number as a named slot from the plan's slot list; anything else withheld (ADR-023, ADR-004) | Building team | Changes rerun the NFR-006 set |
 | OpenAI image request (DEC-035) | POST to the configured images endpoint: a pinned gpt-image-2 model, `n` = 1, medium quality, landscape size, a compressed output format, and a prompt made only from the planner's fixed instructions plus house sizes, bird types and numbers, part names and county; no `user` field, no file, no other answer (ADR-022) | Building team; OpenAI | Pinned model id; a model, size or quality change is a money-settings change and reruns SPIKE-012's checks |
 | Fixed tables and records (DEC-037) | CSV table files, each with name and version; beside each version a source record (per value: source id, confidence, full page or excerpt, seller or not, month last checked; feed bag size; for density, warmth and air the sources set aside and komy's reason where a seller or excerpt is the only source) and komy's dated approval naming the version's fingerprint; later checker re-checks added to the same record (ADR-003) | product-owner approves; building team files | Every change is a new version and a new approval |
-| Status record (DEC-038) | A code-held record: company, RISK-017 acceptance reference, lawyer's written view reference, komy's rule (1 month after the start), and the three step references with the lawyer's finding; the start time read from the platform database (ADR-021) | data-owner records through the planning team | A change is a release; the start time is written by production itself |
-| Wording list (Q-070) | Every fixed farmer-facing line other than the translator and lawyer texts: FR-009 lines, busy and pause messages, loss and setup lines, top line and the two "not enough" lines, restock, dip and payback templates with named slots, labels, the illustration-only and failed-picture lines, the borrowed-from-layers line, the no-figure line and the old-range flag; fingerprint with komy's approval (ADR-023) | product-owner approves | Changed entry, new fingerprint, new approval |
-| Alerts | `alerts.send(kind, message)`, counts only: (a), (b), (c), harm pause, resume refused or unfinished, rate unset, front-door address missing, job heartbeat, picture loop stalled, picture lasting refusal, table approval missing, case-order failure, status deadline in 7 days and stop in force | Building team; komy receives | Existing function |
+| Status record (DEC-038) | A code-held record: company, RISK-017 acceptance reference, lawyer's written view reference, komy's rule (1 month after the start), and the three step references with the lawyer's finding; the launch time and first real sending time, copied in by the first release after each happens; the start is the earliest launch time held in the record or either database (ADR-021 (2)) | data-owner records through the planning team | A change is a release; the launch time is written by production itself and can never move later |
+| Wording list (Q-070) | Every fixed farmer-facing line other than the translator and lawyer texts: FR-009 lines, busy and pause messages, loss and setup lines, top line and the two "not enough" lines, restock, dip and payback templates with named slots, labels, the illustration-only and failed-picture lines, the borrowed-from-layers line, the no-figure line and the old-range flag; fingerprint with komy's approval (ADR-023); an entry that changes an approved requirement rule is marked with the reopen it waits for (ADR-023 (6)) | product-owner approves | Changed entry, new fingerprint, new approval; a marked entry also needs the approved requirements version that contains its reopen |
+| Alerts | `alerts.send(kind, message)`, counts only: (a), (b), (c), harm pause, resume refused or unfinished, rate unset, front-door address missing, job heartbeat, picture loop stalled, picture lasting refusal, table approval missing, case-order failure, status deadline in 7 days and stop in force, launch time not yet in the status record (daily) | Building team; komy receives | Existing function |
 | Visitor address | Rightmost `X-Forwarded-For` from the trusted front door only (ADR-013) | Building team | Re-checked on the production front door (SPIKE-006) |
-| Money settings | Claude model, prices and step limits; picture model, size, quality and per-picture price; fingerprint recorded in the platform database; a change runs the re-sizing step (flow 17) | Building team; sponsor | A change is a release with the step |
+| Money settings | Claude model, prices and step limits; picture model, size, quality and per-picture price; "release unconfirmed picture money after N days" ("never" under v022, ADR-019); fingerprint recorded in the platform database; a change runs the re-sizing step (flow 17) | Building team; sponsor | A change is a release with the step |
 
 ## Deployment
 Same image and process layout on every copy; additive migrations run as
@@ -291,8 +315,11 @@ the schema owner (existing step).
 - **Keys.** Only production holds the Claude workspace key and the OpenAI
   key. Every test copy, the hosted test copy included, uses the Claude
   stand-in and the picture stand-in, which returns a fixed made-up "test
-  picture" (CON-004, FR-026). Spike runs with made-up fixtures use a spike
-  key on a spike copy, removed afterwards (VER-205).
+  picture" (CON-004, FR-026). Production never runs the picture stand-in:
+  startup refuses the stand-in switch there, and production with no OpenAI
+  key makes no pictures at all (gate *no key*, ADR-021 (4)). Spike runs
+  with made-up fixtures use a spike key on a spike copy, removed afterwards
+  (VER-205).
 - **Logs.** Unchanged: journal kept 5 days, no access log, redaction filter
   on Django's request and security loggers in every switch state; picture
   addresses always answer 200; the OpenAI call logs only error class,
@@ -300,9 +327,13 @@ the schema owner (existing step).
 - **Production switch (DEC-016, ADR-014).** Off by default; with it off every
   planner address answers the same 200 "not available" page; jobs, the
   picture loop's sweeps of stopped attempts and the heartbeat run in every
-  state. The first time production serves with the switch on, it writes
-  the planner's public-since time in the platform database (the launch
-  moment, ADR-021).
+  state. The first time production serves with the switch on, and only if
+  no launch time is held anywhere, it writes the launch time into the
+  platform database and the planner database's launch record; when either
+  database or the status record already holds one, it copies the earliest
+  into the other places and never writes a new one (ADR-014, ADR-021 (2)).
+  The first release after launch copies the launch time into the status
+  record, within 7 days.
 - **Startup checks in production (ADR-014).** Every table version loaded
   carries komy's approval record for its fingerprint and every value a
   source record (ADR-003); the case-order test passed for the loaded set
@@ -310,7 +341,11 @@ the schema owner (existing step).
   switch is first turned on (LP-P9); the wording list is approved; the
   arrangement and its notice sentence match (ADR-008); no Covered Model;
   the planner database reports `archive_mode` off; the status record is
-  well-formed (ADR-021). A failed check keeps the planner closed.
+  well-formed (ADR-021) and, when it holds a launch time, no database holds
+  a different one; the picture stand-in is off; no wording entry or money
+  setting waiting for a requirements reopen is in use unless its approval
+  names the approved requirements version containing that reopen (ADR-023
+  (6), ADR-019). A failed check keeps the planner closed.
 
 ```mermaid
 flowchart TB
@@ -342,7 +377,7 @@ flowchart TB
 | TB-11 OpenAI's picture to the screen | Untrusted image bytes | none | Accepted only if its first bytes match the requested image format and its size is within 2 MB; stored and served as that image type with `nosniff`; never shown as HTML; the illustration-only line beside it |
 | TB-7 Planner module to planner database | Server code | Planner credentials; guarded manager | No other module lists plans |
 | TB-8 Platform to host | Disks and network | Host's own | No backup, archive or snapshot for the planner database (SPIKE-006) |
-| TB-9 Release to production | Building team via komy | Existing release path | Startup refuses an unapproved table version, an unapproved wording list, a malformed status record |
+| TB-9 Release to production | Building team via komy | Existing release path | Startup refuses an unapproved table version, an unapproved wording list, a malformed status record, a launch-time mismatch, the picture stand-in switched on, and a wording entry or money setting waiting for a reopen that is not yet approved |
 
 ## Money rules
 Two pots, one lock: both are decided in the platform database under a lock
@@ -374,10 +409,10 @@ and holds are ledger entries in KES (not dollars), so the budget, the
 per-plan limit and the recorded cost are all in the unit komy set; each
 picture's most-cost is converted from dollars at komy's current rate when
 its hold is taken. Rules:
-- **New step 1 (same transaction as the Claude check).** If AI pictures are
-  stopped (status record, ADR-021) or not yet allowed in production, no
-  picture check is made and nothing is set aside; the plan is marked "no
-  pictures" for good. Otherwise: recorded picture KES + open picture
+- **New step 1 (same transaction as the Claude check).** If the gate
+  (ADR-021 (4)) says *no key*, *not yet allowed* or *stopped*, no picture
+  check is made and nothing is set aside; the plan is marked "no pictures"
+  for good. Otherwise (*allowed* in production, *stand-in* off it): recorded picture KES + open picture
   amounts + KES 20 within KES 6,000, else the polite pause message and no
   request of any kind; on success a KES 20 picture set-aside is written.
 - **First pictures and retries.** A picture request starts only if its
@@ -393,7 +428,30 @@ its hold is taken. Rules:
 - **Release.** What is left is released when step 2 is shown with all its
   pictures, when the plan is deleted, or at once for a step 1 start that
   shows nothing. A step 2 shown with a missing picture keeps the rest for
-  the retry. Set-asides carry into the next month.
+  the retry. Set-asides carry into the next month (FR-025).
+- **How long a full picture pot pauses new plans (design-010 F-056).**
+  Under the approved v022 rule, the set-aside of a plan never confirmed is
+  released only when the plan is deleted, 30 days after its last visit (31
+  at most). When open set-asides fill the pot, new plans stay paused until
+  enough of those plans expire: up to about a month, crossing the month
+  change, and the approved pause message "until the next month" is then
+  often untrue (RISK-225). Only a pot filled by recorded cost (pictures
+  made) ends its pause at the month change.
+- **Q-169, built but switched off until its Gate 2 reopen.** komy (sponsor)
+  chose to release the picture set-aside of a plan not confirmed within 7
+  days of its start; a farmer who confirms later gets pictures only if the
+  budget then has room. It is the money setting "release unconfirmed
+  picture money after N days", "never" under v022; startup refuses any
+  other value until the approved requirements contain the reopen (ADR-019,
+  ADR-023 (6)). Set to 7: the hourly sweep releases the set-aside of every
+  plan still in step 1 or held step 1 7 days after its start and marks it
+  "picture money released"; at that plan's first step 2 admission, under
+  the same lock, a new KES 20 set-aside is written if the gate says
+  *allowed* and it fits (recorded picture KES plus open picture amounts
+  plus KES 20 within the budget), and its pictures are wanted as usual;
+  otherwise the plan is marked "no pictures" for good and step 2 shows the
+  fixed line. The pause then lasts at most about 7 days and 1 hour from the
+  oldest open unconfirmed set-aside.
 - **Unknown cost.** A request with no answer records its most-cost (safe
   side); an error answer from OpenAI with no picture records nothing (no
   picture is billed), and its hold is released.
@@ -443,25 +501,41 @@ its hold is taken. Rules:
    any notice, flow 13), or the pause message in place of a held result, or
    starts a due remake (flow 14). At a counted visit to a step 2 plan with a
    missing picture, the picture is queued again once for this visit if its
-   set-aside rest covers it, no harm pause holds and pictures are not
-   stopped (FR-023).
+   set-aside rest covers it, no harm pause holds and the gate says
+   *allowed* (FR-023). A confirming or step 2 plan with a picture
+   set-aside and no picture rows (a lost "wanted" write, flow 4) has all 3
+   pictures treated as missing.
 4. **Confirm and step 2.** "Confirm" (POST) counts as a visit. Under a lock
    on the plan row: a running attempt gives the busy message; a noticed
    step 1 is remade first (flow 14). Otherwise the step 2 attempt passes
-   the locked step (its Claude set-aside plus free room; pause re-checked).
-   **In the same transaction that admits the first step 2 attempt, the
-   plan's 3 pictures are marked "wanted"** unless the plan has no picture
-   set-aside (flow 11). Claude writes the step 2 explanations (roadmap per
+   the locked step (its Claude set-aside plus free room; pause re-checked;
+   under Q-169 once switched on, a new picture set-aside for a plan whose
+   picture money was released, Money rules). **Order across the two
+   databases (design-010 F-057):** still holding the plan-row lock in the
+   planner database, the admission is committed in the platform database
+   first; then the plan's 3 pictures are marked "wanted" in the planner
+   database, unless the plan is marked "no pictures"; then the plan-row
+   lock is released. A refused admission never marks pictures wanted. A
+   lost "wanted" write leaves a plan with a set-aside and no picture rows,
+   which the picture loop's minute check and the next counted visit treat
+   as 3 missing pictures (ADR-020 (2)). Claude writes the step 2 explanations (roadmap per
    type, the comparison, what the money means) into slots; the check runs;
    settle; the planner lays out step 2 (ADR-023): setup and running costs
    item by item, income and profit per month per type and in total, the
    first-year figure and the payback line for the whole plan, restock
    lines, the comparison (FR-021), the roadmap, our drawing (ADR-011), the
    picture blocks, the fixed lines and notes, and the materials label while
-   LC-2 is absent. Step 2 is counted once (FR-010). Pictures already made
-   are shown; each missing one shows "being made" with a "Show pictures"
-   button (POST, token in body; a person's tap, so it counts as a visit),
-   or, once failed, the fixed "use the measured drawing" line. The Claude
+   LC-2 is absent. Step 2 is counted once (FR-010). **Waiting for the
+   pictures (design-010 F-060):** pages have no script, so after the text
+   is checked and settled the Confirm request itself waits while any
+   picture is wanted or running, re-reading every 2 seconds, until all are
+   made or failed or 110 seconds have passed since the press, keeping its
+   place in the four-call limit (ADR-020 (5)); the wait is part of the one
+   press and moves the clock once. Pictures made are shown; a picture
+   still being made when the wait ends shows "being made" with a "Show
+   pictures" button (POST, token in body; a person's tap, so it counts as a
+   visit; it does not wait), and a failed one the fixed "use the measured
+   drawing" line. The Claude
    set-aside's rest is released after step 2 is written as shown; the
    picture set-aside's rest when all pictures are present.
 5. **Help opening.** "Open for help" shows what the farmer would see,
@@ -477,13 +551,19 @@ its hold is taken. Rules:
    money tidy-up for both pots (holds past their budget plus 10 minutes;
    set-asides without a live plan after 2 hours, only when the planner
    database answers; set-asides of plans whose step 2 is shown with all
-   pictures); delete released ledger entries.
+   pictures; under Q-169 once switched on, picture set-asides of plans
+   still unconfirmed 7 days after their start); delete released ledger
+   entries.
 8. **komy's planner page.** Counts by day and month (requested, withheld,
    not made, remakes, turned away by each reason, invalid inputs, step 2
    plans, reports, pictures requested, made, not made, oversize), both
-   pots (recorded, open set-asides and holds, budget), the rate and its
-   history, the harm pause and finding, the status record's state and
-   deadline, the public-since time; buttons for reports, finding, resume,
+   pots (recorded, open set-asides and holds, budget), for the picture pot
+   also the number of open picture set-asides (unconfirmed plans, and
+   confirmed plans keeping a rest for a missing picture) and the date the
+   oldest unconfirmed set-aside will be released (design-010 F-056), the
+   rate and its history, the harm pause and finding, the gate's state and
+   deadline, the launch time, the first real sending time and the status
+   record's fingerprint (design-010 F-059); buttons for reports, finding, resume,
    finish resume and the rate. No plan is listed or opened (FR-013).
 9. **Harm pause, finding and resume.** As FR-014: recording a harm report
    under the month-row lock stops every Claude and picture admission; komy
@@ -504,7 +584,10 @@ its hold is taken. Rules:
     amounts at once; picture amounts are KES and do not change.
 11. **Picture job (ADR-020).** The worker's picture loop wakes every 3
     seconds; it takes up to 3 wanted pictures at once (at most 3 calls to
-    OpenAI at a time across the site). For each: lock the plan row and mark
+    OpenAI at a time across the site, held as lease rows that expire after
+    5 minutes and are freed when the worker starts). Once a minute it also
+    marks wanted the pictures of any confirming or step 2 plan that has a
+    picture set-aside and no picture rows (flow 4). For each: lock the plan row and mark
     the picture running with its start time; under the month-row lock, read
     the status record gate, the harm pause and the pot rule, and take the
     hold; build the request from the allowed fields only (ADR-022); call
@@ -513,18 +596,29 @@ its hold is taken. Rules:
     the attempt is still current; settle; count made or not made. A lasting
     refusal (key, billing, usage limit, permission, account) alerts komy at
     once; a content refusal or a short failure marks the picture failed.
-    A failed picture is retried only at a counted visit (flow 3).
-12. **Status record gate (ADR-021).** Before every picture admission, and
-    at every new step 1, the planner works out: not production or no key:
-    stand-in only; RISK-017 acceptance or the lawyer's written view
-    missing: no real request (FR-026, LP-P8); all three steps recorded with
-    the lawyer's finding "adequate": allowed; otherwise allowed until the
-    deadline (komy's rule: the same day of the next calendar month after
-    the start, 00:00 EAT, or the last day of that month when it has no such
-    day; never later than 3 months after the start), and stopped from the
-    deadline. The start is the public-since time (test copies never send
-    real details, so the first real sending can never come before launch).
-    komy is alerted 7 days before the deadline and when a stop begins.
+    A failed picture is retried only at a counted visit (flow 3). A loop
+    with no heartbeat for 2 minutes is replaced by a new loop generation;
+    the hung one exits if it ever wakes, and its stopped attempt is never
+    stored or paid twice (ADR-020 (1)).
+12. **Status record gate (ADR-021 (4)).** Before every picture admission,
+    and at every new step 1, the planner works out, **off production**:
+    *stand-in* only, always. **In production** (never the stand-in): no
+    OpenAI key: *no key*; RISK-017 acceptance or the lawyer's written view
+    missing: *not yet allowed* (FR-026, LP-P8); all three steps recorded
+    with the lawyer's finding "adequate": *allowed*; otherwise *allowed*
+    until the deadline (komy's rule: the same day of the next calendar
+    month after the start, 00:00 EAT, or the last day of that month when it
+    has no such day; never later than 3 months after the start), and
+    *stopped* from the deadline. *No key*, *not yet allowed* and *stopped*
+    all act the same for farmers: no set-aside for new plans, "no pictures",
+    no request, the fixed "use the measured drawing" line. The start is the
+    earliest launch time held in the platform database, the planner
+    database's launch record or the status record, so it can never move
+    later (ADR-014, ADR-021 (2); test copies never send real details, so the
+    first real sending can never come before launch). Production records
+    the first real sending time once (ADR-021 (8)). komy is alerted 7 days
+    before the deadline, when a stop begins, and daily while the launch
+    time is not yet in the status record.
 13. **Notices on shown plans.** From a finding naming a version wrong,
     every shown plan that used it shows the "used a figure since
     corrected" notice; a step 2 remade under corrected versions shows "made
@@ -577,8 +671,9 @@ sequenceDiagram
   W->>PDB: store step 1 with versions
   W-->>F: step 1 page, link, Confirm
   F->>W: POST confirm
-  W->>DB: lock; admit step 2 attempt
-  W->>PDB: mark 3 pictures wanted
+  W->>PDB: lock plan row
+  W->>DB: lock month row, admit step 2 attempt, commit
+  W->>PDB: mark 3 pictures wanted, release plan row
   W->>A: step 2 explanations
   K->>PDB: take wanted pictures
   K->>DB: gate, pause, picture hold
@@ -586,7 +681,8 @@ sequenceDiagram
   O-->>K: picture bytes
   K->>PDB: store picture with key
   K->>DB: settle picture cost
-  W-->>F: step 2 page; pictures shown or "being made"
+  W->>PDB: wait for pictures, at most 110 s after the press
+  W-->>F: step 2 page with pictures, or "being made"
 ```
 
 ```mermaid
@@ -631,13 +727,16 @@ details.
 | Picture request | Content refusal | Picture failed; counted separately; no alert unless more than 1 in 4 pictures in a day |
 | Picture request | Bytes not an image of the requested format, or over 2 MB | Picture discarded; counted not made; cost recorded as billed |
 | Picture request | Plan deleted or attempt cleared while it runs | Settle records the cost; the picture is never stored |
-| Picture loop | Thread dies or hangs | The job-list entry restarts it within a minute; stopped picture attempts cleared after 5 minutes; alert "picture loop stalled" when no loop heartbeat for 10 minutes |
+| Picture loop | Thread dies | The job-list entry restarts it within a minute; stopped picture attempts cleared after 5 minutes |
+| Picture loop | Thread hangs (alive, no heartbeat) | A hung thread cannot be restarted or killed: after 2 minutes without a heartbeat the job entry starts a replacement loop generation, and the hung loop exits if it wakes; its attempt is stopped after 5 minutes (failed, hold at most-cost, never stored or paid twice) and its call lease expires with it; if no heartbeat comes for 10 minutes, alert "picture loop stalled" and komy restarts the worker, same day (RISK-213), which frees every lease of the earlier start |
+| Picture call leases | A hung call or killed worker keeps a slot | Leases expire after 5 minutes with the stopped-attempt rule and are freed on worker start |
+| Confirm | "Wanted" write lost after the admission committed | Plan has a picture set-aside and no picture rows: the loop's minute check and the next counted visit mark its 3 pictures wanted |
 | Worker | Process down | Step 2 shows "being made" then the failed-picture line at the next visit after 5 minutes; heartbeat alert after 3 hours for the sweep |
 | Status record | Deadline passes during a running picture | The admission already passed; that picture finishes; no new admission after the deadline |
 | Locked step | Many requests, a harm report, a rate change at once | One month-row lock serialises every admission and writer of both pots |
 | Any attempt | Process dies after its running attempt is set | Stopped after 5 minutes; cleared at the next press or by the sweep; hold recorded at most-cost |
 | Delete | During a running request or picture | Plan and pictures gone at once; set-asides released; late results discarded |
-| Platform database | Restored | Restore runbook planner steps ("Rollback") |
+| Platform database | Restored | Restore runbook planner steps ("Rollback"); the launch time and first real sending time come back from the planner database's launch record or the status record, never a new later time (ADR-014) |
 | Planner database | Lost | Recreated empty the same day; set-asides of lost plans released within about 3 hours after recreation; pictures lost with their plans |
 | Month row | First request of a month races | Unique key; the loser re-reads |
 | Exchange rate | Unset | No plan starts; busy; daily alert |
@@ -645,7 +744,10 @@ details.
 Consistency model: two databases, no cross-database transaction. Money,
 the harm pause, the day count and both pots are decided in the platform
 database under one lock. Each step claims the plan row first, money second,
-writes the result last and only if its attempt is still the plan's. A
+writes the result last and only if its attempt is still the plan's. Where
+one step touches both databases (a step 2 admission and its pictures), the
+platform commit comes first, under the plan-row lock, and a lost planner
+write is repaired on the safe side (flow 4). A
 picture is stored only if its plan exists and its picture attempt is
 current. Windows of inconsistency (money kept for a plan that is gone; a
 picture attempt left running) are repaired by the hourly sweep on the safe
@@ -661,12 +763,13 @@ to (c): they have their own alerts above.
 | Daily and monthly outcome counts (requested, withheld, not made, remakes, turned away by reason, invalid inputs, step 2 plans) | FR-010, FR-012, FR-014, FR-018, OUTCOME-001 | komy | (a), (b) by share; (c) at once |
 | Picture counts: requested, made, not made by reason (short, lasting, content, oversize, no answer), stopped plans started | FR-023, NFR-002, RISK-216 | komy | Lasting refusal at once; content refusals over 1 in 4 a day; loop stalled |
 | Claude pot: recorded, open holds and set-asides at the rate | FR-008, NFR-005 | komy | Monthly summary; warning when a rate change leaves open amounts over the cap |
-| Picture pot: recorded, open, budget | FR-025, NFR-007, RISK-020 | komy | Warning on the page when free room is under KES 600 (30 starts) |
-| Status record state and deadline | BR-012, LP-P8, RISK-017 | komy as data-owner | 7 days before the deadline; when a stop begins; when the status record is malformed |
+| Picture pot: recorded, open, budget; open picture set-asides (unconfirmed and confirmed-with-missing); the date the oldest unconfirmed set-aside is released | FR-025, NFR-007, RISK-020, RISK-225 | komy | Warning on the page when free room is under KES 600 (30 starts) |
+| Gate state and deadline; launch time; first real sending time; status record fingerprint | BR-012, LP-P8, RISK-017, RISK-222 | komy as data-owner | 7 days before the deadline; when a stop begins; when the status record is malformed; daily while the launch time is not in the status record |
 | Table records: loaded versions, approvals, oldest price month | FR-017, FR-020, LP-P9 | komy | 30 days before any loaded price passes 6 months (a reminder to refresh) |
 | Case-order failures and table gaps at run time | RISK-219, RISK-220 | komy; building team | At once, at most once a day |
 | Sweep runs (deleted, cleared, released) | NFR-003, FR-006 | building team; komy | Heartbeat after 3 hours |
-| Picture size histogram and picture time (confirm to stored) histogram, no plan id | NFR-001, NFR-002 | building team | None; reviewed against 300 KB and 120 s |
+| Picture size histogram, no plan id | NFR-001 | building team | None; reviewed against 300 KB |
+| NFR-002 picture measure: for each first step 2 page after a Confirm press, the time from press to page sent and whether all its pictures were on it (any picture being made or failed is a miss); plans marked "no pictures" left out; no plan id | NFR-002 | building team | None; reviewed against 95 per cent within 120 s |
 | Plan time (submit to page) histogram | NFR-002 | building team | None |
 | NFR-006 set result | NFR-006 | risk-owner | Fails the build |
 | Journal oldest-entry age | BR-005 | komy | I-001's daily job |
@@ -697,17 +800,37 @@ baseline (A-002). Upper bound from FR-018: 60 new step 1 plans a day, about
   the money settings: USD 0.043 (KES 5.6); three pictures KES 16.8, inside
   the KES 20 per-plan limit up to a rate of about KES 155 a dollar
   (RISK-217). At the target, about KES 340 a month.
-- **Picture pot.** KES 6,000 / KES 20 = 300 waiting starts with pictures.
-  At the full daily limit with nothing confirmed, the picture pot fills
-  after about 5 days and pauses all new plans, text included (RISK-020,
-  accepted). Plans confirmed with all pictures release their rest at once.
+- **Picture pot (design-010 F-056).** KES 6,000 / KES 20 = 300 open
+  picture set-asides. Plans confirmed with all pictures release their rest
+  at once; under the approved v022 rule a plan never confirmed keeps its
+  KES 20 until it is deleted, 30 days after its last visit (31 at most).
+  So the pot fills whenever about 300 unconfirmed starts fall within any
+  rolling 30 or so days: at the full daily limit (60 a day) after about 5
+  days, and in ordinary use at DEC-020's own planning figure of about 300
+  starts a month with few confirmations (the target is 20 step 2 plans a
+  month). The pause then lasts until enough of those plans expire, up to
+  about a month and across the month change, for all new plans, text
+  included (RISK-020, RISK-225); the approved pause message "until the next
+  month" is then often untrue. Recovery: plans expiring about 30 days after
+  their last visits, or komy raising the budget or lowering the per-plan
+  limit by a small release (a sponsor choice, DEC-020). With Q-169 switched
+  on after its reopen, unconfirmed set-asides last at most 7 days and 1
+  hour, so a set-aside-filled pot frees within about 7 days of its oldest
+  open set-aside; only a pot filled by recorded cost (about 357 plans'
+  worth of pictures made in a month at KES 16.8 a plan) pauses to the
+  month end, as RISK-020 says.
 - **Time (NFR-002).** Step 1 and step 2 texts: 90-second budget each,
   95 per cent within 60 seconds to be confirmed by SPIKE-011. Pictures:
   the loop picks up within 3 seconds; a plan's 3 pictures run at once,
   about 33 seconds each (SRC-066; up to 78 s at high quality, not used),
-  so all three are usually stored about 40 seconds after confirm, well
-  within 120 seconds; at most 3 picture calls run site-wide, so a second
-  plan confirming at the same moment waits about 35 seconds more.
+  so all three are usually stored about 40 seconds after confirm, about
+  when step 2's text (30 to 60 seconds) is done; the Confirm request waits
+  up to 110 seconds after the press for any still running, so the page
+  usually arrives with all pictures within 120 seconds (ADR-020 (5)); at
+  most 3 picture calls run site-wide, so a second plan confirming at the
+  same moment waits about 35 seconds more, still inside the wait. A waiting
+  Confirm keeps one of the 4 planner slots: at the target volume that is
+  rarely more than one at a time.
 - **Storage.** Planner database: a plan row with inputs, outputs, two texts
   and a held text under 120 KB; pictures at most 300 KB each target, 2 MB
   accepted. At 1,800 live plans with 3 pictures of 300 KB: about 1.8 GB;
@@ -748,8 +871,10 @@ stand-ins, production switch off (DEC-016).
    production host (SPIKE-006), LP-P10 read-through material, OpenAI and
    Anthropic accounts and backstops.
 Launch: after VER-028 records LP-P3 to LP-P10, komy turns the switch on;
-production records the public-since time, which starts the picture
-deadline.
+production records the launch time in both databases, which starts the
+picture deadline. Within 7 days of launch, a small release copies the
+launch time (and the first real sending time, if it has happened) into
+the status record (ADR-021 (2)).
 
 ## Order of edits to shared files
 ADR-015's file-by-file rules (merged at the base) stand. This rework adds,
@@ -772,9 +897,13 @@ pictures (RISK-014). A release that removed the refusal machinery is not
 rolled back on its own: rolling back to v009's form brings back refusals
 komy no longer wants; roll forward instead. Pictures can be switched off
 without a release by clearing the OpenAI key from production's environment:
-the gate then treats production as having no key, new plans set aside
-nothing for pictures, and step 2 shows the failed-picture line. Time to
-roll back code: under 1 hour, by komy, guided.
+the gate then says *no key* (ADR-021 (4)), never *stand-in*: no picture
+request is made, new plans set aside nothing for pictures and are marked
+"no pictures", step 2 shows the fixed "use the measured drawing" line, and
+the stand-in picture never appears. Plans that already hold a picture
+set-aside keep it, and their missing pictures are retried at counted
+visits once the key is set again. Time to roll back code: under 1 hour, by
+komy, guided.
 
 After a platform database restore, the restore runbook's planner steps run
 in order: (1) keep the switch off; (2) re-create the Claude and picture
@@ -783,9 +912,13 @@ running text and picture attempt; (3) komy reads Anthropic's and OpenAI's
 usage pages for every UTC day from the restore point's day and enters each
 in full as a "restore correction" cost entry in its pot (the safe side);
 (4) set the day's overall count to 60 when the restore point is today; (5)
-komy re-records any harm report, finding, rate change made since; (6) if
-the restore point is before the public-since time's recording, production
-re-writes it from komy's launch record; (7) komy turns the switch on.
+komy re-records any harm report, finding, rate change made since; (6)
+check on komy's page that the launch time and first real sending time
+shown equal his launch record: production copies them back from the
+planner database's launch record or the status record and never writes a
+new later time (ADR-014); if both databases and the status record have
+lost the launch time, the switch stays off and the lead is told before
+anything else (RISK-222); (7) komy turns the switch on.
 
 ## Operational ownership
 komy (operator, sponsor, data-owner, risk-owner) performs every production
@@ -794,7 +927,8 @@ by a building-team session (Q-082; host requirement H-CONSOLE, checked by
 SPIKE-006; rehearsed by VER-213). He: keeps the Anthropic and OpenAI
 accounts, keys and backstops; records LP-P7 and LP-P8 (RISK-017 acceptance
 is recorded; the lawyer's written view, the three privacy steps, the
-public-since date copied into his launch record); applies for zero
+launch time copied into his launch record from his page, and checked
+against the status record after the release that carries it); applies for zero
 retention at Anthropic (DEC-011) and may ask OpenAI for zero data retention
 (gpt-image-2 is listed as eligible, approval needed, SRC-065 Q4 to Q6);
 sets and checks the rate against both bills monthly; refreshes prices every
@@ -812,7 +946,8 @@ planner database server.
 | Production step | Needs | Performed by | Response |
 | --- | --- | --- | --- |
 | Switch off (first rollback step) | Environment setting | komy, guided | same day |
-| Clear the OpenAI key to stop pictures | Environment setting | komy, guided | same day |
+| Clear the OpenAI key to stop pictures (gate *no key*: fixed line, no set-aside for new plans, never the stand-in) | Environment setting | komy, guided | same day |
+| Release copying the launch time into the status record | Planning team session, release | building team prepares; komy approves and puts live | within 7 days of launch |
 | Recreate an empty planner database | Host console | komy, guided | same day |
 | Platform restore planner steps | Console, both providers' usage pages, back office | komy, guided | same day |
 | Quarterly price refresh, or a replacement during a harm pause | Claude app session, approval, release | building team prepares; komy approves and puts live | within the quarter; same day as approval |
@@ -906,7 +1041,8 @@ ADRs:
 
 ## Questions for komy
 No question is open for this design. The four questions it raised are
-answered by komy and recorded in MANIFEST.md as Q-164 to Q-167:
+answered by komy and recorded in MANIFEST.md as Q-164 to Q-167, and the
+review's budget question as Q-169:
 
 - **Q-164 (ready-to-lay first egg): (a) from the day they arrive, in every
   case.** The tables hold a ready-to-lay lag of 0 weeks for every type and
@@ -927,6 +1063,11 @@ answered by komy and recorded in MANIFEST.md as Q-164 to Q-167:
   English labels if SPIKE-012 finds Swahili labels misspelled in more than
   1 picture in 5. The illustration-only line is always in the farmer's
   language (ADR-022).
+- **Q-169 (picture-pot pause, sponsor): free after 7 days.** The picture
+  money of a plan not confirmed within 7 days is released; a farmer who
+  confirms later gets pictures only if the budget then has room. Built as
+  a money setting that stays "never" until the Gate 2 reopen it needs is
+  approved (ADR-019; see "Notes for the lead").
 
 ## Notes for the lead
 - **Design choices worth the reviewer's attention.** (1) Test copies,
@@ -946,14 +1087,59 @@ answered by komy and recorded in MANIFEST.md as Q-164 to Q-167:
   picture amounts in KES. (5) Walled sections: every type gets its own
   house in this design (allowed by Q-137, "house or section"); walled
   sections need sourced values for shared walls and are not planned.
-- **Backup picture company (DEC-039, proposed, product-owner).** The design
-  assumes no backup company: a failed or refused OpenAI picture shows the
-  fixed "use the measured drawing" line and is retried at the next counted
-  visit (FR-023, ADR-020). Google appears only as a possible later
-  replacement (ADR-022 (5)), never as a live fallback. That is DEC-039
-  Option A, the only option the approved CON-003 and FR-024 allow without a
-  Gate 2 reopen. If komy chooses Option B, ADR-020, ADR-021, ADR-022 and the
-  picture pot must be reworked after that reopen.
+- **Backup picture company: DEC-039 is decided, Option A (no backup).**
+  komy decided it as product-owner on 2026-12-11 (Record 2). A failed or
+  refused OpenAI picture shows the fixed "use the measured drawing" line
+  and is retried at the next counted visit (FR-023, ADR-020). Google
+  appears only as a possible later replacement after a requirements reopen
+  (ADR-022 (5)), never as a live fallback. DEC-039 is listed among the
+  governing records in the header.
+- **Q-169 conflicts with approved requirements v022. A small Gate 2 reopen
+  is needed before it is used.** v022 does not leave the picture
+  set-aside's release to the design. It lists when the set-aside is
+  released and promises that every farmer holding a step 1 result gets his
+  pictures from it. Q-169 adds a release at 7 days and lets a late
+  confirmer go without pictures, so these approved items would change:
+  - **BR-011** statement: "that amount is set aside for its pictures, so
+    every farmer who holds a step 1 result can get his pictures within the
+    budget".
+  - **FR-025** statement: the release list ("released when step 2 is shown
+    with all its pictures or the plan is deleted ... and a step 1 start
+    that produces no shown result releases it at once"), "when the farmer
+    confirms, his pictures are paid from it, so they are made even while
+    new plans are paused", and the farmer's pause message "until the next
+    month (East Africa Time)", which is untrue under v022 too when
+    set-asides fill the pot (F-056), and under Q-169 when the pause ends
+    within the month or runs up to 7 days into the next. Its
+    acceptance-oracle ("a confirmed plan's pictures are made from its
+    set-aside amount") changes with it.
+  - **NFR-007** response ("confirmed plans still get their pictures") and
+    measure ("0 confirmed plans refused their first step 2 pictures for
+    the budget"): a plan confirmed after 7 days can be refused for the
+    budget.
+  - **VER-037** method ("confirm waiting plans while new plans are paused
+    and check their pictures are made from their set-aside amounts"),
+    which needs a 7-day case.
+  - **RISK-020** statement ("stop all new plans for the rest of the
+    month"): under Q-169 a set-aside-filled pause lasts at most about 7
+    days and can run into the next month, and only a cost-filled pause
+    runs to the month end.
+  - The **"Picture budget reached"** edge case in "What happens when ..."
+    ("new plans pause with the polite message until the next month, while
+    farmers who hold a step 1 result still get their pictures from the
+    amount set aside").
+  - Possibly FR-023, where it ties a missing picture's retry to "the
+    plan's picture set-aside", only to say a late confirmer with no room
+    gets the fixed line.
+  Two readings for komy in the same reopen: the 7 days count from the
+  plan's start even while a harm pause holds the step 1 result (Q-169's
+  words), and "the budget then has room" is judged once, at the first step
+  2 admission. **Until the reopen is approved, the design builds the
+  approved v022 rule** (the setting stays "never") and the longer pause it
+  causes is named as RISK-225 for komy's acceptance. The lead could join
+  this reopen with the Q-165 (a) one (Q-168). If the reopen is approved
+  before design approval, RISK-225's wording shrinks to the 7-day bound;
+  if not, komy accepts RISK-225 as written.
 - **Lapsed with DEC-031:** v009's ADR-016 (rewritten here under the same
   id for FR-009's new checks), RISK-215 and VER-212 (not carried; komy's
   acceptance of RISK-215 has nothing left to cover).
@@ -985,7 +1171,13 @@ answered by komy and recorded in MANIFEST.md as Q-164 to Q-167:
   VER-005 and VER-032. **Until the reopen is approved, the design builds
   the approved v022 form** ("In a bad case" only when the bad case alone
   dips; dip sentence first). Q-165 (a) then becomes a wording-list change
-  with no code change (ADR-017 (8), ADR-023).
+  with no code change (ADR-017 (8), ADR-023). **Guard (design-010
+  F-062):** the Q-165 (a) entries are marked in the wording list as waiting
+  for this reopen; komy's fingerprint approval alone cannot put them live,
+  because production startup refuses a wording list holding a marked entry
+  unless its approval record names the approved requirements version that
+  contains the reopen (ADR-023 (6), ADR-014). VER-214 (2)'s Q-165 (a)
+  branch is a dormant build test until then.
 - **Q-165 (b) fits v022 without a reopen.** v022 gives "At about month X
   you will need about KES A to B for new chicks and feed." as "proposed
   English wording ... final words with the translator and the lawyer",
@@ -997,9 +1189,15 @@ answered by komy and recorded in MANIFEST.md as Q-164 to Q-167:
   the approved ready-to-lay gap fixture. Q-166 makes LP-P10's "about 5" and
   "most" precise without changing them. Q-167 covers labels inside AI
   pictures, which v022 does not fix.
-- **Freeze blocker found by `pex.sh trace I-002 --stage design`, and how
-  it was cleared.** The design's own nodes (03, 04, 05, the ADRs) raise no
-  trace error. But four decided records this design cited carried
+- **Trace check, pass 011.** `pex.sh trace I-002 --stage design` was run
+  after this rework. It reports 17 problems, none in 03, 04, 05 or the
+  ADRs: 7 in the stale `06-delivery-map.md` and `07-execution-handoff.md`
+  drafts (RISK-215, VER-212), and 10 in superseded decision records that
+  this design does not cite (lapsed RISK-215, `LP-P` labels in `Links:`).
+  The design's own nodes, including the new RISK-225, raise none.
+- **Freeze blocker found by `pex.sh trace I-002 --stage design` in pass
+  010, and how it was cleared.** The design's own nodes (03, 04, 05, the
+  ADRs) raise no trace error. But four decided records this design cited carried
   launch-precondition labels (`LP-P4`, `LP-P6`, `LP-P8`, `LP-P9`) in their
   `Links:` field, which the trace check rejects as invalid ids, and
   `pex.sh freeze` snapshots every cited record and runs the trace. The
@@ -1018,12 +1216,33 @@ answered by komy and recorded in MANIFEST.md as Q-164 to Q-167:
   any command naming `.discovery` other than `pex.sh`; `pex.sh trace` was
   the available check.
 
+## Review design-010 findings
+Each finding of review design-010 (on design v010), by number, with where
+it is resolved. No finding is disputed.
+
+| Finding | Resolution | Where |
+| --- | --- | --- |
+| F-053 (medium) launch time could move later after a restore | The launch time is held in the platform database, the planner database's launch record (never backed up, so never rolled back) and, from the first release after launch (within 7 days, alerted daily until done), the status record; the gate uses the earliest; production never writes a new one while any copy exists and copies the earliest back; startup refuses a mismatch with the record. The one remaining path (platform restored to before launch and planner database lost, both before that release) is named in RISK-222 | ADR-014, ADR-021 (2), ADR-002; "Deployment"; "Rollback" step (6); RISK-222; VER-217 (6), (7) |
+| F-054 (medium) cleared key gave the stand-in in production | Gate split: *stand-in* only off production; production has *no key*, acting like *stopped* for new plans (no set-aside, "no pictures", fixed line, no request); plans holding set-asides keep them and retry once the key is back; startup refuses the stand-in switch in production | ADR-021 (4), ADR-019, ADR-022 (3); flow 12; "Money rules"; "Rollback"; ownership row; VER-213 (2); VER-217 (8) |
+| F-055 (medium) money needed could leave out the birds bought | Money needed is every outflow from day 0 up to and including each type's first sales: setup, the day-0 purchase of birds or chicks, and daily running costs; the purchase counts when first sales are on day 0; no income netted; restocks excluded | ADR-017 (14); VER-214 (6) |
+| F-056 (medium) picture-pot pause longer than RISK-020 says | Real duration and cause stated (up to about a month, across the month change, under v022); new RISK-225 for komy's acceptance; komy's page shows open picture set-asides and the date the oldest is released; Q-169 built as a dormant setting with its requirements conflict flagged | ADR-019; "Money rules"; "Capacity"; flows 7, 8; 05 failure modes, abuse cases, RISK-020 row, RISK-225; VER-220; "Notes for the lead" |
+| F-057 (low) "same transaction" across two databases | Order fixed: under the plan-row lock, admit in the platform database first, then mark wanted; a lost "wanted" write is repaired by the loop's minute check and the next counted visit; wording corrected | ADR-020 (2); flows 3, 4, 11; sequence diagram; failure table; consistency model; VER-216 (6) |
+| F-058 (low) part names could reveal water, power or warmth | Part-name lists fixed per bird type and standard house design, never from water, power, warmth, ground, flock-start or experience answers; picture 1 shows only places every plan has | ADR-022 (2), ADR-020 (4); VER-216 (5) |
+| F-059 (low) first real sending not recorded | Production records it once in both databases, the next release copies it into the status record; komy's page shows it with the launch time and the record's fingerprint | ADR-021 (8); flow 8; VER-217 (9) |
+| F-060 (low) NFR-002 measured differently and needed a tap | The Confirm request waits up to 110 seconds after the press for its pictures, keeping its planner slot; NFR-002 measured as pages sent with all pictures within 120 seconds | ADR-020 (5), (6), ADR-006; flow 4; "Observability"; "Capacity"; RISK-203; VER-216 (7), VER-202 |
+| F-061 (low) hung loop not restarted, call slots without expiry | Failure row corrected; a hung loop is replaced by a new generation after 2 minutes, komy's worker restart as last resort after the 10-minute alert; call slots are leases expiring after 5 minutes and freed on worker start | ADR-020 (1); flow 11; failure table; RISK-216; VER-216 (2) |
+| F-062 (low) guard for Q-165 (a) and stale text | Wording entries waiting for a reopen are marked and refused at startup unless the approval names the reopened requirements version (same guard for Q-169); VER-214 (2)'s branch marked dormant; DEC-039 shown as decided and listed in the header | ADR-023 (6), ADR-017 (8), ADR-014; "Notes for the lead"; VER-214 (2) |
+
 ## Readiness for design review
 Every approved requirement has a design answer and a check; the six Gate 4
 observations from requirements-021 are answered; every decided Gate 3
-record has its ADR; the four questions it raised are answered (Q-164 to
-Q-167). The `LP-P` blocker is cleared by DEC-035 to DEC-038. One open point
-is for the lead: Q-165 (a) needs a small Gate 2 reopen before its wording
-is used. The design builds the approved v022 form meanwhile, so the reopen
-does not block the design freeze. Ready to freeze for architecture review
-once the lead's structural check passes.
+record, DEC-039 included, has its ADR; the questions raised are answered
+(Q-164 to Q-167, Q-169); every finding of design-010 has a resolution
+above. Two open points are for the lead, and neither blocks the freeze,
+because the design builds the approved v022 rules until they are
+approved: Q-165 (a) and Q-169 each need a small Gate 2 reopen. Before
+design approval komy, as risk-owner, must accept the design risks,
+including those whose wording changed in this pass (listed in `05`
+"Requirement risks after design" and the RISK nodes) and the new RISK-225.
+Ready to freeze for architecture review once the lead's structural check
+passes.

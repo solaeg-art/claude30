@@ -514,7 +514,7 @@ Verification: VER-037, VER-216
 Statement: Three medium pictures cost about KES 16.8 at the money settings' higher price and KES 130 a dollar; above about KES 155 a dollar, or if OpenAI raises its price or the size or quality is changed, the third picture no longer fits the KES 20 set-aside and farmers get 2 pictures with the failed-picture line.
 Likelihood: low
 Impact: low
-Treatment: reduce: each picture is checked against the set-aside's rest before it starts, so the budget is never passed; "did not fit" is counted on komy's page; komy can raise the per-plan limit and the budget by a small release (DEC-020 is reversible); the lower published price may halve the cost (SRC-065 Q2)
+Treatment: reduce: each picture is checked against the set-aside's rest before it starts, so the budget is never passed; "did not fit" is counted on komy's page; komy can raise the per-plan limit and the budget by a small release (DEC-040 keeps the budget a setting changed by a small release); the lower published price may halve the cost (SRC-065 Q2)
 Acceptance-owner: risk-owner
 Residual: yes
 
@@ -602,7 +602,7 @@ Verification: VER-220, VER-024
 Statement: A Confirm pressed during a harm pause counts when pressed and keeps the plan's Claude and picture set-asides past day 7 (Q-171). Because step 2 is made in the farmer's own page request (DEC-012), a kept plan's step 2 is made only at his next counted visit after the resume; if he never comes back, nothing draws on or releases the kept set-asides until the plan is deleted, 30 days after that press. Real farmers rarely do this, but a script that knows of a pause can press Confirm on every plan it started in the 7 days before it (about 420 at the full daily limit, more than the picture pot's 300 set-asides), and so hold part or all of the picture pot, and some of the Claude cap, for up to about a month after the pause, pausing new plans for that long. Only a harm pause, which komy records and which is rare, opens this path.
 Likelihood: low
 Impact: medium
-Treatment: reduce: no plan can start during a harm pause, so the number of plans that can be kept this way is bounded by the starts of the 7 days before it and the daily limits; komy's page shows kept set-asides not yet drawn on and the pause-days warning; komy may raise the budget by a small release (a sponsor choice under DEC-020) or, for a clear attack, switch the planner off; any change to when kept money is released (for example 7 days after the resume when step 2 has not been made) is a requirements change through the lead, not the design's choice
+Treatment: reduce: no plan can start during a harm pause, so the number of plans that can be kept this way is bounded by the starts of the 7 days before it and the daily limits; komy's page shows kept set-asides not yet drawn on and the pause-days warning; DEC-040's Option C (KES 10,000) leaves about KES 1,600 free under the largest such hold where Option A (KES 6,000) leaves none; komy may raise the budget by a small release (a sponsor choice under DEC-040) or, for a clear attack, switch the planner off; any change to when kept money is released (for example 7 days after the resume when step 2 has not been made) is a requirements change through the lead, not the design's choice
 Acceptance-owner: risk-owner
 Residual: yes
 

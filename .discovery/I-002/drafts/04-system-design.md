@@ -24,8 +24,9 @@
 > SRC-066: SPIKE-009 pictures). Decided records that govern this design:
 > DEC-002, DEC-003, DEC-007, DEC-008, DEC-010, DEC-011, DEC-012, DEC-014,
 > DEC-015, DEC-016, DEC-017 (earlier, still valid) and DEC-035 (OpenAI
-> gpt-image), DEC-020 (picture budget about KES 6,000 a month, KES 20 per
-> plan), DEC-036 (privacy steps 1 month after the start), DEC-022 (one
+> gpt-image), DEC-040 (the picture budget re-sized for the 7-day release,
+> KES 20 per plan; proposed in this pass and not yet decided: worked
+> figures here use KES 6,000, its Option A), DEC-036 (privacy steps 1 month after the start), DEC-022 (one
 > month-by-month money count), DEC-024 (site plan and 3D-style house view
 > drawn by the planner), DEC-025 (keep the privacy plumbing, rewrite the
 > rest), DEC-037 (tables as files with a chat refresh), DEC-031 (plain form
@@ -41,7 +42,9 @@
 > snapshots every record it cites. komy's answers Q-164 to Q-167 are used
 > as recorded in MANIFEST.md; Q-165 (a) and Q-169 to Q-173 as written into
 > requirements v025. The Gate 3 check against v025 found no decided record
-> affected (`03-options.md`, "Gate 3 check against requirements v025").
+> made wrong, but the picture budget's sizing rested on the removed rule, so
+> it is put to komy again as DEC-040 (`03-options.md`, "Gate 3 check
+> against requirements v025").
 > This design fills no human decision.
 >
 > **Repository.** The execution repository read with `git show` and `git
@@ -69,7 +72,7 @@
 > (DEC-037). *The money count* is the month-by-month count (DEC-022, ADR-017).
 > *The check* is the AI text check (DEC-007, ADR-004). *Claude pot* and
 > *picture pot* are the two money limits: the KES 25,000 Claude cap and the
-> KES 6,000 picture budget. A *hold* is the most a request can cost, taken
+> monthly picture budget (DEC-040; KES 6,000 in the worked figures). A *hold* is the most a request can cost, taken
 > before it starts; a *set-aside* is money kept for a plan's later step 2
 > text or pictures. *Status record* is the picture company's interim status
 > (DEC-038, ADR-021). *The wording list* is komy's two-language list of
@@ -107,8 +110,8 @@ pictures are made by the background worker so the farmer's page never
 waits for them; they are kept with his plan, shown from your website (his
 phone never talks to OpenAI) and deleted with the plan.
 
-Money: Claude stays inside KES 25,000 a month and pictures inside about KES
-6,000 a month, each kept exact the same way: every new plan keeps back the
+Money: Claude stays inside KES 25,000 a month and pictures inside the
+picture budget you set (about KES 6,000 a month today), each kept exact the same way: every new plan keeps back the
 most its step 2 text and its pictures can cost, so a farmer who says yes
 within 7 days of starting always gets step 2 and its pictures. As you
 approved (Q-169 to Q-173): money kept back for a farmer who has not said
@@ -139,8 +142,14 @@ test copies.
 You answered the four questions this design raised (Q-164 to Q-167) and
 approved the small reopen of the requirements (v025), so the "money comes
 back" sentence now gives the months first and names the one case that
-dips, and the 7-day rules above are built as approved. None of your
-earlier decisions needed changing. Each risk the design adds is listed in
+dips, and the 7-day rules above are built as approved. One earlier
+choice is worth a fresh look: you set the picture budget when unconfirmed
+money was kept up to a month, and now it is freed after 7 days, so the
+same amount covers about four times the starts. DEC-040 asks you to keep
+KES 6,000, lower it to KES 3,000, or raise it to KES 10,000 so that
+abandoned plans can never be what stops new plans (the designer's
+recommendation); what you really spend is about KES 340 a month in every
+case. Each risk the design adds is listed in
 `05-data-and-risk.md`; you decide, as risk-owner, whether to accept what is
 left. The picture-pot risk this design added last time (RISK-225, a pause
 of about a month) is gone: your 7-day rule removed its cause.
@@ -149,7 +158,7 @@ of about a month) is gone: your 7-day rule removed its cause.
 | Input | Where it lands |
 | --- | --- |
 | DEC-035 OpenAI gpt-image (SRC-066: about USD 0.04 a medium picture, about 33 s, labels spelled right, 37 of 40 placed right) | ADR-022; "Integrations and public contracts" (picture request); "Capacity"; RISK-216, RISK-218 |
-| DEC-020 about 300 starts a month: KES 6,000 a month, KES 20 a plan | ADR-019; "Money rules"; "Capacity"; RISK-217 |
+| DEC-040 (proposed) picture budget re-sized for the 7-day release: A KES 6,000, B KES 3,000, C KES 10,000, KES 20 a plan in each; figures here use A until it is decided | ADR-019; "Money rules"; "Capacity"; RISK-217, RISK-020, RISK-226 |
 | DEC-036 1 month after the start | ADR-021; flow 12; VER-217 |
 | DEC-022 one month-by-month count | ADR-017; "Money rules"; flows 2 and 4; VER-214, VER-215 |
 | DEC-024 site plan and 3D-style view drawn by the planner | ADR-011; flow 4; SPIKE-010; VER-034 |
@@ -459,8 +468,10 @@ its ledger entries, never on its state:
   the month change. Both pots show the same pause message, which names no
   end date.
 
-**Picture pot (DEC-020, ADR-019).** The month row also holds the recorded
-picture cost in KES and the picture budget, KES 6,000. Picture set-asides
+**Picture pot (DEC-040, ADR-019).** The month row also holds the recorded
+picture cost in KES and the picture budget, a production setting whose
+amount komy sets in DEC-040 (KES 6,000 in the worked figures below, its
+Option A; KES 3,000 or KES 10,000 under B or C). Picture set-asides
 and holds are ledger entries in KES (not dollars), so the budget, the
 per-plan limit and the recorded cost are all in the unit komy set; each
 picture's most-cost is converted from dollars at komy's current rate when
@@ -469,7 +480,7 @@ its hold is taken. Rules:
   (ADR-021 (4)) says *no key*, *not yet allowed* or *stopped*, no picture
   check is made and nothing is set aside; the plan is marked "no pictures"
   for good. Otherwise (*allowed* in production, *stand-in* off it): recorded picture KES + open picture
-  amounts + KES 20 within KES 6,000, else the shared pause message and no
+  amounts + KES 20 within the budget, else the shared pause message and no
   request of any kind; on success a KES 20 picture set-aside is written
   with the plan's release time.
 - **First pictures and retries.** A picture request starts only if its
@@ -923,12 +934,16 @@ baseline (A-002). Upper bound from FR-018: 60 new step 1 plans a day, about
   pauses to the month end. Recovery and response: the 7-day releases
   themselves; the pause-days warning on komy's page; komy raising the
   budget or lowering the per-plan limit by a small release (a sponsor
-  choice under DEC-020), or switching the planner off during a clear
-  attack (ADR-014). Because DEC-020 sized 300 set-asides for about a month
-  of starts held up to 31 days, the same KES 6,000 now covers about four
-  times the starts it was sized for; komy may lower it later by a small
-  release once counts exist (a sponsor choice, not needed for this
-  design).
+  choice under DEC-040), or switching the planner off during a clear
+  attack (ADR-014). The figures above are DEC-040 Option A. Under Option B
+  (KES 3,000, 150 set-asides) a script fills it in about 2 and a half days
+  and keeps starts to about 21 a day, and about 178 plans' pictures fill it
+  by cost. Under Option C (KES 10,000, 500 set-asides) unconfirmed starts
+  cannot fill it, because any 7 days hold at most about 480 starts under
+  the daily limit, so only pictures made (about 595 plans' worth) or a
+  RISK-226 hold together with a busy month can pause new plans. The
+  free-room warning is 30 starts' worth in each case (KES 600, 300 or
+  1,000).
 - **Time (NFR-002).** Step 1 and step 2 texts: 90-second budget each,
   95 per cent within 60 seconds to be confirmed by SPIKE-011. Pictures:
   the loop picks up within 3 seconds; a plan's 3 pictures run at once,
@@ -1066,7 +1081,8 @@ VER-028. The building team owns code, tests, table files and records as
 komy dictates them, the NFR-006 set, runbooks and releases. Specialists:
 translator (LP-P3), Kenyan lawyer (LP-P4, LP-P7, LP-P8 view, the picture
 exception), later the vet and the fundi (LC-1, LC-2). Cost owner: sponsor,
-at most KES 25,000 a month for Claude and KES 6,000 for pictures, plus the
+at most KES 25,000 a month for Claude and the picture budget komy sets in
+DEC-040 (KES 3,000, 6,000 or 10,000), plus the
 planner database server.
 
 | Production step | Needs | Performed by | Response |
@@ -1075,7 +1091,7 @@ planner database server.
 | Clear the OpenAI key to stop pictures (gate *no key*: fixed line, no set-aside for new plans, never the stand-in) | Environment setting | komy, guided | same day |
 | Release copying the launch time into the status record (whole seconds UTC, exactly as komy's page shows it) | Planning team session, release | building team prepares; komy approves and puts live | within 7 days of launch |
 | Corrected release after a launch-time refusal | Planning team session, release | building team prepares; komy approves and puts live | same day |
-| A pot paused new plans on 3 or more of the last 7 days (page warning) | komy's page; counts | komy reads whether set-asides or recorded cost fill it and how many starts are unconfirmed; if it looks like misuse, he may switch the planner off for the day or raise the budget by a release (sponsor, DEC-020); if it is real demand, he raises the budget; the 7-day rule itself is a requirement and changes only by a requirements reopen | same day |
+| A pot paused new plans on 3 or more of the last 7 days (page warning) | komy's page; counts | komy reads whether set-asides or recorded cost fill it and how many starts are unconfirmed; if it looks like misuse, he may switch the planner off for the day or raise the budget by a release (sponsor, DEC-040); if it is real demand, he raises the budget; the 7-day rule itself is a requirement and changes only by a requirements reopen | same day |
 | Recreate an empty planner database | Host console | komy, guided | same day |
 | Platform restore planner steps | Console, both providers' usage pages, back office | komy, guided | same day |
 | Quarterly price refresh, or a replacement during a harm pause | Claude app session, approval, release | building team prepares; komy approves and puts live | within the quarter; same day as approval |
@@ -1143,7 +1159,7 @@ conversion re-approved as a new version.
 ## Delegated to implementation
 Delegated by komy as architect through DEC-002, DEC-012, DEC-022, DEC-024,
 DEC-025, DEC-031, DEC-032 and DEC-033, as product-owner through DEC-037, and
-as sponsor through DEC-017 and DEC-020, to the building team, within the
+as sponsor through DEC-017 (and DEC-040 once decided), to the building team, within the
 ADRs:
 - Module, model, field, template and URL-name details; migration layout.
 - The search method for the same-share cut and the land layout code, as
@@ -1172,7 +1188,9 @@ ADRs:
 - Back-office labels; farmer-facing words come from the wording list.
 
 ## Questions for komy
-No question is open for this design and this pass proposes none. The four
+No question is open for this design and this pass proposes none; one
+decision is proposed for komy as sponsor, DEC-040 (the picture budget's
+amount under the 7-day release). The four
 questions it raised are answered by komy and recorded in MANIFEST.md as
 Q-164 to Q-167; the review's budget question and the reopen's questions
 are answered as Q-169 to Q-173 and written into requirements v025:
@@ -1225,8 +1243,8 @@ are answered as Q-169 to Q-173 and written into requirements v025:
   before Claude's step 2 text, so they are usually ready when the step 2
   page appears; pictures made for a plan whose step 2 text then fails stay
   with the plan for the next attempt. (4) The picture pot is kept in KES,
-  the Claude pot in dollars (DEC-017 Record 2), because DEC-020 set the
-  picture amounts in KES. (5) Walled sections: every type gets its own
+  the Claude pot in dollars (DEC-017 Record 2), because komy set the
+  picture amounts in KES (DEC-040 keeps them in KES). (5) Walled sections: every type gets its own
   house in this design (allowed by Q-137, "house or section"); walled
   sections need sourced values for shared walls and are not planned.
 - **Backup picture company: DEC-039 is decided, Option A (no backup).**
@@ -1265,11 +1283,16 @@ are answered as Q-169 to Q-173 and written into requirements v025:
     (ADR-023 (6)).
   - VER-220 now tests the design's release mechanics rather than a
     dormant setting.
-- **Gate 3 check.** No decided record is affected by v025 (`03-options.md`,
-  "Gate 3 check against requirements v025"). DEC-020's recorded
-  consequences ("set aside per start for up to 31 days") now overstate how
-  long unconfirmed money is held, in komy's favour; its amounts stand.
-  DEC-017's fixed list does not name the 7-day release; its choice of one
+- **Gate 3 check and DEC-040.** No decided option is made wrong by v025
+  (`03-options.md`, "Gate 3 check against requirements v025"), but the
+  picture budget was sized for set-asides held up to 31 days, so DEC-040
+  (sponsor, proposed in this pass) puts the amount to komy again: A keep
+  KES 6,000, B KES 3,000, C KES 10,000 (sized so unconfirmed starts can
+  never fill the pot), or defer; the designer recommends C. It supersedes
+  the first picture-budget record, which this design no longer cites. The
+  design's worked figures use Option A until DEC-040 is decided; B or C
+  change only the budget setting, the free-room warning, the OpenAI usage
+  limit and the "Capacity" figures, with no ADR change. DEC-017's fixed list does not name the 7-day release; its choice of one
   ledger is unchanged, and the requirements govern the release list.
 - **A requirements consequence the design cannot remove** (v025 reading 62,
   for the lead): a farmer whose shown step 1 carries the "figure since
@@ -1354,8 +1377,10 @@ it is resolved in this pass. No finding is disputed.
 ## Readiness for design review
 Every approved requirement has a design answer and a check; the six Gate 4
 observations from requirements-021 are answered; every decided Gate 3
-record, DEC-039 included, has its ADR, and the Gate 3 check against v025
-found none affected; the questions raised are answered (Q-164 to Q-167,
+record, DEC-039 included, has its ADR; the Gate 3 check against v025
+proposes DEC-040 (picture budget re-sizing, sponsor), which komy must
+decide before design approval and whose options change only settings and
+"Capacity" figures, not the ADRs; the questions raised are answered (Q-164 to Q-167,
 Q-169 to Q-173); every finding of design-010 and design-011 has a
 resolution above; the design is built against approved requirements v025
 with nothing held back for a reopen. Before design approval komy, as

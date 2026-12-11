@@ -150,6 +150,25 @@ claim. None sends anything real to any outside company.
 Q-169 (sponsor, answered by komy): release the picture set-aside of a plan
 not confirmed within 7 days; a farmer who confirms later gets pictures only
 if the picture budget then has room. It refines how DEC-020's amounts are
-held, not the amounts, so DEC-020 stands. It changes approved requirement
-rules, so the design builds it as a setting kept off until a small Gate 2
-reopen (04 "Notes for the lead").
+held, not the amounts, so DEC-020 stands. komy approved it in the Gate 2
+reopen that produced requirements v025.
+
+## Gate 3 check against requirements v025 (Gate 4 pass 012)
+Requirements v025 (sha256:a7949f3b085e50c90341bfcee1a9cb0fd70f5c0de887cc0be408367abaacb18e,
+`baselines/requirements/v025/`, approved by komy 2026-12-11) reopened v022
+for Q-165 (a), Q-169 to Q-173 and the Q-165 (b) wording. Everything else is
+v022 word for word. Each decided direction record these answers touch was
+read against the change. **None is affected; no new proposal is needed.**
+
+| Record | What v025 changes near it | Judgement |
+| --- | --- | --- |
+| DEC-017 (Claude cap ledger, Option A) | The step 2 set-aside of a plan not confirmed within 7 days is released (Q-172); a Confirm during a harm pause keeps it (Q-171); a held step 1 result keeps it until 7 days after the resume (Q-173); a late confirmer gets a room check at each press | Not affected. DEC-017 chose *where* holds and set-asides are recorded (one ledger in the platform database, under the month-row lock) against keeping them with each plan. The new rules add a release time to each set-aside and new moments to release or keep it. Under Option A they are one more field on the ledger entry and one more step inside the same locked transaction, which keeps the cap exact at every moment; under Option B they would add a third cross-database update and make the recount harder. So the new rules strengthen the reason for Option A rather than weaken it. The record's "fixed in both options" list names the releases v012 knew; the requirements, not the decision, govern that list, and ADR-007 states the v025 list |
+| DEC-020 (picture budget, Option B: KES 6,000 a month, KES 20 a plan) | Unconfirmed picture set-asides last at most 7 days, not up to 31 (Q-169, Q-170) | Not affected. The decided amounts stand and are implementable unchanged. The option sizing assumed set-asides held up to 31 days, so "about 300 starts a month" now means about 300 starts in any 7 days (about 43 a day against the daily limit of 60): the change makes the chosen budget more generous, never less, and shortens every pause it can cause (RISK-020). The record's own reversibility (a small release) covers any re-sizing komy may want once counts exist; that would be a new sponsor choice, not a correction |
+| DEC-032 (the worker makes pictures) | Pictures of a plan confirmed during a harm pause are made after the resume; a late confirmer may get none | Not affected: who makes and keeps pictures is unchanged |
+| DEC-033 (the planner writes every number) | The payback line puts the back-to-stay months first and names the one dipping case (Q-165 (a)); the restock deadline wording (Q-165 (b)) | Not affected: both are planner-laid fixed lines with slots, exactly the Option A pattern; Claude writes none of them |
+| DEC-015 (daily limits), DEC-035, DEC-036, DEC-038, DEC-039, DEC-022, DEC-024, DEC-025, DEC-031, DEC-037 | Nothing in their subject | Not affected |
+
+Two points for the lead, not decisions: DEC-020's recorded consequences
+say "set aside per start for up to 31 days", which v025 shortens to 7 days
+for unconfirmed plans (in the sponsor's favour); and DEC-017's fixed list
+does not name the 7-day release. Neither changes the decided option.

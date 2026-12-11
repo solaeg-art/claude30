@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: handoff-approval
-Current-owner: human:komy (product-owner)
+Status: slicing
+Current-owner: delivery-slicer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: review readiness-031 READY WITH ACCEPTED RISKS on handoff v035 sha256:9bf52e5a03043d22b1b80258d8889a65c337416276050b8fb5e1fe911c200deb → next: human:komy (product-owner)
+Latest-handoff: gate 5 reopened by komy: Q-176: komy declined handoff v035 as written, the new planner goes on the hosted test copy as soon as SLICE-009 is built and checked without waiting for the I-001 day-8 sitting, code joins main as each task passes, the current I-001 8-day test is stopped and restarts after the deploy, one guided sitting; invalidated: delivery/v008 handoff/v032 → next: delivery-slicer
 
 ## Profile
 Profile: sensitive
@@ -142,8 +142,8 @@ Current-handoff: v032
 | handoff/v033 | handoff | v033 | sha256:6b7d2e63a48899552bf63a7a6aac6bc20c87753211cd4924f89e5bef1aac25bc | withdrawn |
 | handoff/v034 | handoff | v034 | sha256:f3b481dc5501f9ecaad5dd086b4f8a9d32c42a683766abaf1777b1098186a578 | withdrawn |
 | design/v015 | design | v015 | sha256:cddb973923350431642542fd85db554e47b63685770f1c9f141c3b511b40c9bd | approved |
-| delivery/v008 | delivery | v008 | sha256:38d7dad6c53f95a78d85bda1e334d66b99005f5c06da4ad41b6076143bb0e8b2 | approved |
-| handoff/v035 | handoff | v035 | sha256:9bf52e5a03043d22b1b80258d8889a65c337416276050b8fb5e1fe911c200deb | candidate |
+| delivery/v008 | delivery | v008 | sha256:38d7dad6c53f95a78d85bda1e334d66b99005f5c06da4ad41b6076143bb0e8b2 | invalidated |
+| handoff/v035 | handoff | v035 | sha256:9bf52e5a03043d22b1b80258d8889a65c337416276050b8fb5e1fe911c200deb | withdrawn |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -366,6 +366,7 @@ Current-handoff: v032
 | Q-173 | blocking | 2 | Review F-083: does a held step 1 result (farmer cannot press Confirm during a harm pause) lose its set-asides at day 7? | sponsor | business-analyst | requirements approval | answered | Keep their money (Recommended): a held step 1 result keeps both set-asides until the harm pause ends plus 7 days | komy; user-turn:2026-12-11/Held farmer: Keep their money (Recommended) |
 | Q-174 | blocking | 4 | Design review F-069: a Confirm kept during a harm pause, when the farmer's step 1 used a table version komy's finding names and must be remade, does the Confirm carry over the remake or must the farmer confirm again? | product-owner | system-designer | before design approval | answered | Confirm again (Recommended): remake step 1 first, the farmer sees the corrected figures and confirms again, the kept money stays reserved for 7 days after the pause ends then is released if not confirmed | komy; user-turn:2026-12-11/Kept Confirm: Confirm again (Recommended) |
 | Q-175 | non-blocking | 5 | Delivery v007 questions: slice order, joining code during the I-001 test week, when to set up paid test accounts, restore-guide design addition and the not-already-withdrawn tidy-up | product-owner | delivery-slicer | delivery approval | answered | Plan: Approve, doable (Recommended), drawing sample starts SLICE-010. Joining code: Join after day 8 (Recommended). Accounts: Just before needed (Recommended). Housekeeping: Yes to both (Recommended), small design addition for the restore guide before the SLICE-011 packet and the not-already-withdrawn tidy-up with an extra VER-220 test in SLICE-014 | komy; user-turn:2026-12-11/Plan: Approve, doable (Recommended). Joining code: Join after day 8. Accounts: Just before needed. Housekeeping: Yes to both |
+| Q-176 | blocking | 5 | Handoff v035 approval: change the guided sitting so the new planner goes on the test copy without waiting for the I-001 day-8 sitting? | product-owner | delivery-slicer | handoff approval | answered | install the planner and dont wait for 8 days. Confirmed: Yes, planner first: stop the current I-001 8-day test (day 0 2026-12-11), join code to main as each task passes, deploy SLICE-009 to the hosted test copy as soon as it is built and checked, then a new I-001 8-day test including the new planner. Sitting: One sitting. Earlier at the same approval: sponsor allows the listed test changes, planner stays on after the sitting | komy; user-turn:2026-12-11/install the planner and dont wait for 8 days. Don't wait: Yes, planner first. Sitting: One sitting |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |
@@ -497,6 +498,7 @@ Coverage: delivery v008 sha256:38d7dad6c53f95a78d85bda1e334d66b99005f5c06da4ad41
 | 2026-12-11T15:15:42Z | 2 | FR-008,NFR-005,VER-008 | requirements/v022 design/v009 delivery/v006 handoff/v032 | record the full impact of Q-172 (7-day release for the Claude step 2 set-aside): the cap requirement, its measure and its check change with BR-006 | komy | user-turn:2026-12-11/Claude money: Yes, same 7 days (Recommended) |
 | 2026-12-11T17:17:26Z | 2 | FR-014,FR-025,FR-008,BR-006,BR-011,NFR-005,NFR-007,VER-024,VER-008,VER-037 | requirements/v025 design/v009 delivery/v006 handoff/v032 | small reopen for Q-174: a Confirm kept during a harm pause is withdrawn when komy's finding names a table version its step 1 used, the step 1 is remade first, the farmer confirms again, and the kept money is released 7 days after the pause ends if he has not (design review design-012 F-069) | komy | user-turn:2026-12-11/Reopen: Yes, reopen (Recommended) |
 | 2026-12-11T18:10:55Z | 4 | VER-219,RISK-223 | design/v014 delivery/v007 handoff/v032 | readiness-030 F-097: allow the one svg assertion in the kept link test to change, naming what it checked and the new test that covers it, because the new step 1 page has no drawing (drawing moves to SLICE-010), all other kept privacy tests stay byte-identical | komy | user-turn:2026-12-11/Link test: Allow that one line (Recommended) |
+| 2026-12-11T18:50:17Z | 5 | SLICE-009,TASK-024 | delivery/v008 handoff/v032 | Q-176: komy declined handoff v035 as written, the new planner goes on the hosted test copy as soon as SLICE-009 is built and checked without waiting for the I-001 day-8 sitting, code joins main as each task passes, the current I-001 8-day test is stopped and restarts after the deploy, one guided sitting | komy | user-turn:2026-12-11/install the planner and dont wait for 8 days. Don't wait: Yes, planner first |
 
 ## Execution handoff receipts
 | When | Key | Hash | Event | Detail |
@@ -788,3 +790,4 @@ Coverage: delivery v008 sha256:38d7dad6c53f95a78d85bda1e334d66b99005f5c06da4ad41
 | 2026-12-11T18:17:38Z | delivery-approval | slicing | delivery-slicer | delivery v008 approved by komy (product-owner,delivery-rep) against sha256:38d7dad6c53f95a78d85bda1e334d66b99005f5c06da4ad41b6076143bb0e8b2; draft the Now-slice handoff packet |
 | 2026-12-11T18:18:08Z | slicing | readiness-review | independent-challenger | handoff v035 frozen sha256:9bf52e5a03043d22b1b80258d8889a65c337416276050b8fb5e1fe911c200deb for SLICE-009 after readiness-030 rework, design v015, delivery v008 |
 | 2026-12-11T18:21:31Z | readiness-review | handoff-approval | human:komy (product-owner) | review readiness-031 READY WITH ACCEPTED RISKS on handoff v035 sha256:9bf52e5a03043d22b1b80258d8889a65c337416276050b8fb5e1fe911c200deb |
+| 2026-12-11T18:50:17Z | handoff-approval | slicing | delivery-slicer | gate 5 reopened by komy: Q-176: komy declined handoff v035 as written, the new planner goes on the hosted test copy as soon as SLICE-009 is built and checked without waiting for the I-001 day-8 sitting, code joins main as each task passes, the current I-001 8-day test is stopped and restarts after the deploy, one guided sitting; invalidated: delivery/v008 handoff/v032 |

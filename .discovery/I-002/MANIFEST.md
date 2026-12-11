@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: discovery
-Current-owner: business-analyst
+Status: requirements-review
+Current-owner: independent-challenger
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: gate 1 reopened by komy: komy planner rework: free entry of length, width and budget with honest advice instead of refusals, layers plus broilers plus kienyeji (replaces Q-006), mini business plan with costs, profit ranges, roadmap and rent vs build, labelled drawing plus an AI picture service with labels (changes CON-003), price ranges, and published sources plus an estimate-only warning for now instead of vet and fundi re-checks (replaces Q-030, Q-075); invalidated: requirements/v014 design/v009 delivery/v006 handoff/v032 → next: business-analyst
+Latest-handoff: requirements v016 frozen sha256:febb0653b976a6b754f16cdb66d86b51c5144419b55f4b48839ce50a6d9a35ac, trace ok 89 requirements all verified, no open blocking question → next: independent-challenger
 
 ## Profile
 Profile: sensitive
@@ -121,7 +121,8 @@ Current-handoff: v032
 | handoff/v030 | handoff | v030 | sha256:4f502264b734df7b52ea09660b5196dda161b8d6c753fabbb55270e5eef00092 | withdrawn |
 | handoff/v031 | handoff | v031 | sha256:649f7bff13ee37b459e8c2724c55de0ed105eb2d19ee8209eb8acaab92f8569d | invalidated |
 | handoff/v032 | handoff | v032 | sha256:97a233d54f506b7dc4e20307ddecd02f4dcaba1d611fbabed15ce32be836e6a2 | invalidated |
-| requirements/v015 | requirements | v015 | sha256:d9f0c27fb126861f2bd6db81f7e7999bb451d6b5e501fac5e6dc4f244299f9d9 | candidate |
+| requirements/v015 | requirements | v015 | sha256:d9f0c27fb126861f2bd6db81f7e7999bb451d6b5e501fac5e6dc4f244299f9d9 | withdrawn |
+| requirements/v016 | requirements | v016 | sha256:febb0653b976a6b754f16cdb66d86b51c5144419b55f4b48839ce50a6d9a35ac | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -625,3 +626,4 @@ Coverage: handoff v032 sha256:97a233d54f506b7dc4e20307ddecd02f4dcaba1d611fbabed1
 | 2026-12-10T15:16:17Z | readiness-review | handoff-approval | human:komy (product-owner) | readiness-029 READY WITH ACCEPTED RISKS on v032: F-094 to F-096 low (release unknown on komy's page, wait for the first pass before AC2, two line citations), carried to the TASK-016 guide, accepted by komy with this approval — komy: "Approve (Recommended)" [user-turn:2026-12-10-approve-i002-v032] |
 | 2026-12-10T15:16:21Z | handoff-approval | ready-with-accepted-risks | lead | handoff v032 approved by komy (product-owner,risk-owner,data-owner) against sha256:97a233d54f506b7dc4e20307ddecd02f4dcaba1d611fbabed15ce32be836e6a2 |
 | 2026-12-11T07:57:47Z | ready-with-accepted-risks | discovery | business-analyst | gate 1 reopened by komy: komy planner rework: free entry of length, width and budget with honest advice instead of refusals, layers plus broilers plus kienyeji (replaces Q-006), mini business plan with costs, profit ranges, roadmap and rent vs build, labelled drawing plus an AI picture service with labels (changes CON-003), price ranges, and published sources plus an estimate-only warning for now instead of vet and fundi re-checks (replaces Q-030, Q-075); invalidated: requirements/v014 design/v009 delivery/v006 handoff/v032 |
+| 2026-12-11T09:32:58Z | discovery | requirements-review | independent-challenger | requirements v016 frozen sha256:febb0653b976a6b754f16cdb66d86b51c5144419b55f4b48839ce50a6d9a35ac, trace ok 89 requirements all verified, no open blocking question |

@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: requirements-review
-Current-owner: independent-challenger
+Status: requirements-rework
+Current-owner: business-analyst
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: requirements v018 frozen sha256:0e4aa49f19fad11fd8117aaf61ed100e950fb3bca4317da1cdd23dca697e13b3 after review 016 rework, no open question → next: independent-challenger
+Latest-handoff: review requirements-017 CHANGES_REQUESTED on v018: F-073 medium, F-074 to F-076 low → next: business-analyst
 
 ## Profile
 Profile: sensitive
@@ -649,3 +649,4 @@ Coverage: handoff v032 sha256:97a233d54f506b7dc4e20307ddecd02f4dcaba1d611fbabed1
 | 2026-12-11T10:18:50Z | requirements-rework | requirements-review | independent-challenger | requirements v017 frozen sha256:2f59ae4983869be1596ce7f0ce686c617befa0d878082047646d9d71410801dd after review 015 rework, Q-148 to Q-156 answered, only non-blocking questions open |
 | 2026-12-11T10:23:05Z | requirements-review | requirements-rework | business-analyst | review requirements-016 CHANGES_REQUESTED on v017: F-067 and F-068 medium, F-069 to F-072 low |
 | 2026-12-11T10:38:51Z | requirements-rework | requirements-review | independent-challenger | requirements v018 frozen sha256:0e4aa49f19fad11fd8117aaf61ed100e950fb3bca4317da1cdd23dca697e13b3 after review 016 rework, no open question |
+| 2026-12-11T10:41:57Z | requirements-review | requirements-rework | business-analyst | review requirements-017 CHANGES_REQUESTED on v018: F-073 medium, F-074 to F-076 low |

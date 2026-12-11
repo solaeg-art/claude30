@@ -7,9 +7,9 @@
 > planner owns file scope. One task has 1 to 7 acceptance criteria; split a
 > larger slice into several trace-linked tasks.
 >
-> Draft for the next handoff freeze after v035 (2026-12-11), SLICE-009 of
-> the re-approved delivery map (same slices as v007 and v008, citing
-> design v015). History:
+> Draft for the next handoff freeze after v036 (2026-12-11), SLICE-009 of
+> delivery v009 (same slices as v007 and v008, citing design v015).
+> History:
 > - v033 was withdrawn.
 > - v034 was reviewed NOT READY (readiness-030).
 > - v035 answered that review and was reviewed READY (readiness-031), but
@@ -18,11 +18,19 @@
 >   goes onto the hosted test copy in one sitting as soon as it is built
 >   and checked, I-001's 2026-12-11 run is void, and a new I-001 day 0
 >   follows the deploy.
+> - v036 carried Q-176 (Clean-tree-policy, S4, S7, Task order, the Rollout
+>   lines, TASK-024) and was reviewed NOT READY (readiness-032).
 >
-> This draft changes only the timing and preconditions that Q-176 touches:
-> Clean-tree-policy, S4, S7, Task order, the Rollout lines, the Swahili
-> reading's timing, and TASK-024. It records the sponsor's allowance and
-> the stay-on decision as given. The readiness-030 answers it carries:
+> This draft answers readiness-032 with komy's Q-177:
+> - F-104: a lead-owned hosted-copy hold. Nobody updates the hosted copy
+>   from main until TASK-024. Stop S11.
+> - F-105: komy reads each task's new Swahili lines before that task
+>   merges (TASK-019 AC7, TASK-020 AC4, TASK-021 AC7, TASK-022 AC7).
+> - F-106: the delivery v009 parent and its approval are stated.
+> - F-107: the sponsor's allowance and the stay-on decision are cited to
+>   the Q-177 receipt.
+>
+> It also carries the readiness-030 answers:
 > - F-097: the one allowed change to `tests/test_planner_link.py`, built on
 >   design v015;
 > - F-098: a suite and kept-test criterion at every task head;
@@ -49,7 +57,7 @@ Slice: SLICE-009
 Repository: /home/user/nakuru-poultry-platform
 Target-branch: main
 Base-sha: 1756d3c5e3c9eb47913f6513d4eab1c386cfd8ad
-Clean-tree-policy: execution starts from a clean tree with HEAD at Base-sha (read-only on 2026-12-11: HEAD, local main and origin/main are 1756d3c, working tree clean). Each task starts from main as left by the previous task's merge, in task order. **Each of TASK-017 to TASK-023 merges to main as soon as it passes its review and tests, with CI green at its own head** (komy, Q-176, which replaces Q-175's "join after day 8"). TASK-024 starts once TASK-023 has merged and komy's Swahili reading (TASK-020 AC4) is recorded. There is no I-001 day-8 precondition.
+Clean-tree-policy: execution starts from a clean tree with HEAD at Base-sha (read-only on 2026-12-11: HEAD, local main and origin/main are 1756d3c, working tree clean). Each task starts from main as left by the previous task's merge, in task order. **Each of TASK-017 to TASK-023 merges to main as soon as it passes its review and tests, with CI green at its own head** (komy, Q-176, which replaces Q-175's "join after day 8"). Before each task merges, komy has read any new Swahili lines it adds (Q-177). **Hosted-copy hold (lead-owned condition, Q-177):** from the start of TASK-017 until TASK-024's guided sitting, nobody updates the hosted test copy from main. That includes I-001's work, platform fixes, repeated sittings and anyone else. The lead holds this condition and checks it before each merge and before TASK-024. TASK-024 starts once TASK-023 has merged and every task's Swahili reading is recorded. There is no I-001 day-8 precondition.
 Prohibited-paths: everything outside these allowed areas: (a) the planner module `apps/planner/`, including new migrations (existing migration files stay byte-identical); (b) the planner's own page templates under `templates/planner/`, except `_front_link.html`, `_marker.html` and `_tab.html`, which stay byte-identical (ADR-015, VER-211); (c) planner test files only as "Planner tests at the base" below allows, plus new planner test files and fixtures; (d) new evidence files under `docs/evidence/` for TASK-017 to TASK-024. Prohibited in particular: `templates/web/`, `config/` (settings and URLs included), `apps/core/` (the job list included), `apps/ops/`, `deploy/`, `docs/runbooks/`, dependency files, CI configuration, and every test file or line not named below as removable or changeable.
 Agent-toolkit-version: v1.0.2
 Agent-toolkit-commit: 2db06e7f2ed25721f86de3aa95561f166d9c67c8
@@ -67,7 +75,7 @@ none
   - SLICE-009 goes onto the hosted test copy in ONE guided sitting (TASK-024) as soon as it is built and checked;
   - a new I-001 8-day test, including the new planner, follows that deploy. I-001 is re-planned separately, not in this packet.
 
-  TASK-017 to TASK-023 still never touch the hosted test copy. Only TASK-024 does. TASK-024 records that I-001's 2026-12-11 day-0 run is void and that a new I-001 day 0 follows the deploy.
+  TASK-017 to TASK-023 never touch the hosted test copy. Only TASK-024 does. Because main holds a partly built planner between TASK-019's merge and TASK-023's, komy also decided (Q-177, "No test-copy updates") that nobody updates the hosted copy from main until TASK-024. This is the lead-owned hosted-copy hold in Clean-tree-policy, with its stop S11. TASK-024 records that I-001's 2026-12-11 day-0 run is void and that a new I-001 day 0 follows the deploy.
 - **The one changed line in a kept test (readiness-030 F-097, design v015).** komy chose to allow only the single assertion `"<svg" in opened` in `tests/test_planner_link.py` (line 200 at Base-sha) to change. Design v015 records the exception in VER-219's method, RISK-223's treatment, ADR-018 and "Order of edits to shared files".
   - What the assertion checked: that a drawing was shown on the plan page reopened by "Open my plan".
   - What replaces it, in TASK-019: on the same line, the reopened step 1 page still shows the warning and shows no drawing, because step 1 has no drawing (design flow 2 (i)).
@@ -75,8 +83,8 @@ none
   - Every other line of that file, and every other kept test file, stays byte-identical.
   - Every kept test file was read at Base-sha for other old-page assumptions. The ones found are constraints under "Planner tests at the base" (F-103).
 - **The shared test helper.** The kept tests build their plans through `tests/planner_plan_fixtures.py`. It may be rewritten to the new answer shape, keeping every fixture name and answer key the kept tests use (see the constraints below). This follows VER-219 as written in design v015, which governs test files, not the helper.
-- **The hosted test copy stays public after TASK-024.** komy confirmed at the v035 approval (Q-176 row, "planner stays on after the sitting") that his v018 decision still holds for the new form, which takes the exact typed budget: the planner is on with no end date, and the made-up-data-only rule does not hold for the planner while it is on. Until TASK-024, the copy keeps running 1756d3c with the old planner on.
-- **Wording.** Every new farmer-facing line comes from the wording list. Each is made up and marked unapproved on test copies, in English and Swahili. Within TASK-020, before it merges and before any hosted deploy, komy (or a Swahili speaker he trusts) reads every new Swahili line from TASK-019 and TASK-020 and records that it reads naturally and says the same as the English (the Q-090 practice; TASK-020 AC4). Under Q-176, TASK-019's lines reach main earlier but reach no farmer before TASK-024. The formal approval of the whole list (Q-070), the translator's texts and the lawyer's checks (LP-P3, LP-P4, VER-017's pre-launch review) come before launch (SLICE-015, SLICE-016), not here.
+- **The hosted test copy stays public after TASK-024.** komy confirmed (Q-177, "Confirm: Yes to both (Recommended)", receipt user-turn:2026-12-11/Half-built: No test-copy updates (Recommended). Swahili: Before each piece joins (Recommended). Confirm: Yes to both (Recommended)) that his v018 decision still holds for the new form, which takes the exact typed budget: the planner is on with no end date, and the made-up-data-only rule does not hold for the planner while it is on. Until TASK-024, the copy keeps running 1756d3c with the old planner on.
+- **Wording.** Every new farmer-facing line comes from the wording list. Each is made up and marked unapproved on test copies, in English and Swahili. In each task that adds a new Swahili line, before that task merges, komy (or a Swahili speaker he trusts) reads every new Swahili line of that task and records that it reads naturally and says the same as the English (the Q-090 practice; Q-177 "Before each piece joins"; delivery v009 "reads before merge"). TASK-019 AC7 and TASK-020 AC4 cover the two tasks expected to add lines. TASK-021 AC7 and TASK-022 AC7 cover any lines those tasks add, or record that none were added. TASK-017, TASK-018 and TASK-023 are expected to add none, and a Swahili line in one of them needs the same reading before merge (S11). With the hosted-copy hold, no line reaches a farmer before TASK-024. The formal approval of the whole list (Q-070), the translator's texts and the lawyer's checks (LP-P3, LP-P4, VER-017's pre-launch review) come before launch (SLICE-015, SLICE-016), not here.
 - **Tables.** Every table value on test copies is made up, with a made-up source record and a made-up approval, marked unchecked (ADR-003, CON-004). The real published values with komy's records are SLICE-015's. The refusal of a version without komy's record (VER-029's main case) and production startup refusal (VER-204) are SLICE-014 and SLICE-015.
 - **Answers built as approved.** The design builds Q-164 (a) (ready-to-lay lag 0 weeks), Q-165 (a) and (b) (dip sentence with the one dipping case named; restock line as a deadline) and Q-166 (the read-through record, not used here). Q-167 (labels inside pictures) does not apply to this slice.
 - **Q-025 (open, non-blocking).** NFR-002's 60 seconds is measured and reported (TASK-023 AC7), not used as a stop.
@@ -90,13 +98,14 @@ none
 
   Where design flow 2 orders a step that belongs to one of these (the fast turn-aways other than the four-call limit, the locked step, the settle of pot entries), that step is absent here and the remaining steps keep design order. The step 1 page shows no Confirm button yet. The notice keeps its Anthropic sentence; its picture-company line arrives with SLICE-012.
 - **Sensitive workflows** are enabled without the toolkit's live acceptance run. komy accepted this as risk-owner (Q-097). This packet records no acceptance of its own.
-- **Delivery baseline.** Delivery v008 (same slices as v007, citing design v015) was invalidated by the Q-176 Gate 5 reopen. Its slices are unchanged: only SLICE-009's hosted timing now follows Q-176. Delivery-baseline still names v008. The lead replaces it with the version and hash of the map komy re-approves before this packet is frozen.
+- **Delivery baseline.** The parent is delivery v009 (sha256:a572feaae4d6bbab31a3eefd240d19d3bd75464052abf535479721ae3074fa04), approved by komy at 2026-12-11T18:53:16Z. It has the same slices as v007 and v008, with SLICE-009's timing as Q-176 sets it.
 
 ## Approvals and residual-risk acceptance
 - requirements/v026 sha256:18ebe37a26c54b3a94bb2d859ed63db6f924f6ca21620acf99e66bd90a15478c: approved by komy (product-owner) on 2026-12-11T17:28:08Z.
 - design/v015 sha256:cddb973923350431642542fd85db554e47b63685770f1c9f141c3b511b40c9bd: approved by komy (architect, risk-owner, data-owner) on 2026-12-11T18:14:50Z (receipt user-turn:2026-12-11/Design v15: Approve and accept (Recommended)), with RISK-223 accepted in its v015 wording. Design v014 (sha256:5c5f139a85cadd4d4fc075a974ec4ef93c844f88c9538d55ae8df5a7559e2923, approved 2026-12-11T17:43:31Z) was invalidated by the one-item reopen.
-- delivery/v007 sha256:4e54f359c74b9a30a58cc2912a466a83d756baff9d7b086c8186c2258d271e1d: approved by komy (product-owner, delivery-rep) on 2026-12-11T17:56:10Z (receipt user-turn:2026-12-11/Plan: Approve, doable (Recommended)). Superseded by delivery/v008 sha256:38d7dad6c53f95a78d85bda1e334d66b99005f5c06da4ad41b6076143bb0e8b2, same slices, citing design v015, approved by komy (product-owner, delivery-rep) on 2026-12-11 (receipt user-turn:2026-12-11/Plan v8: Approve, doable (Recommended)).
-- **Sponsor's allowance (CON-001, ADR-018, DEC-025).** komy gave his allowance as sponsor at the handoff v035 approval on 2026-12-11 (MANIFEST.md Q-176 row, "sponsor allows the listed test changes"). It covers the removals and changes listed under "Planner tests at the base", and the single `"<svg" in opened` assertion in `tests/test_planner_link.py`. Any test change beyond that list needs a new allowance.
+- delivery/v007 sha256:4e54f359c74b9a30a58cc2912a466a83d756baff9d7b086c8186c2258d271e1d: approved by komy (product-owner, delivery-rep) on 2026-12-11T17:56:10Z (receipt user-turn:2026-12-11/Plan: Approve, doable (Recommended)). Superseded by delivery/v008 sha256:38d7dad6c53f95a78d85bda1e334d66b99005f5c06da4ad41b6076143bb0e8b2, same slices, citing design v015, approved by komy (product-owner, delivery-rep) on 2026-12-11 (receipt user-turn:2026-12-11/Plan v8: Approve, doable (Recommended)), then invalidated by the Q-176 reopen.
+- delivery/v009 sha256:a572feaae4d6bbab31a3eefd240d19d3bd75464052abf535479721ae3074fa04: approved by komy (product-owner, delivery-rep) on 2026-12-11T18:53:16Z (receipt user-turn:2026-12-11/Plan v9: Approve, doable (Recommended)). Same slices, Q-176 timing. This is the packet's Delivery-baseline.
+- **Sponsor's allowance (CON-001, ADR-018, DEC-025).** komy gave his allowance as sponsor on 2026-12-11. It was first noted in the Q-176 row and re-confirmed as sponsor in Q-177 ("Confirm: Yes to both (Recommended)": "as sponsor komy allows the listed planner test removals and changes including the one svg line"), receipt user-turn:2026-12-11/Half-built: No test-copy updates (Recommended). Swahili: Before each piece joins (Recommended). Confirm: Yes to both (Recommended). It covers the removals and changes listed under "Planner tests at the base", and the single `"<svg" in opened` assertion in `tests/test_planner_link.py`. Any test change beyond that list needs a new allowance.
 
 Residual risks accepted by komy as risk-owner (MANIFEST.md "Risks", 2026-12-11, for their current wording) and linked to this slice: RISK-001, RISK-002, RISK-003, RISK-004, RISK-005, RISK-007, RISK-010, RISK-011, RISK-012, RISK-013, RISK-014, RISK-016, RISK-019, RISK-201, RISK-203, RISK-208, RISK-219, RISK-220, RISK-223, RISK-224. RISK-207 is linked by TASK-023 as a risk the work must keep closed. It has no residual (design "Residual: no") and no acceptance row, and none is claimed. Execution never accepts a risk.
 
@@ -109,13 +118,14 @@ Execution stops the affected task and reports to the pre-execution lead, with th
 - S1 (CON-001, VER-013): any test or build check present at Base-sha fails, or would pass only by changing a file or line that "Planner tests at the base" does not allow to change.
 - S2 (ADR-017, VER-214, VER-215): a requirements fixture's month-by-month figures, lines or pinned values cannot be reproduced exactly by a count that follows ADR-017 as written; or the approved made-up tables fail the case-order test. No fixture value, expected line or tolerance may be changed to make it pass.
 - S3 (FR-003, NFR-006): the rebuilt NFR-006 set shows any bad text shown, or more than 1 good text in 10 withheld, in either language. The lead takes this to komy as risk-owner. No text is removed from the set and no threshold is relaxed.
-- S4 (Q-176): a task other than TASK-024 would deploy to the hosted test copy or change one of its settings, or a task would merge to main before it has passed its own review and tests, or out of task order. TASK-024 would start before TASK-023 has merged and komy's Swahili reading is recorded.
+- S4 (Q-176): a task other than TASK-024 would deploy to the hosted test copy or change one of its settings, or a task would merge to main before it has passed its own review and tests, or out of task order. A task would merge before komy's reading of its new Swahili lines is recorded. TASK-024 would start before TASK-023 has merged and every task's reading is recorded.
 - S5: any new runtime or test dependency, new permission, outside service or outbound connection is needed, or any change to a prohibited path (shared templates and styles, URLs, settings, the job list, the ops module, deploy files, runbooks).
 - S6 (CON-004): any step needs real data, or a copy the team builds or tests on is found to hold data that is not made up. Exception: plans visitors enter on the hosted test copy while the planner is on (komy's v018 decision). They are not touched and are not S6.
 - S7: before any task starts, and before TASK-024's sitting, `pex.sh check-drift I-002` reports that main has moved from Base-sha by anything other than this packet's own merges, made task by task as each passes (Q-176). A merge from I-001 or from outside this packet counts as drift. Reject to readiness rework; the slicer assesses the changed paths. Never substitute a SHA.
 - S8 (hosted measurement validity, not a failure): the hosted test copy or komy is not available for TASK-024. Report to the lead; nothing else is affected.
 - S9: the approved design does not say something a criterion needs, and no delegated choice covers it. Ask through the lead; do not guess.
 - S10 (VER-219, RISK-223): a kept test file can pass only by changing a line other than the one allowed `"<svg" in opened` assertion, or a new count, column, answer key or wording would change what a kept test asserts.
+- S11 (Q-177, hosted-copy hold): between the start of TASK-017 and TASK-024's sitting, anyone (I-001, a platform fix, anyone else) needs to update the hosted test copy from main, or it is found to have been updated. Execution stops and reports to the lead, and komy decides, for example by switching the planner off first. The same stop applies if a task other than TASK-019 to TASK-022 adds a Swahili line without a recorded reading.
 
 ### Planner tests at the base (CON-001, ADR-018, VER-219)
 Read-only at Base-sha 1756d3c. ADR-018 requires each removed or changed planner test to be named, with the property it checked and the test that now covers that property. The packet names the files and properties below. The evidence of the task that makes each change names the covering test, test by test.
@@ -180,7 +190,7 @@ Read-only at Base-sha 1756d3c. ADR-018 requires each removed or changed planner 
 - DEC-025 and ADR-024: the engine, the layout and the same-share cut.
 
 ### Task order
-TASK-017 to TASK-023 are built in this order. Each merges to main as soon as it passes, before the next starts from the new main (Q-176, S4). TASK-024 (the one guided hosted deploy and its checks) runs once TASK-023 has merged and komy's Swahili reading is recorded, and once `pex.sh check-drift I-002` shows only these seven merges. It has no I-001 precondition. I-001's 2026-12-11 run is void, and its new day 0 follows the deploy. SLICE-009 is finished when TASK-024 passes.
+TASK-017 to TASK-023 are built in this order. Each merges to main as soon as it passes, and after komy has read its new Swahili lines, before the next starts from the new main (Q-176, Q-177, S4). Nobody updates the hosted copy from main meanwhile (Q-177, S11). TASK-024 (the one guided hosted deploy and its checks) runs once TASK-023 has merged and every task's Swahili reading is recorded, and once `pex.sh check-drift I-002` shows only these seven merges. It has no I-001 precondition. I-001's 2026-12-11 run is void, and its new day 0 follows the deploy. SLICE-009 is finished when TASK-024 passes.
 
 ## TASK-017 - The engine sizes houses and places for three bird types and mixes from new made-up tables, and decides what fits the land
 Owning-gate: 6
@@ -259,7 +269,7 @@ Open-questions: none
 ## TASK-019 - A farmer types his answers freely on the new form and gets step 1 from the new engine and count
 Owning-gate: 6
 Links: SLICE-009, BR-001, BR-002, BR-003, BR-005, BR-010, BR-013, BR-014, FR-001, FR-002, FR-009, FR-011, NFR-001, CON-001, CON-007, RISK-001, RISK-004, RISK-016, RISK-223
-Verification: VER-001, VER-009, VER-020, VER-002, VER-219, VER-013
+Verification: VER-001, VER-009, VER-020, VER-002, VER-219, VER-013, VER-017
 Problem: the live form offers budget bands and layers only, and refuses answers komy wants answered honestly. Step 1 shows none of v026's checks or money.
 Actor: a farmer with no account, on a phone, on a test copy.
 Outcome: the form has exactly FR-001's fields with free entry. Above submit, it shows the coverage statement, the warning, the money warning and the notice. Only FR-009's cases are named back, with no plan and no AI request. Every other answer set gets step 1 from the engine and count: the space check, the budget check with "about X more", the three-case money rows, the payback, dip, restock, loss and setup lines and labels, Claude's slot-only explaining sections (stand-in), the warning, estimate line and structure note, the borrowed-from-layers line on kienyeji plans, and the private link. "Open my plan" shows that step 1, with no drawing. No picture and no Confirm.
@@ -291,6 +301,7 @@ Open-questions: none
 | AC4 | VER-002, core sections. For every fixture VER-002 lists, with the stand-in replying in slots only, step 1 shows: the space check; the budget check (high end; the between-the-ends budget not enough; money "about X more" as one range); the three-case rows and lines equal to TASK-018's count; the profit labels; the payback, dip and restock lines as VER-002 states; the borrowed-from-layers line on the kienyeji fixture; and the warning, estimate line and structure note word for word. No drawing, picture or Confirm appears. | VER-002 | local test copy, switch on | VER-002's fixture list | exact; lines word for word | automated test | tester |
 | AC5 | `git diff` from Base-sha shows exactly one changed line in `tests/test_planner_link.py`: the `"<svg" in opened` assertion at line 200. Its warning check is kept and it now asserts that the reopened step 1 page has no drawing. The evidence names what it checked before (a drawing on the reopened plan page) and its successor for the drawing (SLICE-010's VER-034 test). Every other kept file is byte-identical. | VER-219 | build | the kept test files | exactly 1 changed line in kept files | diff and inspection | tester; architect for the inspection |
 | AC6 | The full CI suite passes at the task head. Every kept test passes. The only test files changed or removed are those "Planner tests at the base" allows, each listed in the evidence. | VER-013 | CI | the full suite | 0 failures; skips as at Base-sha | automated run and diff | tester |
+| AC7 | VER-017, made-up test-copy reading part only (the Q-090 practice; Q-177). Before this task merges, komy (or a Swahili speaker he trusts) reads every new Swahili wording line this task adds (form, FR-009 lines, notice, step 1 core lines) beside its English line, and records that each reads naturally and says the same. A line marked wrong is fixed and read again before the merge. | VER-017 | evidence document | this task's new wording entries | no line left marked wrong | inspection | product-owner |
 
 ## TASK-020 - Step 1 carries the top line, the county note, dated ranges and flags, on screen and printed
 Owning-gate: 6
@@ -324,13 +335,13 @@ Open-questions: none
 | AC1 | VER-031, step 1 part (the drawing part is SLICE-010). For land-short, money-short and both-short fixtures, for each type and a mix, in metres and feet, the "not enough" top line appears first on step 1, on screen and printed, in the page's language. The two fixed lines follow. X is in the farmer's unit (land) or a KES range (money, judged at the high end), and the money is for the birds asked. | VER-031 | local test copy, switch on | VER-031's fixtures | exact | automated test | tester |
 | AC2 | VER-026, county-note part. Every step 1 of the fixture set, on screen and in the printed form, shows the approved county note in English and Swahili word for word, and no siting distance appears in any planner-laid line. | VER-026 | local test copy, switch on | the full fixture set | exact | automated test | tester |
 | AC3 | VER-032, page part. With dated made-up values and a moved clock, every money figure on step 1 is a KES range with its month (apart from the typed budget and "up to about KES N more"). Exactly the ranges more than 6 whole months old carry the old-range flag. A figure needing a no-source value shows the no-figure line and no number. The money warning shows the plan's oldest month. | VER-032 | local test copy, switch on | VER-032's dated and no-source fixtures | exact | automated test with a moved clock | tester |
-| AC4 | VER-017, made-up test-copy reading part only (the Q-090 practice). The pre-launch translator and lawyer review is SLICE-016. Before this task merges, and so before TASK-024, komy (or a Swahili speaker he trusts) reads every new Swahili wording line from TASK-019 and this task beside its English line, and records that each reads naturally and says the same. A line marked wrong is fixed and read again. | VER-017 | evidence document | the new wording entries | no line left marked wrong | inspection | product-owner |
+| AC4 | VER-017, made-up test-copy reading part only (the Q-090 practice). The pre-launch translator and lawyer review is SLICE-016. Before this task merges (Q-177), komy (or a Swahili speaker he trusts) reads every new Swahili wording line this task adds (top line, the two fixed lines, county note, old-range flag, no-figure line, money-warning month form), plus any TASK-019 line this task changes, beside its English line. He records that each reads naturally and says the same. A line marked wrong is fixed and read again before the merge. | VER-017 | evidence document | this task's new or changed wording entries | no line left marked wrong | inspection | product-owner |
 | AC5 | The full CI suite passes at the task head. Every kept test passes. Kept files are byte-identical to Base-sha except the one allowed assertion. The only test files changed or removed are those "Planner tests at the base" allows. | VER-013 | CI | the full suite | 0 failures; skips as at Base-sha | automated run and diff | tester |
 
 ## TASK-021 - The check and the Claude request are safe for the new step 1
 Owning-gate: 6
 Links: SLICE-009, FR-003, FR-007, NFR-006, CON-001, CON-003, CON-004, RISK-003, RISK-007, RISK-011, RISK-012, RISK-208
-Verification: VER-003, VER-026, VER-023, VER-007, VER-205, VER-013
+Verification: VER-003, VER-026, VER-023, VER-007, VER-205, VER-013, VER-017
 Problem: step 1 now carries money, payback, dip and restock figures, which the check's old slot and phrase lists and the old NFR-006 set do not cover. The request must carry only v026's allowed fields.
 Actor: komy as risk-owner and data-owner; a farmer whose step 1 text must be safe.
 Outcome: the check refuses every number outside slots and every phrase on the new lists, the rebuilt NFR-006 set meets its measure, and each request holds only the allowed fields, the table numbers and the slot list.
@@ -362,11 +373,12 @@ Open-questions: none
 | AC4 | Every request recorded at the stand-in over the fixture set holds only: length and width with their unit; the exact typed budget; county; bird types and numbers; water; power; flock start; warmth; ground; experience; the table numbers; and the slot list. It never holds a token, link, internet address or account value. komy, as data-owner, inspects that the configured text service is Anthropic's Claude only. | VER-007 | local test copy, switch on | the full fixture set | exact | automated test and inspection | tester; data-owner for the inspection |
 | AC5 | With the test settings, a submit makes no outbound connection, and no settings module holds or defaults an AI key value. | VER-205 | local test copy | one fixture per type | 0 outbound connections | automated test and inspection of settings by name | tester; data-owner for the inspection |
 | AC6 | The full CI suite passes at the task head. Every kept test passes. Kept files are byte-identical to Base-sha except the one allowed assertion. The only test files changed or removed are those "Planner tests at the base" allows. | VER-013 | CI | the full suite | 0 failures; skips as at Base-sha | automated run and diff | tester |
+| AC7 | VER-017, made-up test-copy reading part only (Q-177). Before this task merges, komy (or a Swahili speaker he trusts) reads every new or changed Swahili wording line this task adds beside its English line, and records that each reads naturally and says the same. If the task adds none, the evidence records that, from the wording-list diff. | VER-017 | evidence document | this task's wording-list diff | no line left marked wrong | inspection, or a recorded diff showing no new line | product-owner |
 
 ## TASK-022 - A table gap or cases out of order never show a half plan, komy's page counts only, and links still work as before
 Owning-gate: 6
 Links: SLICE-009, BR-005, BR-010, FR-002, FR-004, FR-013, NFR-004, CON-001, RISK-005, RISK-220
-Verification: VER-215, VER-022, VER-004, VER-012, VER-013
+Verification: VER-215, VER-022, VER-004, VER-012, VER-013, VER-017
 Problem: a gap in the tables, or cases falling out of order at run time, must give the approved neutral or no-figure result, never a half plan. komy's page must count the new outcomes and nothing else. The link rules must still hold on new plans.
 Actor: komy as risk-owner and data-owner; a farmer whose plan hits a table problem; a link holder.
 Outcome: a table gap gives the neutral "not planned" message, with no plan row, one table-error count and an alert. Cases out of order give step 1 with the no-figure line, a count and an alert. komy's page shows counts only. Links, visits and expiry behave on the new plans as the kept tests require.
@@ -398,6 +410,7 @@ Open-questions: none
 | AC4 | On new-shape plans, the kept link tests pass. A person's "Open my plan" moves the last visit; the help opening and link-preview fetches do not; a deleted plan's link gives the expired page. | VER-004 | local test copy, switch on | new-shape plans from the helper | exact | automated test | tester |
 | AC5 | The kept 100,000-made-up-link test finds no plan. komy, as architect, inspects that link making is unchanged since Base-sha (256 random bits, only the hash stored). | VER-012 | local test copy, switch on | 100,000 made-up links | 0 plans found | automated test and inspection | tester; architect for the inspection |
 | AC6 | The full CI suite passes at the task head. Every kept test passes. Kept files are byte-identical to Base-sha except the one allowed assertion. The only test files changed or removed are those "Planner tests at the base" allows. | VER-013 | CI | the full suite | 0 failures; skips as at Base-sha | automated run and diff | tester |
+| AC7 | VER-017, made-up test-copy reading part only (Q-177). Before this task merges, komy (or a Swahili speaker he trusts) reads every new or changed Swahili wording line this task adds (for example the neutral "not planned" message if reworded) beside its English line, and records that each reads naturally and says the same. If the task adds none, the evidence records that, from the wording-list diff. | VER-017 | evidence document | this task's wording-list diff | no line left marked wrong | inspection, or a recorded diff showing no new line | product-owner |
 
 ## TASK-023 - The refusal machinery is gone, old-shape plans are deleted, and the kept privacy parts still hold at the slice's final head
 Owning-gate: 6
@@ -416,7 +429,7 @@ In-scope: ADR-016 (5) and ADR-018's retired list. The old engine and old tables 
 Out-of-scope: any change to kept behaviour or kept tests; any shared file.
 Fixed-decisions: DEC-025 and ADR-018 (design v015); DEC-031 and ADR-016 (5); ADR-015 (shared files unchanged); DEC-008 and ADR-005 (redaction unchanged).
 Delegated-choices: migration layout (additive, then drop), and the order of removal inside the task.
-Constraints: S1 and S10; VER-219 as in design v015; CON-002 and CON-006 (no-fee and money-path checks pass, no charge anywhere); CON-004; the existing heartbeat and sweep keep running in every switch state.
+Constraints: S1 and S10; no new Swahili line is expected, and any added needs komy's reading before merge (Q-177, S11); VER-219 as in design v015; CON-002 and CON-006 (no-fee and money-path checks pass, no charge anywhere); CON-004; the existing heartbeat and sweep keep running in every switch state.
 Permissions-and-dependencies: none
 Migration: the two limits models (platform database) and their counters are dropped. Plans of the old shape are deleted in the planner database, if TASK-019 has not already done so. A platform backup comes before running this on any hosted copy (TASK-024).
 Rollout: merged last of the seven, as soon as it passes (Q-176).
@@ -453,7 +466,7 @@ In-scope: precondition checks; the guided deploy by komy with a platform backup 
 Out-of-scope: any repository change (a defect found is reported under S9 or S1); production; real AI keys; SPIKE-005's picture-address inventory (SLICE-012); VER-213 (SLICE-012 and SLICE-016).
 Fixed-decisions: Q-082 and Q-086 A (komy performs every step, guided); Q-176 (one sitting, as soon as the slice is built and checked, no I-001 day-8 precondition, planner stays on); the v018 decision on the planner staying on; DEC-016 (production untouched).
 Delegated-choices: the guide's wording and step order within the runbooks at Base-sha; the made-up fixtures used in the sitting; how evidence is captured from the tablet.
-Constraints: S4 (start only once TASK-023 has merged and komy's Swahili reading, TASK-020 AC4, is recorded; no I-001 precondition); S7 (`pex.sh check-drift I-002` before the sitting shows main at TASK-023's merge and nothing else); S6 (every value the sitting submits is made up; visitors' plans are not touched beyond the release's deletion); log markers of at least 16 random characters, never short digit runs (T-035 lesson); VER-205.
+Constraints: S4 (start only once TASK-023 has merged and every task's Swahili reading is recorded; no I-001 precondition); S11 (the hosted copy has not been updated from main since 1756d3c); S7 (`pex.sh check-drift I-002` before the sitting shows main at TASK-023's merge and nothing else); S6 (every value the sitting submits is made up; visitors' plans are not touched beyond the release's deletion); log markers of at least 16 random characters, never short digit runs (T-035 lesson); VER-205.
 Permissions-and-dependencies: none (komy's existing console access to the copy)
 Migration: run the release's migrations on both databases as the existing schema owner, as the runbooks at Base-sha describe, after a platform backup.
 Rollout: one guided sitting; the planner left on at the end (v018, Q-176). The lead then hands the deploy end time to I-001 for its new day 0.
@@ -465,7 +478,7 @@ Open-questions: none
 ### Acceptance criteria
 | AC | Criterion | Verification | Environment | Fixtures | Tolerance | Method | Evidence owner |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| AC1 | Before the deploy, check-drift shows main at TASK-023's merge with only this packet's merges since Base-sha, and komy's Swahili reading is recorded. The sitting record states that I-001's 8-day run with day 0 2026-12-11 is void (Q-176) and that a new I-001 day 0 follows this deploy, and it gives the deploy end time. After komy's deploy: the copy runs that commit; the plan count of the old shape is 0; a made-up old link recorded before the deploy answers the "expired" page; and every value submitted in the sitting is made up. | VER-014 | hosted test copy | made-up old link and fixtures from the guide | exact | guided sitting with console and browser | tester; data-owner for the inspection |
+| AC1 | Before the deploy: check-drift shows main at TASK-023's merge with only this packet's merges since Base-sha; every task's Swahili reading is recorded; and the copy still runs 1756d3c, showing nobody updated it during the hold (Q-177). The sitting record states that I-001's 8-day run with day 0 2026-12-11 is void (Q-176) and that a new I-001 day 0 follows this deploy, and it gives the deploy end time. After komy's deploy: the copy runs that commit; the plan count of the old shape is 0; a made-up old link recorded before the deploy answers the "expired" page; and every value submitted in the sitting is made up. | VER-014 | hosted test copy | made-up old link and fixtures from the guide | exact | guided sitting with console and browser | tester; data-owner for the inspection |
 | AC2 | komy reads, by name only, the copy's environment: no Claude key and no picture key holds a value, and the stand-in is on. A made-up submit makes no outbound connection to any AI service, as the copy's records show. | VER-205 | hosted test copy | one made-up submit | 0 outbound AI connections | inspection and record check | data-owner; tester records |
 | AC3 | After made-up submits, opens, mistyped and deleted links with markers of at least 16 random characters, a search of the journal, the database log and the front door's output finds no marker, token or answer. | VER-201 | hosted test copy | the guide's markers | 0 matches | guided log search | tester |
 | AC4 | VER-002, product-owner inspection part. komy opens the form on his tablet in Swahili and English, submits the guide's made-up "fits" fixture and mixed fixture, and records that the space check, budget check, money rows and lines and the warnings read as intended. | VER-002 | hosted test copy, komy's tablet | two made-up fixtures | none (komy's judgement recorded) | inspection | product-owner |

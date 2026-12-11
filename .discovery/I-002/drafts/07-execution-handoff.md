@@ -20,7 +20,7 @@ Requirements-baseline: v026 sha256:18ebe37a26c54b3a94bb2d859ed63db6f924f6ca21620
 Design-baseline: v014 sha256:5c5f139a85cadd4d4fc075a974ec4ef93c844f88c9538d55ae8df5a7559e2923
 Delivery-baseline: v007 sha256:4e54f359c74b9a30a58cc2912a466a83d756baff9d7b086c8186c2258d271e1d
 Slice: SLICE-009
-Repository: /home/user/nakuru-poultry-platform (origin solaeg-art/kenya-poultry)
+Repository: /home/user/nakuru-poultry-platform
 Target-branch: main
 Base-sha: 1756d3c5e3c9eb47913f6513d4eab1c386cfd8ad
 Clean-tree-policy: execution starts from a clean tree with HEAD at Base-sha (read-only on 2026-12-11: HEAD, local main and origin/main are 1756d3c, working tree clean). Each task builds on the previous task's head, in task order. **No merge to main before I-001's day-8 sitting (I-001 TASK-013, 2026-12-19 or later) is recorded** (komy, Q-175 "Join after day 8"). After that record, TASK-017 to TASK-021 merge to main one by one in task order, each with CI green at its own head. TASK-022 starts only after the last of them has merged.

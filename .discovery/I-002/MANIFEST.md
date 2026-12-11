@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: ready-with-accepted-risks
-Current-owner: lead
+Status: discovery
+Current-owner: business-analyst
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: handoff v032 approved by komy (product-owner,risk-owner,data-owner) against sha256:97a233d54f506b7dc4e20307ddecd02f4dcaba1d611fbabed15ce32be836e6a2 → next: lead
+Latest-handoff: gate 1 reopened by komy: komy planner rework: free entry of length, width and budget with honest advice instead of refusals, layers plus broilers plus kienyeji (replaces Q-006), mini business plan with costs, profit ranges, roadmap and rent vs build, labelled drawing plus an AI picture service with labels (changes CON-003), price ranges, and published sources plus an estimate-only warning for now instead of vet and fundi re-checks (replaces Q-030, Q-075); invalidated: requirements/v014 design/v009 delivery/v006 handoff/v032 → next: business-analyst
 
 ## Profile
 Profile: sensitive
@@ -109,18 +109,18 @@ Current-handoff: v032
 | handoff/v024 | handoff | v024 | sha256:7a0e777fe41f58d3f3265444b96f60b3ac7d0195991ea47951fdbf1330e9b917 | invalidated |
 | handoff/v025 | handoff | v025 | sha256:a32a8b254935963ff9b8ff08013f7742a697fff624f5e7b3f1cc6246ed4cec4c | invalidated |
 | requirements/v013 | requirements | v013 | sha256:980d7eafac71079000fd51f7c5874ff61200653f647206a8319eb13ec8e8aeb8 | withdrawn |
-| requirements/v014 | requirements | v014 | sha256:0560ac34ce213424c23301fe14e88e0fa2f816980c39e395aa4d886d71038cc2 | approved |
+| requirements/v014 | requirements | v014 | sha256:0560ac34ce213424c23301fe14e88e0fa2f816980c39e395aa4d886d71038cc2 | invalidated |
 | design/v007 | design | v007 | sha256:70b86043e9884328890a37f796b693d06b77c2f20cdc48d0bb3229b892b6b410 | withdrawn |
 | design/v008 | design | v008 | sha256:b8ba16ec7521988d6cc93f09a8f1afb67224eea3b01c2cafc7c456468689597d | withdrawn |
-| design/v009 | design | v009 | sha256:b0eec285cf05cdd8d7b67382d10faaba4128dc21df10d6125c19829076b95929 | approved |
-| delivery/v006 | delivery | v006 | sha256:991a60910468f494e49c3630c44289e9c6d75b54c250f8ccf8b655a79f33f8c6 | approved |
+| design/v009 | design | v009 | sha256:b0eec285cf05cdd8d7b67382d10faaba4128dc21df10d6125c19829076b95929 | invalidated |
+| delivery/v006 | delivery | v006 | sha256:991a60910468f494e49c3630c44289e9c6d75b54c250f8ccf8b655a79f33f8c6 | invalidated |
 | handoff/v026 | handoff | v026 | sha256:7ea10f9a2a3d2d5965dfe91f2e36d3bc167003fa5e487d9902b208fc0fcfa7d8 | withdrawn |
 | handoff/v027 | handoff | v027 | sha256:3eb5bb515dcf17d386d98bc88d2adfcd9461567c5b4d9698216072b3298e676f | withdrawn |
 | handoff/v028 | handoff | v028 | sha256:c2423d2e8146104e28d5cbd0d868d671e26e696653575322a0bf4c608d8d02c8 | withdrawn |
 | handoff/v029 | handoff | v029 | sha256:45eb988f1e0b484901ffa185a3cd8674e07e236137b8c82d2475474dc7b0fad1 | withdrawn |
 | handoff/v030 | handoff | v030 | sha256:4f502264b734df7b52ea09660b5196dda161b8d6c753fabbb55270e5eef00092 | withdrawn |
 | handoff/v031 | handoff | v031 | sha256:649f7bff13ee37b459e8c2724c55de0ed105eb2d19ee8209eb8acaab92f8569d | invalidated |
-| handoff/v032 | handoff | v032 | sha256:97a233d54f506b7dc4e20307ddecd02f4dcaba1d611fbabed15ce32be836e6a2 | approved |
+| handoff/v032 | handoff | v032 | sha256:97a233d54f506b7dc4e20307ddecd02f4dcaba1d611fbabed15ce32be836e6a2 | invalidated |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -359,6 +359,7 @@ Coverage: handoff v032 sha256:97a233d54f506b7dc4e20307ddecd02f4dcaba1d611fbabed1
 | 2026-12-10T11:43:45Z | 2 | FR-001,FR-009 | requirements/v012 design/v006 delivery/v005 handoff/v025 | komy 2026-12-10 on the FR-009 wording questions: budget refusal answered Remove the choice (take the under KES 200,000 budget band off the form), which changes FR-001's fields, and Yes, like that (Recommended) for the FR-009 message (heading line, one line per wrong answer with the allowed range in the farmer's unit, the number not repeated) | komy | user-turn:2026-12-10-fr001-remove-under-200k |
 | 2026-12-10T11:45:39Z | 2 | FR-001,FR-009,VER-009 | requirements/v012 design/v006 delivery/v005 handoff/v025 | VER-009 covers only below-minimum answers and must cover the reworked FR-009 (one line per wrong answer with the allowed range, both languages, the removed budget band) that komy asked for on 2026-12-10 | komy | user-turn:2026-12-10-fr009-name-the-answer |
 | 2026-12-10T11:51:45Z | 2 | FR-001,FR-009,VER-009,VER-001 | requirements/v012 design/v006 delivery/v005 handoff/v025 | requirements-013 F-048: VER-001 must check the budget band's choices after komy removed the under KES 200,000 band on 2026-12-10 | komy | user-turn:2026-12-10-fr001-remove-under-200k |
+| 2026-12-11T07:57:47Z | 1 | OUTCOME-001,BR-002,BR-003,FR-001,FR-009,FR-015,CON-003,CON-005,VER-016 | requirements/v014 design/v009 delivery/v006 handoff/v032 | komy planner rework: free entry of length, width and budget with honest advice instead of refusals, layers plus broilers plus kienyeji (replaces Q-006), mini business plan with costs, profit ranges, roadmap and rent vs build, labelled drawing plus an AI picture service with labels (changes CON-003), price ranges, and published sources plus an estimate-only warning for now instead of vet and fundi re-checks (replaces Q-030, Q-075) | komy | user-turn:2026-12-11/Yes, reopen |
 
 ## Execution handoff receipts
 | When | Key | Hash | Event | Detail |
@@ -590,3 +591,4 @@ Coverage: handoff v032 sha256:97a233d54f506b7dc4e20307ddecd02f4dcaba1d611fbabed1
 | 2026-12-10T15:11:08Z | readiness-rework | readiness-review | independent-challenger | handoff v032 frozen: packet-only drift to 1756d3c (TASK-015 merged, pull request 29, main CI 48575693406 success), TASK-015 marked done, TASK-016 names farmers.0006 and planner.0006, its reading precondition met |
 | 2026-12-10T15:16:17Z | readiness-review | handoff-approval | human:komy (product-owner) | readiness-029 READY WITH ACCEPTED RISKS on v032: F-094 to F-096 low (release unknown on komy's page, wait for the first pass before AC2, two line citations), carried to the TASK-016 guide, accepted by komy with this approval — komy: "Approve (Recommended)" [user-turn:2026-12-10-approve-i002-v032] |
 | 2026-12-10T15:16:21Z | handoff-approval | ready-with-accepted-risks | lead | handoff v032 approved by komy (product-owner,risk-owner,data-owner) against sha256:97a233d54f506b7dc4e20307ddecd02f4dcaba1d611fbabed15ce32be836e6a2 |
+| 2026-12-11T07:57:47Z | ready-with-accepted-risks | discovery | business-analyst | gate 1 reopened by komy: komy planner rework: free entry of length, width and budget with honest advice instead of refusals, layers plus broilers plus kienyeji (replaces Q-006), mini business plan with costs, profit ranges, roadmap and rent vs build, labelled drawing plus an AI picture service with labels (changes CON-003), price ranges, and published sources plus an estimate-only warning for now instead of vet and fundi re-checks (replaces Q-030, Q-075); invalidated: requirements/v014 design/v009 delivery/v006 handoff/v032 |

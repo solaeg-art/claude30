@@ -44,3 +44,8 @@ session. Guide: evidence/I001-TASK-014R/guide.md (program day0-inventory.py sha2
   password form is present (1 password field, no password typed). Nothing submitted; no plan opened.
 - komy's end box (server clock): run end 2026-12-11T02:32:07Z (1796956327); cut-off 2026-12-11T02:42:07Z (1796956927); "cut-off is on
   2026-12-11 (Nairobi)". Day 0 = 2026-12-11. Nothing sent by the lead after 02:31:17Z.
+
+## Part C — key swap and inventory (AC2)
+
+- Step 10 (after the cut-off 02:42:07Z): "old key gone"; new key /root/.nakuru-mark-hmac | 64 bytes | mode 600 | owner root | changed
+  2026-12-11 02:47:08.326862565 +0000. Key never printed.

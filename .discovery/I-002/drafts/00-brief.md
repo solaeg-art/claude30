@@ -558,7 +558,7 @@ rework; item 25 is new in this update.
     whether they suit broilers, kienyeji and mixes is a Gate 2 matter.
 18. **Refusing versus advising.** The built planner refuses answers outside
     fixed ranges with a message naming each one (FR-009, the separate
-    validator, DEC-018). komy now wants free entry and honest advice instead
+    validator, the proposed design-stage answer-limits decision). komy now wants free entry and honest advice instead
     (Q-115), and a full plan and picture even when nothing fits, with strong
     warnings (Q-120), drawn for the number of birds the farmer asked for,
     with the top line "Your land or money is not enough; you would need

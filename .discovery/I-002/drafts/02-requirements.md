@@ -1816,8 +1816,8 @@ Recommended: (a). Farmers keep getting honest, clearly labelled plans, and the m
   FR-008's set-aside, failed-start, rate-change and remake rules; FR-014's
   held-result, notice and remake rules, with komy in place of the rule
   checker (Q-129); FR-018's failed-start counting.
-- **Gate 3 consequences.** DEC-018 (the separate answer-limits validator,
-  ADR-016) loses its purpose: FR-009 no longer refuses ranges. CON-003 and
+- **Gate 3 consequences.** The proposed design-stage answer-limits decision
+  (the separate answer-limits validator) loses its purpose: FR-009 no longer refuses ranges. CON-003 and
   FR-024 need the picture-company comparison (Q-124) and a recorded
   component exception or failing component in the platform check (SRC-032).
   NFR-001's per-picture weight, the picture budget amount and the per-plan

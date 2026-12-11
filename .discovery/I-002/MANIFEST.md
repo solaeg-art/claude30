@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: readiness-review
-Current-owner: independent-challenger
+Status: design-rework
+Current-owner: system-designer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: handoff v034 frozen sha256:f3b481dc5501f9ecaad5dd086b4f8a9d32c42a683766abaf1777b1098186a578 for SLICE-009, base CI test success on 1756d3c → next: independent-challenger
+Latest-handoff: gate 4 reopened by komy: readiness-030 F-097: allow the one svg assertion in the kept link test to change, naming what it checked and the new test that covers it, because the new step 1 page has no drawing (drawing moves to SLICE-010), all other kept privacy tests stay byte-identical; invalidated: design/v014 delivery/v007 handoff/v032 → next: system-designer
 
 ## Profile
 Profile: sensitive
@@ -137,10 +137,10 @@ Current-handoff: v032
 | design/v012 | design | v012 | sha256:dc5a3d34873edaadee7c9de5fa1bbe4c415ad6436e5f2d3f2bb1bcee566bf54b | withdrawn |
 | requirements/v026 | requirements | v026 | sha256:18ebe37a26c54b3a94bb2d859ed63db6f924f6ca21620acf99e66bd90a15478c | approved |
 | design/v013 | design | v013 | sha256:4bcf0b54d6d6ba56df4141169aa77fbd0003c324599de81ad0c5fe104501a486 | withdrawn |
-| design/v014 | design | v014 | sha256:5c5f139a85cadd4d4fc075a974ec4ef93c844f88c9538d55ae8df5a7559e2923 | approved |
-| delivery/v007 | delivery | v007 | sha256:4e54f359c74b9a30a58cc2912a466a83d756baff9d7b086c8186c2258d271e1d | approved |
+| design/v014 | design | v014 | sha256:5c5f139a85cadd4d4fc075a974ec4ef93c844f88c9538d55ae8df5a7559e2923 | invalidated |
+| delivery/v007 | delivery | v007 | sha256:4e54f359c74b9a30a58cc2912a466a83d756baff9d7b086c8186c2258d271e1d | invalidated |
 | handoff/v033 | handoff | v033 | sha256:6b7d2e63a48899552bf63a7a6aac6bc20c87753211cd4924f89e5bef1aac25bc | withdrawn |
-| handoff/v034 | handoff | v034 | sha256:f3b481dc5501f9ecaad5dd086b4f8a9d32c42a683766abaf1777b1098186a578 | candidate |
+| handoff/v034 | handoff | v034 | sha256:f3b481dc5501f9ecaad5dd086b4f8a9d32c42a683766abaf1777b1098186a578 | withdrawn |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -491,6 +491,7 @@ Coverage: delivery v007 sha256:4e54f359c74b9a30a58cc2912a466a83d756baff9d7b086c8
 | 2026-12-11T15:08:23Z | 2 | BR-006,RISK-006,FR-014,VER-024 | requirements/v022 design/v009 delivery/v006 handoff/v032 | widen the small reopen: Q-171 Confirm pressed during a harm pause counts when pressed for the 7-day rule (review requirements-022 F-082), and Q-172 the same 7-day release applies to the Claude step 2 set-aside (same misuse hole) | komy | user-turn:2026-12-11/Claude money: Yes, same 7 days (Recommended) |
 | 2026-12-11T15:15:42Z | 2 | FR-008,NFR-005,VER-008 | requirements/v022 design/v009 delivery/v006 handoff/v032 | record the full impact of Q-172 (7-day release for the Claude step 2 set-aside): the cap requirement, its measure and its check change with BR-006 | komy | user-turn:2026-12-11/Claude money: Yes, same 7 days (Recommended) |
 | 2026-12-11T17:17:26Z | 2 | FR-014,FR-025,FR-008,BR-006,BR-011,NFR-005,NFR-007,VER-024,VER-008,VER-037 | requirements/v025 design/v009 delivery/v006 handoff/v032 | small reopen for Q-174: a Confirm kept during a harm pause is withdrawn when komy's finding names a table version its step 1 used, the step 1 is remade first, the farmer confirms again, and the kept money is released 7 days after the pause ends if he has not (design review design-012 F-069) | komy | user-turn:2026-12-11/Reopen: Yes, reopen (Recommended) |
+| 2026-12-11T18:10:55Z | 4 | VER-219,RISK-223 | design/v014 delivery/v007 handoff/v032 | readiness-030 F-097: allow the one svg assertion in the kept link test to change, naming what it checked and the new test that covers it, because the new step 1 page has no drawing (drawing moves to SLICE-010), all other kept privacy tests stay byte-identical | komy | user-turn:2026-12-11/Link test: Allow that one line (Recommended) |
 
 ## Execution handoff receipts
 | When | Key | Hash | Event | Detail |
@@ -772,3 +773,5 @@ Coverage: delivery v007 sha256:4e54f359c74b9a30a58cc2912a466a83d756baff9d7b086c8
 | 2026-12-11T17:55:08Z | slicing | delivery-approval | human:komy (product-owner) | delivery v007 frozen sha256:4e54f359c74b9a30a58cc2912a466a83d756baff9d7b086c8186c2258d271e1d, trace clean for the map |
 | 2026-12-11T17:56:11Z | delivery-approval | slicing | delivery-slicer | delivery v007 approved by komy (product-owner,delivery-rep) against sha256:4e54f359c74b9a30a58cc2912a466a83d756baff9d7b086c8186c2258d271e1d; draft the Now-slice handoff packet |
 | 2026-12-11T18:04:32Z | slicing | readiness-review | independent-challenger | handoff v034 frozen sha256:f3b481dc5501f9ecaad5dd086b4f8a9d32c42a683766abaf1777b1098186a578 for SLICE-009, base CI test success on 1756d3c |
+| 2026-12-11T18:10:50Z | readiness-review | readiness-rework | delivery-slicer | review readiness-030 NOT READY on handoff v034: F-097 high (kept link test asserts svg on step 1 page), F-098 to F-103 |
+| 2026-12-11T18:10:56Z | readiness-rework | design-rework | system-designer | gate 4 reopened by komy: readiness-030 F-097: allow the one svg assertion in the kept link test to change, naming what it checked and the new test that covers it, because the new step 1 page has no drawing (drawing moves to SLICE-010), all other kept privacy tests stay byte-identical; invalidated: design/v014 delivery/v007 handoff/v032 |

@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: design-approved
-Current-owner: delivery-slicer
+Status: delivery-approval
+Current-owner: human:komy (product-owner)
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: design v015 approved by komy (architect,risk-owner,data-owner) against sha256:cddb973923350431642542fd85db554e47b63685770f1c9f141c3b511b40c9bd → next: delivery-slicer
+Latest-handoff: delivery v008 frozen sha256:38d7dad6c53f95a78d85bda1e334d66b99005f5c06da4ad41b6076143bb0e8b2, same slices as v007, cites design v015 → next: human:komy (product-owner)
 
 ## Profile
 Profile: sensitive
@@ -142,6 +142,7 @@ Current-handoff: v032
 | handoff/v033 | handoff | v033 | sha256:6b7d2e63a48899552bf63a7a6aac6bc20c87753211cd4924f89e5bef1aac25bc | withdrawn |
 | handoff/v034 | handoff | v034 | sha256:f3b481dc5501f9ecaad5dd086b4f8a9d32c42a683766abaf1777b1098186a578 | withdrawn |
 | design/v015 | design | v015 | sha256:cddb973923350431642542fd85db554e47b63685770f1c9f141c3b511b40c9bd | approved |
+| delivery/v008 | delivery | v008 | sha256:38d7dad6c53f95a78d85bda1e334d66b99005f5c06da4ad41b6076143bb0e8b2 | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -780,3 +781,5 @@ Coverage: design v015 sha256:cddb973923350431642542fd85db554e47b63685770f1c9f141
 | 2026-12-11T18:11:46Z | design-rework | design-review | architecture-reviewer | design v015 frozen sha256:cddb973923350431642542fd85db554e47b63685770f1c9f141c3b511b40c9bd, one named svg assertion exception (readiness-030 F-097) |
 | 2026-12-11T18:14:01Z | design-review | design-approval | human:komy (architect) | review design-015 PASS on design v015 sha256:cddb973923350431642542fd85db554e47b63685770f1c9f141c3b511b40c9bd, lead diff confirms only VER-219, RISK-223, ADR-018 and one 04 row plus header changed |
 | 2026-12-11T18:14:50Z | design-approval | design-approved | delivery-slicer | design v015 approved by komy (architect,risk-owner,data-owner) against sha256:cddb973923350431642542fd85db554e47b63685770f1c9f141c3b511b40c9bd |
+| 2026-12-11T18:17:04Z | design-approved | slicing | delivery-slicer | design v015 approved, delivery map updated to cite v015 with unchanged slice content |
+| 2026-12-11T18:17:12Z | slicing | delivery-approval | human:komy (product-owner) | delivery v008 frozen sha256:38d7dad6c53f95a78d85bda1e334d66b99005f5c06da4ad41b6076143bb0e8b2, same slices as v007, cites design v015 |

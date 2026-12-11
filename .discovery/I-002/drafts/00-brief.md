@@ -11,10 +11,13 @@
 > recorded and answered by komy as Q-139 and Q-140 (under "Questions";
 > wording-only update, the framing is unchanged). Older proposed questions (PQ-NN
 > up to PQ-115) are listed in `02-requirements.md`. Nothing here is decided
-> by the analyst. Open items stay `unknown`. `02-requirements.md` and later
-> drafts are NOT yet reworked; where this brief and they disagree, this
-> brief records komy's newer answers and the requirements rework follows
-> after this brief is approved.
+> by the analyst. Open items stay `unknown`. `02-requirements.md` has since
+> been reworked for these answers and for komy's later answers Q-141 to
+> Q-146, which refine this brief (for example Q-142: when only some birds
+> fit, the plan is for the birds that fit). Where this brief and
+> `02-requirements.md` differ, `02-requirements.md` governs (wording-only
+> update after review requirements-015 F-066; the framing is unchanged).
+> `04-system-design.md` to `07-execution-handoff.md` are not yet reworked.
 
 ## What changed in this rework (2026-12-11)
 komy reopened Gate 1 with a written request and reference pictures
@@ -115,11 +118,13 @@ all with receipt user-turn:2026-12-11).
 ## Where komy chose differently from the recommendation
 komy holds every capacity and decided these himself, after being told the
 trade-offs. They are recorded here, not re-argued, so that later gates see
-the risk each one carries.
+the risk each one carries. The table also lists answers given without a
+recommendation, and answers for which no record shows whether a
+recommendation was offered.
 
 | Answer | What was recommended | What komy chose | Risk it carries, in plain words |
 | --- | --- | --- | --- |
-| Q-120 | An honest result page saying what would fit, with no drawing, no picture and no full plan until the answers can hold the smallest house | The full plan and picture anyway, with strong warnings | A farmer may build or spend from a plan his land or money cannot support. Pictures are paid for on plans that cannot be built, which uses the picture money faster. The warnings are now set: the top line of Q-138 and the money warning of Q-128 |
+| Q-120 | An honest result page saying what would fit, with no drawing, no picture and no full plan until the answers can hold the smallest house | The full plan and picture anyway, with strong warnings | A farmer may build or spend from a plan his land or money cannot support. Pictures are paid for on plans that cannot be built, which uses the picture money faster. The top line of Q-138 and the money warning of Q-128 are set; whether "strong warnings" also means a line on the drawing and the money section is still to be asked (PQ-156 in `02-requirements.md`) |
 | Q-121 | Renting a ready-built house versus building | All three: rent a ready-built house, lease land and build, build on own land | More prices to find and keep current. Kenyan evidence for renting a ready-built poultry house is one listing only (SRC-061, low), so that line will be the least reliable in the plan |
 | Q-123 | One bird type per plan | One plan may mix bird types (still deep litter, no cages) | Each type has its own space, feed, cycle and money tables (SRC-058, SRC-061); mixing them makes plans harder to get right. Softened by Q-137 (recommended option): each type gets its own house or walled section, so broilers leaving every 5 to 6 weeks with a cleaning gap do not share a house with layers kept about 17 to 18 months (SRC-061); a mixed plan still needs more land, more drawings and more tables |
 | Q-125 | One AI picture per full plan | Up to 3 pictures per plan | Up to three times the picture cost per plan. Picture money now comes from its own budget (Q-135), so the KES 25,000 for Claude is not eaten by pictures, but the total monthly spending grows (see Q-135) |
@@ -127,6 +132,8 @@ the risk each one carries.
 | Q-126 | Never the county | The county is also sent | One more detail about the farmer goes to a second outside company. With farm size and bird numbers, a county can make a farm easier to pick out where few farmers keep birds |
 | Q-131 | The same privacy treatment as Claude, all before launch | Lighter for now: named in the notice only; keeping terms, the lawyer-checked exception for handling outside Kenya and accepted terms later | **Data-protection risk.** Farmers' answers would go to a company whose keeping period, place of handling and terms are not known or checked; the notice could not say honestly how long that company keeps them; the platform's own check fails any component handling personal data outside Kenya without an exception (SRC-032). The data-owner and the Kenyan lawyer must see this, and it may need a formal risk acceptance by the risk-owner at a later gate. When "later" ends is set by Q-136 (next row) |
 | Q-136 | No recommendation was given (the question only asked when "later" ends; the safer option offered was "before the planner goes public") | After launch, by a date komy sets at the design stage; the planner goes public first; the risk written down and accepted by komy; the notice says plainly we do not yet know how long that company keeps data | **Data-protection risk under Kenya's data protection law.** From launch until that date, real farmers' house sizes, bird type, bird numbers and county go to a company whose keeping period, place of handling and terms are unknown and unchecked, with no lawyer-checked exception for handling outside Kenya; the platform's own component check fails such a component (SRC-032). This needs **komy's formal risk acceptance as risk-owner, recorded at a later gate** (not given by this brief), and **the Kenyan lawyer's view** (the lawyer already checks the data handling before launch, Q-016, Q-118). Until both exist, the hosted test copy, where strangers can type real answers (handoff v018), must not send real answers to the picture company (lead's instruction and analyst reading of Q-136; since confirmed by komy, Q-140). The date itself is not yet set |
+| Q-146 | The vet and fundi added as checkers within 6 months after launch | Within 3 months after launch | A shorter window for the first expert check of tables built only from published sources; what happens if it is missed is not yet decided (PQ-147 in `02-requirements.md`) |
+| Q-006 (re-answered), Q-030 and Q-075 (re-answered), Q-117 | Not recorded: the receipt labels carry no "(Recommended)" and no record says whether a recommendation was offered; the lead confirms this from the session record for the approval brief | Q-006: layers, broilers and improved kienyeji. Q-030 and Q-075: published sources plus an "estimate only" warning for now, a qualified checker later, komy accepts the risk. Q-117: our drawing plus an AI picture service, pictures with labels | Q-030 and Q-075 are the largest safety change in this rework: no vet or fundi checks the numbers before launch (RISK-002, RISK-008, RISK-013). Q-117 brings in a second outside company and labels that can be wrong (RISK-017, RISK-018). Q-006 triples the tables to get right |
 | Q-138 | No recommendation was given (komy had already chosen a full plan, Q-120) | The plan is drawn for the number of birds the farmer asked for, with the top line "Your land or money is not enough; you would need about X more" | The drawing, costs and profit range describe a farm the farmer cannot hold or pay for; he may read them as something to build or borrow for (PA-06). Up to 3 pictures are paid for on such plans. "X" must come from the fixed tables, not the AI, to be honest (analyst reading of Q-008) |
 
 ## Requester and context
@@ -809,10 +816,11 @@ Proposed in this rework: PA-04, PA-05 and PA-06.
 - SRC-061 and SRC-063 rest partly on search excerpts; several price groups
   (building materials, wages, utilities, land lease) could not be checked
   on full pages (SRC-063).
-- `02-requirements.md` and later drafts still describe the earlier scope
-  (layers only, budget bands, refusals, no prices, Claude only, vet and
-  fundi checks before launch). They are reworked after this brief is
-  approved.
+- `02-requirements.md` is reworked for this brief and for Q-141 to Q-146,
+  and governs where it and this brief differ. `04-system-design.md` to
+  `07-execution-handoff.md` still describe the earlier scope (layers only,
+  budget bands, refusals, no prices, Claude only, vet and fundi checks
+  before launch) and are reworked after the requirements are approved.
 
 ## GOAL-001 - Free AI farm planner and mini business plan for any farmer in Kenya
 Owning-gate: 1

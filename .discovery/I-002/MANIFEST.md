@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: design-review
-Current-owner: architecture-reviewer
+Status: requirements-rework
+Current-owner: business-analyst
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: design v011 frozen sha256:b1ab638a922bb72684a09ad7c649d5f29167a75063846bec10b0eda522a9dd18 after review 010 rework → next: architecture-reviewer
+Latest-handoff: gate 2 reopened by komy: small reopen for Q-169 (release unconfirmed plans picture money after 7 days from plan start, counting through harm pauses, room judged at confirm, closes the design-011 F-063 misuse hole) and Q-165(a) (name the dipping case and put back-to-stay months first, deferred by Q-168); invalidated: requirements/v022 design/v009 delivery/v006 handoff/v032 → next: business-analyst
 
 ## Profile
 Profile: sensitive
@@ -128,9 +128,9 @@ Current-handoff: v032
 | requirements/v019 | requirements | v019 | sha256:283373c9b1c7198562aaa676262e4df3817988beb70fbe8922cd9e683a3704d3 | withdrawn |
 | requirements/v020 | requirements | v020 | sha256:ecdf149e4eda1e3501c5d43cf0a9b3d5980fd0b8cee3e4900ef6d4fbf63d1c78 | withdrawn |
 | requirements/v021 | requirements | v021 | sha256:22ae7c7b87d01c4f78c38a825a22052b083a2df3d9c763f453b614e3077c5014 | withdrawn |
-| requirements/v022 | requirements | v022 | sha256:504faf231a070d09ade89d453f5d87929e67ee7489988cc76be7d869ed39c45b | approved |
+| requirements/v022 | requirements | v022 | sha256:504faf231a070d09ade89d453f5d87929e67ee7489988cc76be7d869ed39c45b | invalidated |
 | design/v010 | design | v010 | sha256:6494297a396cb480f7a91d18cc15bbf79214cfafb0736f8ad771931a463cc79d | withdrawn |
-| design/v011 | design | v011 | sha256:b1ab638a922bb72684a09ad7c649d5f29167a75063846bec10b0eda522a9dd18 | candidate |
+| design/v011 | design | v011 | sha256:b1ab638a922bb72684a09ad7c649d5f29167a75063846bec10b0eda522a9dd18 | withdrawn |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -341,6 +341,7 @@ Current-handoff: v032
 | Q-167 | non-blocking | 4 | PQ-167: Which language for labels inside AI pictures? | product-owner | system-designer | before the picture slice | answered | Farmer's language (Recommended): labels in English or Swahili, switching to English if SPIKE-012 finds Swahili labels misspelled in more than 1 picture in 5 | komy; user-turn:2026-12-11/Pic labels: Farmer's language (Recommended) |
 | Q-168 | non-blocking | 2 | When is the small requirements reopen for Q-165(a) (naming the dipping case) done? | product-owner | lead | before launch wording review | answered | Later, after design (Recommended): keep the approved v022 wording now, design supports both, reopen later together with the translator wording review | komy; user-turn:2026-12-11/Reopen?: Later, after design (Recommended) |
 | Q-169 | blocking | 4 | Design review F-056: a full picture budget pauses all new plans for about a month because unconfirmed plans hold their picture money until deletion. How is this handled? | sponsor | system-designer | before design approval | answered | Free after 7 days (Recommended): release the held-back picture money if the farmer has not confirmed within 7 days, if they confirm later pictures are made only if budget is free | komy; user-turn:2026-12-11/Budget pause: Free after 7 days (Recommended) |
+| Q-170 | blocking | 2 | Q-169 details: do the 7 days keep counting during a harm pause, and when is room in the picture budget judged for a farmer who confirms after day 7? | sponsor | business-analyst | requirements approval | answered | Keep counting, judge at confirm (Recommended): the 7 days count from the plan's start regardless of a harm pause, and room in the picture budget is checked once when the farmer confirms | komy; user-turn:2026-12-11/7-day rule: Keep counting, judge at confirm (Recommended) |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |
@@ -455,6 +456,7 @@ Coverage: requirements v022 sha256:504faf231a070d09ade89d453f5d87929e67ee7489988
 | 2026-12-10T11:45:39Z | 2 | FR-001,FR-009,VER-009 | requirements/v012 design/v006 delivery/v005 handoff/v025 | VER-009 covers only below-minimum answers and must cover the reworked FR-009 (one line per wrong answer with the allowed range, both languages, the removed budget band) that komy asked for on 2026-12-10 | komy | user-turn:2026-12-10-fr009-name-the-answer |
 | 2026-12-10T11:51:45Z | 2 | FR-001,FR-009,VER-009,VER-001 | requirements/v012 design/v006 delivery/v005 handoff/v025 | requirements-013 F-048: VER-001 must check the budget band's choices after komy removed the under KES 200,000 band on 2026-12-10 | komy | user-turn:2026-12-10-fr001-remove-under-200k |
 | 2026-12-11T07:57:47Z | 1 | OUTCOME-001,BR-002,BR-003,FR-001,FR-009,FR-015,CON-003,CON-005,VER-016 | requirements/v014 design/v009 delivery/v006 handoff/v032 | komy planner rework: free entry of length, width and budget with honest advice instead of refusals, layers plus broilers plus kienyeji (replaces Q-006), mini business plan with costs, profit ranges, roadmap and rent vs build, labelled drawing plus an AI picture service with labels (changes CON-003), price ranges, and published sources plus an estimate-only warning for now instead of vet and fundi re-checks (replaces Q-030, Q-075) | komy | user-turn:2026-12-11/Yes, reopen |
+| 2026-12-11T14:55:20Z | 2 | BR-010,BR-011,FR-003,FR-023,FR-025,NFR-006,NFR-007,VER-002,VER-005,VER-032,VER-037,RISK-020 | requirements/v022 design/v009 delivery/v006 handoff/v032 | small reopen for Q-169 (release unconfirmed plans picture money after 7 days from plan start, counting through harm pauses, room judged at confirm, closes the design-011 F-063 misuse hole) and Q-165(a) (name the dipping case and put back-to-stay months first, deferred by Q-168) | komy | user-turn:2026-12-11/Reopen now: Yes, reopen now (Recommended) |
 
 ## Execution handoff receipts
 | When | Key | Hash | Event | Detail |
@@ -707,3 +709,4 @@ Coverage: requirements v022 sha256:504faf231a070d09ade89d453f5d87929e67ee7489988
 | 2026-12-11T14:07:40Z | designing | design-review | architecture-reviewer | design v010 frozen sha256:6494297a396cb480f7a91d18cc15bbf79214cfafb0736f8ad771931a463cc79d for the reworked planner |
 | 2026-12-11T14:13:47Z | design-review | design-rework | system-designer | review design-010 CHANGES_REQUESTED on v010: F-053 to F-056 medium, F-057 to F-062 low |
 | 2026-12-11T14:30:49Z | design-rework | design-review | architecture-reviewer | design v011 frozen sha256:b1ab638a922bb72684a09ad7c649d5f29167a75063846bec10b0eda522a9dd18 after review 010 rework |
+| 2026-12-11T14:55:20Z | design-review | requirements-rework | business-analyst | gate 2 reopened by komy: small reopen for Q-169 (release unconfirmed plans picture money after 7 days from plan start, counting through harm pauses, room judged at confirm, closes the design-011 F-063 misuse hole) and Q-165(a) (name the dipping case and put back-to-stay months first, deferred by Q-168); invalidated: requirements/v022 design/v009 delivery/v006 handoff/v032 |

@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: requirements-rework
-Current-owner: business-analyst
+Status: requirements-review
+Current-owner: independent-challenger
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: gate 2 reopened by komy: small reopen for Q-169 (release unconfirmed plans picture money after 7 days from plan start, counting through harm pauses, room judged at confirm, closes the design-011 F-063 misuse hole) and Q-165(a) (name the dipping case and put back-to-stay months first, deferred by Q-168); invalidated: requirements/v022 design/v009 delivery/v006 handoff/v032 → next: business-analyst
+Latest-handoff: requirements v023 frozen sha256:3e1b896e36f526bb384beb4b1dd44cc35437a508f372278355e9fb15ea5aeed9, small reopen for Q-169, Q-170, Q-165 → next: independent-challenger
 
 ## Profile
 Profile: sensitive
@@ -131,6 +131,7 @@ Current-handoff: v032
 | requirements/v022 | requirements | v022 | sha256:504faf231a070d09ade89d453f5d87929e67ee7489988cc76be7d869ed39c45b | invalidated |
 | design/v010 | design | v010 | sha256:6494297a396cb480f7a91d18cc15bbf79214cfafb0736f8ad771931a463cc79d | withdrawn |
 | design/v011 | design | v011 | sha256:b1ab638a922bb72684a09ad7c649d5f29167a75063846bec10b0eda522a9dd18 | withdrawn |
+| requirements/v023 | requirements | v023 | sha256:3e1b896e36f526bb384beb4b1dd44cc35437a508f372278355e9fb15ea5aeed9 | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -710,3 +711,4 @@ Coverage: requirements v022 sha256:504faf231a070d09ade89d453f5d87929e67ee7489988
 | 2026-12-11T14:13:47Z | design-review | design-rework | system-designer | review design-010 CHANGES_REQUESTED on v010: F-053 to F-056 medium, F-057 to F-062 low |
 | 2026-12-11T14:30:49Z | design-rework | design-review | architecture-reviewer | design v011 frozen sha256:b1ab638a922bb72684a09ad7c649d5f29167a75063846bec10b0eda522a9dd18 after review 010 rework |
 | 2026-12-11T14:55:20Z | design-review | requirements-rework | business-analyst | gate 2 reopened by komy: small reopen for Q-169 (release unconfirmed plans picture money after 7 days from plan start, counting through harm pauses, room judged at confirm, closes the design-011 F-063 misuse hole) and Q-165(a) (name the dipping case and put back-to-stay months first, deferred by Q-168); invalidated: requirements/v022 design/v009 delivery/v006 handoff/v032 |
+| 2026-12-11T15:01:24Z | requirements-rework | requirements-review | independent-challenger | requirements v023 frozen sha256:3e1b896e36f526bb384beb4b1dd44cc35437a508f372278355e9fb15ea5aeed9, small reopen for Q-169, Q-170, Q-165 |

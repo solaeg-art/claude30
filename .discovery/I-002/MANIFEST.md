@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: readiness-rework
-Current-owner: delivery-slicer
+Status: readiness-review
+Current-owner: independent-challenger
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: review readiness-032 NOT READY on handoff v036: F-104 and F-105 medium, F-106 and F-107 low → next: delivery-slicer
+Latest-handoff: handoff v037 frozen for SLICE-009 after readiness-032 rework (Q-177) → next: independent-challenger
 
 ## Profile
 Profile: sensitive
@@ -145,7 +145,8 @@ Current-handoff: v032
 | delivery/v008 | delivery | v008 | sha256:38d7dad6c53f95a78d85bda1e334d66b99005f5c06da4ad41b6076143bb0e8b2 | invalidated |
 | handoff/v035 | handoff | v035 | sha256:9bf52e5a03043d22b1b80258d8889a65c337416276050b8fb5e1fe911c200deb | withdrawn |
 | delivery/v009 | delivery | v009 | sha256:a572feaae4d6bbab31a3eefd240d19d3bd75464052abf535479721ae3074fa04 | approved |
-| handoff/v036 | handoff | v036 | sha256:73588a494de5ff766632e6f4ebde06ebefce87a7a22b0ab99e66be074677aa6e | candidate |
+| handoff/v036 | handoff | v036 | sha256:73588a494de5ff766632e6f4ebde06ebefce87a7a22b0ab99e66be074677aa6e | withdrawn |
+| handoff/v037 | handoff | v037 | sha256:6fb109c294024b12ed940c31452cd50e706412f83deb6de342e6c80427697c4f | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -799,3 +800,4 @@ Coverage: delivery v009 sha256:a572feaae4d6bbab31a3eefd240d19d3bd75464052abf5354
 | 2026-12-11T18:53:16Z | delivery-approval | slicing | delivery-slicer | delivery v009 approved by komy (product-owner,delivery-rep) against sha256:a572feaae4d6bbab31a3eefd240d19d3bd75464052abf535479721ae3074fa04; draft the Now-slice handoff packet |
 | 2026-12-11T18:53:27Z | slicing | readiness-review | independent-challenger | handoff v036 frozen for SLICE-009 with Q-176 timing, delivery v009 |
 | 2026-12-11T22:03:40Z | readiness-review | readiness-rework | delivery-slicer | review readiness-032 NOT READY on handoff v036: F-104 and F-105 medium, F-106 and F-107 low |
+| 2026-12-11T22:05:40Z | readiness-rework | readiness-review | independent-challenger | handoff v037 frozen for SLICE-009 after readiness-032 rework (Q-177) |

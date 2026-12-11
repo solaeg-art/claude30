@@ -49,3 +49,23 @@ session. Guide: evidence/I001-TASK-014R/guide.md (program day0-inventory.py sha2
 
 - Step 10 (after the cut-off 02:42:07Z): "old key gone"; new key /root/.nakuru-mark-hmac | 64 bytes | mode 600 | owner root | changed
   2026-12-11 02:47:08.326862565 +0000. Key never printed.
+- Step 12: program pasted; 12b sha256 e11f4d0f5e81ee0e6a8fb72273b4a6ee60394265aecd7d07ae3da33c9a6dfcfd, 544 lines (match).
+- Step 12c output (now 2026-12-11T02:49:47Z): key file present (mode 600, 64 bytes; never printed); run end @1796956327
+  (02:32:07Z); cut-off @1796956927 (02:42:07Z); deploy end @1796888072 (07:34:32Z); day 0 (Africa/Nairobi date of the cut-off)
+  2026-12-11; time zone Etc/UTC; markers run-id 912c34c97547, docs 6e851d36c122, ccdc78c0e45f, 25f6746fa9d1, c0922a9f6092.
+  (a) journal: entries 465849; run id occurrences 4; documentation-address occurrences 0; [REDACTED] lines with run id 3 (≥ 3: the
+  planner filter's redaction observed); journal total (AUTHORITATIVE) run id 4, docs 0; oldest entry 2026-12-08T14:54:27Z (2 d 11 h).
+  Kernel lines 889, run id 0, docs 0. Firewall lines in the journal 0.
+  Per container: worker run id 0 | docs 0 | red 0; web run id 4 | docs 0 | [REDACTED]+run id 3; db 0/0/0; caddy 0/0/0 (cross-check:
+  journal total 4 authoritative).
+  (b) worker, web, db, caddy all running on journald; json-file/local log files with content 0.
+  (c) kern.log none, size 0, 0/0; kern.log.1 oldest 2026-12-10T06:19:37Z, 0/0; kern.log.2.gz 2026-12-09T06:23:47Z, 0/0; syslog
+  2026-12-11T00:00:11Z, size 66491, run id 4, docs 0; syslog.1 2026-12-10T00:00:10Z, 0/0; syslog.2.gz 2026-12-09T00:00:06Z, 0/0;
+  syslog.3.gz 2026-12-08T17:14:44Z, 0/0. All under 6 days.
+  Other /var/log files: 0 of 48 hold a run-id or documentation-address marker.
+  db container journal (07:34:32Z to cut-off): lines 458 | LOG 458 | FATAL 0 | PANIC 0 | ERROR 0 | WARNING 0 | STATEMENT 0 | DETAIL 0;
+  db window first entry 2026-12-10T07:38:47Z, last 2026-12-11T02:39:18Z; other 0; lines holding a day-0 marker 0.
+  Known pre-fix line: /var/log/syslog.2.gz | date 2026-12-09T10:23:37 | tag 0cfb38edafb5[3801] | length 162 (known earlier content).
+  Result: sending-address not applicable: not captured; lines holding only the sending address: not applicable; journal totals run id
+  4, docs 0; done. 12d: program removed.
+- No STOP line. AC2 and AC3 expectations met (lead).

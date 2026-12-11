@@ -42,3 +42,5 @@ session. Guide: evidence/I001-TASK-014R/guide.md (program day0-inventory.py sha2
   plain-HTTP request to 443 went through the cloud session's outbound proxy; recorded as a fact); port_21/25/8080 exit 7 (blocked).
   Run end (lead's clock) 2026-12-11T02:31:16Z (1796956276). One extra GET of /test-phones/ with the run id at ~02:31:17Z confirmed the
   password form is present (1 password field, no password typed). Nothing submitted; no plan opened.
+- komy's end box (server clock): run end 2026-12-11T02:32:07Z (1796956327); cut-off 2026-12-11T02:42:07Z (1796956927); "cut-off is on
+  2026-12-11 (Nairobi)". Day 0 = 2026-12-11. Nothing sent by the lead after 02:31:17Z.

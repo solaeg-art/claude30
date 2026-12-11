@@ -15,7 +15,7 @@ Current-owner: business-analyst
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: gate 2 reopened by komy: widen the small reopen: Q-171 Confirm pressed during a harm pause counts when pressed for the 7-day rule (review requirements-022 F-082), and Q-172 the same 7-day release applies to the Claude step 2 set-aside (same misuse hole); invalidated: requirements/v022 design/v009 delivery/v006 handoff/v032 → next: business-analyst
+Latest-handoff: gate 2 reopened by komy: record the full impact of Q-172 (7-day release for the Claude step 2 set-aside): the cap requirement, its measure and its check change with BR-006; invalidated: requirements/v022 design/v009 delivery/v006 handoff/v032 → next: business-analyst
 
 ## Profile
 Profile: sensitive
@@ -461,6 +461,7 @@ Coverage: requirements v022 sha256:504faf231a070d09ade89d453f5d87929e67ee7489988
 | 2026-12-11T07:57:47Z | 1 | OUTCOME-001,BR-002,BR-003,FR-001,FR-009,FR-015,CON-003,CON-005,VER-016 | requirements/v014 design/v009 delivery/v006 handoff/v032 | komy planner rework: free entry of length, width and budget with honest advice instead of refusals, layers plus broilers plus kienyeji (replaces Q-006), mini business plan with costs, profit ranges, roadmap and rent vs build, labelled drawing plus an AI picture service with labels (changes CON-003), price ranges, and published sources plus an estimate-only warning for now instead of vet and fundi re-checks (replaces Q-030, Q-075) | komy | user-turn:2026-12-11/Yes, reopen |
 | 2026-12-11T14:55:20Z | 2 | BR-010,BR-011,FR-003,FR-023,FR-025,NFR-006,NFR-007,VER-002,VER-005,VER-032,VER-037,RISK-020 | requirements/v022 design/v009 delivery/v006 handoff/v032 | small reopen for Q-169 (release unconfirmed plans picture money after 7 days from plan start, counting through harm pauses, room judged at confirm, closes the design-011 F-063 misuse hole) and Q-165(a) (name the dipping case and put back-to-stay months first, deferred by Q-168) | komy | user-turn:2026-12-11/Reopen now: Yes, reopen now (Recommended) |
 | 2026-12-11T15:08:23Z | 2 | BR-006,RISK-006,FR-014,VER-024 | requirements/v022 design/v009 delivery/v006 handoff/v032 | widen the small reopen: Q-171 Confirm pressed during a harm pause counts when pressed for the 7-day rule (review requirements-022 F-082), and Q-172 the same 7-day release applies to the Claude step 2 set-aside (same misuse hole) | komy | user-turn:2026-12-11/Claude money: Yes, same 7 days (Recommended) |
+| 2026-12-11T15:15:42Z | 2 | FR-008,NFR-005,VER-008 | requirements/v022 design/v009 delivery/v006 handoff/v032 | record the full impact of Q-172 (7-day release for the Claude step 2 set-aside): the cap requirement, its measure and its check change with BR-006 | komy | user-turn:2026-12-11/Claude money: Yes, same 7 days (Recommended) |
 
 ## Execution handoff receipts
 | When | Key | Hash | Event | Detail |
@@ -717,3 +718,4 @@ Coverage: requirements v022 sha256:504faf231a070d09ade89d453f5d87929e67ee7489988
 | 2026-12-11T15:01:24Z | requirements-rework | requirements-review | independent-challenger | requirements v023 frozen sha256:3e1b896e36f526bb384beb4b1dd44cc35437a508f372278355e9fb15ea5aeed9, small reopen for Q-169, Q-170, Q-165 |
 | 2026-12-11T15:06:42Z | requirements-review | requirements-rework | business-analyst | review requirements-022 CHANGES_REQUESTED on v023: F-082 medium (Confirm during a harm pause vs 7-day release) |
 | 2026-12-11T15:08:23Z | requirements-rework | requirements-rework | business-analyst | gate 2 reopened by komy: widen the small reopen: Q-171 Confirm pressed during a harm pause counts when pressed for the 7-day rule (review requirements-022 F-082), and Q-172 the same 7-day release applies to the Claude step 2 set-aside (same misuse hole); invalidated: requirements/v022 design/v009 delivery/v006 handoff/v032 |
+| 2026-12-11T15:15:42Z | requirements-rework | requirements-rework | business-analyst | gate 2 reopened by komy: record the full impact of Q-172 (7-day release for the Claude step 2 set-aside): the cap requirement, its measure and its check change with BR-006; invalidated: requirements/v022 design/v009 delivery/v006 handoff/v032 |

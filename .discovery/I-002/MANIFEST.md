@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: design-rework
-Current-owner: system-designer
+Status: design-review
+Current-owner: architecture-reviewer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: review design-013 CHANGES_REQUESTED on v013: F-071 low (scope of the finding step) → next: system-designer
+Latest-handoff: design v014 frozen sha256:5c5f139a85cadd4d4fc075a974ec4ef93c844f88c9538d55ae8df5a7559e2923 after review 013 F-071 fix → next: architecture-reviewer
 
 ## Profile
 Profile: sensitive
@@ -136,7 +136,8 @@ Current-handoff: v032
 | requirements/v025 | requirements | v025 | sha256:a7949f3b085e50c90341bfcee1a9cb0fd70f5c0de887cc0be408367abaacb18e | invalidated |
 | design/v012 | design | v012 | sha256:dc5a3d34873edaadee7c9de5fa1bbe4c415ad6436e5f2d3f2bb1bcee566bf54b | withdrawn |
 | requirements/v026 | requirements | v026 | sha256:18ebe37a26c54b3a94bb2d859ed63db6f924f6ca21620acf99e66bd90a15478c | approved |
-| design/v013 | design | v013 | sha256:4bcf0b54d6d6ba56df4141169aa77fbd0003c324599de81ad0c5fe104501a486 | candidate |
+| design/v013 | design | v013 | sha256:4bcf0b54d6d6ba56df4141169aa77fbd0003c324599de81ad0c5fe104501a486 | withdrawn |
+| design/v014 | design | v014 | sha256:5c5f139a85cadd4d4fc075a974ec4ef93c844f88c9538d55ae8df5a7559e2923 | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -748,3 +749,4 @@ Coverage: requirements v026 sha256:18ebe37a26c54b3a94bb2d859ed63db6f924f6ca21620
 | 2026-12-11T17:31:40Z | options-review | designing | system-designer | DEC-041 decided by komy, all gate-3 decisions decided |
 | 2026-12-11T17:31:51Z | designing | design-review | architecture-reviewer | design v013 frozen sha256:4bcf0b54d6d6ba56df4141169aa77fbd0003c324599de81ad0c5fe104501a486 for requirements v026 and DEC-041 |
 | 2026-12-11T17:35:31Z | design-review | design-rework | system-designer | review design-013 CHANGES_REQUESTED on v013: F-071 low (scope of the finding step) |
+| 2026-12-11T17:37:57Z | design-rework | design-review | architecture-reviewer | design v014 frozen sha256:5c5f139a85cadd4d4fc075a974ec4ef93c844f88c9538d55ae8df5a7559e2923 after review 013 F-071 fix |

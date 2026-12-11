@@ -1,7 +1,10 @@
 # System design
 
-> Author: system designer. **Gate 4 for the reworked planner**, pass 012:
-> the rework of pass 011 (design v011) after review design-011
+> Author: system designer. **Gate 4 for the reworked planner**, pass 013:
+> the rework of pass 012 (design v012) after review design-012
+> (CHANGES_REQUESTED, F-069 and F-070), with komy's answer Q-174 built in
+> (see "Notes for the lead": it needs a small requirements reopen). Pass
+> 012 was the rework of pass 011 after review design-011
 > (CHANGES_REQUESTED, F-063 to F-068), against the newly approved
 > requirements v025, the small Gate 2 reopen of v022 that komy approved on
 > 2026-12-11 (Q-165 (a), Q-169 to Q-173, the Q-165 (b) wording). The
@@ -12,8 +15,8 @@
 > reopened Gate 1 on 2026-12-11. It replaces design v009, which stays
 > frozen in `baselines/design/v009/` for reference; parts of v009 that
 > still hold are restated here, not referenced, so this file stands alone.
-> Each finding's resolution is in "Review design-011 findings" near the
-> end; design-010's are kept above it.
+> Each finding's resolution is in "Review design-012 findings" near the
+> end; design-010's and design-011's are kept above it.
 >
 > **Inputs.** Approved requirements v025
 > (sha256:a7949f3b085e50c90341bfcee1a9cb0fd70f5c0de887cc0be408367abaacb18e,
@@ -437,12 +440,20 @@ its ledger entries, never on its state:
 - **Kept.** The first Confirm press let through to a step 2 attempt, or
   pressed during a harm pause (Q-171), clears the release time of the
   plan's open entries in the same transaction; kept entries go only when
-  step 2 is shown (with all pictures, for the picture one) or the plan is
-  deleted.
-- **Held until resume (Q-173).** A step 1 settle that finds a harm pause
-  open holds the result and marks its entries "held until resume"; the
-  transaction that ends the pause gives them the release time "pause end +
-  7 days". A later harm pause or a remade step 1 does not move it.
+  step 2 is shown (with all pictures, for the picture one), the plan is
+  deleted, or (next bullet) the finding withdraws the confirmation. A
+  counted visit after the resume makes a kept plan's step 2, so revisits
+  draw on kept money and never keep it alive.
+- **Held until resume (Q-173, Q-174).** A plan's first step 1 settle that
+  finds a harm pause open holds the result and marks its entries "held
+  until resume". The finding step marks the same way the kept entries of
+  every plan whose Confirm was kept during the pause and whose step 1 used
+  a version the finding names, and withdraws that confirmation (Q-174,
+  design-012 F-069). The transaction that ends the pause gives every
+  marked entry the release time "pause end + 7 days"; it is released then
+  unless the farmer has confirmed. A remade step 1's settle never sets or
+  moves the mark, so a later harm pause or a remade step 1 does not move
+  the date (design-012 observation).
 - **Late confirmation.** A Confirm press on a plan whose set-asides were
   released makes the Claude room check at that press (recorded + open
   Claude amounts + step 2 most-cost within the cap). Passing: a new kept
@@ -549,11 +560,15 @@ its hold is taken. Rules:
       the private link and "Confirm". No drawing or picture.
 3. **Open the link.** GET: light page with "Open my plan" and "Open for
    help"; unknown or deleted: the 200 "expired" page. "Open my plan" (POST)
-   sets the last visit, clears a stopped attempt, then shows the plan (with
-   any notice, flow 13), or the pause message in place of a held result, or
-   starts a due remake (flow 14), or, after a resume, makes the step 2 of a
-   plan whose Confirm was kept during the pause (flow 4, from its kept
-   amounts). At a counted visit to a step 2 plan with a
+   sets the last visit, clears a stopped attempt, then does the first that
+   applies, in this order (design-012 F-069): during a pause, the pause
+   message in place of a held result, or the plan with any notice (flow
+   13); after a resume, **a due remake first** (flow 14), for a held result
+   whose versions changed or a noticed step 1, including a plan whose
+   kept Confirm the finding withdrew (Q-174: the farmer then sees the
+   remade step 1 and must press Confirm again); otherwise, for a plan whose
+   Confirm was kept during the pause, its step 2 from the kept amounts
+   (flow 4); otherwise the plan. At a counted visit to a step 2 plan with a
    missing picture, the picture is queued again once for this visit if its
    set-aside rest covers it, no harm pause holds and the gate says
    *allowed* (*stand-in* off production) (FR-023); a plan marked "no
@@ -561,8 +576,11 @@ its hold is taken. Rules:
    set-aside and no picture rows (a lost "wanted" write, flow 4) has all 3
    pictures treated as missing.
 4. **Confirm and step 2.** "Confirm" (POST) counts as a visit. Under a lock
-   on the plan row: a running attempt gives the busy message; a noticed
-   step 1 is remade first (flow 14) and the press keeps nothing. Otherwise,
+   on the plan row: a running attempt gives the busy message; on a noticed
+   or remake-due step 1 the press starts the remake (flow 14; after a
+   resume, during a pause it only shows the notice) and keeps nothing: it
+   is not a confirmation, and the farmer confirms with a later press on
+   the remade step 1. Otherwise,
    under the month-row lock (Money rules, "The 7-day release"): due
    set-asides are released first; if the plan's set-asides are still open,
    they are kept from this press; if they were released, the late Claude
@@ -638,7 +656,13 @@ its hold is taken. Rules:
 9. **Harm pause, finding and resume.** As FR-014: recording a harm report
    under the month-row lock stops every Claude and picture admission; komy
    records the finding (no table wrong, or the table versions found wrong);
-   the resume is refused while a version recorded wrong is still loaded
+   a finding naming versions runs the **finding step** (idempotent, retried
+   hourly; Q-174, design-012 F-069): for each plan whose Confirm was kept
+   during this pause and whose shown step 1 used a named version, it marks
+   the plan's kept entries "held until resume" under the month-row lock,
+   then clears the plan's confirm choice and records "confirm withdrawn by
+   finding"; the resume cannot end the pause until the finding step has
+   finished for the latest finding; the resume is refused while a version recorded wrong is still loaded
    with no newer approved version (and, for a table a later checker has
    checked, that checker's re-check, ADR-003); the resume's three steps
    (admit and record the loaded versions; remove held results whose
@@ -711,10 +735,16 @@ its hold is taken. Rules:
 13. **Notices on shown plans.** From a finding naming a version wrong,
     every shown plan that used it shows the "used a figure since
     corrected" notice; a step 2 remade under corrected versions shows "made
-    under corrected figures".
+    under corrected figures". A plan whose kept Confirm the finding
+    withdrew shows the notice too, and, until it is remade, no Confirm.
 14. **Remakes.** After a resume, a remake is due for a held result whose
-    versions changed and for a noticed shown result. Only "Open my plan"
-    starts one: one per press, none while one runs, at most 3 per plan per
+    versions changed and for a noticed shown result. A counted visit starts
+    one, "Open my plan" or "Confirm" (FR-014: "an opening that counts as a
+    visit"; design-012 observation), and it comes before anything else
+    that visit would do (flow 3); never komy's help opening or a link
+    preview. A remade step 1 always clears any confirm choice left on the
+    plan, so its farmer confirms only by pressing Confirm on the remade
+    result. One per press, none while one runs, at most 3 per plan per
     EAT day, through the locked step; remakes count as requested (FR-012)
     and not again in FR-010. A remade step 2 recomputes the house details
     sent to the picture company; if they changed, the old pictures are
@@ -782,12 +812,13 @@ stateDiagram-v2
   writing --> held_step1: passes, pause open at settle
   held_step1 --> step1: first opening after resume, versions unchanged
   held_step1 --> remake_due: resume, a version changed
-  remake_due --> writing_remake: Open my plan
+  remake_due --> writing_remake: counted visit (Open my plan or Confirm)
   writing_remake --> step1: remake passes
   writing_remake --> remake_due: remake fails or stops
   step1 --> step1: Confirm during a harm pause (kept, waits for the resume), or late check fails
   step1 --> confirming: Confirm, no pause, set-asides open or late check passes
-  step1 --> confirming: first counted visit after the resume, Confirm kept
+  step1 --> confirming: first counted visit after the resume, Confirm kept and not withdrawn by the finding
+  step1 --> remake_due: resume, after a finding named a version step 1 used (a kept Confirm withdrawn, its money held until pause end plus 7 days)
   confirming --> step1: refused (nothing kept), or failed or stopped (set-asides stay kept)
   confirming --> step2: passes, no pause
   confirming --> held_step2: passes, pause open at settle
@@ -841,6 +872,8 @@ details.
 | 7-day release | Sweep missed (worker down) | Due entries are still released at the next locked step of any request, so no room check counts them; komy's page shows the next release time; the sweep heartbeat alerts after 3 hours |
 | Confirm kept | Plan-row write of the kept time lost after the platform commit | The ledger keeps the entries kept (source of truth); the plan shows step 1 and the next press finds them kept and continues as a confirmation; the hourly tidy-up copies the kept time back |
 | Resume | Ending the pause fails after the held marks were read | The held marks and the pause end are one platform transaction: either both happen or neither; the hourly retry repeats it |
+| Finding step | Stops after marking some kept plans' entries, before clearing their confirm choices | The marks are in the platform database first, so no kept plan of a named version can draw on its money as a confirmation; the hourly retry finishes the plan-row writes; the pause cannot end until it has finished; a remade step 1 clears any confirm choice still left (Q-174) |
+| Kept and noticed | First counted visit after the resume to a plan whose kept Confirm the finding withdrew | The step 1 is remade first; no step 2 is made from the old step 1; the farmer sees the remade step 1 and must press Confirm again; his set-asides are released at pause end + 7 days unless he has confirmed (design-012 F-069) |
 | Launch time | Status record value in another form, or differing from a database's | Startup refuses the switch, names the refusal and shows the database value on komy's page; recovery is a corrected release, same day (ADR-014, design-011 F-068) |
 | Platform database | Restored | Restore runbook planner steps ("Rollback"); the launch time and first real sending time come back from the planner database's launch record or the status record, never a new later time (ADR-014) |
 | Planner database | Lost | Recreated empty the same day; set-asides of lost plans released within about 3 hours after recreation; pictures lost with their plans |
@@ -930,12 +963,17 @@ baseline (A-002). Upper bound from FR-018: 60 new step 1 plans a day, about
   is 20 step 2 plans a month) less than KES 1,000 is ever open. The pot
   can pause new plans only (a) by recorded cost, at about 595 plans' worth
   of pictures made in a month at KES 16.8 a plan, until the month end;
-  (b) when a script at the full limit coincides with more than about 95
-  plans' pictures already made that month (KES 1,600 of room left over
-  420 set-asides), each such pause lasting at most about 7 days from its
-  oldest open set-aside (RISK-020); or (c) after a harm pause, when kept
-  presses never drawn on (up to about KES 8,400) and that month's made
-  pictures together pass the budget (RISK-226). Recovery and response: the
+  (b) when a script at the full limit coincides with pictures already
+  made that month for about 24 plans (starts bunched at the two ends of
+  the 7-day window: 480 set-asides, KES 400 of room) to about 95 plans
+  (steady starts: 420 set-asides, KES 1,600 of room), so at about the
+  target volume a script timing its starts across the EAT day change can
+  briefly pause new plans, text included, each such pause lasting at most
+  about 7 days from its oldest open set-aside (RISK-020, design-012
+  F-070); or (c) after a harm pause, when kept presses never drawn on (about
+  KES 8,400 to 9,600 at most, held until those plans are deleted, at most about a
+  month after the pause ends) and that month's made pictures together
+  pass the budget (RISK-226). Recovery and response: the
   7-day releases themselves; the free-room and pause-days warnings on
   komy's page; komy raising the budget or lowering the per-plan limit by
   a small release (a sponsor choice under DEC-040), or switching the
@@ -1188,7 +1226,11 @@ ADRs:
 ## Questions for komy
 No question is open for this design and this pass proposes none; the one
 decision it proposed, DEC-040 (the picture budget's amount under the
-7-day release), komy decided as sponsor: Option C, KES 10,000. The four
+7-day release), komy decided as sponsor: Option C, KES 10,000. komy also
+answered review design-012 F-069 as Q-174 (a kept Confirm whose step 1 a
+finding names does not carry over; remake first, confirm again, money
+reserved until 7 days after the pause ends), built here and needing a
+small requirements reopen ("Notes for the lead"). The four
 questions it raised are answered by komy and recorded in MANIFEST.md as
 Q-164 to Q-167; the review's budget question and the reopen's questions
 are answered as Q-169 to Q-173 and written into requirements v025:
@@ -1291,6 +1333,38 @@ are answered as Q-169 to Q-173 and written into requirements v025:
   worked figures, the free-room warning (KES 1,000), the OpenAI usage
   limit (about KES 12,500) and "Capacity" follow it. DEC-017's fixed list does not name the 7-day release; its choice of one
   ledger is unchanged, and the requirements govern the release list.
+- **Q-174 (komy's answer to design-012 F-069) does not fit approved v025
+  word for word; a small Gate 2 reopen is needed.** The design builds
+  Q-174 (ADR-007 (3a), ADR-012 (3b)), because the strict v025 reading
+  leaves the kept money of a withdrawn confirmation with no end (F-069).
+  Part of Q-174 already fits: FR-014 says "a noticed step 1 result cannot
+  be confirmed until it is remade", so remaking first and not making step
+  2 from the old step 1 is within v025. Two parts are new rules:
+  - **The kept Confirm does not carry over.** v025 says a press during a
+    harm pause "counts as confirming at the moment it is pressed" (FR-014
+    statement, FR-025's definition of "Confirms", reading 56 (b), reading
+    59 (a)) and that "after the resume ... a waiting confirm makes its
+    step 2 request" (FR-014 oracle (5)). Nothing in v025 withdraws a
+    counted confirmation when a later finding names the plan's version.
+  - **Kept money is released 7 days after the pause ends.** v025 releases
+    a kept set-aside only "when step 2 is shown with all its pictures or
+    the plan is deleted" (FR-025 statement; FR-008 statement, "Otherwise
+    an amount set aside is released when step 2 is shown or the plan is
+    deleted"), and its only "pause end plus 7 days" rule is for a step 1
+    result held back by the pause (Q-173). Q-174 adds a second case.
+  Items the reopen would touch: FR-014 (statement, Example if wanted, and
+  oracle items (2), (5), (6) and (10)); FR-025 (statement: the definition
+  of "Confirms" and the release list; acceptance oracle); FR-008
+  (statement's release list; oracle item (13)); BR-006 and BR-011 (the
+  bracketed exception "except for a step 1 result held back by a harm
+  pause"); NFR-005 and NFR-007 (the same exception in their measures);
+  VER-024 (the held-result fixture, a kept-then-noticed case) and the
+  pointers from VER-008 and VER-037; the "Exceptions" section ("Monthly
+  Claude cap reached", "Picture budget reached"); readings (56) (b), (59)
+  (a) and (61). No other rule changes. If the reopen is not approved, the
+  strict v025 build would keep such money until step 2 or deletion with
+  revisits extending it, which is the open-ended hold F-069 describes; the
+  designer does not recommend building that.
 - **A requirements consequence the design cannot remove** (v025 reading 62,
   for the lead): a farmer whose shown step 1 carries the "figure since
   corrected" notice cannot confirm until it is remade after the resume,
@@ -1371,15 +1445,26 @@ it is resolved in this pass. No finding is disputed.
 | F-067 (low) the 2-minute heartbeat limit was shorter than the 150-second call | The loop thread never makes or waits on a call: calls run on up to 3 call threads, and the loop writes its heartbeat at every wake, so a slow call never looks like a hang. A call started by a replaced generation that returns before its attempt is stopped (5 minutes) is stored and settled; the "attempt still current" check prevents storing twice | ADR-020 (1); flow 11; failure table; "Delegated to implementation"; RISK-216; VER-216 (2) |
 | F-068 (low) launch-time mismatch refusal had no precision and no recovery | Launch time and first real sending time written, shown, copied and compared in whole seconds UTC; any other form in the status record is malformed and refused with a named message; the recovery is a corrected release copying the value from komy's page, same day; a database launch time is never edited by hand | ADR-014; ADR-021 (2); "Deployment"; "Rollback"; "Operational ownership"; failure table; RISK-222; VER-217 (6) |
 
+## Review design-012 findings
+Each finding of review design-012 (on design v012), by number, with where
+it is resolved in pass 013. No finding is disputed.
+
+| Finding | Resolution | Where |
+| --- | --- | --- |
+| F-069 (medium) a Confirm kept during a harm pause whose step 1 is later noticed had no defined outcome | Built as komy's answer Q-174. The finding step marks the kept entries of every such plan "held until resume" (platform first), then withdraws its confirm choice; the pause cannot end before the step finishes. At the first counted visit after the resume the remake comes first; no step 2 is ever made from a step 1 that used a version found wrong; the farmer sees the remade step 1 and must press Confirm again; the money is released at pause end + 7 days unless he has confirmed, whatever the visits. Kept plans that are not noticed make step 2 at their first counted visit after the resume, so revisits draw on kept money and never keep it alive. Q-174 needs a small requirements reopen; its items are listed in "Notes for the lead" | ADR-007 (3), (3a), (4); ADR-012 (3b), (3c); ADR-019 (3); "Money rules"; flows 3, 4, 9, 13, 14; state diagram; failure table; 05 RISK-226, abuse and failure rows; VER-220 (4) |
+| F-070 (low) the "script plus pictures made" threshold used 420 set-asides, not 480 | Stated as a range: pictures already made for about 24 plans (starts bunched at the window's ends, 480 set-asides) to about 95 plans (steady starts, 420); at about the target volume a script timing its starts can briefly pause new plans, each pause bounded at about 7 days; the response and warnings are unchanged | 04 "Capacity" (b); ADR-019 (7) and Consequences; 05 first abuse row, failure row, RISK-020 row |
+| Observations | Remake trigger: any counted visit ("Open my plan" or "Confirm") starts a due remake, before anything else that visit does (flows 3, 4, 14, state diagram, ADR-012 (3c)). ADR-007 (4): only a plan's first step 1 settle (or the finding step) sets "held until resume"; a remake's settle never touches the release time. A confirmed plan's picture rest that can never pay a retry ("did not fit" for every missing picture) is released at that visit's retry check and those pictures are not retried (ADR-019 (6)). RISK-226 now says "until the plans are deleted, at most about a month after the pause ends" (a visit after the resume makes step 2). DEC-040's decided text says "about a month after the press"; the record is immutable, so the design states the corrected bound and the lead may note it to komy | as listed |
+
 ## Readiness for design review
 Every approved requirement has a design answer and a check; the six Gate 4
 observations from requirements-021 are answered; every decided Gate 3
 record, DEC-039 included, has its ADR; the Gate 3 check against v025
 led to DEC-040 (picture budget re-sizing), which komy decided as sponsor
 (Option C, KES 10,000) and which ADR-019 and the figures follow; the questions raised are answered (Q-164 to Q-167,
-Q-169 to Q-173); every finding of design-010 and design-011 has a
-resolution above; the design is built against approved requirements v025
-with nothing held back for a reopen. Before design approval komy, as
+Q-169 to Q-174); every finding of design-010, design-011 and design-012
+has a resolution above; the design is built against approved requirements
+v025 plus komy's Q-174, which needs a small requirements reopen before
+design approval ("Notes for the lead"). Before design approval komy, as
 risk-owner, must accept the design risks, including those whose wording
 changed in this pass (listed in `05` "Requirement risks after design" and
 the RISK nodes), and RISK-006 and RISK-020 again for their v025 wording.

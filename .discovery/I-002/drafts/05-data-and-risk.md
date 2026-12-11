@@ -584,7 +584,7 @@ Verification: VER-013, VER-219
 Statement: DEC-025 retires the refusal machinery and rewrites the form and engine, so packets remove or change planner tests that pass at the base; a removed test may have been the only check on a kept privacy property (deletion, logs, no identity).
 Likelihood: low
 Impact: medium
-Treatment: reduce: every removed or changed planner test is named in its packet with the property it checked and the test that now covers it; tests of kept parts (deletion, redaction, link, cookies, identity, router and grants, four-call limit) are never removed; VER-219 diffs the test inventory against the base
+Treatment: reduce: every removed or changed planner test is named in its packet with the property it checked and the test that now covers it; tests of kept parts (deletion, redaction, link, cookies, identity, router and grants, four-call limit) are never removed and stay byte-identical, with one named exception chosen by komy (readiness-030 F-097): the single `"<svg" in opened` assertion in `tests/test_planner_link.py` (line 200 at base 1756d3c), which checked that a drawing was shown on the reopened plan page, may change to assert the step 1 page shows no drawing, its packet naming the SLICE-010 test that covers the drawing on step 2; VER-219 diffs the test inventory against the base and fails on any other changed line
 Acceptance-owner: risk-owner
 Residual: yes
 
@@ -739,6 +739,6 @@ Evidence-owner: tester (building team)
 ## VER-219 - The retired refusal machinery is gone and the kept privacy tests still pass unchanged
 Owning-gate: 4
 Links: CON-001, FR-009, BR-005, RISK-223
-Method: `git diff <Base-sha>` and a test inventory: the validator, limits gate, drift check, refusal composer, answer-limits copy, budget bands and their counters are removed, with each removed test named in a packet with the sponsor's allowance and the test now covering its property; the tests of deletion, log redaction, the link, cookies, identity, the router and grants and the four-call limit are byte-identical and pass; the daily sweep no longer runs a limits check
+Method: `git diff <Base-sha>` and a test inventory: the validator, limits gate, drift check, refusal composer, answer-limits copy, budget bands and their counters are removed, with each removed test named in a packet with the sponsor's allowance and the test now covering its property; the tests of deletion, log redaction, the link, cookies, identity, the router and grants and the four-call limit are byte-identical and pass, with **one named exception** (komy's choice after readiness-030 F-097): in `tests/test_planner_link.py` the single assertion `"<svg" in opened` (line 200 at base 1756d3c) may change, and only it; the diff shows no other changed line in that file or in any other kept privacy test; its packet names what it checked (a drawing was shown on the reopened plan page), the new step 1 assertion that the reopened step 1 page shows no drawing, and the SLICE-010 test that covers the drawing on step 2; the daily sweep no longer runs a limits check
 Environment: build
 Evidence-owner: tester (building team); inspection by architect

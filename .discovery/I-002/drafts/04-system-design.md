@@ -1,8 +1,14 @@
 # System design
 
-> Author: system designer. **Gate 4 for the reworked planner**, pass 014:
-> the rework of pass 013 after review design-013 (CHANGES_REQUESTED, F-071:
-> the finding step's scope). Pass 013 was the rework of pass 012 (design
+> Author: system designer. **Gate 4 for the reworked planner**, pass 015:
+> a one-item Gate 4 reopen by komy after readiness review readiness-030
+> F-097: only the `"<svg" in opened` assertion of
+> `tests/test_planner_link.py` (line 200 at base 1756d3c) may change, since
+> the new step 1 page has no drawing; every other kept privacy test stays
+> byte-identical (VER-219, RISK-223, ADR-018, "Order of edits to shared
+> files"). Nothing else changed. Pass 014 was the rework of pass 013 after
+> review design-013 (CHANGES_REQUESTED, F-071: the finding step's scope).
+> Pass 013 was the rework of pass 012 (design
 > v012) after review design-012 (CHANGES_REQUESTED, F-069 and F-070), with
 > komy's answer Q-174 built in,
 > now against approved requirements v026, which adds Q-174 to v025
@@ -1061,7 +1067,7 @@ as added lines only:
 | `apps/core/jobs.py` | One job-list entry, `planner_pictures` (every minute), which keeps the picture loop alive (ADR-020); the existing `planner_sweep` entry stays |
 | `apps/ops/inventory.py` | The exception field and "allowed by exception" (DEC-010, ADR-010) and the interim state "allowed by accepted risk until <deadline>" read from the status record (DEC-038, ADR-021); needs the sponsor's allowance in the packet (CON-001) |
 | `config/settings/base.py` | Settings names for the picture key and the picture stand-in switch, with defaults needing no value in the build |
-| Planner tests at the base | Removed or changed only as named in a packet with the sponsor's allowance (DEC-025, ADR-018) |
+| Planner tests at the base | Removed or changed only as named in a packet with the sponsor's allowance (DEC-025, ADR-018); kept privacy tests stay byte-identical except the one `"<svg" in opened` assertion in `tests/test_planner_link.py` (readiness-030 F-097, VER-219) |
 
 No template, style, URL or deploy file outside the planner changes.
 

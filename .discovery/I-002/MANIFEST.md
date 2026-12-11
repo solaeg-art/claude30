@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: requirements-review
-Current-owner: independent-challenger
+Status: requirements-rework
+Current-owner: business-analyst
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: requirements v023 frozen sha256:3e1b896e36f526bb384beb4b1dd44cc35437a508f372278355e9fb15ea5aeed9, small reopen for Q-169, Q-170, Q-165 → next: independent-challenger
+Latest-handoff: gate 2 reopened by komy: widen the small reopen: Q-171 Confirm pressed during a harm pause counts when pressed for the 7-day rule (review requirements-022 F-082), and Q-172 the same 7-day release applies to the Claude step 2 set-aside (same misuse hole); invalidated: requirements/v022 design/v009 delivery/v006 handoff/v032 → next: business-analyst
 
 ## Profile
 Profile: sensitive
@@ -131,7 +131,7 @@ Current-handoff: v032
 | requirements/v022 | requirements | v022 | sha256:504faf231a070d09ade89d453f5d87929e67ee7489988cc76be7d869ed39c45b | invalidated |
 | design/v010 | design | v010 | sha256:6494297a396cb480f7a91d18cc15bbf79214cfafb0736f8ad771931a463cc79d | withdrawn |
 | design/v011 | design | v011 | sha256:b1ab638a922bb72684a09ad7c649d5f29167a75063846bec10b0eda522a9dd18 | withdrawn |
-| requirements/v023 | requirements | v023 | sha256:3e1b896e36f526bb384beb4b1dd44cc35437a508f372278355e9fb15ea5aeed9 | candidate |
+| requirements/v023 | requirements | v023 | sha256:3e1b896e36f526bb384beb4b1dd44cc35437a508f372278355e9fb15ea5aeed9 | withdrawn |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -343,6 +343,8 @@ Current-handoff: v032
 | Q-168 | non-blocking | 2 | When is the small requirements reopen for Q-165(a) (naming the dipping case) done? | product-owner | lead | before launch wording review | answered | Later, after design (Recommended): keep the approved v022 wording now, design supports both, reopen later together with the translator wording review | komy; user-turn:2026-12-11/Reopen?: Later, after design (Recommended) |
 | Q-169 | blocking | 4 | Design review F-056: a full picture budget pauses all new plans for about a month because unconfirmed plans hold their picture money until deletion. How is this handled? | sponsor | system-designer | before design approval | answered | Free after 7 days (Recommended): release the held-back picture money if the farmer has not confirmed within 7 days, if they confirm later pictures are made only if budget is free | komy; user-turn:2026-12-11/Budget pause: Free after 7 days (Recommended) |
 | Q-170 | blocking | 2 | Q-169 details: do the 7 days keep counting during a harm pause, and when is room in the picture budget judged for a farmer who confirms after day 7? | sponsor | business-analyst | requirements approval | answered | Keep counting, judge at confirm (Recommended): the 7 days count from the plan's start regardless of a harm pause, and room in the picture budget is checked once when the farmer confirms | komy; user-turn:2026-12-11/7-day rule: Keep counting, judge at confirm (Recommended) |
+| Q-171 | blocking | 2 | Review F-082: when does a Confirm pressed during a harm pause count for the 7-day picture rule? | sponsor | business-analyst | requirements approval | answered | Counts when pressed (Recommended): picture money is kept from the moment the farmer pressed and the room check happens then | komy; user-turn:2026-12-11/Pause press: Counts when pressed (Recommended) |
+| Q-172 | blocking | 2 | Apply the same 7-day release to the Claude step 2 set-aside so revisits cannot hold the KES 25,000 cap? | sponsor | business-analyst | requirements approval | answered | Yes, same 7 days (Recommended): an unconfirmed plan's Claude step 2 set-aside is released 7 days after the plan's start, like the picture money | komy; user-turn:2026-12-11/Claude money: Yes, same 7 days (Recommended) |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |
@@ -458,6 +460,7 @@ Coverage: requirements v022 sha256:504faf231a070d09ade89d453f5d87929e67ee7489988
 | 2026-12-10T11:51:45Z | 2 | FR-001,FR-009,VER-009,VER-001 | requirements/v012 design/v006 delivery/v005 handoff/v025 | requirements-013 F-048: VER-001 must check the budget band's choices after komy removed the under KES 200,000 band on 2026-12-10 | komy | user-turn:2026-12-10-fr001-remove-under-200k |
 | 2026-12-11T07:57:47Z | 1 | OUTCOME-001,BR-002,BR-003,FR-001,FR-009,FR-015,CON-003,CON-005,VER-016 | requirements/v014 design/v009 delivery/v006 handoff/v032 | komy planner rework: free entry of length, width and budget with honest advice instead of refusals, layers plus broilers plus kienyeji (replaces Q-006), mini business plan with costs, profit ranges, roadmap and rent vs build, labelled drawing plus an AI picture service with labels (changes CON-003), price ranges, and published sources plus an estimate-only warning for now instead of vet and fundi re-checks (replaces Q-030, Q-075) | komy | user-turn:2026-12-11/Yes, reopen |
 | 2026-12-11T14:55:20Z | 2 | BR-010,BR-011,FR-003,FR-023,FR-025,NFR-006,NFR-007,VER-002,VER-005,VER-032,VER-037,RISK-020 | requirements/v022 design/v009 delivery/v006 handoff/v032 | small reopen for Q-169 (release unconfirmed plans picture money after 7 days from plan start, counting through harm pauses, room judged at confirm, closes the design-011 F-063 misuse hole) and Q-165(a) (name the dipping case and put back-to-stay months first, deferred by Q-168) | komy | user-turn:2026-12-11/Reopen now: Yes, reopen now (Recommended) |
+| 2026-12-11T15:08:23Z | 2 | BR-006,RISK-006,FR-014,VER-024 | requirements/v022 design/v009 delivery/v006 handoff/v032 | widen the small reopen: Q-171 Confirm pressed during a harm pause counts when pressed for the 7-day rule (review requirements-022 F-082), and Q-172 the same 7-day release applies to the Claude step 2 set-aside (same misuse hole) | komy | user-turn:2026-12-11/Claude money: Yes, same 7 days (Recommended) |
 
 ## Execution handoff receipts
 | When | Key | Hash | Event | Detail |
@@ -712,3 +715,5 @@ Coverage: requirements v022 sha256:504faf231a070d09ade89d453f5d87929e67ee7489988
 | 2026-12-11T14:30:49Z | design-rework | design-review | architecture-reviewer | design v011 frozen sha256:b1ab638a922bb72684a09ad7c649d5f29167a75063846bec10b0eda522a9dd18 after review 010 rework |
 | 2026-12-11T14:55:20Z | design-review | requirements-rework | business-analyst | gate 2 reopened by komy: small reopen for Q-169 (release unconfirmed plans picture money after 7 days from plan start, counting through harm pauses, room judged at confirm, closes the design-011 F-063 misuse hole) and Q-165(a) (name the dipping case and put back-to-stay months first, deferred by Q-168); invalidated: requirements/v022 design/v009 delivery/v006 handoff/v032 |
 | 2026-12-11T15:01:24Z | requirements-rework | requirements-review | independent-challenger | requirements v023 frozen sha256:3e1b896e36f526bb384beb4b1dd44cc35437a508f372278355e9fb15ea5aeed9, small reopen for Q-169, Q-170, Q-165 |
+| 2026-12-11T15:06:42Z | requirements-review | requirements-rework | business-analyst | review requirements-022 CHANGES_REQUESTED on v023: F-082 medium (Confirm during a harm pause vs 7-day release) |
+| 2026-12-11T15:08:23Z | requirements-rework | requirements-rework | business-analyst | gate 2 reopened by komy: widen the small reopen: Q-171 Confirm pressed during a harm pause counts when pressed for the 7-day rule (review requirements-022 F-082), and Q-172 the same 7-day release applies to the Claude step 2 set-aside (same misuse hole); invalidated: requirements/v022 design/v009 delivery/v006 handoff/v032 |

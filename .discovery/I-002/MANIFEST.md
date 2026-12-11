@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: requirements-review
-Current-owner: independent-challenger
+Status: requirements-rework
+Current-owner: business-analyst
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: requirements v017 frozen sha256:2f59ae4983869be1596ce7f0ce686c617befa0d878082047646d9d71410801dd after review 015 rework, Q-148 to Q-156 answered, only non-blocking questions open → next: independent-challenger
+Latest-handoff: review requirements-016 CHANGES_REQUESTED on v017: F-067 and F-068 medium, F-069 to F-072 low → next: business-analyst
 
 ## Profile
 Profile: sensitive
@@ -310,7 +310,7 @@ Current-handoff: v032
 | Q-144 | blocking | 2 | PQ-144: Do remade plans get new AI pictures, and what if a picture fails? | sponsor | business-analyst | requirements approval | answered | New only if house changed (Recommended): new pictures only if house details changed and the picture budget has room, otherwise no pictures, a failed picture never holds up the plan and a line says use the measured drawing | komy; user-turn:2026-12-11/Remakes: New only if house changed (Recommended) |
 | Q-145 | blocking | 2 | PQ-145: What do we tell farmers about non-money numbers not yet checked by a vet or fundi? | product-owner | business-analyst | requirements approval | answered | Warning line + fundi note (Recommended): one line on every result, estimates from published sources not yet checked by a vet or fundi, translated and lawyer-checked, and the materials list says approximate, confirm with your fundi | komy; user-turn:2026-12-11/Unchecked: Warning line + fundi note (Recommended) |
 | Q-146 | non-blocking | 2 | PQ-146: By when are the vet and fundi added as checkers, and what changes then? | product-owner | business-analyst | requirements approval | answered | Within 3 months (komy chose this over the recommended 6): vet and fundi added within 3 months after launch, after that changes to a table they checked need their re-check and the not-yet-checked lines come off | komy; user-turn:2026-12-11/Checkers by: Within 3 months |
-| Q-147 | non-blocking | 2 | PQ-147: If 3 months after launch the vet or fundi is still not in place, what happens? | product-owner | business-analyst | design approval | open | — | none |
+| Q-147 | non-blocking | 2 | PQ-147: If 3 months after launch the vet or fundi is still not in place, what happens? | product-owner | business-analyst | design approval | answered | Keep running, new date (Recommended): the planner keeps running with the not-yet-checked lines, komy records why it is late and sets a new date at most 3 months later | komy; user-turn:2026-12-11/No checker: Keep running, new date (Recommended) |
 | Q-148 | blocking | 2 | PQ-148: How are money ranges worked out: bad, typical and good cases, one range, or typical only? | product-owner | business-analyst | requirements approval | answered | Bad / typical / good (Recommended): bad case uses high costs, low prices and poor results so it can show a loss, with a You could lose money line | komy; user-turn:2026-12-11/Money cases: Bad / typical / good (Recommended) |
 | Q-149 | blocking | 2 | PQ-149: Is the money enough if the budget is between the low and high cost? | product-owner | business-analyst | requirements approval | answered | Judge at high cost (Recommended): enough only if the budget covers the high end, otherwise plan for the birds the money covers at high prices | komy; user-turn:2026-12-11/Enough when: Judge at high cost (Recommended) |
 | Q-150 | blocking | 2 | PQ-150: Does the first-year figure take away the setup money, and do we show when it comes back? | product-owner | business-analyst | requirements approval | answered | Yes, show payback (Recommended): first-year figure after setup costs, plus setup money comes back in about X-Y months or not within 3 years | komy; user-turn:2026-12-11/Payback: Yes, show payback (Recommended) |
@@ -320,6 +320,9 @@ Current-handoff: v032
 | Q-154 | blocking | 2 | PQ-154: Bird number limits per plan, and several houses per type when one cannot hold them? | product-owner | business-analyst | requirements approval | answered | 20-5,000 per type (Recommended): 20 to 5,000 birds of each type, several houses when one house of the largest allowed size cannot hold them | komy; user-turn:2026-12-11/Bird limits: 20-5,000 per type (Recommended) |
 | Q-155 | blocking | 2 | PQ-155: Show about 5 farmers a made-up plan and a not-enough plan before launch and record what they understood? | product-owner | business-analyst | requirements approval | answered | Yes, before launch (Recommended): about 5 farmers see a made-up plan and a not-enough plan, what they understood is recorded, a launch condition | komy; user-turn:2026-12-11/Farmer test: Yes, before launch (Recommended) |
 | Q-156 | blocking | 2 | PQ-156: What are the strong warnings on a not-enough plan? | product-owner | business-analyst | requirements approval | answered | Two fixed lines (Recommended): on the drawing This drawing is for the birds you asked for. It does not fit your land. On the money These costs are for the birds you asked for. Your money does not cover them. Plus the top line and standard warnings | komy; user-turn:2026-12-11/Warnings: Two fixed lines (Recommended) |
+| Q-157 | non-blocking | 2 | PQ-157: Does the 3-month privacy limit count from launch or from the first real sending, whichever comes first? | data-owner | business-analyst | design approval | answered | Whichever comes first (Recommended): launch or first real sending, whichever is earlier | komy; user-turn:2026-12-11/Count from: Whichever comes first (Recommended) |
+| Q-158 | non-blocking | 2 | PQ-158: If farmers in the read-through misread the plans, what happens? | product-owner | business-analyst | design approval | answered | Fix and re-test (Recommended): change the wording and show it to farmers again before launch | komy; user-turn:2026-12-11/Misread: Fix and re-test (Recommended) |
+| Q-159 | blocking | 2 | PQ-159 (review F-068): Does the lawyer-checked cross-border exception step count as done only if the lawyer's written check finds it adequate? | data-owner | business-analyst | requirements approval | answered | Only if lawyer finds it OK (Recommended): the step counts only if the lawyer's written check finds it adequate, otherwise AI pictures stay stopped after the 3-month limit | komy; user-turn:2026-12-11/Lawyer check: Only if lawyer finds it OK (Recommended) |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |
@@ -643,3 +646,4 @@ Coverage: handoff v032 sha256:97a233d54f506b7dc4e20307ddecd02f4dcaba1d611fbabed1
 | 2026-12-11T09:32:58Z | discovery | requirements-review | independent-challenger | requirements v016 frozen sha256:febb0653b976a6b754f16cdb66d86b51c5144419b55f4b48839ce50a6d9a35ac, trace ok 89 requirements all verified, no open blocking question |
 | 2026-12-11T09:39:00Z | requirements-review | requirements-rework | business-analyst | review requirements-015 CHANGES_REQUESTED on v016: F-054 high, F-055 to F-062 medium, F-063 to F-066 low |
 | 2026-12-11T10:18:50Z | requirements-rework | requirements-review | independent-challenger | requirements v017 frozen sha256:2f59ae4983869be1596ce7f0ce686c617befa0d878082047646d9d71410801dd after review 015 rework, Q-148 to Q-156 answered, only non-blocking questions open |
+| 2026-12-11T10:23:05Z | requirements-review | requirements-rework | business-analyst | review requirements-016 CHANGES_REQUESTED on v017: F-067 and F-068 medium, F-069 to F-072 low |

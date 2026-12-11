@@ -17,6 +17,10 @@
 > fit, the plan is for the birds that fit). Where this brief and
 > `02-requirements.md` differ, `02-requirements.md` governs (wording-only
 > update after review requirements-015 F-066; the framing is unchanged).
+> komy's later answers Q-148 to Q-156 are written into `02-requirements.md`;
+> this brief records only Q-152, chosen against the recommendation, in
+> "Where komy chose differently", and the assumptions now recorded as
+> A-004 to A-006 (wording-only update).
 > `04-system-design.md` to `07-execution-handoff.md` are not yet reworked.
 
 ## What changed in this rework (2026-12-11)
@@ -119,12 +123,14 @@ all with receipt user-turn:2026-12-11).
 komy holds every capacity and decided these himself, after being told the
 trade-offs. They are recorded here, not re-argued, so that later gates see
 the risk each one carries. The table also lists answers given without a
-recommendation, and answers for which no record shows whether a
-recommendation was offered.
+recommendation. For Q-006, Q-030, Q-075 and Q-117, whose MANIFEST.md
+labels carry no "(Recommended)", the lead confirmed from the session
+record what was offered (rows below). Of the later answers Q-148 to
+Q-156, only Q-152 was chosen against the recommendation.
 
 | Answer | What was recommended | What komy chose | Risk it carries, in plain words |
 | --- | --- | --- | --- |
-| Q-120 | An honest result page saying what would fit, with no drawing, no picture and no full plan until the answers can hold the smallest house | The full plan and picture anyway, with strong warnings | A farmer may build or spend from a plan his land or money cannot support. Pictures are paid for on plans that cannot be built, which uses the picture money faster. The top line of Q-138 and the money warning of Q-128 are set; whether "strong warnings" also means a line on the drawing and the money section is still to be asked (PQ-156 in `02-requirements.md`) |
+| Q-120 | An honest result page saying what would fit, with no drawing, no picture and no full plan until the answers can hold the smallest house | The full plan and picture anyway, with strong warnings | A farmer may build or spend from a plan his land or money cannot support. Pictures are paid for on plans that cannot be built, which uses the picture money faster. The top line of Q-138 and the money warning of Q-128 are set; komy has since added two fixed lines, on the drawing and the money section (Q-156), and a read-through with about 5 farmers before launch (Q-155, LP-P10 in `02-requirements.md`) |
 | Q-121 | Renting a ready-built house versus building | All three: rent a ready-built house, lease land and build, build on own land | More prices to find and keep current. Kenyan evidence for renting a ready-built poultry house is one listing only (SRC-061, low), so that line will be the least reliable in the plan |
 | Q-123 | One bird type per plan | One plan may mix bird types (still deep litter, no cages) | Each type has its own space, feed, cycle and money tables (SRC-058, SRC-061); mixing them makes plans harder to get right. Softened by Q-137 (recommended option): each type gets its own house or walled section, so broilers leaving every 5 to 6 weeks with a cleaning gap do not share a house with layers kept about 17 to 18 months (SRC-061); a mixed plan still needs more land, more drawings and more tables |
 | Q-125 | One AI picture per full plan | Up to 3 pictures per plan | Up to three times the picture cost per plan. Picture money now comes from its own budget (Q-135), so the KES 25,000 for Claude is not eaten by pictures, but the total monthly spending grows (see Q-135) |
@@ -132,9 +138,11 @@ recommendation was offered.
 | Q-126 | Never the county | The county is also sent | One more detail about the farmer goes to a second outside company. With farm size and bird numbers, a county can make a farm easier to pick out where few farmers keep birds |
 | Q-131 | The same privacy treatment as Claude, all before launch | Lighter for now: named in the notice only; keeping terms, the lawyer-checked exception for handling outside Kenya and accepted terms later | **Data-protection risk.** Farmers' answers would go to a company whose keeping period, place of handling and terms are not known or checked; the notice could not say honestly how long that company keeps them; the platform's own check fails any component handling personal data outside Kenya without an exception (SRC-032). The data-owner and the Kenyan lawyer must see this, and it may need a formal risk acceptance by the risk-owner at a later gate. When "later" ends is set by Q-136 (next row) |
 | Q-136 | No recommendation was given (the question only asked when "later" ends; the safer option offered was "before the planner goes public") | After launch, by a date komy sets at the design stage; the planner goes public first; the risk written down and accepted by komy; the notice says plainly we do not yet know how long that company keeps data | **Data-protection risk under Kenya's data protection law.** From launch until that date, real farmers' house sizes, bird type, bird numbers and county go to a company whose keeping period, place of handling and terms are unknown and unchecked, with no lawyer-checked exception for handling outside Kenya; the platform's own component check fails such a component (SRC-032). This needs **komy's formal risk acceptance as risk-owner, recorded at a later gate** (not given by this brief), and **the Kenyan lawyer's view** (the lawyer already checks the data handling before launch, Q-016, Q-118). Until both exist, the hosted test copy, where strangers can type real answers (handoff v018), must not send real answers to the picture company (lead's instruction and analyst reading of Q-136; since confirmed by komy, Q-140). The date itself is not yet set |
-| Q-146 | The vet and fundi added as checkers within 6 months after launch | Within 3 months after launch | A shorter window for the first expert check of tables built only from published sources; what happens if it is missed is not yet decided (PQ-147 in `02-requirements.md`) |
-| Q-006 (re-answered), Q-030 and Q-075 (re-answered), Q-117 | Not recorded: the receipt labels carry no "(Recommended)" and no record says whether a recommendation was offered; the lead confirms this from the session record for the approval brief | Q-006: layers, broilers and improved kienyeji. Q-030 and Q-075: published sources plus an "estimate only" warning for now, a qualified checker later, komy accepts the risk. Q-117: our drawing plus an AI picture service, pictures with labels | Q-030 and Q-075 are the largest safety change in this rework: no vet or fundi checks the numbers before launch (RISK-002, RISK-008, RISK-013). Q-117 brings in a second outside company and labels that can be wrong (RISK-017, RISK-018). Q-006 triples the tables to get right |
-| Q-138 | No recommendation was given (komy had already chosen a full plan, Q-120) | The plan is drawn for the number of birds the farmer asked for, with the top line "Your land or money is not enough; you would need about X more" | The drawing, costs and profit range describe a farm the farmer cannot hold or pay for; he may read them as something to build or borrow for (PA-06). Up to 3 pictures are paid for on such plans. "X" must come from the fixed tables, not the AI, to be honest (analyst reading of Q-008) |
+| Q-146 | The vet and fundi added as checkers within 6 months after launch | Within 3 months after launch | A shorter window for the first expert check of tables built only from published sources; what happens if it is missed is not yet decided (Q-147, non-blocking, open, due before design approval) |
+| Q-152 | If the Kenyan lawyer advises against sending farm details to the picture company: no AI pictures (our drawing only) until the company's terms and the exception are in place | **Send anyway**: the details go to the picture company even if the lawyer advises against it. komy was told this is a serious legal risk | **Serious legal risk under Kenya's data protection law.** Farmers' house sizes, bird type, bird numbers and county may go to a company whose keeping is unknown, knowingly against the advice of the Kenyan lawyer; this may break the law and could expose komy and the platform to complaints and action by the data protection regulator. The lawyer's view is still obtained and recorded before any real sending, but it does not stop the sending. This needs **komy's explicit risk acceptance as risk-owner at approval**, for RISK-017's wording, which now says this plainly. It is limited by Q-153: if the picture company's privacy steps (one of which is a lawyer-checked exception) are not done within 3 months after launch, AI pictures stop until they are; Q-140 still holds: the hosted test copy sends nothing real until komy's acceptance and the lawyer's view exist |
+| Q-030 and Q-075 (re-answered) | "Qualified person": a qualified vet or livestock officer and fundi or quantity surveyor check the numbers (the lead's recommendation, from the session record) | "Sources + warning for now": published sources plus an "estimate only" warning, a qualified checker added later, komy accepts the risk | The largest safety change in this rework: no vet or fundi checks the numbers before launch (RISK-002, RISK-008, RISK-013); the vet and fundi are added within 3 months after launch (Q-146) |
+| Q-006 (re-answered) and Q-117 | No recommendation was given: the lead offered options with no "Recommended" label in the first and second rounds (from the session record) | Q-006: layers, broilers and improved kienyeji. Q-117: our drawing plus an AI picture service, pictures with labels | Q-006 triples the tables to get right. Q-117 brings in a second outside company and labels that can be wrong (RISK-017, RISK-018) |
+| Q-138 | No recommendation was given (komy had already chosen a full plan, Q-120) | The plan is drawn for the number of birds the farmer asked for, with the top line "Your land or money is not enough; you would need about X more" | The drawing, costs and profit range describe a farm the farmer cannot hold or pay for; he may read them as something to build or borrow for (A-006). Up to 3 pictures are paid for on such plans. "X" must come from the fixed tables, not the AI, to be honest (analyst reading of Q-008) |
 
 ## Requester and context
 komy, the solo owner of the existing Kenya poultry group-buying platform,
@@ -795,24 +803,27 @@ recommendation beyond the lead's instruction it restates.
 
 ## Assumptions
 Recorded: A-001 and A-002 open, A-003 validated (MANIFEST.md Assumptions).
-Proposed in this rework: PA-04, PA-05 and PA-06.
+Proposed in this rework as PA-04, PA-05 and PA-06, and since recorded by
+the lead as A-004, A-005 and A-006 (open). A-004 and A-006 are tested by
+the farmer read-through with about 5 farmers before launch (Q-155).
 
 | Id | Assumption | Why it matters | Validation owner | How it could be checked |
 | --- | --- | --- | --- | --- |
 | A-001 (PA-01) | Farmers who would use the planner can reach and use a web page on a phone with internet; the existing platform is SMS-first (SRC-009) | If false, OUTCOME-001 cannot be met; a heavier plan with drawings makes it harder (conflict 13) | product-owner | ask a few farmers who ask komy today (Q-014), or count visits to the planner link after launch |
 | A-002 (PA-02) | The 20 final designs a month target is a suggestion komy accepted with no demand baseline (SRC-006, SRC-020) | The target cannot be judged until a baseline exists | sponsor | Q-014 and the first 3 months of counts |
 | A-003 (PA-03) | komy does not read planner records by direct database access; only the pages are checked | Q-023 promises counts only | data-owner | validated (SRC-031) |
-| PA-04 | Farmers read money ranges marked "estimate only" as estimates and check prices locally before spending | If false, the "estimate only" approach komy chose does not protect them (conflict 20) | product-owner | a short read-through with a few farmers before launch |
-| PA-05 | Published sources are good enough to give honest ranges for the three bird types | The evidence is medium for housing (SRC-058) and low for prices and performance (SRC-059, SRC-060, SRC-061), with some figures found to be years old (SRC-063) | product-owner | the researcher's records, and the qualified checker later (Q-030, Q-075) |
-| PA-06 | A farmer given a full plan for land or money far too small, drawn for the birds he asked for (Q-120, Q-138), reads the "not enough; you would need about X more" top line and does not build or borrow as if the plan fitted | If false, Q-120 leads farmers to spend on plans they cannot carry out (conflict 20) | product-owner, risk-owner | the same read-through as PA-04, using a too-small example |
+| A-004 (PA-04) | Farmers read money ranges marked "estimate only" as estimates and check prices locally before spending | If false, the "estimate only" approach komy chose does not protect them (conflict 20) | product-owner | the read-through with about 5 farmers before launch, a launch precondition (Q-155, LP-P10) |
+| A-005 (PA-05) | Published sources are good enough to give honest ranges for the three bird types | The evidence is medium for housing (SRC-058) and low for prices and performance (SRC-059, SRC-060, SRC-061), with some figures found to be years old (SRC-063) | product-owner | the researcher's records, and the qualified checker later (Q-030, Q-075) |
+| A-006 (PA-06) | A farmer given a full plan for land or money far too small, drawn for the birds he asked for (Q-120, Q-138), reads the "not enough; you would need about X more" top line and does not build or borrow as if the plan fitted | If false, Q-120 leads farmers to spend on plans they cannot carry out (conflict 20) | product-owner, risk-owner | the same read-through as A-004, using a made-up "not enough" plan (Q-155, LP-P10) |
 
 ## Limits of this rework
 - komy's request and reference material are now recorded (SRC-064). His
   answers Q-115 to Q-140 are recorded in MANIFEST.md Questions with their
   receipts; no separate evidence record of them exists.
-- komy's formal acceptance of the picture-company privacy risk (Q-136) is
-  not recorded anywhere yet; it belongs to a later gate and is recorded by
-  the lead, not the analyst.
+- komy's formal acceptance of the picture-company privacy risk (Q-136,
+  and since Q-152 sending even against the lawyer's advice) is not
+  recorded anywhere yet; it is given at approval, for RISK-017's current
+  wording, and recorded by the lead, not the analyst.
 - SRC-061 and SRC-063 rest partly on search excerpts; several price groups
   (building materials, wages, utilities, land lease) could not be checked
   on full pages (SRC-063).

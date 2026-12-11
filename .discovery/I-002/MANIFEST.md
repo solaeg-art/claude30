@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: design-review
-Current-owner: architecture-reviewer
+Status: design-rework
+Current-owner: system-designer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: design v010 frozen sha256:6494297a396cb480f7a91d18cc15bbf79214cfafb0736f8ad771931a463cc79d for the reworked planner → next: architecture-reviewer
+Latest-handoff: review design-010 CHANGES_REQUESTED on v010: F-053 to F-056 medium, F-057 to F-062 low → next: system-designer
 
 ## Profile
 Profile: sensitive
@@ -339,6 +339,7 @@ Current-handoff: v032
 | Q-166 | non-blocking | 4 | PQ-166: How many farmers and which languages in the pre-launch read-through? | product-owner | system-designer | before launch | answered | 5+, both languages (Recommended): at least 5 farmers, at least 2 in Swahili and 2 in English, language recorded, most understood means more than half overall with at least one in each language | komy; user-turn:2026-12-11/Read-through: 5+, both languages (Recommended) |
 | Q-167 | non-blocking | 4 | PQ-167: Which language for labels inside AI pictures? | product-owner | system-designer | before the picture slice | answered | Farmer's language (Recommended): labels in English or Swahili, switching to English if SPIKE-012 finds Swahili labels misspelled in more than 1 picture in 5 | komy; user-turn:2026-12-11/Pic labels: Farmer's language (Recommended) |
 | Q-168 | non-blocking | 2 | When is the small requirements reopen for Q-165(a) (naming the dipping case) done? | product-owner | lead | before launch wording review | answered | Later, after design (Recommended): keep the approved v022 wording now, design supports both, reopen later together with the translator wording review | komy; user-turn:2026-12-11/Reopen?: Later, after design (Recommended) |
+| Q-169 | blocking | 4 | Design review F-056: a full picture budget pauses all new plans for about a month because unconfirmed plans hold their picture money until deletion. How is this handled? | sponsor | system-designer | before design approval | answered | Free after 7 days (Recommended): release the held-back picture money if the farmer has not confirmed within 7 days, if they confirm later pictures are made only if budget is free | komy; user-turn:2026-12-11/Budget pause: Free after 7 days (Recommended) |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |
@@ -703,3 +704,4 @@ Coverage: requirements v022 sha256:504faf231a070d09ade89d453f5d87929e67ee7489988
 | 2026-12-11T14:06:51Z | requirements-approved | options-review | human:komy (product-owner) | gate-3 decisions DEC-019 to DEC-038 decided or superseded, DEC-039 backup picture company proposed for komy |
 | 2026-12-11T14:07:33Z | options-review | designing | system-designer | all gate-3 decisions decided by komy, DEC-039 Option A no backup |
 | 2026-12-11T14:07:40Z | designing | design-review | architecture-reviewer | design v010 frozen sha256:6494297a396cb480f7a91d18cc15bbf79214cfafb0736f8ad771931a463cc79d for the reworked planner |
+| 2026-12-11T14:13:47Z | design-review | design-rework | system-designer | review design-010 CHANGES_REQUESTED on v010: F-053 to F-056 medium, F-057 to F-062 low |

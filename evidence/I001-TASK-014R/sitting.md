@@ -69,3 +69,16 @@ session. Guide: evidence/I001-TASK-014R/guide.md (program day0-inventory.py sha2
   Result: sending-address not applicable: not captured; lines holding only the sending address: not applicable; journal totals run id
   4, docs 0; done. 12d: program removed.
 - No STOP line. AC2 and AC3 expectations met (lead).
+
+## Part E — snapshots and backups (AC4)
+
+- komy (DigitalOcean web page, test Droplet): "Backups Off, no snapshots". No snapshot in the run-to-cut-off window, none older than 7 days.
+
+## Result
+
+- Day 0 = 2026-12-11 (Nairobi date of the cut-off 2026-12-11T02:42:07Z). Earliest day 8 (TASK-013, T-025) = 2026-12-19 (Nairobi).
+- Visits sent by the lead from the cloud session's machine, not komy's tablet. Sending address: not applicable: not captured.
+- New key file present, root-only, made 02:47:08Z, kept until TASK-013 ends. Planner stays on. The copy must not change during the 8 days.
+- Day-8 baselines: commit 1756d3c; app image sha256:dfa4fa5c1911 (created 2026-12-10T16:01:46Z); containers worker db11fba12bea,
+  web 5b84371a9500 (16:01:54Z), db cf9011434b0b (07:33:46Z), caddy 9bbdfb8a3ded (2026-12-08T14:55:35Z); alert baseline 1 (log_age
+  2026-12-08T17:22:27Z); run id DAY0-4d7a91c3e6b28f05 and DOC1-4 as in the guide.

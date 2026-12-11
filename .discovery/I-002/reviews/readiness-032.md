@@ -239,9 +239,5 @@ NOT READY. The timing change komy asked for in Q-176 is carried consistently. It
 | F-101 | 030 | fixed | The preface (lines 10 to 41) names v033, v034 and v035 and why each did not go ahead. It lists what v036 changes for Q-176 and the readiness-030 answers it carries. The stale line 93 is F-106. |
 | F-102 | 030 | fixed | Line 101 lists RISK-207 apart from the residual risks, unchanged. |
 | F-103 | 030 | fixed | Lines 134 to 141 are unchanged from v035, and TASK-019's Delegated-choices and AC2 are unchanged. |
-| F-104 | 032 | open | New in this pass (medium). |
-| F-105 | 032 | open | New in this pass (medium). |
-| F-106 | 032 | open | New in this pass (low). |
-| F-107 | 032 | open | New in this pass (low). |
 
 Verdict: NOT READY

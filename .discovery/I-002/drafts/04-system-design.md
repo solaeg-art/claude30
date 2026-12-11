@@ -107,8 +107,11 @@ start in production only when your acceptance and the lawyer's written view
 are recorded, and stop by themselves 1 month after launch (DEC-036) unless
 all three steps are done.
 
-Four new questions need your answer before launch, none before the design
-review (see "Questions for komy"). Each risk the design adds is listed in
+You answered the four questions this design raised (Q-164 to Q-167). One
+of them, naming the good case in the "money comes back" sentence and
+putting the months first, changes a rule you approved in the requirements,
+so the lead will ask you to reopen that one small part before the new
+wording is used. Each risk the design adds is listed in
 `05-data-and-risk.md`; you decide, as risk-owner, whether to accept what is
 left.
 
@@ -126,13 +129,13 @@ left.
 | DEC-032 the worker makes pictures | ADR-020; flow 11; VER-216 |
 | DEC-033 the planner writes every number | ADR-023, ADR-004; flows 2 and 4; VER-023 |
 | DEC-038 one shared status record | ADR-021; flow 12; ADR-010; VER-217 |
-| Observation: ready-to-lay first egg | ADR-017 (5); PQ-164 |
-| Observation: restock month as a deadline | ADR-017 (9); PQ-165 (b) |
+| Observation: ready-to-lay first egg | ADR-017 (5); Q-164 (a) |
+| Observation: restock month as a deadline | ADR-017 (9); Q-165 (b) |
 | Observation: restock past month 36 label, and the A end for a restock the good case does not reach | ADR-017 (9); VER-214 (pinned expected lines) |
-| Observation: dip sentence names the case | ADR-017 (8), ADR-023 (qualifier slot); PQ-165 (a) |
+| Observation: dip sentence names the case | ADR-017 (8), ADR-023 (qualifier slot); Q-165 (a), which needs a Gate 2 reopen ("Notes for the lead") |
 | Observation: case-order failure path | ADR-017 (10); flow 2; VER-215 |
 | Observation: the broiler setup-dipped check is a rule check, not a full fixture | ADR-017 (11); VER-214 |
-| Earlier observations: VER-028's deadline check timing and owner; LP-P10's minimum farmers and languages | VER-217; PQ-166; "Operational ownership" |
+| Earlier observations: VER-028's deadline check timing and owner; LP-P10's minimum farmers and languages | VER-217; Q-166; "Operational ownership" |
 
 ## Requirement trace
 Every approved requirement and requirement-stage risk, with the design
@@ -870,7 +873,7 @@ conversion re-approved as a new version.
 | --- | --- | --- | --- | --- |
 | SPIKE-010 | Can the planner draw a labelled 3D-style house view in SVG from overall sizes, under 300 KB, with no overlapping labels at 360 pixels, for the smallest and largest house, and does komy find it appealing enough? (2 days) | Before slice 3 | ADR-011 | Simplify the view (fewer labels, a callout list); if komy still finds it not good enough, back to DEC-024 |
 | SPIKE-011 | Does a step 2 reply in the slot layout finish within 90 seconds in 95 of 100 made-up runs, and what does it cost at most? (1 day, real Claude, made-up inputs, spike key) | Before slice 2's money settings are fixed; needs komy's Anthropic organization | ADR-006, ADR-007, "Capacity" | Split step 2's explanations into two requests within the same budget, or raise the timeout with SPIKE-004's limits; most-costs change |
-| SPIKE-012 | With 5 made-up fixtures (each type, a mix, a large flock), in English and Swahili: does gpt-image-2 medium return a compressed picture at most 300 KB, are Swahili labels spelled right in at least 4 of 5, how long does each take, and does the usage field give the cost? (1 day, under USD 3) | Before slice 4 | ADR-020, ADR-022, PQ-167 | Over 300 KB: lower size or compression, or a pinned image library to recompress under a packet that names it; Swahili labels poor: English labels (PQ-167's fallback) |
+| SPIKE-012 | With 5 made-up fixtures (each type, a mix, a large flock), in English and Swahili: does gpt-image-2 medium return a compressed picture at most 300 KB, are Swahili labels spelled right in at least 4 of 5, how long does each take, and does the usage field give the cost? (1 day, under USD 3) | Before slice 4 | ADR-020, ADR-022, Q-167 | Over 300 KB: lower size or compression, or a pinned image library to recompress under a packet that names it; Swahili labels misspelled in more than 1 picture in 5: English labels (Q-167) |
 | SPIKE-006 | Production host: snapshots off, planner database server, front door, tablet console (from v009) | When the host is chosen (LP-1) | ADR-002, ADR-013 | Another host |
 | SPIKE-005 | Log inventory, repeated with picture addresses (from v009) | Slice 4 on the hosted test copy | ADR-005, VER-201 | Add the missing redaction before slice 4 is accepted |
 
@@ -902,40 +905,28 @@ ADRs:
 - Back-office labels; farmer-facing words come from the wording list.
 
 ## Questions for komy
-Proposed questions, for the lead to record as Q- rows. None blocks the
-design review or the freeze; each is needed before launch.
+No question is open for this design. The four questions it raised are
+answered by komy and recorded in MANIFEST.md as Q-164 to Q-167:
 
-- **PQ-164 (product-owner; before the table approval, LP-P9). Birds bought
-  ready to lay: when do their eggs start counting?** The approved example
-  counts eggs from the day bought birds arrive, in every case. Options:
-  (a) **From the day they arrive, in every case (Recommended)**: matches
-  the example komy approved and what sellers mean by "ready to lay"; (b)
-  wait until each case's laying age (the bad case later), which makes the
-  bad case a little worse but breaks the approved example, so the
-  requirements would have to be reopened. Either way the planner reads a
-  table value, so no code changes later (ADR-017 (5)).
-- **PQ-165 (product-owner; with the wording list). Two wording changes to
-  money lines.** (a) When only one case dips, the dip sentence names it:
-  "In a good case, your setup money may come back around month 18 ..." as
-  it already does for "In a bad case", and the back-to-stay months come
-  first so they are not read as one case's; (b) the restock line reads as a
-  deadline: "By about month 17 (counted from when your first birds arrive)
-  you will need about KES A to B for new chicks and feed." Options: **Yes
-  to both (Recommended)**; (a) only; (b) only; neither. The lead decides
-  whether (a)'s change of who is named needs a small Gate 2 reopen; the
-  design supports every answer through the wording list (ADR-023).
-- **PQ-166 (product-owner; before launch, LP-P10). The farmer read-through:
-  how many farmers and which language?** Options: (a) **At least 5
-  farmers, at least 2 reading Swahili and 2 reading English, the language
-  each read recorded; "most" means more than half overall and at least one
-  in each language (Recommended)**; (b) 5 farmers in any language; (c) at
-  least 5 in each language.
-- **PQ-167 (product-owner; before slice 4). Language of the labels inside
-  AI pictures.** Options: (a) **The farmer's language, falling back to
+- **Q-164 (ready-to-lay first egg): (a) from the day they arrive, in every
+  case.** The tables hold a ready-to-lay lag of 0 weeks for every type and
+  case; a bought flock lays from arrival (ADR-017 (5), VER-214).
+- **Q-165 (money-line wording): yes to both.** (a) When only one case dips,
+  the dip sentence names it ("In a good case, ..." or "In a bad case, ..."),
+  and the back-to-stay months come first, the dip sentence after them; (b)
+  the restock line reads "By about month X (counted from when your first
+  birds arrive) you will need about KES A to B for new chicks and feed."
+  Both are wording-list entries (ADR-017 (8), (9); ADR-023). See "Notes for
+  the lead" on whether (a) fits the approved requirements.
+- **Q-166 (farmer read-through, LP-P10):** at least 5 farmers, at least 2
+  reading Swahili and 2 reading English, the language each read recorded;
+  "most understood" means more than half overall and at least one in each
+  language. The read-through record holds these fields (VER-028 inspects
+  them).
+- **Q-167 (labels inside AI pictures):** the farmer's language, switching to
   English labels if SPIKE-012 finds Swahili labels misspelled in more than
-  1 picture in 5 (Recommended)**; (b) always English labels (tested in
-  SPIKE-009); (c) no labels in AI pictures (labels only on our drawing).
-  The illustration-only line is always in the farmer's language.
+  1 picture in 5. The illustration-only line is always in the farmer's
+  language (ADR-022).
 
 ## Notes for the lead
 - **Design choices worth the reviewer's attention.** (1) Test copies,
@@ -964,8 +955,40 @@ design review or the freeze; each is needed before launch.
   Risks whose wording changed need komy's acceptance again for the new
   wording; the list is in `05` "Requirement risks after design" and the
   RISK nodes.
-- **Requirements look right; no reopen requested** apart from what PQ-164
-  (b) or PQ-165 (a) might need if komy chooses them.
+- **Q-165 (a) conflicts with approved requirements v022; a small Gate 2
+  reopen is needed before the wording is used.** v022 does not leave the dip
+  sentence's structure to the wording list. "The first-year figure and when
+  the setup money comes back" fixes the rule as komy approved it with the
+  readings: "the payback line starts with a dip sentence, then gives the
+  payback months", and "when the bad case is the only case that dips, the
+  sentence starts 'In a bad case' ..." (so no case is named when the good
+  case alone dips). The dip fixture's expected line, "Your setup money may
+  come back around month 18 but drop below again while you raise new birds;
+  it is back to stay in about 25 to 32 months.", is quoted as an expected
+  result, and so is the ready-to-lay gap fixture's line. VER-002, VER-005
+  and VER-032 test "the payback line with its dip sentence ... set out" in
+  that section, and NFR-006 lists both exact lines as good texts. Only the
+  "final words" pass through the translator, lawyer and Q-070 list. Adding
+  "In a good case" and moving the months first changes the approved rule
+  and the expected results, not just the words. Impact set for the reopen:
+  the dip-form paragraph and the two fixture expectations in that section,
+  the "When the setup money comes back" row of "Kinds of number in a plan",
+  BR-010, FR-003 (where it names the dip sentence), NFR-006, VER-002,
+  VER-005 and VER-032. **Until the reopen is approved, the design builds
+  the approved v022 form** ("In a bad case" only when the bad case alone
+  dips; dip sentence first). Q-165 (a) then becomes a wording-list change
+  with no code change (ADR-017 (8), ADR-023).
+- **Q-165 (b) fits v022 without a reopen.** v022 gives "At about month X
+  you will need about KES A to B for new chicks and feed." as "proposed
+  English wording ... final words with the translator and the lawyer",
+  and fixes only the meaning of X and A to B, which do not change. The
+  lead may still update NFR-006's quoted good text ("At about month 12 ...")
+  in the same reopen so the test set quotes the final wording. That is
+  optional: the test set always uses the approved final wording.
+- **Q-164, Q-166 and Q-167 fit v022 without a reopen.** Q-164 (a) matches
+  the approved ready-to-lay gap fixture. Q-166 makes LP-P10's "about 5" and
+  "most" precise without changing them. Q-167 covers labels inside AI
+  pictures, which v022 does not fix.
 - **Freeze blocker found by `pex.sh trace I-002 --stage design`, and how
   it was cleared.** The design's own nodes (03, 04, 05, the ADRs) raise no
   trace error. But four decided records this design cited carried
@@ -976,7 +999,7 @@ design review or the freeze; each is needed before launch.
   only the `LP-P` labels removed from `Links:` (they stay in the text):
   DEC-035 (picture company), DEC-036 (privacy date), DEC-037 (tables) and
   DEC-038 (one shared status record), each superseding the record it
-  reissues, for komy to decide as before. This design now cites only
+  reissues; komy has decided them. This design now cites only
   those reissues. Superseded first issues and earlier issues, and the
   separate-validator record, are not cited here, because one of them
   links the lapsed RISK-215 and others carry the same labels. The stale
@@ -990,6 +1013,9 @@ design review or the freeze; each is needed before launch.
 ## Readiness for design review
 Every approved requirement has a design answer and a check; the six Gate 4
 observations from requirements-021 are answered; every decided Gate 3
-record has its ADR; four non-blocking questions are proposed. The content
-is ready for architecture review, but the freeze will be refused until the
-blocker above is resolved (option (a) or (b)).
+record has its ADR; the four questions it raised are answered (Q-164 to
+Q-167). The `LP-P` blocker is cleared by DEC-035 to DEC-038. One open point
+is for the lead: Q-165 (a) needs a small Gate 2 reopen before its wording
+is used. The design builds the approved v022 form meanwhile, so the reopen
+does not block the design freeze. Ready to freeze for architecture review
+once the lead's structural check passes.

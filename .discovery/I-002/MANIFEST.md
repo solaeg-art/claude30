@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: design-rework
-Current-owner: system-designer
+Status: design-review
+Current-owner: architecture-reviewer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: gate 4 reopened by komy: readiness-030 F-097: allow the one svg assertion in the kept link test to change, naming what it checked and the new test that covers it, because the new step 1 page has no drawing (drawing moves to SLICE-010), all other kept privacy tests stay byte-identical; invalidated: design/v014 delivery/v007 handoff/v032 → next: system-designer
+Latest-handoff: design v015 frozen sha256:cddb973923350431642542fd85db554e47b63685770f1c9f141c3b511b40c9bd, one named svg assertion exception (readiness-030 F-097) → next: architecture-reviewer
 
 ## Profile
 Profile: sensitive
@@ -141,6 +141,7 @@ Current-handoff: v032
 | delivery/v007 | delivery | v007 | sha256:4e54f359c74b9a30a58cc2912a466a83d756baff9d7b086c8186c2258d271e1d | invalidated |
 | handoff/v033 | handoff | v033 | sha256:6b7d2e63a48899552bf63a7a6aac6bc20c87753211cd4924f89e5bef1aac25bc | withdrawn |
 | handoff/v034 | handoff | v034 | sha256:f3b481dc5501f9ecaad5dd086b4f8a9d32c42a683766abaf1777b1098186a578 | withdrawn |
+| design/v015 | design | v015 | sha256:cddb973923350431642542fd85db554e47b63685770f1c9f141c3b511b40c9bd | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -775,3 +776,4 @@ Coverage: delivery v007 sha256:4e54f359c74b9a30a58cc2912a466a83d756baff9d7b086c8
 | 2026-12-11T18:04:32Z | slicing | readiness-review | independent-challenger | handoff v034 frozen sha256:f3b481dc5501f9ecaad5dd086b4f8a9d32c42a683766abaf1777b1098186a578 for SLICE-009, base CI test success on 1756d3c |
 | 2026-12-11T18:10:50Z | readiness-review | readiness-rework | delivery-slicer | review readiness-030 NOT READY on handoff v034: F-097 high (kept link test asserts svg on step 1 page), F-098 to F-103 |
 | 2026-12-11T18:10:56Z | readiness-rework | design-rework | system-designer | gate 4 reopened by komy: readiness-030 F-097: allow the one svg assertion in the kept link test to change, naming what it checked and the new test that covers it, because the new step 1 page has no drawing (drawing moves to SLICE-010), all other kept privacy tests stay byte-identical; invalidated: design/v014 delivery/v007 handoff/v032 |
+| 2026-12-11T18:11:46Z | design-rework | design-review | architecture-reviewer | design v015 frozen sha256:cddb973923350431642542fd85db554e47b63685770f1c9f141c3b511b40c9bd, one named svg assertion exception (readiness-030 F-097) |

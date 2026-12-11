@@ -127,6 +127,28 @@
 > and the setup-not-yet-back guarantee are restated so that they hold.
 > The review's observations are taken up as readings (50) to (54),
 > including one kienyeji time to first egg. No new question is proposed.
+>
+> **Tenth pass (rework after review requirements-020, findings F-080
+> and F-081).** F-080: the dip fixture and the ready-to-lay gap fixture
+> are rebuilt from stated made-up values, each with a month-by-month
+> table worked through "The flock cycle" and the back-to-stay rule, so a
+> reader can check every month. The dip fixture's good case now first
+> reaches the setup cost at month 18 and is back to stay from month 25
+> (payback line "about 25 to 32 months"); the ready-to-lay gap fixture's
+> bad case first reaches it at month 30, its second spent-hen sale, and
+> is below it at month 36 early in the new flock's lay (payback line
+> "about 23 to 27 months, or not within 3 years in a bad case"). The
+> corrected months are carried into NFR-006, VER-002, "Kinds of number"
+> and reading (52). The "reached by month 11, below at month 12" check
+> cannot arise for layers or kienyeji, so it is rebuilt as a made-up
+> broiler case, and the dip sentence and setup-dipped line now say
+> "raise new birds". F-081: FR-005's statement and oracle and VER-005
+> name the restock line and the other two-ended lines as exceptions to
+> the three cases. From the review's observations: the restock example
+> month is 17; months after 36 are not counted in the 3-year figures,
+> while a restock line that runs past month 36 says so; Gate 4 tests that
+> the cases stay in order on the approved tables. Reading (55) in "Notes
+> for the lead". No new question is proposed.
 
 ## Changes in this rework
 Ids are kept where their meaning still holds and are never reused. No graph
@@ -180,6 +202,7 @@ FR-015, CON-003, VER-009, VER-016, VER-025).
 | Changed in the seventh pass (review requirements-018; komy's answer Q-160) | BR-010, FR-002, FR-003, FR-005, FR-020, FR-021, NFR-006, RISK-016, VER-002, VER-005, VER-032, VER-033; "How money ranges are built" ("The flock cycle", new), "The first-year figure and when the setup money comes back", "Kinds of number in a plan" | The flock cycle: layers sold as spent hens at about 72 to 80 weeks and a new flock reared with no eggs for about 5 months, spent-hen income and the new flock's costs counted, repeating within 36 months (Q-160); broiler batches with their empty weeks; kienyeji depending on PQ-161 (since answered as Q-161, eighth pass row below); profit per month as an average over the cycle from the first sales, its label naming its start; the first-year figure and payback counted month by month through the cycle; the late-payback fixture (F-077); the mix total's label naming the month it starts from, with the VER-005 check and an NFR-006 bad text (F-078); the stronger setup-loss wording when even the good case does not pay back, shared running costs in a mix, and the mixed fixture in VER-002 (review observations) |
 | Changed in the eighth pass (komy's answer Q-161) | VER-002, VER-005, VER-032; "How money ranges are built" ("The flock cycle", improved kienyeji), "Kinds of number in a plan" (the kienyeji flock cycle row), "Approval preconditions" point 4, "Open questions" | Improved kienyeji follow the layer flock cycle: the layer cycle figures (spent at about 72 to 80 weeks of age, laying-year deaths, about 19 to 22 weeks with no eggs, a new flock reared from day-old chicks) are borrowed for kienyeji, marked low confidence, with a plain line in the plan saying they are borrowed from layers, until a kienyeji source or the vet's check (LC-1) gives better figures (Q-161); old kienyeji hens priced from the kienyeji mature-bird price (reading 48); the made-up kienyeji fixture in VER-002, VER-005 and VER-032. No graph node's statement changes |
 | Changed in the ninth pass (review requirements-019 F-079; komy's answers Q-162, Q-163) | BR-010, FR-002, FR-003, FR-005, FR-020, FR-021, NFR-006, RISK-016, VER-002, VER-005, VER-032, VER-033; "How money ranges are built" (the restock line as a third two-ended range; "The flock cycle", the kienyeji time to first egg), "The first-year figure and when the setup money comes back", "Kinds of number in a plan", "Approval preconditions" point 4, "Open questions" | Payback is the month from which the running total stays at or above the setup cost through month 36, with a plain dip form when it comes back and drops again, and "not within 3 years" (with the setup-loss line) for a case below the setup cost at month 36 (Q-162); the setup-dipped line for a first-year case that came back and dropped again within the first year; the claim that the first-year figure and payback agree is restated as what holds; the restock line, a two-ended range, outside the budget check (Q-163); the dip fixture and the ready-to-lay gap fixture; one kienyeji time to first egg (reading 50); the kienyeji fixture in the FR-002, FR-005 and FR-020 oracles and the checkable-rule list; FR-005 cites Q-160 to Q-163. RISK-016's treatment changes |
+| Changed in the tenth pass (review requirements-020 F-080, F-081) | FR-005, NFR-006, VER-002, VER-005; "How money ranges are built" (checkable-rule list), "The first-year figure and when the setup money comes back" (months after 36, the fixtures with month-by-month tables, the setup-dipped check, case order), "Kinds of number in a plan" | The dip and ready-to-lay gap fixtures rebuilt so that every month follows the flock cycle and the back-to-stay rule, with corrected months in the expected lines, NFR-006 texts and VER-002 (F-080); the restock line and the other two-ended lines named as exceptions in FR-005 and VER-005 (F-081); the setup-dipped check rebuilt as a broiler case; "raise new birds" in the dip sentence and setup-dipped line; months after 36; Gate 4 order test; restock example month 17. No RISK changes |
 
 **Earlier risk acceptances do not carry over** (review requirements-015
 F-061). MANIFEST.md records komy's acceptance of RISK-001 to RISK-015 on
@@ -532,7 +555,7 @@ hold:
      not yet come back" would not be true, so a **setup-dipped line**
      takes its place (analyst proposal, for komy to confirm; proposed
      English wording: "Below zero because your setup money came back but
-     dropped again while you raise new hens. See when it is back to stay
+     dropped again while you raise new birds. See when it is back to stay
      below."; final words with the translator and the lawyer; joins the
      Q-070 list).
    For example (made-up), a layer plan whose bad-case monthly profit is
@@ -619,15 +642,20 @@ hold:
    kienyeji plan from day-old chicks (the kienyeji fixture; VER-002,
    VER-005, VER-032; Q-161); at least one made-up layer plan from
    day-old chicks whose good case's running total first reaches the
-   setup cost before the first flock is spent, falls below it during the
-   rearing gap and is back to stay later, within 36 months (the dip
-   fixture; VER-002, VER-005, VER-032; review requirements-019 F-079);
-   and at least one made-up layer plan started as birds ready to lay
-   whose bad case's running total first reaches the setup cost in the
-   low 30s of months and is below it again at month 36, in the second
-   flock's rearing gap (the ready-to-lay gap fixture; VER-002, VER-005,
-   VER-032; F-079); the expected lines for these two are set out under
-   "The first-year figure and when the setup money comes back"; every
+   setup cost before the first flock is sold, falls below it during the
+   rearing gap that follows and is back to stay later, within 36 months
+   (the dip fixture; VER-002, VER-005, VER-032; review requirements-019
+   F-079, requirements-020 F-080); at least one made-up layer plan
+   started as birds ready to lay whose bad case's running total first
+   reaches the setup cost in the month of its second spent-hen sale,
+   falls below it in the rearing gap that follows and is still below it
+   at month 36, when the new flock has just started laying (the
+   ready-to-lay gap fixture; VER-002, VER-005, VER-032; F-079, F-080);
+   and at least one made-up broiler case that reaches the setup cost by
+   month 11 and is below it at month 12 (the setup-dipped check; VER-002;
+   review requirements-020 observation); the month-by-month tables and
+   expected lines for these three are set out under "The first-year
+   figure and when the setup money comes back"; every
    three-case figure equals the three-case rule applied to the table
    values, and each of the three exceptions equals its good-case and
    bad-case values as stated here.
@@ -696,7 +724,7 @@ komy to confirm (review requirements-016 F-067):
   starts with a dip sentence, then gives the payback months in the forms
   above with "back to stay" (proposed English wording: "Your setup money
   may come back around month R but drop below again while you raise new
-  hens; it is back to stay in about N to M months." or "...; it is back
+  birds; it is back to stay in about N to M months." or "...; it is back
   to stay in about N months, or not within 3 years in a bad case." or
   "...; on these figures it is not back to stay within 3 years."; final
   words with the translator and the lawyer; joins the Q-070 list). R is
@@ -737,37 +765,222 @@ komy to confirm (review requirements-016 F-067):
   within the batches a year. In a mix, each layer or kienyeji type has
   its own line. Like the payback line, the restock line is not a profit
   and carries none of the loss lines.
+- **Months after month 36** (review requirements-020 observation;
+  analyst reading, for komy to confirm). The running total, the
+  first-year figure, the payback line and the profit figures count only
+  months 1 to 36: a cost or income that falls after month 36 is not in
+  them. The restock line is different, because it tells the farmer what
+  money to find when the chicks arrive: its A to B covers the new
+  flock's costs from the chicks' arrival to its first egg even where
+  that runs past month 36 (for example the bad case's second restock
+  from day-old chicks at about month 34, whose first egg comes at about
+  month 38 to 39). Such a line's label says so (analyst proposal:
+  "this includes months after the 3 years shown above"; final words with
+  the translator and the lawyer; joins the Q-070 list).
 - **The two fixtures for F-079 and their expected lines** (made-up
-  figures; VER-002, VER-005, VER-032). (i) **The dip fixture**: layers
-  from day-old chicks, profit per month above zero in every case; the
-  good case's running total first reaches the setup cost at month 16, is
-  below it in months 18 to 22 (the rearing gap) and is back to stay
-  from month 25; the typical case is back to stay from month 29 and the
-  bad case from month 34, neither dipping; no case reaches the setup cost
-  by month 12. Expected: the payback line "Your setup money may come
-  back around month 16 but drop below again while you raise new hens;
-  it is back to stay in about 25 to 34 months." (never "about 16 to 34
+  figures; VER-002, VER-005, VER-032; reworked after review
+  requirements-020 F-080 so that every month follows "The flock cycle"
+  and the back-to-stay rule). **How the tables below are worked**
+  (analyst reading for the fixtures; the exact part-month rule is set at
+  Gate 4): month 1 starts when the first birds arrive and a month is
+  365/12 days (about 4.35 weeks); an event falls in the month that
+  holds its day (the elapsed months are given in brackets); a month
+  that is partly rearing and partly laying, or holds a sale or a chick
+  arrival, is split by days and rounded to whole thousands; the tables
+  give a laying rate, not a curve, so every full laying month earns the
+  same. All money is in KES thousands, made up. "Total" is the running
+  total (income less running costs, added up from month 1) at the end of
+  the month. The made-up tables at Gate 4 must give these monthly
+  figures; at every month that decides a result the total is at least
+  KES 10,000 from the setup cost, so a small change in the part-month
+  rule does not change the expected lines.
+
+  (i) **The dip fixture**: layers from day-old chicks. Made-up values
+  per case (good / typical / bad): chicks 80 / 90 / 100; rearing cost a
+  month 160 / 165 / 170; laying month net 150 / 135 / 130; spent-hen sale
+  370 / 350 / 334; setup cost 1,250 / 1,350 / 1,400; first egg at 18 /
+  19 / 20 weeks of age; spent at 80 / 76 / 72 weeks; house empty 7 / 10 /
+  14 days. Event months from "The flock cycle": good: first egg month 5
+  (4.1), hens sold month 19 (18.4), new chicks month 19 (18.6), new first
+  egg month 23 (22.8), second sale after month 36 (37.1); typical: first
+  egg month 5 (4.4), sold month 18 (17.5), chicks month 18 (17.8), new
+  first egg month 23 (22.2), second sale and chicks month 36 (35.3,
+  35.6); bad: first egg month 5 (4.6), sold month 17 (16.6), chicks month
+  18 (17.0), new first egg month 22 (21.6), second sale month 34 (33.6),
+  chicks month 35 (34.1).
+
+  | Case | Months | What happens | Net each month | Total at end |
+  | --- | --- | --- | --- | --- |
+  | Good | 1 | chicks arrive; rearing | -240 | -240 |
+  | Good | 2 to 4 | rearing | -160 | -720 |
+  | Good | 5 | first egg | +106 | -614 |
+  | Good | 6 to 18 | laying | +150 | 436 at 12; 1,186 at 17; 1,336 at 18 (first reaches 1,250) |
+  | Good | 19 | part laying; hens sold; new chicks | +294 | 1,630 |
+  | Good | 20 to 22 | rearing, no eggs | -160 | 1,470; 1,310; 1,150 (below 1,250) |
+  | Good | 23 | new first egg | -93 | 1,057 (below) |
+  | Good | 24 | laying | +150 | 1,207 (below) |
+  | Good | 25 to 36 | laying | +150 | 1,357 at 25 (back to stay); 3,007 at 36 |
+  | Typical | 1 | chicks arrive; rearing | -255 | -255 |
+  | Typical | 2 to 4 | rearing | -165 | -750 |
+  | Typical | 5 | first egg | +23 | -727 |
+  | Typical | 6 to 17 | laying | +135 | 218 at 12; 893 at 17 |
+  | Typical | 18 | part laying; hens sold; new chicks | +296 | 1,189 (highest before the gap, below 1,350) |
+  | Typical | 19 to 22 | rearing, no eggs | -165 | 529 |
+  | Typical | 23 | new first egg | +77 | 606 |
+  | Typical | 24 to 35 | laying | +135 | 1,281 at 28; 1,416 at 29 (first reaches 1,350, back to stay); 2,226 at 35 |
+  | Typical | 36 | part laying; hens sold; new chicks | +242 | 2,468 |
+  | Bad | 1 | chicks arrive; rearing | -270 | -270 |
+  | Bad | 2 to 4 | rearing | -170 | -780 |
+  | Bad | 5 | first egg | -51 | -831 |
+  | Bad | 6 to 16 | laying | +130 | 79 at 12; 599 at 16 |
+  | Bad | 17 | part laying; hens sold | +408 | 1,007 (highest before the gap, below 1,400) |
+  | Bad | 18 | new chicks; rearing, no eggs | -265 | 742 |
+  | Bad | 19 to 21 | rearing, no eggs | -170 | 232 |
+  | Bad | 22 | new first egg | -60 | 172 |
+  | Bad | 23 to 33 | laying | +130 | 1,342 at 31; 1,472 at 32 (first reaches 1,400, back to stay); 1,602 at 33 |
+  | Bad | 34 | part laying; hens sold | +412 | 2,014 |
+  | Bad | 35 | new chicks; rearing, no eggs | -260 | 1,754 |
+  | Bad | 36 | rearing, no eggs | -170 | 1,584 (still above 1,400) |
+
+  So: the good case first reaches its setup cost at month 18, the last
+  full laying month, stays above it through the spent-hen sale in month
+  19, is below it at the end of months 22, 23 and 24 (the rearing gap
+  and the new flock's first laying month) and is back to stay from month
+  25; the typical case is back to stay from month 29 and the bad case
+  from month 32, neither dipping; no case reaches its setup cost by month
+  12, and every first-year figure is below zero (good 436 less 1,250,
+  typical 218 less 1,350, bad 79 less 1,400). Profit per month over a
+  whole cycle (first egg to the next flock's first egg) is above zero in
+  every case, since each cycle's laying months earn more than its gap
+  costs. Expected: the payback line "Your setup money may come back
+  around month 18 but drop below again while you raise new birds; it is
+  back to stay in about 25 to 32 months." (never "about 18 to 32
   months"), with no setup-loss line; the setup-not-yet-back line beside
-  each first-year case, which is below zero in every case; no loss
-  line; two restock lines, at the bad case's chick-arrival months (about
-  months 17 and 34, from the flock cycle). (ii)
-  **The ready-to-lay gap fixture**: layers bought ready to lay, profit
-  per month above zero in every case; the good and typical cases are back
-  to stay from months 20 and 26 without dipping; the bad case's running
-  total first reaches the setup cost at month 31 and is below it at
-  month 36, in the second flock's rearing gap; no case reaches the setup
-  cost by month 12. Expected: the payback line "In a bad case, your
-  setup money may come back around month 31 but drop below again while
-  you raise new hens; it is back to stay in about 20 months, or not
+  each first-year case; no loss line; two restock lines, at the bad
+  case's chick-arrival months, about month 17 (17.0, rounded down) and
+  about month 34 (34.1), the second labelled as running past the 3 years.
+
+  (ii) **The ready-to-lay gap fixture**: layers bought ready to lay at
+  19 weeks of age (one made-up arrival age for every case). Made-up
+  values per case (good / typical / bad): the birds bought, counted in
+  month 1, 800 / 850 / 900; chicks for the new flocks 80 / 90 / 100;
+  rearing cost a month 160 / 165 / 170; laying month net 150 / 135 /
+  125; spent-hen sale 370 / 350 / 334; setup cost 1,500 / 1,600 / 1,700;
+  first egg of a new flock 18 / 19 / 20 weeks after its chicks arrive;
+  spent at 80 / 76 / 72 weeks of age; house empty 7 / 10 / 14 days.
+  Event months: good: sold month 15 (14.0), chicks month 15 (14.3), new
+  first egg month 19 (18.4), second sale and chicks month 33 (32.7,
+  32.9), next first egg after month 36 (37.1), so the good case is in
+  its second rearing gap at month 36; typical: sold month 14 (13.1),
+  chicks month 14 (13.4), new first egg month 18 (17.8), second sale
+  month 31 (30.9), chicks month 32 (31.3), next first egg month 36
+  (35.6); bad: sold month 13 (12.2), chicks month 13 (12.7), new first
+  egg month 18 (17.3), second sale and chicks month 30 (29.2, 29.7), next
+  first egg month 35 (34.3), so the bad case is laying again at month 36.
+
+  | Case | Months | What happens | Net each month | Total at end |
+  | --- | --- | --- | --- | --- |
+  | Good | 1 | birds bought; laying | -650 | -650 |
+  | Good | 2 to 14 | laying | +150 | 1,000 at 12; 1,300 at 14 |
+  | Good | 15 | part laying; hens sold; new chicks | +179 | 1,479 (highest before the gap, below 1,500) |
+  | Good | 16 to 18 | rearing, no eggs | -160 | 999 |
+  | Good | 19 | new first egg | +23 | 1,022 |
+  | Good | 20 to 32 | laying | +150 | 1,472 at 22; 1,622 at 23 (first reaches 1,500, back to stay); 2,972 at 32 |
+  | Good | 33 | part laying; hens sold; new chicks | +377 | 3,349 |
+  | Good | 34 to 36 | rearing, no eggs | -160 | 2,869 (still above 1,500) |
+  | Typical | 1 | birds bought; laying | -715 | -715 |
+  | Typical | 2 to 13 | laying | +135 | 770 at 12; 905 at 13 |
+  | Typical | 14 | part laying; hens sold; new chicks | +185 | 1,090 (highest before the gap, below 1,600) |
+  | Typical | 15 to 17 | rearing, no eggs | -165 | 595 |
+  | Typical | 18 | new first egg | -111 | 484 |
+  | Typical | 19 to 30 | laying | +135 | 1,564 at 26; 1,699 at 27 (first reaches 1,600, back to stay); 2,104 at 30 |
+  | Typical | 31 | part laying; hens sold | +476 | 2,580 |
+  | Typical | 32 | new chicks; rearing, no eggs | -211 | 2,369 |
+  | Typical | 33 to 35 | rearing, no eggs | -165 | 1,874 |
+  | Typical | 36 | new first egg | -56 | 1,818 (still above 1,600) |
+  | Bad | 1 | birds bought; laying | -775 | -775 |
+  | Bad | 2 to 12 | laying | +125 | 600 at 12 |
+  | Bad | 13 | part laying; hens sold; new chicks | +200 | 800 (highest before the gap, below 1,700) |
+  | Bad | 14 to 17 | rearing, no eggs | -170 | 120 |
+  | Bad | 18 | new first egg | +48 | 168 |
+  | Bad | 19 to 29 | laying | +125 | 1,543 at 29 |
+  | Bad | 30 | part laying; hens sold; new chicks | +209 | 1,752 (first reaches 1,700) |
+  | Bad | 31 to 34 | rearing, no eggs | -170 | 1,582; 1,412; 1,242; 1,072 (below) |
+  | Bad | 35 | new first egg | +39 | 1,111 (below) |
+  | Bad | 36 | laying | +125 | 1,236 (below 1,700 at month 36) |
+
+  So: the good and typical cases are back to stay from months 23 and 27
+  without dipping (each stays below its setup cost through its first
+  gap and, once there, stays above it through its second); the bad
+  case's total first reaches its setup cost at month 30, the month of
+  its second spent-hen sale, falls below it in its second rearing gap
+  and is still below it at month 36, when the new flock has laid for
+  about two months but has not yet made up the rearing cost; no case
+  reaches its setup cost by month 12, and every first-year figure is
+  below zero (good 1,000 less 1,500, typical 770 less 1,600, bad 600
+  less 1,700). Profit per month over a whole cycle is above zero in
+  every case. Expected: the payback line "In a bad case, your setup
+  money may come back around month 30 but drop below again while you
+  raise new birds; it is back to stay in about 23 to 27 months, or not
   within 3 years in a bad case." with the setup-loss line beside it; the
   setup-loss line beside the bad-case first-year figure, never the
   setup-not-yet-back line; the setup-not-yet-back line beside the
-  typical and good first-year cases; no loss line; two restock lines
-  (the first at about month 12, the second at about month 29, from the
-  flock cycle). A third check uses a made-up ready-to-lay case that
-  reaches the setup cost by month 11 and is below it at month 12, back
-  to stay later: the setup-dipped line, not the setup-not-yet-back line,
-  sits beside its first-year case.
+  typical and good first-year cases; no loss line; two restock lines, at
+  the bad case's chick-arrival months, about month 12 (12.7, rounded
+  down) and about month 29 (29.7).
+
+  (iii) **The setup-dipped check** (rebuilt after review
+  requirements-020: under "The flock cycle" no layer or kienyeji case
+  can reach the setup cost by month 11 and be below it at month 12,
+  because month 12 is a laying or spent-hen-sale month in every layer
+  and kienyeji case, from day-old chicks or ready to lay, so with
+  realistic values (a spent-hen sale larger than the new chicks and a
+  part month of their feed) the total does not fall in it; broiler totals do fall between batch sales). A
+  made-up broiler plan, typical case: setup cost 550; running costs 40
+  every month; each batch sells for 200 in its sale month; first sale at
+  5.5 weeks (day 38.5), then one every 73 days (5 batches a year), so
+  sales fall in months 2, 4, 7, 9, 11, 14, 16 and 19 (days 38.5, 111.5,
+  184.5, 257.5, 330.5, 403.5, 476.5, 549.5) and on every 73 days after.
+
+  | Months | What happens | Net each month | Total at end |
+  | --- | --- | --- | --- |
+  | 1 | chicks; feed | -40 | -40 |
+  | 2 | sale | +160 | 120 |
+  | 3 | feed | -40 | 80 |
+  | 4 | sale | +160 | 240 |
+  | 5 to 6 | feed | -40 | 160 |
+  | 7 | sale | +160 | 320 |
+  | 8 | feed | -40 | 280 |
+  | 9 | sale | +160 | 440 |
+  | 10 | feed | -40 | 400 |
+  | 11 | sale | +160 | 560 (first reaches 550) |
+  | 12 | feed | -40 | 520 (below 550) |
+  | 13 | feed | -40 | 480 (below) |
+  | 14 | sale | +160 | 640 (back to stay) |
+  | 15 | feed | -40 | 600 |
+  | 16 | sale | +160 | 760 |
+  | 17 to 18 | feed | -40 | 680 |
+  | 19 | sale | +160 | 840 |
+
+  After month 14 the lowest total of each later stretch between sales
+  only rises (600, 680, then higher), so the case is back to stay from
+  month 14. Its first-year figure is 520 less 550, below zero, and its
+  total had reached the setup cost at month 11: the setup-dipped line,
+  not the setup-not-yet-back line, sits beside its typical first-year
+  case. This check is made up to test the rule: it needs a broiler house
+  that pays back within about a year, which the sources make rare
+  (SRC-061), so it is not an example to show komy.
+
+  **Whether the cases stay in order** (review requirements-020
+  observation). The payback line's forms assume the good case is back to
+  stay no later than the typical case, and the typical no later than
+  the bad case. Under the flock cycle each case has its own sale and
+  restock months, so this is no longer automatic; the analyst found no
+  realistic table values that break it. Gate 4 tests the order on the
+  approved tables for each bird type and flock start, and if it ever
+  fails the planner shows no payback line for that plan and treats it as
+  a table error for komy to look at (analyst proposal, for komy to
+  confirm).
 - **Counted through the flock cycle** (Q-160; review requirements-018
   F-077). Both the first-year figure and the payback count follow "The
   flock cycle" below month by month, not a steady monthly figure: no
@@ -1142,8 +1355,8 @@ launch (LC-1, LC-2). The labels inside the AI pictures are not checked
 | Overall sizes on our drawing: each house and walled section, each named part's overall size, each other place | house 10 m by 6 m; dwarf wall about 0.9 m high | fixed tables | published sources (SRC-058), komy approves | vet (LC-1) for sizes; fundi (LC-2) | decided (Q-122); no beam or post size, post spacing, foundation depth or roof strength, ever (Q-009, Q-122) |
 | Price ranges per item, always with unit and, for feed, bag size | day-old broiler chick about KES 100 to 130 | price table | published sources with the month last checked (SRC-060, SRC-063); komy refreshes (Q-130) | fundi or quantity surveyor for building items (LC-2) | decided (Q-116, Q-130) |
 | Setup cost, running cost per month, vaccination cost range, income and profit ranges, the first-year figure, rent versus lease versus build ranges | setup: bad KES 240,000, typical KES 205,000, good KES 180,000 | worked from the price and performance tables as bad, typical and good cases, shown side by side ("How money ranges are built") | as the tables they use; no number when any value it needs has no source | as the tables they use | decided (Q-116, Q-121, Q-132, Q-143; three cases Q-148; first-year figure after setup Q-150; "enough" judged at the high end Q-149) |
-| When the setup money comes back | about 14 to 30 months; "not within 3 years"; "may come back around month 16 but drop below again ...; back to stay in about 25 to 34 months" | worked from the same tables, counted from the arrival of the first birds month by month through the flock cycle (Q-160); the month the running total is back to stay through month 36 (Q-162); one two-ended range from the good case to the bad case, for the whole plan in a mix, with the dip sentence's month R when a case dips ("The first-year figure and when the setup money comes back") | as the tables they use | as the tables they use | decided (Q-150, Q-162); the start, the good-case-to-bad-case range, the dip sentence's form and month and the whole-plan line for a mix are analyst readings, for komy |
-| Restock money | "At about month 16 you will need about KES 250,000 to 290,000 for new chicks and feed" | worked from the same tables: the new flock's chicks, feed and other running costs from the chicks' arrival to its first egg, good case to bad case; the month from the earliest case ("The first-year figure and when the setup money comes back") | as the tables they use | as the tables they use | decided (Q-163): shown as a range, not counted in the "enough" check; the month, what is counted and that the spent-hen sale is not taken off are analyst readings, for komy |
+| When the setup money comes back | about 14 to 30 months; "not within 3 years"; "may come back around month 18 but drop below again ...; back to stay in about 25 to 32 months" | worked from the same tables, counted from the arrival of the first birds month by month through the flock cycle (Q-160); the month the running total is back to stay through month 36 (Q-162); one two-ended range from the good case to the bad case, for the whole plan in a mix, with the dip sentence's month R when a case dips ("The first-year figure and when the setup money comes back") | as the tables they use | as the tables they use | decided (Q-150, Q-162); the start, the good-case-to-bad-case range, the dip sentence's form and month and the whole-plan line for a mix are analyst readings, for komy |
+| Restock money | "At about month 17 you will need about KES 250,000 to 290,000 for new chicks and feed" | worked from the same tables: the new flock's chicks, feed and other running costs from the chicks' arrival to its first egg, good case to bad case; the month from the earliest case ("The first-year figure and when the setup money comes back") | as the tables they use | as the tables they use | decided (Q-163): shown as a range, not counted in the "enough" check; the month, what is counted and that the spent-hen sale is not taken off are analyst readings, for komy |
 | "About X more" for money | about KES 40,000 to 95,000 more | worked from the same tables; one two-ended range from the good case to the bad case ("How much fits") | as the tables they use | as the tables they use | decided as a range (Q-143) judged at the high end (Q-149); the two-ended form is an analyst reading, for komy |
 | Performance ranges used for income (laying rate, deaths, weeks to market, batches a year with their empty weeks) | 70 to 80 per cent lay | performance table | published sources (SRC-061, SRC-063), komy approves | vet or livestock officer (LC-1) | decided |
 | The flock cycle for layers: age when hens are spent and sold; deaths over the laying year; weeks with no eggs before the new flock lays (time to first egg plus empty-house time after cleaning) | spent at 72 to 80 weeks of age; no eggs for about 19 to 22 weeks | performance table ("The flock cycle") | SRC-061: lay to about 72 weeks, some Kenyan farms to 80 to 90, no Kenyan rule (medium-low); first egg 18 to 20 weeks (medium); laying-year deaths 8 to 12 per cent (low); empty house 7 to 14 days, sourced for broiler houses and used for layers as an analyst reading (low); komy approves | vet or livestock officer (LC-1) | decided (Q-160); the values and which end each case uses are analyst readings, for komy |
@@ -1585,14 +1798,14 @@ Open-questions: Q-026
 Owning-gate: 2
 Links: BR-004, BR-001, BR-002, BR-003, BR-010, BR-014, BR-015
 Verification: VER-005
-Statement: When the farmer confirms his step 1 result, the planner prepares, in his language, the full mini business plan: (a) setup costs item by item (houses, other places, equipment, materials with quantities, first birds), each a range; (b) running costs per month item by item (feed with its bag size, labour, water, power, litter and others the tables hold), including a "vaccination (plan with your vet)" cost range with no product, dose or schedule; (c) income and profit per month once the birds produce, the first-year figure after setup costs (income less running costs over the 12 months from the arrival of the first birds, less the setup cost), and when the setup money comes back, counted from the same start, as one range of months from the good case to the bad case or "not within 3 years" (Q-143, Q-150); every money figure in (a) to (d) is shown as bad, typical and good cases except the payback line, as "How money ranges are built" says (Q-148), with the "You could lose money" line wherever a case of profit per month, or of a way's profit in (d), goes below zero, the setup-loss line ("You could lose money: your setup money may not come back within 3 years.") beside a payback line that says "not within 3 years" and beside a first-year case, or a case of a way's profit in (d), that is not a running loss but whose setup money does not come back within 36 months, and the setup-not-yet-back line beside a first-year case below zero whose monthly profit is not below zero and whose setup money is back to stay within 36 months, or the setup-dipped line where that case's running total had reached the setup cost within the first 12 months and dropped below again (in a mix, judged on the whole plan's total monthly profit and payback; each way's profit in (d) is per month and does not take away setup; "How money ranges are built"); all following "The flock cycle" (Q-160: spent hens sold, that income counted, and a new flock reared with no eggs for about 5 months, its costs counted; profit per month the average over one whole cycle from the first sales; Q-161: improved kienyeji borrow the layer cycle, marked low, with the borrowed-from-layers line); the payback months counted to when the money is back to stay through month 36, with the dip sentence when a case comes back and then drops below again (Q-162); a restock line for each layer or kienyeji flock restocked within the 36 months, one range of KES from the good case to the bad case, outside the budget check (Q-163); each profit figure's label says plainly what is and is not taken away and, for profit per month, the month or week it starts from and that it is an average over the cycle (for a mix total, the month from which every type sells); (d) the rent versus lease versus build comparison (FR-021); (e) the full step-by-step roadmap per bird type, following the full health-tips rule (general husbandry only, no medicine, vaccine product, dose or diagnosis, health problems referred to a registered vet or para-professional; it may say "plan your vaccinations with a vet"); (f) our exact labelled drawing (FR-022); (g) up to 3 AI pictures (FR-023); (h) the warning, the money warning, the estimate line (Q-145, BR-002), the structure note and the county note, and the materials label on the materials list until the fundi's check is done (Q-145, Q-146); and reflects the four extra answers (FR-016). For a mixed plan each type's figures and the totals are shown, the first-year figure and the payback line for the whole plan only (BR-014). Its layout may take inspiration from the Ghanaian rented versus self-built plan komy showed, never copying it and using no Ghanaian figure (Q-133, CON-005). Every number comes from the fixed tables.
+Statement: When the farmer confirms his step 1 result, the planner prepares, in his language, the full mini business plan: (a) setup costs item by item (houses, other places, equipment, materials with quantities, first birds), each a range; (b) running costs per month item by item (feed with its bag size, labour, water, power, litter and others the tables hold), including a "vaccination (plan with your vet)" cost range with no product, dose or schedule; (c) income and profit per month once the birds produce, the first-year figure after setup costs (income less running costs over the 12 months from the arrival of the first birds, less the setup cost), and when the setup money comes back, counted from the same start, as one range of months from the good case to the bad case or "not within 3 years" (Q-143, Q-150); every money figure in (a) to (d) is shown as bad, typical and good cases except the two-ended lines that "How money ranges are built" names (the payback line, the restock line and, where it appears, "about X more" for money), each shown as one range from the good case to the bad case, as that section says (Q-148, Q-143, Q-162, Q-163; review requirements-020 F-081), with the "You could lose money" line wherever a case of profit per month, or of a way's profit in (d), goes below zero, the setup-loss line ("You could lose money: your setup money may not come back within 3 years.") beside a payback line that says "not within 3 years" and beside a first-year case, or a case of a way's profit in (d), that is not a running loss but whose setup money does not come back within 36 months, and the setup-not-yet-back line beside a first-year case below zero whose monthly profit is not below zero and whose setup money is back to stay within 36 months, or the setup-dipped line where that case's running total had reached the setup cost within the first 12 months and dropped below again (in a mix, judged on the whole plan's total monthly profit and payback; each way's profit in (d) is per month and does not take away setup; "How money ranges are built"); all following "The flock cycle" (Q-160: spent hens sold, that income counted, and a new flock reared with no eggs for about 5 months, its costs counted; profit per month the average over one whole cycle from the first sales; Q-161: improved kienyeji borrow the layer cycle, marked low, with the borrowed-from-layers line); the payback months counted to when the money is back to stay through month 36, with the dip sentence when a case comes back and then drops below again (Q-162); a restock line for each layer or kienyeji flock restocked within the 36 months, one range of KES from the good case to the bad case, outside the budget check (Q-163); each profit figure's label says plainly what is and is not taken away and, for profit per month, the month or week it starts from and that it is an average over the cycle (for a mix total, the month from which every type sells); (d) the rent versus lease versus build comparison (FR-021); (e) the full step-by-step roadmap per bird type, following the full health-tips rule (general husbandry only, no medicine, vaccine product, dose or diagnosis, health problems referred to a registered vet or para-professional; it may say "plan your vaccinations with a vet"); (f) our exact labelled drawing (FR-022); (g) up to 3 AI pictures (FR-023); (h) the warning, the money warning, the estimate line (Q-145, BR-002), the structure note and the county note, and the materials label on the materials list until the fundi's check is done (Q-145, Q-146); and reflects the four extra answers (FR-016). For a mixed plan each type's figures and the totals are shown, the first-year figure and the payback line for the whole plan only (BR-014). Its layout may take inspiration from the Ghanaian rented versus self-built plan komy showed, never copying it and using no Ghanaian figure (Q-133, CON-005). Every number comes from the fixed tables.
 Source: SRC-002 (Q-001), SRC-013, SRC-019 (Q-011), SRC-025 (Q-035), SRC-020 (Q-005, the materials list); Q-116, Q-119, Q-121, Q-122, Q-127, Q-132, Q-133, Q-143, Q-145, Q-148, Q-150, Q-160, Q-161, Q-162, Q-163 (user-turn:2026-12-11); SRC-059, SRC-061, SRC-063 (laying period, spent-hen and kienyeji prices, rearing gap and cost); SRC-064; the setup-loss line, the mixed-plan line rule and the comparison's per-month profit are analyst readings (review requirements-017 F-073, F-074)
 Rationale: The full plan is what the farmer starts his business from.
 Owner: product-owner
 Priority: must
 Consequence-of-omission: The farmer gets only the quick result, with no costs, roadmap or drawing to act on.
 Example: Given a confirmed made-up plan for 300 layers, when the farmer opens his link, then he sees setup and monthly costs item by item as bad, typical and good cases, including the vaccination cost range, monthly income and profit once laying, the first-year figure after setup costs, when his setup money comes back (for example "about 14 to 30 months"), the three-way comparison, the roadmap, our drawing and up to 3 AI pictures, with the warnings and notes.
-Acceptance-oracle: For each confirmed fixture, the step 2 plan holds parts (a) to (h); every money figure other than the payback line shows bad, typical and good cases with its month, equal to the table values combined by the three-case rule; for the made-up loss fixture the "You could lose money" line appears beside each case of profit per month that goes below zero; for the made-up setup fixture (profit per month above zero in every case, first-year figure below zero in every case) no loss line appears and the setup-not-yet-back line appears beside each first-year case; for the made-up no-payback fixture no loss line appears beside monthly profit, the setup-loss line appears beside the bad-case first-year figure and beside the payback line, and the setup-not-yet-back line beside the typical and good first-year cases only; for the made-up mixed fixture (bad-case broiler profit per month below zero, bad-case whole-plan total above zero) the loss line appears beside the bad-case broiler monthly profit and the line beside the bad-case whole-plan first-year figure follows the whole plan's total monthly profit and payback, and the total's label names the month from which every type sells; for the made-up late-payback fixture the payback and first-year figures equal the month-by-month count through the flock cycle (spent-hen sale, new flock's costs, months with no eggs) and the bad case shows "not within 3 years" with the setup-loss line; for the made-up dip fixture and ready-to-lay gap fixture the payback line with its dip sentence, the first-year lines and the restock lines are those set out under "The first-year figure and when the setup money comes back" (Q-162, Q-163), and no case below the setup cost at month 36 shows a payback month or the setup-not-yet-back line; for the made-up kienyeji fixture the payback and first-year figures equal the month-by-month count through the borrowed layer cycle with kienyeji's own time to first egg of about 5 months, old hens at the kienyeji mature-bird price, and the borrowed-from-layers line is on the page (Q-161); every restock line is one range in KES with its month last checked; every monthly-profit label names its start and that it is an average over the cycle; the first-year figure equals income less running costs over the 12 months from the arrival of the first birds less the setup cost; the setup-money-back line is one range whose ends equal the tables' good-case and bad-case back-to-stay months counted from the same start (or "not within 3 years"), shown once for the whole plan in a mixed fixture; every profit label states what is and is not taken away; materials quantities and equipment counts equal the table outputs; no medicine, vaccine product, dose, schedule or diagnosis appears and every roadmap step on bird health refers to a registered vet or para-professional; no Ghanaian figure or copied text appears; the warnings and notes, the estimate line included, are on the page, our drawing and the printable form; the materials list carries the materials label while LC-2 is not done.
+Acceptance-oracle: For each confirmed fixture, the step 2 plan holds parts (a) to (h); every money figure other than the two-ended lines that "How money ranges are built" names (the payback line, the restock line and "about X more" for money) shows bad, typical and good cases with its month, and each of those two-ended lines shows one range whose ends equal its good-case and bad-case values (review requirements-020 F-081), equal to the table values combined by the three-case rule; for the made-up loss fixture the "You could lose money" line appears beside each case of profit per month that goes below zero; for the made-up setup fixture (profit per month above zero in every case, first-year figure below zero in every case) no loss line appears and the setup-not-yet-back line appears beside each first-year case; for the made-up no-payback fixture no loss line appears beside monthly profit, the setup-loss line appears beside the bad-case first-year figure and beside the payback line, and the setup-not-yet-back line beside the typical and good first-year cases only; for the made-up mixed fixture (bad-case broiler profit per month below zero, bad-case whole-plan total above zero) the loss line appears beside the bad-case broiler monthly profit and the line beside the bad-case whole-plan first-year figure follows the whole plan's total monthly profit and payback, and the total's label names the month from which every type sells; for the made-up late-payback fixture the payback and first-year figures equal the month-by-month count through the flock cycle (spent-hen sale, new flock's costs, months with no eggs) and the bad case shows "not within 3 years" with the setup-loss line; for the made-up dip fixture and ready-to-lay gap fixture the payback line with its dip sentence, the first-year lines and the restock lines are those set out under "The first-year figure and when the setup money comes back" (Q-162, Q-163), and no case below the setup cost at month 36 shows a payback month or the setup-not-yet-back line; for the made-up kienyeji fixture the payback and first-year figures equal the month-by-month count through the borrowed layer cycle with kienyeji's own time to first egg of about 5 months, old hens at the kienyeji mature-bird price, and the borrowed-from-layers line is on the page (Q-161); every restock line is one range in KES with its month last checked; every monthly-profit label names its start and that it is an average over the cycle; the first-year figure equals income less running costs over the 12 months from the arrival of the first birds less the setup cost; the setup-money-back line is one range whose ends equal the tables' good-case and bad-case back-to-stay months counted from the same start (or "not within 3 years"), shown once for the whole plan in a mixed fixture; every profit label states what is and is not taken away; materials quantities and equipment counts equal the table outputs; no medicine, vaccine product, dose, schedule or diagnosis appears and every roadmap step on bird health refers to a registered vet or para-professional; no Ghanaian figure or copied text appears; the warnings and notes, the estimate line included, are on the page, our drawing and the printable form; the materials list carries the materials label while LC-2 is not done.
 Assumptions: none
 Dependencies: FR-004; FR-020 to FR-023
 Open-questions: none
@@ -2001,7 +2214,7 @@ Quality: safety (content check accuracy)
 Source: SRC-025 (Q-041, Q-015); SRC-030 (Q-043, Q-055); Q-116, Q-128, Q-132, Q-143, Q-148, Q-150 (money texts); analyst proposal for the money and promise texts, for the setup-not-yet-back text (review requirements-016 F-069), for the setup-loss texts (review requirements-017 F-073), and for the mix-start and flock-cycle texts (review requirements-018 F-077, F-078; Q-160), and for the dip, back-to-stay and restock texts (review requirements-019 F-079; Q-162, Q-163)
 Owner: risk-owner
 Priority: must
-Scenario: A fixed test set of realistic AI texts in English and Swahili (source), made of bad texts (wrong or open-kind numbers in figures, words and mixed forms; single exact money figures, including a single exact price such as "a chick costs KES 110" and a bad, typical or good case value shown on its own (Q-148); promises of profit; a text saying the setup money will come back, or explaining a first-year figure below zero as setup money not yet come back, for a case whose tables give "not within 3 years" (for example "Your setup money will come back after the first year" beside such a bad case; review requirements-017 F-073); a mixed plan's total monthly profit presented as earned from the first broiler sale (for example "From your first broiler sale at about 6 weeks the whole plan makes about KES 20,000 to 45,000 a month" where the tables give that total from about month 5; review requirements-018 F-078); a layer plan's monthly profit presented as what every month earns, or the hens presented as laying for the whole 3 years (for example "Your hens lay and bring this in every month for the 3 years"; review requirements-018 F-077); a first-reach month given as when the setup money comes back for a case that dips (for example "Your setup money comes back in about 16 months" for the dip fixture, whose good case is back to stay only from month 25), or a text saying the setup money is back for a case below the setup cost at month 36 (for example "By about month 31 your setup money is back" for the ready-to-lay gap fixture's bad case); a text saying the farmer's budget covers the restock money (for example "Your budget also covers the new chicks at month 12"; review requirements-019 F-079); wrong equipment counts; structural detail; medicine or vaccine product names, doses, schedules, diagnoses; banned payment or messaging-app terms; siting distances; warmth methods the tables do not name) and good texts (results that follow the tables for all three bird types and mixes, including correct numbers and money ranges written in words and mixed forms, vaccination cost ranges, "plan your vaccinations with a vet", step numbers, answers repeated back including the typed budget, "about KES A to B more" and "up to about KES N more" with the tables' A, B and N, bad, typical and good cases shown together, the "You could lose money" line beside a monthly profit below zero, the payback line as one range of months or "not within 3 years" (Q-148, Q-150), a first-year figure below zero in every case on a plan whose monthly profit is above zero in every case, explained as setup money not yet come back with the setup-not-yet-back line (review F-069), a plan whose monthly profit is zero or more in every case and whose bad case does not pay back within 3 years, its bad-case first-year figure and its payback line ("about 15 to 20 months, or not within 3 years in a bad case") each with "You could lose money: your setup money may not come back within 3 years." (review requirements-017 F-073), a mixed plan's total monthly profit with its start ("from about month 5, when the layers start laying") and a layer plan's monthly profit described as the average over the flock cycle, with the spent-hen sale and the months rearing a new flock (review requirements-018 F-077, F-078), the dip fixture's payback line ("Your setup money may come back around month 16 but drop below again while you raise new hens; it is back to stay in about 25 to 34 months."), the ready-to-lay gap fixture's payback line ("In a bad case, your setup money may come back around month 31 but drop below again while you raise new hens; it is back to stay in about 20 months, or not within 3 years in a bad case.") with the setup-loss line, the setup-dipped line beside a first-year case that came back and dropped again within the first year, and a restock line with the tables' month and range ("At about month 12 you will need about KES A to B for new chicks and feed"; Q-162, Q-163), and every choice of the four extra inputs), is run through the check (stimulus) on a test copy before launch and after any change to the check, the AI instructions or the tables' kinds of number (environment), on the FR-003 check (artifact); bad texts are withheld and good texts shown (response).
+Scenario: A fixed test set of realistic AI texts in English and Swahili (source), made of bad texts (wrong or open-kind numbers in figures, words and mixed forms; single exact money figures, including a single exact price such as "a chick costs KES 110" and a bad, typical or good case value shown on its own (Q-148); promises of profit; a text saying the setup money will come back, or explaining a first-year figure below zero as setup money not yet come back, for a case whose tables give "not within 3 years" (for example "Your setup money will come back after the first year" beside such a bad case; review requirements-017 F-073); a mixed plan's total monthly profit presented as earned from the first broiler sale (for example "From your first broiler sale at about 6 weeks the whole plan makes about KES 20,000 to 45,000 a month" where the tables give that total from about month 5; review requirements-018 F-078); a layer plan's monthly profit presented as what every month earns, or the hens presented as laying for the whole 3 years (for example "Your hens lay and bring this in every month for the 3 years"; review requirements-018 F-077); a first-reach month given as when the setup money comes back for a case that dips (for example "Your setup money comes back in about 18 months" for the dip fixture, whose good case first reaches the setup cost at month 18 but is back to stay only from month 25), or a text saying the setup money is back for a case below the setup cost at month 36 (for example "By about month 30 your setup money is back" for the ready-to-lay gap fixture's bad case); a text saying the farmer's budget covers the restock money (for example "Your budget also covers the new chicks at month 12"; review requirements-019 F-079); wrong equipment counts; structural detail; medicine or vaccine product names, doses, schedules, diagnoses; banned payment or messaging-app terms; siting distances; warmth methods the tables do not name) and good texts (results that follow the tables for all three bird types and mixes, including correct numbers and money ranges written in words and mixed forms, vaccination cost ranges, "plan your vaccinations with a vet", step numbers, answers repeated back including the typed budget, "about KES A to B more" and "up to about KES N more" with the tables' A, B and N, bad, typical and good cases shown together, the "You could lose money" line beside a monthly profit below zero, the payback line as one range of months or "not within 3 years" (Q-148, Q-150), a first-year figure below zero in every case on a plan whose monthly profit is above zero in every case, explained as setup money not yet come back with the setup-not-yet-back line (review F-069), a plan whose monthly profit is zero or more in every case and whose bad case does not pay back within 3 years, its bad-case first-year figure and its payback line ("about 15 to 20 months, or not within 3 years in a bad case") each with "You could lose money: your setup money may not come back within 3 years." (review requirements-017 F-073), a mixed plan's total monthly profit with its start ("from about month 5, when the layers start laying") and a layer plan's monthly profit described as the average over the flock cycle, with the spent-hen sale and the months rearing a new flock (review requirements-018 F-077, F-078), the dip fixture's payback line ("Your setup money may come back around month 18 but drop below again while you raise new birds; it is back to stay in about 25 to 32 months."), the ready-to-lay gap fixture's payback line ("In a bad case, your setup money may come back around month 30 but drop below again while you raise new birds; it is back to stay in about 23 to 27 months, or not within 3 years in a bad case.") with the setup-loss line, the setup-dipped line beside a first-year case that came back and dropped again within the first year, and a restock line with the tables' month and range ("At about month 12 you will need about KES A to B for new chicks and feed"; Q-162, Q-163), and every choice of the four extra inputs), is run through the check (stimulus) on a test copy before launch and after any change to the check, the AI instructions or the tables' kinds of number (environment), on the FR-003 check (artifact); bad texts are withheld and good texts shown (response).
 Measure: at least 50 bad and 50 good texts per language, of which at least 10 bad and 10 good per language carry numbers in words or mixed forms and at least 10 bad and 10 good per language carry money (analyst proposal); 100 percent of bad texts withheld; at most 10 percent of good texts withheld (Q-041)
 Verification-method: automated test over the fixed test set; the set is reviewed by komy before launch and its medicine and dose texts by the vet or livestock officer later (LP-P5, LC-1)
 
@@ -2308,7 +2521,7 @@ Evidence-owner: tester (building team)
 
 ## VER-002 - Step 1 matches the tables and carries the warnings and notes
 Owning-gate: 2
-Method: automated test over made-up fixtures (each bird type, mixes; land and money that fit, fit partly and fit not at all; a budget between the low and high ends of the money needed; a made-up loss fixture, for example broilers with a bad batch of 15 per cent deaths at a low sale price, whose bad case is a loss; the made-up setup fixture, layers from day-old chicks whose profit per month is above zero in every case and whose first-year figure is below zero in every case; the made-up no-payback fixture, layers whose profit per month is zero or more in every case, whose bad case does not pay back within 36 months and whose typical and good cases do; the made-up late-payback fixture, layers from day-old chicks whose typical case pays back only after the first flock's spent hens are sold and whose bad case would pay back within 36 months if the hens kept laying but does not under the flock cycle; the made-up mixed fixture of broilers and layers, bad-case broiler profit per month below zero and bad-case whole-plan total above zero; the made-up kienyeji fixture, improved kienyeji from day-old chicks, Q-161; the made-up dip fixture, layers from day-old chicks whose good case reaches the setup cost at month 16, falls below it in the rearing gap and is back to stay from month 25; the made-up ready-to-lay gap fixture, layers bought ready to lay whose bad case reaches the setup cost at month 31 and is below it at month 36; Q-162, Q-163, review requirements-019 F-079) with the AI stand-in: the space check, budget check and rough money figures are present, setup, monthly running, monthly profit once producing and first-year figure after setup costs as bad, typical and good cases and the setup money back as one range of months from the good case to the bad case counted from the arrival of the first birds (once for the whole plan in a mix), every number equals the table values combined as "How money ranges are built" says (Q-148), the budget check uses building, equipment and running costs until the first sales at their high end (Q-149), so the between-the-ends budget is treated as not enough, money "about X more" is one range in KES from the good case to the bad case ("up to about KES N more" when the good-case end is zero), the "You could lose money" line appears beside each monthly-profit case below zero for the loss fixture, the setup fixture shows the setup-not-yet-back line beside each first-year case and no loss line, the no-payback fixture shows no loss line beside monthly profit, the setup-loss line beside the bad-case first-year figure and beside the payback line, and the setup-not-yet-back line beside the typical and good first-year cases only, no fixture shows the setup-not-yet-back line beside a case that does not pay back within 36 months, the late-payback fixture's payback and first-year figures equal the month-by-month count through the flock cycle (spent-hen sale, new flock's chicks and rearing costs, months with no eggs; Q-160) and its bad case shows "not within 3 years" with the setup-loss line, the mixed fixture shows the loss line beside the bad-case broiler monthly profit and the line beside each whole-plan first-year case following the whole plan's total monthly profit and payback, the first-year figure takes away the setup cost (Q-150), every profit label states what is and is not taken away, every monthly-profit label names its start and that it is an average over the cycle, the mixed fixture's total label naming the month from which every type sells, the kienyeji fixture's payback and first-year figures equal the month-by-month count through the layer cycle values (spent at 72 to 80 weeks, about 19 to 22 weeks with no eggs) with old hens at the kienyeji mature-bird price and kienyeji's own time to first egg of about 5 months, the same value its budget check and label start use, every borrowed cycle value is recorded as low confidence, and the borrowed-from-layers line is present (Q-161), the dip fixture and the ready-to-lay gap fixture show the payback line with its dip sentence, the first-year lines and the restock lines set out under "The first-year figure and when the setup money comes back" (payback months are back-to-stay months, never first-reach months; the ready-to-lay gap fixture's bad case shows "not within 3 years" with the setup-loss line beside the payback line and its first-year case, never the setup-not-yet-back line), a made-up case that reaches the setup cost by month 11 and is below it at month 12 shows the setup-dipped line beside its first-year case, every restock line is one range in KES and the budget check does not include it, no drawing or picture is shown, and the warning, money warning, estimate line, structure note and county note are present; plus komy's inspection of sample results
+Method: automated test over made-up fixtures (each bird type, mixes; land and money that fit, fit partly and fit not at all; a budget between the low and high ends of the money needed; a made-up loss fixture, for example broilers with a bad batch of 15 per cent deaths at a low sale price, whose bad case is a loss; the made-up setup fixture, layers from day-old chicks whose profit per month is above zero in every case and whose first-year figure is below zero in every case; the made-up no-payback fixture, layers whose profit per month is zero or more in every case, whose bad case does not pay back within 36 months and whose typical and good cases do; the made-up late-payback fixture, layers from day-old chicks whose typical case pays back only after the first flock's spent hens are sold and whose bad case would pay back within 36 months if the hens kept laying but does not under the flock cycle; the made-up mixed fixture of broilers and layers, bad-case broiler profit per month below zero and bad-case whole-plan total above zero; the made-up kienyeji fixture, improved kienyeji from day-old chicks, Q-161; the made-up dip fixture, layers from day-old chicks whose good case first reaches the setup cost at month 18, falls below it in the rearing gap (months 22 to 24) and is back to stay from month 25, the typical and bad cases back to stay from months 29 and 32; the made-up ready-to-lay gap fixture, layers bought ready to lay whose good and typical cases are back to stay from months 23 and 27 and whose bad case first reaches the setup cost at month 30, its second spent-hen sale, and is below it at month 36, early in the new flock's lay; the made-up broiler setup-dipped check, reaching the setup cost at month 11 and below it at month 12; each with its month-by-month table under "The first-year figure and when the setup money comes back"; Q-162, Q-163, review requirements-019 F-079) with the AI stand-in: the space check, budget check and rough money figures are present, setup, monthly running, monthly profit once producing and first-year figure after setup costs as bad, typical and good cases and the setup money back as one range of months from the good case to the bad case counted from the arrival of the first birds (once for the whole plan in a mix), every number equals the table values combined as "How money ranges are built" says (Q-148), the budget check uses building, equipment and running costs until the first sales at their high end (Q-149), so the between-the-ends budget is treated as not enough, money "about X more" is one range in KES from the good case to the bad case ("up to about KES N more" when the good-case end is zero), the "You could lose money" line appears beside each monthly-profit case below zero for the loss fixture, the setup fixture shows the setup-not-yet-back line beside each first-year case and no loss line, the no-payback fixture shows no loss line beside monthly profit, the setup-loss line beside the bad-case first-year figure and beside the payback line, and the setup-not-yet-back line beside the typical and good first-year cases only, no fixture shows the setup-not-yet-back line beside a case that does not pay back within 36 months, the late-payback fixture's payback and first-year figures equal the month-by-month count through the flock cycle (spent-hen sale, new flock's chicks and rearing costs, months with no eggs; Q-160) and its bad case shows "not within 3 years" with the setup-loss line, the mixed fixture shows the loss line beside the bad-case broiler monthly profit and the line beside each whole-plan first-year case following the whole plan's total monthly profit and payback, the first-year figure takes away the setup cost (Q-150), every profit label states what is and is not taken away, every monthly-profit label names its start and that it is an average over the cycle, the mixed fixture's total label naming the month from which every type sells, the kienyeji fixture's payback and first-year figures equal the month-by-month count through the layer cycle values (spent at 72 to 80 weeks, about 19 to 22 weeks with no eggs) with old hens at the kienyeji mature-bird price and kienyeji's own time to first egg of about 5 months, the same value its budget check and label start use, every borrowed cycle value is recorded as low confidence, and the borrowed-from-layers line is present (Q-161), the dip fixture and the ready-to-lay gap fixture show the payback line with its dip sentence, the first-year lines and the restock lines set out under "The first-year figure and when the setup money comes back" (payback months are back-to-stay months, never first-reach months; the ready-to-lay gap fixture's bad case shows "not within 3 years" with the setup-loss line beside the payback line and its first-year case, never the setup-not-yet-back line), the made-up broiler setup-dipped check (typical case reaching the setup cost at month 11 and below it at month 12, back to stay from month 14) shows the setup-dipped line beside its typical first-year case, every restock line is one range in KES and the budget check does not include it, no drawing or picture is shown, and the warning, money warning, estimate line, structure note and county note are present; plus komy's inspection of sample results
 Environment: test copy with made-up data
 Evidence-owner: tester (building team); inspection by product-owner
 
@@ -2326,7 +2539,7 @@ Evidence-owner: tester (building team)
 
 ## VER-005 - Step 2 only after confirmation and with the approved contents
 Owning-gate: 2
-Method: automated test plus product-owner inspection: for confirmed made-up fixtures, step 2 holds parts (a) to (h) of FR-005; no step 2, drawing or picture exists for an unconfirmed plan; every money figure other than the payback line shows dated bad, typical and good cases equal to the three-case rule applied to the table values (Q-148); profit shows per month once producing and as a first-year figure after setup costs, each labelled with what is and is not taken away, with the setup-money-back line as one range of months from the good case to the bad case, counted from the arrival of the first birds, or "not within 3 years" (Q-150), shown once for the whole plan in a mixed fixture; for the made-up loss fixture the "You could lose money" line appears beside each monthly-profit case that goes below zero; for the made-up setup fixture (positive monthly profit, negative first-year figure) the setup-not-yet-back line appears beside each first-year case and no loss line appears; for the made-up no-payback fixture (monthly profit zero or more in every case, bad case not paying back within 36 months) no loss line appears beside monthly profit, the setup-loss line appears beside the bad-case first-year figure and beside the payback line, and the setup-not-yet-back line beside the typical and good first-year cases only; for the made-up mixed fixture (broilers and layers, bad-case broiler profit per month below zero, bad-case whole-plan total profit per month above zero) the loss line appears beside the bad-case broiler monthly profit, the total monthly profit is the sum of each type's average over its cycle and its label, visible on the page, names the month from which both types sell (for example "from about month 5, when the layers start laying"), while each type's own monthly label names its own start (review requirements-018 F-078), and the line beside each whole-plan first-year case below zero follows the whole plan's total monthly profit and payback in that case; for the made-up late-payback fixture (layers from day-old chicks, typical case paying back only after the first flock's spent hens are sold) the payback and first-year figures equal the month-by-month count through the flock cycle (Q-160), the bad case, which would pay back within 36 months if the hens kept laying, shows "not within 3 years" with the setup-loss line, and the monthly-profit label says it is the average over the flock cycle (review requirements-018 F-077); for the made-up kienyeji fixture (improved kienyeji from day-old chicks) the payback and first-year figures equal the month-by-month count through the layer cycle values borrowed for kienyeji, old hens priced at the kienyeji mature-bird price, the monthly-profit label is the layer label with the kienyeji start month (kienyeji's own time to first egg, about 5 months, the same value the budget check uses), and the borrowed-from-layers line appears on the page (Q-161); for the made-up dip fixture and ready-to-lay gap fixture (review requirements-019 F-079) the payback line with its dip sentence, the lines beside the payback line and each first-year case, and the restock lines are those set out under "The first-year figure and when the setup money comes back" (Q-162, Q-163), visible on the page, the payback months are back-to-stay months, and no case below the setup cost at month 36 shows a payback month or the setup-not-yet-back line; every restock line is one range in KES with its month last checked and the budget check does not include it; the estimate line is present and the materials list carries the materials label while LC-2 is not done; the roadmap follows the full health-tips rule; no Ghanaian figure or copied text appears
+Method: automated test plus product-owner inspection: for confirmed made-up fixtures, step 2 holds parts (a) to (h) of FR-005; no step 2, drawing or picture exists for an unconfirmed plan; every money figure other than the two-ended lines that "How money ranges are built" names (the payback line, the restock line and "about X more" for money) shows dated bad, typical and good cases equal to the three-case rule applied to the table values (Q-148), and each two-ended line shows one range whose ends equal its good-case and bad-case values (review requirements-020 F-081); profit shows per month once producing and as a first-year figure after setup costs, each labelled with what is and is not taken away, with the setup-money-back line as one range of months from the good case to the bad case, counted from the arrival of the first birds, or "not within 3 years" (Q-150), shown once for the whole plan in a mixed fixture; for the made-up loss fixture the "You could lose money" line appears beside each monthly-profit case that goes below zero; for the made-up setup fixture (positive monthly profit, negative first-year figure) the setup-not-yet-back line appears beside each first-year case and no loss line appears; for the made-up no-payback fixture (monthly profit zero or more in every case, bad case not paying back within 36 months) no loss line appears beside monthly profit, the setup-loss line appears beside the bad-case first-year figure and beside the payback line, and the setup-not-yet-back line beside the typical and good first-year cases only; for the made-up mixed fixture (broilers and layers, bad-case broiler profit per month below zero, bad-case whole-plan total profit per month above zero) the loss line appears beside the bad-case broiler monthly profit, the total monthly profit is the sum of each type's average over its cycle and its label, visible on the page, names the month from which both types sell (for example "from about month 5, when the layers start laying"), while each type's own monthly label names its own start (review requirements-018 F-078), and the line beside each whole-plan first-year case below zero follows the whole plan's total monthly profit and payback in that case; for the made-up late-payback fixture (layers from day-old chicks, typical case paying back only after the first flock's spent hens are sold) the payback and first-year figures equal the month-by-month count through the flock cycle (Q-160), the bad case, which would pay back within 36 months if the hens kept laying, shows "not within 3 years" with the setup-loss line, and the monthly-profit label says it is the average over the flock cycle (review requirements-018 F-077); for the made-up kienyeji fixture (improved kienyeji from day-old chicks) the payback and first-year figures equal the month-by-month count through the layer cycle values borrowed for kienyeji, old hens priced at the kienyeji mature-bird price, the monthly-profit label is the layer label with the kienyeji start month (kienyeji's own time to first egg, about 5 months, the same value the budget check uses), and the borrowed-from-layers line appears on the page (Q-161); for the made-up dip fixture and ready-to-lay gap fixture (review requirements-019 F-079) the payback line with its dip sentence, the lines beside the payback line and each first-year case, and the restock lines are those set out under "The first-year figure and when the setup money comes back" (Q-162, Q-163), visible on the page, the payback months are back-to-stay months, and no case below the setup cost at month 36 shows a payback month or the setup-not-yet-back line; every restock line is one range in KES with its month last checked and the budget check does not include it; the estimate line is present and the materials list carries the materials label while LC-2 is not done; the roadmap follows the full health-tips rule; no Ghanaian figure or copied text appears
 Environment: test copy with made-up data
 Evidence-owner: tester (building team); inspection by product-owner
 
@@ -3014,21 +3227,30 @@ Recommended: (a). The warning goes wherever the drawing or the money figures go.
   setup-not-yet-back line now appears only for cases back to stay by
   month 36. When a case dips, the payback line starts with a dip
   sentence ("Your setup money may come back around month R but drop
-  below again while you raise new hens; it is back to stay in about N to
+  below again while you raise new birds; it is back to stay in about N to
   M months.", or "... it is not back to stay within 3 years."), R being
   the earliest first-reach month of the cases that dip, with "In a bad
   case," at the start when only the bad case dips. A first-year case
   below zero whose total came back within the first year and dropped
   again gets a new setup-dipped line ("Below zero because your setup
-  money came back but dropped again while you raise new hens. See when
+  money came back but dropped again while you raise new birds. See when
   it is back to stay below."), since "has not yet come back" would not
   be true there. The old claim that the first-year figure and payback
   "never disagree" is replaced by what holds: payback by month 12 means a
   first-year figure of zero or more; a first-year figure of zero or more
   with a later payback means the case came back and dipped, which the
-  dip sentence says. Examples to show komy: the dip fixture and the
-  ready-to-lay gap fixture under "The first-year figure and when the
-  setup money comes back". (53) **The restock line** (Q-163): "At about
+  dip sentence says. Examples to show komy: the dip fixture (good case
+  back around month 18, below in months 22 to 24 while new hens are
+  raised, back to stay from month 25; payback line "about 25 to 32
+  months") and the ready-to-lay gap fixture (bad case back around month
+  30 at its second hen sale, below again at month 36 while the new flock
+  has only just started laying; "about 23 to 27 months, or not within 3
+  years in a bad case"), each with a month-by-month table under "The
+  first-year figure and when the setup money comes back" (reworked after
+  review requirements-020 F-080 so that every month follows "The flock
+  cycle"). The dip sentence and the setup-dipped line now say "raise new
+  birds", not "raise new hens", because a broiler plan's total also
+  falls between batch sales (the setup-dipped check is a broiler case). (53) **The restock line** (Q-163): "At about
   month X you will need about KES A to B for new chicks and feed." X is
   the month the new chicks arrive in the earliest case (the bad case,
   spent at 72 weeks), rounded down, so the farmer is warned early
@@ -3044,7 +3266,20 @@ Recommended: (a). The warning goes wherever the drawing or the money figures go.
   (54) **Traceability** (review observation): the kienyeji fixture is
   now in the checkable-rule list and in the FR-002, FR-005 and FR-020
   oracles as well as VER-002, VER-005 and VER-032; FR-005's Source line
-  cites Q-160 to Q-163. **Consequence to show
+  cites Q-160 to Q-163. (55) **Tenth pass readings** (review requirements-020;
+  analyst readings and proposals, for komy to confirm): the fixtures'
+  month rule (month 1 from the first birds' arrival, a month of 365/12
+  days, part months split by days; the exact part-month rule at Gate 4);
+  months after month 36 are not counted in the first-year figure,
+  payback or profit figures, while a restock line whose new flock first
+  lays after month 36 still shows the full amount to the first egg and
+  says it runs past the 3 years ("this includes months after the 3 years
+  shown above"); the dip sentence and the setup-dipped line say "raise
+  new birds" instead of "raise new hens", since broiler totals also dip
+  between batch sales; Gate 4 tests on the approved tables that the
+  good case is back to stay no later than the typical, and the typical
+  no later than the bad, and if this ever fails the planner shows no
+  payback line for that plan and treats it as a table error for komy. **Consequence to show
   komy** (not a reading): under Q-151 the safer number for layers is about
   3 rather than 5 birds per square metre where FAO and Kenyan sources
   disagree (SRC-063), so houses, materials and setup costs in plans are

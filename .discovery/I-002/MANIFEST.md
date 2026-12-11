@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: designing
-Current-owner: system-designer
+Status: design-review
+Current-owner: architecture-reviewer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: DEC-040 decided by komy (Option C, KES 10,000), all gate-3 decisions decided → next: system-designer
+Latest-handoff: design v012 frozen sha256:dc5a3d34873edaadee7c9de5fa1bbe4c415ad6436e5f2d3f2bb1bcee566bf54b for requirements v025 and DEC-040 → next: architecture-reviewer
 
 ## Profile
 Profile: sensitive
@@ -134,6 +134,7 @@ Current-handoff: v032
 | requirements/v023 | requirements | v023 | sha256:3e1b896e36f526bb384beb4b1dd44cc35437a508f372278355e9fb15ea5aeed9 | withdrawn |
 | requirements/v024 | requirements | v024 | sha256:b40f7b8ca0f8a87d0087c76987e6baa4293929e6e9f2105f9c76758ebb0fa348 | withdrawn |
 | requirements/v025 | requirements | v025 | sha256:a7949f3b085e50c90341bfcee1a9cb0fd70f5c0de887cc0be408367abaacb18e | approved |
+| design/v012 | design | v012 | sha256:dc5a3d34873edaadee7c9de5fa1bbe4c415ad6436e5f2d3f2bb1bcee566bf54b | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -731,3 +732,4 @@ Coverage: requirements v025 sha256:a7949f3b085e50c90341bfcee1a9cb0fd70f5c0de887c
 | 2026-12-11T15:34:37Z | requirements-approval | requirements-approved | system-designer | requirements v025 approved by komy (product-owner) against sha256:a7949f3b085e50c90341bfcee1a9cb0fd70f5c0de887cc0be408367abaacb18e |
 | 2026-12-11T15:51:06Z | requirements-approved | options-review | human:komy (sponsor) | requirements v025 approved, DEC-040 picture budget sizing under the 7-day release proposed for komy |
 | 2026-12-11T17:01:00Z | options-review | designing | system-designer | DEC-040 decided by komy (Option C, KES 10,000), all gate-3 decisions decided |
+| 2026-12-11T17:03:25Z | designing | design-review | architecture-reviewer | design v012 frozen sha256:dc5a3d34873edaadee7c9de5fa1bbe4c415ad6436e5f2d3f2bb1bcee566bf54b for requirements v025 and DEC-040 |

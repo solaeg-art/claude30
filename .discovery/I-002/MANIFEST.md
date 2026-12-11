@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: requirements-approved
-Current-owner: system-designer
+Status: design-review
+Current-owner: architecture-reviewer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: requirements v026 approved by komy (product-owner) against sha256:18ebe37a26c54b3a94bb2d859ed63db6f924f6ca21620acf99e66bd90a15478c → next: system-designer
+Latest-handoff: design v013 frozen sha256:4bcf0b54d6d6ba56df4141169aa77fbd0003c324599de81ad0c5fe104501a486 for requirements v026 and DEC-041 → next: architecture-reviewer
 
 ## Profile
 Profile: sensitive
@@ -136,6 +136,7 @@ Current-handoff: v032
 | requirements/v025 | requirements | v025 | sha256:a7949f3b085e50c90341bfcee1a9cb0fd70f5c0de887cc0be408367abaacb18e | invalidated |
 | design/v012 | design | v012 | sha256:dc5a3d34873edaadee7c9de5fa1bbe4c415ad6436e5f2d3f2bb1bcee566bf54b | withdrawn |
 | requirements/v026 | requirements | v026 | sha256:18ebe37a26c54b3a94bb2d859ed63db6f924f6ca21620acf99e66bd90a15478c | approved |
+| design/v013 | design | v013 | sha256:4bcf0b54d6d6ba56df4141169aa77fbd0003c324599de81ad0c5fe104501a486 | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -406,7 +407,8 @@ Current-handoff: v032
 | DEC-037 | 3 | product-owner | decided | sha256:5de45a0302a5bf6dde8ed953eaa1607d6ecafcc75dd503cb1447281580e648e8 | none |
 | DEC-038 | 3 | data-owner | decided | sha256:82a5306d0a6f988398dcc8d8035cbdf535e604a4f2e1747f79109f60e7aeb754 | none |
 | DEC-039 | 3 | product-owner | decided | sha256:6c73e5c5a6461d570bde717cf045f5d55325c9976e125f54589ab0ef3fcdf0c9 | none |
-| DEC-040 | 3 | sponsor | decided | sha256:d02f43dd50ee2aabab1a9dc36c55f840f1994ad70b547f7bc1ce10fa3c057ab3 | none |
+| DEC-040 | 3 | sponsor | superseded | sha256:d02f43dd50ee2aabab1a9dc36c55f840f1994ad70b547f7bc1ce10fa3c057ab3 | DEC-041 |
+| DEC-041 | 3 | sponsor | decided | sha256:d24f15e19779b027fc0348c3433d47cfd54cae32b32595314eed7a1e4cac87ba | none |
 
 ## Risks
 | ID | Acceptance-owner | State | Human | Wording | Receipt | Risk-digest |
@@ -742,3 +744,6 @@ Coverage: requirements v026 sha256:18ebe37a26c54b3a94bb2d859ed63db6f924f6ca21620
 | 2026-12-11T17:22:21Z | requirements-rework | requirements-review | independent-challenger | requirements v026 frozen sha256:18ebe37a26c54b3a94bb2d859ed63db6f924f6ca21620acf99e66bd90a15478c, small reopen for Q-174 |
 | 2026-12-11T17:26:18Z | requirements-review | requirements-approval | human:komy (product-owner) | review requirements-025 PASS on v026 sha256:18ebe37a26c54b3a94bb2d859ed63db6f924f6ca21620acf99e66bd90a15478c |
 | 2026-12-11T17:28:08Z | requirements-approval | requirements-approved | system-designer | requirements v026 approved by komy (product-owner) against sha256:18ebe37a26c54b3a94bb2d859ed63db6f924f6ca21620acf99e66bd90a15478c |
+| 2026-12-11T17:31:05Z | requirements-approved | options-review | human:komy (sponsor) | requirements v026 approved, DEC-041 corrected reissue of DEC-040 proposed for komy |
+| 2026-12-11T17:31:40Z | options-review | designing | system-designer | DEC-041 decided by komy, all gate-3 decisions decided |
+| 2026-12-11T17:31:51Z | designing | design-review | architecture-reviewer | design v013 frozen sha256:4bcf0b54d6d6ba56df4141169aa77fbd0003c324599de81ad0c5fe104501a486 for requirements v026 and DEC-041 |

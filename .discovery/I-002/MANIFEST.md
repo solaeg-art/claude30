@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: requirements-rework
-Current-owner: business-analyst
+Status: requirements-review
+Current-owner: independent-challenger
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: review requirements-023 CHANGES_REQUESTED on v024: F-083 medium (held step 1 result set-aside vs 7-day release), F-084 low → next: business-analyst
+Latest-handoff: requirements v025 frozen sha256:a7949f3b085e50c90341bfcee1a9cb0fd70f5c0de887cc0be408367abaacb18e after review 023 rework, Q-173 written in → next: independent-challenger
 
 ## Profile
 Profile: sensitive
@@ -132,7 +132,8 @@ Current-handoff: v032
 | design/v010 | design | v010 | sha256:6494297a396cb480f7a91d18cc15bbf79214cfafb0736f8ad771931a463cc79d | withdrawn |
 | design/v011 | design | v011 | sha256:b1ab638a922bb72684a09ad7c649d5f29167a75063846bec10b0eda522a9dd18 | withdrawn |
 | requirements/v023 | requirements | v023 | sha256:3e1b896e36f526bb384beb4b1dd44cc35437a508f372278355e9fb15ea5aeed9 | withdrawn |
-| requirements/v024 | requirements | v024 | sha256:b40f7b8ca0f8a87d0087c76987e6baa4293929e6e9f2105f9c76758ebb0fa348 | candidate |
+| requirements/v024 | requirements | v024 | sha256:b40f7b8ca0f8a87d0087c76987e6baa4293929e6e9f2105f9c76758ebb0fa348 | withdrawn |
+| requirements/v025 | requirements | v025 | sha256:a7949f3b085e50c90341bfcee1a9cb0fd70f5c0de887cc0be408367abaacb18e | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -723,3 +724,4 @@ Coverage: requirements v022 sha256:504faf231a070d09ade89d453f5d87929e67ee7489988
 | 2026-12-11T15:15:42Z | requirements-rework | requirements-rework | business-analyst | gate 2 reopened by komy: record the full impact of Q-172 (7-day release for the Claude step 2 set-aside): the cap requirement, its measure and its check change with BR-006; invalidated: requirements/v022 design/v009 delivery/v006 handoff/v032 |
 | 2026-12-11T15:15:54Z | requirements-rework | requirements-review | independent-challenger | requirements v024 frozen sha256:b40f7b8ca0f8a87d0087c76987e6baa4293929e6e9f2105f9c76758ebb0fa348 after review 022 rework, Q-171 and Q-172 written in |
 | 2026-12-11T15:20:55Z | requirements-review | requirements-rework | business-analyst | review requirements-023 CHANGES_REQUESTED on v024: F-083 medium (held step 1 result set-aside vs 7-day release), F-084 low |
+| 2026-12-11T15:27:06Z | requirements-rework | requirements-review | independent-challenger | requirements v025 frozen sha256:a7949f3b085e50c90341bfcee1a9cb0fd70f5c0de887cc0be408367abaacb18e after review 023 rework, Q-173 written in |

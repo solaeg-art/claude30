@@ -2,10 +2,10 @@
 
 > Author: system designer. **Gate 4 for the reworked planner**, pass 013:
 > the rework of pass 012 (design v012) after review design-012
-> (CHANGES_REQUESTED, F-069 and F-070), with komy's answer Q-174 built in
-> (see "Notes for the lead": it needs a small requirements reopen). Pass
-> 012 was the rework of pass 011 after review design-011
-> (CHANGES_REQUESTED, F-063 to F-068), against the newly approved
+> (CHANGES_REQUESTED, F-069 and F-070), with komy's answer Q-174 built in,
+> now against approved requirements v026, which adds Q-174 to v025
+> exactly as this pass builds it. Pass 012 was the rework of pass 011
+> after review design-011 (CHANGES_REQUESTED, F-063 to F-068), against
 > requirements v025, the small Gate 2 reopen of v022 that komy approved on
 > 2026-12-11 (Q-165 (a), Q-169 to Q-173, the Q-165 (b) wording). The
 > rules v011 built "switched off" until that reopen (the 7-day release and
@@ -18,18 +18,19 @@
 > Each finding's resolution is in "Review design-012 findings" near the
 > end; design-010's and design-011's are kept above it.
 >
-> **Inputs.** Approved requirements v025
-> (sha256:a7949f3b085e50c90341bfcee1a9cb0fd70f5c0de887cc0be408367abaacb18e,
-> `baselines/requirements/v025/`, approved by komy 2026-12-11; v022
-> word for word outside the reopened items); review requirements-021 (PASS)
+> **Inputs.** Approved requirements v026
+> (sha256:18ebe37a26c54b3a94bb2d859ed63db6f924f6ca21620acf99e66bd90a15478c,
+> `baselines/requirements/v026/`, approved by komy; v022 word for word
+> outside the reopened items: Q-165 (a), Q-169 to Q-174); review requirements-021 (PASS)
 > and its Gate 4 observations; requirements readings (56) to (63) on the
 > reopen; evidence SRC-001 to SRC-066 (SRC-065: picture-company facts;
 > SRC-066: SPIKE-009 pictures). Decided records that govern this design:
 > DEC-002, DEC-003, DEC-007, DEC-008, DEC-010, DEC-011, DEC-012, DEC-014,
 > DEC-015, DEC-016, DEC-017 (earlier, still valid) and DEC-035 (OpenAI
-> gpt-image), DEC-040 (the picture budget re-sized for the 7-day release,
-> decided by komy as sponsor: Option C, KES 10,000 a month, KES 20 per
-> plan; it supersedes the first picture-budget record), DEC-036 (privacy steps 1 month after the start), DEC-022 (one
+> gpt-image), DEC-041 (the picture budget re-sized for the 7-day release:
+> a corrected reissue, for komy's decision as sponsor, of the record in
+> which he chose Option C, KES 10,000 a month, KES 20 per plan; same
+> options, text matched to v026; the design follows Option C), DEC-036 (privacy steps 1 month after the start), DEC-022 (one
 > month-by-month money count), DEC-024 (site plan and 3D-style house view
 > drawn by the planner), DEC-025 (keep the privacy plumbing, rewrite the
 > rest), DEC-037 (tables as files with a chat refresh), DEC-031 (plain form
@@ -43,11 +44,12 @@
 > current successors are DEC-037 and DEC-031) and govern nothing here;
 > superseded records are not cited by id, because the design bundle
 > snapshots every record it cites. komy's answers Q-164 to Q-167 are used
-> as recorded in MANIFEST.md; Q-165 (a) and Q-169 to Q-173 as written into
-> requirements v025. The Gate 3 check against v025 found no decided record
-> made wrong, but the picture budget's sizing rested on the removed rule, so
-> komy re-decided it as DEC-040 Option C (`03-options.md`, "Gate 3 check
-> against requirements v025").
+> as recorded in MANIFEST.md; Q-165 (a) and Q-169 to Q-174 as written into
+> requirements v026. The Gate 3 check found no decided record made wrong,
+> but the picture budget's sizing rested on the removed rule, so komy
+> re-decided it (Option C), and DEC-041 now reissues that record with its
+> text corrected for v026 (`03-options.md`, "Gate 3 check against
+> requirements v026").
 > This design fills no human decision.
 >
 > **Repository.** The execution repository read with `git show` and `git
@@ -75,7 +77,7 @@
 > (DEC-037). *The money count* is the month-by-month count (DEC-022, ADR-017).
 > *The check* is the AI text check (DEC-007, ADR-004). *Claude pot* and
 > *picture pot* are the two money limits: the KES 25,000 Claude cap and the
-> KES 10,000 monthly picture budget (DEC-040). A *hold* is the most a request can cost, taken
+> KES 10,000 monthly picture budget (DEC-041). A *hold* is the most a request can cost, taken
 > before it starts; a *set-aside* is money kept for a plan's later step 2
 > text or pictures. *Status record* is the picture company's interim status
 > (DEC-038, ADR-021). *The wording list* is komy's two-language list of
@@ -114,7 +116,7 @@ waits for them; they are kept with his plan, shown from your website (his
 phone never talks to OpenAI) and deleted with the plan.
 
 Money: Claude stays inside KES 25,000 a month and pictures inside the
-picture budget you set, KES 10,000 a month (DEC-040), each kept exact the same way: every new plan keeps back the
+picture budget you set, KES 10,000 a month (DEC-041), each kept exact the same way: every new plan keeps back the
 most its step 2 text and its pictures can cost, so a farmer who says yes
 within 7 days of starting always gets step 2 and its pictures. As you
 approved (Q-169 to Q-173): money kept back for a farmer who has not said
@@ -143,10 +145,10 @@ picture money is kept back; the made-up test picture only ever appears on
 test copies.
 
 You answered the four questions this design raised (Q-164 to Q-167) and
-approved the small reopen of the requirements (v025), so the "money comes
+approved the small reopen of the requirements (v026), so the "money comes
 back" sentence now gives the months first and names the one case that
 dips, and the 7-day rules above are built as approved. You also re-set
-the picture budget for the 7-day rule (DEC-040): KES 10,000 a month, so
+the picture budget for the 7-day rule (DEC-041): KES 10,000 a month, so
 plans that are started and abandoned can never be what stops new plans;
 only the daily limit of 60 does. What you really spend stays about KES
 340 a month at the target; KES 10,000 is the most any month can cost.
@@ -159,7 +161,7 @@ of about a month) is gone: your 7-day rule removed its cause.
 | Input | Where it lands |
 | --- | --- |
 | DEC-035 OpenAI gpt-image (SRC-066: about USD 0.04 a medium picture, about 33 s, labels spelled right, 37 of 40 placed right) | ADR-022; "Integrations and public contracts" (picture request); "Capacity"; RISK-216, RISK-218 |
-| DEC-040 (decided, Option C) picture budget re-sized for the 7-day release: KES 10,000 a month, about 500 set-asides of KES 20 | ADR-019; "Money rules"; "Capacity"; "Observability"; RISK-217, RISK-020, RISK-226 |
+| DEC-041 (corrected reissue of komy's Option C choice, for his decision) picture budget re-sized for the 7-day release: KES 10,000 a month, about 500 set-asides of KES 20 | ADR-019; "Money rules"; "Capacity"; "Observability"; RISK-217, RISK-020, RISK-226 |
 | DEC-036 1 month after the start | ADR-021; flow 12; VER-217 |
 | DEC-022 one month-by-month count | ADR-017; "Money rules"; flows 2 and 4; VER-214, VER-215 |
 | DEC-024 site plan and 3D-style view drawn by the planner | ADR-011; flow 4; SPIKE-010; VER-034 |
@@ -170,15 +172,15 @@ of about a month) is gone: your 7-day rule removed its cause.
 | DEC-033 the planner writes every number | ADR-023, ADR-004; flows 2 and 4; VER-023 |
 | DEC-038 one shared status record | ADR-021; flow 12; ADR-010; VER-217 |
 | DEC-039 no backup picture company (Option A, decided) | ADR-022 (5), ADR-020; failed pictures show the fixed line and retry at counted visits |
-| Requirements v025: Q-169, Q-170 picture money released 7 days after the start, late confirmation judged once | ADR-019 (3), (4); ADR-007 (2); "Money rules"; flows 4, 7; VER-220 |
-| Requirements v025: Q-172 Claude step 2 money on the same 7 days, late confirmer checked at each press | ADR-007 (2), (5); "Money rules"; flow 4; VER-220 |
-| Requirements v025: Q-171 a Confirm during a harm pause counts when pressed | ADR-007 (3), ADR-012 (3); flows 4, 9; VER-220 |
-| Requirements v025: Q-173 a held step 1 result keeps both set-asides until 7 days after the resume | ADR-007 (4), ADR-012 (3a); flow 9; VER-220 |
-| Requirements v025: shared pause message and late-confirmer message, no end date | ADR-023 (6); flows 1, 4 |
+| Requirements v026: Q-169, Q-170 picture money released 7 days after the start, late confirmation judged once | ADR-019 (3), (4); ADR-007 (2); "Money rules"; flows 4, 7; VER-220 |
+| Requirements v026: Q-172 Claude step 2 money on the same 7 days, late confirmer checked at each press | ADR-007 (2), (5); "Money rules"; flow 4; VER-220 |
+| Requirements v026: Q-171 a Confirm during a harm pause counts when pressed | ADR-007 (3), ADR-012 (3); flows 4, 9; VER-220 |
+| Requirements v026: Q-173 a held step 1 result keeps both set-asides until 7 days after the resume | ADR-007 (4), ADR-012 (3a); flow 9; VER-220 |
+| Requirements v026: shared pause message and late-confirmer message, no end date | ADR-023 (6); flows 1, 4 |
 | Observation: ready-to-lay first egg | ADR-017 (5); Q-164 (a) |
 | Observation: restock month as a deadline | ADR-017 (9); Q-165 (b) |
 | Observation: restock past month 36 label, and the A end for a restock the good case does not reach | ADR-017 (9); VER-214 (pinned expected lines) |
-| Observation: dip sentence names the case | ADR-017 (8), ADR-023 (qualifier slot); Q-165 (a) as approved in v025: months first, one dipping case named, none when two or three dip; VER-214 (1), (2) with the two-dip fixture (iv) and a typical-only check (reading 57) |
+| Observation: dip sentence names the case | ADR-017 (8), ADR-023 (qualifier slot); Q-165 (a) as approved in v026: months first, one dipping case named, none when two or three dip; VER-214 (1), (2) with the two-dip fixture (iv) and a typical-only check (reading 57) |
 | Observation: case-order failure path | ADR-017 (10); flow 2; VER-215 |
 | Observation: the broiler setup-dipped check is a rule check, not a full fixture | ADR-017 (11); VER-214 |
 | Earlier observations: VER-028's deadline check timing and owner; LP-P10's minimum farmers and languages | VER-217; Q-166; "Operational ownership" |
@@ -427,7 +429,7 @@ at its release time (below). Rate changes re-value at once; money-settings
 changes re-size untouched set-asides or wait (flow 17). Backstop: a
 workspace spend limit about a quarter above the cap.
 
-**The 7-day release, the same for both pots (requirements v025: Q-169 to
+**The 7-day release, the same for both pots (requirements v026: Q-169 to
 Q-173; ADR-007 (2) to (5), ADR-019 (3), (4)).** One clock per plan, held on
 its ledger entries, never on its state:
 - **Release time.** A new step 1's Claude and picture set-asides both carry
@@ -477,8 +479,8 @@ its ledger entries, never on its state:
   the month change. Both pots show the same pause message, which names no
   end date.
 
-**Picture pot (DEC-040, ADR-019).** The month row also holds the recorded
-picture cost in KES and the picture budget, KES 10,000 (DEC-040 Option C,
+**Picture pot (DEC-041, ADR-019).** The month row also holds the recorded
+picture cost in KES and the picture budget, KES 10,000 (DEC-041 Option C,
 a production setting changed by a small release). Picture set-asides
 and holds are ledger entries in KES (not dollars), so the budget, the
 per-plan limit and the recorded cost are all in the unit komy set; each
@@ -949,8 +951,8 @@ baseline (A-002). Upper bound from FR-018: 60 new step 1 plans a day, about
   the money settings: USD 0.043 (KES 5.6); three pictures KES 16.8, inside
   the KES 20 per-plan limit up to a rate of about KES 155 a dollar
   (RISK-217). At the target, about KES 340 a month.
-- **Picture pot (design-010 F-056, design-011 F-063, requirements v025).**
-  KES 10,000 / KES 20 = 500 open picture set-asides (DEC-040 Option C).
+- **Picture pot (design-010 F-056, design-011 F-063, requirements v026).**
+  KES 10,000 / KES 20 = 500 open picture set-asides (DEC-041 Option C).
   Plans confirmed with all pictures release their rest at once; a plan not
   confirmed within 7 days has its KES 20 released at the next locked step
   after its release time (and by the sweep within the hour), however often
@@ -976,7 +978,7 @@ baseline (A-002). Upper bound from FR-018: 60 new step 1 plans a day, about
   pass the budget (RISK-226). Recovery and response: the
   7-day releases themselves; the free-room and pause-days warnings on
   komy's page; komy raising the budget or lowering the per-plan limit by
-  a small release (a sponsor choice under DEC-040), or switching the
+  a small release (a sponsor choice under DEC-041), or switching the
   planner off during a clear attack (ADR-014). The free-room warning is at
   KES 1,000 (50 starts). Worst picture month: KES 10,000; OpenAI's project
   usage limit (the backstop) is set at about KES 12,500 at komy's rate.
@@ -1118,7 +1120,7 @@ komy dictates them, the NFR-006 set, runbooks and releases. Specialists:
 translator (LP-P3), Kenyan lawyer (LP-P4, LP-P7, LP-P8 view, the picture
 exception), later the vet and the fundi (LC-1, LC-2). Cost owner: sponsor,
 at most KES 25,000 a month for Claude and the picture budget komy sets in
-DEC-040, KES 10,000 a month, plus the
+DEC-041, KES 10,000 a month, plus the
 planner database server.
 
 | Production step | Needs | Performed by | Response |
@@ -1127,7 +1129,7 @@ planner database server.
 | Clear the OpenAI key to stop pictures (gate *no key*: fixed line, no set-aside for new plans, never the stand-in) | Environment setting | komy, guided | same day |
 | Release copying the launch time into the status record (whole seconds UTC, exactly as komy's page shows it) | Planning team session, release | building team prepares; komy approves and puts live | within 7 days of launch |
 | Corrected release after a launch-time refusal | Planning team session, release | building team prepares; komy approves and puts live | same day |
-| A pot paused new plans on 3 or more of the last 7 days (page warning) | komy's page; counts | komy reads whether set-asides or recorded cost fill it and how many starts are unconfirmed; if it looks like misuse, he may switch the planner off for the day or raise the budget by a release (sponsor, DEC-040); if it is real demand, he raises the budget; the 7-day rule itself is a requirement and changes only by a requirements reopen | same day |
+| A pot paused new plans on 3 or more of the last 7 days (page warning) | komy's page; counts | komy reads whether set-asides or recorded cost fill it and how many starts are unconfirmed; if it looks like misuse, he may switch the planner off for the day or raise the budget by a release (sponsor, DEC-041); if it is real demand, he raises the budget; the 7-day rule itself is a requirement and changes only by a requirements reopen | same day |
 | Recreate an empty planner database | Host console | komy, guided | same day |
 | Platform restore planner steps | Console, both providers' usage pages, back office | komy, guided | same day |
 | Quarterly price refresh, or a replacement during a harm pause | Claude app session, approval, release | building team prepares; komy approves and puts live | within the quarter; same day as approval |
@@ -1195,7 +1197,7 @@ conversion re-approved as a new version.
 ## Delegated to implementation
 Delegated by komy as architect through DEC-002, DEC-012, DEC-022, DEC-024,
 DEC-025, DEC-031, DEC-032 and DEC-033, as product-owner through DEC-037, and
-as sponsor through DEC-017 and DEC-040, to the building team, within the
+as sponsor through DEC-017 and DEC-041, to the building team, within the
 ADRs:
 - Module, model, field, template and URL-name details; migration layout.
 - The search method for the same-share cut and the land layout code, as
@@ -1224,16 +1226,17 @@ ADRs:
 - Back-office labels; farmer-facing words come from the wording list.
 
 ## Questions for komy
-No question is open for this design and this pass proposes none; the one
-decision it proposed, DEC-040 (the picture budget's amount under the
-7-day release), komy decided as sponsor: Option C, KES 10,000. komy also
-answered review design-012 F-069 as Q-174 (a kept Confirm whose step 1 a
-finding names does not carry over; remake first, confirm again, money
-reserved until 7 days after the pause ends), built here and needing a
-small requirements reopen ("Notes for the lead"). The four
-questions it raised are answered by komy and recorded in MANIFEST.md as
-Q-164 to Q-167; the review's budget question and the reopen's questions
-are answered as Q-169 to Q-173 and written into requirements v025:
+No question is open for this design. One decision is proposed for komy as
+sponsor: DEC-041, the corrected reissue of the picture-budget record in
+which he chose Option C (KES 10,000); its options and amounts are
+unchanged, and only statements made untrue by v026 and review design-012
+are corrected. komy answered review design-012 F-069 as Q-174 (a kept
+Confirm whose step 1 a finding names does not carry over; remake first,
+confirm again, money reserved until 7 days after the pause ends), now
+written into requirements v026 and built here. The four questions this
+design raised are answered by komy and recorded in MANIFEST.md as Q-164
+to Q-167; the review's budget question and the reopen's questions are
+answered as Q-169 to Q-174 and written into requirements v026:
 
 - **Q-164 (ready-to-lay first egg): (a) from the day they arrive, in every
   case.** The tables hold a ready-to-lay lag of 0 weeks for every type and
@@ -1243,7 +1246,7 @@ are answered as Q-169 to Q-173 and written into requirements v025:
   and the back-to-stay months come first, the dip sentence after them; (b)
   the restock line reads "By about month X (counted from when your first
   birds arrive) you will need about KES A to B for new chicks and feed."
-  Both are approved in requirements v025 (with "In a typical case" too, and
+  Both are approved in requirements v026 (with "In a typical case" too, and
   no case named when two or three dip) and built as wording-list entries
   over the count's dipping cases (ADR-017 (8), (9); ADR-023).
 - **Q-166 (farmer read-through, LP-P10):** at least 5 farmers, at least 2
@@ -1255,7 +1258,7 @@ are answered as Q-169 to Q-173 and written into requirements v025:
   English labels if SPIKE-012 finds Swahili labels misspelled in more than
   1 picture in 5. The illustration-only line is always in the farmer's
   language (ADR-022).
-- **Q-169 to Q-173 (as approved in v025).** Unconfirmed plans' picture
+- **Q-169 to Q-173 (as approved in v026).** Unconfirmed plans' picture
   and Claude step 2 money released 7 days after the start, the 7 days
   running through a harm pause and not moved by visits; a late
   confirmation gets pictures only with room then, judged once, and step 2
@@ -1263,7 +1266,7 @@ are answered as Q-169 to Q-173 and written into requirements v025:
   harm pause counts when pressed; a held step 1 result keeps both until 7
   days after the resume. Built as the approved rules (ADR-007, ADR-019,
   ADR-012; "Money rules").
-- **Analyst readings still for komy to confirm** (requirements v025, not
+- **Analyst readings still for komy to confirm** (requirements v026, not
   new design questions): 59 (b) (a late confirmer may press again, each
   press a new check, with its own message) and 59 (d) (one shared pause
   message). The design builds them as written; if komy changes either, only
@@ -1284,7 +1287,7 @@ are answered as Q-169 to Q-173 and written into requirements v025:
   page appears; pictures made for a plan whose step 2 text then fails stay
   with the plan for the next attempt. (4) The picture pot is kept in KES,
   the Claude pot in dollars (DEC-017 Record 2), because komy set the
-  picture amounts in KES (DEC-040 keeps them in KES). (5) Walled sections: every type gets its own
+  picture amounts in KES (DEC-041 keeps them in KES). (5) Walled sections: every type gets its own
   house in this design (allowed by Q-137, "house or section"); walled
   sections need sourced values for shared walls and are not planned.
 - **Backup picture company: DEC-039 is decided, Option A (no backup).**
@@ -1294,8 +1297,9 @@ are answered as Q-169 to Q-173 and written into requirements v025:
   appears only as a possible later replacement after a requirements reopen
   (ADR-022 (5)), never as a live fallback. DEC-039 is listed among the
   governing records in the header.
-- **Requirements v025 and what changed from v011.** The Gate 2 reopen is
-  approved (v025), so nothing in this design waits for one any more:
+- **Requirements v025 and v026 and what changed from v011.** Both Gate 2
+  reopens are approved (v025, then v026 adding Q-174), so nothing in this
+  design waits for one any more:
   - The Q-169 money setting and its startup guard are removed; the 7-day
     release is built as the approved rule, for the picture money and, by
     Q-172, the Claude step 2 money on the same clock (ADR-007, ADR-019).
@@ -1310,12 +1314,12 @@ are answered as Q-169 to Q-173 and written into requirements v025:
     wording-list guard is retired (ADR-023 (6)), the build's pinned
     fixture lines doing that job.
   - **RISK-225 is retired.** Its cause, picture set-asides held until
-    deletion 30 days after the last visit, is gone in v025. What remains
+    deletion 30 days after the last visit, is gone in v026. What remains
     (a pause of up to about 7 days at a time, started again by misuse each
     time room comes back; late confirmers without pictures or pressing
     again) is stated by the requirement risks RISK-020 and RISK-006 in
-    v025's own words. Those two need komy's acceptance again as risk-owner,
-    because their statements changed in the reopen (v025 "Approval
+    v026's own words. Those two need komy's acceptance again as risk-owner,
+    because their statements changed in the reopen (v026 "Approval
     preconditions" point 5); nothing design-specific is added to them
     beyond the treatments in `05`.
   - The pause message no longer says "until the next month"; one shared
@@ -1323,54 +1327,32 @@ are answered as Q-169 to Q-173 and written into requirements v025:
     (ADR-023 (6)).
   - VER-220 now tests the design's release mechanics rather than a
     dormant setting.
-- **Gate 3 check and DEC-040.** No decided option is made wrong by v025
-  (`03-options.md`, "Gate 3 check against requirements v025"), but the
-  picture budget was sized for set-asides held up to 31 days, so DEC-040
-  (sponsor, proposed in this pass) put the amount to komy again, and he
-  decided Option C: KES 10,000 a month, about 500 set-asides of KES 20,
-  sized so unconfirmed starts can never fill the pot. It supersedes the
-  first picture-budget record, which this design no longer cites. The
-  worked figures, the free-room warning (KES 1,000), the OpenAI usage
-  limit (about KES 12,500) and "Capacity" follow it. DEC-017's fixed list does not name the 7-day release; its choice of one
-  ledger is unchanged, and the requirements govern the release list.
-- **Q-174 (komy's answer to design-012 F-069) does not fit approved v025
-  word for word; a small Gate 2 reopen is needed.** The design builds
-  Q-174 (ADR-007 (3a), ADR-012 (3b)), because the strict v025 reading
-  leaves the kept money of a withdrawn confirmation with no end (F-069).
-  Part of Q-174 already fits: FR-014 says "a noticed step 1 result cannot
-  be confirmed until it is remade", so remaking first and not making step
-  2 from the old step 1 is within v025. Two parts are new rules:
-  - **The kept Confirm does not carry over.** v025 says a press during a
-    harm pause "counts as confirming at the moment it is pressed" (FR-014
-    statement, FR-025's definition of "Confirms", reading 56 (b), reading
-    59 (a)) and that "after the resume ... a waiting confirm makes its
-    step 2 request" (FR-014 oracle (5)). Nothing in v025 withdraws a
-    counted confirmation when a later finding names the plan's version.
-  - **Kept money is released 7 days after the pause ends.** v025 releases
-    a kept set-aside only "when step 2 is shown with all its pictures or
-    the plan is deleted" (FR-025 statement; FR-008 statement, "Otherwise
-    an amount set aside is released when step 2 is shown or the plan is
-    deleted"), and its only "pause end plus 7 days" rule is for a step 1
-    result held back by the pause (Q-173). Q-174 adds a second case.
-  Items the reopen would touch: FR-014 (statement, Example if wanted, and
-  oracle items (2), (5), (6) and (10)); FR-025 (statement: the definition
-  of "Confirms" and the release list; acceptance oracle); FR-008
-  (statement's release list; oracle item (13)); BR-006 and BR-011 (the
-  bracketed exception "except for a step 1 result held back by a harm
-  pause"); NFR-005 and NFR-007 (the same exception in their measures);
-  VER-024 (the held-result fixture, a kept-then-noticed case) and the
-  pointers from VER-008 and VER-037; the "Exceptions" section ("Monthly
-  Claude cap reached", "Picture budget reached"); readings (56) (b), (59)
-  (a) and (61). No other rule changes. If the reopen is not approved, the
-  strict v025 build would keep such money until step 2 or deletion with
-  revisits extending it, which is the open-ended hold F-069 describes; the
-  designer does not recommend building that.
-- **A requirements consequence the design cannot remove** (v025 reading 62,
+- **Gate 3 check and DEC-041.** No decided option is made wrong by v026
+  (`03-options.md`, "Gate 3 check against requirements v026"), but the
+  picture budget was sized for set-asides held up to 31 days, so DEC-041
+  (sponsor) put the amount to komy again: he chose Option C, KES 10,000 a
+  month, about 500 set-asides of KES 20, sized so unconfirmed starts alone
+  cannot fill the pot. DEC-041 is that record reissued with its text
+  corrected for v026 and review design-012 (the kept-money bound is about
+  a month after the pause ends, not after the press; a hold is about 420
+  to 480 plans; a timed script can still briefly pause new plans), with
+  the same options and amounts, for komy's decision on the reissue. The
+  design cites only DEC-041. The worked figures, the free-room warning
+  (KES 1,000), the OpenAI usage limit (about KES 12,500) and "Capacity"
+  follow Option C. DEC-017's fixed list does not name the 7-day release;
+  its choice of one ledger is unchanged, and the requirements govern the
+  release list.
+- **Q-174 is in requirements v026.** komy's answer to design-012 F-069 (a
+  kept Confirm whose step 1 the finding names does not carry over; the
+  step 1 is remade first, the farmer confirms again, and the money is
+  reserved until 7 days after the pause ends) is written into v026 exactly
+  as this pass builds it (ADR-007 (3a), ADR-012 (3b)).
+- **A requirements consequence the design cannot remove** (v026 reading 62,
   for the lead): a farmer whose shown step 1 carries the "figure since
   corrected" notice cannot confirm until it is remade after the resume,
   while his 7 days keep running, so he can lose his guaranteed step 2 and
   pictures without any act of his own and then depends on the late
-  checks. The design builds v025 as written; covering him would change
+  checks. The design builds v026 as written; covering him would change
   FR-008, FR-014 and FR-025.
 - **For the slicer:** the 7-day release belongs with the pots (slices 2
   and 4), the pause press and held result with the harm pause (slice 5);
@@ -1424,13 +1406,13 @@ it is resolved. No finding is disputed.
 | F-053 (medium) launch time could move later after a restore | The launch time is held in the platform database, the planner database's launch record (never backed up, so never rolled back) and, from the first release after launch (within 7 days, alerted daily until done), the status record; the gate uses the earliest; production never writes a new one while any copy exists and copies the earliest back; startup refuses a mismatch with the record. The one remaining path (platform restored to before launch and planner database lost, both before that release) is named in RISK-222 | ADR-014, ADR-021 (2), ADR-002; "Deployment"; "Rollback" step (6); RISK-222; VER-217 (6), (7) |
 | F-054 (medium) cleared key gave the stand-in in production | Gate split: *stand-in* only off production; production has *no key*, acting like *stopped* for new plans (no set-aside, "no pictures", fixed line, no request); plans holding set-asides keep them and retry once the key is back; startup refuses the stand-in switch in production | ADR-021 (4), ADR-019, ADR-022 (3); flow 12; "Money rules"; "Rollback"; ownership row; VER-213 (2); VER-217 (8) |
 | F-055 (medium) money needed could leave out the birds bought | Money needed is every outflow from day 0 up to and including each type's first sales: setup, the day-0 purchase of birds or chicks, and daily running costs; the purchase counts when first sales are on day 0; no income netted; restocks excluded | ADR-017 (14); VER-214 (6) |
-| F-056 (medium) picture-pot pause longer than RISK-020 says | Real duration and cause stated (up to about a month, across the month change, under v022); new RISK-225 for komy's acceptance; komy's page shows open picture set-asides and the date the oldest is released; Q-169 built as a dormant setting with its requirements conflict flagged. Pass 012: the reopen is approved (v025), the release is built as the approved rule and RISK-225 is retired | ADR-019; "Money rules"; "Capacity"; flows 7, 8; 05 failure modes, abuse cases, RISK-020 row; VER-220 |
+| F-056 (medium) picture-pot pause longer than RISK-020 says | Real duration and cause stated (up to about a month, across the month change, under v022); new RISK-225 for komy's acceptance; komy's page shows open picture set-asides and the date the oldest is released; Q-169 built as a dormant setting with its requirements conflict flagged. Pass 012: the reopen is approved (v026), the release is built as the approved rule and RISK-225 is retired | ADR-019; "Money rules"; "Capacity"; flows 7, 8; 05 failure modes, abuse cases, RISK-020 row; VER-220 |
 | F-057 (low) "same transaction" across two databases | Order fixed: under the plan-row lock, admit in the platform database first, then mark wanted; a lost "wanted" write is repaired by the loop's minute check and the next counted visit; wording corrected | ADR-020 (2); flows 3, 4, 11; sequence diagram; failure table; consistency model; VER-216 (6) |
 | F-058 (low) part names could reveal water, power or warmth | Part-name lists fixed per bird type and standard house design, never from water, power, warmth, ground, flock-start or experience answers; picture 1 shows only places every plan has | ADR-022 (2), ADR-020 (4); VER-216 (5) |
 | F-059 (low) first real sending not recorded | Production records it once in both databases, the next release copies it into the status record; komy's page shows it with the launch time and the record's fingerprint | ADR-021 (8); flow 8; VER-217 (9) |
 | F-060 (low) NFR-002 measured differently and needed a tap | The Confirm request waits up to 110 seconds after the press for its pictures, keeping its planner slot; NFR-002 measured as pages sent with all pictures within 120 seconds | ADR-020 (5), (6), ADR-006; flow 4; "Observability"; "Capacity"; RISK-203; VER-216 (7), VER-202 |
 | F-061 (low) hung loop not restarted, call slots without expiry | Failure row corrected; a hung loop is replaced by a new generation after 2 minutes, komy's worker restart as last resort after the 10-minute alert; call slots are leases expiring after 5 minutes and freed on worker start | ADR-020 (1); flow 11; failure table; RISK-216; VER-216 (2) |
-| F-062 (low) guard for Q-165 (a) and stale text | Wording entries waiting for a reopen are marked and refused at startup unless the approval names the reopened requirements version (same guard for Q-169); VER-214 (2)'s branch marked dormant; DEC-039 shown as decided and listed in the header. Pass 012: with v025 nothing waits for a reopen, so the guard is retired and its job is done by the build's pinned fixture lines | ADR-023 (6), ADR-017 (8), ADR-014; VER-214 (2) |
+| F-062 (low) guard for Q-165 (a) and stale text | Wording entries waiting for a reopen are marked and refused at startup unless the approval names the reopened requirements version (same guard for Q-169); VER-214 (2)'s branch marked dormant; DEC-039 shown as decided and listed in the header. Pass 012: with v026 nothing waits for a reopen, so the guard is retired and its job is done by the build's pinned fixture lines | ADR-023 (6), ADR-017 (8), ADR-014; VER-214 (2) |
 
 ## Review design-011 findings
 Each finding of review design-011 (on design v011), by number, with where
@@ -1438,7 +1420,7 @@ it is resolved in this pass. No finding is disputed.
 
 | Finding | Resolution | Where |
 | --- | --- | --- |
-| F-063 (medium) revisits kept unconfirmed set-asides alive, so a script could pause all new plans with no time limit | Closed by requirements v025 (Q-169, Q-170, Q-172): both set-asides of an unconfirmed plan are released 7 days after its first step 1 start, whatever visits it gets. The design puts the release time on each ledger entry, released at every locked step and by the hourly sweep, so no press can move it. RISK-225, whose stated bound was wrong, is retired with its cause; what remains (a pause of up to about 7 days, started again by misuse each time room comes back) is RISK-020 and RISK-006 in v025's words. komy's page gets the signal the review asked for: the next release time, open set-asides by kind, and a warning when a pot has paused new plans on 3 or more of the last 7 days; the runbook names komy's response | ADR-007 (2), ADR-019 (3), (7), (8); "Money rules"; flows 7, 8; "Capacity"; "Observability"; "Operational ownership"; 05 abuse cases, failure modes, RISK-006 and RISK-020 rows; VER-220 (1), (5) |
+| F-063 (medium) revisits kept unconfirmed set-asides alive, so a script could pause all new plans with no time limit | Closed by requirements v026 (Q-169, Q-170, Q-172): both set-asides of an unconfirmed plan are released 7 days after its first step 1 start, whatever visits it gets. The design puts the release time on each ledger entry, released at every locked step and by the hourly sweep, so no press can move it. RISK-225, whose stated bound was wrong, is retired with its cause; what remains (a pause of up to about 7 days, started again by misuse each time room comes back) is RISK-020 and RISK-006 in v026's words. komy's page gets the signal the review asked for: the next release time, open set-asides by kind, and a warning when a pot has paused new plans on 3 or more of the last 7 days; the runbook names komy's response | ADR-007 (2), ADR-019 (3), (7), (8); "Money rules"; flows 7, 8; "Capacity"; "Observability"; "Operational ownership"; 05 abuse cases, failure modes, RISK-006 and RISK-020 rows; VER-220 (1), (5) |
 | F-064 (low) a picture admission refused by the gate or the harm pause had no stated outcome | A refused picture admission (gate not *allowed* or *stand-in*, harm pause, or not fitting the set-aside) marks the picture failed at once with its reason, takes no hold and records nothing, so a waiting Confirm lays out its page at once with the fixed line; a step 2 admission while the gate refuses writes the pictures failed "stopped" instead of wanted; "stopped" pictures retry at a counted visit only once the gate allows, "paused" ones only after the resume | ADR-020 (2), (3); ADR-019 (5); flows 4, 11, 12; failure table; VER-217 (3) |
 | F-065 (low) the dormant late re-set-aside required *allowed* and missed the remake states | The late picture check uses the same gate condition as a new step 1 (*allowed* in production, *stand-in* off it), so it passes on a test copy; the release time sits on the ledger entries, not on the plan's state, so every unconfirmed state (step 1, held step 1, remake due, writing a remake, a refused or failed confirm) is released alike | ADR-019 (3), (4); ADR-007 (2); "Money rules"; note under the state diagram; VER-220 (2), (3) |
 | F-066 (low) production gate states unreachable on a test copy with the stand-in | A test seam: the gate's "is production?" and connector come from one provider that only the automated test runner can replace in its own process; no environment variable, setting, database value or URL can select it; production startup checks the real provider is in place. Used by VER-035, VER-037, VER-217, VER-220 and the picture parts of VER-024; startup refusals are tested with the real provider | ADR-021 (9); ADR-014; flow 12; "Deployment"; TB-9; VER-217 Method and Environment, VER-204 |
@@ -1451,22 +1433,23 @@ it is resolved in pass 013. No finding is disputed.
 
 | Finding | Resolution | Where |
 | --- | --- | --- |
-| F-069 (medium) a Confirm kept during a harm pause whose step 1 is later noticed had no defined outcome | Built as komy's answer Q-174. The finding step marks the kept entries of every such plan "held until resume" (platform first), then withdraws its confirm choice; the pause cannot end before the step finishes. At the first counted visit after the resume the remake comes first; no step 2 is ever made from a step 1 that used a version found wrong; the farmer sees the remade step 1 and must press Confirm again; the money is released at pause end + 7 days unless he has confirmed, whatever the visits. Kept plans that are not noticed make step 2 at their first counted visit after the resume, so revisits draw on kept money and never keep it alive. Q-174 needs a small requirements reopen; its items are listed in "Notes for the lead" | ADR-007 (3), (3a), (4); ADR-012 (3b), (3c); ADR-019 (3); "Money rules"; flows 3, 4, 9, 13, 14; state diagram; failure table; 05 RISK-226, abuse and failure rows; VER-220 (4) |
+| F-069 (medium) a Confirm kept during a harm pause whose step 1 is later noticed had no defined outcome | Built as komy's answer Q-174. The finding step marks the kept entries of every such plan "held until resume" (platform first), then withdraws its confirm choice; the pause cannot end before the step finishes. At the first counted visit after the resume the remake comes first; no step 2 is ever made from a step 1 that used a version found wrong; the farmer sees the remade step 1 and must press Confirm again; the money is released at pause end + 7 days unless he has confirmed, whatever the visits. Kept plans that are not noticed make step 2 at their first counted visit after the resume, so revisits draw on kept money and never keep it alive. Q-174 is now written into requirements v026 exactly as built | ADR-007 (3), (3a), (4); ADR-012 (3b), (3c); ADR-019 (3); "Money rules"; flows 3, 4, 9, 13, 14; state diagram; failure table; 05 RISK-226, abuse and failure rows; VER-220 (4) |
 | F-070 (low) the "script plus pictures made" threshold used 420 set-asides, not 480 | Stated as a range: pictures already made for about 24 plans (starts bunched at the window's ends, 480 set-asides) to about 95 plans (steady starts, 420); at about the target volume a script timing its starts can briefly pause new plans, each pause bounded at about 7 days; the response and warnings are unchanged | 04 "Capacity" (b); ADR-019 (7) and Consequences; 05 first abuse row, failure row, RISK-020 row |
-| Observations | Remake trigger: any counted visit ("Open my plan" or "Confirm") starts a due remake, before anything else that visit does (flows 3, 4, 14, state diagram, ADR-012 (3c)). ADR-007 (4): only a plan's first step 1 settle (or the finding step) sets "held until resume"; a remake's settle never touches the release time. A confirmed plan's picture rest that can never pay a retry ("did not fit" for every missing picture) is released at that visit's retry check and those pictures are not retried (ADR-019 (6)). RISK-226 now says "until the plans are deleted, at most about a month after the pause ends" (a visit after the resume makes step 2). DEC-040's decided text says "about a month after the press"; the record is immutable, so the design states the corrected bound and the lead may note it to komy | as listed |
+| Observations | Remake trigger: any counted visit ("Open my plan" or "Confirm") starts a due remake, before anything else that visit does (flows 3, 4, 14, state diagram, ADR-012 (3c)). ADR-007 (4): only a plan's first step 1 settle (or the finding step) sets "held until resume"; a remake's settle never touches the release time. A confirmed plan's picture rest that can never pay a retry ("did not fit" for every missing picture) is released at that visit's retry check and those pictures are not retried (ADR-019 (6)). RISK-226 now says "until the plans are deleted, at most about a month after the pause ends" (a visit after the resume makes step 2). The decided picture-budget record said "about a month after the press"; DEC-041 reissues it with the corrected bound for komy's decision | as listed; DEC-041 |
 
 ## Readiness for design review
 Every approved requirement has a design answer and a check; the six Gate 4
 observations from requirements-021 are answered; every decided Gate 3
-record, DEC-039 included, has its ADR; the Gate 3 check against v025
-led to DEC-040 (picture budget re-sizing), which komy decided as sponsor
-(Option C, KES 10,000) and which ADR-019 and the figures follow; the questions raised are answered (Q-164 to Q-167,
-Q-169 to Q-174); every finding of design-010, design-011 and design-012
-has a resolution above; the design is built against approved requirements
-v025 plus komy's Q-174, which needs a small requirements reopen before
-design approval ("Notes for the lead"). Before design approval komy, as
+record, DEC-039 included, has its ADR; the Gate 3 check against v026
+led to komy's Option C choice for the picture budget (KES 10,000), which
+ADR-019 and the figures follow; DEC-041, its corrected reissue, is
+proposed for komy as sponsor; the questions raised are answered (Q-164 to
+Q-167, Q-169 to Q-174); every finding of design-010, design-011 and
+design-012 has a resolution above; the design is built against approved
+requirements v026 with nothing held back for a reopen. Before design
+approval komy, as
 risk-owner, must accept the design risks, including those whose wording
 changed in this pass (listed in `05` "Requirement risks after design" and
-the RISK nodes), and RISK-006 and RISK-020 again for their v025 wording.
+the RISK nodes), and RISK-006 and RISK-020 again for their v026 wording.
 Ready to freeze for architecture review once the lead's structural check
 passes.

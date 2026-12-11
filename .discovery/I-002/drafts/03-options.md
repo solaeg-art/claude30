@@ -42,7 +42,7 @@
 > by SPIKE-011), DEC-014 (privacy rights through the link), DEC-015 (daily
 > limits), DEC-016 (production switch), DEC-017 (Claude cap ledger; the
 > picture budget follows the same pattern as a separate pot, sized under
-> DEC-040).
+> DEC-041).
 > No longer fit: the earlier tables-sign-off record (its sign-off record
 > names a vet or fundi before use; Q-030, Q-075, Q-118 changed that), now
 > superseded, with DEC-037 governing the tables; and the separate-validator
@@ -62,9 +62,9 @@ Grouped by the choice they decide. Ids are from requirements v022.
    (labels can be wrong; komy wants labelled 3D-style pictures, SRC-064);
    BR-011 and NFR-007 (a known most cost per plan); NFR-001 (each picture at
    most 300 KB); NFR-002 (pictures within 120 seconds).
-2. **Picture money (DEC-040).** BR-011, FR-025, NFR-007 (a separate monthly
+2. **Picture money (DEC-041).** BR-011, FR-025, NFR-007 (a separate monthly
    budget working like the Claude cap; set-aside per plan, released after 7
-   days unconfirmed in v025); RISK-020 and RISK-226 (a low
+   days unconfirmed in v026); RISK-020 and RISK-226 (a low
    budget stops all new plans, text included); FR-018 (at most 60 new plans a
    day bounds the worst month at about 1,800 starts); CON-006 (free to
    farmers; komy pays); the 20-a-month target (A-002).
@@ -99,8 +99,8 @@ Grouped by the choice they decide. Ids are from requirements v022.
 | Do nothing | yes, out | The existing layers-only planner refuses free entry and has no money, step 2, drawing or pictures; it cannot meet v022 (Q-115, Q-123, Q-119). Kept only as the defer consequence in each record | DEC-025 |
 | Process change | yes, in part | komy's quarterly price refresh is a process (Q-130) served by a small release rather than a new editor; the picture company's privacy steps are mostly account-opening and lawyer steps, not software | DEC-037, DEC-036 |
 | Reuse existing | yes, in | The planner's privacy and platform plumbing at 1756d3c is kept; the table loader, sketch and text-check slots are extended; the worker runs pictures | DEC-025, DEC-024, DEC-032, DEC-033 |
-| Buy | yes, in | The AI pictures are bought per picture from one company (CON-003); a spreadsheet-formula library for money was considered and not recommended | DEC-035, DEC-040, DEC-022 |
-| Configure | yes, in | The picture company's no-training, region and zero-keeping settings; the budget amounts and the privacy date as recorded settings | DEC-035, DEC-040, DEC-036, DEC-038 |
+| Buy | yes, in | The AI pictures are bought per picture from one company (CON-003); a spreadsheet-formula library for money was considered and not recommended | DEC-035, DEC-041, DEC-022 |
+| Configure | yes, in | The picture company's no-training, region and zero-keeping settings; the budget amounts and the privacy date as recorded settings | DEC-035, DEC-041, DEC-036, DEC-038 |
 | Build | yes, in | The money count, the drawing, the step 2 layout, the picture job and the interim-status gate are built in the planner | DEC-022, DEC-024, DEC-031, DEC-032, DEC-033, DEC-038 |
 
 ## Spikes
@@ -109,8 +109,8 @@ claim. None sends anything real to any outside company.
 
 | Id | Question (falsifiable) | Timebox | Feeds | Needs |
 | --- | --- | --- | --- | --- |
-| RQ-005 | Research request: for OpenAI, Google and Amazon, record as dated sources the price per picture, training use, keeping and abuse logs, zero keeping and who can get it, regions, terms and transfer clauses, and whether Kenya can open a paid account | 1 day | DEC-035, DEC-040, DEC-036 | Done: SRC-065 (low confidence; pages read through search only) |
-| SPIKE-009 | With made-up fixture houses, do the candidate companies' pictures carry the requested part labels correctly, and at what cost and time? | 2 days, under USD 3 | DEC-035, DEC-040 | Done: SRC-066 (komy approved sending made-up prompts to OpenAI and Google) |
+| RQ-005 | Research request: for OpenAI, Google and Amazon, record as dated sources the price per picture, training use, keeping and abuse logs, zero keeping and who can get it, regions, terms and transfer clauses, and whether Kenya can open a paid account | 1 day | DEC-035, DEC-041, DEC-036 | Done: SRC-065 (low confidence; pages read through search only) |
+| SPIKE-009 | With made-up fixture houses, do the candidate companies' pictures carry the requested part labels correctly, and at what cost and time? | 2 days, under USD 3 | DEC-035, DEC-041 | Done: SRC-066 (komy approved sending made-up prompts to OpenAI and Google) |
 | SPIKE-010 | Can the planner draw a labelled 3D-style house view in SVG from overall sizes, under 300 KB, with no overlapping labels on a 360-pixel screen, for the smallest and largest house? Shown to komy for "appealing enough" | 2 days | DEC-024 | none; placed in `04-system-design.md` |
 | SPIKE-011 | Does a Claude step 2 reply in DEC-033's layout (explanations with slots) finish within the 90-second budget in 95 of 100 made-up runs, and what does it cost at the most? | 1 day | DEC-012 (unchanged), DEC-033, NFR-002, Claude cap sizing | komy's Anthropic organization; a local spike with made-up data |
 | SPIKE-012 | Added at Gate 4: does gpt-image-2 at medium quality return a compressed picture of at most 300 KB, with Swahili labels spelled right in at least 4 of 5, and does its usage field give the cost? | 1 day, under USD 3 | DEC-035 (as decided), DEC-032 | a spike key and made-up fixtures; placed in `04-system-design.md` |
@@ -119,7 +119,7 @@ claim. None sends anything real to any outside company.
 | Id | Owner | One line | Agent recommendation |
 | --- | --- | --- | --- |
 | DEC-035 | product-owner | Which AI picture company makes the up to 3 pictures (Q-124) | B, Google, at proposal (low); after SRC-065 and SRC-066 the recommendation moved to A, OpenAI |
-| DEC-040 | sponsor | The monthly picture budget now that unconfirmed picture money is freed after 7 days; per-plan limit KES 20 (Q-135, Q-139, Q-169); supersedes the first picture-budget record | C, KES 10,000, sized to the daily limit over any 7 days (medium) |
+| DEC-041 | sponsor | The monthly picture budget now that unconfirmed picture money is freed after 7 days; per-plan limit KES 20 (Q-135, Q-139, Q-169); supersedes the first picture-budget record | C, KES 10,000, sized to the daily limit over any 7 days (medium) |
 | DEC-036 | data-owner | komy's date for the picture company's full privacy steps (Q-136) | A, 1 month after the start (medium) |
 | DEC-022 | architect | How money figures and the flock-cycle month-by-month count are worked out | A, one month-by-month count in planner code (high) |
 | DEC-024 | architect | How our exact labelled drawing is produced | A, planner-drawn SVG site plan and 3D-style house view (medium) |
@@ -136,7 +136,7 @@ claim. None sends anything real to any outside company.
 | Id | Decided option | Governs at Gate 4 |
 | --- | --- | --- |
 | DEC-035 | A, OpenAI gpt-image | ADR-022 |
-| DEC-040 | C, KES 10,000 a month, about 500 set-asides of KES 20, sized to the daily limit over any 7 days (decided by komy as sponsor after design pass 012; it supersedes the first picture-budget record) | ADR-019 |
+| DEC-041 | Proposed: the corrected reissue of the picture-budget record in which komy chose C, KES 10,000 a month, about 500 set-asides of KES 20, sized to the daily limit over any 7 days; same options, text matched to v026 | ADR-019 |
 | DEC-036 | A, 1 month after the start | ADR-021 |
 | DEC-022 | A, one month-by-month count | ADR-017 |
 | DEC-024 | A, site plan and 3D-style view drawn by the planner | ADR-011 |
@@ -151,30 +151,37 @@ claim. None sends anything real to any outside company.
 **Answer recorded after design review design-010 (Gate 4, pass 011).**
 Q-169 (sponsor, answered by komy): release the picture set-aside of a plan
 not confirmed within 7 days; a farmer who confirms later gets pictures only
-if the picture budget then has room. komy approved it in the Gate 2 reopen
-that produced requirements v025; its effect on the budget's sizing is
-taken up in DEC-040 (below).
+if the picture budget then has room. komy approved it in the Gate 2
+reopens now written into requirements v026; its effect on the budget's
+sizing is taken up in DEC-041 (below).
 
-## Gate 3 check against requirements v025 (Gate 4 pass 012)
-Requirements v025 (sha256:a7949f3b085e50c90341bfcee1a9cb0fd70f5c0de887cc0be408367abaacb18e,
-`baselines/requirements/v025/`, approved by komy 2026-12-11) reopened v022
-for Q-165 (a), Q-169 to Q-173 and the Q-165 (b) wording. Everything else is
-v022 word for word. Each decided direction record these answers touch was
-read against the change. No decided option becomes wrong or
-unimplementable, but the picture-budget sizing rests on a rule v025
-removed, so it was put to komy again as **DEC-040** (sponsor, decided:
-Option C, KES 10,000 a month), which
-supersedes the earlier picture-budget record.
+## Gate 3 check against requirements v026 (Gate 4 passes 012 and 013)
+Requirements v026 (sha256:18ebe37a26c54b3a94bb2d859ed63db6f924f6ca21620acf99e66bd90a15478c,
+`baselines/requirements/v026/`, approved by komy) reopen v022 for Q-165
+(a), Q-169 to Q-174 and the Q-165 (b) wording; v026 adds Q-174 (a kept
+Confirm whose step 1 komy's finding names does not carry over, its money
+reserved until 7 days after the resume). Everything else is v022 word for
+word. Each decided direction record these answers touch was read against
+the change. No decided option becomes wrong or unimplementable, but the
+picture-budget sizing rested on a rule v026 removed, so it was put to komy
+again: he chose Option C, KES 10,000 a month. **DEC-041** reissues that
+record with the same options and headings and its text corrected for v026
+and review design-012 (kept money held at most about a month after the
+pause ends, not after the press; a hold of about 420 to 480 plans; a
+timed script can still briefly pause new plans), for komy's decision as
+sponsor. Q-174 touches no other Gate 3 record: it changes when a
+confirmation counts and when kept money is released, both inside the
+DEC-017 ledger and the harm-pause design.
 
-| Record | What v025 changes near it | Judgement |
+| Record | What v026 changes near it | Judgement |
 | --- | --- | --- |
-| DEC-017 (Claude cap ledger, Option A) | The step 2 set-aside of a plan not confirmed within 7 days is released (Q-172); a Confirm during a harm pause keeps it (Q-171); a held step 1 result keeps it until 7 days after the resume (Q-173); a late confirmer gets a room check at each press | Not affected. DEC-017 chose *where* holds and set-asides are recorded (one ledger in the platform database, under the month-row lock) against keeping them with each plan. The new rules add a release time to each set-aside and new moments to release or keep it. Under Option A they are one more field on the ledger entry and one more step inside the same locked transaction, which keeps the cap exact at every moment; under Option B they would add a third cross-database update and make the recount harder. So the new rules strengthen the reason for Option A rather than weaken it. The record's "fixed in both options" list names the releases v012 knew; the requirements, not the decision, govern that list, and ADR-007 states the v025 list |
-| The picture budget (KES 6,000 a month, KES 20 a plan, chosen 2026-12-11 as room for about 300 starts a month) | Unconfirmed picture set-asides last at most 7 days, not up to 31 (Q-169, Q-170) | Re-proposed as **DEC-040**. The amounts are still implementable, but they were sized for set-asides held up to 31 days: "about 300 starts a month" now means about 300 starts in any 7 days (about 43 a day against the daily limit of 60), and sizing the pot so that unconfirmed plans can never stop new plans now costs about KES 10,000 a month, not KES 36,000. That is new information a sponsor could reasonably decide on differently. DEC-040 offers A keep KES 6,000, B lower to KES 3,000, C size to the daily limit over any 7 days at KES 10,000, and defer (equal to A with a stale reason). The KES 20 per-plan limit is unchanged in every option. komy decided Option C |
+| DEC-017 (Claude cap ledger, Option A) | The step 2 set-aside of a plan not confirmed within 7 days is released (Q-172); a Confirm during a harm pause keeps it (Q-171); a held step 1 result keeps it until 7 days after the resume (Q-173); a late confirmer gets a room check at each press | Not affected. DEC-017 chose *where* holds and set-asides are recorded (one ledger in the platform database, under the month-row lock) against keeping them with each plan. The new rules add a release time to each set-aside and new moments to release or keep it. Under Option A they are one more field on the ledger entry and one more step inside the same locked transaction, which keeps the cap exact at every moment; under Option B they would add a third cross-database update and make the recount harder. So the new rules strengthen the reason for Option A rather than weaken it. The record's "fixed in both options" list names the releases v012 knew; the requirements, not the decision, govern that list, and ADR-007 states the v026 list |
+| The picture budget (KES 6,000 a month, KES 20 a plan, chosen 2026-12-11 as room for about 300 starts a month) | Unconfirmed picture set-asides last at most 7 days, not up to 31 (Q-169, Q-170) | Re-proposed as **DEC-041**. The amounts are still implementable, but they were sized for set-asides held up to 31 days: "about 300 starts a month" now means about 300 starts in any 7 days (about 43 a day against the daily limit of 60), and sizing the pot so that unconfirmed plans can never stop new plans now costs about KES 10,000 a month, not KES 36,000. That is new information a sponsor could reasonably decide on differently. DEC-041 offers A keep KES 6,000, B lower to KES 3,000, C size to the daily limit over any 7 days at KES 10,000, and defer (equal to A with a stale reason). The KES 20 per-plan limit is unchanged in every option. komy chose Option C; DEC-041 is the corrected reissue |
 | DEC-032 (the worker makes pictures) | Pictures of a plan confirmed during a harm pause are made after the resume; a late confirmer may get none | Not affected: who makes and keeps pictures is unchanged |
 | DEC-033 (the planner writes every number) | The payback line puts the back-to-stay months first and names the one dipping case (Q-165 (a)); the restock deadline wording (Q-165 (b)) | Not affected: both are planner-laid fixed lines with slots, exactly the Option A pattern; Claude writes none of them |
 | DEC-015 (daily limits), DEC-035, DEC-036, DEC-038, DEC-039, DEC-022, DEC-024, DEC-025, DEC-031, DEC-037 | Nothing in their subject | Not affected |
 
 Point for the lead, not a decision: DEC-017's fixed list does not name the
-7-day release; that does not change its decided option. komy decided
-DEC-040 Option C (KES 10,000 a month, KES 20 a plan); the design's worked
-figures, warnings and backstop follow it.
+7-day release; that does not change its decided option. The design's
+worked figures, warnings and backstop follow Option C (KES 10,000 a
+month, KES 20 a plan), the option komy chose and DEC-041 reissues.

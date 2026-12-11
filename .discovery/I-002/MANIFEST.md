@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: requirements-rework
-Current-owner: business-analyst
+Status: requirements-review
+Current-owner: independent-challenger
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: review requirements-017 CHANGES_REQUESTED on v018: F-073 medium, F-074 to F-076 low → next: business-analyst
+Latest-handoff: requirements v019 frozen sha256:283373c9b1c7198562aaa676262e4df3817988beb70fbe8922cd9e683a3704d3 after review 017 rework, no open question → next: independent-challenger
 
 ## Profile
 Profile: sensitive
@@ -124,7 +124,8 @@ Current-handoff: v032
 | requirements/v015 | requirements | v015 | sha256:d9f0c27fb126861f2bd6db81f7e7999bb451d6b5e501fac5e6dc4f244299f9d9 | withdrawn |
 | requirements/v016 | requirements | v016 | sha256:febb0653b976a6b754f16cdb66d86b51c5144419b55f4b48839ce50a6d9a35ac | withdrawn |
 | requirements/v017 | requirements | v017 | sha256:2f59ae4983869be1596ce7f0ce686c617befa0d878082047646d9d71410801dd | withdrawn |
-| requirements/v018 | requirements | v018 | sha256:0e4aa49f19fad11fd8117aaf61ed100e950fb3bca4317da1cdd23dca697e13b3 | candidate |
+| requirements/v018 | requirements | v018 | sha256:0e4aa49f19fad11fd8117aaf61ed100e950fb3bca4317da1cdd23dca697e13b3 | withdrawn |
+| requirements/v019 | requirements | v019 | sha256:283373c9b1c7198562aaa676262e4df3817988beb70fbe8922cd9e683a3704d3 | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -650,3 +651,4 @@ Coverage: handoff v032 sha256:97a233d54f506b7dc4e20307ddecd02f4dcaba1d611fbabed1
 | 2026-12-11T10:23:05Z | requirements-review | requirements-rework | business-analyst | review requirements-016 CHANGES_REQUESTED on v017: F-067 and F-068 medium, F-069 to F-072 low |
 | 2026-12-11T10:38:51Z | requirements-rework | requirements-review | independent-challenger | requirements v018 frozen sha256:0e4aa49f19fad11fd8117aaf61ed100e950fb3bca4317da1cdd23dca697e13b3 after review 016 rework, no open question |
 | 2026-12-11T10:41:57Z | requirements-review | requirements-rework | business-analyst | review requirements-017 CHANGES_REQUESTED on v018: F-073 medium, F-074 to F-076 low |
+| 2026-12-11T10:46:31Z | requirements-rework | requirements-review | independent-challenger | requirements v019 frozen sha256:283373c9b1c7198562aaa676262e4df3817988beb70fbe8922cd9e683a3704d3 after review 017 rework, no open question |

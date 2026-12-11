@@ -14,16 +14,18 @@
 > observations; evidence SRC-001 to SRC-066 (SRC-065: picture-company facts;
 > SRC-066: SPIKE-009 pictures). Decided records that govern this design:
 > DEC-002, DEC-003, DEC-007, DEC-008, DEC-010, DEC-011, DEC-012, DEC-014,
-> DEC-015, DEC-016, DEC-017 (earlier, still valid) and DEC-019 (OpenAI
+> DEC-015, DEC-016, DEC-017 (earlier, still valid) and DEC-035 (OpenAI
 > gpt-image), DEC-020 (picture budget about KES 6,000 a month, KES 20 per
-> plan), DEC-021 (privacy steps 1 month after the start), DEC-022 (one
+> plan), DEC-036 (privacy steps 1 month after the start), DEC-022 (one
 > month-by-month money count), DEC-024 (site plan and 3D-style house view
 > drawn by the planner), DEC-025 (keep the privacy plumbing, rewrite the
-> rest), DEC-030 (tables as files with a chat refresh), DEC-031 (plain form
+> rest), DEC-037 (tables as files with a chat refresh), DEC-031 (plain form
 > checks), DEC-032 (the background worker makes pictures), DEC-033 (the
-> planner writes every number), DEC-034 (one shared picture-company status
-> record). DEC-006 and the separate-validator decision of 2026-12-10 are
-> superseded (their successors, after a word-for-word reissue, are DEC-030
+> planner writes every number), DEC-038 (one shared picture-company status
+> record). DEC-035, DEC-036, DEC-037 and DEC-038 are word-for-word
+> reissues, with only the launch-condition labels removed from `Links:`, of
+> records komy decided on 2026-12-11. DEC-006 and the separate-validator decision of 2026-12-10 are
+> superseded (their successors, after a word-for-word reissue, are DEC-037
 > and DEC-031) and govern nothing here; superseded first issues are not
 > cited, because the design bundle snapshots every record it cites. This
 > design fills no human decision.
@@ -50,13 +52,13 @@
 > plan. *Planner database* is the separate no-backup store (DEC-003);
 > *platform database* the existing one. *Plan link* is the farmer's private
 > link; *token* its secret. *Fixed tables* are the versioned table files
-> (DEC-030). *The money count* is the month-by-month count (DEC-022, ADR-017).
+> (DEC-037). *The money count* is the month-by-month count (DEC-022, ADR-017).
 > *The check* is the AI text check (DEC-007, ADR-004). *Claude pot* and
 > *picture pot* are the two money limits: the KES 25,000 Claude cap and the
 > KES 6,000 picture budget. A *hold* is the most a request can cost, taken
 > before it starts; a *set-aside* is money kept for a plan's later step 2
 > text or pictures. *Status record* is the picture company's interim status
-> (DEC-034, ADR-021). *The wording list* is komy's two-language list of
+> (DEC-038, ADR-021). *The wording list* is komy's two-language list of
 > fixed wordings (Q-070).
 
 ## In plain words, for komy
@@ -99,10 +101,10 @@ month.
 
 The picture company: OpenAI receives only house sizes, bird types and
 numbers, part names and the county. The test copies never send it anything
-real; they use a stand-in picture. One recorded status (DEC-034) holds your
+real; they use a stand-in picture. One recorded status (DEC-038) holds your
 risk acceptance, the lawyer's view and the three privacy steps; pictures
 start in production only when your acceptance and the lawyer's written view
-are recorded, and stop by themselves 1 month after launch (DEC-021) unless
+are recorded, and stop by themselves 1 month after launch (DEC-036) unless
 all three steps are done.
 
 Four new questions need your answer before launch, none before the design
@@ -113,17 +115,17 @@ left.
 ## How the decisions and observations land
 | Input | Where it lands |
 | --- | --- |
-| DEC-019 OpenAI gpt-image (SRC-066: about USD 0.04 a medium picture, about 33 s, labels spelled right, 37 of 40 placed right) | ADR-022; "Integrations and public contracts" (picture request); "Capacity"; RISK-216, RISK-218 |
+| DEC-035 OpenAI gpt-image (SRC-066: about USD 0.04 a medium picture, about 33 s, labels spelled right, 37 of 40 placed right) | ADR-022; "Integrations and public contracts" (picture request); "Capacity"; RISK-216, RISK-218 |
 | DEC-020 about 300 starts a month: KES 6,000 a month, KES 20 a plan | ADR-019; "Money rules"; "Capacity"; RISK-217 |
-| DEC-021 1 month after the start | ADR-021; flow 12; VER-217 |
+| DEC-036 1 month after the start | ADR-021; flow 12; VER-217 |
 | DEC-022 one month-by-month count | ADR-017; "Money rules"; flows 2 and 4; VER-214, VER-215 |
 | DEC-024 site plan and 3D-style view drawn by the planner | ADR-011; flow 4; SPIKE-010; VER-034 |
 | DEC-025 keep privacy plumbing, rewrite the rest | ADR-018 (kept, rewritten, added and retired parts); "Rollout"; VER-219 |
-| DEC-030 tables as files with a chat refresh | ADR-003; flow 15; VER-029, VER-204 |
+| DEC-037 tables as files with a chat refresh | ADR-003; flow 15; VER-029, VER-204 |
 | DEC-031 plain form checks | ADR-016; flow 2a; VER-009 |
 | DEC-032 the worker makes pictures | ADR-020; flow 11; VER-216 |
 | DEC-033 the planner writes every number | ADR-023, ADR-004; flows 2 and 4; VER-023 |
-| DEC-034 one shared status record | ADR-021; flow 12; ADR-010; VER-217 |
+| DEC-038 one shared status record | ADR-021; flow 12; ADR-010; VER-217 |
 | Observation: ready-to-lay first egg | ADR-017 (5); PQ-164 |
 | Observation: restock month as a deadline | ADR-017 (9); PQ-165 (b) |
 | Observation: restock past month 36 label, and the A end for a restock the good case does not reach | ADR-017 (9); VER-214 (pinned expected lines) |
@@ -204,10 +206,10 @@ person who acts in production, Q-082; records reports and findings, sets
 the exchange rate, resumes, approves table versions); programs that fetch
 links (chat previews, robots). External systems: Anthropic's Claude API
 (text, outside Kenya); OpenAI's image API (pictures, outside Kenya,
-DEC-019); the existing alert channels (email and SMS to komy); the hosting
+DEC-035); the existing alert channels (email and SMS to komy); the hosting
 company (production host not chosen, LP-1); the building team (AI sessions
 with no production access), which prepares releases such as a quarterly
-price refresh (DEC-030) that komy approves and puts live. The boundary is
+price refresh (DEC-037) that komy approves and puts live. The boundary is
 the existing platform: one website, one image, the existing web and worker
 processes (DEC-002), the planner database (DEC-003).
 
@@ -247,7 +249,7 @@ No new deployable unit and no new process (DEC-002, DEC-012, DEC-032).
 | Platform database | Counters, month rows (Claude and picture amounts), the ledger of holds and set-asides for both pots, cost entries for both, exchange rate, money settings, harm pause and findings, the arrangement record, the planner's public-since time | komy |
 | Web process | Planner pages; Claude in the page request (DEC-012); per-address counts in memory (DEC-015) | Building team |
 | Worker process | Hourly planner sweep; the picture job's loop (ADR-020); daily retention and summary | Building team |
-| Ops module (`apps/ops/inventory.py`) | Exception path for Claude (DEC-010) and the picture company's interim state (DEC-034) | Building team |
+| Ops module (`apps/ops/inventory.py`) | Exception path for Claude (DEC-010) and the picture company's interim state (DEC-038) | Building team |
 | Anthropic organization | Planner workspace, key, backstop spend limit (DEC-011, DEC-017) | komy |
 | OpenAI organization | One project for the planner, one key with image rights only, a monthly usage limit as a backstop, no data-sharing opt-in (ADR-022) | komy |
 
@@ -262,9 +264,9 @@ imports no group-buying, farmer, party, order, SMS-content or rights module.
 | Planner addresses | `/planner/sw/` and `/planner/en/` (form and notice); plan link `/planner/<lang>/p/<token>/` (GET, light page); fixed POST addresses for submit, open, help, confirm, delete and "show pictures", token in the body; picture address `/planner/pic/<picture-key>/` (GET); a last catch-all answers every other path under `/planner/` with the 200 "expired" page (ADR-005) | Building team | Public; a change keeps redirects |
 | Claude Messages API | One non-streaming request per step or remake, planner workspace key, model not a Covered Model, no user id, no metadata, no Files, Batch or Safeguards; library retries off (ADR-006) | Building team; Anthropic | Pinned library; a model change reruns NFR-006 and LP-P7's truth check and the money-settings step |
 | Reply layout (DEC-033) | Named explanation sections; every number as a named slot from the plan's slot list; anything else withheld (ADR-023, ADR-004) | Building team | Changes rerun the NFR-006 set |
-| OpenAI image request (DEC-019) | POST to the configured images endpoint: a pinned gpt-image-2 model, `n` = 1, medium quality, landscape size, a compressed output format, and a prompt made only from the planner's fixed instructions plus house sizes, bird types and numbers, part names and county; no `user` field, no file, no other answer (ADR-022) | Building team; OpenAI | Pinned model id; a model, size or quality change is a money-settings change and reruns SPIKE-012's checks |
-| Fixed tables and records (DEC-030) | CSV table files, each with name and version; beside each version a source record (per value: source id, confidence, full page or excerpt, seller or not, month last checked; feed bag size; for density, warmth and air the sources set aside and komy's reason where a seller or excerpt is the only source) and komy's dated approval naming the version's fingerprint; later checker re-checks added to the same record (ADR-003) | product-owner approves; building team files | Every change is a new version and a new approval |
-| Status record (DEC-034) | A code-held record: company, RISK-017 acceptance reference, lawyer's written view reference, komy's rule (1 month after the start), and the three step references with the lawyer's finding; the start time read from the platform database (ADR-021) | data-owner records through the planning team | A change is a release; the start time is written by production itself |
+| OpenAI image request (DEC-035) | POST to the configured images endpoint: a pinned gpt-image-2 model, `n` = 1, medium quality, landscape size, a compressed output format, and a prompt made only from the planner's fixed instructions plus house sizes, bird types and numbers, part names and county; no `user` field, no file, no other answer (ADR-022) | Building team; OpenAI | Pinned model id; a model, size or quality change is a money-settings change and reruns SPIKE-012's checks |
+| Fixed tables and records (DEC-037) | CSV table files, each with name and version; beside each version a source record (per value: source id, confidence, full page or excerpt, seller or not, month last checked; feed bag size; for density, warmth and air the sources set aside and komy's reason where a seller or excerpt is the only source) and komy's dated approval naming the version's fingerprint; later checker re-checks added to the same record (ADR-003) | product-owner approves; building team files | Every change is a new version and a new approval |
+| Status record (DEC-038) | A code-held record: company, RISK-017 acceptance reference, lawyer's written view reference, komy's rule (1 month after the start), and the three step references with the lawyer's finding; the start time read from the platform database (ADR-021) | data-owner records through the planning team | A change is a release; the start time is written by production itself |
 | Wording list (Q-070) | Every fixed farmer-facing line other than the translator and lawyer texts: FR-009 lines, busy and pause messages, loss and setup lines, top line and the two "not enough" lines, restock, dip and payback templates with named slots, labels, the illustration-only and failed-picture lines, the borrowed-from-layers line, the no-figure line and the old-range flag; fingerprint with komy's approval (ADR-023) | product-owner approves | Changed entry, new fingerprint, new approval |
 | Alerts | `alerts.send(kind, message)`, counts only: (a), (b), (c), harm pause, resume refused or unfinished, rate unset, front-door address missing, job heartbeat, picture loop stalled, picture lasting refusal, table approval missing, case-order failure, status deadline in 7 days and stop in force | Building team; komy receives | Existing function |
 | Visitor address | Rightmost `X-Forwarded-For` from the trusted front door only (ADR-013) | Building team | Re-checked on the production front door (SPIKE-006) |
@@ -532,7 +534,7 @@ its hold is taken. Rules:
     sent to the picture company; if they changed, the old pictures are
     deleted and new ones wanted under the remake rule of the picture pot;
     if not, the old pictures stay and nothing is requested (FR-023).
-15. **Table refresh (DEC-030).** komy sends the new price ranges and their
+15. **Table refresh (DEC-037).** komy sends the new price ranges and their
     sources in a Claude app session; the building team prepares the new
     version, its source record and the summary of changed values; the build
     runs every fixture, the case-order test and the 6-month flag test; komy
@@ -753,7 +755,7 @@ as added lines only:
 | File | I-002's change |
 | --- | --- |
 | `apps/core/jobs.py` | One job-list entry, `planner_pictures` (every minute), which keeps the picture loop alive (ADR-020); the existing `planner_sweep` entry stays |
-| `apps/ops/inventory.py` | The exception field and "allowed by exception" (DEC-010, ADR-010) and the interim state "allowed by accepted risk until <deadline>" read from the status record (DEC-034, ADR-021); needs the sponsor's allowance in the packet (CON-001) |
+| `apps/ops/inventory.py` | The exception field and "allowed by exception" (DEC-010, ADR-010) and the interim state "allowed by accepted risk until <deadline>" read from the status record (DEC-038, ADR-021); needs the sponsor's allowance in the packet (CON-001) |
 | `config/settings/base.py` | Settings names for the picture key and the picture stand-in switch, with defaults needing no value in the build |
 | Planner tests at the base | Removed or changed only as named in a packet with the sponsor's allowance (DEC-025, ADR-018) |
 
@@ -793,7 +795,7 @@ public-since date copied into his launch record); applies for zero
 retention at Anthropic (DEC-011) and may ask OpenAI for zero data retention
 (gpt-image-2 is listed as eligible, approval needed, SRC-065 Q4 to Q6);
 sets and checks the rate against both bills monthly; refreshes prices every
-3 months through a Claude app session (DEC-030); approves every table
+3 months through a Claude app session (DEC-037); approves every table
 version and the wording list; records reports, findings and resumes; runs
 the LP-P10 farmer read-through; adds the later checkers within 3 months of
 launch or records why not (Q-146, Q-147); turns the switch on after
@@ -821,7 +823,7 @@ gunicorn, server-rendered pages without script (governing DEC-002, which
 compared a separate service). The open choices, each compared with an
 alternative:
 
-**Picture client (governing DEC-019, DEC-032).**
+**Picture client (governing DEC-035, DEC-032).**
 
 | Criterion | A small connector over the Python standard library's HTTPS client (chosen) | OpenAI's Python library (alternative) |
 | --- | --- | --- |
@@ -829,7 +831,7 @@ alternative:
 | Organizational capability | Plain code, testable against the stand-in | Documented, common |
 | Operability | No new dependency for the build's dependency checks (CON-002) | One new pinned dependency |
 | Support horizon | Ours; the API shape is stable | Maintained by OpenAI |
-| Lock-in | Behind one planner connector; DEC-019 names Google as a later backup | Same |
+| Lock-in | Behind one planner connector; DEC-035 names Google as a later backup | Same |
 | Cost | About a day more own code | Free |
 | Exit path | Exit cost: one new connector for another company (about two days) plus a new notice line and the lawyer's check (ADR-022) | Same |
 
@@ -859,7 +861,7 @@ Exit cost: a PDF later from the same drawing model, a few days.
 in use (chosen) against the alternative of direct calls; exit cost about a
 day.
 
-**Table format (governing DEC-030).** CSV with the standard library
+**Table format (governing DEC-037).** CSV with the standard library
 (chosen) against the alternatives JSON and YAML; migration cost a one-off
 conversion re-approved as a new version.
 
@@ -874,7 +876,7 @@ conversion re-approved as a new version.
 
 ## Delegated to implementation
 Delegated by komy as architect through DEC-002, DEC-012, DEC-022, DEC-024,
-DEC-025, DEC-031, DEC-032 and DEC-033, as product-owner through DEC-030, and
+DEC-025, DEC-031, DEC-032 and DEC-033, as product-owner through DEC-037, and
 as sponsor through DEC-017 and DEC-020, to the building team, within the
 ADRs:
 - Module, model, field, template and URL-name details; migration layout.
@@ -964,22 +966,20 @@ design review or the freeze; each is needed before launch.
   RISK nodes.
 - **Requirements look right; no reopen requested** apart from what PQ-164
   (b) or PQ-165 (a) might need if komy chooses them.
-- **Freeze blocker found by `pex.sh trace I-002 --stage design`.** The
-  design's own nodes (03, 04, 05, the ADRs) raise no trace error. But four
-  decided records this design must cite carry launch-precondition labels in
-  their `Links:` field, which the trace check rejects as invalid ids:
-  DEC-019 (`LP-P8`), DEC-021 (`LP-P4`, `LP-P8`), DEC-030 (`LP-P9`) and
-  DEC-034 (`LP-P6`, `LP-P8`). `pex.sh freeze` snapshots every cited record
-  and runs the trace, so the freeze will be refused. The records are
-  immutable. Two ways out, for the lead to choose: (a) reissue the four
-  word for word with only the `LP-P` labels removed from `Links:` (they
-  stay in the text), have komy decide the reissues as before, and the
-  designer then re-points the citations in one small pass (recommended:
-  the same path already used for the semicolon reissues, no toolkit
-  change); or (b) a toolkit change so the trace ignores `LP-` labels in
-  `Links:`. The first issues superseded by DEC-030 to DEC-034, and the
-  separate-validator record, are no longer cited here, because one of
-  them links the lapsed RISK-215 and two carry the same labels. The stale
+- **Freeze blocker found by `pex.sh trace I-002 --stage design`, and how
+  it was cleared.** The design's own nodes (03, 04, 05, the ADRs) raise no
+  trace error. But four decided records this design cited carried
+  launch-precondition labels (`LP-P4`, `LP-P6`, `LP-P8`, `LP-P9`) in their
+  `Links:` field, which the trace check rejects as invalid ids, and
+  `pex.sh freeze` snapshots every cited record and runs the trace. The
+  records are immutable, so the lead chose a word-for-word reissue with
+  only the `LP-P` labels removed from `Links:` (they stay in the text):
+  DEC-035 (picture company), DEC-036 (privacy date), DEC-037 (tables) and
+  DEC-038 (one shared status record), each superseding the record it
+  reissues, for komy to decide as before. This design now cites only
+  those reissues. Superseded first issues and earlier issues, and the
+  separate-validator record, are not cited here, because one of them
+  links the lapsed RISK-215 and others carry the same labels. The stale
   `06-delivery-map.md` and `07-execution-handoff.md` drafts also link
   RISK-215 and VER-212; they are the slicer's to rewrite and are not part
   of the design freeze.

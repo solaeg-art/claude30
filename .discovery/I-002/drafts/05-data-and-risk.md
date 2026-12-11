@@ -53,7 +53,7 @@ accept what is left.
 | Approval record | Table version fingerprint | komy's dated approval naming the fingerprint; later checker re-check references (LC-1, LC-2) | filed | Files with the code | product-owner |
 | Wording list | Fingerprint | Every fixed farmer-facing line other than the translator and lawyer texts, both languages, with komy's approval | unapproved, approved | Files with the code | product-owner |
 | Word and phrase lists | File and fingerprint | Medicine, vaccine product, dose, diagnosis, structural, siting-distance, warmth-method terms; promise and payback phrases outside slots | filed | Files with the code | risk-owner |
-| Status record (DEC-034) | Single record | Company; RISK-017 acceptance reference; lawyer's written view reference; komy's rule (1 month after the start); keeping terms, accepted terms and exception references; the lawyer's finding and date | as recorded | Files with the code | data-owner |
+| Status record (DEC-038) | Single record | Company; RISK-017 acceptance reference; lawyer's written view reference; komy's rule (1 month after the start); keeping terms, accepted terms and exception references; the lawyer's finding and date | as recorded | Files with the code | data-owner |
 | Public-since time | Single row | The moment production first served the planner with the switch on | empty, set | Platform database (written by production) | data-owner |
 | Daily counter row | EAT date | Outcome counts, turned-away reasons, invalid inputs, step 2 plans, reports, picture counts by outcome | open for the day | Platform database | sponsor |
 | Month row | EAT month | Claude recorded KES; picture recorded KES and budget; the lock | open, closed | Platform database | sponsor |
@@ -180,7 +180,7 @@ must survive a lost plan store.
 
 Chosen: pictures as rows in the planner database (governing DEC-032 and
 DEC-003). Money, counts and the status times stay in the platform database
-(DEC-017, DEC-034). Migration cost if wrong: a one-off copy of live plans
+(DEC-017, DEC-038). Migration cost if wrong: a one-off copy of live plans
 and pictures, or letting them expire while a new store fills.
 
 ## Threat analysis
@@ -206,7 +206,7 @@ availability.
 | TB-10 | OpenAI key stolen | Key only in production; image-only rights; project usage limit; komy can revoke |
 | TB-11 | Picture bytes that are not an image, or are huge, served as HTML | Format magic and size checked; served with the stored image type and `nosniff`; never inline HTML |
 | TB-11 | Picture carries offensive or misleading content or text | OpenAI's own moderation; the illustration-only line; our drawing is the one to build from; residual RISK-221 |
-| TB-9 | A table version reaches production without komy's approval; a table changed by a stolen back-office login | Startup refuses unapproved fingerprints (ADR-003); tables are not editable in the back office (DEC-030) |
+| TB-9 | A table version reaches production without komy's approval; a table changed by a stolen back-office login | Startup refuses unapproved fingerprints (ADR-003); tables are not editable in the back office (DEC-037) |
 | TB-9 | Status record edited to keep pictures going past the deadline | The record changes only by release; the gate never allows a deadline later than 3 months after the start; VER-217; komy's approval of the release |
 | TB-7 | Insider reads plans or pictures | A-003 (validated) |
 | TB-8 | Host snapshots copy plans and pictures | Host settings, `archive_mode` check, SPIKE-006 (RISK-202) |
@@ -249,7 +249,7 @@ availability.
   OpenAI's copies, which the rights section says.
 - **Transfers:** Anthropic under the written exception (DEC-010) and
   accepted terms (LP-P7); OpenAI under komy's accepted RISK-017 until the
-  deadline (DEC-021: 1 month after launch), then only with the three steps,
+  deadline (DEC-036: 1 month after launch), then only with the three steps,
   the exception counting only with the lawyer's written finding that it is
   adequate (Q-159). The lawyer's view is recorded before any real sending,
   whatever it says (Q-152).
@@ -262,7 +262,7 @@ The data handling policy lists no compliance framework (`Compliance-
 frameworks: none`). What applies from the requirements: Kenyan data
 protection through the lawyer's checks (LP-P4, including ODPC registration
 and a DPIA; LP-P7 for Anthropic; LP-P8 and the exception for OpenAI); the
-platform's Kenya-only component check kept honest (DEC-010, DEC-034); the
+platform's Kenya-only component check kept honest (DEC-010, DEC-038); the
 project policy (made-up data outside production) met by both stand-ins on
 every test copy. RISK-017 records the knowing choice to send to OpenAI
 before its exception exists and possibly against legal advice; the design
@@ -281,7 +281,7 @@ adds no legal judgement of its own.
 | Rate or price rise past KES 20 for 3 pictures | Picture not fitting the set-aside | Fewer than 3 pictures | komy raises the per-plan limit by a release, or lowers quality | komy's page (count "did not fit") |
 | Status record deadline reached without the three steps | Gate | Pictures stop on every copy; new plans set aside nothing | komy records the steps; the lawyer's finding | komy, 7 days before and at the stop |
 | Money count error | Fixtures in the build; komy's spot checks | Every plan's money figures wrong | Fix and release; plans keep the figures they showed until remade only under a harm pause | Build; komy |
-| Case order fails for a plan | Run-time check | That plan shows the no-figure line in place of the payback line | Table fix under DEC-030 | komy, alert |
+| Case order fails for a plan | Run-time check | That plan shows the no-figure line in place of the payback line | Table fix under DEC-037 | komy, alert |
 | Table gap for an answer combination | Run-time | Neutral "not planned" message | Table fix | komy, alert |
 | Price refresh late | Oldest-month reminder | Prices flagged after 6 months | Refresh release | komy, reminder 30 days before |
 | Planner database lost | Errors | Plans and pictures lost | Recreate empty, same day | komy |
@@ -313,7 +313,7 @@ accepts nothing.
 | RISK-014 restore limits | Plans and pictures only in the no-backup store; recreate same day | Lost plans and pictures; same day not assured (RISK-213) | yes | risk-owner |
 | RISK-015 Anthropic keeps longer | Allowed fields; honest sentence; zero-retention application | Flagged items and legal holds | yes | risk-owner |
 | RISK-016 money estimates acted on | One count read by every figure; all worked examples as tests; case-order test; restock line rules pinned; every label from the wording list | Low-confidence sources; a real bad year may be worse than the bad case | yes | risk-owner |
-| RISK-017 picture company | Allowed fields only; worker-only calls; test copies never send; automatic stop at 1 month after launch (DEC-021, DEC-034); the gate refuses any deadline beyond 3 months | Up to 1 month of real details at OpenAI under its default 30-day keeping and legal holds, possibly against legal advice; copies already sent are not recalled | yes | risk-owner |
+| RISK-017 picture company | Allowed fields only; worker-only calls; test copies never send; automatic stop at 1 month after launch (DEC-036, DEC-038); the gate refuses any deadline beyond 3 months | Up to 1 month of real details at OpenAI under its default 30-day keeping and legal holds, possibly against legal advice; copies already sent are not recalled | yes | risk-owner |
 | RISK-018 building from a wrong picture | Illustration-only line under every picture; our drawing named as the one to build from; labels tested by SPIKE-009 and SPIKE-012 | About 1 label in 13 points at the wrong part (SRC-066); invented text (RISK-221) | yes | risk-owner |
 | RISK-019 far-too-small plans acted on | Top line first on every page; the two fixed lines; land outline on the drawing | A farmer who misreads | yes | risk-owner |
 | RISK-020 picture pot stops new plans | Pot warning on komy's page; no set-aside during a stop | At the full daily limit, about 5 days of starts fill it | yes | risk-owner |
@@ -421,7 +421,7 @@ Residual: yes
 Owning-gate: 4
 Links: FR-014, FR-017, RISK-002
 Verification: VER-024, VER-029, VER-208
-Statement: Tables are files with the code (DEC-030), so a corrected version reaches production only by a release that a building-team session prepares and komy approves and puts live; after a later checker has checked the table, the checker's re-check is needed too. Until then new plans, step 2 and pictures stay paused.
+Statement: Tables are files with the code (DEC-037), so a corrected version reaches production only by a release that a building-team session prepares and komy approves and puts live; after a later checker has checked the table, the checker's re-check is needed too. Until then new plans, step 2 and pictures stay paused.
 Likelihood: medium
 Impact: medium
 Treatment: reduce: a corrected table is one file, its source record and komy's approval, with every fixture and the case-order test run first; komy acts the same day (Q-082); his page shows why a resume is refused; farmers keep reading their plans and keep their set-asides
@@ -490,7 +490,7 @@ Verification: VER-020, VER-217
 Statement: By its published terms (SRC-065, low confidence) OpenAI keeps API requests and outputs up to 30 days for abuse monitoring and longer when the law requires; zero retention needs OpenAI's approval, which a small account may not get. When komy records the keeping terms (step (i)), the notice's line must change from "not yet known" to a line that can only say "up to 30 days, longer if the law requires", and copies already sent are not recalled.
 Likelihood: high
 Impact: low
-Treatment: reduce: only the allowed fields are sent; the notice's line follows the status record and production refuses a recorded terms reference without an approved line; komy may apply for zero retention, and a grant changes the line again through the same path; the backstop for legal holds is the deadline stop (DEC-021)
+Treatment: reduce: only the allowed fields are sent; the notice's line follows the status record and production refuses a recorded terms reference without an approved line; komy may apply for zero retention, and a grant changes the line again through the same path; the backstop for legal holds is the deadline stop (DEC-036)
 Acceptance-owner: risk-owner
 Residual: yes
 
@@ -553,7 +553,7 @@ Residual: yes
 Owning-gate: 4
 Links: FR-017, FR-020, BR-010
 Verification: VER-016, VER-032
-Statement: Each refresh needs a Claude app session, the building team and a release (DEC-030); if the team is unavailable, prices pass 6 months and are flagged as possibly out of date, and LP-P9 fails at launch if any price is older than 6 months.
+Statement: Each refresh needs a Claude app session, the building team and a release (DEC-037); if the team is unavailable, prices pass 6 months and are flagged as possibly out of date, and LP-P9 fails at launch if any price is older than 6 months.
 Likelihood: medium
 Impact: low
 Treatment: reduce: a reminder 30 days before any loaded price passes 6 months; the refresh is a small standing packet; flagged prices are still shown honestly (FR-020)
@@ -612,7 +612,7 @@ Evidence-owner: tester (building team)
 ## VER-208 - The resume removes what must never be shown before the pause ends, and survives failures
 Owning-gate: 4
 Links: FR-014, FR-010, RISK-002, RISK-210
-Method: as design v009's VER-208 (1) to (6), with table versions approved under DEC-030 in place of signed versions, and pictures of a held step 2 kept or, when a remade step 2's house details changed, deleted with new ones wanted only under the picture pot's remake rule
+Method: as design v009's VER-208 (1) to (6), with table versions approved under DEC-037 in place of signed versions, and pictures of a held step 2 kept or, when a remade step 2's house details changed, deleted with new ones wanted only under the picture pot's remake rule
 Environment: test copy with made-up data
 Evidence-owner: tester (building team)
 

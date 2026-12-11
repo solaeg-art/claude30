@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: readiness-review
-Current-owner: independent-challenger
+Status: readiness-rework
+Current-owner: delivery-slicer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: handoff v036 frozen for SLICE-009 with Q-176 timing, delivery v009 → next: independent-challenger
+Latest-handoff: review readiness-032 NOT READY on handoff v036: F-104 and F-105 medium, F-106 and F-107 low → next: delivery-slicer
 
 ## Profile
 Profile: sensitive
@@ -370,6 +370,7 @@ Current-handoff: v032
 | Q-174 | blocking | 4 | Design review F-069: a Confirm kept during a harm pause, when the farmer's step 1 used a table version komy's finding names and must be remade, does the Confirm carry over the remake or must the farmer confirm again? | product-owner | system-designer | before design approval | answered | Confirm again (Recommended): remake step 1 first, the farmer sees the corrected figures and confirms again, the kept money stays reserved for 7 days after the pause ends then is released if not confirmed | komy; user-turn:2026-12-11/Kept Confirm: Confirm again (Recommended) |
 | Q-175 | non-blocking | 5 | Delivery v007 questions: slice order, joining code during the I-001 test week, when to set up paid test accounts, restore-guide design addition and the not-already-withdrawn tidy-up | product-owner | delivery-slicer | delivery approval | answered | Plan: Approve, doable (Recommended), drawing sample starts SLICE-010. Joining code: Join after day 8 (Recommended). Accounts: Just before needed (Recommended). Housekeeping: Yes to both (Recommended), small design addition for the restore guide before the SLICE-011 packet and the not-already-withdrawn tidy-up with an extra VER-220 test in SLICE-014 | komy; user-turn:2026-12-11/Plan: Approve, doable (Recommended). Joining code: Join after day 8. Accounts: Just before needed. Housekeeping: Yes to both |
 | Q-176 | blocking | 5 | Handoff v035 approval: change the guided sitting so the new planner goes on the test copy without waiting for the I-001 day-8 sitting? | product-owner | delivery-slicer | handoff approval | answered | install the planner and dont wait for 8 days. Confirmed: Yes, planner first: stop the current I-001 8-day test (day 0 2026-12-11), join code to main as each task passes, deploy SLICE-009 to the hosted test copy as soon as it is built and checked, then a new I-001 8-day test including the new planner. Sitting: One sitting. Earlier at the same approval: sponsor allows the listed test changes, planner stays on after the sitting | komy; user-turn:2026-12-11/install the planner and dont wait for 8 days. Don't wait: Yes, planner first. Sitting: One sitting |
+| Q-177 | blocking | 6 | Readiness-032: prevent a half-built planner reaching the hosted copy (F-104), when komy reads new Swahili lines (F-105), and re-confirm the sponsor test allowance and stay-on (F-107) | product-owner | delivery-slicer | handoff approval | answered | Half-built: No test-copy updates (Recommended), nobody updates the hosted test copy from main until the SLICE-009 guided sitting. Swahili: Before each piece joins (Recommended), komy reads any new Swahili lines in each task before it merges. Confirm: Yes to both (Recommended), as sponsor komy allows the listed planner test removals and changes including the one svg line, and the planner stays on on the hosted copy after the sitting | komy; user-turn:2026-12-11/Half-built: No test-copy updates (Recommended). Swahili: Before each piece joins (Recommended). Confirm: Yes to both (Recommended) |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |
@@ -797,3 +798,4 @@ Coverage: delivery v009 sha256:a572feaae4d6bbab31a3eefd240d19d3bd75464052abf5354
 | 2026-12-11T18:52:44Z | slicing | delivery-approval | human:komy (product-owner) | delivery v009 frozen, same slices as v008, Q-176 timing |
 | 2026-12-11T18:53:16Z | delivery-approval | slicing | delivery-slicer | delivery v009 approved by komy (product-owner,delivery-rep) against sha256:a572feaae4d6bbab31a3eefd240d19d3bd75464052abf535479721ae3074fa04; draft the Now-slice handoff packet |
 | 2026-12-11T18:53:27Z | slicing | readiness-review | independent-challenger | handoff v036 frozen for SLICE-009 with Q-176 timing, delivery v009 |
+| 2026-12-11T22:03:40Z | readiness-review | readiness-rework | delivery-slicer | review readiness-032 NOT READY on handoff v036: F-104 and F-105 medium, F-106 and F-107 low |

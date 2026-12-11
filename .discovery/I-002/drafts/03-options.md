@@ -136,7 +136,7 @@ claim. None sends anything real to any outside company.
 | Id | Decided option | Governs at Gate 4 |
 | --- | --- | --- |
 | DEC-035 | A, OpenAI gpt-image | ADR-022 |
-| DEC-041 | Proposed: the corrected reissue of the picture-budget record in which komy chose C, KES 10,000 a month, about 500 set-asides of KES 20, sized to the daily limit over any 7 days; same options, text matched to v026 | ADR-019 |
+| DEC-041 | C, KES 10,000 a month, about 500 set-asides of KES 20, sized to the daily limit over any 7 days (the picture-budget record with its text matched to v026; decided by komy as sponsor, Record 2) | ADR-019 |
 | DEC-036 | A, 1 month after the start | ADR-021 |
 | DEC-022 | A, one month-by-month count | ADR-017 |
 | DEC-024 | A, site plan and 3D-style view drawn by the planner | ADR-011 |
@@ -168,15 +168,15 @@ again: he chose Option C, KES 10,000 a month. **DEC-041** reissues that
 record with the same options and headings and its text corrected for v026
 and review design-012 (kept money held at most about a month after the
 pause ends, not after the press; a hold of about 420 to 480 plans; a
-timed script can still briefly pause new plans), for komy's decision as
-sponsor. Q-174 touches no other Gate 3 record: it changes when a
+timed script can still briefly pause new plans); komy decided it as
+sponsor (Option C). Q-174 touches no other Gate 3 record: it changes when a
 confirmation counts and when kept money is released, both inside the
 DEC-017 ledger and the harm-pause design.
 
 | Record | What v026 changes near it | Judgement |
 | --- | --- | --- |
 | DEC-017 (Claude cap ledger, Option A) | The step 2 set-aside of a plan not confirmed within 7 days is released (Q-172); a Confirm during a harm pause keeps it (Q-171); a held step 1 result keeps it until 7 days after the resume (Q-173); a late confirmer gets a room check at each press | Not affected. DEC-017 chose *where* holds and set-asides are recorded (one ledger in the platform database, under the month-row lock) against keeping them with each plan. The new rules add a release time to each set-aside and new moments to release or keep it. Under Option A they are one more field on the ledger entry and one more step inside the same locked transaction, which keeps the cap exact at every moment; under Option B they would add a third cross-database update and make the recount harder. So the new rules strengthen the reason for Option A rather than weaken it. The record's "fixed in both options" list names the releases v012 knew; the requirements, not the decision, govern that list, and ADR-007 states the v026 list |
-| The picture budget (KES 6,000 a month, KES 20 a plan, chosen 2026-12-11 as room for about 300 starts a month) | Unconfirmed picture set-asides last at most 7 days, not up to 31 (Q-169, Q-170) | Re-proposed as **DEC-041**. The amounts are still implementable, but they were sized for set-asides held up to 31 days: "about 300 starts a month" now means about 300 starts in any 7 days (about 43 a day against the daily limit of 60), and sizing the pot so that unconfirmed plans can never stop new plans now costs about KES 10,000 a month, not KES 36,000. That is new information a sponsor could reasonably decide on differently. DEC-041 offers A keep KES 6,000, B lower to KES 3,000, C size to the daily limit over any 7 days at KES 10,000, and defer (equal to A with a stale reason). The KES 20 per-plan limit is unchanged in every option. komy chose Option C; DEC-041 is the corrected reissue |
+| The picture budget (KES 6,000 a month, KES 20 a plan, chosen 2026-12-11 as room for about 300 starts a month) | Unconfirmed picture set-asides last at most 7 days, not up to 31 (Q-169, Q-170) | Re-proposed as **DEC-041**. The amounts are still implementable, but they were sized for set-asides held up to 31 days: "about 300 starts a month" now means about 300 starts in any 7 days (about 43 a day against the daily limit of 60), and sizing the pot so that unconfirmed plans can never stop new plans now costs about KES 10,000 a month, not KES 36,000. That is new information a sponsor could reasonably decide on differently. DEC-041 offers A keep KES 6,000, B lower to KES 3,000, C size to the daily limit over any 7 days at KES 10,000, and defer (equal to A with a stale reason). The KES 20 per-plan limit is unchanged in every option. komy chose Option C, and decided DEC-041, the corrected record |
 | DEC-032 (the worker makes pictures) | Pictures of a plan confirmed during a harm pause are made after the resume; a late confirmer may get none | Not affected: who makes and keeps pictures is unchanged |
 | DEC-033 (the planner writes every number) | The payback line puts the back-to-stay months first and names the one dipping case (Q-165 (a)); the restock deadline wording (Q-165 (b)) | Not affected: both are planner-laid fixed lines with slots, exactly the Option A pattern; Claude writes none of them |
 | DEC-015 (daily limits), DEC-035, DEC-036, DEC-038, DEC-039, DEC-022, DEC-024, DEC-025, DEC-031, DEC-037 | Nothing in their subject | Not affected |
@@ -184,4 +184,4 @@ DEC-017 ledger and the harm-pause design.
 Point for the lead, not a decision: DEC-017's fixed list does not name the
 7-day release; that does not change its decided option. The design's
 worked figures, warnings and backstop follow Option C (KES 10,000 a
-month, KES 20 a plan), the option komy chose and DEC-041 reissues.
+month, KES 20 a plan), decided in DEC-041.

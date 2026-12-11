@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: requirements-review
-Current-owner: independent-challenger
+Status: requirements-rework
+Current-owner: business-analyst
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: requirements v020 frozen sha256:ecdf149e4eda1e3501c5d43cf0a9b3d5980fd0b8cee3e4900ef6d4fbf63d1c78 after review 018 rework, Q-160 and Q-161 answered, no open question → next: independent-challenger
+Latest-handoff: review requirements-019 CHANGES_REQUESTED on v020: F-079 medium (payback during rearing gaps) → next: business-analyst
 
 ## Profile
 Profile: sensitive
@@ -328,6 +328,8 @@ Current-handoff: v032
 | Q-159 | blocking | 2 | PQ-159 (review F-068): Does the lawyer-checked cross-border exception step count as done only if the lawyer's written check finds it adequate? | data-owner | business-analyst | requirements approval | answered | Only if lawyer finds it OK (Recommended): the step counts only if the lawyer's written check finds it adequate, otherwise AI pictures stay stopped after the 3-month limit | komy; user-turn:2026-12-11/Lawyer check: Only if lawyer finds it OK (Recommended) |
 | Q-160 | blocking | 2 | PQ-160 (review F-077): Over the 3-year money view, what happens to layers when they stop laying? | product-owner | business-analyst | requirements approval | answered | Sell spent hens, new flock (Recommended): at about 18 months spent hens are sold with income counted and a new flock is reared, about 5 months with no eggs, new chick and feed costs counted | komy; user-turn:2026-12-11/Layer cycle: Sell spent hens, new flock (Recommended) |
 | Q-161 | blocking | 2 | PQ-161: How are improved kienyeji treated over the 3-year money view when no source gives laying length or old-hen price? | product-owner | business-analyst | requirements approval | answered | Like layers, marked low (Recommended): kienyeji use the layer cycle figures, marked low confidence, until a better source is found | komy; user-turn:2026-12-11/Kienyeji: Like layers, marked low (Recommended) |
+| Q-162 | blocking | 2 | PQ-162 (review F-079): When does setup money count as come back when the running total dips during rearing gaps? | product-owner | business-analyst | requirements approval | answered | When it stays back (Recommended): payback is the month from which the money stays at or above the setup cost through month 36, if it comes back and then dips the plan says so plainly | komy; user-turn:2026-12-11/Payback: When it stays back (Recommended) |
+| Q-163 | blocking | 2 | PQ-163 (review F-079): Does the plan tell the farmer about the money needed to restock at about month 18? | product-owner | business-analyst | requirements approval | answered | Yes, show restock money (Recommended): a clear line At about month X you will need about KES A-B for new chicks and feed, shown as a range, not counted in the enough check | komy; user-turn:2026-12-11/Restock: Yes, show restock money (Recommended) |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |
@@ -657,3 +659,4 @@ Coverage: handoff v032 sha256:97a233d54f506b7dc4e20307ddecd02f4dcaba1d611fbabed1
 | 2026-12-11T10:46:31Z | requirements-rework | requirements-review | independent-challenger | requirements v019 frozen sha256:283373c9b1c7198562aaa676262e4df3817988beb70fbe8922cd9e683a3704d3 after review 017 rework, no open question |
 | 2026-12-11T10:49:32Z | requirements-review | requirements-rework | business-analyst | review requirements-018 CHANGES_REQUESTED on v019: F-077 medium, F-078 low |
 | 2026-12-11T11:08:06Z | requirements-rework | requirements-review | independent-challenger | requirements v020 frozen sha256:ecdf149e4eda1e3501c5d43cf0a9b3d5980fd0b8cee3e4900ef6d4fbf63d1c78 after review 018 rework, Q-160 and Q-161 answered, no open question |
+| 2026-12-11T11:11:29Z | requirements-review | requirements-rework | business-analyst | review requirements-019 CHANGES_REQUESTED on v020: F-079 medium (payback during rearing gaps) |

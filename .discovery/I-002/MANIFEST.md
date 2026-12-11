@@ -22,7 +22,7 @@ Profile: sensitive
 Profile-triggers: safety,customer-data,compliance,security-privacy
 Profile-rationale: Analyst recommendation accepted by the sponsor: people may build from the plans (safety); farmers' details go to an AI service and may be kept (customer-data, security-privacy); the warning's legal standing and Kenyan building rules (compliance). sensitive_workflows=fail-closed: handoff authorization is refused until the project enables sensitive work; the sponsor was told this.
 Profile-receipt: komy | user-turn:2026-11-27/Sensitive. Yes; Q-025 none, Q-026 there will be videos in english and swahili
-Framing-receipt: komy | Yes (problem worth planning further) | user-turn:2026-11-27/Sensitive. Yes; Q-025 none, Q-026 there will be videos in english and swahili
+Framing-receipt: komy | Yes, confirm (Recommended): the reworked planner description (free entry, three bird types and mixes, honest advice, mini business plan with ranges, rent vs lease vs build, roadmap, exact drawing plus up to 3 AI pictures) is the right problem to plan further | user-turn:2026-12-11/Stage 1: Yes, confirm (Recommended)
 
 ## Data handling policy
 Allowed-providers: anthropic
@@ -299,6 +299,8 @@ Current-handoff: v032
 | Q-136 | blocking | 2 | PQ-136: When is later for the picture company's full privacy steps (Q-131 lighter for now)? | data-owner | business-analyst | requirements approval | answered | After launch, by a date: go public first, komy sets a date, the risk is written down and accepted by komy, and the notice says plainly we do not yet know how long that company keeps data. Date: Decide at design stage | komy; user-turn:2026-12-11/Privacy when: After launch, by a date. Budget/date: Decide at design stage |
 | Q-137 | blocking | 2 | PQ-137: When a plan mixes bird types, do they share one house or get separate houses or sections on the same plot? | product-owner | business-analyst | requirements approval | answered | Separate house or section (Recommended) | komy; user-turn:2026-12-11/Mixed birds: Separate house or section (Recommended) |
 | Q-138 | blocking | 2 | PQ-138: When land or money is far too small, is the full plan drawn for the smallest sensible house or the house for the birds the farmer asked for? | product-owner | business-analyst | requirements approval | answered | House they asked for: drawn for the number of birds the farmer asked for, with a top line: Your land or money is not enough, you would need about X more | komy; user-turn:2026-12-11/Too small: House they asked for |
+| Q-139 | blocking | 2 | PQ-139: Does the separate picture budget work like the Claude cap (plan starts only if covered, money set aside for its pictures), per-plan picture limit set at design with komy confirming, all in KES, land in metres or feet? | sponsor | business-analyst | requirements approval | answered | Yes to both (Recommended): picture budget works like the Claude cap, per-plan limit set at design with komy confirming, KES, metres or feet | komy; user-turn:2026-12-11/Follow-ups: Yes to both (Recommended) |
+| Q-140 | blocking | 2 | PQ-140: Confirm the hosted test copy sends nothing real to the picture company until komy's formal risk acceptance and the lawyer's view exist | data-owner | business-analyst | requirements approval | answered | Yes to both (Recommended): the test copy sends nothing real to the picture company until komy's risk acceptance and the lawyer's view exist | komy; user-turn:2026-12-11/Follow-ups: Yes to both (Recommended) |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |

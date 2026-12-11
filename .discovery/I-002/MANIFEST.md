@@ -365,6 +365,17 @@ Current-handoff: v032
 | DEC-016 | 4 | sponsor | decided | sha256:febc9ed57b02647fab5bba3e7b0f09a4cadae78ac7677221d1028586c4cae239 | none |
 | DEC-017 | 3 | sponsor | decided | sha256:27beea130e9f6a0ccf5c84588a4b5a7d1ebe3f24060865973be784a322d1038d | none |
 | DEC-018 | 3 | architect | decided | sha256:9b0df7f9d74456e01c4cb71aaf157e3a617d88ac04d4524c1f89f1afa4c1afc1 | none |
+| DEC-019 | 3 | product-owner | proposed | sha256:e3e78fcf0eb2cb43943b4692297140e2ce6fe17490b8d9b60f051795f5d6b199 | none |
+| DEC-020 | 3 | sponsor | proposed | sha256:f8544c353dea2f6257ce9921c43a21b4f655b60d5eeb6865f92a070b69be0691 | none |
+| DEC-021 | 3 | data-owner | proposed | sha256:0a0c9f20c82e872c639414b0a25457c9db515180e637031784b871a3d6fc9853 | none |
+| DEC-022 | 3 | architect | proposed | sha256:6a9cad06ae0626f0201c85d8944f49cd8e57888636c5db4e99fb001fe8e0b1ed | none |
+| DEC-023 | 3 | product-owner | proposed | sha256:9da5b17e4d7db1a61fe09fe8fcafb793c58c369f2a0bd3d8c314404c3414f151 | none |
+| DEC-024 | 3 | architect | proposed | sha256:a3f709b9a7c41855c94b1a9726a8a25dda2b02094a47602d6524d61a01d80f24 | none |
+| DEC-025 | 3 | architect | proposed | sha256:85b2ee30980063beb05ac1e5c2a56d9bbc40b86ead8ce9dbcb109a6bec69dbab | none |
+| DEC-026 | 3 | architect | proposed | sha256:f8af79c19677632776f49d5e0988375a7f6d138bbfd03026db9d4e5cdec4f11c | none |
+| DEC-027 | 3 | architect | proposed | sha256:5da453e52113172249697148e9762f9188d464c82e2d3adabb5209f3580159f0 | none |
+| DEC-028 | 3 | architect | proposed | sha256:cfcd41857405f1bdd4f6e3482dc8b5ed7711f564fd35017ebc5f0a8c6cced4f9 | none |
+| DEC-029 | 3 | data-owner | proposed | sha256:3fefec30d1276bbb56a647a1e163d651bb01a91e5d8dcd1809c85495f729d1af | none |
 
 ## Risks
 | ID | Acceptance-owner | State | Human | Wording | Receipt | Risk-digest |

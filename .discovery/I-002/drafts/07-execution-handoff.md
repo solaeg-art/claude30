@@ -8,7 +8,7 @@
 > larger slice into several trace-linked tasks.
 >
 > Draft for the next handoff freeze after v034 (2026-12-11), SLICE-009 of
-> delivery v007. v033 was withdrawn and v034 was reviewed NOT READY
+> delivery v008 (same slices as v007, citing design v015). v033 was withdrawn and v034 was reviewed NOT READY
 > (readiness-030). This draft answers that review:
 > - F-097: the one allowed change to `tests/test_planner_link.py`, built on
 >   design v015;
@@ -31,7 +31,7 @@
 Initiative: I-002
 Requirements-baseline: v026 sha256:18ebe37a26c54b3a94bb2d859ed63db6f924f6ca21620acf99e66bd90a15478c
 Design-baseline: v015 sha256:cddb973923350431642542fd85db554e47b63685770f1c9f141c3b511b40c9bd
-Delivery-baseline: v007 sha256:4e54f359c74b9a30a58cc2912a466a83d756baff9d7b086c8186c2258d271e1d
+Delivery-baseline: v008 sha256:38d7dad6c53f95a78d85bda1e334d66b99005f5c06da4ad41b6076143bb0e8b2
 Slice: SLICE-009
 Repository: /home/user/nakuru-poultry-platform
 Target-branch: main
@@ -71,12 +71,12 @@ none
 
   Where design flow 2 orders a step that belongs to one of these (the fast turn-aways other than the four-call limit, the locked step, the settle of pot entries), that step is absent here and the remaining steps keep design order. The step 1 page shows no Confirm button yet. The notice keeps its Anthropic sentence; its picture-company line arrives with SLICE-012.
 - **Sensitive workflows** are enabled without the toolkit's live acceptance run. komy accepted this as risk-owner (Q-097). This packet records no acceptance of its own.
-- **Delivery baseline.** Delivery v007's content is unchanged and is re-approved after design v015's approval. If the re-approval freezes it under a new version, the lead copies that version and hash into Delivery-baseline before this packet is frozen.
+- **Delivery baseline.** Delivery v007's content was re-frozen unchanged as delivery v008 (citing design v015) and re-approved by komy; Delivery-baseline names v008.
 
 ## Approvals and residual-risk acceptance
 - requirements/v026 sha256:18ebe37a26c54b3a94bb2d859ed63db6f924f6ca21620acf99e66bd90a15478c: approved by komy (product-owner) on 2026-12-11T17:28:08Z.
 - design/v015 sha256:cddb973923350431642542fd85db554e47b63685770f1c9f141c3b511b40c9bd: approved by komy (architect, risk-owner, data-owner) on 2026-12-11T18:14:50Z (receipt user-turn:2026-12-11/Design v15: Approve and accept (Recommended)), with RISK-223 accepted in its v015 wording. Design v014 (sha256:5c5f139a85cadd4d4fc075a974ec4ef93c844f88c9538d55ae8df5a7559e2923, approved 2026-12-11T17:43:31Z) was invalidated by the one-item reopen.
-- delivery/v007 sha256:4e54f359c74b9a30a58cc2912a466a83d756baff9d7b086c8186c2258d271e1d: approved by komy (product-owner, delivery-rep) on 2026-12-11T17:56:10Z (receipt user-turn:2026-12-11/Plan: Approve, doable (Recommended)). It is re-approved after design v015 (see the uncertainty above).
+- delivery/v007 sha256:4e54f359c74b9a30a58cc2912a466a83d756baff9d7b086c8186c2258d271e1d: approved by komy (product-owner, delivery-rep) on 2026-12-11T17:56:10Z (receipt user-turn:2026-12-11/Plan: Approve, doable (Recommended)). Superseded by delivery/v008 sha256:38d7dad6c53f95a78d85bda1e334d66b99005f5c06da4ad41b6076143bb0e8b2, same slices, citing design v015, approved by komy (product-owner, delivery-rep) on 2026-12-11 (receipt user-turn:2026-12-11/Plan v8: Approve, doable (Recommended)).
 - **Sponsor's allowance (CON-001, ADR-018, DEC-025).** The test changes need komy's allowance as sponsor: the removals and changes listed under "Planner tests at the base", and the single `"<svg" in opened` assertion in `tests/test_planner_link.py`. The lead asks for it explicitly when komy approves this packet, together with product-owner and risk-owner. Without it, the packet's test list does not hold.
 
 Residual risks accepted by komy as risk-owner (MANIFEST.md "Risks", 2026-12-11, for their current wording) and linked to this slice: RISK-001, RISK-002, RISK-003, RISK-004, RISK-005, RISK-007, RISK-010, RISK-011, RISK-012, RISK-013, RISK-014, RISK-016, RISK-019, RISK-201, RISK-203, RISK-208, RISK-219, RISK-220, RISK-223, RISK-224. RISK-207 is linked by TASK-023 as a risk the work must keep closed. It has no residual (design "Residual: no") and no acceptance row, and none is claimed. Execution never accepts a risk.

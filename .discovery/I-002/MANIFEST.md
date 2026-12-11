@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: delivery-approval
-Current-owner: human:komy (product-owner)
+Status: slicing
+Current-owner: delivery-slicer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: delivery v008 frozen sha256:38d7dad6c53f95a78d85bda1e334d66b99005f5c06da4ad41b6076143bb0e8b2, same slices as v007, cites design v015 → next: human:komy (product-owner)
+Latest-handoff: delivery v008 approved by komy (product-owner,delivery-rep) against sha256:38d7dad6c53f95a78d85bda1e334d66b99005f5c06da4ad41b6076143bb0e8b2; draft the Now-slice handoff packet → next: delivery-slicer
 
 ## Profile
 Profile: sensitive
@@ -55,7 +55,7 @@ Agent-toolkit-commit: 2db06e7f2ed25721f86de3aa95561f166d9c67c8
 ## Baselines
 Current-requirements: v026
 Current-design: v015
-Current-delivery: v007
+Current-delivery: v008
 Current-handoff: v032
 
 | Key | Type | Version | Hash | State |
@@ -142,7 +142,7 @@ Current-handoff: v032
 | handoff/v033 | handoff | v033 | sha256:6b7d2e63a48899552bf63a7a6aac6bc20c87753211cd4924f89e5bef1aac25bc | withdrawn |
 | handoff/v034 | handoff | v034 | sha256:f3b481dc5501f9ecaad5dd086b4f8a9d32c42a683766abaf1777b1098186a578 | withdrawn |
 | design/v015 | design | v015 | sha256:cddb973923350431642542fd85db554e47b63685770f1c9f141c3b511b40c9bd | approved |
-| delivery/v008 | delivery | v008 | sha256:38d7dad6c53f95a78d85bda1e334d66b99005f5c06da4ad41b6076143bb0e8b2 | candidate |
+| delivery/v008 | delivery | v008 | sha256:38d7dad6c53f95a78d85bda1e334d66b99005f5c06da4ad41b6076143bb0e8b2 | approved |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -185,6 +185,7 @@ Current-handoff: v032
 | design/v014 | sha256:5c5f139a85cadd4d4fc075a974ec4ef93c844f88c9538d55ae8df5a7559e2923 | komy | architect,risk-owner,data-owner | 2026-12-11T17:43:31Z | Approve (Recommended): planner design v014 as summarised | user-turn:2026-12-11/Design: Approve (Recommended) | architect: design v014 becomes the fixed basis for slicing and building, reversible until handoff approval, a later design change reopens Gate 4. risk-owner: the 24 listed risks are accepted with their written treatments. data-owner: farmer data handling as designed, OpenAI receives house sizes, bird type and numbers, part names and county for at most 1 month before its privacy steps. |
 | delivery/v007 | sha256:4e54f359c74b9a30a58cc2912a466a83d756baff9d7b086c8186c2258d271e1d | komy | product-owner,delivery-rep | 2026-12-11T17:56:10Z | Approve, doable (Recommended): delivery map v007 with SLICE-009 Now | user-turn:2026-12-11/Plan: Approve, doable (Recommended) | product-owner: SLICE-009 is the Now slice and SLICE-010 to SLICE-016 follow in the stated order, reversible until the handoff is approved. delivery-rep: komy confirms the plan is doable, approving each step and doing the guided sittings, with code joining main after the I-001 day-8 sitting. |
 | design/v015 | sha256:cddb973923350431642542fd85db554e47b63685770f1c9f141c3b511b40c9bd | komy | architect,risk-owner,data-owner | 2026-12-11T18:14:50Z | Approve and accept (Recommended): design v015 with the one named svg assertion exception | user-turn:2026-12-11/Design v15: Approve and accept (Recommended) | architect: design v015 is the fixed basis for slicing and building, the only change from v014 is the one named test assertion exception, reversible until handoff approval. risk-owner: RISK-223 accepted in its v015 wording, other acceptances stand. data-owner: no change to farmer data handling from v014. |
+| delivery/v008 | sha256:38d7dad6c53f95a78d85bda1e334d66b99005f5c06da4ad41b6076143bb0e8b2 | komy | product-owner,delivery-rep | 2026-12-11T18:17:38Z | Approve, doable (Recommended): delivery map v008, same slices as v007, citing design v015 | user-turn:2026-12-11/Plan v8: Approve, doable (Recommended) | product-owner: SLICE-009 is the Now slice and SLICE-010 to SLICE-016 follow in the stated order, reversible until the handoff is approved. delivery-rep: komy confirms the plan is doable, approving each step and doing the guided sittings, with code joining main after the I-001 day-8 sitting. |
 
 ## Questions
 | ID | Class | Gate | Question | Answer-owner | Resolution-owner | Due | State | Answer | Receipt |
@@ -468,7 +469,7 @@ Current-handoff: v032
 | RISK-226 | risk-owner | accepted | komy | Accept all (Recommended): design risks RISK-201 to RISK-226 as written in design v014 plus RISK-016 and RISK-017 | user-turn:2026-12-11/Risks: Accept all (Recommended) design v014 | sha256:2fc0e5af98ade5659bdcfaa5aec8cad59c13d2dd2534e74714a09388742ae7da |
 
 ## Coverage
-Coverage: design v015 sha256:cddb973923350431642542fd85db554e47b63685770f1c9f141c3b511b40c9bd: stage=design nodes=205 outcomes=1 requirements=98 verified=98 sliced=0 tasks=0
+Coverage: delivery v008 sha256:38d7dad6c53f95a78d85bda1e334d66b99005f5c06da4ad41b6076143bb0e8b2: stage=delivery nodes=213 outcomes=1 requirements=98 verified=98 sliced=98 tasks=0
 
 ## Invalidations
 | When | From-gate | Impact | Invalidated | Reason | Human | Receipt |
@@ -783,3 +784,4 @@ Coverage: design v015 sha256:cddb973923350431642542fd85db554e47b63685770f1c9f141
 | 2026-12-11T18:14:50Z | design-approval | design-approved | delivery-slicer | design v015 approved by komy (architect,risk-owner,data-owner) against sha256:cddb973923350431642542fd85db554e47b63685770f1c9f141c3b511b40c9bd |
 | 2026-12-11T18:17:04Z | design-approved | slicing | delivery-slicer | design v015 approved, delivery map updated to cite v015 with unchanged slice content |
 | 2026-12-11T18:17:12Z | slicing | delivery-approval | human:komy (product-owner) | delivery v008 frozen sha256:38d7dad6c53f95a78d85bda1e334d66b99005f5c06da4ad41b6076143bb0e8b2, same slices as v007, cites design v015 |
+| 2026-12-11T18:17:38Z | delivery-approval | slicing | delivery-slicer | delivery v008 approved by komy (product-owner,delivery-rep) against sha256:38d7dad6c53f95a78d85bda1e334d66b99005f5c06da4ad41b6076143bb0e8b2; draft the Now-slice handoff packet |

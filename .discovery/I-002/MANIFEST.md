@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: design-rework
-Current-owner: system-designer
+Status: design-review
+Current-owner: architecture-reviewer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: review design-010 CHANGES_REQUESTED on v010: F-053 to F-056 medium, F-057 to F-062 low → next: system-designer
+Latest-handoff: design v011 frozen sha256:b1ab638a922bb72684a09ad7c649d5f29167a75063846bec10b0eda522a9dd18 after review 010 rework → next: architecture-reviewer
 
 ## Profile
 Profile: sensitive
@@ -129,7 +129,8 @@ Current-handoff: v032
 | requirements/v020 | requirements | v020 | sha256:ecdf149e4eda1e3501c5d43cf0a9b3d5980fd0b8cee3e4900ef6d4fbf63d1c78 | withdrawn |
 | requirements/v021 | requirements | v021 | sha256:22ae7c7b87d01c4f78c38a825a22052b083a2df3d9c763f453b614e3077c5014 | withdrawn |
 | requirements/v022 | requirements | v022 | sha256:504faf231a070d09ade89d453f5d87929e67ee7489988cc76be7d869ed39c45b | approved |
-| design/v010 | design | v010 | sha256:6494297a396cb480f7a91d18cc15bbf79214cfafb0736f8ad771931a463cc79d | candidate |
+| design/v010 | design | v010 | sha256:6494297a396cb480f7a91d18cc15bbf79214cfafb0736f8ad771931a463cc79d | withdrawn |
+| design/v011 | design | v011 | sha256:b1ab638a922bb72684a09ad7c649d5f29167a75063846bec10b0eda522a9dd18 | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -705,3 +706,4 @@ Coverage: requirements v022 sha256:504faf231a070d09ade89d453f5d87929e67ee7489988
 | 2026-12-11T14:07:33Z | options-review | designing | system-designer | all gate-3 decisions decided by komy, DEC-039 Option A no backup |
 | 2026-12-11T14:07:40Z | designing | design-review | architecture-reviewer | design v010 frozen sha256:6494297a396cb480f7a91d18cc15bbf79214cfafb0736f8ad771931a463cc79d for the reworked planner |
 | 2026-12-11T14:13:47Z | design-review | design-rework | system-designer | review design-010 CHANGES_REQUESTED on v010: F-053 to F-056 medium, F-057 to F-062 low |
+| 2026-12-11T14:30:49Z | design-rework | design-review | architecture-reviewer | design v011 frozen sha256:b1ab638a922bb72684a09ad7c649d5f29167a75063846bec10b0eda522a9dd18 after review 010 rework |

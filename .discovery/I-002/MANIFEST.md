@@ -352,7 +352,7 @@ Current-handoff: v032
 | DEC-003 | 3 | data-owner | decided | sha256:d800f3c1a0bd80cd340e7382d2d4d660966d0d98c15e5941d565e9816a8fbf77 | none |
 | DEC-004 | 3 | architect | superseded | sha256:d2e6a6e777d5e2b71dd7cc5e6949908390052edf911c079454350a30b4921c23 | DEC-012 |
 | DEC-005 | 3 | sponsor | superseded | sha256:477d204a2696df066d550502c5a54f94a4d936e754796ab9202edc9c0656ff7f | DEC-013 |
-| DEC-006 | 3 | product-owner | decided | sha256:31195edbb16f40ad91fa6fb1100c91b18a7a3369922be4e5647c26a44503ad12 | none |
+| DEC-006 | 3 | product-owner | superseded | sha256:31195edbb16f40ad91fa6fb1100c91b18a7a3369922be4e5647c26a44503ad12 | DEC-023 |
 | DEC-007 | 3 | risk-owner | decided | sha256:392a8c8ead8c64ead2e2956c8f0a4f819395008701cc06a82fb69eaf4d8a7179 | none |
 | DEC-008 | 3 | data-owner | decided | sha256:8c1825fdf7202538113722a34814b7035248fc0be8b190de7a726929d20e624e | none |
 | DEC-009 | 3 | data-owner | superseded | sha256:aa69662c449b96fe7ab2808a0719468c74cfdf666e25591c194992f1776da793 | DEC-014 |
@@ -364,18 +364,22 @@ Current-handoff: v032
 | DEC-015 | 4 | data-owner | decided | sha256:6f0153dcae5b5deb30eea43e0f6b2e3daf8b8e711cb2710327cfd7fb93108556 | none |
 | DEC-016 | 4 | sponsor | decided | sha256:febc9ed57b02647fab5bba3e7b0f09a4cadae78ac7677221d1028586c4cae239 | none |
 | DEC-017 | 3 | sponsor | decided | sha256:27beea130e9f6a0ccf5c84588a4b5a7d1ebe3f24060865973be784a322d1038d | none |
-| DEC-018 | 3 | architect | decided | sha256:9b0df7f9d74456e01c4cb71aaf157e3a617d88ac04d4524c1f89f1afa4c1afc1 | none |
+| DEC-018 | 3 | architect | superseded | sha256:9b0df7f9d74456e01c4cb71aaf157e3a617d88ac04d4524c1f89f1afa4c1afc1 | DEC-026 |
 | DEC-019 | 3 | product-owner | proposed | sha256:e3e78fcf0eb2cb43943b4692297140e2ce6fe17490b8d9b60f051795f5d6b199 | none |
 | DEC-020 | 3 | sponsor | proposed | sha256:f8544c353dea2f6257ce9921c43a21b4f655b60d5eeb6865f92a070b69be0691 | none |
 | DEC-021 | 3 | data-owner | proposed | sha256:0a0c9f20c82e872c639414b0a25457c9db515180e637031784b871a3d6fc9853 | none |
-| DEC-022 | 3 | architect | proposed | sha256:6a9cad06ae0626f0201c85d8944f49cd8e57888636c5db4e99fb001fe8e0b1ed | none |
-| DEC-023 | 3 | product-owner | proposed | sha256:9da5b17e4d7db1a61fe09fe8fcafb793c58c369f2a0bd3d8c314404c3414f151 | none |
-| DEC-024 | 3 | architect | proposed | sha256:a3f709b9a7c41855c94b1a9726a8a25dda2b02094a47602d6524d61a01d80f24 | none |
-| DEC-025 | 3 | architect | proposed | sha256:85b2ee30980063beb05ac1e5c2a56d9bbc40b86ead8ce9dbcb109a6bec69dbab | none |
-| DEC-026 | 3 | architect | proposed | sha256:f8af79c19677632776f49d5e0988375a7f6d138bbfd03026db9d4e5cdec4f11c | none |
-| DEC-027 | 3 | architect | proposed | sha256:5da453e52113172249697148e9762f9188d464c82e2d3adabb5209f3580159f0 | none |
-| DEC-028 | 3 | architect | proposed | sha256:cfcd41857405f1bdd4f6e3482dc8b5ed7711f564fd35017ebc5f0a8c6cced4f9 | none |
+| DEC-022 | 3 | architect | decided | sha256:6a9cad06ae0626f0201c85d8944f49cd8e57888636c5db4e99fb001fe8e0b1ed | none |
+| DEC-023 | 3 | product-owner | superseded | sha256:9da5b17e4d7db1a61fe09fe8fcafb793c58c369f2a0bd3d8c314404c3414f151 | DEC-030 |
+| DEC-024 | 3 | architect | decided | sha256:a3f709b9a7c41855c94b1a9726a8a25dda2b02094a47602d6524d61a01d80f24 | none |
+| DEC-025 | 3 | architect | decided | sha256:85b2ee30980063beb05ac1e5c2a56d9bbc40b86ead8ce9dbcb109a6bec69dbab | none |
+| DEC-026 | 3 | architect | superseded | sha256:f8af79c19677632776f49d5e0988375a7f6d138bbfd03026db9d4e5cdec4f11c | DEC-031 |
+| DEC-027 | 3 | architect | superseded | sha256:5da453e52113172249697148e9762f9188d464c82e2d3adabb5209f3580159f0 | DEC-032 |
+| DEC-028 | 3 | architect | superseded | sha256:cfcd41857405f1bdd4f6e3482dc8b5ed7711f564fd35017ebc5f0a8c6cced4f9 | DEC-033 |
 | DEC-029 | 3 | data-owner | proposed | sha256:3fefec30d1276bbb56a647a1e163d651bb01a91e5d8dcd1809c85495f729d1af | none |
+| DEC-030 | 3 | product-owner | decided | sha256:787cbf6c45d145e9e6094c94a9f2e69cad6cf150c3327b2f81ab667c6937a047 | none |
+| DEC-031 | 3 | architect | decided | sha256:e8f4684b78f9ff1081177e92afe59962acd0e14531201e03cd96ce1e2d9de6fe | none |
+| DEC-032 | 3 | architect | decided | sha256:ded8700ad8b14eb4f21b046f857ac40052e0528d8261033cb0f4d9b1dfca6178 | none |
+| DEC-033 | 3 | architect | decided | sha256:53bf6a6d692f6a67222e85b1d06c5a9fb732c939125bee6d3dee7c240b259967 | none |
 
 ## Risks
 | ID | Acceptance-owner | State | Human | Wording | Receipt | Risk-digest |

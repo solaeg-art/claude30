@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: delivery-approval
-Current-owner: human:komy (product-owner)
+Status: slicing
+Current-owner: delivery-slicer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: delivery v007 frozen sha256:4e54f359c74b9a30a58cc2912a466a83d756baff9d7b086c8186c2258d271e1d, trace clean for the map → next: human:komy (product-owner)
+Latest-handoff: delivery v007 approved by komy (product-owner,delivery-rep) against sha256:4e54f359c74b9a30a58cc2912a466a83d756baff9d7b086c8186c2258d271e1d; draft the Now-slice handoff packet → next: delivery-slicer
 
 ## Profile
 Profile: sensitive
@@ -55,7 +55,7 @@ Agent-toolkit-commit: 2db06e7f2ed25721f86de3aa95561f166d9c67c8
 ## Baselines
 Current-requirements: v026
 Current-design: v014
-Current-delivery: v006
+Current-delivery: v007
 Current-handoff: v032
 
 | Key | Type | Version | Hash | State |
@@ -138,7 +138,7 @@ Current-handoff: v032
 | requirements/v026 | requirements | v026 | sha256:18ebe37a26c54b3a94bb2d859ed63db6f924f6ca21620acf99e66bd90a15478c | approved |
 | design/v013 | design | v013 | sha256:4bcf0b54d6d6ba56df4141169aa77fbd0003c324599de81ad0c5fe104501a486 | withdrawn |
 | design/v014 | design | v014 | sha256:5c5f139a85cadd4d4fc075a974ec4ef93c844f88c9538d55ae8df5a7559e2923 | approved |
-| delivery/v007 | delivery | v007 | sha256:4e54f359c74b9a30a58cc2912a466a83d756baff9d7b086c8186c2258d271e1d | candidate |
+| delivery/v007 | delivery | v007 | sha256:4e54f359c74b9a30a58cc2912a466a83d756baff9d7b086c8186c2258d271e1d | approved |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -179,6 +179,7 @@ Current-handoff: v032
 | requirements/v025 | sha256:a7949f3b085e50c90341bfcee1a9cb0fd70f5c0de887cc0be408367abaacb18e | komy | product-owner | 2026-12-11T15:34:37Z | Approve (Recommended): planner requirements v025 with the 7-day releases, pause-press, held-result and dip wording changes and the readings | user-turn:2026-12-11/Approve v25: Approve (Recommended) | product-owner: v025 becomes the fixed basis for the design, residual risk carried by the accepted risks including RISK-006 and RISK-020 as reworded, reversible until design and handoff approval, a later change reopens Gate 2 |
 | requirements/v026 | sha256:18ebe37a26c54b3a94bb2d859ed63db6f924f6ca21620acf99e66bd90a15478c | komy | product-owner | 2026-12-11T17:28:08Z | Approve (Recommended): planner requirements v026 with the confirm-again-after-remake rule | user-turn:2026-12-11/Approve v26: Approve (Recommended) | product-owner: v026 becomes the fixed basis for the design, residual risk carried by the accepted risks, reversible until design and handoff approval, a later change reopens Gate 2 |
 | design/v014 | sha256:5c5f139a85cadd4d4fc075a974ec4ef93c844f88c9538d55ae8df5a7559e2923 | komy | architect,risk-owner,data-owner | 2026-12-11T17:43:31Z | Approve (Recommended): planner design v014 as summarised | user-turn:2026-12-11/Design: Approve (Recommended) | architect: design v014 becomes the fixed basis for slicing and building, reversible until handoff approval, a later design change reopens Gate 4. risk-owner: the 24 listed risks are accepted with their written treatments. data-owner: farmer data handling as designed, OpenAI receives house sizes, bird type and numbers, part names and county for at most 1 month before its privacy steps. |
+| delivery/v007 | sha256:4e54f359c74b9a30a58cc2912a466a83d756baff9d7b086c8186c2258d271e1d | komy | product-owner,delivery-rep | 2026-12-11T17:56:10Z | Approve, doable (Recommended): delivery map v007 with SLICE-009 Now | user-turn:2026-12-11/Plan: Approve, doable (Recommended) | product-owner: SLICE-009 is the Now slice and SLICE-010 to SLICE-016 follow in the stated order, reversible until the handoff is approved. delivery-rep: komy confirms the plan is doable, approving each step and doing the guided sittings, with code joining main after the I-001 day-8 sitting. |
 
 ## Questions
 | ID | Class | Gate | Question | Answer-owner | Resolution-owner | Due | State | Answer | Receipt |
@@ -357,6 +358,7 @@ Current-handoff: v032
 | Q-172 | blocking | 2 | Apply the same 7-day release to the Claude step 2 set-aside so revisits cannot hold the KES 25,000 cap? | sponsor | business-analyst | requirements approval | answered | Yes, same 7 days (Recommended): an unconfirmed plan's Claude step 2 set-aside is released 7 days after the plan's start, like the picture money | komy; user-turn:2026-12-11/Claude money: Yes, same 7 days (Recommended) |
 | Q-173 | blocking | 2 | Review F-083: does a held step 1 result (farmer cannot press Confirm during a harm pause) lose its set-asides at day 7? | sponsor | business-analyst | requirements approval | answered | Keep their money (Recommended): a held step 1 result keeps both set-asides until the harm pause ends plus 7 days | komy; user-turn:2026-12-11/Held farmer: Keep their money (Recommended) |
 | Q-174 | blocking | 4 | Design review F-069: a Confirm kept during a harm pause, when the farmer's step 1 used a table version komy's finding names and must be remade, does the Confirm carry over the remake or must the farmer confirm again? | product-owner | system-designer | before design approval | answered | Confirm again (Recommended): remake step 1 first, the farmer sees the corrected figures and confirms again, the kept money stays reserved for 7 days after the pause ends then is released if not confirmed | komy; user-turn:2026-12-11/Kept Confirm: Confirm again (Recommended) |
+| Q-175 | non-blocking | 5 | Delivery v007 questions: slice order, joining code during the I-001 test week, when to set up paid test accounts, restore-guide design addition and the not-already-withdrawn tidy-up | product-owner | delivery-slicer | delivery approval | answered | Plan: Approve, doable (Recommended), drawing sample starts SLICE-010. Joining code: Join after day 8 (Recommended). Accounts: Just before needed (Recommended). Housekeeping: Yes to both (Recommended), small design addition for the restore guide before the SLICE-011 packet and the not-already-withdrawn tidy-up with an extra VER-220 test in SLICE-014 | komy; user-turn:2026-12-11/Plan: Approve, doable (Recommended). Joining code: Join after day 8. Accounts: Just before needed. Housekeeping: Yes to both |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |
@@ -461,7 +463,7 @@ Current-handoff: v032
 | RISK-226 | risk-owner | accepted | komy | Accept all (Recommended): design risks RISK-201 to RISK-226 as written in design v014 plus RISK-016 and RISK-017 | user-turn:2026-12-11/Risks: Accept all (Recommended) design v014 | sha256:2fc0e5af98ade5659bdcfaa5aec8cad59c13d2dd2534e74714a09388742ae7da |
 
 ## Coverage
-Coverage: design v014 sha256:5c5f139a85cadd4d4fc075a974ec4ef93c844f88c9538d55ae8df5a7559e2923: stage=design nodes=205 outcomes=1 requirements=98 verified=98 sliced=0 tasks=0
+Coverage: delivery v007 sha256:4e54f359c74b9a30a58cc2912a466a83d756baff9d7b086c8186c2258d271e1d: stage=delivery nodes=213 outcomes=1 requirements=98 verified=98 sliced=98 tasks=0
 
 ## Invalidations
 | When | From-gate | Impact | Invalidated | Reason | Human | Receipt |
@@ -766,3 +768,4 @@ Coverage: design v014 sha256:5c5f139a85cadd4d4fc075a974ec4ef93c844f88c9538d55ae8
 | 2026-12-11T17:43:31Z | design-approval | design-approved | delivery-slicer | design v014 approved by komy (architect,risk-owner,data-owner) against sha256:5c5f139a85cadd4d4fc075a974ec4ef93c844f88c9538d55ae8df5a7559e2923 |
 | 2026-12-11T17:55:03Z | design-approved | slicing | delivery-slicer | design v014 approved, delivery map candidate rewritten |
 | 2026-12-11T17:55:08Z | slicing | delivery-approval | human:komy (product-owner) | delivery v007 frozen sha256:4e54f359c74b9a30a58cc2912a466a83d756baff9d7b086c8186c2258d271e1d, trace clean for the map |
+| 2026-12-11T17:56:11Z | delivery-approval | slicing | delivery-slicer | delivery v007 approved by komy (product-owner,delivery-rep) against sha256:4e54f359c74b9a30a58cc2912a466a83d756baff9d7b086c8186c2258d271e1d; draft the Now-slice handoff packet |

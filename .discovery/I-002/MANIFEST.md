@@ -333,6 +333,10 @@ Current-handoff: v032
 | Q-161 | blocking | 2 | PQ-161: How are improved kienyeji treated over the 3-year money view when no source gives laying length or old-hen price? | product-owner | business-analyst | requirements approval | answered | Like layers, marked low (Recommended): kienyeji use the layer cycle figures, marked low confidence, until a better source is found | komy; user-turn:2026-12-11/Kienyeji: Like layers, marked low (Recommended) |
 | Q-162 | blocking | 2 | PQ-162 (review F-079): When does setup money count as come back when the running total dips during rearing gaps? | product-owner | business-analyst | requirements approval | answered | When it stays back (Recommended): payback is the month from which the money stays at or above the setup cost through month 36, if it comes back and then dips the plan says so plainly | komy; user-turn:2026-12-11/Payback: When it stays back (Recommended) |
 | Q-163 | blocking | 2 | PQ-163 (review F-079): Does the plan tell the farmer about the money needed to restock at about month 18? | product-owner | business-analyst | requirements approval | answered | Yes, show restock money (Recommended): a clear line At about month X you will need about KES A-B for new chicks and feed, shown as a range, not counted in the enough check | komy; user-turn:2026-12-11/Restock: Yes, show restock money (Recommended) |
+| Q-164 | non-blocking | 4 | PQ-164: Birds bought ready to lay, when do their eggs start counting? | product-owner | system-designer | before approving the real tables | answered | From arrival (Recommended): eggs from bought ready-to-lay birds count from the day they arrive, as in the approved example | komy; user-turn:2026-12-11/Ready-to-lay: From arrival (Recommended) |
+| Q-165 | non-blocking | 4 | PQ-165: Name the dipping case in the dip sentence and put back-to-stay months first, and make the restock line a deadline (By about month X counted from when your first birds arrive)? | product-owner | system-designer | with the wording list | answered | Yes to both (Recommended): name the dipping case and put back-to-stay months first, and the restock line reads By about month X (counted from when your first birds arrive) you will need about KES A to B | komy; user-turn:2026-12-11/Wording: Yes to both (Recommended) |
+| Q-166 | non-blocking | 4 | PQ-166: How many farmers and which languages in the pre-launch read-through? | product-owner | system-designer | before launch | answered | 5+, both languages (Recommended): at least 5 farmers, at least 2 in Swahili and 2 in English, language recorded, most understood means more than half overall with at least one in each language | komy; user-turn:2026-12-11/Read-through: 5+, both languages (Recommended) |
+| Q-167 | non-blocking | 4 | PQ-167: Which language for labels inside AI pictures? | product-owner | system-designer | before the picture slice | answered | Farmer's language (Recommended): labels in English or Swahili, switching to English if SPIKE-012 finds Swahili labels misspelled in more than 1 picture in 5 | komy; user-turn:2026-12-11/Pic labels: Farmer's language (Recommended) |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |
@@ -365,9 +369,9 @@ Current-handoff: v032
 | DEC-016 | 4 | sponsor | decided | sha256:febc9ed57b02647fab5bba3e7b0f09a4cadae78ac7677221d1028586c4cae239 | none |
 | DEC-017 | 3 | sponsor | decided | sha256:27beea130e9f6a0ccf5c84588a4b5a7d1ebe3f24060865973be784a322d1038d | none |
 | DEC-018 | 3 | architect | superseded | sha256:9b0df7f9d74456e01c4cb71aaf157e3a617d88ac04d4524c1f89f1afa4c1afc1 | DEC-026 |
-| DEC-019 | 3 | product-owner | decided | sha256:e3e78fcf0eb2cb43943b4692297140e2ce6fe17490b8d9b60f051795f5d6b199 | none |
+| DEC-019 | 3 | product-owner | superseded | sha256:e3e78fcf0eb2cb43943b4692297140e2ce6fe17490b8d9b60f051795f5d6b199 | DEC-035 |
 | DEC-020 | 3 | sponsor | decided | sha256:f8544c353dea2f6257ce9921c43a21b4f655b60d5eeb6865f92a070b69be0691 | none |
-| DEC-021 | 3 | data-owner | decided | sha256:0a0c9f20c82e872c639414b0a25457c9db515180e637031784b871a3d6fc9853 | none |
+| DEC-021 | 3 | data-owner | superseded | sha256:0a0c9f20c82e872c639414b0a25457c9db515180e637031784b871a3d6fc9853 | DEC-036 |
 | DEC-022 | 3 | architect | decided | sha256:6a9cad06ae0626f0201c85d8944f49cd8e57888636c5db4e99fb001fe8e0b1ed | none |
 | DEC-023 | 3 | product-owner | superseded | sha256:9da5b17e4d7db1a61fe09fe8fcafb793c58c369f2a0bd3d8c314404c3414f151 | DEC-030 |
 | DEC-024 | 3 | architect | decided | sha256:a3f709b9a7c41855c94b1a9726a8a25dda2b02094a47602d6524d61a01d80f24 | none |
@@ -376,11 +380,15 @@ Current-handoff: v032
 | DEC-027 | 3 | architect | superseded | sha256:5da453e52113172249697148e9762f9188d464c82e2d3adabb5209f3580159f0 | DEC-032 |
 | DEC-028 | 3 | architect | superseded | sha256:cfcd41857405f1bdd4f6e3482dc8b5ed7711f564fd35017ebc5f0a8c6cced4f9 | DEC-033 |
 | DEC-029 | 3 | data-owner | superseded | sha256:3fefec30d1276bbb56a647a1e163d651bb01a91e5d8dcd1809c85495f729d1af | DEC-034 |
-| DEC-030 | 3 | product-owner | decided | sha256:787cbf6c45d145e9e6094c94a9f2e69cad6cf150c3327b2f81ab667c6937a047 | none |
+| DEC-030 | 3 | product-owner | superseded | sha256:787cbf6c45d145e9e6094c94a9f2e69cad6cf150c3327b2f81ab667c6937a047 | DEC-037 |
 | DEC-031 | 3 | architect | decided | sha256:e8f4684b78f9ff1081177e92afe59962acd0e14531201e03cd96ce1e2d9de6fe | none |
 | DEC-032 | 3 | architect | decided | sha256:ded8700ad8b14eb4f21b046f857ac40052e0528d8261033cb0f4d9b1dfca6178 | none |
 | DEC-033 | 3 | architect | decided | sha256:53bf6a6d692f6a67222e85b1d06c5a9fb732c939125bee6d3dee7c240b259967 | none |
-| DEC-034 | 3 | data-owner | decided | sha256:7c70042ae87f15a37b6c2b919bb055479bcf98f6a00e75d071480e0e5b9443db | none |
+| DEC-034 | 3 | data-owner | superseded | sha256:7c70042ae87f15a37b6c2b919bb055479bcf98f6a00e75d071480e0e5b9443db | DEC-038 |
+| DEC-035 | 3 | product-owner | decided | sha256:f1ae968e213e4816497665708296c47b90afdc756df06d8732d2602c938e9f80 | none |
+| DEC-036 | 3 | data-owner | decided | sha256:7eb6a2d020cda972aa0d69c8b4a064c64dec5fdc753842a3322a9ab750ae4627 | none |
+| DEC-037 | 3 | product-owner | decided | sha256:5de45a0302a5bf6dde8ed953eaa1607d6ecafcc75dd503cb1447281580e648e8 | none |
+| DEC-038 | 3 | data-owner | decided | sha256:82a5306d0a6f988398dcc8d8035cbdf535e604a4f2e1747f79109f60e7aeb754 | none |
 
 ## Risks
 | ID | Acceptance-owner | State | Human | Wording | Receipt | Risk-digest |

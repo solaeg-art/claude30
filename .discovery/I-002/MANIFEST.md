@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: requirements-review
-Current-owner: independent-challenger
+Status: requirements-rework
+Current-owner: business-analyst
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: requirements v024 frozen sha256:b40f7b8ca0f8a87d0087c76987e6baa4293929e6e9f2105f9c76758ebb0fa348 after review 022 rework, Q-171 and Q-172 written in → next: independent-challenger
+Latest-handoff: review requirements-023 CHANGES_REQUESTED on v024: F-083 medium (held step 1 result set-aside vs 7-day release), F-084 low → next: business-analyst
 
 ## Profile
 Profile: sensitive
@@ -346,6 +346,7 @@ Current-handoff: v032
 | Q-170 | blocking | 2 | Q-169 details: do the 7 days keep counting during a harm pause, and when is room in the picture budget judged for a farmer who confirms after day 7? | sponsor | business-analyst | requirements approval | answered | Keep counting, judge at confirm (Recommended): the 7 days count from the plan's start regardless of a harm pause, and room in the picture budget is checked once when the farmer confirms | komy; user-turn:2026-12-11/7-day rule: Keep counting, judge at confirm (Recommended) |
 | Q-171 | blocking | 2 | Review F-082: when does a Confirm pressed during a harm pause count for the 7-day picture rule? | sponsor | business-analyst | requirements approval | answered | Counts when pressed (Recommended): picture money is kept from the moment the farmer pressed and the room check happens then | komy; user-turn:2026-12-11/Pause press: Counts when pressed (Recommended) |
 | Q-172 | blocking | 2 | Apply the same 7-day release to the Claude step 2 set-aside so revisits cannot hold the KES 25,000 cap? | sponsor | business-analyst | requirements approval | answered | Yes, same 7 days (Recommended): an unconfirmed plan's Claude step 2 set-aside is released 7 days after the plan's start, like the picture money | komy; user-turn:2026-12-11/Claude money: Yes, same 7 days (Recommended) |
+| Q-173 | blocking | 2 | Review F-083: does a held step 1 result (farmer cannot press Confirm during a harm pause) lose its set-asides at day 7? | sponsor | business-analyst | requirements approval | answered | Keep their money (Recommended): a held step 1 result keeps both set-asides until the harm pause ends plus 7 days | komy; user-turn:2026-12-11/Held farmer: Keep their money (Recommended) |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |
@@ -721,3 +722,4 @@ Coverage: requirements v022 sha256:504faf231a070d09ade89d453f5d87929e67ee7489988
 | 2026-12-11T15:08:23Z | requirements-rework | requirements-rework | business-analyst | gate 2 reopened by komy: widen the small reopen: Q-171 Confirm pressed during a harm pause counts when pressed for the 7-day rule (review requirements-022 F-082), and Q-172 the same 7-day release applies to the Claude step 2 set-aside (same misuse hole); invalidated: requirements/v022 design/v009 delivery/v006 handoff/v032 |
 | 2026-12-11T15:15:42Z | requirements-rework | requirements-rework | business-analyst | gate 2 reopened by komy: record the full impact of Q-172 (7-day release for the Claude step 2 set-aside): the cap requirement, its measure and its check change with BR-006; invalidated: requirements/v022 design/v009 delivery/v006 handoff/v032 |
 | 2026-12-11T15:15:54Z | requirements-rework | requirements-review | independent-challenger | requirements v024 frozen sha256:b40f7b8ca0f8a87d0087c76987e6baa4293929e6e9f2105f9c76758ebb0fa348 after review 022 rework, Q-171 and Q-172 written in |
+| 2026-12-11T15:20:55Z | requirements-review | requirements-rework | business-analyst | review requirements-023 CHANGES_REQUESTED on v024: F-083 medium (held step 1 result set-aside vs 7-day release), F-084 low |

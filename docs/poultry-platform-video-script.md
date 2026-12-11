@@ -39,3 +39,27 @@ Narration as recorded (some lines were reworded so the narrator reads them at a 
 10. Planning a new hen house? The free farm planner turns your land size, layer count, budget, water and power into a draft plan.
 11. When an answer does not fit, the planner explains exactly which one to change instead of guessing, so nothing gets built wrong.
 12. That seventy percent feed bill shrinks when neighbours buy together, and free lessons in English and Swahili help every farm grow.
+
+## Swahili version (made on 2026-12-11)
+
+- Video (2 min, 16:9, same scenes, narrator Cillian in Swahili, no subtitles): https://d2ol7oe51mr4n9.cloudfront.net/user_3KAeyB1PJoOXQ3eXLjtoWc3n1Ps/4c3c7e77-b9c3-40d5-b632-f6ea6657788a.mp4
+- Cover picture ("Nunua Pamoja, Lipa Kidogo"): https://d8j0ntlcm91z4.cloudfront.net/user_3KAeyB1PJoOXQ3eXLjtoWc3n1Ps/hf_20261211_042954_2f76070d-cb91-45c8-96ea-aeb5a3b1f74d.png
+- About 38 more credits (narration and cover only; the scenes were reused).
+- No subtitles: the speech-to-text timer could not line up Swahili words reliably, and unverified subtitles are never burned in.
+- Each take was checked to say its line (92-100% letter match with a stronger speech model); the built-in word check, tuned for English, mis-splits Swahili words and was switched off for this assembly.
+- The Swahili wording was written by the assistant and should be read by a native speaker before public use.
+
+Swahili narration as recorded:
+
+1. Chakula hula asilimia sabini ya bajeti. Kenya group buying husaidia wakulima kununua chakula pamoja kwa bei nafuu.
+2. Yote huanza na msaidizi wa karibu unayemwamini, anayekusajili kwenye jukwaa kwa namba ya simu unayotumia wewe peke yako.
+3. Unathibitisha kwa kujibu ujumbe mmoja kutoka simu hiyo, na mtu yeyote hapaswi kamwe kukuomba namba ya siri iliyomo ndani yake.
+4. Kisha unajiunga na agizo la pamoja na wakulima jirani, na bei yako inafungwa mara unapojiunga, kwa hivyo haiwezi kupanda baadaye.
+5. Ujumbe kisha unathibitisha bidhaa, bei, siku ya kufikishwa na kumbukumbu fupi, na unaweza kujitoa kabla agizo halijafungwa.
+6. Agizo likifungwa, msambazaji hupeleka chakula cha kikundi kizima kwenye agrovet moja karibu na kijiji chako kwa safari moja.
+7. Unachukua magunia yako kwenye agrovet na kumlipa msambazaji wewe mwenyewe, kwa sababu msaidizi wako hashiki pesa zako kamwe.
+8. Mzigo ukija vibaya au kuku wakiwa wagonjwa, msaidizi wako ataandika, na sisi tutafuatilia na msambazaji mara moja.
+9. Kati ya maagizo unapata hadi vidokezo vinne vya ufugaji bure kila mwezi kwa SMS, na VIDOKEZO ZIMA huvizima.
+10. Unajenga banda? Mpangaji wa bure hugeuza eneo, idadi ya kuku, bajeti, maji na umeme kuwa mpango wako.
+11. Jibu lisipofaa, mpangaji anakuambia wazi lipi hasa ubadilishe, bila kubahatisha, ili banda lako lisije likajengwa vibaya kamwe.
+12. Bili ya asilimia sabini hupungua majirani wanaponunua pamoja, na masomo ya bure kwa lugha mbili hukuza kila shamba.

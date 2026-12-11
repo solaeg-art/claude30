@@ -17,3 +17,25 @@ For everyone: farmers, helpers, suppliers and pickup agrovets. No real names, ph
 
 Facts checked against the platform's party guides (docs/guides in the platform repository). Before public use: the platform is not yet
 launched for real farmers, and the Swahili guides are still drafts awaiting approval.
+
+## Made on 2026-12-11 (Higgsfield)
+
+- Finished video (2 min, 16:9, English subtitles, narrator Cillian, 2D Illustrator style): https://d2ol7oe51mr4n9.cloudfront.net/user_3KAeyB1PJoOXQ3eXLjtoWc3n1Ps/5189fd01-4281-4176-b774-f0a24833425f.mp4
+- Cover picture ("Buy Feed Together, Pay Less"): https://d8j0ntlcm91z4.cloudfront.net/user_3KAeyB1PJoOXQ3eXLjtoWc3n1Ps/hf_20261211_033553_236b3952-7809-47ae-9ecf-54a9cc061304.png
+- About 291 Higgsfield credits used.
+- Hook figure source: feed is about 70% of poultry production cost in Kenya (The Star, 2022; KALRO brochure).
+
+Narration as recorded (some lines were reworded so the narrator reads them at a calm pace):
+
+1. Feed eats seventy percent of a poultry budget. Kenya group buying helps small farmers cut that cost by buying feed together.
+2. Everything begins with a trusted local helper, who registers you on the platform using a telephone number belonging only to you.
+3. You confirm by replying to one message from that telephone, and nobody should ever request the secret confirmation code it contains.
+4. Neighbouring farmers then join one group order together, and each price is locked immediately, so it can never increase afterwards.
+5. A text then confirms your item, price, delivery day and a short order reference, and you can still leave before the order closes.
+6. Once ordering closes, the supplier delivers the entire group's feed to one pickup agrovet near your village in a single journey.
+7. You collect your sacks at the agrovet and pay the supplier directly, because your helper never handles any of your money.
+8. If a delivery comes late, short or wrong, or your chicks arrive sick, your helper records it and the platform follows up.
+9. Between orders you also get up to four free farming tips a month by text, and replying TIPS OFF stops them anytime.
+10. Planning a new hen house? The free farm planner turns your land size, layer count, budget, water and power into a draft plan.
+11. When an answer does not fit, the planner explains exactly which one to change instead of guessing, so nothing gets built wrong.
+12. That seventy percent feed bill shrinks when neighbours buy together, and free lessons in English and Swahili help every farm grow.

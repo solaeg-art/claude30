@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: requirements-review
-Current-owner: independent-challenger
+Status: requirements-rework
+Current-owner: business-analyst
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: requirements v019 frozen sha256:283373c9b1c7198562aaa676262e4df3817988beb70fbe8922cd9e683a3704d3 after review 017 rework, no open question → next: independent-challenger
+Latest-handoff: review requirements-018 CHANGES_REQUESTED on v019: F-077 medium, F-078 low → next: business-analyst
 
 ## Profile
 Profile: sensitive
@@ -325,6 +325,7 @@ Current-handoff: v032
 | Q-157 | non-blocking | 2 | PQ-157: Does the 3-month privacy limit count from launch or from the first real sending, whichever comes first? | data-owner | business-analyst | design approval | answered | Whichever comes first (Recommended): launch or first real sending, whichever is earlier | komy; user-turn:2026-12-11/Count from: Whichever comes first (Recommended) |
 | Q-158 | non-blocking | 2 | PQ-158: If farmers in the read-through misread the plans, what happens? | product-owner | business-analyst | design approval | answered | Fix and re-test (Recommended): change the wording and show it to farmers again before launch | komy; user-turn:2026-12-11/Misread: Fix and re-test (Recommended) |
 | Q-159 | blocking | 2 | PQ-159 (review F-068): Does the lawyer-checked cross-border exception step count as done only if the lawyer's written check finds it adequate? | data-owner | business-analyst | requirements approval | answered | Only if lawyer finds it OK (Recommended): the step counts only if the lawyer's written check finds it adequate, otherwise AI pictures stay stopped after the 3-month limit | komy; user-turn:2026-12-11/Lawyer check: Only if lawyer finds it OK (Recommended) |
+| Q-160 | blocking | 2 | PQ-160 (review F-077): Over the 3-year money view, what happens to layers when they stop laying? | product-owner | business-analyst | requirements approval | answered | Sell spent hens, new flock (Recommended): at about 18 months spent hens are sold with income counted and a new flock is reared, about 5 months with no eggs, new chick and feed costs counted | komy; user-turn:2026-12-11/Layer cycle: Sell spent hens, new flock (Recommended) |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |
@@ -652,3 +653,4 @@ Coverage: handoff v032 sha256:97a233d54f506b7dc4e20307ddecd02f4dcaba1d611fbabed1
 | 2026-12-11T10:38:51Z | requirements-rework | requirements-review | independent-challenger | requirements v018 frozen sha256:0e4aa49f19fad11fd8117aaf61ed100e950fb3bca4317da1cdd23dca697e13b3 after review 016 rework, no open question |
 | 2026-12-11T10:41:57Z | requirements-review | requirements-rework | business-analyst | review requirements-017 CHANGES_REQUESTED on v018: F-073 medium, F-074 to F-076 low |
 | 2026-12-11T10:46:31Z | requirements-rework | requirements-review | independent-challenger | requirements v019 frozen sha256:283373c9b1c7198562aaa676262e4df3817988beb70fbe8922cd9e683a3704d3 after review 017 rework, no open question |
+| 2026-12-11T10:49:32Z | requirements-review | requirements-rework | business-analyst | review requirements-018 CHANGES_REQUESTED on v019: F-077 medium, F-078 low |

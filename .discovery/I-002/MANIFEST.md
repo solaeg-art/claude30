@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: design-review
-Current-owner: architecture-reviewer
+Status: design-rework
+Current-owner: system-designer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: design v013 frozen sha256:4bcf0b54d6d6ba56df4141169aa77fbd0003c324599de81ad0c5fe104501a486 for requirements v026 and DEC-041 → next: architecture-reviewer
+Latest-handoff: review design-013 CHANGES_REQUESTED on v013: F-071 low (scope of the finding step) → next: system-designer
 
 ## Profile
 Profile: sensitive
@@ -747,3 +747,4 @@ Coverage: requirements v026 sha256:18ebe37a26c54b3a94bb2d859ed63db6f924f6ca21620
 | 2026-12-11T17:31:05Z | requirements-approved | options-review | human:komy (sponsor) | requirements v026 approved, DEC-041 corrected reissue of DEC-040 proposed for komy |
 | 2026-12-11T17:31:40Z | options-review | designing | system-designer | DEC-041 decided by komy, all gate-3 decisions decided |
 | 2026-12-11T17:31:51Z | designing | design-review | architecture-reviewer | design v013 frozen sha256:4bcf0b54d6d6ba56df4141169aa77fbd0003c324599de81ad0c5fe104501a486 for requirements v026 and DEC-041 |
+| 2026-12-11T17:35:31Z | design-review | design-rework | system-designer | review design-013 CHANGES_REQUESTED on v013: F-071 low (scope of the finding step) |

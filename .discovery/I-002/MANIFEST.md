@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: design-rework
-Current-owner: system-designer
+Status: requirements-rework
+Current-owner: business-analyst
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: review design-012 CHANGES_REQUESTED on v012: F-069 medium (kept Confirm vs remade step 1 after a harm pause), F-070 low → next: system-designer
+Latest-handoff: gate 2 reopened by komy: small reopen for Q-174: a Confirm kept during a harm pause is withdrawn when komy's finding names a table version its step 1 used, the step 1 is remade first, the farmer confirms again, and the kept money is released 7 days after the pause ends if he has not (design review design-012 F-069); invalidated: requirements/v025 design/v009 delivery/v006 handoff/v032 → next: business-analyst
 
 ## Profile
 Profile: sensitive
@@ -133,8 +133,8 @@ Current-handoff: v032
 | design/v011 | design | v011 | sha256:b1ab638a922bb72684a09ad7c649d5f29167a75063846bec10b0eda522a9dd18 | withdrawn |
 | requirements/v023 | requirements | v023 | sha256:3e1b896e36f526bb384beb4b1dd44cc35437a508f372278355e9fb15ea5aeed9 | withdrawn |
 | requirements/v024 | requirements | v024 | sha256:b40f7b8ca0f8a87d0087c76987e6baa4293929e6e9f2105f9c76758ebb0fa348 | withdrawn |
-| requirements/v025 | requirements | v025 | sha256:a7949f3b085e50c90341bfcee1a9cb0fd70f5c0de887cc0be408367abaacb18e | approved |
-| design/v012 | design | v012 | sha256:dc5a3d34873edaadee7c9de5fa1bbe4c415ad6436e5f2d3f2bb1bcee566bf54b | candidate |
+| requirements/v025 | requirements | v025 | sha256:a7949f3b085e50c90341bfcee1a9cb0fd70f5c0de887cc0be408367abaacb18e | invalidated |
+| design/v012 | design | v012 | sha256:dc5a3d34873edaadee7c9de5fa1bbe4c415ad6436e5f2d3f2bb1bcee566bf54b | withdrawn |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -469,6 +469,7 @@ Coverage: requirements v025 sha256:a7949f3b085e50c90341bfcee1a9cb0fd70f5c0de887c
 | 2026-12-11T14:55:20Z | 2 | BR-010,BR-011,FR-003,FR-023,FR-025,NFR-006,NFR-007,VER-002,VER-005,VER-032,VER-037,RISK-020 | requirements/v022 design/v009 delivery/v006 handoff/v032 | small reopen for Q-169 (release unconfirmed plans picture money after 7 days from plan start, counting through harm pauses, room judged at confirm, closes the design-011 F-063 misuse hole) and Q-165(a) (name the dipping case and put back-to-stay months first, deferred by Q-168) | komy | user-turn:2026-12-11/Reopen now: Yes, reopen now (Recommended) |
 | 2026-12-11T15:08:23Z | 2 | BR-006,RISK-006,FR-014,VER-024 | requirements/v022 design/v009 delivery/v006 handoff/v032 | widen the small reopen: Q-171 Confirm pressed during a harm pause counts when pressed for the 7-day rule (review requirements-022 F-082), and Q-172 the same 7-day release applies to the Claude step 2 set-aside (same misuse hole) | komy | user-turn:2026-12-11/Claude money: Yes, same 7 days (Recommended) |
 | 2026-12-11T15:15:42Z | 2 | FR-008,NFR-005,VER-008 | requirements/v022 design/v009 delivery/v006 handoff/v032 | record the full impact of Q-172 (7-day release for the Claude step 2 set-aside): the cap requirement, its measure and its check change with BR-006 | komy | user-turn:2026-12-11/Claude money: Yes, same 7 days (Recommended) |
+| 2026-12-11T17:17:26Z | 2 | FR-014,FR-025,FR-008,BR-006,BR-011,NFR-005,NFR-007,VER-024,VER-008,VER-037 | requirements/v025 design/v009 delivery/v006 handoff/v032 | small reopen for Q-174: a Confirm kept during a harm pause is withdrawn when komy's finding names a table version its step 1 used, the step 1 is remade first, the farmer confirms again, and the kept money is released 7 days after the pause ends if he has not (design review design-012 F-069) | komy | user-turn:2026-12-11/Reopen: Yes, reopen (Recommended) |
 
 ## Execution handoff receipts
 | When | Key | Hash | Event | Detail |
@@ -735,3 +736,4 @@ Coverage: requirements v025 sha256:a7949f3b085e50c90341bfcee1a9cb0fd70f5c0de887c
 | 2026-12-11T17:01:00Z | options-review | designing | system-designer | DEC-040 decided by komy (Option C, KES 10,000), all gate-3 decisions decided |
 | 2026-12-11T17:03:25Z | designing | design-review | architecture-reviewer | design v012 frozen sha256:dc5a3d34873edaadee7c9de5fa1bbe4c415ad6436e5f2d3f2bb1bcee566bf54b for requirements v025 and DEC-040 |
 | 2026-12-11T17:12:52Z | design-review | design-rework | system-designer | review design-012 CHANGES_REQUESTED on v012: F-069 medium (kept Confirm vs remade step 1 after a harm pause), F-070 low |
+| 2026-12-11T17:17:26Z | design-rework | requirements-rework | business-analyst | gate 2 reopened by komy: small reopen for Q-174: a Confirm kept during a harm pause is withdrawn when komy's finding names a table version its step 1 used, the step 1 is remade first, the farmer confirms again, and the kept money is released 7 days after the pause ends if he has not (design review design-012 F-069); invalidated: requirements/v025 design/v009 delivery/v006 handoff/v032 |

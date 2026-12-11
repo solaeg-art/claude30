@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: requirements-review
-Current-owner: independent-challenger
+Status: requirements-approved
+Current-owner: system-designer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: requirements v026 frozen sha256:18ebe37a26c54b3a94bb2d859ed63db6f924f6ca21620acf99e66bd90a15478c, small reopen for Q-174 → next: independent-challenger
+Latest-handoff: requirements v026 approved by komy (product-owner) against sha256:18ebe37a26c54b3a94bb2d859ed63db6f924f6ca21620acf99e66bd90a15478c → next: system-designer
 
 ## Profile
 Profile: sensitive
@@ -53,7 +53,7 @@ Agent-toolkit-commit: 2db06e7f2ed25721f86de3aa95561f166d9c67c8
 | --- | --- | --- | --- |
 
 ## Baselines
-Current-requirements: v025
+Current-requirements: v026
 Current-design: v009
 Current-delivery: v006
 Current-handoff: v032
@@ -135,7 +135,7 @@ Current-handoff: v032
 | requirements/v024 | requirements | v024 | sha256:b40f7b8ca0f8a87d0087c76987e6baa4293929e6e9f2105f9c76758ebb0fa348 | withdrawn |
 | requirements/v025 | requirements | v025 | sha256:a7949f3b085e50c90341bfcee1a9cb0fd70f5c0de887cc0be408367abaacb18e | invalidated |
 | design/v012 | design | v012 | sha256:dc5a3d34873edaadee7c9de5fa1bbe4c415ad6436e5f2d3f2bb1bcee566bf54b | withdrawn |
-| requirements/v026 | requirements | v026 | sha256:18ebe37a26c54b3a94bb2d859ed63db6f924f6ca21620acf99e66bd90a15478c | candidate |
+| requirements/v026 | requirements | v026 | sha256:18ebe37a26c54b3a94bb2d859ed63db6f924f6ca21620acf99e66bd90a15478c | approved |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -174,6 +174,7 @@ Current-handoff: v032
 | handoff/v032 | sha256:97a233d54f506b7dc4e20307ddecd02f4dcaba1d611fbabed15ce32be836e6a2 | komy | product-owner,risk-owner,data-owner | 2026-12-10T15:16:21Z | Approve (Recommended) | user-turn:2026-12-10-approve-i002-v032 | product-owner: TASK-016 deploys 1756d3c (TASK-015 and the T-032 wording) on the hosted copy and checks it, the I-001 window restarts after the deploy. risk-owner: readiness-029 F-094 to F-096 carried to the TASK-016 guide, the planner stays on with no end date. data-owner: made-up values only, visitor activity recorded separately and never a failure |
 | requirements/v022 | sha256:504faf231a070d09ade89d453f5d87929e67ee7489988cc76be7d869ed39c45b | komy | product-owner | 2026-12-11T11:51:20Z | Approve (Recommended): planner requirements v022 as summarised, including the analyst readings | user-turn:2026-12-11/Approve: Approve (Recommended) | product-owner: the reworked planner requirements become the fixed basis for design, residual risk is carried by the 20 accepted risks including RISK-017, everything stays reversible until design and handoff are approved, a later change to any requirement reopens Gate 2 and invalidates design and later work |
 | requirements/v025 | sha256:a7949f3b085e50c90341bfcee1a9cb0fd70f5c0de887cc0be408367abaacb18e | komy | product-owner | 2026-12-11T15:34:37Z | Approve (Recommended): planner requirements v025 with the 7-day releases, pause-press, held-result and dip wording changes and the readings | user-turn:2026-12-11/Approve v25: Approve (Recommended) | product-owner: v025 becomes the fixed basis for the design, residual risk carried by the accepted risks including RISK-006 and RISK-020 as reworded, reversible until design and handoff approval, a later change reopens Gate 2 |
+| requirements/v026 | sha256:18ebe37a26c54b3a94bb2d859ed63db6f924f6ca21620acf99e66bd90a15478c | komy | product-owner | 2026-12-11T17:28:08Z | Approve (Recommended): planner requirements v026 with the confirm-again-after-remake rule | user-turn:2026-12-11/Approve v26: Approve (Recommended) | product-owner: v026 becomes the fixed basis for the design, residual risk carried by the accepted risks, reversible until design and handoff approval, a later change reopens Gate 2 |
 
 ## Questions
 | ID | Class | Gate | Question | Answer-owner | Resolution-owner | Due | State | Answer | Receipt |
@@ -445,7 +446,7 @@ Current-handoff: v032
 | RISK-020 | risk-owner | accepted | komy | Accept both (Recommended): RISK-006 and RISK-020 as written in requirements v025 | user-turn:2026-12-11/Risks: Accept both (Recommended) | sha256:0e51e8e520c56aa0d120b408c6fe5f30865a7a915f95bec60230e6b3544dbfda |
 
 ## Coverage
-Coverage: requirements v025 sha256:a7949f3b085e50c90341bfcee1a9cb0fd70f5c0de887cc0be408367abaacb18e: stage=requirements nodes=120 outcomes=1 requirements=75 verified=75 sliced=0 tasks=0
+Coverage: requirements v026 sha256:18ebe37a26c54b3a94bb2d859ed63db6f924f6ca21620acf99e66bd90a15478c: stage=requirements nodes=120 outcomes=1 requirements=75 verified=75 sliced=0 tasks=0
 
 ## Invalidations
 | When | From-gate | Impact | Invalidated | Reason | Human | Receipt |
@@ -739,3 +740,5 @@ Coverage: requirements v025 sha256:a7949f3b085e50c90341bfcee1a9cb0fd70f5c0de887c
 | 2026-12-11T17:12:52Z | design-review | design-rework | system-designer | review design-012 CHANGES_REQUESTED on v012: F-069 medium (kept Confirm vs remade step 1 after a harm pause), F-070 low |
 | 2026-12-11T17:17:26Z | design-rework | requirements-rework | business-analyst | gate 2 reopened by komy: small reopen for Q-174: a Confirm kept during a harm pause is withdrawn when komy's finding names a table version its step 1 used, the step 1 is remade first, the farmer confirms again, and the kept money is released 7 days after the pause ends if he has not (design review design-012 F-069); invalidated: requirements/v025 design/v009 delivery/v006 handoff/v032 |
 | 2026-12-11T17:22:21Z | requirements-rework | requirements-review | independent-challenger | requirements v026 frozen sha256:18ebe37a26c54b3a94bb2d859ed63db6f924f6ca21620acf99e66bd90a15478c, small reopen for Q-174 |
+| 2026-12-11T17:26:18Z | requirements-review | requirements-approval | human:komy (product-owner) | review requirements-025 PASS on v026 sha256:18ebe37a26c54b3a94bb2d859ed63db6f924f6ca21620acf99e66bd90a15478c |
+| 2026-12-11T17:28:08Z | requirements-approval | requirements-approved | system-designer | requirements v026 approved by komy (product-owner) against sha256:18ebe37a26c54b3a94bb2d859ed63db6f924f6ca21620acf99e66bd90a15478c |

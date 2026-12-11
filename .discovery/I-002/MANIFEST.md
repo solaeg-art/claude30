@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: design-approved
-Current-owner: delivery-slicer
+Status: delivery-approval
+Current-owner: human:komy (product-owner)
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: design v014 approved by komy (architect,risk-owner,data-owner) against sha256:5c5f139a85cadd4d4fc075a974ec4ef93c844f88c9538d55ae8df5a7559e2923 → next: delivery-slicer
+Latest-handoff: delivery v007 frozen sha256:4e54f359c74b9a30a58cc2912a466a83d756baff9d7b086c8186c2258d271e1d, trace clean for the map → next: human:komy (product-owner)
 
 ## Profile
 Profile: sensitive
@@ -138,6 +138,7 @@ Current-handoff: v032
 | requirements/v026 | requirements | v026 | sha256:18ebe37a26c54b3a94bb2d859ed63db6f924f6ca21620acf99e66bd90a15478c | approved |
 | design/v013 | design | v013 | sha256:4bcf0b54d6d6ba56df4141169aa77fbd0003c324599de81ad0c5fe104501a486 | withdrawn |
 | design/v014 | design | v014 | sha256:5c5f139a85cadd4d4fc075a974ec4ef93c844f88c9538d55ae8df5a7559e2923 | approved |
+| delivery/v007 | delivery | v007 | sha256:4e54f359c74b9a30a58cc2912a466a83d756baff9d7b086c8186c2258d271e1d | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -763,3 +764,5 @@ Coverage: design v014 sha256:5c5f139a85cadd4d4fc075a974ec4ef93c844f88c9538d55ae8
 | 2026-12-11T17:37:57Z | design-rework | design-review | architecture-reviewer | design v014 frozen sha256:5c5f139a85cadd4d4fc075a974ec4ef93c844f88c9538d55ae8df5a7559e2923 after review 013 F-071 fix |
 | 2026-12-11T17:40:45Z | design-review | design-approval | human:komy (architect) | review design-014 PASS on design v014 sha256:5c5f139a85cadd4d4fc075a974ec4ef93c844f88c9538d55ae8df5a7559e2923 |
 | 2026-12-11T17:43:31Z | design-approval | design-approved | delivery-slicer | design v014 approved by komy (architect,risk-owner,data-owner) against sha256:5c5f139a85cadd4d4fc075a974ec4ef93c844f88c9538d55ae8df5a7559e2923 |
+| 2026-12-11T17:55:03Z | design-approved | slicing | delivery-slicer | design v014 approved, delivery map candidate rewritten |
+| 2026-12-11T17:55:08Z | slicing | delivery-approval | human:komy (product-owner) | delivery v007 frozen sha256:4e54f359c74b9a30a58cc2912a466a83d756baff9d7b086c8186c2258d271e1d, trace clean for the map |

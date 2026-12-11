@@ -946,6 +946,14 @@ answered by komy and recorded in MANIFEST.md as Q-164 to Q-167:
   picture amounts in KES. (5) Walled sections: every type gets its own
   house in this design (allowed by Q-137, "house or section"); walled
   sections need sourced values for shared walls and are not planned.
+- **Backup picture company (DEC-039, proposed, product-owner).** The design
+  assumes no backup company: a failed or refused OpenAI picture shows the
+  fixed "use the measured drawing" line and is retried at the next counted
+  visit (FR-023, ADR-020). Google appears only as a possible later
+  replacement (ADR-022 (5)), never as a live fallback. That is DEC-039
+  Option A, the only option the approved CON-003 and FR-024 allow without a
+  Gate 2 reopen. If komy chooses Option B, ADR-020, ADR-021, ADR-022 and the
+  picture pot must be reworked after that reopen.
 - **Lapsed with DEC-031:** v009's ADR-016 (rewritten here under the same
   id for FR-009's new checks), RISK-215 and VER-212 (not carried; komy's
   acceptance of RISK-215 has nothing left to cover).

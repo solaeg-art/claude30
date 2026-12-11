@@ -126,6 +126,7 @@ claim. None sends anything real to any outside company.
 | DEC-032 | architect | How AI pictures are requested, kept and shown | A, the worker makes them, kept in the no-backup planner database (medium) |
 | DEC-033 | architect | Who puts the numbers on the plan | A, planner-made tables and fixed lines, Claude's words around them with slots (medium) |
 | DEC-038 | data-owner | The picture company's interim status, the component check and the automatic stop | A, one record read by the check and the planner (medium) |
+| DEC-039 | product-owner | Whether the planner has a backup picture company when OpenAI fails or refuses (from SPIKE-009) | A, no backup: a failed picture shows the measured-drawing line, as CON-003 and FR-024 require (high) |
 
 **Outcome (recorded 2026-12-11; added at Gate 4, pass 010).** komy decided:
 

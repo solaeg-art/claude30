@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: handoff-approval
-Current-owner: human:komy (product-owner)
+Status: ready-with-accepted-risks
+Current-owner: lead
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: review readiness-033 READY WITH ACCEPTED RISKS on handoff v037 sha256:6fb109c294024b12ed940c31452cd50e706412f83deb6de342e6c80427697c4f → next: human:komy (product-owner)
+Latest-handoff: handoff v037 approved by komy (product-owner,risk-owner,sponsor) against sha256:6fb109c294024b12ed940c31452cd50e706412f83deb6de342e6c80427697c4f → next: lead
 
 ## Profile
 Profile: sensitive
@@ -56,7 +56,7 @@ Agent-toolkit-commit: 2db06e7f2ed25721f86de3aa95561f166d9c67c8
 Current-requirements: v026
 Current-design: v015
 Current-delivery: v009
-Current-handoff: v032
+Current-handoff: v037
 
 | Key | Type | Version | Hash | State |
 | --- | --- | --- | --- | --- |
@@ -146,7 +146,7 @@ Current-handoff: v032
 | handoff/v035 | handoff | v035 | sha256:9bf52e5a03043d22b1b80258d8889a65c337416276050b8fb5e1fe911c200deb | withdrawn |
 | delivery/v009 | delivery | v009 | sha256:a572feaae4d6bbab31a3eefd240d19d3bd75464052abf535479721ae3074fa04 | approved |
 | handoff/v036 | handoff | v036 | sha256:73588a494de5ff766632e6f4ebde06ebefce87a7a22b0ab99e66be074677aa6e | withdrawn |
-| handoff/v037 | handoff | v037 | sha256:6fb109c294024b12ed940c31452cd50e706412f83deb6de342e6c80427697c4f | candidate |
+| handoff/v037 | handoff | v037 | sha256:6fb109c294024b12ed940c31452cd50e706412f83deb6de342e6c80427697c4f | approved |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -191,6 +191,7 @@ Current-handoff: v032
 | design/v015 | sha256:cddb973923350431642542fd85db554e47b63685770f1c9f141c3b511b40c9bd | komy | architect,risk-owner,data-owner | 2026-12-11T18:14:50Z | Approve and accept (Recommended): design v015 with the one named svg assertion exception | user-turn:2026-12-11/Design v15: Approve and accept (Recommended) | architect: design v015 is the fixed basis for slicing and building, the only change from v014 is the one named test assertion exception, reversible until handoff approval. risk-owner: RISK-223 accepted in its v015 wording, other acceptances stand. data-owner: no change to farmer data handling from v014. |
 | delivery/v008 | sha256:38d7dad6c53f95a78d85bda1e334d66b99005f5c06da4ad41b6076143bb0e8b2 | komy | product-owner,delivery-rep | 2026-12-11T18:17:38Z | Approve, doable (Recommended): delivery map v008, same slices as v007, citing design v015 | user-turn:2026-12-11/Plan v8: Approve, doable (Recommended) | product-owner: SLICE-009 is the Now slice and SLICE-010 to SLICE-016 follow in the stated order, reversible until the handoff is approved. delivery-rep: komy confirms the plan is doable, approving each step and doing the guided sittings, with code joining main after the I-001 day-8 sitting. |
 | delivery/v009 | sha256:a572feaae4d6bbab31a3eefd240d19d3bd75464052abf535479721ae3074fa04 | komy | product-owner,delivery-rep | 2026-12-11T18:53:16Z | Approve, doable (Recommended): delivery map v009, same slices, Q-176 timing | user-turn:2026-12-11/Plan v9: Approve, doable (Recommended) | product-owner: SLICE-009 is the Now slice, merged task by task and deployed to the hosted test copy once built and checked, the I-001 8-day test restarts after that deploy, reversible until the handoff is approved. delivery-rep: komy confirms the plan is doable, approving each step and doing one guided sitting. |
+| handoff/v037 | sha256:6fb109c294024b12ed940c31452cd50e706412f83deb6de342e6c80427697c4f | komy | product-owner,risk-owner,sponsor | 2026-12-11T22:10:03Z | Approve (Recommended): step 1 work packet v037 for SLICE-009 | user-turn:2026-12-11/Packet v37: Approve (Recommended) | product-owner: SLICE-009 is built as TASK-017 to TASK-024, merged task by task and deployed to the hosted test copy in one guided sitting, reversible by switching the planner off. risk-owner: the 20 listed residual risks stay accepted as recorded. sponsor: the listed planner test removals and changes, including the one svg line, are allowed, and no hosted update from main happens until the sitting. |
 
 ## Questions
 | ID | Class | Gate | Question | Answer-owner | Resolution-owner | Due | State | Answer | Receipt |
@@ -476,7 +477,7 @@ Current-handoff: v032
 | RISK-226 | risk-owner | accepted | komy | Accept all (Recommended): design risks RISK-201 to RISK-226 as written in design v014 plus RISK-016 and RISK-017 | user-turn:2026-12-11/Risks: Accept all (Recommended) design v014 | sha256:2fc0e5af98ade5659bdcfaa5aec8cad59c13d2dd2534e74714a09388742ae7da |
 
 ## Coverage
-Coverage: delivery v009 sha256:a572feaae4d6bbab31a3eefd240d19d3bd75464052abf535479721ae3074fa04: stage=delivery nodes=213 outcomes=1 requirements=98 verified=98 sliced=98 tasks=0
+Coverage: handoff v037 sha256:6fb109c294024b12ed940c31452cd50e706412f83deb6de342e6c80427697c4f: stage=handoff nodes=221 outcomes=1 requirements=98 verified=98 sliced=98 tasks=8
 
 ## Invalidations
 | When | From-gate | Impact | Invalidated | Reason | Human | Receipt |
@@ -802,3 +803,4 @@ Coverage: delivery v009 sha256:a572feaae4d6bbab31a3eefd240d19d3bd75464052abf5354
 | 2026-12-11T22:03:40Z | readiness-review | readiness-rework | delivery-slicer | review readiness-032 NOT READY on handoff v036: F-104 and F-105 medium, F-106 and F-107 low |
 | 2026-12-11T22:05:40Z | readiness-rework | readiness-review | independent-challenger | handoff v037 frozen for SLICE-009 after readiness-032 rework (Q-177) |
 | 2026-12-11T22:07:51Z | readiness-review | handoff-approval | human:komy (product-owner) | review readiness-033 READY WITH ACCEPTED RISKS on handoff v037 sha256:6fb109c294024b12ed940c31452cd50e706412f83deb6de342e6c80427697c4f |
+| 2026-12-11T22:10:03Z | handoff-approval | ready-with-accepted-risks | lead | handoff v037 approved by komy (product-owner,risk-owner,sponsor) against sha256:6fb109c294024b12ed940c31452cd50e706412f83deb6de342e6c80427697c4f |

@@ -33,3 +33,12 @@ session. Guide: evidence/I001-TASK-014R/guide.md (program day0-inventory.py sha2
 - Step 7: enabled, active, success; last 2026-12-11 00:30:09 UTC (1h59m ago), next 2026-12-12 00:30:00 UTC.
 - Step 8 (day-8 alert baseline): count 1: 2026-12-08T17:22:27.430357+00:00 | log_age. No heartbeat alert.
 - AC1 before-checks: all pass (lead).
+
+## Part B — scripted visits (sent by the lead from the cloud session's machine, never from komy's tablet)
+
+- Gate open: server clock 1796955967 (02:26:07Z) ≥ 1796936400. Marker set as in the guide (run id DAY0-4d7a91c3e6b28f05, DOC1-4).
+- Run start 2026-12-11T02:31:09Z (1796956269). Statuses: / 200; /learn/sw/ 200; /learn/en/ 200; /signin/ 200; /test-phones/ 200;
+  /planner/en/ 200; /planner/sw/ 200; /x/DOC1-run 404; /x/DOC2-run 404; /x/DOC3-run 404; /x/[run]/ 404. tls_probe_exit 0 (the
+  plain-HTTP request to 443 went through the cloud session's outbound proxy; recorded as a fact); port_21/25/8080 exit 7 (blocked).
+  Run end (lead's clock) 2026-12-11T02:31:16Z (1796956276). One extra GET of /test-phones/ with the run id at ~02:31:17Z confirmed the
+  password form is present (1 password field, no password typed). Nothing submitted; no plan opened.

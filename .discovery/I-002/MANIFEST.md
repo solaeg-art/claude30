@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: requirements-approved
-Current-owner: system-designer
+Status: design-review
+Current-owner: architecture-reviewer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: requirements v022 approved by komy (product-owner) against sha256:504faf231a070d09ade89d453f5d87929e67ee7489988cc76be7d869ed39c45b → next: system-designer
+Latest-handoff: design v010 frozen sha256:6494297a396cb480f7a91d18cc15bbf79214cfafb0736f8ad771931a463cc79d for the reworked planner → next: architecture-reviewer
 
 ## Profile
 Profile: sensitive
@@ -129,6 +129,7 @@ Current-handoff: v032
 | requirements/v020 | requirements | v020 | sha256:ecdf149e4eda1e3501c5d43cf0a9b3d5980fd0b8cee3e4900ef6d4fbf63d1c78 | withdrawn |
 | requirements/v021 | requirements | v021 | sha256:22ae7c7b87d01c4f78c38a825a22052b083a2df3d9c763f453b614e3077c5014 | withdrawn |
 | requirements/v022 | requirements | v022 | sha256:504faf231a070d09ade89d453f5d87929e67ee7489988cc76be7d869ed39c45b | approved |
+| design/v010 | design | v010 | sha256:6494297a396cb480f7a91d18cc15bbf79214cfafb0736f8ad771931a463cc79d | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -390,6 +391,7 @@ Current-handoff: v032
 | DEC-036 | 3 | data-owner | decided | sha256:7eb6a2d020cda972aa0d69c8b4a064c64dec5fdc753842a3322a9ab750ae4627 | none |
 | DEC-037 | 3 | product-owner | decided | sha256:5de45a0302a5bf6dde8ed953eaa1607d6ecafcc75dd503cb1447281580e648e8 | none |
 | DEC-038 | 3 | data-owner | decided | sha256:82a5306d0a6f988398dcc8d8035cbdf535e604a4f2e1747f79109f60e7aeb754 | none |
+| DEC-039 | 3 | product-owner | decided | sha256:6c73e5c5a6461d570bde717cf045f5d55325c9976e125f54589ab0ef3fcdf0c9 | none |
 
 ## Risks
 | ID | Acceptance-owner | State | Human | Wording | Receipt | Risk-digest |
@@ -698,3 +700,6 @@ Coverage: requirements v022 sha256:504faf231a070d09ade89d453f5d87929e67ee7489988
 | 2026-12-11T11:38:29Z | requirements-rework | requirements-review | independent-challenger | requirements v022 frozen sha256:504faf231a070d09ade89d453f5d87929e67ee7489988cc76be7d869ed39c45b after review 020 rework, no open question |
 | 2026-12-11T11:42:41Z | requirements-review | requirements-approval | human:komy (product-owner) | review requirements-021 PASS on v022 sha256:504faf231a070d09ade89d453f5d87929e67ee7489988cc76be7d869ed39c45b, no open findings |
 | 2026-12-11T11:51:20Z | requirements-approval | requirements-approved | system-designer | requirements v022 approved by komy (product-owner) against sha256:504faf231a070d09ade89d453f5d87929e67ee7489988cc76be7d869ed39c45b |
+| 2026-12-11T14:06:51Z | requirements-approved | options-review | human:komy (product-owner) | gate-3 decisions DEC-019 to DEC-038 decided or superseded, DEC-039 backup picture company proposed for komy |
+| 2026-12-11T14:07:33Z | options-review | designing | system-designer | all gate-3 decisions decided by komy, DEC-039 Option A no backup |
+| 2026-12-11T14:07:40Z | designing | design-review | architecture-reviewer | design v010 frozen sha256:6494297a396cb480f7a91d18cc15bbf79214cfafb0736f8ad771931a463cc79d for the reworked planner |

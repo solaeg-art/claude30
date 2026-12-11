@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: design-review
-Current-owner: architecture-reviewer
+Status: design-rework
+Current-owner: system-designer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: design v012 frozen sha256:dc5a3d34873edaadee7c9de5fa1bbe4c415ad6436e5f2d3f2bb1bcee566bf54b for requirements v025 and DEC-040 → next: architecture-reviewer
+Latest-handoff: review design-012 CHANGES_REQUESTED on v012: F-069 medium (kept Confirm vs remade step 1 after a harm pause), F-070 low → next: system-designer
 
 ## Profile
 Profile: sensitive
@@ -350,6 +350,7 @@ Current-handoff: v032
 | Q-171 | blocking | 2 | Review F-082: when does a Confirm pressed during a harm pause count for the 7-day picture rule? | sponsor | business-analyst | requirements approval | answered | Counts when pressed (Recommended): picture money is kept from the moment the farmer pressed and the room check happens then | komy; user-turn:2026-12-11/Pause press: Counts when pressed (Recommended) |
 | Q-172 | blocking | 2 | Apply the same 7-day release to the Claude step 2 set-aside so revisits cannot hold the KES 25,000 cap? | sponsor | business-analyst | requirements approval | answered | Yes, same 7 days (Recommended): an unconfirmed plan's Claude step 2 set-aside is released 7 days after the plan's start, like the picture money | komy; user-turn:2026-12-11/Claude money: Yes, same 7 days (Recommended) |
 | Q-173 | blocking | 2 | Review F-083: does a held step 1 result (farmer cannot press Confirm during a harm pause) lose its set-asides at day 7? | sponsor | business-analyst | requirements approval | answered | Keep their money (Recommended): a held step 1 result keeps both set-asides until the harm pause ends plus 7 days | komy; user-turn:2026-12-11/Held farmer: Keep their money (Recommended) |
+| Q-174 | blocking | 4 | Design review F-069: a Confirm kept during a harm pause, when the farmer's step 1 used a table version komy's finding names and must be remade, does the Confirm carry over the remake or must the farmer confirm again? | product-owner | system-designer | before design approval | answered | Confirm again (Recommended): remake step 1 first, the farmer sees the corrected figures and confirms again, the kept money stays reserved for 7 days after the pause ends then is released if not confirmed | komy; user-turn:2026-12-11/Kept Confirm: Confirm again (Recommended) |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |
@@ -733,3 +734,4 @@ Coverage: requirements v025 sha256:a7949f3b085e50c90341bfcee1a9cb0fd70f5c0de887c
 | 2026-12-11T15:51:06Z | requirements-approved | options-review | human:komy (sponsor) | requirements v025 approved, DEC-040 picture budget sizing under the 7-day release proposed for komy |
 | 2026-12-11T17:01:00Z | options-review | designing | system-designer | DEC-040 decided by komy (Option C, KES 10,000), all gate-3 decisions decided |
 | 2026-12-11T17:03:25Z | designing | design-review | architecture-reviewer | design v012 frozen sha256:dc5a3d34873edaadee7c9de5fa1bbe4c415ad6436e5f2d3f2bb1bcee566bf54b for requirements v025 and DEC-040 |
+| 2026-12-11T17:12:52Z | design-review | design-rework | system-designer | review design-012 CHANGES_REQUESTED on v012: F-069 medium (kept Confirm vs remade step 1 after a harm pause), F-070 low |

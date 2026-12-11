@@ -12,7 +12,7 @@ Reviewer-role: architecture-reviewer
 Fresh-context: yes
 Candidate: baselines/design/v012
 Candidate-hash: sha256:dc5a3d34873edaadee7c9de5fa1bbe4c415ad6436e5f2d3f2bb1bcee566bf54b
-Inputs: .discovery/I-002/baselines/design/v012/ (MANIFEST.md; 04-system-design.md in full; 05-data-and-risk.md lines 1-80 and 225-741; adr/ADR-007, ADR-012, ADR-019, ADR-020, ADR-021 and ADR-023 in full; decisions/DEC-040 in full; a search of the bundle for RISK-225, "about a month", "until the next month" and "30 days after its last visit"); the approved requirements bundle v025 (.discovery/I-002/baselines/requirements/v025/: MANIFEST.md; 02-requirements.md FR-008, FR-014, FR-023, FR-024, FR-025 in full, readings (56) to (63), and a search for Q-169 to Q-173 and "7 days"); .discovery/_toolkit/roles/architecture-reviewer.md; CLAUDE.md; .discovery/I-002/reviews/design-011.md in full. I followed design-011's layout and did not re-read the REVIEW.md template. The Candidate-hash is copied from the lead's dispatch. I had no shell to recompute it. The v012 MANIFEST.md names its parent as requirements v025 sha256:a7949f3b..., which matches the design header. Not read: 03-options.md, the other ADRs, the other decision records and the evidence records, the rest of 05, requirements 00 and 01 and the rest of 02 (including the full text of BR-006, BR-011, NFR-005, NFR-007, RISK-006, RISK-020, VER-008, VER-024, VER-037), design reviews 001 to 010, and the repository. Every "designer read at 1756d3c" statement, and the record of Q-164 to Q-173 in MANIFEST.md, is taken as written.
+Inputs: .discovery/I-002/baselines/design/v012/ (MANIFEST.md; 04-system-design.md in full; 05-data-and-risk.md lines 1-80 and 225-741; adr/ADR-007, ADR-012, ADR-019, ADR-020, ADR-021 and ADR-023 in full; decisions/DEC-040 in full; a search of the bundle for RISK-225, "about a month", "until the next month" and "30 days after its last visit"); the approved requirements bundle v025 (.discovery/I-002/baselines/requirements/v025/: MANIFEST.md; 02-requirements.md FR-008, FR-014, FR-023, FR-024, FR-025 in full, readings (56) to (63), and a search for Q-169 to Q-173 and "7 days"); .discovery/_toolkit/roles/architecture-reviewer.md; CLAUDE.md; .discovery/I-002/reviews/design-011.md in full. I followed design-011's layout and did not re-read the REVIEW.md template. The Candidate-hash is copied from the lead's dispatch. I had no shell to recompute it. The v012 MANIFEST.md names its parent as requirements v025 sha256:a7949f3b..., which matches the design header. Not read: 03-options.md, the other ADRs, the other decision records and the evidence records, the rest of 05, requirements 00 and 01 and the rest of 02 (including the full text of BR-006, BR-011, NFR-005, NFR-007, RISK-006, RISK-020, VER-008, VER-024, VER-037), design reviews 001 to 010, and the repository. Every "designer read at 1756d3c" statement, and the record of Q-164 to Q-173 in MANIFEST.md, is taken as written. The closure rows for F-001 to F-062 carry the closures exactly as design-011.md records them; where design-011 grouped findings across two passes, the Pass column keeps that grouping.
 Verdict: CHANGES_REQUESTED
 Residual-risks: none accepted by this review. RISK-006 and RISK-020 have new v025 wording, RISK-216 and RISK-222 have new design wording, RISK-226 is new, and RISK-016, RISK-017 and RISK-203 still carry their pass-011 wording without acceptance. RISK-225 is retired. The candidate accepts none of them.
 
@@ -115,14 +115,68 @@ What v012 does well:
 
 | Finding | Pass | Closure | Note |
 | --- | --- | --- | --- |
-| F-001 to F-014 | 001 | fixed | Closed in pass 002; restated as in design-011's closure table, not reopened by v012. |
-| F-015 to F-018 | 002 | withdrawn | Superseded by F-023 to F-026, which are fixed. |
-| F-019 to F-028 | 003, 004 | fixed | Closed in passes 004 and 005; not reopened by v012. |
-| F-029 to F-036 | 005, 006 | withdrawn | Superseded by F-042 to F-046, which are fixed. |
-| F-037 to F-046 | 007 | fixed | Closed in pass 008; not reopened by v012 (subjects retired by DEC-031 stay retired). |
-| F-047 to F-049 | 008 | fixed | Closed in pass 009; not reopened by v012. |
-| F-050 to F-052 | 009 | withdrawn | As closed in design-010; not reopened by v012. |
-| F-053 to F-062 | 010 | fixed | As closed in design-011. F-056's dormant Q-169 setting and F-062's marked-entry guard are now retired because v025 approves the rules they waited for (ADR-019, ADR-023 (6)); that is consistent with those closures and reopens nothing. |
+| F-001 | 001 | fixed | Closed in pass 002, as design-011 records; not reopened by v012. |
+| F-002 | 001 | fixed | Closed in pass 002, as design-011 records; not reopened by v012. |
+| F-003 | 001 | fixed | Closed in pass 002, as design-011 records; not reopened by v012. |
+| F-004 | 001 | fixed | Closed in pass 002, as design-011 records; not reopened by v012. |
+| F-005 | 001 | fixed | Closed in pass 002, as design-011 records; not reopened by v012. |
+| F-006 | 001 | fixed | Closed in pass 002, as design-011 records; not reopened by v012. |
+| F-007 | 001 | fixed | Closed in pass 002, as design-011 records; not reopened by v012. |
+| F-008 | 001 | fixed | Closed in pass 002, as design-011 records; not reopened by v012. |
+| F-009 | 001 | fixed | Closed in pass 002, as design-011 records; not reopened by v012. |
+| F-010 | 001 | fixed | Closed in pass 002, as design-011 records; not reopened by v012. |
+| F-011 | 001 | fixed | Closed in pass 002, as design-011 records; not reopened by v012. |
+| F-012 | 001 | fixed | Closed in pass 002, as design-011 records; not reopened by v012. |
+| F-013 | 001 | fixed | Closed in pass 002, as design-011 records; not reopened by v012. |
+| F-014 | 001 | fixed | Closed in pass 002, as design-011 records; not reopened by v012. |
+| F-015 | 002 | withdrawn | Superseded by F-023 to F-026, which are fixed. |
+| F-016 | 002 | withdrawn | Superseded by F-023 to F-026, which are fixed. |
+| F-017 | 002 | withdrawn | Superseded by F-023 to F-026, which are fixed. |
+| F-018 | 002 | withdrawn | Superseded by F-023 to F-026, which are fixed. |
+| F-019 | 003, 004 | fixed | Closed in passes 004 and 005, as design-011 records; not reopened by v012. |
+| F-020 | 003, 004 | fixed | Closed in passes 004 and 005, as design-011 records; not reopened by v012. |
+| F-021 | 003, 004 | fixed | Closed in passes 004 and 005, as design-011 records; not reopened by v012. |
+| F-022 | 003, 004 | fixed | Closed in passes 004 and 005, as design-011 records; not reopened by v012. |
+| F-023 | 003, 004 | fixed | Closed in passes 004 and 005, as design-011 records; not reopened by v012. |
+| F-024 | 003, 004 | fixed | Closed in passes 004 and 005, as design-011 records; not reopened by v012. |
+| F-025 | 003, 004 | fixed | Closed in passes 004 and 005, as design-011 records; not reopened by v012. |
+| F-026 | 003, 004 | fixed | Closed in passes 004 and 005, as design-011 records; not reopened by v012. |
+| F-027 | 003, 004 | fixed | Closed in passes 004 and 005, as design-011 records; not reopened by v012. |
+| F-028 | 003, 004 | fixed | Closed in passes 004 and 005, as design-011 records; not reopened by v012. |
+| F-029 | 005, 006 | withdrawn | Superseded by F-042 to F-046, which are fixed. |
+| F-030 | 005, 006 | withdrawn | Superseded by F-042 to F-046, which are fixed. |
+| F-031 | 005, 006 | withdrawn | Superseded by F-042 to F-046, which are fixed. |
+| F-032 | 005, 006 | withdrawn | Superseded by F-042 to F-046, which are fixed. |
+| F-033 | 005, 006 | withdrawn | Superseded by F-042 to F-046, which are fixed. |
+| F-034 | 005, 006 | withdrawn | Superseded by F-042 to F-046, which are fixed. |
+| F-035 | 005, 006 | withdrawn | Superseded by F-042 to F-046, which are fixed. |
+| F-036 | 005, 006 | withdrawn | Superseded by F-042 to F-046, which are fixed. |
+| F-037 | 007 | fixed | Closed in pass 008, as design-011 records; not reopened by v012 (subjects retired by DEC-031 stay retired). |
+| F-038 | 007 | fixed | Closed in pass 008, as design-011 records; not reopened by v012 (subjects retired by DEC-031 stay retired). |
+| F-039 | 007 | fixed | Closed in pass 008, as design-011 records; not reopened by v012 (subjects retired by DEC-031 stay retired). |
+| F-040 | 007 | fixed | Closed in pass 008, as design-011 records; not reopened by v012 (subjects retired by DEC-031 stay retired). |
+| F-041 | 007 | fixed | Closed in pass 008, as design-011 records; not reopened by v012 (subjects retired by DEC-031 stay retired). |
+| F-042 | 007 | fixed | Closed in pass 008, as design-011 records; not reopened by v012 (subjects retired by DEC-031 stay retired). |
+| F-043 | 007 | fixed | Closed in pass 008, as design-011 records; not reopened by v012 (subjects retired by DEC-031 stay retired). |
+| F-044 | 007 | fixed | Closed in pass 008, as design-011 records; not reopened by v012 (subjects retired by DEC-031 stay retired). |
+| F-045 | 007 | fixed | Closed in pass 008, as design-011 records; not reopened by v012 (subjects retired by DEC-031 stay retired). |
+| F-046 | 007 | fixed | Closed in pass 008, as design-011 records; not reopened by v012 (subjects retired by DEC-031 stay retired). |
+| F-047 | 008 | fixed | Closed in pass 009, as design-011 records; not reopened by v012. |
+| F-048 | 008 | fixed | Closed in pass 009, as design-011 records; not reopened by v012. |
+| F-049 | 008 | fixed | Closed in pass 009, as design-011 records; not reopened by v012. |
+| F-050 | 009 | withdrawn | As closed in design-010 and design-011; not reopened by v012. |
+| F-051 | 009 | withdrawn | As closed in design-010 and design-011; not reopened by v012. |
+| F-052 | 009 | withdrawn | As closed in design-010 and design-011; not reopened by v012. |
+| F-053 | 010 | fixed | As closed in design-011: launch time held in three places, the gate uses the earliest (ADR-014, ADR-021 (2)); not reopened by v012. |
+| F-054 | 010 | fixed | As closed in design-011: *stand-in* only off production, *no key* acts like *stopped* (ADR-021 (4)); not reopened by v012. |
+| F-055 | 010 | fixed | As closed in design-011: money needed counts the day-0 purchase (ADR-017 (14), VER-214 (6)); not reopened by v012. |
+| F-056 | 010 | fixed | As closed in design-011. Its dormant Q-169 setting is now retired because v025 approves the 7-day release (ADR-019); that is consistent with the closure and reopens nothing. |
+| F-057 | 010 | fixed | As closed in design-011: platform commit first under the plan-row lock, lost "wanted" write repaired (ADR-020 (2)); not reopened by v012. |
+| F-058 | 010 | fixed | As closed in design-011: fixed part names per type and design (ADR-022 (2), VER-216 (5)); not reopened by v012. |
+| F-059 | 010 | fixed | As closed in design-011: first real sending time recorded once and shown (ADR-021 (8)); not reopened by v012. |
+| F-060 | 010 | fixed | As closed in design-011: Confirm waits up to 110 seconds after the press (ADR-020 (5)); not reopened by v012. |
+| F-061 | 010 | fixed | As closed in design-011: loop generations and 5-minute leases (ADR-020 (1)); not reopened by v012. |
+| F-062 | 010 | fixed | As closed in design-011. Its marked-entry guard is now retired because v025 approves the rules it waited for, and the build's pinned fixture lines do its job (ADR-023 (6)); that is consistent with the closure and reopens nothing. |
 | F-063 | 011 | fixed | v025 (Q-169, Q-170, Q-172) counts the 7 days from the first step 1 start. The design puts the release time on each ledger entry, releases due entries at step (0) of every locked step and by the hourly sweep, and makes no visit or remake touch it (ADR-007 (2), ADR-019 (3); "Money rules", "Effect"). RISK-225 is retired with its cause. RISK-020 and RISK-006 state the remaining 7-day, recurring pause. komy's page shows open set-asides by kind, the next release time, and pause days with a warning at 3 of 7, and the runbook names his response ("Operational ownership"). VER-220 (1), (2), (5). A narrower revisit hole that F-069 could open, and the RISK-020 threshold (F-070), are raised separately. |
 | F-064 | 011 | fixed | A step 2 admission while the gate refuses writes the pictures failed "stopped", not wanted (ADR-020 (2)). A picture admission refused by the gate, the harm pause or the set-aside fails at once with its reason, takes no hold and records nothing (ADR-020 (3), ADR-019 (5)). Retries: "stopped" ones only once the gate allows, "paused" ones only after the resume. Flows 4, 11, 12 and the failure table agree. VER-217 (3) has both the stop case and the pause-during-wait case. |
 | F-065 | 011 | fixed | The late picture check uses the same gate condition as a new step 1, *allowed* in production and *stand-in* off it (ADR-019 (4), "Money rules"). Every unconfirmed state, remakes included, is covered because the release time sits on the entry (ADR-007 (2); note under the state diagram). VER-220 (1) and (3) run on a test copy, with the seam for *stopped*. |

@@ -6,9 +6,10 @@
 > user-turn:2026-12-11/Yes, reopen), and updated the same day with komy's
 > answers to Q-118 to Q-138 (MANIFEST.md Questions, receipts
 > user-turn:2026-12-11). Every statement traces to a source in
-> `01-stakeholders.md` (SRC-), a recorded question (Q-), or a question
-> proposed in this update (PQ-139 and PQ-140, under "Questions"; the lead
-> assigns the Q- id when it records them). Older proposed questions (PQ-NN
+> `01-stakeholders.md` (SRC-) or a recorded question (Q-). The two
+> questions proposed in this update (PQ-139 and PQ-140) have since been
+> recorded and answered by komy as Q-139 and Q-140 (under "Questions";
+> wording-only update, the framing is unchanged). Older proposed questions (PQ-NN
 > up to PQ-115) are listed in `02-requirements.md`. Nothing here is decided
 > by the analyst. Open items stay `unknown`. `02-requirements.md` and later
 > drafts are NOT yet reworked; where this brief and they disagree, this
@@ -122,10 +123,10 @@ the risk each one carries.
 | Q-121 | Renting a ready-built house versus building | All three: rent a ready-built house, lease land and build, build on own land | More prices to find and keep current. Kenyan evidence for renting a ready-built poultry house is one listing only (SRC-061, low), so that line will be the least reliable in the plan |
 | Q-123 | One bird type per plan | One plan may mix bird types (still deep litter, no cages) | Each type has its own space, feed, cycle and money tables (SRC-058, SRC-061); mixing them makes plans harder to get right. Softened by Q-137 (recommended option): each type gets its own house or walled section, so broilers leaving every 5 to 6 weeks with a cleaning gap do not share a house with layers kept about 17 to 18 months (SRC-061); a mixed plan still needs more land, more drawings and more tables |
 | Q-125 | One AI picture per full plan | Up to 3 pictures per plan | Up to three times the picture cost per plan. Picture money now comes from its own budget (Q-135), so the KES 25,000 for Claude is not eaten by pictures, but the total monthly spending grows (see Q-135) |
-| Q-135 | Picture costs inside the same KES 25,000 a month, every first-step plan setting aside enough for its pictures, a most-per-plan picture cost confirmed by komy, all money in Kenya shillings | A separate monthly picture budget; the KES 25,000 stays for Claude; the amount is decided at the design stage | komy's total monthly spending is no longer held to KES 25,000; until the picture amount is set it has no upper limit on paper. Whether the picture budget stops new plans before it is passed and sets money aside for each final design's pictures, as the Claude cap does (Q-074), the most one plan's pictures may cost, and the money and land units were not answered (PQ-139) |
+| Q-135 | Picture costs inside the same KES 25,000 a month, every first-step plan setting aside enough for its pictures, a most-per-plan picture cost confirmed by komy, all money in Kenya shillings | A separate monthly picture budget; the KES 25,000 stays for Claude; the amount is decided at the design stage | komy's total monthly spending is no longer held to KES 25,000; until the picture amount is set it has no upper limit on paper. Whether the picture budget stops new plans before it is passed and sets money aside for each final design's pictures, as the Claude cap does (Q-074), the most one plan's pictures may cost, and the money and land units were not answered by Q-135; komy answered them afterwards (Q-139: it works like the Claude cap, the per-plan limit is set at design with komy confirming, money in KES, land in metres or feet) |
 | Q-126 | Never the county | The county is also sent | One more detail about the farmer goes to a second outside company. With farm size and bird numbers, a county can make a farm easier to pick out where few farmers keep birds |
 | Q-131 | The same privacy treatment as Claude, all before launch | Lighter for now: named in the notice only; keeping terms, the lawyer-checked exception for handling outside Kenya and accepted terms later | **Data-protection risk.** Farmers' answers would go to a company whose keeping period, place of handling and terms are not known or checked; the notice could not say honestly how long that company keeps them; the platform's own check fails any component handling personal data outside Kenya without an exception (SRC-032). The data-owner and the Kenyan lawyer must see this, and it may need a formal risk acceptance by the risk-owner at a later gate. When "later" ends is set by Q-136 (next row) |
-| Q-136 | No recommendation was given (the question only asked when "later" ends; the safer option offered was "before the planner goes public") | After launch, by a date komy sets at the design stage; the planner goes public first; the risk written down and accepted by komy; the notice says plainly we do not yet know how long that company keeps data | **Data-protection risk under Kenya's data protection law.** From launch until that date, real farmers' house sizes, bird type, bird numbers and county go to a company whose keeping period, place of handling and terms are unknown and unchecked, with no lawyer-checked exception for handling outside Kenya; the platform's own component check fails such a component (SRC-032). This needs **komy's formal risk acceptance as risk-owner, recorded at a later gate** (not given by this brief), and **the Kenyan lawyer's view** (the lawyer already checks the data handling before launch, Q-016, Q-118). Until both exist, the hosted test copy, where strangers can type real answers (handoff v018), must not send real answers to the picture company (lead's instruction and analyst reading of Q-136; for komy to confirm, PQ-140). The date itself is not yet set |
+| Q-136 | No recommendation was given (the question only asked when "later" ends; the safer option offered was "before the planner goes public") | After launch, by a date komy sets at the design stage; the planner goes public first; the risk written down and accepted by komy; the notice says plainly we do not yet know how long that company keeps data | **Data-protection risk under Kenya's data protection law.** From launch until that date, real farmers' house sizes, bird type, bird numbers and county go to a company whose keeping period, place of handling and terms are unknown and unchecked, with no lawyer-checked exception for handling outside Kenya; the platform's own component check fails such a component (SRC-032). This needs **komy's formal risk acceptance as risk-owner, recorded at a later gate** (not given by this brief), and **the Kenyan lawyer's view** (the lawyer already checks the data handling before launch, Q-016, Q-118). Until both exist, the hosted test copy, where strangers can type real answers (handoff v018), must not send real answers to the picture company (lead's instruction and analyst reading of Q-136; since confirmed by komy, Q-140). The date itself is not yet set |
 | Q-138 | No recommendation was given (komy had already chosen a full plan, Q-120) | The plan is drawn for the number of birds the farmer asked for, with the top line "Your land or money is not enough; you would need about X more" | The drawing, costs and profit range describe a farm the farmer cannot hold or pay for; he may read them as something to build or borrow for (PA-06). Up to 3 pictures are paid for on such plans. "X" must come from the fixed tables, not the AI, to be honest (analyst reading of Q-008) |
 
 ## Requester and context
@@ -271,7 +272,9 @@ so:
   Q-024). **Changed by Q-135:** the KES 25,000 is for Claude only; the AI
   pictures have their own monthly budget, its amount decided at the design
   stage. How that budget behaves (stop before passing it, set-aside per
-  final design, most per plan) and the units are open (PQ-139).
+  final design, most per plan) and the units were answered afterwards by
+  Q-139: like the Claude cap, the most per plan set at design with komy
+  confirming, KES, metres or feet.
 - Daily limits: at most 5 new plans a day per internet address and 60 a day
   overall (Q-069, Q-073).
 - Layout and sizes only, no structural design, with the note to have the
@@ -511,14 +514,17 @@ rework; item 25 is new in this update.
     (Q-115). The evidence is low-confidence, partly out of date and goes
     out of date in months (SRC-059, SRC-060, SRC-063); komy refreshes the
     ranges every 3 months or yearly (Q-130). Every feed price must carry its
-    bag size (SRC-063). Currency is not confirmed (PQ-139).
+    bag size (SRC-063). Currency: Kenya shillings (answered afterwards,
+    Q-139).
 11. **Running cost of a free AI service.** Resolved for Claude by Q-012 and
     Q-049: KES 25,000 a month cap, exact (Q-074). AI pictures add a cost per
     plan (Q-117), up to 3 pictures per plan (Q-125), paid from a separate
     monthly picture budget whose amount is decided at the design stage
     (Q-135). Whether that budget stops new plans before it is passed, sets
     money aside for each final design's pictures as Q-074 does, and the most
-    one plan's pictures may cost are not answered (PQ-139).
+    one plan's pictures may cost were answered afterwards by Q-139: yes, it
+    works like the Claude cap, the most per plan set at design with komy
+    confirming.
 12. **Going public before launch.** Resolved by Q-017: only once the
     launch preconditions are met, including written terms with Anthropic
     (SRC-031, SRC-037). Resolved for the experts by Q-118: the translator
@@ -588,7 +594,7 @@ rework; item 25 is new in this update.
     are remade (Q-081), and results held during a harm pause may be remade
     (Q-078). With up to 3 AI pictures per plan (Q-125), a remake may also
     mean new pictures and their cost, paid from the separate picture budget
-    (Q-135). A Gate 2 matter, with PQ-139.
+    (Q-135). A Gate 2 matter, with Q-139 (answered).
 24. **The approved build work is paused.** TASK-016 (hosted deploy of
     1756d3c) was approved on 2026-12-10 (handoff v032); the reopen
     invalidated that packet. Whether the hosted test copy keeps the current
@@ -616,8 +622,8 @@ rework; item 25 is new in this update.
     v018). Until the formal acceptance and the lawyer's view exist, the
     hosted test copy must not send real answers to the picture company
     (lead's instruction and analyst reading of Q-136, which places the
-    unchecked sending after launch, not before; for komy to confirm as
-    data-owner, PQ-140).
+    unchecked sending after launch, not before; since confirmed by komy as
+    data-owner, Q-140).
 
 ## Affected users and stakeholders
 Full map in `01-stakeholders.md`. In short:
@@ -732,7 +738,7 @@ live acceptance run (Q-097).
 
 ## Questions
 ### Answered in this rework
-Proposed as PQ-118 to PQ-138 and recorded by the lead under the same
+Proposed as PQ-118 to PQ-140 and recorded by the lead under the same
 numbers (MANIFEST.md Questions; every receipt user-turn:2026-12-11, label
 shown). "Recommended?" says whether komy chose the recommended option.
 
@@ -745,7 +751,7 @@ shown). "Recommended?" says whether komy chose the recommended option.
 | Q-122 | May the drawing name structural parts? | Parts with overall sizes only; no structural design numbers; structure note stays | yes | Drawing: Parts + overall sizes (Recommended) |
 | Q-123 | One bird type or a mix; deep litter only? | A mix allowed; deep litter only, no cages | no | Bird mix: Allow a mix |
 | Q-124 | Which picture company? | Design compares 2 or 3; komy chooses | yes | Company: Compare 2-3, I choose (Recommended) |
-| Q-125 | Picture costs, pictures per plan, units | Up to 3 pictures per plan; cap, per-plan limit and units not separately chosen (cap answered by Q-135; the rest PQ-139) | no (recommended: 1 picture) | Picture cost: Up to 3 pictures |
+| Q-125 | Picture costs, pictures per plan, units | Up to 3 pictures per plan; cap, per-plan limit and units not separately chosen (cap answered by Q-135; the rest by Q-139) | no (recommended: 1 picture) | Picture cost: Up to 3 pictures |
 | Q-126 | What goes to the picture company? | House sizes, bird type, number of birds, part names and the county; never budget, private link or other answers | no (recommended: without county) | Send what: Also the county |
 | Q-127 | Which drawing to build from? | Our exact drawing; the AI picture says illustration only | yes | Build from: Our exact drawing (Recommended) |
 | Q-128 | Money warning wording; lawyer check before launch? | As written ("All prices, costs and profits are estimates ... We do not promise any profit."); komy approves, translator does Swahili, lawyer checks before launch | yes | Warning: Yes, as written (Recommended) |
@@ -755,26 +761,25 @@ shown). "Recommended?" says whether komy chose the recommended option.
 | Q-132 | Vaccination cost range? | Yes, cost range only | yes | Vaccines: Yes, cost range only (Recommended) |
 | Q-133 | Ghana plan inspiration only? | Yes, inspiration only, no Ghanaian figures | yes | Ghana plan: Inspiration only (Recommended) |
 | Q-134 | Does Claude get the exact budget? | Yes; never the picture company | yes | Budget: Yes, Claude gets it (Recommended) |
-| Q-135 | Picture costs in the KES 25,000 or separate; units? | A separate monthly picture budget; KES 25,000 stays for Claude; amount decided at design stage. Set-aside, most per plan and units not answered (PQ-139) | no (recommended: same cap) | 3 pictures: Separate picture budget. Budget/date: Decide at design stage |
+| Q-135 | Picture costs in the KES 25,000 or separate; units? | A separate monthly picture budget; KES 25,000 stays for Claude; amount decided at design stage. Set-aside, most per plan and units not answered here (answered by Q-139) | no (recommended: same cap) | 3 pictures: Separate picture budget. Budget/date: Decide at design stage |
 | Q-136 | When is "later" for the picture company's privacy steps? | After launch, by a date komy sets at design; go public first; risk written down and accepted by komy; notice says plainly we do not yet know how long that company keeps data | no recommendation given; against the earlier Q-131 recommendation. Data-protection risk: needs komy's formal risk acceptance at a later gate and the Kenyan lawyer's view | Privacy when: After launch, by a date. Budget/date: Decide at design stage |
 | Q-137 | Mixed birds: one house or separate? | Each type its own house or walled section on the same plot | yes | Mixed birds: Separate house or section (Recommended) |
 | Q-138 | Far too small: which house is drawn? | The house for the number of birds asked for, with the top line "Your land or money is not enough; you would need about X more" | no recommendation given | Too small: House they asked for |
+| Q-139 | Picture budget like the Claude cap; per-plan limit; units? (proposed below as PQ-139) | Yes to both: works like the Claude cap, per-plan limit set at design with komy confirming, KES, metres or feet | yes | Follow-ups: Yes to both (Recommended) |
+| Q-140 | Hosted test copy sends nothing real to the picture company until komy's risk acceptance and the lawyer's view? (proposed below as PQ-140) | Yes | yes | Follow-ups: Yes to both (Recommended) |
 
 ### Still open
 | Id | Class | Gate | Question | Answer owner | Due |
 | --- | --- | --- | --- | --- | --- |
-| PQ-139, PQ-140 | blocking | 2 | Proposed below | sponsor; data-owner | before requirements freeze |
 | Q-014, Q-018 | non-blocking | 2, 1 | What farmers ask today; deadline | product-owner, sponsor | as recorded |
 | Q-025, Q-026, Q-027 | non-blocking | 2 | Wait time, lost link, tick box for the warning | as recorded | as recorded |
 | Q-062 | non-blocking | 3 | Sealed copy counts as "no copy"? | data-owner | before DEC-003 decision |
 
-### Proposed in this update
-Ranked by how much later work each answer unblocks. Written for komy in
-plain words. Owner: komy in the named capacity. Resolution owner: the lead.
-Neither blocks Gate 1; both are needed before the requirements are
-approved. They only make komy's choices Q-135 and Q-136 precise; for
-PQ-140 the analyst gives no recommendation beyond the lead's instruction it
-restates.
+### Proposed in this update (since answered as Q-139 and Q-140)
+Kept as proposed, for the record; komy's answers are in the table "Answered
+in this rework" above. Neither blocked Gate 1. They only made komy's
+choices Q-135 and Q-136 precise; for PQ-140 the analyst gave no
+recommendation beyond the lead's instruction it restates.
 
 | Id | Class | Gate | Question (plain words) | Why it matters | Example answers | Answer owner | Due |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -796,7 +801,7 @@ Proposed in this rework: PA-04, PA-05 and PA-06.
 
 ## Limits of this rework
 - komy's request and reference material are now recorded (SRC-064). His
-  answers Q-115 to Q-138 are recorded in MANIFEST.md Questions with their
+  answers Q-115 to Q-140 are recorded in MANIFEST.md Questions with their
   receipts; no separate evidence record of them exists.
 - komy's formal acceptance of the picture-company privacy risk (Q-136) is
   not recorded anywhere yet; it belongs to a later gate and is recorded by
@@ -820,4 +825,4 @@ Links: GOAL-001
 Metric: final designs (the second step, after the farmer confirms) produced a month, counted without anything about any farmer (Q-013, SRC-020, SRC-029); the two steps stay (Q-119)
 Baseline: 0 final designs a month for real farmers; at base SHA 1756d3c the planner exists on test copies only, with a stand-in instead of Claude, and is switched off in production (analyst inspection; MANIFEST.md Approvals handoff v018); farmers ask komy weekly, no count (SRC-006)
 Target: 20 final designs a month within 3 months of launch (Q-013, SRC-020); an accepted "all suggestions" target with no demand baseline (A-002, open); deadline unknown (Q-018)
-Guardrail: The SMS group-buying platform does not change: every test and build check that passes at the base SHA still passes unchanged, and no group-buying page, SMS text or rule changes, apart from the "Farm planner" link on the public front page and the tab for signed-in roles (SRC-001, SRC-008 and SRC-026, Q-034; SRC-010; Q-019, Q-029); no fee, payment, SMS-provider, credit-bureau or messaging-app integration appears (SRC-008, SRC-010); no plan is shown without the warning (SRC-002, Q-004) and the "estimate only" money warning (Q-030, Q-075, Q-128); no price, cost, income or profit is shown as a single exact figure, only as a range with the month it was last checked (Q-116, Q-130); every number in a plan traces to a fixed table whose source is a recorded published source or a qualified checker (Q-008, Q-030, Q-075), except the labels inside the AI pictures, which komy accepted may be wrong and which always say they are for illustration only (Q-117, Q-127); no name, phone number or exact location reaches any AI service (Q-007, Q-010), and nothing but house sizes, bird type, number of birds, part names and the county reaches the picture company (Q-126); no real personal data exists outside production, apart from the hosted test copy exposure komy accepted (SRC-008, SRC-009; handoff v018); nothing of the third-party TikTok images, the reference pictures or the Ghanaian plan is reproduced (SRC-007, SRC-064, Q-133); the month's Claude spending never passes KES 25,000 (Q-012, Q-074), and AI picture spending stays within its own monthly budget, whose amount is set at design (Q-135; how it is guarded: PQ-139); no real farmer's answer reaches the picture company from the hosted test copy before komy's formal risk acceptance and the lawyer's view (lead's instruction; PQ-140). Harm and quality guardrails, counted with nothing about any farmer: komy is alerted whenever more than 1 plan in 4 in a day is withheld by the text check (Q-041, SRC-025); wrong-plan reports are counted monthly and any report of harm to people or birds pauses new plans and final designs until komy has looked against the published sources (Q-129) and, if a rule was found wrong, until the number is replaced from a better published source and the corrected version is approved, and plans already shown that used a rule found wrong carry a fixed notice and are remade at the farmer's next visit (Q-047, Q-076 a, Q-077 b, Q-078 c, Q-079 a, Q-081 a, Q-129)
+Guardrail: The SMS group-buying platform does not change: every test and build check that passes at the base SHA still passes unchanged, and no group-buying page, SMS text or rule changes, apart from the "Farm planner" link on the public front page and the tab for signed-in roles (SRC-001, SRC-008 and SRC-026, Q-034; SRC-010; Q-019, Q-029); no fee, payment, SMS-provider, credit-bureau or messaging-app integration appears (SRC-008, SRC-010); no plan is shown without the warning (SRC-002, Q-004) and the "estimate only" money warning (Q-030, Q-075, Q-128); no price, cost, income or profit is shown as a single exact figure, only as a range with the month it was last checked (Q-116, Q-130); every number in a plan traces to a fixed table whose source is a recorded published source or a qualified checker (Q-008, Q-030, Q-075), except the labels inside the AI pictures, which komy accepted may be wrong and which always say they are for illustration only (Q-117, Q-127); no name, phone number or exact location reaches any AI service (Q-007, Q-010), and nothing but house sizes, bird type, number of birds, part names and the county reaches the picture company (Q-126); no real personal data exists outside production, apart from the hosted test copy exposure komy accepted (SRC-008, SRC-009; handoff v018); nothing of the third-party TikTok images, the reference pictures or the Ghanaian plan is reproduced (SRC-007, SRC-064, Q-133); the month's Claude spending never passes KES 25,000 (Q-012, Q-074), and AI picture spending stays within its own monthly budget, whose amount is set at design (Q-135; guarded like the Claude cap: Q-139); no real farmer's answer reaches the picture company from the hosted test copy before komy's formal risk acceptance and the lawyer's view (lead's instruction, confirmed by komy: Q-140). Harm and quality guardrails, counted with nothing about any farmer: komy is alerted whenever more than 1 plan in 4 in a day is withheld by the text check (Q-041, SRC-025); wrong-plan reports are counted monthly and any report of harm to people or birds pauses new plans and final designs until komy has looked against the published sources (Q-129) and, if a rule was found wrong, until the number is replaced from a better published source and the corrected version is approved, and plans already shown that used a rule found wrong carry a fixed notice and are remade at the farmer's next visit (Q-047, Q-076 a, Q-077 b, Q-078 c, Q-079 a, Q-081 a, Q-129)

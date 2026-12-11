@@ -13,8 +13,10 @@
 > the same day (MANIFEST.md Framing-receipt, "Stage 1: Yes, confirm
 > (Recommended)"). This draft follows the approved brief (`00-brief.md`),
 > the stakeholder map (`01-stakeholders.md`) and komy's recorded answers
-> Q-006 (re-answered), Q-030 and Q-075 (re-answered), and Q-115 to Q-140
-> (MANIFEST.md Questions, every receipt user-turn:2026-12-11). Evidence for
+> Q-006 (re-answered), Q-030 and Q-075 (re-answered), and Q-115 to Q-146
+> (MANIFEST.md Questions, every receipt user-turn:2026-12-11; Q-141 to
+> Q-146 were proposed in this rework as PQ-141 to PQ-146 and recorded under
+> the same numbers). Evidence for
 > ranges: SRC-058 (housing), SRC-059 and SRC-060 (prices), SRC-061
 > (performance and money), SRC-062 (market), SRC-063 (full-page check; its
 > corrections win over SRC-059, SRC-060 and SRC-062), SRC-064 (komy's request
@@ -24,9 +26,9 @@
 >
 > Every `Priority`, every RISK `Treatment`, `Likelihood` and `Impact`, and
 > every number or reading marked "analyst proposal" or "analyst reading" is
-> the analyst's; komy decides them at approval. Six questions are proposed
-> (PQ-141 to PQ-146, "Open questions"); five are blocking for requirements
-> approval.
+> the analyst's; komy decides them at approval. The six questions proposed
+> in the first pass of this rework are answered (Q-141 to Q-146). One new
+> question is proposed (PQ-147, non-blocking, "Open questions").
 
 ## Changes in this rework
 Ids are kept where their meaning still holds and are never reused. No graph
@@ -53,8 +55,8 @@ FR-015, CON-003, VER-009, VER-016, VER-025).
 | Changed | FR-009 | Narrowed: no range refusals (Q-115); only missing or unreadable answers are named |
 | Changed | FR-011 | The notice names the picture company and says its keeping is not yet known (Q-131, Q-136) |
 | Changed | FR-014 | komy looks against the published sources during a harm pause (Q-129) |
-| Changed | FR-015 | More birds than fit, no water or no power: honest advice (Q-046, Q-115; PQ-142) |
-| Changed | FR-016 | The four extra answers work through the fixed tables for each bird type (PQ-141) |
+| Changed | FR-015 | More birds than fit, no water or no power: honest advice; plan for the birds that fit, a mix cut by the same share (Q-046, Q-115, Q-142) |
+| Changed | FR-016 | The four extra answers work through the fixed tables for each bird type; flock start asked per type, broilers day-old only (Q-141) |
 | Changed | FR-017 | A changed table reaches farmers only after komy records its sources and approves it (Q-030, Q-075, Q-129, Q-130) |
 | Changed | NFR-001, NFR-002, NFR-006 | Step 2 with drawing and pictures; test set covers money numbers |
 | Changed | CON-003 | Claude plus one picture company (Q-117, Q-124) |
@@ -68,6 +70,7 @@ FR-015, CON-003, VER-009, VER-016, VER-025).
 | New | VER-031 to VER-038 | Planned checks for the new requirements |
 | Retired (not graph nodes) | LP-P1, LP-P2 as launch preconditions | Moved to "Later checks" as LC-1 and LC-2 (Q-030, Q-075, Q-118); the ids LP-P1 and LP-P2 are not reused |
 | Retired (content) | Budget bands; FR-009 range refusals and its fixtures for ranges, land fit and bands; the "approximate; check costs locally" label | Q-115 (free entry, honest advice); Q-128 (money warning); review requirements-014 F-051 to F-053 concerned the range lines and lapse with them |
+| Updated for Q-141 to Q-146 (second pass) | BR-002, BR-010, BR-011, BR-013, BR-014, FR-001, FR-002, FR-005, FR-014, FR-015, FR-016, FR-017, FR-019, FR-020, FR-023, FR-025, RISK-002, RISK-008, VER-001, VER-002, VER-005, VER-016, VER-017, VER-024, VER-025, VER-027, VER-029, VER-031, VER-035; LP-P3, LP-P4, LC-1, LC-2 | Per-type flock start and one experience question (Q-141); plan for the birds that fit, a mix cut by the same share, reconciled with the far-too-small case (Q-142, with Q-120 and Q-138); what "enough money" pays for and how profit and "about X more" are shown (Q-143); pictures on remakes and failed pictures (Q-144); the "not yet checked by a vet or fundi" line and the materials label (Q-145); the vet and fundi added within 3 months after launch, and what changes then (Q-146) |
 | Unchanged | BR-008, FR-004, FR-006, FR-010, FR-012, FR-013, FR-018, NFR-003, NFR-004, NFR-005, CON-001, CON-002, CON-004, CON-006, RISK-001, RISK-003, RISK-004, RISK-006, RISK-007, RISK-010, RISK-011, RISK-012, RISK-014, RISK-015, and their VER items | Still hold as approved in v014 |
 
 ## Stated once
@@ -168,8 +171,51 @@ quantity surveyor who check the tables after launch (Q-118). **Test copy**
 means local, staging, test and hosted-staging copies, which hold made-up
 data only, apart from the hosted test copy exposure komy accepted (handoff
 v018). **The warning** is the Q-004 text. **The money warning** is the Q-128
-text. **Our drawing** is the exact labelled drawing the planner draws from
+text. **The estimate line** is the one line komy chose (Q-145) saying that
+the numbers are estimates from published sources not yet checked by a vet
+or fundi; **the materials label** is "approximate; confirm with your fundi"
+on the materials list (Q-145); both come off as the later checks are done
+(Q-146, BR-002). **Our drawing** is the exact labelled drawing the planner draws from
 the fixed tables; **AI pictures** come from the picture company.
+
+**How much fits** (Q-046, Q-115, Q-120, Q-138, Q-142, Q-143). New. The
+planner checks the birds asked against the land (the houses and the other
+places, judged on the land's longer and shorter sides) and against the
+money. **The money must pay for** building the houses and the other
+places, the equipment, and the running costs (feed, chicks, labour, water,
+power and the rest the tables hold) until the first sales (Q-143); in a
+mixed plan each type's running costs count until that type's own first
+sales (analyst reading: broilers are sold at about 5 to 6 weeks, layers lay
+from about 5 months, SRC-061). There are three cases:
+1. **All fit:** the plan is for the birds asked.
+2. **Some but not all fit** (FR-015): the plan is for the birds that fit;
+   it says why, and about how much more land or money the number asked
+   would need (Q-142). In a mixed plan every type is cut by the same share,
+   the largest share at which the land and the money both fit, rounded
+   down to whole birds (Q-142; rounding is an analyst reading). Example:
+   200 layers and 300 broilers asked, 60 per cent fits: 120 layers and 180
+   broilers.
+3. **Nothing fits** (FR-019): the plan is for the number asked, under the
+   top line "Your land or money is not enough; you would need about X more"
+   (Q-120, Q-138).
+
+Where case 2 ends and case 3 begins (analyst reading reconciling Q-142
+with Q-120 and Q-138, for komy to confirm at approval): case 2 applies when
+a same-share cut exists that fits the land and the money with every type
+at or above the smallest house the tables allow for it; otherwise case 3.
+For a single bird type this is exactly Q-138's "far too small even for the
+smallest house". For a mix it means that when the same-share cut would push
+any type below its smallest house, the plan is for the number asked with
+the top line, rather than a plan that drops or shrinks one type more than
+the others.
+
+"About X more" (Q-138, Q-142, Q-143): for land, an area in the farmer's
+unit; for money, a range in KES, never one figure (Q-143): its low end is
+the low end of the money needed minus the budget, never below zero, and its
+high end is the high end of the money needed minus the budget; when the
+budget covers the low end but not the high end, the line says "up to about
+KES [high end] more" (analyst reading). X comes from the fixed tables, never
+from the AI.
 
 "Free", "public", "any farmer in Kenya", "add-on", "group buying unchanged"
 and "existing tests unchanged unless the final packet allows a change" are
@@ -210,8 +256,10 @@ confirmed for I-002 (Q-034, SRC-026).
    Q-139); his county (not his exact location); which bird types he wants,
    layers, broilers or improved kienyeji, one or more (Q-006, Q-123), and
    the number of birds of each; water source; power; how the flock starts;
-   how warm the area is; the ground; and his experience (Q-055; choices per
-   bird type: PQ-141). He is never asked for his name or phone number
+   how warm the area is; the ground; and his experience (Q-055). How the
+   flock starts is asked for each bird type chosen, except broilers, which
+   always start as day-old chicks; experience is asked once, with choices
+   that fit every bird type (Q-141). He is never asked for his name or phone number
    (Q-007, Q-010). Nothing is refused for being too small or too large
    (Q-115); only a missing or unreadable answer is named (FR-009).
 4. The fixed tables work out every number: houses, one per bird type or a
@@ -227,20 +275,23 @@ confirmed for I-002 (Q-034, SRC-026).
    choice. When his land or money is far too small even for the smallest
    house, he is still offered the full plan for the birds he asked for, under
    the top line "Your land or money is not enough; you would need about X
-   more" (Q-120, Q-138, FR-019). When some but not all birds fit, see PQ-142
-   and FR-015.
+   more" (Q-120, Q-138, FR-019). When some but not all birds fit, the plan
+   is for the birds that fit, saying why and about how much more the number
+   asked would need (Q-142, FR-015; "How much fits" under "Stated once").
 6. **Step 2, after he says yes** (Q-119): the full mini business plan
    (FR-005): setup costs and running costs per month, including a
    "vaccination (plan with your vet)" cost range with no product, dose or
-   schedule (Q-132), an income range and a profit range, all as ranges only
+   schedule (Q-132), an income range and a profit range per month once the
+   birds produce, plus a first-year total (Q-143), all as ranges only
    (Q-116); a comparison of renting a ready-built poultry house, leasing land
    and building, and building on his own land (Q-121, FR-021); the
    step-by-step roadmap under the full health-tips rule (Q-011, Q-035); our
    exact labelled drawing to build from, with parts named and overall sizes
    only (Q-122, Q-127, FR-022); and up to 3 AI pictures, each saying it is
    for illustration only (Q-117, Q-125, Q-127, FR-023). Every result carries
-   the warning, the money warning, the structure note and the county note
-   (BR-001, BR-010, BR-003, BR-008).
+   the warning, the money warning, the estimate line, the structure note and
+   the county note (BR-001, BR-010, BR-002, BR-003, BR-008); the materials
+   list carries the materials label (Q-145).
 7. The plan is due for deletion 30 days after his last visit and gone from
    the platform within 31 days ("Stated once"). Anthropic's and the picture
    company's keeping are stated in the notice.
@@ -268,11 +319,14 @@ confirmed for I-002 (Q-034, SRC-026).
   still gets the result and, if he says yes, the full plan and pictures,
   drawn for the birds he asked for, under the top line "Your land or money
   is not enough; you would need about X more", with X from the fixed tables,
-  never from the AI (Q-120, Q-138; FR-019). How X is given for money: PQ-143.
+  never from the AI (Q-120, Q-138; FR-019). For money X is a range in KES
+  (Q-143; "How much fits").
 - **Some but not all of the birds asked fit the land or money:** the plan is
-  for the most that fit and says why and about how much more the number
-  asked would need (Q-046 with Q-115; FR-015); whether komy wants this or a
-  plan for the number asked, as in the far-too-small case, is PQ-142.
+  for the birds that fit and says why and about how much more the number
+  asked would need; in a mix each type is cut by the same share (Q-046,
+  Q-115, Q-142; FR-015). When the same-share cut would push a type below
+  its smallest house, the far-too-small case above applies (analyst
+  reading, "How much fits").
 - **Water source "none":** the plan adds the water storage the birds need
   and says a water source must be ready first (Q-046, FR-015).
 - **Power "none":** the plan uses nothing that needs power (Q-046, FR-015).
@@ -301,9 +355,11 @@ confirmed for I-002 (Q-034, SRC-026).
 - **AI text service unavailable or its text fails the check:** "The planner
   is busy, please try again later"; nothing that failed is shown; counts and
   alerts as in FR-012 (Q-020, Q-041, Q-068). Unchanged.
-- **Picture service unavailable, or a picture not made:** what the farmer
-  sees is PQ-144 (recommended: step 2 is shown without the missing pictures,
-  with a fixed line saying the pictures could not be made now).
+- **Picture service unavailable, or a picture not made:** a failed picture
+  never holds up the plan: step 2 is shown without the missing pictures,
+  with a fixed line telling the farmer to use the measured drawing, and a
+  missing picture is tried again at his next visit while the plan's
+  picture set-aside lasts (Q-144, FR-023).
 - **Monthly Claude cap reached:** unchanged (FR-008): new step 1 plans pause
   with the polite message until the next month (Kenya time); farmers who
   hold a step 1 result still get step 2 from the amount set aside.
@@ -326,7 +382,9 @@ confirmed for I-002 (Q-034, SRC-026).
   published source and the corrected table version is recorded and approved
   (Q-047, Q-076 a, Q-079 a, Q-129; FR-014, FR-017); held and shown results
   that used a number found wrong are handled as Q-077 b, Q-078 c and Q-081 a
-  set out (FR-014). Pictures in remakes: PQ-144.
+  set out (FR-014). A remade step 2 gets new AI pictures only if the house
+  details changed and the picture budget has room; otherwise it gets no new
+  pictures (Q-144, FR-023).
 
 ## Kinds of number in a plan
 BR-002 and FR-003 allow only these kinds of number in a plan or roadmap,
@@ -343,16 +401,16 @@ launch (LC-1, LC-2). The labels inside the AI pictures are not checked
 | Sizes of the other places (feed store, water point, manure shed, clean-entry point with footbath) and their placement by ground | manure shed 3 m by 2 m | fixed tables | published sources, komy approves | vet or livestock officer (LC-1) | decided |
 | Feed and water amounts, water storage when water is "none", ventilation sizes by warmth, brooding corner, warmth period, roadmap timings, per bird type | broilers sold at about 5 to 6 weeks | fixed tables | published sources (SRC-058, SRC-061), komy approves | vet or livestock officer (LC-1) | decided |
 | Equipment counts (feeders, drinkers, nest boxes, perches, chick feeders and drinkers) | 8 feeders for 300 layers | fixed tables | published sources, komy approves | vet or livestock officer (LC-1) | decided |
-| Materials quantities | number of iron sheets | fixed tables | published sources, komy approves; label: PQ-145 | fundi or quantity surveyor (LC-2) | decided, label open (PQ-145) |
+| Materials quantities | number of iron sheets | fixed tables | published sources, komy approves; the materials label until LC-2 is done (Q-145, Q-146) | fundi or quantity surveyor (LC-2) | decided (Q-145) |
 | Overall sizes on our drawing: each house and walled section, each named part's overall size, each other place | house 10 m by 6 m; dwarf wall about 0.9 m high | fixed tables | published sources (SRC-058), komy approves | vet (LC-1) for sizes; fundi (LC-2) | decided (Q-122); no beam or post size, post spacing, foundation depth or roof strength, ever (Q-009, Q-122) |
 | Price ranges per item, always with unit and, for feed, bag size | day-old broiler chick about KES 100 to 130 | price table | published sources with the month last checked (SRC-060, SRC-063); komy refreshes (Q-130) | fundi or quantity surveyor for building items (LC-2) | decided (Q-116, Q-130) |
-| Setup cost, running cost per month, vaccination cost range, income and profit ranges, rent versus lease versus build ranges, "about X more" for money | setup about KES 180,000 to 240,000 | worked from the price and performance tables | as the tables they use | as the tables they use | decided (Q-116, Q-121, Q-132); how they are worked out: PQ-143 |
+| Setup cost, running cost per month, vaccination cost range, income and profit ranges, rent versus lease versus build ranges, "about X more" for money | setup about KES 180,000 to 240,000 | worked from the price and performance tables | as the tables they use | as the tables they use | decided (Q-116, Q-121, Q-132, Q-143; "How much fits") |
 | Performance ranges used for income (laying rate, deaths, weeks to market) | 70 to 80 per cent lay | performance table | published sources (SRC-061, SRC-063), komy approves | vet or livestock officer (LC-1) | decided |
 | "About X more" for land | about 120 square metres more | fixed tables | as the house and places tables | as those tables | decided (Q-138) |
 | Months last checked | "last checked in March 2026" | the tables | not a quantity | none needed | decided (Q-128, Q-130) |
 | Step numbers and counts of steps | "Step 3 of 8" | the roadmap's own order | none needed (Q-057) | none | decided |
 | The farmer's own answers repeated back, including his typed budget | "your budget: KES 150,000" | the form | none needed (Q-057) | none | decided |
-| Fixed texts (warning, money warning, notice, county note, top line) | "We do not promise any profit." | approved fixed texts | komy approves (Q-070); lawyer for the warning, money warning, notice and county note (Q-004, Q-016, Q-043, Q-128) | none | decided |
+| Fixed texts (warning, money warning, estimate line, materials label, notice, county note, top line) | "We do not promise any profit." | approved fixed texts | komy approves (Q-070); lawyer for the warning, money warning, estimate line, notice and county note (Q-004, Q-016, Q-043, Q-128, Q-145) | none | decided |
 | Siting distances | none: never shown | left out of plans | withheld by FR-003 (Q-043) | none | decided |
 
 ## Where planner data may sit
@@ -377,13 +435,14 @@ These must be true before the lead asks komy to approve the requirements.
    Framing-receipt, 2026-12-11).
 2. **Met.** Q-006, Q-030, Q-075 (re-answered) and Q-115 to Q-140 are
    answered (MANIFEST.md Questions).
-3. **Not met.** The blocking questions proposed here, PQ-141 to PQ-145, are
-   recorded and answered; PQ-146 is non-blocking.
+3. **Met.** The questions proposed in this rework, Q-141 to Q-146 (five
+   blocking, one non-blocking), are recorded and answered (MANIFEST.md
+   Questions). PQ-147 is new and non-blocking.
 4. **For komy's approval brief.** The analyst readings listed in "Notes for
    the lead" are put to komy to confirm or change, notably LP-P8 (production
    waits for his formal acceptance of the picture-company risk and the
-   lawyer's view, as the test copy does under Q-140) and the materials label
-   (PQ-145).
+   lawyer's view, as the test copy does under Q-140) and where "some fit"
+   ends and "far too small" begins for a mixed plan ("How much fits").
 5. **Risk acceptance is not given here.** komy's statements that he accepts
    the risk of estimates without a qualified checker (Q-030, Q-075) and of
    the picture company's lighter treatment (Q-131, Q-136) are recorded as
@@ -400,8 +459,8 @@ longer launch preconditions (Q-118); their checks are "Later checks" below.
 | LP-P | Check | Who | Source | Verified by |
 | --- | --- | --- | --- | --- |
 | LP-P1, LP-P2 | Retired as launch preconditions (Q-118); see LC-1 and LC-2. Ids not reused | - | Q-030, Q-075, Q-118 | - |
-| LP-P3 | Writes the Swahili warning, money warning, privacy notice (including the Anthropic and picture-company lines) and county note; komy approves | professional translator | Q-042, Q-057, Q-118, Q-128; county note confirmed at the v004 approval | VER-017, VER-020 |
-| LP-P4 | Checks in English and Swahili the warning, the money warning, the notice (including its lines on Anthropic and the picture company) and the county note, and the data handling, including the written exception for Claude outside Kenya; states whether ODPC registration and a DPIA are needed (komy decides if they become launch preconditions); gives a view on sending house sizes, bird type, bird numbers, part names and county to the picture company before its terms and exception exist (LP-P8) | Kenyan lawyer | Q-004, Q-016, Q-036, Q-042, Q-043, Q-050, Q-118, Q-128, Q-136, Q-140; ODPC and DPIA confirmed at the v004 approval | VER-017, VER-020 |
+| LP-P3 | Writes the Swahili warning, money warning, estimate line, privacy notice (including the Anthropic and picture-company lines) and county note; komy approves | professional translator | Q-042, Q-057, Q-118, Q-128, Q-145; county note confirmed at the v004 approval | VER-017, VER-020 |
+| LP-P4 | Checks in English and Swahili the warning, the money warning, the estimate line (Q-145), the notice (including its lines on Anthropic and the picture company) and the county note, and the data handling, including the written exception for Claude outside Kenya; states whether ODPC registration and a DPIA are needed (komy decides if they become launch preconditions); gives a view on sending house sizes, bird type, bird numbers, part names and county to the picture company before its terms and exception exist (LP-P8) | Kenyan lawyer | Q-004, Q-016, Q-036, Q-042, Q-043, Q-050, Q-118, Q-128, Q-136, Q-140, Q-145; ODPC and DPIA confirmed at the v004 approval | VER-017, VER-020 |
 | LP-P5 | Reviews the NFR-006 test set, including its medicine, dose and money texts; the vet or livestock officer reviews the medicine and dose texts later (LC-1) | komy | Q-041, Q-118 (analyst reading: the vet is a later checker) | VER-023 |
 | LP-P6 | The platform's own LP-1 to LP-11 met and recorded (SRC-009, SRC-034) | komy as platform owner | Q-017, Q-036 | VER-028 |
 | LP-P7 | Anthropic terms accepted in writing; komy's dated record of the keeping arrangement and that the notice sentence matches it; the lawyer's transfer check. Unchanged from v014 ("Anthropic's copy") | komy (data-owner); Kenyan lawyer for the transfer check | Q-016, Q-017, Q-036, Q-038, Q-061, Q-064 to Q-067; SRC-037, SRC-041 | VER-028, VER-019, VER-020 |
@@ -409,12 +468,21 @@ longer launch preconditions (Q-118); their checks are "Later checks" below.
 | LP-P9 | Every table version in production carries komy's dated record of its sources and approval (FR-017), and no price range is more than 6 months old at launch (analyst proposal) | komy | Q-030, Q-075, Q-130 | VER-016, VER-028 |
 
 ## Later checks
-Not launch preconditions (Q-118). When they happen is PQ-146.
+Not launch preconditions (Q-118). komy adds the vet and the fundi as
+checkers within 3 months after launch (Q-146; komy chose 3 months over the
+recommended 6). After a checker has checked a table, every later change to
+that table needs that checker's re-check before farmers see it, and the
+"not yet checked" lines come off (Q-146; FR-017, BR-002). Analyst reading
+of "the not-yet-checked lines come off": the materials label comes off
+once LC-2 is done; the estimate line, which names both the vet and the
+fundi, comes off once both LC-1 and LC-2 are done, unless komy approves a
+narrower wording for the time between. What happens if the 3 months pass
+without a checker in place is PQ-147.
 
-| Id | Check | Who | Source |
-| --- | --- | --- | --- |
-| LC-1 | Checks the bird, house, places, feed, water, ventilation, brooding, timing, equipment-count and performance tables for all three bird types, and the medicine and dose texts of the NFR-006 test set | qualified Kenyan vet or livestock officer | Q-002, Q-030, Q-040, Q-118 |
-| LC-2 | Checks the materials tables and the building-item price ranges | qualified fundi or quantity surveyor | Q-031, Q-075, Q-118 |
+| Id | Check | Who | Checker added by (Q-146) | Source |
+| --- | --- | --- | --- | --- |
+| LC-1 | Checks the bird, house, places, feed, water, ventilation, brooding, timing, equipment-count and performance tables for all three bird types, and the medicine and dose texts of the NFR-006 test set | qualified Kenyan vet or livestock officer | within 3 months after launch | Q-002, Q-030, Q-040, Q-118, Q-146 |
+| LC-2 | Checks the materials tables and the building-item price ranges | qualified fundi or quantity surveyor | within 3 months after launch | Q-031, Q-075, Q-118, Q-146 |
 
 ## BR-001 - Every result carries the non-responsibility warning
 Owning-gate: 2
@@ -434,17 +502,17 @@ Open-questions: Q-027
 ## BR-002 - Fixed tables from recorded published sources set every number; the AI only explains
 Owning-gate: 2
 Links: OUTCOME-001
-Statement: Every number in a result or roadmap, in figures or in words, is of a kind listed under "Kinds of number in a plan" and comes from the planner's fixed tables. For now each table value is taken from a recorded published source, with the month it was last checked, and komy approves each table version; a qualified vet or livestock officer and a qualified fundi or quantity surveyor check the tables later, after launch (LC-1, LC-2), and launch does not wait for them. Every result says plainly that its numbers are estimates (BR-010; PQ-145). The AI only explains the numbers and writes the result and roadmap around them. The labels inside the AI pictures are the only numbers or words not set by the tables; every AI picture says it is for illustration only and that the farmer should use our drawing (BR-015).
-Source: SRC-017 and SRC-027 (Q-008); Q-030 and Q-075 (re-answered: "Sources + warning for now: published sources plus a clear estimate-only warning, a qualified checker added later, komy accepts the risk", user-turn:2026-12-11); Q-118; Q-117, Q-127; SRC-058 to SRC-063 (the published evidence)
+Statement: Every number in a result or roadmap, in figures or in words, is of a kind listed under "Kinds of number in a plan" and comes from the planner's fixed tables. For now each table value is taken from a recorded published source, with the month it was last checked, and komy approves each table version; a qualified vet or livestock officer and a qualified fundi or quantity surveyor check the tables later, after launch, added within 3 months after launch (LC-1, LC-2; Q-146), and launch does not wait for them. Every result says plainly that its numbers are estimates: the money warning for money (BR-010), and, on every step 1 result and step 2 plan, on screen and in any form the farmer can keep, one estimate line in English and Swahili, translated by the professional translator and checked by the Kenyan lawyer before launch, komy approving the wording (Q-145); proposed English wording, from the option komy chose: "Bird numbers, sizes, feed, water and materials are estimates from published sources. They have not yet been checked by a vet or a fundi." The materials list says "approximate; confirm with your fundi" (Q-145). Once a later checker has checked a table, every later change to it needs that checker's re-check before farmers see it, and the not-yet-checked lines come off as "Later checks" sets out (Q-146). The AI only explains the numbers and writes the result and roadmap around them. The labels inside the AI pictures are the only numbers or words not set by the tables; every AI picture says it is for illustration only and that the farmer should use our drawing (BR-015).
+Source: SRC-017 and SRC-027 (Q-008); Q-030 and Q-075 (re-answered: "Sources + warning for now: published sources plus a clear estimate-only warning, a qualified checker added later, komy accepts the risk", user-turn:2026-12-11); Q-118; Q-117, Q-127; Q-145 ("Warning line + fundi note (Recommended)"), Q-146 ("Within 3 months"), user-turn:2026-12-11; SRC-058 to SRC-063 (the published evidence)
 Rationale: Fixed tables can be traced and corrected; AI text cannot be relied on to keep numbers right.
 Owner: product-owner
 Priority: must
 Consequence-of-omission: The AI invents densities, sizes or money figures that overcrowd birds or mislead the farmer about money.
 Example: Given made-up tables giving 300 layers in 60 square metres, when Claude writes the plan, then the plan says 300 layers, never another number.
-Acceptance-oracle: For each made-up fixture, every number in the shown result and roadmap, in figures, in words or mixed, in English and in Swahili, is of an allowed kind and equals the value the fixed tables give for those inputs; no number of any other kind appears; every table version used in production carries komy's dated record naming each value's published source and month last checked and his approval (FR-017, VER-016); and the estimate line approved under PQ-145 is on every result.
+Acceptance-oracle: For each made-up fixture, every number in the shown result and roadmap, in figures, in words or mixed, in English and in Swahili, is of an allowed kind and equals the value the fixed tables give for those inputs; no number of any other kind appears; every table version used in production carries komy's dated record naming each value's published source and month last checked and his approval (FR-017, VER-016); the approved estimate line appears word for word in each language on every step 1 result and step 2 plan, on screen and printed, and the materials label on every materials list, while their later checks are not done; the translator's text and the lawyer's check of the estimate line are recorded before launch (LP-P3, LP-P4); within 3 months after launch komy's record of the vet and the fundi added as checkers exists (VER-016).
 Assumptions: PA-05 (published sources are good enough for honest ranges), proposed in `00-brief.md`
-Dependencies: FR-017; LP-P9
-Open-questions: PQ-145, PQ-146
+Dependencies: FR-017; LP-P3, LP-P4, LP-P9
+Open-questions: PQ-147
 
 ## BR-003 - Layout, parts and overall sizes only; structure left to a qualified person
 Owning-gate: 2
@@ -558,8 +626,8 @@ Open-questions: none
 Owning-gate: 2
 Links: OUTCOME-001
 Verification: VER-032
-Statement: Every price, cost, income and profit figure the planner shows is a range (a low and a high value), never a single exact figure; each range comes from the fixed tables, whose values carry a recorded published source and the month they were last checked; the month last checked is shown with the figures; a range more than 6 months old is flagged in the plan; every result showing money carries the money warning, in English and Swahili: "All prices, costs and profits are estimates from published sources last checked in [month]. They change. Check prices locally before you spend money. We do not promise any profit." komy approves the wording, the professional translator writes the Swahili and the Kenyan lawyer checks it before launch. komy refreshes chick, feed, egg, bird, cement and iron-sheet price ranges every 3 months and the rest once a year. No Ghanaian or other non-Kenyan figure is used.
-Source: Q-116 ("Prices: Ranges only"), Q-128 ("Yes, as written (Recommended)"), Q-130 ("You, every 3 months (Recommended)"), Q-133 (no Ghanaian figures), all user-turn:2026-12-11; SRC-060, SRC-061, SRC-063 (prices move fast; some figures thought current were years old)
+Statement: Every price, cost, income and profit figure the planner shows is a range (a low and a high value), never a single exact figure; each range comes from the fixed tables, whose values carry a recorded published source and the month they were last checked; the month last checked is shown with the figures; a range more than 6 months old is flagged in the plan; every result showing money carries the money warning, in English and Swahili: "All prices, costs and profits are estimates from published sources last checked in [month]. They change. Check prices locally before you spend money. We do not promise any profit." komy approves the wording, the professional translator writes the Swahili and the Kenyan lawyer checks it before launch. komy refreshes chick, feed, egg, bird, cement and iron-sheet price ranges every 3 months and the rest once a year. Profit is shown as a range per month once the birds produce, and as a range for the first-year total; "about X more" for money is a range too (Q-143, "How much fits"). No Ghanaian or other non-Kenyan figure is used.
+Source: Q-116 ("Prices: Ranges only"), Q-128 ("Yes, as written (Recommended)"), Q-130 ("You, every 3 months (Recommended)"), Q-133 (no Ghanaian figures), Q-143 ("Build + run to first sale (Recommended)"), all user-turn:2026-12-11; SRC-060, SRC-061, SRC-063 (prices move fast; some figures thought current were years old)
 Rationale: Farmers may spend or borrow on the strength of a figure; ranges, dates and a plain warning keep the estimate honest.
 Owner: product-owner
 Priority: must
@@ -568,13 +636,13 @@ Example: Given made-up tables with a day-old layer chick range of KES 150 to 175
 Acceptance-oracle: For every made-up fixture, no money figure shows as a single value; every money figure shows its month last checked; every range whose month is more than 6 whole months before the current month (Kenya time) is flagged and no other is; the money warning appears word for word in each language with the month filled in from the tables; the lawyer's check of both languages is recorded before launch (LP-P4).
 Assumptions: PA-04 (farmers read "estimate only" ranges as estimates), proposed in `00-brief.md`
 Dependencies: FR-020; LP-P3, LP-P4
-Open-questions: PQ-143
+Open-questions: none
 
 ## BR-011 - AI pictures have their own monthly budget, guarded like the Claude cap
 Owning-gate: 2
 Links: OUTCOME-001
-Statement: The AI pictures are paid from a separate monthly picture budget; the KES 25,000 stays for Claude. The picture budget works like the Claude cap: a new step 1 plan starts only if the picture budget can also cover the most that plan's pictures may cost, and that amount is set aside for its pictures, so every farmer who holds a step 1 result can get his pictures within the budget; the most one plan's pictures may cost is set at the design stage with komy confirming; the budget's monthly amount is decided at the design stage once picture companies are compared and real prices are known; all money is in Kenya shillings.
-Source: Q-135 ("Separate picture budget ... Amount: Decide at design stage"), Q-139 ("Yes to both (Recommended): picture budget works like the Claude cap, per-plan limit set at design with komy confirming, KES, metres or feet"), Q-125 (up to 3 pictures), all user-turn:2026-12-11
+Statement: The AI pictures are paid from a separate monthly picture budget; the KES 25,000 stays for Claude. The picture budget works like the Claude cap: a new step 1 plan starts only if the picture budget can also cover the most that plan's pictures may cost, and that amount is set aside for its pictures, so every farmer who holds a step 1 result can get his pictures within the budget; the most one plan's pictures may cost is set at the design stage with komy confirming; the budget's monthly amount is decided at the design stage once picture companies are compared and real prices are known; all money is in Kenya shillings. A remade step 2 gets new pictures only if its house details changed and the picture budget has room, and a failed picture never holds up the plan (Q-144, FR-023).
+Source: Q-135 ("Separate picture budget ... Amount: Decide at design stage"), Q-139 ("Yes to both (Recommended): picture budget works like the Claude cap, per-plan limit set at design with komy confirming, KES, metres or feet"), Q-125 (up to 3 pictures), Q-144 ("New only if house changed (Recommended)"), all user-turn:2026-12-11
 Rationale: Pictures cost money per plan; without a guard komy's monthly spending has no upper limit.
 Owner: sponsor
 Priority: must
@@ -583,7 +651,7 @@ Example: Given a made-up picture budget of KES 300, a per-plan picture limit of 
 Acceptance-oracle: As FR-025, NFR-007 and VER-037.
 Assumptions: none
 Dependencies: FR-025; the amount and the per-plan limit set at Gate 3 or 4 with komy confirming
-Open-questions: PQ-144
+Open-questions: none
 
 ## BR-012 - The picture company gets only allowed details, under a lighter privacy treatment until a date after launch
 Owning-gate: 2
@@ -603,8 +671,8 @@ Open-questions: none
 ## BR-013 - Honest advice instead of refusals
 Owning-gate: 2
 Links: OUTCOME-001
-Statement: Length, width and budget are typed freely, with no bands or upper or lower limits, and the planner gives an honest opinion instead of refusing: it says plainly what fits, what does not, and about how much more land or money it would take. When the land or money is far too small even for the smallest house, the farmer still gets the full plan and pictures, drawn for the number of birds he asked for, with strong warnings and the top line "Your land or money is not enough; you would need about X more"; X comes from the fixed tables, never from the AI.
-Source: SRC-064 (komy: "should be manual entry; all should be flexible not restricted and based on the entries we should give an honest opinion"); Q-115 ("Accept, advise honestly (Recommended)"), Q-120 ("Full plan anyway"), Q-138 ("House they asked for"), all user-turn:2026-12-11; Q-008 (X from the tables, analyst reading)
+Statement: Length, width and budget are typed freely, with no bands or upper or lower limits, and the planner gives an honest opinion instead of refusing: it says plainly what fits, what does not, and about how much more land or money it would take. When some but not all of the birds fit, the plan is for the birds that fit, saying why and about how much more the number asked would need, a mixed plan cut by the same share for every type (Q-142). When the land or money is far too small even for the smallest house (for a mix, as "How much fits" sets out), the farmer still gets the full plan and pictures, drawn for the number of birds he asked for, with strong warnings and the top line "Your land or money is not enough; you would need about X more"; X comes from the fixed tables, never from the AI.
+Source: SRC-064 (komy: "should be manual entry; all should be flexible not restricted and based on the entries we should give an honest opinion"); Q-115 ("Accept, advise honestly (Recommended)"), Q-120 ("Full plan anyway"), Q-138 ("House they asked for"), Q-142 ("Plan for 300 (Recommended)"), Q-143 ("about X more as a range"), all user-turn:2026-12-11; Q-008 (X from the tables, analyst reading)
 Rationale: komy wants farmers advised, not turned away; the refusals of v014 stopped real use on the test copy.
 Owner: product-owner
 Priority: must
@@ -613,7 +681,7 @@ Example: Given made-up land of 4 m by 3 m and 500 layers asked, when the farmer 
 Acceptance-oracle: As FR-002, FR-015 and FR-019: no length, width or budget that is a number above zero is ever refused; every result whose land or money does not fit states it and gives "about X more" from the tables.
 Assumptions: PA-06 (farmers read the top line and do not build or borrow as if the plan fitted), proposed in `00-brief.md`
 Dependencies: FR-002, FR-015, FR-019
-Open-questions: PQ-142, PQ-143
+Open-questions: none
 
 ## BR-014 - Three bird types and mixes, deep litter only, each type in its own house or walled section
 Owning-gate: 2
@@ -628,7 +696,7 @@ Example: Given made-up inputs of 200 layers and 300 broilers, when step 2 is sho
 Acceptance-oracle: For fixtures of each single type and each mix of two and three types, every result has one house or walled section per type, each sized from that type's tables, no cage anywhere, and money per type and in total.
 Assumptions: none
 Dependencies: FR-001, FR-002, FR-005, FR-022
-Open-questions: PQ-141
+Open-questions: none
 
 ## BR-015 - The farmer builds from our exact drawing; AI pictures are for illustration only
 Owning-gate: 2
@@ -649,33 +717,33 @@ Open-questions: none
 Owning-gate: 2
 Links: BR-005, BR-004, BR-013, BR-014
 Verification: VER-001
-Statement: A public page in English and Swahili, reachable without sign-in, from a "Farm planner" link on the public front page and, for signed-in roles, a tab, collects exactly: the length and width of the space the farmer can build on, each a typed number, in metres or feet (he picks the unit); his budget, a typed number in Kenya shillings; county from the list of Kenya's 47 counties; one or more bird types from layers, broilers and improved kienyeji, with the number of birds of each type as a typed whole number; water source (piped, borehole, rain tank, none); power (mains, solar, none); how the flock starts, how warm the area is (hot; warm; cool highland; not sure), what the ground is like (flat and dry; sloping; gets wet after rain; not sure) and his experience with chickens, with the choices for flock start and experience by bird type as PQ-141 settles (today: flock start day-old chicks; young growing birds; birds ready to lay; not sure; experience first time; a few home chickens; kept layers). Only fixed choices and typed numbers; no free-text, name, phone or exact-location field. Length, width and budget have no bands and no upper or lower limit: any number greater than zero is accepted (Q-115); a missing or unreadable answer gets the FR-009 message. The page states that it covers layers, broilers and improved kienyeji, on deep litter only.
-Source: SRC-001, SRC-017 and SRC-027 (Q-007, Q-010), SRC-020 (Q-021, Q-029), SRC-024 (Q-045), SRC-025 (Q-015), SRC-030 (Q-055); Q-006 (re-answered), Q-115, Q-123, Q-139 (KES; metres or feet), user-turn:2026-12-11; SRC-064 (komy: "manual entry ... flexible not restricted")
+Statement: A public page in English and Swahili, reachable without sign-in, from a "Farm planner" link on the public front page and, for signed-in roles, a tab, collects exactly: the length and width of the space the farmer can build on, each a typed number, in metres or feet (he picks the unit); his budget, a typed number in Kenya shillings; county from the list of Kenya's 47 counties; one or more bird types from layers, broilers and improved kienyeji, with the number of birds of each type as a typed whole number; water source (piped, borehole, rain tank, none); power (mains, solar, none); how the flock starts, how warm the area is (hot; warm; cool highland; not sure), what the ground is like (flat and dry; sloping; gets wet after rain; not sure) and his experience with chickens (Q-141): how the flock starts is asked once for each bird type chosen, layers and improved kienyeji each with day-old chicks; young growing birds; birds ready to lay; not sure, and not asked for broilers, which always start as day-old chicks; experience is asked once per plan, with first time; a few home chickens; kept chickens as a business before. Only fixed choices and typed numbers; no free-text, name, phone or exact-location field. Length, width and budget have no bands and no upper or lower limit: any number greater than zero is accepted (Q-115); a missing or unreadable answer gets the FR-009 message. The page states that it covers layers, broilers and improved kienyeji, on deep litter only.
+Source: SRC-001, SRC-017 and SRC-027 (Q-007, Q-010), SRC-020 (Q-021, Q-029), SRC-024 (Q-045), SRC-025 (Q-015), SRC-030 (Q-055); Q-006 (re-answered), Q-115, Q-123, Q-139 (KES; metres or feet), Q-141 ("Per-type start (Recommended)"), user-turn:2026-12-11; SRC-064 (komy: "manual entry ... flexible not restricted")
 Rationale: The flow starts from what the farmer has, in his own numbers, without identifying him.
 Owner: product-owner
 Priority: must
 Consequence-of-omission: No plan can be prepared, farmers are forced into bands that do not fit them, or identifying details are collected.
 Example: Given a visitor not signed in, when he opens the planner, then he can type 12 by 8 metres and KES 150,000, tick layers and broilers with 200 and 300 birds, and answer the fixed choices; there is no band list and no field for name or phone.
-Acceptance-oracle: A client with no session gets the form in English and in Swahili; its fields are exactly those listed, each fixed-choice field with exactly its listed choices; there is no budget band, bird-type free text or free-text field; on a test copy, lengths and widths of 0.5 m, 3 m and 5,000 m, the same in feet, and budgets of KES 1, KES 150,000 and KES 50,000,000 are each accepted with otherwise valid answers and lead to a result, never to a refusal for size or amount.
+Acceptance-oracle: A client with no session gets the form in English and in Swahili; its fields are exactly those listed, each fixed-choice field with exactly its listed choices; choosing layers or improved kienyeji adds one flock-start question for that type, choosing broilers adds none, and experience appears once whatever the types chosen; there is no budget band, bird-type free text or free-text field; on a test copy, lengths and widths of 0.5 m, 3 m and 5,000 m, the same in feet, and budgets of KES 1, KES 150,000 and KES 50,000,000 are each accepted with otherwise valid answers and lead to a result, never to a refusal for size or amount.
 Assumptions: Farmers can reach and use a web page on a phone with internet (A-001, open)
 Dependencies: none
-Open-questions: PQ-141
+Open-questions: none
 
 ## FR-002 - Step 1: space check, budget check and rough money ranges
 Owning-gate: 2
 Links: BR-002, BR-004, BR-001, BR-013, BR-014, BR-010
 Verification: VER-002
-Statement: For answers that can be read, the planner works out with the fixed tables, for each bird type asked: the house or walled section the birds need, the other places the plan needs (feed store, water point, manure shed and clean-entry point with footbath, at their table sizes and placement for the ground answer), and the money; Claude then writes the step 1 result around those numbers in the farmer's language, and the planner shows: (a) a space check: whether the land, judged on its longer and shorter sides, holds the houses and the other places, and if not, what would fit and about how much more land the birds asked would need; (b) a budget check: whether the typed budget covers what PQ-143 settles (recommended: setup plus running costs until the first sales), and if not, about how much more; (c) rough money ranges: total setup cost, running cost per month and profit range (analyst reading of "rough"; the item-by-item money is in step 2); and the warning, the money warning, the estimate line (PQ-145), the structure note and the county note. The result offers the private link and a confirm choice for step 2. Where the land or money does not hold all the birds asked, FR-015 and FR-019 apply. No sketch or drawing is shown in step 1.
-Source: Q-116 ("Space check, Budget check, Profit estimate, Step-by-step roadmap"), Q-119 ("quick result: space check, budget check, rough money ranges"), user-turn:2026-12-11; SRC-002 (Q-001), SRC-017 (Q-007, Q-008), SRC-024 (Q-039, the other places), SRC-030 (Q-043, Q-055)
+Statement: For answers that can be read, the planner works out with the fixed tables, for each bird type asked: the house or walled section the birds need, the other places the plan needs (feed store, water point, manure shed and clean-entry point with footbath, at their table sizes and placement for the ground answer), and the money; Claude then writes the step 1 result around those numbers in the farmer's language, and the planner shows: (a) a space check: whether the land, judged on its longer and shorter sides, holds the houses and the other places, and if not, what would fit and about how much more land the birds asked would need; (b) a budget check: whether the typed budget covers building the houses and the other places, the equipment and the running costs until the first sales (Q-143, "How much fits"), and if not, about how much more, as a range in KES; (c) rough money ranges: total setup cost, running cost per month, and profit as a range per month once the birds produce and a range for the first-year total (Q-143; analyst reading of "rough": totals only, the item-by-item money is in step 2); and the warning, the money warning, the estimate line (Q-145, BR-002), the structure note and the county note. The result offers the private link and a confirm choice for step 2. Where the land or money does not hold all the birds asked, FR-015 and FR-019 apply. No sketch or drawing is shown in step 1.
+Source: Q-116 ("Space check, Budget check, Profit estimate, Step-by-step roadmap"), Q-119 ("quick result: space check, budget check, rough money ranges"), Q-142, Q-143, Q-145, user-turn:2026-12-11; SRC-002 (Q-001), SRC-017 (Q-007, Q-008), SRC-024 (Q-039, the other places), SRC-030 (Q-043, Q-055)
 Rationale: The farmer sees quickly and honestly whether his idea fits before asking for the full plan.
 Owner: product-owner
 Priority: must
 Consequence-of-omission: The farmer gets no early honest view, or a full plan he cannot use.
-Example: Given made-up tables, 12 m by 8 m, KES 400,000, 300 layers, Nakuru, borehole, solar, birds ready to lay, warm, flat and dry, first time, when he submits, then step 1 says the land holds a 10 m by 6 m house and the other places, the budget covers setup and running costs until the first eggs at the low end of the range but not the high end, and shows a setup range, a monthly running range and a monthly profit range, each with the month last checked, under the warning, the money warning, the estimate line, the structure note and the county note.
-Acceptance-oracle: For each made-up fixture (single types and mixes, land and money that fit, fit partly and fit not at all), the shown result has a space check, a budget check and the three rough ranges; every number equals the table outputs; it states plainly when the land or money does not fit and gives "about X more" from the tables; no drawing or picture is shown; the warning, money warning, estimate line, structure note and county note are present.
+Example: Given made-up tables, 12 m by 8 m, KES 400,000, 300 layers, Nakuru, borehole, solar, birds ready to lay, warm, flat and dry, first time, when he submits, then step 1 says the land holds a 10 m by 6 m house and the other places, the budget covers building, equipment and running costs until the first eggs at the low end of the range but not the high end, so he may need up to about KES [high end minus 400,000] more, and shows a setup range, a monthly running range, a monthly profit range once laying and a first-year profit range, each with the month last checked, under the warning, the money warning, the estimate line, the structure note and the county note.
+Acceptance-oracle: For each made-up fixture (single types and mixes, land and money that fit, fit partly and fit not at all), the shown result has a space check, a budget check and the rough ranges (setup, monthly running, monthly profit once producing, first-year profit); every number equals the table outputs; the budget check compares the budget with building, equipment and running costs until the first sales; it states plainly when the land or money does not fit and gives "about X more" from the tables, for money as a range in KES; no drawing or picture is shown; the warning, money warning, estimate line, structure note and county note are present.
 Assumptions: none
-Dependencies: FR-001; PQ-143
-Open-questions: PQ-142, PQ-143, PQ-145
+Dependencies: FR-001
+Open-questions: none
 
 ## FR-003 - AI text is checked before it is shown
 Owning-gate: 2
@@ -713,17 +781,17 @@ Open-questions: Q-026
 Owning-gate: 2
 Links: BR-004, BR-001, BR-002, BR-003, BR-010, BR-014, BR-015
 Verification: VER-005
-Statement: When the farmer confirms his step 1 result, the planner prepares, in his language, the full mini business plan: (a) setup costs item by item (houses, other places, equipment, materials with quantities, first birds), each a range; (b) running costs per month item by item (feed with its bag size, labour, water, power, litter and others the tables hold), including a "vaccination (plan with your vet)" cost range with no product, dose or schedule; (c) an income range and a profit range, on the basis PQ-143 settles; (d) the rent versus lease versus build comparison (FR-021); (e) the full step-by-step roadmap per bird type, following the full health-tips rule (general husbandry only, no medicine, vaccine product, dose or diagnosis, health problems referred to a registered vet or para-professional; it may say "plan your vaccinations with a vet"); (f) our exact labelled drawing (FR-022); (g) up to 3 AI pictures (FR-023); (h) the warning, the money warning, the estimate line (PQ-145), the structure note and the county note; and reflects the four extra answers (FR-016). For a mixed plan each type's figures and the totals are shown (BR-014). Its layout may take inspiration from the Ghanaian rented versus self-built plan komy showed, never copying it and using no Ghanaian figure (Q-133, CON-005). Every number comes from the fixed tables.
-Source: SRC-002 (Q-001), SRC-013, SRC-019 (Q-011), SRC-025 (Q-035), SRC-020 (Q-005, the materials list); Q-116, Q-119, Q-121, Q-122, Q-127, Q-132, Q-133 (user-turn:2026-12-11); SRC-064
+Statement: When the farmer confirms his step 1 result, the planner prepares, in his language, the full mini business plan: (a) setup costs item by item (houses, other places, equipment, materials with quantities, first birds), each a range; (b) running costs per month item by item (feed with its bag size, labour, water, power, litter and others the tables hold), including a "vaccination (plan with your vet)" cost range with no product, dose or schedule; (c) an income range, a profit range per month once the birds produce, and a range for the first-year total (Q-143; analyst reading of "first-year total": income less running costs over the 12 months from the arrival of the first birds, the months before the first sales included, with the setup cost shown beside it, not subtracted); (d) the rent versus lease versus build comparison (FR-021); (e) the full step-by-step roadmap per bird type, following the full health-tips rule (general husbandry only, no medicine, vaccine product, dose or diagnosis, health problems referred to a registered vet or para-professional; it may say "plan your vaccinations with a vet"); (f) our exact labelled drawing (FR-022); (g) up to 3 AI pictures (FR-023); (h) the warning, the money warning, the estimate line (Q-145, BR-002), the structure note and the county note, and the materials label on the materials list until the fundi's check is done (Q-145, Q-146); and reflects the four extra answers (FR-016). For a mixed plan each type's figures and the totals are shown (BR-014). Its layout may take inspiration from the Ghanaian rented versus self-built plan komy showed, never copying it and using no Ghanaian figure (Q-133, CON-005). Every number comes from the fixed tables.
+Source: SRC-002 (Q-001), SRC-013, SRC-019 (Q-011), SRC-025 (Q-035), SRC-020 (Q-005, the materials list); Q-116, Q-119, Q-121, Q-122, Q-127, Q-132, Q-133, Q-143, Q-145 (user-turn:2026-12-11); SRC-064
 Rationale: The full plan is what the farmer starts his business from.
 Owner: product-owner
 Priority: must
 Consequence-of-omission: The farmer gets only the quick result, with no costs, roadmap or drawing to act on.
-Example: Given a confirmed made-up plan for 300 layers, when the farmer opens his link, then he sees setup and monthly cost ranges item by item, including the vaccination cost range, an income and profit range, the three-way comparison, the roadmap, our drawing and up to 3 AI pictures, with the warnings and notes.
-Acceptance-oracle: For each confirmed fixture, the step 2 plan holds parts (a) to (h); every money figure is a range with its month; materials quantities and equipment counts equal the table outputs; no medicine, vaccine product, dose, schedule or diagnosis appears and every roadmap step on bird health refers to a registered vet or para-professional; no Ghanaian figure or copied text appears; the warnings and notes are on the page, our drawing and the printable form.
+Example: Given a confirmed made-up plan for 300 layers, when the farmer opens his link, then he sees setup and monthly cost ranges item by item, including the vaccination cost range, an income range, a monthly profit range once laying and a first-year profit range, the three-way comparison, the roadmap, our drawing and up to 3 AI pictures, with the warnings and notes.
+Acceptance-oracle: For each confirmed fixture, the step 2 plan holds parts (a) to (h); every money figure is a range with its month; materials quantities and equipment counts equal the table outputs; no medicine, vaccine product, dose, schedule or diagnosis appears and every roadmap step on bird health refers to a registered vet or para-professional; no Ghanaian figure or copied text appears; the warnings and notes, the estimate line included, are on the page, our drawing and the printable form; the materials list carries the materials label while LC-2 is not done.
 Assumptions: none
 Dependencies: FR-004; FR-020 to FR-023
-Open-questions: PQ-143, PQ-145
+Open-questions: none
 
 ## FR-006 - Deletion after 30 days
 Owning-gate: 2
@@ -857,8 +925,8 @@ Open-questions: none
 Owning-gate: 2
 Links: BR-002, BR-003
 Verification: VER-024
-Statement: Unchanged from v014 in every rule, except who looks and how a wrong number is corrected (Q-129), and in names (step 1, step 2, fixed tables). komy records each wrong-plan report as a count with nothing about any farmer. When a report says people or birds were harmed, he records it as a harm report. From then until komy has looked against the published sources (Q-129; or, once a later checker covers that kind of number, as PQ-146 settles) and resumes, the planner starts no AI request for a new step 1 plan and none for a step 2 plan, and no picture request (Q-047, Q-076 a). komy records what he found as soon as he has looked, as a record of its own, apart from any resume: either that no table value was found wrong, or which table values were. If a value was found wrong, the pause lasts until it is replaced from a better published source in a new table version recorded and approved under FR-017, and the planner refuses a resume before then (Q-079 a, Q-129). During the pause existing links keep working and count as visits; a new-plan submit shows the pause message; a confirm shows a polite fixed message (Q-070), makes no request and keeps the plan, its confirm choice and its set-aside amounts (FR-008, FR-025); set-aside amounts follow FR-008 and FR-025; a month change does not end the pause. A step 1 or step 2 request already running when the harm report is recorded is held back (Q-077 b): if it passes FR-003 it is kept but not shown; the farmer sees the pause message (with his private link, for a held step 1 result); its actual cost is recorded; a held step 1 result keeps its step 2 set-aside amount; a held step 2 is paid from its set-aside amount. After the resume a held result is shown as written only if no table version it used was replaced during the pause; otherwise it is removed at the resume and remade under the new version at the farmer's next visit (Q-078 c). From komy's record that a value was found wrong, every result already shown that used the version found wrong shows a fixed notice that it used a figure since corrected, during the pause too, and is remade under the corrected version at the farmer's next visit after the resume, cap and limits applying (Q-081 a); a noticed step 1 result cannot be confirmed until it is remade; a step 2 made under the corrected version for such a plan carries a fixed notice that it was made under corrected figures; a plan that used only versions not found wrong is untouched. Only an opening that counts as a visit starts a remake, never komy's help opening or a link preview; a visit while a remake runs starts no second request and shows the busy message; at most one remake attempt per visit and at most 3 per plan in a Kenya day; a failed remake keeps the plan and its set-aside amounts; remakes are paid as FR-008 says, are not limited by FR-018, count in FR-012 as plans requested, and do not count again in FR-010. Whether a remade step 2 gets new AI pictures, and how they are paid, is PQ-144. The readings above were confirmed at the v012 approval (MANIFEST.md Approvals, requirements/v012); the change of who looks is komy's Q-129 answer.
-Source: SRC-025 (Q-047), SRC-030 (Q-057), SRC-047 (Q-076 a), SRC-048 (Q-077 b), SRC-049 (Q-078 c), SRC-050 (Q-079 a), SRC-051 (Q-081 a); Q-129 ("You check sources (Recommended): komy checks against the published sources and records what he found, wrong numbers replaced from a better source before plans resume", user-turn:2026-12-11); SRC-043 (Q-070); SRC-045 (Q-074 A); Q-135, Q-139 (picture set-aside)
+Statement: Unchanged from v014 in every rule, except who looks and how a wrong number is corrected (Q-129), and in names (step 1, step 2, fixed tables). komy records each wrong-plan report as a count with nothing about any farmer. When a report says people or birds were harmed, he records it as a harm report. From then until komy has looked against the published sources (Q-129) and resumes, the planner starts no AI request for a new step 1 plan and none for a step 2 plan, and no picture request (Q-047, Q-076 a). komy records what he found as soon as he has looked, as a record of its own, apart from any resume: either that no table value was found wrong, or which table values were. If a value was found wrong, the pause lasts until it is replaced from a better published source in a new table version recorded and approved under FR-017 (for a table a later checker has already checked, that includes the checker's re-check, Q-146), and the planner refuses a resume before then (Q-079 a, Q-129). During the pause existing links keep working and count as visits; a new-plan submit shows the pause message; a confirm shows a polite fixed message (Q-070), makes no request and keeps the plan, its confirm choice and its set-aside amounts (FR-008, FR-025); set-aside amounts follow FR-008 and FR-025; a month change does not end the pause. A step 1 or step 2 request already running when the harm report is recorded is held back (Q-077 b): if it passes FR-003 it is kept but not shown; the farmer sees the pause message (with his private link, for a held step 1 result); its actual cost is recorded; a held step 1 result keeps its step 2 set-aside amount; a held step 2 is paid from its set-aside amount. After the resume a held result is shown as written only if no table version it used was replaced during the pause; otherwise it is removed at the resume and remade under the new version at the farmer's next visit (Q-078 c). From komy's record that a value was found wrong, every result already shown that used the version found wrong shows a fixed notice that it used a figure since corrected, during the pause too, and is remade under the corrected version at the farmer's next visit after the resume, cap and limits applying (Q-081 a); a noticed step 1 result cannot be confirmed until it is remade; a step 2 made under the corrected version for such a plan carries a fixed notice that it was made under corrected figures; a plan that used only versions not found wrong is untouched. Only an opening that counts as a visit starts a remake, never komy's help opening or a link preview; a visit while a remake runs starts no second request and shows the busy message; at most one remake attempt per visit and at most 3 per plan in a Kenya day; a failed remake keeps the plan and its set-aside amounts; remakes are paid as FR-008 says, are not limited by FR-018, count in FR-012 as plans requested, and do not count again in FR-010. A remade step 2 gets new AI pictures only as FR-023 sets out (Q-144). The readings above were confirmed at the v012 approval (MANIFEST.md Approvals, requirements/v012); the change of who looks is komy's Q-129 answer.
+Source: SRC-025 (Q-047), SRC-030 (Q-057), SRC-047 (Q-076 a), SRC-048 (Q-077 b), SRC-049 (Q-078 c), SRC-050 (Q-079 a), SRC-051 (Q-081 a); Q-129 ("You check sources (Recommended): komy checks against the published sources and records what he found, wrong numbers replaced from a better source before plans resume", user-turn:2026-12-11); SRC-043 (Q-070); SRC-045 (Q-074 A); Q-135, Q-139 (picture set-aside); Q-144 (pictures on remakes), Q-146 (re-check after a checker is added)
 Rationale: A pause stops a wrong figure from reaching more farmers while komy looks.
 Owner: risk-owner
 Priority: must
@@ -866,31 +934,31 @@ Consequence-of-omission: A figure that hurts birds or people keeps producing pla
 Example: Given 2 made-up wrong-plan reports in June, then a harm report on 20 June, and farmer A holding a step 1 result with KES 6 set aside for his step 2 text and KES 30 for his pictures, when a farmer starts a new plan on 21 June, then he sees the pause message; when A confirms, he sees the fixed message and both set-aside amounts stay; on 25 June komy records that the made-up layer density value was found wrong, and a resume on 28 June is refused; on 2 July a new table version taking the density from a better published source is recorded and approved, komy resumes, and a farmer D whose step 1 result shown on 10 June used the old density, and who saw the notice from 25 June, gets a remade step 1 result at his next visit.
 Acceptance-oracle: On a test copy with made-up data and a moved clock: (1) reports appear only as monthly counts; (2) after a harm report and until the resume, no step 1, step 2 or picture request starts, a new-plan submit shows the pause message and a confirm shows the approved fixed message with the plan and its set-aside amounts unchanged; (3) existing links open during the pause; (4) set-aside amounts change only as FR-008 and FR-025 allow, and a month change leaves the pause in place; (5) after the resume, new plans start and a waiting confirm makes its step 2 request; (6) held results are handled as the statement says, with no new request when no version they used changed; (7) a running request that fails is handled as FR-003, FR-008 and FR-012 say and nothing is held; (8) after a version used by held results is replaced, they are never shown, and the first counted visit remakes each, within the remake bound and the cap; (9) while a value recorded as found wrong has no approved newer version, the resume is refused; (10) shown results that used the version found wrong show the notice from komy's record on, during the pause too, are remade after the resume at the first counted visit, and a noticed step 1 result cannot be confirmed until remade; (11) remakes appear in FR-012's counts and not again in FR-010's.
 Assumptions: none
-Dependencies: FR-008, FR-025 (set-aside amounts); FR-003; FR-004; FR-017 (table versions); "Last visit"; the fixed-wording list (Q-070)
-Open-questions: PQ-144, PQ-146
+Dependencies: FR-008, FR-025 (set-aside amounts); FR-003; FR-004; FR-017 (table versions); FR-023 (pictures on remakes); "Last visit"; the fixed-wording list (Q-070)
+Open-questions: none
 
 ## FR-015 - More birds than fit, no water or no power still get honest advice and a plan
 Owning-gate: 2
 Links: BR-002, BR-013
 Verification: VER-025
-Statement: When the land or the budget holds some but not all of the birds asked (but at least the smallest house; otherwise FR-019), the planner plans for the most birds that fit, says plainly why, and says about how much more land or money the number asked would need, from the fixed tables (Q-046 "plan for the most that fit and say why", with Q-115's honest opinion; whether komy prefers a plan for the number asked, as in the far-too-small case, is PQ-142). In a mixed plan the most that fit is worked out per type in the order PQ-142 settles. When the water source is "none", the plan adds the water storage the birds need, from the tables, and says a water source must be ready before the birds arrive. When power is "none", the plan uses nothing that needs power and says so.
-Source: SRC-024 (Q-046); Q-115 (user-turn:2026-12-11)
+Statement: When the land or the budget holds some but not all of the birds asked (case 2 of "How much fits"; otherwise FR-019), the planner plans for the birds that fit, says plainly why, and says about how much more land (as an area in the farmer's unit) or money (as a range in KES) the number asked would need, from the fixed tables (Q-046, Q-115, Q-142, Q-143). The budget limits the birds through what the money must pay for: building, the other places, equipment and running costs until the first sales (Q-143). In a mixed plan every type is cut by the same share, the largest share at which the land and the money both fit, rounded down to whole birds (Q-142; rounding an analyst reading); if no such cut keeps every type at or above its smallest house, FR-019 applies (analyst reading, "How much fits"). When the water source is "none", the plan adds the water storage the birds need, from the tables, and says a water source must be ready before the birds arrive. When power is "none", the plan uses nothing that needs power and says so.
+Source: SRC-024 (Q-046); Q-115, Q-142 ("Plan for 300 (Recommended): plan for the birds that fit, say why, and about how much more the full number would need, in a mix each type cut by the same share"), Q-143 (user-turn:2026-12-11)
 Rationale: The farmer still gets a useful, honest plan, and every number comes from the tables.
 Owner: product-owner
 Priority: must
 Consequence-of-omission: The building team decides planner behaviour, or farmers with no water or power get nothing.
-Example: Given made-up land that holds 300 layers and a target of 500, when the farmer submits, then the plan is for 300 layers and says the land holds no more than 300 and that 500 would need about 40 square metres more.
-Acceptance-oracle: For a fixture where the land holds part of the birds asked, the plan's bird number equals the most the tables allow, a reason is shown and the "about X more" figure equals the tables' output; the same for a fixture where only the budget limits; for water "none" the plan shows the table's storage amount and the water-first message; for power "none" no element needs power and the plan says so.
+Example: Given made-up land that holds 300 layers and a target of 500, when the farmer submits, then the plan is for 300 layers and says the land holds no more than 300 and that 500 would need about 40 square metres more. Given instead 200 layers and 300 broilers asked and land and money that hold 60 per cent of each, the plan is for 120 layers and 180 broilers.
+Acceptance-oracle: For a fixture where the land holds part of the birds asked, the plan's bird number equals the most the tables allow, a reason is shown and the "about X more" figure equals the tables' output; the same for a fixture where only the budget limits, with X as a range in KES; for a mixed fixture every type's planned number equals the number asked times the same largest fitting share, rounded down, and a mixed fixture where that cut would put a type below its smallest house gets the FR-019 plan instead; for water "none" the plan shows the table's storage amount and the water-first message; for power "none" no element needs power and the plan says so.
 Assumptions: none
-Dependencies: FR-002
-Open-questions: PQ-142
+Dependencies: FR-002, FR-019
+Open-questions: none
 
 ## FR-016 - The four extra answers shape the plan only through the fixed tables
 Owning-gate: 2
 Links: BR-002, BR-003, BR-005, BR-014
 Verification: VER-027
-Statement: The plan uses the four extra answers, for each bird type, with every number from the fixed tables. How the flock starts: for day-old chicks or young growing birds, a brooding corner, how warmth is given and for how long, young-bird feed amounts and the longer timings the tables give; for birds ready to lay (layers and kienyeji), the full house from the start; the choices offered per bird type are settled by PQ-141. How warm the area is: ventilation sizes follow the tables for that choice. What the ground is like: placement of the houses, manure shed and water point follows the tables, and for sloping or wet ground a note to have drainage checked by the fundi, with no foundation or raised-floor design. Experience: changes only the roadmap's wording and learning steps, never a number. For every "not sure", the tables' "not sure" setting. With power "none" and young birds, warmth only in a way the tables allow without power. The four answers are kept, sent to Claude and deleted like the other answers, and are never sent to the picture company.
-Source: SRC-030 (Q-055, Q-057); SRC-017 (Q-008, Q-009); SRC-024 (Q-040, Q-046); Q-006, Q-123, Q-126 (user-turn:2026-12-11); SRC-061 (brooding hazards)
+Statement: The plan uses the four extra answers, for each bird type, with every number from the fixed tables. How the flock starts: for day-old chicks or young growing birds, a brooding corner, how warmth is given and for how long, young-bird feed amounts and the longer timings the tables give; for birds ready to lay (layers and kienyeji), the full house from the start; broilers always start as day-old chicks and get no flock-start question, so every broiler plan has the brooding corner and young-bird timings (Q-141). How warm the area is: ventilation sizes follow the tables for that choice. What the ground is like: placement of the houses, manure shed and water point follows the tables, and for sloping or wet ground a note to have drainage checked by the fundi, with no foundation or raised-floor design. Experience (asked once per plan: first time; a few home chickens; kept chickens as a business before, Q-141): changes only the roadmap's wording and learning steps, never a number. For every "not sure", the tables' "not sure" setting. With power "none" and young birds, warmth only in a way the tables allow without power. The four answers are kept, sent to Claude and deleted like the other answers, and are never sent to the picture company.
+Source: SRC-030 (Q-055, Q-057); SRC-017 (Q-008, Q-009); SRC-024 (Q-040, Q-046); Q-006, Q-123, Q-126, Q-141 (user-turn:2026-12-11); SRC-061 (brooding hazards; broilers bought as day-old chicks)
 Rationale: Each answer changes what the plan shows; none identifies the farmer.
 Owner: product-owner
 Priority: must
@@ -898,24 +966,24 @@ Consequence-of-omission: The extra answers are ignored, or the AI decides warmth
 Example: Given made-up inputs with broilers as day-old chicks, a hot area, wet ground, first time and power "none", when the plan is prepared, then it shows the tables' brooding corner and no-power warmth method, the hot-area ventilation, placement on the higher side with a drainage note, and extra learning steps, all numbers equal to the table outputs.
 Acceptance-oracle: For fixtures covering every offered choice of the four inputs for each bird type, including each "not sure" and day-old chicks with power "none", every number equals the table outputs; experience changes no number; no foundation or raised-floor design; no warmth method the tables do not name.
 Assumptions: none
-Dependencies: FR-017 (the tables); PQ-141
-Open-questions: PQ-141
+Dependencies: FR-017 (the tables)
+Open-questions: none
 
 ## FR-017 - A table version reaches farmers only with komy's recorded sources and approval
 Owning-gate: 2
 Links: BR-002, BR-010
 Verification: VER-029
-Statement: Every fixed table (houses, places, feed, water, ventilation, brooding, timings, equipment, materials, prices, performance and money) is kept in numbered versions. A version is used for a plan shown to a farmer only when komy has recorded, with the date and naming that exact version, for each value its published source and the month it was last checked, and his approval. A changed value, a price refresh (Q-130) or a replacement after a harm pause (Q-129) is a new version under the same rule. Production never uses a version without such a record. Each result records the versions it used (needed by FR-014). Once a later checker is added (LC-1, LC-2), what that checker's check means for later versions is settled then (PQ-146).
-Source: Q-030 and Q-075 (re-answered: "published sources plus a clear estimate-only warning, a qualified checker added later, komy accepts the risk"), Q-118, Q-129, Q-130 (user-turn:2026-12-11); SRC-063 (figures thought current were years old; bag size must stay with each feed price)
+Statement: Every fixed table (houses, places, feed, water, ventilation, brooding, timings, equipment, materials, prices, performance and money) is kept in numbered versions. A version is used for a plan shown to a farmer only when komy has recorded, with the date and naming that exact version, for each value its published source and the month it was last checked, and his approval. A changed value, a price refresh (Q-130) or a replacement after a harm pause (Q-129) is a new version under the same rule. Production never uses a version without such a record. Each result records the versions it used (needed by FR-014). komy adds the later checkers within 3 months after launch (LC-1, LC-2; Q-146). Once a checker has checked a table, a later version of that table is used for farmers only when, besides komy's record, that checker's dated re-check of the changed values is recorded; and for the tables a checker has checked, the not-yet-checked lines come off as "Later checks" sets out (Q-146).
+Source: Q-030 and Q-075 (re-answered: "published sources plus a clear estimate-only warning, a qualified checker added later, komy accepts the risk"), Q-118, Q-129, Q-130, Q-146 ("Within 3 months": komy chose this over the recommended 6) (user-turn:2026-12-11); SRC-063 (figures thought current were years old; bag size must stay with each feed price)
 Rationale: Every number a farmer sees must trace to a dated source komy has looked at, since no qualified checker stands behind it yet.
 Owner: product-owner
 Priority: must
 Consequence-of-omission: An untraced or mistyped value reaches every later plan with nobody having looked (RISK-002).
 Example: Given production using made-up table version 3 with a layers feed range of KES 3,300 to 3,700 per 70 kg bag last checked in February 2026, when komy enters version 4 with a new range, then plans keep using version 3 until komy's dated record of version 4's sources, months and approval exists.
-Acceptance-oracle: On a test copy, a changed made-up table version without komy's record is never used; the same version with the record is used; every result records the versions it used; by inspection of the production records, every version used since launch carries komy's dated record naming it, with a source and month for each value and, for feed prices, the bag size.
+Acceptance-oracle: On a test copy, a changed made-up table version without komy's record is never used; the same version with the record is used; every result records the versions it used; by inspection of the production records, every version used since launch carries komy's dated record naming it, with a source and month for each value and, for feed prices, the bag size; on a test copy, for a made-up table marked as checked by a made-up checker, a changed version with komy's record but without the checker's re-check is never used, and with both it is used; the materials label is absent once a made-up LC-2 record exists, and the estimate line is absent once made-up LC-1 and LC-2 records both exist, and present otherwise.
 Assumptions: PA-05 (proposed in `00-brief.md`)
 Dependencies: none
-Open-questions: PQ-146
+Open-questions: PQ-147
 
 ## FR-018 - Daily limits on new plans, with a polite message
 Owning-gate: 2
@@ -937,24 +1005,24 @@ Open-questions: none
 Owning-gate: 2
 Links: BR-013, BR-001, BR-010
 Verification: VER-031
-Statement: When the land cannot hold even the smallest house the tables allow for a bird type asked, together with the other places, or the budget does not cover even the smallest such house on the basis PQ-143 settles, the step 1 result says so plainly and still offers step 2; step 2 is then the full plan and pictures drawn and costed for the number of birds the farmer asked for, and every result of that plan, step 1 and step 2, on screen and printed, starts with the top line "Your land or money is not enough; you would need about X more", in English and Swahili, where X is the land (in the farmer's unit, as an area) or the money (in KES, as PQ-143 settles), or both, worked out from the fixed tables, never by the AI. The strong warnings komy chose are this top line, the warning and the money warning on every page (Q-120, Q-138, Q-128). The top line's exact two-language wording joins komy's fixed-wording list (Q-070).
-Source: Q-120 ("Full plan anyway"), Q-138 ("House they asked for: ... with a top line: Your land or money is not enough, you would need about X more"), user-turn:2026-12-11; Q-008 (X from the tables, analyst reading)
+Statement: When the land cannot hold even the smallest house the tables allow for a bird type asked, together with the other places, or the budget does not cover even the smallest such house with its building, equipment and running costs until the first sales (Q-143), or, for a mixed plan, no same-share cut fits with every type at or above its smallest house (analyst reading, "How much fits"), the step 1 result says so plainly and still offers step 2; step 2 is then the full plan and pictures drawn and costed for the number of birds the farmer asked for, and every result of that plan, step 1 and step 2, on screen and printed, starts with the top line "Your land or money is not enough; you would need about X more", in English and Swahili, where X is the land (in the farmer's unit, as an area) or the money (in KES, as a range, Q-143), or both, worked out from the fixed tables, never by the AI. The strong warnings komy chose are this top line, the warning and the money warning on every page (Q-120, Q-138, Q-128). The top line's exact two-language wording joins komy's fixed-wording list (Q-070).
+Source: Q-120 ("Full plan anyway"), Q-138 ("House they asked for: ... with a top line: Your land or money is not enough, you would need about X more"), Q-142 (the some-fit case, FR-015), Q-143 (what money must pay for; X as a range), user-turn:2026-12-11; Q-008 (X from the tables, analyst reading)
 Rationale: komy chose to give such farmers the whole picture of what their idea would take, with an honest top line.
 Owner: product-owner
 Priority: must
 Consequence-of-omission: Farmers with too little land or money get nothing, or get a plan that does not say plainly it cannot be built on what they have (RISK-019).
 Example: Given made-up land of 4 m by 3 m, KES 20,000 and 500 layers, when the farmer submits, then step 1 says the land and money are not enough and gives about how much more of each; when he confirms, step 2 shows the drawing and money for 500 layers with the top line on every page.
-Acceptance-oracle: For fixtures with land too small, money too small and both, in metres and in feet, step 1 states it, the top line appears first on every step 1 and step 2 page and printed form in the page's language, X equals the tables' output in the right unit, and the drawing and money are for the number of birds asked.
+Acceptance-oracle: For fixtures with land too small, money too small and both, in metres and in feet, step 1 states it, the top line appears first on every step 1 and step 2 page and printed form in the page's language, X equals the tables' output in the right unit, money X shown as a range in KES, and the drawing and money are for the number of birds asked; a mixed fixture whose same-share cut would put a type below its smallest house is handled here, not under FR-015.
 Assumptions: PA-06 (proposed in `00-brief.md`)
-Dependencies: FR-002, FR-005; PQ-143
-Open-questions: PQ-143
+Dependencies: FR-002, FR-005, FR-015
+Open-questions: none
 
 ## FR-020 - Every money figure is a dated range from the tables, flagged when old
 Owning-gate: 2
 Links: BR-010, BR-002
 Verification: VER-032
-Statement: Every price, cost, income and profit figure in a result is shown as a range (low to high, in KES) worked out from the fixed tables (FR-017); each shows, or sits under, the month its values were last checked; where a figure draws on values checked in different months, the oldest month is shown (analyst proposal). A range whose month last checked is more than 6 whole months before the current month (Kenya time) is flagged in the plan with a fixed line (Q-070) saying it may be out of date. Every feed price carries its bag size. Where the tables hold no recorded published source for a figure, the plan shows no number for it and a fixed line saying no reliable published figure was found (analyst reading: no number without a source). Every result with money carries the money warning (BR-010), its [month] filled from the tables (the oldest month in the plan, analyst proposal).
-Source: Q-116, Q-128, Q-130 (user-turn:2026-12-11); SRC-060, SRC-063 (prices move; bag size; old figures)
+Statement: Every price, cost, income and profit figure in a result is shown as a range (low to high, in KES) worked out from the fixed tables (FR-017); each shows, or sits under, the month its values were last checked; where a figure draws on values checked in different months, the oldest month is shown (analyst proposal). A range whose month last checked is more than 6 whole months before the current month (Kenya time) is flagged in the plan with a fixed line (Q-070) saying it may be out of date. Every feed price carries its bag size. Where the tables hold no recorded published source for a figure, the plan shows no number for it and a fixed line saying no reliable published figure was found (analyst reading: no number without a source). Every result with money carries the money warning (BR-010), its [month] filled from the tables (the oldest month in the plan, analyst proposal). Profit is shown per month once the birds produce and as a first-year total, and "about X more" for money is a range, as FR-002, FR-005 and "How much fits" set out (Q-143).
+Source: Q-116, Q-128, Q-130, Q-143 (user-turn:2026-12-11); SRC-060, SRC-063 (prices move; bag size; old figures)
 Rationale: A money figure is only as good as its date and source.
 Owner: product-owner
 Priority: must
@@ -963,7 +1031,7 @@ Example: Given made-up tables with feed checked in February 2026 and iron sheets
 Acceptance-oracle: On a test copy with a moved clock: no money figure shows as one value; every one carries its month; exactly the ranges older than 6 whole months are flagged; every feed price names its bag size; a figure with no recorded source shows the no-figure line and no number; the money warning appears with the oldest month.
 Assumptions: PA-04 (proposed in `00-brief.md`)
 Dependencies: FR-017
-Open-questions: PQ-143
+Open-questions: none
 
 ## FR-021 - Rent a ready-built house, lease land and build, or build on own land
 Owning-gate: 2
@@ -1001,17 +1069,17 @@ Open-questions: none
 Owning-gate: 2
 Links: BR-015, BR-011, BR-004
 Verification: VER-035
-Statement: In step 2 only, the planner asks the one chosen picture company for at most 3 pictures of the house or houses, which may carry labels (Q-117, Q-125). Every AI picture is shown with a fixed line, in the farmer's language, that it is for illustration only, may contain mistakes, and that he should use the measured drawing (Q-127); the exact two-language wording joins komy's fixed-wording list (Q-070). No picture request is made for step 1, before the farmer confirms, during a harm pause (FR-014), beyond the plan's picture set-aside (FR-025), or from the hosted test copy for a visitor's answers before LP-P8's records exist (FR-026). The pictures are kept with the plan and deleted with it (FR-006). The planner counts pictures requested, made and not made, per day and per month, with nothing about any farmer. What the farmer sees when a picture cannot be made, and whether a remade step 2 gets new pictures, is PQ-144.
-Source: Q-117, Q-119, Q-125 ("Up to 3 pictures"), Q-127 ("Our exact drawing (Recommended): the AI picture always says for illustration only, may contain mistakes, use the measured drawing"), user-turn:2026-12-11
+Statement: In step 2 only, the planner asks the one chosen picture company for at most 3 pictures of the house or houses, which may carry labels (Q-117, Q-125). Every AI picture is shown with a fixed line, in the farmer's language, that it is for illustration only, may contain mistakes, and that he should use the measured drawing (Q-127); the exact two-language wording joins komy's fixed-wording list (Q-070). No picture request is made for step 1, before the farmer confirms, during a harm pause (FR-014), beyond the plan's picture set-aside (FR-025), or from the hosted test copy for a visitor's answers before LP-P8's records exist (FR-026). The pictures are kept with the plan and deleted with it (FR-006). The planner counts pictures requested, made and not made, per day and per month, with nothing about any farmer. **A failed picture** (the company down, refusing, or a picture not made) never holds up the plan: step 2 is shown without the missing picture, with a fixed line telling the farmer to use the measured drawing (Q-144; proposed English wording from the option komy chose: "The pictures could not be made now; use the measured drawing."); as in that option, the missing picture is tried again at the farmer's next visit that counts under "Last visit", once per visit, while the rest of the plan's picture set-aside amount covers its most cost, and never during a harm pause. **A remade step 2** (FR-014) gets new pictures only if the house details sent to the picture company (house sizes, bird types, numbers of birds or part names) changed and the picture budget has room: then the old pictures are removed and new ones are requested, paid from what is left of the plan's picture set-aside amount plus the free room in the month's picture budget (FR-025); if the house details changed and there is no room, the old pictures are removed and the remade step 2 is shown with no pictures and the fixed line (Q-144). If the house details did not change, no new pictures are requested and the old pictures stay, since they still show the same house (analyst reading of "otherwise no pictures" as "no new pictures").
+Source: Q-117, Q-119, Q-125 ("Up to 3 pictures"), Q-127 ("Our exact drawing (Recommended): the AI picture always says for illustration only, may contain mistakes, use the measured drawing"), Q-144 ("New only if house changed (Recommended): new pictures only if house details changed and the picture budget has room, otherwise no pictures, a failed picture never holds up the plan and a line says use the measured drawing"), user-turn:2026-12-11
 Rationale: Appealing pictures help farmers see the house; the line keeps them from building from a wrong label.
 Owner: product-owner
 Priority: must
 Consequence-of-omission: Pictures appear without the illustration-only line, or cost runs beyond what was set aside.
-Example: Given a confirmed made-up plan, when step 2 is shown, then up to 3 pictures appear, each with the approved illustration-only line beneath it.
-Acceptance-oracle: On a test copy with a picture stand-in: no picture request is made for step 1, for an unconfirmed plan or during a harm pause; at most 3 pictures are requested per plan; every picture shown carries the approved line in the page's language; the counts equal the stand-in's results and hold nothing about any farmer; deleting the plan removes its pictures.
+Example: Given a confirmed made-up plan, when step 2 is shown, then up to 3 pictures appear, each with the approved illustration-only line beneath it; given a stand-in that fails the second picture, then step 2 is shown at once with two pictures and the fixed "use the measured drawing" line, and the second picture is tried again at his next visit from what is left of his set-aside amount; given a remade step 2 whose house grew from 10 m by 6 m to 12 m by 6 m and a picture budget with no free room, then the old pictures are gone and the plan shows no pictures and the fixed line.
+Acceptance-oracle: On a test copy with a picture stand-in: no picture request is made for step 1, for an unconfirmed plan or during a harm pause; at most 3 pictures are shown per plan; every picture shown carries the approved line in the page's language; a failing or silent stand-in never delays or withholds step 2, which shows the fixed line in place of each missing picture; a missing picture is requested again only at a later counted visit, at most once per visit, outside a harm pause, and only while the plan's set-aside rest covers it; for a remade step 2 with changed house details, the old pictures are removed and new ones are requested only when the set-aside rest plus the free room covers their most cost, at most 3; with unchanged house details, no picture request is made and the old pictures stay; the counts equal the stand-in's results and hold nothing about any farmer; deleting the plan removes its pictures.
 Assumptions: none
-Dependencies: FR-005, FR-024, FR-025, FR-026; the company chosen at design (Q-124)
-Open-questions: PQ-144
+Dependencies: FR-005, FR-014, FR-024, FR-025, FR-026; the company chosen at design (Q-124)
+Open-questions: none
 
 ## FR-024 - Only allowed fields go to the picture company
 Owning-gate: 2
@@ -1033,17 +1101,17 @@ Open-questions: none
 Owning-gate: 2
 Links: BR-011
 Verification: VER-037
-Statement: The planner records the cost of each picture request in KES (at komy's exchange rate if the company bills in another currency), kept with the rate. Before each new step 1 plan it checks, besides FR-008's Claude check, that the month's recorded picture cost, plus everything set aside for pictures of plans already started, plus the per-plan picture limit, stays within the monthly picture budget; if not, the new plan does not start and the farmer sees the polite pause message, until the next month (East Africa Time). When the plan starts, the per-plan picture limit is set aside for its pictures; when the farmer confirms, his pictures are paid from it, so they are made even while new plans are paused; what is not used is released when step 2 is shown or the plan is deleted, and a step 1 start that produces no shown result releases it at once. A picture request starts only if its most cost fits in what is left of the plan's set-aside amount. Amounts set aside at the month change count against the new month. The monthly picture budget and the per-plan limit are set at the design stage, the limit with komy confirming (Q-135, Q-139).
-Source: Q-135, Q-139 ("picture budget works like the Claude cap"), Q-125 (user-turn:2026-12-11); FR-008 (the Claude cap's rules, which Q-139 copies)
+Statement: The planner records the cost of each picture request in KES (at komy's exchange rate if the company bills in another currency), kept with the rate. Before each new step 1 plan it checks, besides FR-008's Claude check, that the month's recorded picture cost, plus everything set aside for pictures of plans already started, plus the per-plan picture limit, stays within the monthly picture budget; if not, the new plan does not start and the farmer sees the polite pause message, until the next month (East Africa Time). When the plan starts, the per-plan picture limit is set aside for its pictures; when the farmer confirms, his pictures are paid from it, so they are made even while new plans are paused; what is not used is released when step 2 is shown with all its pictures or the plan is deleted (a step 2 shown with a missing picture keeps the rest for the retry FR-023 allows, Q-144), and a step 1 start that produces no shown result releases it at once. A picture request for a first step 2, or a retry of a missing picture, starts only if its most cost fits in what is left of the plan's set-aside amount. A picture request for a remade step 2 (FR-023) starts only if its most cost fits in what is left of the plan's set-aside amount plus the free room under the month's picture budget (recorded cost plus all amounts set aside, subtracted from the budget); when it does not fit, no request is made and the remade step 2 is shown without pictures, never held back (Q-144). Amounts set aside at the month change count against the new month. The monthly picture budget and the per-plan limit are set at the design stage, the limit with komy confirming (Q-135, Q-139).
+Source: Q-135, Q-139 ("picture budget works like the Claude cap"), Q-125, Q-144 (user-turn:2026-12-11); FR-008 (the Claude cap's rules, which Q-139 copies)
 Rationale: komy's picture spending stays within its budget, and farmers who confirmed still get their pictures.
 Owner: sponsor
 Priority: must
 Consequence-of-omission: Picture spending has no limit, or farmers who confirmed get no pictures.
 Example: Given a made-up picture budget of KES 300, a per-plan limit of KES 30, KES 250 recorded and KES 30 set aside, when a new farmer starts, then he sees the pause message and no request is made (250 + 30 + 30 = 310); when the waiting farmer confirms, 3 pictures costing KES 24 are made from his KES 30 and KES 6 is released.
-Acceptance-oracle: As NFR-007 and VER-037: recorded picture cost plus set-aside amounts never passes the budget; no new step 1 starts when the check fails; a confirmed plan's pictures are made from its set-aside amount; failed starts release at once; unused amounts are released when step 2 is shown; amounts carry into the new month.
+Acceptance-oracle: As NFR-007 and VER-037: recorded picture cost plus set-aside amounts never passes the budget; no new step 1 starts when the check fails; a confirmed plan's pictures are made from its set-aside amount; failed starts release at once; unused amounts are released when step 2 is shown with all its pictures, and kept for retries while a picture is missing; amounts carry into the new month; a remade step 2's picture request starts only when its set-aside rest plus the free room covers its most cost, and otherwise none is made and the remade step 2 is shown without pictures.
 Assumptions: none
 Dependencies: FR-008; the budget and limit set at Gate 3 or 4
-Open-questions: PQ-144
+Open-questions: none
 
 ## FR-026 - The hosted test copy sends nothing real to the picture company before komy's acceptance and the lawyer's view
 Owning-gate: 2
@@ -1142,7 +1210,7 @@ Source: Q-135, Q-139 (user-turn:2026-12-11)
 Owner: sponsor
 Priority: must
 Scenario: Many farmers (source) start plans and confirm them, some pictures failing, across a month change (stimulus) on a test copy with a lowered made-up picture budget and per-plan limit (environment), on the planner (artifact); new plans stop once the picture budget's room left covers only amounts set aside, and confirmed plans still get their pictures (response).
-Measure: recorded picture cost for any month at most the picture budget set at design (on the test copy, at most the lowered budget), with no picture request started that could pass it; at every moment recorded picture cost plus amounts set aside at most the budget; 0 confirmed plans refused their pictures for the budget; at most 3 pictures per plan
+Measure: recorded picture cost for any month at most the picture budget set at design (on the test copy, at most the lowered budget), with no picture request started that could pass it; at every moment recorded picture cost plus amounts set aside at most the budget; 0 confirmed plans refused their first step 2 pictures for the budget; at most 3 pictures shown per plan
 Verification-method: automated test with made-up costs
 
 ## CON-001 - The group-buying platform stays unchanged
@@ -1226,7 +1294,7 @@ Verification: VER-016, VER-029
 Statement: A wrong density, ventilation, water, warmth or performance value, taken from a published source that is wrong, old or optimistic (sellers of chicks and feed publish figures, SRC-059 to SRC-061; some figures were years older than thought, SRC-063), overcrowds or harms birds or misleads the farmer about money, in every plan that uses it, with no qualified checker behind it until after launch (Q-118).
 Likelihood: medium
 Impact: high
-Treatment: proposed reduce: every value traced to a recorded published source and month, komy approving each version (FR-017); the estimate line and the money warning on every result (BR-002, BR-010; PQ-145); the later checkers (LC-1, LC-2; PQ-146); harm reports pause new plans and step 2 until komy has looked against the sources, a wrong value replaced from a better source before resuming, held and shown results handled as Q-077 b, Q-078 c and Q-081 a (FR-014, Q-129); residual: a farmer who does not return sees no notice, printed copies do not change, and a value found wrong outside a harm pause gives shown plans no notice. komy said he accepts the risk of estimates without a qualified checker for now (Q-030, Q-075); the formal acceptance is the risk-owner's, at a later gate
+Treatment: proposed reduce: every value traced to a recorded published source and month, komy approving each version (FR-017); the estimate line and the money warning on every result (BR-002, BR-010; Q-145); the later checkers added within 3 months after launch, with their re-check of later changes to the tables they checked (LC-1, LC-2; Q-146); harm reports pause new plans and step 2 until komy has looked against the sources, a wrong value replaced from a better source before resuming, held and shown results handled as Q-077 b, Q-078 c and Q-081 a (FR-014, Q-129); residual: a farmer who does not return sees no notice, printed copies do not change, and a value found wrong outside a harm pause gives shown plans no notice. komy said he accepts the risk of estimates without a qualified checker for now (Q-030, Q-075); the formal acceptance is the risk-owner's, at a later gate
 Acceptance-owner: risk-owner
 Residual: yes
 
@@ -1292,7 +1360,7 @@ Verification: VER-016, VER-029
 Statement: A materials list over- or under-states quantities, so the farmer buys too much or too little, or gives too few feeders, drinkers, nest boxes or perches, harming welfare; with no fundi or vet check before launch (Q-118).
 Likelihood: medium
 Impact: medium
-Treatment: proposed reduce: values from recorded published sources approved by komy (FR-017), the label or estimate line PQ-145 settles, the later checks (LC-1, LC-2); acceptance is the risk-owner's decision
+Treatment: proposed reduce: values from recorded published sources approved by komy (FR-017), the estimate line and the materials label "approximate; confirm with your fundi" (Q-145), the later checks with checkers added within 3 months after launch (LC-1, LC-2; Q-146); acceptance is the risk-owner's decision
 Acceptance-owner: risk-owner
 Residual: yes
 
@@ -1430,13 +1498,13 @@ Residual: yes
 
 ## VER-001 - Form without sign-in has only allowed fields and choices, with free entry
 Owning-gate: 2
-Method: automated test: a client with no session opens the form in English and in Swahili, lists its fields, and checks each fixed-choice field's choices against FR-001 (bird types layers, broilers and improved kienyeji; flock start and experience as PQ-141 settles; no budget band); then submits, with otherwise valid answers, lengths and widths of 0.5 m, 3 m and 5,000 m and the same in feet, and budgets of KES 1, 150,000 and 50,000,000, and checks each leads to a result and none to a refusal; checks money labels are in KES and land units are metres or feet
+Method: automated test: a client with no session opens the form in English and in Swahili, lists its fields, and checks each fixed-choice field's choices against FR-001 (bird types layers, broilers and improved kienyeji; one flock-start question per layer or kienyeji type chosen and none for broilers, experience asked once, with the Q-141 choices; no budget band); then submits, with otherwise valid answers, lengths and widths of 0.5 m, 3 m and 5,000 m and the same in feet, and budgets of KES 1, 150,000 and 50,000,000, and checks each leads to a result and none to a refusal; checks money labels are in KES and land units are metres or feet
 Environment: test copy with made-up data
 Evidence-owner: tester (building team)
 
 ## VER-002 - Step 1 matches the tables and carries the warnings and notes
 Owning-gate: 2
-Method: automated test over made-up fixtures (each bird type, mixes; land and money that fit, fit partly and fit not at all) with the AI stand-in: the space check, budget check and three rough ranges are present, every number equals the table outputs, no drawing or picture is shown, and the warning, money warning, estimate line, structure note and county note are present; plus komy's inspection of sample results
+Method: automated test over made-up fixtures (each bird type, mixes; land and money that fit, fit partly and fit not at all) with the AI stand-in: the space check, budget check and rough ranges (setup, monthly running, monthly profit once producing, first-year profit) are present, every number equals the table outputs, the budget check uses building, equipment and running costs until the first sales, and money "about X more" is a range in KES, no drawing or picture is shown, and the warning, money warning, estimate line, structure note and county note are present; plus komy's inspection of sample results
 Environment: test copy with made-up data
 Evidence-owner: tester (building team); inspection by product-owner
 
@@ -1454,7 +1522,7 @@ Evidence-owner: tester (building team)
 
 ## VER-005 - Step 2 only after confirmation and with the approved contents
 Owning-gate: 2
-Method: automated test plus product-owner inspection: for confirmed made-up fixtures, step 2 holds parts (a) to (h) of FR-005; no step 2, drawing or picture exists for an unconfirmed plan; every money figure is a dated range; the roadmap follows the full health-tips rule; no Ghanaian figure or copied text appears
+Method: automated test plus product-owner inspection: for confirmed made-up fixtures, step 2 holds parts (a) to (h) of FR-005; no step 2, drawing or picture exists for an unconfirmed plan; every money figure is a dated range; profit shows per month once producing and as a first-year total; the estimate line is present and the materials list carries the materials label while LC-2 is not done; the roadmap follows the full health-tips rule; no Ghanaian figure or copied text appears
 Environment: test copy with made-up data
 Evidence-owner: tester (building team); inspection by product-owner
 
@@ -1520,13 +1588,13 @@ Evidence-owner: product-owner
 
 ## VER-016 - Every table value has a recorded published source and komy's approval
 Owning-gate: 2
-Method: inspection before launch and at each table change: every value of every table version in use names its published source and the month it was last checked, feed prices name their bag size, and the version carries komy's dated approval (FR-017, LP-P9); no figure has a source that SRC-063 found to be older than its stated date used as a current price; after LC-1 and LC-2 are done, their records are added (changed from "Checked rules reviewed by a qualified person", Q-118)
+Method: inspection before launch and at each table change: every value of every table version in use names its published source and the month it was last checked, feed prices name their bag size, and the version carries komy's dated approval (FR-017, LP-P9); no figure has a source that SRC-063 found to be older than its stated date used as a current price; within 3 months after launch, komy's dated record that the vet or livestock officer and the fundi or quantity surveyor have been added as checkers exists (Q-146); after LC-1 and LC-2 are done, their records are added, and every later version of a table they checked carries the checker's dated re-check of the changed values (Q-146) (changed from "Checked rules reviewed by a qualified person", Q-118)
 Environment: not applicable: review of the table records
 Evidence-owner: product-owner
 
 ## VER-017 - Warnings, county note and fixed lines reviewed
 Owning-gate: 2
-Method: inspection: the translator's Swahili for the warning, the money warning and the county note, komy's approval, and the Kenyan lawyer's check of each in both languages, recorded before launch (LP-P3, LP-P4); the shown texts compared word for word with the approved wordings; the illustration-only line, the "not enough" top line, the old-range flag and the no-figure line compared with komy's approved fixed-wording list (Q-070)
+Method: inspection: the translator's Swahili for the warning, the money warning, the estimate line (Q-145) and the county note, komy's approval, and the Kenyan lawyer's check of each in both languages, recorded before launch (LP-P3, LP-P4); the shown texts compared word for word with the approved wordings; the illustration-only line, the failed-picture line (Q-144), the materials label (Q-145), the "not enough" top line, the old-range flag and the no-figure line compared with komy's approved fixed-wording list (Q-070)
 Environment: not applicable: document review
 Evidence-owner: risk-owner
 
@@ -1568,13 +1636,13 @@ Evidence-owner: tester (building team); review by risk-owner
 
 ## VER-024 - Wrong-plan reports counted; a harm report pauses new plans and step 2
 Owning-gate: 2
-Method: automated test with made-up data and a moved clock covering FR-014 oracle items (1) to (11) as in v014, with "the rule checker" replaced by komy's record of what he found against the published sources and "a re-checked version" by a new table version recorded and approved under FR-017; plus: no picture request starts during the pause, a confirm during the pause keeps the picture set-aside amount, and the picture handling of remakes as PQ-144 settles
+Method: automated test with made-up data and a moved clock covering FR-014 oracle items (1) to (11) as in v014, with "the rule checker" replaced by komy's record of what he found against the published sources and "a re-checked version" by a new table version recorded and approved under FR-017; plus: no picture request starts during the pause, a confirm during the pause keeps the picture set-aside amount, and remade step 2 plans get new pictures only as FR-023 and FR-025 set out (Q-144); a resume after a value was found wrong in a table a made-up checker has checked is refused until that checker's re-check is recorded (Q-146)
 Environment: test copy with made-up data
 Evidence-owner: tester (building team)
 
 ## VER-025 - More birds than fit, water "none" and power "none" fixtures
 Owning-gate: 2
-Method: automated test over fixtures where land limits, money limits, both limit, water is "none" and power is "none", for each bird type and a mix, comparing bird numbers, "about X more" figures and storage amounts with the table outputs; product-owner inspection of the messages
+Method: automated test over fixtures where land limits, money limits, both limit, water is "none" and power is "none", for each bird type and a mix, comparing bird numbers, "about X more" figures (money as a range in KES) and storage amounts with the table outputs; in mixed fixtures every type cut by the same largest fitting share, rounded down, and a mix whose cut would put a type below its smallest house handled by FR-019 (Q-142); product-owner inspection of the messages
 Environment: test copy with made-up data
 Evidence-owner: tester (building team); inspection by product-owner
 
@@ -1586,7 +1654,7 @@ Evidence-owner: tester (building team)
 
 ## VER-027 - The four extra answers follow the tables for each bird type
 Owning-gate: 2
-Method: automated test over fixtures covering every offered choice of flock start, warmth, ground and experience for each bird type, including each "not sure" and day-old chicks with power "none", comparing numbers with the table outputs and checking experience changes no number; product-owner inspection for no foundation or raised-floor design and no warmth method the tables do not name
+Method: automated test over fixtures covering every offered choice of flock start (layers and kienyeji; broilers always day-old, Q-141), warmth, ground and experience for each bird type, including each "not sure" and day-old chicks with power "none", comparing numbers with the table outputs and checking experience changes no number; product-owner inspection for no foundation or raised-floor design and no warmth method the tables do not name
 Environment: test copy with made-up data
 Evidence-owner: tester (building team); inspection by product-owner
 
@@ -1598,7 +1666,7 @@ Evidence-owner: sponsor; data-owner for LP-P7 and LP-P8
 
 ## VER-029 - A table version is used only with komy's recorded sources and approval
 Owning-gate: 2
-Method: automated test on a test copy for a bird table, a price table and a materials table: a changed made-up version without komy's record is never used; with the record it is used; every result records the versions it used; plus inspection of the production table records after each change (FR-017)
+Method: automated test on a test copy for a bird table, a price table and a materials table: a changed made-up version without komy's record is never used; with the record it is used; every result records the versions it used; for a table marked as checked by a made-up checker, a changed version without the checker's re-check is never used; the materials label and the estimate line come off as FR-017's oracle says (Q-146); plus inspection of the production table records after each change (FR-017)
 Environment: test copy with made-up data; review of the production table records (no farmer data)
 Evidence-owner: tester (building team) for the automated test; product-owner for the inspection
 
@@ -1610,7 +1678,7 @@ Evidence-owner: tester (building team); inspection by product-owner
 
 ## VER-031 - Far-too-small plans carry the top line and are drawn for the birds asked
 Owning-gate: 2
-Method: automated test over fixtures with land too small, money too small and both, for each bird type and a mix, in metres and feet: step 1 states it and offers step 2; the top line appears first on every step 1 and step 2 page and printed form in the page's language; X equals the tables' output in the right unit; the drawing and money are for the birds asked; product-owner inspection of sample pages
+Method: automated test over fixtures with land too small, money too small and both, for each bird type and a mix, in metres and feet: step 1 states it and offers step 2; the top line appears first on every step 1 and step 2 page and printed form in the page's language; X equals the tables' output in the right unit, money X as a range in KES; the drawing and money are for the birds asked; a mix whose same-share cut would put a type below its smallest house is handled here; product-owner inspection of sample pages
 Environment: test copy with made-up data
 Evidence-owner: tester (building team); inspection by product-owner
 
@@ -1634,7 +1702,7 @@ Evidence-owner: tester (building team); inspection by product-owner
 
 ## VER-035 - AI pictures: at most 3, step 2 only, each with the illustration-only line
 Owning-gate: 2
-Method: automated test with a picture stand-in: no request for step 1, an unconfirmed plan or during a harm pause; at most 3 requests per plan; each shown picture carries the approved line in the page's language; counts of pictures requested, made and not made equal the stand-in's results and hold nothing about any farmer; deleting the plan removes its pictures; the behaviour on a failed picture and on remakes as PQ-144 settles
+Method: automated test with a picture stand-in: no request for step 1, an unconfirmed plan or during a harm pause; at most 3 pictures shown per plan, and no picture request beyond what the plan's set-aside rest (or, for a remade step 2, that rest plus the free room) covers; each shown picture carries the approved line in the page's language; counts of pictures requested, made and not made equal the stand-in's results and hold nothing about any farmer; deleting the plan removes its pictures; a failing or silent stand-in never delays or withholds step 2, the fixed "use the measured drawing" line shows in place of each missing picture, and a missing picture is retried only at a later counted visit, once per visit, outside a harm pause, while the set-aside rest covers it; a remade step 2 with changed house details has its old pictures removed and gets new ones only when the set-aside rest plus the free room covers them, and one with unchanged house details makes no picture request and keeps its pictures (FR-023, Q-144)
 Environment: test copy with made-up data
 Evidence-owner: tester (building team)
 
@@ -1646,7 +1714,7 @@ Evidence-owner: tester (building team); inspection by data-owner
 
 ## VER-037 - Picture budget stays exact and confirmed plans keep their pictures
 Owning-gate: 2
-Method: automated test with a lowered made-up picture budget and per-plan limit and a moved clock: start plans until new ones pause, checking after each request that recorded picture cost plus set-aside amounts is at most the budget; make step 1 starts fail and check their set-aside is released at once; confirm waiting plans while new plans are paused and check their pictures are made from their set-aside amounts; check unused amounts are released when step 2 is shown; cross a month change and check carry-over; check no plan gets more than 3 pictures
+Method: automated test with a lowered made-up picture budget and per-plan limit and a moved clock: start plans until new ones pause, checking after each request that recorded picture cost plus set-aside amounts is at most the budget; make step 1 starts fail and check their set-aside is released at once; confirm waiting plans while new plans are paused and check their pictures are made from their set-aside amounts; check unused amounts are released when step 2 is shown; cross a month change and check carry-over; check no plan shows more than 3 pictures
 Environment: test copy with made-up data
 Evidence-owner: tester (building team)
 
@@ -1668,55 +1736,58 @@ removed) and Q-113 ("Budget: choose one of the listed budgets.") lapse
 with the bands, an old band value now being named under FR-009 (d); Q-114
 (land-size line) lapses with the land refusal.
 
-### PQ-143 - How the budget check and the money are worked out
-Class: blocking. Gate: 2. Answer owner: product-owner (komy). Due: before requirements freeze.
-Question (plain words): When the planner says whether your money is enough, what must the money pay for? And how are income and profit shown?
-Why it matters: The budget check, the "you would need about X more" line and the profit range all depend on it. A broiler flock earns in about 6 weeks, layers only after about 5 months (SRC-061), so "enough to build" and "enough to reach the first sales" are very different amounts. Every money figure is a range (Q-116), so "about X more" for money is a range too.
-Example answers: (a) the money must cover building and equipment plus running costs (feed, chicks, labour, water, power) until the first sales; profit shown per month once the birds are producing, and as a total for the first year; "about X more" given as a range, for example "about KES 40,000 to 70,000 more"; (b) the money must cover building and equipment only; the rest as in (a); (c) as (a), but "about X more" as one rounded figure, using the high end of the range; (d) other.
-Recommended: (a). It is the honest test of whether a farmer can reach his first income, and it keeps every money figure a range as you chose.
+### Answered since the first pass of this rework
+Proposed as PQ-141 to PQ-146 and recorded by the lead under the same
+numbers (MANIFEST.md Questions; every receipt user-turn:2026-12-11, label
+shown). Each answer is now written into the requirements named.
 
-### PQ-142 - When some but not all of the birds fit
-Class: blocking. Gate: 2. Answer owner: product-owner (komy). Due: before requirements freeze.
-Question (plain words): If your land or money holds some of the birds you asked for but not all (for example 300 of 500), should the plan be for the 300 that fit, or for the 500 you asked for?
-Why it matters: Your earlier answer (Q-046) was "plan for the most that fit and say why". For land or money far too small for even the smallest house you chose a plan for the number asked, with the "not enough" top line (Q-138). The two answers give different kinds of plan to farmers who are only a little short and farmers who are far short. In a mixed plan, which type is cut first also needs a rule.
-Example answers: (a) plan for the most that fit, say why, and say about how much more land or money the full number would need (Q-046 kept); in a mix, cut each type in the same proportion; (b) plan for the number asked, under the same "not enough" top line as Q-138; (c) show both: the plan for what fits, and a short note of what the full number would need.
-Recommended: (a). It keeps your Q-046 answer, gives the farmer a plan he can actually build, and still tells him honestly what the full number would take.
+| Id | Question (short) | komy's answer | Recommended? | Receipt label | Written into |
+| --- | --- | --- | --- | --- | --- |
+| Q-141 | Flock start and experience choices for broilers, kienyeji and mixes | Flock start asked per bird type; broilers day-old chicks only; experience: first time, a few home chickens, kept chickens as a business before | yes | Start choices: Per-type start (Recommended) | FR-001, FR-016, VER-001, VER-027 |
+| Q-142 | Some but not all birds fit: plan for what fits or for all asked? | Plan for the birds that fit, say why and about how much more the full number would need; in a mix each type cut by the same share | yes | Part fits: Plan for 300 (Recommended) | "How much fits", BR-013, FR-015, FR-019, VER-025, VER-031 |
+| Q-143 | What must "enough money" pay for; how is profit shown? | Building, equipment and running costs until first sales; profit per month once producing plus a first-year total; "about X more" as a range | yes | Enough money: Build + run to first sale (Recommended) | "How much fits", BR-010, FR-002, FR-005, FR-019, FR-020, VER-002, VER-005 |
+| Q-144 | Pictures on remade plans; failed pictures | New pictures only if house details changed and the picture budget has room, otherwise no pictures; a failed picture never holds up the plan, a line says use the measured drawing | yes | Remakes: New only if house changed (Recommended) | BR-011, FR-014, FR-023, FR-025, VER-024, VER-035, VER-037 |
+| Q-145 | Line for non-money numbers not yet checked; materials label | One "not yet checked by a vet or fundi" line on every result, translated and lawyer-checked; materials list says "approximate; confirm with your fundi" | yes | Unchecked: Warning line + fundi note (Recommended) | BR-002, FR-002, FR-005, LP-P3, LP-P4, VER-017 |
+| Q-146 | When are the vet and fundi added, and what changes then? | Within 3 months after launch; afterwards changes to a table they checked need their re-check, and the not-yet-checked lines come off | no (recommended: within 6 months) | Checkers by: Within 3 months | "Later checks", BR-002, FR-014, FR-017, VER-016, VER-029 |
 
-### PQ-145 - The "estimate only" line for numbers that are not money, and the materials label
-Class: blocking. Gate: 2. Answer owner: product-owner (komy); the lawyer checks it if it joins the warnings. Due: before requirements freeze.
-Question (plain words): You chose "published sources plus a clear estimate-only warning" (Q-030, Q-075). The money warning you approved (Q-128) covers prices, costs and profits only. What does the plan say about the other numbers (bird numbers, house sizes, feed, water, equipment and materials), which no vet or fundi has checked yet? And should the materials list say "approximate; confirm with your fundi" until the fundi has checked it, as you first chose (Q-031)?
-Why it matters: Without a line, a farmer may think the house size or feed amount was checked by an expert. Q-031's "approximate" label was limited to test copies only because the fundi was to check before launch (Q-059); that is no longer so (Q-118).
-Example answers: (a) add one line on every result: "Bird numbers, sizes, feed, water and materials are estimates from published sources. They have not yet been checked by a vet or a fundi.", translated and lawyer-checked like the other warnings; and the materials list says "approximate; confirm with your fundi" until the fundi has checked it; (b) the line only, no materials label; (c) no extra line: the existing warning ("Have it checked by a qualified fundi, engineer and vet before building") is enough.
-Recommended: (a). It says plainly what is not yet checked, matches what you chose in Q-030 and Q-031, and the lines can be removed once the checks are done.
-
-### PQ-141 - Flock start and experience choices for broilers, kienyeji and mixes
-Class: blocking. Gate: 2. Answer owner: product-owner (komy). Due: before requirements freeze.
-Question (plain words): The questions "How will you start your flock?" and "Have you kept chickens before?" were written for layers. What choices should broiler and kienyeji farmers see?
-Why it matters: Broilers are bought as day-old chicks and sold at about 5 to 6 weeks (SRC-061), so "birds ready to lay" makes no sense for them; "kept layers" does not fit a broiler or kienyeji farmer. Wrong choices give wrong plans.
-Example answers: (a) flock start asked for each bird type chosen: layers and kienyeji "day-old chicks; young growing birds; birds ready to lay; not sure"; broilers "day-old chicks" only (so no question for broilers); experience "first time; a few home chickens; kept chickens as a business before"; (b) one flock-start question for the whole plan, with the layers choices, ignored for broilers; (c) other.
-Recommended: (a). Each type gets only choices that make sense for it, and the experience question fits every farmer.
-
-### PQ-144 - AI pictures when a plan is remade, or when a picture cannot be made
-Class: blocking. Gate: 2. Answer owner: sponsor (komy), since it changes picture spending. Due: before requirements freeze.
-Question (plain words): (1) When a full plan is remade because a figure was found wrong (Q-078, Q-081), does it get new AI pictures? (2) If the picture company is down or a picture fails, what does the farmer see?
-Why it matters: Remade plans may have new house sizes, so old pictures could show the wrong house; new pictures cost money from the picture budget, whose amount is set aside per plan only once (Q-139). A plan should not be held back just because a picture failed, but the farmer should know why pictures are missing.
-Example answers: (a) a remade plan gets new pictures only if the house sizes, bird types, numbers or part names changed, paid from the free room in the picture budget; if there is no room, the plan is shown without pictures and with a short fixed line; old pictures are removed; and if a picture fails, the plan is shown without it, with the fixed line "The pictures could not be made now; use the measured drawing.", tried again at the farmer's next visit while the plan's set-aside amount lasts; (b) remade plans never get pictures; failed pictures are simply left out; (c) other.
-Recommended: (a). The farmer never sees a picture of the wrong house, the plan is never held back by a picture, and spending stays inside the picture budget.
-
-### PQ-146 - When the later checkers are added
+### PQ-147 - If the 3 months pass without a vet or fundi in place
 Class: non-blocking. Gate: 2. Answer owner: product-owner and risk-owner (komy). Due: before design approval.
-Question (plain words): You chose to add a qualified vet or livestock officer and a fundi or quantity surveyor later (Q-030, Q-075, Q-118). By when, and what changes once they are added?
-Why it matters: Until then every number rests on published sources and your own check, and the "estimate" lines stay. A date lets the risk be reviewed and the lines removed on time.
-Example answers: (a) within 6 months of launch; once a checker has checked a table, later changes to that table also need that checker's re-check before farmers see them, and the "not yet checked" line and the materials label are removed for what has been checked; (b) when the planner reaches 20 full plans a month; (c) no date yet; you review it every 3 months with the price update.
-Recommended: (a). It puts a clear end to the period without expert checks and brings back the re-check you chose on 2026-12-01 once someone qualified is in place.
+Question (plain words): You chose to add the vet and the fundi as checkers within 3 months after launch (Q-146). If the 3 months pass and one of them is not yet in place, what should happen to the planner?
+Why it matters: Without an answer the 3-month date has no effect: nothing in the planner or the records changes when it is missed, and nobody is told. The answer decides whether the launch records need a reminder, a new date or a pause.
+Example answers: (a) the planner keeps running with the "not yet checked" lines; on the date you are reminded, you record why it is late and set a new date, at most 3 months later; (b) from that date new full plans (step 2) pause until the missing checker is in place; quick results (step 1) carry on; (c) nothing changes; the lines simply stay until the checkers are in place.
+Recommended: (a). Farmers keep getting honest, clearly labelled plans, and the missed date is recorded and moved on purpose rather than forgotten.
 
 ## Notes for the lead (outside the drafts)
-- **Brief and stakeholder cross-references.** `00-brief.md` and
-  `01-stakeholders.md` still call Q-139 and Q-140 "PQ-139, PQ-140" and
-  "open"; komy has answered both (MANIFEST.md Questions). These drafts cite
-  them as answered. The brief was not edited, so that the framing komy
-  re-confirmed stays as he saw it; tell the analyst if a wording-only
-  update is wanted.
+- **Brief and stakeholder cross-references.** At the lead's request,
+  `00-brief.md` and `01-stakeholders.md` got a wording-only update: they no
+  longer call Q-139 and Q-140 open, and cite komy's answers. The framing's
+  meaning is unchanged.
+- **Readings from Q-141 to Q-146 for komy's approval brief** (to confirm
+  or change): (A) where "some fit" ends and "far too small" begins: for a
+  single bird type, as Q-138 says (even the smallest house does not fit);
+  for a mix, when the same-share cut would push any type below its smallest
+  house, the plan is for the number asked under the "not enough" top line
+  ("How much fits", FR-015, FR-019); a mix is otherwise cut by the same
+  share, rounded down to whole birds. (B) In a mix, "running costs until
+  the first sales" counts each type until its own first sales. (C) Money
+  "about X more" runs from (low end needed minus budget, never below zero)
+  to (high end needed minus budget); when the budget covers the low end the
+  line reads "up to about KES ... more". (D) The first-year profit total
+  covers the 12 months from the arrival of the first birds, the months
+  before first sales included, with the setup cost shown beside it, not
+  subtracted. (E) Experience is asked once per plan; flock start once per
+  layer or kienyeji type. (F) A remade step 2 whose house details did not
+  change keeps its old pictures ("otherwise no pictures" read as "no new
+  pictures"); its new pictures, when the house changed, may use what is
+  left of its set-aside amount as well as the free room. (G) The retry of a
+  failed picture at the next visit is taken from the option komy chose
+  (PQ-144 (a)); the recorded short answer does not mention it, and a step 2
+  with a missing picture keeps the rest of its set-aside for that retry
+  (FR-025). (H) The estimate line comes off only when both the vet's and
+  the fundi's checks are done; the materials label once the fundi's is
+  done; the estimate line also sits on our drawing (part of every step 2
+  result). (I) The estimate line wording proposed is the one in the option
+  komy chose; he approves the final words with the translator and lawyer.
 - **For komy's approval brief, analyst readings to confirm or change:**
   (1) LP-P8: production waits for his formal acceptance of RISK-017 and the
   lawyer's view, as the test copy does under Q-140 (Q-136 put unchecked

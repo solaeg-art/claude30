@@ -20,3 +20,16 @@ session. Guide: evidence/I001-TASK-014R/guide.md (program day0-inventory.py sha2
   caddy id 9bbdfb8a3ded, caddy:2 sha256:4851e54a46b2, created 2026-12-08T14:55:35.949Z.
 - Step 3c: sha256:3950ad7c3148 created 2026-11-18T21:30:43Z; sha256:4851e54a46b2 2026-11-05T19:37:08Z; sha256:dfa4fa5c1911 (new app
   image, baseline for day 8) 2026-12-10T16:01:46Z. Old app image 990c99d1f359 no longer in use. All as expected.
+- Step 4: switch on: True.
+- Step 5: .env 7 names each 1; app.env 23 names each 1 (as T-031 incl. GUNICORN_CMD_ARGS and NAKURU_PLANNER_PUBLIC); .env 8 lines,
+  app.env 25 lines; .env sha256 a3d5c3b5a7a0…ffe1, app.env 49d8a9a529a8…7606 (identical to TASK-016); GUNICORN_CMD_ARGS 1;
+  NAKURU_PLANNER_PUBLIC 1. No value shown.
+- Step 6: journal oldest 2 days 11 h; text logs oldest 2 days 9 h; daily run last ran 0 days 1 h ago; log driver journald for db, web,
+  worker, caddy; firewall logging off; daily job rows 12-11 04:00 (oldest 2 d 9 h, timer 2026-12-11T00:30:09Z, no alert), 12-10,
+  12-09, 12-08 all finished, no alert; 4 containers Up (db healthy); MaxRetentionSec=5day, MaxFileSec=1day.
+- Step 6b: journal oldest 2026-12-08T14:54:27Z; syslog 2026-12-11T00:00:11; syslog.1 2026-12-10T00:00:10; syslog.2.gz
+  2026-12-09T00:00:06; syslog.3.gz 2026-12-08T17:14:44; kern.log no dated line; kern.log.1 2026-12-10T06:19:37; kern.log.2.gz
+  2026-12-09T06:23:47. All 6 days or less (≥ 2026-12-05). No ufw.log or messages file listed.
+- Step 7: enabled, active, success; last 2026-12-11 00:30:09 UTC (1h59m ago), next 2026-12-12 00:30:00 UTC.
+- Step 8 (day-8 alert baseline): count 1: 2026-12-08T17:22:27.430357+00:00 | log_age. No heartbeat alert.
+- AC1 before-checks: all pass (lead).

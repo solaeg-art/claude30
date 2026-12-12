@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: readiness-review
-Current-owner: independent-challenger
+Status: slicing
+Current-owner: delivery-slicer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: handoff v038 frozen for SLICE-010, 8 tasks TASK-025 to TASK-032, base 4aedfda → next: independent-challenger
+Latest-handoff: gate 5 reopened by komy: readiness-034 F-108: SLICE-010 must also link FR-016 step 2 part, VER-027 and RISK-013 for the roadmap, requirements unchanged. komy chose to add them to SLICE-010, so the delivery map links them and the packet carries them; invalidated: delivery/v010 handoff/v037 → next: delivery-slicer
 
 ## Profile
 Profile: sensitive
@@ -152,8 +152,8 @@ Current-handoff: v037
 | requirements/v029 | requirements | v029 | sha256:8eea7fa145243e8878a57036c83ae48b3603c72113fb0eb796d5694b79ce664f | approved |
 | design/v016 | design | v016 | sha256:25f9a96dbf6b154264705ef2dfc8171ed73eb678ac06fc98f795ec25327ce0e9 | withdrawn |
 | design/v017 | design | v017 | sha256:411f73df942e7da93f8b32ec2b2e6326273e4b10c5d730be4508421c032ee1e2 | approved |
-| delivery/v010 | delivery | v010 | sha256:875c7058989c8d716cf48a29c28470dca29a0489a2f1851e22b2a030ab4706a5 | approved |
-| handoff/v038 | handoff | v038 | sha256:2896e10b361b0ebf3feda382da62edbc63afa2d459314e9c41d80a443c1803aa | candidate |
+| delivery/v010 | delivery | v010 | sha256:875c7058989c8d716cf48a29c28470dca29a0489a2f1851e22b2a030ab4706a5 | invalidated |
+| handoff/v038 | handoff | v038 | sha256:2896e10b361b0ebf3feda382da62edbc63afa2d459314e9c41d80a443c1803aa | withdrawn |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -531,6 +531,7 @@ Coverage: delivery v010 sha256:875c7058989c8d716cf48a29c28470dca29a0489a2f1851e2
 | 2026-12-11T18:50:17Z | 5 | SLICE-009,TASK-024 | delivery/v008 handoff/v032 | Q-176: komy declined handoff v035 as written, the new planner goes on the hosted test copy as soon as SLICE-009 is built and checked without waiting for the I-001 day-8 sitting, code joins main as each task passes, the current I-001 8-day test is stopped and restarts after the deploy, one guided sitting | komy | user-turn:2026-12-11/install the planner and dont wait for 8 days. Don't wait: Yes, planner first |
 | 2026-12-12T18:05:31Z | 5 | SLICE-009,SLICE-010 | delivery/v009 handoff/v037 | SLICE-009 done: TASK-017 to TASK-023 merged, main 5407f99, TASK-024 hosted sitting done 2026-12-12 with the copy on 5407f99 and the planner on. Re-slice so SLICE-010 becomes Now and plan its packet, starting with SPIKE-010 | komy | user-turn:2026-12-12/Yes, reopen for SLICE-010 |
 | 2026-12-12T18:14:32Z | 2 | FR-003,NFR-006,DEC-033,SLICE-010 | requirements/v026 design/v015 delivery/v009 handoff/v037 | Q-180: FR-003 and NFR-006 allow correct numbers written in words in the AI text, DEC-033 refuses any number outside a slot and komy confirmed DEC-033 holds. Update the FR-003/NFR-006 wording to match DEC-033 before the SLICE-010 packet. Also fold in the other requirement wording items on komy's end list if the analyst finds them | komy | user-turn:2026-12-12/Yes, reopen the requirements |
+| 2026-12-12T23:34:41Z | 5 | SLICE-010 | delivery/v010 handoff/v037 | readiness-034 F-108: SLICE-010 must also link FR-016 step 2 part, VER-027 and RISK-013 for the roadmap, requirements unchanged. komy chose to add them to SLICE-010, so the delivery map links them and the packet carries them | komy | user-turn:2026-12-12/Add them to SLICE-010 |
 
 ## Execution handoff receipts
 | When | Key | Hash | Event | Detail |
@@ -851,3 +852,5 @@ Coverage: delivery v010 sha256:875c7058989c8d716cf48a29c28470dca29a0489a2f1851e2
 | 2026-12-12T23:10:02Z | slicing | delivery-approval | human:komy (product-owner) | delivery v010 frozen: SLICE-009 done, SLICE-010 Now with SPIKE-010 first, VER-039 in SLICE-015, checked against requirements v029 and design v017 |
 | 2026-12-12T23:17:09Z | delivery-approval | slicing | delivery-slicer | delivery v010 approved by komy (product-owner,delivery-rep) against sha256:875c7058989c8d716cf48a29c28470dca29a0489a2f1851e22b2a030ab4706a5; draft the Now-slice handoff packet |
 | 2026-12-12T23:28:18Z | slicing | readiness-review | independent-challenger | handoff v038 frozen for SLICE-010, 8 tasks TASK-025 to TASK-032, base 4aedfda |
+| 2026-12-12T23:33:49Z | readiness-review | readiness-rework | delivery-slicer | readiness-034 NOT READY: F-108 medium, F-109 low |
+| 2026-12-12T23:34:41Z | readiness-rework | slicing | delivery-slicer | gate 5 reopened by komy: readiness-034 F-108: SLICE-010 must also link FR-016 step 2 part, VER-027 and RISK-013 for the roadmap, requirements unchanged. komy chose to add them to SLICE-010, so the delivery map links them and the packet carries them; invalidated: delivery/v010 handoff/v037 |

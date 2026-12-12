@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: delivery-approval
-Current-owner: human:komy (product-owner)
+Status: slicing
+Current-owner: delivery-slicer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: delivery v010 frozen: SLICE-009 done, SLICE-010 Now with SPIKE-010 first, VER-039 in SLICE-015, checked against requirements v029 and design v017 → next: human:komy (product-owner)
+Latest-handoff: delivery v010 approved by komy (product-owner,delivery-rep) against sha256:875c7058989c8d716cf48a29c28470dca29a0489a2f1851e22b2a030ab4706a5; draft the Now-slice handoff packet → next: delivery-slicer
 
 ## Profile
 Profile: sensitive
@@ -34,7 +34,7 @@ Policy-config-digest: sha256:70a1e411db96cd0912988eca4ddba1a4a3ce7e0ae677c6eb0ef
 
 ## Repository
 Execution-repository: /home/user/nakuru-poultry-platform
-Base-sha: 5407f9989900c8fe609aaf5b4e06338b7452b819
+Base-sha: 4aedfda162c7060d8fceaf153cb6adaf61380595
 Agent-toolkit-version: v1.0.2
 Agent-toolkit-commit: 2db06e7f2ed25721f86de3aa95561f166d9c67c8
 
@@ -55,7 +55,7 @@ Agent-toolkit-commit: 2db06e7f2ed25721f86de3aa95561f166d9c67c8
 ## Baselines
 Current-requirements: v029
 Current-design: v017
-Current-delivery: v009
+Current-delivery: v010
 Current-handoff: v037
 
 | Key | Type | Version | Hash | State |
@@ -152,7 +152,7 @@ Current-handoff: v037
 | requirements/v029 | requirements | v029 | sha256:8eea7fa145243e8878a57036c83ae48b3603c72113fb0eb796d5694b79ce664f | approved |
 | design/v016 | design | v016 | sha256:25f9a96dbf6b154264705ef2dfc8171ed73eb678ac06fc98f795ec25327ce0e9 | withdrawn |
 | design/v017 | design | v017 | sha256:411f73df942e7da93f8b32ec2b2e6326273e4b10c5d730be4508421c032ee1e2 | approved |
-| delivery/v010 | delivery | v010 | sha256:875c7058989c8d716cf48a29c28470dca29a0489a2f1851e22b2a030ab4706a5 | candidate |
+| delivery/v010 | delivery | v010 | sha256:875c7058989c8d716cf48a29c28470dca29a0489a2f1851e22b2a030ab4706a5 | approved |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -200,6 +200,7 @@ Current-handoff: v037
 | handoff/v037 | sha256:6fb109c294024b12ed940c31452cd50e706412f83deb6de342e6c80427697c4f | komy | product-owner,risk-owner,sponsor | 2026-12-11T22:10:03Z | Approve (Recommended): step 1 work packet v037 for SLICE-009 | user-turn:2026-12-11/Packet v37: Approve (Recommended) | product-owner: SLICE-009 is built as TASK-017 to TASK-024, merged task by task and deployed to the hosted test copy in one guided sitting, reversible by switching the planner off. risk-owner: the 20 listed residual risks stay accepted as recorded. sponsor: the listed planner test removals and changes, including the one svg line, are allowed, and no hosted update from main happens until the sitting. |
 | requirements/v029 | sha256:8eea7fa145243e8878a57036c83ae48b3603c72113fb0eb796d5694b79ce664f | komy | product-owner | 2026-12-12T18:49:09Z | Approve version 29 (Recommended) | user-turn:2026-12-12/Approve version 29 | product-owner: the number rule per DEC-033 with ordinals refused in any sense, the pre-launch VER-039 refusal check, the kienyeji month 6 label, the step 1 and step 2 month and flag placement and the NFR-002 cut-plan timing become fixed for SLICE-010 and later work. Residual risk: more Claude texts refused so farmers see the fixed fallback, measured by VER-039. Reversible by reopening, which re-checks work built on it. F-090 and F-091 low stay open. |
 | design/v017 | sha256:411f73df942e7da93f8b32ec2b2e6326273e4b10c5d730be4508421c032ee1e2 | komy | architect,risk-owner,data-owner | 2026-12-12T23:04:21Z | Approve and accept (Recommended) | user-turn:2026-12-12/Design v17: Approve and accept | architect: design v017 rules for v029 and DEC-042 A become fixed for SLICE-010 and later, reversible by reopening which re-checks work built on it. risk-owner: RISK-208 accepted in its v017 wording, worst case a leaked test key of about USD 20 with no farmer data, other risks unchanged. data-owner: VER-039 real replies only on a closed copy with made-up fixtures and a deleted-after-use test key |
+| delivery/v010 | sha256:875c7058989c8d716cf48a29c28470dca29a0489a2f1851e22b2a030ab4706a5 | komy | product-owner,delivery-rep | 2026-12-12T23:17:09Z | Approve version 10 (Recommended) | user-turn:2026-12-12/Approve version 10 | product-owner: slice order fixed with SLICE-009 done, SLICE-010 Now starting with SPIKE-010, VER-039 in SLICE-015, rest unchanged. delivery-rep: order confirmed feasible, estimates stay with the building team |
 
 ## Questions
 | ID | Class | Gate | Question | Answer-owner | Resolution-owner | Due | State | Answer | Receipt |
@@ -393,6 +394,7 @@ Current-handoff: v037
 | Q-187 | non-blocking | 2 | PQ-187: does RISK-012's medium likelihood still hold after DEC-033 and Q-185? Recommended to judge it when the VER-039 report is in. | risk-owner | lead | when the VER-039 report is in | open | — | none |
 | Q-188 | non-blocking | 4 | Broiler label at a whole week: if the first sale falls on exactly day 42, should the label say about week 6, counting week 1 as days 1 to 7, or about week 7, counting from day 0? | product-owner | lead | before the real tables are approved | answered | about week 6, Recommended. Count week 1 as days 1 to 7, so day 42 is week 6 | komy; user-turn:2026-12-12/about week 6 |
 | Q-189 | non-blocking | 4 | Do label months follow the same counting as Q-188 weeks, month 1 being the first month after arrival? | product-owner | lead | before design freeze | answered | Yes, months the same way, Recommended | komy; user-turn:2026-12-12/Yes, months the same way |
+| Q-190 | non-blocking | 6 | Confirm v029 readings 66 (a) printed step 1 keeps step 1's rule, (c) at least one test text of each kind per language within NFR-006's existing counts, (d) on step 1 the not-enough range carries neither month nor flag, both shown in the budget check | product-owner | lead | before the SLICE-010 packet | answered | Confirm all three, Recommended | komy; user-turn:2026-12-12/Confirm all three |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |
@@ -498,7 +500,7 @@ Current-handoff: v037
 | RISK-226 | risk-owner | accepted | komy | Accept all (Recommended): design risks RISK-201 to RISK-226 as written in design v014 plus RISK-016 and RISK-017 | user-turn:2026-12-11/Risks: Accept all (Recommended) design v014 | sha256:2fc0e5af98ade5659bdcfaa5aec8cad59c13d2dd2534e74714a09388742ae7da |
 
 ## Coverage
-Coverage: design v017 sha256:411f73df942e7da93f8b32ec2b2e6326273e4b10c5d730be4508421c032ee1e2: stage=design nodes=208 outcomes=1 requirements=98 verified=98 sliced=0 tasks=0
+Coverage: delivery v010 sha256:875c7058989c8d716cf48a29c28470dca29a0489a2f1851e22b2a030ab4706a5: stage=delivery nodes=216 outcomes=1 requirements=98 verified=98 sliced=98 tasks=0
 
 ## Invalidations
 | When | From-gate | Impact | Invalidated | Reason | Human | Receipt |
@@ -846,3 +848,4 @@ Coverage: design v017 sha256:411f73df942e7da93f8b32ec2b2e6326273e4b10c5d730be450
 | 2026-12-12T23:04:21Z | design-approval | design-approved | delivery-slicer | design v017 approved by komy (architect,risk-owner,data-owner) against sha256:411f73df942e7da93f8b32ec2b2e6326273e4b10c5d730be4508421c032ee1e2 |
 | 2026-12-12T23:04:31Z | design-approved | slicing | delivery-slicer | design v017 approved. Re-slice with SLICE-010 as Now against requirements v029 and design v017 |
 | 2026-12-12T23:10:02Z | slicing | delivery-approval | human:komy (product-owner) | delivery v010 frozen: SLICE-009 done, SLICE-010 Now with SPIKE-010 first, VER-039 in SLICE-015, checked against requirements v029 and design v017 |
+| 2026-12-12T23:17:09Z | delivery-approval | slicing | delivery-slicer | delivery v010 approved by komy (product-owner,delivery-rep) against sha256:875c7058989c8d716cf48a29c28470dca29a0489a2f1851e22b2a030ab4706a5; draft the Now-slice handoff packet |

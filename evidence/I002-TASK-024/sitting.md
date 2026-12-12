@@ -37,3 +37,4 @@ Made-up data only. No password, key, token value, env value or address is record
 ## Part 4 — new state
 
 - **L5 (lead):** `old link en 200 expired page=True token-hash12 44ed27f9874d` / `old link sw 200 expired page=True token-hash12 44ed27f9874d` / `form en 200 hidden token=True new fields=True old band field=False` / `form sw 200 hidden token=True new fields=True old band field=False` / `AFTER PASS`.
+- **B2:** komy: "English form reads as intended, Swahili form reads as intended" (no budget band list).

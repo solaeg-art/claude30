@@ -23,3 +23,5 @@ Made-up data only. No password, key, token value, env value or address is record
 - **K11:** /root/backups/nakuru-before-task024.dump, 2854304 bytes, 2026-12-12 16:19; sha256 b1d0cc73e322b6d6e765ffcb3b14c0bc90c491e09b5f3ef42084ff61aea37412; free disk 17G.
 - **K12:** 73 tables in the safety copy; 2 planner_limits tables in it. Safety copy exists and is readable (recorded before the deploy).
 - **K13 (deploy):** komy reports: `Updated.` appeared; all three `Applying planner.0007/0008/0009 … OK` lines appeared; no `error` or `Traceback` line; no planner model-changes warning. (Last 5 lines not pasted; komy's yes/no answers recorded.)
+- **K14:** commit 5407f9989900c8fe609aaf5b4e06338b7452b819.
+- **K15 (planner database):** `Applying planner.0007_delete_old_shape_plans... OK`, `…0008_table_error_count... OK`, `…0009_drop_limits_models... OK` (the screenshot shows the migrate's own output; komy then also pasted the expected lines into the shell by mistake, giving three harmless "Applying: command not found" lines; nothing ran). staticfiles.W004 warning seen (harmless, as the guide says).

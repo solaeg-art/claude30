@@ -42,3 +42,4 @@ Open points decided by the lead and items for komy to confirm or change:
 - TASK-020 launch-gate item: the wording list changed, so its fingerprint needs komy's
   approval before launch (design 04-system-design).
 - TASK-023: the step 1 timing measure (NFR-002, 100 timed submits) includes cut-plan submits, which run the second money count TASK-020 added (lead's addition to the packet's AC7).
+- TASK-021: requirements FR-003 and NFR-006 say correct numbers written in words may appear in Claude's text and the test set needs such good texts; your later design decision DEC-033 ('the planner writes the numbers') and the handoff say every number outside a slot is refused. The lead followed DEC-033 and the handoff. The requirements need a wording update by the planning team to match (confirm or change).

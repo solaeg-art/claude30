@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: slicing
-Current-owner: delivery-slicer
+Status: requirements-rework
+Current-owner: business-analyst
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: gate 5 reopened by komy: SLICE-009 done: TASK-017 to TASK-023 merged, main 5407f99, TASK-024 hosted sitting done 2026-12-12 with the copy on 5407f99 and the planner on. Re-slice so SLICE-010 becomes Now and plan its packet, starting with SPIKE-010; invalidated: delivery/v009 handoff/v037 → next: delivery-slicer
+Latest-handoff: gate 2 reopened by komy: Q-180: FR-003 and NFR-006 allow correct numbers written in words in the AI text, DEC-033 refuses any number outside a slot and komy confirmed DEC-033 holds. Update the FR-003/NFR-006 wording to match DEC-033 before the SLICE-010 packet. Also fold in the other requirement wording items on komy's end list if the analyst finds them; invalidated: requirements/v026 design/v015 delivery/v009 handoff/v037 → next: business-analyst
 
 ## Profile
 Profile: sensitive
@@ -135,13 +135,13 @@ Current-handoff: v037
 | requirements/v024 | requirements | v024 | sha256:b40f7b8ca0f8a87d0087c76987e6baa4293929e6e9f2105f9c76758ebb0fa348 | withdrawn |
 | requirements/v025 | requirements | v025 | sha256:a7949f3b085e50c90341bfcee1a9cb0fd70f5c0de887cc0be408367abaacb18e | invalidated |
 | design/v012 | design | v012 | sha256:dc5a3d34873edaadee7c9de5fa1bbe4c415ad6436e5f2d3f2bb1bcee566bf54b | withdrawn |
-| requirements/v026 | requirements | v026 | sha256:18ebe37a26c54b3a94bb2d859ed63db6f924f6ca21620acf99e66bd90a15478c | approved |
+| requirements/v026 | requirements | v026 | sha256:18ebe37a26c54b3a94bb2d859ed63db6f924f6ca21620acf99e66bd90a15478c | invalidated |
 | design/v013 | design | v013 | sha256:4bcf0b54d6d6ba56df4141169aa77fbd0003c324599de81ad0c5fe104501a486 | withdrawn |
 | design/v014 | design | v014 | sha256:5c5f139a85cadd4d4fc075a974ec4ef93c844f88c9538d55ae8df5a7559e2923 | invalidated |
 | delivery/v007 | delivery | v007 | sha256:4e54f359c74b9a30a58cc2912a466a83d756baff9d7b086c8186c2258d271e1d | invalidated |
 | handoff/v033 | handoff | v033 | sha256:6b7d2e63a48899552bf63a7a6aac6bc20c87753211cd4924f89e5bef1aac25bc | withdrawn |
 | handoff/v034 | handoff | v034 | sha256:f3b481dc5501f9ecaad5dd086b4f8a9d32c42a683766abaf1777b1098186a578 | withdrawn |
-| design/v015 | design | v015 | sha256:cddb973923350431642542fd85db554e47b63685770f1c9f141c3b511b40c9bd | approved |
+| design/v015 | design | v015 | sha256:cddb973923350431642542fd85db554e47b63685770f1c9f141c3b511b40c9bd | invalidated |
 | delivery/v008 | delivery | v008 | sha256:38d7dad6c53f95a78d85bda1e334d66b99005f5c06da4ad41b6076143bb0e8b2 | invalidated |
 | handoff/v035 | handoff | v035 | sha256:9bf52e5a03043d22b1b80258d8889a65c337416276050b8fb5e1fe911c200deb | withdrawn |
 | delivery/v009 | delivery | v009 | sha256:a572feaae4d6bbab31a3eefd240d19d3bd75464052abf535479721ae3074fa04 | invalidated |
@@ -509,6 +509,7 @@ Coverage: handoff v037 sha256:6fb109c294024b12ed940c31452cd50e706412f83deb6de342
 | 2026-12-11T18:10:55Z | 4 | VER-219,RISK-223 | design/v014 delivery/v007 handoff/v032 | readiness-030 F-097: allow the one svg assertion in the kept link test to change, naming what it checked and the new test that covers it, because the new step 1 page has no drawing (drawing moves to SLICE-010), all other kept privacy tests stay byte-identical | komy | user-turn:2026-12-11/Link test: Allow that one line (Recommended) |
 | 2026-12-11T18:50:17Z | 5 | SLICE-009,TASK-024 | delivery/v008 handoff/v032 | Q-176: komy declined handoff v035 as written, the new planner goes on the hosted test copy as soon as SLICE-009 is built and checked without waiting for the I-001 day-8 sitting, code joins main as each task passes, the current I-001 8-day test is stopped and restarts after the deploy, one guided sitting | komy | user-turn:2026-12-11/install the planner and dont wait for 8 days. Don't wait: Yes, planner first |
 | 2026-12-12T18:05:31Z | 5 | SLICE-009,SLICE-010 | delivery/v009 handoff/v037 | SLICE-009 done: TASK-017 to TASK-023 merged, main 5407f99, TASK-024 hosted sitting done 2026-12-12 with the copy on 5407f99 and the planner on. Re-slice so SLICE-010 becomes Now and plan its packet, starting with SPIKE-010 | komy | user-turn:2026-12-12/Yes, reopen for SLICE-010 |
+| 2026-12-12T18:14:32Z | 2 | FR-003,NFR-006,DEC-033,SLICE-010 | requirements/v026 design/v015 delivery/v009 handoff/v037 | Q-180: FR-003 and NFR-006 allow correct numbers written in words in the AI text, DEC-033 refuses any number outside a slot and komy confirmed DEC-033 holds. Update the FR-003/NFR-006 wording to match DEC-033 before the SLICE-010 packet. Also fold in the other requirement wording items on komy's end list if the analyst finds them | komy | user-turn:2026-12-12/Yes, reopen the requirements |
 
 ## Execution handoff receipts
 | When | Key | Hash | Event | Detail |
@@ -810,3 +811,4 @@ Coverage: handoff v037 sha256:6fb109c294024b12ed940c31452cd50e706412f83deb6de342
 | 2026-12-11T22:07:51Z | readiness-review | handoff-approval | human:komy (product-owner) | review readiness-033 READY WITH ACCEPTED RISKS on handoff v037 sha256:6fb109c294024b12ed940c31452cd50e706412f83deb6de342e6c80427697c4f |
 | 2026-12-11T22:10:03Z | handoff-approval | ready-with-accepted-risks | lead | handoff v037 approved by komy (product-owner,risk-owner,sponsor) against sha256:6fb109c294024b12ed940c31452cd50e706412f83deb6de342e6c80427697c4f |
 | 2026-12-12T18:05:31Z | ready-with-accepted-risks | slicing | delivery-slicer | gate 5 reopened by komy: SLICE-009 done: TASK-017 to TASK-023 merged, main 5407f99, TASK-024 hosted sitting done 2026-12-12 with the copy on 5407f99 and the planner on. Re-slice so SLICE-010 becomes Now and plan its packet, starting with SPIKE-010; invalidated: delivery/v009 handoff/v037 |
+| 2026-12-12T18:14:32Z | slicing | requirements-rework | business-analyst | gate 2 reopened by komy: Q-180: FR-003 and NFR-006 allow correct numbers written in words in the AI text, DEC-033 refuses any number outside a slot and komy confirmed DEC-033 holds. Update the FR-003/NFR-006 wording to match DEC-033 before the SLICE-010 packet. Also fold in the other requirement wording items on komy's end list if the analyst finds them; invalidated: requirements/v026 design/v015 delivery/v009 handoff/v037 |

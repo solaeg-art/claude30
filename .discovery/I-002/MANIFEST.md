@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: requirements-rework
-Current-owner: business-analyst
+Status: requirements-review
+Current-owner: independent-challenger
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: requirements-026 CHANGES_REQUESTED: F-085, F-086 → next: business-analyst
+Latest-handoff: requirements v028 frozen. F-085 per Q-183 and F-086 per Q-184 written in, plus the review observations → next: independent-challenger
 
 ## Profile
 Profile: sensitive
@@ -147,7 +147,8 @@ Current-handoff: v037
 | delivery/v009 | delivery | v009 | sha256:a572feaae4d6bbab31a3eefd240d19d3bd75464052abf535479721ae3074fa04 | invalidated |
 | handoff/v036 | handoff | v036 | sha256:73588a494de5ff766632e6f4ebde06ebefce87a7a22b0ab99e66be074677aa6e | withdrawn |
 | handoff/v037 | handoff | v037 | sha256:6fb109c294024b12ed940c31452cd50e706412f83deb6de342e6c80427697c4f | invalidated |
-| requirements/v027 | requirements | v027 | sha256:40df3ef8bb84a57abf4eb68e1fcb988438b6b7d524345502486cabef6cdb58b4 | candidate |
+| requirements/v027 | requirements | v027 | sha256:40df3ef8bb84a57abf4eb68e1fcb988438b6b7d524345502486cabef6cdb58b4 | withdrawn |
+| requirements/v028 | requirements | v028 | sha256:df238f080bdcd383db6e4aaa898d4cf272f8d7cb906f7688ef1db5af391aba3a | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -819,3 +820,4 @@ Coverage: handoff v037 sha256:6fb109c294024b12ed940c31452cd50e706412f83deb6de342
 | 2026-12-12T18:14:32Z | slicing | requirements-rework | business-analyst | gate 2 reopened by komy: Q-180: FR-003 and NFR-006 allow correct numbers written in words in the AI text, DEC-033 refuses any number outside a slot and komy confirmed DEC-033 holds. Update the FR-003/NFR-006 wording to match DEC-033 before the SLICE-010 packet. Also fold in the other requirement wording items on komy's end list if the analyst finds them; invalidated: requirements/v026 design/v015 delivery/v009 handoff/v037 |
 | 2026-12-12T18:27:42Z | requirements-rework | requirements-review | independent-challenger | requirements v027 frozen. FR-003 NFR-006 VER-003 aligned to DEC-033 per Q-180. Q-181 label month. Q-182 FR-020 VER-032 NFR-002 readings |
 | 2026-12-12T18:32:16Z | requirements-review | requirements-rework | business-analyst | requirements-026 CHANGES_REQUESTED: F-085, F-086 |
+| 2026-12-12T18:36:09Z | requirements-rework | requirements-review | independent-challenger | requirements v028 frozen. F-085 per Q-183 and F-086 per Q-184 written in, plus the review observations |

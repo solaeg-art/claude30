@@ -46,3 +46,4 @@ Open points decided by the lead and items for komy to confirm or change:
 - TASK-021: after two review rounds asked for changes, komy allowed one final fix-and-review round (2026-12-12); if it fails, TASK-021 stops and is reported.
 - TASK-021 AC4 (data-owner inspection): confirm the configured AI text service is Anthropic's Claude only (look at the evidence's AC4 section at the sitting).
 - TASK-021: two AC3 sentences in its evidence still show the earlier run's numbers (reviewer low note, carried).
+- TASK-022: an unexpected error while a plan is built (not a table gap) would also show the neutral 'not planned' message and be counted and alerted as a table error (reviewer low note, carried).

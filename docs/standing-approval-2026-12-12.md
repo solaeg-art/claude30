@@ -44,3 +44,5 @@ Open points decided by the lead and items for komy to confirm or change:
 - TASK-023: the step 1 timing measure (NFR-002, 100 timed submits) includes cut-plan submits, which run the second money count TASK-020 added (lead's addition to the packet's AC7).
 - TASK-021: requirements FR-003 and NFR-006 say correct numbers written in words may appear in Claude's text and the test set needs such good texts; your later design decision DEC-033 ('the planner writes the numbers') and the handoff say every number outside a slot is refused. The lead followed DEC-033 and the handoff. The requirements need a wording update by the planning team to match (confirm or change).
 - TASK-021: after two review rounds asked for changes, komy allowed one final fix-and-review round (2026-12-12); if it fails, TASK-021 stops and is reported.
+- TASK-021 AC4 (data-owner inspection): confirm the configured AI text service is Anthropic's Claude only (look at the evidence's AC4 section at the sitting).
+- TASK-021: two AC3 sentences in its evidence still show the earlier run's numbers (reviewer low note, carried).

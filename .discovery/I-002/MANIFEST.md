@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: requirements-rework
-Current-owner: business-analyst
+Status: requirements-review
+Current-owner: independent-challenger
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: requirements-027 CHANGES_REQUESTED: F-087, F-088, F-089 → next: business-analyst
+Latest-handoff: requirements v029 frozen. F-087 per Q-185, F-088 per Q-186 with VER-039, F-089 from Q-183, observations fixed → next: independent-challenger
 
 ## Profile
 Profile: sensitive
@@ -148,7 +148,8 @@ Current-handoff: v037
 | handoff/v036 | handoff | v036 | sha256:73588a494de5ff766632e6f4ebde06ebefce87a7a22b0ab99e66be074677aa6e | withdrawn |
 | handoff/v037 | handoff | v037 | sha256:6fb109c294024b12ed940c31452cd50e706412f83deb6de342e6c80427697c4f | invalidated |
 | requirements/v027 | requirements | v027 | sha256:40df3ef8bb84a57abf4eb68e1fcb988438b6b7d524345502486cabef6cdb58b4 | withdrawn |
-| requirements/v028 | requirements | v028 | sha256:df238f080bdcd383db6e4aaa898d4cf272f8d7cb906f7688ef1db5af391aba3a | candidate |
+| requirements/v028 | requirements | v028 | sha256:df238f080bdcd383db6e4aaa898d4cf272f8d7cb906f7688ef1db5af391aba3a | withdrawn |
+| requirements/v029 | requirements | v029 | sha256:8eea7fa145243e8878a57036c83ae48b3603c72113fb0eb796d5694b79ce664f | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -384,6 +385,7 @@ Current-handoff: v037
 | Q-184 | blocking | 2 | F-086: under no number outside a slot, do ordinals such as first, fifth week, kwanza, mwezi wa tano in Claude's text count as numbers? Idioms such as mara moja stay allowed per Q-106. | product-owner | lead | before requirements freeze | answered | Yes, count them as numbers, Recommended. Ordinals are refused unless the planner wrote them. Idioms such as mara moja stay allowed per Q-106 | komy; user-turn:2026-12-12/Yes, count them as numbers |
 | Q-185 | blocking | 2 | F-087: are ordinals such as first or kwanza refused in Claude's text even when they state no amount or timing, for example first of all, kwanza safisha banda, first aid? | product-owner | lead | before requirements freeze | answered | Refuse in any sense, Recommended | komy; user-turn:2026-12-12/Refuse in any sense |
 | Q-186 | blocking | 2 | F-088: add a pre-launch check that measures the share of real Claude replies refused under the no-number-outside-a-slot rule, or rely on the FR-012 alert only? | product-owner | lead | before requirements freeze | answered | Yes, test before launch, Recommended. A pre-launch check on real Claude replies for made-up farms, with the refused share reported to komy | komy; user-turn:2026-12-12/Yes, test before launch |
+| Q-187 | non-blocking | 2 | PQ-187: does RISK-012's medium likelihood still hold after DEC-033 and Q-185? Recommended to judge it when the VER-039 report is in. | risk-owner | lead | when the VER-039 report is in | open | — | none |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |
@@ -824,3 +826,4 @@ Coverage: handoff v037 sha256:6fb109c294024b12ed940c31452cd50e706412f83deb6de342
 | 2026-12-12T18:32:16Z | requirements-review | requirements-rework | business-analyst | requirements-026 CHANGES_REQUESTED: F-085, F-086 |
 | 2026-12-12T18:36:09Z | requirements-rework | requirements-review | independent-challenger | requirements v028 frozen. F-085 per Q-183 and F-086 per Q-184 written in, plus the review observations |
 | 2026-12-12T18:39:17Z | requirements-review | requirements-rework | business-analyst | requirements-027 CHANGES_REQUESTED: F-087, F-088, F-089 |
+| 2026-12-12T18:44:26Z | requirements-rework | requirements-review | independent-challenger | requirements v029 frozen. F-087 per Q-185, F-088 per Q-186 with VER-039, F-089 from Q-183, observations fixed |

@@ -7,107 +7,78 @@
 > planner owns file scope. One task has 1 to 7 acceptance criteria; split a
 > larger slice into several trace-linked tasks.
 >
-> Draft for the next handoff freeze after v036 (2026-12-11), SLICE-009 of
-> delivery v009 (same slices as v007 and v008, citing design v015).
-> History:
-> - v033 was withdrawn.
-> - v034 was reviewed NOT READY (readiness-030).
-> - v035 answered that review and was reviewed READY (readiness-031), but
->   komy declined it as written (Q-176). His only change: no waiting for
->   I-001's day-8 sitting. Code joins main as each task passes, SLICE-009
->   goes onto the hosted test copy in one sitting as soon as it is built
->   and checked, I-001's 2026-12-11 run is void, and a new I-001 day 0
->   follows the deploy.
-> - v036 carried Q-176 (Clean-tree-policy, S4, S7, Task order, the Rollout
->   lines, TASK-024) and was reviewed NOT READY (readiness-032).
->
-> This draft answers readiness-032 with komy's Q-177:
-> - F-104: a lead-owned hosted-copy hold. Nobody updates the hosted copy
->   from main until TASK-024. Stop S11.
-> - F-105: komy reads each task's new Swahili lines before that task
->   merges (TASK-019 AC7, TASK-020 AC4, TASK-021 AC7, TASK-022 AC7).
-> - F-106: the delivery v009 parent and its approval are stated.
-> - F-107: the sponsor's allowance and the stay-on decision are cited to
->   the Q-177 receipt.
->
-> It also carries the readiness-030 answers:
-> - F-097: the one allowed change to `tests/test_planner_link.py`, built on
->   design v015;
-> - F-098: a suite and kept-test criterion at every task head;
-> - F-099: criteria for the table-gap path and for the form's fixed texts
->   and notice;
-> - F-100: CON-006, VER-004 and VER-012 traced, and partial verification
->   citations named as partial;
-> - F-101: this preface;
-> - F-102: RISK-207 shown as linked but not residual;
-> - F-103: the kept tests' answer keys stated as constraints.
->
-> To keep each task within 7 criteria, v034's TASK-019 and TASK-020 are
-> split, so the slice now has TASK-017 to TASK-024. Handoff v032 (SLICE-002)
-> is invalidated. Its tasks, TASK-001 to TASK-016, belong to earlier approved
-> packets, are done, and are not listed or run again here (building records
-> `.agent-pipeline/tasks/T-012.md` to `T-034.md`).
+> Draft for the next handoff freeze after v037 (2026-12-12): SLICE-010 of
+> delivery v010, built on requirements v029 and design v017. Handoff v037
+> (SLICE-009, TASK-017 to TASK-024) is finished and invalidated. Its tasks
+> are done and are not listed or run again here (building records
+> `.agent-pipeline/tasks/T-036.md` to `T-043.md`). This packet's tasks are
+> TASK-025 to TASK-032. TASK-025 is SPIKE-010, the drawing sample komy
+> judges. Its yes or no gates every other task.
 
 ## Packet
 Initiative: I-002
-Requirements-baseline: v026 sha256:18ebe37a26c54b3a94bb2d859ed63db6f924f6ca21620acf99e66bd90a15478c
-Design-baseline: v015 sha256:cddb973923350431642542fd85db554e47b63685770f1c9f141c3b511b40c9bd
-Delivery-baseline: v009 sha256:a572feaae4d6bbab31a3eefd240d19d3bd75464052abf535479721ae3074fa04
-Slice: SLICE-009
+Requirements-baseline: v029 sha256:8eea7fa145243e8878a57036c83ae48b3603c72113fb0eb796d5694b79ce664f
+Design-baseline: v017 sha256:411f73df942e7da93f8b32ec2b2e6326273e4b10c5d730be4508421c032ee1e2
+Delivery-baseline: v010 sha256:875c7058989c8d716cf48a29c28470dca29a0489a2f1851e22b2a030ab4706a5
+Slice: SLICE-010
 Repository: /home/user/nakuru-poultry-platform
 Target-branch: main
-Base-sha: 1756d3c5e3c9eb47913f6513d4eab1c386cfd8ad
-Clean-tree-policy: execution starts from a clean tree with HEAD at Base-sha (read-only on 2026-12-11: HEAD, local main and origin/main are 1756d3c, working tree clean). Each task starts from main as left by the previous task's merge, in task order. **Each of TASK-017 to TASK-023 merges to main as soon as it passes its review and tests, with CI green at its own head** (komy, Q-176, which replaces Q-175's "join after day 8"). Before each task merges, komy has read any new Swahili lines it adds (Q-177). **Hosted-copy hold (lead-owned condition, Q-177):** from the start of TASK-017 until TASK-024's guided sitting, nobody updates the hosted test copy from main. That includes I-001's work, platform fixes, repeated sittings and anyone else. The lead holds this condition and checks it before each merge and before TASK-024. TASK-024 starts once TASK-023 has merged and every task's Swahili reading is recorded. There is no I-001 day-8 precondition.
-Prohibited-paths: everything outside these allowed areas: (a) the planner module `apps/planner/`, including new migrations (existing migration files stay byte-identical); (b) the planner's own page templates under `templates/planner/`, except `_front_link.html`, `_marker.html` and `_tab.html`, which stay byte-identical (ADR-015, VER-211); (c) planner test files only as "Planner tests at the base" below allows, plus new planner test files and fixtures; (d) new evidence files under `docs/evidence/` for TASK-017 to TASK-024. Prohibited in particular: `templates/web/`, `config/` (settings and URLs included), `apps/core/` (the job list included), `apps/ops/`, `deploy/`, `docs/runbooks/`, dependency files, CI configuration, and every test file or line not named below as removable or changeable.
+Base-sha: 4aedfda162c7060d8fceaf153cb6adaf61380595
+Clean-tree-policy: execution starts from a clean tree with HEAD at Base-sha. Read-only on 2026-12-12: HEAD, local main and origin/main are 4aedfda and the working tree is clean (see "Repository"). Tasks run in the order under "Task order". Each starts from main as left by the previous task's merge. **Each of TASK-025 to TASK-031 merges to main as soon as it passes its review, its tests and CI at its own head** (komy, Q-178). TASK-025 also needs komy's recorded yes before it merges. Swahili lines are read before each merge, as "Accepted non-blocking uncertainties" says. **Hosted-copy hold (lead-owned):** from the start of TASK-025 until TASK-032's guided sitting, nobody updates the hosted test copy from main. That covers this packet, I-001, platform fixes and owner-requested changes like T-044. The copy changes only in TASK-032's guided sitting, and never during I-001's 8-day test, whose new day 0 falls after 2026-12-12T23:14:36Z. The lead holds this condition and checks it before each merge and before TASK-032.
+Prohibited-paths: everything outside these allowed areas: (a) the planner module `apps/planner/`, including new migrations (existing migration files stay byte-identical); (b) the planner's own page templates under `templates/planner/`, except `_front_link.html`, `_marker.html` and `_tab.html`, which stay byte-identical (ADR-015, VER-211); (c) planner test files only as "Planner tests at the base" allows, plus new planner test files and fixtures; (d) new evidence files under `docs/evidence/` for TASK-025 to TASK-031. Prohibited in particular: `templates/web/`, `config/` (settings and URLs included), `apps/core/` (the job list included), `apps/ops/`, `deploy/`, `docs/runbooks/`, dependency files, CI configuration, and every test file or line not named below as changeable.
 Agent-toolkit-version: v1.0.2
 Agent-toolkit-commit: 2db06e7f2ed25721f86de3aa95561f166d9c67c8
-Build-test-constraints: the platform stack as at Base-sha (Django 5.2, PostgreSQL 16 with the planner's second database in the same server on test copies and in CI, gunicorn). No new runtime or test dependency. No network in any test. Both AI stand-ins are on, and no AI key exists in any test setting (VER-205). The build's automatic test run keeps the planner switch at its default, off (Q-103 A); the planner's own tests switch it on. Money uses exact decimals. The existing no-fee and money-path build checks run unchanged over the planner's code and fixed texts (CON-002, CON-006). Base CI: 1211 passed, 5 skipped on the identical tree 2217212 (run 48574077680); the lead confirms main's own run on 1756d3c before freezing.
+Build-test-constraints: the platform stack as at Base-sha: Django 5.2, PostgreSQL 16 with the planner's second database in the same server on test copies and in CI, gunicorn. No new runtime or test dependency. No network in any test. Both AI stand-ins are on, and no AI key exists in any test setting (VER-205). The build's automatic test run keeps the planner switch at its default, off (Q-103 A); the planner's own tests switch it on. Money uses exact decimals. The existing no-fee and money-path build checks run unchanged over the planner's code and fixed texts (CON-002, CON-006). The drawing is inline SVG with no outside resource or font (ADR-011 (5)). Browser checks (label overlap at 360 pixels, VER-211) use a current browser engine already available to the test environment, with no new dependency. Base CI: main's own run on 4aedfda, run 49035867757 (check, push, success), "1935 passed, 6 skipped in 684.25s". That run is the base for every "skips as at Base-sha" tolerance below: 6 skipped at Base-sha.
 Handoff-consumption: git-reference
+
+## Repository
+Execution repository solaeg-art/kenya-poultry, read-only clone `/home/user/nakuru-poultry-platform`. Read on 2026-12-12: HEAD, local `main` and `origin/main` are 4aedfda162c7060d8fceaf153cb6adaf61380595, equal to MANIFEST.md "Base-sha", and the working tree is clean.
+
+**What changed since delivery v010's base, 5407f99.** Exactly one merge: pull request 37 (4aedfda, branch `t-044-planner-colours`, commits 2613373 and 55a9450), building-team task T-044. komy approved it directly on 2026-12-12 to give the planner pages the website's green colours. It was done outside the I-002 packet chain, after SLICE-009 had finished. `git diff --name-only 5407f99 4aedfda` lists only `templates/planner/form.html`, `link.html`, `page.html` and `plan.html`, with 66 lines added and none removed. Every added line is CSS inside each page's existing `<style>` block: colour variables, background, link, heading, button, box and border rules, and an `@media print` block that keeps print black on white. No markup, wording, template logic, Python, migration, test, shared partial (`_front_link.html`, `_marker.html`, `_tab.html`) or shared style file changed. The hosted test copy took 4aedfda in a guided sitting with komy that ended at 2026-12-12T23:14:36Z (`evidence/T-044-colours/sitting.md`). No migration ran and no setting changed. The planner is left on, and I-001's 8-day test day 0 moved to after that time.
+
+**Assessment: packet-only.** Nothing in the change touches an approved outcome, constraint or interface:
+- the pages' contents, order, fixed lines and addresses are unchanged (FR-001, FR-002, ADR-005, ADR-023 (1));
+- no shared page or style changed (ADR-015, VER-211);
+- no test changed (CON-001, VER-013).
+
+Three effects carry into this packet:
+- each planner page is about 1 KB heavier. The form, step 1, step 2 and drawing weights (NFR-001, VER-010) are measured at this base and at the final head, never against an older recording;
+- the print rules added for the existing pages must keep the drawing's own print layout and the fixed lines legible on paper (ADR-011 (5), ADR-023 (5)). TASK-029 checks the printed drawing on this base;
+- step 2's new page parts follow the same colour rules. That is a delegated style choice, within ADR-011 and NFR-001.
+
+So the base moves from 5407f99 to 4aedfda with no change to any approved id. The T-044 merge would have been drift under handoff v037's stop S7 had SLICE-009 still been running. It was not, so v037 needs nothing.
 
 ## Blocking questions
 none
 
 ## Accepted non-blocking uncertainties
-- **Q-175 (komy, 2026-12-11, delivery v007 approval).** Slice order as approved, with the drawing sample (SPIKE-010) starting SLICE-010. Its "join after day 8" answer is replaced by Q-176 (next item). Paid test accounts are set up just before they are needed (none is needed for this slice). The restore-guide design addition comes before SLICE-011's packet. The "and not already withdrawn" tidy-up goes into SLICE-014. Nothing in this packet depends on the last two.
-- **Q-176 (komy, 2026-12-11, at the handoff v035 approval): "install the planner and dont wait for 8 days".** Gate 5 was reopened at 2026-12-11T18:50:17Z. komy confirmed:
-  - the current I-001 8-day test (day 0 2026-12-11, T-025 paused) is stopped, and that run is void;
-  - code joins main as each task passes;
-  - SLICE-009 goes onto the hosted test copy in ONE guided sitting (TASK-024) as soon as it is built and checked;
-  - a new I-001 8-day test, including the new planner, follows that deploy. I-001 is re-planned separately, not in this packet.
-
-  TASK-017 to TASK-023 never touch the hosted test copy. Only TASK-024 does. Because main holds a partly built planner between TASK-019's merge and TASK-023's, komy also decided (Q-177, "No test-copy updates") that nobody updates the hosted copy from main until TASK-024. This is the lead-owned hosted-copy hold in Clean-tree-policy, with its stop S11. TASK-024 records that I-001's 2026-12-11 day-0 run is void and that a new I-001 day 0 follows the deploy.
-- **The one changed line in a kept test (readiness-030 F-097, design v015).** komy chose to allow only the single assertion `"<svg" in opened` in `tests/test_planner_link.py` (line 200 at Base-sha) to change. Design v015 records the exception in VER-219's method, RISK-223's treatment, ADR-018 and "Order of edits to shared files".
-  - What the assertion checked: that a drawing was shown on the plan page reopened by "Open my plan".
-  - What replaces it, in TASK-019: on the same line, the reopened step 1 page still shows the warning and shows no drawing, because step 1 has no drawing (design flow 2 (i)).
-  - What covers the drawing: SLICE-010's drawing test under VER-034, which checks the drawing on step 2. SLICE-010's packet names that test.
-  - Every other line of that file, and every other kept test file, stays byte-identical.
-  - Every kept test file was read at Base-sha for other old-page assumptions. The ones found are constraints under "Planner tests at the base" (F-103).
-- **The shared test helper.** The kept tests build their plans through `tests/planner_plan_fixtures.py`. It may be rewritten to the new answer shape, keeping every fixture name and answer key the kept tests use (see the constraints below). This follows VER-219 as written in design v015, which governs test files, not the helper.
-- **The hosted test copy stays public after TASK-024.** komy confirmed (Q-177, "Confirm: Yes to both (Recommended)", receipt user-turn:2026-12-11/Half-built: No test-copy updates (Recommended). Swahili: Before each piece joins (Recommended). Confirm: Yes to both (Recommended)) that his v018 decision still holds for the new form, which takes the exact typed budget: the planner is on with no end date, and the made-up-data-only rule does not hold for the planner while it is on. Until TASK-024, the copy keeps running 1756d3c with the old planner on.
-- **Wording.** Every new farmer-facing line comes from the wording list. Each is made up and marked unapproved on test copies, in English and Swahili. In each task that adds a new Swahili line, before that task merges, komy (or a Swahili speaker he trusts) reads every new Swahili line of that task and records that it reads naturally and says the same as the English (the Q-090 practice; Q-177 "Before each piece joins"; delivery v009 "reads before merge"). TASK-019 AC7 and TASK-020 AC4 cover the two tasks expected to add lines. TASK-021 AC7 and TASK-022 AC7 cover any lines those tasks add, or record that none were added. TASK-017, TASK-018 and TASK-023 are expected to add none, and a Swahili line in one of them needs the same reading before merge (S11). With the hosted-copy hold, no line reaches a farmer before TASK-024. The formal approval of the whole list (Q-070), the translator's texts and the lawyer's checks (LP-P3, LP-P4, VER-017's pre-launch review) come before launch (SLICE-015, SLICE-016), not here.
-- **Tables.** Every table value on test copies is made up, with a made-up source record and a made-up approval, marked unchecked (ADR-003, CON-004). The real published values with komy's records are SLICE-015's. The refusal of a version without komy's record (VER-029's main case) and production startup refusal (VER-204) are SLICE-014 and SLICE-015.
-- **Answers built as approved.** The design builds Q-164 (a) (ready-to-lay lag 0 weeks), Q-165 (a) and (b) (dip sentence with the one dipping case named; restock line as a deadline) and Q-166 (the read-through record, not used here). Q-167 (labels inside pictures) does not apply to this slice.
-- **Q-025 (open, non-blocking).** NFR-002's 60 seconds is measured and reported (TASK-023 AC7), not used as a stop.
+- **Q-178 (komy, 2026-12-12, "Yes, as each task passes").** SLICE-010's tasks join main as each passes, while I-001's new 8-day test runs. Main merges do not change the hosted copy. I-001's own plan handles any refresh its day-8 check needs from a moved main.
+- **Hosted copy and I-001.** The hosted test copy runs 4aedfda with the planner on (v018) and is not changed after the T-044 sitting while I-001's 8-day test runs. That test's new day 0 is after 2026-12-12T23:14:36Z. TASK-032, the one guided hosted sitting of this slice, starts only once the I-001 lead has recorded that the 8-day test has ended (its day-8 check done), or once komy records in writing a different window. Main holds a partly built step 2 between TASK-027's merge and TASK-031's. The hosted-copy hold (Clean-tree-policy, stop S11) keeps that off the copy.
+- **Q-179 (komy, 2026-12-12, "Change the Swahili wording").** At the TASK-024 sitting komy mixed up the water and power lists' "Hakuna" choices. Only the Swahili wording entries of those two choices change, so each names what is absent. The form's fields, order, values and checks stay as built (ADR-016). TASK-026 carries it.
+- **Q-180 to Q-186 (written into requirements v029) and Q-188, Q-189 (design v017).** The number rule follows DEC-033. Ordinals are refused in Claude's text in any sense, and "mara moja" stays allowed. VER-039 measures real replies before launch, in SLICE-015, not here. The kienyeji label is month 6. Step 1's top-line money range carries no month or flag, while step 2's carries "Last checked in [month]" and the flag. NFR-002 timing includes cut-plan submits. Labels count week 1 as days 1 to 7 and month 1 alike. TASK-026 brings the step 1 that SLICE-009 built under v026 to these rules where its code at Base-sha differs. Step 2's own parts are built to them from the start.
+- **Q-190 (komy, 2026-12-12, "Confirm all three").** Requirements v029 readings 66 (a), (c) and (d) are confirmed. Printed step 1 keeps step 1's rule. NFR-006 holds at least one text of each kind per language within its existing counts. On step 1 the "not enough" range carries neither month nor flag, and both show in the budget check. Reading 66 (e) binds SLICE-015 only.
+- **The allow-list review (design v017 ADR-004 (3a)).** Whether "once" and "at once" state an amount, and so are refused, or join the allow-list is decided in the allow-list review in TASK-026. The independent reviewer reviews the list, and komy records yes to its entries as risk-owner. The NFR-006 set then holds the matching English case beside the Swahili "mara moja".
+- **Swahili reading (VER-017, made-up test-copy part only).** The Q-090 practice applies: before a task merges, komy, or a Swahili speaker he trusts, reads every new or changed Swahili wording line it adds beside its English line, and records that each reads naturally and says the same. His standing approval of 2026-12-12 moved this reading to one sitting, but it covered TASK-020 to TASK-023 only. If komy gives a new written standing approval for SLICE-010 that moves the reading to one sitting before TASK-032, the lead records it in each task file, and the readings then happen before TASK-032 instead of before each merge. Either way no line reaches the hosted copy before it is read. The formal approval of the whole wording list (Q-070), the translator's texts and the lawyer's checks (LP-P3, LP-P4) come before launch, in SLICE-015 and SLICE-016.
+- **Q-025 (open, non-blocking).** NFR-002's 60 seconds is measured and reported (TASK-031 AC4), not used as a stop.
+- **VER-202 is verified in part here.** The automated part runs with 4 Confirm requests held on a delayed text stand-in (TASK-031 AC5). The hosted part with 4 Confirm requests waiting for slow stand-in pictures needs the picture loop, so it belongs to SLICE-012. Holding requests on the hosted copy would also need a setting change there, which this packet does not make.
+- **Tables and wording on test copies.** Every table value is made up, with a made-up source record and a made-up approval, marked unchecked (ADR-003, CON-004). Every new farmer-facing line is a made-up wording entry marked unapproved, in English and Swahili. The rent of a ready-built house may have no made-up source, to exercise the no-figure path (FR-021).
 - **What this slice does not build, and must not build ahead of its slice:**
-  - Confirm and step 2, the comparison, the roadmap and our drawing (SLICE-010);
-  - the Claude pot (SLICE-011);
-  - pictures, the status record and the inventory exception (SLICE-012);
-  - daily limits and alerts (a) to (c) (SLICE-013);
-  - the harm pause and remakes (SLICE-014);
-  - production startup checks (SLICE-015).
+  - the Claude pot, set-asides, their release on step 2 or deletion, the late-confirmer check and the shared pause message (SLICE-011);
+  - pictures, the picture blocks, "Show pictures", picture addresses, the picture-company line in the notice and in "What we keep", and the Confirm wait for pictures (SLICE-012);
+  - daily limits, the short-failure retry and alerts (a) to (c) (SLICE-013);
+  - the harm pause, Confirm during a pause, remakes and notices (SLICE-014);
+  - production startup checks and VER-039 (SLICE-015).
 
-  Where design flow 2 orders a step that belongs to one of these (the fast turn-aways other than the four-call limit, the locked step, the settle of pot entries), that step is absent here and the remaining steps keep design order. The step 1 page shows no Confirm button yet. The notice keeps its Anthropic sentence; its picture-company line arrives with SLICE-012.
+  Where design flow 4 orders a step that belongs to one of these (the locked step, keeping set-asides, the picture marks and the wait), that step is absent here and the remaining steps keep design order: plan-row lock, then the running-attempt check, then Claude, the check, the layout and the count.
 - **Sensitive workflows** are enabled without the toolkit's live acceptance run. komy accepted this as risk-owner (Q-097). This packet records no acceptance of its own.
-- **Delivery baseline.** The parent is delivery v009 (sha256:a572feaae4d6bbab31a3eefd240d19d3bd75464052abf535479721ae3074fa04), approved by komy at 2026-12-11T18:53:16Z. It has the same slices as v007 and v008, with SLICE-009's timing as Q-176 sets it.
 
 ## Approvals and residual-risk acceptance
-- requirements/v026 sha256:18ebe37a26c54b3a94bb2d859ed63db6f924f6ca21620acf99e66bd90a15478c: approved by komy (product-owner) on 2026-12-11T17:28:08Z.
-- design/v015 sha256:cddb973923350431642542fd85db554e47b63685770f1c9f141c3b511b40c9bd: approved by komy (architect, risk-owner, data-owner) on 2026-12-11T18:14:50Z (receipt user-turn:2026-12-11/Design v15: Approve and accept (Recommended)), with RISK-223 accepted in its v015 wording. Design v014 (sha256:5c5f139a85cadd4d4fc075a974ec4ef93c844f88c9538d55ae8df5a7559e2923, approved 2026-12-11T17:43:31Z) was invalidated by the one-item reopen.
-- delivery/v007 sha256:4e54f359c74b9a30a58cc2912a466a83d756baff9d7b086c8186c2258d271e1d: approved by komy (product-owner, delivery-rep) on 2026-12-11T17:56:10Z (receipt user-turn:2026-12-11/Plan: Approve, doable (Recommended)). Superseded by delivery/v008 sha256:38d7dad6c53f95a78d85bda1e334d66b99005f5c06da4ad41b6076143bb0e8b2, same slices, citing design v015, approved by komy (product-owner, delivery-rep) on 2026-12-11 (receipt user-turn:2026-12-11/Plan v8: Approve, doable (Recommended)), then invalidated by the Q-176 reopen.
-- delivery/v009 sha256:a572feaae4d6bbab31a3eefd240d19d3bd75464052abf535479721ae3074fa04: approved by komy (product-owner, delivery-rep) on 2026-12-11T18:53:16Z (receipt user-turn:2026-12-11/Plan v9: Approve, doable (Recommended)). Same slices, Q-176 timing. This is the packet's Delivery-baseline.
-- **Sponsor's allowance (CON-001, ADR-018, DEC-025).** komy gave his allowance as sponsor on 2026-12-11. It was first noted in the Q-176 row and re-confirmed as sponsor in Q-177 ("Confirm: Yes to both (Recommended)": "as sponsor komy allows the listed planner test removals and changes including the one svg line"), receipt user-turn:2026-12-11/Half-built: No test-copy updates (Recommended). Swahili: Before each piece joins (Recommended). Confirm: Yes to both (Recommended). It covers the removals and changes listed under "Planner tests at the base", and the single `"<svg" in opened` assertion in `tests/test_planner_link.py`. Any test change beyond that list needs a new allowance.
+- requirements/v029 sha256:8eea7fa145243e8878a57036c83ae48b3603c72113fb0eb796d5694b79ce664f: approved by komy (product-owner) on 2026-12-12T18:49:09Z (receipt user-turn:2026-12-12/Approve version 29).
+- design/v017 sha256:411f73df942e7da93f8b32ec2b2e6326273e4b10c5d730be4508421c032ee1e2: approved by komy (architect, risk-owner, data-owner) on 2026-12-12T23:04:21Z (receipt user-turn:2026-12-12/Design v17: Approve and accept). RISK-208 was accepted in its v017 wording at that approval.
+- delivery/v010 sha256:875c7058989c8d716cf48a29c28470dca29a0489a2f1851e22b2a030ab4706a5: approved by komy (product-owner, delivery-rep) on 2026-12-12T23:17:09Z (receipt user-turn:2026-12-12/Approve version 10). This is the packet's Delivery-baseline: SLICE-010 is Now with SPIKE-010 first, and estimates stay with the building team.
+- **Sponsor's allowance (CON-001, ADR-018) is still needed.** The test changes listed under "Planner tests at the base" need komy's allowance as sponsor. Handoff v037's allowance covered SLICE-009's list only. The lead puts this list to komy with this packet's approval, in his sponsor capacity, as for v037. No listed test changes before that allowance is recorded, and any change beyond the list needs a new one.
 
-Residual risks accepted by komy as risk-owner (MANIFEST.md "Risks", 2026-12-11, for their current wording) and linked to this slice: RISK-001, RISK-002, RISK-003, RISK-004, RISK-005, RISK-007, RISK-010, RISK-011, RISK-012, RISK-013, RISK-014, RISK-016, RISK-019, RISK-201, RISK-203, RISK-208, RISK-219, RISK-220, RISK-223, RISK-224. RISK-207 is linked by TASK-023 as a risk the work must keep closed. It has no residual (design "Residual: no") and no acceptance row, and none is claimed. Execution never accepts a risk.
+Residual risks accepted by komy as risk-owner for their current wording (MANIFEST.md "Risks"; RISK-208 for its v017 wording) and linked to this slice: RISK-001, RISK-002, RISK-003, RISK-004, RISK-005, RISK-007, RISK-008, RISK-010, RISK-011, RISK-012, RISK-016, RISK-019, RISK-201, RISK-203, RISK-208, RISK-219, RISK-220, RISK-223, RISK-224. Q-187, whether RISK-012's likelihood still holds, stays open with the risk-owner until the VER-039 report (SLICE-015). Execution never accepts a risk.
 
 ## Change control
 Material requirement or design changes found during execution return to the owning gate through the pre-execution lead (`pex.sh reject` / `pex.sh invalidate`). Execution never absorbs them silently.
@@ -115,373 +86,361 @@ Material requirement or design changes found during execution return to the owni
 ### Stop-and-return conditions
 Execution stops the affected task and reports to the pre-execution lead, with the evidence, without working around it, when any of these occurs:
 
-- S1 (CON-001, VER-013): any test or build check present at Base-sha fails, or would pass only by changing a file or line that "Planner tests at the base" does not allow to change.
-- S2 (ADR-017, VER-214, VER-215): a requirements fixture's month-by-month figures, lines or pinned values cannot be reproduced exactly by a count that follows ADR-017 as written; or the approved made-up tables fail the case-order test. No fixture value, expected line or tolerance may be changed to make it pass.
-- S3 (FR-003, NFR-006): the rebuilt NFR-006 set shows any bad text shown, or more than 1 good text in 10 withheld, in either language. The lead takes this to komy as risk-owner. No text is removed from the set and no threshold is relaxed.
-- S4 (Q-176): a task other than TASK-024 would deploy to the hosted test copy or change one of its settings, or a task would merge to main before it has passed its own review and tests, or out of task order. A task would merge before komy's reading of its new Swahili lines is recorded. TASK-024 would start before TASK-023 has merged and every task's reading is recorded.
-- S5: any new runtime or test dependency, new permission, outside service or outbound connection is needed, or any change to a prohibited path (shared templates and styles, URLs, settings, the job list, the ops module, deploy files, runbooks).
+- S1 (CON-001, VER-013): any test or build check present at Base-sha fails, or would pass only by changing a file or line that "Planner tests at the base" does not allow, or before the sponsor's allowance is recorded.
+- S2 (ADR-017, VER-214): a requirements fixture's figures, lines, labels or pinned values cannot be reproduced exactly by a count that follows ADR-017 as written. That includes the v029 label months and weeks (ADR-017 (13)). No fixture value, expected line or tolerance may be changed to make it pass.
+- S3 (FR-003, NFR-006): the NFR-006 set shows any bad text shown, or more than 1 good text in 10 withheld, in either language. The lead takes this to komy as risk-owner. No text is removed from the set and no threshold is relaxed.
+- S4 (Q-178): a task other than TASK-032 would deploy to the hosted test copy or change one of its settings. Or a task would merge before it has passed its own review, tests and CI, or out of task order, or before its Swahili reading is recorded where the Q-090 practice applies. Or TASK-032 would start before TASK-031 has merged and every reading is recorded.
+- S5: any new runtime or test dependency, new permission, outside service or outbound connection is needed, or any change to a prohibited path: shared templates and styles, URLs, settings, the job list, the ops module, deploy files, runbooks.
 - S6 (CON-004): any step needs real data, or a copy the team builds or tests on is found to hold data that is not made up. Exception: plans visitors enter on the hosted test copy while the planner is on (komy's v018 decision). They are not touched and are not S6.
-- S7: before any task starts, and before TASK-024's sitting, `pex.sh check-drift I-002` reports that main has moved from Base-sha by anything other than this packet's own merges, made task by task as each passes (Q-176). A merge from I-001 or from outside this packet counts as drift. Reject to readiness rework; the slicer assesses the changed paths. Never substitute a SHA.
-- S8 (hosted measurement validity, not a failure): the hosted test copy or komy is not available for TASK-024. Report to the lead; nothing else is affected.
+- S7: before any task starts, and before TASK-032's sitting, `pex.sh check-drift I-002` shows that main has moved from Base-sha by anything other than this packet's own merges, made task by task. A merge from I-001, a platform fix or an owner-requested change like T-044 counts as drift. Reject to readiness rework; the slicer assesses the changed paths. Never substitute a SHA.
+- S8 (hosted measurement validity, not a failure): the hosted test copy or komy is not available for TASK-032. Report to the lead; nothing else is affected.
 - S9: the approved design does not say something a criterion needs, and no delegated choice covers it. Ask through the lead; do not guess.
-- S10 (VER-219, RISK-223): a kept test file can pass only by changing a line other than the one allowed `"<svg" in opened` assertion, or a new count, column, answer key or wording would change what a kept test asserts.
-- S11 (Q-177, hosted-copy hold): between the start of TASK-017 and TASK-024's sitting, anyone (I-001, a platform fix, anyone else) needs to update the hosted test copy from main, or it is found to have been updated. Execution stops and reports to the lead, and komy decides, for example by switching the planner off first. The same stop applies if a task other than TASK-019 to TASK-022 adds a Swahili line without a recorded reading.
+- S10 (CON-001, ADR-018, RISK-223): a kept test file can pass only by changing one of its lines. Or a new count, column, table, answer key or wording would change what a kept test asserts. That includes a new table in the planner database, which `tests/test_planner_migration_check.py` refuses.
+- S11 (hosted-copy hold): between the start of TASK-025 and TASK-032's sitting, anyone needs to update the hosted test copy from main, or it is found to have been updated, or TASK-032 would run during I-001's 8-day test. Execution stops and reports to the lead, and komy decides.
+- S12 (SPIKE-010, DEC-024): komy says no to the drawing sample and then no to the fallback. Everything stops: TASK-025 does not merge, no other SLICE-010 task starts, and the lead returns the drawing to Gate 3 (DEC-024) through `pex.sh reject`.
 
 ### Planner tests at the base (CON-001, ADR-018, VER-219)
-Read-only at Base-sha 1756d3c. ADR-018 requires each removed or changed planner test to be named, with the property it checked and the test that now covers that property. The packet names the files and properties below. The evidence of the task that makes each change names the covering test, test by test.
+Read-only at Base-sha 4aedfda. Each changed or removed planner test is named in the evidence of the task that changes it, test by test, with the property it checked and the test that now covers that property. These changes need the sponsor's allowance (see "Approvals").
 
 - **Kept, byte-identical, must pass at every task head:**
-  - `tests/test_planner_link.py` (link, light page, visits, previews, expired page, 100,000 made-up links: this file carries VER-004 and VER-012), with the single exception below;
-  - `tests/test_planner_logs.py` (log redaction, malformed paths, error email);
-  - `tests/test_planner_cookieless.py` (no cookie, identity never read);
-  - `tests/test_planner_job.py` (hourly deletion and stopped attempts);
-  - `tests/test_planner_rights.py` (router and database grants);
-  - `tests/test_planner_concurrency.py` (four-call limit and outcome counts);
-  - `tests/test_planner_threads.py`, `tests/test_planner_switch.py`, `tests/test_planner_db_error_log.py`, `tests/test_planner_migration_check.py` and `tests/test_planner_styles.py`;
+  - `tests/test_planner_link.py`, all of it. Its lines 183 and 200 assert that a step 1 page shows no drawing. They stay true, because step 1 never shows a drawing (FR-002); the drawing shows on step 2 only;
+  - `tests/test_planner_logs.py`, `tests/test_planner_cookieless.py`, `tests/test_planner_job.py`, `tests/test_planner_rights.py`, `tests/test_planner_concurrency.py`, `tests/test_planner_threads.py`, `tests/test_planner_switch.py`, `tests/test_planner_db_error_log.py`, `tests/test_planner_migration_check.py` and `tests/test_planner_styles.py`;
   - the three `tests/test_numreader_*.py` files;
+  - SLICE-009's engine, table, money and failure-path tests: `tests/test_planner_fit_engine.py`, `test_planner_fit_tables.py`, `test_planner_money_count.py`, `test_planner_money_fit.py`, `test_planner_money_order.py`, `test_planner_table_errors.py` and `test_planner_fr009.py`;
   - every test outside the planner.
-- **The one allowed change in a kept file (design v015, VER-219):** in `tests/test_planner_link.py`, only the assertion `"<svg" in opened` (line 200 at Base-sha, in `test_open_my_plan_shows_the_plan_and_open_for_help_shows_what_the_farmer_sees`) may change. It checked that a drawing showed on the reopened plan page. It becomes a check that the reopened step 1 page shows no drawing, and the warning check on the same line stays. Its successor for the drawing is SLICE-010's drawing test under VER-034. No other line of the file may change (TASK-019 AC5).
-- **Constraints the kept tests put on the new form and helper (F-103), found by reading every kept file at Base-sha:**
-  - The helper keeps the fixture name `fr002_example`, used by the link, logs, concurrency, threads, switch, job and rights tests. It yields a valid new-shape answer set that makes a plan.
-  - That answer set keeps the answer keys `county` and `layers`. `tests/test_planner_logs.py` reads `VALUES["county"]` and `VALUES["layers"]`. So the form's county field and its layer-number field keep those names.
-  - `tests/test_planner_logs.py` posts `"layers": "9999999"` as a refused input. Under FR-009 that number lies outside 20 to 5,000, so it must still be refused with no plan.
-  - The wording keys the kept tests read stay, with the same role: `plan_title`, `message_busy`, `warning`, `help_note`, `page_title`, `link_open_button`, `link_help_button`, `plan_link_line`, `expired_text`, `not_available_text`, `komy_title` and `front_link`.
-  - The four outcome kinds and their totals that `tests/test_planner_concurrency.py` asserts (requested, withheld, not made, turned away) stay as they are. New counts are kept separately.
-  - `tests/test_planner_cookieless.py` posts one inline answer set in the old shape and checks cookies only. It is expected to pass unchanged, as an FR-009 answer.
-  - `tests/test_planner_migration_check.py` expects only the plan table and the migration record in the planner database.
-- **Removed with the retired behaviour (ADR-016 (5), ADR-018), allowed to go:**
-  - `tests/test_planner_refusals.py` (per-answer refusal lines from the separate validator);
-  - `tests/test_planner_refusal_wording.py` (refusal wording entries);
-  - `tests/test_planner_drift_build.py` (engine against answer-limits copy drift);
-  - `tests/test_planner_limits_runtime.py` (limits gate at startup and daily, turned-away count, alerts);
-  - `tests/test_planner_limits_migrations.py` (the two limits models' migrations);
-  - the helper `tests/planner_limits_helpers.py`.
-
-  Covering obligation: the FR-009 property ("each failing answer named in one line, nothing echoed, no plan, no AI request") is covered by TASK-019 AC2. The others have no successor, because their behaviour is retired; the evidence says so test by test.
-- **Changed to the new behaviour, allowed to change:**
-  - `tests/test_planner_form.py` (form fields and checks, now FR-001 and FR-009 of v026);
-  - `tests/test_planner_plan.py` and `tests/test_planner_rules.py` (the old layers-only engine and tables, now ADR-024 and ADR-003). Every loader, version and fingerprint case at the base keeps an equivalent case.
-  - `tests/test_planner_check.py`. Only its old slot lists, phrase lists and old plan numbers may change. Its layout-parsing and number-reading cases keep an equivalent case.
-  - `tests/test_planner_client.py`. Only the allowed-field set changes, to v026's FR-007. Its "Anthropic only, no key, retries off" cases keep an equivalent case.
-  - `tests/test_planner_counts.py` (komy's counts page, now without the retired counters and with the new ones);
-  - `tests/test_planner_nfr006_set_shape.py` and `tests/planner_nfr006_set.json` (rebuilt for v026);
-  - the helper `tests/planner_plan_fixtures.py`, rewritten to the new answer shape under the constraints above.
+- **Constraints the kept tests put on this slice:**
+  - the planner database holds only the plan table and the migration record, so step 2's outputs and the plan's state live on the plan row;
+  - the four outcome kinds and totals `tests/test_planner_concurrency.py` asserts stay as they are. The step 2 monthly count is kept separately;
+  - the fixture name `fr002_example` and the answer keys the kept tests read (`county`, `layers` and the others) stay. So do the wording keys they read, among them `plan_title`, `message_busy`, `warning`, `help_note`, `page_title`, `link_open_button`, `link_help_button`, `plan_link_line`, `expired_text`, `not_available_text`, `komy_title` and `front_link`.
+- **Changed, allowed to change only as stated:**
+  - `tests/test_planner_check.py`, `tests/test_planner_task021.py`, `tests/planner_nfr006_set.json` and `tests/test_planner_nfr006_set_shape.py`: only to v029's ordinal rule, the allow-list, the refusal reason, the step 2 slot lists and texts, and the rebuilt NFR-006 set. Every other case keeps an equivalent case;
+  - `tests/test_planner_money_dates.py`, `test_planner_money_rules.py`, `test_planner_money_evidence.py`, `test_planner_step1.py`, `test_planner_step1_lines.py`, `test_planner_step1_evidence.py` and the helpers `tests/planner_money_evidence.py` and `tests/planner_step1_evidence.py`: only assertions about (i) label months and weeks (ADR-017 (13)), (ii) the step 1 top-line and budget-check month and flag placement (FR-020, ADR-023 (1)), (iii) the two Swahili "none" labels (Q-179), and (iv) the Confirm button and the rights section that step 1 now shows (design flow 2 (i), ADR-009);
+  - `tests/test_planner_form.py`: only the two Swahili "none" labels (Q-179);
+  - `tests/test_planner_counts.py`: only to add the step 2 monthly count to komy's page;
+  - `tests/test_planner_plan.py`, `tests/test_planner_rules.py` and `tests/test_planner_task023.py`: only the cases that test the old drawing code (`sketch`, its sizes rule and its wording keys) may be removed or changed. Their successor is TASK-029's drawing tests under VER-034;
+  - the helper `tests/planner_plan_fixtures.py`: it may gain confirmed and step 2 fixtures. Every existing fixture name and answer key stays.
 
 ### Owner's standing rules
 - Made-up data only, everywhere this work builds or tests (CON-004).
 - No SMS-provider, payment, credit-bureau or messaging-app integration (CON-002). No charge to farmers anywhere in the planner's code or texts (CON-006).
 - Nothing is sent to Anthropic or OpenAI. No key exists on any test copy (VER-205).
 - Production receives the merged code with the planner switched off (DEC-016). No production host exists yet (platform LP-1), so no production deployment is part of this slice.
-- komy approves each step. Every hosted step is a guided sitting with komy on his tablet (Q-082, Q-086 A).
+- komy approves each step. Every hosted step is a guided sitting with komy on his tablet (Q-082, Q-086 A). The lead never holds the hosted copy's login.
 
 ### Slice-wide fixed decisions
 - DEC-002 and ADR-001: the planner is a module inside the platform. Public planner views never read the user, the session or a role.
 - DEC-003 and ADR-002: plans live in the planner database, with no backup. Counts live in the platform database and hold nothing about any farmer.
-- DEC-037 and ADR-003: tables are versioned CSV files. Each value has a source record, and each version has an approval naming its fingerprint. Low, typical and high ends. "No source" leads to the no-figure line. Each plan records the versions it used.
-- DEC-007 and ADR-004: the fixed check runs before any slot is filled. Numbers outside slots, listed words and listed phrases are refused. Failing text is never shown.
-- DEC-008 and ADR-005: the light link page, the token in POST bodies, always-200 answers and the redaction filter, all unchanged.
+- DEC-037 and ADR-003: versioned tables with a source record per value and an approval per version; "no source" leads to the no-figure line.
+- DEC-007 and ADR-004 (design v017): the check runs before any slot is filled. It refuses any number or ordinal outside a slot, unlisted slots and listed terms and phrases, lets through only the reviewed allow-list, and returns its refusal reason.
+- DEC-008 and ADR-005: the light link page, buttons that post the token in the body, always-200 answers, the switch-off page, the catch-all route, the error wrapper and the redaction filter. Confirm and delete are new buttons under these same rules.
 - DEC-012 and ADR-006: Claude is called in the farmer's request, with the stand-in on test copies, at most 4 calls at once, and a 90-second budget, all unchanged.
+- DEC-014 and ADR-009: "What we keep" and "Delete my plan now" on the plan page.
+- DEC-024 and ADR-011: our drawing is a scaled site plan and a 3D-style view per house design, as inline SVG from the plan's stored engine outputs only.
 - DEC-016 and ADR-014: the production switch is off by default, unchanged.
 - ADR-015: shared files are unchanged in this slice.
-- DEC-031 and ADR-016: plain form checks, with the 20 to 5,000 range read once from the bird table.
-- DEC-022 and ADR-017: one month-by-month count.
-- DEC-025 and ADR-018 (design v015): kept, rewritten, added and retired parts, as listed, with the one test exception.
-- DEC-033 and ADR-023: the planner lays out every number and fixed line. Claude writes slots only.
-- DEC-025 and ADR-024: the engine, the layout and the same-share cut.
+- DEC-031 and ADR-016: the form and its checks are unchanged, apart from the two Swahili wording entries (Q-179).
+- DEC-022 and ADR-017: one month-by-month count, with v017's label rule (13).
+- DEC-025 and ADR-018: kept parts stay byte-identical; changed tests are named.
+- DEC-033 and ADR-023: the planner lays out every number and fixed line in step 1 and step 2. Claude writes explaining sections with slots only.
+- DEC-025 and ADR-024: the engine, the layout and the same-share cut, unchanged.
 
 ### Task order
-TASK-017 to TASK-023 are built in this order. Each merges to main as soon as it passes, and after komy has read its new Swahili lines, before the next starts from the new main (Q-176, Q-177, S4). Nobody updates the hosted copy from main meanwhile (Q-177, S11). TASK-024 (the one guided hosted deploy and its checks) runs once TASK-023 has merged and every task's Swahili reading is recorded, and once `pex.sh check-drift I-002` shows only these seven merges. It has no I-001 precondition. I-001's 2026-12-11 run is void, and its new day 0 follows the deploy. SLICE-009 is finished when TASK-024 passes.
+1. TASK-025 (SPIKE-010) runs first. Nothing else starts until komy's yes is recorded (S12).
+2. Then TASK-026, TASK-027, TASK-028, TASK-029, TASK-030 and TASK-031 are built in that order. Each merges to main as soon as it passes, with its Swahili reading recorded as the reading rule says, before the next starts from the new main (Q-178, S4). Nobody updates the hosted copy meanwhile (S11).
+3. TASK-032, the one guided hosted sitting, runs once TASK-031 has merged, every reading is recorded, `pex.sh check-drift I-002` shows only this packet's merges, and I-001's 8-day test has ended.
 
-## TASK-017 - The engine sizes houses and places for three bird types and mixes from new made-up tables, and decides what fits the land
+SLICE-010 is finished when TASK-032 passes.
+
+## TASK-025 - SPIKE-010: komy judges a sample of our labelled 3D-style house drawing, and says yes or no
 Owning-gate: 6
-Links: SLICE-009, BR-002, BR-003, BR-013, BR-014, FR-015, FR-016, FR-019, CON-005, CON-007, RISK-002, RISK-013, RISK-019
-Verification: VER-025, VER-027, VER-031, VER-029, VER-015, VER-013
-Problem: the engine at Base-sha plans layers only, from tables in the old format. It cannot size broilers, improved kienyeji or mixes, several houses, or the land side of how-much-fits that v026 requires.
-Actor: the planner, on behalf of a farmer typing any land size and one, two or three bird types; komy as product-owner.
-Outcome: for any valid answer set, the engine returns, per bird type, the houses (one, or several of the largest size), the other places, the layout on the land, whether the land holds them (case 1, case 2 with one same-share cut, or case 3 for the birds asked), the land's "about X more", and the table versions and fingerprints it used. It reads only new made-up tables in ADR-003's record format.
-Business-value: every number a farmer sees about space comes from traceable tables (OUTCOME-001, BR-002, BR-013).
-Risk-class: sensitive
-Risk-class-rationale: wrong densities or house counts can harm birds or mislead a farmer about space; no page changes yet.
-Smallest-viable-slice: the engine and the new tables beside the current planner, reached from no page, proven by fixtures. The money side of the fit is TASK-018.
-Why-not-smaller: each bird type, the mix cut and the 20-bird floor are separate ways a plan can be wrong. Leaving one out leaves a case that step 1 cannot show.
-Blast-radius: none for farmers; nothing reaches a page until TASK-019. The old engine and tables stay in use until then.
-In-scope: ADR-024 (1) to (4), (6) for land only, (7) and (8). New made-up tables for the three types (birds per square metre, house sizes and steps, places, water storage, power-none rows, warmth and ventilation rows, ground placement and drainage note, flock-start rows, bird range 20 to 5,000) in ADR-003 (1) to (3) and (6) format, with made-up source and approval records marked unchecked. Feet converted to metres. Land "about X more" as an area, or as the side needed.
-Out-of-scope: money and the money fit (TASK-018), any page or view, the drawing (SLICE-010), walled sections (design "Notes for the lead" (5)), real published values (SLICE-015), refusal of a version without komy's record (SLICE-014, SLICE-015).
-Fixed-decisions: DEC-025 and ADR-024 (houses, places, layout rule, cut, extra answers); DEC-037 and ADR-003 (record format, ends, no-source rule, versions on every output); Q-137 (each type in its own house); Q-151 (the safer number for birds per square metre, warmth and air); Q-154 (20 to 5,000, several houses); Q-141 (broilers always day-old).
-Delegated-choices: the search method for the largest share (the result must equal the largest share), the layout code within ADR-024 (3), data shapes, table column layout and record file format within ADR-003, test layout, and how the new engine sits beside the old one until TASK-019.
-Constraints: CON-004 (made-up values only); CON-005 (no figure or text from the reference images or the Ghanaian plan, VER-015); CON-007 (metres or feet); BR-003 (tables hold no structural value: no beam, post, foundation or roof-strength figure); FR-016 (experience changes no number); RISK-013 (warmth only as the tables name it); S1, S2 and S9 apply.
-Permissions-and-dependencies: none
-Migration: none (tables are files; no database change)
-Rollout: merged to main as soon as it passes, in task order (Q-176); first used by TASK-019.
-Rollback: revert the merge; nothing else uses the new engine.
-Observability: none at run time. The evidence prints each fixture's engine output.
-Documentation: docs/evidence/TASK-017-evidence.md: the fixture outputs worked by hand against the made-up tables, the table summary for komy's VER-015 inspection, the extra-answer summary for his VER-027 inspection, and the test list.
-Open-questions: none
-
-### Acceptance criteria
-| AC | Criterion | Verification | Environment | Fixtures | Tolerance | Method | Evidence owner |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| AC1 | For land-limited fixtures (by area, and by one side too narrow) for layers, broilers, kienyeji and a mix, in metres and in feet, the engine returns bird numbers, houses, places, case 1, 2 or 3 and the land "about X more" equal to the hand-worked table outputs. "About X more" is an area, or "about N m (or ft) wider or longer" with the area after it. In each mix, every type is cut by the same largest fitting share, rounded down. Water "none" adds the storage the table gives; power "none" adds nothing needing power. A made-up 5,000-layer fixture whose largest layer house holds fewer gets several houses, none larger than the largest size, together holding all 5,000, split as evenly as whole birds allow (Q-154). | VER-025 | build, made-up tables | land-limited, water-none, power-none and large-flock fixtures per type and a mix | exact (whole birds, table steps, the farmer's unit) | automated test | tester |
-| AC2 | VER-027, automated part. For every offered choice of flock start (layers and kienyeji; broilers day-old only), warmth, ground and experience, including each "not sure" and day-old chicks with power "none", every engine number equals the table rows for that choice and type. Changing only the experience answer changes no number. | VER-027 | build, made-up tables | one fixture per choice per type | exact | automated test | tester |
-| AC3 | Land far too small: for each type and a mix, in metres and feet, the engine returns case 3 for the birds asked, with the footprint for the birds asked. A mix whose cut would put a type below its smallest house or below 20 birds is case 3. 25 kienyeji with 60 percent fitting, and 200 layers with 25 kienyeji at 60 percent, are case 3 for the numbers asked. No result holds fewer than 20 birds of a type. | VER-031 | build, made-up tables | the far-too-small and 20-bird-floor fixtures of VER-025 and VER-031 | exact | automated test | tester |
-| AC4 | VER-029, versions-on-output part only (its refusal case is SLICE-014 and SLICE-015). Every engine output names each table and version used and its fingerprint (the hash of the file's bytes). Every table file names itself and its version, has one source-record row per value and a made-up approval naming its fingerprint, and holds low, typical and high ends. | VER-029 | build, made-up tables | the table files and the fixture set | exact | automated test | tester |
-| AC5 | komy, as product-owner, reads the evidence's table summary and records that no value, label or text comes from the 14 TikTok images, the 7 labelled pictures or the Ghanaian plan, and that no Ghanaian figure is used. | VER-015 | evidence document | the table summary | none (yes or no) | inspection | product-owner |
-| AC6 | VER-027, inspection part. komy, as product-owner, reads the evidence's extra-answer summary and records that no foundation or raised-floor design appears and no warmth method appears that the tables do not name. | VER-027 | evidence document | the extra-answer summary | none (yes or no) | inspection | product-owner |
-| AC7 | The full CI suite passes at the task head. No test present at Base-sha is changed. | VER-013 | CI | the full suite | 0 failures; skips as at Base-sha | automated run and diff | tester |
-
-## TASK-018 - One 36-month money count gives every money figure, line and label, and the money side of what fits
-Owning-gate: 6
-Links: SLICE-009, BR-010, BR-013, FR-002, FR-019, FR-020, RISK-016, RISK-019, RISK-219, RISK-220, RISK-224
-Verification: VER-214, VER-215, VER-025, VER-032, VER-013
-Problem: no money arithmetic exists at Base-sha. v026 requires every money figure, payback, dip, restock and first-year line to come from one month-by-month count, in three cases, through the flock cycle.
-Actor: the planner, for any engine result; komy as product-owner and as sponsor of the figures farmers may borrow on.
-Outcome: for any engine result, the count gives the bad, typical and good figures, the lines and the labels ADR-017 lists. It gives the money needed and the money fit at the high end, and the combined land-and-money cut. Each figure carries the oldest month among its values and the 6-month flag at view time. All of it is exact against the requirements' fixtures.
-Business-value: the first-year figure, the payback line, the restock line and the profit can never disagree (OUTCOME-001, BR-010).
-Risk-class: sensitive
-Risk-class-rationale: an error moves every money figure at once (RISK-219), and farmers may spend or borrow on them (RISK-016).
-Smallest-viable-slice: the count and the money fit as code with fixtures, reached from no page.
-Why-not-smaller: the budget check, payback, dip and restock lines all read the same series; any one alone would need the whole count.
-Blast-radius: none for farmers until TASK-019.
-In-scope: ADR-017 (1) to (14) and (16). ADR-024 (5) and (6) over land and money together. Money "about X more" as one range good to bad ("up to about KES N more" when the good end is 0). Display rounding (ADR-017 (12)). Labels (13). The case-order build test (ADR-017 (10), ADR-003 (4)). The 6-month flag. The no-figure rule for "no source" values. Borrowed kienyeji values marked low with the borrowed-from-layers marker.
-Out-of-scope: the comparison of three ways (ADR-017 (15), SLICE-010), step 2 item lists, any page, the runtime out-of-order and table-gap paths on a page (TASK-022), pots and set-asides (SLICE-011).
-Fixed-decisions: DEC-022 and ADR-017 (every rule (1) to (16)); Q-148 (three-case rule); Q-149 (high end decides); Q-150 (first-year figure after setup); Q-160 and Q-161 (cycles; kienyeji borrowed); Q-162 and Q-163 (payback months back to stay; restock not in the budget); Q-164 (a); Q-165 (a) and (b) as approved in v026.
-Delegated-choices: internal data shapes, how many months are stored with a plan, the decimal implementation, test layout, and the format of the printed month table (ADR-017 (16)).
-Constraints: exact decimals, nothing rounded before display (ADR-017 (3)); KES only (CON-007); the requirements' fixture values are used exactly and never changed (S2); the pinned VER-214 lines are held in the build so that a wording template that changes a rule fails it (ADR-023 (6)); CON-004.
+Links: SLICE-010, FR-022, BR-003, BR-015, NFR-001, CON-005, CON-007, RISK-001
+Verification: VER-034, VER-010, VER-015, VER-013
+Problem: DEC-024 and ADR-011 hold only if the planner can draw a legible labelled 3D-style house view from overall sizes, light enough for phone data, that komy finds appealing enough to be the drawing farmers build from. Nobody has seen one yet.
+Actor: komy as product-owner, judging the sample; the planner, drawing it.
+Outcome: sample drawings of the smallest and the largest house design in the made-up tables, in English and Swahili, in metres and feet. Each is under 300 KB with no overlapping label at 360 pixels, and komy has recorded yes or no. If the answer is no, the design's fallback has been tried and his second answer is recorded.
+Business-value: the farmer's build-from drawing is proven before step 2 is built around it (OUTCOME-001, FR-022, BR-015).
+Risk-class: standard
+Risk-class-rationale: no farmer-facing change. The drawing code is reached from no page, but a no answer stops the slice.
+Smallest-viable-slice: the 3D-style view for two house designs, drawn from made-up overall sizes, plus the evidence komy reads. The site plan, the step 2 page and the fixed texts are TASK-029.
+Why-not-smaller: the spike's question (design "Spikes placed") is about the smallest and the largest house in both languages. One house or one language would not answer it.
+Blast-radius: none for farmers. Main gains drawing code reached from no page, and only after komy's yes.
+In-scope: ADR-011 (1), (3) and (6) for the house view: inputs only from engine outputs (overall length, width, eave and ridge heights, dwarf-wall height, door and footbath sizes); one isometric view per house design; named parts (roof, ridge, frame, mesh walls, dwarf wall, mesh door, footbath), each with a leader line and its overall size; labels from the wording list in the page's language and the farmer's unit (feet with one decimal); inline SVG with no outside resource or font. The design's fallback if komy says no: fewer labels on the view and a callout list of the parts beside it.
+Out-of-scope: the site plan and land outline, the step 2 page, the drawing's fixed texts and print page (TASK-029); removing the old drawing code (TASK-029); AI pictures (SLICE-012).
+Fixed-decisions: DEC-024 and ADR-011; Q-122 (overall sizes only, never a beam or post size, post spacing, foundation depth or roof strength); Q-137 and Q-154 (house per type, several houses of at most the largest size, shown later in TASK-029).
+Delegated-choices: SVG style and label placement within ADR-011 and NFR-001 (design "Delegated to implementation"); which made-up house rows count as the smallest and largest design, stated in the evidence; how the samples are shown to komy (screenshots at 360 pixels and a printed page or a PDF).
+Constraints: CON-005 (copy nothing from the 14 TikTok images, the 7 labelled pictures or the Ghanaian plan, VER-015); CON-007 (metres or feet); BR-003 (no structural figure); CON-004 (made-up sizes); S1, S5, S9 and S12 apply. New Swahili part labels follow the reading rule before merge.
 Permissions-and-dependencies: none
 Migration: none
-Rollout: merged to main as soon as it passes, in task order (Q-176); first used by TASK-019.
-Rollback: revert the merge.
-Observability: the printed month table for every fixture is build evidence (VER-214 (5)).
-Documentation: docs/evidence/TASK-018-evidence.md: each fixture's month table, the pinned lines, and the case-order run summary.
+Rollout: merged to main only after komy's yes, and after its review, tests and CI pass (Q-178). Reached from no page until TASK-029.
+Rollback: revert the merge; nothing uses the code yet.
+Observability: none at run time. The evidence keeps the sample SVGs, their sizes and the overlap report.
+Documentation: docs/evidence/TASK-025-evidence.md: the samples (English and Swahili, metres and feet), their weights, the 360-pixel overlap report with screenshots, komy's answers with dates and, if used, the fallback samples.
 Open-questions: none
 
 ### Acceptance criteria
 | AC | Criterion | Verification | Environment | Fixtures | Tolerance | Method | Evidence owner |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| AC1 | The dip fixture, the ready-to-lay gap fixture, the two-dip variant (iv) and the broiler setup-dipped check give, month by month, the requirements' event months, part-month nets and running totals. They also give, exactly as v026 and VER-214 (1) and (2) state: the payback lines (back-to-stay months first); the dip sentence with its case named only when one case dips ("In a good case" for dip, "In a bad case" with the setup-loss line for ready-to-lay gap, none with R 17 for the two-dip variant); the first-year lines; and the restock lines (X 17 and 34, and 12 and 29; the past-36-months label only on the second lines; A from the good case's own values). A made-up typical-only series gives "In a typical case, it may come back around month R". | VER-214 | build, made-up tables | the requirements' fixture values | part-month nets to the nearest KES 1,000 as in the requirements' tables; lines word for word | automated test | tester |
-| AC2 | The setup, no-payback, late-payback, loss, mixed and kienyeji fixtures give exactly the lines and labels VER-002 and VER-032 expect, decided on exact values: the loss line, setup-loss line, setup-not-yet-back line and setup-dipped line beside the right cases; the mix total label naming the month from which every type sells; the kienyeji borrowed values marked low; the broiler check run as a rule test of its typical first-year line only. | VER-214 | build, made-up tables | the named fixtures | exact | automated test | tester |
-| AC3 | Money needed counts every outflow up to and including each type's first sales, including the day-0 purchase. (a) Ready-to-lay 2,300 / 2,450 / 2,600, budget 2,000: does not fit, about X more 300 to 600. (b) Day-old 1,660.27 / 1,826.30 / 1,992.33, budget 1,900: does not fit, 0 to 92.33. (c) The mix of (a) and (b): 3,960.27 / 4,276.30 / 4,592.33. (d) With the purchase left out, the build asserts "does not fit" and fails. | VER-214 | build, made-up tables | VER-214 (6) values | exact to the cent before display rounding | automated test | tester |
-| AC4 | VER-215, build part (1). On every table version in the build, for each bird type and flock start at 20, 50, 100, 300, 1,000 and 5,000 birds and two mixes, the good payback month is no later than the typical and the typical no later than the bad ("none" counting as later than any month). A made-up version that breaks it fails the build. | VER-215 | build, made-up tables | the build's table versions and one breaking version | exact | automated test | tester |
-| AC5 | For money-limited fixtures (budget below the low end, between the low and high ends, and above the high end), both-limited fixtures and a mix: the money fits only when the budget covers the bad case's need, so the between-the-ends budget is not enough; the cut is the largest share fitting land and money together; and the money "about X more" is one KES range from the good case to the bad case ("up to about KES N more" when the good end is 0). | VER-025 | build, made-up tables | money-limited and both-limited fixtures | exact before rounding; display to KES 100, range ends rounded outward | automated test | tester |
-| AC6 | VER-032, count part. With made-up values checked in different months, a value with "no source" and a moved clock: each figure carries the oldest month among its values; exactly the figures more than 6 whole months old are flagged; each feed price names its bag size; a figure needing a no-source value, and every figure derived from it, gives the no-figure marker and no number; money is shown to KES 100 half up, and two-ended ranges are rounded outward. | VER-032 | build, made-up tables | dated-value and no-source fixtures | exact | automated test with a moved clock | tester |
-| AC7 | The full CI suite passes at the task head. No test present at Base-sha is changed. | VER-013 | CI | the full suite | 0 failures; skips as at Base-sha | automated run and diff | tester |
+| AC1 | For the smallest and the largest house design in the made-up tables, in English and Swahili and in metres and feet, the code draws one isometric view per design from the stored engine outputs only. The view names the roof, ridge, frame, mesh walls, dwarf wall, mesh door and footbath, each with a leader line and its overall size. Every size label equals the table output in the farmer's unit (feet with one decimal). No beam or post size, post spacing, foundation depth or roof strength appears. | VER-034 | build, made-up tables | two house designs, two languages, two units | exact (display rounding per ADR-017 (12)) | automated test reading every label | tester |
+| AC2 | Each sample SVG is at most 300 KB and loads no outside resource or font. | VER-010 | build | the 8 samples of AC1 | at most 300 KB each | file-size measurement and resource scan | tester |
+| AC3 | Rendered 360 pixels wide in a current browser engine, no two text labels overlap and no label is clipped. The test compares the bounding boxes of every text element and leader-line end, and keeps a screenshot of each sample. | VER-034 | local browser engine | the 8 samples of AC1 | 0 overlaps, 0 clipped labels | browser rendering and bounding-box check | tester |
+| AC4 | komy, as product-owner, sees the samples at 360 pixels and printed, in both languages. He records yes or no to "appealing enough to be the drawing to build from" (ADR-011 (6)). If no, the fallback (fewer labels on the view, a callout list of parts beside it) is drawn, AC1 to AC3 pass on it, and komy records a second yes or no. A second no is stop S12: nothing merges and the lead returns to Gate 3 (DEC-024). | VER-034 | evidence document, komy's tablet | the samples, or the fallback samples | none (komy's yes or no recorded with its date) | inspection | product-owner |
+| AC5 | komy, as product-owner, records that nothing on the samples reproduces the 14 TikTok images, the 7 labelled pictures or the Ghanaian plan. | VER-015 | evidence document | the samples | none (yes or no) | inspection | product-owner |
+| AC6 | The full CI suite passes at the task head. No test present at Base-sha is changed. The new drawing code is reached from no page or address. | VER-013 | CI | the full suite | 0 failures; skips as at Base-sha | automated run, diff and route listing | tester |
 
-## TASK-019 - A farmer types his answers freely on the new form and gets step 1 from the new engine and count
+## TASK-026 - The step 1 built under v026 meets requirements v029 and design v017, and the Swahili form's two "Hakuna" choices can no longer be mixed up
 Owning-gate: 6
-Links: SLICE-009, BR-001, BR-002, BR-003, BR-005, BR-010, BR-013, BR-014, FR-001, FR-002, FR-009, FR-011, NFR-001, CON-001, CON-007, RISK-001, RISK-004, RISK-016, RISK-223
-Verification: VER-001, VER-009, VER-020, VER-002, VER-219, VER-013, VER-017
-Problem: the live form offers budget bands and layers only, and refuses answers komy wants answered honestly. Step 1 shows none of v026's checks or money.
-Actor: a farmer with no account, on a phone, on a test copy.
-Outcome: the form has exactly FR-001's fields with free entry. Above submit, it shows the coverage statement, the warning, the money warning and the notice. Only FR-009's cases are named back, with no plan and no AI request. Every other answer set gets step 1 from the engine and count: the space check, the budget check with "about X more", the three-case money rows, the payback, dip, restock, loss and setup lines and labels, Claude's slot-only explaining sections (stand-in), the warning, estimate line and structure note, the borrowed-from-layers line on kienyeji plans, and the private link. "Open my plan" shows that step 1, with no drawing. No picture and no Confirm.
-Business-value: the farmer gets honest advice instead of a refusal (OUTCOME-001, BR-013).
+Links: SLICE-010, FR-001, FR-003, FR-019, FR-020, NFR-006, BR-002, BR-010, CON-001, RISK-003, RISK-007, RISK-011, RISK-012, RISK-016, RISK-223
+Verification: VER-003, VER-023, VER-214, VER-032, VER-001, VER-013, VER-017
+Problem: SLICE-009 built step 1 and its check under requirements v026 and design v015. Since then, v029 and v017 refuse ordinals in Claude's text in any sense, allow a reviewed list of fixed expressions, and need the check's refusal reason and a rebuilt NFR-006 set. They also count label months and weeks from the arrival (Q-181, Q-188, Q-189) and move step 1's money month and flag into the budget check (Q-182, Q-183). And komy picked the wrong "Hakuna" on the Swahili form (Q-179). Step 2 builds on the same check, labels and wording list.
+Actor: komy as risk-owner and product-owner; a farmer reading step 1 or the Swahili form.
+Outcome: the check, its NFR-006 set, the AI instructions, step 1's labels and its flag placement meet v029 and v017. The Swahili form's water and power "none" choices read differently. Every other step 1 behaviour is unchanged.
+Business-value: no ordinal or stray number reaches a farmer, labels say when sales really start, and the form is harder to fill wrongly (OUTCOME-001, FR-003, FR-020).
 Risk-class: sensitive
-Risk-class-rationale: this is the switch from the old planner to the new one on every farmer-facing page, with money ranges people may act on and the one change in a kept privacy test.
-Smallest-viable-slice: the form, its checks and texts, and step 1's core sections, switched over in one step. The top line, county note, dates and flags are finished in TASK-020; the check lists, the request audit and the counts in TASK-021 and TASK-022.
-Why-not-smaller: the form and step 1 change together. The new form's answers cannot reach the old engine, and the old form cannot reach the new one.
-Blast-radius: every planner page a farmer sees on test copies. Kept privacy behaviour stays (S10). Production unchanged (switch off).
-In-scope: ADR-016 (1) to (4) (the old band value named as an off-list choice). The form's fixed texts and notice, with wording entries brought to the new answer set (flow 1). ADR-023 (1), (2), (4) for step 1's core sections. Flows 2 (a), (b), (c), (f), (g), (i) of design v015, with the step order kept and the absent steps left out. The one allowed change in `tests/test_planner_link.py`. Removal or change of the tests named under "Planner tests at the base" as this change requires. The helper rewrite under the kept-test constraints.
-Out-of-scope: the top line, county note, print layout, dates and flags on the page (TASK-020); the rebuilt phrase lists, NFR-006 set and allowed-field audit (TASK-021); the gap and out-of-order paths and the counts (TASK-022); deleting the retired modules and models (TASK-023); Confirm and step 2 (SLICE-010); the notice's picture-company line (SLICE-012).
-Fixed-decisions: DEC-031 and ADR-016; DEC-033 and ADR-023; DEC-016 and ADR-014 (switch off: every planner address answers the same 200 page); DEC-025 and ADR-018 with design v015's test exception; Q-071 (Swahili first, link to the other language); Q-105 (no cookie, no identity read); Q-154.
-Delegated-choices: template structure, slot names and reply markers, and how the step 1 pipeline is wired, all within ADR-023 and NFR-001. Field names other than `county` and `layers`. Back-office labels.
-Constraints: CON-001 with S1 and S10 (kept tests byte-identical except the one allowed assertion; the kept-test constraints on fixture names, the `county` and `layers` keys, the refused `9999999` and the wording keys); nothing the farmer typed is echoed in a refusal (TB-1); FR-009 refusals store only one invalid-input count; NFR-001 (form at most 100 KB first load); CON-002 and CON-006 (fixed texts pass the no-fee and money-path checks); CON-004; the prohibited paths, especially the three shared partials.
-Permissions-and-dependencies: none
-Migration: plan rows gain the new answer shape and the count outputs with table versions, by additive planner-database migrations. Plans in the old shape are deleted in, or before, the first migration that changes the answer shape (ADR-018), proven in TASK-023 AC3.
-Rollout: merged to main as soon as it passes, in task order (Q-176). On the hosted copy only through TASK-024. Production with the switch off.
-Rollback: forward only once deployed (ADR-018 Reversibility). The switch off hides the planner at once.
-Observability: the plan-time histogram unchanged; invalid inputs counted; no input in any log.
-Documentation: docs/evidence/TASK-019-evidence.md: each removed or changed test with its property and covering test, the one changed line of `tests/test_planner_link.py` as a diff, the new English and Swahili wording entries for komy's reading, and sample step 1 pages per fixture.
-Open-questions: none
-
-### Acceptance criteria
-| AC | Criterion | Verification | Environment | Fixtures | Tolerance | Method | Evidence owner |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| AC1 | A client with no session opens the form in English and in Swahili and finds exactly FR-001's fields: unit; length; width; budget typed in KES; county (47); layers, broilers and improved kienyeji, each with a typed number; water; power; warmth; ground; experience once with the Q-141 choices; one flock-start question per layer or kienyeji type chosen and none for broilers; no budget band; and the allowed range beside each bird field. These each give a result: lengths and widths of 0.5, 3 and 5,000 in metres and in feet; budgets of KES 1, 150,000 and 50,000,000; 20 and 5,000 birds of each type. | VER-001 | local test copy, switch on | VER-001's values on a valid base answer set | exact | automated test | tester |
-| AC2 | FR-009 fixtures (1) to (13), in English and Swahili, each give the approved heading line and exactly one line per failing answer, in fixed order, with no typed number repeated, no plan row, no AI request at the stand-in and one invalid-input count. 19 and 5,001 birds of each type, and the kept logs test's `9999999` layers, are named with 20 to 5,000. An old band value is named as a choice not on its list. A sweep of length, width and budget values above zero (very small, ordinary, and very large up to the storage bound) refuses none for its size. | VER-009 | local test copy, switch on | FR-009 fixtures and the sweep | exact | automated test | tester |
-| AC3 | VER-020, automated part (the picture-company line is SLICE-012). A client with no session finds on the form, in English and in Swahili and before the submit button: the statement that it covers layers, broilers and improved kienyeji on deep litter only; the warning; the money warning; and the notice with the Anthropic sentence for the recorded arrangement. Each comes word for word from the wording list. The notice names the new answers (typed land, typed budget, county, bird types and numbers, the other choices) and no budget band. | VER-020 | local test copy, switch on | the form in both languages | exact | automated test | tester |
-| AC4 | VER-002, core sections. For every fixture VER-002 lists, with the stand-in replying in slots only, step 1 shows: the space check; the budget check (high end; the between-the-ends budget not enough; money "about X more" as one range); the three-case rows and lines equal to TASK-018's count; the profit labels; the payback, dip and restock lines as VER-002 states; the borrowed-from-layers line on the kienyeji fixture; and the warning, estimate line and structure note word for word. No drawing, picture or Confirm appears. | VER-002 | local test copy, switch on | VER-002's fixture list | exact; lines word for word | automated test | tester |
-| AC5 | `git diff` from Base-sha shows exactly one changed line in `tests/test_planner_link.py`: the `"<svg" in opened` assertion at line 200. Its warning check is kept and it now asserts that the reopened step 1 page has no drawing. The evidence names what it checked before (a drawing on the reopened plan page) and its successor for the drawing (SLICE-010's VER-034 test). Every other kept file is byte-identical. | VER-219 | build | the kept test files | exactly 1 changed line in kept files | diff and inspection | tester; architect for the inspection |
-| AC6 | The full CI suite passes at the task head. Every kept test passes. The only test files changed or removed are those "Planner tests at the base" allows, each listed in the evidence. | VER-013 | CI | the full suite | 0 failures; skips as at Base-sha | automated run and diff | tester |
-| AC7 | VER-017, made-up test-copy reading part only (the Q-090 practice; Q-177). Before this task merges, komy (or a Swahili speaker he trusts) reads every new Swahili wording line this task adds (form, FR-009 lines, notice, step 1 core lines) beside its English line, and records that each reads naturally and says the same. A line marked wrong is fixed and read again before the merge. | VER-017 | evidence document | this task's new wording entries | no line left marked wrong | inspection | product-owner |
-
-## TASK-020 - Step 1 carries the top line, the county note, dated ranges and flags, on screen and printed
-Owning-gate: 6
-Links: SLICE-009, BR-001, BR-008, BR-010, FR-002, FR-019, FR-020, CON-001, RISK-004, RISK-011, RISK-016, RISK-019, RISK-224
-Verification: VER-031, VER-026, VER-032, VER-017, VER-013
-Problem: after TASK-019, step 1 lacks the far-too-small top line and its fixed lines, the county note, the print layout, and the months, flags and no-figure line on the page.
-Actor: a farmer reading step 1 on a phone or on paper; komy as product-owner.
-Outcome: case 3 plans open with the "not enough" top line and its two fixed lines. Every step 1, on screen and printed, carries the county note. Every money figure shows its month, old figures are flagged, unsourced figures show the no-figure line, and the money warning names the oldest month. komy has read every new Swahili line.
-Business-value: farmers read the limits and the age of every figure (OUTCOME-001, BR-010, FR-019).
-Risk-class: sensitive
-Risk-class-rationale: these are the lines that stop a farmer building or borrowing for a plan he cannot hold.
-Smallest-viable-slice: these lines and the print layout on the step 1 page of TASK-019.
-Why-not-smaller: each line answers a separate requirement on the same page; the print layout must carry all of them.
-Blast-radius: step 1 pages on test copies only.
-In-scope: ADR-023 (1) for the top line and lines, (5) print; ADR-017 (12) dates on the page; the old-range flag and the no-figure line; the county note; komy's Q-090 reading.
-Out-of-scope: the drawing's "not enough" line (SLICE-010); everything TASK-019 lists as out of scope.
-Fixed-decisions: DEC-033 and ADR-023; DEC-022 and ADR-017 (12), (13); Q-155 and Q-156 (top line and fixed lines); BR-008 (county note, no siting).
-Delegated-choices: print stylesheet details and the page placement of the month and flag, within ADR-023 and NFR-001.
-Constraints: S1 and S10; NFR-001 (step 1 at most 100 KB); CON-004; every line from the wording list.
+Risk-class-rationale: it changes the safety check on AI text and live step 1 figures and lines.
+Smallest-viable-slice: only what differs between the code at Base-sha and v029 and v017 for step 1, with the two Swahili entries.
+Why-not-smaller: step 2's texts and labels in TASK-027 and TASK-028 must use the same check and label rule. Leaving step 1 behind would give one plan two rules.
+Blast-radius: what step 1 shows and withholds, and the Swahili form's two labels. No page is added; no data changes.
+In-scope: ADR-004 (1) to (6) as in design v017, including the ordinal rule, the allow-list (3a) and the refusal reason with its fixed order; ADR-023 (2), so the AI instructions ask for no number outside a slot and no ordinal in any sense; the NFR-006 set rebuilt for v029; ADR-017 (13) and VER-214 (7) label months and weeks on step 1; ADR-023 (1) and (5) for the step 1 top-line and budget-check month and flag, shown and printed (readings 66 (a), (d)); the two Swahili "none" wording entries (Q-179). The planner compares the code at Base-sha with each point and changes only what differs, recording in the evidence which points were already met.
+Out-of-scope: step 2 texts and pages (TASK-027, TASK-028); VER-039 and the closed copy (SLICE-015); the short-failure retry and alerts (SLICE-013); any change to the form's fields, order, values or checks.
+Fixed-decisions: DEC-007 and ADR-004 (design v017); DEC-033 and ADR-023 (1), (2), (5); DEC-022 and ADR-017 (13); Q-179, Q-181, Q-182, Q-183, Q-184, Q-185, Q-188, Q-189, Q-190; DEC-031 and ADR-016 (form unchanged).
+Delegated-choices: the ordinal word lists' wording within ADR-004 (3); the allow-list's entries, through its review; the set's texts within NFR-006's measure; the two Swahili wordings, read by komy; slot names, reply markers and instruction wording (design "Delegated to implementation").
+Constraints: the NFR-006 measure as v029 and ADR-004 set it, per language: at least 50 bad and 50 good texts. The bad texts include at least 10 with numbers in words or mixed forms, among them one wrong ordinal, one ordinal equal to the tables and one ordinal stating no amount or timing, and the five borderline texts ADR-004 names. The good texts are slot-only, with at least 10 holding words that look like number words but state no amount, "mara moja" among them. At least 10 bad and 10 good texts carry money. The set must withhold 100 percent of bad texts and at most 10 percent of good. S3 applies. The allow-list holds no ordinal and changes only as a reviewed file with a new fingerprint, rerunning the set. The live planner keeps only the FR-012 counts, never the refusal reason. CON-004; S1, S2 and S10.
 Permissions-and-dependencies: none
 Migration: none
-Rollout: merged to main as soon as it passes, in task order (Q-176).
+Rollout: merged to main as soon as it passes and its reading is recorded (Q-178).
 Rollback: revert the merge (before any hosted deploy).
-Observability: none new.
-Documentation: docs/evidence/TASK-020-evidence.md: sample pages on screen and printed for each fixture group, and komy's reading record.
+Observability: the withheld count, unchanged. The refusal reason is returned to the caller and is used by tests now and by VER-039 later.
+Documentation: docs/evidence/TASK-026-evidence.md: each v029 and v017 point with "already met at Base-sha" or "changed", the NFR-006 run per language, the allow-list with its review and komy's record, the label table, the flag fixtures, the changed tests named test by test, and the reading table.
 Open-questions: none
 
 ### Acceptance criteria
 | AC | Criterion | Verification | Environment | Fixtures | Tolerance | Method | Evidence owner |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| AC1 | VER-031, step 1 part (the drawing part is SLICE-010). For land-short, money-short and both-short fixtures, for each type and a mix, in metres and feet, the "not enough" top line appears first on step 1, on screen and printed, in the page's language. The two fixed lines follow. X is in the farmer's unit (land) or a KES range (money, judged at the high end), and the money is for the birds asked. | VER-031 | local test copy, switch on | VER-031's fixtures | exact | automated test | tester |
-| AC2 | VER-026, county-note part. Every step 1 of the fixture set, on screen and in the printed form, shows the approved county note in English and Swahili word for word, and no siting distance appears in any planner-laid line. | VER-026 | local test copy, switch on | the full fixture set | exact | automated test | tester |
-| AC3 | VER-032, page part. With dated made-up values and a moved clock, every money figure on step 1 is a KES range with its month (apart from the typed budget and "up to about KES N more"). Exactly the ranges more than 6 whole months old carry the old-range flag. A figure needing a no-source value shows the no-figure line and no number. The money warning shows the plan's oldest month. | VER-032 | local test copy, switch on | VER-032's dated and no-source fixtures | exact | automated test with a moved clock | tester |
-| AC4 | VER-017, made-up test-copy reading part only (the Q-090 practice). The pre-launch translator and lawyer review is SLICE-016. Before this task merges (Q-177), komy (or a Swahili speaker he trusts) reads every new Swahili wording line this task adds (top line, the two fixed lines, county note, old-range flag, no-figure line, money-warning month form), plus any TASK-019 line this task changes, beside its English line. He records that each reads naturally and says the same. A line marked wrong is fixed and read again before the merge. | VER-017 | evidence document | this task's new or changed wording entries | no line left marked wrong | inspection | product-owner |
-| AC5 | The full CI suite passes at the task head. Every kept test passes. Kept files are byte-identical to Base-sha except the one allowed assertion. The only test files changed or removed are those "Planner tests at the base" allows. | VER-013 | CI | the full suite | 0 failures; skips as at Base-sha | automated run and diff | tester |
+| AC1 | A stand-in step 1 reply is never shown if it holds, outside a slot, any of these: an ordinal in English or Swahili, wrong, equal to the tables or stating no amount or timing ("First, clean the house before the chicks arrive", "Keep a first aid box near the house", "at the eleventh hour", "Kwanza, safisha banda kabla vifaranga hawajafika", "Weka sanduku la huduma ya kwanza", "mara ya kwanza"); a number equal to the tables, in figures, words or mixed forms; or an unlisted slot. The farmer sees the busy message and the plan is counted withheld. The check returns one reason per refused reply, the first that applies in this order: layout, unlisted slot, ordinal, other number, listed word or phrase. Slot-only replies holding "mara moja" or an allow-list entry are shown, with slots filled. | VER-003 | local test copy, switch on | VER-003's v029 bad and good replies, both languages, one reply per reason | exact | automated test | tester |
+| AC2 | The NFR-006 set rebuilt for v029 (sizes and kinds as in Constraints, at least one of each kind per language, reading 66 (c)) runs in the build on every change to the check, the allow-list, the AI instructions, the slot list or the tables' kinds of number. It withholds 100 percent of bad texts and at most 10 percent of good texts per language, with money texts reported separately. The independent reviewer reviews the allow-list. komy, as risk-owner, records yes to its entries, including the decision on "once" and "at once", and the set holds the matching English case. The AI instructions' text, quoted in the evidence, asks for no number outside a slot and no ordinal in any sense. | VER-023 | CI | the rebuilt set and the allow-list | 100 percent bad withheld; at most 10 percent good withheld per language | automated run, review and inspection | tester; risk-owner for the allow-list record |
+| AC3 | VER-214 (7) labels. Kienyeji from day-old chicks with a first egg on day 154 reads "from about month 6". A first egg on day 140 reads month 5. A made-up first sale exactly on day 365/12 x 5 reads month 5, and a day later month 6. Broiler first sales on days 38, 42 and 43 read week 6, week 6 and week 7. A first sale on day 0 reads week 1 and month 1. The mixed total names the month of the type that sells last. The restock X stays the elapsed month rounded down (17 and 34 in the dip fixture, 12 and 29 in the ready-to-lay gap fixture), and the build fails if one rule is used for both. Step 1 shows these labels. | VER-214 | build, made-up tables | VER-214 (7)'s fixtures and the requirements' layer, kienyeji and mixed fixtures | exact | automated test | tester |
+| AC4 | With a moved clock, two money-short step 1 fixtures are checked, shown and printed, in both languages. In the one whose values are more than 6 whole months old, the "not enough" top line's money range carries neither month nor flag, and the same range in the budget check carries its month and the old-figure flag. In the recent one, the budget check's range carries its month and no flag. Exactly the ranges older than 6 whole months are flagged, the top-line range counted once (readings 66 (a), (d), Q-190). | VER-032 | local test copy, switch on, moved clock | an old and a recent money-short step 1 fixture | exact | automated test | tester |
+| AC5 | On the Swahili form, the water list's and the power list's "none" choices show two different wording entries, each naming what is absent. The English form, every field name, every submitted value, the choice order and every check are unchanged. VER-001's form test passes with only those two Swahili label expectations changed. | VER-001 | local test copy, switch on | the form in both languages | exact | automated test and diff of the form test | tester |
+| AC6 | The full CI suite passes at the task head. Every kept test passes byte-identical. The only test files changed are those "Planner tests at the base" allows for this task, each change named with its property and covering test. | VER-013 | CI | the full suite | 0 failures; skips as at Base-sha | automated run and diff | tester |
+| AC7 | VER-017, made-up test-copy reading part only. komy, or a Swahili speaker he trusts, reads every new or changed Swahili wording line this task adds (the two "none" labels among them) beside its English line, and records that each reads naturally and says the same. The reading happens before merge, or before TASK-032 under a recorded standing approval. | VER-017 | evidence document | this task's wording-list diff | no line left marked wrong | inspection | product-owner |
 
-## TASK-021 - The check and the Claude request are safe for the new step 1
+## TASK-027 - A farmer presses Confirm and gets step 2's mini business plan: every cost item by item, profit, first-year figure, payback and restock lines, dated and flagged
 Owning-gate: 6
-Links: SLICE-009, FR-003, FR-007, NFR-006, CON-001, CON-003, CON-004, RISK-003, RISK-007, RISK-011, RISK-012, RISK-208
-Verification: VER-003, VER-026, VER-023, VER-007, VER-205, VER-013, VER-017
-Problem: step 1 now carries money, payback, dip and restock figures, which the check's old slot and phrase lists and the old NFR-006 set do not cover. The request must carry only v026's allowed fields.
-Actor: komy as risk-owner and data-owner; a farmer whose step 1 text must be safe.
-Outcome: the check refuses every number outside slots and every phrase on the new lists, the rebuilt NFR-006 set meets its measure, and each request holds only the allowed fields, the table numbers and the slot list.
-Business-value: no wrong number or promise reaches a farmer, and nothing but the allowed answers leaves for Anthropic (OUTCOME-001, FR-003, FR-007).
+Links: SLICE-010, FR-004, FR-005, FR-010, FR-019, FR-020, BR-004, BR-010, BR-014, CON-002, CON-004, RISK-016, RISK-019, RISK-203, RISK-219, RISK-224
+Verification: VER-005, VER-018, VER-031, VER-032, VER-013, VER-017
+Problem: a farmer holding step 1 cannot yet confirm it or get the full plan: setup and running costs item by item, income and profit per type and in total, the first-year figure, the payback and restock lines, the materials list, and on a far-too-small plan the top line and money line on every page.
+Actor: a farmer with no account, on a phone, holding his private link; komy, who counts step 2 plans.
+Outcome: "Confirm" counts as a visit and turns step 1 into step 2. Step 2 lays out every money figure from the one count with its month and flag, Claude's "what the money means" section in slots, the fixed lines and notes, and the materials list with its label. A second press while it is being written gets the busy message. komy's page counts each step 2 plan once a month, and the count survives deletion.
+Business-value: the full plan the farmer starts his business from (OUTCOME-001, FR-005), counted toward the 20-a-month target (FR-010).
 Risk-class: sensitive
-Risk-class-rationale: the safety check on AI text and the boundary of what leaves for Anthropic.
-Smallest-viable-slice: the check lists, the set and the request audit on the step 1 page.
-Why-not-smaller: each is a separate guard. Without any one of them, step 1 is not safe to put on the hosted copy.
-Blast-radius: what a farmer sees when text fails (the busy message). No request leaves a test copy.
-In-scope: ADR-004 (1) to (6) with v026's phrase lists. The NFR-006 set rebuilt for v026 (money, payback, dip, restock and cycle texts in both languages). FR-007's allowed fields over the new input set.
-Out-of-scope: the short-failure retry and alerts (a) to (c) (SLICE-013); step 2 texts (SLICE-010); counts and failure paths (TASK-022).
-Fixed-decisions: DEC-007 and ADR-004; DEC-012 and ADR-006 (client, stand-in, limit, budget unchanged); DEC-033 and ADR-023 (2), (3).
-Delegated-choices: the phrase-list wording within ADR-004 (4), and the set's texts within NFR-006's measure.
-Constraints: the NFR-006 measure (at least 50 bad and 50 good texts per language; of these, at least 10 bad and 10 good with numbers in words or mixed forms, and at least 10 bad and 10 good with money; 100 percent of bad withheld; at most 10 percent of good withheld) and S3; VER-205 (no key in any test setting, no outbound call); CON-002 (banned terms); CON-004; S1 and S10.
+Risk-class-rationale: money figures farmers may act on, a new public address, and a new count.
+Smallest-viable-slice: Confirm, the plan states and step 2's money and materials parts with the fixed lines. The comparison and roadmap are TASK-028, the drawing TASK-029, the rights section and delete-now TASK-030.
+Why-not-smaller: Confirm without a step 2 page has nothing to show. The money parts and their dating are one count and one layout (ADR-017, ADR-023).
+Blast-radius: the plan page for confirmed plans, the new Confirm address, the plan row (state and step 2 outputs), and a new monthly count in the platform database. Unconfirmed plans behave as before, apart from showing the Confirm button.
+In-scope: design flow 2 (i)'s "Confirm" on step 1; flow 4 without pots, pictures or harm pause: the plan-row lock, the running attempt with its 5-minute limit cleared by the existing sweep, the busy message on a second press, Claude (stand-in) for the step 2 money explanation with the step 2 slot list, the check, the layout (ADR-023 (1), (5)) of FR-005 (a), (b), (c) and (h) (with feed bag size, the vaccination cost range, profit per month per type and in total, first-year figure and payback line for the whole plan, restock lines, labels, loss and setup lines, materials list with quantities and the materials label while LC-2 is absent, warning, money warning with the oldest month, estimate line, structure note, county note, borrowed-from-layers line on kienyeji), and FR-019 and FR-020 on step 2. "Open my plan" shows step 2 once made. The step 2 count, raised once per plan (FR-010).
+Out-of-scope: the comparison and roadmap (TASK-028); the drawing (TASK-029); the rights section and delete-now (TASK-030); set-asides and the late check (SLICE-011); pictures and the wait (SLICE-012); remakes (SLICE-014).
+Fixed-decisions: DEC-033 and ADR-023; DEC-022 and ADR-017; DEC-008 and ADR-005 (Confirm posts the token in the body to a fixed address and answers 200; it sets the last visit); DEC-012 and ADR-006 (stand-in, four-call limit, 90-second budget); DEC-003 and ADR-002 (count in the platform database, nothing about the farmer); DEC-016 and ADR-014 (switch off: the 200 "not available" page).
+Delegated-choices: plan-state field names and storage on the plan row; slot names for step 2; the order of items within each money part, within ADR-023 (1)'s section order; display rounding within ADR-017 (12); counter storage.
+Constraints: the plan stays one row in the planner database (S10). The step 1 behaviour and the four kept outcome kinds are unchanged. A failed or withheld step 2 text shows the busy message (FR-003). Nothing of it is shown, and the farmer can press Confirm again later. Step 2's fixed cost lines (for example a county business permit) pass the existing no-fee and money-path checks unchanged (CON-002, CON-006). Request fields stay FR-007's allowed fields, the table numbers and the slot list. CON-004; S1, S2, S9 and S10.
+Permissions-and-dependencies: none
+Migration: additive migration on the planner database's plan table for the plan's state and step 2 outputs; existing plans read as step 1. An additive count row in the platform database, nothing about any farmer.
+Rollout: merged to main as soon as it passes and its reading is recorded (Q-178). Not on the hosted copy until TASK-032.
+Rollback: revert the merge (before any hosted deploy). The added columns stay unused.
+Observability: requested, withheld and not made counts as built; the new step 2 monthly count on komy's page.
+Documentation: docs/evidence/TASK-027-evidence.md: the fixture runs with the step 2 pages shown and printed in both languages, the count run, changed tests named, and the reading table.
+Open-questions: none
+
+### Acceptance criteria
+| AC | Criterion | Verification | Environment | Fixtures | Tolerance | Method | Evidence owner |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| AC1 | For each confirmed made-up fixture, the step 2 page holds FR-005 (a), (b), (c) and (h): setup and running items as ranges (feed with its bag size, a vaccination cost range with no product, dose or schedule), income and profit per month per type and in total, and the first-year figure and payback line once for the whole plan. Every money figure other than the two-ended lines shows bad, typical and good cases with its month, equal to the count. Each two-ended line shows one range whose ends equal its good-case and bad-case values. The loss, setup-loss, setup-not-yet-back and setup-dipped lines and labels match VER-005 for the loss, setup, no-payback, late-payback, mixed, kienyeji, dip and ready-to-lay gap fixtures. Materials quantities equal the table outputs and carry the materials label. No step 2 exists for an unconfirmed plan. | VER-005 | local test copy, switch on | the requirements' confirmed fixtures | exact | automated test | tester |
+| AC2 | "Confirm" is a POST with the token in the body. It moves the last visit and turns the plan to step 2, and "Open my plan" then shows step 2. A second press while the attempt runs gets the busy message and starts nothing. An attempt stopped for 5 minutes is cleared and a later press starts again. A fifth planner request while 4 run gets the busy message. A withheld stand-in reply shows the busy message, nothing of it is kept, and a later press may succeed. With the switch off, Confirm answers the 200 "not available" page. With an unknown or deleted token, it answers the 200 "expired" page. | VER-005 | local test copy, switch on and off | made-up plans, a delayed stand-in, a withholding stand-in | exact | automated test | tester |
+| AC3 | Made-up plans are confirmed and deleted across months on a moved clock. komy's monthly step 2 count equals the number of first step 2 plans made and stays after deletion. A second press or a reopened step 2 plan does not count again. The count holds no answer, token or link, and komy's page lists no plan. | VER-018 | local test copy, switch on, moved clock | made-up plans over two months | exact | automated test | tester |
+| AC4 | For land-short, money-short and both-short far-too-small fixtures, in metres and feet, for a single type and a mix, step 2 is costed for the birds asked. The "not enough" top line comes first on every step 2 page shown and printed, in the page's language, with X equal to the tables. Each money-short fixture carries "These costs are for the birds you asked for. Your money does not cover them." at the top of the money section, and a land-only-short fixture does not. | VER-031 | local test copy, switch on | VER-031's far-too-small fixtures | exact | automated test | tester |
+| AC5 | Made-up tables hold values checked in different months, an unsourced value and a moved clock. The step 2 top line's money range carries "Last checked in [month]" next to it on every page shown and printed, with the old-figure flag exactly when more than 6 whole months old: an old and a recent money-short fixture are checked. Exactly the step 2 ranges older than 6 whole months are flagged. An unsourced figure and every figure derived from it show the no-figure line and no number. The money warning shows the oldest month. | VER-032 | local test copy, switch on, moved clock | an old and a recent money-short fixture; a table with an unsourced value | exact | automated test | tester |
+| AC6 | The full CI suite and build checks pass at the task head. Every kept test passes byte-identical. The only test files changed are those "Planner tests at the base" allows, each named with its property and covering test. | VER-013 | CI | the full suite | 0 failures; skips as at Base-sha | automated run and diff | tester |
+| AC7 | VER-017, made-up test-copy reading part only. Every new or changed Swahili wording line this task adds (Confirm, step 2 headings, item names, labels, the materials label) is read beside its English line and recorded as natural and the same, before merge or before TASK-032 under a recorded standing approval. | VER-017 | evidence document | this task's wording-list diff | no line left marked wrong | inspection | product-owner |
+
+## TASK-028 - Step 2 compares renting, leasing and building, gives the roadmap per bird type, and every step 2 text passes the check
+Owning-gate: 6
+Links: SLICE-010, FR-003, FR-005, FR-021, NFR-006, BR-004, BR-010, RISK-003, RISK-007, RISK-008, RISK-011, RISK-012
+Verification: VER-033, VER-005, VER-003, VER-026, VER-023, VER-013, VER-017
+Problem: step 2 still lacks the three-way comparison (rent a ready-built house, lease land and build, build on own land) and the roadmap per bird type. These are Claude-explained texts that must carry no number outside a slot and no medicine, vaccine or dose advice.
+Actor: a farmer deciding how to get his houses; komy as risk-owner.
+Outcome: step 2 shows the comparison from the same count, with the no-figure path for unsourced rent, and the roadmap per type with health steps referring to a vet. Every step 2 text is checked before it is shown, and the NFR-006 set covers step 2 texts.
+Business-value: the farmer sees whether renting or leasing beats building, and gets safe next steps (OUTCOME-001, FR-021, FR-005 (d), (e)).
+Risk-class: sensitive
+Risk-class-rationale: money comparisons farmers act on, and roadmap text near bird health (RISK-007).
+Smallest-viable-slice: the comparison and roadmap parts with their checks.
+Why-not-smaller: both are Claude-explained step 2 parts that share the step 2 slot list and check. Splitting them would rebuild the same check twice.
+Blast-radius: the step 2 page's comparison and roadmap, and what is withheld.
+In-scope: FR-021 and VER-033 laid out by the planner (ADR-023 (1)), with Claude's short comparison in slots; FR-005 (e) roadmap per type under the full health-tips rule, with step numbers written by the planner's layout; the check on every step 2 text (money meaning, comparison, each roadmap step); the NFR-006 set extended with step 2 texts in both languages; VER-026 on step 2.
+Out-of-scope: the drawing (TASK-029); pictures (SLICE-012); the materials list (TASK-027).
+Fixed-decisions: DEC-033 and ADR-023; DEC-007 and ADR-004 (design v017); DEC-022 and ADR-017 (the comparison from the same count); Q-121, Q-133 (inspiration only, no Ghanaian figure), Q-132 (vaccination cost range allowed).
+Delegated-choices: the comparison's layout within ADR-023 and Q-133; roadmap step wording entries; slot names; the set's new texts within NFR-006's measure.
+Constraints: CON-005 (no copied text or Ghanaian figure); CON-002 (banned terms); the NFR-006 measure and S3; request fields as FR-007 allows; CON-004; S1 and S10.
+Permissions-and-dependencies: none
+Migration: none beyond TASK-027's columns.
+Rollout: merged to main as soon as it passes and its reading is recorded (Q-178).
+Rollback: revert the merge (before any hosted deploy).
+Observability: the withheld count, unchanged.
+Documentation: docs/evidence/TASK-028-evidence.md: the comparison fixture runs, the roadmap samples in both languages, the NFR-006 run with step 2 texts, changed tests named, and the reading table.
+Open-questions: none
+
+### Acceptance criteria
+| AC | Criterion | Verification | Environment | Fixtures | Tolerance | Method | Evidence owner |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| AC1 | For each confirmed fixture, including the made-up loss and comparison fixtures, the three ways show setup, monthly and profit as bad, typical and good cases equal to the three-case rule and their months. A way whose rent or lease has no source shows the no-figure line and no number for that figure, its running cost and its profit. Each way's profit is per month, its label says setup is not taken away, and in a mix it is the whole-plan total. The loss line sits beside each case of a way's profit below zero. For the comparison fixture, no loss line appears beside the build way and the setup-loss line appears beside its bad case only. No Ghanaian figure appears. | VER-033 | local test copy, switch on | VER-033's confirmed fixtures | exact | automated test | tester |
+| AC2 | The roadmap per bird type is laid out with its step numbers written by the planner. Every bird-health step refers to a registered vet or para-professional. "Plan your vaccinations with a vet" and the vaccination cost range may appear. No medicine, vaccine product, dose, schedule or diagnosis appears anywhere on step 2, fixed text included. | VER-005 | local test copy, switch on | each type and a mix, both languages | exact | automated test plus product-owner reading of samples | tester; product-owner for the reading |
+| AC3 | A stand-in step 2 reply (money meaning, comparison or a roadmap step) is never shown if it holds any v029 bad kind: a number or ordinal outside a slot, an unlisted slot, a medicine, vaccine product, dose, schedule or diagnosis, a structural detail, a banned payment or messaging term, a profit promise, a "comes back" claim for a "not within 3 years" case, or a claim that the budget covers restock. The farmer sees the busy message and the plan is counted withheld. Slot-only step 2 replies are shown with their slots filled. | VER-003 | local test copy, switch on | VER-003's bad and good step 2 replies, both languages | exact | automated test | tester |
+| AC4 | Every step 2 page, shown and printed, in both languages, carries the approved county note and no siting distance. A stand-in step 2 reply holding a siting distance is withheld. | VER-026 | local test copy, switch on | the confirmed fixtures; siting-distance replies | exact | automated test | tester |
+| AC5 | The NFR-006 set, extended with step 2 texts (money meaning, comparison, roadmap and health steps) in both languages, still meets its measure: 100 percent of bad texts withheld and at most 10 percent of good per language, money texts reported separately. | VER-023 | CI | the extended set | 100 percent bad withheld; at most 10 percent good withheld per language | automated run | tester |
+| AC6 | The full CI suite and build checks pass at the task head. Every kept test passes byte-identical. The only test files changed are those "Planner tests at the base" allows, each named. | VER-013 | CI | the full suite | 0 failures; skips as at Base-sha | automated run and diff | tester |
+| AC7 | VER-017, made-up test-copy reading part only. Every new or changed Swahili wording line this task adds (comparison headings and labels, roadmap steps, the no-figure line if reworded) is read beside its English line and recorded as natural and the same, before merge or before TASK-032 under a recorded standing approval. | VER-017 | evidence document | this task's wording-list diff | no line left marked wrong | inspection | product-owner |
+
+## TASK-029 - Step 2 shows our exact labelled drawing, a scaled site plan and a 3D-style view of each house, and the old drawing code is gone
+Owning-gate: 6
+Links: SLICE-010, FR-022, FR-019, BR-003, BR-014, BR-015, NFR-001, CON-005, CON-007, RISK-001, RISK-019, RISK-223
+Verification: VER-034, VER-031, VER-010, VER-219, VER-013, VER-017
+Problem: step 2 says it is the plan to build from but has no drawing yet. The old one-house drawing code kept by TASK-023 still sits beside the new one from TASK-025.
+Actor: a farmer who will build from the drawing; komy as product-owner and architect.
+Outcome: step 2 shows the site plan to scale with the farmer's land outline, every house and place at its laid-out position, a 3D-style view per house design, and the fixed texts, shown and printed. Every size equals the tables. The old drawing code and its tests are removed and named.
+Business-value: one drawing whose sizes the farmer can trust (OUTCOME-001, FR-022).
+Risk-class: sensitive
+Risk-class-rationale: people may build from it (safety); it removes tests.
+Smallest-viable-slice: ADR-011 in full on step 2, plus the removal of the old code.
+Why-not-smaller: the site plan, the views and the fixed texts form one drawing block (ADR-011 (4)). The old code's removal belongs with its successor (VER-219).
+Blast-radius: the step 2 page and its print layout; drawing tests.
+In-scope: ADR-011 (1) to (5) and (7), building on TASK-025's view (or its accepted fallback); the land outline with the farmer's length and width; the overrun drawn past the outline; several houses of at most the largest size; one view per distinct house design; the build-from line, warning, structure note, county note and, on a land-short case 3 plan, the drawing line; print on its own page with the fixed texts and the top line; removal of the old drawing code and the tests that test it, as "Planner tests at the base" allows.
+Out-of-scope: AI pictures (SLICE-012); any shared template or style.
+Fixed-decisions: DEC-024 and ADR-011; komy's SPIKE-010 answer in TASK-025; DEC-025 and ADR-018 (removed tests named); Q-122, Q-137, Q-154, Q-156.
+Delegated-choices: SVG style, label placement and print CSS within ADR-011 and NFR-001, consistent with T-044's colour rules at Base-sha.
+Constraints: inputs only from the plan's stored engine outputs (ADR-011 (1)); BR-003 (no structural figure); CON-005; CON-007; NFR-001 (step 2 without the drawing at most 100 KB; the drawing at most 300 KB, measured separately); S1, S9 and S10.
 Permissions-and-dependencies: none
 Migration: none
-Rollout: merged to main as soon as it passes, in task order (Q-176).
+Rollout: merged to main as soon as it passes and its reading is recorded (Q-178).
 Rollback: revert the merge (before any hosted deploy).
-Observability: the withheld count; the busy message on refused text.
-Documentation: docs/evidence/TASK-021-evidence.md: the NFR-006 run per language with money texts reported separately, the recorded stand-in requests, and the test list.
+Observability: none at run time. The evidence keeps the drawing weights.
+Documentation: docs/evidence/TASK-029-evidence.md: drawings per fixture shown and printed, weights, the removed and changed test inventory with covering tests, and the reading table.
 Open-questions: none
 
 ### Acceptance criteria
 | AC | Criterion | Verification | Environment | Fixtures | Tolerance | Method | Evidence owner |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| AC1 | A stand-in reply that puts any of these outside slots never has its text shown: wrong numbers (figures, English and Swahili words, mixed forms, amount words); a single exact price; a case value on its own; a promise of profit; a payback or "comes back" claim; "your budget covers the new chicks"; "every month" or "for the 3 years" income; a structural detail; a medicine, vaccine product, dose, schedule or diagnosis; a warmth method the tables do not name; a banned payment or messaging term. The farmer sees the busy message and the plan is counted withheld. Slot-only replies with vaccination cost ranges are shown, with the slots filled in the laid-out forms. | VER-003 | local test copy, switch on | VER-003's bad and good replies per language | exact | automated test | tester |
-| AC2 | VER-026, siting part. A stand-in reply holding a siting distance is withheld on every fixture. | VER-026 | local test copy, switch on | siting-distance replies in both languages | exact | automated test | tester |
-| AC3 | The rebuilt NFR-006 set (sizes as in Constraints, including every bad and good text NFR-006 names for v026) runs in the build on every change to the check, the prompt, the slot list or the tables' kinds of number. It withholds 100 percent of bad texts and at most 10 percent of good texts per language, with money texts reported separately. | VER-023 | CI | the rebuilt set | 100 percent bad withheld; at most 10 percent good withheld per language | automated run | tester |
-| AC4 | Every request recorded at the stand-in over the fixture set holds only: length and width with their unit; the exact typed budget; county; bird types and numbers; water; power; flock start; warmth; ground; experience; the table numbers; and the slot list. It never holds a token, link, internet address or account value. komy, as data-owner, inspects that the configured text service is Anthropic's Claude only. | VER-007 | local test copy, switch on | the full fixture set | exact | automated test and inspection | tester; data-owner for the inspection |
-| AC5 | With the test settings, a submit makes no outbound connection, and no settings module holds or defaults an AI key value. | VER-205 | local test copy | one fixture per type | 0 outbound connections | automated test and inspection of settings by name | tester; data-owner for the inspection |
-| AC6 | The full CI suite passes at the task head. Every kept test passes. Kept files are byte-identical to Base-sha except the one allowed assertion. The only test files changed or removed are those "Planner tests at the base" allows. | VER-013 | CI | the full suite | 0 failures; skips as at Base-sha | automated run and diff | tester |
-| AC7 | VER-017, made-up test-copy reading part only (Q-177). Before this task merges, komy (or a Swahili speaker he trusts) reads every new or changed Swahili wording line this task adds beside its English line, and records that each reads naturally and says the same. If the task adds none, the evidence records that, from the wording-list diff. | VER-017 | evidence document | this task's wording-list diff | no line left marked wrong | inspection, or a recorded diff showing no new line | product-owner |
+| AC1 | The confirmed fixtures are single types, mixes, far-too-small plans and the made-up 5,000-layer large-flock plan. For each, every size label and drawn length equals the table outputs in the farmer's unit. Each type has one house, except the large-flock type, which has several houses, none larger than the largest size, together holding all its birds. There is one 3D-style view per distinct house design. The site plan is drawn to one scale with a scale bar and the land outline labelled with the farmer's length and width. Parts are named in the page's language. No beam or post size, post spacing, foundation depth or roof strength appears. The build-from line, warning, structure note and county note are present. | VER-034 | local test copy, switch on | VER-034's confirmed fixtures | exact (display rounding per ADR-017 (12)) | automated test reading every label and length | tester |
+| AC2 | For land-short far-too-small fixtures, in metres and feet, single type and mix, the drawing is for the birds asked, and the houses and places are drawn running past the land outline. "This drawing is for the birds you asked for. It does not fit your land." is on the drawing, shown and printed, in the page's language. A money-only-short fixture does not carry this line. | VER-031 | local test copy, switch on | VER-031's land-short fixtures and one money-only-short fixture | exact | automated test | tester |
+| AC3 | The drawing for the largest mix, the large-flock fixture and a far-too-small fixture, in both languages, is at most 300 KB and loads no outside resource or font. The step 2 page without the drawing is at most 100 KB for the same fixtures, measured at this task's head, with T-044's CSS included. | VER-010 | local test copy | the named fixtures | at most 300 KB drawing; at most 100 KB page | page-weight measurement | tester |
+| AC4 | Printed from a current browser engine, the drawing lies on its own page with its fixed texts and the top line where case 3 applies, legible black on white. komy, as product-owner, inspects a printed drawing in each language and records that it is the drawing to build from, as approved in TASK-025. | VER-034 | local test copy, print output | a mixed fixture and a far-too-small fixture | none (komy's record) | print and inspection | tester; product-owner for the inspection |
+| AC5 | The old drawing code is removed. `git diff` from Base-sha and the test inventory show each removed or changed test named with its property and its covering VER-034 test. Every kept file is byte-identical and passes, `tests/test_planner_link.py` lines 183 and 200 included. komy, as architect, inspects the inventory. | VER-219 | build | the test inventory | 0 changed lines in kept files | diff, test run and inspection | tester; architect for the inspection |
+| AC6 | The full CI suite and build checks pass at the task head. The only test files changed or removed are those "Planner tests at the base" allows. | VER-013 | CI | the full suite | 0 failures; skips as at Base-sha | automated run and diff | tester |
+| AC7 | VER-017, made-up test-copy reading part only. Every new or changed Swahili wording line this task adds (part names, the build-from line, the drawing line if reworded) is read beside its English line and recorded as natural and the same, before merge or before TASK-032 under a recorded standing approval. | VER-017 | evidence document | this task's wording-list diff | no line left marked wrong | inspection | product-owner |
 
-## TASK-022 - A table gap or cases out of order never show a half plan, komy's page counts only, and links still work as before
+## TASK-030 - The plan page says what we keep, the farmer can delete his plan at once, and links behave on step 2 plans as before
 Owning-gate: 6
-Links: SLICE-009, BR-005, BR-010, FR-002, FR-004, FR-013, NFR-004, CON-001, RISK-005, RISK-220
-Verification: VER-215, VER-022, VER-004, VER-012, VER-013, VER-017
-Problem: a gap in the tables, or cases falling out of order at run time, must give the approved neutral or no-figure result, never a half plan. komy's page must count the new outcomes and nothing else. The link rules must still hold on new plans.
-Actor: komy as risk-owner and data-owner; a farmer whose plan hits a table problem; a link holder.
-Outcome: a table gap gives the neutral "not planned" message, with no plan row, one table-error count and an alert. Cases out of order give step 1 with the no-figure line, a count and an alert. komy's page shows counts only. Links, visits and expiry behave on the new plans as the kept tests require.
-Business-value: table errors are visible to komy and never misleading to a farmer (OUTCOME-001, RISK-220, FR-013).
+Links: SLICE-010, FR-004, FR-006, NFR-003, BR-005, RISK-005, RISK-010, RISK-201
+Verification: VER-006, VER-004, VER-201, VER-013, VER-017
+Problem: the farmer cannot see on his plan what is kept or delete it himself (DEC-014), and step 2 plans and the new Confirm and delete addresses must keep the link and log rules.
+Actor: a farmer, or anyone holding his link (RISK-005); komy as data-owner.
+Outcome: every plan page after "Open my plan" has "What we keep" and "Delete my plan now". Deletion asks for confirmation, then removes the plan at once and shows the expired page, and a running request's result is discarded. Links, visits and logs behave on step 2 plans and the new addresses as the kept rules require.
+Business-value: the farmer's privacy rights work without any new data (OUTCOME-001, FR-004, FR-006, BR-005).
 Risk-class: sensitive
-Risk-class-rationale: these are the two guards of RISK-220 and the counts-only rule of FR-013.
-Smallest-viable-slice: the two failure paths, the counts page and the link proofs on new plans.
-Why-not-smaller: the two paths share the table-error count and alert; the counts page shows them.
-Blast-radius: the step 1 result when tables fail, and komy's planner page.
-In-scope: design v015 flow 2 (b) and the failure-table row for a gap; ADR-017 (10)'s runtime path; the table-error count and alert through the existing alert function; komy's planner page (flow 8) for the counts this slice has (requested, withheld, not made, turned away, invalid inputs, table errors, by day and month), behind the existing back-office sign-in, second factor and komy check; the kept link tests on new plans.
-Out-of-scope: pots on komy's page (SLICE-011); alerts (a) to (c) (SLICE-013).
-Fixed-decisions: DEC-022 and ADR-017 (10); DEC-037 and ADR-003 (3); DEC-002 and ADR-001 (counts only, no plan listed); DEC-008 and ADR-005 (link rules unchanged).
-Delegated-choices: counter storage (the four kept outcome kinds unchanged, S10); the alert message text; the test-only seams that force a gap or an out-of-order plan, unreachable outside the test runner.
-Constraints: nothing the farmer typed in a log or alert; S1 and S10; CON-004.
+Risk-class-rationale: deletion of farmer data and the privacy of new public addresses.
+Smallest-viable-slice: the rights section, delete-now and the link and log proofs on step 2.
+Why-not-smaller: deletion without the section has no entry point. The new addresses need their log proof before any hosted deploy.
+Blast-radius: plan rows (deleted at once on request), the plan page, two new POST addresses.
+In-scope: ADR-009 without the set-aside release (SLICE-011) and the picture-company line (SLICE-012). The section lists the answers (typed budget included), plans and drawing kept, the deletion date counted from the last visit, the 31-day promise, the Anthropic sentence for the recorded arrangement, and the existing privacy contact. Delete-now with a confirmation step; a running request for a deleted plan discards its result (design failure table, "Delete"); the hourly sweep deleting step 2 plans 30 days after the last visit; VER-004 and VER-201 over step 2 plans and the new addresses.
+Out-of-scope: set-aside release (SLICE-011); pictures (SLICE-012).
+Fixed-decisions: DEC-014 and ADR-009; DEC-008 and ADR-005; DEC-003 and ADR-002 (no backup); DEC-011 and ADR-008 (the Anthropic sentence, unchanged).
+Delegated-choices: the confirmation step's form within ADR-005; the section's layout.
+Constraints: deletion counts nothing about the farmer, and the step 2 monthly count survives it (FR-010). Log markers are at least 16 random characters. CON-004; S1 and S10.
 Permissions-and-dependencies: none
-Migration: new count rows in the platform database by additive migration, if the counts need them; nothing about any farmer.
-Rollout: merged to main as soon as it passes, in task order (Q-176).
+Migration: none
+Rollout: merged to main as soon as it passes and its reading is recorded (Q-178).
 Rollback: revert the merge (before any hosted deploy).
-Observability: the table-error count and alert.
-Documentation: docs/evidence/TASK-022-evidence.md: the forced-gap and forced-order runs, the counts page, and the kept link-test run.
+Observability: none new; nothing of a deleted plan is logged.
+Documentation: docs/evidence/TASK-030-evidence.md: the deletion runs, the link-rule runs, the log captures, and the reading table.
 Open-questions: none
 
 ### Acceptance criteria
 | AC | Criterion | Verification | Environment | Fixtures | Tolerance | Method | Evidence owner |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| AC1 | VER-215, table-gap path (RISK-220; design v015 flow 2 (b) and failure table). A submit whose plan needs a value missing from a made-up table built with a gap shows the approved neutral "not planned" message in the page's language. No plan row exists, no AI request is made, there is one table-error count, and there is one alert to komy holding counts only. | VER-215 | local test copy, switch on | one made-up table with a gap | exact | automated test | tester |
-| AC2 | VER-215, runtime part (2). A made-up plan forced out of order through a test-only seam shows step 1 with the approved no-figure line in place of the payback line, no dip sentence and no setup-loss line beside it, and each first-year case's own line unchanged. There is one table-error count and one alert to komy holding counts only. | VER-215 | local test copy, switch on | one forced out-of-order fixture | exact | automated test | tester |
-| AC3 | Plans made from signed-in made-up sessions of each role hold no account, party, phone, role or session id. Signed in as made-up komy, the planner page shows the day and month counts of this slice, and no plan is listed or opened on any back-office or admin page. Another role, or a session without the second factor, is refused. | VER-022 | local test copy, switch on | made-up sessions of each role | exact | automated test | tester |
-| AC4 | On new-shape plans, the kept link tests pass. A person's "Open my plan" moves the last visit; the help opening and link-preview fetches do not; a deleted plan's link gives the expired page. | VER-004 | local test copy, switch on | new-shape plans from the helper | exact | automated test | tester |
-| AC5 | The kept 100,000-made-up-link test finds no plan. komy, as architect, inspects that link making is unchanged since Base-sha (256 random bits, only the hash stored). | VER-012 | local test copy, switch on | 100,000 made-up links | 0 plans found | automated test and inspection | tester; architect for the inspection |
-| AC6 | The full CI suite passes at the task head. Every kept test passes. Kept files are byte-identical to Base-sha except the one allowed assertion. The only test files changed or removed are those "Planner tests at the base" allows. | VER-013 | CI | the full suite | 0 failures; skips as at Base-sha | automated run and diff | tester |
-| AC7 | VER-017, made-up test-copy reading part only (Q-177). Before this task merges, komy (or a Swahili speaker he trusts) reads every new or changed Swahili wording line this task adds (for example the neutral "not planned" message if reworded) beside its English line, and records that each reads naturally and says the same. If the task adds none, the evidence records that, from the wording-list diff. | VER-017 | evidence document | this task's wording-list diff | no line left marked wrong | inspection, or a recorded diff showing no new line | product-owner |
+| AC1 | Every plan page after "Open my plan", step 1 and step 2, in both languages, shows "What we keep": the answers (typed budget included), the plan and drawing kept, the due-for-deletion date equal to the last visit plus 30 days, that no platform copy outlives 31 days, the Anthropic sentence for the recorded arrangement, and the privacy contact. "Open for help" shows the same and changes nothing. | VER-006 | local test copy, switch on, moved clock | a step 1 and a step 2 plan per language | exact | automated test | tester |
+| AC2 | "Delete my plan now" asks for confirmation. Confirmed, it deletes the plan row at once, answers the expired page, and the link then gives only the expired page. A Confirm request running when the plan is deleted never stores or shows its result. The step 2 monthly count is unchanged by the deletion. With a moved clock, the sweep removes step 2 plans 30 days after the last visit, with 0 plans more than 31 days after it (NFR-003). | VER-006 | local test copy, switch on, moved clock | made-up step 1 and step 2 plans, a delayed stand-in | exact | automated test | tester |
+| AC3 | On step 2 plans, a person's "Open my plan" and "Confirm" move the last visit. "Open for help", link-preview fetches, openings after deletion and a restore of a made-up backup do not. The kept link tests pass unchanged. | VER-004 | local test copy, switch on, moved clock | made-up step 2 plans | exact | automated test | tester |
+| AC4 | With the switch on and off, these leave no token, answer or request object in the captured logs or any email: Confirm, delete and its confirmation with made-up valid, mistyped and deleted tokens; malformed paths under the new addresses; a forced error inside each new view with a made-up admin address and an in-memory mail backend. Each new address answers 200: the page, the "not available" page with the switch off, or the busy page on an error. | VER-201 | local test copy | made-up plans and markers of at least 16 random characters | 0 matches | automated test | tester |
+| AC5 | The full CI suite and build checks pass at the task head. Every kept test passes byte-identical. The only test files changed are those "Planner tests at the base" allows, each named. | VER-013 | CI | the full suite | 0 failures; skips as at Base-sha | automated run and diff | tester |
+| AC6 | VER-017, made-up test-copy reading part only. Every new or changed Swahili wording line this task adds ("What we keep", its lines, "Delete my plan now" and its confirmation) is read beside its English line and recorded as natural and the same, before merge or before TASK-032 under a recorded standing approval. | VER-017 | evidence document | this task's wording-list diff | no line left marked wrong | inspection | product-owner |
 
-## TASK-023 - The refusal machinery is gone, old-shape plans are deleted, and the kept privacy parts still hold at the slice's final head
+## TASK-031 - At SLICE-010's final head, the whole slice is proven: kept tests, page weight, result time, a responsive site and unchanged shared pages
 Owning-gate: 6
-Links: SLICE-009, BR-005, FR-009, NFR-001, NFR-002, CON-001, CON-002, CON-004, CON-006, RISK-010, RISK-014, RISK-201, RISK-203, RISK-207, RISK-223
-Verification: VER-219, VER-013, VER-014, VER-201, VER-211, VER-010, VER-011
-Problem: after TASK-019, the retired parts are dead code that still runs at startup and in the sweep: the validator, the answer-limits copy, the drift checks, the limits gate, the refusal composer and wording, and their models and alert kinds. The kept privacy parts must be shown intact at the final head.
+Links: SLICE-010, NFR-001, NFR-002, CON-001, CON-004, RISK-203, RISK-208, RISK-223
+Verification: VER-219, VER-013, VER-010, VER-011, VER-202, VER-211, VER-205
+Problem: each task proved its own part. Before the hosted sitting, the slice as a whole must be shown at its final head: tests, weights, times, shared pages and the no-AI-key rule.
 Actor: komy as architect and data-owner; the building team.
-Outcome: the retired parts are removed, with their models dropped by a migration and the sweep's daily limits check gone. A copy upgraded from Base-sha holds no old-shape plan. Every kept test passes, byte-identical except the one allowed assertion. Logs, shared pages, page weight and result time are measured at the final head.
-Business-value: one simple planner with its privacy work unchanged (OUTCOME-001, BR-005, CON-001).
+Outcome: the final head passes every check below, measured, with the evidence for TASK-032.
+Business-value: the hosted sitting starts from a proven head (OUTCOME-001, CON-001).
 Risk-class: sensitive
-Risk-class-rationale: it removes tests and models, and it is the last proof before an internet-reachable copy.
-Smallest-viable-slice: the removal plus the final-head proofs.
-Why-not-smaller: the removal and the proof that nothing kept broke belong together (VER-219).
-Blast-radius: startup, the hourly sweep, the platform database (two models dropped) and the planner database (old plans deleted) on every copy that takes the release. Production unchanged except with the switch off.
-In-scope: ADR-016 (5) and ADR-018's retired list. The old engine and old tables are removed if TASK-019 left them. The test removals listed under "Planner tests at the base". Deletion of old-shape plans proven on an upgrade. The final-head reruns. RISK-207 kept closed: no shared file changes.
-Out-of-scope: any change to kept behaviour or kept tests; any shared file.
-Fixed-decisions: DEC-025 and ADR-018 (design v015); DEC-031 and ADR-016 (5); ADR-015 (shared files unchanged); DEC-008 and ADR-005 (redaction unchanged).
-Delegated-choices: migration layout (additive, then drop), and the order of removal inside the task.
-Constraints: S1 and S10; no new Swahili line is expected, and any added needs komy's reading before merge (Q-177, S11); VER-219 as in design v015; CON-002 and CON-006 (no-fee and money-path checks pass, no charge anywhere); CON-004; the existing heartbeat and sweep keep running in every switch state.
+Risk-class-rationale: the last proof before an internet-reachable copy.
+Smallest-viable-slice: the reruns and measurements only, with no new behaviour.
+Why-not-smaller: each check measures a whole-slice property that no single task shows.
+Blast-radius: none; measurement only. A defect found goes back to its task through the lead.
+In-scope: the whole-slice test inventory; the full suite; weights; timing; VER-202's automated part; VER-211; VER-205.
+Out-of-scope: any new behaviour; the hosted copy (TASK-032); VER-202's hosted and picture parts (SLICE-012).
+Fixed-decisions: DEC-025 and ADR-018; ADR-015 (shared files unchanged); DEC-012 and ADR-006 (thread settings, four-call limit).
+Delegated-choices: the stand-in reply-time distribution, set in the evidence from SPIKE-004's and TASK-007's recorded timings.
+Constraints: Q-025 (time reported, not a stop); VER-205; CON-004; S1 and S10.
 Permissions-and-dependencies: none
-Migration: the two limits models (platform database) and their counters are dropped. Plans of the old shape are deleted in the planner database, if TASK-019 has not already done so. A platform backup comes before running this on any hosted copy (TASK-024).
-Rollout: merged last of the seven, as soon as it passes (Q-176).
-Rollback: forward only (ADR-018 Reversibility). The switch off hides the planner.
-Observability: the sweep's run record no longer names a limits check; the heartbeat unchanged.
-Documentation: docs/evidence/TASK-023-evidence.md: the test inventory (removed, changed, kept byte-identical, the one allowed line, with covering tests), `git diff --name-status` from Base-sha, and the reruns' results.
+Migration: none
+Rollout: merged to main as soon as it passes (Q-178), if it adds evidence files.
+Rollback: not applicable (no behaviour change).
+Observability: none new.
+Documentation: docs/evidence/TASK-031-evidence.md: the slice's test inventory, `git diff --name-status` from Base-sha, and the measurements.
 Open-questions: none
 
 ### Acceptance criteria
 | AC | Criterion | Verification | Environment | Fixtures | Tolerance | Method | Evidence owner |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| AC1 | `git diff` from Base-sha and the test inventory show all of the following. The validator, limits gate, drift check, refusal composer and wording, answer-limits copy, budget bands and their two counters are gone. Each removed or changed test is named with its property and covering test. The kept test files are byte-identical and pass, except the one allowed `"<svg" in opened` assertion with its named successor. The daily sweep runs no limits check. komy, as architect, inspects the inventory. | VER-219 | build | the test inventory | exactly 1 changed line in kept files | diff, test run and inspection | tester; architect for the inspection |
-| AC2 | The full CI suite and the build checks (the no-fee and money-path checks included) pass at the final head. The only existing tests changed are those "Planner tests at the base" allows. | VER-013 | CI | the full suite | 0 failures; skips as at Base-sha | automated run and diff | tester |
-| AC3 | A local copy at Base-sha holding made-up old-shape plans is upgraded to the final head with the release's migrations. Afterwards it holds zero plan rows, each old link answers the 200 "expired" page, the new form makes a new plan, and the planner database holds only the plan table and the migration record. komy, as data-owner, inspects that the fixtures and copy data are made up. | VER-014 | local copy upgraded from Base-sha | made-up old plans | 0 old plans | automated run and inspection | tester; data-owner for the inspection |
-| AC4 | At the final head, with the switch on and with it off, none of these leaves a token, answer or request object in the captured logs or any email: opening, mistyping, expiring and deleting made-up links; malformed planner paths (`)`, `.` or `]` after the last slash, an unknown language, an extra segment); a forced error inside a public planner GET and POST with a made-up admin address and an in-memory mail backend. | VER-201 | local test copy | made-up plans and markers of at least 16 random characters | 0 matches | automated test | tester |
-| AC5 | With the switch off, the front page and every role's top bar and menu equal a recording at Base-sha, element for element, at the widths VER-211 names. With the switch on, the link and tab checks of VER-211 pass unchanged. | VER-211 | local copy, current browser engine | made-up roles | exact | browser recording and comparison | tester |
-| AC6 | The first-load weight of the form and of a step 1 result, for the largest mix fixture and a far-too-small fixture, in both languages, is at most 100 KB each. | VER-010 | local test copy | the named fixtures | at most 100 KB | page-weight measurement | tester |
-| AC7 | With the stand-in delayed like the real service (a reply-time distribution set in the evidence from SPIKE-004's and TASK-007's recorded timings), 100 step 1 submits are timed, and the share shown within 60 seconds is reported. | VER-011 | local test copy | 100 made-up submits | reported, not a stop (Q-025) | timed test | tester |
+| AC1 | `git diff` from Base-sha and the slice's test inventory name every removed or changed test with its property and covering test, all within "Planner tests at the base". Every kept file is byte-identical and passes. komy, as architect, inspects the inventory. | VER-219 | build | the slice's test inventory | 0 changed lines in kept files | diff, test run and inspection | tester; architect for the inspection |
+| AC2 | The full CI suite and build checks, the no-fee and money-path checks included, pass at the final head. | VER-013 | CI | the full suite | 0 failures; skips as at Base-sha | automated run | tester |
+| AC3 | At the final head, in both languages, the form and a step 1 result are each at most 100 KB at first load, and a step 2 page without the drawing is at most 100 KB, for the largest mix and a far-too-small fixture. The drawing is measured separately and is at most 300 KB. | VER-010 | local test copy | the named fixtures | as stated | page-weight measurement | tester |
+| AC4 | With the stand-in delayed like the real service, 100 step 1 submits (cut-plan submits included, Q-182) and 100 Confirm presses are timed, and the share shown within 60 seconds is reported for each. | VER-011 | local test copy | 200 made-up submits and presses | reported, not a stop (Q-025) | timed test | tester |
+| AC5 | With the web thread settings, 4 Confirm requests are held on a text stand-in delayed 60 seconds. Sign-in and group-buying pages answer within 2 seconds, and a fifth planner request gets the busy message. | VER-202 | local copy with the hosted web thread settings | made-up plans | at most 2 seconds | automated test | tester |
+| AC6 | With the switch off, the front page and every role's top bar and menu equal a recording at Base-sha, element for element, at the widths VER-211 names. With the switch on, the link and tab checks of VER-211 pass unchanged. | VER-211 | local copy, current browser engine | made-up roles | exact | browser recording and comparison | tester |
+| AC7 | With the test settings, a step 1 submit and a Confirm make no outbound connection, and no settings module holds or defaults an AI key value. | VER-205 | local test copy | one fixture per type | 0 outbound connections | automated test and inspection of settings by name | tester; data-owner for the inspection |
 
-## TASK-024 - komy puts the new planner on the hosted test copy as soon as SLICE-009 is built and checked, in one guided sitting, and it is checked there
+## TASK-032 - komy puts SLICE-010 on the hosted test copy in one guided sitting after I-001's 8-day test, and judges step 2 and the drawing there
 Owning-gate: 6
-Links: SLICE-009, FR-001, FR-002, FR-013, FR-019, BR-013, CON-004, RISK-201, RISK-208
-Verification: VER-014, VER-205, VER-201, VER-002, VER-031, VER-025, VER-022
-Problem: the hosted test copy still runs 1756d3c with the old planner public. komy wants the new planner on it without waiting for I-001's day-8 sitting (Q-176), checked there with him in one sitting.
+Links: SLICE-010, FR-005, FR-006, FR-019, FR-022, CON-004, RISK-201, RISK-208
+Verification: VER-005, VER-205, VER-201, VER-031, VER-034, VER-006
+Problem: the hosted test copy runs 4aedfda with step 1 only. komy wants step 2 and the drawing there, checked with him, without disturbing I-001's 8-day test.
 Actor: komy as operator, product-owner and data-owner, on his tablet, guided by a building-team session with no access of its own.
-Outcome: the copy runs the merged final head and the old plans are gone. Nothing can leave the copy for an AI service, and the logs hold no link or answer. komy has read sample step 1 pages and judged them. The planner is left on, as his v018 decision says and as he confirmed with Q-176. The evidence records that I-001's 2026-12-11 day-0 run is void and that a new I-001 day 0 follows this deploy.
-Business-value: komy and testers can use the honest step 1 on the internet-reachable copy (OUTCOME-001).
+Outcome: the copy runs the merged final head with the planner on. Step 1 plans made before the deploy can be confirmed. Nothing can leave the copy for an AI service, and the logs hold no link or answer. komy has read step 2 pages and the drawing, shown and printed, and deleted a made-up plan himself.
+Business-value: komy and testers can use the full plan on the internet-reachable copy (OUTCOME-001).
 Risk-class: sensitive
 Risk-class-rationale: an internet-reachable copy with the planner public and a restart during the deploy.
-Smallest-viable-slice: one deploy and the checks that only the hosted copy can show.
+Smallest-viable-slice: one deploy and the checks only the hosted copy can show.
 Why-not-smaller: the deploy without the checks would leave the copy unproven; the checks need the deploy.
-Blast-radius: the hosted test copy's web and worker processes and both databases. Visitors' plans on the copy are deleted with the old shape (ADR-018). I-001's running 8-day test is already stopped by komy (Q-176), so the restart ends nothing. Its new day 0 comes after this deploy and is planned in I-001, not here.
-In-scope: precondition checks; the guided deploy by komy with a platform backup first; the post-deploy checks below; the end-state record.
-Out-of-scope: any repository change (a defect found is reported under S9 or S1); production; real AI keys; SPIKE-005's picture-address inventory (SLICE-012); VER-213 (SLICE-012 and SLICE-016).
-Fixed-decisions: Q-082 and Q-086 A (komy performs every step, guided); Q-176 (one sitting, as soon as the slice is built and checked, no I-001 day-8 precondition, planner stays on); the v018 decision on the planner staying on; DEC-016 (production untouched).
-Delegated-choices: the guide's wording and step order within the runbooks at Base-sha; the made-up fixtures used in the sitting; how evidence is captured from the tablet.
-Constraints: S4 (start only once TASK-023 has merged and every task's Swahili reading is recorded; no I-001 precondition); S11 (the hosted copy has not been updated from main since 1756d3c); S7 (`pex.sh check-drift I-002` before the sitting shows main at TASK-023's merge and nothing else); S6 (every value the sitting submits is made up; visitors' plans are not touched beyond the release's deletion); log markers of at least 16 random characters, never short digit runs (T-035 lesson); VER-205.
+Blast-radius: the hosted test copy's web and worker processes and both databases (additive migrations only; visitors' plans are kept and become confirmable). It runs only once I-001's 8-day test has ended, so it ends no I-001 run.
+In-scope: precondition checks; the guided deploy by komy with a platform backup first; the post-deploy checks below; the end-state record and the deploy end time for I-001.
+Out-of-scope: any repository change (a defect found is reported under S1 or S9); production; real AI keys; VER-202's hosted part and SPIKE-005's picture-address inventory (SLICE-012).
+Fixed-decisions: Q-082 and Q-086 A (komy performs every step, guided); Q-178 and the hosted-copy hold; the v018 decision (planner stays on); DEC-016 (production untouched).
+Delegated-choices: the guide's wording and step order within the runbooks at Base-sha; the made-up fixtures used; how evidence is captured from the tablet without recording addresses, login lines or setting values (TASK-024 lesson).
+Constraints: S4 (start only once TASK-031 has merged and every reading is recorded); S11 (the copy still runs 4aedfda, and the I-001 lead has recorded the 8-day test's end, or komy has recorded another window in writing); S7 (`pex.sh check-drift I-002` shows only this packet's merges); S6 (every value submitted is made up; visitors' plans are not touched); log markers of at least 16 random characters; VER-205.
 Permissions-and-dependencies: none (komy's existing console access to the copy)
-Migration: run the release's migrations on both databases as the existing schema owner, as the runbooks at Base-sha describe, after a platform backup.
-Rollout: one guided sitting; the planner left on at the end (v018, Q-176). The lead then hands the deploy end time to I-001 for its new day 0.
-Rollback: the switch off at once (komy, guided); redeploying 1756d3c is possible but brings back refusals, so the path is forward.
-Observability: the deploy end time, image ids, plan count before and after, and komy's page after the sitting, recorded in the evidence.
-Documentation: evidence/I002-TASK-024/ in claude30 (guide and sitting record); no repository change.
+Migration: the release's additive migrations on both databases as the existing schema owner, as the runbooks at Base-sha describe, after a platform backup proved readable.
+Rollout: one guided sitting; the planner left on at the end (v018). The lead hands the deploy end time to I-001.
+Rollback: switch the planner off at once (komy, guided); or redeploy 4aedfda, whose code ignores the added columns.
+Observability: the deploy end time, image ids, plan counts before and after, and komy's page after the sitting, recorded in the evidence.
+Documentation: evidence/I002-TASK-032/ in claude30 (guide and sitting record); no repository change.
 Open-questions: none
 
 ### Acceptance criteria
 | AC | Criterion | Verification | Environment | Fixtures | Tolerance | Method | Evidence owner |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| AC1 | Before the deploy: check-drift shows main at TASK-023's merge with only this packet's merges since Base-sha; every task's Swahili reading is recorded; and the copy still runs 1756d3c, showing nobody updated it during the hold (Q-177). The sitting record states that I-001's 8-day run with day 0 2026-12-11 is void (Q-176) and that a new I-001 day 0 follows this deploy, and it gives the deploy end time. After komy's deploy: the copy runs that commit; the plan count of the old shape is 0; a made-up old link recorded before the deploy answers the "expired" page; and every value submitted in the sitting is made up. | VER-014 | hosted test copy | made-up old link and fixtures from the guide | exact | guided sitting with console and browser | tester; data-owner for the inspection |
-| AC2 | komy reads, by name only, the copy's environment: no Claude key and no picture key holds a value, and the stand-in is on. A made-up submit makes no outbound connection to any AI service, as the copy's records show. | VER-205 | hosted test copy | one made-up submit | 0 outbound AI connections | inspection and record check | data-owner; tester records |
-| AC3 | After made-up submits, opens, mistyped and deleted links with markers of at least 16 random characters, a search of the journal, the database log and the front door's output finds no marker, token or answer. | VER-201 | hosted test copy | the guide's markers | 0 matches | guided log search | tester |
-| AC4 | VER-002, product-owner inspection part. komy opens the form on his tablet in Swahili and English, submits the guide's made-up "fits" fixture and mixed fixture, and records that the space check, budget check, money rows and lines and the warnings read as intended. | VER-002 | hosted test copy, komy's tablet | two made-up fixtures | none (komy's judgement recorded) | inspection | product-owner |
-| AC5 | VER-031, product-owner inspection part. komy submits the guide's made-up far-too-small fixture and records that the "not enough" top line comes first and the two fixed lines read as "do not build or borrow for this". | VER-031 | hosted test copy, komy's tablet | one made-up fixture | none (komy's judgement recorded) | inspection | product-owner |
-| AC6 | VER-025, product-owner inspection part. komy submits the guide's made-up money-short fixture and a water-"none" fixture, and records that the "about X more" range and the honest-advice lines read as intended. | VER-025 | hosted test copy, komy's tablet | two made-up fixtures | none (komy's judgement recorded) | inspection | product-owner |
-| AC7 | At the end, komy's planner page shows the sitting's counts (requested, invalid inputs and the rest) and no plan. The planner switch is left on (v018, confirmed with Q-176), checked by opening the form. | VER-022 | hosted test copy | the sitting's submits | exact counts | inspection and browser check | tester |
+| AC1 | Before the deploy: check-drift shows only this packet's merges since Base-sha; every reading is recorded; the copy still runs 4aedfda; and the I-001 lead's record that its 8-day test has ended (or komy's written window) is cited. A backup is taken and proved readable. After komy's deploy, the copy runs the final head, and a made-up step 1 plan recorded before the deploy is confirmed and shows step 2. Every value submitted in the sitting is made up. The record gives the deploy end time for I-001. | VER-005 | hosted test copy | a made-up pre-deploy plan and the guide's fixtures | exact | guided sitting with console and browser | tester; data-owner for the made-up inspection |
+| AC2 | komy reads, by name only, the copy's environment: no Claude key and no picture key holds a value, and the stand-in is on. A made-up Confirm makes no outbound connection to any AI service, as the copy's records show. | VER-205 | hosted test copy | one made-up Confirm | 0 outbound AI connections | inspection and record check | data-owner; tester records |
+| AC3 | After made-up submits, Confirms, opens, mistyped links and a delete with markers of at least 16 random characters, a search of the journal, the database log and the front door's output over the sitting finds no marker, token or answer. | VER-201 | hosted test copy | the guide's markers | 0 matches | guided log search | tester |
+| AC4 | VER-005, product-owner inspection part. komy confirms the guide's made-up "fits" fixture in English and its mixed fixture in Swahili on his tablet. He records that the money items, profit, payback and restock lines, the comparison, the roadmap and the warnings read as intended, and that the Swahili form's two "none" choices read differently. | VER-005 | hosted test copy, komy's tablet | two made-up fixtures | none (komy's judgement recorded) | inspection | product-owner |
+| AC5 | VER-031, product-owner inspection part. komy confirms the guide's made-up far-too-small fixture. He records that the top line comes first on step 2 shown and printed, the money line heads the money section, and the drawing shows the houses running past his land with the drawing line. | VER-031 | hosted test copy, komy's tablet | one made-up fixture | none (komy's judgement recorded) | inspection | product-owner |
+| AC6 | VER-034, product-owner inspection part. komy prints a step 2 drawing from his tablet. He records that it reads as the drawing to build from, its sizes legible, and that nothing on it reproduces the reference images or the Ghanaian plan (VER-015). | VER-034 | hosted test copy, komy's tablet and printer or PDF | one made-up mixed fixture | none (komy's judgement recorded) | inspection | product-owner |
+| AC7 | komy deletes one of the sitting's made-up plans with "Delete my plan now". Its link then gives only the expired page. At the end, komy's planner page shows the sitting's counts, the step 2 monthly count included, and no plan. The planner is left on, checked by opening the form. | VER-006 | hosted test copy | one made-up plan | exact | guided browser check | tester |

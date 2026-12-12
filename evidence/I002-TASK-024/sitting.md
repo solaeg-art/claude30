@@ -30,3 +30,10 @@ Made-up data only. No password, key, token value, env value or address is record
 - **K18:** platform database: only planner_tableerrorcount (the two limits tables dropped). (The screenshot included the browser's console page address bar; not recorded; komy asked to crop to the terminal only.)
 - **K19:** both databases list 0009_drop_limits_models, 0008_table_error_count, 0007_delete_old_shape_plans, 0006_limits_check_and_counts.
 - **K20:** caddy Up 4 days; db Up 2 days (healthy); web Up 3 minutes; worker Up 3 minutes. Images after: caddy:2 4851e54a46b2, postgres:16 3950ad7c3148 (both unchanged), nakuru-platform:local d13a34b5ff25 for web and worker (was dfa4fa5c1911; rebuilt).
+- **K21:** db container id cf9011434b0bb507166a8c6a48deb2c434618d57b27e35558d456232d2ad3777, same as K6 (data volume kept).
+- **K22:** 0 tracebacks in web and worker since the K8 epoch 1797092304.
+- **K23 (deploy end, for I-001):** 2026-12-12T16:26:51Z, epoch 1797092811 (from the screenshot of the K23 command; komy also typed a later reading, 16:31:10Z / 1797093070). I-001's 2026-12-11 day-0 run is void; I-001's new day 0 falls after 16:26:51Z.
+
+## Part 4 — new state
+
+- **L5 (lead):** `old link en 200 expired page=True token-hash12 44ed27f9874d` / `old link sw 200 expired page=True token-hash12 44ed27f9874d` / `form en 200 hidden token=True new fields=True old band field=False` / `form sw 200 hidden token=True new fields=True old band field=False` / `AFTER PASS`.

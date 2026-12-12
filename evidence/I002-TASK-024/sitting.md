@@ -39,3 +39,8 @@ Made-up data only. No password, key, token value, env value or address is record
 - **L5 (lead):** `old link en 200 expired page=True token-hash12 44ed27f9874d` / `old link sw 200 expired page=True token-hash12 44ed27f9874d` / `form en 200 hidden token=True new fields=True old band field=False` / `form sw 200 hidden token=True new fields=True old band field=False` / `AFTER PASS`.
 - **B2:** komy: "English form reads as intended, Swahili form reads as intended" (no budget band list).
 - **B1 (baseline, EAT):** 2026-12-12 row: Asked for 4, Withheld 0, Not made 0, Turned away 0, Refused as not fitting 3, Table errors 0. Month 2026-12: 31, 0, 0, 5, 33, 0. No limits-list-check line (expected).
+
+## Part 5 — AC2 after
+
+- **K24:** "no AI or picture key name".
+- **K25:** switch on: True; client LIVE: False; ai credential set: False; admins: 0 (shell banner "68 objects imported automatically").

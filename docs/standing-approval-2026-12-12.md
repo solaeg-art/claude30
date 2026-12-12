@@ -48,3 +48,9 @@ Open points decided by the lead and items for komy to confirm or change:
 - TASK-021: two AC3 sentences in its evidence still show the earlier run's numbers (reviewer low note, carried).
 - TASK-022: an unexpected error while a plan is built (not a table gap) would also show the neutral 'not planned' message and be counted and alerted as a table error (reviewer low note, carried).
 - TASK-022 AC5 (architect inspection): confirm the private-link code is unchanged since the packet base (256 random bits, only the hash stored); the 100,000-made-up-link test found no plan.
+- TASK-023: the old drawing code (`sketch.py`) stays until the drawing work (SLICE-010) replaces it; its tests now use made-up sizes (implementer's choice, lead agreed).
+- TASK-023: the old list of launch checks tied to the removed tables (LP-P1/LP-P2) was removed with them; the requirements already retired those ids and the vet's and fundi's checks are later records (LC-1, LC-2), not code (lead's reading of requirements v026).
+- TASK-023: a helper file used only by the removed old tests was deleted too (implementer's choice; not on the packet's named list).
+- TASK-023 AC1 (architect inspection): look over the list of removed and changed tests in the evidence.
+- TASK-023 AC3 (data-owner inspection): confirm the old-plan upgrade test used made-up plans only.
+- TASK-023: 43 unused wording lines were removed (nothing added or changed); listed for information in the reading.

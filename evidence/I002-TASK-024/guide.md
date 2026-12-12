@@ -251,8 +251,11 @@ cd /root/nakuru-poultry-platform/deploy/server && out=$(cat .env app.env | grep 
 
 **What you should see:** `no AI or picture key name`.
 
-**If a name is listed:** stop; do not open it. Report S9 (name and the word
-`empty` or `HAS A VALUE` only).
+**If a name is listed:** do not open it. Report the name and the word `empty` or
+`HAS A VALUE` only. A listed name that is **not** an AI-credential name (for
+example a setting about picture addresses added later) is **reported, not a
+failure**, as long as it is `empty` or the lead agrees. A name that is an AI
+credential holding a value is a stop (S9).
 
 ## K5. The switch, the stand-in and the admins, before
 
@@ -479,8 +482,10 @@ Applying planner.0008_table_error_count... OK
 Applying planner.0009_drop_limits_models... OK
 ```
 
-Django only records `0008` and `0009` there; it creates and drops no table on the
-planner database, because the routers send those models to the platform database.
+All three are **applied and recorded on the planner database**, so you should see
+all three lines. `0007` is the one that **deletes the old plans** there. `0008` and
+`0009` create and drop **no table** on the planner database, because the routers
+send those models to the platform database; they are only recorded there.
 
 **Paste back:** the three lines.
 
@@ -538,6 +543,8 @@ cd /root/nakuru-poultry-platform/deploy/server && docker compose exec -T db psql
 
 **Paste back:** both lists.
 
+**If either list does not show the four expected names:** stop (S9).
+
 ## K20. The four containers and the image ids, after
 
 ```
@@ -568,14 +575,19 @@ lead; do not repair it by hand. The data volume must still be kept.
 This prints **one number**. It prints no log line.
 
 ```
-journalctl -q --no-pager -o cat --since '15 minutes ago' CONTAINER_NAME=nakuru-test-web-1 CONTAINER_NAME=nakuru-test-worker-1 | grep -c -i 'traceback'
+journalctl -q --no-pager -o cat --since @SITTING_START_EPOCH CONTAINER_NAME=nakuru-test-web-1 CONTAINER_NAME=nakuru-test-worker-1 | grep -c -i 'traceback'
 ```
+
+Replace `SITTING_START_EPOCH` with the number from K8 (a number only, not the
+name). The window is therefore the whole sitting so far, from K8 to now.
 
 **What you should see:** `0`.
 
-**Paste back:** the number.
+**Paste back:** the number and the K8 epoch you used.
 
-**If not 0:** tell the lead; do not paste any log line (S9).
+**If not 0:** tell the lead the number and the window (the K8 epoch to now); do not
+paste any log line. A non-zero count is **reported, not a deploy defect by
+itself**: the window also covers the time before the deploy, and the lead decides.
 
 ## K23. The deploy end time — hand this to I-001
 
@@ -624,7 +636,9 @@ more; that is expected.
 
 Write down **today's row** in the **Each day (East Africa Time)** table: the six
 numbers. (This is the baseline; it may already show the lead's old-link submit
-and any visitors.)
+and any visitors.) If it is close to midnight (East Africa Time) and a new day row
+may appear during the sitting, also write down the next day's row if it exists
+(it is added at the end, as in B11).
 
 Do **not** screenshot the sign-in page or the console's login address.
 
@@ -656,7 +670,9 @@ cd /root/nakuru-poultry-platform/deploy/server && out=$(cat .env app.env | grep 
 
 **What you should see:** `no AI or picture key name`.
 
-**If a name is listed:** stop; report S9.
+**If a name is listed:** do not open it. Report the name and the word `empty` or
+`HAS A VALUE` only. As in K4, a name that is not an AI-credential name is reported,
+not a failure; an AI-credential name holding a value is a stop (S9).
 
 ## K25. The stand-in is on, after
 
@@ -686,6 +702,11 @@ You make **eight** plans, one box each. For each box:
 4. Read the page from the top, then say in your own words whether each thing
    below reads as intended. If a line is wrong, say which line and why.
 5. Tap **Back to the form** / **Rudi kwenye fomu** to start the next one.
+6. **Check it is the made-up stand-in's plan.** The page title is "Your preliminary
+   plan (draft)" / "Mpango wako wa awali (rasimu)", and the figures match the
+   lead's reference figures in the box. The text that explains the space and the
+   money is a fixed made-up draft, not a real AI answer. Say "stand-in plan: yes"
+   or what looks different. (This is evidence for AC2, with K5 and K25.)
 
 **If the page says "The planner is busy, please try again later" instead of a
 plan:** stop, tell the lead (S9). Do not try again.
@@ -901,7 +922,9 @@ The marker fingerprints it prints are:
 **Tell komy** `RUN_WINDOW_END` (a number) for the search in Part 8.
 
 **If any line says `FAIL`,** or a status is not `200`, or the valid plan is not
-shown: **stop** (S9). Do not repeat the same submit with the same token.
+shown: **stop** (S9). Do not repeat the same submit with the same token. On a
+`FAIL` line the program also prints `expected:` and `got:` lines: **do not paste or
+record those two lines**; report only the status and the marker fingerprints.
 
 ---
 
@@ -916,7 +939,11 @@ start** (K8) to the **end of the lead's run** (`RUN_WINDOW_END`).
 ## K26. Create the search program
 
 Paste this whole block as one block. The first and last lines are the heredoc.
-(It is the same program as TASK-016's, copied unchanged.)
+(It is the same program as TASK-016's, copied unchanged.) Its first lines still
+name `/root/t016-search.py` and say "START is the deploy start". That is the old
+text, kept on purpose so the program stays byte-for-byte the same. Use this
+guide's file name (`/root/t024-search.py`) and window (the sitting start K8 to the
+end of the lead's run).
 
 ```
 cat > /root/t024-search.py <<'PY'
@@ -1105,11 +1132,25 @@ undated lines: 0
 RESULT: ZERO MATCHES IN WINDOW; OTHER LINES REPORTED
 ```
 
-The container lines may print in a different order. A `BEFORE WINDOW` line is
-**reported, not a stop** (it is dated before the sitting start). A `MATCH`,
-`MATCH INSIDE WINDOW`, `UNDATED MATCH`, any `db new-window` count above 0, or
+The container lines may print in a different order **and in a different number**
+(a stopped container from an earlier deploy adds a line). Every one of them must
+read `0 matches`; `RESULT:` is the decision.
+
+A `BEFORE WINDOW` line is **reported, not a stop** (it is dated before the sitting
+start). A `MATCH`, a `MATCH INSIDE WINDOW`, any `db new-window` count above 0, or
 `RESULT: STOP` is a **stop** (S9): do not delete anything; paste the store,
 timestamp, tag, length and fingerprints only.
+
+An `UNDATED MATCH` (a line the program cannot date, for example a system
+statistics file) is **closed by the read-only follow-up in K29b, not by stopping
+at once**: run K29b first, and stop only if it shows a file written inside the
+window. This is how TASK-016's sitting closed the same case.
+
+**What this search proves, and what it does not.** The name-only settings (K4, K24)
+and `client LIVE: False` with no credential (K5, K25) are the **primary evidence**
+that nothing can reach an AI service. This search covers the one provider the
+copy could reach (`anthropic`): zero matches in the journal and logs over the
+whole sitting, your eight submits included.
 
 **Paste back:** the whole output.
 
@@ -1117,15 +1158,61 @@ timestamp, tag, length and fingerprints only.
 
 Same two numbers as K28. The term list is made up of the nine markers, the two
 made-up tokens and the three distinctive answers of the lead's valid submit.
-Paste it exactly, as one line.
+Paste it exactly, as one line. The command line holds the two made-up 64-character
+tokens, so **paste back only the output of this box, never the command line**.
 
 ```
 python3 /root/t024-search.py SITTING_START_EPOCH RUN_END_EPOCH "cr4pqwhhrijfgh16pxzv,p4dvmdoh8gu1coa2c66j,gkybfgl70z0p4aq6f6mz,tld1s1exp3i4o8b9q5i5,zf8xlwaawg1amdpizt82,0ufe5h6imdvtk0t3cx3f,jvzztoh0og8kbs5y2lb0,8oeux5e5ledj2yo08i86,gb1an8a8sccyl3wjio3r,11cefa70a0a148969a4327af784ff73a425f9b8db4df151eda1a76277676c4e9,5f01e1a426821ea041a4364d047b4ad946f0b77b2e61d978a161c64625e0cf67,10.739162,6.418257,483271.649" nakuru-test-db-1
 ```
 
-**What you should see:** the same exact output as K28.
+**What you should see:** the same output as K28 (container lines in any order and
+number, each `0 matches`; `RESULT: ZERO MATCHES IN WINDOW; OTHER LINES REPORTED`).
 
 **Paste back:** the whole output (counts and fingerprints only).
+
+## K29b. Only if K28 or K29 printed an `UNDATED MATCH`: the read-only follow-up
+
+This shows which files hold a match and when each was last written. It prints, for
+each file, **its name, a count and its last-written time (UTC)**. It prints no
+line and no content. Use the same term list as the search that printed the
+`UNDATED MATCH` (K28's `"anthropic"` or K29's list, the whole quoted string).
+
+```
+python3 - "TERM_LIST" <<'PY'
+import datetime, gzip, os, sys
+terms = [t for t in sys.argv[1].split(",") if t]
+for base, dirs, files in os.walk("/var/log"):
+    if base.startswith("/var/log/journal"):
+        dirs[:] = []
+        continue
+    for name in sorted(files):
+        path = os.path.join(base, name)
+        try:
+            opener = gzip.open if path.endswith(".gz") else open
+            count = 0
+            with opener(path, "rt", errors="replace") as handle:
+                for line in handle:
+                    if any(t in line for t in terms):
+                        count += 1
+            if count:
+                when = datetime.datetime.fromtimestamp(os.path.getmtime(path), datetime.timezone.utc)
+                print(path, count, when.strftime("%Y-%m-%dT%H:%M:%SZ"))
+        except Exception:
+            pass
+PY
+```
+
+(Replace `TERM_LIST` with the quoted list; paste back only the output, never the
+command line.)
+
+**What you should see:** a few lines `file count time`, or nothing.
+
+**Reading, done by the lead:** if **every** file listed was last written **before
+the sitting start (K8)**, none of its lines can come from this sitting, and the
+`UNDATED MATCH` is closed (record the files, counts and times). If any file was
+last written **after** K8 and its matches are not already shown as `BEFORE WINDOW`
+by the program, **stop** (S9); do not delete anything. Run it twice if you like;
+the counts of a file written after K8 may grow, the others must not.
 
 ## K30. Remove the search program
 
@@ -1314,7 +1401,14 @@ then
 cd /root/nakuru-poultry-platform/deploy/server && curl -s --max-time 15 "https://139-59-189-18.sslip.io/planner/en/" | grep -c 'The farm planner is not available right now'
 ```
 
-Expected: `0` from the count and `1` from the page. This changes `app.env` on
+What each command should print:
+
+- the first command: the count line is `0`;
+- the second command: no output (it prints nothing);
+- the third command: the count line is `1` (the "not available" message is on the
+  page).
+
+This changes `app.env` on
 purpose; the settings fingerprint at the end will then differ, and the lead
 records that. Do not drop or rename any database. Do not delete the safety copy.
 Visitors' plans are not touched.

@@ -15,3 +15,6 @@ Made-up data only. No password, key, token value, env value or address is record
 - **K5:** switch on: True; client LIVE: False (stand-in); ai credential set: False; admins: 0 (plus the shell's "69 objects imported automatically" banner).
 - **K6:** db container id cf9011434b0bb507166a8c6a48deb2c434618d57b27e35558d456232d2ad3777 (must be the same at K21).
 - **K7 (before):** caddy:2 4851e54a46b2; postgres:16 3950ad7c3148; nakuru-platform:local dfa4fa5c1911 (web and worker, created 2 days ago).
+- **K8 (sitting start):** 2026-12-12T16:18:24Z, epoch 1797092304.
+- **L3 (lead):** lead program sha256 238e61b08f1e28181233a9e101a28a04563325e73d2f479122cc5e46000ce53e, 253 lines (matches).
+- **L4 (lead):** `old form en 200 budget_band field: True` / `old plan submit 200 plan shown=True token-hash12 44ed27f9874d` / `old link page 200 alive=True` / `BEFORE PASS`.

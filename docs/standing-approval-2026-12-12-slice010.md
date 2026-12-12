@@ -1,0 +1,29 @@
+# komy's standing approval for SLICE-010 (TASK-026 to TASK-031), 2026-12-12
+
+Given by komy, the owner, in the lead conversation on 2026-12-12, with the authorisation
+of handoff v040 (answer: "Same as step 1 (Recommended)"). It works like the standing
+approval of 2026-12-12 for step 1 (`docs/standing-approval-2026-12-12.md`).
+
+1. **Approvals and merges.** For TASK-026 to TASK-031, the lead may approve each task spec,
+   use Claude senior-dev as the implementer, and merge each task into main in kenya-poultry
+   once the independent reviewer, the tester and CI at the task head all pass (Q-178: code
+   joins main as each task passes). Each step is recorded in its task file as "approved
+   under komy's standing approval of 2026-12-12 for SLICE-010".
+2. **Reading.** Every new or changed English draft and Swahili line from TASK-025 to
+   TASK-031 goes into one reading table that komy reads in one sitting before the hosted
+   copy is updated (TASK-032). Tasks may merge before that reading. Nothing reaches the
+   hosted copy until komy has read and any line komy marks wrong is fixed and re-read.
+3. **Open points** are decided by the lead under the honest-advice rules, recorded, and
+   listed for komy at the end; a conflict with pinned wording or a requirement is followed
+   and listed.
+4. **Not covered:** TASK-025, the drawing sample: komy judges it in person (yes or no; a
+   second no stops the slice and returns to Gate 3 under DEC-024). TASK-032, the hosted
+   sitting: komy at the console, only after I-001's 8-day test (day 0 after
+   2026-12-12T23:14:36Z) has ended and that is recorded.
+
+Unchanged: made-up data only; the lead never holds the droplet's login address or password;
+review loops at most 2 and test-fix loops at most 2 per task (a task still failing is stopped
+and reported); the sponsor's test-change allowance covers only the list in handoff v040
+"Planner tests at the base".
+
+## End-of-step list (filled as work goes on)

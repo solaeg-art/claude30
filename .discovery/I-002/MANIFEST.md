@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: design-review
-Current-owner: architecture-reviewer
+Status: design-rework
+Current-owner: system-designer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: design v016 frozen for requirements v029 and DEC-042 → next: architecture-reviewer
+Latest-handoff: design-016 CHANGES_REQUESTED: F-072 low → next: system-designer
 
 ## Profile
 Profile: sensitive
@@ -388,6 +388,7 @@ Current-handoff: v037
 | Q-185 | blocking | 2 | F-087: are ordinals such as first or kwanza refused in Claude's text even when they state no amount or timing, for example first of all, kwanza safisha banda, first aid? | product-owner | lead | before requirements freeze | answered | Refuse in any sense, Recommended | komy; user-turn:2026-12-12/Refuse in any sense |
 | Q-186 | blocking | 2 | F-088: add a pre-launch check that measures the share of real Claude replies refused under the no-number-outside-a-slot rule, or rely on the FR-012 alert only? | product-owner | lead | before requirements freeze | answered | Yes, test before launch, Recommended. A pre-launch check on real Claude replies for made-up farms, with the refused share reported to komy | komy; user-turn:2026-12-12/Yes, test before launch |
 | Q-187 | non-blocking | 2 | PQ-187: does RISK-012's medium likelihood still hold after DEC-033 and Q-185? Recommended to judge it when the VER-039 report is in. | risk-owner | lead | when the VER-039 report is in | open | — | none |
+| Q-188 | non-blocking | 4 | Broiler label at a whole week: if the first sale falls on exactly day 42, should the label say about week 6, counting week 1 as days 1 to 7, or about week 7, counting from day 0? | product-owner | lead | before the real tables are approved | answered | about week 6, Recommended. Count week 1 as days 1 to 7, so day 42 is week 6 | komy; user-turn:2026-12-12/about week 6 |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |
@@ -835,3 +836,4 @@ Coverage: requirements v029 sha256:8eea7fa145243e8878a57036c83ae48b3603c72113fb0
 | 2026-12-12T18:54:54Z | requirements-approved | options-review | human:komy (data-owner) | requirements v029 approved. Gate-3 decisions re-checked against v029 and still fit. DEC-042 VER-039 real replies proposed for komy as data-owner |
 | 2026-12-12T22:41:48Z | options-review | designing | system-designer | DEC-042 decided by komy, Option A. All other gate-3 decisions re-checked against requirements v029 and still fit |
 | 2026-12-12T22:49:28Z | designing | design-review | architecture-reviewer | design v016 frozen for requirements v029 and DEC-042 |
+| 2026-12-12T22:54:24Z | design-review | design-rework | system-designer | design-016 CHANGES_REQUESTED: F-072 low |

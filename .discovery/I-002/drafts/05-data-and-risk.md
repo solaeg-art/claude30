@@ -1,8 +1,9 @@
 # Data and risk
 
-> Author: system designer. Gate 4 pass 016 (design v015 updated for
+> Author: system designer. Gate 4 pass 017 (the rework of pass 016 after
+> review design-016 F-072; pass 016 updated design v015 for
 > requirements v029 and DEC-042 Option A; changes listed in
-> `04-system-design.md`, "Changes in pass 016"; pass 013 was the rework of
+> `04-system-design.md`, "Changes in pass 017"; pass 013 was the rework of
 > pass 012 after review design-012, with komy's Q-174 built in) for the
 > reworked planner, with `04-system-design.md`, against approved
 > requirements v029
@@ -358,7 +359,7 @@ changed for the VER-039 run, so it needs komy's acceptance again.
 | RISK-009 data abroad (Claude) | Exception, notice, LP-P7, switch | Lawyer's view; ODPC and DPIA outcome | yes | risk-owner |
 | RISK-010 platform copies past 31 days | No-backup planner database for plans and pictures; sweep; redaction | Host behaviour (RISK-202); error output (RISK-201) | yes | risk-owner |
 | RISK-011 siting and approval | County note fixed; siting list | A farmer may not check | yes | risk-owner |
-| RISK-012 silent blocking | Slots make the check simpler and stricter; counts and alerts; before launch, VER-039 measures the share of real Claude replies for the made-up fixtures that the check refuses, with reasons, for komy (LP-P5; Q-187 with the risk-owner) | A lasting problem in a short-failure form (RISK-205) | yes | risk-owner |
+| RISK-012 silent blocking | Slots make the check simpler and stricter; counts and alerts; before launch, VER-039 measures the share of real Claude replies for the made-up fixtures that the check refuses, with reasons, for komy (LP-P5; Q-187 with the risk-owner) | Under v029, with ordinals refused in any sense and no pass mark, a higher share of good replies withheld than the fixed set shows, measured by VER-039 and judged by komy (Q-187); a lasting problem in a short-failure form (RISK-205) | yes | risk-owner |
 | RISK-013 unsafe warmth | Warmth only from tables; warmth-method list | Farmer's own choices | yes | risk-owner |
 | RISK-014 restore limits | Plans and pictures only in the no-backup store; recreate same day | Lost plans and pictures; same day not assured (RISK-213) | yes | risk-owner |
 | RISK-015 Anthropic keeps longer | Allowed fields; honest sentence; zero-retention application | Flagged items and legal holds | yes | risk-owner |
@@ -652,7 +653,7 @@ Evidence-owner: tester (building team)
 ## VER-205 - Test copies cannot send anything to Anthropic or OpenAI, except spike and VER-039 runs of made-up fixtures with a key removed afterwards
 Owning-gate: 4
 Links: CON-004, RISK-208
-Method: inspection of each test copy's environment (no Claude key, no picture key, both stand-ins on); automated test that with test settings a submit, a confirm and the picture job make no outbound request; each spike key recorded as removed after its spike; for each VER-039 run (DEC-042 Option A): inspection that the test key sits only on the closed test copy, which has no public address and holds only the VER-002 and VER-005 fixture files, that the key belongs to the separate test workspace with its spend limit of about USD 20 and not to the planner workspace, that the hosted test copy's environment holds no Claude key before, during and after the run, that the run's output, logs and report hold no string in the form of an Anthropic key, and that komy's deletion of the key in the console is recorded, dated, after the run
+Method: inspection of each test copy's environment (no Claude key, no picture key, both stand-ins on); automated test that with test settings a submit, a confirm and the picture job make no outbound request; each spike key recorded as removed after its spike; for each VER-039 run (DEC-042 Option A): inspection that the test key sits only on the closed test copy, which has no public address and holds only the VER-002 and VER-005 fixture files, that the key belongs to the separate test workspace with its spend limit of about USD 20 and not to the planner workspace, that the hosted test copy's environment holds no Claude key before, during and after the run, that the run's output, logs and report hold no string in the form of an Anthropic key, that the report accounts for every VER-002 and VER-005 fixture in each language and step (fixture total equal to shown plus refused plus no reply, each no-reply fixture named with its class, "Deployment", design-016 F-072), and that komy's deletion of the key in the console is recorded, dated, after the run
 Environment: every test copy; the closed VER-039 copy
 Evidence-owner: data-owner
 

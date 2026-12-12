@@ -1,11 +1,13 @@
 # System design
 
-> Author: system designer. **Gate 4 for the reworked planner**, pass 016:
-> design v015 updated for approved requirements v029 and DEC-042 (decided
+> Author: system designer. **Gate 4 for the reworked planner**, pass 017:
+> the rework of pass 016 after review design-016 (CHANGES_REQUESTED, F-072
+> low, and four wording observations). Pass 016 updated design v015 for
+> approved requirements v029 and DEC-042 (decided
 > by komy as data-owner on 2026-12-12, Option A), applying exactly the
 > seven points of `03-options.md`, "Gate 3 check against requirements
 > v029"; nothing else changed. What changed and where is in "Changes in
-> pass 016" below. Pass 015 was a one-item Gate 4 reopen by komy after readiness review readiness-030
+> pass 017" below. Pass 015 was a one-item Gate 4 reopen by komy after readiness review readiness-030
 > F-097: only the `"<svg" in opened` assertion of
 > `tests/test_planner_link.py` (line 200 at base 1756d3c) may change, since
 > the new step 1 page has no drawing; every other kept privacy test stays
@@ -399,7 +401,26 @@ the schema owner (existing step).
   and its removal is recorded (VER-205); a rerun gets a fresh key. If a
   run reaches the test workspace's spend limit, its requests return an
   error and the run is reported incomplete; a partial report never counts
-  for LP-P5. The hosted test copy and every other test copy never hold
+  for LP-P5. **Fixtures with no usable reply (design-016 F-072).** Each
+  request follows ADR-006's rules (90-second budget, at most one retry for
+  a short failure). Every fixture, per language and step, ends in exactly
+  one outcome: *shown* (passed the check), *refused* (with the check's
+  reason, ADR-004, the unparsed layout included) or *no reply*, with its
+  class: time budget used up, short failure after its retry, lasting
+  refusal (FR-012's rule), or spend limit. No fixture is ever dropped: the
+  report lists each *no reply* fixture by name with its class, counts them
+  separately as "no reply" per language and step, and keeps them out of
+  the refused share, which is refused replies over replies received. For
+  each language and step the report shows the fixture total and that it
+  equals shown plus refused plus no reply. The run sends each *no reply*
+  fixture with a time-budget or short-failure class once more at the end
+  of the run; a lasting refusal or the spend limit stops the run at once
+  (komy acts in the console). A run whose report still holds any *no
+  reply* fixture is incomplete and never counts for LP-P5; it is rerun in
+  full on the same release with a fresh key. If the same fixture again
+  gets no reply, the report goes to komy with it named and the lead
+  routes it as a defect against NFR-002 or ADR-006 before launch; the
+  share refused is never computed by leaving such fixtures out. The hosted test copy and every other test copy never hold
   this key; the live planner's workspace, key and backstop are untouched
   (DEC-011, DEC-017), and the test spend is outside the Claude pot.
 - **Logs.** Unchanged: journal kept 5 days, no access log, redaction filter
@@ -439,7 +460,7 @@ flowchart TB
     W --> DB[(Platform database: existing recovery)]
     WK --> DB
   end
-  W -->|production only| AN[Anthropic API]
+  W -->|production only; VER-039 runs from a closed test copy, DEC-042| AN[Anthropic API]
   WK -->|production only| OA[OpenAI image API]
   WK -->|alerts| KM[komy]
 ```
@@ -1306,8 +1327,26 @@ ADRs:
 - Back-office labels; farmer-facing words come from the wording list.
 
 ## Questions for komy
-No question is open for this design. Pass 016 raises none: DEC-042 is
-decided (Option A) and Q-180 to Q-186 are written into v029. Q-187
+Pass 016 raised none: DEC-042 is decided (Option A) and Q-180 to Q-186
+are written into v029. Pass 017 proposes one, from review design-016's
+observation:
+
+- **PQ (proposed; class: non-blocking for design freeze, needed before
+  the real tables are approved; answer owner: komy as product-owner).
+  Broiler label at a whole week.** Your rule (Q-181) puts a profit label
+  in the week the first sale falls, counted from arrival, and never
+  earlier. If the approved tables give a typical sale at exactly 6 weeks
+  (day 42), that falls at the start of week 7, so broiler plans would say
+  "from about week 7", while the requirements' example says "from about
+  week 6" for broilers "sold at about 5 to 6 weeks". (a) Keep the rule:
+  a sale on day 42 shows week 7 (as designed, ADR-017 (13), VER-214 (7));
+  (b) count a sale on the last day of a week in that week, so day 42
+  shows week 6 (a small change to the label rule for broilers; it would
+  need a requirements wording check by the lead). Recommended (a), low
+  confidence: it follows your rule exactly and never names a start
+  before the sale; (b) matches the example's wording.
+
+No other question is open for this design. Q-187
 (risk-owner, non-blocking: whether RISK-012's likelihood still holds once
 the VER-039 report is in) stays with komy and blocks no design step.
 komy decided DEC-041 as sponsor
@@ -1554,8 +1593,32 @@ it is resolved in pass 014. No finding is disputed.
 | F-071 (low) the finding step covered only Confirms kept during the current pause | One scope everywhere: every plan whose Confirm was kept during a harm pause (this one or an earlier one) and whose step 2 has not been made, at the moment komy records the finding (v026 FR-008, reading 64 (b)). This fits v026 and changes no rule. A plan kept in pause 1 and noticed in pause 2 is marked and withdrawn, and its money goes at pause-2 end + 7 days unless reconfirmed, whatever the visits. A Confirm let through outside a pause whose step 2 failed is outside Q-174 and follows v026's rule for confirmed plans ("Notes for the lead") | ADR-007 (3a); ADR-012 (3b); "Money rules"; flows 3, 9; state diagram; failure rows; 05 RISK-226, abuse and failure rows; VER-220 (4) |
 | Observations | DEC-041 shown as decided in the header, "How the decisions and observations land", "Questions for komy", the Gate 3 note, "Readiness" and ADR-019 Context. The plain-words lines in 04 ("In plain words": the 24 to 95 range) and 05 (RISK-226: after the pause ends) are aligned. Readings 64 (a) to (f) are listed in "Questions for komy". ADR-019 (6)'s release of a rest that can never pay a retry is noted for komy beside RISK-217 | as listed |
 
-## Changes in pass 016
-Design v015 updated for requirements v029 and DEC-042, by the seven points
+## Review design-016 findings
+Each finding of review design-016 (on design v016), by number, with where
+it is resolved in pass 017. No finding is disputed.
+
+| Finding | Resolution | Where |
+| --- | --- | --- |
+| F-072 (low) the VER-039 report had no outcome for layout refusals or for fixtures with no reply | Layout refusal has its own reason; every fixture ends shown, refused (with reason) or no reply (with class), none dropped; no-reply counted and reported separately, out of the refused share; incomplete-run and rerun rule; report totals checked per language and step | ADR-004; "Deployment" Keys; 05 VER-205 |
+| Observations | Diagram label, RISK-012 "What remains", ADR-006 Links and the English allow-list fixed as wording; the broiler day-42 label put to komy as a proposed question; the closed copy's live-client mechanism and komy's key hand-over are left for the launch-readiness packet, as the review says | "Changes in pass 017"; "Questions for komy" |
+
+## Changes in pass 017
+**Pass 017 (review design-016).** Nothing else changed.
+
+| Item | Change | Where |
+| --- | --- | --- |
+| F-072 (low) layout refusals and no-reply fixtures | The check returns a reason for a reply whose layout does not parse, first in a fixed reason order; VER-039's reason list is read as not complete. The VER-039 run gives every fixture, per language and step, one outcome (shown, refused with reason, or no reply with its class: time budget used up, short failure after its retry, lasting refusal, spend limit); no-reply fixtures are named, counted separately as "no reply", kept out of the refused share and never dropped; time-budget and short-failure fixtures are sent once more at the end of the run; any fixture still without a reply makes the run incomplete, never counted for LP-P5, rerun in full with a fresh key; a fixture failing again goes to komy by name and the lead routes it as a defect against NFR-002 or ADR-006. The report shows, per language and step, the fixture total equal to shown plus refused plus no reply, which VER-205 inspects | ADR-004 Decision; "Deployment" Keys; 05 VER-205 |
+| Observation: deployment diagram | The Anthropic arrow reads "production only; VER-039 runs from a closed test copy, DEC-042" | "Deployment" diagram |
+| Observation: RISK-012 "What remains" | Names the larger v029 remainder: a higher share of good replies withheld than the fixed set shows, no pass mark, measured by VER-039 and judged by komy (Q-187), beside RISK-205 | 05 RISK-012 row |
+| Observation: ADR-006 Links | RISK-208 and VER-039 added | ADR-006 |
+| Observation: English allow-list | Whether "once" and "at once" state an amount or join the allow-list is decided in the allow-list review; the NFR-006 set then holds an English case of that decision | ADR-004 (3a) |
+| Observation: broiler label at day 42 | Not edited; put to komy as a question ("Questions for komy") | ADR-017 (13), VER-214 (7) unchanged |
+
+The RISK-012 row in `05` is a design treatment row; the requirement node
+RISK-012 is unchanged. No RISK node's wording changed in pass 017;
+RISK-208 keeps its pass-016 wording, still awaiting komy's acceptance.
+
+**Pass 016.** Design v015 updated for requirements v029 and DEC-042, by the seven points
 of `03-options.md`, "Gate 3 check against requirements v029". Nothing
 else changed; historical notes about v026 and earlier passes stay as
 written.

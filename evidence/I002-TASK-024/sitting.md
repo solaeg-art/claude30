@@ -71,3 +71,9 @@ Made-up data only. No password, key, token value, env value or address is record
 - **K27:** sha256 12c50a3039412397bc44ad2e47764da1ac2f1e220866307020dcec76fd0327a0, 144 lines (matches).
 - **K28 (AC2, term "anthropic"):** window @1797092304 (16:18:24Z) .. @1797095904 (17:18:24Z), db=nakuru-test-db-1; db new-window ERROR/WARNING/STATEMENT/DETAIL lines: 0/0/0/0; journal (all), worker, web, db, caddy: 0 matches each; before-window 0, inside-window 0, undated 0; `RESULT: ZERO MATCHES IN WINDOW; OTHER LINES REPORTED`.
 - **K29 (AC3, 9 markers, 2 made-up tokens, 3 answers):** same window; db new-window 0/0/0/0; journal (all), worker, web, db, caddy 0 matches each; before 0, inside 0, undated 0; `RESULT: ZERO MATCHES IN WINDOW; OTHER LINES REPORTED`. No UNDATED MATCH, so K29b was not needed. (Screenshot showed the console page address bar again; not recorded.)
+- **K30:** search program removed (komy ran it; no output expected; to be confirmed with `ls`).
+- **K31:** default and planner both: user= nakuru_web, log_min_messages= log, log_min_error_statement= panic, log_error_verbosity= terse.
+
+## Part 9 — end state
+
+- **K32:** the screenshot shows **12** plans (komy's message said 11). Expected 11 (komy 10 + lead 1); the one extra is checked against the planner page counts at B11 (a visitor or one more submit).

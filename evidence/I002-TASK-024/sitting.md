@@ -18,3 +18,4 @@ Made-up data only. No password, key, token value, env value or address is record
 - **K8 (sitting start):** 2026-12-12T16:18:24Z, epoch 1797092304.
 - **L3 (lead):** lead program sha256 238e61b08f1e28181233a9e101a28a04563325e73d2f479122cc5e46000ce53e, 253 lines (matches).
 - **L4 (lead):** `old form en 200 budget_band field: True` / `old plan submit 200 plan shown=True token-hash12 44ed27f9874d` / `old link page 200 alive=True` / `BEFORE PASS`.
+- **K9:** 28 plans of the old shape on the planner database (the lead's made-up old plan included).

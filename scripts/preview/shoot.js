@@ -14,6 +14,7 @@ const FARMS = [
   { name: 'land-short', answers: { unit: 'metres', length: '20', width: '10', budget: '2000000', county: 'Nakuru', types: ['layers'], layers: '300', flock_start_layers: 'day_old_chicks' } },
   { name: 'far-too-small', answers: { unit: 'metres', length: '12', width: '8', budget: '2000000', county: 'Nakuru', types: ['layers'], layers: '300', flock_start_layers: 'day_old_chicks' } },
   { name: 'money-short', answers: { unit: 'metres', length: '40', width: '25', budget: '15000', county: 'Nakuru', types: ['layers'], layers: '200', flock_start_layers: 'day_old_chicks' } },
+  { name: 'land-and-money-short', answers: { unit: 'metres', length: '12', width: '8', budget: '15000', county: 'Nakuru', types: ['layers'], layers: '300', flock_start_layers: 'day_old_chicks' } },
   { name: 'mix-layers-kienyeji', answers: { unit: 'metres', length: '50', width: '30', budget: '3000000', county: 'Nakuru', types: ['layers', 'kienyeji'], layers: '200', kienyeji: '100', flock_start_layers: 'day_old_chicks', flock_start_kienyeji: 'day_old_chicks' } },
   { name: 'refused-empty', answers: {} },
 ];

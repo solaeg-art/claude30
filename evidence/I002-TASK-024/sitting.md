@@ -92,3 +92,12 @@ Made-up data only. No password, key, token value, env value or address is record
 The hosted test copy moved from 1756d3c to 5407f99 (TASK-023's merge) in one guided sitting, 16:18:24Z to 17:27:24Z on 2026-12-12, komy at the console and tablet, the lead never connected to the droplet. Safety copy taken and proved readable before the deploy. All 28 old-shape plans deleted; the two retired limits tables dropped; the planner left ON. No AI-service name and none of the made-up markers, tokens or answers in any log over the whole sitting; no AI key; the stand-in answered every plan. komy read the step 1 pages in English and Swahili (fits, mixed cut plan, far too small, money short, water none) and judged them as intended, the "not enough" box first and reading as "don't build". Deviations, all recorded above and none a defect: B3 used day-old chicks; B5 left Broilers unticked (B6 showed the mixed cut plan); B10 needed three tries (two look-alike "Hakuna" lists); one komy submit was refused; two plans were made between K17 and B1 (in the baseline); K26 was pasted in four parts.
 
 **I-001:** the 2026-12-11 day-0 run is void. The deploy ended at **2026-12-12T16:26:51Z (epoch 1797092811)**; I-001's new day 0 falls after this. The copy is not to be changed after this sitting.
+
+## Clarifications after the tester's check (lead, 2026-12-12)
+
+- B10 attempt 2 did show a plan page (setup 153,200 in komy's screenshot), so it is not the refused submit. The one refused komy submit (Refused +1 beyond the lead's 3) is not tied to a box: komy did not report a refusal page, so it was most likely a form sent with an answer missing and corrected before a later box. It is counted and accepted as the guide expects; it is not a failure.
+- K32 reconciled: komy's ten form submits gave 9 plans and 1 refusal; plus the lead's 1 valid plan = 10 new plans, matching Asked for +10; plus 2 plans made after K17 and before B1 = 12 rows.
+- The mixed (two-type) fixture was read in Swahili only (B6); in English, B5 was layers only, a single-type cut plan. Both cut plans were judged as intended.
+- B11's numbers come from komy's screenshot (14 and 7); komy's typed "16 and 6" was a misreading.
+- K16's "(2 rows)" is the table listing's footer (two tables), not plans.
+- K20: caddy showed "Up 4 days", so update.sh left caddy running rather than recreating it (no effect on any AC).

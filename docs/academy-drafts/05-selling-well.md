@@ -1,6 +1,6 @@
 # Selling well: find buyers first and plan for December
 
-> Status: DRAFT for komy's review. Not published.
+> Status: APPROVED by komy 2026-12-12 (English). Not published yet: the Swahili needs a Kenyan Swahili reviewer first.
 > Topics 26, 30 and 2 of 30 (finding buyers, seasons and festive demand, market check). Not CARE or CARE-S topics. No buyer, broker, supplier or shop is named.
 
 ## English

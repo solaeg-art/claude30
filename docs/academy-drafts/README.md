@@ -18,15 +18,17 @@ None of the five is a CARE or CARE-S topic. Health appears only as "ask your vet
 
 ## Review checklist for komy
 
+**komy's decision, 2026-12-12 (lead conversation): "approve all five".** The English text is approved as drafted. Before publishing, the Swahili versions still need a Kenyan Swahili speaker who knows farming (last checklist item), and the facts listed under "Facts we are not sure of" stay as stated there.
+
 For each article, please mark one: **Approve** / **Change** (say what) / **Reject**.
 
 | # | Article | Approve | Change | Reject | Notes |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Choosing your chickens | [ ] | [ ] | [ ] | |
-| 2 | Simple deep-litter house | [ ] | [ ] | [ ] | |
-| 3 | Brooding the first weeks | [ ] | [ ] | [ ] | |
-| 4 | Records and batch costing | [ ] | [ ] | [ ] | |
-| 5 | Selling well | [ ] | [ ] | [ ] | |
+| 1 | Choosing your chickens | [x] | [ ] | [ ] | approved by komy 2026-12-12 |
+| 2 | Simple deep-litter house | [x] | [ ] | [ ] | approved by komy 2026-12-12 |
+| 3 | Brooding the first weeks | [x] | [ ] | [ ] | approved by komy 2026-12-12 |
+| 4 | Records and batch costing | [x] | [ ] | [ ] | approved by komy 2026-12-12 |
+| 5 | Selling well | [x] | [ ] | [ ] | approved by komy 2026-12-12 |
 
 Things to check in every article before approving:
 

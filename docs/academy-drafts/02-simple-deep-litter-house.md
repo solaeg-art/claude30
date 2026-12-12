@@ -1,6 +1,6 @@
 # Building a simple deep-litter chicken house
 
-> Status: DRAFT for komy's review. Not published.
+> Status: APPROVED by komy 2026-12-12 (English). Not published yet: the Swahili needs a Kenyan Swahili reviewer first.
 > Topic 9 of 30 (with parts of topic 10, space per bird). Not a CARE or CARE-S topic.
 
 ## English

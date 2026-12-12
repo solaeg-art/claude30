@@ -1,6 +1,6 @@
 # Brooding: keeping chicks alive in the first weeks
 
-> Status: DRAFT for komy's review. Not published.
+> Status: APPROVED by komy 2026-12-12 (English). Not published yet: the Swahili needs a Kenyan Swahili reviewer first.
 > Topic 8 of 30. Not a CARE or CARE-S topic. Health is mentioned only to send the farmer to a vet or livestock officer.
 
 ## English

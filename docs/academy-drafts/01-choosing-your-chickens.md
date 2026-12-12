@@ -1,6 +1,6 @@
 # Broilers, layers or improved kienyeji: which chickens should I start with?
 
-> Status: DRAFT for komy's review. Not published.
+> Status: APPROVED by komy 2026-12-12 (English). Not published yet: the Swahili needs a Kenyan Swahili reviewer first.
 > Topic 1 of 30 in the academy list. Not a CARE or CARE-S topic.
 
 ## English

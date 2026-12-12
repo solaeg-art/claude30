@@ -1,6 +1,6 @@
 # Keeping simple records and costing a batch
 
-> Status: DRAFT for komy's review. Not published.
+> Status: APPROVED by komy 2026-12-12 (English). Not published yet: the Swahili needs a Kenyan Swahili reviewer first.
 > Topics 24, 25 and 3 of 30 (daily records, feed per kg or per tray, start-up costs), with part of topic 28 (honest profit). Not CARE or CARE-S topics.
 
 ## English

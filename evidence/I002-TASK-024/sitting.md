@@ -14,3 +14,4 @@ Made-up data only. No password, key, token value, env value or address is record
 - **K4:** "no AI or picture key name".
 - **K5:** switch on: True; client LIVE: False (stand-in); ai credential set: False; admins: 0 (plus the shell's "69 objects imported automatically" banner).
 - **K6:** db container id cf9011434b0bb507166a8c6a48deb2c434618d57b27e35558d456232d2ad3777 (must be the same at K21).
+- **K7 (before):** caddy:2 4851e54a46b2; postgres:16 3950ad7c3148; nakuru-platform:local dfa4fa5c1911 (web and worker, created 2 days ago).

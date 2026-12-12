@@ -64,3 +64,8 @@ Made-up data only. No password, key, token value, env value or address is record
 ## Part 7 — AC3 markers (lead)
 
 - **L6:** window 2026-12-12T17:18:17Z (1797095897) to 17:18:24Z (1797095904). Marker fingerprints M1 02b7cdc68748, M2 62c73ec6af28, M3 4d6249239487, M4 120aca652a57, M5 1c33eb91c818, M6 daf9c9d85fc1, M7 a308d371d22c, M8 efba6674ab5b, M9 e77f27b4bb87, old link 44ed27f9874d, valid-en e0762038db91. All 14 checks 200 PASS: refuse-1 en (2 lines), refuse-2 sw (2), refuse-3 en (3), mistyped link en and sw, unmatched path, open and help with a non-plan token, deleted old link en and sw, valid en (plan shown), valid link page, open, help. `summary refused=3 valid=1 passed=all`. RUN_WINDOW_END=1797095904.
+
+## Part 8 — log search
+
+- **K26:** the one-block paste did not arrive (the file did not exist at K27); the lead split the same program into four paste parts (k26-part1..4.txt, together byte-identical to i002_t024_search.py) and komy pasted them in order.
+- **K27:** sha256 12c50a3039412397bc44ad2e47764da1ac2f1e220866307020dcec76fd0327a0, 144 lines (matches).

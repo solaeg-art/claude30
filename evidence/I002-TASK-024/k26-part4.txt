@@ -1,0 +1,38 @@
+cat >> /root/t024-search.py <<'PY'
+for pattern in ("/var/log/syslog*", "/var/log/kern.log*",
+                "/var/log/ufw.log*", "/var/log/messages*"):
+    text_files.extend(path for path in glob.glob(pattern) if os.path.isfile(path))
+others = []
+for base, dirs, files in os.walk("/var/log"):
+    if base == "/var/log/journal" or base.startswith("/var/log/journal/"):
+        dirs[:] = []
+        continue
+    for name in files:
+        if any(name == log or name.startswith(log + ".") for log in logs):
+            continue
+        others.append(os.path.join(base, name))
+before = inside = undated = 0
+for path in sorted(set(text_files) | set(others)):
+    for line in lines_of(path):
+        if not any(term in line for term in terms):
+            continue
+        moment = ts_of(line)
+        fingerprints = hits_of(line)
+        if moment is None:
+            undated += 1
+            print("UNDATED MATCH", path, "length", len(line.rstrip("\n")),
+                  "terms", fingerprints)
+        elif start <= moment <= end:
+            inside += 1
+            print("MATCH INSIDE WINDOW", path, "timestamp", iso(moment),
+                  "terms", fingerprints)
+        else:
+            before += 1
+            print("BEFORE WINDOW", path, "timestamp", iso(moment),
+                  "terms", fingerprints)
+print("before-window lines: %d" % before)
+print("inside-window lines: %d" % inside)
+print("undated lines: %d" % undated)
+print("RESULT:", "STOP" if (bad or inside or undated or db_bad)
+      else "ZERO MATCHES IN WINDOW; OTHER LINES REPORTED")
+PY

@@ -1,0 +1,38 @@
+# komy's standing approval, 2026-12-12 (I-002 SLICE-009, TASK-020 to TASK-023)
+
+Given by komy, the owner, in the lead conversation on 2026-12-12, in answer to four
+questions. It applies to the building team's work on TASK-020 to TASK-023 only.
+
+1. **Approvals and merges.** The lead may approve each task spec, use Claude senior-dev as
+   the implementer, and merge each task into main in kenya-poultry once the independent
+   reviewer, the tester and CI at the task head all pass. Each such step is recorded in its
+   task file as "approved under komy's standing approval of 2026-12-12".
+2. **Reading of wording (changes Q-177's "before each merge" for these tasks).** Every new
+   or changed English draft and Swahili line from TASK-020 to TASK-023 is collected into one
+   reading table. komy reads it in one sitting at the end, before the hosted test copy is
+   updated (TASK-024). Tasks may merge before that reading. Nothing reaches the hosted copy
+   or any farmer until komy has read and any line he marks wrong is fixed and re-read.
+3. **Open points.** Where the approved requirements do not settle a question, the lead
+   chooses the option that best follows the honest-advice rules, records it, and lists every
+   such choice for komy at the end to confirm or change. A conflict with pinned approved
+   wording or a requirement is not an open point: the requirement is followed and the
+   conflict is listed for komy.
+4. **Proceed.** The lead works through to the end and reports once everything is ready.
+   Step 1 not listing the houses: if no later task covers it, it goes on the end list.
+
+Unchanged: the hosted test copy is updated only at the TASK-024 guided sitting, with komy
+at the console; the lead never holds the droplet's login address or password; made-up data
+only; review loops at most 2 and test-fix loops at most 2 per task (a task still failing
+after that is stopped and reported, not merged).
+
+## End-of-step list (filled as work goes on)
+
+Open points decided by the lead and items for komy to confirm or change:
+
+- TASK-019 carried: the budget shows as "KES 2,000,000" and "KES 2000000" on one page.
+- TASK-020: the setup-loss line "You could lose money..." shows in two places, as FR-020
+  and VER-032 require (komy: keep both for now).
+- TASK-020: no month on the top line's money range; the same range's month shows in the
+  budget check (lead's reading of FR-020).
+- Step 1 does not list the houses and other places yet (to be checked against later tasks).
+- The money count's English lines have no Swahili yet (before launch).

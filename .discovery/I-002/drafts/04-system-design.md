@@ -1,7 +1,11 @@
 # System design
 
-> Author: system designer. **Gate 4 for the reworked planner**, pass 015:
-> a one-item Gate 4 reopen by komy after readiness review readiness-030
+> Author: system designer. **Gate 4 for the reworked planner**, pass 016:
+> design v015 updated for approved requirements v029 and DEC-042 (decided
+> by komy as data-owner on 2026-12-12, Option A), applying exactly the
+> seven points of `03-options.md`, "Gate 3 check against requirements
+> v029"; nothing else changed. What changed and where is in "Changes in
+> pass 016" below. Pass 015 was a one-item Gate 4 reopen by komy after readiness review readiness-030
 > F-097: only the `"<svg" in opened` assertion of
 > `tests/test_planner_link.py` (line 200 at base 1756d3c) may change, since
 > the new step 1 page has no drawing; every other kept privacy test stays
@@ -26,10 +30,12 @@
 > Each finding's resolution is in "Review design-013 findings" near the
 > end; design-010's to design-012's are kept above it.
 >
-> **Inputs.** Approved requirements v026
-> (sha256:18ebe37a26c54b3a94bb2d859ed63db6f924f6ca21620acf99e66bd90a15478c,
-> `baselines/requirements/v026/`, approved by komy; v022 word for word
-> outside the reopened items: Q-165 (a), Q-169 to Q-174); review requirements-021 (PASS)
+> **Inputs.** Approved requirements v029
+> (sha256:8eea7fa145243e8878a57036c83ae48b3603c72113fb0eb796d5694b79ce664f,
+> `baselines/requirements/v029/`, approved by komy as product-owner on
+> 2026-12-12; v026 word for word outside the fifteenth to seventeenth
+> passes: Q-180 to Q-186, F-089, VER-039 new; v026 was v022 word for word
+> outside Q-165 (a), Q-169 to Q-174); review requirements-021 (PASS)
 > and its Gate 4 observations; requirements readings (56) to (63) on the
 > reopen; evidence SRC-001 to SRC-066 (SRC-065: picture-company facts;
 > SRC-066: SPIKE-009 pictures). Decided records that govern this design:
@@ -43,8 +49,10 @@
 > rest), DEC-037 (tables as files with a chat refresh), DEC-031 (plain form
 > checks), DEC-032 (the background worker makes pictures), DEC-033 (the
 > planner writes every number), DEC-038 (one shared picture-company status
-> record) and DEC-039 (no backup picture company, Option A, decided by komy
-> on 2026-12-11). DEC-035, DEC-036, DEC-037 and DEC-038 are word-for-word
+> record), DEC-039 (no backup picture company, Option A, decided by komy
+> on 2026-12-11) and DEC-042 (the VER-039 run: a closed test copy with a
+> separate test workspace and key given per run and removed afterwards,
+> Option A, decided by komy as data-owner on 2026-12-12, Record 2). DEC-035, DEC-036, DEC-037 and DEC-038 are word-for-word
 > reissues, with only the launch-condition labels removed from `Links:`, of
 > records komy decided on 2026-12-11. The earlier tables-sign-off record and
 > the separate-validator decision of 2026-12-10 are superseded (their
@@ -52,11 +60,15 @@
 > superseded records are not cited by id, because the design bundle
 > snapshots every record it cites. komy's answers Q-164 to Q-167 are used
 > as recorded in MANIFEST.md; Q-165 (a) and Q-169 to Q-174 as written into
-> requirements v026. The Gate 3 check found no decided record made wrong,
+> requirements v026, and Q-180 to Q-186 as written into v029. The Gate 3
+> check against v026 found no decided record made wrong,
 > but the picture budget's sizing rested on the removed rule, so komy
 > re-decided it as Option C; DEC-041, the record with its text corrected
 > for v026, is decided (`03-options.md`, "Gate 3 check against
-> requirements v026").
+> requirements v026"). The Gate 3 check against v029 found no decided
+> record made wrong and one new choice, the VER-039 run's copy and key,
+> decided as DEC-042 (`03-options.md`, "Gate 3 check against requirements
+> v029").
 > This design fills no human decision.
 >
 > **Repository.** The execution repository read with `git show` and `git
@@ -167,6 +179,17 @@ Each risk the design adds is listed in
 left. The picture-pot risk this design added last time (RISK-225, a pause
 of about a month) is gone: your 7-day rule removed its cause.
 
+What changed in this pass, for your v029 answers and DEC-042: the text
+check now refuses any number in Claude's words, "first", "kwanza", "first
+aid" and "eleventh-hour" included, while "mara moja" still passes, and
+Claude is told not to use such words at all; a profit label names the
+month the first sales fall in (kienyeji month 6); the "not enough" money
+range shows its month in the budget check on step 1 and beside the range
+on step 2; and before launch the building team runs the real Claude test
+on a closed copy no stranger can reach, with a test key you create and
+delete each time, and gives you the report. Because RISK-208's treatment
+now also covers that test key, you would need to accept RISK-208 again.
+
 ## How the decisions and observations land
 | Input | Where it lands |
 | --- | --- |
@@ -194,6 +217,12 @@ of about a month) is gone: your 7-day rule removed its cause.
 | Observation: case-order failure path | ADR-017 (10); flow 2; VER-215 |
 | Observation: the broiler setup-dipped check is a rule check, not a full fixture | ADR-017 (11); VER-214 |
 | Earlier observations: VER-028's deadline check timing and owner; LP-P10's minimum farmers and languages | VER-217; Q-166; "Operational ownership" |
+| Requirements v029: Q-180, Q-184, Q-185 no number of any kind outside a slot; ordinals refused in any sense, "eleventh-hour" refused, "mara moja" allowed; NFR-006 set rebuilt | ADR-004 (3), (3a) and the NFR-006 set; ADR-023 (2) and ADR-006 (instructions avoid ordinals); VER-023 |
+| Requirements v029: Q-181 a profit label names the month in which the typical first sales fall | ADR-017 (13); VER-214 (7) |
+| Requirements v029: Q-182, Q-183, F-089 the "not enough" top line's money month and flag (step 1 in the budget check, step 2 beside the range, shown and printed) | ADR-023 (1), (5) |
+| Requirements v029: Q-182 step 1 timing includes cut-plan submits | NFR-002 trace row; "Observability" (plan time); SPIKE-011 |
+| Requirements v029: Q-186 VER-039 real Claude replies for the made-up fixtures checked before launch | DEC-042; "Deployment" (Keys); TB-5; "Capacity"; "Rollout" step 6; ADR-006; 05 VER-205, RISK-208, retention row |
+| DEC-042 (decided, Option A) closed test copy, separate test workspace and key per run, removed afterwards | "Deployment" (Keys); ADR-006; VER-205; RISK-208 |
 
 ## Requirement trace
 Every approved requirement and requirement-stage risk, with the design
@@ -220,7 +249,7 @@ design-stage checks in `05-data-and-risk.md`.
 | BR-015 build from our drawing; pictures illustration only | Drawing says "build from this"; picture line under every picture | ADR-011, ADR-020 | VER-034, VER-035 |
 | FR-001 form | New form: free length, width, budget; types and numbers; per-type flock start | ADR-016, ADR-018 | VER-001 |
 | FR-002 step 1 | Flow 2 | ADR-017, ADR-023, ADR-024 | VER-002 |
-| FR-003 AI text checked | The check with slots, number reader, word and phrase lists | ADR-004, ADR-023 | VER-003, VER-023 |
+| FR-003 AI text checked | The check with slots, number reader (ordinals in any sense refused, Q-184, Q-185), reviewed allow-list ("mara moja"), word and phrase lists; instructions ask for no ordinals | ADR-004, ADR-023, ADR-006 | VER-003, VER-023, VER-039 |
 | FR-004 private link and visits | Light page; "Open my plan" and "Confirm" move the clock; picture fetches do not | ADR-005 | VER-004, VER-012 |
 | FR-005 step 2 | Flow 4 | ADR-017, ADR-023, ADR-011, ADR-020 | VER-005 |
 | FR-006 deletion | Hourly sweep deletes plans with their pictures; releases both set-asides | ADR-002, ADR-007, ADR-019 | VER-006, VER-019 |
@@ -236,8 +265,8 @@ design-stage checks in `05-data-and-risk.md`.
 | FR-016 four extra answers | Table rows per answer and type | ADR-024 | VER-027 |
 | FR-017 table versions with komy's record | Per-value source record and approval; startup refusal | ADR-003 | VER-016, VER-029 |
 | FR-018 daily limits | Unchanged | ADR-013 | VER-030, VER-203 |
-| FR-019 far too small | Case 3 of how-much-fits; top line and the two fixed lines | ADR-024, ADR-023, ADR-011 | VER-031 |
-| FR-020 dated money ranges, old flag, no-figure line | Count carries the oldest month per figure; flag computed at view time | ADR-017, ADR-023 | VER-032 |
+| FR-019 far too small | Case 3 of how-much-fits; top line and the two fixed lines; the top line's money month on step 1 through the budget check, on step 2 "Last checked in [month]" and the flag beside it, shown and printed (Q-182, Q-183) | ADR-024, ADR-023, ADR-011 | VER-031 |
+| FR-020 dated money ranges, old flag, no-figure line | Count carries the oldest month per figure; flag computed at view time; the step 1 top-line range carries neither, both shown once with the same range in the budget check (F-089) | ADR-017, ADR-023 | VER-032 |
 | FR-021 rent, lease, build | Three ways from the same count | ADR-017 | VER-033 |
 | FR-022 our drawing | Site plan and 3D-style views | ADR-011 | VER-034 |
 | FR-023 up to 3 pictures | Worker picture job; retries at counted visits; stop handling (refused admissions fail at once); late confirmer with no room never gets pictures | ADR-020, ADR-021, ADR-019 | VER-035, VER-037 |
@@ -245,16 +274,16 @@ design-stage checks in `05-data-and-risk.md`.
 | FR-025 picture budget pause | Picture pot; 7-day release, pause press and held result as for the Claude pot; late confirmation judged once; shared pause message; pot state and refilling signalled on komy's page | ADR-019, ADR-007 | VER-037, VER-220 |
 | FR-026 hosted test copy sends nothing real | Test copies hold no picture key; stand-in only off production, never in production | ADR-022, ADR-021 | VER-038, VER-217 |
 | NFR-001 light pages | Server pages without script; drawing as inline SVG; pictures compressed | ADR-011, ADR-020 | VER-010 |
-| NFR-002 result time | 90-second Claude budget; pictures in parallel in the worker; the Confirm request waits up to 110 seconds after the press for its pictures; measured as pages sent with all pictures | ADR-006, ADR-020 | VER-011, VER-216 |
+| NFR-002 result time | 90-second Claude budget; pictures in parallel in the worker; the Confirm request waits up to 110 seconds after the press for its pictures; measured as pages sent with all pictures; step 1 timing includes cut-plan submits (Q-182) | ADR-006, ADR-020 | VER-011, VER-216 |
 | NFR-003 deletion on time | Hourly sweep in every switch state | ADR-002, ADR-014 | VER-006 |
 | NFR-004 links not guessable | 256-bit token, hash stored; picture keys 128-bit, hash stored | ADR-005 | VER-012 |
 | NFR-005 Claude spend within the cap | Claude pot with the 7-day release | ADR-007 | VER-008, VER-220 |
-| NFR-006 check accuracy | Fixed test set in the build | ADR-004 | VER-023 |
+| NFR-006 check accuracy | Fixed test set in the build, rebuilt for v029; before launch, the refused share of real Claude replies for the made-up fixtures on a closed test copy (DEC-042) | ADR-004 | VER-023, VER-039 |
 | NFR-007 picture spend within the budget | Picture pot | ADR-019 | VER-037, VER-220 |
 | CON-001 platform unchanged | Shared-file edits listed in "Order of edits to shared files"; planner tests changed only as packets name them | ADR-015, ADR-018 | VER-013, VER-211, VER-219 |
 | CON-002 no banned integrations | Fixed cost lines pass the build checks; no new dependency | ADR-004, ADR-022 | VER-013 |
 | CON-003 Claude plus one picture company | Two clients only; the picture client calls one configured company | ADR-006, ADR-022 | VER-007, VER-036 |
-| CON-004 made-up data outside production | Test copies use both stand-ins | ADR-006, ADR-022 | VER-014, VER-205 |
+| CON-004 made-up data outside production | Test copies use both stand-ins; the VER-039 run sends only the made-up fixtures from a closed test copy with a per-run test key (DEC-042) | ADR-006, ADR-022 | VER-014, VER-205 |
 | CON-005 no reference reproduced | Drawing from numbers; fixed picture instructions written by us | ADR-011, ADR-022 | VER-015 |
 | CON-006 no charge | No payment path | ADR-001 | VER-013 |
 | CON-007 KES; metres or feet | Form and every figure | ADR-016, ADR-011 | VER-001, VER-032 |
@@ -353,7 +382,26 @@ the schema owner (existing step).
   startup refuses the stand-in switch there, and production with no OpenAI
   key makes no pictures at all (gate *no key*, ADR-021 (4)). Spike runs
   with made-up fixtures use a spike key on a spike copy, removed afterwards
-  (VER-205).
+  (VER-205). **The VER-039 run (DEC-042 Option A)** follows the same
+  pattern: the building team starts a closed test copy that no stranger
+  can reach (no public address), from the release image under test,
+  holding only the VER-002 and VER-005 fixture files; komy creates a key
+  in a separate test workspace of his Anthropic organization (spend limit
+  about USD 20, standard keeping, the same model as the release) from his
+  tablet and hands it to that copy as a hidden setting, never through chat,
+  a file or a log; the run sends each fixture, in English and Swahili, for
+  step 1 and step 2, through the release's own request builder,
+  instructions, slot list and check (ADR-006, ADR-004), and writes the
+  report VER-039 names (release fingerprint and model; per language and
+  step the number of replies, the share refused and each refusal's
+  reason); no refused reply is shown as a plan; the report and the run's
+  output hold no key. komy deletes the key in the console after each run
+  and its removal is recorded (VER-205); a rerun gets a fresh key. If a
+  run reaches the test workspace's spend limit, its requests return an
+  error and the run is reported incomplete; a partial report never counts
+  for LP-P5. The hosted test copy and every other test copy never hold
+  this key; the live planner's workspace, key and backstop are untouched
+  (DEC-011, DEC-017), and the test spend is outside the Claude pot.
 - **Logs.** Unchanged: journal kept 5 days, no access log, redaction filter
   on Django's request and security loggers in every switch state; picture
   addresses always answer 200; the OpenAI call logs only error class,
@@ -405,7 +453,7 @@ flowchart TB
 | TB-2p Internet to picture address | Anyone holding a picture key (only pages behind the token show it) | 128-bit random picture key, hash stored | Always 200 (picture or a fixed placeholder); `Content-Type` fixed by the stored format; `nosniff`; private caching; deleted with the plan |
 | TB-3 Signed-in session to planner | Signed-in party | Session present, never read | Planner code never reads user, session or role (ADR-001) |
 | TB-4 komy to komy's planner page | komy | Back-office sign-in, second factor, komy check | Every action a POST under the platform's form protection; counts and totals only |
-| TB-5 Platform to Anthropic | Web process | Workspace key, production only | Allowed fields only (FR-007); lasting refusals alert |
+| TB-5 Platform to Anthropic | Web process; for VER-039 only, the run on the closed test copy (DEC-042) | Workspace key, production only; the VER-039 test-workspace key, per run, removed afterwards | Allowed fields only (FR-007); lasting refusals alert; the VER-039 run sends only the made-up fixture files |
 | TB-6 Claude's reply to the screen | Untrusted text | none | Layout parse, slot fill, number reader, word and phrase lists; escaped; failing text never shown |
 | TB-10 Worker to OpenAI | Worker picture loop | OpenAI key with image rights, production only | Allowed fields only (FR-024); status-record gate before every request; pot check; no `user` field; TLS |
 | TB-11 OpenAI's picture to the screen | Untrusted image bytes | none | Accepted only if its first bytes match the requested image format and its size is within 2 MB; stored and served as that image type with `nosniff`; never shown as HTML; the illustration-only line beside it |
@@ -931,7 +979,7 @@ to (c): they have their own alerts above.
 | Sweep runs (deleted, cleared, released) | NFR-003, FR-006 | building team; komy | Heartbeat after 3 hours |
 | Picture size histogram, no plan id | NFR-001 | building team | None; reviewed against 300 KB |
 | NFR-002 picture measure: for each first step 2 page after a Confirm press, the time from press to page sent and whether all its pictures were on it (any picture being made or failed is a miss); plans marked "no pictures" left out; no plan id | NFR-002 | building team | None; reviewed against 95 per cent within 120 s |
-| Plan time (submit to page) histogram | NFR-002 | building team | None |
+| Plan time (submit to page) histogram, step 1 submits cut to the birds that fit included (Q-182) | NFR-002 | building team | None |
 | NFR-006 set result | NFR-006 | risk-owner | Fails the build |
 | Journal oldest-entry age | BR-005 | komy | I-001's daily job |
 
@@ -959,6 +1007,15 @@ baseline (A-002). Upper bound from FR-018: 60 new step 1 plans a day, about
   at the estimate would need about 1,800 confirmed plans in a month (about
   KES 16,200), so it is unlikely before SPIKE-011 changes the figures; at
   the target, under KES 300 is held.
+- **VER-039 test cost (DEC-042, designer estimate).** At the most-costs
+  above (KES 5 a step 1 request, KES 9 a step 2 request), a few dozen
+  fixtures in two languages make one full run at most about KES 1,200;
+  perhaps five runs before launch, under about KES 6,000 in total (the
+  tester's fixture list and SPIKE-011 replace the estimate). It is on
+  komy's Anthropic bill in the separate test workspace, stopped by that
+  workspace's spend limit of about USD 20 (about KES 2,600 at KES 130),
+  and is not counted in the Claude pot, which lives in production and
+  counts live use.
 - **Picture cost (SRC-066).** gpt-image-2, medium, 1536 by 1024: 1,372
   image output tokens and about 150 input tokens per picture, about USD
   0.041 at USD 30 per million output tokens (SRC-066; SRC-065 Q2 also
@@ -998,7 +1055,9 @@ baseline (A-002). Upper bound from FR-018: 60 new step 1 plans a day, about
   KES 1,000 (50 starts). Worst picture month: KES 10,000; OpenAI's project
   usage limit (the backstop) is set at about KES 12,500 at komy's rate.
 - **Time (NFR-002).** Step 1 and step 2 texts: 90-second budget each,
-  95 per cent within 60 seconds to be confirmed by SPIKE-011. Pictures:
+  95 per cent within 60 seconds to be confirmed by SPIKE-011; the timed
+  step 1 submits include submits cut to the birds that fit (Q-182), which
+  add only in-process arithmetic before the same single request. Pictures:
   the loop picks up within 3 seconds; a plan's 3 pictures run at once,
   about 33 seconds each (SRC-066; up to 78 s at high quality, not used),
   so all three are usually stored about 40 seconds after confirm, about
@@ -1051,7 +1110,13 @@ stand-ins, production switch off (DEC-016).
 6. **Launch readiness:** real tables with source records and approval,
    the wording list, translator and lawyer texts, the NFR-006 set, the
    production host (SPIKE-006), LP-P10 read-through material, OpenAI and
-   Anthropic accounts and backstops.
+   Anthropic accounts and backstops; then **the VER-039 run** on a closed
+   test copy with a per-run test key (DEC-042 Option A, "Deployment"
+   Keys), once the check, its allow-list, the AI instructions and the slot
+   list are those of the launch release, and again after any later
+   pre-launch change to them; komy creates and deletes the key each time
+   (VER-205), reads the report and records, dated, that he has seen it
+   (LP-P5, recorded under VER-028).
 Launch: after VER-028 records LP-P3 to LP-P10, komy turns the switch on;
 production records the launch time in both databases, which starts the
 picture deadline. Within 7 days of launch, a small release copies the
@@ -1204,7 +1269,7 @@ conversion re-approved as a new version.
 | Spike | Question (falsifiable) | When | Governs | If it fails |
 | --- | --- | --- | --- | --- |
 | SPIKE-010 | Can the planner draw a labelled 3D-style house view in SVG from overall sizes, under 300 KB, with no overlapping labels at 360 pixels, for the smallest and largest house, and does komy find it appealing enough? (2 days) | Before slice 3 | ADR-011 | Simplify the view (fewer labels, a callout list); if komy still finds it not good enough, back to DEC-024 |
-| SPIKE-011 | Does a step 2 reply in the slot layout finish within 90 seconds in 95 of 100 made-up runs, and what does it cost at most? (1 day, real Claude, made-up inputs, spike key) | Before slice 2's money settings are fixed; needs komy's Anthropic organization | ADR-006, ADR-007, "Capacity" | Split step 2's explanations into two requests within the same budget, or raise the timeout with SPIKE-004's limits; most-costs change |
+| SPIKE-011 | Does a step 2 reply in the slot layout finish within 90 seconds in 95 of 100 made-up runs, and what does it cost at most? It also times step 1, its step 1 runs including submits cut to the birds that fit (NFR-002, Q-182). (1 day, real Claude, made-up inputs, spike key) | Before slice 2's money settings are fixed; needs komy's Anthropic organization | ADR-006, ADR-007, "Capacity" | Split step 2's explanations into two requests within the same budget, or raise the timeout with SPIKE-004's limits; most-costs change |
 | SPIKE-012 | With 5 made-up fixtures (each type, a mix, a large flock), in English and Swahili: does gpt-image-2 medium return a compressed picture at most 300 KB, are Swahili labels spelled right in at least 4 of 5, how long does each take, and does the usage field give the cost? (1 day, under USD 3) | Before slice 4 | ADR-020, ADR-022, Q-167 | Over 300 KB: lower size or compression, or a pinned image library to recompress under a packet that names it; Swahili labels misspelled in more than 1 picture in 5: English labels (Q-167) |
 | SPIKE-006 | Production host: snapshots off, planner database server, front door, tablet console (from v009) | When the host is chosen (LP-1) | ADR-002, ADR-013 | Another host |
 | SPIKE-005 | Log inventory, repeated with picture addresses (from v009) | Slice 4 on the hosted test copy | ADR-005, VER-201 | Add the missing redaction before slice 4 is accepted |
@@ -1241,7 +1306,11 @@ ADRs:
 - Back-office labels; farmer-facing words come from the wording list.
 
 ## Questions for komy
-No question is open for this design. komy decided DEC-041 as sponsor
+No question is open for this design. Pass 016 raises none: DEC-042 is
+decided (Option A) and Q-180 to Q-186 are written into v029. Q-187
+(risk-owner, non-blocking: whether RISK-012's likelihood still holds once
+the VER-039 report is in) stays with komy and blocks no design step.
+komy decided DEC-041 as sponsor
 (Option C, KES 10,000 a month, KES 20 a plan), the picture-budget record
 with its text corrected for v026 and review design-012. komy answered review design-012 F-069 as Q-174 (a kept
 Confirm whose step 1 a finding names does not carry over; remake first,
@@ -1485,6 +1554,30 @@ it is resolved in pass 014. No finding is disputed.
 | F-071 (low) the finding step covered only Confirms kept during the current pause | One scope everywhere: every plan whose Confirm was kept during a harm pause (this one or an earlier one) and whose step 2 has not been made, at the moment komy records the finding (v026 FR-008, reading 64 (b)). This fits v026 and changes no rule. A plan kept in pause 1 and noticed in pause 2 is marked and withdrawn, and its money goes at pause-2 end + 7 days unless reconfirmed, whatever the visits. A Confirm let through outside a pause whose step 2 failed is outside Q-174 and follows v026's rule for confirmed plans ("Notes for the lead") | ADR-007 (3a); ADR-012 (3b); "Money rules"; flows 3, 9; state diagram; failure rows; 05 RISK-226, abuse and failure rows; VER-220 (4) |
 | Observations | DEC-041 shown as decided in the header, "How the decisions and observations land", "Questions for komy", the Gate 3 note, "Readiness" and ADR-019 Context. The plain-words lines in 04 ("In plain words": the 24 to 95 range) and 05 (RISK-226: after the pause ends) are aligned. Readings 64 (a) to (f) are listed in "Questions for komy". ADR-019 (6)'s release of a rest that can never pay a retry is noted for komy beside RISK-217 | as listed |
 
+## Changes in pass 016
+Design v015 updated for requirements v029 and DEC-042, by the seven points
+of `03-options.md`, "Gate 3 check against requirements v029". Nothing
+else changed; historical notes about v026 and earlier passes stay as
+written.
+
+| Point | Change | Where |
+| --- | --- | --- |
+| 1 Inputs and traceability | Requirements v029 and DEC-042 in the header and inputs; rows for Q-180 to Q-186, F-089, VER-039 and DEC-042 in "How the decisions and observations land"; trace rows FR-003, FR-019, FR-020, NFR-002, NFR-006, CON-004; `05` header | 04 header, tables; 05 header |
+| 2 ADR-004 (check) | Context restated for v029 FR-003; (3) refuses ordinals in English and Swahili in any sense and expressions built on one, with no step-number exception inside Claude's text; (3a) a reviewed allow-list for fixed expressions stating no amount and holding no ordinal ("mara moja") and number-looking words stating no amount; the check returns its refusal reason for VER-039; the NFR-006 set rebuilt for v029; the instructions ask for no ordinals (ADR-023 (2), ADR-006); `05` lineage line aligned | ADR-004, ADR-023 (2), ADR-006; 05 "Lineage and quality" |
+| 3 ADR-023 (1), (5) | The "not enough" top line's money range: on step 1 no month or flag, both once with the same range in the budget check; on step 2, shown and printed, "Last checked in [month]" and the old-range flag beside it | ADR-023 (1), (5) |
+| 4 ADR-017 (13) | Label month: the month (broilers: the week), counted from the first birds' arrival, in which the typical first sales fall (layers 5, kienyeji 6, broilers week 6); kept apart from the restock X; VER-214 (7) pins the labels | ADR-017 (13), Context; 05 VER-214 (7) |
+| 5 NFR-002 | Step 1 timing and SPIKE-011's step 1 runs include cut-plan submits | trace row; "Observability"; "Capacity" (Time); SPIKE-011; ADR-006 |
+| 6 VER-039 under DEC-042 Option A | "Deployment" Keys and ADR-006 extended to the VER-039 run; TB-5; test cost line in "Capacity"; the run in "Rollout" step 6; VER-205 extended; RISK-208's treatment adds the run and its leak case; a retention row and a threat row in `05` | 04 "Deployment", TB-5, "Capacity", "Rollout"; ADR-006; 05 VER-205, RISK-208, retention and threat tables |
+| 7 RISK-012 | Requirement node unchanged; its row in `05` "Requirement risks after design" cites VER-039 as a pre-launch measurement; Q-187 stays with the risk-owner | 05 RISK-012 row |
+
+**Residual risks whose treatment wording changed in this pass:** RISK-208
+(design-stage node; treatment now covers the VER-039 run and a leaked
+test key), acceptance owner risk-owner (komy); komy's earlier acceptance
+of its v015 wording does not carry over. RISK-012's requirement node is
+unchanged (komy's acceptance stands); only the design's treatment row
+gains the VER-039 citation, which the lead may judge whether to put to
+komy with RISK-208.
+
 ## Readiness for design review
 Every approved requirement has a design answer and a check; the six Gate 4
 observations from requirements-021 are answered; every decided Gate 3
@@ -1495,10 +1588,12 @@ decided; the questions raised are answered (Q-164 to Q-167, Q-169 to
 Q-174), with readings 59 (b), (d) and 64 (a) to (f) listed for komy to
 confirm; every finding of design-010 to design-013 has a resolution
 above; the design is built against approved
-requirements v026 with nothing held back for a reopen. Before design
-approval komy, as
+requirements v029 with nothing held back for a reopen, and DEC-042,
+decided, is built into "Deployment", VER-205 and RISK-208 (pass 016).
+Before design approval komy, as
 risk-owner, must accept the design risks, including those whose wording
-changed in this pass (listed in `05` "Requirement risks after design" and
-the RISK nodes), and RISK-006 and RISK-020 again for their v026 wording.
+changed (listed in `05` "Requirement risks after design" and the RISK
+nodes; in pass 016, RISK-208), and RISK-006 and RISK-020 again for their
+v026 wording, kept unchanged in v029.
 Ready to freeze for architecture review once the lead's structural check
 passes.

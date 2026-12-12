@@ -1,9 +1,12 @@
 # Data and risk
 
-> Author: system designer. Gate 4 pass 013 (the rework of pass 012 after
-> review design-012, with komy's Q-174 built in) for the reworked planner,
-> with `04-system-design.md`, against approved requirements v026
-> (sha256:18ebe37a26c54b3a94bb2d859ed63db6f924f6ca21620acf99e66bd90a15478c)
+> Author: system designer. Gate 4 pass 016 (design v015 updated for
+> requirements v029 and DEC-042 Option A; changes listed in
+> `04-system-design.md`, "Changes in pass 016"; pass 013 was the rework of
+> pass 012 after review design-012, with komy's Q-174 built in) for the
+> reworked planner, with `04-system-design.md`, against approved
+> requirements v029
+> (sha256:8eea7fa145243e8878a57036c83ae48b3603c72113fb0eb796d5694b79ce664f)
 > and the decided records listed there. RISK-225 (pass 011) is retired:
 > v026's 7-day release removed its cause. It replaces design v009's data and
 > risk file (frozen in `baselines/design/v009/`). Data is modelled before
@@ -103,6 +106,7 @@ plan refers to an account, party, session or address (FR-013).
 | Logs | No token, picture key, answer, text or picture | Journal 5 days; redaction filter; picture and plan addresses answer 200; the picture client logs class, status and code only | Kenya | VER-201 |
 | Phone cache | A picture the farmer viewed | Private caching up to 7 days; on the farmer's own device, not a platform copy | the farmer's phone | VER-218 |
 | Anthropic | Requests and replies | As "Anthropic's copy" (30 days standard; flagged up to 2 years; legal holds) | Outside Kenya | LP-P7, VER-020 |
+| Anthropic test workspace (VER-039, DEC-042) | Requests and replies built only from the made-up VER-002 and VER-005 fixtures; no farmer data | Anthropic's standard keeping (30 days); outside the platform's promise, harmless because nothing in it is real; the test key deleted after each run, its removal recorded | Outside Kenya | VER-205, VER-039 |
 | OpenAI | Picture requests and pictures | Outside the 31-day promise; published terms (SRC-065, low confidence): up to 30 days for abuse monitoring, longer if the law requires; zero retention only with OpenAI's approval; the notice says "not yet known" until komy records the terms | Outside Kenya (United States by default) | LP-P8, VER-020, VER-217 |
 
 Deletion is proven by the sweep's run rows, the moved-clock tests (VER-006,
@@ -124,8 +128,10 @@ VER-218) and VER-019's inspection and search of test-copy backups and logs.
   each type and flock start, the case-order test holds across bird numbers
   from 20 to 5,000 (VER-215); a price older than 6 months fails the launch
   check (LP-P9) and is flagged on plans after launch.
-- Claude's text is accepted only if every number is a filled slot from the
-  plan's slot list (or a step number the layout writes) and no listed
+- Claude's text is accepted only if every number, ordinals in any sense
+  included, is a filled slot from the plan's slot list (step numbers are
+  written by the layout, outside Claude's text), apart from the reviewed
+  allow-list of expressions stating no amount ("mara moja"), and no listed
   term or phrase appears (ADR-004, ADR-023).
 - Pictures are not checked for content (Q-117, Q-127); their bytes are
   checked for format and size (TB-11).
@@ -220,6 +226,7 @@ availability.
 | TB-6 | Claude's text with a wrong number, a promise or a payback claim | Slots only; number reader; promise and payback phrase lists outside slots; NFR-006 |
 | TB-10 | Extra data to OpenAI (budget, link, address, other answers, Claude's text) | Picture request built from a fixed list of plan fields (VER-036); no `user` field; worker only, so no browser address |
 | TB-10 | OpenAI key stolen | Key only in production; image-only rights; project usage limit; komy can revoke |
+| TB-5 | The VER-039 test key leaks into a building-team transcript, log or report (DEC-042) | Separate test workspace with a spend limit of about USD 20; the key given as a hidden setting on a closed copy only, never through chat or a file; the run's output and report hold no key; komy deletes it after each run, at once on any sign of a leak; no farmer data can be reached with it (RISK-208, VER-205) |
 | TB-11 | Picture bytes that are not an image, or are huge, served as HTML | Format magic and size checked; served with the stored image type and `nosniff`; never inline HTML |
 | TB-11 | Picture carries offensive or misleading content or text | OpenAI's own moderation; the illustration-only line; our drawing is the one to build from; residual RISK-221 |
 | TB-9 | A table version reaches production without komy's approval; a table changed by a stolen back-office login | Startup refuses unapproved fingerprints (ADR-003); tables are not editable in the back office (DEC-037) |
@@ -333,6 +340,10 @@ deletion, is gone in v026). Rows and nodes changed in pass 011 and not
 yet accepted keep that need: RISK-016, RISK-017, RISK-203. Pass 013
 (review design-012): the RISK-020 row's threshold is now a range (F-070),
 and RISK-226 is reworded for Q-174 and the corrected bound (F-069).
+Pass 016 (requirements v029, DEC-042): the RISK-012 row cites VER-039 as
+a pre-launch measurement (its requirement node is unchanged, so komy's
+acceptance of it stands); the design-stage node RISK-208's treatment
+changed for the VER-039 run, so it needs komy's acceptance again.
 
 | Risk | Design treatment added | What remains | Residual | Acceptance owner |
 | --- | --- | --- | --- | --- |
@@ -347,7 +358,7 @@ and RISK-226 is reworded for Q-174 and the corrected bound (F-069).
 | RISK-009 data abroad (Claude) | Exception, notice, LP-P7, switch | Lawyer's view; ODPC and DPIA outcome | yes | risk-owner |
 | RISK-010 platform copies past 31 days | No-backup planner database for plans and pictures; sweep; redaction | Host behaviour (RISK-202); error output (RISK-201) | yes | risk-owner |
 | RISK-011 siting and approval | County note fixed; siting list | A farmer may not check | yes | risk-owner |
-| RISK-012 silent blocking | Slots make the check simpler and stricter; counts and alerts | A lasting problem in a short-failure form (RISK-205) | yes | risk-owner |
+| RISK-012 silent blocking | Slots make the check simpler and stricter; counts and alerts; before launch, VER-039 measures the share of real Claude replies for the made-up fixtures that the check refuses, with reasons, for komy (LP-P5; Q-187 with the risk-owner) | A lasting problem in a short-failure form (RISK-205) | yes | risk-owner |
 | RISK-013 unsafe warmth | Warmth only from tables; warmth-method list | Farmer's own choices | yes | risk-owner |
 | RISK-014 restore limits | Plans and pictures only in the no-backup store; recreate same day | Lost plans and pictures; same day not assured (RISK-213) | yes | risk-owner |
 | RISK-015 Anthropic keeps longer | Allowed fields; honest sentence; zero-retention application | Flagged items and legal holds | yes | risk-owner |
@@ -441,7 +452,7 @@ Verification: VER-014, VER-205, VER-038
 Statement: The hosted test copy is reachable by strangers who may type real answers (handoff v018); a configured Claude or picture key would send them abroad before the launch preconditions.
 Likelihood: low
 Impact: medium
-Treatment: reduce: test copies hold neither key and use both stand-ins; spike keys exist only for spike runs with made-up fixtures on a spike copy and are removed afterwards; the copy's settings are inspected after each deploy (VER-038)
+Treatment: reduce: test copies hold neither key and use both stand-ins; spike keys exist only for spike runs with made-up fixtures on a spike copy and are removed afterwards; the VER-039 run (DEC-042 Option A) uses a separate test-workspace key that komy creates for each run and deletes afterwards, given as a hidden setting only to a closed test copy with no public address that holds only the made-up fixture files, never to the hosted test copy, so no stranger's answer can reach Anthropic through it; if that key leaks into a transcript, log or report, the most anyone can spend with it is the test workspace's limit of about USD 20 until komy deletes it, and no farmer data is exposed; the copy's settings are inspected after each deploy (VER-038), and each spike or VER-039 key's removal is recorded (VER-205)
 Acceptance-owner: risk-owner
 Residual: yes
 
@@ -638,11 +649,11 @@ Method: automated test with production settings: startup refuses with a table ve
 Environment: test environment with production settings and made-up data
 Evidence-owner: tester (building team)
 
-## VER-205 - Test copies cannot send anything to Anthropic or OpenAI
+## VER-205 - Test copies cannot send anything to Anthropic or OpenAI, except spike and VER-039 runs of made-up fixtures with a key removed afterwards
 Owning-gate: 4
 Links: CON-004, RISK-208
-Method: inspection of each test copy's environment (no Claude key, no picture key, both stand-ins on); automated test that with test settings a submit, a confirm and the picture job make no outbound request; each spike key recorded as removed after its spike
-Environment: every test copy
+Method: inspection of each test copy's environment (no Claude key, no picture key, both stand-ins on); automated test that with test settings a submit, a confirm and the picture job make no outbound request; each spike key recorded as removed after its spike; for each VER-039 run (DEC-042 Option A): inspection that the test key sits only on the closed test copy, which has no public address and holds only the VER-002 and VER-005 fixture files, that the key belongs to the separate test workspace with its spend limit of about USD 20 and not to the planner workspace, that the hosted test copy's environment holds no Claude key before, during and after the run, that the run's output, logs and report hold no string in the form of an Anthropic key, and that komy's deletion of the key in the console is recorded, dated, after the run
+Environment: every test copy; the closed VER-039 copy
 Evidence-owner: data-owner
 
 ## VER-206 - Stopped attempts, deletions during a request and lost plans give money back correctly in both pots, and a restore is corrected
@@ -697,7 +708,7 @@ Evidence-owner: komy as operator; the lead records the evidence
 ## VER-214 - The money count gives every worked example's month-by-month figures and the pinned rules
 Owning-gate: 4
 Links: BR-010, FR-002, FR-005, FR-020, FR-021, RISK-016, RISK-219
-Method: automated build test with made-up tables holding exactly the requirements' fixture values: (1) the dip fixture, the ready-to-lay gap fixture, the two-dip variant (iv) and the broiler setup-dipped check give, month by month, the event months, part-month nets (to the nearest KES 1,000) and running totals in the requirements' tables, and the expected payback line (back-to-stay months first), dip sentence and month R, first-year lines and restock lines of requirements v026; (2) pinned rules (ADR-017): the ready-to-lay fixture's bought flock lays from month 1 in every case with a ready-to-lay lag of 0; the restock line's X is the earliest case's chick-arrival elapsed month rounded down (17 and 34 in the dip fixture, 12 and 29 in the ready-to-lay gap fixture); each restock line's A end uses the good case's values for the same restock number, also where the good case does not reach that restock within 36 months (the dip fixture's second line); the "includes months after the 3 years" label appears when any case's counted restock period ends after month 36, so both second lines (dip 34, ready-to-lay 29) carry it and both first lines do not; the count reports that only the good case dips in the dip fixture, only the bad case in the ready-to-lay gap fixture, and the good and typical cases in the two-dip variant (iv). The payback lines read exactly as v026 expects (Q-165 (a)): the back-to-stay months first, then the dip sentence, "In a good case, it may come back around month 18 ..." for the dip fixture, "In a bad case, it may come back around month 30 ..." with the setup-loss line for the ready-to-lay gap fixture, and no case named with R 17 for the two-dip variant; plus a made-up typical-only check (requirements reading 57 leaves it to Gate 4): a made-up series where only the typical case first reaches its setup cost and drops below again before its back-to-stay month gives "In a typical case, it may come back around month R ...", with R the typical case's first-reach month. The restock lines use Q-165 (b)'s "By about month X (counted from when your first birds arrive)" form; a wording list whose payback, dip or restock template would change any of these lines fails the build (ADR-023 (6)); (3) the setup, no-payback, late-payback, loss, mixed, comparison and kienyeji fixtures give the lines VER-002, VER-005, VER-032 and VER-033 expect; (4) the broiler check is run as a rule test of the first-year line on its typical series only (the setup-dipped line), not as a full broiler plan; (5) the count prints a readable month table for each fixture, kept as build evidence; (6) **money needed includes the birds or chicks bought** (ADR-017 (14), design-010 F-055), each case worked exactly, before display rounding: (a) a ready-to-lay plan with the ready-to-lay gap fixture's made-up values, setup 1,500 / 1,600 / 1,700 and birds bought on day 0 800 / 850 / 900 (good / typical / bad), laying from arrival: money needed 2,300 / 2,450 / 2,600, the daily running-cost window empty and the purchase still counted; with a budget of 2,000 the money does not fit and "about X more" runs from 300 to 600; (b) a day-old plan with made-up values, setup 1,000 / 1,100 / 1,200, chicks bought on day 0 200 / 220 / 240, rearing cost 100 / 110 / 120 a month and first egg 140 days after arrival in every case (140 / (365/12) = 4.6027 months): money needed 1,660.27 / 1,826.30 / 1,992.33; with a budget of 1,900 the money does not fit and "about X more" runs from 0 to 92.33; (c) a mix of (a) and (b) adds both types' needs, 3,960.27 / 4,276.30 / 4,592.33, with no sales income taken off; (d) the same three plans with the purchase left out would give 1,700 for (a)'s bad case and "fits" at 2,000: the test asserts "does not fit", so a count that drops the purchase fails the build
+Method: automated build test with made-up tables holding exactly the requirements' fixture values: (1) the dip fixture, the ready-to-lay gap fixture, the two-dip variant (iv) and the broiler setup-dipped check give, month by month, the event months, part-month nets (to the nearest KES 1,000) and running totals in the requirements' tables, and the expected payback line (back-to-stay months first), dip sentence and month R, first-year lines and restock lines of requirements v029 (unchanged from v026); (2) pinned rules (ADR-017): the ready-to-lay fixture's bought flock lays from month 1 in every case with a ready-to-lay lag of 0; the restock line's X is the earliest case's chick-arrival elapsed month rounded down (17 and 34 in the dip fixture, 12 and 29 in the ready-to-lay gap fixture); each restock line's A end uses the good case's values for the same restock number, also where the good case does not reach that restock within 36 months (the dip fixture's second line); the "includes months after the 3 years" label appears when any case's counted restock period ends after month 36, so both second lines (dip 34, ready-to-lay 29) carry it and both first lines do not; the count reports that only the good case dips in the dip fixture, only the bad case in the ready-to-lay gap fixture, and the good and typical cases in the two-dip variant (iv). The payback lines read exactly as v026 expects (Q-165 (a)): the back-to-stay months first, then the dip sentence, "In a good case, it may come back around month 18 ..." for the dip fixture, "In a bad case, it may come back around month 30 ..." with the setup-loss line for the ready-to-lay gap fixture, and no case named with R 17 for the two-dip variant; plus a made-up typical-only check (requirements reading 57 leaves it to Gate 4): a made-up series where only the typical case first reaches its setup cost and drops below again before its back-to-stay month gives "In a typical case, it may come back around month R ...", with R the typical case's first-reach month. The restock lines use Q-165 (b)'s "By about month X (counted from when your first birds arrive)" form; a wording list whose payback, dip or restock template would change any of these lines fails the build (ADR-023 (6)); (3) the setup, no-payback, late-payback, loss, mixed, comparison and kienyeji fixtures give the lines VER-002, VER-005, VER-032 and VER-033 expect; (4) the broiler check is run as a rule test of the first-year line on its typical series only (the setup-dipped line), not as a full broiler plan; (5) the count prints a readable month table for each fixture, kept as build evidence; (6) **money needed includes the birds or chicks bought** (ADR-017 (14), design-010 F-055), each case worked exactly, before display rounding: (a) a ready-to-lay plan with the ready-to-lay gap fixture's made-up values, setup 1,500 / 1,600 / 1,700 and birds bought on day 0 800 / 850 / 900 (good / typical / bad), laying from arrival: money needed 2,300 / 2,450 / 2,600, the daily running-cost window empty and the purchase still counted; with a budget of 2,000 the money does not fit and "about X more" runs from 300 to 600; (b) a day-old plan with made-up values, setup 1,000 / 1,100 / 1,200, chicks bought on day 0 200 / 220 / 240, rearing cost 100 / 110 / 120 a month and first egg 140 days after arrival in every case (140 / (365/12) = 4.6027 months): money needed 1,660.27 / 1,826.30 / 1,992.33; with a budget of 1,900 the money does not fit and "about X more" runs from 0 to 92.33; (c) a mix of (a) and (b) adds both types' needs, 3,960.27 / 4,276.30 / 4,592.33, with no sales income taken off; (d) the same three plans with the purchase left out would give 1,700 for (a)'s bad case and "fits" at 2,000: the test asserts "does not fit", so a count that drops the purchase fails the build; (7) **label months (ADR-017 (13), requirements v029 Q-181)**: each monthly-profit label names the month, counted from the first birds' arrival, in which the typical first sales fall: kienyeji from day-old chicks with a first egg at 22 weeks (day 154, elapsed 5.06 months) "from about month 6", (6) (b)'s first egg at day 140 (elapsed 4.60 months) month 5, and a made-up first sale exactly on day 365/12 x 5 month 6 (never earlier); broilers by the week in which the first sale falls, a made-up first sale on day 38 week 6 and on day 42 week 7; the mixed fixture's total label names the month of the type that sells last; the requirements' label lines for the layer, kienyeji and mixed fixtures read as v029 sets out; and the restock X of (2) stays the elapsed month rounded down, so the build fails if one rule is used for both
 Environment: build, made-up tables
 Evidence-owner: tester (building team); inspection by product-owner
 

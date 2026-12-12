@@ -25,3 +25,6 @@ Made-up data only. No password, key, token value, env value or address is record
 - **K13 (deploy):** komy reports: `Updated.` appeared; all three `Applying planner.0007/0008/0009 … OK` lines appeared; no `error` or `Traceback` line; no planner model-changes warning. (Last 5 lines not pasted; komy's yes/no answers recorded.)
 - **K14:** commit 5407f9989900c8fe609aaf5b4e06338b7452b819.
 - **K15 (planner database):** `Applying planner.0007_delete_old_shape_plans... OK`, `…0008_table_error_count... OK`, `…0009_drop_limits_models... OK` (the screenshot shows the migrate's own output; komy then also pasted the expected lines into the shell by mistake, giving three harmless "Applying: command not found" lines; nothing ran). staticfiles.W004 warning seen (harmless, as the guide says).
+- **K16:** planner database tables: django_migrations, planner_plan (2 rows), owner nakuru_owner.
+- **K17:** 0 plans (all 28 old-shape plans deleted by 0007).
+- **K18:** platform database: only planner_tableerrorcount (the two limits tables dropped). (The screenshot included the browser's console page address bar; not recorded; komy asked to crop to the terminal only.)

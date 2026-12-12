@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: readiness-review
-Current-owner: independent-challenger
+Status: handoff-approval
+Current-owner: human:komy (product-owner)
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: handoff v040 frozen: F-108 and F-109 fixed, delivery v011 cited, 8 tasks 56 criteria → next: independent-challenger
+Latest-handoff: readiness-035 READY WITH ACCEPTED RISKS on v040 sha256:a74dad69a5f8e4195738bdd658c982c73f842ad55d7250aa1ff1f95553de88e4 → next: human:komy (product-owner)
 
 ## Profile
 Profile: sensitive
@@ -861,3 +861,4 @@ Coverage: delivery v011 sha256:94b1bc05269587250146af004cf42648080f13c841736d37e
 | 2026-12-12T23:37:47Z | slicing | delivery-approval | human:komy (product-owner) | delivery v011 frozen: SLICE-010 now links FR-016 step 2 part, VER-027 and RISK-013 per komy and readiness-034 F-108 |
 | 2026-12-12T23:38:19Z | delivery-approval | slicing | delivery-slicer | delivery v011 approved by komy (product-owner,delivery-rep) against sha256:94b1bc05269587250146af004cf42648080f13c841736d37ef33aef3a18d7564; draft the Now-slice handoff packet |
 | 2026-12-12T23:39:22Z | slicing | readiness-review | independent-challenger | handoff v040 frozen: F-108 and F-109 fixed, delivery v011 cited, 8 tasks 56 criteria |
+| 2026-12-12T23:41:36Z | readiness-review | handoff-approval | human:komy (product-owner) | readiness-035 READY WITH ACCEPTED RISKS on v040 sha256:a74dad69a5f8e4195738bdd658c982c73f842ad55d7250aa1ff1f95553de88e4 |

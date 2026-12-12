@@ -8,7 +8,7 @@
 > larger slice into several trace-linked tasks.
 >
 > Draft for the next handoff freeze after v037 (2026-12-12): SLICE-010 of
-> delivery v010, built on requirements v029 and design v017. Handoff v037
+> delivery v011, built on requirements v029 and design v017. Handoff v037
 > (SLICE-009, TASK-017 to TASK-024) is finished and invalidated. Its tasks
 > are done and are not listed or run again here (building records
 > `.agent-pipeline/tasks/T-036.md` to `T-043.md`). This packet's tasks are
@@ -21,7 +21,7 @@
 >   RISK-013, and the warmth-method word list is a refused kind (AC3). To
 >   keep 7 criteria, the county-note check over the finished step 2 page
 >   moves from TASK-028 to TASK-030 (AC5); siting-distance replies stay in
->   TASK-028 AC3. Delivery v010's SLICE-010 now links FR-016 and RISK-013
+>   TASK-028 AC3. Delivery v011's SLICE-010 now links FR-016 and RISK-013
 >   (Gate 5 reopen).
 > - F-109: TASK-025 has a VER-017 reading criterion (AC7) and a reading
 >   table.
@@ -33,7 +33,7 @@
 Initiative: I-002
 Requirements-baseline: v029 sha256:8eea7fa145243e8878a57036c83ae48b3603c72113fb0eb796d5694b79ce664f
 Design-baseline: v017 sha256:411f73df942e7da93f8b32ec2b2e6326273e4b10c5d730be4508421c032ee1e2
-Delivery-baseline: v010 sha256:875c7058989c8d716cf48a29c28470dca29a0489a2f1851e22b2a030ab4706a5
+Delivery-baseline: v011 sha256:94b1bc05269587250146af004cf42648080f13c841736d37ef33aef3a18d7564
 Slice: SLICE-010
 Repository: /home/user/nakuru-poultry-platform
 Target-branch: main
@@ -48,7 +48,7 @@ Handoff-consumption: git-reference
 ## Repository
 Execution repository solaeg-art/kenya-poultry, read-only clone `/home/user/nakuru-poultry-platform`. Read on 2026-12-12: HEAD, local `main` and `origin/main` are 4aedfda162c7060d8fceaf153cb6adaf61380595, equal to MANIFEST.md "Base-sha", and the working tree is clean.
 
-**What changed since delivery v010's base, 5407f99.** Exactly one merge: pull request 37 (4aedfda, branch `t-044-planner-colours`, commits 2613373 and 55a9450), building-team task T-044. komy approved it directly on 2026-12-12 to give the planner pages the website's green colours. It was done outside the I-002 packet chain, after SLICE-009 had finished. `git diff --name-only 5407f99 4aedfda` lists only `templates/planner/form.html`, `link.html`, `page.html` and `plan.html`, with 66 lines added and none removed. Every added line is CSS inside each page's existing `<style>` block: colour variables, background, link, heading, button, box and border rules, and an `@media print` block that keeps print black on white. No markup, wording, template logic, Python, migration, test, shared partial (`_front_link.html`, `_marker.html`, `_tab.html`) or shared style file changed. The hosted test copy took 4aedfda in a guided sitting with komy that ended at 2026-12-12T23:14:36Z (`evidence/T-044-colours/sitting.md`). No migration ran and no setting changed. The planner is left on, and I-001's 8-day test day 0 moved to after that time.
+**What changed since delivery v011's base, 5407f99.** Exactly one merge: pull request 37 (4aedfda, branch `t-044-planner-colours`, commits 2613373 and 55a9450), building-team task T-044. komy approved it directly on 2026-12-12 to give the planner pages the website's green colours. It was done outside the I-002 packet chain, after SLICE-009 had finished. `git diff --name-only 5407f99 4aedfda` lists only `templates/planner/form.html`, `link.html`, `page.html` and `plan.html`, with 66 lines added and none removed. Every added line is CSS inside each page's existing `<style>` block: colour variables, background, link, heading, button, box and border rules, and an `@media print` block that keeps print black on white. No markup, wording, template logic, Python, migration, test, shared partial (`_front_link.html`, `_marker.html`, `_tab.html`) or shared style file changed. The hosted test copy took 4aedfda in a guided sitting with komy that ended at 2026-12-12T23:14:36Z (`evidence/T-044-colours/sitting.md`). No migration ran and no setting changed. The planner is left on, and I-001's 8-day test day 0 moved to after that time.
 
 **Assessment: packet-only.** Nothing in the change touches an approved outcome, constraint or interface:
 - the pages' contents, order, fixed lines and addresses are unchanged (FR-001, FR-002, ADR-005, ADR-023 (1));
@@ -89,7 +89,7 @@ none
 ## Approvals and residual-risk acceptance
 - requirements/v029 sha256:8eea7fa145243e8878a57036c83ae48b3603c72113fb0eb796d5694b79ce664f: approved by komy (product-owner) on 2026-12-12T18:49:09Z (receipt user-turn:2026-12-12/Approve version 29).
 - design/v017 sha256:411f73df942e7da93f8b32ec2b2e6326273e4b10c5d730be4508421c032ee1e2: approved by komy (architect, risk-owner, data-owner) on 2026-12-12T23:04:21Z (receipt user-turn:2026-12-12/Design v17: Approve and accept). RISK-208 was accepted in its v017 wording at that approval.
-- delivery/v010 sha256:875c7058989c8d716cf48a29c28470dca29a0489a2f1851e22b2a030ab4706a5: approved by komy (product-owner, delivery-rep) on 2026-12-12T23:17:09Z (receipt user-turn:2026-12-12/Approve version 10). This is the packet's Delivery-baseline: SLICE-010 is Now with SPIKE-010 first, and estimates stay with the building team.
+- delivery/v011 sha256:94b1bc05269587250146af004cf42648080f13c841736d37ef33aef3a18d7564: approved by komy (product-owner, delivery-rep) on 2026-12-12T23:38:19Z (receipt user-turn:2026-12-12/Approve version 11). This is the packet's Delivery-baseline: slice order as v010, SLICE-010 Now with SPIKE-010 first and also carrying FR-016's step 2 part, VER-027 and RISK-013, and estimates stay with the building team.
 - **Sponsor's allowance (CON-001, ADR-018) is still needed.** The test changes listed under "Planner tests at the base" need komy's allowance as sponsor. Handoff v037's allowance covered SLICE-009's list only. The lead puts this list to komy with this packet's approval, in his sponsor capacity, as for v037. No listed test changes before that allowance is recorded, and any change beyond the list needs a new one.
 
 Residual risks accepted by komy as risk-owner for their current wording (MANIFEST.md "Risks"; RISK-208 for its v017 wording) and linked to this slice: RISK-001, RISK-002, RISK-003, RISK-004, RISK-005, RISK-007, RISK-008, RISK-010, RISK-011, RISK-012, RISK-013 (carried by TASK-028 for step 2's roadmap, readiness-034 F-108), RISK-016, RISK-019, RISK-201, RISK-203, RISK-208, RISK-219, RISK-220, RISK-223, RISK-224. Q-187, whether RISK-012's likelihood still holds, stays open with the risk-owner until the VER-039 report (SLICE-015). Execution never accepts a risk.

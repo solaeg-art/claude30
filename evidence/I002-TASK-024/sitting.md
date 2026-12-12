@@ -44,3 +44,8 @@ Made-up data only. No password, key, token value, env value or address is record
 
 - **K24:** "no AI or picture key name".
 - **K25:** switch on: True; client LIVE: False; ai credential set: False; admins: 0 (shell banner "68 objects imported automatically").
+
+## Part 6 — komy's made-up submits
+
+- **B3 (F1 English):** komy left "How the layers start" on its first choice, Day-old chicks (the fixture says Birds ready to lay). Page: no "not enough" box; space check "Your land holds the houses and the other places for the 100 birds you asked for."; budget check "Your budget of KES 400,000 covers the money needed, even at its high end."; setup 165,100 / 159,000 / 152,900; running 18,800 / 18,900 / 18,900; profit 5,200 / 7,800 / 9,800; first year -162,700 / -131,100 / -105,900 with the guide's lines; payback 27 to 30 months, around month 19; new birds by about month 17 and 34. The lead reproduced these figures exactly on a local copy at 5407f99 with day-old chicks (and the guide's figures with ready to lay), so the page is correct for the answers given. komy: "B3 reads as intended, stand-in plan: yes". The title is "Your preliminary plan (draft)".
+- **B4 (F1 Swahili, ready to lay):** figures exactly as the guide's reference: setup 153,200 / 147,300 / 141,400; running 19,900 / 19,900 / 19,800; profit 6,400 / 8,900 / 10,800; first year -59,900 / -24,700 / -1,800; payback 20 to 23 months, around month 13; new birds by about month 12 and 29. Space and budget checks in Swahili as the guide says; row names Hali mbaya / Hali ya kawaida / Hali nzuri; the money count's own lines in English (expected, end list). Title "Mpango wako wa awali (rasimu)".

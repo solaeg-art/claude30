@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: requirements-review
-Current-owner: independent-challenger
+Status: requirements-rework
+Current-owner: business-analyst
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: requirements v027 frozen. FR-003 NFR-006 VER-003 aligned to DEC-033 per Q-180. Q-181 label month. Q-182 FR-020 VER-032 NFR-002 readings → next: independent-challenger
+Latest-handoff: requirements-026 CHANGES_REQUESTED: F-085, F-086 → next: business-analyst
 
 ## Profile
 Profile: sensitive
@@ -379,6 +379,8 @@ Current-handoff: v037
 | Q-180 | blocking | 2 | FR-003 and NFR-006 allow correct numbers written in words in the AI text, but DEC-033 refuses any number outside a slot and komy confirmed DEC-033 holds. Update the FR-003/NFR-006 wording first, packet only SPIKE-010 until then, or change DEC-033? | product-owner | lead | before the SLICE-010 packet | answered | Update the requirement wording (Recommended) | komy; user-turn:2026-12-12/Update the requirement wording |
 | Q-181 | blocking | 2 | PQ-181: write komy's 2026-12-12 label-month ruling into the requirements (kienyeji label month 6, the month first sales fall in, replacing the about-month-5 rounding)? | product-owner | lead | before requirements freeze | answered | Yes, write my ruling in (Recommended) | komy; user-turn:2026-12-12/Yes, write my ruling in |
 | Q-182 | non-blocking | 2 | PQ-182: write komy's confirmed end-list readings into the requirements: FR-020 top-line money range carries no month, the month shows in the budget check, and NFR-002 timing includes cut-plan submits? | product-owner | lead | before requirements freeze | answered | Yes, write them in (Recommended) | komy; user-turn:2026-12-12/Yes, write them in |
+| Q-183 | blocking | 2 | F-085: on step 2 and in print, where does the not-enough box money range show its last-checked month and the old-figure flag, given there is no budget check there? | product-owner | lead | before requirements freeze | answered | Next to the range on step 2, Recommended. Step 1 stays as now with the month in the budget check. On step 2 and in print the box range carries Last checked in the month, and the old-figure flag when older than 6 months | komy; user-turn:2026-12-12/Next to the range on step 2 |
+| Q-184 | blocking | 2 | F-086: under no number outside a slot, do ordinals such as first, fifth week, kwanza, mwezi wa tano in Claude's text count as numbers? Idioms such as mara moja stay allowed per Q-106. | product-owner | lead | before requirements freeze | answered | Yes, count them as numbers, Recommended. Ordinals are refused unless the planner wrote them. Idioms such as mara moja stay allowed per Q-106 | komy; user-turn:2026-12-12/Yes, count them as numbers |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |
@@ -816,3 +818,4 @@ Coverage: handoff v037 sha256:6fb109c294024b12ed940c31452cd50e706412f83deb6de342
 | 2026-12-12T18:05:31Z | ready-with-accepted-risks | slicing | delivery-slicer | gate 5 reopened by komy: SLICE-009 done: TASK-017 to TASK-023 merged, main 5407f99, TASK-024 hosted sitting done 2026-12-12 with the copy on 5407f99 and the planner on. Re-slice so SLICE-010 becomes Now and plan its packet, starting with SPIKE-010; invalidated: delivery/v009 handoff/v037 |
 | 2026-12-12T18:14:32Z | slicing | requirements-rework | business-analyst | gate 2 reopened by komy: Q-180: FR-003 and NFR-006 allow correct numbers written in words in the AI text, DEC-033 refuses any number outside a slot and komy confirmed DEC-033 holds. Update the FR-003/NFR-006 wording to match DEC-033 before the SLICE-010 packet. Also fold in the other requirement wording items on komy's end list if the analyst finds them; invalidated: requirements/v026 design/v015 delivery/v009 handoff/v037 |
 | 2026-12-12T18:27:42Z | requirements-rework | requirements-review | independent-challenger | requirements v027 frozen. FR-003 NFR-006 VER-003 aligned to DEC-033 per Q-180. Q-181 label month. Q-182 FR-020 VER-032 NFR-002 readings |
+| 2026-12-12T18:32:16Z | requirements-review | requirements-rework | business-analyst | requirements-026 CHANGES_REQUESTED: F-085, F-086 |

@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: design-review
-Current-owner: architecture-reviewer
+Status: design-approval
+Current-owner: human:komy (architect)
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: design v017 frozen: F-072 fixed, observations fixed, Q-188 and Q-189 label counting → next: architecture-reviewer
+Latest-handoff: design-017 PASS on v017 sha256:411f73df942e7da93f8b32ec2b2e6326273e4b10c5d730be4508421c032ee1e2 → next: human:komy (architect)
 
 ## Profile
 Profile: sensitive
@@ -840,3 +840,4 @@ Coverage: requirements v029 sha256:8eea7fa145243e8878a57036c83ae48b3603c72113fb0
 | 2026-12-12T22:49:28Z | designing | design-review | architecture-reviewer | design v016 frozen for requirements v029 and DEC-042 |
 | 2026-12-12T22:54:24Z | design-review | design-rework | system-designer | design-016 CHANGES_REQUESTED: F-072 low |
 | 2026-12-12T23:00:35Z | design-rework | design-review | architecture-reviewer | design v017 frozen: F-072 fixed, observations fixed, Q-188 and Q-189 label counting |
+| 2026-12-12T23:03:10Z | design-review | design-approval | human:komy (architect) | design-017 PASS on v017 sha256:411f73df942e7da93f8b32ec2b2e6326273e4b10c5d730be4508421c032ee1e2 |

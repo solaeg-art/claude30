@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: slicing
-Current-owner: delivery-slicer
+Status: readiness-review
+Current-owner: independent-challenger
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: delivery v010 approved by komy (product-owner,delivery-rep) against sha256:875c7058989c8d716cf48a29c28470dca29a0489a2f1851e22b2a030ab4706a5; draft the Now-slice handoff packet → next: delivery-slicer
+Latest-handoff: handoff v038 frozen for SLICE-010, 8 tasks TASK-025 to TASK-032, base 4aedfda → next: independent-challenger
 
 ## Profile
 Profile: sensitive
@@ -153,6 +153,7 @@ Current-handoff: v037
 | design/v016 | design | v016 | sha256:25f9a96dbf6b154264705ef2dfc8171ed73eb678ac06fc98f795ec25327ce0e9 | withdrawn |
 | design/v017 | design | v017 | sha256:411f73df942e7da93f8b32ec2b2e6326273e4b10c5d730be4508421c032ee1e2 | approved |
 | delivery/v010 | delivery | v010 | sha256:875c7058989c8d716cf48a29c28470dca29a0489a2f1851e22b2a030ab4706a5 | approved |
+| handoff/v038 | handoff | v038 | sha256:2896e10b361b0ebf3feda382da62edbc63afa2d459314e9c41d80a443c1803aa | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -849,3 +850,4 @@ Coverage: delivery v010 sha256:875c7058989c8d716cf48a29c28470dca29a0489a2f1851e2
 | 2026-12-12T23:04:31Z | design-approved | slicing | delivery-slicer | design v017 approved. Re-slice with SLICE-010 as Now against requirements v029 and design v017 |
 | 2026-12-12T23:10:02Z | slicing | delivery-approval | human:komy (product-owner) | delivery v010 frozen: SLICE-009 done, SLICE-010 Now with SPIKE-010 first, VER-039 in SLICE-015, checked against requirements v029 and design v017 |
 | 2026-12-12T23:17:09Z | delivery-approval | slicing | delivery-slicer | delivery v010 approved by komy (product-owner,delivery-rep) against sha256:875c7058989c8d716cf48a29c28470dca29a0489a2f1851e22b2a030ab4706a5; draft the Now-slice handoff packet |
+| 2026-12-12T23:28:18Z | slicing | readiness-review | independent-challenger | handoff v038 frozen for SLICE-010, 8 tasks TASK-025 to TASK-032, base 4aedfda |

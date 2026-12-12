@@ -21,3 +21,4 @@ Made-up data only. No password, key, token value, env value or address is record
 - **K9:** 28 plans of the old shape on the planner database (the lead's made-up old plan included).
 - **K10:** planner_limitscheckstatus, planner_limitscount present; no planner_tableerrorcount.
 - **K11:** /root/backups/nakuru-before-task024.dump, 2854304 bytes, 2026-12-12 16:19; sha256 b1d0cc73e322b6d6e765ffcb3b14c0bc90c491e09b5f3ef42084ff61aea37412; free disk 17G.
+- **K12:** 73 tables in the safety copy; 2 planner_limits tables in it. Safety copy exists and is readable (recorded before the deploy).

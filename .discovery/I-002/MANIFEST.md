@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: ready-with-accepted-risks
-Current-owner: lead
+Status: slicing
+Current-owner: delivery-slicer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: handoff v037 approved by komy (product-owner,risk-owner,sponsor) against sha256:6fb109c294024b12ed940c31452cd50e706412f83deb6de342e6c80427697c4f → next: lead
+Latest-handoff: gate 5 reopened by komy: SLICE-009 done: TASK-017 to TASK-023 merged, main 5407f99, TASK-024 hosted sitting done 2026-12-12 with the copy on 5407f99 and the planner on. Re-slice so SLICE-010 becomes Now and plan its packet, starting with SPIKE-010; invalidated: delivery/v009 handoff/v037 → next: delivery-slicer
 
 ## Profile
 Profile: sensitive
@@ -34,7 +34,7 @@ Policy-config-digest: sha256:70a1e411db96cd0912988eca4ddba1a4a3ce7e0ae677c6eb0ef
 
 ## Repository
 Execution-repository: /home/user/nakuru-poultry-platform
-Base-sha: 1756d3c5e3c9eb47913f6513d4eab1c386cfd8ad
+Base-sha: 5407f9989900c8fe609aaf5b4e06338b7452b819
 Agent-toolkit-version: v1.0.2
 Agent-toolkit-commit: 2db06e7f2ed25721f86de3aa95561f166d9c67c8
 
@@ -144,9 +144,9 @@ Current-handoff: v037
 | design/v015 | design | v015 | sha256:cddb973923350431642542fd85db554e47b63685770f1c9f141c3b511b40c9bd | approved |
 | delivery/v008 | delivery | v008 | sha256:38d7dad6c53f95a78d85bda1e334d66b99005f5c06da4ad41b6076143bb0e8b2 | invalidated |
 | handoff/v035 | handoff | v035 | sha256:9bf52e5a03043d22b1b80258d8889a65c337416276050b8fb5e1fe911c200deb | withdrawn |
-| delivery/v009 | delivery | v009 | sha256:a572feaae4d6bbab31a3eefd240d19d3bd75464052abf535479721ae3074fa04 | approved |
+| delivery/v009 | delivery | v009 | sha256:a572feaae4d6bbab31a3eefd240d19d3bd75464052abf535479721ae3074fa04 | invalidated |
 | handoff/v036 | handoff | v036 | sha256:73588a494de5ff766632e6f4ebde06ebefce87a7a22b0ab99e66be074677aa6e | withdrawn |
-| handoff/v037 | handoff | v037 | sha256:6fb109c294024b12ed940c31452cd50e706412f83deb6de342e6c80427697c4f | approved |
+| handoff/v037 | handoff | v037 | sha256:6fb109c294024b12ed940c31452cd50e706412f83deb6de342e6c80427697c4f | invalidated |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -505,6 +505,7 @@ Coverage: handoff v037 sha256:6fb109c294024b12ed940c31452cd50e706412f83deb6de342
 | 2026-12-11T17:17:26Z | 2 | FR-014,FR-025,FR-008,BR-006,BR-011,NFR-005,NFR-007,VER-024,VER-008,VER-037 | requirements/v025 design/v009 delivery/v006 handoff/v032 | small reopen for Q-174: a Confirm kept during a harm pause is withdrawn when komy's finding names a table version its step 1 used, the step 1 is remade first, the farmer confirms again, and the kept money is released 7 days after the pause ends if he has not (design review design-012 F-069) | komy | user-turn:2026-12-11/Reopen: Yes, reopen (Recommended) |
 | 2026-12-11T18:10:55Z | 4 | VER-219,RISK-223 | design/v014 delivery/v007 handoff/v032 | readiness-030 F-097: allow the one svg assertion in the kept link test to change, naming what it checked and the new test that covers it, because the new step 1 page has no drawing (drawing moves to SLICE-010), all other kept privacy tests stay byte-identical | komy | user-turn:2026-12-11/Link test: Allow that one line (Recommended) |
 | 2026-12-11T18:50:17Z | 5 | SLICE-009,TASK-024 | delivery/v008 handoff/v032 | Q-176: komy declined handoff v035 as written, the new planner goes on the hosted test copy as soon as SLICE-009 is built and checked without waiting for the I-001 day-8 sitting, code joins main as each task passes, the current I-001 8-day test is stopped and restarts after the deploy, one guided sitting | komy | user-turn:2026-12-11/install the planner and dont wait for 8 days. Don't wait: Yes, planner first |
+| 2026-12-12T18:05:31Z | 5 | SLICE-009,SLICE-010 | delivery/v009 handoff/v037 | SLICE-009 done: TASK-017 to TASK-023 merged, main 5407f99, TASK-024 hosted sitting done 2026-12-12 with the copy on 5407f99 and the planner on. Re-slice so SLICE-010 becomes Now and plan its packet, starting with SPIKE-010 | komy | user-turn:2026-12-12/Yes, reopen for SLICE-010 |
 
 ## Execution handoff receipts
 | When | Key | Hash | Event | Detail |
@@ -805,3 +806,4 @@ Coverage: handoff v037 sha256:6fb109c294024b12ed940c31452cd50e706412f83deb6de342
 | 2026-12-11T22:05:40Z | readiness-rework | readiness-review | independent-challenger | handoff v037 frozen for SLICE-009 after readiness-032 rework (Q-177) |
 | 2026-12-11T22:07:51Z | readiness-review | handoff-approval | human:komy (product-owner) | review readiness-033 READY WITH ACCEPTED RISKS on handoff v037 sha256:6fb109c294024b12ed940c31452cd50e706412f83deb6de342e6c80427697c4f |
 | 2026-12-11T22:10:03Z | handoff-approval | ready-with-accepted-risks | lead | handoff v037 approved by komy (product-owner,risk-owner,sponsor) against sha256:6fb109c294024b12ed940c31452cd50e706412f83deb6de342e6c80427697c4f |
+| 2026-12-12T18:05:31Z | ready-with-accepted-risks | slicing | delivery-slicer | gate 5 reopened by komy: SLICE-009 done: TASK-017 to TASK-023 merged, main 5407f99, TASK-024 hosted sitting done 2026-12-12 with the copy on 5407f99 and the planner on. Re-slice so SLICE-010 becomes Now and plan its packet, starting with SPIKE-010; invalidated: delivery/v009 handoff/v037 |

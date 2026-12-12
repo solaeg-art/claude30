@@ -15,7 +15,7 @@ Current-owner: delivery-slicer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: gate 5 reopened by komy: readiness-034 F-108: SLICE-010 must also link FR-016 step 2 part, VER-027 and RISK-013 for the roadmap, requirements unchanged. komy chose to add them to SLICE-010, so the delivery map links them and the packet carries them; invalidated: delivery/v010 handoff/v037 → next: delivery-slicer
+Latest-handoff: delivery v011 approved by komy (product-owner,delivery-rep) against sha256:94b1bc05269587250146af004cf42648080f13c841736d37ef33aef3a18d7564; draft the Now-slice handoff packet → next: delivery-slicer
 
 ## Profile
 Profile: sensitive
@@ -55,7 +55,7 @@ Agent-toolkit-commit: 2db06e7f2ed25721f86de3aa95561f166d9c67c8
 ## Baselines
 Current-requirements: v029
 Current-design: v017
-Current-delivery: v010
+Current-delivery: v011
 Current-handoff: v037
 
 | Key | Type | Version | Hash | State |
@@ -154,6 +154,8 @@ Current-handoff: v037
 | design/v017 | design | v017 | sha256:411f73df942e7da93f8b32ec2b2e6326273e4b10c5d730be4508421c032ee1e2 | approved |
 | delivery/v010 | delivery | v010 | sha256:875c7058989c8d716cf48a29c28470dca29a0489a2f1851e22b2a030ab4706a5 | invalidated |
 | handoff/v038 | handoff | v038 | sha256:2896e10b361b0ebf3feda382da62edbc63afa2d459314e9c41d80a443c1803aa | withdrawn |
+| delivery/v011 | delivery | v011 | sha256:94b1bc05269587250146af004cf42648080f13c841736d37ef33aef3a18d7564 | approved |
+| handoff/v039 | handoff | v039 | sha256:c02c69edb09f347a71ca93e3a5076f0033549fdaa888b8de67d70b941bcc27c4 | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -202,6 +204,7 @@ Current-handoff: v037
 | requirements/v029 | sha256:8eea7fa145243e8878a57036c83ae48b3603c72113fb0eb796d5694b79ce664f | komy | product-owner | 2026-12-12T18:49:09Z | Approve version 29 (Recommended) | user-turn:2026-12-12/Approve version 29 | product-owner: the number rule per DEC-033 with ordinals refused in any sense, the pre-launch VER-039 refusal check, the kienyeji month 6 label, the step 1 and step 2 month and flag placement and the NFR-002 cut-plan timing become fixed for SLICE-010 and later work. Residual risk: more Claude texts refused so farmers see the fixed fallback, measured by VER-039. Reversible by reopening, which re-checks work built on it. F-090 and F-091 low stay open. |
 | design/v017 | sha256:411f73df942e7da93f8b32ec2b2e6326273e4b10c5d730be4508421c032ee1e2 | komy | architect,risk-owner,data-owner | 2026-12-12T23:04:21Z | Approve and accept (Recommended) | user-turn:2026-12-12/Design v17: Approve and accept | architect: design v017 rules for v029 and DEC-042 A become fixed for SLICE-010 and later, reversible by reopening which re-checks work built on it. risk-owner: RISK-208 accepted in its v017 wording, worst case a leaked test key of about USD 20 with no farmer data, other risks unchanged. data-owner: VER-039 real replies only on a closed copy with made-up fixtures and a deleted-after-use test key |
 | delivery/v010 | sha256:875c7058989c8d716cf48a29c28470dca29a0489a2f1851e22b2a030ab4706a5 | komy | product-owner,delivery-rep | 2026-12-12T23:17:09Z | Approve version 10 (Recommended) | user-turn:2026-12-12/Approve version 10 | product-owner: slice order fixed with SLICE-009 done, SLICE-010 Now starting with SPIKE-010, VER-039 in SLICE-015, rest unchanged. delivery-rep: order confirmed feasible, estimates stay with the building team |
+| delivery/v011 | sha256:94b1bc05269587250146af004cf42648080f13c841736d37ef33aef3a18d7564 | komy | product-owner,delivery-rep | 2026-12-12T23:38:19Z | Approve version 11 (Recommended) | user-turn:2026-12-12/Approve version 11 | product-owner: slice order as v010 with SLICE-010 also carrying FR-016 step 2 part, VER-027 and RISK-013. delivery-rep: order confirmed feasible, estimates stay with the building team |
 
 ## Questions
 | ID | Class | Gate | Question | Answer-owner | Resolution-owner | Due | State | Answer | Receipt |
@@ -501,7 +504,7 @@ Current-handoff: v037
 | RISK-226 | risk-owner | accepted | komy | Accept all (Recommended): design risks RISK-201 to RISK-226 as written in design v014 plus RISK-016 and RISK-017 | user-turn:2026-12-11/Risks: Accept all (Recommended) design v014 | sha256:2fc0e5af98ade5659bdcfaa5aec8cad59c13d2dd2534e74714a09388742ae7da |
 
 ## Coverage
-Coverage: delivery v010 sha256:875c7058989c8d716cf48a29c28470dca29a0489a2f1851e22b2a030ab4706a5: stage=delivery nodes=216 outcomes=1 requirements=98 verified=98 sliced=98 tasks=0
+Coverage: delivery v011 sha256:94b1bc05269587250146af004cf42648080f13c841736d37ef33aef3a18d7564: stage=delivery nodes=216 outcomes=1 requirements=98 verified=98 sliced=98 tasks=0
 
 ## Invalidations
 | When | From-gate | Impact | Invalidated | Reason | Human | Receipt |
@@ -854,3 +857,5 @@ Coverage: delivery v010 sha256:875c7058989c8d716cf48a29c28470dca29a0489a2f1851e2
 | 2026-12-12T23:28:18Z | slicing | readiness-review | independent-challenger | handoff v038 frozen for SLICE-010, 8 tasks TASK-025 to TASK-032, base 4aedfda |
 | 2026-12-12T23:33:49Z | readiness-review | readiness-rework | delivery-slicer | readiness-034 NOT READY: F-108 medium, F-109 low |
 | 2026-12-12T23:34:41Z | readiness-rework | slicing | delivery-slicer | gate 5 reopened by komy: readiness-034 F-108: SLICE-010 must also link FR-016 step 2 part, VER-027 and RISK-013 for the roadmap, requirements unchanged. komy chose to add them to SLICE-010, so the delivery map links them and the packet carries them; invalidated: delivery/v010 handoff/v037 |
+| 2026-12-12T23:37:47Z | slicing | delivery-approval | human:komy (product-owner) | delivery v011 frozen: SLICE-010 now links FR-016 step 2 part, VER-027 and RISK-013 per komy and readiness-034 F-108 |
+| 2026-12-12T23:38:19Z | delivery-approval | slicing | delivery-slicer | delivery v011 approved by komy (product-owner,delivery-rep) against sha256:94b1bc05269587250146af004cf42648080f13c841736d37ef33aef3a18d7564; draft the Now-slice handoff packet |

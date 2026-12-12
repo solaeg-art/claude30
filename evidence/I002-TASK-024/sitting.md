@@ -28,3 +28,5 @@ Made-up data only. No password, key, token value, env value or address is record
 - **K16:** planner database tables: django_migrations, planner_plan (2 rows), owner nakuru_owner.
 - **K17:** 0 plans (all 28 old-shape plans deleted by 0007).
 - **K18:** platform database: only planner_tableerrorcount (the two limits tables dropped). (The screenshot included the browser's console page address bar; not recorded; komy asked to crop to the terminal only.)
+- **K19:** both databases list 0009_drop_limits_models, 0008_table_error_count, 0007_delete_old_shape_plans, 0006_limits_check_and_counts.
+- **K20:** caddy Up 4 days; db Up 2 days (healthy); web Up 3 minutes; worker Up 3 minutes. Images after: caddy:2 4851e54a46b2, postgres:16 3950ad7c3148 (both unchanged), nakuru-platform:local d13a34b5ff25 for web and worker (was dfa4fa5c1911; rebuilt).

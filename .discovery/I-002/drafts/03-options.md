@@ -49,6 +49,14 @@
 > decision of 2026-12-10 (Option B, a copy of limits that Q-115 removed),
 > now superseded, with DEC-031 governing FR-009. Superseded records are
 > named in MANIFEST.md "Decisions" and are not cited here by id.
+>
+> **Latest check (2026-12-12): requirements v029.** Approved by komy
+> (sha256:8eea7fa145243e8878a57036c83ae48b3603c72113fb0eb796d5694b79ce664f,
+> `baselines/requirements/v029/`). Every decided record was read against it
+> in "Gate 3 check against requirements v029" at the end of this file. No
+> decided option becomes wrong; VER-039 opens one new choice, proposed as
+> **DEC-042**. The drivers below are kept as written for v022; v029 adds
+> VER-039 and LP-P5's report to driver 4 and changes nothing else in them.
 
 ## Decision drivers
 Grouped by the choice they decide. Ids are from requirements v022.
@@ -130,6 +138,7 @@ claim. None sends anything real to any outside company.
 | DEC-033 | architect | Who puts the numbers on the plan | A, planner-made tables and fixed lines, Claude's words around them with slots (medium) |
 | DEC-038 | data-owner | The picture company's interim status, the component check and the automatic stop | A, one record read by the check and the planner (medium) |
 | DEC-039 | product-owner | Whether the planner has a backup picture company when OpenAI fails or refuses (from SPIKE-009) | A, no backup: a failed picture shows the measured-drawing line, as CON-003 and FR-024 require (high) |
+| DEC-042 | data-owner | Where and with which key VER-039's real Claude replies are made before launch (added for requirements v029) | A, a closed test copy run by the building team, a separate test workspace and key given per run and removed afterwards (medium) |
 
 **Outcome (recorded 2026-12-11; added at Gate 4, pass 010).** komy decided:
 
@@ -185,3 +194,85 @@ Point for the lead, not a decision: DEC-017's fixed list does not name the
 7-day release; that does not change its decided option. The design's
 worked figures, warnings and backstop follow Option C (KES 10,000 a
 month, KES 20 a plan), decided in DEC-041.
+
+## Gate 3 check against requirements v029 (2026-12-12)
+Requirements v029 (sha256:8eea7fa145243e8878a57036c83ae48b3603c72113fb0eb796d5694b79ce664f,
+`baselines/requirements/v029/`, approved by komy as product-owner on
+2026-12-12) change v026 in the fifteenth to seventeenth passes listed in
+its "Changes in this rework": Q-180, Q-184, Q-185 (FR-003, NFR-006,
+VER-003: no number of any kind in Claude's text outside a slot, ordinals
+refused in any sense, "eleventh-hour" refused, "mara moja" allowed); Q-181
+(a profit label names the month in which the first sales fall, counted
+from the first birds' arrival; kienyeji month 6); Q-182, Q-183 and F-089
+(FR-019, FR-020, VER-032: the "not enough" top line's money range carries
+no month or flag on step 1, where both show once with the same range in
+the budget check, and carries "Last checked in [month]" and the old-figure
+flag beside it on step 2, shown and printed); NFR-002 (timed step 1 submits
+include cut plans); Q-186 (VER-039, new: real Claude replies for the
+made-up fixtures checked before launch, the refused share reported to komy,
+LP-P5). RISK-012 is unchanged; Q-187 (risk-owner, non-blocking) asks
+whether its likelihood still holds once the VER-039 report is in.
+
+Every decided record was read against these changes. **No decided option
+becomes wrong or unimplementable.** One genuinely new choice opens:
+VER-039 needs real Claude requests on a test copy, which the approved
+design forbids (only production holds a Claude key; test copies use the
+stand-in). It is proposed as **DEC-042** (data-owner): A, a closed test
+copy run by the building team with a separate test workspace and key
+given per run and removed afterwards; B, the hosted test copy with the key
+given only to a one-off command komy runs from the host console; defer
+blocks LP-P5 and so launch. Fixed in both: made-up fixtures only, a
+separate test workspace with a spend limit of about USD 20 and standard
+keeping, at most about KES 1,200 a full run (designer estimate), outside
+the production KES 25,000 cap, the key never in any file, log or chat.
+Recommended A (medium). No other v029 change opens a choice: Q-180 to
+Q-185 and Q-181 are rules the decided directions already carry, and the
+label-month, flag-placement and timing changes are design detail inside
+ADR-017, ADR-023 and the NFR-002 measurement.
+
+| Record | What v029 changes near it | Judgement |
+| --- | --- | --- |
+| DEC-033 (the planner writes every number, Option A) | Q-180: no number outside a slot, even one equal to the tables; Q-184, Q-185: ordinals are numbers and refused in any sense | Not affected; strengthened. Option A's reason was that "nearly any number written outside a slot is wrong"; v029 makes that "any". Option B (Claude writes the numbers) would now be forbidden by FR-003 outright. The added refusals may raise the share of withheld replies (RISK-012); that is measured by VER-039 and judged by komy under Q-187, not a reason to revisit the option |
+| DEC-007 (fixed rule-based check, Option A) | The number reader must also find ordinals in both languages in any sense ("first aid", "Kwanza, safisha banda", "eleventh-hour") and refuse them; "mara moja" stays allowed; NFR-006 gains borderline bad texts per language | Not affected. Option A's text speaks of comparing each number with allowed values; under v029 every number outside a slot is refused, which makes the rule-based reader simpler, and a word-list reader is the natural place for ordinals. Option B's second Claude review could only add refusals and would not help. The requirements, not the record, govern the refused kinds, as noted for DEC-017 at the v026 check |
+| DEC-022 (one month-by-month count, Option A) | Q-181: a profit label names the month in which the typical first sales fall, never earlier, instead of the rounded time to first sales | Not affected: the label reads the same count's first-sales month by a different rule. ADR-017 (13) changes (below) |
+| DEC-012 (Claude in the page request, Option A) | NFR-002's timed step 1 submits include plans cut to the birds that fit | Not affected: a cut plan makes the same single request after in-process arithmetic; the 90-second budget and SPIKE-011 stand |
+| DEC-011 (Anthropic standard keeping, planner workspace, Option A) | VER-039 sends made-up requests to Anthropic before launch | Not affected: DEC-011 governs the live planner's workspace. The VER-039 requests use a separate test workspace with made-up data only; where and with which key is DEC-042 |
+| DEC-017 (Claude cap ledger, Option A) | VER-039's cost before launch | Not affected: the ledger lives in production and counts live use; DEC-042 keeps the test spend outside it, bounded by the test workspace's limit |
+| DEC-024 (planner-drawn drawing) | FR-019 changes only where the money month and flag sit on step 2 | Not affected |
+| DEC-037 (tables as files) | The kienyeji label example; no change to how tables, sources or approvals are kept | Not affected |
+| DEC-002, DEC-003, DEC-008, DEC-010, DEC-014, DEC-015, DEC-016, DEC-025, DEC-031, DEC-032, DEC-035, DEC-036, DEC-038, DEC-039, DEC-041 | Nothing in their subject | Not affected |
+
+**What the Gate 4 design (v015, invalidated) must change for v029.**
+Points for the next design pass, not decisions:
+
+1. **Inputs and traceability.** Requirements v026 becomes v029 throughout
+   `04-system-design.md` and `05-data-and-risk.md`; new traceability rows for
+   Q-180 to Q-186 and VER-039.
+2. **ADR-004 (check).** Context restated for v029 FR-003 (no number of any
+   kind outside a slot); decision (3) names ordinals in English and Swahili
+   in any sense, and expressions built on an ordinal, as numbers the reader
+   refuses, with "mara moja" and other fixed expressions stating no amount
+   allowed through a reviewed allow-list; the NFR-006 set rebuilt for v029
+   (borderline bad texts per language, good texts slot-only, number-looking
+   words that state no amount). The Claude instructions (ADR-006, ADR-023
+   (2)) tell Claude to avoid ordinals entirely.
+3. **ADR-023 (1) and (5) (layouts, print).** The "not enough" top line's
+   money range carries no month or flag on step 1, where its month and flag
+   show once with the same range in the budget check; on step 2, shown and
+   printed, it carries "Last checked in [month]" and the old-figure flag
+   beside it (FR-019, FR-020, VER-032).
+4. **ADR-017 (13) (labels).** "Rounded to whole months" becomes the month,
+   counted from the first birds' arrival, in which the typical first sales
+   fall (layers month 5, kienyeji month 6, broilers week 6, Q-181); VER-214's
+   pinned label lines follow.
+5. **NFR-002 measurement.** The timing check and SPIKE-011's step 1 runs
+   include cut-plan submits.
+6. **VER-039, per DEC-042 once decided.** "Deployment", Keys, VER-205 and
+   RISK-208's treatment extended to the VER-039 run; the run added to the
+   launch-readiness step of "Rollout" and, under Option B, to "Operational
+   ownership"; the test-workspace cost line in "Capacity"; a coverage row
+   in `05-data-and-risk.md`. Under Option B, RISK-208's wording changes, so
+   komy's acceptance of it would be needed again.
+7. **RISK-012.** Wording unchanged in v029; its treatment row in the design
+   may cite VER-039 as a pre-launch measurement without changing the
+   requirement node. Q-187 stays with the risk-owner.

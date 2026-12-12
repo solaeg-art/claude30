@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: requirements-approved
+Status: designing
 Current-owner: system-designer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: requirements v029 approved by komy (product-owner) against sha256:8eea7fa145243e8878a57036c83ae48b3603c72113fb0eb796d5694b79ce664f → next: system-designer
+Latest-handoff: DEC-042 decided by komy, Option A. All other gate-3 decisions re-checked against requirements v029 and still fit → next: system-designer
 
 ## Profile
 Profile: sensitive
@@ -442,6 +442,7 @@ Current-handoff: v037
 | DEC-039 | 3 | product-owner | decided | sha256:6c73e5c5a6461d570bde717cf045f5d55325c9976e125f54589ab0ef3fcdf0c9 | none |
 | DEC-040 | 3 | sponsor | superseded | sha256:d02f43dd50ee2aabab1a9dc36c55f840f1994ad70b547f7bc1ce10fa3c057ab3 | DEC-041 |
 | DEC-041 | 3 | sponsor | decided | sha256:d24f15e19779b027fc0348c3433d47cfd54cae32b32595314eed7a1e4cac87ba | none |
+| DEC-042 | 3 | data-owner | decided | sha256:9fc78aa328112caf0dde389a27ed94de3ef87b6fe4b552a7c09af28b4e1641d0 | none |
 
 ## Risks
 | ID | Acceptance-owner | State | Human | Wording | Receipt | Risk-digest |
@@ -830,3 +831,5 @@ Coverage: requirements v029 sha256:8eea7fa145243e8878a57036c83ae48b3603c72113fb0
 | 2026-12-12T18:44:26Z | requirements-rework | requirements-review | independent-challenger | requirements v029 frozen. F-087 per Q-185, F-088 per Q-186 with VER-039, F-089 from Q-183, observations fixed |
 | 2026-12-12T18:48:36Z | requirements-review | requirements-approval | human:komy (product-owner) | requirements-028 PASS on v029 sha256:8eea7fa145243e8878a57036c83ae48b3603c72113fb0eb796d5694b79ce664f, F-090 and F-091 low open |
 | 2026-12-12T18:49:09Z | requirements-approval | requirements-approved | system-designer | requirements v029 approved by komy (product-owner) against sha256:8eea7fa145243e8878a57036c83ae48b3603c72113fb0eb796d5694b79ce664f |
+| 2026-12-12T18:54:54Z | requirements-approved | options-review | human:komy (data-owner) | requirements v029 approved. Gate-3 decisions re-checked against v029 and still fit. DEC-042 VER-039 real replies proposed for komy as data-owner |
+| 2026-12-12T22:41:48Z | options-review | designing | system-designer | DEC-042 decided by komy, Option A. All other gate-3 decisions re-checked against requirements v029 and still fit |

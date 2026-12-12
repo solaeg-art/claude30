@@ -266,14 +266,26 @@
 > Q-180. (3) **VER-003**: correct numbers outside a slot and unlisted
 > slots are checked as withheld; slot-only replies as shown. No other
 > node repeats the rule: BR-002, BR-010, FR-020, VER-023, VER-032, RISK-003
-> and RISK-012 stay word for word (reading 65 (c)); no RISK changes, so no
-> acceptance goes stale. The kienyeji label example "from about month 5"
-> under "The flock cycle" is **not** changed: it follows this file's own
-> label rule (typical time to first sales, rounded to whole months), so it
-> is not a wording slip; komy's 2026-12-12 ruling for TASK-018 (the month
-> the first sales fall in, kienyeji month 6) changes that rule and is put
-> as a proposed question (reading 65 (d)). Everything else is v026 word
-> for word.
+> and RISK-012 are not changed for this rule (reading 65 (c); FR-020 and
+> VER-032 change only for Q-182, below); no RISK changes, so no
+> acceptance goes stale. The kienyeji label example was first left
+> unchanged, because it followed this file's own rounding rule, and was
+> proposed as PQ-181; PQ-182 asked about komy's confirmed end-list
+> readings. komy answered both on 2026-12-12 (MANIFEST.md Questions,
+> receipts user-turn:2026-12-12/Yes, write my ruling in and
+> user-turn:2026-12-12/Yes, write them in), and they are written in:
+> (4) **"A mixed plan"** (Q-181): a profit label's month is the month,
+> counted from the arrival of the first birds, in which the first sales
+> fall, never earlier, in place of "rounded to whole months"; each type's
+> label follows the same rule (layers month 5, kienyeji month 6, broilers
+> week 6). (5) **"The flock cycle"** (Q-181): the kienyeji label example
+> becomes "from about month 6". (6) **FR-020** (Q-182): the "not enough"
+> top line's money range carries no month; that range's month shows with
+> it in the budget check (Statement, Acceptance-oracle, Source).
+> (7) **VER-032** (Q-182): the same exception in the planned check.
+> (8) **NFR-002** (Q-182): the timed step 1 submits include submits whose
+> plan is cut to the birds that fit (Scenario, Source; Measure
+> unchanged). Everything else is v026 word for word.
 
 ## Changes in this rework
 Ids are kept where their meaning still holds and are never reused. No graph
@@ -332,7 +344,7 @@ FR-015, CON-003, VER-009, VER-016, VER-025).
 | Changed in the twelfth pass (review requirements-022 F-082; Gate 2 reopen widened; komy's answers Q-171, Q-172) | BR-006, FR-008, FR-014, FR-025, NFR-005, RISK-006, VER-002, VER-008, VER-024, VER-037; "The first-year figure and when the setup money comes back" ("The restock line" wording; fixture (iv), new), "Exceptions" ("Monthly Claude cap reached", "Picture budget reached"), "Kinds of number in a plan" (the restock row), "Approval preconditions" points 4 and 5, "Open questions" | A Confirm pressed during a harm pause counts when pressed: set-asides kept from then past day 7, or the room check made then; the pause-press case in the VER-037 7-day fixture (Q-171, F-082). The Claude step 2 set-aside released 7 days after the plan's start on the same clock; a late confirmer gets step 2 only with room at that press, else a polite message and a later press checked again; the Claude pause message names no end date; the Claude 7-day fixture in VER-008 (Q-172; design-011 F-063). The restock wording of Q-165 (b); the two-dip fixture. RISK-006's statement and treatment change, so komy's acceptance of its v022 wording does not carry over |
 | Changed in the thirteenth pass (review requirements-023 F-083, F-084; komy's answer Q-173) | BR-006, BR-011, FR-008, FR-014, FR-025, NFR-005, NFR-007, VER-008, VER-024, VER-037; "Exceptions" ("Monthly Claude cap reached", "Picture budget reached"), "Approval preconditions" point 4, "Open questions" | A step 1 result held back by a harm pause keeps both its set-asides until 7 days after the resume, its 7 days counting from the resume (Q-173, F-083); the held-result fixture in VER-024, with presses during a harm pause after the release, one passing and one failing; FR-008 and FR-014 open with what changed since v014 and since the v022 approval, and FR-008's Source names which readings are confirmed (F-084); VER-008's title; the pause message and the late confirmer's message give advice that stays true when a pause lasts to the month change (analyst proposals). No RISK changes |
 | Changed in the fourteenth pass (small Gate 2 reopen of v025; review design-012 F-069; komy's answer Q-174) | BR-006, BR-011, FR-008, FR-014, FR-025, NFR-005, NFR-007, VER-008, VER-024, VER-037; "Exceptions" ("Monthly Claude cap reached", "Picture budget reached"), "Open questions", readings (56) (b), (59) (a), (61) and (64), new | A Confirm kept during a harm pause is withdrawn when komy's recorded finding names a table version its step 1 used: no step 2 or pictures from the old step 1, the step 1 remade first at the first counted visit after the resume, the farmer presses Confirm again on the corrected figures, and both set-asides stay set aside until 7 days after the resume, then are released no later than 1 hour after if he has not confirmed, whatever his visits (Q-174); the kept-then-noticed fixture in VER-024, pointed to from VER-008 and VER-037. No RISK changes |
-| Changed in the fifteenth pass (small Gate 2 reopen of v026; komy's answer Q-180; DEC-033) | FR-003, NFR-006, VER-003; "Approval preconditions" point 4 | Claude's text may hold no number outside a slot, whatever its kind and even when it equals the tables; the planner shows every number and fills every slot, and the allowed-kind and money rules apply to those values (FR-003); the test set's bad texts include correct numbers outside a slot and its good texts are slot-only, with words that look like number words but state no amount in place of correct numbers in words (NFR-006); the planned check follows (VER-003). The kienyeji label example is unchanged (reading 65 (d)). No RISK changes |
+| Changed in the fifteenth pass (small Gate 2 reopen of v026; komy's answers Q-180, Q-181, Q-182; DEC-033) | FR-003, NFR-006, VER-003, FR-020, VER-032, NFR-002; "How money ranges are built" ("A mixed plan", "The flock cycle"), "Approval preconditions" point 4, "Open questions" | Q-181: a profit label's month is the month in which the first sales fall, counted from the arrival of the first birds (kienyeji "from about month 6"). Q-182: the "not enough" top line's money range carries no month, its month showing in the budget check (FR-020, VER-032); the step 1 timing includes cut-plan submits (NFR-002). Q-180: Claude's text may hold no number outside a slot, whatever its kind and even when it equals the tables; the planner shows every number and fills every slot, and the allowed-kind and money rules apply to those values (FR-003); the test set's bad texts include correct numbers outside a slot and its good texts are slot-only, with words that look like number words but state no amount in place of correct numbers in words (NFR-006); the planned check follows (VER-003). No RISK changes |
 
 **Earlier risk acceptances do not carry over** (review requirements-015
 F-061). MANIFEST.md records komy's acceptance of RISK-001 to RISK-015 on
@@ -714,12 +726,16 @@ hold:
    label names that start month** (review requirements-018 F-078;
    analyst proposal for the English wording, for example "Whole plan,
    per month from about month 5, when the layers start laying: the
-   average over each type's cycle"; the month comes from the tables'
-   typical time to first sales, rounded to whole months, a timing the
-   tables give and FR-003 allows; final words with the translator and
-   the lawyer; joins the Q-070 list), and **each type's own monthly
-   label names its own start too** (from about week 6 for broilers,
-   from about month 5 for layers from day-old chicks), so the farmer can
+   average over each type's cycle"; the month is the month, counted
+   from the arrival of the first birds, in which the first sales fall
+   at the tables' typical time to first sales, so a label never names a
+   start before the first sales (komy's ruling of 2026-12-12, Q-181),
+   a timing the tables give and FR-003 allows; final words with the
+   translator and the lawyer; joins the Q-070 list), and **each type's
+   own monthly label names its own start too**, by the same rule (from
+   about week 6 for broilers, from about month 5 for layers from
+   day-old chicks, from about month 6 for kienyeji from day-old chicks,
+   Q-181), so the farmer can
    see that the total does not describe the months before. The months
    before that start, when only some types sell or none do, are not
    part of the monthly figure; they are counted month by month in the
@@ -1234,7 +1250,8 @@ when a flock ends, within the 36-month money view:
   5 months (about 22 weeks)**, is used for kienyeji everywhere a time to
   first egg is needed: the budget check's running costs until the first
   sales, the start month in the kienyeji profit label ("from about month
-  5" for day-old chicks), and the month-by-month count in every case,
+  6" for day-old chicks: the month in which the first eggs fall at about
+  22 weeks, Q-181), and the month-by-month count in every case,
   for the first flock and each new flock. The months with no eggs
   between flocks are then about 23 to 24 weeks for kienyeji. A later
   first egg means more months of costs before income, so this value
@@ -1604,10 +1621,10 @@ These must be true before the lead asks komy to approve the requirements.
    requirements-023 F-083; thirteenth pass) is answered and written in.
    Q-174 (blocking, from design review design-012 F-069; fourteenth pass)
    is answered and written in. Q-180 (blocking, the small Gate 2 reopen
-   of v026; fifteenth pass) is answered and written in. **Not yet met:**
-   PQ-181 (blocking: the label start month, reading 65 (d)) and PQ-182
-   (non-blocking: komy's confirmed end-list readings), proposed in the
-   fifteenth pass, are with the lead to record and ask.
+   of v026; fifteenth pass) is answered and written in. Q-181 (blocking)
+   and Q-182 (non-blocking), proposed in the fifteenth pass as PQ-181
+   and PQ-182, are answered and written in. No question proposed by the
+   analyst is open.
 5. **Risk acceptance is not given here, and earlier acceptances do not
    carry over** (review requirements-015 F-061). komy's statements that he
    accepts the risk of estimates without a qualified checker (Q-030,
@@ -2251,14 +2268,14 @@ Open-questions: none
 Owning-gate: 2
 Links: BR-010, BR-002
 Verification: VER-032
-Statement: Every price, cost, income and profit figure in a result is shown as a range (low to high, in KES) worked out from the fixed tables (FR-017); each shows, or sits under, the month its values were last checked; where a figure draws on values checked in different months, the oldest month is shown (analyst proposal). A range whose month last checked is more than 6 whole months before the current month (Kenya time) is flagged in the plan with a fixed line (Q-070) saying it may be out of date. Every feed price carries its bag size. Where the tables hold no recorded published source for a figure, the plan shows no number for it and a fixed line saying no reliable published figure was found (analyst reading: no number without a source); this applies to derived figures too: a cost, income, profit or comparison figure that would need any value with no recorded source shows no number and the same line (review requirements-015 F-054). Derived figures are worked out as bad, typical and good cases (Q-148) and shown as "How money ranges are built" says: three cases side by side, except "about X more" for money, the payback line (its months counted to when the setup money is back to stay through month 36, Q-162) and the restock line (Q-163), each one two-ended range from the good case to the bad case; wherever a case of profit per month (or of a way's profit in the comparison) goes below zero the fixed "You could lose money" line sits beside it; the fixed setup-loss line sits beside a payback line that says "not within 3 years" and beside a first-year case, or a case of a way's profit, that is not a running loss but whose setup money does not come back within 36 months; and beside a first-year case below zero whose monthly profit is not below zero and whose setup money is back to stay within 36 months, the fixed setup-not-yet-back line, or the setup-dipped line where that case's running total had reached the setup cost within the first 12 months and dropped below again ("How money ranges are built", which also sets the rule for a mix and for the comparison). Every result with money carries the money warning (BR-010), its [month] filled from the tables (the oldest month in the plan, analyst proposal). Profit is shown per month once the birds produce and as a first-year figure after setup costs, with when the setup money comes back (Q-150), and "about X more" for money is a range, as FR-002, FR-005 and "How much fits" set out (Q-143).
-Source: Q-116, Q-128, Q-130, Q-143, Q-148, Q-150, Q-160, Q-161, Q-162, Q-163 (user-turn:2026-12-11); SRC-060, SRC-063 (prices move; bag size; old figures)
+Statement: Every price, cost, income and profit figure in a result is shown as a range (low to high, in KES) worked out from the fixed tables (FR-017); each shows, or sits under, the month its values were last checked, except the money range in the "not enough" top line (FR-019), which carries no month, the month of that same range showing with it in the budget check (Q-182); where a figure draws on values checked in different months, the oldest month is shown (analyst proposal). A range whose month last checked is more than 6 whole months before the current month (Kenya time) is flagged in the plan with a fixed line (Q-070) saying it may be out of date. Every feed price carries its bag size. Where the tables hold no recorded published source for a figure, the plan shows no number for it and a fixed line saying no reliable published figure was found (analyst reading: no number without a source); this applies to derived figures too: a cost, income, profit or comparison figure that would need any value with no recorded source shows no number and the same line (review requirements-015 F-054). Derived figures are worked out as bad, typical and good cases (Q-148) and shown as "How money ranges are built" says: three cases side by side, except "about X more" for money, the payback line (its months counted to when the setup money is back to stay through month 36, Q-162) and the restock line (Q-163), each one two-ended range from the good case to the bad case; wherever a case of profit per month (or of a way's profit in the comparison) goes below zero the fixed "You could lose money" line sits beside it; the fixed setup-loss line sits beside a payback line that says "not within 3 years" and beside a first-year case, or a case of a way's profit, that is not a running loss but whose setup money does not come back within 36 months; and beside a first-year case below zero whose monthly profit is not below zero and whose setup money is back to stay within 36 months, the fixed setup-not-yet-back line, or the setup-dipped line where that case's running total had reached the setup cost within the first 12 months and dropped below again ("How money ranges are built", which also sets the rule for a mix and for the comparison). Every result with money carries the money warning (BR-010), its [month] filled from the tables (the oldest month in the plan, analyst proposal). Profit is shown per month once the birds produce and as a first-year figure after setup costs, with when the setup money comes back (Q-150), and "about X more" for money is a range, as FR-002, FR-005 and "How much fits" set out (Q-143).
+Source: Q-116, Q-128, Q-130, Q-143, Q-148, Q-150, Q-160, Q-161, Q-162, Q-163 (user-turn:2026-12-11); Q-182 (user-turn:2026-12-12/Yes, write them in); SRC-060, SRC-063 (prices move; bag size; old figures)
 Rationale: A money figure is only as good as its date and source.
 Owner: product-owner
 Priority: must
 Consequence-of-omission: Farmers act on old or invented money figures (RISK-016).
 Example: Given made-up tables with feed checked in February 2026 and iron sheets in May 2025, when a plan is shown in December 2026, then the feed range shows February 2026 and is flagged (10 months), the iron-sheet range shows May 2025 and is flagged, and the money warning says "last checked in May 2025".
-Acceptance-oracle: On a test copy with a moved clock: no money figure shows as one value, apart from the two FR-003 allows; every one carries its month; exactly the ranges older than 6 whole months are flagged; every feed price names its bag size; a figure with no recorded source, and a derived figure needing such a value, shows the no-figure line and no number; every three-case figure shows bad, typical and good cases equal to the three-case rule applied to the table values, and "about X more" for money, the payback line and the restock line each show one range whose ends equal the good-case and bad-case values; for the made-up loss fixture the "You could lose money" line appears beside each monthly-profit case below zero; for the made-up setup fixture the setup-not-yet-back line, and no loss line, appears beside each first-year case; for the made-up no-payback fixture the setup-loss line appears beside the bad-case first-year figure and beside the payback line, and the setup-not-yet-back line beside the typical and good first-year cases only; for the made-up late-payback fixture the payback follows the flock cycle; for the made-up dip fixture and ready-to-lay gap fixture the payback months are back-to-stay months with the dip sentence, the lines beside the payback line and first-year cases are those set out under "The first-year figure and when the setup money comes back", and each restock line carries its month last checked and the old-figure flag when its values are old (Q-162, Q-163); for the made-up kienyeji fixture every value borrowed from layers is recorded as low confidence and the borrowed-from-layers line appears (Q-161); a made-up spent-hen price last checked more than 6 whole months before carries its month and the old-figure flag; the money warning appears with the oldest month.
+Acceptance-oracle: On a test copy with a moved clock: no money figure shows as one value, apart from the two FR-003 allows; every one carries its month, except the "not enough" top line's money range, whose month shows with the same range in the budget check (Q-182); exactly the ranges older than 6 whole months are flagged; every feed price names its bag size; a figure with no recorded source, and a derived figure needing such a value, shows the no-figure line and no number; every three-case figure shows bad, typical and good cases equal to the three-case rule applied to the table values, and "about X more" for money, the payback line and the restock line each show one range whose ends equal the good-case and bad-case values; for the made-up loss fixture the "You could lose money" line appears beside each monthly-profit case below zero; for the made-up setup fixture the setup-not-yet-back line, and no loss line, appears beside each first-year case; for the made-up no-payback fixture the setup-loss line appears beside the bad-case first-year figure and beside the payback line, and the setup-not-yet-back line beside the typical and good first-year cases only; for the made-up late-payback fixture the payback follows the flock cycle; for the made-up dip fixture and ready-to-lay gap fixture the payback months are back-to-stay months with the dip sentence, the lines beside the payback line and first-year cases are those set out under "The first-year figure and when the setup money comes back", and each restock line carries its month last checked and the old-figure flag when its values are old (Q-162, Q-163); for the made-up kienyeji fixture every value borrowed from layers is recorded as low confidence and the borrowed-from-layers line appears (Q-161); a made-up spent-hen price last checked more than 6 whole months before carries its month and the old-figure flag; the money warning appears with the oldest month.
 Assumptions: A-004 (MANIFEST.md Assumptions, open), tested before launch by the farmer read-through (LP-P10, Q-155)
 Dependencies: FR-017; LP-P10
 Open-questions: none
@@ -2376,10 +2393,10 @@ Owning-gate: 2
 Links: FR-002, FR-005, FR-023
 Verification: VER-011
 Quality: performance (response time)
-Source: analyst proposal; komy decides (Q-025)
+Source: analyst proposal; komy decides (Q-025); Q-182 (user-turn:2026-12-12/Yes, write them in: step 1 timing includes cut-plan submits)
 Owner: product-owner
 Priority: should
-Scenario: A farmer (source) submits answers or confirms (stimulus) on a test copy with the AI and picture stand-ins timed like the real services (environment), on the planner (artifact); the result is shown (response).
+Scenario: A farmer (source) submits answers or confirms (stimulus), the step 1 submits timed including submits whose plan is cut to the birds that fit (FR-015; Q-182), on a test copy with the AI and picture stand-ins timed like the real services (environment), on the planner (artifact); the result is shown (response).
 Measure: 95 percent of step 1 results and step 2 texts shown within 60 seconds, and 95 percent of step 2 pages with all their AI pictures within 120 seconds (analyst proposal pending Q-025)
 Verification-method: timed test
 
@@ -2914,7 +2931,7 @@ Evidence-owner: tester (building team); inspection by product-owner
 
 ## VER-032 - Money figures are dated ranges, old ones flagged, warning present
 Owning-gate: 2
-Method: automated test with made-up tables holding values checked in different months, a value with no recorded source, a made-up loss fixture and a moved clock: every money figure is a range in KES with its month, apart from the typed budget and "up to about KES N more"; exactly the ranges more than 6 whole months old are flagged; every feed price names its bag size; a figure with no recorded source, and every derived figure needing it, shows the no-figure line and no number; every three-case figure shows bad, typical and good cases equal to the three-case rule applied to the table values (Q-148), and no case value appears on its own; "about X more" for money, the payback line and the restock line each show one range whose ends equal the good-case and bad-case values, and nothing else shows a two-ended range in place of three cases ("How money ranges are built"); the "You could lose money" line appears beside each case of profit per month (or of a way's profit) that goes below zero; for a made-up setup fixture the setup-not-yet-back line, and no loss line, appears beside each first-year case below zero; for a made-up no-payback fixture (monthly profit zero or more in every case, bad case not paying back within 36 months) the setup-loss line appears beside the bad-case first-year figure and beside the payback line, and the setup-not-yet-back line beside the typical and good first-year cases only, never beside a case that does not pay back within 36 months; for a made-up late-payback fixture the payback range's ends equal the month-by-month count through the flock cycle (Q-160) and the bad case shows the setup-loss line; for the made-up dip fixture and ready-to-lay gap fixture the payback range's ends are the back-to-stay months, the dip sentence's month is the earliest first-reach month of the cases that dip, the dip sentence follows the back-to-stay months and names the case that dips when only one does (good in the dip fixture, bad in the ready-to-lay gap fixture; Q-165 (a)), the ready-to-lay gap fixture's bad case shows "not within 3 years" with the setup-loss line and never the setup-not-yet-back line, and each restock line is one range in KES with its month last checked (Q-162, Q-163; review requirements-019 F-079); for a made-up kienyeji fixture every cycle value borrowed from layers is recorded as low confidence and the borrowed-from-layers line appears (Q-161); a made-up spent-hen price last checked more than 6 whole months before is flagged; the money warning appears word for word with the oldest month; plus inspection of the lawyer's check of the money warning (LP-P4)
+Method: automated test with made-up tables holding values checked in different months, a value with no recorded source, a made-up loss fixture and a moved clock: every money figure is a range in KES with its month, apart from the typed budget and "up to about KES N more"; the "not enough" top line's money range carries no month, and the same range in the budget check carries it (Q-182); exactly the ranges more than 6 whole months old are flagged; every feed price names its bag size; a figure with no recorded source, and every derived figure needing it, shows the no-figure line and no number; every three-case figure shows bad, typical and good cases equal to the three-case rule applied to the table values (Q-148), and no case value appears on its own; "about X more" for money, the payback line and the restock line each show one range whose ends equal the good-case and bad-case values, and nothing else shows a two-ended range in place of three cases ("How money ranges are built"); the "You could lose money" line appears beside each case of profit per month (or of a way's profit) that goes below zero; for a made-up setup fixture the setup-not-yet-back line, and no loss line, appears beside each first-year case below zero; for a made-up no-payback fixture (monthly profit zero or more in every case, bad case not paying back within 36 months) the setup-loss line appears beside the bad-case first-year figure and beside the payback line, and the setup-not-yet-back line beside the typical and good first-year cases only, never beside a case that does not pay back within 36 months; for a made-up late-payback fixture the payback range's ends equal the month-by-month count through the flock cycle (Q-160) and the bad case shows the setup-loss line; for the made-up dip fixture and ready-to-lay gap fixture the payback range's ends are the back-to-stay months, the dip sentence's month is the earliest first-reach month of the cases that dip, the dip sentence follows the back-to-stay months and names the case that dips when only one does (good in the dip fixture, bad in the ready-to-lay gap fixture; Q-165 (a)), the ready-to-lay gap fixture's bad case shows "not within 3 years" with the setup-loss line and never the setup-not-yet-back line, and each restock line is one range in KES with its month last checked (Q-162, Q-163; review requirements-019 F-079); for a made-up kienyeji fixture every cycle value borrowed from layers is recorded as low confidence and the borrowed-from-layers line appears (Q-161); a made-up spent-hen price last checked more than 6 whole months before is flagged; the money warning appears word for word with the oldest month; plus inspection of the lawyer's check of the money warning (LP-P4)
 Environment: test copy with made-up data; document review
 Evidence-owner: tester (building team); inspection by product-owner
 
@@ -3092,8 +3109,11 @@ user-turn:2026-12-12, label shown; Invalidations row
 | Id | Question (short) | komy's answer | Recommended? | Receipt label | Written into |
 | --- | --- | --- | --- | --- | --- |
 | Q-180 | FR-003 and NFR-006 allow correct numbers written in words in the AI text, but DEC-033 refuses any number outside a slot: update the wording, packet only SPIKE-010 until then, or change DEC-033? | Update the requirement wording; DEC-033 holds | yes | Update the requirement wording (Recommended) | FR-003, NFR-006, VER-003; reading (65) |
+| Q-181 | PQ-181: write komy's 2026-12-12 label-month ruling into the requirements (kienyeji label month 6, the month first sales fall in)? | Yes, write my ruling in | yes | Yes, write my ruling in (Recommended) | "A mixed plan", "The flock cycle"; reading (65) (d) |
+| Q-182 | PQ-182: write komy's confirmed end-list readings in (FR-020 top line without a month, the month in the budget check; NFR-002 timing includes cut-plan submits)? | Yes, write them in | yes | Yes, write them in (Recommended) | FR-020, VER-032, NFR-002; reading (65) (e) |
 
-### Proposed in the fifteenth pass (open; for the lead to record and ask)
+### Proposed in the fifteenth pass (since answered as Q-181 and Q-182; kept for the record)
+The text below is as proposed.
 
 ### PQ-181 - Which month a profit label starts from (komy's TASK-018 ruling, 2026-12-12)
 Class: blocking. Gate: 2. Answer owner: product-owner (komy). Due: before requirements approval of this reopen (before the SLICE-010 packet).
@@ -3834,20 +3854,28 @@ Recommended: (a). The warning goes wherever the drawing or the money figures go.
   (c) **Nodes left unchanged on purpose:** BR-002 (every number in the
   shown result comes from the tables, "the AI only explains"; still true),
   BR-010, FR-020 and VER-032 (their "two FR-003 allows" still points to
-  FR-003's kept exceptions, now applied to slot values), VER-023 (runs the
+  FR-003's kept exceptions, now applied to slot values; FR-020 and VER-032
+  change only for Q-182), VER-023 (runs the
   set; its wording does not repeat the rule), RISK-003 and RISK-012 (their
   wording stays, so komy's v022 acceptances are not made stale);
   "Kinds of number in a plan" keeps listing the kinds the planner may show,
   in figures or words, because it governs the planner's own layout and the
-  slot values. (d) **The kienyeji label example is not changed.** "The
-  flock cycle" says the kienyeji profit label starts "from about month 5"
-  for day-old chicks, and "A mixed plan" says a label's month is "the
-  tables' typical time to first sales, rounded to whole months" (22 weeks
-  is about 5.06 months, so 5). The example follows that rule, so it is not
-  a wording slip of the Q-180 kind. komy's ruling of 2026-12-12 for
-  TASK-018 (task T-037: the label's month is the month the first sales
-  fall in, so layers 5, kienyeji 6, broilers week 6) changes the rule
-  itself, and the layers example "from about month 5" only agrees with the
-  new rule. Writing it in changes a rule, so it is proposed as a question
-  (PQ-181) instead of edited. Note for the lead: this item is in T-037,
-  not on the end list in `docs/standing-approval-2026-12-12.md`.
+  slot values. (d) **The kienyeji label example.** v026 said the kienyeji
+  profit label starts "from about month 5" for day-old chicks, following
+  its rule "the tables' typical time to first sales, rounded to whole
+  months" (22 weeks is about 5.06 months, so 5), so it was not a wording
+  slip of the Q-180 kind and was first proposed as PQ-181. komy answered
+  it as Q-181 ("Yes, write my ruling in", user-turn:2026-12-12): the
+  label's month is the month in which the first sales fall, counted from
+  the arrival of the first birds (his TASK-018 ruling, task T-037), so
+  kienyeji month 6, layers month 5, broilers week 6; "A mixed plan" and
+  "The flock cycle" now say so. Reading: "the month in which the first
+  sales fall" is read as months of the month-by-month count, month 1
+  starting at the arrival of the first birds, as in "The first-year
+  figure and when the setup money comes back". (e) **Q-182** ("Yes, write
+  them in", user-turn:2026-12-12): FR-020 and VER-032 now say the "not
+  enough" top line's money range carries no month and its month shows
+  with the same range in the budget check; NFR-002's timed step 1 submits
+  include submits whose plan is cut to the birds that fit. PQ-182 had
+  recommended writing these at the next reopen; komy's recorded answer
+  has them written now, in this reopen.

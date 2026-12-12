@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: requirements-rework
-Current-owner: business-analyst
+Status: requirements-review
+Current-owner: independent-challenger
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: gate 2 reopened by komy: Q-180: FR-003 and NFR-006 allow correct numbers written in words in the AI text, DEC-033 refuses any number outside a slot and komy confirmed DEC-033 holds. Update the FR-003/NFR-006 wording to match DEC-033 before the SLICE-010 packet. Also fold in the other requirement wording items on komy's end list if the analyst finds them; invalidated: requirements/v026 design/v015 delivery/v009 handoff/v037 → next: business-analyst
+Latest-handoff: requirements v027 frozen. FR-003 NFR-006 VER-003 aligned to DEC-033 per Q-180. Q-181 label month. Q-182 FR-020 VER-032 NFR-002 readings → next: independent-challenger
 
 ## Profile
 Profile: sensitive
@@ -147,6 +147,7 @@ Current-handoff: v037
 | delivery/v009 | delivery | v009 | sha256:a572feaae4d6bbab31a3eefd240d19d3bd75464052abf535479721ae3074fa04 | invalidated |
 | handoff/v036 | handoff | v036 | sha256:73588a494de5ff766632e6f4ebde06ebefce87a7a22b0ab99e66be074677aa6e | withdrawn |
 | handoff/v037 | handoff | v037 | sha256:6fb109c294024b12ed940c31452cd50e706412f83deb6de342e6c80427697c4f | invalidated |
+| requirements/v027 | requirements | v027 | sha256:40df3ef8bb84a57abf4eb68e1fcb988438b6b7d524345502486cabef6cdb58b4 | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -814,3 +815,4 @@ Coverage: handoff v037 sha256:6fb109c294024b12ed940c31452cd50e706412f83deb6de342
 | 2026-12-11T22:10:03Z | handoff-approval | ready-with-accepted-risks | lead | handoff v037 approved by komy (product-owner,risk-owner,sponsor) against sha256:6fb109c294024b12ed940c31452cd50e706412f83deb6de342e6c80427697c4f |
 | 2026-12-12T18:05:31Z | ready-with-accepted-risks | slicing | delivery-slicer | gate 5 reopened by komy: SLICE-009 done: TASK-017 to TASK-023 merged, main 5407f99, TASK-024 hosted sitting done 2026-12-12 with the copy on 5407f99 and the planner on. Re-slice so SLICE-010 becomes Now and plan its packet, starting with SPIKE-010; invalidated: delivery/v009 handoff/v037 |
 | 2026-12-12T18:14:32Z | slicing | requirements-rework | business-analyst | gate 2 reopened by komy: Q-180: FR-003 and NFR-006 allow correct numbers written in words in the AI text, DEC-033 refuses any number outside a slot and komy confirmed DEC-033 holds. Update the FR-003/NFR-006 wording to match DEC-033 before the SLICE-010 packet. Also fold in the other requirement wording items on komy's end list if the analyst finds them; invalidated: requirements/v026 design/v015 delivery/v009 handoff/v037 |
+| 2026-12-12T18:27:42Z | requirements-rework | requirements-review | independent-challenger | requirements v027 frozen. FR-003 NFR-006 VER-003 aligned to DEC-033 per Q-180. Q-181 label month. Q-182 FR-020 VER-032 NFR-002 readings |

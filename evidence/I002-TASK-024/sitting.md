@@ -13,3 +13,4 @@ Made-up data only. No password, key, token value, env value or address is record
 - **K3:** app.env 25 lines; sha256 `.env` a3d5c3b5a7a0828f03d794174fd88b203e8df5a865ee1d4e8349f21e4f62ffe1, `app.env` 49d8a9a529a819d8b52fe0d1d06c431a91974b46e6a766fe17b674e3d9707606 (must match at K36).
 - **K4:** "no AI or picture key name".
 - **K5:** switch on: True; client LIVE: False (stand-in); ai credential set: False; admins: 0 (plus the shell's "69 objects imported automatically" banner).
+- **K6:** db container id cf9011434b0bb507166a8c6a48deb2c434618d57b27e35558d456232d2ad3777 (must be the same at K21).

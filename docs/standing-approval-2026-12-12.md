@@ -34,7 +34,7 @@ Open points decided by the lead and items for komy to confirm or change:
   and VER-032 require (komy: keep both for now).
 - TASK-020: no month on the top line's money range; the same range's month shows in the
   budget check (lead's reading of FR-020).
-- Step 1 does not list the houses and other places yet (to be checked against later tasks).
+- Step 1 does not list the houses and other places: none of TASK-019 to TASK-023 shows them; design v015 flow 2 (i) lists step 1's sections without them, and they come with the drawing and step 2 (SLICE-010). Confirm or change.
 - The money count's English lines have no Swahili yet (before launch).
 - TASK-020 process note: the reviewer's second round asked for changes, and the lead sent a
   third fix round instead of stopping to ask komy, as the building team's two-round limit

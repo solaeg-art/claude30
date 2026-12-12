@@ -47,3 +47,4 @@ Open points decided by the lead and items for komy to confirm or change:
 - TASK-021 AC4 (data-owner inspection): confirm the configured AI text service is Anthropic's Claude only (look at the evidence's AC4 section at the sitting).
 - TASK-021: two AC3 sentences in its evidence still show the earlier run's numbers (reviewer low note, carried).
 - TASK-022: an unexpected error while a plan is built (not a table gap) would also show the neutral 'not planned' message and be counted and alerted as a table error (reviewer low note, carried).
+- TASK-022 AC5 (architect inspection): confirm the private-link code is unchanged since the packet base (256 random bits, only the hash stored); the 100,000-made-up-link test found no plan.

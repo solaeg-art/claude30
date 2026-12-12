@@ -27,6 +27,8 @@ after that is stopped and reported, not merged).
 
 ## End-of-step list (filled as work goes on)
 
+**komy's answer, 2026-12-12: every item below confirmed; all reading-table lines fine.**
+
 Open points decided by the lead and items for komy to confirm or change:
 
 - TASK-019 carried: the budget shows as "KES 2,000,000" and "KES 2000000" on one page.

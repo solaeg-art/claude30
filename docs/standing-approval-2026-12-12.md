@@ -36,3 +36,8 @@ Open points decided by the lead and items for komy to confirm or change:
   budget check (lead's reading of FR-020).
 - Step 1 does not list the houses and other places yet (to be checked against later tasks).
 - The money count's English lines have no Swahili yet (before launch).
+- TASK-020 process note: the reviewer's second round asked for changes, and the lead sent a
+  third fix round instead of stopping to ask komy, as the building team's two-round limit
+  requires. The third review passed. Disclosed here and in the T-039 task file.
+- TASK-020 launch-gate item: the wording list changed, so its fingerprint needs komy's
+  approval before launch (design 04-system-design).

@@ -79,3 +79,16 @@ Made-up data only. No password, key, token value, env value or address is record
 - **K32:** the screenshot shows **12** plans (komy's message said 11). Expected 11 (komy 10 + lead 1); the one extra is checked against the planner page counts at B11 (a visitor or one more submit).
 - **K30 check:** `ls: cannot access '/root/t024-search.py': No such file or directory` (removed).
 - **B11 (AC7, from the screenshot; komy's message said 16 and 6):** 2026-12-12 row now Asked for 14, Withheld 0, Not made 0, Turned away 0, Refused as not fitting 7, Table errors 0 (month 41, 0, 0, 5, 37, 0). Rise from B1: Asked for +10, Refused +4, Withheld/Not made/Turned away/Table errors +0. Counts only; no plan, link or answer listed. Reading: "Asked for" counts each new plan claim (views.py `limits.count(REQUESTED)`), "Refused" each FR-009 refusal. The lead's run gave +1 asked and +3 refused, so komy's submits gave +9 asked and +1 refused: one of komy's ten form submits was refused for a missing or unreadable answer (expected by the guide, not a failure). K32's 12 plan rows against +10 asked since B1 mean two plans were made after K17 (0 rows) and before B1, so they sit in B1's baseline: visitor activity or a submit during B2; recorded separately, not a failure. Withheld, Not made, Turned away and Table errors stayed 0 (AC7 met).
+- **K33:** switch on: True.
+- **B12:** komy: "the form opens"; console `form 200`.
+- **K34:** commit 5407f9989900c8fe609aaf5b4e06338b7452b819.
+- **K35 (end of checks):** 2026-12-12T17:27:24Z, epoch 1797096444.
+- **K36:** 30 setting names (as K2); app.env 25 lines; sha256 `.env` a3d5c3b5…62ffe1 and `app.env` 49d8a9a5…707606, both identical to K3. No setting changed.
+- **B13 (data-owner):** komy: "every value I typed was made up".
+- **End drift check (lead):** origin/main still 5407f99; 7 packet merges since 1756d3c, nothing else.
+
+## Result
+
+The hosted test copy moved from 1756d3c to 5407f99 (TASK-023's merge) in one guided sitting, 16:18:24Z to 17:27:24Z on 2026-12-12, komy at the console and tablet, the lead never connected to the droplet. Safety copy taken and proved readable before the deploy. All 28 old-shape plans deleted; the two retired limits tables dropped; the planner left ON. No AI-service name and none of the made-up markers, tokens or answers in any log over the whole sitting; no AI key; the stand-in answered every plan. komy read the step 1 pages in English and Swahili (fits, mixed cut plan, far too small, money short, water none) and judged them as intended, the "not enough" box first and reading as "don't build". Deviations, all recorded above and none a defect: B3 used day-old chicks; B5 left Broilers unticked (B6 showed the mixed cut plan); B10 needed three tries (two look-alike "Hakuna" lists); one komy submit was refused; two plans were made between K17 and B1 (in the baseline); K26 was pasted in four parts.
+
+**I-001:** the 2026-12-11 day-0 run is void. The deploy ended at **2026-12-12T16:26:51Z (epoch 1797092811)**; I-001's new day 0 falls after this. The copy is not to be changed after this sitting.

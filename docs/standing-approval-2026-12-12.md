@@ -11,7 +11,7 @@ questions. It applies to the building team's work on TASK-020 to TASK-023 only.
    or changed English draft and Swahili line from TASK-020 to TASK-023 is collected into one
    reading table. komy reads it in one sitting at the end, before the hosted test copy is
    updated (TASK-024). Tasks may merge before that reading. Nothing reaches the hosted copy
-   or any farmer until komy has read and any line he marks wrong is fixed and re-read.
+   or any farmer until komy has read and any line komy marks wrong is fixed and re-read.
 3. **Open points.** Where the approved requirements do not settle a question, the lead
    chooses the option that best follows the honest-advice rules, records it, and lists every
    such choice for komy at the end to confirm or change. A conflict with pinned approved

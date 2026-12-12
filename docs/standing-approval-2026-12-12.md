@@ -41,3 +41,4 @@ Open points decided by the lead and items for komy to confirm or change:
   requires. The third review passed. Disclosed here and in the T-039 task file.
 - TASK-020 launch-gate item: the wording list changed, so its fingerprint needs komy's
   approval before launch (design 04-system-design).
+- TASK-023: the step 1 timing measure (NFR-002, 100 timed submits) includes cut-plan submits, which run the second money count TASK-020 added (lead's addition to the packet's AC7).

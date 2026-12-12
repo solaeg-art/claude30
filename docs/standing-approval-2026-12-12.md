@@ -56,3 +56,7 @@ Open points decided by the lead and items for komy to confirm or change:
 - TASK-023 AC1 (architect inspection): look over the list of removed and changed tests in the evidence.
 - TASK-023 AC3 (data-owner inspection): confirm the old-plan upgrade test used made-up plans only.
 - TASK-023: 43 unused wording lines were removed (nothing added or changed); listed for information in the reading.
+
+## Found at the TASK-024 sitting (for later, not yet decided)
+
+- On the Swahili form, the water list and the power list come one after the other and both offer "Hakuna"; komy picked the wrong one once. A label or order change could prevent this (a wording/design change for a later task).

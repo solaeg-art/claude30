@@ -220,7 +220,7 @@ now also covers that test key, you would need to accept RISK-208 again.
 | Observation: the broiler setup-dipped check is a rule check, not a full fixture | ADR-017 (11); VER-214 |
 | Earlier observations: VER-028's deadline check timing and owner; LP-P10's minimum farmers and languages | VER-217; Q-166; "Operational ownership" |
 | Requirements v029: Q-180, Q-184, Q-185 no number of any kind outside a slot; ordinals refused in any sense, "eleventh-hour" refused, "mara moja" allowed; NFR-006 set rebuilt | ADR-004 (3), (3a) and the NFR-006 set; ADR-023 (2) and ADR-006 (instructions avoid ordinals); VER-023 |
-| Requirements v029: Q-181 a profit label names the month in which the typical first sales fall | ADR-017 (13); VER-214 (7) |
+| Requirements v029: Q-181 a profit label names the month in which the typical first sales fall; Q-188 week 1 and month 1 count days 1 to 7 and 1 to 365/12 (day 42 is week 6) | ADR-017 (13); VER-214 (7) |
 | Requirements v029: Q-182, Q-183, F-089 the "not enough" top line's money month and flag (step 1 in the budget check, step 2 beside the range, shown and printed) | ADR-023 (1), (5) |
 | Requirements v029: Q-182 step 1 timing includes cut-plan submits | NFR-002 trace row; "Observability" (plan time); SPIKE-011 |
 | Requirements v029: Q-186 VER-039 real Claude replies for the made-up fixtures checked before launch | DEC-042; "Deployment" (Keys); TB-5; "Capacity"; "Rollout" step 6; ADR-006; 05 VER-205, RISK-208, retention row |
@@ -1328,25 +1328,18 @@ ADRs:
 
 ## Questions for komy
 Pass 016 raised none: DEC-042 is decided (Option A) and Q-180 to Q-186
-are written into v029. Pass 017 proposes one, from review design-016's
-observation:
+are written into v029. Pass 017's one question, from review design-016's
+observation, is answered:
 
-- **PQ (proposed; class: non-blocking for design freeze, needed before
-  the real tables are approved; answer owner: komy as product-owner).
-  Broiler label at a whole week.** Your rule (Q-181) puts a profit label
-  in the week the first sale falls, counted from arrival, and never
-  earlier. If the approved tables give a typical sale at exactly 6 weeks
-  (day 42), that falls at the start of week 7, so broiler plans would say
-  "from about week 7", while the requirements' example says "from about
-  week 6" for broilers "sold at about 5 to 6 weeks". (a) Keep the rule:
-  a sale on day 42 shows week 7 (as designed, ADR-017 (13), VER-214 (7));
-  (b) count a sale on the last day of a week in that week, so day 42
-  shows week 6 (a small change to the label rule for broilers; it would
-  need a requirements wording check by the lead). Recommended (a), low
-  confidence: it follows your rule exactly and never names a start
-  before the sale; (b) matches the example's wording.
+- **Q-188 (broiler label at a whole week): "about week 6".** komy
+  (product-owner, user-turn:2026-12-12/about week 6) chose to count week 1
+  as days 1 to 7 after the arrival, so a first sale on day 42 is labelled
+  week 6; months are counted the same way (month 1 is days 1 to 365/12),
+  and a sale on day 0 falls in week 1 and month 1. Built in ADR-017 (13)
+  and pinned by VER-214 (7); the count's event months, the payback, the
+  dip sentence and the restock X are unchanged.
 
-No other question is open for this design. Q-187
+No question is open for this design. Q-187
 (risk-owner, non-blocking: whether RISK-012's likelihood still holds once
 the VER-039 report is in) stays with komy and blocks no design step.
 komy decided DEC-041 as sponsor
@@ -1600,7 +1593,7 @@ it is resolved in pass 017. No finding is disputed.
 | Finding | Resolution | Where |
 | --- | --- | --- |
 | F-072 (low) the VER-039 report had no outcome for layout refusals or for fixtures with no reply | Layout refusal has its own reason; every fixture ends shown, refused (with reason) or no reply (with class), none dropped; no-reply counted and reported separately, out of the refused share; incomplete-run and rerun rule; report totals checked per language and step | ADR-004; "Deployment" Keys; 05 VER-205 |
-| Observations | Diagram label, RISK-012 "What remains", ADR-006 Links and the English allow-list fixed as wording; the broiler day-42 label put to komy as a proposed question; the closed copy's live-client mechanism and komy's key hand-over are left for the launch-readiness packet, as the review says | "Changes in pass 017"; "Questions for komy" |
+| Observations | Diagram label, RISK-012 "What remains", ADR-006 Links and the English allow-list fixed as wording; the broiler day-42 label put to komy and built as his answer Q-188 (day 42 is week 6); the closed copy's live-client mechanism and komy's key hand-over are left for the launch-readiness packet, as the review says | "Changes in pass 017"; "Questions for komy" |
 
 ## Changes in pass 017
 **Pass 017 (review design-016).** Nothing else changed.
@@ -1612,7 +1605,7 @@ it is resolved in pass 017. No finding is disputed.
 | Observation: RISK-012 "What remains" | Names the larger v029 remainder: a higher share of good replies withheld than the fixed set shows, no pass mark, measured by VER-039 and judged by komy (Q-187), beside RISK-205 | 05 RISK-012 row |
 | Observation: ADR-006 Links | RISK-208 and VER-039 added | ADR-006 |
 | Observation: English allow-list | Whether "once" and "at once" state an amount or join the allow-list is decided in the allow-list review; the NFR-006 set then holds an English case of that decision | ADR-004 (3a) |
-| Observation: broiler label at day 42 | Not edited; put to komy as a question ("Questions for komy") | ADR-017 (13), VER-214 (7) unchanged |
+| Observation: broiler label at day 42 | Put to komy and answered as Q-188 ("about week 6"): labels count week 1 as days 1 to 7 after the arrival, and months alike (month 1 is days 1 to 365/12), with a day-0 sale in week 1 and month 1; a first sale on day 42 is week 6; labels only, so the count's event months, payback, dip sentence and restock X are unchanged | ADR-017 (13); 05 VER-214 (7); "Questions for komy" |
 
 The RISK-012 row in `05` is a design treatment row; the requirement node
 RISK-012 is unchanged. No RISK node's wording changed in pass 017;

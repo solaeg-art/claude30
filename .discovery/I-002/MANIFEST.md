@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: design-rework
-Current-owner: system-designer
+Status: design-review
+Current-owner: architecture-reviewer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: design-016 CHANGES_REQUESTED: F-072 low → next: system-designer
+Latest-handoff: design v017 frozen: F-072 fixed, observations fixed, Q-188 and Q-189 label counting → next: architecture-reviewer
 
 ## Profile
 Profile: sensitive
@@ -150,7 +150,8 @@ Current-handoff: v037
 | requirements/v027 | requirements | v027 | sha256:40df3ef8bb84a57abf4eb68e1fcb988438b6b7d524345502486cabef6cdb58b4 | withdrawn |
 | requirements/v028 | requirements | v028 | sha256:df238f080bdcd383db6e4aaa898d4cf272f8d7cb906f7688ef1db5af391aba3a | withdrawn |
 | requirements/v029 | requirements | v029 | sha256:8eea7fa145243e8878a57036c83ae48b3603c72113fb0eb796d5694b79ce664f | approved |
-| design/v016 | design | v016 | sha256:25f9a96dbf6b154264705ef2dfc8171ed73eb678ac06fc98f795ec25327ce0e9 | candidate |
+| design/v016 | design | v016 | sha256:25f9a96dbf6b154264705ef2dfc8171ed73eb678ac06fc98f795ec25327ce0e9 | withdrawn |
+| design/v017 | design | v017 | sha256:411f73df942e7da93f8b32ec2b2e6326273e4b10c5d730be4508421c032ee1e2 | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -389,6 +390,7 @@ Current-handoff: v037
 | Q-186 | blocking | 2 | F-088: add a pre-launch check that measures the share of real Claude replies refused under the no-number-outside-a-slot rule, or rely on the FR-012 alert only? | product-owner | lead | before requirements freeze | answered | Yes, test before launch, Recommended. A pre-launch check on real Claude replies for made-up farms, with the refused share reported to komy | komy; user-turn:2026-12-12/Yes, test before launch |
 | Q-187 | non-blocking | 2 | PQ-187: does RISK-012's medium likelihood still hold after DEC-033 and Q-185? Recommended to judge it when the VER-039 report is in. | risk-owner | lead | when the VER-039 report is in | open | — | none |
 | Q-188 | non-blocking | 4 | Broiler label at a whole week: if the first sale falls on exactly day 42, should the label say about week 6, counting week 1 as days 1 to 7, or about week 7, counting from day 0? | product-owner | lead | before the real tables are approved | answered | about week 6, Recommended. Count week 1 as days 1 to 7, so day 42 is week 6 | komy; user-turn:2026-12-12/about week 6 |
+| Q-189 | non-blocking | 4 | Do label months follow the same counting as Q-188 weeks, month 1 being the first month after arrival? | product-owner | lead | before design freeze | answered | Yes, months the same way, Recommended | komy; user-turn:2026-12-12/Yes, months the same way |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |
@@ -837,3 +839,4 @@ Coverage: requirements v029 sha256:8eea7fa145243e8878a57036c83ae48b3603c72113fb0
 | 2026-12-12T22:41:48Z | options-review | designing | system-designer | DEC-042 decided by komy, Option A. All other gate-3 decisions re-checked against requirements v029 and still fit |
 | 2026-12-12T22:49:28Z | designing | design-review | architecture-reviewer | design v016 frozen for requirements v029 and DEC-042 |
 | 2026-12-12T22:54:24Z | design-review | design-rework | system-designer | design-016 CHANGES_REQUESTED: F-072 low |
+| 2026-12-12T23:00:35Z | design-rework | design-review | architecture-reviewer | design v017 frozen: F-072 fixed, observations fixed, Q-188 and Q-189 label counting |

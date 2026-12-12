@@ -1178,7 +1178,7 @@ line and no content. Use the same term list as the search that printed the
 `UNDATED MATCH` (K28's `"anthropic"` or K29's list, the whole quoted string).
 
 ```
-python3 - "TERM_LIST" <<'PY'
+python3 - TERM_LIST <<'PY'
 import datetime, gzip, os, sys
 terms = [t for t in sys.argv[1].split(",") if t]
 for base, dirs, files in os.walk("/var/log"):
@@ -1202,16 +1202,19 @@ for base, dirs, files in os.walk("/var/log"):
 PY
 ```
 
-(Replace `TERM_LIST` with the quoted list; paste back only the output, never the
-command line.)
+Replace `TERM_LIST` with the term list exactly as it appears in the K28 or K29
+command, **including its quotes**. Paste back only the output, never the command
+line.
 
-**What you should see:** a few lines `file count time`, or nothing.
+**What you should see:** at least one line `file count time`. This box is run only
+because the program found a match, so some file must be listed.
 
 **Reading, done by the lead:** if **every** file listed was last written **before
 the sitting start (K8)**, none of its lines can come from this sitting, and the
 `UNDATED MATCH` is closed (record the files, counts and times). If any file was
 last written **after** K8 and its matches are not already shown as `BEFORE WINDOW`
-by the program, **stop** (S9); do not delete anything. Run it twice if you like;
+by the program, **stop** (S9); do not delete anything. **Also stop (S9) if the output is empty**
+(a match was found, so an empty list means something is wrong). Run it twice if you like;
 the counts of a file written after K8 may grow, the others must not.
 
 ## K30. Remove the search program

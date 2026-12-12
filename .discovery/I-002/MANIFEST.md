@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: requirements-review
-Current-owner: independent-challenger
+Status: requirements-approved
+Current-owner: system-designer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: requirements v029 frozen. F-087 per Q-185, F-088 per Q-186 with VER-039, F-089 from Q-183, observations fixed → next: independent-challenger
+Latest-handoff: requirements v029 approved by komy (product-owner) against sha256:8eea7fa145243e8878a57036c83ae48b3603c72113fb0eb796d5694b79ce664f → next: system-designer
 
 ## Profile
 Profile: sensitive
@@ -53,7 +53,7 @@ Agent-toolkit-commit: 2db06e7f2ed25721f86de3aa95561f166d9c67c8
 | --- | --- | --- | --- |
 
 ## Baselines
-Current-requirements: v026
+Current-requirements: v029
 Current-design: v015
 Current-delivery: v009
 Current-handoff: v037
@@ -149,7 +149,7 @@ Current-handoff: v037
 | handoff/v037 | handoff | v037 | sha256:6fb109c294024b12ed940c31452cd50e706412f83deb6de342e6c80427697c4f | invalidated |
 | requirements/v027 | requirements | v027 | sha256:40df3ef8bb84a57abf4eb68e1fcb988438b6b7d524345502486cabef6cdb58b4 | withdrawn |
 | requirements/v028 | requirements | v028 | sha256:df238f080bdcd383db6e4aaa898d4cf272f8d7cb906f7688ef1db5af391aba3a | withdrawn |
-| requirements/v029 | requirements | v029 | sha256:8eea7fa145243e8878a57036c83ae48b3603c72113fb0eb796d5694b79ce664f | candidate |
+| requirements/v029 | requirements | v029 | sha256:8eea7fa145243e8878a57036c83ae48b3603c72113fb0eb796d5694b79ce664f | approved |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -195,6 +195,7 @@ Current-handoff: v037
 | delivery/v008 | sha256:38d7dad6c53f95a78d85bda1e334d66b99005f5c06da4ad41b6076143bb0e8b2 | komy | product-owner,delivery-rep | 2026-12-11T18:17:38Z | Approve, doable (Recommended): delivery map v008, same slices as v007, citing design v015 | user-turn:2026-12-11/Plan v8: Approve, doable (Recommended) | product-owner: SLICE-009 is the Now slice and SLICE-010 to SLICE-016 follow in the stated order, reversible until the handoff is approved. delivery-rep: komy confirms the plan is doable, approving each step and doing the guided sittings, with code joining main after the I-001 day-8 sitting. |
 | delivery/v009 | sha256:a572feaae4d6bbab31a3eefd240d19d3bd75464052abf535479721ae3074fa04 | komy | product-owner,delivery-rep | 2026-12-11T18:53:16Z | Approve, doable (Recommended): delivery map v009, same slices, Q-176 timing | user-turn:2026-12-11/Plan v9: Approve, doable (Recommended) | product-owner: SLICE-009 is the Now slice, merged task by task and deployed to the hosted test copy once built and checked, the I-001 8-day test restarts after that deploy, reversible until the handoff is approved. delivery-rep: komy confirms the plan is doable, approving each step and doing one guided sitting. |
 | handoff/v037 | sha256:6fb109c294024b12ed940c31452cd50e706412f83deb6de342e6c80427697c4f | komy | product-owner,risk-owner,sponsor | 2026-12-11T22:10:03Z | Approve (Recommended): step 1 work packet v037 for SLICE-009 | user-turn:2026-12-11/Packet v37: Approve (Recommended) | product-owner: SLICE-009 is built as TASK-017 to TASK-024, merged task by task and deployed to the hosted test copy in one guided sitting, reversible by switching the planner off. risk-owner: the 20 listed residual risks stay accepted as recorded. sponsor: the listed planner test removals and changes, including the one svg line, are allowed, and no hosted update from main happens until the sitting. |
+| requirements/v029 | sha256:8eea7fa145243e8878a57036c83ae48b3603c72113fb0eb796d5694b79ce664f | komy | product-owner | 2026-12-12T18:49:09Z | Approve version 29 (Recommended) | user-turn:2026-12-12/Approve version 29 | product-owner: the number rule per DEC-033 with ordinals refused in any sense, the pre-launch VER-039 refusal check, the kienyeji month 6 label, the step 1 and step 2 month and flag placement and the NFR-002 cut-plan timing become fixed for SLICE-010 and later work. Residual risk: more Claude texts refused so farmers see the fixed fallback, measured by VER-039. Reversible by reopening, which re-checks work built on it. F-090 and F-091 low stay open. |
 
 ## Questions
 | ID | Class | Gate | Question | Answer-owner | Resolution-owner | Due | State | Answer | Receipt |
@@ -490,7 +491,7 @@ Current-handoff: v037
 | RISK-226 | risk-owner | accepted | komy | Accept all (Recommended): design risks RISK-201 to RISK-226 as written in design v014 plus RISK-016 and RISK-017 | user-turn:2026-12-11/Risks: Accept all (Recommended) design v014 | sha256:2fc0e5af98ade5659bdcfaa5aec8cad59c13d2dd2534e74714a09388742ae7da |
 
 ## Coverage
-Coverage: handoff v037 sha256:6fb109c294024b12ed940c31452cd50e706412f83deb6de342e6c80427697c4f: stage=handoff nodes=221 outcomes=1 requirements=98 verified=98 sliced=98 tasks=8
+Coverage: requirements v029 sha256:8eea7fa145243e8878a57036c83ae48b3603c72113fb0eb796d5694b79ce664f: stage=requirements nodes=123 outcomes=1 requirements=75 verified=75 sliced=0 tasks=0
 
 ## Invalidations
 | When | From-gate | Impact | Invalidated | Reason | Human | Receipt |
@@ -827,3 +828,5 @@ Coverage: handoff v037 sha256:6fb109c294024b12ed940c31452cd50e706412f83deb6de342
 | 2026-12-12T18:36:09Z | requirements-rework | requirements-review | independent-challenger | requirements v028 frozen. F-085 per Q-183 and F-086 per Q-184 written in, plus the review observations |
 | 2026-12-12T18:39:17Z | requirements-review | requirements-rework | business-analyst | requirements-027 CHANGES_REQUESTED: F-087, F-088, F-089 |
 | 2026-12-12T18:44:26Z | requirements-rework | requirements-review | independent-challenger | requirements v029 frozen. F-087 per Q-185, F-088 per Q-186 with VER-039, F-089 from Q-183, observations fixed |
+| 2026-12-12T18:48:36Z | requirements-review | requirements-approval | human:komy (product-owner) | requirements-028 PASS on v029 sha256:8eea7fa145243e8878a57036c83ae48b3603c72113fb0eb796d5694b79ce664f, F-090 and F-091 low open |
+| 2026-12-12T18:49:09Z | requirements-approval | requirements-approved | system-designer | requirements v029 approved by komy (product-owner) against sha256:8eea7fa145243e8878a57036c83ae48b3603c72113fb0eb796d5694b79ce664f |

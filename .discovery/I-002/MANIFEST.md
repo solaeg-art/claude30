@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: design-approval
-Current-owner: human:komy (architect)
+Status: slicing
+Current-owner: delivery-slicer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: design-017 PASS on v017 sha256:411f73df942e7da93f8b32ec2b2e6326273e4b10c5d730be4508421c032ee1e2 → next: human:komy (architect)
+Latest-handoff: design v017 approved. Re-slice with SLICE-010 as Now against requirements v029 and design v017 → next: delivery-slicer
 
 ## Profile
 Profile: sensitive
@@ -54,7 +54,7 @@ Agent-toolkit-commit: 2db06e7f2ed25721f86de3aa95561f166d9c67c8
 
 ## Baselines
 Current-requirements: v029
-Current-design: v015
+Current-design: v017
 Current-delivery: v009
 Current-handoff: v037
 
@@ -151,7 +151,7 @@ Current-handoff: v037
 | requirements/v028 | requirements | v028 | sha256:df238f080bdcd383db6e4aaa898d4cf272f8d7cb906f7688ef1db5af391aba3a | withdrawn |
 | requirements/v029 | requirements | v029 | sha256:8eea7fa145243e8878a57036c83ae48b3603c72113fb0eb796d5694b79ce664f | approved |
 | design/v016 | design | v016 | sha256:25f9a96dbf6b154264705ef2dfc8171ed73eb678ac06fc98f795ec25327ce0e9 | withdrawn |
-| design/v017 | design | v017 | sha256:411f73df942e7da93f8b32ec2b2e6326273e4b10c5d730be4508421c032ee1e2 | candidate |
+| design/v017 | design | v017 | sha256:411f73df942e7da93f8b32ec2b2e6326273e4b10c5d730be4508421c032ee1e2 | approved |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -198,6 +198,7 @@ Current-handoff: v037
 | delivery/v009 | sha256:a572feaae4d6bbab31a3eefd240d19d3bd75464052abf535479721ae3074fa04 | komy | product-owner,delivery-rep | 2026-12-11T18:53:16Z | Approve, doable (Recommended): delivery map v009, same slices, Q-176 timing | user-turn:2026-12-11/Plan v9: Approve, doable (Recommended) | product-owner: SLICE-009 is the Now slice, merged task by task and deployed to the hosted test copy once built and checked, the I-001 8-day test restarts after that deploy, reversible until the handoff is approved. delivery-rep: komy confirms the plan is doable, approving each step and doing one guided sitting. |
 | handoff/v037 | sha256:6fb109c294024b12ed940c31452cd50e706412f83deb6de342e6c80427697c4f | komy | product-owner,risk-owner,sponsor | 2026-12-11T22:10:03Z | Approve (Recommended): step 1 work packet v037 for SLICE-009 | user-turn:2026-12-11/Packet v37: Approve (Recommended) | product-owner: SLICE-009 is built as TASK-017 to TASK-024, merged task by task and deployed to the hosted test copy in one guided sitting, reversible by switching the planner off. risk-owner: the 20 listed residual risks stay accepted as recorded. sponsor: the listed planner test removals and changes, including the one svg line, are allowed, and no hosted update from main happens until the sitting. |
 | requirements/v029 | sha256:8eea7fa145243e8878a57036c83ae48b3603c72113fb0eb796d5694b79ce664f | komy | product-owner | 2026-12-12T18:49:09Z | Approve version 29 (Recommended) | user-turn:2026-12-12/Approve version 29 | product-owner: the number rule per DEC-033 with ordinals refused in any sense, the pre-launch VER-039 refusal check, the kienyeji month 6 label, the step 1 and step 2 month and flag placement and the NFR-002 cut-plan timing become fixed for SLICE-010 and later work. Residual risk: more Claude texts refused so farmers see the fixed fallback, measured by VER-039. Reversible by reopening, which re-checks work built on it. F-090 and F-091 low stay open. |
+| design/v017 | sha256:411f73df942e7da93f8b32ec2b2e6326273e4b10c5d730be4508421c032ee1e2 | komy | architect,risk-owner,data-owner | 2026-12-12T23:04:21Z | Approve and accept (Recommended) | user-turn:2026-12-12/Design v17: Approve and accept | architect: design v017 rules for v029 and DEC-042 A become fixed for SLICE-010 and later, reversible by reopening which re-checks work built on it. risk-owner: RISK-208 accepted in its v017 wording, worst case a leaked test key of about USD 20 with no farmer data, other risks unchanged. data-owner: VER-039 real replies only on a closed copy with made-up fixtures and a deleted-after-use test key |
 
 ## Questions
 | ID | Class | Gate | Question | Answer-owner | Resolution-owner | Due | State | Answer | Receipt |
@@ -473,7 +474,7 @@ Current-handoff: v037
 | RISK-203 | risk-owner | accepted | komy | Accept all (Recommended): design risks RISK-201 to RISK-226 as written in design v014 plus RISK-016 and RISK-017 | user-turn:2026-12-11/Risks: Accept all (Recommended) design v014 | sha256:c481fe2da00d046af44b3f4c616a682b4dcabd38db8e517b2692d7a62663798d |
 | RISK-204 | risk-owner | accepted | komy | Accept all (Recommended): design risks RISK-201 to RISK-226 as written in design v014 plus RISK-016 and RISK-017 | user-turn:2026-12-11/Risks: Accept all (Recommended) design v014 | sha256:7d89abdd870192d49ceed29f98ebe44a05a47a9556a1a6f9c67585cd0b441b27 |
 | RISK-205 | risk-owner | accepted | komy | Accept all (Recommended): design risks RISK-201 to RISK-226 as written in design v014 plus RISK-016 and RISK-017 | user-turn:2026-12-11/Risks: Accept all (Recommended) design v014 | sha256:ccd10a6882241056db585c10cb7b1b43a6414bc9ca9a4c9d33870fa51907b05f |
-| RISK-208 | risk-owner | accepted | komy | Accept all (Recommended): design risks RISK-201 to RISK-226 as written in design v014 plus RISK-016 and RISK-017 | user-turn:2026-12-11/Risks: Accept all (Recommended) design v014 | sha256:f0830e3fddb988b86cac87e9c80328232862f151bacbd0171ba129a61a550582 |
+| RISK-208 | risk-owner | accepted | komy | Approve and accept (Recommended): RISK-208 as written in design v017 | user-turn:2026-12-12/Design v17: Approve and accept | sha256:80cde19614b85f1ee486c38c60dff05492ae74b3ba7976f3653866679865553b |
 | RISK-209 | risk-owner | accepted | komy | Accept all (Recommended): design risks RISK-201 to RISK-226 as written in design v014 plus RISK-016 and RISK-017 | user-turn:2026-12-11/Risks: Accept all (Recommended) design v014 | sha256:157a2e9c583c403851677d6ac7c74c178bba6e963a79134749676a7973cb2923 |
 | RISK-210 | risk-owner | accepted | komy | Accept all (Recommended): design risks RISK-201 to RISK-226 as written in design v014 plus RISK-016 and RISK-017 | user-turn:2026-12-11/Risks: Accept all (Recommended) design v014 | sha256:08a0a1dbe60378a22ea1a8b390baeb92741aa4cb92ab27a2162d13d95579fc3b |
 | RISK-212 | risk-owner | accepted | komy | Accept all (Recommended): design risks RISK-201 to RISK-226 as written in design v014 plus RISK-016 and RISK-017 | user-turn:2026-12-11/Risks: Accept all (Recommended) design v014 | sha256:a3ae21e144088427657674b50ba8790d63d0658c50c6390fa3759c742654618c |
@@ -496,7 +497,7 @@ Current-handoff: v037
 | RISK-226 | risk-owner | accepted | komy | Accept all (Recommended): design risks RISK-201 to RISK-226 as written in design v014 plus RISK-016 and RISK-017 | user-turn:2026-12-11/Risks: Accept all (Recommended) design v014 | sha256:2fc0e5af98ade5659bdcfaa5aec8cad59c13d2dd2534e74714a09388742ae7da |
 
 ## Coverage
-Coverage: requirements v029 sha256:8eea7fa145243e8878a57036c83ae48b3603c72113fb0eb796d5694b79ce664f: stage=requirements nodes=123 outcomes=1 requirements=75 verified=75 sliced=0 tasks=0
+Coverage: design v017 sha256:411f73df942e7da93f8b32ec2b2e6326273e4b10c5d730be4508421c032ee1e2: stage=design nodes=208 outcomes=1 requirements=98 verified=98 sliced=0 tasks=0
 
 ## Invalidations
 | When | From-gate | Impact | Invalidated | Reason | Human | Receipt |
@@ -841,3 +842,5 @@ Coverage: requirements v029 sha256:8eea7fa145243e8878a57036c83ae48b3603c72113fb0
 | 2026-12-12T22:54:24Z | design-review | design-rework | system-designer | design-016 CHANGES_REQUESTED: F-072 low |
 | 2026-12-12T23:00:35Z | design-rework | design-review | architecture-reviewer | design v017 frozen: F-072 fixed, observations fixed, Q-188 and Q-189 label counting |
 | 2026-12-12T23:03:10Z | design-review | design-approval | human:komy (architect) | design-017 PASS on v017 sha256:411f73df942e7da93f8b32ec2b2e6326273e4b10c5d730be4508421c032ee1e2 |
+| 2026-12-12T23:04:21Z | design-approval | design-approved | delivery-slicer | design v017 approved by komy (architect,risk-owner,data-owner) against sha256:411f73df942e7da93f8b32ec2b2e6326273e4b10c5d730be4508421c032ee1e2 |
+| 2026-12-12T23:04:31Z | design-approved | slicing | delivery-slicer | design v017 approved. Re-slice with SLICE-010 as Now against requirements v029 and design v017 |

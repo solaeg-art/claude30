@@ -1,15 +1,19 @@
 # System design
 
-> Author: system designer. **Gate 4 for the reworked planner**, pass 019:
-> the rework of pass 018 after review design-018 (CHANGES_REQUESTED, F-073
-> low, and three wording observations), with komy's answer Q-192 ("Draw
-> it, mark it not to scale"); see "Changes in pass 019". Pass 018 was
-> a Gate 4 reopen after the building team's stop S9 on TASK-025 (the
-> house view's part sizes were not stored engine outputs at base
-> 4aedfda); komy chose on 2026-12-13 to add them to the tables properly
-> (Q-191).
-> Only ADR-003 (9), ADR-024 (1a), (8), ADR-011 and their trace and data
-> rows change ("Changes in pass 018"). Pass 017 was the rework of pass 016 after review design-016 (CHANGES_REQUESTED, F-072
+> Author: system designer. **Gate 4 for the reworked planner**, pass 020:
+> the rework of pass 019 after review design-019 (CHANGES_REQUESTED, F-074
+> low, and wording observations): the no-source placeholder in ADR-011
+> (3a) now sits between its stored neighbours; see "Changes in pass 020".
+> Pass 019 was the rework of pass 018 after review design-018 (F-073),
+> with komy's answer Q-192 ("Draw it, mark it not to scale", recorded
+> with receipt user-turn:2026-12-13/Draw it, mark it not to scale).
+> Pass 018 was a Gate 4 reopen after the building team's stop S9 on
+> TASK-025 (the house view's part sizes were not stored engine outputs
+> at base 4aedfda); komy chose on 2026-12-13 to add them to the tables
+> properly (Q-191, recorded with receipt user-turn:2026-12-13/Add them to
+> the tables properly); in pass 018 only ADR-003 (9), ADR-024 (1a), (8),
+> ADR-011 and their trace and data rows changed ("Changes in pass 018").
+> Pass 017 was the rework of pass 016 after review design-016 (CHANGES_REQUESTED, F-072
 > low, and four wording observations). Pass 016 updated design v015 for
 > approved requirements v029 and DEC-042 (decided
 > by komy as data-owner on 2026-12-12, Option A), applying exactly the
@@ -1602,6 +1606,32 @@ it is resolved in pass 017. No finding is disputed.
 | --- | --- | --- |
 | F-072 (low) the VER-039 report had no outcome for layout refusals or for fixtures with no reply | Layout refusal has its own reason; every fixture ends shown, refused (with reason) or no reply (with class), none dropped; no-reply counted and reported separately, out of the refused share; incomplete-run and rerun rule; report totals checked per language and step | ADR-004; "Deployment" Keys; 05 VER-205 |
 | Observations | Diagram label, RISK-012 "What remains", ADR-006 Links and the English allow-list fixed as wording; the broiler day-42 label put to komy and built as his answer Q-188 (day 42 is week 6); the closed copy's live-client mechanism and komy's key hand-over are left for the launch-readiness packet, as the review says | "Changes in pass 017"; "Questions for komy" |
+
+## Review design-019 findings
+Each finding of review design-019 (on design v019), by number, with where
+it is resolved in pass 020. No finding is disputed.
+
+| Finding | Resolution | Where |
+| --- | --- | --- |
+| F-074 (low) the no-source eave placeholder ignored the stored ridge, door and dwarf-wall heights | Every height placeholder is its default moved into [L + m, U − m] between its nearest drawn neighbours in the order dwarf wall, door top, eave, ridge (m = 0.05 W), the eave worked first from stored values only; widths cannot be contradicted; a version leaving no room, or with stored heights out of order, fails the build and is refused at startup, so the builder never chooses; fixtures at a type's narrowest (3 m) and widest (9 m) widths with a no-source eave, and a no-room variant | ADR-011 (3a), (7); ADR-003 (9) |
+| Observations | 04 header reworded so the pass-018 line reads as history; a materials figure needing a no-source part shows the no-figure line, with a slicer note for a joint fixture; Q-191 and Q-192 cited with their receipts | 04 header; ADR-003 (9); ADR-011 Context |
+
+## Changes in pass 020
+**Pass 020 (review design-019).** Nothing else changed.
+
+| Item | Change | Where |
+| --- | --- | --- |
+| F-074 placeholder bounds | Height order D < H < E < R; defaults as in pass 019; each placeholder moved into [L + m, U − m] (m = 0.05 W), L and U the nearest drawn values below and above, worked in the order E, R, H, D; one-sided bounds apply alone; door width 0.25 W and footbath (door width by 0.15 W) unchanged | ADR-011 (3a) |
+| No room | The build works every placeholder for each type and width; stored heights out of order or an empty interval fail the build and are refused at startup | ADR-011 (3a); ADR-003 (9) |
+| Fixtures | Layers at 3 m and 9 m, eave "no source", ridge, door and dwarf wall sourced: 1.5 raised to 2.15, 4.5 lowered to 3.55; a 3 m variant with ridge 2.2 refused | ADR-011 (7) |
+| Header | Line 11 now reads as the pass-018 history | 04 header |
+| Materials | A materials figure needing a no-source part shows the no-figure line; slicer note for a joint materials-and-drawing fixture | ADR-003 (9) |
+| Receipts | Q-191 and Q-192 cited with their recorded receipts | 04 header; ADR-011 Context |
+
+RISK-001: its pass-019 row wording ("drawn dashed with no size and
+labelled not to scale"; "may still read a size off a dashed part") still
+describes the result exactly, so it does not change in pass 020; it
+still needs komy's re-acceptance in its pass-019 wording.
 
 ## Review design-018 findings
 Each finding of review design-018 (on design v018), by number, with where

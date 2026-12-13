@@ -1,6 +1,8 @@
 # Data and risk
 
-> Author: system designer. Gate 4 pass 019 (the rework of pass 018 after
+> Author: system designer. Gate 4 pass 020 (no-source placeholder bounds,
+> review design-019 F-074; no change in this file beyond this line);
+> pass 019 was the rework of pass 018 after
 > review design-018 F-073, with komy's Q-192; pass 018 added house part
 > sizes to the tables and the engine's stored outputs after stop S9 on
 > TASK-025, Q-191; pass

@@ -29,3 +29,8 @@ and reported); the sponsor's test-change allowance covers only the list in hando
 ## End-of-step list (filled as work goes on)
 
 Carried over to handoff v041 by komy on 2026-12-13 ("Yes, carry them over (Recommended)"; plan authorised "Authorise version 41 (Recommended)"). TASK-033 (house-parts table) is like TASK-025: it merges only after komy's yes on the drawing sample.
+
+- 2026-12-13: TASK-033 merged (PR #38, 0adbbdb) and TASK-025 merged (PR #39, a003ab2), after komy's yes on the drawing sample.
+- 2026-12-13, found while photographing step 1 for komy (local copy, made-up answers): the long private link at the bottom of the plan runs past the right edge on a narrow screen, so the page scrolls sideways a little. To fix in TASK-030 (links on the plan page), and check in TASK-031's responsive test.
+- TASK-026 (T-047) open point decided by the lead: "up to about KES N more" stays without month or flag, as requirements v029 call it the other single money figure allowed (range 0 to N).
+- TASK-026 waits for komy's own yes to the allow-list entries (working default: "at once" and "mara moja" allowed; bare "once" and dose phrases refused).

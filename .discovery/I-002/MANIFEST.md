@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: ready-with-accepted-risks
-Current-owner: lead
+Status: design-rework
+Current-owner: system-designer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: handoff v040 approved by komy (product-owner,risk-owner,sponsor) against sha256:a74dad69a5f8e4195738bdd658c982c73f842ad55d7250aa1ff1f95553de88e4 → next: lead
+Latest-handoff: gate 4 reopened by komy: TASK-025 S9: house heights and door and footbath sizes are not stored engine outputs at 4aedfda. komy chose to add them to the made-up house table and store them, so design, delivery and the SLICE-010 packet are updated; invalidated: design/v017 delivery/v011 handoff/v040 → next: system-designer
 
 ## Profile
 Profile: sensitive
@@ -151,12 +151,12 @@ Current-handoff: v040
 | requirements/v028 | requirements | v028 | sha256:df238f080bdcd383db6e4aaa898d4cf272f8d7cb906f7688ef1db5af391aba3a | withdrawn |
 | requirements/v029 | requirements | v029 | sha256:8eea7fa145243e8878a57036c83ae48b3603c72113fb0eb796d5694b79ce664f | approved |
 | design/v016 | design | v016 | sha256:25f9a96dbf6b154264705ef2dfc8171ed73eb678ac06fc98f795ec25327ce0e9 | withdrawn |
-| design/v017 | design | v017 | sha256:411f73df942e7da93f8b32ec2b2e6326273e4b10c5d730be4508421c032ee1e2 | approved |
+| design/v017 | design | v017 | sha256:411f73df942e7da93f8b32ec2b2e6326273e4b10c5d730be4508421c032ee1e2 | invalidated |
 | delivery/v010 | delivery | v010 | sha256:875c7058989c8d716cf48a29c28470dca29a0489a2f1851e22b2a030ab4706a5 | invalidated |
 | handoff/v038 | handoff | v038 | sha256:2896e10b361b0ebf3feda382da62edbc63afa2d459314e9c41d80a443c1803aa | withdrawn |
-| delivery/v011 | delivery | v011 | sha256:94b1bc05269587250146af004cf42648080f13c841736d37ef33aef3a18d7564 | approved |
+| delivery/v011 | delivery | v011 | sha256:94b1bc05269587250146af004cf42648080f13c841736d37ef33aef3a18d7564 | invalidated |
 | handoff/v039 | handoff | v039 | sha256:c02c69edb09f347a71ca93e3a5076f0033549fdaa888b8de67d70b941bcc27c4 | withdrawn |
-| handoff/v040 | handoff | v040 | sha256:a74dad69a5f8e4195738bdd658c982c73f842ad55d7250aa1ff1f95553de88e4 | approved |
+| handoff/v040 | handoff | v040 | sha256:a74dad69a5f8e4195738bdd658c982c73f842ad55d7250aa1ff1f95553de88e4 | invalidated |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -537,6 +537,7 @@ Coverage: handoff v040 sha256:a74dad69a5f8e4195738bdd658c982c73f842ad55d7250aa1f
 | 2026-12-12T18:05:31Z | 5 | SLICE-009,SLICE-010 | delivery/v009 handoff/v037 | SLICE-009 done: TASK-017 to TASK-023 merged, main 5407f99, TASK-024 hosted sitting done 2026-12-12 with the copy on 5407f99 and the planner on. Re-slice so SLICE-010 becomes Now and plan its packet, starting with SPIKE-010 | komy | user-turn:2026-12-12/Yes, reopen for SLICE-010 |
 | 2026-12-12T18:14:32Z | 2 | FR-003,NFR-006,DEC-033,SLICE-010 | requirements/v026 design/v015 delivery/v009 handoff/v037 | Q-180: FR-003 and NFR-006 allow correct numbers written in words in the AI text, DEC-033 refuses any number outside a slot and komy confirmed DEC-033 holds. Update the FR-003/NFR-006 wording to match DEC-033 before the SLICE-010 packet. Also fold in the other requirement wording items on komy's end list if the analyst finds them | komy | user-turn:2026-12-12/Yes, reopen the requirements |
 | 2026-12-12T23:34:41Z | 5 | SLICE-010 | delivery/v010 handoff/v037 | readiness-034 F-108: SLICE-010 must also link FR-016 step 2 part, VER-027 and RISK-013 for the roadmap, requirements unchanged. komy chose to add them to SLICE-010, so the delivery map links them and the packet carries them | komy | user-turn:2026-12-12/Add them to SLICE-010 |
+| 2026-12-13T00:13:30Z | 4 | ADR-011,ADR-024,SLICE-010 | design/v017 delivery/v011 handoff/v040 | TASK-025 S9: house heights and door and footbath sizes are not stored engine outputs at 4aedfda. komy chose to add them to the made-up house table and store them, so design, delivery and the SLICE-010 packet are updated | komy | user-turn:2026-12-13/Add them to the tables properly |
 
 ## Execution handoff receipts
 | When | Key | Hash | Event | Detail |
@@ -572,6 +573,7 @@ Coverage: handoff v040 sha256:a74dad69a5f8e4195738bdd658c982c73f842ad55d7250aa1f
 | 2026-12-10T15:16:27Z | handoff/v032 | sha256:97a233d54f506b7dc4e20307ddecd02f4dcaba1d611fbabed15ce32be836e6a2 | exported | commit=de52bb30a9f263f4f3c4e4193923cf4374ac5871 |
 | 2026-12-11T22:10:12Z | handoff/v037 | sha256:6fb109c294024b12ed940c31452cd50e706412f83deb6de342e6c80427697c4f | exported | commit=baa801c963688d236387f7616b600abefb48c742 |
 | 2026-12-12T23:44:09Z | handoff/v040 | sha256:a74dad69a5f8e4195738bdd658c982c73f842ad55d7250aa1ff1f95553de88e4 | exported | commit=a0a13c308baa83862c891f95902a302bb5ecd550 |
+| 2026-12-13T00:13:21Z | handoff/v040 | sha256:a74dad69a5f8e4195738bdd658c982c73f842ad55d7250aa1ff1f95553de88e4 | rejected | route=design-rework; source=export commit a0a13c308baa83862c891f95902a302bb5ecd550 handoff v040 sha256:a74dad69a5f8e4195738bdd658c982c73f842ad55d7250aa1ff1f95553de88e4, building-team T-045 spec draft 2026-12-13; reason=S9 in TASK-025: the made-up house table and plan row at Base-sha 4aedfda hold only width, smallest and largest length and step, no eave or ridge height, dwarf-wall height, door or footbath size as stored engine outputs, which ADR-011 and TASK-025 require. komy chose to add them to the tables properly |
 
 ## Transition log
 | When | From | To | Owner | Evidence |
@@ -865,3 +867,5 @@ Coverage: handoff v040 sha256:a74dad69a5f8e4195738bdd658c982c73f842ad55d7250aa1f
 | 2026-12-12T23:39:22Z | slicing | readiness-review | independent-challenger | handoff v040 frozen: F-108 and F-109 fixed, delivery v011 cited, 8 tasks 56 criteria |
 | 2026-12-12T23:41:36Z | readiness-review | handoff-approval | human:komy (product-owner) | readiness-035 READY WITH ACCEPTED RISKS on v040 sha256:a74dad69a5f8e4195738bdd658c982c73f842ad55d7250aa1ff1f95553de88e4 |
 | 2026-12-12T23:43:52Z | handoff-approval | ready-with-accepted-risks | lead | handoff v040 approved by komy (product-owner,risk-owner,sponsor) against sha256:a74dad69a5f8e4195738bdd658c982c73f842ad55d7250aa1ff1f95553de88e4 |
+| 2026-12-13T00:13:21Z | ready-with-accepted-risks | handoff-rejected | lead | execution rejected handoff/v040: S9 in TASK-025: the made-up house table and plan row at Base-sha 4aedfda hold only width, smallest and largest length and step, no eave or ridge height, dwarf-wall height, door or footbath size as stored engine outputs, which ADR-011 and TASK-025 require. komy chose to add them to the tables properly (route design-rework) |
+| 2026-12-13T00:13:30Z | handoff-rejected | design-rework | system-designer | gate 4 reopened by komy: TASK-025 S9: house heights and door and footbath sizes are not stored engine outputs at 4aedfda. komy chose to add them to the made-up house table and store them, so design, delivery and the SLICE-010 packet are updated; invalidated: design/v017 delivery/v011 handoff/v040 |

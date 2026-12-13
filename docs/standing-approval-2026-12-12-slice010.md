@@ -27,3 +27,5 @@ and reported); the sponsor's test-change allowance covers only the list in hando
 "Planner tests at the base".
 
 ## End-of-step list (filled as work goes on)
+
+Carried over to handoff v041 by komy on 2026-12-13 ("Yes, carry them over (Recommended)"; plan authorised "Authorise version 41 (Recommended)"). TASK-033 (house-parts table) is like TASK-025: it merges only after komy's yes on the drawing sample.

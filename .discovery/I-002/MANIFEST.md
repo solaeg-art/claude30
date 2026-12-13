@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: readiness-review
-Current-owner: independent-challenger
+Status: ready-with-accepted-risks
+Current-owner: lead
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: handoff v041 frozen: TASK-033 house-parts table first, design v020, delivery v012, 9 tasks 63 criteria → next: independent-challenger
+Latest-handoff: handoff v041 approved by komy (product-owner,risk-owner,sponsor) against sha256:95ece9ccda0bdb992ba6b7f520014e140490991b4b594477e21c6798240db6e8 → next: lead
 
 ## Profile
 Profile: sensitive
@@ -56,7 +56,7 @@ Agent-toolkit-commit: 2db06e7f2ed25721f86de3aa95561f166d9c67c8
 Current-requirements: v029
 Current-design: v020
 Current-delivery: v012
-Current-handoff: v040
+Current-handoff: v041
 
 | Key | Type | Version | Hash | State |
 | --- | --- | --- | --- | --- |
@@ -161,7 +161,7 @@ Current-handoff: v040
 | design/v019 | design | v019 | sha256:00f2dd073e1ca4fd4e4ddc2b925495e84d097547b2633639bdbafe50e4ba12a5 | withdrawn |
 | design/v020 | design | v020 | sha256:5110a5113a91032a0477c9e2078e376bd4cb6e2a4561075369d09871a1e71331 | approved |
 | delivery/v012 | delivery | v012 | sha256:70770f846f8030196c7858b9673f33e18e6d7a2f876514e32f7b6663cbd4b317 | approved |
-| handoff/v041 | handoff | v041 | sha256:95ece9ccda0bdb992ba6b7f520014e140490991b4b594477e21c6798240db6e8 | candidate |
+| handoff/v041 | handoff | v041 | sha256:95ece9ccda0bdb992ba6b7f520014e140490991b4b594477e21c6798240db6e8 | approved |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -214,6 +214,7 @@ Current-handoff: v040
 | handoff/v040 | sha256:a74dad69a5f8e4195738bdd658c982c73f842ad55d7250aa1ff1f95553de88e4 | komy | product-owner,risk-owner,sponsor | 2026-12-12T23:43:51Z | Authorise version 40 (Recommended). Allow the listed changes (Recommended). Same as step 1 (Recommended) | user-turn:2026-12-12/Authorise version 40 | product-owner: SLICE-010 packet TASK-025 to TASK-032 becomes the building contract, SPIKE-010 first with its stop. risk-owner: residual risks carried are those already accepted, none new. sponsor: the test changes listed under Planner tests at the base are allowed, nothing beyond them, and the standing approval of step 1 applies to TASK-026 to TASK-031 with one reading before TASK-032 |
 | design/v020 | sha256:5110a5113a91032a0477c9e2078e376bd4cb6e2a4561075369d09871a1e71331 | komy | architect,risk-owner,data-owner | 2026-12-13T03:53:12Z | Approve and accept (Recommended) | user-turn:2026-12-13/Design v20: Approve and accept | architect: stored house part sizes, drawing reads only stored outputs, dashed not-to-scale rule for no-source parts and build refusal of out-of-order tables become fixed for SLICE-010, reversible by reopening. risk-owner: RISK-001 accepted in its v020 wording, other risks unchanged. data-owner: no personal data or retention change |
 | delivery/v012 | sha256:70770f846f8030196c7858b9673f33e18e6d7a2f876514e32f7b6663cbd4b317 | komy | product-owner,delivery-rep | 2026-12-13T06:39:04Z | Approve version 12 (Recommended) | user-turn:2026-12-13/Approve version 12 | product-owner: slice order as v011 with SLICE-010 adding the house-parts table and stored part sizes step and the dashed not-to-scale rule. delivery-rep: order confirmed feasible, estimates stay with the building team |
+| handoff/v041 | sha256:95ece9ccda0bdb992ba6b7f520014e140490991b4b594477e21c6798240db6e8 | komy | product-owner,risk-owner,sponsor | 2026-12-13T06:45:21Z | Authorise version 41 (Recommended). Earlier: Yes, carry them over (Recommended) | user-turn:2026-12-13/Authorise version 41 | product-owner: SLICE-010 packet TASK-033 then TASK-025 to TASK-032 becomes the building contract, TASK-033 and TASK-025 merge only after komy's yes on the sample, door equal to eave refused. risk-owner: residual risks carried are those already accepted, RISK-001 in its v020 wording. sponsor: the v040 test-change list plus tests/test_planner_fit_tables.py allowed, nothing beyond, and the standing approval applies to TASK-026 to TASK-031 with one reading before TASK-032 |
 
 ## Questions
 | ID | Class | Gate | Question | Answer-owner | Resolution-owner | Due | State | Answer | Receipt |
@@ -515,7 +516,7 @@ Current-handoff: v040
 | RISK-226 | risk-owner | accepted | komy | Accept all (Recommended): design risks RISK-201 to RISK-226 as written in design v014 plus RISK-016 and RISK-017 | user-turn:2026-12-11/Risks: Accept all (Recommended) design v014 | sha256:2fc0e5af98ade5659bdcfaa5aec8cad59c13d2dd2534e74714a09388742ae7da |
 
 ## Coverage
-Coverage: delivery v012 sha256:70770f846f8030196c7858b9673f33e18e6d7a2f876514e32f7b6663cbd4b317: stage=delivery nodes=216 outcomes=1 requirements=98 verified=98 sliced=98 tasks=0
+Coverage: handoff v041 sha256:95ece9ccda0bdb992ba6b7f520014e140490991b4b594477e21c6798240db6e8: stage=handoff nodes=225 outcomes=1 requirements=98 verified=98 sliced=98 tasks=9
 
 ## Invalidations
 | When | From-gate | Impact | Invalidated | Reason | Human | Receipt |
@@ -889,3 +890,5 @@ Coverage: delivery v012 sha256:70770f846f8030196c7858b9673f33e18e6d7a2f876514e32
 | 2026-12-13T04:00:44Z | slicing | delivery-approval | human:komy (product-owner) | delivery v012 frozen: SLICE-010 adds the house-parts table and stored part sizes step and the dashed not-to-scale rule per design v020 |
 | 2026-12-13T06:39:04Z | delivery-approval | slicing | delivery-slicer | delivery v012 approved by komy (product-owner,delivery-rep) against sha256:70770f846f8030196c7858b9673f33e18e6d7a2f876514e32f7b6663cbd4b317; draft the Now-slice handoff packet |
 | 2026-12-13T06:40:00Z | slicing | readiness-review | independent-challenger | handoff v041 frozen: TASK-033 house-parts table first, design v020, delivery v012, 9 tasks 63 criteria |
+| 2026-12-13T06:42:48Z | readiness-review | handoff-approval | human:komy (product-owner) | readiness-036 READY WITH ACCEPTED RISKS on v041 sha256:95ece9ccda0bdb992ba6b7f520014e140490991b4b594477e21c6798240db6e8 |
+| 2026-12-13T06:45:21Z | handoff-approval | ready-with-accepted-risks | lead | handoff v041 approved by komy (product-owner,risk-owner,sponsor) against sha256:95ece9ccda0bdb992ba6b7f520014e140490991b4b594477e21c6798240db6e8 |

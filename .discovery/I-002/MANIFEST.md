@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: slicing
-Current-owner: delivery-slicer
+Status: readiness-review
+Current-owner: independent-challenger
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: delivery v012 approved by komy (product-owner,delivery-rep) against sha256:70770f846f8030196c7858b9673f33e18e6d7a2f876514e32f7b6663cbd4b317; draft the Now-slice handoff packet → next: delivery-slicer
+Latest-handoff: handoff v041 frozen: TASK-033 house-parts table first, design v020, delivery v012, 9 tasks 63 criteria → next: independent-challenger
 
 ## Profile
 Profile: sensitive
@@ -161,6 +161,7 @@ Current-handoff: v040
 | design/v019 | design | v019 | sha256:00f2dd073e1ca4fd4e4ddc2b925495e84d097547b2633639bdbafe50e4ba12a5 | withdrawn |
 | design/v020 | design | v020 | sha256:5110a5113a91032a0477c9e2078e376bd4cb6e2a4561075369d09871a1e71331 | approved |
 | delivery/v012 | delivery | v012 | sha256:70770f846f8030196c7858b9673f33e18e6d7a2f876514e32f7b6663cbd4b317 | approved |
+| handoff/v041 | handoff | v041 | sha256:95ece9ccda0bdb992ba6b7f520014e140490991b4b594477e21c6798240db6e8 | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -887,3 +888,4 @@ Coverage: delivery v012 sha256:70770f846f8030196c7858b9673f33e18e6d7a2f876514e32
 | 2026-12-13T03:53:22Z | design-approved | slicing | delivery-slicer | design v020 approved. Re-slice SLICE-010 against design v020 for stored house part sizes |
 | 2026-12-13T04:00:44Z | slicing | delivery-approval | human:komy (product-owner) | delivery v012 frozen: SLICE-010 adds the house-parts table and stored part sizes step and the dashed not-to-scale rule per design v020 |
 | 2026-12-13T06:39:04Z | delivery-approval | slicing | delivery-slicer | delivery v012 approved by komy (product-owner,delivery-rep) against sha256:70770f846f8030196c7858b9673f33e18e6d7a2f876514e32f7b6663cbd4b317; draft the Now-slice handoff packet |
+| 2026-12-13T06:40:00Z | slicing | readiness-review | independent-challenger | handoff v041 frozen: TASK-033 house-parts table first, design v020, delivery v012, 9 tasks 63 criteria |

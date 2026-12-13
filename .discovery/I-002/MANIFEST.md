@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: design-review
-Current-owner: architecture-reviewer
+Status: slicing
+Current-owner: delivery-slicer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: design v020 frozen: F-074 fixed, stand-in heights bounded by sourced neighbours, build refusal when no room → next: architecture-reviewer
+Latest-handoff: design v020 approved. Re-slice SLICE-010 against design v020 for stored house part sizes → next: delivery-slicer
 
 ## Profile
 Profile: sensitive
@@ -54,7 +54,7 @@ Agent-toolkit-commit: 2db06e7f2ed25721f86de3aa95561f166d9c67c8
 
 ## Baselines
 Current-requirements: v029
-Current-design: v017
+Current-design: v020
 Current-delivery: v011
 Current-handoff: v040
 
@@ -159,7 +159,7 @@ Current-handoff: v040
 | handoff/v040 | handoff | v040 | sha256:a74dad69a5f8e4195738bdd658c982c73f842ad55d7250aa1ff1f95553de88e4 | invalidated |
 | design/v018 | design | v018 | sha256:0ab1bc6c92312f22be6c35d2338beb35979e93161adf52a9ad3a7e23e26f8a99 | withdrawn |
 | design/v019 | design | v019 | sha256:00f2dd073e1ca4fd4e4ddc2b925495e84d097547b2633639bdbafe50e4ba12a5 | withdrawn |
-| design/v020 | design | v020 | sha256:5110a5113a91032a0477c9e2078e376bd4cb6e2a4561075369d09871a1e71331 | candidate |
+| design/v020 | design | v020 | sha256:5110a5113a91032a0477c9e2078e376bd4cb6e2a4561075369d09871a1e71331 | approved |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -210,6 +210,7 @@ Current-handoff: v040
 | delivery/v010 | sha256:875c7058989c8d716cf48a29c28470dca29a0489a2f1851e22b2a030ab4706a5 | komy | product-owner,delivery-rep | 2026-12-12T23:17:09Z | Approve version 10 (Recommended) | user-turn:2026-12-12/Approve version 10 | product-owner: slice order fixed with SLICE-009 done, SLICE-010 Now starting with SPIKE-010, VER-039 in SLICE-015, rest unchanged. delivery-rep: order confirmed feasible, estimates stay with the building team |
 | delivery/v011 | sha256:94b1bc05269587250146af004cf42648080f13c841736d37ef33aef3a18d7564 | komy | product-owner,delivery-rep | 2026-12-12T23:38:19Z | Approve version 11 (Recommended) | user-turn:2026-12-12/Approve version 11 | product-owner: slice order as v010 with SLICE-010 also carrying FR-016 step 2 part, VER-027 and RISK-013. delivery-rep: order confirmed feasible, estimates stay with the building team |
 | handoff/v040 | sha256:a74dad69a5f8e4195738bdd658c982c73f842ad55d7250aa1ff1f95553de88e4 | komy | product-owner,risk-owner,sponsor | 2026-12-12T23:43:51Z | Authorise version 40 (Recommended). Allow the listed changes (Recommended). Same as step 1 (Recommended) | user-turn:2026-12-12/Authorise version 40 | product-owner: SLICE-010 packet TASK-025 to TASK-032 becomes the building contract, SPIKE-010 first with its stop. risk-owner: residual risks carried are those already accepted, none new. sponsor: the test changes listed under Planner tests at the base are allowed, nothing beyond them, and the standing approval of step 1 applies to TASK-026 to TASK-031 with one reading before TASK-032 |
+| design/v020 | sha256:5110a5113a91032a0477c9e2078e376bd4cb6e2a4561075369d09871a1e71331 | komy | architect,risk-owner,data-owner | 2026-12-13T03:53:12Z | Approve and accept (Recommended) | user-turn:2026-12-13/Design v20: Approve and accept | architect: stored house part sizes, drawing reads only stored outputs, dashed not-to-scale rule for no-source parts and build refusal of out-of-order tables become fixed for SLICE-010, reversible by reopening. risk-owner: RISK-001 accepted in its v020 wording, other risks unchanged. data-owner: no personal data or retention change |
 
 ## Questions
 | ID | Class | Gate | Question | Answer-owner | Resolution-owner | Due | State | Answer | Receipt |
@@ -466,7 +467,7 @@ Current-handoff: v040
 ## Risks
 | ID | Acceptance-owner | State | Human | Wording | Receipt | Risk-digest |
 | --- | --- | --- | --- | --- | --- | --- |
-| RISK-001 | risk-owner | accepted | komy | Accept all (Recommended): RISK-001 to RISK-016 and RISK-018 to RISK-020 as written in requirements v022 | user-turn:2026-12-11/Risks: Accept all (Recommended) | sha256:3f21c2de923172bbc99091d51dc1aea9198336e8745d038cde313b47e4df5662 |
+| RISK-001 | risk-owner | accepted | komy | Approve and accept (Recommended): RISK-001 as written in design v020 | user-turn:2026-12-13/Design v20: Approve and accept | sha256:3f21c2de923172bbc99091d51dc1aea9198336e8745d038cde313b47e4df5662 |
 | RISK-002 | risk-owner | accepted | komy | Accept all (Recommended): RISK-001 to RISK-016 and RISK-018 to RISK-020 as written in requirements v022 | user-turn:2026-12-11/Risks: Accept all (Recommended) | sha256:990aa84de08812a692ba02deb7ec4283da0821a8e56f069ff5e6f185f3c92a42 |
 | RISK-003 | risk-owner | accepted | komy | Accept all (Recommended): RISK-001 to RISK-016 and RISK-018 to RISK-020 as written in requirements v022 | user-turn:2026-12-11/Risks: Accept all (Recommended) | sha256:5fd49af2dad0bb951c2a0c0ac7ff7c09f77a7aab02a7d2be9afb9bff88a60845 |
 | RISK-004 | risk-owner | accepted | komy | Accept all (Recommended): RISK-001 to RISK-016 and RISK-018 to RISK-020 as written in requirements v022 | user-turn:2026-12-11/Risks: Accept all (Recommended) | sha256:0157a45b1bd6f7db87e97b4653f1eddedc032e8d5903e79582567997cf2dac84 |
@@ -511,7 +512,7 @@ Current-handoff: v040
 | RISK-226 | risk-owner | accepted | komy | Accept all (Recommended): design risks RISK-201 to RISK-226 as written in design v014 plus RISK-016 and RISK-017 | user-turn:2026-12-11/Risks: Accept all (Recommended) design v014 | sha256:2fc0e5af98ade5659bdcfaa5aec8cad59c13d2dd2534e74714a09388742ae7da |
 
 ## Coverage
-Coverage: handoff v040 sha256:a74dad69a5f8e4195738bdd658c982c73f842ad55d7250aa1ff1f95553de88e4: stage=handoff nodes=224 outcomes=1 requirements=98 verified=98 sliced=98 tasks=8
+Coverage: design v020 sha256:5110a5113a91032a0477c9e2078e376bd4cb6e2a4561075369d09871a1e71331: stage=design nodes=208 outcomes=1 requirements=98 verified=98 sliced=0 tasks=0
 
 ## Invalidations
 | When | From-gate | Impact | Invalidated | Reason | Human | Receipt |
@@ -879,3 +880,6 @@ Coverage: handoff v040 sha256:a74dad69a5f8e4195738bdd658c982c73f842ad55d7250aa1f
 | 2026-12-13T00:21:52Z | design-rework | design-review | architecture-reviewer | design v019 frozen: F-073 fixed per Q-192 with ADR-011 (3a) dashed not-to-scale rule, RISK-001 treatment row updated |
 | 2026-12-13T00:24:22Z | design-review | design-rework | system-designer | design-019 CHANGES_REQUESTED: F-074 low |
 | 2026-12-13T00:26:15Z | design-rework | design-review | architecture-reviewer | design v020 frozen: F-074 fixed, stand-in heights bounded by sourced neighbours, build refusal when no room |
+| 2026-12-13T03:51:38Z | design-review | design-approval | human:komy (architect) | design-020 PASS on v020 sha256:5110a5113a91032a0477c9e2078e376bd4cb6e2a4561075369d09871a1e71331 |
+| 2026-12-13T03:53:12Z | design-approval | design-approved | delivery-slicer | design v020 approved by komy (architect,risk-owner,data-owner) against sha256:5110a5113a91032a0477c9e2078e376bd4cb6e2a4561075369d09871a1e71331 |
+| 2026-12-13T03:53:22Z | design-approved | slicing | delivery-slicer | design v020 approved. Re-slice SLICE-010 against design v020 for stored house part sizes |

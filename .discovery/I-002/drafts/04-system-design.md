@@ -1,7 +1,11 @@
 # System design
 
-> Author: system designer. **Gate 4 for the reworked planner**, pass 017:
-> the rework of pass 016 after review design-016 (CHANGES_REQUESTED, F-072
+> Author: system designer. **Gate 4 for the reworked planner**, pass 018:
+> a Gate 4 reopen after the building team's stop S9 on TASK-025 (the
+> house view's part sizes were not stored engine outputs at base
+> 4aedfda); komy chose on 2026-12-13 to add them to the tables properly.
+> Only ADR-003 (9), ADR-024 (1a), (8), ADR-011 and their trace and data
+> rows change ("Changes in pass 018"). Pass 017 was the rework of pass 016 after review design-016 (CHANGES_REQUESTED, F-072
 > low, and four wording observations). Pass 016 updated design v015 for
 > approved requirements v029 and DEC-042 (decided
 > by komy as data-owner on 2026-12-12, Option A), applying exactly the
@@ -236,7 +240,7 @@ design-stage checks in `05-data-and-risk.md`.
 | OUTCOME-001 20 step 2 plans a month; harm guardrail | FR-010 count; harm pause over new plans, step 2 and pictures | ADR-012 | VER-018, VER-024 |
 | BR-001 warning everywhere | Fixed warning on step 1, step 2, drawing, every picture block and the print layout, from the approved texts, never AI text | ADR-023, ADR-011 | VER-002, VER-005, VER-017, VER-034 |
 | BR-002 tables set every number | Engine and money count over approved table versions; Claude writes slots only; estimate line and materials label shown while LC-1, LC-2 records are absent | ADR-003, ADR-017, ADR-023, ADR-024 | VER-002, VER-016, VER-029, VER-214 |
-| BR-003 parts and overall sizes only | Tables hold no structural value; the drawing code has no input for one; structure note fixed | ADR-011 | VER-034 |
+| BR-003 parts and overall sizes only | Tables hold no structural value (the house-parts table's items are a fixed list of overall sizes, any other refused by the loader); the drawing code has no input for one; structure note fixed | ADR-011, ADR-003 | VER-034 |
 | BR-004 step 2 only after yes | Plan states; pictures queued only by a step 2 admission | ADR-020, ADR-012 | VER-005, VER-035 |
 | BR-005 nothing identifying; deletion; no platform copy after 31 days | Unchanged privacy plumbing; pictures in the planner database, deleted with the plan; picture addresses always 200 | ADR-001, ADR-002, ADR-005, ADR-020 | VER-004, VER-006, VER-019, VER-022, VER-201 |
 | BR-006 Claude cap exact; 7-day release | Claude pot: one locked check, holds, set-asides with a release time, kept at confirmation, re-valuation, late check at each press | ADR-007 | VER-008, VER-220 |
@@ -270,7 +274,7 @@ design-stage checks in `05-data-and-risk.md`.
 | FR-019 far too small | Case 3 of how-much-fits; top line and the two fixed lines; the top line's money month on step 1 through the budget check, on step 2 "Last checked in [month]" and the flag beside it, shown and printed (Q-182, Q-183) | ADR-024, ADR-023, ADR-011 | VER-031 |
 | FR-020 dated money ranges, old flag, no-figure line | Count carries the oldest month per figure; flag computed at view time; the step 1 top-line range carries neither, both shown once with the same range in the budget check (F-089) | ADR-017, ADR-023 | VER-032 |
 | FR-021 rent, lease, build | Three ways from the same count | ADR-017 | VER-033 |
-| FR-022 our drawing | Site plan and 3D-style views | ADR-011 | VER-034 |
+| FR-022 our drawing | Site plan and 3D-style views, drawn only from stored engine outputs; the house view's eave, ridge, dwarf-wall, door and footbath sizes from the house-parts table through the engine (pass 018) | ADR-011, ADR-024, ADR-003 | VER-034 |
 | FR-023 up to 3 pictures | Worker picture job; retries at counted visits; stop handling (refused admissions fail at once); late confirmer with no room never gets pictures | ADR-020, ADR-021, ADR-019 | VER-035, VER-037 |
 | FR-024 only allowed fields to the picture company; browser never contacts it | Request builder; pictures served from the platform | ADR-022, ADR-020 | VER-036 |
 | FR-025 picture budget pause | Picture pot; 7-day release, pause press and held result as for the Claude pot; late confirmation judged once; shared pause message; pot state and refilling signalled on komy's page | ADR-019, ADR-007 | VER-037, VER-220 |
@@ -1594,6 +1598,27 @@ it is resolved in pass 017. No finding is disputed.
 | --- | --- | --- |
 | F-072 (low) the VER-039 report had no outcome for layout refusals or for fixtures with no reply | Layout refusal has its own reason; every fixture ends shown, refused (with reason) or no reply (with class), none dropped; no-reply counted and reported separately, out of the refused share; incomplete-run and rerun rule; report totals checked per language and step | ADR-004; "Deployment" Keys; 05 VER-205 |
 | Observations | Diagram label, RISK-012 "What remains", ADR-006 Links and the English allow-list fixed as wording; the broiler day-42 label put to komy and built as his answer Q-188 (day 42 is week 6); the closed copy's live-client mechanism and komy's key hand-over are left for the launch-readiness packet, as the review says | "Changes in pass 017"; "Questions for komy" |
+
+## Changes in pass 018
+**Pass 018 (stop S9 on TASK-025; komy's choice of 2026-12-13, "add them
+to the tables properly").** At base 4aedfda the made-up house table
+(`apps/planner/made_up_tables/house_sizes.csv`) and the plan row hold
+only each type's width, smallest and largest length and step; the eave,
+ridge and dwarf-wall heights and the door and footbath sizes that
+ADR-011 (3) draws were in no table and no stored output (the designer
+read the clone at 4aedfda). Nothing else changed.
+
+| Item | Change | Where |
+| --- | --- | --- |
+| Table | A house-parts table linked to the house table, keyed by type and house width, holds eave height, ridge height, dwarf-wall height, door width and height, footbath length and width, each with low, typical and high ends and a `use` column; its own source and approval records, enforced as for every table; a fixed item list, any other item refused by the loader, so no beam or post size, post spacing, foundation depth or roof strength (Q-122); the build fails if any width the house table can give lacks a row for any item; made up and marked unchecked on test copies (CON-004), real values only with sources and komy's approval | ADR-003 (9); 05 "Data concepts", "Lineage and quality" |
+| Engine | Each house design's overall length and width and these part sizes are stored in the engine's outputs, with the table versions used; a value recorded as "no source" is stored as such | ADR-024 (1a), (8); 05 "Data concepts" (Plan) |
+| Drawing | ADR-011 reads the part sizes only from the stored outputs, never from a table; a "no source" part is drawn at a neutral proportion with its name and the no-figure line; its test compares every label and drawn height with the stored values and those with the table version the plan records (the way VER-034, a requirements check left unchanged, is met) | ADR-011 (1), (3), (7), Context; trace rows BR-003, FR-022 |
+
+No RISK node's wording changes in pass 018: RISK-001's and RISK-008's
+treatments (no structural input; every size a table output) already
+cover the new values. The one design addition beyond komy's three
+points is the "no source" display of a part size, which follows ADR-003
+(3) and BR-002 (no number without a source).
 
 ## Changes in pass 017
 **Pass 017 (review design-016).** Nothing else changed.

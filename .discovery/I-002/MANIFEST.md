@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: design-rework
-Current-owner: system-designer
+Status: design-review
+Current-owner: architecture-reviewer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: gate 4 reopened by komy: TASK-025 S9: house heights and door and footbath sizes are not stored engine outputs at 4aedfda. komy chose to add them to the made-up house table and store them, so design, delivery and the SLICE-010 packet are updated; invalidated: design/v017 delivery/v011 handoff/v040 → next: system-designer
+Latest-handoff: design v018 frozen: stored house part sizes per komy, ADR-003 (9), ADR-024 (1a), ADR-011 → next: architecture-reviewer
 
 ## Profile
 Profile: sensitive
@@ -157,6 +157,7 @@ Current-handoff: v040
 | delivery/v011 | delivery | v011 | sha256:94b1bc05269587250146af004cf42648080f13c841736d37ef33aef3a18d7564 | invalidated |
 | handoff/v039 | handoff | v039 | sha256:c02c69edb09f347a71ca93e3a5076f0033549fdaa888b8de67d70b941bcc27c4 | withdrawn |
 | handoff/v040 | handoff | v040 | sha256:a74dad69a5f8e4195738bdd658c982c73f842ad55d7250aa1ff1f95553de88e4 | invalidated |
+| design/v018 | design | v018 | sha256:0ab1bc6c92312f22be6c35d2338beb35979e93161adf52a9ad3a7e23e26f8a99 | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -869,3 +870,4 @@ Coverage: handoff v040 sha256:a74dad69a5f8e4195738bdd658c982c73f842ad55d7250aa1f
 | 2026-12-12T23:43:52Z | handoff-approval | ready-with-accepted-risks | lead | handoff v040 approved by komy (product-owner,risk-owner,sponsor) against sha256:a74dad69a5f8e4195738bdd658c982c73f842ad55d7250aa1ff1f95553de88e4 |
 | 2026-12-13T00:13:21Z | ready-with-accepted-risks | handoff-rejected | lead | execution rejected handoff/v040: S9 in TASK-025: the made-up house table and plan row at Base-sha 4aedfda hold only width, smallest and largest length and step, no eave or ridge height, dwarf-wall height, door or footbath size as stored engine outputs, which ADR-011 and TASK-025 require. komy chose to add them to the tables properly (route design-rework) |
 | 2026-12-13T00:13:30Z | handoff-rejected | design-rework | system-designer | gate 4 reopened by komy: TASK-025 S9: house heights and door and footbath sizes are not stored engine outputs at 4aedfda. komy chose to add them to the made-up house table and store them, so design, delivery and the SLICE-010 packet are updated; invalidated: design/v017 delivery/v011 handoff/v040 |
+| 2026-12-13T00:15:44Z | design-rework | design-review | architecture-reviewer | design v018 frozen: stored house part sizes per komy, ADR-003 (9), ADR-024 (1a), ADR-011 |

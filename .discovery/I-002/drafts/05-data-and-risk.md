@@ -1,7 +1,8 @@
 # Data and risk
 
-> Author: system designer. Gate 4 pass 017 (the rework of pass 016 after
-> review design-016 F-072; pass 016 updated design v015 for
+> Author: system designer. Gate 4 pass 018 (house part sizes added to the
+> tables and the engine's stored outputs after stop S9 on TASK-025; pass
+> 017 was the rework of pass 016 after review design-016 F-072; pass 016 updated design v015 for
 > requirements v029 and DEC-042 Option A; changes listed in
 > `04-system-design.md`, "Changes in pass 017"; pass 013 was the rework of
 > pass 012 after review design-012, with komy's Q-174 built in) for the
@@ -58,10 +59,10 @@ whether to accept what is left.
 ## Data concepts and ownership
 | Concept | Identifier | Holds | States | Source of truth | Owning capacity |
 | --- | --- | --- | --- | --- | --- |
-| Plan | Internal id; token held only as its SHA-256 hash, unique | Unit, length, width, budget, county, bird types with numbers, water, power, flock start per type, warmth, ground, experience, language; engine outputs (houses per type, places, fit case, cut numbers, about-X-more); the money count's shown figures per case with each figure's oldest month last checked; each result's text (step 1, step 2, held) with every table and word-list version and fingerprint used; state; last visit; Claude and picture set-aside references and amounts; a copy of the set-asides' release facts (first step 1 start, confirm kept time, held-until-resume mark and its release date; the ledger is the source of truth); confirm choice (and "confirm withdrawn by finding", Q-174); running attempt and start; remake attempts of the day; "no pictures" flag; the house-details fingerprint last sent for pictures; flags (step 2 counted, made under corrected figures) | writing, step 1, held step 1, remake due, confirming, writing remake, step 2, held step 2; then deleted | Planner database | data-owner |
+| Plan | Internal id; token held only as its SHA-256 hash, unique | Unit, length, width, budget, county, bird types with numbers, water, power, flock start per type, warmth, ground, experience, language; engine outputs (houses per type, each house design's overall length and width and part overall sizes: eave, ridge and dwarf-wall heights, door and footbath sizes, ADR-024 (1a); places, fit case, cut numbers, about-X-more); the money count's shown figures per case with each figure's oldest month last checked; each result's text (step 1, step 2, held) with every table and word-list version and fingerprint used; state; last visit; Claude and picture set-aside references and amounts; a copy of the set-asides' release facts (first step 1 start, confirm kept time, held-until-resume mark and its release date; the ledger is the source of truth); confirm choice (and "confirm withdrawn by finding", Q-174); running attempt and start; remake attempts of the day; "no pictures" flag; the house-details fingerprint last sent for pictures; flags (step 2 counted, made under corrected figures) | writing, step 1, held step 1, remake due, confirming, writing remake, step 2, held step 2; then deleted | Planner database | data-owner |
 | Picture | Internal id; picture key held only as its SHA-256 hash, unique | Plan id, number 1 to 3, state (wanted, running, made, failed with its reason), attempt start, image format, bytes (target at most 300 KB, accepted at most 2 MB), size, made time | wanted, running, made, failed; deleted with the plan | Planner database | data-owner |
 | Form token | 256-bit random value in the form page | Nothing until submit; then its hash in the plan | issued, used | Farmer's page | data-owner |
-| Table version | Table name, version, fingerprint | The values (houses, places, feed, water, ventilation, brooding, timings, equipment, materials with overall part sizes, prices, performance, the flock cycle per type and case, the ready-to-lay lag, rent and lease, money rules inputs) | unapproved, approved, later re-checked | Files with the code | product-owner |
+| Table version | Table name, version, fingerprint | The values (houses, house parts' overall sizes in the linked house-parts table, ADR-003 (9), places, feed, water, ventilation, brooding, timings, equipment, materials with overall part sizes, prices, performance, the flock cycle per type and case, the ready-to-lay lag, rent and lease, money rules inputs) | unapproved, approved, later re-checked | Files with the code | product-owner |
 | Source record | Table version | Per value: source id, confidence, full page or excerpt, seller or not, month last checked, feed bag size; the sources set aside for density, warmth and air; komy's written reason for a seller-only or excerpt-only value of those three; borrowed-from-layers marks for kienyeji | filed | Files with the code | product-owner |
 | Approval record | Table version fingerprint | komy's dated approval naming the fingerprint; later checker re-check references (LC-1, LC-2) | filed | Files with the code | product-owner |
 | Wording list | Fingerprint | Every fixed farmer-facing line other than the translator and lawyer texts, both languages, with komy's approval | unapproved, approved | Files with the code | product-owner |
@@ -125,7 +126,9 @@ VER-218) and VER-019's inspection and search of test-copy backups and logs.
   check, setup, no-payback, late-payback, loss, mixed, comparison,
   kienyeji) are build tests with their month-by-month tables (VER-214).
 - Table quality rules at build and approval: every answer choice has a row
-  per type, including each "not sure"; every value has a source record; for
+  per type, including each "not sure"; every value has a source record;
+  every house width a type can get has a house-parts row for each item of
+  the fixed list, and no other item is accepted (ADR-003 (9)); for
   each type and flock start, the case-order test holds across bird numbers
   from 20 to 5,000 (VER-215); a price older than 6 months fails the launch
   check (LP-P9) and is flagged on plans after launch.

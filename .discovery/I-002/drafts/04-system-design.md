@@ -1,9 +1,13 @@
 # System design
 
-> Author: system designer. **Gate 4 for the reworked planner**, pass 018:
+> Author: system designer. **Gate 4 for the reworked planner**, pass 019:
+> the rework of pass 018 after review design-018 (CHANGES_REQUESTED, F-073
+> low, and three wording observations), with komy's answer Q-192 ("Draw
+> it, mark it not to scale"); see "Changes in pass 019". Pass 018 was
 > a Gate 4 reopen after the building team's stop S9 on TASK-025 (the
 > house view's part sizes were not stored engine outputs at base
-> 4aedfda); komy chose on 2026-12-13 to add them to the tables properly.
+> 4aedfda); komy chose on 2026-12-13 to add them to the tables properly
+> (Q-191).
 > Only ADR-003 (9), ADR-024 (1a), (8), ADR-011 and their trace and data
 > rows change ("Changes in pass 018"). Pass 017 was the rework of pass 016 after review design-016 (CHANGES_REQUESTED, F-072
 > low, and four wording observations). Pass 016 updated design v015 for
@@ -274,7 +278,7 @@ design-stage checks in `05-data-and-risk.md`.
 | FR-019 far too small | Case 3 of how-much-fits; top line and the two fixed lines; the top line's money month on step 1 through the budget check, on step 2 "Last checked in [month]" and the flag beside it, shown and printed (Q-182, Q-183) | ADR-024, ADR-023, ADR-011 | VER-031 |
 | FR-020 dated money ranges, old flag, no-figure line | Count carries the oldest month per figure; flag computed at view time; the step 1 top-line range carries neither, both shown once with the same range in the budget check (F-089) | ADR-017, ADR-023 | VER-032 |
 | FR-021 rent, lease, build | Three ways from the same count | ADR-017 | VER-033 |
-| FR-022 our drawing | Site plan and 3D-style views, drawn only from stored engine outputs; the house view's eave, ridge, dwarf-wall, door and footbath sizes from the house-parts table through the engine (pass 018) | ADR-011, ADR-024, ADR-003 | VER-034 |
+| FR-022 our drawing | Site plan and 3D-style views, drawn only from stored engine outputs; the house view's eave, ridge, dwarf-wall, door and footbath sizes from the house-parts table through the engine (pass 018, Q-191); a part with no source drawn dashed, with no size, labelled not to scale (pass 019, Q-192) | ADR-011, ADR-024, ADR-003 | VER-034 |
 | FR-023 up to 3 pictures | Worker picture job; retries at counted visits; stop handling (refused admissions fail at once); late confirmer with no room never gets pictures | ADR-020, ADR-021, ADR-019 | VER-035, VER-037 |
 | FR-024 only allowed fields to the picture company; browser never contacts it | Request builder; pictures served from the platform | ADR-022, ADR-020 | VER-036 |
 | FR-025 picture budget pause | Picture pot; 7-day release, pause press and held result as for the Claude pot; late confirmation judged once; shared pause message; pot state and refilling signalled on komy's page | ADR-019, ADR-007 | VER-037, VER-220 |
@@ -363,7 +367,7 @@ imports no group-buying, farmer, party, order, SMS-content or rights module.
 | OpenAI image request (DEC-035) | POST to the configured images endpoint: a pinned gpt-image-2 model, `n` = 1, medium quality, landscape size, a compressed output format, and a prompt made only from the planner's fixed instructions plus house sizes, bird types and numbers, part names and county; no `user` field, no file, no other answer (ADR-022) | Building team; OpenAI | Pinned model id; a model, size or quality change is a money-settings change and reruns SPIKE-012's checks |
 | Fixed tables and records (DEC-037) | CSV table files, each with name and version; beside each version a source record (per value: source id, confidence, full page or excerpt, seller or not, month last checked; feed bag size; for density, warmth and air the sources set aside and komy's reason where a seller or excerpt is the only source) and komy's dated approval naming the version's fingerprint; later checker re-checks added to the same record (ADR-003) | product-owner approves; building team files | Every change is a new version and a new approval |
 | Status record (DEC-038) | A code-held record: company, RISK-017 acceptance reference, lawyer's written view reference, komy's rule (1 month after the start), and the three step references with the lawyer's finding; the launch time and first real sending time, copied in by the first release after each happens; the start is the earliest launch time held in the record or either database (ADR-021 (2)) | data-owner records through the planning team | A change is a release; the launch time is written by production itself and can never move later |
-| Wording list (Q-070) | Every fixed farmer-facing line other than the translator and lawyer texts: FR-009 lines, busy and pause messages, loss and setup lines, top line and the two "not enough" lines, restock, dip and payback templates with named slots, labels, the illustration-only and failed-picture lines, the borrowed-from-layers line, the no-figure line and the old-range flag; the shared pause message and the late-confirmer message (no end date, ADR-023 (6)); fingerprint with komy's approval (ADR-023) | product-owner approves | Changed entry, new fingerprint, new approval; the build's pinned fixture lines (VER-214) stop an entry that would change a rule |
+| Wording list (Q-070) | Every fixed farmer-facing line other than the translator and lawyer texts: FR-009 lines, busy and pause messages, loss and setup lines, top line and the two "not enough" lines, restock, dip and payback templates with named slots, labels, the illustration-only and failed-picture lines, the borrowed-from-layers line, the no-figure line and the old-range flag; the shared pause message and the late-confirmer message (no end date, ADR-023 (6)); the drawing's label for a house part with no source, `drawing.part_not_to_scale` (Q-192, ADR-011 (3a)); fingerprint with komy's approval (ADR-023) | product-owner approves | Changed entry, new fingerprint, new approval; the build's pinned fixture lines (VER-214) stop an entry that would change a rule |
 | Alerts | `alerts.send(kind, message)`, counts only: (a), (b), (c), harm pause, resume refused or unfinished, rate unset, front-door address missing, job heartbeat, picture loop stalled, picture lasting refusal, table approval missing, case-order failure, status deadline in 7 days and stop in force, launch time not yet in the status record (daily) | Building team; komy receives | Existing function |
 | Visitor address | Rightmost `X-Forwarded-For` from the trusted front door only (ADR-013) | Building team | Re-checked on the production front door (SPIKE-006) |
 | Money settings | Claude model, prices and step limits; picture model, size, quality and per-picture price (the 7-day release is a requirement rule in code, not a setting); fingerprint recorded in the platform database; a change runs the re-sizing step (flow 17) | Building team; sponsor | A change is a release with the step |
@@ -1293,7 +1297,7 @@ conversion re-approved as a new version.
 ## Spikes placed
 | Spike | Question (falsifiable) | When | Governs | If it fails |
 | --- | --- | --- | --- | --- |
-| SPIKE-010 | Can the planner draw a labelled 3D-style house view in SVG from overall sizes, under 300 KB, with no overlapping labels at 360 pixels, for the smallest and largest house, and does komy find it appealing enough? (2 days) | Before slice 3 | ADR-011 | Simplify the view (fewer labels, a callout list); if komy still finds it not good enough, back to DEC-024 |
+| SPIKE-010 | Can the planner draw a labelled 3D-style house view in SVG from overall sizes, under 300 KB, with no overlapping labels at 360 pixels, for the smallest and largest house, and does komy find it appealing enough? Note for the slicer (pass 019): the no-overlap and size proof uses the full set of seven size labels (eave, ridge and dwarf-wall heights, door width and height, footbath length and width) on the smallest house, and one view with a dashed not-to-scale part (ADR-011 (3a)). (2 days) | Before slice 3 | ADR-011 | Simplify the view (fewer labels, a callout list); if komy still finds it not good enough, back to DEC-024 |
 | SPIKE-011 | Does a step 2 reply in the slot layout finish within 90 seconds in 95 of 100 made-up runs, and what does it cost at most? It also times step 1, its step 1 runs including submits cut to the birds that fit (NFR-002, Q-182). (1 day, real Claude, made-up inputs, spike key) | Before slice 2's money settings are fixed; needs komy's Anthropic organization | ADR-006, ADR-007, "Capacity" | Split step 2's explanations into two requests within the same budget, or raise the timeout with SPIKE-004's limits; most-costs change |
 | SPIKE-012 | With 5 made-up fixtures (each type, a mix, a large flock), in English and Swahili: does gpt-image-2 medium return a compressed picture at most 300 KB, are Swahili labels spelled right in at least 4 of 5, how long does each take, and does the usage field give the cost? (1 day, under USD 3) | Before slice 4 | ADR-020, ADR-022, Q-167 | Over 300 KB: lower size or compression, or a pinned image library to recompress under a packet that names it; Swahili labels misspelled in more than 1 picture in 5: English labels (Q-167) |
 | SPIKE-006 | Production host: snapshots off, planner database server, front door, tablet console (from v009) | When the host is chosen (LP-1) | ADR-002, ADR-013 | Another host |
@@ -1599,6 +1603,29 @@ it is resolved in pass 017. No finding is disputed.
 | F-072 (low) the VER-039 report had no outcome for layout refusals or for fixtures with no reply | Layout refusal has its own reason; every fixture ends shown, refused (with reason) or no reply (with class), none dropped; no-reply counted and reported separately, out of the refused share; incomplete-run and rerun rule; report totals checked per language and step | ADR-004; "Deployment" Keys; 05 VER-205 |
 | Observations | Diagram label, RISK-012 "What remains", ADR-006 Links and the English allow-list fixed as wording; the broiler day-42 label put to komy and built as his answer Q-188 (day 42 is week 6); the closed copy's live-client mechanism and komy's key hand-over are left for the launch-readiness packet, as the review says | "Changes in pass 017"; "Questions for komy" |
 
+## Review design-018 findings
+Each finding of review design-018 (on design v018), by number, with where
+it is resolved in pass 019. No finding is disputed.
+
+| Finding | Resolution | Where |
+| --- | --- | --- |
+| F-073 (low) how a "no source" house part is drawn was undefined, contradicted ADR-011 (7) and brought back the scale problem | Put to komy as product-owner and answered as Q-192 ("Draw it, mark it not to scale"). One fixed rule: dashed outline, no fill, every dependent edge dashed, no dimension line or size, label `drawing.part_not_to_scale` (new two-language line for komy's reading), placeholder extent fixed from the stored width and drawn values, never stored or shown as a number; ADR-011 (7) carries the exception and how VER-034 is met (no size of the part is shown); made-up fixture with a no-source layers ridge height; the RISK-001 row reworded and marked for re-acceptance | ADR-011 (3), (3a), (7); "Integrations" wording-list row; trace FR-022; 05 RISK-001 row |
+| Observations | Materials quantities use the same stored house-parts values as the drawing; part sizes are kept out of the picture request and the house-details fingerprint; SPIKE-010 proves the seven labels on the smallest house (note for the slicer); Q-191 cited for the reopen choice | ADR-024 (1a); SPIKE-010 row; ADR-003 (9), ADR-011, ADR-024 |
+
+## Changes in pass 019
+**Pass 019 (review design-018; komy's Q-192, user-turn:2026-12-13/Draw
+it, mark it not to scale; Q-191 cited for pass 018's choice).** Nothing
+else changed.
+
+| Item | Change | Where |
+| --- | --- | --- |
+| F-073 no-source part | Fixed rule in ADR-011 (3a): plain dashed outline, no fill, every edge depending on it dashed, no dimension line, no size; label = part name + `drawing.part_not_to_scale` (proposed English "No reliable published figure was found. Not to scale."; Swahili by the translator, lawyer-checked; joins the wording list for komy's approval); drawn extent fixed: eave 0.5 W, ridge max(0.75 W, drawn eave + 0.25 W), dwarf wall min(0.15 W, half the drawn eave), door 0.25 W wide by min(0.4 W, 0.9 x drawn eave) high, footbath 0.25 W by 0.15 W (W the stored house width); never stored, labelled or printed as a number | ADR-011 (3), (3a); "Integrations and public contracts" (wording list) |
+| ADR-011 (7) and VER-034 | Exception: a no-source part shows no size, so "every size on the drawing equals the table outputs" holds; the test checks no number or dimension line, the label in the page's language, the dashed style and the fixed extent; made-up fixture: a test-only house-parts version with the layers ridge height "no source", a confirmed 300-layer plan, shown and printed, both languages | ADR-011 (7) |
+| RISK-001 | The pass-018 note's claim ("every size a table output") no longer holds on this path; the 05 row's treatment and "What remains" are reworded; requirement node unchanged; marked for komy's re-acceptance as risk-owner | 05 "Requirement risks after design" |
+| Observation: materials | Materials quantities that depend on the part heights or sizes use the plan's stored house-parts values, never their own | ADR-024 (1a) |
+| Observation: pictures | Part sizes not added to the picture request or the house-details fingerprint (ADR-012 (5)), so a house-parts refresh makes no picture remake | ADR-024 (1a) |
+| Observation: SPIKE-010 | Note for the slicer: the proof uses all seven size labels on the smallest house, plus one dashed not-to-scale part | "Spikes placed" |
+
 ## Changes in pass 018
 **Pass 018 (stop S9 on TASK-025; komy's choice of 2026-12-13, "add them
 to the tables properly").** At base 4aedfda the made-up house table
@@ -1616,7 +1643,9 @@ read the clone at 4aedfda). Nothing else changed.
 
 No RISK node's wording changes in pass 018: RISK-001's and RISK-008's
 treatments (no structural input; every size a table output) already
-cover the new values. The one design addition beyond komy's three
+cover the new values. (Corrected in pass 019, design-018 F-073: the
+no-source path made that claim untrue for RISK-001, whose row is
+reworded and marked for re-acceptance.) The one design addition beyond komy's three
 points is the "no source" display of a part size, which follows ADR-003
 (3) and BR-002 (no number without a source).
 

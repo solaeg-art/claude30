@@ -1,7 +1,9 @@
 # Data and risk
 
-> Author: system designer. Gate 4 pass 018 (house part sizes added to the
-> tables and the engine's stored outputs after stop S9 on TASK-025; pass
+> Author: system designer. Gate 4 pass 019 (the rework of pass 018 after
+> review design-018 F-073, with komy's Q-192; pass 018 added house part
+> sizes to the tables and the engine's stored outputs after stop S9 on
+> TASK-025, Q-191; pass
 > 017 was the rework of pass 016 after review design-016 F-072; pass 016 updated design v015 for
 > requirements v029 and DEC-042 Option A; changes listed in
 > `04-system-design.md`, "Changes in pass 017"; pass 013 was the rework of
@@ -344,6 +346,11 @@ deletion, is gone in v026). Rows and nodes changed in pass 011 and not
 yet accepted keep that need: RISK-016, RISK-017, RISK-203. Pass 013
 (review design-012): the RISK-020 row's threshold is now a range (F-070),
 and RISK-226 is reworded for Q-174 and the corrected bound (F-069).
+Pass 019 (design-018 F-073, Q-192): the RISK-001 row's treatment and
+"What remains" now name the dashed, not-to-scale drawing of a part with
+no source; the requirement node RISK-001 is unchanged, but because the
+design treatment and the remaining exposure changed, the row is marked
+for komy's re-acceptance as risk-owner.
 Pass 016 (requirements v029, DEC-042): the RISK-012 row cites VER-039 as
 a pre-launch measurement (its requirement node is unchanged, so komy's
 acceptance of it stands); the design-stage node RISK-208's treatment
@@ -351,7 +358,7 @@ changed for the VER-039 run, so it needs komy's acceptance again.
 
 | Risk | Design treatment added | What remains | Residual | Acceptance owner |
 | --- | --- | --- | --- | --- |
-| RISK-001 unsafe structure | Drawing code has no input for a structural size; structure note on every page, drawing and print | A farmer may build without a fundi | yes | risk-owner |
+| RISK-001 unsafe structure | Drawing code has no input for a structural size; structure note on every page, drawing and print; a house part whose size has no source is drawn dashed with no size and labelled "not to scale" (ADR-011 (3a), Q-192) | A farmer may build without a fundi; a farmer or fundi may still read a size off a dashed, not-to-scale part | yes | risk-owner |
 | RISK-002 tables wrong | Source record per value; approval by fingerprint enforced at startup; case-order test; versions stored per plan; harm pause, findings, notices, remakes | The published source itself may be wrong; no checker until LC-1, LC-2 | yes | risk-owner |
 | RISK-003 AI writes numbers or advice | The planner writes every number; Claude writes slots only; phrase lists for promises and payback claims | Unforeseen phrasing of unsafe advice | yes | risk-owner |
 | RISK-004 warnings may not protect | Fixed texts on every page, drawing, picture block and print | Legal effect | yes | risk-owner |

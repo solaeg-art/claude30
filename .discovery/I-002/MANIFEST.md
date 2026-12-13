@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: design-rework
-Current-owner: system-designer
+Status: design-review
+Current-owner: architecture-reviewer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: design-018 CHANGES_REQUESTED: F-073 low → next: system-designer
+Latest-handoff: design v019 frozen: F-073 fixed per Q-192 with ADR-011 (3a) dashed not-to-scale rule, RISK-001 treatment row updated → next: architecture-reviewer
 
 ## Profile
 Profile: sensitive
@@ -157,7 +157,8 @@ Current-handoff: v040
 | delivery/v011 | delivery | v011 | sha256:94b1bc05269587250146af004cf42648080f13c841736d37ef33aef3a18d7564 | invalidated |
 | handoff/v039 | handoff | v039 | sha256:c02c69edb09f347a71ca93e3a5076f0033549fdaa888b8de67d70b941bcc27c4 | withdrawn |
 | handoff/v040 | handoff | v040 | sha256:a74dad69a5f8e4195738bdd658c982c73f842ad55d7250aa1ff1f95553de88e4 | invalidated |
-| design/v018 | design | v018 | sha256:0ab1bc6c92312f22be6c35d2338beb35979e93161adf52a9ad3a7e23e26f8a99 | candidate |
+| design/v018 | design | v018 | sha256:0ab1bc6c92312f22be6c35d2338beb35979e93161adf52a9ad3a7e23e26f8a99 | withdrawn |
+| design/v019 | design | v019 | sha256:00f2dd073e1ca4fd4e4ddc2b925495e84d097547b2633639bdbafe50e4ba12a5 | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -874,3 +875,4 @@ Coverage: handoff v040 sha256:a74dad69a5f8e4195738bdd658c982c73f842ad55d7250aa1f
 | 2026-12-13T00:13:30Z | handoff-rejected | design-rework | system-designer | gate 4 reopened by komy: TASK-025 S9: house heights and door and footbath sizes are not stored engine outputs at 4aedfda. komy chose to add them to the made-up house table and store them, so design, delivery and the SLICE-010 packet are updated; invalidated: design/v017 delivery/v011 handoff/v040 |
 | 2026-12-13T00:15:44Z | design-rework | design-review | architecture-reviewer | design v018 frozen: stored house part sizes per komy, ADR-003 (9), ADR-024 (1a), ADR-011 |
 | 2026-12-13T00:18:39Z | design-review | design-rework | system-designer | design-018 CHANGES_REQUESTED: F-073 low |
+| 2026-12-13T00:21:52Z | design-rework | design-review | architecture-reviewer | design v019 frozen: F-073 fixed per Q-192 with ADR-011 (3a) dashed not-to-scale rule, RISK-001 treatment row updated |

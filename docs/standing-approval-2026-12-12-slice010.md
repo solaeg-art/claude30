@@ -40,3 +40,4 @@ Carried over to handoff v041 by komy on 2026-12-13 ("Yes, carry them over (Recom
 - TASK-028 (T-049) open point decided by the lead, for komy's end list: the rent-or-lease-or-build comparison uses a new made-up, unchecked table; house rent ships with no source (the page says no reliable figure was found), and land lease is made-up. komy reads the roadmap samples and the extra-answer roadmap summary at the one SLICE-010 sitting.
 - 2026-12-13: TASK-027 merged (PR #41, 49c8d4b).
 - TASK-029 (T-050) open point decided by the lead, for komy's end list: with no published eave height, the drawing dashes the roof, mesh walls, gable and everything at or above the eave line, shows no eave size, and marks it not to scale. komy inspects the printed drawing and the removed-test list at the one SLICE-010 sitting.
+- 2026-12-13: TASK-028 merged (PR #42, eb3463f).

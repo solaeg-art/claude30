@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: design-review
-Current-owner: architecture-reviewer
+Status: design-rework
+Current-owner: system-designer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: design v018 frozen: stored house part sizes per komy, ADR-003 (9), ADR-024 (1a), ADR-011 → next: architecture-reviewer
+Latest-handoff: design-018 CHANGES_REQUESTED: F-073 low → next: system-designer
 
 ## Profile
 Profile: sensitive
@@ -402,6 +402,8 @@ Current-handoff: v040
 | Q-188 | non-blocking | 4 | Broiler label at a whole week: if the first sale falls on exactly day 42, should the label say about week 6, counting week 1 as days 1 to 7, or about week 7, counting from day 0? | product-owner | lead | before the real tables are approved | answered | about week 6, Recommended. Count week 1 as days 1 to 7, so day 42 is week 6 | komy; user-turn:2026-12-12/about week 6 |
 | Q-189 | non-blocking | 4 | Do label months follow the same counting as Q-188 weeks, month 1 being the first month after arrival? | product-owner | lead | before design freeze | answered | Yes, months the same way, Recommended | komy; user-turn:2026-12-12/Yes, months the same way |
 | Q-190 | non-blocking | 6 | Confirm v029 readings 66 (a) printed step 1 keeps step 1's rule, (c) at least one test text of each kind per language within NFR-006's existing counts, (d) on step 1 the not-enough range carries neither month nor flag, both shown in the budget check | product-owner | lead | before the SLICE-010 packet | answered | Confirm all three, Recommended | komy; user-turn:2026-12-12/Confirm all three |
+| Q-191 | blocking | 4 | TASK-025 S9: the house view needs eave, ridge and dwarf-wall heights and door and footbath sizes as stored engine outputs, which the tables at 4aedfda lack. Add them to the tables properly, use example sizes for the sample only, or drop heights from the drawing? | product-owner | lead | before design v018 | answered | Add them to the tables properly, Recommended | komy; user-turn:2026-12-13/Add them to the tables properly |
+| Q-192 | blocking | 4 | F-073: when a house part size has no source, does the house view show no 3D view and a parts list with the no-figure line, or draw the part plainly labelled no reliable figure and not to scale? | product-owner | lead | before design freeze | answered | Draw it, mark it not to scale. The missing part is drawn plainly and labelled no reliable figure, not to scale | komy; user-turn:2026-12-13/Draw it, mark it not to scale |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |
@@ -871,3 +873,4 @@ Coverage: handoff v040 sha256:a74dad69a5f8e4195738bdd658c982c73f842ad55d7250aa1f
 | 2026-12-13T00:13:21Z | ready-with-accepted-risks | handoff-rejected | lead | execution rejected handoff/v040: S9 in TASK-025: the made-up house table and plan row at Base-sha 4aedfda hold only width, smallest and largest length and step, no eave or ridge height, dwarf-wall height, door or footbath size as stored engine outputs, which ADR-011 and TASK-025 require. komy chose to add them to the tables properly (route design-rework) |
 | 2026-12-13T00:13:30Z | handoff-rejected | design-rework | system-designer | gate 4 reopened by komy: TASK-025 S9: house heights and door and footbath sizes are not stored engine outputs at 4aedfda. komy chose to add them to the made-up house table and store them, so design, delivery and the SLICE-010 packet are updated; invalidated: design/v017 delivery/v011 handoff/v040 |
 | 2026-12-13T00:15:44Z | design-rework | design-review | architecture-reviewer | design v018 frozen: stored house part sizes per komy, ADR-003 (9), ADR-024 (1a), ADR-011 |
+| 2026-12-13T00:18:39Z | design-review | design-rework | system-designer | design-018 CHANGES_REQUESTED: F-073 low |

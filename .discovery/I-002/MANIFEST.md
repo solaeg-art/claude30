@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: design-review
-Current-owner: architecture-reviewer
+Status: design-rework
+Current-owner: system-designer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: design v019 frozen: F-073 fixed per Q-192 with ADR-011 (3a) dashed not-to-scale rule, RISK-001 treatment row updated → next: architecture-reviewer
+Latest-handoff: design-019 CHANGES_REQUESTED: F-074 low → next: system-designer
 
 ## Profile
 Profile: sensitive
@@ -876,3 +876,4 @@ Coverage: handoff v040 sha256:a74dad69a5f8e4195738bdd658c982c73f842ad55d7250aa1f
 | 2026-12-13T00:15:44Z | design-rework | design-review | architecture-reviewer | design v018 frozen: stored house part sizes per komy, ADR-003 (9), ADR-024 (1a), ADR-011 |
 | 2026-12-13T00:18:39Z | design-review | design-rework | system-designer | design-018 CHANGES_REQUESTED: F-073 low |
 | 2026-12-13T00:21:52Z | design-rework | design-review | architecture-reviewer | design v019 frozen: F-073 fixed per Q-192 with ADR-011 (3a) dashed not-to-scale rule, RISK-001 treatment row updated |
+| 2026-12-13T00:24:22Z | design-review | design-rework | system-designer | design-019 CHANGES_REQUESTED: F-074 low |

@@ -9,7 +9,7 @@
 > pass 022").
 > Pass 021 was design v020 amended for DEC-044 Option A (decided by komy as
 > product-owner on 2026-12-14, receipt user-turn:2026-12-14/A: per-plan AI
-> pictures sooner), which replaced the earlier drawing-look record after
+> pictures sooner), which superseded DEC-043, the earlier drawing-look record, after
 > komy found SPIKE-013's sample not appealing enough. Only ADR-011 (the
 > exact drawing's look), ADR-022 (2) and (6) (feeders, drinkers and birds;
 > the Q-193 rulings, since narrowed to Ruling B), the step 2 layout (ADR-020 (5), ADR-023 (1), flow

@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: designing
-Current-owner: system-designer
+Status: design-review
+Current-owner: architecture-reviewer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: All gate-3 decisions decided: DEC-044 Option A decided by komy 2026-12-14, superseding DEC-043. Gate 4 amends ADR-011 and ADR-022 and the step 2 layout, and shows komy a sample before approval. → next: system-designer
+Latest-handoff: design v022 frozen, sha256:cbc38e4939bf788e7c7fb2151c5c15ed648da122966ac1e773957ad4088e6647, applying DEC-044 Option A and Q-193 Ruling B → next: architecture-reviewer
 
 ## Profile
 Profile: sensitive
@@ -162,7 +162,8 @@ Current-handoff: v041
 | design/v020 | design | v020 | sha256:5110a5113a91032a0477c9e2078e376bd4cb6e2a4561075369d09871a1e71331 | invalidated |
 | delivery/v012 | delivery | v012 | sha256:70770f846f8030196c7858b9673f33e18e6d7a2f876514e32f7b6663cbd4b317 | invalidated |
 | handoff/v041 | handoff | v041 | sha256:95ece9ccda0bdb992ba6b7f520014e140490991b4b594477e21c6798240db6e8 | invalidated |
-| design/v021 | design | v021 | sha256:ee1b7c41144ec1b01b9c2343cbc93eeee5964abe3dee327496e9ff28fe9dcd81 | candidate |
+| design/v021 | design | v021 | sha256:ee1b7c41144ec1b01b9c2343cbc93eeee5964abe3dee327496e9ff28fe9dcd81 | withdrawn |
+| design/v022 | design | v022 | sha256:cbc38e4939bf788e7c7fb2151c5c15ed648da122966ac1e773957ad4088e6647 | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -902,3 +903,4 @@ Coverage: handoff v041 sha256:95ece9ccda0bdb992ba6b7f520014e140490991b4b594477e2
 | 2026-12-14T15:03:48Z | ready-with-accepted-risks | options-rework | system-designer | gate 3 reopened by komy: SLICE-010 sitting 2026-12-14: komy accepted the exact drawing's details but found its look not appealing and chose Both, a restyle of our exact labelled drawing towards komy's AI example with colour, shading, iron-sheet roof, mesh, block wall, tank and feed bags, staying exact and the one to build from, plus up to 3 AI pictures marked picture only, not exact sizes. FR-022 already asks for an appealing labelled view, but ADR-011 records the look as plainer than an AI picture, so the drawing-style direction reopens. komy chose to reopen now, and TASK-032 moves to the new packet.; invalidated: design/v020 delivery/v012 handoff/v041 |
 | 2026-12-14T15:07:18Z | options-rework | options-review | human:komy (product-owner) | DEC-043 (drawing look) proposed, sha256:4ce30209ef1d586d1ea22aa361d4d10efe752515aaf2eba8f642edd5450ed368 |
 | 2026-12-14T15:51:57Z | options-review | designing | system-designer | All gate-3 decisions decided: DEC-044 Option A decided by komy 2026-12-14, superseding DEC-043. Gate 4 amends ADR-011 and ADR-022 and the step 2 layout, and shows komy a sample before approval. |
+| 2026-12-14T17:40:53Z | designing | design-review | architecture-reviewer | design v022 frozen, sha256:cbc38e4939bf788e7c7fb2151c5c15ed648da122966ac1e773957ad4088e6647, applying DEC-044 Option A and Q-193 Ruling B |

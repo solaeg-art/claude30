@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: ready-with-accepted-risks
-Current-owner: lead
+Status: options-rework
+Current-owner: system-designer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: handoff v041 approved by komy (product-owner,risk-owner,sponsor) against sha256:95ece9ccda0bdb992ba6b7f520014e140490991b4b594477e21c6798240db6e8 → next: lead
+Latest-handoff: gate 3 reopened by komy: SLICE-010 sitting 2026-12-14: komy accepted the exact drawing's details but found its look not appealing and chose Both, a restyle of our exact labelled drawing towards komy's AI example with colour, shading, iron-sheet roof, mesh, block wall, tank and feed bags, staying exact and the one to build from, plus up to 3 AI pictures marked picture only, not exact sizes. FR-022 already asks for an appealing labelled view, but ADR-011 records the look as plainer than an AI picture, so the drawing-style direction reopens. komy chose to reopen now, and TASK-032 moves to the new packet.; invalidated: design/v020 delivery/v012 handoff/v041 → next: system-designer
 
 ## Profile
 Profile: sensitive
@@ -159,9 +159,9 @@ Current-handoff: v041
 | handoff/v040 | handoff | v040 | sha256:a74dad69a5f8e4195738bdd658c982c73f842ad55d7250aa1ff1f95553de88e4 | invalidated |
 | design/v018 | design | v018 | sha256:0ab1bc6c92312f22be6c35d2338beb35979e93161adf52a9ad3a7e23e26f8a99 | withdrawn |
 | design/v019 | design | v019 | sha256:00f2dd073e1ca4fd4e4ddc2b925495e84d097547b2633639bdbafe50e4ba12a5 | withdrawn |
-| design/v020 | design | v020 | sha256:5110a5113a91032a0477c9e2078e376bd4cb6e2a4561075369d09871a1e71331 | approved |
-| delivery/v012 | delivery | v012 | sha256:70770f846f8030196c7858b9673f33e18e6d7a2f876514e32f7b6663cbd4b317 | approved |
-| handoff/v041 | handoff | v041 | sha256:95ece9ccda0bdb992ba6b7f520014e140490991b4b594477e21c6798240db6e8 | approved |
+| design/v020 | design | v020 | sha256:5110a5113a91032a0477c9e2078e376bd4cb6e2a4561075369d09871a1e71331 | invalidated |
+| delivery/v012 | delivery | v012 | sha256:70770f846f8030196c7858b9673f33e18e6d7a2f876514e32f7b6663cbd4b317 | invalidated |
+| handoff/v041 | handoff | v041 | sha256:95ece9ccda0bdb992ba6b7f520014e140490991b4b594477e21c6798240db6e8 | invalidated |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -548,6 +548,7 @@ Coverage: handoff v041 sha256:95ece9ccda0bdb992ba6b7f520014e140490991b4b594477e2
 | 2026-12-12T18:14:32Z | 2 | FR-003,NFR-006,DEC-033,SLICE-010 | requirements/v026 design/v015 delivery/v009 handoff/v037 | Q-180: FR-003 and NFR-006 allow correct numbers written in words in the AI text, DEC-033 refuses any number outside a slot and komy confirmed DEC-033 holds. Update the FR-003/NFR-006 wording to match DEC-033 before the SLICE-010 packet. Also fold in the other requirement wording items on komy's end list if the analyst finds them | komy | user-turn:2026-12-12/Yes, reopen the requirements |
 | 2026-12-12T23:34:41Z | 5 | SLICE-010 | delivery/v010 handoff/v037 | readiness-034 F-108: SLICE-010 must also link FR-016 step 2 part, VER-027 and RISK-013 for the roadmap, requirements unchanged. komy chose to add them to SLICE-010, so the delivery map links them and the packet carries them | komy | user-turn:2026-12-12/Add them to SLICE-010 |
 | 2026-12-13T00:13:30Z | 4 | ADR-011,ADR-024,SLICE-010 | design/v017 delivery/v011 handoff/v040 | TASK-025 S9: house heights and door and footbath sizes are not stored engine outputs at 4aedfda. komy chose to add them to the made-up house table and store them, so design, delivery and the SLICE-010 packet are updated | komy | user-turn:2026-12-13/Add them to the tables properly |
+| 2026-12-14T15:03:48Z | 3 | DEC-024,ADR-011,SLICE-012,TASK-032 | design/v020 delivery/v012 handoff/v041 | SLICE-010 sitting 2026-12-14: komy accepted the exact drawing's details but found its look not appealing and chose Both, a restyle of our exact labelled drawing towards komy's AI example with colour, shading, iron-sheet roof, mesh, block wall, tank and feed bags, staying exact and the one to build from, plus up to 3 AI pictures marked picture only, not exact sizes. FR-022 already asks for an appealing labelled view, but ADR-011 records the look as plainer than an AI picture, so the drawing-style direction reopens. komy chose to reopen now, and TASK-032 moves to the new packet. | komy | user-turn:2026-12-14/Reopen now (Recommended) |
 
 ## Execution handoff receipts
 | When | Key | Hash | Event | Detail |
@@ -893,3 +894,4 @@ Coverage: handoff v041 sha256:95ece9ccda0bdb992ba6b7f520014e140490991b4b594477e2
 | 2026-12-13T06:40:00Z | slicing | readiness-review | independent-challenger | handoff v041 frozen: TASK-033 house-parts table first, design v020, delivery v012, 9 tasks 63 criteria |
 | 2026-12-13T06:42:48Z | readiness-review | handoff-approval | human:komy (product-owner) | readiness-036 READY WITH ACCEPTED RISKS on v041 sha256:95ece9ccda0bdb992ba6b7f520014e140490991b4b594477e21c6798240db6e8 |
 | 2026-12-13T06:45:21Z | handoff-approval | ready-with-accepted-risks | lead | handoff v041 approved by komy (product-owner,risk-owner,sponsor) against sha256:95ece9ccda0bdb992ba6b7f520014e140490991b4b594477e21c6798240db6e8 |
+| 2026-12-14T15:03:48Z | ready-with-accepted-risks | options-rework | system-designer | gate 3 reopened by komy: SLICE-010 sitting 2026-12-14: komy accepted the exact drawing's details but found its look not appealing and chose Both, a restyle of our exact labelled drawing towards komy's AI example with colour, shading, iron-sheet roof, mesh, block wall, tank and feed bags, staying exact and the one to build from, plus up to 3 AI pictures marked picture only, not exact sizes. FR-022 already asks for an appealing labelled view, but ADR-011 records the look as plainer than an AI picture, so the drawing-style direction reopens. komy chose to reopen now, and TASK-032 moves to the new packet.; invalidated: design/v020 delivery/v012 handoff/v041 |

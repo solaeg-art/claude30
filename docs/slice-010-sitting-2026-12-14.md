@@ -15,3 +15,13 @@ komy's own answers, recorded by the lead as given in the chat. Made-up data only
 - 2a. TASK-028 AC2 (roadmap samples) and AC4 (extra-answer roadmap summary): shown the layers and
   broilers samples and a plain summary of how each answer changes the roadmap (including that the
   climate answer changes no roadmap line). komy: "looks right".
+- 2b. TASK-029 AC4 (printed drawing in each language, mixed and far-too-small fixtures, plus the 9 m
+  "no eave height" test drawing from the end list): shown pictures 1 to 5 in
+  `docs/previews/slice010-sitting/`. komy: "the drawing details is okay but not appealing, i am
+  expecting something more like the attached" (attached: OpenAI and Google AI-made house pictures,
+  saved as `docs/previews/slice010-sitting/komy-wanted-style-ai-examples.webp`). So: the details
+  (parts, sizes, labels) are accepted; the look is not yet what komy wants. A change request, to
+  be settled with komy (see below); no change is made without it.
+- Lead found while preparing 2b: on the mixed and far-too-small printed pages the warning boxes run
+  past the right edge of the page (right border cut off; text complete). komy: "yes fix the
+  cut-off boxes". To fix in a small follow-up task.

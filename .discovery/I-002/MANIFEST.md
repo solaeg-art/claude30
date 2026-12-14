@@ -467,7 +467,7 @@ Current-handoff: v041
 | DEC-040 | 3 | sponsor | superseded | sha256:d02f43dd50ee2aabab1a9dc36c55f840f1994ad70b547f7bc1ce10fa3c057ab3 | DEC-041 |
 | DEC-041 | 3 | sponsor | decided | sha256:d24f15e19779b027fc0348c3433d47cfd54cae32b32595314eed7a1e4cac87ba | none |
 | DEC-042 | 3 | data-owner | decided | sha256:9fc78aa328112caf0dde389a27ed94de3ef87b6fe4b552a7c09af28b4e1641d0 | none |
-| DEC-043 | 3 | product-owner | proposed | sha256:4ce30209ef1d586d1ea22aa361d4d10efe752515aaf2eba8f642edd5450ed368 | none |
+| DEC-043 | 3 | product-owner | decided | sha256:4ce30209ef1d586d1ea22aa361d4d10efe752515aaf2eba8f642edd5450ed368 | none |
 
 ## Risks
 | ID | Acceptance-owner | State | Human | Wording | Receipt | Risk-digest |

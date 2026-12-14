@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: options-review
-Current-owner: human:komy (product-owner)
+Status: designing
+Current-owner: system-designer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: DEC-043 (drawing look) proposed, sha256:4ce30209ef1d586d1ea22aa361d4d10efe752515aaf2eba8f642edd5450ed368 → next: human:komy (product-owner)
+Latest-handoff: All gate-3 decisions decided: DEC-044 Option A decided by komy 2026-12-14, superseding DEC-043. Gate 4 amends ADR-011 and ADR-022 and the step 2 layout, and shows komy a sample before approval. → next: system-designer
 
 ## Profile
 Profile: sensitive
@@ -411,6 +411,7 @@ Current-handoff: v041
 | Q-190 | non-blocking | 6 | Confirm v029 readings 66 (a) printed step 1 keeps step 1's rule, (c) at least one test text of each kind per language within NFR-006's existing counts, (d) on step 1 the not-enough range carries neither month nor flag, both shown in the budget check | product-owner | lead | before the SLICE-010 packet | answered | Confirm all three, Recommended | komy; user-turn:2026-12-12/Confirm all three |
 | Q-191 | blocking | 4 | TASK-025 S9: the house view needs eave, ridge and dwarf-wall heights and door and footbath sizes as stored engine outputs, which the tables at 4aedfda lack. Add them to the tables properly, use example sizes for the sample only, or drop heights from the drawing? | product-owner | lead | before design v018 | answered | Add them to the tables properly, Recommended | komy; user-turn:2026-12-13/Add them to the tables properly |
 | Q-192 | blocking | 4 | F-073: when a house part size has no source, does the house view show no 3D view and a parts list with the no-figure line, or draw the part plainly labelled no reliable figure and not to scale? | product-owner | lead | before design freeze | answered | Draw it, mark it not to scale. The missing part is drawn plainly and labelled no reliable figure, not to scale | komy; user-turn:2026-12-13/Draw it, mark it not to scale |
+| Q-193 | blocking | 4 | DEC-044 Option A: a big per-plan AI picture shows the farmer's real length and width and evenly spaced posts and rafters, so a fundi could read a post spacing from it. Is BR-003 met by the illustration-only line and bold band, or must the picture carry no sizes or bays? Risk-owner ruling needed before design approval. | risk-owner | lead | before design approval | open | — | none |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |
@@ -467,8 +468,8 @@ Current-handoff: v041
 | DEC-040 | 3 | sponsor | superseded | sha256:d02f43dd50ee2aabab1a9dc36c55f840f1994ad70b547f7bc1ce10fa3c057ab3 | DEC-041 |
 | DEC-041 | 3 | sponsor | decided | sha256:d24f15e19779b027fc0348c3433d47cfd54cae32b32595314eed7a1e4cac87ba | none |
 | DEC-042 | 3 | data-owner | decided | sha256:9fc78aa328112caf0dde389a27ed94de3ef87b6fe4b552a7c09af28b4e1641d0 | none |
-| DEC-043 | 3 | product-owner | decided | sha256:4ce30209ef1d586d1ea22aa361d4d10efe752515aaf2eba8f642edd5450ed368 | none |
-| DEC-044 | 3 | product-owner | proposed | sha256:8dddc6e6ed12f3f625ad9dcefa916c9f6021f8af5820a936cacf298c9bb48893 | none |
+| DEC-043 | 3 | product-owner | superseded | sha256:4ce30209ef1d586d1ea22aa361d4d10efe752515aaf2eba8f642edd5450ed368 | DEC-044 |
+| DEC-044 | 3 | product-owner | decided | sha256:8dddc6e6ed12f3f625ad9dcefa916c9f6021f8af5820a936cacf298c9bb48893 | none |
 
 ## Risks
 | ID | Acceptance-owner | State | Human | Wording | Receipt | Risk-digest |
@@ -898,3 +899,4 @@ Coverage: handoff v041 sha256:95ece9ccda0bdb992ba6b7f520014e140490991b4b594477e2
 | 2026-12-13T06:45:21Z | handoff-approval | ready-with-accepted-risks | lead | handoff v041 approved by komy (product-owner,risk-owner,sponsor) against sha256:95ece9ccda0bdb992ba6b7f520014e140490991b4b594477e21c6798240db6e8 |
 | 2026-12-14T15:03:48Z | ready-with-accepted-risks | options-rework | system-designer | gate 3 reopened by komy: SLICE-010 sitting 2026-12-14: komy accepted the exact drawing's details but found its look not appealing and chose Both, a restyle of our exact labelled drawing towards komy's AI example with colour, shading, iron-sheet roof, mesh, block wall, tank and feed bags, staying exact and the one to build from, plus up to 3 AI pictures marked picture only, not exact sizes. FR-022 already asks for an appealing labelled view, but ADR-011 records the look as plainer than an AI picture, so the drawing-style direction reopens. komy chose to reopen now, and TASK-032 moves to the new packet.; invalidated: design/v020 delivery/v012 handoff/v041 |
 | 2026-12-14T15:07:18Z | options-rework | options-review | human:komy (product-owner) | DEC-043 (drawing look) proposed, sha256:4ce30209ef1d586d1ea22aa361d4d10efe752515aaf2eba8f642edd5450ed368 |
+| 2026-12-14T15:51:57Z | options-review | designing | system-designer | All gate-3 decisions decided: DEC-044 Option A decided by komy 2026-12-14, superseding DEC-043. Gate 4 amends ADR-011 and ADR-022 and the step 2 layout, and shows komy a sample before approval. |

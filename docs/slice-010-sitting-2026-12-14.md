@@ -40,3 +40,27 @@ komy's own answers, recorded by the lead as given in the chat. Made-up data only
 - 3b. TASK-031 AC7: komy, as data-owner, shown the settings-by-name result (no AI key name or default in
   any settings module), the 0 outbound connections in 8 Confirm cases, and that all fixtures are made up.
   komy: "agree".
+
+## Part 4: komy's end-list decisions
+
+- Roadmap line `roadmap.roadmap_few_home_chickens.a` ("what his day is like"): komy: "Yes, 'their day'".
+  The English changes to "what their day is like" in the small follow-up task; Swahili unchanged.
+- "What we keep" wording (TASK-030): komy: "Yes, enough". Stays as shipped.
+- The lead's decisions under the standing approval (TASK-026 to TASK-030: "up to about KES N more"
+  without month or flag; made-up materials table, counts only, no timber posts; first birds outside
+  the setup total; equipment one cost line; made-up comparison table with house rent unsourced; Delete
+  on the help view; busy message when deleting fails): komy: "Accept all".
+- The 9 m "no eave height" drawing: seen in part 2b; covered by komy's drawing-look decision.
+
+## Outcome
+
+Every SLICE-010 reading and owner inspection is recorded (standing approval point 2 / S4 met for
+TASK-032's reading condition). TASK-032 (the hosted sitting) still waits for I-001's 8-day test to end
+and be recorded.
+
+Follow-ups from this sitting:
+1. Small fix task (building team): the printed warning boxes cut off at the right edge, and the English
+   roadmap line "his day" to "their day". It needs komy's yes on its spec, as it is outside SLICE-010's
+   standing approval.
+2. Drawing look (planning team, `/discover` I-002 change): restyle the exact drawing towards komy's
+   example; up to 3 AI pictures as illustrations (SLICE-012). komy approves at the planning gates.

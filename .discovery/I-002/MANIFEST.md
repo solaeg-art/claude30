@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: options-rework
-Current-owner: system-designer
+Status: options-review
+Current-owner: human:komy (product-owner)
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: gate 3 reopened by komy: SLICE-010 sitting 2026-12-14: komy accepted the exact drawing's details but found its look not appealing and chose Both, a restyle of our exact labelled drawing towards komy's AI example with colour, shading, iron-sheet roof, mesh, block wall, tank and feed bags, staying exact and the one to build from, plus up to 3 AI pictures marked picture only, not exact sizes. FR-022 already asks for an appealing labelled view, but ADR-011 records the look as plainer than an AI picture, so the drawing-style direction reopens. komy chose to reopen now, and TASK-032 moves to the new packet.; invalidated: design/v020 delivery/v012 handoff/v041 → next: system-designer
+Latest-handoff: DEC-043 (drawing look) proposed, sha256:4ce30209ef1d586d1ea22aa361d4d10efe752515aaf2eba8f642edd5450ed368 → next: human:komy (product-owner)
 
 ## Profile
 Profile: sensitive
@@ -467,6 +467,7 @@ Current-handoff: v041
 | DEC-040 | 3 | sponsor | superseded | sha256:d02f43dd50ee2aabab1a9dc36c55f840f1994ad70b547f7bc1ce10fa3c057ab3 | DEC-041 |
 | DEC-041 | 3 | sponsor | decided | sha256:d24f15e19779b027fc0348c3433d47cfd54cae32b32595314eed7a1e4cac87ba | none |
 | DEC-042 | 3 | data-owner | decided | sha256:9fc78aa328112caf0dde389a27ed94de3ef87b6fe4b552a7c09af28b4e1641d0 | none |
+| DEC-043 | 3 | product-owner | proposed | sha256:4ce30209ef1d586d1ea22aa361d4d10efe752515aaf2eba8f642edd5450ed368 | none |
 
 ## Risks
 | ID | Acceptance-owner | State | Human | Wording | Receipt | Risk-digest |
@@ -895,3 +896,4 @@ Coverage: handoff v041 sha256:95ece9ccda0bdb992ba6b7f520014e140490991b4b594477e2
 | 2026-12-13T06:42:48Z | readiness-review | handoff-approval | human:komy (product-owner) | readiness-036 READY WITH ACCEPTED RISKS on v041 sha256:95ece9ccda0bdb992ba6b7f520014e140490991b4b594477e21c6798240db6e8 |
 | 2026-12-13T06:45:21Z | handoff-approval | ready-with-accepted-risks | lead | handoff v041 approved by komy (product-owner,risk-owner,sponsor) against sha256:95ece9ccda0bdb992ba6b7f520014e140490991b4b594477e21c6798240db6e8 |
 | 2026-12-14T15:03:48Z | ready-with-accepted-risks | options-rework | system-designer | gate 3 reopened by komy: SLICE-010 sitting 2026-12-14: komy accepted the exact drawing's details but found its look not appealing and chose Both, a restyle of our exact labelled drawing towards komy's AI example with colour, shading, iron-sheet roof, mesh, block wall, tank and feed bags, staying exact and the one to build from, plus up to 3 AI pictures marked picture only, not exact sizes. FR-022 already asks for an appealing labelled view, but ADR-011 records the look as plainer than an AI picture, so the drawing-style direction reopens. komy chose to reopen now, and TASK-032 moves to the new packet.; invalidated: design/v020 delivery/v012 handoff/v041 |
+| 2026-12-14T15:07:18Z | options-rework | options-review | human:komy (product-owner) | DEC-043 (drawing look) proposed, sha256:4ce30209ef1d586d1ea22aa361d4d10efe752515aaf2eba8f642edd5450ed368 |

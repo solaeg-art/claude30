@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: slicing
-Current-owner: delivery-slicer
+Status: readiness-review
+Current-owner: independent-challenger
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: delivery v013 approved by komy (product-owner,delivery-rep) against sha256:e8b3b0fe6c1ab1e498b21cea976841c10206b3f939d58fa79dd01cd057da9f09; draft the Now-slice handoff packet → next: delivery-slicer
+Latest-handoff: handoff v042 frozen: SLICE-010 packet, TASK-034 drawing restyle and TASK-032 carried, base b44fb93 → next: independent-challenger
 
 ## Profile
 Profile: sensitive
@@ -165,6 +165,7 @@ Current-handoff: v041
 | design/v021 | design | v021 | sha256:ee1b7c41144ec1b01b9c2343cbc93eeee5964abe3dee327496e9ff28fe9dcd81 | withdrawn |
 | design/v022 | design | v022 | sha256:cbc38e4939bf788e7c7fb2151c5c15ed648da122966ac1e773957ad4088e6647 | approved |
 | delivery/v013 | delivery | v013 | sha256:e8b3b0fe6c1ab1e498b21cea976841c10206b3f939d58fa79dd01cd057da9f09 | approved |
+| handoff/v042 | handoff | v042 | sha256:c201196349aaf5655251d5e9dea4bdf3798580149be77f7ea678fcf256bcc017 | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -913,3 +914,4 @@ Coverage: delivery v013 sha256:e8b3b0fe6c1ab1e498b21cea976841c10206b3f939d58fa79
 | 2026-12-14T17:46:36Z | design-approved | slicing | delivery-slicer | design v022 approved. Re-slice: restyle task in the drawing slice, SLICE-011 and SLICE-012 straight after SLICE-010's drawing work, TASK-032 hosted sitting carried |
 | 2026-12-14T17:52:46Z | slicing | delivery-approval | human:komy (product-owner) | delivery v013 frozen against design v022: drawing restyle added to SLICE-010 (Now), SLICE-011 and SLICE-012 straight after, TASK-032 carried |
 | 2026-12-14T17:53:28Z | delivery-approval | slicing | delivery-slicer | delivery v013 approved by komy (product-owner,delivery-rep) against sha256:e8b3b0fe6c1ab1e498b21cea976841c10206b3f939d58fa79dd01cd057da9f09; draft the Now-slice handoff packet |
+| 2026-12-14T18:03:31Z | slicing | readiness-review | independent-challenger | handoff v042 frozen: SLICE-010 packet, TASK-034 drawing restyle and TASK-032 carried, base b44fb93 |

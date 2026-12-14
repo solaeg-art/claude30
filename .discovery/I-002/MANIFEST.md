@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: slicing
-Current-owner: delivery-slicer
+Status: delivery-approval
+Current-owner: human:komy (product-owner)
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: design v022 approved. Re-slice: restyle task in the drawing slice, SLICE-011 and SLICE-012 straight after SLICE-010's drawing work, TASK-032 hosted sitting carried → next: delivery-slicer
+Latest-handoff: delivery v013 frozen against design v022: drawing restyle added to SLICE-010 (Now), SLICE-011 and SLICE-012 straight after, TASK-032 carried → next: human:komy (product-owner)
 
 ## Profile
 Profile: sensitive
@@ -164,6 +164,7 @@ Current-handoff: v041
 | handoff/v041 | handoff | v041 | sha256:95ece9ccda0bdb992ba6b7f520014e140490991b4b594477e21c6798240db6e8 | invalidated |
 | design/v021 | design | v021 | sha256:ee1b7c41144ec1b01b9c2343cbc93eeee5964abe3dee327496e9ff28fe9dcd81 | withdrawn |
 | design/v022 | design | v022 | sha256:cbc38e4939bf788e7c7fb2151c5c15ed648da122966ac1e773957ad4088e6647 | approved |
+| delivery/v013 | delivery | v013 | sha256:e8b3b0fe6c1ab1e498b21cea976841c10206b3f939d58fa79dd01cd057da9f09 | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -909,3 +910,4 @@ Coverage: design v022 sha256:cbc38e4939bf788e7c7fb2151c5c15ed648da122966ac1e7739
 | 2026-12-14T17:44:28Z | design-review | design-approval | human:komy (architect) | design-021.md: VERDICT PASS on design v022, 0 new findings, F-001 to F-074 closed |
 | 2026-12-14T17:46:32Z | design-approval | design-approved | delivery-slicer | design v022 approved by komy (architect,data-owner,risk-owner) against sha256:cbc38e4939bf788e7c7fb2151c5c15ed648da122966ac1e773957ad4088e6647 |
 | 2026-12-14T17:46:36Z | design-approved | slicing | delivery-slicer | design v022 approved. Re-slice: restyle task in the drawing slice, SLICE-011 and SLICE-012 straight after SLICE-010's drawing work, TASK-032 hosted sitting carried |
+| 2026-12-14T17:52:46Z | slicing | delivery-approval | human:komy (product-owner) | delivery v013 frozen against design v022: drawing restyle added to SLICE-010 (Now), SLICE-011 and SLICE-012 straight after, TASK-032 carried |

@@ -1,6 +1,9 @@
 # Data and risk
 
-> Author: system designer. Gate 4 pass 021 (DEC-044 Option A: the exact
+> Author: system designer. Gate 4 pass 022 (komy's Q-193 answer, Ruling
+> B "No sizes, no post rows": the privacy lines naming what OpenAI gets,
+> RISK-227 and VER-216 (5) changed; see `04-system-design.md`, "Changes in
+> pass 022"); pass 021 (DEC-044 Option A: the exact
 > drawing restyled bigger and bolder, the first AI picture shown big above
 > it with feeders, drinkers and birds; in this file only the RISK-001 and
 > RISK-018 rows, the new RISK-227 and this line changed, see
@@ -41,8 +44,8 @@ days passing without a visit, pictures included, or at once if he presses
 numbers only.
 
 Two outside companies get some of his details: Anthropic (the answers and
-the table numbers, for the words) and OpenAI (house sizes, bird types and
-numbers, part names and county, for the pictures). OpenAI's keeping is
+the table numbers, for the words) and OpenAI (bird types and numbers, part
+names and county, for the pictures; no house sizes). OpenAI's keeping is
 written in the notice as "not yet known" until you record its terms; by
 its published terms it keeps requests up to 30 days for abuse checks, and
 longer when the law requires (SRC-065). Pictures stop by themselves 1
@@ -276,8 +279,9 @@ availability.
   location, account or session id.
 - **Purpose and minimisation:** kept only to let the farmer return and
   confirm; Claude gets the allowed fields and table numbers (FR-007);
-  OpenAI gets only house sizes, bird types and numbers, part names and
-  county (FR-024), never the budget, link, address, other answers, money
+  OpenAI gets only bird types and numbers (and so the number of
+  houses), part names and county, no house sizes (FR-024 as a ceiling,
+  Q-193 Ruling B), never the budget, link, address, other answers, money
   or Claude's text; the link and picture keys are stored as hashes; counts
   hold numbers only; a refused submit stores nothing but one count.
 - **Lawful basis and notice:** the approved notice before submit (FR-011),
@@ -364,7 +368,8 @@ changed for the VER-039 run, so it needs komy's acceptance again.
 Pass 021 (DEC-044): the RISK-001 and RISK-018 rows' treatment and "What
 remains" changed (the restyled drawing; the big first picture and its
 band), so both rows are marked for komy's re-acceptance as risk-owner;
-RISK-227 is new and depends on komy's Q-193 ruling.
+RISK-227 is new; pass 022 rewrote it for komy's Q-193 answer (Ruling
+B), so it is accepted in that wording.
 
 | Risk | Design treatment added | What remains | Residual | Acceptance owner |
 | --- | --- | --- | --- | --- |
@@ -646,10 +651,10 @@ Residual: yes
 Owning-gate: 4
 Links: BR-003, BR-015, FR-023, FR-024, RISK-001, RISK-018, DEC-044
 Verification: VER-035, VER-216
-Statement: Under DEC-044 Option A the first AI picture is shown large above the exact drawing and asks for a wooden frame; gpt-image-2 draws evenly spaced posts and rafters (SRC-066), and the request carries the farmer's real length and width, which the picture may also write. A fundi can divide the length by the visible bays and take a post spacing tied to this farmer's house, which BR-003 says results never give. The bird number is asked for but never drawn exactly, so counting birds against the floor gives a wrong space per bird. Whether this meets BR-003 is open question Q-193.
+Statement: Under DEC-044 Option A the first AI picture is shown large above the exact drawing and asks for a wooden frame. Under komy's Q-193 answer (Ruling B, 2026-12-14) the request carries no house length, width or height and asks for no numbers and no regular row of posts or rafters, but gpt-image-2 tends to draw evenly spaced posts and rafters (SRC-066) and may still do so, or write an invented number (RISK-221). A fundi who takes the farmer's length from the exact drawing and divides it by bays seen on the picture gets a post spacing for this farmer's house, which BR-003 says results never give. The bird number is asked for but never drawn exactly, so counting birds against the floor gives a wrong space per bird.
 Likelihood: medium
 Impact: high
-Treatment: reduce: the bold illustration-only band and the line beneath every picture; the exact drawing, directly below, shows no intermediate post (ADR-011 (8c)) and carries the structure note; under Q-193 Ruling B the request carries no sizes, asks for no numbers and no regular row of posts or rafters, and the band says "not your size" (ADR-022 (6)), with SPIKE-012 measuring how often bays or numbers still appear; the ruling itself is the risk-owner's (Q-193)
+Treatment: reduce: the request carries no sizes and asks for no numbers and no regular row of posts or rafters, and the bold band says "Picture only: not your size or number of birds. Build from the measured drawing below." (Q-193 Ruling B, ADR-022 (6)); the illustration-only line beneath every picture; the exact drawing, directly below, shows no intermediate post (ADR-011 (8c)) and carries the structure note; SPIKE-012 measures how often bays or numbers still appear and reports the share to the risk-owner; VER-216 (5) checks no request holds a house size
 Acceptance-owner: risk-owner
 Residual: yes
 
@@ -753,8 +758,8 @@ Evidence-owner: tester (building team)
 
 ## VER-216 - The worker makes pictures within the set-aside, in parallel, and recovers from a stall
 Owning-gate: 4
-Links: FR-023, FR-024, FR-025, NFR-002, BR-004, RISK-017, RISK-203, RISK-216, RISK-217, RISK-221
-Method: automated tests with a picture stand-in timed like SRC-066: (1) a confirmed plan's 3 pictures are wanted at the step 2 admission and all stored within 60 seconds at a 35-second stand-in; at most 3 picture calls run at once across two confirmed plans; (2) the loop thread is killed: the job entry restarts it within a minute and the running picture is failed after 5 minutes and never paid twice; the loop is made to hang (a stand-in call that never returns, and separately a hang outside the call): a replacement loop generation starts within about 3 minutes, the hung attempt is failed after 5 minutes, its call lease expires, a late result from the hung loop is not stored and not paid twice, and the hung loop exits when it wakes; with the replacement also made to hang, the "picture loop stalled" alert fires after 10 minutes without a heartbeat; a worker restart frees every lease of the earlier start (design-010 F-061); with a 140-second picture stand-in the loop's heartbeat is written at every wake throughout the call and no replacement generation starts (design-011 F-067); with the loop thread made to hang while a 60-second call runs on its call thread, the replacement generation starts and the call's picture, returned before its attempt is stopped, is stored and settled once, and the new generation does not take it again; (3) a raised made-up rate makes the third picture not fit: two pictures stored, the third "did not fit", no request made; (4) bytes that are not the requested format, or over 2 MB, are discarded and counted; (5) every picture request recorded at the stand-in holds only the allowed fields and the fixed instructions, and has no `user` field; two plans with the same house sizes, bird types, numbers, county and language but different water ("none" and piped), power ("none" and mains), warmth, ground, flock start, experience, land and budget send byte-identical requests, and no request names a water storage tank, a powered or lit part, or a brooder or warmth part (design-010 F-058); (6) the "wanted" write is made to fail after the step 2 admission commits: the plan keeps its set-aside, the loop's minute check marks its 3 pictures wanted and they are made; a refused admission never marks pictures wanted (design-010 F-057); (7) NFR-002 (design-010 F-060): with a 35-second picture stand-in and a 45-second Claude stand-in, the Confirm page arrives with all 3 pictures without any tap, within 120 seconds of the press; with a 150-second picture stand-in, the Confirm page arrives within 110 seconds of the press showing "being made" and the "Show pictures" button, and that page is counted as a miss in the NFR-002 measure; the wait moves the last visit once
+Links: FR-023, FR-024, FR-025, NFR-002, BR-004, RISK-017, RISK-203, RISK-216, RISK-217, RISK-221, RISK-227
+Method: automated tests with a picture stand-in timed like SRC-066: (1) a confirmed plan's 3 pictures are wanted at the step 2 admission and all stored within 60 seconds at a 35-second stand-in; at most 3 picture calls run at once across two confirmed plans; (2) the loop thread is killed: the job entry restarts it within a minute and the running picture is failed after 5 minutes and never paid twice; the loop is made to hang (a stand-in call that never returns, and separately a hang outside the call): a replacement loop generation starts within about 3 minutes, the hung attempt is failed after 5 minutes, its call lease expires, a late result from the hung loop is not stored and not paid twice, and the hung loop exits when it wakes; with the replacement also made to hang, the "picture loop stalled" alert fires after 10 minutes without a heartbeat; a worker restart frees every lease of the earlier start (design-010 F-061); with a 140-second picture stand-in the loop's heartbeat is written at every wake throughout the call and no replacement generation starts (design-011 F-067); with the loop thread made to hang while a 60-second call runs on its call thread, the replacement generation starts and the call's picture, returned before its attempt is stopped, is stored and settled once, and the new generation does not take it again; (3) a raised made-up rate makes the third picture not fit: two pictures stored, the third "did not fit", no request made; (4) bytes that are not the requested format, or over 2 MB, are discarded and counted; (5) every picture request recorded at the stand-in holds only the allowed fields and the fixed instructions, and has no `user` field; two plans with the same house sizes, bird types, numbers, county and language but different water ("none" and piped), power ("none" and mains), warmth, ground, flock start, experience, land and budget send byte-identical requests, and no request names a water storage tank, a powered or lit part, or a brooder or warmth part (design-010 F-058); no recorded request holds a house length, width or height (Q-193 Ruling B, ADR-022 (6)); (6) the "wanted" write is made to fail after the step 2 admission commits: the plan keeps its set-aside, the loop's minute check marks its 3 pictures wanted and they are made; a refused admission never marks pictures wanted (design-010 F-057); (7) NFR-002 (design-010 F-060): with a 35-second picture stand-in and a 45-second Claude stand-in, the Confirm page arrives with all 3 pictures without any tap, within 120 seconds of the press; with a 150-second picture stand-in, the Confirm page arrives within 110 seconds of the press showing "being made" and the "Show pictures" button, and that page is counted as a miss in the NFR-002 measure; the wait moves the last visit once
 Environment: test copy with made-up data
 Evidence-owner: tester (building team)
 

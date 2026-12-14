@@ -162,6 +162,7 @@ Current-handoff: v041
 | design/v020 | design | v020 | sha256:5110a5113a91032a0477c9e2078e376bd4cb6e2a4561075369d09871a1e71331 | invalidated |
 | delivery/v012 | delivery | v012 | sha256:70770f846f8030196c7858b9673f33e18e6d7a2f876514e32f7b6663cbd4b317 | invalidated |
 | handoff/v041 | handoff | v041 | sha256:95ece9ccda0bdb992ba6b7f520014e140490991b4b594477e21c6798240db6e8 | invalidated |
+| design/v021 | design | v021 | sha256:ee1b7c41144ec1b01b9c2343cbc93eeee5964abe3dee327496e9ff28fe9dcd81 | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -412,6 +413,7 @@ Current-handoff: v041
 | Q-191 | blocking | 4 | TASK-025 S9: the house view needs eave, ridge and dwarf-wall heights and door and footbath sizes as stored engine outputs, which the tables at 4aedfda lack. Add them to the tables properly, use example sizes for the sample only, or drop heights from the drawing? | product-owner | lead | before design v018 | answered | Add them to the tables properly, Recommended | komy; user-turn:2026-12-13/Add them to the tables properly |
 | Q-192 | blocking | 4 | F-073: when a house part size has no source, does the house view show no 3D view and a parts list with the no-figure line, or draw the part plainly labelled no reliable figure and not to scale? | product-owner | lead | before design freeze | answered | Draw it, mark it not to scale. The missing part is drawn plainly and labelled no reliable figure, not to scale | komy; user-turn:2026-12-13/Draw it, mark it not to scale |
 | Q-193 | blocking | 4 | DEC-044 Option A: a big per-plan AI picture shows the farmer's real length and width and evenly spaced posts and rafters, so a fundi could read a post spacing from it. Is BR-003 met by the illustration-only line and bold band, or must the picture carry no sizes or bays? Risk-owner ruling needed before design approval. | risk-owner | lead | before design approval | answered | No sizes, no post rows (Recommended): Ruling B, the picture never shows sizes or numbers and timber only at the corners, door and roof edges, with the band line Picture only: not your size or number of birds. Build from the measured drawing below. | komy; user-turn:2026-12-14/No sizes, no post rows (Recommended) |
+| Q-194 | non-blocking | 2 | FR-024's Example says the picture request holds the sizes. Under Q-193 Ruling B no house size is sent. Correct that phrase at the next requirements reopen. | data-owner | lead | next requirements reopen | open | — | none |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |

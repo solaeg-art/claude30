@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: delivery-approval
-Current-owner: human:komy (product-owner)
+Status: slicing
+Current-owner: delivery-slicer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: delivery v013 frozen against design v022: drawing restyle added to SLICE-010 (Now), SLICE-011 and SLICE-012 straight after, TASK-032 carried → next: human:komy (product-owner)
+Latest-handoff: delivery v013 approved by komy (product-owner,delivery-rep) against sha256:e8b3b0fe6c1ab1e498b21cea976841c10206b3f939d58fa79dd01cd057da9f09; draft the Now-slice handoff packet → next: delivery-slicer
 
 ## Profile
 Profile: sensitive
@@ -33,8 +33,8 @@ Policy-receipt: komy | user-turn:2026-11-27/Q-023 b, Q-024 yes, Q-025 yes, I-002
 Policy-config-digest: sha256:70a1e411db96cd0912988eca4ddba1a4a3ce7e0ae677c6eb0efdeec98b0e5c76
 
 ## Repository
-Execution-repository: /home/user/nakuru-poultry-platform
-Base-sha: 4aedfda162c7060d8fceaf153cb6adaf61380595
+Execution-repository: https://github.com/solaeg-art/kenya-poultry
+Base-sha: b44fb933731109dcdc0d7244db2e25c181125bea
 Agent-toolkit-version: v1.0.2
 Agent-toolkit-commit: 2db06e7f2ed25721f86de3aa95561f166d9c67c8
 
@@ -55,7 +55,7 @@ Agent-toolkit-commit: 2db06e7f2ed25721f86de3aa95561f166d9c67c8
 ## Baselines
 Current-requirements: v029
 Current-design: v022
-Current-delivery: v012
+Current-delivery: v013
 Current-handoff: v041
 
 | Key | Type | Version | Hash | State |
@@ -164,7 +164,7 @@ Current-handoff: v041
 | handoff/v041 | handoff | v041 | sha256:95ece9ccda0bdb992ba6b7f520014e140490991b4b594477e21c6798240db6e8 | invalidated |
 | design/v021 | design | v021 | sha256:ee1b7c41144ec1b01b9c2343cbc93eeee5964abe3dee327496e9ff28fe9dcd81 | withdrawn |
 | design/v022 | design | v022 | sha256:cbc38e4939bf788e7c7fb2151c5c15ed648da122966ac1e773957ad4088e6647 | approved |
-| delivery/v013 | delivery | v013 | sha256:e8b3b0fe6c1ab1e498b21cea976841c10206b3f939d58fa79dd01cd057da9f09 | candidate |
+| delivery/v013 | delivery | v013 | sha256:e8b3b0fe6c1ab1e498b21cea976841c10206b3f939d58fa79dd01cd057da9f09 | approved |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -219,6 +219,7 @@ Current-handoff: v041
 | delivery/v012 | sha256:70770f846f8030196c7858b9673f33e18e6d7a2f876514e32f7b6663cbd4b317 | komy | product-owner,delivery-rep | 2026-12-13T06:39:04Z | Approve version 12 (Recommended) | user-turn:2026-12-13/Approve version 12 | product-owner: slice order as v011 with SLICE-010 adding the house-parts table and stored part sizes step and the dashed not-to-scale rule. delivery-rep: order confirmed feasible, estimates stay with the building team |
 | handoff/v041 | sha256:95ece9ccda0bdb992ba6b7f520014e140490991b4b594477e21c6798240db6e8 | komy | product-owner,risk-owner,sponsor | 2026-12-13T06:45:21Z | Authorise version 41 (Recommended). Earlier: Yes, carry them over (Recommended) | user-turn:2026-12-13/Authorise version 41 | product-owner: SLICE-010 packet TASK-033 then TASK-025 to TASK-032 becomes the building contract, TASK-033 and TASK-025 merge only after komy's yes on the sample, door equal to eave refused. risk-owner: residual risks carried are those already accepted, RISK-001 in its v020 wording. sponsor: the v040 test-change list plus tests/test_planner_fit_tables.py allowed, nothing beyond, and the standing approval applies to TASK-026 to TASK-031 with one reading before TASK-032 |
 | design/v022 | sha256:cbc38e4939bf788e7c7fb2151c5c15ed648da122966ac1e773957ad4088e6647 | komy | architect,data-owner,risk-owner | 2026-12-14T17:46:32Z | Approve (Recommended) | user-turn:2026-12-14/Approve (Recommended) | architect: the step 2 page shows one big per-plan AI picture with a bold band above the exact drawing restyled bigger and bolder, and the full size, readability and grey-print checks become must-pass conditions of the building task, reversible in code and wording. data-owner: no house sizes are sent to OpenAI, only bird type, number, part names and county, and the FR-024 example phrase is corrected at the next requirements reopen. risk-owner: RISK-001, RISK-018 and RISK-227 accepted as written in v022, other risks unchanged |
+| delivery/v013 | sha256:e8b3b0fe6c1ab1e498b21cea976841c10206b3f939d58fa79dd01cd057da9f09 | komy | product-owner,delivery-rep | 2026-12-14T17:53:28Z | Approve version 13 (Recommended) | user-turn:2026-12-14/Approve version 13 (Recommended) | product-owner: SLICE-010 stays Now with the drawing restyle task added, its full checks must pass before merge, TASK-032 carried and waiting for the I-001 test, then SLICE-011 and SLICE-012 with the big per-plan picture under Ruling B. delivery-rep: order confirmed feasible, estimates stay with the building team |
 
 ## Questions
 | ID | Class | Gate | Question | Answer-owner | Resolution-owner | Due | State | Answer | Receipt |
@@ -525,7 +526,7 @@ Current-handoff: v041
 | RISK-227 | risk-owner | accepted | komy | Accept all three (Recommended) | user-turn:2026-12-14/Accept all three (Recommended) | sha256:1c2fa7afd57a2909b06e012f3015977e45f0d69323fc31a819bd4a397170c677 |
 
 ## Coverage
-Coverage: design v022 sha256:cbc38e4939bf788e7c7fb2151c5c15ed648da122966ac1e773957ad4088e6647: stage=design nodes=211 outcomes=1 requirements=99 verified=99 sliced=0 tasks=0
+Coverage: delivery v013 sha256:e8b3b0fe6c1ab1e498b21cea976841c10206b3f939d58fa79dd01cd057da9f09: stage=delivery nodes=219 outcomes=1 requirements=99 verified=99 sliced=99 tasks=0
 
 ## Invalidations
 | When | From-gate | Impact | Invalidated | Reason | Human | Receipt |
@@ -911,3 +912,4 @@ Coverage: design v022 sha256:cbc38e4939bf788e7c7fb2151c5c15ed648da122966ac1e7739
 | 2026-12-14T17:46:32Z | design-approval | design-approved | delivery-slicer | design v022 approved by komy (architect,data-owner,risk-owner) against sha256:cbc38e4939bf788e7c7fb2151c5c15ed648da122966ac1e773957ad4088e6647 |
 | 2026-12-14T17:46:36Z | design-approved | slicing | delivery-slicer | design v022 approved. Re-slice: restyle task in the drawing slice, SLICE-011 and SLICE-012 straight after SLICE-010's drawing work, TASK-032 hosted sitting carried |
 | 2026-12-14T17:52:46Z | slicing | delivery-approval | human:komy (product-owner) | delivery v013 frozen against design v022: drawing restyle added to SLICE-010 (Now), SLICE-011 and SLICE-012 straight after, TASK-032 carried |
+| 2026-12-14T17:53:28Z | delivery-approval | slicing | delivery-slicer | delivery v013 approved by komy (product-owner,delivery-rep) against sha256:e8b3b0fe6c1ab1e498b21cea976841c10206b3f939d58fa79dd01cd057da9f09; draft the Now-slice handoff packet |

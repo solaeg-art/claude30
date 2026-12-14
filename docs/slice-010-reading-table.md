@@ -40,43 +40,43 @@ The last two columns are for komy: mark each line natural and the same, or wrong
 
 | # | Key | English | Swahili | Natural and the same? | Date |
 | --- | --- | --- | --- | --- | --- |
-| 19 | `choice_none_water` | None | Hakuna chanzo cha maji |  |  |
-| 20 | `choice_none_power` | None | Hakuna umeme |  |  |
+| 19 | `choice_none_water` | None | Hakuna chanzo cha maji | natural and the same (komy: "all good") | 2026-12-14 |
+| 20 | `choice_none_power` | None | Hakuna umeme | natural and the same (komy: "all good") | 2026-12-14 |
 
 ## TASK-027: 30 lines
 
 | # | Key | English | Swahili | Natural and the same? | Date |
 | --- | --- | --- | --- | --- | --- |
-| 21 | `step2.confirm_note` | Happy with this? Press Confirm to get your full plan: the costs item by item, the profit, the first-year figure, when your setup money comes back, and the materials list. | Umeridhika? Bonyeza Thibitisha upate mpango wako kamili: gharama moja moja, faida, takwimu ya mwaka wa kwanza, lini pesa za kuanzisha zitarudi, na orodha ya vifaa. |  |  |
-| 22 | `step2.confirm_button` | Confirm | Thibitisha |  |  |
-| 23 | `step2.title` | Your full plan (draft) | Mpango wako kamili (rasimu) |  |  |
-| 24 | `step2.setup_heading` | Setup costs, item by item | Gharama za kuanzisha, moja moja |  |  |
-| 25 | `step2.item_houses` | Houses | Mabanda |  |  |
-| 26 | `step2.item_places` | Other places | Sehemu nyingine |  |  |
-| 27 | `step2.item_equipment` | Equipment | Vifaa |  |  |
-| 28 | `step2.item_first_birds` | First birds | Ndege wa kwanza |  |  |
-| 29 | `step2.first_birds_note` | These are already counted in the first-year figure below. They are not added to the setup total. | Hizi tayari zimehesabiwa kwenye takwimu ya mwaka wa kwanza hapa chini. Hazijaongezwa kwenye jumla ya gharama ya kuanzisha. |  |  |
-| 30 | `step2.running_heading` | Running costs per month, item by item | Gharama za uendeshaji kwa mwezi, moja moja |  |  |
-| 31 | `step2.item_feed` | Feed | Chakula |  |  |
-| 32 | `step2.item_labour` | Labour | Wafanyakazi |  |  |
-| 33 | `step2.item_health` | Vaccination (plan with your vet) | Chanjo (panga na daktari wako wa mifugo) |  |  |
-| 34 | `step2.item_water_power` | Water and power | Maji na umeme |  |  |
-| 35 | `step2.item_chicks` | New chicks (average per month) | Vifaranga vipya (wastani kwa mwezi) |  |  |
-| 36 | `step2.item_shared` | Costs shared by the whole plan | Gharama za pamoja za mpango mzima |  |  |
-| 37 | `step2.item_total_running` | Running cost per month, {name} (KES) | Gharama ya uendeshaji kwa mwezi, {name} (KES) |  |  |
-| 38 | `step2.feed_bag_heading` | Feed bag size | Ukubwa wa mfuko wa chakula |  |  |
-| 39 | `step2.income_heading` | Income and profit per month once the birds produce | Mapato na faida kwa mwezi ndege wakianza kuzalisha |  |  |
-| 40 | `step2.income_type` | Income per month, {name} (KES) | Mapato kwa mwezi, {name} (KES) |  |  |
-| 41 | `step2.income_total` | Income per month (KES) | Mapato kwa mwezi (KES) |  |  |
-| 42 | `step2.meaning_heading` | What the money means | Maana ya pesa hizi |  |  |
-| 43 | `step2.materials_heading` | Materials list | Orodha ya vifaa |  |  |
-| 44 | `step2.materials_label` | Approximate; confirm with your fundi. | Makadirio; thibitisha na fundi wako. |  |  |
-| 45 | `step2.mat_roof_sheets` | Roof sheets | Mabati ya paa |  |  |
-| 46 | `step2.mat_ridge_caps` | Ridge caps | Vifuniko vya kigongo cha paa |  |  |
-| 47 | `step2.mat_wire_mesh` | Wire mesh (square metres) | Wavu wa waya (mita za mraba) |  |  |
-| 48 | `step2.mat_dwarf_blocks` | Dwarf-wall blocks | Matofali ya ukuta mfupi |  |  |
-| 49 | `step2.mat_cement_bags` | Cement bags | Mifuko ya saruji |  |  |
-| 50 | `step2.standin_money_meaning` | These figures are rough. They are for the {birds} birds your land and your budget of KES {budget} can carry. Prices and results change, so check each figure with your fundi and a registered vet before you spend. | Takwimu hizi ni za makadirio. Ni za ndege {birds} ambao eneo lako na bajeti yako ya KES {budget} vinaweza kubeba. Bei na matokeo hubadilika, kwa hiyo hakiki kila takwimu na fundi wako na daktari wa mifugo aliyesajiliwa kabla ya kutumia pesa. |  |  |
+| 21 | `step2.confirm_note` | Happy with this? Press Confirm to get your full plan: the costs item by item, the profit, the first-year figure, when your setup money comes back, and the materials list. | Umeridhika? Bonyeza Thibitisha upate mpango wako kamili: gharama moja moja, faida, takwimu ya mwaka wa kwanza, lini pesa za kuanzisha zitarudi, na orodha ya vifaa. | natural and the same (komy: "all good") | 2026-12-14 |
+| 22 | `step2.confirm_button` | Confirm | Thibitisha | natural and the same (komy: "all good") | 2026-12-14 |
+| 23 | `step2.title` | Your full plan (draft) | Mpango wako kamili (rasimu) | natural and the same (komy: "all good") | 2026-12-14 |
+| 24 | `step2.setup_heading` | Setup costs, item by item | Gharama za kuanzisha, moja moja | natural and the same (komy: "all good") | 2026-12-14 |
+| 25 | `step2.item_houses` | Houses | Mabanda | natural and the same (komy: "all good") | 2026-12-14 |
+| 26 | `step2.item_places` | Other places | Sehemu nyingine | natural and the same (komy: "all good") | 2026-12-14 |
+| 27 | `step2.item_equipment` | Equipment | Vifaa | natural and the same (komy: "all good") | 2026-12-14 |
+| 28 | `step2.item_first_birds` | First birds | Ndege wa kwanza | natural and the same (komy: "all good") | 2026-12-14 |
+| 29 | `step2.first_birds_note` | These are already counted in the first-year figure below. They are not added to the setup total. | Hizi tayari zimehesabiwa kwenye takwimu ya mwaka wa kwanza hapa chini. Hazijaongezwa kwenye jumla ya gharama ya kuanzisha. | natural and the same (komy: "all good") | 2026-12-14 |
+| 30 | `step2.running_heading` | Running costs per month, item by item | Gharama za uendeshaji kwa mwezi, moja moja | natural and the same (komy: "all good") | 2026-12-14 |
+| 31 | `step2.item_feed` | Feed | Chakula | natural and the same (komy: "all good") | 2026-12-14 |
+| 32 | `step2.item_labour` | Labour | Wafanyakazi | natural and the same (komy: "all good") | 2026-12-14 |
+| 33 | `step2.item_health` | Vaccination (plan with your vet) | Chanjo (panga na daktari wako wa mifugo) | natural and the same (komy: "all good") | 2026-12-14 |
+| 34 | `step2.item_water_power` | Water and power | Maji na umeme | natural and the same (komy: "all good") | 2026-12-14 |
+| 35 | `step2.item_chicks` | New chicks (average per month) | Vifaranga vipya (wastani kwa mwezi) | natural and the same (komy: "all good") | 2026-12-14 |
+| 36 | `step2.item_shared` | Costs shared by the whole plan | Gharama za pamoja za mpango mzima | natural and the same (komy: "all good") | 2026-12-14 |
+| 37 | `step2.item_total_running` | Running cost per month, {name} (KES) | Gharama ya uendeshaji kwa mwezi, {name} (KES) | natural and the same (komy: "all good") | 2026-12-14 |
+| 38 | `step2.feed_bag_heading` | Feed bag size | Ukubwa wa mfuko wa chakula | natural and the same (komy: "all good") | 2026-12-14 |
+| 39 | `step2.income_heading` | Income and profit per month once the birds produce | Mapato na faida kwa mwezi ndege wakianza kuzalisha | natural and the same (komy: "all good") | 2026-12-14 |
+| 40 | `step2.income_type` | Income per month, {name} (KES) | Mapato kwa mwezi, {name} (KES) | natural and the same (komy: "all good") | 2026-12-14 |
+| 41 | `step2.income_total` | Income per month (KES) | Mapato kwa mwezi (KES) | natural and the same (komy: "all good") | 2026-12-14 |
+| 42 | `step2.meaning_heading` | What the money means | Maana ya pesa hizi | natural and the same (komy: "all good") | 2026-12-14 |
+| 43 | `step2.materials_heading` | Materials list | Orodha ya vifaa | natural and the same (komy: "all good") | 2026-12-14 |
+| 44 | `step2.materials_label` | Approximate; confirm with your fundi. | Makadirio; thibitisha na fundi wako. | natural and the same (komy: "all good") | 2026-12-14 |
+| 45 | `step2.mat_roof_sheets` | Roof sheets | Mabati ya paa | natural and the same (komy: "all good") | 2026-12-14 |
+| 46 | `step2.mat_ridge_caps` | Ridge caps | Vifuniko vya kigongo cha paa | natural and the same (komy: "all good") | 2026-12-14 |
+| 47 | `step2.mat_wire_mesh` | Wire mesh (square metres) | Wavu wa waya (mita za mraba) | natural and the same (komy: "all good") | 2026-12-14 |
+| 48 | `step2.mat_dwarf_blocks` | Dwarf-wall blocks | Matofali ya ukuta mfupi | natural and the same (komy: "all good") | 2026-12-14 |
+| 49 | `step2.mat_cement_bags` | Cement bags | Mifuko ya saruji | natural and the same (komy: "all good") | 2026-12-14 |
+| 50 | `step2.standin_money_meaning` | These figures are rough. They are for the {birds} birds your land and your budget of KES {budget} can carry. Prices and results change, so check each figure with your fundi and a registered vet before you spend. | Takwimu hizi ni za makadirio. Ni za ndege {birds} ambao eneo lako na bajeti yako ya KES {budget} vinaweza kubeba. Bei na matokeo hubadilika, kwa hiyo hakiki kila takwimu na fundi wako na daktari wa mifugo aliyesajiliwa kabla ya kutumia pesa. | natural and the same (komy: "all good") | 2026-12-14 |
 
 ## TASK-028: 47 lines
 

@@ -25,3 +25,9 @@ komy's own answers, recorded by the lead as given in the chat. Made-up data only
 - Lead found while preparing 2b: on the mixed and far-too-small printed pages the warning boxes run
   past the right edge of the page (right border cut off; text complete). komy: "yes fix the
   cut-off boxes". To fix in a small follow-up task.
+- Drawing look, komy's decision (asked by the lead with three options): "Both". (1) Restyle our own
+  exact, labelled drawing to look much closer to the example (colour, shading, iron-sheet roof, mesh,
+  block wall, tank and feed bags); (2) add up to 3 AI pictures as illustrations, marked "picture only,
+  not exact sizes" (already planned for SLICE-012). The exact drawing stays the one to build from.
+  The restyle changes the approved design (TASK-029's drawing), so it goes to the planning team
+  (`/discover`, I-002 change) before any building task; the lead does not approve it on komy's behalf.

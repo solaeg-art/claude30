@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: handoff-approval
-Current-owner: human:komy (product-owner)
+Status: ready-with-accepted-risks
+Current-owner: lead
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: readiness-037.md: READY WITH ACCEPTED RISKS on handoff v042, 0 new findings, F-001 to F-109 closed → next: human:komy (product-owner)
+Latest-handoff: handoff v042 approved by komy (product-owner,sponsor,risk-owner) against sha256:c201196349aaf5655251d5e9dea4bdf3798580149be77f7ea678fcf256bcc017 → next: lead
 
 ## Profile
 Profile: sensitive
@@ -56,7 +56,7 @@ Agent-toolkit-commit: 2db06e7f2ed25721f86de3aa95561f166d9c67c8
 Current-requirements: v029
 Current-design: v022
 Current-delivery: v013
-Current-handoff: v041
+Current-handoff: v042
 
 | Key | Type | Version | Hash | State |
 | --- | --- | --- | --- | --- |
@@ -165,7 +165,7 @@ Current-handoff: v041
 | design/v021 | design | v021 | sha256:ee1b7c41144ec1b01b9c2343cbc93eeee5964abe3dee327496e9ff28fe9dcd81 | withdrawn |
 | design/v022 | design | v022 | sha256:cbc38e4939bf788e7c7fb2151c5c15ed648da122966ac1e773957ad4088e6647 | approved |
 | delivery/v013 | delivery | v013 | sha256:e8b3b0fe6c1ab1e498b21cea976841c10206b3f939d58fa79dd01cd057da9f09 | approved |
-| handoff/v042 | handoff | v042 | sha256:c201196349aaf5655251d5e9dea4bdf3798580149be77f7ea678fcf256bcc017 | candidate |
+| handoff/v042 | handoff | v042 | sha256:c201196349aaf5655251d5e9dea4bdf3798580149be77f7ea678fcf256bcc017 | approved |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -221,6 +221,7 @@ Current-handoff: v041
 | handoff/v041 | sha256:95ece9ccda0bdb992ba6b7f520014e140490991b4b594477e21c6798240db6e8 | komy | product-owner,risk-owner,sponsor | 2026-12-13T06:45:21Z | Authorise version 41 (Recommended). Earlier: Yes, carry them over (Recommended) | user-turn:2026-12-13/Authorise version 41 | product-owner: SLICE-010 packet TASK-033 then TASK-025 to TASK-032 becomes the building contract, TASK-033 and TASK-025 merge only after komy's yes on the sample, door equal to eave refused. risk-owner: residual risks carried are those already accepted, RISK-001 in its v020 wording. sponsor: the v040 test-change list plus tests/test_planner_fit_tables.py allowed, nothing beyond, and the standing approval applies to TASK-026 to TASK-031 with one reading before TASK-032 |
 | design/v022 | sha256:cbc38e4939bf788e7c7fb2151c5c15ed648da122966ac1e773957ad4088e6647 | komy | architect,data-owner,risk-owner | 2026-12-14T17:46:32Z | Approve (Recommended) | user-turn:2026-12-14/Approve (Recommended) | architect: the step 2 page shows one big per-plan AI picture with a bold band above the exact drawing restyled bigger and bolder, and the full size, readability and grey-print checks become must-pass conditions of the building task, reversible in code and wording. data-owner: no house sizes are sent to OpenAI, only bird type, number, part names and county, and the FR-024 example phrase is corrected at the next requirements reopen. risk-owner: RISK-001, RISK-018 and RISK-227 accepted as written in v022, other risks unchanged |
 | delivery/v013 | sha256:e8b3b0fe6c1ab1e498b21cea976841c10206b3f939d58fa79dd01cd057da9f09 | komy | product-owner,delivery-rep | 2026-12-14T17:53:28Z | Approve version 13 (Recommended) | user-turn:2026-12-14/Approve version 13 (Recommended) | product-owner: SLICE-010 stays Now with the drawing restyle task added, its full checks must pass before merge, TASK-032 carried and waiting for the I-001 test, then SLICE-011 and SLICE-012 with the big per-plan picture under Ruling B. delivery-rep: order confirmed feasible, estimates stay with the building team |
+| handoff/v042 | sha256:c201196349aaf5655251d5e9dea4bdf3798580149be77f7ea678fcf256bcc017 | komy | product-owner,sponsor,risk-owner | 2026-12-14T18:06:27Z | Authorize v042 (Recommended) | user-turn:2026-12-14/Authorize v042 (Recommended) | product-owner: SLICE-010 packet with TASK-034 drawing restyle on base b44fb93, every measured check must pass on every made-up fixture and an unmet check or a no on the look returns to Gate 3, TASK-032 waits for the I-001 test. sponsor: test-change allowance for the named TASK-034 lines only (Allow), and the lead may approve the TASK-034 spec and merge after review, tester and CI with komy reading the new lines and the look first. risk-owner: residual risks as listed in v042, already accepted |
 
 ## Questions
 | ID | Class | Gate | Question | Answer-owner | Resolution-owner | Due | State | Answer | Receipt |
@@ -527,7 +528,7 @@ Current-handoff: v041
 | RISK-227 | risk-owner | accepted | komy | Accept all three (Recommended) | user-turn:2026-12-14/Accept all three (Recommended) | sha256:1c2fa7afd57a2909b06e012f3015977e45f0d69323fc31a819bd4a397170c677 |
 
 ## Coverage
-Coverage: delivery v013 sha256:e8b3b0fe6c1ab1e498b21cea976841c10206b3f939d58fa79dd01cd057da9f09: stage=delivery nodes=219 outcomes=1 requirements=99 verified=99 sliced=99 tasks=0
+Coverage: handoff v042 sha256:c201196349aaf5655251d5e9dea4bdf3798580149be77f7ea678fcf256bcc017: stage=handoff nodes=221 outcomes=1 requirements=99 verified=99 sliced=99 tasks=2
 
 ## Invalidations
 | When | From-gate | Impact | Invalidated | Reason | Human | Receipt |
@@ -916,3 +917,4 @@ Coverage: delivery v013 sha256:e8b3b0fe6c1ab1e498b21cea976841c10206b3f939d58fa79
 | 2026-12-14T17:53:28Z | delivery-approval | slicing | delivery-slicer | delivery v013 approved by komy (product-owner,delivery-rep) against sha256:e8b3b0fe6c1ab1e498b21cea976841c10206b3f939d58fa79dd01cd057da9f09; draft the Now-slice handoff packet |
 | 2026-12-14T18:03:31Z | slicing | readiness-review | independent-challenger | handoff v042 frozen: SLICE-010 packet, TASK-034 drawing restyle and TASK-032 carried, base b44fb93 |
 | 2026-12-14T18:05:55Z | readiness-review | handoff-approval | human:komy (product-owner) | readiness-037.md: READY WITH ACCEPTED RISKS on handoff v042, 0 new findings, F-001 to F-109 closed |
+| 2026-12-14T18:06:28Z | handoff-approval | ready-with-accepted-risks | lead | handoff v042 approved by komy (product-owner,sponsor,risk-owner) against sha256:c201196349aaf5655251d5e9dea4bdf3798580149be77f7ea678fcf256bcc017 |

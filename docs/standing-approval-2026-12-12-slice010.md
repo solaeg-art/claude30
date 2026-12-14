@@ -50,3 +50,11 @@ Carried over to handoff v041 by komy on 2026-12-13 ("Yes, carry them over (Recom
 - 2026-12-14: TASK-030 merged (PR #44, 983e92c). SLICE-010's building tasks are all merged; TASK-031 (proof only) started.
 - 2026-12-14: TASK-031 merged (PR #45, e7bae3c). SLICE-010 is fully built and proved. Next: the one SLICE-010 sitting with komy (the reading table `docs/slice-010-reading-table.md`, the owner inspections, and this end list). Added to the end list during TASK-031: the shipped TASK-028 roadmap line `roadmap.roadmap_few_home_chickens.a` says "what his day is like"; komy to say whether to make it neutral later.
 - 2026-12-14: the one SLICE-010 sitting held; every reading and owner inspection recorded in `docs/slice-010-sitting-2026-12-14.md` (komy accepted all the lead's end-list decisions).
+
+## Extension for TASK-034 (handoff v042), 2026-12-14
+
+komy authorised handoff v042 ("Authorize v042 (Recommended)"), allowed the named TASK-034 test changes
+("Allow (Recommended)") and extended this standing approval to TASK-034 ("Yes, same as before
+(Recommended)"): the lead may approve TASK-034's spec and merge it after the independent reviewer, the tester
+and CI at the task head all pass. Not covered: komy reads the three new wording lines and confirms the restyled
+drawing is the look they approved (SPIKE-013) before the merge. TASK-032 keeps its own conditions.

@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: readiness-review
-Current-owner: independent-challenger
+Status: handoff-approval
+Current-owner: human:komy (product-owner)
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: handoff v042 frozen: SLICE-010 packet, TASK-034 drawing restyle and TASK-032 carried, base b44fb93 → next: independent-challenger
+Latest-handoff: readiness-037.md: READY WITH ACCEPTED RISKS on handoff v042, 0 new findings, F-001 to F-109 closed → next: human:komy (product-owner)
 
 ## Profile
 Profile: sensitive
@@ -915,3 +915,4 @@ Coverage: delivery v013 sha256:e8b3b0fe6c1ab1e498b21cea976841c10206b3f939d58fa79
 | 2026-12-14T17:52:46Z | slicing | delivery-approval | human:komy (product-owner) | delivery v013 frozen against design v022: drawing restyle added to SLICE-010 (Now), SLICE-011 and SLICE-012 straight after, TASK-032 carried |
 | 2026-12-14T17:53:28Z | delivery-approval | slicing | delivery-slicer | delivery v013 approved by komy (product-owner,delivery-rep) against sha256:e8b3b0fe6c1ab1e498b21cea976841c10206b3f939d58fa79dd01cd057da9f09; draft the Now-slice handoff packet |
 | 2026-12-14T18:03:31Z | slicing | readiness-review | independent-challenger | handoff v042 frozen: SLICE-010 packet, TASK-034 drawing restyle and TASK-032 carried, base b44fb93 |
+| 2026-12-14T18:05:55Z | readiness-review | handoff-approval | human:komy (product-owner) | readiness-037.md: READY WITH ACCEPTED RISKS on handoff v042, 0 new findings, F-001 to F-109 closed |

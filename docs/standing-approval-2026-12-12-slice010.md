@@ -47,3 +47,4 @@ Carried over to handoff v041 by komy on 2026-12-13 ("Yes, carry them over (Recom
 - TASK-030 (T-051) open point decided by the lead, for komy's end list: the "Delete my plan now" button also shows on the help view (a kept test requires the help page to match the plan page); if deleting fails, the farmer sees the busy message and the plan is never reported deleted.
 - 2026-12-14: TASK-029 merged (PR #43, 88ae0a9).
 - TASK-030: the "What we keep" section says it keeps "your answers, with the budget you typed, and your plan and its drawing" without listing each answer or the budget figure; komy to say at the sitting whether that is enough.
+- 2026-12-14: TASK-030 merged (PR #44, 983e92c). SLICE-010's building tasks are all merged; TASK-031 (proof only) started.

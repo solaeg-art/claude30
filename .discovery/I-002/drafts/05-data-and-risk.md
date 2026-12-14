@@ -1,7 +1,11 @@
 # Data and risk
 
-> Author: system designer. Gate 4 pass 020 (no-source placeholder bounds,
-> review design-019 F-074; no change in this file beyond this line);
+> Author: system designer. Gate 4 pass 021 (DEC-044 Option A: the exact
+> drawing restyled bigger and bolder, the first AI picture shown big above
+> it with feeders, drinkers and birds; in this file only the RISK-001 and
+> RISK-018 rows, the new RISK-227 and this line changed, see
+> `04-system-design.md`, "Changes in pass 021"); pass 020 (no-source
+> placeholder bounds, review design-019 F-074) changed nothing here;
 > pass 019 was the rework of pass 018 after
 > review design-018 F-073, with komy's Q-192; pass 018 added house part
 > sizes to the tables and the engine's stored outputs after stop S9 on
@@ -357,10 +361,14 @@ Pass 016 (requirements v029, DEC-042): the RISK-012 row cites VER-039 as
 a pre-launch measurement (its requirement node is unchanged, so komy's
 acceptance of it stands); the design-stage node RISK-208's treatment
 changed for the VER-039 run, so it needs komy's acceptance again.
+Pass 021 (DEC-044): the RISK-001 and RISK-018 rows' treatment and "What
+remains" changed (the restyled drawing; the big first picture and its
+band), so both rows are marked for komy's re-acceptance as risk-owner;
+RISK-227 is new and depends on komy's Q-193 ruling.
 
 | Risk | Design treatment added | What remains | Residual | Acceptance owner |
 | --- | --- | --- | --- | --- |
-| RISK-001 unsafe structure | Drawing code has no input for a structural size; structure note on every page, drawing and print; a house part whose size has no source is drawn dashed with no size and labelled "not to scale" (ADR-011 (3a), Q-192) | A farmer may build without a fundi; a farmer or fundi may still read a size off a dashed, not-to-scale part | yes | risk-owner |
+| RISK-001 unsafe structure | Drawing code has no input for a structural size; structure note on every page, drawing and print; a house part whose size has no source is drawn dashed with no size and labelled "not to scale" (ADR-011 (3a), Q-192); the restyled drawing shows timber only at corners, door, eave and ridge, textures at a fixed size with "Textures show the material only, not sizes or counts", and the tank and feed bags as fixed-size symbols with "Symbol only, not to scale" (ADR-011 (8), pass 021); post spacing read from the AI picture: RISK-227 | A farmer may build without a fundi; a farmer or fundi may still read a size off a dashed, not-to-scale part, a texture or a symbol | yes | risk-owner |
 | RISK-002 tables wrong | Source record per value; approval by fingerprint enforced at startup; case-order test; versions stored per plan; harm pause, findings, notices, remakes | The published source itself may be wrong; no checker until LC-1, LC-2 | yes | risk-owner |
 | RISK-003 AI writes numbers or advice | The planner writes every number; Claude writes slots only; phrase lists for promises and payback claims | Unforeseen phrasing of unsafe advice | yes | risk-owner |
 | RISK-004 warnings may not protect | Fixed texts on every page, drawing, picture block and print | Legal effect | yes | risk-owner |
@@ -377,7 +385,7 @@ changed for the VER-039 run, so it needs komy's acceptance again.
 | RISK-015 Anthropic keeps longer | Allowed fields; honest sentence; zero-retention application | Flagged items and legal holds | yes | risk-owner |
 | RISK-016 money estimates acted on | One count read by every figure; all worked examples as tests; case-order test; restock line rules pinned; the money needed counts the birds or chicks bought, pinned by VER-214 (6); every label from the wording list | Low-confidence sources; a real bad year may be worse than the bad case | yes | risk-owner |
 | RISK-017 picture company | Allowed fields only, with part names that reveal no other answer; worker-only calls; test copies never send; automatic stop at 1 month after launch (DEC-036, DEC-038), from a launch time that a restore or re-switch cannot move later; the gate refuses any deadline beyond 3 months | Up to 1 month of real details at OpenAI under its default 30-day keeping and legal holds, possibly against legal advice; copies already sent are not recalled | yes | risk-owner |
-| RISK-018 building from a wrong picture | Illustration-only line under every picture; our drawing named as the one to build from; labels tested by SPIKE-009 and SPIKE-012 | About 1 label in 13 points at the wrong part (SRC-066); invented text (RISK-221) | yes | risk-owner |
+| RISK-018 building from a wrong picture | Illustration-only line under every picture; the big first picture also under a bold illustration-only band, directly above our drawing (pass 021, ADR-020 (5)); our drawing named as the one to build from and restyled bigger and bolder so it is not the plain choice beside the picture (ADR-011 (8)); labels tested by SPIKE-009 and SPIKE-012 | About 1 label in 13 points at the wrong part (SRC-066); invented text (RISK-221); a big photo-like picture of the farmer's own house, with birds, feeders and drinkers, is more tempting to build from than the drawing below it (DEC-044), and no person checks it before the farmer sees it | yes | risk-owner |
 | RISK-019 far-too-small plans acted on | Top line first on every page; the two fixed lines; land outline on the drawing | A farmer who misreads | yes | risk-owner |
 | RISK-020 picture pot stops new plans | Pot warning on komy's page; open set-asides by kind, the next release time and the pause-days warning on komy's page; no set-aside during a stop or with no key; the 7-day release on each ledger entry, released at every locked step and hourly, whatever the visits (design-011 F-063); the shared pause message names no end date | With the KES 10,000 budget (DEC-041) unconfirmed starts alone cannot fill it under the daily limit; it fills by cost at about 595 plans' pictures in a month (then paused to the month end), or by a script at the full limit once pictures were made that month for about 24 plans (starts bunched at the window's ends) to about 95 plans (steady starts), so at about the target volume a script timing its starts can briefly pause new plans (design-012 F-070), each such pause lasting at most about 7 days from its oldest open set-aside and able to start again as room comes back; worst picture month KES 10,000; a late confirmer may get no pictures; a pot held after a harm pause by kept set-asides never drawn on (RISK-226) | yes | risk-owner |
 
@@ -631,6 +639,17 @@ Statement: A Confirm pressed during a harm pause counts when pressed and keeps t
 Likelihood: low
 Impact: medium
 Treatment: reduce: no plan can start during a harm pause, so the number of plans that can be kept this way is bounded by the starts of the 7 days before it and the daily limits; komy's page shows kept set-asides not yet drawn on and the pause-days warning; the KES 10,000 budget komy chose (DEC-041) leaves KES 400 to 1,600 free under the largest such hold; komy's Q-174 bounds the withdrawn-and-noticed case at 7 days after the pause ends; komy may raise the budget by a small release (a sponsor choice under DEC-041) or, for a clear attack, switch the planner off; any change to when kept money is released (for example 7 days after the resume when step 2 has not been made) is a requirements change through the lead, not the design's choice
+Acceptance-owner: risk-owner
+Residual: yes
+
+## RISK-227 - A fundi reads a post or rafter spacing off the big AI picture of the farmer's own house
+Owning-gate: 4
+Links: BR-003, BR-015, FR-023, FR-024, RISK-001, RISK-018, DEC-044
+Verification: VER-035, VER-216
+Statement: Under DEC-044 Option A the first AI picture is shown large above the exact drawing and asks for a wooden frame; gpt-image-2 draws evenly spaced posts and rafters (SRC-066), and the request carries the farmer's real length and width, which the picture may also write. A fundi can divide the length by the visible bays and take a post spacing tied to this farmer's house, which BR-003 says results never give. The bird number is asked for but never drawn exactly, so counting birds against the floor gives a wrong space per bird. Whether this meets BR-003 is open question Q-193.
+Likelihood: medium
+Impact: high
+Treatment: reduce: the bold illustration-only band and the line beneath every picture; the exact drawing, directly below, shows no intermediate post (ADR-011 (8c)) and carries the structure note; under Q-193 Ruling B the request carries no sizes, asks for no numbers and no regular row of posts or rafters, and the band says "not your size" (ADR-022 (6)), with SPIKE-012 measuring how often bays or numbers still appear; the ruling itself is the risk-owner's (Q-193)
 Acceptance-owner: risk-owner
 Residual: yes
 

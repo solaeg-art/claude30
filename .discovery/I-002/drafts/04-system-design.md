@@ -1,7 +1,16 @@
 # System design
 
-> Author: system designer. **Gate 4 for the reworked planner**, pass 020:
-> the rework of pass 019 after review design-019 (CHANGES_REQUESTED, F-074
+> Author: system designer. **Gate 4 for the reworked planner**, pass 021:
+> design v020 amended for DEC-044 Option A (decided by komy as
+> product-owner on 2026-12-14, receipt user-turn:2026-12-14/A: per-plan AI
+> pictures sooner), which replaced the earlier drawing-look record after
+> komy found SPIKE-013's sample not appealing enough. Only ADR-011 (the
+> exact drawing's look), ADR-022 (2) and (6) (feeders, drinkers and birds;
+> both Q-193 rulings), the step 2 layout (ADR-020 (5), ADR-023 (1), flow
+> 4), the wording list, their trace and risk rows and the spike rows
+> changed; see "Changes in pass 021". Everything else is v020 word for
+> word.
+> Pass 020 was the rework of pass 019 after review design-019 (CHANGES_REQUESTED, F-074
 > low, and wording observations): the no-source placeholder in ADR-011
 > (3a) now sits between its stored neighbours; see "Changes in pass 020".
 > Pass 019 was the rework of pass 018 after review design-018 (F-073),
@@ -204,6 +213,24 @@ on a closed copy no stranger can reach, with a test key you create and
 delete each time, and gives you the report. Because RISK-208's treatment
 now also covers that test key, you would need to accept RISK-208 again.
 
+**What pass 021 changes (your choice DEC-044 Option A).** The exact
+drawing keeps every size and label it has today and gets the look you saw
+in the sample, made bigger and bolder: coloured faces (the sample's
+colours were hidden by a mistake in its style rules, now fixed and
+tested), an iron-sheet roof, mesh, a block wall, timber only at the
+corners, door, eave and ridge, a water tank and feed bags marked "Symbol
+only, not to scale", the line "Textures show the material only, not sizes
+or counts", larger and bolder labels, and no birds. Above it, the first AI
+picture of the farmer's own house is shown large, with birds, feeders and
+drinkers, under a bold band saying it is for illustration only. You will
+see a new sample before you approve. Two new lines are for your reading
+(below). One question is for you as risk-owner, Q-193: is the
+illustration-only band enough on a picture that shows the farmer's sizes
+and evenly spaced posts, or must the picture carry no sizes or bays? The
+design is ready for either answer. The pictures still never appear on
+test copies, and in production only after your RISK-017 acceptance and
+the lawyer's written view, so at launch farmers may see only the drawing.
+
 ## How the decisions and observations land
 | Input | Where it lands |
 | --- | --- |
@@ -212,6 +239,7 @@ now also covers that test key, you would need to accept RISK-208 again.
 | DEC-036 1 month after the start | ADR-021; flow 12; VER-217 |
 | DEC-022 one month-by-month count | ADR-017; "Money rules"; flows 2 and 4; VER-214, VER-215 |
 | DEC-024 site plan and 3D-style view drawn by the planner | ADR-011; flow 4; SPIKE-010; VER-034 |
+| DEC-044 (decided, Option A) per-plan AI pictures sooner, the first shown big above the exact drawing; the exact drawing restyled, bigger and bolder | ADR-011 (8), (7) (iv) to (xiv), (6) SPIKE-013 re-sample; ADR-022 (2), (6); ADR-020 (5); ADR-023 (1); flow 4; wording list; SPIKE-012; RISK-018, RISK-227; Q-193; delivery note in "Changes in pass 021" |
 | DEC-025 keep privacy plumbing, rewrite the rest | ADR-018 (kept, rewritten, added and retired parts); "Rollout"; VER-219 |
 | DEC-037 tables as files with a chat refresh | ADR-003; flow 15; VER-029, VER-204 |
 | DEC-031 plain form checks | ADR-016; flow 2a; VER-009 |
@@ -248,7 +276,7 @@ design-stage checks in `05-data-and-risk.md`.
 | OUTCOME-001 20 step 2 plans a month; harm guardrail | FR-010 count; harm pause over new plans, step 2 and pictures | ADR-012 | VER-018, VER-024 |
 | BR-001 warning everywhere | Fixed warning on step 1, step 2, drawing, every picture block and the print layout, from the approved texts, never AI text | ADR-023, ADR-011 | VER-002, VER-005, VER-017, VER-034 |
 | BR-002 tables set every number | Engine and money count over approved table versions; Claude writes slots only; estimate line and materials label shown while LC-1, LC-2 records are absent | ADR-003, ADR-017, ADR-023, ADR-024 | VER-002, VER-016, VER-029, VER-214 |
-| BR-003 parts and overall sizes only | Tables hold no structural value (the house-parts table's items are a fixed list of overall sizes, any other refused by the loader); the drawing code has no input for one; structure note fixed | ADR-011, ADR-003 | VER-034 |
+| BR-003 parts and overall sizes only | Tables hold no structural value (the house-parts table's items are a fixed list of overall sizes, any other refused by the loader); the drawing code has no input for one; structure note fixed; the drawing's timber only at corners, door, eave and ridge, textures and symbols with no size (pass 021); on the AI picture, Q-193's ruling (ADR-022 (6)) | ADR-011, ADR-003, ADR-022 | VER-034 |
 | BR-004 step 2 only after yes | Plan states; pictures queued only by a step 2 admission | ADR-020, ADR-012 | VER-005, VER-035 |
 | BR-005 nothing identifying; deletion; no platform copy after 31 days | Unchanged privacy plumbing; pictures in the planner database, deleted with the plan; picture addresses always 200 | ADR-001, ADR-002, ADR-005, ADR-020 | VER-004, VER-006, VER-019, VER-022, VER-201 |
 | BR-006 Claude cap exact; 7-day release | Claude pot: one locked check, holds, set-asides with a release time, kept at confirmation, re-valuation, late check at each press | ADR-007 | VER-008, VER-220 |
@@ -260,7 +288,7 @@ design-stage checks in `05-data-and-risk.md`.
 | BR-012 picture company gets only allowed details; lighter treatment until a deadline | Picture request builder; status record; automatic stop | ADR-022, ADR-021 | VER-036, VER-038, VER-217 |
 | BR-013 honest advice instead of refusals | Form never refuses land or money; how-much-fits cases | ADR-016, ADR-024 | VER-025, VER-031 |
 | BR-014 three types and mixes, several houses | Engine per type; one house per type or several of the largest size | ADR-024 | VER-027, VER-034 |
-| BR-015 build from our drawing; pictures illustration only | Drawing says "build from this"; picture line under every picture | ADR-011, ADR-020 | VER-034, VER-035 |
+| BR-015 build from our drawing; pictures illustration only | Drawing says "build from this"; picture line under every picture; the big first picture also under a bold illustration-only band (pass 021) | ADR-011, ADR-020 | VER-034, VER-035 |
 | FR-001 form | New form: free length, width, budget; types and numbers; per-type flock start | ADR-016, ADR-018 | VER-001 |
 | FR-002 step 1 | Flow 2 | ADR-017, ADR-023, ADR-024 | VER-002 |
 | FR-003 AI text checked | The check with slots, number reader (ordinals in any sense refused, Q-184, Q-185), reviewed allow-list ("mara moja"), word and phrase lists; instructions ask for no ordinals | ADR-004, ADR-023, ADR-006 | VER-003, VER-023, VER-039 |
@@ -282,12 +310,12 @@ design-stage checks in `05-data-and-risk.md`.
 | FR-019 far too small | Case 3 of how-much-fits; top line and the two fixed lines; the top line's money month on step 1 through the budget check, on step 2 "Last checked in [month]" and the flag beside it, shown and printed (Q-182, Q-183) | ADR-024, ADR-023, ADR-011 | VER-031 |
 | FR-020 dated money ranges, old flag, no-figure line | Count carries the oldest month per figure; flag computed at view time; the step 1 top-line range carries neither, both shown once with the same range in the budget check (F-089) | ADR-017, ADR-023 | VER-032 |
 | FR-021 rent, lease, build | Three ways from the same count | ADR-017 | VER-033 |
-| FR-022 our drawing | Site plan and 3D-style views, drawn only from stored engine outputs; the house view's eave, ridge, dwarf-wall, door and footbath sizes from the house-parts table through the engine (pass 018, Q-191); a part with no source drawn dashed, with no size, labelled not to scale (pass 019, Q-192) | ADR-011, ADR-024, ADR-003 | VER-034 |
-| FR-023 up to 3 pictures | Worker picture job; retries at counted visits; stop handling (refused admissions fail at once); late confirmer with no room never gets pictures | ADR-020, ADR-021, ADR-019 | VER-035, VER-037 |
+| FR-022 our drawing | Site plan and 3D-style views, drawn only from stored engine outputs; the house view's eave, ridge, dwarf-wall, door and footbath sizes from the house-parts table through the engine (pass 018, Q-191); a part with no source drawn dashed, with no size, labelled not to scale (pass 019, Q-192); the appealing look as coloured, textured, bigger and bolder faces with size-less tank and feed-bag symbols (pass 021, DEC-044) | ADR-011, ADR-024, ADR-003 | VER-034 |
+| FR-023 up to 3 pictures | Worker picture job; retries at counted visits; stop handling (refused admissions fail at once); late confirmer with no room never gets pictures; picture 1 large above the drawing with a bold band, pictures 2 and 3 below it (pass 021) | ADR-020, ADR-021, ADR-019, ADR-023 | VER-035, VER-037 |
 | FR-024 only allowed fields to the picture company; browser never contacts it | Request builder; pictures served from the platform | ADR-022, ADR-020 | VER-036 |
 | FR-025 picture budget pause | Picture pot; 7-day release, pause press and held result as for the Claude pot; late confirmation judged once; shared pause message; pot state and refilling signalled on komy's page | ADR-019, ADR-007 | VER-037, VER-220 |
 | FR-026 hosted test copy sends nothing real | Test copies hold no picture key; stand-in only off production, never in production | ADR-022, ADR-021 | VER-038, VER-217 |
-| NFR-001 light pages | Server pages without script; drawing as inline SVG; pictures compressed | ADR-011, ADR-020 | VER-010 |
+| NFR-001 light pages | Server pages without script; drawing as inline SVG; pictures compressed; the big first picture is the same file, at most 300 KB; pictures 2 and 3 lazy-loaded (pass 021) | ADR-011, ADR-020 | VER-010 |
 | NFR-002 result time | 90-second Claude budget; pictures in parallel in the worker; the Confirm request waits up to 110 seconds after the press for its pictures; measured as pages sent with all pictures; step 1 timing includes cut-plan submits (Q-182) | ADR-006, ADR-020 | VER-011, VER-216 |
 | NFR-003 deletion on time | Hourly sweep in every switch state | ADR-002, ADR-014 | VER-006 |
 | NFR-004 links not guessable | 256-bit token, hash stored; picture keys 128-bit, hash stored | ADR-005 | VER-012 |
@@ -371,7 +399,7 @@ imports no group-buying, farmer, party, order, SMS-content or rights module.
 | OpenAI image request (DEC-035) | POST to the configured images endpoint: a pinned gpt-image-2 model, `n` = 1, medium quality, landscape size, a compressed output format, and a prompt made only from the planner's fixed instructions plus house sizes, bird types and numbers, part names and county; no `user` field, no file, no other answer (ADR-022) | Building team; OpenAI | Pinned model id; a model, size or quality change is a money-settings change and reruns SPIKE-012's checks |
 | Fixed tables and records (DEC-037) | CSV table files, each with name and version; beside each version a source record (per value: source id, confidence, full page or excerpt, seller or not, month last checked; feed bag size; for density, warmth and air the sources set aside and komy's reason where a seller or excerpt is the only source) and komy's dated approval naming the version's fingerprint; later checker re-checks added to the same record (ADR-003) | product-owner approves; building team files | Every change is a new version and a new approval |
 | Status record (DEC-038) | A code-held record: company, RISK-017 acceptance reference, lawyer's written view reference, komy's rule (1 month after the start), and the three step references with the lawyer's finding; the launch time and first real sending time, copied in by the first release after each happens; the start is the earliest launch time held in the record or either database (ADR-021 (2)) | data-owner records through the planning team | A change is a release; the launch time is written by production itself and can never move later |
-| Wording list (Q-070) | Every fixed farmer-facing line other than the translator and lawyer texts: FR-009 lines, busy and pause messages, loss and setup lines, top line and the two "not enough" lines, restock, dip and payback templates with named slots, labels, the illustration-only and failed-picture lines, the borrowed-from-layers line, the no-figure line and the old-range flag; the shared pause message and the late-confirmer message (no end date, ADR-023 (6)); the drawing's label for a house part with no source, `drawing.part_not_to_scale` (Q-192, ADR-011 (3a)); fingerprint with komy's approval (ADR-023) | product-owner approves | Changed entry, new fingerprint, new approval; the build's pinned fixture lines (VER-214) stop an entry that would change a rule |
+| Wording list (Q-070) | Every fixed farmer-facing line other than the translator and lawyer texts: FR-009 lines, busy and pause messages, loss and setup lines, top line and the two "not enough" lines, restock, dip and payback templates with named slots, labels, the illustration-only and failed-picture lines, the borrowed-from-layers line, the no-figure line and the old-range flag; the shared pause message and the late-confirmer message (no end date, ADR-023 (6)); the drawing's label for a house part with no source, `drawing.part_not_to_scale` (Q-192, ADR-011 (3a)); the drawing's texture line `drawing.textures_material_only` and symbol line `drawing.symbol_not_to_scale` (pass 021, ADR-011 (8b), (8f)); the feeders, drinkers and bird names per type for the picture request (ADR-022 (2)); under Q-193 Ruling B only, the band line `picture.band_not_your_size` (ADR-022 (6)); fingerprint with komy's approval (ADR-023) | product-owner approves | Changed entry, new fingerprint, new approval; the build's pinned fixture lines (VER-214) stop an entry that would change a rule |
 | Alerts | `alerts.send(kind, message)`, counts only: (a), (b), (c), harm pause, resume refused or unfinished, rate unset, front-door address missing, job heartbeat, picture loop stalled, picture lasting refusal, table approval missing, case-order failure, status deadline in 7 days and stop in force, launch time not yet in the status record (daily) | Building team; komy receives | Existing function |
 | Visitor address | Rightmost `X-Forwarded-For` from the trusted front door only (ADR-013) | Building team | Re-checked on the production front door (SPIKE-006) |
 | Money settings | Claude model, prices and step limits; picture model, size, quality and per-picture price (the 7-day release is a requirement rule in code, not a setting); fingerprint recorded in the platform database; a change runs the re-sizing step (flow 17) | Building team; sponsor | A change is a release with the step |
@@ -701,8 +729,9 @@ its hold is taken. Rules:
    settle; the planner lays out step 2 (ADR-023): setup and running costs
    item by item, income and profit per month per type and in total, the
    first-year figure and the payback line for the whole plan, restock
-   lines, the comparison (FR-021), the roadmap, our drawing (ADR-011), the
-   picture blocks, the fixed lines and notes, and the materials label while
+   lines, the comparison (FR-021), the roadmap, the first picture large
+   with its bold band directly above our drawing (ADR-011), the other
+   picture blocks below it (ADR-020 (5), pass 021), the fixed lines and notes, and the materials label while
    LC-2 is absent. Step 2 is counted once (FR-010). **Waiting for the
    pictures (design-010 F-060):** pages have no script, so after the text
    is checked and settled the Confirm request itself waits while any
@@ -1304,6 +1333,8 @@ conversion re-approved as a new version.
 | SPIKE-010 | Can the planner draw a labelled 3D-style house view in SVG from overall sizes, under 300 KB, with no overlapping labels at 360 pixels, for the smallest and largest house, and does komy find it appealing enough? Note for the slicer (pass 019): the no-overlap and size proof uses the full set of seven size labels (eave, ridge and dwarf-wall heights, door width and height, footbath length and width) on the smallest house, and one view with a dashed not-to-scale part (ADR-011 (3a)). (2 days) | Before slice 3 | ADR-011 | Simplify the view (fewer labels, a callout list); if komy still finds it not good enough, back to DEC-024 |
 | SPIKE-011 | Does a step 2 reply in the slot layout finish within 90 seconds in 95 of 100 made-up runs, and what does it cost at most? It also times step 1, its step 1 runs including submits cut to the birds that fit (NFR-002, Q-182). (1 day, real Claude, made-up inputs, spike key) | Before slice 2's money settings are fixed; needs komy's Anthropic organization | ADR-006, ADR-007, "Capacity" | Split step 2's explanations into two requests within the same budget, or raise the timeout with SPIKE-004's limits; most-costs change |
 | SPIKE-012 | With 5 made-up fixtures (each type, a mix, a large flock), in English and Swahili: does gpt-image-2 medium return a compressed picture at most 300 KB, are Swahili labels spelled right in at least 4 of 5, how long does each take, and does the usage field give the cost? (1 day, under USD 3) | Before slice 4 | ADR-020, ADR-022, Q-167 | Over 300 KB: lower size or compression, or a pinned image library to recompress under a packet that names it; Swahili labels misspelled in more than 1 picture in 5: English labels (Q-167) |
+| SPIKE-012, added in pass 021 | Run with the pass-021 instructions (feeders, drinkers, birds, photo-like, wooden frame; ADR-022 (2)) and, if Q-193 is answered B, the Ruling B request (ADR-022 (6)): is each picture still at most 300 KB and how long does it take; in what share of pictures do a number, a size or (Ruling B) a regular row of posts or rafters appear? Reported to the risk-owner | Before slice 4, at SLICE-012's start | ADR-022, ADR-020 (5) | Over 300 KB: as above; numbers or bays above the risk-owner's tolerance under Ruling B: back to the risk-owner (Q-193) |
+| SPIKE-013 (done 2026-12-14; re-sample in pass 021) | First sample of the restyled exact drawing: about 14 KB a house view, shown to komy, "not appealing enough" (DEC-044); faces hidden by the `.ol{fill:none}` stylesheet rule. Re-sample, bigger and bolder with face fills visible, under a stand-in picture placed as ADR-020 (5): the pass conditions of ADR-011 (6) | Before design approval | ADR-011 (6), (8) | Back to Gate 3 (for example illustrator artwork on the exact geometry) |
 | SPIKE-006 | Production host: snapshots off, planner database server, front door, tablet console (from v009) | When the host is chosen (LP-1) | ADR-002, ADR-013 | Another host |
 | SPIKE-005 | Log inventory, repeated with picture addresses (from v009) | Slice 4 on the hosted test copy | ADR-005, VER-201 | Add the missing redaction before slice 4 is accepted |
 
@@ -1322,9 +1353,12 @@ ADRs:
 - Display rounding within ADR-017 (12): whole KES 100 for money, whole
   months, whole square metres or square feet, one decimal for metres and
   feet.
-- SVG style, label placement and print CSS within ADR-011 and NFR-001.
-- The three picture subjects and the fixed picture instructions, within
-  ADR-022's allowed fields and CON-005.
+- SVG style, label placement and print CSS within ADR-011 and NFR-001;
+  since pass 021 the exact colours, shading and pattern drawing within
+  ADR-011 (8) and the checks of (7) (iv) to (xiv).
+- The three picture subjects and the fixed picture instructions' final
+  wording, within ADR-022's allowed fields, its fixed per-type feeders,
+  drinkers and birds (2), the Q-193 ruling (6) and CON-005.
 - The picture output format and compression value, within SPIKE-012's
   result.
 - The loop's wake interval (at most 5 seconds) and thread mechanics, as
@@ -1339,6 +1373,35 @@ ADRs:
 - Back-office labels; farmer-facing words come from the wording list.
 
 ## Questions for komy
+**Pass 021.** One question is open and blocks design approval:
+
+- **Q-193 (risk-owner, blocking, gate 4; already recorded open in
+  MANIFEST.md):** DEC-044 Option A's big per-plan AI picture shows the
+  farmer's real length and width and evenly spaced posts and rafters, so a
+  fundi could read a post spacing from it. Is BR-003 met by the
+  illustration-only line and the bold band (Ruling A), or must the picture
+  carry no sizes or bays (Ruling B)? Both are designed in ADR-022 (6);
+  the ruling given is kept there and the other removed in a rework pass
+  before design approval. Point for the lead under Ruling B: FR-024's statement and
+  oracle ("only" the listed fields) still hold with fewer fields, but its
+  Example says the request "holds the sizes"; the lead judges whether that
+  example needs a requirements touch.
+
+Two new fixed lines are for komy's reading (English proposed here;
+Swahili by the translator, checked by the lawyer), both on the exact
+drawing:
+
+- `drawing.textures_material_only`: "Textures show the material only, not
+  sizes or counts." (ADR-011 (8b))
+- `drawing.symbol_not_to_scale`: "Symbol only, not to scale." (ADR-011
+  (8f))
+
+A third line, `picture.band_not_your_size` ("Picture only: not your size
+or number of birds. Build from the measured drawing below."), is needed
+only if Q-193 is answered with Ruling B (ADR-022 (6) (B3)). The feeders,
+drinkers and bird names of ADR-022 (2) are labels, read with the rest of
+the wording list.
+
 Pass 016 raised none: DEC-042 is decided (Option A) and Q-180 to Q-186
 are written into v029. Pass 017's one question, from review design-016's
 observation, is answered:
@@ -1351,7 +1414,7 @@ observation, is answered:
   and pinned by VER-214 (7); the count's event months, the payback, the
   dip sentence and the restock X are unchanged.
 
-No question is open for this design. Q-187
+Apart from Q-193 (pass 021, above), no question is open for this design. Q-187
 (risk-owner, non-blocking: whether RISK-012's likelihood still holds once
 the VER-039 report is in) stays with komy and blocks no design step.
 komy decided DEC-041 as sponsor
@@ -1616,6 +1679,31 @@ it is resolved in pass 020. No finding is disputed.
 | F-074 (low) the no-source eave placeholder ignored the stored ridge, door and dwarf-wall heights | Every height placeholder is its default moved into [L + m, U − m] between its nearest drawn neighbours in the order dwarf wall, door top, eave, ridge (m = 0.05 W), the eave worked first from stored values only; widths cannot be contradicted; a version leaving no room, or with stored heights out of order, fails the build and is refused at startup, so the builder never chooses; fixtures at a type's narrowest (3 m) and widest (9 m) widths with a no-source eave, and a no-room variant | ADR-011 (3a), (7); ADR-003 (9) |
 | Observations | 04 header reworded so the pass-018 line reads as history; a materials figure needing a no-source part shows the no-figure line, with a slicer note for a joint fixture; Q-191 and Q-192 cited with their receipts | 04 header; ADR-003 (9); ADR-011 Context |
 
+## Changes in pass 021
+**Pass 021 (DEC-044 Option A, decided by komy as product-owner on
+2026-12-14; gate 3 reopened from the SLICE-010 sitting).** Design v020
+otherwise unchanged.
+
+| Item | Change | Where |
+| --- | --- | --- |
+| Exact drawing's look | The restyle komy saw in SPIKE-013, kept with all its fixed rules (colour and shading, corrugated roof, mesh, block wall, timber only at corners, door, eave and ridge, textures with no size and the texture line, no-source parts dashed with no fill, grey print, tank and feed bags as size-less symbols with the symbol line, no birds), made bigger and bolder (full width, outlines at least 2 px, timber at least 3 px, bold names, labels at least 13 px at 360 px); the "plainer" consequence revised | ADR-011 Context, (8), Consequences |
+| Fill fault | SPIKE-013's `.ol{fill:none}` rule hid every face fill: fill rule (no outline or line style sets a fill) and a test of the fill in effect on every solid face | ADR-011 (8a), (7) (viii) |
+| Tests | VER-034's test gains checks (iv) to (xiv): geometry unchanged by the look, added objects, fixed lines, no birds, face fills, grey values, frame without spacing, texture tile size, symbols, no-source parts, bigger and bolder | ADR-011 (7) |
+| Sample before approval | SPIKE-013 re-sampled, bigger and bolder, under a stand-in picture placed as on step 2, shown to komy | ADR-011 (6); "Spikes placed" |
+| Picture instructions | Fixed per-type feeders, drinkers and birds; photo-like view with wooden frame, floor not crowded; FR-024's field list and the byte-identical rule unchanged | ADR-022 (2) |
+| Q-193 | Both rulings designed: A keeps sizes with the line and band; B sends no sizes, asks for no numbers and no regular post row, and a "not your size" band line | ADR-022 (6); "Questions for komy" |
+| Step 2 layout | Picture 1 large directly above the drawing with a bold band carrying the illustration-only line, pictures 2 and 3 smaller below it, missing-picture notices below the drawing; same files at most 300 KB, pictures 2 and 3 lazy-loaded | ADR-020 (5); ADR-023 (1); flow 4 |
+| Wording list | Two new drawing lines; per-type feeder, drinker and bird names; the Ruling B band line only if B | "Integrations and public contracts" wording-list row; "Questions for komy" |
+| Risks | RISK-018 row treatment and remains updated; new RISK-227 (post spacing read from a sized picture), residual, risk-owner; RISK-001 row adds the drawing's frame and symbol rules | 05 |
+| Spikes | SPIKE-012 extended for the new instructions and Ruling B; SPIKE-013 recorded and re-sampled | "Spikes placed" |
+
+**Delivery note (no delivery edit here).** DEC-044 Option A moves SLICE-011
+and SLICE-012 straight after SLICE-010's drawing work (they stay orders 11
+and 12; SLICE-012 cannot skip SLICE-011, because the picture pot shares
+its money lock); the restyle of ADR-011 (8) belongs to SLICE-010's
+drawing work. The delivery map is changed
+at its own gate.
+
 ## Changes in pass 020
 **Pass 020 (review design-019).** Nothing else changed.
 
@@ -1735,5 +1823,10 @@ risk-owner, must accept the design risks, including those whose wording
 changed (listed in `05` "Requirement risks after design" and the RISK
 nodes; in pass 016, RISK-208), and RISK-006 and RISK-020 again for their
 v026 wording, kept unchanged in v029.
+Pass 021: DEC-044, decided, is built into ADR-011, ADR-020, ADR-022 and
+ADR-023; before design approval komy, as risk-owner, answers Q-193
+(whose ruling is then kept in ADR-022 (6)), sees the SPIKE-013 re-sample,
+and accepts RISK-018 and RISK-001 in their pass-021 row wording and the
+new RISK-227.
 Ready to freeze for architecture review once the lead's structural check
 passes.

@@ -121,6 +121,7 @@ claim. None sends anything real to any outside company.
 | SPIKE-009 | With made-up fixture houses, do the candidate companies' pictures carry the requested part labels correctly, and at what cost and time? | 2 days, under USD 3 | DEC-035, DEC-041 | Done: SRC-066 (komy approved sending made-up prompts to OpenAI and Google) |
 | SPIKE-010 | Can the planner draw a labelled 3D-style house view in SVG from overall sizes, under 300 KB, with no overlapping labels on a 360-pixel screen, for the smallest and largest house? Shown to komy for "appealing enough" | 2 days | DEC-024 | none; placed in `04-system-design.md` |
 | SPIKE-011 | Does a Claude step 2 reply in DEC-033's layout (explanations with slots) finish within the 90-second budget in 95 of 100 made-up runs, and what does it cost at the most? | 1 day | DEC-012 (unchanged), DEC-033, NFR-002, Claude cap sizing | komy's Anthropic organization; a local spike with made-up data |
+| SPIKE-013 | Added at the 2026-12-14 reopen: does a restyled exact drawing stay at most 300 KB, readable at 360 pixels and in grey print, with no post spacing or size on textures or symbols, and does komy find it appealing enough? | 2 days | DEC-044 | Done: about 14 KB a house view, "not appealing enough"; re-sampled bigger and bolder in `04-system-design.md` |
 | SPIKE-012 | Added at Gate 4: does gpt-image-2 at medium quality return a compressed picture of at most 300 KB, with Swahili labels spelled right in at least 4 of 5, and does its usage field give the cost? | 1 day, under USD 3 | DEC-035 (as decided), DEC-032 | a spike key and made-up fixtures; placed in `04-system-design.md` |
 
 ## Decision records
@@ -139,6 +140,7 @@ claim. None sends anything real to any outside company.
 | DEC-038 | data-owner | The picture company's interim status, the component check and the automatic stop | A, one record read by the check and the planner (medium) |
 | DEC-039 | product-owner | Whether the planner has a backup picture company when OpenAI fails or refuses (from SPIKE-009) | A, no backup: a failed picture shows the measured-drawing line, as CON-003 and FR-024 require (high) |
 | DEC-042 | data-owner | Where and with which key VER-039's real Claude replies are made before launch (added for requirements v029) | A, a closed test copy run by the building team, a separate test workspace and key given per run and removed afterwards (medium) |
+| DEC-044 | product-owner | How farmers get a photo-like, appealing picture of the house while the drawing to build from stays exact (gate 3 reopened 2026-12-14 from the SLICE-010 sitting; replaces the earlier drawing-look record) | B, a checked library of per-type pictures (medium); komy decided A, per-plan AI pictures sooner, the first shown big above the exact drawing, which is restyled bigger and bolder |
 
 **Outcome (recorded 2026-12-11; added at Gate 4, pass 010).** komy decided:
 
@@ -156,6 +158,7 @@ claim. None sends anything real to any outside company.
 | DEC-033 | A, the planner writes every number | ADR-023 |
 | DEC-038 | A, one shared status record | ADR-021 |
 | DEC-039 | A, no backup picture company (decided 2026-12-11, Record 2) | ADR-022 (5), ADR-020 |
+| DEC-044 | A, per-plan AI pictures sooner, the first big above the exact drawing; the exact drawing restyled, bigger and bolder (decided 2026-12-14, Record 2; added at Gate 4 pass 021) | ADR-011 (8), ADR-022 (2), (6), ADR-020 (5), ADR-023 (1) |
 
 **Answer recorded after design review design-010 (Gate 4, pass 011).**
 Q-169 (sponsor, answered by komy): release the picture set-aside of a plan

@@ -134,32 +134,32 @@ The last two columns are for komy: mark each line natural and the same, or wrong
 
 | # | Key | English | Swahili | Natural and the same? | Date |
 | --- | --- | --- | --- | --- | --- |
-| 98 | `drawing.part_eave` | Eave | Kingo za paa |  |  |
-| 99 | `drawing.heading` | Your drawing | Mchoro wako |  |  |
-| 100 | `drawing.build_from` | This is the drawing to build from | Huu ndio mchoro wa kujengea |  |  |
-| 101 | `drawing.land_short` | This drawing is for the birds you asked for. It does not fit your land. | Mchoro huu ni wa ndege uliowaomba. Haulingani na ardhi yako. |  |  |
-| 102 | `drawing.site_title` | Your land and buildings, seen from above | Ardhi yako na majengo, vikionekana kutoka juu |  |  |
-| 103 | `drawing.land_length` | Land length | Urefu wa ardhi |  |  |
-| 104 | `drawing.land_width` | Land width | Upana wa ardhi |  |  |
-| 105 | `drawing.scale_bar` | Scale | Mizani |  |  |
-| 106 | `drawing.house_site` | [type] house | Banda la [type] |  |  |
-| 107 | `drawing.water_tank` | Water storage tank | Tanki la kuhifadhi maji |  |  |
-| 108 | `drawing.drain_strip` | Drain strip | Mfereji wa maji |  |  |
-| 109 | `drawing.house_design` | House drawing: [type] | Mchoro wa banda: [type] |  |  |
+| 98 | `drawing.part_eave` | Eave | Kingo za paa | natural and the same (komy: "all good") | 2026-12-14 |
+| 99 | `drawing.heading` | Your drawing | Mchoro wako | natural and the same (komy: "all good") | 2026-12-14 |
+| 100 | `drawing.build_from` | This is the drawing to build from | Huu ndio mchoro wa kujengea | natural and the same (komy: "all good") | 2026-12-14 |
+| 101 | `drawing.land_short` | This drawing is for the birds you asked for. It does not fit your land. | Mchoro huu ni wa ndege uliowaomba. Haulingani na ardhi yako. | natural and the same (komy: "all good") | 2026-12-14 |
+| 102 | `drawing.site_title` | Your land and buildings, seen from above | Ardhi yako na majengo, vikionekana kutoka juu | natural and the same (komy: "all good") | 2026-12-14 |
+| 103 | `drawing.land_length` | Land length | Urefu wa ardhi | natural and the same (komy: "all good") | 2026-12-14 |
+| 104 | `drawing.land_width` | Land width | Upana wa ardhi | natural and the same (komy: "all good") | 2026-12-14 |
+| 105 | `drawing.scale_bar` | Scale | Mizani | natural and the same (komy: "all good") | 2026-12-14 |
+| 106 | `drawing.house_site` | [type] house | Banda la [type] | natural and the same (komy: "all good") | 2026-12-14 |
+| 107 | `drawing.water_tank` | Water storage tank | Tanki la kuhifadhi maji | natural and the same (komy: "all good") | 2026-12-14 |
+| 108 | `drawing.drain_strip` | Drain strip | Mfereji wa maji | natural and the same (komy: "all good") | 2026-12-14 |
+| 109 | `drawing.house_design` | House drawing: [type] | Mchoro wa banda: [type] | natural and the same (komy: "all good") | 2026-12-14 |
 
 ## TASK-030: 9 lines
 
 | # | Key | English | Swahili | Natural and the same? | Date |
 | --- | --- | --- | --- | --- | --- |
-| 110 | `keep.heading` | What we keep | Tunachohifadhi |  |  |
-| 111 | `keep.answers` | Your answers, with the budget you typed, and your plan and its drawing. | Majibu yako, pamoja na bajeti uliyoandika, na mpango wako na mchoro wake. |  |  |
-| 112 | `keep.due` | Your plan is due for deletion on [date], 30 days after your last visit. | Mpango wako utafutwa tarehe [date], siku 30 baada ya ulipotembelea mara ya mwisho. |  |  |
-| 113 | `keep.delete_lead` | You can delete your plan now. It is removed at once and cannot be brought back. | Unaweza kufuta mpango wako sasa. Unaondolewa mara moja na hauwezi kurudishwa. |  |  |
-| 114 | `keep.delete_button` | Delete my plan now | Futa mpango wangu sasa |  |  |
-| 115 | `keep.confirm_heading` | Delete your plan? | Futa mpango wako? |  |  |
-| 116 | `keep.confirm_text` | Your answers and your plan will be removed at once. We keep no copy, so it cannot be brought back. | Majibu yako na mpango wako vitaondolewa mara moja. Hatuhifadhi nakala, kwa hiyo hauwezi kurudishwa. |  |  |
-| 117 | `keep.confirm_yes` | Yes, delete my plan now | Ndiyo, futa mpango wangu sasa |  |  |
-| 118 | `keep.confirm_no` | No, keep my plan | Hapana, uache mpango wangu |  |  |
+| 110 | `keep.heading` | What we keep | Tunachohifadhi | natural and the same (komy: "all good") | 2026-12-14 |
+| 111 | `keep.answers` | Your answers, with the budget you typed, and your plan and its drawing. | Majibu yako, pamoja na bajeti uliyoandika, na mpango wako na mchoro wake. | natural and the same (komy: "all good") | 2026-12-14 |
+| 112 | `keep.due` | Your plan is due for deletion on [date], 30 days after your last visit. | Mpango wako utafutwa tarehe [date], siku 30 baada ya ulipotembelea mara ya mwisho. | natural and the same (komy: "all good") | 2026-12-14 |
+| 113 | `keep.delete_lead` | You can delete your plan now. It is removed at once and cannot be brought back. | Unaweza kufuta mpango wako sasa. Unaondolewa mara moja na hauwezi kurudishwa. | natural and the same (komy: "all good") | 2026-12-14 |
+| 114 | `keep.delete_button` | Delete my plan now | Futa mpango wangu sasa | natural and the same (komy: "all good") | 2026-12-14 |
+| 115 | `keep.confirm_heading` | Delete your plan? | Futa mpango wako? | natural and the same (komy: "all good") | 2026-12-14 |
+| 116 | `keep.confirm_text` | Your answers and your plan will be removed at once. We keep no copy, so it cannot be brought back. | Majibu yako na mpango wako vitaondolewa mara moja. Hatuhifadhi nakala, kwa hiyo hauwezi kurudishwa. | natural and the same (komy: "all good") | 2026-12-14 |
+| 117 | `keep.confirm_yes` | Yes, delete my plan now | Ndiyo, futa mpango wangu sasa | natural and the same (komy: "all good") | 2026-12-14 |
+| 118 | `keep.confirm_no` | No, keep my plan | Hapana, uache mpango wangu | natural and the same (komy: "all good") | 2026-12-14 |
 
 ## For the one SLICE-010 sitting: inspections still open (komy's own record)
 

@@ -31,3 +31,12 @@ komy's own answers, recorded by the lead as given in the chat. Made-up data only
   not exact sizes" (already planned for SLICE-012). The exact drawing stays the one to build from.
   The restyle changes the approved design (TASK-029's drawing), so it goes to the planning team
   (`/discover`, I-002 change) before any building task; the lead does not approve it on komy's behalf.
+
+## Part 3: owner inspections
+
+- 3a. TASK-031 AC1 (and TASK-029 AC5): komy, as architect, shown the plain summary of the slice's test
+  inventory (23 kept files byte-identical; 7 changed files, each allowed and named with property and
+  covering test; 10 old-drawing tests removed, each with a covering test; no new skip). komy: "agree".
+- 3b. TASK-031 AC7: komy, as data-owner, shown the settings-by-name result (no AI key name or default in
+  any settings module), the 0 outbound connections in 8 Confirm cases, and that all fixtures are made up.
+  komy: "agree".

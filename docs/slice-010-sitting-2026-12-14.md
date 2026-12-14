@@ -64,3 +64,4 @@ Follow-ups from this sitting:
    standing approval.
 2. Drawing look (planning team, `/discover` I-002 change): restyle the exact drawing towards komy's
    example; up to 3 AI pictures as illustrations (SLICE-012). komy approves at the planning gates.
+- 2026-12-14: T-053 (follow-up 1 from the sitting) merged (PR #46, b44fb93): printed boxes proved inside A4 (already fixed by TASK-030), English "their day". Next: follow-up 2, the drawing look, through the planning team.

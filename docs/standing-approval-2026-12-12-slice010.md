@@ -44,3 +44,4 @@ Carried over to handoff v041 by komy on 2026-12-13 ("Yes, carry them over (Recom
 - 2026-12-14: komy allowed one extra fix and review round for TASK-029 ("Yes, one extra round (Recommended)"): the no-source footbath is now drawn at the design's fixed size. TASK-029 passed.
 - Found 2026-12-14: one timing-sensitive test in this slice's own tests (TASK-027's "a later press may succeed", 0.5 s budget) failed once on main's online run and passed on a rerun. To harden in TASK-030 or TASK-031 (no farmer-facing effect).
 - For komy's sitting: the wide 9 m "no eave height" test drawing looks flat and open at one end; check it when inspecting the printed drawings.
+- TASK-030 (T-051) open point decided by the lead, for komy's end list: the "Delete my plan now" button also shows on the help view (a kept test requires the help page to match the plan page); if deleting fails, the farmer sees the busy message and the plan is never reported deleted.

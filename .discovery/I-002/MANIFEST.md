@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: design-review
-Current-owner: architecture-reviewer
+Status: design-approval
+Current-owner: human:komy (architect)
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: design v022 frozen, sha256:cbc38e4939bf788e7c7fb2151c5c15ed648da122966ac1e773957ad4088e6647, applying DEC-044 Option A and Q-193 Ruling B → next: architecture-reviewer
+Latest-handoff: design-021.md: VERDICT PASS on design v022, 0 new findings, F-001 to F-074 closed → next: human:komy (architect)
 
 ## Profile
 Profile: sensitive
@@ -904,3 +904,4 @@ Coverage: handoff v041 sha256:95ece9ccda0bdb992ba6b7f520014e140490991b4b594477e2
 | 2026-12-14T15:07:18Z | options-rework | options-review | human:komy (product-owner) | DEC-043 (drawing look) proposed, sha256:4ce30209ef1d586d1ea22aa361d4d10efe752515aaf2eba8f642edd5450ed368 |
 | 2026-12-14T15:51:57Z | options-review | designing | system-designer | All gate-3 decisions decided: DEC-044 Option A decided by komy 2026-12-14, superseding DEC-043. Gate 4 amends ADR-011 and ADR-022 and the step 2 layout, and shows komy a sample before approval. |
 | 2026-12-14T17:40:53Z | designing | design-review | architecture-reviewer | design v022 frozen, sha256:cbc38e4939bf788e7c7fb2151c5c15ed648da122966ac1e773957ad4088e6647, applying DEC-044 Option A and Q-193 Ruling B |
+| 2026-12-14T17:44:28Z | design-review | design-approval | human:komy (architect) | design-021.md: VERDICT PASS on design v022, 0 new findings, F-001 to F-074 closed |

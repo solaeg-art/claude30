@@ -8,6 +8,28 @@
 > The product owner orders slices; the delivery representative confirms
 > feasibility. This team does not dictate estimates.
 >
+> Candidate v015 (2026-12-15), from delivery v014 (approved by komy
+> 2026-12-15T02:23:46Z, sha256:bc17114e33920785b33cf5e6f66be7b5d003b9d391fc4ead696468a59f6c93d1)
+> against approved design v024. komy reopened Gate 4 on 2026-12-15 for
+> Q-175 "Housekeeping" (MANIFEST.md reopen of 2026-12-15T02:24:46Z, which
+> invalidated design v022, delivery v014 and handoff v042; receipt
+> user-turn:2026-12-15/Yes, reopen for it (Recommended)). Design v024
+> (pass 023, after review design-022 F-075) puts the restore runbook
+> `docs/runbooks/restore.md` on I-002's shared-files list with the
+> planner's restore steps, their place and their order (design v024
+> "Deployment", "Order of edits to shared files", "Rollback", ADR-018).
+> What changes from v014, and nothing else:
+> 1. The parent design is v024 (see "Inputs").
+> 2. SLICE-011's restore-steps dependency is met: the row in "Dependencies
+>    and decoupling" now states the design's place, order and proof, and
+>    the sentences that said the addition was still to come (SLICE-011
+>    "Includes", "Packet-watch", "Dependencies", "Now", "For the lead") say
+>    it is in design v024. Because v024's ADR-018 now governs the runbook
+>    block SLICE-011 writes, SLICE-011 links ADR-018 instead of recording
+>    it not applicable.
+> No other slice, link or order changes: SLICE-011 stays Now, then
+> SLICE-012; TASK-032 stays its own non-blocking hosted step.
+>
 > Candidate v014 (2026-12-15), from delivery v013 (approved by komy
 > 2026-12-14T17:53:28Z) against the same approved design v022. komy
 > reopened Gate 5 on 2026-12-15 (MANIFEST.md reopen of
@@ -127,10 +149,20 @@
 > Inputs: approved requirements v029
 > (sha256:8eea7fa145243e8878a57036c83ae48b3603c72113fb0eb796d5694b79ce664f,
 > approved by komy as product owner 2026-12-12T18:49:09Z), approved design
-> v022 (sha256:cbc38e4939bf788e7c7fb2151c5c15ed648da122966ac1e773957ad4088e6647,
+> v024 (sha256:aa9753fd4958c568e124a30ea081d810c64970777dddd0086a724ca3c01b794a,
 > approved by komy as architect, data-owner and risk-owner
-> 2026-12-14T17:46:32Z, receipt user-turn:2026-12-14/Approve (Recommended);
-> review design-021 PASS). Design v022 is v020 with passes 021 and 022:
+> 2026-12-15T02:32:20Z, receipt user-turn:2026-12-15/Approve (Recommended);
+> review design-023 PASS; risks unchanged from v022 and their acceptances
+> stand). Design v024 is v022 with pass 023 only: the restore runbook on
+> the shared-files list with the planner's restore steps as one block
+> after runbook step 4 and before step 5, its first line turning the
+> planner switch off or confirming it off (Q-175, design-022 F-075;
+> ADR-018, "Deployment", "Order of edits to shared files", "Rollback"),
+> and komy's confirmation of readings 59 (b), 59 (d) and 64 (a) to (f)
+> recorded in "Notes for the lead"; everything else is v022 word for word,
+> so this map's other design references hold unchanged. (Design v022,
+> approved by komy 2026-12-14T17:46:32Z, review design-021 PASS, was the
+> parent of v013 and v014.) Design v022 is v020 with passes 021 and 022:
 > DEC-044 Option A (the exact drawing restyled bigger and bolder, the
 > first AI picture shown big above it with a bold band, per-type feeders,
 > drinkers and birds in the picture instructions) and Q-193 Ruling B (no
@@ -490,10 +522,13 @@ Before SLICE-011's packet (Gate 6), as v013 already placed them (nothing
 here is new):
 - the small Gate 4 addition of the restore runbook to the shared-files
   list (Q-175 "Housekeeping": "small design addition for the restore
-  guide before the SLICE-011 packet"); design v022 "Order of edits to
-  shared files" does not list it yet;
+  guide before the SLICE-011 packet"): met in v015, design v024 "Order of
+  edits to shared files" lists `docs/runbooks/restore.md` and "Rollback"
+  states the block's place, order and proof;
 - komy confirms design v017 "Notes for the lead" readings 59 (b) and
-  59 (d) (SLICE-011 "Packet-watch");
+  59 (d) (SLICE-011 "Packet-watch"): met in v015, komy confirmed both on
+  2026-12-15 (Q-196, receipt user-turn:2026-12-15/Confirm both
+  (Recommended)), recorded in design v024 "Notes for the lead";
 - SPIKE-011 needs komy's Anthropic organization and a spike key on a
   spike copy, set up just before it is needed (Q-175 "Accounts"); until
   its result, the design's estimated most-costs are used.
@@ -555,7 +590,7 @@ confirms feasibility.
 | SLICE-010 hosted step (TASK-032, its own small step from v014) | I-001's 8-day test ended with that end recorded, and komy at the console (the restyle merged and komy's reading recorded: met 2026-12-15) | The sitting record says the copy is not to be changed after TASK-024's sitting while I-001's new test runs; komy's 2026-12-15 choice moved TASK-032 into its own step | Nothing else waits for it: SLICE-011 runs beside it. At the sitting the hosted copy is updated from main as it then stands; any SLICE-011 merges by then are assessed through `pex.sh check-drift I-002` before the sitting, never absorbed silently (see "The hosted step: TASK-032") |
 | SLICE-011 | SLICE-010's drawing work: the restyle merged to main (not SLICE-010's hosted sitting) | The 7-day release keeps set-asides at the first Confirm press, and the late confirmer is checked at that press; the Confirm and step 2 it guards are on main since pull requests 41 to 45 | Met: pull request 47 merged 2026-12-15; komy made SLICE-011 Now at the 2026-12-15 Gate 5 return, with TASK-032 as its own step. The step 1 holds and set-asides could have shipped with SLICE-009; kept in order to build the ledger once against the real Confirm |
 | SLICE-011 money settings | SPIKE-011 (real step 2 time and cost; komy's Anthropic organization and a spike key on a spike copy) | Most-costs, the backstop and the time budget | Build and verify with the design's estimated most-costs; real figures enter through the re-sizing step (flow 17) by SLICE-015 at the latest |
-| SLICE-011 restore steps | The restore runbook is not in design v017's list of shared files, and I-001 also changes the restore procedure | Design "Rollback" adds the planner's steps to it | v007 question 4, answered (a) in Q-175: a small Gate 4 reopen adds the runbook to the shared-files list before SLICE-011's packet; the packet never applies the ordering rule to it by its own reading |
+| SLICE-011 restore steps | The restore runbook `docs/runbooks/restore.md` on I-002's shared-files list with the planner's restore steps, their place and their order (design v024 "Deployment", "Order of edits to shared files", "Rollback", ADR-018); I-001 also changes the runbook (its reader hold and re-application steps, I-001 ADR-012) | Design "Rollback" steps (1) to (7) go into the runbook as I-002's own lines, and the order of the two initiatives' edits must be stated by the design, not read from ADR-015 by a packet | Met in design v024 (Q-175 answered (a), Gate 4 reopen of 2026-12-15, design-022 F-075 closed): one block of added lines only, inside the "## Restore" list after step 4 and directly before step 5 ("start the worker, then the web process"), no step renumbered and no existing or I-001 line removed, changed or moved; its first line turns the planner switch off or confirms it off, and planner steps (2) to (7) run after step 5 with the planner closed. If I-001's lines are at that point at the packet's Base-sha the block comes after them; otherwise whichever initiative merges second keeps the other's lines, the block staying before step 5's line. Proof, as "Rollback" states it: `git diff <Base-sha>` of the file shows added lines only, all in that one block, placed and first-lined as above. The packet takes all of this from the design and the Base-sha, never from its own reading of ADR-015 |
 | SLICE-015 VER-039 run | The check, its allow-list, the AI instructions and the slot list being those of the launch release; a closed test copy; komy's Anthropic organization and a separate test workspace and key | DEC-042 Option A and design v017 "Deployment" Keys, "Rollout" step 6 | None: the run measures the launch release, so it comes last before launch, and again after any later pre-launch change to those parts. The closed copy follows the spike-copy pattern SPIKE-011 first uses |
 | SLICE-012 | SLICE-011 | The picture pot is checked under the same month-row lock as the Claude pot, with the same 7-day clock | None: one lock by design (design v022 "Changes in pass 021": SLICE-012 cannot skip SLICE-011) |
 | SLICE-012 big first picture and bold band | SLICE-010's restyled drawing on main | Picture 1 sits directly above the exact drawing, and the band line points the farmer to "the measured drawing below" (ADR-020 (5), ADR-023 (1)) | Met: the restyle merged 2026-12-15 (pull request 47); on test copies the stand-in picture fills picture 1's place (FR-026) |
@@ -594,14 +629,14 @@ Not-applicable: NFR-004 - links and tokens are made as in SLICE-002, unchanged, 
 
 ## SLICE-011 - komy's Claude month never passes KES 25,000, and every confirmed farmer's step 2 stays paid for
 Owning-gate: 5
-Links: OUTCOME-001, BR-006, FR-008, NFR-005, CON-001, CON-002, CON-006, RISK-006, RISK-014, RISK-207, RISK-209, RISK-211, RISK-213, ADR-002, ADR-006, ADR-007, ADR-014, ADR-015, ADR-023
+Links: OUTCOME-001, BR-006, FR-008, NFR-005, CON-001, CON-002, CON-006, RISK-006, RISK-014, RISK-207, RISK-209, RISK-211, RISK-213, ADR-002, ADR-006, ADR-007, ADR-014, ADR-015, ADR-018, ADR-023
 Horizon: now
 Order: 11
 Actor-outcome: komy sets the exchange rate on their planner page and sees the month's recorded Claude cost, the open holds and set-asides split into unconfirmed (with the next release time), kept and held, and a warning when the pot paused new plans on 3 or more of the last 7 days; before Claude is asked for a new step 1 the planner keeps back the most that step 1 and its step 2 could cost, so recorded cost plus everything kept back never passes KES 25,000; new step 1s get the shared pause message when the next would not fit; a farmer who confirms within 7 days of his first step 1 always gets step 2; money kept back for a farmer who has not confirmed is freed 7 days after his start, whatever he visits; a late confirmer gets step 2 only if there is room at his press, otherwise the late-confirmer message and he may press again; a stopped or failed request gives back what it should; a rate change re-values every open amount at once; a money-settings change re-sizes untouched set-asides or waits; after a platform restore the planner stays closed until komy's guided corrective steps are done.
-Includes: SPIKE-011 first (needs komy's Anthropic organization and a spike key on a spike copy). The one ledger under random references (DEC-017, ADR-007), the locked step's order (0) to (4), release times on entries, kept at the first Confirm let through, late Claude check at each press, settle and release, hourly money tidy-up, re-sizing step (flow 17), daily alert while no rate is set, monthly summary; restore runbook steps (design "Rollback") rehearsed on a test copy, subject to question 4. Verification: VER-008, VER-206, VER-207 (Claude pot and double tap), VER-210, VER-220 (Claude pot cases (1) to (3) and (5)), VER-013. Rollout and rollback: as SLICE-009; a platform backup before the migrations.
-Packet-watch: design v017 "Notes for the lead" readings 59 (b) and 59 (d) (a late confirmer may press again, one shared pause message) are confirmed by komy before this slice's packet. The restore runbook is shared with I-001 (RISK-207): its planner steps go in only after the Gate 4 addition komy chose in Q-175, under ADR-015's ordering rule if that rule is extended to it. From v014: this slice's merges to main leave the hosted test copy unchanged; while TASK-032 waits for I-001, they move main past 6e2c3a8, which TASK-032's sitting assesses before it updates the hosted copy from main (see "Done", "The hosted step: TASK-032"). Any hosted step of this slice follows whatever I-001 window is then open, as for every later slice.
-Dependencies: SLICE-010's drawing work, that is the restyle merged to main (DEC-044 Option A: straight after it, not after SLICE-010's hosted sitting TASK-032; met: pull request 47, 2026-12-15, main 6e2c3a8); SPIKE-011 for real money settings (estimates until then); the small Gate 4 addition of the restore runbook to the shared-files list (Q-175)
-Not-applicable: RISK-203 - no new waiting request is added; RISK-204 - the per-address limit is SLICE-013; RISK-212 - remakes are SLICE-014; RISK-223 - the base's planner tests named for removal are removed in SLICE-009, and this slice removes none; RISK-226 - money kept for presses made during a harm pause is SLICE-014; ADR-001 - the money step reads no visitor identity, and the module boundary is unchanged; ADR-004 - the text check is unchanged by money; ADR-005 - no new public address and no new token handling, the late check runs on the Confirm address built in SLICE-010; ADR-010 - the inventory exception is SLICE-012; ADR-012 - the pause press and held-result money rules are SLICE-014; ADR-013 - the overall daily count inside the locked step is SLICE-013; ADR-018 - the base's planner tests named for removal are removed in SLICE-009, and this slice removes none; ADR-019 - the picture pot is SLICE-012, built under this slice's lock
+Includes: SPIKE-011 first (needs komy's Anthropic organization and a spike key on a spike copy). The one ledger under random references (DEC-017, ADR-007), the locked step's order (0) to (4), release times on entries, kept at the first Confirm let through, late Claude check at each press, settle and release, hourly money tidy-up, re-sizing step (flow 17), daily alert while no rate is set, monthly summary; restore runbook steps (design v024 "Rollback") written into `docs/runbooks/restore.md` as the one added block the design places, and rehearsed on a test copy. Verification: VER-008, VER-206, VER-207 (Claude pot and double tap), VER-210, VER-220 (Claude pot cases (1) to (3) and (5)), VER-013. Rollout and rollback: as SLICE-009; a platform backup before the migrations.
+Packet-watch: design v017 "Notes for the lead" readings 59 (b) and 59 (d) (a late confirmer may press again, one shared pause message) are confirmed by komy before this slice's packet. The restore runbook is shared with I-001 (RISK-207): its planner steps go in exactly as design v024 "Rollback" and "Order of edits to shared files" place and order them (ADR-018, Q-175), with that proof, never by the packet's own reading of ADR-015 (see "Dependencies and decoupling", SLICE-011 restore steps). From v014: this slice's merges to main leave the hosted test copy unchanged; while TASK-032 waits for I-001, they move main past 6e2c3a8, which TASK-032's sitting assesses before it updates the hosted copy from main (see "Done", "The hosted step: TASK-032"). Any hosted step of this slice follows whatever I-001 window is then open, as for every later slice.
+Dependencies: SLICE-010's drawing work, that is the restyle merged to main (DEC-044 Option A: straight after it, not after SLICE-010's hosted sitting TASK-032; met: pull request 47, 2026-12-15, main 6e2c3a8); SPIKE-011 for real money settings (estimates until then); the small Gate 4 addition of the restore runbook to the shared-files list (Q-175; met: design v024)
+Not-applicable: RISK-203 - no new waiting request is added; RISK-204 - the per-address limit is SLICE-013; RISK-212 - remakes are SLICE-014; RISK-223 - the base's planner tests named for removal are removed in SLICE-009, and this slice removes none; RISK-226 - money kept for presses made during a harm pause is SLICE-014; ADR-001 - the money step reads no visitor identity, and the module boundary is unchanged; ADR-004 - the text check is unchanged by money; ADR-005 - no new public address and no new token handling, the late check runs on the Confirm address built in SLICE-010; ADR-010 - the inventory exception is SLICE-012; ADR-012 - the pause press and held-result money rules are SLICE-014; ADR-013 - the overall daily count inside the locked step is SLICE-013; ADR-019 - the picture pot is SLICE-012, built under this slice's lock
 
 ## SLICE-012 - A farmer gets up to 3 AI pictures with step 2, the first big above our drawing under a bold band, with no house size sent, within the picture budget, only while the status record allows
 Owning-gate: 5
@@ -803,10 +838,11 @@ the record, with komy's answers.
    - (b) Leave it to the builder's reading of the design.
 
 For the lead, not questions for this map:
-- **Before SLICE-011's packet (v014).** The small Gate 4 addition of the
-  restore runbook (Q-175) is not yet in design v022's "Order of edits to
-  shared files"; with readings 59 (b) and 59 (d) and SPIKE-011's account
-  set-up it comes before Gate 6 (see "Now"). TASK-032's task detail at
+- **Before SLICE-011's packet (v015).** The small Gate 4 addition of the
+  restore runbook (Q-175) is in design v024's "Order of edits to shared
+  files" and "Rollback" (met); readings 59 (b) and 59 (d) are confirmed
+  (Q-196, 2026-12-15, met); SPIKE-011's account set-up still comes before
+  Gate 6 as v014 placed it (see "Now"). TASK-032's task detail at
   Gate 6: carried with its id as a separate, non-blocking step in
   SLICE-011's packet, or its own small packet when I-001's end is
   recorded (see "The hosted step: TASK-032").
@@ -818,6 +854,12 @@ For the lead, not questions for this map:
   to TASK-031 with one reading before TASK-032. The restyle's approval,
   merge and the reading of the three new lines need komy's own steps or a
   new standing approval from them.
+- **Trace (v015, 2026-12-15).** `pex.sh trace I-002 --stage delivery`
+  reports only the same 10 known problems in superseded decision records
+  and none in this map. `verify-handoff.sh` was again refused to the
+  slicer by the guard; the delivery gate's own check on the frozen bundle,
+  run by `pex.sh`, covers it. The 07 draft is still handoff v042's packet
+  and is rewritten at Gate 6 after komy approves this map.
 - **Trace (v014, 2026-12-15).** `pex.sh trace I-002 --stage delivery`
   reports only the same 10 known problems in superseded decision records
   and none in this map. `verify-handoff.sh` was again refused to the
@@ -868,7 +910,17 @@ For the lead, not questions for this map:
   `pex.sh`, covers it.
 
 ## Readiness
-**v014.** The slices, their links and the Next and Later order are v013's.
+**v015.** v014 against design v024. The slices, the Now, Next and Later
+order, TASK-032's own non-blocking hosted step and every link are v014's,
+except that SLICE-011 now links ADR-018 (v024's ADR-018 governs the
+runbook block SLICE-011 writes) instead of recording it not applicable.
+SLICE-011's restore-steps dependency is met by design v024 and states the
+design's place, order and proof for the runbook block. One Now slice,
+SLICE-011 (WIP limit 1), followed by SLICE-012. No slice reopens a
+requirement, decision or design choice. Ready to freeze for komy's
+approval as product owner and delivery representative.
+
+**v014, kept for the record.** The slices, their links and the Next and Later order are v013's.
 SLICE-010's building work is recorded as complete (TASK-034, pull request
 47, main 6e2c3a8) and its record reads `Horizon: later`; TASK-032 is its
 own small step after the recorded end of I-001's 8-day test, not blocking

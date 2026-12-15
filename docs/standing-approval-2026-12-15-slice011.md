@@ -1,0 +1,23 @@
+# komy's standing approval for SLICE-011 (TASK-035 to TASK-040), 2026-12-15
+
+Recorded by the lead from komy's own answers in chat on 2026-12-15, when komy authorised handoff v044
+("Authorize v044 (Recommended)").
+
+1. **Approvals and merges.** For TASK-035 to TASK-040 the lead may approve each task spec and merge each task
+   after the independent reviewer, the tester and CI at the task head all pass ("Yes, same as before
+   (Recommended)"). The lead records each step as "approved under komy's standing approval of 2026-12-15 for
+   SLICE-011".
+2. **Not covered (asked each time):** anything outside the packet; setting up komy's Anthropic trial key for
+   SPIKE-011 (set up just before it is needed, Q-175 "Accounts"); any risk acceptance; any owner inspection the
+   packet names.
+3. **Test-change allowance (sponsor):** the added made-up exchange-rate lines in tests/conftest.py only ("Allow
+   (Recommended)").
+4. **Merge hold:** TASK-040 (the restore runbook block) merges only after the I-001 lead has recorded the end of
+   I-001's 8-day test (Q-175 "Join after day 8"). So SLICE-011 cannot finish, and SLICE-012 cannot start, before then.
+5. **Risks:** RISK-207 accepted by komy ("Accept (Recommended)"); the other residual risks as already accepted.
+
+## End-of-step list (filled as work goes on)
+
+- readiness-038 F-111: the "held until resume" split and the harm-pause parts of VER-008's fixture are carried to
+  SLICE-014's packet.
+- readiness-038 F-110: RISK-207's wording should name docs/runbooks/restore.md at the next design reopen.

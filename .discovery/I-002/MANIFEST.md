@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: slicing
-Current-owner: delivery-slicer
+Status: design-rework
+Current-owner: system-designer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: delivery v014 approved by komy (product-owner,delivery-rep) against sha256:bc17114e33920785b33cf5e6f66be7b5d003b9d391fc4ead696468a59f6c93d1; draft the Now-slice handoff packet → next: delivery-slicer
+Latest-handoff: gate 4 reopened by komy: Q-175 Housekeeping, answered by komy on 2026-12-11: a small design addition adds the restore runbook to the shared-files list before SLICE-011's packet. komy agreed to reopen for it now.; invalidated: design/v022 delivery/v014 handoff/v042 → next: system-designer
 
 ## Profile
 Profile: sensitive
@@ -163,10 +163,10 @@ Current-handoff: v042
 | delivery/v012 | delivery | v012 | sha256:70770f846f8030196c7858b9673f33e18e6d7a2f876514e32f7b6663cbd4b317 | invalidated |
 | handoff/v041 | handoff | v041 | sha256:95ece9ccda0bdb992ba6b7f520014e140490991b4b594477e21c6798240db6e8 | invalidated |
 | design/v021 | design | v021 | sha256:ee1b7c41144ec1b01b9c2343cbc93eeee5964abe3dee327496e9ff28fe9dcd81 | withdrawn |
-| design/v022 | design | v022 | sha256:cbc38e4939bf788e7c7fb2151c5c15ed648da122966ac1e773957ad4088e6647 | approved |
+| design/v022 | design | v022 | sha256:cbc38e4939bf788e7c7fb2151c5c15ed648da122966ac1e773957ad4088e6647 | invalidated |
 | delivery/v013 | delivery | v013 | sha256:e8b3b0fe6c1ab1e498b21cea976841c10206b3f939d58fa79dd01cd057da9f09 | invalidated |
 | handoff/v042 | handoff | v042 | sha256:c201196349aaf5655251d5e9dea4bdf3798580149be77f7ea678fcf256bcc017 | invalidated |
-| delivery/v014 | delivery | v014 | sha256:bc17114e33920785b33cf5e6f66be7b5d003b9d391fc4ead696468a59f6c93d1 | approved |
+| delivery/v014 | delivery | v014 | sha256:bc17114e33920785b33cf5e6f66be7b5d003b9d391fc4ead696468a59f6c93d1 | invalidated |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -422,6 +422,8 @@ Current-handoff: v042
 | Q-192 | blocking | 4 | F-073: when a house part size has no source, does the house view show no 3D view and a parts list with the no-figure line, or draw the part plainly labelled no reliable figure and not to scale? | product-owner | lead | before design freeze | answered | Draw it, mark it not to scale. The missing part is drawn plainly and labelled no reliable figure, not to scale | komy; user-turn:2026-12-13/Draw it, mark it not to scale |
 | Q-193 | blocking | 4 | DEC-044 Option A: a big per-plan AI picture shows the farmer's real length and width and evenly spaced posts and rafters, so a fundi could read a post spacing from it. Is BR-003 met by the illustration-only line and bold band, or must the picture carry no sizes or bays? Risk-owner ruling needed before design approval. | risk-owner | lead | before design approval | answered | No sizes, no post rows (Recommended): Ruling B, the picture never shows sizes or numbers and timber only at the corners, door and roof edges, with the band line Picture only: not your size or number of birds. Build from the measured drawing below. | komy; user-turn:2026-12-14/No sizes, no post rows (Recommended) |
 | Q-194 | non-blocking | 2 | FR-024's Example says the picture request holds the sizes. Under Q-193 Ruling B no house size is sent. Correct that phrase at the next requirements reopen. | data-owner | lead | next requirements reopen | open | — | none |
+| Q-195 | non-blocking | 6 | Analyst readings 64 (a) to (f) on the withdrawn Confirm (Q-174) for komy to confirm, as written in design v022 04-system-design.md. | product-owner | lead | before the SLICE-011 packet | answered | Confirm all six (Recommended) | komy; user-turn:2026-12-15/Confirm all six (Recommended) |
+| Q-196 | non-blocking | 6 | Analyst readings 59 (b) and 59 (d) of requirements v026 for komy to confirm. 59 (b): a late confirmer may press again, each press a new check with its own message. 59 (d): one shared pause message with no end date. | product-owner | lead | before the SLICE-011 packet | answered | Confirm both (Recommended) | komy; user-turn:2026-12-15/Confirm both (Recommended) |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |
@@ -564,6 +566,7 @@ Coverage: delivery v014 sha256:bc17114e33920785b33cf5e6f66be7b5d003b9d391fc4ead6
 | 2026-12-13T00:13:30Z | 4 | ADR-011,ADR-024,SLICE-010 | design/v017 delivery/v011 handoff/v040 | TASK-025 S9: house heights and door and footbath sizes are not stored engine outputs at 4aedfda. komy chose to add them to the made-up house table and store them, so design, delivery and the SLICE-010 packet are updated | komy | user-turn:2026-12-13/Add them to the tables properly |
 | 2026-12-14T15:03:48Z | 3 | DEC-024,ADR-011,SLICE-012,TASK-032 | design/v020 delivery/v012 handoff/v041 | SLICE-010 sitting 2026-12-14: komy accepted the exact drawing's details but found its look not appealing and chose Both, a restyle of our exact labelled drawing towards komy's AI example with colour, shading, iron-sheet roof, mesh, block wall, tank and feed bags, staying exact and the one to build from, plus up to 3 AI pictures marked picture only, not exact sizes. FR-022 already asks for an appealing labelled view, but ADR-011 records the look as plainer than an AI picture, so the drawing-style direction reopens. komy chose to reopen now, and TASK-032 moves to the new packet. | komy | user-turn:2026-12-14/Reopen now (Recommended) |
 | 2026-12-15T02:19:11Z | 5 | SLICE-010,SLICE-011,TASK-032 | delivery/v013 handoff/v042 | TASK-034 merged on 2026-12-15 and SLICE-010 holds only TASK-032, which waits for the end of I-001's 8-day test. komy chose to start the picture budget now, so TASK-032 moves into its own small step and SLICE-011 becomes the Now slice. | komy | user-turn:2026-12-15/Start the picture budget now |
+| 2026-12-15T02:24:46Z | 4 | ADR-018,SLICE-011 | design/v022 delivery/v014 handoff/v042 | Q-175 Housekeeping, answered by komy on 2026-12-11: a small design addition adds the restore runbook to the shared-files list before SLICE-011's packet. komy agreed to reopen for it now. | komy | user-turn:2026-12-15/Yes, reopen for it (Recommended) |
 
 ## Execution handoff receipts
 | When | Key | Hash | Event | Detail |
@@ -925,3 +928,4 @@ Coverage: delivery v014 sha256:bc17114e33920785b33cf5e6f66be7b5d003b9d391fc4ead6
 | 2026-12-15T02:19:11Z | ready-with-accepted-risks | slicing | delivery-slicer | gate 5 reopened by komy: TASK-034 merged on 2026-12-15 and SLICE-010 holds only TASK-032, which waits for the end of I-001's 8-day test. komy chose to start the picture budget now, so TASK-032 moves into its own small step and SLICE-011 becomes the Now slice.; invalidated: delivery/v013 handoff/v042 |
 | 2026-12-15T02:23:24Z | slicing | delivery-approval | human:komy (product-owner) | delivery v014 frozen: TASK-034 delivered, TASK-032 its own non-blocking hosted step, SLICE-011 Now then SLICE-012 |
 | 2026-12-15T02:23:46Z | delivery-approval | slicing | delivery-slicer | delivery v014 approved by komy (product-owner,delivery-rep) against sha256:bc17114e33920785b33cf5e6f66be7b5d003b9d391fc4ead696468a59f6c93d1; draft the Now-slice handoff packet |
+| 2026-12-15T02:24:46Z | slicing | design-rework | system-designer | gate 4 reopened by komy: Q-175 Housekeeping, answered by komy on 2026-12-11: a small design addition adds the restore runbook to the shared-files list before SLICE-011's packet. komy agreed to reopen for it now.; invalidated: design/v022 delivery/v014 handoff/v042 |

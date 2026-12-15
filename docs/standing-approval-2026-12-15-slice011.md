@@ -32,3 +32,4 @@ Recorded by the lead from komy's own answers in chat on 2026-12-15, when komy au
 - 2026-12-15: komy read TASK-037's Swahili line message_late: "All good". TASK-037 review pass 2 finding A routed to TASK-038: after a failed settle the pot over-reserves one step 2 most-cost (safe side) until the tidy-up repairs it.
 - 2026-12-15: TASK-037 merged (PR #49).
 - 2026-12-15: komy (risk owner, sponsor) chose "Fix it (Recommended)" for TASK-038: a step 1 settle failure keeps the hold open until the tidy-up records it; allowed changing only the hold and set-aside state assertions in tests/test_planner_task036.py tests at lines 726 and 743.
+- TASK-038 review: the hourly run record (ClaudeTidyRun) is never pruned; for the next design reopen.

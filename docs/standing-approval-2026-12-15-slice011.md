@@ -26,3 +26,4 @@ Recorded by the lead from komy's own answers in chat on 2026-12-15, when komy au
 - 2026-12-15: komy read TASK-036's Swahili pause line (message_pause) beside its English line: "All good".
 - TASK-036 review pass 2 finding 3: the exchange-rate table's key is a counter, not a random reference (links to no plan); noted for komy as risk owner (RISK-211 reading).
 - 2026-12-15: TASK-036 merged (PR #48, 077ba04).
+- 2026-12-15: komy, as architect, allowed a design gap fix for TASK-037: the plan row stores the random reference of its own set-aside ("Allow (Recommended)"); add to ADR-007 (6) at the next design reopen.

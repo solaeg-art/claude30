@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: slicing
-Current-owner: delivery-slicer
+Status: delivery-approval
+Current-owner: human:komy (product-owner)
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: gate 5 reopened by komy: TASK-034 merged on 2026-12-15 and SLICE-010 holds only TASK-032, which waits for the end of I-001's 8-day test. komy chose to start the picture budget now, so TASK-032 moves into its own small step and SLICE-011 becomes the Now slice.; invalidated: delivery/v013 handoff/v042 → next: delivery-slicer
+Latest-handoff: delivery v014 frozen: TASK-034 delivered, TASK-032 its own non-blocking hosted step, SLICE-011 Now then SLICE-012 → next: human:komy (product-owner)
 
 ## Profile
 Profile: sensitive
@@ -166,6 +166,7 @@ Current-handoff: v042
 | design/v022 | design | v022 | sha256:cbc38e4939bf788e7c7fb2151c5c15ed648da122966ac1e773957ad4088e6647 | approved |
 | delivery/v013 | delivery | v013 | sha256:e8b3b0fe6c1ab1e498b21cea976841c10206b3f939d58fa79dd01cd057da9f09 | invalidated |
 | handoff/v042 | handoff | v042 | sha256:c201196349aaf5655251d5e9dea4bdf3798580149be77f7ea678fcf256bcc017 | invalidated |
+| delivery/v014 | delivery | v014 | sha256:bc17114e33920785b33cf5e6f66be7b5d003b9d391fc4ead696468a59f6c93d1 | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -921,3 +922,4 @@ Coverage: handoff v042 sha256:c201196349aaf5655251d5e9dea4bdf3798580149be77f7ea6
 | 2026-12-14T18:05:55Z | readiness-review | handoff-approval | human:komy (product-owner) | readiness-037.md: READY WITH ACCEPTED RISKS on handoff v042, 0 new findings, F-001 to F-109 closed |
 | 2026-12-14T18:06:28Z | handoff-approval | ready-with-accepted-risks | lead | handoff v042 approved by komy (product-owner,sponsor,risk-owner) against sha256:c201196349aaf5655251d5e9dea4bdf3798580149be77f7ea678fcf256bcc017 |
 | 2026-12-15T02:19:11Z | ready-with-accepted-risks | slicing | delivery-slicer | gate 5 reopened by komy: TASK-034 merged on 2026-12-15 and SLICE-010 holds only TASK-032, which waits for the end of I-001's 8-day test. komy chose to start the picture budget now, so TASK-032 moves into its own small step and SLICE-011 becomes the Now slice.; invalidated: delivery/v013 handoff/v042 |
+| 2026-12-15T02:23:24Z | slicing | delivery-approval | human:komy (product-owner) | delivery v014 frozen: TASK-034 delivered, TASK-032 its own non-blocking hosted step, SLICE-011 Now then SLICE-012 |

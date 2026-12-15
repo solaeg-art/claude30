@@ -8,6 +8,35 @@
 > The product owner orders slices; the delivery representative confirms
 > feasibility. This team does not dictate estimates.
 >
+> Candidate v014 (2026-12-15), from delivery v013 (approved by komy
+> 2026-12-14T17:53:28Z) against the same approved design v022. komy
+> reopened Gate 5 on 2026-12-15 (MANIFEST.md reopen of
+> 2026-12-15T02:19:11Z, which invalidated delivery v013 and handoff v042;
+> receipt user-turn:2026-12-15/Start the picture budget now). What changes
+> from v013, and nothing else:
+> 1. TASK-034, the drawing restyle, is recorded as delivered: pull request
+>    47 (record T-054), merged 2026-12-15T02:04:46Z; main is now
+>    6e2c3a806a7227d79af5c8a7b640e1758f9d2e30 in solaeg-art/kenya-poultry.
+>    komy confirmed the look ("Yes, that's the look") and read the three
+>    new lines ("All good") on 2026-12-15 before the merge. SLICE-010's
+>    building work is complete (see "Done").
+> 2. TASK-032, the one guided hosted sitting, moves into its own small
+>    step (see "Done", "The hosted step: TASK-032"). It runs only after
+>    I-001's 8-day test has ended and that end is recorded, with komy at
+>    the console; the hosted test copy stays unchanged until then. It does
+>    not block the Now slice, and the Now slice does not block it. At the
+>    sitting the hosted copy is updated from main as main then stands,
+>    which may by then hold SLICE-011's merges; that step says how this
+>    meets the drift check.
+> 3. SLICE-011 is the Now slice, followed by SLICE-012 as in v013.
+>    SLICE-011 is the money lock and the Claude month (KES 25,000); the
+>    picture budget itself (KES 10,000) is SLICE-012's, built under that
+>    same lock straight after, so komy's "Start the picture budget now"
+>    starts with SLICE-011.
+> No slice's links and no other order change. SLICE-010 keeps its record,
+> now `Horizon: later` with its building work delivered, because only its
+> hosted step remains.
+>
 > Candidate v013 (2026-12-14), re-sliced from delivery v012 (approved by
 > komy 2026-12-13T06:39:04Z) against approved design v022 (DEC-044 Option
 > A, Q-193 Ruling B; design v022 "Changes in pass 021" and "Changes in
@@ -135,9 +164,9 @@
 > "Questions for komy"). WIP limit: 1 Now slice (`pex.config`
 > `wip_active_slices=1`). Execution repository: solaeg-art/kenya-poultry,
 > read-only clone `/home/user/nakuru-poultry-platform`, main at
-> b44fb933731109dcdc0d7244db2e25c181125bea; MANIFEST.md "Base-sha" is still
-> handoff v041's 4aedfda162c7060d8fceaf153cb6adaf61380595 until Gate 6 (see
-> "Repository").
+> 6e2c3a806a7227d79af5c8a7b640e1758f9d2e30 (v014); MANIFEST.md "Base-sha"
+> is still handoff v042's b44fb933731109dcdc0d7244db2e25c181125bea until
+> Gate 6 (see "Repository").
 >
 > Standing rules that bind every slice:
 > - **Made-up data only** on every copy we build or test, and test copies
@@ -167,7 +196,9 @@
 >   komy answered Q-178 (2026-12-12, "Yes, as each task passes"): its
 >   tasks join main as each passes; the hosted copy changes only in a
 >   guided sitting, and SLICE-010's sitting (TASK-032) runs only after
->   I-001's 8-day test has ended and that end is recorded.
+>   I-001's 8-day test has ended and that end is recorded. From v014 that
+>   sitting is its own small step; any SLICE-011 merge to main before it
+>   leaves the hosted copy unchanged.
 > - **komy approves each step.** komy is non-technical and holds every
 >   capacity. Every production step is theirs, from their tablet, guided
 >   (design "Operational ownership", Q-082); every hosted test-copy step is
@@ -246,6 +277,27 @@ its slice is finished):
   items, and the one item found at the sitting, touch a later slice they
   are placed under "SLICE-009 carry-overs" below.
 
+**SLICE-010 (order 10), step 2 and our exact drawing, building work
+complete 2026-12-15** under handoffs v041 and v042 (v042 approved by komy
+2026-12-14T18:06:27Z; invalidated by the 2026-12-15 reopen only because
+the slice's building work is finished). Its record below keeps its links
+and reads `Horizon: later`; only its hosted step remains:
+- **Merged.** TASK-033 and TASK-025 to TASK-031 as pull requests 38 to 45
+  (records T-045 to T-052, handoff v041); T-053 as pull request 46
+  (owner-approved print and wording fix, outside v041); TASK-034, the
+  drawing restyle, as pull request 47 (record T-054, handoff v042), merged
+  2026-12-15T02:04:46Z. Main is
+  6e2c3a806a7227d79af5c8a7b640e1758f9d2e30: the merge of pull request 47
+  onto b44fb93, nothing else (see "Repository"). Evidence
+  `docs/evidence/TASK-034-evidence.md` in the execution repository.
+- **komy's readings.** On 2026-12-15, before the merge, komy confirmed the
+  restyled look ("Yes, that's the look") and read the three new lines
+  `drawing.textures_material_only`, `drawing.symbol_not_to_scale` and
+  `picture.band_not_your_size` ("All good"), recorded by the lead in T-054
+  (AC6). The lines stay made up and unapproved on test copies until the
+  launch wording work (SLICE-015).
+- **Still to do:** TASK-032 only, the hosted step below.
+
 ### SLICE-009 carry-overs
 Each item is from the end list of `docs/standing-approval-2026-12-12.md`
 (confirmed by komy on 2026-12-12) or from the sitting record. "Placed"
@@ -265,14 +317,56 @@ decision or design choice.
 | TASK-023 step 1 timing (NFR-002) includes cut-plan submits; 43 unused wording lines removed; the removed launch-check list for LP-P1 and LP-P2; a helper file of removed tests deleted; the TASK-020 third review round | none | Recorded and confirmed; no later slice action |
 | The standing approval of 2026-12-12 covered TASK-020 to TASK-023 only | For the lead | SLICE-010's approvals, merges and wording reading need komy's own steps or a new standing approval |
 
-## Now
+### The hosted step: TASK-032 (SLICE-010's own small step, from v014)
+komy chose on 2026-12-15 to start the picture budget now rather than wait
+for this sitting (MANIFEST.md reopen of 2026-12-15T02:19:11Z). So TASK-032
+keeps its id and its link to SLICE-010, and stands as its own small step
+beside the Now slice. It is a guided sitting, not building work.
+- **What it does.** The one guided sitting that puts SLICE-010 (the
+  delivered tasks and the restyle) on the hosted test copy, with komy at
+  the console and tablet, as handoff v042 described it; made-up data
+  only, no AI key, the stand-ins answer.
+- **When.** Only after I-001's 8-day test has ended and the I-001 lead has
+  recorded that end, and with komy at the console. TASK-034 has merged and
+  komy's reading is recorded (2026-12-15), so that is the only condition
+  left. Until then nobody updates the hosted test copy from main or
+  changes its settings, whatever merges to main meanwhile.
+- **Does not block the Now slice.** No SLICE-011 task waits for it, and it
+  waits for no SLICE-011 task. It is not a slice and holds no building
+  work, so it does not count against the one-Now-slice limit; komy's
+  2026-12-15 choice is the say-so v013 asked for.
+- **Drift once SLICE-011 merges.** The sitting updates the hosted copy from
+  main as main stands at the sitting, not from a fixed older commit. If
+  SLICE-011 tasks have merged by then, main has moved past 6e2c3a8 and the
+  sitting would also put that SLICE-011 work on the hosted copy. So,
+  before the sitting, `pex.sh check-drift I-002` lists what changed since
+  the recorded base, and the slicer assesses the changed paths as for any
+  drift: merges made under SLICE-011's approved packet, each having passed
+  its own checks, are expected and go on with SLICE-010 (a packet-only
+  refresh: the step records main's commit at the sitting, readiness review
+  and komy's re-authorization, never a silent new SHA); anything else (an
+  I-001 merge, a platform fix, an owner-requested change) is assessed as
+  drift in the usual way and the lead and komy decide. If the merged
+  SLICE-011 work includes its database changes, the sitting takes the
+  platform backup before them, as SLICE-011's rollout says. TASK-032's
+  checks stay SLICE-010's; anything SLICE-011 adds to the hosted copy is
+  checked by SLICE-011's own criteria. The other way round, the sitting
+  changes only the hosted copy, never main, so it is not drift for
+  SLICE-011's packet.
+- **Where its task detail lives.** TASK-032's acceptance criteria are
+  handoff v042's, already approved. The lead decides at Gate 6 whether it
+  is carried with its id as a separate, non-blocking step in SLICE-011's
+  packet (the v041 to v042 practice) or given its own small packet when
+  I-001's end is recorded; this map writes no new task detail for it.
+
+### SLICE-010 as sliced in v013 (kept for the record)
 **SLICE-010 - A farmer confirms his step 1 and gets step 2: the full mini
 business plan, the rent, lease or build comparison, the roadmap and our
 own exact drawing (site plan and 3D-style house view), and he can read
 what is kept and delete his plan himself. Starts with SPIKE-010, the
 drawing sample komy judges.**
 
-**Where SLICE-010 stands (v013).** Delivered under handoff v041 (approved
+**Where SLICE-010 stood (v013).** Delivered under handoff v041 (approved
 by komy 2026-12-13T06:45:21Z; invalidated by the 2026-12-14 reopen only
 for the drawing's look):
 - **Merged to main** in solaeg-art/kenya-poultry, each task as it passed
@@ -378,18 +472,39 @@ and delete-now and the rights section belong with the first page that
 holds a full plan. The packet splits it into several trace-linked tasks,
 SPIKE-010's task first.
 
+## Now
+**SLICE-011 - komy's Claude month never passes KES 25,000: money is kept
+back for every step 2, released after 7 days if the farmer does not
+confirm, and a late confirmer is checked at his press. Starts with
+SPIKE-011 (real step 2 time and cost, on komy's Anthropic account).**
+
+Why now (v014): its one building precondition in v013, SLICE-010's
+restyle merged to main, is met (pull request 47, 2026-12-15), and komy
+chose on 2026-12-15 to start the picture budget now instead of waiting for
+SLICE-010's hosted sitting. The picture budget (SLICE-012) is checked
+under this slice's money lock with the same 7-day clock, so SLICE-011
+comes first; SLICE-012 follows straight after it. The slice's record
+below is v013's, unchanged except its horizon and its met dependency.
+
+Before SLICE-011's packet (Gate 6), as v013 already placed them (nothing
+here is new):
+- the small Gate 4 addition of the restore runbook to the shared-files
+  list (Q-175 "Housekeeping": "small design addition for the restore
+  guide before the SLICE-011 packet"); design v022 "Order of edits to
+  shared files" does not list it yet;
+- komy confirms design v017 "Notes for the lead" readings 59 (b) and
+  59 (d) (SLICE-011 "Packet-watch");
+- SPIKE-011 needs komy's Anthropic organization and a spike key on a
+  spike copy, set up just before it is needed (Q-175 "Accounts"); until
+  its result, the design's estimated most-costs are used.
+
 ## Next
 Ordered at outcome level, the order of v009 with SLICE-011 and SLICE-012
 pulled straight after SLICE-010's drawing work (DEC-044 Option A, design
-v022 "Changes in pass 021", delivery note). komy as product owner orders
-them; komy as delivery representative confirms feasibility.
+v022 "Changes in pass 021", delivery note); from v014 SLICE-011 is Now.
+komy as product owner orders them; komy as delivery representative
+confirms feasibility.
 
-11. SLICE-011 - komy's Claude month never passes KES 25,000: money is kept
-    back for every step 2, released after 7 days if the farmer does not
-    confirm, and a late confirmer is checked at his press. Starts with
-    SPIKE-011 (real step 2 time and cost, on komy's Anthropic account).
-    Starts as soon as SLICE-010's restyle has merged, without waiting
-    for SLICE-010's hosted sitting (TASK-032).
 12. SLICE-012 - A farmer gets up to 3 AI pictures with his step 2, the
     first shown big directly above our exact drawing under a bold band
     saying it is a picture only, not his size or number of birds; made by
@@ -435,15 +550,15 @@ them; komy as delivery representative confirms feasibility.
 | SLICE-010 | SLICE-009 | Step 2 reads the same count, engine and plan row; Confirm extends step 1's page | Met: SLICE-009 is on main at the Base-sha 5407f99 |
 | SLICE-010 drawing sample | The made-up house-parts table and the engine's stored part sizes (ADR-003 (9), ADR-024 (1a), Q-191) | ADR-011 (1): the drawing reads only stored engine outputs, so the sample needs them; Q-191 rules out example sizes | Met: TASK-033 (pull request 38) joined main with TASK-025's yes (pull request 39) |
 | SLICE-010 drawing | SPIKE-010 (komy judges a drawing sample) | DEC-024 and ADR-011 hold only if the 3D-style view can be drawn legibly and komy finds it good enough | Met: komy's yes (TASK-025, T-045); the drawing is on main (TASK-029, pull request 43) |
-| SLICE-010 drawing restyle | The delivered drawing on main at b44fb93 (TASK-029, TASK-031); design v022 ADR-011 (8), (8a), (7) (iv) to (xiv); SPIKE-013's re-sample, whose look komy found right on 2026-12-14 | The restyle changes only the look of shapes the delivered drawing already draws from stored numbers, so it builds on that code and its VER-034 test | None needed: it is SLICE-010's own remaining work. If any must-pass measured check cannot be met on a fixture, building stops and returns to Gate 3 (ADR-011 (6): for example illustrator artwork on the exact geometry), never a waiver |
+| SLICE-010 drawing restyle | The delivered drawing on main at b44fb93 (TASK-029, TASK-031); design v022 ADR-011 (8), (8a), (7) (iv) to (xiv); SPIKE-013's re-sample, whose look komy found right on 2026-12-14 | The restyle changes only the look of shapes the delivered drawing already draws from stored numbers, so it builds on that code and its VER-034 test | Met: TASK-034 merged as pull request 47 (T-054) on 2026-12-15, main 6e2c3a8, after komy's look confirmation and reading |
 | SLICE-010 merges to main | Each task passing its own checks, in task order | Q-178 (komy, 2026-12-12): merge as each task passes, while I-001's new 8-day test runs from after 2026-12-12T16:26:51Z | Main merges do not change the hosted copy; I-001's own plan handles any refresh its day-8 check needs |
-| SLICE-010 hosted sitting (TASK-032, carried) | The restyle merged and checked, komy's reading of the three new lines recorded, and I-001's 8-day test ended with that end recorded | The sitting record says the copy is not to be changed after TASK-024's sitting while I-001's new test runs; MANIFEST.md reopen of 2026-12-14 moved TASK-032 to the new packet | Local and CI work and the restyle do not wait; only the hosted sitting waits for the recorded end of I-001's test. SLICE-011 does not wait for it (next row) |
-| SLICE-011 | SLICE-010's drawing work: the restyle merged to main (not SLICE-010's hosted sitting) | The 7-day release keeps set-asides at the first Confirm press, and the late confirmer is checked at that press; the Confirm and step 2 it guards are on main since pull requests 41 to 45 | DEC-044 Option A pulls SLICE-011 straight after the drawing work. WIP limit 1: if TASK-032 still waits for I-001 when the restyle merges, the lead brings Gate 5 back so SLICE-011 becomes Now, and komy decides where the carried sitting goes (see "Questions for komy"). The step 1 holds and set-asides could have shipped with SLICE-009; kept in order to build the ledger once against the real Confirm |
+| SLICE-010 hosted step (TASK-032, its own small step from v014) | I-001's 8-day test ended with that end recorded, and komy at the console (the restyle merged and komy's reading recorded: met 2026-12-15) | The sitting record says the copy is not to be changed after TASK-024's sitting while I-001's new test runs; komy's 2026-12-15 choice moved TASK-032 into its own step | Nothing else waits for it: SLICE-011 runs beside it. At the sitting the hosted copy is updated from main as it then stands; any SLICE-011 merges by then are assessed through `pex.sh check-drift I-002` before the sitting, never absorbed silently (see "The hosted step: TASK-032") |
+| SLICE-011 | SLICE-010's drawing work: the restyle merged to main (not SLICE-010's hosted sitting) | The 7-day release keeps set-asides at the first Confirm press, and the late confirmer is checked at that press; the Confirm and step 2 it guards are on main since pull requests 41 to 45 | Met: pull request 47 merged 2026-12-15; komy made SLICE-011 Now at the 2026-12-15 Gate 5 return, with TASK-032 as its own step. The step 1 holds and set-asides could have shipped with SLICE-009; kept in order to build the ledger once against the real Confirm |
 | SLICE-011 money settings | SPIKE-011 (real step 2 time and cost; komy's Anthropic organization and a spike key on a spike copy) | Most-costs, the backstop and the time budget | Build and verify with the design's estimated most-costs; real figures enter through the re-sizing step (flow 17) by SLICE-015 at the latest |
 | SLICE-011 restore steps | The restore runbook is not in design v017's list of shared files, and I-001 also changes the restore procedure | Design "Rollback" adds the planner's steps to it | v007 question 4, answered (a) in Q-175: a small Gate 4 reopen adds the runbook to the shared-files list before SLICE-011's packet; the packet never applies the ordering rule to it by its own reading |
 | SLICE-015 VER-039 run | The check, its allow-list, the AI instructions and the slot list being those of the launch release; a closed test copy; komy's Anthropic organization and a separate test workspace and key | DEC-042 Option A and design v017 "Deployment" Keys, "Rollout" step 6 | None: the run measures the launch release, so it comes last before launch, and again after any later pre-launch change to those parts. The closed copy follows the spike-copy pattern SPIKE-011 first uses |
 | SLICE-012 | SLICE-011 | The picture pot is checked under the same month-row lock as the Claude pot, with the same 7-day clock | None: one lock by design (design v022 "Changes in pass 021": SLICE-012 cannot skip SLICE-011) |
-| SLICE-012 big first picture and bold band | SLICE-010's restyled drawing on main | Picture 1 sits directly above the exact drawing, and the band line points the farmer to "the measured drawing below" (ADR-020 (5), ADR-023 (1)) | Met once the restyle merges; on test copies the stand-in picture fills picture 1's place (FR-026) |
+| SLICE-012 big first picture and bold band | SLICE-010's restyled drawing on main | Picture 1 sits directly above the exact drawing, and the band line points the farmer to "the measured drawing below" (ADR-020 (5), ADR-023 (1)) | Met: the restyle merged 2026-12-15 (pull request 47); on test copies the stand-in picture fills picture 1's place (FR-026) |
 | SLICE-012 picture settings | SPIKE-012 (an OpenAI spike key on a spike copy, under USD 3), run with the pass-021 instructions and the Ruling B request only | Picture size, format and whether labels are in Swahili or English (Q-167); the share of pictures showing a number, a size or a regular row of posts or rafters, reported to the risk-owner (RISK-227) | Build against the picture stand-in; SPIKE-012's result sets the format, compression and label language before the slice's hosted check; numbers or bays above the risk-owner's tolerance go back to the risk-owner, not on with the slice |
 | SLICE-012 hosted parts | The hosted test copy, within whatever I-001 window is then open; komy's guided sitting | SPIKE-005's log inventory repeated with picture addresses, VER-213's picture switch-off | Local parts do not wait |
 | SLICE-013 | SLICE-011 | The overall 60 is counted inside the one locked step | The per-address 5 and the alerts (a) to (c) need no locked step and could ship before SLICE-011 if komy changes the order |
@@ -467,25 +582,25 @@ Not-applicable: RISK-008 - the materials list is part of step 2, SLICE-010; RISK
 ## SLICE-010 - A farmer confirms his step 1 and gets step 2 with our exact drawing, and can delete his plan himself
 Owning-gate: 5
 Links: OUTCOME-001, BR-001, BR-002, BR-003, BR-004, BR-005, BR-010, BR-014, BR-015, FR-001, FR-003, FR-004, FR-005, FR-006, FR-010, FR-016, FR-019, FR-020, FR-021, FR-022, NFR-001, NFR-002, NFR-003, NFR-006, CON-001, CON-002, CON-004, CON-005, CON-007, RISK-001, RISK-002, RISK-003, RISK-004, RISK-005, RISK-007, RISK-008, RISK-010, RISK-011, RISK-012, RISK-013, RISK-016, RISK-018, RISK-019, RISK-201, RISK-203, RISK-208, RISK-219, RISK-220, RISK-223, RISK-224, ADR-001, ADR-002, ADR-003, ADR-004, ADR-005, ADR-006, ADR-009, ADR-011, ADR-014, ADR-016, ADR-017, ADR-018, ADR-023, ADR-024
-Horizon: now
+Horizon: later
 Order: 10
-Delivered: TASK-033 and TASK-025 to TASK-031 merged to main as pull requests 38 to 45 (records T-045 to T-052) under handoff v041; main b44fb933731109dcdc0d7244db2e25c181125bea in solaeg-art/kenya-poultry, which also holds T-053 (pull request 46, owner-approved print and wording fix). They are not redone. Remaining: the drawing restyle (design v022) and TASK-032, the carried hosted sitting
+Delivered: TASK-033 and TASK-025 to TASK-031 merged to main as pull requests 38 to 45 (records T-045 to T-052) under handoff v041; T-053 (pull request 46, owner-approved print and wording fix); TASK-034, the drawing restyle, merged as pull request 47 (record T-054) under handoff v042 on 2026-12-15, after komy's look confirmation and reading of the three new lines; main 6e2c3a806a7227d79af5c8a7b640e1758f9d2e30 in solaeg-art/kenya-poultry. The building work is complete and is not redone. Horizon reads later only because the toolkit has no done value and the one remaining piece is not building work. Remaining: TASK-032, the hosted sitting, as its own small step after the recorded end of I-001's 8-day test (see "Done", "The hosted step: TASK-032")
 Actor-outcome: a farmer holding a step 1 presses "Confirm" and gets step 2: setup and running costs item by item, income and profit per month per type and in total, the first-year figure and the payback line for the whole plan, restock lines, the rent a ready-built house, lease land and build, or build on own land comparison, the roadmap per type, and our own exact labelled drawing (a scaled site plan of his land and a 3D-style view of each house with the parts named and their overall sizes, no structural figure; coloured and textured, bigger and bolder, readable at 360 pixels and in grey print, with no birds, feeders or drinkers and no post or rafter spacing), which says it is the one to build from; every page and the printed form carry the warning, money warning, estimate line, structure note, county note and the materials label; Confirm counts as a visit, a second press while it is being written gets the busy message; the plan page shows "What we keep" and "Delete my plan now", which removes the plan at once; komy's monthly count of step 2 plans counts each plan once and survives deletion.
 Includes: SPIKE-010 first (design "Spikes placed"): a drawing sample of the smallest and largest house under 300 KB with no overlapping labels at 360 pixels, shown to komy; yes or no, with the design's fallback and the stop to Gate 3 (DEC-024) if they still say no (done: komy said yes, TASK-025). Its proof uses all seven size labels (eave, ridge and dwarf-wall heights, door width and height, footbath length and width) on the smallest house, plus one view with a dashed not-to-scale part (design v020 note for the slicer). Its input step (design v020, Q-191): the made-up house-parts table linked to the house table, keyed by type and width, with those seven items, low, typical and high ends, a `use` column and its own made-up source and approval records (ADR-003 (9)); the loader refuses any other item, and the build fails, and loading refuses the version at startup, when a width the house table can give lacks a row for an item, when a version's stored heights are out of the order dwarf wall < door top < eave < ridge, or when a no-source height's placeholder has no room (ADR-003 (9), ADR-011 (3a)); the engine stores each house design's overall size and part sizes at the end the `use` column names, a "no source" part as "no source", with the table versions used (ADR-024 (1a), (8)). This input step joins main only with SPIKE-010's yes, so nothing of the slice joins main before it. Plan states step 1, confirming and step 2 with the running attempt and its 5-minute limit; the check on every step 2 text including the roadmap's medicine, vaccine and dose lists (VER-003, VER-005); the drawing as inline SVG from the plan's stored engine outputs only (ADR-011 (1), CON-005, VER-015, VER-034) measured for page weight (NFR-001), a part stored as "no source" drawn by ADR-011 (3a)'s fixed rule (dashed outline and dependent edges, no dimension line, no number, labelled with its part name and the new wording entry `drawing.part_not_to_scale`, its extent the fixed placeholder; Q-192), with ADR-011 (7)'s made-up fixtures (i) to (iii) and a made-up case refusing a fully sourced version whose stored heights are out of order, a door as high as the eave included (design-020 observation); materials quantities worked from the same stored house-parts values, a materials figure that needs a no-source part showing the no-figure line, tested together with the drawing on such a part (ADR-024 (1a), ADR-003 (9)); the comparison from the same count (FR-021, VER-033); the drawing for the birds asked on a far-too-small plan (VER-031 drawing part); rights section and delete-now (ADR-009, DEC-014), a running request for a deleted plan discarding its result; the step 2 count raised once per plan (FR-010, VER-018). The four extra answers on step 2 (FR-016's step 2 part, FR-005 "reflects the four extra answers", readiness-034 F-108, komy "Add them to SLICE-010"): the experience answer changes only the roadmap's wording and learning steps, never a number; for day-old chicks, or young birds with power "none", the brooding corner, the warmth method and how long it lasts come only from the tables; no warmth method the tables do not name appears, and a Claude reply naming one is withheld (VER-027 step 2 part, RISK-013, ADR-004 (4)). Step 2's dated ranges per v029 FR-020 and FR-019 (Q-183): on screen and printed, the "not enough" top line's money range carries "Last checked in [month]" next to it and the old-figure flag when more than 6 whole months old (ADR-023 (1), (5)). Step 1 and the check brought to v029 and v017 (the packet's planner compares the code at 5407f99 with each point and changes only what differs, naming every test changed with its allowance): the check refuses ordinals in English and Swahili in any sense and expressions built on one, with no step-number exception inside Claude's text, keeps a reviewed allow-list of fixed expressions that state no amount ("mara moja"), and returns its refusal reason, a layout that does not parse first in the fixed reason order (FR-003, ADR-004 (3), (3a), Q-184, Q-185); the AI instructions ask for no ordinals (ADR-023 (2), ADR-006); the NFR-006 set rebuilt for v029, with its borderline bad texts and good texts carrying fixed expressions in both languages, applied to step 1 and step 2 texts (VER-003, VER-023 automated part); profit labels give the month, or for broilers the week, in which the typical first sales fall, counting week 1 as days 1 to 7 and month 1 alike from the first birds' arrival (layers month 5, kienyeji month 6, broilers week 6), kept apart from the restock month (ADR-017 (13), VER-214 (7), Q-181, Q-188, Q-189); on step 1 the "not enough" top line's range has neither month nor flag, both shown once with the same range in the budget check (FR-020, VER-032, including its old step 1 money-short fixture); NFR-002's step 1 timing keeps the cut-plan submits TASK-023 already includes. The Swahili "Hakuna" wording (Q-179): the Swahili entries for the water and power lists' "Hakuna" choices change so the two cannot be mixed up, through the wording list komy reads before the hosted sitting; the form's fields, order, values and checks stay as built (FR-001, ADR-016). **The drawing restyle (design v022, DEC-044 Option A; new work after the delivered tasks):** the look of ADR-011 (8) to (8j) on the delivered site plan and house views, changing no size, position or dimension and adding no input to ADR-011 (1); the colour-fill fault fix (ADR-011 (8a): a face's fill comes from its face style only, no outline, line or label style sets a fill; SPIKE-013's `.ol{fill:none}` fault); VER-034's test gains ADR-011 (7) (iv) to (xiv) over the same fixtures in both languages, every existing VER-034 check unchanged; **must-pass, on every made-up drawing fixture the build carries** (at least SPIKE-013's mixed plan of three types, ADR-011 (7)'s fixtures (i) and (ii), and the smallest and largest house of each type), in English and Swahili: each drawing at most 300 KB, no label overlap at a 360-pixel screen, a grey printout that tells roof, side wall, end wall, dwarf wall and ground apart, and checks (7) (viii) to (xiv); any failure fails the task, and one that cannot be met returns to Gate 3 (ADR-011 (6)); the three new wording lines (`drawing.textures_material_only`, `drawing.symbol_not_to_scale`, `picture.band_not_your_size`) go to komy for reading in English and Swahili, made-up and unapproved on test copies, the two drawing lines drawn by the restyle and the band line first shown by SLICE-012; page weight (NFR-001) and the 360-pixel and A4 layout re-measured on the restyled step 2 page; the restyle on test copies draws no picture and needs none (the big picture is SLICE-012). Verification: VER-003, VER-004, VER-005, VER-006 (delete-now), VER-010 (step 2 and drawing), VER-011 (step 2), VER-015, VER-018, VER-023 (automated part), VER-026 (step 2, screen and print), VER-027 (step 2 part: the roadmap), VER-031, VER-032 (step 1 money-short fixtures and step 2), VER-033, VER-034 (with (7) (iv) to (xiv) for the restyle), VER-202, VER-214 (7). VER-039 is not run here: it measures the launch release and belongs to SLICE-015. Rollout and rollback: as SLICE-009; made-up plans only; local and CI first; each task merged to main as it passes (Q-178); the hosted copy in one guided sitting, TASK-032 (carried), only after I-001's 8-day test has ended and that end is recorded, putting the delivered tasks and the restyle on it together; production receives it with the switch off (DEC-016); the switch off hides the planner at once; the restyle stores no data, so going back to the delivered look is a code revert (ADR-011 Reversibility).
 Carries: RISK-018 (linked from v013, since ADR-011 links it in design v022): the restyled drawing stays the exact one to build from, with its own fixed lines, so the big AI picture SLICE-012 puts above it has a measured drawing to point to; the picture side of RISK-018 is SLICE-012's. From SLICE-009 (see "Done", "SLICE-009 carry-overs"): step 2 and the drawing show the houses and other places that step 1 leaves out, and the land line arrives with the drawing (komy, 2026-12-12); the old drawing code kept by TASK-023 is replaced, and every old drawing test removed or changed is named with the property it checked, the test that now covers it and the sponsor's allowance (ADR-018, VER-219, RISK-223). The number rule is settled in v029 (Q-180, Q-184, Q-185) and the Hakuna wording rides here (Q-179). Design v017's "once" and "at once" reading (ADR-004 (3a)) is decided in the allow-list review, and the NFR-006 set then holds an English case of that decision.
 Packet-watch: the new public POST addresses (confirm, delete) answer the 200 "not available" page with the switch off and post the token in the body, like the kept addresses (ADR-005, ADR-014). Step 2's fixed cost lines (for example a county business permit) must pass the existing no-fee and money-path build checks unchanged (CON-002). Any planner test changed is named with its allowance as in SLICE-009. No template, style, URL or deploy file outside the planner changes; VER-211's switch-off comparison is re-run because the planner's pages change. The restyle's packet names every existing drawing test it changes with the property it checked and the test that now covers it (ADR-018, VER-219, RISK-223); a measured check is never loosened to pass. Main has moved from MANIFEST.md's Base-sha 4aedfda to b44fb93 by handoff v041's own merges (pull requests 38 to 45) and T-053 (pull request 46, outside v041); Gate 6 assesses that drift and records the new base before the packet is approved.
-Dependencies: SLICE-009 (done, on main since 5407f99); SPIKE-010's yes (met); for the restyle, the delivered drawing on main at b44fb93; for TASK-032, the restyle merged, komy's reading recorded and the recorded end of I-001's 8-day test
+Dependencies: SLICE-009 (done, on main since 5407f99); SPIKE-010's yes (met); for the restyle, the delivered drawing on main at b44fb93 (met: merged as pull request 47); for TASK-032, the restyle merged and komy's reading recorded (met 2026-12-15) and the recorded end of I-001's 8-day test (open), with komy at the console
 Not-applicable: NFR-004 - links and tokens are made as in SLICE-002, unchanged, and picture keys are SLICE-012; RISK-009 - nothing real leaves a test copy, and the transfer records are SLICE-015 and SLICE-016; RISK-014 - no new store, delete-now uses the planner database as built; RISK-202 - the production host is SLICE-016; RISK-205 - the refusal classes and alert (c) are SLICE-013; RISK-207 - no shared file is edited in this slice; RISK-210 - harm pauses and corrected-table releases are SLICE-014; RISK-211 - set-asides arrive with SLICE-011; RISK-212 - remakes are SLICE-014; RISK-213 - the production repair steps arrive with the money in SLICE-011 and the harm pause in SLICE-014; RISK-216 - pictures are SLICE-012; RISK-221 - pictures are SLICE-012; RISK-227 - it is about the AI picture, which is SLICE-012; the restyled drawing draws timber only at corners, door, eave and ridge (ADR-011 (8c)) and is checked for it (ADR-011 (7) (x)); ADR-007 - releasing set-asides when step 2 is shown or the plan is deleted arrives with the Claude pot in SLICE-011; ADR-010 - the inventory exception is SLICE-012; ADR-012 - this slice raises the step 2 count once per plan, and remakes, which must not count again, are SLICE-014; ADR-013 - daily limits are SLICE-013, and Confirm and step 2 are never limited daily; ADR-015 - no shared file is edited in this slice; ADR-019 - the picture pot is SLICE-012; ADR-020 - pictures are SLICE-012; ADR-022 - the picture connector is SLICE-012
 
 ## SLICE-011 - komy's Claude month never passes KES 25,000, and every confirmed farmer's step 2 stays paid for
 Owning-gate: 5
 Links: OUTCOME-001, BR-006, FR-008, NFR-005, CON-001, CON-002, CON-006, RISK-006, RISK-014, RISK-207, RISK-209, RISK-211, RISK-213, ADR-002, ADR-006, ADR-007, ADR-014, ADR-015, ADR-023
-Horizon: next
+Horizon: now
 Order: 11
 Actor-outcome: komy sets the exchange rate on their planner page and sees the month's recorded Claude cost, the open holds and set-asides split into unconfirmed (with the next release time), kept and held, and a warning when the pot paused new plans on 3 or more of the last 7 days; before Claude is asked for a new step 1 the planner keeps back the most that step 1 and its step 2 could cost, so recorded cost plus everything kept back never passes KES 25,000; new step 1s get the shared pause message when the next would not fit; a farmer who confirms within 7 days of his first step 1 always gets step 2; money kept back for a farmer who has not confirmed is freed 7 days after his start, whatever he visits; a late confirmer gets step 2 only if there is room at his press, otherwise the late-confirmer message and he may press again; a stopped or failed request gives back what it should; a rate change re-values every open amount at once; a money-settings change re-sizes untouched set-asides or waits; after a platform restore the planner stays closed until komy's guided corrective steps are done.
 Includes: SPIKE-011 first (needs komy's Anthropic organization and a spike key on a spike copy). The one ledger under random references (DEC-017, ADR-007), the locked step's order (0) to (4), release times on entries, kept at the first Confirm let through, late Claude check at each press, settle and release, hourly money tidy-up, re-sizing step (flow 17), daily alert while no rate is set, monthly summary; restore runbook steps (design "Rollback") rehearsed on a test copy, subject to question 4. Verification: VER-008, VER-206, VER-207 (Claude pot and double tap), VER-210, VER-220 (Claude pot cases (1) to (3) and (5)), VER-013. Rollout and rollback: as SLICE-009; a platform backup before the migrations.
-Packet-watch: design v017 "Notes for the lead" readings 59 (b) and 59 (d) (a late confirmer may press again, one shared pause message) are confirmed by komy before this slice's packet. The restore runbook is shared with I-001 (RISK-207): its planner steps go in only after the Gate 4 addition komy chose in Q-175, under ADR-015's ordering rule if that rule is extended to it.
-Dependencies: SLICE-010's drawing work, that is the restyle merged to main (DEC-044 Option A: straight after it, not after SLICE-010's hosted sitting TASK-032); SPIKE-011 for real money settings (estimates until then); the small Gate 4 addition of the restore runbook to the shared-files list (Q-175)
+Packet-watch: design v017 "Notes for the lead" readings 59 (b) and 59 (d) (a late confirmer may press again, one shared pause message) are confirmed by komy before this slice's packet. The restore runbook is shared with I-001 (RISK-207): its planner steps go in only after the Gate 4 addition komy chose in Q-175, under ADR-015's ordering rule if that rule is extended to it. From v014: this slice's merges to main leave the hosted test copy unchanged; while TASK-032 waits for I-001, they move main past 6e2c3a8, which TASK-032's sitting assesses before it updates the hosted copy from main (see "Done", "The hosted step: TASK-032"). Any hosted step of this slice follows whatever I-001 window is then open, as for every later slice.
+Dependencies: SLICE-010's drawing work, that is the restyle merged to main (DEC-044 Option A: straight after it, not after SLICE-010's hosted sitting TASK-032; met: pull request 47, 2026-12-15, main 6e2c3a8); SPIKE-011 for real money settings (estimates until then); the small Gate 4 addition of the restore runbook to the shared-files list (Q-175)
 Not-applicable: RISK-203 - no new waiting request is added; RISK-204 - the per-address limit is SLICE-013; RISK-212 - remakes are SLICE-014; RISK-223 - the base's planner tests named for removal are removed in SLICE-009, and this slice removes none; RISK-226 - money kept for presses made during a harm pause is SLICE-014; ADR-001 - the money step reads no visitor identity, and the module boundary is unchanged; ADR-004 - the text check is unchanged by money; ADR-005 - no new public address and no new token handling, the late check runs on the Confirm address built in SLICE-010; ADR-010 - the inventory exception is SLICE-012; ADR-012 - the pause press and held-result money rules are SLICE-014; ADR-013 - the overall daily count inside the locked step is SLICE-013; ADR-018 - the base's planner tests named for removal are removed in SLICE-009, and this slice removes none; ADR-019 - the picture pot is SLICE-012, built under this slice's lock
 
 ## SLICE-012 - A farmer gets up to 3 AI pictures with step 2, the first big above our drawing under a bold band, with no house size sent, within the picture budget, only while the status record allows
@@ -545,7 +660,26 @@ Dependencies: SLICE-015; LP-P3 to LP-P10; the production host
 Not-applicable: RISK-203 - the production process layout is the same as on the hosted test copy where VER-202 passed; RISK-207 - launch changes only the production switch setting, no shared file; RISK-223 - no planner test is removed at launch; ADR-001 - the module boundary is unchanged since SLICE-009; ADR-004 - the check is unchanged since SLICE-015's test set; ADR-005 - link handling is unchanged since SLICE-012; ADR-009 - the rights section is unchanged since SLICE-012; ADR-015 - launch changes only the production switch setting, no shared file; ADR-018 - no planner test is removed at launch
 
 ## Repository
-**v013 (read-only, 2026-12-14).** In `/home/user/nakuru-poultry-platform`
+**v014 (read-only, 2026-12-15).** On GitHub, solaeg-art/kenya-poultry
+`main` is **6e2c3a806a7227d79af5c8a7b640e1758f9d2e30** (short 6e2c3a8),
+"Merge pull request #47 from solaeg-art/t-054-drawing-restyle", merged
+2026-12-15T02:04:46Z, with parents b44fb933731109dcdc0d7244db2e25c181125bea
+(MANIFEST.md "Base-sha", handoff v042's base) and the TASK-034 branch head
+e2f71e393b24c26619a2608c2d39ea59306a6188. So from b44fb93 to 6e2c3a8 there
+is exactly one merge, handoff v042's own TASK-034, and no direct commit.
+Every path it changes (`git diff --name-only b44fb93 e2f71e3` in
+`/home/user/nakuru-poultry-platform`) is under `apps/planner/`,
+`templates/planner/`, `tests/` (planner tests and fixtures only) or
+`docs/evidence/`: no shared platform file, template, style, URL or deploy
+file changed. The read-only clone is on branch `t-054-drawing-restyle` at
+e2f71e3 with a clean tree; its local `main` and `origin/main` still read
+b44fb93 because it has not been fetched since the merge, so Gate 6 reads
+the packet's base SHA from the repository after a fetch by whoever may
+change the clone, never by substitution. This map takes 6e2c3a8 as
+SLICE-011's starting point. The hosted test copy is not changed by these
+merges; it changes only in TASK-032's sitting.
+
+**v013 (read-only, 2026-12-14), kept for the record.** In `/home/user/nakuru-poultry-platform`
 `HEAD`, local `main` and `origin/main` are
 **b44fb933731109dcdc0d7244db2e25c181125bea** (short b44fb93), and the
 working tree is clean. MANIFEST.md "Base-sha" is still handoff v041's
@@ -586,19 +720,17 @@ built are placed in SLICE-010.
 
 ## Questions for komy
 No question blocks this map. komy approves it as product owner and
-delivery representative (the order: SLICE-010's restyle, then SLICE-011,
-then SLICE-012 with the big picture and Ruling B, with TASK-032 waiting
-for the recorded end of I-001's 8-day test).
+delivery representative (v014: SLICE-010's building work recorded as
+complete; SLICE-011 Now, then SLICE-012 with the big picture and Ruling
+B; TASK-032 as its own small step waiting for the recorded end of I-001's
+8-day test, not blocking SLICE-011).
+
+Answered for v014: **where the carried sitting goes** (v013's first
+non-blocking question). komy chose on 2026-12-15 "Start the picture
+budget now" (MANIFEST.md reopen of 2026-12-15T02:19:11Z): TASK-032 becomes
+its own small step and SLICE-011 becomes Now.
 
 Non-blocking, for the lead to put to komy later:
-- **Where the carried sitting goes if I-001's test is still running when
-  the restyle merges.** With one Now slice allowed, SLICE-011 can only
-  become Now at a Gate 5 return. Choices then: (a) keep TASK-032 as
-  SLICE-010's last step and let SLICE-011 start beside it as the only
-  building work (needs komy's say-so on the one-slice limit); (b) move the
-  sitting into SLICE-011's first hosted step, putting SLICE-010 and the
-  restyle on the hosted copy together with it. Not needed now; nothing
-  in this map depends on the answer until the restyle has merged.
 - **FR-024's Example phrase** "it holds the sizes" (data-owner): design
   v022 proposes correcting it to "holds the bird type, number, part names
   and Nakuru" at the next requirements reopen; until then the statement
@@ -671,6 +803,13 @@ the record, with komy's answers.
    - (b) Leave it to the builder's reading of the design.
 
 For the lead, not questions for this map:
+- **Before SLICE-011's packet (v014).** The small Gate 4 addition of the
+  restore runbook (Q-175) is not yet in design v022's "Order of edits to
+  shared files"; with readings 59 (b) and 59 (d) and SPIKE-011's account
+  set-up it comes before Gate 6 (see "Now"). TASK-032's task detail at
+  Gate 6: carried with its id as a separate, non-blocking step in
+  SLICE-011's packet, or its own small packet when I-001's end is
+  recorded (see "The hosted step: TASK-032").
 - **Feasibility.** `pex.config` `delivery_feasibility=required`: komy as
   delivery representative confirms the slices are feasible when they
   approve this map.
@@ -679,6 +818,12 @@ For the lead, not questions for this map:
   to TASK-031 with one reading before TASK-032. The restyle's approval,
   merge and the reading of the three new lines need komy's own steps or a
   new standing approval from them.
+- **Trace (v014, 2026-12-15).** `pex.sh trace I-002 --stage delivery`
+  reports only the same 10 known problems in superseded decision records
+  and none in this map. `verify-handoff.sh` was again refused to the
+  slicer by the guard; the delivery gate's own check on the frozen
+  bundle, run by `pex.sh`, covers it. The 07 draft is still handoff v042's
+  packet and is rewritten at Gate 6 after komy approves this map.
 - **Trace (v013, 2026-12-14).** `pex.sh trace I-002 --stage delivery`
   reports only the same 10 known problems in superseded decision records
   and none in this map. `verify-handoff.sh` again could not be run by the
@@ -723,7 +868,16 @@ For the lead, not questions for this map:
   `pex.sh`, covers it.
 
 ## Readiness
-**v013.** Every approved requirement and requirement risk of v029, every
+**v014.** The slices, their links and the Next and Later order are v013's.
+SLICE-010's building work is recorded as complete (TASK-034, pull request
+47, main 6e2c3a8) and its record reads `Horizon: later`; TASK-032 is its
+own small step after the recorded end of I-001's 8-day test, not blocking
+the Now slice, with its drift handling stated. One Now slice, SLICE-011
+(WIP limit 1), followed by SLICE-012. No slice reopens a requirement,
+decision or design choice. Ready to freeze for komy's approval as product
+owner and delivery representative.
+
+**v013, kept for the record.** Every approved requirement and requirement risk of v029, every
 design risk (RISK-227 included) and every ADR of design v022 is linked by
 at least one slice, and every NFR, constraint, risk and ADR that shares a
 link with a slice is linked or recorded as not applicable with its reason.

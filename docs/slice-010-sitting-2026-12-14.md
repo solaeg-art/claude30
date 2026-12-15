@@ -65,3 +65,14 @@ Follow-ups from this sitting:
 2. Drawing look (planning team, `/discover` I-002 change): restyle the exact drawing towards komy's
    example; up to 3 AI pictures as illustrations (SLICE-012). komy approves at the planning gates.
 - 2026-12-14: T-053 (follow-up 1 from the sitting) merged (PR #46, b44fb93): printed boxes proved inside A4 (already fixed by TASK-030), English "their day". Next: follow-up 2, the drawing look, through the planning team.
+
+## TASK-034 look confirmation and reading (2026-12-15)
+
+- komy saw the restyled drawing as the app makes it (docs/previews/task034/: layers house in English and Swahili, the
+  whole drawing section, printed grey pages), including the darker roof and the single site-plan symbol line, and
+  answered "Yes, that's the look".
+- komy read the three new lines (drawing.textures_material_only, drawing.symbol_not_to_scale,
+  picture.band_not_your_size) English beside Swahili: "All good".
+- komy asked that at least one of the up-to-3 AI pictures look like their example with chickens inside. The lead
+  confirmed this is already DEC-044 Option A (the first picture big, with birds, feeders and drinkers), shown without
+  sizes or a row of evenly spaced posts under komy's Q-193 ruling.

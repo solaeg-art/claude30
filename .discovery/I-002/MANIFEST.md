@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: slicing
-Current-owner: delivery-slicer
+Status: readiness-review
+Current-owner: independent-challenger
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: delivery v015 approved by komy (product-owner,delivery-rep) against sha256:614cb553c5751089e77fb21f1a935cf9265c9815812c245d3c0c9ab75c13f98f; draft the Now-slice handoff packet → next: delivery-slicer
+Latest-handoff: handoff v044 frozen: SLICE-011 packet, TASK-035 to TASK-040, TASK-032 outside the packet, base 6e2c3a8 → next: independent-challenger
 
 ## Profile
 Profile: sensitive
@@ -170,7 +170,8 @@ Current-handoff: v042
 | design/v023 | design | v023 | sha256:f681a46b88f173cd1c1e91c2ec30950af4a51d878873594333f3c263088cffa6 | withdrawn |
 | design/v024 | design | v024 | sha256:aa9753fd4958c568e124a30ea081d810c64970777dddd0086a724ca3c01b794a | approved |
 | delivery/v015 | delivery | v015 | sha256:614cb553c5751089e77fb21f1a935cf9265c9815812c245d3c0c9ab75c13f98f | approved |
-| handoff/v043 | handoff | v043 | sha256:9d29d5fdf8858f6f30783e81ff969f24bb135599a4ecb2222ad51d012d3593ef | candidate |
+| handoff/v043 | handoff | v043 | sha256:9d29d5fdf8858f6f30783e81ff969f24bb135599a4ecb2222ad51d012d3593ef | withdrawn |
+| handoff/v044 | handoff | v044 | sha256:30a51f9164546600cb12ecf0be67d44694ebbb3ce51d4f431cd18f2234d88f6b | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -943,3 +944,4 @@ Coverage: delivery v015 sha256:614cb553c5751089e77fb21f1a935cf9265c9815812c245d3
 | 2026-12-15T02:32:28Z | design-approved | slicing | delivery-slicer | design v024 approved. Re-freeze the delivery map from v014 against design v024, then draft the SLICE-011 packet |
 | 2026-12-15T02:34:42Z | slicing | delivery-approval | human:komy (product-owner) | delivery v015 frozen against design v024, same order as v014: SLICE-011 Now, then SLICE-012, TASK-032 its own hosted step |
 | 2026-12-15T02:39:50Z | delivery-approval | slicing | delivery-slicer | delivery v015 approved by komy (product-owner,delivery-rep) against sha256:614cb553c5751089e77fb21f1a935cf9265c9815812c245d3c0c9ab75c13f98f; draft the Now-slice handoff packet |
+| 2026-12-15T02:52:03Z | slicing | readiness-review | independent-challenger | handoff v044 frozen: SLICE-011 packet, TASK-035 to TASK-040, TASK-032 outside the packet, base 6e2c3a8 |

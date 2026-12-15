@@ -170,6 +170,7 @@ Current-handoff: v042
 | design/v023 | design | v023 | sha256:f681a46b88f173cd1c1e91c2ec30950af4a51d878873594333f3c263088cffa6 | withdrawn |
 | design/v024 | design | v024 | sha256:aa9753fd4958c568e124a30ea081d810c64970777dddd0086a724ca3c01b794a | approved |
 | delivery/v015 | delivery | v015 | sha256:614cb553c5751089e77fb21f1a935cf9265c9815812c245d3c0c9ab75c13f98f | approved |
+| handoff/v043 | handoff | v043 | sha256:9d29d5fdf8858f6f30783e81ff969f24bb135599a4ecb2222ad51d012d3593ef | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |

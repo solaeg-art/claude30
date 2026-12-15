@@ -22,3 +22,4 @@ Recorded by the lead from komy's own answers in chat on 2026-12-15, when komy au
   SLICE-014's packet.
 - readiness-038 F-110: RISK-207's wording should name docs/runbooks/restore.md at the next design reopen.
 - 2026-12-15: komy (sponsor) allowed two named lines in tests/test_planner_task023.py for TASK-036 (line 208 FINAL to 0011_claude_money_ledger, one added made-up ClaudeRate line): "Allow the 2 lines (Recommended)".
+- 2026-12-15: komy decided a money rule the design does not cover (TASK-036 finding 7): a recorded Claude cost counts in the month its start was admitted ("The month it started (Recommended)"). Carry into design at the next money-rules reopen.

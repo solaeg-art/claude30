@@ -1,6 +1,15 @@
 # System design
 
-> Author: system designer. **Gate 4 for the reworked planner**, pass 022:
+> Author: system designer. **Gate 4 for the reworked planner**, pass 023:
+> design v022 with one small addition for Q-175 "Housekeeping" (answered
+> by komy as product-owner on 2026-12-11, "Yes to both (Recommended)";
+> Gate 4 reopened by komy on 2026-12-15, receipt user-turn:2026-12-15/Yes,
+> reopen for it (Recommended)): the restore runbook joins the list of
+> shared files with the planner's restore steps (ADR-018, "Deployment",
+> "Order of edits to shared files", "Rollback"), and "Notes for the lead"
+> records komy's confirmation of readings 59 (b), 59 (d) and 64 (a) to
+> (f). Everything else is v022 word for word (see "Changes in pass 023").
+> Pass 022 was:
 > the rework of pass 021 for komy's two answers of 2026-12-14: Q-193
 > answered as risk-owner with Ruling B, "No sizes, no post rows" (receipt
 > user-turn:2026-12-14/No sizes, no post rows (Recommended)), and the
@@ -473,6 +482,12 @@ the schema owner (existing step).
   on Django's request and security loggers in every switch state; picture
   addresses always answer 200; the OpenAI call logs only error class,
   status and code.
+- **Restore runbook (shared file; Q-088 A, Q-175).** The platform's
+  restore runbook `docs/runbooks/restore.md` is a shared file that I-001
+  also changes (its reader hold and re-application steps, I-001 ADR-012).
+  I-002 adds the planner's restore steps of "Rollback" to it as its own
+  added lines only, in the order stated there ("Order of edits to shared
+  files", ADR-018); nothing else in the runbook changes.
 - **Production switch (DEC-016, ADR-014).** Off by default; with it off every
   planner address answers the same 200 "not available" page; jobs, the
   picture loop's sweeps of stopped attempts and the heartbeat run in every
@@ -1201,6 +1216,7 @@ as added lines only:
 | `apps/ops/inventory.py` | The exception field and "allowed by exception" (DEC-010, ADR-010) and the interim state "allowed by accepted risk until <deadline>" read from the status record (DEC-038, ADR-021); needs the sponsor's allowance in the packet (CON-001) |
 | `config/settings/base.py` | Settings names for the picture key and the picture stand-in switch, with defaults needing no value in the build |
 | Planner tests at the base | Removed or changed only as named in a packet with the sponsor's allowance (DEC-025, ADR-018); kept privacy tests stay byte-identical except the one `"<svg" in opened` assertion in `tests/test_planner_link.py` (readiness-030 F-097, VER-219) |
+| `docs/runbooks/restore.md` | The planner's restore steps of "Rollback", as one added block of I-002's own lines, placed and ordered as "Rollback" states; no existing or I-001 line removed, changed or moved (Q-088 A, Q-175, ADR-018) |
 
 No template, style, URL or deploy file outside the planner changes.
 
@@ -1238,6 +1254,34 @@ planner database's launch record or the status record and never writes a
 new later time (ADR-014); if both databases and the status record have
 lost the launch time, the switch stays off and the lead is told before
 anything else (RISK-222); (7) komy turns the switch on.
+
+**Where these steps are written (Q-088 A, Q-175 "Housekeeping").** Steps
+(1) to (7) go into the platform's shared restore runbook,
+`docs/runbooks/restore.md`, which I-001 also changes: I-001 ADR-012 adds
+its reader hold (switched on in the runbook's shell step, before the web
+process starts) and its re-application steps. The design states the order
+here, so no packet decides it by its own reading of ADR-015:
+- **Lines.** I-002 adds one block of its own lines, headed as the
+  planner's steps, and removes, changes or moves no existing line and no
+  I-001 line. `git diff <Base-sha>` of the file shows added lines only,
+  all inside that one block.
+- **Place in the file.** The block comes after the runbook's existing
+  database restore steps and after I-001's reader-hold and re-application
+  steps when they are in the file; when I-001's lines are not in the file
+  at the packet's Base-sha, the block comes after the existing restore
+  steps, and whichever initiative merges second keeps the other's lines
+  unchanged (ADR-015's rule, applied here by the design). The block's
+  first line says the planner's switch stays off from the restore until
+  step (7), whatever the reader hold's state.
+- **Order in a restore.** The platform's restore and I-001's reader hold
+  come first, as the runbook and I-001 set them; the planner's steps (1)
+  to (7) run after the restored database is up. The planner's
+  steps and I-001's re-application work on different records and may run
+  in either order once the database is up; releasing I-001's hold and
+  step (7) are separate acts by komy.
+- **Proof.** The packet that writes the block names this allowance and
+  this order; its check is the diff above. The steps' content is the
+  list above, unchanged by this addition.
 
 **Launch-time refusal (design-011 F-068).** If startup refuses the switch
 because the status record's launch time differs from a database's, or is
@@ -1485,6 +1529,22 @@ answered as Q-169 to Q-174 and written into requirements v026:
   outcome, a wording entry, or the finding step's date or scope changes.
 
 ## Notes for the lead
+- **Readings confirmed (pass 023).** On 2026-12-15 komy, as
+  product-owner, confirmed readings 59 (b) and 59 (d) (Q-196, "Confirm
+  both (Recommended)", receipt user-turn:2026-12-15/Confirm both
+  (Recommended)) and readings 64 (a) to (f) (Q-195, "Confirm all six
+  (Recommended)", receipt user-turn:2026-12-15/Confirm all six
+  (Recommended)), each as written in "Questions for komy". The design
+  already builds them as written, so nothing else changes; the "still for
+  komy to confirm" wording there and in "Readiness for design review" is
+  v022's and is left as it was.
+- **Restore runbook (pass 023, Q-175).** `docs/runbooks/restore.md` is now
+  on the shared-files list with the planner's steps and their order
+  ("Rollback"), so SLICE-011's packet takes the order from the design and
+  never from its own reading of ADR-015. The designer did not reread the
+  runbook at the current main; the packet's Base-sha decides whether
+  I-001's restore lines are already in it, and "Rollback" covers both
+  cases.
 - **Design choices worth the reviewer's attention.** (1) Test copies,
   the hosted test copy included, never hold an OpenAI key: they use a
   picture stand-in, which FR-026 allows ("or make no pictures at all"). So
@@ -1691,6 +1751,15 @@ it is resolved in pass 020. No finding is disputed.
 | --- | --- | --- |
 | F-074 (low) the no-source eave placeholder ignored the stored ridge, door and dwarf-wall heights | Every height placeholder is its default moved into [L + m, U − m] between its nearest drawn neighbours in the order dwarf wall, door top, eave, ridge (m = 0.05 W), the eave worked first from stored values only; widths cannot be contradicted; a version leaving no room, or with stored heights out of order, fails the build and is refused at startup, so the builder never chooses; fixtures at a type's narrowest (3 m) and widest (9 m) widths with a no-source eave, and a no-room variant | ADR-011 (3a), (7); ADR-003 (9) |
 | Observations | 04 header reworded so the pass-018 line reads as history; a materials figure needing a no-source part shows the no-figure line, with a slicer note for a joint fixture; Q-191 and Q-192 cited with their receipts | 04 header; ADR-003 (9); ADR-011 Context |
+
+## Changes in pass 023
+**Pass 023 (Q-175 "Housekeeping" and komy's confirmations of
+2026-12-15).** Pass 022 otherwise unchanged.
+
+| Item | Change | Where |
+| --- | --- | --- |
+| Q-175 "Housekeeping" (with Q-088 A) | The restore runbook `docs/runbooks/restore.md`, which I-001 also changes, joins I-002's shared files; the planner's restore steps go into it as I-002's own added lines, with their place and order stated by the design | ADR-018; "Deployment"; "Order of edits to shared files"; "Rollback" |
+| Q-195, Q-196 | komy's confirmation of readings 59 (b), 59 (d) and 64 (a) to (f) recorded; no design change | "Notes for the lead" |
 
 ## Changes in pass 022
 **Pass 022 (komy's answers of 2026-12-14).** Pass 021 otherwise unchanged.

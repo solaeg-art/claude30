@@ -8,7 +8,10 @@
 > shared files with the planner's restore steps (ADR-018, "Deployment",
 > "Order of edits to shared files", "Rollback"), and "Notes for the lead"
 > records komy's confirmation of readings 59 (b), 59 (d) and 64 (a) to
-> (f). Everything else is v022 word for word (see "Changes in pass 023").
+> (f). Reworked after review design-022 (F-075): the planner block sits
+> before the runbook step that starts the worker and the web process, and
+> its first line turns the switch off or confirms it off.
+> Everything else is v022 word for word (see "Changes in pass 023").
 > Pass 022 was:
 > the rework of pass 021 for komy's two answers of 2026-12-14: Q-193
 > answered as risk-owner with Ruling B, "No sizes, no post rows" (receipt
@@ -1216,7 +1219,7 @@ as added lines only:
 | `apps/ops/inventory.py` | The exception field and "allowed by exception" (DEC-010, ADR-010) and the interim state "allowed by accepted risk until <deadline>" read from the status record (DEC-038, ADR-021); needs the sponsor's allowance in the packet (CON-001) |
 | `config/settings/base.py` | Settings names for the picture key and the picture stand-in switch, with defaults needing no value in the build |
 | Planner tests at the base | Removed or changed only as named in a packet with the sponsor's allowance (DEC-025, ADR-018); kept privacy tests stay byte-identical except the one `"<svg" in opened` assertion in `tests/test_planner_link.py` (readiness-030 F-097, VER-219) |
-| `docs/runbooks/restore.md` | The planner's restore steps of "Rollback", as one added block of I-002's own lines, placed and ordered as "Rollback" states; no existing or I-001 line removed, changed or moved (Q-088 A, Q-175, ADR-018) |
+| `docs/runbooks/restore.md` | The planner's restore steps of "Rollback", as one added block of I-002's own lines inside the runbook's "## Restore" list, after step 4 and before step 5 (which starts the worker and the web process), its first line turning the planner switch off or confirming it off (design-022 F-075), placed and ordered as "Rollback" states; no existing or I-001 line removed, changed or moved (Q-088 A, Q-175, ADR-018) |
 
 No template, style, URL or deploy file outside the planner changes.
 
@@ -1237,7 +1240,9 @@ visits once the key is set again. Time to roll back code: under 1 hour, by
 komy, guided.
 
 After a platform database restore, the restore runbook's planner steps run
-in order: (1) keep the switch off; (2) reconcile both pots' set-asides with
+in order: (1) turn the switch off, or confirm it is off, before the
+worker and the web process are started again, and keep it off (design-022
+F-075); (2) reconcile both pots' set-asides with
 the live plans from the release facts each plan row holds (first start,
 kept time, held mark and its date): re-create a missing entry for a plan
 that is kept, held, or still inside its release time; give a restored
@@ -1265,23 +1270,46 @@ here, so no packet decides it by its own reading of ADR-015:
   planner's steps, and removes, changes or moves no existing line and no
   I-001 line. `git diff <Base-sha>` of the file shows added lines only,
   all inside that one block.
-- **Place in the file.** The block comes after the runbook's existing
-  database restore steps and after I-001's reader-hold and re-application
-  steps when they are in the file; when I-001's lines are not in the file
-  at the packet's Base-sha, the block comes after the existing restore
-  steps, and whichever initiative merges second keeps the other's lines
-  unchanged (ADR-015's rule, applied here by the design). The block's
-  first line says the planner's switch stays off from the restore until
-  step (7), whatever the reader hold's state.
-- **Order in a restore.** The platform's restore and I-001's reader hold
-  come first, as the runbook and I-001 set them; the planner's steps (1)
-  to (7) run after the restored database is up. The planner's
-  steps and I-001's re-application work on different records and may run
-  in either order once the database is up; releasing I-001's hold and
-  step (7) are separate acts by komy.
+- **Place in the file (design-022 F-075).** The runbook's "## Restore"
+  list (SRC-055) is: 1 scale web and worker to zero; 2 restore the
+  database; 3 replay the ledger; 4 record the audit gap; 5 "start the
+  worker, then the web process"; 6 inbound recovery. The one block goes
+  inside that list, after step 4 and directly before step 5's line,
+  without renumbering any existing step. When I-001 has lines at that
+  point at the packet's Base-sha, the block comes after them; when it does
+  not, whichever initiative merges second keeps the other's lines
+  unchanged (ADR-015's rule, applied here by the design). The file order of
+  I-001's lines and the planner block does not matter, as long as the
+  planner block stays before step 5's line. The block's first line is planner
+  step (1), written as an act: before step 5, turn the planner switch off,
+  or confirm it is off (ADR-014: komy turns it off at once, without a
+  release), and leave it off until planner step (7), whatever the reader
+  hold's state. Its next line says planner steps (2) to (7) are done once
+  the runbook's step 5 has started the worker and the web process.
+- **Order in a restore.** Runbook steps 1 to 4 (with I-001's reader hold,
+  as I-001 places it before the web process starts); then planner step
+  (1), the switch off or confirmed off, after the database restore and
+  before runbook step 5; then runbook step 5 starts the worker and the web
+  process with the planner closed; then planner steps (2) to (7), beside
+  runbook step 6 and I-001's re-application, which work on different
+  records and may run in either order; releasing I-001's hold and planner
+  step (7) are separate acts by komy. The switch off closes the planner's
+  pages and stops new admissions and step 2 requests; it does not stop the
+  background jobs: from step 5 the worker runs the sweeps, the hourly
+  tidy-up and the picture loop's clearing in every switch state
+  (ADR-014), against the restored database before step (2) reconciles the
+  pots. Step (2) is written to repair whatever state it then finds (it
+  rebuilds set-asides from each plan row's release facts and clears every
+  running attempt), so nothing in this order relies on the switch to stop
+  a job.
 - **Proof.** The packet that writes the block names this allowance and
-  this order; its check is the diff above. The steps' content is the
-  list above, unchanged by this addition.
+  this order. Its check: `git diff <Base-sha>` of the file shows added
+  lines only, all inside the one block; the block sits in the "## Restore"
+  list after step 4 and before the line of step 5 ("start the worker, then
+  the web process"); its first line is the switch-off-or-confirm-off act;
+  and every existing step keeps its number. The steps' content is the
+  list above; only step (1) changed in pass 023, from "keep the switch
+  off" to the act and its point (design-022 F-075).
 
 **Launch-time refusal (design-011 F-068).** If startup refuses the switch
 because the status record's launch time differs from a database's, or is
@@ -1760,6 +1788,15 @@ it is resolved in pass 020. No finding is disputed.
 | --- | --- | --- |
 | Q-175 "Housekeeping" (with Q-088 A) | The restore runbook `docs/runbooks/restore.md`, which I-001 also changes, joins I-002's shared files; the planner's restore steps go into it as I-002's own added lines, with their place and order stated by the design | ADR-018; "Deployment"; "Order of edits to shared files"; "Rollback" |
 | Q-195, Q-196 | komy's confirmation of readings 59 (b), 59 (d) and 64 (a) to (f) recorded; no design change | "Notes for the lead"; "Questions for komy"; "Readiness for design review" |
+| design-022 F-075 (medium) | The planner block now sits in the runbook's "## Restore" list after step 4 and before step 5 (start the worker, then the web process); its first line turns the planner switch off or confirms it off there; restore step (1) is written as that act; "Order in a restore" names the point and says the switch does not stop the background jobs (step (2) repairs what they leave); the proof checks the block's place and first line. Still one block, added lines only | "Rollback"; "Order of edits to shared files"; ADR-018 |
+
+## Review design-022 findings
+Each finding of review design-022 (on design v023), by number. No finding
+is disputed.
+
+| Finding | Resolution | Where |
+| --- | --- | --- |
+| F-075 (medium) the runbook block turned the switch "off" only after the runbook had started the web process | The one block is placed in the runbook's "## Restore" list after step 4 and directly before step 5 ("start the worker, then the web process"), still added lines only and one block; its first line turns the planner switch off or confirms it off, after the database restore and before step 5, and keeps it off until planner step (7); planner steps (2) to (7) run after step 5 with the planner closed. "Order in a restore" names that point and does not rely on the switch to stop the background jobs, which run from step 5 in every switch state (ADR-014; step (2) repairs the state they leave). The proof checks the block's place before step 5's line and its first line. The observation on I-001's later merge is answered in "Place in the file": the file order of I-001's lines and the planner block does not matter while the planner block stays before step 5's line | "Rollback" ("Place in the file", "Order in a restore", "Proof", step (1)); "Order of edits to shared files"; ADR-018 |
 
 ## Changes in pass 022
 **Pass 022 (komy's answers of 2026-12-14).** Pass 021 otherwise unchanged.

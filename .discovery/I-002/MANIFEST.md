@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: design-rework
-Current-owner: system-designer
+Status: design-review
+Current-owner: architecture-reviewer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: design-022.md CHANGES_REQUESTED: F-075 (switch-off must come before the worker and web start in the restore runbook) → next: system-designer
+Latest-handoff: design v024 frozen, sha256:aa9753fd4958c568e124a30ea081d810c64970777dddd0086a724ca3c01b794a, closes design-022 F-075 → next: architecture-reviewer
 
 ## Profile
 Profile: sensitive
@@ -167,7 +167,8 @@ Current-handoff: v042
 | delivery/v013 | delivery | v013 | sha256:e8b3b0fe6c1ab1e498b21cea976841c10206b3f939d58fa79dd01cd057da9f09 | invalidated |
 | handoff/v042 | handoff | v042 | sha256:c201196349aaf5655251d5e9dea4bdf3798580149be77f7ea678fcf256bcc017 | invalidated |
 | delivery/v014 | delivery | v014 | sha256:bc17114e33920785b33cf5e6f66be7b5d003b9d391fc4ead696468a59f6c93d1 | invalidated |
-| design/v023 | design | v023 | sha256:f681a46b88f173cd1c1e91c2ec30950af4a51d878873594333f3c263088cffa6 | candidate |
+| design/v023 | design | v023 | sha256:f681a46b88f173cd1c1e91c2ec30950af4a51d878873594333f3c263088cffa6 | withdrawn |
+| design/v024 | design | v024 | sha256:aa9753fd4958c568e124a30ea081d810c64970777dddd0086a724ca3c01b794a | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -932,3 +933,4 @@ Coverage: delivery v014 sha256:bc17114e33920785b33cf5e6f66be7b5d003b9d391fc4ead6
 | 2026-12-15T02:24:46Z | slicing | design-rework | system-designer | gate 4 reopened by komy: Q-175 Housekeeping, answered by komy on 2026-12-11: a small design addition adds the restore runbook to the shared-files list before SLICE-011's packet. komy agreed to reopen for it now.; invalidated: design/v022 delivery/v014 handoff/v042 |
 | 2026-12-15T02:27:25Z | design-rework | design-review | architecture-reviewer | design v023 frozen, sha256:f681a46b88f173cd1c1e91c2ec30950af4a51d878873594333f3c263088cffa6, restore runbook addition per Q-175 |
 | 2026-12-15T02:29:25Z | design-review | design-rework | system-designer | design-022.md CHANGES_REQUESTED: F-075 (switch-off must come before the worker and web start in the restore runbook) |
+| 2026-12-15T02:30:43Z | design-rework | design-review | architecture-reviewer | design v024 frozen, sha256:aa9753fd4958c568e124a30ea081d810c64970777dddd0086a724ca3c01b794a, closes design-022 F-075 |

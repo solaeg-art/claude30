@@ -58,3 +58,4 @@ komy authorised handoff v042 ("Authorize v042 (Recommended)"), allowed the named
 (Recommended)"): the lead may approve TASK-034's spec and merge it after the independent reviewer, the tester
 and CI at the task head all pass. Not covered: komy reads the three new wording lines and confirms the restyled
 drawing is the look they approved (SPIKE-013) before the merge. TASK-032 keeps its own conditions.
+- 2026-12-15: TASK-034 (drawing restyle) merged (PR #47, 6e2c3a8) after komy's look confirmation and reading. SLICE-010 now waits only for TASK-032 (the hosted sitting, after I-001's 8-day test).

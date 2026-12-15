@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: delivery-approval
-Current-owner: human:komy (product-owner)
+Status: slicing
+Current-owner: delivery-slicer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: delivery v015 frozen against design v024, same order as v014: SLICE-011 Now, then SLICE-012, TASK-032 its own hosted step → next: human:komy (product-owner)
+Latest-handoff: delivery v015 approved by komy (product-owner,delivery-rep) against sha256:614cb553c5751089e77fb21f1a935cf9265c9815812c245d3c0c9ab75c13f98f; draft the Now-slice handoff packet → next: delivery-slicer
 
 ## Profile
 Profile: sensitive
@@ -34,7 +34,7 @@ Policy-config-digest: sha256:70a1e411db96cd0912988eca4ddba1a4a3ce7e0ae677c6eb0ef
 
 ## Repository
 Execution-repository: https://github.com/solaeg-art/kenya-poultry
-Base-sha: b44fb933731109dcdc0d7244db2e25c181125bea
+Base-sha: 6e2c3a806a7227d79af5c8a7b640e1758f9d2e30
 Agent-toolkit-version: v1.0.2
 Agent-toolkit-commit: 2db06e7f2ed25721f86de3aa95561f166d9c67c8
 
@@ -55,7 +55,7 @@ Agent-toolkit-commit: 2db06e7f2ed25721f86de3aa95561f166d9c67c8
 ## Baselines
 Current-requirements: v029
 Current-design: v024
-Current-delivery: v014
+Current-delivery: v015
 Current-handoff: v042
 
 | Key | Type | Version | Hash | State |
@@ -169,7 +169,7 @@ Current-handoff: v042
 | delivery/v014 | delivery | v014 | sha256:bc17114e33920785b33cf5e6f66be7b5d003b9d391fc4ead696468a59f6c93d1 | invalidated |
 | design/v023 | design | v023 | sha256:f681a46b88f173cd1c1e91c2ec30950af4a51d878873594333f3c263088cffa6 | withdrawn |
 | design/v024 | design | v024 | sha256:aa9753fd4958c568e124a30ea081d810c64970777dddd0086a724ca3c01b794a | approved |
-| delivery/v015 | delivery | v015 | sha256:614cb553c5751089e77fb21f1a935cf9265c9815812c245d3c0c9ab75c13f98f | candidate |
+| delivery/v015 | delivery | v015 | sha256:614cb553c5751089e77fb21f1a935cf9265c9815812c245d3c0c9ab75c13f98f | approved |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -228,6 +228,7 @@ Current-handoff: v042
 | handoff/v042 | sha256:c201196349aaf5655251d5e9dea4bdf3798580149be77f7ea678fcf256bcc017 | komy | product-owner,sponsor,risk-owner | 2026-12-14T18:06:27Z | Authorize v042 (Recommended) | user-turn:2026-12-14/Authorize v042 (Recommended) | product-owner: SLICE-010 packet with TASK-034 drawing restyle on base b44fb93, every measured check must pass on every made-up fixture and an unmet check or a no on the look returns to Gate 3, TASK-032 waits for the I-001 test. sponsor: test-change allowance for the named TASK-034 lines only (Allow), and the lead may approve the TASK-034 spec and merge after review, tester and CI with komy reading the new lines and the look first. risk-owner: residual risks as listed in v042, already accepted |
 | delivery/v014 | sha256:bc17114e33920785b33cf5e6f66be7b5d003b9d391fc4ead696468a59f6c93d1 | komy | product-owner,delivery-rep | 2026-12-15T02:23:46Z | Approve version 14 (Recommended) | user-turn:2026-12-15/Approve version 14 (Recommended) | product-owner: SLICE-010 building work complete with TASK-034 delivered, TASK-032 its own hosted step after the I-001 test that blocks nothing, SLICE-011 (Claude money limit) is Now, then SLICE-012 with the big per-plan picture. delivery-rep: order confirmed feasible, estimates stay with the building team |
 | design/v024 | sha256:aa9753fd4958c568e124a30ea081d810c64970777dddd0086a724ca3c01b794a | komy | architect,data-owner,risk-owner | 2026-12-15T02:32:20Z | Approve (Recommended) | user-turn:2026-12-15/Approve (Recommended) | architect: the planner's restore steps join the shared restore runbook as one block before the worker and web start, with the switch off first, reversible as runbook wording. data-owner: no personal data or retention change. risk-owner: risks unchanged from v022 and their acceptances stand |
+| delivery/v015 | sha256:614cb553c5751089e77fb21f1a935cf9265c9815812c245d3c0c9ab75c13f98f | komy | product-owner,delivery-rep | 2026-12-15T02:39:50Z | Approve version 15 (Recommended) | user-turn:2026-12-15/Approve version 15 (Recommended) | product-owner: same order as v014 on design v024, SLICE-011 Now then SLICE-012, TASK-032 its own hosted step, restore runbook item met. delivery-rep: order confirmed feasible, estimates stay with the building team |
 
 ## Questions
 | ID | Class | Gate | Question | Answer-owner | Resolution-owner | Due | State | Answer | Receipt |
@@ -536,7 +537,7 @@ Current-handoff: v042
 | RISK-227 | risk-owner | accepted | komy | Accept all three (Recommended) | user-turn:2026-12-14/Accept all three (Recommended) | sha256:1c2fa7afd57a2909b06e012f3015977e45f0d69323fc31a819bd4a397170c677 |
 
 ## Coverage
-Coverage: design v024 sha256:aa9753fd4958c568e124a30ea081d810c64970777dddd0086a724ca3c01b794a: stage=design nodes=211 outcomes=1 requirements=99 verified=99 sliced=0 tasks=0
+Coverage: delivery v015 sha256:614cb553c5751089e77fb21f1a935cf9265c9815812c245d3c0c9ab75c13f98f: stage=delivery nodes=219 outcomes=1 requirements=99 verified=99 sliced=99 tasks=0
 
 ## Invalidations
 | When | From-gate | Impact | Invalidated | Reason | Human | Receipt |
@@ -940,3 +941,4 @@ Coverage: design v024 sha256:aa9753fd4958c568e124a30ea081d810c64970777dddd0086a7
 | 2026-12-15T02:32:20Z | design-approval | design-approved | delivery-slicer | design v024 approved by komy (architect,data-owner,risk-owner) against sha256:aa9753fd4958c568e124a30ea081d810c64970777dddd0086a724ca3c01b794a |
 | 2026-12-15T02:32:28Z | design-approved | slicing | delivery-slicer | design v024 approved. Re-freeze the delivery map from v014 against design v024, then draft the SLICE-011 packet |
 | 2026-12-15T02:34:42Z | slicing | delivery-approval | human:komy (product-owner) | delivery v015 frozen against design v024, same order as v014: SLICE-011 Now, then SLICE-012, TASK-032 its own hosted step |
+| 2026-12-15T02:39:50Z | delivery-approval | slicing | delivery-slicer | delivery v015 approved by komy (product-owner,delivery-rep) against sha256:614cb553c5751089e77fb21f1a935cf9265c9815812c245d3c0c9ab75c13f98f; draft the Now-slice handoff packet |

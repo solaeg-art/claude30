@@ -23,3 +23,5 @@ Recorded by the lead from komy's own answers in chat on 2026-12-15, when komy au
 - readiness-038 F-110: RISK-207's wording should name docs/runbooks/restore.md at the next design reopen.
 - 2026-12-15: komy (sponsor) allowed two named lines in tests/test_planner_task023.py for TASK-036 (line 208 FINAL to 0011_claude_money_ledger, one added made-up ClaudeRate line): "Allow the 2 lines (Recommended)".
 - 2026-12-15: komy decided a money rule the design does not cover (TASK-036 finding 7): a recorded Claude cost counts in the month its start was admitted ("The month it started (Recommended)"). Carry into design at the next money-rules reopen.
+- 2026-12-15: komy read TASK-036's Swahili pause line (message_pause) beside its English line: "All good".
+- TASK-036 review pass 2 finding 3: the exchange-rate table's key is a counter, not a random reference (links to no plan); noted for komy as risk owner (RISK-211 reading).

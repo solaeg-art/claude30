@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: design-rework
-Current-owner: system-designer
+Status: design-review
+Current-owner: architecture-reviewer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: gate 4 reopened by komy: Q-175 Housekeeping, answered by komy on 2026-12-11: a small design addition adds the restore runbook to the shared-files list before SLICE-011's packet. komy agreed to reopen for it now.; invalidated: design/v022 delivery/v014 handoff/v042 → next: system-designer
+Latest-handoff: design v023 frozen, sha256:f681a46b88f173cd1c1e91c2ec30950af4a51d878873594333f3c263088cffa6, restore runbook addition per Q-175 → next: architecture-reviewer
 
 ## Profile
 Profile: sensitive
@@ -167,6 +167,7 @@ Current-handoff: v042
 | delivery/v013 | delivery | v013 | sha256:e8b3b0fe6c1ab1e498b21cea976841c10206b3f939d58fa79dd01cd057da9f09 | invalidated |
 | handoff/v042 | handoff | v042 | sha256:c201196349aaf5655251d5e9dea4bdf3798580149be77f7ea678fcf256bcc017 | invalidated |
 | delivery/v014 | delivery | v014 | sha256:bc17114e33920785b33cf5e6f66be7b5d003b9d391fc4ead696468a59f6c93d1 | invalidated |
+| design/v023 | design | v023 | sha256:f681a46b88f173cd1c1e91c2ec30950af4a51d878873594333f3c263088cffa6 | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -929,3 +930,4 @@ Coverage: delivery v014 sha256:bc17114e33920785b33cf5e6f66be7b5d003b9d391fc4ead6
 | 2026-12-15T02:23:24Z | slicing | delivery-approval | human:komy (product-owner) | delivery v014 frozen: TASK-034 delivered, TASK-032 its own non-blocking hosted step, SLICE-011 Now then SLICE-012 |
 | 2026-12-15T02:23:46Z | delivery-approval | slicing | delivery-slicer | delivery v014 approved by komy (product-owner,delivery-rep) against sha256:bc17114e33920785b33cf5e6f66be7b5d003b9d391fc4ead696468a59f6c93d1; draft the Now-slice handoff packet |
 | 2026-12-15T02:24:46Z | slicing | design-rework | system-designer | gate 4 reopened by komy: Q-175 Housekeeping, answered by komy on 2026-12-11: a small design addition adds the restore runbook to the shared-files list before SLICE-011's packet. komy agreed to reopen for it now.; invalidated: design/v022 delivery/v014 handoff/v042 |
+| 2026-12-15T02:27:25Z | design-rework | design-review | architecture-reviewer | design v023 frozen, sha256:f681a46b88f173cd1c1e91c2ec30950af4a51d878873594333f3c263088cffa6, restore runbook addition per Q-175 |

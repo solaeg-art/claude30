@@ -1512,8 +1512,9 @@ answered as Q-169 to Q-174 and written into requirements v026:
   harm pause counts when pressed; a held step 1 result keeps both until 7
   days after the resume. Built as the approved rules (ADR-007, ADR-019,
   ADR-012; "Money rules").
-- **Analyst readings still for komy to confirm** (requirements v026, not
-  new design questions): 59 (b) (a late confirmer may press again, each
+- **Analyst readings, confirmed by komy on 2026-12-15** (Q-196 for 59 (b)
+  and 59 (d), Q-195 for 64 (a) to (f); requirements v026, not new design
+  questions): 59 (b) (a late confirmer may press again, each
   press a new check, with its own message) and 59 (d) (one shared pause
   message); and 64 (a) to (f) on the withdrawn Confirm (Q-174): (a) the
   date is read as 7 days from komy's resume, released within the hour
@@ -1535,9 +1536,8 @@ answered as Q-169 to Q-174 and written into requirements v026:
   (Recommended)) and readings 64 (a) to (f) (Q-195, "Confirm all six
   (Recommended)", receipt user-turn:2026-12-15/Confirm all six
   (Recommended)), each as written in "Questions for komy". The design
-  already builds them as written, so nothing else changes; the "still for
-  komy to confirm" wording there and in "Readiness for design review" is
-  v022's and is left as it was.
+  already builds them as written, so nothing else changes; "Questions for
+  komy" and "Readiness for design review" now say they are confirmed.
 - **Restore runbook (pass 023, Q-175).** `docs/runbooks/restore.md` is now
   on the shared-files list with the planner's steps and their order
   ("Rollback"), so SLICE-011's packet takes the order from the design and
@@ -1759,7 +1759,7 @@ it is resolved in pass 020. No finding is disputed.
 | Item | Change | Where |
 | --- | --- | --- |
 | Q-175 "Housekeeping" (with Q-088 A) | The restore runbook `docs/runbooks/restore.md`, which I-001 also changes, joins I-002's shared files; the planner's restore steps go into it as I-002's own added lines, with their place and order stated by the design | ADR-018; "Deployment"; "Order of edits to shared files"; "Rollback" |
-| Q-195, Q-196 | komy's confirmation of readings 59 (b), 59 (d) and 64 (a) to (f) recorded; no design change | "Notes for the lead" |
+| Q-195, Q-196 | komy's confirmation of readings 59 (b), 59 (d) and 64 (a) to (f) recorded; no design change | "Notes for the lead"; "Questions for komy"; "Readiness for design review" |
 
 ## Changes in pass 022
 **Pass 022 (komy's answers of 2026-12-14).** Pass 021 otherwise unchanged.
@@ -1906,8 +1906,8 @@ record, DEC-039 included, has its ADR; the Gate 3 check against v026
 led to komy's Option C choice for the picture budget (KES 10,000), which
 ADR-019 and the figures follow, and DEC-041, its corrected record, is
 decided; the questions raised are answered (Q-164 to Q-167, Q-169 to
-Q-174), with readings 59 (b), (d) and 64 (a) to (f) listed for komy to
-confirm; every finding of design-010 to design-013 has a resolution
+Q-174), with readings 59 (b), (d) and 64 (a) to (f) confirmed by komy on
+2026-12-15 (Q-196, Q-195); every finding of design-010 to design-013 has a resolution
 above; the design is built against approved
 requirements v029 with nothing held back for a reopen, and DEC-042,
 decided, is built into "Deployment", VER-205 and RISK-208 (pass 016).

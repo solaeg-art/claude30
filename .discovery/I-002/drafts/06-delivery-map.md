@@ -881,10 +881,12 @@ For the lead, not questions for this map:
   pass mark binds SLICE-015. The map builds them as written; if komy
   changes one, only that page rule, test-set make-up or report changes.
 - **Analyst readings 59 (b), 59 (d) and 64 (a) to (f)** (design v017
-  "Questions for komy") are still for komy to confirm; they bind SLICE-011
-  and SLICE-014, so they are needed before those packets, not before this
-  map. If komy changes one, only a late check's outcome, a wording entry,
-  or the finding step's date or scope changes.
+  "Questions for komy") were confirmed by komy as product-owner on
+  2026-12-15, each as written: 59 (b) and 59 (d) under Q-196 (receipt
+  user-turn:2026-12-15/Confirm both (Recommended)) and 64 (a) to (f) under
+  Q-195 (receipt user-turn:2026-12-15/Confirm all six (Recommended));
+  design v024 "Notes for the lead" records them. They bind SLICE-011 and
+  SLICE-014, which build them as written.
 - **Review design-014's third observation.** Under v026, unchanged on
   this point in v029, a Confirm kept during a harm pause whose step 2 then
   failed can be withdrawn by a later finding, while a Confirm let through

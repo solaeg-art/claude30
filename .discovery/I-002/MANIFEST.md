@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: readiness-review
-Current-owner: independent-challenger
+Status: handoff-approval
+Current-owner: human:komy (product-owner)
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: handoff v044 frozen: SLICE-011 packet, TASK-035 to TASK-040, TASK-032 outside the packet, base 6e2c3a8 → next: independent-challenger
+Latest-handoff: readiness-038.md: READY WITH ACCEPTED RISKS on handoff v044, F-110 to F-113 new for komy at authorisation, F-001 to F-109 closed → next: human:komy (product-owner)
 
 ## Profile
 Profile: sensitive
@@ -945,3 +945,4 @@ Coverage: delivery v015 sha256:614cb553c5751089e77fb21f1a935cf9265c9815812c245d3
 | 2026-12-15T02:34:42Z | slicing | delivery-approval | human:komy (product-owner) | delivery v015 frozen against design v024, same order as v014: SLICE-011 Now, then SLICE-012, TASK-032 its own hosted step |
 | 2026-12-15T02:39:50Z | delivery-approval | slicing | delivery-slicer | delivery v015 approved by komy (product-owner,delivery-rep) against sha256:614cb553c5751089e77fb21f1a935cf9265c9815812c245d3c0c9ab75c13f98f; draft the Now-slice handoff packet |
 | 2026-12-15T02:52:03Z | slicing | readiness-review | independent-challenger | handoff v044 frozen: SLICE-011 packet, TASK-035 to TASK-040, TASK-032 outside the packet, base 6e2c3a8 |
+| 2026-12-15T02:57:20Z | readiness-review | handoff-approval | human:komy (product-owner) | readiness-038.md: READY WITH ACCEPTED RISKS on handoff v044, F-110 to F-113 new for komy at authorisation, F-001 to F-109 closed |

@@ -614,6 +614,7 @@ Coverage: handoff v044 sha256:30a51f9164546600cb12ecf0be67d44694ebbb3ce51d4f431c
 | 2026-12-13T00:13:21Z | handoff/v040 | sha256:a74dad69a5f8e4195738bdd658c982c73f842ad55d7250aa1ff1f95553de88e4 | rejected | route=design-rework; source=export commit a0a13c308baa83862c891f95902a302bb5ecd550 handoff v040 sha256:a74dad69a5f8e4195738bdd658c982c73f842ad55d7250aa1ff1f95553de88e4, building-team T-045 spec draft 2026-12-13; reason=S9 in TASK-025: the made-up house table and plan row at Base-sha 4aedfda hold only width, smallest and largest length and step, no eave or ridge height, dwarf-wall height, door or footbath size as stored engine outputs, which ADR-011 and TASK-025 require. komy chose to add them to the tables properly |
 | 2026-12-13T06:45:36Z | handoff/v041 | sha256:95ece9ccda0bdb992ba6b7f520014e140490991b4b594477e21c6798240db6e8 | exported | commit=a65d305e8023564a9d90aedd173846e6fd4ac698 |
 | 2026-12-14T18:06:39Z | handoff/v042 | sha256:c201196349aaf5655251d5e9dea4bdf3798580149be77f7ea678fcf256bcc017 | exported | commit=f76be9c88b965181b1752adca9ab429c45b414c5 |
+| 2026-12-15T04:26:19Z | handoff/v044 | sha256:30a51f9164546600cb12ecf0be67d44694ebbb3ce51d4f431cd18f2234d88f6b | exported | commit=4247f861abeee8488e9defbc36557a42575a9d28 |
 
 ## Transition log
 | When | From | To | Owner | Evidence |

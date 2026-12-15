@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: ready-with-accepted-risks
-Current-owner: lead
+Status: slicing
+Current-owner: delivery-slicer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: handoff v042 approved by komy (product-owner,sponsor,risk-owner) against sha256:c201196349aaf5655251d5e9dea4bdf3798580149be77f7ea678fcf256bcc017 → next: lead
+Latest-handoff: gate 5 reopened by komy: TASK-034 merged on 2026-12-15 and SLICE-010 holds only TASK-032, which waits for the end of I-001's 8-day test. komy chose to start the picture budget now, so TASK-032 moves into its own small step and SLICE-011 becomes the Now slice.; invalidated: delivery/v013 handoff/v042 → next: delivery-slicer
 
 ## Profile
 Profile: sensitive
@@ -164,8 +164,8 @@ Current-handoff: v042
 | handoff/v041 | handoff | v041 | sha256:95ece9ccda0bdb992ba6b7f520014e140490991b4b594477e21c6798240db6e8 | invalidated |
 | design/v021 | design | v021 | sha256:ee1b7c41144ec1b01b9c2343cbc93eeee5964abe3dee327496e9ff28fe9dcd81 | withdrawn |
 | design/v022 | design | v022 | sha256:cbc38e4939bf788e7c7fb2151c5c15ed648da122966ac1e773957ad4088e6647 | approved |
-| delivery/v013 | delivery | v013 | sha256:e8b3b0fe6c1ab1e498b21cea976841c10206b3f939d58fa79dd01cd057da9f09 | approved |
-| handoff/v042 | handoff | v042 | sha256:c201196349aaf5655251d5e9dea4bdf3798580149be77f7ea678fcf256bcc017 | approved |
+| delivery/v013 | delivery | v013 | sha256:e8b3b0fe6c1ab1e498b21cea976841c10206b3f939d58fa79dd01cd057da9f09 | invalidated |
+| handoff/v042 | handoff | v042 | sha256:c201196349aaf5655251d5e9dea4bdf3798580149be77f7ea678fcf256bcc017 | invalidated |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -561,6 +561,7 @@ Coverage: handoff v042 sha256:c201196349aaf5655251d5e9dea4bdf3798580149be77f7ea6
 | 2026-12-12T23:34:41Z | 5 | SLICE-010 | delivery/v010 handoff/v037 | readiness-034 F-108: SLICE-010 must also link FR-016 step 2 part, VER-027 and RISK-013 for the roadmap, requirements unchanged. komy chose to add them to SLICE-010, so the delivery map links them and the packet carries them | komy | user-turn:2026-12-12/Add them to SLICE-010 |
 | 2026-12-13T00:13:30Z | 4 | ADR-011,ADR-024,SLICE-010 | design/v017 delivery/v011 handoff/v040 | TASK-025 S9: house heights and door and footbath sizes are not stored engine outputs at 4aedfda. komy chose to add them to the made-up house table and store them, so design, delivery and the SLICE-010 packet are updated | komy | user-turn:2026-12-13/Add them to the tables properly |
 | 2026-12-14T15:03:48Z | 3 | DEC-024,ADR-011,SLICE-012,TASK-032 | design/v020 delivery/v012 handoff/v041 | SLICE-010 sitting 2026-12-14: komy accepted the exact drawing's details but found its look not appealing and chose Both, a restyle of our exact labelled drawing towards komy's AI example with colour, shading, iron-sheet roof, mesh, block wall, tank and feed bags, staying exact and the one to build from, plus up to 3 AI pictures marked picture only, not exact sizes. FR-022 already asks for an appealing labelled view, but ADR-011 records the look as plainer than an AI picture, so the drawing-style direction reopens. komy chose to reopen now, and TASK-032 moves to the new packet. | komy | user-turn:2026-12-14/Reopen now (Recommended) |
+| 2026-12-15T02:19:11Z | 5 | SLICE-010,SLICE-011,TASK-032 | delivery/v013 handoff/v042 | TASK-034 merged on 2026-12-15 and SLICE-010 holds only TASK-032, which waits for the end of I-001's 8-day test. komy chose to start the picture budget now, so TASK-032 moves into its own small step and SLICE-011 becomes the Now slice. | komy | user-turn:2026-12-15/Start the picture budget now |
 
 ## Execution handoff receipts
 | When | Key | Hash | Event | Detail |
@@ -919,3 +920,4 @@ Coverage: handoff v042 sha256:c201196349aaf5655251d5e9dea4bdf3798580149be77f7ea6
 | 2026-12-14T18:03:31Z | slicing | readiness-review | independent-challenger | handoff v042 frozen: SLICE-010 packet, TASK-034 drawing restyle and TASK-032 carried, base b44fb93 |
 | 2026-12-14T18:05:55Z | readiness-review | handoff-approval | human:komy (product-owner) | readiness-037.md: READY WITH ACCEPTED RISKS on handoff v042, 0 new findings, F-001 to F-109 closed |
 | 2026-12-14T18:06:28Z | handoff-approval | ready-with-accepted-risks | lead | handoff v042 approved by komy (product-owner,sponsor,risk-owner) against sha256:c201196349aaf5655251d5e9dea4bdf3798580149be77f7ea678fcf256bcc017 |
+| 2026-12-15T02:19:11Z | ready-with-accepted-risks | slicing | delivery-slicer | gate 5 reopened by komy: TASK-034 merged on 2026-12-15 and SLICE-010 holds only TASK-032, which waits for the end of I-001's 8-day test. komy chose to start the picture budget now, so TASK-032 moves into its own small step and SLICE-011 becomes the Now slice.; invalidated: delivery/v013 handoff/v042 |

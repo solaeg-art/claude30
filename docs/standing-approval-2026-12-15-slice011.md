@@ -29,3 +29,4 @@ Recorded by the lead from komy's own answers in chat on 2026-12-15, when komy au
 - 2026-12-15: komy, as architect, allowed a design gap fix for TASK-037: the plan row stores the random reference of its own set-aside ("Allow (Recommended)"); add to ADR-007 (6) at the next design reopen.
 - 2026-12-15: komy (sponsor) allowed one line for TASK-037: tests/test_planner_task023.py line 208 FINAL to the 0012 migration ("Allow line 208 (Recommended)").
 - TASK-037 review findings for the next design reopen: a late-refused Confirm is not counted as a visit (design flow 4 says a Confirm counts); undo_confirm writes no release fact (TASK-039 counts).
+- 2026-12-15: komy read TASK-037's Swahili line message_late: "All good". TASK-037 review pass 2 finding A routed to TASK-038: after a failed settle the pot over-reserves one step 2 most-cost (safe side) until the tidy-up repairs it.

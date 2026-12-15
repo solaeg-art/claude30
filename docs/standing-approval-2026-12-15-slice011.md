@@ -21,3 +21,4 @@ Recorded by the lead from komy's own answers in chat on 2026-12-15, when komy au
 - readiness-038 F-111: the "held until resume" split and the harm-pause parts of VER-008's fixture are carried to
   SLICE-014's packet.
 - readiness-038 F-110: RISK-207's wording should name docs/runbooks/restore.md at the next design reopen.
+- 2026-12-15: komy (sponsor) allowed two named lines in tests/test_planner_task023.py for TASK-036 (line 208 FINAL to 0011_claude_money_ledger, one added made-up ClaudeRate line): "Allow the 2 lines (Recommended)".

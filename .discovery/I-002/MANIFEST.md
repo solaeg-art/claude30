@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: design-review
-Current-owner: architecture-reviewer
+Status: design-approval
+Current-owner: human:komy (architect)
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: design v024 frozen, sha256:aa9753fd4958c568e124a30ea081d810c64970777dddd0086a724ca3c01b794a, closes design-022 F-075 → next: architecture-reviewer
+Latest-handoff: design-023.md PASS on design v024, F-075 fixed, 0 new findings → next: human:komy (architect)
 
 ## Profile
 Profile: sensitive
@@ -934,3 +934,4 @@ Coverage: delivery v014 sha256:bc17114e33920785b33cf5e6f66be7b5d003b9d391fc4ead6
 | 2026-12-15T02:27:25Z | design-rework | design-review | architecture-reviewer | design v023 frozen, sha256:f681a46b88f173cd1c1e91c2ec30950af4a51d878873594333f3c263088cffa6, restore runbook addition per Q-175 |
 | 2026-12-15T02:29:25Z | design-review | design-rework | system-designer | design-022.md CHANGES_REQUESTED: F-075 (switch-off must come before the worker and web start in the restore runbook) |
 | 2026-12-15T02:30:43Z | design-rework | design-review | architecture-reviewer | design v024 frozen, sha256:aa9753fd4958c568e124a30ea081d810c64970777dddd0086a724ca3c01b794a, closes design-022 F-075 |
+| 2026-12-15T02:32:05Z | design-review | design-approval | human:komy (architect) | design-023.md PASS on design v024, F-075 fixed, 0 new findings |

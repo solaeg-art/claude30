@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: delivery-approval
-Current-owner: human:komy (product-owner)
+Status: slicing
+Current-owner: delivery-slicer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: delivery v014 frozen: TASK-034 delivered, TASK-032 its own non-blocking hosted step, SLICE-011 Now then SLICE-012 → next: human:komy (product-owner)
+Latest-handoff: delivery v014 approved by komy (product-owner,delivery-rep) against sha256:bc17114e33920785b33cf5e6f66be7b5d003b9d391fc4ead696468a59f6c93d1; draft the Now-slice handoff packet → next: delivery-slicer
 
 ## Profile
 Profile: sensitive
@@ -55,7 +55,7 @@ Agent-toolkit-commit: 2db06e7f2ed25721f86de3aa95561f166d9c67c8
 ## Baselines
 Current-requirements: v029
 Current-design: v022
-Current-delivery: v013
+Current-delivery: v014
 Current-handoff: v042
 
 | Key | Type | Version | Hash | State |
@@ -166,7 +166,7 @@ Current-handoff: v042
 | design/v022 | design | v022 | sha256:cbc38e4939bf788e7c7fb2151c5c15ed648da122966ac1e773957ad4088e6647 | approved |
 | delivery/v013 | delivery | v013 | sha256:e8b3b0fe6c1ab1e498b21cea976841c10206b3f939d58fa79dd01cd057da9f09 | invalidated |
 | handoff/v042 | handoff | v042 | sha256:c201196349aaf5655251d5e9dea4bdf3798580149be77f7ea678fcf256bcc017 | invalidated |
-| delivery/v014 | delivery | v014 | sha256:bc17114e33920785b33cf5e6f66be7b5d003b9d391fc4ead696468a59f6c93d1 | candidate |
+| delivery/v014 | delivery | v014 | sha256:bc17114e33920785b33cf5e6f66be7b5d003b9d391fc4ead696468a59f6c93d1 | approved |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -223,6 +223,7 @@ Current-handoff: v042
 | design/v022 | sha256:cbc38e4939bf788e7c7fb2151c5c15ed648da122966ac1e773957ad4088e6647 | komy | architect,data-owner,risk-owner | 2026-12-14T17:46:32Z | Approve (Recommended) | user-turn:2026-12-14/Approve (Recommended) | architect: the step 2 page shows one big per-plan AI picture with a bold band above the exact drawing restyled bigger and bolder, and the full size, readability and grey-print checks become must-pass conditions of the building task, reversible in code and wording. data-owner: no house sizes are sent to OpenAI, only bird type, number, part names and county, and the FR-024 example phrase is corrected at the next requirements reopen. risk-owner: RISK-001, RISK-018 and RISK-227 accepted as written in v022, other risks unchanged |
 | delivery/v013 | sha256:e8b3b0fe6c1ab1e498b21cea976841c10206b3f939d58fa79dd01cd057da9f09 | komy | product-owner,delivery-rep | 2026-12-14T17:53:28Z | Approve version 13 (Recommended) | user-turn:2026-12-14/Approve version 13 (Recommended) | product-owner: SLICE-010 stays Now with the drawing restyle task added, its full checks must pass before merge, TASK-032 carried and waiting for the I-001 test, then SLICE-011 and SLICE-012 with the big per-plan picture under Ruling B. delivery-rep: order confirmed feasible, estimates stay with the building team |
 | handoff/v042 | sha256:c201196349aaf5655251d5e9dea4bdf3798580149be77f7ea678fcf256bcc017 | komy | product-owner,sponsor,risk-owner | 2026-12-14T18:06:27Z | Authorize v042 (Recommended) | user-turn:2026-12-14/Authorize v042 (Recommended) | product-owner: SLICE-010 packet with TASK-034 drawing restyle on base b44fb93, every measured check must pass on every made-up fixture and an unmet check or a no on the look returns to Gate 3, TASK-032 waits for the I-001 test. sponsor: test-change allowance for the named TASK-034 lines only (Allow), and the lead may approve the TASK-034 spec and merge after review, tester and CI with komy reading the new lines and the look first. risk-owner: residual risks as listed in v042, already accepted |
+| delivery/v014 | sha256:bc17114e33920785b33cf5e6f66be7b5d003b9d391fc4ead696468a59f6c93d1 | komy | product-owner,delivery-rep | 2026-12-15T02:23:46Z | Approve version 14 (Recommended) | user-turn:2026-12-15/Approve version 14 (Recommended) | product-owner: SLICE-010 building work complete with TASK-034 delivered, TASK-032 its own hosted step after the I-001 test that blocks nothing, SLICE-011 (Claude money limit) is Now, then SLICE-012 with the big per-plan picture. delivery-rep: order confirmed feasible, estimates stay with the building team |
 
 ## Questions
 | ID | Class | Gate | Question | Answer-owner | Resolution-owner | Due | State | Answer | Receipt |
@@ -529,7 +530,7 @@ Current-handoff: v042
 | RISK-227 | risk-owner | accepted | komy | Accept all three (Recommended) | user-turn:2026-12-14/Accept all three (Recommended) | sha256:1c2fa7afd57a2909b06e012f3015977e45f0d69323fc31a819bd4a397170c677 |
 
 ## Coverage
-Coverage: handoff v042 sha256:c201196349aaf5655251d5e9dea4bdf3798580149be77f7ea678fcf256bcc017: stage=handoff nodes=221 outcomes=1 requirements=99 verified=99 sliced=99 tasks=2
+Coverage: delivery v014 sha256:bc17114e33920785b33cf5e6f66be7b5d003b9d391fc4ead696468a59f6c93d1: stage=delivery nodes=219 outcomes=1 requirements=99 verified=99 sliced=99 tasks=0
 
 ## Invalidations
 | When | From-gate | Impact | Invalidated | Reason | Human | Receipt |
@@ -923,3 +924,4 @@ Coverage: handoff v042 sha256:c201196349aaf5655251d5e9dea4bdf3798580149be77f7ea6
 | 2026-12-14T18:06:28Z | handoff-approval | ready-with-accepted-risks | lead | handoff v042 approved by komy (product-owner,sponsor,risk-owner) against sha256:c201196349aaf5655251d5e9dea4bdf3798580149be77f7ea678fcf256bcc017 |
 | 2026-12-15T02:19:11Z | ready-with-accepted-risks | slicing | delivery-slicer | gate 5 reopened by komy: TASK-034 merged on 2026-12-15 and SLICE-010 holds only TASK-032, which waits for the end of I-001's 8-day test. komy chose to start the picture budget now, so TASK-032 moves into its own small step and SLICE-011 becomes the Now slice.; invalidated: delivery/v013 handoff/v042 |
 | 2026-12-15T02:23:24Z | slicing | delivery-approval | human:komy (product-owner) | delivery v014 frozen: TASK-034 delivered, TASK-032 its own non-blocking hosted step, SLICE-011 Now then SLICE-012 |
+| 2026-12-15T02:23:46Z | delivery-approval | slicing | delivery-slicer | delivery v014 approved by komy (product-owner,delivery-rep) against sha256:bc17114e33920785b33cf5e6f66be7b5d003b9d391fc4ead696468a59f6c93d1; draft the Now-slice handoff packet |

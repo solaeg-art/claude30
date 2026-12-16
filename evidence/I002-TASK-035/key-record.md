@@ -11,3 +11,4 @@ Written by the lead from komy's own words. Never paste a key here.
 | Key deleted in the Anthropic console | komy | 2026-12-16 before 17:11Z | komy wrote "I deleted the key and removed the variable"; exact time not given |
 | Variable SPIKE011_ANTHROPIC_KEY removed from the cloud environment | komy | 2026-12-16 before 17:11Z | same message; this running session still holds the old copy in memory until it ends |
 | String search (key form, and the variable's actual value, not printed) over run output, logs, report, records | lead (script scan) + tester (key-form regex) | 2026-12-16 about 17:02Z and 17:15Z | result: 0 hits in both |
+| Hosted test copy settings read by name: no Claude key | komy | 2026-12-16 about 17:14Z | komy wrote "no Claude key there" |

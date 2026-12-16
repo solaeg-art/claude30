@@ -87,3 +87,7 @@ the string search result are in `key-record.md`. This task changes no money sett
 ## Seen by komy
 
 komy wrote "I HAVE SEE THE REPORT" on 2026-12-16 at about 17:13Z (AC4).
+
+## komy's choice after the result (2026-12-16)
+
+The release caps every reply at 1,024 written word-pieces, below the approved design's step limits (step 1: 2,500; step 2: 5,000). komy chose: fix the cap to the design's limits, then run this trial again with a new key. No design fallback (splitting step 2 or a longer timeout) is chosen yet; that waits for the re-test figures.

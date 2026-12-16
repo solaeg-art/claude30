@@ -83,3 +83,7 @@ the string search result are in `key-record.md`. This task changes no money sett
   no code was changed. S13 applies: the lead takes it to komy; no fallback is chosen here.
 - Because replies were cut at 1024, the costs measured (highest step 2 USD 0.0114, step 1 USD 0.0111) are
   what the release spends as it stands, not the cost of a full-length reply.
+
+## Seen by komy
+
+komy wrote "I HAVE SEE THE REPORT" on 2026-12-16 at about 17:13Z (AC4).

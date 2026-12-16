@@ -6,7 +6,7 @@ Written by the lead from komy's own words. Never paste a key here.
 | --- | --- | --- | --- |
 | Spike key created in the Anthropic console, spend limit USD 15 | komy | | |
 | Key added to the cloud environment as the variable SPIKE011_ANTHROPIC_KEY | komy | | |
-| Probe request (key accepted) | lead | | |
+| Probe request (key accepted) | lead | 2026-12-16 about 20:53Z | HTTP 200; 1 step 1 request, USD 0.0183 |
 | Run finished (160 of 160 requests) | lead | | |
 | Key deleted in the Anthropic console | komy | | |
 | Variable SPIKE011_ANTHROPIC_KEY removed from the cloud environment | komy | | |

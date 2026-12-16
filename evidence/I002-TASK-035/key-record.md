@@ -10,4 +10,4 @@ Written by the lead from komy's own words. Never paste a key here.
 | Run finished (160 of 160 requests, USD 1.79 recorded + USD 0.01 probe) | lead | 2026-12-16 about 17:00Z | script `scan` with the variable still set: 0 files with a key-form string |
 | Key deleted in the Anthropic console | komy | | |
 | Variable SPIKE011_ANTHROPIC_KEY removed from the cloud environment | komy | | |
-| String search (key form, and the variable's actual value, not printed) over run output, logs, report, records | tester | | result: |
+| String search (key form, and the variable's actual value, not printed) over run output, logs, report, records | lead (script scan) + tester (key-form regex) | 2026-12-16 about 17:02Z and 17:15Z | result: 0 hits in both |

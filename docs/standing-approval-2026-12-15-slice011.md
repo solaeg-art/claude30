@@ -35,3 +35,4 @@ Recorded by the lead from komy's own answers in chat on 2026-12-15, when komy au
 - 2026-12-15: komy (risk owner, sponsor) chose "Fix it (Recommended)" for TASK-038: a step 1 settle failure keeps the hold open until the tidy-up records it; allowed changing only the hold and set-aside state assertions in tests/test_planner_task036.py tests at lines 726 and 743.
 - TASK-038 review: the hourly run record (ClaudeTidyRun) is never pruned; for the next design reopen.
 - 2026-12-15: TASK-038 merged (PR #50).
+- 2026-12-16: TASK-039 merged (PR #51, merge e08a873), approved under komy's standing approval of 2026-12-15 for SLICE-011.

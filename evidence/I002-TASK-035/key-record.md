@@ -4,8 +4,8 @@ Written by the lead from komy's own words. Never paste a key here.
 
 | Event | Who | Date and time | Note |
 | --- | --- | --- | --- |
-| Spike key created in the Anthropic console, spend limit USD 15 | komy | | |
-| Key added to the cloud environment as the variable SPIKE011_ANTHROPIC_KEY (the platform refuses network secrets for Anthropic hosts) | komy | | |
+| Spike key created in the Anthropic console, spend limit USD 15 | komy | before 2026-12-16 16:52Z | komy wrote "SAVED" at about 16:52Z (UTC); creation time not given separately |
+| Key added to the cloud environment as the variable SPIKE011_ANTHROPIC_KEY (the platform refuses network secrets for Anthropic hosts) | komy | 2026-12-16 about 16:52Z | komy wrote "SAVED"; not visible to the session that was running then, so the trial continues in a new session |
 | First probe request through the proxy | lead | | |
 | Run finished | lead | | |
 | Key deleted in the Anthropic console | komy | | |

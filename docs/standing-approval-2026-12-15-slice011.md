@@ -36,3 +36,4 @@ Recorded by the lead from komy's own answers in chat on 2026-12-15, when komy au
 - TASK-038 review: the hourly run record (ClaudeTidyRun) is never pruned; for the next design reopen.
 - 2026-12-15: TASK-038 merged (PR #50).
 - 2026-12-16: TASK-039 merged (PR #51, merge e08a873), approved under komy's standing approval of 2026-12-15 for SLICE-011.
+- 2026-12-16: komy read TASK-040's planner block in docs/runbooks/restore.md (steps (1) to (7), shown in plain words): "Reads fine" — each step reads as an act they can do from their tablet, guided (AC4).

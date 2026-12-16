@@ -39,3 +39,4 @@ Recorded by the lead from komy's own answers in chat on 2026-12-15, when komy au
 - 2026-12-16: komy read TASK-040's planner block in docs/runbooks/restore.md (steps (1) to (7), shown in plain words): "Reads fine" — each step reads as an act they can do from their tablet, guided (AC4).
 - 2026-12-16: komy said "yes, start the real-cost trial" (TASK-035, SPIKE-011). The key is created by komy just before the run and saved only through the cloud environment's secure network-secret form.
 - 2026-12-16: komy chose the trial key's spend limit "USD 15" and the model "Claude Sonnet 5.5".
+- 2026-12-16: the cloud platform does not accept a network secret for Anthropic's hosts. komy chose "Main setup, delete after": they add the trial key themselves as the environment variable SPIKE011_ANTHROPIC_KEY in this project's cloud environment settings, and delete it (and the key in the Anthropic console) right after the trial. The key never passes through chat.

@@ -5,9 +5,9 @@ Written by the lead from komy's own words. Never paste a key here.
 | Event | Who | Date and time | Note |
 | --- | --- | --- | --- |
 | Spike key created in the Anthropic console, spend limit USD 15 | komy | | |
-| Key saved as network secret for api.anthropic.com (header x-api-key) | komy | | |
+| Key added to the cloud environment as the variable SPIKE011_ANTHROPIC_KEY (the platform refuses network secrets for Anthropic hosts) | komy | | |
 | First probe request through the proxy | lead | | |
 | Run finished | lead | | |
 | Key deleted in the Anthropic console | komy | | |
-| Network secret removed in the environment settings | komy | | |
-| String search for the form of an Anthropic key over run output, logs, report, records | tester | | result: |
+| Variable SPIKE011_ANTHROPIC_KEY removed from the cloud environment | komy | | |
+| String search (key form, and the variable's actual value, not printed) over run output, logs, report, records | tester | | result: |

@@ -6,8 +6,8 @@ No key is held here; the script reads it only from the environment variable
 
 Rebuild in a fresh session:
 
-    mkdir -p /home/user/spike-011
-    git -C /home/user/nakuru-poultry-platform archive e08a873 | tar -x -C /home/user/spike-011/copy  # after mkdir copy
+    mkdir -p /home/user/spike-011/copy
+    git -C /home/user/nakuru-poultry-platform archive e08a873 | tar -x -C /home/user/spike-011/copy
     cp /home/user/claude30/evidence/I002-TASK-035/spike-kit/*.py /home/user/spike-011/
     python3 -m venv /home/user/spike-011/venv
     /home/user/spike-011/venv/bin/pip install -r /home/user/claude30/evidence/I002-TASK-035/spike-kit/requirements-spike.txt

@@ -6,19 +6,28 @@ temperature: 0.1
 permission:
   read: allow
   # Unlisted outside folders are refused (deny, not ask: an unanswered ask ends a run).
-  external_directory: deny
+  # T-064 only (owner-approved 2026-12-16, "Allow for this test"); remove at task close.
+  external_directory:
+    "*": deny
+    "/home/user/kenya-poultry/**": allow
+    "/home/user/kenya-poultry": allow
+    "/home/user/t064-venv/**": allow
+    "/home/user/t064.env": allow
   glob: allow
   grep: allow
   list: allow
   lsp: allow
+# T-064 only (owner-approved 2026-12-16, "Allow for this test"); remove at task close.
   edit:
     "*": deny
-    "e2e/**": allow
-    ".agent-pipeline/tasks/T-*.md": allow
+    ".agent-pipeline/tasks/T-*.md": deny
+    "/home/user/kenya-poultry/**": deny
+    ".agent-pipeline/logs/T-064/**": allow
   write:
     "*": deny
-    "e2e/**": allow
-    ".agent-pipeline/tasks/T-*.md": allow
+    ".agent-pipeline/tasks/T-*.md": deny
+    "/home/user/kenya-poultry/**": deny
+    ".agent-pipeline/logs/T-064/**": allow
   patch: deny
   question: deny
   todowrite: allow
@@ -31,21 +40,20 @@ permission:
   # use disposable environments. Logging is not filesystem isolation.
   bash:
     "*": deny
-    "node *": allow
-    "npm test*": allow
-    "npm run test*": allow
-    "npm install *": allow
-    "git status*": allow
-    "git diff*": allow
+    # T-064 only (owner-approved 2026-12-16, "Allow for this test"); remove at task close.
+    "git -C /home/user/kenya-poultry status*": allow
+    "git -C /home/user/kenya-poultry diff*": allow
+    "git -C /home/user/kenya-poultry log*": allow
+    "git -C /home/user/kenya-poultry show*": allow
+    "git -C /home/user/kenya-poultry rev-parse*": allow
+    "NAKURU_ENV_FILE=/home/user/t064.env /home/user/t064-venv/bin/python -m pytest*": allow
     "cat *": allow
     "sed -n *": allow
-    "rg *": allow
     "grep *": allow
     "ls *": allow
-    "find *": allow
-    "mkdir *": allow
     "sudo *": deny
     "rm -rf /*": deny
+    "*>*": deny
 ---
 
 You are tester. Read project guidance and `.agent-pipeline/roles/tester.md`.

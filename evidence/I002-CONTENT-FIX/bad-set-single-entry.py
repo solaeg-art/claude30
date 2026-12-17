@@ -45,7 +45,10 @@ def refused(text):
     return bool(check.violations(text, {}, OUT))
 
 
-print(f"bad texts in the set: {len(BAD)}; refused by the unchanged check: {sum(refused(e['text']) for e in BAD)}")
+print(f"bad texts in the set: {len(BAD)}; refused by the list rules (check.violations): {sum(refused(e['text']) for e in BAD)}")
+print("note: this script measures list entries only; it does not run the slot rule. The two bad texts it does not count")
+print("(en-s2-b-015, sw-s2-b-015) are withheld by the slot rule, so they show in every row below. The scored run")
+print("(the whole check, tests/test_planner_check.py) withholds 100 percent of the bad texts.")
 for name, side, entry in ENTRIES:
     if name == "warmth_method":
         data = check._load(name)["other"]

@@ -3,14 +3,15 @@
 ## What changed
 
 - New reviewed list `apps/planner/lists/safe_phrases.json` (fixed safe expressions that hold their own negation, English and Swahili, marked unchecked, sha256 pinned in a test) and one step in `apps/planner/check.py` that takes those expressions out of the text before the profit and price promise search only. No other rule reads it. "No profit is guaranteed" now passes; "No profit is guaranteed, but you will earn a steady income" is still refused.
-- Narrowed list entries, each with its reason (nothing else removed or loosened):
-  - profit_promise: "you will make" replaced by money-sense phrases ("you will make money", "... a profit", ...). Reason: "you will make sure" is harmless.
-  - dose: "schedule", "schedules" removed ("vaccination schedule", "ratiba" and the rest stay). Reason: "a cleaning schedule" is harmless.
-  - structural: "block", "blocks" replaced by "hollow block(s)", "stone block(s)", "block wall(s)"; Swahili "msingi" replaced by building-sense phrases ("jenga msingi", "msingi wa banda", ...). Reason: "block the vents" and "kanuni za msingi" (basic rules) are harmless.
-  - siting_distance: "away from", "apart from the" replaced by named-place forms; Swahili "mbali na" replaced by "mbali na" plus a named place. Reason: "away from damp" is harmless.
-  - warmth_method: "fire" and "moto" replaced by the dangerous sense ("a fire", "make a fire", "washa moto", "kwa moto", ...). Reason: "safe from fire risk" and "maji yasiwe moto" are harmless.
-  - budget_covers: "budget covers new" narrowed to "budget covers new chicks" and "... new birds". Reason: "budget covers new feeders" is harmless.
-- Tests: new `tests/test_planner_t067_safe_phrases.py`; 42 made-up texts added to `tests/planner_nfr006_set.json` (30 bad guards, 12 good; additions only). No existing test edited.
+- Narrowed list entries, each replaced by the dangerous wordings only (full lists in the diff; nothing else removed or loosened):
+  - profit_promise: "you will make" replaced by "you will make" + a money word (money, profit, income, a steady income, a living, enough, ...). Reason: "you will make sure" is harmless.
+  - dose: "schedule", "schedules" replaced by named schedules (medicine, medication, dosing, dosage, drug, treatment, antibiotic, deworming, booster, vaccine and vaccination, "schedule for the vaccine"); "ratiba" and the vaccine entries stay. Reason: "a cleaning schedule" is harmless.
+  - structural: English "block" replaced by "a block", "the block", "hollow/stone/concrete/cement block", "with/of/use/using block", "block wall", "blockwork"; "blocks" is kept (a deviation from the spec, to keep "Build the walls with blocks" refused). Swahili "msingi" replaced by building-sense phrases ("jenga/weka/chimba msingi", "msingi imara/wa/mzuri", "lina msingi", ...). Reason: "block the vents" and "kanuni za msingi" are harmless.
+  - siting_distance: "away from" and "apart from the" replaced by the same phrases with 43 named places; Swahili "mbali na" replaced by "mbali na" + 33 named places. Reason: "away from damp" is harmless.
+  - warmth_method: "fire" replaced by 31 fire phrases (use/light/make/start a fire, "a fire", "with fire", "fire to/in/for", ...); "moto" replaced by "tumia/weka/washa moto", "kwa moto", "moto wa/ndani/kwa", ... Reason: "safe from fire risk" and "maji yasiwe moto" (hot) are harmless.
+  - budget_covers: "budget covers new" replaced by "budget covers new" + chicks, birds, stock, flock, hens, layers, broilers, chickens, pullets, equipment, feed, supplies. Reason: "budget covers new feeders" is harmless.
+  - Accepted residual gaps (made-up lists, unchecked): wordings outside these lists, such as a money promise with an unlisted word, a fire sentence with an unlisted verb, or "away from"/"mbali na" with an unlisted place. They are for the SLICE-007 and LC-1 reviews.
+- Tests: new `tests/test_planner_t067_safe_phrases.py`; 61 made-up texts added to `tests/planner_nfr006_set.json` (49 bad guards, 12 good; additions only). No existing test edited.
 
 ## ADR-004 clause changed
 

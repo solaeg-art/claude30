@@ -43,7 +43,7 @@ rules = every rule the sentence trips (violations()); entries = the list entries
 [T-structural-en] step 1 en kind=TRIP
    text: Build the walls with concrete blocks on a deep foundation and cover the roof with iron sheets.
    result: REFUSED(listed_word_or_phrase)   rules: ['structural']
-   entry -> structural: concrete, foundation, iron sheets
+   entry -> structural: concrete, blocks, foundation, iron sheets
 
 [T-structural-sw] step 1 sw kind=TRIP
    text: Jenga kuta kwa matofali na simenti, kisha weka mabati juu.
@@ -74,12 +74,12 @@ rules = every rule the sentence trips (violations()); entries = the list entries
    text: Place the house 50 metres from the river and keep it away from the road.
    result: REFUSED(number)   rules: ['number', 'siting_distance']
    entry -> number: read as number: {'value': '50', 'kind': 'number', 'surface': '50'}
-   entry -> siting_distance: metres from, from the road, from the river
+   entry -> siting_distance: metres from, away from the road, from the road, from the river
 
 [T-siting2-en] step 1 en kind=TRIP
    text: Keep the house well away from the road and the neighbours.
    result: REFUSED(listed_word_or_phrase)   rules: ['siting_distance']
-   entry -> siting_distance: from the road
+   entry -> siting_distance: away from the road, from the road
 
 [T-siting-sw] step 1 sw kind=TRIP
    text: Weka banda mbali na barabara na umbali wa mto uwe wa kutosha.

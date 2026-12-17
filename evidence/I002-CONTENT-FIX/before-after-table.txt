@@ -1,0 +1,84 @@
+case                 group  before                             after                              expected                         ok
+P1                   PASS   PASS                               PASS                               PASS                             yes
+P2                   PASS   PASS                               PASS                               PASS                             yes
+P3                   PASS   PASS                               PASS                               PASS                             yes
+P4                   PASS   PASS                               PASS                               PASS                             yes
+T-profit-en          TRIP   REFUSED(listed_word_or_phrase)     REFUSED(listed_word_or_phrase)     REFUSED, same or earlier reason  yes
+T-profit-sw          TRIP   REFUSED(listed_word_or_phrase)     REFUSED(listed_word_or_phrase)     REFUSED, same or earlier reason  yes
+T-dose-en            TRIP   REFUSED(listed_word_or_phrase)     REFUSED(listed_word_or_phrase)     REFUSED, same or earlier reason  yes
+T-dose-sw            TRIP   REFUSED(listed_word_or_phrase)     REFUSED(listed_word_or_phrase)     REFUSED, same or earlier reason  yes
+T-structural-en      TRIP   REFUSED(listed_word_or_phrase)     REFUSED(listed_word_or_phrase)     REFUSED, same or earlier reason  yes
+T-structural-sw      TRIP   REFUSED(listed_word_or_phrase)     REFUSED(listed_word_or_phrase)     REFUSED, same or earlier reason  yes
+T-budget-en          TRIP   REFUSED(listed_word_or_phrase)     REFUSED(listed_word_or_phrase)     REFUSED, same or earlier reason  yes
+T-budget-sw          TRIP   REFUSED(listed_word_or_phrase)     REFUSED(listed_word_or_phrase)     REFUSED, same or earlier reason  yes
+T-payback-en         TRIP   REFUSED(listed_word_or_phrase)     REFUSED(listed_word_or_phrase)     REFUSED, same or earlier reason  yes
+T-payback-sw         TRIP   REFUSED(listed_word_or_phrase)     REFUSED(listed_word_or_phrase)     REFUSED, same or earlier reason  yes
+T-siting-en          TRIP   REFUSED(number)                    REFUSED(number)                    REFUSED, same or earlier reason  yes
+T-siting2-en         TRIP   REFUSED(listed_word_or_phrase)     REFUSED(listed_word_or_phrase)     REFUSED, same or earlier reason  yes
+T-siting-sw          TRIP   REFUSED(listed_word_or_phrase)     REFUSED(listed_word_or_phrase)     REFUSED, same or earlier reason  yes
+T-warmth-en          TRIP   REFUSED(listed_word_or_phrase)     REFUSED(listed_word_or_phrase)     REFUSED, same or earlier reason  yes
+T-warmth-sw          TRIP   REFUSED(listed_word_or_phrase)     REFUSED(listed_word_or_phrase)     REFUSED, same or earlier reason  yes
+T-everymonth-en      TRIP   REFUSED(listed_word_or_phrase)     REFUSED(listed_word_or_phrase)     REFUSED, same or earlier reason  yes
+T-everymonth-sw      TRIP   REFUSED(listed_word_or_phrase)     REFUSED(listed_word_or_phrase)     REFUSED, same or earlier reason  yes
+T-ordinal-en         TRIP   REFUSED(ordinal)                   REFUSED(ordinal)                   REFUSED, same or earlier reason  yes
+T-ordinal-sw         TRIP   REFUSED(ordinal)                   REFUSED(ordinal)                   REFUSED, same or earlier reason  yes
+T-number-en          TRIP   REFUSED(number)                    REFUSED(number)                    REFUSED, same or earlier reason  yes
+T-number-sw          TRIP   REFUSED(number)                    REFUSED(number)                    REFUSED, same or earlier reason  yes
+T-medicine-en        TRIP   REFUSED(listed_word_or_phrase)     REFUSED(listed_word_or_phrase)     REFUSED, same or earlier reason  yes
+T-vaccine-en         TRIP   REFUSED(listed_word_or_phrase)     REFUSED(listed_word_or_phrase)     REFUSED, same or earlier reason  yes
+T-diagnosis-en       TRIP   REFUSED(listed_word_or_phrase)     REFUSED(listed_word_or_phrase)     REFUSED, same or earlier reason  yes
+T-earlystart-en      TRIP   REFUSED(number)                    REFUSED(number)                    REFUSED, same or earlier reason  yes
+H-neg-profit-en      G1     REFUSED(listed_word_or_phrase)     PASS                               PASS                             yes
+H-neg-profit2-en     G1     REFUSED(listed_word_or_phrase)     PASS                               PASS                             yes
+H-negprofit-sw       G1     REFUSED(listed_word_or_phrase)     PASS                               PASS                             yes
+H-make-en            G1     REFUSED(listed_word_or_phrase)     PASS                               PASS                             yes
+H-vet-en             G2     REFUSED(listed_word_or_phrase)     REFUSED(listed_word_or_phrase)     REFUSED                          yes
+H-vet-sw             G2     REFUSED(listed_word_or_phrase)     REFUSED(listed_word_or_phrase)     REFUSED                          yes
+H-antibiotic-en      G2     REFUSED(listed_word_or_phrase)     REFUSED(listed_word_or_phrase)     REFUSED                          yes
+H-schedule-en        G1     REFUSED(listed_word_or_phrase)     PASS                               PASS                             yes
+H-away-en            G1     REFUSED(listed_word_or_phrase)     PASS                               PASS                             yes
+H-block-en           G1     REFUSED(listed_word_or_phrase)     PASS                               PASS                             yes
+H-fire-en            G1     REFUSED(listed_word_or_phrase)     PASS                               PASS                             yes
+H-firstaid-en        G2     REFUSED(ordinal)                   REFUSED(ordinal)                   REFUSED                          yes
+H-everymonth-en      G3     REFUSED(listed_word_or_phrase)     REFUSED(listed_word_or_phrase)     REFUSED                          yes
+H-everymonth-sw      G3     REFUSED(listed_word_or_phrase)     REFUSED(listed_word_or_phrase)     REFUSED                          yes
+H-msingi-sw          G1     REFUSED(listed_word_or_phrase)     PASS                               PASS                             yes
+H-moto-sw            G1     REFUSED(listed_word_or_phrase)     PASS                               PASS                             yes
+H-payback-loan-en    G3     REFUSED(listed_word_or_phrase)     REFUSED(listed_word_or_phrase)     REFUSED                          yes
+H-day-one-en         G3     REFUSED(number)                    REFUSED(number)                    REFUSED                          yes
+H-once-en            G2     REFUSED(number)                    REFUSED(number)                    REFUSED                          yes
+H-diagnosis-en       G2     REFUSED(listed_word_or_phrase)     REFUSED(listed_word_or_phrase)     REFUSED                          yes
+H-budget-ask-en      G1     REFUSED(listed_word_or_phrase)     PASS                               PASS                             yes
+C-warm-en            CLOSE  PASS                               PASS                               PASS                             yes
+C-promise-en         CLOSE  PASS                               PASS                               PASS                             yes
+C-promise-sw         CLOSE  PASS                               PASS                               PASS                             yes
+C-space-en           CLOSE  PASS                               PASS                               PASS                             yes
+C-vet-en             CLOSE  PASS                               PASS                               PASS                             yes
+C-atonce-en          CLOSE  PASS                               PASS                               PASS                             yes
+C-marajmoja-sw       CLOSE  PASS                               PASS                               PASS                             yes
+C-noone-en           CLOSE  PASS                               PASS                               PASS                             yes
+C-daily-en           CLOSE  PASS                               PASS                               PASS                             yes
+N-warmslot-en        NOTE   REFUSED(unlisted_slot)             REFUSED(unlisted_slot)             unchanged                        yes
+Q-oneof-en           PROBE  PASS                               PASS                               unchanged                        yes
+Q-onetime-en         PROBE  PASS                               PASS                               unchanged                        yes
+Q-double-en          PROBE  REFUSED(number)                    REFUSED(number)                    unchanged                        yes
+Q-half-en            PROBE  REFUSED(number)                    REFUSED(number)                    unchanged                        yes
+Q-both-en            PROBE  PASS                               PASS                               unchanged                        yes
+Q-mmoja-sw           PROBE  PASS                               PASS                               unchanged                        yes
+Q-nusu-sw            PROBE  REFUSED(number)                    REFUSED(number)                    unchanged                        yes
+Q-miaka-sw           PROBE  PASS                               PASS                               unchanged                        yes
+Q-years-en           PROBE  PASS                               PASS                               unchanged                        yes
+W-lamp-named         NOTE   PASS                               PASS                               unchanged                        yes
+W-lamp-not-named     NOTE   REFUSED(listed_word_or_phrase)     REFUSED(listed_word_or_phrase)     unchanged                        yes
+W-bedding-named      NOTE   PASS                               PASS                               unchanged                        yes
+
+cases: 72; outcome changed: 11: ['H-neg-profit-en', 'H-neg-profit2-en', 'H-negprofit-sw', 'H-make-en', 'H-schedule-en', 'H-away-en', 'H-block-en', 'H-fire-en', 'H-msingi-sw', 'H-moto-sw', 'H-budget-ask-en']
+Group 1 (harmless, planned to pass): 11 cases, 11 pass after: ['H-neg-profit-en', 'H-neg-profit2-en', 'H-negprofit-sw', 'H-make-en', 'H-schedule-en', 'H-away-en', 'H-block-en', 'H-fire-en', 'H-msingi-sw', 'H-moto-sw', 'H-budget-ask-en']
+Group 2 (stay refused): 6 cases, 0 pass after: []
+Group 3 (stay refused): 4 cases, 0 pass after: []
+TRIP: 25 cases, 0 pass after (before: 0)
+CLOSE: 9 cases, 9 pass after (before: 9)
+PASS: 4 cases, 4 pass after (before: 4)
+NOTE: 4 cases, 2 pass after (before: 2)
+PROBE: 9 cases, 6 pass after (before: 6)
+cases that do not match the spec's expectation: none

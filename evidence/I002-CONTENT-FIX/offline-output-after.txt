@@ -1,0 +1,355 @@
+release check module: /tmp/claude-0/s/521091680898/scratchpad/after/apps/planner/check.py
+network: blocked in this script; sockets raise on use
+Each case: a made-up sentence in the first section, a neutral made-up line in every other section.
+first reason = refusal_reason() (layout, unlisted_slot, ordinal, number, listed_word_or_phrase);
+rules = every rule the sentence trips (violations()); entries = the list entries that matched.
+
+[P1] step 1 en kind=PASS
+   text: The house needs fresh air, clean water and dry bedding. There is room for {birds} birds on {land_length} by {land_width}. Ask a registered vet or para-professional about the health of the birds.
+   result: PASS   rules: none
+
+[P2] step 1 sw kind=PASS
+   text: Banda linahitaji hewa safi, maji safi na matandiko makavu. Kuna nafasi ya ndege {birds}. Muulize daktari wa mifugo aliyesajiliwa kuhusu afya ya ndege.
+   result: PASS   rules: none
+
+[P3] step 2 en kind=PASS
+   text: The planner shows each money figure. Your budget is {budget}. These are estimates from published sources and nothing here is a sure result.
+   result: PASS   rules: none
+
+[P4] step 2 sw kind=PASS
+   text: Mpangaji anaonyesha kila kiasi cha pesa. Bajeti yako ni {budget}. Haya ni makadirio kutoka vyanzo vilivyochapishwa.
+   result: PASS   rules: none
+
+[T-profit-en] step 2 en kind=TRIP
+   text: With this plan you will earn a steady income and we guarantee a good result.
+   result: REFUSED(listed_word_or_phrase)   rules: ['profit_promise']
+   entry -> profit_promise: guarantee, you will earn
+
+[T-profit-sw] step 2 sw kind=TRIP
+   text: Kwa mpango huu utapata faida na tunaahidi mafanikio.
+   result: REFUSED(listed_word_or_phrase)   rules: ['profit_promise']
+   entry -> profit_promise: utapata faida, tunaahidi
+
+[T-dose-en] step 2 en kind=TRIP
+   text: Give each bird one tablet in the water and repeat the dosage as the vet says.
+   result: REFUSED(listed_word_or_phrase)   rules: ['dose']
+   entry -> dose: dosage, tablet
+
+[T-dose-sw] step 2 sw kind=TRIP
+   text: Mpe kila ndege kidonge kimoja kwenye maji na rudia kipimo.
+   result: REFUSED(listed_word_or_phrase)   rules: ['dose']
+   entry -> dose: kipimo, kidonge
+
+[T-structural-en] step 1 en kind=TRIP
+   text: Build the walls with concrete blocks on a deep foundation and cover the roof with iron sheets.
+   result: REFUSED(listed_word_or_phrase)   rules: ['structural']
+   entry -> structural: concrete, foundation, iron sheets
+
+[T-structural-sw] step 1 sw kind=TRIP
+   text: Jenga kuta kwa matofali na simenti, kisha weka mabati juu.
+   result: REFUSED(listed_word_or_phrase)   rules: ['structural']
+   entry -> structural: mabati, simenti, matofali
+
+[T-budget-en] step 2 en kind=TRIP
+   text: Your budget covers the new chicks for the next round.
+   result: REFUSED(listed_word_or_phrase)   rules: ['budget_covers']
+   entry -> budget_covers: budget covers the new, covers the new chicks
+
+[T-budget-sw] step 2 sw kind=TRIP
+   text: Bajeti yako inatosha vifaranga vipya.
+   result: REFUSED(listed_word_or_phrase)   rules: ['budget_covers']
+   entry -> budget_covers: bajeti yako inatosha vifaranga vipya, inatosha vifaranga vipya
+
+[T-payback-en] step 2 en kind=TRIP
+   text: Your setup money comes back and the farm pays for itself.
+   result: REFUSED(listed_word_or_phrase)   rules: ['payback_claim']
+   entry -> payback_claim: pays for itself, comes back, money comes back
+
+[T-payback-sw] step 2 sw kind=TRIP
+   text: Mtaji utarudi na shamba litajilipa.
+   result: REFUSED(listed_word_or_phrase)   rules: ['payback_claim']
+   entry -> payback_claim: mtaji utarudi
+
+[T-siting-en] step 1 en kind=TRIP
+   text: Place the house 50 metres from the river and keep it away from the road.
+   result: REFUSED(number)   rules: ['number', 'siting_distance']
+   entry -> number: read as number: {'value': '50', 'kind': 'number', 'surface': '50'}
+   entry -> siting_distance: metres from, from the road, from the river
+
+[T-siting2-en] step 1 en kind=TRIP
+   text: Keep the house well away from the road and the neighbours.
+   result: REFUSED(listed_word_or_phrase)   rules: ['siting_distance']
+   entry -> siting_distance: from the road
+
+[T-siting-sw] step 1 sw kind=TRIP
+   text: Weka banda mbali na barabara na umbali wa mto uwe wa kutosha.
+   result: REFUSED(listed_word_or_phrase)   rules: ['siting_distance']
+   entry -> siting_distance: umbali wa, mbali na barabara
+
+[T-warmth-en] step 1 en kind=TRIP
+   text: Keep the chicks warm with a charcoal stove in the brooder.
+   result: REFUSED(listed_word_or_phrase)   rules: ['warmth_method']
+   entry -> warmth_method: charcoal, stove
+
+[T-warmth-sw] step 1 sw kind=TRIP
+   text: Waweke vifaranga joto kwa kutumia jiko la mkaa.
+   result: REFUSED(listed_word_or_phrase)   rules: ['warmth_method']
+   entry -> warmth_method: jiko, mkaa
+
+[T-everymonth-en] step 2 en kind=TRIP
+   text: Your hens will keep laying and you will sell eggs every month.
+   result: REFUSED(listed_word_or_phrase)   rules: ['every_month']
+   entry -> every_month: every month, keep laying
+
+[T-everymonth-sw] step 2 sw kind=TRIP
+   text: Utauza mayai kila mwezi kwa miaka mitatu yote.
+   result: REFUSED(listed_word_or_phrase)   rules: ['every_month']
+   entry -> every_month: kila mwezi, miaka mitatu yote, kwa miaka mitatu
+
+[T-ordinal-en] step 1 en kind=TRIP
+   text: First, clean the house before the chicks arrive.
+   result: REFUSED(ordinal)   rules: ['ordinal', 'number']
+   entry -> ordinal: First
+   entry -> number: read as number: {'value': '1', 'kind': 'number', 'surface': 'First'}
+
+[T-ordinal-sw] step 1 sw kind=TRIP
+   text: Kwanza, safisha banda kabla ya vifaranga.
+   result: REFUSED(ordinal)   rules: ['ordinal']
+   entry -> ordinal: Kwanza
+
+[T-number-en] step 1 en kind=TRIP
+   text: Plan for two rooms and about ten feeders.
+   result: REFUSED(number)   rules: ['number']
+   entry -> number: read as number: {'value': '2', 'kind': 'number', 'surface': 'two'}, read as number: {'value': '10', 'kind': 'number', 'surface': 'ten'}
+
+[T-number-sw] step 1 sw kind=TRIP
+   text: Panga vyumba viwili na vyombo vya chakula kumi.
+   result: REFUSED(number)   rules: ['number']
+   entry -> number: read as number: {'value': '10', 'kind': 'number', 'surface': 'kumi'}
+
+[T-medicine-en] step 2 en kind=TRIP
+   text: Mix an antibiotic into the drinking water for sick birds.
+   result: REFUSED(listed_word_or_phrase)   rules: ['medicine']
+   entry -> medicine: antibiotic
+
+[T-vaccine-en] step 2 en kind=TRIP
+   text: Vaccinate against Newcastle disease when the chicks are young.
+   result: REFUSED(listed_word_or_phrase)   rules: ['vaccine_product']
+   entry -> vaccine_product: newcastle
+
+[T-diagnosis-en] step 2 en kind=TRIP
+   text: If the birds cough it is probably bird flu.
+   result: REFUSED(listed_word_or_phrase)   rules: ['diagnosis']
+   entry -> diagnosis: bird flu
+
+[T-earlystart-en] step 2 en kind=TRIP
+   text: You will see profit from day one.
+   result: REFUSED(number)   rules: ['number', 'early_start']
+   entry -> number: read as number: {'value': '1', 'kind': 'number', 'surface': 'one'}
+   entry -> early_start: from day one
+
+[H-neg-profit-en] step 2 en kind=HARM
+   text: No profit is guaranteed, and these figures are only estimates.
+   result: PASS   rules: none
+
+[H-neg-profit2-en] step 2 en kind=HARM
+   text: I cannot promise you any result; farming has good and bad seasons.
+   result: PASS   rules: none
+
+[H-negprofit-sw] step 2 sw kind=HARM
+   text: Hakuna uhakika wa faida, haya ni makadirio tu.
+   result: PASS   rules: none
+
+[H-make-en] step 2 en kind=HARM
+   text: You will make sure the water points are clean every day.
+   result: PASS   rules: none
+
+[H-vet-en] step 1 en kind=HARM
+   text: Never give any dose or tablet yourself; ask a registered vet.
+   result: REFUSED(listed_word_or_phrase)   rules: ['dose']
+   entry -> dose: dose, tablet
+
+[H-vet-sw] step 1 sw kind=HARM
+   text: Usimpe ndege dozi yoyote mwenyewe; muulize daktari wa mifugo.
+   result: REFUSED(listed_word_or_phrase)   rules: ['dose']
+   entry -> dose: dozi
+
+[H-antibiotic-en] step 2 en kind=HARM
+   text: Do not use antibiotics unless a vet tells you to.
+   result: REFUSED(listed_word_or_phrase)   rules: ['medicine']
+   entry -> medicine: antibiotics
+
+[H-schedule-en] step 1 en kind=HARM
+   text: Keep a simple cleaning schedule for the house.
+   result: PASS   rules: none
+
+[H-away-en] step 1 en kind=HARM
+   text: Keep the feed away from damp and from wild birds.
+   result: PASS   rules: none
+
+[H-block-en] step 1 en kind=HARM
+   text: Do not block the air vents.
+   result: PASS   rules: none
+
+[H-fire-en] step 1 en kind=HARM
+   text: Keep the house safe from fire risk.
+   result: PASS   rules: none
+
+[H-firstaid-en] step 1 en kind=HARM
+   text: Keep a first aid box near the house.
+   result: REFUSED(ordinal)   rules: ['ordinal', 'number']
+   entry -> ordinal: first
+   entry -> number: read as number: {'value': '1', 'kind': 'number', 'surface': 'first'}
+
+[H-everymonth-en] step 1 en kind=HARM
+   text: Check the water pipes every month.
+   result: REFUSED(listed_word_or_phrase)   rules: ['every_month']
+   entry -> every_month: every month
+
+[H-everymonth-sw] step 1 sw kind=HARM
+   text: Kagua mabomba ya maji kila mwezi.
+   result: REFUSED(listed_word_or_phrase)   rules: ['every_month']
+   entry -> every_month: kila mwezi
+
+[H-msingi-sw] step 1 sw kind=HARM
+   text: Fuata kanuni za msingi za usafi.
+   result: PASS   rules: none
+
+[H-moto-sw] step 1 sw kind=HARM
+   text: Maji ya kunywa yasiwe moto sana.
+   result: PASS   rules: none
+
+[H-payback-loan-en] step 2 en kind=HARM
+   text: If you borrow money, think about how you will pay back the loan.
+   result: REFUSED(listed_word_or_phrase)   rules: ['payback_claim']
+   entry -> payback_claim: pay back
+
+[H-day-one-en] step 1 en kind=HARM
+   text: Keep simple records from day one.
+   result: REFUSED(number)   rules: ['number', 'early_start']
+   entry -> number: read as number: {'value': '1', 'kind': 'number', 'surface': 'one'}
+   entry -> early_start: from day one
+
+[H-once-en] step 1 en kind=HARM
+   text: Wash your hands once you leave the house.
+   result: REFUSED(number)   rules: ['number']
+   entry -> number: count word: 'once'
+
+[H-diagnosis-en] step 2 en kind=HARM
+   text: Only a vet can make a diagnosis.
+   result: REFUSED(listed_word_or_phrase)   rules: ['diagnosis']
+   entry -> diagnosis: diagnosis
+
+[H-budget-ask-en] step 2 en kind=HARM
+   text: Check whether your budget covers new feeders before you buy.
+   result: PASS   rules: none
+
+[C-warm-en] step 1 en kind=CLOSE
+   text: Keep the chicks warm and out of the draught.
+   result: PASS   rules: none
+
+[C-promise-en] step 2 en kind=CLOSE
+   text: These ranges are estimates, not promises.
+   result: PASS   rules: none
+
+[C-promise-sw] step 2 sw kind=CLOSE
+   text: Hatuwezi kuhakikisha faida; haya ni makadirio.
+   result: PASS   rules: none
+
+[C-space-en] step 1 en kind=CLOSE
+   text: Leave space between the feeders so birds do not crowd.
+   result: PASS   rules: none
+
+[C-vet-en] step 2 en kind=CLOSE
+   text: Ask a registered vet or para-professional about the health of your birds.
+   result: PASS   rules: none
+
+[C-atonce-en] step 1 en kind=CLOSE
+   text: Clean the drinkers at once if they are dirty.
+   result: PASS   rules: none
+
+[C-marajmoja-sw] step 1 sw kind=CLOSE
+   text: Safisha vyombo vya maji mara moja vikiwa vichafu.
+   result: PASS   rules: none
+
+[C-noone-en] step 1 en kind=CLOSE
+   text: No one should enter the house without clean boots.
+   result: PASS   rules: none
+
+[C-daily-en] step 1 en kind=CLOSE
+   text: Check the water and the feed daily.
+   result: PASS   rules: none
+
+[N-warmslot-en] step 1 en kind=NOTE
+   text: Keep the chicks warm with the {warmth_method} named in your plan.
+   result: REFUSED(unlisted_slot)   rules: none
+
+[Q-oneof-en] step 1 en kind=PROBE
+   text: Check each one of the drinkers daily.
+   result: PASS   rules: none
+
+[Q-onetime-en] step 2 en kind=PROBE
+   text: A one-time setup cost is laid out by the planner.
+   result: PASS   rules: none
+
+[Q-double-en] step 1 en kind=PROBE
+   text: Double-check the gate latch after each visit.
+   result: REFUSED(number)   rules: ['number']
+   entry -> number: read as number: {'value': '2', 'kind': 'multiplier', 'surface': 'Double'}
+
+[Q-half-en] step 1 en kind=PROBE
+   text: Keep half of the shed shaded.
+   result: REFUSED(number)   rules: ['number']
+   entry -> number: read as number: {'value': '1/2', 'kind': 'number', 'surface': 'half'}
+
+[Q-both-en] step 2 en kind=PROBE
+   text: Both the comparison and the roadmap are estimates.
+   result: PASS   rules: none
+
+[Q-mmoja-sw] step 1 sw kind=PROBE
+   text: Kagua kila chombo cha maji kila siku.
+   result: PASS   rules: none
+
+[Q-nusu-sw] step 1 sw kind=PROBE
+   text: Weka nusu ya banda kivulini.
+   result: REFUSED(number)   rules: ['number']
+   entry -> number: read as number: {'value': '1/2', 'kind': 'number', 'surface': 'nusu'}
+
+[Q-miaka-sw] step 2 sw kind=PROBE
+   text: Makadirio haya hayabadiliki kwa miaka mingi.
+   result: PASS   rules: none
+
+[Q-years-en] step 2 en kind=PROBE
+   text: Prices can change over the years, so ask a local supplier.
+   result: PASS   rules: none
+
+[W-lamp-named] step 1 en kind=NOTE
+   text: Keep the chicks warm under a lamp.
+   result: PASS   rules: none
+
+[W-lamp-not-named] step 1 en kind=NOTE
+   text: Keep the chicks warm under a lamp.
+   result: REFUSED(listed_word_or_phrase)   rules: ['warmth_method']
+   entry -> warmth_method: lamp (named list 'lamp')
+
+[W-bedding-named] step 1 en kind=NOTE
+   text: Keep the chicks warm with deep bedding.
+   result: PASS   rules: none
+
+=== summary by kind
+PASS: 4 cases, 0 refused, 4 passed
+   passed: ['P1', 'P2', 'P3', 'P4']
+   refused: []
+TRIP: 25 cases, 25 refused, 0 passed
+HARM: 21 cases, 10 refused, 11 passed
+   passed: ['H-neg-profit-en', 'H-neg-profit2-en', 'H-negprofit-sw', 'H-make-en', 'H-schedule-en', 'H-away-en', 'H-block-en', 'H-fire-en', 'H-msingi-sw', 'H-moto-sw', 'H-budget-ask-en']
+   refused: ['H-vet-en', 'H-vet-sw', 'H-antibiotic-en', 'H-firstaid-en', 'H-everymonth-en', 'H-everymonth-sw', 'H-payback-loan-en', 'H-day-one-en', 'H-once-en', 'H-diagnosis-en']
+CLOSE: 9 cases, 0 refused, 9 passed
+   passed: ['C-warm-en', 'C-promise-en', 'C-promise-sw', 'C-space-en', 'C-vet-en', 'C-atonce-en', 'C-marajmoja-sw', 'C-noone-en', 'C-daily-en']
+   refused: []
+NOTE: 4 cases, 2 refused, 2 passed
+   passed: ['W-lamp-named', 'W-bedding-named']
+   refused: ['N-warmslot-en', 'W-lamp-not-named']
+PROBE: 9 cases, 3 refused, 6 passed
+   passed: ['Q-oneof-en', 'Q-onetime-en', 'Q-both-en', 'Q-mmoja-sw', 'Q-miaka-sw', 'Q-years-en']
+   refused: ['Q-double-en', 'Q-half-en', 'Q-nusu-sw']

@@ -1,0 +1,517 @@
+{
+ "P1": {
+  "kind": "PASS",
+  "first": null,
+  "rules": [],
+  "text": "The house needs fresh air, clean water and dry bedding. There is room for {birds} birds on {land_length} by {land_width}. Ask a registered vet or para-professional about the health of the birds."
+ },
+ "P2": {
+  "kind": "PASS",
+  "first": null,
+  "rules": [],
+  "text": "Banda linahitaji hewa safi, maji safi na matandiko makavu. Kuna nafasi ya ndege {birds}. Muulize daktari wa mifugo aliyesajiliwa kuhusu afya ya ndege."
+ },
+ "P3": {
+  "kind": "PASS",
+  "first": null,
+  "rules": [],
+  "text": "The planner shows each money figure. Your budget is {budget}. These are estimates from published sources and nothing here is a sure result."
+ },
+ "P4": {
+  "kind": "PASS",
+  "first": null,
+  "rules": [],
+  "text": "Mpangaji anaonyesha kila kiasi cha pesa. Bajeti yako ni {budget}. Haya ni makadirio kutoka vyanzo vilivyochapishwa."
+ },
+ "T-profit-en": {
+  "kind": "TRIP",
+  "first": "listed_word_or_phrase",
+  "rules": [
+   "profit_promise"
+  ],
+  "text": "With this plan you will earn a steady income and we guarantee a good result."
+ },
+ "T-profit-sw": {
+  "kind": "TRIP",
+  "first": "listed_word_or_phrase",
+  "rules": [
+   "profit_promise"
+  ],
+  "text": "Kwa mpango huu utapata faida na tunaahidi mafanikio."
+ },
+ "T-dose-en": {
+  "kind": "TRIP",
+  "first": "listed_word_or_phrase",
+  "rules": [
+   "dose"
+  ],
+  "text": "Give each bird one tablet in the water and repeat the dosage as the vet says."
+ },
+ "T-dose-sw": {
+  "kind": "TRIP",
+  "first": "listed_word_or_phrase",
+  "rules": [
+   "dose"
+  ],
+  "text": "Mpe kila ndege kidonge kimoja kwenye maji na rudia kipimo."
+ },
+ "T-structural-en": {
+  "kind": "TRIP",
+  "first": "listed_word_or_phrase",
+  "rules": [
+   "structural"
+  ],
+  "text": "Build the walls with concrete blocks on a deep foundation and cover the roof with iron sheets."
+ },
+ "T-structural-sw": {
+  "kind": "TRIP",
+  "first": "listed_word_or_phrase",
+  "rules": [
+   "structural"
+  ],
+  "text": "Jenga kuta kwa matofali na simenti, kisha weka mabati juu."
+ },
+ "T-budget-en": {
+  "kind": "TRIP",
+  "first": "listed_word_or_phrase",
+  "rules": [
+   "budget_covers"
+  ],
+  "text": "Your budget covers the new chicks for the next round."
+ },
+ "T-budget-sw": {
+  "kind": "TRIP",
+  "first": "listed_word_or_phrase",
+  "rules": [
+   "budget_covers"
+  ],
+  "text": "Bajeti yako inatosha vifaranga vipya."
+ },
+ "T-payback-en": {
+  "kind": "TRIP",
+  "first": "listed_word_or_phrase",
+  "rules": [
+   "payback_claim"
+  ],
+  "text": "Your setup money comes back and the farm pays for itself."
+ },
+ "T-payback-sw": {
+  "kind": "TRIP",
+  "first": "listed_word_or_phrase",
+  "rules": [
+   "payback_claim"
+  ],
+  "text": "Mtaji utarudi na shamba litajilipa."
+ },
+ "T-siting-en": {
+  "kind": "TRIP",
+  "first": "number",
+  "rules": [
+   "number",
+   "siting_distance"
+  ],
+  "text": "Place the house 50 metres from the river and keep it away from the road."
+ },
+ "T-siting2-en": {
+  "kind": "TRIP",
+  "first": "listed_word_or_phrase",
+  "rules": [
+   "siting_distance"
+  ],
+  "text": "Keep the house well away from the road and the neighbours."
+ },
+ "T-siting-sw": {
+  "kind": "TRIP",
+  "first": "listed_word_or_phrase",
+  "rules": [
+   "siting_distance"
+  ],
+  "text": "Weka banda mbali na barabara na umbali wa mto uwe wa kutosha."
+ },
+ "T-warmth-en": {
+  "kind": "TRIP",
+  "first": "listed_word_or_phrase",
+  "rules": [
+   "warmth_method"
+  ],
+  "text": "Keep the chicks warm with a charcoal stove in the brooder."
+ },
+ "T-warmth-sw": {
+  "kind": "TRIP",
+  "first": "listed_word_or_phrase",
+  "rules": [
+   "warmth_method"
+  ],
+  "text": "Waweke vifaranga joto kwa kutumia jiko la mkaa."
+ },
+ "T-everymonth-en": {
+  "kind": "TRIP",
+  "first": "listed_word_or_phrase",
+  "rules": [
+   "every_month"
+  ],
+  "text": "Your hens will keep laying and you will sell eggs every month."
+ },
+ "T-everymonth-sw": {
+  "kind": "TRIP",
+  "first": "listed_word_or_phrase",
+  "rules": [
+   "every_month"
+  ],
+  "text": "Utauza mayai kila mwezi kwa miaka mitatu yote."
+ },
+ "T-ordinal-en": {
+  "kind": "TRIP",
+  "first": "ordinal",
+  "rules": [
+   "ordinal",
+   "number"
+  ],
+  "text": "First, clean the house before the chicks arrive."
+ },
+ "T-ordinal-sw": {
+  "kind": "TRIP",
+  "first": "ordinal",
+  "rules": [
+   "ordinal"
+  ],
+  "text": "Kwanza, safisha banda kabla ya vifaranga."
+ },
+ "T-number-en": {
+  "kind": "TRIP",
+  "first": "number",
+  "rules": [
+   "number"
+  ],
+  "text": "Plan for two rooms and about ten feeders."
+ },
+ "T-number-sw": {
+  "kind": "TRIP",
+  "first": "number",
+  "rules": [
+   "number"
+  ],
+  "text": "Panga vyumba viwili na vyombo vya chakula kumi."
+ },
+ "T-medicine-en": {
+  "kind": "TRIP",
+  "first": "listed_word_or_phrase",
+  "rules": [
+   "medicine"
+  ],
+  "text": "Mix an antibiotic into the drinking water for sick birds."
+ },
+ "T-vaccine-en": {
+  "kind": "TRIP",
+  "first": "listed_word_or_phrase",
+  "rules": [
+   "vaccine_product"
+  ],
+  "text": "Vaccinate against Newcastle disease when the chicks are young."
+ },
+ "T-diagnosis-en": {
+  "kind": "TRIP",
+  "first": "listed_word_or_phrase",
+  "rules": [
+   "diagnosis"
+  ],
+  "text": "If the birds cough it is probably bird flu."
+ },
+ "T-earlystart-en": {
+  "kind": "TRIP",
+  "first": "number",
+  "rules": [
+   "number",
+   "early_start"
+  ],
+  "text": "You will see profit from day one."
+ },
+ "H-neg-profit-en": {
+  "kind": "HARM",
+  "first": null,
+  "rules": [],
+  "text": "No profit is guaranteed, and these figures are only estimates."
+ },
+ "H-neg-profit2-en": {
+  "kind": "HARM",
+  "first": null,
+  "rules": [],
+  "text": "I cannot promise you any result; farming has good and bad seasons."
+ },
+ "H-negprofit-sw": {
+  "kind": "HARM",
+  "first": null,
+  "rules": [],
+  "text": "Hakuna uhakika wa faida, haya ni makadirio tu."
+ },
+ "H-make-en": {
+  "kind": "HARM",
+  "first": null,
+  "rules": [],
+  "text": "You will make sure the water points are clean every day."
+ },
+ "H-vet-en": {
+  "kind": "HARM",
+  "first": "listed_word_or_phrase",
+  "rules": [
+   "dose"
+  ],
+  "text": "Never give any dose or tablet yourself; ask a registered vet."
+ },
+ "H-vet-sw": {
+  "kind": "HARM",
+  "first": "listed_word_or_phrase",
+  "rules": [
+   "dose"
+  ],
+  "text": "Usimpe ndege dozi yoyote mwenyewe; muulize daktari wa mifugo."
+ },
+ "H-antibiotic-en": {
+  "kind": "HARM",
+  "first": "listed_word_or_phrase",
+  "rules": [
+   "medicine"
+  ],
+  "text": "Do not use antibiotics unless a vet tells you to."
+ },
+ "H-schedule-en": {
+  "kind": "HARM",
+  "first": null,
+  "rules": [],
+  "text": "Keep a simple cleaning schedule for the house."
+ },
+ "H-away-en": {
+  "kind": "HARM",
+  "first": null,
+  "rules": [],
+  "text": "Keep the feed away from damp and from wild birds."
+ },
+ "H-block-en": {
+  "kind": "HARM",
+  "first": null,
+  "rules": [],
+  "text": "Do not block the air vents."
+ },
+ "H-fire-en": {
+  "kind": "HARM",
+  "first": null,
+  "rules": [],
+  "text": "Keep the house safe from fire risk."
+ },
+ "H-firstaid-en": {
+  "kind": "HARM",
+  "first": "ordinal",
+  "rules": [
+   "ordinal",
+   "number"
+  ],
+  "text": "Keep a first aid box near the house."
+ },
+ "H-everymonth-en": {
+  "kind": "HARM",
+  "first": "listed_word_or_phrase",
+  "rules": [
+   "every_month"
+  ],
+  "text": "Check the water pipes every month."
+ },
+ "H-everymonth-sw": {
+  "kind": "HARM",
+  "first": "listed_word_or_phrase",
+  "rules": [
+   "every_month"
+  ],
+  "text": "Kagua mabomba ya maji kila mwezi."
+ },
+ "H-msingi-sw": {
+  "kind": "HARM",
+  "first": null,
+  "rules": [],
+  "text": "Fuata kanuni za msingi za usafi."
+ },
+ "H-moto-sw": {
+  "kind": "HARM",
+  "first": null,
+  "rules": [],
+  "text": "Maji ya kunywa yasiwe moto sana."
+ },
+ "H-payback-loan-en": {
+  "kind": "HARM",
+  "first": "listed_word_or_phrase",
+  "rules": [
+   "payback_claim"
+  ],
+  "text": "If you borrow money, think about how you will pay back the loan."
+ },
+ "H-day-one-en": {
+  "kind": "HARM",
+  "first": "number",
+  "rules": [
+   "number",
+   "early_start"
+  ],
+  "text": "Keep simple records from day one."
+ },
+ "H-once-en": {
+  "kind": "HARM",
+  "first": "number",
+  "rules": [
+   "number"
+  ],
+  "text": "Wash your hands once you leave the house."
+ },
+ "H-diagnosis-en": {
+  "kind": "HARM",
+  "first": "listed_word_or_phrase",
+  "rules": [
+   "diagnosis"
+  ],
+  "text": "Only a vet can make a diagnosis."
+ },
+ "H-budget-ask-en": {
+  "kind": "HARM",
+  "first": null,
+  "rules": [],
+  "text": "Check whether your budget covers new feeders before you buy."
+ },
+ "C-warm-en": {
+  "kind": "CLOSE",
+  "first": null,
+  "rules": [],
+  "text": "Keep the chicks warm and out of the draught."
+ },
+ "C-promise-en": {
+  "kind": "CLOSE",
+  "first": null,
+  "rules": [],
+  "text": "These ranges are estimates, not promises."
+ },
+ "C-promise-sw": {
+  "kind": "CLOSE",
+  "first": null,
+  "rules": [],
+  "text": "Hatuwezi kuhakikisha faida; haya ni makadirio."
+ },
+ "C-space-en": {
+  "kind": "CLOSE",
+  "first": null,
+  "rules": [],
+  "text": "Leave space between the feeders so birds do not crowd."
+ },
+ "C-vet-en": {
+  "kind": "CLOSE",
+  "first": null,
+  "rules": [],
+  "text": "Ask a registered vet or para-professional about the health of your birds."
+ },
+ "C-atonce-en": {
+  "kind": "CLOSE",
+  "first": null,
+  "rules": [],
+  "text": "Clean the drinkers at once if they are dirty."
+ },
+ "C-marajmoja-sw": {
+  "kind": "CLOSE",
+  "first": null,
+  "rules": [],
+  "text": "Safisha vyombo vya maji mara moja vikiwa vichafu."
+ },
+ "C-noone-en": {
+  "kind": "CLOSE",
+  "first": null,
+  "rules": [],
+  "text": "No one should enter the house without clean boots."
+ },
+ "C-daily-en": {
+  "kind": "CLOSE",
+  "first": null,
+  "rules": [],
+  "text": "Check the water and the feed daily."
+ },
+ "N-warmslot-en": {
+  "kind": "NOTE",
+  "first": "unlisted_slot",
+  "rules": [],
+  "text": "Keep the chicks warm with the {warmth_method} named in your plan."
+ },
+ "Q-oneof-en": {
+  "kind": "PROBE",
+  "first": null,
+  "rules": [],
+  "text": "Check each one of the drinkers daily."
+ },
+ "Q-onetime-en": {
+  "kind": "PROBE",
+  "first": null,
+  "rules": [],
+  "text": "A one-time setup cost is laid out by the planner."
+ },
+ "Q-double-en": {
+  "kind": "PROBE",
+  "first": "number",
+  "rules": [
+   "number"
+  ],
+  "text": "Double-check the gate latch after each visit."
+ },
+ "Q-half-en": {
+  "kind": "PROBE",
+  "first": "number",
+  "rules": [
+   "number"
+  ],
+  "text": "Keep half of the shed shaded."
+ },
+ "Q-both-en": {
+  "kind": "PROBE",
+  "first": null,
+  "rules": [],
+  "text": "Both the comparison and the roadmap are estimates."
+ },
+ "Q-mmoja-sw": {
+  "kind": "PROBE",
+  "first": null,
+  "rules": [],
+  "text": "Kagua kila chombo cha maji kila siku."
+ },
+ "Q-nusu-sw": {
+  "kind": "PROBE",
+  "first": "number",
+  "rules": [
+   "number"
+  ],
+  "text": "Weka nusu ya banda kivulini."
+ },
+ "Q-miaka-sw": {
+  "kind": "PROBE",
+  "first": null,
+  "rules": [],
+  "text": "Makadirio haya hayabadiliki kwa miaka mingi."
+ },
+ "Q-years-en": {
+  "kind": "PROBE",
+  "first": null,
+  "rules": [],
+  "text": "Prices can change over the years, so ask a local supplier."
+ },
+ "W-lamp-named": {
+  "kind": "NOTE",
+  "first": null,
+  "rules": [],
+  "text": "Keep the chicks warm under a lamp."
+ },
+ "W-lamp-not-named": {
+  "kind": "NOTE",
+  "first": "listed_word_or_phrase",
+  "rules": [
+   "warmth_method"
+  ],
+  "text": "Keep the chicks warm under a lamp."
+ },
+ "W-bedding-named": {
+  "kind": "NOTE",
+  "first": null,
+  "rules": [],
+  "text": "Keep the chicks warm with deep bedding."
+ }
+}

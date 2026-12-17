@@ -15,5 +15,5 @@ Written by the lead from komy's own words. Never paste a key here.
 | Key deleted in the Anthropic console | komy | 2026-12-17 (told the lead by 19:00 UTC) | komy said "Key and variable removed" |
 | Variable SPIKE011_ANTHROPIC_KEY removed from the cloud environment | komy | 2026-12-17 (told the lead by 19:00 UTC) | as above; this running session still holds its start-up copy until it ends, and no further request uses it |
 | String search (key form, and the variable's actual value, not printed) over run output, logs, report, records | lead (script scan) + tester (key-form regex) | 2026-12-17 | script scan over this folder and /home/user/spike-011b/state: 0 files with a key-form string or the variable's value (value not printed); tester-2 key-form regex over this folder and T-065.md: 0 hits |
-| Hosted test copy settings read by name: no Claude key | komy | | |
-| komy read the report (AC7) | komy | | |
+| Hosted test copy settings read by name: no Claude key | komy | 2026-12-17 (told the lead after 19:00 UTC) | komy: "No key" |
+| komy read the report (AC7) | komy | 2026-12-17 (told the lead after 19:00 UTC) | komy: "report read" |

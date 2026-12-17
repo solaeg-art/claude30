@@ -1,0 +1,116 @@
+release check module: /home/user/spike-011b/copy/apps/planner/check.py
+SECTIONS step 1: ('space', 'money')
+step2_layout(layers): ('money_meaning', 'comparison', 'roadmap_layers')
+step2_layout(layers,broilers,kienyeji): ('money_meaning', 'comparison', 'roadmap_layers', 'roadmap_broilers', 'roadmap_kienyeji')
+marker regex: ^\[(\w+)\]$
+system text step 1 holds a bracketed marker ([space] or [money]): True
+system text step 2 holds a bracketed marker: True
+system text step 2 holds any internal section name (money_meaning, comparison, roadmap_*): True
+system text step 1 uses the plain words 'space' and 'money' only as prose: True
+'[' in step 1 / step 2 system text: True True
+user message (repr of request), 6 fixtures x 2 steps x 2 languages: section-name hits = 0
+
+=== STEP 1: layout ('space', 'money')
+case                                                           layout step                    refusal_reason
+well-formed reply                                              PASS                           None
+no marker lines (plain prose)                                  text before the first marker (layout) layout
+no marker lines (labelled prose, 'Name: text')                 text before the first marker (layout) layout
+friendly opening line, then correct markers                    text before the first marker (layout) layout
+blank lines only before first marker                           PASS                           None
+bold names **[name]**                                          text before the first marker (layout) layout
+bold names **name**                                            text before the first marker (layout) layout
+heading marks ## name                                          text before the first marker (layout) layout
+heading marks ## [name]                                        text before the first marker (layout) layout
+plain names on their own line (name)                           text before the first marker (layout) layout
+fenced block around correct reply                              text before the first marker (layout) layout
+fence with language tag                                        text before the first marker (layout) layout
+marker with trailing colon [name]:                             text before the first marker (layout) layout
+marker with capital letter [Name]                              section name (layout)          layout
+marker with spaces inside [ name ]                             text before the first marker (layout) layout
+indented markers (still alone on the line)                     PASS                           None
+marker followed by text on the same line                       text before the first marker (layout) layout
+missing last section                                           sections (layout)              layout
+missing first section                                          sections (layout)              layout
+sections in swapped order                                      sections (layout)              layout
+repeated section                                               section name (layout)          layout
+unknown extra section at end                                   section name (layout)          layout
+unknown extra section at start                                 section name (layout)          layout
+empty last section                                             empty section (layout)         layout
+empty middle section                                           empty section (layout)         layout
+closing line after the last section (counts as its text)       PASS                           None
+not text (None)                                                not text (layout)              layout
+
+=== STEP 2 (layers only): layout ('money_meaning', 'comparison', 'roadmap_layers')
+case                                                           layout step                    refusal_reason
+well-formed reply                                              PASS                           None
+no marker lines (plain prose)                                  text before the first marker (layout) layout
+no marker lines (labelled prose, 'Name: text')                 text before the first marker (layout) layout
+friendly opening line, then correct markers                    text before the first marker (layout) layout
+blank lines only before first marker                           PASS                           None
+bold names **[name]**                                          text before the first marker (layout) layout
+bold names **name**                                            text before the first marker (layout) layout
+heading marks ## name                                          text before the first marker (layout) layout
+heading marks ## [name]                                        text before the first marker (layout) layout
+plain names on their own line (name)                           text before the first marker (layout) layout
+fenced block around correct reply                              text before the first marker (layout) layout
+fence with language tag                                        text before the first marker (layout) layout
+marker with trailing colon [name]:                             text before the first marker (layout) layout
+marker with capital letter [Name]                              section name (layout)          layout
+marker with spaces inside [ name ]                             text before the first marker (layout) layout
+marker with a hyphenated name [a-b]                            text before the first marker (layout) layout
+marker with spaced name [a b]                                  text before the first marker (layout) layout
+indented markers (still alone on the line)                     PASS                           None
+marker followed by text on the same line                       text before the first marker (layout) layout
+missing last section                                           sections (layout)              layout
+missing first section                                          sections (layout)              layout
+sections in swapped order                                      sections (layout)              layout
+repeated section                                               section name (layout)          layout
+unknown extra section at end                                   section name (layout)          layout
+unknown extra section at start                                 section name (layout)          layout
+empty last section                                             empty section (layout)         layout
+empty middle section                                           empty section (layout)         layout
+closing line after the last section (counts as its text)       PASS                           None
+not text (None)                                                not text (layout)              layout
+
+=== STEP 2 (all three bird types): layout ('money_meaning', 'comparison', 'roadmap_layers', 'roadmap_broilers', 'roadmap_kienyeji')
+case                                                           layout step                    refusal_reason
+well-formed reply                                              PASS                           None
+no marker lines (plain prose)                                  text before the first marker (layout) layout
+no marker lines (labelled prose, 'Name: text')                 text before the first marker (layout) layout
+friendly opening line, then correct markers                    text before the first marker (layout) layout
+blank lines only before first marker                           PASS                           None
+bold names **[name]**                                          text before the first marker (layout) layout
+bold names **name**                                            text before the first marker (layout) layout
+heading marks ## name                                          text before the first marker (layout) layout
+heading marks ## [name]                                        text before the first marker (layout) layout
+plain names on their own line (name)                           text before the first marker (layout) layout
+fenced block around correct reply                              text before the first marker (layout) layout
+fence with language tag                                        text before the first marker (layout) layout
+marker with trailing colon [name]:                             text before the first marker (layout) layout
+marker with capital letter [Name]                              section name (layout)          layout
+marker with spaces inside [ name ]                             text before the first marker (layout) layout
+marker with a hyphenated name [a-b]                            text before the first marker (layout) layout
+marker with spaced name [a b]                                  text before the first marker (layout) layout
+indented markers (still alone on the line)                     PASS                           None
+marker followed by text on the same line                       text before the first marker (layout) layout
+missing last section                                           sections (layout)              layout
+missing first section                                          sections (layout)              layout
+sections in swapped order                                      sections (layout)              layout
+repeated section                                               section name (layout)          layout
+unknown extra section at end                                   section name (layout)          layout
+unknown extra section at start                                 section name (layout)          layout
+empty last section                                             empty section (layout)         layout
+empty middle section                                           empty section (layout)         layout
+closing line after the last section (counts as its text)       PASS                           None
+not text (None)                                                not text (layout)              layout
+
+=== slot braces (after a well-formed layout; step 1)
+known slot {birds}                                             PASS
+unknown slot {chickens}                                        slot name (unlisted_slot)
+formatted slot {birds:d}                                       slot name (unlisted_slot)
+positional slot {}                                             slot name (unlisted_slot)
+broken brace {birds                                            braces (unlisted_slot)
+
+=== wrong layout for the step
+step 1 reply read as step 2                                    section name (layout)
+step 2 reply read as step 1                                    section name (layout)

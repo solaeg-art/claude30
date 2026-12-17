@@ -23,5 +23,13 @@ Early stop: if the first 8 step 2 replies are all refused by the check for one r
 "PAUSE (early stop)" and exits with code 4; nothing more is sent and the state stays resumable. The lead tells
 komy; only if komy says to keep running, rerun with `--continue-after-early-stop`.
 
+The pause only fires when the 8 refusals share the same class AND the same sub-reason; 8 refused for different
+sub-reasons do not pause. Exit codes of `run`: 0 finished or batch done, 3 stopped (cap, 3 service refusals, error),
+4 PAUSE (early stop, same reason), 5 WAIT-TIMEOUT (a step 2 request after the 8th waited 150 s, `--gate-wait`, and the first 8
+were still not all recorded; the early-stop check could not be made; nothing more is sent). Exit 2 = refused to start.
+
+The default run state is the absolute path `/home/user/spike-011b/state`; the script refuses any `--state` inside a
+repository (a folder with `.git` above it).
+
 Run state (`/home/user/spike-011b/state`) is not saved here; a rebuilt copy starts the run afresh.
 The script refuses to write into `/home/user/spike-011/` or the T-060 / T-062 evidence folders.

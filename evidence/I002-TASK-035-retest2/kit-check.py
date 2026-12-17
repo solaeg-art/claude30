@@ -36,6 +36,8 @@ cases = [
                                                 road_missing=["roadmap_layers"])),
     ("layers-only", 2, "unknown_slot", dict(outcome="refused_by_check", sub="slot name", cls="layout:unlisted_slot",
                                              outside=["asked_total", "birds_total"])),
+    ("layers-only", 2, "format_slot", dict(outcome="refused_by_check", sub="slot name", cls="layout:unlisted_slot",
+                                            outside=["birds:format"])),
     ("layers-only", 2, "number_outside", dict(outcome="refused_by_check", sub="number", cls="content:number")),
     ("layers-only", 1, "ok", dict(outcome="shown", sub="none", cls="ok")),
     ("far-too-small", 1, "ok", dict(outcome="shown", sub="none", cls="ok")),
@@ -84,7 +86,7 @@ for bad in ("3fe19b6", "e08a873", "1024"):
     check(f"report has no {bad}", bad not in text)
 check("caps read from the release: step 1 2500, step 2 5000", "step 1 2500, step 2 5000" in text)
 check("report prints counts per outcome, class and sub-reason",
-      "Count per outcome, class and sub-reason" in text and "layout:unlisted_slot / slot name: 1" in text
+      "Count per outcome, class and sub-reason" in text and "layout:unlisted_slot / slot name: 2" in text
       and "layout:layout / text before the first marker: 1" in text)
 check("report prints the watch points and the slot-name wall", all(k in text for k in (
     "Watch point 1", "Watch point 2", "Watch point 3", "Slot-name wall")))

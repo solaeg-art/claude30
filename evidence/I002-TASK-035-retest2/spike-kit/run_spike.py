@@ -47,7 +47,7 @@ OLD_DIRS = ("/home/user/spike-011/", "/home/user/claude30/evidence/I002-TASK-035
             "/home/user/claude30/evidence/I002-TASK-035-retest/")
 EARLY_N = 8  # komy (2026-12-17): pause and ask after the first 8 step 2 replies if all 8 are refused for one reason
 FIVE_SLOTS = ("land_length", "land_width", "asked", "birds", "budget")
-DEFAULT_STATE = HERE / "state"
+DEFAULT_STATE = Path("/home/user/spike-011b/state")  # explicit, outside every repository
 
 
 KEY_ENV = "SPIKE011_ANTHROPIC_KEY"
@@ -154,10 +154,13 @@ def observe(reply, layout, kinds, step):
     slots, budget_in, braces_ok = {}, [], True
     for name, lines in sections.items():
         try:
-            for _, field, _, _ in Formatter().parse("\n".join(lines)):
+            for _, field, spec, conv in Formatter().parse("\n".join(lines)):
                 if field is None:
                     continue
-                slots[clean(field)] = slots.get(clean(field), 0) + 1
+                label = clean(field)
+                if spec or conv:  # a format part makes it a different, unlisted slot: keep it visible
+                    label = (label + ":format")[:40]
+                slots[label] = slots.get(label, 0) + 1
                 if field == "budget" and name not in budget_in:
                     budget_in.append(name)
         except ValueError:
@@ -430,6 +433,8 @@ def variant_text(variant, layout, kinds):
         return "\n".join(good.splitlines()[:-2])
     if variant == "unknown_slot":
         return good.replace("{asked}", "{asked_total}").replace("{birds}", "{birds_total}")
+    if variant == "format_slot":
+        return good.replace("{birds}", "{birds:d}")
     if variant == "number_outside":
         return good + "\nAbout 12 birds."
     raise ValueError(variant)
@@ -474,6 +479,10 @@ def make_fake(cfg):
             return Message(variant_text(variant, layout, kinds), 900, 400)
         if layout == "step2" and mode == "step2-bad":  # every step 2 reply: text before the first marker
             return Message(variant_text("text_before", layout, kinds), 900, 400)
+        if layout == "step2" and mode == "step2-sub2":  # same class layout:layout, two layout sub-reasons
+            return Message(variant_text("text_before" if n % 2 else "extra_roadmap", layout, kinds), 900, 400)
+        if mode == "step2-slow3" and n == 3:
+            time.sleep(cfg.get("slow", 4))
         if layout == "step2" and mode == "step2-mixed":  # two different refusal reasons alternate
             return Message(variant_text("text_before" if n % 2 else "unknown_slot", layout, kinds), 900, 400)
         time.sleep(cfg.get("delay", 0.05) * rng.uniform(0.5, 1.5))
@@ -503,9 +512,9 @@ def early_stop(results_path, items):
     if not all(i in byid for i in ids):
         return None
     rows = [byid[i] for i in ids]
-    if all(r["outcome"] == "refused_by_check" for r in rows) and len({r["class"] for r in rows}) == 1:
+    if all(r["outcome"] == "refused_by_check" for r in rows) and len({(r["class"], r.get("sub_reason")) for r in rows}) == 1:
         return (f"PAUSE (early stop): the first {EARLY_N} step 2 replies were all refused by the check for one reason "
-                f"({rows[0]['class']}; sub-reasons: {sorted({r['sub_reason'] for r in rows})}). Nothing more is sent. "
+                f"(class {rows[0]['class']}, sub-reason {rows[0]['sub_reason']}: the same class and the same sub-reason in all {EARLY_N}). Nothing more is sent. "
                 f"Lead: tell komy and ask. Only if komy says to keep running, rerun with --continue-after-early-stop. "
                 f"The run state is kept and resumable.")
     return None
@@ -522,7 +531,9 @@ def early_gate(results_path, items, stop, wait_seconds=150.0):
         time.sleep(0.2)
     if stop.is_set():
         return None
-    return f"PAUSE (early stop): the first {EARLY_N} step 2 replies were not all recorded within {wait_seconds} seconds; nothing more is sent. Lead: look at the run, then rerun."
+    return (f"WAIT-TIMEOUT (not the same-reason stop): the first {EARLY_N} step 2 replies were not all recorded within "
+            f"{wait_seconds:.0f} seconds, so the early-stop check could not be made; nothing more is sent. "
+            f"Lead: look at the run (a slow or lost request), then rerun. Exit code 5.")
 
 
 def cmd_run(args, items, resultfile, label):
@@ -575,13 +586,13 @@ def cmd_run(args, items, resultfile, label):
             return
         if label == "run" and not args.continue_after_early_stop and item["step"] == 2 \
                 and item["id"] not in {i["id"] for i in items[:EARLY_N]}:
-            gate = early_gate(results_path, items, stop)  # waits until the first 8 are recorded
+            gate = early_gate(results_path, items, stop, args.gate_wait)  # waits until the first 8 are recorded
             if gate:
                 with lock:
                     if not stop.is_set():
                         print(gate)
                     stop.set()
-                    stats["paused"] = True
+                    stats["paused"] = 5 if gate.startswith("WAIT-TIMEOUT") else 4
                 return
             if stop.is_set():
                 return
@@ -618,7 +629,7 @@ def cmd_run(args, items, resultfile, label):
     print(f"This run sent {stats['sent']}; spent so far USD {money(stats['spent'], 4)}; "
           f"{remaining} of {len(items)} not yet done")
     if stats.get("paused"):
-        return 4
+        return stats["paused"]
     return 3 if stop.is_set() else 0
 
 
@@ -683,8 +694,8 @@ def watch_points(rows, plan):
         distinct = {}
         for o in obs:
             distinct[o["slots_distinct"]] = distinct.get(o["slots_distinct"], 0) + 1
-        nums = [r for r in seen if r["outcome"] == "refused_by_check" and "number" in (r.get("sub_reason") or "")
-                or r["class"].endswith(":number")]
+        nums = [r for r in seen if r["outcome"] == "refused_by_check"
+                and ("number" in (r.get("sub_reason") or "") or r["class"].endswith(":number"))]
         L += [f"- Layout: section set equals the layout the chosen bird types need in {cnt(lambda o: o['section_set_equals_layout'])} of {len(obs)}; "
               f"same order in {cnt(lambda o: o['section_order_equals_layout'])}; text before the first marker in "
               f"{cnt(lambda o: o['text_lines_before_first_marker'] > 0)}; extra section names in {cnt(lambda o: bool(o['sections_extra']))}; "
@@ -862,13 +873,19 @@ def main():
     ap.add_argument("--fake-slow", type=float, default=0)
     ap.add_argument("--fake-delay", type=float, default=0.05)
     ap.add_argument("--call-log", default="")
-    ap.add_argument("--fake-mode", default="standin", choices=["standin", "step2-bad", "step2-mixed"],
-                    help="offline only: step2-bad = every step 2 reply refused for one reason; step2-mixed = two reasons")
+    ap.add_argument("--fake-mode", default="standin", choices=["standin", "step2-bad", "step2-mixed", "step2-sub2", "step2-slow3"],
+                    help="offline only: step2-bad = every step 2 reply refused for one reason; step2-mixed = two classes; "
+                         "step2-sub2 = one class (layout:layout), two sub-reasons; step2-slow3 = the 3rd call is slow")
+    ap.add_argument("--gate-wait", type=float, default=150.0, help="seconds a step 2 request after the 8th waits for the first 8 (exit 5 if they are not recorded)")
     ap.add_argument("--continue-after-early-stop", action="store_true",
                     help=f"the lead sets this only after komy says to keep running past the early stop ({EARLY_N} step 2 replies)")
     ap.add_argument("--test-budget", type=float, default=0, help="offline only: shorten the 90-second budget")
     args = ap.parse_args()
     if args.command != "scan":
+        for parent in (Path(args.state).resolve(), *Path(args.state).resolve().parents):
+            if (parent / ".git").exists():  # run state must be outside every repository
+                print(f"STOP: --state {args.state} is inside a repository ({parent}); run state must be outside every repository")
+                return 2
         for old in OLD_DIRS:  # the old runs' evidence and state are never written by this kit
             for path in (args.out, args.state):
                 resolved = str(Path(path).resolve()).rstrip("/") + "/"

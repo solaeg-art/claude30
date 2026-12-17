@@ -12,8 +12,8 @@ Written by the lead from komy's own words. Never paste a key here.
 | Probe request (key accepted) | lead | 2026-12-17 (just after "go") | HTTP 200; USD 0.0135; probe reply refused by the check (content:number) |
 | Early stop (first 8 step 2 replies all refused for one reason): pause, komy asked, komy's answer | lead / komy | — | did not happen: the first 8 step 2 refusals had different reasons |
 | Run finished (160 of 160 requests) | lead | 2026-12-17 (two batches, no stop) | USD 3.7093 for the 160, plus USD 0.0135 probe = USD 3.7228 |
-| Key deleted in the Anthropic console | komy | | |
-| Variable SPIKE011_ANTHROPIC_KEY removed from the cloud environment | komy | | |
+| Key deleted in the Anthropic console | komy | 2026-12-17 (told the lead by 19:00 UTC) | komy said "Key and variable removed" |
+| Variable SPIKE011_ANTHROPIC_KEY removed from the cloud environment | komy | 2026-12-17 (told the lead by 19:00 UTC) | as above; this running session still holds its start-up copy until it ends, and no further request uses it |
 | String search (key form, and the variable's actual value, not printed) over run output, logs, report, records | lead (script scan) + tester (key-form regex) | 2026-12-17 | script scan over this folder and /home/user/spike-011b/state: 0 files with a key-form string or the variable's value (value not printed); tester-2 key-form regex over this folder and T-065.md: 0 hits |
 | Hosted test copy settings read by name: no Claude key | komy | | |
 | komy read the report (AC7) | komy | | |

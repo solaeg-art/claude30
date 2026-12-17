@@ -1,0 +1,7 @@
+sha256 of four release files, kenya-poultry b991c23. The clone and the copy used by offline-check.py
+(/home/user/spike-011b/copy) gave the same values (checked by senior-dev, T-066 pass 2).
+The exported source under .agent-pipeline/logs/T-066/release-b991c23/ (flat layout: check.py, client.py, plans.py, numreader/reader.py) gave the same values too.
+6a6a75e18ddbbcf4f6c9789d9a1e97d423d0ed5bdfa0b351bf6c53e377ef25dd  apps/planner/check.py
+df3596ba628abaf9a8859825663b9b58c42c1bac4136633c705bdf26d3a3aee3  apps/planner/client.py
+3224f505f8742f82c8e3b7cd17fd02bb7e7c5dfa5e42377cd64339b546192ded  apps/planner/plans.py
+40d6ce5a9ed07f666cd43d01cd5d600573d3deb76eb903f824f8708abc66b5af  apps/numreader/reader.py

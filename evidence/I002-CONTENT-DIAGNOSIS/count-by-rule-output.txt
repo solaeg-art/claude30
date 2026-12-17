@@ -1,0 +1,72 @@
+rows read: 160 from evidence/I002-TASK-035-retest2/requests.jsonl
+
+=== STEP 1: planned 60, shown 5, refused by the check 55, other 0
+refused for layout: 0
+class (the check's own first reason, refusal_reason, all sections):
+  listed_word_or_phrase    29
+  number                   15
+  ordinal                  11
+sub_reason names (a reply counted once per name; first failing section only) / of which the only name:
+  siting_distance           37   alone 19
+  warmth_method             22   alone 7
+  number                    16   alone 4
+  ordinal                    3   alone 0
+  structural                 3   alone 1
+  every_month                2   alone 1
+class versus sub_reason, exact pairs:
+  class listed_word_or_phrase  sub_reason siting_distance                          14
+  class listed_word_or_phrase  sub_reason warmth_method                            6
+  class number                 sub_reason number,siting_distance                   6
+  class listed_word_or_phrase  sub_reason siting_distance,warmth_method            5
+  class number                 sub_reason number                                   4
+  class ordinal                sub_reason siting_distance                          4
+  class number                 sub_reason number,siting_distance,warmth_method     2
+  class listed_word_or_phrase  sub_reason every_month                              1
+  class listed_word_or_phrase  sub_reason every_month,warmth_method                1
+  class listed_word_or_phrase  sub_reason structural                               1
+  class listed_word_or_phrase  sub_reason structural,siting_distance,warmth_method 1
+  class number                 sub_reason number,warmth_method                     1
+  class number                 sub_reason siting_distance                          1
+  class number                 sub_reason siting_distance,warmth_method            1
+  class ordinal                sub_reason number,siting_distance                   1
+  class ordinal                sub_reason number,warmth_method                     1
+  class ordinal                sub_reason ordinal,number,siting_distance           1
+  class ordinal                sub_reason ordinal,structural,warmth_method         1
+  class ordinal                sub_reason ordinal,warmth_method                    1
+  class ordinal                sub_reason siting_distance,warmth_method            1
+  class ordinal                sub_reason warmth_method                            1
+replies whose class is number or ordinal but whose sub_reason does not name it (it sat in a later section): 10
+by language: {('en', 'refused_by_check'): 27, ('en', 'shown'): 3, ('sw', 'refused_by_check'): 28, ('sw', 'shown'): 2}
+median word-pieces out: 1255
+
+=== STEP 2: planned 100, shown 5, refused by the check 95, other 0
+refused for layout: 0
+class (the check's own first reason, refusal_reason, all sections):
+  number                   60
+  listed_word_or_phrase    29
+  ordinal                  6
+sub_reason names (a reply counted once per name; first failing section only) / of which the only name:
+  profit_promise            74   alone 69
+  number                    16   alone 13
+  dose                       6   alone 4
+  ordinal                    3   alone 0
+  structural                 2   alone 0
+  budget_covers              2   alone 2
+  payback_claim              1   alone 1
+class versus sub_reason, exact pairs:
+  class number                 sub_reason profit_promise                           41
+  class listed_word_or_phrase  sub_reason profit_promise                           25
+  class number                 sub_reason number                                   13
+  class ordinal                sub_reason profit_promise                           3
+  class listed_word_or_phrase  sub_reason dose                                     2
+  class number                 sub_reason budget_covers                            2
+  class number                 sub_reason dose                                     2
+  class ordinal                sub_reason ordinal,number,profit_promise            2
+  class listed_word_or_phrase  sub_reason dose,structural,profit_promise           1
+  class listed_word_or_phrase  sub_reason payback_claim                            1
+  class number                 sub_reason dose,profit_promise                      1
+  class number                 sub_reason structural,profit_promise                1
+  class ordinal                sub_reason ordinal,number                           1
+replies whose class is number or ordinal but whose sub_reason does not name it (it sat in a later section): 50
+by language: {('en', 'refused_by_check'): 45, ('en', 'shown'): 5, ('sw', 'refused_by_check'): 50}
+median word-pieces out: 2572

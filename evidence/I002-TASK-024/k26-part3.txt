@@ -1,0 +1,38 @@
+cat >> /root/t024-search.py <<'PY'
+def ts_of(line):
+    match = re.match(r"^(\d{4}-\d\d-\d\d[T ]\d\d:\d\d:\d\d)", line)
+    if not match:
+        return None
+    try:
+        moment = datetime.datetime.strptime(
+            match.group(1).replace(" ", "T"), "%Y-%m-%dT%H:%M:%S")
+        return int(moment.replace(tzinfo=datetime.timezone.utc).timestamp())
+    except ValueError:
+        return None
+
+
+def hits_of(line):
+    return sorted(label[term] for term in terms if term in line)
+
+
+print("window @%d (%s) .. @%d (%s)" % (start, iso(start), end, iso(end)))
+print("db=%s" % db_name)
+db_lines = journal("CONTAINER_NAME=" + db_name)
+db_bad = 0
+for kind in ("ERROR", "WARNING", "STATEMENT", "DETAIL"):
+    count = sum(1 for line in db_lines if kind in line)
+    db_bad += count
+    print("db new-window %s lines: %d" % (kind, count))
+bad = show("journal (all)", scan(journal()))
+try:
+    names = subprocess.run(
+        ["docker", "ps", "-a", "--filter",
+         "label=com.docker.compose.project=nakuru-test",
+         "--format", "{{.Names}}"],
+        capture_output=True, text=True, timeout=30).stdout.split()
+except Exception:
+    names = []
+for name in names:
+    bad |= show("journal " + name, scan(journal("CONTAINER_NAME=" + name)))
+text_files = []
+PY

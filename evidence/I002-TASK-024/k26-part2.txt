@@ -1,0 +1,38 @@
+cat >> /root/t024-search.py <<'PY'
+    try:
+        proc = subprocess.run(cmd, capture_output=True, text=True,
+                              errors="replace", timeout=900)
+        return proc.stdout.splitlines()
+    except Exception:
+        return []
+
+
+def lines_of(path):
+    opener = gzip.open if path.endswith(".gz") else open
+    try:
+        with opener(path, "rt", errors="replace") as handle:
+            for line in handle:
+                yield line
+    except Exception:
+        return
+
+
+def scan(lines):
+    counts = {term: 0 for term in terms}
+    for line in lines:
+        for term in terms:
+            if term in line:
+                counts[term] += 1
+    return counts
+
+
+def show(name, counts):
+    hits = {label[term]: count for term, count in counts.items() if count}
+    if hits:
+        print("MATCH", name, hits)
+        return True
+    print("ok", name, "0 matches")
+    return False
+
+
+PY

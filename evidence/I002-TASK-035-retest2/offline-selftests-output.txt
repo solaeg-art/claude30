@@ -1,0 +1,99 @@
+run_spike.py in use equals the kit copy: yes
+SPIKE011_ANTHROPIC_KEY: not set (checked by name)
+
+=== AC1 (a): default run (default --out and default --state), 12 fake requests
+$ run_spike.py selftest --max-requests 12
+run: 0 done, 12 to send this run, 0 interrupted
+This run sent 12; spent so far USD 0.1449; 148 of 160 not yet done
+exit 0
+default state files: sent-run.jsonl
+git status after (paths changed or new, compared with before):
+  > ?? evidence/I002-TASK-035-retest2/requests.jsonl
+old folders touched: 0
+default state path is outside every repository: fatal: not a git repository (or any of the parent directories): .git
+
+=== AC1 (a), refusals: --state inside a repository, and old folders
+$ run_spike.py selftest --state /home/user/claude30/evidence/I002-TASK-035-retest2/state-test --max-requests 1
+STOP: --state /home/user/claude30/evidence/I002-TASK-035-retest2/state-test is inside a repository (/home/user/claude30); run state must be outside every repository
+exit 2
+$ run_spike.py selftest --state /home/user/spike-011b/scratch/s0 --out /home/user/claude30/evidence/I002-TASK-035-retest --max-requests 1
+STOP: /home/user/claude30/evidence/I002-TASK-035-retest is an old run's folder (/home/user/claude30/evidence/I002-TASK-035-retest/); this kit writes only to its own new folders
+exit 2
+$ run_spike.py selftest --state /home/user/spike-011/state --max-requests 1
+STOP: /home/user/spike-011/state is an old run's folder (/home/user/spike-011/); this kit writes only to its own new folders
+exit 2
+evidence state-test folder exists: ls: cannot access '/home/user/claude30/evidence/I002-TASK-035-retest2/state-test': No such file or directory
+
+=== AC1 (d): full selftest of 160, kill -9 after 12 calls, resume
+run-offline-checks.sh: line 32:  5492 Killed                  $PY run_spike.py selftest --state $S/sd --out $S/od --fake-delay 0.5 --call-log $S/call-d.log > $S/d1.log 2>&1
+at kill: calls 12, sent markers 12, results 8
+$ run_spike.py selftest --state /home/user/spike-011b/scratch/sd --out /home/user/spike-011b/scratch/od --fake-delay 0.02 --call-log /home/user/spike-011b/scratch/call-d.log
+INTERRUPTED earlier (sent, no result; NOT resent, may have been paid): ['s2-009', 's2-010', 's2-011', 's2-012']
+  rerun with --retry-interrupted to send these again
+run: 8 done, 148 to send this run, 4 interrupted
+
+
+This run sent 148; spent so far USD 1.9072; 4 of 160 not yet done
+exit 0
+after resume: call-log lines 160; sent ids 160 distinct 160; results 156
+
+=== AC1 (d): key scrubber and refusals (made-up values only; real variable never used)
+This run sent 6; spent so far USD 0.0477; 154 of 160 not yet done
+files holding the made-up key value (output, rows, state): 0
+$ scan (planted key-form file, planted plain variable value):
+THE VALUE OF SPIKE011_ANTHROPIC_KEY FOUND in scanroot/b.txt
+KEY-FORM STRING FOUND in scanroot/a.txt
+scan finished: 2 file(s) with a key-form string
+$ probe, variable unset:
+STOP: SPIKE011_ANTHROPIC_KEY is not set in the environment. Add it to the cloud environment (komy's step), start a new session, and run again.
+exit 2
+$ probe, made-up variable and ANTHROPIC_API_KEY=x (stops before any request):
+STOP:
+  ANTHROPIC_API_KEY is set in the environment (unset it; only SPIKE011_ANTHROPIC_KEY is used)
+exit 2
+probe.jsonl written: 0
+
+=== Early stop E1: every step 2 reply refused for one class and one sub-reason: PAUSE after exactly 8 calls (exit 4)
+$ run_spike.py selftest --fake-mode step2-bad --state /home/user/spike-011b/scratch/e1 --out /home/user/spike-011b/scratch/o1 --call-log /home/user/spike-011b/scratch/c1.log --fake-delay 0.3
+run: 0 done, 160 to send this run, 0 interrupted
+PAUSE (early stop): the first 8 step 2 replies were all refused by the check for one reason (class layout:layout, sub-reason text before the first marker: the same class and the same sub-reason in all 8). Nothing more is sent. Lead: tell komy and ask. Only if komy says to keep running, rerun with --continue-after-early-stop. The run state is kept and resumable.
+This run sent 8; spent so far USD 0.0464; 152 of 160 not yet done
+exit 4
+calls 8; rows 8; sent markers 8
+=== E2: rerun without the flag: PAUSE at once, no call (exit 4)
+$ run_spike.py selftest --fake-mode step2-bad --state /home/user/spike-011b/scratch/e1 --out /home/user/spike-011b/scratch/o1 --call-log /home/user/spike-011b/scratch/c1.log
+PAUSE (early stop): the first 8 step 2 replies were all refused by the check for one reason (class layout:layout, sub-reason text before the first marker: the same class and the same sub-reason in all 8). Nothing more is sent. Lead: tell komy and ask. Only if komy says to keep running, rerun with --continue-after-early-stop. The run state is kept and resumable.
+exit 4
+calls still 8
+=== E3: rerun with --continue-after-early-stop --max-requests 5: sends 5 more (exit 0)
+$ run_spike.py selftest --fake-mode step2-bad --state /home/user/spike-011b/scratch/e1 --out /home/user/spike-011b/scratch/o1 --call-log /home/user/spike-011b/scratch/c1.log --continue-after-early-stop --max-requests 5
+run: 8 done, 5 to send this run, 0 interrupted
+
+This run sent 5; spent so far USD 0.0754; 147 of 160 not yet done
+exit 0
+calls now 13
+=== E4: two different classes in the first 8: no pause (12 sent, exit 0)
+$ run_spike.py selftest --fake-mode step2-mixed --state /home/user/spike-011b/scratch/e4 --out /home/user/spike-011b/scratch/o4 --call-log /home/user/spike-011b/scratch/c4.log --max-requests 12
+run: 0 done, 12 to send this run, 0 interrupted
+
+
+This run sent 12; spent so far USD 0.0696; 148 of 160 not yet done
+exit 0
+calls 12
+=== E5: ONE class (layout:layout) but TWO sub-reasons in the first 8: no pause (12 sent, exit 0)
+$ run_spike.py selftest --fake-mode step2-sub2 --state /home/user/spike-011b/scratch/e5 --out /home/user/spike-011b/scratch/o5 --call-log /home/user/spike-011b/scratch/c5.log --max-requests 12
+run: 0 done, 12 to send this run, 0 interrupted
+
+This run sent 12; spent so far USD 0.0696; 148 of 160 not yet done
+exit 0
+calls 12
+class/sub-reason pairs: [('layout:layout', 'section name'), ('layout:layout', 'text before the first marker')]
+=== E6: the 150-second wait, shortened to 1 second (--gate-wait 1) with the 3rd call slow: WAIT-TIMEOUT, exit 5, not the same-reason pause
+$ run_spike.py selftest --fake-mode step2-slow3 --fake-slow 4 --gate-wait 1 --state /home/user/spike-011b/scratch/e6 --out /home/user/spike-011b/scratch/o6 --call-log /home/user/spike-011b/scratch/c6.log
+run: 0 done, 160 to send this run, 0 interrupted
+WAIT-TIMEOUT (not the same-reason stop): the first 8 step 2 replies were not all recorded within 1 seconds, so the early-stop check could not be made; nothing more is sent. Lead: look at the run (a slow or lost request), then rerun. Exit code 5.
+This run sent 8; spent so far USD 0.1056; 152 of 160 not yet done
+exit 5
+calls 8 (at most the first 12 started)
+
+scratch removed; evidence requests.jsonl present: 0

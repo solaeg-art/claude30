@@ -1,0 +1,42 @@
+== AC1 (c): recorded max_tokens, a literal reply, and broken replies, fake library call, sockets blocked
+PASS s2-001 step 2 layers-only ok  [outcome=shown class=ok sub=none max_tokens=5000 slots={'land_length': 1, 'land_width': 1, 'asked': 1, 'birds': 1, 'budget': 1} budget_in=['money_meaning'] markers=['money_meaning', 'comparison', 'roadmap_layers']]
+PASS s2-002 step 2 mix ok  [outcome=shown class=ok sub=none max_tokens=5000 slots={'land_length': 1, 'land_width': 1, 'asked': 1, 'birds': 1, 'budget': 1} budget_in=['money_meaning'] markers=['money_meaning', 'comparison', 'roadmap_layers', 'roadmap_broilers', 'roadmap_kienyeji']]
+PASS s2-003 step 2 layers-only budget_comparison  [outcome=shown class=ok sub=none max_tokens=5000 slots={'land_length': 1, 'land_width': 1, 'asked': 1, 'birds': 1, 'budget': 1} budget_in=['comparison'] markers=['money_meaning', 'comparison', 'roadmap_layers']]
+PASS s2-004 step 2 layers-only text_before  [outcome=refused_by_check class=layout:layout sub=text before the first marker max_tokens=5000 slots={'land_length': 1, 'land_width': 1, 'asked': 1, 'birds': 1, 'budget': 1} budget_in=['money_meaning'] markers=['money_meaning', 'comparison', 'roadmap_layers']]
+PASS s2-005 step 2 layers-only extra_roadmap  [outcome=refused_by_check class=layout:layout sub=section name max_tokens=5000 slots={'land_length': 1, 'land_width': 1, 'asked': 1, 'birds': 1, 'budget': 1} budget_in=['money_meaning'] markers=['money_meaning', 'comparison', 'roadmap_layers', 'roadmap_broilers']]
+PASS s2-006 step 2 layers-only missing_roadmap  [outcome=refused_by_check class=layout:layout sub=sections max_tokens=5000 slots={'land_length': 1, 'land_width': 1, 'asked': 1, 'birds': 1, 'budget': 1} budget_in=['money_meaning'] markers=['money_meaning', 'comparison']]
+PASS s2-007 step 2 layers-only unknown_slot  [outcome=refused_by_check class=layout:unlisted_slot sub=slot name max_tokens=5000 slots={'land_length': 1, 'land_width': 1, 'asked_total': 1, 'birds_total': 1, 'budget': 1} budget_in=['money_meaning'] markers=['money_meaning', 'comparison', 'roadmap_layers']]
+PASS s2-008 step 2 layers-only format_slot  [outcome=refused_by_check class=layout:unlisted_slot sub=slot name max_tokens=5000 slots={'land_length': 1, 'land_width': 1, 'asked': 1, 'birds:format': 1, 'budget': 1} budget_in=['money_meaning'] markers=['money_meaning', 'comparison', 'roadmap_layers']]
+PASS s2-009 step 2 layers-only number_outside  [outcome=refused_by_check class=content:number sub=number max_tokens=5000 slots={'land_length': 1, 'land_width': 1, 'asked': 1, 'birds': 1, 'budget': 1} budget_in=['money_meaning'] markers=['money_meaning', 'comparison', 'roadmap_layers']]
+PASS s1-010 step 1 layers-only ok  [outcome=shown class=ok sub=none max_tokens=2500 slots={'birds': 1, 'asked': 1, 'budget': 1} budget_in=None markers=['space', 'money']]
+PASS s1-011 step 1 far-too-small ok  [outcome=shown class=ok sub=none max_tokens=2500 slots={'birds': 1, 'asked': 1, 'budget': 1} budget_in=None markers=['space', 'money']]
+PASS reply text is not kept in any row
+PASS rows hold numbers/names only (no 'Here is your plan' or 'Look after the birds')
+
+== AC1 (b): report text from these fake rows
+wrote /home/user/spike-011b/kc/out/report.md from 11 request rows
+PASS report names b991c23
+PASS report has no 3fe19b6
+PASS report has no e08a873
+PASS report has no 1024
+PASS caps read from the release: step 1 2500, step 2 5000
+PASS report prints counts per outcome, class and sub-reason
+PASS report prints the watch points and the slot-name wall
+wrote /home/user/spike-011b/kc/empty/report.md from 0 request rows
+PASS skeleton report (no rows) names b991c23 and no old commit
+
+report lines for the watch points (fake rows):
+  ### Step 2: 9 replies arrived of 9 recorded
+  - Layout: section set equals the layout the chosen bird types need in 7 of 9; same order in 7; text before the first marker in 1; extra section names in 1; missing sections in 1; repeated markers in 0.
+  - Slot names used (total uses): asked 8, asked_total 1, birds 7, birds:format 1, birds_total 1, budget 9, land_length 9, land_width 9. Replies using a name outside the five: 2 (`asked_total`: 1, `birds_total`: 1).
+  - Distinct slots per reply (distinct slots: replies): 5: 9.
+  **Watch point 1: `{budget}` in step 2.** Replies using `{budget}`: 9 of 9; by section: comparison 1, money_meaning 8. Replies refused for a number outside a slot (the check's reason `number`; the kit cannot tell whether it was a money figure): 1. Verdict: observed.
+  **Watch point 2: roadmap names.** Replies with a roadmap section for a type the request did not choose: 1; leaving out a chosen one: 1; all three written when fewer were chosen: 0. Verdict: observed.
+  **Watch point 3: "exactly one of" the five slots.** Replies with a slot name outside the five: 2; replies with `unlisted_slot` as the check's reason: 2. The kit cannot tell whether a slot stands where no number belongs (it reads names, not meaning); that part is not observable here. Verdict (names): observed.
+  **Slot-name wall (`asked`/`birds` against `asked_total`/`birds_total`).** Replies written with `asked_total` or `birds_total`: 1. Verdict: hit.
+  ### Step 1: 2 replies arrived of 2 recorded
+  - Layout: section set equals the layout the chosen bird types need in 2 of 2; same order in 2; text before the first marker in 0; extra section names in 0; missing sections in 0; repeated markers in 0.
+  - Slot names used (total uses): asked 2, birds 2, budget 2. Replies using a name outside the five: 0 (`asked_total`: 0, `birds_total`: 0).
+  - Distinct slots per reply (distinct slots: replies): 3: 2.
+
+RESULT: ALL PASS

@@ -1,0 +1,14 @@
+sha256 of the release files used, kenya-poultry main 2b70b12537a99d2847ce2ba4ae2dee6060bbd628 (T-067 merged, PR 55).
+Each hash was computed on the run copy /home/user/spike-011c/copy (a git archive of origin/main 2b70b12, outside every repository) and equals the hash of 'git show 2b70b12:<path> | sha256sum' read in the clone /home/user/kenya-poultry (checked by senior-dev, T-068 pass 1). The run copy therefore matches the clone at 2b70b12.
+Comparison with b991c23 (the T-065 release): reader.py, ordinals.json, allow_list.json, client.py and plans.py are byte-identical at b991c23 and 2b70b12; only check.py differs (the T-067 safe-phrase step, profit and price promise search only), and safe_phrases.json is new.
+
+7ccbd9325adfb3f6df028bf7d13a9fbb2f6fda6062f54c59b2160f8504a00b51  apps/planner/check.py
+df3596ba628abaf9a8859825663b9b58c42c1bac4136633c705bdf26d3a3aee3  apps/planner/client.py
+3224f505f8742f82c8e3b7cd17fd02bb7e7c5dfa5e42377cd64339b546192ded  apps/planner/plans.py
+40d6ce5a9ed07f666cd43d01cd5d600573d3deb76eb903f824f8708abc66b5af  apps/numreader/reader.py
+5f654e2887b06780ee007b9ef3f4fa3ad45b90f192f51f5f8e7457eab080a5b7  apps/planner/lists/ordinals.json
+3294d000b08a52bea24f89ed344e16b66bde9b9603a77ba54c3a3faa43136b4c  apps/planner/lists/allow_list.json
+412f2f0ef73bd36e5be330ccb258aaa66dc8dc3e14a53ede0f42aea81ddc4860  apps/planner/lists/safe_phrases.json
+
+b991c23 check.py (the T-065 release), for the comparison:
+6a6a75e18ddbbcf4f6c9789d9a1e97d423d0ed5bdfa0b351bf6c53e377ef25dd  apps/planner/check.py @ b991c23

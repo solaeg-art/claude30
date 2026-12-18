@@ -1,0 +1,51 @@
+rows read: 160 from evidence/I002-TASK-035-retest2/requests.jsonl
+
+=== STEP 1: planned 60, shown 5, refused by the check 55, other 0
+first reason (class, all sections), all languages:
+  listed_word_or_phrase    29
+  number                   15
+  ordinal                  11
+cross-check with the T-066 counts {'number': 15, 'ordinal': 11, 'listed_word_or_phrase': 29}: equal
+by language (planned / shown / first reason number / first reason ordinal / other first reasons):
+  en: planned 30, shown 3, number 6, ordinal 4, other 17
+  sw: planned 30, shown 2, number 9, ordinal 7, other 12
+upper bound if every number or ordinal first refusal vanished: 5 + 26 = 31 of 60 (the other rules would still count on those replies; an upper bound, not a forecast)
+  by language: en: 3 + 10 = 13 of 30
+  by language: sw: 2 + 16 = 18 of 30
+median word-pieces out (upper median):
+  all replies of the step: 1255
+  language en: 1117
+  language sw: 1464
+  first reason number                 n=15  median 1450
+  first reason ordinal                n=11  median 1345
+  first reason listed_word_or_phrase  n=29  median 1134
+  first reason ok                     n=5   median 1213
+counting caution: replies whose sub_reason names number or ordinal (first failing section only): 18; replies whose first reason is number or ordinal but whose sub_reason does not name it: 10
+
+=== STEP 2: planned 100, shown 5, refused by the check 95, other 0
+first reason (class, all sections), all languages:
+  number                   60
+  listed_word_or_phrase    29
+  ordinal                  6
+cross-check with the T-066 counts {'number': 60, 'ordinal': 6, 'listed_word_or_phrase': 29}: equal
+by language (planned / shown / first reason number / first reason ordinal / other first reasons):
+  en: planned 50, shown 5, number 21, ordinal 3, other 21
+  sw: planned 50, shown 0, number 39, ordinal 3, other 8
+upper bound if every number or ordinal first refusal vanished: 5 + 66 = 71 of 100 (the other rules would still count on those replies; an upper bound, not a forecast)
+  by language: en: 5 + 24 = 29 of 50
+  by language: sw: 0 + 42 = 42 of 50
+median word-pieces out (upper median):
+  all replies of the step: 2572
+  language en: 2214
+  language sw: 3003
+  first reason number                 n=60  median 2697
+  first reason ordinal                n=6   median 2455
+  first reason listed_word_or_phrase  n=29  median 2302
+  first reason ok                     n=5   median 2095
+counting caution: replies whose sub_reason names number or ordinal (first failing section only): 16; replies whose first reason is number or ordinal but whose sub_reason does not name it: 50
+
+=== both steps, first reason by step and language (refused only)
+  step 1 en: refused 27 -> listed_word_or_phrase 17, number 6, ordinal 4
+  step 1 sw: refused 28 -> listed_word_or_phrase 12, number 9, ordinal 7
+  step 2 en: refused 45 -> listed_word_or_phrase 21, number 21, ordinal 3
+  step 2 sw: refused 50 -> number 39, listed_word_or_phrase 8, ordinal 3

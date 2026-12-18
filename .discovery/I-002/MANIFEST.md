@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: readiness-review
-Current-owner: independent-challenger
+Status: readiness-rework
+Current-owner: delivery-slicer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: handoff v045 frozen for SLICE-017 (6 tasks, 35 criteria) against requirements v035, design v031, delivery v016, base 372a70f (packet-only drift from 6e2c3a8, local clones fast-forwarded to main) → next: independent-challenger
+Latest-handoff: gate 6 reopened by komy: readiness-039 found F-114 to F-119 in handoff v045, komy chose to fix the packet before authorization; invalidated: handoff/v044 → next: delivery-slicer
 
 ## Profile
 Profile: sensitive
@@ -186,7 +186,7 @@ Current-handoff: v044
 | design/v030 | design | v030 | sha256:95a68a3fd73d25ab0260f18c8fc360b35be9fb53c2dc30bbc168245aaffd7e2b | withdrawn |
 | design/v031 | design | v031 | sha256:8018208178af573cc5e5e951bb6ab6da2699ba7b6a8650ba054d82aa03c75341 | approved |
 | delivery/v016 | delivery | v016 | sha256:8ffd53ae4f2dfaf0abd9ce3b205fc793cfd76a269f23bf32afd7d3d049ae7c33 | approved |
-| handoff/v045 | handoff | v045 | sha256:7440a10c74f4c4b28d8a6668aec80926ecea0324d3edbc417efce68bd662458f | candidate |
+| handoff/v045 | handoff | v045 | sha256:7440a10c74f4c4b28d8a6668aec80926ecea0324d3edbc417efce68bd662458f | withdrawn |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -617,6 +617,7 @@ Coverage: delivery v016 sha256:8ffd53ae4f2dfaf0abd9ce3b205fc793cfd76a269f23bf32a
 | 2026-12-18T10:04:08Z | 2 | FR-003,NFR-006,VER-003,ADR-004,DEC-033,RISK-012 | requirements/v029 design/v024 delivery/v015 handoff/v044 | Option D of T-068: allow ordinals inside named fixed expressions that state no amount or timing (reverses Q-185 in part). Also carries Q-197: the ADR-004 (4) safe-phrase exception and NFR-006 additions from T-067, and the T-069 allow-list line-break rule | komy | user-turn:2026-12-18/Yes, reopen from step 2 |
 | 2026-12-18T12:07:46Z | 2 | BR-002,RISK-003 | requirements/v029 design/v024 delivery/v015 handoff/v044 | Widen the gate 2 impact set: the eighteenth-pass requirements draft rewords BR-002 and RISK-003 to stay consistent with Q-184 and Q-185 | komy | user-turn:2026-12-18/Add them (Recommended) |
 | 2026-12-18T12:18:14Z | 2 | VER-039 | requirements/v029 design/v024 delivery/v015 handoff/v044 | Widen the gate 2 impact set: the fixes for review requirements-029 (F-094, F-095) change VER-039 | komy | user-turn:2026-12-18/VER-039 Add it (Recommended) |
+| 2026-12-18T14:07:29Z | 6 | TASK-041,TASK-045,TASK-046 | handoff/v044 | readiness-039 found F-114 to F-119 in handoff v045, komy chose to fix the packet before authorization | komy | user-turn:2026-12-18/Fix first (Recommended) |
 
 ## Execution handoff receipts
 | When | Key | Hash | Event | Detail |
@@ -1028,3 +1029,4 @@ Coverage: delivery v016 sha256:8ffd53ae4f2dfaf0abd9ce3b205fc793cfd76a269f23bf32a
 | 2026-12-18T13:54:14Z | slicing | delivery-approval | human:komy (product-owner) | delivery v016 frozen: Now slice SLICE-017 (ordinal rules and list matching per requirements v035 and design v031), TASK-040 proposed as its own waiting step (option a) |
 | 2026-12-18T13:56:07Z | delivery-approval | slicing | delivery-slicer | delivery v016 approved by komy (delivery-rep) against sha256:8ffd53ae4f2dfaf0abd9ce3b205fc793cfd76a269f23bf32afd7d3d049ae7c33; draft the Now-slice handoff packet |
 | 2026-12-18T14:02:03Z | slicing | readiness-review | independent-challenger | handoff v045 frozen for SLICE-017 (6 tasks, 35 criteria) against requirements v035, design v031, delivery v016, base 372a70f (packet-only drift from 6e2c3a8, local clones fast-forwarded to main) |
+| 2026-12-18T14:07:29Z | readiness-review | readiness-rework | delivery-slicer | gate 6 reopened by komy: readiness-039 found F-114 to F-119 in handoff v045, komy chose to fix the packet before authorization; invalidated: handoff/v044 |

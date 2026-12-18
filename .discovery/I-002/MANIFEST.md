@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: design-approved
-Current-owner: delivery-slicer
+Status: delivery-approval
+Current-owner: human:komy (product-owner)
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: design v031 approved by komy (data-owner) against sha256:8018208178af573cc5e5e951bb6ab6da2699ba7b6a8650ba054d82aa03c75341 → next: delivery-slicer
+Latest-handoff: delivery v016 frozen: Now slice SLICE-017 (ordinal rules and list matching per requirements v035 and design v031), TASK-040 proposed as its own waiting step (option a) → next: human:komy (product-owner)
 
 ## Profile
 Profile: sensitive
@@ -185,6 +185,7 @@ Current-handoff: v044
 | design/v029 | design | v029 | sha256:547e545d1e8ce18356e3e61c82492fe39f31a405066eecb3e9ae41b3ec52d1a1 | withdrawn |
 | design/v030 | design | v030 | sha256:95a68a3fd73d25ab0260f18c8fc360b35be9fb53c2dc30bbc168245aaffd7e2b | withdrawn |
 | design/v031 | design | v031 | sha256:8018208178af573cc5e5e951bb6ab6da2699ba7b6a8650ba054d82aa03c75341 | approved |
+| delivery/v016 | delivery | v016 | sha256:8ffd53ae4f2dfaf0abd9ce3b205fc793cfd76a269f23bf32afd7d3d049ae7c33 | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -1020,3 +1021,5 @@ Coverage: design v031 sha256:8018208178af573cc5e5e951bb6ab6da2699ba7b6a8650ba054
 | 2026-12-18T13:34:10Z | design-rework | design-review | architecture-reviewer | design v031 frozen (sha256:8018208178af573cc5e5e951bb6ab6da2699ba7b6a8650ba054d82aa03c75341): fix F-084 of review design-029 and both notes |
 | 2026-12-18T13:35:37Z | design-review | design-approval | human:komy (architect) | reviews/design-030.md PASS on v031 (sha256:8018208178af573cc5e5e951bb6ab6da2699ba7b6a8650ba054d82aa03c75341), 0 new findings |
 | 2026-12-18T13:46:13Z | design-approval | design-approved | delivery-slicer | design v031 approved by komy (data-owner) against sha256:8018208178af573cc5e5e951bb6ab6da2699ba7b6a8650ba054d82aa03c75341 |
+| 2026-12-18T13:54:12Z | design-approved | slicing | delivery-slicer | design v031 approved, delivery v016 drafted by the delivery slicer against requirements v035 and design v031 |
+| 2026-12-18T13:54:14Z | slicing | delivery-approval | human:komy (product-owner) | delivery v016 frozen: Now slice SLICE-017 (ordinal rules and list matching per requirements v035 and design v031), TASK-040 proposed as its own waiting step (option a) |

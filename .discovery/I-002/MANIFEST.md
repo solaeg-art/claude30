@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: delivery-approval
-Current-owner: human:komy (product-owner)
+Status: slicing
+Current-owner: delivery-slicer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: delivery v016 frozen: Now slice SLICE-017 (ordinal rules and list matching per requirements v035 and design v031), TASK-040 proposed as its own waiting step (option a) → next: human:komy (product-owner)
+Latest-handoff: delivery v016 approved by komy (delivery-rep) against sha256:8ffd53ae4f2dfaf0abd9ce3b205fc793cfd76a269f23bf32afd7d3d049ae7c33; draft the Now-slice handoff packet → next: delivery-slicer
 
 ## Profile
 Profile: sensitive
@@ -55,7 +55,7 @@ Agent-toolkit-commit: 2db06e7f2ed25721f86de3aa95561f166d9c67c8
 ## Baselines
 Current-requirements: v035
 Current-design: v031
-Current-delivery: v015
+Current-delivery: v016
 Current-handoff: v044
 
 | Key | Type | Version | Hash | State |
@@ -185,7 +185,7 @@ Current-handoff: v044
 | design/v029 | design | v029 | sha256:547e545d1e8ce18356e3e61c82492fe39f31a405066eecb3e9ae41b3ec52d1a1 | withdrawn |
 | design/v030 | design | v030 | sha256:95a68a3fd73d25ab0260f18c8fc360b35be9fb53c2dc30bbc168245aaffd7e2b | withdrawn |
 | design/v031 | design | v031 | sha256:8018208178af573cc5e5e951bb6ab6da2699ba7b6a8650ba054d82aa03c75341 | approved |
-| delivery/v016 | delivery | v016 | sha256:8ffd53ae4f2dfaf0abd9ce3b205fc793cfd76a269f23bf32afd7d3d049ae7c33 | candidate |
+| delivery/v016 | delivery | v016 | sha256:8ffd53ae4f2dfaf0abd9ce3b205fc793cfd76a269f23bf32afd7d3d049ae7c33 | approved |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -250,6 +250,8 @@ Current-handoff: v044
 | design/v031 | sha256:8018208178af573cc5e5e951bb6ab6da2699ba7b6a8650ba054d82aa03c75341 | komy | architect | 2026-12-18T13:37:24Z | Approve v031. Q-197 wording approved. Drawing lines drawing.textures_material_only and drawing.symbol_not_to_scale: Approve both | user-turn:2026-12-18/Approve v031 + Approve wording + Approve both | architect: the matching rule for all lists, the three new word lists, DEC-045 Option A and the VER-039 reason groups become fixed, residual risk is the narrow forms named in RISK-003 and the extra refusals named in RISK-012, list entries stay reversible one by one, and a later change reopens slicing and handoff |
 | design/v031 | sha256:8018208178af573cc5e5e951bb6ab6da2699ba7b6a8650ba054d82aa03c75341 | komy | risk-owner | 2026-12-18T13:46:09Z | Approve in both roles | user-turn:2026-12-18/Approve in both roles | risk-owner: the leak named in RISK-003 and the extra refusals named in RISK-012 become the accepted design limits, and the vet and lawyer review stays pending |
 | design/v031 | sha256:8018208178af573cc5e5e951bb6ab6da2699ba7b6a8650ba054d82aa03c75341 | komy | data-owner | 2026-12-18T13:46:13Z | Approve in both roles | user-turn:2026-12-18/Approve in both roles | data-owner: VER-039 keeps sending made-up farm data to Claude and storing its replies to count blocked and shown timings, with no real farmer data |
+| delivery/v016 | sha256:8ffd53ae4f2dfaf0abd9ce3b205fc793cfd76a269f23bf32afd7d3d049ae7c33 | komy | product-owner | 2026-12-18T13:55:49Z | (a) Ordinal work first (Recommended). Approve v016 | user-turn:2026-12-18/(a) Ordinal work first (Recommended) + Approve v016 | product-owner: the build order becomes fixed with SLICE-017 as Now and TASK-040 as its own waiting step, work already merged in T-067 and T-069 is not redone, the new word lists start empty so farmers see no change until entries are approved, and a later change reopens the handoff |
+| delivery/v016 | sha256:8ffd53ae4f2dfaf0abd9ce3b205fc793cfd76a269f23bf32afd7d3d049ae7c33 | komy | delivery-rep | 2026-12-18T13:56:07Z | Approve as delivery-rep | user-turn:2026-12-18/Approve as delivery-rep | delivery-rep: the building team is committed to SLICE-017 as the next build, with TASK-040 waiting separately for the end of the I-001 test |
 
 ## Questions
 | ID | Class | Gate | Question | Answer-owner | Resolution-owner | Due | State | Answer | Receipt |
@@ -576,7 +578,7 @@ Current-handoff: v044
 | RISK-207 | risk-owner | accepted | komy | Accept (Recommended) | user-turn:2026-12-15/RISK-207: Accept (Recommended) | sha256:3647837b207662f595d575c0e9f5f03a5ce26f80ad144188cec69376f00bc043 |
 
 ## Coverage
-Coverage: design v031 sha256:8018208178af573cc5e5e951bb6ab6da2699ba7b6a8650ba054d82aa03c75341: stage=design nodes=212 outcomes=1 requirements=99 verified=99 sliced=0 tasks=0
+Coverage: delivery v016 sha256:8ffd53ae4f2dfaf0abd9ce3b205fc793cfd76a269f23bf32afd7d3d049ae7c33: stage=delivery nodes=221 outcomes=1 requirements=99 verified=99 sliced=99 tasks=0
 
 ## Invalidations
 | When | From-gate | Impact | Invalidated | Reason | Human | Receipt |
@@ -1023,3 +1025,4 @@ Coverage: design v031 sha256:8018208178af573cc5e5e951bb6ab6da2699ba7b6a8650ba054
 | 2026-12-18T13:46:13Z | design-approval | design-approved | delivery-slicer | design v031 approved by komy (data-owner) against sha256:8018208178af573cc5e5e951bb6ab6da2699ba7b6a8650ba054d82aa03c75341 |
 | 2026-12-18T13:54:12Z | design-approved | slicing | delivery-slicer | design v031 approved, delivery v016 drafted by the delivery slicer against requirements v035 and design v031 |
 | 2026-12-18T13:54:14Z | slicing | delivery-approval | human:komy (product-owner) | delivery v016 frozen: Now slice SLICE-017 (ordinal rules and list matching per requirements v035 and design v031), TASK-040 proposed as its own waiting step (option a) |
+| 2026-12-18T13:56:07Z | delivery-approval | slicing | delivery-slicer | delivery v016 approved by komy (delivery-rep) against sha256:8ffd53ae4f2dfaf0abd9ce3b205fc793cfd76a269f23bf32afd7d3d049ae7c33; draft the Now-slice handoff packet |

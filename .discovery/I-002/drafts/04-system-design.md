@@ -1,7 +1,13 @@
 # System design
 
-> Author: system designer. **Gate 4 for the reworked planner**, pass 028
-> (2026-12-18): the rework of pass 027 after review design-026 (F-080,
+> Author: system designer. **Gate 4 for the reworked planner**, pass 029
+> (2026-12-18): the rework of pass 028 after review design-027 (F-081,
+> low, and two observations) and a designer's hunt through ADR-004 (3.0)
+> to (4) for unclear rules that could let text through, each closed in
+> the withholding direction or named in RISK-003; only ADR-004, the
+> RISK-003 row, "Delegated to implementation" and the readiness text
+> change (see "Review design-027 findings"). Pass 028 was the rework of
+> pass 027 after review design-026 (F-080,
 > low, and two observations), changing only ADR-004 ((3.0) new: one
 > matching rule for case, words, apostrophes, hyphens, gaps, punctuation,
 > slots and sections; (3.3) (b), (3.4), the (a) reporting note, the
@@ -1554,7 +1560,11 @@ ADRs:
   ordinal in any sense (DEC-045 Option A, ADR-023 (2)).
 - The reviewed lists' file format and how the approval reference is
   written, within ADR-004 (3b); adding words to ADR-004 (3.3)'s fixed
-  count and share markers, never removing one (Q-211, "Fixed, add-only").
+  count and share markers, never removing one (Q-211, "Fixed, add-only"),
+  and to its ordinal list, never removing one.
+- How a span found on the NFC copy is removed from the NFKC copy (ADR-004
+  (3.0)), as long as exactly the matched characters are removed and a
+  word gap is left.
 - Table column layout and the record file format within ADR-003's content.
 - Alert de-duplication windows within "Observability".
 - Back-office labels; farmer-facing words come from the wording list.
@@ -1915,6 +1925,17 @@ it is resolved in pass 020. No finding is disputed.
 | F-074 (low) the no-source eave placeholder ignored the stored ridge, door and dwarf-wall heights | Every height placeholder is its default moved into [L + m, U − m] between its nearest drawn neighbours in the order dwarf wall, door top, eave, ridge (m = 0.05 W), the eave worked first from stored values only; widths cannot be contradicted; a version leaving no room, or with stored heights out of order, fails the build and is refused at startup, so the builder never chooses; fixtures at a type's narrowest (3 m) and widest (9 m) widths with a no-source eave, and a no-room variant | ADR-011 (3a), (7); ADR-003 (9) |
 | Observations | 04 header reworded so the pass-018 line reads as history; a materials figure needing a no-source part shows the no-figure line, with a slicer note for a joint fixture; Q-191 and Q-192 cited with their receipts | 04 header; ADR-003 (9); ADR-011 Context |
 
+## Review design-027 findings
+Each finding of review design-027 (on design v028), by number, with where
+it is resolved in pass 029. No finding is disputed.
+
+| Finding | Resolution | Where |
+| --- | --- | --- |
+| F-081 (low) figures joined to letters were not stated to be numbers | Every character Unicode counts as a number (any script's digits, full-width and superscript digits, fractions, Roman-numeral characters) is a figure wherever it stands outside a slot, inside a word or joined to letters, units or currency marks ("KES5000", "Sh.200", "500kg", "x2"); digits with an ordinal ending stay under (3.3) (b); every other figure refuses under (3.5); bad texts per language in the NFR-006 set and VER-003 | ADR-004 (3.0) "Figures", (3.5), NFR-006 paragraph |
+| Observation: the (3b) "matched on one line" sentence | Rewritten to name the lists: letting-through lists match within one line; withholding entries, (4) included, cross one line break; VER-003 case for a (4) phrase split across a line | ADR-004 (3b) |
+| Observation: dashes, slashes, ellipses | A withholding gap is now any run of characters that are neither letters, digits nor a sentence end, with at most one line break, dashes, slashes, ellipses and markup included; an ellipsis never ends a sentence | ADR-004 (3.0), (3.1) |
+| Designer's hunt through (3.0) to (4) for anything an unclear rule could let through (pass 029) | Closed by withholding only: control, format and direction characters and non-Latin letters refuse the reply as layout; withholding matches read an NFKC copy (full-width forms, ligatures, "…"); apostrophes end words and hyphenated compounds are also read joined ("vaccine's", "re-stock") for withholding matches; a closing quote after a full stop does not end a sentence; the money mark on slots derived by the build, unknown counting as money; the check's ordinal list a fixed add-only set; step-opener entries let through only at a sentence or line start; the build refuses an ordinal-phrase entry holding a time word; escaped display stated. Named in RISK-003 instead: Roman numerals in letters, run-together number words; misspellings stay under Q-208 | ADR-004 (2), (3.0), (3.1), (3.3), (3b), "Outcome and reasons"; 05 RISK-003 row; "Delegated to implementation" |
+
 ## Review design-026 findings
 Each finding of review design-026 (on design v027), by number, with where
 it is resolved in pass 028. No finding is disputed.
@@ -2152,18 +2173,21 @@ report. DEC-045 is decided (Option A) and governs ADR-023; DEC-033 is
 superseded; Q-211 and Q-212 are answered and built in ADR-004 (3). Pass
 026 resolves review design-024 F-076 to F-078 ("Review design-024
 findings"), pass 027 resolves design-025 F-079 ("Review design-025
-findings") and pass 028 resolves design-026 F-080 with its two
-observations ("Review design-026 findings"). From pass 025 on, the design is built against approved
+findings"), pass 028 resolves design-026 F-080 with its two
+observations ("Review design-026 findings") and pass 029 resolves
+design-027 F-081 with its two observations ("Review design-027
+findings"). From pass 025 on, the design is built against approved
 requirements v035 for its impact set (v029 word for word elsewhere), and
-every finding of design-010 to design-026 has a resolution above. Earlier
+every finding of design-010 to design-027 has a resolution above. Earlier
 items already recorded in MANIFEST.md: RISK-001, RISK-018 and RISK-227
 accepted (user-turn:2026-12-14/Accept all three (Recommended), with the
 design v022 approval), and ADR-011 (6)'s measured conditions made
 must-pass conditions of the building task in that approval. Before design
 approval: komy answers Q-197 by approving or changing the ADR-004 (4)
 wording; as risk-owner, accepts the RISK-012 row in its pass-025 wording
-and the RISK-003 row in its pass-028 wording (which adds the
-word-in-between leak); and, unless the lead finds his record elsewhere,
+and the RISK-003 row in its pass-029 wording (which adds the
+word-in-between leak, Roman numerals in letters and run-together number
+words); and, unless the lead finds his record elsewhere,
 approves the two drawing lines `drawing.textures_material_only` and
 `drawing.symbol_not_to_scale` with the wording list (the band line was
 read in his Q-193 answer). Ready to freeze for architecture review once

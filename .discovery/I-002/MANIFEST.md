@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: requirements-review
-Current-owner: independent-challenger
+Status: requirements-rework
+Current-owner: business-analyst
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: requirements v031 frozen (sha256:f7d99ecc63a6eb33c12dae0452352594f50eae3e5d23214d4cc71248df599919): fixes F-092 to F-096 of review requirements-029, komy's answers Q-204 and Q-205 written in, VER-039 added to the impact set → next: independent-challenger
+Latest-handoff: reviews/requirements-030.md CHANGES_REQUESTED on v031: F-097, F-098, F-099 medium, F-100 low → next: business-analyst
 
 ## Profile
 Profile: sensitive
@@ -970,3 +970,4 @@ Coverage: handoff v044 sha256:30a51f9164546600cb12ecf0be67d44694ebbb3ce51d4f431c
 | 2026-12-18T12:13:47Z | requirements-review | requirements-rework | business-analyst | reviews/requirements-029.md CHANGES_REQUESTED on v030: F-092, F-093, F-094 medium, F-095, F-096 low |
 | 2026-12-18T12:18:14Z | requirements-rework | requirements-rework | business-analyst | gate 2 reopened by komy: Widen the gate 2 impact set: the fixes for review requirements-029 (F-094, F-095) change VER-039; invalidated: requirements/v029 design/v024 delivery/v015 handoff/v044 |
 | 2026-12-18T12:18:22Z | requirements-rework | requirements-review | independent-challenger | requirements v031 frozen (sha256:f7d99ecc63a6eb33c12dae0452352594f50eae3e5d23214d4cc71248df599919): fixes F-092 to F-096 of review requirements-029, komy's answers Q-204 and Q-205 written in, VER-039 added to the impact set |
+| 2026-12-18T12:21:37Z | requirements-review | requirements-rework | business-analyst | reviews/requirements-030.md CHANGES_REQUESTED on v031: F-097, F-098, F-099 medium, F-100 low |

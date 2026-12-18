@@ -3,10 +3,10 @@
 ## Summary (for komy)
 
 1. Claude's two instruction texts (step 1 and step 2) now carry one extra passage, the one you approved, naming the everyday number traps (once, twice, double, half, "one" in any use, think twice, double-check, moja kwa moja, kila moja, moja moja, mara mbili, ordinals inside idioms, years, step numbers) and saying one slip withholds the whole reply.
-2. The reviewed allow-list (fixed expressions the check lets through) grew by the 13 entries you approved. `one another` is struck and is not in the list.
+2. The reviewed allow-list (fixed expressions the check lets through) grew by the 13 entries you approved. `one another` is struck and is not in the list. On your word "Close the gap" (review pass 1), an entry now never matches across a line break (see "Line-break gap").
 3. Offline, on made-up text, 16 of the 104 earlier test sentences change from refused to shown. These are the sentences those 13 entries cover. Of the 22 harmless sentences from T-068 (not counting the two long-reply cases), 14 are freed and 8 stay refused.
 4. Every guard sentence (an approved phrase written next to a real count or dose) stays refused. All 12 ordinal idioms and all 25 "refused on purpose" sentences stay refused with the same first reason.
-5. Proof: the NFR-006 scored run holds (100 percent of bad texts withheld, 0 percent of good texts withheld, both languages). The full suite is 4095 passed, 6 skipped, 0 failed. Two OLD tests had to swap one sentence each, on your word "Swap the sentences" (see "Two old tests, swapped on komy's word").
+5. Proof: the NFR-006 scored run holds (100 percent of bad texts withheld, 0 percent of good texts withheld, both languages). The full suite is 4130 passed, 6 skipped, 0 failed. Two OLD tests had to swap one sentence each, on your word "Swap the sentences" (see "Two old tests, swapped on komy's word").
 6. NOT proved: no real Claude reply was tested. Whether the new instruction text lowers the real refusal share, and by how much, is unknown. The 95-of-100 target is not reached by this change.
 7. Nothing is committed or pushed yet. The lead does that after review.
 
@@ -47,7 +47,7 @@ The existing sentences are unchanged, no square bracket and no curly brace is in
 
 No "considered and not proposed" expression was added (default kept). The list file stays marked unchecked, with the two old entries ("at once", "mara moja") kept. This record is the "komy's own record" the allow-list note asks for. Q-197 (the formal ADR-004 (4) amendment from T-067) stays open until the later D decision. No I-002 record is needed for B and C inside the decisions you already made (planner's reading, not changed by this build).
 
-Fingerprint of `allow_list.json`: old `3294d000b08a52bea24f89ed344e16b66bde9b9603a77ba54c3a3faa43136b4c`, new `489cd1075f24dd8b482339539364b2ed78543b0523d7653096e9137ce2e2eb6f` (pinned in `tests/test_planner_task026.py`, the only change in that file).
+Fingerprint of `allow_list.json`: old `3294d000b08a52bea24f89ed344e16b66bde9b9603a77ba54c3a3faa43136b4c`, new `bf7f421439bbb65729d3b142d065d4ec51050f881bbee2432f7e6bae4107e84c` (pass 1 had `489cd107...`; the note was reworded in pass 2) (pinned in `tests/test_planner_task026.py`, the only change in that file).
 
 ## Before and after (offline, made-up text)
 
@@ -63,9 +63,9 @@ The tallies are for a made-up probe set; they are not rates for real replies.
 
 ## Proof
 
-- New test file `tests/test_planner_t069_number_traps.py`: 38 tests, all pass (entries and guards, old entries, ordinals next to entries, instruction passage names every trap, bare trap words still refused, no ordinal-allowing wording).
-- NFR-006 set gains 13 good and 14 bad texts (additions only). Scored run on the extended set: English bad withheld 152/152, good withheld 0/111 (0.0 percent); Swahili bad withheld 140/140, good withheld 0/105 (0.0 percent). Shape tests pass.
-- Full suite (`full-suite-log.txt`): 4095 passed, 6 skipped (the same six as T-067), 0 failed. Earlier runs: `full-suite-log-run1-5-failed.txt` (5 failures, 3 were my own new set texts, fixed) and `full-suite-log-run2-2-failed.txt` (the 2 old tests below).
+- New test file `tests/test_planner_t069_number_traps.py`: 64 tests, all pass (entries and guards, old entries, ordinals next to entries, instruction passage names every trap, bare trap words still refused, no ordinal-allowing wording, 12 line-break guards, and 13 tests showing each entry is what frees its good text: with that one entry removed, the good text is refused).
+- NFR-006 set gains 13 good and 23 bad texts (additions only; 9 of the bad texts are line-break guards). Scored run on the extended set: English bad withheld 158/158, good withheld 0/111 (0.0 percent); Swahili bad withheld 143/143, good withheld 0/105 (0.0 percent). Shape tests pass.
+- Full suite (`full-suite-log.txt`, pass 2): 4130 passed, 6 skipped (the same six as T-067), 0 failed. Earlier runs (the pass-1b run was 4095 passed, 6 skipped, 0 failed): `full-suite-log-run1-5-failed.txt` (5 failures, 3 were my own new set texts, fixed) and `full-suite-log-run2-2-failed.txt` (the 2 old tests below).
 
 ## Two old tests, swapped on komy's word (2026-12-18: "Swap the sentences")
 
@@ -75,6 +75,14 @@ Your approvals of `once the` and `once you` made two sentences in older tests pa
 2. `tests/test_planner_t067_safe_phrases.py` (the still-refused list): "Wash your hands once you leave the house." became "Wash your hands once after you leave the house."
 
 Both new sentences were checked against the new allow-list: each is refused with the reason `number`.
+
+## How the allow-list matches (as implemented, pass 2)
+
+Whole words, case ignored. The words of one entry are joined by spaces or tabs only. An entry never matches across a line break. Pass 1 let the words be joined by any whitespace, including a line break (the reviewer's finding 1): "Feed them once" + line break + "the chicks arrive." then lost its word "once" to the entry `once the`, and was shown. That is closed, and the same change applies to the two old entries: before this task "at once" and "mara moja" also matched across a line break ("Report it at" + line break + "once." passed on the old release; it is refused now). Only the allow-list matching changed; the other lists, ordinals, count words and safe phrases match as before (the shared word-list builder got an optional joiner and every other list keeps the old one). Proof: `new-cases.py` group BREAK (12 cases: on the old release only the two old-entry cases B08 and B12 passed; on the changed copy all 12 are refused), the test file's line-break tests, and 9 line-break bad texts in the NFR-006 set. The offline T-068 re-run (104 cases) has no line breaks and is unchanged from pass 1: the same 16 freed, everything else the same.
+
+## The E3 sentence the spec named
+
+The spec's good case for `once they` was "Once they settle, lower the lamp." The NFR-006 set uses "Once they settle, open the door slowly." instead, because the scored run's fixture is not a lamp house, so the word "lamp" trips the warmth rule and the text is withheld for that reason, not for the entry. The spec's sentence is still used in the unit tests and the offline cases (where the warmth method is a lamp).
 
 ## What is NOT proved
 

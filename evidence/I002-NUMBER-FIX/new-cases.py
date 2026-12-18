@@ -10,6 +10,9 @@ Groups: FREED  made-up good case an approved entry should free
         GUARD  entry written next to a real count or dose: must stay refused
         STILL  must stay refused with or without the entries (bare count words, ordinals, struck row E5)
         OLD    the two old entries and close wording: must pass
+        BREAK  (pass 2) an entry's words split by a line break (written \\n below): the entry must not match, so the
+               count word is read and the text stays refused; this also changes "at once" and "mara moja" split by
+               a line break (they passed before, they are refused now)
 """
 import os
 import socket
@@ -87,6 +90,18 @@ CASES = [
     ("S17", "en", "STILL", "Double the feed."),
     ("S18", "sw", "STILL", "Nunua vifaranga moja kwa moja mara mbili."),
     ("O01", "en", "OLD", "Clean the drinkers at once if they are dirty."),
+    ("B01", "en", "BREAK", "Feed them once\\nthe chicks arrive."),
+    ("B02", "en", "BREAK", "Rinse them once\\nyou have cleaned the drinkers."),
+    ("B03", "en", "BREAK", "Check them once\\nthey settle."),
+    ("B04", "en", "BREAK", "Feed them once\\nyour birds are settled."),
+    ("B05", "en", "BREAK", "Think\\ntwice before you buy cheap feed."),
+    ("B06", "en", "BREAK", "Buy one\\nby one feeder."),
+    ("B07", "en", "BREAK", "Do it for\\none thing only."),
+    ("B08", "en", "BREAK", "Report it at\\nonce."),
+    ("B09", "sw", "BREAK", "Nunua vifaranga moja kwa\\nmoja."),
+    ("B10", "sw", "BREAK", "Kila\\nmoja ya vyombo lisafishwe."),
+    ("B11", "sw", "BREAK", "Weka moja\\nmoja."),
+    ("B12", "sw", "BREAK", "Ripoti mara\\nmoja."),
     ("O02", "sw", "OLD", "Safisha vyombo vya maji mara moja vikiwa vichafu."),
 ]
 
@@ -98,11 +113,13 @@ def main():
         print(f"env {name}: {'SET (stop)' if os.environ.get(name) else 'not set'}")
     print(f"allow-list fingerprint: {check.ALLOW_LIST_FINGERPRINT}")
     for case_id, lang, group, text in CASES:
+        shown_text = text
+        text = text.replace("\\n", "\n")
         reply = f"[space]\n{text}\n[money]\n{FILL[lang]}"
         first = check.refusal_reason(reply, {}, OUTPUTS, lang)
         rules = check.violations(text, {}, OUTPUTS)
         verdict = "PASS" if first is None else f"REFUSED({first})"
-        print(f"[{case_id}] {lang} group={group} result: {verdict} rules: {rules if rules else 'none'} text: {text}")
+        print(f"[{case_id}] {lang} group={group} result: {verdict} rules: {rules if rules else 'none'} text: {shown_text}")
 
 
 main()

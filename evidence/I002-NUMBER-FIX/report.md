@@ -3,7 +3,7 @@
 ## Summary (for komy)
 
 1. Claude's two instruction texts (step 1 and step 2) now carry one extra passage, the one you approved, naming the everyday number traps (once, twice, double, half, "one" in any use, think twice, double-check, moja kwa moja, kila moja, moja moja, mara mbili, ordinals inside idioms, years, step numbers) and saying one slip withholds the whole reply.
-2. The reviewed allow-list (fixed expressions the check lets through) grew by the 13 entries you approved. `one another` is struck and is not in the list. On your word "Close the gap" (review pass 1), an entry now never matches across a line break (see "Line-break gap").
+2. The reviewed allow-list (fixed expressions the check lets through) grew by the 13 entries you approved. `one another` is struck and is not in the list. On your word "Close the gap" (review pass 1), an entry now never matches across a line break (see "How the allow-list matches (as implemented, pass 2)").
 3. Offline, on made-up text, 16 of the 104 earlier test sentences change from refused to shown. These are the sentences those 13 entries cover. Of the 22 harmless sentences from T-068 (not counting the two long-reply cases), 14 are freed and 8 stay refused.
 4. Every guard sentence (an approved phrase written next to a real count or dose) stays refused. All 12 ordinal idioms and all 25 "refused on purpose" sentences stay refused with the same first reason.
 5. Proof: the NFR-006 scored run holds (100 percent of bad texts withheld, 0 percent of good texts withheld, both languages). The full suite is 4130 passed, 6 skipped, 0 failed. Two OLD tests had to swap one sentence each, on your word "Swap the sentences" (see "Two old tests, swapped on komy's word").
@@ -24,7 +24,7 @@ Added once to `AI_INSTRUCTIONS` (step 1) and once to `STEP2_INSTRUCTIONS` (step 
 
 > Everyday words that hide a number count as numbers: the planner checks every sentence, and one slip anywhere withholds the whole reply and nothing is shown to the farmer. So write none of these, not even inside a common expression: once, twice, thrice, double or half; the word one in any use, such as one another, one by one, for one thing, one day or in one place; think twice or double-check; and, in Swahili, moja in moja kwa moja, kila moja or moja moja, and mara mbili. The same holds for ordinals inside idioms: not first aid, second hand, second opinion, third party or the eleventh hour, and not kwanza meaning to begin with. Say it another way: each other, separately, directly, carefully, when or as soon as, and, to put things in order, then, next, after that, later, or in Swahili kisha, halafu, baadaye. Write no year and no step number either.
 
-The existing sentences are unchanged, no square bracket and no curly brace is in the passage, and `check.py` is not changed. The passage still names "one another" as a trap, so Claude is told to write "each other".
+The existing sentences are unchanged, no square bracket and no curly brace is in the passage. B itself does not change `check.py`; the only `check.py` change is the allow-list line-break fix from review pass 1. The passage still names "one another" as a trap, so Claude is told to write "each other".
 
 ## C. The allow-list: komy's own record (2026-12-18)
 
@@ -63,7 +63,7 @@ The tallies are for a made-up probe set; they are not rates for real replies.
 
 ## Proof
 
-- New test file `tests/test_planner_t069_number_traps.py`: 64 tests, all pass (entries and guards, old entries, ordinals next to entries, instruction passage names every trap, bare trap words still refused, no ordinal-allowing wording, 12 line-break guards, and 13 tests showing each entry is what frees its good text: with that one entry removed, the good text is refused).
+- New test file `tests/test_planner_t069_number_traps.py`: 64 tests, all pass (entries and guards, old entries, ordinals next to entries, instruction passage names every trap, bare trap words still refused, no ordinal-allowing wording, 12 line-break guards, and 14 tests showing each of the 13 entries is what frees its good text: with that one entry removed, the good text is refused).
 - NFR-006 set gains 13 good and 23 bad texts (additions only; 9 of the bad texts are line-break guards). Scored run on the extended set: English bad withheld 158/158, good withheld 0/111 (0.0 percent); Swahili bad withheld 143/143, good withheld 0/105 (0.0 percent). Shape tests pass.
 - Full suite (`full-suite-log.txt`, pass 2): 4130 passed, 6 skipped (the same six as T-067), 0 failed. Earlier runs (the pass-1b run was 4095 passed, 6 skipped, 0 failed): `full-suite-log-run1-5-failed.txt` (5 failures, 3 were my own new set texts, fixed) and `full-suite-log-run2-2-failed.txt` (the 2 old tests below).
 

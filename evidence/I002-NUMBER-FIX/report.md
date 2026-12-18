@@ -6,7 +6,7 @@
 2. The reviewed allow-list (fixed expressions the check lets through) grew by the 13 entries you approved. `one another` is struck and is not in the list.
 3. Offline, on made-up text, 16 of the 104 earlier test sentences change from refused to shown. These are the sentences those 13 entries cover. Of the 22 harmless sentences from T-068 (not counting the two long-reply cases), 14 are freed and 8 stay refused.
 4. Every guard sentence (an approved phrase written next to a real count or dose) stays refused. All 12 ordinal idioms and all 25 "refused on purpose" sentences stay refused with the same first reason.
-5. Proof: the NFR-006 scored run holds (100 percent of bad texts withheld, 0 percent of good texts withheld, both languages). The full suite is 4093 passed, 6 skipped, 2 failed. The 2 failures are two OLD tests that still say the old behaviour for "Once the chicks arrive, check the water." and "Wash your hands once you leave the house." Your approval of `once the` and `once you` makes these sentences pass now. I did not edit them, because the spec allows only the one pin edit. The lead needs your word to change them (see "Needs your word").
+5. Proof: the NFR-006 scored run holds (100 percent of bad texts withheld, 0 percent of good texts withheld, both languages). The full suite is 4095 passed, 6 skipped, 0 failed. Two OLD tests had to swap one sentence each, on your word "Swap the sentences" (see "Two old tests, swapped on komy's word").
 6. NOT proved: no real Claude reply was tested. Whether the new instruction text lowers the real refusal share, and by how much, is unknown. The 95-of-100 target is not reached by this change.
 7. Nothing is committed or pushed yet. The lead does that after review.
 
@@ -65,16 +65,16 @@ The tallies are for a made-up probe set; they are not rates for real replies.
 
 - New test file `tests/test_planner_t069_number_traps.py`: 38 tests, all pass (entries and guards, old entries, ordinals next to entries, instruction passage names every trap, bare trap words still refused, no ordinal-allowing wording).
 - NFR-006 set gains 13 good and 14 bad texts (additions only). Scored run on the extended set: English bad withheld 152/152, good withheld 0/111 (0.0 percent); Swahili bad withheld 140/140, good withheld 0/105 (0.0 percent). Shape tests pass.
-- Full suite (`full-suite-log.txt`): 4093 passed, 6 skipped (the same six as T-067), 2 failed (see next). An earlier run (`full-suite-log-run1-5-failed.txt`) had 5 failures: 3 were my own new set texts (a "lamp" text refused by the warmth rule, and a money flag), fixed before the final run.
+- Full suite (`full-suite-log.txt`): 4095 passed, 6 skipped (the same six as T-067), 0 failed. Earlier runs: `full-suite-log-run1-5-failed.txt` (5 failures, 3 were my own new set texts, fixed) and `full-suite-log-run2-2-failed.txt` (the 2 old tests below).
 
-## Needs your word
+## Two old tests, swapped on komy's word (2026-12-18: "Swap the sentences")
 
-Two older tests fail because your approvals changed what the check does. Both assert the old behaviour:
+Your approvals of `once the` and `once you` made two sentences in older tests pass, so those tests failed. On your word, each sentence was replaced by a still-refused one and nothing else was changed:
 
-1. `tests/test_planner_task026.py::test_ac1_the_working_default_allows_at_once_and_refuses_the_other_oncees` says "Once the chicks arrive, check the water." must be refused. With `once the` approved it is shown.
-2. `tests/test_planner_t067_safe_phrases.py::test_the_sentences_decided_to_stay_refused_are_still_refused` lists "Wash your hands once you leave the house." as still refused (T-067 left it refused under the number rule). With `once you` approved it is shown. This is the same kind of sentence as HE02, which you approved to free.
+1. `tests/test_planner_task026.py` line 200: "Once the chicks arrive, check the water." became "Once a chick arrives, check the water."
+2. `tests/test_planner_t067_safe_phrases.py` (the still-refused list): "Wash your hands once you leave the house." became "Wash your hands once after you leave the house."
 
-Proposed fix (needs the spec to allow it): in each test replace the sentence by a still-refused one (for example "Once a chick arrives, check the water." and "Wash your hands once after you leave the house."), and nothing else. I have not made these edits.
+Both new sentences were checked against the new allow-list: each is refused with the reason `number`.
 
 ## What is NOT proved
 

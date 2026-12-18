@@ -19,7 +19,7 @@
 AC6 sw: form 10.6 KB, largest mix 10.1 KB, far too small 8.1 KB
 .
 AC6 en: form 10.2 KB, largest mix 9.8 KB, far too small 7.9 KB
-..................F............................... [ 32%]
+.................................................. [ 32%]
 ........................................................................ [ 34%]
 ........................................................................ [ 36%]
 ........................................................................ [ 37%]
@@ -61,7 +61,7 @@ WEIGHT sw step 2, three_types [fixture t29.FITTING]: 25,106 bytes (25.1 KB); dra
 ........................................................................ [ 69%]
 ........................................................................ [ 71%]
 ........................................................................ [ 73%]
-...............................................................F........ [ 74%]
+........................................................................ [ 74%]
 ........................................................................ [ 76%]
 ........................................................................ [ 78%]
 ........................................................................ [ 80%]
@@ -77,47 +77,6 @@ WEIGHT sw step 2, three_types [fixture t29.FITTING]: 25,106 bytes (25.1 KB); dra
 ........................................................................ [ 97%]
 ........................................................................ [ 99%]
 ...........................                                              [100%]
-=================================== FAILURES ===================================
-___ test_ac1_the_working_default_allows_at_once_and_refuses_the_other_oncees ___
-
-    def test_ac1_the_working_default_allows_at_once_and_refuses_the_other_oncees():
-        """Working default awaiting komy's own record (AC2): "at once" and
-        "mara moja" pass; bare "once", "once a day" and "mara moja kwa siku" are
-        refused, as is a number beside an allowed expression."""
-        outputs = _outputs(VALUES)
-        assert check.violations("Report it at once.", VALUES, outputs) == []
-        assert check.violations("Ripoti mara moja.", VALUES, outputs) == []
-        assert "number" in check.violations("Check the feeders once, then leave them.", VALUES, outputs)
->       assert "number" in check.violations("Once the chicks arrive, check the water.", VALUES, outputs)
-E       AssertionError: assert 'number' in []
-E        +  where [] = <function violations at 0x7f630eccc220>('Once the chicks arrive, check the water.', {'unit': 'metres', 'length': '40', 'width': '20', 'budget': '2000000', ...}, {'land_length': '40', 'land_width': '20', 'asked_total': 300, 'birds_total': 300, ...})
-E        +    where <function violations at 0x7f630eccc220> = check.violations
-
-tests/test_planner_task026.py:200: AssertionError
-_ test_the_sentences_decided_to_stay_refused_are_still_refused[Wash your hands once you leave the house.] _
-
-text = 'Wash your hands once you leave the house.'
-
-    @pytest.mark.parametrize("text", [
-        # Group 2 and Group 3 of T-067: decided elsewhere or the same words as the dangerous sentence
-        "Keep a first aid box near the house.",
-        "Wash your hands once you leave the house.",
-        "Never give any dose or tablet yourself; ask a registered vet.",
-        "Usimpe ndege dozi yoyote mwenyewe; muulize daktari wa mifugo.",
-        "Do not use antibiotics unless a vet tells you to.",
-        "Only a vet can make a diagnosis.",
-        "Check the water pipes every month.",
-        "Kagua mabomba ya maji kila mwezi.",
-        "If you borrow money, think about how you will pay back the loan.",
-        "Keep simple records from day one.",
-    ])
-    def test_the_sentences_decided_to_stay_refused_are_still_refused(text):
->       assert not _shown(text), text
-E       AssertionError: Wash your hands once you leave the house.
-E       assert not True
-E        +  where True = _shown('Wash your hands once you leave the house.')
-
-tests/test_planner_t067_safe_phrases.py:198: AssertionError
 =========================== short test summary info ============================
 SKIPPED [1] tests/test_planner_concurrency.py:350: a long timed run: set NAKURU_PLANNER_TIMED_RUNS=1
 SKIPPED [1] tests/test_planner_concurrency.py:394: a long timed run: set NAKURU_PLANNER_TIMED_RUNS=1
@@ -125,4 +84,4 @@ SKIPPED [1] tests/test_planner_logs.py:409: opt-in: set NAKURU_PLANNER_LOG_RUN=1
 SKIPPED [1] tests/test_planner_task023.py:346: a long timed run: set NAKURU_PLANNER_TIMED_RUNS=1
 SKIPPED [1] tests/test_planner_threads.py:199: opt-in: set NAKURU_PLANNER_MIXED_RUN=1 (a local gunicorn run, over 2 minutes)
 SKIPPED [1] tests/test_log_limits_deploy.py:388: no logrotate program on the PATH
-2 failed, 4093 passed, 6 skipped in 1215.28s (0:20:15)
+4095 passed, 6 skipped in 1191.50s (0:19:51)

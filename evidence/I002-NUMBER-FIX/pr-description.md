@@ -14,7 +14,7 @@ E1 once the, E2 once you, E3 once they, E4 once your: approved. E5 `one another`
 - NFR-006 set: 13 good and 14 bad texts added (additions only). Scored run: bad withheld 152/152 (en) and 140/140 (sw); good withheld 0 percent.
 - New tests: `tests/test_planner_t069_number_traps.py` (entries and guards, old entries, ordinals stay refused, instruction passage names every trap).
 - Offline re-run of the 104 T-068 cases (claude30 `evidence/I002-NUMBER-FIX/`): 16 cases change from refused to shown, each with an approved entry behind it; the 12 ordinal-idiom cases, 25 on-purpose refusals and every guard text stay refused; the others are unchanged.
-- Full suite: see the lead's recorded run (implementer run: 4093 passed, 6 skipped, 2 failed, the 2 being old tests that assert the old behaviour for "once the" and "once you"; to be settled before merge).
+- Full suite (implementer run): 4095 passed, 6 skipped, 0 failed. Two older tests had one sentence each swapped (on komy's word) because `once the` and `once you` now free them: "Once the chicks arrive, check the water." became "Once a chick arrives, check the water." in `tests/test_planner_task026.py`, and "Wash your hands once you leave the house." became "Wash your hands once after you leave the house." in `tests/test_planner_t067_safe_phrases.py`. Nothing else in those tests changed apart from the one fingerprint pin.
 
 ## Not claimed
 

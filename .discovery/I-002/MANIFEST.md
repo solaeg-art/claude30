@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: requirements-rework
-Current-owner: business-analyst
+Status: requirements-review
+Current-owner: independent-challenger
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: reviews/requirements-030.md CHANGES_REQUESTED on v031: F-097, F-098, F-099 medium, F-100 low → next: business-analyst
+Latest-handoff: requirements v032 frozen (sha256:7c10b7e0d387173f968317775fa3883548a3cbc0b0a0ebc29af2cbb18b127cd9): fixes F-097 to F-100 of review requirements-030, komy's answers Q-206 to Q-208 written in with receipts → next: independent-challenger
 
 ## Profile
 Profile: sensitive
@@ -173,7 +173,8 @@ Current-handoff: v044
 | handoff/v043 | handoff | v043 | sha256:9d29d5fdf8858f6f30783e81ff969f24bb135599a4ecb2222ad51d012d3593ef | withdrawn |
 | handoff/v044 | handoff | v044 | sha256:30a51f9164546600cb12ecf0be67d44694ebbb3ce51d4f431cd18f2234d88f6b | invalidated |
 | requirements/v030 | requirements | v030 | sha256:9567b108024d013fbeb5d6e612aa4a095f3f5431f2a3465ee597f3b255f64f00 | withdrawn |
-| requirements/v031 | requirements | v031 | sha256:f7d99ecc63a6eb33c12dae0452352594f50eae3e5d23214d4cc71248df599919 | candidate |
+| requirements/v031 | requirements | v031 | sha256:f7d99ecc63a6eb33c12dae0452352594f50eae3e5d23214d4cc71248df599919 | withdrawn |
+| requirements/v032 | requirements | v032 | sha256:7c10b7e0d387173f968317775fa3883548a3cbc0b0a0ebc29af2cbb18b127cd9 | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -974,3 +975,4 @@ Coverage: handoff v044 sha256:30a51f9164546600cb12ecf0be67d44694ebbb3ce51d4f431c
 | 2026-12-18T12:18:14Z | requirements-rework | requirements-rework | business-analyst | gate 2 reopened by komy: Widen the gate 2 impact set: the fixes for review requirements-029 (F-094, F-095) change VER-039; invalidated: requirements/v029 design/v024 delivery/v015 handoff/v044 |
 | 2026-12-18T12:18:22Z | requirements-rework | requirements-review | independent-challenger | requirements v031 frozen (sha256:f7d99ecc63a6eb33c12dae0452352594f50eae3e5d23214d4cc71248df599919): fixes F-092 to F-096 of review requirements-029, komy's answers Q-204 and Q-205 written in, VER-039 added to the impact set |
 | 2026-12-18T12:21:37Z | requirements-review | requirements-rework | business-analyst | reviews/requirements-030.md CHANGES_REQUESTED on v031: F-097, F-098, F-099 medium, F-100 low |
+| 2026-12-18T12:32:50Z | requirements-rework | requirements-review | independent-challenger | requirements v032 frozen (sha256:7c10b7e0d387173f968317775fa3883548a3cbc0b0a0ebc29af2cbb18b127cd9): fixes F-097 to F-100 of review requirements-030, komy's answers Q-206 to Q-208 written in with receipts |

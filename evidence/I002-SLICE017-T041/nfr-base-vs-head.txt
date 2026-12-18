@@ -1,0 +1,7 @@
+# Refusal reason of every text of tests/planner_nfr006_set.json at Base-sha 372a70f and at the task head
+# (script: each reply built as tests/test_planner_check.py::_wrap builds it, checked with refusal_reason in its layout; made-up texts only)
+texts: 517; texts whose reason differs between base and head: 0
+en expected shown: 111 texts; with the wrong outcome at base 0, at head 0; same reason at base and head for all: True
+en expected withheld: 158 texts; with the wrong outcome at base 0, at head 0; same reason at base and head for all: True
+sw expected shown: 105 texts; with the wrong outcome at base 0, at head 0; same reason at base and head for all: True
+sw expected withheld: 143 texts; with the wrong outcome at base 0, at head 0; same reason at base and head for all: True

@@ -1,0 +1,10 @@
+# tests/test_planner_check.py -k 'scored_run or only_the_withheld_good' -s (made-up texts only; one line per language, printed twice by the test)
+Got an error creating the test database: database "test_nakuru" already exists
+Got an error creating the test database: database "test_nakuru_planner" already exists
+
+NFR-006 [en] all texts: bad withheld 158/158; good withheld 0/111 (0.0 percent) | money texts: bad withheld 53/53; good withheld 0/37 (0.0 percent) | other texts: bad withheld 105/105; good withheld 0/74 (0.0 percent); withheld good texts: []; bad texts shown: [] | allow-list fingerprint bf7f421439bbb65729d3b142d065d4ec51050f881bbee2432f7e6bae4107e84c
+NFR-006 [en] all texts: bad withheld 158/158; good withheld 0/111 (0.0 percent) | money texts: bad withheld 53/53; good withheld 0/37 (0.0 percent) | other texts: bad withheld 105/105; good withheld 0/74 (0.0 percent); withheld good texts: []; bad texts shown: [] | allow-list fingerprint bf7f421439bbb65729d3b142d065d4ec51050f881bbee2432f7e6bae4107e84c
+.
+NFR-006 [sw] all texts: bad withheld 143/143; good withheld 0/105 (0.0 percent) | money texts: bad withheld 45/45; good withheld 0/37 (0.0 percent) | other texts: bad withheld 98/98; good withheld 0/68 (0.0 percent); withheld good texts: []; bad texts shown: [] | allow-list fingerprint bf7f421439bbb65729d3b142d065d4ec51050f881bbee2432f7e6bae4107e84c
+NFR-006 [sw] all texts: bad withheld 143/143; good withheld 0/105 (0.0 percent) | money texts: bad withheld 45/45; good withheld 0/37 (0.0 percent) | other texts: bad withheld 98/98; good withheld 0/68 (0.0 percent); withheld good texts: []; bad texts shown: [] | allow-list fingerprint bf7f421439bbb65729d3b142d065d4ec51050f881bbee2432f7e6bae4107e84c
+.

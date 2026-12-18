@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: design-review
-Current-owner: architecture-reviewer
+Status: design-rework
+Current-owner: system-designer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: design v029 frozen (sha256:547e545d1e8ce18356e3e61c82492fe39f31a405066eecb3e9ae41b3ec52d1a1): fix F-081 of review design-027, both observations, withholding-only hardening from the designer's re-read → next: architecture-reviewer
+Latest-handoff: reviews/design-028.md CHANGES_REQUESTED on v029: F-082, F-083 low → next: system-designer
 
 ## Profile
 Profile: sensitive
@@ -1009,3 +1009,4 @@ Coverage: requirements v035 sha256:9b298bf9706d7e735ad5d31a3a38c9ebef3176169df96
 | 2026-12-18T13:19:06Z | design-rework | design-review | architecture-reviewer | design v028 frozen (sha256:8f2fba8cd5fab27b8279736eb9ed079d867a76977f1760288cedd2f14376fc01): fix F-080 of review design-026, one matching rule (3.0) for every list, both observations taken up |
 | 2026-12-18T13:22:04Z | design-review | design-rework | system-designer | reviews/design-027.md CHANGES_REQUESTED on v028: F-081 low (digits joined to letters, e.g. KES5000, not stated as a figure) |
 | 2026-12-18T13:25:11Z | design-rework | design-review | architecture-reviewer | design v029 frozen (sha256:547e545d1e8ce18356e3e61c82492fe39f31a405066eecb3e9ae41b3ec52d1a1): fix F-081 of review design-027, both observations, withholding-only hardening from the designer's re-read |
+| 2026-12-18T13:28:16Z | design-review | design-rework | system-designer | reviews/design-028.md CHANGES_REQUESTED on v029: F-082, F-083 low |

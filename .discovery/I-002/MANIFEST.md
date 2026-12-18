@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: requirements-approval
-Current-owner: human:komy (product-owner)
+Status: requirements-approved
+Current-owner: system-designer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: reviews/requirements-034.md PASS on v035 (sha256:9b298bf9706d7e735ad5d31a3a38c9ebef3176169df96aaea1d02bff123f86b1), 0 new findings → next: human:komy (product-owner)
+Latest-handoff: requirements v035 approved by komy (product-owner) against sha256:9b298bf9706d7e735ad5d31a3a38c9ebef3176169df96aaea1d02bff123f86b1 → next: system-designer
 
 ## Profile
 Profile: sensitive
@@ -53,7 +53,7 @@ Agent-toolkit-commit: 2db06e7f2ed25721f86de3aa95561f166d9c67c8
 | --- | --- | --- | --- |
 
 ## Baselines
-Current-requirements: v029
+Current-requirements: v035
 Current-design: v024
 Current-delivery: v015
 Current-handoff: v044
@@ -177,7 +177,7 @@ Current-handoff: v044
 | requirements/v032 | requirements | v032 | sha256:7c10b7e0d387173f968317775fa3883548a3cbc0b0a0ebc29af2cbb18b127cd9 | withdrawn |
 | requirements/v033 | requirements | v033 | sha256:084fe0cfd5a241bef1505407fa4f91c4c882047324703a6f5cf61f169ce6210c | withdrawn |
 | requirements/v034 | requirements | v034 | sha256:1bef2ba449c6110d68dfa29e8fb4eb8903e7cdb1380504586670bd03f3faec0f | withdrawn |
-| requirements/v035 | requirements | v035 | sha256:9b298bf9706d7e735ad5d31a3a38c9ebef3176169df96aaea1d02bff123f86b1 | candidate |
+| requirements/v035 | requirements | v035 | sha256:9b298bf9706d7e735ad5d31a3a38c9ebef3176169df96aaea1d02bff123f86b1 | approved |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -238,6 +238,7 @@ Current-handoff: v044
 | design/v024 | sha256:aa9753fd4958c568e124a30ea081d810c64970777dddd0086a724ca3c01b794a | komy | architect,data-owner,risk-owner | 2026-12-15T02:32:20Z | Approve (Recommended) | user-turn:2026-12-15/Approve (Recommended) | architect: the planner's restore steps join the shared restore runbook as one block before the worker and web start, with the switch off first, reversible as runbook wording. data-owner: no personal data or retention change. risk-owner: risks unchanged from v022 and their acceptances stand |
 | delivery/v015 | sha256:614cb553c5751089e77fb21f1a935cf9265c9815812c245d3c0c9ab75c13f98f | komy | product-owner,delivery-rep | 2026-12-15T02:39:50Z | Approve version 15 (Recommended) | user-turn:2026-12-15/Approve version 15 (Recommended) | product-owner: same order as v014 on design v024, SLICE-011 Now then SLICE-012, TASK-032 its own hosted step, restore runbook item met. delivery-rep: order confirmed feasible, estimates stay with the building team |
 | handoff/v044 | sha256:30a51f9164546600cb12ecf0be67d44694ebbb3ce51d4f431cd18f2234d88f6b | komy | product-owner,sponsor,risk-owner | 2026-12-15T04:26:05Z | Authorize v044 (Recommended) | user-turn:2026-12-15/Authorize v044 (Recommended) | product-owner: SLICE-011 packet with TASK-035 to TASK-040 on base 6e2c3a8, SPIKE-011 runs beside the building work with rework if it fails, TASK-040 merges only after the recorded end of the I-001 test so SLICE-012 waits until then, F-111 carried to SLICE-014. sponsor: test-change allowance for the added made-up exchange-rate lines in tests/conftest.py (Allow), and the lead may approve each SLICE-011 task spec and merge after review, tester and CI pass, with the Anthropic trial key and anything outside the packet still asked. risk-owner: RISK-207 accepted (restore runbook wording to the next design reopen), other residual risks as already accepted |
+| requirements/v035 | sha256:9b298bf9706d7e735ad5d31a3a38c9ebef3176169df96aaea1d02bff123f86b1 | komy | product-owner | 2026-12-18T12:51:23Z | Approve v035 | user-turn:2026-12-18/Approve v035 | product-owner: the ordinal rules become fixed (approved phrases, approved time words, the trigger and laying-end word list, health money and laying-end timings refused), residual risk is that word forms missing from the lists let a timing through until added (Q-208, Q-209), list entries stay reversible one by one, and a later change reopens design and later gates |
 
 ## Questions
 | ID | Class | Gate | Question | Answer-owner | Resolution-owner | Due | State | Answer | Receipt |
@@ -451,6 +452,7 @@ Current-handoff: v044
 | Q-207 | blocking | 2 | PQ-207: how the trigger and laying-end list matches and when it starts working. Recommended: whole words in any case, a line break counts as a space, entries komy marks as a word part (such as -taga) match inside Swahili words, list starts empty, and no time word works in a language until the list has an approved word in each of its four groups | risk-owner | lead | before requirements freeze | answered | As recommended | komy; user-turn:2026-12-18/Q-207 As recommended |
 | Q-208 | blocking | 2 | PQ-208: health, money or laying-end timings worded without any listed word still pass: accept that and grow the list, or go further? Recommended: accept it, state it plainly, flag such shown timings in VER-039 and grow the list | risk-owner | lead | before requirements freeze | answered | Accept and grow list (Recommended) | komy; user-turn:2026-12-18/Accept and grow list (Recommended) |
 | Q-209 | non-blocking | 2 | Q-209: the starter word lists offered to komy will always miss some word forms (accepted under Q-208). Should reviews keep blocking on each missing word, or judge the rule and its stated limits? Recommended: fix the words named in review requirements-033 once, state plainly the starter list is never complete, then judge the rule, not every missing word | product-owner | lead | before requirements freeze | answered | Fix once, then stop (Recommended) | komy; user-turn:2026-12-18/Fix once, then stop (Recommended) |
+| Q-210 | non-blocking | 2 | Q-210: reading (68) of Q-207: if a word group ever loses its last entry, time words stop passing again until the group has a word. Confirm? Also: put RISK-007 and RISK-016 to komy again now that they rest on the word list's reach? | product-owner | lead | at requirements approval | answered | Reading 68: Confirm. RISK-007 and RISK-016: No, keep as is (Recommended) | komy; user-turn:2026-12-18/Confirm + No, keep as is (Recommended) |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |
@@ -515,7 +517,7 @@ Current-handoff: v044
 | --- | --- | --- | --- | --- | --- | --- |
 | RISK-001 | risk-owner | accepted | komy | Accept all three (Recommended) | user-turn:2026-12-14/Accept all three (Recommended) | sha256:3f21c2de923172bbc99091d51dc1aea9198336e8745d038cde313b47e4df5662 |
 | RISK-002 | risk-owner | accepted | komy | Accept all (Recommended): RISK-001 to RISK-016 and RISK-018 to RISK-020 as written in requirements v022 | user-turn:2026-12-11/Risks: Accept all (Recommended) | sha256:990aa84de08812a692ba02deb7ec4283da0821a8e56f069ff5e6f185f3c92a42 |
-| RISK-003 | risk-owner | accepted | komy | Accept all (Recommended): RISK-001 to RISK-016 and RISK-018 to RISK-020 as written in requirements v022 | user-turn:2026-12-11/Risks: Accept all (Recommended) | sha256:5fd49af2dad0bb951c2a0c0ac7ff7c09f77a7aab02a7d2be9afb9bff88a60845 |
+| RISK-003 | risk-owner | accepted | komy | Accept both: RISK-003 and RISK-012 as reworded in requirements v035 | user-turn:2026-12-18/Accept both | sha256:66463e0273ed20b66b12742e23c0d5adc28927a49b1bcdd9d1e70009d235dc6a |
 | RISK-004 | risk-owner | accepted | komy | Accept all (Recommended): RISK-001 to RISK-016 and RISK-018 to RISK-020 as written in requirements v022 | user-turn:2026-12-11/Risks: Accept all (Recommended) | sha256:0157a45b1bd6f7db87e97b4653f1eddedc032e8d5903e79582567997cf2dac84 |
 | RISK-007 | risk-owner | accepted | komy | Accept all (Recommended): RISK-001 to RISK-016 and RISK-018 to RISK-020 as written in requirements v022 | user-turn:2026-12-11/Risks: Accept all (Recommended) | sha256:1303eb6441d59fb893d52152b3eccfc10219c41b5438923156dc43259785c428 |
 | RISK-008 | risk-owner | accepted | komy | Accept all (Recommended): RISK-001 to RISK-016 and RISK-018 to RISK-020 as written in requirements v022 | user-turn:2026-12-11/Risks: Accept all (Recommended) | sha256:41c31e34952a1a3ba726407f7ab068d0a6debb105abc423c8fe0a8d9c1d0ae1b |
@@ -529,7 +531,7 @@ Current-handoff: v044
 | RISK-206 | risk-owner | accepted | komy | Accept all (Recommended): design risks RISK-201 to RISK-226 as written in design v014 plus RISK-016 and RISK-017 | user-turn:2026-12-11/Risks: Accept all (Recommended) design v014 | sha256:19b57b5d768c272cf86a119e8eddf6964400b5a2ecd4d65002715fcf53cecd29 |
 | RISK-211 | risk-owner | accepted | komy | Accept all (Recommended): design risks RISK-201 to RISK-226 as written in design v014 plus RISK-016 and RISK-017 | user-turn:2026-12-11/Risks: Accept all (Recommended) design v014 | sha256:d98645e1582bc02fe50492cf7ae22e45995101549a32ca1a537319dd017f1018 |
 | RISK-006 | risk-owner | accepted | komy | Accept both (Recommended): RISK-006 and RISK-020 as written in requirements v025 | user-turn:2026-12-11/Risks: Accept both (Recommended) | sha256:35efefabd1b6e8d2892b2812c968dfcddcdffd9409ea40f44c58998519a344f9 |
-| RISK-012 | risk-owner | accepted | komy | Accept all (Recommended): RISK-001 to RISK-016 and RISK-018 to RISK-020 as written in requirements v022 | user-turn:2026-12-11/Risks: Accept all (Recommended) | sha256:ec66242273e51e08f322a9557d2b94d78a65aae680090fd3e31c29920bae70c5 |
+| RISK-012 | risk-owner | accepted | komy | Accept both: RISK-003 and RISK-012 as reworded in requirements v035 | user-turn:2026-12-18/Accept both | sha256:5501a14adac809b217cb9ab0ab013dbf932034f8cb51ca8a3c894aa587592af7 |
 | RISK-013 | risk-owner | accepted | komy | Accept all (Recommended): RISK-001 to RISK-016 and RISK-018 to RISK-020 as written in requirements v022 | user-turn:2026-12-11/Risks: Accept all (Recommended) | sha256:7f5e9a45cbeb61134dacba18237b4c3a2e395618964f80995358a43873597977 |
 | RISK-202 | risk-owner | accepted | komy | Accept all (Recommended): design risks RISK-201 to RISK-226 as written in design v014 plus RISK-016 and RISK-017 | user-turn:2026-12-11/Risks: Accept all (Recommended) design v014 | sha256:f0fe2c9de8376815de20c389e775e05f2992645e9bab81a91a9fc477de7bb15e |
 | RISK-203 | risk-owner | accepted | komy | Accept all (Recommended): design risks RISK-201 to RISK-226 as written in design v014 plus RISK-016 and RISK-017 | user-turn:2026-12-11/Risks: Accept all (Recommended) design v014 | sha256:c481fe2da00d046af44b3f4c616a682b4dcabd38db8e517b2692d7a62663798d |
@@ -560,7 +562,7 @@ Current-handoff: v044
 | RISK-207 | risk-owner | accepted | komy | Accept (Recommended) | user-turn:2026-12-15/RISK-207: Accept (Recommended) | sha256:3647837b207662f595d575c0e9f5f03a5ce26f80ad144188cec69376f00bc043 |
 
 ## Coverage
-Coverage: handoff v044 sha256:30a51f9164546600cb12ecf0be67d44694ebbb3ce51d4f431cd18f2234d88f6b: stage=handoff nodes=225 outcomes=1 requirements=99 verified=99 sliced=99 tasks=6
+Coverage: requirements v035 sha256:9b298bf9706d7e735ad5d31a3a38c9ebef3176169df96aaea1d02bff123f86b1: stage=requirements nodes=123 outcomes=1 requirements=75 verified=75 sliced=0 tasks=0
 
 ## Invalidations
 | When | From-gate | Impact | Invalidated | Reason | Human | Receipt |
@@ -987,3 +989,4 @@ Coverage: handoff v044 sha256:30a51f9164546600cb12ecf0be67d44694ebbb3ce51d4f431c
 | 2026-12-18T12:45:06Z | requirements-review | requirements-rework | business-analyst | reviews/requirements-033.md CHANGES_REQUESTED on v034: F-106 medium, F-107 low |
 | 2026-12-18T12:47:12Z | requirements-rework | requirements-review | independent-challenger | requirements v035 frozen (sha256:9b298bf9706d7e735ad5d31a3a38c9ebef3176169df96aaea1d02bff123f86b1): fixes F-106, F-107 of review requirements-033, one round per komy's Q-209 |
 | 2026-12-18T12:49:10Z | requirements-review | requirements-approval | human:komy (product-owner) | reviews/requirements-034.md PASS on v035 (sha256:9b298bf9706d7e735ad5d31a3a38c9ebef3176169df96aaea1d02bff123f86b1), 0 new findings |
+| 2026-12-18T12:51:23Z | requirements-approval | requirements-approved | system-designer | requirements v035 approved by komy (product-owner) against sha256:9b298bf9706d7e735ad5d31a3a38c9ebef3176169df96aaea1d02bff123f86b1 |

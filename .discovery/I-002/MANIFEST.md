@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: requirements-review
-Current-owner: independent-challenger
+Status: requirements-rework
+Current-owner: business-analyst
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: requirements v034 frozen (sha256:1bef2ba449c6110d68dfa29e8fb4eb8903e7cdb1380504586670bd03f3faec0f): fixes F-104, F-105 and observations of review requirements-032, wider starter-list sweep, inside komy's answers → next: independent-challenger
+Latest-handoff: reviews/requirements-033.md CHANGES_REQUESTED on v034: F-106 medium, F-107 low → next: business-analyst
 
 ## Profile
 Profile: sensitive
@@ -982,3 +982,4 @@ Coverage: handoff v044 sha256:30a51f9164546600cb12ecf0be67d44694ebbb3ce51d4f431c
 | 2026-12-18T12:37:46Z | requirements-rework | requirements-review | independent-challenger | requirements v033 frozen (sha256:084fe0cfd5a241bef1505407fa4f91c4c882047324703a6f5cf61f169ce6210c): fixes F-101 to F-103 of review requirements-031 inside komy's answers Q-204 to Q-208 |
 | 2026-12-18T12:40:26Z | requirements-review | requirements-rework | business-analyst | reviews/requirements-032.md CHANGES_REQUESTED on v033: F-104 medium, F-105 low |
 | 2026-12-18T12:42:53Z | requirements-rework | requirements-review | independent-challenger | requirements v034 frozen (sha256:1bef2ba449c6110d68dfa29e8fb4eb8903e7cdb1380504586670bd03f3faec0f): fixes F-104, F-105 and observations of review requirements-032, wider starter-list sweep, inside komy's answers |
+| 2026-12-18T12:45:06Z | requirements-review | requirements-rework | business-analyst | reviews/requirements-033.md CHANGES_REQUESTED on v034: F-106 medium, F-107 low |

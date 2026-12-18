@@ -15,7 +15,7 @@ Current-owner: business-analyst
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: gate 2 reopened by komy: Option D of T-068: allow ordinals inside named fixed expressions that state no amount or timing (reverses Q-185 in part). Also carries Q-197: the ADR-004 (4) safe-phrase exception and NFR-006 additions from T-067, and the T-069 allow-list line-break rule; invalidated: requirements/v029 design/v024 delivery/v015 handoff/v044 → next: business-analyst
+Latest-handoff: gate 2 reopened by komy: Widen the gate 2 impact set: the eighteenth-pass requirements draft rewords BR-002 and RISK-003 to stay consistent with Q-184 and Q-185; invalidated: requirements/v029 design/v024 delivery/v015 handoff/v044 → next: business-analyst
 
 ## Profile
 Profile: sensitive
@@ -437,8 +437,8 @@ Current-handoff: v044
 | Q-199 | blocking | 2 | PQ-199: are ordinals that carry an amount (a third of the floor, add a second drinker, every second day, 5th week) still refused? Recommended: yes, all of them | product-owner | lead | before requirements freeze | answered | Yes, keep blocked (Recommended) | komy; user-turn:2026-12-18/Q-199 Yes, keep blocked (Recommended) |
 | Q-200 | blocking | 2 | PQ-200: do vaccination, medicine and money timings given by an ordinal stay refused? Recommended: yes (sale timings already pass under Q-184) | risk-owner | lead | before requirements freeze | answered | Yes, keep blocked (Recommended) | komy; user-turn:2026-12-18/Q-200 Yes, keep blocked (Recommended) |
 | Q-201 | blocking | 2 | PQ-201: do step openers such as First, and Kwanza, fall under Q-185 (need a list entry komy approves) or Q-184 (pass as order)? Recommended: Q-185, entries approved one by one | product-owner | lead | before requirements freeze | answered | Approve one by one (Recommended) | komy; user-turn:2026-12-18/Approve one by one (Recommended) |
-| Q-202 | non-blocking | 2 | PQ-202: apply the same one-line rule (an entry never spans a line break) to the safe-phrase and ordinal-phrase lists? Recommended: yes | product-owner | lead | before design freeze | open | — | none |
-| Q-203 | non-blocking | 2 | PQ-203: set a target for the share of Claude replies shown? Recommended: no, keep Q-186 | product-owner | lead | before design freeze | open | — | none |
+| Q-202 | non-blocking | 2 | PQ-202: apply the same one-line rule (an entry never spans a line break) to the safe-phrase and ordinal-phrase lists? Recommended: yes | product-owner | lead | before design freeze | answered | Yes (Recommended) | komy; user-turn:2026-12-18/Q-202 Yes (Recommended) |
+| Q-203 | non-blocking | 2 | PQ-203: set a target for the share of Claude replies shown? Recommended: no, keep Q-186 | product-owner | lead | before design freeze | answered | No target (Recommended) | komy; user-turn:2026-12-18/No target (Recommended) |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |
@@ -584,6 +584,7 @@ Coverage: handoff v044 sha256:30a51f9164546600cb12ecf0be67d44694ebbb3ce51d4f431c
 | 2026-12-15T02:19:11Z | 5 | SLICE-010,SLICE-011,TASK-032 | delivery/v013 handoff/v042 | TASK-034 merged on 2026-12-15 and SLICE-010 holds only TASK-032, which waits for the end of I-001's 8-day test. komy chose to start the picture budget now, so TASK-032 moves into its own small step and SLICE-011 becomes the Now slice. | komy | user-turn:2026-12-15/Start the picture budget now |
 | 2026-12-15T02:24:46Z | 4 | ADR-018,SLICE-011 | design/v022 delivery/v014 handoff/v042 | Q-175 Housekeeping, answered by komy on 2026-12-11: a small design addition adds the restore runbook to the shared-files list before SLICE-011's packet. komy agreed to reopen for it now. | komy | user-turn:2026-12-15/Yes, reopen for it (Recommended) |
 | 2026-12-18T10:04:08Z | 2 | FR-003,NFR-006,VER-003,ADR-004,DEC-033,RISK-012 | requirements/v029 design/v024 delivery/v015 handoff/v044 | Option D of T-068: allow ordinals inside named fixed expressions that state no amount or timing (reverses Q-185 in part). Also carries Q-197: the ADR-004 (4) safe-phrase exception and NFR-006 additions from T-067, and the T-069 allow-list line-break rule | komy | user-turn:2026-12-18/Yes, reopen from step 2 |
+| 2026-12-18T12:07:46Z | 2 | BR-002,RISK-003 | requirements/v029 design/v024 delivery/v015 handoff/v044 | Widen the gate 2 impact set: the eighteenth-pass requirements draft rewords BR-002 and RISK-003 to stay consistent with Q-184 and Q-185 | komy | user-turn:2026-12-18/Add them (Recommended) |
 
 ## Execution handoff receipts
 | When | Key | Hash | Event | Detail |
@@ -959,3 +960,4 @@ Coverage: handoff v044 sha256:30a51f9164546600cb12ecf0be67d44694ebbb3ce51d4f431c
 | 2026-12-15T02:57:20Z | readiness-review | handoff-approval | human:komy (product-owner) | readiness-038.md: READY WITH ACCEPTED RISKS on handoff v044, F-110 to F-113 new for komy at authorisation, F-001 to F-109 closed |
 | 2026-12-15T04:26:05Z | handoff-approval | ready-with-accepted-risks | lead | handoff v044 approved by komy (product-owner,sponsor,risk-owner) against sha256:30a51f9164546600cb12ecf0be67d44694ebbb3ce51d4f431cd18f2234d88f6b |
 | 2026-12-18T10:04:08Z | ready-with-accepted-risks | requirements-rework | business-analyst | gate 2 reopened by komy: Option D of T-068: allow ordinals inside named fixed expressions that state no amount or timing (reverses Q-185 in part). Also carries Q-197: the ADR-004 (4) safe-phrase exception and NFR-006 additions from T-067, and the T-069 allow-list line-break rule; invalidated: requirements/v029 design/v024 delivery/v015 handoff/v044 |
+| 2026-12-18T12:07:46Z | requirements-rework | requirements-rework | business-analyst | gate 2 reopened by komy: Widen the gate 2 impact set: the eighteenth-pass requirements draft rewords BR-002 and RISK-003 to stay consistent with Q-184 and Q-185; invalidated: requirements/v029 design/v024 delivery/v015 handoff/v044 |

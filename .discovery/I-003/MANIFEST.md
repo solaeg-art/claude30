@@ -33,8 +33,8 @@ Policy-receipt: komy | user-turn:2026-12-18/Yes. Both.
 Policy-config-digest: sha256:70a1e411db96cd0912988eca4ddba1a4a3ce7e0ae677c6eb0efdeec98b0e5c76
 
 ## Repository
-Execution-repository: unset
-Base-sha: unset
+Execution-repository: none
+Base-sha: none
 Agent-toolkit-version: v1.0.2
 Agent-toolkit-commit: 2db06e7f2ed25721f86de3aa95561f166d9c67c8
 
@@ -68,6 +68,21 @@ Current-handoff: none
 ## Questions
 | ID | Class | Gate | Question | Answer-owner | Resolution-owner | Due | State | Answer | Receipt |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Q-001 | blocking | 1 | PQ-01 Scope: besides finding a home to rent, is anything else (buying, rent collection, services) part of this project? | komy | lead | before frame | open | — | none |
+| Q-002 | blocking | 1 | PQ-02 Who exactly are the first renters, and where in Kenya? | komy | lead | before frame | open | — | none |
+| Q-003 | blocking | 1 | PQ-03 What must be true for a tour to be recent and checked: checked by whom, for what, and how old may a tour be? | komy | lead | before frame | open | — | none |
+| Q-004 | blocking | 1 | PQ-04 Is Qatar planned now as part of this initiative, or later as a separate project once Kenya works? | komy | lead | before frame | open | — | none |
+| Q-005 | blocking | 1 | PQ-05 Will any money pass through the app (deposits, rent, viewing or listing fees, subscriptions)? | komy | lead | before profile | open | — | none |
+| Q-006 | blocking | 2 | PQ-06 Who puts a home on the app, and who films its tour? | komy | lead | before requirements freeze | open | — | none |
+| Q-007 | blocking | 1 | PQ-07 Will renters and listers have accounts, and what information about them would the app keep? | komy | lead | before profile | open | — | none |
+| Q-008 | non-blocking | 1 | PQ-08 Was the owner's own two-week house hunt in Kenya, roughly when, and did others have the same experience? | komy | lead | before requirements freeze | open | — | none |
+| Q-009 | blocking | 1 | PQ-09 What would be measurably different if this works, compared with today, and by when (metric, baseline, target)? | komy | lead | before frame | open | — | none |
+| Q-010 | non-blocking | 1 | PQ-10 Is there a date that matters, for example the move to Kenya, and what would waiting cost? | komy | lead | before frame | open | — | none |
+| Q-011 | blocking | 1 | PQ-11 Guardrail: while making house-hunting easier, what must never get worse? | komy | lead | before frame | open | — | none |
+| Q-012 | non-blocking | 2 | PQ-12 Who runs and supports the service, and is there a monthly budget for running it and making tours? | komy | lead | before requirements freeze | open | — | none |
+| Q-013 | non-blocking | 2 | PQ-13 Which part of the problem should AI help with? | komy | lead | before requirements freeze | open | — | none |
+| Q-014 | blocking | 2 | PQ-14 When a home is filmed while someone lives there, what about their agreement and their belongings or faces in the video? | komy | lead | before requirements freeze | open | — | none |
+| Q-015 | non-blocking | 1 | PQ-15 Should a human legal or privacy specialist in Kenya check the rules before launch, and at which point? | komy | lead | before frame | open | — | none |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |

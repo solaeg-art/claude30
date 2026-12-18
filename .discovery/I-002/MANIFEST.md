@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: ready-with-accepted-risks
-Current-owner: lead
+Status: requirements-rework
+Current-owner: business-analyst
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: handoff v044 approved by komy (product-owner,sponsor,risk-owner) against sha256:30a51f9164546600cb12ecf0be67d44694ebbb3ce51d4f431cd18f2234d88f6b → next: lead
+Latest-handoff: gate 2 reopened by komy: Option D of T-068: allow ordinals inside named fixed expressions that state no amount or timing (reverses Q-185 in part). Also carries Q-197: the ADR-004 (4) safe-phrase exception and NFR-006 additions from T-067, and the T-069 allow-list line-break rule; invalidated: requirements/v029 design/v024 delivery/v015 handoff/v044 → next: business-analyst
 
 ## Profile
 Profile: sensitive
@@ -149,7 +149,7 @@ Current-handoff: v044
 | handoff/v037 | handoff | v037 | sha256:6fb109c294024b12ed940c31452cd50e706412f83deb6de342e6c80427697c4f | invalidated |
 | requirements/v027 | requirements | v027 | sha256:40df3ef8bb84a57abf4eb68e1fcb988438b6b7d524345502486cabef6cdb58b4 | withdrawn |
 | requirements/v028 | requirements | v028 | sha256:df238f080bdcd383db6e4aaa898d4cf272f8d7cb906f7688ef1db5af391aba3a | withdrawn |
-| requirements/v029 | requirements | v029 | sha256:8eea7fa145243e8878a57036c83ae48b3603c72113fb0eb796d5694b79ce664f | approved |
+| requirements/v029 | requirements | v029 | sha256:8eea7fa145243e8878a57036c83ae48b3603c72113fb0eb796d5694b79ce664f | invalidated |
 | design/v016 | design | v016 | sha256:25f9a96dbf6b154264705ef2dfc8171ed73eb678ac06fc98f795ec25327ce0e9 | withdrawn |
 | design/v017 | design | v017 | sha256:411f73df942e7da93f8b32ec2b2e6326273e4b10c5d730be4508421c032ee1e2 | invalidated |
 | delivery/v010 | delivery | v010 | sha256:875c7058989c8d716cf48a29c28470dca29a0489a2f1851e22b2a030ab4706a5 | invalidated |
@@ -168,10 +168,10 @@ Current-handoff: v044
 | handoff/v042 | handoff | v042 | sha256:c201196349aaf5655251d5e9dea4bdf3798580149be77f7ea678fcf256bcc017 | invalidated |
 | delivery/v014 | delivery | v014 | sha256:bc17114e33920785b33cf5e6f66be7b5d003b9d391fc4ead696468a59f6c93d1 | invalidated |
 | design/v023 | design | v023 | sha256:f681a46b88f173cd1c1e91c2ec30950af4a51d878873594333f3c263088cffa6 | withdrawn |
-| design/v024 | design | v024 | sha256:aa9753fd4958c568e124a30ea081d810c64970777dddd0086a724ca3c01b794a | approved |
-| delivery/v015 | delivery | v015 | sha256:614cb553c5751089e77fb21f1a935cf9265c9815812c245d3c0c9ab75c13f98f | approved |
+| design/v024 | design | v024 | sha256:aa9753fd4958c568e124a30ea081d810c64970777dddd0086a724ca3c01b794a | invalidated |
+| delivery/v015 | delivery | v015 | sha256:614cb553c5751089e77fb21f1a935cf9265c9815812c245d3c0c9ab75c13f98f | invalidated |
 | handoff/v043 | handoff | v043 | sha256:9d29d5fdf8858f6f30783e81ff969f24bb135599a4ecb2222ad51d012d3593ef | withdrawn |
-| handoff/v044 | handoff | v044 | sha256:30a51f9164546600cb12ecf0be67d44694ebbb3ce51d4f431cd18f2234d88f6b | approved |
+| handoff/v044 | handoff | v044 | sha256:30a51f9164546600cb12ecf0be67d44694ebbb3ce51d4f431cd18f2234d88f6b | invalidated |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -419,8 +419,8 @@ Current-handoff: v044
 | Q-181 | blocking | 2 | PQ-181: write komy's 2026-12-12 label-month ruling into the requirements (kienyeji label month 6, the month first sales fall in, replacing the about-month-5 rounding)? | product-owner | lead | before requirements freeze | answered | Yes, write my ruling in (Recommended) | komy; user-turn:2026-12-12/Yes, write my ruling in |
 | Q-182 | non-blocking | 2 | PQ-182: write komy's confirmed end-list readings into the requirements: FR-020 top-line money range carries no month, the month shows in the budget check, and NFR-002 timing includes cut-plan submits? | product-owner | lead | before requirements freeze | answered | Yes, write them in (Recommended) | komy; user-turn:2026-12-12/Yes, write them in |
 | Q-183 | blocking | 2 | F-085: on step 2 and in print, where does the not-enough box money range show its last-checked month and the old-figure flag, given there is no budget check there? | product-owner | lead | before requirements freeze | answered | Next to the range on step 2, Recommended. Step 1 stays as now with the month in the budget check. On step 2 and in print the box range carries Last checked in the month, and the old-figure flag when older than 6 months | komy; user-turn:2026-12-12/Next to the range on step 2 |
-| Q-184 | blocking | 2 | F-086: under no number outside a slot, do ordinals such as first, fifth week, kwanza, mwezi wa tano in Claude's text count as numbers? Idioms such as mara moja stay allowed per Q-106. | product-owner | lead | before requirements freeze | answered | Yes, count them as numbers, Recommended. Ordinals are refused unless the planner wrote them. Idioms such as mara moja stay allowed per Q-106 | komy; user-turn:2026-12-12/Yes, count them as numbers |
-| Q-185 | blocking | 2 | F-087: are ordinals such as first or kwanza refused in Claude's text even when they state no amount or timing, for example first of all, kwanza safisha banda, first aid? | product-owner | lead | before requirements freeze | answered | Refuse in any sense, Recommended | komy; user-turn:2026-12-12/Refuse in any sense |
+| Q-184 | blocking | 2 | F-086: under no number outside a slot, do ordinals such as first, fifth week, kwanza, mwezi wa tano in Claude's text count as numbers? Idioms such as mara moja stay allowed per Q-106. | product-owner | lead | before requirements freeze | open | reopened: D changes how ordinals outside a slot are treated, so the ordinal-as-number answer is reviewed together with Q-185 (evidence: T-068 diagnosis evidence/I002-NUMBER-DIAGNOSIS/report.md and komy's choice of option D); earlier answer: Yes, count them as numbers, Recommended. Ordinals are refused unless the planner wrote them. Idioms such as mara moja stay allowed per Q-106 | reopened by komy; user-turn:2026-12-18/Yes, reopen from step 2; earlier: komy; user-turn:2026-12-12/Yes, count them as numbers |
+| Q-185 | blocking | 2 | F-087: are ordinals such as first or kwanza refused in Claude's text even when they state no amount or timing, for example first of all, kwanza safisha banda, first aid? | product-owner | lead | before requirements freeze | open | reopened: komy chose option D of T-068: let ordinals pass inside named fixed expressions that state no amount or timing, for example first aid and huduma ya kwanza (evidence: T-068 diagnosis evidence/I002-NUMBER-DIAGNOSIS/report.md (12 harmless ordinal idioms refused) and T-069 merged as kenya-poultry 372a70f with B and C only); earlier answer: Refuse in any sense, Recommended | reopened by komy; user-turn:2026-12-18/Yes, reopen from step 2; earlier: komy; user-turn:2026-12-12/Refuse in any sense |
 | Q-186 | blocking | 2 | F-088: add a pre-launch check that measures the share of real Claude replies refused under the no-number-outside-a-slot rule, or rely on the FR-012 alert only? | product-owner | lead | before requirements freeze | answered | Yes, test before launch, Recommended. A pre-launch check on real Claude replies for made-up farms, with the refused share reported to komy | komy; user-turn:2026-12-12/Yes, test before launch |
 | Q-187 | non-blocking | 2 | PQ-187: does RISK-012's medium likelihood still hold after DEC-033 and Q-185? Recommended to judge it when the VER-039 report is in. | risk-owner | lead | when the VER-039 report is in | open | — | none |
 | Q-188 | non-blocking | 4 | Broiler label at a whole week: if the first sale falls on exactly day 42, should the label say about week 6, counting week 1 as days 1 to 7, or about week 7, counting from day 0? | product-owner | lead | before the real tables are approved | answered | about week 6, Recommended. Count week 1 as days 1 to 7, so day 42 is week 6 | komy; user-turn:2026-12-12/about week 6 |
@@ -577,6 +577,7 @@ Coverage: handoff v044 sha256:30a51f9164546600cb12ecf0be67d44694ebbb3ce51d4f431c
 | 2026-12-14T15:03:48Z | 3 | DEC-024,ADR-011,SLICE-012,TASK-032 | design/v020 delivery/v012 handoff/v041 | SLICE-010 sitting 2026-12-14: komy accepted the exact drawing's details but found its look not appealing and chose Both, a restyle of our exact labelled drawing towards komy's AI example with colour, shading, iron-sheet roof, mesh, block wall, tank and feed bags, staying exact and the one to build from, plus up to 3 AI pictures marked picture only, not exact sizes. FR-022 already asks for an appealing labelled view, but ADR-011 records the look as plainer than an AI picture, so the drawing-style direction reopens. komy chose to reopen now, and TASK-032 moves to the new packet. | komy | user-turn:2026-12-14/Reopen now (Recommended) |
 | 2026-12-15T02:19:11Z | 5 | SLICE-010,SLICE-011,TASK-032 | delivery/v013 handoff/v042 | TASK-034 merged on 2026-12-15 and SLICE-010 holds only TASK-032, which waits for the end of I-001's 8-day test. komy chose to start the picture budget now, so TASK-032 moves into its own small step and SLICE-011 becomes the Now slice. | komy | user-turn:2026-12-15/Start the picture budget now |
 | 2026-12-15T02:24:46Z | 4 | ADR-018,SLICE-011 | design/v022 delivery/v014 handoff/v042 | Q-175 Housekeeping, answered by komy on 2026-12-11: a small design addition adds the restore runbook to the shared-files list before SLICE-011's packet. komy agreed to reopen for it now. | komy | user-turn:2026-12-15/Yes, reopen for it (Recommended) |
+| 2026-12-18T10:04:08Z | 2 | FR-003,NFR-006,VER-003,ADR-004,DEC-033,RISK-012 | requirements/v029 design/v024 delivery/v015 handoff/v044 | Option D of T-068: allow ordinals inside named fixed expressions that state no amount or timing (reverses Q-185 in part). Also carries Q-197: the ADR-004 (4) safe-phrase exception and NFR-006 additions from T-067, and the T-069 allow-list line-break rule | komy | user-turn:2026-12-18/Yes, reopen from step 2 |
 
 ## Execution handoff receipts
 | When | Key | Hash | Event | Detail |
@@ -951,3 +952,4 @@ Coverage: handoff v044 sha256:30a51f9164546600cb12ecf0be67d44694ebbb3ce51d4f431c
 | 2026-12-15T02:52:03Z | slicing | readiness-review | independent-challenger | handoff v044 frozen: SLICE-011 packet, TASK-035 to TASK-040, TASK-032 outside the packet, base 6e2c3a8 |
 | 2026-12-15T02:57:20Z | readiness-review | handoff-approval | human:komy (product-owner) | readiness-038.md: READY WITH ACCEPTED RISKS on handoff v044, F-110 to F-113 new for komy at authorisation, F-001 to F-109 closed |
 | 2026-12-15T04:26:05Z | handoff-approval | ready-with-accepted-risks | lead | handoff v044 approved by komy (product-owner,sponsor,risk-owner) against sha256:30a51f9164546600cb12ecf0be67d44694ebbb3ce51d4f431cd18f2234d88f6b |
+| 2026-12-18T10:04:08Z | ready-with-accepted-risks | requirements-rework | business-analyst | gate 2 reopened by komy: Option D of T-068: allow ordinals inside named fixed expressions that state no amount or timing (reverses Q-185 in part). Also carries Q-197: the ADR-004 (4) safe-phrase exception and NFR-006 additions from T-067, and the T-069 allow-list line-break rule; invalidated: requirements/v029 design/v024 delivery/v015 handoff/v044 |

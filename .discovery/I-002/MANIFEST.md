@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: requirements-approved
+Status: designing
 Current-owner: system-designer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: requirements v035 approved by komy (product-owner) against sha256:9b298bf9706d7e735ad5d31a3a38c9ebef3176169df96aaea1d02bff123f86b1 → next: system-designer
+Latest-handoff: DEC-045 decided by komy (Option A), DEC-033 superseded by DEC-045, Q-211 and Q-212 answered → next: system-designer
 
 ## Profile
 Profile: sensitive
@@ -453,8 +453,8 @@ Current-handoff: v044
 | Q-208 | blocking | 2 | PQ-208: health, money or laying-end timings worded without any listed word still pass: accept that and grow the list, or go further? Recommended: accept it, state it plainly, flag such shown timings in VER-039 and grow the list | risk-owner | lead | before requirements freeze | answered | Accept and grow list (Recommended) | komy; user-turn:2026-12-18/Accept and grow list (Recommended) |
 | Q-209 | non-blocking | 2 | Q-209: the starter word lists offered to komy will always miss some word forms (accepted under Q-208). Should reviews keep blocking on each missing word, or judge the rule and its stated limits? Recommended: fix the words named in review requirements-033 once, state plainly the starter list is never complete, then judge the rule, not every missing word | product-owner | lead | before requirements freeze | answered | Fix once, then stop (Recommended) | komy; user-turn:2026-12-18/Fix once, then stop (Recommended) |
 | Q-210 | non-blocking | 2 | Q-210: reading (68) of Q-207: if a word group ever loses its last entry, time words stop passing again until the group has a word. Confirm? Also: put RISK-007 and RISK-016 to komy again now that they rest on the word list's reach? | product-owner | lead | at requirements approval | answered | Reading 68: Confirm. RISK-007 and RISK-016: No, keep as is (Recommended) | komy; user-turn:2026-12-18/Confirm + No, keep as is (Recommended) |
-| Q-211 | non-blocking | 4 | Q-211: should the fixed count and share words that mark an ordinal as an amount (a, an, another, every, each, per, kila, and of after an ordinal) be a fixed refusing set builders can only add to? Recommended: yes, fixed set, add-only | product-owner | lead | before design freeze | open | — | none |
-| Q-212 | non-blocking | 4 | Q-212: should trigger words from both languages be checked in every sentence, whichever language the reply is in? Recommended: yes, the stricter reading | risk-owner | lead | before design freeze | open | — | none |
+| Q-211 | non-blocking | 4 | Q-211: should the fixed count and share words that mark an ordinal as an amount (a, an, another, every, each, per, kila, and of after an ordinal) be a fixed refusing set builders can only add to? Recommended: yes, fixed set, add-only | product-owner | lead | before design freeze | answered | Fixed, add-only (Recommended) | komy; user-turn:2026-12-18/Fixed, add-only (Recommended) |
+| Q-212 | non-blocking | 4 | Q-212: should trigger words from both languages be checked in every sentence, whichever language the reply is in? Recommended: yes, the stricter reading | risk-owner | lead | before design freeze | answered | Yes, both (Recommended) | komy; user-turn:2026-12-18/Yes, both (Recommended) |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |
@@ -501,7 +501,7 @@ Current-handoff: v044
 | DEC-030 | 3 | product-owner | superseded | sha256:787cbf6c45d145e9e6094c94a9f2e69cad6cf150c3327b2f81ab667c6937a047 | DEC-037 |
 | DEC-031 | 3 | architect | decided | sha256:e8f4684b78f9ff1081177e92afe59962acd0e14531201e03cd96ce1e2d9de6fe | none |
 | DEC-032 | 3 | architect | decided | sha256:ded8700ad8b14eb4f21b046f857ac40052e0528d8261033cb0f4d9b1dfca6178 | none |
-| DEC-033 | 3 | architect | decided | sha256:53bf6a6d692f6a67222e85b1d06c5a9fb732c939125bee6d3dee7c240b259967 | none |
+| DEC-033 | 3 | architect | superseded | sha256:53bf6a6d692f6a67222e85b1d06c5a9fb732c939125bee6d3dee7c240b259967 | DEC-045 |
 | DEC-034 | 3 | data-owner | superseded | sha256:7c70042ae87f15a37b6c2b919bb055479bcf98f6a00e75d071480e0e5b9443db | DEC-038 |
 | DEC-035 | 3 | product-owner | decided | sha256:f1ae968e213e4816497665708296c47b90afdc756df06d8732d2602c938e9f80 | none |
 | DEC-036 | 3 | data-owner | decided | sha256:7eb6a2d020cda972aa0d69c8b4a064c64dec5fdc753842a3322a9ab750ae4627 | none |
@@ -513,7 +513,7 @@ Current-handoff: v044
 | DEC-042 | 3 | data-owner | decided | sha256:9fc78aa328112caf0dde389a27ed94de3ef87b6fe4b552a7c09af28b4e1641d0 | none |
 | DEC-043 | 3 | product-owner | superseded | sha256:4ce30209ef1d586d1ea22aa361d4d10efe752515aaf2eba8f642edd5450ed368 | DEC-044 |
 | DEC-044 | 3 | product-owner | decided | sha256:8dddc6e6ed12f3f625ad9dcefa916c9f6021f8af5820a936cacf298c9bb48893 | none |
-| DEC-045 | 3 | architect | proposed | sha256:0c6d181eb2ec7d4d4c9e1d5cecf4f31f3777f6eb7fb267e4be467328ecf45017 | none |
+| DEC-045 | 3 | architect | decided | sha256:0c6d181eb2ec7d4d4c9e1d5cecf4f31f3777f6eb7fb267e4be467328ecf45017 | none |
 
 ## Risks
 | ID | Acceptance-owner | State | Human | Wording | Receipt | Risk-digest |
@@ -993,3 +993,5 @@ Coverage: requirements v035 sha256:9b298bf9706d7e735ad5d31a3a38c9ebef3176169df96
 | 2026-12-18T12:47:12Z | requirements-rework | requirements-review | independent-challenger | requirements v035 frozen (sha256:9b298bf9706d7e735ad5d31a3a38c9ebef3176169df96aaea1d02bff123f86b1): fixes F-106, F-107 of review requirements-033, one round per komy's Q-209 |
 | 2026-12-18T12:49:10Z | requirements-review | requirements-approval | human:komy (product-owner) | reviews/requirements-034.md PASS on v035 (sha256:9b298bf9706d7e735ad5d31a3a38c9ebef3176169df96aaea1d02bff123f86b1), 0 new findings |
 | 2026-12-18T12:51:23Z | requirements-approval | requirements-approved | system-designer | requirements v035 approved by komy (product-owner) against sha256:9b298bf9706d7e735ad5d31a3a38c9ebef3176169df96aaea1d02bff123f86b1 |
+| 2026-12-18T13:01:28Z | requirements-approved | options-review | human:komy (architect) | DEC-045 proposed (sha256:0c6d181eb2ec7d4d4c9e1d5cecf4f31f3777f6eb7fb267e4be467328ecf45017), supersedes DEC-033 for requirements v035 |
+| 2026-12-18T13:02:38Z | options-review | designing | system-designer | DEC-045 decided by komy (Option A), DEC-033 superseded by DEC-045, Q-211 and Q-212 answered |

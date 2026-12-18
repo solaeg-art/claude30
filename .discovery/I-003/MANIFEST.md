@@ -29,8 +29,8 @@ Allowed-providers: anthropic
 Prohibited-content: secrets,credentials,personal-data,payment-data,confidential-marked
 Redaction-rule: replace prohibited values with [REDACTED:<category>] before they reach model context or any artifact
 Compliance-frameworks: none
-Policy-receipt: none
-Policy-config-digest: none
+Policy-receipt: komy | user-turn:2026-12-18/Yes. Both.
+Policy-config-digest: sha256:70a1e411db96cd0912988eca4ddba1a4a3ce7e0ae677c6eb0efdeec98b0e5c76
 
 ## Repository
 Execution-repository: unset
@@ -41,6 +41,12 @@ Agent-toolkit-commit: 2db06e7f2ed25721f86de3aa95561f166d9c67c8
 ## Capacities
 | Capacity | Human | Basis | Wording | Receipt |
 | --- | --- | --- | --- | --- |
+| sponsor | komy | Solo owner of this personal project, confirmed holding all six capacities after each was explained | Yes. Both. | user-turn:2026-12-18/Yes. Both. |
+| product-owner | komy | Solo owner of this personal project, confirmed holding all six capacities after each was explained | Yes. Both. | user-turn:2026-12-18/Yes. Both. |
+| architect | komy | Solo owner of this personal project, confirmed holding all six capacities after each was explained | Yes. Both. | user-turn:2026-12-18/Yes. Both. |
+| data-owner | komy | Solo owner of this personal project, confirmed holding all six capacities after each was explained | Yes. Both. | user-turn:2026-12-18/Yes. Both. |
+| risk-owner | komy | Solo owner of this personal project, confirmed holding all six capacities after each was explained | Yes. Both. | user-turn:2026-12-18/Yes. Both. |
+| delivery-rep | komy | Solo owner of this personal project, confirmed holding all six capacities after each was explained | Yes. Both. | user-turn:2026-12-18/Yes. Both. |
 
 ## Specialist consultations
 | Area | Required-by | Human specialist | Receipt |

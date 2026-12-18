@@ -1,6 +1,11 @@
 # Data and risk
 
-> Author: system designer. Gate 4 pass 022 (komy's Q-193 answer, Ruling
+> Author: system designer. Gate 4 pass 025 (requirements v035, impact set
+> FR-003, NFR-006, VER-003, VER-039, BR-002, RISK-003, RISK-012: the
+> reviewed word lists as data, the lineage rule for Claude's text, TB-6,
+> one failure mode and the RISK-003 and RISK-012 rows changed; see
+> `04-system-design.md`, "Changes in pass 025"; everything else is v024
+> word for word). Earlier: pass 022 (komy's Q-193 answer, Ruling
 > B "No sizes, no post rows": the privacy lines naming what OpenAI gets,
 > RISK-227 and VER-216 (5) changed; see `04-system-design.md`, "Changes in
 > pass 022"); pass 021 (DEC-044 Option A: the exact
@@ -106,6 +111,7 @@ plan refers to an account, party, session or address (FR-013).
 | Request to Claude | Personal data leaving Kenya under the recorded exception | Write the explanations | Claude client; allowed fields only (FR-007) |
 | Request to OpenAI | Personal data leaving Kenya under the accepted risk until the deadline, then under the exception | Make the pictures | Picture client; allowed fields only (FR-024) |
 | Tables, records, lists, status record | Internal, not personal | Every number; the gate | Building team files; komy approves |
+| Reviewed word lists (allow-list, time words, ordinal phrases, trigger and laying-end words with short forms, safe phrases; v035) | Internal, not personal: words only, with komy's approval reference per entry | What Claude's text may hold outside a slot, and which timings are withheld (ADR-004 (3b)) | Building team files each entry only with komy's approval reference; the build refuses any other; kept with the release as long as it is live, every version in the repository history; never holds reply text |
 | Counters, month rows, ledger, cost entries, rate, pause, finding, launch and first-sending times, call leases | Internal, not personal | Measures, pots, alerts, launch | komy's planner page; jobs |
 | Per-address counter | Personal data in memory | Daily per-address limit | Web memory only |
 
@@ -143,11 +149,21 @@ VER-218) and VER-019's inspection and search of test-copy backups and logs.
   each type and flock start, the case-order test holds across bird numbers
   from 20 to 5,000 (VER-215); a price older than 6 months fails the launch
   check (LP-P9) and is flagged on plans after launch.
-- Claude's text is accepted only if every number, ordinals in any sense
-  included, is a filled slot from the plan's slot list (step numbers are
-  written by the layout, outside Claude's text), apart from the reviewed
-  allow-list of expressions stating no amount ("mara moja"), and no listed
-  term or phrase appears (ADR-004, ADR-023).
+- Claude's text is accepted only if every number is a filled slot from the
+  plan's slot list (step numbers are written by the layout, outside
+  Claude's text), apart from the reviewed allow-list of expressions
+  stating no amount ("mara moja"), ordinal phrases and step openers komy
+  approved, and ordinal timings next to a time word he approved in a
+  sentence with no trigger or laying-end word and no money slot while all
+  four trigger groups of that language hold an approved word; and no
+  listed term or phrase appears (ADR-004, ADR-023; v035 FR-003). Such a
+  timing is never compared with the tables: its quality rests on the
+  instructions (DEC-045) and VER-039's count, not on lineage to a table
+  (RISK-003).
+- List quality rules at build: every entry carries komy's approval
+  reference; the time-word, ordinal-phrase and trigger lists ship empty;
+  no allow-list entry holds an ordinal; each file's fingerprint is pinned
+  and any change reruns the NFR-006 set (ADR-004 (3b)).
 - Pictures are not checked for content (Q-117, Q-127); their bytes are
   checked for format and size (TB-11).
 - Reconciliation: monthly, komy compares each pot's recorded cost with its
@@ -239,6 +255,8 @@ availability.
 | TB-4 | Forged request rides komy's session (false finding, wrong rate) | Platform form protection and komy check (VER-209) |
 | TB-5 | Identifying data to Anthropic | Request builder (VER-007) |
 | TB-6 | Claude's text with a wrong number, a promise or a payback claim | Slots only; number reader; promise and payback phrase lists outside slots; NFR-006 |
+| TB-6 | Claude's text with an unchecked ordinal timing (v035): a wrong sale or laying timing next to an approved time word, or a health, money or laying-end timing in unlisted words | Only approved time words let a timing through; amount, unclear, trigger, laying-end and money-slot timings withheld; four-group gate per language; instructions per DEC-045 (Option A: no ordinals asked for); VER-039 counts shown timings against the tables and marks missed triggers; residual RISK-003, accepted with Q-208 |
+| TB-9 | A list entry filed without komy's word (a time word or ordinal phrase that lets text through, or a trigger struck so a gate opens wrongly) | Per-entry approval reference refused by the build if missing; fingerprint per file; NFR-006 rerun on any change; the gate read at every check, so a struck last entry closes it (Q-210); list changes only by release |
 | TB-10 | Extra data to OpenAI (budget, link, address, other answers, Claude's text) | Picture request built from a fixed list of plan fields (VER-036); no `user` field; worker only, so no browser address |
 | TB-10 | OpenAI key stolen | Key only in production; image-only rights; project usage limit; komy can revoke |
 | TB-5 | The VER-039 test key leaks into a building-team transcript, log or report (DEC-042) | Separate test workspace with a spend limit of about USD 20; the key given as a hidden setting on a closed copy only, never through chat or a file; the run's output and report hold no key; komy deletes it after each run, at once on any sign of a leak; no farmer data can be reached with it (RISK-208, VER-205) |
@@ -319,6 +337,7 @@ adds no legal judgement of its own.
 | Anthropic outage | Short-failure share | Busy message | Automatic | komy, alert (b) |
 | Lasting Anthropic refusal | First refusal | Busy for every plan | komy acts in the Console | komy, alert (c) |
 | Check withholds most texts | Withheld share | Busy | Fix lists or prompt; NFR-006 rerun | komy, alert (a) |
+| A reviewed list wrong: an entry without approval, a time word that lets wrong timings through, or the four-group gate open on an empty group | Build refusal (missing approval reference); NFR-006 empty-group and line-break texts; VER-039 shown-timing count; a harm report | Unchecked timings shown to farmers (RISK-003) | Strike or fix the entry by release, NFR-006 rerun; a harm pause under FR-014 when farmers were harmed | Build; komy |
 | OpenAI outage | Picture not-made counts | Step 2 without pictures, failed-picture line | Retries at counted visits | komy's page |
 | Lasting OpenAI refusal (key, billing, limit) | First refusal | No pictures | komy acts in OpenAI's console | komy, alert at once |
 | Picture loop dead | Job entry finds it not alive | Pictures wait up to a minute | Job entry restarts the loop within a minute | none needed |
@@ -370,12 +389,18 @@ remains" changed (the restyled drawing; the big first picture and its
 band), so both rows are marked for komy's re-acceptance as risk-owner;
 RISK-227 is new; pass 022 rewrote it for komy's Q-193 answer (Ruling
 B), so it is accepted in that wording.
+Pass 025 (requirements v035): komy accepted the requirement nodes RISK-003
+and RISK-012 in their v035 wording on 2026-12-18; their design rows'
+treatment and "What remains" changed (the reviewed lists, the gate, the
+safe-phrase exception, VER-039's new report, DEC-045), so both rows are
+marked for komy's re-acceptance as risk-owner with the design. No
+design-stage node is added or changed.
 
 | Risk | Design treatment added | What remains | Residual | Acceptance owner |
 | --- | --- | --- | --- | --- |
 | RISK-001 unsafe structure | Drawing code has no input for a structural size; structure note on every page, drawing and print; a house part whose size has no source is drawn dashed with no size and labelled "not to scale" (ADR-011 (3a), Q-192); the restyled drawing shows timber only at corners, door, eave and ridge, textures at a fixed size with "Textures show the material only, not sizes or counts", and the tank and feed bags as fixed-size symbols with "Symbol only, not to scale" (ADR-011 (8), pass 021); post spacing read from the AI picture: RISK-227 | A farmer may build without a fundi; a farmer or fundi may still read a size off a dashed, not-to-scale part, a texture or a symbol | yes | risk-owner |
 | RISK-002 tables wrong | Source record per value; approval by fingerprint enforced at startup; case-order test; versions stored per plan; harm pause, findings, notices, remakes | The published source itself may be wrong; no checker until LC-1, LC-2 | yes | risk-owner |
-| RISK-003 AI writes numbers or advice | The planner writes every number; Claude writes slots only; phrase lists for promises and payback claims | Unforeseen phrasing of unsafe advice | yes | risk-owner |
+| RISK-003 AI writes numbers or advice | The planner writes every number; Claude writes slots only, except the ordinal timings and phrases komy lists (v035); phrase lists for promises and payback claims, the safe-phrase exception for the promise search only (ADR-004 (4)); ordinal timings let through only next to an approved time word and withheld for amounts, unclear sense, trigger or laying-end words and money slots, with the four-group gate (ADR-004 (3)); every list entry only with komy's approval reference; the instructions per DEC-045 (Option A asks for no ordinals, so a shown timing is a Claude slip); VER-039 counts shown ordinal timings against the tables and marks missed health, money or laying-end words (pass 025) | Unforeseen phrasing of unsafe advice; an ordinal timing next to an approved time word that the tables did not give, shown unchecked by komy's choice (Q-184); health, money or laying-end timings in words or forms not on the list, or cut off by an unapproved short form, which also carry RISK-007's and RISK-016's residual (Q-208, Q-209); under DEC-045 Option B, more of both | yes | risk-owner |
 | RISK-004 warnings may not protect | Fixed texts on every page, drawing, picture block and print | Legal effect | yes | risk-owner |
 | RISK-005 link reaches someone else | Light page; confirm on delete; picture keys show one picture only | A link holder sees, keeps alive or deletes the plan | yes | risk-owner |
 | RISK-006 cap used by misuse | Limits; set-asides with a release time on each ledger entry, so revisits cannot keep them past 7 days; due set-asides released at every locked step and hourly; late confirmers checked at each press under the one lock; pause-days warning on komy's page; backstops | Address rotation within 60; real farmers turned away on a misuse day; a pause of up to about 7 days at a time that misuse can start again as room comes back; a late confirmer may have to press again; kept set-asides of plans confirmed during a harm pause and never revisited (RISK-226) | yes | risk-owner |
@@ -384,7 +409,7 @@ B), so it is accepted in that wording.
 | RISK-009 data abroad (Claude) | Exception, notice, LP-P7, switch | Lawyer's view; ODPC and DPIA outcome | yes | risk-owner |
 | RISK-010 platform copies past 31 days | No-backup planner database for plans and pictures; sweep; redaction | Host behaviour (RISK-202); error output (RISK-201) | yes | risk-owner |
 | RISK-011 siting and approval | County note fixed; siting list | A farmer may not check | yes | risk-owner |
-| RISK-012 silent blocking | Slots make the check simpler and stricter; counts and alerts; before launch, VER-039 measures the share of real Claude replies for the made-up fixtures that the check refuses, with reasons, for komy (LP-P5; Q-187 with the risk-owner) | Under v029, with ordinals refused in any sense and no pass mark, a higher share of good replies withheld than the fixed set shows, measured by VER-039 and judged by komy (Q-187); a lasting problem in a short-failure form (RISK-205) | yes | risk-owner |
+| RISK-012 silent blocking | Slots make the check simpler and stricter; counts and alerts; listed ordinal timings, ordinal phrases and step openers, the 15 allow-list entries and safe phrases let harmless text through (ADR-004 (3), (3a), (4)); before launch, VER-039 measures the share of real Claude replies for the made-up fixtures that the check refuses, with reasons split into the ordinal sub-reasons and the word next to each refused ordinal, so komy sees which entries would help (LP-P5; Q-187 with the risk-owner); NFR-006 rerun on any list change (pass 025) | The new lists start empty, so refusals fall only as far as komy approves entries; each approved short form, word part or broad trigger word adds refusals ("loss" in "weight loss", "-chanj" in "kuchanja kuni"), and unclear ordinals stay refused (Q-198); no pass mark (Q-203), an early indication from one reply per fixture, language and step, judged by komy (Q-187); under DEC-045 Option A, ordinals Claude writes despite its instructions are refused until listed; a lasting problem in a short-failure form (RISK-205) | yes | risk-owner |
 | RISK-013 unsafe warmth | Warmth only from tables; warmth-method list | Farmer's own choices | yes | risk-owner |
 | RISK-014 restore limits | Plans and pictures only in the no-backup store; recreate same day | Lost plans and pictures; same day not assured (RISK-213) | yes | risk-owner |
 | RISK-015 Anthropic keeps longer | Allowed fields; honest sentence; zero-retention application | Flagged items and legal holds | yes | risk-owner |

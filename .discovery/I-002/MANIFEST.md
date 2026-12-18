@@ -453,6 +453,8 @@ Current-handoff: v044
 | Q-208 | blocking | 2 | PQ-208: health, money or laying-end timings worded without any listed word still pass: accept that and grow the list, or go further? Recommended: accept it, state it plainly, flag such shown timings in VER-039 and grow the list | risk-owner | lead | before requirements freeze | answered | Accept and grow list (Recommended) | komy; user-turn:2026-12-18/Accept and grow list (Recommended) |
 | Q-209 | non-blocking | 2 | Q-209: the starter word lists offered to komy will always miss some word forms (accepted under Q-208). Should reviews keep blocking on each missing word, or judge the rule and its stated limits? Recommended: fix the words named in review requirements-033 once, state plainly the starter list is never complete, then judge the rule, not every missing word | product-owner | lead | before requirements freeze | answered | Fix once, then stop (Recommended) | komy; user-turn:2026-12-18/Fix once, then stop (Recommended) |
 | Q-210 | non-blocking | 2 | Q-210: reading (68) of Q-207: if a word group ever loses its last entry, time words stop passing again until the group has a word. Confirm? Also: put RISK-007 and RISK-016 to komy again now that they rest on the word list's reach? | product-owner | lead | at requirements approval | answered | Reading 68: Confirm. RISK-007 and RISK-016: No, keep as is (Recommended) | komy; user-turn:2026-12-18/Confirm + No, keep as is (Recommended) |
+| Q-211 | non-blocking | 4 | Q-211: should the fixed count and share words that mark an ordinal as an amount (a, an, another, every, each, per, kila, and of after an ordinal) be a fixed refusing set builders can only add to? Recommended: yes, fixed set, add-only | product-owner | lead | before design freeze | open | — | none |
+| Q-212 | non-blocking | 4 | Q-212: should trigger words from both languages be checked in every sentence, whichever language the reply is in? Recommended: yes, the stricter reading | risk-owner | lead | before design freeze | open | — | none |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |
@@ -511,6 +513,7 @@ Current-handoff: v044
 | DEC-042 | 3 | data-owner | decided | sha256:9fc78aa328112caf0dde389a27ed94de3ef87b6fe4b552a7c09af28b4e1641d0 | none |
 | DEC-043 | 3 | product-owner | superseded | sha256:4ce30209ef1d586d1ea22aa361d4d10efe752515aaf2eba8f642edd5450ed368 | DEC-044 |
 | DEC-044 | 3 | product-owner | decided | sha256:8dddc6e6ed12f3f625ad9dcefa916c9f6021f8af5820a936cacf298c9bb48893 | none |
+| DEC-045 | 3 | architect | proposed | sha256:0c6d181eb2ec7d4d4c9e1d5cecf4f31f3777f6eb7fb267e4be467328ecf45017 | none |
 
 ## Risks
 | ID | Acceptance-owner | State | Human | Wording | Receipt | Risk-digest |

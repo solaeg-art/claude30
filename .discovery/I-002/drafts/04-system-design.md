@@ -1,6 +1,30 @@
 # System design
 
-> Author: system designer. **Gate 4 for the reworked planner**, pass 023:
+> Author: system designer. **Gate 4 for the reworked planner**, pass 025
+> (candidate for design v025, 2026-12-18): approved design v024 changed
+> only where approved requirements v035
+> (sha256:9b298bf9706d7e735ad5d31a3a38c9ebef3176169df96aaea1d02bff123f86b1,
+> `baselines/requirements/v035/`, approved by komy as product-owner on
+> 2026-12-18) require it. Impact set: FR-003, NFR-006, VER-003, VER-039,
+> BR-002, RISK-003, RISK-012, ADR-004 and DEC-033. What changes: the
+> ordinal rule of komy's re-answered Q-184 and Q-185 with Q-198 to Q-210
+> (the time-word list, the ordinal-phrase list, the trigger and laying-end
+> list in four groups, starting empty, with its four-group gate, whole-word
+> and marked word-part matching, a line break read as a space, and short
+> forms); the one-line rule for every reviewed list that lets words
+> through (Q-202); the ADR-004 (4) amendment for T-067's safe-phrase
+> exception (Q-197); VER-039's report; the NFR-006 set; the RISK-003 and
+> RISK-012 rows. DEC-033's main choice holds, but its record no longer
+> fits, so DEC-045 (proposed, architect) reissues it and asks what Claude
+> is told about ordinals; ADR-023 (2) and ADR-006 are written for its
+> recommended Option A and name Option B's difference. Every other line
+> of v024 is unchanged, and where this header or the inputs below say
+> v029, read v035 for the impact set only (v035 is v029 word for word
+> outside it). See "Changes in pass 025". Design-time base for the check:
+> the execution repository at 5703c28 (T-069 merged, after T-067's merge
+> 2b70b12), read with `git show`; the recorded base 6e2c3a8 is not in the
+> local clone, so nothing here rests on it.
+> Pass 023 was:
 > design v022 with one small addition for Q-175 "Housekeeping" (answered
 > by komy as product-owner on 2026-12-11, "Yes to both (Recommended)";
 > Gate 4 reopened by komy on 2026-12-15, receipt user-turn:2026-12-15/Yes,
@@ -231,6 +255,28 @@ on a closed copy no stranger can reach, with a test key you create and
 delete each time, and gives you the report. Because RISK-208's treatment
 now also covers that test key, you would need to accept RISK-208 again.
 
+**What pass 025 changes (your answers of 2026-12-18 on ordinals).** The
+text check now lets an ordinal such as "fifth" stand in Claude's words in
+two cases only: next to a time word you approve ("the fifth week", "mwezi
+wa tano"), and inside a phrase or step opener you approve ("first aid",
+"Kwanza,"). Such a timing is not compared with your tables, so a farmer
+may read a timing they did not give, as you accepted. Everything else
+with an ordinal is still stopped: unclear ones, ones that count or share
+("a second drinker", "every second day"), and timings in a sentence about
+vaccination, medicine, money, new chicks or the end of laying, which the
+check recognises from a word list you approve word by word, or from any
+money figure in the sentence. All three new lists start empty, so nothing
+changes for farmers until you approve words, and no time word works in a
+language until the word list has at least one approved word in each of
+its four groups. Each list match stays on one line, so a word cannot hide
+across a line break. The "no profit is guaranteed" phrases you approved in
+T-067 are set aside only when looking for promises of profit. Before
+launch, the real Claude test report names each stopped ordinal with the
+word next to it, and counts the shown timings and whether they match your
+tables. One choice is yours as architect (DEC-045): whether Claude is
+still told never to write ordinals (recommended; the new rules then only
+rescue its slips) or told it may use the timings and phrases you approve.
+
 **What pass 021 changes (your choice DEC-044 Option A).** The exact
 drawing keeps every size and label it has today and gets the look you saw
 in the sample, made bigger and bolder: coloured faces (the sample's
@@ -262,7 +308,15 @@ the lawyer's written view, so at launch farmers may see only the drawing.
 | DEC-037 tables as files with a chat refresh | ADR-003; flow 15; VER-029, VER-204 |
 | DEC-031 plain form checks | ADR-016; flow 2a; VER-009 |
 | DEC-032 the worker makes pictures | ADR-020; flow 11; VER-216 |
-| DEC-033 the planner writes every number | ADR-023, ADR-004; flows 2 and 4; VER-023 |
+| DEC-033 the planner writes every number (main choice kept in v035; record reissued as DEC-045, proposed) | ADR-023, ADR-004; flows 2 and 4; VER-023 |
+| DEC-045 (proposed, architect, supersedes DEC-033) what Claude is told about ordinals under v035 | ADR-023 (2), ADR-006 written for Option A, Option B's difference named; `03-options.md` "Gate 3 check against requirements v035" |
+| Requirements v035: Q-184, Q-185 re-answered, Q-198 to Q-201: ordinals pass outside a slot only next to an approved time word or inside an approved phrase or step opener; unclear, amount and health or money timings withheld | ADR-004 (3), (3.3), (3b); reasons (a), (b), (c); NFR-006 set; VER-003 tests |
+| Requirements v035: Q-204 to Q-207, Q-210: the trigger and laying-end list in four groups, starting empty; four-group gate per language, at all times; whole-word and marked word-part matching; a line break read as a space; short forms; any money slot makes a money sentence | ADR-004 (2) money mark, (3.1), (3.3) (c) to (e), (3.4), (3b); slot-list contract; VER-003 tests with a made-up test list |
+| Requirements v035: Q-208, Q-209 the stated reach of the lists accepted; starter lists never complete | ADR-004 Consequences; VER-039 shown-timing marking; 05 RISK-003 row |
+| Requirements v035: Q-202 every reviewed list that lets words through matches within one line | ADR-004 (3.2), (3b), (4); the safe-phrase match changes from the release at 5703c28; reason "entry across a line" |
+| Requirements v035: Q-197, T-067 safe phrases set aside before the promise search only | ADR-004 (4) amended; NFR-006 guard texts kept |
+| Requirements v035: VER-039 ordinal sub-reasons, words next to refused ordinals, shown ordinal timings against the tables | ADR-004 "Outcome and reasons"; "Deployment" (the VER-039 run) |
+| Requirements v035: Q-203 no shown-share target | No pass mark in the VER-039 report; komy decides from it (unchanged) |
 | DEC-038 one shared status record | ADR-021; flow 12; ADR-010; VER-217 |
 | DEC-039 no backup picture company (Option A, decided) | ADR-022 (5), ADR-020; failed pictures show the fixed line and retry at counted visits |
 | Requirements v026: Q-169, Q-170 picture money released 7 days after the start, late confirmation judged once | ADR-019 (3), (4); ADR-007 (2); "Money rules"; flows 4, 7; VER-220 |
@@ -309,7 +363,7 @@ design-stage checks in `05-data-and-risk.md`.
 | BR-015 build from our drawing; pictures illustration only | Drawing says "build from this"; picture line under every picture; the big first picture also under a bold illustration-only band (pass 021) | ADR-011, ADR-020 | VER-034, VER-035 |
 | FR-001 form | New form: free length, width, budget; types and numbers; per-type flock start | ADR-016, ADR-018 | VER-001 |
 | FR-002 step 1 | Flow 2 | ADR-017, ADR-023, ADR-024 | VER-002 |
-| FR-003 AI text checked | The check with slots, number reader (ordinals in any sense refused, Q-184, Q-185), reviewed allow-list ("mara moja"), word and phrase lists; instructions ask for no ordinals | ADR-004, ADR-023, ADR-006 | VER-003, VER-023, VER-039 |
+| FR-003 AI text checked | The check with slots (money-marked), number reader, the v035 ordinal rule (approved time words and ordinal phrases only; amount, unclear, health, money, restocking and laying-end timings withheld; four-group gate), reviewed allow-list, time-word, ordinal-phrase, trigger and safe-phrase lists, each entry with komy's approval, letting-through lists matched within one line; word and phrase lists; instructions per DEC-045 | ADR-004, ADR-023, ADR-006 | VER-003, VER-023, VER-039 |
 | FR-004 private link and visits | Light page; "Open my plan" and "Confirm" move the clock; picture fetches do not | ADR-005 | VER-004, VER-012 |
 | FR-005 step 2 | Flow 4 | ADR-017, ADR-023, ADR-011, ADR-020 | VER-005 |
 | FR-006 deletion | Hourly sweep deletes plans with their pictures; releases both set-asides | ADR-002, ADR-007, ADR-019 | VER-006, VER-019 |
@@ -338,7 +392,7 @@ design-stage checks in `05-data-and-risk.md`.
 | NFR-003 deletion on time | Hourly sweep in every switch state | ADR-002, ADR-014 | VER-006 |
 | NFR-004 links not guessable | 256-bit token, hash stored; picture keys 128-bit, hash stored | ADR-005 | VER-012 |
 | NFR-005 Claude spend within the cap | Claude pot with the 7-day release | ADR-007 | VER-008, VER-220 |
-| NFR-006 check accuracy | Fixed test set in the build, rebuilt for v029; before launch, the refused share of real Claude replies for the made-up fixtures on a closed test copy (DEC-042) | ADR-004 | VER-023, VER-039 |
+| NFR-006 check accuracy | Fixed test set in the build, built to v035 (ordinal-timing texts moved to the must-show side once their time word is approved; texts needing an unapproved entry join on approval; rerun on any list change); before launch, the refused share of real Claude replies for the made-up fixtures on a closed test copy (DEC-042) | ADR-004 | VER-023, VER-039 |
 | NFR-007 picture spend within the budget | Picture pot | ADR-019 | VER-037, VER-220 |
 | CON-001 platform unchanged | Shared-file edits listed in "Order of edits to shared files"; planner tests changed only as packets name them | ADR-015, ADR-018 | VER-013, VER-211, VER-219 |
 | CON-002 no banned integrations | Fixed cost lines pass the build checks; no new dependency | ADR-004, ADR-022 | VER-013 |
@@ -413,7 +467,8 @@ imports no group-buying, farmer, party, order, SMS-content or rights module.
 | --- | --- | --- | --- |
 | Planner addresses | `/planner/sw/` and `/planner/en/` (form and notice); plan link `/planner/<lang>/p/<token>/` (GET, light page); fixed POST addresses for submit, open, help, confirm, delete and "show pictures", token in the body; picture address `/planner/pic/<picture-key>/` (GET); a last catch-all answers every other path under `/planner/` with the 200 "expired" page (ADR-005) | Building team | Public; a change keeps redirects |
 | Claude Messages API | One non-streaming request per step or remake, planner workspace key, model not a Covered Model, no user id, no metadata, no Files, Batch or Safeguards; library retries off (ADR-006) | Building team; Anthropic | Pinned library; a model change reruns NFR-006 and LP-P7's truth check and the money-settings step |
-| Reply layout (DEC-033) | Named explanation sections; every number as a named slot from the plan's slot list; anything else withheld (ADR-023, ADR-004) | Building team | Changes rerun the NFR-006 set |
+| Reply layout (DEC-033; DEC-045 proposed) | Named explanation sections; every number as a named slot from the plan's slot list, each slot marked money or not (Q-206); outside slots only the ordinal timings and phrases the reviewed lists let through; anything else withheld (ADR-023, ADR-004) | Building team | Changes rerun the NFR-006 set |
+| Reviewed word lists (v035 FR-003; ADR-004 (3b)) | Data files beside the check: allow-list, time-word list, ordinal-phrase list, trigger list (health, money, restocking, laying-end groups and short forms), safe-phrase list; each entry with its words, language, group, match kind (whole word or word part) and komy's approval reference; the time-word, ordinal-phrase and trigger lists ship empty | product-owner approves each entry (risk-owner for the trigger groups, Q-204, Q-207); building team files | Each change a new fingerprint; the build refuses an entry without an approval reference; any change reruns the NFR-006 set, and VER-039 before launch |
 | OpenAI image request (DEC-035) | POST to the configured images endpoint: a pinned gpt-image-2 model, `n` = 1, medium quality, landscape size, a compressed output format, and a prompt made only from the planner's fixed instructions plus the number of houses of each type, bird types and numbers, part names and county; no house length, width or height (Q-193 Ruling B), no `user` field, no file, no other answer (ADR-022) | Building team; OpenAI | Pinned model id; a model, size or quality change is a money-settings change and reruns SPIKE-012's checks |
 | Fixed tables and records (DEC-037) | CSV table files, each with name and version; beside each version a source record (per value: source id, confidence, full page or excerpt, seller or not, month last checked; feed bag size; for density, warmth and air the sources set aside and komy's reason where a seller or excerpt is the only source) and komy's dated approval naming the version's fingerprint; later checker re-checks added to the same record (ADR-003) | product-owner approves; building team files | Every change is a new version and a new approval |
 | Status record (DEC-038) | A code-held record: company, RISK-017 acceptance reference, lawyer's written view reference, komy's rule (1 month after the start), and the three step references with the lawyer's finding; the launch time and first real sending time, copied in by the first release after each happens; the start is the earliest launch time held in the record or either database (ADR-021 (2)) | data-owner records through the planning team | A change is a release; the launch time is written by production itself and can never move later |
@@ -452,10 +507,21 @@ the schema owner (existing step).
   a file or a log; the run sends each fixture, in English and Swahili, for
   step 1 and step 2, through the release's own request builder,
   instructions, slot list and check (ADR-006, ADR-004), and writes the
-  report VER-039 names (release fingerprint and model; per language and
-  step the number of replies, the share refused and each refusal's
-  reason); no refused reply is shown as a plan; the report and the run's
-  output hold no key. komy deletes the key in the console after each run
+  report VER-039 names (release fingerprint and model, and the
+  fingerprint of each reviewed list; per language and step the number of
+  replies, the share refused and each refusal's reason in ADR-004's order,
+  ordinals split into (a) to (e) and the line-break reason; for each (a)
+  refusal the ordinal and the word next to it; and, among shown replies,
+  each ordinal timing with its time word, the event its sentence names
+  (sale, first eggs, arrival) and whether it matches that fixture's table
+  timing, or "no matching table timing"). The tester reads each shown
+  timing's sentence on the closed copy during the run and marks any that
+  is about health, money or the end of laying although no listed word
+  caught it, with the words a trigger entry could catch; that marking is
+  the tester's reading for komy, not a pass mark (VER-039; Q-208). Only
+  the rule, the matched words, the marks and the counts go into the
+  report, never a reply's text; no refused reply is shown as a plan; the
+  report and the run's output hold no key. komy deletes the key in the console after each run
   and its removal is recorded (VER-205); a rerun gets a fresh key. If a
   run reaches the test workspace's spend limit, its requests return an
   error and the run is reported incomplete; a partial report never counts
@@ -1445,12 +1511,40 @@ ADRs:
 - How the test seam's provider is replaced inside the test runner, as long
   as nothing outside the test process can select it (ADR-021 (9)).
 - Slot names, reply markers and prompt wording, as long as the NFR-006 set
-  passes and only allowed fields are sent.
+  passes and only allowed fields are sent, and the ordinal rule of the
+  instructions follows DEC-045 once decided (ADR-023 (2)).
+- The reviewed lists' file format and how the approval reference is
+  written, within ADR-004 (3b); adding words to ADR-004 (3.3)'s fixed
+  count and share markers (never removing one), since they only withhold.
 - Table column layout and the record file format within ADR-003's content.
 - Alert de-duplication windows within "Observability".
 - Back-office labels; farmer-facing words come from the wording list.
 
 ## Questions for komy
+**Pass 025.** One decision and two answers are needed before design
+approval; one reading is offered for confirmation:
+
+- **DEC-045 (architect, blocking design approval):** keep telling Claude
+  to write no ordinal at all (Option A, recommended, medium), or tell it
+  it may use the timings and phrases komy approves outside health, money
+  and laying-end sentences (Option B); defer keeps DEC-033 with a recorded
+  consequence v035 made untrue. The lead runs `pex.sh propose`, komy
+  decides, and then `pex.sh decision-supersede` for DEC-033.
+- **Q-197 (architect, open, non-blocking):** the ADR-004 (4) amendment for
+  T-067's safe-phrase exception is drafted in ADR-004 (4); komy answers
+  Q-197 by approving or changing that wording with the design.
+- **Proposed reading, product-owner, non-blocking (for the lead to put as
+  a question):** ADR-004 (3.3)'s fixed count and share markers ("a", "an",
+  "another", "every", "each", "per", "kila", and "of" after an ordinal)
+  are read as how Q-199 recognises an ordinal carrying an amount, as a
+  refusing set the building team may only add to, not a reviewed list
+  komy approves word by word. Confirm, or make it a reviewed list?
+- **Proposed reading, risk-owner, non-blocking:** trigger entries of both
+  languages are read in every sentence, whichever language the reply is
+  in (ADR-004 (3.4)), the stricter reading of Q-207. Confirm?
+
+Q-187 (risk-owner, non-blocking) stays open until the VER-039 report.
+
 **Pass 022.** Q-193 is answered and no new question blocks design
 approval:
 
@@ -1780,6 +1874,25 @@ it is resolved in pass 020. No finding is disputed.
 | F-074 (low) the no-source eave placeholder ignored the stored ridge, door and dwarf-wall heights | Every height placeholder is its default moved into [L + m, U − m] between its nearest drawn neighbours in the order dwarf wall, door top, eave, ridge (m = 0.05 W), the eave worked first from stored values only; widths cannot be contradicted; a version leaving no room, or with stored heights out of order, fails the build and is refused at startup, so the builder never chooses; fixtures at a type's narrowest (3 m) and widest (9 m) widths with a no-source eave, and a no-room variant | ADR-011 (3a), (7); ADR-003 (9) |
 | Observations | 04 header reworded so the pass-018 line reads as history; a materials figure needing a no-source part shows the no-figure line, with a slicer note for a joint fixture; Q-191 and Q-192 cited with their receipts | 04 header; ADR-003 (9); ADR-011 Context |
 
+## Changes in pass 025
+**Pass 025 (requirements v035; candidate for design v025).** Design v024
+otherwise unchanged. Applies the eight points of `03-options.md`, "Gate 3
+check against requirements v035".
+
+| Item | Change | Where |
+| --- | --- | --- |
+| Inputs | Requirements v035 for the impact set (FR-003, NFR-006, VER-003, VER-039, BR-002, RISK-003, RISK-012); DEC-045 proposed; design-time read of the check at 5703c28 | 04 header; "How the decisions and observations land"; trace rows FR-003, NFR-006; 03 Gate 3 check |
+| DEC-033 against Q-184, Q-185 | Main choice kept; record reissued as DEC-045 (architect) with the instruction choice; recommended A | `decisions/DEC-045.md`; 03; ADR-023 Context, (2); ADR-006 |
+| Ordinal rule (Q-184, Q-185, Q-198 to Q-201) | Approved time-word timings and approved ordinal phrases and step openers pass; every other ordinal refused, judged in a fixed order with sub-reasons (a) to (e); fixed count and share markers for (b) | ADR-004 (3.2), (3.3) |
+| Trigger and laying-end list (Q-204 to Q-207, Q-210) | Four groups and short forms, starting empty; gate per language at every check; whole-word and marked word-part matching; a single line break read as a space; sentence splitting with approved short forms; any money-marked slot makes a money sentence | ADR-004 (2), (3.1), (3.3), (3.4), (3b); "Integrations and public contracts" (reply layout, reviewed word lists) |
+| One-line rule (T-069, Q-202) | Every list that lets words through (allow-list, time word with its ordinal, ordinal phrases, safe phrases) matches within one line; the release's safe-phrase match must change to it; reason "entry across a line" for reporting | ADR-004 (3.2), (3b), (4), "Outcome and reasons" |
+| Q-197 (T-067) | ADR-004 (4) amended: safe phrases set aside before the profit, income and price promise search only; no other rule uses them; a promise elsewhere still withheld | ADR-004 (4) |
+| Reviewed lists as data | Per-entry approval reference, empty start, build refusal of an unapproved entry, fingerprint, NFR-006 rerun on any change, VER-039 rerun before launch | ADR-004 (3b); "Integrations and public contracts"; "Delegated to implementation"; 05 classification and lineage |
+| VER-039 | Report adds list fingerprints, ordinal sub-reasons, the word next to each (a) refusal, shown ordinal timings with table match, and the tester's marking; still no reply text | "Deployment" (the VER-039 run); ADR-004 "Outcome and reasons" |
+| NFR-006 set | Built to v035; ordinal-timing bad texts move to the must-show side on approval; texts needing an unapproved entry join on approval; VER-003 also runs a made-up test list of the proposed first entries | ADR-004; trace row NFR-006 |
+| RISK-003, RISK-012 | Design rows follow the v035 wording; treatment and what remains changed, marked for komy's re-acceptance; new failure-mode row for a list entry without approval or an open gate | 05 "Requirement risks after design", "Failure modes" |
+| Plain words and questions | Pass-025 paragraph for komy; DEC-045, Q-197 and two proposed readings | "In plain words, for komy"; "Questions for komy" |
+
 ## Changes in pass 023
 **Pass 023 (Q-175 "Housekeeping" and komy's confirmations of
 2026-12-15).** Pass 022 otherwise unchanged.
@@ -1960,5 +2073,12 @@ the measured conditions of ADR-011 (6) are shown as evidence, komy
 approves the three new lines with the wording list, and komy, as
 risk-owner, accepts RISK-018 and RISK-001 in their pass-021 row wording
 and RISK-227 in its pass-022 wording.
-Ready to freeze for architecture review once the lead's structural check
-passes.
+Pass 025 (requirements v035): built for the ordinal rule, the reviewed
+lists, the one-line rule, Q-197's ADR-004 (4) wording and VER-039's
+report. Before design approval: komy decides DEC-045 as architect (the
+lead proposes it and, once decided, supersedes DEC-033, after which
+ADR-023's governing decision becomes DEC-045 and its (2) keeps only the
+chosen option); komy answers Q-197 on the ADR-004 (4) wording; and komy,
+as risk-owner, accepts the RISK-003 and RISK-012 rows in their pass-025
+wording. Ready to freeze for architecture review once DEC-045 is decided
+and the lead's structural check passes.

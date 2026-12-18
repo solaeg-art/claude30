@@ -50,7 +50,19 @@
 > now superseded, with DEC-031 governing FR-009. Superseded records are
 > named in MANIFEST.md "Decisions" and are not cited here by id.
 >
-> **Latest check (2026-12-12): requirements v029.** Approved by komy
+> **Latest check (2026-12-18): requirements v035.** Approved by komy
+> (sha256:9b298bf9706d7e735ad5d31a3a38c9ebef3176169df96aaea1d02bff123f86b1,
+> `baselines/requirements/v035/`). Every decided record was read against it
+> in "Gate 3 check against requirements v035" at the end of this file.
+> DEC-033's main choice still holds, but its recorded consequence and
+> reason no longer fit komy's re-answered Q-184 and Q-185, and one new
+> choice follows (what Claude is told about ordinals); both are put to
+> komy as architect in **DEC-045** (proposed, superseding DEC-033). The
+> drivers below are unchanged; v035 adds to driver 4 the reviewed lists
+> (time words, ordinal phrases, trigger and laying-end words, safe
+> phrases) and the RISK-003 leak komy accepted (Q-208).
+>
+> **Earlier check (2026-12-12): requirements v029.** Approved by komy
 > (sha256:8eea7fa145243e8878a57036c83ae48b3603c72113fb0eb796d5694b79ce664f,
 > `baselines/requirements/v029/`). Every decided record was read against it
 > in "Gate 3 check against requirements v029" at the end of this file. No
@@ -141,6 +153,7 @@ claim. None sends anything real to any outside company.
 | DEC-039 | product-owner | Whether the planner has a backup picture company when OpenAI fails or refuses (from SPIKE-009) | A, no backup: a failed picture shows the measured-drawing line, as CON-003 and FR-024 require (high) |
 | DEC-042 | data-owner | Where and with which key VER-039's real Claude replies are made before launch (added for requirements v029) | A, a closed test copy run by the building team, a separate test workspace and key given per run and removed afterwards (medium) |
 | DEC-044 | product-owner | How farmers get a photo-like, appealing picture of the house while the drawing to build from stays exact (gate 3 reopened 2026-12-14 from the SLICE-010 sitting; replaces the earlier drawing-look record) | B, a checked library of per-type pictures (medium); komy decided A, per-plan AI pictures sooner, the first shown big above the exact drawing, which is restyled bigger and bolder |
+| DEC-045 | architect | Who puts the numbers on the plan under v035, now that listed ordinal timings and phrases may stand in Claude's text, and what Claude is told about them (supersedes DEC-033; added for requirements v035) | A, the planner writes every number and Claude is still told to write no ordinal, so the listed exceptions catch only slips (medium) |
 
 **Outcome (recorded 2026-12-11; added at Gate 4, pass 010).** komy decided:
 
@@ -279,3 +292,74 @@ Points for the next design pass, not decisions:
 7. **RISK-012.** Wording unchanged in v029; its treatment row in the design
    may cite VER-039 as a pre-launch measurement without changing the
    requirement node. Q-187 stays with the risk-owner.
+
+## Gate 3 check against requirements v035 (2026-12-18)
+Requirements v035 (sha256:9b298bf9706d7e735ad5d31a3a38c9ebef3176169df96aaea1d02bff123f86b1,
+`baselines/requirements/v035/`, approved by komy as product-owner on
+2026-12-18) change v029 in the eighteenth to twenty-third passes listed in
+its "Changes in this rework". The impact set is FR-003, NFR-006, VER-003,
+VER-039, BR-002, RISK-003 and RISK-012. In short: komy re-answered Q-184
+and Q-185, so an ordinal outside a slot passes next to a time word he
+approves (unchecked against the tables, Q-184, Q-198) or inside a phrase
+or step opener he approves (Q-185, Q-201); unclear ordinals, ordinals
+carrying an amount or count, and ordinal timings about vaccination,
+medicine or money stay withheld (Q-198 to Q-200); a reviewed trigger list
+in four groups (health, money, restocking, laying-end), starting empty,
+with whole-word and marked word-part entries, a single line break read as
+a space, approved short forms, and no time word working in a language
+until all four groups hold an approved entry, tells those sentences apart
+(Q-204, Q-205, Q-207, Q-210); any money slot makes a money sentence
+(Q-206); what still passes is stated and accepted (Q-208, Q-209); every
+reviewed list that lets words through matches within one line (T-069,
+Q-202); reviewed safe phrases are set aside before the promise search
+only (T-067, Q-197, ADR-004 (4) wording left to Gate 4); VER-039 reports
+ordinal sub-reasons, the words next to refused ordinals and the shown
+ordinal timings against the tables; no shown-share target (Q-203). komy
+accepted RISK-003 and RISK-012 in their v035 wording.
+
+| Record | What v035 changes near it | Judgement |
+| --- | --- | --- |
+| DEC-033 (the planner writes every number, Option A) | Q-184 and Q-185 re-answered: listed ordinal timings and phrases may stand in Claude's text outside a slot; requirements reading (67) (f) leaves "whether that needs a new decision record" to the lead and the architect | **Main choice still fits; the record does not.** Every money figure, size, amount and table timing stays the planner's, and Claude writing the numbers (Option B) is still forbidden by FR-003. But Record 2's acknowledged consequence, "Claude writes explanation only with marked slots", and the option's reason, "nearly any number written outside a slot is wrong", are no longer true, and a new choice opens that no requirement settles: whether Claude is still told to write no ordinal (the exceptions catching only its slips) or told it may use the listed timings and phrases. That choice moves exposure between RISK-003 (unchecked timings shown) and RISK-012 (good replies refused), both accepted by komy at v035 in wording that leaves the instruction open. Proposed as **DEC-045** (architect, supersedes DEC-033): A, keep "no ordinal" in the instructions; B, allow ordinal timings with approved time words and approved phrases outside health, money and laying-end sentences; defer keeps DEC-033 with its stale consequence. Recommended A (medium) |
+| DEC-007 (fixed rule-based check, Option A) | The check gains three reviewed lists that let ordinals through (time words, ordinal phrases) or withhold their timings (trigger and laying-end words, short forms), a sentence splitter, word-part matching and a four-group gate; safe phrases set aside before the promise search only | Not affected. Every new rule is a fixed, reviewed word list read the same way each time, which is what Option A chose; Option B's second Claude review would add cost and its own errors without making the lists unnecessary. The requirements, not the record, govern what the lists hold |
+| DEC-042 (VER-039 run on a closed test copy, Option A) | The VER-039 report gains ordinal sub-reasons (a) to (e), the line-break reason, the words next to each refused ordinal, and a count of shown ordinal timings with their match against the tables and the tester's marking; still no reply text kept | Not affected: where the run happens and with which key are unchanged; the report's content is design detail ("Deployment", ADR-004) |
+| DEC-037 (tables as files, per-value source and approval) | The reviewed lists are not tables, but each entry now joins only with komy's own word | Not affected. The design files the lists as the check's word lists already are (reviewed files with a fingerprint) and adds a per-entry approval record by analogy with DEC-037's approval files; no new choice, since the requirements fix who approves and how (entry by entry) |
+| DEC-012 (Claude in the page request), DEC-011, DEC-017 | Under DEC-045 Option B the instructions grow a little | Not affected: the 90-second budget and the cap stand; any change in request size is measured by SPIKE-011 and the money settings as before |
+| DEC-002, DEC-003, DEC-008, DEC-010, DEC-014, DEC-015, DEC-016, DEC-022, DEC-024, DEC-025, DEC-031, DEC-032, DEC-035, DEC-036, DEC-038, DEC-039, DEC-041, DEC-044 | Nothing in their subject | Not affected |
+
+**What the Gate 4 design (v024, invalidated) must change for v035.**
+Points for the design pass, not decisions; they are applied in design
+v025 ("Changes in pass 025" in `04-system-design.md`):
+
+1. **Inputs and traceability.** Requirements v029 becomes v035 where the
+   impact set is cited; trace rows for FR-003, NFR-006, VER-039; landing
+   rows for Q-184, Q-185 (re-answered), Q-197 to Q-210 and DEC-045.
+2. **ADR-004 (3).** Ordinals: refused outside a slot unless (i) next to an
+   approved time word, the timing not refused by (b) to (e) below, or (ii)
+   inside an approved ordinal phrase or step opener; the reviewed
+   time-word, ordinal-phrase and trigger lists, their entry shapes, their
+   empty start and per-entry approval record, sentence splitting,
+   whole-word and word-part matching, the line break read as a space for
+   triggers only, short forms and the four-group gate per language; any
+   money slot makes a money sentence.
+3. **ADR-004 (3a) and the one-line rule.** Every list that lets words
+   through (allow-list, time words with their ordinal, ordinal phrases,
+   safe phrases) matches within one line (Q-202); the release at 5703c28
+   applies it to the allow-list only, so the safe-phrase match must change.
+4. **ADR-004 (4) for Q-197.** The safe-phrase exception: reviewed safe
+   phrases holding their own negation are set aside before the profit,
+   income and price promise search only, within one line; every other
+   rule reads the same words; a promise elsewhere is still withheld.
+5. **Refusal reasons and VER-039.** Ordinal sub-reasons (a) to (e) and the
+   "entry across a line" reason; for (a) the ordinal and its neighbouring
+   word; the shown-timing count with time word, event, table match and
+   the tester's marking; only rules, matched words and counts kept.
+6. **NFR-006 set.** The v035 bad and good texts and per-language counts;
+   the v029 bad texts with ordinal timings next to a time word move to the
+   side the check must show once that time word is approved (reading (67)
+   (c)); any list entry change reruns the set.
+7. **Instructions (ADR-023 (2), ADR-006)** follow DEC-045 once decided;
+   the draft is written for its recommended Option A.
+8. **Risk rows.** RISK-003 and RISK-012 rows follow their v035 wording
+   (accepted by komy at v035); the design-stage treatment and what remains
+   change, so the rows are marked for komy's re-acceptance as risk-owner
+   with the design.

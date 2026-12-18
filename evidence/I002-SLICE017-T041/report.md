@@ -50,6 +50,11 @@ a list labelled "(i)" or "(ii)", "step I", a first-person "I" straight after a t
 **Things I settled myself, because the design leaves them open** (each in the stricter direction; listed in the evidence note): "(ml)" and "(mix)" in brackets refuse; a line that starts "i." or "iv)"
 refuses (so a line starting "i.e." does too); "week I'm" refuses; the Swahili word "pilipili" (chilli) would refuse as "pili" twice; "İ" (capital I with a dot) is read as "I".
 
+**One corner where the check is looser than before (you accepted it, "Accept, note it", 2026-12-18).** An underscore is not part of a word in the design, so a phrase you approved written in
+italic style with underscores, such as "_No profit is guaranteed_" or "_at once_", now counts as that phrase and the reply is shown. The old check blocked such a reply. None of the 517 set texts changes result.
+
+**The blank-line limit applies to every blocked phrase** (you accepted it as RISK-003): a phrase split by an empty line is not matched, for every blocking list and the ordinal check, not only the example above.
+
 **Not built, for the designer to decide:** a combining accent mark placed inside a word can split it for the matching, and the design does not say such a mark refuses the reply.
 
 **Not tested:** no real Claude reply; the lists stay made up and unchecked.

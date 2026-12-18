@@ -23,7 +23,14 @@ migrations, `apps/numreader/` or dependency files. Names the kept tests reach in
 
 - Full suite at the branch head (throwaway PostgreSQL 16, stand-ins on): 5551 passed, 6 skipped, 0 failed. Base: 4130 passed, 6 skipped locally; CI run 155005263901 on 372a70f: 4129 passed, 7 skipped (one CI-only skip, reason not listed in its log).
 - Scored NFR-006 run: English bad withheld 158/158, good withheld 0/111; Swahili bad withheld 143/143, good withheld 0/105. Every text of the 517-text set has the same result at base and head.
-- Stated reach (RISK-003): a phrase split by a blank line is not matched by that entry (a withholding gap holds one line break), recorded in the evidence note.
+- Stated reach (RISK-003): a phrase split by a blank line is not matched by that entry (a withholding gap holds one line break); this covers every withholding match, including the ordinal find, recorded in the evidence note.
+- Word edge (accepted by komy): an underscore is no part of a word, so an allow-list or safe-phrase entry touching an underscore ("_No profit is guaranteed_") is set aside and the reply shown, where 372a70f withheld it. No NFR-006 text changes result.
+
+## Review and tests
+
+- Reviewer (OpenCode minimax-m3): PASS, 2 minor findings (both docs notes, added above) and 6 informational.
+- Tester (OpenCode deepseek-v4.1-flash): PASS on AC1 to AC7; 3 low test-coverage notes carried.
+- Lead re-run of the kept and new check tests: 2204 passed, 0 failed; no tracked test file changed.
 
 ## Merge
 

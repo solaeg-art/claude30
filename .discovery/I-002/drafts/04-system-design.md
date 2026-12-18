@@ -1,7 +1,11 @@
 # System design
 
-> Author: system designer. **Gate 4 for the reworked planner**, pass 026
-> (2026-12-18): the rework of pass 025 after review design-024
+> Author: system designer. **Gate 4 for the reworked planner**, pass 027
+> (2026-12-18): the rework of pass 026 after review design-025 (F-079,
+> low, and two observations), changing only ADR-004 (3.2), (3.3) (b), its
+> reason order and NFR-006 paragraph, and the VER-039 category list in
+> "Deployment" (see "Review design-025 findings"). Pass 026 was the
+> rework of pass 025 after review design-024
 > (CHANGES_REQUESTED, F-076 to F-078), changing only ADR-004 (3.2), (3.3)
 > (b), "Outcome and reasons" and its NFR-006 paragraph, the VER-039 run in
 > "Deployment", and "Readiness for design review" (see "Review design-024
@@ -529,12 +533,13 @@ the schema owner (existing step).
   fingerprint of each reviewed list; per language and step the number of
   replies, the share refused and each refusal's reason in ADR-004's order,
   one category for each FR-003 rule (layout; unlisted slot; ordinal (a)
-  to (e); entry across a line; number outside a slot; single money figure
-  or lone case value, shown as 0 because it cannot arise under slots and a
-  money amount Claude writes counts as a number; promise; payback, dip,
-  restock, profit-start or laying-period claim; structural detail; siting
-  distance; warmth method; medicine, vaccine product, dose, schedule or
-  diagnosis; banned payment or messaging-app term; design-024 F-077),
+  to (e); entry across a line; number outside a slot; promise; payback,
+  dip, restock, profit-start or laying-period claim; structural detail;
+  siting distance; warmth method; medicine, vaccine product, dose,
+  schedule or diagnosis; banned payment or messaging-app term; and last,
+  single money figure or lone case value, shown as 0 because it cannot
+  arise under slots and a money amount Claude writes counts as a number;
+  design-024 F-077),
   ordinals split into (a) to (e) and the line-break reason; for each (a)
   refusal the ordinal and the word next to it; and, among shown replies,
   each ordinal timing with its time word, the event its sentence names
@@ -1901,6 +1906,15 @@ it is resolved in pass 020. No finding is disputed.
 | F-074 (low) the no-source eave placeholder ignored the stored ridge, door and dwarf-wall heights | Every height placeholder is its default moved into [L + m, U − m] between its nearest drawn neighbours in the order dwarf wall, door top, eave, ridge (m = 0.05 W), the eave worked first from stored values only; widths cannot be contradicted; a version leaving no room, or with stored heights out of order, fails the build and is refused at startup, so the builder never chooses; fixtures at a type's narrowest (3 m) and widest (9 m) widths with a no-source eave, and a no-room variant | ADR-011 (3a), (7); ADR-003 (9) |
 | Observations | 04 header reworded so the pass-018 line reads as history; a materials figure needing a no-source part shows the no-figure line, with a slicer note for a joint fixture; Q-191 and Q-192 cited with their receipts | 04 header; ADR-003 (9); ADR-011 Context |
 
+## Review design-025 findings
+Each finding of review design-025 (on design v026), by number, with where
+it is resolved in pass 027. No finding is disputed.
+
+| Finding | Resolution | Where |
+| --- | --- | --- |
+| F-079 (low) the count and share markers were not tied to the ordinal they mark | A marker withholds only when directly next to the ordinal: in English directly before it, in Swahili "kila" directly before the time word the ordinal follows, or "of" directly after the ordinal, with only spaces, tabs or a single line break between, inside the sentence; a marker elsewhere in the sentence does not mark it. This follows every Q-199 example and keeps Q-184 working, so it is a reading of komy's answers, not a new choice. Good texts per language with a marker elsewhere ("Sell a batch of broilers in the sixth week"; "Kila siku safisha banda, uza mayai mwezi wa tano") and their bad pairs ("Sell every sixth week"; "Uza mayai kila mwezi wa tano") in the NFR-006 set and VER-003 once the time word is approved | ADR-004 (3.3) (b), NFR-006 paragraph |
+| Observations | The lone-value reason moved to last in the reason order, matching the fill step (5) that alone can raise it, and VER-003 exercises it with a made-up slot list; the clause about a marker match across a removed entry's gap deleted | ADR-004 "Outcome and reasons", (3.2); "Deployment" (the VER-039 run) |
+
 ## Review design-024 findings
 Each finding of review design-024 (on design v025), by number, with where
 it is resolved in pass 026. No finding is disputed.
@@ -2118,9 +2132,10 @@ lists, the one-line rule, Q-197's ADR-004 (4) wording and VER-039's
 report. DEC-045 is decided (Option A) and governs ADR-023; DEC-033 is
 superseded; Q-211 and Q-212 are answered and built in ADR-004 (3). Pass
 026 resolves review design-024 F-076 to F-078 ("Review design-024
+findings"), and pass 027 resolves design-025 F-079 ("Review design-025
 findings"). From pass 025 on, the design is built against approved
 requirements v035 for its impact set (v029 word for word elsewhere), and
-every finding of design-010 to design-024 has a resolution above. Earlier
+every finding of design-010 to design-025 has a resolution above. Earlier
 items already recorded in MANIFEST.md: RISK-001, RISK-018 and RISK-227
 accepted (user-turn:2026-12-14/Accept all three (Recommended), with the
 design v022 approval), and ADR-011 (6)'s measured conditions made

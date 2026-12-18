@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: slicing
-Current-owner: delivery-slicer
+Status: readiness-review
+Current-owner: independent-challenger
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: delivery v016 approved by komy (delivery-rep) against sha256:8ffd53ae4f2dfaf0abd9ce3b205fc793cfd76a269f23bf32afd7d3d049ae7c33; draft the Now-slice handoff packet → next: delivery-slicer
+Latest-handoff: handoff v045 frozen for SLICE-017 (6 tasks, 35 criteria) against requirements v035, design v031, delivery v016, base 372a70f (packet-only drift from 6e2c3a8, local clones fast-forwarded to main) → next: independent-challenger
 
 ## Profile
 Profile: sensitive
@@ -34,7 +34,7 @@ Policy-config-digest: sha256:70a1e411db96cd0912988eca4ddba1a4a3ce7e0ae677c6eb0ef
 
 ## Repository
 Execution-repository: https://github.com/solaeg-art/kenya-poultry
-Base-sha: 6e2c3a806a7227d79af5c8a7b640e1758f9d2e30
+Base-sha: 372a70f66eef6b96bd83329d5cc5c9f56d9e1f0d
 Agent-toolkit-version: v1.0.2
 Agent-toolkit-commit: 2db06e7f2ed25721f86de3aa95561f166d9c67c8
 
@@ -186,6 +186,7 @@ Current-handoff: v044
 | design/v030 | design | v030 | sha256:95a68a3fd73d25ab0260f18c8fc360b35be9fb53c2dc30bbc168245aaffd7e2b | withdrawn |
 | design/v031 | design | v031 | sha256:8018208178af573cc5e5e951bb6ab6da2699ba7b6a8650ba054d82aa03c75341 | approved |
 | delivery/v016 | delivery | v016 | sha256:8ffd53ae4f2dfaf0abd9ce3b205fc793cfd76a269f23bf32afd7d3d049ae7c33 | approved |
+| handoff/v045 | handoff | v045 | sha256:7440a10c74f4c4b28d8a6668aec80926ecea0324d3edbc417efce68bd662458f | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -1026,3 +1027,4 @@ Coverage: delivery v016 sha256:8ffd53ae4f2dfaf0abd9ce3b205fc793cfd76a269f23bf32a
 | 2026-12-18T13:54:12Z | design-approved | slicing | delivery-slicer | design v031 approved, delivery v016 drafted by the delivery slicer against requirements v035 and design v031 |
 | 2026-12-18T13:54:14Z | slicing | delivery-approval | human:komy (product-owner) | delivery v016 frozen: Now slice SLICE-017 (ordinal rules and list matching per requirements v035 and design v031), TASK-040 proposed as its own waiting step (option a) |
 | 2026-12-18T13:56:07Z | delivery-approval | slicing | delivery-slicer | delivery v016 approved by komy (delivery-rep) against sha256:8ffd53ae4f2dfaf0abd9ce3b205fc793cfd76a269f23bf32afd7d3d049ae7c33; draft the Now-slice handoff packet |
+| 2026-12-18T14:02:03Z | slicing | readiness-review | independent-challenger | handoff v045 frozen for SLICE-017 (6 tasks, 35 criteria) against requirements v035, design v031, delivery v016, base 372a70f (packet-only drift from 6e2c3a8, local clones fast-forwarded to main) |

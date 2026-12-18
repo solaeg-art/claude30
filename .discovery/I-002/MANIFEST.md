@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: design-review
-Current-owner: architecture-reviewer
+Status: design-rework
+Current-owner: system-designer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: design v025 frozen (sha256:c38f5c344f98314d6a59fedac1ea68b1c4e7cec50f8a5d216783ddfac237a7c8) for requirements v035: DEC-045 Option A, Q-211, Q-212, ADR-004 (4) wording for Q-197 → next: architecture-reviewer
+Latest-handoff: reviews/design-024.md CHANGES_REQUESTED on v025: F-076, F-077 medium, F-078 low → next: system-designer
 
 ## Profile
 Profile: sensitive
@@ -997,3 +997,4 @@ Coverage: requirements v035 sha256:9b298bf9706d7e735ad5d31a3a38c9ebef3176169df96
 | 2026-12-18T13:01:28Z | requirements-approved | options-review | human:komy (architect) | DEC-045 proposed (sha256:0c6d181eb2ec7d4d4c9e1d5cecf4f31f3777f6eb7fb267e4be467328ecf45017), supersedes DEC-033 for requirements v035 |
 | 2026-12-18T13:02:38Z | options-review | designing | system-designer | DEC-045 decided by komy (Option A), DEC-033 superseded by DEC-045, Q-211 and Q-212 answered |
 | 2026-12-18T13:04:31Z | designing | design-review | architecture-reviewer | design v025 frozen (sha256:c38f5c344f98314d6a59fedac1ea68b1c4e7cec50f8a5d216783ddfac237a7c8) for requirements v035: DEC-045 Option A, Q-211, Q-212, ADR-004 (4) wording for Q-197 |
+| 2026-12-18T13:08:59Z | design-review | design-rework | system-designer | reviews/design-024.md CHANGES_REQUESTED on v025: F-076, F-077 medium, F-078 low |

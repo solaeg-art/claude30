@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: readiness-review
-Current-owner: independent-challenger
+Status: handoff-approval
+Current-owner: human:komy (product-owner)
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: handoff v046 frozen for SLICE-017 (6 tasks, 37 checks): fixes F-114 to F-119 of readiness-039, existing tests affected are named, base 372a70f → next: independent-challenger
+Latest-handoff: reviews/readiness-040.md READY WITH ACCEPTED RISKS on handoff v046 (sha256:ee285e1c02e2b05922bfcf36bf502e7745520af6a304ad70192ec07a26992f76), F-120 medium and F-121 low open → next: human:komy (product-owner)
 
 ## Profile
 Profile: sensitive
@@ -1032,3 +1032,4 @@ Coverage: delivery v016 sha256:8ffd53ae4f2dfaf0abd9ce3b205fc793cfd76a269f23bf32a
 | 2026-12-18T14:02:03Z | slicing | readiness-review | independent-challenger | handoff v045 frozen for SLICE-017 (6 tasks, 35 criteria) against requirements v035, design v031, delivery v016, base 372a70f (packet-only drift from 6e2c3a8, local clones fast-forwarded to main) |
 | 2026-12-18T14:07:29Z | readiness-review | readiness-rework | delivery-slicer | gate 6 reopened by komy: readiness-039 found F-114 to F-119 in handoff v045, komy chose to fix the packet before authorization; invalidated: handoff/v044 |
 | 2026-12-18T14:12:35Z | readiness-rework | readiness-review | independent-challenger | handoff v046 frozen for SLICE-017 (6 tasks, 37 checks): fixes F-114 to F-119 of readiness-039, existing tests affected are named, base 372a70f |
+| 2026-12-18T14:15:16Z | readiness-review | handoff-approval | human:komy (product-owner) | reviews/readiness-040.md READY WITH ACCEPTED RISKS on handoff v046 (sha256:ee285e1c02e2b05922bfcf36bf502e7745520af6a304ad70192ec07a26992f76), F-120 medium and F-121 low open |

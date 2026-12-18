@@ -57,7 +57,8 @@
 > DEC-033's main choice still holds, but its recorded consequence and
 > reason no longer fit komy's re-answered Q-184 and Q-185, and one new
 > choice follows (what Claude is told about ordinals); both are put to
-> komy as architect in **DEC-045** (proposed, superseding DEC-033). The
+> komy as architect in **DEC-045**, which supersedes DEC-033; komy decided
+> Option A on 2026-12-18 (user-turn:2026-12-18/Option A (Recommended)). The
 > drivers below are unchanged; v035 adds to driver 4 the reviewed lists
 > (time words, ordinal phrases, trigger and laying-end words, safe
 > phrases) and the RISK-003 leak komy accepted (Q-208).
@@ -168,7 +169,8 @@ claim. None sends anything real to any outside company.
 | DEC-037 | A, tables as files, refresh as a small release | ADR-003, ADR-012 |
 | DEC-031 | A, plain form checks | ADR-016 |
 | DEC-032 | A, the worker makes the pictures | ADR-020 |
-| DEC-033 | A, the planner writes every number | ADR-023 |
+| DEC-033 | A, the planner writes every number (superseded by DEC-045 on 2026-12-18) | ADR-023 until design v024 |
+| DEC-045 | A, the planner writes every number and Claude is still told to write no ordinal (decided 2026-12-18, Record 2, user-turn:2026-12-18/Option A (Recommended); added at Gate 4 pass 025) | ADR-023 (governing), ADR-004, ADR-006 |
 | DEC-038 | A, one shared status record | ADR-021 |
 | DEC-039 | A, no backup picture company (decided 2026-12-11, Record 2) | ADR-022 (5), ADR-020 |
 | DEC-044 | A, per-plan AI pictures sooner, the first big above the exact drawing; the exact drawing restyled, bigger and bolder (decided 2026-12-14, Record 2; added at Gate 4 pass 021) | ADR-011 (8), ADR-022 (2), (6), ADR-020 (5), ADR-023 (1) |
@@ -357,8 +359,12 @@ v025 ("Changes in pass 025" in `04-system-design.md`):
    the v029 bad texts with ordinal timings next to a time word move to the
    side the check must show once that time word is approved (reading (67)
    (c)); any list entry change reruns the set.
-7. **Instructions (ADR-023 (2), ADR-006)** follow DEC-045 once decided;
-   the draft is written for its recommended Option A.
+7. **Instructions (ADR-023 (2), ADR-006)** follow DEC-045 Option A,
+   decided by komy on 2026-12-18: no ordinal in any sense; ADR-023's
+   governing decision is DEC-045. komy's answers Q-211 (count and share
+   markers a fixed, add-only refusing set) and Q-212 (trigger words of
+   both languages read in every sentence), both user-turn:2026-12-18,
+   are built in ADR-004 (3).
 8. **Risk rows.** RISK-003 and RISK-012 rows follow their v035 wording
    (accepted by komy at v035); the design-stage treatment and what remains
    change, so the rows are marked for komy's re-acceptance as risk-owner

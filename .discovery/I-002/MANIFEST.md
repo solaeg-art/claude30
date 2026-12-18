@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: designing
-Current-owner: system-designer
+Status: design-review
+Current-owner: architecture-reviewer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: DEC-045 decided by komy (Option A), DEC-033 superseded by DEC-045, Q-211 and Q-212 answered → next: system-designer
+Latest-handoff: design v025 frozen (sha256:c38f5c344f98314d6a59fedac1ea68b1c4e7cec50f8a5d216783ddfac237a7c8) for requirements v035: DEC-045 Option A, Q-211, Q-212, ADR-004 (4) wording for Q-197 → next: architecture-reviewer
 
 ## Profile
 Profile: sensitive
@@ -178,6 +178,7 @@ Current-handoff: v044
 | requirements/v033 | requirements | v033 | sha256:084fe0cfd5a241bef1505407fa4f91c4c882047324703a6f5cf61f169ce6210c | withdrawn |
 | requirements/v034 | requirements | v034 | sha256:1bef2ba449c6110d68dfa29e8fb4eb8903e7cdb1380504586670bd03f3faec0f | withdrawn |
 | requirements/v035 | requirements | v035 | sha256:9b298bf9706d7e735ad5d31a3a38c9ebef3176169df96aaea1d02bff123f86b1 | approved |
+| design/v025 | design | v025 | sha256:c38f5c344f98314d6a59fedac1ea68b1c4e7cec50f8a5d216783ddfac237a7c8 | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -995,3 +996,4 @@ Coverage: requirements v035 sha256:9b298bf9706d7e735ad5d31a3a38c9ebef3176169df96
 | 2026-12-18T12:51:23Z | requirements-approval | requirements-approved | system-designer | requirements v035 approved by komy (product-owner) against sha256:9b298bf9706d7e735ad5d31a3a38c9ebef3176169df96aaea1d02bff123f86b1 |
 | 2026-12-18T13:01:28Z | requirements-approved | options-review | human:komy (architect) | DEC-045 proposed (sha256:0c6d181eb2ec7d4d4c9e1d5cecf4f31f3777f6eb7fb267e4be467328ecf45017), supersedes DEC-033 for requirements v035 |
 | 2026-12-18T13:02:38Z | options-review | designing | system-designer | DEC-045 decided by komy (Option A), DEC-033 superseded by DEC-045, Q-211 and Q-212 answered |
+| 2026-12-18T13:04:31Z | designing | design-review | architecture-reviewer | design v025 frozen (sha256:c38f5c344f98314d6a59fedac1ea68b1c4e7cec50f8a5d216783ddfac237a7c8) for requirements v035: DEC-045 Option A, Q-211, Q-212, ADR-004 (4) wording for Q-197 |

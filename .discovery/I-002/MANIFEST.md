@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: requirements-rework
-Current-owner: business-analyst
+Status: requirements-review
+Current-owner: independent-challenger
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: reviews/requirements-029.md CHANGES_REQUESTED on v030: F-092, F-093, F-094 medium, F-095, F-096 low → next: business-analyst
+Latest-handoff: requirements v031 frozen (sha256:f7d99ecc63a6eb33c12dae0452352594f50eae3e5d23214d4cc71248df599919): fixes F-092 to F-096 of review requirements-029, komy's answers Q-204 and Q-205 written in, VER-039 added to the impact set → next: independent-challenger
 
 ## Profile
 Profile: sensitive
@@ -172,7 +172,8 @@ Current-handoff: v044
 | delivery/v015 | delivery | v015 | sha256:614cb553c5751089e77fb21f1a935cf9265c9815812c245d3c0c9ab75c13f98f | invalidated |
 | handoff/v043 | handoff | v043 | sha256:9d29d5fdf8858f6f30783e81ff969f24bb135599a4ecb2222ad51d012d3593ef | withdrawn |
 | handoff/v044 | handoff | v044 | sha256:30a51f9164546600cb12ecf0be67d44694ebbb3ce51d4f431cd18f2234d88f6b | invalidated |
-| requirements/v030 | requirements | v030 | sha256:9567b108024d013fbeb5d6e612aa4a095f3f5431f2a3465ee597f3b255f64f00 | candidate |
+| requirements/v030 | requirements | v030 | sha256:9567b108024d013fbeb5d6e612aa4a095f3f5431f2a3465ee597f3b255f64f00 | withdrawn |
+| requirements/v031 | requirements | v031 | sha256:f7d99ecc63a6eb33c12dae0452352594f50eae3e5d23214d4cc71248df599919 | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -440,6 +441,8 @@ Current-handoff: v044
 | Q-201 | blocking | 2 | PQ-201: do step openers such as First, and Kwanza, fall under Q-185 (need a list entry komy approves) or Q-184 (pass as order)? Recommended: Q-185, entries approved one by one | product-owner | lead | before requirements freeze | answered | Approve one by one (Recommended) | komy; user-turn:2026-12-18/Approve one by one (Recommended) |
 | Q-202 | non-blocking | 2 | PQ-202: apply the same one-line rule (an entry never spans a line break) to the safe-phrase and ordinal-phrase lists? Recommended: yes | product-owner | lead | before design freeze | answered | Yes (Recommended) | komy; user-turn:2026-12-18/Q-202 Yes (Recommended) |
 | Q-203 | non-blocking | 2 | PQ-203: set a target for the share of Claude replies shown? Recommended: no, keep Q-186 | product-owner | lead | before design freeze | answered | No target (Recommended) | komy; user-turn:2026-12-18/No target (Recommended) |
+| Q-204 | blocking | 2 | PQ-204: how does the check tell a vaccination, medicine or money sentence from a sale sentence? Recommended: a trigger-word list komy approves word by word (health, money and restocking groups), checked sentence by sentence | risk-owner | lead | before requirements freeze | answered | Word list you approve (Recommended) | komy; user-turn:2026-12-18/Word list you approve (Recommended) |
+| Q-205 | blocking | 2 | PQ-205: when hens stop laying, which rule wins? Recommended: refuse ordinal timings for the end of laying (laying-end words), with no comparison to the tables | risk-owner | lead | before requirements freeze | answered | Block it (Recommended) | komy; user-turn:2026-12-18/Block it (Recommended) |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |
@@ -586,6 +589,7 @@ Coverage: handoff v044 sha256:30a51f9164546600cb12ecf0be67d44694ebbb3ce51d4f431c
 | 2026-12-15T02:24:46Z | 4 | ADR-018,SLICE-011 | design/v022 delivery/v014 handoff/v042 | Q-175 Housekeeping, answered by komy on 2026-12-11: a small design addition adds the restore runbook to the shared-files list before SLICE-011's packet. komy agreed to reopen for it now. | komy | user-turn:2026-12-15/Yes, reopen for it (Recommended) |
 | 2026-12-18T10:04:08Z | 2 | FR-003,NFR-006,VER-003,ADR-004,DEC-033,RISK-012 | requirements/v029 design/v024 delivery/v015 handoff/v044 | Option D of T-068: allow ordinals inside named fixed expressions that state no amount or timing (reverses Q-185 in part). Also carries Q-197: the ADR-004 (4) safe-phrase exception and NFR-006 additions from T-067, and the T-069 allow-list line-break rule | komy | user-turn:2026-12-18/Yes, reopen from step 2 |
 | 2026-12-18T12:07:46Z | 2 | BR-002,RISK-003 | requirements/v029 design/v024 delivery/v015 handoff/v044 | Widen the gate 2 impact set: the eighteenth-pass requirements draft rewords BR-002 and RISK-003 to stay consistent with Q-184 and Q-185 | komy | user-turn:2026-12-18/Add them (Recommended) |
+| 2026-12-18T12:18:14Z | 2 | VER-039 | requirements/v029 design/v024 delivery/v015 handoff/v044 | Widen the gate 2 impact set: the fixes for review requirements-029 (F-094, F-095) change VER-039 | komy | user-turn:2026-12-18/VER-039 Add it (Recommended) |
 
 ## Execution handoff receipts
 | When | Key | Hash | Event | Detail |
@@ -964,3 +968,5 @@ Coverage: handoff v044 sha256:30a51f9164546600cb12ecf0be67d44694ebbb3ce51d4f431c
 | 2026-12-18T12:07:46Z | requirements-rework | requirements-rework | business-analyst | gate 2 reopened by komy: Widen the gate 2 impact set: the eighteenth-pass requirements draft rewords BR-002 and RISK-003 to stay consistent with Q-184 and Q-185; invalidated: requirements/v029 design/v024 delivery/v015 handoff/v044 |
 | 2026-12-18T12:10:08Z | requirements-rework | requirements-review | independent-challenger | requirements v030 frozen (sha256:9567b108024d013fbeb5d6e612aa4a095f3f5431f2a3465ee597f3b255f64f00): eighteenth pass, komy's answers Q-184, Q-185, Q-198 to Q-203 written in, Q-197 carried, impact FR-003 NFR-006 VER-003 RISK-012 RISK-003 BR-002 |
 | 2026-12-18T12:13:47Z | requirements-review | requirements-rework | business-analyst | reviews/requirements-029.md CHANGES_REQUESTED on v030: F-092, F-093, F-094 medium, F-095, F-096 low |
+| 2026-12-18T12:18:14Z | requirements-rework | requirements-rework | business-analyst | gate 2 reopened by komy: Widen the gate 2 impact set: the fixes for review requirements-029 (F-094, F-095) change VER-039; invalidated: requirements/v029 design/v024 delivery/v015 handoff/v044 |
+| 2026-12-18T12:18:22Z | requirements-rework | requirements-review | independent-challenger | requirements v031 frozen (sha256:f7d99ecc63a6eb33c12dae0452352594f50eae3e5d23214d4cc71248df599919): fixes F-092 to F-096 of review requirements-029, komy's answers Q-204 and Q-205 written in, VER-039 added to the impact set |

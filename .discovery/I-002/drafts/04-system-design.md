@@ -1,7 +1,11 @@
 # System design
 
-> Author: system designer. **Gate 4 for the reworked planner**, pass 025
-> (candidate for design v025, 2026-12-18): approved design v024 changed
+> Author: system designer. **Gate 4 for the reworked planner**, pass 026
+> (2026-12-18): the rework of pass 025 after review design-024
+> (CHANGES_REQUESTED, F-076 to F-078), changing only ADR-004 (3.2), (3.3)
+> (b), "Outcome and reasons" and its NFR-006 paragraph, the VER-039 run in
+> "Deployment", and "Readiness for design review" (see "Review design-024
+> findings"). Pass 025 was the candidate for design v025: approved design v024 changed
 > only where approved requirements v035
 > (sha256:9b298bf9706d7e735ad5d31a3a38c9ebef3176169df96aaea1d02bff123f86b1,
 > `baselines/requirements/v035/`, approved by komy as product-owner on
@@ -524,6 +528,13 @@ the schema owner (existing step).
   report VER-039 names (release fingerprint and model, and the
   fingerprint of each reviewed list; per language and step the number of
   replies, the share refused and each refusal's reason in ADR-004's order,
+  one category for each FR-003 rule (layout; unlisted slot; ordinal (a)
+  to (e); entry across a line; number outside a slot; single money figure
+  or lone case value, shown as 0 because it cannot arise under slots and a
+  money amount Claude writes counts as a number; promise; payback, dip,
+  restock, profit-start or laying-period claim; structural detail; siting
+  distance; warmth method; medicine, vaccine product, dose, schedule or
+  diagnosis; banned payment or messaging-app term; design-024 F-077),
   ordinals split into (a) to (e) and the line-break reason; for each (a)
   refusal the ordinal and the word next to it; and, among shown replies,
   each ordinal timing with its time word, the event its sentence names
@@ -1890,10 +1901,22 @@ it is resolved in pass 020. No finding is disputed.
 | F-074 (low) the no-source eave placeholder ignored the stored ridge, door and dwarf-wall heights | Every height placeholder is its default moved into [L + m, U − m] between its nearest drawn neighbours in the order dwarf wall, door top, eave, ridge (m = 0.05 W), the eave worked first from stored values only; widths cannot be contradicted; a version leaving no room, or with stored heights out of order, fails the build and is refused at startup, so the builder never chooses; fixtures at a type's narrowest (3 m) and widest (9 m) widths with a no-source eave, and a no-room variant | ADR-011 (3a), (7); ADR-003 (9) |
 | Observations | 04 header reworded so the pass-018 line reads as history; a materials figure needing a no-source part shows the no-figure line, with a slicer note for a joint fixture; Q-191 and Q-192 cited with their receipts | 04 header; ADR-003 (9); ADR-011 Context |
 
+## Review design-024 findings
+Each finding of review design-024 (on design v025), by number, with where
+it is resolved in pass 026. No finding is disputed.
+
+| Finding | Resolution | Where |
+| --- | --- | --- |
+| F-076 (medium) a line break between a count marker and an ordinal timing let a "how often" ordinal through | The count and share markers, and "of" after an ordinal, withhold, so they are matched within the sentence with a single line break read as a space, like trigger and laying-end words; a two-line bad text per language ("every" / "second week."; "kila" / "wiki ya pili.") in the NFR-006 set and VER-003 | ADR-004 (3.3) (b), NFR-006 set paragraph |
+| F-077 (medium) the refusal reasons did not give v035 VER-039's categories | The check returns one reason per FR-003 rule, the (4) lists split into promise; payback, dip, restock, profit-start or laying-period claim; structural; siting; warmth; medicine, vaccine product, dose, schedule or diagnosis; banned term, in a fixed order; a single money figure or lone case value cannot arise under slots (no single-value slot, checked by the build; a figure Claude writes is a number) and is reported as its own category showing 0; VER-003 exercises every category | ADR-004 "Outcome and reasons"; "Deployment" (the VER-039 run) |
+| F-078 (low) which rules still see allow-list and ordinal-phrase words was not stated | Those entries, and passed ordinal timings, are taken out for the ordinal judgement and number read only, each leaving a word gap; the markers, trigger and laying-end match, every (4) list and the promise search read the reply's own words, so no entry can hide a listed word; the build shows komy any listed word inside an offered entry; VER-003 holds a made-up entry with a dose word | ADR-004 (3.2), (3.3) |
+| Observations | Section end read as the end of the text for sentences, so a trigger in one section never reaches a timing in another (ADR-004 (3.1), unchanged); readiness wording updated; list-entry approval capacity left for the lead to confirm when first entries are offered | "Readiness for design review" |
+
 ## Changes in pass 025
 **Pass 025 (requirements v035; candidate for design v025).** Design v024
 otherwise unchanged. Applies the eight points of `03-options.md`, "Gate 3
-check against requirements v035".
+check against requirements v035". Pass 026 is the rework after review
+design-024 (above); nothing else changed.
 
 | Item | Change | Where |
 | --- | --- | --- |
@@ -2093,8 +2116,19 @@ and RISK-227 in its pass-022 wording.
 Pass 025 (requirements v035): built for the ordinal rule, the reviewed
 lists, the one-line rule, Q-197's ADR-004 (4) wording and VER-039's
 report. DEC-045 is decided (Option A) and governs ADR-023; DEC-033 is
-superseded; Q-211 and Q-212 are answered and built in ADR-004 (3). Before
-design approval: komy answers Q-197 by approving or changing the ADR-004
-(4) wording, and, as risk-owner, accepts the RISK-003 and RISK-012 rows
-in their pass-025 wording. Ready to freeze for architecture review once
+superseded; Q-211 and Q-212 are answered and built in ADR-004 (3). Pass
+026 resolves review design-024 F-076 to F-078 ("Review design-024
+findings"). From pass 025 on, the design is built against approved
+requirements v035 for its impact set (v029 word for word elsewhere), and
+every finding of design-010 to design-024 has a resolution above. Earlier
+items already recorded in MANIFEST.md: RISK-001, RISK-018 and RISK-227
+accepted (user-turn:2026-12-14/Accept all three (Recommended), with the
+design v022 approval), and ADR-011 (6)'s measured conditions made
+must-pass conditions of the building task in that approval. Before design
+approval: komy answers Q-197 by approving or changing the ADR-004 (4)
+wording; as risk-owner, accepts the RISK-003 and RISK-012 rows in their
+pass-025 wording; and, unless the lead finds his record elsewhere,
+approves the two drawing lines `drawing.textures_material_only` and
+`drawing.symbol_not_to_scale` with the wording list (the band line was
+read in his Q-193 answer). Ready to freeze for architecture review once
 the lead's structural check passes.

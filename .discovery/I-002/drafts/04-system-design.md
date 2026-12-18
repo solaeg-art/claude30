@@ -1,7 +1,13 @@
 # System design
 
-> Author: system designer. **Gate 4 for the reworked planner**, pass 027
-> (2026-12-18): the rework of pass 026 after review design-025 (F-079,
+> Author: system designer. **Gate 4 for the reworked planner**, pass 028
+> (2026-12-18): the rework of pass 027 after review design-026 (F-080,
+> low, and two observations), changing only ADR-004 ((3.0) new: one
+> matching rule for case, words, apostrophes, hyphens, gaps, punctuation,
+> slots and sections; (3.3) (b), (3.4), the (a) reporting note, the
+> NFR-006 and VER-003 texts), the VER-039 run in "Deployment" and the
+> RISK-003 row in `05` (see "Review design-026 findings"). Pass 027 was
+> the rework of pass 026 after review design-025 (F-079,
 > low, and two observations), changing only ADR-004 (3.2), (3.3) (b), its
 > reason order and NFR-006 paragraph, and the VER-039 category list in
 > "Deployment" (see "Review design-025 findings"). Pass 026 was the
@@ -541,7 +547,10 @@ the schema owner (existing step).
   arise under slots and a money amount Claude writes counts as a number;
   design-024 F-077),
   ordinals split into (a) to (e) and the line-break reason; for each (a)
-  refusal the ordinal and the word next to it; and, among shown replies,
+  refusal the ordinal and the word next to it, with the tester's mark
+  "counts things or a share (Q-199), not an entry" or "could be a time
+  word or fixed phrase", only the second offered to komy as a possible
+  entry (ADR-004, design-026 observation); and, among shown replies,
   each ordinal timing with its time word, the event its sentence names
   (sale, first eggs, arrival) and whether it matches that fixture's table
   timing, or "no matching table timing"). The tester reads each shown
@@ -1906,6 +1915,16 @@ it is resolved in pass 020. No finding is disputed.
 | F-074 (low) the no-source eave placeholder ignored the stored ridge, door and dwarf-wall heights | Every height placeholder is its default moved into [L + m, U − m] between its nearest drawn neighbours in the order dwarf wall, door top, eave, ridge (m = 0.05 W), the eave worked first from stored values only; widths cannot be contradicted; a version leaving no room, or with stored heights out of order, fails the build and is refused at startup, so the builder never chooses; fixtures at a type's narrowest (3 m) and widest (9 m) widths with a no-source eave, and a no-room variant | ADR-011 (3a), (7); ADR-003 (9) |
 | Observations | 04 header reworded so the pass-018 line reads as history; a materials figure needing a no-source part shows the no-figure line, with a slicer note for a joint fixture; Q-191 and Q-192 cited with their receipts | 04 header; ADR-003 (9); ADR-011 Context |
 
+## Review design-026 findings
+Each finding of review design-026 (on design v027), by number, with where
+it is resolved in pass 028. No finding is disputed.
+
+| Finding | Resolution | Where |
+| --- | --- | --- |
+| F-080 (low) case handling of the count and share markers was not stated | New ADR-004 (3.0) states one matching rule for all of (3) and (4): normalised text (NFC, straight apostrophes and quotes, Unicode spaces, zero-width characters and soft hyphens removed); every match ignores case by full case folding, markers, ordinals, time words, number words and short forms included; what a word is (apostrophes inside it); hyphens; the gap allowed between the words of one match (spaces or tabs for lists that let words through, Q-202; spaces, tabs, at most one line break and in-sentence punctuation for every match that withholds); punctuation inside and next to an entry; slots; no match across sections. Bad texts per language with a capitalised marker at a sentence start ("Every second week, clean the drinkers."; "Kila wiki ya pili, safisha vyombo.") and one VER-003 case per (3.0) rule | ADR-004 (3.0), (3.3) (b), (3.4), NFR-006 paragraph |
+| Observation: counting ordinals with no marker | Withheld as (a), the outcome FR-003 requires; the check cannot tell a count of things from an unclear ordinal, so the VER-039 tester marks each (a) refusal "counts things or a share (Q-199), not an entry" ("bag") or "could be a time word or fixed phrase", and only the second is offered to komy as a possible entry | ADR-004 "Outcome and reasons"; "Deployment" (the VER-039 run) |
+| Observation: a word between a marker and its ordinal | Stated in plain words in the RISK-003 row's "What remains" ("for a further second week", "every single second day", "every [slot] second week"), so komy sees it when he accepts the row | 05 RISK-003 row; ADR-004 (3.0) |
+
 ## Review design-025 findings
 Each finding of review design-025 (on design v026), by number, with where
 it is resolved in pass 027. No finding is disputed.
@@ -2132,17 +2151,19 @@ lists, the one-line rule, Q-197's ADR-004 (4) wording and VER-039's
 report. DEC-045 is decided (Option A) and governs ADR-023; DEC-033 is
 superseded; Q-211 and Q-212 are answered and built in ADR-004 (3). Pass
 026 resolves review design-024 F-076 to F-078 ("Review design-024
-findings"), and pass 027 resolves design-025 F-079 ("Review design-025
-findings"). From pass 025 on, the design is built against approved
+findings"), pass 027 resolves design-025 F-079 ("Review design-025
+findings") and pass 028 resolves design-026 F-080 with its two
+observations ("Review design-026 findings"). From pass 025 on, the design is built against approved
 requirements v035 for its impact set (v029 word for word elsewhere), and
-every finding of design-010 to design-025 has a resolution above. Earlier
+every finding of design-010 to design-026 has a resolution above. Earlier
 items already recorded in MANIFEST.md: RISK-001, RISK-018 and RISK-227
 accepted (user-turn:2026-12-14/Accept all three (Recommended), with the
 design v022 approval), and ADR-011 (6)'s measured conditions made
 must-pass conditions of the building task in that approval. Before design
 approval: komy answers Q-197 by approving or changing the ADR-004 (4)
-wording; as risk-owner, accepts the RISK-003 and RISK-012 rows in their
-pass-025 wording; and, unless the lead finds his record elsewhere,
+wording; as risk-owner, accepts the RISK-012 row in its pass-025 wording
+and the RISK-003 row in its pass-028 wording (which adds the
+word-in-between leak); and, unless the lead finds his record elsewhere,
 approves the two drawing lines `drawing.textures_material_only` and
 `drawing.symbol_not_to_scale` with the wording list (the band line was
 read in his Q-193 answer). Ready to freeze for architecture review once

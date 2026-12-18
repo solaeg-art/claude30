@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: design-rework
-Current-owner: system-designer
+Status: design-review
+Current-owner: architecture-reviewer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: reviews/design-026.md CHANGES_REQUESTED on v027: F-080 low (letter case for count and share words unstated) → next: system-designer
+Latest-handoff: design v028 frozen (sha256:8f2fba8cd5fab27b8279736eb9ed079d867a76977f1760288cedd2f14376fc01): fix F-080 of review design-026, one matching rule (3.0) for every list, both observations taken up → next: architecture-reviewer
 
 ## Profile
 Profile: sensitive
@@ -180,7 +180,8 @@ Current-handoff: v044
 | requirements/v035 | requirements | v035 | sha256:9b298bf9706d7e735ad5d31a3a38c9ebef3176169df96aaea1d02bff123f86b1 | approved |
 | design/v025 | design | v025 | sha256:c38f5c344f98314d6a59fedac1ea68b1c4e7cec50f8a5d216783ddfac237a7c8 | withdrawn |
 | design/v026 | design | v026 | sha256:c0a927277e32ed34e05c5a4da090af056d77298d3de26350a0463c97bbc75998 | withdrawn |
-| design/v027 | design | v027 | sha256:792d7af53c50b5d40ffd59f4319956d48c6636d2bfaffe66c6df61d19e355656 | candidate |
+| design/v027 | design | v027 | sha256:792d7af53c50b5d40ffd59f4319956d48c6636d2bfaffe66c6df61d19e355656 | withdrawn |
+| design/v028 | design | v028 | sha256:8f2fba8cd5fab27b8279736eb9ed079d867a76977f1760288cedd2f14376fc01 | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -1004,3 +1005,4 @@ Coverage: requirements v035 sha256:9b298bf9706d7e735ad5d31a3a38c9ebef3176169df96
 | 2026-12-18T13:13:12Z | design-review | design-rework | system-designer | reviews/design-025.md CHANGES_REQUESTED on v026: F-079 low (count and share word adjacency unstated) |
 | 2026-12-18T13:14:08Z | design-rework | design-review | architecture-reviewer | design v027 frozen (sha256:792d7af53c50b5d40ffd59f4319956d48c6636d2bfaffe66c6df61d19e355656): fix F-079 of review design-025 (count and share words withhold only when directly next to the ordinal) |
 | 2026-12-18T13:17:19Z | design-review | design-rework | system-designer | reviews/design-026.md CHANGES_REQUESTED on v027: F-080 low (letter case for count and share words unstated) |
+| 2026-12-18T13:19:06Z | design-rework | design-review | architecture-reviewer | design v028 frozen (sha256:8f2fba8cd5fab27b8279736eb9ed079d867a76977f1760288cedd2f14376fc01): fix F-080 of review design-026, one matching rule (3.0) for every list, both observations taken up |

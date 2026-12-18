@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: requirements-rework
-Current-owner: business-analyst
+Status: requirements-review
+Current-owner: independent-challenger
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: gate 2 reopened by komy: Widen the gate 2 impact set: the eighteenth-pass requirements draft rewords BR-002 and RISK-003 to stay consistent with Q-184 and Q-185; invalidated: requirements/v029 design/v024 delivery/v015 handoff/v044 → next: business-analyst
+Latest-handoff: requirements v030 frozen (sha256:9567b108024d013fbeb5d6e612aa4a095f3f5431f2a3465ee597f3b255f64f00): eighteenth pass, komy's answers Q-184, Q-185, Q-198 to Q-203 written in, Q-197 carried, impact FR-003 NFR-006 VER-003 RISK-012 RISK-003 BR-002 → next: independent-challenger
 
 ## Profile
 Profile: sensitive
@@ -172,6 +172,7 @@ Current-handoff: v044
 | delivery/v015 | delivery | v015 | sha256:614cb553c5751089e77fb21f1a935cf9265c9815812c245d3c0c9ab75c13f98f | invalidated |
 | handoff/v043 | handoff | v043 | sha256:9d29d5fdf8858f6f30783e81ff969f24bb135599a4ecb2222ad51d012d3593ef | withdrawn |
 | handoff/v044 | handoff | v044 | sha256:30a51f9164546600cb12ecf0be67d44694ebbb3ce51d4f431cd18f2234d88f6b | invalidated |
+| requirements/v030 | requirements | v030 | sha256:9567b108024d013fbeb5d6e612aa4a095f3f5431f2a3465ee597f3b255f64f00 | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -961,3 +962,4 @@ Coverage: handoff v044 sha256:30a51f9164546600cb12ecf0be67d44694ebbb3ce51d4f431c
 | 2026-12-15T04:26:05Z | handoff-approval | ready-with-accepted-risks | lead | handoff v044 approved by komy (product-owner,sponsor,risk-owner) against sha256:30a51f9164546600cb12ecf0be67d44694ebbb3ce51d4f431cd18f2234d88f6b |
 | 2026-12-18T10:04:08Z | ready-with-accepted-risks | requirements-rework | business-analyst | gate 2 reopened by komy: Option D of T-068: allow ordinals inside named fixed expressions that state no amount or timing (reverses Q-185 in part). Also carries Q-197: the ADR-004 (4) safe-phrase exception and NFR-006 additions from T-067, and the T-069 allow-list line-break rule; invalidated: requirements/v029 design/v024 delivery/v015 handoff/v044 |
 | 2026-12-18T12:07:46Z | requirements-rework | requirements-rework | business-analyst | gate 2 reopened by komy: Widen the gate 2 impact set: the eighteenth-pass requirements draft rewords BR-002 and RISK-003 to stay consistent with Q-184 and Q-185; invalidated: requirements/v029 design/v024 delivery/v015 handoff/v044 |
+| 2026-12-18T12:10:08Z | requirements-rework | requirements-review | independent-challenger | requirements v030 frozen (sha256:9567b108024d013fbeb5d6e612aa4a095f3f5431f2a3465ee597f3b255f64f00): eighteenth pass, komy's answers Q-184, Q-185, Q-198 to Q-203 written in, Q-197 carried, impact FR-003 NFR-006 VER-003 RISK-012 RISK-003 BR-002 |

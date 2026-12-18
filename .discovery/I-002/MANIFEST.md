@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: design-rework
-Current-owner: system-designer
+Status: design-review
+Current-owner: architecture-reviewer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: reviews/design-029.md CHANGES_REQUESTED on v030: F-084 low (single I after a time or count word across a comma blocks ordinary sentences) → next: system-designer
+Latest-handoff: design v031 frozen (sha256:8018208178af573cc5e5e951bb6ab6da2699ba7b6a8650ba054d82aa03c75341): fix F-084 of review design-029 and both notes → next: architecture-reviewer
 
 ## Profile
 Profile: sensitive
@@ -183,7 +183,8 @@ Current-handoff: v044
 | design/v027 | design | v027 | sha256:792d7af53c50b5d40ffd59f4319956d48c6636d2bfaffe66c6df61d19e355656 | withdrawn |
 | design/v028 | design | v028 | sha256:8f2fba8cd5fab27b8279736eb9ed079d867a76977f1760288cedd2f14376fc01 | withdrawn |
 | design/v029 | design | v029 | sha256:547e545d1e8ce18356e3e61c82492fe39f31a405066eecb3e9ae41b3ec52d1a1 | withdrawn |
-| design/v030 | design | v030 | sha256:95a68a3fd73d25ab0260f18c8fc360b35be9fb53c2dc30bbc168245aaffd7e2b | candidate |
+| design/v030 | design | v030 | sha256:95a68a3fd73d25ab0260f18c8fc360b35be9fb53c2dc30bbc168245aaffd7e2b | withdrawn |
+| design/v031 | design | v031 | sha256:8018208178af573cc5e5e951bb6ab6da2699ba7b6a8650ba054d82aa03c75341 | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -1013,3 +1014,4 @@ Coverage: requirements v035 sha256:9b298bf9706d7e735ad5d31a3a38c9ebef3176169df96
 | 2026-12-18T13:28:16Z | design-review | design-rework | system-designer | reviews/design-028.md CHANGES_REQUESTED on v029: F-082, F-083 low |
 | 2026-12-18T13:30:14Z | design-rework | design-review | architecture-reviewer | design v030 frozen (sha256:95a68a3fd73d25ab0260f18c8fc360b35be9fb53c2dc30bbc168245aaffd7e2b): fixes F-082, F-083 of review design-028, RISK-012 row names the whole-reply refusals |
 | 2026-12-18T13:33:22Z | design-review | design-rework | system-designer | reviews/design-029.md CHANGES_REQUESTED on v030: F-084 low (single I after a time or count word across a comma blocks ordinary sentences) |
+| 2026-12-18T13:34:10Z | design-rework | design-review | architecture-reviewer | design v031 frozen (sha256:8018208178af573cc5e5e951bb6ab6da2699ba7b6a8650ba054d82aa03c75341): fix F-084 of review design-029 and both notes |

@@ -1,7 +1,11 @@
 # System design
 
-> Author: system designer. **Gate 4 for the reworked planner**, pass 030
-> (2026-12-18): the rework of pass 029 after review design-028 (F-082,
+> Author: system designer. **Gate 4 for the reworked planner**, pass 031
+> (2026-12-18): the rework of pass 030 after review design-029 (F-084 and
+> two notes), changing only ADR-004 (3.0) "Case" and "Numbers in letters"
+> (ii) (c), (d), its cost and test texts, and the RISK-003 and RISK-012
+> rows (see "Review design-029 findings"). Pass 030 was the rework of
+> pass 029 after review design-028 (F-082,
 > F-083), changing only ADR-004 (3.0) ("Figures", new "Numbers in letters
 > that are not number words") and its test texts, the RISK-003 and
 > RISK-012 rows in `05` and the readiness text (see "Review design-028
@@ -1929,6 +1933,16 @@ it is resolved in pass 020. No finding is disputed.
 | F-074 (low) the no-source eave placeholder ignored the stored ridge, door and dwarf-wall heights | Every height placeholder is its default moved into [L + m, U − m] between its nearest drawn neighbours in the order dwarf wall, door top, eave, ridge (m = 0.05 W), the eave worked first from stored values only; widths cannot be contradicted; a version leaving no room, or with stored heights out of order, fails the build and is refused at startup, so the builder never chooses; fixtures at a type's narrowest (3 m) and widest (9 m) widths with a no-source eave, and a no-room variant | ADR-011 (3a), (7); ADR-003 (9) |
 | Observations | 04 header reworded so the pass-018 line reads as history; a materials figure needing a no-source part shows the no-figure line, with a slicer note for a joint fixture; Q-191 and Q-192 cited with their receipts | 04 header; ADR-003 (9); ADR-011 Context |
 
+## Review design-029 findings
+Each finding of review design-029 (on design v030), by number, with where
+it is resolved in pass 031. No finding is disputed.
+
+| Finding | Resolution | Where |
+| --- | --- | --- |
+| F-084 (low) the single-"I" rule refused first-person sentences after a comma, an unstated cost | Rule (ii) (c) applies only when the letter follows the time or count word with spaces or tabs only, no punctuation or line break; good texts "For a small flock, I suggest ..." and "Every few days, I would check ..."; bad texts "Sell in week V." and "Uza wiki X."; the remaining cost ("Every week I check ...", with no comma) stated in ADR-004 and the RISK-012 row; the narrowed reach ("week, V") named in the RISK-003 row | ADR-004 (3.0) (ii) (c), NFR-006 paragraph; 05 RISK-003, RISK-012 rows |
+| Note: case wording | (3.0) "Case" names rules (ii) (a) and (b) as the one exception and says the exception list is matched after case folding ("Mix" counts as "mix") | ADR-004 (3.0) |
+| Note: lettered lists | (ii) (d) says a list lettered a, b, c ... is refused once it reaches "i." or "v.", reported in VER-039 as a number refusal; also in the RISK-012 cost | ADR-004 (3.0) (ii) (d); 05 RISK-012 row |
+
 ## Review design-028 findings
 Each finding of review design-028 (on design v029), by number, with where
 it is resolved in pass 030. No finding is disputed.
@@ -2190,18 +2204,19 @@ findings"), pass 027 resolves design-025 F-079 ("Review design-025
 findings"), pass 028 resolves design-026 F-080 with its two
 observations ("Review design-026 findings") and pass 029 resolves
 design-027 F-081 with its two observations ("Review design-027
-findings"), and pass 030 resolves design-028 F-082 and F-083 ("Review
-design-028 findings"). From pass 025 on, the design is built against approved
+findings"), pass 030 resolves design-028 F-082 and F-083 ("Review
+design-028 findings"), and pass 031 resolves design-029 F-084 ("Review
+design-029 findings"). From pass 025 on, the design is built against approved
 requirements v035 for its impact set (v029 word for word elsewhere), and
-every finding of design-010 to design-028 has a resolution above. Earlier
+every finding of design-010 to design-029 has a resolution above. Earlier
 items already recorded in MANIFEST.md: RISK-001, RISK-018 and RISK-227
 accepted (user-turn:2026-12-14/Accept all three (Recommended), with the
 design v022 approval), and ADR-011 (6)'s measured conditions made
 must-pass conditions of the building task in that approval. Before design
 approval: komy answers Q-197 by approving or changing the ADR-004 (4)
-wording; as risk-owner, accepts the RISK-012 row in its pass-030 wording
+wording; as risk-owner, accepts the RISK-012 row in its pass-031 wording
 (which adds the whole-reply and number-in-letters refusals and their
-cost) and the RISK-003 row in its pass-030 wording (which adds the
+cost) and the RISK-003 row in its pass-031 wording (which adds the
 word-in-between leak and the narrow number-in-letters forms still let
 through); and, unless the lead finds his record elsewhere,
 approves the two drawing lines `drawing.textures_material_only` and

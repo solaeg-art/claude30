@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: handoff-approval
-Current-owner: human:komy (product-owner)
+Status: ready-with-accepted-risks
+Current-owner: lead
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: reviews/readiness-040.md READY WITH ACCEPTED RISKS on handoff v046 (sha256:ee285e1c02e2b05922bfcf36bf502e7745520af6a304ad70192ec07a26992f76), F-120 medium and F-121 low open → next: human:komy (product-owner)
+Latest-handoff: handoff v046 approved by komy (risk-owner) against sha256:ee285e1c02e2b05922bfcf36bf502e7745520af6a304ad70192ec07a26992f76 → next: lead
 
 ## Profile
 Profile: sensitive
@@ -56,7 +56,7 @@ Agent-toolkit-commit: 2db06e7f2ed25721f86de3aa95561f166d9c67c8
 Current-requirements: v035
 Current-design: v031
 Current-delivery: v016
-Current-handoff: v044
+Current-handoff: v046
 
 | Key | Type | Version | Hash | State |
 | --- | --- | --- | --- | --- |
@@ -187,7 +187,7 @@ Current-handoff: v044
 | design/v031 | design | v031 | sha256:8018208178af573cc5e5e951bb6ab6da2699ba7b6a8650ba054d82aa03c75341 | approved |
 | delivery/v016 | delivery | v016 | sha256:8ffd53ae4f2dfaf0abd9ce3b205fc793cfd76a269f23bf32afd7d3d049ae7c33 | approved |
 | handoff/v045 | handoff | v045 | sha256:7440a10c74f4c4b28d8a6668aec80926ecea0324d3edbc417efce68bd662458f | withdrawn |
-| handoff/v046 | handoff | v046 | sha256:ee285e1c02e2b05922bfcf36bf502e7745520af6a304ad70192ec07a26992f76 | candidate |
+| handoff/v046 | handoff | v046 | sha256:ee285e1c02e2b05922bfcf36bf502e7745520af6a304ad70192ec07a26992f76 | approved |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -254,6 +254,8 @@ Current-handoff: v044
 | design/v031 | sha256:8018208178af573cc5e5e951bb6ab6da2699ba7b6a8650ba054d82aa03c75341 | komy | data-owner | 2026-12-18T13:46:13Z | Approve in both roles | user-turn:2026-12-18/Approve in both roles | data-owner: VER-039 keeps sending made-up farm data to Claude and storing its replies to count blocked and shown timings, with no real farmer data |
 | delivery/v016 | sha256:8ffd53ae4f2dfaf0abd9ce3b205fc793cfd76a269f23bf32afd7d3d049ae7c33 | komy | product-owner | 2026-12-18T13:55:49Z | (a) Ordinal work first (Recommended). Approve v016 | user-turn:2026-12-18/(a) Ordinal work first (Recommended) + Approve v016 | product-owner: the build order becomes fixed with SLICE-017 as Now and TASK-040 as its own waiting step, work already merged in T-067 and T-069 is not redone, the new word lists start empty so farmers see no change until entries are approved, and a later change reopens the handoff |
 | delivery/v016 | sha256:8ffd53ae4f2dfaf0abd9ce3b205fc793cfd76a269f23bf32afd7d3d049ae7c33 | komy | delivery-rep | 2026-12-18T13:56:07Z | Approve as delivery-rep | user-turn:2026-12-18/Approve as delivery-rep | delivery-rep: the building team is committed to SLICE-017 as the next build, with TASK-040 waiting separately for the end of the I-001 test |
+| handoff/v046 | sha256:ee285e1c02e2b05922bfcf36bf502e7745520af6a304ad70192ec07a26992f76 | komy | product-owner | 2026-12-18T14:17:18Z | Approve v046 | user-turn:2026-12-18/Approve v046 | product-owner: the SLICE-017 packet (6 tasks, 36 checks, base 372a70f) becomes the build plan, F-120 is settled by Q-213 (health and money timing tests never move), F-121 goes to the build planner, only the named old-test lines may change, no standing approval so each task and merge needs komy, and farmers see no change until list entries are approved |
+| handoff/v046 | sha256:ee285e1c02e2b05922bfcf36bf502e7745520af6a304ad70192ec07a26992f76 | komy | risk-owner | 2026-12-18T14:18:36Z | Approve as risk-owner | user-turn:2026-12-18/Approve as risk-owner | risk-owner: SLICE-017 is built with RISK-003, RISK-012, RISK-007, RISK-016 and RISK-223 accepted and the vet and lawyer review still pending |
 
 ## Questions
 | ID | Class | Gate | Question | Answer-owner | Resolution-owner | Due | State | Answer | Receipt |
@@ -470,6 +472,7 @@ Current-handoff: v044
 | Q-210 | non-blocking | 2 | Q-210: reading (68) of Q-207: if a word group ever loses its last entry, time words stop passing again until the group has a word. Confirm? Also: put RISK-007 and RISK-016 to komy again now that they rest on the word list's reach? | product-owner | lead | at requirements approval | answered | Reading 68: Confirm. RISK-007 and RISK-016: No, keep as is (Recommended) | komy; user-turn:2026-12-18/Confirm + No, keep as is (Recommended) |
 | Q-211 | non-blocking | 4 | Q-211: should the fixed count and share words that mark an ordinal as an amount (a, an, another, every, each, per, kila, and of after an ordinal) be a fixed refusing set builders can only add to? Recommended: yes, fixed set, add-only | product-owner | lead | before design freeze | answered | Fixed, add-only (Recommended) | komy; user-turn:2026-12-18/Fixed, add-only (Recommended) |
 | Q-212 | non-blocking | 4 | Q-212: should trigger words from both languages be checked in every sentence, whichever language the reply is in? Recommended: yes, the stricter reading | risk-owner | lead | before design freeze | answered | Yes, both (Recommended) | komy; user-turn:2026-12-18/Yes, both (Recommended) |
+| Q-213 | non-blocking | 6 | Q-213 (readiness-040 F-120): if komy strikes a health or money trigger word, does a test text such as Vaccinate the chicks in the second week move from must-block to must-show? Also: which old-test lines may change, and is there a standing approval for SLICE-017? | product-owner | lead | at handoff authorization | answered | F-120: Never moves (Recommended), such tests always stay must-block and any conflict is shown to komy by name. Old tests: Allow exactly these (test_planner_task026.py line 225 and lines 94 to 124 and 205, test_planner_t067_safe_phrases.py line 30, lines tied to new list entries only when komy approves those entries). Standing approval: No, ask me each time (Recommended) | komy; user-turn:2026-12-18/Never moves + Allow exactly these + No, ask me each time |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |
@@ -580,7 +583,7 @@ Current-handoff: v044
 | RISK-207 | risk-owner | accepted | komy | Accept (Recommended) | user-turn:2026-12-15/RISK-207: Accept (Recommended) | sha256:3647837b207662f595d575c0e9f5f03a5ce26f80ad144188cec69376f00bc043 |
 
 ## Coverage
-Coverage: delivery v016 sha256:8ffd53ae4f2dfaf0abd9ce3b205fc793cfd76a269f23bf32afd7d3d049ae7c33: stage=delivery nodes=221 outcomes=1 requirements=99 verified=99 sliced=99 tasks=0
+Coverage: handoff v046 sha256:ee285e1c02e2b05922bfcf36bf502e7745520af6a304ad70192ec07a26992f76: stage=handoff nodes=227 outcomes=1 requirements=99 verified=99 sliced=99 tasks=6
 
 ## Invalidations
 | When | From-gate | Impact | Invalidated | Reason | Human | Receipt |
@@ -1033,3 +1036,4 @@ Coverage: delivery v016 sha256:8ffd53ae4f2dfaf0abd9ce3b205fc793cfd76a269f23bf32a
 | 2026-12-18T14:07:29Z | readiness-review | readiness-rework | delivery-slicer | gate 6 reopened by komy: readiness-039 found F-114 to F-119 in handoff v045, komy chose to fix the packet before authorization; invalidated: handoff/v044 |
 | 2026-12-18T14:12:35Z | readiness-rework | readiness-review | independent-challenger | handoff v046 frozen for SLICE-017 (6 tasks, 37 checks): fixes F-114 to F-119 of readiness-039, existing tests affected are named, base 372a70f |
 | 2026-12-18T14:15:16Z | readiness-review | handoff-approval | human:komy (product-owner) | reviews/readiness-040.md READY WITH ACCEPTED RISKS on handoff v046 (sha256:ee285e1c02e2b05922bfcf36bf502e7745520af6a304ad70192ec07a26992f76), F-120 medium and F-121 low open |
+| 2026-12-18T14:18:36Z | handoff-approval | ready-with-accepted-risks | lead | handoff v046 approved by komy (risk-owner) against sha256:ee285e1c02e2b05922bfcf36bf502e7745520af6a304ad70192ec07a26992f76 |

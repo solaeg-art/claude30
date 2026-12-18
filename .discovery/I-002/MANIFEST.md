@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: requirements-review
-Current-owner: independent-challenger
+Status: requirements-rework
+Current-owner: business-analyst
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: requirements v030 frozen (sha256:9567b108024d013fbeb5d6e612aa4a095f3f5431f2a3465ee597f3b255f64f00): eighteenth pass, komy's answers Q-184, Q-185, Q-198 to Q-203 written in, Q-197 carried, impact FR-003 NFR-006 VER-003 RISK-012 RISK-003 BR-002 → next: independent-challenger
+Latest-handoff: reviews/requirements-029.md CHANGES_REQUESTED on v030: F-092, F-093, F-094 medium, F-095, F-096 low → next: business-analyst
 
 ## Profile
 Profile: sensitive
@@ -963,3 +963,4 @@ Coverage: handoff v044 sha256:30a51f9164546600cb12ecf0be67d44694ebbb3ce51d4f431c
 | 2026-12-18T10:04:08Z | ready-with-accepted-risks | requirements-rework | business-analyst | gate 2 reopened by komy: Option D of T-068: allow ordinals inside named fixed expressions that state no amount or timing (reverses Q-185 in part). Also carries Q-197: the ADR-004 (4) safe-phrase exception and NFR-006 additions from T-067, and the T-069 allow-list line-break rule; invalidated: requirements/v029 design/v024 delivery/v015 handoff/v044 |
 | 2026-12-18T12:07:46Z | requirements-rework | requirements-rework | business-analyst | gate 2 reopened by komy: Widen the gate 2 impact set: the eighteenth-pass requirements draft rewords BR-002 and RISK-003 to stay consistent with Q-184 and Q-185; invalidated: requirements/v029 design/v024 delivery/v015 handoff/v044 |
 | 2026-12-18T12:10:08Z | requirements-rework | requirements-review | independent-challenger | requirements v030 frozen (sha256:9567b108024d013fbeb5d6e612aa4a095f3f5431f2a3465ee597f3b255f64f00): eighteenth pass, komy's answers Q-184, Q-185, Q-198 to Q-203 written in, Q-197 carried, impact FR-003 NFR-006 VER-003 RISK-012 RISK-003 BR-002 |
+| 2026-12-18T12:13:47Z | requirements-review | requirements-rework | business-analyst | reviews/requirements-029.md CHANGES_REQUESTED on v030: F-092, F-093, F-094 medium, F-095, F-096 low |

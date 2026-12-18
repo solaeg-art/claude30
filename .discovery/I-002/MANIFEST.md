@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: design-review
-Current-owner: architecture-reviewer
+Status: design-rework
+Current-owner: system-designer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: design v026 frozen (sha256:c0a927277e32ed34e05c5a4da090af056d77298d3de26350a0463c97bbc75998): fixes F-076 to F-078 of review design-024 → next: architecture-reviewer
+Latest-handoff: reviews/design-025.md CHANGES_REQUESTED on v026: F-079 low (count and share word adjacency unstated) → next: system-designer
 
 ## Profile
 Profile: sensitive
@@ -1000,3 +1000,4 @@ Coverage: requirements v035 sha256:9b298bf9706d7e735ad5d31a3a38c9ebef3176169df96
 | 2026-12-18T13:04:31Z | designing | design-review | architecture-reviewer | design v025 frozen (sha256:c38f5c344f98314d6a59fedac1ea68b1c4e7cec50f8a5d216783ddfac237a7c8) for requirements v035: DEC-045 Option A, Q-211, Q-212, ADR-004 (4) wording for Q-197 |
 | 2026-12-18T13:08:59Z | design-review | design-rework | system-designer | reviews/design-024.md CHANGES_REQUESTED on v025: F-076, F-077 medium, F-078 low |
 | 2026-12-18T13:10:36Z | design-rework | design-review | architecture-reviewer | design v026 frozen (sha256:c0a927277e32ed34e05c5a4da090af056d77298d3de26350a0463c97bbc75998): fixes F-076 to F-078 of review design-024 |
+| 2026-12-18T13:13:12Z | design-review | design-rework | system-designer | reviews/design-025.md CHANGES_REQUESTED on v026: F-079 low (count and share word adjacency unstated) |

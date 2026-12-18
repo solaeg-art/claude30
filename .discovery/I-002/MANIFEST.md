@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: design-review
-Current-owner: architecture-reviewer
+Status: design-rework
+Current-owner: system-designer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: design v027 frozen (sha256:792d7af53c50b5d40ffd59f4319956d48c6636d2bfaffe66c6df61d19e355656): fix F-079 of review design-025 (count and share words withhold only when directly next to the ordinal) → next: architecture-reviewer
+Latest-handoff: reviews/design-026.md CHANGES_REQUESTED on v027: F-080 low (letter case for count and share words unstated) → next: system-designer
 
 ## Profile
 Profile: sensitive
@@ -1003,3 +1003,4 @@ Coverage: requirements v035 sha256:9b298bf9706d7e735ad5d31a3a38c9ebef3176169df96
 | 2026-12-18T13:10:36Z | design-rework | design-review | architecture-reviewer | design v026 frozen (sha256:c0a927277e32ed34e05c5a4da090af056d77298d3de26350a0463c97bbc75998): fixes F-076 to F-078 of review design-024 |
 | 2026-12-18T13:13:12Z | design-review | design-rework | system-designer | reviews/design-025.md CHANGES_REQUESTED on v026: F-079 low (count and share word adjacency unstated) |
 | 2026-12-18T13:14:08Z | design-rework | design-review | architecture-reviewer | design v027 frozen (sha256:792d7af53c50b5d40ffd59f4319956d48c6636d2bfaffe66c6df61d19e355656): fix F-079 of review design-025 (count and share words withhold only when directly next to the ordinal) |
+| 2026-12-18T13:17:19Z | design-review | design-rework | system-designer | reviews/design-026.md CHANGES_REQUESTED on v027: F-080 low (letter case for count and share words unstated) |

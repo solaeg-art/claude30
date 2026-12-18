@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: requirements-rework
-Current-owner: business-analyst
+Status: requirements-review
+Current-owner: independent-challenger
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: reviews/requirements-033.md CHANGES_REQUESTED on v034: F-106 medium, F-107 low → next: business-analyst
+Latest-handoff: requirements v035 frozen (sha256:9b298bf9706d7e735ad5d31a3a38c9ebef3176169df96aaea1d02bff123f86b1): fixes F-106, F-107 of review requirements-033, one round per komy's Q-209 → next: independent-challenger
 
 ## Profile
 Profile: sensitive
@@ -176,7 +176,8 @@ Current-handoff: v044
 | requirements/v031 | requirements | v031 | sha256:f7d99ecc63a6eb33c12dae0452352594f50eae3e5d23214d4cc71248df599919 | withdrawn |
 | requirements/v032 | requirements | v032 | sha256:7c10b7e0d387173f968317775fa3883548a3cbc0b0a0ebc29af2cbb18b127cd9 | withdrawn |
 | requirements/v033 | requirements | v033 | sha256:084fe0cfd5a241bef1505407fa4f91c4c882047324703a6f5cf61f169ce6210c | withdrawn |
-| requirements/v034 | requirements | v034 | sha256:1bef2ba449c6110d68dfa29e8fb4eb8903e7cdb1380504586670bd03f3faec0f | candidate |
+| requirements/v034 | requirements | v034 | sha256:1bef2ba449c6110d68dfa29e8fb4eb8903e7cdb1380504586670bd03f3faec0f | withdrawn |
+| requirements/v035 | requirements | v035 | sha256:9b298bf9706d7e735ad5d31a3a38c9ebef3176169df96aaea1d02bff123f86b1 | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -984,3 +985,4 @@ Coverage: handoff v044 sha256:30a51f9164546600cb12ecf0be67d44694ebbb3ce51d4f431c
 | 2026-12-18T12:40:26Z | requirements-review | requirements-rework | business-analyst | reviews/requirements-032.md CHANGES_REQUESTED on v033: F-104 medium, F-105 low |
 | 2026-12-18T12:42:53Z | requirements-rework | requirements-review | independent-challenger | requirements v034 frozen (sha256:1bef2ba449c6110d68dfa29e8fb4eb8903e7cdb1380504586670bd03f3faec0f): fixes F-104, F-105 and observations of review requirements-032, wider starter-list sweep, inside komy's answers |
 | 2026-12-18T12:45:06Z | requirements-review | requirements-rework | business-analyst | reviews/requirements-033.md CHANGES_REQUESTED on v034: F-106 medium, F-107 low |
+| 2026-12-18T12:47:12Z | requirements-rework | requirements-review | independent-challenger | requirements v035 frozen (sha256:9b298bf9706d7e735ad5d31a3a38c9ebef3176169df96aaea1d02bff123f86b1): fixes F-106, F-107 of review requirements-033, one round per komy's Q-209 |

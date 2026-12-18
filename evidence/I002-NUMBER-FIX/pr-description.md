@@ -1,0 +1,24 @@
+## What changed (plain words)
+
+- The two instruction texts sent to Claude (step 1 and step 2) get one added passage, approved by komy as written, naming the everyday number traps (once, twice, double, half, "one" in any use, think twice, double-check, moja kwa moja, kila moja, moja moja, mara mbili, ordinals inside idioms, years, step numbers), saying that one slip withholds the whole reply, and giving plain ways to say it. Existing sentences are unchanged.
+- The reviewed allow-list (`apps/planner/lists/allow_list.json`) grows by 13 fixed expressions komy approved one by one: `once the`, `once you`, `once they`, `once your`, `one by one`, `for one thing`, `double-check`, `double-checked`, `double-checking`, `think twice`, `moja kwa moja`, `kila moja`, `moja moja`. New fingerprint `489cd1075f24dd8b482339539364b2ed78543b0523d7653096e9137ce2e2eb6f` (was `3294d000b08a52bea24f89ed344e16b66bde9b9603a77ba54c3a3faa43136b4c`), pinned in `tests/test_planner_task026.py`.
+- `check.py`, the number reader and every other list are not changed.
+
+## komy's own record for the allow-list (2026-12-18)
+
+E1 once the, E2 once you, E3 once they, E4 once your: approved. E5 `one another`: STRUCK (the hazard "Add one another feeder." would pass; the passage tells Claude to write "each other"). E6 one by one, E7 for one thing, E8 double-check, E9 double-checked, E10 double-checking, E11 think twice, E12 moja kwa moja, E13 kila moja, E14 moja moja: approved. No other expression added. Q-197 (the formal ADR-004 (4) amendment) stays open until the later D decision.
+
+## Proof, offline on made-up text only
+
+- No real Claude reply was tested; no key; no network. Whether the instruction text lowers the real refusal share is unknown.
+- NFR-006 set: 13 good and 14 bad texts added (additions only). Scored run: bad withheld 152/152 (en) and 140/140 (sw); good withheld 0 percent.
+- New tests: `tests/test_planner_t069_number_traps.py` (entries and guards, old entries, ordinals stay refused, instruction passage names every trap).
+- Offline re-run of the 104 T-068 cases (claude30 `evidence/I002-NUMBER-FIX/`): 16 cases change from refused to shown, each with an approved entry behind it; the 12 ordinal-idiom cases, 25 on-purpose refusals and every guard text stay refused; the others are unchanged.
+- Full suite: see the lead's recorded run (implementer run: 4093 passed, 6 skipped, 2 failed, the 2 being old tests that assert the old behaviour for "once the" and "once you"; to be settled before merge).
+
+## Not claimed
+
+- The lists stay made-up and unchecked (SLICE-007 sign-off pending); the vet and lawyer review (LC-1) is pending and not claimed.
+- The 95-of-100 target is not reached by this change.
+- D (ordinals in fixed expressions such as "first aid") is NOT done; no entry or sentence here holds or allows an ordinal.
+- Merge only on komy's word "Merge T-069".

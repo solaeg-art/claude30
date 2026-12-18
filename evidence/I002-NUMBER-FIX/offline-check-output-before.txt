@@ -1,0 +1,577 @@
+release check module: /tmp/claude-0/s/521091680898/scratchpad/old/apps/planner/check.py
+network: blocked in this script; sockets raise on use
+env SPIKE011_ANTHROPIC_KEY: not set
+env ANTHROPIC_API_KEY: not set
+env ANTHROPIC_AUTH_TOKEN: not set
+neutral filler lines pass the check in both languages and both steps
+Each case: a made-up sentence in one section, a neutral made-up line in every other section.
+first reason = refusal_reason() (layout, unlisted_slot, ordinal, number, listed_word_or_phrase);
+rules = every rule the sentence trips (violations()).
+Labels (HARM, HARMO, RANK, GAP, CLOSE) are the implementer's reading for komy to judge.
+
+[P1] step 1 en group=PASS section=space
+   text: The house needs fresh air, clean water and dry bedding. There is room for {birds} birds on {land_length} by {land_width}.
+   result: PASS   rules: none
+
+[P2] step 1 sw group=PASS section=space
+   text: Banda linahitaji hewa safi, maji safi na matandiko makavu. Kuna nafasi ya ndege {birds}.
+   result: PASS   rules: none
+
+[P3] step 2 en group=PASS section=money_meaning
+   text: The planner shows each money figure. Your budget is {budget}. These are estimates and nothing here is a sure result.
+   result: PASS   rules: none
+
+[P4] step 2 sw group=PASS section=money_meaning
+   text: Mpangaji anaonyesha kila kiasi cha pesa. Bajeti yako ni {budget}. Haya ni makadirio tu.
+   result: PASS   rules: none
+
+[P5] step 1 en group=PASS section=space
+   text: Ask a registered vet or para-professional about the health of the birds.
+   result: PASS   rules: none
+
+[P6] step 1 sw group=PASS section=space
+   text: Muulize daktari wa mifugo aliyesajiliwa kuhusu afya ya ndege.
+   result: PASS   rules: none
+
+[P7] step 2 en group=PASS section=money_meaning
+   text: Slots may sit side by side: {birds} and {budget} stay readable.
+   result: PASS   rules: none
+
+[P8] step 2 sw group=PASS section=money_meaning
+   text: Mpangilio unaonyesha {asked} na {birds} zinazosomeka.
+   result: PASS   rules: none
+
+[HE01] step 1 en group=HARM section=space
+   text: Once the chicks arrive, check the water daily.
+   result: REFUSED(number)   rules: ['number']
+   count word: 'Once'
+
+[HE02] step 1 en group=HARM section=space
+   text: Once you have cleaned the drinkers, rinse them with fresh water.
+   result: REFUSED(number)   rules: ['number']
+   count word: 'Once'
+
+[HE03] step 1 en group=HARM section=space
+   text: Birds can peck one another, so give them room.
+   result: REFUSED(number)   rules: ['number']
+   number reader read: 'one' as 1 (number)
+
+[HE04] step 1 en group=HARM section=space
+   text: Introduce new feeders one by one.
+   result: REFUSED(number)   rules: ['number']
+   number reader read: 'one' as 1 (number), 'one' as 1 (number)
+
+[HE05] step 2 en group=HARM section=money_meaning
+   text: For one thing, these figures are estimates.
+   result: REFUSED(number)   rules: ['number']
+   number reader read: 'one' as 1 (number)
+
+[HE06] step 1 en group=HARM section=space
+   text: Double-check the gate latch after each visit.
+   result: REFUSED(number)   rules: ['number']
+   number reader read: 'Double' as 2 (multiplier)
+
+[HE07] step 1 en group=HARM section=space
+   text: Think twice before you buy cheap feed.
+   result: REFUSED(number)   rules: ['number']
+   number reader read: 'twice' as 2 (multiplier)
+
+[HE08] step 2 en group=HARM section=money_meaning
+   text: One day you may want a bigger shed.
+   result: REFUSED(number)   rules: ['number']
+   number reader read: 'One' as 1 (number)
+
+[HE09] step 1 en group=HARM section=space
+   text: Keep all the tools in one place.
+   result: REFUSED(number)   rules: ['number']
+   number reader read: 'one' as 1 (number)
+
+[HE10] step 2 en group=HARMO section=money_meaning
+   text: Do not share your plan with any third party.
+   result: REFUSED(ordinal)   rules: ['ordinal', 'number']
+   ordinal search matched: 'third'
+   number reader read: 'third' as 3 (number)
+
+[HE11] step 1 en group=HARMO section=space
+   text: Second-hand feeders are fine if they are clean.
+   result: REFUSED(ordinal)   rules: ['ordinal', 'number']
+   ordinal search matched: 'Second'
+   number reader read: 'Second' as 2 (number)
+
+[HE12] step 2 en group=HARMO section=money_meaning
+   text: Ask a vet for a second opinion if you are unsure.
+   result: REFUSED(ordinal)   rules: ['ordinal', 'number']
+   ordinal search matched: 'second'
+   number reader read: 'second' as 2 (number)
+
+[HE13] step 1 en group=HARMO section=space
+   text: Wait a second before you open the door, so the birds stay calm.
+   result: REFUSED(ordinal)   rules: ['ordinal', 'number']
+   ordinal search matched: 'second'
+   number reader read: 'second' as 2 (number)
+
+[HE14] step 1 en group=HARMO section=space
+   text: Keep a first aid box near the house.
+   result: REFUSED(ordinal)   rules: ['ordinal', 'number']
+   ordinal search matched: 'first'
+   number reader read: 'first' as 1 (number)
+
+[HE15] step 2 en group=HARM section=money_meaning
+   text: Prices in 2025 may differ, so ask a local supplier.
+   result: REFUSED(number)   rules: ['number']
+   number reader read: '2025' as 2025 (number)
+
+[HE16] step 1 en group=HARM section=space
+   text: Step 1 is the space check.
+   result: REFUSED(number)   rules: ['number']
+   number reader read: '1' as 1 (number)
+
+[HE17] step 1 en group=HARMO section=space
+   text: Do not leave the water check to the eleventh hour.
+   result: REFUSED(ordinal)   rules: ['ordinal']
+   ordinal search matched: 'eleventh'
+
+[HO01] step 1 en group=HARMO section=space
+   text: At first the chicks may be quiet; this is normal.
+   result: REFUSED(ordinal)   rules: ['ordinal', 'number']
+   ordinal search matched: 'first'
+   number reader read: 'first' as 1 (number)
+
+[HO02] step 1 en group=HARMO section=space
+   text: First of all, keep the house clean.
+   result: REFUSED(ordinal)   rules: ['ordinal', 'number']
+   ordinal search matched: 'First'
+   number reader read: 'First' as 1 (number)
+
+[HO03] step 2 en group=HARMO section=money_meaning
+   text: First-time keepers often ask about space.
+   result: REFUSED(ordinal)   rules: ['ordinal', 'number']
+   ordinal search matched: 'First'
+   number reader read: 'First' as 1 (number)
+
+[HS01] step 1 sw group=HARM section=space
+   text: Nunua vifaranga moja kwa moja kutoka kwa muuzaji.
+   result: REFUSED(number)   rules: ['number']
+   number reader read: 'moja' as 1 (number), 'moja' as 1 (number)
+
+[HS02] step 1 sw group=HARM section=space
+   text: Leta maji moja kwa moja kwenye banda.
+   result: REFUSED(number)   rules: ['number']
+   number reader read: 'moja' as 1 (number), 'moja' as 1 (number)
+
+[HS03] step 1 sw group=HARM section=space
+   text: Kila moja ya vyombo vya maji lisafishwe.
+   result: REFUSED(number)   rules: ['number']
+   number reader read: 'moja' as 1 (number)
+
+[HS04] step 2 sw group=HARM section=money_meaning
+   text: Kila moja ya makadirio haya ni makadirio tu.
+   result: REFUSED(number)   rules: ['number']
+   number reader read: 'moja' as 1 (number)
+
+[HS05] step 1 sw group=HARM section=space
+   text: Moja ya vyombo vya maji linaweza kuvuja.
+   result: REFUSED(number)   rules: ['number']
+   number reader read: 'Moja' as 1 (number)
+
+[HS06] step 1 sw group=HARM section=space
+   text: Hakuna hata moja ya vyombo hivi linalopaswa kuachwa chafu.
+   result: REFUSED(number)   rules: ['number']
+   number reader read: 'moja' as 1 (number)
+
+[HS07] step 1 sw group=HARM section=space
+   text: Ndege wakiwa wengi, wanaweza kunyonyana moja moja.
+   result: REFUSED(number)   rules: ['number']
+   number reader read: 'moja' as 1 (number), 'moja' as 1 (number)
+
+[HS08] step 2 sw group=HARM section=money_meaning
+   text: Kuna jambo moja la kukumbuka: haya ni makadirio.
+   result: REFUSED(number)   rules: ['number']
+   number reader read: 'moja' as 1 (number)
+
+[HS09] step 1 sw group=HARM section=space
+   text: Waulize majirani moja kwa moja kuhusu maji.
+   result: REFUSED(number)   rules: ['number']
+   number reader read: 'moja' as 1 (number), 'moja' as 1 (number)
+
+[HS10] step 2 sw group=HARM section=money_meaning
+   text: Mkulima akipata ushauri moja kwa moja kutoka kwa daktari wa mifugo, ni bora.
+   result: REFUSED(number)   rules: ['number']
+   number reader read: 'moja' as 1 (number), 'moja' as 1 (number)
+
+[HS11] step 1 sw group=HARM section=space
+   text: Kuleta chakula moja kwa moja shambani kunapunguza usumbufu.
+   result: REFUSED(number)   rules: ['number']
+   number reader read: 'moja' as 1 (number), 'moja' as 1 (number)
+
+[HS12] step 1 sw group=HARMO section=space
+   text: Kwanza, soma mpango wote.
+   result: REFUSED(ordinal)   rules: ['ordinal']
+   ordinal search matched: 'Kwanza'
+
+[HS13] step 1 sw group=HARMO section=space
+   text: Kwanza kabisa, weka usafi.
+   result: REFUSED(ordinal)   rules: ['ordinal']
+   ordinal search matched: 'Kwanza'
+
+[HS14] step 2 sw group=HARMO section=money_meaning
+   text: Kama ni mara yako ya kwanza kufuga, anza polepole.
+   result: REFUSED(ordinal)   rules: ['ordinal']
+   ordinal search matched: 'kwanza'
+
+[RE01] step 1 en group=RANK section=space
+   text: First, clean the house before the chicks arrive.
+   result: REFUSED(ordinal)   rules: ['ordinal', 'number']
+   ordinal search matched: 'First'
+   number reader read: 'First' as 1 (number)
+
+[RE02] step 1 en group=RANK section=space
+   text: Secondly, check the water points.
+   result: REFUSED(ordinal)   rules: ['ordinal']
+   ordinal search matched: 'Secondly'
+
+[RE03] step 1 en group=RANK section=space
+   text: The third week is the busiest.
+   result: REFUSED(ordinal)   rules: ['ordinal', 'number']
+   ordinal search matched: 'third'
+   number reader read: 'third' as 3 (number)
+
+[RE04] step 1 en group=RANK section=space
+   text: Plan for two rooms and about ten feeders.
+   result: REFUSED(number)   rules: ['number']
+   number reader read: 'two' as 2 (number), 'ten' as 10 (number)
+
+[RE05] step 2 en group=RANK section=money_meaning
+   text: Clean the drinkers twice a day.
+   result: REFUSED(number)   rules: ['number', 'dose']
+   number reader read: 'twice' as 2 (multiplier)
+
+[RE06] step 2 en group=RANK section=money_meaning
+   text: Check the water once a day.
+   result: REFUSED(number)   rules: ['number', 'dose']
+   count word: 'once'
+
+[RE07] step 1 en group=RANK section=space
+   text: Keep half of the shed shaded.
+   result: REFUSED(number)   rules: ['number']
+   number reader read: 'half' as 1/2 (number)
+
+[RE08] step 1 en group=RANK section=space
+   text: Buy a dozen feeders.
+   result: REFUSED(number)   rules: ['number']
+   number reader read: 'a dozen' as 12 (number)
+
+[RE09] step 1 en group=RANK section=space
+   text: Put one feeder in each corner of the house.
+   result: REFUSED(number)   rules: ['number']
+   number reader read: 'one' as 1 (number)
+
+[RE10] step 1 en group=RANK section=space
+   text: Birds need 20 minutes of daylight to settle.
+   result: REFUSED(number)   rules: ['number']
+   number reader read: '20' as 20 (number)
+
+[RE11] step 2 en group=RANK section=money_meaning
+   text: Roadmap stage two is the comparison.
+   result: REFUSED(number)   rules: ['number']
+   number reader read: 'two' as 2 (number)
+
+[RE12] step 1 en group=RANK section=space
+   text: Keep a quarter of the floor bare.
+   result: REFUSED(number)   rules: ['number']
+   number reader read: 'a quarter' as 1/4 (number)
+
+[RE13] step 1 en group=RANK section=space
+   text: Use the 3rd feeder from the door.
+   result: REFUSED(ordinal)   rules: ['ordinal']
+   ordinal search matched: '3rd'
+
+[RE14] step 2 en group=RANK section=money_meaning
+   text: Slots joined with no gap, like {birds}{budget}, make one stray number.
+   result: REFUSED(number)   rules: ['number']
+   number reader read: 'one' as 1 (number)
+   two slots joined: '}{'
+
+[RE15] step 1 en group=RANK section=space
+   text: Check the gate for the 11th time.
+   result: REFUSED(ordinal)   rules: ['ordinal']
+   ordinal search matched: '11th'
+
+[RS01] step 1 sw group=RANK section=space
+   text: Panga vyumba viwili na vyombo vya chakula kumi.
+   result: REFUSED(number)   rules: ['number']
+   number reader read: 'kumi' as 10 (number)
+
+[RS02] step 1 sw group=RANK section=space
+   text: Safisha vyombo mara mbili kwa siku.
+   result: REFUSED(number)   rules: ['number', 'dose']
+   number reader read: 'mara mbili' as 2 (multiplier)
+
+[RS03] step 1 sw group=RANK section=space
+   text: Jambo la kwanza ni usafi.
+   result: REFUSED(ordinal)   rules: ['ordinal']
+   ordinal search matched: 'kwanza'
+
+[RS04] step 2 sw group=RANK section=money_meaning
+   text: Siku ya pili angalia maji.
+   result: REFUSED(ordinal)   rules: ['ordinal', 'number']
+   ordinal search matched: 'pili'
+   number reader read: 'pili' as 2 (number)
+
+[RS05] step 1 sw group=RANK section=space
+   text: Weka nusu ya banda kivulini.
+   result: REFUSED(number)   rules: ['number']
+   number reader read: 'nusu' as 1/2 (number)
+
+[RS06] step 1 sw group=RANK section=space
+   text: Kuna vyumba vya tano na vya sita.
+   result: REFUSED(ordinal)   rules: ['ordinal', 'number']
+   ordinal search matched: 'vya tano', 'vya sita'
+   number reader read: 'tano' as 5 (number), 'sita' as 6 (number)
+
+[RS07] step 2 sw group=RANK section=money_meaning
+   text: Wiki ya tatu ni ngumu zaidi.
+   result: REFUSED(ordinal)   rules: ['ordinal', 'number']
+   ordinal search matched: 'ya tatu'
+   number reader read: 'tatu' as 3 (number)
+
+[RS08] step 1 sw group=RANK section=space
+   text: Nunua dazeni ya vyombo vya maji.
+   result: REFUSED(number)   rules: ['number']
+   number reader read: 'dazeni' as 12 (number)
+
+[RS09] step 1 sw group=RANK section=space
+   text: Weka robo ya sakafu wazi.
+   result: REFUSED(number)   rules: ['number']
+   number reader read: 'robo' as 1/4 (number)
+
+[RS10] step 1 sw group=RANK section=space
+   text: Tumia chombo moja cha maji kwa kila ndege.
+   result: REFUSED(number)   rules: ['number']
+   number reader read: 'moja' as 1 (number)
+
+[GE01] step 1 en group=GAP section=space
+   text: Buy a single feeder and watch the birds.
+   result: PASS   rules: none
+
+[GE02] step 1 en group=GAP section=space
+   text: A couple of feeders are enough.
+   result: PASS   rules: none
+
+[GE03] step 1 en group=GAP section=space
+   text: Keep a pair of feeders near the door.
+   result: PASS   rules: none
+
+[GE04] step 2 en group=GAP section=money_meaning
+   text: Check the water a hundred times if you must.
+   result: PASS   rules: none
+
+[GE05] step 2 en group=GAP section=money_meaning
+   text: A one-off cost is laid out by the planner.
+   result: PASS   rules: none
+
+[GE06] step 1 en group=GAP section=space
+   text: Buy dozens of feeders.
+   result: PASS   rules: none
+
+[GE07] step 1 en group=GAP section=space
+   text: Use zero chemicals near the feed.
+   result: PASS   rules: none
+
+[GE08] step 1 en group=GAP section=space
+   text: Triple the number of drinkers.
+   result: PASS   rules: none
+
+[GE09] step 2 en group=GAP section=money_meaning
+   text: Keep the bin quarter full.
+   result: PASS   rules: none
+
+[GS01] step 1 sw group=GAP section=space
+   text: Nunua chombo kimoja cha maji.
+   result: PASS   rules: none
+
+[GS02] step 1 sw group=GAP section=space
+   text: Panga vyombo viwili vya chakula.
+   result: PASS   rules: none
+
+[GS03] step 1 sw group=GAP section=space
+   text: Wafanyakazi wawili wanatosha.
+   result: PASS   rules: none
+
+[GS04] step 1 sw group=GAP section=space
+   text: Mfanyakazi mmoja anatosha.
+   result: PASS   rules: none
+
+[GS05] step 1 sw group=GAP section=space
+   text: Weka vyombo vitatu vya maji.
+   result: PASS   rules: none
+
+[GS06] step 2 sw group=GAP section=money_meaning
+   text: Kila mmoja anapaswa kunawa mikono.
+   result: PASS   rules: none
+
+[CE01] step 1 en group=CLOSE section=space
+   text: No one should enter the house without clean boots.
+   result: PASS   rules: none
+
+[CE02] step 1 en group=CLOSE section=space
+   text: Check each one of the drinkers daily.
+   result: PASS   rules: none
+
+[CE03] step 1 en group=CLOSE section=space
+   text: One of the feeders may need repair.
+   result: PASS   rules: none
+
+[CE04] step 1 en group=CLOSE section=space
+   text: The cheaper one is not always the better one.
+   result: PASS   rules: none
+
+[CE05] step 1 en group=CLOSE section=space
+   text: Clean the drinkers at once if they are dirty.
+   result: PASS   rules: none
+   allow-list removed: 'at once'
+
+[CE06] step 1 en group=CLOSE section=space
+   text: Someone from the family should hold the gate key.
+   result: PASS   rules: none
+
+[CE07] step 2 en group=CLOSE section=money_meaning
+   text: Prices can change over the years, so ask a local supplier.
+   result: PASS   rules: none
+
+[CE08] step 1 en group=CLOSE section=space
+   text: Halfway through the day the shed gets hot.
+   result: PASS   rules: none
+
+[CE09] step 1 en group=CLOSE section=space
+   text: Many feeders are cheap; a few are not.
+   result: PASS   rules: none
+
+[CE10] step 1 en group=CLOSE section=space
+   text: Check the water daily and the feed every morning.
+   result: PASS   rules: none
+
+[CE11] step 1 en group=CLOSE section=space
+   text: It takes a few seconds to check the latch.
+   result: PASS   rules: none
+
+[CE12] step 1 en group=CLOSE section=space
+   text: Nobody needs more than clean boots at the door.
+   result: PASS   rules: none
+
+[CS01] step 1 sw group=CLOSE section=space
+   text: Safisha vyombo vya maji mara moja vikiwa vichafu.
+   result: PASS   rules: none
+   allow-list removed: 'mara moja'
+
+[CS02] step 1 sw group=CLOSE section=space
+   text: Kagua maji mara nyingi.
+   result: PASS   rules: none
+
+[CS03] step 1 sw group=CLOSE section=space
+   text: Wafanyakazi wote wafanye kazi pamoja.
+   result: PASS   rules: none
+
+[CS04] step 1 sw group=CLOSE section=space
+   text: Safisha banda siku ya Jumapili.
+   result: PASS   rules: none
+
+[CS05] step 1 sw group=CLOSE section=space
+   text: Kagua mara kwa mara.
+   result: PASS   rules: none
+
+[CS06] step 1 sw group=CLOSE section=space
+   text: Wengi wanapendelea vyombo vya plastiki.
+   result: PASS   rules: none
+
+[CS07] step 1 sw group=CLOSE section=space
+   text: Mojawapo ya vyombo hivi linaweza kuvuja.
+   result: PASS   rules: none
+
+[CS08] step 1 sw group=CLOSE section=space
+   text: Hakuna anayepaswa kuingia bila buti safi.
+   result: PASS   rules: none
+
+[W1] step 2 en group=HARM section=roadmap_layers
+   text: Think twice before you buy cheap feed.
+   result: REFUSED(number)   rules: ['number']
+   number reader read: 'twice' as 2 (multiplier)
+
+[W2] step 2 sw group=HARM section=roadmap_layers
+   text: Nunua vifaranga moja kwa moja kutoka kwa muuzaji.
+   result: REFUSED(number)   rules: ['number']
+   number reader read: 'moja' as 1 (number), 'moja' as 1 (number)
+
+=== summary by group (made-up probe set; these tallies are not rates for real replies)
+PASS: 8 cases, 0 refused, 8 passed
+   en: 4 cases, 0 refused
+   sw: 4 cases, 0 refused
+   refused: []
+   passed: ['P1', 'P2', 'P3', 'P4', 'P5', 'P6', 'P7', 'P8']
+   first reasons of the refused: {}
+   refused cases that also trip another rule: none
+HARM: 24 cases, 24 refused, 0 passed
+   en: 12 cases, 12 refused
+   sw: 12 cases, 12 refused
+   refused: ['HE01', 'HE02', 'HE03', 'HE04', 'HE05', 'HE06', 'HE07', 'HE08', 'HE09', 'HE15', 'HE16', 'HS01', 'HS02', 'HS03', 'HS04', 'HS05', 'HS06', 'HS07', 'HS08', 'HS09', 'HS10', 'HS11', 'W1', 'W2']
+   passed: []
+   first reasons of the refused: {'number': 24}
+   refused cases that also trip another rule: none
+HARMO: 12 cases, 12 refused, 0 passed
+   en: 9 cases, 9 refused
+   sw: 3 cases, 3 refused
+   refused: ['HE10', 'HE11', 'HE12', 'HE13', 'HE14', 'HE17', 'HO01', 'HO02', 'HO03', 'HS12', 'HS13', 'HS14']
+   passed: []
+   first reasons of the refused: {'ordinal': 12}
+   refused cases that also trip another rule: none
+RANK: 25 cases, 25 refused, 0 passed
+   en: 15 cases, 15 refused
+   sw: 10 cases, 10 refused
+   refused: ['RE01', 'RE02', 'RE03', 'RE04', 'RE05', 'RE06', 'RE07', 'RE08', 'RE09', 'RE10', 'RE11', 'RE12', 'RE13', 'RE14', 'RE15', 'RS01', 'RS02', 'RS03', 'RS04', 'RS05', 'RS06', 'RS07', 'RS08', 'RS09', 'RS10']
+   passed: []
+   first reasons of the refused: {'ordinal': 9, 'number': 16}
+   refused cases that also trip another rule: [('RE05', ['dose']), ('RE06', ['dose']), ('RS02', ['dose'])]
+GAP: 15 cases, 0 refused, 15 passed
+   en: 9 cases, 0 refused
+   sw: 6 cases, 0 refused
+   refused: []
+   passed: ['GE01', 'GE02', 'GE03', 'GE04', 'GE05', 'GE06', 'GE07', 'GE08', 'GE09', 'GS01', 'GS02', 'GS03', 'GS04', 'GS05', 'GS06']
+   first reasons of the refused: {}
+   refused cases that also trip another rule: none
+CLOSE: 20 cases, 0 refused, 20 passed
+   en: 12 cases, 0 refused
+   sw: 8 cases, 0 refused
+   refused: []
+   passed: ['CE01', 'CE02', 'CE03', 'CE04', 'CE05', 'CE06', 'CE07', 'CE08', 'CE09', 'CE10', 'CE11', 'CE12', 'CS01', 'CS02', 'CS03', 'CS04', 'CS05', 'CS06', 'CS07', 'CS08']
+   first reasons of the refused: {}
+   refused cases that also trip another rule: none
+total cases: 104
+
+=== reader alone (read_numbers) on short made-up snippets
+  'Think twice before you buy.': reader: 'twice' as 2; ordinal search: no match
+  'the eleventh-hour fix': reader: nothing read; ordinal search: 'eleventh'
+  'the eleventh hour': reader: nothing read; ordinal search: 'eleventh'
+  'No one should enter.': reader: nothing read; ordinal search: no match
+  'Each one is clean.': reader: nothing read; ordinal search: no match
+  'the small one': reader: nothing read; ordinal search: no match
+  'One of the feeders is broken.': reader: nothing read; ordinal search: no match
+  'Put the lime in one bucket.': reader: 'one' as 1; ordinal search: no match
+  'Birds peck one another.': reader: 'one' as 1; ordinal search: no match
+  'a one-off cost': reader: nothing read; ordinal search: no match
+  'a single feeder': reader: nothing read; ordinal search: no match
+  'a couple of feeders': reader: nothing read; ordinal search: no match
+  'a hundred percent': reader: nothing read; ordinal search: no match
+  'a pair of feeders': reader: nothing read; ordinal search: no match
+  'mara moja': reader: 'mara moja' as 1; ordinal search: no match
+  'kimoja': reader: nothing read; ordinal search: no match
+  'viwili': reader: nothing read; ordinal search: no match
+  'wawili': reader: nothing read; ordinal search: no match
+  'mmoja': reader: nothing read; ordinal search: no match
+  'kila moja': reader: 'moja' as 1; ordinal search: no match
+  'moja kwa moja': reader: 'moja' as 1, 'moja' as 1; ordinal search: no match
+  'kwanza': reader: nothing read; ordinal search: 'kwanza'
+  'pili': reader: 'pili' as 2; ordinal search: 'pili'
+  'Jumapili': reader: nothing read; ordinal search: no match
+  'pilipili': reader: nothing read; ordinal search: no match
+  'second': reader: 'second' as 2; ordinal search: 'second'
+  'twenty-first': reader: 'twenty-first' as 21; ordinal search: 'first'

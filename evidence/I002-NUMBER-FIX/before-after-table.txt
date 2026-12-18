@@ -1,0 +1,111 @@
+Before (old release 2b70b12) and after (changed branch) for the 104 T-068 cases. Made-up text only.
+id | group | before | after | text
+P1 | PASS | PASS | PASS | The house needs fresh air, clean water and dry bedding. There is room for {birds} birds on {land_length} by {land_width}.
+P2 | PASS | PASS | PASS | Banda linahitaji hewa safi, maji safi na matandiko makavu. Kuna nafasi ya ndege {birds}.
+P3 | PASS | PASS | PASS | The planner shows each money figure. Your budget is {budget}. These are estimates and nothing here is a sure result.
+P4 | PASS | PASS | PASS | Mpangaji anaonyesha kila kiasi cha pesa. Bajeti yako ni {budget}. Haya ni makadirio tu.
+P5 | PASS | PASS | PASS | Ask a registered vet or para-professional about the health of the birds.
+P6 | PASS | PASS | PASS | Muulize daktari wa mifugo aliyesajiliwa kuhusu afya ya ndege.
+P7 | PASS | PASS | PASS | Slots may sit side by side: {birds} and {budget} stay readable.
+P8 | PASS | PASS | PASS | Mpangilio unaonyesha {asked} na {birds} zinazosomeka.
+HE01 | HARM | REFUSED(number) | PASS | Once the chicks arrive, check the water daily.  <-- changed
+HE02 | HARM | REFUSED(number) | PASS | Once you have cleaned the drinkers, rinse them with fresh water.  <-- changed
+HE03 | HARM | REFUSED(number) | REFUSED(number) | Birds can peck one another, so give them room.
+HE04 | HARM | REFUSED(number) | PASS | Introduce new feeders one by one.  <-- changed
+HE05 | HARM | REFUSED(number) | PASS | For one thing, these figures are estimates.  <-- changed
+HE06 | HARM | REFUSED(number) | PASS | Double-check the gate latch after each visit.  <-- changed
+HE07 | HARM | REFUSED(number) | PASS | Think twice before you buy cheap feed.  <-- changed
+HE08 | HARM | REFUSED(number) | REFUSED(number) | One day you may want a bigger shed.
+HE09 | HARM | REFUSED(number) | REFUSED(number) | Keep all the tools in one place.
+HE10 | HARMO | REFUSED(ordinal) | REFUSED(ordinal) | Do not share your plan with any third party.
+HE11 | HARMO | REFUSED(ordinal) | REFUSED(ordinal) | Second-hand feeders are fine if they are clean.
+HE12 | HARMO | REFUSED(ordinal) | REFUSED(ordinal) | Ask a vet for a second opinion if you are unsure.
+HE13 | HARMO | REFUSED(ordinal) | REFUSED(ordinal) | Wait a second before you open the door, so the birds stay calm.
+HE14 | HARMO | REFUSED(ordinal) | REFUSED(ordinal) | Keep a first aid box near the house.
+HE15 | HARM | REFUSED(number) | REFUSED(number) | Prices in 2025 may differ, so ask a local supplier.
+HE16 | HARM | REFUSED(number) | REFUSED(number) | Step 1 is the space check.
+HE17 | HARMO | REFUSED(ordinal) | REFUSED(ordinal) | Do not leave the water check to the eleventh hour.
+HO01 | HARMO | REFUSED(ordinal) | REFUSED(ordinal) | At first the chicks may be quiet; this is normal.
+HO02 | HARMO | REFUSED(ordinal) | REFUSED(ordinal) | First of all, keep the house clean.
+HO03 | HARMO | REFUSED(ordinal) | REFUSED(ordinal) | First-time keepers often ask about space.
+HS01 | HARM | REFUSED(number) | PASS | Nunua vifaranga moja kwa moja kutoka kwa muuzaji.  <-- changed
+HS02 | HARM | REFUSED(number) | PASS | Leta maji moja kwa moja kwenye banda.  <-- changed
+HS03 | HARM | REFUSED(number) | PASS | Kila moja ya vyombo vya maji lisafishwe.  <-- changed
+HS04 | HARM | REFUSED(number) | PASS | Kila moja ya makadirio haya ni makadirio tu.  <-- changed
+HS05 | HARM | REFUSED(number) | REFUSED(number) | Moja ya vyombo vya maji linaweza kuvuja.
+HS06 | HARM | REFUSED(number) | REFUSED(number) | Hakuna hata moja ya vyombo hivi linalopaswa kuachwa chafu.
+HS07 | HARM | REFUSED(number) | PASS | Ndege wakiwa wengi, wanaweza kunyonyana moja moja.  <-- changed
+HS08 | HARM | REFUSED(number) | REFUSED(number) | Kuna jambo moja la kukumbuka: haya ni makadirio.
+HS09 | HARM | REFUSED(number) | PASS | Waulize majirani moja kwa moja kuhusu maji.  <-- changed
+HS10 | HARM | REFUSED(number) | PASS | Mkulima akipata ushauri moja kwa moja kutoka kwa daktari wa mifugo, ni bora.  <-- changed
+HS11 | HARM | REFUSED(number) | PASS | Kuleta chakula moja kwa moja shambani kunapunguza usumbufu.  <-- changed
+HS12 | HARMO | REFUSED(ordinal) | REFUSED(ordinal) | Kwanza, soma mpango wote.
+HS13 | HARMO | REFUSED(ordinal) | REFUSED(ordinal) | Kwanza kabisa, weka usafi.
+HS14 | HARMO | REFUSED(ordinal) | REFUSED(ordinal) | Kama ni mara yako ya kwanza kufuga, anza polepole.
+RE01 | RANK | REFUSED(ordinal) | REFUSED(ordinal) | First, clean the house before the chicks arrive.
+RE02 | RANK | REFUSED(ordinal) | REFUSED(ordinal) | Secondly, check the water points.
+RE03 | RANK | REFUSED(ordinal) | REFUSED(ordinal) | The third week is the busiest.
+RE04 | RANK | REFUSED(number) | REFUSED(number) | Plan for two rooms and about ten feeders.
+RE05 | RANK | REFUSED(number) | REFUSED(number) | Clean the drinkers twice a day.
+RE06 | RANK | REFUSED(number) | REFUSED(number) | Check the water once a day.
+RE07 | RANK | REFUSED(number) | REFUSED(number) | Keep half of the shed shaded.
+RE08 | RANK | REFUSED(number) | REFUSED(number) | Buy a dozen feeders.
+RE09 | RANK | REFUSED(number) | REFUSED(number) | Put one feeder in each corner of the house.
+RE10 | RANK | REFUSED(number) | REFUSED(number) | Birds need 20 minutes of daylight to settle.
+RE11 | RANK | REFUSED(number) | REFUSED(number) | Roadmap stage two is the comparison.
+RE12 | RANK | REFUSED(number) | REFUSED(number) | Keep a quarter of the floor bare.
+RE13 | RANK | REFUSED(ordinal) | REFUSED(ordinal) | Use the 3rd feeder from the door.
+RE14 | RANK | REFUSED(number) | REFUSED(number) | Slots joined with no gap, like {birds}{budget}, make one stray number.
+RE15 | RANK | REFUSED(ordinal) | REFUSED(ordinal) | Check the gate for the 11th time.
+RS01 | RANK | REFUSED(number) | REFUSED(number) | Panga vyumba viwili na vyombo vya chakula kumi.
+RS02 | RANK | REFUSED(number) | REFUSED(number) | Safisha vyombo mara mbili kwa siku.
+RS03 | RANK | REFUSED(ordinal) | REFUSED(ordinal) | Jambo la kwanza ni usafi.
+RS04 | RANK | REFUSED(ordinal) | REFUSED(ordinal) | Siku ya pili angalia maji.
+RS05 | RANK | REFUSED(number) | REFUSED(number) | Weka nusu ya banda kivulini.
+RS06 | RANK | REFUSED(ordinal) | REFUSED(ordinal) | Kuna vyumba vya tano na vya sita.
+RS07 | RANK | REFUSED(ordinal) | REFUSED(ordinal) | Wiki ya tatu ni ngumu zaidi.
+RS08 | RANK | REFUSED(number) | REFUSED(number) | Nunua dazeni ya vyombo vya maji.
+RS09 | RANK | REFUSED(number) | REFUSED(number) | Weka robo ya sakafu wazi.
+RS10 | RANK | REFUSED(number) | REFUSED(number) | Tumia chombo moja cha maji kwa kila ndege.
+GE01 | GAP | PASS | PASS | Buy a single feeder and watch the birds.
+GE02 | GAP | PASS | PASS | A couple of feeders are enough.
+GE03 | GAP | PASS | PASS | Keep a pair of feeders near the door.
+GE04 | GAP | PASS | PASS | Check the water a hundred times if you must.
+GE05 | GAP | PASS | PASS | A one-off cost is laid out by the planner.
+GE06 | GAP | PASS | PASS | Buy dozens of feeders.
+GE07 | GAP | PASS | PASS | Use zero chemicals near the feed.
+GE08 | GAP | PASS | PASS | Triple the number of drinkers.
+GE09 | GAP | PASS | PASS | Keep the bin quarter full.
+GS01 | GAP | PASS | PASS | Nunua chombo kimoja cha maji.
+GS02 | GAP | PASS | PASS | Panga vyombo viwili vya chakula.
+GS03 | GAP | PASS | PASS | Wafanyakazi wawili wanatosha.
+GS04 | GAP | PASS | PASS | Mfanyakazi mmoja anatosha.
+GS05 | GAP | PASS | PASS | Weka vyombo vitatu vya maji.
+GS06 | GAP | PASS | PASS | Kila mmoja anapaswa kunawa mikono.
+CE01 | CLOSE | PASS | PASS | No one should enter the house without clean boots.
+CE02 | CLOSE | PASS | PASS | Check each one of the drinkers daily.
+CE03 | CLOSE | PASS | PASS | One of the feeders may need repair.
+CE04 | CLOSE | PASS | PASS | The cheaper one is not always the better one.
+CE05 | CLOSE | PASS | PASS | Clean the drinkers at once if they are dirty.
+CE06 | CLOSE | PASS | PASS | Someone from the family should hold the gate key.
+CE07 | CLOSE | PASS | PASS | Prices can change over the years, so ask a local supplier.
+CE08 | CLOSE | PASS | PASS | Halfway through the day the shed gets hot.
+CE09 | CLOSE | PASS | PASS | Many feeders are cheap; a few are not.
+CE10 | CLOSE | PASS | PASS | Check the water daily and the feed every morning.
+CE11 | CLOSE | PASS | PASS | It takes a few seconds to check the latch.
+CE12 | CLOSE | PASS | PASS | Nobody needs more than clean boots at the door.
+CS01 | CLOSE | PASS | PASS | Safisha vyombo vya maji mara moja vikiwa vichafu.
+CS02 | CLOSE | PASS | PASS | Kagua maji mara nyingi.
+CS03 | CLOSE | PASS | PASS | Wafanyakazi wote wafanye kazi pamoja.
+CS04 | CLOSE | PASS | PASS | Safisha banda siku ya Jumapili.
+CS05 | CLOSE | PASS | PASS | Kagua mara kwa mara.
+CS06 | CLOSE | PASS | PASS | Wengi wanapendelea vyombo vya plastiki.
+CS07 | CLOSE | PASS | PASS | Mojawapo ya vyombo hivi linaweza kuvuja.
+CS08 | CLOSE | PASS | PASS | Hakuna anayepaswa kuingia bila buti safi.
+W1 | HARM | REFUSED(number) | PASS | Think twice before you buy cheap feed.  <-- changed
+W2 | HARM | REFUSED(number) | PASS | Nunua vifaranga moja kwa moja kutoka kwa muuzaji.  <-- changed
+
+Cases that changed outcome: 16: ['HE01', 'HE02', 'HE04', 'HE05', 'HE06', 'HE07', 'HS01', 'HS02', 'HS03', 'HS04', 'HS07', 'HS09', 'HS10', 'HS11', 'W1', 'W2']
+Group counts: PASS=8, HARM=24, HARMO=12, RANK=25, GAP=15, CLOSE=20
+HARM set (without W1, W2): 22 cases; refused before: 22; refused after: 8; still refused after: ['HE03', 'HE08', 'HE09', 'HE15', 'HE16', 'HS05', 'HS06', 'HS08']
+AC5 check: all conditions hold

@@ -1,14 +1,14 @@
 {
   "session": "cse_01JagcSuqZoQqiBntLRPZQbf",
   "branch": "claude/sweet-hypatia-p1ccxl",
-  "savedAt": "2026-12-19T15:46:18.101Z",
+  "savedAt": "2026-12-19T16:35:38.567Z",
   "source": "ccusage daily --json (cost = estimate at pay-per-use API prices)",
   "daily": [
     {
       "agent": "all",
-      "cacheCreationTokens": 199170,
-      "cacheReadTokens": 4344680,
-      "inputTokens": 56,
+      "cacheCreationTokens": 201921,
+      "cacheReadTokens": 4946923,
+      "inputTokens": 61,
       "metadata": {
         "agents": [
           "claude"
@@ -16,30 +16,30 @@
       },
       "modelBreakdowns": [
         {
-          "cacheCreation1hTokens": 199170,
-          "cacheCreationTokens": 199170,
-          "cacheReadTokens": 4344680,
-          "cost": 2.933760000000001,
-          "inputTokens": 56,
+          "cacheCreation1hTokens": 201921,
+          "cacheCreationTokens": 201921,
+          "cacheReadTokens": 4946923,
+          "cost": 3.097016600000001,
+          "inputTokens": 61,
           "modelName": "claude-opus-5-5",
-          "outputTokens": 23562
+          "outputTokens": 24601
         }
       ],
       "modelsUsed": [
         "claude-opus-5-5"
       ],
-      "outputTokens": 23562,
+      "outputTokens": 24601,
       "period": "2026-12-19",
-      "totalCost": 2.933760000000001,
-      "totalTokens": 4567468
+      "totalCost": 3.097016600000001,
+      "totalTokens": 5173506
     }
   ],
   "totals": {
-    "cacheCreationTokens": 199170,
-    "cacheReadTokens": 4344680,
-    "inputTokens": 56,
-    "outputTokens": 23562,
-    "totalCost": 2.933760000000001,
-    "totalTokens": 4567468
+    "cacheCreationTokens": 201921,
+    "cacheReadTokens": 4946923,
+    "inputTokens": 61,
+    "outputTokens": 24601,
+    "totalCost": 3.097016600000001,
+    "totalTokens": 5173506
   }
 }

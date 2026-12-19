@@ -18,11 +18,11 @@ Blocked-on: none
 Latest-handoff: Requester confirmed restated idea (rental app where every listing has a recent checked video/3D tour so renters decide without travelling to many viewings), Kenya first then Qatar, own project: 'I'm thinking Kenya because I'm planning, to move there eventually. And this is for me. The project is mine. It's not for someone else. Yeah.' (user-turn:2026-12-18) → next: business-analyst
 
 ## Profile
-Profile: unset
-Profile-triggers: unset
-Profile-rationale: unset
-Profile-receipt: none
-Framing-receipt: none
+Profile: sensitive
+Profile-triggers: identity,payment,customer-data,security-privacy,regulated-data,compliance
+Profile-rationale: Landlord ID checks, renter reservation fee paid in app, renter and landlord accounts, video filmed inside homes, Kenya Data Protection Act treats property details as sensitive, possible payment and estate-agent rules (SRC-008)
+Profile-receipt: komy | user-turn:2026-12-19/Yes to both
+Framing-receipt: komy | Yes to both | user-turn:2026-12-19/Yes to both
 
 ## Data handling policy
 Allowed-providers: anthropic

@@ -8,7 +8,7 @@
 5. When an entry is offered to you, a helper lists any word of it another list already holds (made-up "first dose" holds "dose").
 6. Every slot (a named gap such as the budget figure the planner fills in) carries a money mark worked out from what fills it; an unknown source counts as money. Only the budget slot is money among the real ones.
 7. Nothing a farmer sees changes: full suite 5705 passed, 0 failed, 6 skipped; all 517 scored texts give the same result as before.
-8. No real Claude reply was tested, and the lists stay made up and unchecked.
+8. No real Claude reply was tested, no real entry was filed, and the lists stay made up and unchecked. The approval check looks at a note's shape, not whether it is true: you still read each entry yourself.
 
 ## Details
 - Changed existing test lines (value of the fingerprint only, as you allowed): task026 line 225, t067 line 30, t070 lines 306 and 307.

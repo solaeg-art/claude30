@@ -1,0 +1,36 @@
+{
+  "generatedAt": "2026-12-19T16:41:19.011Z",
+  "branchesScanned": 16,
+  "daily": [
+    {
+      "date": "2026-12-19",
+      "cost": 3.9232920000000004,
+      "tokens": 8503823,
+      "input": 97,
+      "output": 29150,
+      "cacheWrite": 210896,
+      "cacheRead": 8263680,
+      "sessions": 1,
+      "models": {
+        "claude-opus-5-5": {
+          "cost": 3.9232920000000004,
+          "tokens": 8503823
+        }
+      }
+    }
+  ],
+  "sessions": [
+    {
+      "session": "cse_01JagcSuqZoQqiBntLRPZQbf",
+      "branch": "claude/sweet-hypatia-p1ccxl",
+      "firstDay": "2026-12-19",
+      "lastDay": "2026-12-19",
+      "cost": 3.9232920000000004,
+      "tokens": 8503823,
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "savedAt": "2026-12-19T16:41:16.039Z"
+    }
+  ]
+}

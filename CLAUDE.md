@@ -18,6 +18,20 @@ then `/feature` the Now slice using the approved packet.
 - Cloud sessions are temporary. After each meaningful step, commit and push
   so nothing is lost when the session ends.
 
+## Usage tracking
+
+Cloud sessions lose their usage logs when they end, so each session saves its
+own usage into `usage/sessions/` (via ccusage).
+
+- Every time you commit and push during a session, also run
+  `bash scripts/usage/save.sh` (it commits and pushes only its own file; it is
+  safe to run repeatedly). Run it once more before your final reply of a task.
+- When the owner asks to see or refresh the usage dashboard: run
+  `node scripts/usage/collect.mjs` (gathers every session's file from all
+  branches into `usage/combined.json`), then update the "Claude usage"
+  dashboard artifact with that data. Costs are estimates at pay-per-use API
+  prices, not the owner's plan bill; say so.
+
 ## Cloud setup
 
 `.claude/hooks/cloud-setup.sh` runs at session start (cloud only). It

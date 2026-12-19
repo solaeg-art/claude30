@@ -15,3 +15,6 @@
 - Choices I made where the design is silent, for the lead to check: `warmth_method` (a warming way named from a table) is marked not money; a slot filled with the farmer's own typed figure (the budget) is allowed, a single planner price or single case is refused; the ordinal list is not counted as "another list" in the overlap listing.
 - Proof files in this folder: `full-suite.log`, `scored-run.txt`, `outcomes-162f377.json` and `outcomes-head.json` (identical), `listings.txt`, `pr-description.md`. Full evidence is in kenya-poultry `docs/evidence/TASK-042-evidence.md`.
 - Nothing was committed, staged or pushed. Merge only on your words "Merge T-071".
+
+## CI (lead)
+- PR https://github.com/solaeg-art/kenya-poultry/pull/58, head 7da3760: test job success twice, 5704 passed, 7 skipped each (main before: 5550 passed, 7 skipped; the 154 extra are the new tests). Graphify neutral.

@@ -3,11 +3,11 @@
 ## Summary
 1. The two safe lists (the "allow-list" of fixed expressions like "at once", and the "safe phrases" like "no profit is guaranteed") now record, for each entry, who approved it. No entry's words changed.
 2. Three more lists now exist, all empty: time words, ordinal phrases (fixed phrases with "first", "kwanza"), and the trigger list. Nothing reads them yet.
-3. The test run now refuses (and names the file and entry): an entry with no approval note, an allow-list entry holding "first" or "kwanza", and an ordinal phrase holding a time word.
+3. The test run now refuses (and names the file and entry): an entry whose approval note is missing, not by komy, has no real date or is a placeholder, an allow-list entry holding "first" or "kwanza", and an ordinal phrase holding a time word.
 4. Each of the five files has a fingerprint (a short code computed from the file's exact bytes); changing one byte fails the tests until the pin is updated as a reviewed step.
 5. When an entry is offered to you, a helper lists any word of it another list already holds (made-up "first dose" holds "dose").
 6. Every slot (a named gap such as the budget figure the planner fills in) carries a money mark worked out from what fills it; an unknown source counts as money. Only the budget slot is money among the real ones.
-7. Nothing a farmer sees changes: full suite 5639 passed, 0 failed, 6 skipped; all 517 scored texts give the same result as before.
+7. Nothing a farmer sees changes: full suite 5705 passed, 0 failed, 6 skipped; all 517 scored texts give the same result as before.
 8. No real Claude reply was tested, and the lists stay made up and unchecked.
 
 ## Details

@@ -17,6 +17,6 @@ What changes (`apps/planner/check.py` only, plus new tests and `docs/evidence/TA
 - The fixed ordinal list only grew ("nth", "umpteenth", Swahili "laki", "mbili", "moja" after a concord).
 - Not changed: no list file or pin, no existing test line, both instruction texts, the request, `list_review.py`, `plans.py`, `apps/numreader/`.
 
-Proof (local throwaway PostgreSQL, no key, offline): 5967 passed, 0 failed, 6 skipped (T-071: 5705 passed, 6 skipped locally). Scored NFR-006: all 517 texts have the same outcome as at c737d0b (bad 158/158 and 143/143 withheld, good 0 withheld). The rules are proven with a made-up test list that lives only in tests and is never loaded by the release. No real entry was added, offered or filed.
+Proof (local throwaway PostgreSQL, no key, offline): 5970 passed, 0 failed, 6 skipped (T-071: 5705 passed, 6 skipped locally). Scored NFR-006: all 517 texts have the same outcome as at c737d0b (bad 158/158 and 143/143 withheld, good 0 withheld). The rules are proven with a made-up test list that lives only in tests and is never loaded by the release. No real entry was added, offered or filed.
 CI result to be recorded by the lead. Merge by the lead only after review, tester and CI pass.
 

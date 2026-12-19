@@ -1,11 +1,11 @@
 # Initiative brief
 
-> Author: business analyst. Gate 1 framing for I-003. Every statement traces
-> to a source in `01-stakeholders.md` (SRC-), or to a proposed question
-> (PQ-NN, listed below under "Proposed questions"; the lead assigns the Q- id
-> when it records it). Nothing here is decided by the analyst. Open items stay
-> `unknown`. No research has been done yet: every market or legal claim is
-> marked "needs research" and listed under "Research needs".
+> Author: business analyst. Gate 1 framing for I-003, updated at Gate 2 with
+> komy's recorded answers (MANIFEST.md Questions register). Every statement
+> traces to a source in `01-stakeholders.md` (SRC-), to a recorded question
+> (Q-), or to a newly proposed question (PQ-NN, listed in `02-requirements.md`
+> under "Proposed questions"; the lead assigns the Q- id when it records it).
+> Nothing here is decided by the analyst. Open items stay `unknown`.
 
 ## Requester and context
 komy, the solo owner of this personal project, holds all six capacities
@@ -15,14 +15,35 @@ policy is the project default (allowed provider anthropic; no secrets,
 credentials, personal data, payment data or confidential-marked content in
 any artifact; no compliance framework named), confirmed by komy (SRC-004).
 komy is non-technical and works from a tablet (project guidance, CLAUDE.md).
-komy chose Kenya first because they plan to move there eventually, and says
-the project is theirs, not for someone else (SRC-001). There is no existing
-system and no execution repository (greenfield, MANIFEST.md Repository).
+komy chose Kenya because they plan to move there eventually, and says the
+project is theirs, not for someone else (SRC-001). There is no existing system
+and no execution repository (greenfield, MANIFEST.md Repository).
 
-What komy already knows, by their own account: their own house-hunting
-experience (SRC-002), and names of some existing property sites and tour
-tools that a voice assistant mentioned to them (SRC-006). None of these has
-been checked.
+The sponsor recorded the profile as `sensitive`, with triggers identity,
+payment, customer data, security and privacy, regulated data and compliance,
+and confirmed the framing (SRC-011).
+
+Recorded answers that shape this initiative (SRC-009, SRC-010):
+
+- Scope: renting only, plus reserving a home with a small amount, to finish
+  the deal later after seeing the place (Q-001).
+- Renters: anyone, anywhere in Kenya (Q-002). Who the renters in Qatar are is
+  not yet asked (PQ-22).
+- Countries: plan both Kenya and Qatar, and build them as two different
+  repositories (Q-004).
+- Tours: the landlord films the tour; "we" check that the home really matches
+  the video (Q-003). A tour is about 5 minutes long (Q-003). A tour stays
+  valid until the home is rented (Q-016). Who "we" is and how the check works
+  is unknown (PQ-19).
+- Money: landlords pay to list. Renters pay a reservation fee that holds the
+  home for 3 days; it counts toward the first rent and is paid to the landlord;
+  it is refunded, except when the renter changes their mind (Q-005, Q-017).
+  Amounts are unknown (PQ-21); exact refund cases are unknown (PQ-20).
+- Accounts: renters browse without an account but need one to reserve;
+  landlords sign up with phone and ID (Q-007). Whether agents or caretakers
+  may also list is open (Q-006).
+- Features: all 16 candidate features are kept, plus measurements for each
+  area of the home (each room, hall, kitchen, living room and so on) (Q-018).
 
 ## Problem
 In the requester's confirmed words, restated by the lead and confirmed by komy
@@ -36,236 +57,152 @@ the lead (SRC-002; the requester's account, not verified fact): komy spent two
 weeks house-hunting while working 9 to 6; drove about 30 minutes, two or three
 times a day, to see places; the places did not match their online photos; komy
 wants a real tour inside the home to decide without visiting many places, and
-thinks AI could help. Where and when that search happened is unknown (PQ-08).
+thinks AI could help. Where and when that search happened is unknown (Q-008).
 
 Restated plainly: people looking for a home to rent spend a lot of time and
 travel going to see places, and many of those trips are wasted because the
-place is not what the online photos showed. komy wants renters to be able to
-trust what they see online, through a tour of the inside of the home that is
-recent and has been checked, so that they only travel to the few places worth
-seeing, or none.
+place is not what the online photos showed. Renters in Kenya and Qatar also
+face fake and copied listings and pressure to pay before seeing a home
+(SRC-007). komy wants renters to be able to trust what they see online,
+through a landlord-filmed tour that has been checked against the real home,
+and to hold a home with a small fee while they go to see it.
 
 Solution ideas recorded as candidate options for Gate 3, not requirements:
 "an app" (SRC-001), "video or 3D tour" (SRC-001), and "AI could help"
-(SRC-002; which problem AI would solve is PQ-13).
-
-Earlier wording, not the confirmed scope: komy first called the idea a "real
-estate super app" covering search, buying, renting, managing and services
-(SRC-005). The confirmed idea is renting with checked tours (SRC-001).
-Whether buying or any other service is in scope is unconfirmed (PQ-01).
+(SRC-002; which problem AI would solve is Q-013, still open).
 
 ## Current state and evidence
-- Renters in Kenya: how they find rental homes today, how many places they
-  visit, how much time and travel it takes, and how often listings do not
-  match reality are all unknown. The only account is komy's own experience
-  (SRC-002, confidence low: one person, relayed as a summary, place and date
-  unknown, PQ-08). Needs research (RN-01, RN-02).
-- komy's view that housing search in Kenya is "really a disaster" (SRC-001,
-  confidence low: opinion, not yet supported by evidence).
-- Existing services: a voice assistant named Property Finder Qatar, Qatar VR
-  Home, Matterport, Zillow, Bayut 3D tours, and WhatsApp live video viewing
-  (SRC-006, confidence low: unverified, not checked by anyone). Whether these
-  exist, operate in Kenya or Qatar, and already offer checked tours is
-  unknown. Research leads only (RN-03).
-- Rules that may apply to filming inside homes, listing rental property,
-  acting as a property agent, and handling renters' and landlords' personal
-  data in Kenya and in Qatar: unknown. Needs research (RN-04) and possibly a
-  human legal specialist (PQ-15).
-- Qatar: no current-state information at all (PQ-04, RN-05).
+- Kenya, how renters search today (SRC-007, confidence low to medium): rental
+  portals (BuyRentKenya, Property24 Kenya, Jiji, Reemio) and, heavily, social
+  media and WhatsApp groups. Some portals show pre-recorded virtual tours.
+  Checks found are about the agent or seller, not about whether the home
+  matches the video. No Kenyan platform was found offering a paid online
+  reservation, live video viewing, renter reviews or AI search.
+- Kenya, viewing fees: agents reportedly charge about KSh 1,500 to 3,000 to
+  view (SRC-007, low to medium).
+- Kenya, scams: copied listings, phantom homes and "pay a deposit to secure
+  the house" pressure are well reported (SRC-007, medium to high that fraud is
+  common; no numbers on scale). Consumer advice says never pay a booking or
+  viewing fee before seeing the home (SRC-007). This conflicts with the
+  reservation fee (RISK-001 in `02-requirements.md`).
+- Kenya, rules that may apply (SRC-008, confidence low, not legal advice): the
+  Data Protection Act 2019, which may treat property details as sensitive
+  personal data; possible registration with the data protection office; the
+  Estate Agents Act and 2025 anti-money-laundering duties; payment-provider
+  authorisation by the Central Bank of Kenya; the Consumer Protection Act on
+  misleading claims. None of this is settled; each point is a constraint or
+  risk for a Kenyan specialist to confirm (Q-015).
+- Qatar, how renters search today (SRC-007, medium for Property Finder, low
+  otherwise): Property Finder with a "Verified" badge and government-linked
+  verified companies; Qatar Living; government platforms; live viewing done
+  informally over WhatsApp; a Ministry of Interior alert on rental scams.
+- Qatar, rules on personal data, filming in homes, property brokerage,
+  payments and consumer protection: not yet researched (RN-05).
+- How many places a renter visits today, and how often listings do not match
+  the home: unknown; the only account is komy's own (SRC-002, low; Q-008,
+  RN-01).
 
 ## Brownfield baseline
 Not applicable: greenfield. MANIFEST.md records Execution-repository: none and
-Base-sha: none; there is no existing system to inspect.
+Base-sha: none; there is no existing system to inspect. komy wants Kenya and
+Qatar built as two different repositories (Q-004).
 
 ## Affected users and stakeholders
 Summary only; the full map, decision rights, glossary and source register are
 in `01-stakeholders.md`.
 
-- People looking for a home to rent in Kenya: primary users. Which people
-  (city, budget, kind of home, local or moving from abroad) is unknown
-  (PQ-02). None has been consulted.
-- People who list homes for rent (landlords, agents, property managers,
-  caretakers): who they are and whether they will take part is unknown
-  (PQ-06). None has been consulted.
-- Whoever makes and checks the tours: unknown (PQ-03, PQ-06).
-- People living in or near a home when it is filmed (current tenants,
-  neighbours): data subjects of the videos. Unassigned (PQ-14).
-- Renters and listers in Qatar: later users; timing and scope unknown (PQ-04).
+- Renters in Kenya: anyone, anywhere in Kenya (Q-002). None consulted.
+- Renters in Qatar: who they are is unknown (PQ-22). None consulted.
+- Landlords: sign up with phone and ID, pay to list, film the tour (Q-003,
+  Q-005, Q-007). Whether agents, property managers or caretakers may also list
+  is open (Q-006). None consulted.
+- Whoever does the "we check" match check: unknown (PQ-19).
+- People living in a home when it is filmed, and neighbours who may appear in
+  the street and neighbourhood clip: data subjects; what happens for occupied
+  homes is open (Q-014).
+- Past tenants who write reviews: data subjects and contributors (Q-018 item
+  9); rules unknown (PQ-26).
+- Payment providers: now affected, because money passes through the app
+  (Q-005).
+- Regulators in Kenya (data protection office, estate agents board, central
+  bank, consumer protection) and in Qatar (not researched): not consulted
+  (SRC-008, RN-05).
 - komy: sponsor and holder of every capacity (SRC-003); also, as far as is
-  known, the operator, payer and support contact (PQ-12).
-- Regulators and any legal or privacy specialist: not consulted; whether a
-  human specialist is required is PQ-15.
+  known, the operator, payer and support contact (Q-012).
 
 Decision authority: all six capacities are held by komy (SRC-003). No
 capacity is unassigned.
 
 ## Urgency
-unknown (PQ-10). komy plans to move to Kenya eventually (SRC-001); whether
-that sets a date for this project, and what waiting would cost, has not been
-asked.
+unknown (Q-010). The outcome target is dated end of 2027 (Q-009), and komy
+plans to move to Kenya eventually (SRC-001); whether a date beyond that matters,
+and what waiting would cost, is still open.
 
 ## Non-goals
-Confirmed by komy: none yet. Proposed for komy's confirmation (PQ-01, PQ-04),
-based on the gap between the earlier "super app" wording (SRC-005) and the
-confirmed idea (SRC-001):
+From komy's answer "renting only and reserve the place" (Q-001):
 
-- buying or selling homes (proposed non-goal, PQ-01);
-- managing rented property, collecting rent, or other property services
-  (proposed non-goal, PQ-01);
-- Qatar in this initiative; Qatar comes "later" (SRC-001) and may be a
-  separate initiative (proposed non-goal, PQ-04).
+- buying or selling homes;
+- managing rented property, collecting rent, or other property services. The
+  reservation fee counts toward the first rent (Q-017), but the app does not
+  collect rent.
 
-Until komy answers, these stay proposed, not confirmed.
+No longer a non-goal: Qatar is planned in this initiative and built as a
+separate repository (Q-004). Feature 16 (digital contract and move-in photos)
+is kept (Q-018), so finishing the rental agreement is in scope as far as that
+feature goes (PQ-25).
 
 ## Profile recommendation
-Recommended to the sponsor: `sensitive`. The analyst does not record the
-profile; the sponsor decides with `pex.sh profile`. Objective triggers present
-or likely, each from the confirmed idea, with the open question that settles
-it:
-
-1. Customer data (present): a rental listing service handles information
-   about renters and listers, at least contact details and home locations
-   (SRC-001; exact data is PQ-07).
-2. Material privacy risk (present): every listing has a video or 3D tour of
-   the inside of a home (SRC-001), which can show the people who live there,
-   their belongings, and the home's exact location (PQ-14).
-3. Identity (likely): a "checked" tour suggests checking who is listing a
-   home and whether they may rent it out (SRC-001; what "checked" means is
-   PQ-03; accounts are PQ-07).
-4. Contractual or compliance exposure (likely, needs research): rules on data
-   protection, filming private homes, and property agents in Kenya and later
-   Qatar (RN-04, PQ-15).
-5. Payment (unknown): whether the service takes any money, such as deposits,
-   rent, listing fees or subscriptions (PQ-05).
-
-Narrowing scope to remove a trigger is the sponsor's decision, not the
-analyst's. Note: `sensitive_workflows=enabled` in `.discovery/pex.config`, so
-a sensitive profile does not block handoff in this project.
+Recorded by the sponsor: `sensitive`, triggers identity, payment,
+customer-data, security-privacy, regulated-data, compliance (SRC-011).
+Grounds: landlord ID checks and accounts (Q-007), reservation and listing fees
+paid in the app (Q-005), videos filmed inside homes (Q-003), and Kenyan rules
+that may treat property details as sensitive personal data (SRC-008). Note:
+`sensitive_workflows=enabled` in `.discovery/pex.config`.
 
 Conflict to keep visible: the product will handle personal data, while this
 initiative's policy forbids personal data in model context and artifacts
-(SRC-004). The two do not clash at discovery time (artifacts describe kinds of
-data, never real values), but any real listing, video, or renter detail must
-not be pasted into this discovery work.
+(SRC-004). Artifacts describe kinds of data, never real values; no real
+listing, video, ID or renter detail may be pasted into this discovery work.
 
 ## GOAL-001 - Renters choose a home without travelling to see many places
 Owning-gate: 1
-Statement: People looking for a home to rent, first in Kenya, can decide which home to take from a recent, checked video or 3D tour, without travelling to see lots of places.
-Source: SRC-001
+Statement: People looking for a home to rent, first in Kenya and also in Qatar, can decide which home to take from a recent, checked tour, and hold it with a small fee while they go to see it, without travelling to see lots of places.
+Source: SRC-001, SRC-009 (Q-001, Q-004)
 
-## OUTCOME-001 - Fewer wasted trips to see rental homes
+## OUTCOME-001 - Homes reserved through the app each month
 Owning-gate: 1
 Links: GOAL-001
-Metric: Number of homes a renter physically travels to see before choosing one (analyst reading of SRC-001 "without travelling to see lots of places"; komy to confirm or replace, PQ-09)
-Baseline: unknown (PQ-09; komy's own account of two or three trips a day over two weeks, SRC-002, is one person's experience, not a baseline; RN-01)
-Target: unknown (PQ-09)
-Guardrail: unknown (PQ-11; candidate from SRC-002 for komy to confirm or reject: homes seen on a tour match the home in reality)
+Metric: Number of reservations made through the app per month (Q-009). Whether this counts Kenya only or Kenya and Qatar together is unknown (PQ-22).
+Baseline: 0 reservations a month: no service exists yet (greenfield, MANIFEST.md Repository). How many places renters travel to today is still unknown (Q-008, RN-01).
+Target: 50 reservations a month by end of 2027 (Q-009, SRC-010)
+Guardrail: A home never looks better in the tour than in reality (Q-011, SRC-010), checked through confirmed mismatch reports (BR-002, FR-022)
 
-## Proposed questions
-Ranked by how much downstream work each answer unblocks. Answer owner is komy
-for every question (holder of all six capacities, SRC-003); the capacity
-named is the one komy answers in. Resolution owner: the lead.
+## Question status
+Recorded questions (MANIFEST.md Questions register). Answer owner for each is
+komy; resolution owner is the lead.
 
-### PQ-01 - What is in and out of scope
-Class: blocking. Gate: 1. Answer owner: komy (product-owner). Due: before `pex.sh frame`.
-Question: The confirmed idea is renting with checked tours. Earlier you called it a "real estate super app". Is anything besides finding a home to rent part of this project?
-Why it matters: scope sets every requirement, the users, and the risk profile; buying, rent collection or property management each add new users, money handling and rules.
-Example answers: "Renting only"; "Renting now, buying later as a separate project"; "Renting plus paying the deposit in the app".
+| Id | State | Bears on |
+| --- | --- | --- |
+| Q-001, Q-002, Q-003, Q-004, Q-005, Q-007, Q-009, Q-011, Q-016, Q-017, Q-018 | answered | scope, users, tours, countries, money, accounts, outcome, guardrail, features |
+| Q-006 | open, blocking at Gate 2 | who may list (agents, caretakers) |
+| Q-014 | open, blocking at Gate 2 | homes filmed while occupied |
+| Q-008, Q-010, Q-012, Q-013, Q-015 | open, non-blocking | own house hunt, urgency, running budget, AI role, specialist |
 
-### PQ-02 - Who exactly the first renters are
-Class: blocking. Gate: 1. Answer owner: komy (product-owner). Due: before `pex.sh frame`.
-Question: Who is the first renter you want to help, and where in Kenya?
-Why it matters: the city, kind of home, price range and type of renter decide what a listing and a tour must show and how the outcome is measured.
-Example answers: "Working people in Nairobi renting a 1 to 2 bedroom flat"; "People moving to Kenya from abroad"; "Anyone renting anywhere in Kenya".
-
-### PQ-03 - What "checked" and "recent" mean
-Class: blocking. Gate: 1. Answer owner: komy (product-owner). Due: before `pex.sh frame`.
-Question: When you say every tour is "recent" and "checked", what must be true? Checked by whom, for what, and how old may a tour be?
-Why it matters: this is the promise that makes the app different; it sets the business rules, the cost of running the service, and the identity trigger for the profile.
-Example answers: "Filmed in the last 30 days by our own person who visited"; "Landlord films it, we confirm the address and that they own it"; "Checked that the home really matches the video".
-
-### PQ-04 - Is Qatar part of this initiative
-Class: blocking. Gate: 1. Answer owner: komy (sponsor). Due: before `pex.sh frame`.
-Question: Should Qatar be planned now as part of this project, or handled later as a separate project once Kenya works?
-Why it matters: a second country doubles the rules, languages, users and research, and changes what must be designed in from the start.
-Example answers: "Kenya only for now, Qatar a separate project later"; "Plan for both now, build Kenya first".
-
-### PQ-05 - Does the app handle money
-Class: blocking. Gate: 1. Answer owner: komy (sponsor). Due: before `pex.sh profile`.
-Question: Will money pass through the app at all, for example deposits, rent, viewing or listing fees, or subscriptions?
-Why it matters: handling payments is an objective trigger for the sensitive profile and brings its own rules and risks, including scams.
-Example answers: "No money in the app at all"; "Landlords pay to list"; "Renters pay the deposit through the app".
-
-### PQ-06 - Who lists homes and who makes the tours
-Class: blocking. Gate: 2. Answer owner: komy (product-owner). Due: before requirements freeze.
-Question: Who puts a home on the app, and who films its tour?
-Why it matters: decides the second group of users, how tours stay recent and checked, and who the service depends on.
-Example answers: "Landlords and agents list and film, we check"; "We send our own person to film every home"; "Caretakers film with their phones".
-
-### PQ-07 - What information about people the app keeps
-Class: blocking. Gate: 1. Answer owner: komy (data-owner). Due: before `pex.sh profile`.
-Question: Will renters and listers have accounts, and what information about them would the app keep (for example name, phone, ID document)?
-Why it matters: identity and customer data are profile triggers, and the data owner decides what may be collected and for how long.
-Example answers: "Renters browse without an account; landlords sign up with a phone number"; "Everyone has an account; landlords show an ID".
-
-### PQ-08 - Where and when your own house hunt happened
-Class: non-blocking. Gate: 1. Answer owner: komy (product-owner). Due: before requirements freeze.
-Question: Your two-week house hunt with the 30-minute drives: was that in Kenya, and roughly when? Do you know others who had the same experience?
-Why it matters: today it is the only evidence of the problem; it is not yet known whether it describes renting in Kenya.
-Example answers: "Nairobi, last year; two colleagues had the same"; "Doha, two years ago".
-
-### PQ-09 - How you will know it worked
-Class: blocking. Gate: 1. Answer owner: komy (sponsor). Due: before `pex.sh frame`.
-Question: What would be measurably different if this works, compared with today, and by when?
-Why it matters: an outcome needs a number to compare against and a target, or nobody can tell whether the app helped.
-Example answers: "Renters visit 2 homes or fewer before choosing, within 6 months of launch"; "100 checked listings in one area by a date"; "Something else". Today's number is unknown; research may help (RN-01).
-
-### PQ-10 - Why now
-Class: non-blocking. Gate: 1. Answer owner: komy (sponsor). Due: before `pex.sh frame`.
-Question: Is there a date that matters, for example your move to Kenya, and what would waiting cost?
-Why it matters: sets urgency and how small the first slice should be.
-Example answers: "No deadline, personal project"; "I want something working before I move".
-
-### PQ-11 - What must not get worse
-Class: blocking. Gate: 1. Answer owner: komy (risk-owner). Due: before `pex.sh frame`.
-Question: While making house-hunting easier, what must never get worse?
-Why it matters: the guardrail stops the service from causing harm while chasing its target.
-Example answers: "A home must never look better in the tour than in reality"; "No renter loses money to a fake listing"; "Nobody living in a home is filmed without agreeing".
-
-### PQ-12 - Who runs it and what it may cost
-Class: non-blocking. Gate: 2. Answer owner: komy (sponsor). Due: before requirements freeze.
-Question: Will you run and support the service yourself, and is there a monthly budget for running it and for making tours?
-Why it matters: checked tours cost time and money per home; the budget limits how many homes can be covered.
-Example answers: "Just me, up to an amount per month"; "I will hire someone in Kenya to film".
-
-### PQ-13 - What AI should help with
-Class: non-blocking. Gate: 2. Answer owner: komy (product-owner). Due: before requirements freeze.
-Question: You said AI could help. Which part of the problem should it help with?
-Why it matters: AI is a possible solution, considered at Gate 3; it needs a problem it solves first.
-Example answers: "Spot when a tour does not match the photos"; "Answer renters' questions about a home"; "Not sure yet".
-
-### PQ-14 - People who live in homes being filmed
-Class: blocking. Gate: 2. Answer owner: komy (data-owner). Due: before requirements freeze.
-Question: When a home is filmed while someone still lives there, what should happen about their agreement and their belongings or faces in the video?
-Why it matters: these people are affected but not in the room; filming inside homes is a material privacy risk.
-Example answers: "Only film empty homes"; "Current tenant must agree in writing"; "Blur faces and personal items".
-
-### PQ-15 - Human legal or privacy specialist
-Class: non-blocking. Gate: 1. Answer owner: komy (risk-owner). Due: before `pex.sh frame`.
-Question: Do you want a human legal or privacy specialist in Kenya to check the rules before launch, and if so, at which point?
-Why it matters: rules on data protection, filming in homes and property agents may apply (needs research, RN-04); an agent's research informs but never replaces a human specialist.
-Example answers: "Yes, a Kenyan lawyer before launch"; "Not now; decide after research".
+New questions proposed at Gate 2 (PQ-19 to PQ-29) are in
+`02-requirements.md` under "Proposed questions".
 
 ## Research needs
 For the lead to dispatch to the researcher if komy agrees. Untrusted until
 cited as SRC- evidence.
 
-- RN-01: how renters in Kenya search for homes today, and how many places and
-  how much travel a typical search takes (baseline for OUTCOME-001).
-- RN-02: how often rental listings in Kenya do not match the home, and how
-  common rental scams are.
-- RN-03: whether the services named in SRC-006 exist, where they operate, and
-  whether they already offer recent, checked tours in Kenya or Qatar.
-- RN-04: rules in Kenya on personal data, filming inside homes, and acting as
-  a property agent or listing platform.
-- RN-05: the same for Qatar, only if PQ-04 puts Qatar in scope.
+- RN-01: how many places and how much travel a typical rental search in Kenya
+  takes (still open; SRC-007 has no numbers).
+- RN-02: done in part by SRC-007 (scams common; no scale numbers).
+- RN-03: done by SRC-007.
+- RN-04: done at low confidence by SRC-008; primary legal texts could not be
+  opened; a Kenyan specialist should confirm (Q-015).
+- RN-05: now needed, because Qatar is in this initiative (Q-004): Qatar rules
+  on personal data, filming inside homes, property brokerage and listing
+  platforms, holding and passing on renters' money, and consumer protection.
+- RN-06: Kenyan tax treatment of listing fees and of reservation fees passed
+  to landlords (SRC-008 point f, not researched); same for Qatar.

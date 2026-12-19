@@ -3,62 +3,76 @@
 > Author: business analyst. Agents may *identify* stakeholders; they never
 > speak for them. A capacity with no confirmed human stays visibly unassigned
 > and is recorded in MANIFEST.md only through `pex.sh capacity` with a direct
-> human receipt. PQ-NN are proposed questions listed in `00-brief.md`
-> ("Proposed questions"); the lead assigns Q- ids.
+> human receipt. Q- ids are recorded questions (MANIFEST.md); PQ-NN are new
+> proposed questions listed in `02-requirements.md` ("Proposed questions").
 
 ## Stakeholder map
 | Stakeholder | Interest | Affected how | Consulted how | Represented by |
 | --- | --- | --- | --- | --- |
-| People looking for a home to rent in Kenya | unknown: not yet asked; komy's own account of the pain (SRC-002) | Primary users; would choose a home from a recent, checked tour instead of travelling to many places (SRC-001); which people, where, and at what budget is unknown (PQ-02) | not yet; no renter consulted | unassigned (komy speaks as product-owner, and from their own experience, not for renters in general) |
-| People who list homes for rent (landlords, agents, property managers, caretakers) | unknown | Would supply listings and possibly tours; their part is unknown (PQ-06); data subjects of any account or contact data (PQ-07) | not yet | unassigned |
-| Whoever films and checks the tours | unknown | Makes the tour "recent" and "checked"; who this is is unknown (PQ-03, PQ-06) | not yet | unassigned |
-| People living in a home when it is filmed (current tenants and household) | unknown | Data subjects: their home, belongings and possibly faces could appear in a tour (SRC-001; PQ-14) | not yet | unassigned |
-| Neighbours of filmed homes | unknown | May appear in outdoor footage or be affected by an exact location being shown (PQ-14) | not yet | unassigned |
-| People looking for a home to rent in Qatar, and listers there | unknown | Later users (SRC-001); in or out of this initiative is PQ-04 | not yet | unassigned |
-| komy as operator, payer and support contact | stated by komy as owner (SRC-001) | Runs the service and answers users, as far as is known; budget and staffing unknown (PQ-12) | interview (lead session) | komy |
-| Payment providers | not applicable unless money passes through the app (PQ-05) | Would carry deposits, rent or fees if in scope | not applicable | not applicable |
-| Regulators in Kenya (and Qatar if in scope) for data protection, property agents, and filming | not applicable: regulators, not consulted | May set rules the service must follow; which rules is unknown and needs research (RN-04, RN-05) | not applicable | not applicable |
-| Human legal or privacy specialist | not yet named | Would check the rules before launch if komy requires it (PQ-15) | not yet | unassigned |
-| Outside services named as research leads (SRC-006) | not applicable: possible competitors or tools, not consulted | Unverified; research leads only (RN-03) | not applicable | not applicable |
-| Building team (planner, builder, reviewer, tester agents) | receive an approved packet | Execute the Now slice later | through the execution handoff | komy as delivery-rep |
+| Renters in Kenya: anyone, anywhere in Kenya (Q-002) | unknown: not yet asked; komy's own account of the pain (SRC-002) | Primary users; browse without an account, open an account and pay a reservation fee to hold a home for 3 days (Q-007, Q-005, Q-017); data subjects of their accounts | not yet; no renter consulted | unassigned (komy speaks as product-owner, not for renters in general) |
+| Renters in Qatar | unknown | Users of the separate Qatar build (Q-004); who they are is unknown (PQ-22) | not yet | unassigned |
+| Landlords in Kenya and Qatar | unknown | Sign up with phone and ID, pay to list, film the tour, receive the reservation fee (Q-003, Q-005, Q-007, Q-017); data subjects of ID and property details, which Kenyan law may treat as sensitive (SRC-008) | not yet; no landlord consulted | unassigned |
+| Agents, property managers, caretakers | unknown | May or may not be allowed to list or film (Q-006, open) | not yet | unassigned |
+| Whoever does the "we check" match check | unknown | Confirms the home really matches the video (Q-003); who and how is unknown (PQ-19) | not yet | unassigned |
+| People living in a home when it is filmed (current tenants and household) | unknown | Data subjects: their home, belongings and possibly faces could appear in a tour or live video viewing (Q-003, Q-018 items 1 and 5); what happens is open (Q-014) | not yet | unassigned |
+| Neighbours of filmed homes | unknown | May appear in the street and neighbourhood clip (Q-018 item 6); Kenyan data protection decisions have treated filming of neighbours as personal data processing (SRC-008, low) | not yet | unassigned |
+| Past tenants who write reviews | unknown | Contributors and data subjects of past-tenant reviews (Q-018 item 9); who may review is unknown (PQ-26) | not yet | unassigned |
+| People a renter shares a shortlist with (family, friends) | unknown | Receive shared homes (Q-018 item 13) | not yet | unassigned |
+| komy as operator, payer and support contact | stated by komy as owner (SRC-001) | Runs the service, answers users and settles fee disputes, as far as is known; budget and staffing unknown (Q-012) | interview (lead session) | komy |
+| Payment providers | carry money for the app | Now affected: landlords' listing fees and renters' reservation fees pass through the app (Q-005); which provider is a Gate 3 choice | not applicable until Gate 3 | not applicable |
+| Kenyan regulators: data protection office, Estate Agents Registration Board, Central Bank of Kenya, consumer protection | not applicable: regulators, not consulted | May set rules the Kenya build must follow; points found are low confidence and unconfirmed (SRC-008) | not applicable | not applicable |
+| Qatari regulators (data protection, real estate, payments, consumer protection) | not applicable: regulators, not consulted | May set rules the Qatar build must follow; not yet researched (RN-05); SRC-007 mentions a real estate regulator's app listing licensed participants and a Ministry of Interior scam alert | not applicable | not applicable |
+| Human legal or privacy specialist (Kenya, Qatar) | not yet named | Would confirm the open legal points before launch if komy requires it (Q-015; SRC-008 lists six points) | not yet | unassigned |
+| Competing platforms (SRC-007) | not applicable: competitors, not consulted | Set renters' expectations; none found checks that a landlord's video matches the home | not applicable | not applicable |
+| Building team (planner, builder, reviewer, tester agents) | receive an approved packet | Execute slices later, in two separate repositories (Q-004) | through the execution handoff | komy as delivery-rep |
 
 ## Decision rights
 | Capacity | Decision scope | Human | Authority confirmed |
 | --- | --- | --- | --- |
-| sponsor | whether this is worth doing, priority, go/no-go, profile, Qatar timing (PQ-04), budget (PQ-12) | komy | user-turn:2026-12-18/"Yes. Both." (SRC-003) |
-| product-owner | scope (PQ-01), users (PQ-02), what "checked" means (PQ-03), requirement and slice approval, handoff authorization | komy | same receipt (SRC-003) |
-| architect | system boundaries and technology choices, including app form, tour format and any AI, at Gate 3 | komy | same receipt (SRC-003) |
-| data-owner | what data about renters, listers and people in filmed homes may be collected, kept and used (PQ-07, PQ-14) | komy | same receipt (SRC-003) |
-| risk-owner | whether remaining privacy, scam, legal and wrong-tour risks are acceptable (PQ-11, PQ-15) | komy | same receipt (SRC-003) |
+| sponsor | whether this is worth doing, priority, go/no-go, profile, fee amounts (PQ-21), Qatar differences (PQ-22), budget (Q-012) | komy | user-turn:2026-12-18/"Yes. Both." (SRC-003) |
+| product-owner | scope, users, what "checked" means and who checks (PQ-19), who may list (Q-006), features (Q-018), requirement and slice approval, handoff authorization | komy | same receipt (SRC-003) |
+| architect | system boundaries and technology choices, including tour format, payment route and any AI, at Gate 3 | komy | same receipt (SRC-003) |
+| data-owner | what data about renters, landlords, occupants, neighbours and reviewers may be collected, kept and used (Q-014, PQ-24) | komy | same receipt (SRC-003) |
+| risk-owner | whether remaining scam, privacy, payment, estate-agent and Qatar-unknown risks are acceptable (Q-015) | komy | same receipt (SRC-003) |
 | delivery-rep | whether slices are feasible to execute | komy | same receipt (SRC-003) |
 
 Data handling policy: project defaults confirmed by komy for I-003 (SRC-004):
 allowed provider anthropic; prohibited content secrets, credentials, personal
 data, payment data and confidential-marked; no compliance framework named. No
-specialist consultation is recorded; whether one is required is PQ-15.
+specialist consultation is recorded; whether one is required is Q-015.
 
 ## Glossary
 | Term | Meaning | Source |
 | --- | --- | --- |
-| Renter | A person looking for a home to rent; who exactly is PQ-02 | SRC-001 |
-| Listing | A home offered for rent in the app; what it contains beyond its tour is unknown | SRC-001 |
-| Lister | Whoever puts a listing in the app (landlord, agent, or other); unknown, PQ-06 | analyst term, to confirm (PQ-06) |
-| Tour | A video or 3D walk-through of the inside of a home; every listing has one | SRC-001 |
-| 3D tour | A tour the renter can move around in rather than only watch; exact meaning to komy unknown, form decided at Gate 3 | SRC-001 |
-| Recent | How new a tour must be; number of days unknown (PQ-03) | SRC-001 |
-| Checked | Confirmed true by someone before it is shown; by whom and for what is unknown (PQ-03) | SRC-001 |
+| Renter | A person looking for a home to rent; in Kenya anyone, anywhere (Q-002) | SRC-001, SRC-009 |
+| Landlord | The person who lists a home, films its tour and receives the reservation fee; signs up with phone and ID | SRC-010 (Q-003, Q-005, Q-007) |
+| Lister | Whoever may put a listing in the app; landlords today, others open (Q-006) | analyst term |
+| Listing | A home offered for rent in the app, with its tour, area measurements and the other details in `02-requirements.md` | SRC-001, SRC-010 (Q-018) |
+| Tour | A video of the home, about 5 minutes long, filmed by the landlord in the app | SRC-010 (Q-003, Q-018 item 1) |
+| Checked | "We" confirmed that the home really matches the video; who and how is PQ-19 | SRC-010 (Q-003) |
+| Recent | A tour counts as recent until the home is rented | SRC-010 (Q-016) |
+| Area measurements | The size of each area of the home: each room, hall, kitchen, living room and so on; how measured is PQ-23 | SRC-010 (Q-018) |
+| Listing fee | What a landlord pays to list a home; amount unknown (PQ-21) | SRC-010 (Q-005) |
+| Reservation fee | A small amount a renter pays to hold a home; counts toward the first rent and is paid to the landlord; refunded except when the renter changes their mind; amount unknown (PQ-21) | SRC-009, SRC-010 (Q-001, Q-005, Q-017) |
+| Hold | The 3 days a reserved home is kept for the renter | SRC-010 (Q-017) |
+| Mismatch | The home in reality is worse than, or different from, its tour or listing | SRC-010 (Q-011, Q-018 item 12) |
+| Verified landlord badge | A mark on listings whose landlord passed the ID check; what it requires is PQ-19 | SRC-010 (Q-018 item 2) |
 | Viewing | Travelling to see a home in person | SRC-002 |
-| Super app | komy's earlier wording for a wider service (search, buy, rent, manage, services); not the confirmed scope | SRC-005 |
+| Kenya build, Qatar build | The two separate repositories komy wants, one per country | SRC-009 (Q-004) |
 
 ## Source register
 | Source | Title | Type | Date | Confidence | Notes |
 | --- | --- | --- | --- | --- | --- |
 | SRC-001 | Requester's confirmation of the restated idea, Kenya first then Qatar, own project (MANIFEST.md transition log and Latest-handoff, user-turn:2026-12-18) | interview | 2026-12-18 | high | Direct human receipt for the idea; "really a disaster" is komy's opinion, low confidence as evidence of the problem |
-| SRC-002 | komy's account of their own house hunt, from a voice conversation, as summarized by the lead in the Gate 1 dispatch | interview | 2026-12-18 | low | One person's experience, relayed second-hand as a summary, not a receipt; place and date unknown (PQ-08); not verified |
+| SRC-002 | komy's account of their own house hunt, from a voice conversation, as summarized by the lead in the Gate 1 dispatch | interview | 2026-12-18 | low | One person's experience, relayed as a summary; place and date unknown (Q-008). Not to be confused with the withdrawn file evidence/SRC-002.md, whose content moved to SRC-008 |
 | SRC-003 | komy holds all six capacities (MANIFEST.md Capacities, user-turn:2026-12-18/"Yes. Both.") | interview | 2026-12-18 | high | Direct human receipt |
 | SRC-004 | Data handling policy confirmed (MANIFEST.md Policy-receipt, user-turn:2026-12-18/"Yes. Both.") | interview | 2026-12-18 | high | Direct human receipt |
-| SRC-005 | komy's earlier "real estate super app" framing (search, buy, rent, manage, services), as reported by the lead | interview | 2026-12-18 | medium | Superseded in scope by SRC-001; whether any part returns is PQ-01 |
-| SRC-006 | Names mentioned by a voice assistant: Property Finder Qatar, Qatar VR Home, Matterport, Zillow, Bayut 3D tours, WhatsApp live video viewing | tool-output | 2026-12-18 | low | Machine-generated, unverified; research leads only (RN-03), never evidence; possible vendor and competitor bias |
+| SRC-005 | komy's earlier "real estate super app" framing (search, buy, rent, manage, services), as reported by the lead | interview | 2026-12-18 | medium | Superseded by Q-001 (renting and reserving only) |
+| SRC-006 | Names mentioned by a voice assistant: Property Finder Qatar, Qatar VR Home, Matterport, Zillow, Bayut 3D tours, WhatsApp live video viewing | tool-output | 2026-12-18 | low | Research leads only; checked by SRC-007 ("Qatar VR Home" not found; Bayut not found in Qatar) |
+| SRC-007 | evidence/SRC-007.md: rental platforms in Kenya and Qatar, remote-decision features, listing verification, scams | web | 2026-12-19 | medium (scams are common; Property Finder Verified badge); low (feature lists, company figures) | Snippets only, pages not read in full; vendor bias noted. Records the conflict that consumer advice says never pay before viewing |
+| SRC-008 | evidence/SRC-008.md: Kenyan laws likely to apply (data protection, filming, estate agents, payments, consumer protection) | web | 2026-12-19 | low | Search snippets only; primary legal texts not opened; laws changing; not legal advice. Points are treated as constraints and risks for a specialist, not settled law |
+| SRC-009 | komy's answers of 2026-12-18 recorded in MANIFEST.md Questions: Q-001 (renting and reserving only), Q-002 (anyone, anywhere in Kenya), Q-004 (plan and build both countries, two repositories), first part of Q-005 | interview | 2026-12-18 | high | Direct human receipts in the register |
+| SRC-010 | komy's answers of 2026-12-19 recorded in MANIFEST.md Questions: Q-003, rest of Q-005, Q-007, Q-009, Q-011, Q-016, Q-017, Q-018 | interview | 2026-12-19 | high | Direct human receipts; Q-009 and Q-017 share the receipt "End of 2027, 3 days" |
+| SRC-011 | Profile `sensitive` and framing confirmed (MANIFEST.md Profile-receipt and Framing-receipt, user-turn:2026-12-19/"Yes to both") | interview | 2026-12-19 | high | Direct human receipt |
 
-No `evidence/SRC-*.md` files exist yet; these entries register lead-session
-records. The researcher writes evidence files if research is dispatched.
+`evidence/SRC-002.md` is a withdrawn, misnumbered notice and is not a source.

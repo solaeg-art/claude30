@@ -68,10 +68,10 @@ Current-handoff: none
 ## Questions
 | ID | Class | Gate | Question | Answer-owner | Resolution-owner | Due | State | Answer | Receipt |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Q-001 | blocking | 1 | PQ-01 Scope: besides finding a home to rent, is anything else (buying, rent collection, services) part of this project? | komy | lead | before frame | open | — | none |
-| Q-002 | blocking | 1 | PQ-02 Who exactly are the first renters, and where in Kenya? | komy | lead | before frame | open | — | none |
+| Q-001 | blocking | 1 | PQ-01 Scope: besides finding a home to rent, is anything else (buying, rent collection, services) part of this project? | komy | lead | before frame | answered | renting only and reserve the place  with little amount to finalize the process later after seeing the place | komy; user-turn:2026-12-18/1, renting only and reserve the place with little amount |
+| Q-002 | blocking | 1 | PQ-02 Who exactly are the first renters, and where in Kenya? | komy | lead | before frame | answered | Anyone, anywhere in Kenya | komy; user-turn:2026-12-18/2, Anyone, anywhere in Kenya |
 | Q-003 | blocking | 1 | PQ-03 What must be true for a tour to be recent and checked: checked by whom, for what, and how old may a tour be? | komy | lead | before frame | open | — | none |
-| Q-004 | blocking | 1 | PQ-04 Is Qatar planned now as part of this initiative, or later as a separate project once Kenya works? | komy | lead | before frame | open | — | none |
+| Q-004 | blocking | 1 | PQ-04 Is Qatar planned now as part of this initiative, or later as a separate project once Kenya works? | komy | lead | before frame | answered | plan both and build both 2 differnet repo. | komy; user-turn:2026-12-18/4, plan both and build both 2 differnet repo. |
 | Q-005 | blocking | 1 | PQ-05 Will any money pass through the app (deposits, rent, viewing or listing fees, subscriptions)? | komy | lead | before profile | open | — | none |
 | Q-006 | blocking | 2 | PQ-06 Who puts a home on the app, and who films its tour? | komy | lead | before requirements freeze | open | — | none |
 | Q-007 | blocking | 1 | PQ-07 Will renters and listers have accounts, and what information about them would the app keep? | komy | lead | before profile | open | — | none |

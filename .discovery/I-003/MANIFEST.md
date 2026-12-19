@@ -70,9 +70,9 @@ Current-handoff: none
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Q-001 | blocking | 1 | PQ-01 Scope: besides finding a home to rent, is anything else (buying, rent collection, services) part of this project? | komy | lead | before frame | answered | renting only and reserve the place  with little amount to finalize the process later after seeing the place | komy; user-turn:2026-12-18/1, renting only and reserve the place with little amount |
 | Q-002 | blocking | 1 | PQ-02 Who exactly are the first renters, and where in Kenya? | komy | lead | before frame | answered | Anyone, anywhere in Kenya | komy; user-turn:2026-12-18/2, Anyone, anywhere in Kenya |
-| Q-003 | blocking | 1 | PQ-03 What must be true for a tour to be recent and checked: checked by whom, for what, and how old may a tour be? | komy | lead | before frame | open | — | none |
+| Q-003 | blocking | 1 | PQ-03 What must be true for a tour to be recent and checked: checked by whom, for what, and how old may a tour be? | komy | lead | before frame | answered | Landlord films it, We check the home really matches the video. Clarified: 5 min means tour length (video about 5 minutes long). Maximum tour age not yet answered, tracked as a separate question. | komy; user-turn:2026-12-19/5 min mean tour length |
 | Q-004 | blocking | 1 | PQ-04 Is Qatar planned now as part of this initiative, or later as a separate project once Kenya works? | komy | lead | before frame | answered | plan both and build both 2 differnet repo. | komy; user-turn:2026-12-18/4, plan both and build both 2 differnet repo. |
-| Q-005 | blocking | 1 | PQ-05 Will any money pass through the app (deposits, rent, viewing or listing fees, subscriptions)? | komy | lead | before profile | open | — | none |
+| Q-005 | blocking | 1 | PQ-05 Will any money pass through the app (deposits, rent, viewing or listing fees, subscriptions)? | komy | lead | before profile | answered | listing and reserve the place for period of time to finalze the contract with the landlord. Landlords pay to list: yes. Reservation fee refunded: yes, but if the renter change mind no refund. | komy; user-turn:2026-12-19/if the renter change mind no refund |
 | Q-006 | blocking | 2 | PQ-06 Who puts a home on the app, and who films its tour? | komy | lead | before requirements freeze | open | — | none |
 | Q-007 | blocking | 1 | PQ-07 Will renters and listers have accounts, and what information about them would the app keep? | komy | lead | before profile | open | — | none |
 | Q-008 | non-blocking | 1 | PQ-08 Was the owner's own two-week house hunt in Kenya, roughly when, and did others have the same experience? | komy | lead | before requirements freeze | open | — | none |
@@ -83,6 +83,8 @@ Current-handoff: none
 | Q-013 | non-blocking | 2 | PQ-13 Which part of the problem should AI help with? | komy | lead | before requirements freeze | open | — | none |
 | Q-014 | blocking | 2 | PQ-14 When a home is filmed while someone lives there, what about their agreement and their belongings or faces in the video? | komy | lead | before requirements freeze | open | — | none |
 | Q-015 | non-blocking | 1 | PQ-15 Should a human legal or privacy specialist in Kenya check the rules before launch, and at which point? | komy | lead | before frame | open | — | none |
+| Q-016 | blocking | 2 | Q-003 follow-up: how old may a landlord's tour video be before it must be filmed again (for example 30 days, 90 days, until rented)? | komy | lead | before requirements freeze | open | — | none |
+| Q-017 | blocking | 2 | Q-005 follow-up: when the renter changes their mind, who keeps the reservation fee (landlord, the app, or split), how long is the hold, and does the fee count toward the first rent if the renter goes ahead? | komy | lead | before requirements freeze | open | — | none |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |

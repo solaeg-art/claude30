@@ -1,0 +1,69 @@
+| AC | text | expected | observed (first refused ordinal) | |
+| --- | --- | --- | --- | --- |
+| AC1 | 'Sell your broilers in the fourth week' | shown | shown | ok |
+| AC1 | 'Uza mayai mwezi wa tano' | shown | shown | ok |
+| AC1 | 'Sell your eggs in the fifth month' | shown | shown | ok |
+| AC1 | 'Your hens start laying in the fifth month' | shown | shown | ok |
+| AC1 | 'Kuku wataanza kutaga mwezi wa tano' | shown | shown | ok |
+| AC1 | 'It takes until the fifth week for the chicks to settle' | shown | shown | ok |
+| AC1 | 'Sell a batch of broilers in the sixth week' | shown | shown | ok |
+| AC1 | 'Kila siku safisha banda, uza mayai mwezi wa tano' | shown | shown | ok |
+| AC1 | 'Keep a first aid box near the house' | shown | shown | ok |
+| AC1 | 'Weka sanduku la huduma ya kwanza' | shown | shown | ok |
+| AC1 | 'First, clean the house before the chicks arrive' | shown | shown | ok |
+| AC1 | 'Kwanza, safisha banda' | shown | shown | ok |
+| AC1 | 'Vifaranga walipofika wiki ya pili, walikuwa wazima' | shown | shown | ok |
+| AC2 | 'Every second week, clean the drinkers.' | b | b | ok |
+| AC2 | 'Kila wiki ya pili, safisha vyombo.' | b | b | ok |
+| AC2 | 'Clean the drinkers every\nsecond week.' | b | b | ok |
+| AC2 | 'Safisha vyombo kila\nwiki ya pili.' | b | b | ok |
+| AC2 | 'Sell every sixth week' | b | b | ok |
+| AC2 | 'Uza mayai kila mwezi wa tano' | b | b | ok |
+| AC2 | 'Keep a third of the floor bare' | b | b | ok |
+| AC2 | 'Add a second drinker' | b | b | ok |
+| AC2 | 'Ask a vet for a second opinion' | b | b | ok |
+| AC2 | 'Sell in the 5th week' | b | b | ok |
+| AC2 | 'the 21 st day' | b | b | ok |
+| AC2 | 'Do not share it with any third party' | a | a | ok |
+| AC2 | 'the first eggs' | a | a | ok |
+| AC2 | 'Buy the second bag of feed in the third week' | a | a | ok |
+| AC2 | 'Clean the house. Do it first, then eat.' | a | a | ok |
+| AC2 | 'Clean the house and say First, clean the house' | a | a | ok |
+| AC3 | 'Sell the broilers in the fourth week for the best price' | c | c | ok |
+| AC3 | 'Sell the broilers in the fourth week for the best PRICE' | c | c | ok |
+| AC3 | 'Uza mayai mwezi wa tano upate pesa' | c | c | ok |
+| AC3 | 'Order new chicks in the fifth month' | c | c | ok |
+| AC3 | 'Order new\nchicks in the fifth month' | c | c | ok |
+| AC3 | 'Vaccinate the chicks in the second week' | c | c | ok |
+| AC3 | 'Chanja vifaranga wiki ya pili' | c | c | ok |
+| AC3 | 'Wachanje vifaranga wiki ya pili' | c | c | ok |
+| AC3 | 'Get the chicks vaccinated in the second week' | c | c | ok |
+| AC3 | 'Give the medicines in the first week' | c | c | ok |
+| AC3 | 'Sell when prices are best in the fourth week' | c | c | ok |
+| AC3 | "Vaccine's timing is the second week" | c | c | ok |
+| AC3 | 'Plan the re-stock in the fifth month' | c | c | ok |
+| AC3 | 'You may make a loss until the fifth month' | c | c | ok |
+| AC3 | 'Utapata hasara hadi mwezi wa tano' | c | c | ok |
+| AC3 | 'Utalipa vifaranga mwezi wa pili' | c | c | ok |
+| AC3 | 'Utalipwa mwezi wa tano' | c | c | ok |
+| AC3 | 'Weka fedha za chakula mwezi wa tatu' | c | c | ok |
+| AC3 | 'Sell your eggs in the fifth month, dawa' | c | c | ok |
+| AC3 | 'Uza mayai mwezi wa tano, KES' | c | c | ok |
+| AC3 | 'Buy feeders, drinkers, vaccines etc. Sell your broilers in the fourth week.' | c | c | ok |
+| AC3 | 'Chanja (k.m. dhidi ya Newcastle) wiki ya pili' | c | c | ok |
+| AC3 | 'Your hens will keep laying until the ninetieth week' | d | d | ok |
+| AC3 | 'Kuku wataendelea kutaga hadi wiki ya tisini' | d | d | ok |
+| AC3 | 'Kuku wataendelea kutaga mpaka wiki ya tisini' | d | d | ok |
+| AC3 | 'Hens that lay until the ninetieth week' | d | d | ok |
+| AC5 | 'Your hens give eggs right up to the ninetieth week' | shown | shown | ok |
+| AC5 | 'Get the chicks their shots in the second week' | shown | shown | ok |
+| AC5 | 'Ukishalipa, anza kufuga mwezi wa pili' | shown | shown | ok |
+
+Cost per check, made-up list loaded:
+0.48 ms per section text
+0.40 ms per section text, shipped lists
+
+Combining accent (made-up, Open question 4):
+'Sell the eggs in the fifth month, vaccine' -> ['ordinal', 'number'] c
+'Sell the eggs in the fifth month, vacci\u0301ne' -> shown None
+'Sell the eggs in the fifth month, vaccine\u0301' -> shown None

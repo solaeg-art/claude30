@@ -10,7 +10,7 @@ Each group answer covers every entry listed in its row; any entry komy names is 
 
 | Group | Group name | Entries covered (ids and words) | Group answer | Struck entries | komy's words | Receipt | Date | Trigger groups lacking at the time shown (time words only) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| G01 | English trigger words, health (47) | E-001 "vaccine"; E-002 "vaccines"; E-003 "vaccinate"; E-004 "vaccinates"; E-005 "vaccinated"; E-006 "vaccinating"; E-007 "vaccination"; E-008 "vaccinations"; E-009 "immunise"; E-010 "immunised"; E-011 "immunising"; E-012 "immunisation"; E-013 "immunize"; E-014 "immunized"; E-015 "immunizing"; E-016 "immunization"; E-017 "booster"; E-018 "boosters"; E-019 "medicine"; E-020 "medicines"; E-021 "medication"; E-022 "medications"; E-023 "medicate"; E-024 "medicated"; E-025 "drug"; E-026 "drugs"; E-027 "dewormer"; E-028 "dewormers"; E-029 "deworm"; E-030 "deworming"; E-031 "dewormed"; E-032 "wormer"; E-033 "antibiotic"; E-034 "antibiotics"; E-035 "tablet"; E-036 "tablets"; E-037 "dose"; E-038 "doses"; E-039 "dosing"; E-040 "dosage"; E-041 "dosages"; E-042 "injection"; E-043 "injections"; E-044 "inject"; E-045 "injected"; E-046 "treatment"; E-047 "treatments" | | | | | |  |
+| G01 | English trigger words, health (47) | E-001 "vaccine"; E-002 "vaccines"; E-003 "vaccinate"; E-004 "vaccinates"; E-005 "vaccinated"; E-006 "vaccinating"; E-007 "vaccination"; E-008 "vaccinations"; E-009 "immunise"; E-010 "immunised"; E-011 "immunising"; E-012 "immunisation"; E-013 "immunize"; E-014 "immunized"; E-015 "immunizing"; E-016 "immunization"; E-017 "booster"; E-018 "boosters"; E-019 "medicine"; E-020 "medicines"; E-021 "medication"; E-022 "medications"; E-023 "medicate"; E-024 "medicated"; E-025 "drug"; E-026 "drugs"; E-027 "dewormer"; E-028 "dewormers"; E-029 "deworm"; E-030 "deworming"; E-031 "dewormed"; E-032 "wormer"; E-033 "antibiotic"; E-034 "antibiotics"; E-035 "tablet"; E-036 "tablets"; E-037 "dose"; E-038 "doses"; E-039 "dosing"; E-040 "dosage"; E-041 "dosages"; E-042 "injection"; E-043 "injections"; E-044 "inject"; E-045 "injected"; E-046 "treatment"; E-047 "treatments" | approved all | none | "Approve all of Group 1" | user-turn:2026-12-20/Approve all of Group 1 | 2026-12-20 |  |
 | G02 | English trigger words, money (64) | E-048 "KES"; E-049 "Ksh"; E-050 "shilling"; E-051 "shillings"; E-052 "money"; E-053 "cash"; E-054 "price"; E-055 "prices"; E-056 "priced"; E-057 "pricing"; E-058 "cost"; E-059 "costs"; E-060 "costing"; E-061 "costly"; E-062 "expensive"; E-063 "cheap"; E-064 "cheaper"; E-065 "fee"; E-066 "fees"; E-067 "profit"; E-068 "profits"; E-069 "profitable"; E-070 "loss"; E-071 "losses"; E-072 "investment"; E-073 "investments"; E-074 "invest"; E-075 "invests"; E-076 "invested"; E-077 "investing"; E-078 "income"; E-079 "revenue"; E-080 "earn"; E-081 "earns"; E-082 "earned"; E-083 "earning"; E-084 "earnings"; E-085 "pay"; E-086 "pays"; E-087 "paid"; E-088 "paying"; E-089 "payment"; E-090 "payments"; E-091 "repay"; E-092 "repays"; E-093 "repaid"; E-094 "repaying"; E-095 "repayment"; E-096 "spend"; E-097 "spends"; E-098 "spending"; E-099 "afford"; E-100 "loan"; E-101 "loans"; E-102 "borrow"; E-103 "borrows"; E-104 "borrowed"; E-105 "borrowing"; E-106 "debt"; E-107 "debts"; E-108 "capital"; E-109 "savings"; E-110 "budget"; E-111 "budgets" | | | | | |  |
 | G03 | English trigger words, restocking (12) | E-112 "new chicks"; E-113 "new flock"; E-114 "new birds"; E-115 "new batch"; E-116 "next flock"; E-117 "next batch"; E-118 "replacement birds"; E-119 "replacement flock"; E-120 "restock"; E-121 "restocks"; E-122 "restocked"; E-123 "restocking" | | | | | |  |
 | G04 | English trigger words, laying-end (24) | E-124 "keep laying"; E-125 "keeps laying"; E-126 "kept laying"; E-127 "keep on laying"; E-128 "go on laying"; E-129 "goes on laying"; E-130 "continue laying"; E-131 "continues laying"; E-132 "continued laying"; E-133 "lay until"; E-134 "lays until"; E-135 "laying until"; E-136 "lay up to"; E-137 "laying up to"; E-138 "stop laying"; E-139 "stops laying"; E-140 "stopped laying"; E-141 "end of lay"; E-142 "spent hen"; E-143 "spent hens"; E-144 "cull"; E-145 "culls"; E-146 "culled"; E-147 "culling" | | | | | |  |
@@ -29,53 +29,53 @@ Each group answer covers every entry listed in its row; any entry komy names is 
 
 | Id | Group | List | Language | Group or kind | Words | Whole word or word part | Answer (`approved`, `struck` or `unanswered`) | komy's words (quoted) | Receipt | Date | Trigger groups lacking at the time shown (time words only) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| E-001 | G01 | trigger list | English | health | "vaccine" | whole word | | | | |  |
-| E-002 | G01 | trigger list | English | health | "vaccines" | whole word | | | | |  |
-| E-003 | G01 | trigger list | English | health | "vaccinate" | whole word | | | | |  |
-| E-004 | G01 | trigger list | English | health | "vaccinates" | whole word | | | | |  |
-| E-005 | G01 | trigger list | English | health | "vaccinated" | whole word | | | | |  |
-| E-006 | G01 | trigger list | English | health | "vaccinating" | whole word | | | | |  |
-| E-007 | G01 | trigger list | English | health | "vaccination" | whole word | | | | |  |
-| E-008 | G01 | trigger list | English | health | "vaccinations" | whole word | | | | |  |
-| E-009 | G01 | trigger list | English | health | "immunise" | whole word | | | | |  |
-| E-010 | G01 | trigger list | English | health | "immunised" | whole word | | | | |  |
-| E-011 | G01 | trigger list | English | health | "immunising" | whole word | | | | |  |
-| E-012 | G01 | trigger list | English | health | "immunisation" | whole word | | | | |  |
-| E-013 | G01 | trigger list | English | health | "immunize" | whole word | | | | |  |
-| E-014 | G01 | trigger list | English | health | "immunized" | whole word | | | | |  |
-| E-015 | G01 | trigger list | English | health | "immunizing" | whole word | | | | |  |
-| E-016 | G01 | trigger list | English | health | "immunization" | whole word | | | | |  |
-| E-017 | G01 | trigger list | English | health | "booster" | whole word | | | | |  |
-| E-018 | G01 | trigger list | English | health | "boosters" | whole word | | | | |  |
-| E-019 | G01 | trigger list | English | health | "medicine" | whole word | | | | |  |
-| E-020 | G01 | trigger list | English | health | "medicines" | whole word | | | | |  |
-| E-021 | G01 | trigger list | English | health | "medication" | whole word | | | | |  |
-| E-022 | G01 | trigger list | English | health | "medications" | whole word | | | | |  |
-| E-023 | G01 | trigger list | English | health | "medicate" | whole word | | | | |  |
-| E-024 | G01 | trigger list | English | health | "medicated" | whole word | | | | |  |
-| E-025 | G01 | trigger list | English | health | "drug" | whole word | | | | |  |
-| E-026 | G01 | trigger list | English | health | "drugs" | whole word | | | | |  |
-| E-027 | G01 | trigger list | English | health | "dewormer" | whole word | | | | |  |
-| E-028 | G01 | trigger list | English | health | "dewormers" | whole word | | | | |  |
-| E-029 | G01 | trigger list | English | health | "deworm" | whole word | | | | |  |
-| E-030 | G01 | trigger list | English | health | "deworming" | whole word | | | | |  |
-| E-031 | G01 | trigger list | English | health | "dewormed" | whole word | | | | |  |
-| E-032 | G01 | trigger list | English | health | "wormer" | whole word | | | | |  |
-| E-033 | G01 | trigger list | English | health | "antibiotic" | whole word | | | | |  |
-| E-034 | G01 | trigger list | English | health | "antibiotics" | whole word | | | | |  |
-| E-035 | G01 | trigger list | English | health | "tablet" | whole word | | | | |  |
-| E-036 | G01 | trigger list | English | health | "tablets" | whole word | | | | |  |
-| E-037 | G01 | trigger list | English | health | "dose" | whole word | | | | |  |
-| E-038 | G01 | trigger list | English | health | "doses" | whole word | | | | |  |
-| E-039 | G01 | trigger list | English | health | "dosing" | whole word | | | | |  |
-| E-040 | G01 | trigger list | English | health | "dosage" | whole word | | | | |  |
-| E-041 | G01 | trigger list | English | health | "dosages" | whole word | | | | |  |
-| E-042 | G01 | trigger list | English | health | "injection" | whole word | | | | |  |
-| E-043 | G01 | trigger list | English | health | "injections" | whole word | | | | |  |
-| E-044 | G01 | trigger list | English | health | "inject" | whole word | | | | |  |
-| E-045 | G01 | trigger list | English | health | "injected" | whole word | | | | |  |
-| E-046 | G01 | trigger list | English | health | "treatment" | whole word | | | | |  |
-| E-047 | G01 | trigger list | English | health | "treatments" | whole word | | | | |  |
+| E-001 | G01 | trigger list | English | health | "vaccine" | whole word | approved | "Approve all of Group 1" | user-turn:2026-12-20/Approve all of Group 1 | 2026-12-20 |  |
+| E-002 | G01 | trigger list | English | health | "vaccines" | whole word | approved | "Approve all of Group 1" | user-turn:2026-12-20/Approve all of Group 1 | 2026-12-20 |  |
+| E-003 | G01 | trigger list | English | health | "vaccinate" | whole word | approved | "Approve all of Group 1" | user-turn:2026-12-20/Approve all of Group 1 | 2026-12-20 |  |
+| E-004 | G01 | trigger list | English | health | "vaccinates" | whole word | approved | "Approve all of Group 1" | user-turn:2026-12-20/Approve all of Group 1 | 2026-12-20 |  |
+| E-005 | G01 | trigger list | English | health | "vaccinated" | whole word | approved | "Approve all of Group 1" | user-turn:2026-12-20/Approve all of Group 1 | 2026-12-20 |  |
+| E-006 | G01 | trigger list | English | health | "vaccinating" | whole word | approved | "Approve all of Group 1" | user-turn:2026-12-20/Approve all of Group 1 | 2026-12-20 |  |
+| E-007 | G01 | trigger list | English | health | "vaccination" | whole word | approved | "Approve all of Group 1" | user-turn:2026-12-20/Approve all of Group 1 | 2026-12-20 |  |
+| E-008 | G01 | trigger list | English | health | "vaccinations" | whole word | approved | "Approve all of Group 1" | user-turn:2026-12-20/Approve all of Group 1 | 2026-12-20 |  |
+| E-009 | G01 | trigger list | English | health | "immunise" | whole word | approved | "Approve all of Group 1" | user-turn:2026-12-20/Approve all of Group 1 | 2026-12-20 |  |
+| E-010 | G01 | trigger list | English | health | "immunised" | whole word | approved | "Approve all of Group 1" | user-turn:2026-12-20/Approve all of Group 1 | 2026-12-20 |  |
+| E-011 | G01 | trigger list | English | health | "immunising" | whole word | approved | "Approve all of Group 1" | user-turn:2026-12-20/Approve all of Group 1 | 2026-12-20 |  |
+| E-012 | G01 | trigger list | English | health | "immunisation" | whole word | approved | "Approve all of Group 1" | user-turn:2026-12-20/Approve all of Group 1 | 2026-12-20 |  |
+| E-013 | G01 | trigger list | English | health | "immunize" | whole word | approved | "Approve all of Group 1" | user-turn:2026-12-20/Approve all of Group 1 | 2026-12-20 |  |
+| E-014 | G01 | trigger list | English | health | "immunized" | whole word | approved | "Approve all of Group 1" | user-turn:2026-12-20/Approve all of Group 1 | 2026-12-20 |  |
+| E-015 | G01 | trigger list | English | health | "immunizing" | whole word | approved | "Approve all of Group 1" | user-turn:2026-12-20/Approve all of Group 1 | 2026-12-20 |  |
+| E-016 | G01 | trigger list | English | health | "immunization" | whole word | approved | "Approve all of Group 1" | user-turn:2026-12-20/Approve all of Group 1 | 2026-12-20 |  |
+| E-017 | G01 | trigger list | English | health | "booster" | whole word | approved | "Approve all of Group 1" | user-turn:2026-12-20/Approve all of Group 1 | 2026-12-20 |  |
+| E-018 | G01 | trigger list | English | health | "boosters" | whole word | approved | "Approve all of Group 1" | user-turn:2026-12-20/Approve all of Group 1 | 2026-12-20 |  |
+| E-019 | G01 | trigger list | English | health | "medicine" | whole word | approved | "Approve all of Group 1" | user-turn:2026-12-20/Approve all of Group 1 | 2026-12-20 |  |
+| E-020 | G01 | trigger list | English | health | "medicines" | whole word | approved | "Approve all of Group 1" | user-turn:2026-12-20/Approve all of Group 1 | 2026-12-20 |  |
+| E-021 | G01 | trigger list | English | health | "medication" | whole word | approved | "Approve all of Group 1" | user-turn:2026-12-20/Approve all of Group 1 | 2026-12-20 |  |
+| E-022 | G01 | trigger list | English | health | "medications" | whole word | approved | "Approve all of Group 1" | user-turn:2026-12-20/Approve all of Group 1 | 2026-12-20 |  |
+| E-023 | G01 | trigger list | English | health | "medicate" | whole word | approved | "Approve all of Group 1" | user-turn:2026-12-20/Approve all of Group 1 | 2026-12-20 |  |
+| E-024 | G01 | trigger list | English | health | "medicated" | whole word | approved | "Approve all of Group 1" | user-turn:2026-12-20/Approve all of Group 1 | 2026-12-20 |  |
+| E-025 | G01 | trigger list | English | health | "drug" | whole word | approved | "Approve all of Group 1" | user-turn:2026-12-20/Approve all of Group 1 | 2026-12-20 |  |
+| E-026 | G01 | trigger list | English | health | "drugs" | whole word | approved | "Approve all of Group 1" | user-turn:2026-12-20/Approve all of Group 1 | 2026-12-20 |  |
+| E-027 | G01 | trigger list | English | health | "dewormer" | whole word | approved | "Approve all of Group 1" | user-turn:2026-12-20/Approve all of Group 1 | 2026-12-20 |  |
+| E-028 | G01 | trigger list | English | health | "dewormers" | whole word | approved | "Approve all of Group 1" | user-turn:2026-12-20/Approve all of Group 1 | 2026-12-20 |  |
+| E-029 | G01 | trigger list | English | health | "deworm" | whole word | approved | "Approve all of Group 1" | user-turn:2026-12-20/Approve all of Group 1 | 2026-12-20 |  |
+| E-030 | G01 | trigger list | English | health | "deworming" | whole word | approved | "Approve all of Group 1" | user-turn:2026-12-20/Approve all of Group 1 | 2026-12-20 |  |
+| E-031 | G01 | trigger list | English | health | "dewormed" | whole word | approved | "Approve all of Group 1" | user-turn:2026-12-20/Approve all of Group 1 | 2026-12-20 |  |
+| E-032 | G01 | trigger list | English | health | "wormer" | whole word | approved | "Approve all of Group 1" | user-turn:2026-12-20/Approve all of Group 1 | 2026-12-20 |  |
+| E-033 | G01 | trigger list | English | health | "antibiotic" | whole word | approved | "Approve all of Group 1" | user-turn:2026-12-20/Approve all of Group 1 | 2026-12-20 |  |
+| E-034 | G01 | trigger list | English | health | "antibiotics" | whole word | approved | "Approve all of Group 1" | user-turn:2026-12-20/Approve all of Group 1 | 2026-12-20 |  |
+| E-035 | G01 | trigger list | English | health | "tablet" | whole word | approved | "Approve all of Group 1" | user-turn:2026-12-20/Approve all of Group 1 | 2026-12-20 |  |
+| E-036 | G01 | trigger list | English | health | "tablets" | whole word | approved | "Approve all of Group 1" | user-turn:2026-12-20/Approve all of Group 1 | 2026-12-20 |  |
+| E-037 | G01 | trigger list | English | health | "dose" | whole word | approved | "Approve all of Group 1" | user-turn:2026-12-20/Approve all of Group 1 | 2026-12-20 |  |
+| E-038 | G01 | trigger list | English | health | "doses" | whole word | approved | "Approve all of Group 1" | user-turn:2026-12-20/Approve all of Group 1 | 2026-12-20 |  |
+| E-039 | G01 | trigger list | English | health | "dosing" | whole word | approved | "Approve all of Group 1" | user-turn:2026-12-20/Approve all of Group 1 | 2026-12-20 |  |
+| E-040 | G01 | trigger list | English | health | "dosage" | whole word | approved | "Approve all of Group 1" | user-turn:2026-12-20/Approve all of Group 1 | 2026-12-20 |  |
+| E-041 | G01 | trigger list | English | health | "dosages" | whole word | approved | "Approve all of Group 1" | user-turn:2026-12-20/Approve all of Group 1 | 2026-12-20 |  |
+| E-042 | G01 | trigger list | English | health | "injection" | whole word | approved | "Approve all of Group 1" | user-turn:2026-12-20/Approve all of Group 1 | 2026-12-20 |  |
+| E-043 | G01 | trigger list | English | health | "injections" | whole word | approved | "Approve all of Group 1" | user-turn:2026-12-20/Approve all of Group 1 | 2026-12-20 |  |
+| E-044 | G01 | trigger list | English | health | "inject" | whole word | approved | "Approve all of Group 1" | user-turn:2026-12-20/Approve all of Group 1 | 2026-12-20 |  |
+| E-045 | G01 | trigger list | English | health | "injected" | whole word | approved | "Approve all of Group 1" | user-turn:2026-12-20/Approve all of Group 1 | 2026-12-20 |  |
+| E-046 | G01 | trigger list | English | health | "treatment" | whole word | approved | "Approve all of Group 1" | user-turn:2026-12-20/Approve all of Group 1 | 2026-12-20 |  |
+| E-047 | G01 | trigger list | English | health | "treatments" | whole word | approved | "Approve all of Group 1" | user-turn:2026-12-20/Approve all of Group 1 | 2026-12-20 |  |
 | E-048 | G02 | trigger list | English | money | "KES" | whole word | | | | |  |
 | E-049 | G02 | trigger list | English | money | "Ksh" | whole word | | | | |  |
 | E-050 | G02 | trigger list | English | money | "shilling" | whole word | | | | |  |

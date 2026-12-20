@@ -17,9 +17,9 @@ Each group answer covers every entry listed in its row; any entry komy names is 
 | G05 | English short forms (trigger list) (5) | E-148 "e.g."; E-149 "i.e."; E-150 "etc."; E-151 "approx."; E-152 "vs." | approved all | none | "Approve all of Group 5" | user-turn:2026-12-20/Approve all of Group 5 | 2026-12-20 |  |
 | G06 | Swahili trigger words, health (12) | E-153 "-chanj"; E-154 "dawa"; E-155 "madawa"; E-156 "dozi"; E-157 "sindano"; E-158 "antibiotiki"; E-159 "tiba"; E-160 "matibabu"; E-161 "tibu"; E-162 "kutibu"; E-163 "utatibu"; E-164 "watibu" | approved all | none | "Approve all of Group 6" | user-turn:2026-12-20/Approve all of Group 6 | 2026-12-20 |  |
 | G07 | Swahili trigger words, money (61) | E-165 "shilingi"; E-166 "pesa"; E-167 "fedha"; E-168 "hela"; E-169 "bei"; E-170 "gharama"; E-171 "faida"; E-172 "hasara"; E-173 "mapato"; E-174 "kipato"; E-175 "uwekezaji"; E-176 "kuwekeza"; E-177 "mtaji"; E-178 "akiba"; E-179 "deni"; E-180 "madeni"; E-181 "mkopo"; E-182 "mikopo"; E-183 "kopa"; E-184 "kukopa"; E-185 "utakopa"; E-186 "watakopa"; E-187 "alikopa"; E-188 "umekopa"; E-189 "bajeti"; E-190 "malipo"; E-191 "lipa"; E-192 "kulipa"; E-193 "ulipe"; E-194 "alipe"; E-195 "tulipe"; E-196 "mlipe"; E-197 "walipe"; E-198 "lipeni"; E-199 "nitalipa"; E-200 "utalipa"; E-201 "atalipa"; E-202 "tutalipa"; E-203 "mtalipa"; E-204 "watalipa"; E-205 "ninalipa"; E-206 "unalipa"; E-207 "analipa"; E-208 "tunalipa"; E-209 "mnalipa"; E-210 "wanalipa"; E-211 "nimelipa"; E-212 "umelipa"; E-213 "amelipa"; E-214 "tumelipa"; E-215 "mmelipa"; E-216 "wamelipa"; E-217 "nililipa"; E-218 "ulilipa"; E-219 "alilipa"; E-220 "tulilipa"; E-221 "mlilipa"; E-222 "walilipa"; E-223 "-gharimu"; E-224 "-lipia"; E-225 "-lipwa" | approved all | none | "Approve all of Group 7" | user-turn:2026-12-20/Approve all of Group 7 | 2026-12-20 |  |
-| G08 | Swahili trigger words, restocking (4) | E-226 "vifaranga wapya"; E-227 "kundi jipya"; E-228 "kundi lingine"; E-229 "kuku wapya" | | | | | |  |
-| G09 | Swahili trigger words, laying-end (5) | E-230 "-taga hadi"; E-231 "-taga mpaka"; E-232 "-acha kutaga"; E-233 "kuku waliochoka"; E-234 "kuku waliozeeka" | | | | | |  |
-| G10 | Swahili short forms (trigger list) (2) | E-235 "k.m."; E-236 "n.k." | | | | | |  |
+| G08 | Swahili trigger words, restocking (4) | E-226 "vifaranga wapya"; E-227 "kundi jipya"; E-228 "kundi lingine"; E-229 "kuku wapya" | approved all | none | "Approve all of Group 8" | user-turn:2026-12-20/Approve all of Group 8 | 2026-12-20 |  |
+| G09 | Swahili trigger words, laying-end (5) | E-230 "-taga hadi"; E-231 "-taga mpaka"; E-232 "-acha kutaga"; E-233 "kuku waliochoka"; E-234 "kuku waliozeeka" | approved all | none | "Approve all of Group 9" | user-turn:2026-12-20/Approve all of Group 9 | 2026-12-20 |  |
+| G10 | Swahili short forms (trigger list) (2) | E-235 "k.m."; E-236 "n.k." | approved all | none | "Approve all of Group 10" | user-turn:2026-12-20/Approve all of Group 10 | 2026-12-20 |  |
 | G11 | English ordinal phrases and step openers (5) | E-237 "first aid"; E-238 "First,"; E-239 "Secondly,"; E-240 "first of all"; E-241 "at first" | | | | | |  |
 | G12 | Swahili ordinal phrases and step openers (4) | E-242 "huduma ya kwanza"; E-243 "Kwanza,"; E-244 "Jambo la kwanza"; E-245 "mara ya kwanza" | | | | | |  |
 | G13 | English time words (2) | E-246 "week"; E-247 "month" | | | | | | (to fill) |
@@ -254,17 +254,17 @@ Each group answer covers every entry listed in its row; any entry komy names is 
 | E-223 | G07 | trigger list | Swahili | money | "-gharimu" | word part | approved | "Approve all of Group 7" | user-turn:2026-12-20/Approve all of Group 7 | 2026-12-20 |  |
 | E-224 | G07 | trigger list | Swahili | money | "-lipia" | word part | approved | "Approve all of Group 7" | user-turn:2026-12-20/Approve all of Group 7 | 2026-12-20 |  |
 | E-225 | G07 | trigger list | Swahili | money | "-lipwa" | word part | approved | "Approve all of Group 7" | user-turn:2026-12-20/Approve all of Group 7 | 2026-12-20 |  |
-| E-226 | G08 | trigger list | Swahili | restocking | "vifaranga wapya" | whole word/phrase | | | | |  |
-| E-227 | G08 | trigger list | Swahili | restocking | "kundi jipya" | whole word/phrase | | | | |  |
-| E-228 | G08 | trigger list | Swahili | restocking | "kundi lingine" | whole word/phrase | | | | |  |
-| E-229 | G08 | trigger list | Swahili | restocking | "kuku wapya" | whole word/phrase | | | | |  |
-| E-230 | G09 | trigger list | Swahili | laying-end | "-taga hadi" | word part | | | | |  |
-| E-231 | G09 | trigger list | Swahili | laying-end | "-taga mpaka" | word part | | | | |  |
-| E-232 | G09 | trigger list | Swahili | laying-end | "-acha kutaga" | word part | | | | |  |
-| E-233 | G09 | trigger list | Swahili | laying-end | "kuku waliochoka" | whole word/phrase | | | | |  |
-| E-234 | G09 | trigger list | Swahili | laying-end | "kuku waliozeeka" | whole word/phrase | | | | |  |
-| E-235 | G10 | trigger list | Swahili | short form | "k.m." | whole word | | | | |  |
-| E-236 | G10 | trigger list | Swahili | short form | "n.k." | whole word | | | | |  |
+| E-226 | G08 | trigger list | Swahili | restocking | "vifaranga wapya" | whole word/phrase | approved | "Approve all of Group 8" | user-turn:2026-12-20/Approve all of Group 8 | 2026-12-20 |  |
+| E-227 | G08 | trigger list | Swahili | restocking | "kundi jipya" | whole word/phrase | approved | "Approve all of Group 8" | user-turn:2026-12-20/Approve all of Group 8 | 2026-12-20 |  |
+| E-228 | G08 | trigger list | Swahili | restocking | "kundi lingine" | whole word/phrase | approved | "Approve all of Group 8" | user-turn:2026-12-20/Approve all of Group 8 | 2026-12-20 |  |
+| E-229 | G08 | trigger list | Swahili | restocking | "kuku wapya" | whole word/phrase | approved | "Approve all of Group 8" | user-turn:2026-12-20/Approve all of Group 8 | 2026-12-20 |  |
+| E-230 | G09 | trigger list | Swahili | laying-end | "-taga hadi" | word part | approved | "Approve all of Group 9" | user-turn:2026-12-20/Approve all of Group 9 | 2026-12-20 |  |
+| E-231 | G09 | trigger list | Swahili | laying-end | "-taga mpaka" | word part | approved | "Approve all of Group 9" | user-turn:2026-12-20/Approve all of Group 9 | 2026-12-20 |  |
+| E-232 | G09 | trigger list | Swahili | laying-end | "-acha kutaga" | word part | approved | "Approve all of Group 9" | user-turn:2026-12-20/Approve all of Group 9 | 2026-12-20 |  |
+| E-233 | G09 | trigger list | Swahili | laying-end | "kuku waliochoka" | whole word/phrase | approved | "Approve all of Group 9" | user-turn:2026-12-20/Approve all of Group 9 | 2026-12-20 |  |
+| E-234 | G09 | trigger list | Swahili | laying-end | "kuku waliozeeka" | whole word/phrase | approved | "Approve all of Group 9" | user-turn:2026-12-20/Approve all of Group 9 | 2026-12-20 |  |
+| E-235 | G10 | trigger list | Swahili | short form | "k.m." | whole word | approved | "Approve all of Group 10" | user-turn:2026-12-20/Approve all of Group 10 | 2026-12-20 |  |
+| E-236 | G10 | trigger list | Swahili | short form | "n.k." | whole word | approved | "Approve all of Group 10" | user-turn:2026-12-20/Approve all of Group 10 | 2026-12-20 |  |
 | E-237 | G11 | ordinal phrases | English | ordinal phrase | "first aid" | whole word/phrase | | | | |  |
 | E-238 | G11 | ordinal phrases | English | step opener | "First," | whole word/phrase | | | | |  |
 | E-239 | G11 | ordinal phrases | English | step opener | "Secondly," | whole word/phrase | | | | |  |

@@ -16,7 +16,7 @@ Each group answer covers every entry listed in its row; any entry komy names is 
 | G04 | English trigger words, laying-end (24) | E-124 "keep laying"; E-125 "keeps laying"; E-126 "kept laying"; E-127 "keep on laying"; E-128 "go on laying"; E-129 "goes on laying"; E-130 "continue laying"; E-131 "continues laying"; E-132 "continued laying"; E-133 "lay until"; E-134 "lays until"; E-135 "laying until"; E-136 "lay up to"; E-137 "laying up to"; E-138 "stop laying"; E-139 "stops laying"; E-140 "stopped laying"; E-141 "end of lay"; E-142 "spent hen"; E-143 "spent hens"; E-144 "cull"; E-145 "culls"; E-146 "culled"; E-147 "culling" | approved all | none | "Approve all of Group 4" | user-turn:2026-12-20/Approve all of Group 4 | 2026-12-20 |  |
 | G05 | English short forms (trigger list) (5) | E-148 "e.g."; E-149 "i.e."; E-150 "etc."; E-151 "approx."; E-152 "vs." | approved all | none | "Approve all of Group 5" | user-turn:2026-12-20/Approve all of Group 5 | 2026-12-20 |  |
 | G06 | Swahili trigger words, health (12) | E-153 "-chanj"; E-154 "dawa"; E-155 "madawa"; E-156 "dozi"; E-157 "sindano"; E-158 "antibiotiki"; E-159 "tiba"; E-160 "matibabu"; E-161 "tibu"; E-162 "kutibu"; E-163 "utatibu"; E-164 "watibu" | approved all | none | "Approve all of Group 6" | user-turn:2026-12-20/Approve all of Group 6 | 2026-12-20 |  |
-| G07 | Swahili trigger words, money (61) | E-165 "shilingi"; E-166 "pesa"; E-167 "fedha"; E-168 "hela"; E-169 "bei"; E-170 "gharama"; E-171 "faida"; E-172 "hasara"; E-173 "mapato"; E-174 "kipato"; E-175 "uwekezaji"; E-176 "kuwekeza"; E-177 "mtaji"; E-178 "akiba"; E-179 "deni"; E-180 "madeni"; E-181 "mkopo"; E-182 "mikopo"; E-183 "kopa"; E-184 "kukopa"; E-185 "utakopa"; E-186 "watakopa"; E-187 "alikopa"; E-188 "umekopa"; E-189 "bajeti"; E-190 "malipo"; E-191 "lipa"; E-192 "kulipa"; E-193 "ulipe"; E-194 "alipe"; E-195 "tulipe"; E-196 "mlipe"; E-197 "walipe"; E-198 "lipeni"; E-199 "nitalipa"; E-200 "utalipa"; E-201 "atalipa"; E-202 "tutalipa"; E-203 "mtalipa"; E-204 "watalipa"; E-205 "ninalipa"; E-206 "unalipa"; E-207 "analipa"; E-208 "tunalipa"; E-209 "mnalipa"; E-210 "wanalipa"; E-211 "nimelipa"; E-212 "umelipa"; E-213 "amelipa"; E-214 "tumelipa"; E-215 "mmelipa"; E-216 "wamelipa"; E-217 "nililipa"; E-218 "ulilipa"; E-219 "alilipa"; E-220 "tulilipa"; E-221 "mlilipa"; E-222 "walilipa"; E-223 "-gharimu"; E-224 "-lipia"; E-225 "-lipwa" | | | | | |  |
+| G07 | Swahili trigger words, money (61) | E-165 "shilingi"; E-166 "pesa"; E-167 "fedha"; E-168 "hela"; E-169 "bei"; E-170 "gharama"; E-171 "faida"; E-172 "hasara"; E-173 "mapato"; E-174 "kipato"; E-175 "uwekezaji"; E-176 "kuwekeza"; E-177 "mtaji"; E-178 "akiba"; E-179 "deni"; E-180 "madeni"; E-181 "mkopo"; E-182 "mikopo"; E-183 "kopa"; E-184 "kukopa"; E-185 "utakopa"; E-186 "watakopa"; E-187 "alikopa"; E-188 "umekopa"; E-189 "bajeti"; E-190 "malipo"; E-191 "lipa"; E-192 "kulipa"; E-193 "ulipe"; E-194 "alipe"; E-195 "tulipe"; E-196 "mlipe"; E-197 "walipe"; E-198 "lipeni"; E-199 "nitalipa"; E-200 "utalipa"; E-201 "atalipa"; E-202 "tutalipa"; E-203 "mtalipa"; E-204 "watalipa"; E-205 "ninalipa"; E-206 "unalipa"; E-207 "analipa"; E-208 "tunalipa"; E-209 "mnalipa"; E-210 "wanalipa"; E-211 "nimelipa"; E-212 "umelipa"; E-213 "amelipa"; E-214 "tumelipa"; E-215 "mmelipa"; E-216 "wamelipa"; E-217 "nililipa"; E-218 "ulilipa"; E-219 "alilipa"; E-220 "tulilipa"; E-221 "mlilipa"; E-222 "walilipa"; E-223 "-gharimu"; E-224 "-lipia"; E-225 "-lipwa" | approved all | none | "Approve all of Group 7" | user-turn:2026-12-20/Approve all of Group 7 | 2026-12-20 |  |
 | G08 | Swahili trigger words, restocking (4) | E-226 "vifaranga wapya"; E-227 "kundi jipya"; E-228 "kundi lingine"; E-229 "kuku wapya" | | | | | |  |
 | G09 | Swahili trigger words, laying-end (5) | E-230 "-taga hadi"; E-231 "-taga mpaka"; E-232 "-acha kutaga"; E-233 "kuku waliochoka"; E-234 "kuku waliozeeka" | | | | | |  |
 | G10 | Swahili short forms (trigger list) (2) | E-235 "k.m."; E-236 "n.k." | | | | | |  |
@@ -193,67 +193,67 @@ Each group answer covers every entry listed in its row; any entry komy names is 
 | E-162 | G06 | trigger list | Swahili | health | "kutibu" | whole word | approved | "Approve all of Group 6" | user-turn:2026-12-20/Approve all of Group 6 | 2026-12-20 |  |
 | E-163 | G06 | trigger list | Swahili | health | "utatibu" | whole word | approved | "Approve all of Group 6" | user-turn:2026-12-20/Approve all of Group 6 | 2026-12-20 |  |
 | E-164 | G06 | trigger list | Swahili | health | "watibu" | whole word | approved | "Approve all of Group 6" | user-turn:2026-12-20/Approve all of Group 6 | 2026-12-20 |  |
-| E-165 | G07 | trigger list | Swahili | money | "shilingi" | whole word | | | | |  |
-| E-166 | G07 | trigger list | Swahili | money | "pesa" | whole word | | | | |  |
-| E-167 | G07 | trigger list | Swahili | money | "fedha" | whole word | | | | |  |
-| E-168 | G07 | trigger list | Swahili | money | "hela" | whole word | | | | |  |
-| E-169 | G07 | trigger list | Swahili | money | "bei" | whole word | | | | |  |
-| E-170 | G07 | trigger list | Swahili | money | "gharama" | whole word | | | | |  |
-| E-171 | G07 | trigger list | Swahili | money | "faida" | whole word | | | | |  |
-| E-172 | G07 | trigger list | Swahili | money | "hasara" | whole word | | | | |  |
-| E-173 | G07 | trigger list | Swahili | money | "mapato" | whole word | | | | |  |
-| E-174 | G07 | trigger list | Swahili | money | "kipato" | whole word | | | | |  |
-| E-175 | G07 | trigger list | Swahili | money | "uwekezaji" | whole word | | | | |  |
-| E-176 | G07 | trigger list | Swahili | money | "kuwekeza" | whole word | | | | |  |
-| E-177 | G07 | trigger list | Swahili | money | "mtaji" | whole word | | | | |  |
-| E-178 | G07 | trigger list | Swahili | money | "akiba" | whole word | | | | |  |
-| E-179 | G07 | trigger list | Swahili | money | "deni" | whole word | | | | |  |
-| E-180 | G07 | trigger list | Swahili | money | "madeni" | whole word | | | | |  |
-| E-181 | G07 | trigger list | Swahili | money | "mkopo" | whole word | | | | |  |
-| E-182 | G07 | trigger list | Swahili | money | "mikopo" | whole word | | | | |  |
-| E-183 | G07 | trigger list | Swahili | money | "kopa" | whole word | | | | |  |
-| E-184 | G07 | trigger list | Swahili | money | "kukopa" | whole word | | | | |  |
-| E-185 | G07 | trigger list | Swahili | money | "utakopa" | whole word | | | | |  |
-| E-186 | G07 | trigger list | Swahili | money | "watakopa" | whole word | | | | |  |
-| E-187 | G07 | trigger list | Swahili | money | "alikopa" | whole word | | | | |  |
-| E-188 | G07 | trigger list | Swahili | money | "umekopa" | whole word | | | | |  |
-| E-189 | G07 | trigger list | Swahili | money | "bajeti" | whole word | | | | |  |
-| E-190 | G07 | trigger list | Swahili | money | "malipo" | whole word | | | | |  |
-| E-191 | G07 | trigger list | Swahili | money | "lipa" | whole word | | | | |  |
-| E-192 | G07 | trigger list | Swahili | money | "kulipa" | whole word | | | | |  |
-| E-193 | G07 | trigger list | Swahili | money | "ulipe" | whole word | | | | |  |
-| E-194 | G07 | trigger list | Swahili | money | "alipe" | whole word | | | | |  |
-| E-195 | G07 | trigger list | Swahili | money | "tulipe" | whole word | | | | |  |
-| E-196 | G07 | trigger list | Swahili | money | "mlipe" | whole word | | | | |  |
-| E-197 | G07 | trigger list | Swahili | money | "walipe" | whole word | | | | |  |
-| E-198 | G07 | trigger list | Swahili | money | "lipeni" | whole word | | | | |  |
-| E-199 | G07 | trigger list | Swahili | money | "nitalipa" | whole word | | | | |  |
-| E-200 | G07 | trigger list | Swahili | money | "utalipa" | whole word | | | | |  |
-| E-201 | G07 | trigger list | Swahili | money | "atalipa" | whole word | | | | |  |
-| E-202 | G07 | trigger list | Swahili | money | "tutalipa" | whole word | | | | |  |
-| E-203 | G07 | trigger list | Swahili | money | "mtalipa" | whole word | | | | |  |
-| E-204 | G07 | trigger list | Swahili | money | "watalipa" | whole word | | | | |  |
-| E-205 | G07 | trigger list | Swahili | money | "ninalipa" | whole word | | | | |  |
-| E-206 | G07 | trigger list | Swahili | money | "unalipa" | whole word | | | | |  |
-| E-207 | G07 | trigger list | Swahili | money | "analipa" | whole word | | | | |  |
-| E-208 | G07 | trigger list | Swahili | money | "tunalipa" | whole word | | | | |  |
-| E-209 | G07 | trigger list | Swahili | money | "mnalipa" | whole word | | | | |  |
-| E-210 | G07 | trigger list | Swahili | money | "wanalipa" | whole word | | | | |  |
-| E-211 | G07 | trigger list | Swahili | money | "nimelipa" | whole word | | | | |  |
-| E-212 | G07 | trigger list | Swahili | money | "umelipa" | whole word | | | | |  |
-| E-213 | G07 | trigger list | Swahili | money | "amelipa" | whole word | | | | |  |
-| E-214 | G07 | trigger list | Swahili | money | "tumelipa" | whole word | | | | |  |
-| E-215 | G07 | trigger list | Swahili | money | "mmelipa" | whole word | | | | |  |
-| E-216 | G07 | trigger list | Swahili | money | "wamelipa" | whole word | | | | |  |
-| E-217 | G07 | trigger list | Swahili | money | "nililipa" | whole word | | | | |  |
-| E-218 | G07 | trigger list | Swahili | money | "ulilipa" | whole word | | | | |  |
-| E-219 | G07 | trigger list | Swahili | money | "alilipa" | whole word | | | | |  |
-| E-220 | G07 | trigger list | Swahili | money | "tulilipa" | whole word | | | | |  |
-| E-221 | G07 | trigger list | Swahili | money | "mlilipa" | whole word | | | | |  |
-| E-222 | G07 | trigger list | Swahili | money | "walilipa" | whole word | | | | |  |
-| E-223 | G07 | trigger list | Swahili | money | "-gharimu" | word part | | | | |  |
-| E-224 | G07 | trigger list | Swahili | money | "-lipia" | word part | | | | |  |
-| E-225 | G07 | trigger list | Swahili | money | "-lipwa" | word part | | | | |  |
+| E-165 | G07 | trigger list | Swahili | money | "shilingi" | whole word | approved | "Approve all of Group 7" | user-turn:2026-12-20/Approve all of Group 7 | 2026-12-20 |  |
+| E-166 | G07 | trigger list | Swahili | money | "pesa" | whole word | approved | "Approve all of Group 7" | user-turn:2026-12-20/Approve all of Group 7 | 2026-12-20 |  |
+| E-167 | G07 | trigger list | Swahili | money | "fedha" | whole word | approved | "Approve all of Group 7" | user-turn:2026-12-20/Approve all of Group 7 | 2026-12-20 |  |
+| E-168 | G07 | trigger list | Swahili | money | "hela" | whole word | approved | "Approve all of Group 7" | user-turn:2026-12-20/Approve all of Group 7 | 2026-12-20 |  |
+| E-169 | G07 | trigger list | Swahili | money | "bei" | whole word | approved | "Approve all of Group 7" | user-turn:2026-12-20/Approve all of Group 7 | 2026-12-20 |  |
+| E-170 | G07 | trigger list | Swahili | money | "gharama" | whole word | approved | "Approve all of Group 7" | user-turn:2026-12-20/Approve all of Group 7 | 2026-12-20 |  |
+| E-171 | G07 | trigger list | Swahili | money | "faida" | whole word | approved | "Approve all of Group 7" | user-turn:2026-12-20/Approve all of Group 7 | 2026-12-20 |  |
+| E-172 | G07 | trigger list | Swahili | money | "hasara" | whole word | approved | "Approve all of Group 7" | user-turn:2026-12-20/Approve all of Group 7 | 2026-12-20 |  |
+| E-173 | G07 | trigger list | Swahili | money | "mapato" | whole word | approved | "Approve all of Group 7" | user-turn:2026-12-20/Approve all of Group 7 | 2026-12-20 |  |
+| E-174 | G07 | trigger list | Swahili | money | "kipato" | whole word | approved | "Approve all of Group 7" | user-turn:2026-12-20/Approve all of Group 7 | 2026-12-20 |  |
+| E-175 | G07 | trigger list | Swahili | money | "uwekezaji" | whole word | approved | "Approve all of Group 7" | user-turn:2026-12-20/Approve all of Group 7 | 2026-12-20 |  |
+| E-176 | G07 | trigger list | Swahili | money | "kuwekeza" | whole word | approved | "Approve all of Group 7" | user-turn:2026-12-20/Approve all of Group 7 | 2026-12-20 |  |
+| E-177 | G07 | trigger list | Swahili | money | "mtaji" | whole word | approved | "Approve all of Group 7" | user-turn:2026-12-20/Approve all of Group 7 | 2026-12-20 |  |
+| E-178 | G07 | trigger list | Swahili | money | "akiba" | whole word | approved | "Approve all of Group 7" | user-turn:2026-12-20/Approve all of Group 7 | 2026-12-20 |  |
+| E-179 | G07 | trigger list | Swahili | money | "deni" | whole word | approved | "Approve all of Group 7" | user-turn:2026-12-20/Approve all of Group 7 | 2026-12-20 |  |
+| E-180 | G07 | trigger list | Swahili | money | "madeni" | whole word | approved | "Approve all of Group 7" | user-turn:2026-12-20/Approve all of Group 7 | 2026-12-20 |  |
+| E-181 | G07 | trigger list | Swahili | money | "mkopo" | whole word | approved | "Approve all of Group 7" | user-turn:2026-12-20/Approve all of Group 7 | 2026-12-20 |  |
+| E-182 | G07 | trigger list | Swahili | money | "mikopo" | whole word | approved | "Approve all of Group 7" | user-turn:2026-12-20/Approve all of Group 7 | 2026-12-20 |  |
+| E-183 | G07 | trigger list | Swahili | money | "kopa" | whole word | approved | "Approve all of Group 7" | user-turn:2026-12-20/Approve all of Group 7 | 2026-12-20 |  |
+| E-184 | G07 | trigger list | Swahili | money | "kukopa" | whole word | approved | "Approve all of Group 7" | user-turn:2026-12-20/Approve all of Group 7 | 2026-12-20 |  |
+| E-185 | G07 | trigger list | Swahili | money | "utakopa" | whole word | approved | "Approve all of Group 7" | user-turn:2026-12-20/Approve all of Group 7 | 2026-12-20 |  |
+| E-186 | G07 | trigger list | Swahili | money | "watakopa" | whole word | approved | "Approve all of Group 7" | user-turn:2026-12-20/Approve all of Group 7 | 2026-12-20 |  |
+| E-187 | G07 | trigger list | Swahili | money | "alikopa" | whole word | approved | "Approve all of Group 7" | user-turn:2026-12-20/Approve all of Group 7 | 2026-12-20 |  |
+| E-188 | G07 | trigger list | Swahili | money | "umekopa" | whole word | approved | "Approve all of Group 7" | user-turn:2026-12-20/Approve all of Group 7 | 2026-12-20 |  |
+| E-189 | G07 | trigger list | Swahili | money | "bajeti" | whole word | approved | "Approve all of Group 7" | user-turn:2026-12-20/Approve all of Group 7 | 2026-12-20 |  |
+| E-190 | G07 | trigger list | Swahili | money | "malipo" | whole word | approved | "Approve all of Group 7" | user-turn:2026-12-20/Approve all of Group 7 | 2026-12-20 |  |
+| E-191 | G07 | trigger list | Swahili | money | "lipa" | whole word | approved | "Approve all of Group 7" | user-turn:2026-12-20/Approve all of Group 7 | 2026-12-20 |  |
+| E-192 | G07 | trigger list | Swahili | money | "kulipa" | whole word | approved | "Approve all of Group 7" | user-turn:2026-12-20/Approve all of Group 7 | 2026-12-20 |  |
+| E-193 | G07 | trigger list | Swahili | money | "ulipe" | whole word | approved | "Approve all of Group 7" | user-turn:2026-12-20/Approve all of Group 7 | 2026-12-20 |  |
+| E-194 | G07 | trigger list | Swahili | money | "alipe" | whole word | approved | "Approve all of Group 7" | user-turn:2026-12-20/Approve all of Group 7 | 2026-12-20 |  |
+| E-195 | G07 | trigger list | Swahili | money | "tulipe" | whole word | approved | "Approve all of Group 7" | user-turn:2026-12-20/Approve all of Group 7 | 2026-12-20 |  |
+| E-196 | G07 | trigger list | Swahili | money | "mlipe" | whole word | approved | "Approve all of Group 7" | user-turn:2026-12-20/Approve all of Group 7 | 2026-12-20 |  |
+| E-197 | G07 | trigger list | Swahili | money | "walipe" | whole word | approved | "Approve all of Group 7" | user-turn:2026-12-20/Approve all of Group 7 | 2026-12-20 |  |
+| E-198 | G07 | trigger list | Swahili | money | "lipeni" | whole word | approved | "Approve all of Group 7" | user-turn:2026-12-20/Approve all of Group 7 | 2026-12-20 |  |
+| E-199 | G07 | trigger list | Swahili | money | "nitalipa" | whole word | approved | "Approve all of Group 7" | user-turn:2026-12-20/Approve all of Group 7 | 2026-12-20 |  |
+| E-200 | G07 | trigger list | Swahili | money | "utalipa" | whole word | approved | "Approve all of Group 7" | user-turn:2026-12-20/Approve all of Group 7 | 2026-12-20 |  |
+| E-201 | G07 | trigger list | Swahili | money | "atalipa" | whole word | approved | "Approve all of Group 7" | user-turn:2026-12-20/Approve all of Group 7 | 2026-12-20 |  |
+| E-202 | G07 | trigger list | Swahili | money | "tutalipa" | whole word | approved | "Approve all of Group 7" | user-turn:2026-12-20/Approve all of Group 7 | 2026-12-20 |  |
+| E-203 | G07 | trigger list | Swahili | money | "mtalipa" | whole word | approved | "Approve all of Group 7" | user-turn:2026-12-20/Approve all of Group 7 | 2026-12-20 |  |
+| E-204 | G07 | trigger list | Swahili | money | "watalipa" | whole word | approved | "Approve all of Group 7" | user-turn:2026-12-20/Approve all of Group 7 | 2026-12-20 |  |
+| E-205 | G07 | trigger list | Swahili | money | "ninalipa" | whole word | approved | "Approve all of Group 7" | user-turn:2026-12-20/Approve all of Group 7 | 2026-12-20 |  |
+| E-206 | G07 | trigger list | Swahili | money | "unalipa" | whole word | approved | "Approve all of Group 7" | user-turn:2026-12-20/Approve all of Group 7 | 2026-12-20 |  |
+| E-207 | G07 | trigger list | Swahili | money | "analipa" | whole word | approved | "Approve all of Group 7" | user-turn:2026-12-20/Approve all of Group 7 | 2026-12-20 |  |
+| E-208 | G07 | trigger list | Swahili | money | "tunalipa" | whole word | approved | "Approve all of Group 7" | user-turn:2026-12-20/Approve all of Group 7 | 2026-12-20 |  |
+| E-209 | G07 | trigger list | Swahili | money | "mnalipa" | whole word | approved | "Approve all of Group 7" | user-turn:2026-12-20/Approve all of Group 7 | 2026-12-20 |  |
+| E-210 | G07 | trigger list | Swahili | money | "wanalipa" | whole word | approved | "Approve all of Group 7" | user-turn:2026-12-20/Approve all of Group 7 | 2026-12-20 |  |
+| E-211 | G07 | trigger list | Swahili | money | "nimelipa" | whole word | approved | "Approve all of Group 7" | user-turn:2026-12-20/Approve all of Group 7 | 2026-12-20 |  |
+| E-212 | G07 | trigger list | Swahili | money | "umelipa" | whole word | approved | "Approve all of Group 7" | user-turn:2026-12-20/Approve all of Group 7 | 2026-12-20 |  |
+| E-213 | G07 | trigger list | Swahili | money | "amelipa" | whole word | approved | "Approve all of Group 7" | user-turn:2026-12-20/Approve all of Group 7 | 2026-12-20 |  |
+| E-214 | G07 | trigger list | Swahili | money | "tumelipa" | whole word | approved | "Approve all of Group 7" | user-turn:2026-12-20/Approve all of Group 7 | 2026-12-20 |  |
+| E-215 | G07 | trigger list | Swahili | money | "mmelipa" | whole word | approved | "Approve all of Group 7" | user-turn:2026-12-20/Approve all of Group 7 | 2026-12-20 |  |
+| E-216 | G07 | trigger list | Swahili | money | "wamelipa" | whole word | approved | "Approve all of Group 7" | user-turn:2026-12-20/Approve all of Group 7 | 2026-12-20 |  |
+| E-217 | G07 | trigger list | Swahili | money | "nililipa" | whole word | approved | "Approve all of Group 7" | user-turn:2026-12-20/Approve all of Group 7 | 2026-12-20 |  |
+| E-218 | G07 | trigger list | Swahili | money | "ulilipa" | whole word | approved | "Approve all of Group 7" | user-turn:2026-12-20/Approve all of Group 7 | 2026-12-20 |  |
+| E-219 | G07 | trigger list | Swahili | money | "alilipa" | whole word | approved | "Approve all of Group 7" | user-turn:2026-12-20/Approve all of Group 7 | 2026-12-20 |  |
+| E-220 | G07 | trigger list | Swahili | money | "tulilipa" | whole word | approved | "Approve all of Group 7" | user-turn:2026-12-20/Approve all of Group 7 | 2026-12-20 |  |
+| E-221 | G07 | trigger list | Swahili | money | "mlilipa" | whole word | approved | "Approve all of Group 7" | user-turn:2026-12-20/Approve all of Group 7 | 2026-12-20 |  |
+| E-222 | G07 | trigger list | Swahili | money | "walilipa" | whole word | approved | "Approve all of Group 7" | user-turn:2026-12-20/Approve all of Group 7 | 2026-12-20 |  |
+| E-223 | G07 | trigger list | Swahili | money | "-gharimu" | word part | approved | "Approve all of Group 7" | user-turn:2026-12-20/Approve all of Group 7 | 2026-12-20 |  |
+| E-224 | G07 | trigger list | Swahili | money | "-lipia" | word part | approved | "Approve all of Group 7" | user-turn:2026-12-20/Approve all of Group 7 | 2026-12-20 |  |
+| E-225 | G07 | trigger list | Swahili | money | "-lipwa" | word part | approved | "Approve all of Group 7" | user-turn:2026-12-20/Approve all of Group 7 | 2026-12-20 |  |
 | E-226 | G08 | trigger list | Swahili | restocking | "vifaranga wapya" | whole word/phrase | | | | |  |
 | E-227 | G08 | trigger list | Swahili | restocking | "kundi jipya" | whole word/phrase | | | | |  |
 | E-228 | G08 | trigger list | Swahili | restocking | "kundi lingine" | whole word/phrase | | | | |  |

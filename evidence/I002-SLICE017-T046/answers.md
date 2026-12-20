@@ -22,8 +22,8 @@ Each group answer covers every entry listed in its row; any entry komy names is 
 | G10 | Swahili short forms (trigger list) (2) | E-235 "k.m."; E-236 "n.k." | approved all | none | "Approve all of Group 10" | user-turn:2026-12-20/Approve all of Group 10 | 2026-12-20 |  |
 | G11 | English ordinal phrases and step openers (5) | E-237 "first aid"; E-238 "First,"; E-239 "Secondly,"; E-240 "first of all"; E-241 "at first" | approved all | none | "Approve all of Group 11" | user-turn:2026-12-20/Approve all of Group 11 | 2026-12-20 |  |
 | G12 | Swahili ordinal phrases and step openers (4) | E-242 "huduma ya kwanza"; E-243 "Kwanza,"; E-244 "Jambo la kwanza"; E-245 "mara ya kwanza" | approved all | none | "Approve all of Group 12" | user-turn:2026-12-20/Approve all of Group 12 | 2026-12-20 |  |
-| G13 | English time words (2) | E-246 "week"; E-247 "month" | | | | | | (to fill) |
-| G14 | Swahili time words (2) | E-248 "wiki"; E-249 "mwezi" | | | | | | (to fill) |
+| G13 | English time words (2) | E-246 "week"; E-247 "month" | approved all | none | "Approve all of Group 13" | user-turn:2026-12-20/Approve all of Group 13 | 2026-12-20 | none: all four groups of this language approved by komy (G01-G04 or G06-G09, 2026-12-20), not yet filed |
+| G14 | Swahili time words (2) | E-248 "wiki"; E-249 "mwezi" | approved all | none | "Approve all of Group 14" | user-turn:2026-12-20/Approve all of Group 14 | 2026-12-20 | none: all four groups of this language approved by komy (G01-G04 or G06-G09, 2026-12-20), not yet filed |
 
 ## Part 2. One row per entry (copied from the offer; answer, words, receipt and date left blank)
 
@@ -274,10 +274,10 @@ Each group answer covers every entry listed in its row; any entry komy names is 
 | E-243 | G12 | ordinal phrases | Swahili | step opener | "Kwanza," | whole word/phrase | approved | "Approve all of Group 12" | user-turn:2026-12-20/Approve all of Group 12 | 2026-12-20 |  |
 | E-244 | G12 | ordinal phrases | Swahili | step opener | "Jambo la kwanza" | whole word/phrase | approved | "Approve all of Group 12" | user-turn:2026-12-20/Approve all of Group 12 | 2026-12-20 |  |
 | E-245 | G12 | ordinal phrases | Swahili | ordinal phrase | "mara ya kwanza" | whole word/phrase | approved | "Approve all of Group 12" | user-turn:2026-12-20/Approve all of Group 12 | 2026-12-20 |  |
-| E-246 | G13 | time words | English | time word | "week" | whole word | | | | | (to fill) |
-| E-247 | G13 | time words | English | time word | "month" | whole word | | | | | (to fill) |
-| E-248 | G14 | time words | Swahili | time word | "wiki" | whole word | | | | | (to fill) |
-| E-249 | G14 | time words | Swahili | time word | "mwezi" | whole word | | | | | (to fill) |
+| E-246 | G13 | time words | English | time word | "week" | whole word | approved | "Approve all of Group 13" | user-turn:2026-12-20/Approve all of Group 13 | 2026-12-20 | none: all four groups of this language approved by komy (G01-G04 or G06-G09, 2026-12-20), not yet filed |
+| E-247 | G13 | time words | English | time word | "month" | whole word | approved | "Approve all of Group 13" | user-turn:2026-12-20/Approve all of Group 13 | 2026-12-20 | none: all four groups of this language approved by komy (G01-G04 or G06-G09, 2026-12-20), not yet filed |
+| E-248 | G14 | time words | Swahili | time word | "wiki" | whole word | approved | "Approve all of Group 14" | user-turn:2026-12-20/Approve all of Group 14 | 2026-12-20 | none: all four groups of this language approved by komy (G01-G04 or G06-G09, 2026-12-20), not yet filed |
+| E-249 | G14 | time words | Swahili | time word | "mwezi" | whole word | approved | "Approve all of Group 14" | user-turn:2026-12-20/Approve all of Group 14 | 2026-12-20 | none: all four groups of this language approved by komy (G01-G04 or G06-G09, 2026-12-20), not yet filed |
 
 ## Part 3. Separate rows (carried questions, accent record, allowances)
 

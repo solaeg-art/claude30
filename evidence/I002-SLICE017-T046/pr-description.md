@@ -1,6 +1,6 @@
 # TASK-046 (T-075): file the entries komy approved in the first reviewed lists
 
-Files the 249 entries komy approved by group (answers recorded 2026-12-20, none struck) into `time_words.json` (4), `ordinal_phrases.json` (9) and `trigger_list.json` (236), each with his words and receipt as the approval reference. `allow_list.json` and `safe_phrases.json` are unchanged.
+Files the 249 entries komy approved by group (answers recorded 2026-12-20, none struck) into `time_words.json` (4), `ordinal_phrases.json` (9) and `trigger_list.json` (236), each with komy's words and receipt as the approval reference. `allow_list.json` and `safe_phrases.json` are unchanged.
 
 - Pins updated to the new fingerprints; lists stay `unchecked`.
 - 19 v029 ordinal texts moved to the must-show side, 19 pending texts joined the scored set, 3 made-up bad texts added (komy's answers).

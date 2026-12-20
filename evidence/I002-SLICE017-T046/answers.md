@@ -287,5 +287,5 @@ Each group answer covers every entry listed in its row; any entry komy names is 
 | Q-5 (done) | Answer to question 5: the five more openers | "Include them" | user-turn:2026-12-20/Include them | 2026-12-20 |
 | 3a | T-071 finding 7: should the guard refuse ordinals in the safe-phrase list too? (recorded only) | "No, leave as is" | user-turn:2026-12-20/No, leave as is | 2026-12-20 |
 | Q-4 | komy's record that the accent paragraph (offer section 2) was read, before any time-word answer | "I have read the accent gap" | user-turn:2026-12-20/I have read the accent gap | 2026-12-20 |
-| Q-2 | Allowance for old-test lines the packet does not name (T-071, T-072, T-073, T-074 tests and data) | | | |
+| Q-2 | Allowance for old-test lines the packet does not name (T-071, T-072, T-073, T-074 tests and data| "Allow those test changes" | user-turn:2026-12-20/Allow those test changes | 2026-12-20 |
 | Q-3 | Allowance for any further old-test line an approved extra opener breaks (one row per line, named by the implementer first) | | | |

@@ -196,6 +196,24 @@ index b717e8e..6647e2f 100644
 +            "en-t074-b-006": ["ordinal_phrases: Secondly,"],
 +            "sw-b-205": ["ordinal_phrases: mara ya kwanza"]}.items() <= {
 +        i: m["moved_by"] for i, m in MOVED.items()}.items()
+diff --git a/tests/test_planner_t074_nfr006_v035_shape.py b/tests/test_planner_t074_nfr006_v035_shape.py
+index adfb731..b3c08cb 100644
+--- a/tests/test_planner_t074_nfr006_v035_shape.py
++++ b/tests/test_planner_t074_nfr006_v035_shape.py
+@@ -212,0 +213,2 @@ def test_the_two_good_pair_texts_that_need_an_entry_are_pending_not_scored():
++    # T-075 (TASK-046): komy approved the entries these two good texts waited for, so they moved
++    # from the pending file into the scored set as shown (good) texts.
+@@ -215,5 +217,5 @@ def test_the_two_good_pair_texts_that_need_an_entry_are_pending_not_scored():
+-    assert ("en", "Sell a batch of broilers in the sixth week.") in held
+-    assert ("sw", "Kila siku safisha banda, uza mayai mwezi wa tano.") in held
+-    scored = {(e["lang"], e["text"]) for e in SET}
+-    assert ("en", "Sell a batch of broilers in the sixth week.") not in scored
+-    assert ("sw", "Kila siku safisha banda, uza mayai mwezi wa tano.") not in scored
++    assert ("en", "Sell a batch of broilers in the sixth week.") not in held
++    assert ("sw", "Kila siku safisha banda, uza mayai mwezi wa tano.") not in held
++    scored = {(e["lang"], e["text"]) for e in SET if e["expected"] == "shown"}
++    assert ("en", "Sell a batch of broilers in the sixth week.") in scored
++    assert ("sw", "Kila siku safisha banda, uza mayai mwezi wa tano.") in scored
 diff --git a/tests/test_planner_task021.py b/tests/test_planner_task021.py
 index d49209c..274eed2 100644
 --- a/tests/test_planner_task021.py

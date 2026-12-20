@@ -92,7 +92,7 @@ WEIGHT sw step 2, three_types [fixture t29.FITTING]: 25,106 bytes (25.1 KB); dra
 ........................................................................ [ 81%]
 ........................................................................ [ 82%]
 ........................................................................ [ 83%]
-..........F............................................................. [ 84%]
+........................................................................ [ 84%]
 ........................................................................ [ 86%]
 ........................................................................ [ 87%]
 ........................................................................ [ 88%]
@@ -107,16 +107,4 @@ WEIGHT sw step 2, three_types [fixture t29.FITTING]: 25,106 bytes (25.1 KB); dra
 ........................................................................ [ 98%]
 ........................................................................ [ 99%]
 .....                                                                    [100%]
-=================================== FAILURES ===================================
-____ test_the_two_good_pair_texts_that_need_an_entry_are_pending_not_scored ____
-
-    def test_the_two_good_pair_texts_that_need_an_entry_are_pending_not_scored():
-        pending = json.loads((HERE / "planner_nfr006_pending.json").read_text(encoding="utf-8"))["texts"]
-        held = {(e["lang"], e["text"]) for e in pending if e["expected"] == "shown"}
->       assert ("en", "Sell a batch of broilers in the sixth week.") in held
-E       AssertionError: assert ('en', 'Sell a batch of broilers in the sixth week.') in set()
-
-tests/test_planner_t074_nfr006_v035_shape.py:215: AssertionError
-=========================== short test summary info ============================
-FAILED tests/test_planner_t074_nfr006_v035_shape.py::test_the_two_good_pair_texts_that_need_an_entry_are_pending_not_scored
-1 failed, 6252 passed, 6 skipped in 1798.54s (0:29:58)
+6253 passed, 6 skipped in 1805.12s (0:30:05)

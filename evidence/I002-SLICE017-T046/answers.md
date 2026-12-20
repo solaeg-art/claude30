@@ -20,8 +20,8 @@ Each group answer covers every entry listed in its row; any entry komy names is 
 | G08 | Swahili trigger words, restocking (4) | E-226 "vifaranga wapya"; E-227 "kundi jipya"; E-228 "kundi lingine"; E-229 "kuku wapya" | approved all | none | "Approve all of Group 8" | user-turn:2026-12-20/Approve all of Group 8 | 2026-12-20 |  |
 | G09 | Swahili trigger words, laying-end (5) | E-230 "-taga hadi"; E-231 "-taga mpaka"; E-232 "-acha kutaga"; E-233 "kuku waliochoka"; E-234 "kuku waliozeeka" | approved all | none | "Approve all of Group 9" | user-turn:2026-12-20/Approve all of Group 9 | 2026-12-20 |  |
 | G10 | Swahili short forms (trigger list) (2) | E-235 "k.m."; E-236 "n.k." | approved all | none | "Approve all of Group 10" | user-turn:2026-12-20/Approve all of Group 10 | 2026-12-20 |  |
-| G11 | English ordinal phrases and step openers (5) | E-237 "first aid"; E-238 "First,"; E-239 "Secondly,"; E-240 "first of all"; E-241 "at first" | | | | | |  |
-| G12 | Swahili ordinal phrases and step openers (4) | E-242 "huduma ya kwanza"; E-243 "Kwanza,"; E-244 "Jambo la kwanza"; E-245 "mara ya kwanza" | | | | | |  |
+| G11 | English ordinal phrases and step openers (5) | E-237 "first aid"; E-238 "First,"; E-239 "Secondly,"; E-240 "first of all"; E-241 "at first" | approved all | none | "Approve all of Group 11" | user-turn:2026-12-20/Approve all of Group 11 | 2026-12-20 |  |
+| G12 | Swahili ordinal phrases and step openers (4) | E-242 "huduma ya kwanza"; E-243 "Kwanza,"; E-244 "Jambo la kwanza"; E-245 "mara ya kwanza" | approved all | none | "Approve all of Group 12" | user-turn:2026-12-20/Approve all of Group 12 | 2026-12-20 |  |
 | G13 | English time words (2) | E-246 "week"; E-247 "month" | | | | | | (to fill) |
 | G14 | Swahili time words (2) | E-248 "wiki"; E-249 "mwezi" | | | | | | (to fill) |
 
@@ -265,15 +265,15 @@ Each group answer covers every entry listed in its row; any entry komy names is 
 | E-234 | G09 | trigger list | Swahili | laying-end | "kuku waliozeeka" | whole word/phrase | approved | "Approve all of Group 9" | user-turn:2026-12-20/Approve all of Group 9 | 2026-12-20 |  |
 | E-235 | G10 | trigger list | Swahili | short form | "k.m." | whole word | approved | "Approve all of Group 10" | user-turn:2026-12-20/Approve all of Group 10 | 2026-12-20 |  |
 | E-236 | G10 | trigger list | Swahili | short form | "n.k." | whole word | approved | "Approve all of Group 10" | user-turn:2026-12-20/Approve all of Group 10 | 2026-12-20 |  |
-| E-237 | G11 | ordinal phrases | English | ordinal phrase | "first aid" | whole word/phrase | | | | |  |
-| E-238 | G11 | ordinal phrases | English | step opener | "First," | whole word/phrase | | | | |  |
-| E-239 | G11 | ordinal phrases | English | step opener | "Secondly," | whole word/phrase | | | | |  |
-| E-240 | G11 | ordinal phrases | English | step opener | "first of all" | whole word/phrase | | | | |  |
-| E-241 | G11 | ordinal phrases | English | ordinal phrase | "at first" | whole word/phrase | | | | |  |
-| E-242 | G12 | ordinal phrases | Swahili | ordinal phrase | "huduma ya kwanza" | whole word/phrase | | | | |  |
-| E-243 | G12 | ordinal phrases | Swahili | step opener | "Kwanza," | whole word/phrase | | | | |  |
-| E-244 | G12 | ordinal phrases | Swahili | step opener | "Jambo la kwanza" | whole word/phrase | | | | |  |
-| E-245 | G12 | ordinal phrases | Swahili | ordinal phrase | "mara ya kwanza" | whole word/phrase | | | | |  |
+| E-237 | G11 | ordinal phrases | English | ordinal phrase | "first aid" | whole word/phrase | approved | "Approve all of Group 11" | user-turn:2026-12-20/Approve all of Group 11 | 2026-12-20 |  |
+| E-238 | G11 | ordinal phrases | English | step opener | "First," | whole word/phrase | approved | "Approve all of Group 11" | user-turn:2026-12-20/Approve all of Group 11 | 2026-12-20 |  |
+| E-239 | G11 | ordinal phrases | English | step opener | "Secondly," | whole word/phrase | approved | "Approve all of Group 11" | user-turn:2026-12-20/Approve all of Group 11 | 2026-12-20 |  |
+| E-240 | G11 | ordinal phrases | English | step opener | "first of all" | whole word/phrase | approved | "Approve all of Group 11" | user-turn:2026-12-20/Approve all of Group 11 | 2026-12-20 |  |
+| E-241 | G11 | ordinal phrases | English | ordinal phrase | "at first" | whole word/phrase | approved | "Approve all of Group 11" | user-turn:2026-12-20/Approve all of Group 11 | 2026-12-20 |  |
+| E-242 | G12 | ordinal phrases | Swahili | ordinal phrase | "huduma ya kwanza" | whole word/phrase | approved | "Approve all of Group 12" | user-turn:2026-12-20/Approve all of Group 12 | 2026-12-20 |  |
+| E-243 | G12 | ordinal phrases | Swahili | step opener | "Kwanza," | whole word/phrase | approved | "Approve all of Group 12" | user-turn:2026-12-20/Approve all of Group 12 | 2026-12-20 |  |
+| E-244 | G12 | ordinal phrases | Swahili | step opener | "Jambo la kwanza" | whole word/phrase | approved | "Approve all of Group 12" | user-turn:2026-12-20/Approve all of Group 12 | 2026-12-20 |  |
+| E-245 | G12 | ordinal phrases | Swahili | ordinal phrase | "mara ya kwanza" | whole word/phrase | approved | "Approve all of Group 12" | user-turn:2026-12-20/Approve all of Group 12 | 2026-12-20 |  |
 | E-246 | G13 | time words | English | time word | "week" | whole word | | | | | (to fill) |
 | E-247 | G13 | time words | English | time word | "month" | whole word | | | | | (to fill) |
 | E-248 | G14 | time words | Swahili | time word | "wiki" | whole word | | | | | (to fill) |

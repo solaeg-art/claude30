@@ -6,6 +6,7 @@ Made by the building team for komy. The building team files nothing and approves
 
 ## 1. How to read this
 
+- **Two labels you will see.** *FR-003* is the approved requirement that first proposed these words; *ADR-004* is the approved design of the check that reads them.
 - **What the three lists do.** The *trigger list* holds words that mark a sentence as about health (vaccines, medicine), money, restocking (buying new birds, which counts as money) or how long hens lay ("laying-end"). The *ordinal phrase list* holds fixed phrases and step openers ("first aid", "First,") whose ordinal ("first", "kwanza") is then shown instead of refused. The *time word list* holds words like "week" and "month": an ordinal next to one ("the fifth week") is shown instead of refused. An *ordinal* is a word like "first", "fifth" or "kwanza". A *step opener* is a word that begins a step ("First, clean the house").
 - **You decide each entry.** You may approve or strike each one. You answer by group: you see one group at a time with every entry in it listed and numbered, your answer covers each listed entry, and you name any entry you strike (your answer "By group, strike any", 2026-12-20).
 - **Approving changes only test copies, and only after the merge.** Until you approve entries, the check refuses every "first", "second", "fifth week" and so on, so farmers see no change.
@@ -375,7 +376,7 @@ Answer for G12: approve all, or approve all except the entries you name (struck)
 
 **Trigger groups of English that still lack an approved entry (as at this offer):** health, money, restocking, laying-end (all four: no approved entry in any of them yet). Until each holds one, these time words do nothing in English. The lead restates the live status when it shows this group.
 
-These are your own examples (week, month, wiki, mwezi, FR-003). Read section 2 (the accent gap) first.
+These are your own examples (week, month). Read section 2 (the accent gap) first.
 
 | Id | Words | Language | List | Group or kind | Whole word or word part | What it does | Other lists holding any word of it | Known refusal cost | Trigger groups still lacking an approved entry |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -388,12 +389,12 @@ Answer for G13: approve all, or approve all except the entries you name (struck)
 
 **Trigger groups of Swahili that still lack an approved entry (as at this offer):** health, money, restocking, laying-end (all four: no approved entry in any of them yet). Until each holds one, these time words do nothing in Swahili. The lead restates the live status when it shows this group.
 
-These are your own examples (week, month, wiki, mwezi, FR-003). Read section 2 (the accent gap) first.
+These are your own examples (wiki, mwezi). Read section 2 (the accent gap) first.
 
 | Id | Words | Language | List | Group or kind | Whole word or word part | What it does | Other lists holding any word of it | Known refusal cost | Trigger groups still lacking an approved entry |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| E-248 | "wiki" | Swahili | time words | time word | whole word | An ordinal next to "wiki", such as "wiki wa tano" or "wiki ya sita", would be shown if the sentence holds no trigger word, laying-end word or money slot. | none | none named by FR-003 (the refusal cost here is the leak in the accent paragraph and in "What still passes") | health, money, restocking, laying-end (all four: no approved entry in any of them yet) |
-| E-249 | "mwezi" | Swahili | time words | time word | whole word | An ordinal next to "mwezi", such as "mwezi wa tano" or "mwezi ya sita", would be shown if the sentence holds no trigger word, laying-end word or money slot. | none | none named by FR-003 (the refusal cost here is the leak in the accent paragraph and in "What still passes") | health, money, restocking, laying-end (all four: no approved entry in any of them yet) |
+| E-248 | "wiki" | Swahili | time words | time word | whole word | An ordinal next to "wiki", such as "wiki ya tano" or "wiki ya sita", would be shown if the sentence holds no trigger word, laying-end word or money slot. | none | none named by FR-003 (the refusal cost here is the leak in the accent paragraph and in "What still passes") | health, money, restocking, laying-end (all four: no approved entry in any of them yet) |
+| E-249 | "mwezi" | Swahili | time words | time word | whole word | An ordinal next to "mwezi", such as "mwezi wa tano" or "mwezi wa sita", would be shown if the sentence holds no trigger word, laying-end word or money slot. | none | none named by FR-003 (the refusal cost here is the leak in the accent paragraph and in "What still passes") | health, money, restocking, laying-end (all four: no approved entry in any of them yet) |
 
 Answer for G14: approve all, or approve all except the entries you name (struck).
 

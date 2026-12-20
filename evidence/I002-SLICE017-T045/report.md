@@ -24,4 +24,4 @@
 - Not done by me: the pull request, CI, the merge (the lead). Nothing was committed, staged or pushed by me.
 
 ## Your record (komy)
-Read it on: (empty, to be filled in by komy, dated)
+Read it on: 2026-12-20 — komy: "I have read it" (receipt user-turn:2026-12-20/I have read it), recorded by the lead from komy's own message.

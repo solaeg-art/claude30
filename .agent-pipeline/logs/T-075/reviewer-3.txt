@@ -1,0 +1,82 @@
+oc.sh: agent=reviewer model=opencode-go/minimax-m3 ceiling=2400s idle=600s server=http://localhost:4096 session=ses_d6ae35172ffeJcLcgx3PvZo7yp auto=0
+oc.sh: session=ses_d6ae35172ffeJcLcgx3PvZo7yp
+I'll re-review. Let me read the current state of the evidence folder and the changed artifacts.Now let me read the new evidence files and check them against the patch.Let me verify these against the patch.
+
+**fingerprints.txt**: the new fingerprints match the PINS in the patch (`:4251-4253`) exactly — time_words 19208845…, ordinal_phrases 52f6b3ec…, trigger_list a53a82f6…. The old values match the removed PINS (`:4248-4250`). allow_list/safe_phrases old == new, matching their unchanged PINS (`:4246-4247`). ✓
+
+**key-form-search.txt**: shows the pattern, three scopes, counts only, no match text. ✓
+
+**diff-summary.txt**: 16 files changed. Let me verify the file list matches the patch's file list (the patch has 19 `diff --git` entries: 3 list files, 3 data files, 12 test files, 1 new answers JSON, 1 new test file, 1 evidence doc = 20). Let me count precisely.19 files in the patch: 16 tracked modified + 3 new files. The diff-summary.txt lists 16 modified files plus 3 untracked new files separately — that matches exactly.
+
+Wait: the diff-summary lists `docs/evidence/TASK-046-evidence.md` as an untracked new file with "647 lines". The patch at `:8016` says `@@ -0,0 +1,621 @@` — 621 lines. Let me check this discrepancy.The patch now shows `@@ -0,0 +1,647 @@` for TASK-046-evidence.md — the file grew from 621 to 647 lines (the allowance tags added by the lead). The diff-summary's 647 matches. All three new-file line counts match the patch exactly. ✓
+
+Now let me verify the allowance tags added to the patch's section 8 and `changed-test-lines.diff`.The allowance table and per-file `# ALLOWANCE` tags are present in section 8. Let me verify the tags cover all 10 changed test files and that each tag matches my pass-2 mapping.All 10 changed test files are tagged in both places, and each tag matches my pass-2 mapping exactly:
+- set_shape → Q-7 ✓ (I said Q-7)
+- t067 → Q-7 + packet-named ✓
+- t069 → Q-3 ✓
+- t071 → Q-2 (PINS, ac1) + Q-3 (253, 295, 320) ✓
+- t072 → Q-2 (ship-empty) + Q-3 (333, 340) ✓
+- t073 → Q-3 (279) + Q-2 (ac6) ✓
+- t074 runs → Q-2 ✓
+- t074 v035 shape → Q-9 ✓
+- task021 → Q-7 ✓
+- task026 → packet-named (98, 111, ORDINAL_TEXTS) + Q-3 (146, 155) + Q-7 (169) ✓
+
+Now let me check finding 1 (the S1-stop log), finding 2 (T-075.md status fields), and finding 5 (softened wording).Finding 1 is closed: `full-suite-s1-stop.log` now holds the failing run with its full failure trace (1 failed, 6252 passed, 6 skipped) and `full-suite.log` holds only the passing run (6253 passed, 6 skipped). Both runs are on record side by side. ✓
+
+Now finding 2 — T-075.md status fields. Let me check the current T-075.md and the evidence patch.Finding 2 is closed: the evidence patch no longer touches Status/Owner/Latest-handoff (grep finds no such lines in `senior-dev-2-evidence.patch`), and the lead has written them itself in T-075.md:10-11 (`in-review` / `reviewer`) and T-075.md:20 (a fresh "Latest handoff" that records the pass-2 verdict, what was fixed, and the lead's own fixes for findings 1 and 2). Review loop count is now `1 / 2` (T-075.md:16).
+
+Let me verify the implementer's own Decisions-log and Artifacts rows are still present (the lead kept them) and check finding 5's softened wording.Finding 5 is closed: `pr-description.md:8` now says "filed entries equal the recorded answers copied into `tests/planner_t075_komy_answers.json`". Let me verify the evidence doc's wording was softened too, and check the new `filed-entries.txt`.`filed-entries.txt` lists all 249 entries with id, group/kind, match kind and words. Let me verify the counts and that it matches the patch exactly — the en/sw split per list, and the entry ids/words/groups.`filed-entries.txt` contains all 249 ids E-001..E-249, each once, with the words, group/kind and match kind — every line matches the corresponding filed entry in the patch and `answers.md` Part 2 (I compared ids, words, groups and the 7 word-part flags; all agree). Counts: trigger_list en 152 / sw 84, ordinal_phrases en 5 / sw 4, time_words en 2 / sw 2 = 249, matching the patch's `en`/`sw` arrays (`:209-448`, `:15-27`, `:144-151`) and the PINS.
+
+Let me verify the new evidence doc content in the patch — the softened wording, the allowance table, and that no test/list/code changed (the lead's tree comparison). Let me check the diff of the evidence doc section between what I saw at pass 2 and now.Let me verify the test file's content is byte-identical to what I reviewed at pass 2 (no test code changed), and that the three list files' content is unchanged.The test file is byte-identical to what I reviewed at pass 2 (same 168 lines, same assertions). The docstring still says "the three list files equal the approved rows of komy's recorded answers ... exactly" — as the lead stated, this was left unchanged on purpose since no test code changes in this loop. The docstring is internally accurate (it says "komy's recorded answers ... copied from the lead's answers.md"), and the softening the finding asked for was in the evidence prose, which is now done at `senior-dev-2.patch:8288`. Finding 5's substance is met.
+
+Let me do a final confirmation that the three list files and the test files in the patch are unchanged from pass 2, by checking the fingerprints recorded in the PINS and a couple of spot lines in the list files.The list files and PINS are unchanged from pass 2 (same blob hashes eb518a9/4dc1be9, d7b4b0d/825fb24, 0955571/ff6a47f; same fingerprint values), confirming only the evidence doc changed in the patch.
+
+Let me confirm the evidence patch no longer modifies the task file's status fields and check what it does contain now.The evidence patch now only adds one Decisions-log row (the implementer's own record of its evidence-only fixes) and no longer touches Status/Owner/Latest-handoff. The lead wrote those itself in T-075.md:10-11 and :20.
+
+Let me verify the evidence patch's remaining files, and confirm the new claude30 files are in it.All four new claude30 evidence files are in the evidence patch (filed-entries.txt, fingerprints.txt, diff-summary.txt, key-form-search.txt), plus the updated changed-test-lines.diff and pr-description.md.
+
+Note the evidence patch no longer contains `full-suite.log` or `outcomes-before-after.txt` diffs — those files were already in place and unchanged from pass 2, and the S1-stop log is now a separate file added by the lead (not part of the implementer's patch). Let me confirm `full-suite-s1-stop.log` and `outcomes-before-after.txt` exist in the folder as I already verified.All prior evidence is intact and unchanged. My review is complete.
+
+---
+
+# T-075 Reviewer Pass 3 (phase 2 filing, re-review — loop 2 of 2)
+
+**VERDICT: PASS**
+
+Reviewer: opencode-go/minimax-m3 (minimax family); author family: anthropic (native senior-dev) — different provider, independence claim holds.
+Inputs unchanged from pass 2 except the evidence. Patch: `.agent-pipeline/logs/T-075/senior-dev-2.patch` (kenya-poultry vs b5983b3), `.agent-pipeline/logs/T-075/senior-dev-2-evidence.patch`; evidence `evidence/I002-SLICE017-T046/`.
+
+## Per-AC evidence (unchanged code; re-confirmed against the current patch)
+
+**AC1 (phase 1):** closed at Pass 1 (PASS); Pass-1 findings 1-3 confirmed still fixed (`offer-list.md:375-397`, `:9`; Artifacts row `T-075.md:49`).
+
+**AC2: met** — `senior-dev-2.patch:37-190` (ordinal_phrases 9), `:160-190` (time_words 4), `:458-3043` (trigger_list 236). The three list files are byte-identical to what I reviewed at pass 2 (same blob hashes `eb518a9..4dc1be9`, `d7b4b0d..825fb24`, `0955571..ff6a47f` at `:2`, `:131`, `:196`), so the pass-2 finding stands unchanged: 249 ids E-001..E-249, one each, each `record` naming T-075, the entry id, komy's words and the receipt; no struck/unanswered entry filed; words/group/kind/match_kind equal to `answers.md` Part 2; no PLACEHOLDER word in any record; `allow_list.json`/`safe_phrases.json` absent from the patch and asserted at `:7926-7927`; guard `problems() == []` at `:7921`.
+
+**AC3: met** — pins `:4251-4253` equal `fingerprints.txt:2-4` and the Decisions log; 19 moves, 19 pending additions, 3 Q-8 bad additions unchanged (`tests/planner_nfr006_set.json` hunks `:3386-3868`); `outcomes-before-after.txt` still shows exactly 19 CHANGED and 22 NEW (`:619` "set now 617"); scored run `scored-run.txt:1-2` bad withheld en 185/185, sw 172/172, good withheld 0.0 percent; full suite `full-suite.log:110` 6253 passed, 6 skipped, 0 failed. All changed old-test lines are now tagged with their allowance (see finding 3).
+
+**AC4: not applicable** (komy approved 249 entries).
+
+## Pass-2 finding dispositions
+
+1. **closed** — `evidence/I002-SLICE017-T046/full-suite-s1-stop.log:1-122` now holds the S1-stop run with its full failure trace (`t074_nfr006_v035_shape` assertion, `1 failed, 6252 passed, 6 skipped`), and `full-suite.log:1-110` holds only the passing run (`6253 passed, 6 skipped`). Both runs are on record side by side; nothing was overwritten.
+2. **closed** — `senior-dev-2-evidence.patch` no longer touches Status/Owner/Latest-handoff (grep for `Status:|Owner right now|Latest handoff` in the evidence patch: no matches). The lead wrote them itself: `T-075.md:10-11` (`in-review` / `reviewer`), `T-075.md:20` (a new Latest handoff recording the pass-2 verdict, what was fixed and by whom, and the lead's own fixes for findings 1 and 2), `T-075.md:16` (`Review loop count: 1 / 2`). The implementer's own Decisions-log row remains at `senior-dev-2-evidence.patch:9`, which is its run record, not a lead field.
+3. **closed** — allowance id per changed old-test file, in both places: `senior-dev-2.patch:8371-8382` (table) and per-file `# ALLOWANCE` tags at `:8387`, `:8407`, `:8414`, `:8430`, `:8469`, `:8518`, `:8536`, `:8592`, `:8611`, `:8619`; and `changed-test-lines.diff:2, 22, 29, 45, 84, 133, 151, 207, 226, 234`. All 10 changed test files are tagged and each tag matches my pass-2 mapping exactly (set_shape Q-7; t067 Q-7 + packet-named; t069 Q-3; t071 Q-2/Q-3; t072 Q-2/Q-3; t073 Q-3/Q-2; t074 runs Q-2; t074 v035 shape Q-9; task021 Q-7; task026 packet-named/Q-3/Q-7). The audit is now one reading.
+4. **closed** — the four named claude30 artifacts exist and are true to the patch: `filed-entries.txt:1-264` (all 249 ids E-001..E-249 once, with words, group/kind and match kind; trigger_list en 152 / sw 84, ordinal_phrases en 5 / sw 4, time_words en 2 / sw 2, "Total 249"; the 7 word-part entries marked as such); `fingerprints.txt:2-6` (new values equal the patch's PINS at `:4251-4253`, old values equal the removed PINS at `:4248-4250`, allow_list/safe_phrases old == new); `diff-summary.txt:1-20` (16 modified files + 3 new files = the patch's 19 `diff --git` entries, and the three new-file line counts 3242/168/647 match the patch hunks `@@ -0,0 +1,3242 @@`, `+1,168`, `+1,647`); `key-form-search.txt:1-5` (the pattern, three scopes, counts only — "0 hits" — with no match text shown, as required).
+5. **closed** — `senior-dev-2.patch:8288` now reads "proves the filed entries equal the recorded answers copied into `tests/planner_t075_komy_answers.json` (the copy was checked line by line against `answers.md` by the reviewer; the tester re-checks it)", and `pr-description.md:8` carries the same softened wording. The test file itself is unchanged (168 lines, same assertions at `:7895-7921`), as the lead stated — its docstring already says "komy's recorded answers … copied from the lead's answers.md", so no wording there overstated what it proves.
+
+## New findings
+
+none. Nothing new is raised: the evidence-only changes are consistent with the patch, no test, list, code or data file changed in this loop, and the carried items, the accent gap as still open, and the report's counts all still match the artifacts.
+
+## Still routed to tester (unchanged from pass 2, informational)
+
+- **info** — the kenya-poultry clone is outside my read scope, so `list_review.PLACEHOLDER`, `problems()`, `fingerprint()`, `pin_failures()` and `_shown` were verified only through their use in the patch, and I could not re-run the suite. Tester to confirm: the guard accepts every filed reference; the 6 skipped equal b5983b3's; CI is green at the task head; the branch is `t-075-file-approved-entries` from b5983b3 with nothing committed; and `planner_t075_komy_answers.json` still matches `answers.md` line for line (the copy I checked at pass 2).
+- **info** — `tests/test_planner_t075_filed_entries.py:7863` imports private helpers (`_shown`, `BY_ID`, `MARKS`, `MOVED`) and `PINS` from other test modules; a future edit to those modules breaks this file with an import error rather than a clear failure. Style note for the project file, not a defect.
+- **info** — `tests/test_planner_t072_ordinal_timings.py` (patch `:4330-4353`): the filed-lists branch asserts only a necessary condition by substring match over `time_words` and `ordinal_phrases`. Inside komy's Q-2/Q-3 allowance and the assertion direction is right; tightening to a word-boundary match was optional and is not required.
+
+## Findings for docs
+
+- [docs/evidence/TASK-046-evidence.md] The three "Findings for docs" items from pass 2 are now all applied (allowance tags per line, softened answer-match wording, S1-stop log kept as a separate named file). Nothing outstanding.
+
+VERDICT: PASS

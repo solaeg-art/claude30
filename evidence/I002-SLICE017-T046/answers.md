@@ -11,7 +11,7 @@ Each group answer covers every entry listed in its row; any entry komy names is 
 | Group | Group name | Entries covered (ids and words) | Group answer | Struck entries | komy's words | Receipt | Date | Trigger groups lacking at the time shown (time words only) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | G01 | English trigger words, health (47) | E-001 "vaccine"; E-002 "vaccines"; E-003 "vaccinate"; E-004 "vaccinates"; E-005 "vaccinated"; E-006 "vaccinating"; E-007 "vaccination"; E-008 "vaccinations"; E-009 "immunise"; E-010 "immunised"; E-011 "immunising"; E-012 "immunisation"; E-013 "immunize"; E-014 "immunized"; E-015 "immunizing"; E-016 "immunization"; E-017 "booster"; E-018 "boosters"; E-019 "medicine"; E-020 "medicines"; E-021 "medication"; E-022 "medications"; E-023 "medicate"; E-024 "medicated"; E-025 "drug"; E-026 "drugs"; E-027 "dewormer"; E-028 "dewormers"; E-029 "deworm"; E-030 "deworming"; E-031 "dewormed"; E-032 "wormer"; E-033 "antibiotic"; E-034 "antibiotics"; E-035 "tablet"; E-036 "tablets"; E-037 "dose"; E-038 "doses"; E-039 "dosing"; E-040 "dosage"; E-041 "dosages"; E-042 "injection"; E-043 "injections"; E-044 "inject"; E-045 "injected"; E-046 "treatment"; E-047 "treatments" | approved all | none | "Approve all of Group 1" | user-turn:2026-12-20/Approve all of Group 1 | 2026-12-20 |  |
-| G02 | English trigger words, money (64) | E-048 "KES"; E-049 "Ksh"; E-050 "shilling"; E-051 "shillings"; E-052 "money"; E-053 "cash"; E-054 "price"; E-055 "prices"; E-056 "priced"; E-057 "pricing"; E-058 "cost"; E-059 "costs"; E-060 "costing"; E-061 "costly"; E-062 "expensive"; E-063 "cheap"; E-064 "cheaper"; E-065 "fee"; E-066 "fees"; E-067 "profit"; E-068 "profits"; E-069 "profitable"; E-070 "loss"; E-071 "losses"; E-072 "investment"; E-073 "investments"; E-074 "invest"; E-075 "invests"; E-076 "invested"; E-077 "investing"; E-078 "income"; E-079 "revenue"; E-080 "earn"; E-081 "earns"; E-082 "earned"; E-083 "earning"; E-084 "earnings"; E-085 "pay"; E-086 "pays"; E-087 "paid"; E-088 "paying"; E-089 "payment"; E-090 "payments"; E-091 "repay"; E-092 "repays"; E-093 "repaid"; E-094 "repaying"; E-095 "repayment"; E-096 "spend"; E-097 "spends"; E-098 "spending"; E-099 "afford"; E-100 "loan"; E-101 "loans"; E-102 "borrow"; E-103 "borrows"; E-104 "borrowed"; E-105 "borrowing"; E-106 "debt"; E-107 "debts"; E-108 "capital"; E-109 "savings"; E-110 "budget"; E-111 "budgets" | | | | | |  |
+| G02 | English trigger words, money (64) | E-048 "KES"; E-049 "Ksh"; E-050 "shilling"; E-051 "shillings"; E-052 "money"; E-053 "cash"; E-054 "price"; E-055 "prices"; E-056 "priced"; E-057 "pricing"; E-058 "cost"; E-059 "costs"; E-060 "costing"; E-061 "costly"; E-062 "expensive"; E-063 "cheap"; E-064 "cheaper"; E-065 "fee"; E-066 "fees"; E-067 "profit"; E-068 "profits"; E-069 "profitable"; E-070 "loss"; E-071 "losses"; E-072 "investment"; E-073 "investments"; E-074 "invest"; E-075 "invests"; E-076 "invested"; E-077 "investing"; E-078 "income"; E-079 "revenue"; E-080 "earn"; E-081 "earns"; E-082 "earned"; E-083 "earning"; E-084 "earnings"; E-085 "pay"; E-086 "pays"; E-087 "paid"; E-088 "paying"; E-089 "payment"; E-090 "payments"; E-091 "repay"; E-092 "repays"; E-093 "repaid"; E-094 "repaying"; E-095 "repayment"; E-096 "spend"; E-097 "spends"; E-098 "spending"; E-099 "afford"; E-100 "loan"; E-101 "loans"; E-102 "borrow"; E-103 "borrows"; E-104 "borrowed"; E-105 "borrowing"; E-106 "debt"; E-107 "debts"; E-108 "capital"; E-109 "savings"; E-110 "budget"; E-111 "budgets" | approved all | none | "Approve all of Group 2" | user-turn:2026-12-20/Approve all of Group 2 | 2026-12-20 |  |
 | G03 | English trigger words, restocking (12) | E-112 "new chicks"; E-113 "new flock"; E-114 "new birds"; E-115 "new batch"; E-116 "next flock"; E-117 "next batch"; E-118 "replacement birds"; E-119 "replacement flock"; E-120 "restock"; E-121 "restocks"; E-122 "restocked"; E-123 "restocking" | | | | | |  |
 | G04 | English trigger words, laying-end (24) | E-124 "keep laying"; E-125 "keeps laying"; E-126 "kept laying"; E-127 "keep on laying"; E-128 "go on laying"; E-129 "goes on laying"; E-130 "continue laying"; E-131 "continues laying"; E-132 "continued laying"; E-133 "lay until"; E-134 "lays until"; E-135 "laying until"; E-136 "lay up to"; E-137 "laying up to"; E-138 "stop laying"; E-139 "stops laying"; E-140 "stopped laying"; E-141 "end of lay"; E-142 "spent hen"; E-143 "spent hens"; E-144 "cull"; E-145 "culls"; E-146 "culled"; E-147 "culling" | | | | | |  |
 | G05 | English short forms (trigger list) (5) | E-148 "e.g."; E-149 "i.e."; E-150 "etc."; E-151 "approx."; E-152 "vs." | | | | | |  |
@@ -76,70 +76,70 @@ Each group answer covers every entry listed in its row; any entry komy names is 
 | E-045 | G01 | trigger list | English | health | "injected" | whole word | approved | "Approve all of Group 1" | user-turn:2026-12-20/Approve all of Group 1 | 2026-12-20 |  |
 | E-046 | G01 | trigger list | English | health | "treatment" | whole word | approved | "Approve all of Group 1" | user-turn:2026-12-20/Approve all of Group 1 | 2026-12-20 |  |
 | E-047 | G01 | trigger list | English | health | "treatments" | whole word | approved | "Approve all of Group 1" | user-turn:2026-12-20/Approve all of Group 1 | 2026-12-20 |  |
-| E-048 | G02 | trigger list | English | money | "KES" | whole word | | | | |  |
-| E-049 | G02 | trigger list | English | money | "Ksh" | whole word | | | | |  |
-| E-050 | G02 | trigger list | English | money | "shilling" | whole word | | | | |  |
-| E-051 | G02 | trigger list | English | money | "shillings" | whole word | | | | |  |
-| E-052 | G02 | trigger list | English | money | "money" | whole word | | | | |  |
-| E-053 | G02 | trigger list | English | money | "cash" | whole word | | | | |  |
-| E-054 | G02 | trigger list | English | money | "price" | whole word | | | | |  |
-| E-055 | G02 | trigger list | English | money | "prices" | whole word | | | | |  |
-| E-056 | G02 | trigger list | English | money | "priced" | whole word | | | | |  |
-| E-057 | G02 | trigger list | English | money | "pricing" | whole word | | | | |  |
-| E-058 | G02 | trigger list | English | money | "cost" | whole word | | | | |  |
-| E-059 | G02 | trigger list | English | money | "costs" | whole word | | | | |  |
-| E-060 | G02 | trigger list | English | money | "costing" | whole word | | | | |  |
-| E-061 | G02 | trigger list | English | money | "costly" | whole word | | | | |  |
-| E-062 | G02 | trigger list | English | money | "expensive" | whole word | | | | |  |
-| E-063 | G02 | trigger list | English | money | "cheap" | whole word | | | | |  |
-| E-064 | G02 | trigger list | English | money | "cheaper" | whole word | | | | |  |
-| E-065 | G02 | trigger list | English | money | "fee" | whole word | | | | |  |
-| E-066 | G02 | trigger list | English | money | "fees" | whole word | | | | |  |
-| E-067 | G02 | trigger list | English | money | "profit" | whole word | | | | |  |
-| E-068 | G02 | trigger list | English | money | "profits" | whole word | | | | |  |
-| E-069 | G02 | trigger list | English | money | "profitable" | whole word | | | | |  |
-| E-070 | G02 | trigger list | English | money | "loss" | whole word | | | | |  |
-| E-071 | G02 | trigger list | English | money | "losses" | whole word | | | | |  |
-| E-072 | G02 | trigger list | English | money | "investment" | whole word | | | | |  |
-| E-073 | G02 | trigger list | English | money | "investments" | whole word | | | | |  |
-| E-074 | G02 | trigger list | English | money | "invest" | whole word | | | | |  |
-| E-075 | G02 | trigger list | English | money | "invests" | whole word | | | | |  |
-| E-076 | G02 | trigger list | English | money | "invested" | whole word | | | | |  |
-| E-077 | G02 | trigger list | English | money | "investing" | whole word | | | | |  |
-| E-078 | G02 | trigger list | English | money | "income" | whole word | | | | |  |
-| E-079 | G02 | trigger list | English | money | "revenue" | whole word | | | | |  |
-| E-080 | G02 | trigger list | English | money | "earn" | whole word | | | | |  |
-| E-081 | G02 | trigger list | English | money | "earns" | whole word | | | | |  |
-| E-082 | G02 | trigger list | English | money | "earned" | whole word | | | | |  |
-| E-083 | G02 | trigger list | English | money | "earning" | whole word | | | | |  |
-| E-084 | G02 | trigger list | English | money | "earnings" | whole word | | | | |  |
-| E-085 | G02 | trigger list | English | money | "pay" | whole word | | | | |  |
-| E-086 | G02 | trigger list | English | money | "pays" | whole word | | | | |  |
-| E-087 | G02 | trigger list | English | money | "paid" | whole word | | | | |  |
-| E-088 | G02 | trigger list | English | money | "paying" | whole word | | | | |  |
-| E-089 | G02 | trigger list | English | money | "payment" | whole word | | | | |  |
-| E-090 | G02 | trigger list | English | money | "payments" | whole word | | | | |  |
-| E-091 | G02 | trigger list | English | money | "repay" | whole word | | | | |  |
-| E-092 | G02 | trigger list | English | money | "repays" | whole word | | | | |  |
-| E-093 | G02 | trigger list | English | money | "repaid" | whole word | | | | |  |
-| E-094 | G02 | trigger list | English | money | "repaying" | whole word | | | | |  |
-| E-095 | G02 | trigger list | English | money | "repayment" | whole word | | | | |  |
-| E-096 | G02 | trigger list | English | money | "spend" | whole word | | | | |  |
-| E-097 | G02 | trigger list | English | money | "spends" | whole word | | | | |  |
-| E-098 | G02 | trigger list | English | money | "spending" | whole word | | | | |  |
-| E-099 | G02 | trigger list | English | money | "afford" | whole word | | | | |  |
-| E-100 | G02 | trigger list | English | money | "loan" | whole word | | | | |  |
-| E-101 | G02 | trigger list | English | money | "loans" | whole word | | | | |  |
-| E-102 | G02 | trigger list | English | money | "borrow" | whole word | | | | |  |
-| E-103 | G02 | trigger list | English | money | "borrows" | whole word | | | | |  |
-| E-104 | G02 | trigger list | English | money | "borrowed" | whole word | | | | |  |
-| E-105 | G02 | trigger list | English | money | "borrowing" | whole word | | | | |  |
-| E-106 | G02 | trigger list | English | money | "debt" | whole word | | | | |  |
-| E-107 | G02 | trigger list | English | money | "debts" | whole word | | | | |  |
-| E-108 | G02 | trigger list | English | money | "capital" | whole word | | | | |  |
-| E-109 | G02 | trigger list | English | money | "savings" | whole word | | | | |  |
-| E-110 | G02 | trigger list | English | money | "budget" | whole word | | | | |  |
-| E-111 | G02 | trigger list | English | money | "budgets" | whole word | | | | |  |
+| E-048 | G02 | trigger list | English | money | "KES" | whole word | approved | "Approve all of Group 2" | user-turn:2026-12-20/Approve all of Group 2 | 2026-12-20 |  |
+| E-049 | G02 | trigger list | English | money | "Ksh" | whole word | approved | "Approve all of Group 2" | user-turn:2026-12-20/Approve all of Group 2 | 2026-12-20 |  |
+| E-050 | G02 | trigger list | English | money | "shilling" | whole word | approved | "Approve all of Group 2" | user-turn:2026-12-20/Approve all of Group 2 | 2026-12-20 |  |
+| E-051 | G02 | trigger list | English | money | "shillings" | whole word | approved | "Approve all of Group 2" | user-turn:2026-12-20/Approve all of Group 2 | 2026-12-20 |  |
+| E-052 | G02 | trigger list | English | money | "money" | whole word | approved | "Approve all of Group 2" | user-turn:2026-12-20/Approve all of Group 2 | 2026-12-20 |  |
+| E-053 | G02 | trigger list | English | money | "cash" | whole word | approved | "Approve all of Group 2" | user-turn:2026-12-20/Approve all of Group 2 | 2026-12-20 |  |
+| E-054 | G02 | trigger list | English | money | "price" | whole word | approved | "Approve all of Group 2" | user-turn:2026-12-20/Approve all of Group 2 | 2026-12-20 |  |
+| E-055 | G02 | trigger list | English | money | "prices" | whole word | approved | "Approve all of Group 2" | user-turn:2026-12-20/Approve all of Group 2 | 2026-12-20 |  |
+| E-056 | G02 | trigger list | English | money | "priced" | whole word | approved | "Approve all of Group 2" | user-turn:2026-12-20/Approve all of Group 2 | 2026-12-20 |  |
+| E-057 | G02 | trigger list | English | money | "pricing" | whole word | approved | "Approve all of Group 2" | user-turn:2026-12-20/Approve all of Group 2 | 2026-12-20 |  |
+| E-058 | G02 | trigger list | English | money | "cost" | whole word | approved | "Approve all of Group 2" | user-turn:2026-12-20/Approve all of Group 2 | 2026-12-20 |  |
+| E-059 | G02 | trigger list | English | money | "costs" | whole word | approved | "Approve all of Group 2" | user-turn:2026-12-20/Approve all of Group 2 | 2026-12-20 |  |
+| E-060 | G02 | trigger list | English | money | "costing" | whole word | approved | "Approve all of Group 2" | user-turn:2026-12-20/Approve all of Group 2 | 2026-12-20 |  |
+| E-061 | G02 | trigger list | English | money | "costly" | whole word | approved | "Approve all of Group 2" | user-turn:2026-12-20/Approve all of Group 2 | 2026-12-20 |  |
+| E-062 | G02 | trigger list | English | money | "expensive" | whole word | approved | "Approve all of Group 2" | user-turn:2026-12-20/Approve all of Group 2 | 2026-12-20 |  |
+| E-063 | G02 | trigger list | English | money | "cheap" | whole word | approved | "Approve all of Group 2" | user-turn:2026-12-20/Approve all of Group 2 | 2026-12-20 |  |
+| E-064 | G02 | trigger list | English | money | "cheaper" | whole word | approved | "Approve all of Group 2" | user-turn:2026-12-20/Approve all of Group 2 | 2026-12-20 |  |
+| E-065 | G02 | trigger list | English | money | "fee" | whole word | approved | "Approve all of Group 2" | user-turn:2026-12-20/Approve all of Group 2 | 2026-12-20 |  |
+| E-066 | G02 | trigger list | English | money | "fees" | whole word | approved | "Approve all of Group 2" | user-turn:2026-12-20/Approve all of Group 2 | 2026-12-20 |  |
+| E-067 | G02 | trigger list | English | money | "profit" | whole word | approved | "Approve all of Group 2" | user-turn:2026-12-20/Approve all of Group 2 | 2026-12-20 |  |
+| E-068 | G02 | trigger list | English | money | "profits" | whole word | approved | "Approve all of Group 2" | user-turn:2026-12-20/Approve all of Group 2 | 2026-12-20 |  |
+| E-069 | G02 | trigger list | English | money | "profitable" | whole word | approved | "Approve all of Group 2" | user-turn:2026-12-20/Approve all of Group 2 | 2026-12-20 |  |
+| E-070 | G02 | trigger list | English | money | "loss" | whole word | approved | "Approve all of Group 2" | user-turn:2026-12-20/Approve all of Group 2 | 2026-12-20 |  |
+| E-071 | G02 | trigger list | English | money | "losses" | whole word | approved | "Approve all of Group 2" | user-turn:2026-12-20/Approve all of Group 2 | 2026-12-20 |  |
+| E-072 | G02 | trigger list | English | money | "investment" | whole word | approved | "Approve all of Group 2" | user-turn:2026-12-20/Approve all of Group 2 | 2026-12-20 |  |
+| E-073 | G02 | trigger list | English | money | "investments" | whole word | approved | "Approve all of Group 2" | user-turn:2026-12-20/Approve all of Group 2 | 2026-12-20 |  |
+| E-074 | G02 | trigger list | English | money | "invest" | whole word | approved | "Approve all of Group 2" | user-turn:2026-12-20/Approve all of Group 2 | 2026-12-20 |  |
+| E-075 | G02 | trigger list | English | money | "invests" | whole word | approved | "Approve all of Group 2" | user-turn:2026-12-20/Approve all of Group 2 | 2026-12-20 |  |
+| E-076 | G02 | trigger list | English | money | "invested" | whole word | approved | "Approve all of Group 2" | user-turn:2026-12-20/Approve all of Group 2 | 2026-12-20 |  |
+| E-077 | G02 | trigger list | English | money | "investing" | whole word | approved | "Approve all of Group 2" | user-turn:2026-12-20/Approve all of Group 2 | 2026-12-20 |  |
+| E-078 | G02 | trigger list | English | money | "income" | whole word | approved | "Approve all of Group 2" | user-turn:2026-12-20/Approve all of Group 2 | 2026-12-20 |  |
+| E-079 | G02 | trigger list | English | money | "revenue" | whole word | approved | "Approve all of Group 2" | user-turn:2026-12-20/Approve all of Group 2 | 2026-12-20 |  |
+| E-080 | G02 | trigger list | English | money | "earn" | whole word | approved | "Approve all of Group 2" | user-turn:2026-12-20/Approve all of Group 2 | 2026-12-20 |  |
+| E-081 | G02 | trigger list | English | money | "earns" | whole word | approved | "Approve all of Group 2" | user-turn:2026-12-20/Approve all of Group 2 | 2026-12-20 |  |
+| E-082 | G02 | trigger list | English | money | "earned" | whole word | approved | "Approve all of Group 2" | user-turn:2026-12-20/Approve all of Group 2 | 2026-12-20 |  |
+| E-083 | G02 | trigger list | English | money | "earning" | whole word | approved | "Approve all of Group 2" | user-turn:2026-12-20/Approve all of Group 2 | 2026-12-20 |  |
+| E-084 | G02 | trigger list | English | money | "earnings" | whole word | approved | "Approve all of Group 2" | user-turn:2026-12-20/Approve all of Group 2 | 2026-12-20 |  |
+| E-085 | G02 | trigger list | English | money | "pay" | whole word | approved | "Approve all of Group 2" | user-turn:2026-12-20/Approve all of Group 2 | 2026-12-20 |  |
+| E-086 | G02 | trigger list | English | money | "pays" | whole word | approved | "Approve all of Group 2" | user-turn:2026-12-20/Approve all of Group 2 | 2026-12-20 |  |
+| E-087 | G02 | trigger list | English | money | "paid" | whole word | approved | "Approve all of Group 2" | user-turn:2026-12-20/Approve all of Group 2 | 2026-12-20 |  |
+| E-088 | G02 | trigger list | English | money | "paying" | whole word | approved | "Approve all of Group 2" | user-turn:2026-12-20/Approve all of Group 2 | 2026-12-20 |  |
+| E-089 | G02 | trigger list | English | money | "payment" | whole word | approved | "Approve all of Group 2" | user-turn:2026-12-20/Approve all of Group 2 | 2026-12-20 |  |
+| E-090 | G02 | trigger list | English | money | "payments" | whole word | approved | "Approve all of Group 2" | user-turn:2026-12-20/Approve all of Group 2 | 2026-12-20 |  |
+| E-091 | G02 | trigger list | English | money | "repay" | whole word | approved | "Approve all of Group 2" | user-turn:2026-12-20/Approve all of Group 2 | 2026-12-20 |  |
+| E-092 | G02 | trigger list | English | money | "repays" | whole word | approved | "Approve all of Group 2" | user-turn:2026-12-20/Approve all of Group 2 | 2026-12-20 |  |
+| E-093 | G02 | trigger list | English | money | "repaid" | whole word | approved | "Approve all of Group 2" | user-turn:2026-12-20/Approve all of Group 2 | 2026-12-20 |  |
+| E-094 | G02 | trigger list | English | money | "repaying" | whole word | approved | "Approve all of Group 2" | user-turn:2026-12-20/Approve all of Group 2 | 2026-12-20 |  |
+| E-095 | G02 | trigger list | English | money | "repayment" | whole word | approved | "Approve all of Group 2" | user-turn:2026-12-20/Approve all of Group 2 | 2026-12-20 |  |
+| E-096 | G02 | trigger list | English | money | "spend" | whole word | approved | "Approve all of Group 2" | user-turn:2026-12-20/Approve all of Group 2 | 2026-12-20 |  |
+| E-097 | G02 | trigger list | English | money | "spends" | whole word | approved | "Approve all of Group 2" | user-turn:2026-12-20/Approve all of Group 2 | 2026-12-20 |  |
+| E-098 | G02 | trigger list | English | money | "spending" | whole word | approved | "Approve all of Group 2" | user-turn:2026-12-20/Approve all of Group 2 | 2026-12-20 |  |
+| E-099 | G02 | trigger list | English | money | "afford" | whole word | approved | "Approve all of Group 2" | user-turn:2026-12-20/Approve all of Group 2 | 2026-12-20 |  |
+| E-100 | G02 | trigger list | English | money | "loan" | whole word | approved | "Approve all of Group 2" | user-turn:2026-12-20/Approve all of Group 2 | 2026-12-20 |  |
+| E-101 | G02 | trigger list | English | money | "loans" | whole word | approved | "Approve all of Group 2" | user-turn:2026-12-20/Approve all of Group 2 | 2026-12-20 |  |
+| E-102 | G02 | trigger list | English | money | "borrow" | whole word | approved | "Approve all of Group 2" | user-turn:2026-12-20/Approve all of Group 2 | 2026-12-20 |  |
+| E-103 | G02 | trigger list | English | money | "borrows" | whole word | approved | "Approve all of Group 2" | user-turn:2026-12-20/Approve all of Group 2 | 2026-12-20 |  |
+| E-104 | G02 | trigger list | English | money | "borrowed" | whole word | approved | "Approve all of Group 2" | user-turn:2026-12-20/Approve all of Group 2 | 2026-12-20 |  |
+| E-105 | G02 | trigger list | English | money | "borrowing" | whole word | approved | "Approve all of Group 2" | user-turn:2026-12-20/Approve all of Group 2 | 2026-12-20 |  |
+| E-106 | G02 | trigger list | English | money | "debt" | whole word | approved | "Approve all of Group 2" | user-turn:2026-12-20/Approve all of Group 2 | 2026-12-20 |  |
+| E-107 | G02 | trigger list | English | money | "debts" | whole word | approved | "Approve all of Group 2" | user-turn:2026-12-20/Approve all of Group 2 | 2026-12-20 |  |
+| E-108 | G02 | trigger list | English | money | "capital" | whole word | approved | "Approve all of Group 2" | user-turn:2026-12-20/Approve all of Group 2 | 2026-12-20 |  |
+| E-109 | G02 | trigger list | English | money | "savings" | whole word | approved | "Approve all of Group 2" | user-turn:2026-12-20/Approve all of Group 2 | 2026-12-20 |  |
+| E-110 | G02 | trigger list | English | money | "budget" | whole word | approved | "Approve all of Group 2" | user-turn:2026-12-20/Approve all of Group 2 | 2026-12-20 |  |
+| E-111 | G02 | trigger list | English | money | "budgets" | whole word | approved | "Approve all of Group 2" | user-turn:2026-12-20/Approve all of Group 2 | 2026-12-20 |  |
 | E-112 | G03 | trigger list | English | restocking | "new chicks" | whole word/phrase | | | | |  |
 | E-113 | G03 | trigger list | English | restocking | "new flock" | whole word/phrase | | | | |  |
 | E-114 | G03 | trigger list | English | restocking | "new birds" | whole word/phrase | | | | |  |

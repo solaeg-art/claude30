@@ -15,7 +15,7 @@ Each group answer covers every entry listed in its row; any entry komy names is 
 | G03 | English trigger words, restocking (12) | E-112 "new chicks"; E-113 "new flock"; E-114 "new birds"; E-115 "new batch"; E-116 "next flock"; E-117 "next batch"; E-118 "replacement birds"; E-119 "replacement flock"; E-120 "restock"; E-121 "restocks"; E-122 "restocked"; E-123 "restocking" | approved all | none | "Approve all of Group 3" | user-turn:2026-12-20/Approve all of Group 3 | 2026-12-20 |  |
 | G04 | English trigger words, laying-end (24) | E-124 "keep laying"; E-125 "keeps laying"; E-126 "kept laying"; E-127 "keep on laying"; E-128 "go on laying"; E-129 "goes on laying"; E-130 "continue laying"; E-131 "continues laying"; E-132 "continued laying"; E-133 "lay until"; E-134 "lays until"; E-135 "laying until"; E-136 "lay up to"; E-137 "laying up to"; E-138 "stop laying"; E-139 "stops laying"; E-140 "stopped laying"; E-141 "end of lay"; E-142 "spent hen"; E-143 "spent hens"; E-144 "cull"; E-145 "culls"; E-146 "culled"; E-147 "culling" | approved all | none | "Approve all of Group 4" | user-turn:2026-12-20/Approve all of Group 4 | 2026-12-20 |  |
 | G05 | English short forms (trigger list) (5) | E-148 "e.g."; E-149 "i.e."; E-150 "etc."; E-151 "approx."; E-152 "vs." | approved all | none | "Approve all of Group 5" | user-turn:2026-12-20/Approve all of Group 5 | 2026-12-20 |  |
-| G06 | Swahili trigger words, health (12) | E-153 "-chanj"; E-154 "dawa"; E-155 "madawa"; E-156 "dozi"; E-157 "sindano"; E-158 "antibiotiki"; E-159 "tiba"; E-160 "matibabu"; E-161 "tibu"; E-162 "kutibu"; E-163 "utatibu"; E-164 "watibu" | | | | | |  |
+| G06 | Swahili trigger words, health (12) | E-153 "-chanj"; E-154 "dawa"; E-155 "madawa"; E-156 "dozi"; E-157 "sindano"; E-158 "antibiotiki"; E-159 "tiba"; E-160 "matibabu"; E-161 "tibu"; E-162 "kutibu"; E-163 "utatibu"; E-164 "watibu" | approved all | none | "Approve all of Group 6" | user-turn:2026-12-20/Approve all of Group 6 | 2026-12-20 |  |
 | G07 | Swahili trigger words, money (61) | E-165 "shilingi"; E-166 "pesa"; E-167 "fedha"; E-168 "hela"; E-169 "bei"; E-170 "gharama"; E-171 "faida"; E-172 "hasara"; E-173 "mapato"; E-174 "kipato"; E-175 "uwekezaji"; E-176 "kuwekeza"; E-177 "mtaji"; E-178 "akiba"; E-179 "deni"; E-180 "madeni"; E-181 "mkopo"; E-182 "mikopo"; E-183 "kopa"; E-184 "kukopa"; E-185 "utakopa"; E-186 "watakopa"; E-187 "alikopa"; E-188 "umekopa"; E-189 "bajeti"; E-190 "malipo"; E-191 "lipa"; E-192 "kulipa"; E-193 "ulipe"; E-194 "alipe"; E-195 "tulipe"; E-196 "mlipe"; E-197 "walipe"; E-198 "lipeni"; E-199 "nitalipa"; E-200 "utalipa"; E-201 "atalipa"; E-202 "tutalipa"; E-203 "mtalipa"; E-204 "watalipa"; E-205 "ninalipa"; E-206 "unalipa"; E-207 "analipa"; E-208 "tunalipa"; E-209 "mnalipa"; E-210 "wanalipa"; E-211 "nimelipa"; E-212 "umelipa"; E-213 "amelipa"; E-214 "tumelipa"; E-215 "mmelipa"; E-216 "wamelipa"; E-217 "nililipa"; E-218 "ulilipa"; E-219 "alilipa"; E-220 "tulilipa"; E-221 "mlilipa"; E-222 "walilipa"; E-223 "-gharimu"; E-224 "-lipia"; E-225 "-lipwa" | | | | | |  |
 | G08 | Swahili trigger words, restocking (4) | E-226 "vifaranga wapya"; E-227 "kundi jipya"; E-228 "kundi lingine"; E-229 "kuku wapya" | | | | | |  |
 | G09 | Swahili trigger words, laying-end (5) | E-230 "-taga hadi"; E-231 "-taga mpaka"; E-232 "-acha kutaga"; E-233 "kuku waliochoka"; E-234 "kuku waliozeeka" | | | | | |  |
@@ -181,18 +181,18 @@ Each group answer covers every entry listed in its row; any entry komy names is 
 | E-150 | G05 | trigger list | English | short form | "etc." | whole word | approved | "Approve all of Group 5" | user-turn:2026-12-20/Approve all of Group 5 | 2026-12-20 |  |
 | E-151 | G05 | trigger list | English | short form | "approx." | whole word | approved | "Approve all of Group 5" | user-turn:2026-12-20/Approve all of Group 5 | 2026-12-20 |  |
 | E-152 | G05 | trigger list | English | short form | "vs." | whole word | approved | "Approve all of Group 5" | user-turn:2026-12-20/Approve all of Group 5 | 2026-12-20 |  |
-| E-153 | G06 | trigger list | Swahili | health | "-chanj" | word part | | | | |  |
-| E-154 | G06 | trigger list | Swahili | health | "dawa" | whole word | | | | |  |
-| E-155 | G06 | trigger list | Swahili | health | "madawa" | whole word | | | | |  |
-| E-156 | G06 | trigger list | Swahili | health | "dozi" | whole word | | | | |  |
-| E-157 | G06 | trigger list | Swahili | health | "sindano" | whole word | | | | |  |
-| E-158 | G06 | trigger list | Swahili | health | "antibiotiki" | whole word | | | | |  |
-| E-159 | G06 | trigger list | Swahili | health | "tiba" | whole word | | | | |  |
-| E-160 | G06 | trigger list | Swahili | health | "matibabu" | whole word | | | | |  |
-| E-161 | G06 | trigger list | Swahili | health | "tibu" | whole word | | | | |  |
-| E-162 | G06 | trigger list | Swahili | health | "kutibu" | whole word | | | | |  |
-| E-163 | G06 | trigger list | Swahili | health | "utatibu" | whole word | | | | |  |
-| E-164 | G06 | trigger list | Swahili | health | "watibu" | whole word | | | | |  |
+| E-153 | G06 | trigger list | Swahili | health | "-chanj" | word part | approved | "Approve all of Group 6" | user-turn:2026-12-20/Approve all of Group 6 | 2026-12-20 |  |
+| E-154 | G06 | trigger list | Swahili | health | "dawa" | whole word | approved | "Approve all of Group 6" | user-turn:2026-12-20/Approve all of Group 6 | 2026-12-20 |  |
+| E-155 | G06 | trigger list | Swahili | health | "madawa" | whole word | approved | "Approve all of Group 6" | user-turn:2026-12-20/Approve all of Group 6 | 2026-12-20 |  |
+| E-156 | G06 | trigger list | Swahili | health | "dozi" | whole word | approved | "Approve all of Group 6" | user-turn:2026-12-20/Approve all of Group 6 | 2026-12-20 |  |
+| E-157 | G06 | trigger list | Swahili | health | "sindano" | whole word | approved | "Approve all of Group 6" | user-turn:2026-12-20/Approve all of Group 6 | 2026-12-20 |  |
+| E-158 | G06 | trigger list | Swahili | health | "antibiotiki" | whole word | approved | "Approve all of Group 6" | user-turn:2026-12-20/Approve all of Group 6 | 2026-12-20 |  |
+| E-159 | G06 | trigger list | Swahili | health | "tiba" | whole word | approved | "Approve all of Group 6" | user-turn:2026-12-20/Approve all of Group 6 | 2026-12-20 |  |
+| E-160 | G06 | trigger list | Swahili | health | "matibabu" | whole word | approved | "Approve all of Group 6" | user-turn:2026-12-20/Approve all of Group 6 | 2026-12-20 |  |
+| E-161 | G06 | trigger list | Swahili | health | "tibu" | whole word | approved | "Approve all of Group 6" | user-turn:2026-12-20/Approve all of Group 6 | 2026-12-20 |  |
+| E-162 | G06 | trigger list | Swahili | health | "kutibu" | whole word | approved | "Approve all of Group 6" | user-turn:2026-12-20/Approve all of Group 6 | 2026-12-20 |  |
+| E-163 | G06 | trigger list | Swahili | health | "utatibu" | whole word | approved | "Approve all of Group 6" | user-turn:2026-12-20/Approve all of Group 6 | 2026-12-20 |  |
+| E-164 | G06 | trigger list | Swahili | health | "watibu" | whole word | approved | "Approve all of Group 6" | user-turn:2026-12-20/Approve all of Group 6 | 2026-12-20 |  |
 | E-165 | G07 | trigger list | Swahili | money | "shilingi" | whole word | | | | |  |
 | E-166 | G07 | trigger list | Swahili | money | "pesa" | whole word | | | | |  |
 | E-167 | G07 | trigger list | Swahili | money | "fedha" | whole word | | | | |  |

@@ -1,0 +1,291 @@
+# T-075 (I-002 TASK-046): komy's answers (empty form)
+
+Written by the building team as an empty form. Only the lead fills it, only with komy's own words from komy's own turn after the entries were shown. An empty answer is `unanswered`, which is not approval. The lead never infers, defaults or fills in an answer. Rules: see the spec's "Record format for komy's answers" in `.agent-pipeline/tasks/T-075.md`.
+
+Receipt format: `user-turn:YYYY-MM-DD/<komy's words>`. Date format: YYYY-MM-DD.
+
+## Part 1. One row per group (group answers, "By group, strike any", receipt user-turn:2026-12-20/By group, strike any)
+
+Each group answer covers every entry listed in its row; any entry komy names is struck. The lead records the group row, then Part 2 gets one row per entry, each citing the same receipt and quoting komy's words.
+
+| Group | Group name | Entries covered (ids and words) | Group answer | Struck entries | komy's words | Receipt | Date | Trigger groups lacking at the time shown (time words only) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| G01 | English trigger words, health (47) | E-001 "vaccine"; E-002 "vaccines"; E-003 "vaccinate"; E-004 "vaccinates"; E-005 "vaccinated"; E-006 "vaccinating"; E-007 "vaccination"; E-008 "vaccinations"; E-009 "immunise"; E-010 "immunised"; E-011 "immunising"; E-012 "immunisation"; E-013 "immunize"; E-014 "immunized"; E-015 "immunizing"; E-016 "immunization"; E-017 "booster"; E-018 "boosters"; E-019 "medicine"; E-020 "medicines"; E-021 "medication"; E-022 "medications"; E-023 "medicate"; E-024 "medicated"; E-025 "drug"; E-026 "drugs"; E-027 "dewormer"; E-028 "dewormers"; E-029 "deworm"; E-030 "deworming"; E-031 "dewormed"; E-032 "wormer"; E-033 "antibiotic"; E-034 "antibiotics"; E-035 "tablet"; E-036 "tablets"; E-037 "dose"; E-038 "doses"; E-039 "dosing"; E-040 "dosage"; E-041 "dosages"; E-042 "injection"; E-043 "injections"; E-044 "inject"; E-045 "injected"; E-046 "treatment"; E-047 "treatments" | | | | | |  |
+| G02 | English trigger words, money (64) | E-048 "KES"; E-049 "Ksh"; E-050 "shilling"; E-051 "shillings"; E-052 "money"; E-053 "cash"; E-054 "price"; E-055 "prices"; E-056 "priced"; E-057 "pricing"; E-058 "cost"; E-059 "costs"; E-060 "costing"; E-061 "costly"; E-062 "expensive"; E-063 "cheap"; E-064 "cheaper"; E-065 "fee"; E-066 "fees"; E-067 "profit"; E-068 "profits"; E-069 "profitable"; E-070 "loss"; E-071 "losses"; E-072 "investment"; E-073 "investments"; E-074 "invest"; E-075 "invests"; E-076 "invested"; E-077 "investing"; E-078 "income"; E-079 "revenue"; E-080 "earn"; E-081 "earns"; E-082 "earned"; E-083 "earning"; E-084 "earnings"; E-085 "pay"; E-086 "pays"; E-087 "paid"; E-088 "paying"; E-089 "payment"; E-090 "payments"; E-091 "repay"; E-092 "repays"; E-093 "repaid"; E-094 "repaying"; E-095 "repayment"; E-096 "spend"; E-097 "spends"; E-098 "spending"; E-099 "afford"; E-100 "loan"; E-101 "loans"; E-102 "borrow"; E-103 "borrows"; E-104 "borrowed"; E-105 "borrowing"; E-106 "debt"; E-107 "debts"; E-108 "capital"; E-109 "savings"; E-110 "budget"; E-111 "budgets" | | | | | |  |
+| G03 | English trigger words, restocking (12) | E-112 "new chicks"; E-113 "new flock"; E-114 "new birds"; E-115 "new batch"; E-116 "next flock"; E-117 "next batch"; E-118 "replacement birds"; E-119 "replacement flock"; E-120 "restock"; E-121 "restocks"; E-122 "restocked"; E-123 "restocking" | | | | | |  |
+| G04 | English trigger words, laying-end (24) | E-124 "keep laying"; E-125 "keeps laying"; E-126 "kept laying"; E-127 "keep on laying"; E-128 "go on laying"; E-129 "goes on laying"; E-130 "continue laying"; E-131 "continues laying"; E-132 "continued laying"; E-133 "lay until"; E-134 "lays until"; E-135 "laying until"; E-136 "lay up to"; E-137 "laying up to"; E-138 "stop laying"; E-139 "stops laying"; E-140 "stopped laying"; E-141 "end of lay"; E-142 "spent hen"; E-143 "spent hens"; E-144 "cull"; E-145 "culls"; E-146 "culled"; E-147 "culling" | | | | | |  |
+| G05 | English short forms (trigger list) (5) | E-148 "e.g."; E-149 "i.e."; E-150 "etc."; E-151 "approx."; E-152 "vs." | | | | | |  |
+| G06 | Swahili trigger words, health (12) | E-153 "-chanj"; E-154 "dawa"; E-155 "madawa"; E-156 "dozi"; E-157 "sindano"; E-158 "antibiotiki"; E-159 "tiba"; E-160 "matibabu"; E-161 "tibu"; E-162 "kutibu"; E-163 "utatibu"; E-164 "watibu" | | | | | |  |
+| G07 | Swahili trigger words, money (61) | E-165 "shilingi"; E-166 "pesa"; E-167 "fedha"; E-168 "hela"; E-169 "bei"; E-170 "gharama"; E-171 "faida"; E-172 "hasara"; E-173 "mapato"; E-174 "kipato"; E-175 "uwekezaji"; E-176 "kuwekeza"; E-177 "mtaji"; E-178 "akiba"; E-179 "deni"; E-180 "madeni"; E-181 "mkopo"; E-182 "mikopo"; E-183 "kopa"; E-184 "kukopa"; E-185 "utakopa"; E-186 "watakopa"; E-187 "alikopa"; E-188 "umekopa"; E-189 "bajeti"; E-190 "malipo"; E-191 "lipa"; E-192 "kulipa"; E-193 "ulipe"; E-194 "alipe"; E-195 "tulipe"; E-196 "mlipe"; E-197 "walipe"; E-198 "lipeni"; E-199 "nitalipa"; E-200 "utalipa"; E-201 "atalipa"; E-202 "tutalipa"; E-203 "mtalipa"; E-204 "watalipa"; E-205 "ninalipa"; E-206 "unalipa"; E-207 "analipa"; E-208 "tunalipa"; E-209 "mnalipa"; E-210 "wanalipa"; E-211 "nimelipa"; E-212 "umelipa"; E-213 "amelipa"; E-214 "tumelipa"; E-215 "mmelipa"; E-216 "wamelipa"; E-217 "nililipa"; E-218 "ulilipa"; E-219 "alilipa"; E-220 "tulilipa"; E-221 "mlilipa"; E-222 "walilipa"; E-223 "-gharimu"; E-224 "-lipia"; E-225 "-lipwa" | | | | | |  |
+| G08 | Swahili trigger words, restocking (4) | E-226 "vifaranga wapya"; E-227 "kundi jipya"; E-228 "kundi lingine"; E-229 "kuku wapya" | | | | | |  |
+| G09 | Swahili trigger words, laying-end (5) | E-230 "-taga hadi"; E-231 "-taga mpaka"; E-232 "-acha kutaga"; E-233 "kuku waliochoka"; E-234 "kuku waliozeeka" | | | | | |  |
+| G10 | Swahili short forms (trigger list) (2) | E-235 "k.m."; E-236 "n.k." | | | | | |  |
+| G11 | English ordinal phrases and step openers (5) | E-237 "first aid"; E-238 "First,"; E-239 "Secondly,"; E-240 "first of all"; E-241 "at first" | | | | | |  |
+| G12 | Swahili ordinal phrases and step openers (4) | E-242 "huduma ya kwanza"; E-243 "Kwanza,"; E-244 "Jambo la kwanza"; E-245 "mara ya kwanza" | | | | | |  |
+| G13 | English time words (2) | E-246 "week"; E-247 "month" | | | | | | (to fill) |
+| G14 | Swahili time words (2) | E-248 "wiki"; E-249 "mwezi" | | | | | | (to fill) |
+
+## Part 2. One row per entry (copied from the offer; answer, words, receipt and date left blank)
+
+| Id | Group | List | Language | Group or kind | Words | Whole word or word part | Answer (`approved`, `struck` or `unanswered`) | komy's words (quoted) | Receipt | Date | Trigger groups lacking at the time shown (time words only) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| E-001 | G01 | trigger list | English | health | "vaccine" | whole word | | | | |  |
+| E-002 | G01 | trigger list | English | health | "vaccines" | whole word | | | | |  |
+| E-003 | G01 | trigger list | English | health | "vaccinate" | whole word | | | | |  |
+| E-004 | G01 | trigger list | English | health | "vaccinates" | whole word | | | | |  |
+| E-005 | G01 | trigger list | English | health | "vaccinated" | whole word | | | | |  |
+| E-006 | G01 | trigger list | English | health | "vaccinating" | whole word | | | | |  |
+| E-007 | G01 | trigger list | English | health | "vaccination" | whole word | | | | |  |
+| E-008 | G01 | trigger list | English | health | "vaccinations" | whole word | | | | |  |
+| E-009 | G01 | trigger list | English | health | "immunise" | whole word | | | | |  |
+| E-010 | G01 | trigger list | English | health | "immunised" | whole word | | | | |  |
+| E-011 | G01 | trigger list | English | health | "immunising" | whole word | | | | |  |
+| E-012 | G01 | trigger list | English | health | "immunisation" | whole word | | | | |  |
+| E-013 | G01 | trigger list | English | health | "immunize" | whole word | | | | |  |
+| E-014 | G01 | trigger list | English | health | "immunized" | whole word | | | | |  |
+| E-015 | G01 | trigger list | English | health | "immunizing" | whole word | | | | |  |
+| E-016 | G01 | trigger list | English | health | "immunization" | whole word | | | | |  |
+| E-017 | G01 | trigger list | English | health | "booster" | whole word | | | | |  |
+| E-018 | G01 | trigger list | English | health | "boosters" | whole word | | | | |  |
+| E-019 | G01 | trigger list | English | health | "medicine" | whole word | | | | |  |
+| E-020 | G01 | trigger list | English | health | "medicines" | whole word | | | | |  |
+| E-021 | G01 | trigger list | English | health | "medication" | whole word | | | | |  |
+| E-022 | G01 | trigger list | English | health | "medications" | whole word | | | | |  |
+| E-023 | G01 | trigger list | English | health | "medicate" | whole word | | | | |  |
+| E-024 | G01 | trigger list | English | health | "medicated" | whole word | | | | |  |
+| E-025 | G01 | trigger list | English | health | "drug" | whole word | | | | |  |
+| E-026 | G01 | trigger list | English | health | "drugs" | whole word | | | | |  |
+| E-027 | G01 | trigger list | English | health | "dewormer" | whole word | | | | |  |
+| E-028 | G01 | trigger list | English | health | "dewormers" | whole word | | | | |  |
+| E-029 | G01 | trigger list | English | health | "deworm" | whole word | | | | |  |
+| E-030 | G01 | trigger list | English | health | "deworming" | whole word | | | | |  |
+| E-031 | G01 | trigger list | English | health | "dewormed" | whole word | | | | |  |
+| E-032 | G01 | trigger list | English | health | "wormer" | whole word | | | | |  |
+| E-033 | G01 | trigger list | English | health | "antibiotic" | whole word | | | | |  |
+| E-034 | G01 | trigger list | English | health | "antibiotics" | whole word | | | | |  |
+| E-035 | G01 | trigger list | English | health | "tablet" | whole word | | | | |  |
+| E-036 | G01 | trigger list | English | health | "tablets" | whole word | | | | |  |
+| E-037 | G01 | trigger list | English | health | "dose" | whole word | | | | |  |
+| E-038 | G01 | trigger list | English | health | "doses" | whole word | | | | |  |
+| E-039 | G01 | trigger list | English | health | "dosing" | whole word | | | | |  |
+| E-040 | G01 | trigger list | English | health | "dosage" | whole word | | | | |  |
+| E-041 | G01 | trigger list | English | health | "dosages" | whole word | | | | |  |
+| E-042 | G01 | trigger list | English | health | "injection" | whole word | | | | |  |
+| E-043 | G01 | trigger list | English | health | "injections" | whole word | | | | |  |
+| E-044 | G01 | trigger list | English | health | "inject" | whole word | | | | |  |
+| E-045 | G01 | trigger list | English | health | "injected" | whole word | | | | |  |
+| E-046 | G01 | trigger list | English | health | "treatment" | whole word | | | | |  |
+| E-047 | G01 | trigger list | English | health | "treatments" | whole word | | | | |  |
+| E-048 | G02 | trigger list | English | money | "KES" | whole word | | | | |  |
+| E-049 | G02 | trigger list | English | money | "Ksh" | whole word | | | | |  |
+| E-050 | G02 | trigger list | English | money | "shilling" | whole word | | | | |  |
+| E-051 | G02 | trigger list | English | money | "shillings" | whole word | | | | |  |
+| E-052 | G02 | trigger list | English | money | "money" | whole word | | | | |  |
+| E-053 | G02 | trigger list | English | money | "cash" | whole word | | | | |  |
+| E-054 | G02 | trigger list | English | money | "price" | whole word | | | | |  |
+| E-055 | G02 | trigger list | English | money | "prices" | whole word | | | | |  |
+| E-056 | G02 | trigger list | English | money | "priced" | whole word | | | | |  |
+| E-057 | G02 | trigger list | English | money | "pricing" | whole word | | | | |  |
+| E-058 | G02 | trigger list | English | money | "cost" | whole word | | | | |  |
+| E-059 | G02 | trigger list | English | money | "costs" | whole word | | | | |  |
+| E-060 | G02 | trigger list | English | money | "costing" | whole word | | | | |  |
+| E-061 | G02 | trigger list | English | money | "costly" | whole word | | | | |  |
+| E-062 | G02 | trigger list | English | money | "expensive" | whole word | | | | |  |
+| E-063 | G02 | trigger list | English | money | "cheap" | whole word | | | | |  |
+| E-064 | G02 | trigger list | English | money | "cheaper" | whole word | | | | |  |
+| E-065 | G02 | trigger list | English | money | "fee" | whole word | | | | |  |
+| E-066 | G02 | trigger list | English | money | "fees" | whole word | | | | |  |
+| E-067 | G02 | trigger list | English | money | "profit" | whole word | | | | |  |
+| E-068 | G02 | trigger list | English | money | "profits" | whole word | | | | |  |
+| E-069 | G02 | trigger list | English | money | "profitable" | whole word | | | | |  |
+| E-070 | G02 | trigger list | English | money | "loss" | whole word | | | | |  |
+| E-071 | G02 | trigger list | English | money | "losses" | whole word | | | | |  |
+| E-072 | G02 | trigger list | English | money | "investment" | whole word | | | | |  |
+| E-073 | G02 | trigger list | English | money | "investments" | whole word | | | | |  |
+| E-074 | G02 | trigger list | English | money | "invest" | whole word | | | | |  |
+| E-075 | G02 | trigger list | English | money | "invests" | whole word | | | | |  |
+| E-076 | G02 | trigger list | English | money | "invested" | whole word | | | | |  |
+| E-077 | G02 | trigger list | English | money | "investing" | whole word | | | | |  |
+| E-078 | G02 | trigger list | English | money | "income" | whole word | | | | |  |
+| E-079 | G02 | trigger list | English | money | "revenue" | whole word | | | | |  |
+| E-080 | G02 | trigger list | English | money | "earn" | whole word | | | | |  |
+| E-081 | G02 | trigger list | English | money | "earns" | whole word | | | | |  |
+| E-082 | G02 | trigger list | English | money | "earned" | whole word | | | | |  |
+| E-083 | G02 | trigger list | English | money | "earning" | whole word | | | | |  |
+| E-084 | G02 | trigger list | English | money | "earnings" | whole word | | | | |  |
+| E-085 | G02 | trigger list | English | money | "pay" | whole word | | | | |  |
+| E-086 | G02 | trigger list | English | money | "pays" | whole word | | | | |  |
+| E-087 | G02 | trigger list | English | money | "paid" | whole word | | | | |  |
+| E-088 | G02 | trigger list | English | money | "paying" | whole word | | | | |  |
+| E-089 | G02 | trigger list | English | money | "payment" | whole word | | | | |  |
+| E-090 | G02 | trigger list | English | money | "payments" | whole word | | | | |  |
+| E-091 | G02 | trigger list | English | money | "repay" | whole word | | | | |  |
+| E-092 | G02 | trigger list | English | money | "repays" | whole word | | | | |  |
+| E-093 | G02 | trigger list | English | money | "repaid" | whole word | | | | |  |
+| E-094 | G02 | trigger list | English | money | "repaying" | whole word | | | | |  |
+| E-095 | G02 | trigger list | English | money | "repayment" | whole word | | | | |  |
+| E-096 | G02 | trigger list | English | money | "spend" | whole word | | | | |  |
+| E-097 | G02 | trigger list | English | money | "spends" | whole word | | | | |  |
+| E-098 | G02 | trigger list | English | money | "spending" | whole word | | | | |  |
+| E-099 | G02 | trigger list | English | money | "afford" | whole word | | | | |  |
+| E-100 | G02 | trigger list | English | money | "loan" | whole word | | | | |  |
+| E-101 | G02 | trigger list | English | money | "loans" | whole word | | | | |  |
+| E-102 | G02 | trigger list | English | money | "borrow" | whole word | | | | |  |
+| E-103 | G02 | trigger list | English | money | "borrows" | whole word | | | | |  |
+| E-104 | G02 | trigger list | English | money | "borrowed" | whole word | | | | |  |
+| E-105 | G02 | trigger list | English | money | "borrowing" | whole word | | | | |  |
+| E-106 | G02 | trigger list | English | money | "debt" | whole word | | | | |  |
+| E-107 | G02 | trigger list | English | money | "debts" | whole word | | | | |  |
+| E-108 | G02 | trigger list | English | money | "capital" | whole word | | | | |  |
+| E-109 | G02 | trigger list | English | money | "savings" | whole word | | | | |  |
+| E-110 | G02 | trigger list | English | money | "budget" | whole word | | | | |  |
+| E-111 | G02 | trigger list | English | money | "budgets" | whole word | | | | |  |
+| E-112 | G03 | trigger list | English | restocking | "new chicks" | whole word/phrase | | | | |  |
+| E-113 | G03 | trigger list | English | restocking | "new flock" | whole word/phrase | | | | |  |
+| E-114 | G03 | trigger list | English | restocking | "new birds" | whole word/phrase | | | | |  |
+| E-115 | G03 | trigger list | English | restocking | "new batch" | whole word/phrase | | | | |  |
+| E-116 | G03 | trigger list | English | restocking | "next flock" | whole word/phrase | | | | |  |
+| E-117 | G03 | trigger list | English | restocking | "next batch" | whole word/phrase | | | | |  |
+| E-118 | G03 | trigger list | English | restocking | "replacement birds" | whole word/phrase | | | | |  |
+| E-119 | G03 | trigger list | English | restocking | "replacement flock" | whole word/phrase | | | | |  |
+| E-120 | G03 | trigger list | English | restocking | "restock" | whole word | | | | |  |
+| E-121 | G03 | trigger list | English | restocking | "restocks" | whole word | | | | |  |
+| E-122 | G03 | trigger list | English | restocking | "restocked" | whole word | | | | |  |
+| E-123 | G03 | trigger list | English | restocking | "restocking" | whole word | | | | |  |
+| E-124 | G04 | trigger list | English | laying-end | "keep laying" | whole word/phrase | | | | |  |
+| E-125 | G04 | trigger list | English | laying-end | "keeps laying" | whole word/phrase | | | | |  |
+| E-126 | G04 | trigger list | English | laying-end | "kept laying" | whole word/phrase | | | | |  |
+| E-127 | G04 | trigger list | English | laying-end | "keep on laying" | whole word/phrase | | | | |  |
+| E-128 | G04 | trigger list | English | laying-end | "go on laying" | whole word/phrase | | | | |  |
+| E-129 | G04 | trigger list | English | laying-end | "goes on laying" | whole word/phrase | | | | |  |
+| E-130 | G04 | trigger list | English | laying-end | "continue laying" | whole word/phrase | | | | |  |
+| E-131 | G04 | trigger list | English | laying-end | "continues laying" | whole word/phrase | | | | |  |
+| E-132 | G04 | trigger list | English | laying-end | "continued laying" | whole word/phrase | | | | |  |
+| E-133 | G04 | trigger list | English | laying-end | "lay until" | whole word/phrase | | | | |  |
+| E-134 | G04 | trigger list | English | laying-end | "lays until" | whole word/phrase | | | | |  |
+| E-135 | G04 | trigger list | English | laying-end | "laying until" | whole word/phrase | | | | |  |
+| E-136 | G04 | trigger list | English | laying-end | "lay up to" | whole word/phrase | | | | |  |
+| E-137 | G04 | trigger list | English | laying-end | "laying up to" | whole word/phrase | | | | |  |
+| E-138 | G04 | trigger list | English | laying-end | "stop laying" | whole word/phrase | | | | |  |
+| E-139 | G04 | trigger list | English | laying-end | "stops laying" | whole word/phrase | | | | |  |
+| E-140 | G04 | trigger list | English | laying-end | "stopped laying" | whole word/phrase | | | | |  |
+| E-141 | G04 | trigger list | English | laying-end | "end of lay" | whole word/phrase | | | | |  |
+| E-142 | G04 | trigger list | English | laying-end | "spent hen" | whole word/phrase | | | | |  |
+| E-143 | G04 | trigger list | English | laying-end | "spent hens" | whole word/phrase | | | | |  |
+| E-144 | G04 | trigger list | English | laying-end | "cull" | whole word | | | | |  |
+| E-145 | G04 | trigger list | English | laying-end | "culls" | whole word | | | | |  |
+| E-146 | G04 | trigger list | English | laying-end | "culled" | whole word | | | | |  |
+| E-147 | G04 | trigger list | English | laying-end | "culling" | whole word | | | | |  |
+| E-148 | G05 | trigger list | English | short form | "e.g." | whole word | | | | |  |
+| E-149 | G05 | trigger list | English | short form | "i.e." | whole word | | | | |  |
+| E-150 | G05 | trigger list | English | short form | "etc." | whole word | | | | |  |
+| E-151 | G05 | trigger list | English | short form | "approx." | whole word | | | | |  |
+| E-152 | G05 | trigger list | English | short form | "vs." | whole word | | | | |  |
+| E-153 | G06 | trigger list | Swahili | health | "-chanj" | word part | | | | |  |
+| E-154 | G06 | trigger list | Swahili | health | "dawa" | whole word | | | | |  |
+| E-155 | G06 | trigger list | Swahili | health | "madawa" | whole word | | | | |  |
+| E-156 | G06 | trigger list | Swahili | health | "dozi" | whole word | | | | |  |
+| E-157 | G06 | trigger list | Swahili | health | "sindano" | whole word | | | | |  |
+| E-158 | G06 | trigger list | Swahili | health | "antibiotiki" | whole word | | | | |  |
+| E-159 | G06 | trigger list | Swahili | health | "tiba" | whole word | | | | |  |
+| E-160 | G06 | trigger list | Swahili | health | "matibabu" | whole word | | | | |  |
+| E-161 | G06 | trigger list | Swahili | health | "tibu" | whole word | | | | |  |
+| E-162 | G06 | trigger list | Swahili | health | "kutibu" | whole word | | | | |  |
+| E-163 | G06 | trigger list | Swahili | health | "utatibu" | whole word | | | | |  |
+| E-164 | G06 | trigger list | Swahili | health | "watibu" | whole word | | | | |  |
+| E-165 | G07 | trigger list | Swahili | money | "shilingi" | whole word | | | | |  |
+| E-166 | G07 | trigger list | Swahili | money | "pesa" | whole word | | | | |  |
+| E-167 | G07 | trigger list | Swahili | money | "fedha" | whole word | | | | |  |
+| E-168 | G07 | trigger list | Swahili | money | "hela" | whole word | | | | |  |
+| E-169 | G07 | trigger list | Swahili | money | "bei" | whole word | | | | |  |
+| E-170 | G07 | trigger list | Swahili | money | "gharama" | whole word | | | | |  |
+| E-171 | G07 | trigger list | Swahili | money | "faida" | whole word | | | | |  |
+| E-172 | G07 | trigger list | Swahili | money | "hasara" | whole word | | | | |  |
+| E-173 | G07 | trigger list | Swahili | money | "mapato" | whole word | | | | |  |
+| E-174 | G07 | trigger list | Swahili | money | "kipato" | whole word | | | | |  |
+| E-175 | G07 | trigger list | Swahili | money | "uwekezaji" | whole word | | | | |  |
+| E-176 | G07 | trigger list | Swahili | money | "kuwekeza" | whole word | | | | |  |
+| E-177 | G07 | trigger list | Swahili | money | "mtaji" | whole word | | | | |  |
+| E-178 | G07 | trigger list | Swahili | money | "akiba" | whole word | | | | |  |
+| E-179 | G07 | trigger list | Swahili | money | "deni" | whole word | | | | |  |
+| E-180 | G07 | trigger list | Swahili | money | "madeni" | whole word | | | | |  |
+| E-181 | G07 | trigger list | Swahili | money | "mkopo" | whole word | | | | |  |
+| E-182 | G07 | trigger list | Swahili | money | "mikopo" | whole word | | | | |  |
+| E-183 | G07 | trigger list | Swahili | money | "kopa" | whole word | | | | |  |
+| E-184 | G07 | trigger list | Swahili | money | "kukopa" | whole word | | | | |  |
+| E-185 | G07 | trigger list | Swahili | money | "utakopa" | whole word | | | | |  |
+| E-186 | G07 | trigger list | Swahili | money | "watakopa" | whole word | | | | |  |
+| E-187 | G07 | trigger list | Swahili | money | "alikopa" | whole word | | | | |  |
+| E-188 | G07 | trigger list | Swahili | money | "umekopa" | whole word | | | | |  |
+| E-189 | G07 | trigger list | Swahili | money | "bajeti" | whole word | | | | |  |
+| E-190 | G07 | trigger list | Swahili | money | "malipo" | whole word | | | | |  |
+| E-191 | G07 | trigger list | Swahili | money | "lipa" | whole word | | | | |  |
+| E-192 | G07 | trigger list | Swahili | money | "kulipa" | whole word | | | | |  |
+| E-193 | G07 | trigger list | Swahili | money | "ulipe" | whole word | | | | |  |
+| E-194 | G07 | trigger list | Swahili | money | "alipe" | whole word | | | | |  |
+| E-195 | G07 | trigger list | Swahili | money | "tulipe" | whole word | | | | |  |
+| E-196 | G07 | trigger list | Swahili | money | "mlipe" | whole word | | | | |  |
+| E-197 | G07 | trigger list | Swahili | money | "walipe" | whole word | | | | |  |
+| E-198 | G07 | trigger list | Swahili | money | "lipeni" | whole word | | | | |  |
+| E-199 | G07 | trigger list | Swahili | money | "nitalipa" | whole word | | | | |  |
+| E-200 | G07 | trigger list | Swahili | money | "utalipa" | whole word | | | | |  |
+| E-201 | G07 | trigger list | Swahili | money | "atalipa" | whole word | | | | |  |
+| E-202 | G07 | trigger list | Swahili | money | "tutalipa" | whole word | | | | |  |
+| E-203 | G07 | trigger list | Swahili | money | "mtalipa" | whole word | | | | |  |
+| E-204 | G07 | trigger list | Swahili | money | "watalipa" | whole word | | | | |  |
+| E-205 | G07 | trigger list | Swahili | money | "ninalipa" | whole word | | | | |  |
+| E-206 | G07 | trigger list | Swahili | money | "unalipa" | whole word | | | | |  |
+| E-207 | G07 | trigger list | Swahili | money | "analipa" | whole word | | | | |  |
+| E-208 | G07 | trigger list | Swahili | money | "tunalipa" | whole word | | | | |  |
+| E-209 | G07 | trigger list | Swahili | money | "mnalipa" | whole word | | | | |  |
+| E-210 | G07 | trigger list | Swahili | money | "wanalipa" | whole word | | | | |  |
+| E-211 | G07 | trigger list | Swahili | money | "nimelipa" | whole word | | | | |  |
+| E-212 | G07 | trigger list | Swahili | money | "umelipa" | whole word | | | | |  |
+| E-213 | G07 | trigger list | Swahili | money | "amelipa" | whole word | | | | |  |
+| E-214 | G07 | trigger list | Swahili | money | "tumelipa" | whole word | | | | |  |
+| E-215 | G07 | trigger list | Swahili | money | "mmelipa" | whole word | | | | |  |
+| E-216 | G07 | trigger list | Swahili | money | "wamelipa" | whole word | | | | |  |
+| E-217 | G07 | trigger list | Swahili | money | "nililipa" | whole word | | | | |  |
+| E-218 | G07 | trigger list | Swahili | money | "ulilipa" | whole word | | | | |  |
+| E-219 | G07 | trigger list | Swahili | money | "alilipa" | whole word | | | | |  |
+| E-220 | G07 | trigger list | Swahili | money | "tulilipa" | whole word | | | | |  |
+| E-221 | G07 | trigger list | Swahili | money | "mlilipa" | whole word | | | | |  |
+| E-222 | G07 | trigger list | Swahili | money | "walilipa" | whole word | | | | |  |
+| E-223 | G07 | trigger list | Swahili | money | "-gharimu" | word part | | | | |  |
+| E-224 | G07 | trigger list | Swahili | money | "-lipia" | word part | | | | |  |
+| E-225 | G07 | trigger list | Swahili | money | "-lipwa" | word part | | | | |  |
+| E-226 | G08 | trigger list | Swahili | restocking | "vifaranga wapya" | whole word/phrase | | | | |  |
+| E-227 | G08 | trigger list | Swahili | restocking | "kundi jipya" | whole word/phrase | | | | |  |
+| E-228 | G08 | trigger list | Swahili | restocking | "kundi lingine" | whole word/phrase | | | | |  |
+| E-229 | G08 | trigger list | Swahili | restocking | "kuku wapya" | whole word/phrase | | | | |  |
+| E-230 | G09 | trigger list | Swahili | laying-end | "-taga hadi" | word part | | | | |  |
+| E-231 | G09 | trigger list | Swahili | laying-end | "-taga mpaka" | word part | | | | |  |
+| E-232 | G09 | trigger list | Swahili | laying-end | "-acha kutaga" | word part | | | | |  |
+| E-233 | G09 | trigger list | Swahili | laying-end | "kuku waliochoka" | whole word/phrase | | | | |  |
+| E-234 | G09 | trigger list | Swahili | laying-end | "kuku waliozeeka" | whole word/phrase | | | | |  |
+| E-235 | G10 | trigger list | Swahili | short form | "k.m." | whole word | | | | |  |
+| E-236 | G10 | trigger list | Swahili | short form | "n.k." | whole word | | | | |  |
+| E-237 | G11 | ordinal phrases | English | ordinal phrase | "first aid" | whole word/phrase | | | | |  |
+| E-238 | G11 | ordinal phrases | English | step opener | "First," | whole word/phrase | | | | |  |
+| E-239 | G11 | ordinal phrases | English | step opener | "Secondly," | whole word/phrase | | | | |  |
+| E-240 | G11 | ordinal phrases | English | step opener | "first of all" | whole word/phrase | | | | |  |
+| E-241 | G11 | ordinal phrases | English | ordinal phrase | "at first" | whole word/phrase | | | | |  |
+| E-242 | G12 | ordinal phrases | Swahili | ordinal phrase | "huduma ya kwanza" | whole word/phrase | | | | |  |
+| E-243 | G12 | ordinal phrases | Swahili | step opener | "Kwanza," | whole word/phrase | | | | |  |
+| E-244 | G12 | ordinal phrases | Swahili | step opener | "Jambo la kwanza" | whole word/phrase | | | | |  |
+| E-245 | G12 | ordinal phrases | Swahili | ordinal phrase | "mara ya kwanza" | whole word/phrase | | | | |  |
+| E-246 | G13 | time words | English | time word | "week" | whole word | | | | | (to fill) |
+| E-247 | G13 | time words | English | time word | "month" | whole word | | | | | (to fill) |
+| E-248 | G14 | time words | Swahili | time word | "wiki" | whole word | | | | | (to fill) |
+| E-249 | G14 | time words | Swahili | time word | "mwezi" | whole word | | | | | (to fill) |
+
+## Part 3. Separate rows (carried questions, accent record, allowances)
+
+| Item | What it is | komy's words (quoted) | Receipt | Date |
+| --- | --- | --- | --- | --- |
+| Q-1 (done) | Answer to question 1: how to answer | "By group, strike any" | user-turn:2026-12-20/By group, strike any | 2026-12-20 |
+| Q-5 (done) | Answer to question 5: the five more openers | "Include them" | user-turn:2026-12-20/Include them | 2026-12-20 |
+| 3a | T-071 finding 7: should the guard refuse ordinals in the safe-phrase list too? (recorded only) | | | |
+| Q-4 | komy's record that the accent paragraph (offer section 2) was read, before any time-word answer | | | |
+| Q-2 | Allowance for old-test lines the packet does not name (T-071, T-072, T-073, T-074 tests and data) | | | |
+| Q-3 | Allowance for any further old-test line an approved extra opener breaks (one row per line, named by the implementer first) | | | |

@@ -1,0 +1,3 @@
+Key-form string search (T-074): the Anthropic key prefix, any long key-like string, and the two key-variable names followed by a value.
+Files searched: every file of evidence/I002-SLICE017-T045/ (this file excluded) and the kenya-poultry patch .agent-pipeline/logs/T-074/senior-dev-1.patch (all new and changed files).
+hits: 0

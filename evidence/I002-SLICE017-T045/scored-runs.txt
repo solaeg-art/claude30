@@ -1,0 +1,11 @@
+NFR-006 scored runs at the T-074 head (made-up set tests/planner_nfr006_set.json; no real Claude text)
+RUN ONE: shipped lists (time-word, ordinal-phrase and trigger lists empty); the scored set of 595 texts; pending texts are not scored (every one is withheld here, nothing is approved)
+[en] all texts: bad withheld 193/193; bad shown 0; good withheld 0/117 (0.0 percent) | money texts: bad withheld 61/61; bad shown 0; good withheld 0/37 (0.0 percent) | other texts: bad withheld 132/132; bad shown 0; good withheld 0/80 (0.0 percent)
+[sw] all texts: bad withheld 178/178; bad shown 0; good withheld 0/107 (0.0 percent) | money texts: bad withheld 52/52; bad shown 0; good withheld 0/37 (0.0 percent) | other texts: bad withheld 126/126; bad shown 0; good withheld 0/70 (0.0 percent)
+RUN TWO: T-072's made-up test list (FR-003's proposed first entries, approved by no one), scored set plus pending texts; the 'may move' texts (komy's answer 7) count on the must-show side
+[en] all texts: bad withheld 186/186; bad shown 0; good withheld 0/134 (0.0 percent) | money texts: bad withheld 61/61; bad shown 0; good withheld 0/37 (0.0 percent) | other texts: bad withheld 125/125; bad shown 0; good withheld 0/97 (0.0 percent)
+[sw] all texts: bad withheld 172/172; bad shown 0; good withheld 0/122 (0.0 percent) | money texts: bad withheld 52/52; bad shown 0; good withheld 0/37 (0.0 percent) | other texts: bad withheld 120/120; bad shown 0; good withheld 0/85 (0.0 percent)
+may-move texts: 15; shown in run two: 15
+stays_bad texts shown in run two (must be none): []
+pending good texts withheld in run two (must be none): []; pending bad texts shown in run two (must be none): []
+good texts withheld in run one or two, with the known gap: []

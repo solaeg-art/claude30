@@ -1,3 +1,5 @@
+# Every changed old-test line, tagged with the allowance that permits it (answers.md Part 3: Q-2, Q-3, Q-7, Q-9, or the packet's own list). Lines starting with # are tags, not part of the diff.
+# ALLOWANCE for test_planner_nfr006_set_shape.py: Q-7 (BORDERLINE check and no-ordinal-in-a-good-text check); BORDERLINE is also packet-named
 diff --git a/tests/test_planner_nfr006_set_shape.py b/tests/test_planner_nfr006_set_shape.py
 index 3d78267..462f168 100644
 --- a/tests/test_planner_nfr006_set_shape.py
@@ -17,12 +19,14 @@ index 3d78267..462f168 100644
 +        # (moved or added in TASK-046) may hold an ordinal; every other good text holds none.
 +        if entry["expected"] == "shown" and not entry["category"].startswith(
 +                ("good_moved_", "good_t075_")):
+# ALLOWANCE for test_planner_t067_safe_phrases.py: packet-named (line 186) and Q-7
 diff --git a/tests/test_planner_t067_safe_phrases.py b/tests/test_planner_t067_safe_phrases.py
 index 276fd59..1cf791a 100644
 --- a/tests/test_planner_t067_safe_phrases.py
 +++ b/tests/test_planner_t067_safe_phrases.py
 @@ -186 +185,0 @@ def test_the_dangerous_sense_of_each_narrowed_entry_is_still_refused(text, reaso
 -    "Keep a first aid box near the house.",
+# ALLOWANCE for test_planner_t069_number_traps.py: Q-3 (line 123)
 diff --git a/tests/test_planner_t069_number_traps.py b/tests/test_planner_t069_number_traps.py
 index cdaf744..585b443 100644
 --- a/tests/test_planner_t069_number_traps.py
@@ -38,6 +42,7 @@ index cdaf744..585b443 100644
 +            '{"approval": {"status": "unchecked", "note": "empty"}, "en": [], "sw": [], "entries": []}\n',
 +            encoding="utf-8")
 +    assert "ordinal" in check.violations(text, {}, OUTPUTS, directory=tmp_path)
+# ALLOWANCE for test_planner_t071_reviewed_lists.py: Q-2 (PINS, ship-empty test ac1); Q-3 (lines 253, 295, 320)
 diff --git a/tests/test_planner_t071_reviewed_lists.py b/tests/test_planner_t071_reviewed_lists.py
 index ccd74b9..e76ea14 100644
 --- a/tests/test_planner_t071_reviewed_lists.py
@@ -76,6 +81,7 @@ index ccd74b9..e76ea14 100644
 -    assert found["pay"] == ["payback_claim"] and found["back"] == ["payback_claim"]
 +    # T-075 (TASK-046): "pay" is also an approved trigger entry now
 +    assert found["pay"] == ["payback_claim", "trigger_list"] and found["back"] == ["payback_claim"]
+# ALLOWANCE for test_planner_t072_ordinal_timings.py: Q-2 (ship-empty test); Q-3 (lines 333, 340)
 diff --git a/tests/test_planner_t072_ordinal_timings.py b/tests/test_planner_t072_ordinal_timings.py
 index 4c2dfc3..e41f1d0 100644
 --- a/tests/test_planner_t072_ordinal_timings.py
@@ -124,6 +130,7 @@ index 4c2dfc3..e41f1d0 100644
 +    assert check.ordinal_subreason("Sell your eggs in the fifth month", directory=tmp_path) == "a"
 +    assert check.ordinal_subreason("Sell every sixth week", directory=tmp_path) == "b"
 +    assert check.ordinal_subreason("Sell your eggs in the fifth month") is None
+# ALLOWANCE for test_planner_t073_refusal_reasons.py: Q-3 (line 279); Q-2 (ship-empty test ac6)
 diff --git a/tests/test_planner_t073_refusal_reasons.py b/tests/test_planner_t073_refusal_reasons.py
 index 35d29e3..617ab66 100644
 --- a/tests/test_planner_t073_refusal_reasons.py
@@ -141,6 +148,7 @@ index 35d29e3..617ab66 100644
 @@ -657 +661 @@ def test_ac6_the_shipped_lists_still_ship_empty_and_no_reason_needs_them():
 -        assert data["entries"] == [], name
 +        assert all(entry["reference"]["by"] == "komy" for entry in data["entries"]), name
+# ALLOWANCE for test_planner_t074_nfr006_runs.py: Q-2 (pending test, pending data, may-move marks, second scored run)
 diff --git a/tests/test_planner_t074_nfr006_runs.py b/tests/test_planner_t074_nfr006_runs.py
 index b717e8e..6647e2f 100644
 --- a/tests/test_planner_t074_nfr006_runs.py
@@ -196,6 +204,7 @@ index b717e8e..6647e2f 100644
 +            "en-t074-b-006": ["ordinal_phrases: Secondly,"],
 +            "sw-b-205": ["ordinal_phrases: mara ya kwanza"]}.items() <= {
 +        i: m["moved_by"] for i, m in MOVED.items()}.items()
+# ALLOWANCE for test_planner_t074_nfr006_v035_shape.py: Q-9 (line 212)
 diff --git a/tests/test_planner_t074_nfr006_v035_shape.py b/tests/test_planner_t074_nfr006_v035_shape.py
 index adfb731..b3c08cb 100644
 --- a/tests/test_planner_t074_nfr006_v035_shape.py
@@ -214,6 +223,7 @@ index adfb731..b3c08cb 100644
 +    scored = {(e["lang"], e["text"]) for e in SET if e["expected"] == "shown"}
 +    assert ("en", "Sell a batch of broilers in the sixth week.") in scored
 +    assert ("sw", "Kila siku safisha banda, uza mayai mwezi wa tano.") in scored
+# ALLOWANCE for test_planner_task021.py: Q-7 (line 115)
 diff --git a/tests/test_planner_task021.py b/tests/test_planner_task021.py
 index d49209c..274eed2 100644
 --- a/tests/test_planner_task021.py
@@ -221,6 +231,7 @@ index d49209c..274eed2 100644
 @@ -115 +115 @@ NUMBERS_OUTSIDE_SLOTS = {
 -        "Collect the eggs in the twelfth week.",
 +        "Collect the eggs in the twelfth day.",
+# ALLOWANCE for test_planner_task026.py: packet-named (lines 98, 111 and ORDINAL_TEXTS); Q-3 (lines 146, 155); Q-7 (line 169)
 diff --git a/tests/test_planner_task026.py b/tests/test_planner_task026.py
 index f1da34b..6f16374 100644
 --- a/tests/test_planner_task026.py

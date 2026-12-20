@@ -1,0 +1,20 @@
+ apps/planner/lists/ordinal_phrases.json      |  119 +-
+ apps/planner/lists/time_words.json           |   55 +-
+ apps/planner/lists/trigger_list.json         | 2843 +++++++++++++++++++++++++-
+ tests/planner_nfr006_pending.json            |  326 +--
+ tests/planner_nfr006_set.json                |  346 +++-
+ tests/planner_t074_v029_marks.json           |  249 ++-
+ tests/test_planner_nfr006_set_shape.py       |   13 +-
+ tests/test_planner_t067_safe_phrases.py      |    1 -
+ tests/test_planner_t069_number_traps.py      |   10 +-
+ tests/test_planner_t071_reviewed_lists.py    |   27 +-
+ tests/test_planner_t072_ordinal_timings.py   |   40 +-
+ tests/test_planner_t073_refusal_reasons.py   |   10 +-
+ tests/test_planner_t074_nfr006_runs.py       |   40 +-
+ tests/test_planner_t074_nfr006_v035_shape.py |   12 +-
+ tests/test_planner_task021.py                |    2 +-
+ tests/test_planner_task026.py                |   21 +-
+ 16 files changed, 3580 insertions(+), 534 deletions(-)
+untracked new file: tests/planner_t075_komy_answers.json (3242 lines)
+untracked new file: tests/test_planner_t075_filed_entries.py (168 lines)
+untracked new file: docs/evidence/TASK-046-evidence.md (647 lines)

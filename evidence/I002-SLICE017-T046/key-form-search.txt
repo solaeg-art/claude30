@@ -1,0 +1,5 @@
+Key-form string search (hit counts only; no match is ever shown).
+Pattern (extended regex): sk-ant|sk-[A-Za-z0-9]{20,}|ANTHROPIC_API_KEY|ANTHROPIC_AUTH_TOKEN
+1. Added lines of: git diff b5983b3 (kenya-poultry tracked files): 0 hits
+2. New kenya-poultry files (planner_t075_komy_answers.json, test_planner_t075_filed_entries.py, TASK-046-evidence.md): 0 hits
+3. This claude30 evidence folder (*.md, *.txt, *.diff), before this file was written: 0 hits

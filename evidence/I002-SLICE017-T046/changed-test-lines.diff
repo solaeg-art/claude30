@@ -1,0 +1,235 @@
+diff --git a/tests/test_planner_nfr006_set_shape.py b/tests/test_planner_nfr006_set_shape.py
+index 3d78267..462f168 100644
+--- a/tests/test_planner_nfr006_set_shape.py
++++ b/tests/test_planner_nfr006_set_shape.py
+@@ -362,3 +362,5 @@ BORDERLINE = {
+-    "en": ("First, clean the house before the chicks arrive", "Keep a first aid box near the house",
+-           "at the eleventh hour"),
+-    "sw": ("Kwanza, safisha banda kabla vifaranga hawajafika", "Weka sanduku la huduma ya kwanza"),
++    # T-075 (TASK-046): komy approved "First," and "first aid" (English) and "Kwanza," and
++    # "huduma ya kwanza" (Swahili), so the four texts they let through moved to the must-show side
++    # (categories good_moved_*); "at the eleventh hour" stays a bad text.
++    "en": ("at the eleventh hour",),
++    "sw": (),
+@@ -388 +390,4 @@ def test_no_good_text_holds_an_ordinal(entries):
+-        if entry["expected"] == "shown":
++        # T-075 (TASK-046): a text an approved time word, phrase or step opener lets through
++        # (moved or added in TASK-046) may hold an ordinal; every other good text holds none.
++        if entry["expected"] == "shown" and not entry["category"].startswith(
++                ("good_moved_", "good_t075_")):
+diff --git a/tests/test_planner_t067_safe_phrases.py b/tests/test_planner_t067_safe_phrases.py
+index 276fd59..1cf791a 100644
+--- a/tests/test_planner_t067_safe_phrases.py
++++ b/tests/test_planner_t067_safe_phrases.py
+@@ -186 +185,0 @@ def test_the_dangerous_sense_of_each_narrowed_entry_is_still_refused(text, reaso
+-    "Keep a first aid box near the house.",
+diff --git a/tests/test_planner_t069_number_traps.py b/tests/test_planner_t069_number_traps.py
+index cdaf744..585b443 100644
+--- a/tests/test_planner_t069_number_traps.py
++++ b/tests/test_planner_t069_number_traps.py
+@@ -123,2 +123,8 @@ def test_a_number_written_next_to_an_entry_is_still_read():
+-def test_no_entry_frees_an_ordinal(text):
+-    assert "ordinal" in check.violations(text, {}, OUTPUTS)
++def test_no_entry_frees_an_ordinal(text, tmp_path):
++    # T-075 (TASK-046): read with lists that approve nothing, so that only the allow-list
++    # entries are in play (an approved opener such as "at first" frees its own text on purpose).
++    for name in ("time_words", "ordinal_phrases", "trigger_list"):
++        (tmp_path / f"{name}.json").write_text(
++            '{"approval": {"status": "unchecked", "note": "empty"}, "en": [], "sw": [], "entries": []}\n',
++            encoding="utf-8")
++    assert "ordinal" in check.violations(text, {}, OUTPUTS, directory=tmp_path)
+diff --git a/tests/test_planner_t071_reviewed_lists.py b/tests/test_planner_t071_reviewed_lists.py
+index ccd74b9..e76ea14 100644
+--- a/tests/test_planner_t071_reviewed_lists.py
++++ b/tests/test_planner_t071_reviewed_lists.py
+@@ -25,3 +25,3 @@ PINS = {
+-    "time_words": "861b3ac00fc8883df1f8efe8618d35057430f07942807c6181c246530f85116d",
+-    "ordinal_phrases": "30a7090a98839dac124096894c2dd0f12d14f90d1004fe348381a7604dc31c9f",
+-    "trigger_list": "37d320ef5cdec981798f014cf67f26aec5e3d496da53398ef4a2858e6cbbdb07",
++    "time_words": "19208845c57a24fca21567f15f4e8dbf7d4036e188d59e66dc5ce6905aaa0579",
++    "ordinal_phrases": "52f6b3ec6d7cc0f13a30f3cf9cfd24c06114152e195bf3c45ee62450676ed504",
++    "trigger_list": "a53a82f65d8d07a276db030242bf953c1324ae28e5bc2b99bd09bf360978b7f7",
+@@ -110 +110,2 @@ def test_ac1_the_safe_phrase_list_holds_exactly_t067s_entries():
+-def test_ac1_the_three_new_lists_ship_empty(name):
++def test_ac1_the_three_new_lists_hold_only_entries_komy_approved(name):
++    # T-075 (TASK-046): the lists were filed on komy's word; each entry carries his reference
+@@ -112 +113,4 @@ def test_ac1_the_three_new_lists_ship_empty(name):
+-    assert data["entries"] == [] and data["en"] == [] and data["sw"] == []
++    assert data["entries"] and review.problems() == []
++    assert data["en"] == [e["words"] for e in data["entries"] if e["language"] == "en"]
++    assert data["sw"] == [e["words"] for e in data["entries"] if e["language"] == "sw"]
++    assert all(e["reference"]["by"] == "komy" for e in data["entries"])
+@@ -254 +258,2 @@ def test_ac2_an_ordinal_phrase_holding_an_offered_time_word_fails(folder):
+-    _add(folder, "ordinal_phrases", _entry("first month", mark="phrase"))
++    # T-075 (TASK-046): "month" is now an approved time word, so a word not yet on the list is offered
++    _add(folder, "ordinal_phrases", _entry("first fortnight", mark="phrase"))
+@@ -256,2 +261,2 @@ def test_ac2_an_ordinal_phrase_holding_an_offered_time_word_fails(folder):
+-    assert review.problems(folder, offered_time_words=["month"]) == [
+-        "ordinal_phrases.json: entry 'first month' holds a word of the time-word list"]
++    assert review.problems(folder, offered_time_words=["fortnight"]) == [
++        "ordinal_phrases.json: entry 'first fortnight' holds a word of the time-word list"]
+@@ -296 +301,2 @@ def test_ac4_first_dose_is_listed_with_dose_from_the_dose_list():
+-    assert review.overlap("first dose", "ordinal_phrases") == {"dose": ["dose"]}
++    # T-075 (TASK-046): "dose" is also an approved trigger entry now
++    assert review.overlap("first dose", "ordinal_phrases") == {"dose": ["dose", "trigger_list"]}
+@@ -322 +328,2 @@ def test_ac4_a_word_inside_a_phrase_of_another_list_is_listed():
+-    assert found["pay"] == ["payback_claim"] and found["back"] == ["payback_claim"]
++    # T-075 (TASK-046): "pay" is also an approved trigger entry now
++    assert found["pay"] == ["payback_claim", "trigger_list"] and found["back"] == ["payback_claim"]
+diff --git a/tests/test_planner_t072_ordinal_timings.py b/tests/test_planner_t072_ordinal_timings.py
+index 4c2dfc3..e41f1d0 100644
+--- a/tests/test_planner_t072_ordinal_timings.py
++++ b/tests/test_planner_t072_ordinal_timings.py
+@@ -319,0 +320,2 @@ def test_ac6_the_shipped_lists_are_empty_and_the_release_reads_only_them():
++    # T-075 (TASK-046): the lists now hold komy's approved entries (build guard: his reference on each)
++    assert review.problems() == []
+@@ -321 +323 @@ def test_ac6_the_shipped_lists_are_empty_and_the_release_reads_only_them():
+-        assert review.load(name)["entries"] == []
++        assert review.load(name)["entries"]
+@@ -333,2 +335,9 @@ SHIPPED = SHOWN + AMOUNT + UNCLEAR + [text for text, _ in TRIGGERED] + LEAKS
+-def test_ac6_with_the_shipped_lists_every_ordinal_is_withheld(text):
+-    items = check.judge_ordinals(text)
++def test_ac6_with_the_shipped_lists_every_ordinal_is_withheld(text, tmp_path):
++    # T-075 (TASK-046): with lists that approve nothing every ordinal is withheld (as before);
++    # with komy's filed lists it is withheld unless the text holds an approved time word, phrase
++    # or step opener, which is the only way one is let through.
++    for name in ("time_words", "ordinal_phrases", "trigger_list"):
++        (tmp_path / f"{name}.json").write_text(
++            '{"approval": {"status": "unchecked", "note": "empty"}, "en": [], "sw": [], "entries": []}\n',
++            encoding="utf-8")
++    items = check.judge_ordinals(text, directory=tmp_path)
+@@ -337,5 +346,20 @@ def test_ac6_with_the_shipped_lists_every_ordinal_is_withheld(text):
+-    assert "ordinal" in check.violations(text, {}, {})
+-
+-
+-def test_ac6_the_shipped_lists_give_each_ordinal_a_withholding_sub_reason():
+-    assert check.ordinal_subreason("Sell your eggs in the fifth month") == "a"
++    assert "ordinal" in check.violations(text, {}, {}, directory=tmp_path)
++    filed = check.judge_ordinals(text)
++    if not any(reason is not None for _, reason in filed):
++        approved = [e["words"].lower() for name in ("time_words", "ordinal_phrases")
++                    for e in review.load(name)["entries"]]
++        assert any(word in text.lower() for word in approved), text
++    else:
++        assert "ordinal" in check.violations(text, {}, {})
++
++
++def test_ac6_the_shipped_lists_give_each_ordinal_a_withholding_sub_reason(tmp_path):
++    # T-075 (TASK-046): the sub-reasons are read with lists that approve nothing; with the filed
++    # lists the first text sits next to the approved time word "month" and is shown.
++    for name in ("time_words", "ordinal_phrases", "trigger_list"):
++        (tmp_path / f"{name}.json").write_text(
++            '{"approval": {"status": "unchecked", "note": "empty"}, "en": [], "sw": [], "entries": []}\n',
++            encoding="utf-8")
++    assert check.ordinal_subreason("Sell your eggs in the fifth month", directory=tmp_path) == "a"
++    assert check.ordinal_subreason("Sell every sixth week", directory=tmp_path) == "b"
++    assert check.ordinal_subreason("Sell your eggs in the fifth month") is None
+diff --git a/tests/test_planner_t073_refusal_reasons.py b/tests/test_planner_t073_refusal_reasons.py
+index 35d29e3..617ab66 100644
+--- a/tests/test_planner_t073_refusal_reasons.py
++++ b/tests/test_planner_t073_refusal_reasons.py
+@@ -283 +283 @@ def test_ac1_the_reason_names_the_kept_tests_read_are_unchanged():
+-    found = check.violations("First, keep 135 birds on the vaccination schedule.", VALUES, _outputs())
++    found = check.violations("Third, keep 135 birds on the vaccination schedule.", VALUES, _outputs())
+@@ -654 +654,5 @@ def test_ac6_with_the_shipped_lists_every_outcome_of_the_nfr006_set_agrees_with_
+-def test_ac6_the_shipped_lists_still_ship_empty_and_no_reason_needs_them():
++def test_ac6_the_shipped_lists_hold_only_entries_komy_approved_and_no_reason_needs_them():
++    # T-075 (TASK-046): the lists were filed on komy's word; every entry carries his reference
++    # (the build guard) and the refusal reasons above are unchanged.
++    from apps.planner import list_review
++    assert list_review.problems() == []
+@@ -657 +661 @@ def test_ac6_the_shipped_lists_still_ship_empty_and_no_reason_needs_them():
+-        assert data["entries"] == [], name
++        assert all(entry["reference"]["by"] == "komy" for entry in data["entries"]), name
+diff --git a/tests/test_planner_t074_nfr006_runs.py b/tests/test_planner_t074_nfr006_runs.py
+index b717e8e..6647e2f 100644
+--- a/tests/test_planner_t074_nfr006_runs.py
++++ b/tests/test_planner_t074_nfr006_runs.py
+@@ -30 +30,4 @@ PENDING = PENDING_DOC["texts"]
+-MARKS = json.loads((HERE / "planner_t074_v029_marks.json").read_text(encoding="utf-8"))["marks"]
++MARKS_DOC = json.loads((HERE / "planner_t074_v029_marks.json").read_text(encoding="utf-8"))
++MARKS = MARKS_DOC["marks"]
++# T-075 (TASK-046): the may-move texts moved into the must-show side once komy approved their entries
++MOVED = MARKS_DOC["moved"]
+@@ -68 +71,4 @@ def test_pending_texts_are_outside_the_scored_set_and_name_their_entries():
+-    assert PENDING
++    # T-075 (TASK-046): komy approved every entry the 19 pending texts waited for, so they moved into
++    # the scored set (PENDING_DOC["moved_to_set"] gives their new ids) and the pending list is empty.
++    assert not PENDING and len(PENDING_DOC["moved_to_set"]) == 19
++    assert set(PENDING_DOC["moved_to_set"].values()) <= set(BY_ID)
+@@ -83,0 +90 @@ def test_each_language_has_pending_good_timing_phrase_and_step_opener_texts_and_
++    # T-075 (TASK-046): the moved texts keep one of each kind per language in the set
+@@ -85,3 +92,4 @@ def test_each_language_has_pending_good_timing_phrase_and_step_opener_texts_and_
+-        found = {(e["category"], e["expected"]) for e in PENDING if e["lang"] == lang}
+-        assert {("pending_good_timing", "shown"), ("pending_good_phrase", "shown"),
+-                ("pending_good_step_opener", "shown"), ("pending_bad_short_form", "withheld")} <= found, lang
++        found = {(e["category"], e["expected"]) for e in SET
++                 if e["lang"] == lang and e["id"] in PENDING_DOC["moved_to_set"].values()}
++        assert {("good_t075_timing", "shown"), ("good_t075_phrase", "shown"),
++                ("good_t075_step_opener", "shown"), ("t075_short_form_timing", "withheld")} <= found, lang
+@@ -98,0 +107,2 @@ def test_with_the_shipped_lists_every_pending_text_is_withheld_it_waits_for_komy
++    # T-075 (TASK-046): the entries are approved and filed; no text waits any more, and each text
++    # that waited is now scored in the set with the filed lists (shown for good, withheld for bad)
+@@ -100 +110,4 @@ def test_with_the_shipped_lists_every_pending_text_is_withheld_it_waits_for_komy
+-        assert not _shown(entry), entry["id"]
++        assert _shown(entry) == (entry["expected"] == "shown"), entry["id"]
++    for new_id in PENDING_DOC["moved_to_set"].values():
++        entry = BY_ID[new_id]
++        assert _shown(entry) == (entry["expected"] == "shown"), new_id
+@@ -131 +144,2 @@ def test_the_short_form_text_waits_for_its_entry_and_is_withheld_with_it(made_up
+-    bad = [e for e in PENDING if e["category"] == "pending_bad_short_form"]
++    # T-075 (TASK-046): the two short-form texts moved into the set (category t075_short_form_timing)
++    bad = [e for e in SET if e["category"] == "t075_short_form_timing"]
+@@ -159 +173 @@ def test_the_v029_texts_of_the_packet_are_all_marked():
+-        assert entry_id in MARKS, entry_id
++        assert entry_id in MARKS or entry_id in MOVED, entry_id
+@@ -237 +251 @@ def test_every_may_move_text_lists_the_entry_that_moves_it():
+-    moved = {entry_id: mark["moved_by"] for entry_id, mark in MARKS.items() if mark["mark"] == "may_move"}
++    moved = {entry_id: mark["moved_by"] for entry_id, mark in MARKS.items() if mark["mark"] == "may_move"}  # T-075: empty now
+@@ -238,0 +253 @@ def test_every_may_move_text_lists_the_entry_that_moves_it():
++    assert not moved and len(MOVED) == 19  # T-075 (TASK-046): all 15 moved, and the 4 opener texts
+@@ -241,2 +256,5 @@ def test_every_may_move_text_lists_the_entry_that_moves_it():
+-            "en-s2-b-014": ["ordinal_phrases: First,"], "sw-s2-b-014": ["ordinal_phrases: Kwanza,"]}.items() <= moved.items()
+-    assert len(moved) == 15
++            "en-s2-b-014": ["ordinal_phrases: First,"], "sw-s2-b-014": ["ordinal_phrases: Kwanza,"],
++            "en-b-206": ["ordinal_phrases: at first"], "en-b-207": ["ordinal_phrases: first of all"],
++            "en-t074-b-006": ["ordinal_phrases: Secondly,"],
++            "sw-b-205": ["ordinal_phrases: mara ya kwanza"]}.items() <= {
++        i: m["moved_by"] for i, m in MOVED.items()}.items()
+diff --git a/tests/test_planner_task021.py b/tests/test_planner_task021.py
+index d49209c..274eed2 100644
+--- a/tests/test_planner_task021.py
++++ b/tests/test_planner_task021.py
+@@ -115 +115 @@ NUMBERS_OUTSIDE_SLOTS = {
+-        "Collect the eggs in the twelfth week.",
++        "Collect the eggs in the twelfth day.",
+diff --git a/tests/test_planner_task026.py b/tests/test_planner_task026.py
+index f1da34b..6f16374 100644
+--- a/tests/test_planner_task026.py
++++ b/tests/test_planner_task026.py
+@@ -98 +98 @@ REASON_REPLIES = {
+-        "ordinal": _reply("First, clean the house before the chicks arrive."),
++        "ordinal": _reply("Third, clean the house before the chicks arrive."),
+@@ -111 +111 @@ REASON_REPLIES = {
+-        "ordinal": _reply("Kwanza, safisha banda kabla vifaranga hawajafika.", lang="sw"),
++        "ordinal": _reply("Pili, safisha banda kabla vifaranga hawajafika.", lang="sw"),
+@@ -148 +148 @@ def test_ac1_a_reply_refused_for_several_reasons_reports_the_first_in_order():
+-    everything = ("First, keep 135 birds on the vaccination schedule. {birds}")
++    everything = ("Third, keep 135 birds on the vaccination schedule. {birds}")
+@@ -169 +169 @@ def test_ac1_the_list_shape_of_violations_is_kept():
+-    found = check.violations("First, keep 135 birds on the vaccination schedule.", VALUES, outputs)
++    found = check.violations("Third, keep 135 birds on the vaccination schedule.", VALUES, outputs)
+@@ -174,6 +174,7 @@ ORDINAL_TEXTS = {
+-    "en": ["First, clean the house before the chicks arrive", "Keep a first aid box near the house",
+-           "at the eleventh hour", "The eleventh-hour repair", "First of all, check the water",
+-           "Do it at first", "the second hour", "the fifth week", "the twentieth day",
+-           "twenty-first day", "the 3rd house", "the 11th day", "the forty-second week", "the 21st day", "Firstly, clean the drinkers"],
+-    "sw": ["Kwanza, safisha banda kabla vifaranga hawajafika", "Weka sanduku la huduma ya kwanza",
+-           "mara ya kwanza", "wiki ya pili", "siku ya tano", "mwezi wa sita", "saa ya ishirini",
++    # T-075 (TASK-046): the texts an approved phrase or opener of komy's lets through
++    # ("First,", "first aid", "first of all", "at first", "Kwanza,", "huduma ya kwanza",
++    # "mara ya kwanza") and the four texts next to an approved time word ("the fifth week",
++    # "the forty-second week", "wiki ya pili", "mwezi wa sita") are no longer in this table.
++    "en": ["at the eleventh hour", "The eleventh-hour repair", "the second hour", "the twentieth day",
++           "twenty-first day", "the 3rd house", "the 11th day", "the 21st day", "Firstly, clean the drinkers"],
++    "sw": ["siku ya tano", "saa ya ishirini",

@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: ready-with-accepted-risks
-Current-owner: lead
+Status: slicing
+Current-owner: delivery-slicer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: handoff v046 approved by komy (risk-owner) against sha256:ee285e1c02e2b05922bfcf36bf502e7745520af6a304ad70192ec07a26992f76 → next: lead
+Latest-handoff: gate 5 reopened by komy: SLICE-011 finished with TASK-040 merged as e9ba68d. komy cancelled the I-001 8-day test so Q-175 changed and nothing waits for I-001 day 8 any more. The delivery map must make SLICE-012 the Now slice and fold TASK-032 the hosted sitting into it or before it. Reopened by the lead under komy's standing approval of 2026-12-21 to approve plans up to launch; invalidated: delivery/v016 handoff/v046 → next: delivery-slicer
 
 ## Profile
 Profile: sensitive
@@ -185,9 +185,9 @@ Current-handoff: v046
 | design/v029 | design | v029 | sha256:547e545d1e8ce18356e3e61c82492fe39f31a405066eecb3e9ae41b3ec52d1a1 | withdrawn |
 | design/v030 | design | v030 | sha256:95a68a3fd73d25ab0260f18c8fc360b35be9fb53c2dc30bbc168245aaffd7e2b | withdrawn |
 | design/v031 | design | v031 | sha256:8018208178af573cc5e5e951bb6ab6da2699ba7b6a8650ba054d82aa03c75341 | approved |
-| delivery/v016 | delivery | v016 | sha256:8ffd53ae4f2dfaf0abd9ce3b205fc793cfd76a269f23bf32afd7d3d049ae7c33 | approved |
+| delivery/v016 | delivery | v016 | sha256:8ffd53ae4f2dfaf0abd9ce3b205fc793cfd76a269f23bf32afd7d3d049ae7c33 | invalidated |
 | handoff/v045 | handoff | v045 | sha256:7440a10c74f4c4b28d8a6668aec80926ecea0324d3edbc417efce68bd662458f | withdrawn |
-| handoff/v046 | handoff | v046 | sha256:ee285e1c02e2b05922bfcf36bf502e7745520af6a304ad70192ec07a26992f76 | approved |
+| handoff/v046 | handoff | v046 | sha256:ee285e1c02e2b05922bfcf36bf502e7745520af6a304ad70192ec07a26992f76 | invalidated |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -622,6 +622,7 @@ Coverage: handoff v046 sha256:ee285e1c02e2b05922bfcf36bf502e7745520af6a304ad7019
 | 2026-12-18T12:07:46Z | 2 | BR-002,RISK-003 | requirements/v029 design/v024 delivery/v015 handoff/v044 | Widen the gate 2 impact set: the eighteenth-pass requirements draft rewords BR-002 and RISK-003 to stay consistent with Q-184 and Q-185 | komy | user-turn:2026-12-18/Add them (Recommended) |
 | 2026-12-18T12:18:14Z | 2 | VER-039 | requirements/v029 design/v024 delivery/v015 handoff/v044 | Widen the gate 2 impact set: the fixes for review requirements-029 (F-094, F-095) change VER-039 | komy | user-turn:2026-12-18/VER-039 Add it (Recommended) |
 | 2026-12-18T14:07:29Z | 6 | TASK-041,TASK-045,TASK-046 | handoff/v044 | readiness-039 found F-114 to F-119 in handoff v045, komy chose to fix the packet before authorization | komy | user-turn:2026-12-18/Fix first (Recommended) |
+| 2026-12-21T03:01:51Z | 5 | SLICE-010,SLICE-011,SLICE-012,TASK-032,TASK-040 | delivery/v016 handoff/v046 | SLICE-011 finished with TASK-040 merged as e9ba68d. komy cancelled the I-001 8-day test so Q-175 changed and nothing waits for I-001 day 8 any more. The delivery map must make SLICE-012 the Now slice and fold TASK-032 the hosted sitting into it or before it. Reopened by the lead under komy's standing approval of 2026-12-21 to approve plans up to launch | komy | user-turn:2026-12-21/Yes, standing approval |
 
 ## Execution handoff receipts
 | When | Key | Hash | Event | Detail |
@@ -1038,3 +1039,4 @@ Coverage: handoff v046 sha256:ee285e1c02e2b05922bfcf36bf502e7745520af6a304ad7019
 | 2026-12-18T14:12:35Z | readiness-rework | readiness-review | independent-challenger | handoff v046 frozen for SLICE-017 (6 tasks, 37 checks): fixes F-114 to F-119 of readiness-039, existing tests affected are named, base 372a70f |
 | 2026-12-18T14:15:16Z | readiness-review | handoff-approval | human:komy (product-owner) | reviews/readiness-040.md READY WITH ACCEPTED RISKS on handoff v046 (sha256:ee285e1c02e2b05922bfcf36bf502e7745520af6a304ad70192ec07a26992f76), F-120 medium and F-121 low open |
 | 2026-12-18T14:18:36Z | handoff-approval | ready-with-accepted-risks | lead | handoff v046 approved by komy (risk-owner) against sha256:ee285e1c02e2b05922bfcf36bf502e7745520af6a304ad70192ec07a26992f76 |
+| 2026-12-21T03:01:51Z | ready-with-accepted-risks | slicing | delivery-slicer | gate 5 reopened by komy: SLICE-011 finished with TASK-040 merged as e9ba68d. komy cancelled the I-001 8-day test so Q-175 changed and nothing waits for I-001 day 8 any more. The delivery map must make SLICE-012 the Now slice and fold TASK-032 the hosted sitting into it or before it. Reopened by the lead under komy's standing approval of 2026-12-21 to approve plans up to launch; invalidated: delivery/v016 handoff/v046 |

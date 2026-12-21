@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: requirements-approved
+Status: design-rework
 Current-owner: system-designer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: requirements v041 approved by komy (product-owner) against sha256:4119337e62644ed68bbf6437a966c22ec7a245d32afb5422f15408232780dafe → next: system-designer
+Latest-handoff: gate 4 reopened by komy: Requirements v041 approved (Q-216 to Q-222); no gate-3 decision changed (designer assessment: DEC-041 and DEC-046 stand), so the design is reopened directly to carry v041 and review design-031 F-085, F-086 into the draft; invalidated: design/v031 delivery/v017 handoff/v048 → next: system-designer
 
 ## Profile
 Profile: sensitive
@@ -650,6 +650,7 @@ Coverage: requirements v041 sha256:4119337e62644ed68bbf6437a966c22ec7a245d32afb5
 | 2026-12-21T03:01:51Z | 5 | SLICE-010,SLICE-011,SLICE-012,TASK-032,TASK-040 | delivery/v016 handoff/v046 | SLICE-011 finished with TASK-040 merged as e9ba68d. komy cancelled the I-001 8-day test so Q-175 changed and nothing waits for I-001 day 8 any more. The delivery map must make SLICE-012 the Now slice and fold TASK-032 the hosted sitting into it or before it. Reopened by the lead under komy's standing approval of 2026-12-21 to approve plans up to launch | komy | user-turn:2026-12-21/Yes, standing approval |
 | 2026-12-21T16:14:28Z | 3 | DEC-035,ADR-022,SLICE-012,TASK-047,TASK-050,TASK-051,TASK-053 | design/v031 delivery/v017 handoff/v048 | Change-control return from execution T-076 (TASK-047 SPIKE-012, handoff v048 exported at 81ee697): OpenAI deprecated gpt-image-2 and gpt-image-2-2026-04-21 (announced 2026-11-10, shutdown 2027-02-10, replacements gpt-image-2.6-sunburst or gpt-image-2.6-flare; developers.openai.com/api/docs/deprecations read 2026-12-21). DEC-035 and ADR-022 pin gpt-image-2, which cannot serve launch. komy chose to pick a newer model before the spike; no paid request was made. | komy | user-turn:2026-12-21/Pick newer model first |
 | 2026-12-21T16:31:36Z | 2 | NFR-007,FR-025,VER-037,RISK-217,RISK-228 | requirements/v035 design/v031 delivery/v017 handoff/v048 | Small wording fix only (review design-031 F-085, Q-216): gpt-image-2.6-flare has no fixed per-picture cost, so pictures already running can pass the KES 10,000 picture budget by their excess over the hold; NFR-007 'never passes' cannot be guaranteed. komy (sponsor) chose to stop all pictures until back under budget (Q-216 A) and accepted that the requirement still needs a small wording fix. | komy | user-turn:2026-12-21/Change my answer |
+| 2026-12-21T17:00:35Z | 4 | ADR-022,RISK-217,RISK-228,VER-216 | design/v031 delivery/v017 handoff/v048 | Requirements v041 approved (Q-216 to Q-222); no gate-3 decision changed (designer assessment: DEC-041 and DEC-046 stand), so the design is reopened directly to carry v041 and review design-031 F-085, F-086 into the draft | komy | user-turn:2026-12-21/Yes, reopen design (Recommended) |
 
 ## Execution handoff receipts
 | When | Key | Hash | Event | Detail |
@@ -1090,3 +1091,4 @@ Coverage: requirements v041 sha256:4119337e62644ed68bbf6437a966c22ec7a245d32afb5
 | 2026-12-21T16:56:14Z | requirements-rework | requirements-review | independent-challenger | F-117, F-118 rework; Q-222 one rule (user-turn:2026-12-21/Yes, one rule) |
 | 2026-12-21T16:59:02Z | requirements-review | requirements-approval | human:komy (product-owner) | requirements-039 PASS (F-119 low, non-blocking) |
 | 2026-12-21T16:59:26Z | requirements-approval | requirements-approved | system-designer | requirements v041 approved by komy (product-owner) against sha256:4119337e62644ed68bbf6437a966c22ec7a245d32afb5422f15408232780dafe |
+| 2026-12-21T17:00:35Z | requirements-approved | design-rework | system-designer | gate 4 reopened by komy: Requirements v041 approved (Q-216 to Q-222); no gate-3 decision changed (designer assessment: DEC-041 and DEC-046 stand), so the design is reopened directly to carry v041 and review design-031 F-085, F-086 into the draft; invalidated: design/v031 delivery/v017 handoff/v048 |

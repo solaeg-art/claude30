@@ -1,0 +1,33 @@
+PASS socket block works (a connect attempt raises)
+PASS 12 requests: only ADR-022 (2) fields, no user, no other answer, no link, digits only plan numbers  [[]]
+PASS twin fixtures byte-identical (en)
+PASS twin fixtures byte-identical (sw)
+PASS a changed bird number changes the request
+PASS no length/width/height words in any prompt
+PASS Ruling B lines present
+wrote docs to /tmp/spike012-proof-4jmomvbx/docs
+PASS instructions.md lists sha256 of every block, all match
+PASS scrub removes key-form
+PASS scan finds a planted key-form string (exit 1)
+PASS dummy Authorization is not key-shaped
+PASS script never reads environment for a key (no getenv, environ used only for FAKE_ test knobs)
+PASS live run refused without --live
+PASS live run refused while settings unconfirmed
+PASS kill -9 then resume: no request sent twice  [calls before kill 4, total 10]
+PASS resume: interrupted item recorded, not resent; all 10 have a row  [Counter({'ok': 9, 'interrupted_no_answer': 1})]
+PASS every fake call used the dummy Authorization only
+PASS no socket attempt (this process; the fake-mode runs block sockets themselves and all succeeded)
+PASS cap USD 0.20 stops after 4 pictures (4 x 0.041 counted, not given cost)  [4 rows]
+PASS cap default is USD 2.60
+PASS ladder stops at jpeg 40 (30 pictures, CHOSEN round 3)  [CHOSEN: round 3 (jpeg 40): all 10 at most 300000 bytes]
+PASS ladder rungs sent in order
+PASS all rungs too big: 50 pictures then S13 line, cap not reached
+PASS --max-rounds 2 option limits the ladder
+PASS 12 supplementary pictures at round 3 setting, all ok
+PASS full ladder worst case + probe + 12 supp fits under 2.60 (62 x 0.041 + 0.041)  [2.583]
+PASS a 503 is resent once, recorded, not billed
+PASS review.html has English and Swahili blocks with bytes, time, labels
+PASS requests.jsonl rows hold the exact body, no user field
+PASS key-form scan over proof output, script folder, evidence folder: 0 found (planted file excluded)
+
+30 of 30 checks passed

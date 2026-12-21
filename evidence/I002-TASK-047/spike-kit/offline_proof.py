@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Offline proof (T-076 Open question 10). Fake transport, sockets blocked. No request to any host."""
+"""Offline proof (T-076 Open question 10; pass 2: flare, complexity, usage, sunburst). Fake transport, sockets blocked. No request to any host."""
 import json, os, re, shutil, signal, socket, subprocess, sys, tempfile, time
 from pathlib import Path
 HERE = Path(__file__).resolve().parent
@@ -40,6 +40,11 @@ for lang in LANGS:
 c = R.canon(R.build_body({"county": "Nakuru", "types": {"layers": {"birds": 1201, "houses": 1}}}, "en", "jpeg", 60))
 check("a changed bird number changes the request", c != a)
 check("no length/width/height words in any prompt", not any(re.search(r"length|width|height|metre|metres", R.build_body(FIXTURES[n]["plan"], l, "jpeg", 80)["prompt"], re.I) for n in FIXTURES for l in LANGS))
+bj = [R.build_body(FIXTURES[n]["plan"], l, f, c) for n in FIXTURES for l in LANGS for f, c in S.RUNGS]
+check("every request: model flare alias, complexity medium, no user, no safety_identifier", all(b["model"] == "gpt-image-2.6-flare" and b["complexity"] == "medium" and "user" not in b and "safety_identifier" not in b and b["n"] == 1 and b["quality"] == "medium" and b["size"] == "1536x1024" for b in bj))
+sb = R.build_body(FIXTURES["layers-only"]["plan"], "en", "jpeg", 40, model=S.SUNBURST_MODEL_ID); fb = R.build_body(FIXTURES["layers-only"]["plan"], "en", "jpeg", 40)
+check("sunburst request differs from flare only in the model", {k for k in sb if sb[k] != fb[k]} == {"model"} and list(sb) == list(fb))
+check("cost by usage: 300 text + 1650 out = USD 0.051; no usage -> None", str(R.cost_of({"output_tokens": 1650, "input_tokens_details": {"text_tokens": 300, "image_tokens": 0}})) == "0.051" and R.cost_of(None) is None)
 check("Ruling B lines present", all(x in R.build_body(FIXTURES["mix"]["plan"], "sw", "jpeg", 80)["prompt"] for x in (I.RULE_FRAME, I.RULE_NUMBERS)))
 
 # --- docs hashes recorded
@@ -61,8 +66,8 @@ check("script never reads environment for a key (no getenv, environ used only fo
       all(m.startswith("FAKE_") for m in re.findall(r"os\.environ(?:\.get)?[\(\[]\"(\w+)\"", src)))
 rc = subprocess.run([sys.executable, str(HERE / "run_spike.py"), "run", "--round", "1", "--state", str(tmp / "s0")], capture_output=True)
 check("live run refused without --live", rc.returncode != 0 and b"--live" in (rc.stderr + rc.stdout))
-rc = subprocess.run([sys.executable, str(HERE / "run_spike.py"), "run", "--live", "--state", str(tmp / "s0")], capture_output=True)
-check("live run refused while settings unconfirmed", rc.returncode != 0 and b"not confirmed" in (rc.stderr + rc.stdout))
+check("settings cite SRC-067 and name the flare alias", S.CONFIRMED_FROM_DOCS and "SRC-067" in S.SOURCE and S.MODEL_ID == "gpt-image-2.6-flare" and S.SUNBURST_MODEL_ID == "gpt-image-2.6-sunburst")
+check("prices are Standard 5 / 8 / 30 per 1M", (S.PRICE_TEXT_IN, S.PRICE_IMAGE_IN, S.PRICE_IMAGE_OUT) == (5, 8, 30))
 
 # --- fake runs through run_spike as subprocess (sockets are not even imported to connect)
 def run(fake, *args, env=None, wait=True):
@@ -91,9 +96,13 @@ check("every fake call used the dummy Authorization only", all(c["auth"] == S.DU
 check("no socket attempt (this process; the fake-mode runs block sockets themselves and all succeeded)", not attempts)
 
 # cap
-f2 = tmp / "cap"; out = run(f2, "run", "--round", "1", "--cap-usd", "0.2")
+f2 = tmp / "cap"; out = run(f2, "run", "--round", "1", "--cap-usd", "0.30")
 rows = [json.loads(l) for l in (f2 / "results.jsonl").read_text().splitlines()]
-check("cap USD 0.20 stops after 4 pictures (4 x 0.041 counted, not given cost)", len(rows) == 4 and "CAP" in out.stdout, f"{len(rows)} rows")
+check("cap USD 0.30 with USD 0.05 kept for sunburst stops flare after 4 pictures (4 x 0.051)", len(rows) == 4 and "CAP" in out.stdout, f"{len(rows)} rows")
+out = run(f2, "sunburst", "--round", "1", "--cap-usd", "0.30")
+rows = [json.loads(l) for l in (f2 / "results.jsonl").read_text().splitlines()]
+check("the reserved USD 0.05 lets the sunburst picture still run under the same cap", rows[-1]["key"].endswith(":sunburst") and rows[-1]["outcome"] == "ok" and rows[-1]["model_requested"] == "gpt-image-2.6-sunburst", rows[-1]["key"])
+check("results rows hold model_returned, output_tokens 1650, cost by usage, billed", all(r["model_returned"] and r["output_tokens"] == 1650 and r["cost_usd"] == "0.051" and r["billed"].startswith("yes") for r in rows if r["outcome"] == "ok"))
 check("cap default is USD 2.60", str(S.CAP_USD) == "2.60")
 
 # ladder: jpeg80 and 60 too big, jpeg40 fits
@@ -112,15 +121,32 @@ out = run(f3, "supp", "--round", "3")
 check("12 supplementary pictures at round 3 setting, all ok", len(calls(f3)) == 42 and "supplementary: done" in out.stdout)
 rs = [json.loads(l) for l in (f3 / "results.jsonl").read_text().splitlines()]
 spent = sum(float(r["spend_counted"]) for r in rs)
-check("full ladder worst case + probe + 12 supp fits under 2.60 (62 x 0.041 + 0.041)", 63 * 0.041 <= 2.60, f"{63*0.041:.3f}")
+out = run(f3, "sunburst", "--round", "3")
+sent = [json.loads(l) for l in (f3 / "sent.jsonl").read_text().splitlines()]
+b_f = next(r["body"] for r in sent if r["key"] == "3:layers-only:en:s1"); b_s = next(r["body"] for r in sent if r["key"] == "3:layers-only:en:s1:sunburst")
+check("recorded sunburst request equals the flare one of the same round except model", {k for k in b_s if b_s[k] != b_f[k]} == {"model"} and len(calls(f3)) == 43)
+spent3 = sum(float(r["spend_counted"]) for r in [json.loads(l) for l in (f3 / "results.jsonl").read_text().splitlines()])
+check("ladder to round 3 + 12 supplementary + sunburst: spend under the cap", spent3 < 2.60, f"{spent3:.3f}")
+# no usage
+f7 = tmp / "nousage"; out = run(f7, "run", "--round", "1", "--cap-usd", "1.0", env={"FAKE_NOUSAGE": "3"})
+rs = [json.loads(l) for l in (f7 / "results.jsonl").read_text().splitlines()]
+check("reply without usage counts the highest cost seen (0.051) and is flagged", rs[2]["spend_counted"] == "0.051" and rs[2]["usage_missing"] and "FINDING" in out.stdout)
+f8 = tmp / "nousage1"; out = run(f8, "run", "--round", "1", "--cap-usd", "1.0", env={"FAKE_NOUSAGE": "1"})
+rs = [json.loads(l) for l in (f8 / "results.jsonl").read_text().splitlines()]
+check("first reply without usage counts USD 0.07", rs[0]["spend_counted"] == "0.07")
+f9 = tmp / "reject"; out = run(f9, "run", "--round", "1", env={"FAKE_FAIL": "2:400"})
+check("a 400 rejection stops the run for the lead (S9), no blind resend", len(calls(f9)) == 2 and "S9" in out.stdout)
 # resend rule
 f6 = tmp / "resend"; out = run(f6, "run", "--round", "1", env={"FAKE_FAIL": "2:503"})
 rs = [json.loads(l) for l in (f6 / "results.jsonl").read_text().splitlines()]
-check("a 503 is resent once, recorded, not billed", len(calls(f6)) == 11 and sum(1 for r in rs if r["outcome"] == "short_resent") == 1)
+check("a 503 is resent once and recorded with its billed note", len(calls(f6)) == 11 and sum(1 for r in rs if r["outcome"] == "short_resent") == 1 and any("usage page" in r["billed"] for r in rs))
 # export, review, report, scan on outputs
-ev = tmp / "ev"; run(f3, "export", "--round", "3", "--out", str(ev)); run(f3, "review", "--round", "3", "--out", str(ev)); run(f3, "report", "--out", str(ev))
+ev = tmp / "ev"; run(f3, "export", "--round", "3", "--out", str(ev)); run(f3, "review", "--round", "3", "--out", str(ev)); run(f3, "report", "--out", str(ev), "--round", "3", "--kes-rate", "130")
 page = (ev / "review.html").read_text()
-check("review.html has English and Swahili blocks with bytes, time, labels", "<h2>English</h2>" in page and "<h2>Swahili</h2>" in page and "labels sent:" in page and "bytes" in page)
+check("review.html has English and Swahili blocks with bytes, time, labels", "<h2>English (the 5" in page and "<h2>Swahili (the 5" in page and "labels sent" in page and "bytes" in page)
+rep = (ev / "report.md").read_text()
+check("report: round sizes, hold (highest + 10 per cent, KES rounded up), sunburst apart, billed failures", "Each round" in rep and "KES 8" in rep and "Sunburst comparison" in rep and "billed?" in rep, [l for l in rep.splitlines() if "Highest flare" in l][0][:120])
+check("review page: sunburst apart as information only, tokens and model shown", "information only" in page and "image output tokens" in page and "model returned" in page)
 check("requests.jsonl rows hold the exact body, no user field", all("user" not in json.loads(l)["body"] for l in (ev / "requests.jsonl").read_text().splitlines()))
 rc = subprocess.run([sys.executable, str(HERE / "run_spike.py"), "scan", str(tmp), str(HERE), "/home/user/claude30/evidence/I002-TASK-047"], capture_output=True, text=True)
 check("key-form scan over proof output, script folder, evidence folder: 0 found (planted file excluded)", 

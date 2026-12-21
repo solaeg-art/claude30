@@ -6,27 +6,30 @@ from decimal import Decimal
 ENDPOINT = "https://api.openai.com/v1/images/generations"
 DUMMY_AUTHORIZATION = "Bearer PLACEHOLDER-NOT-A-KEY"
 
-# UNCONFIRMED (T-076 Open question 7, pass 1): published OpenAI docs could not be read in the
-# prepare session (host not allowed by the session proxy). Model id, field names, size value and
-# token prices below are from the lead's/ADR-022 wording and the implementer's recall of the
-# gpt-image-1 API, NOT from a published page. The lead confirms them (or edits them) and sets
-# CONFIRMED_FROM_DOCS = True; until then live commands need --accept-unconfirmed.
-CONFIRMED_FROM_DOCS = False
-MODEL_ID = "gpt-image-2"
+# Model, fields and prices: .discovery/I-002/evidence/SRC-067.md (lead's capture of OpenAI's docs,
+# read 2026-12-21; medium confidence, second hand). A field or id the live endpoint rejects stops
+# the run for the lead (S9); the script never guesses.
+CONFIRMED_FROM_DOCS = True
+SOURCE = "SRC-067 (read 2026-12-21)"
+MODEL_ID = "gpt-image-2.6-flare"            # alias, no dated snapshot; reply `model` is recorded
+SUNBURST_MODEL_ID = "gpt-image-2.6-sunburst"  # one comparison picture, reported apart
+COMPLEXITY = "medium"                        # sent on every request
 SIZE = "1536x1024"
 QUALITY = "medium"
-FIELD_FORMAT = "output_format"            # value "jpeg" | "webp" | "png"
-FIELD_COMPRESSION = "output_compression"  # integer 0-100, jpeg and webp only
+FIELD_FORMAT = "output_format"               # jpeg | webp | png
+FIELD_COMPRESSION = "output_compression"     # 0-100, jpeg and webp only
+# never sent: user, safety_identifier
 
-# Token prices, USD per million tokens. None = not confirmed: cost reads "not given" and the
-# script counts the fallback below toward the cap (SRC-066: about USD 0.041 a picture).
-PRICE_TEXT_IN = None
-PRICE_IMAGE_IN = None
-PRICE_IMAGE_OUT = None
-PRICE_SOURCE = "not confirmed (docs unreachable in prepare session)"
-FALLBACK_PER_PICTURE = Decimal("0.041")
+# Standard prices, USD per 1M tokens (SRC-067 Q5): same for flare and sunburst.
+PRICE_TEXT_IN = Decimal("5")
+PRICE_IMAGE_IN = Decimal("8")
+PRICE_IMAGE_OUT = Decimal("30")
+PRICE_SOURCE = "Standard tier, USD per 1M tokens: text input 5, image input 8, image output 30; SRC-067 Q5, read 2026-12-21"
+TOKEN_LINE = 1650                            # packet check line: image output tokens a picture
+# Q14: a reply without usage counts the highest cost seen so far, else this figure.
+NO_USAGE_FALLBACK = Decimal("0.07")
+SUNBURST_RESERVE = Decimal("0.05")           # Q15: kept under the cap until the sunburst picture is made
 
-# The ladder (Goal, Procedure): whole 10-picture rounds, highest quality first.
 RUNGS = [("jpeg", 80), ("jpeg", 60), ("jpeg", 40), ("jpeg", 20), ("webp", 40)]
 CAP_USD = Decimal("2.60")
 MAX_RESENDS = 5

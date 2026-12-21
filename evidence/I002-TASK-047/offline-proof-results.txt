@@ -4,30 +4,42 @@ PASS twin fixtures byte-identical (en)
 PASS twin fixtures byte-identical (sw)
 PASS a changed bird number changes the request
 PASS no length/width/height words in any prompt
+PASS every request: model flare alias, complexity medium, no user, no safety_identifier
+PASS sunburst request differs from flare only in the model
+PASS cost by usage: 300 text + 1650 out = USD 0.051; no usage -> None
 PASS Ruling B lines present
-wrote docs to /tmp/spike012-proof-4jmomvbx/docs
+wrote docs to /tmp/spike012-proof-7c7do9mz/docs
 PASS instructions.md lists sha256 of every block, all match
 PASS scrub removes key-form
 PASS scan finds a planted key-form string (exit 1)
 PASS dummy Authorization is not key-shaped
 PASS script never reads environment for a key (no getenv, environ used only for FAKE_ test knobs)
 PASS live run refused without --live
-PASS live run refused while settings unconfirmed
+PASS settings cite SRC-067 and name the flare alias
+PASS prices are Standard 5 / 8 / 30 per 1M
 PASS kill -9 then resume: no request sent twice  [calls before kill 4, total 10]
 PASS resume: interrupted item recorded, not resent; all 10 have a row  [Counter({'ok': 9, 'interrupted_no_answer': 1})]
 PASS every fake call used the dummy Authorization only
 PASS no socket attempt (this process; the fake-mode runs block sockets themselves and all succeeded)
-PASS cap USD 0.20 stops after 4 pictures (4 x 0.041 counted, not given cost)  [4 rows]
+PASS cap USD 0.30 with USD 0.05 kept for sunburst stops flare after 4 pictures (4 x 0.051)  [4 rows]
+PASS the reserved USD 0.05 lets the sunburst picture still run under the same cap  [1:layers-only:en:s1:sunburst]
+PASS results rows hold model_returned, output_tokens 1650, cost by usage, billed
 PASS cap default is USD 2.60
 PASS ladder stops at jpeg 40 (30 pictures, CHOSEN round 3)  [CHOSEN: round 3 (jpeg 40): all 10 at most 300000 bytes]
 PASS ladder rungs sent in order
 PASS all rungs too big: 50 pictures then S13 line, cap not reached
 PASS --max-rounds 2 option limits the ladder
 PASS 12 supplementary pictures at round 3 setting, all ok
-PASS full ladder worst case + probe + 12 supp fits under 2.60 (62 x 0.041 + 0.041)  [2.583]
-PASS a 503 is resent once, recorded, not billed
+PASS recorded sunburst request equals the flare one of the same round except model
+PASS ladder to round 3 + 12 supplementary + sunburst: spend under the cap  [2.193]
+PASS reply without usage counts the highest cost seen (0.051) and is flagged
+PASS first reply without usage counts USD 0.07
+PASS a 400 rejection stops the run for the lead (S9), no blind resend
+PASS a 503 is resent once and recorded with its billed note
 PASS review.html has English and Swahili blocks with bytes, time, labels
+PASS report: round sizes, hold (highest + 10 per cent, KES rounded up), sunburst apart, billed failures  [Highest flare cost plus 10 per cent: USD 0.05610; at komy's rate 130 KES per USD, rounded up to the next shilling: KES 8]
+PASS review page: sunburst apart as information only, tokens and model shown
 PASS requests.jsonl rows hold the exact body, no user field
 PASS key-form scan over proof output, script folder, evidence folder: 0 found (planted file excluded)
 
-30 of 30 checks passed
+42 of 42 checks passed

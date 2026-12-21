@@ -4,7 +4,7 @@ For TASK-050: its fixed instructions must equal these byte for byte. Any change 
 
 The prompt is: subject head, rule.frame, rule.numbers, rule.labels, rule.new, then (subject 1) one s1.type block per bird type in the order layers, broilers, kienyeji and s1.places; (subjects 2, 3) one line `Bird type: <t>, <n> birds. ` plus s2s3.type; last the county line. Lines are joined by a single newline.
 
-Subjects covered: 1 (whole farm, the 10 criteria pictures) and, as supplementary pictures (komy agreed), 2 (cutaway) and 3 (inside view) for each bird type in both languages.
+Subjects covered: 1 (whole farm, the 10 criteria pictures) and, as supplementary pictures (komy agreed), 2 (cutaway) and 3 (inside view) for each bird type in both languages. Any subject left unmade by the USD 2.60 stop is named in report.md.
 
 Labels are DRAFT part names (made up, not approved; TASK-048 entries must equal them or spelling is rechecked).
 

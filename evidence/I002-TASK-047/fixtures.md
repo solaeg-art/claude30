@@ -53,6 +53,6 @@ Only the plan fields are sent. The other answers are listed to show they are nev
 | mesh | ukuta wa wavu |
 | dwarf | ukuta mfupi wa matofali |
 
-## Request settings (UNCONFIRMED from published docs)
+## Request settings (from SRC-067 (read 2026-12-21), second-hand capture of OpenAI's docs, medium confidence)
 
-model `gpt-image-2`, size `1536x1024`, quality `medium`, fields `output_format`, `output_compression`, n 1. Prices: not confirmed (docs unreachable in prepare session). Published docs were not reachable in the prepare pass (proxy refused the host).
+model `gpt-image-2.6-flare` (comparison picture: `gpt-image-2.6-sunburst`), `complexity` medium, size `1536x1024`, quality `medium`, fields `output_format`, `output_compression`, n 1; no `user`, no `safety_identifier`. Prices: Standard tier, USD per 1M tokens: text input 5, image input 8, image output 30; SRC-067 Q5, read 2026-12-21.

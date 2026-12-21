@@ -10,12 +10,12 @@
 Initiative: I-003
 Title: Rental home app with checked video tours (Kenya first, Qatar later)
 Created: 2026-12-18T08:27:53Z
-Status: discovery
-Current-owner: business-analyst
+Status: requirements-review
+Current-owner: independent-challenger
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: Requester confirmed restated idea (rental app where every listing has a recent checked video/3D tour so renters decide without travelling to many viewings), Kenya first then Qatar, own project: 'I'm thinking Kenya because I'm planning, to move there eventually. And this is for me. The project is mine. It's not for someone else. Yeah.' (user-turn:2026-12-18) → next: business-analyst
+Latest-handoff: SRC-007 structure fixed by researcher, requirements v002 frozen sha256:54c704137b07ca45bc063a7f812df2e8cd36f0e0c9574022e7ddc6c265bff8ab → next: independent-challenger
 
 ## Profile
 Profile: sensitive
@@ -60,7 +60,8 @@ Current-handoff: none
 
 | Key | Type | Version | Hash | State |
 | --- | --- | --- | --- | --- |
-| requirements/v001 | requirements | v001 | sha256:b2fd5d1c34581f7f473e20c8551ec15cb3559b351b5409e47bb8e7416395a875 | candidate |
+| requirements/v001 | requirements | v001 | sha256:b2fd5d1c34581f7f473e20c8551ec15cb3559b351b5409e47bb8e7416395a875 | withdrawn |
+| requirements/v002 | requirements | v002 | sha256:54c704137b07ca45bc063a7f812df2e8cd36f0e0c9574022e7ddc6c265bff8ab | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -135,3 +136,4 @@ Coverage: not computed
 | When | From | To | Owner | Evidence |
 | --- | --- | --- | --- | --- |
 | 2026-12-18T08:27:55Z | intake | discovery | business-analyst | Requester confirmed restated idea (rental app where every listing has a recent checked video/3D tour so renters decide without travelling to many viewings), Kenya first then Qatar, own project: 'I'm thinking Kenya because I'm planning, to move there eventually. And this is for me. The project is mine. It's not for someone else. Yeah.' (user-turn:2026-12-18) |
+| 2026-12-21T20:10:40Z | discovery | requirements-review | independent-challenger | SRC-007 structure fixed by researcher, requirements v002 frozen sha256:54c704137b07ca45bc063a7f812df2e8cd36f0e0c9574022e7ddc6c265bff8ab |

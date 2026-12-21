@@ -1,6 +1,14 @@
 # System design
 
-> Author: system designer. **Gate 4 for the reworked planner**, pass 035
+> Author: system designer. **Gate 4 for the reworked planner**, pass 036
+> (2026-12-21): the rework of pass 035 after review design-033 (F-090 to
+> F-092) with a full sweep of every design file for picture money terms
+> (see "Review design-033 findings"), changing only, in this file, the
+> money paragraph of the summary for komy, the FR-023, FR-025 and NFR-007
+> trace rows, the picture-pot observability row,
+> flows 3 and 11, the picture state list, the no-answer failure row, and
+> this header, findings and readiness; ADR-019 (5), (6) and Consequences;
+> and in `05` the rows its header names. Pass 035
 > (2026-12-21): the rework of pass 034 after review design-032 (F-087 to
 > F-089), changing only the alerts and "Money settings" rows, the opening
 > and three rules of "Picture pot", flows 10 and 17, "Review design-032
@@ -265,7 +273,12 @@ phone never talks to OpenAI) and deleted with the plan.
 Money: Claude stays inside KES 25,000 a month and pictures inside the
 picture budget you set, KES 10,000 a month (DEC-041), each kept exact the same way: every new plan keeps back the
 most its step 2 text and its pictures can cost, so a farmer who says yes
-within 7 days of starting always gets step 2 and its pictures. As you
+within 7 days of starting always gets step 2 and its pictures (as you
+chose, Q-216 to Q-222: a picture can cost more than the amount held for
+it, so pictures already being made can pass the picture budget by that
+extra; then no picture starts until the month is back under it, and the
+waiting pictures are made automatically; a plan whose own money falls
+short gets its missing picture from the month's spare room). As you
 approved (Q-169 to Q-173): money kept back for a farmer who has not said
 yes within 7 days is freed, whatever visits he makes, so plans nobody
 confirms can fill a pot for about 7 days at most; a farmer who says yes
@@ -452,9 +465,9 @@ design-stage checks in `05-data-and-risk.md`.
 | FR-020 dated money ranges, old flag, no-figure line | Count carries the oldest month per figure; flag computed at view time; the step 1 top-line range carries neither, both shown once with the same range in the budget check (F-089) | ADR-017, ADR-023 | VER-032 |
 | FR-021 rent, lease, build | Three ways from the same count | ADR-017 | VER-033 |
 | FR-022 our drawing | Site plan and 3D-style views, drawn only from stored engine outputs; the house view's eave, ridge, dwarf-wall, door and footbath sizes from the house-parts table through the engine (pass 018, Q-191); a part with no source drawn dashed, with no size, labelled not to scale (pass 019, Q-192); the appealing look as coloured, textured, bigger and bolder faces with size-less tank and feed-bag symbols (pass 021, DEC-044) | ADR-011, ADR-024, ADR-003 | VER-034 |
-| FR-023 up to 3 pictures | Worker picture job; retries at counted visits; stop handling (refused admissions fail at once); late confirmer with no room never gets pictures; picture 1 large above the drawing with a bold band, pictures 2 and 3 below it (pass 021) | ADR-020, ADR-021, ADR-019, ADR-023 | VER-035, VER-037 |
+| FR-023 up to 3 pictures | Worker picture job; retries at counted visits, from free room under the one rule (Q-222); "over budget" pictures made automatically (Q-217); stop handling (refused admissions fail at once); late confirmer with no room never gets pictures; picture 1 large above the drawing with a bold band, pictures 2 and 3 below it (pass 021) | ADR-020, ADR-021, ADR-019, ADR-023 | VER-035, VER-037 |
 | FR-024 only allowed fields to the picture company; browser never contacts it | Request builder; pictures served from the platform | ADR-022, ADR-020 | VER-036 |
-| FR-025 picture budget pause | Picture pot; 7-day release, pause press and held result as for the Claude pot; late confirmation judged once; shared pause message; pot state and refilling signalled on komy's page | ADR-019, ADR-007 | VER-037, VER-220 |
+| FR-025 picture budget pause | Picture pot; 7-day release, pause press and held result as for the Claude pot; late confirmation judged once; shared pause message; pot state and refilling signalled on komy's page; KES picture hold confirmed with the per-plan limit; excess, pass, stop-all and one rule ("Money rules", Q-216 to Q-222) | ADR-019, ADR-007, ADR-020 | VER-037, VER-216, VER-220 |
 | FR-026 hosted test copy sends nothing real | Test copies hold no picture key; stand-in only off production, never in production | ADR-022, ADR-021 | VER-038, VER-217 |
 | NFR-001 light pages | Server pages without script; drawing as inline SVG; pictures compressed; the big first picture is the same file, at most 300 KB; pictures 2 and 3 lazy-loaded (pass 021) | ADR-011, ADR-020 | VER-010 |
 | NFR-002 result time | 90-second Claude budget; pictures in parallel in the worker; the Confirm request waits up to 110 seconds after the press for its pictures; measured as pages sent with all pictures; step 1 timing includes cut-plan submits (Q-182) | ADR-006, ADR-020 | VER-011, VER-216 |
@@ -462,7 +475,7 @@ design-stage checks in `05-data-and-risk.md`.
 | NFR-004 links not guessable | 256-bit token, hash stored; picture keys 128-bit, hash stored | ADR-005 | VER-012 |
 | NFR-005 Claude spend within the cap | Claude pot with the 7-day release | ADR-007 | VER-008, VER-220 |
 | NFR-006 check accuracy | Fixed test set in the build, built to v035 (ordinal-timing texts moved to the must-show side once their time word is approved; texts needing an unapproved entry join on approval; rerun on any list change); before launch, the refused share of real Claude replies for the made-up fixtures on a closed test copy (DEC-042) | ADR-004 | VER-023, VER-039 |
-| NFR-007 picture spend within the budget | Picture pot | ADR-019 | VER-037, VER-220 |
+| NFR-007 picture spend passes the budget only by pictures already running | Picture pot; recorded and alerted pass; stop-all (Q-216 (A)) | ADR-019 | VER-037, VER-216, VER-220 |
 | CON-001 platform unchanged | Shared-file edits listed in "Order of edits to shared files"; planner tests changed only as packets name them | ADR-015, ADR-018 | VER-013, VER-211, VER-219 |
 | CON-002 no banned integrations | Fixed cost lines pass the build checks; no new dependency | ADR-004, ADR-022 | VER-013 |
 | CON-003 Claude plus one picture company | Two clients only; the picture client calls one configured company | ADR-006, ADR-022 | VER-007, VER-036 |
@@ -946,7 +959,8 @@ Rules:
    the kept amounts
    (flow 4); otherwise the plan. At a counted visit to a step 2 plan with a
    missing picture, the picture is queued again once for this visit if its
-   set-aside rest covers it, no harm pause holds and the gate says
+   set-aside rest covers its hold, or, under the one rule, the free room
+   covers a hold (Q-222, "Money rules"), no harm pause holds and the gate says
    *allowed* (*stand-in* off production) (FR-023); a plan marked "no
    pictures" is never queued. A confirming or step 2 plan with a picture
    set-aside and no picture rows (a lost "wanted" write, flow 4) has all 3
@@ -1068,11 +1082,14 @@ Rules:
     OpenAI at a time across the site, held as lease rows that expire after
     5 minutes and are freed when the worker starts). Once a minute it also
     marks wanted the pictures of any confirming or step 2 plan that has a
-    picture set-aside and no picture rows (flow 4). For each: lock the plan row and mark
+    picture set-aside and no picture rows (flow 4), and, once recorded plus
+    open picture amounts are back within the budget or the month changed,
+    the "over budget" pictures of plans still holding a rest (Q-217 (A),
+    "Money rules"). For each: lock the plan row and mark
     the picture running with its start time; under the month-row lock, read
     the status record gate, the harm pause and the pot rule, and take the
     hold; if any of them refuses, mark the picture failed at once with the
-    reason ("stopped", "paused" or "did not fit"), take no hold and record
+    reason ("stopped", "paused", "did not fit" or "over budget"), take no hold and record
     nothing, so a waiting Confirm request lays out its page without waiting
     (design-011 F-064). An admitted picture is handed to one of at most 3
     call threads; the loop thread itself never makes or waits on a call and
@@ -1084,7 +1101,10 @@ Rules:
     refusal (key, billing, usage limit, permission, account) alerts komy at
     once; a content refusal or a short failure marks the picture failed.
     A failed picture is retried only at a counted visit (flow 3), a
-    "stopped" one only once the gate allows again. A loop thread with no
+    "stopped" one only once the gate allows again, except an "over budget"
+    one, made by the minute check above with no visit (a failed automatic
+    attempt then waits for counted visits); retries follow "Money rules"
+    (one rule, Q-222). A loop thread with no
     heartbeat for 2 minutes is replaced by a new loop generation; the hung
     one exits if it ever wakes; call threads it started finish normally,
     and a picture returned before its attempt is stopped (5 minutes) is
@@ -1223,10 +1243,12 @@ releases anything still open.
 
 Each picture has its own small state: none (plan has no picture
 set-aside), wanted, running, made, failed (with its reason: short,
-lasting, content, no answer, oversize, stopped, paused, did not fit);
+lasting, content, no answer, oversize, stopped, paused, did not fit,
+over budget);
 "wanted" is set only by a step 2
-admission, a counted visit's retry or a remade step 2 with changed house
-details.
+admission, a counted visit's retry, a remade step 2 with changed house
+details, or the picture loop's minute check (a lost "wanted" write, and
+"over budget" pictures once room returns, Q-217; flow 11).
 
 ## Failure, retry, idempotency and consistency
 | Flow | Failure | Behaviour |
@@ -1238,7 +1260,7 @@ details.
 | Any Claude request | Short failure (FR-012's list) | One retry if 25 seconds remain; then busy; counts toward (b) |
 | Any Claude request | Any other refusal | No retry; busy; alert (c) at once per form |
 | Any Claude request | Check withholds | Busy; counted withheld; alert (a) by share |
-| Picture request | No answer within 150 s | Picture failed; most-cost recorded; retried only at a counted visit |
+| Picture request | No answer within 150 s | Picture failed; its hold recorded (estimated); retried only at a counted visit, under the one rule if the rest is short (Q-222) |
 | Picture request | HTTP 429 with retry advice, 500, 502, 503, 504 | Picture failed; nothing recorded unless a picture came back; counted not made; retried only at a counted visit |
 | Picture request | 401, 403, billing or quota refusal, usage limit, unknown status | Picture failed; alert to komy at once per form, then at most once in 6 hours; no further picture admissions for 15 minutes so a lasting refusal is not hammered |
 | Picture request | Content refusal | Picture failed; counted separately; no alert unless more than 1 in 4 pictures in a day |
@@ -1293,7 +1315,7 @@ to (c): they have their own alerts above.
 | Daily and monthly outcome counts (requested, withheld, not made, remakes, turned away by reason, invalid inputs, step 2 plans) | FR-010, FR-012, FR-014, FR-018, OUTCOME-001 | komy | (a), (b) by share; (c) at once |
 | Picture counts: requested, made, not made by reason (short, lasting, content, oversize, no answer), stopped plans started | FR-023, NFR-002, RISK-216 | komy | Lasting refusal at once; content refusals over 1 in 4 a day; loop stalled |
 | Claude pot: recorded, open holds and set-asides at the rate, split into unconfirmed, kept and held until resume; the next release time; late confirmations passed and turned away | FR-008, NFR-005, RISK-006 | komy | Monthly summary; warning when a rate change leaves open amounts over the cap |
-| Picture pot: recorded, open, budget; open picture set-asides (unconfirmed, kept, held until resume, confirmed-with-missing); the next release time; late confirmations with and without pictures | FR-025, NFR-007, RISK-020 | komy | Warning on the page when free room is under KES 1,000 (50 starts) |
+| Picture pot: recorded, open, budget; open picture set-asides (unconfirmed, kept, held until resume, confirmed-with-missing); the next release time; late confirmations with and without pictures; budget passes (amount, time) and "over budget" pictures waiting; the KES picture hold and per-plan limit | FR-025, NFR-007, RISK-020 | komy | Warning on the page when free room is under KES 1,000 (50 starts), and when a rate leaves the hold below its dollar figure; alert "picture budget passed" (Q-216) |
 | Pause days: for each pot, the days in the last 7 on which it paused new plans, and whether by set-asides or by recorded cost | FR-008, FR-025, RISK-006, RISK-020 | komy | Warning at 3 or more of 7 days: a pot filled again each time room comes back (design-011 F-063); runbook response in "Operational ownership" |
 | 7-day releases: set-asides released by the locked step and by the sweep, and the latest lateness past a release time | NFR-005, NFR-007 | building team | None; reviewed against 1 hour |
 | Gate state and deadline; launch time; first real sending time; status record fingerprint | BR-012, LP-P8, RISK-017, RISK-222 | komy as data-owner | 7 days before the deadline; when a stop begins; when the status record is malformed; daily while the launch time is not in the status record |
@@ -2107,6 +2129,14 @@ it is resolved in pass 020. No finding is disputed.
 | F-074 (low) the no-source eave placeholder ignored the stored ridge, door and dwarf-wall heights | Every height placeholder is its default moved into [L + m, U − m] between its nearest drawn neighbours in the order dwarf wall, door top, eave, ridge (m = 0.05 W), the eave worked first from stored values only; widths cannot be contradicted; a version leaving no room, or with stored heights out of order, fails the build and is refused at startup, so the builder never chooses; fixtures at a type's narrowest (3 m) and widest (9 m) widths with a no-source eave, and a no-room variant | ADR-011 (3a), (7); ADR-003 (9) |
 | Observations | 04 header reworded so the pass-018 line reads as history; a materials figure needing a no-source part shows the no-figure line, with a slicer note for a joint fixture; Q-191 and Q-192 cited with their receipts | 04 header; ADR-003 (9); ADR-011 Context |
 
+## Review design-033 findings
+| Finding | Resolution (pass 036) |
+| --- | --- |
+| F-090 (medium) ADR-019 and VER-220 (4) still state the replaced pot rules | ADR-019 (5) restated: the KES hold unmoved by a rate change, the free-room hold for a plan whose rest was released, "over budget" with the rest kept and the automatic attempt, the charged-failure settle, the hold's unused part returned where it came from and the excess and recorded pass; (6) "a rest that can never pay a retry ... for good" replaced by the one rule (Q-222), and its rate sentence by the pass-035 warning and alert; Consequences restated (no "unless the rate ... past the KES 20", no "exact"). VER-220 (4) restated to match VER-216 (9) and VER-037: the rest released and the picture retried from free room when it covers a hold. |
+| F-091 (low) flow 11 and the picture-state list miss "over budget" and the automatic attempt | Flow 11 adds "over budget" to its refusal reasons, the minute check's automatic attempt (Q-217), and points retries to the one rule; the state list adds "over budget" and the minute check (lost "wanted" write and "over budget") to what sets "wanted"; flow 3's counted-visit retry adds the free-room hold (Q-222). |
+| F-092 (low) VER and failure texts assume a rate rise blocks the third picture | VER-216 (3) restated as the pass-035 path (all 3 admitted at the KES hold, excess from the rest then free room, the warning and alert; a "did not fit" case only with one call slot, under the one rule); VER-210's picture part tests flow 17's rules; the 05 failure-mode row now detects by the rate warning and alerts and recovers by komy's Q-219/Q-220 re-confirmation. |
+| Sweep (komy's request) | Every design file searched for hold, most-cost, set-aside, rest, KES 20, did not fit, retry, free room, rate, over budget and usage. Also brought into line: the summary for komy's money paragraph, the FR-023, FR-025 and NFR-007 trace rows, komy's picture-pot page row, the no-answer failure row; in 05 the plain-language note, the month-row and money-settings rows, the abuse rows on confirming and retries, the refused-admission failure row and the RISK-020 summary row. Checked and left unchanged as consistent: ADR-005, ADR-007, ADR-012, ADR-018, ADR-021, ADR-022, the late-confirmation and release rules, flows 4, 7, 10, 16, 17, the other failure rows, "Capacity", RISK-209, RISK-217, RISK-228, VER-206 and VER-216 (1), (2), (4) to (9). |
+
 ## Review design-032 findings
 | Finding | Resolution (pass 035) |
 | --- | --- |
@@ -2424,6 +2454,8 @@ pass-034 wording; komy confirms the picture hold and the per-plan limit
 after SPIKE-012 (Q-219, Q-220), before the first real sending. Pass 035
 resolves design-032 F-087 to F-089 ("Review design-032 findings"); RISK-217
 is reworded again, so komy's risk-owner decision is on its pass-035
-wording. Ready to
+wording. Pass 036 resolves design-033 F-090 to F-092 and sweeps every
+design file ("Review design-033 findings"); RISK-217 and RISK-228 are
+unchanged in this pass. Ready to
 freeze for architecture review once
 the lead's structural check passes.

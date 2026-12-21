@@ -34,9 +34,12 @@ Recorded answers that shape this initiative (SRC-009, SRC-010, SRC-012):
 - Who lists: landlords, and agents and caretakers acting for the landlord
   (Q-006). Every lister signs up with phone and ID; a person in komy's team
   who approves new registrations reviews them and is the only one who may
-  open IDs (Q-007, Q-024). The verified badge needs the ID plus an
-  estate-agent licence (agents) or proof of owning the building (private
-  landlords) (Q-019, Q-031). What caretakers show is not yet asked (PQ-32).
+  open IDs (Q-007, Q-024). Every lister must also show a licence or
+  ownership proof to list at all, which gives the verified badge: an
+  estate-agent licence (agents), proof of owning the building (private
+  landlords), or a signed letter from the landlord plus the landlord's proof
+  of owning the building (caretakers); no ID-only listings (Q-019, Q-031,
+  Q-032).
 - Tours: filmed in the app by the landlord or their agent while registering
   the home, 3 to 8 minutes long (Q-003, Q-023). A tour stays valid until the
   home is rented; relisting needs a new tour (Q-016, Q-020). A home where a
@@ -147,7 +150,7 @@ in `01-stakeholders.md`.
   Who they are and the budget for them is open (Q-012).
 - Tenants living in a home when it is filmed: data subjects; filmed only when
   absent and after their permission (Q-014). Neighbours who may appear in the
-  street clip: data subjects; open (PQ-36).
+  street clip: data subjects; open (Q-036).
 - Past tenants who write reviews: data subjects and contributors (Q-018 item
   9); rules unknown (Q-026).
 - Payment providers: affected, because money passes through the app (Q-005).
@@ -211,12 +214,11 @@ komy; resolution owner is the lead.
 
 | Id | State | Bears on |
 | --- | --- | --- |
-| Q-001 to Q-007, Q-009, Q-011, Q-014, Q-016 to Q-025, Q-028, Q-031 | answered | scope, users, tours, countries, money, accounts, who lists, occupied homes, checking, refunds, fees, Qatar, measurements, data, contract, languages, badge |
+| Q-001 to Q-007, Q-009, Q-011, Q-014, Q-016 to Q-025, Q-028, Q-031, Q-032 | answered | scope, users, tours, countries, money, accounts, who lists, occupied homes, checking, refunds, fees, Qatar, measurements, data, contract, languages, badge, caretaker proof |
 | Q-008, Q-010, Q-012, Q-013, Q-015, Q-026, Q-027, Q-029 | open, non-blocking (Gate 2) | own house hunt, urgency, team and budget, AI role, specialist, reviews, feature details, weak signal |
-| Q-030 | open, non-blocking (Gate 3) | fee amounts |
+| Q-030, Q-033 to Q-038 | open, non-blocking (Gate 3) | fee amounts, change of mind and failed payments, subscription details, contract signing and photos, occupied homes and neighbours, rewards, keeping data |
 
-New questions proposed in this pass (PQ-32 blocking; PQ-33 to PQ-38
-non-blocking, Gate 3) are in `02-requirements.md` under "Proposed questions".
+No new questions are proposed in this pass.
 
 ## Research needs
 For the lead to dispatch to the researcher if komy agrees. Untrusted until

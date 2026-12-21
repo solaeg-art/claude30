@@ -12,11 +12,11 @@
 | Renters in Kenya: anyone, anywhere in Kenya (Q-002) | unknown: not yet asked; komy's own account of the pain (SRC-002) | Primary users; browse without an account, open an account with name and phone (no ID) and pay a reservation fee, a share of the monthly rent, to hold a home for 3 days (Q-007, Q-017, Q-021, Q-024); do the match check at the viewing for rewards (Q-019); take and keep move-in photos (Q-025); data subjects of their accounts | not yet; no renter consulted | unassigned (komy speaks as product-owner, not for renters in general) |
 | Renters in Qatar: anyone in Qatar (Q-022) | unknown | Same as Kenyan renters, in the separate Qatar build (Q-004, Q-022) | not yet | unassigned |
 | Landlords in Kenya and Qatar | unknown | Sign up with phone and ID, show proof of owning the building for the badge, pay a monthly subscription, film and measure the home in the app, receive the reservation fee, upload or amend a contract (Q-005, Q-007, Q-021, Q-023, Q-025, Q-031); data subjects of ID and property details, which Kenyan law may treat as sensitive (SRC-008) | not yet; no landlord consulted | unassigned |
-| Agents and caretakers acting for landlords | unknown | May list and film for the landlord (Q-006); agents show an estate-agent licence for the badge (Q-031); what caretakers show is open (PQ-32); data subjects of their ID and licence | not yet | unassigned |
+| Agents and caretakers acting for landlords | unknown | May list and film for the landlord (Q-006); must show proof to list: agents an estate-agent licence (Q-031), caretakers a signed letter from the landlord plus the landlord's proof of owning the building (Q-032); data subjects of their ID, licence and letter | not yet | unassigned |
 | Registration approver (a person in komy's team) | unknown | Approves new listers; the only person who may open lister IDs (Q-024) | not yet; person not named | unassigned |
 | App support team (komy's team) | unknown | Settles disagreements over reservation fees and mismatches (Q-020) | not yet; people not named | unassigned |
-| Tenants living in a home when it is filmed | unknown | Data subjects: home and belongings appear in the tour; filming only when they are absent and after their permission (Q-014); how permission is recorded and live viewings are open (PQ-36) | not yet | unassigned |
-| Neighbours of filmed homes | unknown | May appear in the street and neighbourhood clip (Q-018 item 6); Kenyan data protection decisions have treated filming of neighbours as personal data processing (SRC-008, low); open (PQ-36) | not yet | unassigned |
+| Tenants living in a home when it is filmed | unknown | Data subjects: home and belongings appear in the tour; filming only when they are absent and after their permission (Q-014); how permission is recorded and live viewings are open (Q-036) | not yet | unassigned |
+| Neighbours of filmed homes | unknown | May appear in the street and neighbourhood clip (Q-018 item 6); Kenyan data protection decisions have treated filming of neighbours as personal data processing (SRC-008, low); open (Q-036) | not yet | unassigned |
 | Past tenants who write reviews | unknown | Contributors and data subjects of past-tenant reviews (Q-018 item 9); who may review is unknown (Q-026) | not yet | unassigned |
 | People a renter shares a shortlist with (family, friends) | unknown | Receive shared homes (Q-018 item 13) | not yet | unassigned |
 | komy as operator and payer | stated by komy as owner (SRC-001) | Runs the service with a team (registration approver, support team); budget and staffing unknown (Q-012) | interview (lead session) | komy |
@@ -31,9 +31,9 @@
 | Capacity | Decision scope | Human | Authority confirmed |
 | --- | --- | --- | --- |
 | sponsor | whether this is worth doing, priority, go/no-go, profile, fee amounts (Q-030), budget (Q-012) | komy | user-turn:2026-12-18/"Yes. Both." (SRC-003) |
-| product-owner | scope, users, who checks (Q-019), who may list (Q-006, PQ-32), features (Q-018), requirement and slice approval, handoff authorization | komy | same receipt (SRC-003) |
+| product-owner | scope, users, who checks (Q-019), who may list (Q-006, Q-032), features (Q-018), requirement and slice approval, handoff authorization | komy | same receipt (SRC-003) |
 | architect | system boundaries and technology choices, including tour format, camera measurement method, payment route and any AI, at Gate 3 | komy | same receipt (SRC-003) |
-| data-owner | what data about renters, listers, tenants, neighbours and reviewers may be collected, kept and used (Q-014, Q-024, PQ-36, PQ-38) | komy | same receipt (SRC-003) |
+| data-owner | what data about renters, listers, tenants, neighbours and reviewers may be collected, kept and used (Q-014, Q-024, Q-036, Q-038) | komy | same receipt (SRC-003) |
 | risk-owner | whether remaining scam, privacy, payment, estate-agent and Qatar-unknown risks are acceptable (Q-015) | komy | same receipt (SRC-003) |
 | delivery-rep | whether slices are feasible to execute | komy | same receipt (SRC-003) |
 
@@ -59,7 +59,7 @@ specialist consultation is recorded; whether one is required is Q-015.
 | Reservation fee | A share of the monthly rent a renter pays to hold a home; counts toward the first rent and is paid to the landlord; no refund on change of mind; refunded within 3 days on no match, landlord renting elsewhere or not showing up, or renter unable to view; share open (Q-030) | SRC-009, SRC-010 (Q-001, Q-005, Q-017), SRC-012 (Q-020, Q-021) |
 | Hold | The 3 days a reserved home is kept for the renter | SRC-010 (Q-017) |
 | Mismatch | The home in reality is worse than, or different from, its tour or listing, including a measurement more than 5% off | SRC-010 (Q-011, Q-018 item 12), SRC-012 (Q-023) |
-| Verified landlord badge | A mark on listings whose lister's ID plus estate-agent licence (agents) or proof of owning the building (private landlords) was approved | SRC-010 (Q-018 item 2), SRC-012 (Q-019, Q-031) |
+| Verified landlord badge | A mark on listings whose lister's ID plus estate-agent licence (agents), proof of owning the building (private landlords), or signed landlord letter plus the landlord's proof of owning the building (caretakers) was approved; every lister needs it to list | SRC-010 (Q-018 item 2), SRC-012 (Q-019, Q-031, Q-032) |
 | Generic contract | The app's standard rental contract, drafted by Claude, which a landlord may amend; not legal advice | SRC-012 (Q-025) |
 | Viewing | Travelling to see a home in person | SRC-002 |
 | Kenya build, Qatar build | The two separate repositories komy wants, one per country | SRC-009 (Q-004) |
@@ -77,7 +77,7 @@ specialist consultation is recorded; whether one is required is Q-015.
 | SRC-008 | evidence/SRC-008.md: Kenyan laws likely to apply (data protection, filming, estate agents, payments, consumer protection) | web | 2026-12-19 | low | Search snippets only; primary legal texts not opened; laws changing; not legal advice. Points are treated as constraints and risks for a specialist, not settled law |
 | SRC-009 | komy's answers of 2026-12-18 recorded in MANIFEST.md Questions: Q-001 (renting and reserving only), Q-002 (anyone, anywhere in Kenya), Q-004 (plan and build both countries, two repositories), first part of Q-005 | interview | 2026-12-18 | high | Direct human receipts in the register |
 | SRC-010 | komy's answers of 2026-12-19 recorded in MANIFEST.md Questions: Q-003, rest of Q-005, Q-007, Q-009, Q-011, Q-016, Q-017, Q-018 | interview | 2026-12-19 | high | Direct human receipts; Q-009 and Q-017 share the receipt "End of 2027, 3 days" |
-| SRC-012 | komy's answers of 2026-12-21 recorded in MANIFEST.md Questions: Q-006, Q-014, Q-019 to Q-025, Q-028, Q-031 | interview | 2026-12-21 | high | Direct human receipts; several answers carry the lead's recorded reading (Q-014, Q-019 to Q-024), and the Q-023 unit was not stated |
+| SRC-012 | komy's answers of 2026-12-21 recorded in MANIFEST.md Questions: Q-006, Q-014, Q-019 to Q-025, Q-028, Q-031, Q-032 | interview | 2026-12-21 | high | Direct human receipts; several answers carry the lead's recorded reading (Q-014, Q-019 to Q-024), and the Q-023 unit was not stated |
 | SRC-011 | Profile `sensitive` and framing confirmed (MANIFEST.md Profile-receipt and Framing-receipt, user-turn:2026-12-19/"Yes to both") | interview | 2026-12-19 | high | Direct human receipt |
 
 `evidence/SRC-002.md` is a withdrawn, misnumbered notice and is not a source.

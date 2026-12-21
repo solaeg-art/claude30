@@ -97,10 +97,12 @@ for reference only.
 Lister side (a lister is the landlord, or an agent or caretaker acting for the
 landlord, Q-006):
 
-1. The lister signs up with a phone number and an ID (FR-001). To get the
-   verified badge, an agent also shows an estate-agent licence and a private
-   landlord shows proof of owning the building (FR-002, Q-019, Q-031). What a
-   caretaker shows is open (PQ-32).
+1. The lister signs up with a phone number and an ID (FR-001). Every lister
+   must also show a licence or ownership proof to list at all, which gives the
+   verified badge: an agent shows an estate-agent licence, a private landlord
+   shows proof of owning the building, and a caretaker shows a signed letter
+   from the landlord plus the landlord's proof of owning the building (FR-002,
+   Q-019, Q-031, Q-032). No one lists with an ID alone.
 2. The person in komy's team who approves new registrations (the
    registration approver) reviews the ID and proof and approves or refuses the
    registration (FR-024, Q-024). Only that person may open lister IDs
@@ -151,21 +153,21 @@ back on portals, social media, agents and in-person viewings (SRC-007).
 
 | Exception | What happens | Open |
 | --- | --- | --- |
-| Lister's ID or proof cannot be checked or fails | registration approver refuses the registration; no listing, no badge (FR-024) | what a caretaker shows; whether a lister without the badge may list (PQ-32) |
-| Agent or caretaker wants to list | allowed, acting for the landlord (Q-006) | caretaker proof (PQ-32); who pays the subscription (PQ-34) |
-| Home is occupied when filmed | film only when the tenant is not there, after the tenant's permission (Q-014) | how permission is recorded; live viewings; neighbours (PQ-36) |
+| Lister's ID or proof cannot be checked or fails | registration approver refuses the registration; no listing, no badge (FR-024, Q-032) | none |
+| Agent or caretaker wants to list | allowed, acting for the landlord (Q-006); agent shows licence, caretaker shows the landlord's signed letter plus the landlord's ownership proof (Q-031, Q-032) | who pays the subscription (Q-034) |
+| Home is occupied when filmed | film only when the tenant is not there, after the tenant's permission (Q-014) | how permission is recorded; live viewings; neighbours (Q-036) |
 | Home does not match at the viewing | renter raises a mismatch alert; refund within 3 days; listing hidden until corrected (FR-022) | none |
 | Lister disputes the renter's mismatch report | the app support team decides (Q-020) | none |
 | Registration approver unavailable, approvals pile up | open | Q-012, RISK-011 |
 | Lister's phone cannot film or measure in the app, or upload fails on a weak signal | in-app-only filming and camera measurement kept (Q-018 item 1, Q-023) | weak signal (Q-029); measurement feasibility (RISK-017) |
-| Renter's payment fails or is reversed | open | PQ-33 |
+| Renter's payment fails or is reversed | open | Q-033 |
 | Landlord rents elsewhere or does not show up during the hold | renter refunded within 3 days (Q-020) | none |
 | Renter cannot view within the 3-day hold | renter refunded within 3 days (Q-020) | none |
-| Renter changes their mind | no refund (Q-005) | who keeps the fee (PQ-33) |
+| Renter changes their mind | no refund (Q-005) | who keeps the fee (Q-033) |
 | A measurement is more than 5% off the real size | counts as a mismatch (NFR-005, Q-023) | none |
-| Subscription not paid | listing lapses; deleted after 6 months (Q-024) | when a lapsed listing stops showing (PQ-34) |
+| Subscription not paid | listing lapses; deleted after 6 months (Q-024) | when a lapsed listing stops showing (Q-034) |
 | False or abusive past-tenant review | open | Q-026 |
-| Payment provider or the app is down during a hold | open | PQ-33, Q-029 |
+| Payment provider or the app is down during a hold | open | Q-033, Q-029 |
 | Personal-data breach | Kenya: 72-hour notice, unconfirmed (SRC-008) | Q-015, RN-05 |
 
 ## BR-001 - Every listing has a tour filmed in the app by its lister, and renters check it against the real home
@@ -182,7 +184,7 @@ Example: Given a lister who filmed a tour in the app, when the listing is publis
 Acceptance-oracle: (1) Every published listing's tour was filmed in the app by an approved lister account. (2) Every viewing after a reservation ends with a recorded renter result: match, mismatch, or a refund case. (3) Every listing keeps the date and result of every renter check. (4) No team check of the home is required before a listing is first published.
 Assumptions: That Q-019 option (c), "the first renter may request a live video call before paying", is met by the live video viewing any renter may book (FR-018); the lead's dispatch worded it as "any renter".
 Dependencies: FR-004, FR-005, FR-010, FR-018, FR-022
-Open-questions: PQ-37
+Open-questions: Q-037
 
 ## BR-002 - A home never looks better in the tour or listing than in reality
 Owning-gate: 2
@@ -215,7 +217,7 @@ Example: Given a home rented through the app, when the landlord lists it again a
 Acceptance-oracle: (1) A listed home's tour shows no expiry date while unrented. (2) Once a home is marked rented, its old tour is never shown as current. (3) Relisting requires a new tour.
 Assumptions: none
 Dependencies: FR-011
-Open-questions: PQ-38
+Open-questions: Q-038
 
 ## BR-004 - Renting and reserving only
 Owning-gate: 2
@@ -254,17 +256,17 @@ Open-questions: none
 Owning-gate: 2
 Links: OUTCOME-001
 Applies-to: Kenya and Qatar (Qatar ID and licence rules: pending RN-05)
-Statement: A home may be listed by its landlord, or by an agent or caretaker acting for the landlord; every lister signs up with a phone number and an ID, and the registration approver in komy's team approves the registration before any listing goes live. The verified badge needs the ID plus an estate-agent licence for agents, or proof of owning the building for private landlords.
-Source: SRC-010 (Q-007, Q-018 item 2), SRC-012 (Q-006, Q-019, Q-024, Q-031)
+Statement: A home may be listed by its landlord, or by an agent or caretaker acting for the landlord; every lister signs up with a phone number and an ID and shows a licence or ownership proof (an estate-agent licence for agents, proof of owning the building for private landlords, a signed letter from the landlord plus the landlord's proof of owning the building for caretakers), and the registration approver in komy's team approves the registration before any listing goes live. No one lists with an ID alone; every approved lister carries the verified badge.
+Source: SRC-010 (Q-007, Q-018 item 2), SRC-012 (Q-006, Q-019, Q-024, Q-031, Q-032)
 Rationale: Copied listings and fake landlords are the most reported rental scams in Kenya and Qatar (SRC-007).
 Owner: product-owner
 Priority: must
 Consequence-of-omission: Scammers can list homes they do not control and collect reservation fees.
 Example: Given an agent who signs up with a phone number and ID and uploads an estate-agent licence, when the registration approver approves both, then the agent can publish listings that show the verified badge.
-Acceptance-oracle: (1) No listing is published by a lister whose registration was not approved. (2) Every published listing names a lister account with a phone number. (3) The badge shows only for agents with an approved licence and private landlords with approved proof of ownership.
+Acceptance-oracle: (1) No listing is published by a lister whose registration was not approved. (2) Every published listing names a lister account with a phone number. (3) The badge shows only for agents with an approved licence, private landlords with approved proof of ownership, and caretakers with an approved landlord letter plus the landlord's proof of ownership. (4) No registration is approved on an ID alone.
 Assumptions: none
 Dependencies: FR-001, FR-002, FR-024
-Open-questions: PQ-32
+Open-questions: none
 
 ## BR-007 - Landlords pay a monthly subscription to list
 Owning-gate: 2
@@ -278,9 +280,9 @@ Priority: must
 Consequence-of-omission: The service has no income from listings as komy planned.
 Example: Given a landlord whose subscription is paid for May, when they register a home in May, then it can be published.
 Acceptance-oracle: (1) No listing is published unless its landlord's subscription is paid for the current month. (2) Each subscription payment is recorded against the landlord.
-Assumptions: That a listing whose subscription is not paid stops being shown ("lapsed", Q-024) is the analyst's reading; komy to confirm (PQ-34).
+Assumptions: That a listing whose subscription is not paid stops being shown ("lapsed", Q-024) is the analyst's reading; komy to confirm (Q-034).
 Dependencies: FR-003
-Open-questions: Q-030, PQ-34
+Open-questions: Q-030, Q-034
 
 ## BR-008 - A reservation fee holds a home for 3 days
 Owning-gate: 2
@@ -294,9 +296,9 @@ Priority: must
 Consequence-of-omission: No reservations, so the outcome (50 reservations a month) cannot be met.
 Example: Given a renter who reserves on Monday morning, when they view on Wednesday and confirm the home matches, then the fee goes to the landlord and is counted toward the first rent.
 Acceptance-oracle: (1) A reserved home cannot be reserved by anyone else during its hold. (2) The hold lasts 3 days. (3) The fee is a set share of the monthly rent shown before paying. (4) On the renter's confirmation, the fee goes to the landlord as part of the first rent. (5) On change of mind, the renter gets no refund. (6) On no match, landlord renting elsewhere or not showing up, or the renter being unable to view within the hold, the renter is refunded within 3 days.
-Assumptions: Who keeps the fee when the renter changes their mind was not covered by the Q-020 answer; the analyst's reading of Q-017 ("paid to landlord") is that the landlord keeps it (PQ-33).
+Assumptions: Who keeps the fee when the renter changes their mind was not covered by the Q-020 answer; the analyst's reading of Q-017 ("paid to landlord") is that the landlord keeps it (Q-033).
 Dependencies: FR-019, FR-020, FR-021, FR-022, NFR-006
-Open-questions: Q-030, PQ-33
+Open-questions: Q-030, Q-033
 
 ## BR-009 - Renters can judge a home without travelling
 Owning-gate: 2
@@ -376,9 +378,9 @@ Priority: must
 Consequence-of-omission: The deal moves off the app, and disputes over the home's condition have no record.
 Example: Given a confirmed reservation, when the landlord chooses the generic contract and changes the notice period, then the renter sees the amended contract; when the renter moves in, they take dated photos that stay in their account.
 Acceptance-oracle: (1) The landlord can upload their own contract or start from the generic one. (2) The landlord can amend the generic contract. (3) The renter can take dated move-in photos in the app and find them later in their account.
-Assumptions: That the "digital contract" is signed by both parties in the app is the analyst's reading of the feature name (PQ-35).
+Assumptions: That the "digital contract" is signed by both parties in the app is the analyst's reading of the feature name (Q-035).
 Dependencies: FR-023
-Open-questions: Q-015, PQ-35
+Open-questions: Q-015, Q-035
 
 ## BR-014 - Personal and location data is limited, seen by few, and kept for set times
 Owning-gate: 2
@@ -392,43 +394,43 @@ Priority: must
 Consequence-of-omission: More personal data is collected, seen and kept than needed, raising breach and legal exposure (RISK-006, RISK-007, RISK-013).
 Example: Given a visitor browsing a listing, when they look for the address, then they see only the general area; once they pay the reservation fee, they see the exact address.
 Acceptance-oracle: (1) The renter account form asks for no ID. (2) Only the registration approver role can open lister IDs. (3) The exact address is shown only to renters who paid a reservation fee for that home. (4) Data is deleted on the schedule in FR-025.
-Assumptions: Which data the one-year and 6-month periods cover, and when each period starts, are the analyst's reading (PQ-38).
+Assumptions: Which data the one-year and 6-month periods cover, and when each period starts, are the analyst's reading (Q-038).
 Dependencies: FR-019, FR-025, FR-026, NFR-003
-Open-questions: PQ-38
+Open-questions: Q-038
 
 ## FR-001 - Lister sign-up with phone and ID
 Owning-gate: 2
 Links: BR-006
 Verification: VER-001
 Applies-to: Kenya and Qatar (accepted ID kinds per country: Gate 3; Qatar pending RN-05)
-Statement: A landlord, or an agent or caretaker acting for a landlord, signs up with a phone number and an ID document; the account cannot publish a listing until the registration approver approves it.
-Source: SRC-010 (Q-007), SRC-012 (Q-006, Q-024)
+Statement: A landlord, or an agent or caretaker acting for a landlord, signs up with a phone number, an ID document and the licence or ownership proof for their role (FR-002); the account cannot publish a listing until the registration approver approves it.
+Source: SRC-010 (Q-007), SRC-012 (Q-006, Q-024, Q-032)
 Rationale: Ties every listing to an identified person.
 Owner: product-owner
 Priority: must
 Consequence-of-omission: Anonymous listings, the main scam route (SRC-007).
-Example: Given a new caretaker acting for a landlord, when they enter a phone number and submit an ID, then their account shows "awaiting approval" and publishing is blocked.
-Acceptance-oracle: (1) Sign-up needs a phone number and an ID document. (2) The lister says whether they are the landlord, an agent or a caretaker. (3) Publishing is blocked until the registration is approved. (4) The phone number is confirmed by the lister before the account is usable.
+Example: Given a new caretaker acting for a landlord, when they enter a phone number and submit an ID, a signed letter from the landlord and the landlord's proof of owning the building, then their account shows "awaiting approval" and publishing is blocked.
+Acceptance-oracle: (1) Sign-up needs a phone number, an ID document and the licence or ownership proof for the lister's role; it cannot be submitted with an ID alone. (2) The lister says whether they are the landlord, an agent or a caretaker. (3) Publishing is blocked until the registration is approved. (4) The phone number is confirmed by the lister before the account is usable.
 Assumptions: none
-Dependencies: FR-024
-Open-questions: PQ-32
+Dependencies: FR-002, FR-024
+Open-questions: none
 
 ## FR-002 - Verified landlord badge
 Owning-gate: 2
 Links: BR-006
 Verification: VER-002
 Applies-to: Kenya and Qatar (Qatar licence and ownership documents: pending RN-05)
-Statement: Listings of a lister whose ID and proof were approved show a verified badge with the approval date: agents need an approved estate-agent licence, private landlords an approved proof of owning the building; the badge never appears otherwise.
-Source: SRC-010 (Q-018 item 2), SRC-012 (Q-019, Q-031)
+Statement: Listings of a lister whose ID and proof were approved show a verified badge with the approval date: agents need an approved estate-agent licence, private landlords an approved proof of owning the building, caretakers an approved signed letter from the landlord plus the landlord's proof of owning the building; the badge never appears otherwise. Because no one lists without this proof (BR-006), every published listing carries the badge.
+Source: SRC-010 (Q-018 item 2), SRC-012 (Q-019, Q-031, Q-032)
 Rationale: Lets renters see at a glance that the lister was checked and may rent the home out.
 Owner: product-owner
 Priority: must
 Consequence-of-omission: Renters cannot tell checked listers from others.
 Example: Given a private landlord whose ID and proof of ownership were approved on 2027-03-01, when a renter opens their listing, then the badge shows "verified 2027-03-01".
-Acceptance-oracle: (1) The badge appears only when both the ID and the licence or proof of ownership were approved. (2) The badge shows the approval date. (3) The badge is removed if the approval is withdrawn.
+Acceptance-oracle: (1) The badge appears only when both the ID and the licence or proof of ownership were approved. (2) The badge shows the approval date. (3) The badge is removed if the approval is withdrawn. (4) A caretaker's badge needs both the landlord's signed letter and the landlord's proof of ownership approved.
 Assumptions: none
 Dependencies: FR-001, FR-024
-Open-questions: PQ-32
+Open-questions: none
 
 ## FR-003 - Monthly listing subscription
 Owning-gate: 2
@@ -445,7 +447,7 @@ Example: Given a landlord with an approved registration, when they pay the month
 Acceptance-oracle: (1) Listings of a landlord with no paid subscription for the current month are not shown. (2) Each payment shows in the landlord's history with amount and date. (3) A failed payment leaves listings unpublished and says so.
 Assumptions: See BR-007 on lapsed listings.
 Dependencies: FR-024
-Open-questions: Q-030, PQ-34
+Open-questions: Q-030, Q-034
 
 ## FR-004 - Guided listing
 Owning-gate: 2
@@ -462,7 +464,7 @@ Example: Given a lister who filmed the tour but the bathroom has no measurement,
 Acceptance-oracle: (1) Every step is shown in order. (2) Submit is refused while any step is missing, naming the missing step. (3) For an occupied home, filming cannot start until the lister confirms the tenant is absent and has given permission.
 Assumptions: none
 Dependencies: FR-005, FR-006, FR-007, FR-008, FR-009, FR-013
-Open-questions: Q-027, PQ-36
+Open-questions: Q-027, Q-036
 
 ## FR-005 - Tour filmed only in the app, with date and location stamp
 Owning-gate: 2
@@ -513,7 +515,7 @@ Example: Given a published listing, when a renter opens it, then the street clip
 Acceptance-oracle: (1) Every published listing has a street clip filmed in the app. (2) The clip has a filming date.
 Assumptions: none
 Dependencies: FR-005
-Open-questions: PQ-36
+Open-questions: Q-036
 
 ## FR-008 - Measurements for each area
 Owning-gate: 2
@@ -578,10 +580,10 @@ Owner: product-owner
 Priority: must
 Consequence-of-omission: "Checked" means nothing, and the guardrail fails.
 Example: Given a renter with an active hold, when they finish the viewing and record "match" for every item, then the result and date are stored on the listing and the renter receives a reward.
-Acceptance-oracle: (1) Only the renter with the active hold can record a result for that viewing. (2) The result and its date are stored on the listing. (3) A completed check gives the renter the reward set by komy (PQ-37). (4) A listing is published without any earlier team check of the home.
+Acceptance-oracle: (1) Only the renter with the active hold can record a result for that viewing. (2) The result and its date are stored on the listing. (3) A completed check gives the renter the reward set by komy (Q-037). (4) A listing is published without any earlier team check of the home.
 Assumptions: none
 Dependencies: FR-020
-Open-questions: PQ-37
+Open-questions: Q-037
 
 ## FR-011 - Tour valid until the home is rented
 Owning-gate: 2
@@ -689,7 +691,7 @@ Open-questions: none
 Owning-gate: 2
 Links: BR-009, BR-001
 Verification: VER-017
-Applies-to: Kenya and Qatar (occupied homes: PQ-36; recording: Q-027)
+Applies-to: Kenya and Qatar (occupied homes: Q-036; recording: Q-027)
 Statement: Any renter can ask for and join a live video viewing in the app before paying the reservation fee, in which the lister walks the home in real time.
 Source: SRC-010 (Q-018 item 5), SRC-012 (Q-019)
 Rationale: A live tour is harder to fake than a recorded one (SRC-007), and komy chose it as the renter's way to check before paying (Q-019).
@@ -700,7 +702,7 @@ Example: Given a renter who books a live viewing for 18:00, when the lister star
 Acceptance-oracle: (1) A renter can book a live viewing on any listing without having paid. (2) Both parties can join in the app at the booked time. (3) Whether it is recorded follows Q-027.
 Assumptions: none
 Dependencies: none
-Open-questions: Q-027, PQ-36
+Open-questions: Q-027, Q-036
 
 ## FR-019 - Renter account to reserve
 Owning-gate: 2
@@ -751,7 +753,7 @@ Example: Given a held fee, when the landlord does not show up for the viewing an
 Acceptance-oracle: (1) The landlord does not receive the fee before the renter confirms. (2) On confirmation, the landlord receives it, marked as part of the first rent. (3) On change of mind, the renter is not refunded. (4) On landlord renting elsewhere, landlord no-show, or the renter being unable to view within the hold, the renter is refunded within 3 days. (5) Both parties get a record of the outcome.
 Assumptions: Who keeps the fee on change of mind (see BR-008).
 Dependencies: FR-020, NFR-006
-Open-questions: PQ-33
+Open-questions: Q-033
 
 ## FR-022 - Mismatch alert and refund
 Owning-gate: 2
@@ -783,17 +785,17 @@ Priority: must
 Consequence-of-omission: The deal finishes off the app with no record of the home's condition.
 Example: Given a confirmed reservation, when the landlord uploads their own contract, then the renter can open it; when the renter takes move-in photos, then they are stored in the renter's account with dates.
 Acceptance-oracle: (1) The contract step is available only after a confirmed reservation. (2) The landlord can upload a contract or choose the generic contract. (3) The landlord can edit the generic contract before sending it. (4) The renter can open the contract. (5) Move-in photos are dated and kept in the renter's account.
-Assumptions: Signing in the app, and whether the landlord sees the photos (PQ-35).
+Assumptions: Signing in the app, and whether the landlord sees the photos (Q-035).
 Dependencies: FR-021
-Open-questions: Q-015, PQ-35
+Open-questions: Q-015, Q-035
 
 ## FR-024 - Registration approval by komy's team
 Owning-gate: 2
 Links: BR-006
 Verification: VER-040
 Applies-to: Kenya and Qatar
-Statement: The registration approver in komy's team reviews each new lister's ID and, where given, estate-agent licence or proof of owning the building, and approves or refuses the registration with a reason; the lister is told the result.
-Source: SRC-012 (Q-019, Q-024, Q-031)
+Statement: The registration approver in komy's team reviews each new lister's ID together with their estate-agent licence (agents), proof of owning the building (private landlords), or signed landlord letter plus the landlord's proof of owning the building (caretakers), and approves or refuses the registration with a reason; a registration with an ID alone is refused; the lister is told the result.
+Source: SRC-012 (Q-019, Q-024, Q-031, Q-032)
 Rationale: komy named the person who approves new registrations as the only one allowed to open IDs; their approval is what makes a lister trusted.
 Owner: product-owner
 Priority: must
@@ -802,7 +804,7 @@ Example: Given a private landlord who uploaded an ID and a document showing they
 Acceptance-oracle: (1) Every registration has a recorded decision, date and, if refused, reason. (2) Only the registration approver role can record the decision. (3) The lister sees the result.
 Assumptions: none
 Dependencies: FR-001
-Open-questions: PQ-32, Q-012
+Open-questions: Q-012
 
 ## FR-025 - Data kept and deleted on schedule
 Owning-gate: 2
@@ -817,9 +819,9 @@ Priority: must
 Consequence-of-omission: Personal data and home videos pile up with no end, raising breach and legal exposure.
 Example: Given a home marked rented on 2027-06-01, when 2028-06-01 passes, then its tour, the lister's ID copy and the move-in photos are deleted.
 Acceptance-oracle: (1) Rented-listing data is deleted one year after the rented date. (2) Unrented or lapsed listing data is deleted 6 months after the listing stops being shown. (3) Each deletion is logged without the deleted content.
-Assumptions: What the periods cover and when they start are the analyst's reading (PQ-38).
+Assumptions: What the periods cover and when they start are the analyst's reading (Q-038).
 Dependencies: FR-011
-Open-questions: PQ-38
+Open-questions: Q-038
 
 ## FR-026 - Exact address shown only after paying
 Owning-gate: 2
@@ -986,7 +988,7 @@ Applies-to: Kenya and Qatar
 Statement: Someone lists a home they do not control, using a real ID or a copied home, and collects reservation fees (SRC-007 scam patterns); with no team check before the first renter (Q-019), the first renter is the one who finds out.
 Likelihood: medium
 Impact: high
-Treatment: proposed reduce: registration approval of ID and licence or ownership proof (FR-024), in-app filming with location stamp (FR-005), fee held until confirmation (FR-021), live viewing before paying (FR-018); what caretakers must show is open (PQ-32); acceptance is the risk-owner's decision
+Treatment: proposed reduce: registration approval of ID and licence or ownership proof (FR-024), in-app filming with location stamp (FR-005), fee held until confirmation (FR-021), live viewing before paying (FR-018); every lister, caretakers included, must show a licence or ownership proof to list (Q-032); acceptance is the risk-owner's decision
 Acceptance-owner: risk-owner
 Residual: yes
 
@@ -998,7 +1000,7 @@ Applies-to: Kenya and Qatar (Qatar pending RN-05)
 Statement: Tours, street clips or live viewings show people, faces, belongings or documents of tenants or neighbours without their consent; Kenyan courts and the data protection office have required express consent and penalised unconsented filming (SRC-008, low to medium).
 Likelihood: medium
 Impact: high
-Treatment: proposed reduce: komy's rule (Q-014) that an occupied home is filmed only when the tenant is absent and after the tenant's permission (FR-004); still open: how permission is recorded, live viewings of occupied homes, and neighbours in street clips (PQ-36); acceptance is the risk-owner's decision
+Treatment: proposed reduce: komy's rule (Q-014) that an occupied home is filmed only when the tenant is absent and after the tenant's permission (FR-004); still open: how permission is recorded, live viewings of occupied homes, and neighbours in street clips (Q-036); acceptance is the risk-owner's decision
 Acceptance-owner: risk-owner
 Residual: yes
 
@@ -1094,7 +1096,7 @@ Applies-to: Kenya and Qatar
 Statement: With no team check before the first renter (Q-019), the first renter of a home that does not match travels for nothing; the refund returns the fee but not the trip. Rewards for checking may tempt false confirmations or false mismatch reports. Registration approvals by one person may also pile up (Q-012).
 Likelihood: medium
 Impact: high
-Treatment: proposed reduce: live viewing before paying (FR-018), refund within 3 days (NFR-006), support team decides disputes (FR-022), reward rules that do not pay for a particular result (PQ-37); size approvals against the 50-a-month target (Q-012); acceptance is the risk-owner's decision
+Treatment: proposed reduce: live viewing before paying (FR-018), refund within 3 days (NFR-006), support team decides disputes (FR-022), reward rules that do not pay for a particular result (Q-037); size approvals against the 50-a-month target (Q-012); acceptance is the risk-owner's decision
 Acceptance-owner: risk-owner
 Residual: yes
 
@@ -1170,15 +1172,15 @@ Treatment: proposed reduce: Gate 3 spike measuring sample rooms on typical phone
 Acceptance-owner: risk-owner
 Residual: yes
 
-## VER-001 - Lister sign-up needs phone and ID, and approval before publishing
+## VER-001 - Lister sign-up needs phone, ID and proof, and approval before publishing
 Owning-gate: 2
-Method: automated test: sign up as landlord, agent and caretaker with and without ID; try to publish before and after approval
+Method: automated test: sign up as landlord, agent and caretaker with and without ID, and with an ID alone (no licence or ownership proof); try to publish before and after approval
 Environment: test copy with made-up data
 Evidence-owner: tester (building team)
 
 ## VER-002 - Badge only with approved ID plus licence or ownership proof
 Owning-gate: 2
-Method: automated test over agents with and without an approved licence, private landlords with and without approved ownership proof, and withdrawn approvals
+Method: automated test over agents with and without an approved licence, private landlords with and without approved ownership proof, caretakers with and without an approved landlord letter and landlord ownership proof, and withdrawn approvals
 Environment: test copy with made-up data
 Evidence-owner: tester (building team)
 
@@ -1346,7 +1348,7 @@ Evidence-owner: product-owner
 
 ## VER-031 - Occupied-home filming follows komy's rule
 Owning-gate: 2
-Method: automated test that filming an occupied home cannot start until the lister confirms the tenant is absent and gave permission; further checks once PQ-36 is answered
+Method: automated test that filming an occupied home cannot start until the lister confirms the tenant is absent and gave permission; further checks once Q-036 is answered
 Environment: test copy with made-up data
 Evidence-owner: tester (building team); rule by data-owner
 
@@ -1412,51 +1414,10 @@ Evidence-owner: tester (building team)
 
 ## Proposed questions
 For the lead to record and ask. Ranked by decision impact. Resolution owner:
-the lead. Answered since the last pass and removed from this list: PQ-19 to
-PQ-25 and PQ-28 (now Q-019 to Q-025 and Q-028). Still open in the register,
-all non-blocking: Q-008, Q-010, Q-012, Q-013, Q-015, Q-026, Q-027, Q-029
-(Gate 2) and Q-030 (fee amounts, Gate 3). Not a question: the measurement
-unit is recorded as an assumption (metres, suggested by the lead, not
-confirmed by komy; BR-010).
-
-### PQ-32 - What caretakers show, and listing without the badge
-Class: blocking. Gate: 2. Answer owner: komy (product-owner). Due: before requirements freeze.
-Question: You said agents show their estate-agent licence and private landlords show proof of owning the building. Caretakers can also list (Q-006) but usually have neither. What must a caretaker show? And can someone who has only an ID approved list a home without the verified badge, or must everyone show a licence or ownership proof to list at all?
-Why it matters: BR-006, FR-001, FR-002 and FR-024 cannot be tested for caretakers without it, and it is the main guard against fake listings (RISK-002) now that there is no team check before the first renter.
-Example answers: "A caretaker shows the landlord's ownership proof and a signed letter from the landlord; no one lists without the badge"; "ID alone is enough to list; the badge is extra".
-
-### PQ-33 - Change of mind and failed payments
-Class: non-blocking. Gate: 3. Answer owner: komy (product-owner). Due: before design approval.
-Question: When a renter changes their mind, who keeps the fee: the landlord, the app, or split? And if a renter's payment fails or is reversed, or the app or payment service is down during a hold, what happens to the hold?
-Why it matters: the Q-020 answer did not cover who keeps the fee (BR-008 assumption); the payment route is designed at Gate 3.
-Example answers: "Landlord keeps it; a failed payment means no hold; downtime extends the hold".
-
-### PQ-34 - Subscription details
-Class: non-blocking. Gate: 3. Answer owner: komy (sponsor). Due: before design approval.
-Question: When an agent or caretaker lists homes for several landlords, who pays the monthly subscription and how many? When a subscription is not paid, do the listings stop showing at once or after a grace period?
-Why it matters: sets BR-007 and FR-003 and the "lapsed listing" reading.
-Example answers: "Each landlord pays one subscription; listings hide after 7 days unpaid".
-
-### PQ-35 - Contract signing and move-in photos
-Class: non-blocking. Gate: 3. Answer owner: komy (product-owner). Due: before design approval.
-Question: Do landlord and renter sign the contract inside the app? Can the landlord see the renter's move-in photos, or only the renter?
-Why it matters: FR-023 assumes signing in the app; who sees the photos decides whether they help settle disputes.
-Example answers: "Both sign in the app; the landlord sees the photos"; "Signed on paper; only the renter sees the photos".
-
-### PQ-36 - Occupied homes and neighbours
-Class: non-blocking. Gate: 3. Answer owner: komy (data-owner). Due: before design approval.
-Question: How does a tenant give permission to film (the tenant agrees in the app, or the lister ticks a box)? Does the same rule (tenant away, permission first) apply to live video viewings? What about neighbours or passers-by in the street clip?
-Why it matters: Kenyan decisions have required express consent for filming people (SRC-008, RISK-003).
-Example answers: "Tenant agrees by text message link; same rule for live viewings; street clips must not show faces".
-
-### PQ-37 - Rewards for renters who check
-Class: non-blocking. Gate: 3. Answer owner: komy (sponsor). Due: before design approval.
-Question: What reward does a renter get for doing the match check (points, badges, a discount, money), who pays for it, and can a renter lose it for a false report?
-Why it matters: FR-010; rewards that pay for a particular result could be gamed (RISK-011), and money rewards add cost.
-Example answers: "Points that give a discount on the next reservation fee; lost for false reports".
-
-### PQ-38 - Keeping data: what and from when
-Class: non-blocking. Gate: 3. Answer owner: komy (data-owner). Due: before design approval.
-Question: The one year for rented homes: does it count from the day the home is rented, and does it cover the lister's ID, the tour, the move-in photos and the accounts? The 6 months for unrented or lapsed listings: from the day the listing stops showing? Your answer also mentioned showing when a rented home will be available again if the renter does not renew; is that a feature you want?
-Why it matters: FR-025 and BR-014 rest on the analyst's reading; the last part may be a new feature.
-Example answers: "One year from the rented date, everything; 6 months from when it stops showing; yes, show 'available again in about N months'".
+the lead. No new questions are proposed in this pass. Answered since the
+last pass: PQ-32 (now Q-032, caretaker proof and no ID-only listings). Recorded
+in the register since the last pass, all non-blocking, Gate 3: PQ-33 to PQ-38
+(now Q-033 to Q-038). Still open in the register, all non-blocking: Q-008,
+Q-010, Q-012, Q-013, Q-015, Q-026, Q-027, Q-029 (Gate 2) and Q-030 and Q-033
+to Q-038 (Gate 3). Not a question: the measurement unit is recorded as an
+assumption (metres, suggested by the lead, not confirmed by komy; BR-010).

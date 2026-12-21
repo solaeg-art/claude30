@@ -1,0 +1,10 @@
+Storage search (AC4) and instruction pins (AC5), run on the throwaway local test copy with the stand-in; made-up data only.
+AC4 searches: plan rows (every column), captured log lines, back-office pages, files written during the run, for the marker word, reason names, ordinals, neighbouring words and withheld reply text; result 0 hits.
+PASSED tests/test_planner_t073_refusal_reasons.py::test_ac4_withheld_and_shown_replies_leave_no_reason_ordinal_word_or_reply_text
+PASSED tests/test_planner_t073_refusal_reasons.py::test_ac4_the_live_code_path_does_not_name_the_reporting_functions
+PASSED tests/test_planner_t073_refusal_reasons.py::test_ac4_withheld_carries_only_the_violation_names_and_the_views_drop_it
+PASSED tests/test_planner_t073_refusal_reasons.py::test_ac5_the_instruction_texts_and_the_request_are_byte_identical_to_base_sha
+PASSED tests/test_planner_t073_refusal_reasons.py::test_ac5_the_instructions_still_ask_for_no_ordinal_in_any_sense
+PASSED tests/test_planner_t073_refusal_reasons.py::test_ac5_a_list_change_leaves_the_instructions_and_the_request_identical
+PASSED tests/test_planner_t073_refusal_reasons.py::test_ac5_the_request_the_real_path_sends_carries_the_unchanged_system_text
+7 passed, 58 deselected in 1.46s

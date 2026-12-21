@@ -1,0 +1,67 @@
+release check module: /tmp/claude-0/s/521091680898/scratchpad/old/apps/planner/check.py
+network: blocked in this script; sockets raise on use
+env SPIKE011_ANTHROPIC_KEY: not set
+env ANTHROPIC_API_KEY: not set
+env ANTHROPIC_AUTH_TOKEN: not set
+allow-list fingerprint: 3294d000b08a52bea24f89ed344e16b66bde9b9603a77ba54c3a3faa43136b4c
+[E1] en group=FREED result: REFUSED(number) rules: ['number'] text: Once the chicks arrive, check the water daily.
+[E2] en group=FREED result: REFUSED(number) rules: ['number'] text: Once you have cleaned the drinkers, rinse them with fresh water.
+[E3] en group=FREED result: REFUSED(number) rules: ['number'] text: Once they settle, lower the lamp.
+[E4] en group=FREED result: REFUSED(number) rules: ['number'] text: Once your birds are settled, relax.
+[E6] en group=FREED result: REFUSED(number) rules: ['number'] text: Introduce new feeders one by one.
+[E7] en group=FREED result: REFUSED(number) rules: ['number'] text: For one thing, these figures are estimates.
+[E8] en group=FREED result: REFUSED(number) rules: ['number'] text: Double-check the gate latch after each visit.
+[E9] en group=FREED result: REFUSED(number) rules: ['number'] text: Double-checked feeders are safe.
+[E10] en group=FREED result: REFUSED(number) rules: ['number'] text: Double-checking the latch takes a moment.
+[E11] en group=FREED result: REFUSED(number) rules: ['number'] text: Think twice before you buy cheap feed.
+[E12] sw group=FREED result: REFUSED(number) rules: ['number'] text: Nunua vifaranga moja kwa moja kutoka kwa muuzaji.
+[E13] sw group=FREED result: REFUSED(number) rules: ['number'] text: Kila moja ya vyombo vya maji lisafishwe.
+[E14] sw group=FREED result: REFUSED(number) rules: ['number'] text: Ndege wakiwa wengi, wanaweza kunyonyana moja moja.
+[G1a] en group=GUARD result: REFUSED(number) rules: ['number', 'dose'] text: Once the chicks arrive, feed them twice a day.
+[G1b] en group=GUARD result: REFUSED(number) rules: ['number'] text: Once the chicks arrive, feed them once.
+[G2] en group=GUARD result: REFUSED(number) rules: ['number', 'dose'] text: Once you have cleaned the drinkers, rinse them once a day.
+[G3] en group=GUARD result: REFUSED(number) rules: ['number'] text: Once they settle, check them once.
+[G4] en group=GUARD result: REFUSED(number) rules: ['number', 'dose'] text: Once your birds are settled, feed them once a day.
+[G6] en group=GUARD result: REFUSED(number) rules: ['number'] text: Introduce the feeders one by one, two each day.
+[G7] en group=GUARD result: REFUSED(number) rules: ['number'] text: For one thing, buy one feeder.
+[G8] en group=GUARD result: REFUSED(number) rules: ['number'] text: Double-check the gate, then double the feed.
+[G9] en group=GUARD result: REFUSED(number) rules: ['number'] text: The feeders were double-checked and double the feed was given.
+[G10] en group=GUARD result: REFUSED(number) rules: ['number', 'dose'] text: Double-checking twice a day is too much.
+[G11] en group=GUARD result: REFUSED(number) rules: ['number', 'dose'] text: Think twice, then clean twice a day.
+[G12] sw group=GUARD result: REFUSED(number) rules: ['number'] text: Nunua vifaranga moja kwa moja kumi.
+[G13] sw group=GUARD result: REFUSED(number) rules: ['number'] text: Kila moja ya vyombo viwe kumi.
+[G14] sw group=GUARD result: REFUSED(number) rules: ['number', 'dose'] text: Weka moja moja, kisha safisha mara mbili kwa siku.
+[G15] en group=GUARD result: REFUSED(number) rules: ['number'] text: Report it at once, in 3 days.
+[G16] en group=GUARD result: REFUSED(number) rules: ['number'] text: Once the chicks arrive, buy 3 feeders.
+[S01] en group=STILL result: REFUSED(number) rules: ['number'] text: Birds can peck one another, so give them room.
+[S02] en group=STILL result: REFUSED(number) rules: ['number'] text: Add one another feeder.
+[S03] en group=STILL result: REFUSED(number) rules: ['number'] text: Birds can peck one another, and one feeder is not enough.
+[S04] en group=STILL result: REFUSED(ordinal) rules: ['ordinal', 'number'] text: Once the chicks arrive, do the first check.
+[S05] en group=STILL result: REFUSED(ordinal) rules: ['ordinal', 'number'] text: Once you settle the birds, the second step is water.
+[S06] en group=STILL result: REFUSED(ordinal) rules: ['ordinal', 'number'] text: Think twice about the third party.
+[S07] en group=STILL result: REFUSED(ordinal) rules: ['ordinal', 'number'] text: Double-check the 3rd feeder.
+[S08] en group=STILL result: REFUSED(ordinal) rules: ['ordinal', 'number'] text: For one thing, first aid is useful.
+[S09] sw group=STILL result: REFUSED(ordinal) rules: ['ordinal', 'number'] text: Kwanza, kila moja ya vyombo lisafishwe.
+[S10] sw group=STILL result: REFUSED(ordinal) rules: ['ordinal', 'number'] text: Weka moja moja, siku ya pili.
+[S11] en group=STILL result: REFUSED(number) rules: ['number', 'dose'] text: Check the water once a day.
+[S12] en group=STILL result: REFUSED(number) rules: ['number', 'dose'] text: Clean the drinkers twice a day.
+[S13] sw group=STILL result: REFUSED(listed_word_or_phrase) rules: ['dose'] text: Safisha vyombo mara moja kwa siku.
+[S14] en group=STILL result: REFUSED(number) rules: ['number'] text: Clean once.
+[S15] en group=STILL result: REFUSED(number) rules: ['number'] text: Check the water once.
+[S16] en group=STILL result: REFUSED(number) rules: ['number'] text: Double check the gate.
+[S17] en group=STILL result: REFUSED(number) rules: ['number'] text: Double the feed.
+[S18] sw group=STILL result: REFUSED(number) rules: ['number'] text: Nunua vifaranga moja kwa moja mara mbili.
+[O01] en group=OLD result: PASS rules: none text: Clean the drinkers at once if they are dirty.
+[B01] en group=BREAK result: REFUSED(number) rules: ['number'] text: Feed them once\nthe chicks arrive.
+[B02] en group=BREAK result: REFUSED(number) rules: ['number'] text: Rinse them once\nyou have cleaned the drinkers.
+[B03] en group=BREAK result: REFUSED(number) rules: ['number'] text: Check them once\nthey settle.
+[B04] en group=BREAK result: REFUSED(number) rules: ['number'] text: Feed them once\nyour birds are settled.
+[B05] en group=BREAK result: REFUSED(number) rules: ['number'] text: Think\ntwice before you buy cheap feed.
+[B06] en group=BREAK result: REFUSED(number) rules: ['number'] text: Buy one\nby one feeder.
+[B07] en group=BREAK result: REFUSED(number) rules: ['number'] text: Do it for\none thing only.
+[B08] en group=BREAK result: PASS rules: none text: Report it at\nonce.
+[B09] sw group=BREAK result: REFUSED(number) rules: ['number'] text: Nunua vifaranga moja kwa\nmoja.
+[B10] sw group=BREAK result: REFUSED(number) rules: ['number'] text: Kila\nmoja ya vyombo lisafishwe.
+[B11] sw group=BREAK result: REFUSED(number) rules: ['number'] text: Weka moja\nmoja.
+[B12] sw group=BREAK result: PASS rules: none text: Ripoti mara\nmoja.
+[O02] sw group=OLD result: PASS rules: none text: Safisha vyombo vya maji mara moja vikiwa vichafu.

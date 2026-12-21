@@ -1,0 +1,264 @@
+Filed entries (249), by list and language, in file order; each carries komy's reference (T-075, entry id, his words, receipt).
+
+trigger_list.json en: 152 entries
+  E-001 [health; whole word] vaccine
+  E-002 [health; whole word] vaccines
+  E-003 [health; whole word] vaccinate
+  E-004 [health; whole word] vaccinates
+  E-005 [health; whole word] vaccinated
+  E-006 [health; whole word] vaccinating
+  E-007 [health; whole word] vaccination
+  E-008 [health; whole word] vaccinations
+  E-009 [health; whole word] immunise
+  E-010 [health; whole word] immunised
+  E-011 [health; whole word] immunising
+  E-012 [health; whole word] immunisation
+  E-013 [health; whole word] immunize
+  E-014 [health; whole word] immunized
+  E-015 [health; whole word] immunizing
+  E-016 [health; whole word] immunization
+  E-017 [health; whole word] booster
+  E-018 [health; whole word] boosters
+  E-019 [health; whole word] medicine
+  E-020 [health; whole word] medicines
+  E-021 [health; whole word] medication
+  E-022 [health; whole word] medications
+  E-023 [health; whole word] medicate
+  E-024 [health; whole word] medicated
+  E-025 [health; whole word] drug
+  E-026 [health; whole word] drugs
+  E-027 [health; whole word] dewormer
+  E-028 [health; whole word] dewormers
+  E-029 [health; whole word] deworm
+  E-030 [health; whole word] deworming
+  E-031 [health; whole word] dewormed
+  E-032 [health; whole word] wormer
+  E-033 [health; whole word] antibiotic
+  E-034 [health; whole word] antibiotics
+  E-035 [health; whole word] tablet
+  E-036 [health; whole word] tablets
+  E-037 [health; whole word] dose
+  E-038 [health; whole word] doses
+  E-039 [health; whole word] dosing
+  E-040 [health; whole word] dosage
+  E-041 [health; whole word] dosages
+  E-042 [health; whole word] injection
+  E-043 [health; whole word] injections
+  E-044 [health; whole word] inject
+  E-045 [health; whole word] injected
+  E-046 [health; whole word] treatment
+  E-047 [health; whole word] treatments
+  E-048 [money; whole word] KES
+  E-049 [money; whole word] Ksh
+  E-050 [money; whole word] shilling
+  E-051 [money; whole word] shillings
+  E-052 [money; whole word] money
+  E-053 [money; whole word] cash
+  E-054 [money; whole word] price
+  E-055 [money; whole word] prices
+  E-056 [money; whole word] priced
+  E-057 [money; whole word] pricing
+  E-058 [money; whole word] cost
+  E-059 [money; whole word] costs
+  E-060 [money; whole word] costing
+  E-061 [money; whole word] costly
+  E-062 [money; whole word] expensive
+  E-063 [money; whole word] cheap
+  E-064 [money; whole word] cheaper
+  E-065 [money; whole word] fee
+  E-066 [money; whole word] fees
+  E-067 [money; whole word] profit
+  E-068 [money; whole word] profits
+  E-069 [money; whole word] profitable
+  E-070 [money; whole word] loss
+  E-071 [money; whole word] losses
+  E-072 [money; whole word] investment
+  E-073 [money; whole word] investments
+  E-074 [money; whole word] invest
+  E-075 [money; whole word] invests
+  E-076 [money; whole word] invested
+  E-077 [money; whole word] investing
+  E-078 [money; whole word] income
+  E-079 [money; whole word] revenue
+  E-080 [money; whole word] earn
+  E-081 [money; whole word] earns
+  E-082 [money; whole word] earned
+  E-083 [money; whole word] earning
+  E-084 [money; whole word] earnings
+  E-085 [money; whole word] pay
+  E-086 [money; whole word] pays
+  E-087 [money; whole word] paid
+  E-088 [money; whole word] paying
+  E-089 [money; whole word] payment
+  E-090 [money; whole word] payments
+  E-091 [money; whole word] repay
+  E-092 [money; whole word] repays
+  E-093 [money; whole word] repaid
+  E-094 [money; whole word] repaying
+  E-095 [money; whole word] repayment
+  E-096 [money; whole word] spend
+  E-097 [money; whole word] spends
+  E-098 [money; whole word] spending
+  E-099 [money; whole word] afford
+  E-100 [money; whole word] loan
+  E-101 [money; whole word] loans
+  E-102 [money; whole word] borrow
+  E-103 [money; whole word] borrows
+  E-104 [money; whole word] borrowed
+  E-105 [money; whole word] borrowing
+  E-106 [money; whole word] debt
+  E-107 [money; whole word] debts
+  E-108 [money; whole word] capital
+  E-109 [money; whole word] savings
+  E-110 [money; whole word] budget
+  E-111 [money; whole word] budgets
+  E-112 [restocking; whole word/phrase] new chicks
+  E-113 [restocking; whole word/phrase] new flock
+  E-114 [restocking; whole word/phrase] new birds
+  E-115 [restocking; whole word/phrase] new batch
+  E-116 [restocking; whole word/phrase] next flock
+  E-117 [restocking; whole word/phrase] next batch
+  E-118 [restocking; whole word/phrase] replacement birds
+  E-119 [restocking; whole word/phrase] replacement flock
+  E-120 [restocking; whole word] restock
+  E-121 [restocking; whole word] restocks
+  E-122 [restocking; whole word] restocked
+  E-123 [restocking; whole word] restocking
+  E-124 [laying-end; whole word/phrase] keep laying
+  E-125 [laying-end; whole word/phrase] keeps laying
+  E-126 [laying-end; whole word/phrase] kept laying
+  E-127 [laying-end; whole word/phrase] keep on laying
+  E-128 [laying-end; whole word/phrase] go on laying
+  E-129 [laying-end; whole word/phrase] goes on laying
+  E-130 [laying-end; whole word/phrase] continue laying
+  E-131 [laying-end; whole word/phrase] continues laying
+  E-132 [laying-end; whole word/phrase] continued laying
+  E-133 [laying-end; whole word/phrase] lay until
+  E-134 [laying-end; whole word/phrase] lays until
+  E-135 [laying-end; whole word/phrase] laying until
+  E-136 [laying-end; whole word/phrase] lay up to
+  E-137 [laying-end; whole word/phrase] laying up to
+  E-138 [laying-end; whole word/phrase] stop laying
+  E-139 [laying-end; whole word/phrase] stops laying
+  E-140 [laying-end; whole word/phrase] stopped laying
+  E-141 [laying-end; whole word/phrase] end of lay
+  E-142 [laying-end; whole word/phrase] spent hen
+  E-143 [laying-end; whole word/phrase] spent hens
+  E-144 [laying-end; whole word] cull
+  E-145 [laying-end; whole word] culls
+  E-146 [laying-end; whole word] culled
+  E-147 [laying-end; whole word] culling
+  E-148 [short form; whole word] e.g.
+  E-149 [short form; whole word] i.e.
+  E-150 [short form; whole word] etc.
+  E-151 [short form; whole word] approx.
+  E-152 [short form; whole word] vs.
+
+trigger_list.json sw: 84 entries
+  E-153 [health; word part] -chanj
+  E-154 [health; whole word] dawa
+  E-155 [health; whole word] madawa
+  E-156 [health; whole word] dozi
+  E-157 [health; whole word] sindano
+  E-158 [health; whole word] antibiotiki
+  E-159 [health; whole word] tiba
+  E-160 [health; whole word] matibabu
+  E-161 [health; whole word] tibu
+  E-162 [health; whole word] kutibu
+  E-163 [health; whole word] utatibu
+  E-164 [health; whole word] watibu
+  E-165 [money; whole word] shilingi
+  E-166 [money; whole word] pesa
+  E-167 [money; whole word] fedha
+  E-168 [money; whole word] hela
+  E-169 [money; whole word] bei
+  E-170 [money; whole word] gharama
+  E-171 [money; whole word] faida
+  E-172 [money; whole word] hasara
+  E-173 [money; whole word] mapato
+  E-174 [money; whole word] kipato
+  E-175 [money; whole word] uwekezaji
+  E-176 [money; whole word] kuwekeza
+  E-177 [money; whole word] mtaji
+  E-178 [money; whole word] akiba
+  E-179 [money; whole word] deni
+  E-180 [money; whole word] madeni
+  E-181 [money; whole word] mkopo
+  E-182 [money; whole word] mikopo
+  E-183 [money; whole word] kopa
+  E-184 [money; whole word] kukopa
+  E-185 [money; whole word] utakopa
+  E-186 [money; whole word] watakopa
+  E-187 [money; whole word] alikopa
+  E-188 [money; whole word] umekopa
+  E-189 [money; whole word] bajeti
+  E-190 [money; whole word] malipo
+  E-191 [money; whole word] lipa
+  E-192 [money; whole word] kulipa
+  E-193 [money; whole word] ulipe
+  E-194 [money; whole word] alipe
+  E-195 [money; whole word] tulipe
+  E-196 [money; whole word] mlipe
+  E-197 [money; whole word] walipe
+  E-198 [money; whole word] lipeni
+  E-199 [money; whole word] nitalipa
+  E-200 [money; whole word] utalipa
+  E-201 [money; whole word] atalipa
+  E-202 [money; whole word] tutalipa
+  E-203 [money; whole word] mtalipa
+  E-204 [money; whole word] watalipa
+  E-205 [money; whole word] ninalipa
+  E-206 [money; whole word] unalipa
+  E-207 [money; whole word] analipa
+  E-208 [money; whole word] tunalipa
+  E-209 [money; whole word] mnalipa
+  E-210 [money; whole word] wanalipa
+  E-211 [money; whole word] nimelipa
+  E-212 [money; whole word] umelipa
+  E-213 [money; whole word] amelipa
+  E-214 [money; whole word] tumelipa
+  E-215 [money; whole word] mmelipa
+  E-216 [money; whole word] wamelipa
+  E-217 [money; whole word] nililipa
+  E-218 [money; whole word] ulilipa
+  E-219 [money; whole word] alilipa
+  E-220 [money; whole word] tulilipa
+  E-221 [money; whole word] mlilipa
+  E-222 [money; whole word] walilipa
+  E-223 [money; word part] -gharimu
+  E-224 [money; word part] -lipia
+  E-225 [money; word part] -lipwa
+  E-226 [restocking; whole word/phrase] vifaranga wapya
+  E-227 [restocking; whole word/phrase] kundi jipya
+  E-228 [restocking; whole word/phrase] kundi lingine
+  E-229 [restocking; whole word/phrase] kuku wapya
+  E-230 [laying-end; word part] -taga hadi
+  E-231 [laying-end; word part] -taga mpaka
+  E-232 [laying-end; word part] -acha kutaga
+  E-233 [laying-end; whole word/phrase] kuku waliochoka
+  E-234 [laying-end; whole word/phrase] kuku waliozeeka
+  E-235 [short form; whole word] k.m.
+  E-236 [short form; whole word] n.k.
+
+ordinal_phrases.json en: 5 entries
+  E-237 [ordinal phrase; whole word/phrase] first aid
+  E-238 [step opener; whole word/phrase] First,
+  E-239 [step opener; whole word/phrase] Secondly,
+  E-240 [step opener; whole word/phrase] first of all
+  E-241 [ordinal phrase; whole word/phrase] at first
+
+ordinal_phrases.json sw: 4 entries
+  E-242 [ordinal phrase; whole word/phrase] huduma ya kwanza
+  E-243 [step opener; whole word/phrase] Kwanza,
+  E-244 [step opener; whole word/phrase] Jambo la kwanza
+  E-245 [ordinal phrase; whole word/phrase] mara ya kwanza
+
+time_words.json en: 2 entries
+  E-246 [time word; whole word] week
+  E-247 [time word; whole word] month
+
+time_words.json sw: 2 entries
+  E-248 [time word; whole word] wiki
+  E-249 [time word; whole word] mwezi
+
+Total 249

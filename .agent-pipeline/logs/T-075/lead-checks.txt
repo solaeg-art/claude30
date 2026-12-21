@@ -1,0 +1,11 @@
+T-075 lead checks (phase 2) 2026-12-20T20:51:07Z
+1. senior-dev-2.patch (final) applies cleanly to a fresh b5983b3 worktree; 16 modified + 3 new files.
+2. Compared with the pass-2 patch tree: only docs/evidence/TASK-046-evidence.md differs (reviewer loop 2 changed evidence only).
+3. apps/planner/lists/allow_list.json and safe_phrases.json byte-identical to b5983b3.
+4. Changed old-test lines: every hunk inside komy's allowances (spec/packet-named task026 98/111 and ORDINAL_TEXTS; Q-2 T-071..T-074 tests and data; Q-3; Q-7; Q-9).
+5. list_review.problems() at the final tree: [] (guard accepts every filed reference).
+6. tests/planner_t075_komy_answers.json vs answers.md Part 2: 249 rows, 0 mismatches on group, list, language, kind, words, match, answer, komy's words, receipt, date.
+7. Scored run (scored-run.txt): bad withheld en 185/185, sw 172/172; good withheld 0/137 and 0/123.
+8. Implementer full suite --create-db: 6253 passed, 6 skipped, 0 failed (same 6 skips as at base; S1-stop run kept as full-suite-s1-stop.log).
+9. Lead-run targeted pytest (all tests/test_planner*.py, --create-db, final tree): 5725 passed, 5 skipped, 0 failed, no Traceback (lead-targeted-pytest.txt).
+10. Key-form scan over evidence/I002-SLICE017-T046 and both patches: 0 files.

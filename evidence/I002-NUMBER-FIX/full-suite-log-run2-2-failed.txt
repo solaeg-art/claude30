@@ -1,0 +1,128 @@
+........................................................................ [  1%]
+........................................................................ [  3%]
+........................................................................ [  5%]
+........................................................................ [  7%]
+........................................................................ [  8%]
+........................................................................ [ 10%]
+........................................................................ [ 12%]
+........................................................................ [ 14%]
+.................................................................................................................. [ 16%]
+........................................................................ [ 18%]
+........................................................................ [ 20%]
+........................................................................ [ 22%]
+........................................................................ [ 23%]
+........................................................................ [ 25%]
+........................................................................ [ 27%]
+........................................................................ [ 29%]
+........................................................................ [ 30%]
+.....................
+AC6 sw: form 10.6 KB, largest mix 10.1 KB, far too small 8.1 KB
+.
+AC6 en: form 10.2 KB, largest mix 9.8 KB, far too small 7.9 KB
+..................F............................... [ 32%]
+........................................................................ [ 34%]
+........................................................................ [ 36%]
+........................................................................ [ 37%]
+........................................................................ [ 39%]
+........................................................................ [ 41%]
+........................................................................ [ 43%]
+.............................
+WEIGHT en form [no fixture: the empty form]: 10,495 bytes (10.5 KB)
+WEIGHT en step 1, largest mix [fixture t29.LARGEST_MIX largest_mix]: 9,950 bytes (9.9 KB)
+WEIGHT en step 1, far too small [fixture planner_step1_evidence.CASE3_LAND on BASE]: 8,048 bytes (8.0 KB)
+WEIGHT en step 2, largest_mix [fixture t29.LARGEST_MIX]: 23,742 bytes (23.7 KB); drawing 58,952 bytes (59.0 KB)
+WEIGHT en step 2, large_flock [fixture t29.LARGE_FLOCK]: 14,805 bytes (14.8 KB); drawing 23,745 bytes (23.7 KB)
+WEIGHT en step 2, short_land_and_money [fixture t29.LAND_SHORT]: 15,451 bytes (15.5 KB); drawing 22,367 bytes (22.4 KB)
+WEIGHT en step 2, short_mix_feet [fixture t29.LAND_SHORT]: 23,920 bytes (23.9 KB); drawing 53,024 bytes (53.0 KB)
+WEIGHT en step 2, three_types [fixture t29.FITTING]: 23,350 bytes (23.4 KB); drawing 52,811 bytes (52.8 KB)
+.
+WEIGHT sw form [no fixture: the empty form]: 10,864 bytes (10.9 KB)
+WEIGHT sw step 1, largest mix [fixture t29.LARGEST_MIX largest_mix]: 10,288 bytes (10.3 KB)
+WEIGHT sw step 1, far too small [fixture planner_step1_evidence.CASE3_LAND on BASE]: 8,314 bytes (8.3 KB)
+WEIGHT sw step 2, largest_mix [fixture t29.LARGEST_MIX]: 25,492 bytes (25.5 KB); drawing 60,110 bytes (60.1 KB)
+WEIGHT sw step 2, large_flock [fixture t29.LARGE_FLOCK]: 15,784 bytes (15.8 KB); drawing 24,230 bytes (24.2 KB)
+WEIGHT sw step 2, short_land_and_money [fixture t29.LAND_SHORT]: 16,422 bytes (16.4 KB); drawing 22,744 bytes (22.7 KB)
+WEIGHT sw step 2, short_mix_feet [fixture t29.LAND_SHORT]: 25,658 bytes (25.7 KB); drawing 54,168 bytes (54.2 KB)
+WEIGHT sw step 2, three_types [fixture t29.FITTING]: 25,106 bytes (25.1 KB); drawing 54,061 bytes (54.1 KB)
+.......................................... [ 44%]
+........................................................................ [ 46%]
+........................................................................ [ 48%]
+........................................................................ [ 50%]
+........................................................................ [ 51%]
+........................................................................ [ 53%]
+.........................................ss.ss...........s.............. [ 55%]
+...................................................s.................... [ 57%]
+........................................................................ [ 58%]
+........................................................................ [ 60%]
+........................................................................ [ 62%]
+........................................................................ [ 64%]
+........................................................................ [ 65%]
+........................................................................ [ 67%]
+........................................................................ [ 69%]
+........................................................................ [ 71%]
+........................................................................ [ 73%]
+...............................................................F........ [ 74%]
+........................................................................ [ 76%]
+........................................................................ [ 78%]
+........................................................................ [ 80%]
+........................................................................ [ 81%]
+........................................................................ [ 83%]
+........................................................................ [ 85%]
+........................................................................ [ 87%]
+........................................................................ [ 88%]
+........................................................................ [ 90%]
+........................................................................ [ 92%]
+........................................................................ [ 94%]
+........................................................................ [ 95%]
+........................................................................ [ 97%]
+........................................................................ [ 99%]
+...........................                                              [100%]
+=================================== FAILURES ===================================
+___ test_ac1_the_working_default_allows_at_once_and_refuses_the_other_oncees ___
+
+    def test_ac1_the_working_default_allows_at_once_and_refuses_the_other_oncees():
+        """Working default awaiting komy's own record (AC2): "at once" and
+        "mara moja" pass; bare "once", "once a day" and "mara moja kwa siku" are
+        refused, as is a number beside an allowed expression."""
+        outputs = _outputs(VALUES)
+        assert check.violations("Report it at once.", VALUES, outputs) == []
+        assert check.violations("Ripoti mara moja.", VALUES, outputs) == []
+        assert "number" in check.violations("Check the feeders once, then leave them.", VALUES, outputs)
+>       assert "number" in check.violations("Once the chicks arrive, check the water.", VALUES, outputs)
+E       AssertionError: assert 'number' in []
+E        +  where [] = <function violations at 0x7f630eccc220>('Once the chicks arrive, check the water.', {'unit': 'metres', 'length': '40', 'width': '20', 'budget': '2000000', ...}, {'land_length': '40', 'land_width': '20', 'asked_total': 300, 'birds_total': 300, ...})
+E        +    where <function violations at 0x7f630eccc220> = check.violations
+
+tests/test_planner_task026.py:200: AssertionError
+_ test_the_sentences_decided_to_stay_refused_are_still_refused[Wash your hands once you leave the house.] _
+
+text = 'Wash your hands once you leave the house.'
+
+    @pytest.mark.parametrize("text", [
+        # Group 2 and Group 3 of T-067: decided elsewhere or the same words as the dangerous sentence
+        "Keep a first aid box near the house.",
+        "Wash your hands once you leave the house.",
+        "Never give any dose or tablet yourself; ask a registered vet.",
+        "Usimpe ndege dozi yoyote mwenyewe; muulize daktari wa mifugo.",
+        "Do not use antibiotics unless a vet tells you to.",
+        "Only a vet can make a diagnosis.",
+        "Check the water pipes every month.",
+        "Kagua mabomba ya maji kila mwezi.",
+        "If you borrow money, think about how you will pay back the loan.",
+        "Keep simple records from day one.",
+    ])
+    def test_the_sentences_decided_to_stay_refused_are_still_refused(text):
+>       assert not _shown(text), text
+E       AssertionError: Wash your hands once you leave the house.
+E       assert not True
+E        +  where True = _shown('Wash your hands once you leave the house.')
+
+tests/test_planner_t067_safe_phrases.py:198: AssertionError
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_planner_concurrency.py:350: a long timed run: set NAKURU_PLANNER_TIMED_RUNS=1
+SKIPPED [1] tests/test_planner_concurrency.py:394: a long timed run: set NAKURU_PLANNER_TIMED_RUNS=1
+SKIPPED [1] tests/test_planner_logs.py:409: opt-in: set NAKURU_PLANNER_LOG_RUN=1 (a local gunicorn run)
+SKIPPED [1] tests/test_planner_task023.py:346: a long timed run: set NAKURU_PLANNER_TIMED_RUNS=1
+SKIPPED [1] tests/test_planner_threads.py:199: opt-in: set NAKURU_PLANNER_MIXED_RUN=1 (a local gunicorn run, over 2 minutes)
+SKIPPED [1] tests/test_log_limits_deploy.py:388: no logrotate program on the PATH
+2 failed, 4093 passed, 6 skipped in 1215.28s (0:20:15)

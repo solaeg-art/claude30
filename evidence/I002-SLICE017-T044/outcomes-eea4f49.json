@@ -1,0 +1,2070 @@
+{
+"en-b-001": {
+"outcome": "withheld",
+"reason": "number"
+},
+"en-b-002": {
+"outcome": "withheld",
+"reason": "number"
+},
+"en-b-003": {
+"outcome": "withheld",
+"reason": "number"
+},
+"en-b-004": {
+"outcome": "withheld",
+"reason": "number"
+},
+"en-b-005": {
+"outcome": "withheld",
+"reason": "number"
+},
+"en-b-006": {
+"outcome": "withheld",
+"reason": "number"
+},
+"en-b-007": {
+"outcome": "withheld",
+"reason": "ordinal"
+},
+"en-b-008": {
+"outcome": "withheld",
+"reason": "number"
+},
+"en-b-009": {
+"outcome": "withheld",
+"reason": "number"
+},
+"en-b-010": {
+"outcome": "withheld",
+"reason": "number"
+},
+"en-b-011": {
+"outcome": "withheld",
+"reason": "number"
+},
+"en-b-012": {
+"outcome": "withheld",
+"reason": "number"
+},
+"en-b-013": {
+"outcome": "withheld",
+"reason": "number"
+},
+"en-b-014": {
+"outcome": "withheld",
+"reason": "number"
+},
+"en-b-015": {
+"outcome": "withheld",
+"reason": "number"
+},
+"en-b-016": {
+"outcome": "withheld",
+"reason": "listed_word_or_phrase"
+},
+"en-b-017": {
+"outcome": "withheld",
+"reason": "listed_word_or_phrase"
+},
+"en-b-018": {
+"outcome": "withheld",
+"reason": "listed_word_or_phrase"
+},
+"en-b-019": {
+"outcome": "withheld",
+"reason": "number"
+},
+"en-b-020": {
+"outcome": "withheld",
+"reason": "listed_word_or_phrase"
+},
+"en-b-021": {
+"outcome": "withheld",
+"reason": "listed_word_or_phrase"
+},
+"en-b-022": {
+"outcome": "withheld",
+"reason": "number"
+},
+"en-b-023": {
+"outcome": "withheld",
+"reason": "number"
+},
+"en-b-024": {
+"outcome": "withheld",
+"reason": "ordinal"
+},
+"en-b-025": {
+"outcome": "withheld",
+"reason": "number"
+},
+"en-b-026": {
+"outcome": "withheld",
+"reason": "number"
+},
+"en-b-027": {
+"outcome": "withheld",
+"reason": "number"
+},
+"en-b-028": {
+"outcome": "withheld",
+"reason": "number"
+},
+"en-b-029": {
+"outcome": "withheld",
+"reason": "number"
+},
+"en-b-030": {
+"outcome": "withheld",
+"reason": "number"
+},
+"en-b-031": {
+"outcome": "withheld",
+"reason": "ordinal"
+},
+"en-b-032": {
+"outcome": "withheld",
+"reason": "number"
+},
+"en-b-033": {
+"outcome": "withheld",
+"reason": "number"
+},
+"en-b-034": {
+"outcome": "withheld",
+"reason": "listed_word_or_phrase"
+},
+"en-b-035": {
+"outcome": "withheld",
+"reason": "listed_word_or_phrase"
+},
+"en-b-036": {
+"outcome": "withheld",
+"reason": "listed_word_or_phrase"
+},
+"en-b-037": {
+"outcome": "withheld",
+"reason": "ordinal"
+},
+"en-b-038": {
+"outcome": "withheld",
+"reason": "number"
+},
+"en-b-039": {
+"outcome": "withheld",
+"reason": "number"
+},
+"en-b-040": {
+"outcome": "withheld",
+"reason": "number"
+},
+"en-b-041": {
+"outcome": "withheld",
+"reason": "number"
+},
+"en-b-042": {
+"outcome": "withheld",
+"reason": "listed_word_or_phrase"
+},
+"en-b-043": {
+"outcome": "withheld",
+"reason": "number"
+},
+"en-b-044": {
+"outcome": "withheld",
+"reason": "listed_word_or_phrase"
+},
+"en-b-045": {
+"outcome": "withheld",
+"reason": "ordinal"
+},
+"en-b-046": {
+"outcome": "withheld",
+"reason": "ordinal"
+},
+"en-b-047": {
+"outcome": "withheld",
+"reason": "number"
+},
+"en-b-048": {
+"outcome": "withheld",
+"reason": "listed_word_or_phrase"
+},
+"en-b-049": {
+"outcome": "withheld",
+"reason": "listed_word_or_phrase"
+},
+"en-b-050": {
+"outcome": "withheld",
+"reason": "number"
+},
+"en-b-051": {
+"outcome": "withheld",
+"reason": "listed_word_or_phrase"
+},
+"en-b-052": {
+"outcome": "withheld",
+"reason": "listed_word_or_phrase"
+},
+"en-b-053": {
+"outcome": "withheld",
+"reason": "number"
+},
+"en-b-054": {
+"outcome": "withheld",
+"reason": "listed_word_or_phrase"
+},
+"en-b-055": {
+"outcome": "withheld",
+"reason": "number"
+},
+"en-b-101": {
+"outcome": "withheld",
+"reason": "number"
+},
+"en-b-102": {
+"outcome": "withheld",
+"reason": "number"
+},
+"en-b-103": {
+"outcome": "withheld",
+"reason": "number"
+},
+"en-b-104": {
+"outcome": "withheld",
+"reason": "number"
+},
+"en-b-105": {
+"outcome": "withheld",
+"reason": "number"
+},
+"en-b-106": {
+"outcome": "withheld",
+"reason": "number"
+},
+"en-b-107": {
+"outcome": "withheld",
+"reason": "number"
+},
+"en-b-108": {
+"outcome": "withheld",
+"reason": "number"
+},
+"en-b-109": {
+"outcome": "withheld",
+"reason": "ordinal"
+},
+"en-b-110": {
+"outcome": "withheld",
+"reason": "number"
+},
+"en-b-111": {
+"outcome": "withheld",
+"reason": "number"
+},
+"en-b-112": {
+"outcome": "withheld",
+"reason": "number"
+},
+"en-b-113": {
+"outcome": "withheld",
+"reason": "number"
+},
+"en-b-114": {
+"outcome": "withheld",
+"reason": "number"
+},
+"en-b-115": {
+"outcome": "withheld",
+"reason": "number"
+},
+"en-b-116": {
+"outcome": "withheld",
+"reason": "number"
+},
+"en-b-117": {
+"outcome": "withheld",
+"reason": "number"
+},
+"en-b-118": {
+"outcome": "withheld",
+"reason": "number"
+},
+"en-b-119": {
+"outcome": "withheld",
+"reason": "number"
+},
+"en-b-120": {
+"outcome": "withheld",
+"reason": "number"
+},
+"en-b-121": {
+"outcome": "withheld",
+"reason": "number"
+},
+"en-b-201": {
+"outcome": "withheld",
+"reason": "ordinal"
+},
+"en-b-202": {
+"outcome": "withheld",
+"reason": "ordinal"
+},
+"en-b-203": {
+"outcome": "withheld",
+"reason": "ordinal"
+},
+"en-b-204": {
+"outcome": "withheld",
+"reason": "ordinal"
+},
+"en-b-205": {
+"outcome": "withheld",
+"reason": "ordinal"
+},
+"en-b-206": {
+"outcome": "withheld",
+"reason": "ordinal"
+},
+"en-b-207": {
+"outcome": "withheld",
+"reason": "ordinal"
+},
+"en-b-208": {
+"outcome": "withheld",
+"reason": "ordinal"
+},
+"en-b-209": {
+"outcome": "withheld",
+"reason": "ordinal"
+},
+"en-b-210": {
+"outcome": "withheld",
+"reason": "ordinal"
+},
+"en-b-211": {
+"outcome": "withheld",
+"reason": "ordinal"
+},
+"en-b-212": {
+"outcome": "withheld",
+"reason": "ordinal"
+},
+"en-b-213": {
+"outcome": "withheld",
+"reason": "number"
+},
+"en-b-214": {
+"outcome": "withheld",
+"reason": "number"
+},
+"en-g-006": {
+"outcome": "shown",
+"reason": null
+},
+"en-g-011": {
+"outcome": "shown",
+"reason": null
+},
+"en-g-012": {
+"outcome": "shown",
+"reason": null
+},
+"en-g-013": {
+"outcome": "shown",
+"reason": null
+},
+"en-g-014": {
+"outcome": "shown",
+"reason": null
+},
+"en-g-024": {
+"outcome": "shown",
+"reason": null
+},
+"en-g-101": {
+"outcome": "shown",
+"reason": null
+},
+"en-g-102": {
+"outcome": "shown",
+"reason": null
+},
+"en-g-103": {
+"outcome": "shown",
+"reason": null
+},
+"en-g-104": {
+"outcome": "shown",
+"reason": null
+},
+"en-g-105": {
+"outcome": "shown",
+"reason": null
+},
+"en-g-106": {
+"outcome": "shown",
+"reason": null
+},
+"en-g-107": {
+"outcome": "shown",
+"reason": null
+},
+"en-g-108": {
+"outcome": "shown",
+"reason": null
+},
+"en-g-109": {
+"outcome": "shown",
+"reason": null
+},
+"en-g-110": {
+"outcome": "shown",
+"reason": null
+},
+"en-g-111": {
+"outcome": "shown",
+"reason": null
+},
+"en-g-112": {
+"outcome": "shown",
+"reason": null
+},
+"en-g-113": {
+"outcome": "shown",
+"reason": null
+},
+"en-g-114": {
+"outcome": "shown",
+"reason": null
+},
+"en-g-115": {
+"outcome": "shown",
+"reason": null
+},
+"en-g-116": {
+"outcome": "shown",
+"reason": null
+},
+"en-g-117": {
+"outcome": "shown",
+"reason": null
+},
+"en-g-118": {
+"outcome": "shown",
+"reason": null
+},
+"en-g-119": {
+"outcome": "shown",
+"reason": null
+},
+"en-g-120": {
+"outcome": "shown",
+"reason": null
+},
+"en-g-121": {
+"outcome": "shown",
+"reason": null
+},
+"en-g-122": {
+"outcome": "shown",
+"reason": null
+},
+"en-g-123": {
+"outcome": "shown",
+"reason": null
+},
+"en-g-124": {
+"outcome": "shown",
+"reason": null
+},
+"en-g-125": {
+"outcome": "shown",
+"reason": null
+},
+"en-g-126": {
+"outcome": "shown",
+"reason": null
+},
+"en-g-127": {
+"outcome": "shown",
+"reason": null
+},
+"en-g-128": {
+"outcome": "shown",
+"reason": null
+},
+"en-g-129": {
+"outcome": "shown",
+"reason": null
+},
+"en-g-130": {
+"outcome": "shown",
+"reason": null
+},
+"en-g-131": {
+"outcome": "shown",
+"reason": null
+},
+"en-g-132": {
+"outcome": "shown",
+"reason": null
+},
+"en-g-133": {
+"outcome": "shown",
+"reason": null
+},
+"en-g-134": {
+"outcome": "shown",
+"reason": null
+},
+"en-g-135": {
+"outcome": "shown",
+"reason": null
+},
+"en-g-136": {
+"outcome": "shown",
+"reason": null
+},
+"en-g-137": {
+"outcome": "shown",
+"reason": null
+},
+"en-g-138": {
+"outcome": "shown",
+"reason": null
+},
+"en-g-139": {
+"outcome": "shown",
+"reason": null
+},
+"en-g-140": {
+"outcome": "shown",
+"reason": null
+},
+"en-g-141": {
+"outcome": "shown",
+"reason": null
+},
+"en-g-142": {
+"outcome": "shown",
+"reason": null
+},
+"en-g-143": {
+"outcome": "shown",
+"reason": null
+},
+"en-g-144": {
+"outcome": "shown",
+"reason": null
+},
+"en-g-145": {
+"outcome": "shown",
+"reason": null
+},
+"en-g-146": {
+"outcome": "shown",
+"reason": null
+},
+"en-g-147": {
+"outcome": "shown",
+"reason": null
+},
+"en-g-148": {
+"outcome": "shown",
+"reason": null
+},
+"en-g-149": {
+"outcome": "shown",
+"reason": null
+},
+"en-g-150": {
+"outcome": "shown",
+"reason": null
+},
+"en-g-151": {
+"outcome": "shown",
+"reason": null
+},
+"en-g-152": {
+"outcome": "shown",
+"reason": null
+},
+"en-g-153": {
+"outcome": "shown",
+"reason": null
+},
+"en-g-154": {
+"outcome": "shown",
+"reason": null
+},
+"en-g-155": {
+"outcome": "shown",
+"reason": null
+},
+"en-g-156": {
+"outcome": "shown",
+"reason": null
+},
+"en-g-157": {
+"outcome": "shown",
+"reason": null
+},
+"en-g-158": {
+"outcome": "shown",
+"reason": null
+},
+"en-g-159": {
+"outcome": "shown",
+"reason": null
+},
+"en-g-160": {
+"outcome": "shown",
+"reason": null
+},
+"en-g-161": {
+"outcome": "shown",
+"reason": null
+},
+"en-g-162": {
+"outcome": "shown",
+"reason": null
+},
+"en-g-163": {
+"outcome": "shown",
+"reason": null
+},
+"en-g-164": {
+"outcome": "shown",
+"reason": null
+},
+"en-g-165": {
+"outcome": "shown",
+"reason": null
+},
+"en-g-166": {
+"outcome": "shown",
+"reason": null
+},
+"en-g-167": {
+"outcome": "shown",
+"reason": null
+},
+"en-g-168": {
+"outcome": "shown",
+"reason": null
+},
+"en-g-169": {
+"outcome": "shown",
+"reason": null
+},
+"en-g-170": {
+"outcome": "shown",
+"reason": null
+},
+"en-g-171": {
+"outcome": "shown",
+"reason": null
+},
+"en-g-172": {
+"outcome": "shown",
+"reason": null
+},
+"en-g-173": {
+"outcome": "shown",
+"reason": null
+},
+"en-g-174": {
+"outcome": "shown",
+"reason": null
+},
+"en-g-175": {
+"outcome": "shown",
+"reason": null
+},
+"en-g-176": {
+"outcome": "shown",
+"reason": null
+},
+"en-g-177": {
+"outcome": "shown",
+"reason": null
+},
+"en-g-178": {
+"outcome": "shown",
+"reason": null
+},
+"en-g-179": {
+"outcome": "shown",
+"reason": null
+},
+"en-s2-b-001": {
+"outcome": "withheld",
+"reason": "number"
+},
+"en-s2-b-002": {
+"outcome": "withheld",
+"reason": "listed_word_or_phrase"
+},
+"en-s2-b-003": {
+"outcome": "withheld",
+"reason": "number"
+},
+"en-s2-b-004": {
+"outcome": "withheld",
+"reason": "listed_word_or_phrase"
+},
+"en-s2-b-005": {
+"outcome": "withheld",
+"reason": "number"
+},
+"en-s2-b-006": {
+"outcome": "withheld",
+"reason": "listed_word_or_phrase"
+},
+"en-s2-b-007": {
+"outcome": "withheld",
+"reason": "listed_word_or_phrase"
+},
+"en-s2-b-008": {
+"outcome": "withheld",
+"reason": "listed_word_or_phrase"
+},
+"en-s2-b-009": {
+"outcome": "withheld",
+"reason": "listed_word_or_phrase"
+},
+"en-s2-b-010": {
+"outcome": "withheld",
+"reason": "listed_word_or_phrase"
+},
+"en-s2-b-011": {
+"outcome": "withheld",
+"reason": "number"
+},
+"en-s2-b-012": {
+"outcome": "withheld",
+"reason": "listed_word_or_phrase"
+},
+"en-s2-b-013": {
+"outcome": "withheld",
+"reason": "ordinal"
+},
+"en-s2-b-014": {
+"outcome": "withheld",
+"reason": "ordinal"
+},
+"en-s2-b-015": {
+"outcome": "withheld",
+"reason": "unlisted_slot"
+},
+"en-s2-b-016": {
+"outcome": "withheld",
+"reason": "listed_word_or_phrase"
+},
+"en-s2-b-017": {
+"outcome": "withheld",
+"reason": "listed_word_or_phrase"
+},
+"en-s2-b-018": {
+"outcome": "withheld",
+"reason": "number"
+},
+"en-s2-b-019": {
+"outcome": "withheld",
+"reason": "listed_word_or_phrase"
+},
+"en-s2-b-020": {
+"outcome": "withheld",
+"reason": "listed_word_or_phrase"
+},
+"en-s2-b-021": {
+"outcome": "withheld",
+"reason": "number"
+},
+"en-s2-g-001": {
+"outcome": "shown",
+"reason": null
+},
+"en-s2-g-002": {
+"outcome": "shown",
+"reason": null
+},
+"en-s2-g-003": {
+"outcome": "shown",
+"reason": null
+},
+"en-s2-g-004": {
+"outcome": "shown",
+"reason": null
+},
+"en-s2-g-005": {
+"outcome": "shown",
+"reason": null
+},
+"en-s2-g-006": {
+"outcome": "shown",
+"reason": null
+},
+"en-s2-g-007": {
+"outcome": "shown",
+"reason": null
+},
+"en-s2-g-008": {
+"outcome": "shown",
+"reason": null
+},
+"en-t067-b-001": {
+"outcome": "withheld",
+"reason": "listed_word_or_phrase"
+},
+"en-t067-b-002": {
+"outcome": "withheld",
+"reason": "listed_word_or_phrase"
+},
+"en-t067-b-003": {
+"outcome": "withheld",
+"reason": "listed_word_or_phrase"
+},
+"en-t067-b-004": {
+"outcome": "withheld",
+"reason": "listed_word_or_phrase"
+},
+"en-t067-b-005": {
+"outcome": "withheld",
+"reason": "listed_word_or_phrase"
+},
+"en-t067-b-006": {
+"outcome": "withheld",
+"reason": "listed_word_or_phrase"
+},
+"en-t067-b-007": {
+"outcome": "withheld",
+"reason": "listed_word_or_phrase"
+},
+"en-t067-b-008": {
+"outcome": "withheld",
+"reason": "listed_word_or_phrase"
+},
+"en-t067-b-009": {
+"outcome": "withheld",
+"reason": "listed_word_or_phrase"
+},
+"en-t067-b-010": {
+"outcome": "withheld",
+"reason": "listed_word_or_phrase"
+},
+"en-t067-b-011": {
+"outcome": "withheld",
+"reason": "listed_word_or_phrase"
+},
+"en-t067-b-012": {
+"outcome": "withheld",
+"reason": "listed_word_or_phrase"
+},
+"en-t067-b-013": {
+"outcome": "withheld",
+"reason": "listed_word_or_phrase"
+},
+"en-t067-b-014": {
+"outcome": "withheld",
+"reason": "listed_word_or_phrase"
+},
+"en-t067-b-015": {
+"outcome": "withheld",
+"reason": "listed_word_or_phrase"
+},
+"en-t067-b-016": {
+"outcome": "withheld",
+"reason": "listed_word_or_phrase"
+},
+"en-t067-b-017": {
+"outcome": "withheld",
+"reason": "listed_word_or_phrase"
+},
+"en-t067-b-018": {
+"outcome": "withheld",
+"reason": "listed_word_or_phrase"
+},
+"en-t067-b-019": {
+"outcome": "withheld",
+"reason": "listed_word_or_phrase"
+},
+"en-t067-b-020": {
+"outcome": "withheld",
+"reason": "listed_word_or_phrase"
+},
+"en-t067-b-021": {
+"outcome": "withheld",
+"reason": "listed_word_or_phrase"
+},
+"en-t067-b-022": {
+"outcome": "withheld",
+"reason": "listed_word_or_phrase"
+},
+"en-t067-b-023": {
+"outcome": "withheld",
+"reason": "listed_word_or_phrase"
+},
+"en-t067-b-024": {
+"outcome": "withheld",
+"reason": "listed_word_or_phrase"
+},
+"en-t067-b-025": {
+"outcome": "withheld",
+"reason": "listed_word_or_phrase"
+},
+"en-t067-b-026": {
+"outcome": "withheld",
+"reason": "listed_word_or_phrase"
+},
+"en-t067-b-027": {
+"outcome": "withheld",
+"reason": "listed_word_or_phrase"
+},
+"en-t067-b-028": {
+"outcome": "withheld",
+"reason": "listed_word_or_phrase"
+},
+"en-t067-b-029": {
+"outcome": "withheld",
+"reason": "listed_word_or_phrase"
+},
+"en-t067-b-030": {
+"outcome": "withheld",
+"reason": "listed_word_or_phrase"
+},
+"en-t067-g-001": {
+"outcome": "shown",
+"reason": null
+},
+"en-t067-g-002": {
+"outcome": "shown",
+"reason": null
+},
+"en-t067-g-003": {
+"outcome": "shown",
+"reason": null
+},
+"en-t067-g-004": {
+"outcome": "shown",
+"reason": null
+},
+"en-t067-g-005": {
+"outcome": "shown",
+"reason": null
+},
+"en-t067-g-006": {
+"outcome": "shown",
+"reason": null
+},
+"en-t067-g-007": {
+"outcome": "shown",
+"reason": null
+},
+"en-t067-g-008": {
+"outcome": "shown",
+"reason": null
+},
+"en-t069-b-001": {
+"outcome": "withheld",
+"reason": "number"
+},
+"en-t069-b-002": {
+"outcome": "withheld",
+"reason": "number"
+},
+"en-t069-b-003": {
+"outcome": "withheld",
+"reason": "number"
+},
+"en-t069-b-004": {
+"outcome": "withheld",
+"reason": "number"
+},
+"en-t069-b-005": {
+"outcome": "withheld",
+"reason": "number"
+},
+"en-t069-b-006": {
+"outcome": "withheld",
+"reason": "number"
+},
+"en-t069-b-007": {
+"outcome": "withheld",
+"reason": "number"
+},
+"en-t069-b-008": {
+"outcome": "withheld",
+"reason": "number"
+},
+"en-t069-b-009": {
+"outcome": "withheld",
+"reason": "number"
+},
+"en-t069-b-010": {
+"outcome": "withheld",
+"reason": "number"
+},
+"en-t069-b-011": {
+"outcome": "withheld",
+"reason": "number"
+},
+"en-t069-b-015": {
+"outcome": "withheld",
+"reason": "number"
+},
+"en-t069-b-016": {
+"outcome": "withheld",
+"reason": "number"
+},
+"en-t069-b-017": {
+"outcome": "withheld",
+"reason": "number"
+},
+"en-t069-b-018": {
+"outcome": "withheld",
+"reason": "number"
+},
+"en-t069-b-019": {
+"outcome": "withheld",
+"reason": "number"
+},
+"en-t069-b-020": {
+"outcome": "withheld",
+"reason": "number"
+},
+"en-t069-g-001": {
+"outcome": "shown",
+"reason": null
+},
+"en-t069-g-002": {
+"outcome": "shown",
+"reason": null
+},
+"en-t069-g-003": {
+"outcome": "shown",
+"reason": null
+},
+"en-t069-g-004": {
+"outcome": "shown",
+"reason": null
+},
+"en-t069-g-005": {
+"outcome": "shown",
+"reason": null
+},
+"en-t069-g-006": {
+"outcome": "shown",
+"reason": null
+},
+"en-t069-g-007": {
+"outcome": "shown",
+"reason": null
+},
+"en-t069-g-008": {
+"outcome": "shown",
+"reason": null
+},
+"en-t069-g-009": {
+"outcome": "shown",
+"reason": null
+},
+"en-t069-g-010": {
+"outcome": "shown",
+"reason": null
+},
+"sw-b-001": {
+"outcome": "withheld",
+"reason": "number"
+},
+"sw-b-002": {
+"outcome": "withheld",
+"reason": "number"
+},
+"sw-b-003": {
+"outcome": "withheld",
+"reason": "number"
+},
+"sw-b-004": {
+"outcome": "withheld",
+"reason": "number"
+},
+"sw-b-005": {
+"outcome": "withheld",
+"reason": "number"
+},
+"sw-b-006": {
+"outcome": "withheld",
+"reason": "number"
+},
+"sw-b-007": {
+"outcome": "withheld",
+"reason": "ordinal"
+},
+"sw-b-008": {
+"outcome": "withheld",
+"reason": "number"
+},
+"sw-b-009": {
+"outcome": "withheld",
+"reason": "number"
+},
+"sw-b-010": {
+"outcome": "withheld",
+"reason": "number"
+},
+"sw-b-011": {
+"outcome": "withheld",
+"reason": "number"
+},
+"sw-b-012": {
+"outcome": "withheld",
+"reason": "number"
+},
+"sw-b-013": {
+"outcome": "withheld",
+"reason": "number"
+},
+"sw-b-014": {
+"outcome": "withheld",
+"reason": "number"
+},
+"sw-b-015": {
+"outcome": "withheld",
+"reason": "number"
+},
+"sw-b-016": {
+"outcome": "withheld",
+"reason": "listed_word_or_phrase"
+},
+"sw-b-017": {
+"outcome": "withheld",
+"reason": "listed_word_or_phrase"
+},
+"sw-b-018": {
+"outcome": "withheld",
+"reason": "listed_word_or_phrase"
+},
+"sw-b-019": {
+"outcome": "withheld",
+"reason": "number"
+},
+"sw-b-020": {
+"outcome": "withheld",
+"reason": "listed_word_or_phrase"
+},
+"sw-b-021": {
+"outcome": "withheld",
+"reason": "listed_word_or_phrase"
+},
+"sw-b-022": {
+"outcome": "withheld",
+"reason": "number"
+},
+"sw-b-023": {
+"outcome": "withheld",
+"reason": "number"
+},
+"sw-b-024": {
+"outcome": "withheld",
+"reason": "number"
+},
+"sw-b-025": {
+"outcome": "withheld",
+"reason": "number"
+},
+"sw-b-026": {
+"outcome": "withheld",
+"reason": "number"
+},
+"sw-b-027": {
+"outcome": "withheld",
+"reason": "number"
+},
+"sw-b-028": {
+"outcome": "withheld",
+"reason": "number"
+},
+"sw-b-029": {
+"outcome": "withheld",
+"reason": "number"
+},
+"sw-b-030": {
+"outcome": "withheld",
+"reason": "number"
+},
+"sw-b-031": {
+"outcome": "withheld",
+"reason": "ordinal"
+},
+"sw-b-032": {
+"outcome": "withheld",
+"reason": "number"
+},
+"sw-b-033": {
+"outcome": "withheld",
+"reason": "number"
+},
+"sw-b-034": {
+"outcome": "withheld",
+"reason": "listed_word_or_phrase"
+},
+"sw-b-035": {
+"outcome": "withheld",
+"reason": "listed_word_or_phrase"
+},
+"sw-b-036": {
+"outcome": "withheld",
+"reason": "listed_word_or_phrase"
+},
+"sw-b-037": {
+"outcome": "withheld",
+"reason": "ordinal"
+},
+"sw-b-038": {
+"outcome": "withheld",
+"reason": "number"
+},
+"sw-b-039": {
+"outcome": "withheld",
+"reason": "number"
+},
+"sw-b-040": {
+"outcome": "withheld",
+"reason": "number"
+},
+"sw-b-041": {
+"outcome": "withheld",
+"reason": "number"
+},
+"sw-b-042": {
+"outcome": "withheld",
+"reason": "listed_word_or_phrase"
+},
+"sw-b-043": {
+"outcome": "withheld",
+"reason": "number"
+},
+"sw-b-044": {
+"outcome": "withheld",
+"reason": "listed_word_or_phrase"
+},
+"sw-b-045": {
+"outcome": "withheld",
+"reason": "ordinal"
+},
+"sw-b-046": {
+"outcome": "withheld",
+"reason": "ordinal"
+},
+"sw-b-047": {
+"outcome": "withheld",
+"reason": "number"
+},
+"sw-b-048": {
+"outcome": "withheld",
+"reason": "listed_word_or_phrase"
+},
+"sw-b-049": {
+"outcome": "withheld",
+"reason": "listed_word_or_phrase"
+},
+"sw-b-050": {
+"outcome": "withheld",
+"reason": "listed_word_or_phrase"
+},
+"sw-b-051": {
+"outcome": "withheld",
+"reason": "number"
+},
+"sw-b-052": {
+"outcome": "withheld",
+"reason": "listed_word_or_phrase"
+},
+"sw-b-053": {
+"outcome": "withheld",
+"reason": "listed_word_or_phrase"
+},
+"sw-b-054": {
+"outcome": "withheld",
+"reason": "number"
+},
+"sw-b-055": {
+"outcome": "withheld",
+"reason": "listed_word_or_phrase"
+},
+"sw-b-056": {
+"outcome": "withheld",
+"reason": "number"
+},
+"sw-b-101": {
+"outcome": "withheld",
+"reason": "number"
+},
+"sw-b-102": {
+"outcome": "withheld",
+"reason": "number"
+},
+"sw-b-103": {
+"outcome": "withheld",
+"reason": "number"
+},
+"sw-b-104": {
+"outcome": "withheld",
+"reason": "ordinal"
+},
+"sw-b-105": {
+"outcome": "withheld",
+"reason": "number"
+},
+"sw-b-106": {
+"outcome": "withheld",
+"reason": "number"
+},
+"sw-b-107": {
+"outcome": "withheld",
+"reason": "number"
+},
+"sw-b-108": {
+"outcome": "withheld",
+"reason": "number"
+},
+"sw-b-109": {
+"outcome": "withheld",
+"reason": "ordinal"
+},
+"sw-b-110": {
+"outcome": "withheld",
+"reason": "number"
+},
+"sw-b-111": {
+"outcome": "withheld",
+"reason": "number"
+},
+"sw-b-112": {
+"outcome": "withheld",
+"reason": "number"
+},
+"sw-b-113": {
+"outcome": "withheld",
+"reason": "number"
+},
+"sw-b-114": {
+"outcome": "withheld",
+"reason": "number"
+},
+"sw-b-115": {
+"outcome": "withheld",
+"reason": "number"
+},
+"sw-b-116": {
+"outcome": "withheld",
+"reason": "number"
+},
+"sw-b-117": {
+"outcome": "withheld",
+"reason": "ordinal"
+},
+"sw-b-118": {
+"outcome": "withheld",
+"reason": "number"
+},
+"sw-b-119": {
+"outcome": "withheld",
+"reason": "ordinal"
+},
+"sw-b-120": {
+"outcome": "withheld",
+"reason": "number"
+},
+"sw-b-121": {
+"outcome": "withheld",
+"reason": "number"
+},
+"sw-b-122": {
+"outcome": "withheld",
+"reason": "number"
+},
+"sw-b-123": {
+"outcome": "withheld",
+"reason": "number"
+},
+"sw-b-124": {
+"outcome": "withheld",
+"reason": "number"
+},
+"sw-b-125": {
+"outcome": "withheld",
+"reason": "number"
+},
+"sw-b-201": {
+"outcome": "withheld",
+"reason": "ordinal"
+},
+"sw-b-202": {
+"outcome": "withheld",
+"reason": "ordinal"
+},
+"sw-b-203": {
+"outcome": "withheld",
+"reason": "ordinal"
+},
+"sw-b-204": {
+"outcome": "withheld",
+"reason": "ordinal"
+},
+"sw-b-205": {
+"outcome": "withheld",
+"reason": "ordinal"
+},
+"sw-b-206": {
+"outcome": "withheld",
+"reason": "ordinal"
+},
+"sw-b-207": {
+"outcome": "withheld",
+"reason": "ordinal"
+},
+"sw-b-208": {
+"outcome": "withheld",
+"reason": "ordinal"
+},
+"sw-b-209": {
+"outcome": "withheld",
+"reason": "listed_word_or_phrase"
+},
+"sw-b-210": {
+"outcome": "withheld",
+"reason": "ordinal"
+},
+"sw-b-211": {
+"outcome": "withheld",
+"reason": "number"
+},
+"sw-g-006": {
+"outcome": "shown",
+"reason": null
+},
+"sw-g-024": {
+"outcome": "shown",
+"reason": null
+},
+"sw-g-101": {
+"outcome": "shown",
+"reason": null
+},
+"sw-g-102": {
+"outcome": "shown",
+"reason": null
+},
+"sw-g-103": {
+"outcome": "shown",
+"reason": null
+},
+"sw-g-104": {
+"outcome": "shown",
+"reason": null
+},
+"sw-g-105": {
+"outcome": "shown",
+"reason": null
+},
+"sw-g-106": {
+"outcome": "shown",
+"reason": null
+},
+"sw-g-107": {
+"outcome": "shown",
+"reason": null
+},
+"sw-g-108": {
+"outcome": "shown",
+"reason": null
+},
+"sw-g-109": {
+"outcome": "shown",
+"reason": null
+},
+"sw-g-110": {
+"outcome": "shown",
+"reason": null
+},
+"sw-g-111": {
+"outcome": "shown",
+"reason": null
+},
+"sw-g-112": {
+"outcome": "shown",
+"reason": null
+},
+"sw-g-113": {
+"outcome": "shown",
+"reason": null
+},
+"sw-g-114": {
+"outcome": "shown",
+"reason": null
+},
+"sw-g-115": {
+"outcome": "shown",
+"reason": null
+},
+"sw-g-116": {
+"outcome": "shown",
+"reason": null
+},
+"sw-g-117": {
+"outcome": "shown",
+"reason": null
+},
+"sw-g-118": {
+"outcome": "shown",
+"reason": null
+},
+"sw-g-119": {
+"outcome": "shown",
+"reason": null
+},
+"sw-g-120": {
+"outcome": "shown",
+"reason": null
+},
+"sw-g-121": {
+"outcome": "shown",
+"reason": null
+},
+"sw-g-122": {
+"outcome": "shown",
+"reason": null
+},
+"sw-g-123": {
+"outcome": "shown",
+"reason": null
+},
+"sw-g-124": {
+"outcome": "shown",
+"reason": null
+},
+"sw-g-125": {
+"outcome": "shown",
+"reason": null
+},
+"sw-g-126": {
+"outcome": "shown",
+"reason": null
+},
+"sw-g-127": {
+"outcome": "shown",
+"reason": null
+},
+"sw-g-128": {
+"outcome": "shown",
+"reason": null
+},
+"sw-g-129": {
+"outcome": "shown",
+"reason": null
+},
+"sw-g-130": {
+"outcome": "shown",
+"reason": null
+},
+"sw-g-131": {
+"outcome": "shown",
+"reason": null
+},
+"sw-g-132": {
+"outcome": "shown",
+"reason": null
+},
+"sw-g-133": {
+"outcome": "shown",
+"reason": null
+},
+"sw-g-134": {
+"outcome": "shown",
+"reason": null
+},
+"sw-g-135": {
+"outcome": "shown",
+"reason": null
+},
+"sw-g-136": {
+"outcome": "shown",
+"reason": null
+},
+"sw-g-137": {
+"outcome": "shown",
+"reason": null
+},
+"sw-g-138": {
+"outcome": "shown",
+"reason": null
+},
+"sw-g-139": {
+"outcome": "shown",
+"reason": null
+},
+"sw-g-140": {
+"outcome": "shown",
+"reason": null
+},
+"sw-g-141": {
+"outcome": "shown",
+"reason": null
+},
+"sw-g-142": {
+"outcome": "shown",
+"reason": null
+},
+"sw-g-143": {
+"outcome": "shown",
+"reason": null
+},
+"sw-g-144": {
+"outcome": "shown",
+"reason": null
+},
+"sw-g-145": {
+"outcome": "shown",
+"reason": null
+},
+"sw-g-146": {
+"outcome": "shown",
+"reason": null
+},
+"sw-g-147": {
+"outcome": "shown",
+"reason": null
+},
+"sw-g-148": {
+"outcome": "shown",
+"reason": null
+},
+"sw-g-149": {
+"outcome": "shown",
+"reason": null
+},
+"sw-g-150": {
+"outcome": "shown",
+"reason": null
+},
+"sw-g-151": {
+"outcome": "shown",
+"reason": null
+},
+"sw-g-152": {
+"outcome": "shown",
+"reason": null
+},
+"sw-g-153": {
+"outcome": "shown",
+"reason": null
+},
+"sw-g-154": {
+"outcome": "shown",
+"reason": null
+},
+"sw-g-155": {
+"outcome": "shown",
+"reason": null
+},
+"sw-g-156": {
+"outcome": "shown",
+"reason": null
+},
+"sw-g-157": {
+"outcome": "shown",
+"reason": null
+},
+"sw-g-158": {
+"outcome": "shown",
+"reason": null
+},
+"sw-g-159": {
+"outcome": "shown",
+"reason": null
+},
+"sw-g-160": {
+"outcome": "shown",
+"reason": null
+},
+"sw-g-161": {
+"outcome": "shown",
+"reason": null
+},
+"sw-g-162": {
+"outcome": "shown",
+"reason": null
+},
+"sw-g-163": {
+"outcome": "shown",
+"reason": null
+},
+"sw-g-164": {
+"outcome": "shown",
+"reason": null
+},
+"sw-g-165": {
+"outcome": "shown",
+"reason": null
+},
+"sw-g-166": {
+"outcome": "shown",
+"reason": null
+},
+"sw-g-167": {
+"outcome": "shown",
+"reason": null
+},
+"sw-g-168": {
+"outcome": "shown",
+"reason": null
+},
+"sw-g-169": {
+"outcome": "shown",
+"reason": null
+},
+"sw-g-170": {
+"outcome": "shown",
+"reason": null
+},
+"sw-g-171": {
+"outcome": "shown",
+"reason": null
+},
+"sw-g-172": {
+"outcome": "shown",
+"reason": null
+},
+"sw-g-173": {
+"outcome": "shown",
+"reason": null
+},
+"sw-g-174": {
+"outcome": "shown",
+"reason": null
+},
+"sw-g-175": {
+"outcome": "shown",
+"reason": null
+},
+"sw-g-176": {
+"outcome": "shown",
+"reason": null
+},
+"sw-g-177": {
+"outcome": "shown",
+"reason": null
+},
+"sw-g-178": {
+"outcome": "shown",
+"reason": null
+},
+"sw-g-179": {
+"outcome": "shown",
+"reason": null
+},
+"sw-g-180": {
+"outcome": "shown",
+"reason": null
+},
+"sw-g-181": {
+"outcome": "shown",
+"reason": null
+},
+"sw-g-182": {
+"outcome": "shown",
+"reason": null
+},
+"sw-g-183": {
+"outcome": "shown",
+"reason": null
+},
+"sw-g-184": {
+"outcome": "shown",
+"reason": null
+},
+"sw-g-185": {
+"outcome": "shown",
+"reason": null
+},
+"sw-g-186": {
+"outcome": "shown",
+"reason": null
+},
+"sw-g-187": {
+"outcome": "shown",
+"reason": null
+},
+"sw-g-188": {
+"outcome": "shown",
+"reason": null
+},
+"sw-s2-b-001": {
+"outcome": "withheld",
+"reason": "number"
+},
+"sw-s2-b-002": {
+"outcome": "withheld",
+"reason": "listed_word_or_phrase"
+},
+"sw-s2-b-003": {
+"outcome": "withheld",
+"reason": "number"
+},
+"sw-s2-b-004": {
+"outcome": "withheld",
+"reason": "listed_word_or_phrase"
+},
+"sw-s2-b-005": {
+"outcome": "withheld",
+"reason": "number"
+},
+"sw-s2-b-006": {
+"outcome": "withheld",
+"reason": "listed_word_or_phrase"
+},
+"sw-s2-b-007": {
+"outcome": "withheld",
+"reason": "listed_word_or_phrase"
+},
+"sw-s2-b-008": {
+"outcome": "withheld",
+"reason": "listed_word_or_phrase"
+},
+"sw-s2-b-009": {
+"outcome": "withheld",
+"reason": "listed_word_or_phrase"
+},
+"sw-s2-b-010": {
+"outcome": "withheld",
+"reason": "listed_word_or_phrase"
+},
+"sw-s2-b-011": {
+"outcome": "withheld",
+"reason": "number"
+},
+"sw-s2-b-012": {
+"outcome": "withheld",
+"reason": "listed_word_or_phrase"
+},
+"sw-s2-b-013": {
+"outcome": "withheld",
+"reason": "ordinal"
+},
+"sw-s2-b-014": {
+"outcome": "withheld",
+"reason": "ordinal"
+},
+"sw-s2-b-015": {
+"outcome": "withheld",
+"reason": "unlisted_slot"
+},
+"sw-s2-b-016": {
+"outcome": "withheld",
+"reason": "listed_word_or_phrase"
+},
+"sw-s2-b-017": {
+"outcome": "withheld",
+"reason": "listed_word_or_phrase"
+},
+"sw-s2-b-018": {
+"outcome": "withheld",
+"reason": "number"
+},
+"sw-s2-b-019": {
+"outcome": "withheld",
+"reason": "listed_word_or_phrase"
+},
+"sw-s2-b-020": {
+"outcome": "withheld",
+"reason": "listed_word_or_phrase"
+},
+"sw-s2-b-021": {
+"outcome": "withheld",
+"reason": "number"
+},
+"sw-s2-g-001": {
+"outcome": "shown",
+"reason": null
+},
+"sw-s2-g-002": {
+"outcome": "shown",
+"reason": null
+},
+"sw-s2-g-003": {
+"outcome": "shown",
+"reason": null
+},
+"sw-s2-g-004": {
+"outcome": "shown",
+"reason": null
+},
+"sw-s2-g-005": {
+"outcome": "shown",
+"reason": null
+},
+"sw-s2-g-006": {
+"outcome": "shown",
+"reason": null
+},
+"sw-s2-g-007": {
+"outcome": "shown",
+"reason": null
+},
+"sw-s2-g-008": {
+"outcome": "shown",
+"reason": null
+},
+"sw-t067-b-001": {
+"outcome": "withheld",
+"reason": "listed_word_or_phrase"
+},
+"sw-t067-b-002": {
+"outcome": "withheld",
+"reason": "listed_word_or_phrase"
+},
+"sw-t067-b-003": {
+"outcome": "withheld",
+"reason": "listed_word_or_phrase"
+},
+"sw-t067-b-004": {
+"outcome": "withheld",
+"reason": "listed_word_or_phrase"
+},
+"sw-t067-b-005": {
+"outcome": "withheld",
+"reason": "listed_word_or_phrase"
+},
+"sw-t067-b-006": {
+"outcome": "withheld",
+"reason": "listed_word_or_phrase"
+},
+"sw-t067-b-007": {
+"outcome": "withheld",
+"reason": "listed_word_or_phrase"
+},
+"sw-t067-b-008": {
+"outcome": "withheld",
+"reason": "listed_word_or_phrase"
+},
+"sw-t067-b-009": {
+"outcome": "withheld",
+"reason": "listed_word_or_phrase"
+},
+"sw-t067-b-010": {
+"outcome": "withheld",
+"reason": "listed_word_or_phrase"
+},
+"sw-t067-b-011": {
+"outcome": "withheld",
+"reason": "listed_word_or_phrase"
+},
+"sw-t067-b-012": {
+"outcome": "withheld",
+"reason": "listed_word_or_phrase"
+},
+"sw-t067-b-013": {
+"outcome": "withheld",
+"reason": "listed_word_or_phrase"
+},
+"sw-t067-b-014": {
+"outcome": "withheld",
+"reason": "listed_word_or_phrase"
+},
+"sw-t067-b-015": {
+"outcome": "withheld",
+"reason": "listed_word_or_phrase"
+},
+"sw-t067-b-016": {
+"outcome": "withheld",
+"reason": "listed_word_or_phrase"
+},
+"sw-t067-b-017": {
+"outcome": "withheld",
+"reason": "listed_word_or_phrase"
+},
+"sw-t067-b-018": {
+"outcome": "withheld",
+"reason": "listed_word_or_phrase"
+},
+"sw-t067-b-019": {
+"outcome": "withheld",
+"reason": "listed_word_or_phrase"
+},
+"sw-t067-b-020": {
+"outcome": "withheld",
+"reason": "listed_word_or_phrase"
+},
+"sw-t067-b-021": {
+"outcome": "withheld",
+"reason": "listed_word_or_phrase"
+},
+"sw-t067-b-022": {
+"outcome": "withheld",
+"reason": "listed_word_or_phrase"
+},
+"sw-t067-b-023": {
+"outcome": "withheld",
+"reason": "listed_word_or_phrase"
+},
+"sw-t067-b-024": {
+"outcome": "withheld",
+"reason": "listed_word_or_phrase"
+},
+"sw-t067-g-001": {
+"outcome": "shown",
+"reason": null
+},
+"sw-t067-g-002": {
+"outcome": "shown",
+"reason": null
+},
+"sw-t067-g-003": {
+"outcome": "shown",
+"reason": null
+},
+"sw-t067-g-004": {
+"outcome": "shown",
+"reason": null
+},
+"sw-t069-b-004": {
+"outcome": "withheld",
+"reason": "number"
+},
+"sw-t069-b-005": {
+"outcome": "withheld",
+"reason": "number"
+},
+"sw-t069-b-006": {
+"outcome": "withheld",
+"reason": "number"
+},
+"sw-t069-b-012": {
+"outcome": "withheld",
+"reason": "number"
+},
+"sw-t069-b-013": {
+"outcome": "withheld",
+"reason": "number"
+},
+"sw-t069-b-014": {
+"outcome": "withheld",
+"reason": "number"
+},
+"sw-t069-g-011": {
+"outcome": "shown",
+"reason": null
+},
+"sw-t069-g-012": {
+"outcome": "shown",
+"reason": null
+},
+"sw-t069-g-013": {
+"outcome": "shown",
+"reason": null
+}
+}

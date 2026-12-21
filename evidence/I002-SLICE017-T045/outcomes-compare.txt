@@ -1,0 +1,3 @@
+Outcome comparison against 59fcd5f, text by text (shipped lists; no file under apps/ changed)
+old texts compared: 517; new scored texts: 78; pending texts (outside the set): 19
+texts whose outcome (shown/withheld) or reason changed: 0 []

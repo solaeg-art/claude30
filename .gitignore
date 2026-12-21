@@ -28,3 +28,4 @@
 
 # generated pipeline dispatch prompts
 .agent-pipeline/prompts/
+__pycache__/

@@ -1,0 +1,38 @@
+cat > /root/t024-search.py <<'PY'
+"""I-002 TASK-016 (T-034) log search. Read-only; counts and short hashes only.
+
+Usage on the hosted copy:
+
+    python3 /root/t016-search.py START END "TERM,TERM,..." [DB_NAME]
+
+START and END are epoch seconds: START is the deploy start, END is the end
+of AC4. DB_NAME defaults to nakuru-test-db-1. It prints counts and
+sha256-12 prefixes only: never a log line, a submitted value, a token, a
+sending address or a timestamp's message content.
+"""
+import datetime
+import glob
+import gzip
+import hashlib
+import os
+import re
+import subprocess
+import sys
+
+start = int(sys.argv[1])
+end = int(sys.argv[2])
+terms = [term for term in sys.argv[3].split(",") if term]
+db_name = sys.argv[4] if len(sys.argv) > 4 else "nakuru-test-db-1"
+label = {term: hashlib.sha256(term.encode()).hexdigest()[:12] for term in terms}
+logs = ("syslog", "kern.log", "ufw.log", "messages")
+
+
+def iso(epoch):
+    return datetime.datetime.fromtimestamp(
+        epoch, datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def journal(*extra):
+    cmd = ["journalctl", "-q", "--no-pager", "-o", "cat",
+           "--since", "@%d" % start, "--until", "@%d" % end] + list(extra)
+PY

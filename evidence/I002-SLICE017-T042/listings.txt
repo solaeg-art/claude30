@@ -1,0 +1,7 @@
+Overlap listing for made-up offers (apps/planner/list_review.overlap)
+'first dose' for ordinal_phrases -> {'dose': ['dose']}
+'in the end' for ordinal_phrases -> {}
+'pay back soon' for allow_list -> {'pay': ['payback_claim'], 'back': ['payback_claim']}
+
+Slot marks (apps/planner/list_review.slot_marks)
+land_length False, land_width False, asked False, birds False, budget True, warmth_method False

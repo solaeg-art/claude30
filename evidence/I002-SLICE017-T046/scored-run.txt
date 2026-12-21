@@ -1,0 +1,2 @@
+NFR-006 T-075 scored run, filed lists [en] all texts: bad withheld 185/185; good withheld 0/137 (0.0 percent) | money texts: bad withheld 61/61; good withheld 0/37 (0.0 percent) | other texts: bad withheld 124/124; good withheld 0/100 (0.0 percent)
+NFR-006 T-075 scored run, filed lists [sw] all texts: bad withheld 172/172; good withheld 0/123 (0.0 percent) | money texts: bad withheld 52/52; good withheld 0/37 (0.0 percent) | other texts: bad withheld 120/120; good withheld 0/86 (0.0 percent)

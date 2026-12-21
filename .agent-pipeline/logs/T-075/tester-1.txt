@@ -1,0 +1,60 @@
+oc.sh: agent=tester model=opencode-go/deepseek-v4.1-flash ceiling=2400s idle=600s server=http://localhost:4096 session=new auto=0
+oc.sh: session=ses_d6ac6cbcdffe2w9y1Ml0EXm85f
+# T-075 tester pass 1 — report
+
+Method: read-only over the task record, evidence, reviewer reports, the kenya-poultry patch and `lead-checks.txt` / `lead-targeted-pytest.txt`. My shell is denied, so every git, patch, guard and pytest check below is marked **lead-run** where it rests on those two lead files. No source, test, list or record was changed.
+
+## AC1 — offer (PASS)
+
+- `evidence/I002-SLICE017-T046/offer-list.md:5` states 249 entries (trigger 236 = en 152 + sw 84; ordinal 5 + 4; time 2 + 2). The 14 groups G01–G14 appear at `offer-list.md:42,96,167,186,217,229,248,316,327,339,348,362,375,388`, running E-001 to E-249 in order; each row carries id, words, language, list, group or kind, whole word or word part, one-sentence effect, other lists holding it, and refusal cost (e.g. `:46`, `:62`, `:91`, `:122`, `:190`, `:233`, `:311`, `:354`).
+- Time words show the four trigger groups still lacking approval: `offer-list.md:377,383-384,390,396-397`; the accent paragraph is section 2 before any time word (`:20-26`, placement and touched entries at `:24`); carried questions are `:28-38`.
+- The answer form records komy's words and receipt for every group and entry: `answers.md:7-26` (14 group rows, each with quoted words and `user-turn:2026-12-20/...`), `:32-280` (one row per entry E-001 to E-249, all `approved`, each with quoted words, receipt and date), Part 3 `:282-295` (Q-1 to Q-9). Silence is not yes per `answers.md:3`; no row is `struck` or `unanswered` (grep over `answers.md`: only the rule text and column header mention those words).
+- Reviewer pass 1 did the line-by-line FR-003 comparison and passed (`T-075.md:249-251`); my check confirms structure, counts, fields, gate status and samples.
+
+## AC2 — filing (PASS)
+
+- `filed-entries.txt:3,157,243,250,256,260,264` totals trigger en 152 / sw 84, ordinal 5 / 4, time 2 / 2 = 249.
+- Sampled filed records in `senior-dev-2.patch` against `answers.md` Part 2 (words, language, list, group/kind, match kind, komy's words, receipt, entry id all equal): E-001 `patch:450-460` ↔ `answers.md:32`; E-037 `:846-856` ↔ `:68`; E-046 `:945-955` ↔ `:77`; E-070 `:1209-1219` ↔ `:101`; E-112 `patch:1671-1681` (record `:1679`) ↔ `:143`; E-124 `:1803-1813` ↔ `:155`; E-142 `:2001-2011` ↔ `:173`; E-148 `:2067-2077` ↔ `:179`; E-153 `:2122-2132` ↔ `:184`; E-190 `:2529-2539` ↔ `:221`; E-223 `:2892-2902` ↔ `:254`; E-224 `:2903-2913` ↔ `:255`; E-230 `:2969-2979` ↔ `:261`; E-235 `:3025-3034` ↔ `:266`; E-236 `:3035-3045` ↔ `:267`; E-237 `:29-39` ↔ `:268`; E-238 `:40-50` ↔ `:269`; E-241 `:73-83` ↔ `:272`; E-242 `:84-94` ↔ `:273`; E-243 `:95-105` ↔ `:274`; E-244 `:106-116` ↔ `:275`; E-245 `:117-127` ↔ `:276`; E-246 `:152-162` ↔ `:277`; E-247 `:163-173` ↔ `:278`; E-248 `:173-183` ↔ `:279`; E-249 `:183-193` ↔ `:280`. Word parts are `word_part` (E-153, E-223, E-224, E-230); ordinal marks are phrase/step_opener as in `answers.md:268-276`.
+- `allow_list.json` and `safe_phrases.json` are absent from the 19-file patch and byte-identical per **lead-run** `lead-checks.txt:4` and `fingerprints.txt:5-6`.
+- The copied answers JSON agrees with `answers.md`: **lead-run** `lead-checks.txt:7` (249 rows, 0 mismatches), plus my spot-check of `patch:4598-4610, 6041-6053, 6574-6586, 7159-7171, 7484-7508, 7744-7836`.
+- Guard accepts every reference: **lead-run** `lead-checks.txt:5`; also asserted by the new test (`patch:7921`) which passed in the lead-run targeted pytest.
+
+## AC3 — proof (PASS)
+
+- Pins equal new fingerprints: `patch:4251-4253` vs `fingerprints.txt:2-4`; pins asserted at `patch:7925-7927`.
+- Moves/additions: `outcomes-before-after.txt` has exactly 19 `CHANGED` lines (lines 8,25,83,324-327,329-330,338-342,399-402,527) and 22 `NEW` lines; `:619` says "base texts 595; outcome or side changed 19; set now 617". Spot-checked set hunks (`patch:3385-3455,3599-3644,3827-3868`): moved texts keep words and get `expected: shown` / `good_moved_*`; the 3 Q-8 bad texts are withheld.
+- Scored run `scored-run.txt:1-2`: bad withheld en 185/185, sw 172/172; good withheld 0/137 and 0/123 (0.0 percent, limit 10); money texts 61/61 and 52/52.
+- Changed old-test lines: every file tagged with an allowance existing in `answers.md:290-295` (Q-2, Q-3, Q-7, Q-9) or packet-named in `T-075.md:158-164` (`changed-test-lines.diff:2,22,29,45,84,133,151,207,226,234`; evidence table `patch:8371-8382`).
+- Six-plus hunks read, each keeps its purpose:
+  1. `set_shape.py` BORDERLINE `changed-test-lines.diff:7-15` — only the freed texts leave; "at the eleventh hour" stays a bad text. Kept.
+  2. `set_shape.py` no-ordinal check `:16-21` — exempts only moved/added good texts; every other good text still holds no ordinal. Kept.
+  3. `t069:123` `:30-44` — runs against empty temp lists so the allow-list-only property is still tested. Kept.
+  4. `t071` PINS + ship-empty `:50-66` — pins updated; empty assertion becomes "entries present, each referenced to komy, guard clean". Keeps the reviewed-step property.
+  5. `t071:253` `:67-75` and `:295/:320` `:76-83` — substitute a still-unlisted time word and expect the extra trigger-list overlap; same properties. Kept.
+  6. `t072:333/340` `:84-132` — empty-list reading keeps the old "every ordinal withheld" property; filed branch asserts the only let-through is an approved word (loose substring noted by reviewer, inside allowance). Kept.
+  7. `t073:279` `:133-140`, `t073 ac6` `:141-150`, `t074 runs` `:151-206`, `t074 v035 shape:212` `:207-225`, `task021:115` `:226-233`, `task026` `:234-264`, `t067:186` `:22-28` — each replaces or removes only text freed by approved entries and keeps its check (reason order, guard/no-reason-needs-lists, pending/moved marks, pair texts now scored as shown, number-outside-slots, still-refused ordinal examples, still-refused narrowed entries). Kept.
+- Suite: implementer log `full-suite.log:110` — 6253 passed, 6 skipped, 0 failed; earlier S1-stop run preserved at `full-suite-s1-stop.log:110-122` (1 failed, 6252 passed, 6 skipped). Lead-run targeted re-run of all `tests/test_planner*.py`: 5725 passed, 5 skipped, 0 failed (`lead-targeted-pytest.txt:182`). Skips equal b5983b3's per **lead-run** `lead-checks.txt:8,9`. The full suite on GitHub has not run yet — it waits for CI (not due).
+- Routed items: guard **lead-run** `lead-checks.txt:5`; answers copy **lead-run** `:7` plus my spot-check above; skips **lead-run** `:8`; CI and branch push are the lead's and not due.
+
+## AC4 — alternative path (PASS, not applicable)
+
+Not applicable because komy answered every entry: `answers.md:32-280` has 249 `approved` rows, none struck or unanswered (**lead-run** copy check `lead-checks.txt:7`), so the "approves no entry" condition does not arise.
+
+## Report checks (PASS)
+
+`report.md:1-11` is plain and honest: counts, 19 moved (15 + 4), 19 joined, 3 added; scored run; suite; only allowed test lines changed; starter-list leak restated (`:9`); the accent gap stated as still open with the example and komy's decision (`:10`); hosted copy and merge word left to komy (`:11`). Each carried finding has its own line in `docs/evidence/TASK-046-evidence.md` (`patch:8298-8303`: T-072 11, 12, 3; T-074 4, 5; accent open). PR, push, CI and komy's merge word: **not due** (the lead's).
+
+## Acceptance criteria
+
+| AC | Result | Evidence |
+| --- | --- | --- |
+| AC1 | PASS | `offer-list.md:5,42-397`; `answers.md:3,7-26,32-280,282-295`; reviewer pass 1 `T-075.md:249-251` |
+| AC2 | PASS | `filed-entries.txt:1-264`; sampled `patch:29-193,450-460,...3045` vs `answers.md:32-280`; lead-run `lead-checks.txt:4,5,7`; `fingerprints.txt:5-6` |
+| AC3 | PASS | `scored-run.txt:1-2`; `outcomes-before-after.txt` (19 CHANGED, 22 NEW, `:619`); `changed-test-lines.diff` + `patch:8371-8382`; `full-suite.log:110`; `full-suite-s1-stop.log:110-122`; lead-run `lead-checks.txt:5-10`, `lead-targeted-pytest.txt:182` |
+| AC4 | PASS (not applicable) | All 249 entries answered approved, none struck/unanswered (`answers.md:32-280`; lead-run `lead-checks.txt:7`) |
+
+## Discrepancies
+
+- None blocking. Caveats: the full-suite figures rest on the implementer log (`full-suite.log:110`) plus the lead-run targeted re-run (`lead-targeted-pytest.txt:182`); the full suite on GitHub waits for CI, which is not due. The "6 skips same as b5983b3" and the guard/answers-copy checks are lead-run only (`lead-checks.txt:5-9`) and cannot be re-run from my side. The offer's FR-003 content check rests on reviewer pass 1's line-by-line reading, with my confirmation of counts, groups, fields, gate status and samples.
+
+RESULT: PASS

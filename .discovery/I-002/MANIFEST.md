@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: ready-with-accepted-risks
-Current-owner: lead
+Status: options-rework
+Current-owner: system-designer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: handoff v048 approved by komy (risk-owner) against sha256:fbaccbc1f3e79deeb39c8e578cba1c765950162bb116c96d0fa7fda66e31769b → next: lead
+Latest-handoff: gate 3 reopened by komy: Change-control return from execution T-076 (TASK-047 SPIKE-012, handoff v048 exported at 81ee697): OpenAI deprecated gpt-image-2 and gpt-image-2-2026-04-21 (announced 2026-11-10, shutdown 2027-02-10, replacements gpt-image-2.6-sunburst or gpt-image-2.6-flare; developers.openai.com/api/docs/deprecations read 2026-12-21). DEC-035 and ADR-022 pin gpt-image-2, which cannot serve launch. komy chose to pick a newer model before the spike; no paid request was made.; invalidated: design/v031 delivery/v017 handoff/v048 → next: system-designer
 
 ## Profile
 Profile: sensitive
@@ -184,13 +184,13 @@ Current-handoff: v048
 | design/v028 | design | v028 | sha256:8f2fba8cd5fab27b8279736eb9ed079d867a76977f1760288cedd2f14376fc01 | withdrawn |
 | design/v029 | design | v029 | sha256:547e545d1e8ce18356e3e61c82492fe39f31a405066eecb3e9ae41b3ec52d1a1 | withdrawn |
 | design/v030 | design | v030 | sha256:95a68a3fd73d25ab0260f18c8fc360b35be9fb53c2dc30bbc168245aaffd7e2b | withdrawn |
-| design/v031 | design | v031 | sha256:8018208178af573cc5e5e951bb6ab6da2699ba7b6a8650ba054d82aa03c75341 | approved |
+| design/v031 | design | v031 | sha256:8018208178af573cc5e5e951bb6ab6da2699ba7b6a8650ba054d82aa03c75341 | invalidated |
 | delivery/v016 | delivery | v016 | sha256:8ffd53ae4f2dfaf0abd9ce3b205fc793cfd76a269f23bf32afd7d3d049ae7c33 | invalidated |
 | handoff/v045 | handoff | v045 | sha256:7440a10c74f4c4b28d8a6668aec80926ecea0324d3edbc417efce68bd662458f | withdrawn |
 | handoff/v046 | handoff | v046 | sha256:ee285e1c02e2b05922bfcf36bf502e7745520af6a304ad70192ec07a26992f76 | invalidated |
-| delivery/v017 | delivery | v017 | sha256:dc5a7dc338e06d560a81214500832ffa9b966fe880a26b5996f6e938e067abc9 | approved |
+| delivery/v017 | delivery | v017 | sha256:dc5a7dc338e06d560a81214500832ffa9b966fe880a26b5996f6e938e067abc9 | invalidated |
 | handoff/v047 | handoff | v047 | sha256:44322f0444b3a1b2b44bf3bbf9733602f45f151579377e00afefa76e9c447929 | withdrawn |
-| handoff/v048 | handoff | v048 | sha256:fbaccbc1f3e79deeb39c8e578cba1c765950162bb116c96d0fa7fda66e31769b | approved |
+| handoff/v048 | handoff | v048 | sha256:fbaccbc1f3e79deeb39c8e578cba1c765950162bb116c96d0fa7fda66e31769b | invalidated |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -630,6 +630,7 @@ Coverage: handoff v048 sha256:fbaccbc1f3e79deeb39c8e578cba1c765950162bb116c96d0f
 | 2026-12-18T12:18:14Z | 2 | VER-039 | requirements/v029 design/v024 delivery/v015 handoff/v044 | Widen the gate 2 impact set: the fixes for review requirements-029 (F-094, F-095) change VER-039 | komy | user-turn:2026-12-18/VER-039 Add it (Recommended) |
 | 2026-12-18T14:07:29Z | 6 | TASK-041,TASK-045,TASK-046 | handoff/v044 | readiness-039 found F-114 to F-119 in handoff v045, komy chose to fix the packet before authorization | komy | user-turn:2026-12-18/Fix first (Recommended) |
 | 2026-12-21T03:01:51Z | 5 | SLICE-010,SLICE-011,SLICE-012,TASK-032,TASK-040 | delivery/v016 handoff/v046 | SLICE-011 finished with TASK-040 merged as e9ba68d. komy cancelled the I-001 8-day test so Q-175 changed and nothing waits for I-001 day 8 any more. The delivery map must make SLICE-012 the Now slice and fold TASK-032 the hosted sitting into it or before it. Reopened by the lead under komy's standing approval of 2026-12-21 to approve plans up to launch | komy | user-turn:2026-12-21/Yes, standing approval |
+| 2026-12-21T16:14:28Z | 3 | DEC-035,ADR-022,SLICE-012,TASK-047,TASK-050,TASK-051,TASK-053 | design/v031 delivery/v017 handoff/v048 | Change-control return from execution T-076 (TASK-047 SPIKE-012, handoff v048 exported at 81ee697): OpenAI deprecated gpt-image-2 and gpt-image-2-2026-04-21 (announced 2026-11-10, shutdown 2027-02-10, replacements gpt-image-2.6-sunburst or gpt-image-2.6-flare; developers.openai.com/api/docs/deprecations read 2026-12-21). DEC-035 and ADR-022 pin gpt-image-2, which cannot serve launch. komy chose to pick a newer model before the spike; no paid request was made. | komy | user-turn:2026-12-21/Pick newer model first |
 
 ## Execution handoff receipts
 | When | Key | Hash | Event | Detail |
@@ -1053,3 +1054,4 @@ Coverage: handoff v048 sha256:fbaccbc1f3e79deeb39c8e578cba1c765950162bb116c96d0f
 | 2026-12-21T03:18:47Z | slicing | readiness-review | independent-challenger | handoff v048 frozen sha256:fbaccbc1f3e79deeb39c8e578cba1c765950162bb116c96d0fa7fda66e31769b for SLICE-012 at Base-sha e9ba68db22d30f3dc37f810c0cd66e1b08e8ebfc |
 | 2026-12-21T03:22:17Z | readiness-review | handoff-approval | human:komy (product-owner) | readiness-041 READY WITH ACCEPTED RISKS on handoff v048: F-122 medium and F-123 to F-126 low, carried to the TASK-047 and TASK-050 specs by the lead, every residual risk already accepted by komy |
 | 2026-12-21T03:22:30Z | handoff-approval | ready-with-accepted-risks | lead | handoff v048 approved by komy (risk-owner) against sha256:fbaccbc1f3e79deeb39c8e578cba1c765950162bb116c96d0fa7fda66e31769b |
+| 2026-12-21T16:14:28Z | ready-with-accepted-risks | options-rework | system-designer | gate 3 reopened by komy: Change-control return from execution T-076 (TASK-047 SPIKE-012, handoff v048 exported at 81ee697): OpenAI deprecated gpt-image-2 and gpt-image-2-2026-04-21 (announced 2026-11-10, shutdown 2027-02-10, replacements gpt-image-2.6-sunburst or gpt-image-2.6-flare; developers.openai.com/api/docs/deprecations read 2026-12-21). DEC-035 and ADR-022 pin gpt-image-2, which cannot serve launch. komy chose to pick a newer model before the spike; no paid request was made.; invalidated: design/v031 delivery/v017 handoff/v048 |

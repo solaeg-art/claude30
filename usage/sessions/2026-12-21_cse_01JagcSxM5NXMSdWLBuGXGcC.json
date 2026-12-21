@@ -1,14 +1,14 @@
 {
   "session": "cse_01JagcSxM5NXMSdWLBuGXGcC",
   "branch": "claude/lucid-curie-wz63i0",
-  "savedAt": "2026-12-21T17:00:44.911Z",
+  "savedAt": "2026-12-21T17:14:22.467Z",
   "source": "ccusage daily --json (cost = estimate at pay-per-use API prices)",
   "daily": [
     {
       "agent": "all",
-      "cacheCreationTokens": 1481091,
-      "cacheReadTokens": 56193195,
-      "inputTokens": 978,
+      "cacheCreationTokens": 1862496,
+      "cacheReadTokens": 70315648,
+      "inputTokens": 1224,
       "metadata": {
         "agents": [
           "claude"
@@ -16,13 +16,13 @@
       },
       "modelBreakdowns": [
         {
-          "cacheCreation1hTokens": 215770,
-          "cacheCreationTokens": 1313439,
-          "cacheReadTokens": 54919497,
-          "cost": 24.548296400000012,
-          "inputTokens": 918,
+          "cacheCreation1hTokens": 228814,
+          "cacheCreationTokens": 1694844,
+          "cacheReadTokens": 69041950,
+          "cost": 31.189127999999986,
+          "inputTokens": 1164,
           "modelName": "claude-opus-5-5",
-          "outputTokens": 317311
+          "outputTokens": 410771
         },
         {
           "cacheCreation1hTokens": 0,
@@ -38,18 +38,18 @@
         "claude-opus-5-5",
         "claude-sonnet-5-5"
       ],
-      "outputTokens": 373263,
+      "outputTokens": 466723,
       "period": "2026-12-21",
-      "totalCost": 25.654436200000017,
-      "totalTokens": 58048527
+      "totalCost": 32.2952678,
+      "totalTokens": 72646091
     }
   ],
   "totals": {
-    "cacheCreationTokens": 1481091,
-    "cacheReadTokens": 56193195,
-    "inputTokens": 978,
-    "outputTokens": 373263,
-    "totalCost": 25.654436200000017,
-    "totalTokens": 58048527
+    "cacheCreationTokens": 1862496,
+    "cacheReadTokens": 70315648,
+    "inputTokens": 1224,
+    "outputTokens": 466723,
+    "totalCost": 32.2952678,
+    "totalTokens": 72646091
   }
 }

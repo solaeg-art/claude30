@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: requirements-rework
-Current-owner: business-analyst
+Status: requirements-review
+Current-owner: independent-challenger
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: requirements-036 CHANGES_REQUESTED: F-111 to F-114 → next: business-analyst
+Latest-handoff: F-111 to F-114 rework; Q-220 answered; third pass agreed by komy (user-turn:2026-12-21/Yes, carry on) → next: independent-challenger
 
 ## Profile
 Profile: sensitive
@@ -194,7 +194,8 @@ Current-handoff: v048
 | design/v032 | design | v032 | sha256:34cc2be1c5c25acb75d593363ce351c404324f294b354296394505b7edfe0760 | withdrawn |
 | requirements/v036 | requirements | v036 | sha256:911e26301090c5d399d3cc4244d861da389ef2fdfb555f9e795f0712939e5924 | withdrawn |
 | requirements/v037 | requirements | v037 | sha256:3d3b02669598783fa0fd2cf0e3023f83b2e0f085e3b46914ce2ed9b2688e6954 | withdrawn |
-| requirements/v038 | requirements | v038 | sha256:9047789910fb329e49e5342df3aaf595c7fcffda7e0c35341e4ec160080d1f10 | candidate |
+| requirements/v038 | requirements | v038 | sha256:9047789910fb329e49e5342df3aaf595c7fcffda7e0c35341e4ec160080d1f10 | withdrawn |
+| requirements/v039 | requirements | v039 | sha256:dd12d15cb8541f2e93cbc38c5ccd65e325c9076d9fca2cc3b54f37549d7e60e3 | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -490,6 +491,7 @@ Current-handoff: v048
 | Q-217 | blocking | 2 | PQ-217 (F-110): while the month is over its picture budget, what does a farmer who confirmed in time see, and do their pictures come later? (A) shown at once with the existing 'could not be made now' line, then retried once the month is back under budget; (B) shown 'could not be made now', never retried; (C) step 2 shows 'pictures coming later' and waits for room | komy (product-owner) | lead | 2026-12-22 | answered | (A) Step 2 shows at once with the exact drawing and the existing 'could not be made now' line; the pictures are made automatically once room returns (or next month) | komy (product-owner); user-turn:2026-12-21/Retry later (Recommended) |
 | Q-218 | blocking | 2 | PQ-218 (F-109): a plan whose leftover picture money is too small for its missing picture: (A) let the leftover go and retry from the month's free room; (B) keep it and never make that picture; (C) top it up from free room only up to one hold | komy (product-owner, sponsor) | lead | 2026-12-22 | answered | (A) Release the plan's leftover and retry the missing picture from the month's free room, if any | komy (product-owner, sponsor); user-turn:2026-12-21/Use month's spare (Recommended) |
 | Q-219 | non-blocking | 2 | PQ-219: does komy (sponsor) confirm the per-picture hold amount personally, or does the design set it from SPIKE-012's measurement? | komy (sponsor) | lead | 2026-12-31 | answered | komy confirms the per-picture hold amount personally after SPIKE-012 (set from the highest measured cost plus 10%) | komy (sponsor); user-turn:2026-12-21/I confirm it |
+| Q-220 | blocking | 2 | PQ-220 (F-112): must each plan's KES 20 picture money always cover 3 picture holds? (a) when komy confirms the hold after SPIKE-012 he also re-confirms the per-plan limit, raised if needed (fewer plans fit the month); (b) whenever the leftover cannot cover a hold, for any reason, release it and retry from the month's free room; (c) the plan gets only as many pictures as whole holds fit in its limit | komy (sponsor) | lead | 2026-12-22 | answered | (a) When komy confirms the per-picture hold after SPIKE-012, komy also re-confirms the KES 20 per-plan limit, raised if needed so 3 holds always fit (fewer plans fit the month) | komy (sponsor); user-turn:2026-12-21/Re-confirm KES 20 (Recommended) |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |
@@ -1076,3 +1078,4 @@ Coverage: handoff v048 sha256:fbaccbc1f3e79deeb39c8e578cba1c765950162bb116c96d0f
 | 2026-12-21T16:37:28Z | requirements-review | requirements-rework | business-analyst | requirements-035 CHANGES_REQUESTED: F-108, F-109, F-110 |
 | 2026-12-21T16:42:35Z | requirements-rework | requirements-review | independent-challenger | F-108, F-109, F-110 rework; Q-217 to Q-219 answered |
 | 2026-12-21T16:45:43Z | requirements-review | requirements-rework | business-analyst | requirements-036 CHANGES_REQUESTED: F-111 to F-114 |
+| 2026-12-21T16:48:02Z | requirements-rework | requirements-review | independent-challenger | F-111 to F-114 rework; Q-220 answered; third pass agreed by komy (user-turn:2026-12-21/Yes, carry on) |

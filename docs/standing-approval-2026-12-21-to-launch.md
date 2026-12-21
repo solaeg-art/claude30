@@ -25,3 +25,4 @@ The lead recorded these from komy's own answers in chat on 2026-12-21.
 ## End-of-step list
 
 - 2026-12-21: recorded.
+- 2026-12-21: TASK-040 (T-059) merged as PR 52 (e9ba68d) after CI 6277 passed, 7 skipped, twice. SLICE-011 finished.

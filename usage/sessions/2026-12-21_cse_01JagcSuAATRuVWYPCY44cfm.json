@@ -1,0 +1,45 @@
+{
+  "session": "cse_01JagcSuAATRuVWYPCY44cfm",
+  "branch": "claude/practical-noether-gos9ko",
+  "savedAt": "2026-12-21T16:01:20.028Z",
+  "source": "ccusage daily --json (cost = estimate at pay-per-use API prices)",
+  "daily": [
+    {
+      "agent": "all",
+      "cacheCreationTokens": 147584,
+      "cacheReadTokens": 1696569,
+      "inputTokens": 25,
+      "metadata": {
+        "agents": [
+          "claude"
+        ]
+      },
+      "modelBreakdowns": [
+        {
+          "cacheCreation1hTokens": 147584,
+          "cacheCreationTokens": 147584,
+          "cacheReadTokens": 1696569,
+          "cost": 1.5833858000000003,
+          "inputTokens": 25,
+          "modelName": "claude-opus-5-5",
+          "outputTokens": 3165
+        }
+      ],
+      "modelsUsed": [
+        "claude-opus-5-5"
+      ],
+      "outputTokens": 3165,
+      "period": "2026-12-21",
+      "totalCost": 1.5833858000000003,
+      "totalTokens": 1847343
+    }
+  ],
+  "totals": {
+    "cacheCreationTokens": 147584,
+    "cacheReadTokens": 1696569,
+    "inputTokens": 25,
+    "outputTokens": 3165,
+    "totalCost": 1.5833858000000003,
+    "totalTokens": 1847343
+  }
+}

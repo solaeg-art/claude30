@@ -1,6 +1,11 @@
 # System design
 
-> Author: system designer. **Gate 4 for the reworked planner**, pass 034
+> Author: system designer. **Gate 4 for the reworked planner**, pass 035
+> (2026-12-21): the rework of pass 034 after review design-032 (F-087 to
+> F-089), changing only the alerts and "Money settings" rows, the opening
+> and three rules of "Picture pot", flows 10 and 17, "Review design-032
+> findings", the readiness text, ADR-020 (3), and in `05` RISK-217 and
+> VER-216. Pass 034
 > (2026-12-21): carries approved requirements v041 (komy's answers Q-216
 > (A) to Q-222 and FR-025's failed-request assumption) into pass 033's
 > F-085 and F-086 fixes, changing only the alerts row, the "Picture pot"
@@ -537,9 +542,9 @@ imports no group-buying, farmer, party, order, SMS-content or rights module.
 | Fixed tables and records (DEC-037) | CSV table files, each with name and version; beside each version a source record (per value: source id, confidence, full page or excerpt, seller or not, month last checked; feed bag size; for density, warmth and air the sources set aside and komy's reason where a seller or excerpt is the only source) and komy's dated approval naming the version's fingerprint; later checker re-checks added to the same record (ADR-003) | product-owner approves; building team files | Every change is a new version and a new approval |
 | Status record (DEC-038) | A code-held record: company, RISK-017 acceptance reference, lawyer's written view reference, komy's rule (1 month after the start), and the three step references with the lawyer's finding; the launch time and first real sending time, copied in by the first release after each happens; the start is the earliest launch time held in the record or either database (ADR-021 (2)) | data-owner records through the planning team | A change is a release; the launch time is written by production itself and can never move later |
 | Wording list (Q-070) | Every fixed farmer-facing line other than the translator and lawyer texts: FR-009 lines, busy and pause messages, loss and setup lines, top line and the two "not enough" lines, restock, dip and payback templates with named slots, labels, the illustration-only and failed-picture lines, the borrowed-from-layers line, the no-figure line and the old-range flag; the shared pause message and the late-confirmer message (no end date, ADR-023 (6)); the drawing's label for a house part with no source, `drawing.part_not_to_scale` (Q-192, ADR-011 (3a)); the drawing's texture line `drawing.textures_material_only` and symbol line `drawing.symbol_not_to_scale` (pass 021, ADR-011 (8b), (8f)); the feeders, drinkers and bird names per type for the picture request (ADR-022 (2)); the band line `picture.band_not_your_size` (Q-193 Ruling B, ADR-022 (6) (B3)); fingerprint with komy's approval (ADR-023) | product-owner approves | Changed entry, new fingerprint, new approval; the build's pinned fixture lines (VER-214) stop an entry that would change a rule |
-| Alerts | `alerts.send(kind, message)`, counts only: (a), (b), (c), harm pause, resume refused or unfinished, rate unset, front-door address missing, job heartbeat, picture loop stalled, picture lasting refusal, picture model version changed, picture cost above most-cost, picture usage missing (ADR-022 (4)), picture budget passed (Q-216), table approval missing, case-order failure, status deadline in 7 days and stop in force, launch time not yet in the status record (daily) | Building team; komy receives | Existing function |
+| Alerts | `alerts.send(kind, message)`, counts only: (a), (b), (c), harm pause, resume refused or unfinished, rate unset, front-door address missing, job heartbeat, picture loop stalled, picture lasting refusal, picture model version changed, picture cost above most-cost, picture usage missing (ADR-022 (4)), picture budget passed (Q-216), picture hold below cost at this rate (design-032 F-089), table approval missing, case-order failure, status deadline in 7 days and stop in force, launch time not yet in the status record (daily) | Building team; komy receives | Existing function |
 | Visitor address | Rightmost `X-Forwarded-For` from the trusted front door only (ADR-013) | Building team | Re-checked on the production front door (SPIKE-006) |
-| Money settings | Claude model, prices and step limits; picture model alias and the version SPIKE-012 recorded, `complexity`, size, quality and per-picture price (the 7-day release is a requirement rule in code, not a setting); fingerprint recorded in the platform database; a change runs the re-sizing step (flow 17) | Building team; sponsor | A change is a release with the step |
+| Money settings | Claude model, prices and step limits; picture model alias and the version SPIKE-012 recorded, `complexity`, size, quality and per-picture price, the picture hold in KES (Q-219) and the per-plan picture limit in KES (Q-220), checked as 3 holds at most the limit (the 7-day release is a requirement rule in code, not a setting); fingerprint recorded in the platform database; a change runs the re-sizing step (flow 17) | Building team; sponsor | A change is a release with the step |
 
 ## Deployment
 Same image and process layout on every copy; additive migrations run as
@@ -768,9 +773,10 @@ its ledger entries, never on its state:
 picture cost in KES and the picture budget, KES 10,000 (DEC-041 Option C,
 a production setting changed by a small release). Picture set-asides
 and holds are ledger entries in KES (not dollars), so the budget, the
-per-plan limit and the recorded cost are all in the unit komy set; each
-picture's most-cost is converted from dollars at komy's current rate when
-its hold is taken. Rules:
+per-plan limit and the recorded cost are all in the unit komy set; the
+picture hold is held in KES (pass 035, design-032 F-089), and only the
+real cost from `usage` is converted from dollars at komy's current rate.
+Rules:
 - **Most-cost is a ceiling (pass 033, design-031 F-085).** The picture
   most-cost in the money settings is SPIKE-012's highest per-picture cost
   measured by `usage` over its flare runs (sunburst comparison left out),
@@ -782,14 +788,27 @@ its hold is taken. Rules:
   confirms the KES 20 per-plan limit again, raised if needed so that 3
   holds always fit (Q-220); a raised limit is a money-settings change, and
   "KES 20" in these rules means the limit komy confirmed. Before SPIKE-012
-  the setting holds USD 0.043 ("Capacity"), used only by test copies and
+  the setting holds USD 0.043 ("Capacity"; KES 6 as the KES hold at KES 130 a dollar), used only by test copies and
   the stand-in; the release that makes the first real sending (ADR-021
   (4), *allowed*) carries the hold and limit komy confirmed. Wherever this
   design or ADR-020 says a picture's most-cost for admission, hold, "no
-  answer" or a stopped attempt, it means this hold at the current rate; it
+  answer" or a stopped attempt, it means this hold; it
   changes only by a money-settings change komy confirms, never by itself
   after a heavier picture (pass 034 replaces pass 033's "effective
   most-cost").
+- **3 holds fit at every rate (pass 035, design-032 F-089).** komy
+  confirms the hold in KES: the dollar figure above at his rate on the
+  day he confirms, rounded up to the next shilling; the Q-220 check (3
+  holds at most the per-plan limit) is made on these two KES figures, so a
+  rate change cannot break it, and the re-sizing step (flow 17) refuses a
+  money-settings fingerprint in which 3 holds exceed the limit (the web
+  process does not start). A rate komy enters at which the KES hold is
+  below the dollar figure at the new rate shows a warning on his planner
+  page before saving and alerts "picture hold below cost at this rate"
+  (once per rate), prompting him to confirm the hold and the limit again
+  (Q-219, Q-220); meanwhile the rate is saved (the Claude pot needs it),
+  and pictures costing more than their hold fall under the excess and
+  one rules below (RISK-217).
 - **Cost above the hold (pass 033).** Settle always records the real cost
   from `usage`. When it is above the hold, the excess is taken from the
   plan's set-aside rest, then from free room (budget less recorded less
@@ -827,11 +846,10 @@ its hold is taken. Rules:
   request of any kind; on success a KES 20 picture set-aside is written
   with the plan's release time.
 - **First pictures and retries.** A picture request starts only if its
-  most-cost at the current rate fits in what is left of the plan's
+  most-cost fits in what is left of the plan's
   set-aside; the hold is drawn from the set-aside; settle records the
   actual cost and returns the rest of the hold to the set-aside if it is
-  still open. If the rate or price rose so far that a picture no longer
-  fits, it is not requested and is marked failed "did not fit" at once
+  still open. If the rest no longer covers a hold, the picture is not requested and is marked failed "did not fit" at once
   (RISK-217), under the one rule below; a picture admission refused by the gate or a harm pause is
   marked failed "stopped" or "paused" at once (ADR-020 (3), design-011
   F-064).
@@ -1042,7 +1060,9 @@ its hold is taken. Rules:
     makes the new month row for both pots; open amounts carry. A daily job,
     on the 1st, sends komy last month's counts and costs and a reminder to
     check both bills against his rate. A new rate re-values open Claude
-    amounts at once; picture amounts are KES and do not change.
+    amounts at once; picture amounts are KES and do not change; a rate
+    at which the KES picture hold falls below its dollar figure warns and
+    alerts komy as in "Money rules" (design-032 F-089).
 11. **Picture job (ADR-020).** The worker's picture loop wakes every 3
     seconds; it takes up to 3 wanted pictures at once (at most 3 calls to
     OpenAI at a time across the site, held as lease rows that expire after
@@ -1124,11 +1144,16 @@ its hold is taken. Rules:
     attempt older than 5 minutes is stopped the same way: marked failed,
     its hold recorded at most-cost and released, never paid twice.
 17. **Money-settings change.** A release that changes the Claude model,
-    prices or step limits, or the picture model, size, quality or price,
+    prices or step limits, or the picture model, `complexity`, size,
+    quality, price, picture hold or per-plan picture limit,
     runs the re-sizing step before the new web process starts: Claude
     set-asides not yet drawn on are re-sized to the new step 2 most-cost,
-    and refused if the total would not fit; picture set-asides stay at KES
-    20 (the decided per-plan limit), and the step records the new
+    and refused if the total would not fit; the step refuses settings in
+    which 3 picture holds exceed the per-plan limit (design-032 F-089);
+    open picture set-asides keep their amount, new set-asides take the
+    confirmed limit, holds already taken settle as before and new holds use
+    the new hold, and a rest left short of a new hold falls under the one
+    rule (Q-222) (design-032 F-088); the step records the new
     fingerprint.
 
 ```mermaid
@@ -2082,6 +2107,13 @@ it is resolved in pass 020. No finding is disputed.
 | F-074 (low) the no-source eave placeholder ignored the stored ridge, door and dwarf-wall heights | Every height placeholder is its default moved into [L + m, U − m] between its nearest drawn neighbours in the order dwarf wall, door top, eave, ridge (m = 0.05 W), the eave worked first from stored values only; widths cannot be contradicted; a version leaving no room, or with stored heights out of order, fails the build and is refused at startup, so the builder never chooses; fixtures at a type's narrowest (3 m) and widest (9 m) widths with a no-source eave, and a no-room variant | ADR-011 (3a), (7); ADR-003 (9) |
 | Observations | 04 header reworded so the pass-018 line reads as history; a materials figure needing a no-source part shows the no-figure line, with a slicer note for a joint fixture; Q-191 and Q-192 cited with their receipts | 04 header; ADR-003 (9); ADR-011 Context |
 
+## Review design-032 findings
+| Finding | Resolution (pass 035) |
+| --- | --- |
+| F-087 (low) ADR-020 still states the pre-v041 admission rules | ADR-020 (3) gains a pass-035 note deferring to 04 "Money rules" for admission and naming the free-room hold under Q-222 (also for retries of "stopped" and "paused" pictures of a plan with no rest), the fourth refusal "over budget" with the rest kept, the minute check's automatic attempt (Q-217), the remade step 2's hold from rest then free room, the return of an unused hold where it came from, and the excess and recorded pass. |
+| F-088 (low) flow 17 and the "Money settings" contract miss the hold, the limit and `complexity` | The "Money settings" row lists the picture hold and the per-plan limit in KES, checked as 3 holds at most the limit; flow 17's triggers add `complexity`, the hold and the limit, and its picture sentence says open set-asides keep their amount, new ones take the confirmed limit, holds already taken settle as before, and a rest short of a new hold falls under the one rule (Q-222). |
+| F-089 (low) a dollar hold against a KES limit breaks "3 holds always fit" on a rate rise | The hold is confirmed and held in KES (the dollar figure at komy's rate on the day he confirms), so the Q-220 check is made on two KES figures and no rate change breaks it; the re-sizing step refuses settings where 3 holds exceed the limit; a rate at which the KES hold is below its dollar figure warns komy on his page and alerts "picture hold below cost at this rate", prompting the Q-219/Q-220 re-confirmation, while heavier-than-hold costs fall under the excess and one rules. Flow 10, the alerts row, "Picture pot", RISK-217 and VER-216 (9) restated. No requirement is reread: "always" holds literally; no question for komy. |
+
 ## Review design-031 findings
 | Finding | Resolution (pass 033; pass 034 carries requirements v041) |
 | --- | --- |
@@ -2389,6 +2421,9 @@ requirements v041 (Q-216 (A) to Q-222, FR-025's failed-request
 assumption); Q-216 is answered and the reopen is done. Before design
 approval komy, as risk-owner, decides on RISK-217 and RISK-228 in their
 pass-034 wording; komy confirms the picture hold and the per-plan limit
-after SPIKE-012 (Q-219, Q-220), before the first real sending. Ready to
+after SPIKE-012 (Q-219, Q-220), before the first real sending. Pass 035
+resolves design-032 F-087 to F-089 ("Review design-032 findings"); RISK-217
+is reworded again, so komy's risk-owner decision is on its pass-035
+wording. Ready to
 freeze for architecture review once
 the lead's structural check passes.

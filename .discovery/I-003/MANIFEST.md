@@ -99,6 +99,13 @@ Current-handoff: none
 | Q-029 | non-blocking | 2 | PQ-29 Must tours work on a weak mobile signal, and any numbers for tour start speed and allowed downtime? | komy | lead | before requirements freeze | open | — | none |
 | Q-030 | non-blocking | 3 | Q-021 follow-up: what percentage of monthly rent is the reservation fee, and how much is the landlord monthly subscription, in Kenya and in Qatar? | komy | lead | before design approval | open | — | none |
 | Q-031 | blocking | 2 | Q-031 Which registered licence must a lister show for the verified badge (estate agent licence for agents, business permit, title deed or other proof for private landlords who hold no licence)? | komy | lead | before requirements freeze | answered | Agents show their estate-agent licence, private landlords show a proof of owning the building | komy; user-turn:2026-12-21/1. Agents show their estate-agent licence |
+| Q-032 | blocking | 2 | PQ-32 What must a caretaker show to list, and can someone with only an approved ID list without the verified badge, or must every lister show a licence or ownership proof? | komy | lead | before requirements freeze | open | — | none |
+| Q-033 | non-blocking | 3 | PQ-33 On change of mind, who keeps the fee (landlord, app, split)? What happens to a hold when payment fails or is reversed, or the app or payment service is down? | komy | lead | before design approval | open | — | none |
+| Q-034 | non-blocking | 3 | PQ-34 When an agent or caretaker lists for several landlords, who pays the subscription and how many? Unpaid subscription: listings stop at once or after a grace period? | komy | lead | before design approval | open | — | none |
+| Q-035 | non-blocking | 3 | PQ-35 Do landlord and renter sign the contract inside the app, and can the landlord see the renter's move-in photos? | komy | lead | before design approval | open | — | none |
+| Q-036 | non-blocking | 3 | PQ-36 How is tenant permission to film recorded, does the same rule apply to live video viewings, and what about neighbours or passers-by in the street clip? | komy | lead | before design approval | open | — | none |
+| Q-037 | non-blocking | 3 | PQ-37 What reward does a renter get for the match check, who pays for it, and can it be lost for a false report? | komy | lead | before design approval | open | — | none |
+| Q-038 | non-blocking | 3 | PQ-38 From when do the one-year and six-month keeping periods count and what do they cover, and is showing when a rented home becomes available again (if not renewed) a wanted feature? | komy | lead | before design approval | open | — | none |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |

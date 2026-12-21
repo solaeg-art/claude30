@@ -23,27 +23,51 @@ The sponsor recorded the profile as `sensitive`, with triggers identity,
 payment, customer data, security and privacy, regulated data and compliance,
 and confirmed the framing (SRC-011).
 
-Recorded answers that shape this initiative (SRC-009, SRC-010):
+Recorded answers that shape this initiative (SRC-009, SRC-010, SRC-012):
 
-- Scope: renting only, plus reserving a home with a small amount, to finish
-  the deal later after seeing the place (Q-001).
-- Renters: anyone, anywhere in Kenya (Q-002). Who the renters in Qatar are is
-  not yet asked (PQ-22).
+- Scope: renting only, plus reserving a home with a fee, to finish the deal
+  later after seeing the place (Q-001).
+- Renters: anyone, anywhere in Kenya (Q-002), and anyone in Qatar (Q-022).
 - Countries: plan both Kenya and Qatar, and build them as two different
-  repositories (Q-004).
-- Tours: the landlord films the tour; "we" check that the home really matches
-  the video (Q-003). A tour is about 5 minutes long (Q-003). A tour stays
-  valid until the home is rented (Q-016). Who "we" is and how the check works
-  is unknown (PQ-19).
-- Money: landlords pay to list. Renters pay a reservation fee that holds the
-  home for 3 days; it counts toward the first rent and is paid to the landlord;
-  it is refunded, except when the renter changes their mind (Q-005, Q-017).
-  Amounts are unknown (PQ-21); exact refund cases are unknown (PQ-20).
-- Accounts: renters browse without an account but need one to reserve;
-  landlords sign up with phone and ID (Q-007). Whether agents or caretakers
-  may also list is open (Q-006).
+  repositories (Q-004). Qatar gets the same 16 features and fee rules (Q-022).
+  Languages: English and Swahili in Kenya, English and Arabic in Qatar (Q-028).
+- Who lists: landlords, and agents and caretakers acting for the landlord
+  (Q-006). Every lister signs up with phone and ID; a person in komy's team
+  who approves new registrations reviews them and is the only one who may
+  open IDs (Q-007, Q-024). The verified badge needs the ID plus an
+  estate-agent licence (agents) or proof of owning the building (private
+  landlords) (Q-019, Q-031). What caretakers show is not yet asked (PQ-32).
+- Tours: filmed in the app by the landlord or their agent while registering
+  the home, 3 to 8 minutes long (Q-003, Q-023). A tour stays valid until the
+  home is rented; relisting needs a new tour (Q-016, Q-020). A home where a
+  tenant lives is filmed only when the tenant is not there and after the
+  tenant gave permission (Q-014).
+- Checking: this refines Q-003's "we check". Renters do the match check at
+  the in-person viewing and earn game-like rewards for it; there is no team
+  check before the first renter, relying on the refund if the home does not
+  match; a renter may ask for a live video viewing before paying (Q-019).
+- Measurements: the app camera measures every room, the bathrooms and the
+  balcony while the home is registered, within 5% of the real size (Q-018,
+  Q-023). The unit was not stated; metres is an assumption, not a fact.
+  Whether a phone camera can reach 5% is a Gate 3 question (RISK-017).
+- Money: landlords pay a monthly subscription to list. Renters pay a
+  reservation fee, a share of the monthly rent, that holds the home for 3
+  days; it counts toward the first rent and is paid to the landlord. No
+  refund if the renter changes their mind; refunded within 3 days if the home
+  does not match, the landlord rents elsewhere or does not show up, or the
+  renter cannot view within the 3 days; the app support team settles
+  disagreements (Q-005, Q-017, Q-020, Q-021, Q-022). Amounts are open (Q-030,
+  non-blocking, Gate 3).
+- Accounts and data: renters browse without an account and need one, with
+  name and phone and no ID, to reserve; they see the exact address only after
+  paying; data is kept one year when a home is rented, and unrented or lapsed
+  listings are deleted after 6 months (Q-007, Q-024).
+- Contract: the landlord uploads their own contract or uses the app's generic
+  contract, which the landlord may amend; Claude drafts the generic contract,
+  which is not legal advice (RISK-016; lawyer review is Q-015); renters take
+  move-in photos and keep them in the app (Q-025).
 - Features: all 16 candidate features are kept, plus measurements for each
-  area of the home (each room, hall, kitchen, living room and so on) (Q-018).
+  area (Q-018).
 
 ## Problem
 In the requester's confirmed words, restated by the lead and confirmed by komy
@@ -111,24 +135,27 @@ Qatar built as two different repositories (Q-004).
 Summary only; the full map, decision rights, glossary and source register are
 in `01-stakeholders.md`.
 
-- Renters in Kenya: anyone, anywhere in Kenya (Q-002). None consulted.
-- Renters in Qatar: who they are is unknown (PQ-22). None consulted.
-- Landlords: sign up with phone and ID, pay to list, film the tour (Q-003,
-  Q-005, Q-007). Whether agents, property managers or caretakers may also list
-  is open (Q-006). None consulted.
-- Whoever does the "we check" match check: unknown (PQ-19).
-- People living in a home when it is filmed, and neighbours who may appear in
-  the street and neighbourhood clip: data subjects; what happens for occupied
-  homes is open (Q-014).
+- Renters in Kenya: anyone, anywhere in Kenya (Q-002). None consulted. They
+  also do the match check at viewings (Q-019).
+- Renters in Qatar: anyone in Qatar (Q-022). None consulted.
+- Landlords: sign up with phone and ID, pay a monthly subscription, film and
+  measure the home in the app (Q-005, Q-007, Q-021, Q-023). None consulted.
+- Agents and caretakers acting for landlords: may list (Q-006). None
+  consulted.
+- komy's team: the registration approver (approves new listers, only one who
+  opens IDs, Q-024) and the app support team (settles fee disputes, Q-020).
+  Who they are and the budget for them is open (Q-012).
+- Tenants living in a home when it is filmed: data subjects; filmed only when
+  absent and after their permission (Q-014). Neighbours who may appear in the
+  street clip: data subjects; open (PQ-36).
 - Past tenants who write reviews: data subjects and contributors (Q-018 item
-  9); rules unknown (PQ-26).
-- Payment providers: now affected, because money passes through the app
-  (Q-005).
+  9); rules unknown (Q-026).
+- Payment providers: affected, because money passes through the app (Q-005).
 - Regulators in Kenya (data protection office, estate agents board, central
   bank, consumer protection) and in Qatar (not researched): not consulted
   (SRC-008, RN-05).
-- komy: sponsor and holder of every capacity (SRC-003); also, as far as is
-  known, the operator, payer and support contact (Q-012).
+- komy: sponsor and holder of every capacity (SRC-003); also the operator
+  and payer, with a team as above (Q-012).
 
 Decision authority: all six capacities are held by komy (SRC-003). No
 capacity is unassigned.
@@ -149,13 +176,14 @@ From komy's answer "renting only and reserve the place" (Q-001):
 No longer a non-goal: Qatar is planned in this initiative and built as a
 separate repository (Q-004). Feature 16 (digital contract and move-in photos)
 is kept (Q-018), so finishing the rental agreement is in scope as far as that
-feature goes (PQ-25).
+feature goes: an uploaded or generic contract and the renter's move-in photos
+(Q-025).
 
 ## Profile recommendation
 Recorded by the sponsor: `sensitive`, triggers identity, payment,
 customer-data, security-privacy, regulated-data, compliance (SRC-011).
-Grounds: landlord ID checks and accounts (Q-007), reservation and listing fees
-paid in the app (Q-005), videos filmed inside homes (Q-003), and Kenyan rules
+Grounds: lister ID, licence and ownership-proof checks and accounts (Q-007,
+Q-031), reservation fees and subscriptions paid in the app (Q-005, Q-021), videos filmed inside homes (Q-003), and Kenyan rules
 that may treat property details as sensitive personal data (SRC-008). Note:
 `sensitive_workflows=enabled` in `.discovery/pex.config`.
 
@@ -172,7 +200,7 @@ Source: SRC-001, SRC-009 (Q-001, Q-004)
 ## OUTCOME-001 - Homes reserved through the app each month
 Owning-gate: 1
 Links: GOAL-001
-Metric: Number of reservations made through the app per month (Q-009). Whether this counts Kenya only or Kenya and Qatar together is unknown (PQ-22).
+Metric: Number of reservations made through the app per month, Kenya and Qatar counted together (Q-009, Q-022).
 Baseline: 0 reservations a month: no service exists yet (greenfield, MANIFEST.md Repository). How many places renters travel to today is still unknown (Q-008, RN-01).
 Target: 50 reservations a month by end of 2027 (Q-009, SRC-010)
 Guardrail: A home never looks better in the tour than in reality (Q-011, SRC-010), checked through confirmed mismatch reports (BR-002, FR-022)
@@ -183,13 +211,12 @@ komy; resolution owner is the lead.
 
 | Id | State | Bears on |
 | --- | --- | --- |
-| Q-001, Q-002, Q-003, Q-004, Q-005, Q-007, Q-009, Q-011, Q-016, Q-017, Q-018 | answered | scope, users, tours, countries, money, accounts, outcome, guardrail, features |
-| Q-006 | open, blocking at Gate 2 | who may list (agents, caretakers) |
-| Q-014 | open, blocking at Gate 2 | homes filmed while occupied |
-| Q-008, Q-010, Q-012, Q-013, Q-015 | open, non-blocking | own house hunt, urgency, running budget, AI role, specialist |
+| Q-001 to Q-007, Q-009, Q-011, Q-014, Q-016 to Q-025, Q-028, Q-031 | answered | scope, users, tours, countries, money, accounts, who lists, occupied homes, checking, refunds, fees, Qatar, measurements, data, contract, languages, badge |
+| Q-008, Q-010, Q-012, Q-013, Q-015, Q-026, Q-027, Q-029 | open, non-blocking (Gate 2) | own house hunt, urgency, team and budget, AI role, specialist, reviews, feature details, weak signal |
+| Q-030 | open, non-blocking (Gate 3) | fee amounts |
 
-New questions proposed at Gate 2 (PQ-19 to PQ-29) are in
-`02-requirements.md` under "Proposed questions".
+New questions proposed in this pass (PQ-32 blocking; PQ-33 to PQ-38
+non-blocking, Gate 3) are in `02-requirements.md` under "Proposed questions".
 
 ## Research needs
 For the lead to dispatch to the researcher if komy agrees. Untrusted until

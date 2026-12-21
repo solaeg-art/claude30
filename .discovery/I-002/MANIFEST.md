@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: design-review
-Current-owner: architecture-reviewer
+Status: design-rework
+Current-owner: system-designer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: design draft for DEC-046 (flare), Q-214, Q-215, RISK-228 → next: architecture-reviewer
+Latest-handoff: design-031 CHANGES_REQUESTED: F-085, F-086 → next: system-designer
 
 ## Profile
 Profile: sensitive
@@ -1062,3 +1062,4 @@ Coverage: handoff v048 sha256:fbaccbc1f3e79deeb39c8e578cba1c765950162bb116c96d0f
 | 2026-12-21T16:18:48Z | options-rework | options-review | human:komy (architect) | DEC-046 proposed (supersedes DEC-035); SRC-067 |
 | 2026-12-21T16:20:06Z | options-review | designing | system-designer | DEC-046 decided by komy (Option A flare), DEC-035 superseded by DEC-046, Q-214 (complexity medium) and Q-215 (sunburst comparison picture) answered |
 | 2026-12-21T16:22:52Z | designing | design-review | architecture-reviewer | design draft for DEC-046 (flare), Q-214, Q-215, RISK-228 |
+| 2026-12-21T16:25:30Z | design-review | design-rework | system-designer | design-031 CHANGES_REQUESTED: F-085, F-086 |

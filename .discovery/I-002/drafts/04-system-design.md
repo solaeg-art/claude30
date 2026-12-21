@@ -1,6 +1,13 @@
 # System design
 
-> Author: system designer. **Gate 4 for the reworked planner**, pass 033
+> Author: system designer. **Gate 4 for the reworked planner**, pass 034
+> (2026-12-21): carries approved requirements v041 (komy's answers Q-216
+> (A) to Q-222 and FR-025's failed-request assumption) into pass 033's
+> F-085 and F-086 fixes, changing only the alerts row, the "Picture pot"
+> rules, two picture rows of the failure table, the most-cost sentence of
+> "Capacity", the SPIKE-012 row, "Questions for komy", "Review design-031
+> findings", the readiness text, ADR-022 (4) and its consequences, and in
+> `05` RISK-217, RISK-228 and VER-216. Pass 033
 > (2026-12-21): the rework of pass 032 after review design-031 (F-085,
 > F-086), changing only the alerts row of "Integrations and public
 > contracts", the "Picture pot" rules in "Money rules", two picture rows of
@@ -530,7 +537,7 @@ imports no group-buying, farmer, party, order, SMS-content or rights module.
 | Fixed tables and records (DEC-037) | CSV table files, each with name and version; beside each version a source record (per value: source id, confidence, full page or excerpt, seller or not, month last checked; feed bag size; for density, warmth and air the sources set aside and komy's reason where a seller or excerpt is the only source) and komy's dated approval naming the version's fingerprint; later checker re-checks added to the same record (ADR-003) | product-owner approves; building team files | Every change is a new version and a new approval |
 | Status record (DEC-038) | A code-held record: company, RISK-017 acceptance reference, lawyer's written view reference, komy's rule (1 month after the start), and the three step references with the lawyer's finding; the launch time and first real sending time, copied in by the first release after each happens; the start is the earliest launch time held in the record or either database (ADR-021 (2)) | data-owner records through the planning team | A change is a release; the launch time is written by production itself and can never move later |
 | Wording list (Q-070) | Every fixed farmer-facing line other than the translator and lawyer texts: FR-009 lines, busy and pause messages, loss and setup lines, top line and the two "not enough" lines, restock, dip and payback templates with named slots, labels, the illustration-only and failed-picture lines, the borrowed-from-layers line, the no-figure line and the old-range flag; the shared pause message and the late-confirmer message (no end date, ADR-023 (6)); the drawing's label for a house part with no source, `drawing.part_not_to_scale` (Q-192, ADR-011 (3a)); the drawing's texture line `drawing.textures_material_only` and symbol line `drawing.symbol_not_to_scale` (pass 021, ADR-011 (8b), (8f)); the feeders, drinkers and bird names per type for the picture request (ADR-022 (2)); the band line `picture.band_not_your_size` (Q-193 Ruling B, ADR-022 (6) (B3)); fingerprint with komy's approval (ADR-023) | product-owner approves | Changed entry, new fingerprint, new approval; the build's pinned fixture lines (VER-214) stop an entry that would change a rule |
-| Alerts | `alerts.send(kind, message)`, counts only: (a), (b), (c), harm pause, resume refused or unfinished, rate unset, front-door address missing, job heartbeat, picture loop stalled, picture lasting refusal, picture model version changed, picture cost above most-cost, picture usage missing (ADR-022 (4)), table approval missing, case-order failure, status deadline in 7 days and stop in force, launch time not yet in the status record (daily) | Building team; komy receives | Existing function |
+| Alerts | `alerts.send(kind, message)`, counts only: (a), (b), (c), harm pause, resume refused or unfinished, rate unset, front-door address missing, job heartbeat, picture loop stalled, picture lasting refusal, picture model version changed, picture cost above most-cost, picture usage missing (ADR-022 (4)), picture budget passed (Q-216), table approval missing, case-order failure, status deadline in 7 days and stop in force, launch time not yet in the status record (daily) | Building team; komy receives | Existing function |
 | Visitor address | Rightmost `X-Forwarded-For` from the trusted front door only (ADR-013) | Building team | Re-checked on the production front door (SPIKE-006) |
 | Money settings | Claude model, prices and step limits; picture model alias and the version SPIKE-012 recorded, `complexity`, size, quality and per-picture price (the 7-day release is a requirement rule in code, not a setting); fingerprint recorded in the platform database; a change runs the re-sizing step (flow 17) | Building team; sponsor | A change is a release with the step |
 
@@ -768,41 +775,50 @@ its hold is taken. Rules:
   most-cost in the money settings is SPIKE-012's highest per-picture cost
   measured by `usage` over its flare runs (sunburst comparison left out),
   plus 10 per cent, at the higher Standard price, rounded up to the next
-  tenth of a US cent; the 10 per cent is a designer's margin (at
-  gpt-image-2's 1,372 tokens it gives about USD 0.046, KES 6.0, three
-  pictures KES 18) that komy may change by a money-settings change. Before
-  SPIKE-012 the setting holds USD 0.043 ("Capacity"), used only by test
-  copies and the stand-in; the release that makes the first real sending
-  (ADR-021 (4), *allowed*) carries SPIKE-012's value. Wherever this design
-  or ADR-020 says a picture's most-cost for admission, hold, "no answer"
-  or a stopped attempt, it means the **effective most-cost**: the
-  money-settings most-cost, or the highest real cost settled from `usage`
-  since the last money-settings change if that is higher, at the current
-  rate. So after one heavier picture every later admission uses the
-  heavier figure, and a picture that no longer fits is turned away as
-  "did not fit" rather than overspent.
+  tenth of a US cent (FR-025's 10 per cent; at gpt-image-2's 1,372 tokens
+  it gives about USD 0.046, KES 6.0, three pictures KES 18). This
+  most-cost is FR-025's **picture hold**: one fixed amount per picture,
+  which komy confirms himself after SPIKE-012 (Q-219), and with it he
+  confirms the KES 20 per-plan limit again, raised if needed so that 3
+  holds always fit (Q-220); a raised limit is a money-settings change, and
+  "KES 20" in these rules means the limit komy confirmed. Before SPIKE-012
+  the setting holds USD 0.043 ("Capacity"), used only by test copies and
+  the stand-in; the release that makes the first real sending (ADR-021
+  (4), *allowed*) carries the hold and limit komy confirmed. Wherever this
+  design or ADR-020 says a picture's most-cost for admission, hold, "no
+  answer" or a stopped attempt, it means this hold at the current rate; it
+  changes only by a money-settings change komy confirms, never by itself
+  after a heavier picture (pass 034 replaces pass 033's "effective
+  most-cost").
 - **Cost above the hold (pass 033).** Settle always records the real cost
   from `usage`. When it is above the hold, the excess is taken from the
   plan's set-aside rest, then from free room (budget less recorded less
   every open picture amount); when neither covers it, the rest is an
-  overrun and recorded plus open amounts pass the budget by it. A real
+  overrun and recorded plus open amounts pass the budget by it; each such
+  pass is recorded on the month row (amount and time) and alerts komy
+  "picture budget passed" (FR-025, Q-216). A real
   cost above the money-settings most-cost alerts komy "picture cost above
   most-cost" (ADR-022 (4)) whatever the `model` value, and komy decides on
   a SPIKE-012 rerun as for a model change. An overrun can come only from
   pictures already running (at most 3 calls at once) when free room ran
   out; OpenAI's project usage limit stays the last stop (Backstop below).
-- **Over the budget, safe side (pass 033, until komy answers Q-216).**
-  While recorded plus open picture amounts pass the budget, no picture
-  request starts at all: a confirmed plan's first pictures, retries and a
-  remade step 2's pictures are each failed "did not fit" at admission with
-  no request, the plan's set-aside rest is kept (the retry check does not
-  release it for this reason), and new plans get the shared pause
-  message as FR-025's step 1 check already gives; once releases or the
-  month change bring recorded plus open amounts back within the budget,
-  the next counted visit retries the missing pictures. This departs from
-  FR-025's "made even while new plans are paused" only in a state FR-025
-  assumes cannot happen; how much overrun, if any, the sponsor tolerates
-  is Q-216 (DEC-041), and the rule changes with the answer.
+- **Over the budget: stop all (komy's answer Q-216 (A), Q-217 (A); FR-025,
+  FR-023).** While recorded plus open picture amounts pass the budget, no
+  picture request starts at all: a confirmed plan's first pictures and
+  retries are each failed "over budget" at admission with no request and
+  the plan's set-aside rest kept for them; a remade step 2 with changed
+  house details is handled as with no room (old pictures removed, the
+  fixed line); new plans get the shared pause message as FR-025's step 1
+  check already gives. The farmer's step 2 shows at once with the exact
+  drawing and the "could not be made now" line. Once releases or the month
+  change bring recorded plus open amounts back within the budget, the
+  picture loop's minute check marks every "over budget" picture of a plan
+  that still holds a rest wanted and makes it in the background, with no
+  visit (Q-217, "automatically"), each through the admission check again;
+  an automatic attempt that fails leaves a failed picture retried at
+  counted visits, and a plan whose rest was released under the one rule
+  below gets no automatic attempt and waits for a counted visit when free
+  room covers a hold (FR-025's analyst readings).
 - **New step 1 (same transaction as the Claude check).** If the gate
   (ADR-021 (4)) says *no key*, *not yet allowed* or *stopped*, no picture
   check is made and nothing is set aside; the plan is marked "no pictures"
@@ -816,18 +832,30 @@ its hold is taken. Rules:
   actual cost and returns the rest of the hold to the set-aside if it is
   still open. If the rate or price rose so far that a picture no longer
   fits, it is not requested and is marked failed "did not fit" at once
-  (RISK-217); a picture admission refused by the gate or a harm pause is
+  (RISK-217), under the one rule below; a picture admission refused by the gate or a harm pause is
   marked failed "stopped" or "paused" at once (ADR-020 (3), design-011
   F-064).
+- **One rule when the rest falls short (komy's answer Q-222; FR-025,
+  FR-023).** Whenever a picture is to be made or retried and the plan's
+  set-aside rest cannot cover its hold, for any reason (a heavier
+  picture, a charged failure, a remade step 2's spending, a rate rise),
+  the rest is released to the month at once, the picture is failed "did
+  not fit" with no request, and it is retried at the counted visits
+  FR-023 allows, with its hold taken from the free room only when the
+  free room covers a hold. A hold is taken from the rest first, then from
+  free room; at settle what is left of it goes back where it came from,
+  the plan's part first. Unused picture money always ends in the month.
 - **Remade step 2 with changed house details.** Each picture request starts
   only if its most-cost fits in the set-aside's rest plus the free room
   (budget less recorded less every open picture amount); otherwise no
-  request and the remade step 2 shows no pictures.
+  request and the remade step 2 shows no pictures; a failed new picture
+  of it is retried under the one rule above (Q-221, Q-222).
 - **Release.** What is left is released when step 2 is shown with all its
   pictures, when the plan is deleted, at once for a step 1 start that
-  shows nothing, or at the plan's release time if not kept (above). A step
-  2 shown with a missing picture keeps the rest for the retry. Set-asides
-  carry into the next month (FR-025).
+  shows nothing, at once under the one rule above, or at the plan's
+  release time if not kept (above). A step 2 shown with a missing picture
+  otherwise keeps the rest for the retry. Set-asides carry into the next
+  month (FR-025).
 - **Late confirmation, judged once.** As above: a late confirmer with no
   picture room, or confirming while the gate is not *allowed* (production)
   or *stand-in* (off it), never gets AI pictures for that plan, at a later
@@ -835,7 +863,11 @@ its hold is taken. Rules:
   "use the measured drawing" line.
 - **Unknown cost.** A request with no answer records its most-cost (safe
   side); an error answer from OpenAI with no picture records nothing (no
-  picture is billed), and its hold is released. An answer that carries a
+  picture is billed), and its hold is released, unless its `usage` shows
+  a charge, which is recorded as its real cost and settled like any
+  picture (FR-025's assumption that a failed request is charged only what
+  OpenAI bills; SPIKE-012 records whether failed or refused requests are
+  billed). An answer that carries a
   picture but no readable `usage` (pass 033) is stored and shown, its hold
   is recorded as its cost marked estimated (shown as a count on komy's
   page), and komy is alerted "picture usage missing"; such a cost may be
@@ -1187,9 +1219,9 @@ details.
 | Picture request | Content refusal | Picture failed; counted separately; no alert unless more than 1 in 4 pictures in a day |
 | Picture request | Bytes not an image of the requested format, or over 2 MB | Picture discarded; counted not made; cost recorded as billed |
 | Picture request | Plan deleted or attempt cleared while it runs | Settle records the cost; the picture is never stored |
-| Picture answer | Real cost by `usage` above the hold, or a picture with no readable `usage` (pass 033) | Real cost recorded, excess from the set-aside rest then free room, any remainder an overrun; alert "picture cost above most-cost" when above the money-settings most-cost; with no `usage`, picture stored, hold recorded as an estimated cost, alert "picture usage missing" at once, then at most once in 6 hours ("Money rules") |
+| Picture answer | Real cost by `usage` above the hold, or a picture with no readable `usage` (pass 033) | Real cost recorded, excess from the set-aside rest then free room, any remainder an overrun recorded with an alert "picture budget passed" (Q-216); alert "picture cost above most-cost" when above the money-settings most-cost; with no `usage`, picture stored, hold recorded as an estimated cost, alert "picture usage missing" at once, then at most once in 6 hours ("Money rules") |
 | Picture loop | Thread dies | The job-list entry restarts it within a minute; stopped picture attempts cleared after 5 minutes |
-| Picture admission | Gate not *allowed* or *stand-in*, harm pause open, effective most-cost not fitting the set-aside's rest, or recorded plus open picture amounts over the budget (pass 033) | Picture failed at once with its reason ("stopped", "paused", "did not fit"); no hold, nothing recorded; a waiting Confirm request lays out its page at once with the fixed line; "stopped" retried at a counted visit only once the gate allows, "paused" only after the resume (design-011 F-064) |
+| Picture admission | Gate not *allowed* or *stand-in*, harm pause open, the picture hold not fitting the set-aside's rest, or recorded plus open picture amounts over the budget (pass 034) | Picture failed at once with its reason ("stopped", "paused", "did not fit", "over budget"); no hold, nothing recorded; a waiting Confirm request lays out its page at once with the fixed line; "stopped" retried at a counted visit only once the gate allows, "paused" only after the resume (design-011 F-064); "did not fit" releases the rest and is retried from free room under the one rule (Q-222); "over budget" made automatically once back within the budget (Q-217) ("Money rules") |
 | Picture loop | Loop thread hangs (alive, no heartbeat) | The loop thread never makes or waits on a call, so a slow call never stops its heartbeat (design-011 F-067). A hung thread cannot be restarted or killed: after 2 minutes without a heartbeat the job entry starts a replacement loop generation, and the hung loop exits if it wakes; call threads it started run on, and a picture returned within 5 minutes of its start is stored and settled as usual; an attempt still running at 5 minutes is stopped (failed, hold at most-cost, a later return never stored or paid twice) and its call lease expires with it; if no heartbeat comes for 10 minutes, alert "picture loop stalled" and komy restarts the worker, same day (RISK-213), which frees every lease of the earlier start |
 | Picture call leases | A hung call or killed worker keeps a slot | Leases expire after 5 minutes with the stopped-attempt rule and are freed on worker start |
 | Confirm | "Wanted" write lost after the admission committed | Plan has a picture set-aside and no picture rows: the loop's minute check and the next counted visit mark its 3 pictures wanted |
@@ -1297,11 +1329,13 @@ baseline (A-002). Upper bound from FR-018: 60 new step 1 plans a day, about
   most about 1,650 picture output tokens; above that the sponsor looks
   again at the per-plan limit and the KES 10,000 budget (DEC-041), or
   quality, size or `complexity` is lowered. SPIKE-012's measured tokens
-  replace these figures: the most-cost becomes its highest measured cost
-  plus 10 per cent, a ceiling for admission only, since no request field
-  caps a picture's tokens ("Money rules", pass 033); with that margin
-  three pictures fit KES 20 at KES 130 a dollar while the highest
-  measured picture uses at most about 1,500 picture output tokens. At the target, about KES 340 a month.
+  replace these figures: the most-cost becomes the picture hold, its
+  highest measured cost plus 10 per cent, a ceiling for admission only,
+  since no request field caps a picture's tokens, which komy confirms with
+  the per-plan limit, raised if needed so 3 holds fit (Q-219, Q-220;
+  "Money rules", pass 034); with that margin three pictures fit KES 20 at
+  KES 130 a dollar while the highest measured picture uses at most about
+  1,500 picture output tokens. At the target, about KES 340 a month.
 - **Picture pot (design-010 F-056, design-011 F-063, requirements v026).**
   KES 10,000 / KES 20 = 500 open picture set-asides (DEC-041 Option C).
   Plans confirmed with all pictures release their rest at once; a plan not
@@ -1604,7 +1638,7 @@ conversion re-approved as a new version.
 | --- | --- | --- | --- | --- |
 | SPIKE-010 | Can the planner draw a labelled 3D-style house view in SVG from overall sizes, under 300 KB, with no overlapping labels at 360 pixels, for the smallest and largest house, and does komy find it appealing enough? Note for the slicer (pass 019): the no-overlap and size proof uses the full set of seven size labels (eave, ridge and dwarf-wall heights, door width and height, footbath length and width) on the smallest house, and one view with a dashed not-to-scale part (ADR-011 (3a)). (2 days) | Before slice 3 | ADR-011 | Simplify the view (fewer labels, a callout list); if komy still finds it not good enough, back to DEC-024 |
 | SPIKE-011 | Does a step 2 reply in the slot layout finish within 90 seconds in 95 of 100 made-up runs, and what does it cost at most? It also times step 1, its step 1 runs including submits cut to the birds that fit (NFR-002, Q-182). (1 day, real Claude, made-up inputs, spike key) | Before slice 2's money settings are fixed; needs komy's Anthropic organization | ADR-006, ADR-007, "Capacity" | Split step 2's explanations into two requests within the same budget, or raise the timeout with SPIKE-004's limits; most-costs change |
-| SPIKE-012 | With 5 made-up fixtures (each type, a mix, a large flock), in English and Swahili: does gpt-image-2.6-flare at medium quality and `complexity` medium (DEC-046, Q-214) return a compressed picture at most 300 KB, are Swahili labels spelled right in at least 4 of 5, how long does each take, how many image output tokens and how much cost does each picture use by its `usage` field, against the about 1,650-token line (RISK-217), and which `model` value does every answer return (recorded as the measured version, ADR-022 (4), RISK-228)? Its highest measured flare cost plus 10 per cent becomes the money-settings most-cost ("Money rules", pass 033). (1 day, under USD 3; the USD 2.60 stop counts real `usage`) | Before slice 4 | ADR-020, ADR-022, Q-167, "Capacity" | Over 300 KB: lower size or compression, or a pinned image library to recompress under a packet that names it; Swahili labels misspelled in more than 1 picture in 5: English labels (Q-167); over about 1,650 image output tokens a picture: back to the sponsor for the per-plan limit and budget (DEC-041), or lower quality, size or `complexity` by a money-settings change |
+| SPIKE-012 | With 5 made-up fixtures (each type, a mix, a large flock), in English and Swahili: does gpt-image-2.6-flare at medium quality and `complexity` medium (DEC-046, Q-214) return a compressed picture at most 300 KB, are Swahili labels spelled right in at least 4 of 5, how long does each take, how many image output tokens and how much cost does each picture use by its `usage` field, against the about 1,650-token line (RISK-217), and which `model` value does every answer return (recorded as the measured version, ADR-022 (4), RISK-228)? Its highest measured flare cost plus 10 per cent becomes the money-settings most-cost, the picture hold komy confirms with the per-plan limit (Q-219, Q-220; "Money rules", pass 034); it also records whether its failed or refused requests are billed, by their `usage` and OpenAI's usage page (FR-025's assumption). (1 day, under USD 3; the USD 2.60 stop counts real `usage`) | Before slice 4 | ADR-020, ADR-022, Q-167, "Capacity" | Over 300 KB: lower size or compression, or a pinned image library to recompress under a packet that names it; Swahili labels misspelled in more than 1 picture in 5: English labels (Q-167); over about 1,650 image output tokens a picture: back to the sponsor for the per-plan limit and budget (DEC-041), or lower quality, size or `complexity` by a money-settings change |
 | SPIKE-012, sunburst comparison (Q-215, pass 032) | Beside the first flare picture, one gpt-image-2.6-sunburst picture from the same fixture and the same request, only the model differing: does it differ from the flare picture in labels, Ruling B (numbers, sizes, post or rafter rows), size, time or tokens and cost by `usage`? About USD 0.05, inside the USD 3 limit and the USD 2.60 stop; reported to komy separately and never counted in flare's measures | Before slice 4, in the same run | DEC-046 (comparison only) | Not a pass or fail: it informs komy; moving to sunburst needs komy's decision as architect, then a money-settings change and a SPIKE-012 rerun on sunburst |
 | SPIKE-012, added in pass 021 | Run with the pass-021 instructions (feeders, drinkers, birds, photo-like, wooden frame; ADR-022 (2)) and the Ruling B request (no sizes; no numbers, no regular post or rafter row; ADR-022 (6)): is each picture still at most 300 KB and how long does it take; in what share of pictures do a number, a size or a regular row of posts or rafters appear? Reported to the risk-owner | Before slice 4, at SLICE-012's start | ADR-022, ADR-020 (5) | Over 300 KB: as above; numbers or bays above the risk-owner's tolerance: back to the risk-owner (RISK-227) |
 | SPIKE-013 (first sample and re-sample done 2026-12-14) | First sample of the restyled exact drawing: about 14 KB a house view, shown to komy, "not appealing enough" (DEC-044); faces hidden by the `.ol{fill:none}` stylesheet rule. Re-sample, bigger and bolder with face fills visible, under a stand-in picture placed as ADR-020 (5) (`docs/previews/spike-013/5-page-sample-english.png`, `6-page-sample-swahili.png`; layers house view about 14.8 KB English, 15.3 KB Swahili): shown to komy, "Looks right" (2026-12-14), so the look condition of ADR-011 (6) is passed. Still to show: the measured conditions of ADR-011 (6) (each drawing at most 300 KB and no label overlap at 360 pixels on the full fixture set, the grey printout, checks (7) (viii) to (xiv)) | Look: passed. Measured conditions: before design approval | ADR-011 (6), (8) | Back to Gate 3 (for example illustrator artwork on the exact geometry) |
@@ -1654,6 +1688,16 @@ ADRs:
 - Back-office labels; farmer-facing words come from the wording list.
 
 ## Questions for komy
+**Pass 034.** No new question. Q-216 below is answered: komy chose (A)
+"Stop all pictures" (user-turn:2026-12-21/Change my answer), and
+requirements v041 carries it with his answers Q-217 (A) (pictures made
+automatically once room returns), Q-218 and Q-221 (generalised by Q-222,
+one rule for a short rest), Q-219 (komy confirms the picture hold after
+SPIKE-012) and Q-220 (a) (he re-confirms KES 20 with it, raised if needed
+so 3 holds fit); "Money rules" applies them. The pass-033 text below is
+kept for the record; its "holds back the higher figure" no longer
+applies, since the hold is fixed by komy (Q-219).
+
 **Pass 033.** One new question, raised by design-031 F-085; the design
 keeps the safe-side rule in "Money rules" until it is answered:
 
@@ -2039,10 +2083,10 @@ it is resolved in pass 020. No finding is disputed.
 | Observations | 04 header reworded so the pass-018 line reads as history; a materials figure needing a no-source part shows the no-figure line, with a slicer note for a joint fixture; Q-191 and Q-192 cited with their receipts | 04 header; ADR-003 (9); ADR-011 Context |
 
 ## Review design-031 findings
-| Finding | Resolution (pass 033) |
+| Finding | Resolution (pass 033; pass 034 carries requirements v041) |
 | --- | --- |
-| F-085 (medium) most-cost no longer a ceiling; no rule for a cost above the hold | "Money rules", "Picture pot": (1) the money-settings most-cost is SPIKE-012's highest measured flare cost plus a 10 per cent designer's margin, with USD 0.043 before SPIKE-012 for test copies only, and the first real sending carries SPIKE-012's value; admissions and holds use the effective most-cost (the setting, or the highest real cost settled since the last money-settings change); (2) settle records the real cost from `usage`, takes any excess from the set-aside rest, then free room, and any remainder is an overrun; while recorded plus open amounts pass the budget no picture starts (safe side until komy answers Q-216); (3) an answer with a picture but no `usage` is stored, settled at its hold as an estimate and alerted "picture usage missing"; no `model` is recorded as "none" and alerts as a model change; (4) a real cost above the money-settings most-cost alerts "picture cost above most-cost" whatever the `model` value, with the same SPIKE-012 decision. ADR-022 (4) and its consequences, the alerts row, two failure-table rows, "Capacity", the SPIKE-012 row, RISK-217 and RISK-228 restated to match. Not decided by the design: how much overrun the sponsor tolerates (Q-216, DEC-041). Requirements note for the lead: FR-025's rationale and acceptance check ("never passes the budget") cannot be guaranteed when no field caps a picture's cost; the safe-side rule departs from FR-025's "made even while new plans are paused" only in the overrun state; a reopen of FR-025 and VER-037 to state the overrun rule is likely needed once Q-216 is answered, and is the lead's to route. |
-| F-086 (low) no verification for the pass-032 connector rules and RISK-228 | VER-216 (a gate-4 design VER) gains (8) for `complexity` at the money-settings value, no `safety_identifier` or `user` field, `model` and `usage` recorded with nothing added, settle from `usage`, the first-answer comparison with SPIKE-012's version and the once-only "picture model version changed" alert (also for a missing `model`), and (9) for F-085's rules (cost above the hold, the raised effective most-cost, the over-budget stop and recovery, missing `usage`, reset on a money-settings change); VER-216 now links RISK-228, and RISK-228 names (8) and (9); the stand-in returns settable made-up `model` and `usage` (ADR-022 (3)). No requirements VER change is needed for F-086 itself. |
+| F-085 (medium) most-cost no longer a ceiling; no rule for a cost above the hold | "Money rules", "Picture pot": (1) the money-settings most-cost is FR-025's picture hold, SPIKE-012's highest measured flare cost plus 10 per cent, confirmed by komy after SPIKE-012 together with the KES 20 per-plan limit, raised if needed so 3 holds fit (Q-219, Q-220); USD 0.043 before SPIKE-012 for test copies only; the first real sending carries komy's confirmed values; the hold changes only by a money-settings change (pass 034 drops pass 033's "effective most-cost", which FR-025's one fixed hold does not allow); (2) settle records the real cost from `usage`, takes any excess from the set-aside rest, then free room, and any remainder passes the budget, recorded and alerted "picture budget passed"; while recorded plus open amounts pass the budget no picture starts, and blocked pictures of plans holding a rest are made automatically once back within the budget or at the month change (Q-216 (A), Q-217 (A)); whenever the rest cannot cover a hold, for any reason, it is released and the picture retried from free room at counted visits (Q-222); a failed request's billed charge is settled like any picture, SPIKE-012 recording whether failures are billed (FR-025's assumption); (3) an answer with a picture but no `usage` is stored, settled at its hold as an estimate and alerted "picture usage missing"; no `model` is recorded as "none" and alerts as a model change; (4) a real cost above the money-settings most-cost alerts "picture cost above most-cost" whatever the `model` value, with the same SPIKE-012 decision. ADR-022 (4) and its consequences, the alerts row, two failure-table rows, "Capacity", the SPIKE-012 row, RISK-217, RISK-228 and VER-216 (9) restated to match. The overrun rule and FR-025's wording were settled by komy's answers in requirements v041; no requirements note remains. |
+| F-086 (low) no verification for the pass-032 connector rules and RISK-228 | VER-216 (a gate-4 design VER) gains (8) for `complexity` at the money-settings value, no `safety_identifier` or `user` field, `model` and `usage` recorded with nothing added, settle from `usage`, the first-answer comparison with SPIKE-012's version and the once-only "picture model version changed" alert (also for a missing `model`), and (9) for F-085's rules as carried to v041 in pass 034 (cost above the hold, the fixed hold, the recorded and alerted pass, the over-budget stop and automatic recovery, the one rule for a short rest, a charged failure, missing `usage`); VER-216 now links RISK-228, and RISK-228 names (8) and (9); the stand-in returns settable made-up `model` and `usage` (ADR-022 (3)). No requirements VER change is needed for F-086 itself. |
 
 ## Review design-029 findings
 Each finding of review design-029 (on design v030), by number, with where
@@ -2340,5 +2384,11 @@ on the new RISK-228 (Residual: yes). Pass 033 resolves design-031 F-085
 and F-086 ("Review design-031 findings"); before design approval komy,
 as sponsor, answers the blocking Q-216, and, as risk-owner, decides on
 RISK-217 and RISK-228 in their pass-033 wording; the lead routes the
-possible FR-025 and VER-037 reopen. Ready to freeze for architecture review once
+possible FR-025 and VER-037 reopen. Pass 034 carries approved
+requirements v041 (Q-216 (A) to Q-222, FR-025's failed-request
+assumption); Q-216 is answered and the reopen is done. Before design
+approval komy, as risk-owner, decides on RISK-217 and RISK-228 in their
+pass-034 wording; komy confirms the picture hold and the per-plan limit
+after SPIKE-012 (Q-219, Q-220), before the first real sending. Ready to
+freeze for architecture review once
 the lead's structural check passes.

@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: design-rework
-Current-owner: system-designer
+Status: design-review
+Current-owner: architecture-reviewer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: gate 4 reopened by komy: Requirements v041 approved (Q-216 to Q-222); no gate-3 decision changed (designer assessment: DEC-041 and DEC-046 stand), so the design is reopened directly to carry v041 and review design-031 F-085, F-086 into the draft; invalidated: design/v031 delivery/v017 handoff/v048 → next: system-designer
+Latest-handoff: design carries requirements v041 (Q-216 to Q-222); design-031 F-085, F-086 addressed → next: architecture-reviewer
 
 ## Profile
 Profile: sensitive
@@ -198,6 +198,7 @@ Current-handoff: v048
 | requirements/v039 | requirements | v039 | sha256:dd12d15cb8541f2e93cbc38c5ccd65e325c9076d9fca2cc3b54f37549d7e60e3 | withdrawn |
 | requirements/v040 | requirements | v040 | sha256:46894d45b90378e63dfbec3a7b7e8f3862d8fabe959e31e21b179e199f0af738 | withdrawn |
 | requirements/v041 | requirements | v041 | sha256:4119337e62644ed68bbf6437a966c22ec7a245d32afb5422f15408232780dafe | approved |
+| design/v033 | design | v033 | sha256:5643d9e15edc3d0ea3137ded45f6dd153414af53fa04934339bda43164f2efac | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -1092,3 +1093,4 @@ Coverage: requirements v041 sha256:4119337e62644ed68bbf6437a966c22ec7a245d32afb5
 | 2026-12-21T16:59:02Z | requirements-review | requirements-approval | human:komy (product-owner) | requirements-039 PASS (F-119 low, non-blocking) |
 | 2026-12-21T16:59:26Z | requirements-approval | requirements-approved | system-designer | requirements v041 approved by komy (product-owner) against sha256:4119337e62644ed68bbf6437a966c22ec7a245d32afb5422f15408232780dafe |
 | 2026-12-21T17:00:35Z | requirements-approved | design-rework | system-designer | gate 4 reopened by komy: Requirements v041 approved (Q-216 to Q-222); no gate-3 decision changed (designer assessment: DEC-041 and DEC-046 stand), so the design is reopened directly to carry v041 and review design-031 F-085, F-086 into the draft; invalidated: design/v031 delivery/v017 handoff/v048 |
+| 2026-12-21T17:04:26Z | design-rework | design-review | architecture-reviewer | design carries requirements v041 (Q-216 to Q-222); design-031 F-085, F-086 addressed |

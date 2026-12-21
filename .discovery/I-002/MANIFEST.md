@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: readiness-review
-Current-owner: independent-challenger
+Status: ready-with-accepted-risks
+Current-owner: lead
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: readiness-043 F-134, F-135 addressed; third pass agreed by komy (user-turn:2026-12-21/Yes, carry on) → next: independent-challenger
+Latest-handoff: handoff v051 approved by komy (product-owner,risk-owner) against sha256:063d2fc0d941086006637a02358861a32e3fce37378b92ebc0c81a490d450aa5 → next: lead
 
 ## Profile
 Profile: sensitive
@@ -56,7 +56,7 @@ Agent-toolkit-commit: 2db06e7f2ed25721f86de3aa95561f166d9c67c8
 Current-requirements: v041
 Current-design: v036
 Current-delivery: v018
-Current-handoff: v048
+Current-handoff: v051
 
 | Key | Type | Version | Hash | State |
 | --- | --- | --- | --- | --- |
@@ -205,7 +205,7 @@ Current-handoff: v048
 | delivery/v018 | delivery | v018 | sha256:ab68cd1bf91dba799277e5462a53925b5471f6b1e93a373ef7f60b393f173e54 | approved |
 | handoff/v049 | handoff | v049 | sha256:0898f922ccacd342d60134954769c76a8fa8641dbfad38a0f69fe010de274774 | withdrawn |
 | handoff/v050 | handoff | v050 | sha256:e145bffe403db33dc05d4086ef81bd29187ad8ab5f24e4bfa7ef19e6c71b8117 | withdrawn |
-| handoff/v051 | handoff | v051 | sha256:063d2fc0d941086006637a02358861a32e3fce37378b92ebc0c81a490d450aa5 | candidate |
+| handoff/v051 | handoff | v051 | sha256:063d2fc0d941086006637a02358861a32e3fce37378b92ebc0c81a490d450aa5 | approved |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -282,6 +282,7 @@ Current-handoff: v048
 | design/v036 | sha256:3f59b8495b28ead50af50093644ee3bef0bd5dd7fba05301056cde6fc5be9838 | komy | architect,data-owner | 2026-12-21T17:19:28Z | Approve v036 (Recommended) | user-turn:2026-12-21/Approve v036 (Recommended) | architect: pictures from gpt-image-2.6-flare (alias) with complexity medium, version and cost recorded with alerts, the new picture-money rules and the KES hold become fixed; switching to sunburst stays a settings change plus a SPIKE-012 rerun; delivery v017 and handoff v048 must be redone. data-owner: data handling unchanged (OpenAI only, no per-farmer id, allowed fields only); a later change to the request fields reopens the design. |
 | design/v036 | sha256:3f59b8495b28ead50af50093644ee3bef0bd5dd7fba05301056cde6fc5be9838 | komy | risk-owner | 2026-12-21T17:19:44Z | Approve (Recommended) | user-turn:2026-12-21/Risk approval Approve (Recommended) | risk-owner: the design's residual risks are fixed as accepted (including RISK-217 and RISK-228 in their v036 wording); a later design change that alters a risk needs a new acceptance; delivery and handoff are redone next. |
 | delivery/v018 | sha256:ab68cd1bf91dba799277e5462a53925b5471f6b1e93a373ef7f60b393f173e54 | komy | product-owner,delivery-rep | 2026-12-21T17:24:36Z | Approve v018 (Recommended) | user-turn:2026-12-21/Approve v018 (Recommended) | product-owner: SLICE-012 stays Now with TASK-032 in its hosted sitting; SPIKE-012 runs on flare plus one sunburst picture and komy confirms the hold and KES 20 in sitting A; reordering later redoes the map. delivery-rep: feasibility confirmed, not estimates; the execution team owns estimates; a later change invalidates the packet. |
+| handoff/v051 | sha256:063d2fc0d941086006637a02358861a32e3fce37378b92ebc0c81a490d450aa5 | komy | product-owner,risk-owner | 2026-12-21T17:38:56Z | Authorise v051 (Recommended) | user-turn:2026-12-21/Authorise v051 (Recommended) | product-owner: the SLICE-012 packet becomes the execution contract; TASK-047 runs first on flare plus one sunburst picture under USD 2.60, then komy's K3, K4 and K9 answers, key removal, then building; a change needs a new readiness round. risk-owner: the residual risks named in readiness-044 stay as accepted; any new risk found in execution comes back to komy. |
 
 ## Questions
 | ID | Class | Gate | Question | Answer-owner | Resolution-owner | Due | State | Answer | Receipt |
@@ -621,7 +622,7 @@ Current-handoff: v048
 | RISK-228 | risk-owner | accepted | komy | Accept (Recommended): RISK-228 as written in design v036 | user-turn:2026-12-21/RISK-228 Accept (Recommended) | sha256:134082983664235ce6e3beac2ff61df5255c9ddd5646cbe977aabd151054c6c7 |
 
 ## Coverage
-Coverage: delivery v018 sha256:ab68cd1bf91dba799277e5462a53925b5471f6b1e93a373ef7f60b393f173e54: stage=delivery nodes=223 outcomes=1 requirements=100 verified=100 sliced=100 tasks=0
+Coverage: handoff v051 sha256:063d2fc0d941086006637a02358861a32e3fce37378b92ebc0c81a490d450aa5: stage=handoff nodes=232 outcomes=1 requirements=100 verified=100 sliced=100 tasks=9
 
 ## Invalidations
 | When | From-gate | Impact | Invalidated | Reason | Human | Receipt |
@@ -1122,3 +1123,5 @@ Coverage: delivery v018 sha256:ab68cd1bf91dba799277e5462a53925b5471f6b1e93a373ef
 | 2026-12-21T17:32:27Z | readiness-rework | readiness-review | independent-challenger | readiness-042 F-127 to F-133 addressed; Q-223 answered |
 | 2026-12-21T17:34:53Z | readiness-review | readiness-rework | delivery-slicer | readiness-043 NOT READY: F-134 (medium), F-135 (low) |
 | 2026-12-21T17:35:33Z | readiness-rework | readiness-review | independent-challenger | readiness-043 F-134, F-135 addressed; third pass agreed by komy (user-turn:2026-12-21/Yes, carry on) |
+| 2026-12-21T17:37:34Z | readiness-review | handoff-approval | human:komy (product-owner) | readiness-044 READY WITH ACCEPTED RISKS (F-136 low) |
+| 2026-12-21T17:38:56Z | handoff-approval | ready-with-accepted-risks | lead | handoff v051 approved by komy (product-owner,risk-owner) against sha256:063d2fc0d941086006637a02358861a32e3fce37378b92ebc0c81a490d450aa5 |

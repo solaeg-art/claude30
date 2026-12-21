@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: requirements-review
-Current-owner: independent-challenger
+Status: requirements-rework
+Current-owner: business-analyst
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: F-108, F-109, F-110 rework; Q-217 to Q-219 answered → next: independent-challenger
+Latest-handoff: requirements-036 CHANGES_REQUESTED: F-111 to F-114 → next: business-analyst
 
 ## Profile
 Profile: sensitive
@@ -1075,3 +1075,4 @@ Coverage: handoff v048 sha256:fbaccbc1f3e79deeb39c8e578cba1c765950162bb116c96d0f
 | 2026-12-21T16:34:03Z | requirements-rework | requirements-review | independent-challenger | NFR-007, FR-025, VER-037 wording fix for Q-216 (A) |
 | 2026-12-21T16:37:28Z | requirements-review | requirements-rework | business-analyst | requirements-035 CHANGES_REQUESTED: F-108, F-109, F-110 |
 | 2026-12-21T16:42:35Z | requirements-rework | requirements-review | independent-challenger | F-108, F-109, F-110 rework; Q-217 to Q-219 answered |
+| 2026-12-21T16:45:43Z | requirements-review | requirements-rework | business-analyst | requirements-036 CHANGES_REQUESTED: F-111 to F-114 |

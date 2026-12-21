@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: readiness-review
-Current-owner: independent-challenger
+Status: readiness-rework
+Current-owner: delivery-slicer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: SLICE-012 packet for requirements v041, design v036, delivery v018 → next: independent-challenger
+Latest-handoff: readiness-042 NOT READY: F-127 (high) to F-133 → next: delivery-slicer
 
 ## Profile
 Profile: sensitive
@@ -34,7 +34,7 @@ Policy-config-digest: sha256:70a1e411db96cd0912988eca4ddba1a4a3ce7e0ae677c6eb0ef
 
 ## Repository
 Execution-repository: https://github.com/solaeg-art/kenya-poultry
-Base-sha: 372a70f66eef6b96bd83329d5cc5c9f56d9e1f0d
+Base-sha: e9ba68db22d30f3dc37f810c0cd66e1b08e8ebfc
 Agent-toolkit-version: v1.0.2
 Agent-toolkit-commit: 2db06e7f2ed25721f86de3aa95561f166d9c67c8
 
@@ -506,6 +506,7 @@ Current-handoff: v048
 | Q-220 | blocking | 2 | PQ-220 (F-112): must each plan's KES 20 picture money always cover 3 picture holds? (a) when komy confirms the hold after SPIKE-012 he also re-confirms the per-plan limit, raised if needed (fewer plans fit the month); (b) whenever the leftover cannot cover a hold, for any reason, release it and retry from the month's free room; (c) the plan gets only as many pictures as whole holds fit in its limit | komy (sponsor) | lead | 2026-12-22 | answered | (a) When komy confirms the per-picture hold after SPIKE-012, komy also re-confirms the KES 20 per-plan limit, raised if needed so 3 holds always fit (fewer plans fit the month) | komy (sponsor); user-turn:2026-12-21/Re-confirm KES 20 (Recommended) |
 | Q-221 | blocking | 2 | Q (F-115): when a remade step 2 page's new picture fails after the plan's leftover picture money was already released, (a) retry it from the month's free room if any; (b) never retry, and the page says plainly that this picture will not be made (no retry promise) | komy (sponsor) | lead | 2026-12-22 | answered | (a) Retry the failed remade-page picture from the month's spare (free) picture money, if any; the 'could not be made now' line stays true | komy (sponsor); user-turn:2026-12-21/Retry from spare (Recommended) |
 | Q-222 | blocking | 2 | Q (F-117, F-118, generalising Q-218 and Q-221): one rule for every case: whenever a picture is to be (re)tried and the plan's leftover picture money cannot cover one hold, for any reason, the leftover is released to the month and the picture is paid from the month's spare (free) picture money if any; whatever is left of a hold after its picture (wherever the hold came from) goes back to the month's spare money once the plan has no picture left to make, else to the plan's set-aside; a failed picture request that OpenAI charges for is charged like any other | komy (sponsor) | lead | 2026-12-22 | answered | Yes, one rule. Text komy saw: whenever a picture needs to be made or retried and the plan's own leftover can't cover it, for any reason, the leftover goes back to the month and the picture is paid from the month's spare picture money, if any. Any unused money always ends up back in the month. Spending still stops at KES 10,000. (The charging of failed requests was not shown to komy and is not part of this answer.) | komy (sponsor); user-turn:2026-12-21/Yes, one rule (Recommended) |
+| Q-223 | blocking | 6 | F-127: komy's spike key is this cloud environment's network secret for api.openai.com, so any session in the environment gets it injected. (a) This environment counts as the closed spike copy: TASK-047 runs first, no building task (TASK-048 to TASK-053) starts until the run is done and komy has removed the network secret and deleted the key; (b) the key moves to a separate closed environment and the secret is removed here before building starts | komy (data-owner) | lead | 2026-12-22 | answered | (a) This environment counts as the closed trial copy; the trial (TASK-047) runs first; no building starts until it is done and komy has removed the key from the cloud settings and deleted it in OpenAI | komy (data-owner); user-turn:2026-12-21/Trial first, then remove (Recommended) |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |
@@ -1115,3 +1116,4 @@ Coverage: delivery v018 sha256:ab68cd1bf91dba799277e5462a53925b5471f6b1e93a373ef
 | 2026-12-21T17:24:26Z | slicing | delivery-approval | human:komy (product-owner) | delivery v018 draft for requirements v041 and design v036; SLICE-012 Now |
 | 2026-12-21T17:24:36Z | delivery-approval | slicing | delivery-slicer | delivery v018 approved by komy (product-owner,delivery-rep) against sha256:ab68cd1bf91dba799277e5462a53925b5471f6b1e93a373ef7f60b393f173e54; draft the Now-slice handoff packet |
 | 2026-12-21T17:28:15Z | slicing | readiness-review | independent-challenger | SLICE-012 packet for requirements v041, design v036, delivery v018 |
+| 2026-12-21T17:30:59Z | readiness-review | readiness-rework | delivery-slicer | readiness-042 NOT READY: F-127 (high) to F-133 |

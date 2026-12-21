@@ -60,6 +60,7 @@ Current-handoff: none
 
 | Key | Type | Version | Hash | State |
 | --- | --- | --- | --- | --- |
+| requirements/v001 | requirements | v001 | sha256:b2fd5d1c34581f7f473e20c8551ec15cb3559b351b5409e47bb8e7416395a875 | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |

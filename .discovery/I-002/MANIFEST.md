@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: readiness-rework
-Current-owner: delivery-slicer
+Status: readiness-review
+Current-owner: independent-challenger
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: readiness-042 NOT READY: F-127 (high) to F-133 → next: delivery-slicer
+Latest-handoff: readiness-042 F-127 to F-133 addressed; Q-223 answered → next: independent-challenger
 
 ## Profile
 Profile: sensitive
@@ -203,7 +203,8 @@ Current-handoff: v048
 | design/v035 | design | v035 | sha256:d94dd79d829349f1b3e739674fe0d66f75345f0f0975e18150a5bcf1e4032038 | withdrawn |
 | design/v036 | design | v036 | sha256:3f59b8495b28ead50af50093644ee3bef0bd5dd7fba05301056cde6fc5be9838 | approved |
 | delivery/v018 | delivery | v018 | sha256:ab68cd1bf91dba799277e5462a53925b5471f6b1e93a373ef7f60b393f173e54 | approved |
-| handoff/v049 | handoff | v049 | sha256:0898f922ccacd342d60134954769c76a8fa8641dbfad38a0f69fe010de274774 | candidate |
+| handoff/v049 | handoff | v049 | sha256:0898f922ccacd342d60134954769c76a8fa8641dbfad38a0f69fe010de274774 | withdrawn |
+| handoff/v050 | handoff | v050 | sha256:e145bffe403db33dc05d4086ef81bd29187ad8ab5f24e4bfa7ef19e6c71b8117 | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -1117,3 +1118,4 @@ Coverage: delivery v018 sha256:ab68cd1bf91dba799277e5462a53925b5471f6b1e93a373ef
 | 2026-12-21T17:24:36Z | delivery-approval | slicing | delivery-slicer | delivery v018 approved by komy (product-owner,delivery-rep) against sha256:ab68cd1bf91dba799277e5462a53925b5471f6b1e93a373ef7f60b393f173e54; draft the Now-slice handoff packet |
 | 2026-12-21T17:28:15Z | slicing | readiness-review | independent-challenger | SLICE-012 packet for requirements v041, design v036, delivery v018 |
 | 2026-12-21T17:30:59Z | readiness-review | readiness-rework | delivery-slicer | readiness-042 NOT READY: F-127 (high) to F-133 |
+| 2026-12-21T17:32:27Z | readiness-rework | readiness-review | independent-challenger | readiness-042 F-127 to F-133 addressed; Q-223 answered |

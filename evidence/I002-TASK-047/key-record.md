@@ -5,6 +5,7 @@ No building task (TASK-048 to TASK-053) starts here before the removal and delet
 
 | Event | When | Who told | Receipt |
 |---|---|---|---|
+| TASK-048 (T-077) | 2026-12-21T18:31:21Z | yes: after removal and deletion (reported before 18:03Z) |
 | Key created in OpenAI project kenya-poultry-spike | before 2026-12-21 (previous session) | komy | handover note 2026-12-21; key never seen by any agent |
 | Saved as this environment's network secret for api.openai.com | before 2026-12-21 about 16:00Z | komy | |
 | Lead's one free GET /v1/models check | 2026-12-21 | lead | |

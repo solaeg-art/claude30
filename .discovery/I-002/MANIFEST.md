@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: design-rework
-Current-owner: system-designer
+Status: requirements-rework
+Current-owner: business-analyst
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: design-031 CHANGES_REQUESTED: F-085, F-086 → next: system-designer
+Latest-handoff: gate 2 reopened by komy: Small wording fix only (review design-031 F-085, Q-216): gpt-image-2.6-flare has no fixed per-picture cost, so pictures already running can pass the KES 10,000 picture budget by their excess over the hold; NFR-007 'never passes' cannot be guaranteed. komy (sponsor) chose to stop all pictures until back under budget (Q-216 A) and accepted that the requirement still needs a small wording fix.; invalidated: requirements/v035 design/v031 delivery/v017 handoff/v048 → next: business-analyst
 
 ## Profile
 Profile: sensitive
@@ -177,7 +177,7 @@ Current-handoff: v048
 | requirements/v032 | requirements | v032 | sha256:7c10b7e0d387173f968317775fa3883548a3cbc0b0a0ebc29af2cbb18b127cd9 | withdrawn |
 | requirements/v033 | requirements | v033 | sha256:084fe0cfd5a241bef1505407fa4f91c4c882047324703a6f5cf61f169ce6210c | withdrawn |
 | requirements/v034 | requirements | v034 | sha256:1bef2ba449c6110d68dfa29e8fb4eb8903e7cdb1380504586670bd03f3faec0f | withdrawn |
-| requirements/v035 | requirements | v035 | sha256:9b298bf9706d7e735ad5d31a3a38c9ebef3176169df96aaea1d02bff123f86b1 | approved |
+| requirements/v035 | requirements | v035 | sha256:9b298bf9706d7e735ad5d31a3a38c9ebef3176169df96aaea1d02bff123f86b1 | invalidated |
 | design/v025 | design | v025 | sha256:c38f5c344f98314d6a59fedac1ea68b1c4e7cec50f8a5d216783ddfac237a7c8 | withdrawn |
 | design/v026 | design | v026 | sha256:c0a927277e32ed34e05c5a4da090af056d77298d3de26350a0463c97bbc75998 | withdrawn |
 | design/v027 | design | v027 | sha256:792d7af53c50b5d40ffd59f4319956d48c6636d2bfaffe66c6df61d19e355656 | withdrawn |
@@ -191,7 +191,7 @@ Current-handoff: v048
 | delivery/v017 | delivery | v017 | sha256:dc5a7dc338e06d560a81214500832ffa9b966fe880a26b5996f6e938e067abc9 | invalidated |
 | handoff/v047 | handoff | v047 | sha256:44322f0444b3a1b2b44bf3bbf9733602f45f151579377e00afefa76e9c447929 | withdrawn |
 | handoff/v048 | handoff | v048 | sha256:fbaccbc1f3e79deeb39c8e578cba1c765950162bb116c96d0fa7fda66e31769b | invalidated |
-| design/v032 | design | v032 | sha256:34cc2be1c5c25acb75d593363ce351c404324f294b354296394505b7edfe0760 | candidate |
+| design/v032 | design | v032 | sha256:34cc2be1c5c25acb75d593363ce351c404324f294b354296394505b7edfe0760 | withdrawn |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -483,6 +483,7 @@ Current-handoff: v048
 | Q-213 | non-blocking | 6 | Q-213 (readiness-040 F-120): if komy strikes a health or money trigger word, does a test text such as Vaccinate the chicks in the second week move from must-block to must-show? Also: which old-test lines may change, and is there a standing approval for SLICE-017? | product-owner | lead | at handoff authorization | answered | F-120: Never moves (Recommended), such tests always stay must-block and any conflict is shown to komy by name. Old tests: Allow exactly these (test_planner_task026.py line 225 and lines 94 to 124 and 205, test_planner_t067_safe_phrases.py line 30, lines tied to new list entries only when komy approves those entries). Standing approval: No, ask me each time (Recommended) | komy; user-turn:2026-12-18/Never moves + Allow exactly these + No, ask me each time |
 | Q-214 | blocking | 3 | Which fixed complexity value do picture requests send (DEC-046 question 1)? | komy (architect) | lead | 2026-12-21 | answered | Medium | komy (architect); user-turn:2026-12-21/Medium |
 | Q-215 | blocking | 3 | Does SPIKE-012 also make one gpt-image-2.6-sunburst picture beside the first flare picture for comparison, about USD 0.05 more (DEC-046 question 2)? | komy (architect) | lead | 2026-12-21 | answered | Yes, compare (Recommended) | komy (architect); user-turn:2026-12-21/Yes, compare |
+| Q-216 | blocking | 4 | Q-216 (DEC-041, F-085): flare's cost per picture is unmeasured and can change, so pictures already running can push picture spending over the KES 10,000 month budget. How far may picture spending go over, if at all? (A) stop all pictures until back under budget; (B) confirmed farmers still get pictures up to about KES 500 over; (C) go on until OpenAI's own project limit, about KES 12,500. | komy (sponsor) | lead | 2026-12-22 | answered | (A) Stop all pictures until back under budget (komy chose 'Change my answer' to the option that reads: Go back to stop all pictures; the requirement still needs a small wording fix because pictures already running can tip it slightly over) | komy (sponsor); user-turn:2026-12-21/Change my answer |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |
@@ -635,6 +636,7 @@ Coverage: handoff v048 sha256:fbaccbc1f3e79deeb39c8e578cba1c765950162bb116c96d0f
 | 2026-12-18T14:07:29Z | 6 | TASK-041,TASK-045,TASK-046 | handoff/v044 | readiness-039 found F-114 to F-119 in handoff v045, komy chose to fix the packet before authorization | komy | user-turn:2026-12-18/Fix first (Recommended) |
 | 2026-12-21T03:01:51Z | 5 | SLICE-010,SLICE-011,SLICE-012,TASK-032,TASK-040 | delivery/v016 handoff/v046 | SLICE-011 finished with TASK-040 merged as e9ba68d. komy cancelled the I-001 8-day test so Q-175 changed and nothing waits for I-001 day 8 any more. The delivery map must make SLICE-012 the Now slice and fold TASK-032 the hosted sitting into it or before it. Reopened by the lead under komy's standing approval of 2026-12-21 to approve plans up to launch | komy | user-turn:2026-12-21/Yes, standing approval |
 | 2026-12-21T16:14:28Z | 3 | DEC-035,ADR-022,SLICE-012,TASK-047,TASK-050,TASK-051,TASK-053 | design/v031 delivery/v017 handoff/v048 | Change-control return from execution T-076 (TASK-047 SPIKE-012, handoff v048 exported at 81ee697): OpenAI deprecated gpt-image-2 and gpt-image-2-2026-04-21 (announced 2026-11-10, shutdown 2027-02-10, replacements gpt-image-2.6-sunburst or gpt-image-2.6-flare; developers.openai.com/api/docs/deprecations read 2026-12-21). DEC-035 and ADR-022 pin gpt-image-2, which cannot serve launch. komy chose to pick a newer model before the spike; no paid request was made. | komy | user-turn:2026-12-21/Pick newer model first |
+| 2026-12-21T16:31:36Z | 2 | NFR-007,FR-025,VER-037,RISK-217,RISK-228 | requirements/v035 design/v031 delivery/v017 handoff/v048 | Small wording fix only (review design-031 F-085, Q-216): gpt-image-2.6-flare has no fixed per-picture cost, so pictures already running can pass the KES 10,000 picture budget by their excess over the hold; NFR-007 'never passes' cannot be guaranteed. komy (sponsor) chose to stop all pictures until back under budget (Q-216 A) and accepted that the requirement still needs a small wording fix. | komy | user-turn:2026-12-21/Change my answer |
 
 ## Execution handoff receipts
 | When | Key | Hash | Event | Detail |
@@ -1063,3 +1065,4 @@ Coverage: handoff v048 sha256:fbaccbc1f3e79deeb39c8e578cba1c765950162bb116c96d0f
 | 2026-12-21T16:20:06Z | options-review | designing | system-designer | DEC-046 decided by komy (Option A flare), DEC-035 superseded by DEC-046, Q-214 (complexity medium) and Q-215 (sunburst comparison picture) answered |
 | 2026-12-21T16:22:52Z | designing | design-review | architecture-reviewer | design draft for DEC-046 (flare), Q-214, Q-215, RISK-228 |
 | 2026-12-21T16:25:30Z | design-review | design-rework | system-designer | design-031 CHANGES_REQUESTED: F-085, F-086 |
+| 2026-12-21T16:31:36Z | design-rework | requirements-rework | business-analyst | gate 2 reopened by komy: Small wording fix only (review design-031 F-085, Q-216): gpt-image-2.6-flare has no fixed per-picture cost, so pictures already running can pass the KES 10,000 picture budget by their excess over the hold; NFR-007 'never passes' cannot be guaranteed. komy (sponsor) chose to stop all pictures until back under budget (Q-216 A) and accepted that the requirement still needs a small wording fix.; invalidated: requirements/v035 design/v031 delivery/v017 handoff/v048 |

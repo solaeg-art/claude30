@@ -1,0 +1,41 @@
+# Handover 2026-12-21 (evening): SLICE-012 building starts at TASK-048
+
+The previous session finished the picture trial and re-planned around a model change. A new session continues from this note.
+
+## Where things stand
+
+- **Branch:** all work is on `claude/lucid-curie-wz63i0` in claude30. It contains the earlier `claude/practical-noether-gos9ko` work plus everything below. Not yet merged to main.
+- **Model change (done).** OpenAI switches gpt-image-2 off on 2027-02-10.
+  - komy chose **gpt-image-2.6-flare** (DEC-046, supersedes DEC-035), with `complexity` **medium** (Q-214) and one sunburst comparison picture (Q-215).
+  - Requirements v041 approved: picture money rules Q-216 to Q-222, including stop-all over budget, automatic later pictures and one rule for short plan money.
+  - Design v036 approved by komy as architect, data-owner and risk-owner, with RISK-217 and RISK-228 accepted.
+  - Delivery v018 approved.
+- **Handoff v051 authorized** by komy (product-owner, risk-owner) and exported at commit 290b0c9.
+  - Packet: `.discovery/I-002/baselines/handoff/v051/artifacts/07-execution-handoff.md`.
+  - Base-sha: e9ba68db22d30f3dc37f810c0cd66e1b08e8ebfc. kenya-poultry main was still there on 2026-12-21.
+- **TASK-047 / T-076 (SPIKE-012) done:** independent evidence review PASS, tester PASS, all 6 ACs met. Evidence is in `evidence/I002-TASK-047/`; `report.md` holds the decisions for TASK-050.
+  - Chosen output: jpeg with compression 40; all 10 main pictures are 187–231 KB.
+  - Each picture takes about 7 s and costs USD 0.035. Total spend was USD 1.56.
+  - K3: komy said "Go on". The marker found 0/23 pictures with numbers or sizes and 23/23 with regular post or rafter rows (RISK-227, accepted).
+  - K4: komy found none of the Swahili labels misspelled, so labels stay in the farmer's language (Q-167).
+  - K9: hold **KES 6** per picture and limit **KES 20** per plan, at KES 130 per USD, confirmed by komy.
+  - S15: TASK-050 reuses the instruction texts and sent forms in `evidence/I002-TASK-047/instructions.md` byte for byte.
+- **Key gone:** komy removed the api.openai.com network secret and deleted the key, and the usage page showed about USD 1.56. This environment can no longer reach api.openai.com. **Do not re-allow it.** Building tasks may start (Q-223).
+- **Standing approval up to launch:** `docs/standing-approval-2026-12-21-to-launch.md`. The lead approves specs and merges after review, tester and CI pass. Money, accounts, tablet sittings, new risks and the launch still go to komy.
+
+## Next
+
+1. `/feature` TASK-048 from packet v051.
+   - Run the drift check first: kenya-poultry main must equal e9ba68d.
+   - Use the next free T-id (T-077).
+   - Before TASK-048 merges, K5 needs komy to read SLICE-012's new Swahili wording lines once, as one batch.
+2. Then TASK-049 to TASK-053 in order, then sitting B (TASK-032, TASK-054).
+
+## Notes
+
+- The OpenCode server is started by `.claude/hooks/cloud-setup.sh`. If it is down, run it again.
+- Comparison page for komy: artifact "Picture trial: Flare results".
+- The export commit 290b0c9 lacks the attribution trailer (cosmetic).
+- Still open from before:
+  - the accent gap, which komy declined to reopen;
+  - the packet AC2 labelling error from T-072, to pass back to discovery.

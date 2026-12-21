@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: requirements-rework
-Current-owner: business-analyst
+Status: requirements-review
+Current-owner: independent-challenger
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: requirements-035 CHANGES_REQUESTED: F-108, F-109, F-110 → next: business-analyst
+Latest-handoff: F-108, F-109, F-110 rework; Q-217 to Q-219 answered → next: independent-challenger
 
 ## Profile
 Profile: sensitive
@@ -193,7 +193,8 @@ Current-handoff: v048
 | handoff/v048 | handoff | v048 | sha256:fbaccbc1f3e79deeb39c8e578cba1c765950162bb116c96d0fa7fda66e31769b | invalidated |
 | design/v032 | design | v032 | sha256:34cc2be1c5c25acb75d593363ce351c404324f294b354296394505b7edfe0760 | withdrawn |
 | requirements/v036 | requirements | v036 | sha256:911e26301090c5d399d3cc4244d861da389ef2fdfb555f9e795f0712939e5924 | withdrawn |
-| requirements/v037 | requirements | v037 | sha256:3d3b02669598783fa0fd2cf0e3023f83b2e0f085e3b46914ce2ed9b2688e6954 | candidate |
+| requirements/v037 | requirements | v037 | sha256:3d3b02669598783fa0fd2cf0e3023f83b2e0f085e3b46914ce2ed9b2688e6954 | withdrawn |
+| requirements/v038 | requirements | v038 | sha256:9047789910fb329e49e5342df3aaf595c7fcffda7e0c35341e4ec160080d1f10 | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -486,6 +487,9 @@ Current-handoff: v048
 | Q-214 | blocking | 3 | Which fixed complexity value do picture requests send (DEC-046 question 1)? | komy (architect) | lead | 2026-12-21 | answered | Medium | komy (architect); user-turn:2026-12-21/Medium |
 | Q-215 | blocking | 3 | Does SPIKE-012 also make one gpt-image-2.6-sunburst picture beside the first flare picture for comparison, about USD 0.05 more (DEC-046 question 2)? | komy (architect) | lead | 2026-12-21 | answered | Yes, compare (Recommended) | komy (architect); user-turn:2026-12-21/Yes, compare |
 | Q-216 | blocking | 4 | Q-216 (DEC-041, F-085): flare's cost per picture is unmeasured and can change, so pictures already running can push picture spending over the KES 10,000 month budget. How far may picture spending go over, if at all? (A) stop all pictures until back under budget; (B) confirmed farmers still get pictures up to about KES 500 over; (C) go on until OpenAI's own project limit, about KES 12,500. | komy (sponsor) | lead | 2026-12-22 | answered | (A) Stop all pictures until back under budget (komy chose 'Change my answer' to the option that reads: Go back to stop all pictures; the requirement still needs a small wording fix because pictures already running can tip it slightly over) | komy (sponsor); user-turn:2026-12-21/Change my answer |
+| Q-217 | blocking | 2 | PQ-217 (F-110): while the month is over its picture budget, what does a farmer who confirmed in time see, and do their pictures come later? (A) shown at once with the existing 'could not be made now' line, then retried once the month is back under budget; (B) shown 'could not be made now', never retried; (C) step 2 shows 'pictures coming later' and waits for room | komy (product-owner) | lead | 2026-12-22 | answered | (A) Step 2 shows at once with the exact drawing and the existing 'could not be made now' line; the pictures are made automatically once room returns (or next month) | komy (product-owner); user-turn:2026-12-21/Retry later (Recommended) |
+| Q-218 | blocking | 2 | PQ-218 (F-109): a plan whose leftover picture money is too small for its missing picture: (A) let the leftover go and retry from the month's free room; (B) keep it and never make that picture; (C) top it up from free room only up to one hold | komy (product-owner, sponsor) | lead | 2026-12-22 | answered | (A) Release the plan's leftover and retry the missing picture from the month's free room, if any | komy (product-owner, sponsor); user-turn:2026-12-21/Use month's spare (Recommended) |
+| Q-219 | non-blocking | 2 | PQ-219: does komy (sponsor) confirm the per-picture hold amount personally, or does the design set it from SPIKE-012's measurement? | komy (sponsor) | lead | 2026-12-31 | answered | komy confirms the per-picture hold amount personally after SPIKE-012 (set from the highest measured cost plus 10%) | komy (sponsor); user-turn:2026-12-21/I confirm it |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |
@@ -1070,3 +1074,4 @@ Coverage: handoff v048 sha256:fbaccbc1f3e79deeb39c8e578cba1c765950162bb116c96d0f
 | 2026-12-21T16:31:36Z | design-rework | requirements-rework | business-analyst | gate 2 reopened by komy: Small wording fix only (review design-031 F-085, Q-216): gpt-image-2.6-flare has no fixed per-picture cost, so pictures already running can pass the KES 10,000 picture budget by their excess over the hold; NFR-007 'never passes' cannot be guaranteed. komy (sponsor) chose to stop all pictures until back under budget (Q-216 A) and accepted that the requirement still needs a small wording fix.; invalidated: requirements/v035 design/v031 delivery/v017 handoff/v048 |
 | 2026-12-21T16:34:03Z | requirements-rework | requirements-review | independent-challenger | NFR-007, FR-025, VER-037 wording fix for Q-216 (A) |
 | 2026-12-21T16:37:28Z | requirements-review | requirements-rework | business-analyst | requirements-035 CHANGES_REQUESTED: F-108, F-109, F-110 |
+| 2026-12-21T16:42:35Z | requirements-rework | requirements-review | independent-challenger | F-108, F-109, F-110 rework; Q-217 to Q-219 answered |

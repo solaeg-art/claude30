@@ -108,6 +108,10 @@ Current-handoff: none
 | Q-036 | non-blocking | 3 | PQ-36 How is tenant permission to film recorded, does the same rule apply to live video viewings, and what about neighbours or passers-by in the street clip? | komy | lead | before design approval | open | — | none |
 | Q-037 | non-blocking | 3 | PQ-37 What reward does a renter get for the match check, who pays for it, and can it be lost for a false report? | komy | lead | before design approval | open | — | none |
 | Q-038 | non-blocking | 3 | PQ-38 From when do the one-year and six-month keeping periods count and what do they cover, and is showing when a rented home becomes available again (if not renewed) a wanted feature? | komy | lead | before design approval | open | — | none |
+| Q-039 | blocking | 2 | F-001: what happens to the reservation fee when the hold runs out with no action, when the renter confirms but the landlord then will not rent, or when the contract is never agreed, and how does a renter show could-not-view (refunded) versus changed-mind (not refunded)? | komy | lead | before requirements freeze | open | — | none |
+| Q-040 | blocking | 2 | F-003: when an agent or caretaker lists, who receives the reservation fee (landlord or lister), and must the landlord have an account or agree in the app before someone else uploads their ownership proof? | komy | lead | before requirements freeze | open | — | none |
+| Q-041 | blocking | 2 | F-005: may the renter see the contract terms before paying the reservation fee, and what happens if they refuse the terms after paying? | komy | lead | before requirements freeze | open | — | none |
+| Q-042 | blocking | 2 | F-011: when a renter raises a mismatch alert, is the listing hidden at once, or only after the support team checks it? | komy | lead | before requirements freeze | open | — | none |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |

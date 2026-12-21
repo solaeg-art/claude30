@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: readiness-review
-Current-owner: independent-challenger
+Status: ready-with-accepted-risks
+Current-owner: lead
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: handoff v048 frozen sha256:fbaccbc1f3e79deeb39c8e578cba1c765950162bb116c96d0fa7fda66e31769b for SLICE-012 at Base-sha e9ba68db22d30f3dc37f810c0cd66e1b08e8ebfc → next: independent-challenger
+Latest-handoff: handoff v048 approved by komy (risk-owner) against sha256:fbaccbc1f3e79deeb39c8e578cba1c765950162bb116c96d0fa7fda66e31769b → next: lead
 
 ## Profile
 Profile: sensitive
@@ -56,7 +56,7 @@ Agent-toolkit-commit: 2db06e7f2ed25721f86de3aa95561f166d9c67c8
 Current-requirements: v035
 Current-design: v031
 Current-delivery: v017
-Current-handoff: v046
+Current-handoff: v048
 
 | Key | Type | Version | Hash | State |
 | --- | --- | --- | --- | --- |
@@ -190,7 +190,7 @@ Current-handoff: v046
 | handoff/v046 | handoff | v046 | sha256:ee285e1c02e2b05922bfcf36bf502e7745520af6a304ad70192ec07a26992f76 | invalidated |
 | delivery/v017 | delivery | v017 | sha256:dc5a7dc338e06d560a81214500832ffa9b966fe880a26b5996f6e938e067abc9 | approved |
 | handoff/v047 | handoff | v047 | sha256:44322f0444b3a1b2b44bf3bbf9733602f45f151579377e00afefa76e9c447929 | withdrawn |
-| handoff/v048 | handoff | v048 | sha256:fbaccbc1f3e79deeb39c8e578cba1c765950162bb116c96d0fa7fda66e31769b | candidate |
+| handoff/v048 | handoff | v048 | sha256:fbaccbc1f3e79deeb39c8e578cba1c765950162bb116c96d0fa7fda66e31769b | approved |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -261,6 +261,8 @@ Current-handoff: v046
 | handoff/v046 | sha256:ee285e1c02e2b05922bfcf36bf502e7745520af6a304ad70192ec07a26992f76 | komy | risk-owner | 2026-12-18T14:18:36Z | Approve as risk-owner | user-turn:2026-12-18/Approve as risk-owner | risk-owner: SLICE-017 is built with RISK-003, RISK-012, RISK-007, RISK-016 and RISK-223 accepted and the vet and lawyer review still pending |
 | delivery/v017 | sha256:dc5a7dc338e06d560a81214500832ffa9b966fe880a26b5996f6e938e067abc9 | komy | product-owner | 2026-12-21T03:17:34Z | Yes, standing approval (Recommended) | user-turn:2026-12-21/Yes, standing approval | product-owner: SLICE-012 AI pictures is Now with TASK-032 folded into its one hosted sitting, then SLICE-013 to SLICE-015, launch SLICE-016 last, with no I-001 day-8 waits |
 | delivery/v017 | sha256:dc5a7dc338e06d560a81214500832ffa9b966fe880a26b5996f6e938e067abc9 | komy | delivery-rep | 2026-12-21T03:17:37Z | Yes, standing approval (Recommended) | user-turn:2026-12-21/Yes, standing approval | delivery-rep: the building team takes SLICE-012 as the next build, feasible as sliced, and the execution team owns estimates |
+| handoff/v048 | sha256:fbaccbc1f3e79deeb39c8e578cba1c765950162bb116c96d0fa7fda66e31769b | komy | product-owner | 2026-12-21T03:22:23Z | Yes, standing approval (Recommended) | user-turn:2026-12-21/Yes, standing approval | product-owner: the building team builds SLICE-012 AI pictures as TASK-047 to TASK-054 plus TASK-032 from e9ba68d, readiness-041 findings F-122 to F-126 carried into the task specs, komy asked only for money, accounts, sittings and new risks |
+| handoff/v048 | sha256:fbaccbc1f3e79deeb39c8e578cba1c765950162bb116c96d0fa7fda66e31769b | komy | risk-owner | 2026-12-21T03:22:30Z | Yes, standing approval (Recommended) | user-turn:2026-12-21/Yes, standing approval | risk-owner: every residual risk in v048 is one komy already accepted, and the new picture risk reading RISK-227 is still asked of komy in sitting A |
 
 ## Questions
 | ID | Class | Gate | Question | Answer-owner | Resolution-owner | Due | State | Answer | Receipt |
@@ -588,7 +590,7 @@ Current-handoff: v046
 | RISK-207 | risk-owner | accepted | komy | Accept (Recommended) | user-turn:2026-12-15/RISK-207: Accept (Recommended) | sha256:3647837b207662f595d575c0e9f5f03a5ce26f80ad144188cec69376f00bc043 |
 
 ## Coverage
-Coverage: delivery v017 sha256:dc5a7dc338e06d560a81214500832ffa9b966fe880a26b5996f6e938e067abc9: stage=delivery nodes=221 outcomes=1 requirements=99 verified=99 sliced=99 tasks=0
+Coverage: handoff v048 sha256:fbaccbc1f3e79deeb39c8e578cba1c765950162bb116c96d0fa7fda66e31769b: stage=handoff nodes=230 outcomes=1 requirements=99 verified=99 sliced=99 tasks=9
 
 ## Invalidations
 | When | From-gate | Impact | Invalidated | Reason | Human | Receipt |
@@ -1048,3 +1050,5 @@ Coverage: delivery v017 sha256:dc5a7dc338e06d560a81214500832ffa9b966fe880a26b599
 | 2026-12-21T03:17:23Z | slicing | delivery-approval | human:komy (product-owner) | delivery v017 frozen sha256:dc5a7dc338e06d560a81214500832ffa9b966fe880a26b5996f6e938e067abc9: SLICE-011 and SLICE-017 done, SLICE-012 Now with TASK-032 folded into its hosted sitting, no I-001 day-8 waits |
 | 2026-12-21T03:17:37Z | delivery-approval | slicing | delivery-slicer | delivery v017 approved by komy (delivery-rep) against sha256:dc5a7dc338e06d560a81214500832ffa9b966fe880a26b5996f6e938e067abc9; draft the Now-slice handoff packet |
 | 2026-12-21T03:18:47Z | slicing | readiness-review | independent-challenger | handoff v048 frozen sha256:fbaccbc1f3e79deeb39c8e578cba1c765950162bb116c96d0fa7fda66e31769b for SLICE-012 at Base-sha e9ba68db22d30f3dc37f810c0cd66e1b08e8ebfc |
+| 2026-12-21T03:22:17Z | readiness-review | handoff-approval | human:komy (product-owner) | readiness-041 READY WITH ACCEPTED RISKS on handoff v048: F-122 medium and F-123 to F-126 low, carried to the TASK-047 and TASK-050 specs by the lead, every residual risk already accepted by komy |
+| 2026-12-21T03:22:30Z | handoff-approval | ready-with-accepted-risks | lead | handoff v048 approved by komy (risk-owner) against sha256:fbaccbc1f3e79deeb39c8e578cba1c765950162bb116c96d0fa7fda66e31769b |

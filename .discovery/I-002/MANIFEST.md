@@ -15,7 +15,7 @@ Current-owner: delivery-slicer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: gate 5 reopened by komy: SLICE-011 finished with TASK-040 merged as e9ba68d. komy cancelled the I-001 8-day test so Q-175 changed and nothing waits for I-001 day 8 any more. The delivery map must make SLICE-012 the Now slice and fold TASK-032 the hosted sitting into it or before it. Reopened by the lead under komy's standing approval of 2026-12-21 to approve plans up to launch; invalidated: delivery/v016 handoff/v046 → next: delivery-slicer
+Latest-handoff: delivery v017 approved by komy (delivery-rep) against sha256:dc5a7dc338e06d560a81214500832ffa9b966fe880a26b5996f6e938e067abc9; draft the Now-slice handoff packet → next: delivery-slicer
 
 ## Profile
 Profile: sensitive
@@ -55,7 +55,7 @@ Agent-toolkit-commit: 2db06e7f2ed25721f86de3aa95561f166d9c67c8
 ## Baselines
 Current-requirements: v035
 Current-design: v031
-Current-delivery: v016
+Current-delivery: v017
 Current-handoff: v046
 
 | Key | Type | Version | Hash | State |
@@ -188,6 +188,7 @@ Current-handoff: v046
 | delivery/v016 | delivery | v016 | sha256:8ffd53ae4f2dfaf0abd9ce3b205fc793cfd76a269f23bf32afd7d3d049ae7c33 | invalidated |
 | handoff/v045 | handoff | v045 | sha256:7440a10c74f4c4b28d8a6668aec80926ecea0324d3edbc417efce68bd662458f | withdrawn |
 | handoff/v046 | handoff | v046 | sha256:ee285e1c02e2b05922bfcf36bf502e7745520af6a304ad70192ec07a26992f76 | invalidated |
+| delivery/v017 | delivery | v017 | sha256:dc5a7dc338e06d560a81214500832ffa9b966fe880a26b5996f6e938e067abc9 | approved |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -256,6 +257,8 @@ Current-handoff: v046
 | delivery/v016 | sha256:8ffd53ae4f2dfaf0abd9ce3b205fc793cfd76a269f23bf32afd7d3d049ae7c33 | komy | delivery-rep | 2026-12-18T13:56:07Z | Approve as delivery-rep | user-turn:2026-12-18/Approve as delivery-rep | delivery-rep: the building team is committed to SLICE-017 as the next build, with TASK-040 waiting separately for the end of the I-001 test |
 | handoff/v046 | sha256:ee285e1c02e2b05922bfcf36bf502e7745520af6a304ad70192ec07a26992f76 | komy | product-owner | 2026-12-18T14:17:18Z | Approve v046 | user-turn:2026-12-18/Approve v046 | product-owner: the SLICE-017 packet (6 tasks, 36 checks, base 372a70f) becomes the build plan, F-120 is settled by Q-213 (health and money timing tests never move), F-121 goes to the build planner, only the named old-test lines may change, no standing approval so each task and merge needs komy, and farmers see no change until list entries are approved |
 | handoff/v046 | sha256:ee285e1c02e2b05922bfcf36bf502e7745520af6a304ad70192ec07a26992f76 | komy | risk-owner | 2026-12-18T14:18:36Z | Approve as risk-owner | user-turn:2026-12-18/Approve as risk-owner | risk-owner: SLICE-017 is built with RISK-003, RISK-012, RISK-007, RISK-016 and RISK-223 accepted and the vet and lawyer review still pending |
+| delivery/v017 | sha256:dc5a7dc338e06d560a81214500832ffa9b966fe880a26b5996f6e938e067abc9 | komy | product-owner | 2026-12-21T03:17:34Z | Yes, standing approval (Recommended) | user-turn:2026-12-21/Yes, standing approval | product-owner: SLICE-012 AI pictures is Now with TASK-032 folded into its one hosted sitting, then SLICE-013 to SLICE-015, launch SLICE-016 last, with no I-001 day-8 waits |
+| delivery/v017 | sha256:dc5a7dc338e06d560a81214500832ffa9b966fe880a26b5996f6e938e067abc9 | komy | delivery-rep | 2026-12-21T03:17:37Z | Yes, standing approval (Recommended) | user-turn:2026-12-21/Yes, standing approval | delivery-rep: the building team takes SLICE-012 as the next build, feasible as sliced, and the execution team owns estimates |
 
 ## Questions
 | ID | Class | Gate | Question | Answer-owner | Resolution-owner | Due | State | Answer | Receipt |
@@ -583,7 +586,7 @@ Current-handoff: v046
 | RISK-207 | risk-owner | accepted | komy | Accept (Recommended) | user-turn:2026-12-15/RISK-207: Accept (Recommended) | sha256:3647837b207662f595d575c0e9f5f03a5ce26f80ad144188cec69376f00bc043 |
 
 ## Coverage
-Coverage: handoff v046 sha256:ee285e1c02e2b05922bfcf36bf502e7745520af6a304ad70192ec07a26992f76: stage=handoff nodes=227 outcomes=1 requirements=99 verified=99 sliced=99 tasks=6
+Coverage: delivery v017 sha256:dc5a7dc338e06d560a81214500832ffa9b966fe880a26b5996f6e938e067abc9: stage=delivery nodes=221 outcomes=1 requirements=99 verified=99 sliced=99 tasks=0
 
 ## Invalidations
 | When | From-gate | Impact | Invalidated | Reason | Human | Receipt |
@@ -1040,3 +1043,5 @@ Coverage: handoff v046 sha256:ee285e1c02e2b05922bfcf36bf502e7745520af6a304ad7019
 | 2026-12-18T14:15:16Z | readiness-review | handoff-approval | human:komy (product-owner) | reviews/readiness-040.md READY WITH ACCEPTED RISKS on handoff v046 (sha256:ee285e1c02e2b05922bfcf36bf502e7745520af6a304ad70192ec07a26992f76), F-120 medium and F-121 low open |
 | 2026-12-18T14:18:36Z | handoff-approval | ready-with-accepted-risks | lead | handoff v046 approved by komy (risk-owner) against sha256:ee285e1c02e2b05922bfcf36bf502e7745520af6a304ad70192ec07a26992f76 |
 | 2026-12-21T03:01:51Z | ready-with-accepted-risks | slicing | delivery-slicer | gate 5 reopened by komy: SLICE-011 finished with TASK-040 merged as e9ba68d. komy cancelled the I-001 8-day test so Q-175 changed and nothing waits for I-001 day 8 any more. The delivery map must make SLICE-012 the Now slice and fold TASK-032 the hosted sitting into it or before it. Reopened by the lead under komy's standing approval of 2026-12-21 to approve plans up to launch; invalidated: delivery/v016 handoff/v046 |
+| 2026-12-21T03:17:23Z | slicing | delivery-approval | human:komy (product-owner) | delivery v017 frozen sha256:dc5a7dc338e06d560a81214500832ffa9b966fe880a26b5996f6e938e067abc9: SLICE-011 and SLICE-017 done, SLICE-012 Now with TASK-032 folded into its hosted sitting, no I-001 day-8 waits |
+| 2026-12-21T03:17:37Z | delivery-approval | slicing | delivery-slicer | delivery v017 approved by komy (delivery-rep) against sha256:dc5a7dc338e06d560a81214500832ffa9b966fe880a26b5996f6e938e067abc9; draft the Now-slice handoff packet |

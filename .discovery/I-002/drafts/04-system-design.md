@@ -1,6 +1,9 @@
 # System design
 
-> Author: system designer. **Gate 4 for the reworked planner**, pass 036
+> Author: system designer. **Gate 4 for the reworked planner**, pass 037
+> (2026-12-21): the rework of pass 036 after review design-034 (F-093),
+> changing only four picture-request rows of the failure table, "Review
+> design-034 findings" and this header. Pass 036
 > (2026-12-21): the rework of pass 035 after review design-033 (F-090 to
 > F-092) with a full sweep of every design file for picture money terms
 > (see "Review design-033 findings"), changing only, in this file, the
@@ -1261,10 +1264,10 @@ details, or the picture loop's minute check (a lost "wanted" write, and
 | Any Claude request | Any other refusal | No retry; busy; alert (c) at once per form |
 | Any Claude request | Check withholds | Busy; counted withheld; alert (a) by share |
 | Picture request | No answer within 150 s | Picture failed; its hold recorded (estimated); retried only at a counted visit, under the one rule if the rest is short (Q-222) |
-| Picture request | HTTP 429 with retry advice, 500, 502, 503, 504 | Picture failed; nothing recorded unless a picture came back; counted not made; retried only at a counted visit |
-| Picture request | 401, 403, billing or quota refusal, usage limit, unknown status | Picture failed; alert to komy at once per form, then at most once in 6 hours; no further picture admissions for 15 minutes so a lasting refusal is not hammered |
-| Picture request | Content refusal | Picture failed; counted separately; no alert unless more than 1 in 4 pictures in a day |
-| Picture request | Bytes not an image of the requested format, or over 2 MB | Picture discarded; counted not made; cost recorded as billed |
+| Picture request | HTTP 429 with retry advice, 500, 502, 503, 504 | Picture failed; nothing recorded unless the answer's `usage` shows a charge, which is recorded as its real cost and settled like any picture, under the one rule if the rest falls short (FR-025's assumption; "Money rules", "Unknown cost"; design-034 F-093); counted not made; retried only at a counted visit |
+| Picture request | 401, 403, billing or quota refusal, usage limit, unknown status | Picture failed; nothing recorded unless the answer's `usage` shows a charge, which is recorded as its real cost and settled like any picture, under the one rule if the rest falls short (FR-025's assumption; "Money rules", "Unknown cost"; design-034 F-093); alert to komy at once per form, then at most once in 6 hours; no further picture admissions for 15 minutes so a lasting refusal is not hammered |
+| Picture request | Content refusal | Picture failed; nothing recorded unless the answer's `usage` shows a charge, which is recorded as its real cost and settled like any picture, under the one rule if the rest falls short (FR-025's assumption; "Money rules", "Unknown cost"; design-034 F-093); counted separately; no alert unless more than 1 in 4 pictures in a day |
+| Picture request | Bytes not an image of the requested format, or over 2 MB | Picture discarded; counted not made; cost recorded as billed (from `usage`) and settled like any picture, under the one rule if the rest falls short |
 | Picture request | Plan deleted or attempt cleared while it runs | Settle records the cost; the picture is never stored |
 | Picture answer | Real cost by `usage` above the hold, or a picture with no readable `usage` (pass 033) | Real cost recorded, excess from the set-aside rest then free room, any remainder an overrun recorded with an alert "picture budget passed" (Q-216); alert "picture cost above most-cost" when above the money-settings most-cost; with no `usage`, picture stored, hold recorded as an estimated cost, alert "picture usage missing" at once, then at most once in 6 hours ("Money rules") |
 | Picture loop | Thread dies | The job-list entry restarts it within a minute; stopped picture attempts cleared after 5 minutes |
@@ -2128,6 +2131,11 @@ it is resolved in pass 020. No finding is disputed.
 | --- | --- | --- |
 | F-074 (low) the no-source eave placeholder ignored the stored ridge, door and dwarf-wall heights | Every height placeholder is its default moved into [L + m, U − m] between its nearest drawn neighbours in the order dwarf wall, door top, eave, ridge (m = 0.05 W), the eave worked first from stored values only; widths cannot be contradicted; a version leaving no room, or with stored heights out of order, fails the build and is refused at startup, so the builder never chooses; fixtures at a type's narrowest (3 m) and widest (9 m) widths with a no-source eave, and a no-room variant | ADR-011 (3a), (7); ADR-003 (9) |
 | Observations | 04 header reworded so the pass-018 line reads as history; a materials figure needing a no-source part shows the no-figure line, with a slicer note for a joint fixture; Q-191 and Q-192 cited with their receipts | 04 header; ADR-003 (9); ADR-011 Context |
+
+## Review design-034 findings
+| Finding | Resolution (pass 037) |
+| --- | --- |
+| F-093 (low) two failure-table rows record nothing for a failed request that may be billed | The 429/5xx row and the content-refusal row now carry the "Unknown cost" rule: nothing recorded unless the answer's `usage` shows a charge, recorded as its real cost and settled like any picture, under the one rule if the rest falls short (FR-025's assumption, ADR-019 (5), VER-216 (9)). Every other failure-table row re-checked: the lasting-refusal row gets the same clause, the bad-bytes row now says its billed cost is settled like any picture; the no-answer, deleted-or-cleared, picture-answer, admission, loop, lease and stopped-attempt rows already match "Money rules". |
 
 ## Review design-033 findings
 | Finding | Resolution (pass 036) |

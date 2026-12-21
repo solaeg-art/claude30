@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: design-rework
-Current-owner: system-designer
+Status: design-review
+Current-owner: architecture-reviewer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: design-034 CHANGES_REQUESTED: F-093 (low, two failure-table rows) → next: system-designer
+Latest-handoff: design-034 F-093 addressed → next: architecture-reviewer
 
 ## Profile
 Profile: sensitive
@@ -200,7 +200,8 @@ Current-handoff: v048
 | requirements/v041 | requirements | v041 | sha256:4119337e62644ed68bbf6437a966c22ec7a245d32afb5422f15408232780dafe | approved |
 | design/v033 | design | v033 | sha256:5643d9e15edc3d0ea3137ded45f6dd153414af53fa04934339bda43164f2efac | withdrawn |
 | design/v034 | design | v034 | sha256:14320eaf445f8d93f8e387d46a1f9c1994b04c3b39e7071495b27c427ed2cb8d | withdrawn |
-| design/v035 | design | v035 | sha256:d94dd79d829349f1b3e739674fe0d66f75345f0f0975e18150a5bcf1e4032038 | candidate |
+| design/v035 | design | v035 | sha256:d94dd79d829349f1b3e739674fe0d66f75345f0f0975e18150a5bcf1e4032038 | withdrawn |
+| design/v036 | design | v036 | sha256:3f59b8495b28ead50af50093644ee3bef0bd5dd7fba05301056cde6fc5be9838 | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -1101,3 +1102,4 @@ Coverage: requirements v041 sha256:4119337e62644ed68bbf6437a966c22ec7a245d32afb5
 | 2026-12-21T17:12:02Z | design-review | design-rework | system-designer | design-033 CHANGES_REQUESTED: F-090, F-091, F-092; komy agreed a full sweep and a fourth pass (user-turn:2026-12-21/Yes, sweep and check) |
 | 2026-12-21T17:14:19Z | design-rework | design-review | architecture-reviewer | design-033 F-090 to F-092 addressed; full picture-money sweep |
 | 2026-12-21T17:16:35Z | design-review | design-rework | system-designer | design-034 CHANGES_REQUESTED: F-093 (low, two failure-table rows) |
+| 2026-12-21T17:17:02Z | design-rework | design-review | architecture-reviewer | design-034 F-093 addressed |

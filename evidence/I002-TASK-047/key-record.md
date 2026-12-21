@@ -17,7 +17,7 @@ No building task (TASK-048 to TASK-053) starts here before the removal and delet
 |---|---|---|
 
 ## OpenAI usage page (spike project, creation to deletion) against the run's request log
-(requests in requests.jsonl: 44; usage page: not read by komy yet (komy was asked to expect about USD 1.56); lead's one check: 1 GET /v1/models, free; other requests, expected 0: none known from this environment — open for the tester to confirm against komy's usage page reading)
+(requests in requests.jsonl: 44; usage page: komy read it on 2026-12-21 after the deletion: "About USD 1.56" (user-turn:2026-12-21/About USD 1.56), matching the run's own usage total USD 1.557265; lead's one check: 1 GET /v1/models, free; other requests, expected 0: 0 — komy's usage total matches the 44 logged requests; the lead's GET /v1/models is free)
 
 ## Key-form search result (`run_spike.py scan`)
 2026-12-21 after the run: 93 files scanned (evidence folder and run copy), 0 key-form strings.

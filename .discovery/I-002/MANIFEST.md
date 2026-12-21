@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: options-rework
+Status: designing
 Current-owner: system-designer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: gate 3 reopened by komy: Change-control return from execution T-076 (TASK-047 SPIKE-012, handoff v048 exported at 81ee697): OpenAI deprecated gpt-image-2 and gpt-image-2-2026-04-21 (announced 2026-11-10, shutdown 2027-02-10, replacements gpt-image-2.6-sunburst or gpt-image-2.6-flare; developers.openai.com/api/docs/deprecations read 2026-12-21). DEC-035 and ADR-022 pin gpt-image-2, which cannot serve launch. komy chose to pick a newer model before the spike; no paid request was made.; invalidated: design/v031 delivery/v017 handoff/v048 → next: system-designer
+Latest-handoff: DEC-046 decided by komy (Option A flare), DEC-035 superseded by DEC-046, Q-214 (complexity medium) and Q-215 (sunburst comparison picture) answered → next: system-designer
 
 ## Profile
 Profile: sensitive
@@ -480,6 +480,8 @@ Current-handoff: v048
 | Q-211 | non-blocking | 4 | Q-211: should the fixed count and share words that mark an ordinal as an amount (a, an, another, every, each, per, kila, and of after an ordinal) be a fixed refusing set builders can only add to? Recommended: yes, fixed set, add-only | product-owner | lead | before design freeze | answered | Fixed, add-only (Recommended) | komy; user-turn:2026-12-18/Fixed, add-only (Recommended) |
 | Q-212 | non-blocking | 4 | Q-212: should trigger words from both languages be checked in every sentence, whichever language the reply is in? Recommended: yes, the stricter reading | risk-owner | lead | before design freeze | answered | Yes, both (Recommended) | komy; user-turn:2026-12-18/Yes, both (Recommended) |
 | Q-213 | non-blocking | 6 | Q-213 (readiness-040 F-120): if komy strikes a health or money trigger word, does a test text such as Vaccinate the chicks in the second week move from must-block to must-show? Also: which old-test lines may change, and is there a standing approval for SLICE-017? | product-owner | lead | at handoff authorization | answered | F-120: Never moves (Recommended), such tests always stay must-block and any conflict is shown to komy by name. Old tests: Allow exactly these (test_planner_task026.py line 225 and lines 94 to 124 and 205, test_planner_t067_safe_phrases.py line 30, lines tied to new list entries only when komy approves those entries). Standing approval: No, ask me each time (Recommended) | komy; user-turn:2026-12-18/Never moves + Allow exactly these + No, ask me each time |
+| Q-214 | blocking | 3 | Which fixed complexity value do picture requests send (DEC-046 question 1)? | komy (architect) | lead | 2026-12-21 | answered | Medium | komy (architect); user-turn:2026-12-21/Medium |
+| Q-215 | blocking | 3 | Does SPIKE-012 also make one gpt-image-2.6-sunburst picture beside the first flare picture for comparison, about USD 0.05 more (DEC-046 question 2)? | komy (architect) | lead | 2026-12-21 | answered | Yes, compare (Recommended) | komy (architect); user-turn:2026-12-21/Yes, compare |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |
@@ -528,7 +530,7 @@ Current-handoff: v048
 | DEC-032 | 3 | architect | decided | sha256:ded8700ad8b14eb4f21b046f857ac40052e0528d8261033cb0f4d9b1dfca6178 | none |
 | DEC-033 | 3 | architect | superseded | sha256:53bf6a6d692f6a67222e85b1d06c5a9fb732c939125bee6d3dee7c240b259967 | DEC-045 |
 | DEC-034 | 3 | data-owner | superseded | sha256:7c70042ae87f15a37b6c2b919bb055479bcf98f6a00e75d071480e0e5b9443db | DEC-038 |
-| DEC-035 | 3 | product-owner | decided | sha256:f1ae968e213e4816497665708296c47b90afdc756df06d8732d2602c938e9f80 | none |
+| DEC-035 | 3 | product-owner | superseded | sha256:f1ae968e213e4816497665708296c47b90afdc756df06d8732d2602c938e9f80 | DEC-046 |
 | DEC-036 | 3 | data-owner | decided | sha256:7eb6a2d020cda972aa0d69c8b4a064c64dec5fdc753842a3322a9ab750ae4627 | none |
 | DEC-037 | 3 | product-owner | decided | sha256:5de45a0302a5bf6dde8ed953eaa1607d6ecafcc75dd503cb1447281580e648e8 | none |
 | DEC-038 | 3 | data-owner | decided | sha256:82a5306d0a6f988398dcc8d8035cbdf535e604a4f2e1747f79109f60e7aeb754 | none |
@@ -539,6 +541,7 @@ Current-handoff: v048
 | DEC-043 | 3 | product-owner | superseded | sha256:4ce30209ef1d586d1ea22aa361d4d10efe752515aaf2eba8f642edd5450ed368 | DEC-044 |
 | DEC-044 | 3 | product-owner | decided | sha256:8dddc6e6ed12f3f625ad9dcefa916c9f6021f8af5820a936cacf298c9bb48893 | none |
 | DEC-045 | 3 | architect | decided | sha256:0c6d181eb2ec7d4d4c9e1d5cecf4f31f3777f6eb7fb267e4be467328ecf45017 | none |
+| DEC-046 | 3 | architect | decided | sha256:2819a75beda53de1c0dd77c14cce66593c60f387d748e7d981923e9865d5eb7e | none |
 
 ## Risks
 | ID | Acceptance-owner | State | Human | Wording | Receipt | Risk-digest |
@@ -1055,3 +1058,5 @@ Coverage: handoff v048 sha256:fbaccbc1f3e79deeb39c8e578cba1c765950162bb116c96d0f
 | 2026-12-21T03:22:17Z | readiness-review | handoff-approval | human:komy (product-owner) | readiness-041 READY WITH ACCEPTED RISKS on handoff v048: F-122 medium and F-123 to F-126 low, carried to the TASK-047 and TASK-050 specs by the lead, every residual risk already accepted by komy |
 | 2026-12-21T03:22:30Z | handoff-approval | ready-with-accepted-risks | lead | handoff v048 approved by komy (risk-owner) against sha256:fbaccbc1f3e79deeb39c8e578cba1c765950162bb116c96d0fa7fda66e31769b |
 | 2026-12-21T16:14:28Z | ready-with-accepted-risks | options-rework | system-designer | gate 3 reopened by komy: Change-control return from execution T-076 (TASK-047 SPIKE-012, handoff v048 exported at 81ee697): OpenAI deprecated gpt-image-2 and gpt-image-2-2026-04-21 (announced 2026-11-10, shutdown 2027-02-10, replacements gpt-image-2.6-sunburst or gpt-image-2.6-flare; developers.openai.com/api/docs/deprecations read 2026-12-21). DEC-035 and ADR-022 pin gpt-image-2, which cannot serve launch. komy chose to pick a newer model before the spike; no paid request was made.; invalidated: design/v031 delivery/v017 handoff/v048 |
+| 2026-12-21T16:18:48Z | options-rework | options-review | human:komy (architect) | DEC-046 proposed (supersedes DEC-035); SRC-067 |
+| 2026-12-21T16:20:06Z | options-review | designing | system-designer | DEC-046 decided by komy (Option A flare), DEC-035 superseded by DEC-046, Q-214 (complexity medium) and Q-215 (sunburst comparison picture) answered |

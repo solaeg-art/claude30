@@ -161,3 +161,31 @@ sha256: `571f4ac011a516796e217de0ad6559c19c34d41b9aceeff65347c74d26b1741f`
 ```
 The farm is in {county} County, Kenya.
 ```
+
+## Exact sent form of the s1.type blocks (pluralisation rule; F2)
+
+The `s1.type.<type>.<lang>` blocks above keep `{houses}` and `{birds}` as placeholders; their sha256 values are unchanged.
+The builder fills them as follows, and TASK-050 reuses this rule and the forms below byte for byte:
+
+- `{birds}` is the bird number as plain digits.
+- `{houses} house{s}`: when the number of houses is exactly 1 the words are `1 house` (singular, no `s`); for any other number the words are `<n> houses` (for example `2 houses`). The word `house` stays English in both languages (the instruction text is English; only the quoted labels change language).
+- In the sent text the block's first sentence is therefore `<Type> type: 1 house with <birds> birds.` or `<Type> type: <n> houses with <birds> birds.`; the `Labels for this type:` sentence follows unchanged.
+
+TASK-050 reuses the sent form (singular and plural rows below), not the placeholder template. The recorded template sha256 values above stay as the record of the text before filling.
+
+| Block | Houses | Exact sent form (`<birds>` = digits) | sha256 of that text |
+|---|---|---|---|
+| s1.type.layers.en | 1 | `Layers type: 1 house with <birds> birds. Labels for this type: "layer house", "feeders", "drinkers", "layer hens".` | `6542f338f0dce26f792eb5c4fff55e6f1813aeb379d99923a1efda7eafb20a71` |
+| s1.type.layers.en | 2 | `Layers type: 2 houses with <birds> birds. Labels for this type: "layer house", "feeders", "drinkers", "layer hens".` | `9ac27bf7c16796352beba49387e4bc71f7fd7fd57a4d7b2382e06c92e7c7008c` |
+| s1.type.broilers.en | 1 | `Broilers type: 1 house with <birds> birds. Labels for this type: "broiler house", "feeders", "drinkers", "broiler chickens".` | `75b59781a106f6ecdb56c2a093e8967f053743225b8e751d5bb2fd8898c95060` |
+| s1.type.broilers.en | 2 | `Broilers type: 2 houses with <birds> birds. Labels for this type: "broiler house", "feeders", "drinkers", "broiler chickens".` | `9af346d7601c11631d0c34010de9c83d9de9acda34f71507f0eb97297011ee83` |
+| s1.type.kienyeji.en | 1 | `Kienyeji type: 1 house with <birds> birds. Labels for this type: "kienyeji house", "feeders", "drinkers", "kienyeji chickens".` | `9d6f2acde43475ca81f22366794bd4115d789d0aeb61bc81d4041b44d13e9688` |
+| s1.type.kienyeji.en | 2 | `Kienyeji type: 2 houses with <birds> birds. Labels for this type: "kienyeji house", "feeders", "drinkers", "kienyeji chickens".` | `fd7d5189017ce36f9140bc3fa620a82aa9e08b59b0d94cc355f23f2d26cb6368` |
+| s1.type.layers.sw | 1 | `Layers type: 1 house with <birds> birds. Labels for this type: "banda la kuku wa mayai", "vyombo vya chakula", "vyombo vya maji", "kuku wa mayai".` | `0aafd2eece2647bbbf1cddd4dfa8733cbe3b9f26c9fb8b7608495aa1dc38cf7d` |
+| s1.type.layers.sw | 2 | `Layers type: 2 houses with <birds> birds. Labels for this type: "banda la kuku wa mayai", "vyombo vya chakula", "vyombo vya maji", "kuku wa mayai".` | `029df0f8c08075f201a46642115d64395f3a23b5f3d723d00d5e64c54cae1191` |
+| s1.type.broilers.sw | 1 | `Broilers type: 1 house with <birds> birds. Labels for this type: "banda la kuku wa nyama", "vyombo vya chakula", "vyombo vya maji", "kuku wa nyama".` | `3773aef5d9855206fcbd656acbbca809ab4f4d65a81dd68f1392993ec3fbdec0` |
+| s1.type.broilers.sw | 2 | `Broilers type: 2 houses with <birds> birds. Labels for this type: "banda la kuku wa nyama", "vyombo vya chakula", "vyombo vya maji", "kuku wa nyama".` | `4875d72d5f3ade7e8a81e7b4f7891ef124912e961854c33fa3f1dbb9f6d6f0a3` |
+| s1.type.kienyeji.sw | 1 | `Kienyeji type: 1 house with <birds> birds. Labels for this type: "banda la kuku wa kienyeji", "vyombo vya chakula", "vyombo vya maji", "kuku wa kienyeji".` | `015468317c8fe2b85603b7a07a848a659ca777deb9e026f6704dafda50d85422` |
+| s1.type.kienyeji.sw | 2 | `Kienyeji type: 2 houses with <birds> birds. Labels for this type: "banda la kuku wa kienyeji", "vyombo vya chakula", "vyombo vya maji", "kuku wa kienyeji".` | `e053acc1b977be85dd09b17dc119e437bb63499a8a318365099143f12a41bd19` |
+
+Fixtures sent: `1 house` for layers-only, broilers-only, kienyeji-only and every type of mix; `2 houses` for large-flock (layers).

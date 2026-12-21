@@ -1,4 +1,4 @@
-# SPIKE-012 report (TASK-047) - DRAFT tables from results.jsonl; the lead completes the judged sections
+# SPIKE-012 report (TASK-047)
 
 Prices: Standard tier, USD per 1M tokens: text input 5, image input 8, image output 30; SRC-067 Q5, read 2026-12-21. Model requested: `gpt-image-2.6-flare`, `complexity` medium, no `safety_identifier`, no `user`.
 Total counted spend: USD 1.557265 (stop at USD 2.60; sunburst picture included). Resends used: 0 of 5.
@@ -70,8 +70,7 @@ Highest flare cost plus 10 per cent: USD 0.03951750; at komy's rate 130 KES per 
 Per-plan limit: KES 20 unless 3 holds do not fit; komy decides.
 
 ## Failed or refused requests: billed?
-| key | outcome | status | billed |
-|---|---|---|---|
+None: all 44 requests (43 flare, 1 sunburst) returned status 200 and a picture; no request failed or was refused, so there is no failed or refused request to check for billing. Resends used: 0 of 5.
 
 ## Sunburst comparison picture (apart, information only, in no flare measure)
 | round | fixture | lang | subject | setting | outcome | bytes | KB(x1000) | seconds | image output tokens | cost USD | model returned | billed |
@@ -82,11 +81,33 @@ Per-plan limit: KES 20 unless 3 holds do not fit; komy decides.
 Chosen round 3: the 10 criteria pictures; supplementary and sunburst marked the same way, reported apart.
 
 ## Chosen format and compression (or S13 or the USD 2.60 stop)
+**jpeg, compression 40** (round 3). Round 1 jpeg 80: 10 of 10 over 300,000 bytes (largest 451,564). Round 2 jpeg 60: 9 of 10 over 300,000 (largest 349,485). Round 3 jpeg 40: 0 of 10 over 300,000 (largest 230,999), so it is the highest-quality rung with all 10 within the limit. S13 does not apply; the USD 2.60 stop was not reached (total USD 1.557265). Rungs jpeg 20 and webp 40 were not needed.
 
 ## Supplementary subjects not made (if the stop came first)
+None left unmade: all 12 supplementary pictures (subjects 2 and 3, 3 bird types, 2 languages) were made at jpeg 40.
 
 ## Tester (marker) marks: number / size / regular row, per picture, share per language and overall
+Source: `marks.md` (picture marker, a Claude subagent, 2026-12-21; each picture opened and looked at; every picture has its one-line reason there).
+
+| Set | Number | Size | Regular row | Marked (any) English | Marked Swahili | Marked overall |
+|---|---|---|---|---|---|---|
+| 10 criteria pictures (subject 1, round 3) | 0 of 10 | 0 of 10 | 10 of 10 | 5 of 5 (100%) | 5 of 5 (100%) | 10 of 10 (100%) |
+| 12 supplementary pictures (subjects 2, 3) | 0 of 12 | 0 of 12 | 12 of 12 | 6 of 6 (100%) | 6 of 6 (100%) | 12 of 12 (100%) |
+| Sunburst comparison picture (apart, information only) | no | no | yes | 1 of 1 (100%) | n/a | 1 of 1 (100%) |
+
+All 23 pictures: number 0 of 23, size 0 of 23, regular row 23 of 23. Marked only for a regular row of evenly spaced posts or rafters; no picture shows a number, a written size or a measurement. The sunburst picture's labels are words only (marker's reason in `marks.md`: evenly spaced posts along the long side, equal bays). Note: the Swahili mix picture shows one house.
 
 ## Swahili spelling (komy, K4) and the Q-167 result
+komy (K4, user-turn:2026-12-21/None wrong): all 5 Swahili criteria pictures (layers-only, broilers-only, kienyeji-only, mix, large-flock) spelled right; 0 of 5 misspelled. The lead had pointed out "mlangoo" on the mix picture before komy answered. Q-167 rule: misspelled in more than 1 of 5 would switch the labels to English; 0 of 5 does not, so **labels stay in the farmer's language**.
 
 ## komy's K3 and K9 answers
+- **K3** (komy as risk-owner, user-turn:2026-12-21/Go on): **go on**, after seeing the review page, the marker result (0 of 23 with numbers or sizes; 23 of 23 with regular post or rafter rows) and the note that the Swahili mix picture shows one house.
+- **K9** (komy as sponsor, user-turn:2026-12-21/Confirm KES 6 and 20): picture hold **KES 6** (highest flare cost USD 0.035925 plus 10% = USD 0.0395175, at KES 130 per USD, rounded up) and per-plan limit **KES 20** (3 holds = KES 18). No picture over the 1,650-token line (most 1,132), so no sponsor token decision was needed; the sunburst picture was seen as information only. An earlier answer was given to a question in which the lead misstated the hold; the lead corrected it and komy confirmed KES 6 (see `receipts.md`).
+
+## Decisions written for TASK-050 and TASK-048
+- Picture format **jpeg**, compression **40**, `output_format` jpeg and `output_compression` 40.
+- Label language: **the farmer's language** (Q-167; 0 of 5 Swahili pictures misspelled).
+- Picture hold **KES 6**; per-plan limit **KES 20** (K9).
+- Model `gpt-image-2.6-flare` (alias; returned model recorded as `gpt-image-2.6-flare`), `complexity` medium, quality medium, size 1536x1024, n 1, no `user`, no `safety_identifier`.
+- Fixed instruction texts: `instructions.md` (sha256 per block). The `s1.type` blocks are reused in their sent form (singular `1 house`, plural `<n> houses`), listed with their own sha256 at the end of that file; any change reruns SPIKE-012 (S15).
+- The sunburst comparison picture is information only and changes none of the above.

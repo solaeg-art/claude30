@@ -10,12 +10,12 @@
 Initiative: I-003
 Title: Rental home app with checked video tours (Kenya first, Qatar later)
 Created: 2026-12-18T08:27:53Z
-Status: requirements-review
-Current-owner: independent-challenger
+Status: requirements-rework
+Current-owner: business-analyst
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: SRC-007 structure fixed by researcher, requirements v002 frozen sha256:54c704137b07ca45bc063a7f812df2e8cd36f0e0c9574022e7ddc6c265bff8ab → next: independent-challenger
+Latest-handoff: requirements-001 CHANGES_REQUESTED: F-001 F-002 F-003 (high), F-004 F-005 F-006 F-007 F-008 F-009 F-010 (medium), F-011 F-012 (low) → next: business-analyst
 
 ## Profile
 Profile: sensitive
@@ -141,3 +141,4 @@ Coverage: not computed
 | --- | --- | --- | --- | --- |
 | 2026-12-18T08:27:55Z | intake | discovery | business-analyst | Requester confirmed restated idea (rental app where every listing has a recent checked video/3D tour so renters decide without travelling to many viewings), Kenya first then Qatar, own project: 'I'm thinking Kenya because I'm planning, to move there eventually. And this is for me. The project is mine. It's not for someone else. Yeah.' (user-turn:2026-12-18) |
 | 2026-12-21T20:10:40Z | discovery | requirements-review | independent-challenger | SRC-007 structure fixed by researcher, requirements v002 frozen sha256:54c704137b07ca45bc063a7f812df2e8cd36f0e0c9574022e7ddc6c265bff8ab |
+| 2026-12-21T20:13:57Z | requirements-review | requirements-rework | business-analyst | requirements-001 CHANGES_REQUESTED: F-001 F-002 F-003 (high), F-004 F-005 F-006 F-007 F-008 F-009 F-010 (medium), F-011 F-012 (low) |

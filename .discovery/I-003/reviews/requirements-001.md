@@ -97,4 +97,3 @@ Residual-risks: none
 
 | Finding | Pass | Closure | Note |
 | --- | --- | --- | --- |
-| none | - | - | First pass for this gate |

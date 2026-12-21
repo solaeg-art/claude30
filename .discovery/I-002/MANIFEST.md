@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: slicing
-Current-owner: delivery-slicer
+Status: readiness-review
+Current-owner: independent-challenger
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: delivery v017 approved by komy (delivery-rep) against sha256:dc5a7dc338e06d560a81214500832ffa9b966fe880a26b5996f6e938e067abc9; draft the Now-slice handoff packet → next: delivery-slicer
+Latest-handoff: handoff v048 frozen sha256:fbaccbc1f3e79deeb39c8e578cba1c765950162bb116c96d0fa7fda66e31769b for SLICE-012 at Base-sha e9ba68db22d30f3dc37f810c0cd66e1b08e8ebfc → next: independent-challenger
 
 ## Profile
 Profile: sensitive
@@ -189,6 +189,8 @@ Current-handoff: v046
 | handoff/v045 | handoff | v045 | sha256:7440a10c74f4c4b28d8a6668aec80926ecea0324d3edbc417efce68bd662458f | withdrawn |
 | handoff/v046 | handoff | v046 | sha256:ee285e1c02e2b05922bfcf36bf502e7745520af6a304ad70192ec07a26992f76 | invalidated |
 | delivery/v017 | delivery | v017 | sha256:dc5a7dc338e06d560a81214500832ffa9b966fe880a26b5996f6e938e067abc9 | approved |
+| handoff/v047 | handoff | v047 | sha256:44322f0444b3a1b2b44bf3bbf9733602f45f151579377e00afefa76e9c447929 | withdrawn |
+| handoff/v048 | handoff | v048 | sha256:fbaccbc1f3e79deeb39c8e578cba1c765950162bb116c96d0fa7fda66e31769b | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -1045,3 +1047,4 @@ Coverage: delivery v017 sha256:dc5a7dc338e06d560a81214500832ffa9b966fe880a26b599
 | 2026-12-21T03:01:51Z | ready-with-accepted-risks | slicing | delivery-slicer | gate 5 reopened by komy: SLICE-011 finished with TASK-040 merged as e9ba68d. komy cancelled the I-001 8-day test so Q-175 changed and nothing waits for I-001 day 8 any more. The delivery map must make SLICE-012 the Now slice and fold TASK-032 the hosted sitting into it or before it. Reopened by the lead under komy's standing approval of 2026-12-21 to approve plans up to launch; invalidated: delivery/v016 handoff/v046 |
 | 2026-12-21T03:17:23Z | slicing | delivery-approval | human:komy (product-owner) | delivery v017 frozen sha256:dc5a7dc338e06d560a81214500832ffa9b966fe880a26b5996f6e938e067abc9: SLICE-011 and SLICE-017 done, SLICE-012 Now with TASK-032 folded into its hosted sitting, no I-001 day-8 waits |
 | 2026-12-21T03:17:37Z | delivery-approval | slicing | delivery-slicer | delivery v017 approved by komy (delivery-rep) against sha256:dc5a7dc338e06d560a81214500832ffa9b966fe880a26b5996f6e938e067abc9; draft the Now-slice handoff packet |
+| 2026-12-21T03:18:47Z | slicing | readiness-review | independent-challenger | handoff v048 frozen sha256:fbaccbc1f3e79deeb39c8e578cba1c765950162bb116c96d0fa7fda66e31769b for SLICE-012 at Base-sha e9ba68db22d30f3dc37f810c0cd66e1b08e8ebfc |

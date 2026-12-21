@@ -26,3 +26,6 @@ The lead recorded these from komy's own answers in chat on 2026-12-21.
 
 - 2026-12-21: recorded.
 - 2026-12-21: TASK-040 (T-059) merged as PR 52 (e9ba68d) after CI 6277 passed, 7 skipped, twice. SLICE-011 finished.
+- 2026-12-21: handoff v048 (SLICE-012 AI pictures, TASK-047 to TASK-054 plus TASK-032) authorized under this standing approval (product-owner and risk-owner rows); readiness-041 READY WITH ACCEPTED RISKS, findings F-122 to F-126 carried into the task specs.
+- 2026-12-21: K8, the sponsor's allowance for SLICE-012's listed test lines and the three shared files (apps/core/jobs.py, config/settings/base.py, apps/ops/inventory.py): komy "Allow them (Recommended)" (user-turn:2026-12-21/Allow them). Anything not listed still stops and asks.
+- 2026-12-21: K1/K2 picture trial: komy chose "Now, guide me".

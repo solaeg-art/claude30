@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: readiness-review
-Current-owner: independent-challenger
+Status: readiness-rework
+Current-owner: delivery-slicer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: readiness-042 F-127 to F-133 addressed; Q-223 answered → next: independent-challenger
+Latest-handoff: readiness-043 NOT READY: F-134 (medium), F-135 (low) → next: delivery-slicer
 
 ## Profile
 Profile: sensitive
@@ -1119,3 +1119,4 @@ Coverage: delivery v018 sha256:ab68cd1bf91dba799277e5462a53925b5471f6b1e93a373ef
 | 2026-12-21T17:28:15Z | slicing | readiness-review | independent-challenger | SLICE-012 packet for requirements v041, design v036, delivery v018 |
 | 2026-12-21T17:30:59Z | readiness-review | readiness-rework | delivery-slicer | readiness-042 NOT READY: F-127 (high) to F-133 |
 | 2026-12-21T17:32:27Z | readiness-rework | readiness-review | independent-challenger | readiness-042 F-127 to F-133 addressed; Q-223 answered |
+| 2026-12-21T17:34:53Z | readiness-review | readiness-rework | delivery-slicer | readiness-043 NOT READY: F-134 (medium), F-135 (low) |

@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: design-review
-Current-owner: architecture-reviewer
+Status: design-approved
+Current-owner: delivery-slicer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: design-034 F-093 addressed → next: architecture-reviewer
+Latest-handoff: design v036 approved by komy (risk-owner) against sha256:3f59b8495b28ead50af50093644ee3bef0bd5dd7fba05301056cde6fc5be9838 → next: delivery-slicer
 
 ## Profile
 Profile: sensitive
@@ -54,7 +54,7 @@ Agent-toolkit-commit: 2db06e7f2ed25721f86de3aa95561f166d9c67c8
 
 ## Baselines
 Current-requirements: v041
-Current-design: v031
+Current-design: v036
 Current-delivery: v017
 Current-handoff: v048
 
@@ -201,7 +201,7 @@ Current-handoff: v048
 | design/v033 | design | v033 | sha256:5643d9e15edc3d0ea3137ded45f6dd153414af53fa04934339bda43164f2efac | withdrawn |
 | design/v034 | design | v034 | sha256:14320eaf445f8d93f8e387d46a1f9c1994b04c3b39e7071495b27c427ed2cb8d | withdrawn |
 | design/v035 | design | v035 | sha256:d94dd79d829349f1b3e739674fe0d66f75345f0f0975e18150a5bcf1e4032038 | withdrawn |
-| design/v036 | design | v036 | sha256:3f59b8495b28ead50af50093644ee3bef0bd5dd7fba05301056cde6fc5be9838 | candidate |
+| design/v036 | design | v036 | sha256:3f59b8495b28ead50af50093644ee3bef0bd5dd7fba05301056cde6fc5be9838 | approved |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -275,6 +275,8 @@ Current-handoff: v048
 | handoff/v048 | sha256:fbaccbc1f3e79deeb39c8e578cba1c765950162bb116c96d0fa7fda66e31769b | komy | product-owner | 2026-12-21T03:22:23Z | Yes, standing approval (Recommended) | user-turn:2026-12-21/Yes, standing approval | product-owner: the building team builds SLICE-012 AI pictures as TASK-047 to TASK-054 plus TASK-032 from e9ba68d, readiness-041 findings F-122 to F-126 carried into the task specs, komy asked only for money, accounts, sittings and new risks |
 | handoff/v048 | sha256:fbaccbc1f3e79deeb39c8e578cba1c765950162bb116c96d0fa7fda66e31769b | komy | risk-owner | 2026-12-21T03:22:30Z | Yes, standing approval (Recommended) | user-turn:2026-12-21/Yes, standing approval | risk-owner: every residual risk in v048 is one komy already accepted, and the new picture risk reading RISK-227 is still asked of komy in sitting A |
 | requirements/v041 | sha256:4119337e62644ed68bbf6437a966c22ec7a245d32afb5422f15408232780dafe | komy | product-owner | 2026-12-21T16:59:26Z | Approve v041 (Recommended) | user-turn:2026-12-21/Approve v041 (Recommended) | product-owner: the picture budget rules become fixed (overspend only from pictures already running, stop-all until room returns, confirmed farmers get pictures automatically later, one rule for short plan money, komy confirms the per-picture hold and KES 20 after SPIKE-012); amounts stay reversible; design v032 must be reworked to match before approval |
+| design/v036 | sha256:3f59b8495b28ead50af50093644ee3bef0bd5dd7fba05301056cde6fc5be9838 | komy | architect,data-owner | 2026-12-21T17:19:28Z | Approve v036 (Recommended) | user-turn:2026-12-21/Approve v036 (Recommended) | architect: pictures from gpt-image-2.6-flare (alias) with complexity medium, version and cost recorded with alerts, the new picture-money rules and the KES hold become fixed; switching to sunburst stays a settings change plus a SPIKE-012 rerun; delivery v017 and handoff v048 must be redone. data-owner: data handling unchanged (OpenAI only, no per-farmer id, allowed fields only); a later change to the request fields reopens the design. |
+| design/v036 | sha256:3f59b8495b28ead50af50093644ee3bef0bd5dd7fba05301056cde6fc5be9838 | komy | risk-owner | 2026-12-21T17:19:44Z | Approve (Recommended) | user-turn:2026-12-21/Risk approval Approve (Recommended) | risk-owner: the design's residual risks are fixed as accepted (including RISK-217 and RISK-228 in their v036 wording); a later design change that alters a risk needs a new acceptance; delivery and handoff are redone next. |
 
 ## Questions
 | ID | Class | Gate | Question | Answer-owner | Resolution-owner | Due | State | Answer | Receipt |
@@ -599,7 +601,7 @@ Current-handoff: v048
 | RISK-019 | risk-owner | accepted | komy | Accept all (Recommended): RISK-001 to RISK-016 and RISK-018 to RISK-020 as written in requirements v022 | user-turn:2026-12-11/Risks: Accept all (Recommended) | sha256:190a0ea94b127a73fbc4bd76be96673f246a775eb1324d3ed34bfedbef32a9fe |
 | RISK-020 | risk-owner | accepted | komy | Accept (Recommended): RISK-020 as written in requirements v041 | user-turn:2026-12-21/RISK-020 Accept (Recommended) | sha256:c6e991cb3378658a3c3e797532b8eaa4504561d8a482857584b6b6dd4c5ab343 |
 | RISK-216 | risk-owner | accepted | komy | Accept all (Recommended): design risks RISK-201 to RISK-226 as written in design v014 plus RISK-016 and RISK-017 | user-turn:2026-12-11/Risks: Accept all (Recommended) design v014 | sha256:55ab6444fdff87bc1579ae7694ec4483d2a75d1ae7faf6361929377eb1dd80de |
-| RISK-217 | risk-owner | accepted | komy | Accept all (Recommended): design risks RISK-201 to RISK-226 as written in design v014 plus RISK-016 and RISK-017 | user-turn:2026-12-11/Risks: Accept all (Recommended) design v014 | sha256:8da8f4f98623162d66336aad66a3f0966e858dbdb0a62775cee0c3cc5613ffec |
+| RISK-217 | risk-owner | accepted | komy | Accept (Recommended): RISK-217 as written in design v036 | user-turn:2026-12-21/RISK-217 Accept (Recommended) | sha256:922b311e175ebc2b10fb396be0bc18201d80e07e189e444a549c98b6be884734 |
 | RISK-218 | risk-owner | accepted | komy | Accept all (Recommended): design risks RISK-201 to RISK-226 as written in design v014 plus RISK-016 and RISK-017 | user-turn:2026-12-11/Risks: Accept all (Recommended) design v014 | sha256:614f31c44b3d04103f913f9828abefacf713e1aa77d65f1043bf3642f290544f |
 | RISK-219 | risk-owner | accepted | komy | Accept all (Recommended): design risks RISK-201 to RISK-226 as written in design v014 plus RISK-016 and RISK-017 | user-turn:2026-12-11/Risks: Accept all (Recommended) design v014 | sha256:80a592d8468514691db3d9a14d974f6283f3651cc69e440fe5a030c6a4db3c7d |
 | RISK-220 | risk-owner | accepted | komy | Accept all (Recommended): design risks RISK-201 to RISK-226 as written in design v014 plus RISK-016 and RISK-017 | user-turn:2026-12-11/Risks: Accept all (Recommended) design v014 | sha256:138dcb26e14af3c032ee9fa51e34448ee529448b8b711cfe13bd4820c0539561 |
@@ -610,9 +612,10 @@ Current-handoff: v048
 | RISK-226 | risk-owner | accepted | komy | Accept all (Recommended): design risks RISK-201 to RISK-226 as written in design v014 plus RISK-016 and RISK-017 | user-turn:2026-12-11/Risks: Accept all (Recommended) design v014 | sha256:2fc0e5af98ade5659bdcfaa5aec8cad59c13d2dd2534e74714a09388742ae7da |
 | RISK-227 | risk-owner | accepted | komy | Accept all three (Recommended) | user-turn:2026-12-14/Accept all three (Recommended) | sha256:1c2fa7afd57a2909b06e012f3015977e45f0d69323fc31a819bd4a397170c677 |
 | RISK-207 | risk-owner | accepted | komy | Accept (Recommended) | user-turn:2026-12-15/RISK-207: Accept (Recommended) | sha256:3647837b207662f595d575c0e9f5f03a5ce26f80ad144188cec69376f00bc043 |
+| RISK-228 | risk-owner | accepted | komy | Accept (Recommended): RISK-228 as written in design v036 | user-turn:2026-12-21/RISK-228 Accept (Recommended) | sha256:134082983664235ce6e3beac2ff61df5255c9ddd5646cbe977aabd151054c6c7 |
 
 ## Coverage
-Coverage: requirements v041 sha256:4119337e62644ed68bbf6437a966c22ec7a245d32afb5422f15408232780dafe: stage=requirements nodes=124 outcomes=1 requirements=75 verified=75 sliced=0 tasks=0
+Coverage: design v036 sha256:3f59b8495b28ead50af50093644ee3bef0bd5dd7fba05301056cde6fc5be9838: stage=design nodes=214 outcomes=1 requirements=100 verified=100 sliced=0 tasks=0
 
 ## Invalidations
 | When | From-gate | Impact | Invalidated | Reason | Human | Receipt |
@@ -1103,3 +1106,5 @@ Coverage: requirements v041 sha256:4119337e62644ed68bbf6437a966c22ec7a245d32afb5
 | 2026-12-21T17:14:19Z | design-rework | design-review | architecture-reviewer | design-033 F-090 to F-092 addressed; full picture-money sweep |
 | 2026-12-21T17:16:35Z | design-review | design-rework | system-designer | design-034 CHANGES_REQUESTED: F-093 (low, two failure-table rows) |
 | 2026-12-21T17:17:02Z | design-rework | design-review | architecture-reviewer | design-034 F-093 addressed |
+| 2026-12-21T17:18:24Z | design-review | design-approval | human:komy (architect) | design-035 PASS (no findings) |
+| 2026-12-21T17:19:45Z | design-approval | design-approved | delivery-slicer | design v036 approved by komy (risk-owner) against sha256:3f59b8495b28ead50af50093644ee3bef0bd5dd7fba05301056cde6fc5be9838 |

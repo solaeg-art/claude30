@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: requirements-review
-Current-owner: independent-challenger
+Status: requirements-approved
+Current-owner: system-designer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: F-117, F-118 rework; Q-222 one rule (user-turn:2026-12-21/Yes, one rule) → next: independent-challenger
+Latest-handoff: requirements v041 approved by komy (product-owner) against sha256:4119337e62644ed68bbf6437a966c22ec7a245d32afb5422f15408232780dafe → next: system-designer
 
 ## Profile
 Profile: sensitive
@@ -53,7 +53,7 @@ Agent-toolkit-commit: 2db06e7f2ed25721f86de3aa95561f166d9c67c8
 | --- | --- | --- | --- |
 
 ## Baselines
-Current-requirements: v035
+Current-requirements: v041
 Current-design: v031
 Current-delivery: v017
 Current-handoff: v048
@@ -197,7 +197,7 @@ Current-handoff: v048
 | requirements/v038 | requirements | v038 | sha256:9047789910fb329e49e5342df3aaf595c7fcffda7e0c35341e4ec160080d1f10 | withdrawn |
 | requirements/v039 | requirements | v039 | sha256:dd12d15cb8541f2e93cbc38c5ccd65e325c9076d9fca2cc3b54f37549d7e60e3 | withdrawn |
 | requirements/v040 | requirements | v040 | sha256:46894d45b90378e63dfbec3a7b7e8f3862d8fabe959e31e21b179e199f0af738 | withdrawn |
-| requirements/v041 | requirements | v041 | sha256:4119337e62644ed68bbf6437a966c22ec7a245d32afb5422f15408232780dafe | candidate |
+| requirements/v041 | requirements | v041 | sha256:4119337e62644ed68bbf6437a966c22ec7a245d32afb5422f15408232780dafe | approved |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -270,6 +270,7 @@ Current-handoff: v048
 | delivery/v017 | sha256:dc5a7dc338e06d560a81214500832ffa9b966fe880a26b5996f6e938e067abc9 | komy | delivery-rep | 2026-12-21T03:17:37Z | Yes, standing approval (Recommended) | user-turn:2026-12-21/Yes, standing approval | delivery-rep: the building team takes SLICE-012 as the next build, feasible as sliced, and the execution team owns estimates |
 | handoff/v048 | sha256:fbaccbc1f3e79deeb39c8e578cba1c765950162bb116c96d0fa7fda66e31769b | komy | product-owner | 2026-12-21T03:22:23Z | Yes, standing approval (Recommended) | user-turn:2026-12-21/Yes, standing approval | product-owner: the building team builds SLICE-012 AI pictures as TASK-047 to TASK-054 plus TASK-032 from e9ba68d, readiness-041 findings F-122 to F-126 carried into the task specs, komy asked only for money, accounts, sittings and new risks |
 | handoff/v048 | sha256:fbaccbc1f3e79deeb39c8e578cba1c765950162bb116c96d0fa7fda66e31769b | komy | risk-owner | 2026-12-21T03:22:30Z | Yes, standing approval (Recommended) | user-turn:2026-12-21/Yes, standing approval | risk-owner: every residual risk in v048 is one komy already accepted, and the new picture risk reading RISK-227 is still asked of komy in sitting A |
+| requirements/v041 | sha256:4119337e62644ed68bbf6437a966c22ec7a245d32afb5422f15408232780dafe | komy | product-owner | 2026-12-21T16:59:26Z | Approve v041 (Recommended) | user-turn:2026-12-21/Approve v041 (Recommended) | product-owner: the picture budget rules become fixed (overspend only from pictures already running, stop-all until room returns, confirmed farmers get pictures automatically later, one rule for short plan money, komy confirms the per-picture hold and KES 20 after SPIKE-012); amounts stay reversible; design v032 must be reworked to match before approval |
 
 ## Questions
 | ID | Class | Gate | Question | Answer-owner | Resolution-owner | Due | State | Answer | Receipt |
@@ -592,7 +593,7 @@ Current-handoff: v048
 | RISK-016 | risk-owner | accepted | komy | Accept all (Recommended): design risks RISK-201 to RISK-226 as written in design v014 plus RISK-016 and RISK-017 | user-turn:2026-12-11/Risks: Accept all (Recommended) design v014 | sha256:a6efb557dd91400007008a94669a62fec366defaa53523dca9445a398885846e |
 | RISK-018 | risk-owner | accepted | komy | Accept all three (Recommended) | user-turn:2026-12-14/Accept all three (Recommended) | sha256:34ffaf598c742e6ab96b71d3fa4b5d5b2bd5b1aba633365f47604b883c821da3 |
 | RISK-019 | risk-owner | accepted | komy | Accept all (Recommended): RISK-001 to RISK-016 and RISK-018 to RISK-020 as written in requirements v022 | user-turn:2026-12-11/Risks: Accept all (Recommended) | sha256:190a0ea94b127a73fbc4bd76be96673f246a775eb1324d3ed34bfedbef32a9fe |
-| RISK-020 | risk-owner | accepted | komy | Accept both (Recommended): RISK-006 and RISK-020 as written in requirements v025 | user-turn:2026-12-11/Risks: Accept both (Recommended) | sha256:0e51e8e520c56aa0d120b408c6fe5f30865a7a915f95bec60230e6b3544dbfda |
+| RISK-020 | risk-owner | accepted | komy | Accept (Recommended): RISK-020 as written in requirements v041 | user-turn:2026-12-21/RISK-020 Accept (Recommended) | sha256:c6e991cb3378658a3c3e797532b8eaa4504561d8a482857584b6b6dd4c5ab343 |
 | RISK-216 | risk-owner | accepted | komy | Accept all (Recommended): design risks RISK-201 to RISK-226 as written in design v014 plus RISK-016 and RISK-017 | user-turn:2026-12-11/Risks: Accept all (Recommended) design v014 | sha256:55ab6444fdff87bc1579ae7694ec4483d2a75d1ae7faf6361929377eb1dd80de |
 | RISK-217 | risk-owner | accepted | komy | Accept all (Recommended): design risks RISK-201 to RISK-226 as written in design v014 plus RISK-016 and RISK-017 | user-turn:2026-12-11/Risks: Accept all (Recommended) design v014 | sha256:8da8f4f98623162d66336aad66a3f0966e858dbdb0a62775cee0c3cc5613ffec |
 | RISK-218 | risk-owner | accepted | komy | Accept all (Recommended): design risks RISK-201 to RISK-226 as written in design v014 plus RISK-016 and RISK-017 | user-turn:2026-12-11/Risks: Accept all (Recommended) design v014 | sha256:614f31c44b3d04103f913f9828abefacf713e1aa77d65f1043bf3642f290544f |
@@ -607,7 +608,7 @@ Current-handoff: v048
 | RISK-207 | risk-owner | accepted | komy | Accept (Recommended) | user-turn:2026-12-15/RISK-207: Accept (Recommended) | sha256:3647837b207662f595d575c0e9f5f03a5ce26f80ad144188cec69376f00bc043 |
 
 ## Coverage
-Coverage: handoff v048 sha256:fbaccbc1f3e79deeb39c8e578cba1c765950162bb116c96d0fa7fda66e31769b: stage=handoff nodes=230 outcomes=1 requirements=99 verified=99 sliced=99 tasks=9
+Coverage: requirements v041 sha256:4119337e62644ed68bbf6437a966c22ec7a245d32afb5422f15408232780dafe: stage=requirements nodes=124 outcomes=1 requirements=75 verified=75 sliced=0 tasks=0
 
 ## Invalidations
 | When | From-gate | Impact | Invalidated | Reason | Human | Receipt |
@@ -1087,3 +1088,5 @@ Coverage: handoff v048 sha256:fbaccbc1f3e79deeb39c8e578cba1c765950162bb116c96d0f
 | 2026-12-21T16:51:44Z | requirements-rework | requirements-review | independent-challenger | F-115, F-116 rework; Q-221 answered; fourth pass agreed by komy (user-turn:2026-12-21/Yes, carry on) |
 | 2026-12-21T16:54:40Z | requirements-review | requirements-rework | business-analyst | requirements-038 CHANGES_REQUESTED: F-117, F-118 |
 | 2026-12-21T16:56:14Z | requirements-rework | requirements-review | independent-challenger | F-117, F-118 rework; Q-222 one rule (user-turn:2026-12-21/Yes, one rule) |
+| 2026-12-21T16:59:02Z | requirements-review | requirements-approval | human:komy (product-owner) | requirements-039 PASS (F-119 low, non-blocking) |
+| 2026-12-21T16:59:26Z | requirements-approval | requirements-approved | system-designer | requirements v041 approved by komy (product-owner) against sha256:4119337e62644ed68bbf6437a966c22ec7a245d32afb5422f15408232780dafe |

@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: design-approved
+Status: slicing
 Current-owner: delivery-slicer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: design v036 approved by komy (risk-owner) against sha256:3f59b8495b28ead50af50093644ee3bef0bd5dd7fba05301056cde6fc5be9838 → next: delivery-slicer
+Latest-handoff: delivery v018 approved by komy (product-owner,delivery-rep) against sha256:ab68cd1bf91dba799277e5462a53925b5471f6b1e93a373ef7f60b393f173e54; draft the Now-slice handoff packet → next: delivery-slicer
 
 ## Profile
 Profile: sensitive
@@ -55,7 +55,7 @@ Agent-toolkit-commit: 2db06e7f2ed25721f86de3aa95561f166d9c67c8
 ## Baselines
 Current-requirements: v041
 Current-design: v036
-Current-delivery: v017
+Current-delivery: v018
 Current-handoff: v048
 
 | Key | Type | Version | Hash | State |
@@ -202,6 +202,7 @@ Current-handoff: v048
 | design/v034 | design | v034 | sha256:14320eaf445f8d93f8e387d46a1f9c1994b04c3b39e7071495b27c427ed2cb8d | withdrawn |
 | design/v035 | design | v035 | sha256:d94dd79d829349f1b3e739674fe0d66f75345f0f0975e18150a5bcf1e4032038 | withdrawn |
 | design/v036 | design | v036 | sha256:3f59b8495b28ead50af50093644ee3bef0bd5dd7fba05301056cde6fc5be9838 | approved |
+| delivery/v018 | delivery | v018 | sha256:ab68cd1bf91dba799277e5462a53925b5471f6b1e93a373ef7f60b393f173e54 | approved |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -277,6 +278,7 @@ Current-handoff: v048
 | requirements/v041 | sha256:4119337e62644ed68bbf6437a966c22ec7a245d32afb5422f15408232780dafe | komy | product-owner | 2026-12-21T16:59:26Z | Approve v041 (Recommended) | user-turn:2026-12-21/Approve v041 (Recommended) | product-owner: the picture budget rules become fixed (overspend only from pictures already running, stop-all until room returns, confirmed farmers get pictures automatically later, one rule for short plan money, komy confirms the per-picture hold and KES 20 after SPIKE-012); amounts stay reversible; design v032 must be reworked to match before approval |
 | design/v036 | sha256:3f59b8495b28ead50af50093644ee3bef0bd5dd7fba05301056cde6fc5be9838 | komy | architect,data-owner | 2026-12-21T17:19:28Z | Approve v036 (Recommended) | user-turn:2026-12-21/Approve v036 (Recommended) | architect: pictures from gpt-image-2.6-flare (alias) with complexity medium, version and cost recorded with alerts, the new picture-money rules and the KES hold become fixed; switching to sunburst stays a settings change plus a SPIKE-012 rerun; delivery v017 and handoff v048 must be redone. data-owner: data handling unchanged (OpenAI only, no per-farmer id, allowed fields only); a later change to the request fields reopens the design. |
 | design/v036 | sha256:3f59b8495b28ead50af50093644ee3bef0bd5dd7fba05301056cde6fc5be9838 | komy | risk-owner | 2026-12-21T17:19:44Z | Approve (Recommended) | user-turn:2026-12-21/Risk approval Approve (Recommended) | risk-owner: the design's residual risks are fixed as accepted (including RISK-217 and RISK-228 in their v036 wording); a later design change that alters a risk needs a new acceptance; delivery and handoff are redone next. |
+| delivery/v018 | sha256:ab68cd1bf91dba799277e5462a53925b5471f6b1e93a373ef7f60b393f173e54 | komy | product-owner,delivery-rep | 2026-12-21T17:24:36Z | Approve v018 (Recommended) | user-turn:2026-12-21/Approve v018 (Recommended) | product-owner: SLICE-012 stays Now with TASK-032 in its hosted sitting; SPIKE-012 runs on flare plus one sunburst picture and komy confirms the hold and KES 20 in sitting A; reordering later redoes the map. delivery-rep: feasibility confirmed, not estimates; the execution team owns estimates; a later change invalidates the packet. |
 
 ## Questions
 | ID | Class | Gate | Question | Answer-owner | Resolution-owner | Due | State | Answer | Receipt |
@@ -615,7 +617,7 @@ Current-handoff: v048
 | RISK-228 | risk-owner | accepted | komy | Accept (Recommended): RISK-228 as written in design v036 | user-turn:2026-12-21/RISK-228 Accept (Recommended) | sha256:134082983664235ce6e3beac2ff61df5255c9ddd5646cbe977aabd151054c6c7 |
 
 ## Coverage
-Coverage: design v036 sha256:3f59b8495b28ead50af50093644ee3bef0bd5dd7fba05301056cde6fc5be9838: stage=design nodes=214 outcomes=1 requirements=100 verified=100 sliced=0 tasks=0
+Coverage: delivery v018 sha256:ab68cd1bf91dba799277e5462a53925b5471f6b1e93a373ef7f60b393f173e54: stage=delivery nodes=223 outcomes=1 requirements=100 verified=100 sliced=100 tasks=0
 
 ## Invalidations
 | When | From-gate | Impact | Invalidated | Reason | Human | Receipt |
@@ -1108,3 +1110,6 @@ Coverage: design v036 sha256:3f59b8495b28ead50af50093644ee3bef0bd5dd7fba05301056
 | 2026-12-21T17:17:02Z | design-rework | design-review | architecture-reviewer | design-034 F-093 addressed |
 | 2026-12-21T17:18:24Z | design-review | design-approval | human:komy (architect) | design-035 PASS (no findings) |
 | 2026-12-21T17:19:45Z | design-approval | design-approved | delivery-slicer | design v036 approved by komy (risk-owner) against sha256:3f59b8495b28ead50af50093644ee3bef0bd5dd7fba05301056cde6fc5be9838 |
+| 2026-12-21T17:19:52Z | design-approved | slicing | delivery-slicer | design v036 approved by komy (architect, data-owner, risk-owner) |
+| 2026-12-21T17:24:26Z | slicing | delivery-approval | human:komy (product-owner) | delivery v018 draft for requirements v041 and design v036; SLICE-012 Now |
+| 2026-12-21T17:24:36Z | delivery-approval | slicing | delivery-slicer | delivery v018 approved by komy (product-owner,delivery-rep) against sha256:ab68cd1bf91dba799277e5462a53925b5471f6b1e93a373ef7f60b393f173e54; draft the Now-slice handoff packet |

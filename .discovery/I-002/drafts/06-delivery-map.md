@@ -8,6 +8,72 @@
 > The product owner orders slices; the delivery representative confirms
 > feasibility. This team does not dictate estimates.
 >
+> Candidate v018 (2026-12-21), from delivery v017 (approved by komy
+> 2026-12-21T03:17:34Z as product owner and 03:17:37Z as delivery
+> representative under komy's standing approval of 2026-12-21,
+> sha256:dc5a7dc338e06d560a81214500832ffa9b966fe880a26b5996f6e938e067abc9),
+> against approved requirements v041 and approved design v036 (see
+> "Inputs (v018)"). Delivery v017 and handoff v048 were invalidated by the
+> change-control return from execution T-076 (MANIFEST.md reopens of
+> 2026-12-21T16:14:28Z at Gate 3, 16:31:36Z at Gate 2 and 17:00:35Z at
+> Gate 4): before SPIKE-012 (TASK-047) made any paid request, the lead
+> found OpenAI switches gpt-image-2 off on 2027-02-10, and komy chose to
+> pick the newer model first (receipt user-turn:2026-12-21/Pick newer
+> model first). TASK-047's run kit is prepared (offline proof 30 of 30)
+> and not run; no money was spent. This is the smallest change that
+> carries v041 and v036; what changes from v017, and nothing else:
+> 1. **The picture model (DEC-046 Option A, superseding DEC-035's model
+>    choice only).** SLICE-012's pictures come from the
+>    gpt-image-2.6-flare alias, not pinned, with `complexity` medium on
+>    every request (Q-214), no `user` or `safety_identifier` field; the
+>    answer's `model` and `usage` are recorded with every picture, settle
+>    takes the real cost from `usage`, and komy is alerted when the
+>    returned version changes, a picture costs more than the most-cost,
+>    or `usage` is missing (ADR-022 (1) to (4), RISK-228). The company
+>    (OpenAI), endpoint, quality, size, `n` and Ruling B are unchanged.
+> 2. **SPIKE-012 (sitting A) on flare,** with one
+>    gpt-image-2.6-sunburst comparison picture beside the first flare
+>    picture, reported to komy separately and never counted in flare's
+>    measures (Q-215; about USD 0.05, inside the USD 3 limit and the USD
+>    2.60 stop). It also measures image output tokens and cost by
+>    `usage` against the about 1,650-token line (RISK-217), records the
+>    returned `model` as the measured version, and records whether failed
+>    or refused requests are billed (FR-025's assumption). The prepared
+>    T-076 kit is reused, brought to these points at Gate 6.
+> 3. **komy's new money step after SPIKE-012 (Q-219, Q-220).** komy
+>    confirms the picture hold (SPIKE-012's highest measured flare cost
+>    plus 10 per cent, in KES) and, with it, the KES 20 per-plan limit
+>    again, raised if needed so 3 holds always fit. Until then test copies
+>    use the design's USD 0.043 (KES 6) placeholder; the release that
+>    makes the first real sending carries komy's confirmed values.
+> 4. **The picture-money rules of v041 and v036 "Money rules"** (Q-216
+>    (A), Q-217 (A), Q-222, generalising Q-218 and Q-221): the hold is a
+>    fixed KES amount, 3 holds at most the limit, checked by the re-sizing
+>    step; a cost above the hold comes from the plan's rest, then free
+>    room, and only what neither covers passes the KES 10,000 budget,
+>    recorded and alerted; while the month is over its budget no picture
+>    starts and confirmed farmers see step 2 at once with the drawing and
+>    the "could not be made now" line, their pictures made automatically
+>    once room returns or the month changes; whenever the rest cannot
+>    cover a hold it goes back to the month and the picture is retried
+>    from free room at counted visits; a billed failure is settled like any
+>    picture. These are SLICE-012's picture pot, worker and verification
+>    (VER-037 as in v041, VER-216 (8) and (9)), not a new slice.
+> 5. **Links:** SLICE-012 adds RISK-228 (new in design v036, accepted by
+>    komy as risk-owner); SLICE-009 and SLICE-010 record it not
+>    applicable. No other link changes: FR-023, FR-025, NFR-007, VER-037,
+>    VER-216, BR-011, RISK-020, RISK-217, ADR-019, ADR-020 and ADR-022
+>    were already SLICE-012's.
+> 6. **Which SLICE-012 tasks the change reaches** (for Gate 6, named only;
+>    see "Now"): TASK-047, TASK-049, TASK-050, TASK-051 and TASK-053, and
+>    TASK-052 only where its fixed "could not be made now" line and its
+>    counted-visit retry meet the "over budget" reason and the free-room
+>    retry. TASK-048, TASK-054 and TASK-032 change only their baseline
+>    references.
+> No slice, horizon or order changes: SLICE-012 stays Now with TASK-032
+> folded into its one hosted sitting, as in v017; SLICE-013 to SLICE-015
+> follow in that order; SLICE-016 is Later. Main is still e9ba68d.
+>
 > Candidate v017 (2026-12-21), from delivery v016 (approved by komy
 > 2026-12-18T13:55:49Z as product owner and 13:56:07Z as delivery
 > representative, sha256:8ffd53ae4f2dfaf0abd9ce3b205fc793cfd76a269f23bf32afd7d3d049ae7c33)
@@ -236,6 +302,34 @@
 > SLICE-008, which described the old planner. Ids that lapsed with the
 > rework (the old separate-validator risk and check, and every superseded
 > decision record) are not cited.
+>
+> Inputs (v018): approved requirements v041
+> (sha256:4119337e62644ed68bbf6437a966c22ec7a245d32afb5422f15408232780dafe,
+> approved by komy as product owner 2026-12-21T16:59:26Z, receipt
+> user-turn:2026-12-21/Approve v041 (Recommended)) and approved design v036
+> (sha256:3f59b8495b28ead50af50093644ee3bef0bd5dd7fba05301056cde6fc5be9838,
+> approved by komy as architect and data-owner 2026-12-21T17:19:28Z,
+> receipt user-turn:2026-12-21/Approve v036 (Recommended)). v041 is v035
+> word for word outside BR-011, FR-023, FR-025, NFR-007, VER-037, RISK-020,
+> "Exceptions", "Approval preconditions" point 5 and the question records
+> (passes 24 to 28: Q-216 to Q-222 and FR-025's failed-request
+> assumption). Design v036 is v031 outside ADR-019, ADR-020, ADR-022, DEC-046
+> (superseding DEC-035), the picture rows of "Integrations and public
+> contracts", "Money rules" ("Picture pot"), the picture failure rows,
+> "Capacity", "Spikes placed" (SPIKE-012 and its new sunburst comparison
+> row), flows 3, 10, 11 and 17, the picture state list, and in `05`
+> RISK-217, the new RISK-228 and VER-216 (passes 032 to 037); every other
+> requirement, design and decision reference below holds unchanged.
+> Decided records used: those of v017 with DEC-046 in place of DEC-035
+> (DEC-035 is cited only in history). Risks: RISK-020 (v041 wording),
+> RISK-217 and RISK-228 (v036 wording) are accepted by komy as risk-owner
+> on 2026-12-21 (MANIFEST.md "Risks"); every other risk SLICE-012 links
+> keeps its earlier acceptance. Open and non-blocking: Q-187 (SLICE-015),
+> Q-194 (FR-024's Example phrase, data-owner, still open after v041). WIP
+> limit: 1 Now slice. Execution repository: solaeg-art/kenya-poultry,
+> `main` at e9ba68db22d30f3dc37f810c0cd66e1b08e8ebfc, unchanged (see
+> "Repository"). The paragraphs below are v017's and earlier, kept for the
+> record.
 >
 > Inputs (v017): the same approved requirements v035
 > (sha256:9b298bf9706d7e735ad5d31a3a38c9ebef3176169df96aaea1d02bff123f86b1)
@@ -808,10 +902,16 @@ SPIKE-010's task first.
 **SLICE-012 - A farmer gets up to 3 AI pictures with his step 2, the first
 shown big directly above our exact drawing under a bold band saying it is
 a picture only, not his size or number of birds; made by the background
-worker within a KES 10,000 monthly picture budget, from a request that
-sends no house size (Ruling B); pictures start and stop exactly as the
-picture-company status record allows. Starts with SPIKE-012; ends with the
-one hosted sitting, which also carries TASK-032.**
+worker from the gpt-image-2.6-flare model within a KES 10,000 monthly
+picture budget that only pictures already running can pass, from a
+request that sends no house size (Ruling B); pictures start and stop
+exactly as the picture-company status record allows. Starts with SPIKE-012
+on flare; ends with the one hosted sitting, which also carries TASK-032.**
+
+Why now (v018): unchanged from v017. The return from T-076 changed the
+picture model and the picture-money rules inside this slice, not its
+outcome, order or precondition; nothing was built or merged for it yet
+(main e9ba68d), so the slice restarts at SPIKE-012 with the prepared kit.
 
 Why now (v017): it is next in the order komy approved (v013 to v016), and
 its one building precondition is met: SLICE-011's money lock, which the
@@ -837,6 +937,28 @@ lead-approvable under the standing approval of 2026-12-21):
    risk-owner, not on with the slice), and, with a Swahili speaker komy
    trusts if wanted, whether the Swahili labels are spelled right in at
    least 4 of 5 pictures (Q-167: otherwise English labels, automatically).
+   **(v018)** Status from T-076: komy has created the spike project
+   "kenya-poultry-spike" and its key, saved as this cloud environment's
+   network secret for `api.openai.com` (no file or process holds it), and
+   said prepaid credit and the project spend limit are each under USD 3;
+   the run kit is prepared and proven offline. What sitting A now holds,
+   per design v036 "Spikes placed": the run on gpt-image-2.6-flare with
+   `complexity` medium (DEC-046, Q-214); one gpt-image-2.6-sunburst
+   comparison picture beside the first flare picture, read by komy
+   separately, not a pass or fail (Q-215; moving to sunburst would be
+   komy's decision as architect, then a money-settings change and a
+   SPIKE-012 rerun, outside this slice); the report adds each picture's
+   image output tokens and cost by `usage` against the about 1,650-token
+   line, the returned `model` value, and whether failed or refused
+   requests were billed. Then **komy confirms the picture hold** (the
+   report's highest flare cost plus 10 per cent, in KES at their rate that
+   day) **and the per-plan limit again** (KES 20, raised if needed so 3
+   holds fit; Q-219, Q-220), as sponsor. If a picture uses more than about
+   1,650 tokens, the limit and the KES 10,000 budget go back to komy as
+   sponsor (DEC-041), or quality, size or `complexity` is lowered by a
+   money-settings change; either is komy's, not the building team's. After
+   the run komy deletes the key and removes the network secret, both
+   recorded (VER-205).
 2. **One reading of SLICE-012's new Swahili lines** (the Q-090 and Q-177
    practice: before the piece that adds them joins main), offered together
    in one batch in chat, not at a console.
@@ -844,7 +966,16 @@ lead-approvable under the standing approval of 2026-12-21):
    the console and tablet: backup, deploy, exchange rate, TASK-032's
    SLICE-010 checks, SLICE-012's hosted checks and the picture-key
    rehearsal of VER-213.
-No new money decision is needed beyond the spike credit: test copies
+(v018) One new money decision is komy's in this slice: the picture hold
+and the per-plan limit confirmed together after SPIKE-012 (above). Test
+copies still spend nothing (both stand-ins) and use the design's USD 0.043
+(KES 6) placeholder hold until then; the KES 10,000 budget stays komy's
+DEC-041 value. komy's confirmed hold and limit enter the money settings by
+a money-settings change through the re-sizing step, which refuses
+settings where 3 holds exceed the limit; this slice enters them when the
+report is in before its last building task, and in any case the release
+that makes the first real sending carries them (design v036 "Money
+rules"). (v017 text:) No new money decision is needed beyond the spike credit: test copies
 spend nothing (both stand-ins), and the KES 10,000 picture budget and KES
 20 per plan are already komy's decision (DEC-041). The production OpenAI
 key, its usage limit (about KES 12,500) and the zero-retention choice
@@ -857,6 +988,46 @@ sets only the output format, the compression value and the label language
 spike's answer is a stop (over 300 KB with no setting that fixes it, or
 numbers or bays above komy's tolerance), the slice stops at that point
 and returns to the risk-owner or Gate 4, as design "Spikes placed" says.
+(v018) The stand-in returns settable made-up `model` and `usage` values
+(ADR-022 (3)), so the version alert, settle from `usage`, the excess,
+budget-pass, stop-all, automatic-recovery and one-rule paths are built and
+proven offline with made-up costs and the placeholder hold, without the
+spike. The spike's answer also sets the hold and limit komy confirms; over
+the 1,650-token line it goes back to komy as sponsor, as above, and the
+slice waits only for that decision, not for a design change. Choosing
+sunburst instead of flare would be a design change returned through the
+lead, never absorbed by the packet.
+
+### SLICE-012's tasks under v018 (for Gate 6; ids only, no task detail)
+Handoff v048 split SLICE-012 into TASK-047 to TASK-054 with TASK-032.
+Gate 6 rewrites the packet from approved requirements v041, design v036
+and this map, carrying the change only into the tasks it reaches and
+keeping every other criterion as approved in v048:
+- **TASK-047 (SPIKE-012):** the flare model, `complexity` medium, the
+  sunburst comparison picture reported apart, tokens and cost by `usage`
+  against the 1,650-token line, the returned `model`, billed failures,
+  and the hold and limit put to komy (Q-219, Q-220); the T-076 kit and its
+  offline proof are reused and brought to these points.
+- **TASK-049 (picture pot):** the KES picture hold and the 3-holds check
+  in the money settings and re-sizing step, the rate warning and its
+  alert, the excess, budget-pass, stop-all and one-rule rules of "Money
+  rules", and VER-037 as in v041 (heavier-picture fixture, returned-hold
+  and charged-failure checks).
+- **TASK-050 (request and connector):** the flare alias and `complexity`
+  medium in money settings and request, no `safety_identifier`, `model`
+  and `usage` recorded, the version, cost-above-most-cost and
+  usage-missing alerts, the stand-in's settable values (VER-216 (8)).
+- **TASK-051 (worker):** settle from `usage`, a picture with no `usage`
+  stored at its hold as an estimate, the "over budget" failure with its
+  automatic making once room returns or the month changes, and the
+  "did not fit" rest release with the free-room retry (VER-216 (9)).
+- **TASK-052 (page):** only where its fixed "could not be made now" line
+  and its counted-visit retry meet the "over budget" reason and the
+  free-room retry.
+- **TASK-053 (end-to-end proof):** VER-037's v041 cases and a budget pass
+  on the busy test copy with made-up costs above the hold.
+- **TASK-048, TASK-054 and TASK-032:** unchanged apart from their
+  baseline references.
 
 ### SLICE-017 as Now in v016 (kept for the record)
 **SLICE-017 - Claude's explaining words reach the farmer when their only
@@ -1019,9 +1190,9 @@ packet decides, with the lead):
 | SLICE-015 VER-039 run | The check, its reviewed lists (allow-list, time words, ordinal phrases, trigger and laying-end words with short forms, safe phrases; v016), the AI instructions and the slot list being those of the launch release, so SLICE-017 first; a closed test copy; komy's Anthropic organization and a separate test workspace and key | DEC-042 Option A and design v017 "Deployment" Keys, "Rollout" step 6 | None: the run measures the launch release, so it comes last before launch, and again after any later pre-launch change to those parts. The closed copy follows the spike-copy pattern SPIKE-011 first uses |
 | SLICE-012 | SLICE-011 | The picture pot is checked under the same month-row lock as the Claude pot, with the same 7-day clock | Met 2026-12-21: SLICE-011 done, TASK-040 included (e9ba68d). One lock by design (design v022 "Changes in pass 021") |
 | SLICE-012 big first picture and bold band | SLICE-010's restyled drawing on main | Picture 1 sits directly above the exact drawing, and the band line points the farmer to "the measured drawing below" (ADR-020 (5), ADR-023 (1)) | Met: the restyle merged 2026-12-15 (pull request 47); on test copies the stand-in picture fills picture 1's place (FR-026) |
-| SLICE-012 picture settings | SPIKE-012 (an OpenAI spike key on a spike copy, under USD 3), run with the pass-021 instructions and the Ruling B request only | Picture size, format and whether labels are in Swahili or English (Q-167); the share of pictures showing a number, a size or a regular row of posts or rafters, reported to the risk-owner (RISK-227) | Build against the picture stand-in; SPIKE-012's result sets the format, compression and label language before the slice's hosted check; numbers or bays above the risk-owner's tolerance go back to the risk-owner, not on with the slice |
+| SLICE-012 picture settings | SPIKE-012 (an OpenAI spike key on a spike copy, under USD 3), run with the pass-021 instructions and the Ruling B request only; (v018) on gpt-image-2.6-flare with `complexity` medium, plus one sunburst comparison picture (DEC-046, Q-214, Q-215) | Picture size, format and whether labels are in Swahili or English (Q-167); the share of pictures showing a number, a size or a regular row of posts or rafters, reported to the risk-owner (RISK-227); (v018) tokens and cost by `usage`, the measured `model` version, whether failures are billed, and from them the picture hold and per-plan limit komy confirms (Q-219, Q-220) | Build against the picture stand-in with settable `model` and `usage` and the USD 0.043 placeholder hold; SPIKE-012's result sets the format, compression and label language before the slice's hosted check, and komy's confirmed hold and limit enter by a money-settings change; numbers or bays above the risk-owner's tolerance go back to the risk-owner, and more than about 1,650 tokens a picture goes back to komy as sponsor (DEC-041), not on with the slice |
 | SLICE-012 hosted parts | The hosted test copy and komy's one guided sitting at the slice's end (v017: no I-001 window; TASK-032 runs in the same sitting) | SPIKE-005's log inventory repeated with picture addresses, VER-038's outbound check, VER-213's picture switch-off | Local parts do not wait; every building task merges before the sitting |
-| SLICE-012 SPIKE-012 sitting | komy's OpenAI organization with prepaid credit (under USD 3) and a spike key, created and deleted by komy (Q-175 "Accounts: just before needed") | The spike needs a real picture call; test copies never hold a key (CON-004) | Building tasks use the picture stand-in and do not wait; only the format, compression and label-language values, and the go-on decision on RISK-227, wait for the report |
+| SLICE-012 SPIKE-012 sitting | komy's OpenAI organization with prepaid credit (under USD 3) and a spike key, created and deleted by komy (Q-175 "Accounts: just before needed") | The spike needs a real picture call; test copies never hold a key (CON-004) | Building tasks use the picture stand-in and do not wait; only the format, compression and label-language values, the go-on decision on RISK-227 and (v018) komy's confirmed hold and limit wait for the report. (v018) Met in part per T-076: the spike project and key exist as the environment's network secret, credit and spend limit each under USD 3; komy deletes the key and removes the secret after the run |
 | SLICE-013 | SLICE-011 | The overall 60 is counted inside the one locked step | The per-address 5 and the alerts (a) to (c) need no locked step and could ship before SLICE-011 if komy changes the order |
 | SLICE-014 | SLICE-010 to SLICE-012 | The harm pause stops step 2, pictures and remakes, and its money rules (Confirm during a pause, held result) act on both pots | None: the pause is defined over step 2, money and pictures |
 | SLICE-015 | SLICE-009 to SLICE-014 and SLICE-017 | Startup checks cover every table, wording, setting and record the earlier slices add; the VER-039 run measures SLICE-017's check | A check can ship with the slice that adds its item; SLICE-015 then completes the set |
@@ -1038,7 +1209,7 @@ Includes: Retirement (ADR-018, ADR-016 (5), DEC-025, DEC-031): the budget bands 
 Carries: The table gap and case-order paths (ADR-017 (10), RISK-220) are tested with made-up tables built to fail, since approved tables should not produce them. Q-164 (a) (ready-to-lay lag 0 weeks), Q-165 (a) and (b) (dip sentence and restock line) and the pinned VER-214 lines are built as approved in v026, the build's pinned fixture lines guarding the wording entries (ADR-023 (6)).
 Packet-watch: Every removed or changed planner test at the base is listed by name with its sponsor allowance, and any change to a test outside `apps/planner`'s own tests stops the slice (CON-001). No template, style, URL or deploy file outside the planner changes (design "Order of edits to shared files"); the front-page link and tab are unchanged, and VER-211's switch-off comparison is re-run because the planner's own pages change. If a requirement cannot be met inside ADR-016, ADR-017, ADR-023 or ADR-024 as written, building stops and returns to planning.
 Dependencies: SLICE-002's plumbing merged at 1756d3c; for the hosted deploy, every SLICE-009 task merged and komy's Swahili reading recorded (no I-001 precondition, Q-176)
-Not-applicable: RISK-008 - the materials list is part of step 2, SLICE-010; RISK-009 - nothing real leaves a test copy, and the inventory exception, Anthropic's terms and the lawyer's transfer check are SLICE-012, SLICE-015 and SLICE-016; RISK-015 - test copies send nothing to Anthropic, and the keeping arrangement is recorded in SLICE-015 and SLICE-016; RISK-202 - the production host is SLICE-016; RISK-205 - the refusal classes and alert (c) are SLICE-013; RISK-210 - harm pauses and corrected-table releases are SLICE-014; RISK-211 - no money ledger exists before SLICE-011; RISK-212 - remakes are SLICE-014; RISK-213 - the planner stays closed in production, and the production repair steps arrive with the money in SLICE-011; RISK-216 - pictures are SLICE-012; RISK-227 - added by design v022 after this slice was done, and pictures are SLICE-012; ADR-007 - the Claude pot is SLICE-011, and test copies spend nothing; ADR-008 - the Anthropic sentence and its arrangement setting are unchanged, and the production match check is SLICE-015; ADR-009 - the rights section and delete-now are SLICE-010; ADR-010 - the inventory exception is SLICE-012; ADR-011 - step 1 has no drawing, the drawing is SLICE-010; ADR-012 - the harm pause is SLICE-014; ADR-013 - daily limits are SLICE-013; ADR-019 - the picture pot is SLICE-012; ADR-020 - pictures are SLICE-012; ADR-021 - the status record is SLICE-012; ADR-022 - the picture connector is SLICE-012
+Not-applicable: RISK-008 - the materials list is part of step 2, SLICE-010; RISK-009 - nothing real leaves a test copy, and the inventory exception, Anthropic's terms and the lawyer's transfer check are SLICE-012, SLICE-015 and SLICE-016; RISK-015 - test copies send nothing to Anthropic, and the keeping arrangement is recorded in SLICE-015 and SLICE-016; RISK-202 - the production host is SLICE-016; RISK-205 - the refusal classes and alert (c) are SLICE-013; RISK-210 - harm pauses and corrected-table releases are SLICE-014; RISK-211 - no money ledger exists before SLICE-011; RISK-212 - remakes are SLICE-014; RISK-213 - the planner stays closed in production, and the production repair steps arrive with the money in SLICE-011; RISK-216 - pictures are SLICE-012; RISK-227 - added by design v022 after this slice was done, and pictures are SLICE-012; RISK-228 - added by design v036 after this slice was done; it is about the picture model, and pictures are SLICE-012; ADR-007 - the Claude pot is SLICE-011, and test copies spend nothing; ADR-008 - the Anthropic sentence and its arrangement setting are unchanged, and the production match check is SLICE-015; ADR-009 - the rights section and delete-now are SLICE-010; ADR-010 - the inventory exception is SLICE-012; ADR-011 - step 1 has no drawing, the drawing is SLICE-010; ADR-012 - the harm pause is SLICE-014; ADR-013 - daily limits are SLICE-013; ADR-019 - the picture pot is SLICE-012; ADR-020 - pictures are SLICE-012; ADR-021 - the status record is SLICE-012; ADR-022 - the picture connector is SLICE-012
 
 ## SLICE-010 - A farmer confirms his step 1 and gets step 2 with our exact drawing, and can delete his plan himself
 Owning-gate: 5
@@ -1051,7 +1222,7 @@ Includes: SPIKE-010 first (design "Spikes placed"): a drawing sample of the smal
 Carries: RISK-018 (linked from v013, since ADR-011 links it in design v022): the restyled drawing stays the exact one to build from, with its own fixed lines, so the big AI picture SLICE-012 puts above it has a measured drawing to point to; the picture side of RISK-018 is SLICE-012's. From SLICE-009 (see "Done", "SLICE-009 carry-overs"): step 2 and the drawing show the houses and other places that step 1 leaves out, and the land line arrives with the drawing (komy, 2026-12-12); the old drawing code kept by TASK-023 is replaced, and every old drawing test removed or changed is named with the property it checked, the test that now covers it and the sponsor's allowance (ADR-018, VER-219, RISK-223). The number rule is settled in v029 (Q-180, Q-184, Q-185) and the Hakuna wording rides here (Q-179). Design v017's "once" and "at once" reading (ADR-004 (3a)) is decided in the allow-list review, and the NFR-006 set then holds an English case of that decision.
 Packet-watch: the new public POST addresses (confirm, delete) answer the 200 "not available" page with the switch off and post the token in the body, like the kept addresses (ADR-005, ADR-014). Step 2's fixed cost lines (for example a county business permit) must pass the existing no-fee and money-path build checks unchanged (CON-002). Any planner test changed is named with its allowance as in SLICE-009. No template, style, URL or deploy file outside the planner changes; VER-211's switch-off comparison is re-run because the planner's pages change. The restyle's packet names every existing drawing test it changes with the property it checked and the test that now covers it (ADR-018, VER-219, RISK-223); a measured check is never loosened to pass. Main has moved from MANIFEST.md's Base-sha 4aedfda to b44fb93 by handoff v041's own merges (pull requests 38 to 45) and T-053 (pull request 46, outside v041); Gate 6 assesses that drift and records the new base before the packet is approved.
 Dependencies: SLICE-009 (done, on main since 5407f99); SPIKE-010's yes (met); for the restyle, the delivered drawing on main at b44fb93 (met: merged as pull request 47); for TASK-032, the restyle merged and komy's reading recorded (met 2026-12-15), SLICE-012's building tasks merged (v017: TASK-032 runs in SLICE-012's one hosted sitting; the I-001 condition was removed when komy cancelled the 8-day test on 2026-12-21), with komy at the console
-Not-applicable: NFR-004 - links and tokens are made as in SLICE-002, unchanged, and picture keys are SLICE-012; RISK-009 - nothing real leaves a test copy, and the transfer records are SLICE-015 and SLICE-016; RISK-014 - no new store, delete-now uses the planner database as built; RISK-202 - the production host is SLICE-016; RISK-205 - the refusal classes and alert (c) are SLICE-013; RISK-207 - no shared file is edited in this slice; RISK-210 - harm pauses and corrected-table releases are SLICE-014; RISK-211 - set-asides arrive with SLICE-011; RISK-212 - remakes are SLICE-014; RISK-213 - the production repair steps arrive with the money in SLICE-011 and the harm pause in SLICE-014; RISK-216 - pictures are SLICE-012; RISK-221 - pictures are SLICE-012; RISK-227 - it is about the AI picture, which is SLICE-012; the restyled drawing draws timber only at corners, door, eave and ridge (ADR-011 (8c)) and is checked for it (ADR-011 (7) (x)); ADR-007 - releasing set-asides when step 2 is shown or the plan is deleted arrives with the Claude pot in SLICE-011; ADR-010 - the inventory exception is SLICE-012; ADR-012 - this slice raises the step 2 count once per plan, and remakes, which must not count again, are SLICE-014; ADR-013 - daily limits are SLICE-013, and Confirm and step 2 are never limited daily; ADR-015 - no shared file is edited in this slice; ADR-019 - the picture pot is SLICE-012; ADR-020 - pictures are SLICE-012; ADR-022 - the picture connector is SLICE-012
+Not-applicable: NFR-004 - links and tokens are made as in SLICE-002, unchanged, and picture keys are SLICE-012; RISK-009 - nothing real leaves a test copy, and the transfer records are SLICE-015 and SLICE-016; RISK-014 - no new store, delete-now uses the planner database as built; RISK-202 - the production host is SLICE-016; RISK-205 - the refusal classes and alert (c) are SLICE-013; RISK-207 - no shared file is edited in this slice; RISK-210 - harm pauses and corrected-table releases are SLICE-014; RISK-211 - set-asides arrive with SLICE-011; RISK-212 - remakes are SLICE-014; RISK-213 - the production repair steps arrive with the money in SLICE-011 and the harm pause in SLICE-014; RISK-216 - pictures are SLICE-012; RISK-221 - pictures are SLICE-012; RISK-227 - it is about the AI picture, which is SLICE-012; the restyled drawing draws timber only at corners, door, eave and ridge (ADR-011 (8c)) and is checked for it (ADR-011 (7) (x)); RISK-228 - it is about the AI picture model behind the flare alias, which is SLICE-012; the drawing is drawn by the planner from stored numbers and calls no model; ADR-007 - releasing set-asides when step 2 is shown or the plan is deleted arrives with the Claude pot in SLICE-011; ADR-010 - the inventory exception is SLICE-012; ADR-012 - this slice raises the step 2 count once per plan, and remakes, which must not count again, are SLICE-014; ADR-013 - daily limits are SLICE-013, and Confirm and step 2 are never limited daily; ADR-015 - no shared file is edited in this slice; ADR-019 - the picture pot is SLICE-012; ADR-020 - pictures are SLICE-012; ADR-022 - the picture connector is SLICE-012
 
 ## SLICE-011 - komy's Claude month never passes KES 25,000, and every confirmed farmer's step 2 stays paid for
 Owning-gate: 5
@@ -1080,14 +1251,14 @@ Not-applicable: RISK-002 - no table or table version changes, and a passed ordin
 
 ## SLICE-012 - A farmer gets up to 3 AI pictures with step 2, the first big above our drawing under a bold band, with no house size sent, within the picture budget, only while the status record allows
 Owning-gate: 5
-Links: OUTCOME-001, BR-003, BR-011, BR-012, BR-015, FR-011, FR-023, FR-024, FR-025, FR-026, NFR-002, NFR-004, NFR-007, CON-001, CON-002, CON-003, CON-004, CON-005, CON-006, CON-007, RISK-001, RISK-009, RISK-017, RISK-018, RISK-020, RISK-201, RISK-203, RISK-206, RISK-207, RISK-208, RISK-209, RISK-211, RISK-216, RISK-217, RISK-218, RISK-221, RISK-222, RISK-227, ADR-001, ADR-002, ADR-005, ADR-007, ADR-009, ADR-010, ADR-014, ADR-015, ADR-019, ADR-020, ADR-021, ADR-022, ADR-023
+Links: OUTCOME-001, BR-003, BR-011, BR-012, BR-015, FR-011, FR-023, FR-024, FR-025, FR-026, NFR-002, NFR-004, NFR-007, CON-001, CON-002, CON-003, CON-004, CON-005, CON-006, CON-007, RISK-001, RISK-009, RISK-017, RISK-018, RISK-020, RISK-201, RISK-203, RISK-206, RISK-207, RISK-208, RISK-209, RISK-211, RISK-216, RISK-217, RISK-218, RISK-221, RISK-222, RISK-227, RISK-228, ADR-001, ADR-002, ADR-005, ADR-007, ADR-009, ADR-010, ADR-014, ADR-015, ADR-019, ADR-020, ADR-021, ADR-022, ADR-023
 Horizon: now
 Order: 12
-Actor-outcome: a farmer who confirms gets, with his step 2, up to 3 pictures of his houses made by the background worker and served from the website (his phone never talks to the picture company), each with the illustration-only line pointing him to our drawing; picture 1, photo-like with his bird type's feeders, drinkers and birds, is shown big directly above our exact drawing, across the full width on a phone and in print, under a bold band saying "Picture only: not your size or number of birds. Build from the measured drawing below."; pictures 2 and 3 are smaller, below the drawing; when picture 1 is not made, nothing shows above the drawing and the notice or the "use the measured drawing" line shows below it; no house length, width or height ever goes to the picture company, and the pictures are asked for no numbers, no measurements and no regular row of posts or rafters (Ruling B); a picture that fails shows "use the measured drawing" and is retried at his next counted visit; pictures go with his plan; the notice names the picture company with the plain line that its keeping is not yet known; komy's picture month never passes KES 10,000, with KES 20 kept back per new plan and released after 7 days unconfirmed, a late confirmer judged once; pictures start in production only when komy's acceptance and the lawyer's written view are in the status record and stop by themselves 1 month after launch unless the three steps are done; clearing the OpenAI key stops pictures with no release; test copies only ever show the stand-in picture.
-Includes: SPIKE-012 first (spike key, made-up fixtures, under USD 3; Q-167 label language), run with the pass-021 instructions and the Ruling B request only, measuring each picture's size and time and the share of pictures showing a number, a size or a regular row of posts or rafters, reported to komy as risk-owner (design v022 "Spikes placed", RISK-227). **The big first picture and the bold band (DEC-044 Option A; ADR-020 (5), ADR-023 (1), flow 4):** picture 1 large directly above the drawing restyled in SLICE-010, the band a page element in high contrast (white bold text on a dark band, at least section-heading size) carrying `picture.band_not_your_size` in the page's language (read by komy in SLICE-010), the approved FR-023 illustration-only line beneath every picture, pictures 2 and 3 smaller below the drawing and lazy-loaded, missing-picture notices below the drawing; the same stored files, each picture at most 300 KB measured separately, no larger picture requested (NFR-001); on test copies the stand-in picture in picture 1's place. **Ruling B and the per-type instructions (Q-193, answered by komy as risk-owner 2026-12-14; ADR-022 (2), (6)):** the request carries only the number of houses per type, each bird type and its number, the part names in the plan's language and the county, never a house length, width or height (B1); each bird type's fixed part-name list adds its feeders, drinkers and birds (layers: feeders, drinkers, layer hens; broilers: feeders, drinkers, broiler chickens; improved kienyeji: feeders, drinkers, kienyeji chickens; names from the wording list, read with it), named for every plan of that type whatever its other answers, so two plans with the same types, numbers, county and language still send byte-identical requests; the fixed instructions ask for a photo-like labelled 3D view with the wooden frame, iron-sheet roof, mesh walls and block dwarf wall, birds inside with feeders and drinkers and a floor not crowded, "no numbers, no measurements, labels are part names only", and timber only at the corners, the door, the eave and the ridge with no row of evenly spaced posts or rafters (B2); the house-details fingerprint for FR-023's remake rule is unchanged (B4); no setting or switch for sizes is built. Picture pot under the month-row lock (ADR-019, DEC-041); the picture loop and job in the worker with leases and generations (ADR-020, DEC-032), one job-list entry in `apps/core/jobs.py` and the settings names in `config/settings/base.py` as design "Order of edits to shared files" lists; picture connector with only allowed fields and no `user` field (ADR-022, DEC-035, DEC-039: no backup company); picture addresses with 128-bit keys, always 200, never a visit (VER-218); status record, gate states and the test seam (ADR-021, DEC-036, DEC-038); the inventory check's exception for Claude and the picture company's interim state in `apps/ops/inventory.py` with the sponsor's allowance (ADR-010, DEC-010); SPIKE-005's log inventory repeated with picture addresses on the hosted test copy; VER-213's picture switch-off from komy's tablet. Verification: VER-035, VER-036, VER-037, VER-038, VER-201, VER-205, VER-206 (picture parts, v017), VER-207 (picture pot), VER-210 (picture part, v017), VER-213 (picture part), VER-216 (with (5): no recorded request holds a house length, width or height), VER-217, VER-218, VER-220 (picture pot), VER-013. **The one hosted sitting (v017), with TASK-032 folded in:** after every building task of the slice has merged, one guided sitting with komy at the console and tablet takes a platform backup proved readable, deploys main as it then stands to the hosted test copy (SLICE-010's tasks and restyle, SLICE-011's money work and TASK-040's runbook block, SLICE-017's check with komy's filed entries, and this slice), has komy set the exchange rate on their planner page, runs TASK-032's approved SLICE-010 owner checks (carried with its id, its I-001 precondition removed) and this slice's hosted checks (SPIKE-005's log inventory with picture addresses, VER-038's outbound check, VER-205's inspection, VER-213's picture part, komy's view of picture 1's stand-in under the bold band above the drawing), and leaves the planner on (v018). Rollout and rollback: as SLICE-009; dropping the picture table loses pictures only; the layout and band are page code, reversible by a release.
-Carries: RISK-227 (new in design v022, accepted by komy as risk-owner in its pass-022 wording): Ruling B reduces it and does not remove it; SPIKE-012's measured share goes to komy, and numbers or bays above their tolerance go back to the risk-owner before the slice goes on. RISK-001 and RISK-018 (v022 rows): the big picture is more tempting to build from than the drawing below it; the band line, the illustration-only line and the restyled drawing directly below are the treatment, and no person checks a picture before the farmer sees it (RISK-221). Review design-014 observation on RISK-217: ADR-019 (6) releases a confirmed plan's picture rest that can never pay a retry, so after a later rate drop a retry that could then succeed is lost; the lead mentions it to komy with RISK-217 when this slice's packet is approved.
-Packet-watch: the edits to `apps/core/jobs.py`, `config/settings/base.py` and `apps/ops/inventory.py` are added lines only, exactly as design v017 "Order of edits to shared files" lists them, each with the sponsor's allowance in the packet (CON-001, RISK-207); the existing inventory tests pass unchanged. Test copies, the hosted one included, never hold an OpenAI key (FR-026); real pictures on the hosted test copy would be a design change (design "Notes for the lead" (1)).
-Dependencies: SLICE-011 (straight after it, DEC-044 Option A; met 2026-12-21, e9ba68d); SLICE-010's restyled drawing on main, which picture 1 sits above (met); SPIKE-012 with the Ruling B request (komy's OpenAI account and spike key, sitting A; decoupled: building uses the stand-in); the hosted parts and TASK-032 in one guided sitting after the building tasks merge (v017: no I-001 condition)
+Actor-outcome: a farmer who confirms gets, with his step 2, up to 3 pictures of his houses made by the background worker and served from the website (his phone never talks to the picture company), each with the illustration-only line pointing him to our drawing; picture 1, photo-like with his bird type's feeders, drinkers and birds, is shown big directly above our exact drawing, across the full width on a phone and in print, under a bold band saying "Picture only: not your size or number of birds. Build from the measured drawing below."; pictures 2 and 3 are smaller, below the drawing; when picture 1 is not made, nothing shows above the drawing and the notice or the "use the measured drawing" line shows below it; no house length, width or height ever goes to the picture company, and the pictures are asked for no numbers, no measurements and no regular row of posts or rafters (Ruling B); a picture that fails shows "use the measured drawing" and is retried at his next counted visit; pictures go with his plan; the notice names the picture company with the plain line that its keeping is not yet known; komy's picture month passes KES 10,000 only by the real cost, above their picture holds, of pictures already running when the room ran out, each pass recorded and alerted to komy, and then no picture starts until the month is back within the budget or changes, a confirmed farmer caught by it seeing step 2 at once with the drawing and the "could not be made now" line and getting his pictures automatically once room returns or the next month begins (v018; Q-216, Q-217); the per-plan limit komy confirms with the picture hold (KES 20 at present, raised if needed so 3 holds fit; Q-219, Q-220) is kept back per new plan and released after 7 days unconfirmed, a late confirmer judged once, and whenever a plan's rest cannot cover a hold it goes back to the month and the missing picture is retried from free room at counted visits (Q-222); pictures come from the gpt-image-2.6-flare alias, and komy is told when the version OpenAI returns changes (DEC-046, RISK-228); pictures start in production only when komy's acceptance and the lawyer's written view are in the status record and stop by themselves 1 month after launch unless the three steps are done; clearing the OpenAI key stops pictures with no release; test copies only ever show the stand-in picture.
+Includes: SPIKE-012 first (spike key, made-up fixtures, under USD 3; Q-167 label language), run with the pass-021 instructions and the Ruling B request only, measuring each picture's size and time and the share of pictures showing a number, a size or a regular row of posts or rafters, reported to komy as risk-owner (design v022 "Spikes placed", RISK-227). **(v018, design v036 "Spikes placed", DEC-046, Q-214, Q-215):** on gpt-image-2.6-flare with `complexity` medium, measuring also each picture's image output tokens and cost by `usage` against the about 1,650-token line (RISK-217), recording every returned `model` value as the measured version (RISK-228) and whether failed or refused requests are billed (FR-025's assumption), with one gpt-image-2.6-sunburst comparison picture beside the first flare picture, reported apart and never counted in flare's measures; its highest flare cost plus 10 per cent becomes the picture hold komy confirms in KES, with the per-plan limit again (Q-219, Q-220). **The big first picture and the bold band (DEC-044 Option A; ADR-020 (5), ADR-023 (1), flow 4):** picture 1 large directly above the drawing restyled in SLICE-010, the band a page element in high contrast (white bold text on a dark band, at least section-heading size) carrying `picture.band_not_your_size` in the page's language (read by komy in SLICE-010), the approved FR-023 illustration-only line beneath every picture, pictures 2 and 3 smaller below the drawing and lazy-loaded, missing-picture notices below the drawing; the same stored files, each picture at most 300 KB measured separately, no larger picture requested (NFR-001); on test copies the stand-in picture in picture 1's place. **Ruling B and the per-type instructions (Q-193, answered by komy as risk-owner 2026-12-14; ADR-022 (2), (6)):** the request carries only the number of houses per type, each bird type and its number, the part names in the plan's language and the county, never a house length, width or height (B1); each bird type's fixed part-name list adds its feeders, drinkers and birds (layers: feeders, drinkers, layer hens; broilers: feeders, drinkers, broiler chickens; improved kienyeji: feeders, drinkers, kienyeji chickens; names from the wording list, read with it), named for every plan of that type whatever its other answers, so two plans with the same types, numbers, county and language still send byte-identical requests; the fixed instructions ask for a photo-like labelled 3D view with the wooden frame, iron-sheet roof, mesh walls and block dwarf wall, birds inside with feeders and drinkers and a floor not crowded, "no numbers, no measurements, labels are part names only", and timber only at the corners, the door, the eave and the ridge with no row of evenly spaced posts or rafters (B2); the house-details fingerprint for FR-023's remake rule is unchanged (B4); no setting or switch for sizes is built. Picture pot under the month-row lock (ADR-019, DEC-041); (v018) its rules as design v036 "Money rules" ("Picture pot") and ADR-019 (5), (6) state them for requirements v041: the picture hold a fixed KES amount in the money settings, with the per-plan limit, the flare alias and the version SPIKE-012 recorded, `complexity`, size, quality and price; the re-sizing step (flow 17) refusing settings where 3 holds exceed the limit; a rate at which the KES hold is below its dollar figure warning on komy's page and alerting "picture hold below cost at this rate"; each admission drawing its hold from the rest (first pictures and retries), the rest then free room (a remade step 2), or free room only (a plan whose rest was released); settle recording the real cost from `usage`, giving what is left of a hold back where it came from, and taking any excess from the rest, then free room, the remainder a pass of the budget recorded on the month row and alerted "picture budget passed" (Q-216); while recorded plus open picture amounts pass the budget, no admission starts, the picture failed "over budget" with the rest kept and made automatically once back within the budget or at the month change (Q-217); whenever the rest cannot cover a hold, for any reason, the rest released in the same transaction, the picture failed "did not fit" and retried at counted visits from free room when free room covers a hold (Q-222); a failed request's billed charge settled like any picture (FR-025's assumption); the picture loop and job in the worker with leases and generations (ADR-020, DEC-032), one job-list entry in `apps/core/jobs.py` and the settings names in `config/settings/base.py` as design "Order of edits to shared files" lists; picture connector with only allowed fields and no `user` field (ADR-022, DEC-039: no backup company), (v018, DEC-046 in place of DEC-035's model choice) to the gpt-image-2.6-flare alias, not pinned, with `complexity` medium on every request and no `safety_identifier` field, recording each answer's `model` and `usage`, alerting komy once when the returned `model` differs from the last recorded one (first, SPIKE-012's; a missing `model` counts as a change to "none"), "picture cost above most-cost" when a real cost passes the money-settings most-cost, and "picture usage missing" when an answer with a picture has no `usage` (stored, settled at its hold as an estimate) (ADR-022 (4)); the stand-in returning settable made-up `model` and `usage` (ADR-022 (3)); picture addresses with 128-bit keys, always 200, never a visit (VER-218); status record, gate states and the test seam (ADR-021, DEC-036, DEC-038); the inventory check's exception for Claude and the picture company's interim state in `apps/ops/inventory.py` with the sponsor's allowance (ADR-010, DEC-010); SPIKE-005's log inventory repeated with picture addresses on the hosted test copy; VER-213's picture switch-off from komy's tablet. Verification: VER-035, VER-036, VER-037, VER-038, VER-201, VER-205, VER-206 (picture parts, v017), VER-207 (picture pot), VER-210 (picture part, v017), VER-213 (picture part), VER-216 (with (5): no recorded request holds a house length, width or height; v018: (8) the flare request fields, `model` and `usage` recording, settle from `usage` and the version alert, and (9) the cost-above-hold, fixed-hold, budget-pass, stop-all with automatic recovery, one-rule, charged-failure and missing-`usage` rules; VER-037 above as in requirements v041, with the heavier-picture fixture, the remade step 2 cases, the returned-hold and charged-failure checks and the inspection that the limit holds 3 holds), VER-217, VER-218, VER-220 (picture pot), VER-013. **The one hosted sitting (v017), with TASK-032 folded in:** after every building task of the slice has merged, one guided sitting with komy at the console and tablet takes a platform backup proved readable, deploys main as it then stands to the hosted test copy (SLICE-010's tasks and restyle, SLICE-011's money work and TASK-040's runbook block, SLICE-017's check with komy's filed entries, and this slice), has komy set the exchange rate on their planner page, runs TASK-032's approved SLICE-010 owner checks (carried with its id, its I-001 precondition removed) and this slice's hosted checks (SPIKE-005's log inventory with picture addresses, VER-038's outbound check, VER-205's inspection, VER-213's picture part, komy's view of picture 1's stand-in under the bold band above the drawing), and leaves the planner on (v018). Rollout and rollback: as SLICE-009; dropping the picture table loses pictures only; the layout and band are page code, reversible by a release.
+Carries: RISK-227 (new in design v022, accepted by komy as risk-owner in its pass-022 wording): Ruling B reduces it and does not remove it; SPIKE-012's measured share goes to komy, and numbers or bays above their tolerance go back to the risk-owner before the slice goes on. RISK-001 and RISK-018 (v022 rows): the big picture is more tempting to build from than the drawing below it; the band line, the illustration-only line and the restyled drawing directly below are the treatment, and no person checks a picture before the farmer sees it (RISK-221). Review design-014 observation on RISK-217: ADR-019 (6) releases a confirmed plan's picture rest that can never pay a retry, so after a later rate drop a retry that could then succeed is lost; the lead mentions it to komy with RISK-217 when this slice's packet is approved. (v018: that loss is answered by Q-222, the released rest's missing picture now retried from free room, so the observation is closed and needs no mention.) (v018) RISK-228 (new in design v036, accepted by komy as risk-owner): OpenAI can change the model behind the flare alias; the treatment built here is the recorded `model` and `usage`, the version, cost-above-most-cost and usage-missing alerts, and komy's decision on switching pictures off and rerunning SPIKE-012 (VER-216 (8), (9)). RISK-217 (v036 wording) and RISK-020 (v041 wording), both accepted by komy on 2026-12-21: a picture can cost more than its hold, so pictures already running can pass the budget, and while it is passed farmers who confirmed in time get their pictures only later.
+Packet-watch: the edits to `apps/core/jobs.py`, `config/settings/base.py` and `apps/ops/inventory.py` are added lines only, exactly as design v017 "Order of edits to shared files" lists them, each with the sponsor's allowance in the packet (CON-001, RISK-207); the existing inventory tests pass unchanged. Test copies, the hosted one included, never hold an OpenAI key (FR-026); real pictures on the hosted test copy would be a design change (design "Notes for the lead" (1)). (v018) The model name in the money settings is the alias exactly as DEC-046 names it, never a value the building team picks; any change of model, `complexity`, size, quality, hold or limit is a money-settings change komy confirms and reruns SPIKE-012's checks. The placeholder hold (USD 0.043, KES 6) never reaches a release that sends real pictures. No request field is added beyond ADR-022 (2) and (1); a change to the request fields reopens the design (data-owner, design v036 approval).
+Dependencies: SLICE-011 (straight after it, DEC-044 Option A; met 2026-12-21, e9ba68d); SLICE-010's restyled drawing on main, which picture 1 sits above (met); SPIKE-012 with the Ruling B request on gpt-image-2.6-flare with the sunburst comparison (komy's OpenAI account and spike key, sitting A; decoupled: building uses the stand-in); komy's confirmation of the picture hold and per-plan limit after SPIKE-012 (Q-219, Q-220; decoupled: test copies use the placeholder hold); the hosted parts and TASK-032 in one guided sitting after the building tasks merge (v017: no I-001 condition)
 Not-applicable: RISK-003 - no AI text is added; pictures are not text, their labels are fixed part names, and the request asks for no numbers; RISK-011 - siting and building rules are met by the plan and the exact drawing built in SLICE-009 and SLICE-010, and the picture carries no size or layout; RISK-015 - Anthropic's keeping and its notice sentence are recorded in SLICE-015 and SLICE-016; RISK-223 - the base's planner tests named for removal are removed in SLICE-009, and this slice removes none; RISK-226 - money kept for presses made during a harm pause is SLICE-014; ADR-004 - the text check is unchanged, pictures are not text and carry the fixed illustration-only line; ADR-006 - the Claude client is unchanged, and the picture client follows ADR-022; ADR-008 - the Anthropic sentence is unchanged, and its production match check is SLICE-015; ADR-011 - the drawing and its restyle are SLICE-010's and unchanged here; picture 1 is placed above it and the band line points to it; ADR-012 - pictures during a harm pause and remade pictures are SLICE-014; ADR-013 - daily limits are SLICE-013; ADR-016 - the form is unchanged since SLICE-009; ADR-018 - pictures are new parts, and no base planner test is removed; ADR-024 - the engine is unchanged, and the part names sent are fixed per bird type and house design
 
 ## SLICE-013 - Misuse is limited, and komy is told at once when Claude refuses or too many plans fail
@@ -1135,6 +1306,15 @@ Dependencies: SLICE-015; LP-P3 to LP-P10; the production host
 Not-applicable: RISK-203 - the production process layout is the same as on the hosted test copy where VER-202 passed; RISK-207 - launch changes only the production switch setting, no shared file; RISK-223 - no planner test is removed at launch; ADR-001 - the module boundary is unchanged since SLICE-009; ADR-004 - the check is unchanged since SLICE-015's test set; ADR-005 - link handling is unchanged since SLICE-012; ADR-009 - the rights section is unchanged since SLICE-012; ADR-015 - launch changes only the production switch setting, no shared file; ADR-018 - no planner test is removed at launch
 
 ## Repository
+**v018 (read-only, 2026-12-21).** In the read-only clone
+`/home/user/kenya-poultry`, `git rev-parse HEAD` is
+**e9ba68db22d30f3dc37f810c0cd66e1b08e8ebfc**, and `git ls-remote origin
+refs/heads/main` returns the same value: main has not moved since v017
+and MANIFEST.md "Base-sha" 372a70f's drift to e9ba68d is as v017 assessed
+it. Nothing of SLICE-012 was built or merged under handoff v048 (TASK-047
+changes no repository file and was stopped before its run). Gate 6 reads
+the base again when it writes the packet.
+
 **v017 (read-only, 2026-12-21).** `git -C /home/user/solaeg-art/kenya-poultry
 fetch origin main` then `rev-parse origin/main`:
 **e9ba68db22d30f3dc37f810c0cd66e1b08e8ebfc** (short e9ba68d), "Merge pull
@@ -1241,6 +1421,31 @@ states the shared files as at 1756d3c, and none of them changed by
 built are placed in SLICE-010.
 
 ## Questions for komy
+**v018.** No question blocks this map, and it asks komy no new choice:
+the model (DEC-046), `complexity` (Q-214), the sunburst comparison
+(Q-215) and the money rules (Q-216 to Q-222) are already komy's answers,
+and TASK-032 stays folded into the one hosted sitting as komy approved in
+v017. Under komy's standing approval of 2026-12-21 the lead may approve
+this map as product owner and delivery representative; whether `pex.sh`
+accepts that receipt is the lead's to settle.
+
+komy's own points in SLICE-012 under v018 (not questions for this map;
+the packet names each with its task): sitting A's run on flare with the
+sunburst comparison, on the spike project and key komy already set up;
+reading the report as risk-owner (RISK-227) and for the Swahili spelling
+(Q-167), and the sunburst picture as information only; **confirming the
+picture hold and the per-plan limit as sponsor after the report** (Q-219,
+Q-220), and deciding as sponsor if a picture uses more than about 1,650
+tokens (DEC-041); deleting the key and removing the network secret after
+the run; the one batch reading of new Swahili lines; sitting B.
+
+Residual risks named, not accepted here (all accepted by komy in their
+current wording): RISK-228 (OpenAI changes the model behind the flare
+name; owner komy as risk-owner), RISK-217 and RISK-020 (a picture costs
+more than its hold, pictures already running pass the budget, and
+farmers who confirmed in time wait for their pictures), and those of
+v017 below. Non-blocking, unchanged: Q-194, Q-187, VER-213 (1) and (3).
+
 **v017.** No question blocks this map. Under komy's standing approval of
 2026-12-21 the lead may approve it as product owner and delivery
 representative, recorded as "approved under komy's standing approval of
@@ -1494,6 +1699,21 @@ For the lead, not questions for this map:
   `pex.sh`, covers it.
 
 ## Readiness
+**v018.** v017 against approved requirements v041 and design v036, with
+the smallest change that carries them: SLICE-012's record, its "Now"
+text and its dependency rows take DEC-046 (flare, `complexity` medium,
+`model` and `usage` recorded, the three new picture alerts), SPIKE-012's
+sunburst comparison (Q-215), the picture-money rules Q-216 to Q-222 with
+komy's hold and limit confirmation after SPIKE-012 (Q-219, Q-220), and
+VER-216 (8) and (9); SLICE-012 links RISK-228, and SLICE-009 and
+SLICE-010 record it not applicable. The SLICE-012 tasks the change
+reaches are named for Gate 6 without task detail. No other slice, link,
+horizon or order changes; SLICE-012 stays the one Now slice (WIP limit
+1) with TASK-032 in its one hosted sitting. No slice reopens a
+requirement, decision or design choice. `verify-handoff.sh --delivery`
+against v041 and v036 passes. Ready to freeze for approval as product
+owner and delivery representative.
+
 **v017.** v016 against the same requirements v035 and design v031.
 SLICE-011 and SLICE-017 are recorded as done (`Horizon: later`, `Done:
 yes`); SLICE-012 is the one Now slice (WIP limit 1); SLICE-013 to

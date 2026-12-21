@@ -1,7 +1,15 @@
 # System design
 
-> Author: system designer. **Gate 4 for the reworked planner**, pass 031
-> (2026-12-18): the rework of pass 030 after review design-029 (F-084 and
+> Author: system designer. **Gate 4 for the reworked planner**, pass 032
+> (2026-12-21): DEC-046 Option A (picture model gpt-image-2.6-flare, an
+> unpinned alias, superseding DEC-035's model choice only), Q-214
+> (`complexity` medium) and Q-215 (one sunburst comparison picture in
+> SPIKE-012), changing only ADR-022, the OpenAI image request, alerts and
+> money settings rows of "Integrations and public contracts", the picture
+> cost and time bullets of "Capacity", the SPIKE-012 row and a new
+> comparison row in "Spikes placed", the readiness text, and in `05` this
+> header's twin and the new RISK-228. Pass 031
+> (2026-12-18) was the rework of pass 030 after review design-029 (F-084 and
 > two notes), changing only ADR-004 (3.0) "Case" and "Numbers in letters"
 > (ii) (c), (d), its cost and test texts, and the RISK-003 and RISK-012
 > rows (see "Review design-029 findings"). Pass 030 was the rework of
@@ -511,13 +519,13 @@ imports no group-buying, farmer, party, order, SMS-content or rights module.
 | Claude Messages API | One non-streaming request per step or remake, planner workspace key, model not a Covered Model, no user id, no metadata, no Files, Batch or Safeguards; library retries off (ADR-006) | Building team; Anthropic | Pinned library; a model change reruns NFR-006 and LP-P7's truth check and the money-settings step |
 | Reply layout (DEC-045) | Named explanation sections; every number as a named slot from the plan's slot list, each slot marked money or not (Q-206); outside slots only the ordinal timings and phrases the reviewed lists let through; anything else withheld (ADR-023, ADR-004) | Building team | Changes rerun the NFR-006 set |
 | Reviewed word lists (v035 FR-003; ADR-004 (3b)) | Data files beside the check: allow-list, time-word list, ordinal-phrase list, trigger list (health, money, restocking, laying-end groups and short forms), safe-phrase list; each entry with its words, language, group, match kind (whole word or word part) and komy's approval reference; the time-word, ordinal-phrase and trigger lists ship empty | product-owner approves each entry (risk-owner for the trigger groups, Q-204, Q-207); building team files | Each change a new fingerprint; the build refuses an entry without an approval reference; any change reruns the NFR-006 set, and VER-039 before launch |
-| OpenAI image request (DEC-035) | POST to the configured images endpoint: a pinned gpt-image-2 model, `n` = 1, medium quality, landscape size, a compressed output format, and a prompt made only from the planner's fixed instructions plus the number of houses of each type, bird types and numbers, part names and county; no house length, width or height (Q-193 Ruling B), no `user` field, no file, no other answer (ADR-022) | Building team; OpenAI | Pinned model id; a model, size or quality change is a money-settings change and reruns SPIKE-012's checks |
+| OpenAI image request (DEC-035, DEC-046) | POST to the configured images endpoint: the gpt-image-2.6-flare model alias (not pinned; OpenAI offers no dated version), `complexity` medium on every request (Q-214), `n` = 1, medium quality, landscape size, a compressed output format, and a prompt made only from the planner's fixed instructions plus the number of houses of each type, bird types and numbers, part names and county; no house length, width or height (Q-193 Ruling B), no `user` or `safety_identifier` field, no file, no other answer; the answer's `model` and `usage` are recorded per picture (ADR-022) | Building team; OpenAI | Model alias, not pinned: a returned `model` that differs from the last recorded one alerts komy (RISK-228); a model, `complexity`, size or quality change is a money-settings change and reruns SPIKE-012's checks |
 | Fixed tables and records (DEC-037) | CSV table files, each with name and version; beside each version a source record (per value: source id, confidence, full page or excerpt, seller or not, month last checked; feed bag size; for density, warmth and air the sources set aside and komy's reason where a seller or excerpt is the only source) and komy's dated approval naming the version's fingerprint; later checker re-checks added to the same record (ADR-003) | product-owner approves; building team files | Every change is a new version and a new approval |
 | Status record (DEC-038) | A code-held record: company, RISK-017 acceptance reference, lawyer's written view reference, komy's rule (1 month after the start), and the three step references with the lawyer's finding; the launch time and first real sending time, copied in by the first release after each happens; the start is the earliest launch time held in the record or either database (ADR-021 (2)) | data-owner records through the planning team | A change is a release; the launch time is written by production itself and can never move later |
 | Wording list (Q-070) | Every fixed farmer-facing line other than the translator and lawyer texts: FR-009 lines, busy and pause messages, loss and setup lines, top line and the two "not enough" lines, restock, dip and payback templates with named slots, labels, the illustration-only and failed-picture lines, the borrowed-from-layers line, the no-figure line and the old-range flag; the shared pause message and the late-confirmer message (no end date, ADR-023 (6)); the drawing's label for a house part with no source, `drawing.part_not_to_scale` (Q-192, ADR-011 (3a)); the drawing's texture line `drawing.textures_material_only` and symbol line `drawing.symbol_not_to_scale` (pass 021, ADR-011 (8b), (8f)); the feeders, drinkers and bird names per type for the picture request (ADR-022 (2)); the band line `picture.band_not_your_size` (Q-193 Ruling B, ADR-022 (6) (B3)); fingerprint with komy's approval (ADR-023) | product-owner approves | Changed entry, new fingerprint, new approval; the build's pinned fixture lines (VER-214) stop an entry that would change a rule |
-| Alerts | `alerts.send(kind, message)`, counts only: (a), (b), (c), harm pause, resume refused or unfinished, rate unset, front-door address missing, job heartbeat, picture loop stalled, picture lasting refusal, table approval missing, case-order failure, status deadline in 7 days and stop in force, launch time not yet in the status record (daily) | Building team; komy receives | Existing function |
+| Alerts | `alerts.send(kind, message)`, counts only: (a), (b), (c), harm pause, resume refused or unfinished, rate unset, front-door address missing, job heartbeat, picture loop stalled, picture lasting refusal, picture model version changed (ADR-022 (4)), table approval missing, case-order failure, status deadline in 7 days and stop in force, launch time not yet in the status record (daily) | Building team; komy receives | Existing function |
 | Visitor address | Rightmost `X-Forwarded-For` from the trusted front door only (ADR-013) | Building team | Re-checked on the production front door (SPIKE-006) |
-| Money settings | Claude model, prices and step limits; picture model, size, quality and per-picture price (the 7-day release is a requirement rule in code, not a setting); fingerprint recorded in the platform database; a change runs the re-sizing step (flow 17) | Building team; sponsor | A change is a release with the step |
+| Money settings | Claude model, prices and step limits; picture model alias and the version SPIKE-012 recorded, `complexity`, size, quality and per-picture price (the 7-day release is a requirement rule in code, not a setting); fingerprint recorded in the platform database; a change runs the re-sizing step (flow 17) | Building team; sponsor | A change is a release with the step |
 
 ## Deployment
 Same image and process layout on every copy; additive migrations run as
@@ -1221,13 +1229,22 @@ baseline (A-002). Upper bound from FR-018: 60 new step 1 plans a day, about
   workspace's spend limit of about USD 20 (about KES 2,600 at KES 130),
   and is not counted in the Claude pot, which lives in production and
   counts live use.
-- **Picture cost (SRC-066).** gpt-image-2, medium, 1536 by 1024: 1,372
-  image output tokens and about 150 input tokens per picture, about USD
-  0.041 at USD 30 per million output tokens (SRC-066; SRC-065 Q2 also
-  shows USD 15, so the real price may be half). Most-cost per picture at
-  the money settings: USD 0.043 (KES 5.6); three pictures KES 16.8, inside
-  the KES 20 per-plan limit up to a rate of about KES 155 a dollar
-  (RISK-217). At the target, about KES 340 a month.
+- **Picture cost (SRC-066, SRC-067; DEC-046).** gpt-image-2.6-flare,
+  medium, `complexity` medium, 1536 by 1024, at the same Standard token
+  prices as gpt-image-2: USD 30 per million picture output tokens, USD 5
+  per million text input tokens (SRC-067 Q5). The 2.6 models have no
+  Batch tier, so SRC-065 Q2's USD 15 cannot lower the cost: plan on USD
+  30. Flare's tokens per picture are not measured; until SPIKE-012 reads
+  them from `usage`, these figures keep gpt-image-2's measured 1,372
+  image output tokens and about 150 input tokens per picture (SRC-066),
+  about USD 0.041. Most-cost per picture at the money settings: USD 0.043
+  (KES 5.6); three pictures KES 16.8, inside the KES 20 per-plan limit up
+  to a rate of about KES 155 a dollar (RISK-217). At KES 130 a dollar,
+  three pictures stay inside KES 20 only while a medium picture uses at
+  most about 1,650 picture output tokens; above that the sponsor looks
+  again at the per-plan limit and the KES 10,000 budget (DEC-041), or
+  quality, size or `complexity` is lowered. SPIKE-012's measured tokens
+  replace these figures. At the target, about KES 340 a month.
 - **Picture pot (design-010 F-056, design-011 F-063, requirements v026).**
   KES 10,000 / KES 20 = 500 open picture set-asides (DEC-041 Option C).
   Plans confirmed with all pictures release their rest at once; a plan not
@@ -1264,7 +1281,8 @@ baseline (A-002). Upper bound from FR-018: 60 new step 1 plans a day, about
   step 1 submits include submits cut to the birds that fit (Q-182), which
   add only in-process arithmetic before the same single request. Pictures:
   the loop picks up within 3 seconds; a plan's 3 pictures run at once,
-  about 33 seconds each (SRC-066; up to 78 s at high quality, not used),
+  about 33 seconds each (SRC-066, gpt-image-2; flare's time is measured by
+  SPIKE-012; up to 78 s at high quality, not used),
   so all three are usually stored about 40 seconds after confirm, about
   when step 2's text (30 to 60 seconds) is done; the Confirm request waits
   up to 110 seconds after the press for any still running, so the page
@@ -1529,7 +1547,8 @@ conversion re-approved as a new version.
 | --- | --- | --- | --- | --- |
 | SPIKE-010 | Can the planner draw a labelled 3D-style house view in SVG from overall sizes, under 300 KB, with no overlapping labels at 360 pixels, for the smallest and largest house, and does komy find it appealing enough? Note for the slicer (pass 019): the no-overlap and size proof uses the full set of seven size labels (eave, ridge and dwarf-wall heights, door width and height, footbath length and width) on the smallest house, and one view with a dashed not-to-scale part (ADR-011 (3a)). (2 days) | Before slice 3 | ADR-011 | Simplify the view (fewer labels, a callout list); if komy still finds it not good enough, back to DEC-024 |
 | SPIKE-011 | Does a step 2 reply in the slot layout finish within 90 seconds in 95 of 100 made-up runs, and what does it cost at most? It also times step 1, its step 1 runs including submits cut to the birds that fit (NFR-002, Q-182). (1 day, real Claude, made-up inputs, spike key) | Before slice 2's money settings are fixed; needs komy's Anthropic organization | ADR-006, ADR-007, "Capacity" | Split step 2's explanations into two requests within the same budget, or raise the timeout with SPIKE-004's limits; most-costs change |
-| SPIKE-012 | With 5 made-up fixtures (each type, a mix, a large flock), in English and Swahili: does gpt-image-2 medium return a compressed picture at most 300 KB, are Swahili labels spelled right in at least 4 of 5, how long does each take, and does the usage field give the cost? (1 day, under USD 3) | Before slice 4 | ADR-020, ADR-022, Q-167 | Over 300 KB: lower size or compression, or a pinned image library to recompress under a packet that names it; Swahili labels misspelled in more than 1 picture in 5: English labels (Q-167) |
+| SPIKE-012 | With 5 made-up fixtures (each type, a mix, a large flock), in English and Swahili: does gpt-image-2.6-flare at medium quality and `complexity` medium (DEC-046, Q-214) return a compressed picture at most 300 KB, are Swahili labels spelled right in at least 4 of 5, how long does each take, how many image output tokens and how much cost does each picture use by its `usage` field, against the about 1,650-token line (RISK-217), and which `model` value does every answer return (recorded as the measured version, ADR-022 (4), RISK-228)? (1 day, under USD 3; the USD 2.60 stop counts real `usage`) | Before slice 4 | ADR-020, ADR-022, Q-167, "Capacity" | Over 300 KB: lower size or compression, or a pinned image library to recompress under a packet that names it; Swahili labels misspelled in more than 1 picture in 5: English labels (Q-167); over about 1,650 image output tokens a picture: back to the sponsor for the per-plan limit and budget (DEC-041), or lower quality, size or `complexity` by a money-settings change |
+| SPIKE-012, sunburst comparison (Q-215, pass 032) | Beside the first flare picture, one gpt-image-2.6-sunburst picture from the same fixture and the same request, only the model differing: does it differ from the flare picture in labels, Ruling B (numbers, sizes, post or rafter rows), size, time or tokens and cost by `usage`? About USD 0.05, inside the USD 3 limit and the USD 2.60 stop; reported to komy separately and never counted in flare's measures | Before slice 4, in the same run | DEC-046 (comparison only) | Not a pass or fail: it informs komy; moving to sunburst needs komy's decision as architect, then a money-settings change and a SPIKE-012 rerun on sunburst |
 | SPIKE-012, added in pass 021 | Run with the pass-021 instructions (feeders, drinkers, birds, photo-like, wooden frame; ADR-022 (2)) and the Ruling B request (no sizes; no numbers, no regular post or rafter row; ADR-022 (6)): is each picture still at most 300 KB and how long does it take; in what share of pictures do a number, a size or a regular row of posts or rafters appear? Reported to the risk-owner | Before slice 4, at SLICE-012's start | ADR-022, ADR-020 (5) | Over 300 KB: as above; numbers or bays above the risk-owner's tolerance: back to the risk-owner (RISK-227) |
 | SPIKE-013 (first sample and re-sample done 2026-12-14) | First sample of the restyled exact drawing: about 14 KB a house view, shown to komy, "not appealing enough" (DEC-044); faces hidden by the `.ol{fill:none}` stylesheet rule. Re-sample, bigger and bolder with face fills visible, under a stand-in picture placed as ADR-020 (5) (`docs/previews/spike-013/5-page-sample-english.png`, `6-page-sample-swahili.png`; layers house view about 14.8 KB English, 15.3 KB Swahili): shown to komy, "Looks right" (2026-12-14), so the look condition of ADR-011 (6) is passed. Still to show: the measured conditions of ADR-011 (6) (each drawing at most 300 KB and no label overlap at 360 pixels on the full fixture set, the grey printout, checks (7) (viii) to (xiv)) | Look: passed. Measured conditions: before design approval | ADR-011 (6), (8) | Back to Gate 3 (for example illustrator artwork on the exact geometry) |
 | SPIKE-006 | Production host: snapshots off, planner database server, front door, tablet console (from v009) | When the host is chosen (LP-1) | ADR-002, ADR-013 | Another host |
@@ -2221,5 +2240,9 @@ word-in-between leak and the narrow number-in-letters forms still let
 through); and, unless the lead finds his record elsewhere,
 approves the two drawing lines `drawing.textures_material_only` and
 `drawing.symbol_not_to_scale` with the wording list (the band line was
-read in his Q-193 answer). Ready to freeze for architecture review once
+read in his Q-193 answer). Pass 032: DEC-046 is decided (Option A,
+gpt-image-2.6-flare) and governs ADR-022; DEC-035 is superseded for its
+model choice only; Q-214 and Q-215 are answered and built into ADR-022
+and "Spikes placed". Before design approval komy, as risk-owner, decides
+on the new RISK-228 (Residual: yes). Ready to freeze for architecture review once
 the lead's structural check passes.

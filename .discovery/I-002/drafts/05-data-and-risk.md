@@ -1,6 +1,9 @@
 # Data and risk
 
-> Author: system designer. Gate 4 pass 025 (requirements v035, impact set
+> Author: system designer. Gate 4 pass 032 (DEC-046 Option A, the picture
+> model gpt-image-2.6-flare as an unpinned alias: in this file only the new
+> RISK-228 and this line changed; see `04-system-design.md`'s header).
+> Earlier: pass 025 (requirements v035, impact set
 > FR-003, NFR-006, VER-003, VER-039, BR-002, RISK-003, RISK-012: the
 > reviewed word lists as data, the lineage rule for Claude's text, TB-6,
 > one failure mode and the RISK-003 and RISK-012 rows changed; see
@@ -686,6 +689,17 @@ Statement: Under DEC-044 Option A the first AI picture is shown large above the 
 Likelihood: medium
 Impact: high
 Treatment: reduce: the request carries no sizes and asks for no numbers and no regular row of posts or rafters, and the bold band says "Picture only: not your size or number of birds. Build from the measured drawing below." (Q-193 Ruling B, ADR-022 (6)); the illustration-only line beneath every picture; the exact drawing, directly below, shows no intermediate post (ADR-011 (8c)) and carries the structure note; SPIKE-012 measures how often bays or numbers still appear and reports the share to the risk-owner; VER-216 (5) checks no request holds a house size
+Acceptance-owner: risk-owner
+Residual: yes
+
+## RISK-228 - OpenAI changes the picture model behind the gpt-image-2.6-flare name, and farmers see pictures from a version nobody measured
+Owning-gate: 4
+Links: FR-023, FR-024, FR-025, NFR-001, BR-003, BR-011, RISK-018, RISK-217, RISK-221, RISK-227, DEC-046
+Verification: VER-216
+Statement: Under DEC-046 Option A the picture model is gpt-image-2.6-flare, offered only as an alias with no dated version (SRC-067 Q3), so OpenAI can swap the model behind it without notice. Look, label quality, Ruling B results (numbers, sizes, regular post or rafter rows), picture size, speed or token use can then change after SPIKE-012 measured them, with nothing changed on our side. Between the swap and komy's decision, farmers may get pictures from an unmeasured version: heavier pictures that no longer fit the KES 20 set-aside (2 pictures and the failed-picture line), slower pictures past the Confirm wait, worse labels or a post row a fundi could read a spacing from.
+Likelihood: medium
+Impact: medium
+Treatment: reduce: the money settings hold the alias exactly as DEC-046 names it, and `complexity` medium is always sent, so OpenAI's default never changes our request; the connector records the returned `model` and `usage` with every picture job and settle records the real cost from `usage`, so the pot never counts an assumed figure; a returned `model` that differs from the last recorded one (first, the version SPIKE-012 recorded) alerts komy at once (ADR-022 (4)); komy then decides whether to switch pictures off (the drawing still shows, FR-023) and rerun SPIKE-012's checks on the new version; each picture is still admitted only if its most-cost fits the set-aside (RISK-217), and the band, the illustration-only line and the exact drawing below stay (RISK-227)
 Acceptance-owner: risk-owner
 Residual: yes
 

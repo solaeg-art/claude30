@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: designing
-Current-owner: system-designer
+Status: design-review
+Current-owner: architecture-reviewer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: DEC-046 decided by komy (Option A flare), DEC-035 superseded by DEC-046, Q-214 (complexity medium) and Q-215 (sunburst comparison picture) answered → next: system-designer
+Latest-handoff: design draft for DEC-046 (flare), Q-214, Q-215, RISK-228 → next: architecture-reviewer
 
 ## Profile
 Profile: sensitive
@@ -191,6 +191,7 @@ Current-handoff: v048
 | delivery/v017 | delivery | v017 | sha256:dc5a7dc338e06d560a81214500832ffa9b966fe880a26b5996f6e938e067abc9 | invalidated |
 | handoff/v047 | handoff | v047 | sha256:44322f0444b3a1b2b44bf3bbf9733602f45f151579377e00afefa76e9c447929 | withdrawn |
 | handoff/v048 | handoff | v048 | sha256:fbaccbc1f3e79deeb39c8e578cba1c765950162bb116c96d0fa7fda66e31769b | invalidated |
+| design/v032 | design | v032 | sha256:34cc2be1c5c25acb75d593363ce351c404324f294b354296394505b7edfe0760 | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -1060,3 +1061,4 @@ Coverage: handoff v048 sha256:fbaccbc1f3e79deeb39c8e578cba1c765950162bb116c96d0f
 | 2026-12-21T16:14:28Z | ready-with-accepted-risks | options-rework | system-designer | gate 3 reopened by komy: Change-control return from execution T-076 (TASK-047 SPIKE-012, handoff v048 exported at 81ee697): OpenAI deprecated gpt-image-2 and gpt-image-2-2026-04-21 (announced 2026-11-10, shutdown 2027-02-10, replacements gpt-image-2.6-sunburst or gpt-image-2.6-flare; developers.openai.com/api/docs/deprecations read 2026-12-21). DEC-035 and ADR-022 pin gpt-image-2, which cannot serve launch. komy chose to pick a newer model before the spike; no paid request was made.; invalidated: design/v031 delivery/v017 handoff/v048 |
 | 2026-12-21T16:18:48Z | options-rework | options-review | human:komy (architect) | DEC-046 proposed (supersedes DEC-035); SRC-067 |
 | 2026-12-21T16:20:06Z | options-review | designing | system-designer | DEC-046 decided by komy (Option A flare), DEC-035 superseded by DEC-046, Q-214 (complexity medium) and Q-215 (sunburst comparison picture) answered |
+| 2026-12-21T16:22:52Z | designing | design-review | architecture-reviewer | design draft for DEC-046 (flare), Q-214, Q-215, RISK-228 |

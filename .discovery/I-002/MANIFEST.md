@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: design-review
-Current-owner: architecture-reviewer
+Status: design-rework
+Current-owner: system-designer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: design carries requirements v041 (Q-216 to Q-222); design-031 F-085, F-086 addressed → next: architecture-reviewer
+Latest-handoff: design-032 CHANGES_REQUESTED: F-087, F-088, F-089 (all low) → next: system-designer
 
 ## Profile
 Profile: sensitive
@@ -1094,3 +1094,4 @@ Coverage: requirements v041 sha256:4119337e62644ed68bbf6437a966c22ec7a245d32afb5
 | 2026-12-21T16:59:26Z | requirements-approval | requirements-approved | system-designer | requirements v041 approved by komy (product-owner) against sha256:4119337e62644ed68bbf6437a966c22ec7a245d32afb5422f15408232780dafe |
 | 2026-12-21T17:00:35Z | requirements-approved | design-rework | system-designer | gate 4 reopened by komy: Requirements v041 approved (Q-216 to Q-222); no gate-3 decision changed (designer assessment: DEC-041 and DEC-046 stand), so the design is reopened directly to carry v041 and review design-031 F-085, F-086 into the draft; invalidated: design/v031 delivery/v017 handoff/v048 |
 | 2026-12-21T17:04:26Z | design-rework | design-review | architecture-reviewer | design carries requirements v041 (Q-216 to Q-222); design-031 F-085, F-086 addressed |
+| 2026-12-21T17:07:28Z | design-review | design-rework | system-designer | design-032 CHANGES_REQUESTED: F-087, F-088, F-089 (all low) |

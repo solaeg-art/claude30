@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: readiness-rework
-Current-owner: delivery-slicer
+Status: readiness-review
+Current-owner: independent-challenger
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: readiness-043 NOT READY: F-134 (medium), F-135 (low) → next: delivery-slicer
+Latest-handoff: readiness-043 F-134, F-135 addressed; third pass agreed by komy (user-turn:2026-12-21/Yes, carry on) → next: independent-challenger
 
 ## Profile
 Profile: sensitive
@@ -204,7 +204,8 @@ Current-handoff: v048
 | design/v036 | design | v036 | sha256:3f59b8495b28ead50af50093644ee3bef0bd5dd7fba05301056cde6fc5be9838 | approved |
 | delivery/v018 | delivery | v018 | sha256:ab68cd1bf91dba799277e5462a53925b5471f6b1e93a373ef7f60b393f173e54 | approved |
 | handoff/v049 | handoff | v049 | sha256:0898f922ccacd342d60134954769c76a8fa8641dbfad38a0f69fe010de274774 | withdrawn |
-| handoff/v050 | handoff | v050 | sha256:e145bffe403db33dc05d4086ef81bd29187ad8ab5f24e4bfa7ef19e6c71b8117 | candidate |
+| handoff/v050 | handoff | v050 | sha256:e145bffe403db33dc05d4086ef81bd29187ad8ab5f24e4bfa7ef19e6c71b8117 | withdrawn |
+| handoff/v051 | handoff | v051 | sha256:063d2fc0d941086006637a02358861a32e3fce37378b92ebc0c81a490d450aa5 | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -1120,3 +1121,4 @@ Coverage: delivery v018 sha256:ab68cd1bf91dba799277e5462a53925b5471f6b1e93a373ef
 | 2026-12-21T17:30:59Z | readiness-review | readiness-rework | delivery-slicer | readiness-042 NOT READY: F-127 (high) to F-133 |
 | 2026-12-21T17:32:27Z | readiness-rework | readiness-review | independent-challenger | readiness-042 F-127 to F-133 addressed; Q-223 answered |
 | 2026-12-21T17:34:53Z | readiness-review | readiness-rework | delivery-slicer | readiness-043 NOT READY: F-134 (medium), F-135 (low) |
+| 2026-12-21T17:35:33Z | readiness-rework | readiness-review | independent-challenger | readiness-043 F-134, F-135 addressed; third pass agreed by komy (user-turn:2026-12-21/Yes, carry on) |

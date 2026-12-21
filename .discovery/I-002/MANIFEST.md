@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: requirements-review
-Current-owner: independent-challenger
+Status: requirements-rework
+Current-owner: business-analyst
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: NFR-007, FR-025, VER-037 wording fix for Q-216 (A) → next: independent-challenger
+Latest-handoff: requirements-035 CHANGES_REQUESTED: F-108, F-109, F-110 → next: business-analyst
 
 ## Profile
 Profile: sensitive
@@ -1069,3 +1069,4 @@ Coverage: handoff v048 sha256:fbaccbc1f3e79deeb39c8e578cba1c765950162bb116c96d0f
 | 2026-12-21T16:25:30Z | design-review | design-rework | system-designer | design-031 CHANGES_REQUESTED: F-085, F-086 |
 | 2026-12-21T16:31:36Z | design-rework | requirements-rework | business-analyst | gate 2 reopened by komy: Small wording fix only (review design-031 F-085, Q-216): gpt-image-2.6-flare has no fixed per-picture cost, so pictures already running can pass the KES 10,000 picture budget by their excess over the hold; NFR-007 'never passes' cannot be guaranteed. komy (sponsor) chose to stop all pictures until back under budget (Q-216 A) and accepted that the requirement still needs a small wording fix.; invalidated: requirements/v035 design/v031 delivery/v017 handoff/v048 |
 | 2026-12-21T16:34:03Z | requirements-rework | requirements-review | independent-challenger | NFR-007, FR-025, VER-037 wording fix for Q-216 (A) |
+| 2026-12-21T16:37:28Z | requirements-review | requirements-rework | business-analyst | requirements-035 CHANGES_REQUESTED: F-108, F-109, F-110 |

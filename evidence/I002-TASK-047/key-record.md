@@ -5,18 +5,19 @@ No building task (TASK-048 to TASK-053) starts here before the removal and delet
 
 | Event | When | Who told | Receipt |
 |---|---|---|---|
-| Key created in OpenAI project kenya-poultry-spike | | komy | |
-| Saved as this environment's network secret for api.openai.com | | komy | |
+| Key created in OpenAI project kenya-poultry-spike | before 2026-12-21 (previous session) | komy | handover note 2026-12-21; key never seen by any agent |
+| Saved as this environment's network secret for api.openai.com | before 2026-12-21 about 16:00Z | komy | |
 | Lead's one free GET /v1/models check | 2026-12-21 | lead | |
-| TASK-047 run started / finished | | lead | |
-| Network secret removed in environment settings | | komy | |
-| Key deleted in the OpenAI console | | komy | |
+| TASK-047 run started / finished | 2026-12-21 about 17:30Z / about 17:50Z | lead | probe, ladder rounds 1-3, 12 supplementary, 1 sunburst; 44 requests in requests.jsonl; spend USD 1.56 by usage |
+| Network secret removed in environment settings | reported by komy before 2026-12-21T18:03Z | komy | komy: "both removed" (user-turn:2026-12-21/both removed); lead check 18:03:28Z: proxy refuses api.openai.com (connect_rejected, host not allowed), no key sent; host deliberately not re-allowed |
+| Key deleted in the OpenAI console | reported by komy before 2026-12-21T18:03Z | komy | komy: "both removed" (user-turn:2026-12-21/both removed); exact console time not given |
 
 ## Building tasks: start time against the removal time
 | Task | Start time | After removal and deletion? |
 |---|---|---|
 
 ## OpenAI usage page (spike project, creation to deletion) against the run's request log
-(requests in requests.jsonl: ; usage page: ; lead's one check: ; other requests, expected 0: )
+(requests in requests.jsonl: 44; usage page: not read by komy yet (komy was asked to expect about USD 1.56); lead's one check: 1 GET /v1/models, free; other requests, expected 0: none known from this environment — open for the tester to confirm against komy's usage page reading)
 
 ## Key-form search result (`run_spike.py scan`)
+2026-12-21 after the run: 93 files scanned (evidence folder and run copy), 0 key-form strings.

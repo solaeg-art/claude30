@@ -62,7 +62,8 @@ Current-handoff: none
 | --- | --- | --- | --- | --- |
 | requirements/v001 | requirements | v001 | sha256:b2fd5d1c34581f7f473e20c8551ec15cb3559b351b5409e47bb8e7416395a875 | withdrawn |
 | requirements/v002 | requirements | v002 | sha256:54c704137b07ca45bc063a7f812df2e8cd36f0e0c9574022e7ddc6c265bff8ab | withdrawn |
-| requirements/v003 | requirements | v003 | sha256:a793947403232209292e5f9eaa928f9bafe0922700c44eade9b7a826aabbd03b | candidate |
+| requirements/v003 | requirements | v003 | sha256:a793947403232209292e5f9eaa928f9bafe0922700c44eade9b7a826aabbd03b | withdrawn |
+| requirements/v004 | requirements | v004 | sha256:8d9dbd19efb7d76e39f08fbc399c1f260a8d915bd4e10c037c94ea495a4360cb | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -134,6 +135,7 @@ Current-handoff: none
 | Q-061 | blocking | 2 | Third review pass for requirements: is the problem the framing rather than the wording, or should the team rework and review a third time? | komy | lead | before requirements freeze | answered | Approve all, continue (lead's view approved: the framing is fine, rework once more and run a third review) | komy; user-turn:2026-12-22/Approve all, continue |
 | Q-062 | blocking | 2 | PQ-62 Which agent failures give the double strike (reading R-21: not confirming a viewing time and not attending, E6 and E7 only), and who gets the fee when neither side checks in at a confirmed viewing (reading R-22: E5, the landlord)? | komy | lead | before requirements freeze | answered | Approve all (lead recommendation approved: R-21 the double strike applies only when the agent does not confirm a viewing time or does not attend, E6 and E7. R-22 when neither side checks in at a confirmed viewing the landlord keeps the fee, E5) | komy; user-turn:2026-12-22/Approve all (R-21 to R-24) |
 | Q-063 | non-blocking | 3 | PQ-63 Do the 5 marker years count from removal (R-23), and is a rented home's listing kept for one year (R-24)? | komy | lead | before design approval | answered | Approve all (lead recommendation approved: R-23 the 5 marker years count from the day of removal. R-24 a rented home's listing is kept for one year after it is rented) | komy; user-turn:2026-12-22/Approve all (R-21 to R-24) |
+| Q-064 | blocking | 2 | R-21 detail: a landlord who lists their own home gets no strike when they do not confirm a viewing time or do not attend (E6, E7), as before. Is that right? | komy | lead | before requirements freeze | open | — | none |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |

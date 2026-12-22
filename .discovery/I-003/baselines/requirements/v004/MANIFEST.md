@@ -1,0 +1,30 @@
+# Bundle requirements v004
+
+Initiative: I-003
+Type: requirements
+Version: v004
+Frozen: 2026-12-22T23:18:11Z
+Previous: v003 sha256:a793947403232209292e5f9eaa928f9bafe0922700c44eade9b7a826aabbd03b
+
+| Path | SHA-256 |
+| --- | --- |
+| artifacts/00-brief.md | c3e458b147fc7c8e9c6d4cce129a3015516bfbabbfe013371d699c37872c5a4a |
+| artifacts/01-stakeholders.md | 0c810d43ace9446c6e194ab24cd94e6ffdf6987f592d16c5a5e0bbce09bd2401 |
+| artifacts/02-requirements.md | 53f679b0ad587874e279fec1253477ca6fd29534143eeb80ed667e6c57fe53bb |
+| artifacts/evidence/SRC-001.md | f06cf73f5f4314ca6cee9f5521a5366bbf05a0644f71c02f326c4b53991c2ff4 |
+| artifacts/evidence/SRC-002.md | fa6e22e1e9bf497011a9e48ac13eb9233c5514391e220ba94d832711291fae25 |
+| artifacts/evidence/SRC-003.md | a966c8146324b70448e525f9a700fcf3de571e91fa01f411068c9c44a8127a11 |
+| artifacts/evidence/SRC-004.md | 822eced1ae1f279c2ac36590bbff2ae8c4b025ceef107ac75ffc380d3fc4832a |
+| artifacts/evidence/SRC-005.md | f58dd46b35ab069ff165524fe4aaa148bc6560cfe2711ac580c2e7a9de9e42fb |
+| artifacts/evidence/SRC-006.md | 161c8304df84699815139575ab6c760e8c2a45767ab8188768441d58bad11619 |
+| artifacts/evidence/SRC-007.md | a86a6024ab57fa2a7408a25e88d8c2103db4f545267592236ee03e114234740d |
+| artifacts/evidence/SRC-008.md | dd39cfe49de976a7e34a64db32565a54ce227df6c4e1ec2d566245c06788f28d |
+| artifacts/evidence/SRC-009.md | f7a3b75eb6c2cb8fc1270e51997f1515b7e99bce95d83abbc7648f51fabec6fa |
+| artifacts/evidence/SRC-010.md | cc1dca5e7c0fcb7c99a1f0f7fc9fae98a083ac047f415b12058df219e1b6bed3 |
+| artifacts/evidence/SRC-011.md | 9305e9efc76538f4c4fb75bc1ea744e61a92e92f412121d789b6f60d09d1edfa |
+| artifacts/evidence/SRC-012.md | bdcfa9b1426c86900a54ad36316cf7becb421a60fac15bf23d6a769a306cc7b4 |
+| artifacts/evidence/SRC-013.md | fe84cb507aa67169ecf592a13cf51e43a91e9035738f233393b2718c57cf4309 |
+| artifacts/evidence/SRC-014.md | a781f72336c98a564b0903d12152c61c86d0d1d9dbc12384d2b4c1a2c64f9f6e |
+| artifacts/evidence/SRC-015.md | 28ee6e1b77160fb30fef757560520830885c5a49322894e4c115774100dd5e89 |
+| artifacts/evidence/SRC-016.md | 584addb992b6ad32c230fbbb56d98514c5aff3d416696bf11b2f26ae9fa6bfe5 |
+| artifacts/evidence/SRC-017.md | 5f4081bb1ac18fc1c0e98a09aed2d131ba4333ee3a895911eef66a1c332b1202 |

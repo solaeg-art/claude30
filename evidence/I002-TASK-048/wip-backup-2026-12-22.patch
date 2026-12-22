@@ -830,7 +830,7 @@ index 0000000..b4c0894
 +    if problems:
 +        raise ImproperlyConfigured("; ".join(problems))
 diff --git a/apps/planner/plans.py b/apps/planner/plans.py
-index 79ceab1..a4b1005 100644
+index 79ceab1..dd51c40 100644
 --- a/apps/planner/plans.py
 +++ b/apps/planner/plans.py
 @@ -93,6 +93,15 @@ def record_first_start(plan, moment, set_aside_ref=None):
@@ -849,6 +849,15 @@ index 79ceab1..a4b1005 100644
  def find(token):
      """The plan of this token if one exists, else None (no row is made).
      The copy of the first start time (TASK-036) is left out of this read,
+@@ -102,7 +111,7 @@ def find(token):
+     TASK-037 set-aside link and kept time are left out the same way."""
+     with policy.system_scope("planner: a repeated submit of a matching token"):
+         return (Plan.objects.filter(token_hash=token_hash(token))
+-                .defer("first_start_at", "set_aside_ref", "kept_at").first())
++                .defer("first_start_at", "set_aside_ref", "kept_at", "no_pictures").first())
+ 
+ 
+ def clear_if_stale(plan):
 diff --git a/apps/planner/routers.py b/apps/planner/routers.py
 index d06ee95..ed16d50 100644
 --- a/apps/planner/routers.py
@@ -1477,6 +1486,32 @@ index c8c803f..252c230 100644
  
  
  def test_the_command_is_found_the_way_django_finds_it():
+diff --git a/tests/test_planner_t073_refusal_reasons.py b/tests/test_planner_t073_refusal_reasons.py
+index 617ab66..6c57146 100644
+--- a/tests/test_planner_t073_refusal_reasons.py
++++ b/tests/test_planner_t073_refusal_reasons.py
+@@ -537,7 +537,7 @@ def test_ac4_withheld_and_shown_replies_leave_no_reason_ordinal_word_or_reply_te
+     assert [f.name for f in Plan._meta.concrete_fields] == [
+         "id", "token_hash", "state", "inputs", "created_at", "updated_at", "last_visit", "outputs",
+         "result", "tables_used", "attempt", "attempt_started_at", "first_start_at", "set_aside_ref",
+-        "kept_at"]
++        "kept_at", "no_pictures"]
+     counts = OutcomeCount.objects.get()
+     assert (counts.requested, counts.withheld) == (withheld + 2, withheld + 1)
+     # no log line, no back-office page and no file written holds any of it
+diff --git a/tests/test_planner_task023.py b/tests/test_planner_task023.py
+index 88b6db6..97ecdfd 100644
+--- a/tests/test_planner_task023.py
++++ b/tests/test_planner_task023.py
+@@ -205,7 +205,7 @@ def test_ac1_the_planner_wording_is_not_read_for_any_removed_key():
+ # ------------------------------------------------- AC3: the upgrade run
+ 
+ OLD_RELEASE = "0006_limits_check_and_counts"   # the last planner migration at 1756d3c
+-FINAL = "0012_plan_set_aside_link_and_release_facts"
++FINAL = "0017_plan_no_pictures"
+ 
+ 
+ def _executor(alias):
 diff --git a/tests/test_planner_task048_gate.py b/tests/test_planner_task048_gate.py
 new file mode 100644
 index 0000000..8022e1a

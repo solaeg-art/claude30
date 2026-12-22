@@ -13,12 +13,16 @@
 > Qatar's laws are not yet researched (RN-05); a node marked "Qatar: pending
 > RN-05" may change once they are known. Q- ids are recorded in MANIFEST.md;
 > PQ-NN are new questions proposed at the end of this file, awaiting a Q- id.
-> komy's answers of 2026-12-21 are cited as SRC-012 and those of 2026-12-22
-> (Q-033, Q-034, Q-038 to Q-042) as SRC-013 (see `01-stakeholders.md`).
-> Rework pass for review requirements-001 (F-001 to F-012). Where a rule still
-> needs komy's decision it is marked **Proposal** or listed under "Readings
-> awaiting komy's confirmation" (R-NN) and asked as a proposed question; no
-> must-level oracle below rests on an unconfirmed reading without saying so.
+> komy's answers of 2026-12-21 are cited as SRC-012, those of 2026-12-22 to
+> Q-033, Q-034 and Q-038 to Q-042 as SRC-013, and those of 2026-12-22 to
+> Q-044 to Q-053 as SRC-014 (see `01-stakeholders.md`).
+> Rework pass for review requirements-001 (F-001 to F-012), second round:
+> komy's answers to Q-044 to Q-053 are applied. The readings R-01 to R-14 are
+> confirmed (R-08 corrected, Q-051). The few new readings this round needed
+> are listed as R-15 to R-20 and asked in PQ-55 (non-blocking); no must-level
+> oracle depends on them unless it says so. Answers marked "lawyer to confirm"
+> are komy's working rules, with the legal point kept as a CON or RISK tied to
+> Q-015, not settled law.
 
 ## Country applicability
 komy plans both countries and wants two separate repositories (Q-004,
@@ -110,31 +114,40 @@ landlord, Q-006):
    Q-019, Q-031, Q-032). No one lists with an ID alone.
 2. The person in komy's team who approves new registrations (the
    registration approver) reviews the ID and proof and approves or refuses the
-   registration (FR-024, Q-024). Only that person may open lister IDs
-   (NFR-003). How fast, and who covers when the approver is away, is open
-   (PQ-45).
+   registration within 2 working days (FR-024, NFR-008, Q-024, Q-045). Only
+   that person, or one named backup person when the approver is away, may
+   open lister IDs (NFR-003, Q-045). The approver also checks the landlord's
+   own ID when an agent or caretaker lists (Q-049).
 3. The lister account pays one monthly subscription, also when an agent lists
    many homes (FR-003, Q-034); amounts and any tiers Q-030; grace period for
    an unpaid subscription Q-043.
 4. When an agent or caretaker lists, the landlord also has their own account
    with phone and ID, and approves each listing in the app before it goes
-   live (FR-028, Q-040).
+   live (FR-028, Q-040); that approval also counts as the landlord's
+   agreement to the ownership proof the agent or caretaker uploaded (Q-049).
 5. The app guides the lister through registering the home (FR-004): filming
-   a tour of 3 to 8 minutes inside the app only, stamped with date and
-   location (FR-005, NFR-002), following the show-me checklist (FR-006); the
-   app camera measuring every room, the bathrooms and the balcony while the
-   lister films (FR-008, FR-013, NFR-005); a street and neighbourhood clip
-   (FR-007); living facts (FR-009). A home where a tenant lives is filmed only
-   when the tenant is not there and only after the tenant gave permission
-   (FR-004, Q-014).
+   a tour of 3 to 8 minutes inside the app only, or up to 12 minutes for a
+   home with more than 4 bedrooms, stamped with date and location (FR-005,
+   NFR-002, Q-050), following the show-me checklist (FR-006); the app camera
+   measuring the floor area of every room, the bathrooms and the balcony in
+   square metres while the lister films, or, where the phone cannot measure,
+   a size measured by tape and labelled "measured by hand" (FR-008, FR-013,
+   NFR-005, Q-048, Q-050, Q-051); a street and neighbourhood clip (FR-007);
+   living facts (FR-009). A home where a tenant lives is filmed only when the
+   tenant is not there and only after the tenant confirmed permission in the
+   app with a code sent to their phone; no occupied home is listed before
+   that (FR-035, Q-014, Q-049).
 6. The landlord's contract is attached to the listing: their own uploaded
    contract, or the app's generic contract, which the landlord may amend
    (FR-023, Q-025). Its full terms (rent, deposit, notice period, house rules)
    are shown to renters before they pay (FR-032, Q-041).
 7. The listing is published. There is no team check of the home before the
-   first renter (Q-019). The listing shows renters its check history (FR-033;
-   exactly what it shows is PQ-46). The tour stays valid until the home is
-   rented (FR-011).
+   first renter (Q-019). The listing shows "Not yet checked by a renter"
+   until the first renter check, then the date of the last check and how many
+   renters confirmed a match (FR-033, Q-046). The tour stays valid until the
+   home is rented (FR-011). If the tenant withdraws filming permission, the
+   tour is removed within 24 hours and the home is filmed again when empty
+   (FR-035, Q-049).
 
 Renter side:
 
@@ -151,24 +164,38 @@ Renter side:
    payment provider, not by the app, until the outcome is clear (CON-004,
    Q-039).
 10. The renter books a viewing time in the app; the landlord confirms the time
-    in the app within 12 hours; at the viewing the renter checks in with the
-    phone's location (FR-029, Q-039).
+    in the app within 12 hours of the request; if not, the renter may ask
+    again or cancel with a full refund; if the landlord offers only a time
+    after the hold ends, the renter may accept it, which extends the hold to
+    that time, or cancel with a full refund; at the viewing the renter checks
+    in with the phone's location (FR-029, Q-039, Q-044).
 11. At the in-person viewing, the renter checks that the home matches its
     tour, measurements and facts, and records the result in the app; renters
     who do the check earn rewards (FR-010, Q-019).
 12. The hold ends in one of the outcomes in "Hold end states" below: the fee
     goes to the landlord, directly and never to an agent or caretaker
     (Q-040), and counts toward the first rent; or the renter is refunded
-    within 3 days (FR-021, FR-022, NFR-006). The app support team settles
-    disagreements (Q-020); a mismatch alert is checked within 24 hours
-    (NFR-007, Q-042). A landlord who refuses to rent after a match, or whose
-    mismatch is confirmed, gets a strike; 3 strikes and the landlord is
-    removed (FR-031, Q-039, Q-042).
+    within 3 days (FR-021, FR-022, NFR-006). After a match, the fee is paid
+    out only when both landlord and renter have signed the contract in the
+    app (Q-044, Q-051 R-13); on change of mind it goes to the landlord at
+    once (Q-044). The app support team settles disagreements (Q-020): a
+    mismatch alert within 24 hours (NFR-007, Q-042), any other disagreement
+    within 48 hours (NFR-009, Q-045); a disagreement not decided in time
+    refunds the renter (Q-045). A landlord who refuses to rent after a match,
+    or whose mismatch is confirmed, gets a strike, and so does the agent or
+    caretaker who listed the home; strikes expire after 12 months; 3 strikes
+    and the person is removed; forged documents mean removal at once
+    (FR-031, Q-039, Q-042, Q-052).
 13. The renter takes move-in photos and keeps them in the app (FR-023). The
     home is marked rented, the listing closes, and listing it again needs a
     new tour (FR-011).
 14. Data is kept and deleted per kind of data, as set out in FR-025 (Q-024,
-    Q-038); some keeping periods are still open (PQ-53).
+    Q-038, Q-053). The support team answers a person's request to see,
+    correct or delete their data within 14 days (NFR-010, Q-049).
+15. Each month, per country, the confirmed mismatches per 20 in-person
+    viewings and the in-person viewings per rental are reported; if the
+    guardrail threshold is crossed, new listings in that country pause while
+    komy reviews (FR-034, Q-047).
 
 ## Exceptions and manual fallbacks
 No manual fallback exists yet, because there is no service; today renters fall
@@ -177,24 +204,29 @@ back on portals, social media, agents and in-person viewings (SRC-007).
 | Exception | What happens | Open |
 | --- | --- | --- |
 | Lister's ID or proof cannot be checked or fails | registration approver refuses the registration; no listing, no badge (FR-024, Q-032) | none |
-| Agent or caretaker wants to list | allowed, acting for the landlord (Q-006); agent shows licence, caretaker shows the landlord's signed letter plus the landlord's ownership proof (Q-031, Q-032); the landlord has their own account and approves each listing before it goes live (FR-028, Q-040); the lister account pays one subscription (Q-034); the fee goes to the landlord, never to the agent or caretaker (Q-040) | whether the landlord's in-app approval also counts as agreement to someone else uploading their ownership proof (PQ-49) |
+| Agent or caretaker wants to list | allowed, acting for the landlord (Q-006); agent shows licence, caretaker shows the landlord's signed letter plus the landlord's ownership proof (Q-031, Q-032); the landlord has their own account, whose ID the registration approver checks, and approves each listing before it goes live; that approval counts as the landlord's agreement to the uploaded ownership proof (FR-028, Q-040, Q-049); the lister account pays one subscription and the landlord's own account pays none (Q-034, Q-051 R-07); the fee goes to the landlord, never to the agent or caretaker (Q-040) | none |
 | Landlord does not approve, or refuses, a listing made for them | listing does not go live (FR-028, Q-040) | none |
-| Home is occupied when filmed | film only when the tenant is not there, after the tenant's permission (Q-014) | how permission is recorded so it can be shown later, live viewings, neighbours (Q-036); whether that blocks the occupied-home flow, and a tenant withdrawing permission (PQ-49) |
-| Home does not match at the viewing | renter raises a mismatch alert; listing shows "under review" and new reservations pause; support checks within 24 hours; confirmed: refund within 3 days, listing hidden until corrected with a new tour, landlord strike; false report: renter loses reward points (FR-022, FR-031, Q-042) | what happens to the hold after an alert is rejected (PQ-44) |
+| Home is occupied when filmed | film only when the tenant is not there, after the tenant confirmed permission in the app with a code sent to their phone; no occupied home is listed before that (FR-035, Q-014, Q-049) | live viewings of occupied homes and neighbours in street clips (Q-036); how a tenant withdraws, how long the permission record is kept, a hold on a home whose tour is removed (PQ-55) |
+| Tenant withdraws filming permission | tour removed within 24 hours; home filmed again when empty (FR-035, Q-049) | see the row above (PQ-55) |
+| Home does not match at the viewing | renter raises a mismatch alert; listing shows "under review" and new reservations pause; support checks within 24 hours; confirmed: refund within 3 days, listing hidden until corrected with a new tour, strike for the landlord and for the agent or caretaker who listed; false report: renter loses reward points; rejected: the hold continues for its remaining time plus the review time (FR-022, FR-031, Q-042, Q-044, Q-052) | none |
 | Lister disputes the renter's mismatch report | the app support team decides within 24 hours (Q-020, Q-042, NFR-007) | none |
-| Other disagreement over a hold outcome (for example, who was at the viewing) | the app support team decides (Q-020) | time limit for these decisions (PQ-45) |
-| Registration approver unavailable, approvals pile up | open: no time limit and no backup set | time limit and backup approver who may open IDs (PQ-45); staffing (Q-012); RISK-011 |
-| App support team unavailable | open | PQ-45, Q-012 |
-| Home cannot be covered in a tour of at most 8 minutes | open | PQ-50 |
-| Lister's phone cannot film or measure in the app, or upload fails on a weak signal | in-app-only filming and camera measurement kept (Q-018 item 1, Q-023); today such a lister cannot finish the listing (reading R-08) | fallback (PQ-50); weak signal (Q-029); measurement feasibility (RISK-017) |
-| The Gate 3 measurement spike shows a phone camera cannot reach 5% | open | PQ-50, RISK-017 |
+| Other disagreement over a hold outcome (for example, who was at the viewing) | the app support team decides within 48 hours (Q-020, Q-045, NFR-009) | none |
+| The support team does not decide a disagreement in time | the renter is refunded (Q-045, NFR-009) | whether this also covers mismatch alerts not decided in 24 hours (reading R-20, PQ-55) |
+| Registration approver away | one named backup person may approve registrations and open IDs (FR-024, NFR-003, Q-045); registrations are decided within 2 working days (NFR-008) | who the people are (Q-012); RISK-011 |
+| App support team unavailable | the time limits above apply; a missed limit on a disagreement refunds the renter (Q-045) | staffing (Q-012) |
+| Home cannot be covered in a tour of at most 8 minutes | a home with more than 4 bedrooms may use a tour of up to 12 minutes (NFR-002, Q-050) | none |
+| Lister's phone cannot measure an area | the area does not block the listing: the size is measured by tape, entered, and labelled "measured by hand" (FR-013, Q-050, Q-051 R-08) | whether an agent or caretaker who registers the home enters it (reading R-15, PQ-55) |
+| Lister's phone cannot film in the app, or upload fails on a weak signal | in-app-only filming kept (Q-018 item 1); such a lister cannot finish the listing | weak signal (Q-029) |
+| The Gate 3 measurement spike shows a phone camera cannot reach 5% | hand measurement becomes the normal method and the 5% rule applies to the stated sizes (Q-050, RISK-017) | none |
 | Renter's payment fails or is reversed | open | Q-043 |
 | Payment provider or the app is down during a hold | open | Q-043, Q-029 |
-| A measurement is more than 5% off the real size | counts as a mismatch (NFR-005, Q-023) | what the 5% is measured on, the unit and how a breach is established (PQ-48) |
+| A floor area is more than 5% off the real size | counts as a mismatch; shown with photos of a tape measure along the length and width; odd-shaped rooms are measured on their main rectangle, with a note (NFR-005, Q-023, Q-048) | none |
 | Subscription not paid | listing stops being shown; deleted 6 months after it stops being paid for (Q-038) | grace period before listings stop (Q-043) |
-| Lister or landlord gets 3 strikes | removed (FR-031, Q-039, Q-042) | holds on their other listings (PQ-44); expiry of strikes, fraud outside strikes, re-registration (PQ-52) |
+| A landlord, agent or caretaker gets 3 strikes within 12 months | removed; cannot sign up again with the same ID; a home of a removed landlord on hold is refunded in full (FR-031, Q-039, Q-042, Q-044, Q-052) | none |
+| Forged documents found | removal at once, decided by the registration approver and checked by the backup person (FR-031, Q-052) | none |
+| Confirmed mismatches reach 1 per 20 in-person viewings in a month in one country | new listings in that country pause while komy reviews; strikes still apply (FR-034, Q-047) | none |
 | Renter's tenancy is not renewed and the home becomes available again | open | available-again feature (Q-043) |
-| Someone asks to see, correct or delete their personal data | open | CON-006, PQ-49 |
+| Someone asks to see, correct or delete their personal data | the app support team handles it within 14 days (NFR-010, Q-049); the legal time limit is for a lawyer to confirm (CON-006, Q-015) | Q-015 |
 | False or abusive past-tenant review | open | Q-026 |
 | Personal-data breach | Kenya: 72-hour notice, unconfirmed (SRC-008) | Q-015, RN-05 |
 
@@ -202,52 +234,72 @@ back on portals, social media, agents and in-person viewings (SRC-007).
 Every way a reservation hold can end (review finding F-001), who gets the fee,
 and who decides when the parties disagree. The fee is held by a licensed
 payment provider, not the app, until the outcome is clear (CON-004, Q-039).
-Refunds are sent within 3 days (NFR-006). Disagreements: the app support team
-decides (Q-020).
+After a match, the fee is paid out to the landlord only when both landlord
+and renter have signed the contract in the app (Q-044 (g), which settles how
+Q-017 "paid to landlord" fits with the Q-039 refund when the landlord then
+refuses). On change of mind (E2, E3, E12, E13) the fee goes to the landlord
+at once (Q-044 (h)). Refunds are sent within 3 days (NFR-006).
+Disagreements: the app support team decides, within 24 hours for a mismatch
+alert and 48 hours otherwise; a disagreement not decided in time refunds the
+renter (Q-020, Q-042, Q-045).
 
 | # | How the hold ends | Fee goes to | Source | Open |
 | --- | --- | --- | --- | --- |
-| E1 | Renter checks in, records a match and confirms | landlord, directly, counted toward the first rent | Q-017, Q-039, Q-040 | the moment the fee is released, given E8 (PQ-44) |
-| E2 | Renter changes their mind | landlord keeps it; no refund | Q-005, Q-033 | when it is released (PQ-44) |
-| E3 | Renter refuses the same contract terms that were shown before paying | counts as change of mind: landlord keeps it | Q-041 | none |
+| E1 | Renter checks in, records a match, and both landlord and renter sign the contract in the app | landlord, directly, counted toward the first rent, when the second signature is recorded | Q-017, Q-039, Q-040, Q-044 (g), Q-051 (R-13) | none |
+| E2 | Renter changes their mind | landlord, at once; no refund | Q-005, Q-033, Q-044 (h) | none |
+| E3 | Renter refuses the same contract terms that were shown before paying | counts as change of mind: landlord, at once | Q-041, Q-044 (h) | none |
 | E4 | Landlord changes the contract terms after the renter paid, and the renter does not accept | renter refunded | Q-039, Q-041 | none |
-| E5 | Landlord confirmed a viewing time in the app and the renter did not come (no check-in) | landlord keeps it; no refund | Q-039 | none |
-| E6 | Renter asked for a viewing time and the landlord never confirmed one | renter refunded | Q-039 | whether 12 hours without confirmation already counts as "never confirmed" (PQ-44) |
+| E5 | Landlord confirmed a viewing time in the app and the renter did not come (no check-in) | landlord, when the missed viewing is recorded; no refund | Q-039 | none |
+| E6 | Landlord did not confirm a requested viewing time within 12 hours of the request and the renter cancels, or the landlord never confirmed any time before the hold ended | renter gets a full refund (the renter may instead ask for another time, and the hold goes on) | Q-039, Q-044 (e), Q-051 (R-10) | none |
 | E7 | Renter checked in at the confirmed time and the landlord was absent | renter refunded | Q-039 | none |
 | E8 | Renter confirmed a match and the landlord then refuses to rent | renter gets a full refund; landlord gets a strike | Q-039 | none |
 | E9 | Landlord rents the home to someone else during the hold | renter refunded | Q-020 | none |
-| E10 | Mismatch confirmed by the support team | renter refunded; landlord gets a strike | Q-020, Q-042 | none |
-| E11 | Mismatch alert rejected by the support team | not decided | Q-042 (rejection rule only) | PQ-44 |
-| E12 | Renter never asks for a viewing time during the hold | not decided | none | PQ-44 |
-| E13 | Renter checked in, landlord present, and the renter records neither match nor mismatch before the hold ends | not decided | none | PQ-44 |
-| E14 | The only viewing time the landlord offers or confirms is after the hold ends | not decided | none | PQ-44 |
-| E15 | Landlord removed after 3 strikes while another of their homes is on hold | not decided | none | PQ-44 |
+| E10 | Mismatch confirmed by the support team | renter refunded; landlord gets a strike, and so does the agent or caretaker who listed the home | Q-020, Q-042, Q-052 | none |
+| E11 | Mismatch alert rejected by the support team | not an end by itself: the hold continues for its remaining time plus the time the review took, then ends in another state from this table | Q-042, Q-044 (a) | none |
+| E12 | Renter never asks for a viewing time during the 3 days | counts as change of mind: landlord, at once when the hold ends | Q-044 (b) | none |
+| E13 | Renter checked in, landlord present, and the renter records neither match nor mismatch before the hold ends | counts as change of mind: landlord, at once when the hold ends | Q-044 (c) | none |
+| E14 | The only viewing time the landlord offers is after the hold would end | the renter either accepts it, and the hold extends to that time and then ends in another state from this table, or cancels and gets a full refund | Q-044 (d) | none |
+| E15 | Landlord removed (3 strikes or forged documents) while one of their homes is on hold | renter gets a full refund | Q-044 (f), Q-052 | whether the same applies when the agent or caretaker who listed the home is removed (PQ-55) |
 | E16 | Payment fails or is reversed, or the app or payment service is down | not decided | none | Q-043 |
+| E17 | Renter confirmed a match, but landlord or renter has neither signed the contract nor refused, with no time limit set | not decided: the fee stays with the payment provider | Q-044 (g) creates this case | signing time limit and who gets the fee when it passes (PQ-54) |
 
-"Renter cannot view within the 3 days" (Q-020) is now shown through E5 to E7
-and E14 (Q-039), not by the renter's word.
+"Renter cannot view within the 3 days" (Q-020) is shown through E5 to E7
+and E14 (Q-039, Q-044), not by the renter's word.
 
-## Readings awaiting komy's confirmation
-Readings the analyst or lead made where komy's recorded words leave room
-(review finding F-011). None is a decision; each is asked in PQ-51. Until komy
-confirms, the oracles that use them are flagged as resting on a reading.
+## Readings confirmed by komy
+komy confirmed the readings R-01 to R-14 as written, except R-08, which komy
+corrected (Q-051, SRC-014). They are now komy's rules and are cited as Q-051.
+
+| Id | Rule | Used in | Recorded words |
+| --- | --- | --- | --- |
+| R-01 | Any renter, not only the first, may book a live video viewing before paying | BR-001, FR-018 | Q-019, confirmed Q-051 |
+| R-02 | "Show-me checklist" means a list of things the tour must show, confirmed by the lister | FR-006 | Q-018 item 4, confirmed Q-051; contents Q-027 |
+| R-03 | Measurements are in metres (square metres for floor area) | BR-010, FR-008, FR-013 | confirmed Q-051 and Q-048 |
+| R-04 | The one-year keeping period for a rented home's listing and tour counts from the date it is marked rented (move-in photos: Q-053 sets their own period) | FR-025 | Q-024, confirmed Q-051 |
+| R-05 | A "false report" (renter loses reward points) is one the support team marks as false, not every rejected alert | FR-022 | Q-042, confirmed Q-051 |
+| R-06 | A listing cannot take reservations until its contract is attached | FR-032 | Q-041, confirmed Q-051 |
+| R-07 | When an agent or caretaker lists, the landlord's own account pays no subscription | FR-003, FR-028 | Q-034, confirmed Q-051 |
+| R-08 | Corrected by komy: an area the app camera cannot measure does not block the listing; the landlord enters the size measured by tape and it is labelled "measured by hand" | FR-013 | Q-051, Q-050 |
+| R-09 | Q-020: refund in the three named cases, support team settles disputes, refund within 3 days, new tour to relist; Q-021: fee is a share of monthly rent, subscription monthly; Q-022: same features and fees in Qatar, target counted across both countries | BR-008, BR-011, FR-020, OUTCOME-001 | confirmed Q-051 |
+| R-10 | The landlord's 12 hours to confirm a viewing time count from the renter's request | FR-029 | Q-039, confirmed Q-051 |
+| R-11 | The strike goes to the landlord even when an agent or caretaker listed the home (Q-052 adds a strike for the agent or caretaker too) | FR-031 | Q-039, Q-042, confirmed Q-051 |
+| R-12 | "Removed" means the person's approval is withdrawn, the badge removed and their listings stop being shown | FR-031, FR-002 | Q-039, confirmed Q-051 |
+| R-13 | The digital contract is signed by both parties in the app | BR-013, FR-023 | confirmed Q-051; Q-044 (g) relies on it |
+| R-14 | The goal's "checked tour" means a tour checked by renters at their viewings, and a listing no renter has checked yet is shown as not yet checked | GOAL-001, FR-033 | Q-019, confirmed Q-051 and Q-046 |
+
+## Readings from this round, awaiting komy's confirmation
+Small readings the analyst made where the 2026-12-22 answers leave room.
+None is a decision; all are asked in PQ-55 (non-blocking, Gate 3). No
+must-level oracle depends on one unless it says so.
 
 | Id | Reading | Used in | Recorded words |
 | --- | --- | --- | --- |
-| R-01 | Any renter, not only the first, may book a live video viewing before paying | BR-001, FR-018 | Q-019 "the first renter may request a live video call before paying" |
-| R-02 | "Show-me checklist" means a list of things the tour must show, confirmed by the lister | FR-006 | Q-018 item 4 (feature name only); contents Q-027 |
-| R-03 | Measurements are in metres (square metres for area) | BR-010, FR-008, FR-013 | Q-023 (no unit stated); see PQ-48 |
-| R-04 | The one-year keeping period for a rented home's tour and move-in photos counts from the date it is marked rented | FR-025 | Q-024 "keep one year mentioned if rented"; Q-038 did not restate it |
-| R-05 | A "false report" (renter loses reward points) is one the support team marks as false, not every rejected alert | FR-022 | Q-042 "False report = renter loses reward points" |
-| R-06 | A listing cannot take reservations until its contract is attached, because the renter must see the full contract before paying | FR-032 | Q-041 |
-| R-07 | When an agent or caretaker lists, the landlord's own account (used to approve listings and receive fees) pays no subscription | FR-003, FR-028 | Q-034 "one subscription per lister account" |
-| R-08 | An area the app camera cannot measure blocks the listing | FR-013 | Q-023 (camera measures); fallback PQ-50 |
-| R-09 | Q-020: refund in the three named cases, support team settles disputes, refund within 3 days, new tour to relist; Q-021: fee is a share of monthly rent, subscription monthly; Q-022: same features and fees in Qatar, target counted across both countries | BR-008, BR-011, FR-020, OUTCOME-001 | recorded in the register as the lead's "read as" |
-| R-10 | The landlord's 12 hours to confirm a viewing time count from the renter's request | FR-029 | Q-039 "landlord confirms time within 12 hours" |
-| R-11 | The strike goes to the landlord even when an agent or caretaker listed the home | FR-031 | Q-039, Q-042 "landlord gets a strike" |
-| R-12 | "Removed" after 3 strikes means the landlord's approval is withdrawn and their listings stop being shown | FR-031, FR-002 | Q-039 "3 strikes = removed" |
-| R-13 | The digital contract is signed by both parties in the app | BR-013 | feature name only; Q-035 open |
-| R-14 | The goal's "checked tour" means a tour checked by renters at their viewings, and a listing no renter has checked yet is shown as not yet checked | GOAL-001, FR-033 | Q-019 |
+| R-15 | When an agent or caretaker registers the home, they enter a hand-measured size, as they would film and measure with the camera | FR-013 | Q-050 and Q-051 say "landlord"; Q-023 says "the landlord or its real estate agent" |
+| R-16 | Strike and mismatch records are kept 2 years from the date of the strike or mismatch decision | FR-025 | Q-053 "kept 2 years" |
+| R-17 | The guardrail's "viewings" are in-person viewings recorded in the app by renter check-in | FR-034, OUTCOME-001 | Q-047 "per 20 viewings" |
+| R-18 | An agent's or caretaker's own strikes follow the same rule as a landlord's: 3 unexpired strikes and they are removed | FR-031 | Q-052 "also get their own strikes" |
+| R-19 | A rented home's listing and tour are still kept one year from the rented date (R-04), while its move-in photos follow Q-053 | FR-025 | Q-024, Q-053 |
+| R-20 | "A dispute not decided in time = renter refunded" also covers a mismatch alert not decided within 24 hours | NFR-009, FR-022 | Q-045 |
 
 ## BR-001 - Every listing has a tour filmed in the app by its lister, and renters check it against the real home
 Owning-gate: 2
@@ -260,27 +312,27 @@ Owner: product-owner
 Priority: must
 Consequence-of-omission: Renters see the same unchecked videos as on other portals and still travel to homes that do not match.
 Example: Given a lister who filmed a tour in the app, when the listing is published and the first renter views the home, then the renter records match or mismatch in the app and the result is kept with the listing.
-Acceptance-oracle: (1) Every published listing's tour was filmed in the app by an approved lister account. (2) Every hold ends in one of the end states E1 to E10 in "Hold end states", and the end state is recorded; the undecided end states E11 to E16 are excluded from this oracle until PQ-44 and Q-043 are answered. (3) Every listing keeps the date and result of every renter check. (4) No team check of the home is required before a listing is first published.
-Assumptions: Reading R-01: any renter, not only the first, may book a live video viewing before paying (Q-019 said "the first renter"); komy to confirm (PQ-51).
+Acceptance-oracle: (1) Every published listing's tour was filmed in the app by an approved lister account. (2) Every hold ends in one of the end states E1 to E15 in "Hold end states", and the end state is recorded; E16 (Q-043) and E17 (PQ-54) are excluded from this oracle until answered. (3) Every listing keeps the date and result of every renter check. (4) No team check of the home is required before a listing is first published.
+Assumptions: none (R-01, any renter may book a live viewing, confirmed in Q-051)
 Dependencies: FR-004, FR-005, FR-010, FR-018, FR-022, FR-029
-Open-questions: Q-037, PQ-44, PQ-51
+Open-questions: Q-037, Q-043, PQ-54
 
 ## BR-002 - A home never looks better in the tour or listing than in reality
 Owning-gate: 2
 Links: OUTCOME-001
-Verification: VER-021
+Verification: VER-021, VER-049
 Applies-to: Kenya and Qatar
-Statement: Nothing in a listing (tour, area measurements, living facts, clips) may make the home look better than it is; a confirmed mismatch is refunded to the renter within 3 days, the listing is hidden until corrected with a new tour, and the landlord gets a strike.
-Source: SRC-010 (Q-011, Q-018 items 3 and 12), SRC-012 (Q-020, Q-023), SRC-013 (Q-042)
+Statement: Nothing in a listing (tour, area measurements, living facts, clips) may make the home look better than it is; a confirmed mismatch is refunded to the renter within 3 days, the listing is hidden until corrected with a new tour, and the landlord, and the agent or caretaker who listed the home, each get a strike. The guardrail counts as broken in a country when confirmed mismatches reach 1 or more per 20 in-person viewings in a month; then new listings in that country pause while komy reviews, and strikes still apply.
+Source: SRC-010 (Q-011, Q-018 items 3 and 12), SRC-012 (Q-020, Q-023), SRC-013 (Q-042), SRC-014 (Q-047, Q-052)
 Rationale: This is komy's guardrail for the outcome; in Kenya, misleading representations may also be unlawful (CON-003).
 Owner: risk-owner
 Priority: must
 Consequence-of-omission: The app repeats the problem it set out to fix, renters lose trust, and the reservation fee becomes a scam risk.
 Example: Given a tour that hides a broken window, when the renter reports it at the viewing and the support team confirms it within 24 hours, then the renter is refunded within 3 days, the listing is hidden until fixed and re-filmed, and the landlord gets a strike.
-Acceptance-oracle: (1) Every confirmed mismatch refunds the renter within 3 days. (2) Every confirmed mismatch hides the listing until it is corrected with a new tour. (3) Every confirmed mismatch adds one strike to the landlord. (4) The count of confirmed mismatches is reported monthly. (5) The threshold at which the guardrail counts as breached is set by komy (PQ-47) before launch.
-Assumptions: none
-Dependencies: FR-022, FR-008, FR-031, NFR-005, NFR-006, NFR-007
-Open-questions: PQ-47, PQ-48
+Acceptance-oracle: (1) Every confirmed mismatch refunds the renter within 3 days. (2) Every confirmed mismatch hides the listing until it is corrected with a new tour. (3) Every confirmed mismatch adds one strike to the landlord and, when an agent or caretaker listed the home, one to them. (4) Confirmed mismatches per 20 in-person viewings are reported monthly per country. (5) In a month where a country reaches 1 or more confirmed mismatches per 20 in-person viewings, no new listing is published in that country until komy lifts the pause.
+Assumptions: Reading R-17: the viewings counted are in-person viewings recorded by renter check-in; komy to confirm (PQ-55).
+Dependencies: FR-022, FR-008, FR-031, FR-034, NFR-005, NFR-006, NFR-007
+Open-questions: PQ-55
 
 ## BR-003 - A tour stays valid until the home is rented
 Owning-gate: 2
@@ -335,17 +387,17 @@ Open-questions: none
 Owning-gate: 2
 Links: OUTCOME-001
 Applies-to: Kenya and Qatar (Qatar ID and licence rules: pending RN-05)
-Statement: A home may be listed by its landlord, or by an agent or caretaker acting for the landlord; every lister signs up with a phone number and an ID and shows a licence or ownership proof (an estate-agent licence for agents, proof of owning the building for private landlords, a signed letter from the landlord plus the landlord's proof of owning the building for caretakers), and the registration approver in komy's team approves the registration before any listing goes live. No one lists with an ID alone; every approved lister carries the verified badge. When an agent or caretaker lists, the landlord has their own account with phone and ID and approves each listing in the app before it goes live. A landlord with 3 strikes is removed (FR-031).
-Source: SRC-010 (Q-007, Q-018 item 2), SRC-012 (Q-006, Q-019, Q-024, Q-031, Q-032), SRC-013 (Q-039, Q-040, Q-042)
+Statement: A home may be listed by its landlord, or by an agent or caretaker acting for the landlord; every lister signs up with a phone number and an ID and shows a licence or ownership proof (an estate-agent licence for agents, proof of owning the building for private landlords, a signed letter from the landlord plus the landlord's proof of owning the building for caretakers), and the registration approver in komy's team, or one named backup person when the approver is away, approves or refuses the registration within 2 working days, before any listing goes live. No one lists with an ID alone; every approved lister carries the verified badge. When an agent or caretaker lists, the landlord has their own account with phone and ID, whose ID the approver also checks, and approves each listing in the app before it goes live; that approval counts as the landlord's agreement to the ownership proof the agent or caretaker uploaded. A landlord, agent or caretaker with 3 strikes within 12 months, or found to have forged documents, is removed and cannot sign up again with the same ID (FR-031).
+Source: SRC-010 (Q-007, Q-018 item 2), SRC-012 (Q-006, Q-019, Q-024, Q-031, Q-032), SRC-013 (Q-039, Q-040, Q-042), SRC-014 (Q-045, Q-049, Q-052)
 Rationale: Copied listings and fake landlords are the most reported rental scams in Kenya and Qatar (SRC-007).
 Owner: product-owner
 Priority: must
 Consequence-of-omission: Scammers can list homes they do not control and collect reservation fees.
 Example: Given an agent who signs up with a phone number and ID and uploads an estate-agent licence, when the registration approver approves both, then the agent can publish listings that show the verified badge.
-Acceptance-oracle: (1) No listing is published by a lister whose registration was not approved. (2) Every published listing names a lister account with a phone number. (3) The badge shows only for agents with an approved licence, private landlords with approved proof of ownership, and caretakers with an approved landlord letter plus the landlord's proof of ownership. (4) No registration is approved on an ID alone. (5) No listing made by an agent or caretaker goes live before the landlord approved it in the app from their own account.
+Acceptance-oracle: (1) No listing is published by a lister whose registration was not approved. (2) Every published listing names a lister account with a phone number. (3) The badge shows only for agents with an approved licence, private landlords with approved proof of ownership, and caretakers with an approved landlord letter plus the landlord's proof of ownership. (4) No registration is approved on an ID alone. (5) No listing made by an agent or caretaker goes live before the landlord, whose own ID was checked by the approver, approved it in the app from their own account. (6) Every registration is decided within 2 working days (NFR-008). (7) A removed person's ID cannot be used to sign up again.
 Assumptions: none
-Dependencies: FR-001, FR-002, FR-024, FR-028, FR-031
-Open-questions: PQ-45, PQ-52
+Dependencies: FR-001, FR-002, FR-024, FR-028, FR-031, NFR-008
+Open-questions: Q-012
 
 ## BR-007 - Each lister account pays one monthly subscription to list
 Owning-gate: 2
@@ -359,25 +411,25 @@ Priority: must
 Consequence-of-omission: The service has no income from listings as komy planned, and it is unclear who pays when an agent lists.
 Example: Given an agent who lists homes for three landlords and whose subscription is paid for May, when they register a fourth home in May and its landlord approves it, then it can be published with no further subscription.
 Acceptance-oracle: (1) No listing is published unless the subscription of the lister account that registered it is paid for the current month. (2) Each subscription payment is recorded against the lister account. (3) An agent account with several homes pays one subscription. (4) Whether a grace period applies before listings stop is excluded until Q-043 is answered.
-Assumptions: Q-034 said the subscription is "possibly tiered by number of homes"; whether tiers exist and their amounts are not decided (Q-030). Reading R-07: the landlord's own account, when used only to approve an agent's or caretaker's listings, pays no subscription; komy to confirm (PQ-51).
+Assumptions: Q-034 said the subscription is "possibly tiered by number of homes"; whether tiers exist and their amounts are not decided (Q-030). The landlord's own account, when used only to approve an agent's or caretaker's listings, pays no subscription (R-07, confirmed Q-051).
 Dependencies: FR-003, FR-028
-Open-questions: Q-030, Q-043, PQ-51
+Open-questions: Q-030, Q-043
 
 ## BR-008 - A reservation fee holds a home for 3 days
 Owning-gate: 2
 Links: OUTCOME-001
 Applies-to: Kenya and Qatar (Kenya payment rules: RISK-004; Qatar: pending RN-05)
-Statement: A renter with an account may pay a reservation fee, a share of the monthly rent, that holds the home for 3 days; the money is held by a licensed payment provider, not the app, until the outcome is clear; the fee goes only to the landlord, never to an agent or caretaker; each way the hold can end has the outcome set out in "Hold end states" (E1 to E10): in short, the landlord gets the fee, counted toward the first rent, when the renter confirms a match, changes their mind, refuses the contract terms shown before paying, or does not come to a confirmed viewing; the renter is refunded within 3 days when the landlord never confirms a viewing time, is absent at the viewing, rents elsewhere, refuses to rent after a match, or changes the contract terms after payment, or when a mismatch is confirmed; the app support team settles disagreements.
-Source: SRC-009 (Q-001), SRC-010 (Q-005, Q-017), SRC-012 (Q-020, Q-021), SRC-013 (Q-033, Q-039, Q-040, Q-041, Q-042)
+Statement: A renter with an account may pay a reservation fee, a share of the monthly rent, that holds the home for 3 days, extended only in the two cases komy set (a rejected mismatch alert, E11, and a viewing time after the hold that the renter accepts, E14); the money is held by a licensed payment provider, not the app, until the outcome is clear; the fee goes only to the landlord, never to an agent or caretaker; each way the hold can end has the outcome set out in "Hold end states" (E1 to E15): in short, the landlord gets the fee, counted toward the first rent, when the renter confirms a match and both sides then sign the contract; the landlord gets it at once when the renter changes their mind, refuses the contract terms shown before paying, never asks for a viewing, or views but gives no verdict by the end of the hold, and when the renter does not come to a confirmed viewing; the renter is refunded within 3 days when the landlord does not confirm a viewing time within 12 hours and the renter cancels, never confirms one, is absent at the viewing, rents elsewhere, refuses to rent after a match, changes the contract terms after payment, or is removed during the hold, when a mismatch is confirmed, when the renter cancels because the only time offered is after the hold, and when the support team does not decide a disagreement in time; the app support team settles disagreements.
+Source: SRC-009 (Q-001), SRC-010 (Q-005, Q-017), SRC-012 (Q-020, Q-021), SRC-013 (Q-033, Q-039, Q-040, Q-041, Q-042), SRC-014 (Q-044, Q-045)
 Rationale: Lets a renter who decided from the tour secure the home while travelling to see it once, with a defined end for every hold so no money is left without an owner.
 Owner: product-owner
 Priority: must
 Consequence-of-omission: No reservations, so the outcome (50 reservations a month) cannot be met; or fees are held with no rule for who gets them.
 Example: Given a renter who reserves on Monday morning and books a viewing that the landlord confirms within 12 hours for Wednesday, when the renter checks in on Wednesday and the landlord is absent, then the renter is refunded within 3 days.
-Acceptance-oracle: (1) A reserved home cannot be reserved by anyone else during its hold. (2) The hold lasts 3 days. (3) The fee is a set share of the monthly rent shown before paying. (4) For each of the end states E1 to E10, the fee goes to the party named in "Hold end states", and no other end state of the same facts sends it elsewhere. (5) The fee is never paid to an agent or caretaker account. (6) The app itself never holds the fee; a licensed payment provider does (CON-004). (7) End states E11 to E16 are excluded from this oracle until PQ-44 and Q-043 are answered.
+Acceptance-oracle: (1) A reserved home cannot be reserved by anyone else during its hold. (2) The hold lasts 3 days, and longer only in E11 and E14. (3) The fee is a set share of the monthly rent shown before paying. (4) For each of the end states E1 to E15, the fee goes to the party named in "Hold end states", and no other end state of the same facts sends it elsewhere. (5) The fee is never paid to an agent or caretaker account. (6) The app itself never holds the fee; a licensed payment provider does (CON-004). (7) After a match, the landlord receives nothing until both signatures are recorded. (8) End states E16 (Q-043) and E17 (PQ-54) are excluded from this oracle until answered.
 Assumptions: none
-Dependencies: FR-019, FR-020, FR-021, FR-022, FR-029, FR-031, FR-032, NFR-006, CON-004
-Open-questions: Q-030, Q-043, PQ-44
+Dependencies: FR-019, FR-020, FR-021, FR-022, FR-029, FR-031, FR-032, NFR-006, NFR-009, CON-004
+Open-questions: Q-030, Q-043, PQ-54
 
 ## BR-009 - Renters can judge a home without travelling
 Owning-gate: 2
@@ -399,17 +451,17 @@ Open-questions: Q-013, Q-027
 Owning-gate: 2
 Links: OUTCOME-001
 Applies-to: Kenya and Qatar
-Statement: Every listing shows a measurement for each area of the home: every room, including the hall, kitchen and living room, every bathroom and every balcony that the home has, measured by the app camera while the lister registers the home, within 5% of the real size. What the 5% applies to (each length and width, or floor area), the unit, and how a renter or the support team establishes a breach are not yet decided (PQ-48).
-Source: SRC-010 (Q-018), SRC-012 (Q-023)
-Rationale: Size is hard to judge from a video; komy added it explicitly and set the method and tolerance.
+Statement: Every listing shows the floor area, in square metres, of each area of the home: every room, including the hall, kitchen and living room, every bathroom and every balcony that the home has; an area the home does not have is simply not listed. Each floor area is measured by the app camera while the lister registers the home; where the phone cannot measure an area, the size is measured by tape and labelled "measured by hand". Each shown floor area is within 5% of the real floor area. An odd-shaped room is measured on its main rectangle, with a note saying so. A breach is shown by photos of a tape measure along the length and width. If the design-stage test shows phone cameras cannot reach 5%, hand measurement becomes the normal method and the 5% rule applies to the stated sizes.
+Source: SRC-010 (Q-018), SRC-012 (Q-023), SRC-014 (Q-048, Q-050, Q-051)
+Rationale: Size is hard to judge from a video; komy added it explicitly and set the method, unit, tolerance and how a breach is shown.
 Owner: product-owner
 Priority: must
 Consequence-of-omission: Renters cannot tell from the tour whether their furniture or family fits, and travel to check.
-Example: Given a two-bedroom flat with a hall, a kitchen, a living room, one bathroom and a balcony, when it is listed, then the listing shows a measurement for bedroom 1, bedroom 2, the hall, the kitchen, the living room, the bathroom and the balcony; a flat with no balcony shows no balcony entry.
-Acceptance-oracle: (1) No listing is published with any area the lister recorded for the home (each room including hall, kitchen and living room, each bathroom, each balcony) missing its measurement. (2) Every measurement shows its unit. (3) Every measurement was taken by the app camera during registration. (4) Every measured area appears in the tour. (5) Whether a measurement is within 5% is checked only once PQ-48 defines what is measured and how; until then this oracle does not decide refunds on its own.
-Assumptions: Reading R-03: the unit is metres (square metres for floor area); komy did not state a unit (Q-023); to be settled in PQ-48. Whether a phone camera can measure within 5% is a Gate 3 question (RISK-017).
+Example: Given a two-bedroom flat with a hall, a kitchen, a living room, one bathroom and a balcony, when it is listed, then the listing shows a floor area in square metres for bedroom 1, bedroom 2, the hall, the kitchen, the living room, the bathroom and the balcony; a flat with no balcony shows no balcony entry. Given a bedroom shown as 12.0 square metres, when a renter's tape photos show 3.0 m by 3.8 m (11.4 square metres, 5% less), then it is within the limit; at 3.0 m by 3.7 m (11.1 square metres, 7.5% less) it is a breach.
+Acceptance-oracle: (1) No listing is published with any area the lister recorded for the home (each room including hall, kitchen and living room, each bathroom, each balcony) missing its floor area. (2) Every floor area is shown in square metres. (3) Every floor area is recorded either as taken by the app camera during registration or as "measured by hand", and the label is shown to renters. (4) Every measured area appears in the tour. (5) A shown floor area more than 5% above or below the floor area worked out from tape photos along its length and width (main rectangle for odd-shaped rooms) counts as a mismatch.
+Assumptions: Whether a phone camera can measure within 5% is a Gate 3 question (RISK-017); komy set the fallback (Q-050).
 Dependencies: FR-008, FR-013, NFR-005
-Open-questions: PQ-48, PQ-50
+Open-questions: PQ-55
 
 ## BR-011 - Who can use each country's build
 Owning-gate: 2
@@ -449,33 +501,33 @@ Open-questions: Q-027
 Owning-gate: 2
 Links: OUTCOME-001
 Applies-to: Kenya and Qatar (contract law: pending specialist, Q-015, and RN-05)
-Statement: The landlord either uploads their own contract or uses the app's generic contract, which the landlord may amend; the generic contract is drafted by Claude; the renter sees the full contract (rent, deposit, notice period, house rules) before paying the reservation fee; refusing those same terms after paying counts as change of mind (no refund), while a landlord who changes the terms after payment refunds the renter; the renter takes move-in photos of the home's condition and keeps them in the app.
-Source: SRC-009 (Q-001 "finalize the process later"), SRC-010 (Q-018 item 16), SRC-012 (Q-025), SRC-013 (Q-039, Q-041)
+Statement: The landlord either uploads their own contract or uses the app's generic contract, which the landlord may amend; the generic contract is drafted by Claude; the renter sees the full contract (rent, deposit, notice period, house rules) before paying the reservation fee; refusing those same terms after paying counts as change of mind (no refund), while a landlord who changes the terms after payment refunds the renter; landlord and renter both sign the contract in the app, and the reservation fee is paid out to the landlord only when both have signed; the renter takes move-in photos of the home's condition and keeps them in the app.
+Source: SRC-009 (Q-001 "finalize the process later"), SRC-010 (Q-018 item 16), SRC-012 (Q-025), SRC-013 (Q-039, Q-041), SRC-014 (Q-044, Q-051)
 Rationale: Closes the deal in one place, lets the renter know the terms before paying (the "pay before you know" pattern, SRC-007), and gives the renter a record of the home's condition at move-in.
 Owner: product-owner
 Priority: must
 Consequence-of-omission: The deal moves off the app, renters lose fees over terms they could not see, and disputes over the home's condition have no record.
 Example: Given a listing whose landlord chose the generic contract and changed the notice period, when a renter opens the listing before paying, then they see the amended contract; when the renter moves in, they take dated photos that stay in their account.
-Acceptance-oracle: (1) The landlord can upload their own contract or start from the generic one. (2) The landlord can amend the generic contract. (3) The renter can read the full contract before paying. (4) The renter can take dated move-in photos in the app and find them later in their account.
-Assumptions: Reading R-13: the "digital contract" is signed by both parties in the app (feature name only; Q-035); komy to confirm (PQ-51).
+Acceptance-oracle: (1) The landlord can upload their own contract or start from the generic one. (2) The landlord can amend the generic contract. (3) The renter can read the full contract before paying. (4) Landlord and renter can each sign the contract in the app, and each signature is recorded with its date. (5) The renter can take dated move-in photos in the app and find them later in their account.
+Assumptions: Signing in the app (R-13) confirmed in Q-051. Whether the landlord sees the move-in photos is still open (Q-035); the time limit for signing after a match is PQ-54.
 Dependencies: FR-023, FR-032
-Open-questions: Q-015, Q-035, PQ-51
+Open-questions: Q-015, Q-035, PQ-54
 
 ## BR-014 - Personal and location data is limited, seen by few, and kept for set times
 Owning-gate: 2
 Links: OUTCOME-001
 Applies-to: Kenya and Qatar (Kenya law: CON-002; Qatar pending RN-05)
-Statement: Renters give name and phone number, no ID; only the registration approver may open lister IDs; a renter sees a home's exact address only after paying the reservation fee; nothing about a live listing is deleted; an unrented listing is deleted 6 months after it is removed or stops being paid for; a lister's ID and ownership proofs are kept while the lister has live listings and deleted one year after their last listing ends; payment and dispute records are kept as long as Kenyan or Qatari law requires; data of a rented home is kept for one year; keeping periods not yet set by komy stay open (PQ-53).
-Source: SRC-012 (Q-024), SRC-013 (Q-038)
+Statement: Renters give name and phone number, no ID; only the registration approver, or the one named backup person when the approver is away, may open lister IDs; a renter sees a home's exact address only after paying the reservation fee; nothing about a live listing is deleted; an unrented listing is deleted 6 months after it is removed or stops being paid for; a lister's ID and ownership proofs are kept while the lister has live listings and deleted one year after their last listing ends; a rented home's listing and tour are kept one year; move-in photos are kept until the tenancy ends plus one year; renter accounts are deleted one year after last use; strike and mismatch records are kept 2 years; payment, dispute and deletion records are kept as long as Kenyan or Qatari law requires (period for a lawyer to confirm, CON-005); the app support team answers a person's request to see, correct or delete their data within 14 days (the legal limit is for a lawyer to confirm, CON-006); a tenant's permission to film is confirmed by the tenant in the app with a code sent to their phone, and a withdrawn permission removes the tour within 24 hours.
+Source: SRC-012 (Q-024), SRC-013 (Q-038), SRC-014 (Q-045, Q-049, Q-053)
 Rationale: komy's data-owner choices; Kenyan law may treat property details as sensitive personal data (SRC-008).
 Owner: data-owner
 Priority: must
 Consequence-of-omission: More personal data is collected, seen and kept than needed, raising breach and legal exposure (RISK-006, RISK-007, RISK-013); or records still needed (badge, legal duties) are deleted too early.
 Example: Given a visitor browsing a listing, when they look for the address, then they see only the general area; once they pay the reservation fee, they see the exact address.
-Acceptance-oracle: (1) The renter account form asks for no ID. (2) Only the registration approver role can open lister IDs. (3) The exact address is shown only to renters who paid a reservation fee for that home. (4) Data is deleted on the schedule in FR-025, and only for the kinds of data whose period komy has set.
+Acceptance-oracle: (1) The renter account form asks for no ID. (2) Only the registration approver and the named backup can open lister IDs. (3) The exact address is shown only to renters who paid a reservation fee for that home. (4) Data is deleted on the schedule in FR-025. (5) Every data request is answered within 14 days (NFR-010). (6) No occupied home is listed without the tenant's in-app permission (FR-035).
 Assumptions: none
-Dependencies: FR-019, FR-025, FR-026, NFR-003, CON-005, CON-006
-Open-questions: Q-015, PQ-49, PQ-53
+Dependencies: FR-019, FR-025, FR-026, FR-035, NFR-003, NFR-010, CON-005, CON-006
+Open-questions: Q-015, PQ-55
 
 ## FR-001 - Lister sign-up with phone and ID
 Owning-gate: 2
@@ -509,7 +561,7 @@ Example: Given a private landlord whose ID and proof of ownership were approved 
 Acceptance-oracle: (1) The badge appears only when both the ID and the licence or proof of ownership were approved. (2) The badge shows the approval date. (3) The badge is removed when the approval is withdrawn under FR-031. (4) A caretaker's badge needs both the landlord's signed letter and the landlord's proof of ownership approved.
 Assumptions: none
 Dependencies: FR-001, FR-024, FR-031
-Open-questions: PQ-52
+Open-questions: none
 
 ## FR-003 - Monthly listing subscription
 Owning-gate: 2
@@ -524,26 +576,26 @@ Priority: must
 Consequence-of-omission: No listing income.
 Example: Given an agent with an approved registration, when they pay the month's subscription, then each of their landlord-approved listings is published and the payment shows in the agent's history.
 Acceptance-oracle: (1) Listings registered by a lister account with no paid subscription for the current month are not shown (grace period excluded until Q-043). (2) Each payment shows in the lister account's history with amount and date. (3) A failed subscription payment leaves listings unpublished and says so. (4) One paid subscription covers all homes of that lister account.
-Assumptions: See BR-007 (tiers, reading R-07).
+Assumptions: See BR-007 (tiers; R-07 confirmed in Q-051).
 Dependencies: FR-024, FR-028
-Open-questions: Q-030, Q-043, PQ-51
+Open-questions: Q-030, Q-043
 
 ## FR-004 - Guided listing
 Owning-gate: 2
 Links: BR-001, BR-009, BR-010
 Verification: VER-004, VER-031
 Applies-to: Kenya and Qatar
-Statement: The app guides the lister step by step through registering a home: tour, show-me checklist, app-camera measurement of each area, street and neighbourhood clip, living facts, the contract (FR-032); for a home where a tenant lives, the lister confirms the tenant is not there and has given permission before filming; it will not publish a listing until every step is done and, when an agent or caretaker lists, the landlord has approved it (FR-028).
-Source: SRC-010 (Q-018 item 15), SRC-012 (Q-014, Q-023)
+Statement: The app guides the lister step by step through registering a home: tour, show-me checklist, floor area of each area (app camera, or measured by hand where the phone cannot measure), street and neighbourhood clip, living facts, the contract (FR-032); for a home where a tenant lives, filming cannot start until the tenant has confirmed permission in the app (FR-035) and the lister confirms the tenant is not there; it will not publish a listing until every step is done and, when an agent or caretaker lists, the landlord has approved it (FR-028).
+Source: SRC-010 (Q-018 item 15), SRC-012 (Q-014, Q-023), SRC-014 (Q-049, Q-050)
 Rationale: Listers are not filmmakers; guidance makes tours complete and comparable, and applies komy's rule for occupied homes.
 Owner: product-owner
 Priority: must
 Consequence-of-omission: Incomplete listings mislead renters, and tenants are filmed without permission.
 Example: Given a lister who filmed the tour but the bathroom has no measurement, when they press submit, then the app points to the missing bathroom measurement.
-Acceptance-oracle: (1) Every step is shown in order. (2) Submit is refused while any step is missing, naming the missing step. (3) For an occupied home, filming cannot start until the lister confirms the tenant is absent and has given permission. Flag: this confirmation is the lister's own claim; how permission is recorded so it can be shown later is open (Q-036, PQ-49).
+Acceptance-oracle: (1) Every step is shown in order. (2) Submit is refused while any step is missing, naming the missing step. (3) For an occupied home, filming cannot start until the tenant's in-app permission is recorded (FR-035) and the lister confirms the tenant is absent.
 Assumptions: none
-Dependencies: FR-005, FR-006, FR-007, FR-008, FR-009, FR-013, FR-028, FR-032
-Open-questions: Q-027, Q-036, PQ-49, PQ-50
+Dependencies: FR-005, FR-006, FR-007, FR-008, FR-009, FR-013, FR-028, FR-032, FR-035
+Open-questions: Q-027, Q-036
 
 ## FR-005 - Tour filmed only in the app, with date and location stamp
 Owning-gate: 2
@@ -575,9 +627,9 @@ Priority: must
 Consequence-of-omission: Tours leave out the parts of the home that disappoint renters at viewings.
 Example: Given a checklist item "every room, bathroom and the balcony", when the lister has not ticked it, then the listing cannot be submitted.
 Acceptance-oracle: (1) Every checklist item must be confirmed before submit. (2) The confirmed checklist is stored with the listing.
-Assumptions: Reading R-02: "show-me checklist" means a list of things the tour must show (feature name only); komy to confirm (PQ-51), with the list's contents (Q-027).
+Assumptions: R-02, "show-me checklist" means a list of things the tour must show, confirmed in Q-051; the list's contents are Q-027.
 Dependencies: FR-004
-Open-questions: Q-027, PQ-51
+Open-questions: Q-027
 
 ## FR-007 - Street and neighbourhood clip
 Owning-gate: 2
@@ -601,34 +653,34 @@ Owning-gate: 2
 Links: BR-010, BR-002
 Verification: VER-007
 Applies-to: Kenya and Qatar
-Statement: For each area of the home (every room, including the hall, kitchen and living room, every bathroom and every balcony the home has), the listing shows its measurement with a unit, next to where the area appears in the tour; the renter's match check at the viewing covers the measurements.
-Source: SRC-010 (Q-018), SRC-012 (Q-023)
+Statement: For each area of the home (every room, including the hall, kitchen and living room, every bathroom and every balcony the home has), the listing shows its floor area in square metres, labelled "measured by hand" where it was not taken by the app camera and with a note for an odd-shaped room measured on its main rectangle, next to where the area appears in the tour; the renter's match check at the viewing covers the measurements.
+Source: SRC-010 (Q-018), SRC-012 (Q-023), SRC-014 (Q-048, Q-050, Q-051)
 Rationale: Carries out BR-010; part of the guardrail that the home never looks better than reality.
 Owner: product-owner
 Priority: must
 Consequence-of-omission: Renters cannot judge size; a home could look bigger than it is.
-Example: Given a listing with a balcony, when a renter opens it, then the balcony shows its measurement and unit next to its part of the tour.
-Acceptance-oracle: (1) Every area the lister recorded for the home (each room including hall, kitchen and living room, each bathroom, each balcony) has a measurement and unit. (2) Every measured area links to where it appears in the tour. (3) The renter's match check (FR-010) includes the measurements.
-Assumptions: Reading R-03: unit is metres (see BR-010); what is measured and how a breach is established are PQ-48.
+Example: Given a listing with a balcony, when a renter opens it, then the balcony shows its floor area in square metres next to its part of the tour.
+Acceptance-oracle: (1) Every area the lister recorded for the home (each room including hall, kitchen and living room, each bathroom, each balcony) has a floor area in square metres. (2) Every measured area links to where it appears in the tour. (3) Every hand-measured floor area shows the label "measured by hand", and every odd-shaped room measured on its main rectangle shows a note saying so. (4) The renter's match check (FR-010) includes the measurements, and a mismatch alert about size can carry photos of a tape measure along the length and width.
+Assumptions: none
 Dependencies: FR-004, FR-010, FR-013
-Open-questions: PQ-48
+Open-questions: none
 
-## FR-013 - Room sizes measured by the app camera
+## FR-013 - Room sizes measured by the app camera, or by hand where the phone cannot
 Owning-gate: 2
 Links: BR-010, BR-009
 Verification: VER-012
 Applies-to: Kenya and Qatar
-Statement: The measurement of each area is taken by the app camera while the landlord or their agent registers the home in the app.
-Source: SRC-010 (Q-018 item 11), SRC-012 (Q-023)
-Rationale: komy chose the app camera as the way areas are measured; how the camera does it, and whether AI is used, is a Gate 3 choice (Q-013, RISK-017).
+Statement: The floor area of each area is taken by the app camera while the landlord or their agent registers the home in the app. Where the phone cannot measure an area, the area does not block the listing: the landlord enters the size measured by tape, and it is labelled "measured by hand". If the design-stage test (VER-039) shows phone cameras cannot reach 5%, hand measurement becomes the normal method for every area and the 5% rule applies to the stated sizes.
+Source: SRC-010 (Q-018 item 11), SRC-012 (Q-023), SRC-014 (Q-050, Q-051)
+Rationale: komy chose the app camera as the way areas are measured, with hand measurement as the fallback; how the camera does it, and whether AI is used, is a Gate 3 choice (Q-013, RISK-017).
 Owner: product-owner
 Priority: must
-Consequence-of-omission: Sizes would be typed in by listers and could be inflated.
-Example: Given a lister filming bedroom 1, when the app camera finishes measuring it, then the measurement is stored against bedroom 1 with the filming date.
-Acceptance-oracle: (1) Every shown measurement is recorded as taken by the app camera during registration, with its date. (2) An area the camera could not measure is named to the lister. Flag: whether such an area blocks the listing (reading R-08) or has a fallback is open (PQ-50); until answered this part is not a pass condition.
-Assumptions: Reading R-03: unit is metres (see BR-010).
+Consequence-of-omission: Sizes would be typed in by listers with no label and could be inflated, or listers whose phones cannot measure would be shut out.
+Example: Given a lister filming bedroom 1, when the app camera finishes measuring it, then the floor area is stored against bedroom 1 with the filming date; given a phone that cannot measure the balcony, when the landlord enters 4.5 square metres measured by tape, then the listing shows "4.5 square metres, measured by hand".
+Acceptance-oracle: (1) Every shown floor area is recorded either as taken by the app camera during registration, with its date, or as "measured by hand". (2) An area the camera could not measure is named to the lister and can be completed by a hand-measured size. (3) A hand-measured size is never shown without its label. (4) A listing is not blocked only because the camera could not measure an area.
+Assumptions: Reading R-15: when an agent or caretaker registers the home, they enter the hand-measured size (Q-050 and Q-051 say "landlord"); komy to confirm (PQ-55).
 Dependencies: FR-005
-Open-questions: Q-013, PQ-48, PQ-50
+Open-questions: Q-013, PQ-55
 
 ## FR-009 - Living facts
 Owning-gate: 2
@@ -660,9 +712,9 @@ Priority: must
 Consequence-of-omission: "Checked" means nothing, and the guardrail fails.
 Example: Given a renter with an active hold, when they finish the viewing and record "match" for every item, then the result and date are stored on the listing and the renter receives a reward.
 Acceptance-oracle: (1) Only the renter with the active hold can record a result for that viewing. (2) The result and its date are stored on the listing. (3) A completed check gives the renter the reward set by komy (Q-037). (4) A listing is published without any earlier team check of the home. (5) A mismatch report marked false by the support team removes reward points from that renter (amount Q-037).
-Assumptions: Reading R-05 (what counts as a false report), see FR-022.
+Assumptions: What counts as a false report: R-05, confirmed in Q-051 (see FR-022).
 Dependencies: FR-020, FR-029
-Open-questions: Q-037, PQ-51
+Open-questions: Q-037
 
 ## FR-011 - Tour valid until the home is rented
 Owning-gate: 2
@@ -779,9 +831,9 @@ Priority: must
 Consequence-of-omission: Renters use WhatsApp calls outside the app, as today in Qatar (SRC-007).
 Example: Given a renter who books a live viewing for 18:00, when the lister starts it, then both join in the app and the renter can ask to see a room.
 Acceptance-oracle: (1) A renter can book a live viewing on any listing without having paid. (2) Both parties can join in the app at the booked time. (3) Whether it is recorded follows Q-027.
-Assumptions: Reading R-01: any renter, not only the first, may book (Q-019 said "the first renter"); komy to confirm (PQ-51).
+Assumptions: R-01, any renter may book, confirmed in Q-051.
 Dependencies: none
-Open-questions: Q-027, Q-036, PQ-51
+Open-questions: Q-027, Q-036
 
 ## FR-019 - Renter account to reserve
 Owning-gate: 2
@@ -805,14 +857,14 @@ Owning-gate: 2
 Links: BR-008, BR-012
 Verification: VER-019
 Applies-to: Kenya and Qatar (share and currency: Q-030; Kenya payment rules RISK-004; Qatar pending RN-05)
-Statement: A renter with an account pays the reservation fee, a set share of the home's monthly rent; the home is held for them for 3 days, during which no one else can reserve it; renter and lister both see when the hold ends.
-Source: SRC-010 (Q-005, Q-017), SRC-012 (Q-021)
+Statement: A renter with an account pays the reservation fee, a set share of the home's monthly rent; the home is held for them for 3 days, during which no one else can reserve it; the hold is extended only after a rejected mismatch alert, by the time the review took (E11), or to a viewing time after the hold that the renter accepted (E14); renter and lister both see when the hold ends, including after an extension.
+Source: SRC-010 (Q-005, Q-017), SRC-012 (Q-021), SRC-014 (Q-044)
 Rationale: Carries out BR-008.
 Owner: product-owner
 Priority: must
 Consequence-of-omission: No reservations; the outcome fails.
 Example: Given a renter who pays at 10:00 on 2027-05-03, when another renter tries to reserve the same home on 2027-05-05, then they are told it is held until 10:00 on 2027-05-06.
-Acceptance-oracle: (1) The fee shown equals the set share of the listed monthly rent. (2) Payment starts the hold. (3) A held home cannot be reserved by another renter. (4) Both parties see the hold end time. (5) The hold ends after 3 days.
+Acceptance-oracle: (1) The fee shown equals the set share of the listed monthly rent. (2) Payment starts the hold. (3) A held home cannot be reserved by another renter. (4) Both parties see the hold end time, updated after any extension. (5) The hold ends after 3 days unless extended under E11 or E14, and is never extended otherwise.
 Assumptions: none
 Dependencies: FR-019
 Open-questions: Q-030
@@ -822,85 +874,85 @@ Owning-gate: 2
 Links: BR-008
 Verification: VER-020
 Applies-to: Kenya and Qatar (holding money: RISK-004, CON-004; Qatar pending RN-05)
-Statement: The reservation fee is held by a licensed payment provider, not the app, until the outcome is clear; the app records which end state in "Hold end states" ended the hold and instructs the payment provider accordingly: the fee is paid to the landlord's own account, counted toward the first rent, in end states E1, E2, E3 and E5, and refunded to the renter within 3 days in end states E4, E6, E7, E8, E9 and E10; it is never paid to an agent or caretaker.
-Source: SRC-010 (Q-005, Q-017, Q-018 item 3), SRC-012 (Q-020), SRC-013 (Q-033, Q-039, Q-040, Q-041, Q-042)
+Statement: The reservation fee is held by a licensed payment provider, not the app, until the outcome is clear; the app records which end state in "Hold end states" ended the hold and instructs the payment provider accordingly: the fee is paid to the landlord's own account, counted toward the first rent, in E1 when the second contract signature is recorded, at once in the change-of-mind states E2, E3, E12 and E13, and when the missed viewing is recorded in E5; it is refunded to the renter within 3 days in E4, E6, E7, E8, E9, E10, E14 (when the renter cancels) and E15, and when the support team does not decide a disagreement in time; it is never paid to an agent or caretaker.
+Source: SRC-010 (Q-005, Q-017, Q-018 item 3), SRC-012 (Q-020), SRC-013 (Q-033, Q-039, Q-040, Q-041, Q-042), SRC-014 (Q-044, Q-045)
 Rationale: Protects renters from paying for a home that is not as shown, answers the "never pay before viewing" distrust (RISK-001), and gives every hold an end with a named recipient.
 Owner: product-owner
 Priority: must
 Consequence-of-omission: Renters' fees reach landlords before the home is seen, the pattern scams use, or money is held with no rule for who gets it.
-Example: Given a held fee and a viewing time the landlord confirmed in the app, when the renter does not check in at that time, then the hold ends in E5 and the fee is paid to the landlord; given instead that the renter checks in and the landlord is absent, then the hold ends in E7 and the renter is refunded within 3 days.
-Acceptance-oracle: (1) The landlord does not receive the fee before the renter confirms a match or the hold ends in E2, E3 or E5. (2) In E1, E2, E3 and E5, the landlord's own account receives the fee, marked as part of the first rent. (3) In E4, E6, E7, E8, E9 and E10, the renter is refunded within 3 days. (4) No fee is ever paid to an agent or caretaker account. (5) Both parties get a record of the end state and where the fee went. (6) E11 to E16 are excluded from this oracle until PQ-44 and Q-043 are answered.
-Assumptions: Conflict to settle in PQ-44: Q-017 and Q-018 item 3 pay the fee to the landlord when the renter confirms the match (E1), but Q-039 gives the renter a full refund if the landlord then refuses to rent (E8). This draft does not choose whether the fee is released at the renter's confirmation or only once the landlord also commits; oracle (1) holds either way.
-Dependencies: FR-020, FR-029, FR-031, FR-032, NFR-006, CON-004
-Open-questions: Q-043, PQ-44
+Example: Given a held fee and a viewing time the landlord confirmed in the app, when the renter does not check in at that time, then the hold ends in E5 and the fee is paid to the landlord; given instead that the renter checks in and the landlord is absent, then the hold ends in E7 and the renter is refunded within 3 days; given a renter who records a match at 11:00 on day 2, when the landlord signs at 15:00 and the renter signs at 18:00 the same day, then the fee is paid to the landlord at 18:00 and not before.
+Acceptance-oracle: (1) After a match, the landlord receives nothing until both landlord and renter have signed the contract in the app. (2) In E1, E2, E3, E5, E12 and E13, the landlord's own account receives the fee, marked as part of the first rent, at the moment named in "Hold end states". (3) In E4, E6, E7, E8, E9, E10, E14 (renter cancels) and E15, and when a disagreement is not decided in time, the renter is refunded within 3 days. (4) No fee is ever paid to an agent or caretaker account. (5) Both parties get a record of the end state and where the fee went. (6) E11 and an accepted E14 extend the hold and then end in another listed state. (7) E16 (Q-043) and E17 (PQ-54) are excluded from this oracle until answered.
+Assumptions: Q-044 (g) settles the earlier conflict between Q-017 (fee paid to the landlord on a match) and Q-039 (full refund when the landlord refuses after a match): the fee is paid only when both sides sign, so a landlord refusal after a match (E8) refunds money still held. Q-044 (g) leaves open how long the parties have to sign after a match (E17, PQ-54).
+Dependencies: FR-020, FR-023, FR-029, FR-031, FR-032, NFR-006, NFR-009, CON-004
+Open-questions: Q-043, PQ-54
 
 ## FR-022 - Mismatch alert and refund
 Owning-gate: 2
 Links: BR-002, BR-008
 Verification: VER-021
 Applies-to: Kenya and Qatar
-Statement: A renter can raise a mismatch alert when the home does not match its tour or listing; the listing is not hidden at once: it shows "under review" and new reservations pause while the app support team checks the alert within 24 hours; a confirmed mismatch hides the listing until corrected with a new tour, refunds the renter's fee within 3 days and gives the landlord a strike; a rejected alert returns the listing to normal; a report the support team finds false costs the renter reward points.
-Source: SRC-010 (Q-005, Q-011, Q-018 item 12), SRC-012 (Q-020), SRC-013 (Q-042)
+Statement: A renter can raise a mismatch alert when the home does not match its tour or listing, with photos of a tape measure along the length and width when the alert is about size; the listing is not hidden at once: it shows "under review" and new reservations pause while the app support team checks the alert within 24 hours; a confirmed mismatch hides the listing until corrected with a new tour, refunds the renter's fee within 3 days and gives a strike to the landlord and to the agent or caretaker who listed the home; a rejected alert returns the listing to normal and continues the renter's hold for its remaining time plus the time the review took; a report the support team finds false costs the renter reward points.
+Source: SRC-010 (Q-005, Q-011, Q-018 item 12), SRC-012 (Q-020), SRC-013 (Q-042), SRC-014 (Q-044, Q-048, Q-052)
 Rationale: Carries out the guardrail (BR-002) and the refund rule (BR-008), without letting one renter take down a listing by raising a false alert (review finding F-011).
 Owner: risk-owner
 Priority: must
 Consequence-of-omission: Mismatches go unrecorded and renters lose money.
 Example: Given a renter who finds the kitchen clearly smaller than shown, when they raise a mismatch alert with a photo at 15:00, then the listing shows "under review" and takes no new reservations; when the support team confirms it by 15:00 the next day, then the listing is hidden, the renter is refunded within 3 days and the landlord gets a strike.
-Acceptance-oracle: (1) A renter can raise an alert during the hold. (2) On an alert, the listing stays visible marked "under review" and refuses new reservations. (3) Each alert is decided by a support team account within 24 hours, and the decision is recorded. (4) A confirmed mismatch hides the listing until corrected with a new tour, refunds the fee within 3 days and adds one strike to the landlord (FR-031). (5) A rejected alert removes the "under review" mark and reopens reservations. (6) A report marked false removes reward points from the renter. (7) Confirmed mismatches are counted for the guardrail.
-Assumptions: Reading R-05: a "false report" is one the support team marks as false, not every rejected alert; komy to confirm (PQ-51). What happens to the renter's hold after a rejected alert is open (E11, PQ-44).
-Dependencies: FR-010, FR-021, FR-031, NFR-006, NFR-007
-Open-questions: Q-037, PQ-44, PQ-51
+Acceptance-oracle: (1) A renter can raise an alert during the hold, and can attach tape-measure photos. (2) On an alert, the listing stays visible marked "under review" and refuses new reservations. (3) Each alert is decided by a support team account within 24 hours, and the decision is recorded. (4) A confirmed mismatch hides the listing until corrected with a new tour, refunds the fee within 3 days and adds one strike to the landlord and, when an agent or caretaker listed the home, one to them (FR-031). (5) A rejected alert removes the "under review" mark, reopens reservations to others only once the renter's hold ends, and extends the renter's hold by the time the review took. (6) A report marked false removes reward points from the renter. (7) Confirmed mismatches are counted for the guardrail (FR-034).
+Assumptions: A "false report" is one the support team marks as false, not every rejected alert (R-05, confirmed Q-051). Reading R-20: an alert not decided within 24 hours refunds the renter, as Q-045 says for disputes; komy to confirm (PQ-55).
+Dependencies: FR-010, FR-021, FR-031, FR-034, NFR-006, NFR-007
+Open-questions: Q-037, PQ-55
 
 ## FR-023 - Contract and move-in photos
 Owning-gate: 2
 Links: BR-013, BR-004
 Verification: VER-022
 Applies-to: Kenya and Qatar (contract law: pending Q-015, RN-05; estate-agent exposure RISK-005; template RISK-016)
-Statement: The landlord uploads their own rental contract or uses the app's generic contract, which the landlord may amend, and attaches it to the listing (shown to renters before paying, FR-032); after the renter confirms the match, both parties finish the agreement on that contract; the renter can take dated move-in photos of the home's condition, kept in the app.
-Source: SRC-010 (Q-018 item 16), SRC-012 (Q-025), SRC-013 (Q-041)
+Statement: The landlord uploads their own rental contract or uses the app's generic contract, which the landlord may amend, and attaches it to the listing (shown to renters before paying, FR-032); after the renter confirms the match, landlord and renter each sign that contract in the app, and the second signature releases the reservation fee to the landlord (E1); the renter can take dated move-in photos of the home's condition, kept in the app until the tenancy ends plus one year.
+Source: SRC-010 (Q-018 item 16), SRC-012 (Q-025), SRC-013 (Q-041), SRC-014 (Q-044, Q-051, Q-053)
 Rationale: Carries out BR-013.
 Owner: product-owner
 Priority: must
 Consequence-of-omission: The deal finishes off the app with no record of the home's condition.
 Example: Given a listing whose landlord uploaded their own contract, when a renter opens the listing, then they can read it; when the renter later takes move-in photos, then they are stored in the renter's account with dates.
-Acceptance-oracle: (1) The landlord can upload a contract or choose the generic contract. (2) The landlord can edit the generic contract before attaching it. (3) The renter can open the contract. (4) Move-in photos are dated and kept in the renter's account.
-Assumptions: Signing in the app (reading R-13), and whether the landlord sees the photos (Q-035).
+Acceptance-oracle: (1) The landlord can upload a contract or choose the generic contract. (2) The landlord can edit the generic contract before attaching it. (3) The renter can open the contract. (4) After a match, landlord and renter can each sign the contract in the app; each signature is recorded with its date, and the second one triggers the payout in E1. (5) Move-in photos are dated and kept in the renter's account.
+Assumptions: Signing in the app (R-13) confirmed in Q-051. Whether the landlord sees the photos is open (Q-035). How the app learns the date a tenancy ends, which the move-in photo period needs, is asked in PQ-55.
 Dependencies: FR-021, FR-032
-Open-questions: Q-015, Q-035, PQ-51
+Open-questions: Q-015, Q-035, PQ-54, PQ-55
 
 ## FR-024 - Registration approval by komy's team
 Owning-gate: 2
 Links: BR-006
 Verification: VER-040
 Applies-to: Kenya and Qatar
-Statement: The registration approver in komy's team reviews each new lister's ID together with their estate-agent licence (agents), proof of owning the building (private landlords), or signed landlord letter plus the landlord's proof of owning the building (caretakers), and approves or refuses the registration with a reason; a registration with an ID alone is refused; the lister is told the result.
-Source: SRC-012 (Q-019, Q-024, Q-031, Q-032)
-Rationale: komy named the person who approves new registrations as the only one allowed to open IDs; their approval is what makes a lister trusted.
+Statement: The registration approver in komy's team reviews each new lister's ID together with their estate-agent licence (agents), proof of owning the building (private landlords), or signed landlord letter plus the landlord's proof of owning the building (caretakers), and, when an agent or caretaker lists, the landlord's own ID; the approver approves or refuses the registration with a reason within 2 working days; a registration with an ID alone is refused; the lister is told the result. When the approver is away, one named backup person may approve registrations and open IDs.
+Source: SRC-012 (Q-019, Q-024, Q-031, Q-032), SRC-014 (Q-045, Q-049)
+Rationale: komy named the person who approves new registrations as the only one allowed to open IDs, with one named backup so approvals do not stop when that person is away; their approval is what makes a lister trusted.
 Owner: product-owner
 Priority: must
 Consequence-of-omission: Unchecked listers publish, and the badge means nothing.
 Example: Given a private landlord who uploaded an ID and a document showing they own the building, when the approver approves both, then the account can publish and the badge appears.
-Acceptance-oracle: (1) Every registration has a recorded decision, date and, if refused, reason. (2) Only the registration approver role can record the decision. (3) The lister sees the result. (4) The time limit for a decision, and who decides when the approver is away, are excluded until PQ-45 is answered.
+Acceptance-oracle: (1) Every registration has a recorded decision, date, the person who decided (approver or backup) and, if refused, reason. (2) Only the registration approver and the one named backup can record the decision. (3) The lister sees the result. (4) Every registration is decided within 2 working days (NFR-008). (5) For an agent's or caretaker's listing, the landlord's own ID has a recorded approver check.
 Assumptions: none
-Dependencies: FR-001
-Open-questions: Q-012, PQ-45
+Dependencies: FR-001, FR-028, NFR-008
+Open-questions: Q-012
 
 ## FR-025 - Data kept and deleted on schedule
 Owning-gate: 2
 Links: BR-014
 Verification: VER-041
 Applies-to: Kenya and Qatar (Qatar pending RN-05)
-Statement: Each kind of data is kept and deleted as follows. Live listings and their tours: never deleted while live (Q-038). Unrented listings and their tours, clips and measurements: deleted 6 months after the listing is removed or stops being paid for (Q-038). Lister IDs, licences, ownership proofs and landlord letters: kept while the lister has any live listing, deleted one year after their last listing ends (Q-038). A rented home's listing, tour and move-in photos: kept one year (Q-024), counted from the date the home is marked rented (reading R-04). Payment, refund and dispute records: kept as long as Kenyan or Qatari law requires; the period is not yet known (CON-005). Not yet set by komy, and therefore not deleted by any rule here: renter accounts (including renters who never reserve), strike and mismatch records, and deletion logs (PQ-53); PQ-53 also asks whether move-in photos should be kept longer when a tenancy runs past a year.
-Source: SRC-012 (Q-024), SRC-013 (Q-038)
+Statement: Each kind of data is kept and deleted as follows. Live listings and their tours: never deleted while live (Q-038). Unrented listings and their tours, clips and measurements: deleted 6 months after the listing is removed or stops being paid for (Q-038). Lister IDs, licences, ownership proofs and landlord letters: kept while the lister has any live listing, deleted one year after their last listing ends (Q-038). A rented home's listing and tour: kept one year from the date the home is marked rented (Q-024, R-04 confirmed Q-051). Move-in photos: kept until the tenancy ends plus one year (Q-053). Renter accounts, including renters who never reserve: deleted one year after last use (Q-053). Strike and mismatch records: kept 2 years (Q-053). Payment, refund, dispute and deletion records: kept as long as Kenyan or Qatari law requires; the period is for a lawyer to confirm and is not yet known (CON-005, Q-015).
+Source: SRC-012 (Q-024), SRC-013 (Q-038), SRC-014 (Q-051, Q-053)
 Rationale: komy's data-owner choices; limits what could leak (RISK-007) while keeping what the badge, the strike rule and legal duties need.
 Owner: data-owner
 Priority: must
 Consequence-of-omission: Personal data and home videos pile up with no end, or records still in use are deleted.
 Example: Given an agent whose last listing ends on 2027-06-01 and who has no other live listing, when 2028-06-01 passes, then the agent's ID copy and licence are deleted; given an agent who still has another live listing on that date, then nothing of theirs is deleted.
-Acceptance-oracle: (1) No data of a live listing is deleted. (2) An unrented listing's data is deleted 6 months after it is removed or stops being paid for. (3) A lister's ID and proofs are deleted one year after their last listing ends, and never while they have a live listing. (4) A rented home's listing, tour and move-in photos are deleted one year after the rented date (reading R-04, flagged until PQ-51). (5) No payment, refund or dispute record is deleted until the legal period is known (CON-005). (6) Each deletion is logged without the deleted content.
-Assumptions: Reading R-04, see Statement.
+Acceptance-oracle: (1) No data of a live listing is deleted. (2) An unrented listing's data is deleted 6 months after it is removed or stops being paid for. (3) A lister's ID and proofs are deleted one year after their last listing ends, and never while they have a live listing. (4) A rented home's listing and tour are deleted one year after the rented date. (5) Move-in photos are deleted one year after the tenancy end date, and never before a tenancy end date is known. (6) A renter account is deleted one year after its last use. (7) A strike or mismatch record is deleted 2 years after it was recorded. (8) No payment, refund, dispute or deletion record is deleted until the legal period is known (CON-005). (9) Each deletion is logged without the deleted content.
+Assumptions: Reading R-16: the 2 years for strike and mismatch records count from the date of the strike or mismatch decision; reading R-19: Q-053's move-in photo period replaces the one year in Q-024 for photos only. How the app learns the tenancy end date is open. All three are asked in PQ-55.
 Dependencies: FR-011, CON-005
-Open-questions: Q-015, PQ-51, PQ-53
+Open-questions: Q-015, PQ-55
 
 ## FR-026 - Exact address shown only after paying
 Owning-gate: 2
@@ -941,51 +993,51 @@ Owning-gate: 2
 Links: BR-006, BR-008
 Verification: VER-043
 Applies-to: Kenya and Qatar (Qatar ID rules: pending RN-05)
-Statement: When an agent or caretaker lists a home, the landlord has their own account opened with phone number and ID; the landlord approves each listing in the app before it goes live; the reservation fee for that home is paid only to the landlord's own account.
-Source: SRC-013 (Q-040)
+Statement: When an agent or caretaker lists a home, the landlord has their own account opened with phone number and ID, and the registration approver checks that ID; the landlord approves each listing in the app before it goes live, and that approval also counts as the landlord's agreement to the ownership proof the agent or caretaker uploaded for them; the reservation fee for that home is paid only to the landlord's own account; the landlord's own account pays no subscription.
+Source: SRC-013 (Q-040), SRC-014 (Q-049, Q-051)
 Rationale: Makes the landlord, not a go-between, the payee (the scam pattern in SRC-007 and the agent exposure in RISK-005) and gives the landlord a say before their home is listed.
 Owner: product-owner
 Priority: must
 Consequence-of-omission: A caretaker or agent could list a home and collect fees without the landlord knowing.
 Example: Given a caretaker who completed a listing for a landlord, when the landlord has not yet approved it in their own account, then the listing is not shown; when the landlord approves it, then it goes live and any reservation fee for it is paid to the landlord's account.
-Acceptance-oracle: (1) A listing made by an agent or caretaker names a landlord account opened with phone number and ID. (2) It does not go live until that landlord account approves it, and the approval and its date are recorded. (3) Every fee paid out for that home goes to the landlord's account. (4) A listing the landlord refuses never goes live.
-Assumptions: Reading R-07: the landlord's account pays no subscription when used only to approve; komy to confirm (PQ-51). Whether the registration approver also reviews the landlord's own ID, and whether the landlord's approval counts as agreement to the go-between uploading their ownership proof, are open (PQ-49).
+Acceptance-oracle: (1) A listing made by an agent or caretaker names a landlord account opened with phone number and ID. (2) It does not go live until that landlord account approves it, and the approval and its date are recorded. (3) Every fee paid out for that home goes to the landlord's account. (4) A listing the landlord refuses never goes live. (5) The landlord's ID has a recorded check by the approver or backup before the listing goes live. (6) The landlord's approval is recorded as covering the ownership proof uploaded for that listing.
+Assumptions: none (R-07, the landlord's account pays no subscription when used only to approve, confirmed in Q-051)
 Dependencies: FR-001, FR-024
-Open-questions: PQ-49, PQ-51
+Open-questions: none
 
 ## FR-029 - Viewing booked in the app, confirmed by the landlord, and renter check-in
 Owning-gate: 2
 Links: BR-008, BR-001
 Verification: VER-044
 Applies-to: Kenya and Qatar
-Statement: During a hold, the renter books a viewing time in the app; the landlord confirms the time in the app within 12 hours; at the viewing, the renter checks in with the phone's location; the app records the request, the confirmation (or its absence) and the check-in with times, so the end states E5, E6 and E7 can be told apart without relying on either party's word.
-Source: SRC-013 (Q-039)
+Statement: During a hold, the renter books a viewing time in the app; the landlord confirms the time in the app within 12 hours of the request; if 12 hours pass without confirmation, the renter may ask again or cancel with a full refund (E6); if the only time the landlord offers is after the hold would end, the renter may accept it, extending the hold to that time, or cancel with a full refund (E14); at the viewing, the renter checks in with the phone's location; the app records the request, the confirmation (or its absence), any offered time and the check-in with times, so the end states E5, E6, E7, E12, E13 and E14 can be told apart without relying on either party's word.
+Source: SRC-013 (Q-039), SRC-014 (Q-044, Q-051)
 Rationale: komy chose these records as the proof that separates "could not view" (refund) from "changed my mind" or "did not come" (no refund) (review finding F-001).
 Owner: product-owner
 Priority: must
 Consequence-of-omission: Refund disputes turn on one person's word against another's.
 Example: Given a renter who requests a viewing at 09:00 for 17:00 the same day, when the landlord confirms at 10:30 and the renter checks in at the home at 17:02, then the app stores the request, the confirmation and the check-in with their times and location.
-Acceptance-oracle: (1) A viewing time can only be booked and confirmed in the app. (2) The landlord's confirmation is recorded with its time, and the 12-hour limit is visible to both parties. (3) A check-in records time and phone location. (4) For every hold, the app can show which of E5, E6 and E7 applies from these records alone. (5) What happens when 12 hours pass without confirmation, and when the only time is after the hold ends, is excluded until PQ-44 is answered.
-Assumptions: Reading R-10: the 12 hours count from the renter's request; komy to confirm (PQ-51). How close the phone must be to the home to count as checked in is a Gate 3 detail; RISK-018 covers location failures and faking.
+Acceptance-oracle: (1) A viewing time can only be booked and confirmed in the app. (2) The landlord's confirmation is recorded with its time, and the 12-hour limit is visible to both parties. (3) A check-in records time and phone location. (4) For every hold, the app can show which of E5, E6, E7, E12, E13 and E14 applies from these records alone. (5) Once 12 hours pass without confirmation, the renter is offered "ask again" and "cancel with full refund". (6) When the only offered time is after the hold would end, the renter is offered "accept and extend the hold" and "cancel with full refund", and an accepted time moves the hold end to that time.
+Assumptions: The 12 hours count from the renter's request (R-10, confirmed Q-051). How close the phone must be to the home to count as checked in is a Gate 3 detail; RISK-018 covers location failures and faking.
 Dependencies: FR-020
-Open-questions: PQ-44, PQ-51
+Open-questions: none
 
-## FR-031 - Strikes and removal of a landlord
+## FR-031 - Strikes and removal of landlords, agents and caretakers
 Owning-gate: 2
 Links: BR-006, BR-002
 Verification: VER-045
 Applies-to: Kenya and Qatar
-Statement: A landlord gets a strike when a mismatch on their home is confirmed or when they refuse to rent after the renter confirmed a match; at 3 strikes the landlord is removed.
-Source: SRC-013 (Q-039, Q-042)
-Rationale: Gives RISK-002 (fake listings) a step that stops a bad landlord, not only one listing (review finding F-009).
+Statement: A landlord gets a strike when a mismatch on their home is confirmed or when they refuse to rent after the renter confirmed a match, also when an agent or caretaker listed the home; the agent or caretaker who listed the home also gets their own strike for a confirmed mismatch on it; strikes expire after 12 months; at 3 strikes the person is removed: their approval is withdrawn, the badge removed and their listings stop being shown; a renter holding one of a removed landlord's homes gets a full refund (E15). Forged documents mean removal at once, without strikes, decided by the registration approver and checked by the backup person. A removed person cannot sign up again with the same ID.
+Source: SRC-013 (Q-039, Q-042), SRC-014 (Q-044, Q-051, Q-052)
+Rationale: Gives RISK-002 (fake listings) a step that stops a bad landlord or go-between, not only one listing, and a fast stop for forgery (review finding F-009).
 Owner: product-owner
 Priority: must
-Consequence-of-omission: A landlord proven to mislead renters could keep listing.
-Example: Given a landlord with 2 strikes, when the support team confirms a mismatch on another of their homes, then the landlord has 3 strikes and is removed.
-Acceptance-oracle: (1) Each confirmed mismatch and each refusal to rent after a match adds one strike to the landlord, with date and reason recorded. (2) At 3 strikes the landlord is removed. (3) The rest of the rule (what "removed" covers, holds on their other homes, strike expiry, strikes for the agent or caretaker, fraud outside strikes, re-registration) is excluded until PQ-44, PQ-51 and PQ-52 are answered.
-Assumptions: Reading R-11: the strike goes to the landlord even when an agent or caretaker listed. Reading R-12: "removed" means the approval is withdrawn, the badge removed and their listings stop being shown. komy to confirm both (PQ-51).
-Dependencies: FR-022, FR-021, FR-002
-Open-questions: PQ-44, PQ-51, PQ-52
+Consequence-of-omission: A landlord or go-between proven to mislead renters, or caught forging documents, could keep listing or sign up again.
+Example: Given a landlord with 2 strikes from the last 12 months, when the support team confirms a mismatch on another of their homes, then the landlord has 3 strikes and is removed, their listings stop being shown, and a renter holding one of their homes is refunded in full; given a landlord whose only strike is 13 months old, then it no longer counts.
+Acceptance-oracle: (1) Each confirmed mismatch and each refusal to rent after a match adds one strike to the landlord, with date and reason recorded. (2) Each confirmed mismatch on a home an agent or caretaker listed also adds one strike to that agent or caretaker. (3) A strike older than 12 months no longer counts. (4) At 3 counting strikes the person is removed: approval withdrawn, badge removed, listings no longer shown. (5) Every hold on a removed landlord's home ends in E15 with a full refund. (6) A forgery removal is recorded with the approver's decision and the backup person's check. (7) Sign-up with the ID of a removed person is refused.
+Assumptions: Reading R-18: an agent's or caretaker's own strikes follow the same 3-strike rule; komy to confirm (PQ-55). Whether E15 also applies when the agent or caretaker of a home on hold is removed is asked in PQ-55.
+Dependencies: FR-022, FR-021, FR-002, FR-024
+Open-questions: PQ-55
 
 ## FR-032 - Full contract terms shown before paying
 Owning-gate: 2
@@ -1000,64 +1052,98 @@ Priority: must
 Consequence-of-omission: Renters lose fees over terms they could not see when they paid.
 Example: Given a listing with a contract stating a two-month deposit, when a renter pays and the landlord later changes it to three months, then the change is detected against the version the renter paid on and, if the renter does not accept it, the renter is refunded within 3 days.
 Acceptance-oracle: (1) The pay button is available only after the full contract is shown to the renter. (2) The contract shows rent, deposit, notice period and house rules. (3) The version shown at payment is stored with the reservation. (4) A later change is shown to the renter as a change, and E4 applies if they do not accept it. (5) Refusing the unchanged version is recorded as E3.
-Assumptions: Reading R-06: a listing cannot take reservations until its contract is attached; komy to confirm (PQ-51).
+Assumptions: A listing cannot take reservations until its contract is attached (R-06, confirmed Q-051).
 Dependencies: FR-023, FR-020
-Open-questions: Q-015, Q-035, PQ-51
+Open-questions: Q-015, Q-035
 
 ## FR-033 - What the listing shows renters about its checks
 Owning-gate: 2
 Links: BR-001, BR-002
 Verification: VER-047
 Applies-to: Kenya and Qatar (Kenya misleading claims: CON-003)
-Statement: The listing shows renters its check history; exactly what it shows is komy's decision (PQ-46). **Proposal for komy, not decided:** a listing no renter has checked yet is labelled "not yet checked by a renter"; after that it shows the date of the latest renter check, how many renter checks found a match, and whether a mismatch was confirmed and when the home was re-filmed.
-Source: SRC-012 (Q-019), SRC-013 (Q-042); review finding F-004
+Statement: Before any renter check, the listing shows "Not yet checked by a renter". After renter checks, it shows the date of the last check and how many renters confirmed a match. After a confirmed mismatch, once the home is re-filmed, it shows "Re-filmed after a mismatch" with the date, until the next renter confirms a match.
+Source: SRC-012 (Q-019), SRC-013 (Q-042), SRC-014 (Q-046, Q-051); review finding F-004
 Rationale: The goal promises a checked tour, but under Q-019 the first renter sees a tour nobody has checked; showing the status honestly keeps the promise true (CON-003).
 Owner: product-owner
 Priority: must
 Consequence-of-omission: Renters may believe an unchecked tour was checked, which may be a misleading representation in Kenya (CON-003) and weakens trust (RISK-001).
-Example: Given a new listing that no renter has viewed, when a renter opens it, then it is not described as checked.
-Acceptance-oracle: (1) A listing no renter has checked is never described as checked. (2) The remaining content of the check history is excluded until PQ-46 is answered.
-Assumptions: Reading R-14 (meaning of "checked" in the goal); komy to confirm (PQ-51).
+Example: Given a new listing that no renter has viewed, when a renter opens it, then it shows "Not yet checked by a renter"; given a listing that 3 renters confirmed, the last on 2027-04-10, then it shows that date and "3 renters confirmed a match"; given a home re-filmed on 2027-05-02 after a confirmed mismatch, then it shows "Re-filmed after a mismatch, 2027-05-02" until the next renter confirms a match.
+Acceptance-oracle: (1) A listing no renter has checked shows "Not yet checked by a renter" and is never described as checked. (2) A checked listing shows the date of the last check and the number of renters who confirmed a match. (3) A listing re-filmed after a confirmed mismatch shows "Re-filmed after a mismatch" with its date, and the label disappears when the next renter confirms a match.
+Assumptions: none (R-14, meaning of "checked" in the goal, confirmed in Q-051 and Q-046)
 Dependencies: FR-010, FR-022
-Open-questions: PQ-46, PQ-51
+Open-questions: none
 
-## NFR-001 - The hold lasts exactly 3 days
+## FR-034 - Monthly guardrail report and pause of new listings per country
+Owning-gate: 2
+Links: BR-002, BR-009
+Verification: VER-049
+Applies-to: Kenya and Qatar, each counted on its own
+Statement: Each month, for each country, the app reports the number of confirmed mismatches per 20 in-person viewings and the number of in-person viewings per rental. When confirmed mismatches reach 1 or more per 20 in-person viewings in a month in a country, new listings in that country are paused (none is published) while komy reviews, until komy lifts the pause; listings already live stay live, and strikes still apply. In-person viewings per rental are tracked only, with an aim of under 2, and block nothing.
+Source: SRC-014 (Q-047); SRC-010 (Q-011)
+Rationale: komy set the guardrail threshold and the action when it is crossed, and added a measure of whether renters travel less (review finding F-006).
+Owner: sponsor
+Priority: must
+Consequence-of-omission: The guardrail "a home never looks better in the tour than in reality" could be broken for months with nobody noticing and nothing changing.
+Example: Given Kenya in May with 60 in-person viewings and 3 confirmed mismatches (1 per 20), when the month's report runs, then new Kenyan listings pause until komy lifts the pause, while Qatar is unaffected; given 60 viewings and 2 confirmed mismatches, then nothing pauses.
+Acceptance-oracle: (1) A monthly report per country shows confirmed mismatches, in-person viewings, the rate per 20 viewings, rentals, and in-person viewings per rental. (2) At 1 or more confirmed mismatches per 20 in-person viewings in a month, no new listing is published in that country until komy lifts the pause, and the pause and its lifting are recorded with dates. (3) Listings already live in that country stay live during the pause. (4) Viewings per rental never pause or block anything.
+Assumptions: Reading R-17: the in-person viewings counted are those recorded by renter check-in (FR-029); komy to confirm (PQ-55). Baseline for viewings per rental is unknown (Q-008, RN-01).
+Dependencies: FR-022, FR-029, FR-011
+Open-questions: Q-008, PQ-55
+
+## FR-035 - Tenant's filming permission confirmed in the app, and its withdrawal
+Owning-gate: 2
+Links: BR-014, BR-001
+Verification: VER-050
+Applies-to: Kenya and Qatar (Kenya consent rules: CON-006; Qatar pending RN-05)
+Statement: For a home where a tenant lives, the tenant confirms permission to film in the app with a code sent to the tenant's phone; no occupied home is filmed or listed until that confirmation is recorded; filming takes place only when the tenant is not there. If the tenant withdraws permission, the tour is removed within 24 hours, and the home is filmed again when it is empty.
+Source: SRC-012 (Q-014), SRC-014 (Q-049)
+Rationale: Makes the tenant's permission something that can be shown later rather than the lister's word (review finding F-010); Kenyan decisions have required express consent for filming (SRC-008, low to medium).
+Owner: data-owner
+Priority: must
+Consequence-of-omission: Tenants are filmed on the lister's word alone, and there is no proof of consent if a tenant or the regulator complains.
+Example: Given a lister registering an occupied flat, when the tenant enters the code sent to their phone, then the permission is recorded with its date and filming can start; given a tenant who withdraws permission on 2027-06-01 at 09:00, then the tour is gone from the listing by 2027-06-02 at 09:00.
+Acceptance-oracle: (1) Filming of a home marked occupied cannot start until the tenant's code confirmation is recorded with its date. (2) No occupied home is listed without that record. (3) After a withdrawal, the tour is no longer shown within 24 hours. (4) A home whose tour was removed is not shown with a tour again until it is re-filmed.
+Assumptions: How the tenant withdraws, how long the permission record and the tenant's phone number are kept, and what happens to a renter's hold on a home whose tour is removed are open (PQ-55). Live viewings of occupied homes and neighbours in street clips are open (Q-036).
+Dependencies: FR-004, FR-005
+Open-questions: Q-036, PQ-55
+
+## NFR-001 - The hold lasts exactly 3 days unless extended under E11 or E14
 Owning-gate: 2
 Links: FR-020
 Verification: VER-019
 Applies-to: Kenya and Qatar
 Quality: correctness (timing)
-Source: SRC-010 (Q-017)
+Source: SRC-010 (Q-017), SRC-014 (Q-044)
 Owner: product-owner
 Priority: must
 Scenario: A renter (source) pays a reservation fee (stimulus) in the live service (environment) on a listing (artifact); the home is held and released automatically at the end (response).
-Measure: hold ends 3 days (72 hours) after payment is confirmed, within 5 minutes; 0 holds end early or run past that
+Measure: hold ends 3 days (72 hours) after payment is confirmed, plus any E11 review time or up to an E14 accepted viewing time, within 5 minutes; 0 holds end early or run past that
 Verification-method: automated test with a controlled clock
 
-## NFR-002 - A tour lasts 3 to 8 minutes
+## NFR-002 - A tour lasts 3 to 8 minutes, or up to 12 for homes with more than 4 bedrooms
 Owning-gate: 2
 Links: FR-005
 Verification: VER-024
 Applies-to: Kenya and Qatar
 Quality: usability (tour length)
-Source: SRC-010 (Q-003), SRC-012 (Q-023)
+Source: SRC-010 (Q-003), SRC-012 (Q-023), SRC-014 (Q-050)
 Owner: product-owner
 Priority: must
 Scenario: A lister (source) films a tour (stimulus) in the app (environment) for a listing (artifact); the app accepts only tours within komy's limits (response).
-Measure: 100% of accepted tours last at least 3 minutes and at most 8 minutes; 0 tours outside that range accepted
+Measure: 100% of accepted tours last at least 3 minutes and at most 8 minutes, or at most 12 minutes for a home with more than 4 bedrooms; 0 tours outside those ranges accepted
 Verification-method: automated test with tours shorter than, within and longer than the limits
 
-## NFR-003 - Lister ID documents are seen only by the registration approver
+## NFR-003 - Lister ID documents are seen only by the registration approver and the named backup
 Owning-gate: 2
 Links: FR-001, FR-002, FR-024
 Verification: VER-025
 Applies-to: Kenya and Qatar
 Quality: security and privacy
-Source: SRC-010 (Q-007), SRC-012 (Q-024), SRC-008 (property and identity data may be sensitive in Kenya)
+Source: SRC-010 (Q-007), SRC-012 (Q-024), SRC-014 (Q-045), SRC-008 (property and identity data may be sensitive in Kenya)
 Owner: data-owner
 Priority: must
-Scenario: A renter, a lister, an anonymous visitor or a team member who is not the registration approver (source) tries to open a lister's ID document (stimulus) in a test copy with made-up data (environment) through any page or link (artifact); access is refused (response).
-Measure: 0 ID documents reachable by any role other than the registration approver across every page and link tested
+Scenario: A renter, a lister, an anonymous visitor or a team member who is neither the registration approver nor the one named backup (source) tries to open a lister's or landlord's ID document (stimulus) in a test copy with made-up data (environment) through any page or link (artifact); access is refused (response).
+Measure: 0 ID documents reachable by any role other than the registration approver and the one named backup across every page and link tested
 Verification-method: automated access test plus inspection
 
 ## NFR-004 - Personal-data breach reported within 72 hours (Kenya)
@@ -1073,18 +1159,18 @@ Scenario: A breach of renters' or listers' personal data (source) is discovered 
 Measure: regulator notified within 72 hours of discovery; affected people told without undue delay
 Verification-method: drill against a written breach procedure
 
-## NFR-005 - App-camera measurements within 5% of the real size
+## NFR-005 - Shown floor areas within 5% of the real floor area
 Owning-gate: 2
 Links: FR-008, FR-013, BR-002
 Verification: VER-007, VER-039
 Applies-to: Kenya and Qatar
 Quality: accuracy
-Source: SRC-010 (Q-011, Q-018), SRC-012 (Q-023)
+Source: SRC-010 (Q-011, Q-018), SRC-012 (Q-023), SRC-014 (Q-048, Q-050)
 Owner: risk-owner
 Priority: must
-Scenario: A tester, or a renter at a viewing (source), measures an area of a listed home with a tape (stimulus) during a test, a sample re-measurement or a mismatch report (environment) for its listing (artifact); the shown measurement is close to the real one (response).
-Measure: every shown measurement is within 5% of the real measurement, above or below; 0 confirmed listings outside 5%. Flag: what the 5% applies to (each length and width, or floor area), the unit and the reference method are not yet decided (PQ-48); a 5% error on each side gives about 10% on area, so the answer changes which listings pass
-Verification-method: Gate 3 spike on sample rooms, then sample re-measurement after launch and review of mismatch reports, using the method komy sets in PQ-48
+Scenario: A tester, or a renter at a viewing (source), measures the length and width of an area of a listed home with a tape and photographs the tape (stimulus) during a test, a sample re-measurement or a mismatch report (environment) for its listing (artifact); the floor area shown on the listing, whether taken by the app camera or measured by hand, is close to the floor area worked out from the tape (response).
+Measure: every shown floor area, in square metres, is within 5% above or below the floor area worked out from tape length times tape width (main rectangle for odd-shaped rooms); 0 confirmed listings outside 5%
+Verification-method: Gate 3 spike on sample rooms, then sample re-measurement after launch and review of mismatch reports with tape photos
 
 ## NFR-006 - Refunds paid within 3 days
 Owning-gate: 2
@@ -1092,11 +1178,11 @@ Links: FR-021, FR-022
 Verification: VER-020, VER-021
 Applies-to: Kenya and Qatar
 Quality: timeliness
-Source: SRC-012 (Q-020)
+Source: SRC-012 (Q-020), SRC-014 (Q-044, Q-045)
 Owner: product-owner
 Priority: must
-Scenario: A renter (source) becomes due a refund through one of the end states E4, E6, E7, E8, E9 or E10 (stimulus) in the live service (environment) for a reservation (artifact); the fee is returned (response).
-Measure: 100% of refunds sent within 3 days (72 hours) of the end state being recorded or of the support team's decision; the support team's own decision time is 24 hours for mismatch alerts (NFR-007) and not yet set for other disagreements (PQ-45)
+Scenario: A renter (source) becomes due a refund through one of the end states E4, E6, E7, E8, E9, E10, E14 (renter cancels) or E15, or because a disagreement was not decided in time (stimulus) in the live service (environment) for a reservation (artifact); the fee is returned (response).
+Measure: 100% of refunds sent within 3 days (72 hours) of the end state being recorded, of the support team's decision, or of the decision time limit passing; the support team's own decision time is 24 hours for mismatch alerts (NFR-007) and 48 hours for other disagreements (NFR-009)
 Verification-method: automated test with a controlled clock and a payment stand-in; monthly report after launch
 
 ## NFR-007 - Mismatch alerts are decided within 24 hours
@@ -1111,6 +1197,45 @@ Priority: must
 Scenario: A renter (source) raises a mismatch alert (stimulus) in the live service (environment) on a listing (artifact); the listing shows "under review", new reservations pause, and the app support team records a decision (response).
 Measure: 100% of mismatch alerts decided within 24 hours of being raised; a listing stays "under review" for at most 24 hours
 Verification-method: automated test with a controlled clock for the "under review" state; monthly report of decision times after launch
+
+## NFR-008 - Registrations decided within 2 working days
+Owning-gate: 2
+Links: FR-024, BR-006
+Verification: VER-051
+Applies-to: Kenya and Qatar
+Quality: timeliness
+Source: SRC-014 (Q-045)
+Owner: product-owner
+Priority: must
+Scenario: A new lister, or a landlord whose agent or caretaker lists for them (source), submits a registration (stimulus) in the live service (environment) to the registration approval queue (artifact); the registration approver, or the named backup when the approver is away, approves or refuses it (response).
+Measure: 100% of registrations approved or refused within 2 working days of submission; decision times reported monthly
+Verification-method: automated test with a controlled clock that the age of each waiting registration is tracked and shown to the approver and backup; monthly report of decision times after launch
+
+## NFR-009 - Other disagreements decided within 48 hours, or the renter is refunded
+Owning-gate: 2
+Links: FR-021, BR-008
+Verification: VER-052
+Applies-to: Kenya and Qatar
+Quality: timeliness
+Source: SRC-012 (Q-020), SRC-014 (Q-045)
+Owner: product-owner
+Priority: must
+Scenario: A landlord or renter (source) raises a disagreement about a hold outcome other than a mismatch alert, for example who was at the viewing (stimulus), in the live service (environment) for a reservation (artifact); the app support team records a decision, and if it does not decide in time the renter is refunded (response).
+Measure: 100% of such disagreements decided within 48 hours of being raised; 100% of disagreements not decided within 48 hours end in a refund to the renter, sent within 3 days (NFR-006)
+Verification-method: automated test with a controlled clock: a disagreement decided at 47 hours follows the decision; one still open at 48 hours refunds the renter; monthly report of decision times after launch
+
+## NFR-010 - Data requests answered within 14 days
+Owning-gate: 2
+Links: BR-014
+Verification: VER-053
+Applies-to: Kenya and Qatar (legal limit: CON-006, Q-015; Qatar pending RN-05)
+Quality: privacy (data-subject requests)
+Source: SRC-014 (Q-049 "support team handles data requests within 14 days, lawyer to confirm the legal limit")
+Owner: data-owner
+Priority: must
+Scenario: A renter, lister, landlord or tenant (source) asks to see, correct or delete their personal data (stimulus) in the live service (environment) through the app or the support team (artifact); the app support team answers and carries out the request (response).
+Measure: 100% of data requests answered within 14 days of receipt; whether the law sets a different limit is for a lawyer to confirm (CON-006, Q-015)
+Verification-method: drill with made-up requests timed against a written procedure before launch; monthly report of answer times after launch
 
 ## CON-001 - Kenya and Qatar are two separate repositories
 Owning-gate: 2
@@ -1156,27 +1281,27 @@ Owner: sponsor
 Rationale: komy's decision; using an already authorised provider may avoid the app needing payment authorisation in Kenya (SRC-008, low; RISK-004).
 Open-questions: Q-015, Q-043
 
-## CON-005 - Payment, refund and dispute records are kept as long as the law requires
+## CON-005 - Payment, refund, dispute and deletion records are kept as long as the law requires
 Owning-gate: 2
 Links: BR-014, FR-025
 Verification: VER-027
 Applies-to: Kenya and Qatar
-Statement: Records of subscriptions, reservation fees, payouts, refunds and support decisions are kept for as long as Kenyan or Qatari law requires (tax, anti-money-laundering, consumer or other duties); the period is not known and must be confirmed by a lawyer before any such record is deleted.
-Source: SRC-013 (Q-038 "Payment and dispute records kept as long as Kenyan or Qatari law requires, lawyer to confirm the period"); SRC-008 points c and f
+Statement: Records of subscriptions, reservation fees, payouts, refunds and support decisions, and the log of deletions, are kept for as long as Kenyan or Qatari law requires (tax, anti-money-laundering, consumer, data protection or other duties); the period is not known and must be confirmed by a lawyer before any such record is deleted.
+Source: SRC-013 (Q-038 "Payment and dispute records kept as long as Kenyan or Qatari law requires, lawyer to confirm the period"); SRC-014 (Q-053 "Deletion records kept as long as the law requires, lawyer to confirm"); SRC-008 points c and f
 Owner: data-owner
 Rationale: komy's decision; deleting money records early may break a legal duty (review finding F-002).
 Open-questions: Q-015, RN-05, RN-06
 
 ## CON-006 - Privacy notices, data-subject requests and provable consent: duties to be confirmed
 Owning-gate: 2
-Links: BR-014, FR-001, FR-019, FR-004, FR-028
+Links: BR-014, FR-001, FR-019, FR-004, FR-028, FR-035, NFR-010
 Verification: VER-027
 Applies-to: Kenya (Qatar pending RN-05)
-Statement: Open constraint. The Kenya build processes personal data of listers, landlords, renters, tenants and neighbours under the Data Protection Act 2019 (CON-002). Whether the Act requires telling people what is collected and why, handling requests to see, correct or delete their data, and keeping consent that can be shown later (tenant permission to film, a landlord's agreement when someone else uploads their ownership proof), and within what time limits, is not established by the evidence: SRC-008 did not read those sections, though its point b says express consent has been required for filming. A Kenyan specialist must confirm the duties (Q-015); how the team handles them is komy's decision (PQ-49).
-Source: SRC-008 (points a and b; "Not found: exact s.25/30/31/41 text"); review finding F-010
+Statement: Open constraint. The Kenya build processes personal data of listers, landlords, renters, tenants and neighbours under the Data Protection Act 2019 (CON-002). komy has set the working rules: the app support team answers requests to see, correct or delete data within 14 days (NFR-010); a tenant confirms filming permission in the app with a code sent to their phone (FR-035); a landlord's in-app approval of a listing counts as agreement to the ownership proof an agent or caretaker uploaded (FR-028) (Q-049). Whether the Act requires privacy notices, a different time limit for requests, or a different form of consent, and whether these working rules meet it, is not established by the evidence: SRC-008 did not read those sections, though its point b says express consent has been required for filming. A lawyer must confirm (Q-015); these are not settled law.
+Source: SRC-008 (points a and b; "Not found: exact s.25/30/31/41 text"); SRC-014 (Q-049, "lawyer to confirm the legal limit"); review finding F-010
 Owner: data-owner
 Rationale: The profile is sensitive (SRC-011); building without these rules risks a breach of the Act and rework.
-Open-questions: Q-015, Q-036, PQ-49
+Open-questions: Q-015, Q-036
 
 ## RISK-001 - Renters distrust paying before viewing, and scammers imitate the reservation flow
 Owning-gate: 2
@@ -1198,19 +1323,19 @@ Applies-to: Kenya and Qatar
 Statement: Someone lists a home they do not control, using a real ID or a copied home, and collects reservation fees (SRC-007 scam patterns); with no team check before the first renter (Q-019), the first renter is the one who finds out.
 Likelihood: medium
 Impact: high
-Treatment: proposed reduce: registration approval of ID and licence or ownership proof (FR-024), in-app filming with location stamp (FR-005), fee held until confirmation (FR-021), live viewing before paying (FR-018); every lister, caretakers included, must show a licence or ownership proof to list (Q-032); the landlord approves each listing made for them and is the only payee (FR-028, Q-040); 3 strikes remove a landlord (FR-031); what happens on fraud outside the strike count is open (PQ-52); acceptance is the risk-owner's decision
+Treatment: proposed reduce: registration approval of ID and licence or ownership proof (FR-024), in-app filming with location stamp (FR-005), fee held until both sides sign the contract (FR-021), live viewing before paying (FR-018); every lister, caretakers included, must show a licence or ownership proof to list (Q-032); the landlord approves each listing made for them, has their own ID checked, and is the only payee (FR-028, Q-040, Q-049); 3 strikes within 12 months remove a landlord, agent or caretaker, forged documents mean removal at once, and a removed person cannot sign up again with the same ID (FR-031, Q-052); acceptance is the risk-owner's decision
 Acceptance-owner: risk-owner
 Residual: yes
 
 ## RISK-003 - Tenants or neighbours filmed without agreement
 Owning-gate: 2
-Links: FR-004, FR-005, FR-007, FR-018
-Verification: VER-031
+Links: FR-004, FR-005, FR-007, FR-018, FR-035
+Verification: VER-031, VER-050
 Applies-to: Kenya and Qatar (Qatar pending RN-05)
 Statement: Tours, street clips or live viewings show people, faces, belongings or documents of tenants or neighbours without their consent; Kenyan courts and the data protection office have required express consent and penalised unconsented filming (SRC-008, low to medium).
 Likelihood: medium
 Impact: high
-Treatment: proposed reduce: komy's rule (Q-014) that an occupied home is filmed only when the tenant is absent and after the tenant's permission (FR-004); still open: how permission is recorded, live viewings of occupied homes, and neighbours in street clips (Q-036); acceptance is the risk-owner's decision
+Treatment: proposed reduce: komy's rule (Q-014) that an occupied home is filmed only when the tenant is absent, after the tenant confirmed permission in the app with a code sent to their phone, with the tour removed within 24 hours if permission is withdrawn (FR-004, FR-035, Q-049); still open: live viewings of occupied homes and neighbours in street clips (Q-036), and whether this form of consent meets Kenyan law (CON-006, Q-015); acceptance is the risk-owner's decision
 Acceptance-owner: risk-owner
 Residual: yes
 
@@ -1303,10 +1428,10 @@ Owning-gate: 2
 Links: BR-001, FR-010, FR-024
 Verification: VER-033
 Applies-to: Kenya and Qatar
-Statement: With no team check before the first renter (Q-019), the first renter of a home that does not match travels for nothing; the refund returns the fee but not the trip. Rewards for checking may tempt false confirmations or false mismatch reports. Abuse path (review finding F-011): a renter who reserves could raise a false alert to pause a competitor's or a disliked listing; under komy's rule (Q-042) the listing stays visible "under review" and takes no new reservations for up to 24 hours. Registration approvals by one person may also pile up, with no time limit and no backup (Q-012, PQ-45).
+Statement: With no team check before the first renter (Q-019), the first renter of a home that does not match travels for nothing; the refund returns the fee but not the trip. Rewards for checking may tempt false confirmations or false mismatch reports. Abuse path (review finding F-011): a renter who reserves could raise a false alert to pause a competitor's or a disliked listing; under komy's rule (Q-042) the listing stays visible "under review" and takes no new reservations for up to 24 hours. Registration approvals rest on one approver and one named backup (Q-045), who may not keep to 2 working days at 50 reservations a month (Q-012).
 Likelihood: medium
 Impact: high
-Treatment: proposed reduce: live viewing before paying (FR-018), refund within 3 days (NFR-006), support team decides alerts within 24 hours (FR-022, NFR-007), false reports cost reward points (Q-042), reward rules that do not pay for a particular result (Q-037); approval time limit and backup approver (PQ-45); size approvals against the 50-a-month target (Q-012); acceptance is the risk-owner's decision
+Treatment: proposed reduce: live viewing before paying (FR-018), refund within 3 days (NFR-006), support team decides alerts within 24 hours (FR-022, NFR-007), false reports cost reward points (Q-042), a rejected alert does not cost the alerting renter their hold time (Q-044), reward rules that do not pay for a particular result (Q-037); registrations decided within 2 working days with a named backup (NFR-008, Q-045); "Not yet checked by a renter" shown honestly (FR-033); size approvals against the 50-a-month target (Q-012); acceptance is the risk-owner's decision
 Acceptance-owner: risk-owner
 Residual: yes
 
@@ -1378,7 +1503,7 @@ Applies-to: Kenya and Qatar
 Statement: komy wants the app camera to measure every room, bathroom and balcony within 5% (Q-023); whether that is possible on the phones listers use, in dim or small rooms, is not known and is a Gate 3 question. If it is not, listings would show sizes that fail the guardrail, or the method would have to change.
 Likelihood: medium
 Impact: high
-Treatment: proposed reduce: Gate 3 spike measuring sample rooms on typical phones against tape measurements before the method is chosen; what happens if it fails, or a lister's phone cannot measure, is open (PQ-50); acceptance is the risk-owner's decision
+Treatment: proposed reduce: Gate 3 spike measuring sample rooms on typical phones against tape measurements before the method is chosen; komy set the fallbacks (Q-050): where a phone cannot measure, the size is measured by tape and labelled "measured by hand", and if the spike shows phones cannot reach 5%, hand measurement becomes the normal method with the 5% rule on stated sizes; hand-measured sizes may still be inflated, which the renter's match check and the strike rule address; acceptance is the risk-owner's decision
 Acceptance-owner: risk-owner
 Residual: yes
 
@@ -1390,7 +1515,7 @@ Applies-to: Kenya and Qatar
 Statement: The end states E5 to E7 (Q-039) decide who gets the fee from in-app records, including the renter's check-in by phone location. Location may be off, imprecise indoors, or faked, and a landlord may claim to have been present when the renter checked in alone; a wrong record moves money to the wrong party.
 Likelihood: medium
 Impact: medium
-Treatment: proposed reduce: the support team decides contested cases (Q-020) within a time limit to be set (PQ-45); the Gate 3 design sets how check-in is confirmed; acceptance is the risk-owner's decision
+Treatment: proposed reduce: the support team decides contested cases (Q-020) within 48 hours, and an undecided case refunds the renter (NFR-009, Q-045); the Gate 3 design sets how check-in is confirmed; acceptance is the risk-owner's decision
 Acceptance-owner: risk-owner
 Residual: yes
 
@@ -1432,7 +1557,7 @@ Evidence-owner: tester (building team)
 
 ## VER-007 - Area measurements complete and within 5%
 Owning-gate: 2
-Method: automated test that every recorded area (each room including hall, kitchen and living room, each bathroom, each balcony) has a measurement and unit; after launch, sample re-measurement of listed homes against the 5% limit using the quantity, unit and method komy sets (PQ-48), and review of measurement mismatch reports
+Method: automated test that every recorded area (each room including hall, kitchen and living room, each bathroom, each balcony) has a floor area in square metres, that hand-measured areas carry the "measured by hand" label and odd-shaped rooms their note; after launch, sample re-measurement of listed homes by tape length times width (main rectangle for odd shapes) against the 5% limit on floor area, and review of size mismatch reports with tape photos
 Environment: test copy with made-up data; live sample after launch
 Evidence-owner: tester (building team); live sample by product-owner
 
@@ -1462,7 +1587,7 @@ Evidence-owner: tester (building team)
 
 ## VER-012 - Measurements come from the app camera
 Owning-gate: 2
-Method: automated check that every stored measurement is marked as taken by the app camera with a date; test that an unmeasured area blocks submission
+Method: automated check that every stored floor area is marked either as taken by the app camera with a date or as "measured by hand"; test that an area the camera could not measure can be completed with a hand-measured size, that the listing is then not blocked, and that the label always shows
 Environment: test copy with made-up data on a test phone
 Evidence-owner: tester (building team)
 
@@ -1504,19 +1629,19 @@ Evidence-owner: tester (building team)
 
 ## VER-019 - Reservation fee and 3-day hold
 Owning-gate: 2
-Method: automated test with a controlled clock: fee equals the set share of rent, hold ends after 3 days, a second renter cannot reserve
+Method: automated test with a controlled clock: fee equals the set share of rent, hold ends after 3 days, a second renter cannot reserve; a rejected alert extends the hold by the review time (E11); an accepted later viewing time extends it to that time (E14); no other case extends it
 Environment: test copy with made-up data and a payment stand-in
 Evidence-owner: tester (building team)
 
 ## VER-020 - Fee release and refund cases
 Owning-gate: 2
-Method: automated test over each decided end state E1 to E10 in "Hold end states", checking the fee goes to the named party (landlord's own account, never an agent or caretaker) and refunds are timed against 3 days with a controlled clock; E11 to E16 added once PQ-44 and Q-043 are answered
+Method: automated test over each decided end state E1 to E15 in "Hold end states", checking the fee goes to the named party at the named moment (landlord's own account, never an agent or caretaker; in E1 only after both signatures; at once on change of mind) and refunds are timed against 3 days with a controlled clock; E16 and E17 added once Q-043 and PQ-54 are answered
 Environment: test copy with made-up data and a payment stand-in
 Evidence-owner: tester (building team)
 
 ## VER-021 - Mismatch alert, support decision and refund
 Owning-gate: 2
-Method: automated test raising an alert (listing shows "under review", new reservations refused), then confirming it (listing hidden, refund timed against 3 days, landlord strike), rejecting it (listing back to normal) and marking it false (reward points removed), with the 24-hour decision limit on a controlled clock; monthly count of confirmed mismatches and decision times after launch
+Method: automated test raising an alert with tape photos (listing shows "under review", new reservations refused), then confirming it (listing hidden, refund timed against 3 days, strike for the landlord and for the agent or caretaker who listed), rejecting it (listing back to normal, renter's hold extended by the review time) and marking it false (reward points removed), with the 24-hour decision limit on a controlled clock; monthly count of confirmed mismatches and decision times after launch
 Environment: test copy with made-up data; live report after launch
 Evidence-owner: tester (building team); monthly count by product-owner
 
@@ -1532,15 +1657,15 @@ Method: automated test of the per-listing viewing count; product-owner sets the 
 Environment: test copy with made-up data
 Evidence-owner: tester (building team); target by product-owner
 
-## VER-024 - Tour length between 3 and 8 minutes
+## VER-024 - Tour length between 3 and 8 minutes, or up to 12 for large homes
 Owning-gate: 2
-Method: automated test filming tours of 2 min 59 s, 3 min, 8 min and 8 min 1 s
+Method: automated test filming tours of 2 min 59 s, 3 min, 8 min and 8 min 1 s for a home with up to 4 bedrooms, and 8 min 1 s, 12 min and 12 min 1 s for a home with more than 4 bedrooms
 Environment: test copy with made-up data on a test phone
 Evidence-owner: tester (building team)
 
-## VER-025 - ID documents reachable only by the registration approver
+## VER-025 - ID documents reachable only by the registration approver and the named backup
 Owning-gate: 2
-Method: automated access test across every page and link as anonymous, renter, lister, support team and registration approver accounts
+Method: automated access test across every page and link as anonymous, renter, lister, landlord, support team, registration approver and backup approver accounts
 Environment: test copy with made-up data
 Evidence-owner: tester (building team)
 
@@ -1570,7 +1695,7 @@ Evidence-owner: product-owner
 
 ## VER-031 - Occupied-home filming follows komy's rule
 Owning-gate: 2
-Method: automated test that filming an occupied home cannot start until the lister confirms the tenant is absent and gave permission; further checks once Q-036 is answered
+Method: automated test that filming an occupied home cannot start until the tenant's in-app permission is recorded and the lister confirms the tenant is absent; further checks once Q-036 is answered
 Environment: test copy with made-up data
 Evidence-owner: tester (building team); rule by data-owner
 
@@ -1616,15 +1741,15 @@ Method: Gate 3 spike: measure sample rooms, bathrooms and balconies with the cho
 Environment: real rooms with no people or personal belongings filmed, before the method is chosen
 Evidence-owner: architect
 
-## VER-040 - Registration approval recorded by the approver only
+## VER-040 - Registration approval recorded by the approver or the named backup only
 Owning-gate: 2
-Method: automated test approving and refusing registrations as the approver and attempting it as other roles; check decision, date and reason are stored and shown to the lister
+Method: automated test approving and refusing registrations as the approver and as the backup, and attempting it as other roles; check decision, date, decider and reason are stored and shown to the lister; check the landlord's own ID is checked for an agent's or caretaker's listing
 Environment: test copy with made-up data
 Evidence-owner: tester (building team)
 
 ## VER-041 - Data deleted on schedule
 Owning-gate: 2
-Method: automated test with a controlled clock: a live listing is never deleted; an unrented listing removed or unpaid is deleted after 6 months; a lister's ID and proofs survive while any listing is live and are deleted one year after the last ends; a rented home's data is deleted one year after the rented date; payment and dispute records are not deleted; deletion logs hold no deleted content
+Method: automated test with a controlled clock: a live listing is never deleted; an unrented listing removed or unpaid is deleted after 6 months; a lister's ID and proofs survive while any listing is live and are deleted one year after the last ends; a rented home's listing and tour are deleted one year after the rented date; move-in photos are deleted one year after the tenancy end date and never while none is known; a renter account is deleted one year after last use; strike and mismatch records are deleted after 2 years; payment, dispute and deletion records are not deleted; deletion logs hold no deleted content
 Environment: test copy with made-up data
 Evidence-owner: tester (building team)
 
@@ -1642,13 +1767,13 @@ Evidence-owner: tester (building team)
 
 ## VER-044 - Viewing booking, landlord confirmation and check-in recorded
 Owning-gate: 2
-Method: automated test with a controlled clock and simulated phone location: request, confirmation within and after 12 hours, check-in at and away from the home; check that E5, E6 and E7 are told apart from the records alone; manual check-in test on a real phone
+Method: automated test with a controlled clock and simulated phone location: request, confirmation within and after 12 hours, check-in at and away from the home; check that E5, E6, E7, E12, E13 and E14 are told apart from the records alone; after 12 hours without confirmation the renter can ask again or cancel with a full refund; a time offered after the hold can be accepted (hold extended) or refused (full refund); manual check-in test on a real phone
 Environment: test copy with made-up data on test phones
 Evidence-owner: tester (building team)
 
-## VER-045 - Strikes counted and landlord removed at 3
+## VER-045 - Strikes counted, expired and acted on
 Owning-gate: 2
-Method: automated test adding strikes through a confirmed mismatch and a refusal after match, checking the date and reason are recorded and that the third strike removes the landlord
+Method: automated test with a controlled clock adding strikes through a confirmed mismatch and a refusal after match, checking the date and reason are recorded, that an agent or caretaker who listed the home also gets a strike for a confirmed mismatch, that a strike older than 12 months stops counting, that the third counting strike removes the person and refunds any hold on a removed landlord's home, that a forgery removal records the approver's decision and the backup's check, and that sign-up with a removed person's ID is refused
 Environment: test copy with made-up data
 Evidence-owner: tester (building team)
 
@@ -1660,7 +1785,7 @@ Evidence-owner: tester (building team)
 
 ## VER-047 - Check history never overstates checks
 Owning-gate: 2
-Method: inspection and automated test that a listing with no renter check is never described as checked; further checks once PQ-46 sets what the history shows
+Method: inspection and automated test that a listing with no renter check shows "Not yet checked by a renter" and is never described as checked; that a checked listing shows the last check date and the number of renters who confirmed a match; that "Re-filmed after a mismatch" with its date shows after a confirmed mismatch and re-filming and disappears at the next renter match
 Environment: test copy with made-up data
 Evidence-owner: tester (building team)
 
@@ -1670,82 +1795,61 @@ Method: inspection of the Gate 3 payment design and of test payments that every 
 Environment: design review at Gate 3; test copy with a payment stand-in
 Evidence-owner: architect
 
+## VER-049 - Monthly guardrail report and per-country pause
+Owning-gate: 2
+Method: automated test with made-up months: a country at 3 confirmed mismatches in 60 in-person viewings pauses new listings and the other country does not; a country at 2 in 60 does not pause; live listings stay live during a pause; the pause lifts only when komy lifts it, with dates recorded; viewings per rental are reported and never block anything; monthly report reviewed after launch
+Environment: test copy with made-up data; live monthly report after launch
+Evidence-owner: tester (building team); monthly review by sponsor
+
+## VER-050 - Tenant permission by phone code, and withdrawal
+Owning-gate: 2
+Method: automated test with a controlled clock: filming an occupied home is refused until the tenant's code confirmation is recorded; an occupied home cannot be listed without it; after a withdrawal the tour is gone within 24 hours and does not return until re-filmed
+Environment: test copy with made-up data and a stand-in for the phone code
+Evidence-owner: tester (building team); rule by data-owner
+
+## VER-051 - Registration decision times
+Owning-gate: 2
+Method: automated test with a controlled clock that each waiting registration's age in working days is tracked and shown to the approver and backup; monthly report of decision times against 2 working days after launch
+Environment: test copy with made-up data; live report after launch
+Evidence-owner: tester (building team); monthly report by product-owner
+
+## VER-052 - Other disagreements decided within 48 hours or refunded
+Owning-gate: 2
+Method: automated test with a controlled clock and a payment stand-in: a disagreement decided at 47 hours follows the decision; one still open at 48 hours refunds the renter within 3 days; monthly report of decision times after launch
+Environment: test copy with made-up data; live report after launch
+Evidence-owner: tester (building team); monthly report by product-owner
+
+## VER-053 - Data requests answered within 14 days
+Owning-gate: 2
+Method: drill with made-up requests to see, correct and delete data, timed from receipt to answer against a written procedure; monthly report of answer times after launch
+Environment: tabletop drill before launch; live report after launch
+Evidence-owner: data-owner
+
 ## Proposed questions
 For the lead to record and ask. Ranked by decision impact. Resolution owner:
 the lead. Answer owner for every question: komy (capacity named per
-question). Recorded since the last pass and used in this rework: Q-033,
-Q-034, Q-038 to Q-042 (answered 2026-12-22, cited as SRC-013) and Q-043
-(open, non-blocking, Gate 3: failed or reversed payments and outages,
-subscription grace period, available-again feature). Still open in the
-register: Q-008, Q-010, Q-012, Q-013, Q-015, Q-026, Q-027, Q-029 (Gate 2,
-non-blocking) and Q-030, Q-035, Q-036, Q-037, Q-043 (Gate 3, non-blocking).
+question). Answered since the last pass and applied in this rework: Q-044
+to Q-053 (komy, 2026-12-22, cited as SRC-014); the proposals PQ-44 to PQ-53
+are therefore removed. Still open in the register: Q-008, Q-010, Q-012,
+Q-013, Q-015, Q-026, Q-027, Q-029 (Gate 2, non-blocking) and Q-030, Q-035
+(now only whether the landlord sees move-in photos; signing in the app was
+confirmed in Q-051), Q-036 (now only live viewings of occupied homes and
+neighbours; how tenant permission is recorded was answered in Q-049), Q-037,
+Q-043 (Gate 3, non-blocking). Both proposals below are new gaps that this
+round's answers opened; neither undoes an answer.
 
-### PQ-44 - Hold end states not yet covered (F-001, F-009)
-- Class: blocking. Gate: 2. Due: before requirements freeze.
+### PQ-54 - Time limit for signing the contract after a match (E17)
+- Class: non-blocking (analyst's proposal; the lead may judge it blocking, see note). Gate: 3. Due: before design approval.
 - Answer owner: komy (product-owner).
-- Question: For each of these, who gets the reservation fee? (a) A mismatch alert is rejected by the support team (E11): does the hold continue, and does the renter then confirm or count as change of mind? (b) The renter never asks for a viewing time during the 3 days (E12). (c) The renter checked in, the landlord was there, but the renter records neither match nor mismatch before the hold ends (E13). (d) The only time the landlord offers is after the 3 days end (E14). (e) The landlord does not confirm within 12 hours: refund at once, or may the renter ask again? (f) A landlord is removed after 3 strikes while another of their homes is on hold (E15). (g) When is the fee paid out to the landlord: as soon as the renter confirms a match, or only once the landlord also commits to rent, since a landlord refusal after a match means a full refund (E1 versus E8)? (h) On change of mind, is the fee paid to the landlord at once or when the hold ends?
-- Why it matters: Without these, the builder must invent who keeps money, and the app could hold money with no end (review F-001, RISK-004).
-- Example answers: (b) and (c) count as change of mind, landlord keeps the fee; (g) paid only when the landlord confirms they will rent, or 24 hours after the renter's confirmation.
+- Question: komy decided the fee is paid to the landlord only when both sides sign the contract (Q-044 (g)). After the renter confirms a match: (a) how long do landlord and renter have to sign? (b) If the landlord has not signed by then, is that a refusal to rent (full refund and a strike, E8)? (c) If the renter has not signed, is that change of mind (landlord keeps the fee)? (d) Until both sign, is the home still held for that renter, even after the 3 days?
+- Why it matters: Without a limit, money can stay with the payment provider with no end, which review finding F-001 asked to prevent (E17).
+- Example answers: (a) 48 hours after the match; (b) yes, refund and strike; (c) yes, change of mind; (d) yes, held until signing or the limit.
+- Note: classed non-blocking like Q-043, because every explicit refusal already has an outcome (E3, E8) and only the silent case is open; if the lead or reviewer judges that every hold must have a known end before requirements approval, it becomes blocking at Gate 2.
 
-### PQ-51 - Confirm or correct the analyst's readings R-01 to R-14 (F-011)
-- Class: blocking. Gate: 2. Due: before requirements approval.
-- Answer owner: komy (product-owner; data-owner for R-04).
-- Question: Are the readings in "Readings awaiting komy's confirmation" right? Please say yes or correct each one.
-- Why it matters: Approving the requirements would otherwise turn these readings into rules without komy deciding them (review F-011).
-- Example answers: "R-01 yes, R-07 no: the landlord pays too, all others yes".
-
-### PQ-49 - Privacy notices, data requests and provable consent (F-010)
-- Class: blocking. Gate: 2. Due: before requirements freeze.
-- Answer owner: komy (data-owner).
-- Question: (a) Who in your team handles a person's request to see, correct or delete their data, and in how many days (a lawyer will confirm the legal limit, Q-015)? (b) Should tenant permission to film be recorded in the app in a way that can be shown later, for example the tenant confirms by phone message, and may occupied homes be listed before that is settled (Q-036)? (c) If a tenant withdraws permission after filming, is the tour removed and the home re-filmed? (d) When an agent or caretaker uploads the landlord's ownership proof, does the landlord's in-app approval of the listing (Q-040) also count as the landlord's agreement, or must the landlord upload it themselves? (e) Does the registration approver also check the landlord's own ID?
-- Why it matters: The profile is sensitive and Kenyan law may require these (CON-006); today tenant permission is only the lister's word (FR-004).
-- Example answers: (a) the support team, within 14 days; (b) tenant confirms in the app by phone number, no occupied homes until then; (d) landlord's approval counts.
-
-### PQ-48 - What the 5% measurement rule measures (F-007)
-- Class: blocking. Gate: 2. Due: before requirements freeze.
-- Answer owner: komy (product-owner).
-- Question: Does the 5% apply to each length and width of an area, or to its floor area? Which unit (metres and square metres, or feet)? How does a renter or the support team show a breach, for example with a tape at floor level wall to wall, with a photo of the tape? How are odd-shaped rooms measured? Is it right that an area the home does not have (no balcony, no hall) is simply not listed?
-- Why it matters: A breach means a refund and a strike; 5% on each side is about 10% on area, so the definition decides money outcomes (NFR-005, review F-007).
-- Example answers: length and width each within 5%, in metres, measured wall to wall at floor level, shown with a photo of the tape.
-
-### PQ-45 - Time limits and cover for the approver and support team (F-008)
-- Class: blocking. Gate: 2. Due: before requirements freeze.
-- Answer owner: komy (product-owner; data-owner for who may open IDs).
-- Question: (a) Within how long must a new registration be approved or refused? (b) Within how long must the support team decide disagreements other than mismatch alerts (mismatch alerts: 24 hours, Q-042)? (c) When the registration approver is away, may a named backup person approve and open IDs, or do registrations wait? (d) What happens when the support team cannot meet its time limit?
-- Why it matters: The 3-day refund promise and the hidden or paused listing both depend on a decision with no time limit, and one person is the only one allowed to open IDs (NFR-003).
-- Example answers: (a) 2 working days; (b) 48 hours; (c) one named backup may open IDs; (d) the renter is refunded if no decision is made in time.
-
-### PQ-47 - Guardrail threshold and a travel measure (F-006)
-- Class: blocking. Gate: 2. Due: before requirements freeze.
-- Answer owner: komy (sponsor).
-- Question: How many confirmed mismatches are acceptable before the guardrail "a home never looks better in the tour than in reality" counts as broken, over what period, and what happens then? Do you also want to measure the goal "without travelling to lots of places", for example in-person viewings per rental, or should the outcome measure reservations only?
-- Why it matters: Without a number the guardrail cannot be judged at launch or later (OUTCOME-001, review F-006).
-- Example answers: fewer than 1 confirmed mismatch per 20 viewings each month, otherwise pause new listings and review; viewings per rental under 2.
-
-### PQ-46 - What a listing shows renters about its checks (F-004)
-- Class: blocking. Gate: 2. Due: before requirements freeze.
-- Answer owner: komy (product-owner).
-- Question: What should a listing show renters about checks: a "not yet checked by a renter" label until the first renter check, the date of the latest check, how many checks matched, and past confirmed mismatches? The proposal in FR-033 is one option. Is the reworded goal ("a recent tour, checked by renters at their viewings") right?
-- Why it matters: Saying "checked" about a tour no one has checked may mislead renters (CON-003, review F-004).
-- Example answers: show "not yet checked" plus the latest check date and the number of matches; hide mismatches once re-filmed.
-
-### PQ-53 - Keeping periods still unset (F-002)
+### PQ-55 - Small follow-ups and readings from this round (R-15 to R-20)
 - Class: non-blocking. Gate: 3. Due: before design approval.
-- Answer owner: komy (data-owner).
-- Question: How long are these kept: renter accounts (including renters who never reserve), strike and mismatch records, and deletion logs? Should move-in photos be kept longer than one year when the tenancy runs longer?
-- Why it matters: Without a period these are kept with no end, against the data limits komy set (BR-014).
-- Example answers: renter accounts deleted 1 year after last use; strikes kept 2 years; move-in photos kept until the tenancy ends.
+- Answer owner: komy (product-owner; data-owner for (c) to (f)).
+- Question: Please say yes or correct each: (a) R-15: when an agent or caretaker registers the home, they enter a hand-measured size. (b) R-17: the guardrail's "viewings" are in-person viewings recorded by renter check-in. (c) R-16: strike and mismatch records are kept 2 years from the date of the strike or mismatch decision. (d) R-19: a rented home's listing and tour are still kept one year from the rented date, while move-in photos follow Q-053. (e) How does the app learn the date a tenancy ends, which the move-in photo period needs (for example the renter enters it, or the contract end date is used)? (f) Tenant permission: how does a tenant withdraw it (for example in the app, or by asking support), how long are the permission record and the tenant's phone number kept, and what happens to a renter's hold on a home whose tour is removed? (g) R-18: an agent's or caretaker's own strikes follow the same 3-strike rule, and if the agent or caretaker of a home on hold is removed, the renter gets a full refund as in E15. (h) R-20: a mismatch alert not decided within 24 hours also refunds the renter, as Q-045 says for other disputes.
+- Why it matters: These fill small gaps in rules komy already set; no money or privacy rule is left unset for the main paths, but the builder would otherwise have to guess these details.
+- Example answers: "all yes; (e) the contract end date; (f) in the app, record kept as long as the tour plus one year, hold refunded in full".
 
-### PQ-52 - Rest of the strike and removal rule (F-009)
-- Class: non-blocking. Gate: 3. Due: before design approval.
-- Answer owner: komy (product-owner).
-- Question: Do strikes ever expire? Does the agent or caretaker who listed also get strikes or removal? Can approval be withdrawn for fraud without 3 strikes (for example a forged ownership proof), and who decides? Can a removed person sign up again?
-- Why it matters: RISK-002 needs a way to stop a fraudulent lister quickly (review F-009).
-- Example answers: strikes expire after 12 months; forged documents mean immediate removal by the registration approver; no re-registration.
-
-### PQ-50 - Fallbacks for tour length and measurement (F-012)
-- Class: non-blocking. Gate: 3. Due: before design approval.
-- Answer owner: komy (product-owner; architect for the spike).
-- Question: What happens when a home cannot be shown in 8 minutes, when a lister's phone cannot measure, and if the Gate 3 test shows a phone camera cannot reach 5%?
-- Why it matters: It may shut out listers (RISK-015) or force the limits to change later (RISK-017).
-- Example answers: allow up to 12 minutes for homes with more than 4 bedrooms; a team member visits to measure; measure with a laser tool and enter it in the app.

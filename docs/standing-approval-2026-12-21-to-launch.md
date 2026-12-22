@@ -33,3 +33,4 @@ The lead recorded these from komy's own answers in chat on 2026-12-21.
 ## From T-077 — 2026-12-21
 
 - The base "skips as at Base-sha" count of 7 is machine-dependent in practice (the implementer's local run skipped 6); the tolerance needs the CI run as its authority, not a local count.
+- 2026-12-22: TASK-048 (T-077) merged as PR 63 (501bff4) after review (Pass 3 PASS, third round accepted by komy), tester PASS and CI (6368 passed, 7 skipped, twice). komy allowed four existing test-line changes and read the K5 Swahili wording.

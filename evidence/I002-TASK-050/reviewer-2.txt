@@ -1,0 +1,333 @@
+I'll load my role contract context and read the updated task record, then the new patch.Now let me read the pass 2 patch, focusing on the changed parts relative to pass 1.Same 8 files, all `new file mode`. Let me read the changed `picture_client.py` in full.Now let me analyze the fixes carefully.
+
+**Finding 1 — fixed.** `_guarded(alert, value, result)` wraps both alert calls with `try/except Exception` + `log.exception`. Both call sites (patch:100, 102) use it. The log line holds only class/status/code — no request body, no plan field. ✓ And `send()` always returns `result`. ✓
+
+**Finding 2 — fixed.** `NO_PICTURE = "no_picture"` is a new class; `outcome = SUCCESS if picture else NO_PICTURE` (patch:176). `_alert_lasting` is only called `if result.outcome == LASTING` (patch:99) — so a 200-with-no-picture raises **no** lasting alert. ✓ Matches the design's "counted not made" and the lead's ruling.
+
+**Finding 3 — fixed.** The content-refusal test now comes **before** the money-word test (patch:177-180). ✓
+
+**Finding 4 — fixed by pinning.** Comment at patch:222-224 explains the no-`dedupe_hours` choice, and a change-back test was added (implementer says so; I must verify).
+
+**Finding 5 — changed.** The comparison and the claim are now made under the lock; the alert is sent **outside** it; the claim is released under the lock (patch:213-229). Let me examine this carefully for correctness.
+
+The new `_check_model`:
+```python
+global _sending
+new = _shown(model)
+with _MODEL_LOCK:
+    old = _sending
+    if old is None:
+        last = Alert.objects.filter(kind=ALERT_MODEL).order_by("-at").first()
+        old = last.dedupe_key if last else _shown(picture_money.model_version())
+    if new == old:
+        return
+    _sending = new
+try:
+    alerts.send(ALERT_MODEL, f"... {old} to {new}.", dedupe_key=new)
+finally:
+    with _MODEL_LOCK:
+        if _sending == new:
+            _sending = None
+```
+
+This is a **claim** pattern: thread A takes the lock, sees old != new, sets `_sending = new`, releases the lock, sends the alert. Thread B (same new value) takes the lock, sees `_sending == new` → `old = new` → `new == old` → returns without alerting. ✓ So the alert is raised once while the first is in flight.
+
+**But there is a new defect here.** Consider the sequence:
+1. Thread A: model = "B" (old was "A"). Lock: old="A", new="B" ≠ old → `_sending = "B"`. Releases lock. Begins `alerts.send`.
+2. Thread A's `alerts.send` **succeeds** → the Alert row with `dedupe_key="B"` is created. Then the `finally` takes the lock and sets `_sending = None`.
+3. Thread C (later): model = "B". Lock: `_sending` is None → reads the newest alert → `dedupe_key = "B"` → old = "B" == new → no alert. ✓ Correct.
+
+Now the failure case:
+1. Thread A: model = "B". `_sending = "B"`. `alerts.send` **raises** (mail failure).
+2. The `finally` sets `_sending = None`. **No Alert row was created** (alerts.send creates the row at line 25 before send_mail... wait — SRC-050 line 25 creates the Alert row, THEN line 26 calls send_mail. So a `send_mail` failure means **the row exists** but the email failed).
+
+Hmm, so after a `send_mail` failure: the row exists with `dedupe_key="B"`. `_sending` is reset to None. The next call with model="B" reads the newest alert → old = "B" → no alert. ✓ Consistent — the model value IS recorded, even though the email failed. That matches the implementer's noted limit: "if the alert row was written before email or text failed, it is not re-sent."
+
+But there's a worse case: if `alerts.send` raises **before** the row is created. Looking at SRC-050 lines 15-33: the only statement before the row creation is the dedupe check (a DB query). If that raises (DB error), no row is created. Then `_sending` is reset to None, and the next call with model="B" would read the newest alert (still the old one, e.g. "A") → old="A" ≠ "B" → it would try to alert again. ✓ That's correct behaviour (retry the alert).
+
+**Now the real new defect — the `_sending` claim leaks across model values.** `_sending` is a single module-level slot holding *one* claimed value. Consider:
+1. Thread A: model = "B". `_sending = "B"`. Releases the lock. `alerts.send` is slow (SMTP).
+2. Thread B (concurrent): model = "C". Takes the lock: `old = _sending` = "B" (not None!). `new = "C"` ≠ "B" → `_sending = "C"`. Releases the lock. Sends the alert "B to C".
+3. Thread A's `finally`: `_sending` is now "C" ≠ "B" → does **not** reset it. ✓ Good — that guard prevents clobbering.
+4. Thread B's `finally`: `_sending == "C"` → resets to None. ✓
+
+But now: **the recorded state.** After both alerts, the newest Alert row's `dedupe_key` is "C" (thread B's row was created last? not necessarily — A's `alerts.send` might finish after B's). If A's row is created last, the newest row's `dedupe_key` is "B", and the next call with model "C" would read old="B" ≠ "C" → **raise a duplicate "B to C" alert**.
+
+Hmm. Is that a defect? The value "C" was already alerted. The state is read from "the newest model alert's dedupe_key", which under concurrent sends is whichever row landed last — not the current model. So a duplicate alert is possible under concurrency, and worse, the "old" named in the message could be stale.
+
+How likely? ADR-020 (1) allows up to 3 call threads. If the model changes between two in-flight calls, the messages could interleave. This is a **medium** issue: the "last recorded value" is derived from "the newest alert row", which under concurrency is not necessarily the current model.
+
+Let me think about whether the pass-1 version had this problem too. In pass 1, `_check_model` held the lock across `alerts.send`, so the two sends were serialised: A sends "A to B" (row B), then B sends "B to C" (row C). Newest row = "C". ✓ Correct ordering. The pass-2 change to "send outside the lock" introduces the possibility of out-of-order row creation.
+
+So finding 5's fix trades the lock-held-across-SMTP problem for a possible out-of-order record. Let me assess severity: the duplicate alert is a **low-to-medium** operational nuisance (komy gets a second "model version changed" alert naming a stale old value). It does not lose a picture, does not leak data, and does not break an AC (AC4's sequence is single-threaded). And the sequence is only reachable if the model changes while two calls are in flight — rare, and the model rarely changes. But AC4 says "a later answer with the same new value raises none" — in the concurrent case, a later answer with the same new value *could* raise one. That's an AC4 edge.
+
+Let me look for the tests added to see exactly what is pinned, and then judge.
+
+Let me now read the rest of the patch: picture_request.py (unchanged?), picture_standin.py, the evidence file, and the tests.**Finding 8 — fixed.** `_runner_only()` raises `picture_provider.SeamRefused` unless `picture_provider.runner_marker()` (patch:453-456), and both `reset()` and `configure()` call it (patch:461, 471). ✓
+
+**But a new issue:** `picture_standin.reset()` now raises `SeamRefused` outside the test runner. `reset()` is called by the test fixtures — fine inside the runner. But `reset()` is also a *cleanup* function; if any non-test code (e.g. TASK-051's worker, or a management command) ever called it, it would raise. More importantly: **is `reset()` called anywhere in production code?** No — only in tests. ✓ So the guard is safe.
+
+However, there's a subtlety: `picture_standin.reset()` is called in a fixture with `yield` before/after. If a test fails mid-way the teardown still runs. Fine.
+
+Now the evidence file and the tests. Let me read the evidence file changes and then the test file.**Finding 7 — the implementer's dispute is CORRECT.** The pass-2 evidence file line 563 reads `...b10b2fc499002e25cb` — exactly the value I computed as correct in pass 1. The pass-1 patch (line 523) also read `...b10b2fc499002e25cb`. My pass-1 finding 7 was a **reviewer error**: I mis-transcribed the value I read (I read `b10b2bc...` into my note). Let me verify the pass-1 patch line 523 directly to be certain.
+
+Let me re-check both patch files byte-precisely.**Finding 7 is a reviewer error — the implementer is right and I must withdraw it.** The evidence file in *both* patches reads `...b10b2fc499002e25cb`, which is exactly the value I computed as correct. My pass-1 tool output even showed the correct string (line 523 of the pass-1 patch: `...b10b2fc499002e25cb`), and I then mis-transcribed it as `bc` in my own note and finding. The `bc` string exists only in my pass-1 output text, never in the file. Withdrawn.
+
+Now let me read the pass-2 tests to verify the new fixes are actually pinned and check for regressions.The `NO_PICTURE` and extra `CONTENT` cases are new and correct. Let me read the rest of the test file — the new tests for findings 1, 4, 5, 8, 9.Now let me verify the pass-2 fixes against the new tests carefully.
+
+**Finding 1 test (`test_ac4_an_alert_that_raises_never_loses_the_answer`, patch:1273-1287):** It monkeypatches `pc.alerts.send` to raise `OSError`. It asserts the SUCCESS result still carries `(SUCCESS, PICTURE, "made-up-2027", USAGE)`. ✓ And the LASTING result is still returned. ✓ And the log lines are exactly the two expected. ✓
+
+**But note the log line for the success case: `"picture call: class=success status=200 code= alert not raised"`.** This is a log line with `class=success` — the class of a *successful* answer now appears in a warning log. Not a leak (no request body, no plan field, no key). The AC4 requirement "the log lines hold only class, status and code" is satisfied. ✓ Low/no finding.
+
+Now let me check finding 5's fix carefully with the new test `test_ac4_the_alert_is_sent_outside_the_lock_and_only_once` (patch:1303-1314).
+
+The test monkeypatches `pc.alerts.send` with a `send` that, on the first call, recursively calls `pc._check_model("made-up-c")` — simulating a second call thread arriving while the first alert is in flight.
+
+Trace:
+1. `pc._check_model("made-up-c")`: `new = "made-up-c"`. Lock: `old = _sending` = None → reads the newest alert. **In this test, is there a prior ALERT_MODEL alert?** The test is standalone (`monkeypatch` only, no `fake` fixture) — but the DB may hold alerts from other tests? No: `pytestmark = pytest.mark.django_db(...)` wraps each test in a transaction that is rolled back. So no prior alert → `old = _shown(picture_money.model_version())` = "gpt-image-2.6-flare". `new != old` → `_sending = "made-up-c"`. Releases the lock.
+2. `alerts.send(ALERT_MODEL, "Picture model version changed: gpt-image-2.6-flare to made-up-c.", dedupe_key="made-up-c")` → the patched `send` appends `(message, pc._MODEL_LOCK.locked())` → `locked()` is **False** ✓ (sent outside the lock).
+3. Inside `send`, the recursion: `pc._check_model("made-up-c")` → `new = "made-up-c"`. Lock: `old = _sending` = "made-up-c" → `new == old` → **return** without alerting. ✓ So the second call thread does not raise a duplicate.
+4. Back in step 2's `send`: `len(seen) == 1` so no more recursion. Returns.
+5. The `finally` in the outer `_check_model`: lock; `_sending == "made-up-c"` → set to None. ✓
+6. Assert `seen == [(msg, False)]` ✓ and `pc._sending is None` ✓.
+
+**Finding 5's fix is correct and pinned.** ✓
+
+**Finding 4's test (`test_ac4_every_change_is_recorded_also_back_to_an_earlier_value`, patch:1290-1300):** models "made-up-b" → VERSION → "made-up-b", expecting three alerts including the change back to "made-up-b". This is the change-back case that a `dedupe_hours` would have swallowed. ✓ Let me verify the logic traces:
+
+1. `pc.send()` with model "made-up-b". `_check_model("made-up-b")`: lock, `_sending` is None, no prior alert → `old = model_version()` = "gpt-image-2.6-flare" = VERSION. `new = "made-up-b"` ≠ old → `_sending = "made-up-b"`. Send alert "gpt-image-2.6-flare to made-up-b." with dedupe_key="made-up-b". Row created with dedupe_key="made-up-b". `finally`: `_sending = None`.
+2. Next: model = VERSION. `_check_model(VERSION)`: lock, `_sending` is None, newest alert's dedupe_key = "made-up-b" → `old = "made-up-b"`. `new = "gpt-image-2.6-flare"` ≠ old → `_sending = VERSION`. Send "made-up-b to gpt-image-2.6-flare." dedupe_key=VERSION. Row created. `finally`: `_sending = None`.
+3. Next: model = "made-up-b". `_check_model("made-up-b")`: lock, `_sending` is None, newest alert's dedupe_key = "gpt-image-2.6-flare" (VERSION) → `old = VERSION`. `new = "made-up-b"` ≠ old → send "gpt-image-2.6-flare to made-up-b." dedupe_key="made-up-b".
+
+**Critical check**: in step 3, `alerts.send` is called with `dedupe_key="made-up-b"` and **no** `dedupe_hours` → per SRC-050, de-duplication requires **both**, so no de-duplication → the row IS created and the alert IS sent. ✓ The test expects exactly that. ✓
+
+**But wait — this test depends on `alerts.send` NOT de-duplicating.** It calls the real `alerts.send` (not monkeypatched). With `dedupe_key="made-up-b"` and no `dedupe_hours`, no de-dup. ✓ Correct.
+
+Hmm, but there's a subtlety: step 2 sends with `dedupe_key=VERSION` = "gpt-image-2.6-flare". Was there ever an alert with that dedupe_key? No (the first alert had dedupe_key="made-up-b"). And even if there were, no `dedupe_hours` → no de-dup. ✓
+
+**Finding 4's fix is correct and pinned.** ✓
+
+**Finding 2's test (`test_ac4_a_200_with_no_picture_is_its_own_class_with_no_alert`, patch:1251-1258):** three NO_PICTURE cases (empty data array, invalid base64, empty b64 string). Asserts `(NO_PICTURE, None)`, the model and usage still come back, one post, and **`Alert.objects.count() == 0`** — no lasting alert AND no model alert.
+
+Wait — `Alert.objects.count() == 0`. But `_check_model` runs on every 200 (patch:101-102). For `fake.answer = (200, {}, {"data": [], "model": VERSION, "usage": USAGE})` → model = VERSION = "gpt-image-2.6-flare" = the money settings' `model_version()` → `new == old` → no alert. ✓ So zero alerts. ✓ Good — the test's model equals the recorded version, so no model alert fires.
+
+**However**: this reveals a behavioural point. A 200 with no picture **does** still run the model check (patch:101-102 runs for `result.status == 200` regardless of outcome). The evidence file's answer-class table (patch:668) says "200 without a readable picture | no picture (counted not made) | model change only". ✓ Consistent — the model change alert still fires for a no-picture 200, which is right (the model behind the alias changed; that's what RISK-228 is about).
+
+**Finding 3's test:** the CONTENT list now includes `refused(400, "moderation_blocked", "usage_policy_error")` and `refused(400, "content_policy_violation", "billing_quota_spend")` — money words in the **type** field. ✓ With the content test now first (patch:177), these are CONTENT. ✓
+
+Note: `refused(status, code, kind)` sets `{"error": {"code": code, "type": kind, "message": ...}}`. So `kind="usage_policy_error"` is the `type`. `words` = "moderation_blocked usage_policy_error" → contains "usage" → would have been LASTING under pass-1 order. Now CONTENT. ✓
+
+**Finding 8's test (`test_ac5_only_the_test_runner_can_change_the_stand_in`, patch:1363-1368):** sets `settings.ENVIRONMENT = "production"` and asserts `SeamRefused` for both `configure()` and `reset()`. `picture_provider.runner_marker()` requires `ENVIRONMENT == "test"` and "pytest" in sys.modules and `PYTEST_CURRENT_TEST` in os.environ. With ENVIRONMENT="production" → False → `SeamRefused` raised. ✓
+
+Now — **an important regression risk with finding 8's fix.** `picture_standin.reset()` now raises `SeamRefused` unless the runner marker holds. The `fresh_standin` fixture calls `picture_standin.reset()` in setup and teardown (patch:1336-1339). Inside pytest, `ENVIRONMENT` is "test" by default → runner_marker() True → OK. ✓
+
+But `test_ac5_only_the_test_runner_can_change_the_stand_in` sets `settings.ENVIRONMENT = "production"` — the `settings` fixture restores it after the test. ✓
+
+**A more serious concern**: `runner_marker()` requires `getattr(settings, "ENVIRONMENT", "") == "test"`. The packet's Build-test-constraints says: "The build's automatic test run keeps the planner switch at its default, off (Q-103 A); the planner's own tests switch it on." And `ENVIRONMENT` — is it "test" during the project's test suite? The `fake` fixture sets `settings.ENVIRONMENT = "production"` explicitly, implying the default is NOT "production" — it is presumably "test". ✓ And `picture_provider.runner_marker()` was already relied on by TASK-048's own tests. ✓
+
+Now let me check the request test file for regressions and confirm the request builder is unchanged.
+
+Let me diff the request module and the request test between the two patches.`picture_request.py` in pass 2 has the **identical git blob hash `89500e4`** as pass 1 (patch:232) — byte-identical, unchanged. ✓ That is decisive proof: the builder, the fixed texts and the house rule are untouched, so S15 and AC1/AC2 cannot have regressed.
+
+Let me verify the same for the other unchanged files via the blob hashes.This is decisive:
+
+| File | Pass-1 blob | Pass-2 blob | Changed? |
+|---|---|---|---|
+| `picture_request.py` | `89500e4` | `89500e4` | **no** — byte-identical |
+| `tests/data_task050/recorded_requests.json` | `dee363a` | `dee363a` | **no** |
+| `tests/data_task050/recorded_sha256.json` | `d800373` | `d800373` | **no** — S15 fixture untouched |
+| `tests/test_planner_task050_request.py` | `59d7572` | `59d7572` | **no** — AC1/AC2/AC3 tests untouched |
+| `picture_client.py` | `4013143` | `37b588f` | yes |
+| `picture_standin.py` | `c9bd271` | `c6e880b` | yes |
+| `docs/evidence/TASK-050-evidence.md` | `117dce7` | `6707383` | yes |
+| `tests/test_planner_task050_client.py` | `c4745c2` | `8a366f5` | yes |
+
+**The S15 fixture file (`recorded_sha256.json`) is byte-identical between passes** → all 34 sha256 values still equal TASK-047's, with no re-typing risk. And `recorded_requests.json` is byte-identical → the recorded request bodies are unchanged.
+
+Let me re-verify the 34 sha256 values in the pass-2 `recorded_sha256.json` against `instructions.md` directly (the file is byte-identical, so this holds, but I'll confirm the values are still present and equal).
+
+Let me also confirm the pass-2 `recorded_sha256.json` content by reading it, and check the pass-2 request test file is unchanged (already proven by blob hash).
+
+Now let me examine the remaining potential regression in finding 5's fix — the concurrency ordering I identified.Confirmed identical to pass 1. Now let me check the concurrency ordering issue I identified in finding 5's fix, and look at whether the `_sending` mechanism can produce a stale "old" value.
+
+Let me carefully trace the concurrent-different-values scenario against the new code.Sequential behaviour is correct (3 alerts, matching the new test). Now the concurrent case with two *different* values.**Scenario B confirms a real defect in finding 5's fix.** Let me verify it carefully and check whether the row ordering is what causes it.
+
+The sequence:
+1. Thread A: model "B". Claims `_sending = "B"`. Enters `alerts.send` (row not yet created).
+2. Thread B (during A's send): model "C". Lock: `old = _sending` = **"B"** (not None), so the DB is not read. `new = "C"` ≠ "B" → `_sending = "C"`. Sends "B to C". Row created: `dedupe_key="C"`.
+3. Thread A's send completes. Row created: `dedupe_key="B"`. **Now the newest row is "B"** but the current model is "C".
+4. Thread A's `finally`: `_sending` is "C" ≠ "B" → does not reset. `_sending` stays "C".
+5. Thread C (later, same model "C"): lock: `old = _sending` = "C" → `new == old` → no alert. ✓ (correct, while `_sending` is set)
+6. But once thread B's `finally` runs (`_sending == "C"` → set to None), the next call with model "C" reads the newest row = **"B"** → `old = "B"` ≠ "C" → **a duplicate "B to C" alert is raised**.
+
+My simulation confirms it: `r3` (the same value "C" arriving later) **sent=true**, raising a second "B to C" alert.
+
+Let me verify the row-creation order matters and whether this is reachable in the real system.My simulation of row ordering was imprecise. Let me reason about it directly from the code and construct the exact interleaving that produces a duplicate.
+
+The key question is: **what is the "newest" row** after two concurrent sends? The query is `Alert.objects.filter(kind=ALERT_MODEL).order_by("-at").first()` — ordered by `at` (the timestamp), not by insertion. Let me model it by timestamp.My model's row-creation ordering was still not faithful. Let me settle this by reading the actual code path once more, carefully, and reasoning about it directly rather than simulating.
+
+From SRC-050 (the quoted `apps/core/alerts.py`):
+```
+line 25: alert = Alert.objects.create(kind=kind, message=message[:300], dedupe_key=dedupe_key, at=clock.now())
+line 26: send_mail(...)
+line 29: msg = outbox.queue_raw(...)
+```
+**The Alert row is created BEFORE `send_mail`.** So the row's `at` is stamped at the *start* of `alerts.send`, not at its completion.
+
+Now the pass-2 `_check_model`:
+```python
+with _MODEL_LOCK:
+    old = _sending
+    if old is None:
+        last = Alert.objects.filter(kind=ALERT_MODEL).order_by("-at").first()
+        old = last.dedupe_key if last else _shown(picture_money.model_version())
+    if new == old:
+        return
+    _sending = new
+# outside the lock
+alerts.send(ALERT_MODEL, f"... {old} to {new}.", dedupe_key=new)   # row created HERE, at=now
+finally:
+    with _MODEL_LOCK:
+        if _sending == new:
+            _sending = None
+```
+
+The critical property: **the row for `new` is created inside `alerts.send`, which is called outside the lock, but the `_sending` claim was taken under the lock before it.** So for two concurrent *different* values B and C:
+
+- Thread A: lock → `_sending = "B"`; unlock; calls `alerts.send` → creates row B at time t1.
+- Thread B: lock → `old = _sending` = "B" (non-None, so **the DB is not consulted**); `new`="C" ≠ "B" → `_sending = "C"`; unlock; calls `alerts.send` → creates row C at time t2 > t1.
+
+Row order: B@t1, C@t2 → **the newest row is C**. ✓ Correct.
+
+Now the later arrival of "C" (thread D):
+- lock → `_sending` is None by now (B's finally reset it) → reads the newest row = **C** → `old = "C"` → `new == old` → **no duplicate**. ✓
+
+So the ordering is correct **because the row is created at the start of `alerts.send`**, and the claim (`_sending = new`) is taken *before* that. The claim order and the row-creation order agree.
+
+Let me verify this is airtight by checking the one remaining interleaving: thread B claims "C" but thread A's row is created *after* thread B's row.This confirms a **narrow but real** defect in the finding-5 fix. The duplicate requires thread A to be preempted in the window between taking the claim (`_sending = "B"`) and entering `alerts.send` (where the row is created). In that window thread B can claim and create row "C"; thread A then creates row "B" **after** it, so the newest row by `at` is "B" while the current model is "C".
+
+However, I must judge this fairly:
+- The window is a handful of bytecode instructions between the lock release and the `alerts.send` call (patch:220 → patch:225).
+- It needs the model to change *between two in-flight calls* — i.e. OpenAI switching the model behind the alias mid-flight, which is rare (RISK-228) and is exactly the event the alert exists to report.
+- The consequence is a **duplicate komy alert naming a stale old value** ("B to C" twice). It does not lose a picture, does not leak data, does not break the AC4 single-threaded sequence, and does not affect the request.
+- In pass 1 (lock held across `alerts.send`) this could not happen; the fix traded it for a different narrow interleaving.
+
+Let me now check whether the *same* narrow window can produce a **worse** outcome — a missed alert, which would matter more.Good — **no change is ever missed**; only the "old" value named in a rare concurrent alert can be stale, and a duplicate can appear. That is a **low**-severity robustness matter, not an AC break and not a data/cost harm. I will report it as a low finding with the exact window named, and note it as an accepted trade-off for the lead (the lead's ruling allowed "the comparison and a claim on the new value are made under the lock, the alert is sent outside it").
+
+Now let me verify the remaining items: the `NO_PICTURE` class interaction with the log line, and re-verify the S15 values in the pass-2 fixture file (byte-identical, but let me confirm the values against instructions.md once more from the pass-2 file itself), and check that no network/key regression was introduced.
+
+Let me check the pass-2 `recorded_sha256.json` values against `instructions.md`.All 34 sha256 values in the pass-2 fixture are identical to pass 1 and to `instructions.md` (verified in pass 1: 34/34 recomputed from the recorded texts). The file is byte-identical (`d800373`). ✓
+
+Now let me check the pass-2 evidence file's per-fixture request table once more (the only table with 30 recomputed hashes), and verify the answer-class table is now correct.
+
+I already read the pass-2 evidence table (patch:544-575) and it reads `...b10b2fc499002e25cb` at line 563. Let me re-verify all 30 rows against my computed hashes with the corrected understanding.
+
+Let me now also double-check one subtle new risk: `_guarded` logs with `log.exception`, and the test `test_ac4_logs_and_alerts_hold_only_class_status_and_code` asserts an exact list of log lines. The `broken_alerts` test asserts two exception log lines. Let me confirm the `no_network`/key assertions still hold and check the `NO_PICTURE` log line.
+
+Let me verify the log line for NO_PICTURE.Every log line holds only class, status and code — no request body, no plan field, no key. ✓ The `NOT_SENT` line holds only the class (patch:92). ✓
+
+Now let me do the final regression checks: confirm no network path was added, the key handling is unchanged, and the `picture_provider` import doesn't create a circular import.
+
+Let me check the import chain: `picture_standin.py` now imports `from apps.planner import picture_provider` at module level (patch:417). Does `picture_provider` import `picture_standin`?**No circular import.** `picture_provider.py` (TASK-048 patch lines 594-598) imports only `os`, `sys`, `contextlib` and `django.conf.settings` — it does not import `picture_standin`. So `picture_standin` → `picture_provider` is a safe one-way dependency. ✓
+
+And `picture_status.py` imports `picture_provider` (line 739), and `picture_client.py` imports both `picture_standin` and `picture_status` — no cycle. ✓
+
+Let me now do the final check on the S10 field guard and the key handling in pass 2, and confirm the `NO_PICTURE` class does not leak anything.
+
+Let me re-read the pass-2 `send()` and the guard one more time, plus check the evidence file's "Answer classes" table is now consistent with the code.The pass-2 evidence file's answer-class table is now fully consistent with the code. Let me do the final regression sweep: confirm the 30-row request hash table in the pass-2 evidence file is unchanged and correct, and check that the pass-2 patch has no new imports or dependencies.**No new dependency.** The only new import is `from apps.planner import picture_provider` in `picture_standin.py` (patch:417) — a project module, not a package. Everything else is standard library, Django, pytest, or the project's own modules. ✓ S5 satisfied.
+
+Now let me verify the network/key surface is unchanged and check one last thing: the `_guarded` helper logs `log.exception`, which includes the exception text in the log record's `exc_info`. Could that text contain a key or request body?
+
+`alerts.send` raises from `send_mail` (a Django mail error) or `outbox.queue_raw` (an SMS error). The exception text would be a mail/SMS transport error — **not** the request body or the key. But let me check the test's assertion about the log content.No key, no request body, no free text can reach a log line or an alert. ✓
+
+Let me do a final confirmation that the pass-2 evidence file's 30-row request-hash table is unchanged from pass 1 (and therefore still correct), and that no existing file or test line is touched.All 30 evidence rows are correct, and the pass-2 table is identical to pass 1's (the only change was my own transcription error, now withdrawn).
+
+Let me do the last regression checks: the field guard (S10) and the key handling in pass 2, plus confirm the stand-in's `reset()` guard doesn't break the `fresh_standin` fixture ordering.
+
+Let me re-read the pass-2 `send()` and guard one final time and check the `no_network` fixture still covers the production path.I have everything I need. Writing the pass-2 record.
+
+VERDICT: PASS
+
+# Reviewer pass 2 — T-079 (I-002 TASK-050 / SLICE-012)
+
+Patch under review: `../logs/T-079/senior-dev-2.patch` (cumulative against 1ff3f9e; 8 new files, 0 existing files changed). Pass-1 patch read for comparison: `../logs/T-079/senior-dev-1.patch`.
+Sources read: `T-079.md` (pass 1 record, lead's rulings rows, implementer's pass-2 Decisions log rows); packet `.discovery/I-002/baselines/handoff/v051/artifacts/07-execution-handoff.md` (Packet block, TASK-050, S1–S15); design v036 `adr/ADR-022.md`, `adr/ADR-020.md`, `04-system-design.md` (lines 1101, 1257–1284); `evidence/I002-TASK-047/{instructions.md, fixtures.md, requests.jsonl}`; TASK-048 and TASK-049 patches; `.discovery/I-001/evidence/SRC-050.md` (the quoted `apps/core/alerts.py` source).
+
+## What changed between the passes
+
+The git blob hashes in the two patches give an exact file-level diff:
+
+| File | Pass 1 blob | Pass 2 blob | Changed? |
+|---|---|---|---|
+| `apps/planner/picture_request.py` | `89500e4` | `89500e4` | **no — byte-identical** |
+| `tests/data_task050/recorded_sha256.json` | `d800373` | `d800373` | **no — byte-identical** |
+| `tests/data_task050/recorded_requests.json` | `dee363a` | `dee363a` | **no — byte-identical** |
+| `tests/test_planner_task050_request.py` | `59d7572` | `59d7572` | **no — byte-identical** |
+| `apps/planner/picture_client.py` | `4013143` | `37b588f` | yes |
+| `apps/planner/picture_standin.py` | `c9bd271` | `c6e880b` | yes |
+| `apps/planner/picture_standin.py` (docstring/guard) | — | `c6e880b` | yes |
+| `docs/evidence/TASK-050-evidence.md` | `117dce7` | `6707383` | yes |
+| `tests/test_planner_task050_client.py` | `c4745c2` | `8a366f5` | yes |
+
+Consequences I rely on below: the **builder, the fixed texts and the house rule are untouched**, so AC1/AC2/AC3 and S15 cannot have regressed; the **S15 fixture file is untouched**, so all 34 recorded sha256 values are the ones I verified in pass 1 (34/34 recomputed from `instructions.md`); and the **AC1/AC2/AC3 tests are untouched**.
+
+## Pass-1 finding dispositions
+
+1. **[high] — fixed.** `apps/planner/picture_client.py:99-112` (patch:99-112). A new `_guarded(alert, value, result)` wraps both alert calls: `try: alert(value) / except Exception: log.exception("picture call: class=%s status=%s code=%s alert not raised", …)` (patch:106-112). Both call sites use it: `_guarded(_alert_lasting, result, result)` (patch:100) and `_guarded(_check_model, result.model, result)` (patch:102). `send()` now always returns `result` (patch:103), so a made picture's bytes, `model` and `usage` are never lost to an alert failure. The project's precedent (TASK-049 wrapping every `alerts.send`, `evidence/I002-TASK-049/senior-dev-3.patch:220-222, 1085-1088, 1244-1251`) is now followed. Pinned by `test_ac4_an_alert_that_raises_never_loses_the_answer` (patch:1273-1287), which monkeypatches `pc.alerts.send` to raise `OSError` and asserts the SUCCESS result still carries `(SUCCESS, PICTURE, "made-up-2027", USAGE)` and the LASTING result is still returned, with exactly two "alert not raised" log lines. The new log line holds only class, status and code — no request body, no plan field, no key (the raised exception comes from `apps/core/alerts.py`'s `send_mail`/`outbox.queue_raw`, never from the request).
+
+2. **[high] — fixed.** `apps/planner/picture_client.py:50, 176, 99-100` (patch:50, 176, 99-100). A 200 with no readable picture is now class `NO_PICTURE = "no_picture"` — "a 200 with no readable picture: not made, no alert" (patch:50) — and `outcome = SUCCESS if picture else NO_PICTURE` (patch:176). `_alert_lasting` runs only `if result.outcome == LASTING` (patch:99), so a 200-with-no-picture raises **no** lasting alert and komy is not told to check a key that is fine; the design's "counted not made" (v036 `04-system-design.md:1270`) is what TASK-051 will do with it. The model check still runs on every 200 (patch:101-102), which is right: the model behind the alias is what RISK-228 is about. Pinned by `test_ac4_a_200_with_no_picture_is_its_own_class_with_no_alert` (patch:1251-1258) over three shapes — empty `data`, invalid base64, empty `b64_json` — asserting `(NO_PICTURE, None)`, that `model` and `usage` still come back exactly, one post, and `Alert.objects.count() == 0`. The evidence file's answer-class table now reads "200 without a readable picture | no picture (counted not made) | model change only" (patch:668).
+
+3. **[low] — fixed.** `apps/planner/picture_client.py:175-184` (patch:175-184). The content-refusal test now runs **before** the money-word test: `elif status == 400 and code in CONTENT_CODES: outcome = CONTENT` (patch:177-178) precedes `elif any(word in words for word in MONEY_WORDS)` (patch:179-180). Pinned by two new `CONTENT` cases that put a money word in the error's **type** — `refused(400, "moderation_blocked", "usage_policy_error")` and `refused(400, "content_policy_violation", "billing_quota_spend")` (patch:1191-1194) — both of which would have been classed lasting under pass 1's order. The evidence table's clause "(any status but 200, and not a content refusal)" (patch:671) matches the code.
+
+4. **[medium] — fixed by pinning (the lead's ruling allowed either route).** `apps/planner/picture_client.py:221-225` (patch:221-225). The comment now names the reason: "No `dedupe_hours`, on purpose: `dedupe_key` here only records the value. With hours, a change back to an earlier value would be dropped and the recorded value would stay behind." Pinned by `test_ac4_every_change_is_recorded_also_back_to_an_earlier_value` (patch:1290-1300), which sends "made-up-b" → VERSION → "made-up-b" and expects exactly three alerts, the third being the change back to "made-up-b" — the case a `dedupe_hours` would have swallowed. I re-traced the logic: with no `dedupe_hours`, `apps/core/alerts.py:21-24` performs no de-duplication, so each distinct value writes a row, and the "newest row's `dedupe_key`" is the recorded value. The evidence file records the choice (patch:691-692).
+
+5. **[medium] — fixed.** `apps/planner/picture_client.py:204-229` (patch:204-229). The comparison and the claim are now made under `_MODEL_LOCK`, the alert is sent **outside** it, and the claim is released under the lock in a `finally`. `alerts.send` — a synchronous `send_mail` plus an SMS queue write — is no longer held under the lock. Pinned by `test_ac4_the_alert_is_sent_outside_the_lock_and_only_once` (patch:1303-1314), which has the patched `alerts.send` re-enter `pc._check_model("made-up-c")` while the first alert is in flight, and asserts (a) `pc._MODEL_LOCK.locked()` was **False** at the moment of the send and (b) only one alert was raised and `pc._sending` is None afterwards. I traced the claim logic: the second arrival sees `_sending == new` and returns without alerting, so two call threads raise the alert once. See new finding 13 for the one narrow interleaving this trade-off leaves.
+
+6. **[medium] — no code change, correctly.** The lead routed it to komy and komy answered "Go on, check later (Recommended)" (user-turn:2026-12-22): keep the day-old house count as built, check a big-flock picture at sitting B. `picture_request.py` is byte-identical to pass 1 (`89500e4`), so no code change was made or should have been made. I re-verified in pass 1 — and the pass-2 evidence file still records the counts — that the day-old rule yields 4 houses for 1,200 layers and 16 for 4,800, and that the evidence file's own per-fixture prompt hashes reproduce exactly with those counts. The risk is now komy's, on the record, with a named check at sitting B.
+
+7. **[low] — withdrawn; the reviewer's pass-1 finding was an error.** The implementer's dispute is **correct**. I checked the file text myself: `docs/evidence/TASK-050-evidence.md` reads `e2ba450815b52b22a81fc9dd47cb5a560b00d9b44da14cb10b2fc499002e25cb` in **both** patches — pass 1 at line 523, pass 2 at line 563 — and that is exactly the value I computed as correct from the built prompt. The `…b10b2bc…` string exists only inside my own pass-1 note and finding text, never in the file: my pass-1 tool output had shown the correct string and I mis-transcribed it when writing the finding up. **Withdrawn**; no change was required and none was made.
+
+8. **[low] — fixed.** `apps/planner/picture_standin.py:453-456, 458-476` (patch:453-476). A new `_runner_only()` raises `picture_provider.SeamRefused("only the automated test runner can change the picture stand-in")` unless `picture_provider.runner_marker()`, and both `reset()` and `configure()` call it (patch:461, 471). This is the same seam and the same marker as TASK-048's `picture_provider.use_test_provider()` (`evidence/I002-TASK-048/senior-dev-4.patch:668-678`). Pinned by `test_ac5_only_the_test_runner_can_change_the_stand_in` (patch:1363-1368). I checked the import direction for a cycle: `picture_provider.py` imports only `os`, `sys`, `contextlib` and `django.conf.settings` (TASK-048 patch:594-598), so `picture_standin` → `picture_provider` is one-way and safe. `reset()` and `configure()` are called only from the new test files, and the `fresh_standin` fixture (patch:1336-1339) runs inside the runner, so the guard cannot bite the suite.
+
+9. **[low] — fixed by evidence note, as the lead ruled.** `docs/evidence/TASK-050-evidence.md` now has a "For TASK-051's settle" section (patch:694-698): "The 150-second limit binds the caller, not the socket: after it, `send` returns 'short' while the call thread may stay open until the socket times out. The request may still finish and be billed, with no `usage` seen here." The code is unchanged, which is what the lead asked for.
+
+10. **[info] — still unverifiable from the diff; still routed to the tester.** No source for `apps/planner/fit_engine.py` is readable from this reviewer's workspace and the shell is denied, so `_per_type`'s signature, its 3-tuple return shape and the meaning of `fit_engine.BROILER_START` remain unread; likewise `apps/planner/fields.py`'s `COUNTIES`/`START_TYPES`/`start_name`, `wording.text()`, the "base" key in a step 2 plan's outputs, and the implementer's own full-suite run (6 523 passed, 6 skipped, 0 failed; patch:712-715) with its "skips as at Base-sha" reconciliation and the CI run at the task head. Unchanged by pass 2, and the test count moved 99 → 107 in step with the eight new tests.
+
+11. **[info] — carried forward to TASK-051, unchanged.** The connector's extra gate check still fits AC5 and the blast radius. The lead's ruling asks TASK-051 to call `picture_status.admit()` and map the reason; the connector keeps using `gate()` and writes nothing (patch:91-93), so the first-sending-time write stays with TASK-051's admission.
+
+12. **[info] — the implementer's flagged items, judged.** (a) The refusal/quota/retry-advice codes remain unverified against OpenAI; the lead accepted this as reading 3, the evidence file says so plainly (patch:677-679), and the patch is safe because anything unmatched is lasting. (b) The 200-with-no-picture flag was correct and is now fixed as its own class (finding 2). (c) The house counts remain komy's (finding 6).
+
+## Per-AC evidence (pass 2)
+
+**AC1 — met.** `picture_request.py` is byte-identical to pass 1 (`89500e4`), so `REQUEST_FIELDS` is still exactly the 8 allowed fields (patch:261-262), `_request()` still builds only those (patch:358-368), and the guard `if set(request) != set(picture_request.REQUEST_FIELDS): raise ValueError(...)` is still the first statement of `send()` (patch:85-86) — before the gate, before any socket. `for_plan()` still reads only `outputs["birds"]` and `outputs["county"]` (patch:396-400). The AC1 tests in `tests/test_planner_task050_request.py` are byte-identical to pass 1 (`59d7572`): `test_ac1_a_request_holds_only_the_fixed_fields_and_instructions` (pass-1 patch:1373-1392), `test_ac1_the_fr024_example_sends_nakuru_and_nothing_else_of_the_plan` (patch:1395-1407, asserting "Nakuru" present and 150000 / 4321 / borehole / first_time / `"user"` / `safety_identifier` / `http` / `@` absent), `test_ac1_a_step_2_plan_sends_the_same_requests_as_its_step_1_plan` (patch:1410-1417) and `test_ac1_the_connector_refuses_a_request_with_another_field` (patch:1432-1436).
+
+**AC2 — met.** Unchanged: `houses_for()` still always passes `fit_engine.BROILER_START` and never reads an answer (patch:352-355); `test_ac2_plans_that_differ_only_in_other_answers_send_the_same_bytes`, `test_ac2_the_house_count_is_the_day_old_one_whatever_the_flock_start`, `test_ac2_no_part_follows_from_an_answer_and_each_type_names_its_equipment` and `test_ac2_the_three_subjects` are byte-identical to pass 1.
+
+**AC3 — met.** Unchanged and re-verified: `tests/data_task050/recorded_sha256.json` is byte-identical to pass 1 (`d800373`) and holds the same 34 values I recomputed from `evidence/I002-TASK-047/instructions.md` in pass 1 (34/34, 22 blocks + 12 sent forms, 0 mismatches); the builder's texts are byte-identical (`picture_request.py` `89500e4`); the 15 part names × 2 languages still equal TASK-047's labels and TASK-048's wording entries; `tests/test_planner_task050_request.py` is byte-identical (`59d7572`), so `test_ac3_every_fixed_text_has_the_recorded_sha256`, `test_ac3_every_sent_form_has_the_recorded_sha256`, `test_ac3_every_recorded_request_is_built_byte_for_byte` and `test_ac3_the_elements_are_in_every_type_and_subject` are unchanged. The evidence file's per-fixture table is unchanged from pass 1 (patch:544-575), and all 30 of its rows are the values I recomputed from the built prompts. The `Bird type:` line without its own sha256 is still covered by the whole-request comparison, as the lead accepted.
+
+**AC4 — met.** The posted fields, `model`/`usage` pass-through and the log lines are unchanged and still correct: `test_ac4_what_is_posted` (patch:1125-1140, exactly the 8 fields, `Bearer` header, no `user`/`safety_identifier`/file), `test_ac4_model_and_usage_come_back_as_received` (patch:1143-1148), `test_ac4_logs_and_alerts_hold_only_class_status_and_code` (patch:1232-1248, the exact four log lines and the absence of the county, a prompt phrase, the answer's message text and the key from every log and alert). The model-alert sequence is unchanged (`test_ac4_the_model_change_alert`, patch:1151-1167; `test_ac4_a_first_answer_with_no_model_alerts`, patch:1170-1173) and the classes are now exactly as the AC lists: lasting = 401, 403, 429 without retry advice, billing/quota/usage-limit and unknown statuses, each raising komy's alert once and then at most once in 6 hours (`test_ac4_lasting_answers_alert_once`, patch:1197-1206, `dedupe_key=f"{status}:{code}", dedupe_hours=6`); short = 429 with retry advice, 500, 502, 503, 504 and no answer (`test_ac4_short_answers`, patch:1209-1215); a content refusal is its own reason with no alert (`test_ac4_a_content_refusal_is_its_own_reason`, patch:1225-1229, now four cases); a 200 with no picture is its own non-alerting class (`test_ac4_a_200_with_no_picture_is_its_own_class_with_no_alert`, patch:1251-1258). The model alert names only the old and the new value, and "none" when the answer holds no `model` (patch:197-201, 225). An alert failure can no longer lose the answer (finding 1).
+
+**AC5 — met.** The stand-in still answers every request off production with the fixed made-up "test picture" and nothing leaves the process: `test_ac5_the_stand_in_answers_on_test_settings` (patch:1342-1350) blocks `socket.connect`/`connect_ex`/`create_connection`/`getaddrinfo` and asserts no attempt was made; `test_ac5_production_with_no_key_makes_no_request` (patch:1371-1378) asserts `picture_status.gate() == NO_KEY`, `NOT_SENT`, and that `_connect` was never called; `test_ac5_production_with_a_key_but_no_allowing_record_makes_no_request` (patch:1381-1388). The only service is still OpenAI's images endpoint: `test_ac5_the_only_picture_service_is_openais_images_endpoint` (patch:1391-1404) asserts the endpoint, `CALL_LIMIT_SECONDS == 150`, that building the connection opens nothing, that the only URL in `picture_*.py` is the endpoint, that `os.environ`/`getenv` appear nowhere, and that the only `settings.` reference in the connector is `PLANNER_PICTURE_CREDENTIAL`. New: the stand-in's mutators are now closed to anything but the test runner (`test_ac5_only_the_test_runner_can_change_the_stand_in`, patch:1363-1368).
+
+**AC6 — unverifiable-from-diff.** The patch still contains 8 `new file mode 100644` entries and no modification hunk (patch:1-2, 230-231, 401-402, 499-500, 716-717, 947-948, 995-996, 1405-1406): no existing file, test line, shared file, migration, wording entry, text check, list or instruction file is touched, in this pass or the last. No new dependency — the only added import is the project's own `from apps.planner import picture_provider` (patch:417); everything else is standard library, Django, pytest or the project's modules (patch:23-36, 251-252, 413-417, 1008-1025, 1419-1429). The full-suite run itself is the implementer's own (6 523 passed / 6 skipped / 0 failed, patch:712-715) and the "skips as at Base-sha" reconciliation and the CI run at the task head are the tester's.
+
+**ADR-020 (3) — met.** 150-second limit unchanged (`CALL_LIMIT_SECONDS = 150.0` patch:43; the connection timeout patch:116; `thread.join(CALL_LIMIT_SECONDS)` patch:143) and no automatic retry (one `_post` per `send()`; the tests assert one post for a short answer and two for two sends, patch:1203, 1214).
+
+## New findings
+
+13. **[low]** `apps/planner/picture_client.py:213-229` (patch:213-229) — the "send the alert outside the lock" fix leaves one narrow interleaving in which the recorded model value can go stale. The recorded value is read as the **newest** `ALERT_MODEL` row by `at` (patch:216-217), and `apps/core/alerts.py:25` creates that row at the *start* of `alerts.send`. The claim (`_sending = new`, patch:220) is taken under the lock just before the send (patch:225). If a thread is preempted in the window between the claim and entering `alerts.send`, a second thread can claim a different value and create its row first; the preempted thread then creates its row **after** it, so the newest row no longer names the current model. I traced it: with values B then C, the rows land C then B, the next answer naming C reads `old = "B"`, and a **duplicate "B to C" alert** is raised, and a later change to D is alerted as "B to D" rather than "C to D". **No change is ever missed** — every distinct value still raises an alert — and the consequences are a duplicate komy alert and a stale "old" value in the message; no picture, request or key is affected, and AC4's single-threaded sequence is unaffected. Pass 1 could not produce this (the lock was held across the send) but paid for it by serialising picture completions behind an SMTP round trip, which is what the lead's ruling asked to remove. *Fix (optional, low cost):* hold the claim until the row exists — create the row before the send and read the recorded value from the claim rather than from "the newest row" — or record the value in the alert message text and read it back from there, so the row order cannot matter. **Not a blocker:** it needs the model behind the alias to change between two in-flight calls, and the worst outcome is a duplicate alert.
+
+## Findings for docs
+
+- [docs/evidence/TASK-050-evidence.md] The answer-class table now matches the code (a 200 with no readable picture is "no picture (counted not made)", a content refusal is tested before the money words) — no further change needed.
+- [docs/evidence/TASK-050-evidence.md] The recorded-request hash table is correct as it stands; the pass-1 reviewer's `…b10b2bc…` reading was a transcription error in the review, not in the file.
+- [docs/evidence/TASK-050-evidence.md] Record that the day-old house rule yields 4 houses for 1 200 layers and 16 for 4 800 with the made-up tables, against the 1 and 2 SPIKE-012 measured; komy answered "Go on, check later" and a big-flock picture is among those komy checks at sitting B.
+
+## Not checked / routed
+
+- Finding 10 (the unverifiable list) — tester.
+- The implementer's own suite run and the CI run at the task head, and the byte-identity against Base-sha of the shared files, the text check, the reviewed lists, the instruction texts and the Claude request builder — tester and the lead's diff. From the patch alone: 8 new files, no existing file changed, in either pass.
+- `apps/core/alerts.py` and `apps/core/models.py` are outside this task's scope and are not changed by the patch; finding 1 was fixed in the caller, as the lead recorded.
+- Finding 13 is offered as a low, optional hardening of the model alert's recorded value; it does not block the merge.
+
+VERDICT: PASS

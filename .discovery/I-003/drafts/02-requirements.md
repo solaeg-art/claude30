@@ -18,8 +18,9 @@
 > Q-044 to Q-053 as SRC-014, and komy's answer to Q-054 (signing time limit,
 > E17) as SRC-015, and komy's answers to Q-056 to Q-061, with Q-051 and the
 > R-01 to R-14 table, as SRC-016, and komy's answers to Q-062 and Q-063
-> (readings R-21 to R-24 confirmed as worded) as SRC-017 (see
-> `01-stakeholders.md`).
+> (readings R-21 to R-24 confirmed as worded) as SRC-017, and komy's answer
+> to Q-064 (a landlord listing their own home also gets a strike in E6 and E7,
+> changing R-21) as SRC-018 (see `01-stakeholders.md`).
 > Rework pass for review requirements-002 (F-013 to F-019): komy's answers to
 > Q-056 to Q-060 are applied (SRC-016). Readings this round could not avoid
 > were R-21 to R-24; komy confirmed them as worded in Q-062 and Q-063 (SRC-017).
@@ -198,7 +199,8 @@ Renter side:
     or whose mismatch is confirmed, gets a strike, and so does the agent or
     caretaker who listed the home; when an agent or caretaker fails a duty
     they carry for the landlord, both they and the landlord get a strike
-    (Q-059); strikes expire after 12 months; 3 strikes
+    (Q-059); a landlord who lists their own home gets a strike for the same
+    failures, E6 and E7 (Q-064); strikes expire after 12 months; 3 strikes
     and the person is removed; forged documents mean removal at once
     (FR-031, Q-039, Q-042, Q-052).
 13. The renter takes move-in photos and keeps them in the app (FR-023). The
@@ -282,8 +284,8 @@ renter (Q-020, Q-042, Q-045).
 | E3 | Renter refuses the same contract terms that were shown before paying | counts as change of mind: landlord, at once | Q-041, Q-044 (h) | none |
 | E4 | Landlord changes the contract terms after the renter paid, and the renter does not accept | renter refunded | Q-039, Q-041 | none |
 | E5 | Lister confirmed a viewing time in the app and the renter did not check in within 30 minutes of it | landlord, when the missed viewing is recorded; no refund | Q-039, Q-057, Q-062 (R-22) | none; this also applies when the lister did not check in either (R-22, confirmed Q-062) |
-| E6 | Lister did not confirm a requested viewing time within 12 hours of the request and the renter cancels, or the lister never confirmed any time before the hold ended | renter gets a full refund (the renter may instead ask for another time, and the hold goes on); when an agent or caretaker listed the home, R-21 gives them and the landlord a strike (Q-059, confirmed Q-062) | Q-039, Q-044 (e), Q-051 (R-10), Q-059, Q-062 (R-21) | none |
-| E7 | Renter checked in within 30 minutes of the confirmed time and the lister did not tap "I'm here" within those 30 minutes (lister absent) | renter refunded; when an agent or caretaker listed the home, R-21 gives them and the landlord a strike (Q-059, confirmed Q-062) | Q-039, Q-057, Q-059, Q-062 (R-21) | none |
+| E6 | Lister did not confirm a requested viewing time within 12 hours of the request and the renter cancels, or the lister never confirmed any time before the hold ended | renter gets a full refund (the renter may instead ask for another time, and the hold goes on); when an agent or caretaker listed the home, R-21 gives them and the landlord a strike (Q-059, confirmed Q-062); when the landlord listed it, the landlord gets a strike (Q-064) | Q-039, Q-044 (e), Q-051 (R-10), Q-059, Q-062 (R-21), Q-064 | none |
+| E7 | Renter checked in within 30 minutes of the confirmed time and the lister did not tap "I'm here" within those 30 minutes (lister absent) | renter refunded; when an agent or caretaker listed the home, R-21 gives them and the landlord a strike (Q-059, confirmed Q-062); when the landlord listed it, the landlord gets a strike (Q-064) | Q-039, Q-057, Q-059, Q-062 (R-21), Q-064 | none |
 | E8 | Renter confirmed a match and the landlord then refuses to rent | renter gets a full refund; landlord gets a strike | Q-039 | none |
 | E9 | Landlord rents the home to someone else during the hold, including the signing days after a match (Q-056); no other renter can reserve it in the app meanwhile | renter refunded | Q-020, Q-056 | none |
 | E10 | Mismatch confirmed by the support team | renter refunded; landlord gets a strike, and so does the agent or caretaker who listed the home | Q-020, Q-042, Q-052 | none |
@@ -330,7 +332,7 @@ worded below (SRC-017).
 
 | Id | Rule as confirmed (Q-062, Q-063) | Used in | Recorded words |
 | --- | --- | --- | --- |
-| R-21 | "If the agent fails" means an agent or caretaker who listed the home caused E6 (no confirmation within 12 hours, renter cancels, or no time ever confirmed) or E7 (absent at the confirmed viewing); each such end adds one strike to them and one to the landlord. A landlord who lists their own home gets no strike in E6 or E7, as before | FR-031, E6, E7 | Q-059 "If the agent fails, both the agent and the landlord get a strike" |
+| R-21 | "If the agent fails" means an agent or caretaker who listed the home caused E6 (no confirmation within 12 hours, renter cancels, or no time ever confirmed) or E7 (absent at the confirmed viewing); each such end adds one strike to them and one to the landlord. Changed by Q-064 (SRC-018): a landlord who lists their own home and causes E6 or E7 gets one strike, the same as an agent (this replaces "gets no strike in E6 or E7, as before") | FR-031, E6, E7 | Q-059 "If the agent fails, both the agent and the landlord get a strike"; Q-064 "No, give a strike" |
 | R-22 | When neither renter nor lister checks in within 30 minutes of a confirmed viewing time, the hold ends in E5 (fee to the landlord) | FR-029, E5 | Q-039 "the renter did not come = no refund"; Q-057 does not cover this case (SRC-016) |
 | R-23 | The 5 years for the scrambled ID-number marker count from the date the person is removed | FR-025, FR-031 | Q-058 "kept for 5 years, lawyer to confirm the period" |
 | R-24 | A rented home's listing, not only its tour, is kept one year from the rented date | FR-025, BR-014 | R-04 names "tour and move-in photos"; Q-024 "keep one year mentioned if rented" |
@@ -1075,15 +1077,15 @@ Owning-gate: 2
 Links: BR-006, BR-002
 Verification: VER-045
 Applies-to: Kenya and Qatar
-Statement: A landlord gets a strike when a mismatch on their home is confirmed, when they refuse to rent after the renter confirmed a match, or when they have not signed the contract 5 days after the match while the renter has (E17), also when an agent or caretaker listed the home; the agent or caretaker who listed the home also gets their own strike for a confirmed mismatch on it; when the agent or caretaker who listed the home fails the duties they carry for the landlord (confirming viewing times, attending, answering questions, attaching the contract), both they and the landlord get a strike (Q-059; reading R-21: such a failure is an E6 or E7 they caused); strikes expire after 12 months; at 3 strikes the person is removed: their approval is withdrawn, the badge removed and their listings stop being shown; a renter holding one of a removed landlord's homes gets a full refund (E15). Forged documents mean removal at once, without strikes, decided by the registration approver and checked by the backup person. A removed person cannot sign up again with the same ID: a sign-up whose ID number matches the scrambled marker kept for 5 years after removal (FR-025, Q-058) is refused.
-Source: SRC-013 (Q-039, Q-042), SRC-014 (Q-044, Q-051, Q-052), SRC-015 (Q-054), SRC-016 (Q-058, Q-059), SRC-017 (Q-062, Q-063)
+Statement: A landlord gets a strike when a mismatch on their home is confirmed, when they refuse to rent after the renter confirmed a match, or when they have not signed the contract 5 days after the match while the renter has (E17), also when an agent or caretaker listed the home; the agent or caretaker who listed the home also gets their own strike for a confirmed mismatch on it; when the agent or caretaker who listed the home fails the duties they carry for the landlord (confirming viewing times, attending, answering questions, attaching the contract), both they and the landlord get a strike (Q-059; reading R-21: such a failure is an E6 or E7 they caused); a landlord who listed their own home and causes E6 or E7 gets a strike (R-21 as changed by Q-064); strikes expire after 12 months; at 3 strikes the person is removed: their approval is withdrawn, the badge removed and their listings stop being shown; a renter holding one of a removed landlord's homes gets a full refund (E15). Forged documents mean removal at once, without strikes, decided by the registration approver and checked by the backup person. A removed person cannot sign up again with the same ID: a sign-up whose ID number matches the scrambled marker kept for 5 years after removal (FR-025, Q-058) is refused.
+Source: SRC-013 (Q-039, Q-042), SRC-014 (Q-044, Q-051, Q-052), SRC-015 (Q-054), SRC-016 (Q-058, Q-059), SRC-017 (Q-062, Q-063), SRC-018 (Q-064)
 Rationale: Gives RISK-002 (fake listings) a step that stops a bad landlord or go-between, not only one listing, and a fast stop for forgery (review finding F-009).
 Owner: product-owner
 Priority: must
 Consequence-of-omission: A landlord or go-between proven to mislead renters, or caught forging documents, could keep listing or sign up again.
 Example: Given a landlord with 2 strikes from the last 12 months, when the support team confirms a mismatch on another of their homes, then the landlord has 3 strikes and is removed, their listings stop being shown, and a renter holding one of their homes is refunded in full; given a landlord whose only strike is 13 months old, then it no longer counts.
-Acceptance-oracle: (1) Each confirmed mismatch, each refusal to rent after a match, and each E17 where only the landlord did not sign adds one strike to the landlord, with date and reason recorded; an E17 where neither signed adds none. (2) On a home an agent or caretaker listed, each confirmed mismatch also adds one strike to that agent or caretaker, and each E6 or E7 they caused (reading R-21) adds one strike to them and one to the landlord. (3) A strike older than 12 months no longer counts. (4) At 3 counting strikes the person is removed: approval withdrawn, badge removed, listings no longer shown. (5) Every hold on a removed landlord's home ends in E15 with a full refund. (6) A forgery removal is recorded with the approver's decision and the backup person's check. (7) Sign-up with the ID number of a person removed in the last 5 years is refused.
-Assumptions: Reading R-18: an agent's or caretaker's own strikes follow the same 3-strike rule; komy to confirm (Q-055). R-21 (which agent failures give strikes) is confirmed by komy in Q-062, and R-23 (5 years count from removal) in Q-063 (SRC-017). Whether E15 also applies when the agent or caretaker of a home on hold is removed is asked in Q-055.
+Acceptance-oracle: (1) Each confirmed mismatch, each refusal to rent after a match, and each E17 where only the landlord did not sign adds one strike to the landlord, with date and reason recorded; an E17 where neither signed adds none. (2) On a home an agent or caretaker listed, each confirmed mismatch also adds one strike to that agent or caretaker, and each E6 or E7 they caused (reading R-21) adds one strike to them and one to the landlord; on a home the landlord listed, each E6 or E7 adds one strike to the landlord (Q-064). (3) A strike older than 12 months no longer counts. (4) At 3 counting strikes the person is removed: approval withdrawn, badge removed, listings no longer shown. (5) Every hold on a removed landlord's home ends in E15 with a full refund. (6) A forgery removal is recorded with the approver's decision and the backup person's check. (7) Sign-up with the ID number of a person removed in the last 5 years is refused.
+Assumptions: Reading R-18: an agent's or caretaker's own strikes follow the same 3-strike rule; komy to confirm (Q-055). R-21 (which agent failures give strikes) is confirmed by komy in Q-062 and changed in Q-064 (SRC-018) so a landlord who lists their own home also gets a strike in E6 and E7, and R-23 (5 years count from removal) in Q-063 (SRC-017). Whether E15 also applies when the agent or caretaker of a home on hold is removed is asked in Q-055.
 Dependencies: FR-022, FR-021, FR-002, FR-024, FR-025, FR-029
 Open-questions: Q-055
 
@@ -1821,7 +1823,7 @@ Evidence-owner: tester (building team)
 
 ## VER-045 - Strikes counted, expired and acted on
 Owning-gate: 2
-Method: automated test with a controlled clock adding strikes through a confirmed mismatch, a refusal after match and a landlord who has not signed 5 days after a match (E17; none when neither signed), checking the date and reason are recorded, that an agent or caretaker who listed the home also gets a strike for a confirmed mismatch, that an E6 or E7 they caused gives one strike to them and one to the landlord, that a strike older than 12 months stops counting, that the third counting strike removes the person and refunds any hold on a removed landlord's home, that a forgery removal records the approver's decision and the backup's check, and that sign-up with a removed person's ID number is refused through the scrambled marker within 5 years of removal
+Method: automated test with a controlled clock adding strikes through a confirmed mismatch, a refusal after match and a landlord who has not signed 5 days after a match (E17; none when neither signed), checking the date and reason are recorded, that an agent or caretaker who listed the home also gets a strike for a confirmed mismatch, that an E6 or E7 they caused gives one strike to them and one to the landlord, that an E6 or E7 on a home the landlord listed gives the landlord one strike, that a strike older than 12 months stops counting, that the third counting strike removes the person and refunds any hold on a removed landlord's home, that a forgery removal records the approver's decision and the backup's check, and that sign-up with a removed person's ID number is refused through the scrambled marker within 5 years of removal
 Environment: test copy with made-up data
 Evidence-owner: tester (building team)
 

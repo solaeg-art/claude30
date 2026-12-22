@@ -10,12 +10,12 @@
 Initiative: I-003
 Title: Rental home app with checked video tours (Kenya first, Qatar later)
 Created: 2026-12-18T08:27:53Z
-Status: requirements-rework
-Current-owner: business-analyst
+Status: requirements-review
+Current-owner: independent-challenger
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: requirements-002 CHANGES_REQUESTED: F-001..F-012 closed fixed, new F-013 (high), F-014 F-015 F-016 F-017 (medium), F-018 F-019 (low) → next: business-analyst
+Latest-handoff: Rework of requirements-002 F-013..F-019 done with owner answers Q-056..Q-064, owner chose a third pass (Q-061), requirements v005 frozen sha256:337c0557110cb1b4b6d7a9c505929176527b6a207ad04fa418f3c9c997d4ff6a → next: independent-challenger
 
 ## Profile
 Profile: sensitive
@@ -63,7 +63,8 @@ Current-handoff: none
 | requirements/v001 | requirements | v001 | sha256:b2fd5d1c34581f7f473e20c8551ec15cb3559b351b5409e47bb8e7416395a875 | withdrawn |
 | requirements/v002 | requirements | v002 | sha256:54c704137b07ca45bc063a7f812df2e8cd36f0e0c9574022e7ddc6c265bff8ab | withdrawn |
 | requirements/v003 | requirements | v003 | sha256:a793947403232209292e5f9eaa928f9bafe0922700c44eade9b7a826aabbd03b | withdrawn |
-| requirements/v004 | requirements | v004 | sha256:8d9dbd19efb7d76e39f08fbc399c1f260a8d915bd4e10c037c94ea495a4360cb | candidate |
+| requirements/v004 | requirements | v004 | sha256:8d9dbd19efb7d76e39f08fbc399c1f260a8d915bd4e10c037c94ea495a4360cb | withdrawn |
+| requirements/v005 | requirements | v005 | sha256:337c0557110cb1b4b6d7a9c505929176527b6a207ad04fa418f3c9c997d4ff6a | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -168,3 +169,4 @@ Coverage: not computed
 | 2026-12-21T20:13:57Z | requirements-review | requirements-rework | business-analyst | requirements-001 CHANGES_REQUESTED: F-001 F-002 F-003 (high), F-004 F-005 F-006 F-007 F-008 F-009 F-010 (medium), F-011 F-012 (low) |
 | 2026-12-22T07:14:30Z | requirements-rework | requirements-review | independent-challenger | Rework of requirements-001 F-001..F-012 done with owner answers Q-033..Q-054, requirements v003 frozen sha256:a793947403232209292e5f9eaa928f9bafe0922700c44eade9b7a826aabbd03b |
 | 2026-12-22T07:16:53Z | requirements-review | requirements-rework | business-analyst | requirements-002 CHANGES_REQUESTED: F-001..F-012 closed fixed, new F-013 (high), F-014 F-015 F-016 F-017 (medium), F-018 F-019 (low) |
+| 2026-12-22T23:23:33Z | requirements-rework | requirements-review | independent-challenger | Rework of requirements-002 F-013..F-019 done with owner answers Q-056..Q-064, owner chose a third pass (Q-061), requirements v005 frozen sha256:337c0557110cb1b4b6d7a9c505929176527b6a207ad04fa418f3c9c997d4ff6a |

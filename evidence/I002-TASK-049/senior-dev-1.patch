@@ -1,0 +1,2376 @@
+diff --git a/apps/planner/apps.py b/apps/planner/apps.py
+index 3410901..fbdc96a 100644
+--- a/apps/planner/apps.py
++++ b/apps/planner/apps.py
+@@ -101,6 +101,12 @@ class PlannerConfig(AppConfig):
+ 
+         picture_status.startup_check()
+ 
++        # TASK-049: money settings in which 3 picture holds exceed the
++        # per-plan limit stop the copy from starting.
++        from apps.planner import picture_money
++
++        picture_money.startup_check()
++
+         # Migration commands (and only they) see the plan model, so the
+         # check "models match migrations" covers it (T-026).
+         if command_name(sys.argv) in MIGRATION_COMMANDS:
+diff --git a/apps/planner/backoffice.py b/apps/planner/backoffice.py
+index 896db62..3d0f872 100644
+--- a/apps/planner/backoffice.py
++++ b/apps/planner/backoffice.py
+@@ -13,9 +13,11 @@ in TASK-023). It sits behind the existing komy check (sign-in, then the
+ authenticator step) and stays available when the planner switch is off
+ (ADR-014).
+ """
++from decimal import ROUND_DOWN, Decimal
++
+ from apps.core import clock
+-from apps.planner import claude_money, picture_status, wording
+-from apps.planner.models import ClaudeEvent, InvalidInputCount, OutcomeCount, Step2Count, TableErrorCount
++from apps.planner import claude_money, picture_money, picture_status, wording
++from apps.planner.models import ClaudeDay, ClaudeEvent, InvalidInputCount, OutcomeCount, Step2Count, TableErrorCount
+ from apps.web import backoffice as bo
+ from apps.web.decorators import komy_required
+ 
+@@ -116,6 +118,56 @@ def _money_lines():
+     return sections
+ 
+ 
++def _pot_lines():
++    """The picture pot on komy's page (TASK-049, ADR-019 (8)): the budget,
++    recorded cost, open set-asides by their three kinds, the next release,
++    late confirmations by outcome, the days either pot paused new plans and
++    the budget passes, with the low-room, pause-day and rate warnings. Text
++    only: no reference or plan."""
++    now = clock.now()
++    claude = claude_money.report(now)
++    info = picture_money.report(now, claude["window_first_day"])
++    days = claude_money.WINDOW_DAYS
++    total = lambda amounts: _kes(sum(amounts, Decimal(0)))  # noqa: E731
++    lines = [f"Picture budget this month: {_kes(info['budget_kes'])}. "
++             f"Picture cost recorded: {_kes(info['recorded_kes'])}. "
++             f"Picture set-asides open: {_kes(info['open_kes'])}. Free picture room: {_kes(info['free_kes'])}.",
++             f"Picture hold {_kes(picture_money.hold_kes())} a picture; "
++             f"{_kes(picture_money.limit_kes())} set aside for each new plan.",
++             f"Picture set-asides awaiting a Confirm: {len(info['unconfirmed'])}, "
++             f"{total(kes for _, kes in info['unconfirmed'])}."]
++    lines += [f"  {_kes(kes)}, release time {_when(at)}" for at, kes in info["unconfirmed"]]
++    lines += [f"Picture set-asides confirmed, step 2 not yet shown: {len(info['kept'])}, {total(info['kept'])}.",
++              f"Picture set-asides of confirmed plans with pictures missing: {len(info['missing'])}, "
++              f"{total(info['missing'])}.",
++              "Picture pot next release time: "
++              + (_when(info["next_release"]) if info["next_release"] else "none waiting") + ".",
++              f"Late picture confirmations this month: {info['late_pictures']} given pictures, "
++              f"{info['late_no_room']} with no room, {claude['late_turned_away']} turned away for Claude."]
++    paused = {day.day for day in ClaudeDay.objects.filter(day__gte=claude["window_first_day"])
++              if day.paused_by_set_asides or day.paused_by_cost} | info["paused_days"]
++    lines.append(f"Days in the last {days} on which either pot paused new plans: {len(paused)}.")
++    lines += [f"Picture budget passed by {_kes(kes)} on {_when(at)}." for at, kes in info["passes"]]
++    if info["free_kes"] < picture_money.LOW_ROOM_KES:
++        lines.append(f"Picture pot warning: free room is under {_kes(picture_money.LOW_ROOM_KES)}.")
++    if len(paused) >= claude_money.PAUSE_WARNING_DAYS:
++        lines.append(f"Picture pot warning: either pot paused new plans on {len(paused)} "
++                     f"of the last {days} days.")
++    if picture_money.hold_below_cost(claude["rate"]):
++        lines.append(f"Picture hold warning: at the rate now the hold of {_kes(picture_money.hold_kes())} "
++                     f"is below its dollar figure of USD {picture_money.hold_usd()}. "
++                     "Please confirm the hold and the per-plan limit again.")
++    return ["\n".join(lines)]
++
++
++def _rate_label():
++    """The rate field's label, with the rate above which the picture hold is
++    below its dollar figure, so komy reads it before saving."""
++    above = picture_money.rate_above_which_hold_is_low().quantize(Decimal("0.01"), rounding=ROUND_DOWN)
++    return (f"KES for one US dollar (above {claude_money._num(above)}, the picture hold of "
++            f"{_kes(picture_money.hold_kes())} is below its dollar figure)")
++
++
+ def _picture_lines():
+     """The picture company's record on komy's page (TASK-048, ADR-021 (8)):
+     the record's own fingerprint, the launch time held (earliest in any
+@@ -140,11 +192,11 @@ def counts(request):
+     months = monthly(days)
+     month_rows = [[month] + [months[month][f] for f in FIELDS] for month in sorted(months, reverse=True)]
+     day_rows = [[day.isoformat()] + [days[day][f] for f in FIELDS] for day in sorted(days, reverse=True)]
+-    return bo.page(request, wording.text("komy_title", "en"), text=_rate_lines() + _money_lines() + _picture_lines(), tables=[
++    return bo.page(request, wording.text("komy_title", "en"), text=_rate_lines() + _money_lines() + _pot_lines() + _picture_lines(), tables=[
+         bo.table("Each month (East Africa Time)", ["Month"] + HEADERS, month_rows),
+         bo.table("Each day (East Africa Time)", ["Day"] + HEADERS, day_rows),
+     ], forms=[
+         # An empty action posts back to this page; the page's own address is
+         # not repeated here.
+-        bo.form("", "Set the exchange rate", [bo.field("rate", "KES for one US dollar", kind="text")]),
++        bo.form("", "Set the exchange rate", [bo.field("rate", _rate_label(), kind="text")]),
+     ])
+diff --git a/apps/planner/claude_money.py b/apps/planner/claude_money.py
+index b194c56..f6c710b 100644
+--- a/apps/planner/claude_money.py
++++ b/apps/planner/claude_money.py
+@@ -38,6 +38,10 @@ late paths) and the monthly summary (`monthly_summary`).
+ TASK-040 adds the restore (design "Rollback" steps (2) and (3), Claude pot
+ only): `reconcile` rebuilds the set-asides from what each plan row holds, and
+ `record_restore_correction` enters komy's "restore correction" cost.
++
++TASK-049 adds the picture pot (`picture_money`), which shares this module's
++month lock: its set-aside is written, kept and released in the same
++transactions as the Claude one, under the same reference.
+ """
+ import datetime as dt
+ import hashlib
+@@ -49,7 +53,7 @@ from django.db import transaction
+ from django.db.models import F, Q, Sum
+ 
+ from apps.core import alerts, audit, clock
+-from apps.planner import client
++from apps.planner import client, picture_money, picture_status
+ from apps.planner.models import (
+     ClaudeCost, ClaudeDay, ClaudeDrawLink, ClaudeEntry, ClaudeEvent, ClaudeMonth, ClaudeRate,
+     ClaudeSettings,
+@@ -64,6 +68,7 @@ PAUSED = "paused"        # the next start would not fit: the shared pause messag
+ NO_RATE = "no_rate"      # komy has not set a rate: the busy message
+ SETTINGS_CHANGED = "settings_changed"  # the running money settings differ from the recorded ones
+ LATE = "late"            # a Confirm with no room for step 2 (the late-confirmer message)
++PICTURES_FULL = "pictures_full"  # inside `admit` only: given out as PAUSED
+ 
+ # The money settings (made-up design figures on test copies; the cap is
+ # BR-006's). A copy may override them in its settings for tests.
+@@ -155,11 +160,18 @@ def fast_verdict():
+     settings_ok = row is None or row.fingerprint == fingerprint()
+     month = ClaudeMonth.objects.filter(month=this_month(now)).first()
+     recorded = Decimal(0) if month is None else month.recorded_kes
++    settings_ok = settings_ok and picture_money.settings_match()
+     verdict = _decide(recorded, _open_usd(now), rate, settings_ok)
+     if verdict == SETTINGS_CHANGED:
+         settings_alert()
+     elif verdict == PAUSED:
+         note_pause(recorded, rate, now)
++    elif (verdict == OK and not picture_money.has_room(now)
++          # the gate is asked only when the pot is full: once per new step 1
++          # otherwise, in the locked step (TASK-048)
++          and picture_money.gate_open(picture_status.gate())):
++        picture_money.note_pause(now)
++        verdict = PAUSED
+     return verdict
+ 
+ 
+@@ -231,13 +243,20 @@ class Admission:
+     set-aside, `kept_at` the time it was kept and `created` whether this
+     press made the set-aside."""
+ 
+-    def __init__(self, hold, set_aside, at, kept_at=None, created=False, drew=Decimal(0)):
++    def __init__(self, hold, set_aside, at, kept_at=None, created=False, drew=Decimal(0),
++                 picture_gate=None, late_pictures=None):
+         self.hold = hold
+         self.set_aside = set_aside
+         self.at = at
+         self.kept_at = kept_at
+         self.created = created
+         self.drew = drew        # what the set-aside itself gave to the draw (dollars)
++        self.picture_gate = picture_gate        # the gate's answer at a new step 1
++        self.late_pictures = late_pictures      # a Confirm's late picture check, if one was made
++
++    @property
++    def marks_no_pictures(self):
++        return self.late_pictures in (picture_money.NO_ROOM, picture_money.GATE_CLOSED)
+ 
+ 
+ def _event(entry_ref, kind, now, release_at=None):
+@@ -249,7 +268,9 @@ def _event(entry_ref, kind, now, release_at=None):
+ 
+ def _release_due(now, kind):
+     """Release every open set-aside whose release time has passed and note
+-    how late each one was. Call inside the month lock."""
++    how late each one was; the picture ones go with them. Returns the number
++    of Claude ones. Call inside the month lock."""
++    picture_money.release_due(now)
+     due = list(ClaudeEntry.objects.select_for_update().filter(
+         kind=ClaudeEntry.SET_ASIDE, state=ClaudeEntry.OPEN, release_at__lte=now))
+     if not due:
+@@ -275,9 +296,10 @@ def settings_alert():
+     gets one alert a day. The text holds no count and no plan data, and a
+     failure to send never changes the farmer's answer (the busy message)."""
+     try:
++        pot = "Claude" if picture_money.settings_match() else "picture"
+         return alerts.send(
+             "planner_settings_changed",
+-            "A running copy of the planner has Claude money settings that differ from the "
++            f"A running copy of the planner has {pot} money settings that differ from the "
+             "recorded ones, so it starts nothing new. Run the re-sizing step, or restart "
+             "that copy with the recorded settings.",
+             dedupe_key="planner-settings-changed", dedupe_hours=24)
+@@ -288,21 +310,27 @@ def settings_alert():
+ def admit():
+     """The locked step for a new step 1 (see `_admit`); a settings mismatch
+     also alerts komy, after the locked step has ended."""
+-    verdict, admission = _admit()
++    gate = picture_status.gate()
++    verdict, admission = _admit(gate)
+     if verdict == SETTINGS_CHANGED:
+         settings_alert()
+     elif verdict == PAUSED:
+         note_pause(_month_recorded(), current_rate(), clock.now())
++    elif verdict == PICTURES_FULL:
++        picture_money.note_pause(clock.now())
++        verdict = PAUSED
+     return verdict, admission
+ 
+ 
+-def _admit():
++def _admit(gate):
+     """The locked step for a new step 1 (ADR-007 (1)): in one transaction on
+     the current month row, (0) release every open set-aside whose release
+     time has passed, (1) check the money-settings fingerprint, (4) check
+     that recorded cost plus open amounts plus the new hold and set-aside fit
+-    the cap, then write the two entries. Returns (verdict, Admission); the
+-    Admission is None unless the verdict is OK."""
++    the cap, then write the two entries. When the picture gate is open the
++    picture pot is checked too and its set-aside written with them (TASK-049).
++    Returns (verdict, Admission); the Admission is None unless the verdict is
++    OK."""
+     now = clock.now()
+     with transaction.atomic(using="default"):
+         month = _lock_month(now)
+@@ -311,18 +339,26 @@ def _admit():
+         recorded = ClaudeSettings.objects.filter(id=1).first()
+         if recorded is None and rate is not None:
+             recorded = ClaudeSettings.objects.create(fingerprint=fingerprint(), recorded_at=now)
+-        settings_ok = recorded is None or recorded.fingerprint == fingerprint()
++        if rate is not None:
++            picture_money.record_settings(now)
++        settings_ok = ((recorded is None or recorded.fingerprint == fingerprint())
++                       and picture_money.settings_match())
+         verdict = _decide(month.recorded_kes, _open_usd(now, include_due=True), rate, settings_ok)
+         # (`include_due` only matters before `_release_due`: it has just closed
+         # every set-aside due at `now`, and a closed entry is never counted.)
+         if verdict != OK:
+             return verdict, None
++        pictures = picture_money.gate_open(gate)
++        if pictures and not picture_money.has_room(now):
++            return PICTURES_FULL, None
+         hold = ClaudeEntry.objects.create(
+             kind=ClaudeEntry.HOLD, usd=step1_most_usd(), created_at=now)
+         aside = ClaudeEntry.objects.create(
+             kind=ClaudeEntry.SET_ASIDE, usd=step2_most_usd(), created_at=now,
+             release_at=now + RELEASE_AFTER)
+-    return OK, Admission(hold.ref, aside.ref, now)
++        if pictures:
++            picture_money.set_aside(aside.ref, now, release_at=aside.release_at)
++    return OK, Admission(hold.ref, aside.ref, now, picture_gate=gate)
+ 
+ 
+ def _record_cost(month, hold, usd, now):
+@@ -363,6 +399,7 @@ def settle(admission, usd=None, keep=True):
+             ClaudeEntry.objects.filter(
+                 ref=admission.set_aside, state=ClaudeEntry.OPEN,
+             ).update(state=ClaudeEntry.RELEASED, closed_at=now)
++            picture_money.release_locked([admission.set_aside], now)
+     return True
+ 
+ 
+@@ -380,6 +417,7 @@ def keep_hold_open(admission, keep=False):
+         _lock_month(now)
+         ClaudeEntry.objects.filter(ref=admission.set_aside, state=ClaudeEntry.OPEN).update(
+             state=ClaudeEntry.RELEASED, closed_at=now)
++        picture_money.release_locked([admission.set_aside], now)
+ 
+ 
+ def _kept_time(entry_ref):
+@@ -387,10 +425,13 @@ def _kept_time(entry_ref):
+     return None if row is None else row.at
+ 
+ 
+-def confirm_admit(set_aside_ref):
++def confirm_admit(set_aside_ref, no_pictures=False):
+     """The locked step for a Confirm (see `_confirm_admit`); a settings
+     mismatch also alerts komy, after the locked step has ended."""
+-    verdict, admission = _confirm_admit(set_aside_ref)
++    gate = None if no_pictures else picture_status.gate()
++    verdict, admission = _confirm_admit(set_aside_ref, gate, no_pictures)
++    if verdict == OK:
++        picture_money.note_late(admission.late_pictures)
+     if verdict == SETTINGS_CHANGED:
+         settings_alert()
+     elif verdict == LATE:
+@@ -400,7 +441,7 @@ def confirm_admit(set_aside_ref):
+     return verdict, admission
+ 
+ 
+-def _confirm_admit(set_aside_ref):
++def _confirm_admit(set_aside_ref, gate, no_pictures):
+     """The locked step for a Confirm (ADR-007 (2), (3), design "The 7-day
+     release"): in one transaction on the current month row, (0) release
+     every due set-aside, (1) check the settings, then decide:
+@@ -411,8 +452,10 @@ def _confirm_admit(set_aside_ref):
+     The attempt draws the step 2 most-cost from the set-aside plus free
+     room: any shortfall must fit the cap (recorded plus open plus the
+     shortfall), or nothing is written and the verdict is LATE. A Confirm is
+-    never turned away for a pause of new plans. Returns (verdict, Admission);
+-    the Admission is None unless the verdict is OK."""
++    never turned away for a pause of new plans. A Confirm let through then
++    keeps the picture set-aside or makes the one picture check
++    (`picture_money.confirm`). Returns (verdict, Admission); the Admission is
++    None unless the verdict is OK."""
+     now = clock.now()
+     with transaction.atomic(using="default"):
+         month = _lock_month(now)
+@@ -423,7 +466,9 @@ def _confirm_admit(set_aside_ref):
+             recorded = ClaudeSettings.objects.create(fingerprint=fingerprint(), recorded_at=now)
+         if rate is None:
+             return NO_RATE, None
+-        if recorded is not None and recorded.fingerprint != fingerprint():
++        picture_money.record_settings(now)
++        if ((recorded is not None and recorded.fingerprint != fingerprint())
++                or not picture_money.settings_match()):
+             return SETTINGS_CHANGED, None
+         entry = None
+         if set_aside_ref is not None:
+@@ -455,7 +500,9 @@ def _confirm_admit(set_aside_ref):
+         drew = min(have, most)
+         entry.usd = have - drew
+         entry.save(update_fields=["usd", "release_at"])
+-    return OK, Admission(hold.ref, entry.ref, now, kept_at=kept_at, created=created, drew=drew)
++        late_pictures = picture_money.confirm(entry.ref, gate, no_pictures, now)
++    return OK, Admission(hold.ref, entry.ref, now, kept_at=kept_at, created=created, drew=drew,
++                         late_pictures=late_pictures)
+ 
+ 
+ def settle_step2(admission, usd=None, shown=False):
+@@ -472,6 +519,8 @@ def settle_step2(admission, usd=None, shown=False):
+         if hold is None:
+             return False
+         cost = _record_cost(month, hold, usd, now)
++        if shown:
++            picture_money.mark_shown([admission.set_aside], now)
+         aside = ClaudeEntry.objects.select_for_update().filter(
+             ref=admission.set_aside, state=ClaudeEntry.OPEN).first()
+         if aside is not None:
+@@ -535,17 +584,25 @@ def undo_confirm(admission):
+             aside.state = ClaudeEntry.RELEASED
+             aside.closed_at = now
+             aside.save(update_fields=["state", "closed_at"])
++        if admission.created:
++            picture_money.release_locked([admission.set_aside], now)
+ 
+ 
+-def release_refs(refs, kind=None):
++def release_refs(refs, kind=None, pictures=True):
+     """Release the open set-asides under these references at once (the
+-    plan was deleted); `kind` names the release fact to note."""
++    plan was deleted); `kind` names the release fact to note. The picture
++    set-asides go with them unless `pictures` is False. Returns how many
++    Claude ones."""
+     refs = [ref for ref in refs if ref is not None]
+     if not refs:
+         return 0
+     now = clock.now()
+     with transaction.atomic(using="default"):
+         _lock_month(now)
++        if pictures:
++            picture_money.release_locked(refs, now)
++        else:
++            picture_money.mark_shown(refs, now)
+         rows = list(ClaudeEntry.objects.select_for_update().filter(
+             ref__in=refs, kind=ClaudeEntry.SET_ASIDE, state=ClaudeEntry.OPEN))
+         if not rows:
+@@ -583,6 +640,7 @@ def set_rate(raw, actor=None):
+     with transaction.atomic(using="default"):
+         _lock_month()
+         ClaudeRate.objects.create(kes_per_usd=rate, set_at=clock.now())
++    picture_money.rate_warning_alert(rate)
+     audit.event(actor, "planner.claude_rate_set", rate=str(rate))
+     return rate
+ 
+@@ -671,7 +729,8 @@ def release_without_plan(has_plan):
+     `has_plan` answers, for a list of references, the set that a plan names;
+     it raises when the planner database is unreachable, and then nothing is
+     released for lack of a plan. Returns how many were released."""
+-    refs = open_set_aside_refs(clock.now() - NO_PLAN_AFTER)
++    before = clock.now() - NO_PLAN_AFTER
++    refs = list(set(open_set_aside_refs(before)) | set(picture_money.open_refs(before)))
+     if not refs:
+         return 0
+     named = has_plan(refs)
+@@ -685,13 +744,14 @@ def release_shown(shown_refs):
+     refs = open_set_aside_refs()
+     if not refs:
+         return 0
+-    return release_refs(list(shown_refs(refs)), ClaudeEvent.BY_SHOWN)
++    return release_refs(list(shown_refs(refs)), ClaudeEvent.BY_SHOWN, pictures=False)
+ 
+ 
+ def delete_released():
+     """Released entries are deleted by the first run that finds them closed
+     at least an hour earlier. Costs and release facts stay. Returns how many."""
+     cutoff = clock.now() - RELEASED_KEPT_FOR
++    picture_money.delete_released(cutoff)
+     return ClaudeEntry.objects.filter(state=ClaudeEntry.RELEASED, closed_at__lte=cutoff).delete()[0]
+ 
+ 
+@@ -705,7 +765,13 @@ def resize():
+     plus open plus the increase) or nothing changes and the step is refused,
+     the old settings staying in use. On success the new fingerprint is
+     recorded, so a process still on the old settings is refused at its next
+-    locked step. Returns (verdict, how many set-asides were re-sized)."""
++    locked step. Returns (verdict, how many set-asides were re-sized).
++
++    TASK-049: settings in which 3 picture holds exceed the per-plan limit are
++    refused. Changed picture settings are recorded here too; open picture
++    set-asides keep their amounts."""
++    if not picture_money.holds_fit():
++        return REFUSED, 0
+     now = clock.now()
+     with transaction.atomic(using="default"):
+         month = _lock_month(now)
+@@ -714,24 +780,30 @@ def resize():
+         if rate is None:
+             return NO_RATE, 0
+         recorded = ClaudeSettings.objects.filter(id=1).first()
+-        if recorded is not None and recorded.fingerprint == fingerprint():
++        claude_same = recorded is not None and recorded.fingerprint == fingerprint()
++        if claude_same and picture_money.settings_match():
++            picture_money.record_settings(now)
+             return UNCHANGED, 0
+-        most = step2_most_usd()
+-        untouched = list(ClaudeEntry.objects.select_for_update().filter(
+-            kind=ClaudeEntry.SET_ASIDE, state=ClaudeEntry.OPEN, release_at__isnull=False))
+-        increase = sum((max(Decimal(0), most - row.usd) for row in untouched), Decimal(0))
+-        if increase > 0 and month.recorded_kes + (
+-                _open_usd(now, include_due=True) + increase) * rate > cap_kes():
+-            return REFUSED, 0
+-        for row in untouched:
+-            row.usd = most
+-            row.save(update_fields=["usd"])
+-        if recorded is None:
+-            ClaudeSettings.objects.create(fingerprint=fingerprint(), recorded_at=now)
+-        else:
+-            recorded.fingerprint = fingerprint()
+-            recorded.recorded_at = now
+-            recorded.save(update_fields=["fingerprint", "recorded_at"])
++        untouched = []
++        if not claude_same:
++            most = step2_most_usd()
++            untouched = list(ClaudeEntry.objects.select_for_update().filter(
++                kind=ClaudeEntry.SET_ASIDE, state=ClaudeEntry.OPEN, release_at__isnull=False))
++            increase = sum((max(Decimal(0), most - row.usd) for row in untouched), Decimal(0))
++            if increase > 0 and month.recorded_kes + (
++                    _open_usd(now, include_due=True) + increase) * rate > cap_kes():
++                return REFUSED, 0
++            for row in untouched:
++                row.usd = most
++                row.save(update_fields=["usd"])
++            if recorded is None:
++                ClaudeSettings.objects.create(fingerprint=fingerprint(), recorded_at=now)
++            else:
++                recorded.fingerprint = fingerprint()
++                recorded.recorded_at = now
++                recorded.save(update_fields=["fingerprint", "recorded_at"])
++        picture_money.record_settings(now, replace=True)
++    picture_money.rate_warning_alert(rate)
+     return RESIZED, len(untouched)
+ 
+ 
+diff --git a/apps/planner/management/commands/reconcile_picture_pot.py b/apps/planner/management/commands/reconcile_picture_pot.py
+new file mode 100644
+index 0000000..035eae2
+--- /dev/null
++++ b/apps/planner/management/commands/reconcile_picture_pot.py
+@@ -0,0 +1,28 @@
++"""The picture pot's reconciliation after a platform database restore
++(TASK-049, design "Rollback" step (2), picture pot).
++
++Run by hand, guided, by komy after the restore, with the planner switch off:
++
++    python manage.py reconcile_picture_pot
++
++It clears every running text attempt, then rebuilds the picture set-asides
++from what each plan row holds. Running it again changes nothing. It prints
++counts only.
++"""
++from django.core.management.base import BaseCommand
++
++from apps.planner import plans
++
++
++class Command(BaseCommand):
++    help = "After a restore: clear running attempts and put the picture set-asides right."
++
++    def handle(self, *args, **options):
++        counts = plans.reconcile_picture_pot()
++        self.stdout.write(
++            f"Picture set-asides re-created: {counts['recreated']}. Set-asides kept again: {counts['rekept']}. "
++            f"Set-asides released: {counts['released']}. Running attempts cleared: {counts['cleared']}.")
++        if counts["over_budget"]:
++            self.stdout.write(
++                "Warning: recorded picture cost plus open amounts is over the budget. New plans stay "
++                "paused until room returns; no confirmed plan was dropped.")
+diff --git a/apps/planner/management/commands/record_picture_restore_correction.py b/apps/planner/management/commands/record_picture_restore_correction.py
+new file mode 100644
+index 0000000..cb46a25
+--- /dev/null
++++ b/apps/planner/management/commands/record_picture_restore_correction.py
+@@ -0,0 +1,50 @@
++"""komy's "restore correction" cost entry for the picture pot (TASK-049,
++design "Rollback" step (3)).
++
++Run by hand, guided, once for every UTC day from the restore point's day:
++
++    python manage.py record_picture_restore_correction 2027-06-14 3.25
++
++The first value is the UTC day, the second the whole figure for that day on
++OpenAI's usage page, in US dollars. It is recorded in full at the current
++rate (each run adds). The output is the amount and the new recorded total.
++"""
++import datetime as dt
++from decimal import Decimal, InvalidOperation
++
++from django.core.management.base import BaseCommand, CommandError
++
++from apps.core import clock
++from apps.planner import claude_money, picture_money
++
++
++class Command(BaseCommand):
++    help = "Enter one UTC day's picture cost (US dollars) as a restore correction."
++
++    def add_arguments(self, parser):
++        parser.add_argument("day", help="the UTC day, as year-month-day")
++        parser.add_argument("usd", help="the day's figure on OpenAI's usage page, in US dollars")
++
++    def handle(self, *args, **options):
++        try:
++            day = dt.date.fromisoformat(options["day"])
++            usd = Decimal(options["usd"].strip())
++        except (ValueError, InvalidOperation):
++            raise CommandError(
++                "Type the day as year-month-day and the figure as a number, "
++                "for example 2027-06-14 3.25.") from None
++        if day > clock.now().astimezone(dt.timezone.utc).date():
++            raise CommandError("That UTC day has not come yet.")
++        if not usd.is_finite() or usd <= 0 or usd >= claude_money.COST_USD_MAX:
++            raise CommandError("The figure must be above 0 dollars.")
++        if usd != usd.quantize(Decimal("0.000001")):
++            raise CommandError("Use at most 6 digits after the point.")
++        try:
++            kes, month, total = picture_money.record_restore_correction(day, usd)
++        except LookupError:
++            raise CommandError(
++                "No exchange rate is set, so nothing was recorded. Set the rate on the planner "
++                "page in the back office, then run this again.") from None
++        self.stdout.write(
++            f"Recorded KES {claude_money._num(kes)} for {day} in the month starting {month}. "
++            f"Recorded picture cost for that month is now KES {claude_money._num(total)}.")
+diff --git a/apps/planner/management/commands/resize_claude_money.py b/apps/planner/management/commands/resize_claude_money.py
+index 4e76a55..7aa4e4c 100644
+--- a/apps/planner/management/commands/resize_claude_money.py
++++ b/apps/planner/management/commands/resize_claude_money.py
+@@ -14,7 +14,7 @@ the command stops with an error, so the old settings stay in use.
+ """
+ from django.core.management.base import BaseCommand, CommandError
+ 
+-from apps.planner import claude_money
++from apps.planner import claude_money, picture_money
+ 
+ 
+ class Command(BaseCommand):
+@@ -22,6 +22,10 @@ class Command(BaseCommand):
+ 
+     def handle(self, *args, **options):
+         verdict, count = claude_money.resize()
++        if verdict == claude_money.REFUSED and not picture_money.holds_fit():
++            raise CommandError(
++                "3 picture holds exceed the per-plan limit, so nothing was changed and the old "
++                "settings stay in use.")
+         if verdict == claude_money.REFUSED:
+             raise CommandError(
+                 "The higher most-costs would not fit under the cap, so nothing was changed "
+diff --git a/apps/planner/migrations/0018_picture_pot.py b/apps/planner/migrations/0018_picture_pot.py
+new file mode 100644
+index 0000000..817c288
+--- /dev/null
++++ b/apps/planner/migrations/0018_picture_pot.py
+@@ -0,0 +1,102 @@
++# TASK-049 (ADR-019): the picture pot's platform-database tables (month,
++# set-asides, budget passes, days, recorded settings). Additive only: five new
++# tables, nothing existing changed or removed; the router keeps them off the
++# planner database. Reversible.
++
++import apps.core.clock
++import uuid
++from django.db import migrations, models
++
++
++class Migration(migrations.Migration):
++
++    dependencies = [
++        ("planner", "0017_plan_no_pictures"),
++    ]
++
++    operations = [
++        migrations.CreateModel(
++            name="PictureDay",
++            fields=[
++                ("day", models.DateField(primary_key=True, serialize=False)),
++                ("paused", models.BooleanField(default=False)),
++                ("late_pictures", models.PositiveIntegerField(default=0)),
++                ("late_no_room", models.PositiveIntegerField(default=0)),
++            ],
++        ),
++        migrations.CreateModel(
++            name="PictureEntry",
++            fields=[
++                (
++                    "ref",
++                    models.UUIDField(
++                        default=uuid.uuid4,
++                        editable=False,
++                        primary_key=True,
++                        serialize=False,
++                    ),
++                ),
++                (
++                    "kind",
++                    models.CharField(
++                        choices=[("hold", "hold"), ("set_aside", "set aside")],
++                        max_length=12,
++                    ),
++                ),
++                (
++                    "state",
++                    models.CharField(
++                        choices=[("open", "open"), ("released", "released")],
++                        default="open",
++                        max_length=12,
++                    ),
++                ),
++                ("kes", models.DecimalField(decimal_places=6, max_digits=18)),
++                ("release_at", models.DateTimeField(null=True)),
++                ("shown_at", models.DateTimeField(null=True)),
++                ("created_at", models.DateTimeField(default=apps.core.clock.now)),
++                ("closed_at", models.DateTimeField(null=True)),
++            ],
++        ),
++        migrations.CreateModel(
++            name="PictureMonth",
++            fields=[
++                ("month", models.DateField(primary_key=True, serialize=False)),
++                ("budget_kes", models.DecimalField(decimal_places=6, max_digits=18)),
++                (
++                    "recorded_kes",
++                    models.DecimalField(decimal_places=6, default=0, max_digits=18),
++                ),
++            ],
++        ),
++        migrations.CreateModel(
++            name="PicturePass",
++            fields=[
++                (
++                    "ref",
++                    models.UUIDField(
++                        default=uuid.uuid4,
++                        editable=False,
++                        primary_key=True,
++                        serialize=False,
++                    ),
++                ),
++                ("month", models.DateField()),
++                ("kes", models.DecimalField(decimal_places=6, max_digits=18)),
++                ("at", models.DateTimeField(default=apps.core.clock.now)),
++            ],
++        ),
++        migrations.CreateModel(
++            name="PictureSettings",
++            fields=[
++                (
++                    "id",
++                    models.PositiveSmallIntegerField(
++                        default=1, editable=False, primary_key=True, serialize=False
++                    ),
++                ),
++                ("fingerprint", models.CharField(max_length=64)),
++                ("recorded_at", models.DateTimeField(default=apps.core.clock.now)),
++            ],
++        ),
++    ]
+diff --git a/apps/planner/models.py b/apps/planner/models.py
+index 831933b..0570ccd 100644
+--- a/apps/planner/models.py
++++ b/apps/planner/models.py
+@@ -326,3 +326,67 @@ class PictureCompany(models.Model):
+     first_sending_time = models.DateTimeField(null=True)
+     near_alert_at = models.DateTimeField(null=True)
+     stopped_alert_at = models.DateTimeField(null=True)
++
++
++# ------------------------------------------------------- the picture pot
++# TASK-049 (ADR-019). Platform database (the router). Random references,
++# kinds, KES amounts, times and states only (RISK-211): no plan data. Every
++# write takes the Claude pot's month-row lock (apps.planner.claude_money).
++
++class PictureMonth(models.Model):
++    """One East Africa Time month of the picture pot: the budget in force and
++    the picture cost recorded so far, in KES."""
++
++    month = models.DateField(primary_key=True)
++    budget_kes = models.DecimalField(max_digits=18, decimal_places=6)
++    recorded_kes = models.DecimalField(max_digits=18, decimal_places=6, default=0)
++
++
++class PictureEntry(models.Model):
++    """One picture set-aside or hold, in KES. A set-aside carries the same
++    random reference and release time as the plan's Claude set-aside; a kept
++    one has no release time; `shown_at` is set once its plan showed step 2."""
++
++    HOLD = "hold"
++    SET_ASIDE = "set_aside"
++    KINDS = [(HOLD, "hold"), (SET_ASIDE, "set aside")]
++    OPEN = "open"
++    RELEASED = "released"
++    STATES = [(OPEN, "open"), (RELEASED, "released")]
++
++    ref = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
++    kind = models.CharField(max_length=12, choices=KINDS)
++    state = models.CharField(max_length=12, choices=STATES, default=OPEN)
++    kes = models.DecimalField(max_digits=18, decimal_places=6)
++    release_at = models.DateTimeField(null=True)
++    shown_at = models.DateTimeField(null=True)
++    created_at = models.DateTimeField(default=clock.now)
++    closed_at = models.DateTimeField(null=True)
++
++
++class PicturePass(models.Model):
++    """One pass of the picture budget: the month, by how much, and when."""
++
++    ref = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
++    month = models.DateField()
++    kes = models.DecimalField(max_digits=18, decimal_places=6)
++    at = models.DateTimeField(default=clock.now)
++
++
++class PictureDay(models.Model):
++    """One East Africa Time day of the picture pot: whether it paused new
++    plans, and the late picture checks by outcome."""
++
++    day = models.DateField(primary_key=True)
++    paused = models.BooleanField(default=False)
++    late_pictures = models.PositiveIntegerField(default=0)
++    late_no_room = models.PositiveIntegerField(default=0)
++
++
++class PictureSettings(models.Model):
++    """The recorded picture money-settings fingerprint: one row, compared at
++    every locked step and changed by the re-sizing step."""
++
++    id = models.PositiveSmallIntegerField(primary_key=True, default=1, editable=False)
++    fingerprint = models.CharField(max_length=64)
++    recorded_at = models.DateTimeField(default=clock.now)
+diff --git a/apps/planner/picture_money.py b/apps/planner/picture_money.py
+new file mode 100644
+index 0000000..0559977
+--- /dev/null
++++ b/apps/planner/picture_money.py
+@@ -0,0 +1,461 @@
++"""The picture pot (TASK-049, FR-025, NFR-007, ADR-019, design "Money rules"):
++komy's picture month stays within KES 10,000 except for pictures already
++running.
++
++Every amount here is KES. Everything is decided under the one lock of the
++Claude pot, the current East Africa Time month row (`claude_money`); the
++functions marked "inside the month lock" are called from its transactions, so
++the two set-asides of a plan never part. A picture set-aside carries the same
++random reference and release time as the plan's Claude set-aside, so the plan
++row needs no new column.
++
++The tables hold random references, kinds, KES amounts, times and states only
++(RISK-211): no token, no plan id, no answer, no text.
++
++Not here (TASK-051): picture admissions, holds, settles and retries, and the
++release when step 2 is shown with all its pictures. `record_cost` and
++`release` are what that settle uses.
++"""
++import datetime as dt
++import hashlib
++import logging
++import uuid
++from decimal import ROUND_UP, Decimal
++
++from django.conf import settings
++from django.core.exceptions import ImproperlyConfigured
++from django.db import transaction
++from django.db.models import F, Q, Sum
++
++from apps.core import alerts, clock
++from apps.planner import picture_status
++from apps.planner.models import (
++    PictureDay, PictureEntry, PictureMonth, PicturePass, PictureSettings,
++)
++
++log = logging.getLogger(__name__)
++
++# The money settings (komy's K9 and DEC-041). A copy may override them in its
++# settings for tests.
++BUDGET_KES = Decimal("10000")
++LIMIT_KES = Decimal("20")          # kept back for each new plan
++HOLD_KES = Decimal("6")            # one picture's hold
++HOLD_USD = Decimal("0.040")        # the hold's dollar figure
++MODEL = "gpt-image-2.6-flare"
++MODEL_VERSION = "gpt-image-2.6-flare"
++COMPLEXITY = "medium"
++HOLDS_THAT_MUST_FIT = 3
++
++LOW_ROOM_KES = Decimal("1000")     # komy's page warns under this much free room
++KES_STEP = Decimal("0.000001")
++
++# What a late picture check ended as.
++GIVEN = "pictures"
++NO_ROOM = "no room"
++GATE_CLOSED = "gate closed"
++
++ALERT_PASSED = "picture_budget_passed"
++ALERT_RATE = "picture_hold_below_cost"
++
++
++def _setting(name, default):
++    value = getattr(settings, name, None)
++    return default if value is None else Decimal(str(value))
++
++
++def budget_kes():
++    return _setting("PLANNER_PICTURE_BUDGET_KES", BUDGET_KES)
++
++
++def limit_kes():
++    return _setting("PLANNER_PICTURE_LIMIT_KES", LIMIT_KES)
++
++
++def hold_kes():
++    return _setting("PLANNER_PICTURE_HOLD_KES", HOLD_KES)
++
++
++def hold_usd():
++    return _setting("PLANNER_PICTURE_HOLD_USD", HOLD_USD)
++
++
++def model_alias():
++    return getattr(settings, "PLANNER_PICTURE_MODEL", None) or MODEL
++
++
++def model_version():
++    return getattr(settings, "PLANNER_PICTURE_MODEL_VERSION", None) or MODEL_VERSION
++
++
++def complexity():
++    return getattr(settings, "PLANNER_PICTURE_COMPLEXITY", None) or COMPLEXITY
++
++
++def gate_open(state):
++    """Under this gate answer a plan may have pictures (allowed or stand-in)."""
++    return state not in picture_status.NO_PICTURE_STATES
++
++
++# ------------------------------------------------------------ the settings
++
++
++def holds_fit():
++    """3 picture holds are at most the per-plan limit (Q-220)."""
++    return HOLDS_THAT_MUST_FIT * hold_kes() <= limit_kes()
++
++
++def startup_check():
++    """Refuse to start when 3 holds exceed the per-plan limit."""
++    if not holds_fit():
++        raise ImproperlyConfigured(
++            f"{HOLDS_THAT_MUST_FIT} picture holds of KES {hold_kes()} exceed the per-plan limit "
++            f"of KES {limit_kes()}")
++
++
++def fingerprint():
++    text = (f"picture-money|alias={model_alias()}|version={model_version()}|complexity={complexity()}"
++            f"|hold_kes={hold_kes()}|hold_usd={hold_usd()}|limit={limit_kes()}")
++    return hashlib.sha256(text.encode("utf-8")).hexdigest()
++
++
++def settings_match():
++    """The running picture settings are the recorded ones (or none are yet)."""
++    row = PictureSettings.objects.filter(id=1).first()
++    return row is None or row.fingerprint == fingerprint()
++
++
++def record_settings(now, replace=False):
++    """Record the running settings: the first time, or (`replace`) at the
++    re-sizing step. Inside the month lock."""
++    row, made = PictureSettings.objects.get_or_create(
++        id=1, defaults={"fingerprint": fingerprint(), "recorded_at": now})
++    if not made and replace and row.fingerprint != fingerprint():
++        row.fingerprint, row.recorded_at = fingerprint(), now
++        row.save(update_fields=["fingerprint", "recorded_at"])
++
++
++# --------------------------------------------------------- the pot's numbers
++
++
++def _month_of(moment):
++    return moment.astimezone(clock.EAT).date().replace(day=1)
++
++
++def month_row(moment):
++    """The month's picture row, made at its first use and carrying the budget
++    in force. Inside the month lock."""
++    row, _ = PictureMonth.objects.get_or_create(
++        month=_month_of(moment), defaults={"budget_kes": budget_kes()})
++    if row.budget_kes != budget_kes():
++        row.budget_kes = budget_kes()
++        row.save(update_fields=["budget_kes"])
++    return row
++
++
++def recorded_kes(moment):
++    row = PictureMonth.objects.filter(month=_month_of(moment)).first()
++    return Decimal(0) if row is None else row.recorded_kes
++
++
++def open_kes(now):
++    """Every open picture amount, whatever its month. A set-aside already past
++    its release time is left out: the next locked step releases it."""
++    rows = PictureEntry.objects.filter(state=PictureEntry.OPEN).filter(
++        Q(release_at__isnull=True) | Q(release_at__gt=now))
++    return rows.aggregate(total=Sum("kes"))["total"] or Decimal(0)
++
++
++def free_room(now):
++    """Budget less recorded less open: below zero while the budget is passed."""
++    return budget_kes() - recorded_kes(now) - open_kes(now)
++
++
++def has_room(now):
++    """Is there room for one more per-plan limit?"""
++    return free_room(now) >= limit_kes()
++
++
++# ------------------------------------------- set aside, keep and release
++
++
++def set_aside(ref, now, release_at=None):
++    """Keep back the per-plan limit under the plan's set-aside reference.
++    Inside the month lock, after `has_room`."""
++    month_row(now)
++    PictureEntry.objects.update_or_create(ref=ref, defaults={
++        "kind": PictureEntry.SET_ASIDE, "state": PictureEntry.OPEN, "kes": limit_kes(),
++        "release_at": release_at, "shown_at": None, "created_at": now, "closed_at": None})
++
++
++def _open_set_asides(refs):
++    return PictureEntry.objects.filter(
++        ref__in=list(refs), kind=PictureEntry.SET_ASIDE, state=PictureEntry.OPEN)
++
++
++def confirm(ref, gate, no_pictures, now):
++    """The picture side of a Confirm the Claude check let through, inside the
++    same transaction: an open set-aside is kept; otherwise (released, or a
++    plan made before this release) the one picture check is made, unless the
++    plan is already "no pictures". Returns None when no check was made, else
++    GIVEN, NO_ROOM or GATE_CLOSED (the last two mark the plan for good)."""
++    entry = _open_set_asides([ref]).select_for_update().first()
++    if entry is not None:
++        if entry.release_at is not None:
++            entry.release_at = None
++            entry.save(update_fields=["release_at"])
++        return None
++    if no_pictures:
++        return None
++    if not gate_open(gate):
++        return GATE_CLOSED
++    if not has_room(now):
++        return NO_ROOM
++    set_aside(ref, now)
++    return GIVEN
++
++
++def release_due(now):
++    """Release every picture set-aside whose release time has passed. Inside
++    the month lock."""
++    return PictureEntry.objects.filter(
++        kind=PictureEntry.SET_ASIDE, state=PictureEntry.OPEN, release_at__lte=now,
++    ).update(state=PictureEntry.RELEASED, closed_at=now)
++
++
++def release_locked(refs, now):
++    """Release the open set-asides under these references. Inside the month
++    lock."""
++    return _open_set_asides(refs).update(state=PictureEntry.RELEASED, closed_at=now)
++
++
++def release(refs):
++    """Release at once, in its own locked step."""
++    from apps.planner import claude_money
++
++    now = clock.now()
++    with transaction.atomic(using="default"):
++        claude_money._lock_month(now)
++        return release_locked(refs, now)
++
++
++def mark_shown(refs, now):
++    """Step 2 of these plans was shown: what is still set aside is kept for
++    the pictures still missing. Inside the month lock."""
++    _open_set_asides(refs).filter(shown_at__isnull=True).update(shown_at=now)
++
++
++def open_refs(created_before):
++    return list(PictureEntry.objects.filter(
++        kind=PictureEntry.SET_ASIDE, state=PictureEntry.OPEN, created_at__lt=created_before,
++    ).values_list("ref", flat=True))
++
++
++def delete_released(cutoff):
++    return PictureEntry.objects.filter(
++        state=PictureEntry.RELEASED, closed_at__lte=cutoff).delete()[0]
++
++
++# ------------------------------------------------- recorded cost and passes
++
++
++def _add_cost(month, kes, over, now):
++    """Add a cost to the month's recorded total and, when `over` is above
++    zero, note that pass of the budget. Inside the month lock."""
++    month.recorded_kes = month.recorded_kes + kes
++    month.save(update_fields=["recorded_kes"])
++    if over > 0:
++        PicturePass.objects.create(ref=uuid.uuid4(), month=month.month, kes=over, at=now)
++
++
++def _passed_alert(over):
++    if over <= 0:
++        return
++    try:
++        alerts.send(ALERT_PASSED, f"The picture budget passed: KES {_num(over)} over. No picture "
++                                  "starts until the month is back within it.")
++    except Exception:  # noqa: BLE001 - the cost is recorded whatever the alert does
++        log.exception("the picture budget alert could not be sent")
++
++
++def record_cost(ref, kes, at=None):
++    """Record a picture's real cost in KES in the month of `at` (now): taken
++    from the plan's set-aside rest first, then free room; what neither covers
++    passes the budget, which is recorded and alerted (Q-216). Returns the
++    amount of the pass (0 when none)."""
++    from apps.planner import claude_money
++
++    now = clock.now()
++    at = at or now
++    with transaction.atomic(using="default"):
++        claude_money._lock_month(at)
++        month = month_row(at)
++        entry = _open_set_asides([ref]).select_for_update().first()
++        free = max(Decimal(0), budget_kes() - month.recorded_kes - open_kes(now))
++        from_rest = Decimal(0) if entry is None else min(kes, entry.kes)
++        if from_rest:
++            entry.kes = entry.kes - from_rest
++            entry.save(update_fields=["kes"])
++        over = max(Decimal(0), kes - from_rest - free)
++        _add_cost(month, kes, over, now)
++    _passed_alert(over)
++    return over
++
++
++def record_restore_correction(day, usd):
++    """komy's "restore correction" for the picture pot: the whole figure of one
++    UTC day from OpenAI's usage page, in US dollars (already validated),
++    recorded in full at the current rate in that day's month. Returns (kes,
++    month, recorded_kes); LookupError when no rate is set."""
++    from apps.planner import claude_money
++
++    now = clock.now()
++    moment = dt.datetime.combine(day, dt.time(12, 0), tzinfo=dt.timezone.utc)
++    with transaction.atomic(using="default"):
++        claude_money._lock_month(moment)
++        rate = claude_money.current_rate()
++        if rate is None:
++            raise LookupError("No exchange rate is set.")
++        kes = (usd * rate).quantize(KES_STEP, rounding=ROUND_UP)
++        month = month_row(moment)
++        over = min(kes, max(Decimal(0), month.recorded_kes + kes + open_kes(now) - budget_kes()))
++        _add_cost(month, kes, over, now)
++    _passed_alert(over)
++    log.info("picture restore correction recorded for %s", day)
++    return kes, month.month, month.recorded_kes
++
++
++# ------------------------------------------------------------- the restore
++
++
++def reconcile(facts):
++    """Put the picture set-asides right after a restore of the platform
++    database, as `claude_money.reconcile` does for Claude's. `facts` holds
++    (set_aside_ref, state, first_start_at, kept_at, no_pictures) per plan row.
++    A plan showing step 2 gets none re-created (one restored open is kept
++    again); a plan marked "no pictures" keeps none; a kept plan's set-aside is re-created or kept again; an
++    unconfirmed one is re-created inside its release time and released past
++    it. A second run changes nothing. Returns the counts."""
++    from apps.planner import claude_money
++
++    now = clock.now()
++    counts = {"recreated": 0, "rekept": 0, "released": 0, "over_budget": False}
++    with transaction.atomic(using="default"):
++        claude_money._lock_month(now)
++        for ref, plan_state, first_start_at, kept_at, no_pictures in facts:
++            if ref is None or first_start_at is None:
++                continue
++            entry = PictureEntry.objects.select_for_update().filter(ref=ref).first()
++            is_open = entry is not None and entry.state == PictureEntry.OPEN
++            release_at = first_start_at + claude_money.RELEASE_AFTER
++            kept = kept_at is not None
++            if no_pictures or (not kept and plan_state != "step2" and release_at <= now):
++                if is_open:
++                    counts["released"] += release_locked([ref], now)
++                continue
++            if plan_state == "step2":
++                # nothing is re-created, but a restored one was confirmed
++                # after the restore point: never released by its old time
++                if is_open and entry.release_at is not None:
++                    entry.release_at, entry.shown_at = None, now
++                    entry.save(update_fields=["release_at", "shown_at"])
++                    counts["rekept"] += 1
++                continue
++            due = None if kept else release_at
++            if not is_open:
++                set_aside(ref, now, release_at=due)
++                counts["recreated"] += 1
++            elif kept and entry.release_at is not None:
++                entry.release_at = None
++                entry.save(update_fields=["release_at"])
++                counts["rekept"] += 1
++        counts["over_budget"] = free_room(now) < 0
++    log.info("picture pot reconciled: %s", counts)
++    return counts
++
++
++# --------------------------------------- pause days, late outcomes, komy's page
++
++
++def _day_row(moment):
++    day = moment.astimezone(clock.EAT).date()
++    PictureDay.objects.get_or_create(day=day)
++    return PictureDay.objects.select_for_update().get(day=day)
++
++
++def note_pause(moment):
++    try:
++        with transaction.atomic(using="default"):
++            row = _day_row(moment)
++            row.paused = True
++            row.save(update_fields=["paused"])
++    except Exception:  # noqa: BLE001 - the pause message stands whatever this does
++        log.exception("the picture pause day could not be recorded")
++
++
++def note_late(outcome):
++    """Count one late picture check. A closed gate made no room check and is
++    not counted."""
++    field = {GIVEN: "late_pictures", NO_ROOM: "late_no_room"}.get(outcome)
++    if field is None:
++        return
++    try:
++        with transaction.atomic(using="default"):
++            row = _day_row(clock.now())
++            PictureDay.objects.filter(day=row.day).update(**{field: F(field) + 1})
++    except Exception:  # noqa: BLE001 - the Confirm answer stands whatever this does
++        log.exception("the late picture check could not be recorded")
++
++
++def _num(value):
++    return format(value.normalize(), "f")
++
++
++def rate_above_which_hold_is_low():
++    return hold_kes() / hold_usd()
++
++
++def hold_below_cost(rate):
++    """At this rate the KES hold is below its dollar figure."""
++    return rate is not None and hold_usd() * rate > hold_kes()
++
++
++def rate_warning_alert(rate):
++    """One alert for each rate at which the hold is below its dollar figure.
++    Never stops the rate being saved."""
++    if not hold_below_cost(rate):
++        return None
++    try:
++        return alerts.send(
++            ALERT_RATE,
++            f"Picture hold below cost at this rate: at {_num(rate)} KES a dollar the hold of KES "
++            f"{_num(hold_kes())} is below USD {hold_usd()}. Please confirm the hold and the "
++            "per-plan limit again.",
++            dedupe_key=f"picture-hold-rate-{_num(rate)}", dedupe_hours=24 * 3650)
++    except Exception:  # noqa: BLE001 - the rate is saved whatever the alert does
++        log.exception("the picture hold alert could not be sent")
++        return None
++
++
++def report(now, first_day):
++    """Everything komy's page shows about the picture pot, read from the
++    ledger at `now`. `first_day` starts the pause-day window. A set-aside
++    drawn to zero is not counted."""
++    rows = list(PictureEntry.objects.filter(state=PictureEntry.OPEN, kes__gt=0))
++    unconfirmed = sorted((row.release_at, row.kes) for row in rows if row.release_at is not None)
++    month = _month_of(now)
++    month_days = list(PictureDay.objects.filter(day__gte=month))
++    recorded = recorded_kes(now)
++    total_open = sum((row.kes for row in rows), Decimal(0))
++    return {
++        "budget_kes": budget_kes(), "recorded_kes": recorded, "open_kes": total_open,
++        "free_kes": budget_kes() - recorded - total_open,
++        "unconfirmed": unconfirmed,
++        "kept": [row.kes for row in rows if row.release_at is None and row.shown_at is None],
++        "missing": [row.kes for row in rows if row.release_at is None and row.shown_at is not None],
++        "next_release": unconfirmed[0][0] if unconfirmed else None,
++        "late_pictures": sum(day.late_pictures for day in month_days),
++        "late_no_room": sum(day.late_no_room for day in month_days),
++        "paused_days": set(PictureDay.objects.filter(day__gte=first_day, paused=True)
++                           .values_list("day", flat=True)),
++        "passes": [(row.at, row.kes) for row in PicturePass.objects.filter(month=month).order_by("at")],
++    }
+diff --git a/apps/planner/plans.py b/apps/planner/plans.py
+index dd51c40..fb1f6ee 100644
+--- a/apps/planner/plans.py
++++ b/apps/planner/plans.py
+@@ -21,7 +21,7 @@ from django.db import IntegrityError, transaction
+ from django.db.models import F
+ 
+ from apps.core import clock, policy
+-from apps.planner import claude_money, limits
++from apps.planner import claude_money, limits, picture_money
+ from apps.planner.models import Arrangement, ClaudeEvent, InvalidInputCount, Plan, Step2Count
+ 
+ 
+@@ -232,10 +232,10 @@ def clear_every_running_attempt():
+     return cleared
+ 
+ 
+-def release_facts():
++def release_facts(pictures=False):
+     """The release facts of every plan row that names a set-aside, read in
+     batches: (set-aside reference, state, first start, kept time). Reads
+-    nothing else of a plan."""
++    nothing else of a plan; with `pictures`, the "no pictures" mark as well."""
+     facts = []
+     last = None
+     with policy.system_scope("planner: the release facts of every plan are read"):
+@@ -244,7 +244,8 @@ def release_facts():
+             if last is not None:
+                 rows = rows.filter(pk__gt=last)
+             batch = list(rows.order_by("pk").values_list(
+-                "pk", "set_aside_ref", "state", "first_start_at", "kept_at")[:BATCH])
++                "pk", "set_aside_ref", "state", "first_start_at", "kept_at",
++                *(["no_pictures"] if pictures else []))[:BATCH])
+             if not batch:
+                 return facts
+             last = batch[-1][0]
+@@ -265,6 +266,16 @@ def reconcile_claude_pot():
+     return verdict, {**counts, "cleared": cleared}
+ 
+ 
++def reconcile_picture_pot():
++    """The restore reconciliation of the picture pot (TASK-049): clear every
++    running attempt, then rebuild the picture set-asides from the plan rows'
++    release facts. Returns the counts of `picture_money.reconcile` with the
++    number of attempts cleared added."""
++    cleared = clear_every_running_attempt()
++    counts = picture_money.reconcile(release_facts(pictures=True))
++    return {**counts, "cleared": cleared}
++
++
+ def set_asides_with_a_plan(refs):
+     """Of these set-aside references, the ones a plan row names (the
+     hourly tidy-up, TASK-038). Raises when the planner database cannot be
+@@ -428,7 +439,9 @@ def _write_confirm(row, moment, admission):
+     return Plan.objects.filter(pk=row.pk, state=Plan.STATE_PRELIMINARY).update(
+         state=Plan.STATE_CONFIRMING, last_visit=moment, attempt_started_at=moment,
+         attempt=F("attempt") + 1, set_aside_ref=admission.set_aside,
+-        kept_at=admission.kept_at)
++        kept_at=admission.kept_at,
++        # TASK-049: a failed late picture check marks the plan for good
++        **({"no_pictures": True} if admission.marks_no_pictures else {}))
+ 
+ 
+ def begin_confirm_money(plan):
+@@ -448,7 +461,8 @@ def begin_confirm_money(plan):
+                 pk=plan.pk, state=Plan.STATE_PRELIMINARY).first()
+             if row is None:
+                 return None, None, None
+-            verdict, admission = claude_money.confirm_admit(row.set_aside_ref)
++            verdict, admission = claude_money.confirm_admit(
++                row.set_aside_ref, row.no_pictures)
+             if verdict != claude_money.OK:
+                 return None, verdict, None
+             try:
+diff --git a/apps/planner/routers.py b/apps/planner/routers.py
+index ed16d50..10bc54c 100644
+--- a/apps/planner/routers.py
++++ b/apps/planner/routers.py
+@@ -25,7 +25,9 @@ class PlannerRouter:
+         # TASK-039: the pause days (by cause) and late confirmations by outcome.
+         "claudeday",
+         # TASK-048: the picture company's launch and first real sending times and its two alert marks.
+-        "picturecompany"})
++        "picturecompany",
++        # TASK-049: the picture pot (month, set-asides, budget passes, days, settings).
++        "picturemonth", "pictureentry", "picturepass", "pictureday", "picturesettings"})
+ 
+     def _db(self, model):
+         if model._meta.app_label != "planner":
+diff --git a/apps/planner/views.py b/apps/planner/views.py
+index b251a5a..e5f2c86 100644
+--- a/apps/planner/views.py
++++ b/apps/planner/views.py
+@@ -332,10 +332,8 @@ def _make_plan(token, values, lang, outputs, started):
+         if verdict != claude_money.OK:
+             return PAUSED if verdict == claude_money.PAUSED else None
+         # TASK-048 (ADR-021 (4)): the picture gate is asked at every new step 1
+-        # and its answer travels with the admission; marking the plan "no
+-        # pictures" and setting aside nothing for it is the picture pot's
+-        # (TASK-049), which reads `admission.picture_gate`.
+-        admission.picture_gate = picture_status.gate()
++        # and its answer travels with the admission; under a closed gate the
++        # pot set nothing aside (TASK-049) and the plan is "no pictures".
+         if admission.picture_gate in picture_status.NO_PICTURE_STATES:
+             plans.mark_no_pictures(plan)
+         plans.record_first_start(plan, admission.at, admission.set_aside)
+diff --git a/docs/evidence/TASK-049-evidence.md b/docs/evidence/TASK-049-evidence.md
+new file mode 100644
+index 0000000..8f6de23
+--- /dev/null
++++ b/docs/evidence/TASK-049-evidence.md
+@@ -0,0 +1,110 @@
++# TASK-049 (I-002 SLICE-012): the picture pot
++
++Base 501bff4. Test copy, made-up data, moved clock, both stand-ins, no key,
++no network beyond this machine. The implementer's own run, not independent
++test evidence.
++
++## Test run
++
++`python -m pytest --create-db -rs` (local PostgreSQL 16, Python 3.13):
++**6408 passed, 6 skipped, 0 failed** (1:03:31). CI base: 6368 passed, 7
++skipped. The 39 new tests are in `tests/test_planner_task049_*.py`. After this
++run two edits were made with no behaviour change (print lines for the record
++below, a comment on the migration); the new files were run again: 39 passed.
++
++The 6 skips: two timed runs in `test_planner_concurrency.py`, one in
++`test_planner_task023.py`, the opt-in runs in `test_planner_logs.py` and
++`test_planner_threads.py`, and the logrotate check.
++
++## Criteria and tests
++
++| AC | Tests |
++| --- | --- |
++| AC1 | `_pot.py` `test_ac1_*`, the cost and tidy-up tests after them |
++| AC2, AC5 | `_pot.py` `test_ac2_and_ac5_*`, `test_ac5_*` |
++| AC3 | `_confirm.py` |
++| AC4 | `_concurrency.py` (the worker's picture admission is TASK-051's; a test helper takes a hold under the same lock and room check) |
++| AC6 | `_settings_restore.py`; `git diff 501bff4 -- docs/runbooks/restore.md` is empty |
++| AC7 | the full run above |
++
++## AC2: the 7-day fixture (KES)
++
++Budget 300, per-plan 30. Picture costs written by the test helper `pay`
++(records the cost, then releases the rest), standing in for TASK-051. Every
++line is asserted by the test.
++
++| 2027, EAT | Step | Recorded | Set aside | Free |
++| --- | --- | --- | --- | --- |
++| 1 Mar 10:00 | recorded on the month | 180 | 0 | 120 |
++| 2 Mar 10:00 | A, B, C, D start | 180 | 120 | 0 |
++| 2 Mar 11:00 | fifth start: pause message (330) | 180 | 120 | 0 |
++| 4 Mar | A confirms (kept, step 2 shown) | 180 | 120 | 0 |
++| 4 Mar | A's pictures, cost 24, rest released | 204 | 90 | 6 |
++| 5 Mar | B opened | 204 | 90 | 6 |
++| 7 Mar | D confirms, cost 24 | 228 | 60 | 12 |
++| 8 Mar | B opened | 228 | 60 | 12 |
++| 9 Mar 11:00 | hourly job: B and C released | 228 | 0 | 72 |
++| 10 Mar | F starts | 228 | 30 | 42 |
++| 11 Mar | B confirms late: 288, passes | 228 | 60 | 12 |
++| 11 Mar | B's pictures, cost 24 | 252 | 30 | 18 |
++| 12 Mar | C confirms late: 312, "no pictures" | 252 | 30 | 18 |
++| 13 Mar | C opens and presses again | 252 | 30 | 18 |
++
++komy's page ends with: 1 late confirmation given pictures, 1 with no room.
++
++## Budget pass (AC1, KES)
++
++Recorded 180, four set-asides of 30. A test cost of 70 on one plan takes 30
++from its rest, finds no free room, and passes by 40: recorded 250, open 90,
++one pass row, one "picture budget passed" alert, new starts paused. Deleting
++the other three plans gives 250 + 0, and a new plan starts (250 + 30). By
++month change: the new month records 0, the open 90 carries, a plan starts.
++
++## Restore rehearsal (AC6)
++
++Made-up restore at 2027-06-14 12:00 EAT, budget 300, per-plan 30. Printed by
++`test_ac6_the_restore_steps_put_the_picture_pot_right`; both limits are
++asserted after every step.
++
++```
++restored state, before the steps: picture recorded 0.00, open 90.00, budget 300; Claude recorded 0.00, open 0.00, cap 100
++reconcile_claude_pot said: Set-asides re-created: 3. Set-asides kept again: 0. Set-asides released: 0. Running attempts cleared: 1.
++  after it: picture recorded 0.00, open 90.00, budget 300; Claude recorded 0.00, open 18.00, cap 100
++reconcile_picture_pot said: Picture set-asides re-created: 1. Set-asides kept again: 2. Set-asides released: 1. Running attempts cleared: 0.
++  after it: picture recorded 0.00, open 90.00, budget 300; Claude recorded 0.00, open 18.00, cap 100
++reconcile_picture_pot said: Picture set-asides re-created: 0. Set-asides kept again: 0. Set-asides released: 0. Running attempts cleared: 0.
++  after it: picture recorded 0.00, open 90.00, budget 300; Claude recorded 0.00, open 18.00, cap 100
++record_picture_restore_correction said: Recorded KES 35 for 2027-06-14 in the month starting 2027-06-01. Recorded picture cost for that month is now KES 35.
++  after it: picture recorded 35.00, open 90.00, budget 300; Claude recorded 0.00, open 18.00, cap 100
++```
++
++The runbook says "its own command" and "once its command exists"; the commands
++are `reconcile_picture_pot` and
++`record_picture_restore_correction YEAR-MONTH-DAY DOLLARS`. The runbook file
++is not edited.
++
++## Migrations
++
++`apps/planner/migrations/0018_picture_pot.py`: platform database only, five
++new tables (`PictureMonth`, `PictureEntry`, `PicturePass`, `PictureDay`,
++`PictureSettings`), additive, reversible. No planner-database migration.
++
++## Changed existing test line
++
++`tests/test_planner_task023.py` line 208: `FINAL = "0017_plan_no_pictures"`
++to `FINAL = "0018_picture_pot"`. Property: the upgrade walk ends at the newest
++planner migration before a new plan is submitted. Allowance: komy,
++2026-12-22, "Allow it (Recommended)", that line only.
++
++## Limits of this build
++
++- A kept picture set-aside of a plan showing step 2 is released only by
++  deleting the plan until TASK-051 releases it.
++- Restore: a plan made before this release has no "no pictures" mark, so the
++  picture reconcile gives one still inside its release time (or kept, not yet
++  step 2) a set-aside without a room check. This counts more, not less.
++- A late Confirm while the gate is closed marks the plan "no pictures" and is
++  not counted among the page's late outcomes (no room check was made).
++- The money settings hold alias, version, `complexity`, KES hold, its dollar
++  figure and the KES per-plan limit. Token prices and picture size are not
++  settings yet (they come with the request and settle, TASK-050/051).
+diff --git a/tests/test_planner_task023.py b/tests/test_planner_task023.py
+index c6244c3..32470e1 100644
+--- a/tests/test_planner_task023.py
++++ b/tests/test_planner_task023.py
+@@ -205,7 +205,7 @@ def test_ac1_the_planner_wording_is_not_read_for_any_removed_key():
+ # ------------------------------------------------- AC3: the upgrade run
+ 
+ OLD_RELEASE = "0006_limits_check_and_counts"   # the last planner migration at 1756d3c
+-FINAL = "0017_plan_no_pictures"
++FINAL = "0018_picture_pot"
+ 
+ 
+ def _executor(alias):
+diff --git a/tests/test_planner_task049_concurrency.py b/tests/test_planner_task049_concurrency.py
+new file mode 100644
+index 0000000..424c9ec
+--- /dev/null
++++ b/tests/test_planner_task049_concurrency.py
+@@ -0,0 +1,95 @@
++"""TASK-049 AC4 (VER-207 (4), (5), picture pot): two web processes and the
++worker against one platform database never take the picture pot past its
++budget, and one token writes one set of picture entries.
++
++The picture admission of the worker is TASK-051's: `competing_admission`
++stands in for it, taking a hold under the same month-row lock and room check.
++Made-up values only; no network beyond this machine, no key.
++"""
++import datetime as dt
++import urllib.parse
++from decimal import Decimal
++
++import pytest
++from django.db import connections, transaction
++
++from apps.core import clock
++from apps.planner import claude_money, jobs, picture_money, wording
++from apps.planner.models import ClaudeEntry, PictureEntry, PictureMonth
++from tests.test_planner_task036 import VALUES, TwoWorkers, _plain, _run_together, _wipe, plan_rows
++
++pytestmark = pytest.mark.django_db(databases=["default", "audit", "planner"], transaction=True)
++
++
++@pytest.fixture(autouse=True)
++def clean():
++    _wipe()
++    yield
++    _wipe()
++
++
++def month():
++    return clock.now().astimezone(clock.EAT).date().replace(day=1)
++
++
++def total():
++    row = PictureMonth.objects.filter(month=month()).first()
++    opened = sum((e.kes for e in PictureEntry.objects.filter(state=PictureEntry.OPEN)), Decimal(0))
++    return (row.recorded_kes if row else Decimal(0)) + opened
++
++
++def competing_admission():
++    with transaction.atomic(using="default"):
++        now = clock.now()
++        claude_money._lock_month(now)
++        if picture_money.free_room(now) < picture_money.limit_kes():
++            return "refused"
++        PictureEntry.objects.create(kind=PictureEntry.HOLD, kes=picture_money.limit_kes())
++        return "taken"
++
++
++def test_ac4_a_new_step_1_and_a_picture_admission_race_for_the_last_room(settings):
++    settings.PLANNER_CLAUDE_CAP_KES = "100000"
++    settings.PLANNER_PICTURE_BUDGET_KES = "300"
++    settings.PLANNER_PICTURE_LIMIT_KES = "30"
++    PictureMonth.objects.create(month=month(), budget_kes=300, recorded_kes=Decimal(270))
++    results = _run_together([claude_money.admit] * 5 + [competing_admission] * 5 + [jobs.sweep])
++    started = [r for r in results[:5] if r[0] == claude_money.OK]
++    taken = [r for r in results[5:10] if r == "taken"]
++    assert len(started) + len(taken) == 1
++    assert total() == 300
++    assert PictureEntry.objects.filter(state=PictureEntry.OPEN).count() == 1
++
++
++def test_ac4_two_web_processes_start_exactly_one_for_the_last_picture_room():
++    # the server reads the default budget (KES 10,000) and limit (KES 20)
++    clock.reset()
++    PictureMonth.objects.create(month=month(), budget_kes=10000, recorded_kes=Decimal(9980))
++    with TwoWorkers() as server:
++        results = _run_together([server.submit] * 4)
++    plain = [_plain(html) for html in results]
++    assert sum(wording.text("plan_title", "en") in text for text in plain) == 1, plain
++    assert sum(wording.text("message_pause", "en") in text for text in plain) == 3, plain
++    assert "Traceback" not in server.errors
++    assert plan_rows() == 1 and total() == 10000
++    assert PictureEntry.objects.count() == 1
++
++
++def test_ac4_two_submits_with_one_token_write_one_set_of_picture_entries():
++    clock.reset()
++    with TwoWorkers() as server:
++        token = token_from_server(server)
++        body = urllib.parse.urlencode({**VALUES, "form_token": token})
++        _run_together([lambda: server.request("POST", "/planner/en/submit/", body)] * 2)
++    assert "Traceback" not in server.errors
++    assert plan_rows() == 1
++    assert PictureEntry.objects.count() == 1
++    assert ClaudeEntry.objects.filter(kind=ClaudeEntry.SET_ASIDE).count() == 1
++    assert PictureEntry.objects.get().ref == ClaudeEntry.objects.get(kind=ClaudeEntry.SET_ASIDE).ref
++
++
++def token_from_server(server):
++    import re
++
++    return re.search(r'name="form_token" value="([0-9a-f]{64})"',
++                     server.request("GET", "/planner/en/")[1]).group(1)
+diff --git a/tests/test_planner_task049_confirm.py b/tests/test_planner_task049_confirm.py
+new file mode 100644
+index 0000000..d2ce1b9
+--- /dev/null
++++ b/tests/test_planner_task049_confirm.py
+@@ -0,0 +1,225 @@
++"""TASK-049 (VER-220 (1) to (3), picture pot): a picture set-aside is released
++on the entry, not the state of the plan, and a late confirmation is judged
++once. AC3.
++
++Made-up values only (CON-004): a picture budget of KES 300 and the per-plan
++limit of KES 20; Claude's cap far above, at the made-up rate of KES 100.
++"""
++import datetime as dt
++from decimal import Decimal
++
++import pytest
++
++from apps.core import clock
++from apps.planner import claude_money, jobs, picture_money, picture_status, plans, standin
++from apps.planner.models import ClaudeEntry, ClaudeRate, PictureDay, PictureEntry, PictureMonth, Plan
++from tests.test_planner_task036 import _run_together, _wipe, busy, shown, submit
++from tests.test_planner_task037 import confirm, is_step2, late, open_plan, row
++
++pytestmark = pytest.mark.django_db(databases=["default", "audit", "planner"])
++
++MAR = dt.date(2027, 3, 1)
++BAD_REPLY = "[money_meaning]\nYou will make 5000 shillings."
++
++
++@pytest.fixture(autouse=True)
++def pot_world(settings, monkeypatch):
++    monkeypatch.delenv("NAKURU_PLANNER_PUBLIC", raising=False)
++    monkeypatch.delenv("NAKURU_PLANNER_STANDIN_DELAY", raising=False)
++    monkeypatch.delenv("NAKURU_PLANNER_STANDIN_MODE", raising=False)
++    settings.PLANNER_PUBLIC = True
++    settings.PLANNER_CLAUDE_CAP_KES = "100000"
++    settings.PLANNER_CLAUDE_STEP1_MOST_USD = "0.04"
++    settings.PLANNER_CLAUDE_STEP2_MOST_USD = "0.06"
++    settings.PLANNER_PICTURE_BUDGET_KES = "300"
++    standin.reset()
++    standin.usage("0.03")
++    _wipe()
++    yield
++    standin.reset()
++    _wipe()
++
++
++def at(day, hour=10, minute=0):
++    clock.set(clock.eat(2027, 3, day, hour, minute))
++
++
++def start():
++    token, html = submit()
++    assert shown(html)
++    return token
++
++
++def entry(token):
++    return PictureEntry.objects.filter(ref=row(token).set_aside_ref).first()
++
++
++def fill_month(kes):
++    PictureMonth.objects.update_or_create(
++        month=MAR, defaults={"recorded_kes": Decimal(kes), "budget_kes": Decimal(300)})
++
++
++def test_ac3_opened_and_refused_plans_are_released_within_an_hour_of_the_release_time():
++    at(1)
++    opened, refused = start(), start()
++    at(5)
++    open_plan(opened)
++    at(6)
++    open_plan(opened)
++    ClaudeRate.objects.all().delete()                        # the locked step refuses this Confirm
++    assert busy(confirm(refused))
++    ClaudeRate.objects.create(kes_per_usd=Decimal(100), set_at=clock.now())
++    assert entry(refused).release_at == clock.eat(2027, 3, 8, 10, 0)
++    at(8, 10, 59)
++    jobs.sweep()
++    for token in (opened, refused):
++        assert entry(token).state == PictureEntry.RELEASED
++        assert ClaudeEntry.objects.get(ref=entry(token).ref).state == ClaudeEntry.RELEASED
++
++
++def test_ac3_with_the_sweep_stopped_the_next_start_releases_them_in_its_own_locked_step():
++    at(1)
++    old = start()
++    ref = row(old).set_aside_ref
++    fill_month(260)                                          # room only once the old one is released
++    at(8, 10, 1)
++    assert claude_money.admit()[0] == claude_money.OK
++    done = PictureEntry.objects.get(ref=ref)
++    assert (done.state, done.closed_at) == (PictureEntry.RELEASED, clock.now())
++    assert PictureEntry.objects.filter(state=PictureEntry.OPEN).count() == 1
++
++
++@pytest.mark.parametrize("shown_step2", [True, False])
++def test_ac3_a_day_8_confirm_with_room_gets_both_kept_set_asides(shown_step2):
++    at(1)
++    token = start()
++    old = row(token).set_aside_ref
++    at(8, 11)
++    if not shown_step2:
++        standin.script(BAD_REPLY)
++    assert not late(confirm(token))
++    assert is_step2(token) is shown_step2
++    new = entry(token)
++    assert new.ref != old and (new.state, new.kes, new.release_at) == (PictureEntry.OPEN, 20, None)
++    assert (new.shown_at is not None) is shown_step2
++    claude = ClaudeEntry.objects.get(ref=new.ref)
++    assert claude.release_at is None
++    assert claude.state == (ClaudeEntry.RELEASED if shown_step2 else ClaudeEntry.OPEN)
++    assert PictureEntry.objects.get(ref=old).state == PictureEntry.RELEASED
++    assert PictureDay.objects.get().late_pictures == 1
++    assert not row(token).no_pictures
++
++
++def test_ac3_claude_room_but_no_picture_room_gives_step_2_with_no_pictures_for_good():
++    at(1)
++    token = start()
++    at(8, 11)
++    fill_month(281)
++    standin.script(BAD_REPLY)
++    assert not late(confirm(token)) and row(token).no_pictures
++    fill_month(0)                                            # room returns: judged once all the same
++    standin.reset()
++    standin.usage("0.03")
++    assert not late(confirm(token)) and is_step2(token)
++    assert row(token).no_pictures and entry(token) is None
++    assert not PictureEntry.objects.filter(state=PictureEntry.OPEN).exists()
++    assert PictureDay.objects.get().late_no_room == 1
++
++
++def test_ac3_with_no_claude_room_nothing_is_written_and_no_picture_check_is_made(settings):
++    at(1)
++    token = start()
++    at(8, 11)
++    jobs.sweep()
++    before = sorted(PictureEntry.objects.values_list("ref", "state", "release_at"))
++    settings.PLANNER_CLAUDE_CAP_KES = "1"
++    assert late(confirm(token))
++    assert sorted(PictureEntry.objects.values_list("ref", "state", "release_at")) == before
++    assert not row(token).no_pictures and not PictureDay.objects.exists()
++
++
++@pytest.mark.parametrize("room", [True, False])
++def test_ac3_a_plan_with_no_picture_entry_is_checked_as_a_late_confirmer(room):
++    at(1)
++    token = start()
++    PictureEntry.objects.all().delete()                      # made before this release
++    if not room:
++        fill_month(300)
++    at(3)
++    assert not late(confirm(token)) and is_step2(token)
++    assert row(token).no_pictures is not room
++    assert (entry(token) is not None) is room
++    if room:
++        assert (entry(token).kes, entry(token).release_at) == (20, None)
++
++
++def test_ac3_a_stopped_gate_at_a_late_confirm_marks_the_plan_and_keeps_a_kept_one(monkeypatch):
++    at(1)
++    kept, late_one = start(), start()
++    at(2)
++    standin.script(BAD_REPLY)
++    confirm(kept)
++    at(8, 11)
++    monkeypatch.setattr(picture_status, "gate", lambda record=None, now=None: picture_status.STOPPED)
++    confirm(kept)
++    confirm(late_one)
++    assert not row(kept).no_pictures and entry(kept).state == PictureEntry.OPEN
++    assert row(late_one).no_pictures and entry(late_one) is None
++
++
++@pytest.mark.parametrize("before", [True, False])
++def test_ac3_a_confirm_at_the_release_time_is_kept_or_late_checked_never_both(before):
++    at(1)
++    token = start()
++    old = row(token).set_aside_ref
++    clock.set(clock.eat(2027, 3, 8, 10, 0) - dt.timedelta(seconds=1 if before else 0))
++    standin.script(BAD_REPLY)
++    confirm(token)
++    assert PictureEntry.objects.filter(state=PictureEntry.OPEN).count() == 1
++    assert (entry(token).ref == old) is before
++    assert PictureDay.objects.filter(late_pictures=1).exists() is not before
++
++
++@pytest.mark.django_db(databases=["default", "audit", "planner"], transaction=True)
++def test_ac3_the_sweep_and_confirms_together_never_keep_and_release_one():
++    at(1)
++    tokens = [start() for _ in range(6)]
++    refs = [row(token).set_aside_ref for token in tokens]
++    clock.set(clock.eat(2027, 3, 8, 10, 0) - dt.timedelta(seconds=1))
++
++    def press(ref):
++        return lambda: claude_money.confirm_admit(ref)
++
++    def sweep():
++        clock.set(clock.eat(2027, 3, 8, 10, 0))
++        return claude_money.release_due()
++
++    results = _run_together([press(ref) for ref in refs] + [sweep])
++    for ref, (verdict, admission) in zip(refs, results):
++        assert verdict == claude_money.OK
++        old = PictureEntry.objects.get(ref=ref)
++        kept = PictureEntry.objects.get(ref=admission.set_aside)
++        assert kept.state == PictureEntry.OPEN and kept.release_at is None
++        if admission.set_aside != ref:                       # late checked: the old one was released
++            assert old.state == PictureEntry.RELEASED
++    assert PictureEntry.objects.filter(state=PictureEntry.OPEN).count() == 6
++
++
++@pytest.mark.parametrize("released", [True, False])
++def test_a_failed_plan_write_gives_the_picture_side_back(monkeypatch, released):
++    at(1)
++    token = start()
++    ref = row(token).set_aside_ref
++    at(8 if released else 3, 11)
++
++    def broken(*args, **kwargs):
++        raise RuntimeError("made-up plan write failure")
++
++    monkeypatch.setattr(plans, "_write_confirm", broken)
++    assert busy(confirm(token))
++    open_entries = list(PictureEntry.objects.filter(state=PictureEntry.OPEN))
++    if released:
++        assert open_entries == []                            # nothing links the new one
++    else:
++        assert [(e.ref, e.release_at) for e in open_entries] == [(ref, None)]   # stays kept
++    assert row(token).state == Plan.STATE_PRELIMINARY
+diff --git a/tests/test_planner_task049_pot.py b/tests/test_planner_task049_pot.py
+new file mode 100644
+index 0000000..7a2c754
+--- /dev/null
++++ b/tests/test_planner_task049_pot.py
+@@ -0,0 +1,340 @@
++"""TASK-049 (I-002 SLICE-012, FR-025, NFR-007, ADR-019, VER-037, VER-220): the
++picture pot. AC1 (start, pause, releases, stopped gate, budget pass), AC2 (the
++7-day fixture) and AC5 (komy's page equals the ledger).
++
++Made-up values only (CON-004): a picture budget of KES 300, a per-plan limit
++of KES 30 and a hold of KES 6; Claude's cap far above what these tests use, at
++the made-up rate of KES 100 for one US dollar (tests/conftest.py). Picture
++costs are written by `pay`, the test helper standing in for TASK-051's settle.
++No network, no key, both stand-ins.
++"""
++import datetime as dt
++from decimal import Decimal
++
++import pytest
++from django.core import mail  # noqa: F401 - the alert also goes out by the test mail backend
++from django.test import Client
++
++from apps.core import clock
++from apps.core.models import Alert
++from apps.planner import claude_money, jobs, picture_money, picture_provider, picture_status, standin, wording
++from apps.planner.models import ClaudeEntry, PictureEntry, PictureMonth, PicturePass
++from tests.test_planner_task036 import _plain, _wipe, paused, plan_rows, shown, submit
++from tests.test_planner_task037 import confirm, is_step2, late, open_plan, row
++from tests.test_planner_task039 import main_text
++from tests.test_planner_task048_gate import record
++
++pytestmark = pytest.mark.django_db(databases=["default", "audit", "planner"])
++
++MAR = dt.date(2027, 3, 1)
++APR = dt.date(2027, 4, 1)
++
++
++def _clean():
++    _wipe()
++    for model in (PictureEntry, PictureMonth, PicturePass):
++        model.objects.all().delete()
++
++
++@pytest.fixture(autouse=True)
++def pot_world(settings, monkeypatch):
++    monkeypatch.delenv("NAKURU_PLANNER_PUBLIC", raising=False)
++    monkeypatch.delenv("NAKURU_PLANNER_STANDIN_DELAY", raising=False)
++    monkeypatch.delenv("NAKURU_PLANNER_STANDIN_MODE", raising=False)
++    settings.PLANNER_PUBLIC = True
++    settings.PLANNER_CLAUDE_CAP_KES = "100000"
++    settings.PLANNER_CLAUDE_STEP1_MOST_USD = "0.04"
++    settings.PLANNER_CLAUDE_STEP2_MOST_USD = "0.06"
++    settings.PLANNER_PICTURE_BUDGET_KES = "300"
++    settings.PLANNER_PICTURE_LIMIT_KES = "30"
++    standin.reset()
++    standin.usage("0.03")
++    _clean()
++    yield
++    standin.reset()
++    _clean()
++
++
++# ---------------------------------------------------------------- helpers
++
++def at(day, hour=10, minute=0, month=3):
++    clock.set(clock.eat(2027, month, day, hour, minute))
++
++
++def recorded(month=MAR):
++    found = PictureMonth.objects.filter(month=month).first()
++    return Decimal(0) if found is None else found.recorded_kes
++
++
++def open_total():
++    return sum((e.kes for e in PictureEntry.objects.filter(state=PictureEntry.OPEN)), Decimal(0))
++
++
++def record_month(kes, month=MAR):
++    PictureMonth.objects.update_or_create(
++        month=month, defaults={"recorded_kes": Decimal(kes), "budget_kes": Decimal(300)})
++
++
++def pot(month=MAR):
++    """(recorded, open), after checking the budget holds."""
++    values = (recorded(month), open_total())
++    assert sum(values) <= 300, values
++    return values
++
++
++def entry(token):
++    return PictureEntry.objects.filter(ref=row(token).set_aside_ref).first()
++
++
++def pay(token, kes):
++    """Stands in for TASK-051's settle of a plan whose pictures are all made:
++    records the real cost, then releases the rest of the set-aside."""
++    ref = row(token).set_aside_ref
++    over = picture_money.record_cost(ref, Decimal(kes))
++    picture_money.release([ref])
++    return over
++
++
++def start():
++    token, html = submit()
++    assert shown(html)
++    return token
++
++
++def delete(token):
++    response = Client().post("/planner/en/delete/confirm/", {"form_token": token})
++    assert response.status_code == 200
++
++
++# ------------------------------------------------------------------ AC1
++
++def test_ac1_plans_start_until_the_pot_pauses_new_ones_and_the_budget_holds_after_each():
++    at(1)
++    record_month(200)
++    for number in range(1, 4):
++        token = start()
++        assert pot() == (200, 30 * number)
++        held = entry(token)
++        claude = ClaudeEntry.objects.get(ref=held.ref)
++        assert (held.kes, held.release_at) == (30, claude.release_at)
++        assert not row(token).no_pictures
++    _, html = submit()
++    assert paused(html) and not shown(html)
++    text = wording.text("message_pause", "en")
++    assert "until" not in text.lower() and "next month" not in text.lower()
++    assert plan_rows() == 3 and pot() == (200, 90)
++    form = Client().get("/planner/en/").content.decode()
++    assert paused(form) and 'type="submit"' not in form
++
++
++def test_ac1_the_fast_check_and_the_locked_step_agree_and_a_refused_step_writes_nothing():
++    at(1)
++    record_month("270.000001")
++    assert claude_money.fast_verdict() == claude_money.PAUSED
++    assert claude_money.admit() == (claude_money.PAUSED, None)
++    assert ClaudeEntry.objects.count() == 0 and PictureEntry.objects.count() == 0
++    record_month(270)                                       # exactly the budget fits
++    assert claude_money.fast_verdict() == claude_money.OK
++    assert claude_money.admit()[0] == claude_money.OK and pot() == (270, 30)
++
++
++def test_ac1_a_start_that_shows_nothing_and_delete_now_release_at_once():
++    at(1)
++    standin.script("this reply has no layout at all")
++    _, html = submit()
++    assert not shown(html) and pot() == (0, 0)
++    assert PictureEntry.objects.get().state == PictureEntry.RELEASED
++    standin.reset()
++    standin.usage("0.03")
++    token = start()
++    assert pot() == (0, 30)
++    ref = row(token).set_aside_ref
++    delete(token)
++    assert PictureEntry.objects.get(ref=ref).state == PictureEntry.RELEASED and pot() == (0, 0)
++
++
++def test_ac1_a_stopped_gate_starts_a_plan_with_no_pictures_and_keeps_earlier_set_asides(settings, monkeypatch):
++    at(1)
++    record_month(270)
++    earlier = start()
++    assert pot() == (270, 30)
++    made = record(launch_time="2026-01-01T00:00:00Z", lawyer_view={"reference": "MADE-UP", "date": "2026-01-01"})
++    settings.PLANNER_PICTURE_CREDENTIAL = "made-up-not-a-key"
++    monkeypatch.setattr(picture_status, "load_record", lambda path=None: made)
++    with picture_provider.use_test_provider():
++        assert picture_status.gate() == picture_status.STOPPED
++        token = start()
++    assert row(token).no_pictures and entry(token) is None
++    assert entry(earlier).state == PictureEntry.OPEN and pot() == (270, 30)
++
++
++def alerts_of(kind):
++    return Alert.objects.filter(kind=kind)
++
++
++def test_ac1_a_pass_is_recorded_alerted_and_pauses_until_a_release_brings_the_pot_back():
++    at(1)
++    record_month(180)
++    tokens = [start() for _ in range(4)]
++    assert pot() == (180, 120)
++    over = picture_money.record_cost(row(tokens[0]).set_aside_ref, Decimal(70))
++    assert over == 40                                        # 30 from the rest, no free room
++    assert (recorded(), open_total()) == (250, 90)
++    passed = PicturePass.objects.get()
++    assert (passed.month, passed.kes, passed.at) == (MAR, 40, clock.now())
++    assert alerts_of(picture_money.ALERT_PASSED).count() == 1
++    assert paused(submit()[1])
++    for token in tokens[1:]:
++        delete(token)
++    assert pot() == (250, 0)
++    start()
++    assert pot() == (250, 30)
++
++
++def test_ac1_the_month_change_also_brings_the_pot_back():
++    at(30, 10)
++    record_month(180)
++    tokens = [start() for _ in range(4)]
++    picture_money.record_cost(row(tokens[0]).set_aside_ref, Decimal(70))
++    assert paused(submit()[1])
++    at(1, 10, month=4)
++    start()
++    assert pot(APR) == (0, 120)                              # carried set-asides and the new one
++
++
++def test_ac1_a_cost_the_free_room_covers_records_no_pass():
++    at(1)
++    token = start()
++    assert picture_money.record_cost(row(token).set_aside_ref, Decimal(40)) == 0
++    assert pot() == (40, 0) and not PicturePass.objects.exists() and not alerts_of(picture_money.ALERT_PASSED)
++
++
++def test_the_tidy_up_releases_a_picture_set_aside_no_plan_names_and_deletes_it_later():
++    at(1)
++    claude_money.admit()                                     # killed before any plan row was made
++    assert pot() == (0, 30)
++    at(1, 13)
++    jobs.sweep()
++    assert pot() == (0, 0) and PictureEntry.objects.get().state == PictureEntry.RELEASED
++    at(1, 15)
++    jobs.sweep()
++    assert not PictureEntry.objects.exists()
++
++
++# ------------------------------------------------------------- AC2 and AC5
++
++def _figures(text):
++    """komy's picture figures against the ledger as it stands."""
++    rows = list(PictureEntry.objects.filter(state=PictureEntry.OPEN, kes__gt=0))
++    num = claude_money._num
++    total = sum((r.kes for r in rows), Decimal(0))
++    month = picture_money._month_of(clock.now())
++    assert f"Picture cost recorded: KES {num(recorded(month))}." in text
++    assert f"Picture set-asides open: KES {num(total)}. Free picture room: KES {num(300 - recorded(month) - total)}." in text
++    for label, group in (
++            ("awaiting a Confirm", [r for r in rows if r.release_at is not None]),
++            ("confirmed, step 2 not yet shown", [r for r in rows if r.release_at is None and r.shown_at is None]),
++            ("of confirmed plans with pictures missing", [r for r in rows if r.shown_at is not None])):
++        assert f"Picture set-asides {label}: {len(group)}, KES {num(sum((r.kes for r in group), Decimal(0)))}." in text
++    waiting = sorted(r.release_at for r in rows if r.release_at is not None)
++    for r in rows:
++        if r.release_at is not None:
++            assert f"KES {num(r.kes)}, release time {r.release_at.astimezone(clock.EAT):%Y-%m-%d %H:%M}" in text
++    after = f"{waiting[0].astimezone(clock.EAT):%Y-%m-%d %H:%M}" if waiting else "none waiting"
++    assert f"Picture pot next release time: {after}." in text
++
++
++def test_ac2_and_ac5_the_7_day_fixture_amount_by_amount_with_komys_page(world):
++    at(1)
++    record_month(180)
++    at(2, 10)
++    a, b, c, d = [start() for _ in range(4)]
++    assert pot() == (180, 120)
++    at(2, 11)
++    assert paused(submit()[1])                               # 330 would be over
++    assert pot() == (180, 120)
++    text = main_text(world)
++    _figures(text)
++    assert "Picture budget this month: KES 300." in text
++    assert "Picture set-asides awaiting a Confirm: 4, KES 120." in text
++    assert "release time 2027-03-09 10:00" in text
++    assert "either pot paused new plans: 1." in text
++    assert "Picture pot warning: free room is under KES 1000." in text
++
++    at(4)
++    assert not late(confirm(a)) and is_step2(a)
++    assert pot() == (180, 120)
++    _figures(main_text(world))
++    assert "pictures missing: 1, KES 30." in main_text(world)
++    pay(a, 24)
++    assert pot() == (204, 90)
++
++    at(5)
++    open_plan(b)
++    at(7)
++    assert not late(confirm(d)) and is_step2(d)
++    pay(d, 24)
++    assert pot() == (228, 60)
++    at(8)
++    open_plan(b)
++    assert pot() == (228, 60)
++    _figures(main_text(world))
++
++    at(9, 11)
++    jobs.sweep()
++    assert pot() == (228, 0) and picture_money.free_room(clock.now()) == 72
++    _figures(main_text(world))
++    at(10)
++    f = start()
++    assert pot() == (228, 30) and picture_money.free_room(clock.now()) == 42
++    _figures(main_text(world))
++
++    at(11)
++    assert not late(confirm(b)) and is_step2(b)              # 228 + 30 + 30 = 288
++    assert entry(b).kes == 30 and entry(b).release_at is None and not row(b).no_pictures
++    assert pot() == (228, 60)
++    pay(b, 24)
++    assert pot() == (252, 30) and picture_money.free_room(clock.now()) == 18
++
++    at(12)
++    assert not late(confirm(c)) and is_step2(c)              # 252 + 30 + 30 = 312
++    assert row(c).no_pictures and entry(c) is None
++    assert pot() == (252, 30)
++    at(13)
++    open_plan(c)
++    confirm(c)
++    assert row(c).no_pictures and entry(c) is None and pot() == (252, 30)
++    assert entry(f).state == PictureEntry.OPEN
++    text = main_text(world)
++    _figures(text)
++    assert "Late picture confirmations this month: 1 given pictures, 1 with no room, 0 turned away for Claude." in text
++
++
++def test_ac5_claude_turned_away_passes_and_both_warnings(world, settings):
++    settings.PLANNER_PICTURE_BUDGET_KES = "20000"
++    at(1)
++    token = start()
++    text = main_text(world)
++    assert "Picture pot warning" not in text
++    at(9)
++    settings.PLANNER_CLAUDE_CAP_KES = "1"
++    assert late(confirm(token))
++    for day in (9, 10, 11):
++        at(day)
++        assert paused(submit()[1])                           # the Claude pot alone pauses
++    text = main_text(world)
++    assert "0 given pictures, 0 with no room, 1 turned away for Claude." in text
++    assert "either pot paused new plans: 3." in text
++    assert "Picture pot warning: either pot paused new plans on 3 of the last 7 days." in text
++    picture_money.record_cost(None, Decimal(20001))
++    text = main_text(world)
++    assert "Picture budget passed by KES 1 on 2027-03-11 10:00." in text
++    assert "Free picture room: KES -1." in text
++
++
++def test_ac5_exactly_1000_of_free_room_does_not_warn(world, settings):
++    settings.PLANNER_PICTURE_BUDGET_KES = "1000"
++    at(1)
++    assert "free room is under" not in main_text(world)
++    start()
++    assert "free room is under KES 1000" in main_text(world)
+diff --git a/tests/test_planner_task049_settings_restore.py b/tests/test_planner_task049_settings_restore.py
+new file mode 100644
+index 0000000..f124e24
+--- /dev/null
++++ b/tests/test_planner_task049_settings_restore.py
+@@ -0,0 +1,223 @@
++"""TASK-049 AC6 (VER-210 picture part, VER-216 (3) rate part, VER-206 restore
++part): a picture money-settings change, the 3-holds rule, the rate warning and
++the picture pot after a platform database restore.
++
++Made-up values only (CON-004): budget KES 300, per-plan limit KES 30.
++"""
++import datetime as dt
++import io
++from decimal import Decimal
++
++import pytest
++from django.apps import apps as django_apps
++from django.core.exceptions import ImproperlyConfigured
++from django.core.management import call_command
++from django.core.management.base import CommandError
++from django.test import Client
++
++from apps.core import clock
++from apps.core.models import Alert
++from apps.planner import claude_money, picture_money, standin
++from apps.planner.models import ClaudeEntry, ClaudeMonth, ClaudeRate, PictureEntry, PictureMonth, PicturePass, Plan
++from tests.test_content_backoffice import komy_client
++from tests.test_planner_task036 import _wipe, busy, shown, submit
++from tests.test_planner_task037 import row
++from tests.test_planner_task039 import main_text
++from tests.test_planner_task040 import make_plan
++
++pytestmark = pytest.mark.django_db(databases=["default", "audit", "planner"])
++
++NOW = clock.eat(2027, 6, 14, 12, 0)
++JUN = dt.date(2027, 6, 1)
++SEVEN = dt.timedelta(days=7)
++
++
++@pytest.fixture(autouse=True)
++def world_of_pots(settings, monkeypatch):
++    monkeypatch.delenv("NAKURU_PLANNER_PUBLIC", raising=False)
++    settings.PLANNER_PUBLIC = True
++    settings.PLANNER_CLAUDE_CAP_KES = "100"
++    settings.PLANNER_CLAUDE_STEP1_MOST_USD = "0.04"
++    settings.PLANNER_CLAUDE_STEP2_MOST_USD = "0.06"
++    settings.PLANNER_PICTURE_BUDGET_KES = "300"
++    settings.PLANNER_PICTURE_LIMIT_KES = "30"
++    standin.reset()
++    standin.usage("0.03")
++    _wipe()
++    clock.set(NOW)
++    yield
++    standin.reset()
++    _wipe()
++
++
++def start():
++    token, html = submit()
++    assert shown(html)
++    return token
++
++
++# ------------------------------------------------------- a settings change
++
++@pytest.mark.parametrize("name,value", [
++    ("PLANNER_PICTURE_HOLD_KES", "7"), ("PLANNER_PICTURE_HOLD_USD", "0.045"),
++    ("PLANNER_PICTURE_LIMIT_KES", "40"), ("PLANNER_PICTURE_MODEL", "made-up-alias"),
++    ("PLANNER_PICTURE_MODEL_VERSION", "made-up-version"), ("PLANNER_PICTURE_COMPLEXITY", "low"),
++])
++def test_ac6_a_settings_change_goes_through_the_resizing_step_and_keeps_open_amounts(settings, name, value):
++    token = start()
++    before = picture_money.fingerprint()
++    setattr(settings, name, value)
++    assert picture_money.fingerprint() != before
++    _, html = submit()
++    assert busy(html)                                        # not yet re-sized: nothing starts
++    assert "picture money settings" in Alert.objects.get(kind="planner_settings_changed").message
++    assert claude_money.resize() == (claude_money.RESIZED, 0)
++    assert picture_money.settings_match()
++    assert PictureEntry.objects.get(ref=row(token).set_aside_ref).kes == 30
++    second = start()
++    assert PictureEntry.objects.get(ref=row(second).set_aside_ref).kes == picture_money.limit_kes()
++    assert claude_money.resize() == (claude_money.UNCHANGED, 0)
++
++
++def test_ac6_3_holds_over_the_limit_are_refused_and_3_that_fit_are_accepted(settings):
++    start()
++    settings.PLANNER_PICTURE_HOLD_KES = "10.000001"
++    recorded = picture_money.PictureSettings.objects.get().fingerprint
++    assert claude_money.resize() == (claude_money.REFUSED, 0)
++    with pytest.raises(CommandError, match="3 picture holds"):
++        call_command("resize_claude_money", stdout=io.StringIO())
++    with pytest.raises(ImproperlyConfigured):
++        django_apps.get_app_config("planner").ready()         # the web process does not start
++    assert picture_money.PictureSettings.objects.get().fingerprint == recorded
++    settings.PLANNER_PICTURE_HOLD_KES = "10"
++    django_apps.get_app_config("planner").ready()
++    assert claude_money.resize()[0] == claude_money.RESIZED
++
++
++def test_ac6_the_settings_in_force_hold_komys_k9_values(settings):
++    for name in ("PLANNER_PICTURE_BUDGET_KES", "PLANNER_PICTURE_LIMIT_KES"):
++        delattr(settings, name)
++    assert (picture_money.budget_kes(), picture_money.limit_kes(), picture_money.hold_kes()) == (10000, 20, 6)
++    assert picture_money.hold_usd() == Decimal("0.040")
++    assert (picture_money.model_alias(), picture_money.model_version(), picture_money.complexity()) == (
++        "gpt-image-2.6-flare", "gpt-image-2.6-flare", "medium")
++    assert picture_money.holds_fit()
++
++
++# ------------------------------------------------------- the rate warning
++
++def test_ac6_a_rate_that_leaves_the_hold_below_cost_warns_saves_and_alerts_once(world):
++    komy = komy_client(Client(), world.komy)
++    text = main_text(world, komy)
++    assert "above 150, the picture hold of KES 6 is below its dollar figure" in text
++    assert "Picture hold warning" not in text
++
++    def save(rate):
++        assert komy.post("/komy/planner/", {"rate": rate}).status_code == 302
++        assert claude_money.current_rate() == Decimal(rate)
++
++    alerts = Alert.objects.filter(kind=picture_money.ALERT_RATE)
++    save("150")
++    assert alerts.count() == 0
++    save("200")
++    assert alerts.count() == 1
++    assert alerts.get().message.startswith("Picture hold below cost at this rate")
++    assert "Picture hold warning: at the rate now" in main_text(world, komy)
++    save("130")
++    save("200")
++    assert alerts.count() == 1                               # once for each rate
++    save("160")
++    assert alerts.count() == 2
++
++
++# ------------------------------------------------------------- the restore
++
++def make_entry(ref, release_at):
++    PictureEntry.objects.create(ref=ref, kind=PictureEntry.SET_ASIDE, kes=30, release_at=release_at,
++                                created_at=NOW - dt.timedelta(days=3))
++
++
++def within_limits():
++    open_kes = sum((e.kes for e in PictureEntry.objects.filter(state=PictureEntry.OPEN)), Decimal(0))
++    found = PictureMonth.objects.filter(month=JUN).first()
++    assert open_kes + (found.recorded_kes if found else 0) <= 300
++    claude = sum((e.usd for e in ClaudeEntry.objects.filter(state=ClaudeEntry.OPEN)), Decimal(0)) * 100
++    month = ClaudeMonth.objects.filter(month=JUN).first()
++    assert claude + (month.recorded_kes if month else 0) <= 100
++
++
++def command(name, *args):
++    out = io.StringIO()
++    call_command(name, *args, stdout=out)
++    within_limits()
++    print(f"{name} said: {out.getvalue().strip()}\n  after it: {amounts()}")
++    return out.getvalue()
++
++
++def amounts():
++    """Both pots' June figures in KES, for the rehearsal record."""
++    picture = PictureMonth.objects.filter(month=JUN).first()
++    claude = ClaudeMonth.objects.filter(month=JUN).first()
++    open_picture = sum((e.kes for e in PictureEntry.objects.filter(state=PictureEntry.OPEN)), Decimal(0))
++    open_claude = sum((e.usd for e in ClaudeEntry.objects.filter(state=ClaudeEntry.OPEN)), Decimal(0)) * 100
++    return (f"picture recorded {(picture.recorded_kes if picture else Decimal(0)):.2f}, open {open_picture:.2f}, "
++            f"budget 300; Claude recorded {(claude.recorded_kes if claude else Decimal(0)):.2f}, "
++            f"open {open_claude:.2f}, cap 100")
++
++
++def of(plan):
++    return PictureEntry.objects.filter(ref=plan.set_aside_ref).first()
++
++
++def test_ac6_the_restore_steps_put_the_picture_pot_right(monkeypatch):
++    kept_after = make_plan(first_start=NOW - dt.timedelta(days=2), kept=NOW - dt.timedelta(hours=1))
++    make_entry(kept_after.set_aside_ref, NOW + dt.timedelta(days=5))   # restored before the Confirm
++    past = make_plan(first_start=NOW - dt.timedelta(days=9))
++    make_entry(past.set_aside_ref, NOW - dt.timedelta(days=2))
++    missing = make_plan(first_start=NOW - dt.timedelta(days=1))
++    step2 = make_plan(state=Plan.STATE_STEP2, first_start=NOW - dt.timedelta(days=1))
++    shown_after = make_plan(state=Plan.STATE_STEP2, first_start=NOW - dt.timedelta(days=3))
++    make_entry(shown_after.set_aside_ref, NOW + dt.timedelta(days=4))   # restored before its Confirm
++    none = make_plan(first_start=NOW - dt.timedelta(days=1))
++    _mark(none)
++    running = make_plan(state=Plan.STATE_WRITING, ref=None, started=NOW - dt.timedelta(minutes=2))
++
++    print(f"restored state, before the steps: {amounts()}")
++    command("reconcile_claude_pot")
++    out = command("reconcile_picture_pot")
++    assert out.strip() == ("Picture set-asides re-created: 1. Set-asides kept again: 2. "
++                           "Set-asides released: 1. Running attempts cleared: 0.")
++    assert (of(kept_after).state, of(kept_after).release_at) == (PictureEntry.OPEN, None)
++    assert of(past).state == PictureEntry.RELEASED
++    assert (of(missing).state, of(missing).release_at, of(missing).kes) == (
++        PictureEntry.OPEN, missing.first_start_at + SEVEN, 30)
++    assert of(step2) is None and of(none) is None
++    assert (of(shown_after).state, of(shown_after).release_at) == (PictureEntry.OPEN, None)
++    assert command("reconcile_picture_pot").strip() == (
++        "Picture set-asides re-created: 0. Set-asides kept again: 0. Set-asides released: 0. "
++        "Running attempts cleared: 0.")
++    assert running is not None
++    out = command("record_picture_restore_correction", "2027-06-14", "0.35")
++    assert "Recorded KES 35 for 2027-06-14" in out and "now KES 35." in out
++    assert not PicturePass.objects.exists()
++
++
++def _mark(plan):
++    from apps.planner import plans
++
++    plans.mark_no_pictures(plan)
++
++
++def test_the_picture_correction_adds_each_run_records_a_pass_and_needs_a_rate():
++    command("record_picture_restore_correction", "2027-06-13", "1.5")
++    command("record_picture_restore_correction", "2027-06-13", "1.5")
++    assert PictureMonth.objects.get(month=JUN).recorded_kes == 300
++    call_command("record_picture_restore_correction", "2027-06-14", "0.01", stdout=io.StringIO())
++    assert PicturePass.objects.get().kes == 1
++    for bad in (("2027-06-15", "1"), ("2027-06-14", "0"), ("2027-06-14", "x"), ("nonsense", "1")):
++        with pytest.raises(CommandError):
++            call_command("record_picture_restore_correction", *bad)
++    ClaudeRate.objects.all().delete()
++    with pytest.raises(CommandError, match="No exchange rate"):
++        call_command("record_picture_restore_correction", "2027-06-14", "1")
++    assert PictureMonth.objects.get(month=JUN).recorded_kes == 301

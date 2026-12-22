@@ -20,7 +20,13 @@
 > R-01 to R-14 table, as SRC-016, and komy's answers to Q-062 and Q-063
 > (readings R-21 to R-24 confirmed as worded) as SRC-017, and komy's answer
 > to Q-064 (a landlord listing their own home also gets a strike in E6 and E7,
-> changing R-21) as SRC-018 (see `01-stakeholders.md`).
+> changing R-21) as SRC-018, and komy's answers to Q-065 to Q-068 (viewing
+> timing in the hold, renting elsewhere during the signing days, a lapsed
+> subscription, one strike for a landlord listing their own home, fourth
+> review) as SRC-019 (see `01-stakeholders.md`).
+> Rework pass for review requirements-003 (F-020 to F-025): komy's answers to
+> Q-065 to Q-067 are applied (SRC-019); gaps they leave are proposed as
+> PQ-69 and PQ-70 at the end of this file.
 > Rework pass for review requirements-002 (F-013 to F-019): komy's answers to
 > Q-056 to Q-060 are applied (SRC-016). Readings this round could not avoid
 > were R-21 to R-24; komy confirmed them as worded in Q-062 and Q-063 (SRC-017).
@@ -128,7 +134,9 @@ landlord, Q-006):
    own ID when an agent or caretaker lists (Q-049).
 3. The lister account pays one monthly subscription, also when an agent lists
    many homes (FR-003, Q-034); amounts and any tiers Q-030; grace period for
-   an unpaid subscription Q-043.
+   an unpaid subscription Q-043. If it lapses, a hold and signing days
+   already running carry on to their end, and the home takes no new
+   reservations (Q-066).
 4. When an agent or caretaker lists, the landlord also has their own account
    with phone and ID, and approves each listing in the app before it goes
    live (FR-028, Q-040); that approval also counts as the landlord's
@@ -172,10 +180,14 @@ Renter side:
    home is held for 3 days (FR-020, NFR-001). The money is held by a licensed
    payment provider, not by the app, until the outcome is clear (CON-004,
    Q-039).
-10. The renter books a viewing time in the app; the lister (the landlord, or
+10. The renter books a viewing time in the app, at least 24 hours before
+    the hold ends and for a time before the hold ends; a later request
+    counts as change of mind (Q-065); the lister (the landlord, or
     the agent or caretaker who listed the home, Q-059) confirms the time in
     the app within 12 hours of the request; if not, the renter may ask
-    again or cancel with a full refund; if the lister offers only a time
+    again or cancel with a full refund; a renter who turns down two times
+    the lister offers inside the hold has changed their mind (Q-065); if
+    the lister offers only a time
     after the hold ends, the renter may accept it, which extends the hold to
     that time, or cancel with a full refund; at the viewing the renter checks
     in with the phone's location, and the lister taps "I'm here" with the
@@ -195,12 +207,13 @@ Renter side:
     within 48 hours (NFR-009, Q-045); a disagreement not decided in time
     refunds the renter (Q-045). After a match the home stays held for the
     renter until both sign or the 5-day signing deadline passes (Q-056). A
-    landlord who refuses to rent after a match,
+    landlord who refuses to rent after a match, including renting the home
+    to someone else during the signing days (Q-066),
     or whose mismatch is confirmed, gets a strike, and so does the agent or
     caretaker who listed the home; when an agent or caretaker fails a duty
     they carry for the landlord, both they and the landlord get a strike
-    (Q-059); a landlord who lists their own home gets a strike for the same
-    failures, E6 and E7 (Q-064); strikes expire after 12 months; 3 strikes
+    (Q-059); a landlord who lists their own home gets one strike for the same
+    failures, E6 and E7 (Q-064, Q-067); strikes expire after 12 months; 3 strikes
     and the person is removed; forged documents mean removal at once
     (FR-031, Q-039, Q-042, Q-052).
 13. The renter takes move-in photos and keeps them in the app (FR-023). The
@@ -241,7 +254,7 @@ back on portals, social media, agents and in-person viewings (SRC-007).
 | Renter's payment fails or is reversed | open | Q-043 |
 | Payment provider or the app is down during a hold | open | Q-043, Q-029 |
 | A floor area is more than 5% off the real size (the 5% is a share of the tape-measured floor area, Q-060) | counts as a mismatch; shown with photos of a tape measure along the length and width; odd-shaped rooms are measured on their main rectangle, with a note (NFR-005, Q-023, Q-048) | none |
-| Subscription not paid | listing stops being shown; deleted 6 months after it stops being paid for (Q-038) | grace period before listings stop (Q-043) |
+| Subscription not paid | listing stops being shown; deleted 6 months after it stops being paid for (Q-038); a hold or signing days already running on one of its homes carry on to their end under "Hold end states", and the home takes no new reservations (Q-066, SRC-019) | grace period before listings stop (Q-043) |
 | A landlord, agent or caretaker gets 3 strikes within 12 months | removed; cannot sign up again with the same ID, enforced by a scrambled marker of the ID number kept 5 years (FR-025, Q-058); a home of a removed landlord on hold is refunded in full (FR-031, Q-039, Q-042, Q-044, Q-052) | none |
 | Forged documents found | removal at once, decided by the registration approver and checked by the backup person (FR-031, Q-052) | none |
 | Confirmed mismatches reach 1 per 20 in-person viewings in a month in one country | if the country had at least 20 in-person viewings that month, new listings in that country pause while komy reviews; below 20, no pause and each mismatch is reviewed one by one; strikes still apply (FR-034, Q-047, Q-060) | none |
@@ -258,7 +271,23 @@ After a match, the fee is paid out to the landlord only when both landlord
 and renter have signed the contract in the app (Q-044 (g), which settles how
 Q-017 "paid to landlord" fits with the Q-039 refund when the landlord then
 refuses). On change of mind (E2, E3, E12, E13) the fee goes to the landlord
-at once (Q-044 (h)). Refunds are sent within 3 days (NFR-006). After the
+at once (Q-044 (h)). Viewing timing (Q-065, SRC-019): the renter must ask
+for a viewing at least 24 hours before the hold ends, and only for a time
+before the hold ends; a later request is not booked and counts as change of
+mind (E12); with the request at least 24 hours before the end, the lister's
+12 hours to confirm always fit inside the hold. A time the lister offers
+that the renter accepts is the confirmed viewing time; a renter who turns
+down two times the lister offered inside the hold has changed their mind
+(E12). Renting elsewhere (Q-066, SRC-019): the app learns that the landlord
+rented the home to someone else when the landlord marks the home rented, or
+when the renter or the support team reports it; a report the other side
+disputes is a disagreement the support team decides (Q-045). Before a match
+this is E9; after a match it is backing out, E8. E8 and E17 (a) give the
+same outcome (refund and one landlord strike); whichever is recorded first
+ends the hold, so one hold never gives the landlord two strikes, and E17 (a)
+applies only when no E8 was recorded in the 5 days. Subscription lapse
+(Q-066): a hold or signing days already running carry on to their end in
+this table, and the home takes no new reservations. Refunds are sent within 3 days (NFR-006). After the
 renter confirms a match, landlord and renter have 5 days to sign; if either
 has not signed by then, the hold ends in E17 (Q-054, SRC-015). If those 5
 days run past the 3-day hold, the home stays held for that renter until the
@@ -266,7 +295,9 @@ signing deadline and nobody else can reserve it (Q-056, SRC-016).
 
 Who acts for the home: in E5, E6, E7, E13 and E14, "lister" means the
 landlord when the landlord listed the home, or the agent or caretaker who
-listed it; that person confirms viewing times and attends (Q-059). The
+listed it; that person confirms viewing times and attends (Q-059). When the
+landlord listed the home, landlord and lister are one person, so each E6 or
+E7 gives one strike, not two (Q-067, SRC-019). The
 landlord still approves the listing, signs the contract and receives the fee
 (Q-059). Presence at a viewing is recorded by check-in: the renter checks in
 with the phone's location and the lister taps "I'm here" with the phone's
@@ -284,13 +315,13 @@ renter (Q-020, Q-042, Q-045).
 | E3 | Renter refuses the same contract terms that were shown before paying | counts as change of mind: landlord, at once | Q-041, Q-044 (h) | none |
 | E4 | Landlord changes the contract terms after the renter paid, and the renter does not accept | renter refunded | Q-039, Q-041 | none |
 | E5 | Lister confirmed a viewing time in the app and the renter did not check in within 30 minutes of it | landlord, when the missed viewing is recorded; no refund | Q-039, Q-057, Q-062 (R-22) | none; this also applies when the lister did not check in either (R-22, confirmed Q-062) |
-| E6 | Lister did not confirm a requested viewing time within 12 hours of the request and the renter cancels, or the lister never confirmed any time before the hold ended | renter gets a full refund (the renter may instead ask for another time, and the hold goes on); when an agent or caretaker listed the home, R-21 gives them and the landlord a strike (Q-059, confirmed Q-062); when the landlord listed it, the landlord gets a strike (Q-064) | Q-039, Q-044 (e), Q-051 (R-10), Q-059, Q-062 (R-21), Q-064 | none |
-| E7 | Renter checked in within 30 minutes of the confirmed time and the lister did not tap "I'm here" within those 30 minutes (lister absent) | renter refunded; when an agent or caretaker listed the home, R-21 gives them and the landlord a strike (Q-059, confirmed Q-062); when the landlord listed it, the landlord gets a strike (Q-064) | Q-039, Q-057, Q-059, Q-062 (R-21), Q-064 | none |
-| E8 | Renter confirmed a match and the landlord then refuses to rent | renter gets a full refund; landlord gets a strike | Q-039 | none |
-| E9 | Landlord rents the home to someone else during the hold, including the signing days after a match (Q-056); no other renter can reserve it in the app meanwhile | renter refunded | Q-020, Q-056 | none |
+| E6 | Lister did not confirm a requested viewing time within 12 hours of the request and the renter cancels, or the lister never confirmed any time before the hold ended | renter gets a full refund (the renter may instead ask for another time, and the hold goes on); when an agent or caretaker listed the home, R-21 gives them and the landlord a strike (Q-059, confirmed Q-062); when the landlord listed it, the landlord gets one strike (Q-064, Q-067) | Q-039, Q-044 (e), Q-051 (R-10), Q-059, Q-062 (R-21), Q-064, Q-065, Q-067 | whether offering a different time inside the hold within 12 hours meets the duty to confirm, and which end state applies when the renter turned down one offered time and no time is agreed before the hold ends (PQ-69) |
+| E7 | Renter checked in within 30 minutes of the confirmed time and the lister did not tap "I'm here" within those 30 minutes (lister absent) | renter refunded; when an agent or caretaker listed the home, R-21 gives them and the landlord a strike (Q-059, confirmed Q-062); when the landlord listed it, the landlord gets one strike (Q-064, Q-067) | Q-039, Q-057, Q-059, Q-062 (R-21), Q-064, Q-067 | none |
+| E8 | Renter confirmed a match and the landlord then refuses to rent, including renting the home to someone else during the signing days (backing out, Q-066) | renter gets a full refund; landlord gets one strike; recorded first, it ends the hold before E17 (a) can | Q-039, Q-066 | none |
+| E9 | Before the renter confirmed a match, the landlord rents the home to someone else during the hold; no other renter can reserve it in the app meanwhile; after a match the same facts are E8 (Q-066) | renter refunded | Q-020, Q-066 | none |
 | E10 | Mismatch confirmed by the support team | renter refunded; landlord gets a strike, and so does the agent or caretaker who listed the home | Q-020, Q-042, Q-052 | none |
 | E11 | Mismatch alert rejected by the support team | not an end by itself: the hold continues for its remaining time plus the time the review took, then ends in another state from this table | Q-042, Q-044 (a) | none |
-| E12 | Renter never asks for a viewing time during the 3 days | counts as change of mind: landlord, at once when the hold ends | Q-044 (b) | none |
+| E12 | (a) Renter has not asked for a viewing time at least 24 hours before the hold ends (a later request is not booked), or (b) renter turned down two viewing times the lister offered inside the hold | counts as change of mind: landlord, at once when the hold ends | Q-044 (b), Q-065 | whether the hold ends at the 24-hour mark or at the second refusal rather than at the hold end (PQ-70) |
 | E13 | Renter and lister both checked in within 30 minutes of the confirmed time, and the renter records neither match nor mismatch before the hold ends | counts as change of mind: landlord, at once when the hold ends | Q-044 (c), Q-057 | none |
 | E14 | The only viewing time the lister offers is after the hold would end | the renter either accepts it, and the hold extends to that time and then ends in another state from this table, or cancels and gets a full refund | Q-044 (d) | none |
 | E15 | Landlord removed (3 strikes or forged documents) while one of their homes is on hold | renter gets a full refund | Q-044 (f), Q-052 | whether the same applies when the agent or caretaker who listed the home is removed (Q-055) |
@@ -332,7 +363,7 @@ worded below (SRC-017).
 
 | Id | Rule as confirmed (Q-062, Q-063) | Used in | Recorded words |
 | --- | --- | --- | --- |
-| R-21 | "If the agent fails" means an agent or caretaker who listed the home caused E6 (no confirmation within 12 hours, renter cancels, or no time ever confirmed) or E7 (absent at the confirmed viewing); each such end adds one strike to them and one to the landlord. Changed by Q-064 (SRC-018): a landlord who lists their own home and causes E6 or E7 gets one strike, the same as an agent (this replaces "gets no strike in E6 or E7, as before") | FR-031, E6, E7 | Q-059 "If the agent fails, both the agent and the landlord get a strike"; Q-064 "No, give a strike" |
+| R-21 | "If the agent fails" means an agent or caretaker who listed the home caused E6 (no confirmation within 12 hours, renter cancels, or no time ever confirmed) or E7 (absent at the confirmed viewing); each such end adds one strike to them and one to the landlord. Changed by Q-064 (SRC-018): a landlord who lists their own home and causes E6 or E7 gets one strike, the same as an agent (this replaces "gets no strike in E6 or E7, as before"); Q-067 (SRC-019) confirms that is one strike, not two, because landlord and lister are one person | FR-031, E6, E7 | Q-059 "If the agent fails, both the agent and the landlord get a strike"; Q-064 "No, give a strike"; Q-067 "Approve all, continue" (one strike, not two) |
 | R-22 | When neither renter nor lister checks in within 30 minutes of a confirmed viewing time, the hold ends in E5 (fee to the landlord) | FR-029, E5 | Q-039 "the renter did not come = no refund"; Q-057 does not cover this case (SRC-016) |
 | R-23 | The 5 years for the scrambled ID-number marker count from the date the person is removed | FR-025, FR-031 | Q-058 "kept for 5 years, lawyer to confirm the period" |
 | R-24 | A rented home's listing, not only its tour, is kept one year from the rented date | FR-025, BR-014 | R-04 names "tour and move-in photos"; Q-024 "keep one year mentioned if rented" |
@@ -454,13 +485,13 @@ Owning-gate: 2
 Links: OUTCOME-001
 Applies-to: Kenya and Qatar (amount per country: Q-030)
 Statement: Each lister account (a landlord listing their own home, or the agent or caretaker listing for landlords) pays one monthly subscription to list homes in the app; an agent with many homes pays one subscription, not one per home or per landlord; listings stop being shown when the subscription is not paid.
-Source: SRC-010 (Q-005), SRC-012 (Q-021), SRC-013 (Q-034, Q-038)
+Source: SRC-010 (Q-005), SRC-012 (Q-021), SRC-013 (Q-034, Q-038), SRC-019 (Q-066)
 Rationale: komy chose a monthly subscription as the listing income and approved one subscription per lister account (Q-034).
 Owner: sponsor
 Priority: must
 Consequence-of-omission: The service has no income from listings as komy planned, and it is unclear who pays when an agent lists.
 Example: Given an agent who lists homes for three landlords and whose subscription is paid for May, when they register a fourth home in May and its landlord approves it, then it can be published with no further subscription.
-Acceptance-oracle: (1) No listing is published unless the subscription of the lister account that registered it is paid for the current month. (2) Each subscription payment is recorded against the lister account. (3) An agent account with several homes pays one subscription. (4) Whether a grace period applies before listings stop is excluded until Q-043 is answered.
+Acceptance-oracle: (1) No listing is published unless the subscription of the lister account that registered it is paid for the current month. (2) Each subscription payment is recorded against the lister account. (3) An agent account with several homes pays one subscription. (4) Whether a grace period applies before listings stop is excluded until Q-043 is answered. (5) When the subscription lapses, a hold or signing days already running on one of the account's homes carry on to their end, and no new reservation of that home is accepted (Q-066).
 Assumptions: Q-034 said the subscription is "possibly tiered by number of homes"; whether tiers exist and their amounts are not decided (Q-030). The landlord's own account, when used only to approve an agent's or caretaker's listings, pays no subscription (R-07, confirmed Q-051).
 Dependencies: FR-003, FR-028
 Open-questions: Q-030, Q-043
@@ -469,14 +500,14 @@ Open-questions: Q-030, Q-043
 Owning-gate: 2
 Links: OUTCOME-001
 Applies-to: Kenya and Qatar (Kenya payment rules: RISK-004; Qatar: pending RN-05)
-Statement: A renter with an account may pay a reservation fee, a share of the monthly rent, that holds the home for 3 days, extended only in the three cases komy set (a rejected mismatch alert, E11; a viewing time after the hold that the renter accepts, E14; and, after the renter confirms a match, until both sign or the 5-day signing deadline passes, during which nobody else can reserve it, Q-056); the money is held by a licensed payment provider, not the app, until the outcome is clear; the fee goes only to the landlord, never to an agent or caretaker; each way the hold can end has the outcome set out in "Hold end states" (E1 to E15, E17): in short, the landlord gets the fee, counted toward the first rent, when the renter confirms a match and both sides then sign the contract; the landlord gets it at once when the renter changes their mind, refuses the contract terms shown before paying, never asks for a viewing, or views but gives no verdict by the end of the hold, and when the renter does not come to a confirmed viewing; the renter is refunded within 3 days when the lister (the landlord, or the agent or caretaker who listed the home, Q-059) does not confirm a viewing time within 12 hours and the renter cancels, never confirms one, or is absent at the viewing (only the renter checked in within 30 minutes of the viewing time, Q-057), when the landlord rents elsewhere, refuses to rent after a match, changes the contract terms after payment, or is removed during the hold, when a mismatch is confirmed, when the renter cancels because the only time offered is after the hold, and when the support team does not decide a disagreement in time; after a match both sides have 5 days to sign: a landlord who has not signed by then refunds the renter in full and gets a strike, a renter who has not signed counts as change of mind, and if neither signed the renter is refunded with no strike (E17); the app support team settles disagreements.
-Source: SRC-009 (Q-001), SRC-010 (Q-005, Q-017), SRC-012 (Q-020, Q-021), SRC-013 (Q-033, Q-039, Q-040, Q-041, Q-042), SRC-014 (Q-044, Q-045), SRC-015 (Q-054), SRC-016 (Q-056, Q-057, Q-059), SRC-017 (Q-062)
+Statement: A renter with an account may pay a reservation fee, a share of the monthly rent, that holds the home for 3 days, extended only in the three cases komy set (a rejected mismatch alert, E11; a viewing time after the hold that the renter accepts, E14; and, after the renter confirms a match, until both sign or the 5-day signing deadline passes, during which nobody else can reserve it, Q-056); the money is held by a licensed payment provider, not the app, until the outcome is clear; the fee goes only to the landlord, never to an agent or caretaker; each way the hold can end has the outcome set out in "Hold end states" (E1 to E15, E17): in short, the landlord gets the fee, counted toward the first rent, when the renter confirms a match and both sides then sign the contract; the landlord gets it at once when the renter changes their mind, refuses the contract terms shown before paying, does not ask for a viewing at least 24 hours before the hold ends or turns down two viewing times offered inside the hold (Q-065), or views but gives no verdict by the end of the hold, and when the renter does not come to a confirmed viewing; the renter is refunded within 3 days when the lister (the landlord, or the agent or caretaker who listed the home, Q-059) does not confirm a viewing time within 12 hours and the renter cancels, never confirms one, or is absent at the viewing (only the renter checked in within 30 minutes of the viewing time, Q-057), when the landlord rents elsewhere before a match, refuses to rent after a match (renting elsewhere during the signing days counts as refusing, with a strike, Q-066), changes the contract terms after payment, or is removed during the hold, when a mismatch is confirmed, when the renter cancels because the only time offered is after the hold, and when the support team does not decide a disagreement in time; after a match both sides have 5 days to sign: a landlord who has not signed by then refunds the renter in full and gets a strike, a renter who has not signed counts as change of mind, and if neither signed the renter is refunded with no strike (E17); the app support team settles disagreements.
+Source: SRC-009 (Q-001), SRC-010 (Q-005, Q-017), SRC-012 (Q-020, Q-021), SRC-013 (Q-033, Q-039, Q-040, Q-041, Q-042), SRC-014 (Q-044, Q-045), SRC-015 (Q-054), SRC-016 (Q-056, Q-057, Q-059), SRC-017 (Q-062), SRC-019 (Q-065, Q-066)
 Rationale: Lets a renter who decided from the tour secure the home while travelling to see it once, with a defined end for every hold so no money is left without an owner.
 Owner: product-owner
 Priority: must
 Consequence-of-omission: No reservations, so the outcome (50 reservations a month) cannot be met; or fees are held with no rule for who gets them.
 Example: Given a renter who reserves on Monday at 10:00 and books a viewing that the lister confirms within 12 hours for Wednesday at 17:00, when the renter checks in at 17:10 and the lister has not tapped "I'm here" by 17:30, then the renter is refunded within 3 days. Given instead a renter who confirms a match on Wednesday at 18:00, then the home stays held for them until both sign or Monday at 18:00, past the 3-day hold, and no one else can reserve it.
-Acceptance-oracle: (1) A reserved home cannot be reserved by anyone else during its hold. (2) The hold lasts 3 days, and longer only in E11, E14, and after a match until both sign or the 5 signing days end (Q-056). (3) The fee is a set share of the monthly rent shown before paying. (4) For each of the end states E1 to E15 and E17, the fee goes to the party named in "Hold end states", and no other end state of the same facts sends it elsewhere; E16 (Q-043) is excluded until answered. (5) The fee is never paid to an agent or caretaker account. (6) The app itself never holds the fee; a licensed payment provider does (CON-004). (7) After a match, the landlord receives nothing until both signatures are recorded or the 5 days end with only the landlord's signature (E17 (b)).
+Acceptance-oracle: (1) A reserved home cannot be reserved by anyone else during its hold. (2) The hold lasts 3 days, and longer only in E11, E14, and after a match until both sign or the 5 signing days end (Q-056). (3) The fee is a set share of the monthly rent shown before paying. (4) For each of the end states E1 to E15 and E17, the fee goes to the party named in "Hold end states" and any strike named there is given, and one set of facts matches only one end state (E8 before E17 (a), E9 only before a match); E16 (Q-043) is excluded until answered. (5) The fee is never paid to an agent or caretaker account. (6) The app itself never holds the fee; a licensed payment provider does (CON-004). (7) After a match, the landlord receives nothing until both signatures are recorded or the 5 days end with only the landlord's signature (E17 (b)).
 Assumptions: R-22, confirmed by komy (Q-062, SRC-017): neither party checked in means E5.
 Dependencies: FR-019, FR-020, FR-021, FR-022, FR-029, FR-031, FR-032, NFR-006, NFR-009, CON-004
 Open-questions: Q-030, Q-043
@@ -619,13 +650,13 @@ Links: BR-007
 Verification: VER-003
 Applies-to: Kenya and Qatar (amount and currency per country: Q-030; Kenya payment rules RISK-004)
 Statement: Each lister account (landlord listing their own home, agent or caretaker) pays one monthly subscription in the app; the listings it registered are published only while that subscription is paid.
-Source: SRC-010 (Q-005), SRC-012 (Q-021), SRC-013 (Q-034)
+Source: SRC-010 (Q-005), SRC-012 (Q-021), SRC-013 (Q-034), SRC-019 (Q-066)
 Rationale: Carries out BR-007.
 Owner: sponsor
 Priority: must
 Consequence-of-omission: No listing income.
 Example: Given an agent with an approved registration, when they pay the month's subscription, then each of their landlord-approved listings is published and the payment shows in the agent's history.
-Acceptance-oracle: (1) Listings registered by a lister account with no paid subscription for the current month are not shown (grace period excluded until Q-043). (2) Each payment shows in the lister account's history with amount and date. (3) A failed subscription payment leaves listings unpublished and says so. (4) One paid subscription covers all homes of that lister account.
+Acceptance-oracle: (1) Listings registered by a lister account with no paid subscription for the current month are not shown (grace period excluded until Q-043). (2) Each payment shows in the lister account's history with amount and date. (3) A failed subscription payment leaves listings unpublished and says so. (4) One paid subscription covers all homes of that lister account. (5) When the subscription lapses, a hold or signing days already running on one of its homes carry on to their end, and the home accepts no new reservation (Q-066).
 Assumptions: See BR-007 (tiers; R-07 confirmed in Q-051).
 Dependencies: FR-024, FR-028
 Open-questions: Q-030, Q-043
@@ -1060,31 +1091,31 @@ Owning-gate: 2
 Links: BR-008, BR-001
 Verification: VER-044
 Applies-to: Kenya and Qatar
-Statement: During a hold, the renter books a viewing time in the app; the lister (the landlord, or the agent or caretaker who listed the home, Q-059) confirms the time in the app within 12 hours of the request; if 12 hours pass without confirmation, the renter may ask again or cancel with a full refund (E6); if the only time the lister offers is after the hold would end, the renter may accept it, extending the hold to that time, or cancel with a full refund (E14); at the viewing, the renter checks in with the phone's location and the lister taps "I'm here" with the phone's location; a check-in counts only within 30 minutes of the confirmed viewing time; only the renter checked in means the lister was absent (E7, renter refunded), both checked in with no renter verdict by the hold end means change of mind (E13), and the renter not checked in means E5 (Q-057); the app records the request, the confirmation (or its absence), any offered time and both check-ins with times and locations, so the end states E5, E6, E7, E12, E13 and E14 follow from these records without relying on either party's word; either party may dispute a record, and the support team decides within 48 hours (NFR-009).
-Source: SRC-013 (Q-039), SRC-014 (Q-044, Q-051), SRC-016 (Q-057, Q-059), SRC-017 (Q-062)
+Statement: During a hold, the renter books a viewing time in the app, at least 24 hours before the hold ends and only for a time before it ends; a later request is not booked and counts as change of mind (E12, Q-065); the lister (the landlord, or the agent or caretaker who listed the home, Q-059) confirms the time in the app within 12 hours of the request; if 12 hours pass without confirmation, the renter may ask again or cancel with a full refund (E6); a time the lister offers that the renter accepts is the confirmed time, and a renter who turns down two times offered inside the hold has changed their mind (E12, Q-065); if the only time the lister offers is after the hold would end, the renter may accept it, extending the hold to that time, or cancel with a full refund (E14); at the viewing, the renter checks in with the phone's location and the lister taps "I'm here" with the phone's location; a check-in counts only within 30 minutes of the confirmed viewing time; only the renter checked in means the lister was absent (E7, renter refunded), both checked in with no renter verdict by the hold end means change of mind (E13), and the renter not checked in means E5 (Q-057); the app records the request, the confirmation (or its absence), any offered time and both check-ins with times and locations, so the end states E5, E6, E7, E12, E13 and E14 follow from these records without relying on either party's word; either party may dispute a record, and the support team decides within 48 hours (NFR-009).
+Source: SRC-013 (Q-039), SRC-014 (Q-044, Q-051), SRC-016 (Q-057, Q-059), SRC-017 (Q-062), SRC-019 (Q-065)
 Rationale: komy chose these records as the proof that separates "could not view" (refund) from "changed my mind" or "did not come" (no refund) (review finding F-001).
 Owner: product-owner
 Priority: must
 Consequence-of-omission: Refund disputes turn on one person's word against another's.
 Example: Given a renter who requests a viewing at 09:00 for 17:00 the same day, when the lister confirms at 10:30, the renter checks in at 17:02 and the lister taps "I'm here" at 16:55, then both are recorded as present; given instead that the renter checks in at 17:02 and the lister taps "I'm here" only at 17:31, then the lister counts as absent and the hold ends in E7 with a refund.
-Acceptance-oracle: (1) A viewing time can only be booked and confirmed in the app, by the renter and by the account that listed the home. (2) The lister's confirmation is recorded with its time, and the 12-hour limit is visible to both parties. (3) The renter's check-in and the lister's "I'm here" each record time and phone location, and one made more than 30 minutes before or after the confirmed viewing time does not count. (4) For every hold with a confirmed viewing time: renter checked in and lister not gives E7; both checked in and no renter verdict by the hold end gives E13; renter not checked in gives E5; E6, E12 and E14 follow from the request and confirmation records. (5) Once 12 hours pass without confirmation, the renter is offered "ask again" and "cancel with full refund". (6) When the only offered time is after the hold would end, the renter is offered "accept and extend the hold" and "cancel with full refund", and an accepted time moves the hold end to that time.
+Acceptance-oracle: (1) A viewing time can only be booked and confirmed in the app, by the renter and by the account that listed the home. (2) The lister's confirmation is recorded with its time, and the 12-hour limit is visible to both parties. (3) The renter's check-in and the lister's "I'm here" each record time and phone location, and one made more than 30 minutes before or after the confirmed viewing time does not count. (4) For every hold with a confirmed viewing time: renter checked in and lister not gives E7; both checked in and no renter verdict by the hold end gives E13; renter not checked in gives E5; E6, E12 and E14 follow from the request and confirmation records. (5) Once 12 hours pass without confirmation, the renter is offered "ask again" and "cancel with full refund". (6) When the only offered time is after the hold would end, the renter is offered "accept and extend the hold" and "cancel with full refund", and an accepted time moves the hold end to that time. (7) The app does not book a viewing request made less than 24 hours before the hold ends, or one for a time after the hold ends, and such a late request, with no earlier request, ends in E12; the second offered time inside the hold that the renter turns down ends in E12.
 Assumptions: The 12 hours count from the renter's request (R-10, confirmed Q-051). R-22, confirmed by komy (Q-062, SRC-017): when neither checks in, E5 applies. How close the phone must be to the home to count as checked in is a Gate 3 detail; RISK-018 covers location failures and faking.
 Dependencies: FR-020, NFR-009
-Open-questions: none
+Open-questions: PQ-69, PQ-70
 
 ## FR-031 - Strikes and removal of landlords, agents and caretakers
 Owning-gate: 2
 Links: BR-006, BR-002
 Verification: VER-045
 Applies-to: Kenya and Qatar
-Statement: A landlord gets a strike when a mismatch on their home is confirmed, when they refuse to rent after the renter confirmed a match, or when they have not signed the contract 5 days after the match while the renter has (E17), also when an agent or caretaker listed the home; the agent or caretaker who listed the home also gets their own strike for a confirmed mismatch on it; when the agent or caretaker who listed the home fails the duties they carry for the landlord (confirming viewing times, attending, answering questions, attaching the contract), both they and the landlord get a strike (Q-059; reading R-21: such a failure is an E6 or E7 they caused); a landlord who listed their own home and causes E6 or E7 gets a strike (R-21 as changed by Q-064); strikes expire after 12 months; at 3 strikes the person is removed: their approval is withdrawn, the badge removed and their listings stop being shown; a renter holding one of a removed landlord's homes gets a full refund (E15). Forged documents mean removal at once, without strikes, decided by the registration approver and checked by the backup person. A removed person cannot sign up again with the same ID: a sign-up whose ID number matches the scrambled marker kept for 5 years after removal (FR-025, Q-058) is refused.
-Source: SRC-013 (Q-039, Q-042), SRC-014 (Q-044, Q-051, Q-052), SRC-015 (Q-054), SRC-016 (Q-058, Q-059), SRC-017 (Q-062, Q-063), SRC-018 (Q-064)
+Statement: A landlord gets a strike when a mismatch on their home is confirmed, when they refuse to rent after the renter confirmed a match (including renting the home to someone else during the signing days, Q-066), or when they have not signed the contract 5 days after the match while the renter has (E17), also when an agent or caretaker listed the home; the agent or caretaker who listed the home also gets their own strike for a confirmed mismatch on it; when the agent or caretaker who listed the home fails the duties they carry for the landlord (confirming viewing times, attending, answering questions, attaching the contract), both they and the landlord get a strike (Q-059; reading R-21: such a failure is an E6 or E7 they caused); a landlord who listed their own home and causes E6 or E7 gets one strike, not two (R-21 as changed by Q-064 and Q-067); strikes expire after 12 months; at 3 strikes the person is removed: their approval is withdrawn, the badge removed and their listings stop being shown; a renter holding one of a removed landlord's homes gets a full refund (E15). Forged documents mean removal at once, without strikes, decided by the registration approver and checked by the backup person. A removed person cannot sign up again with the same ID: a sign-up whose ID number matches the scrambled marker kept for 5 years after removal (FR-025, Q-058) is refused.
+Source: SRC-013 (Q-039, Q-042), SRC-014 (Q-044, Q-051, Q-052), SRC-015 (Q-054), SRC-016 (Q-058, Q-059), SRC-017 (Q-062, Q-063), SRC-018 (Q-064), SRC-019 (Q-066, Q-067)
 Rationale: Gives RISK-002 (fake listings) a step that stops a bad landlord or go-between, not only one listing, and a fast stop for forgery (review finding F-009).
 Owner: product-owner
 Priority: must
 Consequence-of-omission: A landlord or go-between proven to mislead renters, or caught forging documents, could keep listing or sign up again.
 Example: Given a landlord with 2 strikes from the last 12 months, when the support team confirms a mismatch on another of their homes, then the landlord has 3 strikes and is removed, their listings stop being shown, and a renter holding one of their homes is refunded in full; given a landlord whose only strike is 13 months old, then it no longer counts.
-Acceptance-oracle: (1) Each confirmed mismatch, each refusal to rent after a match, and each E17 where only the landlord did not sign adds one strike to the landlord, with date and reason recorded; an E17 where neither signed adds none. (2) On a home an agent or caretaker listed, each confirmed mismatch also adds one strike to that agent or caretaker, and each E6 or E7 they caused (reading R-21) adds one strike to them and one to the landlord; on a home the landlord listed, each E6 or E7 adds one strike to the landlord (Q-064). (3) A strike older than 12 months no longer counts. (4) At 3 counting strikes the person is removed: approval withdrawn, badge removed, listings no longer shown. (5) Every hold on a removed landlord's home ends in E15 with a full refund. (6) A forgery removal is recorded with the approver's decision and the backup person's check. (7) Sign-up with the ID number of a person removed in the last 5 years is refused.
+Acceptance-oracle: (1) Each confirmed mismatch, each refusal to rent after a match (E8, including renting elsewhere during the signing days), and each E17 where only the landlord did not sign adds one strike to the landlord, with date and reason recorded; an E17 where neither signed adds none. (2) On a home an agent or caretaker listed, each confirmed mismatch also adds one strike to that agent or caretaker, and each E6 or E7 they caused (reading R-21) adds one strike to them and one to the landlord; on a home the landlord listed, each E6 or E7 adds exactly one strike to the landlord (Q-064, Q-067); no hold adds two strikes to the landlord for E8 and E17 (a). (3) A strike older than 12 months no longer counts. (4) At 3 counting strikes the person is removed: approval withdrawn, badge removed, listings no longer shown. (5) Every hold on a removed landlord's home ends in E15 with a full refund. (6) A forgery removal is recorded with the approver's decision and the backup person's check. (7) Sign-up with the ID number of a person removed in the last 5 years is refused.
 Assumptions: Reading R-18: an agent's or caretaker's own strikes follow the same 3-strike rule; komy to confirm (Q-055). R-21 (which agent failures give strikes) is confirmed by komy in Q-062 and changed in Q-064 (SRC-018) so a landlord who lists their own home also gets a strike in E6 and E7, and R-23 (5 years count from removal) in Q-063 (SRC-017). Whether E15 also applies when the agent or caretaker of a home on hold is removed is asked in Q-055.
 Dependencies: FR-022, FR-021, FR-002, FR-024, FR-025, FR-029
 Open-questions: Q-055
@@ -1135,7 +1166,7 @@ Owner: sponsor
 Priority: must
 Consequence-of-omission: The guardrail "a home never looks better in the tour than in reality" could be broken for months with nobody noticing and nothing changing.
 Example: Given Kenya in May with 60 in-person viewings and 3 confirmed mismatches (1 per 20), when the month's report runs, then new Kenyan listings pause until komy lifts the pause, while Qatar is unaffected; given 60 viewings and 2 confirmed mismatches, then nothing pauses; given Kenya in a month with 20 viewings and 1 confirmed mismatch, then new Kenyan listings pause; given 15 viewings and 1 confirmed mismatch, then nothing pauses and the mismatch is listed in the report for review.
-Acceptance-oracle: (1) A monthly report per country shows confirmed mismatches, in-person viewings, the rate per 20 viewings, rentals, and in-person viewings per rental. (2) At 1 or more confirmed mismatches per 20 in-person viewings in a month, no new listing is published in that country until komy lifts the pause, and the pause and its lifting are recorded with dates. (3) Listings already live in that country stay live during the pause. (4) Viewings per rental never pause or block anything. (5) In a month with fewer than 20 in-person viewings in a country, no pause happens whatever the number of confirmed mismatches, and the report lists each confirmed mismatch of that month.
+Acceptance-oracle: (1) A monthly report per country shows confirmed mismatches, in-person viewings, the rate per 20 viewings, rentals, and in-person viewings per rental. (2) In a month with at least 20 in-person viewings in a country, at 1 or more confirmed mismatches per 20 of them, no new listing is published in that country until komy lifts the pause, and the pause and its lifting are recorded with dates. (3) Listings already live in that country stay live during the pause. (4) Viewings per rental never pause or block anything. (5) In a month with fewer than 20 in-person viewings in a country, no pause happens whatever the number of confirmed mismatches, and the report lists each confirmed mismatch of that month.
 Assumptions: Reading R-17: the in-person viewings counted are those recorded by renter check-in (FR-029); komy to confirm (Q-055). Baseline for viewings per rental is unknown (Q-008, RN-01).
 Dependencies: FR-022, FR-029, FR-011
 Open-questions: Q-008, Q-055
@@ -1583,7 +1614,7 @@ Evidence-owner: tester (building team)
 
 ## VER-003 - Monthly subscription gates publishing
 Owning-gate: 2
-Method: automated test with a payment stand-in returning success and failure, and a month with no payment; an agent account with several landlord-approved homes paying one subscription
+Method: automated test with a payment stand-in returning success and failure, and a month with no payment; an agent account with several landlord-approved homes paying one subscription; a subscription that lapses while one home is on hold and another is in its signing days: both run to their end and neither home accepts a new reservation
 Environment: test copy with made-up data
 Evidence-owner: tester (building team)
 
@@ -1817,13 +1848,13 @@ Evidence-owner: tester (building team)
 
 ## VER-044 - Viewing booking, landlord confirmation and check-in recorded
 Owning-gate: 2
-Method: automated test with a controlled clock and simulated phone location: request, confirmation within and after 12 hours by the landlord and by an agent or caretaker who listed, renter check-in and lister "I'm here" at and away from the home and at 29 and 31 minutes from the viewing time; check that renter-only gives E7, both with no verdict gives E13, renter absent gives E5, and E6, E12 and E14 follow from the records alone; after 12 hours without confirmation the renter can ask again or cancel with a full refund; a time offered after the hold can be accepted (hold extended) or refused (full refund); manual check-in test on a real phone
+Method: automated test with a controlled clock and simulated phone location: request, confirmation within and after 12 hours by the landlord and by an agent or caretaker who listed, renter check-in and lister "I'm here" at and away from the home and at 29 and 31 minutes from the viewing time; check that renter-only gives E7, both with no verdict gives E13, renter absent gives E5, and E6, E12 and E14 follow from the records alone; after 12 hours without confirmation the renter can ask again or cancel with a full refund; a time offered after the hold can be accepted (hold extended) or refused (full refund); a request at 25 hours before the hold end is booked and one at 23 hours is not and leads to E12; a request for a time after the hold end is not booked; one turned-down offer inside the hold does not end in E12 and a second does; manual check-in test on a real phone
 Environment: test copy with made-up data on test phones
 Evidence-owner: tester (building team)
 
 ## VER-045 - Strikes counted, expired and acted on
 Owning-gate: 2
-Method: automated test with a controlled clock adding strikes through a confirmed mismatch, a refusal after match and a landlord who has not signed 5 days after a match (E17; none when neither signed), checking the date and reason are recorded, that an agent or caretaker who listed the home also gets a strike for a confirmed mismatch, that an E6 or E7 they caused gives one strike to them and one to the landlord, that an E6 or E7 on a home the landlord listed gives the landlord one strike, that a strike older than 12 months stops counting, that the third counting strike removes the person and refunds any hold on a removed landlord's home, that a forgery removal records the approver's decision and the backup's check, and that sign-up with a removed person's ID number is refused through the scrambled marker within 5 years of removal
+Method: automated test with a controlled clock adding strikes through a confirmed mismatch, a refusal after match, a landlord marking the home rented during the signing days (E8, one strike, and no further strike at the 5-day deadline), a renter report of renting elsewhere before a match (E9, refund, no strike) and a landlord who has not signed 5 days after a match (E17; none when neither signed), checking the date and reason are recorded, that an agent or caretaker who listed the home also gets a strike for a confirmed mismatch, that an E6 or E7 they caused gives one strike to them and one to the landlord, that an E6 or E7 on a home the landlord listed gives the landlord one strike, that a strike older than 12 months stops counting, that the third counting strike removes the person and refunds any hold on a removed landlord's home, that a forgery removal records the approver's decision and the backup's check, and that sign-up with a removed person's ID number is refused through the scrambled marker within 5 years of removal
 Environment: test copy with made-up data
 Evidence-owner: tester (building team)
 
@@ -1883,5 +1914,12 @@ to Q-061 (komy, 2026-12-22, cited as SRC-016), so the earlier proposal on
 the signing days (now Q-056) is removed. Still open in the register: Q-008, Q-010, Q-012, Q-013, Q-015,
 Q-026, Q-027, Q-029 (Gate 2, non-blocking) and Q-030, Q-035, Q-036, Q-037,
 Q-043, Q-055 (Gate 3, non-blocking). Q-062 and Q-063 (komy, 2026-12-22, cited as SRC-017) are answered and
-applied, so PQ-62 and PQ-63 are removed. No new questions are proposed.
+applied, so PQ-62 and PQ-63 are removed. Q-064 to Q-068 (komy, 2026-12-22,
+cited as SRC-018 and SRC-019) are answered and applied. Two new questions
+follow from gaps those answers leave.
+
+| Id | Class | Gate | Question | Why it matters | Example answers | Answer owner | Due |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| PQ-69 | blocking | 2 | When the renter asks for a viewing and the lister offers a different time inside the hold instead, does that offer within 12 hours count as answering the request (so no E6)? And if the renter turns down that one offered time and no time is agreed before the hold ends, is it E6 (refund and lister strike), change of mind (landlord keeps the fee), or something else? | Decides who gets the fee and whether someone gets a strike; Q-065 covers two refusals but not one (E6, E12, FR-029) | a) the offer counts; one refusal and no agreed time = refund, no strike; b) the offer counts; one refusal and no agreed time = change of mind; c) only a confirmed requested time counts, so E6 applies | komy (product-owner) | before requirements freeze |
+| PQ-70 | non-blocking | 3 | (a) When the renter has not asked for a viewing by 24 hours before the hold ends, or turns down a second offered time, does the hold end then (fee to the landlord at once) or run to its normal end? (b) What must a renter's or the support team's report that the landlord rented elsewhere contain, and does the hold end on the report or only after the support team decides? | Sets when the home is free again and when money moves (E12, NFR-001); stops false reports of renting elsewhere (E8, E9) | a) runs to the normal end / ends at once; b) a screenshot or the new tenant's contract date, decided by support within 48 hours | komy (product-owner) | before design approval |
 

@@ -33,6 +33,7 @@ The previous session finished the picture trial and re-planned around a model ch
 ## Next
 
 1. (done) TASK-048. Next: `/feature` TASK-049 (T-078) from packet v051.
+   - 2026-12-22: T-078 spec approved (standing approval), senior-dev pass 1 built (6408 passed, 6 skipped locally; patch `.agent-pipeline/logs/T-078/senior-dev-1.patch`, copy in `evidence/I002-TASK-049/`; uncommitted in kenya-poultry). Reviewer pass 1 (opencode minimax-m3) dispatched.
    - Run the drift check first: kenya-poultry main must equal 501bff4, i.e. e9ba68d plus only this packet's own merges.
    - K5 is done: komy read all of SLICE-012's new Swahili lines added so far. Any new Swahili line in a later task needs komy's reading before that task merges.
 2. Then TASK-049 to TASK-053 in order, then sitting B (TASK-032, TASK-054).

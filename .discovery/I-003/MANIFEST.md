@@ -10,12 +10,12 @@
 Initiative: I-003
 Title: Rental home app with checked video tours (Kenya first, Qatar later)
 Created: 2026-12-18T08:27:53Z
-Status: requirements-review
-Current-owner: independent-challenger
+Status: requirements-rework
+Current-owner: business-analyst
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: Rework of requirements-003 F-020..F-025 done with owner answers Q-065..Q-072, owner chose a fourth pass (Q-068), requirements v006 frozen sha256:70480553ae0c08fe1a9cb61df528f8af2c9c45bb12b3226fdcf65d50d4c5dff0 → next: independent-challenger
+Latest-handoff: requirements-004 CHANGES_REQUESTED: F-001..F-025 closed fixed, new F-026 F-027 F-028 (medium), F-029 F-030 F-031 (low) → next: business-analyst
 
 ## Profile
 Profile: sensitive
@@ -147,6 +147,8 @@ Current-handoff: none
 | Q-071 | blocking | 2 | PQ-71 Who gets the fee when the renter neither accepts nor declines a time the lister offers before the hold ends, and when the lister's 12 hours for a second offer, or the second time itself, would fall after the hold ends? | komy | lead | before requirements freeze | answered | Approve all (lead recommendation approved: if the renter neither accepts nor declines an offered time before the hold ends, it is the renter's change of mind, no refund. If the renter declines the first offered time, the hold extends once by 24 hours so the second offer and the viewing fit. The lister still has 12 hours to offer the second time, otherwise it is the lister's fault, E6: renter refunded and lister strike) | komy; user-turn:2026-12-22/Approve all (Q-071, Q-072) |
 | Q-072 | non-blocking | 3 | PQ-72 Does a rented-elsewhere report end the hold when made or after the support check, what if the landlord disputes it or stays silent, and how does the 3-day check fit the 48-hour disagreement limit? | komy | lead | before design approval | answered | Approve all (lead recommendation approved: a rented-elsewhere report pauses the home at once for new reservations while the current renter's hold stays during the check. The support team decides within 3 days. Landlord silent in that time = report counts as true, renter refunded and landlord strike. Landlord disputes = support team decides on the evidence. The 48-hour limit is the time to raise a disagreement, the 3 days is the time to decide) | komy; user-turn:2026-12-22/Approve all (Q-071, Q-072) |
 | Q-073 | non-blocking | 3 | PQ-73 What happens when a rented-elsewhere report proves false, does a report proven true after a dispute give a strike, and confirm reading R-25 (the second offered time falls inside the 24-hour extension) | komy | lead | before design approval | open | — | none |
+| Q-074 | blocking | 2 | F-027 F-028 F-029 F-030: which rule wins when a landlord rents elsewhere before a match and also missed a viewing step, who must answer a rented-elsewhere report and by when, what happens after a false report or one proven true after dispute, and when may the renter ask again? | komy | lead | before requirements freeze | open | — | none |
+| Q-075 | blocking | 2 | Fifth review pass for requirements: is the problem the framing (rules too intricate) rather than the wording, and should the team rewrite the hold and fee rules as one ordered table before reviewing again? | komy | lead | before requirements freeze | open | — | none |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |
@@ -182,3 +184,4 @@ Coverage: not computed
 | 2026-12-22T23:23:33Z | requirements-rework | requirements-review | independent-challenger | Rework of requirements-002 F-013..F-019 done with owner answers Q-056..Q-064, owner chose a third pass (Q-061), requirements v005 frozen sha256:337c0557110cb1b4b6d7a9c505929176527b6a207ad04fa418f3c9c997d4ff6a |
 | 2026-12-22T23:26:06Z | requirements-review | requirements-rework | business-analyst | requirements-003 CHANGES_REQUESTED: F-013..F-019 closed fixed, new F-020 F-021 (medium), F-022 F-023 F-024 F-025 (low) |
 | 2026-12-22T23:44:02Z | requirements-rework | requirements-review | independent-challenger | Rework of requirements-003 F-020..F-025 done with owner answers Q-065..Q-072, owner chose a fourth pass (Q-068), requirements v006 frozen sha256:70480553ae0c08fe1a9cb61df528f8af2c9c45bb12b3226fdcf65d50d4c5dff0 |
+| 2026-12-22T23:47:16Z | requirements-review | requirements-rework | business-analyst | requirements-004 CHANGES_REQUESTED: F-001..F-025 closed fixed, new F-026 F-027 F-028 (medium), F-029 F-030 F-031 (low) |

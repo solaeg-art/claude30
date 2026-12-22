@@ -10,12 +10,12 @@
 Initiative: I-003
 Title: Rental home app with checked video tours (Kenya first, Qatar later)
 Created: 2026-12-18T08:27:53Z
-Status: requirements-review
-Current-owner: independent-challenger
+Status: requirements-rework
+Current-owner: business-analyst
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: Rework of requirements-002 F-013..F-019 done with owner answers Q-056..Q-064, owner chose a third pass (Q-061), requirements v005 frozen sha256:337c0557110cb1b4b6d7a9c505929176527b6a207ad04fa418f3c9c997d4ff6a → next: independent-challenger
+Latest-handoff: requirements-003 CHANGES_REQUESTED: F-013..F-019 closed fixed, new F-020 F-021 (medium), F-022 F-023 F-024 F-025 (low) → next: business-analyst
 
 ## Profile
 Profile: sensitive
@@ -137,6 +137,10 @@ Current-handoff: none
 | Q-062 | blocking | 2 | PQ-62 Which agent failures give the double strike (reading R-21: not confirming a viewing time and not attending, E6 and E7 only), and who gets the fee when neither side checks in at a confirmed viewing (reading R-22: E5, the landlord)? | komy | lead | before requirements freeze | answered | Approve all (lead recommendation approved: R-21 the double strike applies only when the agent does not confirm a viewing time or does not attend, E6 and E7. R-22 when neither side checks in at a confirmed viewing the landlord keeps the fee, E5) | komy; user-turn:2026-12-22/Approve all (R-21 to R-24) |
 | Q-063 | non-blocking | 3 | PQ-63 Do the 5 marker years count from removal (R-23), and is a rented home's listing kept for one year (R-24)? | komy | lead | before design approval | answered | Approve all (lead recommendation approved: R-23 the 5 marker years count from the day of removal. R-24 a rented home's listing is kept for one year after it is rented) | komy; user-turn:2026-12-22/Approve all (R-21 to R-24) |
 | Q-064 | blocking | 2 | R-21 detail: a landlord who lists their own home gets no strike when they do not confirm a viewing time or do not attend (E6, E7), as before. Is that right? | komy | lead | before requirements freeze | answered | No, give a strike (a landlord who lists their own home gets a strike when they do not confirm a viewing time or do not attend, E6 and E7, the same as an agent. This replaces the R-21 sentence saying they get no strike) | komy; user-turn:2026-12-22/No, give a strike |
+| Q-065 | blocking | 2 | F-020: what happens when a viewing is asked for near the end of the 3-day hold, when the renter turns down a time the lister offers inside the hold, or asks for a time after the hold ends? | komy | lead | before requirements freeze | open | — | none |
+| Q-066 | blocking | 2 | F-021 and F-025: if the landlord rents the home to someone else during the signing days, is that backing out (refund plus strike), and how does the app learn of it? What happens to an active hold if the lister's subscription lapses? | komy | lead | before requirements freeze | open | — | none |
+| Q-067 | blocking | 2 | F-022: when the landlord is also the one who listed, is a missed confirmation or viewing one strike or two? | komy | lead | before requirements freeze | open | — | none |
+| Q-068 | blocking | 2 | Fourth review pass for requirements: is the problem the framing rather than the wording, or should the team rework and review again? | komy | lead | before requirements freeze | open | — | none |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |
@@ -170,3 +174,4 @@ Coverage: not computed
 | 2026-12-22T07:14:30Z | requirements-rework | requirements-review | independent-challenger | Rework of requirements-001 F-001..F-012 done with owner answers Q-033..Q-054, requirements v003 frozen sha256:a793947403232209292e5f9eaa928f9bafe0922700c44eade9b7a826aabbd03b |
 | 2026-12-22T07:16:53Z | requirements-review | requirements-rework | business-analyst | requirements-002 CHANGES_REQUESTED: F-001..F-012 closed fixed, new F-013 (high), F-014 F-015 F-016 F-017 (medium), F-018 F-019 (low) |
 | 2026-12-22T23:23:33Z | requirements-rework | requirements-review | independent-challenger | Rework of requirements-002 F-013..F-019 done with owner answers Q-056..Q-064, owner chose a third pass (Q-061), requirements v005 frozen sha256:337c0557110cb1b4b6d7a9c505929176527b6a207ad04fa418f3c9c997d4ff6a |
+| 2026-12-22T23:26:06Z | requirements-review | requirements-rework | business-analyst | requirements-003 CHANGES_REQUESTED: F-013..F-019 closed fixed, new F-020 F-021 (medium), F-022 F-023 F-024 F-025 (low) |

@@ -10,12 +10,12 @@
 Initiative: I-003
 Title: Rental home app with checked video tours (Kenya first, Qatar later)
 Created: 2026-12-18T08:27:53Z
-Status: requirements-review
-Current-owner: independent-challenger
+Status: requirements-rework
+Current-owner: business-analyst
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: Rework of requirements-001 F-001..F-012 done with owner answers Q-033..Q-054, requirements v003 frozen sha256:a793947403232209292e5f9eaa928f9bafe0922700c44eade9b7a826aabbd03b → next: independent-challenger
+Latest-handoff: requirements-002 CHANGES_REQUESTED: F-001..F-012 closed fixed, new F-013 (high), F-014 F-015 F-016 F-017 (medium), F-018 F-019 (low) → next: business-analyst
 
 ## Profile
 Profile: sensitive
@@ -127,6 +127,11 @@ Current-handoff: none
 | Q-054 | blocking | 2 | PQ-54 After a match, how long do both sides have to sign the contract, and who gets the fee if one side stays silent (end state E17)? | komy | lead | before requirements freeze | answered | Approve (lead recommendation approved: both sides have 5 days after the renter confirms the match to sign in the app. Landlord does not sign = renter fully refunded and landlord gets a strike. Renter does not sign = change of mind, landlord gets the fee. Neither signs = renter refunded, no strike) | komy; user-turn:2026-12-22/Approve (signing deadline) |
 | Q-055 | non-blocking | 3 | PQ-55 Confirm readings R-15 to R-20, and how the app learns a tenancy end date, how a tenant withdraws filming permission and how long that record is kept, and what happens to a hold if the tour is removed | komy | lead | before design approval | open | — | none |
 | Q-056 | non-blocking | 3 | PQ-56 If the 5 signing days run past the 3-day hold, is the home still held for that renter until the signing deadline? | komy | lead | before design approval | open | — | none |
+| Q-057 | blocking | 2 | F-013: how does the app record whether the landlord (or lister) attended a viewing, so landlord-absent (refund) and landlord-present-no-verdict (landlord keeps fee) can be told apart? | komy | lead | before requirements freeze | open | — | none |
+| Q-058 | blocking | 2 | F-015: how long is the record that stops a removed person signing up again kept, and in what form (full ID copy or a minimal marker)? | komy | lead | before requirements freeze | open | — | none |
+| Q-059 | blocking | 2 | F-017: when an agent or caretaker lists, who confirms viewing times, attends, answers questions and attaches the contract, and who gets the strike when that fails? | komy | lead | before requirements freeze | open | — | none |
+| Q-060 | blocking | 2 | F-016 and F-018: is the 5% measured against the real (tape) size, and what minimum number of viewings in a month before the guardrail can pause a country? | komy | lead | before requirements freeze | open | — | none |
+| Q-061 | blocking | 2 | Third review pass for requirements: is the problem the framing rather than the wording, or should the team rework and review a third time? | komy | lead | before requirements freeze | open | — | none |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |
@@ -158,3 +163,4 @@ Coverage: not computed
 | 2026-12-21T20:10:40Z | discovery | requirements-review | independent-challenger | SRC-007 structure fixed by researcher, requirements v002 frozen sha256:54c704137b07ca45bc063a7f812df2e8cd36f0e0c9574022e7ddc6c265bff8ab |
 | 2026-12-21T20:13:57Z | requirements-review | requirements-rework | business-analyst | requirements-001 CHANGES_REQUESTED: F-001 F-002 F-003 (high), F-004 F-005 F-006 F-007 F-008 F-009 F-010 (medium), F-011 F-012 (low) |
 | 2026-12-22T07:14:30Z | requirements-rework | requirements-review | independent-challenger | Rework of requirements-001 F-001..F-012 done with owner answers Q-033..Q-054, requirements v003 frozen sha256:a793947403232209292e5f9eaa928f9bafe0922700c44eade9b7a826aabbd03b |
+| 2026-12-22T07:16:53Z | requirements-review | requirements-rework | business-analyst | requirements-002 CHANGES_REQUESTED: F-001..F-012 closed fixed, new F-013 (high), F-014 F-015 F-016 F-017 (medium), F-018 F-019 (low) |

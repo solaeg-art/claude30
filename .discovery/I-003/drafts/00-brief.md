@@ -23,7 +23,8 @@ The sponsor recorded the profile as `sensitive`, with triggers identity,
 payment, customer data, security and privacy, regulated data and compliance,
 and confirmed the framing (SRC-011).
 
-Recorded answers that shape this initiative (SRC-009, SRC-010, SRC-012):
+Recorded answers that shape this initiative (SRC-009, SRC-010, SRC-012,
+SRC-013):
 
 - Scope: renting only, plus reserving a home with a fee, to finish the deal
   later after seeing the place (Q-001).
@@ -39,7 +40,11 @@ Recorded answers that shape this initiative (SRC-009, SRC-010, SRC-012):
   estate-agent licence (agents), proof of owning the building (private
   landlords), or a signed letter from the landlord plus the landlord's proof
   of owning the building (caretakers); no ID-only listings (Q-019, Q-031,
-  Q-032).
+  Q-032). When an agent or caretaker lists, the landlord has their own
+  account with phone and ID and approves each listing in the app before it
+  goes live (Q-040). A landlord gets a strike for a confirmed mismatch or for
+  refusing to rent after a match; 3 strikes and they are removed (Q-039,
+  Q-042).
 - Tours: filmed in the app by the landlord or their agent while registering
   the home, 3 to 8 minutes long (Q-003, Q-023). A tour stays valid until the
   home is rented; relisting needs a new tour (Q-016, Q-020). A home where a
@@ -49,26 +54,44 @@ Recorded answers that shape this initiative (SRC-009, SRC-010, SRC-012):
   the in-person viewing and earn game-like rewards for it; there is no team
   check before the first renter, relying on the refund if the home does not
   match; a renter may ask for a live video viewing before paying (Q-019).
+  So "checked" means checked by renters at their viewings, and a new listing
+  has not been checked yet; what the listing shows about this is open
+  (PQ-46). A mismatch alert does not hide the listing at once: it shows
+  "under review" and new reservations pause while the support team checks it
+  within 24 hours (Q-042).
 - Measurements: the app camera measures every room, the bathrooms and the
   balcony while the home is registered, within 5% of the real size (Q-018,
-  Q-023). The unit was not stated; metres is an assumption, not a fact.
-  Whether a phone camera can reach 5% is a Gate 3 question (RISK-017).
-- Money: landlords pay a monthly subscription to list. Renters pay a
-  reservation fee, a share of the monthly rent, that holds the home for 3
-  days; it counts toward the first rent and is paid to the landlord. No
-  refund if the renter changes their mind; refunded within 3 days if the home
-  does not match, the landlord rents elsewhere or does not show up, or the
-  renter cannot view within the 3 days; the app support team settles
-  disagreements (Q-005, Q-017, Q-020, Q-021, Q-022). Amounts are open (Q-030,
-  non-blocking, Gate 3).
+  Q-023). The unit was not stated; metres is an assumption, not a fact. What
+  the 5% applies to and how a breach is shown are open (PQ-48). Whether a
+  phone camera can reach 5% is a Gate 3 question (RISK-017).
+- Money: each lister account pays one monthly subscription to list, also an
+  agent with many homes (Q-005, Q-021, Q-034). Renters pay a reservation fee,
+  a share of the monthly rent, that holds the home for 3 days; the money is
+  held by a licensed payment provider, not the app, until the outcome is
+  clear (Q-039, lawyer to confirm). It goes only to the landlord, never to an
+  agent or caretaker (Q-040), and counts toward the first rent. The landlord
+  keeps it if the renter changes their mind, refuses the contract terms shown
+  before paying, or does not come to a viewing the landlord confirmed in the
+  app; the renter is refunded within 3 days if the landlord never confirms a
+  viewing time, is absent when the renter checks in, rents elsewhere, refuses
+  to rent after a match or changes the contract after payment, or if a
+  mismatch is confirmed (Q-005, Q-017, Q-020, Q-033, Q-039, Q-041, Q-042).
+  The app support team settles disagreements (Q-020). Some ways a hold can
+  end are still open (PQ-44; failed payments and outages Q-043). Amounts are
+  open (Q-030, non-blocking, Gate 3).
 - Accounts and data: renters browse without an account and need one, with
   name and phone and no ID, to reserve; they see the exact address only after
-  paying; data is kept one year when a home is rented, and unrented or lapsed
-  listings are deleted after 6 months (Q-007, Q-024).
+  paying (Q-007, Q-024). Nothing is deleted while a listing is live; unrented
+  listings are deleted 6 months after they are removed or stop being paid
+  for; lister IDs and proofs are kept while the lister has live listings and
+  deleted one year after the last one ends; payment and dispute records are
+  kept as long as the law requires, lawyer to confirm; a rented home's data
+  is kept one year (Q-024, Q-038). Other keeping periods are open (PQ-53).
 - Contract: the landlord uploads their own contract or uses the app's generic
   contract, which the landlord may amend; Claude drafts the generic contract,
-  which is not legal advice (RISK-016; lawyer review is Q-015); renters take
-  move-in photos and keep them in the app (Q-025).
+  which is not legal advice (RISK-016; lawyer review is Q-015); the renter
+  sees the full contract (rent, deposit, notice, house rules) before paying
+  (Q-041); renters take move-in photos and keep them in the app (Q-025).
 - Features: all 16 candidate features are kept, plus measurements for each
   area (Q-018).
 
@@ -197,8 +220,8 @@ listing, video, ID or renter detail may be pasted into this discovery work.
 
 ## GOAL-001 - Renters choose a home without travelling to see many places
 Owning-gate: 1
-Statement: People looking for a home to rent, first in Kenya and also in Qatar, can decide which home to take from a recent, checked tour, and hold it with a small fee while they go to see it, without travelling to see lots of places.
-Source: SRC-001, SRC-009 (Q-001, Q-004)
+Statement: People looking for a home to rent, first in Kenya and also in Qatar, can decide which home to take from a recent tour filmed in the app, checked by renters at their viewings, and hold it with a small fee while they go to see it, without travelling to see lots of places.
+Source: SRC-001, SRC-009 (Q-001, Q-004), SRC-012 (Q-019 sets who checks; wording aligned with it in this pass, reading R-14 for komy to confirm in PQ-51)
 
 ## OUTCOME-001 - Homes reserved through the app each month
 Owning-gate: 1
@@ -206,7 +229,7 @@ Links: GOAL-001
 Metric: Number of reservations made through the app per month, Kenya and Qatar counted together (Q-009, Q-022).
 Baseline: 0 reservations a month: no service exists yet (greenfield, MANIFEST.md Repository). How many places renters travel to today is still unknown (Q-008, RN-01).
 Target: 50 reservations a month by end of 2027 (Q-009, SRC-010)
-Guardrail: A home never looks better in the tour than in reality (Q-011, SRC-010), checked through confirmed mismatch reports (BR-002, FR-022)
+Guardrail: A home never looks better in the tour than in reality (Q-011, SRC-010), counted through confirmed mismatch reports (BR-002, FR-022). Threshold, period and the action when it is crossed: unknown, asked in PQ-47. Note: the metric counts reservations only and does not by itself show renters travelling less; whether to add a travel measure such as viewings per rental is also PQ-47 (baseline unknown, Q-008, RN-01). Mismatches seen in live video viewings or by people who never reserve are not counted.
 
 ## Question status
 Recorded questions (MANIFEST.md Questions register). Answer owner for each is
@@ -214,11 +237,13 @@ komy; resolution owner is the lead.
 
 | Id | State | Bears on |
 | --- | --- | --- |
-| Q-001 to Q-007, Q-009, Q-011, Q-014, Q-016 to Q-025, Q-028, Q-031, Q-032 | answered | scope, users, tours, countries, money, accounts, who lists, occupied homes, checking, refunds, fees, Qatar, measurements, data, contract, languages, badge, caretaker proof |
+| Q-001 to Q-007, Q-009, Q-011, Q-014, Q-016 to Q-025, Q-028, Q-031 to Q-034, Q-038 to Q-042 | answered | scope, users, tours, countries, money, accounts, who lists, occupied homes, checking, refunds, fees, Qatar, measurements, data, contract, languages, badge, caretaker proof, change of mind, subscription per lister, keeping data, hold end states, payee and landlord approval, contract before paying, mismatch alerts |
 | Q-008, Q-010, Q-012, Q-013, Q-015, Q-026, Q-027, Q-029 | open, non-blocking (Gate 2) | own house hunt, urgency, team and budget, AI role, specialist, reviews, feature details, weak signal |
-| Q-030, Q-033 to Q-038 | open, non-blocking (Gate 3) | fee amounts, change of mind and failed payments, subscription details, contract signing and photos, occupied homes and neighbours, rewards, keeping data |
+| Q-030, Q-035, Q-036, Q-037, Q-043 | open, non-blocking (Gate 3) | fee amounts, contract signing and photos, occupied homes and neighbours, rewards, failed payments and outages, subscription grace period, available-again feature |
 
-No new questions are proposed in this pass.
+Proposed in this pass (details in `02-requirements.md`, "Proposed
+questions"): PQ-44, PQ-45, PQ-46, PQ-47, PQ-48, PQ-49, PQ-51 (blocking, Gate
+2) and PQ-50, PQ-52, PQ-53 (non-blocking, Gate 3).
 
 ## Research needs
 For the lead to dispatch to the researcher if komy agrees. Untrusted until

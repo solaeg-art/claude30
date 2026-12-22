@@ -24,7 +24,7 @@ payment, customer data, security and privacy, regulated data and compliance,
 and confirmed the framing (SRC-011).
 
 Recorded answers that shape this initiative (SRC-009, SRC-010, SRC-012,
-SRC-013, SRC-014, SRC-015, SRC-016):
+SRC-013, SRC-014, SRC-015, SRC-016, SRC-017):
 
 - Scope: renting only, plus reserving a home with a fee, to finish the deal
   later after seeing the place (Q-001).
@@ -125,7 +125,7 @@ SRC-013, SRC-014, SRC-015, SRC-016):
   deleted one year after the last one ends; for a removed person the app keeps,
   instead of the ID copy, only a scrambled marker of their ID number, enough
   to block a new sign-up, for 5 years, lawyer to confirm (Q-058); a rented
-  home's tour is kept one year (whether its listing too is PQ-63); move-in photos until the tenancy ends plus one year;
+  home's tour and listing are kept one year (Q-063); move-in photos until the tenancy ends plus one year;
   renter accounts are deleted one year after last use; strike and mismatch
   records are kept 2 years; payment, dispute and deletion records are kept as
   long as the law requires, lawyer to confirm (Q-024, Q-038, Q-051, Q-053, Q-058).
@@ -291,15 +291,12 @@ komy; resolution owner is the lead.
 
 | Id | State | Bears on |
 | --- | --- | --- |
-| Q-001 to Q-007, Q-009, Q-011, Q-014, Q-016 to Q-025, Q-028, Q-031 to Q-034, Q-038 to Q-042, Q-044 to Q-054, Q-056 to Q-061 | answered | scope, users, tours, countries, money, accounts, who lists, occupied homes, checking, refunds, fees, Qatar, measurements, data, contract, languages, badge, caretaker proof, change of mind, subscription per lister, keeping data, hold end states, payee and landlord approval, contract before paying, mismatch alerts, time limits and backup approver, check display, guardrail, 5% rule, privacy and consent, fallbacks, readings R-01 to R-14, strikes, keeping periods, hold during the signing days, viewing check-in, re-registration marker, go-between duties, the 5% reference point and the guardrail minimum, third review |
+| Q-001 to Q-007, Q-009, Q-011, Q-014, Q-016 to Q-025, Q-028, Q-031 to Q-034, Q-038 to Q-042, Q-044 to Q-054, Q-056 to Q-063 | answered | scope, users, tours, countries, money, accounts, who lists, occupied homes, checking, refunds, fees, Qatar, measurements, data, contract, languages, badge, caretaker proof, change of mind, subscription per lister, keeping data, hold end states, payee and landlord approval, contract before paying, mismatch alerts, time limits and backup approver, check display, guardrail, 5% rule, privacy and consent, fallbacks, readings R-01 to R-14, strikes, keeping periods, hold during the signing days, viewing check-in, re-registration marker, go-between duties, the 5% reference point and the guardrail minimum, third review, readings R-21 to R-24 |
 | Q-008, Q-010, Q-012, Q-013, Q-015, Q-026, Q-027, Q-029 | open, non-blocking (Gate 2) | own house hunt, urgency, team and budget, AI role, specialist (also the "lawyer to confirm" points in Q-038, Q-039, Q-049, Q-053), reviews, feature details, weak signal |
 | Q-030, Q-035, Q-036, Q-037, Q-043, Q-055 | open, non-blocking (Gate 3) | fee amounts, whether the landlord sees move-in photos, live viewings of occupied homes and neighbours, rewards, failed payments and outages, subscription grace period, available-again feature, small follow-ups and readings R-15 to R-20 |
 
-Proposed in this pass (details in `02-requirements.md`, "Proposed
-questions"): PQ-62 (which agent or caretaker failures give strikes, and who
-gets the fee when neither side checks in; blocking, Gate 2) and PQ-63 (when
-the 5 marker years start, and whether a rented home's listing is kept one
-year; non-blocking, Gate 3).
+No questions proposed in this pass. PQ-62 and PQ-63 were recorded as Q-062
+and Q-063 and answered by komy (SRC-017).
 
 ## Research needs
 For the lead to dispatch to the researcher if komy agrees. Untrusted until

@@ -17,10 +17,12 @@
 > Q-033, Q-034 and Q-038 to Q-042 as SRC-013, and those of 2026-12-22 to
 > Q-044 to Q-053 as SRC-014, and komy's answer to Q-054 (signing time limit,
 > E17) as SRC-015, and komy's answers to Q-056 to Q-061, with Q-051 and the
-> R-01 to R-14 table, as SRC-016 (see `01-stakeholders.md`).
+> R-01 to R-14 table, as SRC-016, and komy's answers to Q-062 and Q-063
+> (readings R-21 to R-24 confirmed as worded) as SRC-017 (see
+> `01-stakeholders.md`).
 > Rework pass for review requirements-002 (F-013 to F-019): komy's answers to
 > Q-056 to Q-060 are applied (SRC-016). Readings this round could not avoid
-> are R-21 to R-24, asked in PQ-62 and PQ-63 below.
+> were R-21 to R-24; komy confirmed them as worded in Q-062 and Q-063 (SRC-017).
 > Earlier rework pass for review requirements-001 (F-001 to F-012):
 > komy's answers to Q-044 to Q-053 are applied. The readings R-01 to R-14 are
 > confirmed (R-08 corrected, Q-051). The few new readings this round needed
@@ -226,7 +228,7 @@ back on portals, social media, agents and in-person viewings (SRC-007).
 | Home does not match at the viewing | renter raises a mismatch alert; listing shows "under review" and new reservations pause; support checks within 24 hours; confirmed: refund within 3 days, listing hidden until corrected with a new tour, strike for the landlord and for the agent or caretaker who listed; false report: renter loses reward points; rejected: the hold continues for its remaining time plus the review time (FR-022, FR-031, Q-042, Q-044, Q-052) | none |
 | Lister disputes the renter's mismatch report | the app support team decides within 24 hours (Q-020, Q-042, NFR-007) | none |
 | Other disagreement over a hold outcome (for example, a party says the other's check-in or "I'm here" record is wrong) | until a disagreement is raised, the check-in records decide the end state (FR-029, Q-057); either party may raise it, and the app support team decides within 48 hours (Q-020, Q-045, NFR-009) | none |
-| Neither renter nor lister checks in within 30 minutes of a confirmed viewing time | reading R-22: E5 applies (Q-039 "renter did not come = no refund" names only the renter); komy to confirm (PQ-62) | PQ-62 |
+| Neither renter nor lister checks in within 30 minutes of a confirmed viewing time | R-22, confirmed by komy (Q-062, SRC-017): E5 applies; the landlord keeps the fee | none |
 | The support team does not decide a disagreement in time | the renter is refunded (Q-045, NFR-009) | whether this also covers mismatch alerts not decided in 24 hours (reading R-20, Q-055) |
 | Registration approver away | one named backup person may approve registrations and open IDs (FR-024, NFR-003, Q-045); registrations are decided within 2 working days (NFR-008) | who the people are (Q-012); RISK-011 |
 | App support team unavailable | the time limits above apply; a missed limit on a disagreement refunds the renter (Q-045) | staffing (Q-012) |
@@ -279,9 +281,9 @@ renter (Q-020, Q-042, Q-045).
 | E2 | Renter changes their mind | landlord, at once; no refund | Q-005, Q-033, Q-044 (h) | none |
 | E3 | Renter refuses the same contract terms that were shown before paying | counts as change of mind: landlord, at once | Q-041, Q-044 (h) | none |
 | E4 | Landlord changes the contract terms after the renter paid, and the renter does not accept | renter refunded | Q-039, Q-041 | none |
-| E5 | Lister confirmed a viewing time in the app and the renter did not check in within 30 minutes of it | landlord, when the missed viewing is recorded; no refund | Q-039, Q-057 | reading R-22: this also applies when the lister did not check in either (PQ-62) |
-| E6 | Lister did not confirm a requested viewing time within 12 hours of the request and the renter cancels, or the lister never confirmed any time before the hold ended | renter gets a full refund (the renter may instead ask for another time, and the hold goes on); when an agent or caretaker listed the home, reading R-21 gives them and the landlord a strike (Q-059) | Q-039, Q-044 (e), Q-051 (R-10), Q-059 | R-21 (PQ-62) |
-| E7 | Renter checked in within 30 minutes of the confirmed time and the lister did not tap "I'm here" within those 30 minutes (lister absent) | renter refunded; when an agent or caretaker listed the home, reading R-21 gives them and the landlord a strike (Q-059) | Q-039, Q-057, Q-059 | R-21 (PQ-62) |
+| E5 | Lister confirmed a viewing time in the app and the renter did not check in within 30 minutes of it | landlord, when the missed viewing is recorded; no refund | Q-039, Q-057, Q-062 (R-22) | none; this also applies when the lister did not check in either (R-22, confirmed Q-062) |
+| E6 | Lister did not confirm a requested viewing time within 12 hours of the request and the renter cancels, or the lister never confirmed any time before the hold ended | renter gets a full refund (the renter may instead ask for another time, and the hold goes on); when an agent or caretaker listed the home, R-21 gives them and the landlord a strike (Q-059, confirmed Q-062) | Q-039, Q-044 (e), Q-051 (R-10), Q-059, Q-062 (R-21) | none |
+| E7 | Renter checked in within 30 minutes of the confirmed time and the lister did not tap "I'm here" within those 30 minutes (lister absent) | renter refunded; when an agent or caretaker listed the home, R-21 gives them and the landlord a strike (Q-059, confirmed Q-062) | Q-039, Q-057, Q-059, Q-062 (R-21) | none |
 | E8 | Renter confirmed a match and the landlord then refuses to rent | renter gets a full refund; landlord gets a strike | Q-039 | none |
 | E9 | Landlord rents the home to someone else during the hold, including the signing days after a match (Q-056); no other renter can reserve it in the app meanwhile | renter refunded | Q-020, Q-056 | none |
 | E10 | Mismatch confirmed by the support team | renter refunded; landlord gets a strike, and so does the agent or caretaker who listed the home | Q-020, Q-042, Q-052 | none |
@@ -303,7 +305,7 @@ column below gives the exact wording of that draft (commit 6b6403c,
 `.discovery/I-003/drafts/02-requirements.md`), with R-08 as komy corrected
 it, and with only the "Recorded words" column left out. Where a later owner
 answer changed or extended a rule, the last column names that answer; any
-change no recorded answer supports is asked in PQ-63. Note: SRC-016 Source B
+change no recorded answer supported was asked in Q-063 (R-24, confirmed, SRC-017). Note: SRC-016 Source B
 quotes the later v003 wording, not the 6b6403c wording given here.
 
 | Id | Rule as confirmed (Q-051) | Used in | Later owner answers that refine it |

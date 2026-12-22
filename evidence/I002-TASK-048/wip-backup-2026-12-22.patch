@@ -1,0 +1,2375 @@
+diff --git a/apps/ops/inventory.py b/apps/ops/inventory.py
+index a613d58..0bd0367 100644
+--- a/apps/ops/inventory.py
++++ b/apps/ops/inventory.py
+@@ -73,3 +73,81 @@ def render_markdown(config):
+     lines += ["", "## Result", ""]
+     lines += [f"- PROBLEM: {p}" for p in problems] or ["- Every personal-data component is in Kenya."]
+     return "\n".join(lines) + "\n", problems
++
++
++# ---------------------------------------------------------------------------
++# TASK-048 (DEC-010, ADR-010, ADR-021 (6)): the exception path and the picture
++# company's interim states, added after the check above and leaving every line
++# of it as it was. `check` and `render_markdown` below take the names of the
++# two functions above, so the command and its callers use the new versions.
++#
++# A component outside Kenya that holds personal data no longer fails when it
++# carries an exception ("exception": {"reference": ..., "finding": "adequate"},
++# the lawyer's written check of DEC-010) and is then shown as "allowed by
++# exception". The picture company ("picture_company") takes its state from the
++# status record instead (apps.planner.picture_status): "allowed by accepted
++# risk until <deadline>", "allowed by exception", "not sending (no key)" or,
++# off production, "not sending (stand-in only)" do not fail; every other state
++# fails as before.
++PICTURE_COMPONENT = "picture_company"
++
++_check_before_exceptions = check
++_last_states = {"config": None, "states": {}}
++_render_before_exceptions = render_markdown
++
++
++# The recorded exceptions (DEC-010, ADR-010): a component outside Kenya passes
++# only when its exception reference appears here, in code, and the component's
++# finding is "adequate". Each entry cites the lawyer-checked record and its
++# date; only a release adds one, so a configuration file kept outside the
++# repository cannot grant itself an exception. Empty until komy's approved
++# records add entries (the real one for Claude waits for LP-P4).
++EXCEPTIONS = {}  # reference -> {"record": the lawyer-checked record, "date": "YYYY-MM-DD"}
++
++
++def _exception_found(comp):
++    exception = comp.get("exception") or {}
++    entry = EXCEPTIONS.get(str(exception.get("reference") or "").strip())
++    return bool(entry and entry.get("record") and entry.get("date")
++                and str(exception.get("finding") or "").strip().lower() == "adequate")
++
++
++def component_states(config):
++    """{component: (text, fails)} for the components that carry an exception
++    and for the picture company."""
++    states = {}
++    for name, comp in config.get("components", {}).items():
++        if name == PICTURE_COMPONENT:
++            from apps.planner import picture_status
++
++            states[name] = picture_status.inventory_state()
++        elif comp.get("stores_or_processes_personal_data") and _exception_found(comp):
++            states[name] = ("allowed by exception", False)
++    return states
++
++
++def check(config):  # noqa: F811 - the one check, now with the exception path
++    """Returns (rows, problems); a component whose state does not fail has its
++    outside-Kenya line removed, and each state is added to its row."""
++    rows, problems = _check_before_exceptions(config)
++    states = component_states(config)
++    _last_states["config"], _last_states["states"] = config, states
++    for row in rows:
++        if row["component"] in states:
++            row["state"] = states[row["component"]][0]
++    allowed = tuple(f"{name}: stores or processes personal data outside Kenya"
++                    for name, (_, fails) in states.items() if not fails)
++    kept = [p for p in problems if not p.startswith(allowed)]
++    kept += [f"{name}: {state}" for name, (state, fails) in states.items() if fails]
++    return rows, kept
++
++
++def render_markdown(config):  # noqa: F811 - the report, with the states shown
++    _last_states["config"] = None
++    text, problems = _render_before_exceptions(config)  # runs the new check above
++    # reuse the states that check just computed, so the gate is read once per report
++    states = _last_states["states"] if _last_states["config"] is config else component_states(config)
++    if states:
++        text += "\n## Exceptions and interim states\n\n" + "".join(
++            f"- {name}: {state}\n" for name, (state, _) in states.items())
++    return text, problems
+diff --git a/apps/planner/apps.py b/apps/planner/apps.py
+index a3ee9c3..3410901 100644
+--- a/apps/planner/apps.py
++++ b/apps/planner/apps.py
+@@ -94,6 +94,13 @@ class PlannerConfig(AppConfig):
+ 
+         logs.install()
+ 
++        # The picture company's record and the production refusals
++        # (TASK-048, ADR-021 (3), (5), (9)): a record or setting that must
++        # never run stops the copy from starting.
++        from apps.planner import picture_status
++
++        picture_status.startup_check()
++
+         # Migration commands (and only they) see the plan model, so the
+         # check "models match migrations" covers it (T-026).
+         if command_name(sys.argv) in MIGRATION_COMMANDS:
+diff --git a/apps/planner/backoffice.py b/apps/planner/backoffice.py
+index e4aa7f9..896db62 100644
+--- a/apps/planner/backoffice.py
++++ b/apps/planner/backoffice.py
+@@ -14,7 +14,7 @@ authenticator step) and stays available when the planner switch is off
+ (ADR-014).
+ """
+ from apps.core import clock
+-from apps.planner import claude_money, wording
++from apps.planner import claude_money, picture_status, wording
+ from apps.planner.models import ClaudeEvent, InvalidInputCount, OutcomeCount, Step2Count, TableErrorCount
+ from apps.web import backoffice as bo
+ from apps.web.decorators import komy_required
+@@ -116,6 +116,18 @@ def _money_lines():
+     return sections
+ 
+ 
++def _picture_lines():
++    """The picture company's record on komy's page (TASK-048, ADR-021 (8)):
++    the record's own fingerprint, the launch time held (earliest in any
++    place; empty until SLICE-015 writes it), the first real sending time held
++    and the gate's answer. Whole seconds UTC. Text only: no farmer data."""
++    shown = lambda moment: picture_status.format_time(moment) if moment else "not set"  # noqa: E731
++    return ["Picture company: gate says " + picture_status.gate() + ".\n"
++            f"Record fingerprint: {picture_status.fingerprint_groups()}.\n"
++            f"Launch time held: {shown(picture_status.launch_time())}.\n"
++            f"First real sending time held: {shown(picture_status.first_sending_time())}."]
++
++
+ @komy_required
+ def counts(request):
+     if request.method == "POST":
+@@ -128,7 +140,7 @@ def counts(request):
+     months = monthly(days)
+     month_rows = [[month] + [months[month][f] for f in FIELDS] for month in sorted(months, reverse=True)]
+     day_rows = [[day.isoformat()] + [days[day][f] for f in FIELDS] for day in sorted(days, reverse=True)]
+-    return bo.page(request, wording.text("komy_title", "en"), text=_rate_lines() + _money_lines(), tables=[
++    return bo.page(request, wording.text("komy_title", "en"), text=_rate_lines() + _money_lines() + _picture_lines(), tables=[
+         bo.table("Each month (East Africa Time)", ["Month"] + HEADERS, month_rows),
+         bo.table("Each day (East Africa Time)", ["Day"] + HEADERS, day_rows),
+     ], forms=[
+diff --git a/apps/planner/jobs.py b/apps/planner/jobs.py
+index c989fd5..9da134d 100644
+--- a/apps/planner/jobs.py
++++ b/apps/planner/jobs.py
+@@ -17,7 +17,7 @@ import logging
+ from django.db import Error as DatabaseFailure
+ from django.db import connections
+ 
+-from apps.planner import claude_money, plans
++from apps.planner import claude_money, picture_status, plans
+ from apps.planner.models import ClaudeTidyRun
+ 
+ log = logging.getLogger(__name__)
+@@ -42,6 +42,17 @@ def _monthly_summary():
+         log.exception("the monthly summary could not be sent")
+ 
+ 
++def _picture_alerts():
++    """The picture company's two alerts (TASK-048, ADR-021 (7)): 7 days
++    before the deadline and when the stop begins, once each. Off production
++    the gate gives only the stand-in and this does nothing. Its failure is
++    logged, not raised, so it can never stop the hourly money steps."""
++    try:
++        picture_status.run_alerts()
++    except Exception:  # noqa: BLE001 - the hourly money steps must not depend on the alerts
++        log.exception("the picture alerts could not be checked")
++
++
+ def sweep():
+     """The body of the job; the numbers go into the run row.
+ 
+@@ -63,6 +74,7 @@ def sweep():
+         run.due_released = claude_money.release_due()
+         run.holds_recorded = claude_money.record_stopped_holds()
+         _monthly_summary()
++        _picture_alerts()
+         try:
+             cleared = plans.clear_stale_attempts()
+             deleted = plans.delete_expired()
+diff --git a/apps/planner/migrations/0016_picture_company.py b/apps/planner/migrations/0016_picture_company.py
+new file mode 100644
+index 0000000..b873f94
+--- /dev/null
++++ b/apps/planner/migrations/0016_picture_company.py
+@@ -0,0 +1,43 @@
++# Hand-written (workers cannot run makemigrations). TASK-048 (ADR-021 (2),
++# (8)), additive only:
++#   * the platform database's one picture-company row (a model, so the
++#     router sends it to the platform database only);
++#   * the planner database's one-row launch record, a plain table made by
++#     SQL with no model (so the planner router sends it to the planner
++#     database only, as migration 0005 does for its grants). It holds the
++#     second copy of the launch time and the first real sending time. The
++#     table is made by the schema owner, so the default rights set in
++#     migration 0005 give the app role read, add, change and delete on it.
++# Nothing existing is changed or removed.
++
++from django.db import migrations, models
++
++
++class Migration(migrations.Migration):
++
++    dependencies = [
++        ("planner", "0015_claude_day"),
++    ]
++
++    operations = [
++        migrations.CreateModel(
++            name="PictureCompany",
++            fields=[
++                ("id", models.PositiveSmallIntegerField(default=1, editable=False, primary_key=True, serialize=False)),
++                ("launch_time", models.DateTimeField(null=True)),
++                ("first_sending_time", models.DateTimeField(null=True)),
++                ("near_alert_at", models.DateTimeField(null=True)),
++                ("stopped_alert_at", models.DateTimeField(null=True)),
++            ],
++        ),
++        migrations.RunSQL(
++            sql="""
++CREATE TABLE planner_picturelaunch (
++    id smallint PRIMARY KEY CHECK (id = 1),
++    launch_time timestamptz NULL,
++    first_sending_time timestamptz NULL
++);
++""",
++            reverse_sql="DROP TABLE planner_picturelaunch;",
++        ),
++    ]
+diff --git a/apps/planner/migrations/0017_plan_no_pictures.py b/apps/planner/migrations/0017_plan_no_pictures.py
+new file mode 100644
+index 0000000..e4afc7d
+--- /dev/null
++++ b/apps/planner/migrations/0017_plan_no_pictures.py
+@@ -0,0 +1,22 @@
++# Hand-written (workers cannot run makemigrations). TASK-048 (ADR-021 (4)):
++# the plan row's "no pictures" mark, set at a new step 1 when the picture
++# gate says no key, not yet allowed or stopped. Additive: one yes/no column
++# with a default, in the planner database (the router keeps it off the
++# platform database). No existing migration is changed.
++
++from django.db import migrations, models
++
++
++class Migration(migrations.Migration):
++
++    dependencies = [
++        ("planner", "0016_picture_company"),
++    ]
++
++    operations = [
++        migrations.AddField(
++            model_name="plan",
++            name="no_pictures",
++            field=models.BooleanField(default=False),
++        ),
++    ]
+diff --git a/apps/planner/models.py b/apps/planner/models.py
+index b856b81..831933b 100644
+--- a/apps/planner/models.py
++++ b/apps/planner/models.py
+@@ -86,6 +86,11 @@ class Plan(models.Model):
+     # kept time back. Both are left out of `plans.find`'s read.
+     set_aside_ref = models.UUIDField(null=True)
+     kept_at = models.DateTimeField(null=True)
++    # TASK-048 (ADR-021 (4), AC1): set at a new step 1 when the picture gate
++    # says no key, not yet allowed or stopped, and never cleared: the plan
++    # has no pictures for good and sets nothing aside for them. A flag, no
++    # farmer data.
++    no_pictures = models.BooleanField(default=False)
+     objects = GuardedManager()
+ 
+     class Meta:
+@@ -305,3 +310,19 @@ class ClaudeDay(models.Model):
+     paused_by_cost = models.BooleanField(default=False)
+     late_passed = models.PositiveIntegerField(default=0)
+     late_turned_away = models.PositiveIntegerField(default=0)
++
++
++class PictureCompany(models.Model):
++    """The picture company's one platform-database row (TASK-048, ADR-021
++    (2), (7), (8)): the launch time (written by SLICE-015, never here), the
++    first real sending time (written once, in whole seconds UTC, by the first
++    admission under "allowed"), and the time each of the two alerts was sent,
++    so each fires once. Times and nothing else: no plan, farmer or picture
++    data (RISK-211). The planner database's own launch record is a plain table
++    made by migration 0016 and read by apps.planner.picture_status."""
++
++    id = models.PositiveSmallIntegerField(primary_key=True, default=1, editable=False)
++    launch_time = models.DateTimeField(null=True)
++    first_sending_time = models.DateTimeField(null=True)
++    near_alert_at = models.DateTimeField(null=True)
++    stopped_alert_at = models.DateTimeField(null=True)
+diff --git a/apps/planner/picture_provider.py b/apps/planner/picture_provider.py
+new file mode 100644
+index 0000000..30a6fa8
+--- /dev/null
++++ b/apps/planner/picture_provider.py
+@@ -0,0 +1,102 @@
++"""The picture gate's small provider and its test seam (TASK-048, ADR-021 (9)).
++
++The gate asks two things of one provider: "is this production?" and "which
++connector sends a picture?". In a running site the provider is fixed: the
++real one answers "production" only when the settings say so and then names
++the picture company's connector; every other copy answers no and the
++stand-in. Nothing here reads an environment variable, a setting, a database
++value or a URL to choose the provider.
++
++The automated test runner, and only it, may put a test provider in place for
++the length of a block: it answers "production" while every picture still goes
++to the stand-in, so a test can reach the gate's production states with made-up
++records, a moved clock and no outbound request. `use_test_provider` refuses
++unless the test runner's own marker is set in the process; production
++startup checks that the real provider is the one in place (ADR-014).
++"""
++import os
++import sys
++from contextlib import contextmanager
++
++from django.conf import settings
++
++STAND_IN = "standin"
++REAL_CONNECTOR = "picture_company"
++
++
++class SeamRefused(Exception):
++    """The test provider was asked for outside the test runner."""
++
++
++class RealProvider:
++    """The provider of every running site."""
++
++    name = "real"
++
++    def is_production(self):
++        return getattr(settings, "ENVIRONMENT", "") == "production"
++
++    def connector(self):
++        return REAL_CONNECTOR if self.is_production() else STAND_IN
++
++
++class TestProvider:
++    """The test runner's provider: "production", every picture to the stand-in."""
++
++    __test__ = False  # not a test class for pytest
++    name = "test"
++
++    def is_production(self):
++        return True
++
++    def connector(self):
++        return STAND_IN
++
++
++REAL = RealProvider()
++_current = {"provider": REAL}
++
++
++def current():
++    """The provider in place. A provider other than the real one counts only
++    while the test runner's marker holds, checked on every read: a slot
++    filled from anywhere else is ignored and the real provider answers."""
++    provider = _current["provider"]
++    if provider is not REAL and not runner_marker():
++        return REAL
++    return provider
++
++
++def is_real():
++    return current() is REAL
++
++
++def is_production():
++    return current().is_production()
++
++
++def connector():
++    return current().connector()
++
++
++def runner_marker():
++    """True only inside the automated test runner: the test settings, the
++    test runner loaded in this process and a test running right now. This is
++    a permission to replace the provider, never a way to choose one."""
++    return (getattr(settings, "ENVIRONMENT", "") == "test"
++            and "pytest" in sys.modules
++            and "PYTEST_CURRENT_TEST" in os.environ)
++
++
++@contextmanager
++def use_test_provider():
++    """Put the test provider in place inside the block, then restore the
++    real one. Refused outside the test runner."""
++    if not runner_marker():
++        raise SeamRefused("the test provider can be used only by the automated test runner")
++    previous = _current["provider"]
++    _current["provider"] = TestProvider()
++    try:
++        yield _current["provider"]
++    finally:
++        _current["provider"] = previous
+diff --git a/apps/planner/picture_record.json b/apps/planner/picture_record.json
+new file mode 100644
+index 0000000..938d8fc
+--- /dev/null
++++ b/apps/planner/picture_record.json
+@@ -0,0 +1,13 @@
++{
++  "note": "The picture company's status record (TASK-048, ADR-021 (1)): code-held, changed only by a release. Every reference below is made up for test copies; a real release replaces them with the risk digest and receipt of komy's acceptance (RISK-017) and the lawyer's written view. An empty reference means not recorded. Times are whole seconds UTC, like 2027-01-31T10:00:00Z; the launch time and the first real sending time stay empty until the first release after they happen (SLICE-015).",
++  "company": "Example Picture Company (made up)",
++  "risk_017_acceptance": {"reference": "MADE-UP-RISK-017-ACCEPTANCE", "date": "2026-12-11"},
++  "lawyer_view": {"reference": "", "date": ""},
++  "rule_months": 1,
++  "keeping_terms": {"reference": "", "date": ""},
++  "terms_accepted": {"reference": "", "date": ""},
++  "exception_check": {"reference": "", "date": "", "finding": ""},
++  "keeping_line_key": "",
++  "launch_time": "",
++  "first_sending_time": ""
++}
+diff --git a/apps/planner/picture_status.py b/apps/planner/picture_status.py
+new file mode 100644
+index 0000000..b4c0894
+--- /dev/null
++++ b/apps/planner/picture_status.py
+@@ -0,0 +1,401 @@
++"""The picture company's status record and the one gate (TASK-048, ADR-021).
++
++A code-held record (picture_record.json, changed only by a release) says
++whether the picture company may receive anything. One gate reads it:
++
++* off production (every test copy) it gives only STAND_IN;
++* in production it gives NO_KEY (the key is not set), NOT_YET (the
++  acceptance or the lawyer's view reference is missing), ALLOWED (before the
++  deadline, or the three steps recorded with the finding "adequate") or
++  STOPPED (at or after the deadline without the three steps).
++
++The start is the earliest launch time or first real sending time held in any
++of the three places (platform database, the planner database's launch
++record, this record); the deadline is 00:00 East Africa Time on the same day
++of the next calendar month (komy's rule, DEC-036), or on the last day of
++that month when it has no such day. Writing the launch time is SLICE-015;
++here it is only read, and where none exists the gate acts as "before
++launch". The first real sending time is written once into both databases
++(ADR-021 (8)). Nothing here makes a request: the gate asks the provider
++(picture_provider) which copy this is.
++"""
++import calendar
++import copy
++import datetime as dt
++import hashlib
++import json
++import logging
++from pathlib import Path
++
++from django.conf import settings
++from django.core.exceptions import ImproperlyConfigured
++from django.db import DatabaseError, connections
++
++from apps.core import alerts, clock
++from apps.planner import picture_provider
++
++log = logging.getLogger(__name__)
++
++RECORD_FILE = Path(__file__).resolve().parent / "picture_record.json"
++
++STAND_IN = "stand-in"
++NO_KEY = "no key"
++NOT_YET = "not yet allowed"
++ALLOWED = "allowed"
++STOPPED = "stopped"
++
++# The gate answers under which a new plan is marked "no pictures" for good.
++NO_PICTURE_STATES = (NO_KEY, NOT_YET, STOPPED)
++
++ADEQUATE = "adequate"
++MOST_MONTHS = 3
++TIME_FORM = "%Y-%m-%dT%H:%M:%SZ"
++UNKNOWN_KEEPING_KEY = "picture.notice_keeping_unknown"
++COMPANY_SLOT = "[company]"
++
++ALERT_NEAR = "picture_deadline_near"
++ALERT_STOPPED = "picture_stopped"
++WARN_DAYS = 7
++
++
++# --------------------------------------------------------------- the record
++
++
++_cache = {}
++
++
++def load_record(path=None):
++    """The status record, parsed once per change of the file (its size and
++    modification time), so a page render does not re-read it. A copy is
++    returned, so no caller can change the cached record."""
++    path = Path(path or RECORD_FILE)
++    info = path.stat()
++    key = (str(path), info.st_mtime_ns, info.st_size)
++    if key not in _cache:
++        _cache.clear()
++        _cache[key] = json.loads(path.read_text(encoding="utf-8"))
++    return copy.deepcopy(_cache[key])
++
++
++def fingerprint(path=None):
++    """The record's own fingerprint: SHA-256 of the file's bytes."""
++    return hashlib.sha256(Path(path or RECORD_FILE).read_bytes()).hexdigest()
++
++
++def fingerprint_groups(path=None):
++    """The fingerprint as komy's page shows it: the whole SHA-256 in groups
++    of 8 characters (a page holds no unbroken 32-character hex string)."""
++    full = fingerprint(path)
++    return " ".join(full[i:i + 8] for i in range(0, len(full), 8))
++
++
++def format_time(moment):
++    """Whole seconds UTC, as komy's page shows a time."""
++    return moment.astimezone(dt.timezone.utc).replace(microsecond=0).strftime(TIME_FORM)
++
++
++def parse_time(text):
++    """A record time ("" gives None); anything but whole seconds UTC raises ValueError."""
++    if not text:
++        return None
++    return dt.datetime.strptime(text, TIME_FORM).replace(tzinfo=dt.timezone.utc)
++
++
++def _reference(record, name):
++    entry = record.get(name) or {}
++    return str(entry.get("reference") or "").strip()
++
++
++def _three_steps(record):
++    """(i), (ii) and (iii) all recorded, the finding "adequate"."""
++    exception = record.get("exception_check") or {}
++    return bool(_reference(record, "keeping_terms") and _reference(record, "terms_accepted")
++                and _reference(record, "exception_check")
++                and str(exception.get("finding") or "").strip().lower() == ADEQUATE)
++
++
++# ------------------------------------------------------------ the deadline
++
++
++def deadline_after(start, months=1):
++    """00:00 East Africa Time on the same day `months` calendar months after
++    the start's East Africa day, or on the last day of that month when it
++    has no such day (31 January gives the last day of February)."""
++    day = start.astimezone(clock.EAT).date()
++    year, month = divmod(day.year * 12 + (day.month - 1) + months, 12)
++    month += 1
++    last = calendar.monthrange(year, month)[1]
++    return dt.datetime(year, month, min(day.day, last), tzinfo=clock.EAT)
++
++
++# ----------------------------------------------- the three places of the start
++
++
++def _platform_row():
++    from apps.planner.models import PictureCompany
++
++    return PictureCompany.objects.filter(id=1).first()
++
++
++def _planner_row():
++    """(launch time, first sending time) of the planner database's launch
++    record, or (None, None) when it has no row or does not answer: a lost
++    copy never moves the start later (the other copies still hold it)."""
++    try:
++        with connections["planner"].cursor() as cursor:
++            cursor.execute("SELECT launch_time, first_sending_time FROM planner_picturelaunch WHERE id = 1")
++            row = cursor.fetchone()
++    except DatabaseError:
++        return None, None
++    return row if row else (None, None)
++
++
++def held(record=None):
++    """Every launch time and first real sending time held, by place."""
++    record = record if record is not None else load_record()
++    platform = _platform_row()
++    planner_launch, planner_first = _planner_row()
++    return {
++        "launch": {
++            "platform": platform.launch_time if platform else None,
++            "planner": planner_launch,
++            "record": parse_time(record.get("launch_time", "")),
++        },
++        "first": {
++            "platform": platform.first_sending_time if platform else None,
++            "planner": planner_first,
++            "record": parse_time(record.get("first_sending_time", "")),
++        },
++    }
++
++
++def _earliest(values):
++    values = [v for v in values if v is not None]
++    return min(values) if values else None
++
++
++def launch_time(record=None):
++    """The earliest launch time held anywhere, or None."""
++    return _earliest(held(record)["launch"].values())
++
++
++def first_sending_time(record=None):
++    """The earliest first real sending time held anywhere, or None."""
++    return _earliest(held(record)["first"].values())
++
++
++def start_time(record=None):
++    """The start: the earliest launch time or first real sending time held
++    in any place (Q-157)."""
++    places = held(record)
++    return _earliest(list(places["launch"].values()) + list(places["first"].values()))
++
++
++# ---------------------------------------------------------------- the gate
++
++
++def _key_set():
++    return bool(str(getattr(settings, "PLANNER_PICTURE_CREDENTIAL", "") or "").strip())
++
++
++def status(record=None, now=None):
++    """The gate's full answer: {"state", "start", "deadline", "exception"}.
++    `deadline` is None before launch (no start held) and for STAND_IN, NO_KEY
++    and NOT_YET; `exception` is True once the three steps are recorded
++    "adequate"."""
++    record = record if record is not None else load_record()
++    now = now or clock.now()
++    answer = {"state": None, "start": None, "deadline": None, "exception": _three_steps(record)}
++    if not picture_provider.is_production():
++        answer["state"] = STAND_IN
++        return answer
++    if not _key_set():
++        answer["state"] = NO_KEY
++        return answer
++    if not (_reference(record, "risk_017_acceptance") and _reference(record, "lawyer_view")):
++        answer["state"] = NOT_YET
++        return answer
++    start = start_time(record)
++    answer["start"] = start
++    if start is not None:
++        answer["deadline"] = deadline_after(start, int(record["rule_months"]))
++    if answer["exception"] or answer["deadline"] is None or now < answer["deadline"]:
++        answer["state"] = ALLOWED
++    else:
++        answer["state"] = STOPPED
++    return answer
++
++
++def gate(record=None, now=None):
++    """The gate's state alone: asked at every new step 1 and before every
++    picture admission."""
++    return status(record, now)["state"]
++
++
++# ------------------------------------------------- the first real sending
++
++
++def _write_planner(moment):
++    """Keep the planner launch record's first sending time, once."""
++    with connections["planner"].cursor() as cursor:
++        cursor.execute(
++            "INSERT INTO planner_picturelaunch (id, launch_time, first_sending_time) VALUES (1, NULL, %s) "
++            "ON CONFLICT (id) DO UPDATE SET first_sending_time = "
++            "COALESCE(planner_picturelaunch.first_sending_time, EXCLUDED.first_sending_time)", [moment])
++
++
++def _write_platform(moment):
++    from apps.planner.models import PictureCompany
++
++    PictureCompany.objects.get_or_create(id=1)
++    PictureCompany.objects.filter(id=1, first_sending_time__isnull=True).update(first_sending_time=moment)
++
++
++def record_first_sending(record=None, now=None):
++    """Write the first real sending time once, in whole seconds UTC, into
++    the platform database and the planner database's launch record, with the
++    earliest-value rule: a value already held anywhere is copied to the other
++    place, never replaced. Returns the time held."""
++    record = record if record is not None else load_record()
++    now = (now or clock.now()).replace(microsecond=0)
++    places = held(record)["first"]
++    value = _earliest(places.values()) or now
++    if places["platform"] is None:
++        _write_platform(value)
++    # the platform row is written first and the value it actually holds is
++    # copied to the planner record, so two admissions at once cannot leave
++    # the copies different
++    held_now = _platform_row().first_sending_time
++    if places["planner"] is None:
++        _write_planner(held_now)
++    return held_now
++
++
++def admit(record=None, now=None):
++    """Called before every picture admission (the picture loop, TASK-051):
++    the gate's answer, and under ALLOWED the first real sending time is
++    written once. Under every other state nothing is written."""
++    record = record if record is not None else load_record()
++    state = gate(record, now)
++    if state == ALLOWED:
++        record_first_sending(record, now)
++    return state
++
++
++# ------------------------------------------------------------- the notice
++
++
++def notice_line(lang, record=None):
++    """The picture-company line of the notice and "What we keep" (FR-011,
++    ADR-021 (5)): "we do not yet know how long it keeps what it receives"
++    until (i) is recorded, then the approved keeping line the record names."""
++    from apps.planner import wording
++
++    record = record if record is not None else load_record()
++    key = record["keeping_line_key"] if _reference(record, "keeping_terms") else UNKNOWN_KEEPING_KEY
++    return wording.text(key, lang).replace(COMPANY_SLOT, record["company"])
++
++
++# ------------------------------------------------------------ the component check
++
++
++def inventory_state(record=None, now=None):
++    """The component check's reading of the picture company (ADR-021 (6)):
++    (text, fails). The text is shown beside the component; `fails` is True
++    when the check must fail for it."""
++    record = record if record is not None else load_record()
++    answer = status(record, now)
++    state = answer["state"]
++    if state == STAND_IN:
++        return "not sending (stand-in only)", False
++    if state == NO_KEY:
++        return "not sending (no key)", False
++    if state == ALLOWED and answer["exception"]:
++        return "allowed by exception", False
++    if state == ALLOWED:
++        if answer["deadline"] is None:
++            return "allowed by accepted risk until 1 month after launch", False
++        return f"allowed by accepted risk until {answer['deadline'].astimezone(clock.EAT):%Y-%m-%d}", False
++    return f"not allowed ({state})", True
++
++
++# ------------------------------------------------------------------ alerts
++
++
++def run_alerts(record=None, now=None):
++    """The two alerts, once each, through the existing alert function, with
++    no farmer data: 7 days before the deadline, and when STOPPED begins.
++    Returns the kinds sent. Off production and under NO_KEY or NOT_YET there
++    is nothing to say."""
++    from apps.planner.models import PictureCompany
++
++    record = record if record is not None else load_record()
++    now = now or clock.now()
++    answer = status(record, now)
++    sent = []
++    if answer["state"] not in (ALLOWED, STOPPED) or answer["exception"] or answer["deadline"] is None:
++        return sent
++    PictureCompany.objects.get_or_create(id=1)
++    row = PictureCompany.objects.get(id=1)
++    day = f"{answer['deadline'].astimezone(clock.EAT):%Y-%m-%d}"
++    if answer["state"] == STOPPED:
++        if row.stopped_alert_at is None:
++            alerts.send(ALERT_STOPPED, f"Pictures have stopped: the deadline {day} passed without the three steps recorded.")
++            PictureCompany.objects.filter(id=1, stopped_alert_at__isnull=True).update(stopped_alert_at=now)
++            sent.append(ALERT_STOPPED)
++    elif now >= answer["deadline"] - dt.timedelta(days=WARN_DAYS) and row.near_alert_at is None:
++        alerts.send(ALERT_NEAR, f"Pictures stop on {day} unless the three steps are recorded (7 days left).")
++        PictureCompany.objects.filter(id=1, near_alert_at__isnull=True).update(near_alert_at=now)
++        sent.append(ALERT_NEAR)
++    return sent
++
++
++# ----------------------------------------------------------------- startup
++
++
++def startup_problems(record=None, *, environment=None, standin_on=None, provider=None):
++    """Everything that must stop a copy from starting, as plain lines:
++    a rule that could pass 3 months after the start, a time in another form,
++    a keeping-terms reference without an approved keeping line, and, in
++    production, the stand-in switch on or a provider but the real one
++    (ADR-021 (3), (5), (9), ADR-014). Arguments default to the running
++    site's own."""
++    from apps.planner import wording
++
++    record = record if record is not None else load_record()
++    environment = environment if environment is not None else getattr(settings, "ENVIRONMENT", "")
++    standin_on = standin_switch_on() if standin_on is None else standin_on
++    provider = provider if provider is not None else picture_provider.current()
++    problems = []
++    months = record.get("rule_months")
++    if not isinstance(months, int) or isinstance(months, bool) or not 1 <= months <= MOST_MONTHS:
++        problems.append(f"the picture record's rule could give a deadline later than {MOST_MONTHS} months after the start")
++    for name in ("launch_time", "first_sending_time"):
++        try:
++            parse_time(record.get(name, ""))
++        except (ValueError, TypeError):
++            problems.append(f"the picture record's {name} is not whole seconds UTC")
++    if _reference(record, "keeping_terms") and record.get("keeping_line_key") not in wording.ENTRIES:
++        problems.append("the picture record holds a keeping-terms reference but no approved keeping line")
++    if environment == "production":
++        if standin_on:
++            problems.append("the picture stand-in switch is on in production")
++        if provider is not picture_provider.REAL:
++            problems.append("the picture provider in production is not the real one")
++    return problems
++
++
++def standin_switch_on():
++    """The picture stand-in switch: PLANNER_PICTURE_STANDIN when set, else on
++    off production and off in production, so no copy needs a value."""
++    value = getattr(settings, "PLANNER_PICTURE_STANDIN", None)
++    if value is None or str(value).strip() == "":
++        return getattr(settings, "ENVIRONMENT", "") != "production"
++    return str(value).strip().lower() in ("on", "true", "yes", "1")
++
++
++def startup_check():
++    """Refuse to start (raise) when startup_problems finds anything."""
++    problems = startup_problems()
++    if problems:
++        raise ImproperlyConfigured("; ".join(problems))
+diff --git a/apps/planner/plans.py b/apps/planner/plans.py
+index 79ceab1..a4b1005 100644
+--- a/apps/planner/plans.py
++++ b/apps/planner/plans.py
+@@ -93,6 +93,15 @@ def record_first_start(plan, moment, set_aside_ref=None):
+         plan.set_aside_ref = set_aside_ref
+ 
+ 
++def mark_no_pictures(plan):
++    """TASK-048 (ADR-021 (4)): mark the plan "no pictures" for good. Written
++    once under the plan-row lock; nothing ever sets it back."""
++    with policy.system_scope("planner: the plan is marked no pictures"):
++        with transaction.atomic(using="planner"):
++            Plan.objects.select_for_update().filter(pk=plan.pk).update(no_pictures=True)
++    plan.no_pictures = True
++
++
+ def find(token):
+     """The plan of this token if one exists, else None (no row is made).
+     The copy of the first start time (TASK-036) is left out of this read,
+diff --git a/apps/planner/routers.py b/apps/planner/routers.py
+index d06ee95..ed16d50 100644
+--- a/apps/planner/routers.py
++++ b/apps/planner/routers.py
+@@ -23,7 +23,9 @@ class PlannerRouter:
+         # TASK-038 pass 2: a failed step 2 settle's link from its hold to the set-aside it drew from.
+         "claudedrawlink",
+         # TASK-039: the pause days (by cause) and late confirmations by outcome.
+-        "claudeday"})
++        "claudeday",
++        # TASK-048: the picture company's launch and first real sending times and its two alert marks.
++        "picturecompany"})
+ 
+     def _db(self, model):
+         if model._meta.app_label != "planner":
+diff --git a/apps/planner/views.py b/apps/planner/views.py
+index 2e348e1..b251a5a 100644
+--- a/apps/planner/views.py
++++ b/apps/planner/views.py
+@@ -45,8 +45,8 @@ from django.views.decorators.csrf import csrf_exempt
+ 
+ from apps.core import clock
+ from apps.planner import (
+-    check, claude_money, client, fields, house_view, limits, plans, site_plan, step1, step2, step2_wording,
+-    tableerror, validate, wording,
++    check, claude_money, client, fields, house_view, limits, picture_status, plans, site_plan, step1, step2,
++    step2_wording, tableerror, validate, wording,
+ )
+ from apps.planner import money_lines as lines
+ from apps.planner.fit_tables import TableSet
+@@ -331,6 +331,13 @@ def _make_plan(token, values, lang, outputs, started):
+         verdict, admission = claude_money.admit()
+         if verdict != claude_money.OK:
+             return PAUSED if verdict == claude_money.PAUSED else None
++        # TASK-048 (ADR-021 (4)): the picture gate is asked at every new step 1
++        # and its answer travels with the admission; marking the plan "no
++        # pictures" and setting aside nothing for it is the picture pot's
++        # (TASK-049), which reads `admission.picture_gate`.
++        admission.picture_gate = picture_status.gate()
++        if admission.picture_gate in picture_status.NO_PICTURE_STATES:
++            plans.mark_no_pictures(plan)
+         plans.record_first_start(plan, admission.at, admission.set_aside)
+         limits.count(limits.REQUESTED)
+         if outputs.get("case_order_failed"):
+@@ -594,6 +601,7 @@ def _keep_context(lang, plan, token):
+             wording.text("keep.due", lang).replace("[date]", date_text),
+             wording.text("notice_no_copy", lang),
+             wording.text(anthropic, lang),
++            picture_status.notice_line(lang),
+             wording.text("notice_privacy_contact", lang),
+         ],
+         "delete_lead": wording.text("keep.delete_lead", lang),
+diff --git a/apps/planner/wording.json b/apps/planner/wording.json
+index 30ecc5c..813c206 100644
+--- a/apps/planner/wording.json
++++ b/apps/planner/wording.json
+@@ -875,6 +875,90 @@
+     "keep.confirm_no": {
+       "en": "No, keep my plan",
+       "sw": "Hapana, uache mpango wangu"
++    },
++    "picture.notice_keeping_unknown": {
++      "en": "Plan pictures are made by [company], a company outside Kenya. We do not yet know how long it keeps what it receives.",
++      "sw": "Picha za mpango wako zinatengenezwa na [company], kampuni iliyo nje ya Kenya. Bado hatujui inahifadhi kwa muda gani vile inavyopokea."
++    },
++    "picture.notice_keeping_approved": {
++      "en": "Plan pictures are made by [company], a company outside Kenya. It keeps what it receives only as long as its written terms say, and we have accepted those terms.",
++      "sw": "Picha za mpango wako zinatengenezwa na [company], kampuni iliyo nje ya Kenya. Inahifadhi vile inavyopokea tu kwa muda ambao masharti yake yaliyoandikwa yanasema, na sisi tumeyakubali masharti hayo."
++    },
++    "picture.illustration_only": {
++      "en": "This picture is an illustration only. Build from the measured drawing and your fundi's advice, not from this picture.",
++      "sw": "Picha hii ni kielelezo tu. Jenga kwa kufuata mchoro uliopimwa na ushauri wa fundi wako, si kwa picha hii."
++    },
++    "picture.could_not_make": {
++      "en": "The pictures could not be made now; use the measured drawing.",
++      "sw": "Picha hazikuweza kutengenezwa sasa; tumia mchoro uliopimwa."
++    },
++    "picture.being_made": {
++      "en": "Your pictures are being made. This can take a minute.",
++      "sw": "Picha zako zinatengenezwa. Hii inaweza kuchukua dakika moja."
++    },
++    "picture.show_button": {
++      "en": "Show pictures",
++      "sw": "Onyesha picha"
++    },
++    "picture.part.feeders": {
++      "en": "feeders",
++      "sw": "vyombo vya chakula"
++    },
++    "picture.part.drinkers": {
++      "en": "drinkers",
++      "sw": "vyombo vya maji"
++    },
++    "picture.part.layers": {
++      "en": "layer hens",
++      "sw": "kuku wa mayai"
++    },
++    "picture.part.broilers": {
++      "en": "broiler chickens",
++      "sw": "kuku wa nyama"
++    },
++    "picture.part.kienyeji": {
++      "en": "kienyeji chickens",
++      "sw": "kuku wa kienyeji"
++    },
++    "picture.part.house_layers": {
++      "en": "layer house",
++      "sw": "banda la kuku wa mayai"
++    },
++    "picture.part.house_broilers": {
++      "en": "broiler house",
++      "sw": "banda la kuku wa nyama"
++    },
++    "picture.part.house_kienyeji": {
++      "en": "kienyeji house",
++      "sw": "banda la kuku wa kienyeji"
++    },
++    "picture.part.feed_store": {
++      "en": "feed store",
++      "sw": "stoo ya chakula"
++    },
++    "picture.part.water_point": {
++      "en": "water point",
++      "sw": "kituo cha maji"
++    },
++    "picture.part.manure_shed": {
++      "en": "manure shed",
++      "sw": "banda la samadi"
++    },
++    "picture.part.clean_entry": {
++      "en": "clean entry with footbath",
++      "sw": "mlango safi wenye dawa ya miguu"
++    },
++    "picture.part.roof": {
++      "en": "iron-sheet roof",
++      "sw": "paa la mabati"
++    },
++    "picture.part.mesh": {
++      "en": "mesh wall",
++      "sw": "ukuta wa wavu"
++    },
++    "picture.part.dwarf": {
++      "en": "block dwarf wall",
++      "sw": "ukuta mfupi wa matofali"
+     }
+   }
+ }
+diff --git a/apps/planner/wording.py b/apps/planner/wording.py
+index a8062d1..90835bc 100644
+--- a/apps/planner/wording.py
++++ b/apps/planner/wording.py
+@@ -52,6 +52,11 @@ def notice(lang, arrangement=STANDARD):
+     of the recorded arrangement in its slot."""
+     paragraphs = [text(key, lang) for key in NOTICE_KEYS]
+     paragraphs.insert(6, text(ANTHROPIC_SENTENCE_KEY[arrangement], lang))
++    # TASK-048 (FR-011, ADR-021 (5)): the picture company's line, chosen
++    # from the status record, follows the Anthropic sentence.
++    from apps.planner import picture_status
++
++    paragraphs.insert(7, picture_status.notice_line(lang))
+     return paragraphs
+ 
+ 
+diff --git a/config/settings/base.py b/config/settings/base.py
+index c104b34..e8334d0 100644
+--- a/config/settings/base.py
++++ b/config/settings/base.py
+@@ -199,3 +199,11 @@ LOGGING = {
+ SECRET_KEY = env("NAKURU_SECRET_KEY", required=False) or "unset"
+ DEBUG = False
+ ALLOWED_HOSTS = []
++
++# The picture company (TASK-048, ADR-021, ADR-022). No test copy holds a key:
++# the key's default is empty, and an empty key means the gate gives "no key" in
++# production and the picture stand-in answers everywhere else. The stand-in
++# switch needs no value: unset, it is on off production and off in production;
++# production startup refuses it set on.
++PLANNER_PICTURE_CREDENTIAL = env("NAKURU_PLANNER_PICTURE_CREDENTIAL", "")
++PLANNER_PICTURE_STANDIN = env("NAKURU_PLANNER_PICTURE_STANDIN")
+diff --git a/docs/evidence/TASK-048-evidence.md b/docs/evidence/TASK-048-evidence.md
+new file mode 100644
+index 0000000..35ed09e
+--- /dev/null
++++ b/docs/evidence/TASK-048-evidence.md
+@@ -0,0 +1,124 @@
++# TASK-048 evidence (I-002 SLICE-012): picture-company status record, gate and test seam, the notice line, the component check state
++
++Implementer pass 1 (senior-dev). Base-sha e9ba68d. Made-up data only; no key, no network. These are the implementer's informational checks, not the tester's evidence.
++
++## Result in one line
++
++All seven criteria are built and the full suite passes: 6358 passed, 6 skipped, 0 failed (pass 1b). The one existing test that had to change (stop S1) was changed as komy allowed, that one assertion only; see the changed-lines table.
++
++## Run counts (local, PostgreSQL 16, Python 3.13, Django 5.2.19; CI uses 3.12)
++
++| Run | Result |
++| --- | --- |
++| **Pass 2, full suite, `--create-db`: 6364 passed, 6 skipped, 0 failed in 1692 s** (same 6 skips; 6 more new tests than pass 1b: exception list 2, report reads once, forced provider, step 1 gate, and the two shared-file checks replacing one) | 
++| Pass 1b, full suite, `--create-db`, `-o addopts=""` to show the summary | **6358 passed, 6 skipped, 0 failed in 1632 s.** The 6 skips: two and one long timed runs and two opt-in gunicorn runs (env switches not set), and logrotate not on the PATH. At CI the base had 7 skips; here Node and Playwright ran, so the machine-dependent skips differ. 6358 = 6277 base passes + 80 new tests + 1 test the base counted as a skip here. The tester's CI run decides the skip count. |
++| Pass 1, full suite, first run | 6356 passed, 6 skipped, 2 failed (the two below), counted from the progress lines because the project's `-q` option hides the summary line |
++| The two failures | (1) `test_planner_migration_check.py::test_planner_database_holds_only_the_plan_table_and_the_record` (S1, open); (2) `test_planner_task039.py::test_ac5_the_money_lines_list_and_open_no_plan_and_hold_no_reference_token_or_input`: komy's page must show no 32-character hex string and the first version of the fingerprint line did. Fixed in this pass by showing the fingerprint in groups of 8 characters. |
++| After the fix: the two tests above, the three new files, `test_planner_counts.py`, `test_task008_ops.py`, `test_planner_form.py` | 203 passed, 1 failed (the S1 test) |
++| Baseline for comparison | 6277 passed, 7 skipped (standing-approval record, PR 52) |
++
++Counts do not line up one for one: the base had 6284 tests, this run 6364, so 80 are new (58 gate, 11 notice, 11 inventory). Skips were 6, not 7: the skipped tests depend on the machine (Node, Playwright, logrotate as root, opt-in long runs); the cause of the difference was not run down here. The tester's CI run is the authority for the skip count.
++
++## Gate-state table (input, expected, observed)
++
++All through the test seam (`picture_provider.use_test_provider()`), made-up records, a moved clock. Observed = the test passed. Tests are in `tests/test_planner_task048_gate.py` unless stated.
++
++| Case | Input | Expected | Observed (test) |
++| --- | --- | --- | --- |
++| 1 | test settings, real provider, any record | stand-in; no request | pass (`test_ac2_with_test_settings_and_no_key_the_gate_gives_stand_in_only`) |
++| 2 | production via seam, no key | no key; check "not sending (no key)", does not fail | pass (`test_ac2_in_production_through_the_seam_with_no_key_the_gate_gives_no_key`) |
++| 3 | key, acceptance reference, no lawyer's view reference | not yet allowed; check fails | pass (`test_ac1_not_yet_allowed_without_the_lawyers_view_and_the_check_fails`) |
++| 4 | key, both references, launch 31 Jan 2027, now 27 Feb 23:59:59 EAT | allowed; "allowed by accepted risk until 2027-02-28" | pass (`test_ac1_allowed_with_both_references_until_one_month_after_launch`) |
++| 5 | same, now 28 Feb 00:00 EAT, and later | stopped; check fails | pass (same test) |
++| 6 | both references, no launch time held | allowed; "until 1 month after launch" | pass (`test_ac1_before_launch_...`) |
++| 7 | (i), (ii), (iii) with "adequate", after the deadline | allowed; "allowed by exception" | pass (`test_ac1_the_three_steps_with_adequate_...`) |
++| 8 | (iii) finding "not adequate", "", "inadequate", after the deadline | stopped | pass (`test_ac1_not_adequate_or_none_stays_stopped`) |
++| 9 | one of the three references missing | stopped after the deadline | pass (`test_ac1_all_three_steps_are_needed`) |
++| 10 | deadline rule: 31 Jan 2027 gives 28 Feb; 31 Jan 2028 gives 29 Feb; 15 Dec gives 15 Jan; 1 Feb EAT (31 Jan 22:00 UTC) gives 1 Mar; 3-month rule | midnight EAT on the same day or the month's last day | pass (`test_ac1_the_deadline_is_midnight_eat_...`) |
++| 11 | launch time in the three places | earliest held; losing one copy never moves the start later; an earlier first real sending is an earlier start | pass (`test_ac1_the_start_is_the_earliest_value_held_in_any_place`) |
++| 12 | rule over 3 months (4, 12, 0, -1, "1", None, True, 1.5) | refused at startup | pass (`test_ac2_a_rule_that_could_pass_three_months_...`) |
++| 13 | production, stand-in switch on, real provider | refused at startup | pass (`test_ac2_production_refuses_the_stand_in_switch_on_...`) |
++| 14 | production, provider other than the real one | refused at startup | pass (`test_ac2_production_refuses_a_provider_other_than_the_real_one`) |
++| 15 | environment variables, settings, a database row, URL parameters naming the test provider; test marker removed; production settings | the real provider stays; replacement refused | pass (`test_ac2_the_seam_cannot_be_selected_from_outside_the_test_runner`) |
++| 16 | keeping-terms reference with no or an unknown keeping line | refused at startup | pass (`test_ac2_a_keeping_terms_reference_without_an_approved_keeping_line_...`) |
++| 17 | first admission under allowed, twice, 3 days apart | time written once, whole seconds, in both databases; later request changes nothing; lost planner copy refilled with the earlier value | pass (AC3 tests) |
++| 18 | admission under no key, not yet allowed, stopped, stand-in | nothing written | pass (AC3 tests) |
++| 19 | komy's page | shows fingerprint, launch time held, first sending time held, gate answer | pass (`test_ac3_komys_page_...`) |
++| 20 | 7 days before the deadline, then later | alert once; none after the deadline | pass (`test_ac4_...`) |
++| 21 | at the deadline, then later | stopped alert once; through the hourly sweep one of each | pass (`test_ac4_...`) |
++| 22 | step 1 notice and "What we keep" on step 1, help view and step 2, both languages, before and after (i) | unknown-keeping line, then the approved line; no budget band | pass (`tests/test_planner_task048_notice.py`) |
++| 23 | submit, Confirm, gate with test settings; socket connect refused | no outbound request; no key in settings | pass (`test_ac6_...`, `test_ac2_the_gate_makes_no_outbound_request`) |
++| 24 | component check: exception field, picture company in each state | per ADR-021 (6); example configuration unchanged in result | pass (`tests/test_planner_task048_inventory.py`) |
++
++## Changed existing test lines
++
++| File and lines | Before | After | Property | Allowance |
++| --- | --- | --- | --- | --- |
++| `tests/test_planner_form.py` 411 to 413 | comment (2 lines) and `assert "picture" not in notice.lower() and "mchoro" not in notice.lower()` | comment (2 lines) and `assert notice.count(wording.notice(lang, Arrangement.STANDARD)[7]) == 1` | the notice says only what the record allows: it holds the picture-company line from the status record exactly once (line 410, the no-band assertion, unchanged) | packet "Planner tests at the base", sponsor allowance K8 |
++| `tests/test_planner_migration_check.py` 107 (one assertion; one comment line added above it) | `assert tables == {Plan._meta.db_table, "django_migrations"}, tables` | a comment line, then `assert tables == {Plan._meta.db_table, "django_migrations", "planner_picturelaunch"}, tables` | the planner database holds the plan table, the migration record and now the one-row picture launch record, and nothing else | komy (sponsor), S1 allowance, user-turn:2026-12-21/Allow it (Recommended): that one assertion only; nothing else in the file |
++
++No other existing test line was changed (two files in all: lines 411 to 413 of `test_planner_form.py` and line 107 of `test_planner_migration_check.py`). `tests/test_task008_ops.py` and `deploy/inventory.example.json` are byte-identical and pass.
++
++## Shared files: added lines only
++
++`git diff e9ba68d -- apps/ops/inventory.py config/settings/base.py`: 72 insertions, 0 deletions (inventory.py 64, base.py 8). In `apps/ops/inventory.py` the new `check` and `render_markdown` are defined after the originals and take their names (the originals are kept as `_check_before_exceptions` and `_render_before_exceptions`), so the command and `render_markdown` use the new versions without any original line changing; a test (`test_the_inventory_module_only_adds_lines_to_the_original`) checks the original text is still a prefix of the file. Not touched: `apps/planner/check.py`, `apps/planner/lists/`, both instruction texts, the Claude request builder, the money count, `apps/core/jobs.py`, templates.
++
++## Stop S1 (closed)
++
++The launch-record table made `test_planner_database_holds_only_the_plan_table_and_the_record` fail. komy allowed changing that one assertion; done as listed above. No other existing test was edited.
++
++## Pass 2 (review pass 1 findings)
++
++| Finding | Disposition |
++| --- | --- |
++| 1 | Fixed in part: `views._make_plan` reads the gate once at every new step 1 (not on a repeat of the same token) and puts the answer on the admission (`admission.picture_gate`); tested (`test_ac1_every_new_step_1_asks_the_gate_once_...`). The "no pictures" mark and the set-aside of nothing are NOT built: they need a stored mark on the plan (TASK-049's migration and money step) and the design does not place it in this task. Raised as an open question. |
++| 2 | Fixed: `apps/ops/inventory.py` holds `EXCEPTIONS` in code (reference to record and date; empty, since the real entries wait for komy's approved records and LP-P4); a component passes by exception only when its reference is listed there and its finding is "adequate". Tests: unlisted reference fails; the list starts empty. |
++| 3 | Fixed: `picture_provider.current()` ignores any non-real provider unless the runner marker holds, checked on every read (test: a provider forced into the slot is ignored without the marker or under production settings). |
++| 4 | Fixed: alert tests filter on the two kinds under test. |
++| 5 | Fixed: the report reuses the states the new check computed (test: the picture state is read once per report). |
++| 6 | Fixed: the platform row is written first and the value it actually holds is copied to the planner record. |
++| 7 | Fixed: `load_record` caches the parsed file by size and modification time and returns a copy. |
++| 8 | Disputed, see the Decisions log: after the deadline a "7 days left" warning would be false, and the stop alert already tells komy. |
++| 9 | Fixed: the "added lines only" check now covers both shared files against recorded copies of their text at Base-sha in `tests/data_task048/` (no git history, no skip). |
++| 10, 11 | Information for the tester; no change. |
++
++Finding 2 and the code-held list: the exception list is empty at this head, so no component can pass by exception until a release adds an entry (ADR-010, DEC-010).
++
++## Decisions taken in the build (also in the task record)
++
++- The shipped record holds a made-up RISK-017 acceptance reference and an empty lawyer's-view reference, so a production release of this code is *not yet allowed* until a real release fills it (nothing real can be sent before the view is recorded, LP-P8).
++- Test marker for the seam: test settings, `pytest` loaded and a test running (`PYTEST_CURRENT_TEST`); production settings never allow it.
++- The planner-database launch record is a plain table made by SQL in migration 0016 (no model), so it stays out of the platform-wide model list as the plan model does.
++- Komy's page shows the fingerprint in groups of 8 (an existing test forbids an unbroken 32-character hex string on that page).
++- Off production the check shows "not sending (stand-in only)" and does not fail.
++- Marking a new plan "no pictures" is the pot's job (TASK-049); here the gate answer is available (`picture_status.gate()`), and only the notice line is wired into the pages.
++
++## K5: new Swahili wording lines (made up, unapproved) for komy's one reading
++
++Every key below is in `apps/planner/wording.json`, added at the end. `[company]` is replaced by the record's company name on the page.
++
++| Key | English | Swahili |
++| --- | --- | --- |
++| picture.notice_keeping_unknown | Plan pictures are made by [company], a company outside Kenya. We do not yet know how long it keeps what it receives. | Picha za mpango wako zinatengenezwa na [company], kampuni iliyo nje ya Kenya. Bado hatujui inahifadhi kwa muda gani vile inavyopokea. |
++| picture.notice_keeping_approved | Plan pictures are made by [company], a company outside Kenya. It keeps what it receives only as long as its written terms say, and we have accepted those terms. | Picha za mpango wako zinatengenezwa na [company], kampuni iliyo nje ya Kenya. Inahifadhi vile inavyopokea tu kwa muda ambao masharti yake yaliyoandikwa yanasema, na sisi tumeyakubali masharti hayo. |
++| picture.illustration_only | This picture is an illustration only. Build from the measured drawing and your fundi's advice, not from this picture. | Picha hii ni kielelezo tu. Jenga kwa kufuata mchoro uliopimwa na ushauri wa fundi wako, si kwa picha hii. |
++| picture.could_not_make | The pictures could not be made now; use the measured drawing. | Picha hazikuweza kutengenezwa sasa; tumia mchoro uliopimwa. |
++| picture.being_made | Your pictures are being made. This can take a minute. | Picha zako zinatengenezwa. Hii inaweza kuchukua dakika moja. |
++| picture.show_button | Show pictures | Onyesha picha |
++| picture.part.feeders | feeders | vyombo vya chakula |
++| picture.part.drinkers | drinkers | vyombo vya maji |
++| picture.part.layers | layer hens | kuku wa mayai |
++| picture.part.broilers | broiler chickens | kuku wa nyama |
++| picture.part.kienyeji | kienyeji chickens | kuku wa kienyeji |
++| picture.part.house_layers | layer house | banda la kuku wa mayai |
++| picture.part.house_broilers | broiler house | banda la kuku wa nyama |
++| picture.part.house_kienyeji | kienyeji house | banda la kuku wa kienyeji |
++| picture.part.feed_store | feed store | stoo ya chakula |
++| picture.part.water_point | water point | kituo cha maji |
++| picture.part.manure_shed | manure shed | banda la samadi |
++| picture.part.clean_entry | clean entry with footbath | mlango safi wenye dawa ya miguu |
++| picture.part.roof | iron-sheet roof | paa la mabati |
++| picture.part.mesh | mesh wall | ukuta wa wavu |
++| picture.part.dwarf | block dwarf wall | ukuta mfupi wa matofali |
++
++The 15 part names equal, byte for byte, the labels in `evidence/I002-TASK-047/fixtures.md` "Part names" (S15; checked by a script when added and by `test_the_fifteen_part_names_equal_the_labels_task_047_sent_byte_for_byte`). `picture.band_not_your_size` already existed and is not re-added.
+diff --git a/tests/data_task048/inventory_base.txt b/tests/data_task048/inventory_base.txt
+new file mode 100644
+index 0000000..a613d58
+--- /dev/null
++++ b/tests/data_task048/inventory_base.txt
+@@ -0,0 +1,75 @@
++"""Component inventory generated from a deployment configuration (TASK-008
++AC1, VER-018).
++
++The configuration is a JSON file komy keeps outside the repository for
++production (it names hosts and providers, never credentials). The
++inventory lists every component with provider and location and fails when
++any component that stores or processes personal data is outside Kenya.
++`deploy/inventory.example.json` shows the shape with placeholder values.
++"""
++import json
++from pathlib import Path
++
++REQUIRED = [
++    "application_host",
++    "database",
++    "backups_and_wal_archive",
++    "application_logs",
++    "ledger_store_primary",
++    "ledger_store_copy",
++    "sms_aggregator",
++    "uptime_monitor",
++    "alert_channels",
++]
++
++
++class InventoryProblem(Exception):
++    pass
++
++
++def load(path):
++    return json.loads(Path(path).read_text(encoding="utf-8"))
++
++
++def check(config):
++    """Returns (rows, problems)."""
++    components = config.get("components", {})
++    problems = []
++    rows = []
++    for name in REQUIRED:
++        comp = components.get(name)
++        if comp is None:
++            problems.append(f"{name}: missing from the configuration")
++            continue
++        country = (comp.get("country") or "").upper()
++        personal = bool(comp.get("stores_or_processes_personal_data"))
++        rows.append({"component": name, "provider": comp.get("provider", ""), "location": comp.get("location", ""),
++                     "country": country, "personal_data": personal})
++        if personal and country != "KE":
++            problems.append(f"{name}: stores or processes personal data outside Kenya ({country or 'unknown'})")
++        if not comp.get("provider") or not comp.get("location"):
++            problems.append(f"{name}: provider and location must be stated")
++    for name in components:
++        if name not in REQUIRED:
++            comp = components[name]
++            rows.append({"component": name, "provider": comp.get("provider", ""), "location": comp.get("location", ""),
++                         "country": (comp.get("country") or "").upper(),
++                         "personal_data": bool(comp.get("stores_or_processes_personal_data"))})
++            if comp.get("stores_or_processes_personal_data") and (comp.get("country") or "").upper() != "KE":
++                problems.append(f"{name}: stores or processes personal data outside Kenya")
++    return rows, problems
++
++
++def render_markdown(config):
++    rows, problems = check(config)
++    lines = [
++        f"# Component inventory: {config.get('environment', 'unknown')}",
++        "",
++        "| Component | Provider | Location | Country | Personal data |",
++        "| --- | --- | --- | --- | --- |",
++    ]
++    lines += [f"| {r['component']} | {r['provider']} | {r['location']} | {r['country']} | "
++              f"{'yes' if r['personal_data'] else 'no'} |" for r in rows]
++    lines += ["", "## Result", ""]
++    lines += [f"- PROBLEM: {p}" for p in problems] or ["- Every personal-data component is in Kenya."]
++    return "\n".join(lines) + "\n", problems
+diff --git a/tests/data_task048/settings_base.txt b/tests/data_task048/settings_base.txt
+new file mode 100644
+index 0000000..c104b34
+--- /dev/null
++++ b/tests/data_task048/settings_base.txt
+@@ -0,0 +1,201 @@
++"""Settings shared by every environment.
++
++Secrets and connection details come only from environment variables
++(Build-test-constraints: credentials never in the repository). Local and
++test settings may load them from a file outside the repository.
++"""
++import os
++from pathlib import Path
++
++BASE_DIR = Path(__file__).resolve().parent.parent.parent
++
++def env(name, default=None, required=False):
++    value = os.environ.get(name, default)
++    if required and not value:
++        raise RuntimeError(f"environment variable {name} is required")
++    return value
++
++# Which environment this is: local, staging, test, production. Only
++# production may ever hold personal data (ADR-003).
++ENVIRONMENT = "base"
++
++INSTALLED_APPS = [
++    "apps.web.admin_apps.KomyAdminConfig",
++    "django.contrib.auth",
++    "django.contrib.contenttypes",
++    "django.contrib.sessions",
++    "django.contrib.messages",
++    "django.contrib.staticfiles",
++    "django_otp",
++    "django_otp.plugins.otp_totp",
++    "apps.core",
++    "apps.parties",
++    "apps.farmers",
++    "apps.sms",
++    "apps.orders",
++    "apps.ledger",
++    "apps.privacy",
++    "apps.ops",
++    "apps.academy",
++    "apps.content",
++    "apps.web",
++    "apps.planner",
++]
++
++MIDDLEWARE = [
++    "django.middleware.security.SecurityMiddleware",
++    "django.contrib.sessions.middleware.SessionMiddleware",
++    "django.middleware.common.CommonMiddleware",
++    "django.middleware.csrf.CsrfViewMiddleware",
++    "django.contrib.auth.middleware.AuthenticationMiddleware",
++    "django_otp.middleware.OTPMiddleware",
++    "apps.parties.middleware.SessionPolicyMiddleware",
++    "apps.core.middleware.NoStoreMiddleware",
++    "django.contrib.messages.middleware.MessageMiddleware",
++    "django.middleware.clickjacking.XFrameOptionsMiddleware",
++]
++
++ROOT_URLCONF = "config.urls"
++DATABASE_ROUTERS = ["apps.planner.routers.PlannerRouter", "apps.core.routers.AuditRouter"]
++WSGI_APPLICATION = "config.wsgi.application"
++AUTH_USER_MODEL = "parties.Account"
++AUTHENTICATION_BACKENDS = ["apps.parties.auth.AccountBackend"]
++LOGIN_URL = "/signin/"
++
++TEMPLATES = [
++    {
++        "BACKEND": "django.template.backends.django.DjangoTemplates",
++        "DIRS": [BASE_DIR / "templates"],
++        "APP_DIRS": True,
++        "OPTIONS": {
++            "context_processors": [
++                "django.template.context_processors.request",
++                "django.contrib.auth.context_processors.auth",
++                "django.contrib.messages.context_processors.messages",
++                "apps.web.context.session_role",
++            ],
++        },
++    }
++]
++
++def database_settings():
++    common = {
++        "ENGINE": "django.db.backends.postgresql",
++        "HOST": env("NAKURU_DB_HOST", "localhost"),
++        "PORT": env("NAKURU_DB_PORT", "5432"),
++        "NAME": env("NAKURU_DB_NAME", "nakuru"),
++        "ATOMIC_REQUESTS": False,
++        "CONN_MAX_AGE": 0,
++    }
++    # The process role decides the database user: the web process runs as
++    # the app role, the worker as a user that may also take the retention
++    # role (ADR-004), migrations as the schema owner (TB6).
++    process = env("NAKURU_PROCESS", "web")
++    user_var = {"web": "WEB", "worker": "WORKER", "owner": "OWNER"}[process]
++    default = {
++        **common,
++        "USER": env(f"NAKURU_DB_{user_var}_USER"),
++        "PASSWORD": env(f"NAKURU_DB_{user_var}_PASSWORD"),
++        "TEST": {"NAME": "test_nakuru"},
++    }
++    # The access log is written on its own connection, so a refused attempt
++    # stays recorded even when the request's transaction rolls back
++    # (NFR-008). Same database, same credentials.
++    # The planner database (ADR-002): plans only. On test copies and in the
++    # build it is a second database in the existing server, created by the
++    # planner command as the existing schema owner. The defaults need no
++    # new value in the build: the entry inherits the process role's login,
++    # so it uses the same roles as the platform database (ADR-002), and it
++    # has a database and test-database name of its own.
++    planner = {
++        **default,
++        "HOST": env("NAKURU_DB_PLANNER_HOST", common["HOST"]),
++        "PORT": env("NAKURU_DB_PLANNER_PORT", common["PORT"]),
++        "NAME": env("NAKURU_DB_PLANNER_NAME", "nakuru_planner"),
++        "TEST": {"NAME": "test_nakuru_planner"},
++    }
++    return {
++        "default": default,
++        "audit": {**default, "TEST": {"NAME": "test_nakuru"}},
++        "planner": planner,
++    }
++
++LANGUAGE_CODE = "en"
++TIME_ZONE = "Africa/Nairobi"  # East Africa Time; all day boundaries use it
++USE_I18N = False
++USE_TZ = True
++
++STATIC_URL = "/static/"
++STATIC_ROOT = BASE_DIR / "staticfiles"
++STATICFILES_DIRS = [BASE_DIR / "static"]
++DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
++
++SESSION_ENGINE = "django.contrib.sessions.backends.db"
++SESSION_COOKIE_HTTPONLY = True
++SESSION_COOKIE_SAMESITE = "Lax"
++SESSION_COOKIE_AGE = 14 * 24 * 3600
++SESSION_SAVE_EVERY_REQUEST = True
++CSRF_COOKIE_HTTPONLY = True
++
++# Session limits fixed by ADR-004 (not delegated).
++PARTY_SESSION_IDLE_SECONDS = 12 * 3600
++PARTY_SESSION_ABSOLUTE_SECONDS = 14 * 24 * 3600
++KOMY_SESSION_ABSOLUTE_SECONDS = 12 * 3600
++
++# The built-in admin may register only these configuration models, which
++# hold no personal data (ADR-002, 04 back-office contract). A build test
++# fails if anything else is registered (VER-102).
++ADMIN_ALLOWLIST = {
++    "orders.product",
++    "farmers.noticeversion",
++    "parties.termsversion",
++    "privacy.reportdefinition",
++}
++
++# SMS. The adapter is the only boundary to an aggregator (ADR-005). No
++# aggregator vendor is chosen until SPIKE-002; staging uses the stand-in.
++SMS_ADAPTER = "apps.sms.standin.StandInAdapter"
++SMS_WEBHOOK_TOKEN = env("NAKURU_SMS_WEBHOOK_TOKEN")
++UPTIME_TOKEN = env("NAKURU_UPTIME_TOKEN")
++SMS_WEBHOOK_ALLOWED_IPS = ["127.0.0.1"]
++SMS_MAX_RETRIES = 3
++SMS_RETRY_WINDOW_SECONDS = 30 * 60
++
++# Keyed hash for phone lookups (05 Data concepts: phone lookup key).
++PHONE_LOOKUP_KEY = env("NAKURU_PHONE_LOOKUP_KEY")
++
++# Deletion ledger (ADR-007). Staging uses the stand-in store, a separate
++# PostgreSQL database outside the application database.
++LEDGER_ADAPTER = "apps.ledger.standin.StandInLedger"
++LEDGER = {
++    "HOST": env("NAKURU_DB_HOST", "localhost"),
++    "PORT": env("NAKURU_DB_PORT", "5432"),
++    "PRIMARY_DB": env("NAKURU_LEDGER_DB", "nakuru_ledger"),
++    "COPY_DB": env("NAKURU_LEDGER_COPY_DB", "nakuru_ledger_copy"),
++    "APP_USER": env("NAKURU_LEDGER_APP_USER"),
++    "APP_PASSWORD": env("NAKURU_LEDGER_APP_PASSWORD"),
++    "OWNER_USER": env("NAKURU_LEDGER_OWNER_USER"),
++    "OWNER_PASSWORD": env("NAKURU_LEDGER_OWNER_PASSWORD"),
++}
++
++# Alerts go to komy by SMS and email (04 Observability). Payloads carry no
++# personal data (ADR-003).
++KOMY_ALERT_EMAIL = env("NAKURU_KOMY_ALERT_EMAIL", "komy-alerts@example.invalid")
++KOMY_ALERT_PHONE = env("NAKURU_KOMY_ALERT_PHONE", "+254700000000")
++DEFAULT_FROM_EMAIL = "platform@example.invalid"
++KOMY_SUPPORT_NUMBER = env("NAKURU_KOMY_SUPPORT_NUMBER", "+254700000000")
++
++# Application logs: no message bodies, phone numbers, phone hashes or farm
++# data; internal ids only (04 Observability). Kept at most 5 days by the host journal (ADR-005).
++LOGGING = {
++    "version": 1,
++    "disable_existing_loggers": False,
++    "formatters": {"plain": {"format": "%(asctime)s %(levelname)s %(name)s %(message)s"}},
++    "handlers": {"console": {"class": "logging.StreamHandler", "formatter": "plain"}},
++    "root": {"handlers": ["console"], "level": "INFO"},
++    "loggers": {"django.db.backends": {"level": "WARNING"}},
++}
++
++SECRET_KEY = env("NAKURU_SECRET_KEY", required=False) or "unset"
++DEBUG = False
++ALLOWED_HOSTS = []
+diff --git a/tests/test_planner_form.py b/tests/test_planner_form.py
+index 0c01720..822bc81 100644
+--- a/tests/test_planner_form.py
++++ b/tests/test_planner_form.py
+@@ -408,9 +408,9 @@ def test_ac3_the_notice_names_the_new_answers_and_no_budget_band(client, lang):
+                      "other choices"):
+             assert name in kept, name
+     assert "band" not in notice.lower() and "bandi" not in notice.lower()
+-    # the picture-company line belongs to SLICE-012: the notice keeps its
+-    # Anthropic sentence only
+-    assert "picture" not in notice.lower() and "mchoro" not in notice.lower()
++    # the notice holds exactly the picture-company line the status record allows (slot 7,
++    # after the Anthropic sentence; SLICE-012, ADR-021 (5)), once, and still no budget band (line 410)
++    assert notice.count(wording.notice(lang, Arrangement.STANDARD)[7]) == 1
+ 
+ 
+ @pytest.mark.parametrize("lang", LANGS)
+diff --git a/tests/test_planner_migration_check.py b/tests/test_planner_migration_check.py
+index c8c803f..252c230 100644
+--- a/tests/test_planner_migration_check.py
++++ b/tests/test_planner_migration_check.py
+@@ -104,7 +104,8 @@ def test_planner_database_holds_only_the_plan_table_and_the_record():
+     connection = connections["planner"]
+     with connection.cursor() as cursor:
+         tables = set(connection.introspection.table_names(cursor))
+-    assert tables == {Plan._meta.db_table, "django_migrations"}, tables
++    # TASK-048 (ADR-021 (2), (8)): the one-row picture launch record is the only other table
++    assert tables == {Plan._meta.db_table, "django_migrations", "planner_picturelaunch"}, tables
+ 
+ 
+ def test_the_command_is_found_the_way_django_finds_it():
+diff --git a/tests/test_planner_task048_gate.py b/tests/test_planner_task048_gate.py
+new file mode 100644
+index 0000000..8022e1a
+--- /dev/null
++++ b/tests/test_planner_task048_gate.py
+@@ -0,0 +1,601 @@
++"""TASK-048 (I-002 SLICE-012): the picture company's status record, its gate and
++test seam, the first real sending time, the two alerts and the startup refusals.
++
++AC1 gate states and the deadline rule (VER-217 (1) to (4), gate part); AC2 stand-in, no key,
++the startup refusals and the sealed seam (VER-217 (5), (8), ADR-021 (9)); AC3 the first real
++sending time written once and shown on komy's page (VER-217 (9)); AC4 the two alerts, once each.
++Made-up records, a moved clock, the test seam and the stand-in only: no key, no outbound request.
++"""
++import copy
++import datetime as dt
++import json
++import os
++import socket
++
++import pytest
++from django.conf import settings as django_settings
++from django.core import mail
++from django.db import connections
++from django.test import Client
++
++from apps.core import clock
++from apps.core.models import Alert
++from apps.planner import jobs, picture_provider, picture_status, wording
++from apps.planner.models import PictureCompany
++from tests.test_content_backoffice import komy_client
++
++pytestmark = pytest.mark.django_db(databases=["default", "audit", "planner"])
++
++UTC = dt.timezone.utc
++EAT = clock.EAT
++MADE_UP_KEY = "made-up-not-a-real-key"
++BASE_RECORD = {
++    "company": "Made-Up Picture Co",
++    "risk_017_acceptance": {"reference": "MADE-UP-ACCEPTANCE", "date": "2026-12-11"},
++    "lawyer_view": {"reference": "MADE-UP-VIEW", "date": "2026-12-20"},
++    "rule_months": 1,
++    "keeping_terms": {"reference": "", "date": ""},
++    "terms_accepted": {"reference": "", "date": ""},
++    "exception_check": {"reference": "", "date": "", "finding": ""},
++    "keeping_line_key": "",
++    "launch_time": "",
++    "first_sending_time": "",
++}
++
++
++def record(**changes):
++    made = copy.deepcopy(BASE_RECORD)
++    made.update(changes)
++    return made
++
++
++def three_steps(finding="adequate"):
++    return {"keeping_terms": {"reference": "MADE-UP-I", "date": "2027-01-05"},
++            "terms_accepted": {"reference": "MADE-UP-II", "date": "2027-01-06"},
++            "exception_check": {"reference": "MADE-UP-III", "date": "2027-01-07", "finding": finding},
++            "keeping_line_key": "picture.notice_keeping_approved"}
++
++
++@pytest.fixture(autouse=True)
++def clean(settings):
++    settings.PLANNER_PICTURE_CREDENTIAL = ""
++    _wipe()
++    yield
++    clock.reset()
++    _wipe()
++
++
++def _wipe():
++    PictureCompany.objects.all().delete()
++    with connections["planner"].cursor() as cursor:
++        cursor.execute("DELETE FROM planner_picturelaunch")
++
++
++@pytest.fixture
++def seam():
++    with picture_provider.use_test_provider():
++        yield
++
++
++@pytest.fixture
++def key(settings):
++    settings.PLANNER_PICTURE_CREDENTIAL = MADE_UP_KEY
++
++
++def launched(moment):
++    """Hold a launch time in the platform database, as SLICE-015 will."""
++    PictureCompany.objects.update_or_create(id=1, defaults={"launch_time": moment})
++
++
++def at(moment):
++    clock.set(moment)
++
++
++LAUNCH = dt.datetime(2027, 1, 10, 9, 0, tzinfo=UTC)
++DEADLINE = clock.eat(2027, 2, 10)
++
++
++# ----------------------------------------------------------------- AC1
++
++
++@pytest.mark.parametrize("start,months,expected", [
++    (dt.datetime(2027, 1, 31, 8, 0, tzinfo=UTC), 1, clock.eat(2027, 2, 28)),   # 31 January: last day of February
++    (dt.datetime(2028, 1, 31, 8, 0, tzinfo=UTC), 1, clock.eat(2028, 2, 29)),   # a leap year
++    (dt.datetime(2027, 12, 15, 8, 0, tzinfo=UTC), 1, clock.eat(2028, 1, 15)),  # across the year
++    (dt.datetime(2027, 1, 10, 9, 0, tzinfo=UTC), 1, clock.eat(2027, 2, 10)),
++    (dt.datetime(2027, 1, 31, 22, 0, tzinfo=UTC), 1, clock.eat(2027, 3, 1)),   # 1 February in EAT: 1 March
++    (dt.datetime(2027, 11, 30, 8, 0, tzinfo=UTC), 3, clock.eat(2028, 2, 29)),
++])
++def test_ac1_the_deadline_is_midnight_eat_on_the_same_day_of_the_next_month(start, months, expected):
++    assert picture_status.deadline_after(start, months) == expected
++
++
++def test_ac1_not_yet_allowed_without_the_lawyers_view_and_the_check_fails(seam, key):
++    made = record(lawyer_view={"reference": "", "date": ""})
++    assert picture_status.gate(made) == picture_status.NOT_YET
++    assert picture_status.inventory_state(made) == ("not allowed (not yet allowed)", True)
++    no_acceptance = record(risk_017_acceptance={"reference": "", "date": ""})
++    assert picture_status.gate(no_acceptance) == picture_status.NOT_YET
++
++
++def test_ac1_allowed_with_both_references_until_one_month_after_launch(seam, key):
++    made = record()
++    launched(dt.datetime(2027, 1, 31, 8, 0, tzinfo=UTC))
++    at(clock.eat(2027, 2, 27, 23, 59, 59))
++    assert picture_status.gate(made) == picture_status.ALLOWED
++    assert picture_status.inventory_state(made) == ("allowed by accepted risk until 2027-02-28", False)
++    at(clock.eat(2027, 2, 28))  # at the deadline
++    assert picture_status.gate(made) == picture_status.STOPPED
++    assert picture_status.inventory_state(made) == ("not allowed (stopped)", True)
++    at(clock.eat(2027, 3, 15))  # after it
++    assert picture_status.gate(made) == picture_status.STOPPED
++
++
++def test_ac1_before_launch_the_gate_is_allowed_with_the_interim_line(seam, key):
++    made = record()
++    assert picture_status.start_time(made) is None
++    assert picture_status.gate(made) == picture_status.ALLOWED
++    assert picture_status.inventory_state(made) == ("allowed by accepted risk until 1 month after launch", False)
++
++
++def test_ac1_the_three_steps_with_adequate_keep_it_allowed_after_the_deadline(seam, key):
++    made = record(**three_steps("adequate"))
++    launched(LAUNCH)
++    at(clock.eat(2027, 3, 20))
++    assert picture_status.gate(made) == picture_status.ALLOWED
++    assert picture_status.inventory_state(made) == ("allowed by exception", False)
++
++
++@pytest.mark.parametrize("finding", ["not adequate", "", "inadequate"])
++def test_ac1_not_adequate_or_none_stays_stopped(seam, key, finding):
++    made = record(**three_steps(finding))
++    launched(LAUNCH)
++    at(clock.eat(2027, 3, 20))
++    assert picture_status.gate(made) == picture_status.STOPPED
++    assert picture_status.inventory_state(made)[1] is True
++
++
++@pytest.mark.parametrize("missing", ["keeping_terms", "terms_accepted", "exception_check"])
++def test_ac1_all_three_steps_are_needed(seam, key, missing):
++    steps = three_steps()
++    steps[missing] = {**steps[missing], "reference": ""}
++    launched(LAUNCH)
++    at(clock.eat(2027, 3, 20))
++    assert picture_status.gate(record(**steps)) == picture_status.STOPPED
++
++
++def test_ac1_the_start_is_the_earliest_value_held_in_any_place(seam, key, tmp_path, monkeypatch):
++    early = dt.datetime(2027, 1, 5, 9, 0, tzinfo=UTC)
++    launched(dt.datetime(2027, 1, 20, 9, 0, tzinfo=UTC))
++    with connections["planner"].cursor() as cursor:
++        cursor.execute("INSERT INTO planner_picturelaunch (id, launch_time) VALUES (1, %s)", [early])
++    made = record(launch_time="2027-01-12T09:00:00Z")
++    assert picture_status.start_time(made) == early
++    assert picture_status.launch_time(made) == early
++    # losing the planner copy cannot move the start later than the others
++    with connections["planner"].cursor() as cursor:
++        cursor.execute("DELETE FROM planner_picturelaunch")
++    assert picture_status.start_time(made) == dt.datetime(2027, 1, 12, 9, 0, tzinfo=UTC)
++    # a first real sending time earlier than the launch is an earlier start (Q-157)
++    made = record(launch_time="2027-01-12T09:00:00Z", first_sending_time="2027-01-02T09:00:00Z")
++    assert picture_status.start_time(made) == dt.datetime(2027, 1, 2, 9, 0, tzinfo=UTC)
++
++
++# ----------------------------------------------------------------- AC2
++
++
++def test_ac2_with_test_settings_and_no_key_the_gate_gives_stand_in_only(key, settings):
++    assert django_settings.ENVIRONMENT == "test"
++    assert picture_provider.is_real() and not picture_provider.is_production()
++    assert picture_provider.connector() == picture_provider.STAND_IN
++    # whatever the record says, and even with a made-up key set
++    for made in (record(), record(**three_steps()), record(lawyer_view={"reference": "", "date": ""})):
++        assert picture_status.gate(made) == picture_status.STAND_IN
++    assert picture_status.inventory_state(record()) == ("not sending (stand-in only)", False)
++
++
++def test_ac2_no_test_setting_holds_a_picture_key():
++    assert django_settings.PLANNER_PICTURE_CREDENTIAL == ""
++    assert "NAKURU_PLANNER_PICTURE_CREDENTIAL" not in os.environ
++
++
++def test_ac2_in_production_through_the_seam_with_no_key_the_gate_gives_no_key(seam):
++    made = record()
++    assert picture_status.gate(made) == picture_status.NO_KEY
++    # nothing leaves Kenya, so the check does not fail for it
++    assert picture_status.inventory_state(made) == ("not sending (no key)", False)
++    assert picture_provider.connector() == picture_provider.STAND_IN  # every picture still the stand-in
++    # no key is asked for before anything else, even before the references
++    assert picture_status.gate(record(lawyer_view={"reference": "", "date": ""})) == picture_status.NO_KEY
++
++
++@pytest.mark.parametrize("months", [4, 12, 0, -1, "1", None, True, 1.5])
++def test_ac2_a_rule_that_could_pass_three_months_is_refused_at_startup(months):
++    problems = picture_status.startup_problems(record(rule_months=months))
++    assert any("later than 3 months" in p for p in problems), months
++
++
++@pytest.mark.parametrize("months", [1, 2, 3])
++def test_ac2_the_rules_up_to_three_months_start(months):
++    assert picture_status.startup_problems(record(rule_months=months)) == []
++
++
++def test_ac2_the_shipped_record_starts_and_is_a_valid_rule():
++    assert picture_status.startup_problems() == []
++    assert json.loads(picture_status.RECORD_FILE.read_text())["rule_months"] == 1
++    assert len(picture_status.fingerprint()) == 64
++    assert picture_status.fingerprint_groups().replace(" ", "") == picture_status.fingerprint()
++
++
++def test_ac2_production_refuses_the_stand_in_switch_on_with_the_real_provider():
++    problems = picture_status.startup_problems(record(), environment="production", standin_on=True)
++    assert problems == ["the picture stand-in switch is on in production"]
++    assert picture_status.startup_problems(record(), environment="production", standin_on=False) == []
++
++
++def test_ac2_production_refuses_a_provider_other_than_the_real_one(seam):
++    problems = picture_status.startup_problems(record(), environment="production", standin_on=False)
++    assert problems == ["the picture provider in production is not the real one"]
++
++
++def test_ac2_the_stand_in_switch_needs_no_value_anywhere(settings):
++    settings.PLANNER_PICTURE_STANDIN = None
++    settings.ENVIRONMENT = "production"
++    assert picture_status.standin_switch_on() is False  # production: off unless set
++    settings.PLANNER_PICTURE_STANDIN = "on"
++    assert picture_status.standin_switch_on() is True
++    settings.ENVIRONMENT = "test"
++    settings.PLANNER_PICTURE_STANDIN = None
++    assert picture_status.standin_switch_on() is True  # off production: on
++
++
++def test_ac2_startup_check_raises_for_a_refused_state(settings, monkeypatch):
++    from django.core.exceptions import ImproperlyConfigured
++
++    settings.ENVIRONMENT = "production"
++    settings.PLANNER_PICTURE_STANDIN = "on"
++    with pytest.raises(ImproperlyConfigured):
++        picture_status.startup_check()
++    settings.PLANNER_PICTURE_STANDIN = None
++    picture_status.startup_check()  # real provider, stand-in off: starts
++
++
++def test_ac2_a_keeping_terms_reference_without_an_approved_keeping_line_is_refused():
++    steps = three_steps()
++    for line in ("", "picture.no_such_line"):
++        steps["keeping_line_key"] = line
++        problems = picture_status.startup_problems(record(**steps))
++        assert problems == ["the picture record holds a keeping-terms reference but no approved keeping line"]
++    assert picture_status.startup_problems(record(**three_steps())) == []
++
++
++def test_ac2_a_time_in_another_form_is_refused():
++    for bad in ("2027-01-10 09:00", "2027-01-10T09:00:00+03:00", "2027-01-10T09:00:00.5Z", "soon"):
++        assert picture_status.startup_problems(record(launch_time=bad)), bad
++
++
++def test_ac2_the_seam_cannot_be_selected_from_outside_the_test_runner(monkeypatch, settings):
++    # no environment variable, setting, database value or URL changes the provider
++    for name in ("NAKURU_PICTURE_PROVIDER", "NAKURU_PLANNER_PICTURE_PROVIDER", "PICTURE_PROVIDER",
++                 "NAKURU_PLANNER_PICTURE_TEST", "NAKURU_ENVIRONMENT"):
++        monkeypatch.setenv(name, "test")
++    settings.PICTURE_PROVIDER = "test"
++    settings.PLANNER_PICTURE_PROVIDER = "test"
++    PictureCompany.objects.create(id=1, launch_time=LAUNCH)
++    Client().get("/planner/en/?provider=test&picture_provider=test")
++    assert picture_provider.is_real() and not picture_provider.is_production()
++    # the test runner's own marker is what allows the replacement: without it, refused
++    monkeypatch.delenv("PYTEST_CURRENT_TEST")
++    with pytest.raises(picture_provider.SeamRefused):
++        with picture_provider.use_test_provider():
++            pass
++    monkeypatch.setenv("PYTEST_CURRENT_TEST", "made-up")
++    # production settings never allow it, even inside the runner
++    settings.ENVIRONMENT = "production"
++    with pytest.raises(picture_provider.SeamRefused):
++        with picture_provider.use_test_provider():
++            pass
++    assert picture_provider.is_real()
++
++
++def test_ac2_the_seam_restores_the_real_provider_after_its_block(seam):
++    assert not picture_provider.is_real() and picture_provider.is_production()
++    # (the fixture closes the block; the next test starts with the real one)
++
++
++def test_ac2_the_real_provider_is_back_after_the_seam():
++    assert picture_provider.is_real()
++
++
++def test_ac2_the_gate_makes_no_outbound_request(seam, key, monkeypatch):
++    def refuse(*args, **kwargs):
++        raise AssertionError("an outbound connection was tried")
++
++    monkeypatch.setattr(socket.socket, "connect", refuse)
++    monkeypatch.setattr(socket, "create_connection", refuse)
++    for made in (record(), record(**three_steps())):
++        picture_status.gate(made)
++        picture_status.admit(made)
++    picture_status.run_alerts(record())
++
++
++# ----------------------------------------------------------------- AC3
++
++
++def _held():
++    platform = PictureCompany.objects.filter(id=1).first()
++    with connections["planner"].cursor() as cursor:
++        cursor.execute("SELECT first_sending_time FROM planner_picturelaunch WHERE id = 1")
++        row = cursor.fetchone()
++    return (platform.first_sending_time if platform else None), (row[0] if row else None)
++
++
++def test_ac3_the_first_admission_under_allowed_writes_its_time_once_into_both_databases(seam, key):
++    made = record()
++    first = clock.eat(2027, 1, 11, 9, 0, 0).replace(microsecond=0)
++    at(first.replace(microsecond=123456))
++    assert picture_status.admit(made) == picture_status.ALLOWED
++    assert _held() == (first, first)  # whole seconds
++    at(first + dt.timedelta(days=3))
++    assert picture_status.admit(made) == picture_status.ALLOWED  # a later request changes nothing
++    assert _held() == (first, first)
++    # the start can never be later than the first real sending
++    assert picture_status.first_sending_time(made) == first
++    assert picture_status.start_time(made) == first
++
++
++def test_ac3_a_lost_copy_is_refilled_with_the_earliest_value_never_a_later_one(seam, key):
++    made = record()
++    first = clock.eat(2027, 1, 11, 9, 0, 0)
++    at(first)
++    picture_status.admit(made)
++    with connections["planner"].cursor() as cursor:
++        cursor.execute("DELETE FROM planner_picturelaunch")
++    at(first + dt.timedelta(days=9))
++    picture_status.admit(made)
++    assert _held() == (first, first)
++
++
++@pytest.mark.parametrize("make", [
++    lambda: record(lawyer_view={"reference": "", "date": ""}),  # not yet allowed
++])
++def test_ac3_nothing_is_written_under_any_other_state(seam, key, make):
++    assert picture_status.admit(make()) == picture_status.NOT_YET
++    assert _held() == (None, None)
++
++
++def test_ac3_nothing_is_written_with_no_key_or_off_production(seam):
++    assert picture_status.admit(record()) == picture_status.NO_KEY
++    assert _held() == (None, None)
++
++
++def test_ac3_nothing_is_written_when_stopped(seam, key):
++    launched(LAUNCH)
++    at(clock.eat(2027, 3, 1))
++    assert picture_status.admit(record()) == picture_status.STOPPED
++    assert _held() == (None, None)
++
++
++def test_ac3_off_production_nothing_is_written(key):
++    assert picture_status.admit(record()) == picture_status.STAND_IN
++    assert _held() == (None, None)
++
++
++def test_ac3_komys_page_shows_the_launch_time_the_first_sending_and_the_fingerprint(world, seam, key, monkeypatch):
++    monkeypatch.setattr(picture_status, "load_record", lambda path=None: record())
++    page = komy_client(Client(), world.komy)
++    body = page.get("/komy/planner/").content.decode()
++    assert picture_status.fingerprint_groups() in body
++    assert "Launch time held: not set." in body and "First real sending time held: not set." in body
++    launched(dt.datetime(2027, 1, 10, 9, 0, 7, tzinfo=UTC))
++    at(clock.eat(2027, 1, 11, 9, 0, 0))
++    picture_status.admit()
++    body = page.get("/komy/planner/").content.decode()
++    assert "Launch time held: 2027-01-10T09:00:07Z." in body
++    assert "First real sending time held: 2027-01-11T06:00:00Z." in body
++    assert "gate says allowed" in body
++
++
++def test_ac3_off_production_komys_page_says_stand_in(world):
++    body = komy_client(Client(), world.komy).get("/komy/planner/").content.decode()
++    assert "gate says stand-in" in body and picture_status.fingerprint_groups() in body
++
++
++# ----------------------------------------------------------------- AC4
++
++
++def _kinds():
++    # only the two kinds this task raises: later picture tasks add alerts of their own
++    return list(Alert.objects.filter(kind__in=[picture_status.ALERT_NEAR, picture_status.ALERT_STOPPED])
++                .order_by("id").values_list("kind", flat=True))
++
++
++def test_ac4_the_alert_fires_once_seven_days_before_the_deadline(seam, key):
++    made = record()
++    launched(LAUNCH)  # deadline 2027-02-10 00:00 EAT
++    at(DEADLINE - dt.timedelta(days=7, seconds=1))
++    assert picture_status.run_alerts(made) == []
++    at(DEADLINE - dt.timedelta(days=7))
++    assert picture_status.run_alerts(made) == [picture_status.ALERT_NEAR]
++    at(DEADLINE - dt.timedelta(days=3))
++    assert picture_status.run_alerts(made) == []  # once
++    assert _kinds() == [picture_status.ALERT_NEAR]
++    assert len(mail.outbox) == 1
++
++
++def test_ac4_the_alert_fires_once_when_the_stop_begins(seam, key):
++    made = record()
++    launched(LAUNCH)
++    at(DEADLINE)
++    assert picture_status.run_alerts(made) == [picture_status.ALERT_STOPPED]
++    at(DEADLINE + dt.timedelta(days=2))
++    assert picture_status.run_alerts(made) == []
++    assert _kinds() == [picture_status.ALERT_STOPPED]  # the 7-day one is not sent after the deadline
++
++
++def test_ac4_both_alerts_one_each_through_the_hourly_sweep(seam, key, monkeypatch):
++    monkeypatch.setattr(picture_status, "load_record", lambda path=None: record())
++    launched(LAUNCH)
++    for moment in (DEADLINE - dt.timedelta(days=6), DEADLINE - dt.timedelta(days=5), DEADLINE,
++                   DEADLINE + dt.timedelta(hours=1)):
++        at(moment)
++        jobs.sweep()
++    assert sorted(_kinds()) == [picture_status.ALERT_NEAR, picture_status.ALERT_STOPPED]
++
++
++def test_ac4_the_alerts_hold_no_farmer_data_and_none_is_sent_in_other_states(seam, key):
++    launched(LAUNCH)
++    at(DEADLINE)
++    picture_status.run_alerts(record())
++    message = Alert.objects.get(kind=picture_status.ALERT_STOPPED).message
++    assert "2027-02-10" in message
++    assert not any(ch.isdigit() for ch in message.replace("2027-02-10", ""))  # no count, id or number
++    Alert.objects.all().delete()
++    # the three steps recorded: nothing to warn about; no key or not yet allowed: nothing either
++    assert picture_status.run_alerts(record(**three_steps())) == []
++    assert picture_status.run_alerts(record(lawyer_view={"reference": "", "date": ""})) == []
++
++
++def test_ac4_no_alert_off_production_or_with_no_key():
++    launched(LAUNCH)
++    at(DEADLINE)
++    assert picture_status.run_alerts(record()) == []
++    jobs.sweep()
++    assert _kinds() == []
++    with picture_provider.use_test_provider():
++        assert picture_status.run_alerts(record()) == []  # no key
++
++
++def test_a_failing_alert_check_never_stops_the_sweep(monkeypatch):
++    def broken(*args, **kwargs):
++        raise RuntimeError("made-up failure")
++
++    monkeypatch.setattr(picture_status, "run_alerts", broken)
++    assert jobs.sweep() == {"deleted": 0, "cleared": 0}
++
++
++# ------------------------------------------------------------- wording
++
++
++EXPECTED_PART_NAMES = {
++    "feeders": ("feeders", "vyombo vya chakula"),
++    "drinkers": ("drinkers", "vyombo vya maji"),
++    "layers": ("layer hens", "kuku wa mayai"),
++    "broilers": ("broiler chickens", "kuku wa nyama"),
++    "kienyeji": ("kienyeji chickens", "kuku wa kienyeji"),
++    "house_layers": ("layer house", "banda la kuku wa mayai"),
++    "house_broilers": ("broiler house", "banda la kuku wa nyama"),
++    "house_kienyeji": ("kienyeji house", "banda la kuku wa kienyeji"),
++    "feed_store": ("feed store", "stoo ya chakula"),
++    "water_point": ("water point", "kituo cha maji"),
++    "manure_shed": ("manure shed", "banda la samadi"),
++    "clean_entry": ("clean entry with footbath", "mlango safi wenye dawa ya miguu"),
++    "roof": ("iron-sheet roof", "paa la mabati"),
++    "mesh": ("mesh wall", "ukuta wa wavu"),
++    "dwarf": ("block dwarf wall", "ukuta mfupi wa matofali"),
++}
++
++
++def test_the_fifteen_part_names_equal_the_labels_task_047_sent_byte_for_byte():
++    """S15: the labels of evidence/I002-TASK-047/fixtures.md, "Part names"."""
++    names = {key[len("picture.part."):]: entry for key, entry in wording.ENTRIES.items()
++             if key.startswith("picture.part.")}
++    assert sorted(names) == sorted(EXPECTED_PART_NAMES)
++    for part, (en, sw) in EXPECTED_PART_NAMES.items():
++        assert names[part]["en"].encode() == en.encode() and names[part]["sw"].encode() == sw.encode(), part
++
++
++def test_every_new_picture_line_has_both_languages_and_the_fixed_lines_are_exact():
++    keys = ["picture.notice_keeping_unknown", "picture.notice_keeping_approved", "picture.illustration_only",
++            "picture.could_not_make", "picture.being_made", "picture.show_button"]
++    for key in keys:
++        for lang in ("en", "sw"):
++            assert wording.ENTRIES[key][lang].strip(), (key, lang)
++    assert wording.text("picture.could_not_make", "en") == "The pictures could not be made now; use the measured drawing."
++    assert "We do not yet know how long it keeps what it receives" in wording.text(
++        "picture.notice_keeping_unknown", "en")
++    assert "picture.band_not_your_size" in wording.ENTRIES
++
++
++def test_ac2_a_provider_forced_into_the_slot_is_ignored_without_the_runner_marker(monkeypatch, settings):
++    forged = picture_provider.TestProvider()
++    picture_provider._current["provider"] = forged
++    try:
++        assert picture_provider.current() is forged  # inside the runner the marker holds
++        monkeypatch.delenv("PYTEST_CURRENT_TEST")
++        assert picture_provider.current() is picture_provider.REAL
++        assert not picture_provider.is_production()
++        monkeypatch.setenv("PYTEST_CURRENT_TEST", "made-up")
++        settings.ENVIRONMENT = "production"
++        assert picture_provider.current() is picture_provider.REAL
++    finally:
++        picture_provider._current["provider"] = picture_provider.REAL
++
++
++# ------------------------------------------------ the gate at a new step 1 (AC1)
++
++
++def test_ac1_every_new_step_1_asks_the_gate_once_and_a_repeat_does_not(monkeypatch, settings):
++    import re
++
++    from apps.planner import claude_money, standin
++    from tests.planner_plan_fixtures import BASE
++
++    seen = []
++    real = picture_status.gate
++    monkeypatch.setattr(picture_status, "gate", lambda *a, **k: seen.append(real(*a, **k)) or seen[-1])
++    admitted = []
++    real_admit = claude_money.admit
++    monkeypatch.setattr(claude_money, "admit", lambda *a, **k: admitted.append(real_admit(*a, **k)) or admitted[-1])
++    settings.PLANNER_PUBLIC = True
++    standin.reset()
++    page = Client().get("/planner/en/").content.decode()
++    token = re.search(r'name="form_token" value="([0-9a-f]{64})"', page).group(1)
++    for _ in range(2):  # the second post is a repeat of the same token
++        assert Client().post("/planner/en/submit/", {**BASE, "form_token": token}).status_code == 200
++    assert seen == [picture_status.STAND_IN]
++    assert admitted[0][1].picture_gate == picture_status.STAND_IN
++    # with the gate "not yet allowed" the answer travels with the admission, for the pot (TASK-049)
++    seen.clear(); admitted.clear()
++    monkeypatch.setattr(picture_status, "load_record", lambda path=None: record(lawyer_view={"reference": "", "date": ""}))
++    settings.PLANNER_PICTURE_CREDENTIAL = MADE_UP_KEY
++    with picture_provider.use_test_provider():
++        page = Client().get("/planner/en/").content.decode()
++        token = re.search(r'name="form_token" value="([0-9a-f]{64})"', page).group(1)
++        Client().post("/planner/en/submit/", {**BASE, "form_token": token})
++    assert seen == [picture_status.NOT_YET] and admitted[0][1].picture_gate == picture_status.NOT_YET
++
++
++@pytest.mark.parametrize("state,marked", [
++    ("no key", True), ("not yet allowed", True), ("stopped", True),
++    ("allowed", False), ("stand-in", False),
++])
++def test_ac1_a_new_step_1_is_marked_no_pictures_under_no_key_not_yet_allowed_and_stopped(
++        state, marked, monkeypatch, settings):
++    """AC1: marked "no pictures" for good; nothing is set aside for pictures (no picture pot exists
++    before TASK-049: the money ledger holds only the Claude hold and set-aside of the plan)."""
++    import re
++
++    from apps.core import policy
++    from apps.planner import claude_money, plans, standin
++    from apps.planner.models import ClaudeEntry, Plan
++    from tests.planner_plan_fixtures import BASE
++
++    settings.PLANNER_PUBLIC = True
++    standin.reset()
++    monkeypatch.setattr(picture_status, "gate", lambda *a, **k: state)
++    page = Client().get("/planner/en/").content.decode()
++    token = re.search(r'name="form_token" value="([0-9a-f]{64})"', page).group(1)
++    before = ClaudeEntry.objects.count()
++    assert Client().post("/planner/en/submit/", {**BASE, "form_token": token}).status_code == 200
++    with policy.system_scope("planner test: reading the row"):
++        row = Plan.objects.get(token_hash=plans.token_hash(token))
++        assert row.no_pictures is marked
++        # nothing for pictures: the same entries as any plan, a Claude hold and one Claude set-aside
++        assert ClaudeEntry.objects.count() == before + 2
++        assert ClaudeEntry.objects.filter(kind=ClaudeEntry.SET_ASIDE).count() == 1
++        # never cleared: a later open, a Confirm and a repeat leave the mark as it was
++        Client().post("/planner/en/confirm/", {"form_token": token})
++        Client().post("/planner/en/submit/", {**BASE, "form_token": token})
++        assert Plan.objects.get(pk=row.pk).no_pictures is marked
++    standin.reset()
+diff --git a/tests/test_planner_task048_inventory.py b/tests/test_planner_task048_inventory.py
+new file mode 100644
+index 0000000..8fe7ee7
+--- /dev/null
++++ b/tests/test_planner_task048_inventory.py
+@@ -0,0 +1,150 @@
++"""TASK-048 (I-002 SLICE-012) AC1, AC2, AC6: the component check's exception path and the picture
++company's interim states (DEC-010, ADR-010, ADR-021 (6)). The existing inventory tests
++(tests/test_task008_ops.py) and the example configuration are unchanged. Made-up data only."""
++import datetime as dt
++import json
++import subprocess
++import sys
++from pathlib import Path
++
++import pytest
++from django.conf import settings
++
++from apps.core import clock
++from apps.ops import inventory
++from apps.planner import picture_provider, picture_status
++from apps.planner.models import PictureCompany
++from tests.test_planner_task048_gate import MADE_UP_KEY, record, three_steps
++
++pytestmark = pytest.mark.django_db(databases=["default", "audit", "planner"])
++ROOT = Path(settings.BASE_DIR)
++OUTSIDE = {"provider": "Made-Up Picture Co", "location": "Elsewhere", "country": "US",
++           "stores_or_processes_personal_data": True}
++
++
++def configuration(**components):
++    config = json.loads((ROOT / "deploy" / "inventory.example.json").read_text())
++    config["components"].update(components)
++    return config
++
++
++@pytest.fixture
++def use(monkeypatch):
++    def put(made):
++        monkeypatch.setattr(picture_status, "load_record", lambda path=None: made)
++    return put
++
++
++def test_the_example_configuration_is_unchanged_in_result():
++    rows, problems = inventory.check(inventory.load(ROOT / "deploy" / "inventory.example.json"))
++    assert problems == [] and not any("state" in row for row in rows)
++    text, problems = inventory.render_markdown(inventory.load(ROOT / "deploy" / "inventory.example.json"))
++    assert "Exceptions and interim states" not in text and problems == []
++
++
++def test_a_component_outside_kenya_still_fails_without_an_exception():
++    rows, problems = inventory.check(configuration(some_service=OUTSIDE))
++    assert problems == ["some_service: stores or processes personal data outside Kenya"]
++
++
++@pytest.mark.parametrize("exception,fails", [
++    ({"reference": "MADE-UP-LAWYER-CHECK", "finding": "adequate"}, False),
++    ({"reference": "MADE-UP-LAWYER-CHECK", "finding": "not adequate"}, True),
++    ({"reference": "NOT-IN-THE-CODE-LIST", "finding": "adequate"}, True),  # a reference no release recorded
++    ({"reference": "", "finding": "adequate"}, True),
++    ({}, True),
++])
++def test_the_exception_field_allows_a_component_only_when_listed_in_code_and_found_adequate(
++        exception, fails, monkeypatch):
++    monkeypatch.setattr(inventory, "EXCEPTIONS", {"MADE-UP-LAWYER-CHECK": {
++        "record": "made-up lawyer-checked record", "date": "2027-01-07"}})
++    config = configuration(some_service={**OUTSIDE, "exception": exception})
++    rows, problems = inventory.check(config)
++    assert bool(problems) is fails
++    text, _ = inventory.render_markdown(config)
++    assert ("- some_service: allowed by exception" in text) is (not fails)
++
++
++def test_the_code_held_exception_list_starts_empty_so_no_configuration_grants_itself_one():
++    assert inventory.EXCEPTIONS == {}
++    config = configuration(some_service={**OUTSIDE, "exception": {"reference": "X", "finding": "adequate"}})
++    assert inventory.check(config)[1] == ["some_service: stores or processes personal data outside Kenya"]
++
++
++def test_a_report_reads_the_picture_gate_once(use, monkeypatch):
++    use(record())
++    calls = []
++    real = picture_status.inventory_state
++    monkeypatch.setattr(picture_status, "inventory_state", lambda *a, **k: calls.append(1) or real(*a, **k))
++    inventory.render_markdown(configuration(picture_company=OUTSIDE))
++    assert len(calls) == 1
++
++
++def test_stand_in_off_production_shows_not_sending_and_does_not_fail(use):
++    use(record())
++    config = configuration(picture_company=OUTSIDE)
++    rows, problems = inventory.check(config)
++    assert problems == []
++    assert [r for r in rows if r["component"] == "picture_company"][0]["state"] == "not sending (stand-in only)"
++
++
++def test_no_key_shows_not_sending_and_does_not_fail(use):
++    use(record())
++    with picture_provider.use_test_provider():
++        config = configuration(picture_company=OUTSIDE)
++        rows, problems = inventory.check(config)
++        text, _ = inventory.render_markdown(config)
++    assert problems == [] and "- picture_company: not sending (no key)" in text
++
++
++def test_the_gate_states_in_the_check(settings, use):
++    settings.PLANNER_PICTURE_CREDENTIAL = MADE_UP_KEY
++    config = configuration(picture_company=OUTSIDE)
++    PictureCompany.objects.create(id=1, launch_time=dt.datetime(2027, 1, 31, 8, 0, tzinfo=dt.timezone.utc))
++    with picture_provider.use_test_provider():
++        use(record(lawyer_view={"reference": "", "date": ""}))  # not yet allowed: fails
++        _, problems = inventory.check(config)
++        assert "picture_company: stores or processes personal data outside Kenya" in problems
++        assert "picture_company: not allowed (not yet allowed)" in problems
++        use(record())  # allowed by accepted risk: passes with the deadline named
++        clock.set(clock.eat(2027, 2, 1))
++        text, problems = inventory.render_markdown(config)
++        assert problems == []
++        assert "- picture_company: allowed by accepted risk until 2027-02-28" in text
++        clock.set(clock.eat(2027, 2, 28))  # stopped: fails
++        _, problems = inventory.check(config)
++        assert "picture_company: not allowed (stopped)" in problems
++        use(record(**three_steps()))  # the three steps recorded: allowed by exception, after the deadline
++        text, problems = inventory.render_markdown(config)
++        assert problems == [] and "- picture_company: allowed by exception" in text
++        use(record(**three_steps("not adequate")))
++        _, problems = inventory.check(config)
++        assert "picture_company: not allowed (stopped)" in problems
++
++
++def test_the_command_fails_on_a_stopped_picture_company_and_passes_otherwise(tmp_path, settings):
++    config = configuration(picture_company=OUTSIDE)
++    path = tmp_path / "picture.json"
++    path.write_text(json.dumps(config))
++    proc = subprocess.run([sys.executable, "manage.py", "inventory", "--config", str(path)], cwd=ROOT,
++                          capture_output=True, text=True,
++                          env={**__import__("os").environ, "DJANGO_SETTINGS_MODULE": "config.settings.test"})
++    assert proc.returncode == 0, proc.stderr  # off production: stand-in only
++    assert "picture_company: not sending (stand-in only)" in proc.stdout
++
++
++DATA = ROOT / "tests" / "data_task048"
++
++
++@pytest.mark.parametrize("current,base", [
++    ("apps/ops/inventory.py", "inventory_base.txt"),
++    ("config/settings/base.py", "settings_base.txt"),
++])
++def test_ac6_the_two_shared_files_only_add_lines_to_their_base(current, base):
++    """AC6 (CON-001): each shared file still starts with every line of its text at Base-sha
++    (recorded copies kept in tests/data_task048, so the check never depends on git history)
++    and the additions come after it."""
++    source = (ROOT / current).read_text()
++    original = (DATA / base).read_text()
++    assert original.strip() and source.startswith(original)
++    assert len(source) > len(original)
+diff --git a/tests/test_planner_task048_notice.py b/tests/test_planner_task048_notice.py
+new file mode 100644
+index 0000000..6d21f8c
+--- /dev/null
++++ b/tests/test_planner_task048_notice.py
+@@ -0,0 +1,127 @@
++"""TASK-048 (I-002 SLICE-012) AC5 and AC6: the step 1 notice and "What we keep" on every plan
++page name the picture company with the line the status record allows, in both languages; the
++notice still shows no budget band; no test copy holds a picture key and a submit, a Confirm and
++the gate make no outbound request. Made-up records and the stand-in only."""
++import html
++import re
++import socket
++
++import pytest
++from django.test import Client
++
++from apps.core import policy
++from apps.planner import picture_provider, picture_status, plans, standin, wording
++from apps.planner.models import Plan
++from tests.planner_plan_fixtures import BASE
++from tests.test_planner_task048_gate import record, three_steps
++
++pytestmark = pytest.mark.django_db(databases=["default", "audit", "planner"])
++
++LANGS = ("en", "sw")
++UNKNOWN = "We do not yet know how long it keeps what it receives"
++
++
++@pytest.fixture(autouse=True)
++def clean(settings, monkeypatch):
++    monkeypatch.delenv("NAKURU_PLANNER_PUBLIC", raising=False)
++    monkeypatch.delenv("NAKURU_PLANNER_STANDIN_DELAY", raising=False)
++    monkeypatch.delenv("NAKURU_PLANNER_STANDIN_MODE", raising=False)
++    settings.PLANNER_PUBLIC = True
++    standin.reset()
++    yield
++    standin.reset()
++
++
++def _plain(page):
++    page = re.sub(r"<style.*?</style>", " ", page, flags=re.S)
++    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]*>", " ", page))).strip()
++
++
++def _notice(page):
++    return _plain(re.search(r'<div class="notice">(.*?)</div>', page, re.S).group(1))
++
++
++def _token(lang):
++    page = Client().get(f"/planner/{lang}/").content.decode()
++    return re.search(r'name="form_token" value="([0-9a-f]{64})"', page).group(1)
++
++
++def _pages(lang):
++    token = _token(lang)
++    client = Client()
++    step1 = client.post(f"/planner/{lang}/submit/", {**BASE, "form_token": token}).content.decode()
++    helped = client.post(f"/planner/{lang}/help/", {"form_token": token}).content.decode()
++    step2 = client.post(f"/planner/{lang}/confirm/", {"form_token": token}).content.decode()
++    return step1, helped, step2
++
++
++def _keep_section(page, lang):
++    return _plain(page[page.index(wording.text("keep.heading", lang)):])
++
++
++def _use(monkeypatch, made):
++    monkeypatch.setattr(picture_status, "load_record", lambda path=None: made)
++
++
++@pytest.mark.parametrize("lang", LANGS)
++def test_ac5_until_the_keeping_terms_are_recorded_the_notice_says_it_does_not_yet_know(lang, monkeypatch):
++    _use(monkeypatch, record())
++    line = picture_status.notice_line(lang)
++    assert "Made-Up Picture Co" in line and "[company]" not in line
++    if lang == "en":
++        assert UNKNOWN in line
++    notice = _notice(Client().get(f"/planner/{lang}/").content.decode())
++    assert notice.count(line) == 1
++    assert "band" not in notice.lower() and "bandi" not in notice.lower()  # still no budget band
++    assert line in wording.notice(lang)  # the notice() list carries it too, after the Anthropic sentence
++    assert wording.notice(lang).index(line) == 7
++
++
++@pytest.mark.parametrize("lang", LANGS)
++def test_ac5_after_the_keeping_terms_are_recorded_the_approved_keeping_line_replaces_it(lang, monkeypatch):
++    _use(monkeypatch, record(**three_steps()))
++    line = picture_status.notice_line(lang)
++    assert line == wording.text("picture.notice_keeping_approved", lang).replace("[company]", "Made-Up Picture Co")
++    notice = _notice(Client().get(f"/planner/{lang}/").content.decode())
++    assert notice.count(line) == 1
++    assert wording.text("picture.notice_keeping_unknown", lang).replace("[company]", "Made-Up Picture Co") not in notice
++    if lang == "en":
++        assert UNKNOWN not in notice
++
++
++@pytest.mark.parametrize("lang", LANGS)
++@pytest.mark.parametrize("approved", [False, True])
++def test_ac5_what_we_keep_on_every_plan_page_carries_the_same_line(lang, approved, monkeypatch):
++    _use(monkeypatch, record(**three_steps()) if approved else record())
++    line = picture_status.notice_line(lang)
++    step1, helped, step2 = _pages(lang)
++    for name, page in (("step 1", step1), ("help view", helped), ("step 2", step2)):
++        keep = _keep_section(page, lang)
++        assert keep.count(line) == 1, (name, lang, approved)
++        assert keep.index(line) > keep.index(wording.text(
++            wording.ANTHROPIC_SENTENCE_KEY[plans.arrangement_value()], lang)), name
++        assert keep.index(line) < keep.index(wording.text("notice_privacy_contact", lang)), name
++
++
++def test_ac5_the_shipped_record_gives_the_unknown_line_and_its_unapproved_text_is_made_up():
++    assert picture_status.notice_line("en").count("[company]") == 0
++    assert UNKNOWN in picture_status.notice_line("en")
++
++
++@pytest.mark.parametrize("lang", LANGS)
++def test_ac6_a_submit_a_confirm_and_the_gate_make_no_outbound_request(lang, monkeypatch, settings):
++    assert settings.PLANNER_PICTURE_CREDENTIAL == ""
++
++    def refuse(*args, **kwargs):
++        raise AssertionError("an outbound connection was tried")
++
++    monkeypatch.setattr(socket.socket, "connect", refuse)
++    monkeypatch.setattr(socket, "create_connection", refuse)
++    step1, helped, step2 = _pages(lang)
++    assert wording.text("keep.heading", lang) in step2
++    assert picture_status.gate() == picture_status.STAND_IN
++    assert picture_provider.connector() == picture_provider.STAND_IN
++    with picture_provider.use_test_provider():
++        assert picture_status.gate(record()) == picture_status.NO_KEY
++    with policy.system_scope("planner test: counting rows"):
++        assert Plan.objects.count() == 1

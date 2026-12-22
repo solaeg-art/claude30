@@ -101,8 +101,11 @@ SRC-013, SRC-014):
   hold and the renter cancels (Q-005, Q-017, Q-020, Q-033, Q-039, Q-041,
   Q-042, Q-044). A rejected mismatch alert, or an accepted viewing time
   after the hold, extends the hold (Q-044). The app support team settles
-  disagreements (Q-020, Q-045). Still open: failed payments and outages
-  (Q-043) and how long the two sides have to sign after a match (PQ-54).
+  disagreements (Q-020, Q-045). After a match both sides have 5 days to
+  sign: a landlord who does not sign refunds the renter in full and gets a
+  strike, a renter who does not sign counts as change of mind, and if
+  neither signs the renter is refunded with no strike (Q-054). Still open:
+  failed payments and outages (Q-043).
   Amounts are open (Q-030, non-blocking, Gate 3).
 - Accounts and data: renters browse without an account and need one, with
   name and phone and no ID, to reserve; they see the exact address only after
@@ -266,7 +269,7 @@ Links: GOAL-001
 Metric: Number of reservations made through the app per month, Kenya and Qatar counted together (Q-009, Q-022).
 Baseline: 0 reservations a month: no service exists yet (greenfield, MANIFEST.md Repository). How many places renters travel to today is still unknown (Q-008, RN-01).
 Target: 50 reservations a month by end of 2027 (Q-009, SRC-010)
-Guardrail: A home never looks better in the tour than in reality (Q-011, SRC-010), counted through confirmed mismatch reports (BR-002, FR-022): fewer than 1 confirmed mismatch per 20 in-person viewings each month in each country; if a country reaches 1 or more per 20, new listings in that country pause while komy reviews, and landlord strikes still apply (Q-047, FR-034). Tracked alongside, blocking nothing: in-person viewings per rental, aim under 2 (Q-047), baseline unknown (Q-008, RN-01). Mismatches seen in live video viewings or by people who never reserve are not counted. Reading R-17: in-person viewings are counted by renter check-in (PQ-55).
+Guardrail: A home never looks better in the tour than in reality (Q-011, SRC-010), counted through confirmed mismatch reports (BR-002, FR-022): fewer than 1 confirmed mismatch per 20 in-person viewings each month in each country; if a country reaches 1 or more per 20, new listings in that country pause while komy reviews, and landlord strikes still apply (Q-047, FR-034). Tracked alongside, blocking nothing: in-person viewings per rental, aim under 2 (Q-047), baseline unknown (Q-008, RN-01). Mismatches seen in live video viewings or by people who never reserve are not counted. Reading R-17: in-person viewings are counted by renter check-in (Q-055).
 
 ## Question status
 Recorded questions (MANIFEST.md Questions register). Answer owner for each is
@@ -274,15 +277,13 @@ komy; resolution owner is the lead.
 
 | Id | State | Bears on |
 | --- | --- | --- |
-| Q-001 to Q-007, Q-009, Q-011, Q-014, Q-016 to Q-025, Q-028, Q-031 to Q-034, Q-038 to Q-042, Q-044 to Q-053 | answered | scope, users, tours, countries, money, accounts, who lists, occupied homes, checking, refunds, fees, Qatar, measurements, data, contract, languages, badge, caretaker proof, change of mind, subscription per lister, keeping data, hold end states, payee and landlord approval, contract before paying, mismatch alerts, time limits and backup approver, check display, guardrail, 5% rule, privacy and consent, fallbacks, readings R-01 to R-14, strikes, keeping periods |
+| Q-001 to Q-007, Q-009, Q-011, Q-014, Q-016 to Q-025, Q-028, Q-031 to Q-034, Q-038 to Q-042, Q-044 to Q-054 | answered | scope, users, tours, countries, money, accounts, who lists, occupied homes, checking, refunds, fees, Qatar, measurements, data, contract, languages, badge, caretaker proof, change of mind, subscription per lister, keeping data, hold end states, payee and landlord approval, contract before paying, mismatch alerts, time limits and backup approver, check display, guardrail, 5% rule, privacy and consent, fallbacks, readings R-01 to R-14, strikes, keeping periods |
 | Q-008, Q-010, Q-012, Q-013, Q-015, Q-026, Q-027, Q-029 | open, non-blocking (Gate 2) | own house hunt, urgency, team and budget, AI role, specialist (also the "lawyer to confirm" points in Q-038, Q-039, Q-049, Q-053), reviews, feature details, weak signal |
-| Q-030, Q-035, Q-036, Q-037, Q-043 | open, non-blocking (Gate 3) | fee amounts, whether the landlord sees move-in photos, live viewings of occupied homes and neighbours, rewards, failed payments and outages, subscription grace period, available-again feature |
+| Q-030, Q-035, Q-036, Q-037, Q-043, Q-055 | open, non-blocking (Gate 3) | fee amounts, whether the landlord sees move-in photos, live viewings of occupied homes and neighbours, rewards, failed payments and outages, subscription grace period, available-again feature, small follow-ups and readings R-15 to R-20 |
 
 Proposed in this pass (details in `02-requirements.md`, "Proposed
-questions"): PQ-54 (signing time limit after a match, non-blocking Gate 3 as
-proposed, may be judged blocking) and PQ-55 (small follow-ups and readings
-R-15 to R-20, non-blocking, Gate 3). No blocking Gate 2 question is
-proposed.
+questions"): PQ-56 (whether the home stays held during the 5 signing days,
+non-blocking, Gate 3). No blocking Gate 2 question is proposed.
 
 ## Research needs
 For the lead to dispatch to the researcher if komy agrees. Untrusted until

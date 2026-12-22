@@ -10,12 +10,12 @@
 Initiative: I-003
 Title: Rental home app with checked video tours (Kenya first, Qatar later)
 Created: 2026-12-18T08:27:53Z
-Status: requirements-rework
-Current-owner: business-analyst
+Status: requirements-review
+Current-owner: independent-challenger
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: requirements-001 CHANGES_REQUESTED: F-001 F-002 F-003 (high), F-004 F-005 F-006 F-007 F-008 F-009 F-010 (medium), F-011 F-012 (low) → next: business-analyst
+Latest-handoff: Rework of requirements-001 F-001..F-012 done with owner answers Q-033..Q-054, requirements v003 frozen sha256:a793947403232209292e5f9eaa928f9bafe0922700c44eade9b7a826aabbd03b → next: independent-challenger
 
 ## Profile
 Profile: sensitive
@@ -61,7 +61,8 @@ Current-handoff: none
 | Key | Type | Version | Hash | State |
 | --- | --- | --- | --- | --- |
 | requirements/v001 | requirements | v001 | sha256:b2fd5d1c34581f7f473e20c8551ec15cb3559b351b5409e47bb8e7416395a875 | withdrawn |
-| requirements/v002 | requirements | v002 | sha256:54c704137b07ca45bc063a7f812df2e8cd36f0e0c9574022e7ddc6c265bff8ab | candidate |
+| requirements/v002 | requirements | v002 | sha256:54c704137b07ca45bc063a7f812df2e8cd36f0e0c9574022e7ddc6c265bff8ab | withdrawn |
+| requirements/v003 | requirements | v003 | sha256:a793947403232209292e5f9eaa928f9bafe0922700c44eade9b7a826aabbd03b | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -125,6 +126,7 @@ Current-handoff: none
 | Q-053 | non-blocking | 3 | PQ-53 Keeping periods for renter accounts, strike and mismatch records, deletion logs, and move-in photos for tenancies longer than a year | komy | lead | before design approval | answered | Approve all (lead recommendation approved: renter accounts deleted 1 year after last use. Strike and mismatch records kept 2 years. Deletion records kept as long as the law requires, lawyer to confirm. Move-in photos kept until the tenancy ends plus 1 year) | komy; user-turn:2026-12-22/Approve all (third batch) |
 | Q-054 | blocking | 2 | PQ-54 After a match, how long do both sides have to sign the contract, and who gets the fee if one side stays silent (end state E17)? | komy | lead | before requirements freeze | answered | Approve (lead recommendation approved: both sides have 5 days after the renter confirms the match to sign in the app. Landlord does not sign = renter fully refunded and landlord gets a strike. Renter does not sign = change of mind, landlord gets the fee. Neither signs = renter refunded, no strike) | komy; user-turn:2026-12-22/Approve (signing deadline) |
 | Q-055 | non-blocking | 3 | PQ-55 Confirm readings R-15 to R-20, and how the app learns a tenancy end date, how a tenant withdraws filming permission and how long that record is kept, and what happens to a hold if the tour is removed | komy | lead | before design approval | open | — | none |
+| Q-056 | non-blocking | 3 | PQ-56 If the 5 signing days run past the 3-day hold, is the home still held for that renter until the signing deadline? | komy | lead | before design approval | open | — | none |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |
@@ -155,3 +157,4 @@ Coverage: not computed
 | 2026-12-18T08:27:55Z | intake | discovery | business-analyst | Requester confirmed restated idea (rental app where every listing has a recent checked video/3D tour so renters decide without travelling to many viewings), Kenya first then Qatar, own project: 'I'm thinking Kenya because I'm planning, to move there eventually. And this is for me. The project is mine. It's not for someone else. Yeah.' (user-turn:2026-12-18) |
 | 2026-12-21T20:10:40Z | discovery | requirements-review | independent-challenger | SRC-007 structure fixed by researcher, requirements v002 frozen sha256:54c704137b07ca45bc063a7f812df2e8cd36f0e0c9574022e7ddc6c265bff8ab |
 | 2026-12-21T20:13:57Z | requirements-review | requirements-rework | business-analyst | requirements-001 CHANGES_REQUESTED: F-001 F-002 F-003 (high), F-004 F-005 F-006 F-007 F-008 F-009 F-010 (medium), F-011 F-012 (low) |
+| 2026-12-22T07:14:30Z | requirements-rework | requirements-review | independent-challenger | Rework of requirements-001 F-001..F-012 done with owner answers Q-033..Q-054, requirements v003 frozen sha256:a793947403232209292e5f9eaa928f9bafe0922700c44eade9b7a826aabbd03b |

@@ -1,0 +1,302 @@
+# Initiative brief
+
+> Author: business analyst. Gate 1 framing for I-003, updated at Gate 2 with
+> komy's recorded answers (MANIFEST.md Questions register). Every statement
+> traces to a source in `01-stakeholders.md` (SRC-), to a recorded question
+> (Q-), or to a newly proposed question (PQ-NN, listed in `02-requirements.md`
+> under "Proposed questions"; the lead assigns the Q- id when it records it).
+> Nothing here is decided by the analyst. Open items stay `unknown`.
+
+## Requester and context
+komy, the solo owner of this personal project, holds all six capacities
+(sponsor, product-owner, architect, data-owner, risk-owner, delivery-rep),
+confirmed after each was explained: "Yes. Both." (SRC-003). The data handling
+policy is the project default (allowed provider anthropic; no secrets,
+credentials, personal data, payment data or confidential-marked content in
+any artifact; no compliance framework named), confirmed by komy (SRC-004).
+komy is non-technical and works from a tablet (project guidance, CLAUDE.md).
+komy chose Kenya because they plan to move there eventually, and says the
+project is theirs, not for someone else (SRC-001). There is no existing system
+and no execution repository (greenfield, MANIFEST.md Repository).
+
+The sponsor recorded the profile as `sensitive`, with triggers identity,
+payment, customer data, security and privacy, regulated data and compliance,
+and confirmed the framing (SRC-011).
+
+Recorded answers that shape this initiative (SRC-009, SRC-010, SRC-012,
+SRC-013, SRC-014):
+
+- Scope: renting only, plus reserving a home with a fee, to finish the deal
+  later after seeing the place (Q-001).
+- Renters: anyone, anywhere in Kenya (Q-002), and anyone in Qatar (Q-022).
+- Countries: plan both Kenya and Qatar, and build them as two different
+  repositories (Q-004). Qatar gets the same 16 features and fee rules (Q-022).
+  Languages: English and Swahili in Kenya, English and Arabic in Qatar (Q-028).
+- Who lists: landlords, and agents and caretakers acting for the landlord
+  (Q-006). Every lister signs up with phone and ID; a person in komy's team
+  who approves new registrations reviews them within 2 working days and is
+  the only one who may open IDs, with one named backup person when the
+  approver is away (Q-007, Q-024, Q-045). Every lister must also show a licence or
+  ownership proof to list at all, which gives the verified badge: an
+  estate-agent licence (agents), proof of owning the building (private
+  landlords), or a signed letter from the landlord plus the landlord's proof
+  of owning the building (caretakers); no ID-only listings (Q-019, Q-031,
+  Q-032). When an agent or caretaker lists, the landlord has their own
+  account with phone and ID, which the approver also checks, and approves
+  each listing in the app before it goes live; that approval counts as
+  agreement to the ownership proof uploaded for them (Q-040, Q-049). A
+  landlord gets a strike for a confirmed mismatch or for refusing to rent
+  after a match, and the agent or caretaker who listed the home gets their
+  own strike for a confirmed mismatch; strikes expire after 12 months; 3
+  strikes and the person is removed; forged documents mean removal at once;
+  a removed person cannot sign up again with the same ID (Q-039, Q-042,
+  Q-052).
+- Tours: filmed in the app by the landlord or their agent while registering
+  the home, 3 to 8 minutes long, or up to 12 minutes for a home with more
+  than 4 bedrooms (Q-003, Q-023, Q-050). A tour stays valid until the home is
+  rented; relisting needs a new tour (Q-016, Q-020). A home where a tenant
+  lives is filmed only when the tenant is not there and after the tenant
+  confirmed permission in the app with a code sent to their phone; if the
+  tenant withdraws it, the tour is removed within 24 hours and the home is
+  filmed again when empty (Q-014, Q-049).
+- Checking: this refines Q-003's "we check". Renters do the match check at
+  the in-person viewing and earn game-like rewards for it; there is no team
+  check before the first renter, relying on the refund if the home does not
+  match; a renter may ask for a live video viewing before paying (Q-019).
+  So "checked" means checked by renters at their viewings (Q-046, Q-051). A
+  listing shows "Not yet checked by a renter" until the first check, then
+  the last check date and how many renters confirmed a match, and after a
+  confirmed mismatch "Re-filmed after a mismatch" with the date until the
+  next renter match (Q-046). A mismatch alert does not hide the listing at
+  once: it shows "under review" and new reservations pause while the support
+  team checks it within 24 hours (Q-042); other disagreements are decided
+  within 48 hours, and one not decided in time refunds the renter (Q-045).
+- Measurements: the app camera measures the floor area of every room, the
+  bathrooms and the balcony, in square metres, while the home is registered;
+  each shown floor area must be within 5% of the real one (Q-018, Q-023,
+  Q-048). Areas the home does not have are not listed; odd-shaped rooms are
+  measured on their main rectangle, with a note; a breach is shown by photos
+  of a tape measure along the length and width (Q-048). Where a phone cannot
+  measure, the size is measured by tape and labelled "measured by hand"; if
+  the design-stage test shows phones cannot reach 5%, hand measurement
+  becomes the normal method (Q-050, Q-051). Whether a phone camera can reach
+  5% is a Gate 3 question (RISK-017).
+- Money: each lister account pays one monthly subscription to list, also an
+  agent with many homes (Q-005, Q-021, Q-034). Renters pay a reservation fee,
+  a share of the monthly rent, that holds the home for 3 days; the money is
+  held by a licensed payment provider, not the app, until the outcome is
+  clear (Q-039, lawyer to confirm). It goes only to the landlord, never to an
+  agent or caretaker (Q-040), and counts toward the first rent. After a
+  match it is paid to the landlord only when both landlord and renter have
+  signed the contract in the app (Q-044, Q-051). The landlord gets it at
+  once if the renter changes their mind, refuses the contract terms shown
+  before paying, never asks for a viewing in the 3 days, or views but gives
+  no verdict by the end of the hold, and also gets it if the renter does not
+  come to a viewing the landlord confirmed in the app; the renter is
+  refunded within 3 days if the landlord does not confirm a viewing time
+  within 12 hours and the renter cancels, never confirms one, is absent when
+  the renter checks in, rents elsewhere, refuses to rent after a match,
+  changes the contract after payment or is removed during the hold, if a
+  mismatch is confirmed, or if the only viewing time offered is after the
+  hold and the renter cancels (Q-005, Q-017, Q-020, Q-033, Q-039, Q-041,
+  Q-042, Q-044). A rejected mismatch alert, or an accepted viewing time
+  after the hold, extends the hold (Q-044). The app support team settles
+  disagreements (Q-020, Q-045). After a match both sides have 5 days to
+  sign: a landlord who does not sign refunds the renter in full and gets a
+  strike, a renter who does not sign counts as change of mind, and if
+  neither signs the renter is refunded with no strike (Q-054). Still open:
+  failed payments and outages (Q-043).
+  Amounts are open (Q-030, non-blocking, Gate 3).
+- Accounts and data: renters browse without an account and need one, with
+  name and phone and no ID, to reserve; they see the exact address only after
+  paying (Q-007, Q-024). Nothing is deleted while a listing is live; unrented
+  listings are deleted 6 months after they are removed or stop being paid
+  for; lister IDs and proofs are kept while the lister has live listings and
+  deleted one year after the last one ends; a rented home's listing and tour
+  are kept one year; move-in photos until the tenancy ends plus one year;
+  renter accounts are deleted one year after last use; strike and mismatch
+  records are kept 2 years; payment, dispute and deletion records are kept as
+  long as the law requires, lawyer to confirm (Q-024, Q-038, Q-051, Q-053).
+  The support team answers requests to see, correct or delete data within 14
+  days, lawyer to confirm the legal limit (Q-049).
+- Contract: the landlord uploads their own contract or uses the app's generic
+  contract, which the landlord may amend; Claude drafts the generic contract,
+  which is not legal advice (RISK-016; lawyer review is Q-015); the renter
+  sees the full contract (rent, deposit, notice, house rules) before paying
+  (Q-041); both sides sign it in the app (Q-051); renters take move-in photos
+  and keep them in the app (Q-025).
+- Guardrail: fewer than 1 confirmed mismatch per 20 in-person viewings each
+  month in each country; above that, new listings in that country pause
+  while komy reviews. In-person viewings per rental are also tracked, aim
+  under 2, blocking nothing (Q-047).
+- Features: all 16 candidate features are kept, plus measurements for each
+  area (Q-018).
+
+## Problem
+In the requester's confirmed words, restated by the lead and confirmed by komy
+(SRC-001): "An app for people looking for a home to rent, first in Kenya and
+later in Qatar, where every listing has a recent, checked video or 3D tour, so
+they can decide without travelling to see lots of places." komy described
+housing search in Kenya as "really a disaster" (SRC-001).
+
+komy's own account of the pain, from a voice conversation as summarized by
+the lead (SRC-002; the requester's account, not verified fact): komy spent two
+weeks house-hunting while working 9 to 6; drove about 30 minutes, two or three
+times a day, to see places; the places did not match their online photos; komy
+wants a real tour inside the home to decide without visiting many places, and
+thinks AI could help. Where and when that search happened is unknown (Q-008).
+
+Restated plainly: people looking for a home to rent spend a lot of time and
+travel going to see places, and many of those trips are wasted because the
+place is not what the online photos showed. Renters in Kenya and Qatar also
+face fake and copied listings and pressure to pay before seeing a home
+(SRC-007). komy wants renters to be able to trust what they see online,
+through a landlord-filmed tour that has been checked against the real home,
+and to hold a home with a small fee while they go to see it.
+
+Solution ideas recorded as candidate options for Gate 3, not requirements:
+"an app" (SRC-001), "video or 3D tour" (SRC-001), and "AI could help"
+(SRC-002; which problem AI would solve is Q-013, still open).
+
+## Current state and evidence
+- Kenya, how renters search today (SRC-007, confidence low to medium): rental
+  portals (BuyRentKenya, Property24 Kenya, Jiji, Reemio) and, heavily, social
+  media and WhatsApp groups. Some portals show pre-recorded virtual tours.
+  Checks found are about the agent or seller, not about whether the home
+  matches the video. No Kenyan platform was found offering a paid online
+  reservation, live video viewing, renter reviews or AI search.
+- Kenya, viewing fees: agents reportedly charge about KSh 1,500 to 3,000 to
+  view (SRC-007, low to medium).
+- Kenya, scams: copied listings, phantom homes and "pay a deposit to secure
+  the house" pressure are well reported (SRC-007, medium to high that fraud is
+  common; no numbers on scale). Consumer advice says never pay a booking or
+  viewing fee before seeing the home (SRC-007). This conflicts with the
+  reservation fee (RISK-001 in `02-requirements.md`).
+- Kenya, rules that may apply (SRC-008, confidence low, not legal advice): the
+  Data Protection Act 2019, which may treat property details as sensitive
+  personal data; possible registration with the data protection office; the
+  Estate Agents Act and 2025 anti-money-laundering duties; payment-provider
+  authorisation by the Central Bank of Kenya; the Consumer Protection Act on
+  misleading claims. None of this is settled; each point is a constraint or
+  risk for a Kenyan specialist to confirm (Q-015).
+- Qatar, how renters search today (SRC-007, medium for Property Finder, low
+  otherwise): Property Finder with a "Verified" badge and government-linked
+  verified companies; Qatar Living; government platforms; live viewing done
+  informally over WhatsApp; a Ministry of Interior alert on rental scams.
+- Qatar, rules on personal data, filming in homes, property brokerage,
+  payments and consumer protection: not yet researched (RN-05).
+- How many places a renter visits today, and how often listings do not match
+  the home: unknown; the only account is komy's own (SRC-002, low; Q-008,
+  RN-01).
+
+## Brownfield baseline
+Not applicable: greenfield. MANIFEST.md records Execution-repository: none and
+Base-sha: none; there is no existing system to inspect. komy wants Kenya and
+Qatar built as two different repositories (Q-004).
+
+## Affected users and stakeholders
+Summary only; the full map, decision rights, glossary and source register are
+in `01-stakeholders.md`.
+
+- Renters in Kenya: anyone, anywhere in Kenya (Q-002). None consulted. They
+  also do the match check at viewings (Q-019).
+- Renters in Qatar: anyone in Qatar (Q-022). None consulted.
+- Landlords: sign up with phone and ID, pay a monthly subscription, film and
+  measure the home in the app (Q-005, Q-007, Q-021, Q-023). None consulted.
+- Agents and caretakers acting for landlords: may list (Q-006). None
+  consulted.
+- komy's team: the registration approver (approves new listers within 2
+  working days, only one who opens IDs, Q-024, Q-045), one named backup for
+  when the approver is away (Q-045), and the app support team (settles fee
+  disputes and answers data requests, Q-020, Q-045, Q-049). Who they are and
+  the budget for them is open (Q-012).
+- Tenants living in a home when it is filmed: data subjects; filmed only when
+  absent and after they confirm permission in the app with a code sent to
+  their phone (Q-014, Q-049). Neighbours who may appear in the street clip:
+  data subjects; open (Q-036).
+- Past tenants who write reviews: data subjects and contributors (Q-018 item
+  9); rules unknown (Q-026).
+- Payment providers: affected, because money passes through the app (Q-005).
+- Regulators in Kenya (data protection office, estate agents board, central
+  bank, consumer protection) and in Qatar (not researched): not consulted
+  (SRC-008, RN-05).
+- komy: sponsor and holder of every capacity (SRC-003); also the operator
+  and payer, with a team as above (Q-012).
+
+Decision authority: all six capacities are held by komy (SRC-003). No
+capacity is unassigned.
+
+## Urgency
+unknown (Q-010). The outcome target is dated end of 2027 (Q-009), and komy
+plans to move to Kenya eventually (SRC-001); whether a date beyond that matters,
+and what waiting would cost, is still open.
+
+## Non-goals
+From komy's answer "renting only and reserve the place" (Q-001):
+
+- buying or selling homes;
+- managing rented property, collecting rent, or other property services. The
+  reservation fee counts toward the first rent (Q-017), but the app does not
+  collect rent.
+
+No longer a non-goal: Qatar is planned in this initiative and built as a
+separate repository (Q-004). Feature 16 (digital contract and move-in photos)
+is kept (Q-018), so finishing the rental agreement is in scope as far as that
+feature goes: an uploaded or generic contract and the renter's move-in photos
+(Q-025).
+
+## Profile recommendation
+Recorded by the sponsor: `sensitive`, triggers identity, payment,
+customer-data, security-privacy, regulated-data, compliance (SRC-011).
+Grounds: lister ID, licence and ownership-proof checks and accounts (Q-007,
+Q-031), reservation fees and subscriptions paid in the app (Q-005, Q-021), videos filmed inside homes (Q-003), and Kenyan rules
+that may treat property details as sensitive personal data (SRC-008). Note:
+`sensitive_workflows=enabled` in `.discovery/pex.config`.
+
+Conflict to keep visible: the product will handle personal data, while this
+initiative's policy forbids personal data in model context and artifacts
+(SRC-004). Artifacts describe kinds of data, never real values; no real
+listing, video, ID or renter detail may be pasted into this discovery work.
+
+## GOAL-001 - Renters choose a home without travelling to see many places
+Owning-gate: 1
+Statement: People looking for a home to rent, first in Kenya and also in Qatar, can decide which home to take from a recent tour filmed in the app, checked by renters at their viewings, and hold it with a small fee while they go to see it, without travelling to see lots of places.
+Source: SRC-001, SRC-009 (Q-001, Q-004), SRC-012 (Q-019 sets who checks), SRC-014 (Q-046 and Q-051 confirm this wording)
+
+## OUTCOME-001 - Homes reserved through the app each month
+Owning-gate: 1
+Links: GOAL-001
+Metric: Number of reservations made through the app per month, Kenya and Qatar counted together (Q-009, Q-022).
+Baseline: 0 reservations a month: no service exists yet (greenfield, MANIFEST.md Repository). How many places renters travel to today is still unknown (Q-008, RN-01).
+Target: 50 reservations a month by end of 2027 (Q-009, SRC-010)
+Guardrail: A home never looks better in the tour than in reality (Q-011, SRC-010), counted through confirmed mismatch reports (BR-002, FR-022): fewer than 1 confirmed mismatch per 20 in-person viewings each month in each country; if a country reaches 1 or more per 20, new listings in that country pause while komy reviews, and landlord strikes still apply (Q-047, FR-034). Tracked alongside, blocking nothing: in-person viewings per rental, aim under 2 (Q-047), baseline unknown (Q-008, RN-01). Mismatches seen in live video viewings or by people who never reserve are not counted. Reading R-17: in-person viewings are counted by renter check-in (Q-055).
+
+## Question status
+Recorded questions (MANIFEST.md Questions register). Answer owner for each is
+komy; resolution owner is the lead.
+
+| Id | State | Bears on |
+| --- | --- | --- |
+| Q-001 to Q-007, Q-009, Q-011, Q-014, Q-016 to Q-025, Q-028, Q-031 to Q-034, Q-038 to Q-042, Q-044 to Q-054 | answered | scope, users, tours, countries, money, accounts, who lists, occupied homes, checking, refunds, fees, Qatar, measurements, data, contract, languages, badge, caretaker proof, change of mind, subscription per lister, keeping data, hold end states, payee and landlord approval, contract before paying, mismatch alerts, time limits and backup approver, check display, guardrail, 5% rule, privacy and consent, fallbacks, readings R-01 to R-14, strikes, keeping periods |
+| Q-008, Q-010, Q-012, Q-013, Q-015, Q-026, Q-027, Q-029 | open, non-blocking (Gate 2) | own house hunt, urgency, team and budget, AI role, specialist (also the "lawyer to confirm" points in Q-038, Q-039, Q-049, Q-053), reviews, feature details, weak signal |
+| Q-030, Q-035, Q-036, Q-037, Q-043, Q-055 | open, non-blocking (Gate 3) | fee amounts, whether the landlord sees move-in photos, live viewings of occupied homes and neighbours, rewards, failed payments and outages, subscription grace period, available-again feature, small follow-ups and readings R-15 to R-20 |
+
+Proposed in this pass (details in `02-requirements.md`, "Proposed
+questions"): PQ-56 (whether the home stays held during the 5 signing days,
+non-blocking, Gate 3). No blocking Gate 2 question is proposed.
+
+## Research needs
+For the lead to dispatch to the researcher if komy agrees. Untrusted until
+cited as SRC- evidence.
+
+- RN-01: how many places and how much travel a typical rental search in Kenya
+  takes (still open; SRC-007 has no numbers).
+- RN-02: done in part by SRC-007 (scams common; no scale numbers).
+- RN-03: done by SRC-007.
+- RN-04: done at low confidence by SRC-008; primary legal texts could not be
+  opened; a Kenyan specialist should confirm (Q-015).
+- RN-05: now needed, because Qatar is in this initiative (Q-004): Qatar rules
+  on personal data, filming inside homes, property brokerage and listing
+  platforms, holding and passing on renters' money, and consumer protection.
+- RN-06: Kenyan tax treatment of listing fees and of reservation fees passed
+  to landlords (SRC-008 point f, not researched); same for Qatar.

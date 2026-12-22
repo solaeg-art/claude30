@@ -23,9 +23,16 @@ The previous session finished the picture trial and re-planned around a model ch
 - **Key gone:** komy removed the api.openai.com network secret and deleted the key, and the usage page showed about USD 1.56. This environment can no longer reach api.openai.com. **Do not re-allow it.** Building tasks may start (Q-223).
 - **Standing approval up to launch:** `docs/standing-approval-2026-12-21-to-launch.md`. The lead approves specs and merges after review, tester and CI pass. Money, accounts, tablet sittings, new risks and the launch still go to komy.
 
+## Update 2026-12-22
+
+- TASK-048 (T-077) is merged as kenya-poultry PR 63 at 501bff4. komy read the K5 Swahili wording and allowed four existing test-line changes; the details are in T-077's Decisions log.
+- The kenya-poultry branch `claude/lucid-curie-wz63i0` is at main 501bff4. Use it for the next task.
+- Picture hold KES 6 and plan limit KES 20 (komy, K9). The "no pictures" mark already exists on Plan (migration 0017), and TASK-049 reuses it.
+- The OpenCode server must run as a tracked background job (2 h limit); detached processes are killed. A full-suite run takes about 50 minutes, so start PostgreSQL first with `pg_ctlcluster 16 main start`.
+
 ## Next
 
-1. `/feature` TASK-048 from packet v051.
+1. (done) TASK-048. Next: `/feature` TASK-049 (T-078) from packet v051.
    - Run the drift check first: kenya-poultry main must equal e9ba68d.
    - Use the next free T-id (T-077).
    - Before TASK-048 merges, K5 needs komy to read SLICE-012's new Swahili wording lines once, as one batch.

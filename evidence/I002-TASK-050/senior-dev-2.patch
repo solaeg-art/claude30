@@ -1,0 +1,1672 @@
+diff --git a/apps/planner/picture_client.py b/apps/planner/picture_client.py
+new file mode 100644
+index 0000000..37b588f
+--- /dev/null
++++ b/apps/planner/picture_client.py
+@@ -0,0 +1,223 @@
++"""The one picture connector (TASK-050, ADR-022 (1) and (4), ADR-020 (3)).
++
++It posts a request built by `picture_request` to OpenAI's images endpoint
++with the standard library's HTTPS client and sorts the answer into success, a
++short failure, a lasting refusal, a content refusal or a 200 that holds no
++picture. On every copy but
++production the answer comes from the stand-in (`picture_standin`): the choice
++is `picture_provider.connector()`, and the endpoint is the constant below, so
++no setting, environment variable, database value or URL can select another
++service. In production nothing is sent unless the gate says "allowed".
++
++There is no automatic retry and no redirect is followed. Logs hold only the
++class, status and code of a failure: never a request, an answer or the key.
++An alert that cannot be raised is logged with its error and never loses the
++answer.
++"""
++import base64
++import binascii
++import http.client
++import json
++import logging
++import re
++import threading
++from dataclasses import dataclass
++
++from django.conf import settings
++
++from apps.core import alerts
++from apps.core.models import Alert
++from apps.planner import picture_money, picture_provider, picture_request, picture_standin, picture_status
++
++log = logging.getLogger(__name__)
++
++HOST = "api.openai.com"
++PATH = "/v1/images/generations"
++ENDPOINT = f"https://{HOST}{PATH}"
++CALL_LIMIT_SECONDS = 150.0
++
++# The classes of an answer (ADR-022 (4)).
++SUCCESS = "success"
++SHORT = "short"
++LASTING = "lasting"
++CONTENT = "content_refusal"
++NO_PICTURE = "no_picture"  # a 200 with no readable picture: not made, no alert
++NOT_SENT = "not_sent"  # the gate does not allow sending
++
++# How a content refusal and a quota or billing refusal are marked is from
++# general knowledge of OpenAI's API, not verified; anything unmatched is
++# lasting.
++CONTENT_CODES = ("moderation_blocked", "content_policy_violation")
++MONEY_WORDS = ("quota", "billing", "usage", "hard_limit", "spend")
++SHORT_STATUSES = (500, 502, 503, 504)
++
++ALERT_LASTING = "picture_lasting_refusal"
++ALERT_MODEL = "picture_model_version_changed"
++LASTING_REPEAT_HOURS = 6
++NO_MODEL = "none"
++
++_MODEL_LOCK = threading.Lock()
++_sending = None  # the new model value whose alert is being raised now
++
++
++@dataclass(frozen=True)
++class Result:
++    """One call's end. `model` and `usage` are exactly as the answer held
++    them (None when it held none)."""
++
++    outcome: str
++    status: int | None = None
++    code: str = ""
++    picture: bytes | None = None
++    model: object = None
++    usage: object = None
++
++
++def send(request):
++    """Ask for one picture. Returns a Result; raises only for a request that
++    holds other fields than the fixed ones."""
++    if set(request) != set(picture_request.REQUEST_FIELDS):
++        raise ValueError("a picture request holds only the fixed fields")
++    body = json.dumps(request).encode("utf-8")
++    if picture_provider.connector() == picture_provider.STAND_IN:
++        answer = picture_standin.answer(body)
++    else:
++        if picture_status.gate() != picture_status.ALLOWED:
++            log.warning("picture call: class=%s", NOT_SENT)
++            return Result(NOT_SENT)
++        answer = _post(body)
++    result = classify(*answer)
++    if result.outcome != SUCCESS:
++        log.warning("picture call: class=%s status=%s code=%s",
++                    result.outcome, result.status, result.code)
++    if result.outcome == LASTING:
++        _guarded(_alert_lasting, result, result)
++    if result.status == 200:
++        _guarded(_check_model, result.model, result)
++    return result
++
++
++def _guarded(alert, value, result):
++    """Raise an alert; its failure never loses the answer."""
++    try:
++        alert(value)
++    except Exception:  # noqa: BLE001 - a made picture and its result are returned whatever the alert does
++        log.exception("picture call: class=%s status=%s code=%s alert not raised",
++                      result.outcome, result.status, result.code)
++
++
++def _connect():
++    return http.client.HTTPSConnection(HOST, timeout=CALL_LIMIT_SECONDS)
++
++
++def _post(body):
++    """(status, retry-after, answer bytes) of one call, or (None, None, b"")
++    when no whole answer came inside the call limit."""
++    headers = {
++        "Authorization": f"Bearer {settings.PLANNER_PICTURE_CREDENTIAL.strip()}",
++        "Content-Type": "application/json",
++    }
++    held = []
++
++    def call():
++        connection = None
++        try:
++            connection = _connect()
++            connection.request("POST", PATH, body=body, headers=headers)
++            response = connection.getresponse()
++            held.append((response.status, response.getheader("Retry-After"), response.read()))
++        except Exception:  # noqa: BLE001 - any failure to get an answer is "no answer"; its text is never logged
++            pass
++        finally:
++            if connection is not None:
++                connection.close()
++
++    thread = threading.Thread(target=call, daemon=True)
++    thread.start()
++    thread.join(CALL_LIMIT_SECONDS)
++    return held[0] if held else (None, None, b"")
++
++
++def _code(error):
++    """The answer's error code (or type), kept only if it is a plain word."""
++    for name in ("code", "type"):
++        value = error.get(name)
++        if isinstance(value, str) and re.fullmatch(r"[A-Za-z0-9_.-]{1,60}", value):
++            return value
++    return ""
++
++
++def classify(status, retry_after, payload):
++    """The Result of one raw answer."""
++    if status is None:
++        return Result(SHORT)
++    try:
++        reply = json.loads(payload)
++    except ValueError:
++        reply = None
++    if not isinstance(reply, dict):
++        reply = {}
++    error = reply.get("error") if isinstance(reply.get("error"), dict) else {}
++    code = _code(error)
++    picture = None
++    if status == 200:
++        try:
++            picture = base64.b64decode(reply["data"][0]["b64_json"], validate=True) or None
++        except (KeyError, IndexError, TypeError, binascii.Error, ValueError):
++            picture = None
++    words = f"{error.get('code')} {error.get('type')}".lower()
++    if status == 200:
++        outcome = SUCCESS if picture else NO_PICTURE
++    elif status == 400 and code in CONTENT_CODES:
++        outcome = CONTENT
++    elif any(word in words for word in MONEY_WORDS):
++        outcome = LASTING
++    elif status in SHORT_STATUSES or (status == 429 and retry_after):
++        outcome = SHORT
++    else:
++        outcome = LASTING
++    return Result(outcome, status, code, picture, reply.get("model"), reply.get("usage"))
++
++
++def _alert_lasting(result):
++    """komy's alert, once per status and code, then at most once in 6 hours."""
++    alerts.send(
++        ALERT_LASTING,
++        f"Pictures: lasting refusal by the picture company (status {result.status}, "
++        f"code {result.code or 'none'}). Check the key, billing and usage limit.",
++        dedupe_key=f"{result.status}:{result.code}", dedupe_hours=LASTING_REPEAT_HOURS)
++
++
++def _shown(model):
++    """A model value as an alert names it."""
++    if model is None or model == "":
++        return NO_MODEL
++    return re.sub(r"[^A-Za-z0-9._:-]", "?", str(model))[:100]
++
++
++def _check_model(model):
++    """Alert once when the answer's `model` differs from the last recorded
++    one: the newest model alert's new value, else the version SPIKE-012
++    recorded in the money settings. Pictures go on.
++
++    The comparison is made under the lock and the alert is sent outside it;
++    a value being sent counts as recorded, so two call threads raise it once."""
++    global _sending
++    new = _shown(model)
++    with _MODEL_LOCK:
++        old = _sending
++        if old is None:
++            last = Alert.objects.filter(kind=ALERT_MODEL).order_by("-at").first()
++            old = last.dedupe_key if last else _shown(picture_money.model_version())
++        if new == old:
++            return
++        _sending = new
++    try:
++        # No `dedupe_hours`, on purpose: `dedupe_key` here only records the
++        # value. With hours, a change back to an earlier value would be
++        # dropped and the recorded value would stay behind.
++        alerts.send(ALERT_MODEL, f"Picture model version changed: {old} to {new}.", dedupe_key=new)
++    finally:
++        with _MODEL_LOCK:
++            if _sending == new:
++                _sending = None
+diff --git a/apps/planner/picture_request.py b/apps/planner/picture_request.py
+new file mode 100644
+index 0000000..89500e4
+--- /dev/null
++++ b/apps/planner/picture_request.py
+@@ -0,0 +1,165 @@
++"""The picture request (TASK-050, ADR-022 (2) and (6), ADR-020 (4)).
++
++A request holds only the number of houses of each type, each bird type and
++its number, the part names in the farmer's language and the county, inside
++the fixed instructions below. Nothing else of the plan is read: no house
++length, width or height, budget, land, link, address, other answer, money
++figure or Claude's text.
++
++The fixed instructions are TASK-047's recorded texts byte for byte (claude30,
++evidence/I002-TASK-047/instructions.md). Any change reruns SPIKE-012. The part
++names come from the wording list's `picture.part.*` entries.
++
++The house count is the engine's own house rule, always for day-old chicks
++(komy, 2026-12-22), so the flock-start answer never shows in a request.
++"""
++from apps.planner import fields, fit_engine, picture_money, wording
++from apps.planner.fit_tables import TableSet
++
++SIZE = "1536x1024"
++QUALITY = "medium"
++COUNT = 1
++OUTPUT_FORMAT = "jpeg"
++OUTPUT_COMPRESSION = 40
++# The only fields a request carries (ADR-022 (1); no `user`, no
++# `safety_identifier`, no file).
++REQUEST_FIELDS = ("model", "prompt", "n", "size", "quality", "complexity",
++                  "output_format", "output_compression")
++
++LANGS = ("en", "sw")
++
++# The subject heads.
++FARM = "s1"
++CUTAWAY = "s2"
++INSIDE = "s3"
++HEADS = {
++    FARM: (
++        "Make one photo-like, labelled 3D view of a whole small poultry farm, seen from above and "
++        "to one side, standing on plain open ground. Each house has a wooden frame, an iron-sheet "
++        "roof, mesh walls and a block dwarf wall. Birds are inside, with feeders and drinkers, and "
++        "the floor is not crowded. Also show a feed store, a water point, a manure shed and a clean "
++        "entry with a footbath."),
++    CUTAWAY: (
++        "Make one photo-like, labelled 3D cutaway view of one poultry house with part of the roof "
++        "and one wall cut away. The house has a wooden frame, an iron-sheet roof, mesh walls and a "
++        "block dwarf wall. Birds are inside, with feeders and drinkers, and the floor is not "
++        "crowded."),
++    INSIDE: (
++        "Make one photo-like, labelled 3D view from inside one poultry house, looking along the "
++        "house. The house has a wooden frame, an iron-sheet roof, mesh walls and a block dwarf "
++        "wall. Birds are on the floor with feeders and drinkers, and the floor is not crowded."),
++}
++
++# rule.frame, rule.numbers, rule.labels and rule.new, in the order sent.
++RULES = (
++    "Show the timber frame only at the corners, the door, the eave and the ridge, with mesh panels "
++    "between, and no row of evenly spaced posts or rafters.",
++    "No numbers, no measurements, labels are part names only. Any figure in this request is for "
++    "you to read and must not be written in the picture.",
++    "Write each label exactly as quoted in the list below, spelled as quoted, once each, and no "
++    "other text anywhere in the picture.",
++    "Draw everything new; copy nothing from any picture, logo or reference.",
++)
++
++FARM_TYPE = "{title} type: {houses} with {birds} birds. Labels for this type: {labels}."
++BIRD_LINE = "Bird type: {kind}, {birds} birds. "
++HOUSE_TYPE = "Labels for the {kind} house: {labels}."
++PLACES = "Labels for the farm's places: {labels}."
++COUNTY = "The farm is in {county} County, Kenya."
++
++PLACE_PARTS = ("feed_store", "water_point", "manure_shed", "clean_entry")
++
++
++def farm_parts(kind):
++    return (f"house_{kind}", "feeders", "drinkers", kind)
++
++
++def house_parts(kind):
++    return (f"house_{kind}", "roof", "mesh", "dwarf", "feeders", "drinkers", kind)
++
++
++def labels(parts, lang):
++    return ", ".join(f'"{wording.text("picture.part." + part, lang)}"' for part in parts)
++
++
++def farm_type_line(kind, houses, birds, lang):
++    words = "1 house" if houses == 1 else f"{houses} houses"
++    return FARM_TYPE.format(title=kind.capitalize(), houses=words, birds=birds,
++                            labels=labels(farm_parts(kind), lang))
++
++
++def house_type_block(kind, lang):
++    return HOUSE_TYPE.format(kind=kind, labels=labels(house_parts(kind), lang))
++
++
++def places_line(lang):
++    return PLACES.format(labels=labels(PLACE_PARTS, lang))
++
++
++def farm_prompt(types, county, lang):
++    """Picture 1. `types` is (type, houses, birds) in the order layers,
++    broilers, kienyeji."""
++    lines = [HEADS[FARM], *RULES]
++    lines += [farm_type_line(kind, houses, birds, lang) for kind, houses, birds in types]
++    lines += [places_line(lang), COUNTY.format(county=county)]
++    return "\n".join(lines)
++
++
++def house_prompt(subject, kind, birds, county, lang):
++    """Pictures 2 and 3: one house of one type, as a cutaway or from inside."""
++    return "\n".join([
++        HEADS[subject], *RULES,
++        BIRD_LINE.format(kind=kind, birds=birds) + house_type_block(kind, lang),
++        COUNTY.format(county=county),
++    ])
++
++
++def houses_for(kind, birds, tables):
++    """The number of houses of a type, as for day-old chicks."""
++    houses, _, _ = fit_engine._per_type(tables, kind, birds, fit_engine.BROILER_START)
++    return len(houses)
++
++
++def _request(prompt):
++    return {
++        "model": picture_money.model_alias(),
++        "prompt": prompt,
++        "n": COUNT,
++        "size": SIZE,
++        "quality": QUALITY,
++        "complexity": picture_money.complexity(),
++        "output_format": OUTPUT_FORMAT,
++        "output_compression": OUTPUT_COMPRESSION,
++    }
++
++
++def build(birds, county, lang, tables=None):
++    """The 3 requests of one plan, in picture order: the whole farm; then a
++    cutaway of the first two types' houses or, for one type, a cutaway and an
++    inside view. `birds` maps a type to the birds the plan is laid out for.
++    Anything outside the fixed lists is refused, so no other text can reach a
++    request."""
++    if lang not in LANGS:
++        raise ValueError("unknown language")
++    if county not in fields.COUNTIES:
++        raise ValueError("unknown county")
++    if set(birds) - set(fit_engine.TYPES):
++        raise ValueError("unknown bird type")
++    if any(type(n) is not int or n < 0 for n in birds.values()):
++        raise ValueError("bird numbers are whole numbers")
++    kinds = [kind for kind in fit_engine.TYPES if birds.get(kind, 0) > 0]
++    if not kinds:
++        raise ValueError("no birds in the plan")
++    tables = tables or TableSet()
++    farm = farm_prompt([(k, houses_for(k, birds[k], tables), birds[k]) for k in kinds], county, lang)
++    pairs = ([(CUTAWAY, kinds[0]), (INSIDE, kinds[0])] if len(kinds) == 1
++             else [(CUTAWAY, kind) for kind in kinds[:2]])
++    return [_request(farm)] + [
++        _request(house_prompt(subject, kind, birds[kind], county, lang)) for subject, kind in pairs]
++
++
++def for_plan(plan, lang, tables=None):
++    """The 3 requests of a stored plan (step 1 or step 2 outputs). Only the
++    bird types and numbers and the county are read."""
++    outputs = plan.outputs.get("base", plan.outputs)
++    return build(outputs["birds"], outputs["county"], lang, tables)
+diff --git a/apps/planner/picture_standin.py b/apps/planner/picture_standin.py
+new file mode 100644
+index 0000000..c6e880b
+--- /dev/null
++++ b/apps/planner/picture_standin.py
+@@ -0,0 +1,92 @@
++"""The picture stand-in (TASK-050, ADR-022 (3)): the answer on every test
++copy. It records each request and returns a fixed made-up "test picture" with
++a made-up `model` and `usage` that a test can set or leave out. It holds no
++key and opens no connection. Only the automated test runner may set or reset
++it (the same marker as TASK-048's seam).
++"""
++import base64
++import json
++import threading
++
++from apps.planner import picture_provider
++
++# A small JPEG that reads "test picture" (made up, drawn once for this task).
++PICTURE = base64.b64decode(
++    "/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVt"
++    "VkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/wAALCAEAAYABAREA/8QAGgABAAIDAQAAAAAAAAAAAAAAAAUGAgMEAf/E"
++    "ADoQAQABAQMGCwcDBQEAAAAAAAAREgYTFAMEBSOCwgECFSEiQUJEUWFiJDGRwdHh8UOBoxZjZHFyg//aAAgBAQAA"
++    "PwCzgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
++    "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
++    "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACDtJneFw3Qrqq64j3JwAEHZvO8ViehRTT"
++    "1zPvTgDky2Y3sayI9LrBB2kzvC4boV1VdcR7k4AAAAAAAAAAp9pMywuG1lVVXZiPclODJ8idd/feVMR8fFhxNCX8"
++    "+0Ux6J+bTlODkSP177ZiPj4uu0WeYTD9CuqrriIhy8ez1Me1TP8Ab+7ozXJ8p1891dx5zP4Q+gdG4+/1t3RT2ZmZ"
++    "8/JdFathwxg9vdbeJojGTr6KPRMz+/k05vlOS6ua9vI9MR8fF7bDue3upfSWe4O71ddc9qIiPqishoXE1a+mn0T8"
++    "zNMpybXzXt5HlEflxWkzLC4bWVVVdmI9yxaN0dyfe628rjsxET5+aIsf3zY3llVqx/fNjeLYcMYPb3XXmejaq9b4"
++    "dn7teV4/Ksc11dbUz8PBjx7PUx7VP/n93ZoXPsbfauiintTMz9EoAAAAAAArVsO57e6ytb3Tb3W3gs5Pev4/u05x"
++    "Z+in2mZn9P7pfSGYY271lFE9mZmPoh+Hg5N/u3n7RH5TOj8/xt5q6KI7UzM/RDWP75sbyyqzbHue3urLwK5azgnC"
++    "be68th3Pb3WVre6be6sXAcPFlW7Ydz291ZVasf3zY3lk43DCtWO4ZxmxvPbYdz291ZVM0Lo7lC+1t3RT2ZmZ8/JK"
++    "/wBOf5X8f3dGhMwwV/rK66ezERP1SwAAAAAACv2qyN7helEV9X/LLjcflvquLnamfh4NOb6bw9Xs9VUduPk8yXE5"
++    "Wnnubramfh4OzTub3tx0oirq/wBOfhtL/ifyfZvs7mmFxHTrqp6oiJRWh875Lvuhe3lPXTET/vxW9WbYcE4Pb3W3"
++    "J6Zw06iqr1x8mObZLlOrnuruOqqZ/DG2Hc9vdSulcyxl1rKKJ7MzMfRF5vpy4q9nqqjtx8meZZPlGvnu7uPOZ/D2"
++    "1WRvcL0oivq/5SWjdIY+81V3RHamZny8kFkuNyLPNf32zEfHxdWV0pjY1NFHqmZ/bya7H8EYzY3i2Hc9vdWVW8vk"
++    "uS6ee9vPKmI+Pi9y+nb+n2emPXPySWisxwd7rK647MRE/VIgAAAAAAAAAK1bDue3urKAAAAAAAAAAAAAAAAAAAAA"
++    "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
++    "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
++    "AAAAAAAAAAAAAAAAAAAD/9k=")
++
++# Made-up token counts.
++USAGE = {"input_tokens": 300, "output_tokens": 1100, "total_tokens": 1400}
++
++_DEFAULT = object()
++_LOCK = threading.Lock()
++_requests = []
++_model = _DEFAULT
++_usage = _DEFAULT
++
++
++def _runner_only():
++    if not picture_provider.runner_marker():
++        raise picture_provider.SeamRefused("only the automated test runner can change the picture stand-in")
++
++
++def reset():
++    """Forget the recorded requests and any set `model` and `usage`."""
++    global _model, _usage
++    _runner_only()
++    with _LOCK:
++        _requests.clear()
++        _model = _DEFAULT
++        _usage = _DEFAULT
++
++
++def configure(*, model=_DEFAULT, usage=_DEFAULT):
++    """Set the `model` or `usage` of later answers; None leaves it out."""
++    global _model, _usage
++    _runner_only()
++    with _LOCK:
++        if model is not _DEFAULT:
++            _model = model
++        if usage is not _DEFAULT:
++            _usage = usage
++
++
++def requests():
++    with _LOCK:
++        return list(_requests)
++
++
++def answer(body):
++    """One posted request body (bytes) to (status, retry-after, answer bytes).
++    Unless set, `model` is the version held in the money settings."""
++    from apps.planner import picture_money
++
++    with _LOCK:
++        _requests.append(json.loads(body))
++        model = picture_money.model_version() if _model is _DEFAULT else _model
++        usage = USAGE if _usage is _DEFAULT else _usage
++    reply = {"data": [{"b64_json": base64.b64encode(PICTURE).decode("ascii")}]}
++    if model is not None:
++        reply["model"] = model
++    if usage is not None:
++        reply["usage"] = usage
++    return 200, None, json.dumps(reply).encode("utf-8")
+diff --git a/docs/evidence/TASK-050-evidence.md b/docs/evidence/TASK-050-evidence.md
+new file mode 100644
+index 0000000..6707383
+--- /dev/null
++++ b/docs/evidence/TASK-050-evidence.md
+@@ -0,0 +1,211 @@
++# TASK-050 evidence: the picture request and connector (I-002 SLICE-012)
++
++Base: main 1ff3f9e. Made-up data and the stand-in or a local fake inside the test
++process only. No key exists; nothing was sent to the picture company.
++
++## What was added
++
++| File | What it holds |
++|---|---|
++| `apps/planner/picture_request.py` | The fixed texts, the 3 subjects, the builder and its field guard |
++| `apps/planner/picture_client.py` | The one connector, the answer classes, the two alerts |
++| `apps/planner/picture_standin.py` | The stand-in: records requests, fixed made-up "test picture" (384 x 256 jpeg, 1,337 bytes), made-up `model` and `usage` |
++| `tests/test_planner_task050_request.py`, `..._client.py` | AC1 to AC5 |
++| `tests/data_task050/` | Copies of TASK-047's recorded sha256 values and round 3 request bodies, each naming its source |
++
++No existing file, test line, wording entry, list, setting, dependency or migration changed.
++
++## Field list check (AC1)
++
++A request holds exactly: `model`, `prompt`, `n` (1), `size` (1536x1024), `quality`
++(medium), `complexity` (money settings), `output_format` (jpeg),
++`output_compression` (40). No `user`, no `safety_identifier`, no file. The
++connector refuses a request with any other field. The builder reads only the
++plan's bird types, the birds it is laid out for and the county, plus the language
++passed in; it refuses a county, type or language outside the fixed lists.
++
++The house count is `fit_engine`'s house rule, always for day-old chicks (komy,
++2026-12-22). With the made-up tables the counts are larger than the "1 house" and
++"2 houses" of TASK-047's fixtures (for example 1,200 layers: 4 houses). The fixed
++texts are unchanged; the pictures SPIKE-012 measured named 1 or 2 houses only.
++
++## Recorded requests per fixture (stand-in form)
++
++TASK-047's five fixtures, both languages. `layers-only-twin` differs from
++`layers-only` only in other answers, which the builder never reads; the byte-identical
++rule is tested on paired plans (AC2). The full body of each follows from the fixed
++texts below; the three bodies of the mix plan in English are printed after the table.
++The mix pictures 2 and 3 cutaway hashes equal TASK-047's recorded prompts.
++
++| fixture | language | picture | subject | houses named | prompt sha256 |
++|---|---|---|---|---|---|
++| layers-only | en | 1 | whole farm | layers 4 | `8d8556bc856dda4a925883ccd5486e1bf87e879a6d645deaa77075a0a87bdabf` |
++| layers-only | en | 2 | layers cutaway | - | `59babb58c1c4f9586bfae443968d5dfa8b8ac7b1d58b120a17816e06b8eb9633` |
++| layers-only | en | 3 | layers inside | - | `4516cd5a6a151af16599dd40bac4e760b3173a8a6684387b88f6aeaa23a8a81a` |
++| layers-only | sw | 1 | whole farm | layers 4 | `2dbf0e4eb5303f4665a67945f4ab6946b8527b700f856d14693d4c5359ff51b0` |
++| layers-only | sw | 2 | layers cutaway | - | `001d723978d29263c5c8a7a23a74b79672209d540ee88d7d73709224036e9573` |
++| layers-only | sw | 3 | layers inside | - | `39e8b498eb11255191f86030b97786aad26571db4644bb8ce7a9c9c1aee98969` |
++| broilers-only | en | 1 | whole farm | broilers 3 | `4e7c30246dd8896ce2d220e101be78f1bf169e9b8b102640f4576ffbaa4c3f57` |
++| broilers-only | en | 2 | broilers cutaway | - | `1d82e3c2cc550cbe01da4f905a21f86803dff58da8f40780c08cb2318b7e69f7` |
++| broilers-only | en | 3 | broilers inside | - | `e0a5e3bd937282b5f694c6ddb14a6575263216e1d8a146670512c45d69a7de8c` |
++| broilers-only | sw | 1 | whole farm | broilers 3 | `ecada40128daea33ede3b517f767c08416b5016699f35bf2585d54161380ae03` |
++| broilers-only | sw | 2 | broilers cutaway | - | `c3fd709cf968d9d36482fe3603eeb81263c7478863a7c5da1f50d12fdf684627` |
++| broilers-only | sw | 3 | broilers inside | - | `dfced73ad4d0e04863d8ee52bff0738d67909ede901a16f1d60bb8b01d8ddc3f` |
++| kienyeji-only | en | 1 | whole farm | kienyeji 4 | `fa64e0f5cbbc7e96ea45843111504631caad26748fafc53eca02a4e8cf25b969` |
++| kienyeji-only | en | 2 | kienyeji cutaway | - | `1f60b8894af768ff99ff49ae92c8a77a767b8aad8e59201e23102c8a9df53cff` |
++| kienyeji-only | en | 3 | kienyeji inside | - | `035a197d46066b2cd146e2107d62e13dd6385a315189e71305df029b8bdb0728` |
++| kienyeji-only | sw | 1 | whole farm | kienyeji 4 | `30f0749789928e8fc8fc7d46f981e3bdeda8c1f555d29323a3ad7403d64dbe87` |
++| kienyeji-only | sw | 2 | kienyeji cutaway | - | `8126fb664447b65149184d31d98f441f410080bbaa71030a9e0f0dd770311a64` |
++| kienyeji-only | sw | 3 | kienyeji inside | - | `e2ba450815b52b22a81fc9dd47cb5a560b00d9b44da14cb10b2fc499002e25cb` |
++| mix | en | 1 | whole farm | layers 4, broilers 3, kienyeji 4 | `cc67474b00b49011ef399a2fa7e3dd5864ae1e8f364b4ebdf1c908d7153eb751` |
++| mix | en | 2 | layers cutaway | - | `2420919a514431ca91ff35d5ecd95d7e95bf24a28e6a7a97d02b1813fa0f2def` |
++| mix | en | 3 | broilers cutaway | - | `f9eb0775e194ffc398acf2d2579d092062addf87556497e866073411d94fd9a3` |
++| mix | sw | 1 | whole farm | layers 4, broilers 3, kienyeji 4 | `3d10333ebe725e8d48f3bb1ebdfacf38b611c1e3e359e636145774bd58f6dc46` |
++| mix | sw | 2 | layers cutaway | - | `f285b4f25d75f38bcec87cc8a2fc76d0ceaf583d99257d2c9ff7f67c41f2b180` |
++| mix | sw | 3 | broilers cutaway | - | `276890c06ef1bc3167f6639d54f7d6b3fb50d820925b1a377219f335b6419f8a` |
++| large-flock | en | 1 | whole farm | layers 16 | `173ec2c3f180ac52315997eed84fbf5d9df56f44fe4cc71d0cdf6f03c6a5af33` |
++| large-flock | en | 2 | layers cutaway | - | `f7d9732830c102289b38d6e039f51355e18810def17507ff4965a1bcf406beee` |
++| large-flock | en | 3 | layers inside | - | `75809100af1d6683406e25f1d7c9c860cb4192514f786c7985eec88d1b0f407b` |
++| large-flock | sw | 1 | whole farm | layers 16 | `60bb8cb45a9458814c9bf9240657a7c192cc743433a1c14ab119a5568207af10` |
++| large-flock | sw | 2 | layers cutaway | - | `1fa6caca8020296f58a2e7fc6c309aac2661964235b6927afacbecf90b9f71fa` |
++| large-flock | sw | 3 | layers inside | - | `53caea9a2833e1a84acd68db1987fe43c9df4540d96595fb6034db55b2373714` |
++
++```json
++{
++ "model": "gpt-image-2.6-flare",
++ "prompt": "Make one photo-like, labelled 3D view of a whole small poultry farm, seen from above and to one side, standing on plain open ground. Each house has a wooden frame, an iron-sheet roof, mesh walls and a block dwarf wall. Birds are inside, with feeders and drinkers, and the floor is not crowded. Also show a feed store, a water point, a manure shed and a clean entry with a footbath.\nShow the timber frame only at the corners, the door, the eave and the ridge, with mesh panels between, and no row of evenly spaced posts or rafters.\nNo numbers, no measurements, labels are part names only. Any figure in this request is for you to read and must not be written in the picture.\nWrite each label exactly as quoted in the list below, spelled as quoted, once each, and no other text anywhere in the picture.\nDraw everything new; copy nothing from any picture, logo or reference.\nLayers type: 4 houses with 1200 birds. Labels for this type: \"layer house\", \"feeders\", \"drinkers\", \"layer hens\".\nBroilers type: 3 houses with 2000 birds. Labels for this type: \"broiler house\", \"feeders\", \"drinkers\", \"broiler chickens\".\nKienyeji type: 4 houses with 800 birds. Labels for this type: \"kienyeji house\", \"feeders\", \"drinkers\", \"kienyeji chickens\".\nLabels for the farm's places: \"feed store\", \"water point\", \"manure shed\", \"clean entry with footbath\".\nThe farm is in Kisumu County, Kenya.",
++ "n": 1,
++ "size": "1536x1024",
++ "quality": "medium",
++ "complexity": "medium",
++ "output_format": "jpeg",
++ "output_compression": 40
++}
++```
++
++```json
++{
++ "model": "gpt-image-2.6-flare",
++ "prompt": "Make one photo-like, labelled 3D cutaway view of one poultry house with part of the roof and one wall cut away. The house has a wooden frame, an iron-sheet roof, mesh walls and a block dwarf wall. Birds are inside, with feeders and drinkers, and the floor is not crowded.\nShow the timber frame only at the corners, the door, the eave and the ridge, with mesh panels between, and no row of evenly spaced posts or rafters.\nNo numbers, no measurements, labels are part names only. Any figure in this request is for you to read and must not be written in the picture.\nWrite each label exactly as quoted in the list below, spelled as quoted, once each, and no other text anywhere in the picture.\nDraw everything new; copy nothing from any picture, logo or reference.\nBird type: layers, 1200 birds. Labels for the layers house: \"layer house\", \"iron-sheet roof\", \"mesh wall\", \"block dwarf wall\", \"feeders\", \"drinkers\", \"layer hens\".\nThe farm is in Kisumu County, Kenya.",
++ "n": 1,
++ "size": "1536x1024",
++ "quality": "medium",
++ "complexity": "medium",
++ "output_format": "jpeg",
++ "output_compression": 40
++}
++```
++
++```json
++{
++ "model": "gpt-image-2.6-flare",
++ "prompt": "Make one photo-like, labelled 3D cutaway view of one poultry house with part of the roof and one wall cut away. The house has a wooden frame, an iron-sheet roof, mesh walls and a block dwarf wall. Birds are inside, with feeders and drinkers, and the floor is not crowded.\nShow the timber frame only at the corners, the door, the eave and the ridge, with mesh panels between, and no row of evenly spaced posts or rafters.\nNo numbers, no measurements, labels are part names only. Any figure in this request is for you to read and must not be written in the picture.\nWrite each label exactly as quoted in the list below, spelled as quoted, once each, and no other text anywhere in the picture.\nDraw everything new; copy nothing from any picture, logo or reference.\nBird type: broilers, 2000 birds. Labels for the broilers house: \"broiler house\", \"iron-sheet roof\", \"mesh wall\", \"block dwarf wall\", \"feeders\", \"drinkers\", \"broiler chickens\".\nThe farm is in Kisumu County, Kenya.",
++ "n": 1,
++ "size": "1536x1024",
++ "quality": "medium",
++ "complexity": "medium",
++ "output_format": "jpeg",
++ "output_compression": 40
++}
++```
++
++## Fixed instructions per type and subject, sha256 (AC3, S15)
++
++Each value equals `evidence/I002-TASK-047/instructions.md` (file sha256
++`8e6f773727b2373c9adecdfb17cef106aaa5853a080ae78a6bb683715fb393d1`). The test compares
++them, and builds all 22 recorded round 3 requests byte for byte (house counts given as
++TASK-047 sent them). The `Bird type: <t>, <n> birds. ` line has no sha256 of its own
++and is covered by that whole-request comparison. Part names come from the wording
++list's `picture.part.*` entries and are inside these hashes. Label language: the
++farmer's (K4).
++
++| Text | sha256 |
++|---|---|
++| s1.head | `5929732b3c1d632182ee39638ddb42f7fb776e26eed56eddcb36e9a580d0b42e` |
++| s2.head | `38f565c0d4c2f9e2224062278750faa73b27c0700119668a9e09cf7de7e2a8b0` |
++| s3.head | `bedb45e46076c84ae0a8c68d7948b24fdb58695f9dec24c0588a4f1610afed86` |
++| rule.frame | `7e38237ada5753f958627b7e81496ce8caf2a2323c3506115e6d4b953837320d` |
++| rule.numbers | `14a8cac4c69ad0b3a379c0b3585be9b37fb6c71b3f2a966fbe8266443e90a6e1` |
++| rule.labels | `53a716bb353ab01fd57c7e6ec26a1c1eceb0e6865e77cb65f4551db7f7f98665` |
++| rule.new | `6d45ff0e37afde233d952f799c558cbea2d8c21d0971131f43ea7a876b441c71` |
++| s1.places.en | `6246c74b4b91ee8749a0f517746c5cfb4e94eb3a4500da099a7ee052bbdf762d` |
++| s1.type.layers.en | `1df48e15c9e3d86c3415f6ec19ffeac867b64a43a9fda4c5abbf78783aff837e` |
++| s2s3.type.layers.en | `7de506cc6289f8501f23920595e48923c540fe78b022fab5572b774a8782a5f1` |
++| s1.type.broilers.en | `051993d44043e13ebc584d07290f97a18b52799e624ead3d4316e91e8c6e348d` |
++| s2s3.type.broilers.en | `0296e87197e20111edacc8953f5abf77b8c2072ba425c6ee695f1a0ff7fc7c6b` |
++| s1.type.kienyeji.en | `2fd55eba812cdbed2fc6e2e60e35721bbfc7b5ab6578f72b0c6b02947875018c` |
++| s2s3.type.kienyeji.en | `86b17c67d0b9f95a5e17fe3b28e37695bbe8d066669ffa630d9e7e5d60a209c9` |
++| s1.places.sw | `d93f6d20f528d19643628b8f6317768aa648cc8fa6dbc7f8c9b8c95a7295d3fd` |
++| s1.type.layers.sw | `afdba2ed4294d0438eb383b28dd0df13983236549b782b973a38672dcea83c4e` |
++| s2s3.type.layers.sw | `4bb31850604d9c2aa945ee037bf9aff0922827481de85e9db7ac8b2ed4b16de0` |
++| s1.type.broilers.sw | `403823840e40bb20e37940b54ac776098035c1393ae9d3268a055dbc714bac15` |
++| s2s3.type.broilers.sw | `07e581f38506dd8b1d911abf84835742d0fc945c1557baa2ccbf763c6af0be78` |
++| s1.type.kienyeji.sw | `d10087baed8e3cf307eed5c9a7070261db81a1192c23f490566b4ccb2b55e6b4` |
++| s2s3.type.kienyeji.sw | `ceb874682dfff2dbc9431c782ebc5770fce931f39b9f3b5632415140b0e150af` |
++| county | `571f4ac011a516796e217de0ad6559c19c34d41b9aceeff65347c74d26b1741f` |
++| s1.type.layers.en.1 (sent form) | `6542f338f0dce26f792eb5c4fff55e6f1813aeb379d99923a1efda7eafb20a71` |
++| s1.type.layers.en.2 (sent form) | `9ac27bf7c16796352beba49387e4bc71f7fd7fd57a4d7b2382e06c92e7c7008c` |
++| s1.type.broilers.en.1 (sent form) | `75b59781a106f6ecdb56c2a093e8967f053743225b8e751d5bb2fd8898c95060` |
++| s1.type.broilers.en.2 (sent form) | `9af346d7601c11631d0c34010de9c83d9de9acda34f71507f0eb97297011ee83` |
++| s1.type.kienyeji.en.1 (sent form) | `9d6f2acde43475ca81f22366794bd4115d789d0aeb61bc81d4041b44d13e9688` |
++| s1.type.kienyeji.en.2 (sent form) | `fd7d5189017ce36f9140bc3fa620a82aa9e08b59b0d94cc355f23f2d26cb6368` |
++| s1.type.layers.sw.1 (sent form) | `0aafd2eece2647bbbf1cddd4dfa8733cbe3b9f26c9fb8b7608495aa1dc38cf7d` |
++| s1.type.layers.sw.2 (sent form) | `029df0f8c08075f201a46642115d64395f3a23b5f3d723d00d5e64c54cae1191` |
++| s1.type.broilers.sw.1 (sent form) | `3773aef5d9855206fcbd656acbbca809ab4f4d65a81dd68f1392993ec3fbdec0` |
++| s1.type.broilers.sw.2 (sent form) | `4875d72d5f3ade7e8a81e7b4f7891ef124912e961854c33fa3f1dbb9f6d6f0a3` |
++| s1.type.kienyeji.sw.1 (sent form) | `015468317c8fe2b85603b7a07a848a659ca777deb9e026f6704dafda50d85422` |
++| s1.type.kienyeji.sw.2 (sent form) | `e053acc1b977be85dd09b17dc119e437bb63499a8a318365099143f12a41bd19` |
++
++## Answer classes (AC4)
++
++| Answer | Class | Alert to komy |
++|---|---|---|
++| 200 with a picture | success | model change only |
++| 200 without a readable picture | no picture (counted not made) | model change only |
++| 401, 403, unknown or unmatched status (redirects not followed) | lasting | lasting refusal |
++| 429 without `Retry-After` | lasting | lasting refusal |
++| code or type naming quota, billing, usage, hard limit or spend (any status but 200, and not a content refusal) | lasting | lasting refusal |
++| 429 with `Retry-After`, not a quota or billing one | short | none |
++| 500, 502, 503, 504, no answer within 150 s, no connection | short | none |
++| 400 `moderation_blocked` or `content_policy_violation` | content refusal | none |
++| production, gate not "allowed" (no key, not yet, stopped) | not sent | none |
++
++**Unverified against OpenAI:** the content-refusal codes, the quota and billing
++words and the use of `Retry-After` are from general knowledge of OpenAI's API
++(TASK-047 saw no failure). Anything unmatched is lasting.
++
++Alerts: `picture_lasting_refusal` (status and code; once per status and code, then
++at most once in 6 hours) and `picture_model_version_changed` (old and new value;
++the newest such alert holds the last recorded value, else the money settings'
++version; a missing `model` is "none"). The model check runs on every 200 answer.
++Logs hold class, status and code only; no automatic retry.
++
++A content refusal is tested before the money words. An alert that cannot be
++raised is logged with its error (`log.exception`) and the answer is still
++returned. If the alert row was already written when the email or text failed,
++that alert is not sent again (the model value counts as recorded; a lasting
++refusal waits out its 6 hours). The model alert passes no `dedupe_hours` on
++purpose, so a change back to an earlier value is recorded.
++
++## For TASK-051's settle
++
++The 150-second limit binds the caller, not the socket: after it, `send` returns
++"short" while the call thread may stay open until the socket times out. The
++request may still finish and be billed, with no `usage` seen here.
++
++## Not covered here
++
++Admission, holds, storage, settle, retries, the 15-minute pause and the cost and
++usage alerts (TASK-051); checking the returned bytes' format and size (TASK-051);
++pages (TASK-052); the production key (SLICE-016).
++
++## Test runs
++
++Local PostgreSQL 16, Python 3.13 (a scratch virtual environment from
++`requirements.txt`). Implementer's own runs, informational; not the tester's evidence.
++
++- `python -m pytest tests/test_planner_task050_*.py`: 107 passed.
++- `python -m pytest --create-db -rs` (full suite): **6523 passed, 6 skipped, 0 failed**
++  in 2266.99 s (review pass 2 code). CI base: 6415 passed, 7 skipped; the 107 new tests plus the 360-pixel
++  browser test, which runs locally and is skipped in CI, make the difference. Skips:
++  three long timed runs, two opt-in gunicorn runs, and no logrotate on the PATH.
+diff --git a/tests/data_task050/recorded_requests.json b/tests/data_task050/recorded_requests.json
+new file mode 100644
+index 0000000..dee363a
+--- /dev/null
++++ b/tests/data_task050/recorded_requests.json
+@@ -0,0 +1,225 @@
++{
++ "source": "solaeg-art/claude30 evidence/I002-TASK-047/requests.jsonl, the request bodies of round 3 (the chosen setting), flare only; made-up fixtures",
++ "requests": {
++  "layers-only:en:s1": {
++   "model": "gpt-image-2.6-flare",
++   "prompt": "Make one photo-like, labelled 3D view of a whole small poultry farm, seen from above and to one side, standing on plain open ground. Each house has a wooden frame, an iron-sheet roof, mesh walls and a block dwarf wall. Birds are inside, with feeders and drinkers, and the floor is not crowded. Also show a feed store, a water point, a manure shed and a clean entry with a footbath.\nShow the timber frame only at the corners, the door, the eave and the ridge, with mesh panels between, and no row of evenly spaced posts or rafters.\nNo numbers, no measurements, labels are part names only. Any figure in this request is for you to read and must not be written in the picture.\nWrite each label exactly as quoted in the list below, spelled as quoted, once each, and no other text anywhere in the picture.\nDraw everything new; copy nothing from any picture, logo or reference.\nLayers type: 1 house with 1200 birds. Labels for this type: \"layer house\", \"feeders\", \"drinkers\", \"layer hens\".\nLabels for the farm's places: \"feed store\", \"water point\", \"manure shed\", \"clean entry with footbath\".\nThe farm is in Nakuru County, Kenya.",
++   "n": 1,
++   "size": "1536x1024",
++   "quality": "medium",
++   "complexity": "medium",
++   "output_format": "jpeg",
++   "output_compression": 40
++  },
++  "layers-only:sw:s1": {
++   "model": "gpt-image-2.6-flare",
++   "prompt": "Make one photo-like, labelled 3D view of a whole small poultry farm, seen from above and to one side, standing on plain open ground. Each house has a wooden frame, an iron-sheet roof, mesh walls and a block dwarf wall. Birds are inside, with feeders and drinkers, and the floor is not crowded. Also show a feed store, a water point, a manure shed and a clean entry with a footbath.\nShow the timber frame only at the corners, the door, the eave and the ridge, with mesh panels between, and no row of evenly spaced posts or rafters.\nNo numbers, no measurements, labels are part names only. Any figure in this request is for you to read and must not be written in the picture.\nWrite each label exactly as quoted in the list below, spelled as quoted, once each, and no other text anywhere in the picture.\nDraw everything new; copy nothing from any picture, logo or reference.\nLayers type: 1 house with 1200 birds. Labels for this type: \"banda la kuku wa mayai\", \"vyombo vya chakula\", \"vyombo vya maji\", \"kuku wa mayai\".\nLabels for the farm's places: \"stoo ya chakula\", \"kituo cha maji\", \"banda la samadi\", \"mlango safi wenye dawa ya miguu\".\nThe farm is in Nakuru County, Kenya.",
++   "n": 1,
++   "size": "1536x1024",
++   "quality": "medium",
++   "complexity": "medium",
++   "output_format": "jpeg",
++   "output_compression": 40
++  },
++  "broilers-only:en:s1": {
++   "model": "gpt-image-2.6-flare",
++   "prompt": "Make one photo-like, labelled 3D view of a whole small poultry farm, seen from above and to one side, standing on plain open ground. Each house has a wooden frame, an iron-sheet roof, mesh walls and a block dwarf wall. Birds are inside, with feeders and drinkers, and the floor is not crowded. Also show a feed store, a water point, a manure shed and a clean entry with a footbath.\nShow the timber frame only at the corners, the door, the eave and the ridge, with mesh panels between, and no row of evenly spaced posts or rafters.\nNo numbers, no measurements, labels are part names only. Any figure in this request is for you to read and must not be written in the picture.\nWrite each label exactly as quoted in the list below, spelled as quoted, once each, and no other text anywhere in the picture.\nDraw everything new; copy nothing from any picture, logo or reference.\nBroilers type: 1 house with 2000 birds. Labels for this type: \"broiler house\", \"feeders\", \"drinkers\", \"broiler chickens\".\nLabels for the farm's places: \"feed store\", \"water point\", \"manure shed\", \"clean entry with footbath\".\nThe farm is in Kiambu County, Kenya.",
++   "n": 1,
++   "size": "1536x1024",
++   "quality": "medium",
++   "complexity": "medium",
++   "output_format": "jpeg",
++   "output_compression": 40
++  },
++  "broilers-only:sw:s1": {
++   "model": "gpt-image-2.6-flare",
++   "prompt": "Make one photo-like, labelled 3D view of a whole small poultry farm, seen from above and to one side, standing on plain open ground. Each house has a wooden frame, an iron-sheet roof, mesh walls and a block dwarf wall. Birds are inside, with feeders and drinkers, and the floor is not crowded. Also show a feed store, a water point, a manure shed and a clean entry with a footbath.\nShow the timber frame only at the corners, the door, the eave and the ridge, with mesh panels between, and no row of evenly spaced posts or rafters.\nNo numbers, no measurements, labels are part names only. Any figure in this request is for you to read and must not be written in the picture.\nWrite each label exactly as quoted in the list below, spelled as quoted, once each, and no other text anywhere in the picture.\nDraw everything new; copy nothing from any picture, logo or reference.\nBroilers type: 1 house with 2000 birds. Labels for this type: \"banda la kuku wa nyama\", \"vyombo vya chakula\", \"vyombo vya maji\", \"kuku wa nyama\".\nLabels for the farm's places: \"stoo ya chakula\", \"kituo cha maji\", \"banda la samadi\", \"mlango safi wenye dawa ya miguu\".\nThe farm is in Kiambu County, Kenya.",
++   "n": 1,
++   "size": "1536x1024",
++   "quality": "medium",
++   "complexity": "medium",
++   "output_format": "jpeg",
++   "output_compression": 40
++  },
++  "kienyeji-only:en:s1": {
++   "model": "gpt-image-2.6-flare",
++   "prompt": "Make one photo-like, labelled 3D view of a whole small poultry farm, seen from above and to one side, standing on plain open ground. Each house has a wooden frame, an iron-sheet roof, mesh walls and a block dwarf wall. Birds are inside, with feeders and drinkers, and the floor is not crowded. Also show a feed store, a water point, a manure shed and a clean entry with a footbath.\nShow the timber frame only at the corners, the door, the eave and the ridge, with mesh panels between, and no row of evenly spaced posts or rafters.\nNo numbers, no measurements, labels are part names only. Any figure in this request is for you to read and must not be written in the picture.\nWrite each label exactly as quoted in the list below, spelled as quoted, once each, and no other text anywhere in the picture.\nDraw everything new; copy nothing from any picture, logo or reference.\nKienyeji type: 1 house with 800 birds. Labels for this type: \"kienyeji house\", \"feeders\", \"drinkers\", \"kienyeji chickens\".\nLabels for the farm's places: \"feed store\", \"water point\", \"manure shed\", \"clean entry with footbath\".\nThe farm is in Machakos County, Kenya.",
++   "n": 1,
++   "size": "1536x1024",
++   "quality": "medium",
++   "complexity": "medium",
++   "output_format": "jpeg",
++   "output_compression": 40
++  },
++  "kienyeji-only:sw:s1": {
++   "model": "gpt-image-2.6-flare",
++   "prompt": "Make one photo-like, labelled 3D view of a whole small poultry farm, seen from above and to one side, standing on plain open ground. Each house has a wooden frame, an iron-sheet roof, mesh walls and a block dwarf wall. Birds are inside, with feeders and drinkers, and the floor is not crowded. Also show a feed store, a water point, a manure shed and a clean entry with a footbath.\nShow the timber frame only at the corners, the door, the eave and the ridge, with mesh panels between, and no row of evenly spaced posts or rafters.\nNo numbers, no measurements, labels are part names only. Any figure in this request is for you to read and must not be written in the picture.\nWrite each label exactly as quoted in the list below, spelled as quoted, once each, and no other text anywhere in the picture.\nDraw everything new; copy nothing from any picture, logo or reference.\nKienyeji type: 1 house with 800 birds. Labels for this type: \"banda la kuku wa kienyeji\", \"vyombo vya chakula\", \"vyombo vya maji\", \"kuku wa kienyeji\".\nLabels for the farm's places: \"stoo ya chakula\", \"kituo cha maji\", \"banda la samadi\", \"mlango safi wenye dawa ya miguu\".\nThe farm is in Machakos County, Kenya.",
++   "n": 1,
++   "size": "1536x1024",
++   "quality": "medium",
++   "complexity": "medium",
++   "output_format": "jpeg",
++   "output_compression": 40
++  },
++  "mix:en:s1": {
++   "model": "gpt-image-2.6-flare",
++   "prompt": "Make one photo-like, labelled 3D view of a whole small poultry farm, seen from above and to one side, standing on plain open ground. Each house has a wooden frame, an iron-sheet roof, mesh walls and a block dwarf wall. Birds are inside, with feeders and drinkers, and the floor is not crowded. Also show a feed store, a water point, a manure shed and a clean entry with a footbath.\nShow the timber frame only at the corners, the door, the eave and the ridge, with mesh panels between, and no row of evenly spaced posts or rafters.\nNo numbers, no measurements, labels are part names only. Any figure in this request is for you to read and must not be written in the picture.\nWrite each label exactly as quoted in the list below, spelled as quoted, once each, and no other text anywhere in the picture.\nDraw everything new; copy nothing from any picture, logo or reference.\nLayers type: 1 house with 1200 birds. Labels for this type: \"layer house\", \"feeders\", \"drinkers\", \"layer hens\".\nBroilers type: 1 house with 2000 birds. Labels for this type: \"broiler house\", \"feeders\", \"drinkers\", \"broiler chickens\".\nKienyeji type: 1 house with 800 birds. Labels for this type: \"kienyeji house\", \"feeders\", \"drinkers\", \"kienyeji chickens\".\nLabels for the farm's places: \"feed store\", \"water point\", \"manure shed\", \"clean entry with footbath\".\nThe farm is in Kisumu County, Kenya.",
++   "n": 1,
++   "size": "1536x1024",
++   "quality": "medium",
++   "complexity": "medium",
++   "output_format": "jpeg",
++   "output_compression": 40
++  },
++  "mix:sw:s1": {
++   "model": "gpt-image-2.6-flare",
++   "prompt": "Make one photo-like, labelled 3D view of a whole small poultry farm, seen from above and to one side, standing on plain open ground. Each house has a wooden frame, an iron-sheet roof, mesh walls and a block dwarf wall. Birds are inside, with feeders and drinkers, and the floor is not crowded. Also show a feed store, a water point, a manure shed and a clean entry with a footbath.\nShow the timber frame only at the corners, the door, the eave and the ridge, with mesh panels between, and no row of evenly spaced posts or rafters.\nNo numbers, no measurements, labels are part names only. Any figure in this request is for you to read and must not be written in the picture.\nWrite each label exactly as quoted in the list below, spelled as quoted, once each, and no other text anywhere in the picture.\nDraw everything new; copy nothing from any picture, logo or reference.\nLayers type: 1 house with 1200 birds. Labels for this type: \"banda la kuku wa mayai\", \"vyombo vya chakula\", \"vyombo vya maji\", \"kuku wa mayai\".\nBroilers type: 1 house with 2000 birds. Labels for this type: \"banda la kuku wa nyama\", \"vyombo vya chakula\", \"vyombo vya maji\", \"kuku wa nyama\".\nKienyeji type: 1 house with 800 birds. Labels for this type: \"banda la kuku wa kienyeji\", \"vyombo vya chakula\", \"vyombo vya maji\", \"kuku wa kienyeji\".\nLabels for the farm's places: \"stoo ya chakula\", \"kituo cha maji\", \"banda la samadi\", \"mlango safi wenye dawa ya miguu\".\nThe farm is in Kisumu County, Kenya.",
++   "n": 1,
++   "size": "1536x1024",
++   "quality": "medium",
++   "complexity": "medium",
++   "output_format": "jpeg",
++   "output_compression": 40
++  },
++  "large-flock:en:s1": {
++   "model": "gpt-image-2.6-flare",
++   "prompt": "Make one photo-like, labelled 3D view of a whole small poultry farm, seen from above and to one side, standing on plain open ground. Each house has a wooden frame, an iron-sheet roof, mesh walls and a block dwarf wall. Birds are inside, with feeders and drinkers, and the floor is not crowded. Also show a feed store, a water point, a manure shed and a clean entry with a footbath.\nShow the timber frame only at the corners, the door, the eave and the ridge, with mesh panels between, and no row of evenly spaced posts or rafters.\nNo numbers, no measurements, labels are part names only. Any figure in this request is for you to read and must not be written in the picture.\nWrite each label exactly as quoted in the list below, spelled as quoted, once each, and no other text anywhere in the picture.\nDraw everything new; copy nothing from any picture, logo or reference.\nLayers type: 2 houses with 4800 birds. Labels for this type: \"layer house\", \"feeders\", \"drinkers\", \"layer hens\".\nLabels for the farm's places: \"feed store\", \"water point\", \"manure shed\", \"clean entry with footbath\".\nThe farm is in Uasin Gishu County, Kenya.",
++   "n": 1,
++   "size": "1536x1024",
++   "quality": "medium",
++   "complexity": "medium",
++   "output_format": "jpeg",
++   "output_compression": 40
++  },
++  "large-flock:sw:s1": {
++   "model": "gpt-image-2.6-flare",
++   "prompt": "Make one photo-like, labelled 3D view of a whole small poultry farm, seen from above and to one side, standing on plain open ground. Each house has a wooden frame, an iron-sheet roof, mesh walls and a block dwarf wall. Birds are inside, with feeders and drinkers, and the floor is not crowded. Also show a feed store, a water point, a manure shed and a clean entry with a footbath.\nShow the timber frame only at the corners, the door, the eave and the ridge, with mesh panels between, and no row of evenly spaced posts or rafters.\nNo numbers, no measurements, labels are part names only. Any figure in this request is for you to read and must not be written in the picture.\nWrite each label exactly as quoted in the list below, spelled as quoted, once each, and no other text anywhere in the picture.\nDraw everything new; copy nothing from any picture, logo or reference.\nLayers type: 2 houses with 4800 birds. Labels for this type: \"banda la kuku wa mayai\", \"vyombo vya chakula\", \"vyombo vya maji\", \"kuku wa mayai\".\nLabels for the farm's places: \"stoo ya chakula\", \"kituo cha maji\", \"banda la samadi\", \"mlango safi wenye dawa ya miguu\".\nThe farm is in Uasin Gishu County, Kenya.",
++   "n": 1,
++   "size": "1536x1024",
++   "quality": "medium",
++   "complexity": "medium",
++   "output_format": "jpeg",
++   "output_compression": 40
++  },
++  "mix:en:s2:layers": {
++   "model": "gpt-image-2.6-flare",
++   "prompt": "Make one photo-like, labelled 3D cutaway view of one poultry house with part of the roof and one wall cut away. The house has a wooden frame, an iron-sheet roof, mesh walls and a block dwarf wall. Birds are inside, with feeders and drinkers, and the floor is not crowded.\nShow the timber frame only at the corners, the door, the eave and the ridge, with mesh panels between, and no row of evenly spaced posts or rafters.\nNo numbers, no measurements, labels are part names only. Any figure in this request is for you to read and must not be written in the picture.\nWrite each label exactly as quoted in the list below, spelled as quoted, once each, and no other text anywhere in the picture.\nDraw everything new; copy nothing from any picture, logo or reference.\nBird type: layers, 1200 birds. Labels for the layers house: \"layer house\", \"iron-sheet roof\", \"mesh wall\", \"block dwarf wall\", \"feeders\", \"drinkers\", \"layer hens\".\nThe farm is in Kisumu County, Kenya.",
++   "n": 1,
++   "size": "1536x1024",
++   "quality": "medium",
++   "complexity": "medium",
++   "output_format": "jpeg",
++   "output_compression": 40
++  },
++  "mix:sw:s2:layers": {
++   "model": "gpt-image-2.6-flare",
++   "prompt": "Make one photo-like, labelled 3D cutaway view of one poultry house with part of the roof and one wall cut away. The house has a wooden frame, an iron-sheet roof, mesh walls and a block dwarf wall. Birds are inside, with feeders and drinkers, and the floor is not crowded.\nShow the timber frame only at the corners, the door, the eave and the ridge, with mesh panels between, and no row of evenly spaced posts or rafters.\nNo numbers, no measurements, labels are part names only. Any figure in this request is for you to read and must not be written in the picture.\nWrite each label exactly as quoted in the list below, spelled as quoted, once each, and no other text anywhere in the picture.\nDraw everything new; copy nothing from any picture, logo or reference.\nBird type: layers, 1200 birds. Labels for the layers house: \"banda la kuku wa mayai\", \"paa la mabati\", \"ukuta wa wavu\", \"ukuta mfupi wa matofali\", \"vyombo vya chakula\", \"vyombo vya maji\", \"kuku wa mayai\".\nThe farm is in Kisumu County, Kenya.",
++   "n": 1,
++   "size": "1536x1024",
++   "quality": "medium",
++   "complexity": "medium",
++   "output_format": "jpeg",
++   "output_compression": 40
++  },
++  "mix:en:s2:broilers": {
++   "model": "gpt-image-2.6-flare",
++   "prompt": "Make one photo-like, labelled 3D cutaway view of one poultry house with part of the roof and one wall cut away. The house has a wooden frame, an iron-sheet roof, mesh walls and a block dwarf wall. Birds are inside, with feeders and drinkers, and the floor is not crowded.\nShow the timber frame only at the corners, the door, the eave and the ridge, with mesh panels between, and no row of evenly spaced posts or rafters.\nNo numbers, no measurements, labels are part names only. Any figure in this request is for you to read and must not be written in the picture.\nWrite each label exactly as quoted in the list below, spelled as quoted, once each, and no other text anywhere in the picture.\nDraw everything new; copy nothing from any picture, logo or reference.\nBird type: broilers, 2000 birds. Labels for the broilers house: \"broiler house\", \"iron-sheet roof\", \"mesh wall\", \"block dwarf wall\", \"feeders\", \"drinkers\", \"broiler chickens\".\nThe farm is in Kisumu County, Kenya.",
++   "n": 1,
++   "size": "1536x1024",
++   "quality": "medium",
++   "complexity": "medium",
++   "output_format": "jpeg",
++   "output_compression": 40
++  },
++  "mix:sw:s2:broilers": {
++   "model": "gpt-image-2.6-flare",
++   "prompt": "Make one photo-like, labelled 3D cutaway view of one poultry house with part of the roof and one wall cut away. The house has a wooden frame, an iron-sheet roof, mesh walls and a block dwarf wall. Birds are inside, with feeders and drinkers, and the floor is not crowded.\nShow the timber frame only at the corners, the door, the eave and the ridge, with mesh panels between, and no row of evenly spaced posts or rafters.\nNo numbers, no measurements, labels are part names only. Any figure in this request is for you to read and must not be written in the picture.\nWrite each label exactly as quoted in the list below, spelled as quoted, once each, and no other text anywhere in the picture.\nDraw everything new; copy nothing from any picture, logo or reference.\nBird type: broilers, 2000 birds. Labels for the broilers house: \"banda la kuku wa nyama\", \"paa la mabati\", \"ukuta wa wavu\", \"ukuta mfupi wa matofali\", \"vyombo vya chakula\", \"vyombo vya maji\", \"kuku wa nyama\".\nThe farm is in Kisumu County, Kenya.",
++   "n": 1,
++   "size": "1536x1024",
++   "quality": "medium",
++   "complexity": "medium",
++   "output_format": "jpeg",
++   "output_compression": 40
++  },
++  "mix:en:s2:kienyeji": {
++   "model": "gpt-image-2.6-flare",
++   "prompt": "Make one photo-like, labelled 3D cutaway view of one poultry house with part of the roof and one wall cut away. The house has a wooden frame, an iron-sheet roof, mesh walls and a block dwarf wall. Birds are inside, with feeders and drinkers, and the floor is not crowded.\nShow the timber frame only at the corners, the door, the eave and the ridge, with mesh panels between, and no row of evenly spaced posts or rafters.\nNo numbers, no measurements, labels are part names only. Any figure in this request is for you to read and must not be written in the picture.\nWrite each label exactly as quoted in the list below, spelled as quoted, once each, and no other text anywhere in the picture.\nDraw everything new; copy nothing from any picture, logo or reference.\nBird type: kienyeji, 800 birds. Labels for the kienyeji house: \"kienyeji house\", \"iron-sheet roof\", \"mesh wall\", \"block dwarf wall\", \"feeders\", \"drinkers\", \"kienyeji chickens\".\nThe farm is in Kisumu County, Kenya.",
++   "n": 1,
++   "size": "1536x1024",
++   "quality": "medium",
++   "complexity": "medium",
++   "output_format": "jpeg",
++   "output_compression": 40
++  },
++  "mix:sw:s2:kienyeji": {
++   "model": "gpt-image-2.6-flare",
++   "prompt": "Make one photo-like, labelled 3D cutaway view of one poultry house with part of the roof and one wall cut away. The house has a wooden frame, an iron-sheet roof, mesh walls and a block dwarf wall. Birds are inside, with feeders and drinkers, and the floor is not crowded.\nShow the timber frame only at the corners, the door, the eave and the ridge, with mesh panels between, and no row of evenly spaced posts or rafters.\nNo numbers, no measurements, labels are part names only. Any figure in this request is for you to read and must not be written in the picture.\nWrite each label exactly as quoted in the list below, spelled as quoted, once each, and no other text anywhere in the picture.\nDraw everything new; copy nothing from any picture, logo or reference.\nBird type: kienyeji, 800 birds. Labels for the kienyeji house: \"banda la kuku wa kienyeji\", \"paa la mabati\", \"ukuta wa wavu\", \"ukuta mfupi wa matofali\", \"vyombo vya chakula\", \"vyombo vya maji\", \"kuku wa kienyeji\".\nThe farm is in Kisumu County, Kenya.",
++   "n": 1,
++   "size": "1536x1024",
++   "quality": "medium",
++   "complexity": "medium",
++   "output_format": "jpeg",
++   "output_compression": 40
++  },
++  "mix:en:s3:layers": {
++   "model": "gpt-image-2.6-flare",
++   "prompt": "Make one photo-like, labelled 3D view from inside one poultry house, looking along the house. The house has a wooden frame, an iron-sheet roof, mesh walls and a block dwarf wall. Birds are on the floor with feeders and drinkers, and the floor is not crowded.\nShow the timber frame only at the corners, the door, the eave and the ridge, with mesh panels between, and no row of evenly spaced posts or rafters.\nNo numbers, no measurements, labels are part names only. Any figure in this request is for you to read and must not be written in the picture.\nWrite each label exactly as quoted in the list below, spelled as quoted, once each, and no other text anywhere in the picture.\nDraw everything new; copy nothing from any picture, logo or reference.\nBird type: layers, 1200 birds. Labels for the layers house: \"layer house\", \"iron-sheet roof\", \"mesh wall\", \"block dwarf wall\", \"feeders\", \"drinkers\", \"layer hens\".\nThe farm is in Kisumu County, Kenya.",
++   "n": 1,
++   "size": "1536x1024",
++   "quality": "medium",
++   "complexity": "medium",
++   "output_format": "jpeg",
++   "output_compression": 40
++  },
++  "mix:sw:s3:layers": {
++   "model": "gpt-image-2.6-flare",
++   "prompt": "Make one photo-like, labelled 3D view from inside one poultry house, looking along the house. The house has a wooden frame, an iron-sheet roof, mesh walls and a block dwarf wall. Birds are on the floor with feeders and drinkers, and the floor is not crowded.\nShow the timber frame only at the corners, the door, the eave and the ridge, with mesh panels between, and no row of evenly spaced posts or rafters.\nNo numbers, no measurements, labels are part names only. Any figure in this request is for you to read and must not be written in the picture.\nWrite each label exactly as quoted in the list below, spelled as quoted, once each, and no other text anywhere in the picture.\nDraw everything new; copy nothing from any picture, logo or reference.\nBird type: layers, 1200 birds. Labels for the layers house: \"banda la kuku wa mayai\", \"paa la mabati\", \"ukuta wa wavu\", \"ukuta mfupi wa matofali\", \"vyombo vya chakula\", \"vyombo vya maji\", \"kuku wa mayai\".\nThe farm is in Kisumu County, Kenya.",
++   "n": 1,
++   "size": "1536x1024",
++   "quality": "medium",
++   "complexity": "medium",
++   "output_format": "jpeg",
++   "output_compression": 40
++  },
++  "mix:en:s3:broilers": {
++   "model": "gpt-image-2.6-flare",
++   "prompt": "Make one photo-like, labelled 3D view from inside one poultry house, looking along the house. The house has a wooden frame, an iron-sheet roof, mesh walls and a block dwarf wall. Birds are on the floor with feeders and drinkers, and the floor is not crowded.\nShow the timber frame only at the corners, the door, the eave and the ridge, with mesh panels between, and no row of evenly spaced posts or rafters.\nNo numbers, no measurements, labels are part names only. Any figure in this request is for you to read and must not be written in the picture.\nWrite each label exactly as quoted in the list below, spelled as quoted, once each, and no other text anywhere in the picture.\nDraw everything new; copy nothing from any picture, logo or reference.\nBird type: broilers, 2000 birds. Labels for the broilers house: \"broiler house\", \"iron-sheet roof\", \"mesh wall\", \"block dwarf wall\", \"feeders\", \"drinkers\", \"broiler chickens\".\nThe farm is in Kisumu County, Kenya.",
++   "n": 1,
++   "size": "1536x1024",
++   "quality": "medium",
++   "complexity": "medium",
++   "output_format": "jpeg",
++   "output_compression": 40
++  },
++  "mix:sw:s3:broilers": {
++   "model": "gpt-image-2.6-flare",
++   "prompt": "Make one photo-like, labelled 3D view from inside one poultry house, looking along the house. The house has a wooden frame, an iron-sheet roof, mesh walls and a block dwarf wall. Birds are on the floor with feeders and drinkers, and the floor is not crowded.\nShow the timber frame only at the corners, the door, the eave and the ridge, with mesh panels between, and no row of evenly spaced posts or rafters.\nNo numbers, no measurements, labels are part names only. Any figure in this request is for you to read and must not be written in the picture.\nWrite each label exactly as quoted in the list below, spelled as quoted, once each, and no other text anywhere in the picture.\nDraw everything new; copy nothing from any picture, logo or reference.\nBird type: broilers, 2000 birds. Labels for the broilers house: \"banda la kuku wa nyama\", \"paa la mabati\", \"ukuta wa wavu\", \"ukuta mfupi wa matofali\", \"vyombo vya chakula\", \"vyombo vya maji\", \"kuku wa nyama\".\nThe farm is in Kisumu County, Kenya.",
++   "n": 1,
++   "size": "1536x1024",
++   "quality": "medium",
++   "complexity": "medium",
++   "output_format": "jpeg",
++   "output_compression": 40
++  },
++  "mix:en:s3:kienyeji": {
++   "model": "gpt-image-2.6-flare",
++   "prompt": "Make one photo-like, labelled 3D view from inside one poultry house, looking along the house. The house has a wooden frame, an iron-sheet roof, mesh walls and a block dwarf wall. Birds are on the floor with feeders and drinkers, and the floor is not crowded.\nShow the timber frame only at the corners, the door, the eave and the ridge, with mesh panels between, and no row of evenly spaced posts or rafters.\nNo numbers, no measurements, labels are part names only. Any figure in this request is for you to read and must not be written in the picture.\nWrite each label exactly as quoted in the list below, spelled as quoted, once each, and no other text anywhere in the picture.\nDraw everything new; copy nothing from any picture, logo or reference.\nBird type: kienyeji, 800 birds. Labels for the kienyeji house: \"kienyeji house\", \"iron-sheet roof\", \"mesh wall\", \"block dwarf wall\", \"feeders\", \"drinkers\", \"kienyeji chickens\".\nThe farm is in Kisumu County, Kenya.",
++   "n": 1,
++   "size": "1536x1024",
++   "quality": "medium",
++   "complexity": "medium",
++   "output_format": "jpeg",
++   "output_compression": 40
++  },
++  "mix:sw:s3:kienyeji": {
++   "model": "gpt-image-2.6-flare",
++   "prompt": "Make one photo-like, labelled 3D view from inside one poultry house, looking along the house. The house has a wooden frame, an iron-sheet roof, mesh walls and a block dwarf wall. Birds are on the floor with feeders and drinkers, and the floor is not crowded.\nShow the timber frame only at the corners, the door, the eave and the ridge, with mesh panels between, and no row of evenly spaced posts or rafters.\nNo numbers, no measurements, labels are part names only. Any figure in this request is for you to read and must not be written in the picture.\nWrite each label exactly as quoted in the list below, spelled as quoted, once each, and no other text anywhere in the picture.\nDraw everything new; copy nothing from any picture, logo or reference.\nBird type: kienyeji, 800 birds. Labels for the kienyeji house: \"banda la kuku wa kienyeji\", \"paa la mabati\", \"ukuta wa wavu\", \"ukuta mfupi wa matofali\", \"vyombo vya chakula\", \"vyombo vya maji\", \"kuku wa kienyeji\".\nThe farm is in Kisumu County, Kenya.",
++   "n": 1,
++   "size": "1536x1024",
++   "quality": "medium",
++   "complexity": "medium",
++   "output_format": "jpeg",
++   "output_compression": 40
++  }
++ }
++}
+diff --git a/tests/data_task050/recorded_sha256.json b/tests/data_task050/recorded_sha256.json
+new file mode 100644
+index 0000000..d800373
+--- /dev/null
++++ b/tests/data_task050/recorded_sha256.json
+@@ -0,0 +1,42 @@
++{
++ "source": "solaeg-art/claude30 evidence/I002-TASK-047/instructions.md (sha256 of each block, and of each sent form of the s1.type blocks)",
++ "source_file_sha256": "8e6f773727b2373c9adecdfb17cef106aaa5853a080ae78a6bb683715fb393d1",
++ "blocks": {
++  "s1.head": "5929732b3c1d632182ee39638ddb42f7fb776e26eed56eddcb36e9a580d0b42e",
++  "s2.head": "38f565c0d4c2f9e2224062278750faa73b27c0700119668a9e09cf7de7e2a8b0",
++  "s3.head": "bedb45e46076c84ae0a8c68d7948b24fdb58695f9dec24c0588a4f1610afed86",
++  "rule.frame": "7e38237ada5753f958627b7e81496ce8caf2a2323c3506115e6d4b953837320d",
++  "rule.numbers": "14a8cac4c69ad0b3a379c0b3585be9b37fb6c71b3f2a966fbe8266443e90a6e1",
++  "rule.labels": "53a716bb353ab01fd57c7e6ec26a1c1eceb0e6865e77cb65f4551db7f7f98665",
++  "rule.new": "6d45ff0e37afde233d952f799c558cbea2d8c21d0971131f43ea7a876b441c71",
++  "s1.places.en": "6246c74b4b91ee8749a0f517746c5cfb4e94eb3a4500da099a7ee052bbdf762d",
++  "s1.type.layers.en": "1df48e15c9e3d86c3415f6ec19ffeac867b64a43a9fda4c5abbf78783aff837e",
++  "s2s3.type.layers.en": "7de506cc6289f8501f23920595e48923c540fe78b022fab5572b774a8782a5f1",
++  "s1.type.broilers.en": "051993d44043e13ebc584d07290f97a18b52799e624ead3d4316e91e8c6e348d",
++  "s2s3.type.broilers.en": "0296e87197e20111edacc8953f5abf77b8c2072ba425c6ee695f1a0ff7fc7c6b",
++  "s1.type.kienyeji.en": "2fd55eba812cdbed2fc6e2e60e35721bbfc7b5ab6578f72b0c6b02947875018c",
++  "s2s3.type.kienyeji.en": "86b17c67d0b9f95a5e17fe3b28e37695bbe8d066669ffa630d9e7e5d60a209c9",
++  "s1.places.sw": "d93f6d20f528d19643628b8f6317768aa648cc8fa6dbc7f8c9b8c95a7295d3fd",
++  "s1.type.layers.sw": "afdba2ed4294d0438eb383b28dd0df13983236549b782b973a38672dcea83c4e",
++  "s2s3.type.layers.sw": "4bb31850604d9c2aa945ee037bf9aff0922827481de85e9db7ac8b2ed4b16de0",
++  "s1.type.broilers.sw": "403823840e40bb20e37940b54ac776098035c1393ae9d3268a055dbc714bac15",
++  "s2s3.type.broilers.sw": "07e581f38506dd8b1d911abf84835742d0fc945c1557baa2ccbf763c6af0be78",
++  "s1.type.kienyeji.sw": "d10087baed8e3cf307eed5c9a7070261db81a1192c23f490566b4ccb2b55e6b4",
++  "s2s3.type.kienyeji.sw": "ceb874682dfff2dbc9431c782ebc5770fce931f39b9f3b5632415140b0e150af",
++  "county": "571f4ac011a516796e217de0ad6559c19c34d41b9aceeff65347c74d26b1741f"
++ },
++ "sent_forms": {
++  "s1.type.layers.en.1": "6542f338f0dce26f792eb5c4fff55e6f1813aeb379d99923a1efda7eafb20a71",
++  "s1.type.layers.en.2": "9ac27bf7c16796352beba49387e4bc71f7fd7fd57a4d7b2382e06c92e7c7008c",
++  "s1.type.broilers.en.1": "75b59781a106f6ecdb56c2a093e8967f053743225b8e751d5bb2fd8898c95060",
++  "s1.type.broilers.en.2": "9af346d7601c11631d0c34010de9c83d9de9acda34f71507f0eb97297011ee83",
++  "s1.type.kienyeji.en.1": "9d6f2acde43475ca81f22366794bd4115d789d0aeb61bc81d4041b44d13e9688",
++  "s1.type.kienyeji.en.2": "fd7d5189017ce36f9140bc3fa620a82aa9e08b59b0d94cc355f23f2d26cb6368",
++  "s1.type.layers.sw.1": "0aafd2eece2647bbbf1cddd4dfa8733cbe3b9f26c9fb8b7608495aa1dc38cf7d",
++  "s1.type.layers.sw.2": "029df0f8c08075f201a46642115d64395f3a23b5f3d723d00d5e64c54cae1191",
++  "s1.type.broilers.sw.1": "3773aef5d9855206fcbd656acbbca809ab4f4d65a81dd68f1392993ec3fbdec0",
++  "s1.type.broilers.sw.2": "4875d72d5f3ade7e8a81e7b4f7891ef124912e961854c33fa3f1dbb9f6d6f0a3",
++  "s1.type.kienyeji.sw.1": "015468317c8fe2b85603b7a07a848a659ca777deb9e026f6704dafda50d85422",
++  "s1.type.kienyeji.sw.2": "e053acc1b977be85dd09b17dc119e437bb63499a8a318365099143f12a41bd19"
++ }
++}
+diff --git a/tests/test_planner_task050_client.py b/tests/test_planner_task050_client.py
+new file mode 100644
+index 0000000..8a366f5
+--- /dev/null
++++ b/tests/test_planner_task050_client.py
+@@ -0,0 +1,404 @@
++"""TASK-050 (I-002 SLICE-012): the picture connector and stand-in.
++
++AC4 against a local fake endpoint inside the test process: what is posted, `model` and
++`usage` passed back, the model-change alert, the answer classes, the lasting-refusal
++alert and the logs (VER-216); AC5 the stand-in, no key, and the one service (VER-205).
++Made-up answers, records and key; nothing leaves the process.
++"""
++import base64
++import http.client
++import json
++import logging
++import re
++import socket
++import threading
++import time
++from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
++from pathlib import Path
++
++import pytest
++
++from apps.core import clock
++from apps.core.models import Alert
++from apps.planner import picture_client as pc
++from apps.planner import picture_provider, picture_standin, picture_status
++from apps.planner import picture_request as pr
++
++pytestmark = pytest.mark.django_db(databases=["default", "audit", "planner"])
++
++MADE_UP_KEY = "made-up-not-a-real-key"
++ALLOWED_RECORD = {
++    "company": "Made-Up Picture Co",
++    "risk_017_acceptance": {"reference": "MADE-UP-ACCEPTANCE", "date": "2026-12-11"},
++    "lawyer_view": {"reference": "MADE-UP-VIEW", "date": "2026-12-20"},
++    "rule_months": 1,
++    "keeping_terms": {"reference": "", "date": ""},
++    "terms_accepted": {"reference": "", "date": ""},
++    "exception_check": {"reference": "", "date": "", "finding": ""},
++    "keeping_line_key": "",
++    "launch_time": "",
++    "first_sending_time": "",
++}
++PICTURE = b"\xff\xd8\xff made-up picture bytes"
++USAGE = {"input_tokens": 7, "output_tokens": 11, "input_tokens_details": {"image_tokens": 0}}
++VERSION = "gpt-image-2.6-flare"
++
++
++def good(model=VERSION, usage=USAGE):
++    reply = {"data": [{"b64_json": base64.b64encode(PICTURE).decode()}]}
++    if model is not None:
++        reply["model"] = model
++    if usage is not None:
++        reply["usage"] = usage
++    return 200, {}, reply
++
++
++def refused(status, code=None, kind=None, headers=None):
++    return status, headers or {}, {"error": {"code": code, "type": kind, "message": "made-up message text"}}
++
++
++class Fake:
++    """The local endpoint: scripted answers, every post recorded."""
++
++    def __init__(self):
++        self.posts = []
++        self.answer = good()
++        self.delay = 0
++        fake = self
++
++        class Handler(BaseHTTPRequestHandler):
++            def do_POST(self):
++                body = self.rfile.read(int(self.headers["Content-Length"]))
++                fake.posts.append((self.path, dict(self.headers), body))
++                if fake.answer is None:  # no answer: the connection is dropped
++                    self.close_connection = True
++                    return
++                time.sleep(fake.delay)
++                status, headers, reply = fake.answer
++                data = json.dumps(reply).encode()
++                self.send_response(status)
++                for name, value in headers.items():
++                    self.send_header(name, value)
++                self.send_header("Content-Length", str(len(data)))
++                self.end_headers()
++                self.wfile.write(data)
++
++            def log_message(self, *args):
++                pass
++
++        self.server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
++        threading.Thread(target=self.server.serve_forever, daemon=True).start()
++
++    def close(self):
++        self.server.shutdown()
++        self.server.server_close()
++
++
++@pytest.fixture
++def fake(settings, monkeypatch):
++    """The real connector, its connection replaced by one to the local fake."""
++    endpoint = Fake()
++    settings.ENVIRONMENT = "production"
++    settings.PLANNER_PICTURE_CREDENTIAL = MADE_UP_KEY
++    monkeypatch.setattr(picture_status, "load_record", lambda path=None: json.loads(json.dumps(ALLOWED_RECORD)))
++    monkeypatch.setattr(pc, "_connect", lambda: http.client.HTTPConnection(
++        "127.0.0.1", endpoint.server.server_port, timeout=10))
++    yield endpoint
++    endpoint.close()
++
++
++def request():
++    return pr.build({"layers": 300}, "Nakuru", "en")[0]
++
++
++def model_alerts():
++    return [a.message for a in Alert.objects.filter(kind=pc.ALERT_MODEL).order_by("at")]
++
++
++def lasting_alerts():
++    return Alert.objects.filter(kind=pc.ALERT_LASTING).count()
++
++
++# ------------------------------------------------------------------- AC4
++
++
++def test_ac4_what_is_posted(fake, settings):
++    result = pc.send(request())
++    assert (result.outcome, result.status, result.picture) == (pc.SUCCESS, 200, PICTURE)
++    path, headers, body = fake.posts[0]
++    assert path == "/v1/images/generations"
++    assert headers["Content-Type"] == "application/json"
++    assert headers["Authorization"] == f"Bearer {MADE_UP_KEY}"
++    posted = json.loads(body)
++    assert posted == {"model": VERSION, "prompt": request()["prompt"], "n": 1, "size": "1536x1024",
++                      "quality": "medium", "complexity": "medium", "output_format": "jpeg",
++                      "output_compression": 40}
++    settings.PLANNER_PICTURE_COMPLEXITY = "made-up-other"
++    settings.PLANNER_PICTURE_MODEL = "made-up-alias"
++    pc.send(request())
++    posted = json.loads(fake.posts[1][2])
++    assert (posted["complexity"], posted["model"]) == ("made-up-other", "made-up-alias")
++
++
++@pytest.mark.parametrize("model, usage", [
++    (VERSION, USAGE), ("made-up-model-9", {"anything": [1, {"x": None}]}), (None, None)])
++def test_ac4_model_and_usage_come_back_as_received(fake, model, usage):
++    fake.answer = good(model, usage)
++    result = pc.send(request())
++    assert (result.model, result.usage) == (model, usage)
++
++
++def test_ac4_the_model_change_alert(fake):
++    pc.send(request())
++    assert model_alerts() == []
++    fake.answer = good("made-up-2027")
++    clock.advance(minutes=1)
++    assert pc.send(request()).picture == PICTURE  # pictures go on
++    assert model_alerts() == [f"Picture model version changed: {VERSION} to made-up-2027."]
++    clock.advance(hours=7)
++    assert pc.send(request()).outcome == pc.SUCCESS
++    assert len(model_alerts()) == 1
++    fake.answer = good(None)
++    clock.advance(minutes=1)
++    pc.send(request())
++    assert model_alerts()[-1] == "Picture model version changed: made-up-2027 to none."
++    clock.advance(minutes=1)
++    pc.send(request())
++    assert len(model_alerts()) == 2
++
++
++def test_ac4_a_first_answer_with_no_model_alerts(fake):
++    fake.answer = good(None)
++    pc.send(request())
++    assert model_alerts() == [f"Picture model version changed: {VERSION} to none."]
++
++
++LASTING = [
++    refused(401, "invalid_api_key"), refused(403), refused(429, "rate_limit_exceeded"),
++    refused(429, "insufficient_quota", headers={"Retry-After": "5"}),
++    refused(429, "billing_hard_limit_reached", headers={"Retry-After": "5"}),
++    refused(429, "usage_limit_reached", headers={"Retry-After": "5"}),
++    refused(400, "billing_not_active"), refused(400, "made_up_code"), refused(404), refused(418),
++    refused(302, headers={"Location": "http://example.invalid/"}),
++]
++NO_PICTURE = [
++    (200, {}, {"data": [], "model": VERSION, "usage": USAGE}),
++    (200, {}, {"data": [{"b64_json": "not base64!"}], "model": VERSION, "usage": USAGE}),
++    (200, {}, {"data": [{"b64_json": ""}], "model": VERSION, "usage": USAGE}),
++]
++SHORT = [refused(429, "rate_limit_exceeded", headers={"Retry-After": "2"}), refused(500), refused(502),
++         refused(503), refused(504), None]
++CONTENT = [refused(400, "moderation_blocked"), refused(400, "content_policy_violation"),
++           # a money word elsewhere in the error does not change a content refusal
++           refused(400, "moderation_blocked", "usage_policy_error"),
++           refused(400, "content_policy_violation", "billing_quota_spend")]
++
++
++@pytest.mark.parametrize("answer", LASTING)
++def test_ac4_lasting_answers_alert_once(fake, answer):
++    fake.answer = answer
++    assert pc.send(request()).outcome == pc.LASTING
++    assert pc.send(request()).outcome == pc.LASTING
++    assert lasting_alerts() == 1
++    assert len(fake.posts) == 2  # no retry, no redirect followed
++    clock.advance(hours=7)
++    pc.send(request())
++    assert lasting_alerts() == 2
++
++
++@pytest.mark.parametrize("answer", SHORT)
++def test_ac4_short_answers(fake, answer):
++    fake.answer = answer
++    result = pc.send(request())
++    assert (result.outcome, result.picture) == (pc.SHORT, None)
++    assert len(fake.posts) == 1
++    assert lasting_alerts() == 0 and model_alerts() == []
++
++
++def test_ac4_an_answer_after_the_call_limit_is_short(fake, monkeypatch):
++    monkeypatch.setattr(pc, "CALL_LIMIT_SECONDS", 0.2)
++    fake.delay = 1
++    result = pc.send(request())
++    assert (result.outcome, result.status) == (pc.SHORT, None)
++
++
++@pytest.mark.parametrize("answer", CONTENT)
++def test_ac4_a_content_refusal_is_its_own_reason(fake, answer):
++    fake.answer = answer
++    assert pc.send(request()).outcome == pc.CONTENT
++    assert lasting_alerts() == 0 and model_alerts() == []
++
++
++def test_ac4_logs_and_alerts_hold_only_class_status_and_code(fake, caplog):
++    caplog.set_level(logging.DEBUG)
++    for answer in (refused(401, "invalid_api_key"), refused(400, "moderation_blocked"),
++                   refused(503, "made up text with spaces"), None):
++        fake.answer = answer
++        pc.send(request())
++    lines = [r.getMessage() for r in caplog.records if r.name == pc.__name__]
++    assert lines == [
++        "picture call: class=lasting status=401 code=invalid_api_key",
++        "picture call: class=content_refusal status=400 code=moderation_blocked",
++        "picture call: class=short status=503 code=",
++        "picture call: class=short status=None code=",
++    ]
++    everything = " ".join(r.getMessage() + (r.exc_text or "") for r in caplog.records)
++    everything += " ".join(a.message for a in Alert.objects.all())
++    for never in ("Nakuru", "photo-like", "made-up message text", "made up text", MADE_UP_KEY):
++        assert never not in everything, never
++
++
++@pytest.mark.parametrize("answer", NO_PICTURE)
++def test_ac4_a_200_with_no_picture_is_its_own_class_with_no_alert(fake, answer):
++    fake.answer = answer
++    result = pc.send(request())
++    assert (result.outcome, result.picture) == (pc.NO_PICTURE, None)
++    assert (result.model, result.usage) == (VERSION, USAGE)
++    assert len(fake.posts) == 1
++    assert Alert.objects.count() == 0
++
++
++@pytest.fixture
++def broken_alerts(monkeypatch):
++    calls = []
++
++    def raising(*args, **kwargs):
++        calls.append(args)
++        raise OSError("made-up mail failure")
++
++    monkeypatch.setattr(pc.alerts, "send", raising)
++    return calls
++
++
++def test_ac4_an_alert_that_raises_never_loses_the_answer(fake, broken_alerts, caplog):
++    fake.answer = good("made-up-2027")
++    result = pc.send(request())
++    assert (result.outcome, result.picture, result.model, result.usage) == (
++        pc.SUCCESS, PICTURE, "made-up-2027", USAGE)
++    fake.answer = refused(401, "invalid_api_key")
++    assert pc.send(request()).outcome == pc.LASTING
++    assert len(broken_alerts) == 2
++    assert [r.getMessage() for r in caplog.records if r.name == pc.__name__ and r.exc_info] == [
++        "picture call: class=success status=200 code= alert not raised",
++        "picture call: class=lasting status=401 code=invalid_api_key alert not raised"]
++    # nothing was recorded, so the next answer raises the model alert again
++    fake.answer = good("made-up-2027")
++    pc.send(request())
++    assert len(broken_alerts) == 3
++
++
++def test_ac4_every_change_is_recorded_also_back_to_an_earlier_value(fake):
++    """No `dedupe_hours` on the model alert, on purpose: with it, the third
++    change below would be dropped."""
++    for model in ("made-up-b", VERSION, "made-up-b"):
++        fake.answer = good(model)
++        clock.advance(minutes=1)
++        pc.send(request())
++    assert model_alerts() == [
++        f"Picture model version changed: {VERSION} to made-up-b.",
++        f"Picture model version changed: made-up-b to {VERSION}.",
++        f"Picture model version changed: {VERSION} to made-up-b."]
++
++
++def test_ac4_the_alert_is_sent_outside_the_lock_and_only_once(monkeypatch):
++    seen = []
++
++    def send(kind, message, **kwargs):
++        seen.append((message, pc._MODEL_LOCK.locked()))
++        if len(seen) == 1:
++            pc._check_model("made-up-c")  # a second answer while the first is being sent
++
++    monkeypatch.setattr(pc.alerts, "send", send)
++    pc._check_model("made-up-c")
++    assert seen == [(f"Picture model version changed: {VERSION} to made-up-c.", False)]
++    assert pc._sending is None
++
++
++# ------------------------------------------------------------------- AC5
++
++
++@pytest.fixture
++def no_network(monkeypatch):
++    attempts = []
++
++    def blocked(*args, **kwargs):
++        attempts.append(args)
++        raise OSError("blocked in the test")
++
++    monkeypatch.setattr(socket.socket, "connect", blocked)
++    monkeypatch.setattr(socket.socket, "connect_ex", blocked)
++    monkeypatch.setattr(socket, "create_connection", blocked)
++    monkeypatch.setattr(socket, "getaddrinfo", blocked)
++    return attempts
++
++
++@pytest.fixture
++def fresh_standin():
++    picture_standin.reset()
++    yield
++    picture_standin.reset()
++
++
++def test_ac5_the_stand_in_answers_on_test_settings(no_network, fresh_standin, settings):
++    settings.PLANNER_PICTURE_CREDENTIAL = MADE_UP_KEY  # even with a key set by mistake
++    for one in pr.build({"layers": 300}, "Nakuru", "en"):
++        result = pc.send(one)
++        assert (result.outcome, result.picture) == (pc.SUCCESS, picture_standin.PICTURE)
++        assert (result.model, result.usage) == (VERSION, picture_standin.USAGE)
++    assert picture_standin.PICTURE.startswith(b"\xff\xd8\xff") and len(picture_standin.PICTURE) < 300_000
++    assert len(picture_standin.requests()) == 3
++    assert no_network == [] and model_alerts() == []
++
++
++def test_ac5_the_stand_in_model_and_usage_can_be_set_or_left_out(fresh_standin):
++    picture_standin.configure(model="made-up-next", usage={"output_tokens": 9})
++    result = pc.send(request())
++    assert (result.model, result.usage) == ("made-up-next", {"output_tokens": 9})
++    assert model_alerts() == [f"Picture model version changed: {VERSION} to made-up-next."]
++    picture_standin.configure(model=None, usage=None)
++    result = pc.send(request())
++    assert (result.model, result.usage) == (None, None)
++
++
++def test_ac5_only_the_test_runner_can_change_the_stand_in(settings):
++    settings.ENVIRONMENT = "production"
++    with pytest.raises(picture_provider.SeamRefused):
++        picture_standin.configure(model="made-up")
++    with pytest.raises(picture_provider.SeamRefused):
++        picture_standin.reset()
++
++
++def test_ac5_production_with_no_key_makes_no_request(no_network, fresh_standin, settings, monkeypatch):
++    settings.ENVIRONMENT = "production"
++    settings.PLANNER_PICTURE_CREDENTIAL = ""
++    made = []
++    monkeypatch.setattr(pc, "_connect", lambda: made.append(1))
++    assert picture_status.gate() == picture_status.NO_KEY
++    assert pc.send(request()).outcome == pc.NOT_SENT
++    assert made == [] and no_network == [] and picture_standin.requests() == []
++
++
++def test_ac5_production_with_a_key_but_no_allowing_record_makes_no_request(no_network, settings, monkeypatch):
++    settings.ENVIRONMENT = "production"
++    settings.PLANNER_PICTURE_CREDENTIAL = MADE_UP_KEY
++    empty = {"reference": "", "date": ""}
++    monkeypatch.setattr(picture_status, "load_record", lambda path=None: {
++        **ALLOWED_RECORD, "risk_017_acceptance": empty, "lawyer_view": empty})
++    assert pc.send(request()).outcome == pc.NOT_SENT
++    assert no_network == []
++
++
++def test_ac5_the_only_picture_service_is_openais_images_endpoint():
++    assert pc.ENDPOINT == "https://api.openai.com/v1/images/generations"
++    assert pc.CALL_LIMIT_SECONDS == 150
++    connection = pc._connect()  # building it opens nothing
++    assert isinstance(connection, http.client.HTTPSConnection)
++    assert (connection.host, connection.port, connection.sock) == ("api.openai.com", 443, None)
++    planner = Path(pc.__file__).parent
++    urls = set()
++    for path in planner.glob("picture_*.py"):
++        urls |= set(re.findall(r"https?://[^\s\"']+", path.read_text(encoding="utf-8")))
++    assert urls == {"https://{HOST}{PATH}"}
++    source = Path(pc.__file__).read_text(encoding="utf-8")
++    assert "os.environ" not in source and "getenv" not in source
++    assert re.findall(r"settings\.[A-Z_]+", source) == ["settings.PLANNER_PICTURE_CREDENTIAL"]  # the key alone
+diff --git a/tests/test_planner_task050_request.py b/tests/test_planner_task050_request.py
+new file mode 100644
+index 0000000..59d7572
+--- /dev/null
++++ b/tests/test_planner_task050_request.py
+@@ -0,0 +1,262 @@
++"""TASK-050 (I-002 SLICE-012): the picture request holds only the allowed fields.
++
++AC1 the recorded requests hold only ADR-022 (2)'s fields and the fixed instructions
++(VER-036); AC2 plans that differ only in other answers send byte-identical requests
++(VER-216 (5)); AC3 the fixed instructions and part names are TASK-047's recorded ones
++byte for byte (S15). The recorded sha256 values and request bodies are copies kept in
++tests/data_task050/, each naming its source. Made-up plans, the stand-in only.
++"""
++import hashlib
++import json
++import re
++from pathlib import Path
++from types import SimpleNamespace
++
++import pytest
++
++from apps.core import clock
++from apps.planner import fields, picture_client, picture_standin, step1, step2, validate, wording
++from apps.planner import picture_request as pr
++
++pytestmark = pytest.mark.django_db(databases=["default", "audit", "planner"])
++
++DATA = Path(__file__).resolve().parent / "data_task050"
++SHA = json.loads((DATA / "recorded_sha256.json").read_text(encoding="utf-8"))
++RECORDED = json.loads((DATA / "recorded_requests.json").read_text(encoding="utf-8"))["requests"]
++TYPES = ("layers", "broilers", "kienyeji")
++LANGS = ("en", "sw")
++
++# TASK-047's made-up fixtures: county and (type, houses, birds) as sent.
++FIXTURES = {
++    "layers-only": ("Nakuru", [("layers", 1, 1200)]),
++    "broilers-only": ("Kiambu", [("broilers", 1, 2000)]),
++    "kienyeji-only": ("Machakos", [("kienyeji", 1, 800)]),
++    "mix": ("Kisumu", [("layers", 1, 1200), ("broilers", 1, 2000), ("kienyeji", 1, 800)]),
++    "large-flock": ("Uasin Gishu", [("layers", 2, 4800)]),
++}
++
++ANSWERS = {"unit": "metres", "length": "200", "width": "150", "budget": "99000000",
++           "county": "Nakuru", "water_source": "borehole", "power": "mains",
++           "flock_start": "day_old_chicks", "warmth": "warm", "ground": "flat_dry",
++           "experience": "first_time"}
++OTHER = {"length": "310", "width": "270", "budget": "73910000", "water_source": "none",
++         "power": "none", "flock_start": "ready_to_lay", "warmth": "cool_highland",
++         "ground": "sloping", "experience": "kept_layers"}
++PIPED = {"water_source": "piped"}
++MIXES = [{"layers": 300}, {"broilers": 500}, {"kienyeji": 200},
++         {"layers": 300, "broilers": 500, "kienyeji": 200}]
++
++
++@pytest.fixture(autouse=True)
++def fresh_standin():
++    picture_standin.reset()
++    yield
++    picture_standin.reset()
++
++
++def sha(text):
++    return hashlib.sha256(text.encode("utf-8")).hexdigest()
++
++
++def answered(birds, **changes):
++    """(posted values, read answers) of one made-up form."""
++    values = {**ANSWERS, **changes}
++    start = values.pop("flock_start")
++    for kind, n in birds.items():
++        values[fields.type_flag(kind)] = "on"
++        values[kind] = str(n)
++        if kind in fields.START_TYPES:
++            values[fields.start_name(kind)] = start
++    answers, failing = validate.read(values, *step1.bird_range(step1.TableSet()))
++    assert not failing, failing
++    return values, answers
++
++
++def plan_of(birds, *, as_asked=True, **changes):
++    """A made-up stored step 1 plan; unless told otherwise, laid out for the
++    birds asked."""
++    values, answers = answered(birds, **changes)
++    outputs = step1.build(answers, today=clock.today_eat())
++    assert not as_asked or outputs["birds"] == birds, outputs["birds"]
++    return SimpleNamespace(inputs=step1.allowed_inputs(values, answers), outputs=outputs)
++
++
++def sent(plan, lang):
++    """The bodies the stand-in records for one plan."""
++    picture_standin.reset()
++    for request in pr.for_plan(plan, lang):
++        assert picture_client.send(request).outcome == picture_client.SUCCESS
++    return picture_standin.requests()
++
++
++# ------------------------------------------------------------------- AC1
++
++
++@pytest.mark.parametrize("lang", LANGS)
++@pytest.mark.parametrize("birds", MIXES + [{"layers": 4800}, {"layers": 300, "kienyeji": 200}])
++def test_ac1_a_request_holds_only_the_fixed_fields_and_instructions(birds, lang):
++    plan = plan_of(birds, county="Kisumu")
++    requests = sent(plan, lang)
++    assert len(requests) == 3
++    fixed = set(pr.HEADS.values()) | set(pr.RULES) | {pr.places_line(lang), "The farm is in Kisumu County, Kenya."}
++    for body in requests:
++        assert set(body) == set(pr.REQUEST_FIELDS)
++        assert {k: v for k, v in body.items() if k != "prompt"} == {
++            "model": "gpt-image-2.6-flare", "n": 1, "size": "1536x1024", "quality": "medium",
++            "complexity": "medium", "output_format": "jpeg", "output_compression": 40}
++        # every line is a fixed instruction, or a type's line with only its houses and birds
++        for line in body["prompt"].split("\n"):
++            if line in fixed:
++                continue
++            allowed = []
++            for kind, n in birds.items():
++                houses = pr.houses_for(kind, n, step1.TableSet())
++                allowed.append(pr.farm_type_line(kind, houses, n, lang))
++                allowed.append(f"Bird type: {kind}, {n} birds. " + pr.house_type_block(kind, lang))
++            assert line in allowed, line
++
++
++def test_ac1_the_fr024_example_sends_nakuru_and_nothing_else_of_the_plan():
++    # KES 150,000 cuts the plan: the request holds the birds laid out for, not those asked
++    plan = plan_of({"layers": 4321}, as_asked=False, budget="150000")
++    laid_out = plan.outputs["birds"]["layers"]
++    assert laid_out < 4321
++    for lang in LANGS:
++        requests = sent(plan, lang)
++        text = json.dumps(requests)
++        assert "Nakuru" in text and f"with {laid_out} birds" in text
++        for never in ("150000", "150,000", "4321", "borehole", "first_time", "first time", "mains",
++                      "warm", "flat_dry", "day_old", "day-old", "KES", '"user"', "safety_identifier",
++                      "http", "@"):
++            assert never not in text, never
++
++
++def test_ac1_a_step_2_plan_sends_the_same_requests_as_its_step_1_plan():
++    values, answers = answered({"layers": 300, "broilers": 500})
++    first = step1.build(answers, today=clock.today_eat())
++    second = step2.build(step1.allowed_inputs(values, answers), today=clock.today_eat())
++    assert "base" in second
++    for lang in LANGS:
++        assert (pr.for_plan(SimpleNamespace(outputs=second), lang)
++                == pr.for_plan(SimpleNamespace(outputs=first), lang))
++
++
++@pytest.mark.parametrize("birds, county, lang", [
++    ({"layers": 300}, "Nakuru, plot 7", "en"),
++    ({"layers": 300}, "Nakuru", "fr"),
++    ({"layers": "300"}, "Nakuru", "en"),
++    ({"ducks": 300}, "Nakuru", "en"),
++    ({"layers": 0}, "Nakuru", "en"),
++])
++def test_ac1_the_builder_refuses_anything_outside_the_fixed_lists(birds, county, lang):
++    with pytest.raises(ValueError):
++        pr.build(birds, county, lang)
++
++
++def test_ac1_the_connector_refuses_a_request_with_another_field():
++    request = pr.build({"layers": 300}, "Nakuru", "en")[0]
++    with pytest.raises(ValueError):
++        picture_client.send({**request, "user": "made-up"})
++    assert picture_standin.requests() == []
++
++
++# ------------------------------------------------------------------- AC2
++
++
++@pytest.mark.parametrize("lang", LANGS)
++@pytest.mark.parametrize("birds", MIXES + [{"layers": 330}])
++def test_ac2_plans_that_differ_only_in_other_answers_send_the_same_bytes(birds, lang):
++    plain = sent(plan_of(birds), lang)
++    for changes in (OTHER, PIPED, {"water_source": "none"}, {"flock_start": "not_sure"}):
++        other = sent(plan_of(birds, **changes), lang)
++        assert json.dumps(other).encode() == json.dumps(plain).encode(), changes
++
++
++def test_ac2_the_house_count_is_the_day_old_one_whatever_the_flock_start():
++    # with the made-up tables, 330 layers: 1 house ready to lay, 2 as day-old chicks
++    plan = plan_of({"layers": 330}, flock_start="ready_to_lay")
++    assert len(plan.outputs["birds"]) == 1
++    assert "Layers type: 2 houses with 330 birds." in pr.for_plan(plan, "en")[0]["prompt"]
++
++
++@pytest.mark.parametrize("lang", LANGS)
++@pytest.mark.parametrize("birds", MIXES)
++def test_ac2_no_part_follows_from_an_answer_and_each_type_names_its_equipment(birds, lang):
++    requests = pr.build(birds, "Nakuru", lang)
++    text = " ".join(r["prompt"] for r in requests).lower()
++    for never in ("tank", "tanki", "lamp", "taa", "light", "solar", "battery", "power",
++                  "brooder", "heater", "warm", "joto"):
++        assert not re.search(rf"\b{never}\b", text), never
++    for kind in birds:
++        line = next(x for x in requests[0]["prompt"].split("\n") if x.startswith(kind.capitalize()))
++        for part in ("feeders", "drinkers", kind):
++            assert f'"{wording.text("picture.part." + part, lang)}"' in line, (kind, part)
++
++
++def test_ac2_the_three_subjects():
++    one = [r["prompt"] for r in pr.build({"broilers": 500}, "Nakuru", "en")]
++    assert [p.split("\n")[0] for p in one] == [pr.HEADS["s1"], pr.HEADS["s2"], pr.HEADS["s3"]]
++    three = [r["prompt"] for r in pr.build({"kienyeji": 200, "layers": 300, "broilers": 500}, "Nakuru", "en")]
++    assert [p.split("\n")[0] for p in three] == [pr.HEADS["s1"], pr.HEADS["s2"], pr.HEADS["s2"]]
++    assert "Bird type: layers, 300 birds." in three[1] and "Bird type: broilers, 500 birds." in three[2]
++    two = [r["prompt"] for r in pr.build({"broilers": 500, "kienyeji": 200}, "Nakuru", "en")]
++    assert "Bird type: broilers" in two[1] and "Bird type: kienyeji" in two[2]
++
++
++# ------------------------------------------------------------------- AC3
++
++
++def built_blocks():
++    """Every fixed text the builder uses, named as instructions.md names it."""
++    blocks = {"s1.head": pr.HEADS["s1"], "s2.head": pr.HEADS["s2"], "s3.head": pr.HEADS["s3"],
++              "county": pr.COUNTY}
++    blocks.update(zip(("rule.frame", "rule.numbers", "rule.labels", "rule.new"), pr.RULES))
++    for lang in LANGS:
++        blocks[f"s1.places.{lang}"] = pr.places_line(lang)
++        for kind in TYPES:
++            blocks[f"s1.type.{kind}.{lang}"] = pr.FARM_TYPE.format(
++                title=kind.capitalize(), houses="{houses} houses", birds="{birds}",
++                labels=pr.labels(pr.farm_parts(kind), lang))
++            blocks[f"s2s3.type.{kind}.{lang}"] = pr.house_type_block(kind, lang)
++    return blocks
++
++
++def test_ac3_every_fixed_text_has_the_recorded_sha256():
++    built = built_blocks()
++    assert set(built) == set(SHA["blocks"]) and len(built) == 22
++    assert {k: sha(v) for k, v in built.items()} == SHA["blocks"]
++
++
++def test_ac3_every_sent_form_has_the_recorded_sha256():
++    built = {f"s1.type.{kind}.{lang}.{houses}": sha(pr.farm_type_line(kind, houses, "<birds>", lang))
++             for lang in LANGS for kind in TYPES for houses in (1, 2)}
++    assert built == SHA["sent_forms"]
++
++
++@pytest.mark.parametrize("key", sorted(RECORDED))
++def test_ac3_every_recorded_request_is_built_byte_for_byte(key):
++    fixture, lang, subject, *kind = key.split(":")
++    county, types = FIXTURES[fixture]
++    if subject == "s1":
++        body = pr._request(pr.farm_prompt(types, county, lang))
++    else:
++        birds = next(n for k, _, n in types if k == kind[0])
++        body = pr._request(pr.house_prompt(subject, kind[0], birds, county, lang))
++    assert json.dumps(body).encode() == json.dumps(RECORDED[key]).encode()
++
++
++@pytest.mark.parametrize("lang", LANGS)
++def test_ac3_the_elements_are_in_every_type_and_subject(lang):
++    mixes = [{kind: 500} for kind in TYPES] + [dict.fromkeys(TYPES, 500)]
++    for birds in mixes:
++        for request in pr.build(birds, "Nakuru", lang):
++            prompt = request["prompt"]
++            for element in (
++                    "No numbers, no measurements, labels are part names only",
++                    "timber frame only at the corners, the door, the eave and the ridge",
++                    "no row of evenly spaced posts or rafters", "photo-like", "wooden frame",
++                    "iron-sheet roof", "mesh walls", "block dwarf wall", "feeders", "drinkers",
++                    "the floor is not crowded", "Write each label exactly as quoted", "no other text",
++                    "copy nothing from any picture, logo or reference"):
++                assert element in prompt, element
++            assert "Birds are" in prompt

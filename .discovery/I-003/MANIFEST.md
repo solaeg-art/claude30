@@ -10,12 +10,12 @@
 Initiative: I-003
 Title: Rental home app with checked video tours (Kenya first, Qatar later)
 Created: 2026-12-18T08:27:53Z
-Status: requirements-rework
-Current-owner: business-analyst
+Status: requirements-review
+Current-owner: independent-challenger
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: gate 2 reopened by komy: Owner answers Q-092, Q-093, Q-097 add hold rows (outage time shift, reversed payment, tour removed, agent or caretaker removal, offline check-in limit) not in requirements v008; invalidated: requirements/v008 → next: business-analyst
+Latest-handoff: Owner-approved amendment (Q-099) adding Q-092, Q-093, Q-095..Q-098 rules, requirements v010 frozen sha256:c0947400dd7a74e975d15e0f7f5343404b7705d47d509bccd0ba6460ed734608 → next: independent-challenger
 
 ## Profile
 Profile: sensitive
@@ -68,6 +68,8 @@ Current-handoff: none
 | requirements/v006 | requirements | v006 | sha256:70480553ae0c08fe1a9cb61df528f8af2c9c45bb12b3226fdcf65d50d4c5dff0 | withdrawn |
 | requirements/v007 | requirements | v007 | sha256:0dd0efab295f31731968571ac62425b21056ae106ab71899abd320edf726f7f9 | withdrawn |
 | requirements/v008 | requirements | v008 | sha256:cecdf368f2512a59c90fccc81b0f3a488960f946b382772482a122eaa8046a78 | invalidated |
+| requirements/v009 | requirements | v009 | sha256:3f67d90319978c9588fe5d700141e238fa6cf2a7b6c07aa118fdb15dccc55341 | withdrawn |
+| requirements/v010 | requirements | v010 | sha256:c0947400dd7a74e975d15e0f7f5343404b7705d47d509bccd0ba6460ed734608 | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -232,3 +234,4 @@ Coverage: requirements v008 sha256:cecdf368f2512a59c90fccc81b0f3a488960f946b3827
 | 2026-12-23T01:18:54Z | options-rework | options-review | human:komy (architect) | DEC-007 proposed as identical replacement of DEC-002, DEC-002 superseded |
 | 2026-12-23T01:19:05Z | options-review | designing | system-designer | All gate-3 decisions decided: DEC-001, DEC-003, DEC-004, DEC-005, DEC-006, DEC-007 (DEC-002 superseded) |
 | 2026-12-23T02:20:32Z | designing | requirements-rework | business-analyst | gate 2 reopened by komy: Owner answers Q-092, Q-093, Q-097 add hold rows (outage time shift, reversed payment, tour removed, agent or caretaker removal, offline check-in limit) not in requirements v008; invalidated: requirements/v008 |
+| 2026-12-23T02:32:06Z | requirements-rework | requirements-review | independent-challenger | Owner-approved amendment (Q-099) adding Q-092, Q-093, Q-095..Q-098 rules, requirements v010 frozen sha256:c0947400dd7a74e975d15e0f7f5343404b7705d47d509bccd0ba6460ed734608 |

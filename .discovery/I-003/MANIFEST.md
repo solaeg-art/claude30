@@ -10,12 +10,12 @@
 Initiative: I-003
 Title: Rental home app with checked video tours (Kenya first, Qatar later)
 Created: 2026-12-18T08:27:53Z
-Status: requirements-approval
-Current-owner: human:komy (product-owner)
+Status: requirements-approved
+Current-owner: system-designer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: requirements-006 PASS on v008 sha256:cecdf368f2512a59c90fccc81b0f3a488960f946b382772482a122eaa8046a78, F-032..F-039 closed, F-040 F-041 low non-blocking → next: human:komy (product-owner)
+Latest-handoff: requirements v008 approved by komy (product-owner) against sha256:cecdf368f2512a59c90fccc81b0f3a488960f946b382772482a122eaa8046a78 → next: system-designer
 
 ## Profile
 Profile: sensitive
@@ -53,7 +53,7 @@ Agent-toolkit-commit: 2db06e7f2ed25721f86de3aa95561f166d9c67c8
 | --- | --- | --- | --- |
 
 ## Baselines
-Current-requirements: none
+Current-requirements: v008
 Current-design: none
 Current-delivery: none
 Current-handoff: none
@@ -67,11 +67,12 @@ Current-handoff: none
 | requirements/v005 | requirements | v005 | sha256:337c0557110cb1b4b6d7a9c505929176527b6a207ad04fa418f3c9c997d4ff6a | withdrawn |
 | requirements/v006 | requirements | v006 | sha256:70480553ae0c08fe1a9cb61df528f8af2c9c45bb12b3226fdcf65d50d4c5dff0 | withdrawn |
 | requirements/v007 | requirements | v007 | sha256:0dd0efab295f31731968571ac62425b21056ae106ab71899abd320edf726f7f9 | withdrawn |
-| requirements/v008 | requirements | v008 | sha256:cecdf368f2512a59c90fccc81b0f3a488960f946b382772482a122eaa8046a78 | candidate |
+| requirements/v008 | requirements | v008 | sha256:cecdf368f2512a59c90fccc81b0f3a488960f946b382772482a122eaa8046a78 | approved |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| requirements/v008 | sha256:cecdf368f2512a59c90fccc81b0f3a488960f946b382772482a122eaa8046a78 | komy | product-owner | 2026-12-23T00:35:24Z | Approve version 8 | user-turn:2026-12-23/Approve version 8 | product-owner: approves requirements v008 as the baseline for design (85 requirements, money and strike outcomes per situation, timing detail moved to design under CON-007), accepts that later changes need re-approval, that two design timing corners that may affect money or strikes return to komy before design approval, and that Kenyan legal points, Qatar rules, 5% camera measurement and landlord supply remain open risks |
 
 ## Questions
 | ID | Class | Gate | Question | Answer-owner | Resolution-owner | Due | State | Answer | Receipt |
@@ -156,7 +157,7 @@ Current-handoff: none
 | Q-078 | blocking | 2 | Sixth review pass for requirements: the reviews keep finding new timing clashes in the detailed hold table. Should the requirements keep the owner's money and strike principles and move the detailed hold timing table to the design stage, where it is built and tested as a step-by-step flow? | komy | lead | before requirements freeze | answered | Approve all, continue (lead recommendation approved: the requirements keep komy's money and strike decisions for each situation, the detailed step-by-step hold timing moves to the design stage to be drawn as a flow and checked with automatic tests, bound by those decisions, then a sixth review) | komy; user-turn:2026-12-23/Approve all, continue (timing to design) |
 | Q-079 | blocking | 2 | F-032 F-034 F-038: do renter cancel and refuse-contract pay the landlord only before a match, does a false report cost the renter only when the renter made it, and does the caretaker carry the same report duty and strike as an agent? | komy | lead | before requirements freeze | answered | Approve all, continue (lead recommendation approved: renter cancel and refuse-contract pay the landlord only before a match, after a match the existing rules apply. A false rented-elsewhere report costs the renter the fee only when the renter made it, a mistaken report by the support team does not punish the renter. Caretakers carry the same report duty and strike as agents) | komy; user-turn:2026-12-23/Approve all, continue (timing to design) |
 | Q-080 | non-blocking | 4 | PQ-80 At design approval, accept the design's answer to each of the 10 timing corners from reviews 004, 005 and the rework (listed in 02-requirements PQ-80), bound by the owner's money and strike outcomes | komy | lead | before design approval | open | — | none |
-| Q-081 | non-blocking | 2 | PQ-81 Confirm readings R-30 (after a match, renter cancel or refuse-contract follows E17 b or c) and R-31 (a false report made by the support team costs the renter nothing, no strike, the hold carries on) | komy | lead | at requirements approval | open | — | none |
+| Q-081 | non-blocking | 2 | PQ-81 Confirm readings R-30 (after a match, renter cancel or refuse-contract follows E17 b or c) and R-31 (a false report made by the support team costs the renter nothing, no strike, the hold carries on) | komy | lead | at requirements approval | answered | Approve version 8 (answer to the question that asked to approve v008 and confirm readings R-30 and R-31 as briefed) | komy; user-turn:2026-12-23/Approve version 8 |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |
@@ -171,7 +172,7 @@ Current-handoff: none
 | --- | --- | --- | --- | --- | --- | --- |
 
 ## Coverage
-Coverage: not computed
+Coverage: requirements v008 sha256:cecdf368f2512a59c90fccc81b0f3a488960f946b382772482a122eaa8046a78: stage=requirements nodes=141 outcomes=1 requirements=85 verified=85 sliced=0 tasks=0
 
 ## Invalidations
 | When | From-gate | Impact | Invalidated | Reason | Human | Receipt |
@@ -197,3 +198,4 @@ Coverage: not computed
 | 2026-12-23T00:13:09Z | requirements-review | requirements-rework | business-analyst | requirements-005 CHANGES_REQUESTED: F-026..F-031 closed fixed, new F-032 F-033 F-034 (medium), F-035..F-039 (low) |
 | 2026-12-23T00:31:48Z | requirements-rework | requirements-review | independent-challenger | Rework of requirements-005 F-032..F-039 done: hold timing detail moved to design per owner decision Q-078 (CON-007, RISK-020, Q-080), principles per Q-079, owner chose a sixth pass, requirements v008 frozen sha256:cecdf368f2512a59c90fccc81b0f3a488960f946b382772482a122eaa8046a78 |
 | 2026-12-23T00:34:32Z | requirements-review | requirements-approval | human:komy (product-owner) | requirements-006 PASS on v008 sha256:cecdf368f2512a59c90fccc81b0f3a488960f946b382772482a122eaa8046a78, F-032..F-039 closed, F-040 F-041 low non-blocking |
+| 2026-12-23T00:35:24Z | requirements-approval | requirements-approved | system-designer | requirements v008 approved by komy (product-owner) against sha256:cecdf368f2512a59c90fccc81b0f3a488960f946b382772482a122eaa8046a78 |

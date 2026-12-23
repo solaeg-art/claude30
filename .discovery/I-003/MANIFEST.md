@@ -10,12 +10,12 @@
 Initiative: I-003
 Title: Rental home app with checked video tours (Kenya first, Qatar later)
 Created: 2026-12-18T08:27:53Z
-Status: designing
-Current-owner: system-designer
+Status: requirements-rework
+Current-owner: business-analyst
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: All gate-3 decisions decided: DEC-001, DEC-003, DEC-004, DEC-005, DEC-006, DEC-007 (DEC-002 superseded) → next: system-designer
+Latest-handoff: gate 2 reopened by komy: Owner answers Q-092, Q-093, Q-097 add hold rows (outage time shift, reversed payment, tour removed, agent or caretaker removal, offline check-in limit) not in requirements v008; invalidated: requirements/v008 → next: business-analyst
 
 ## Profile
 Profile: sensitive
@@ -67,7 +67,7 @@ Current-handoff: none
 | requirements/v005 | requirements | v005 | sha256:337c0557110cb1b4b6d7a9c505929176527b6a207ad04fa418f3c9c997d4ff6a | withdrawn |
 | requirements/v006 | requirements | v006 | sha256:70480553ae0c08fe1a9cb61df528f8af2c9c45bb12b3226fdcf65d50d4c5dff0 | withdrawn |
 | requirements/v007 | requirements | v007 | sha256:0dd0efab295f31731968571ac62425b21056ae106ab71899abd320edf726f7f9 | withdrawn |
-| requirements/v008 | requirements | v008 | sha256:cecdf368f2512a59c90fccc81b0f3a488960f946b382772482a122eaa8046a78 | approved |
+| requirements/v008 | requirements | v008 | sha256:cecdf368f2512a59c90fccc81b0f3a488960f946b382772482a122eaa8046a78 | invalidated |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -173,9 +173,9 @@ Current-handoff: none
 | Q-094 | non-blocking | 5 | PQ-94 Q-012: who is the support team, registration approver and backup, do the 24-hour, 48-hour and 3-day limits run on weekends, who is told of night outages, and what monthly cost ceiling? | komy | lead | before slicing approval | open | — | none |
 | Q-095 | non-blocking | 4 | PQ-95 Q-029: app available 99.5% of each month, a tour starts within 5 seconds on typical 4G, uploads resume after lost signal, and does a check-in made without signal and sent later with the in-person code count? | komy | lead | before design approval | answered | Approve all (lead recommendation approved: 99.5% monthly availability, tour starts within 5 seconds on typical 4G, uploads resume after lost signal, a check-in made without signal counts if sent later with the in-person code) | komy; user-turn:2026-12-23/Approve all (design questions) |
 | Q-096 | non-blocking | 4 | PQ-96 Q-085: iPhone at launch, or Android first? | komy | lead | before design approval | answered | Approve all (lead recommendation approved: Android first at launch, iPhone later) | komy; user-turn:2026-12-23/Approve all (design questions) |
-| Q-097 | blocking | 4 | PQ-97 (1) Strikes when fraud is found behind a removed tour, (2) does an offline check-in count only if it arrives within 24 hours? | komy | lead | before design approval | open | — | none |
-| Q-098 | non-blocking | 4 | PQ-98 Does the 6-month deletion clock start when the subscription grace ends, and is a support check needed after a payment reversal? | komy | lead | before design approval | open | — | none |
-| Q-099 | blocking | 4 | Requirements amendment: owner answers Q-092 and Q-093 add hold rows the approved requirements v008 do not hold (outage time shift, reversed payment E16 (b), tour removed, E15 for agents and caretakers). Reopen the requirements baseline for a small amendment, review and re-approval before the design is frozen? | komy | lead | before design freeze | open | — | none |
+| Q-097 | blocking | 4 | PQ-97 (1) Strikes when fraud is found behind a removed tour, (2) does an offline check-in count only if it arrives within 24 hours? | komy | lead | before design approval | answered | Approve all (lead recommendation approved: fraud found behind a removed tour gives one strike to whoever listed it and the existing fraud rule still lets the approver remove them at once, an offline check-in counts only if it arrives within 24 hours) | komy; user-turn:2026-12-23/Approve all (amendment and Q-097, Q-098) |
+| Q-098 | non-blocking | 4 | PQ-98 Does the 6-month deletion clock start when the subscription grace ends, and is a support check needed after a payment reversal? | komy | lead | before design approval | answered | Approve all (lead recommendation approved: the 6-month deletion clock starts after the 7-day subscription grace ends, a reversed payment always gets a support team check) | komy; user-turn:2026-12-23/Approve all (amendment and Q-097, Q-098) |
+| Q-099 | blocking | 4 | Requirements amendment: owner answers Q-092 and Q-093 add hold rows the approved requirements v008 do not hold (outage time shift, reversed payment E16 (b), tour removed, E15 for agents and caretakers). Reopen the requirements baseline for a small amendment, review and re-approval before the design is frozen? | komy | lead | before design freeze | answered | Approve all (reopen the requirements baseline for a small amendment adding the Q-092, Q-093 and Q-097 rows, then review and re-approval, gate 3 decisions unchanged) | komy; user-turn:2026-12-23/Approve all (amendment and Q-097, Q-098) |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |
@@ -203,6 +203,7 @@ Coverage: requirements v008 sha256:cecdf368f2512a59c90fccc81b0f3a488960f946b3827
 ## Invalidations
 | When | From-gate | Impact | Invalidated | Reason | Human | Receipt |
 | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-23T02:20:32Z | 2 | NFR-001,BR-001,BR-008,FR-021,FR-031 | requirements/v008 | Owner answers Q-092, Q-093, Q-097 add hold rows (outage time shift, reversed payment, tour removed, agent or caretaker removal, offline check-in limit) not in requirements v008 | komy | user-turn:2026-12-23/Approve all (amendment and Q-097, Q-098) |
 
 ## Execution handoff receipts
 | When | Key | Hash | Event | Detail |
@@ -229,3 +230,4 @@ Coverage: requirements v008 sha256:cecdf368f2512a59c90fccc81b0f3a488960f946b3827
 | 2026-12-23T01:18:06Z | options-review | options-rework | system-designer | DEC-002 Option A heading contains a semicolon the command guard refuses, owner approved an identical replacement record — komy: "Yes, replace it (file an identical replacement for DEC-002 with the semicolon in the Option A heading changed to a comma, so the choice can be recorded)" [user-turn:2026-12-23/Yes, replace it] |
 | 2026-12-23T01:18:54Z | options-rework | options-review | human:komy (architect) | DEC-007 proposed as identical replacement of DEC-002, DEC-002 superseded |
 | 2026-12-23T01:19:05Z | options-review | designing | system-designer | All gate-3 decisions decided: DEC-001, DEC-003, DEC-004, DEC-005, DEC-006, DEC-007 (DEC-002 superseded) |
+| 2026-12-23T02:20:32Z | designing | requirements-rework | business-analyst | gate 2 reopened by komy: Owner answers Q-092, Q-093, Q-097 add hold rows (outage time shift, reversed payment, tour removed, agent or caretaker removal, offline check-in limit) not in requirements v008; invalidated: requirements/v008 |

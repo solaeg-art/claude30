@@ -10,12 +10,12 @@
 Initiative: I-003
 Title: Rental home app with checked video tours (Kenya first, Qatar later)
 Created: 2026-12-18T08:27:53Z
-Status: requirements-review
-Current-owner: independent-challenger
+Status: requirements-approval
+Current-owner: human:komy (product-owner)
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: Rework of requirements-005 F-032..F-039 done: hold timing detail moved to design per owner decision Q-078 (CON-007, RISK-020, Q-080), principles per Q-079, owner chose a sixth pass, requirements v008 frozen sha256:cecdf368f2512a59c90fccc81b0f3a488960f946b382772482a122eaa8046a78 → next: independent-challenger
+Latest-handoff: requirements-006 PASS on v008 sha256:cecdf368f2512a59c90fccc81b0f3a488960f946b382772482a122eaa8046a78, F-032..F-039 closed, F-040 F-041 low non-blocking → next: human:komy (product-owner)
 
 ## Profile
 Profile: sensitive
@@ -196,3 +196,4 @@ Coverage: not computed
 | 2026-12-23T00:10:07Z | requirements-rework | requirements-review | independent-challenger | Rework of requirements-004 F-026..F-031 done: hold rules rewritten as one ranked table with owner answers Q-073..Q-077, owner chose a fifth pass (Q-075), requirements v007 frozen sha256:0dd0efab295f31731968571ac62425b21056ae106ab71899abd320edf726f7f9 |
 | 2026-12-23T00:13:09Z | requirements-review | requirements-rework | business-analyst | requirements-005 CHANGES_REQUESTED: F-026..F-031 closed fixed, new F-032 F-033 F-034 (medium), F-035..F-039 (low) |
 | 2026-12-23T00:31:48Z | requirements-rework | requirements-review | independent-challenger | Rework of requirements-005 F-032..F-039 done: hold timing detail moved to design per owner decision Q-078 (CON-007, RISK-020, Q-080), principles per Q-079, owner chose a sixth pass, requirements v008 frozen sha256:cecdf368f2512a59c90fccc81b0f3a488960f946b382772482a122eaa8046a78 |
+| 2026-12-23T00:34:32Z | requirements-review | requirements-approval | human:komy (product-owner) | requirements-006 PASS on v008 sha256:cecdf368f2512a59c90fccc81b0f3a488960f946b382772482a122eaa8046a78, F-032..F-039 closed, F-040 F-041 low non-blocking |

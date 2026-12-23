@@ -10,12 +10,12 @@
 Initiative: I-003
 Title: Rental home app with checked video tours (Kenya first, Qatar later)
 Created: 2026-12-18T08:27:53Z
-Status: requirements-approved
-Current-owner: system-designer
+Status: options-review
+Current-owner: lead (coordinating decisions owned by human:komy (architect); human:komy (product-owner); human:komy (risk-owner); human:komy (sponsor))
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: requirements v008 approved by komy (product-owner) against sha256:cecdf368f2512a59c90fccc81b0f3a488960f946b382772482a122eaa8046a78 → next: system-designer
+Latest-handoff: DEC-001..DEC-006 proposed, research SRC-025..SRC-028, owner answers Q-082..Q-084 → next: lead (coordinating decisions owned by human:komy (architect); human:komy (product-owner); human:komy (risk-owner); human:komy (sponsor))
 
 ## Profile
 Profile: sensitive
@@ -158,9 +158,9 @@ Current-handoff: none
 | Q-079 | blocking | 2 | F-032 F-034 F-038: do renter cancel and refuse-contract pay the landlord only before a match, does a false report cost the renter only when the renter made it, and does the caretaker carry the same report duty and strike as an agent? | komy | lead | before requirements freeze | answered | Approve all, continue (lead recommendation approved: renter cancel and refuse-contract pay the landlord only before a match, after a match the existing rules apply. A false rented-elsewhere report costs the renter the fee only when the renter made it, a mistaken report by the support team does not punish the renter. Caretakers carry the same report duty and strike as agents) | komy; user-turn:2026-12-23/Approve all, continue (timing to design) |
 | Q-080 | non-blocking | 4 | PQ-80 At design approval, accept the design's answer to each of the 10 timing corners from reviews 004, 005 and the rework (listed in 02-requirements PQ-80), bound by the owner's money and strike outcomes | komy | lead | before design approval | open | — | none |
 | Q-081 | non-blocking | 2 | PQ-81 Confirm readings R-30 (after a match, renter cancel or refuse-contract follows E17 b or c) and R-31 (a false report made by the support team costs the renter nothing, no strike, the hold carries on) | komy | lead | at requirements approval | answered | Approve version 8 (answer to the question that asked to approve v008 and confirm readings R-30 and R-31 as briefed) | komy; user-turn:2026-12-23/Approve version 8 |
-| Q-082 | blocking | 3 | PQ-82 What is the pass line for the phone-measuring test (SPIKE-001) against the 5% limit, for example how many rooms and what share must fall within 5%? | komy | lead | before options decided | open | — | none |
-| Q-083 | blocking | 3 | PQ-83 Who carries out the phone-measuring test in Kenya, with which phones and rooms, and when? | komy | lead | before options decided | open | — | none |
-| Q-084 | blocking | 3 | PQ-84 Should a Kenyan lawyer confirm the payment-holding approach before DEC-003 is decided, or decide it now and keep RISK-004 open until the lawyer confirms before launch? | komy | lead | before options decided | open | — | none |
+| Q-082 | blocking | 3 | PQ-82 What is the pass line for the phone-measuring test (SPIKE-001) against the 5% limit, for example how many rooms and what share must fall within 5%? | komy | lead | before options decided | answered | yes (lead recommendation approved: at least 19 of 20 test areas within 5% of the tape floor area, none worse than 10%, and the app shows cannot measure instead of a wrong number when unsure, those rooms then measured by hand) | komy; user-turn:2026-12-23/1. yes |
+| Q-083 | blocking | 3 | PQ-83 Who carries out the phone-measuring test in Kenya, with which phones and rooms, and when? | komy | lead | before options decided | answered | once the app is ready to test i have someone on the ground in kenya (the field test runs once the test app is ready, carried out by a person komy has in Kenya, named later) | komy; user-turn:2026-12-23/2, once the app is ready to test i have someone on the ground in kenya |
+| Q-084 | blocking | 3 | PQ-84 Should a Kenyan lawyer confirm the payment-holding approach before DEC-003 is decided, or decide it now and keep RISK-004 open until the lawyer confirms before launch? | komy | lead | before options decided | answered | keep the legal risk and proceed (decide DEC-003 now, RISK-004 stays open until a Kenyan lawyer confirms before launch and before any real money moves) | komy; user-turn:2026-12-23/3, keep the legal risk and proceed |
 | Q-085 | non-blocking | 3 | PQ-85 Must the app work on iPhone at launch, or is Android first acceptable? | komy | lead | before design approval | open | — | none |
 | Q-086 | non-blocking | 5 | PQ-86 Publish on Google Play under a personal account (needs a 14-day closed test with at least 12 testers, and who they are) or an organisation account? | komy | lead | before slicing approval | open | — | none |
 
@@ -176,6 +176,7 @@ Current-handoff: none
 | DEC-006 | 3 | product-owner | proposed | sha256:e2f3d1298a5d4943217e43a7a5392032654bd2af3cc995a6009fef65fe4fff2f | none |
 | DEC-002 | 3 | architect | proposed | sha256:5ca22bdaa81b0e58912a3bfbbc6ecca36d585615657fe6ddb8d21bc5f3a4f4b8 | none |
 | DEC-004 | 3 | risk-owner | proposed | sha256:b3415234ad23281ddad8aafe4a9c6b253e331555c713c297e126bc7ebd67e16a | none |
+| DEC-003 | 3 | sponsor | proposed | sha256:68d52f43083ab28afb922eda365373d65df3803d7f92fa7ee7acf83a91c4d57b | none |
 
 ## Risks
 | ID | Acceptance-owner | State | Human | Wording | Receipt | Risk-digest |
@@ -209,3 +210,4 @@ Coverage: requirements v008 sha256:cecdf368f2512a59c90fccc81b0f3a488960f946b3827
 | 2026-12-23T00:31:48Z | requirements-rework | requirements-review | independent-challenger | Rework of requirements-005 F-032..F-039 done: hold timing detail moved to design per owner decision Q-078 (CON-007, RISK-020, Q-080), principles per Q-079, owner chose a sixth pass, requirements v008 frozen sha256:cecdf368f2512a59c90fccc81b0f3a488960f946b382772482a122eaa8046a78 |
 | 2026-12-23T00:34:32Z | requirements-review | requirements-approval | human:komy (product-owner) | requirements-006 PASS on v008 sha256:cecdf368f2512a59c90fccc81b0f3a488960f946b382772482a122eaa8046a78, F-032..F-039 closed, F-040 F-041 low non-blocking |
 | 2026-12-23T00:35:24Z | requirements-approval | requirements-approved | system-designer | requirements v008 approved by komy (product-owner) against sha256:cecdf368f2512a59c90fccc81b0f3a488960f946b382772482a122eaa8046a78 |
+| 2026-12-23T01:07:13Z | requirements-approved | options-review | lead (coordinating decisions owned by human:komy (architect); human:komy (product-owner); human:komy (risk-owner); human:komy (sponsor)) | DEC-001..DEC-006 proposed, research SRC-025..SRC-028, owner answers Q-082..Q-084 |

@@ -158,6 +158,10 @@ Current-handoff: none
 | Q-079 | blocking | 2 | F-032 F-034 F-038: do renter cancel and refuse-contract pay the landlord only before a match, does a false report cost the renter only when the renter made it, and does the caretaker carry the same report duty and strike as an agent? | komy | lead | before requirements freeze | answered | Approve all, continue (lead recommendation approved: renter cancel and refuse-contract pay the landlord only before a match, after a match the existing rules apply. A false rented-elsewhere report costs the renter the fee only when the renter made it, a mistaken report by the support team does not punish the renter. Caretakers carry the same report duty and strike as agents) | komy; user-turn:2026-12-23/Approve all, continue (timing to design) |
 | Q-080 | non-blocking | 4 | PQ-80 At design approval, accept the design's answer to each of the 10 timing corners from reviews 004, 005 and the rework (listed in 02-requirements PQ-80), bound by the owner's money and strike outcomes | komy | lead | before design approval | open | — | none |
 | Q-081 | non-blocking | 2 | PQ-81 Confirm readings R-30 (after a match, renter cancel or refuse-contract follows E17 b or c) and R-31 (a false report made by the support team costs the renter nothing, no strike, the hold carries on) | komy | lead | at requirements approval | answered | Approve version 8 (answer to the question that asked to approve v008 and confirm readings R-30 and R-31 as briefed) | komy; user-turn:2026-12-23/Approve version 8 |
+| Q-082 | blocking | 3 | PQ-82 What is the pass line for the phone-measuring test (SPIKE-001) against the 5% limit, for example how many rooms and what share must fall within 5%? | komy | lead | before options decided | open | — | none |
+| Q-083 | blocking | 3 | PQ-83 Who carries out the phone-measuring test in Kenya, with which phones and rooms, and when? | komy | lead | before options decided | open | — | none |
+| Q-084 | blocking | 3 | PQ-84 Should a Kenyan lawyer confirm the payment-holding approach before DEC-003 is decided, or decide it now and keep RISK-004 open until the lawyer confirms before launch? | komy | lead | before options decided | open | — | none |
+| Q-085 | non-blocking | 3 | PQ-85 Must the app work on iPhone at launch, or is Android first acceptable? | komy | lead | before design approval | open | — | none |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |
@@ -166,6 +170,9 @@ Current-handoff: none
 ## Decisions
 | ID | Owning-gate | Owner | State | Proposal-hash | Superseded-by |
 | --- | --- | --- | --- | --- | --- |
+| DEC-001 | 3 | product-owner | proposed | sha256:1752a271a76f2dc42403b39607f31be11508195efca57953eb107cd797d3be51 | none |
+| DEC-005 | 3 | sponsor | proposed | sha256:3f1d24aef2f53250a2f417850bf74b2b19b07228ba65959ded00c814ae316e74 | none |
+| DEC-006 | 3 | product-owner | proposed | sha256:e2f3d1298a5d4943217e43a7a5392032654bd2af3cc995a6009fef65fe4fff2f | none |
 
 ## Risks
 | ID | Acceptance-owner | State | Human | Wording | Receipt | Risk-digest |

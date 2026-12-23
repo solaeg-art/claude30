@@ -10,12 +10,12 @@
 Initiative: I-003
 Title: Rental home app with checked video tours (Kenya first, Qatar later)
 Created: 2026-12-18T08:27:53Z
-Status: options-review
-Current-owner: lead (coordinating decisions owned by human:komy (architect); human:komy (product-owner); human:komy (risk-owner); human:komy (sponsor))
+Status: designing
+Current-owner: system-designer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: DEC-001..DEC-006 proposed, research SRC-025..SRC-028, owner answers Q-082..Q-084 → next: lead (coordinating decisions owned by human:komy (architect); human:komy (product-owner); human:komy (risk-owner); human:komy (sponsor))
+Latest-handoff: All gate-3 decisions decided: DEC-001, DEC-003, DEC-004, DEC-005, DEC-006, DEC-007 (DEC-002 superseded) → next: system-designer
 
 ## Profile
 Profile: sensitive
@@ -174,9 +174,10 @@ Current-handoff: none
 | DEC-001 | 3 | product-owner | decided | sha256:1752a271a76f2dc42403b39607f31be11508195efca57953eb107cd797d3be51 | none |
 | DEC-005 | 3 | sponsor | decided | sha256:3f1d24aef2f53250a2f417850bf74b2b19b07228ba65959ded00c814ae316e74 | none |
 | DEC-006 | 3 | product-owner | decided | sha256:e2f3d1298a5d4943217e43a7a5392032654bd2af3cc995a6009fef65fe4fff2f | none |
-| DEC-002 | 3 | architect | proposed | sha256:5ca22bdaa81b0e58912a3bfbbc6ecca36d585615657fe6ddb8d21bc5f3a4f4b8 | none |
+| DEC-002 | 3 | architect | superseded | sha256:5ca22bdaa81b0e58912a3bfbbc6ecca36d585615657fe6ddb8d21bc5f3a4f4b8 | DEC-007 |
 | DEC-004 | 3 | risk-owner | decided | sha256:b3415234ad23281ddad8aafe4a9c6b253e331555c713c297e126bc7ebd67e16a | none |
 | DEC-003 | 3 | sponsor | decided | sha256:68d52f43083ab28afb922eda365373d65df3803d7f92fa7ee7acf83a91c4d57b | none |
+| DEC-007 | 3 | architect | decided | sha256:8ef99933234fe571901b4e68a1a4d7d987d810e7b2feba54775a6ecefb3a3527 | none |
 
 ## Risks
 | ID | Acceptance-owner | State | Human | Wording | Receipt | Risk-digest |
@@ -211,3 +212,6 @@ Coverage: requirements v008 sha256:cecdf368f2512a59c90fccc81b0f3a488960f946b3827
 | 2026-12-23T00:34:32Z | requirements-review | requirements-approval | human:komy (product-owner) | requirements-006 PASS on v008 sha256:cecdf368f2512a59c90fccc81b0f3a488960f946b382772482a122eaa8046a78, F-032..F-039 closed, F-040 F-041 low non-blocking |
 | 2026-12-23T00:35:24Z | requirements-approval | requirements-approved | system-designer | requirements v008 approved by komy (product-owner) against sha256:cecdf368f2512a59c90fccc81b0f3a488960f946b382772482a122eaa8046a78 |
 | 2026-12-23T01:07:13Z | requirements-approved | options-review | lead (coordinating decisions owned by human:komy (architect); human:komy (product-owner); human:komy (risk-owner); human:komy (sponsor)) | DEC-001..DEC-006 proposed, research SRC-025..SRC-028, owner answers Q-082..Q-084 |
+| 2026-12-23T01:18:06Z | options-review | options-rework | system-designer | DEC-002 Option A heading contains a semicolon the command guard refuses, owner approved an identical replacement record — komy: "Yes, replace it (file an identical replacement for DEC-002 with the semicolon in the Option A heading changed to a comma, so the choice can be recorded)" [user-turn:2026-12-23/Yes, replace it] |
+| 2026-12-23T01:18:54Z | options-rework | options-review | human:komy (architect) | DEC-007 proposed as identical replacement of DEC-002, DEC-002 superseded |
+| 2026-12-23T01:19:05Z | options-review | designing | system-designer | All gate-3 decisions decided: DEC-001, DEC-003, DEC-004, DEC-005, DEC-006, DEC-007 (DEC-002 superseded) |

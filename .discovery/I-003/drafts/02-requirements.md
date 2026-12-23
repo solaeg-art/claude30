@@ -32,7 +32,20 @@
 > when two apply, and rewriting the hold and fee rules as one ordered table)
 > as SRC-022, and komy's answers of 2026-12-23 to Q-076 and Q-077 (outcomes
 > of reports of renting elsewhere left open, readings R-25 to R-29
-> confirmed) as SRC-023 (see `01-stakeholders.md`).
+> confirmed) as SRC-023, and komy's answers of 2026-12-23 to Q-078 and
+> Q-079 (hold timing moved to design; renter cancel and refuse-contract
+> before a match only; false-report cost only for the renter's own reports;
+> caretaker report duty) as SRC-024 (see `01-stakeholders.md`).
+> Rework pass for review requirements-005 (F-032 to F-039): as komy decided
+> in Q-078, "Hold end states" now states komy's outcome for each situation
+> (who gets the fee, whether the renter is refunded, who gets strikes) and
+> komy's time limits as requirements, and marks the timing mechanics as
+> design inputs; the design must define the hold as a state flow covering
+> every timer combination, bound by those outcomes, with an automated test
+> for each path (CON-007, RISK-020, VER-056). F-032, F-034 and F-038 apply
+> Q-079 (rules 10, 13, 14; R-30, R-31). F-033, F-035, F-036 and F-037 are
+> timing corners carried to design in PQ-80 (non-blocking), with the
+> FR-029 oracle conflict of F-036 fixed here.
 > Rework pass for review requirements-004 (F-026 to F-031): as komy decided
 > in Q-075, every hold, viewing, signing and fee outcome is now one ordered
 > table in "Hold end states", and the requirements and verifications point
@@ -242,7 +255,7 @@ back on portals, social media, agents and in-person viewings (SRC-007).
 | Home is occupied when filmed | film only when the tenant is not there, after the tenant confirmed permission in the app with a code sent to their phone; no occupied home is listed before that (FR-035, Q-014, Q-049) | live viewings of occupied homes and neighbours in street clips (Q-036); how a tenant withdraws, how long the permission record is kept, a hold on a home whose tour is removed (Q-055) |
 | Tenant withdraws filming permission | tour removed within 24 hours; home filmed again when empty (FR-035, Q-049) | see the row above (Q-055) |
 | Home does not match at the viewing | renter raises a mismatch alert; listing shows "under review" and new reservations pause; support checks within 24 hours; confirmed: the hold ends in row E10 of "Hold end states" and the listing is hidden until corrected with a new tour; rejected: row E11; false report: renter loses reward points (FR-022, FR-031, Q-042, Q-044, Q-052) | none |
-| Renter or support team reports that the landlord rented the home to someone else | rule 10 of "Hold end states" and rows E8, E9, E18, E19, E20 and E22 (Q-066, Q-070, Q-072, Q-074, Q-076) | none |
+| Renter or support team reports that the landlord rented the home to someone else | rules 10 and 13 of "Hold end states" and rows E8, E9, E18, E19, E20 and E22 (Q-066, Q-070, Q-072, Q-074, Q-076, Q-079) | timing corners carried to design (PQ-80) |
 | Lister disputes the renter's mismatch report | the app support team decides within 24 hours (Q-020, Q-042, NFR-007) | none |
 | Other disagreement over a hold outcome (for example, a party says the other's check-in or "I'm here" record is wrong) | until a disagreement is raised, the check-in records decide the end state (FR-029, Q-057); either party may raise it, and the app support team decides within 48 hours (Q-020, Q-045, NFR-009) | none |
 | Neither renter nor lister checks in within 30 minutes of a confirmed viewing time | R-22, confirmed by komy (Q-062, SRC-017): E5 applies; the landlord keeps the fee | none |
@@ -267,52 +280,98 @@ back on portals, social media, agents and in-person viewings (SRC-007).
 
 ## Hold end states
 This section is the single place that says how a reservation hold, a
-viewing, the signing days and the fee can end: who gets the fee, who gets a
-strike and how many, and when the hold ends (komy's decision Q-075,
+viewing, the signing days and the fee can end (komy's decision Q-075,
 SRC-022). Every other node points here instead of restating these rules,
 so they cannot drift apart (review findings F-026, F-029, F-030). The row
-ids E1 to E17 are kept from earlier passes so that past answers and
-findings still point to the right case; E18 to E23 are new rows that make
-explicit what earlier prose said. No outcome komy set was changed; where
-the table had to read an answer, the reading is named (R-25 to R-29,
-confirmed by komy in Q-077, SRC-023), and the cases no answer covered were
-decided by komy in Q-076 (SRC-023).
+ids E1 to E23 are kept so that past answers and findings still point to the
+right case.
 
-Rules for reading the table:
+What is a requirement here and what is a design input (komy's decision
+Q-078, SRC-024):
 
-1. The fee is held by a licensed payment provider, not the app, until a row
+- **Requirement (binding outcome).** For each situation: who gets the fee,
+  whether the renter is refunded, who gets strikes and how many, and komy's
+  stated time limits (the "Owner time limits" table below). The design may
+  not change any of these.
+- **Design input (timing mechanics).** How the timers run together: which
+  one decides when two overlap, what happens at or near the hold end, how
+  extensions combine, and the exact moment each outcome is recorded. These
+  are marked "design input" below. They record komy's answers and confirmed
+  readings, which the design starts from and must honour; the design stage
+  defines the hold as a step-by-step state flow covering every combination
+  of the timers, bound by the outcomes, with an automated test for each path
+  (CON-007, VER-056). Where the design finds a combination no outcome covers,
+  or where honouring a design input would change an outcome, it goes back to
+  komy (RISK-020, PQ-80). The open timing corners found in reviews 004 and
+  005 are listed in PQ-80.
+
+No owner answer or confirmed reading is removed. No outcome komy set is
+changed, except as komy decided in Q-079 (SRC-024): renter cancel (E2) and
+refusing the contract (E3) apply only before a match; a false report costs
+the renter only when the renter made it (E19, rule 13); caretakers carry the
+same report duty and strike as agents (rule 10, E9 (b)).
+
+Owner time limits (requirement; each as stated in komy's answers):
+
+| Limit | Value | Counts from | Source answers |
+| --- | --- | --- | --- |
+| Hold | 3 days (72 hours) | payment confirmed | Q-017 |
+| Lister answers a viewing request (confirm or offer a different time) | 12 hours | the renter's request (R-10) | Q-044 (e), Q-051, Q-069 |
+| Renter's viewing request deadline (the "24-hour mark") | at least 24 hours before the hold ends | the hold end | Q-065, Q-074 (point 4) |
+| Lister offers a second time after the renter turns down the first | 12 hours | the first refusal | Q-069, Q-071 |
+| Hold extension after the renter turns down the first offered time | 24 hours, once per hold | the hold end | Q-071, R-25 |
+| Check-in window at a viewing | 30 minutes of the confirmed time | the confirmed viewing time | Q-057 |
+| Signing days after a match | 5 days | the match | Q-054 |
+| Lister answers a report of renting elsewhere | 48 hours | being asked by the support team | Q-074 (point 2) |
+| Support team decides a report of renting elsewhere | 3 days | the report | Q-072, Q-074 (point 2) |
+| Support team decides a mismatch alert | 24 hours | the alert | Q-042 |
+| Support team decides any other disagreement | 48 hours | the disagreement being raised | Q-045 |
+| Refund sent | 3 days | the outcome being recorded | Q-020 |
+
+Rules for reading the table (each marked outcome, design input, or both):
+
+1. Outcome. The fee is held by a licensed payment provider, not the app, until a row
    ends the hold (CON-004, Q-039). It is paid only to the landlord's own
    account, never to an agent or caretaker, and counts toward the first rent
    (Q-017, Q-040). "Refund" always means a full refund, sent within 3 days of
    the row being recorded (Q-020, NFR-006).
-2. Each row is of one kind. An "ends" row ends the hold. An "extends" row
+2. Design input. Each row is of one kind. An "ends" row ends the hold. An "extends" row
    only moves the time the hold ends; it never ends a hold and never competes
    with an "ends" row.
-3. The hold end time is 3 days (72 hours) after payment is confirmed, moved
+3. Outcome for the 3 days; design input for how extensions move and combine.
+   The hold end time is 3 days (72 hours) after payment is confirmed, moved
    only by the "extends" rows E11, E14 (a), E21, E22 and E23 (Q-017, Q-044,
-   Q-056, Q-071, Q-072). An "ends" row can end the hold earlier.
-4. A hold ends at the first moment the trigger facts of an "ends" row are
-   complete, and it ends only once: no later fact changes the row, the fee
-   or the strikes of a hold that has ended. So one hold gives each person at
-   most the strikes of one row (this is how E8 and E17 (a), which have the
-   same outcome, never both give a strike, Q-066).
-5. When the facts of two or more "ends" rows are complete at the same moment,
-   or one set of facts fits two rows, the higher row in the table wins
-   (Q-075). Which owner answer puts each row above the next is listed under
-   the table; where no answer ranks two rows, the order is reading R-26.
-6. A landlord who rents the home to someone else before a match, and a
+   Q-056, Q-071, Q-072). An "ends" row can end the hold earlier. How two or
+   more extensions combine in one hold is design input (CON-007, PQ-80).
+4. Outcome: each hold has one outcome, and one hold gives each person at most
+   the strikes of one row (this is how E8 and E17 (a), which have the same
+   outcome, never both give a strike, Q-066); no later fact changes the fee
+   or the strikes of a hold that has ended. Design input: the hold ends at
+   the first moment the trigger facts of an "ends" row are complete.
+5. Design input, bound by the outcomes. When the facts of two or more "ends"
+   rows are complete at the same moment, or one set of facts fits two rows,
+   the higher row in the table wins (Q-075). The table order is the draft
+   precedence the design starts from. Orders an owner answer fixes are
+   binding outcomes: E15 first (Q-044 (f)), E20 above the row in dispute
+   (Q-045), "whichever happened first decides" for E18 and E9 against E6 and
+   E7 (Q-074 point 1), E6 and E14 (b) above E2 (Q-044 (d), (e)). Where no
+   answer ranks two rows, the order is reading R-26, a design input.
+6. Outcome; design input for how "first" is timed. A landlord who rents the home to someone else before a match, and a
    missed viewing step: whichever happened first decides; renting elsewhere
    first means no strike, a missed step first means a strike, and the
    renter is refunded either way (Q-074 point 1). Rows E18 and E9 carry this
-   rule, as read in R-27.
-7. "Lister" means the landlord when the landlord listed the home, or the
+   rule, as read in R-27; R-27 (a) and (c) say how "first" is timed and are
+   design inputs.
+7. Outcome. "Lister" means the landlord when the landlord listed the home, or the
    agent or caretaker who listed it; that person confirms or offers viewing
    times and attends (Q-059). The landlord still approves the listing, signs
    the contract and receives the fee (Q-059). When the landlord listed the
    home, landlord and lister are one person, so a row that strikes "the
    lister and the landlord" gives that person one strike, not two (Q-064,
    Q-067).
-8. Viewing requests. The renter must ask for a viewing at least 24 hours
+8. Viewing requests. Outcome: the time limits and the change-of-mind and
+   refund outcomes below. Design input: what the app offers and does near
+   the 24-hour mark and the hold end (PQ-80). The renter must ask for a viewing at least 24 hours
    before the hold ends ("the 24-hour mark") and only for a time before the
    hold ends; a later request is not booked (Q-065). The lister answers each
    request within 12 hours of it (R-10, confirmed Q-051) by confirming the
@@ -325,69 +384,102 @@ Rules for reading the table:
    the first offered time, the lister has 12 hours to offer a second time
    (Q-069, Q-071); reading R-25, confirmed by komy (Q-077, SRC-023): that
    second time must fall inside the hold as extended by E21.
-9. Presence at a viewing is recorded by check-in: the renter checks in with
+9. Presence at a viewing. Outcome: the 30-minute window and what the records
+   decide. Design input: how late in the hold a viewing may be confirmed so
+   that the check-in window and the renter's verdict fit (F-033, PQ-80).
+   Presence is recorded by check-in: the renter checks in with
    the phone's location and the lister taps "I'm here" with the phone's
    location; a check-in counts only if made within 30 minutes of the
    confirmed viewing time (Q-057). These records decide E5, E7 and E13 by
    default; either party may raise a disagreement (Q-057).
-10. Reports of renting elsewhere. The app learns that the landlord rented
+10. Reports of renting elsewhere. Outcome: who must answer, the limits, and
+    the outcome of each kind of report. Design input: by when the support
+    team must ask the lister (F-035), and which rows can end the hold while a
+    report is open (R-27 (d), F-037) (PQ-80). The app learns that the landlord rented
     the home to someone else when the landlord marks it rented in the app,
     or when the renter or the support team reports it (Q-066). A report
     names the reservation and says what happened (Q-070). It pauses the home
     at once for new reservations, while the current renter's hold stays in
     place during the check (Q-072, row E22). Whoever listed the home,
-    landlord or agent, must answer the support team within 48 hours of being
-    asked; no answer means the report counts as true; the support team
+    landlord, agent or caretaker, must answer the support team within 48 hours of being
+    asked (Q-074 point 2; the caretaker by Q-079, SRC-024); no answer means the report counts as true; the support team
     decides within 3 days of the report (Q-074 point 2). Q-072 had recorded
     the 48 hours as "the time to raise a disagreement"; Q-074 point 2 sets
-    them as the time the lister has to answer once asked. A report proven
-    false means the renter gets no refund and the hold ends with the fee to
-    the landlord, as a change of mind (Q-076), and the support team can remove
+    them as the time the lister has to answer once asked. A report the
+    renter made that is proven false means the renter gets no refund and the
+    hold ends with the fee to the landlord, as a change of mind (Q-076, E19);
+    this applies only to reports the renter made (Q-079); a report the
+    support team made and then finds false follows rule 13. The support team can remove
     repeat false reporters (Q-074 point 3; "repeat" is read in R-29). While a
     report is open, only E15, E20 and the report's own outcome rows (E8, E9
-    (b) to (d), E18, E19) can end the hold (reading R-27 (d)).
-11. Disagreements. The app support team settles them (Q-020): a mismatch
+    (b) to (d), E18, E19) can end the hold (reading R-27 (d), a design input).
+11. Disagreements. Outcome. The app support team settles them (Q-020): a mismatch
     alert within 24 hours (Q-042, NFR-007), a report of renting elsewhere
     within 3 days of the report (Q-072, Q-074), any other disagreement within
     48 hours (Q-045, NFR-009). Its decision says which row's facts are true.
     A disagreement not decided in time ends in E20 (Q-045).
-12. Subscription lapse: a hold or signing days already running carry on
+12. Outcome. Subscription lapse: a hold or signing days already running carry on
     under this table to their end, and the home takes no new reservations
     (Q-066).
+13. Outcome (Q-079, SRC-024; reading R-31). A report of renting elsewhere
+    that the support team made and then finds false does not cost the
+    renter: E19 does not apply, no one gets a strike from the report, and
+    the hold carries on under the other rows of this table, so the renter's
+    fee goes as that row says. How the time the report was open affects the
+    hold end is design input (PQ-80).
+14. Outcome (Q-079, SRC-024; reading R-30). Renter cancel (E2) and refusing
+    the contract terms shown before paying (E3) pay the landlord only before
+    a match. After a match the existing rules apply: a renter who cancels or
+    refuses the contract after a match is a renter who has not signed, so at
+    the end of the 5 signing days the hold ends in E17 (b) (fee to the
+    landlord) if the landlord has signed, or E17 (c) (refund) if not, unless
+    a higher after-match row (E15, E1, E20, E8, E19) ends it first. Whether
+    the app may end such a hold before the 5 days end, with the same
+    outcome, is design input (PQ-80).
 
-| Rank | Row | Kind | Situation (trigger facts) | Fee goes to | Strikes | Hold ends | Source answers | Open |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | E15 | ends | The landlord is removed (3 strikes or forged documents) while one of their homes is on hold | renter: refund | none from this row | at the removal | Q-044 (f), Q-052 | whether the same applies when the agent or caretaker who listed the home is removed (Q-055) |
-| 2 | E1 | ends | The renter checked in and recorded a match, and landlord and renter have both signed the contract in the app within 5 days of the match | landlord, directly, counted toward the first rent, when the second signature is recorded | none | at the second signature | Q-017, Q-039, Q-040, Q-044 (g), Q-051 (R-13), Q-054 | none |
-| 3 | E20 | ends | A disagreement over a hold outcome was raised and the support team did not decide it in time: 48 hours for a disagreement other than a mismatch alert, 3 days from the report for a report of renting elsewhere | renter: refund | none (Q-045 names only the refund) | when the time limit passes | Q-020, Q-045, Q-072, Q-074 (point 2) | whether a mismatch alert not decided within 24 hours also ends here (reading R-20, Q-055) |
-| 4 | E10 | ends | The support team confirms a mismatch alert the renter raised | renter: refund | landlord: 1; the agent or caretaker who listed the home: 1 | at the confirmation | Q-020, Q-042, Q-052 | none |
-| 5 | E18 | ends | Before a match, the landlord rented the home to someone else (marked rented in the app, or a report that counts as true or that the lister admits) after a missed viewing step: at that time, the renter's latest viewing request had gone more than 12 hours without an answer (rule 8) | renter: refund | as in E6: when an agent or caretaker listed the home, 1 to them and 1 to the landlord; when the landlord listed it, 1 to the landlord | at the marking, or when the report counts as true or is admitted | Q-074 (point 1), Q-059, Q-062 (R-21), Q-064, Q-067 | readings R-27 (a) to (c) |
-| 6 | E8 | ends | After the renter recorded a match, the landlord refuses to rent, including renting the home to someone else during the signing days, known from the landlord marking it rented or from a report that counts as true or that the lister admits (backing out) | renter: refund | landlord: 1 | at the refusal or marking, or when the report counts as true or is admitted | Q-039, Q-066, Q-072, Q-074 (points 2 and 3) | a report found false: E19 |
-| 7 | E17 (a) | ends | 5 days after the match, the renter has signed the contract and the landlord has not | renter: refund | landlord: 1 | when the 5 days end | Q-044 (g), Q-054, Q-056 | none |
-| 8 | E9 (b) | ends | Before a match, a report of renting elsewhere was made with no missed viewing step before it (see E18), and the lister did not answer the support team within 48 hours of being asked, so the report counts as true | renter: refund | when an agent or caretaker listed the home, 1 to them and 1 to the landlord; when the landlord listed it, 1 to the landlord | when those 48 hours end | Q-072, Q-074 (points 1 and 2), Q-076 | none |
-| 9 | E9 (c) | ends | Before a match, a report of renting elsewhere with no missed viewing step before it: the lister disputed it and the support team found it true | renter: refund | landlord: 1 | at the support team's decision | Q-073, Q-074 (points 1 and 3) | none |
-| 10 | E9 (d) | ends | Before a match, a report of renting elsewhere with no missed viewing step before it: the lister answered within 48 hours and agrees the home was rented to someone else | renter: refund | none | at the support team's decision | Q-066, Q-072, Q-074 (point 1), Q-076 | none |
-| 11 | E9 (a) | ends | Before a match, the landlord marks the home rented to someone else in the app, with no missed viewing step before it (see E18) | renter: refund | none | at the marking | Q-066, Q-074 (point 1) | none |
-| 12 | E7 | ends | The renter checked in within 30 minutes of the confirmed time and the lister did not tap "I'm here" within those 30 minutes (lister absent) | renter: refund | when an agent or caretaker listed the home, 1 to them and 1 to the landlord (R-21); when the landlord listed it, 1 to the landlord | 30 minutes after the confirmed time | Q-039, Q-057, Q-059, Q-062 (R-21), Q-064, Q-067 | none |
-| 13 | E6 | ends | (a) The renter's latest viewing request had no answer (no confirmation and no different time offered inside the hold) within 12 hours, and the renter cancels; (b) the hold reaches its end with the renter's latest request still unanswered; (c) the renter turned down the first offered time and the lister offered no second time within 12 hours | renter: refund | as in E7 | (a) at the cancel; (b) at the hold end; (c) when those 12 hours end | Q-039, Q-044 (e), Q-051 (R-10), Q-059, Q-062 (R-21), Q-064, Q-065, Q-067, Q-069, Q-071, Q-074 (point 4), Q-077 (R-25) | none |
-| 14 | E4 | ends | The landlord changes the contract terms after the renter paid, and the renter does not accept the change | renter: refund | none | when the renter does not accept | Q-039, Q-041 | none |
-| 15 | E17 (c) | ends | 5 days after the match, neither landlord nor renter has signed | renter: refund | none | when the 5 days end | Q-044 (g), Q-054 | none |
-| 16 | E14 (b) | ends | The only viewing time the lister offers is after the hold would end, and the renter cancels | renter: refund | none | at the cancel | Q-044 (d) | none |
-| 17 | E19 | ends | The support team finds a report of renting elsewhere false | landlord, at once (change of mind); no refund | none; the support team can remove a repeat false reporter (Q-074 point 3, reading R-29) | at the support team's decision | Q-073, Q-074 (point 3), Q-076 | none |
-| 18 | E5 | ends | The lister confirmed a viewing time in the app and the renter did not check in within 30 minutes of it, also when the lister did not check in either | landlord, when the missed viewing is recorded; no refund | none | 30 minutes after the confirmed time | Q-039, Q-057, Q-062 (R-22) | none |
-| 19 | E13 | ends | Renter and lister both checked in within 30 minutes of the confirmed time, and the renter records neither match nor mismatch before the hold ends | landlord, at once when the hold ends (change of mind) | none | at the hold end | Q-044 (c), Q-057 | none |
-| 20 | E12 | ends | Change of mind through viewing timing: (a) the renter has not asked for a viewing at least 24 hours before the hold ends; (b) the renter turned down both times the lister offered inside the hold (the first, and a second offered within 12 hours of the first refusal); (c) the renter neither accepted nor turned down an offered time before the hold, as extended, ends; (d) after a request went 12 hours without an answer, the renter asks again after the 24-hour mark | landlord, at once; no refund | none | (a) at the 24-hour mark; (b) at the second refusal; (c) at the hold end; (d) at that request (reading R-28) | Q-044 (b), Q-065, Q-069, Q-070, Q-071, Q-074 (point 4) | none |
-| 21 | E17 (b) | ends | 5 days after the match, the landlord has signed and the renter has not | landlord, at once when the 5 days end (change of mind) | none | when the 5 days end | Q-044 (g), Q-054 | none |
-| 22 | E3 | ends | The renter refuses the same contract terms that were shown before paying | landlord, at once (change of mind) | none | at the refusal | Q-041, Q-044 (h) | none |
-| 23 | E2 | ends | The renter changes their mind and cancels, in a case no higher row covers | landlord, at once; no refund | none | at the cancel | Q-005, Q-033, Q-044 (h) | none |
-| none | E16 | not decided | Payment fails or is reversed, or the app or payment service is down | not decided | not decided | not decided | none | Q-043; excluded from every oracle until answered |
-| none | E11 | extends | The support team rejects a mismatch alert | no change | none | the hold continues for its remaining time plus the time the review took; others can reserve again only once the hold ends | Q-042, Q-044 (a) | none |
-| none | E14 (a) | extends | The only viewing time the lister offers is after the hold would end, and the renter accepts it | no change | none | moves to that viewing time; another row then ends the hold | Q-044 (d) | none |
-| none | E21 | extends | The renter turns down the first viewing time the lister offered | no change | none | moves 24 hours later, once per hold, so the second offer and the viewing fit | Q-071, Q-077 (R-25) | none |
-| none | E22 | extends | A report of renting elsewhere is open | no change | none | does not end before the report's outcome row (rule 10), at most 3 days after the report (E20); the home takes no new reservations from the report on | Q-072, Q-074 (point 2) | none |
-| none | E23 | extends | The renter records a match | no change | none | the 3-day end no longer applies: the home stays held for the renter until the second signature (E1) or 5 days after the match (E17), whichever comes first, and nobody else can reserve it | Q-054, Q-056 | none |
+Columns: "Situation", "Fee goes to" (which also says whether the renter is
+refunded), "Strikes" and "Owner time limits" are requirements (komy's
+outcomes and limits). "Draft order" and "Hold ends" are design inputs
+(rule 5, CON-007): they record owner answers and confirmed readings the
+design starts from and must honour, but the exact timing and the precedence
+between overlapping timers are settled and tested in the design's state
+flow. "Open and design-input notes" names the open question or the timing
+corner (PQ-80) for that row.
 
-Why each row sits where it does (rule 5):
+| Draft order (design input) | Row | Kind | Situation (trigger facts) | Fee goes to | Strikes | Owner time limits | Hold ends (design input) | Source answers | Open and design-input notes |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 (fixed by Q-044 (f)) | E15 | ends | The landlord is removed (3 strikes or forged documents) while one of their homes is on hold | renter: refund | none from this row | none | at the removal | Q-044 (f), Q-052 | whether the same applies when the agent or caretaker who listed the home is removed (Q-055) |
+| 2 | E1 | ends | The renter checked in and recorded a match, and landlord and renter have both signed the contract in the app within 5 days of the match | landlord, directly, counted toward the first rent, when the second signature is recorded | none | 5 signing days | at the second signature | Q-017, Q-039, Q-040, Q-044 (g), Q-051 (R-13), Q-054 | design input: whether E1 can end a hold while a report of renting elsewhere is open, and what follows for a signed deal if that report is then found true or false (F-037, R-27 (d), PQ-80) |
+| 3 (fixed by Q-045) | E20 | ends | A disagreement over a hold outcome was raised and the support team did not decide it in time: 48 hours for a disagreement other than a mismatch alert, 3 days from the report for a report of renting elsewhere | renter: refund | none (Q-045 names only the refund) | 48 hours; 3 days from the report | when the time limit passes | Q-020, Q-045, Q-072, Q-074 (point 2) | whether a mismatch alert not decided within 24 hours also ends here (reading R-20, Q-055); design input: E20 against E9 (b) when the lister's 48 hours would end after the 3 days (F-035, PQ-80) |
+| 4 | E10 | ends | The support team confirms a mismatch alert the renter raised | renter: refund | landlord: 1; the agent or caretaker who listed the home: 1 | support decides within 24 hours | at the confirmation | Q-020, Q-042, Q-052 | none |
+| 5 (fixed by Q-074 point 1) | E18 | ends | Before a match, the landlord rented the home to someone else (marked rented in the app, or a report that counts as true or that the lister admits) after a missed viewing step: at that time, the renter's latest viewing request had gone more than 12 hours without an answer (rule 8) | renter: refund | as in E6: when an agent or caretaker listed the home, 1 to them and 1 to the landlord; when the landlord listed it, 1 to the landlord | 12 hours to answer a request; 48 hours to answer a report; 3 days to decide | at the marking, or when the report counts as true or is admitted | Q-074 (point 1), Q-059, Q-062 (R-21), Q-064, Q-067, Q-079 (caretaker) | readings R-27 (a) to (c); R-27 (a) and (c) (how "first" is timed) are design inputs (PQ-80) |
+| 6 | E8 | ends | After the renter recorded a match, the landlord refuses to rent, including renting the home to someone else during the signing days, known from the landlord marking it rented or from a report that counts as true or that the lister admits (backing out) | renter: refund | landlord: 1 | 5 signing days; 48 hours to answer a report; 3 days to decide | at the refusal or marking, or when the report counts as true or is admitted | Q-039, Q-066, Q-072, Q-074 (points 2 and 3), Q-079 (caretaker) | a report the renter made found false: E19; one the support team made found false: rule 13 |
+| 7 | E17 (a) | ends | 5 days after the match, the renter has signed the contract and the landlord has not | renter: refund | landlord: 1 | 5 signing days | when the 5 days end | Q-044 (g), Q-054, Q-056 | none |
+| 8 | E9 (b) | ends | Before a match, a report of renting elsewhere was made with no missed viewing step before it (see E18), and the lister (landlord, agent or caretaker) did not answer the support team within 48 hours of being asked, so the report counts as true | renter: refund | when an agent or caretaker listed the home, 1 to them and 1 to the landlord; when the landlord listed it, 1 to the landlord | 48 hours from being asked; 3 days from the report | when those 48 hours end | Q-072, Q-074 (points 1 and 2), Q-076, Q-079 (caretaker) | design input: by when the support team must ask the lister, so that the 48 hours fit inside the 3 days (F-035, PQ-80) |
+| 9 | E9 (c) | ends | Before a match, a report of renting elsewhere with no missed viewing step before it: the lister disputed it and the support team found it true | renter: refund | landlord: 1 | 48 hours to answer; 3 days to decide | at the support team's decision | Q-073, Q-074 (points 1 and 3) | none |
+| 10 | E9 (d) | ends | Before a match, a report of renting elsewhere with no missed viewing step before it: the lister answered within 48 hours and agrees the home was rented to someone else | renter: refund | none | 48 hours to answer; 3 days to decide | at the support team's decision | Q-066, Q-072, Q-074 (point 1), Q-076 | none |
+| 11 | E9 (a) | ends | Before a match, the landlord marks the home rented to someone else in the app, with no missed viewing step before it (see E18) | renter: refund | none | none | at the marking | Q-066, Q-074 (point 1) | none |
+| 12 | E7 | ends | The renter checked in within 30 minutes of the confirmed time and the lister did not tap "I'm here" within those 30 minutes (lister absent) | renter: refund | when an agent or caretaker listed the home, 1 to them and 1 to the landlord (R-21); when the landlord listed it, 1 to the landlord | 30-minute check-in window | 30 minutes after the confirmed time | Q-039, Q-057, Q-059, Q-062 (R-21), Q-064, Q-067 | design input: a viewing confirmed at or near the hold end (F-033, PQ-80) |
+| 13 | E6 | ends | (a) The renter's latest viewing request had no answer (no confirmation and no different time offered inside the hold) within 12 hours, and the renter cancels; (b) the hold reaches its end with the renter's latest request still unanswered; (c) the renter turned down the first offered time and the lister offered no second time within 12 hours | renter: refund | as in E7 | 12 hours to answer; 12 hours for a second offer; 24-hour one-time extension; 3-day hold | (a) at the cancel; (b) at the hold end; (c) when those 12 hours end | Q-039, Q-044 (e), Q-051 (R-10), Q-059, Q-062 (R-21), Q-064, Q-065, Q-067, Q-069, Q-071, Q-074 (point 4), Q-077 (R-25) | design input: the second offer or its viewing falling at the end of the extension (F-033, PQ-80) |
+| 14 | E4 | ends | The landlord changes the contract terms after the renter paid, and the renter does not accept the change | renter: refund | none | none | when the renter does not accept | Q-039, Q-041 | none |
+| 15 | E17 (c) | ends | 5 days after the match, neither landlord nor renter has signed | renter: refund | none | 5 signing days | when the 5 days end | Q-044 (g), Q-054 | none |
+| 16 | E14 (b) | ends | The only viewing time the lister offers is after the hold would end, and the renter cancels | renter: refund | none | 3-day hold | at the cancel | Q-044 (d) | none |
+| 17 | E19 | ends | The support team finds false a report of renting elsewhere that the renter made | landlord, at once (change of mind); no refund | none; the support team can remove a repeat false reporter (Q-074 point 3, reading R-29) | 3 days to decide | at the support team's decision | Q-073, Q-074 (point 3), Q-076, Q-079 | a report the support team made and finds false is not E19: rule 13 (R-31) |
+| 18 | E5 | ends | The lister confirmed a viewing time in the app and the renter did not check in within 30 minutes of it, also when the lister did not check in either | landlord, when the missed viewing is recorded; no refund | none | 30-minute check-in window | 30 minutes after the confirmed time | Q-039, Q-057, Q-062 (R-22) | design input: a viewing confirmed at or near the hold end (F-033, PQ-80) |
+| 19 | E13 | ends | Renter and lister both checked in within 30 minutes of the confirmed time, and the renter records neither match nor mismatch before the hold ends | landlord, at once when the hold ends (change of mind) | none | 30-minute check-in window; 3-day hold as extended | at the hold end | Q-044 (c), Q-057 | design input: the renter must have time to record a verdict after the check-in window and before the hold ends; E14 (a) ends the extension exactly at the viewing time (F-033, PQ-80) |
+| 20 | E12 | ends | Change of mind through viewing timing: (a) the renter has not asked for a viewing at least 24 hours before the hold ends; (b) the renter turned down both times the lister offered inside the hold (the first, and a second offered within 12 hours of the first refusal); (c) the renter neither accepted nor turned down an offered time before the hold, as extended, ends; (d) after a request went 12 hours without an answer, the renter asks again after the 24-hour mark | landlord, at once; no refund | none | 24-hour request deadline; 12 hours to answer; 12 hours for a second offer; 24-hour one-time extension | (a) at the 24-hour mark; (b) at the second refusal; (c) at the hold end; (d) at that request (reading R-28) | Q-044 (b), Q-065, Q-069, Q-070, Q-071, Q-074 (point 4) | design input: what the app shows and does when the renter tries to ask again after the mark (F-036, PQ-80); CON-003 applies |
+| 21 | E17 (b) | ends | 5 days after the match, the landlord has signed and the renter has not, including a renter who cancelled or refused the contract after the match (rule 14, R-30) | landlord, at once when the 5 days end (change of mind) | none | 5 signing days | when the 5 days end | Q-044 (g), Q-054, Q-079 | design input: whether a hold may end before the 5 days once the landlord has signed and the renter has refused (rule 14, PQ-80) |
+| 22 | E3 | ends | Before a match, the renter refuses the same contract terms that were shown before paying | landlord, at once (change of mind) | none | none | at the refusal | Q-041, Q-044 (h), Q-079 | after a match: rule 14 (E17) |
+| 23 | E2 | ends | Before a match, the renter changes their mind and cancels, in a case no higher row covers | landlord, at once; no refund | none | none | at the cancel | Q-005, Q-033, Q-044 (h), Q-079 | after a match: rule 14 (E17) |
+| none | E16 | not decided | Payment fails or is reversed, or the app or payment service is down | not decided | not decided | not decided | not decided | none | Q-043; excluded from every oracle until answered |
+| none | E11 | extends | The support team rejects a mismatch alert | no change | none | support decides within 24 hours | the hold continues for its remaining time plus the time the review took; others can reserve again only once the hold ends | Q-042, Q-044 (a) | design input: combining with other extensions (PQ-80) |
+| none | E14 (a) | extends | The only viewing time the lister offers is after the hold would end, and the renter accepts it | no change | none | 30-minute check-in window | moves to that viewing time; another row then ends the hold | Q-044 (d) | design input: how long after the viewing time the hold must run so that check-in and the verdict fit (F-033, PQ-80) |
+| none | E21 | extends | The renter turns down the first viewing time the lister offered | no change | none | 24 hours, once per hold; 12 hours for a second offer | moves 24 hours later, once per hold, so the second offer and the viewing fit | Q-071, Q-077 (R-25) | design input: a second offer at the end of the extension (F-033, PQ-80) |
+| none | E22 | extends | A report of renting elsewhere is open | no change | none | 48 hours to answer; 3 days to decide | does not end before the report's outcome row (rule 10), at most 3 days after the report (E20); the home takes no new reservations from the report on | Q-072, Q-074 (point 2) | design input: which rows may end the hold while the report is open (R-27 (d), F-037), and the hold end after a support-team report found false (rule 13) (PQ-80) |
+| none | E23 | extends | The renter records a match | no change | none | 5 signing days | the 3-day end no longer applies: the home stays held for the renter until the second signature (E1) or 5 days after the match (E17), whichever comes first, and nobody else can reserve it | Q-054, Q-056 | none |
+
+Why each row sits where it does (rule 5; the orders fixed by an owner answer
+are binding, the rest are design inputs):
 
 - E15 first: every hold on a removed landlord's home ends with a full refund
   (Q-044 (f), Q-052).
@@ -404,11 +496,16 @@ Why each row sits where it does (rule 5):
   is refunded, not change of mind (Q-044 (d), (e)).
 - E19 pays the landlord (Q-076), so it sits below the refund rows (R-26);
   its facts exclude those of E9 (c) and E20, and while a report is open
-  only E15, E20 and the report's outcome rows can end the hold (R-27 (d)).
-- Every other order follows reading R-26: rows that refund the renter sit
+  only E15, E20 and the report's outcome rows can end the hold (R-27 (d),
+  design input).
+- E2 and E3 apply only before a match (Q-079), so they never compete with
+  the after-match rows E1, E8 and E17 (rule 14).
+- Every other order follows reading R-26 (design input): rows that refund the renter sit
   above rows that pay the landlord, and within each group the more specific
   facts sit higher. No two rows in that group are known to share facts; the
-  order only decides facts that complete at the same moment.
+  order only decides facts that complete at the same moment. The design's
+  state flow (CON-007) may refine this order only where every outcome above
+  is kept.
 
 "Renter cannot view within the 3 days" (Q-020) is shown through E5 to E7
 and E14 (Q-039, Q-044), not by the renter's word.
@@ -462,6 +559,18 @@ part left open under Q-073.
 | R-28 | A renter who asks again after the 24-hour mark has changed their mind, and the hold ends at that request | E12 (d) | Q-074 "after it = change of mind"; Q-070 "a change-of-mind hold ends right away"; Q-077 "Approve all" (SRC-023) |
 | R-29 | A "repeat false reporter" is a renter with more than one report of renting elsewhere found false; the support team may, not must, remove them | rule 10, E19, FR-031, RISK-019 | Q-074 "the team can remove repeat false reporters"; Q-077 "Approve all" (SRC-023) |
 
+Status of R-25 to R-29 since Q-078 (SRC-024). All stay confirmed and none is
+withdrawn. Outcome rules (binding requirements): R-25 (the second offered
+time falls inside the hold as extended by 24 hours), R-27 (b) (the strike for
+a missed step first is the E6 strike), the change-of-mind outcome of R-28,
+and R-29. Design inputs (komy's confirmed intent that the design's hold
+state flow starts from and must honour, or raise with komy where a timer
+combination shows it cannot be honoured, CON-007): R-26 (row order where no
+answer ranks two rows), R-27 (a) and (c) (how "first" is timed), R-27 (d)
+(which rows may end a hold while a report is open), and the timing part of
+R-28 (the hold ends at that request). R-29 counts only reports the renter
+made (Q-079).
+
 ## Readings awaiting komy's confirmation
 Small readings the analyst made where the answers leave room. None is a
 decision. R-15 to R-20 are asked in Q-055 (non-blocking, Gate 3). No
@@ -475,6 +584,15 @@ must-level oracle depends on one unless it says so.
 | R-18 | An agent's or caretaker's own strikes follow the same rule as a landlord's: 3 unexpired strikes and they are removed | FR-031 | Q-052 "also get their own strikes" |
 | R-19 | A rented home's tour is still kept one year from the rented date (R-04), while its move-in photos follow Q-053 | FR-025 | Q-024, Q-053 |
 | R-20 | "A dispute not decided in time = renter refunded" also covers a mismatch alert not decided within 24 hours | NFR-009, FR-022 | Q-045 |
+
+R-30 and R-31 apply komy's answer to Q-079 (SRC-024) and are proposed for
+confirmation at requirements approval in PQ-81 (non-blocking). Both follow
+from the answer's own words; neither sets a new fee or strike outcome.
+
+| Id | Reading | Used in | Recorded words |
+| --- | --- | --- | --- |
+| R-30 | "After a match the existing rules apply" means a renter who cancels or refuses the contract after a match is a renter who has not signed: the hold does not end in E2 or E3, and at the end of the 5 signing days it ends in E17 (b) (fee to the landlord) if the landlord has signed, or E17 (c) (refund, no strike) if neither has, unless E15, E1, E20, E8 or E19 ends it first | rule 14, E2, E3, E17 (b), BR-008, FR-021 | Q-079 "renter cancel and refuse-contract pay the landlord only before a match, after a match the existing rules apply" |
+| R-31 | "A mistaken report by the support team does not punish the renter" means E19 does not apply to such a report, no one gets a strike from it, and the hold carries on under the other rows, so the renter's fee goes as the row that ends the hold says | rule 13, E19, E22, RISK-019, VER-054 | Q-079 "a false rented-elsewhere report costs the renter the fee only when the renter made it, a mistaken report by the support team does not punish the renter" |
 
 ## BR-001 - Every listing has a tour filmed in the app by its lister, and renters check it against the real home
 Owning-gate: 2
@@ -594,17 +712,17 @@ Open-questions: Q-030, Q-043
 Owning-gate: 2
 Links: OUTCOME-001
 Applies-to: Kenya and Qatar (Kenya payment rules: RISK-004; Qatar: pending RN-05)
-Statement: A renter with an account may pay a reservation fee, a share of the monthly rent, that holds the home for 3 days, during which nobody else can reserve it; the hold ends earlier or later only as the "Hold end states" table says; the money is held by a licensed payment provider, not the app, until the outcome is clear; the fee goes only to the landlord, never to an agent or caretaker; every hold ends in exactly one "ends" row of that table, which names who gets the fee and when, who gets a strike and how many, and when the hold ends; when two rows could apply, the higher row wins (Q-075); the app support team settles disagreements.
-Source: SRC-009 (Q-001), SRC-010 (Q-005, Q-017), SRC-012 (Q-020, Q-021), SRC-013 (Q-033, Q-039, Q-040, Q-041, Q-042), SRC-014 (Q-044, Q-045), SRC-015 (Q-054), SRC-016 (Q-056, Q-057, Q-059), SRC-017 (Q-062), SRC-019 (Q-065, Q-066), SRC-020 (Q-069, Q-070), SRC-021 (Q-071, Q-072), SRC-022 (Q-073, Q-074, Q-075), SRC-023 (Q-076, Q-077)
+Statement: A renter with an account may pay a reservation fee, a share of the monthly rent, that holds the home for 3 days, during which nobody else can reserve it; the hold ends earlier or later only as the "Hold end states" table says; the money is held by a licensed payment provider, not the app, until the outcome is clear; the fee goes only to the landlord, never to an agent or caretaker; every hold ends in exactly one "ends" row of that table, which names who gets the fee, whether the renter is refunded, and who gets a strike and how many, within komy's time limits; the exact timing, and which row decides when timers overlap, is set by the design's hold state flow, bound by those outcomes (Q-078, CON-007); the app support team settles disagreements.
+Source: SRC-009 (Q-001), SRC-010 (Q-005, Q-017), SRC-012 (Q-020, Q-021), SRC-013 (Q-033, Q-039, Q-040, Q-041, Q-042), SRC-014 (Q-044, Q-045), SRC-015 (Q-054), SRC-016 (Q-056, Q-057, Q-059), SRC-017 (Q-062), SRC-019 (Q-065, Q-066), SRC-020 (Q-069, Q-070), SRC-021 (Q-071, Q-072), SRC-022 (Q-073, Q-074, Q-075), SRC-023 (Q-076, Q-077), SRC-024 (Q-078, Q-079)
 Rationale: Lets a renter who decided from the tour secure the home while travelling to see it once, with a defined end for every hold so no money is left without an owner.
 Owner: product-owner
 Priority: must
 Consequence-of-omission: No reservations, so the outcome (50 reservations a month) cannot be met; or fees are held with no rule for who gets them.
 Example: Given a renter who reserves on Monday at 10:00 and books a viewing that the lister confirms within 12 hours for Wednesday at 17:00, when the renter checks in at 17:10 and the lister has not tapped "I'm here" by 17:30, then the renter is refunded within 3 days. Given instead a renter who confirms a match on Wednesday at 18:00, then the home stays held for them until both sign or Monday at 18:00, past the 3-day hold, and no one else can reserve it.
-Acceptance-oracle: (1) A reserved home cannot be reserved by anyone else while its hold runs, including the signing days (E23) and an open report of renting elsewhere (E22). (2) The hold ends at the time the "Hold end states" table gives, and at no other time (NFR-001). (3) The fee is a set share of the monthly rent shown before paying. (4) Every hold that ends records exactly one "ends" row; the fee goes to the party, at the moment, and the strikes are given, exactly as that row says; when two rows' facts are complete together, the higher row is the one recorded; E16 (Q-043) is excluded until answered. (5) The fee is never paid to an agent or caretaker account. (6) The app itself never holds the fee; a licensed payment provider does (CON-004). (7) After a match, the landlord receives nothing until both signatures are recorded, the 5 days end with only the landlord's signature (E17 (b)), or a report of renting elsewhere is found false (E19, Q-076).
-Assumptions: R-22, confirmed by komy (Q-062, SRC-017): neither party checked in means E5. The table's order and its reading of Q-074 point 1 rest on readings R-25 to R-29, confirmed by komy (Q-077, SRC-023).
-Dependencies: FR-019, FR-020, FR-021, FR-022, FR-029, FR-031, FR-032, NFR-006, NFR-009, CON-004
-Open-questions: Q-030, Q-043
+Acceptance-oracle: (1) A reserved home cannot be reserved by anyone else while its hold runs, including the signing days (E23) and an open report of renting elsewhere (E22). (2) The hold ends at the moment the design's hold state flow gives (CON-007), within komy's time limits in "Hold end states", and at no other time (NFR-001). (3) The fee is a set share of the monthly rent shown before paying. (4) Every hold that ends records exactly one "ends" row; the fee goes to the party, and the strikes are given, exactly as that row says; when two rows' facts are complete together, the row recorded is the one the state flow selects, which keeps every order an owner answer fixes (rule 5); E16 (Q-043) is excluded until answered. (5) The fee is never paid to an agent or caretaker account. (6) The app itself never holds the fee; a licensed payment provider does (CON-004). (7) After a match, the landlord receives nothing until both signatures are recorded (E1), the 5 days end with only the landlord's signature (E17 (b)), or a report of renting elsewhere the renter made is found false (E19, Q-076, Q-079); a renter who cancels or refuses the contract after a match does not end the hold in E2 or E3, which apply only before a match (Q-079, rule 14, R-30).
+Assumptions: R-22, confirmed by komy (Q-062, SRC-017): neither party checked in means E5. The table's order and its reading of Q-074 point 1 rest on readings R-25 to R-29, confirmed by komy (Q-077, SRC-023); since Q-078 (SRC-024) R-26, R-27 (a), (c), (d) and the timing part of R-28 are design inputs. R-30 and R-31 apply Q-079 and are proposed for confirmation in PQ-81.
+Dependencies: FR-019, FR-020, FR-021, FR-022, FR-029, FR-031, FR-032, NFR-006, NFR-009, CON-004, CON-007
+Open-questions: Q-030, Q-043, PQ-80, PQ-81
 
 ## BR-009 - Renters can judge a home without travelling
 Owning-gate: 2
@@ -1032,14 +1150,14 @@ Owning-gate: 2
 Links: BR-008, BR-012
 Verification: VER-019
 Applies-to: Kenya and Qatar (share and currency: Q-030; Kenya payment rules RISK-004; Qatar pending RN-05)
-Statement: A renter with an account pays the reservation fee, a set share of the home's monthly rent; payment starts a 3-day hold during which no one else can reserve the home; the hold end time moves only as the "extends" rows of the "Hold end states" table say (E11, E14 (a), E21, E22, E23), and the hold ends earlier only when an "ends" row of that table ends it; renter and lister both see when the hold ends, updated after each change.
-Source: SRC-010 (Q-005, Q-017), SRC-012 (Q-021), SRC-014 (Q-044), SRC-016 (Q-056), SRC-020 (Q-070), SRC-021 (Q-071, Q-072), SRC-022 (Q-074, Q-075)
+Statement: A renter with an account pays the reservation fee, a set share of the home's monthly rent; payment starts a 3-day hold during which no one else can reserve the home; the hold end time moves only as the "extends" rows of the "Hold end states" table say (E11, E14 (a), E21, E22, E23), and the hold ends earlier only when an "ends" row of that table ends it; how extensions combine and the exact end moment are set by the design's hold state flow (CON-007); renter and lister both see when the hold ends, updated after each change.
+Source: SRC-010 (Q-005, Q-017), SRC-012 (Q-021), SRC-014 (Q-044), SRC-016 (Q-056), SRC-020 (Q-070), SRC-021 (Q-071, Q-072), SRC-022 (Q-074, Q-075), SRC-024 (Q-078)
 Rationale: Carries out BR-008.
 Owner: product-owner
 Priority: must
 Consequence-of-omission: No reservations; the outcome fails.
 Example: Given a renter who pays at 10:00 on 2027-05-03, when another renter tries to reserve the same home on 2027-05-05, then they are told it is held until 10:00 on 2027-05-06; given that the first renter confirms a match at 09:00 on 2027-05-06, then the home stays held for them until both sign or 09:00 on 2027-05-11.
-Acceptance-oracle: (1) The fee shown equals the set share of the listed monthly rent. (2) Payment starts the hold. (3) A held home cannot be reserved by another renter. (4) Both parties see the hold end time, updated after any change. (5) The hold ends at the time the "Hold end states" table gives (rule 3 and the row that ends it) and at no other time (NFR-001); during the signing days (E23) and an open report (E22) no other renter can reserve the home.
+Acceptance-oracle: (1) The fee shown equals the set share of the listed monthly rent. (2) Payment starts the hold. (3) A held home cannot be reserved by another renter. (4) Both parties see the hold end time, updated after any change. (5) The hold ends at the moment the design's hold state flow gives (CON-007), within komy's time limits and rule 3 of "Hold end states", and at no other time (NFR-001); during the signing days (E23) and an open report (E22) no other renter can reserve the home.
 Assumptions: none
 Dependencies: FR-019
 Open-questions: Q-030
@@ -1050,13 +1168,13 @@ Links: BR-008
 Verification: VER-020, VER-055
 Applies-to: Kenya and Qatar (holding money: RISK-004, CON-004; Qatar pending RN-05)
 Statement: The reservation fee is held by a licensed payment provider, not the app, until an "ends" row of the "Hold end states" table ends the hold; the app records which row ended the hold and instructs the payment provider to pay the landlord's own account or refund the renter exactly as that row's "Fee goes to" column says, at the moment it names; it is never paid to an agent or caretaker.
-Source: SRC-010 (Q-005, Q-017, Q-018 item 3), SRC-012 (Q-020), SRC-013 (Q-033, Q-039, Q-040, Q-041, Q-042), SRC-014 (Q-044, Q-045), SRC-015 (Q-054), SRC-017 (Q-062), SRC-021 (Q-072), SRC-022 (Q-074, Q-075), SRC-023 (Q-076)
+Source: SRC-010 (Q-005, Q-017, Q-018 item 3), SRC-012 (Q-020), SRC-013 (Q-033, Q-039, Q-040, Q-041, Q-042), SRC-014 (Q-044, Q-045), SRC-015 (Q-054), SRC-017 (Q-062), SRC-021 (Q-072), SRC-022 (Q-074, Q-075), SRC-023 (Q-076), SRC-024 (Q-079)
 Rationale: Protects renters from paying for a home that is not as shown, answers the "never pay before viewing" distrust (RISK-001), and gives every hold an end with a named recipient.
 Owner: product-owner
 Priority: must
 Consequence-of-omission: Renters' fees reach landlords before the home is seen, the pattern scams use, or money is held with no rule for who gets it.
 Example: Given a held fee and a viewing time the landlord confirmed in the app, when the renter does not check in at that time, then the hold ends in E5 and the fee is paid to the landlord; given instead that the renter checks in and the landlord is absent, then the hold ends in E7 and the renter is refunded within 3 days; given a renter who records a match at 11:00 on day 2, when the landlord signs at 15:00 and the renter signs at 18:00 the same day, then the fee is paid to the landlord at 18:00 and not before.
-Acceptance-oracle: (1) For every "ends" row of "Hold end states", the fee goes to the party in that row's "Fee goes to" column at the moment it names, and to no one else. (2) Every payment to the landlord reaches the landlord's own account, marked as part of the first rent. (3) Every refund is sent within 3 days of the row being recorded (NFR-006). (4) No fee is ever paid to an agent or caretaker account. (5) Both parties get a record of the row that ended the hold and where the fee went. (6) After a match, the landlord receives nothing until E1, E17 (b) or E19 ends the hold. (7) E16 (Q-043) is excluded from this oracle until answered.
+Acceptance-oracle: (1) For every "ends" row of "Hold end states", the fee goes to the party in that row's "Fee goes to" column at the moment it names, and to no one else. (2) Every payment to the landlord reaches the landlord's own account, marked as part of the first rent. (3) Every refund is sent within 3 days of the row being recorded (NFR-006). (4) No fee is ever paid to an agent or caretaker account. (5) Both parties get a record of the row that ended the hold and where the fee went. (6) After a match, the landlord receives nothing until E1, E17 (b) or E19 (a report the renter made, found false) ends the hold; a renter's cancel or refusal of the contract after a match pays the landlord nothing by itself, because E2 and E3 apply only before a match (Q-079, R-30). (7) E16 (Q-043) is excluded from this oracle until answered.
 Assumptions: Q-044 (g) settles the earlier conflict between Q-017 (fee paid to the landlord on a match) and Q-039 (full refund when the landlord refuses after a match): the fee is paid only when both sides sign, so a landlord refusal after a match (E8) refunds money still held. Q-054 sets the 5-day signing limit and its outcomes (E17).
 Dependencies: FR-020, FR-023, FR-029, FR-031, FR-032, NFR-006, NFR-009, CON-004
 Open-questions: Q-043
@@ -1186,30 +1304,30 @@ Links: BR-008, BR-001
 Verification: VER-044
 Applies-to: Kenya and Qatar
 Statement: During a hold, the renter requests a viewing time in the app and the lister (the landlord, or the agent or caretaker who listed the home, Q-059) answers it in the app by confirming it or offering a different time, under rule 8 of "Hold end states" (the 24-hour mark, the 12 hours to answer, asking again, a second offer); at the viewing, the renter checks in with the phone's location and the lister taps "I'm here" with the phone's location, under rule 9 (30 minutes either side of the confirmed time); the app records every request, answer, acceptance, refusal and check-in with its time, and check-ins with their location, so that which of the rows E5, E6, E7, E12, E13, E14 and E21 applies, and when, follows from these records without relying on either party's word; either party may dispute a record, and the support team decides within 48 hours (NFR-009).
-Source: SRC-013 (Q-039), SRC-014 (Q-044, Q-051), SRC-016 (Q-057, Q-059), SRC-017 (Q-062), SRC-019 (Q-065), SRC-020 (Q-069, Q-070), SRC-021 (Q-071), SRC-022 (Q-074), SRC-023 (Q-077)
+Source: SRC-013 (Q-039), SRC-014 (Q-044, Q-051), SRC-016 (Q-057, Q-059), SRC-017 (Q-062), SRC-019 (Q-065), SRC-020 (Q-069, Q-070), SRC-021 (Q-071), SRC-022 (Q-074), SRC-023 (Q-077), SRC-024 (Q-078)
 Rationale: komy chose these records as the proof that separates "could not view" (refund) from "changed my mind" or "did not come" (no refund) (review finding F-001).
 Owner: product-owner
 Priority: must
 Consequence-of-omission: Refund disputes turn on one person's word against another's.
 Example: Given a renter who requests a viewing at 09:00 for 17:00 the same day, when the lister confirms at 10:30, the renter checks in at 17:02 and the lister taps "I'm here" at 16:55, then both are recorded as present; given instead that the renter checks in at 17:02 and the lister taps "I'm here" only at 17:31, then the lister counts as absent and the hold ends in E7 with a refund. Given a hold ending at 10:00 on day 3 and a request made at 20:00 on day 1 that is still unanswered at 08:00 on day 2, then the renter may cancel with a full refund (E6 (a)) or ask again until 10:00 on day 2; a renter who asks again at 11:00 on day 2 has changed their mind (E12 (d)); a renter who does nothing reaches 10:00 on day 3 with the request unanswered, and the hold ends in E6 (b) with a refund.
-Acceptance-oracle: (1) A viewing time can only be requested, answered, accepted or refused in the app, by the renter and by the account that listed the home. (2) Each request, answer (confirmation or offered time), acceptance and refusal is recorded with its time, and the 12-hour limit and the 24-hour mark are visible to both parties. (3) The renter's check-in and the lister's "I'm here" each record time and phone location, and one made more than 30 minutes before or after the confirmed viewing time does not count. (4) The app books no request made after the 24-hour mark and none for a time after the hold ends (Q-065). (5) Once a request goes 12 hours without an answer, the renter is offered "cancel with full refund" and, only before the 24-hour mark, "ask again", which starts a new 12 hours; after the mark, asking again is recorded as E12 (d) (Q-074 point 4). (6) When the only offered time is after the hold would end, the renter is offered "accept and extend the hold" (E14 (a)) and "cancel with full refund" (E14 (b)). (7) For every test hold, the row among E5, E6, E7, E12, E13, E14 and E21 that "Hold end states" gives for the recorded facts is the one applied, at the moment the row names.
-Assumptions: The 12 hours count from the renter's request (R-10, confirmed Q-051). R-22, confirmed by komy (Q-062, SRC-017): when neither checks in, E5 applies. How close the phone must be to the home to count as checked in is a Gate 3 detail; RISK-018 covers location failures and faking. Reading R-25, confirmed by komy (Q-077, SRC-023): the second offered time must fall inside the extended hold. Reading R-28, confirmed by komy (Q-077, SRC-023): asking again after the 24-hour mark ends the hold at that request.
-Dependencies: FR-020, NFR-009
-Open-questions: none
+Acceptance-oracle: (1) A viewing time can only be requested, answered, accepted or refused in the app, by the renter and by the account that listed the home. (2) Each request, answer (confirmation or offered time), acceptance and refusal is recorded with its time, and the 12-hour limit and the 24-hour mark are visible to both parties. (3) The renter's check-in and the lister's "I'm here" each record time and phone location, and one made more than 30 minutes before or after the confirmed viewing time does not count. (4) The app books no viewing from a request made after the 24-hour mark, and none for a time after the hold ends (Q-065). (5) Once a request goes 12 hours without an answer, the renter is offered "cancel with full refund" and, before the 24-hour mark, "ask again", which starts a new 12 hours; a renter who asks again after the mark gets no booking (oracle 4) and the hold ends in E12 (d), fee to the landlord (Q-074 point 4, R-28); before the renter can do so, the app tells them that asking again after the mark counts as a change of mind with no refund, and that doing nothing keeps the refund of E6 (b) (CON-003); the exact screens and steps are design input (PQ-80). (6) When the only offered time is after the hold would end, the renter is offered "accept and extend the hold" (E14 (a)) and "cancel with full refund" (E14 (b)). (7) For every test hold, the row among E5, E6, E7, E12, E13, E14 and E21 that "Hold end states" gives for the recorded facts is the one applied, at the moment the design's hold state flow names (CON-007).
+Assumptions: The 12 hours count from the renter's request (R-10, confirmed Q-051). R-22, confirmed by komy (Q-062, SRC-017): when neither checks in, E5 applies. How close the phone must be to the home to count as checked in is a Gate 3 detail; RISK-018 covers location failures and faking. Reading R-25, confirmed by komy (Q-077, SRC-023): the second offered time must fall inside the extended hold. Reading R-28, confirmed by komy (Q-077, SRC-023): asking again after the 24-hour mark ends the hold at that request; its timing part is a design input since Q-078 (SRC-024). How late in the hold a viewing may be confirmed so that check-in and the verdict fit before the hold ends is a design input (F-033, PQ-80).
+Dependencies: FR-020, NFR-009, CON-007
+Open-questions: PQ-80
 
 ## FR-031 - Strikes and removal of landlords, agents and caretakers
 Owning-gate: 2
 Links: BR-006, BR-002
 Verification: VER-045, VER-054, VER-055
 Applies-to: Kenya and Qatar
-Statement: Landlords, and the agents and caretakers who list for them, get strikes exactly as the "Strikes" column of the "Hold end states" table says for the row that ended the hold, and no others; each hold ends in one row, so one hold never gives one person the strikes of two rows; when an agent or caretaker fails a duty they carry for the landlord (confirming viewing times, attending, answering questions, attaching the contract), both get a strike (Q-059), which the table applies in E6, E7, E9 (b) (Q-076) and E18 (reading R-21 as confirmed in Q-062 and changed by Q-064 and Q-067); strikes expire after 12 months; at 3 strikes the person is removed: their approval is withdrawn, the badge removed and their listings stop being shown, and a hold on one of a removed landlord's homes ends in E15. Forged documents mean removal at once, without strikes, decided by the registration approver and checked by the backup person. A removed person cannot sign up again with the same ID: a sign-up whose ID number matches the scrambled marker kept for 5 years after removal (FR-025, Q-058) is refused. The support team can remove a renter who repeatedly makes reports of renting elsewhere that are found false (Q-074 point 3, reading R-29).
-Source: SRC-013 (Q-039, Q-042), SRC-014 (Q-044, Q-051, Q-052), SRC-015 (Q-054), SRC-016 (Q-058, Q-059), SRC-017 (Q-062, Q-063), SRC-018 (Q-064), SRC-019 (Q-066, Q-067), SRC-021 (Q-072), SRC-022 (Q-073, Q-074, Q-075), SRC-023 (Q-076, Q-077)
+Statement: Landlords, and the agents and caretakers who list for them, get strikes exactly as the "Strikes" column of the "Hold end states" table says for the row that ended the hold, and no others; each hold ends in one row, so one hold never gives one person the strikes of two rows; when an agent or caretaker fails a duty they carry for the landlord (confirming viewing times, attending, answering questions, attaching the contract), both get a strike (Q-059), which the table applies in E6, E7, E9 (b) (Q-076; caretakers carry the same report duty and strike as agents, Q-079) and E18 (reading R-21 as confirmed in Q-062 and changed by Q-064 and Q-067); strikes expire after 12 months; at 3 strikes the person is removed: their approval is withdrawn, the badge removed and their listings stop being shown, and a hold on one of a removed landlord's homes ends in E15. Forged documents mean removal at once, without strikes, decided by the registration approver and checked by the backup person. A removed person cannot sign up again with the same ID: a sign-up whose ID number matches the scrambled marker kept for 5 years after removal (FR-025, Q-058) is refused. The support team can remove a renter who repeatedly makes reports of renting elsewhere that are found false (Q-074 point 3, reading R-29); only reports the renter made count (Q-079).
+Source: SRC-013 (Q-039, Q-042), SRC-014 (Q-044, Q-051, Q-052), SRC-015 (Q-054), SRC-016 (Q-058, Q-059), SRC-017 (Q-062, Q-063), SRC-018 (Q-064), SRC-019 (Q-066, Q-067), SRC-021 (Q-072), SRC-022 (Q-073, Q-074, Q-075), SRC-023 (Q-076, Q-077), SRC-024 (Q-079)
 Rationale: Gives RISK-002 (fake listings) a step that stops a bad landlord or go-between, not only one listing, and a fast stop for forgery (review finding F-009).
 Owner: product-owner
 Priority: must
 Consequence-of-omission: A landlord or go-between proven to mislead renters, or caught forging documents, could keep listing or sign up again.
 Example: Given a landlord with 2 strikes from the last 12 months, when the support team confirms a mismatch on another of their homes, then the landlord has 3 strikes and is removed, their listings stop being shown, and a renter holding one of their homes is refunded in full; given a landlord whose only strike is 13 months old, then it no longer counts.
-Acceptance-oracle: (1) For every "ends" row of "Hold end states", on a home the landlord listed and on one an agent or caretaker listed, exactly the strikes in that row's "Strikes" column are added, each with its date and the row as reason, and no others. (2) A report of renting elsewhere left unanswered for 48 hours (E9 (b)) adds 1 strike to the agent or caretaker who listed and 1 to the landlord, or 1 to a landlord who listed; one the lister admits before a match (E9 (d)) adds none (Q-076). (3) A strike older than 12 months no longer counts, and at 3 counting strikes the person is removed: approval withdrawn, badge removed, listings no longer shown. (4) Every hold on a removed landlord's home ends in E15. (5) A forgery removal is recorded with the approver's decision and the backup person's check. (6) Sign-up with the ID number of a person removed in the last 5 years is refused. (7) The support team can remove a renter with more than one report of renting elsewhere found false, and cannot do so on one such report (R-29).
+Acceptance-oracle: (1) For every "ends" row of "Hold end states", on a home the landlord listed and on one an agent or caretaker listed, exactly the strikes in that row's "Strikes" column are added, each with its date and the row as reason, and no others. (2) A report of renting elsewhere left unanswered for 48 hours (E9 (b)) adds 1 strike to the agent or caretaker who listed and 1 to the landlord, or 1 to a landlord who listed, with a caretaker treated as an agent (Q-079); one the lister admits before a match (E9 (d)) adds none (Q-076); a report the support team made and finds false adds none (rule 13, R-31). (3) A strike older than 12 months no longer counts, and at 3 counting strikes the person is removed: approval withdrawn, badge removed, listings no longer shown. (4) Every hold on a removed landlord's home ends in E15. (5) A forgery removal is recorded with the approver's decision and the backup person's check. (6) Sign-up with the ID number of a person removed in the last 5 years is refused. (7) The support team can remove a renter with more than one report of renting elsewhere, made by that renter, found false, and cannot do so on one such report (R-29, Q-079).
 Assumptions: Reading R-18: an agent's or caretaker's own strikes follow the same 3-strike rule; komy to confirm (Q-055). R-21 (which agent failures give strikes) is confirmed by komy in Q-062 and changed in Q-064 (SRC-018) so a landlord who lists their own home also gets a strike in E6 and E7, and R-23 (5 years count from removal) in Q-063 (SRC-017). Whether E15 also applies when the agent or caretaker of a home on hold is removed is asked in Q-055. The E18 strike and "repeat false reporter" rest on readings R-27 (b) and R-29, confirmed by komy (Q-077, SRC-023). How a removed renter is kept from signing up again is a Gate 3 detail.
 Dependencies: FR-022, FR-021, FR-002, FR-024, FR-025, FR-029
 Open-questions: Q-055
@@ -1282,17 +1400,17 @@ Assumptions: How the tenant withdraws, how long the permission record and the te
 Dependencies: FR-004, FR-005
 Open-questions: Q-036, Q-055
 
-## NFR-001 - The hold ends exactly when the Hold end states table says
+## NFR-001 - The hold ends exactly when the design's hold state flow says, within komy's time limits
 Owning-gate: 2
 Links: FR-020
-Verification: VER-019
+Verification: VER-019, VER-056
 Applies-to: Kenya and Qatar
 Quality: correctness (timing)
-Source: SRC-010 (Q-017), SRC-014 (Q-044), SRC-016 (Q-056), SRC-020 (Q-070), SRC-021 (Q-071, Q-072), SRC-022 (Q-074, Q-075)
+Source: SRC-010 (Q-017), SRC-014 (Q-044), SRC-016 (Q-056), SRC-020 (Q-070), SRC-021 (Q-071, Q-072), SRC-022 (Q-074, Q-075), SRC-024 (Q-078)
 Owner: product-owner
 Priority: must
-Scenario: A renter (source) pays a reservation fee (stimulus) in the live service (environment) on a listing (artifact); the home is held and released automatically at the time the "Hold end states" table gives (response).
-Measure: 100% of holds end within 5 minutes of the time the table gives: the moment named by the "ends" row that ended the hold; for a row that ends "at the hold end", the hold end is 3 days (72 hours) after payment is confirmed, moved only by the "extends" rows E11, E14 (a), E21, E22 and E23 (rule 3); 0 holds end earlier or later than that
+Scenario: A renter (source) pays a reservation fee (stimulus) in the live service (environment) on a listing (artifact); the home is held and released automatically at the moment the design's hold state flow gives (CON-007), within the owner time limits of "Hold end states" (response).
+Measure: 100% of holds end within 5 minutes of the moment the hold state flow gives for the "ends" row that ended the hold; with no "extends" row and no earlier "ends" row, that moment is 72 hours after payment is confirmed; the end moves only through the "extends" rows E11, E14 (a), E21, E22 and E23 (rule 3); 0 holds end at a moment the state flow does not give
 Verification-method: automated test with a controlled clock
 
 ## NFR-002 - A tour lasts 3 to 8 minutes, or up to 12 for homes with more than 4 bedrooms
@@ -1477,6 +1595,17 @@ Source: SRC-008 (points a and b; "Not found: exact s.25/30/31/41 text"); SRC-014
 Owner: data-owner
 Rationale: The profile is sensitive (SRC-011); building without these rules risks a breach of the Act and rework.
 Open-questions: Q-015, Q-036
+
+## CON-007 - The design defines the hold as a tested state flow, bound by komy's outcomes
+Owning-gate: 2
+Links: BR-008, FR-020, FR-021, FR-029, FR-031
+Verification: VER-056
+Applies-to: Kenya and Qatar
+Statement: The design stage must define the reservation hold as a step-by-step state flow (each state the hold can be in, each event and timer that moves it, and the outcome each path reaches) that covers every combination of komy's time limits in "Hold end states": the 3-day hold, the lister's 12 hours to answer a request, the 24-hour request deadline, the lister's 12 hours for a second offer, the one-time 24-hour extension, the 30-minute check-in window, the 5 signing days, the lister's 48 hours to answer a report, the support team's 3 days to decide a report, 24 hours for a mismatch alert and 48 hours for other disagreements, together with the other "extends" rows (E11, E14 (a), E22, E23). Every path must end in exactly one outcome that the table gives (who gets the fee, whether the renter is refunded, who gets strikes); the flow may settle timing and precedence but may not create, drop or change an outcome or a time limit, and must keep every order an owner answer fixes (rule 5). The design inputs marked in "Hold end states" are its starting point; each timing corner in PQ-80 must have a stated answer in the flow. Each path through the flow has an automated test with a controlled clock. A path whose outcome the table does not settle, or that would need an outcome or limit changed, goes back to komy before design approval.
+Source: SRC-024 (Q-078 "the detailed step-by-step hold timing moves to the design stage to be drawn as a flow and checked with automatic tests, bound by those decisions"); reviews requirements-004 and requirements-005 (timing corners)
+Owner: architect
+Rationale: komy's decision Q-078, after six review passes kept finding new clashes between timers in a prose table; a state flow can be checked for every combination, which prose cannot.
+Open-questions: PQ-80
 
 ## RISK-001 - Renters distrust paying before viewing, and scammers imitate the reservation flow
 Owning-gate: 2
@@ -1702,7 +1831,19 @@ Applies-to: Kenya and Qatar
 Statement: A renter who no longer wants the home could report that the landlord rented it to someone else (review finding F-028 (b)). If the lister does not answer the support team within 48 hours of being asked, the report counts as true (Q-074 point 2), so the renter is refunded and the landlord, and an agent or caretaker who listed, get a strike (E9 (b), Q-076) even when the report was false. A report also pauses the home for new reservations at once (Q-072), so a false report blocks other renters for up to 3 days. This reopens, through a report, the change-of-mind escape that the 24-hour mark (Q-065) and the two-refusal rule (Q-069) closed for viewing requests. What a report must contain, beyond naming the reservation and saying what happened (Q-070), is not set.
 Likelihood: medium
 Impact: medium
-Treatment: proposed reduce: the lister has 48 hours to answer once asked and the support team decides on the evidence within 3 days of the report (Q-074 point 2); a report found false gives the renter no refund and ends the hold with the fee to the landlord (Q-074 point 3, Q-076, E19); the support team can remove repeat false reporters (Q-074 point 3, reading R-29); each report and its outcome is recorded against the renter's account so repeats can be seen (FR-031 oracle (7)); a lister who answers in time is not struck through silence; acceptance is the risk-owner's decision
+Treatment: proposed reduce: the lister has 48 hours to answer once asked and the support team decides on the evidence within 3 days of the report (Q-074 point 2); a report the renter made that is found false gives the renter no refund and ends the hold with the fee to the landlord (Q-074 point 3, Q-076, E19), while a report the support team made and finds false costs the renter nothing (Q-079, rule 13, R-31); by when the support team must ask the lister, so a silent lister cannot escape E9 (b) through a late request, is a design input (F-035, CON-007, PQ-80); the support team can remove repeat false reporters (Q-074 point 3, reading R-29); each report and its outcome is recorded against the renter's account so repeats can be seen (FR-031 oracle (7)); a lister who answers in time is not struck through silence; acceptance is the risk-owner's decision
+Acceptance-owner: risk-owner
+Residual: yes
+
+## RISK-020 - Overlapping timers leave a hold with no outcome, or with an outcome komy did not set
+Owning-gate: 2
+Links: BR-008, FR-021, FR-031
+Verification: VER-056
+Applies-to: Kenya and Qatar
+Statement: The hold runs up to eleven owner time limits and five kinds of extension at once (see CON-007). Six review passes (requirements-001 to requirements-005) each found new combinations the prose table did not settle, for example a viewing confirmed at or near the hold end (F-033), a late support request turning a strike into a plain refund (F-035), a late "ask again" (F-036) and a signature during an open report (F-037). Any combination left out of the design can end a hold with no rule for the fee, or with a fee or strike outcome nobody decided, which touches renters' money and listers' removal.
+Likelihood: high
+Impact: high
+Treatment: proposed reduce: the design defines the hold as a state flow covering every combination of the timers, bound by komy's outcomes, with an automated test per path (CON-007, VER-056); the open corners from reviews 004 and 005 are listed in PQ-80 and each needs a stated answer in the flow; a path the outcomes do not settle goes to komy before design approval; acceptance is the risk-owner's decision
 Acceptance-owner: risk-owner
 Residual: yes
 
@@ -1816,13 +1957,13 @@ Evidence-owner: tester (building team)
 
 ## VER-019 - Reservation fee and 3-day hold
 Owning-gate: 2
-Method: automated test with a controlled clock, checking: (1) the fee equals the set share of rent; (2) payment starts the hold and a second renter cannot reserve while it runs, including the signing days (E23) and an open report (E22); (3) with no "extends" row and no "ends" row before then, the hold ends 72 hours after payment; (4) each "extends" row of "Hold end states" (E11, E14 (a), E21, E22, E23) moves the end exactly as the row says, and E21 only once per hold; (5) no other fact moves the end; (6) a hold ended early by an "ends" row frees the home at the moment the row names (for example E12 (a) at the 24-hour mark); (7) both parties see the end time update after each change
+Method: automated test with a controlled clock, checking: (1) the fee equals the set share of rent; (2) payment starts the hold and a second renter cannot reserve while it runs, including the signing days (E23) and an open report (E22); (3) with no "extends" row and no "ends" row before then, the hold ends 72 hours after payment; (4) each "extends" row of "Hold end states" (E11, E14 (a), E21, E22, E23) moves the end as the design's hold state flow gives (CON-007), and E21 only once per hold; (5) no other fact moves the end; (6) a hold ended early by an "ends" row frees the home at the moment the row names (for example E12 (a) at the 24-hour mark); (7) both parties see the end time update after each change
 Environment: test copy with made-up data and a payment stand-in
 Evidence-owner: tester (building team)
 
 ## VER-020 - Fee release and refund cases
 Owning-gate: 2
-Method: automated test with a controlled clock and a payment stand-in, run once for each decided "ends" row of "Hold end states", checking: (1) the fee goes to the party in the row's "Fee goes to" column at the moment it names; (2) a landlord payment reaches only the landlord's own account, never an agent or caretaker; (3) in E1 nothing is paid before the second signature; (4) each refund is sent within 3 days of the row being recorded; (5) E17 (a), (b) and (c) are each run at the end of the 5 days after a match; (6) both parties' records name the row and where the fee went; (7) E16 is added once Q-043 is answered; E19 pays the landlord at the support team's decision, also after a match
+Method: automated test with a controlled clock and a payment stand-in, run once for each decided "ends" row of "Hold end states", checking: (1) the fee goes to the party in the row's "Fee goes to" column at the moment it names; (2) a landlord payment reaches only the landlord's own account, never an agent or caretaker; (3) in E1 nothing is paid before the second signature; (4) each refund is sent within 3 days of the row being recorded; (5) E17 (a), (b) and (c) are each run at the end of the 5 days after a match, including a renter who cancelled or refused the contract after the match, which pays nothing until E17 (b) or (c) (Q-079, R-30); (6) both parties' records name the row and where the fee went; (7) E19 pays the landlord at the support team's decision, also after a match, only for a report the renter made (Q-079); E16 is added once Q-043 is answered
 Environment: test copy with made-up data and a payment stand-in
 Evidence-owner: tester (building team)
 
@@ -1954,7 +2095,7 @@ Evidence-owner: tester (building team)
 
 ## VER-044 - Viewing booking, landlord confirmation and check-in recorded
 Owning-gate: 2
-Method: automated test with a controlled clock and simulated phone location, by the landlord and by an agent or caretaker who listed, checking: (1) requests are answered (confirmed or a different time offered) within and after 12 hours, and each is recorded with its time; (2) check-in and "I'm here" at and away from the home, and at 29 and 31 minutes from the viewing time, count or not as rule 9 says; (3) a request 25 hours before the hold end is booked, one 23 hours before is not, and one for a time after the hold end is not; (4) after 12 hours without an answer: a cancel gives E6 (a), asking again before the 24-hour mark starts a new 12 hours, asking again after it gives E12 (d), and doing nothing gives E6 (b) at the hold end (Q-074 point 4); (5) offered times: accepted becomes the confirmed time, the first refusal gives E21, a second refusal gives E12 (b), no second offer within 12 hours gives E6 (c), and an offer left unanswered gives E12 (c); (6) for every run, the row among E5, E6, E7, E12, E13, E14 and E21, and its moment, follow from the records alone as "Hold end states" gives them; (7) manual check-in test on a real phone
+Method: automated test with a controlled clock and simulated phone location, by the landlord and by an agent or caretaker who listed, checking: (1) requests are answered (confirmed or a different time offered) within and after 12 hours, and each is recorded with its time; (2) check-in and "I'm here" at and away from the home, and at 29 and 31 minutes from the viewing time, count or not as rule 9 says; (3) a request 25 hours before the hold end is booked, one 23 hours before is not, and one for a time after the hold end is not; (4) after 12 hours without an answer: a cancel gives E6 (a), asking again before the 24-hour mark starts a new 12 hours, asking again after it books nothing, is preceded by the change-of-mind notice, and gives E12 (d), and doing nothing gives E6 (b) at the hold end (Q-074 point 4, FR-029 oracles (4) and (5)); (5) offered times: accepted becomes the confirmed time, the first refusal gives E21, a second refusal gives E12 (b), no second offer within 12 hours gives E6 (c), and an offer left unanswered gives E12 (c); (6) for every run, the row among E5, E6, E7, E12, E13, E14 and E21, and its moment, follow from the records alone as "Hold end states" gives them; (7) manual check-in test on a real phone
 Environment: test copy with made-up data on test phones
 Evidence-owner: tester (building team)
 
@@ -2014,15 +2155,21 @@ Evidence-owner: data-owner
 
 ## VER-054 - Reports of renting elsewhere
 Owning-gate: 2
-Method: automated test with a controlled clock and a payment stand-in, on a home the landlord listed and one an agent listed, checking: (1) a report pauses new reservations at once and keeps the renter's hold open past its normal end until its outcome row (E22); (2) no answer from the lister within 48 hours of being asked ends the hold in E9 (b) at that moment, with a refund, one landlord strike and, when an agent or caretaker listed, one strike to them; (3) a disputed report found true ends in E9 (c), with a refund and one landlord strike; (4) a report not decided 3 days after it was made ends in E20, with a refund and no strike; (5) a report found false ends the hold in E19 with the fee to the landlord at once and no refund, and a report the lister admits before a match ends in E9 (d) with a refund and no strike (Q-076); (6) a report made while a request had gone more than 12 hours unanswered ends in E18 with the E6 strikes, and a missed step after the report does not end the hold (R-27); (7) the support team can remove a renter after a second report found false and not after a first (R-29)
+Method: automated test with a controlled clock and a payment stand-in, on a home the landlord listed, one an agent listed and one a caretaker listed, checking: (1) a report pauses new reservations at once and keeps the renter's hold open past its normal end until its outcome row (E22); (2) no answer from the lister (landlord, agent or caretaker) within 48 hours of being asked ends the hold in E9 (b) at that moment, with a refund, one landlord strike and, when an agent or caretaker listed, one strike to them (Q-079); (3) a disputed report found true ends in E9 (c), with a refund and one landlord strike; (4) a report not decided 3 days after it was made ends in E20, with a refund and no strike; (5) a report the renter made that is found false ends the hold in E19 with the fee to the landlord at once and no refund; a report the support team made that is found false does not end the hold, gives no strike, and the hold then ends in the row its other facts give (Q-079, rule 13, R-31); a report the lister admits before a match ends in E9 (d) with a refund and no strike (Q-076); (6) a report made while a request had gone more than 12 hours unanswered ends in E18 with the E6 strikes, and a missed step after the report does not end the hold (R-27); (7) the support team can remove a renter after a second report of their own found false and not after a first (R-29, Q-079)
 Environment: test copy with made-up data and a payment stand-in
 Evidence-owner: tester (building team)
 
-## VER-055 - One row per hold, and the higher row wins
+## VER-055 - One row per hold, and the agreed precedence decides
 Owning-gate: 2
-Method: automated test with a controlled clock, building holds where the facts of two rows meet, checking: (1) every finished hold records exactly one "ends" row, and no later fact changes its row, fee or strikes; (2) a cancel after a request went 12 hours unanswered gives E6 (a), not E2, and a cancel when only a time after the hold was offered gives E14 (b), not E2; (3) before a match, a landlord marking the home rented with no request unanswered for over 12 hours gives E9 (a) with no strike, and with such a request gives E18 with the E6 strikes (Q-074 point 1); (4) E8 recorded during the signing days gives one landlord strike and no E17 (a) at the 5-day mark; (5) removing the landlord during a hold gives E15 whatever else is pending; (6) a disagreement not decided in time gives E20 over the disputed row; (7) where two rows' facts complete at the same moment, the higher row in the table is recorded (R-26)
+Method: automated test with a controlled clock, building holds where the facts of two rows meet, checking: (1) every finished hold records exactly one "ends" row, and no later fact changes its row, fee or strikes; (2) a cancel after a request went 12 hours unanswered gives E6 (a), not E2, and a cancel when only a time after the hold was offered gives E14 (b), not E2; (3) before a match, a landlord marking the home rented with no request unanswered for over 12 hours gives E9 (a) with no strike, and with such a request gives E18 with the E6 strikes (Q-074 point 1); (4) E8 recorded during the signing days gives one landlord strike and no E17 (a) at the 5-day mark; (5) removing the landlord during a hold gives E15 whatever else is pending; (6) a disagreement not decided in time gives E20 over the disputed row; (7) where two rows' facts complete at the same moment, the row the design's hold state flow selects is recorded, it keeps every order an owner answer fixes, and its fee and strikes are those of a row in the table (R-26, CON-007)
 Environment: test copy with made-up data and a payment stand-in
 Evidence-owner: tester (building team)
+
+## VER-056 - Hold state flow covers every timer combination and is tested path by path
+Owning-gate: 2
+Method: (1) design review at Gate 3: the hold state flow lists every state, event and timer named in CON-007, and every path ends in one outcome that "Hold end states" gives; (2) the review traces each design input in that section (rules 2 to 6, 8 to 10, 13, 14, R-26, R-27 (a), (c), (d), timing of R-28) to where the flow honours it, or to komy's decision where it could not; (3) each timing corner in PQ-80 has a stated answer in the flow; (4) no path creates, drops or changes a fee, refund or strike outcome or an owner time limit; (5) an automated test with a controlled clock exists for each path, including timers that end at the same minute and one minute apart; (6) the test suite passes before delivery; (7) a path the outcomes do not settle is recorded as a question to komy and kept out of the build until answered
+Environment: design review at Gate 3; test copy with made-up data, a controlled clock and a payment stand-in at Gate 4
+Evidence-owner: architect (design review); tester (building team) (tests)
 
 ## Proposed questions
 For the lead to record and ask. Ranked by decision impact. Resolution owner:
@@ -2042,5 +2189,61 @@ this rework of review requirements-004, so PQ-73 is removed. Q-076 and
 Q-077 (komy, 2026-12-23, cited as SRC-023) are answered and applied: the
 outcomes of reports of renting elsewhere in E9 (b), E9 (d) and E19 are set,
 and readings R-25 to R-29 are confirmed, so PQ-76 and PQ-77 are removed.
-No new question is proposed in this pass.
+Q-078 and Q-079 (komy, 2026-12-23, cited as SRC-024) are answered and
+applied in this rework of review requirements-005. No money or strike
+outcome is left undecided, so no blocking question is proposed. Two
+non-blocking questions are proposed, ranked by decision impact:
+
+PQ-80 (non-blocking; Gates 3 and 4)
+- Question: The design will draw the hold as a step-by-step flow and test
+  every path (CON-007). For each timing corner below, the design will
+  propose an answer that keeps your money and strike decisions; do you
+  accept each proposed answer at design approval? Corners from review
+  requirements-005: (1) a viewing confirmed at or near the hold end, so the
+  30-minute check-in window or the renter's verdict would fall after it, and
+  E14 (a), whose extension ends exactly at the viewing time (F-033); (2) the
+  second offered time falling at the end of the 24-hour extension (F-033);
+  (3) the latest time the support team must ask the lister after a report,
+  so the lister's 48 hours fit inside the 3 days and a silent lister still
+  gets the E9 (b) strike (F-035); (4) what the app shows and does when the
+  renter tries to ask again after the 24-hour mark (F-036); (5) whether
+  signing (E1) can end a hold while a report is open, and what happens to a
+  signed deal if the report is then found true or false (F-037, R-27 (d)).
+  Corners from review requirements-004, settled in outcome but not in timing:
+  (6) how two or more extensions combine in one hold (E11, E14 (a), E21, E22)
+  (F-026); (7) how "whichever happened first" is timed between a report and
+  a missed viewing step (F-027, R-27 (a), (c)); (8) "ask again" when less
+  than 24 hours of the hold remain (F-030). Raised in this rework: (9) the
+  hold end after a report the support team made is found false, when the
+  hold ran past its normal end during the check (rule 13, E22); (10)
+  whether a hold may end before the 5 signing days end once the landlord has
+  signed and the renter has refused (rule 14, R-30).
+- Why it matters: Each corner decides when a fee is paid or refunded, and in
+  (3) and (5) whether a strike is given or which row's money outcome
+  applies; if the design cannot answer one within your decisions, it comes
+  back to you as a blocking question.
+- Example answers: "Accept all the design's answers"; "For (1), no viewing
+  may be confirmed later than 2 hours before the hold ends"; "For (3), the
+  support team must ask within 24 hours of the report".
+- Answer owner: komy (architect for the flow; product-owner where a fee or
+  strike moment changes).
+- Due: before design approval (Gate 3); any corner still open, before
+  delivery approval (Gate 4).
+
+PQ-81 (non-blocking; Gate 2)
+- Question: Confirm readings R-30 and R-31 as worded in "Readings awaiting
+  komy's confirmation". R-30: a renter who cancels or refuses the contract
+  after a match is treated as not signing, so after the 5 signing days the
+  landlord gets the fee if the landlord signed, and the renter is refunded
+  if neither signed. R-31: a report the support team made and finds false
+  ends nothing and gives no strike; the hold carries on as if no report had
+  been made.
+- Why it matters: R-30 decides who gets the fee when a deal falls apart at
+  signing; under it a renter who refuses before the landlord signs, where
+  the landlord then never signs, is refunded. R-31 decides whether the
+  renter's hold carries on after a mistaken support-team report.
+- Example answers: "Confirm both"; "R-30: once the renter refuses after a
+  match, the landlord gets the fee at once".
+- Answer owner: komy (product-owner).
+- Due: at requirements approval.
 

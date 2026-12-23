@@ -10,12 +10,12 @@
 Initiative: I-003
 Title: Rental home app with checked video tours (Kenya first, Qatar later)
 Created: 2026-12-18T08:27:53Z
-Status: requirements-rework
-Current-owner: business-analyst
+Status: requirements-review
+Current-owner: independent-challenger
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: requirements-005 CHANGES_REQUESTED: F-026..F-031 closed fixed, new F-032 F-033 F-034 (medium), F-035..F-039 (low) → next: business-analyst
+Latest-handoff: Rework of requirements-005 F-032..F-039 done: hold timing detail moved to design per owner decision Q-078 (CON-007, RISK-020, Q-080), principles per Q-079, owner chose a sixth pass, requirements v008 frozen sha256:cecdf368f2512a59c90fccc81b0f3a488960f946b382772482a122eaa8046a78 → next: independent-challenger
 
 ## Profile
 Profile: sensitive
@@ -66,7 +66,8 @@ Current-handoff: none
 | requirements/v004 | requirements | v004 | sha256:8d9dbd19efb7d76e39f08fbc399c1f260a8d915bd4e10c037c94ea495a4360cb | withdrawn |
 | requirements/v005 | requirements | v005 | sha256:337c0557110cb1b4b6d7a9c505929176527b6a207ad04fa418f3c9c997d4ff6a | withdrawn |
 | requirements/v006 | requirements | v006 | sha256:70480553ae0c08fe1a9cb61df528f8af2c9c45bb12b3226fdcf65d50d4c5dff0 | withdrawn |
-| requirements/v007 | requirements | v007 | sha256:0dd0efab295f31731968571ac62425b21056ae106ab71899abd320edf726f7f9 | candidate |
+| requirements/v007 | requirements | v007 | sha256:0dd0efab295f31731968571ac62425b21056ae106ab71899abd320edf726f7f9 | withdrawn |
+| requirements/v008 | requirements | v008 | sha256:cecdf368f2512a59c90fccc81b0f3a488960f946b382772482a122eaa8046a78 | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -154,6 +155,8 @@ Current-handoff: none
 | Q-077 | non-blocking | 2 | PQ-77 Confirm readings R-26 to R-29 (row order, how first-happened is applied, asking again late ends the hold at once, repeat means more than one false report) | komy | lead | at requirements approval | answered | Approve all (readings R-26 to R-29 confirmed as written in the draft, and R-25 confirmed, closing the open part of Q-073) | komy; user-turn:2026-12-23/Approve all (Q-076, R-25 to R-29) |
 | Q-078 | blocking | 2 | Sixth review pass for requirements: the reviews keep finding new timing clashes in the detailed hold table. Should the requirements keep the owner's money and strike principles and move the detailed hold timing table to the design stage, where it is built and tested as a step-by-step flow? | komy | lead | before requirements freeze | answered | Approve all, continue (lead recommendation approved: the requirements keep komy's money and strike decisions for each situation, the detailed step-by-step hold timing moves to the design stage to be drawn as a flow and checked with automatic tests, bound by those decisions, then a sixth review) | komy; user-turn:2026-12-23/Approve all, continue (timing to design) |
 | Q-079 | blocking | 2 | F-032 F-034 F-038: do renter cancel and refuse-contract pay the landlord only before a match, does a false report cost the renter only when the renter made it, and does the caretaker carry the same report duty and strike as an agent? | komy | lead | before requirements freeze | answered | Approve all, continue (lead recommendation approved: renter cancel and refuse-contract pay the landlord only before a match, after a match the existing rules apply. A false rented-elsewhere report costs the renter the fee only when the renter made it, a mistaken report by the support team does not punish the renter. Caretakers carry the same report duty and strike as agents) | komy; user-turn:2026-12-23/Approve all, continue (timing to design) |
+| Q-080 | non-blocking | 4 | PQ-80 At design approval, accept the design's answer to each of the 10 timing corners from reviews 004, 005 and the rework (listed in 02-requirements PQ-80), bound by the owner's money and strike outcomes | komy | lead | before design approval | open | — | none |
+| Q-081 | non-blocking | 2 | PQ-81 Confirm readings R-30 (after a match, renter cancel or refuse-contract follows E17 b or c) and R-31 (a false report made by the support team costs the renter nothing, no strike, the hold carries on) | komy | lead | at requirements approval | open | — | none |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |
@@ -192,3 +195,4 @@ Coverage: not computed
 | 2026-12-22T23:47:16Z | requirements-review | requirements-rework | business-analyst | requirements-004 CHANGES_REQUESTED: F-001..F-025 closed fixed, new F-026 F-027 F-028 (medium), F-029 F-030 F-031 (low) |
 | 2026-12-23T00:10:07Z | requirements-rework | requirements-review | independent-challenger | Rework of requirements-004 F-026..F-031 done: hold rules rewritten as one ranked table with owner answers Q-073..Q-077, owner chose a fifth pass (Q-075), requirements v007 frozen sha256:0dd0efab295f31731968571ac62425b21056ae106ab71899abd320edf726f7f9 |
 | 2026-12-23T00:13:09Z | requirements-review | requirements-rework | business-analyst | requirements-005 CHANGES_REQUESTED: F-026..F-031 closed fixed, new F-032 F-033 F-034 (medium), F-035..F-039 (low) |
+| 2026-12-23T00:31:48Z | requirements-rework | requirements-review | independent-challenger | Rework of requirements-005 F-032..F-039 done: hold timing detail moved to design per owner decision Q-078 (CON-007, RISK-020, Q-080), principles per Q-079, owner chose a sixth pass, requirements v008 frozen sha256:cecdf368f2512a59c90fccc81b0f3a488960f946b382772482a122eaa8046a78 |

@@ -59,16 +59,19 @@ SRC-021, SRC-022, SRC-023):
   failures, not confirming a viewing time or not attending, and it is one
   strike, not two (Q-064, Q-067). Renting the home to someone else during
   the signing days after a match counts as refusing to rent: the renter is
-  refunded and the landlord gets a strike (Q-066). Before a match, a
-  landlord who rents the home to someone else gets a strike when a report
-  of it counts as true because the lister did not answer the support team
-  within 48 hours (Q-072, Q-074), and the agent or caretaker who listed it
-  gets one too (Q-076), or is proven true after the lister
-  disputed it (Q-074); a landlord who admits the report gets no strike
-  (Q-076); a landlord who marks the home rented in the app
-  before missing any viewing step gets no strike, while one who had already
-  missed a step gets a strike (Q-074). A renter who repeatedly makes false
-  reports of renting elsewhere can be removed (Q-074). Every strike is set
+  refunded and the landlord gets a strike (Q-066). Before a match,
+  when a report says the landlord rented the home to someone else: if the
+  lister (landlord, agent or caretaker) does not answer the support team
+  within 48 hours of being asked, the report counts as true and the
+  landlord gets a strike, and so does the agent or caretaker who listed the
+  home (Q-072, Q-074, Q-076, Q-079); if the lister disputes the report and
+  it is proven true, the landlord gets a strike (Q-074); if the lister
+  admits it, no one gets a strike (Q-076). A landlord who marks the home
+  rented in the app before missing any viewing step gets no strike, while
+  one who had already missed a step gets a strike, and so does the agent or
+  caretaker who listed (Q-074). In all these cases the renter is refunded. A
+  renter who repeatedly makes false reports of renting elsewhere can be
+  removed (Q-074). Every strike is set
   out row by row in the "Hold end states" table in `02-requirements.md`.
 - Tours: filmed in the app by the landlord or their agent while registering
   the home, 3 to 8 minutes long, or up to 12 minutes for a home with more
@@ -108,12 +111,17 @@ SRC-021, SRC-022, SRC-023):
   agent or caretaker (Q-040), and counts toward the first rent. After a
   match it is paid to the landlord only when both landlord and renter have
   signed the contract in the app (Q-044, Q-051). Every way a hold can end
-  is one row of a single ordered table ("Hold end states" in
-  `02-requirements.md`): each row says who gets the fee, who gets a strike
-  and when the hold ends, and when two rows could apply the higher row wins
-  (Q-075). In short: the landlord gets the fee at once if the renter
-  changes their mind, refuses the contract terms shown
-  before paying, does not ask for a viewing at least 24 hours before the
+  is one row of a single table ("Hold end states" in
+  `02-requirements.md`): each row says who gets the fee, whether the renter
+  is refunded and who gets a strike, with komy's time limits (Q-075,
+  Q-078). The detailed step-by-step timing (which timer decides when two
+  overlap, what happens near the end of the hold) is worked out at the
+  design stage as a flow with an automatic test for every path, and may not
+  change any of these money and strike decisions (Q-078). In short: the
+  landlord gets the fee at once if, before a match, the renter changes
+  their mind or refuses the contract terms shown before paying (Q-079;
+  after a match these count as not signing, see the signing days below),
+  does not ask for a viewing at least 24 hours before the
   hold ends (a later request counts as change of mind, and no time after
   the hold can be asked for), turns down both viewing times the lister offers
   inside the hold (Q-065, Q-069; in these two cases the hold ends at once,
@@ -140,12 +148,16 @@ SRC-021, SRC-022, SRC-023):
   or 5 days pass (Q-056). Reports of renting elsewhere: a report names the
   reservation and says what happened (Q-070); it stops new reservations of
   the home at once, while the renter's hold stays (Q-072); whoever listed
-  the home, landlord or agent, must answer the support team within 48 hours
-  of being asked, and no answer means the report counts as true: renter
-  refunded, landlord strike; the support team decides within 3 days of the
-  report (Q-074). A report proven false ends the hold with the fee to the
-  landlord, as a change of mind, and no refund for the renter (Q-074, Q-076); a
-  report proven true after a dispute means a landlord strike (Q-074). When
+  the home, landlord, agent or caretaker, must answer the support team
+  within 48 hours of being asked, and no answer means the report counts as
+  true: renter refunded, landlord strike, and a strike for the agent or
+  caretaker who listed (Q-074, Q-076, Q-079); the support team decides
+  within 3 days of the report (Q-074). A report the renter made that is
+  proven false ends the hold with the fee to the landlord, as a change of
+  mind, and no refund for the renter (Q-074, Q-076); a mistaken report made
+  by the support team costs the renter nothing, and the hold carries on
+  (Q-079); a report proven true after a dispute means a landlord strike
+  (Q-074). When
   a landlord rents elsewhere before a match and also missed a viewing step,
   whichever happened first decides: marked rented first, no strike; missed
   step first, a strike; the renter is refunded either way (Q-074). At the viewing the renter checks
@@ -337,7 +349,7 @@ komy; resolution owner is the lead.
 
 | Id | State | Bears on |
 | --- | --- | --- |
-| Q-001 to Q-007, Q-009, Q-011, Q-014, Q-016 to Q-025, Q-028, Q-031 to Q-034, Q-038 to Q-042, Q-044 to Q-054, Q-056 to Q-077 | answered | scope, users, tours, countries, money, accounts, who lists, occupied homes, checking, refunds, fees, Qatar, measurements, data, contract, languages, badge, caretaker proof, change of mind, subscription per lister, keeping data, hold end states, payee and landlord approval, contract before paying, mismatch alerts, time limits and backup approver, check display, guardrail, 5% rule, privacy and consent, fallbacks, readings R-01 to R-14, strikes, keeping periods, hold during the signing days, viewing check-in, re-registration marker, go-between duties, the 5% reference point and the guardrail minimum, third review, readings R-21 to R-24, strike for a landlord listing their own home and its count, viewing timing in the hold, renting elsewhere during the signing days, lapsed subscription during a hold, fourth review, a different viewing time offered, when a change-of-mind hold ends, report of renting elsewhere, an offered time left unanswered, one 24-hour hold extension, checking a report of renting elsewhere, outcomes of a report of renting elsewhere, which rule wins when two apply, the hold and fee rules as one ordered table, the last outcomes of reports of renting elsewhere, readings R-25 to R-29 |
+| Q-001 to Q-007, Q-009, Q-011, Q-014, Q-016 to Q-025, Q-028, Q-031 to Q-034, Q-038 to Q-042, Q-044 to Q-054, Q-056 to Q-079 | answered | scope, users, tours, countries, money, accounts, who lists, occupied homes, checking, refunds, fees, Qatar, measurements, data, contract, languages, badge, caretaker proof, change of mind, subscription per lister, keeping data, hold end states, payee and landlord approval, contract before paying, mismatch alerts, time limits and backup approver, check display, guardrail, 5% rule, privacy and consent, fallbacks, readings R-01 to R-14, strikes, keeping periods, hold during the signing days, viewing check-in, re-registration marker, go-between duties, the 5% reference point and the guardrail minimum, third review, readings R-21 to R-24, strike for a landlord listing their own home and its count, viewing timing in the hold, renting elsewhere during the signing days, lapsed subscription during a hold, fourth review, a different viewing time offered, when a change-of-mind hold ends, report of renting elsewhere, an offered time left unanswered, one 24-hour hold extension, checking a report of renting elsewhere, outcomes of a report of renting elsewhere, which rule wins when two apply, the hold and fee rules as one ordered table, the last outcomes of reports of renting elsewhere, readings R-25 to R-29, hold timing moved to the design stage, renter cancel and refuse-contract before a match only, false-report cost only for the renter's own reports, caretaker report duty |
 | Q-008, Q-010, Q-012, Q-013, Q-015, Q-026, Q-027, Q-029 | open, non-blocking (Gate 2) | own house hunt, urgency, team and budget, AI role, specialist (also the "lawyer to confirm" points in Q-038, Q-039, Q-049, Q-053), reviews, feature details, weak signal |
 | Q-030, Q-035, Q-036, Q-037, Q-043, Q-055 | open, non-blocking (Gate 3) | fee amounts, whether the landlord sees move-in photos, live viewings of occupied homes and neighbours, rewards, failed payments and outages, subscription grace period, available-again feature, small follow-ups and readings R-15 to R-20 |
 
@@ -348,7 +360,12 @@ Q-071 and Q-072 and answered by komy (SRC-021); PQ-73 was recorded as Q-073
 and answered with Q-074 and Q-075 (SRC-022). PQ-76 and PQ-77 were
 recorded as Q-076 and Q-077 and answered by komy (SRC-023): the last
 outcomes of reports of renting elsewhere are set, and readings R-25 to
-R-29 are confirmed. No new question is proposed in this pass.
+R-29 are confirmed. Q-078 and Q-079 are answered by komy (SRC-024): the
+detailed hold timing moves to the design stage, and the last money and
+strike points from review requirements-005 are set. Two non-blocking
+questions are proposed in `02-requirements.md`: PQ-80 (Gates 3 and 4, the
+timing corners the design must answer within komy's decisions) and PQ-81
+(Gate 2, confirm readings R-30 and R-31).
 
 ## Research needs
 For the lead to dispatch to the researcher if komy agrees. Untrusted until

@@ -163,6 +163,16 @@ Current-handoff: none
 | Q-084 | blocking | 3 | PQ-84 Should a Kenyan lawyer confirm the payment-holding approach before DEC-003 is decided, or decide it now and keep RISK-004 open until the lawyer confirms before launch? | komy | lead | before options decided | answered | keep the legal risk and proceed (decide DEC-003 now, RISK-004 stays open until a Kenyan lawyer confirms before launch and before any real money moves) | komy; user-turn:2026-12-23/3, keep the legal risk and proceed |
 | Q-085 | non-blocking | 3 | PQ-85 Must the app work on iPhone at launch, or is Android first acceptable? | komy | lead | before design approval | open | — | none |
 | Q-086 | non-blocking | 5 | PQ-86 Publish on Google Play under a personal account (needs a 14-day closed test with at least 12 testers, and who they are) or an organisation account? | komy | lead | before slicing approval | open | — | none |
+| Q-087 | blocking | 4 | PQ-87 DEC-008: where may personal data be hosted (abroad with consent, safeguards and notice, ID and address data in Kenya, or everything in Kenya)? | komy | lead | before design approval | open | — | none |
+| Q-088 | blocking | 4 | PQ-88 Q-080 corner 3: may the app ask the lister automatically, for the support team, the moment a report is made, so a silent lister always gets the E9 (b) strike? | komy | lead | before design approval | open | — | none |
+| Q-089 | blocking | 4 | PQ-89 Q-080 corner 5: while a report is checked, is signing paused, or does a completed signing by both sides end the hold and close the report? | komy | lead | before design approval | open | — | none |
+| Q-090 | blocking | 4 | PQ-90 Corner C12: should landlord money wait 24 hours after a row decided from check-in records, so a disagreement can still change it? | komy | lead | before design approval | open | — | none |
+| Q-091 | non-blocking | 4 | PQ-91 Accept the 3-hour viewing buffer and the answers to the other timing corners (1, 2, 4, 6 to 10, C11, C14 to C16) as written in 04-system-design? | komy | lead | before design approval | open | — | none |
+| Q-092 | blocking | 4 | PQ-92 Q-055 parts: does an undecided mismatch alert after 24 hours refund the renter (R-20), what happens to a hold when the tour is removed, and does E15 apply when the listing agent or caretaker is removed? | komy | lead | before design approval | open | — | none |
+| Q-093 | blocking | 4 | PQ-93 Q-043: payment unconfirmed in 10 minutes shown as failed and late confirmation refunded, reversed payment during a hold ends as refund with no strike, deadlines inside an outage move later by the outage time, lister subscription 7 days grace? | komy | lead | before design approval | open | — | none |
+| Q-094 | non-blocking | 5 | PQ-94 Q-012: who is the support team, registration approver and backup, do the 24-hour, 48-hour and 3-day limits run on weekends, who is told of night outages, and what monthly cost ceiling? | komy | lead | before slicing approval | open | — | none |
+| Q-095 | non-blocking | 4 | PQ-95 Q-029: app available 99.5% of each month, a tour starts within 5 seconds on typical 4G, uploads resume after lost signal, and does a check-in made without signal and sent later with the in-person code count? | komy | lead | before design approval | open | — | none |
+| Q-096 | non-blocking | 4 | PQ-96 Q-085: iPhone at launch, or Android first? | komy | lead | before design approval | open | — | none |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |
@@ -178,6 +188,7 @@ Current-handoff: none
 | DEC-004 | 3 | risk-owner | decided | sha256:b3415234ad23281ddad8aafe4a9c6b253e331555c713c297e126bc7ebd67e16a | none |
 | DEC-003 | 3 | sponsor | decided | sha256:68d52f43083ab28afb922eda365373d65df3803d7f92fa7ee7acf83a91c4d57b | none |
 | DEC-007 | 3 | architect | decided | sha256:8ef99933234fe571901b4e68a1a4d7d987d810e7b2feba54775a6ecefb3a3527 | none |
+| DEC-008 | 4 | data-owner | proposed | sha256:2dba063424b5af5f9414ec79d8c19d961a62c4f2d1f5d3552d533f4109d294f9 | none |
 
 ## Risks
 | ID | Acceptance-owner | State | Human | Wording | Receipt | Risk-digest |

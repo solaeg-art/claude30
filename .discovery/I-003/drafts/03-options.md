@@ -204,6 +204,12 @@ capacity named.
 | Q-080 (recorded, open, Gate 4) | Timing corners of the hold flow | Gate 4 input, not decided here | architect / product-owner | Designed at Gate 4 under CON-007; no Gate 3 option depends on it |
 
 ## Decision records
+Status at Gate 4 (2026-12-23): DEC-001, DEC-003, DEC-004, DEC-005, DEC-006
+decided (Option A, A, A, A, B); DEC-002 superseded by its identical
+replacement DEC-007, decided (Option A). DEC-008 (where personal data is
+hosted, data-owner, using SRC-029) is proposed with the Gate 4 design; see
+04-system-design and 05-data-and-risk.
+
 | DEC | Choice | Owner | Recommendation (agent's, with confidence) |
 | --- | --- | --- | --- |
 | DEC-001 | What people install: phone app, web app, or both | product-owner | One app for Android and iPhone from one codebase, for listers and renters, plus public web pages for browsing and shared links; reserving and filming in the app (medium) |

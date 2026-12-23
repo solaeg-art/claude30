@@ -162,6 +162,7 @@ Current-handoff: none
 | Q-083 | blocking | 3 | PQ-83 Who carries out the phone-measuring test in Kenya, with which phones and rooms, and when? | komy | lead | before options decided | open | — | none |
 | Q-084 | blocking | 3 | PQ-84 Should a Kenyan lawyer confirm the payment-holding approach before DEC-003 is decided, or decide it now and keep RISK-004 open until the lawyer confirms before launch? | komy | lead | before options decided | open | — | none |
 | Q-085 | non-blocking | 3 | PQ-85 Must the app work on iPhone at launch, or is Android first acceptable? | komy | lead | before design approval | open | — | none |
+| Q-086 | non-blocking | 5 | PQ-86 Publish on Google Play under a personal account (needs a 14-day closed test with at least 12 testers, and who they are) or an organisation account? | komy | lead | before slicing approval | open | — | none |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |
@@ -173,6 +174,8 @@ Current-handoff: none
 | DEC-001 | 3 | product-owner | proposed | sha256:1752a271a76f2dc42403b39607f31be11508195efca57953eb107cd797d3be51 | none |
 | DEC-005 | 3 | sponsor | proposed | sha256:3f1d24aef2f53250a2f417850bf74b2b19b07228ba65959ded00c814ae316e74 | none |
 | DEC-006 | 3 | product-owner | proposed | sha256:e2f3d1298a5d4943217e43a7a5392032654bd2af3cc995a6009fef65fe4fff2f | none |
+| DEC-002 | 3 | architect | proposed | sha256:5ca22bdaa81b0e58912a3bfbbc6ecca36d585615657fe6ddb8d21bc5f3a4f4b8 | none |
+| DEC-004 | 3 | risk-owner | proposed | sha256:b3415234ad23281ddad8aafe4a9c6b253e331555c713c297e126bc7ebd67e16a | none |
 
 ## Risks
 | ID | Acceptance-owner | State | Human | Wording | Receipt | Risk-digest |

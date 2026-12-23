@@ -171,12 +171,12 @@ Current-handoff: none
 ## Decisions
 | ID | Owning-gate | Owner | State | Proposal-hash | Superseded-by |
 | --- | --- | --- | --- | --- | --- |
-| DEC-001 | 3 | product-owner | proposed | sha256:1752a271a76f2dc42403b39607f31be11508195efca57953eb107cd797d3be51 | none |
-| DEC-005 | 3 | sponsor | proposed | sha256:3f1d24aef2f53250a2f417850bf74b2b19b07228ba65959ded00c814ae316e74 | none |
-| DEC-006 | 3 | product-owner | proposed | sha256:e2f3d1298a5d4943217e43a7a5392032654bd2af3cc995a6009fef65fe4fff2f | none |
+| DEC-001 | 3 | product-owner | decided | sha256:1752a271a76f2dc42403b39607f31be11508195efca57953eb107cd797d3be51 | none |
+| DEC-005 | 3 | sponsor | decided | sha256:3f1d24aef2f53250a2f417850bf74b2b19b07228ba65959ded00c814ae316e74 | none |
+| DEC-006 | 3 | product-owner | decided | sha256:e2f3d1298a5d4943217e43a7a5392032654bd2af3cc995a6009fef65fe4fff2f | none |
 | DEC-002 | 3 | architect | proposed | sha256:5ca22bdaa81b0e58912a3bfbbc6ecca36d585615657fe6ddb8d21bc5f3a4f4b8 | none |
-| DEC-004 | 3 | risk-owner | proposed | sha256:b3415234ad23281ddad8aafe4a9c6b253e331555c713c297e126bc7ebd67e16a | none |
-| DEC-003 | 3 | sponsor | proposed | sha256:68d52f43083ab28afb922eda365373d65df3803d7f92fa7ee7acf83a91c4d57b | none |
+| DEC-004 | 3 | risk-owner | decided | sha256:b3415234ad23281ddad8aafe4a9c6b253e331555c713c297e126bc7ebd67e16a | none |
+| DEC-003 | 3 | sponsor | decided | sha256:68d52f43083ab28afb922eda365373d65df3803d7f92fa7ee7acf83a91c4d57b | none |
 
 ## Risks
 | ID | Acceptance-owner | State | Human | Wording | Receipt | Risk-digest |

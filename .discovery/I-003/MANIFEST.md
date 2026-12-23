@@ -10,12 +10,12 @@
 Initiative: I-003
 Title: Rental home app with checked video tours (Kenya first, Qatar later)
 Created: 2026-12-18T08:27:53Z
-Status: requirements-review
-Current-owner: independent-challenger
+Status: requirements-rework
+Current-owner: business-analyst
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: Rework of requirements-004 F-026..F-031 done: hold rules rewritten as one ranked table with owner answers Q-073..Q-077, owner chose a fifth pass (Q-075), requirements v007 frozen sha256:0dd0efab295f31731968571ac62425b21056ae106ab71899abd320edf726f7f9 → next: independent-challenger
+Latest-handoff: requirements-005 CHANGES_REQUESTED: F-026..F-031 closed fixed, new F-032 F-033 F-034 (medium), F-035..F-039 (low) → next: business-analyst
 
 ## Profile
 Profile: sensitive
@@ -152,6 +152,8 @@ Current-handoff: none
 | Q-075 | blocking | 2 | Fifth review pass for requirements: is the problem the framing (rules too intricate) rather than the wording, and should the team rewrite the hold and fee rules as one ordered table before reviewing again? | komy | lead | before requirements freeze | answered | Approve all, continue (lead recommendation approved: the idea stands, the analyst rewrites all hold and fee rules as one ordered table, one row per situation in priority order, each saying who gets the money and who gets a strike, the higher row wins when two apply, then a fifth review) | komy; user-turn:2026-12-22/Approve all, continue (fifth pass) |
 | Q-076 | blocking | 2 | PQ-76 After a report proves false, does the hold end with the fee to the landlord or carry on? Does a landlord who admits a rented-elsewhere report before a match get a strike? Does an agent who does not answer a report also get a strike? | komy | lead | before requirements freeze | answered | Approve all (lead recommendation approved: a report proven false ends the hold and the landlord keeps the fee, as a change of mind. A landlord who admits a rented-elsewhere report before a match gets no strike, renter refunded. An agent who does not answer a report gives one strike to the agent and one to the landlord) | komy; user-turn:2026-12-23/Approve all (Q-076, R-25 to R-29) |
 | Q-077 | non-blocking | 2 | PQ-77 Confirm readings R-26 to R-29 (row order, how first-happened is applied, asking again late ends the hold at once, repeat means more than one false report) | komy | lead | at requirements approval | answered | Approve all (readings R-26 to R-29 confirmed as written in the draft, and R-25 confirmed, closing the open part of Q-073) | komy; user-turn:2026-12-23/Approve all (Q-076, R-25 to R-29) |
+| Q-078 | blocking | 2 | Sixth review pass for requirements: the reviews keep finding new timing clashes in the detailed hold table. Should the requirements keep the owner's money and strike principles and move the detailed hold timing table to the design stage, where it is built and tested as a step-by-step flow? | komy | lead | before requirements freeze | open | — | none |
+| Q-079 | blocking | 2 | F-032 F-034 F-038: do renter cancel and refuse-contract pay the landlord only before a match, does a false report cost the renter only when the renter made it, and does the caretaker carry the same report duty and strike as an agent? | komy | lead | before requirements freeze | open | — | none |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |
@@ -189,3 +191,4 @@ Coverage: not computed
 | 2026-12-22T23:44:02Z | requirements-rework | requirements-review | independent-challenger | Rework of requirements-003 F-020..F-025 done with owner answers Q-065..Q-072, owner chose a fourth pass (Q-068), requirements v006 frozen sha256:70480553ae0c08fe1a9cb61df528f8af2c9c45bb12b3226fdcf65d50d4c5dff0 |
 | 2026-12-22T23:47:16Z | requirements-review | requirements-rework | business-analyst | requirements-004 CHANGES_REQUESTED: F-001..F-025 closed fixed, new F-026 F-027 F-028 (medium), F-029 F-030 F-031 (low) |
 | 2026-12-23T00:10:07Z | requirements-rework | requirements-review | independent-challenger | Rework of requirements-004 F-026..F-031 done: hold rules rewritten as one ranked table with owner answers Q-073..Q-077, owner chose a fifth pass (Q-075), requirements v007 frozen sha256:0dd0efab295f31731968571ac62425b21056ae106ab71899abd320edf726f7f9 |
+| 2026-12-23T00:13:09Z | requirements-review | requirements-rework | business-analyst | requirements-005 CHANGES_REQUESTED: F-026..F-031 closed fixed, new F-032 F-033 F-034 (medium), F-035..F-039 (low) |

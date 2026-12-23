@@ -10,12 +10,12 @@
 Initiative: I-003
 Title: Rental home app with checked video tours (Kenya first, Qatar later)
 Created: 2026-12-18T08:27:53Z
-Status: requirements-review
-Current-owner: independent-challenger
+Status: requirements-rework
+Current-owner: business-analyst
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: Owner-approved amendment (Q-099) adding Q-092, Q-093, Q-095..Q-098 rules, requirements v010 frozen sha256:c0947400dd7a74e975d15e0f7f5343404b7705d47d509bccd0ba6460ed734608 → next: independent-challenger
+Latest-handoff: reviews/requirements-007.md CHANGES_REQUESTED, F-042..F-047 → next: business-analyst
 
 ## Profile
 Profile: sensitive
@@ -179,6 +179,7 @@ Current-handoff: none
 | Q-098 | non-blocking | 4 | PQ-98 Does the 6-month deletion clock start when the subscription grace ends, and is a support check needed after a payment reversal? | komy | lead | before design approval | answered | Approve all (lead recommendation approved: the 6-month deletion clock starts after the 7-day subscription grace ends, a reversed payment always gets a support team check) | komy; user-turn:2026-12-23/Approve all (amendment and Q-097, Q-098) |
 | Q-099 | blocking | 4 | Requirements amendment: owner answers Q-092 and Q-093 add hold rows the approved requirements v008 do not hold (outage time shift, reversed payment E16 (b), tour removed, E15 for agents and caretakers). Reopen the requirements baseline for a small amendment, review and re-approval before the design is frozen? | komy | lead | before design freeze | answered | Approve all (reopen the requirements baseline for a small amendment adding the Q-092, Q-093 and Q-097 rows, then review and re-approval, gate 3 decisions unchanged) | komy; user-turn:2026-12-23/Approve all (amendment and Q-097, Q-098) |
 | Q-100 | non-blocking | 2 | PQ-100 Confirm R-32 (an offline check-in's 24 hours count from the close of the 30-minute check-in window) and R-33 (fraud behind a removed tour gives the strike only to whoever listed, so the landlord gets no strike when an agent or caretaker listed) | komy | lead | at requirements approval | open | — | none |
+| Q-101 | blocking | 2 | F-043: a check-in made without signal may arrive up to 24 hours late, after a no-show row (E5 or E7) was recorded. Recommended: E5 and E7 are not final, and no money moves, until that 24-hour window closes, so a late check-in can still change the row (renter refund or landlord payout up to 24 hours later)? | komy | lead | before requirements approval | open | — | none |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |
@@ -235,3 +236,4 @@ Coverage: requirements v008 sha256:cecdf368f2512a59c90fccc81b0f3a488960f946b3827
 | 2026-12-23T01:19:05Z | options-review | designing | system-designer | All gate-3 decisions decided: DEC-001, DEC-003, DEC-004, DEC-005, DEC-006, DEC-007 (DEC-002 superseded) |
 | 2026-12-23T02:20:32Z | designing | requirements-rework | business-analyst | gate 2 reopened by komy: Owner answers Q-092, Q-093, Q-097 add hold rows (outage time shift, reversed payment, tour removed, agent or caretaker removal, offline check-in limit) not in requirements v008; invalidated: requirements/v008 |
 | 2026-12-23T02:32:06Z | requirements-rework | requirements-review | independent-challenger | Owner-approved amendment (Q-099) adding Q-092, Q-093, Q-095..Q-098 rules, requirements v010 frozen sha256:c0947400dd7a74e975d15e0f7f5343404b7705d47d509bccd0ba6460ed734608 |
+| 2026-12-23T02:36:59Z | requirements-review | requirements-rework | business-analyst | reviews/requirements-007.md CHANGES_REQUESTED, F-042..F-047 |

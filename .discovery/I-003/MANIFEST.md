@@ -10,12 +10,12 @@
 Initiative: I-003
 Title: Rental home app with checked video tours (Kenya first, Qatar later)
 Created: 2026-12-18T08:27:53Z
-Status: handoff-approval
-Current-owner: human:komy (product-owner)
+Status: ready
+Current-owner: lead
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: reviews/readiness-002.md READY on handoff v002 sha256:e5e4ecd7fc460de41155d672f9450693a7a2e28a065f8cf30c95fe2426c479a0 → next: human:komy (product-owner)
+Latest-handoff: handoff v002 approved by komy (product-owner) against sha256:e5e4ecd7fc460de41155d672f9450693a7a2e28a065f8cf30c95fe2426c479a0 → next: lead
 
 ## Profile
 Profile: sensitive
@@ -56,7 +56,7 @@ Agent-toolkit-commit: 2db06e7f2ed25721f86de3aa95561f166d9c67c8
 Current-requirements: v015
 Current-design: v006
 Current-delivery: v001
-Current-handoff: none
+Current-handoff: v002
 
 | Key | Type | Version | Hash | State |
 | --- | --- | --- | --- | --- |
@@ -83,7 +83,7 @@ Current-handoff: none
 | design/v006 | design | v006 | sha256:ab07e895f168136c0dd7249d26422855a92ec7a25b36f2b95878acd657d0851f | approved |
 | delivery/v001 | delivery | v001 | sha256:9efb59830faa45ff1c7047e466c0e5b4196f6118d4d3a3c4d7ed9b878ead2465 | approved |
 | handoff/v001 | handoff | v001 | sha256:b73e8afeb9f807b477151a5547c9204cfd6a35e4e9abfd11563fcdcf734a2958 | withdrawn |
-| handoff/v002 | handoff | v002 | sha256:e5e4ecd7fc460de41155d672f9450693a7a2e28a065f8cf30c95fe2426c479a0 | candidate |
+| handoff/v002 | handoff | v002 | sha256:e5e4ecd7fc460de41155d672f9450693a7a2e28a065f8cf30c95fe2426c479a0 | approved |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -93,6 +93,7 @@ Current-handoff: none
 | requirements/v015 | sha256:e72e646e204bcc05a6f2181d30dfdcdb6b88a89d340563cdab1b42ab8d937535 | komy | product-owner | 2026-12-24T18:23:09Z | Approve version 15 | user-turn:2026-12-24/Approve version 15 | product-owner: the second amendment becomes the baseline for design, including the three new hold extensions, report order during the no-show wait, a provider that extends holding on instruction, support limits every day, keeping periods, payout to the old verified number, and the reading that the 3-hour rule never shortens a hold |
 | design/v006 | sha256:ab07e895f168136c0dd7249d26422855a92ec7a25b36f2b95878acd657d0851f | komy | architect,data-owner,risk-owner | 2026-12-24T19:14:04Z | Accept and approve | user-turn:2026-12-24/Accept and approve | architect: the system design, Google Cloud Johannesburg hosting with AWS Cape Town fallback, the bought parts and the 80 tested hold paths become fixed, ADRs stay reversible through later superseding records. data-owner: data hosted abroad with consent, safeguards and notice, ID vault separate, keeping periods as set, no real data before the lawyer check and Q-117. risk-owner: 23 design and 20 requirements residual risks accepted as worded, no real person, home or fee until the DEC-010 and DEC-011 conditions hold, real money off until a named operator passes the restore drill, a later design change invalidates this approval |
 | delivery/v001 | sha256:9efb59830faa45ff1c7047e466c0e5b4196f6118d4d3a3c4d7ed9b878ead2465 | komy | product-owner,delivery-rep | 2026-12-24T19:26:32Z | Approve all | user-turn:2026-12-24/Approve all | product-owner: the 12-slice Now/Next/Later map becomes fixed with SLICE-001 (Android field-trial app on test data) as the only Now slice, later slices stay reversible by a new delivery version, a later requirements or design change invalidates this map. delivery-rep: SLICE-001 is feasible for the agent team, a one-phone check in Kenya comes before the two field days, provider replies, support names, the lawyer and an operator remain outside dependencies that gate SLICE-007 and SLICE-008 |
+| handoff/v002 | sha256:e5e4ecd7fc460de41155d672f9450693a7a2e28a065f8cf30c95fe2426c479a0 | komy | product-owner | 2026-12-24T19:53:06Z | Approve handover | user-turn:2026-12-24/Approve handover | product-owner: the SLICE-001 execution packet with 4 tasks and 25 acceptance criteria becomes fixed for the building team on solaeg-art/kenya-rentals at 3daa11d, work pushed to main without pull requests after the building team's review and test, the 4 low readiness notes settled in task planning, a change to the packet or an approved baseline invalidates this authorization |
 
 ## Questions
 | ID | Class | Gate | Question | Answer-owner | Resolution-owner | Due | State | Answer | Receipt |
@@ -297,7 +298,7 @@ Current-handoff: none
 | RISK-020 | risk-owner | accepted | komy | Accept all 20 | user-turn:2026-12-24/Accept all 20 | sha256:f588a36d56ca7b93b404a075066d074abccb93ea451fb9e7cd6dfa46b0a413be |
 
 ## Coverage
-Coverage: delivery v001 sha256:9efb59830faa45ff1c7047e466c0e5b4196f6118d4d3a3c4d7ed9b878ead2465: stage=delivery nodes=217 outcomes=1 requirements=113 verified=113 sliced=113 tasks=0
+Coverage: handoff v002 sha256:e5e4ecd7fc460de41155d672f9450693a7a2e28a065f8cf30c95fe2426c479a0: stage=handoff nodes=221 outcomes=1 requirements=113 verified=113 sliced=113 tasks=4
 
 ## Invalidations
 | When | From-gate | Impact | Invalidated | Reason | Human | Receipt |
@@ -368,3 +369,4 @@ Coverage: delivery v001 sha256:9efb59830faa45ff1c7047e466c0e5b4196f6118d4d3a3c4d
 | 2026-12-24T19:42:53Z | readiness-review | readiness-rework | delivery-slicer | reviews/readiness-001.md NOT READY, F-001..F-009 |
 | 2026-12-24T19:49:35Z | readiness-rework | readiness-review | independent-challenger | handoff v002 frozen sha256:e5e4ecd7fc460de41155d672f9450693a7a2e28a065f8cf30c95fe2426c479a0, rework of readiness-001 F-001..F-009, Q-125..Q-132 |
 | 2026-12-24T19:52:33Z | readiness-review | handoff-approval | human:komy (product-owner) | reviews/readiness-002.md READY on handoff v002 sha256:e5e4ecd7fc460de41155d672f9450693a7a2e28a065f8cf30c95fe2426c479a0 |
+| 2026-12-24T19:53:06Z | handoff-approval | ready | lead | handoff v002 approved by komy (product-owner) against sha256:e5e4ecd7fc460de41155d672f9450693a7a2e28a065f8cf30c95fe2426c479a0 |

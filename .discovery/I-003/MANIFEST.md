@@ -10,12 +10,12 @@
 Initiative: I-003
 Title: Rental home app with checked video tours (Kenya first, Qatar later)
 Created: 2026-12-18T08:27:53Z
-Status: requirements-rework
-Current-owner: business-analyst
+Status: requirements-review
+Current-owner: independent-challenger
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: reviews/requirements-008.md CHANGES_REQUESTED, F-048, F-049 → next: business-analyst
+Latest-handoff: Rework of requirements-008 findings with owner answer Q-103, requirements v012 frozen sha256:13b51e164c5c874d251261be5644b1fde34f2242a7b0f1dd6c5f967e4823ae4c → next: independent-challenger
 
 ## Profile
 Profile: sensitive
@@ -70,7 +70,8 @@ Current-handoff: none
 | requirements/v008 | requirements | v008 | sha256:cecdf368f2512a59c90fccc81b0f3a488960f946b382772482a122eaa8046a78 | invalidated |
 | requirements/v009 | requirements | v009 | sha256:3f67d90319978c9588fe5d700141e238fa6cf2a7b6c07aa118fdb15dccc55341 | withdrawn |
 | requirements/v010 | requirements | v010 | sha256:c0947400dd7a74e975d15e0f7f5343404b7705d47d509bccd0ba6460ed734608 | withdrawn |
-| requirements/v011 | requirements | v011 | sha256:bb88ff5b8f7f85e9e66fa49454325197ad52cc6a37eed85005bceea7de1649df | candidate |
+| requirements/v011 | requirements | v011 | sha256:bb88ff5b8f7f85e9e66fa49454325197ad52cc6a37eed85005bceea7de1649df | withdrawn |
+| requirements/v012 | requirements | v012 | sha256:13b51e164c5c874d251261be5644b1fde34f2242a7b0f1dd6c5f967e4823ae4c | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -242,3 +243,4 @@ Coverage: requirements v008 sha256:cecdf368f2512a59c90fccc81b0f3a488960f946b3827
 | 2026-12-23T02:36:59Z | requirements-review | requirements-rework | business-analyst | reviews/requirements-007.md CHANGES_REQUESTED, F-042..F-047 |
 | 2026-12-24T00:30:06Z | requirements-rework | requirements-review | independent-challenger | Rework of requirements-007 findings and owner answers Q-100..Q-102, requirements v011 frozen sha256:bb88ff5b8f7f85e9e66fa49454325197ad52cc6a37eed85005bceea7de1649df |
 | 2026-12-24T00:32:30Z | requirements-review | requirements-rework | business-analyst | reviews/requirements-008.md CHANGES_REQUESTED, F-048, F-049 |
+| 2026-12-24T00:45:56Z | requirements-rework | requirements-review | independent-challenger | Rework of requirements-008 findings with owner answer Q-103, requirements v012 frozen sha256:13b51e164c5c874d251261be5644b1fde34f2242a7b0f1dd6c5f967e4823ae4c |

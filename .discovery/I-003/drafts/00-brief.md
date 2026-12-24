@@ -195,9 +195,11 @@ outcome komy set before is changed.
   or 5 days pass (Q-056); during the 24-hour wait before a missed viewing
   is final, when the home stays held for the renter even past the 3 days
   (Q-101, Q-103); while the support team decides a disagreement about a
-  missed viewing raised during that wait (Q-114); for 3 hours after the
-  support team decides that both people were at the viewing, so the renter
-  can still give a verdict (Q-113); while the support team decides the
+  missed viewing raised during that wait, within 48 hours or the renter is
+  refunded (Q-114); for a hold still running, the hold ends 3 hours after
+  support finds both were present, so the renter can still give a verdict,
+  and a hold that has already ended is never restarted (Q-113); a dispute
+  about any other record does not hold the home; while the support team decides the
   case the app opens itself for a hold whose records were lost when the
   service's data was restored from a backup, within 48 hours or the renter
   is refunded with no strike (Q-113); and any hold deadline that falls while the app or

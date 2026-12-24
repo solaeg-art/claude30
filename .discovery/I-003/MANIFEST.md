@@ -10,12 +10,12 @@
 Initiative: I-003
 Title: Rental home app with checked video tours (Kenya first, Qatar later)
 Created: 2026-12-18T08:27:53Z
-Status: readiness-rework
-Current-owner: delivery-slicer
+Status: readiness-review
+Current-owner: independent-challenger
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: reviews/readiness-001.md NOT READY, F-001..F-009 → next: delivery-slicer
+Latest-handoff: handoff v002 frozen sha256:e5e4ecd7fc460de41155d672f9450693a7a2e28a065f8cf30c95fe2426c479a0, rework of readiness-001 F-001..F-009, Q-125..Q-132 → next: independent-challenger
 
 ## Profile
 Profile: sensitive
@@ -82,7 +82,8 @@ Current-handoff: none
 | design/v005 | design | v005 | sha256:a4313f2b79b79317c8f3d9b88de328f6845aebcd028b2531f679faf6adcb92c4 | withdrawn |
 | design/v006 | design | v006 | sha256:ab07e895f168136c0dd7249d26422855a92ec7a25b36f2b95878acd657d0851f | approved |
 | delivery/v001 | delivery | v001 | sha256:9efb59830faa45ff1c7047e466c0e5b4196f6118d4d3a3c4d7ed9b878ead2465 | approved |
-| handoff/v001 | handoff | v001 | sha256:b73e8afeb9f807b477151a5547c9204cfd6a35e4e9abfd11563fcdcf734a2958 | candidate |
+| handoff/v001 | handoff | v001 | sha256:b73e8afeb9f807b477151a5547c9204cfd6a35e4e9abfd11563fcdcf734a2958 | withdrawn |
+| handoff/v002 | handoff | v002 | sha256:e5e4ecd7fc460de41155d672f9450693a7a2e28a065f8cf30c95fe2426c479a0 | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -226,8 +227,8 @@ Current-handoff: none
 | Q-128 | blocking | 6 | Product-owner, readiness F-004 and F-007: which readings count. Recommended: readings flagged fake are left out and shown apart, poor-accuracy readings are kept, away readings under 500 m are left out and redone, each phone must pass on its own, exactly 5.0 percent counts as within, unrounded values are compared, and 19 of 20 means at least 95 percent | komy | lead | before handoff v002 is frozen | answered | Approved as recommended: fake-flagged readings left out and shown apart, poor-accuracy readings kept, away readings under 500 m left out and redone, each phone passes on its own, exactly 5.0 percent counts as within, unrounded values compared, 19 of 20 means at least 95 percent | komy; user-turn:2026-12-24/Approve all |
 | Q-129 | blocking | 6 | Data-owner, readiness F-005: deleting trial locations. Recommended: each reading position is deleted once its distance is worked out, a home reference point is deleted at finish home or automatically 24 hours after its last reading, and exports leave out unfinished homes | komy | lead | before handoff v002 is frozen | answered | Approved as recommended: each reading position deleted once its distance is worked out, a home reference point deleted at finish home or automatically 24 hours after its last reading, exports leave out unfinished homes | komy; user-turn:2026-12-24/Approve all |
 | Q-130 | blocking | 6 | Data-owner, readiness F-006: Google account on trial phones. Recommended: a Google account is allowed on the trial phones only to install Google AR services and the fake-location test app from the Play store, holding no project data, and the app shows and records each AR support state | komy | lead | before handoff v002 is frozen | answered | Approved as recommended: a Google account on trial phones only to install Google AR services and the fake-location test app from the Play store, holding no project data, and the app shows and records each AR support state | komy; user-turn:2026-12-24/Approve all |
-| Q-131 | blocking | 6 | Risk-owner: a lost trial phone may hold one unfinished home reference point for up to 24 hours before automatic deletion. Recommended: accept this as covered by RISK-013 (exact home locations exposed), with stop condition S7 (a lost phone is reported to komy at once) | komy | lead | before handoff v002 is frozen | open | — | none |
-| Q-132 | blocking | 6 | Product-owner: in Q-082 worse than 10 percent, does an area exactly 10.0 percent off count as not worse? Recommended: yes, exactly 10.0 percent is not worse, matching exactly 5.0 percent counting as within (Q-128) | komy | lead | before handoff v002 is frozen | open | — | none |
+| Q-131 | blocking | 6 | Risk-owner: a lost trial phone may hold one unfinished home reference point for up to 24 hours before automatic deletion. Recommended: accept this as covered by RISK-013 (exact home locations exposed), with stop condition S7 (a lost phone is reported to komy at once) | komy | lead | before handoff v002 is frozen | answered | Approved as recommended: a lost trial phone holding one unfinished home reference point for up to 24 hours is accepted as covered by RISK-013, with stop condition S7 (reported the same day, lead tells komy) | komy; user-turn:2026-12-24/Approve both |
+| Q-132 | blocking | 6 | Product-owner: in Q-082 worse than 10 percent, does an area exactly 10.0 percent off count as not worse? Recommended: yes, exactly 10.0 percent is not worse, matching exactly 5.0 percent counting as within (Q-128) | komy | lead | before handoff v002 is frozen | answered | Approved as recommended: an area exactly 10.0 percent off is not worse than 10 percent | komy; user-turn:2026-12-24/Approve both |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |
@@ -365,3 +366,4 @@ Coverage: delivery v001 sha256:9efb59830faa45ff1c7047e466c0e5b4196f6118d4d3a3c4d
 | 2026-12-24T19:26:32Z | delivery-approval | slicing | delivery-slicer | delivery v001 approved by komy (product-owner,delivery-rep) against sha256:9efb59830faa45ff1c7047e466c0e5b4196f6118d4d3a3c4d7ed9b878ead2465; draft the Now-slice handoff packet |
 | 2026-12-24T19:38:25Z | slicing | readiness-review | independent-challenger | handoff v001 frozen sha256:b73e8afeb9f807b477151a5547c9204cfd6a35e4e9abfd11563fcdcf734a2958, SLICE-001 packet on solaeg-art/kenya-rentals at 3daa11d |
 | 2026-12-24T19:42:53Z | readiness-review | readiness-rework | delivery-slicer | reviews/readiness-001.md NOT READY, F-001..F-009 |
+| 2026-12-24T19:49:35Z | readiness-rework | readiness-review | independent-challenger | handoff v002 frozen sha256:e5e4ecd7fc460de41155d672f9450693a7a2e28a065f8cf30c95fe2426c479a0, rework of readiness-001 F-001..F-009, Q-125..Q-132 |

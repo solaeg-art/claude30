@@ -10,12 +10,12 @@
 Initiative: I-003
 Title: Rental home app with checked video tours (Kenya first, Qatar later)
 Created: 2026-12-18T08:27:53Z
-Status: requirements-review
-Current-owner: independent-challenger
+Status: requirements-rework
+Current-owner: business-analyst
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: Rework of requirements-008 findings with owner answer Q-103, requirements v012 frozen sha256:13b51e164c5c874d251261be5644b1fde34f2242a7b0f1dd6c5f967e4823ae4c → next: independent-challenger
+Latest-handoff: reviews/requirements-009.md CHANGES_REQUESTED, F-050 → next: business-analyst
 
 ## Profile
 Profile: sensitive
@@ -244,3 +244,4 @@ Coverage: requirements v008 sha256:cecdf368f2512a59c90fccc81b0f3a488960f946b3827
 | 2026-12-24T00:30:06Z | requirements-rework | requirements-review | independent-challenger | Rework of requirements-007 findings and owner answers Q-100..Q-102, requirements v011 frozen sha256:bb88ff5b8f7f85e9e66fa49454325197ad52cc6a37eed85005bceea7de1649df |
 | 2026-12-24T00:32:30Z | requirements-review | requirements-rework | business-analyst | reviews/requirements-008.md CHANGES_REQUESTED, F-048, F-049 |
 | 2026-12-24T00:45:56Z | requirements-rework | requirements-review | independent-challenger | Rework of requirements-008 findings with owner answer Q-103, requirements v012 frozen sha256:13b51e164c5c874d251261be5644b1fde34f2242a7b0f1dd6c5f967e4823ae4c |
+| 2026-12-24T00:48:23Z | requirements-review | requirements-rework | business-analyst | reviews/requirements-009.md CHANGES_REQUESTED, F-050 |

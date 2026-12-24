@@ -10,12 +10,12 @@
 Initiative: I-003
 Title: Rental home app with checked video tours (Kenya first, Qatar later)
 Created: 2026-12-18T08:27:53Z
-Status: slicing
-Current-owner: delivery-slicer
+Status: delivery-approval
+Current-owner: human:komy (product-owner)
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: design v006 approved by komy, start stage 5 per user-turn:2026-12-24/Start stage 5 → next: delivery-slicer
+Latest-handoff: delivery v001 frozen sha256:9efb59830faa45ff1c7047e466c0e5b4196f6118d4d3a3c4d7ed9b878ead2465, 12 slices, one Now slice → next: human:komy (product-owner)
 
 ## Profile
 Profile: sensitive
@@ -81,6 +81,7 @@ Current-handoff: none
 | design/v004 | design | v004 | sha256:566004c5c6b14055828483ea62b410707a5776ac168aff4d80f9fe51e2309c97 | withdrawn |
 | design/v005 | design | v005 | sha256:a4313f2b79b79317c8f3d9b88de328f6845aebcd028b2531f679faf6adcb92c4 | withdrawn |
 | design/v006 | design | v006 | sha256:ab07e895f168136c0dd7249d26422855a92ec7a25b36f2b95878acd657d0851f | approved |
+| delivery/v001 | delivery | v001 | sha256:9efb59830faa45ff1c7047e466c0e5b4196f6118d4d3a3c4d7ed9b878ead2465 | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -211,6 +212,11 @@ Current-handoff: none
 | Q-116 | non-blocking | 4 | If the measuring trial (SPIKE-001) fails, may real people and homes enter with hand measurement as the normal method? Recommended: decide it then, in a new decision record, so the pass mark is never quietly relaxed | komy | lead | when SPIKE-001 reports | answered | Approve all (decide the hand-measurement fallback in a new decision record when SPIKE-001 reports, the pass mark is never quietly relaxed) | komy; user-turn:2026-12-24/Approve all (condition decisions and readings) |
 | Q-117 | non-blocking | 4 | PQ-117 Keeping period for the ID and account details of someone refused or withdrawn before any listing goes live (not set in requirements v015, FR-025): recommended, keep them one year counted from the refusal or withdrawal, confirmed with the lawyer before any real data is collected | komy | lead | before real data is collected | open | — | none |
 | Q-118 | non-blocking | 4 | Fourth design review pass: is the framing the problem, or keep going with the current design approach? | komy | lead | before design-004 | answered | Keep going (framing kept, the design continues on its current approach) | komy; user-turn:2026-12-24/Keep going |
+| Q-119 | non-blocking | 5 | PQ-119 (from Q-083) Name the person on the ground in Kenya, at least 3 Android phones and the empty homes for the measuring and check-in trials (SLICE-001) | komy | lead | before SLICE-001 field days | open | — | none |
+| Q-120 | non-blocking | 5 | PQ-120 (Q-086) Google Play account: recommended a personal account for the closed test (SLICE-006), switch to an organisation account before public launch if needed | komy | lead | before SLICE-006 | open | — | none |
+| Q-121 | non-blocking | 5 | PQ-121 (Q-094) Cost limit for the building phase now (recommended USD 100 a month), and name the support team, approver, backup and night contact before SLICE-007 | komy | lead | cost limit at slicing approval, names before SLICE-007 | open | — | none |
+| Q-122 | non-blocking | 5 | PQ-123 (RQ-006) Send the written questions to two CBK-authorised payment providers now, since replies may take weeks and gate SLICE-007 and SLICE-008: komy sends them, the lead drafts them | komy | lead | at slicing approval | open | — | none |
+| Q-123 | non-blocking | 5 | PQ-124 Leave SPIKE-002 (web camera trial for DEC-001) out of the Now slice? | komy | lead | at slicing approval | open | — | none |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |
@@ -344,3 +350,4 @@ Coverage: design v006 sha256:ab07e895f168136c0dd7249d26422855a92ec7a25b36f2b9587
 | 2026-12-24T19:10:42Z | design-review | design-approval | human:komy (architect) | reviews/design-005.md PASS on design v006 sha256:ab07e895f168136c0dd7249d26422855a92ec7a25b36f2b95878acd657d0851f |
 | 2026-12-24T19:14:04Z | design-approval | design-approved | delivery-slicer | design v006 approved by komy (architect,data-owner,risk-owner) against sha256:ab07e895f168136c0dd7249d26422855a92ec7a25b36f2b95878acd657d0851f |
 | 2026-12-24T19:14:35Z | design-approved | slicing | delivery-slicer | design v006 approved by komy, start stage 5 per user-turn:2026-12-24/Start stage 5 |
+| 2026-12-24T19:24:29Z | slicing | delivery-approval | human:komy (product-owner) | delivery v001 frozen sha256:9efb59830faa45ff1c7047e466c0e5b4196f6118d4d3a3c4d7ed9b878ead2465, 12 slices, one Now slice |

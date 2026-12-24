@@ -10,12 +10,12 @@
 Initiative: I-003
 Title: Rental home app with checked video tours (Kenya first, Qatar later)
 Created: 2026-12-18T08:27:53Z
-Status: options-review
-Current-owner: human:komy (product-owner)
+Status: designing
+Current-owner: system-designer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: DEC-009 proposed sha256:ce70613772d2743411c2a409d6b6b0d45909ef7679ed3c00a1b2c3e9618e6f84, gate 3 direction recheck against requirements v013 → next: human:komy (product-owner)
+Latest-handoff: DEC-009 decided by komy: direction kept, amendment carried into design → next: system-designer
 
 ## Profile
 Profile: sensitive
@@ -202,7 +202,7 @@ Current-handoff: none
 | DEC-003 | 3 | sponsor | decided | sha256:68d52f43083ab28afb922eda365373d65df3803d7f92fa7ee7acf83a91c4d57b | none |
 | DEC-007 | 3 | architect | decided | sha256:8ef99933234fe571901b4e68a1a4d7d987d810e7b2feba54775a6ecefb3a3527 | none |
 | DEC-008 | 4 | data-owner | decided | sha256:2dba063424b5af5f9414ec79d8c19d961a62c4f2d1f5d3552d533f4109d294f9 | none |
-| DEC-009 | 3 | product-owner | proposed | sha256:ce70613772d2743411c2a409d6b6b0d45909ef7679ed3c00a1b2c3e9618e6f84 | none |
+| DEC-009 | 3 | product-owner | decided | sha256:ce70613772d2743411c2a409d6b6b0d45909ef7679ed3c00a1b2c3e9618e6f84 | none |
 
 ## Risks
 | ID | Acceptance-owner | State | Human | Wording | Receipt | Risk-digest |
@@ -252,3 +252,4 @@ Coverage: requirements v013 sha256:dfe1fc0720445ac79c088f43e23a09d73e357bcffd3bb
 | 2026-12-24T00:52:05Z | requirements-review | requirements-approval | human:komy (product-owner) | reviews/requirements-010.md PASS on requirements v013 sha256:dfe1fc0720445ac79c088f43e23a09d73e357bcffd3bbbc3d395a4b164d03855 |
 | 2026-12-24T00:52:41Z | requirements-approval | requirements-approved | system-designer | requirements v013 approved by komy (product-owner) against sha256:dfe1fc0720445ac79c088f43e23a09d73e357bcffd3bbbc3d395a4b164d03855 |
 | 2026-12-24T00:57:15Z | requirements-approved | options-review | human:komy (product-owner) | DEC-009 proposed sha256:ce70613772d2743411c2a409d6b6b0d45909ef7679ed3c00a1b2c3e9618e6f84, gate 3 direction recheck against requirements v013 |
+| 2026-12-24T00:58:00Z | options-review | designing | system-designer | DEC-009 decided by komy: direction kept, amendment carried into design |

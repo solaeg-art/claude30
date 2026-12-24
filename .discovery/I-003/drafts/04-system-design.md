@@ -13,8 +13,8 @@
 > v013 takes in (Q-088 to Q-093, Q-095 to Q-103, SRC-032, SRC-034 to SRC-036)
 > are applied through the requirements, and every requirement id cited here
 > is a node of v013. komy's design answers Q-104 and Q-105 (SRC-037) are
-> applied to corners C18, C20 and C23; Q-105 (b) needs a rule v013 does not
-> hold and is not designed here (corner C17). Q-094 (support staff, weekends, cost ceiling) is open and
+> applied to corners C18, C20 and C23; Q-105 (b) is parked for a later
+> release per Q-106, not designed or tested now (corner C17). Q-094 (support staff, weekends, cost ceiling) is open and
 > non-blocking until Gate 5; the design works for either weekend answer and
 > the cost ceiling is marked pending. No human decision is filled here.
 > Diagrams are mermaid (`.discovery/pex.config` diagram_format). ADRs are in
@@ -74,9 +74,8 @@
   payment company says how long it can hold a fee (RQ-006).
 - **What still needs you.** (1) The cap's number, once RQ-006 answers.
   (2) Your answer that a renter whose payment was reversed cannot reserve
-  again until the support check closes is a new rule: the approved
-  requirements say anyone with an account may reserve (BR-005, BR-011), so
-  it needs a small requirements amendment before it can be built. One case
+  again until the support check closes is parked for a later release per
+  Q-106, not designed or tested now. One case
   stays a risk for you as risk-owner to accept or not: a renter alone at a home with no signal, whose lister does not come,
   cannot get a counting check-in, so the records point to the fee going to
   the landlord unless the renter disputes it (RISK-119).
@@ -463,8 +462,8 @@ Presence provisional, at any time:
   has already gone back through the reversal, so no refund instruction is
   sent, a support check case opens (Q-098, corner C17) and the daily
   reconciliation checks it (komy's Q-105 (b) block on reserving again
-  until the check closes is not in this flow: it waits for a requirements
-  amendment, corner C17);
+  until the check closes is not in this flow: it is parked for a later
+  release per Q-106, not designed or tested now, corner C17);
 - the tour is removed (the tenant withdraws permission, or the support team
   or approver removes it): E24 at once, refund, no strike (FR-035). If fraud
   is later found behind the removal (for example faked tenant permission),
@@ -584,7 +583,7 @@ last column records komy's answer or says what is still to confirm.
 | C14 Landlord changes the contract and the renter gives no answer | Silence until H or S counts as not accepting: E4, refund | Accepted (Q-091) |
 | C15 Lister wants to move a confirmed viewing | Not offered; absence is E7 or E5 | Accepted (Q-091) |
 | C16 When a mismatch alert can be raised | Only after the renter checked in for this hold, and during the signing days | Accepted (Q-091) |
-| C17 Payment unconfirmed, failed, reversed, or a service down (E16) | (a) unconfirmed in 10 minutes: shown failed, no hold, a late confirmation refunded automatically; (b) reversed during a hold: E16 (b), the hold ends, no payout, no strike. The support check (Q-098, design input of E16 (b)) opens a case at once, covers whether the provider confirms the reversal, whether the exact address had been released, and the renter account's earlier reversals, and is closed within 48 hours; it changes neither fee nor strikes. komy answered that the renter cannot reserve again until the check closes (Q-105 (b), SRC-037); that restricts who may reserve, which v013 does not provide for (BR-005 and BR-011: anyone with an account may reserve; E16 (b): the check changes neither fee nor strikes), so it is a requirements gap for the lead to route as an amendment and is not designed or tested here; (c) our service or the payment provider down: deadlines inside the outage move later by the outage time (see Outages); a reversal after a final outcome is a reconciliation case for the support team and the provider | Decided (Q-093, Q-098); the 48-hour check target is a design answer; the Q-105 (b) reserve block waits for a requirements amendment |
+| C17 Payment unconfirmed, failed, reversed, or a service down (E16) | (a) unconfirmed in 10 minutes: shown failed, no hold, a late confirmation refunded automatically; (b) reversed during a hold: E16 (b), the hold ends, no payout, no strike. The support check (Q-098, design input of E16 (b)) opens a case at once, covers whether the provider confirms the reversal, whether the exact address had been released, and the renter account's earlier reversals, and is closed within 48 hours; it changes neither fee nor strikes. komy answered that the renter cannot reserve again until the check closes (Q-105 (b), SRC-037); that restricts who may reserve, which v013 does not provide for (BR-005 and BR-011: anyone with an account may reserve; E16 (b): the check changes neither fee nor strikes), so it is parked for a later release per Q-106, not designed or tested now; (c) our service or the payment provider down: deadlines inside the outage move later by the outage time (see Outages); a reversal after a final outcome is a reconciliation case for the support team and the provider | Decided (Q-093, Q-098); the 48-hour check target is a design answer; the Q-105 (b) reserve block is parked for a later release per Q-106, not designed or tested now |
 | C18 The tour is removed during a hold | E24: refund at the removal, no strike; listers cannot remove a tour while a hold runs. Fraud found later (design input "by when fraud must be found"): no deadline while the hold's records are kept (CON-005); the strike goes only to whoever listed (R-33), is added and dated on the day the fraud is found, and counts 12 months from then | Decided (Q-092, Q-097, Q-100; dating decided Q-104 (b), SRC-037) |
 | C19 The agent or caretaker who listed is removed during a hold | E15: refund at the removal | Decided (Q-092) |
 | C20 A counted late record shows both were present (Q-103) | E5 and E7 do not apply; the hold returns to Visited as a normal viewed hold. Design input of rule 4 (how long it carries on for the renter's verdict): it runs to the later of H and V, where V is 3 hours after the late record reaches the server (the same 3 hours as buffer B); at that end with no verdict, E13. The home is never held for two renters: it stayed held throughout W. The app tells a renter whose record waited for signal to record the verdict now. V adds at most 27 hours after the check-in window closes | Decided (Q-104 (a), SRC-037) |
@@ -975,5 +974,5 @@ Not delegated (need komy): the at-the-home distance (DEC-006, SPIKE-003),
 the payment provider (DEC-003, after RQ-006), the support clock setting and
 cost ceiling (Q-094), and the value of the after-hold cap A (Q-105 (a),
 after RQ-006). The verdict time and fraud-strike dating are decided
-(Q-104). The reserve block after a reversal (Q-105 (b)) needs a
-requirements amendment first (corner C17).
+(Q-104). The reserve block after a reversal (Q-105 (b)) is parked
+for a later release per Q-106, not designed or tested now (corner C17).

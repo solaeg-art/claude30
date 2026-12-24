@@ -241,7 +241,7 @@ By trust boundary (04-system-design):
 | --- | --- |
 | Finding a home's exact place from travel times (asking many destinations) | travel time for unpaid renters from the general-area point, rounded to 5 minutes, rate-limited (RISK-105) |
 | Reading location from video metadata or street clips | metadata not carried into playback copies; street clip still shows the area (RISK-013, residual) |
-| Paying to see the exact address, then reversing the payment | the hold ends as E16 (b) with no strike; every reversal gets a support check (Q-098, corner C17), recorded on the renter account; komy answered that the account cannot reserve again until the check closes (Q-105 (b), SRC-037), but v013 holds no rule restricting who may reserve (BR-005, BR-011), so that control waits for a requirements amendment and is not designed here (RISK-116) |
+| Paying to see the exact address, then reversing the payment | the hold ends as E16 (b) with no strike; every reversal gets a support check (Q-098, corner C17), recorded on the renter account; komy answered that the account cannot reserve again until the check closes (Q-105 (b), SRC-037), that control is parked for a later release per Q-106, not designed or tested now (RISK-116) |
 | A lister removing the tour during a hold to avoid a strike | listers cannot remove a tour or listing while a hold runs; only tenant withdrawal or staff removal ends a hold as E24 |
 | A tenant withdrawal staged by the lister to escape a hold | E24 refunds the renter; fraud found later gives 1 strike to whoever listed the home (R-33), and forged documents or fraud allow removal at once (FR-031) |
 | A renter at a home with signal claiming "no signal" to avoid a verdict | an online check-in is preferred whenever the phone has signal; a record made without signal counts only with the other party's code, so a lone renter cannot use it; the support team sees signal state and arrival time in a disagreement |
@@ -324,9 +324,8 @@ Q-104 and Q-105 in SRC-037, applied to corners C17, C18, C20 and C23 of
 04-system-design). Two parts remain, neither re-proposed as a question
 here: the value of the after-hold cap A waits on RQ-006 (1) and komy's
 approval before real payments; Q-105 (b) (no new reservation after a
-reversal until the support check closes) needs a requirements amendment,
-since v013 lets anyone with an account reserve (BR-005, BR-011), for the
-lead to route. Recorded and still open,
+reversal until the support check closes) is parked for a later release
+per Q-106, not designed or tested now. Recorded and still open,
 not re-proposed: Q-094 (support team, approver and backup, whether the
 limits run on weekends, who is told of night outages, monthly cost
 ceiling; design estimate about USD 90 to 430), non-blocking until Gate 5;
@@ -549,7 +548,7 @@ Verification: VER-102
 Statement: A renter pays, receives the exact address, then reverses the payment; the hold ends with no fee to the landlord and no strike (E16 (b)), so the address is obtained for free.
 Likelihood: medium
 Impact: medium
-Treatment: proposed reduce: every reversal gets a support check (Q-098) recorded on the account, closed within 48 hours (corner C17); komy's answer that the account cannot reserve again until the check closes (Q-105 (b), SRC-037) is not yet a treatment, because v013 holds no rule restricting who may reserve (BR-005, BR-011) and it waits for a requirements amendment; the address is released only after the provider confirms; RQ-006 (7) asks how long after payment a reversal can happen; acceptance is the risk-owner's decision
+Treatment: proposed reduce: every reversal gets a support check (Q-098) recorded on the account, closed within 48 hours (corner C17); komy's answer that the account cannot reserve again until the check closes (Q-105 (b), SRC-037) is not a treatment in this release: it is parked for a later release per Q-106, not designed or tested now, so in the meantime a renter can reverse, reserve again and reverse again, each time obtaining an exact address for free, with only the support check recording the repeats; the address is released only after the provider confirms; RQ-006 (7) asks how long after payment a reversal can happen; acceptance is the risk-owner's decision
 Acceptance-owner: risk-owner
 Residual: yes
 
@@ -578,7 +577,7 @@ Residual: yes
 ## RISK-119 - A renter alone at a home with no signal, whose lister does not come, loses the fee unless they dispute
 Owning-gate: 4
 Links: FR-029, BR-008, RISK-018, CON-003
-Verification: VER-044, VER-110
+Verification: VER-044, VER-110, VER-109
 Statement: A check-in made without signal counts only with the other party's in-person code (FR-029). A renter who goes to a confirmed viewing where there is no phone signal, and whose lister does not come, has nobody to exchange a code with, so the check-in does not count and the records point to E5: the fee goes to the landlord unless the renter raises a disagreement and the support team decides for them, or does not decide within 48 hours (E20). The renter was there and the lister was not, which on the facts is E7 (refund and lister strike). This follows from the approved requirement, not from DEC-006 (DEC-009).
 Likelihood: medium
 Impact: medium

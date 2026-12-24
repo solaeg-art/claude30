@@ -10,12 +10,12 @@
 Initiative: I-003
 Title: Rental home app with checked video tours (Kenya first, Qatar later)
 Created: 2026-12-18T08:27:53Z
-Status: designing
-Current-owner: system-designer
+Status: design-review
+Current-owner: architecture-reviewer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: DEC-009 decided by komy: direction kept, amendment carried into design → next: system-designer
+Latest-handoff: design v002 frozen sha256:b7daa27358ef1930d71d6d1d5971307785e451c27601366a680100e34f0de3cc against requirements v013, DEC-001, DEC-003..DEC-009 decided → next: architecture-reviewer
 
 ## Profile
 Profile: sensitive
@@ -73,6 +73,8 @@ Current-handoff: none
 | requirements/v011 | requirements | v011 | sha256:bb88ff5b8f7f85e9e66fa49454325197ad52cc6a37eed85005bceea7de1649df | withdrawn |
 | requirements/v012 | requirements | v012 | sha256:13b51e164c5c874d251261be5644b1fde34f2242a7b0f1dd6c5f967e4823ae4c | withdrawn |
 | requirements/v013 | requirements | v013 | sha256:dfe1fc0720445ac79c088f43e23a09d73e357bcffd3bbbc3d395a4b164d03855 | approved |
+| design/v001 | design | v001 | sha256:e9e01e0dc15ad635dc88a0bfdc484628cd607a567dc1b95b96ebc1e04eb94592 | withdrawn |
+| design/v002 | design | v002 | sha256:b7daa27358ef1930d71d6d1d5971307785e451c27601366a680100e34f0de3cc | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -188,7 +190,7 @@ Current-handoff: none
 | Q-103 | blocking | 2 | F-049: during the 24-hour wait before a no-show is final, does the home stay held for the renter, and if a late check-in shows both people were there, does the viewing count as done so the hold carries on as a normal viewed hold? Recommended: yes to both | komy | lead | before requirements approval | answered | Approve all (lead recommendation approved: the home stays held for the renter during the 24-hour wait, and a late check-in that shows both people were there makes the viewing count as done so the hold carries on as a normal viewed hold, framing kept as is) | komy; user-turn:2026-12-24/Approve all (no-show wait answers, keep approach) |
 | Q-104 | blocking | 4 | PQ-104 (a) When a late offline check-in shows both people were at the viewing, does the hold run to the later of its 3-day end and 3 hours after the record arrives (C20)? (b) Fraud behind a removed tour can be found at any time: is the strike dated from the day it is found (C18)? | komy | lead | before design approval | answered | Approve all (lead recommendation approved: (a) the hold runs to the later of its 3-day end and 3 hours after the late record arrives, (b) the strike for fraud behind a removed tour is dated from the day the fraud is found) | komy; user-turn:2026-12-24/Approve all (four design recommendations) |
 | Q-105 | non-blocking | 4 | PQ-105 (a) Cap how far after the hold a lister may offer a viewing, set once RQ-006 gives the provider's holding limit? (b) May a renter whose payment was reversed reserve again before the support check closes? | komy | lead | before design approval | answered | Approve all (lead recommendation approved: (a) cap how far after the hold a lister may offer a viewing, the cap set once RQ-006 gives the provider's holding limit, (b) a renter whose payment was reversed cannot reserve again until the support check closes) | komy; user-turn:2026-12-24/Approve all (four design recommendations) |
-| Q-106 | blocking | 4 | Q-105 (b) (no new reservation after a reversed payment until the support check closes) is a new rule the approved requirements v013 do not hold. Reopen the requirements for it now, or park it as a later-release rule so the design and build go ahead without it? Recommended: park it for a later release | komy | lead | before design freeze | open | — | none |
+| Q-106 | blocking | 4 | Q-105 (b) (no new reservation after a reversed payment until the support check closes) is a new rule the approved requirements v013 do not hold. Reopen the requirements for it now, or park it as a later-release rule so the design and build go ahead without it? Recommended: park it for a later release | komy | lead | before design freeze | answered | Later release (the reversed-payment re-reserve block from Q-105 (b) is parked for a later release, not in requirements v013, the design and build go ahead without it) | komy; user-turn:2026-12-24/Later release |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |
@@ -256,3 +258,4 @@ Coverage: requirements v013 sha256:dfe1fc0720445ac79c088f43e23a09d73e357bcffd3bb
 | 2026-12-24T00:52:41Z | requirements-approval | requirements-approved | system-designer | requirements v013 approved by komy (product-owner) against sha256:dfe1fc0720445ac79c088f43e23a09d73e357bcffd3bbbc3d395a4b164d03855 |
 | 2026-12-24T00:57:15Z | requirements-approved | options-review | human:komy (product-owner) | DEC-009 proposed sha256:ce70613772d2743411c2a409d6b6b0d45909ef7679ed3c00a1b2c3e9618e6f84, gate 3 direction recheck against requirements v013 |
 | 2026-12-24T00:58:00Z | options-review | designing | system-designer | DEC-009 decided by komy: direction kept, amendment carried into design |
+| 2026-12-24T16:21:57Z | designing | design-review | architecture-reviewer | design v002 frozen sha256:b7daa27358ef1930d71d6d1d5971307785e451c27601366a680100e34f0de3cc against requirements v013, DEC-001, DEC-003..DEC-009 decided |

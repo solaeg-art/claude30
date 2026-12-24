@@ -20,11 +20,11 @@ Requirements-baseline: v015 sha256:e72e646e204bcc05a6f2181d30dfdcdb6b88a89d34056
 Design-baseline: v006 sha256:ab07e895f168136c0dd7249d26422855a92ec7a25b36f2b95878acd657d0851f
 Delivery-baseline: v001 sha256:9efb59830faa45ff1c7047e466c0e5b4196f6118d4d3a3c4d7ed9b878ead2465
 Slice: SLICE-001
-Repository: none (new repository: the Kenya rental-app repository required by CON-001 and DEC-005 does not exist yet; see "Repository and base")
+Repository: /home/user/kenya-rentals
 Target-branch: main
-Base-sha: none
-Clean-tree-policy: Execution starts in the new, empty Kenya repository; its first commit is the building team's. Work happens on branches merged to main only after the building team's review and test and komy's OK, as for earlier initiatives. When the repository is created and a base commit exists before execution planning, the lead records it with `pex.sh repo` and this packet is refreshed packet-only with that path and SHA (drift rules in the execution-handoff skill); no SHA is ever substituted silently.
-Prohibited-paths: in the planning repository (claude30): `.discovery/`, `scripts/pex/`, `.claude/`, `CLAUDE.md`, `AGENTS.md`, `HOW-TO-USE.md`, `BUILD-STEPS.md`; execution writes no planning artifact, manifest or baseline. In the new Kenya repository: none known.
+Base-sha: 3daa11d6b61ddcdbb0d0b2710a980313233c5462
+Clean-tree-policy: Execution starts from a clean working tree in the clone at Repository, checked out on main at Base-sha (local main, HEAD and origin refs/heads/main all equal, see "Repository and base"). komy's instruction: because the repository is new, work lands directly on the default branch main, with no pull request; the building team's review and test still pass before each push. For the toolkit's drift check to pass, the clone must have HEAD at Base-sha when the packet enters readiness review and when it is exported; if main has moved by then, the slicer assesses the changed paths and no SHA is substituted silently.
+Prohibited-paths: in the planning repository (claude30): `.discovery/`, `scripts/pex/`, `.claude/`, `CLAUDE.md`, `AGENTS.md`, `HOW-TO-USE.md`, `BUILD-STEPS.md`; execution writes no planning artifact, manifest or baseline. In the Kenya repository: the existing `README.md` may be extended but not deleted; nothing else exists at Base-sha.
 Agent-toolkit-version: v1.0.2
 Agent-toolkit-commit: 2db06e7f2ed25721f86de3aa95561f166d9c67c8
 Build-test-constraints: Android only (CON-008, ADR-004); the test app is built in the agent team's cloud Linux sessions, with no Mac, Apple account or hosted iPhone build service; room measuring uses Google's ARCore and returns a floor area with a confidence or "cannot measure", never a guess (ADR-004, DEC-010); installed by sideloading a signed test build from a download link, with no Google Play account, store listing or closed test (Q-086 and Q-120 apply from SLICE-006); the building team cannot hold a phone, so automated checks run on an Android emulator (with an AR-capable image or recorded AR sessions) and real-phone checks are done by the person komy names in Kenya (TASK-004); no real names, phone numbers, addresses, coordinates kept past the trial, photos or videos anywhere: code, tests, fixtures, evidence, results (MANIFEST.md data handling policy, 03-options D12, Q-115); the Kenya person's name and any contact detail never appear in evidence or model context and are written [REDACTED:personal-data]; any running cost during the building phase stays within komy's limit of USD 100 a month (Q-121), and this slice is expected to need no paid service
@@ -35,14 +35,21 @@ Read on 2026-12-24 with read-only commands.
 
 | Item | Value | Note |
 | --- | --- | --- |
-| MANIFEST.md `Execution-repository` / `Base-sha` | none / none | No execution repository has been recorded for I-003 |
-| Kenya rental-app repository | does not exist (only `/home/user/claude30` is present in this session) | CON-001 and DEC-005: Kenya and Qatar are two separate product repositories; 03-options "Reuse existing" rules out the I-001/I-002 repository |
-| Planning repository `/home/user/claude30` HEAD (`git rev-parse HEAD`) | cd363f31b253f75040135c398a70d67f18a99360 (branch claude/pensive-albattani-a23nce) | Recorded for reference only: this is where the packet is consumed from (git-reference). It moved from 28d78421c485767541ff344b1460f8457c53fa7d to this commit while the packet was being written, because planning commits land here after every step. Used as the execution base, every later planning commit would show as drift, so it is not the Base-sha |
+| Ref | Commit | Relation to Base-sha |
+| --- | --- | --- |
+| Clone HEAD (`git rev-parse HEAD`; branch main tracking origin/main; working tree clean) | 3daa11d6b61ddcdbb0d0b2710a980313233c5462 | Equal |
+| Remote main (`git ls-remote origin`, refs/heads/main) | 3daa11d6b61ddcdbb0d0b2710a980313233c5462 | Equal: no drift on the target branch |
+| Remote HEAD (same call) | 3daa11d6b61ddcdbb0d0b2710a980313233c5462 | Equal |
+| History (`git log --all`) | one commit, "Initial commit" | The only commit; no other branches |
+| Tracked files (`git ls-files`) | `README.md` only | — |
 
-If komy and the lead decide instead that the test app is built inside the
-planning repository, that is a change to this packet (Repository
-`/home/user/claude30`, Base-sha its HEAD at freeze), and every later planning
-commit then needs a drift assessment before export.
+The clone's `origin` is `https://github.com/solaeg-art/kenya-rentals`, a
+private repository komy created for the Kenya build (CON-001, DEC-005); the
+lead recorded it with `pex.sh repo` as the Execution-repository with this
+Base-sha. The packet's `Repository` is the local clone path because the
+drift check reads it and needs a local Git directory. The packet itself is
+consumed from the planning repository `/home/user/claude30`
+(git-reference), whose own commits are not drift for this packet.
 
 ## Blocking questions
 none
@@ -58,12 +65,7 @@ none
 - Q-115 (answered): no real home is listed in the service while rooms are measured in a trial; trial records are numbers only.
 - Q-116 (answered): if SPIKE-001 fails, the hand-measurement fallback is decided in a new decision record; the pass mark is never quietly relaxed. DEC-011 (3) does the same for SPIKE-003.
 - Q-082 (answered): SPIKE-001 pass line, at least 19 of 20 test areas within 5% of the tape floor area, none worse than 10%, and "cannot measure" shown instead of a wrong number.
-- PQ-125 (proposed, non-blocking, below): how "cannot measure" areas and several phones count toward the Q-082 pass line. The report shows every count, so building does not wait; the answer is needed before komy reads the SPIKE-001 verdict (TASK-004).
-
-## Proposed questions
-| Id | Question | Options | Recommendation | Class | Answer owner | Due |
-| --- | --- | --- | --- | --- | --- | --- |
-| PQ-125 | Q-082 says "at least 19 of 20 test areas within 5%". (1) Does an area where the phone said "cannot measure" count as not within 5% (it gave no number), or is it left out of the count? (2) Must each test phone pass on its own, or is it enough that all phones together pass, with a failing phone model switched to hand measurement? | (1a) counts as not within 5% (1b) left out; (2a) each phone on its own (2b) all phones together | (1a) and (2a), the strict reading, so the pass mark is never relaxed by reading (Q-116). A phone model that fails can still be used with hand measurement later, which is a new decision record | non-blocking, risk-owner | komy | before the SPIKE-001 verdict is reported (TASK-004) |
+- Q-124 (answered, risk-owner; komy: "Yes to both", user-turn:2026-12-24/Yes to both): for the Q-082 pass line, an area where the phone said "cannot measure" counts as a miss (not within 5%), and each test phone must pass on its own. The report's SPIKE-001 verdict uses this reading (TASK-003 AC4, TASK-004 AC2). A phone model that fails is not a pass; using it with hand measurement later is a new decision record (Q-116).
 
 ## Approvals and residual-risk acceptance
 - requirements/v015 sha256:e72e646e204bcc05a6f2181d30dfdcdb6b88a89d340563cdab1b42ab8d937535: approved by komy (product-owner) on 2026-12-24T18:23:09Z, wording "Approve version 15"
@@ -188,7 +190,7 @@ Rollout: the link is given by komy to the person in Kenya only; one build versio
 Rollback: uninstall from the phones and remove the file behind the link
 Observability: the report names the app version and the SHA-256 of each export file it was made from
 Documentation: plain-English field instructions for the person in Kenya: installing from the link, the one-phone check, measuring with the tape, the check-in readings and the walk to at least 500 metres, finishing each home, exporting and sending the files; and a one-paragraph note for komy on how to read the report
-Open-questions: PQ-125 (how "cannot measure" and several phones count); until answered, the report states the strict reading and shows every count
+Open-questions: none (Q-124 answered: "cannot measure" counts as a miss, each phone passes on its own)
 
 ### Acceptance criteria
 | AC | Criterion | Verification | Environment | Fixtures | Tolerance | Method | Evidence owner |
@@ -196,7 +198,7 @@ Open-questions: PQ-125 (how "cannot measure" and several phones count); until an
 | AC1 | Opening the download link on an Android phone with "install unknown apps" allowed installs the signed test build without a Google account or the Play store; the link page shows the build's version and SHA-256, and the app's start screen shows the same version | VER-059 | Android emulator with a browser, then the one-phone check in TASK-004 | the signed test build | version equal; SHA-256 equal to the file's | automated install test, inspection | tester (building team) |
 | AC2 | "Export results" on a phone holding the AC3 records of TASK-001 and the AC1 readings of TASK-002 produces one file offered through the phone's share action; the file passes the fixed schema, holds every record once, and holds no coordinate, free text, photo or video | VER-039 | Android emulator | records from TASK-001 and TASK-002 | every record exactly once; zero schema errors; zero coordinates | automated export and schema check | tester (building team) |
 | AC3 | The measuring report, given fixture M-PASS (one phone, 30 areas: 29 within 5%, 1 at 7.0%, none "cannot measure"), shows that phone "SPIKE-001: PASS"; given M-FAIL-10 (29 within 5%, 1 at 11.0%) shows "FAIL: an area is worse than 10%"; given M-FAIL-SHARE (27 within 5%, 3 between 5% and 10%) shows "FAIL: 90.0% within 5%, at least 95% needed" | VER-039 | test run of the report on fixture files | made-up export files M-PASS, M-FAIL-10, M-FAIL-SHARE | exact verdicts and percentages to 1 decimal | automated test | tester (building team) |
-| AC4 | The measuring report, given M-CM (28 within 5%, 2 "cannot measure", none worse than 10%), shows the counts within 5%, between 5% and 10%, worse than 10% and "cannot measure" for each phone and for all phones together, and a verdict under the strict reading of PQ-125 ("cannot measure" counts as not within 5%, each phone on its own): "FAIL: 93.3% within 5%, at least 95% needed (strict reading, PQ-125)" | VER-039 | test run of the report | made-up export file M-CM, and M-PASS with M-CM together as two phones | exact counts and verdict | automated test | tester (building team) |
+| AC4 | The measuring report, given M-CM (28 within 5%, 2 "cannot measure", none worse than 10%), shows the counts within 5%, between 5% and 10%, worse than 10% and "cannot measure" for each phone and for all phones together, and a verdict under Q-124 ("cannot measure" counts as a miss, each phone on its own): "FAIL: 93.3% within 5%, at least 95% needed"; for the two-phone fixture, the verdict for all phones is "FAIL" because one phone fails | VER-039 | test run of the report | made-up export file M-CM, and M-PASS with M-CM together as two phones | exact counts and verdict | automated test | tester (building team) |
 | AC5 | The check-in report, given fixture C-PASS (40 genuine inside and entrance readings with known distances, and away readings between 480 m and 620 m), shows the at-the-home distance D as the 38th smallest genuine distance (the smallest distance accepting at least 95% of 40), rounded up to a whole metre, the share accepted, the away readings rejected and "SPIKE-003: PASS"; given C-FAIL (the same with one away reading at 30 m, which is under D) shows "FAIL: no distance separates" | VER-044 | test run of the report | made-up export files C-PASS and C-FAIL | D exact to the metre; exact verdicts | automated test | tester (building team) |
 | AC6 | The report opens on an Android tablet without installing anything, is in plain English, and shows the app version, the SHA-256 of each export file used, the SPIKE-001 and SPIKE-003 verdicts and the counts behind them | VER-039 | Android emulator with a tablet screen size | the AC3 to AC5 fixtures | all listed items present | inspection | tester (building team) |
 
@@ -224,12 +226,12 @@ Rollout: the one-phone check first; the field days only after it passes
 Rollback: uninstall the test app and the location-faking app from the trial phones after the field days
 Observability: the report's app version and file checksums
 Documentation: the evidence record of each run, in plain English, for the lead to file
-Open-questions: PQ-125 must be answered by komy before the SPIKE-001 verdict is reported as final
+Open-questions: none
 
 ### Acceptance criteria
 | AC | Criterion | Verification | Environment | Fixtures | Tolerance | Method | Evidence owner |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | AC1 | One-phone check: on one trial phone in Kenya the person installs from the link, sees the AR support result, measures one area with its tape size, records one home's reference and one inside reading, takes one reading with a location-faking app on (stored with mock flag "true"), finishes the home and exports; the building team receives the file and it passes the schema | VER-104 | one real Android trial phone in Kenya, one empty room | the test build of TASK-003 | every step done; mock flag "true" for the faked reading; zero schema errors | manual field procedure, file inspection | tester (building team) |
-| AC2 | Measuring field run: at least 3 Android phones from different price bands, including at least one low-cost Tecno, itel or Samsung Galaxy A model, each measure at least 30 areas in at least 5 empty homes, including at least 5 bathrooms, 5 balconies, 5 areas under 6 square metres and 5 dim areas; the report gives the SPIKE-001 verdict per phone and for all phones together, which is recorded as evidence and reported to komy as risk-owner | VER-039 | real empty homes in Kenya, real trial phones | the export files of the field days | sample sizes as listed or more; verdict per Q-082 as read in PQ-125 | manual field procedure, then the report of TASK-003 | architect |
+| AC2 | Measuring field run: at least 3 Android phones from different price bands, including at least one low-cost Tecno, itel or Samsung Galaxy A model, each measure at least 30 areas in at least 5 empty homes, including at least 5 bathrooms, 5 balconies, 5 areas under 6 square metres and 5 dim areas; the report gives the SPIKE-001 verdict per phone and for all phones together, which is recorded as evidence and reported to komy as risk-owner | VER-039 | real empty homes in Kenya, real trial phones | the export files of the field days | sample sizes as listed or more; verdict per Q-082 as read in Q-124 (each phone must pass) | manual field procedure, then the report of TASK-003 | architect |
 | AC3 | Check-in field run: in at least 10 empty homes, each trial phone takes inside and entrance readings and one away reading at least 500 metres from the home; the report gives the at-the-home distance and the SPIKE-003 verdict, which are recorded as evidence and reported to komy as product-owner | VER-044 | real empty homes in Kenya, real trial phones | the export files of the field days | sample sizes as listed or more; D exact to the metre | manual field procedure, then the report of TASK-003 | tester (building team) |
 | AC4 | The evidence holds only the export files, their SHA-256 values, the report and the plain-English run records; inspection finds no address, coordinate, photo, video, person's name or phone number | VER-039 | the evidence record | the evidence of AC1 to AC3 | zero such items | inspection | data-owner |

@@ -10,12 +10,12 @@
 Initiative: I-003
 Title: Rental home app with checked video tours (Kenya first, Qatar later)
 Created: 2026-12-18T08:27:53Z
-Status: slicing
-Current-owner: delivery-slicer
+Status: readiness-review
+Current-owner: independent-challenger
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: delivery v001 approved by komy (product-owner,delivery-rep) against sha256:9efb59830faa45ff1c7047e466c0e5b4196f6118d4d3a3c4d7ed9b878ead2465; draft the Now-slice handoff packet → next: delivery-slicer
+Latest-handoff: handoff v001 frozen sha256:b73e8afeb9f807b477151a5547c9204cfd6a35e4e9abfd11563fcdcf734a2958, SLICE-001 packet on solaeg-art/kenya-rentals at 3daa11d → next: independent-challenger
 
 ## Profile
 Profile: sensitive
@@ -82,6 +82,7 @@ Current-handoff: none
 | design/v005 | design | v005 | sha256:a4313f2b79b79317c8f3d9b88de328f6845aebcd028b2531f679faf6adcb92c4 | withdrawn |
 | design/v006 | design | v006 | sha256:ab07e895f168136c0dd7249d26422855a92ec7a25b36f2b95878acd657d0851f | approved |
 | delivery/v001 | delivery | v001 | sha256:9efb59830faa45ff1c7047e466c0e5b4196f6118d4d3a3c4d7ed9b878ead2465 | approved |
+| handoff/v001 | handoff | v001 | sha256:b73e8afeb9f807b477151a5547c9204cfd6a35e4e9abfd11563fcdcf734a2958 | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -354,3 +355,4 @@ Coverage: delivery v001 sha256:9efb59830faa45ff1c7047e466c0e5b4196f6118d4d3a3c4d
 | 2026-12-24T19:14:35Z | design-approved | slicing | delivery-slicer | design v006 approved by komy, start stage 5 per user-turn:2026-12-24/Start stage 5 |
 | 2026-12-24T19:24:29Z | slicing | delivery-approval | human:komy (product-owner) | delivery v001 frozen sha256:9efb59830faa45ff1c7047e466c0e5b4196f6118d4d3a3c4d7ed9b878ead2465, 12 slices, one Now slice |
 | 2026-12-24T19:26:32Z | delivery-approval | slicing | delivery-slicer | delivery v001 approved by komy (product-owner,delivery-rep) against sha256:9efb59830faa45ff1c7047e466c0e5b4196f6118d4d3a3c4d7ed9b878ead2465; draft the Now-slice handoff packet |
+| 2026-12-24T19:38:25Z | slicing | readiness-review | independent-challenger | handoff v001 frozen sha256:b73e8afeb9f807b477151a5547c9204cfd6a35e4e9abfd11563fcdcf734a2958, SLICE-001 packet on solaeg-art/kenya-rentals at 3daa11d |

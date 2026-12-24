@@ -10,12 +10,12 @@
 Initiative: I-003
 Title: Rental home app with checked video tours (Kenya first, Qatar later)
 Created: 2026-12-18T08:27:53Z
-Status: design-rework
-Current-owner: system-designer
+Status: requirements-rework
+Current-owner: business-analyst
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: reviews/design-001.md CHANGES_REQUESTED, F-001..F-016 → next: system-designer
+Latest-handoff: gate 2 reopened by komy: Owner answers Q-109 to Q-114 add hold extensions (home held while support decides after the no-show wait, C24, C25) and related rules not in requirements v013; invalidated: requirements/v013 → next: business-analyst
 
 ## Profile
 Profile: sensitive
@@ -72,9 +72,9 @@ Current-handoff: none
 | requirements/v010 | requirements | v010 | sha256:c0947400dd7a74e975d15e0f7f5343404b7705d47d509bccd0ba6460ed734608 | withdrawn |
 | requirements/v011 | requirements | v011 | sha256:bb88ff5b8f7f85e9e66fa49454325197ad52cc6a37eed85005bceea7de1649df | withdrawn |
 | requirements/v012 | requirements | v012 | sha256:13b51e164c5c874d251261be5644b1fde34f2242a7b0f1dd6c5f967e4823ae4c | withdrawn |
-| requirements/v013 | requirements | v013 | sha256:dfe1fc0720445ac79c088f43e23a09d73e357bcffd3bbbc3d395a4b164d03855 | approved |
+| requirements/v013 | requirements | v013 | sha256:dfe1fc0720445ac79c088f43e23a09d73e357bcffd3bbbc3d395a4b164d03855 | invalidated |
 | design/v001 | design | v001 | sha256:e9e01e0dc15ad635dc88a0bfdc484628cd607a567dc1b95b96ebc1e04eb94592 | withdrawn |
-| design/v002 | design | v002 | sha256:b7daa27358ef1930d71d6d1d5971307785e451c27601366a680100e34f0de3cc | candidate |
+| design/v002 | design | v002 | sha256:b7daa27358ef1930d71d6d1d5971307785e451c27601366a680100e34f0de3cc | withdrawn |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -192,13 +192,13 @@ Current-handoff: none
 | Q-105 | non-blocking | 4 | PQ-105 (a) Cap how far after the hold a lister may offer a viewing, set once RQ-006 gives the provider's holding limit? (b) May a renter whose payment was reversed reserve again before the support check closes? | komy | lead | before design approval | answered | Approve all (lead recommendation approved: (a) cap how far after the hold a lister may offer a viewing, the cap set once RQ-006 gives the provider's holding limit, (b) a renter whose payment was reversed cannot reserve again until the support check closes) | komy; user-turn:2026-12-24/Approve all (four design recommendations) |
 | Q-106 | blocking | 4 | Q-105 (b) (no new reservation after a reversed payment until the support check closes) is a new rule the approved requirements v013 do not hold. Reopen the requirements for it now, or park it as a later-release rule so the design and build go ahead without it? Recommended: park it for a later release | komy | lead | before design freeze | answered | Later release (the reversed-payment re-reserve block from Q-105 (b) is parked for a later release, not in requirements v013, the design and build go ahead without it) | komy; user-turn:2026-12-24/Later release |
 | Q-107 | non-blocking | 4 | Q-106 evidence: record the owner answer Q-106 (Later release) as an evidence record so the design bundle can cite it | komy | lead | before design approval | answered | Done by the lead: evidence/SRC-038.md records Q-106 (Later release) with its receipt | komy; user-turn:2026-12-24/Later release |
-| Q-108 | blocking | 4 | PQ-108 Approve the design before the Kenya trials (measuring, check-in) and the payment provider confirmation (RQ-006) can run? Recommended A: conditional approval recorded as superseding decisions DEC-010 and DEC-011, with no real person, home or fee in the app until the results are in | komy | lead | before design approval | open | — | none |
-| Q-109 | blocking | 4 | PQ-109 A report made during the 24-hour no-show wait: recommended A, the no-show facts are settled first (E5 fee stays with the landlord, E7 renter refunded and lister struck), then the report is checked | komy | lead | before design approval | open | — | none |
-| Q-110 | blocking | 4 | PQ-110 A hold that reaches the payment provider's longest holding time: recommended A, choose only providers that extend the holding time on instruction (fallback B, a new refund-with-no-strike row, needs a requirements change) | komy | lead | before design approval | open | — | none |
-| Q-111 | non-blocking | 4 | PQ-111 Support time limits: recommended A, count elapsed time every day including weekends, with the E20 refunds covering any missed limit | komy | lead | before design approval | open | — | none |
-| Q-112 | non-blocking | 4 | PQ-112 Keeping periods (a) to (h) for data as proposed in 05-data-and-risk, confirmed by the lawyer for (h), before any real data is collected | komy | lead | before real data is collected | open | — | none |
-| Q-113 | blocking | 4 | PQ-113 Corners: C24 after support finds both were present, the hold ends 3 hours after that decision, C25 a restored case gets an automatic disagreement with E20 at 48 hours, C26 a payout goes to the landlord's old verified number on time if the number changed during the hold | komy | lead | before design approval | open | — | none |
-| Q-114 | blocking | 4 | Requirements gap from design-001 rework: holding a home past the no-show wait while support decides, and corners C24 and C25, extend a hold but are not in the approved list of hold extensions (rule 3, NFR-001). Reopen the requirements for one more small amendment adding them, or drop those holds so a home is released when the wait ends? Recommended: one small amendment | komy | lead | before design freeze | open | — | none |
+| Q-108 | blocking | 4 | PQ-108 Approve the design before the Kenya trials (measuring, check-in) and the payment provider confirmation (RQ-006) can run? Recommended A: conditional approval recorded as superseding decisions DEC-010 and DEC-011, with no real person, home or fee in the app until the results are in | komy | lead | before design approval | answered | Approve all (lead recommendation A approved: conditional design approval, the conditions recorded as superseding decisions DEC-010 and DEC-011, no real person, home or fee in the app until the Kenya measuring and check-in trials pass and the payment provider confirms in writing) | komy; user-turn:2026-12-24/Approve all (six design recommendations) |
+| Q-109 | blocking | 4 | PQ-109 A report made during the 24-hour no-show wait: recommended A, the no-show facts are settled first (E5 fee stays with the landlord, E7 renter refunded and lister struck), then the report is checked | komy | lead | before design approval | answered | Approve all (lead recommendation A approved: a report made during the 24-hour no-show wait is checked after the no-show facts are settled, E5 fee stays with the landlord, E7 renter refunded and lister struck) | komy; user-turn:2026-12-24/Approve all (six design recommendations) |
+| Q-110 | blocking | 4 | PQ-110 A hold that reaches the payment provider's longest holding time: recommended A, choose only providers that extend the holding time on instruction (fallback B, a new refund-with-no-strike row, needs a requirements change) | komy | lead | before design approval | answered | Approve all (lead recommendation A approved: choose only a payment provider that extends the holding time on instruction) | komy; user-turn:2026-12-24/Approve all (six design recommendations) |
+| Q-111 | non-blocking | 4 | PQ-111 Support time limits: recommended A, count elapsed time every day including weekends, with the E20 refunds covering any missed limit | komy | lead | before design approval | answered | Approve all (lead recommendation A approved: support time limits count elapsed time every day including weekends, E20 refunds cover any missed limit) | komy; user-turn:2026-12-24/Approve all (six design recommendations) |
+| Q-112 | non-blocking | 4 | PQ-112 Keeping periods (a) to (h) for data as proposed in 05-data-and-risk, confirmed by the lawyer for (h), before any real data is collected | komy | lead | before real data is collected | answered | Approve all (keeping periods (a) to (h) as proposed in 05-data-and-risk, the lawyer confirms (h) before any real data is collected) | komy; user-turn:2026-12-24/Approve all (six design recommendations) |
+| Q-113 | blocking | 4 | PQ-113 Corners: C24 after support finds both were present, the hold ends 3 hours after that decision, C25 a restored case gets an automatic disagreement with E20 at 48 hours, C26 a payout goes to the landlord's old verified number on time if the number changed during the hold | komy | lead | before design approval | answered | Approve all (C24 hold ends 3 hours after support finds both were present, C25 a restored case is reopened for 48 hours then E20 refunds the renter, C26 payout goes on time to the landlord's old verified number if it changed during the hold) | komy; user-turn:2026-12-24/Approve all (six design recommendations) |
+| Q-114 | blocking | 4 | Requirements gap from design-001 rework: holding a home past the no-show wait while support decides, and corners C24 and C25, extend a hold but are not in the approved list of hold extensions (rule 3, NFR-001). Reopen the requirements for one more small amendment adding them, or drop those holds so a home is released when the wait ends? Recommended: one small amendment | komy | lead | before design freeze | answered | Approve all (one more small requirements amendment adding holding the home while support decides after the no-show wait, C24 and C25 to the hold extensions, plus Q-109 to Q-113 where they change a requirement) | komy; user-turn:2026-12-24/Approve all (six design recommendations) |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |
@@ -228,6 +228,7 @@ Coverage: requirements v013 sha256:dfe1fc0720445ac79c088f43e23a09d73e357bcffd3bb
 | When | From-gate | Impact | Invalidated | Reason | Human | Receipt |
 | --- | --- | --- | --- | --- | --- | --- |
 | 2026-12-23T02:20:32Z | 2 | NFR-001,BR-001,BR-008,FR-021,FR-031 | requirements/v008 | Owner answers Q-092, Q-093, Q-097 add hold rows (outage time shift, reversed payment, tour removed, agent or caretaker removal, offline check-in limit) not in requirements v008 | komy | user-turn:2026-12-23/Approve all (amendment and Q-097, Q-098) |
+| 2026-12-24T18:05:13Z | 2 | NFR-001,FR-020,FR-025,VER-019 | requirements/v013 | Owner answers Q-109 to Q-114 add hold extensions (home held while support decides after the no-show wait, C24, C25) and related rules not in requirements v013 | komy | user-turn:2026-12-24/Approve all (six design recommendations) |
 
 ## Execution handoff receipts
 | When | Key | Hash | Event | Detail |
@@ -268,3 +269,4 @@ Coverage: requirements v013 sha256:dfe1fc0720445ac79c088f43e23a09d73e357bcffd3bb
 | 2026-12-24T00:58:00Z | options-review | designing | system-designer | DEC-009 decided by komy: direction kept, amendment carried into design |
 | 2026-12-24T16:21:57Z | designing | design-review | architecture-reviewer | design v002 frozen sha256:b7daa27358ef1930d71d6d1d5971307785e451c27601366a680100e34f0de3cc against requirements v013, DEC-001, DEC-003..DEC-009 decided |
 | 2026-12-24T16:28:31Z | design-review | design-rework | system-designer | reviews/design-001.md CHANGES_REQUESTED, F-001..F-016 |
+| 2026-12-24T18:05:13Z | design-rework | requirements-rework | business-analyst | gate 2 reopened by komy: Owner answers Q-109 to Q-114 add hold extensions (home held while support decides after the no-show wait, C24, C25) and related rules not in requirements v013; invalidated: requirements/v013 |

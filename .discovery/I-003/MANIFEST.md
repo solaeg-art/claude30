@@ -10,12 +10,12 @@
 Initiative: I-003
 Title: Rental home app with checked video tours (Kenya first, Qatar later)
 Created: 2026-12-18T08:27:53Z
-Status: readiness-review
-Current-owner: independent-challenger
+Status: readiness-rework
+Current-owner: delivery-slicer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: handoff v001 frozen sha256:b73e8afeb9f807b477151a5547c9204cfd6a35e4e9abfd11563fcdcf734a2958, SLICE-001 packet on solaeg-art/kenya-rentals at 3daa11d → next: independent-challenger
+Latest-handoff: reviews/readiness-001.md NOT READY, F-001..F-009 → next: delivery-slicer
 
 ## Profile
 Profile: sensitive
@@ -220,6 +220,12 @@ Current-handoff: none
 | Q-122 | non-blocking | 5 | PQ-123 (RQ-006) Send the written questions to two CBK-authorised payment providers now, since replies may take weeks and gate SLICE-007 and SLICE-008: komy sends them, the lead drafts them | komy | lead | at slicing approval | answered | Yes: the lead drafts the written questions to two CBK-authorised payment providers, komy sends them | komy; user-turn:2026-12-24/Approve all |
 | Q-123 | non-blocking | 5 | PQ-124 Leave SPIKE-002 (web camera trial for DEC-001) out of the Now slice? | komy | lead | at slicing approval | answered | Yes: SPIKE-002 is left out of the Now slice | komy; user-turn:2026-12-24/Approve all |
 | Q-124 | non-blocking | 6 | PQ-125 Measuring pass line: does an area marked cannot measure count against 19 of 20 within 5 percent, and must each phone pass on its own? Recommended yes to both | komy | lead | before the SLICE-001 measuring verdict | answered | Yes to both: a cannot-measure area counts as a miss against 19 of 20 within 5 percent, and each phone must pass on its own | komy; user-turn:2026-12-24/Yes to both |
+| Q-125 | non-blocking | 6 | Branch rule for solaeg-art/kenya-rentals: does building-team work land directly on the default branch main with no pull request (after the building team's own review and test)? | komy | lead | at handoff approval | answered | Yes: the repository is new, so work is pushed to its default branch main with no pull request | komy; user-turn:2026-12-24/It's new, so push to its default branch, with no pull request. |
+| Q-126 | blocking | 6 | Data-owner, readiness F-001: camera test data for TASK-001. Recommended: use the Android emulator virtual room and made-up plane and position input of known size, with no camera video of any real place, and judge accuracy only in the field | komy | lead | before handoff v002 is frozen | open | — | none |
+| Q-127 | blocking | 6 | Product-owner, readiness F-003: check-in reference point. Recommended: one trial phone acts as the lister and records each home reference point, and the other phones check in against it, as in the real service | komy | lead | before handoff v002 is frozen | open | — | none |
+| Q-128 | blocking | 6 | Product-owner, readiness F-004 and F-007: which readings count. Recommended: readings flagged fake are left out and shown apart, poor-accuracy readings are kept, away readings under 500 m are left out and redone, each phone must pass on its own, exactly 5.0 percent counts as within, unrounded values are compared, and 19 of 20 means at least 95 percent | komy | lead | before handoff v002 is frozen | open | — | none |
+| Q-129 | blocking | 6 | Data-owner, readiness F-005: deleting trial locations. Recommended: each reading position is deleted once its distance is worked out, a home reference point is deleted at finish home or automatically 24 hours after its last reading, and exports leave out unfinished homes | komy | lead | before handoff v002 is frozen | open | — | none |
+| Q-130 | blocking | 6 | Data-owner, readiness F-006: Google account on trial phones. Recommended: a Google account is allowed on the trial phones only to install Google AR services and the fake-location test app from the Play store, holding no project data, and the app shows and records each AR support state | komy | lead | before handoff v002 is frozen | open | — | none |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |
@@ -356,3 +362,4 @@ Coverage: delivery v001 sha256:9efb59830faa45ff1c7047e466c0e5b4196f6118d4d3a3c4d
 | 2026-12-24T19:24:29Z | slicing | delivery-approval | human:komy (product-owner) | delivery v001 frozen sha256:9efb59830faa45ff1c7047e466c0e5b4196f6118d4d3a3c4d7ed9b878ead2465, 12 slices, one Now slice |
 | 2026-12-24T19:26:32Z | delivery-approval | slicing | delivery-slicer | delivery v001 approved by komy (product-owner,delivery-rep) against sha256:9efb59830faa45ff1c7047e466c0e5b4196f6118d4d3a3c4d7ed9b878ead2465; draft the Now-slice handoff packet |
 | 2026-12-24T19:38:25Z | slicing | readiness-review | independent-challenger | handoff v001 frozen sha256:b73e8afeb9f807b477151a5547c9204cfd6a35e4e9abfd11563fcdcf734a2958, SLICE-001 packet on solaeg-art/kenya-rentals at 3daa11d |
+| 2026-12-24T19:42:53Z | readiness-review | readiness-rework | delivery-slicer | reviews/readiness-001.md NOT READY, F-001..F-009 |

@@ -10,12 +10,12 @@
 Initiative: I-003
 Title: Rental home app with checked video tours (Kenya first, Qatar later)
 Created: 2026-12-18T08:27:53Z
-Status: design-review
-Current-owner: architecture-reviewer
+Status: design-rework
+Current-owner: system-designer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: design v002 frozen sha256:b7daa27358ef1930d71d6d1d5971307785e451c27601366a680100e34f0de3cc against requirements v013, DEC-001, DEC-003..DEC-009 decided → next: architecture-reviewer
+Latest-handoff: reviews/design-001.md CHANGES_REQUESTED, F-001..F-016 → next: system-designer
 
 ## Profile
 Profile: sensitive
@@ -191,6 +191,7 @@ Current-handoff: none
 | Q-104 | blocking | 4 | PQ-104 (a) When a late offline check-in shows both people were at the viewing, does the hold run to the later of its 3-day end and 3 hours after the record arrives (C20)? (b) Fraud behind a removed tour can be found at any time: is the strike dated from the day it is found (C18)? | komy | lead | before design approval | answered | Approve all (lead recommendation approved: (a) the hold runs to the later of its 3-day end and 3 hours after the late record arrives, (b) the strike for fraud behind a removed tour is dated from the day the fraud is found) | komy; user-turn:2026-12-24/Approve all (four design recommendations) |
 | Q-105 | non-blocking | 4 | PQ-105 (a) Cap how far after the hold a lister may offer a viewing, set once RQ-006 gives the provider's holding limit? (b) May a renter whose payment was reversed reserve again before the support check closes? | komy | lead | before design approval | answered | Approve all (lead recommendation approved: (a) cap how far after the hold a lister may offer a viewing, the cap set once RQ-006 gives the provider's holding limit, (b) a renter whose payment was reversed cannot reserve again until the support check closes) | komy; user-turn:2026-12-24/Approve all (four design recommendations) |
 | Q-106 | blocking | 4 | Q-105 (b) (no new reservation after a reversed payment until the support check closes) is a new rule the approved requirements v013 do not hold. Reopen the requirements for it now, or park it as a later-release rule so the design and build go ahead without it? Recommended: park it for a later release | komy | lead | before design freeze | answered | Later release (the reversed-payment re-reserve block from Q-105 (b) is parked for a later release, not in requirements v013, the design and build go ahead without it) | komy; user-turn:2026-12-24/Later release |
+| Q-107 | non-blocking | 4 | Q-106 evidence: record the owner answer Q-106 (Later release) as an evidence record so the design bundle can cite it | komy | lead | before design approval | open | — | none |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |
@@ -259,3 +260,4 @@ Coverage: requirements v013 sha256:dfe1fc0720445ac79c088f43e23a09d73e357bcffd3bb
 | 2026-12-24T00:57:15Z | requirements-approved | options-review | human:komy (product-owner) | DEC-009 proposed sha256:ce70613772d2743411c2a409d6b6b0d45909ef7679ed3c00a1b2c3e9618e6f84, gate 3 direction recheck against requirements v013 |
 | 2026-12-24T00:58:00Z | options-review | designing | system-designer | DEC-009 decided by komy: direction kept, amendment carried into design |
 | 2026-12-24T16:21:57Z | designing | design-review | architecture-reviewer | design v002 frozen sha256:b7daa27358ef1930d71d6d1d5971307785e451c27601366a680100e34f0de3cc against requirements v013, DEC-001, DEC-003..DEC-009 decided |
+| 2026-12-24T16:28:31Z | design-review | design-rework | system-designer | reviews/design-001.md CHANGES_REQUESTED, F-001..F-016 |

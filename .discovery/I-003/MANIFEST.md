@@ -233,6 +233,29 @@ Current-handoff: none
 ## Risks
 | ID | Acceptance-owner | State | Human | Wording | Receipt | Risk-digest |
 | --- | --- | --- | --- | --- | --- | --- |
+| RISK-101 | risk-owner | accepted | komy | Accept and approve | user-turn:2026-12-24/Accept and approve | sha256:40eded09d8c96ae68f1ba2ee9683cb489626e7628d9b6cf26a44ac3801071991 |
+| RISK-102 | risk-owner | accepted | komy | Accept and approve | user-turn:2026-12-24/Accept and approve | sha256:481b2b6d8b6e9689f679d800568cd16d167d57daafdfea1850034970f33abcd2 |
+| RISK-103 | risk-owner | accepted | komy | Accept and approve | user-turn:2026-12-24/Accept and approve | sha256:f74f9ea57064db1b7ad563f01fa857a8eb4a0e0471ef6c48c7a610c6618e838a |
+| RISK-104 | risk-owner | accepted | komy | Accept and approve | user-turn:2026-12-24/Accept and approve | sha256:44aaabf4dd3c7e2ed9986f0316f1e31b1424aeb34be7963c3ad0bdd3a43c8e01 |
+| RISK-105 | risk-owner | accepted | komy | Accept and approve | user-turn:2026-12-24/Accept and approve | sha256:a4b0e9d10ec351f4540c62112f80db64a866aa358d51065670ea1d90754ea7c0 |
+| RISK-106 | risk-owner | accepted | komy | Accept and approve | user-turn:2026-12-24/Accept and approve | sha256:db44dc351cefe1f945d8a63eee7ea248ecc17a9a367426582c59dfd6cecffbdc |
+| RISK-107 | risk-owner | accepted | komy | Accept and approve | user-turn:2026-12-24/Accept and approve | sha256:a7465a8b4437845401bde61342bcd112a08d637424fb53a82f52776b980d7be9 |
+| RISK-108 | risk-owner | accepted | komy | Accept and approve | user-turn:2026-12-24/Accept and approve | sha256:efc0008f09248dad5abc618c30989a4b147a9bff8cf3f1f6ab954f1f482f2dd6 |
+| RISK-109 | risk-owner | accepted | komy | Accept and approve | user-turn:2026-12-24/Accept and approve | sha256:42370957b03d39305ae29a5da7224dfa37b8bcbe40f96d5392ebc1df29ea5dc1 |
+| RISK-110 | risk-owner | accepted | komy | Accept and approve | user-turn:2026-12-24/Accept and approve | sha256:daaaffb03aae130a8a4def30fdef1627370278e3f2c0609430a1dfc3a61b0cc1 |
+| RISK-111 | risk-owner | accepted | komy | Accept and approve | user-turn:2026-12-24/Accept and approve | sha256:77f93dcaa07cd6e79600ca96b770fc4fe2bd3fc86181b42d1c0951e029b82e55 |
+| RISK-113 | risk-owner | accepted | komy | Accept and approve | user-turn:2026-12-24/Accept and approve | sha256:e0364f34d41124ad56c6c37b7c5c343dc9c8687fae222a7e4bd64c3527e11d3d |
+| RISK-114 | risk-owner | accepted | komy | Accept and approve | user-turn:2026-12-24/Accept and approve | sha256:257841a968829c3369ed6cb511e2e9137f22d23142c3ba5add510151b425ebef |
+| RISK-115 | risk-owner | accepted | komy | Accept and approve | user-turn:2026-12-24/Accept and approve | sha256:1dc4441d5cf149f7c99cbb90444c9f05bb44da953140480abefc427ea875dd19 |
+| RISK-116 | risk-owner | accepted | komy | Accept and approve | user-turn:2026-12-24/Accept and approve | sha256:e7742ae825fb100c95d2a1eedeb9c7538f75e638c65e927fa5227f6a1ee97472 |
+| RISK-117 | sponsor | accepted | komy | Accept and approve | user-turn:2026-12-24/Accept and approve | sha256:77b055fddc53ab82d8c2db4d8c56fdce3e1a6a2b1cb044f3fc79826e9724c590 |
+| RISK-118 | risk-owner | accepted | komy | Accept and approve | user-turn:2026-12-24/Accept and approve | sha256:2103f0807458b9a047b96d02d349338b5526d2a35f3f6d1069a0ca488c4c0841 |
+| RISK-119 | risk-owner | accepted | komy | Accept and approve | user-turn:2026-12-24/Accept and approve | sha256:fc5af5a42750c0ae75733579d27a04f0e4a5fcc332ccf11df7b35085bb4beed6 |
+| RISK-120 | risk-owner | accepted | komy | Accept and approve | user-turn:2026-12-24/Accept and approve | sha256:463c966363e24b010d0550c6e97f6c894d3b30224b1719c4041ec4eed523c8d5 |
+| RISK-121 | risk-owner | accepted | komy | Accept and approve | user-turn:2026-12-24/Accept and approve | sha256:9130017dcb43da056ee13ad16a1f56fa167d2dbf90df39bb3c98307bfbbf3ffa |
+| RISK-122 | risk-owner | accepted | komy | Accept and approve | user-turn:2026-12-24/Accept and approve | sha256:f32582283c9cfd6d4f0ffd271ee40f79efc5866f8c79eb64342a7c64437a6a0d |
+| RISK-123 | risk-owner | accepted | komy | Accept and approve | user-turn:2026-12-24/Accept and approve | sha256:28bd0be3f80f361fd149c21fa4ccf080afc300faacd08222e2966e5c050776ab |
+| RISK-124 | risk-owner | accepted | komy | Accept and approve | user-turn:2026-12-24/Accept and approve | sha256:b51a7b3eec0fd5199ffe2677eef3c89b6f15204e71588d226d04b13acc148937 |
 
 ## Coverage
 Coverage: requirements v015 sha256:e72e646e204bcc05a6f2181d30dfdcdb6b88a89d340563cdab1b42ab8d937535: stage=requirements nodes=149 outcomes=1 requirements=89 verified=89 sliced=0 tasks=0

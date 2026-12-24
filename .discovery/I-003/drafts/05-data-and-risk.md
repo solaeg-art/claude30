@@ -40,7 +40,7 @@ and video service) and vault documents (sensitive store, ADR-005).
 | Money instruction | hold id + kind | outcome, provider transaction ids | queued, waiting (C12 window), sent, confirmed, failed, needs support | idempotency key |
 | Payment event | provider event id | collect, late confirmation, reversal | received, re-queried, applied | late confirmations refunded (E16 (a)); reversals end a hold (E16 (b)) |
 | Subscription payment | payment id | lister account, month | pending, in grace (7 days), paid, lapsed | FR-003, BR-007 |
-| Strike | strike id | person account, hold or decision, row | pending (until W for E7), counting, expired after 12 months | removal at 3; an E24 fraud strike is dated when the fraud is found (C18) |
+| Strike | strike id | person account, hold or decision, row | pending (until W for E7), counting, expired after 12 months | removal at 3; an E24 fraud strike is dated the day the fraud is found and counts 12 months from then (C18, Q-104 (b)) |
 | Mismatch alert, report, disagreement, data request, reversal check | case id | hold or account | open, decided, defaulted by timer | support owns the decisions; a reversal check changes no fee or strike |
 | Reward points | ledger entry id | renter | credited, removed | amounts Q-037 |
 | Check-in and in-person code | fact ids in the hold log | hold | recorded with server time, code time if offline, arrival time, location, accuracy, mock-location flag | DEC-006, FR-029 |
@@ -241,7 +241,7 @@ By trust boundary (04-system-design):
 | --- | --- |
 | Finding a home's exact place from travel times (asking many destinations) | travel time for unpaid renters from the general-area point, rounded to 5 minutes, rate-limited (RISK-105) |
 | Reading location from video metadata or street clips | metadata not carried into playback copies; street clip still shows the area (RISK-013, residual) |
-| Paying to see the exact address, then reversing the payment | the hold ends as E16 (b) with no strike; every reversal gets a support check (Q-098, corner C17), recorded on the renter account; whether the account may reserve again before that check closes is PQ-105 (b) (RISK-116) |
+| Paying to see the exact address, then reversing the payment | the hold ends as E16 (b) with no strike; every reversal gets a support check (Q-098, corner C17), recorded on the renter account; komy answered that the account cannot reserve again until the check closes (Q-105 (b), SRC-037), but v013 holds no rule restricting who may reserve (BR-005, BR-011), so that control waits for a requirements amendment and is not designed here (RISK-116) |
 | A lister removing the tour during a hold to avoid a strike | listers cannot remove a tour or listing while a hold runs; only tenant withdrawal or staff removal ends a hold as E24 |
 | A tenant withdrawal staged by the lister to escape a hold | E24 refunds the renter; fraud found later gives 1 strike to whoever listed the home (R-33), and forged documents or fraud allow removal at once (FR-031) |
 | A renter at a home with signal claiming "no signal" to avoid a verdict | an online check-in is preferred whenever the phone has signal; a record made without signal counts only with the other party's code, so a lone renter cannot use it; the support team sees signal state and arrival time in a disagreement |
@@ -319,16 +319,20 @@ komy's proof (Q-057).
 ## Proposed questions
 For the lead to record and ask. Answer owner: komy, in the capacity named.
 Answered and removed: PQ-87 to PQ-93, PQ-95 to PQ-98 and the requirements'
-PQ-100 to PQ-103 (Q-087 to Q-093, Q-095 to Q-103). Recorded and still open,
+PQ-100 to PQ-103, PQ-104 and PQ-105 (Q-087 to Q-093, Q-095 to Q-105;
+Q-104 and Q-105 in SRC-037, applied to corners C17, C18, C20 and C23 of
+04-system-design). Two parts remain, neither re-proposed as a question
+here: the value of the after-hold cap A waits on RQ-006 (1) and komy's
+approval before real payments; Q-105 (b) (no new reservation after a
+reversal until the support check closes) needs a requirements amendment,
+since v013 lets anyone with an account reserve (BR-005, BR-011), for the
+lead to route. Recorded and still open,
 not re-proposed: Q-094 (support team, approver and backup, whether the
 limits run on weekends, who is told of night outages, monthly cost
 ceiling; design estimate about USD 90 to 430), non-blocking until Gate 5;
 both weekend settings are built and the cost ceiling is marked pending.
 
-| Id | Question | Class | Answer owner | Why it matters |
-| --- | --- | --- | --- | --- |
-| PQ-104 | Two timing details the v013 rules leave to the design: (a) when a record made without signal arrives late and shows both people were at the viewing, the hold carries on as a normal viewed hold until the 3-day end or, if that is sooner, until 3 hours after the record arrives, so the renter can still record a match; with no verdict by then the landlord gets the fee (E13) (corner C20); (b) fraud found behind a removed tour (E24) can be found at any time while the hold's records are kept, and the one strike to whoever listed is dated, and counts for 12 months, from the day the fraud is found (corner C18). Accept both? | blocking (before design approval) | product-owner | (a) decides whether a renter who had no signal still gets time to say "match" or the fee goes to the landlord; (b) decides when a strike counts toward removal |
-| PQ-105 | (a) A lister may offer a viewing time after the hold ends, and if the renter accepts, the hold runs to that time plus 3 hours (E14 (a)); no limit on how far after is set. Once RQ-006 gives the payment company's longest holding time, should such offers be capped (for example at most 7 days after the 3-day end) so the fee is never held longer than the company allows? (b) After a reversed payment, may that renter account reserve again before the support check closes (design default: yes, the check is recorded on the account)? | non-blocking (before design approval) | product-owner | (a) a hold longer than the provider can keep has no safe ending; (b) a control against getting the exact address for free (RISK-116) |
+No proposed question is open in this pass.
 
 Research for the researcher, widened by DEC-009: **RQ-006** (DEC-003;
 timebox 2.5 hours, follow-up to RQ-001; replaces the wording in
@@ -355,7 +359,8 @@ each minute to detect its own outages (E16 (c)). Generic queries only; any
 contact with a provider's sales team is made by komy or the lead, not with
 project or personal details in research tools. Stop: two authorised
 providers answer all eight points from their own material. The answer to
-(1) feeds PQ-105 (a); if no provider can hold that long, DEC-003 returns to
+(1) sets the after-hold cap A (Q-105 (a), A = P minus 315.5 hours,
+04-system-design corner C23); if no provider can hold that long, DEC-003 returns to
 komy (sponsor) before a provider is chosen.
 
 Research for the researcher: **RQ-009** (1 hour, with vendor pages allowed
@@ -390,7 +395,7 @@ Verification: VER-102, VER-048
 Statement: A payout or refund instruction is lost, repeated, or applied differently by the provider, a late confirmation or reversal is missed, or the provider cannot hold funds as long as the flow's longest hold (about 14 days plus outage time, longer after E14 (a)), cannot confirm within 10 minutes, or does not report reversals, so a renter or landlord is paid wrongly or late.
 Likelihood: medium
 Impact: high
-Treatment: proposed reduce: outbox with idempotency keys, re-query before acting on webhooks, automatic refund of late confirmations, E16 (b) on reversal, daily reconciliation, 24-hour alert inside the 3-day refund limit, sandbox until the lawyer confirms; provider chosen only after written confirmation (DEC-003) of the eight points of the widened RQ-006, including the longest hold, the 10-minute confirmation and reversal notices; a holding limit shorter than the flow's longest hold goes to komy (PQ-105 (a)); acceptance is the risk-owner's decision
+Treatment: proposed reduce: outbox with idempotency keys, re-query before acting on webhooks, automatic refund of late confirmations, E16 (b) on reversal, daily reconciliation, 24-hour alert inside the 3-day refund limit, sandbox until the lawyer confirms; provider chosen only after written confirmation (DEC-003) of the eight points of the widened RQ-006, including the longest hold, the 10-minute confirmation and reversal notices; E14 (a) bounded by the after-hold cap A set from the provider's limit (Q-105 (a), corner C23); a holding limit shorter than the flow's longest hold without E14 (a) goes to komy as sponsor (DEC-003); outages and repeated reviews remain uncapped; acceptance is the risk-owner's decision
 Acceptance-owner: risk-owner
 Residual: yes
 
@@ -544,7 +549,7 @@ Verification: VER-102
 Statement: A renter pays, receives the exact address, then reverses the payment; the hold ends with no fee to the landlord and no strike (E16 (b)), so the address is obtained for free.
 Likelihood: medium
 Impact: medium
-Treatment: proposed reduce: every reversal gets a support check (Q-098) recorded on the account, closed within 48 hours (corner C17); whether the account may reserve again before the check closes is PQ-105 (b); the address is released only after the provider confirms; RQ-006 (7) asks how long after payment a reversal can happen; acceptance is the risk-owner's decision
+Treatment: proposed reduce: every reversal gets a support check (Q-098) recorded on the account, closed within 48 hours (corner C17); komy's answer that the account cannot reserve again until the check closes (Q-105 (b), SRC-037) is not yet a treatment, because v013 holds no rule restricting who may reserve (BR-005, BR-011) and it waits for a requirements amendment; the address is released only after the provider confirms; RQ-006 (7) asks how long after payment a reversal can happen; acceptance is the risk-owner's decision
 Acceptance-owner: risk-owner
 Residual: yes
 

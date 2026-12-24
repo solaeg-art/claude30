@@ -12,7 +12,9 @@
 > conditions listed under "Decided direction" below. The owner answers that
 > v013 takes in (Q-088 to Q-093, Q-095 to Q-103, SRC-032, SRC-034 to SRC-036)
 > are applied through the requirements, and every requirement id cited here
-> is a node of v013. Q-094 (support staff, weekends, cost ceiling) is open and
+> is a node of v013. komy's design answers Q-104 and Q-105 (SRC-037) are
+> applied to corners C18, C20 and C23; Q-105 (b) needs a rule v013 does not
+> hold and is not designed here (corner C17). Q-094 (support staff, weekends, cost ceiling) is open and
 > non-blocking until Gate 5; the design works for either weekend answer and
 > the cost ceiling is marked pending. No human decision is filled here.
 > Diagrams are mermaid (`.discovery/pex.config` diagram_format). ADRs are in
@@ -64,11 +66,18 @@
   arrives within 24 hours of the check-in window closing; until those 24
   hours end, a no-show (E5 or E7) is not final, no money or strike moves,
   and the home stays held for the renter.
-- **What still needs you.** Two timing points that can change who gets a fee
-  or a strike (PQ-104, before design approval), and one point about how long
-  a lister may push a viewing past the hold once the payment company's limit
-  is known (PQ-105). One case stays a risk for you as risk-owner to accept or
-  not: a renter alone at a home with no signal, whose lister does not come,
+- **Your answers applied (Q-104, Q-105).** A renter whose late check-in
+  shows both people were there keeps the home until the 3-day end or 3
+  hours after the record arrives, whichever is later; a fraud strike behind a
+  removed tour is dated the day the fraud is found; a lister may offer a
+  viewing after the hold only up to a cap, whose number is set once the
+  payment company says how long it can hold a fee (RQ-006).
+- **What still needs you.** (1) The cap's number, once RQ-006 answers.
+  (2) Your answer that a renter whose payment was reversed cannot reserve
+  again until the support check closes is a new rule: the approved
+  requirements say anyone with an account may reserve (BR-005, BR-011), so
+  it needs a small requirements amendment before it can be built. One case
+  stays a risk for you as risk-owner to accept or not: a renter alone at a home with no signal, whose lister does not come,
   cannot get a counting check-in, so the records point to the fee going to
   the landlord unless the renter disputes it (RISK-119).
 
@@ -307,6 +316,18 @@ requirements note that the design called E24 "TR"; this draft now uses E24.
   check-in window closes at least 2 hours 30 minutes before the hold ends.
   A time later than H minus 3 hours counts as "after the hold would end"
   for E14.
+- **After-hold cap A (Q-105 (a), corner C23).** A time offered "after the
+  hold" (E14) must start no later than the base hold end T0 + 72 hours plus
+  A. A is a country setting derived from the provider's longest holding
+  period P confirmed in RQ-006: after an after-hold viewing at tv the flow
+  can still run 243.5 hours (check-in window 0.5, no-show wait W 24, verdict
+  time V 3, signing days 120, one rejected alert 24, one support-team report
+  found false 72; the same steps as "Longest hold"), so A = P minus 315.5
+  hours (72 + 243.5), rounded down to a whole hour. The value is not set
+  until RQ-006 answers (SRC-037); test copies use a test value, and real
+  payments are not switched on (Rollout step 6) until komy has approved A.
+  If P is shorter than 315.5 hours, no after-hold offer fits and the case
+  goes to komy with the "Longest hold" gap below.
 - **Review pause (corners 6 and 9, accepted).** While a mismatch alert or a
   report of renting elsewhere is open, the hold's deadlines stop: the hold
   end, the 24-hour mark, the 12-hour answer windows, the second-offer
@@ -337,7 +358,8 @@ requirements note that the design called E24 "TR"; this draft now uses E24.
   hours, or, after E14 (a), the accepted viewing time + B. While E5 or E7 is
   provisional the hold runs to the later of H and W. After a counted late
   record shows both were present, the hold runs to the later of H and the
-  verdict time V (corner C20). After a match (E23) the signing deadline S =
+  verdict time V, 3 hours after the record reaches the server (corner C20,
+  Q-104 (a)). After a match (E23) the signing deadline S =
   match time + 5 days + paused time and outage shift after the match
   replaces H.
 
@@ -358,13 +380,15 @@ hold the fee, is (designer arithmetic from the owner time limits):
 | landlord payout or refund then sent; refund confirmed within 3 days (NFR-006) | up to about 17 days before the money has fully left the provider |
 
 On top of this: every outage adds its length (E16 (c)); E14 (a) moves the
-hold end to an accepted viewing time after the hold, with no owner limit on
-how far after (PQ-105); and further rejected alerts or support-team reports
-found false add their open time. RQ-006 therefore asks for at least 15 days
-of holding, the provider's own maximum, and whether a hold can be extended
-by instruction (05-data-and-risk). If the provider's maximum is shorter
-than the flow's longest hold, the gap goes to komy (PQ-105), not into a
-silent cap.
+hold end to an accepted viewing time after the hold, at most to the
+after-hold cap A, which komy decided to set from the provider's limit
+(Q-105 (a), corner C23); and further rejected alerts or support-team
+reports found false add their open time. RQ-006 therefore asks for at least
+15 days of holding, the provider's own maximum, and whether a hold can be
+extended by instruction (05-data-and-risk). If the provider's maximum is
+shorter than the flow's longest hold without E14 (a) (336.5 hours), the
+gap goes to komy (sponsor, DEC-003), not into a silent cap; outages and
+repeated reviews are not capped and stay with RISK-102.
 - **Support clock (Q-094 pending).** The support limits run on the country
   setting "every day" (default) or "working days only". Both are built and
   tested; komy's Q-094 answer picks one before slicing.
@@ -415,10 +439,10 @@ silent cap.
 | State | Meaning | Leaves by |
 | --- | --- | --- |
 | Held, no request | paid, no viewing asked yet | request (needs now before M and a time no later than H minus B) to Request open; M reached with no request: E12 (a) |
-| Request open | renter asked; lister has 12 hours | lister confirms: Viewing confirmed; lister offers another time no later than H minus B: Offer open; lister offers only a time after H minus B: After-hold offer; 12 hours pass: Request unanswered |
+| Request open | renter asked; lister has 12 hours | lister confirms: Viewing confirmed; lister offers another time no later than H minus B: Offer open; lister offers only a time after H minus B and no later than T0 + 72 hours + A: After-hold offer (the lister's screen offers no later time, corner C23); 12 hours pass: Request unanswered |
 | Request unanswered | the missed step of R-27 (a) has happened, at request + 12 hours | renter cancels: E6 (a); renter asks again before M: Request open (new 12 hours); renter asks again after M, after the warning screen: E12 (d) at that request; H reached: E6 (b) |
 | Offer open | a different time inside the hold awaits the renter | accept: Viewing confirmed; decline: Awaiting second offer and E21 (H + 24 hours, once); no answer by H: E12 (c); the offered time passes unanswered: the offer lapses and the state waits for H, E12 (c) (corner C11) |
-| After-hold offer | the only time offered is after H minus B | accept: E14 (a), anchor = that time + B, Viewing confirmed; cancel: E14 (b); no answer by H: E12 (c) |
+| After-hold offer | the only time offered is after H minus B, within the after-hold cap A | accept: E14 (a), anchor = that time + B, Viewing confirmed; cancel: E14 (b); no answer by H: E12 (c) |
 | Awaiting second offer | renter declined the first offer; lister has 12 hours | lister offers a time no later than the extended H minus B: Second offer open; 12 hours pass: E6 (c) |
 | Second offer open | the second time awaits the renter | accept: Viewing confirmed; decline: E12 (b) at once; no answer by H: E12 (c) |
 | Viewing confirmed | time tv agreed; check-ins count from tv minus 30 minutes to tv plus 30 minutes | at tv + 30 minutes (as shifted by any outage): both counted in: Visited; otherwise Presence provisional with the row the records give (renter not in: E5; renter in and lister not: E7) |
@@ -438,12 +462,15 @@ Presence provisional, at any time:
   at once, the hold ends with no payout and no strike; the renter's money
   has already gone back through the reversal, so no refund instruction is
   sent, a support check case opens (Q-098, corner C17) and the daily
-  reconciliation checks it;
+  reconciliation checks it (komy's Q-105 (b) block on reserving again
+  until the check closes is not in this flow: it waits for a requirements
+  amendment, corner C17);
 - the tour is removed (the tenant withdraws permission, or the support team
   or approver removes it): E24 at once, refund, no strike (FR-035). If fraud
   is later found behind the removal (for example faked tenant permission),
   one strike is added, when the fraud is found and also after the hold
-  ended, to whoever listed the home only: the landlord when the landlord
+  ended, dated the day the fraud is found (Q-104 (b)), to whoever listed
+  the home only: the landlord when the landlord
   listed it, otherwise the agent or caretaker and not the landlord (rule 4,
   reading R-33, FR-031); the fraud rule still lets the registration
   approver remove that person at once, which ends any of their other holds
@@ -534,8 +561,9 @@ report is open only E15, E16 (b), E24, E20, E1 and the report's own
 outcome rows (E8, E9 (b) to (d), E18, E19) can end the hold (rule 10).
 
 ### Timing corners: the design's answers
-Corners 1 to 10 are those of Q-080 (PQ-80 in the requirements). C11 to C22
-are corners the design found; C18, C20 and C22 were revised for v013. The
+Corners 1 to 10 are those of Q-080 (PQ-80 in the requirements). C11 to C23
+are corners the design found; C18, C20 and C22 were revised for v013, and
+C17, C18, C20 and C23 carry komy's answers Q-104 and Q-105 (SRC-037). The
 last column records komy's answer or says what is still to confirm.
 
 | Corner | Answer in the design | Owner status |
@@ -556,12 +584,13 @@ last column records komy's answer or says what is still to confirm.
 | C14 Landlord changes the contract and the renter gives no answer | Silence until H or S counts as not accepting: E4, refund | Accepted (Q-091) |
 | C15 Lister wants to move a confirmed viewing | Not offered; absence is E7 or E5 | Accepted (Q-091) |
 | C16 When a mismatch alert can be raised | Only after the renter checked in for this hold, and during the signing days | Accepted (Q-091) |
-| C17 Payment unconfirmed, failed, reversed, or a service down (E16) | (a) unconfirmed in 10 minutes: shown failed, no hold, a late confirmation refunded automatically; (b) reversed during a hold: E16 (b), the hold ends, no payout, no strike. The support check (Q-098, design input of E16 (b)) opens a case at once, covers whether the provider confirms the reversal, whether the exact address had been released, and the renter account's earlier reversals, and is closed within 48 hours; it changes neither fee nor strikes. Whether the account may reserve again before the check closes is PQ-105 (b); (c) our service or the payment provider down: deadlines inside the outage move later by the outage time (see Outages); a reversal after a final outcome is a reconciliation case for the support team and the provider | Decided (Q-093, Q-098); the 48-hour check target is a design answer |
-| C18 The tour is removed during a hold | E24: refund at the removal, no strike; listers cannot remove a tour while a hold runs. Fraud found later (design input "by when fraud must be found"): no deadline while the hold's records are kept (CON-005); the strike goes only to whoever listed (R-33), is added and dated on the day the fraud is found, and counts 12 months from then | Decided (Q-092, Q-097, Q-100); the timing and dating of the fraud strike is a design answer that sets when a strike counts, so it goes to komy in PQ-104 (b) |
+| C17 Payment unconfirmed, failed, reversed, or a service down (E16) | (a) unconfirmed in 10 minutes: shown failed, no hold, a late confirmation refunded automatically; (b) reversed during a hold: E16 (b), the hold ends, no payout, no strike. The support check (Q-098, design input of E16 (b)) opens a case at once, covers whether the provider confirms the reversal, whether the exact address had been released, and the renter account's earlier reversals, and is closed within 48 hours; it changes neither fee nor strikes. komy answered that the renter cannot reserve again until the check closes (Q-105 (b), SRC-037); that restricts who may reserve, which v013 does not provide for (BR-005 and BR-011: anyone with an account may reserve; E16 (b): the check changes neither fee nor strikes), so it is a requirements gap for the lead to route as an amendment and is not designed or tested here; (c) our service or the payment provider down: deadlines inside the outage move later by the outage time (see Outages); a reversal after a final outcome is a reconciliation case for the support team and the provider | Decided (Q-093, Q-098); the 48-hour check target is a design answer; the Q-105 (b) reserve block waits for a requirements amendment |
+| C18 The tour is removed during a hold | E24: refund at the removal, no strike; listers cannot remove a tour while a hold runs. Fraud found later (design input "by when fraud must be found"): no deadline while the hold's records are kept (CON-005); the strike goes only to whoever listed (R-33), is added and dated on the day the fraud is found, and counts 12 months from then | Decided (Q-092, Q-097, Q-100; dating decided Q-104 (b), SRC-037) |
 | C19 The agent or caretaker who listed is removed during a hold | E15: refund at the removal | Decided (Q-092) |
-| C20 A counted late record shows both were present (Q-103) | E5 and E7 do not apply; the hold returns to Visited as a normal viewed hold. Design input of rule 4 (how long it carries on for the renter's verdict): it runs to the later of H and V, where V is 3 hours after the late record reaches the server (the same 3 hours as buffer B); at that end with no verdict, E13. The home is never held for two renters: it stayed held throughout W. The app tells a renter whose record waited for signal to record the verdict now. V adds at most 27 hours after the check-in window closes | Design answer; it decides whether a renter gets time to record a match (E1 path) or the fee goes to the landlord (E13), so it goes to komy in PQ-104 (a) |
+| C20 A counted late record shows both were present (Q-103) | E5 and E7 do not apply; the hold returns to Visited as a normal viewed hold. Design input of rule 4 (how long it carries on for the renter's verdict): it runs to the later of H and V, where V is 3 hours after the late record reaches the server (the same 3 hours as buffer B); at that end with no verdict, E13. The home is never held for two renters: it stayed held throughout W. The app tells a renter whose record waited for signal to record the verdict now. V adds at most 27 hours after the check-in window closes | Decided (Q-104 (a), SRC-037) |
 | C21 Viewing time inside our outage, lister absent | The renter's stored check-in without a code does not count, so the records give E5; because it falls in a recorded outage it opens a disagreement automatically; support decides within 48 hours or E20 refunds | No change to the rule (FR-029 needs the code); the automatic disagreement is a design control |
 | C22 Lone offline renter: no signal at the home, lister absent, no outage | The renter's check-in without a code does not count; the records give E5 (fee to the landlord), provisional until W. When the stored record reaches the server, the app offers the renter a one-tap disagreement with the stored location and time attached; the support team decides within 48 hours or E20 refunds. No automatic disagreement outside an outage, because raising one is the renter's choice (FR-029) | Follows from the approved requirement (DEC-009); residual RISK-119, acceptance owner risk-owner |
+| C23 How far after the hold a lister may offer a viewing (E14 (a); design input of rules 8 and 9) | The "time after the hold" choice on the lister's screen, and the server, accept only a time no later than T0 + 72 hours + A, the after-hold cap (see "Clock and values"); A = P minus 315.5 hours, where P is the provider's longest holding period from RQ-006, so an after-hold hold still fits P with one rejected alert and one support-team report found false. A lister who wants a later time can only confirm, offer inside the hold, or leave the request unanswered, which the existing rows (E6, E12, E14 (b)) settle; no new outcome | Decided in principle (Q-105 (a), SRC-037); the value of A waits on RQ-006 and komy's approval before real payments |
 
 ### Path catalogue (one automated test each)
 Every path runs with a controlled clock and the payment stand-in, on a home
@@ -631,13 +660,13 @@ that touches a phone runs on Android phones only at launch (CON-008).
 | P54 | payment provider outage covering the same deadlines | same as P53 |
 | P55 | outages of 1 minute (ignored), overlapping our and provider outages (counted once), worker holding without a fresh good check, monitor unreadable 15 min | as in "Outages" |
 | P56 | tour removed (tenant withdrawal, support removal) in each pre-outcome state, including a report pause | E24, refund, no strike; lister cannot remove a tour while a hold runs |
-| P57 | tour removed, fraud found during and after the hold, on a home the landlord listed, one an agent listed and one a caretaker listed | E24 refund stands; 1 strike to whoever listed only (landlord, or agent or caretaker and not the landlord), dated at the finding (R-33, C18) |
+| P57 | tour removed, fraud found during and after the hold, on a home the landlord listed, one an agent listed and one a caretaker listed | E24 refund stands; 1 strike to whoever listed only (landlord, or agent or caretaker and not the landlord), dated at the finding and counting 12 months from that day, also when the finding comes months after the hold ended (R-33, C18, Q-104 (b)) |
 | P58 | agent or caretaker who listed removed in each state | E15 |
 | P59 | renter offline with code, lister online: late check-in received 23 h 59 min after the window, before H | Presence provisional replaced by Visited; continues |
 | P60 | lister offline with code, renter online: late "I'm here" within 24 h | E7 replaced by Visited; no strike, no refund |
 | P61 | late record with code received at 24 h 1 min; late record without code; code valid for a time outside the window; location too far | does not count; provisional row becomes final at W |
 | P62 | P06, P07, P26 to P31, P42 to P44 under "every day" and "working days only" support clocks | the same rows with limits counted per setting |
-| P63 | counted late record after H, both in; and with H more than 3 hours away | hold runs to V (arrival + 3 h) and ends in E13 without a verdict, or E1 path after a match; with H later, runs to H (C20) |
+| P63 | counted late record after H, both in; arriving 1 minute before W; and with H more than 3 hours away | hold runs to V (arrival + 3 h) and ends in E13 without a verdict, or E1 path after a match; with H later, runs to H; boundary at V minus 1 min, V, V plus 1 min (C20, Q-104 (a)) |
 | P64 | viewing inside our outage, lister absent, renter stored check-in without code | E5 provisional plus automatic disagreement; decided row or E20 (C21) |
 | P65 | subscription unpaid: reservations during grace, grace ends with a running hold, payment inside grace | grace keeps listings live; at day 7 listings stop and the hold runs on; payment inside grace restores; deletion clock starts at the end of the grace |
 | P66 | E5 or E7 provisional with W ending after H; a second renter tries to reserve at H + 1 min and at W minus 1 min | refused both times; the home is never held for two renters (Q-103, VER-056 (5)) |
@@ -645,6 +674,7 @@ that touches a phone runs on Android phones only at launch (CON-008).
 | P68 | E16 (b) reversal: support check case opened and closed in 48 h; reversal during W | no payout, no strike, case recorded; W stops mattering because the hold has ended |
 | P69 | lone offline renter: renter check-in without code, lister absent, no outage; renter raises the offered disagreement, or does not | without disagreement: E5 final at W, landlord paid; with it: the support decision, or E20 refund at 48 h (C22, RISK-119) |
 | P70 | longest hold of "Longest hold": E21, late "I'm here", match at V, rejected alert in signing, support-team report found false | ends at about 336.5 h with the row its facts give; the payment stand-in still holds the fee until then |
+| P71 | after-hold offer at the cap (T0 + 72 h + A), at the cap plus 1 minute, and the P70 chain after an accepted offer at the cap, with a test value of A | at the cap: accepted, E14 (a); plus 1 minute: refused by the server and not shown on the lister's screen; the chain ends no later than T0 + P (C23, Q-105 (a)) |
 
 ## Failure, retry, idempotency and consistency
 - **Consistency model.** One PostgreSQL database is the source of truth.
@@ -725,7 +755,7 @@ Until Q-094 names who is told at night, every alert above also goes to komy.
 ## Quality targets: design answers (NFR-001 to NFR-013, CON-008)
 | Requirement | Design answer | Checked by |
 | --- | --- | --- |
-| NFR-001 hold ends when the flow says, within 5 minutes | server clock only; deadlines as rows fired every minute; outcomes stamped with the flow's moment; firing held while the service is not confirmed up, then caught up; the end moves only through E11, E14 (a), E16 (c), E21, E22, E23 and the no-show wait W (plus the C20 verdict time, PQ-104 (a)); lateness alert at 2 minutes | VER-019, VER-056, paths P01 to P70, VER-101 |
+| NFR-001 hold ends when the flow says, within 5 minutes | server clock only; deadlines as rows fired every minute; outcomes stamped with the flow's moment; firing held while the service is not confirmed up, then caught up; the end moves only through E11, E14 (a), E16 (c), E21, E22, E23 and the no-show wait W (plus the C20 verdict time, Q-104 (a)); E14 (a) bounded by the after-hold cap A (C23); lateness alert at 2 minutes | VER-019, VER-056, paths P01 to P71, VER-101 |
 | NFR-002 tour 3 to 8 minutes, or up to 12 for more than 4 bedrooms | the recorder enforces the minimum and the maximum for the home's bedroom count; the server re-checks the uploaded length | VER-024 |
 | NFR-003 IDs seen only by the approver and the named backup | sensitive store with its own keys; view-only release to those two sessions with a second factor; every view logged (ADR-005) | VER-025, VER-040 |
 | NFR-004 breach reported within 72 hours (Kenya) | written breach procedure; provider terms oblige quick notice to komy; logs and the ID viewer log show what was reached | VER-026 |
@@ -791,7 +821,7 @@ text messages would cost about USD 65 to 420 a month (SRC-031 Q5, Q6).
 
 ## Rollout
 1. Local and test copy only, made-up data, payment stand-in and provider
-   sandbox. Hold flow test suite P01 to P70 must pass in full (VER-056 (6)).
+   sandbox. Hold flow test suite P01 to P71 must pass in full (VER-056 (6)).
 2. RQ-009 checks done (database and backups in the region; vendor rates and
    locations) before the live copy is created; RQ-006 answered before a
    payment provider is chosen (DEC-003).
@@ -808,7 +838,8 @@ text messages would cost about USD 65 to 420 a month (SRC-031 Q5, Q6).
    (RISK-004, Q-084, Q-015) and DEC-008's consent, notice and provider
    safeguard steps are done (VER-107). Pilot measures VER-033.
 6. Live: real payments switched on by a configuration flag owned by komy as
-   sponsor; the country pause (FR-034) is a built-in control, not a flag.
+   sponsor, only after the after-hold cap A is set from RQ-006 and approved
+   by komy (Q-105 (a), corner C23); the country pause (FR-034) is a built-in control, not a flag.
 7. iPhone later, when komy says so (CON-008): the ARKit measuring module, the
    Apple account and the hosted iPhone build service are added; the server
    needs no change.
@@ -942,5 +973,7 @@ planner at design approval, each within the stated constraint:
 
 Not delegated (need komy): the at-the-home distance (DEC-006, SPIKE-003),
 the payment provider (DEC-003, after RQ-006), the support clock setting and
-cost ceiling (Q-094), the verdict time and fraud-strike timing (PQ-104), and
-the cap on viewings offered after the hold and the reversal check (PQ-105).
+cost ceiling (Q-094), and the value of the after-hold cap A (Q-105 (a),
+after RQ-006). The verdict time and fraud-strike dating are decided
+(Q-104). The reserve block after a reversal (Q-105 (b)) needs a
+requirements amendment first (corner C17).

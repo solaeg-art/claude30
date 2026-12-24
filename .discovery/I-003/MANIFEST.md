@@ -10,12 +10,12 @@
 Initiative: I-003
 Title: Rental home app with checked video tours (Kenya first, Qatar later)
 Created: 2026-12-18T08:27:53Z
-Status: delivery-approval
-Current-owner: human:komy (product-owner)
+Status: slicing
+Current-owner: delivery-slicer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: delivery v001 frozen sha256:9efb59830faa45ff1c7047e466c0e5b4196f6118d4d3a3c4d7ed9b878ead2465, 12 slices, one Now slice → next: human:komy (product-owner)
+Latest-handoff: delivery v001 approved by komy (product-owner,delivery-rep) against sha256:9efb59830faa45ff1c7047e466c0e5b4196f6118d4d3a3c4d7ed9b878ead2465; draft the Now-slice handoff packet → next: delivery-slicer
 
 ## Profile
 Profile: sensitive
@@ -55,7 +55,7 @@ Agent-toolkit-commit: 2db06e7f2ed25721f86de3aa95561f166d9c67c8
 ## Baselines
 Current-requirements: v015
 Current-design: v006
-Current-delivery: none
+Current-delivery: v001
 Current-handoff: none
 
 | Key | Type | Version | Hash | State |
@@ -81,7 +81,7 @@ Current-handoff: none
 | design/v004 | design | v004 | sha256:566004c5c6b14055828483ea62b410707a5776ac168aff4d80f9fe51e2309c97 | withdrawn |
 | design/v005 | design | v005 | sha256:a4313f2b79b79317c8f3d9b88de328f6845aebcd028b2531f679faf6adcb92c4 | withdrawn |
 | design/v006 | design | v006 | sha256:ab07e895f168136c0dd7249d26422855a92ec7a25b36f2b95878acd657d0851f | approved |
-| delivery/v001 | delivery | v001 | sha256:9efb59830faa45ff1c7047e466c0e5b4196f6118d4d3a3c4d7ed9b878ead2465 | candidate |
+| delivery/v001 | delivery | v001 | sha256:9efb59830faa45ff1c7047e466c0e5b4196f6118d4d3a3c4d7ed9b878ead2465 | approved |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -90,6 +90,7 @@ Current-handoff: none
 | requirements/v013 | sha256:dfe1fc0720445ac79c088f43e23a09d73e357bcffd3bbbc3d395a4b164d03855 | komy | product-owner | 2026-12-24T00:52:41Z | Approve version 13 | user-turn:2026-12-24/Approve version 13 | product-owner: the amended requirements become the baseline for design, including the payment, outage, removed tour and agent, no-show wait, subscription grace and target rules |
 | requirements/v015 | sha256:e72e646e204bcc05a6f2181d30dfdcdb6b88a89d340563cdab1b42ab8d937535 | komy | product-owner | 2026-12-24T18:23:09Z | Approve version 15 | user-turn:2026-12-24/Approve version 15 | product-owner: the second amendment becomes the baseline for design, including the three new hold extensions, report order during the no-show wait, a provider that extends holding on instruction, support limits every day, keeping periods, payout to the old verified number, and the reading that the 3-hour rule never shortens a hold |
 | design/v006 | sha256:ab07e895f168136c0dd7249d26422855a92ec7a25b36f2b95878acd657d0851f | komy | architect,data-owner,risk-owner | 2026-12-24T19:14:04Z | Accept and approve | user-turn:2026-12-24/Accept and approve | architect: the system design, Google Cloud Johannesburg hosting with AWS Cape Town fallback, the bought parts and the 80 tested hold paths become fixed, ADRs stay reversible through later superseding records. data-owner: data hosted abroad with consent, safeguards and notice, ID vault separate, keeping periods as set, no real data before the lawyer check and Q-117. risk-owner: 23 design and 20 requirements residual risks accepted as worded, no real person, home or fee until the DEC-010 and DEC-011 conditions hold, real money off until a named operator passes the restore drill, a later design change invalidates this approval |
+| delivery/v001 | sha256:9efb59830faa45ff1c7047e466c0e5b4196f6118d4d3a3c4d7ed9b878ead2465 | komy | product-owner,delivery-rep | 2026-12-24T19:26:32Z | Approve all | user-turn:2026-12-24/Approve all | product-owner: the 12-slice Now/Next/Later map becomes fixed with SLICE-001 (Android field-trial app on test data) as the only Now slice, later slices stay reversible by a new delivery version, a later requirements or design change invalidates this map. delivery-rep: SLICE-001 is feasible for the agent team, a one-phone check in Kenya comes before the two field days, provider replies, support names, the lawyer and an operator remain outside dependencies that gate SLICE-007 and SLICE-008 |
 
 ## Questions
 | ID | Class | Gate | Question | Answer-owner | Resolution-owner | Due | State | Answer | Receipt |
@@ -179,7 +180,7 @@ Current-handoff: none
 | Q-083 | blocking | 3 | PQ-83 Who carries out the phone-measuring test in Kenya, with which phones and rooms, and when? | komy | lead | before options decided | answered | once the app is ready to test i have someone on the ground in kenya (the field test runs once the test app is ready, carried out by a person komy has in Kenya, named later) | komy; user-turn:2026-12-23/2, once the app is ready to test i have someone on the ground in kenya |
 | Q-084 | blocking | 3 | PQ-84 Should a Kenyan lawyer confirm the payment-holding approach before DEC-003 is decided, or decide it now and keep RISK-004 open until the lawyer confirms before launch? | komy | lead | before options decided | answered | keep the legal risk and proceed (decide DEC-003 now, RISK-004 stays open until a Kenyan lawyer confirms before launch and before any real money moves) | komy; user-turn:2026-12-23/3, keep the legal risk and proceed |
 | Q-085 | non-blocking | 3 | PQ-85 Must the app work on iPhone at launch, or is Android first acceptable? | komy | lead | before design approval | answered | Answered by Q-096: Android first at launch, iPhone later | komy; user-turn:2026-12-23/Approve all (design questions) |
-| Q-086 | non-blocking | 5 | PQ-86 Publish on Google Play under a personal account (needs a 14-day closed test with at least 12 testers, and who they are) or an organisation account? | komy | lead | before slicing approval | open | — | none |
+| Q-086 | non-blocking | 5 | PQ-86 Publish on Google Play under a personal account (needs a 14-day closed test with at least 12 testers, and who they are) or an organisation account? | komy | lead | before slicing approval | answered | Personal Google Play account for the closed test, organisation account before public launch if needed (as Q-120) | komy; user-turn:2026-12-24/Approve all |
 | Q-087 | blocking | 4 | PQ-87 DEC-008: where may personal data be hosted (abroad with consent, safeguards and notice, ID and address data in Kenya, or everything in Kenya)? | komy | lead | before design approval | answered | Approve all (DEC-008 Option A decided: abroad with safeguards, consent and notice, lawyer confirms before real data) | komy; user-turn:2026-12-23/Approve all (design questions) |
 | Q-088 | blocking | 4 | PQ-88 Q-080 corner 3: may the app ask the lister automatically, for the support team, the moment a report is made, so a silent lister always gets the E9 (b) strike? | komy | lead | before design approval | answered | Approve all (lead recommendation approved: the app asks the lister automatically the moment a report is made, so the 48-hour clock starts at once) | komy; user-turn:2026-12-23/Approve all (design questions) |
 | Q-089 | blocking | 4 | PQ-89 Q-080 corner 5: while a report is checked, is signing paused, or does a completed signing by both sides end the hold and close the report? | komy | lead | before design approval | answered | Approve all (lead recommendation approved: a completed signing by both sides while a report is checked completes the deal and closes the report) | komy; user-turn:2026-12-23/Approve all (design questions) |
@@ -187,7 +188,7 @@ Current-handoff: none
 | Q-091 | non-blocking | 4 | PQ-91 Accept the 3-hour viewing buffer and the answers to the other timing corners (1, 2, 4, 6 to 10, C11, C14 to C16) as written in 04-system-design? | komy | lead | before design approval | answered | Approve all (accepted the 3-hour viewing buffer and the designer's answers to the other timing corners as written) | komy; user-turn:2026-12-23/Approve all (design questions) |
 | Q-092 | blocking | 4 | PQ-92 Q-055 parts: does an undecided mismatch alert after 24 hours refund the renter (R-20), what happens to a hold when the tour is removed, and does E15 apply when the listing agent or caretaker is removed? | komy | lead | before design approval | answered | Approve all (lead recommendation approved: a mismatch alert undecided after 24 hours refunds the renter, a tour removed during a hold refunds the renter with no strike unless fraud is found, removal of the listing agent or caretaker refunds the renter as E15) | komy; user-turn:2026-12-23/Approve all (design questions) |
 | Q-093 | blocking | 4 | PQ-93 Q-043: payment unconfirmed in 10 minutes shown as failed and late confirmation refunded, reversed payment during a hold ends as refund with no strike, deadlines inside an outage move later by the outage time, lister subscription 7 days grace? | komy | lead | before design approval | answered | Approve all (lead recommendation approved: payment unconfirmed in 10 minutes shown as failed and late confirmation refunded automatically, reversed payment during a hold ends as refund with no strike, deadlines inside an outage move later by the outage time, lister subscription has 7 days grace) | komy; user-turn:2026-12-23/Approve all (design questions) |
-| Q-094 | non-blocking | 5 | PQ-94 Q-012: who is the support team, registration approver and backup, do the 24-hour, 48-hour and 3-day limits run on weekends, who is told of night outages, and what monthly cost ceiling? | komy | lead | before slicing approval | open | — | none |
+| Q-094 | non-blocking | 5 | PQ-94 Q-012: who is the support team, registration approver and backup, do the 24-hour, 48-hour and 3-day limits run on weekends, who is told of night outages, and what monthly cost ceiling? | komy | lead | before slicing approval | answered | Cost ceiling USD 100 a month for the building phase, with support names and night contact deferred to before SLICE-007 (as Q-121) | komy; user-turn:2026-12-24/Approve all |
 | Q-095 | non-blocking | 4 | PQ-95 Q-029: app available 99.5% of each month, a tour starts within 5 seconds on typical 4G, uploads resume after lost signal, and does a check-in made without signal and sent later with the in-person code count? | komy | lead | before design approval | answered | Approve all (lead recommendation approved: 99.5% monthly availability, tour starts within 5 seconds on typical 4G, uploads resume after lost signal, a check-in made without signal counts if sent later with the in-person code) | komy; user-turn:2026-12-23/Approve all (design questions) |
 | Q-096 | non-blocking | 4 | PQ-96 Q-085: iPhone at launch, or Android first? | komy | lead | before design approval | answered | Approve all (lead recommendation approved: Android first at launch, iPhone later) | komy; user-turn:2026-12-23/Approve all (design questions) |
 | Q-097 | blocking | 4 | PQ-97 (1) Strikes when fraud is found behind a removed tour, (2) does an offline check-in count only if it arrives within 24 hours? | komy | lead | before design approval | answered | Approve all (lead recommendation approved: fraud found behind a removed tour gives one strike to whoever listed it and the existing fraud rule still lets the approver remove them at once, an offline check-in counts only if it arrives within 24 hours) | komy; user-turn:2026-12-23/Approve all (amendment and Q-097, Q-098) |
@@ -212,11 +213,11 @@ Current-handoff: none
 | Q-116 | non-blocking | 4 | If the measuring trial (SPIKE-001) fails, may real people and homes enter with hand measurement as the normal method? Recommended: decide it then, in a new decision record, so the pass mark is never quietly relaxed | komy | lead | when SPIKE-001 reports | answered | Approve all (decide the hand-measurement fallback in a new decision record when SPIKE-001 reports, the pass mark is never quietly relaxed) | komy; user-turn:2026-12-24/Approve all (condition decisions and readings) |
 | Q-117 | non-blocking | 4 | PQ-117 Keeping period for the ID and account details of someone refused or withdrawn before any listing goes live (not set in requirements v015, FR-025): recommended, keep them one year counted from the refusal or withdrawal, confirmed with the lawyer before any real data is collected | komy | lead | before real data is collected | open | — | none |
 | Q-118 | non-blocking | 4 | Fourth design review pass: is the framing the problem, or keep going with the current design approach? | komy | lead | before design-004 | answered | Keep going (framing kept, the design continues on its current approach) | komy; user-turn:2026-12-24/Keep going |
-| Q-119 | non-blocking | 5 | PQ-119 (from Q-083) Name the person on the ground in Kenya, at least 3 Android phones and the empty homes for the measuring and check-in trials (SLICE-001) | komy | lead | before SLICE-001 field days | open | — | none |
-| Q-120 | non-blocking | 5 | PQ-120 (Q-086) Google Play account: recommended a personal account for the closed test (SLICE-006), switch to an organisation account before public launch if needed | komy | lead | before SLICE-006 | open | — | none |
-| Q-121 | non-blocking | 5 | PQ-121 (Q-094) Cost limit for the building phase now (recommended USD 100 a month), and name the support team, approver, backup and night contact before SLICE-007 | komy | lead | cost limit at slicing approval, names before SLICE-007 | open | — | none |
-| Q-122 | non-blocking | 5 | PQ-123 (RQ-006) Send the written questions to two CBK-authorised payment providers now, since replies may take weeks and gate SLICE-007 and SLICE-008: komy sends them, the lead drafts them | komy | lead | at slicing approval | open | — | none |
-| Q-123 | non-blocking | 5 | PQ-124 Leave SPIKE-002 (web camera trial for DEC-001) out of the Now slice? | komy | lead | at slicing approval | open | — | none |
+| Q-119 | non-blocking | 5 | PQ-119 (from Q-083) Name the person on the ground in Kenya, at least 3 Android phones and the empty homes for the measuring and check-in trials (SLICE-001) | komy | lead | before SLICE-001 field days | answered | Deferred by komy: komy names the Kenya person, at least 3 Android phones and the empty homes before the SLICE-001 field days | komy; user-turn:2026-12-24/Approve all |
+| Q-120 | non-blocking | 5 | PQ-120 (Q-086) Google Play account: recommended a personal account for the closed test (SLICE-006), switch to an organisation account before public launch if needed | komy | lead | before SLICE-006 | answered | Personal Google Play account for the closed test (SLICE-006), switch to an organisation account before public launch if needed | komy; user-turn:2026-12-24/Approve all |
+| Q-121 | non-blocking | 5 | PQ-121 (Q-094) Cost limit for the building phase now (recommended USD 100 a month), and name the support team, approver, backup and night contact before SLICE-007 | komy | lead | cost limit at slicing approval, names before SLICE-007 | answered | Building-phase cost limit USD 100 a month now, and the support team, approver, backup and night contact are named before SLICE-007 | komy; user-turn:2026-12-24/Approve all |
+| Q-122 | non-blocking | 5 | PQ-123 (RQ-006) Send the written questions to two CBK-authorised payment providers now, since replies may take weeks and gate SLICE-007 and SLICE-008: komy sends them, the lead drafts them | komy | lead | at slicing approval | answered | Yes: the lead drafts the written questions to two CBK-authorised payment providers, komy sends them | komy; user-turn:2026-12-24/Approve all |
+| Q-123 | non-blocking | 5 | PQ-124 Leave SPIKE-002 (web camera trial for DEC-001) out of the Now slice? | komy | lead | at slicing approval | answered | Yes: SPIKE-002 is left out of the Now slice | komy; user-turn:2026-12-24/Approve all |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |
@@ -285,7 +286,7 @@ Current-handoff: none
 | RISK-020 | risk-owner | accepted | komy | Accept all 20 | user-turn:2026-12-24/Accept all 20 | sha256:f588a36d56ca7b93b404a075066d074abccb93ea451fb9e7cd6dfa46b0a413be |
 
 ## Coverage
-Coverage: design v006 sha256:ab07e895f168136c0dd7249d26422855a92ec7a25b36f2b95878acd657d0851f: stage=design nodes=205 outcomes=1 requirements=113 verified=113 sliced=0 tasks=0
+Coverage: delivery v001 sha256:9efb59830faa45ff1c7047e466c0e5b4196f6118d4d3a3c4d7ed9b878ead2465: stage=delivery nodes=217 outcomes=1 requirements=113 verified=113 sliced=113 tasks=0
 
 ## Invalidations
 | When | From-gate | Impact | Invalidated | Reason | Human | Receipt |
@@ -351,3 +352,4 @@ Coverage: design v006 sha256:ab07e895f168136c0dd7249d26422855a92ec7a25b36f2b9587
 | 2026-12-24T19:14:04Z | design-approval | design-approved | delivery-slicer | design v006 approved by komy (architect,data-owner,risk-owner) against sha256:ab07e895f168136c0dd7249d26422855a92ec7a25b36f2b95878acd657d0851f |
 | 2026-12-24T19:14:35Z | design-approved | slicing | delivery-slicer | design v006 approved by komy, start stage 5 per user-turn:2026-12-24/Start stage 5 |
 | 2026-12-24T19:24:29Z | slicing | delivery-approval | human:komy (product-owner) | delivery v001 frozen sha256:9efb59830faa45ff1c7047e466c0e5b4196f6118d4d3a3c4d7ed9b878ead2465, 12 slices, one Now slice |
+| 2026-12-24T19:26:32Z | delivery-approval | slicing | delivery-slicer | delivery v001 approved by komy (product-owner,delivery-rep) against sha256:9efb59830faa45ff1c7047e466c0e5b4196f6118d4d3a3c4d7ed9b878ead2465; draft the Now-slice handoff packet |

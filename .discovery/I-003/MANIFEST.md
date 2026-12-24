@@ -10,12 +10,12 @@
 Initiative: I-003
 Title: Rental home app with checked video tours (Kenya first, Qatar later)
 Created: 2026-12-18T08:27:53Z
-Status: options-review
-Current-owner: lead (coordinating decisions owned by human:komy (product-owner); human:komy (risk-owner))
+Status: designing
+Current-owner: system-designer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: DEC-010 (supersedes DEC-004) and DEC-011 (supersedes DEC-006) proposed, conditional approval per Q-108, requirements v015 approved → next: lead (coordinating decisions owned by human:komy (product-owner); human:komy (risk-owner))
+Latest-handoff: DEC-010 and DEC-011 decided by komy, superseding DEC-004 and DEC-006, requirements v015 approved → next: system-designer
 
 ## Profile
 Profile: sensitive
@@ -202,8 +202,8 @@ Current-handoff: none
 | Q-112 | non-blocking | 4 | PQ-112 Keeping periods (a) to (h) for data as proposed in 05-data-and-risk, confirmed by the lawyer for (h), before any real data is collected | komy | lead | before real data is collected | answered | Approve all (keeping periods (a) to (h) as proposed in 05-data-and-risk, the lawyer confirms (h) before any real data is collected) | komy; user-turn:2026-12-24/Approve all (six design recommendations) |
 | Q-113 | blocking | 4 | PQ-113 Corners: C24 after support finds both were present, the hold ends 3 hours after that decision, C25 a restored case gets an automatic disagreement with E20 at 48 hours, C26 a payout goes to the landlord's old verified number on time if the number changed during the hold | komy | lead | before design approval | answered | Approve all (C24 hold ends 3 hours after support finds both were present, C25 a restored case is reopened for 48 hours then E20 refunds the renter, C26 payout goes on time to the landlord's old verified number if it changed during the hold) | komy; user-turn:2026-12-24/Approve all (six design recommendations) |
 | Q-114 | blocking | 4 | Requirements gap from design-001 rework: holding a home past the no-show wait while support decides, and corners C24 and C25, extend a hold but are not in the approved list of hold extensions (rule 3, NFR-001). Reopen the requirements for one more small amendment adding them, or drop those holds so a home is released when the wait ends? Recommended: one small amendment | komy | lead | before design freeze | answered | Approve all (one more small requirements amendment adding holding the home while support decides after the no-show wait, C24 and C25 to the hold extensions, plus Q-109 to Q-113 where they change a requirement) | komy; user-turn:2026-12-24/Approve all (six design recommendations) |
-| Q-115 | blocking | 3 | DEC-010 and DEC-011 readings: (1) no real home in the app means no real home listed in the service, rooms may still be measured in a trial, (2) Google Play closed-test testers use made-up identities, (3) the no-money pilot also waits for the payment provider's written reply (RQ-006) | komy | lead | before DEC-010 and DEC-011 are decided | open | — | none |
-| Q-116 | non-blocking | 4 | If the measuring trial (SPIKE-001) fails, may real people and homes enter with hand measurement as the normal method? Recommended: decide it then, in a new decision record, so the pass mark is never quietly relaxed | komy | lead | when SPIKE-001 reports | open | — | none |
+| Q-115 | blocking | 3 | DEC-010 and DEC-011 readings: (1) no real home in the app means no real home listed in the service, rooms may still be measured in a trial, (2) Google Play closed-test testers use made-up identities, (3) the no-money pilot also waits for the payment provider's written reply (RQ-006) | komy | lead | before DEC-010 and DEC-011 are decided | answered | Approve all (readings confirmed: no real home listed in the service while rooms may be measured in a trial, Google Play closed-test testers use made-up identities, the no-money pilot also waits for the payment provider's written reply) | komy; user-turn:2026-12-24/Approve all (condition decisions and readings) |
+| Q-116 | non-blocking | 4 | If the measuring trial (SPIKE-001) fails, may real people and homes enter with hand measurement as the normal method? Recommended: decide it then, in a new decision record, so the pass mark is never quietly relaxed | komy | lead | when SPIKE-001 reports | answered | Approve all (decide the hand-measurement fallback in a new decision record when SPIKE-001 reports, the pass mark is never quietly relaxed) | komy; user-turn:2026-12-24/Approve all (condition decisions and readings) |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |
@@ -214,15 +214,15 @@ Current-handoff: none
 | --- | --- | --- | --- | --- | --- |
 | DEC-001 | 3 | product-owner | decided | sha256:1752a271a76f2dc42403b39607f31be11508195efca57953eb107cd797d3be51 | none |
 | DEC-005 | 3 | sponsor | decided | sha256:3f1d24aef2f53250a2f417850bf74b2b19b07228ba65959ded00c814ae316e74 | none |
-| DEC-006 | 3 | product-owner | decided | sha256:e2f3d1298a5d4943217e43a7a5392032654bd2af3cc995a6009fef65fe4fff2f | none |
+| DEC-006 | 3 | product-owner | superseded | sha256:e2f3d1298a5d4943217e43a7a5392032654bd2af3cc995a6009fef65fe4fff2f | DEC-011 |
 | DEC-002 | 3 | architect | superseded | sha256:5ca22bdaa81b0e58912a3bfbbc6ecca36d585615657fe6ddb8d21bc5f3a4f4b8 | DEC-007 |
-| DEC-004 | 3 | risk-owner | decided | sha256:b3415234ad23281ddad8aafe4a9c6b253e331555c713c297e126bc7ebd67e16a | none |
+| DEC-004 | 3 | risk-owner | superseded | sha256:b3415234ad23281ddad8aafe4a9c6b253e331555c713c297e126bc7ebd67e16a | DEC-010 |
 | DEC-003 | 3 | sponsor | decided | sha256:68d52f43083ab28afb922eda365373d65df3803d7f92fa7ee7acf83a91c4d57b | none |
 | DEC-007 | 3 | architect | decided | sha256:8ef99933234fe571901b4e68a1a4d7d987d810e7b2feba54775a6ecefb3a3527 | none |
 | DEC-008 | 4 | data-owner | decided | sha256:2dba063424b5af5f9414ec79d8c19d961a62c4f2d1f5d3552d533f4109d294f9 | none |
 | DEC-009 | 3 | product-owner | decided | sha256:ce70613772d2743411c2a409d6b6b0d45909ef7679ed3c00a1b2c3e9618e6f84 | none |
-| DEC-010 | 3 | risk-owner | proposed | sha256:5640f34193f44aa09d6769925655b9f8210a84f23844615cf7113456382635ce | none |
-| DEC-011 | 3 | product-owner | proposed | sha256:37a4435e76a6eb65c62ab25b60436bd8c88f1ef761e12396a553154819c526c6 | none |
+| DEC-010 | 3 | risk-owner | decided | sha256:5640f34193f44aa09d6769925655b9f8210a84f23844615cf7113456382635ce | none |
+| DEC-011 | 3 | product-owner | decided | sha256:37a4435e76a6eb65c62ab25b60436bd8c88f1ef761e12396a553154819c526c6 | none |
 
 ## Risks
 | ID | Acceptance-owner | State | Human | Wording | Receipt | Risk-digest |
@@ -283,3 +283,4 @@ Coverage: requirements v015 sha256:e72e646e204bcc05a6f2181d30dfdcdb6b88a89d34056
 | 2026-12-24T18:20:36Z | requirements-review | requirements-approval | human:komy (product-owner) | reviews/requirements-012.md PASS on requirements v015 sha256:e72e646e204bcc05a6f2181d30dfdcdb6b88a89d340563cdab1b42ab8d937535 |
 | 2026-12-24T18:23:09Z | requirements-approval | requirements-approved | system-designer | requirements v015 approved by komy (product-owner) against sha256:e72e646e204bcc05a6f2181d30dfdcdb6b88a89d340563cdab1b42ab8d937535 |
 | 2026-12-24T18:26:46Z | requirements-approved | options-review | lead (coordinating decisions owned by human:komy (product-owner); human:komy (risk-owner)) | DEC-010 (supersedes DEC-004) and DEC-011 (supersedes DEC-006) proposed, conditional approval per Q-108, requirements v015 approved |
+| 2026-12-24T18:28:13Z | options-review | designing | system-designer | DEC-010 and DEC-011 decided by komy, superseding DEC-004 and DEC-006, requirements v015 approved |

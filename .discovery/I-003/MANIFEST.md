@@ -10,12 +10,12 @@
 Initiative: I-003
 Title: Rental home app with checked video tours (Kenya first, Qatar later)
 Created: 2026-12-18T08:27:53Z
-Status: requirements-approval
-Current-owner: human:komy (product-owner)
+Status: requirements-approved
+Current-owner: system-designer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: reviews/requirements-012.md PASS on requirements v015 sha256:e72e646e204bcc05a6f2181d30dfdcdb6b88a89d340563cdab1b42ab8d937535 → next: human:komy (product-owner)
+Latest-handoff: requirements v015 approved by komy (product-owner) against sha256:e72e646e204bcc05a6f2181d30dfdcdb6b88a89d340563cdab1b42ab8d937535 → next: system-designer
 
 ## Profile
 Profile: sensitive
@@ -53,7 +53,7 @@ Agent-toolkit-commit: 2db06e7f2ed25721f86de3aa95561f166d9c67c8
 | --- | --- | --- | --- |
 
 ## Baselines
-Current-requirements: v013
+Current-requirements: v015
 Current-design: none
 Current-delivery: none
 Current-handoff: none
@@ -76,13 +76,14 @@ Current-handoff: none
 | design/v001 | design | v001 | sha256:e9e01e0dc15ad635dc88a0bfdc484628cd607a567dc1b95b96ebc1e04eb94592 | withdrawn |
 | design/v002 | design | v002 | sha256:b7daa27358ef1930d71d6d1d5971307785e451c27601366a680100e34f0de3cc | withdrawn |
 | requirements/v014 | requirements | v014 | sha256:73d4572280e8a8012c2b45f730f973be39832dabb1de0a85402c7ad4c56902cd | withdrawn |
-| requirements/v015 | requirements | v015 | sha256:e72e646e204bcc05a6f2181d30dfdcdb6b88a89d340563cdab1b42ab8d937535 | candidate |
+| requirements/v015 | requirements | v015 | sha256:e72e646e204bcc05a6f2181d30dfdcdb6b88a89d340563cdab1b42ab8d937535 | approved |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | requirements/v008 | sha256:cecdf368f2512a59c90fccc81b0f3a488960f946b382772482a122eaa8046a78 | komy | product-owner | 2026-12-23T00:35:24Z | Approve version 8 | user-turn:2026-12-23/Approve version 8 | product-owner: approves requirements v008 as the baseline for design (85 requirements, money and strike outcomes per situation, timing detail moved to design under CON-007), accepts that later changes need re-approval, that two design timing corners that may affect money or strikes return to komy before design approval, and that Kenyan legal points, Qatar rules, 5% camera measurement and landlord supply remain open risks |
 | requirements/v013 | sha256:dfe1fc0720445ac79c088f43e23a09d73e357bcffd3bbbc3d395a4b164d03855 | komy | product-owner | 2026-12-24T00:52:41Z | Approve version 13 | user-turn:2026-12-24/Approve version 13 | product-owner: the amended requirements become the baseline for design, including the payment, outage, removed tour and agent, no-show wait, subscription grace and target rules |
+| requirements/v015 | sha256:e72e646e204bcc05a6f2181d30dfdcdb6b88a89d340563cdab1b42ab8d937535 | komy | product-owner | 2026-12-24T18:23:09Z | Approve version 15 | user-turn:2026-12-24/Approve version 15 | product-owner: the second amendment becomes the baseline for design, including the three new hold extensions, report order during the no-show wait, a provider that extends holding on instruction, support limits every day, keeping periods, payout to the old verified number, and the reading that the 3-hour rule never shortens a hold |
 
 ## Questions
 | ID | Class | Gate | Question | Answer-owner | Resolution-owner | Due | State | Answer | Receipt |
@@ -224,7 +225,7 @@ Current-handoff: none
 | --- | --- | --- | --- | --- | --- | --- |
 
 ## Coverage
-Coverage: requirements v013 sha256:dfe1fc0720445ac79c088f43e23a09d73e357bcffd3bbbc3d395a4b164d03855: stage=requirements nodes=149 outcomes=1 requirements=89 verified=89 sliced=0 tasks=0
+Coverage: requirements v015 sha256:e72e646e204bcc05a6f2181d30dfdcdb6b88a89d340563cdab1b42ab8d937535: stage=requirements nodes=149 outcomes=1 requirements=89 verified=89 sliced=0 tasks=0
 
 ## Invalidations
 | When | From-gate | Impact | Invalidated | Reason | Human | Receipt |
@@ -276,3 +277,4 @@ Coverage: requirements v013 sha256:dfe1fc0720445ac79c088f43e23a09d73e357bcffd3bb
 | 2026-12-24T18:16:15Z | requirements-review | requirements-rework | business-analyst | reviews/requirements-011.md CHANGES_REQUESTED, F-051..F-053 |
 | 2026-12-24T18:18:05Z | requirements-rework | requirements-review | independent-challenger | Rework of requirements-011 findings F-051..F-053, requirements v015 frozen sha256:e72e646e204bcc05a6f2181d30dfdcdb6b88a89d340563cdab1b42ab8d937535 |
 | 2026-12-24T18:20:36Z | requirements-review | requirements-approval | human:komy (product-owner) | reviews/requirements-012.md PASS on requirements v015 sha256:e72e646e204bcc05a6f2181d30dfdcdb6b88a89d340563cdab1b42ab8d937535 |
+| 2026-12-24T18:23:09Z | requirements-approval | requirements-approved | system-designer | requirements v015 approved by komy (product-owner) against sha256:e72e646e204bcc05a6f2181d30dfdcdb6b88a89d340563cdab1b42ab8d937535 |

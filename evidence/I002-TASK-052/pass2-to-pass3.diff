@@ -1,0 +1,109 @@
+177c177
+< index eaffa5b..8d492c7 100644
+---
+> index eaffa5b..67839f0 100644
+214c214
+< +PICTURE_WAIT_SECONDS = 108
+---
+> +PICTURE_WAIT_SECONDS = 104
+278c278
+< +    context["pictures"] = block or _picture_block(lang, plan.pk)
+---
+> +    context["pictures"] = block if block is not None else _picture_block(lang, plan.pk)
+455c455
+< index 0000000..69d1afe
+---
+> index 0000000..c445d86
+458c458
+< @@ -0,0 +1,89 @@
+---
+> @@ -0,0 +1,106 @@
+466,468c466,470
+< +`python -m pytest --create-db` locally, one process, on the final code and tests (pass 2): 6616 passed, 6 skipped,
+< +0 failed, 0 errors in 2985 s (49:45). CI at the base: 6561 passed, 7 skipped. One skip fewer is expected here and
+< +all 6 skips are opt-in timed or gunicorn runs and the missing `logrotate` program. The one warning is the
+---
+> +`python -m pytest --create-db` locally, one process, on the pass 2 code and tests: 6616 passed, 6 skipped,
+> +0 failed, 0 errors in 2985 s (49:45). Pass 3 (review follow-up) was not run on the full suite locally; see below.
+> +The local run has one skip fewer than CI because the existing 360 px browser test runs locally and skips in CI
+> +(base 01ad49d: CI 6561 passed, 7 skipped; local 6562 passed, 6 skipped). CI at the task head must show 7 skips.
+> +The local 6 skips are opt-in timed or gunicorn runs and the missing `logrotate` program. The one warning is the
+474a477,481
+> +Pass 3 local runs (`--create-db`): `test_planner_task052_wait.py` 8 passed (4:32); the other two
+> +`test_planner_task052_*` files with `test_planner_task051_money.py`, `task029`, `task030`, `task034_band` and
+> +`test_log_limits_deploy.py`: 266 passed, 1 skipped, 0 failed (5:11). The browser and gunicorn runs below are from
+> +the pass 2 code; pass 3 changed neither the template nor the log filter.
+> +
+480,481c487,488
+< +| 0 s | 35 s | 40.3 s | 3 |
+< +| 45 s | 150 s | 108.0 s | none; "being made" and "Show pictures"; counted as a miss |
+---
+> +| 0 s | 35 s | 38.2 s | 3 |
+> +| 45 s | 150 s | 104.0 s | none; "being made" and "Show pictures"; counted as a miss |
+483c490
+< +Tests: `tests/test_planner_task052_wait.py`.
+---
+> +Tests: `tests/test_planner_task052_wait.py` (measured in pass 3, with the 104 second end of the wait).
+532,533c539,547
+< +- A Confirm waits only while the loop has beaten within its 2-minute replacement limit; it stops at 108 seconds
+< +  after the press, leaving 2 seconds to lay out the page (limit 110).
+---
+> +- A Confirm waits only while the loop has beaten within its 2-minute replacement limit; it stops at 104 seconds
+> +  after the press, leaving 6 seconds to lay out the page (limit 110).
+> +- On the wait path the text's money is settled before the wait, with the attempt's cost and "shown", the same pair
+> +  the end of the request passes when there is no wait; `test_planner_task052_wait.py` compares what both record.
+> +- gunicorn-side redaction is by pattern only (32-hex picture key, 64-hex token, `/planner/pic/...`,
+> +  `/planner/<lang>/p/...`): a gunicorn record carries no request, so no whole planner-path message is blanked. Any
+> +  other secret in a gunicorn-side traceback would not be redacted.
+> +- A counted visit that arrives while another transaction holds the plan's row lock skips wanting the missing
+> +  pictures again (`skip_locked`), with no log line; a later counted visit tries again.
+543a558,560
+> +- Carry-forward to TASK-054: when picture 1 is made, the added print rule overrides the drawing's own page break
+> +  (`.drawing{break-before:page}`), so the drawing no longer starts its own page. TASK-054's "the drawing stays on
+> +  its own page" needs the lead's decision.
+1513c1530
+< index 0000000..35b29e3
+---
+> index 0000000..27f5706
+1516c1533
+< @@ -0,0 +1,179 @@
+---
+> @@ -0,0 +1,205 @@
+1531,1532c1548,1551
+< +from apps.planner import picture_loop, picture_standin, plans, standin, views, wording
+< +from apps.planner.models import ClaudeRate, Picture, PictureLoop, PictureMonth
+---
+> +from apps.planner import picture_loop, picture_standin, pictures, plans, standin, views, wording
+> +from apps.planner.models import (
+> +    ClaudeCost, ClaudeEntry, ClaudeEvent, ClaudeRate, Picture, PictureLoop, PictureMonth,
+> +)
+1590a1610,1624
+> +def money_of_confirm(token):
+> +    """Confirm, and what it recorded: the Claude cost, its hold and the plan's set-aside."""
+> +    holds = set(ClaudeEntry.objects.filter(kind=ClaudeEntry.HOLD).values_list("ref", flat=True))
+> +    costs = set(ClaudeCost.objects.values_list("ref", flat=True))
+> +    page, seconds = timed_confirm(token)
+> +    aside = ClaudeEntry.objects.get(ref=row(token).set_aside_ref)
+> +    money = (
+> +        [(c.usd, c.kes) for c in ClaudeCost.objects.exclude(ref__in=costs)],
+> +        [(h.state, h.usd) for h in ClaudeEntry.objects.filter(kind=ClaudeEntry.HOLD).exclude(ref__in=holds)],
+> +        (aside.state, aside.usd),
+> +        sorted(ClaudeEvent.objects.filter(entry_ref=aside.ref).values_list("kind", flat=True)),
+> +    )
+> +    return page, seconds, money
+> +
+> +
+1598c1632
+< +    page, seconds = timed_confirm(token)
+---
+> +    page, seconds, waited = money_of_confirm(token)
+1602a1637,1645
+> +    # the money the wait path recorded is what a Confirm that does not wait records
+> +    other = unconfirmed()
+> +    monkeypatch.setenv("NAKURU_PLANNER_STANDIN_DELAY", "0")
+> +    monkeypatch.setattr(pictures, "loop_alive", lambda: False)
+> +    _, seconds, unwaited = money_of_confirm(other)
+> +    assert is_step2(other) and seconds < 20 and waited == unwaited
+> +    costs, holds, aside, events = waited
+> +    assert len(costs) == 1 and costs[0][0] == Decimal("0.03") and [h[0] for h in holds] == [ClaudeEntry.SETTLED]
+> +    assert aside[0] == ClaudeEntry.RELEASED and ClaudeEvent.BY_SHOWN in events

@@ -25,7 +25,8 @@ and confirmed the framing (SRC-011).
 
 Recorded answers that shape this initiative (SRC-009, SRC-010, SRC-012,
 SRC-013, SRC-014, SRC-015, SRC-016, SRC-017, SRC-018, SRC-019, SRC-020,
-SRC-021, SRC-022, SRC-023, SRC-024, SRC-032, SRC-034, SRC-035, SRC-036):
+SRC-021, SRC-022, SRC-023, SRC-024, SRC-032, SRC-034, SRC-035, SRC-036,
+SRC-039):
 
 Amendment (Q-099, SRC-034): komy approved requirements version 8, then
 reopened them for "a small amendment adding the Q-092, Q-093 and Q-097
@@ -37,6 +38,16 @@ verdict) the landlord now gets the fee 24 hours after the case is recorded,
 not at once (Q-090); and an unpaid listing's 6-month deletion clock now
 starts when the 7-day grace ends (Q-098). Everything below already includes
 the amendment.
+
+Second amendment (Q-114, SRC-039): during the design komy answered Q-109 to
+Q-113 and then reopened the requirements for "one more small amendment".
+It adds three cases in which the home stays held longer (listed under
+Money below) and applies the other answers only where they set an outcome
+or a limit: a report made during the 24-hour no-show wait (Q-109), the
+payment provider (Q-110), support time limits on weekends (Q-111), keeping
+periods for data the rules did not name (Q-112), and a payout due while the
+landlord's payout number is being changed (Q-113). No money or strike
+outcome komy set before is changed.
 
 - Scope: renting only, plus reserving a home with a fee, to finish the deal
   later after seeing the place (Q-001).
@@ -104,6 +115,8 @@ the amendment.
   once: it shows "under review" and new reservations pause while the support
   team checks it within 24 hours (Q-042); other disagreements are decided
   within 48 hours, and one not decided in time refunds the renter (Q-045).
+  These support time limits count every day, weekends and nights included
+  (Q-111).
 - Measurements: the app camera measures the floor area of every room, the
   bathrooms and the balcony, in square metres, while the home is registered;
   each shown floor area must be within 5% of the real one, the 5% taken of
@@ -118,8 +131,12 @@ the amendment.
   agent with many homes (Q-005, Q-021, Q-034). Renters pay a reservation fee,
   a share of the monthly rent, that holds the home for 3 days; the money is
   held by a licensed payment provider, not the app, until the outcome is
-  clear (Q-039, lawyer to confirm). It goes only to the landlord, never to an
-  agent or caretaker (Q-040), and counts toward the first rent. After a
+  clear (Q-039, lawyer to confirm); only a provider that extends its
+  holding time when the app asks may be chosen (Q-110). It goes only to the
+  landlord, never to an agent or caretaker (Q-040), and counts toward the
+  first rent. If the landlord's payout number is being changed when a
+  payout falls due, the payout goes on time to the old verified number, and
+  to the new one only if that payment fails (Q-113). After a
   match the landlord gets it when both landlord and renter have signed the
   contract in the app, or when the 5 signing days end with the landlord
   signed and the renter not, or when a report the renter made is found
@@ -177,7 +194,13 @@ the amendment.
   elsewhere is being checked (Q-072); and after a match, until both sign
   or 5 days pass (Q-056); during the 24-hour wait before a missed viewing
   is final, when the home stays held for the renter even past the 3 days
-  (Q-101, Q-103); and any hold deadline that falls while the app or
+  (Q-101, Q-103); while the support team decides a disagreement about a
+  missed viewing raised during that wait (Q-114); for 3 hours after the
+  support team decides that both people were at the viewing, so the renter
+  can still give a verdict (Q-113); while the support team decides the
+  case the app opens itself for a hold whose records were lost when the
+  service's data was restored from a backup, within 48 hours or the renter
+  is refunded with no strike (Q-113); and any hold deadline that falls while the app or
   the payment service is down moves later by the length of the outage
   (Q-093). Reports of renting elsewhere: a report names the
   reservation and says what happened (Q-070); it stops new reservations of
@@ -191,7 +214,10 @@ the amendment.
   proven false ends the hold with the fee to the landlord, as a change of
   mind, and no refund for the renter (Q-074, Q-076); a mistaken report made
   by the support team costs the renter nothing, and the hold carries on
-  (Q-079); a report proven true after a dispute means a landlord strike
+  (Q-079); a report made during the 24-hour wait before a missed viewing is
+  final is checked only after that is settled: "renter did not come" still
+  gives the landlord the fee, and "lister absent" still refunds the renter
+  with the lister's strikes, whatever the report says (Q-109); a report proven true after a dispute means a landlord strike
   (Q-074). When
   a landlord rents elsewhere before a match and also missed a viewing step,
   whichever happened first decides: marked rented first, no strike; missed
@@ -238,6 +264,12 @@ the amendment.
   renter accounts are deleted one year after last use; strike and mismatch
   records are kept 2 years; payment, dispute and deletion records are kept as
   long as the law requires, lawyer to confirm (Q-024, Q-038, Q-051, Q-053, Q-058).
+  Lister and landlord accounts are deleted one year after their last listing
+  ends, like their IDs, and the other kinds of data the rules did not name
+  are kept as proposed in the design's data plan (`05-data-and-risk.md`,
+  PQ-112); for a lister who withdraws consent to hosting, the lawyer
+  confirms before any real data is collected whether the one year may stand
+  (Q-112, FR-025).
   The support team answers requests to see, correct or delete data within 14
   days, lawyer to confirm the legal limit (Q-049).
 - Contract: the landlord uploads their own contract or uses the app's generic
@@ -410,9 +442,11 @@ komy; resolution owner is the lead.
 | Q-001 to Q-007, Q-009, Q-011, Q-014, Q-016 to Q-025, Q-028, Q-031 to Q-034, Q-038 to Q-042, Q-044 to Q-054, Q-056 to Q-079 | answered | scope, users, tours, countries, money, accounts, who lists, occupied homes, checking, refunds, fees, Qatar, measurements, data, contract, languages, badge, caretaker proof, change of mind, subscription per lister, keeping data, hold end states, payee and landlord approval, contract before paying, mismatch alerts, time limits and backup approver, check display, guardrail, 5% rule, privacy and consent, fallbacks, readings R-01 to R-14, strikes, keeping periods, hold during the signing days, viewing check-in, re-registration marker, go-between duties, the 5% reference point and the guardrail minimum, third review, readings R-21 to R-24, strike for a landlord listing their own home and its count, viewing timing in the hold, renting elsewhere during the signing days, lapsed subscription during a hold, fourth review, a different viewing time offered, when a change-of-mind hold ends, report of renting elsewhere, an offered time left unanswered, one 24-hour hold extension, checking a report of renting elsewhere, outcomes of a report of renting elsewhere, which rule wins when two apply, the hold and fee rules as one ordered table, the last outcomes of reports of renting elsewhere, readings R-25 to R-29, hold timing moved to the design stage, renter cancel and refuse-contract before a match only, false-report cost only for the renter's own reports, caretaker report duty |
 | Q-081 to Q-085, Q-087 to Q-093, Q-095 to Q-099 | answered | approval of version 8 with readings R-30 and R-31, phone-measuring test pass line and who runs it, legal risk kept open, Android first (Q-085 and Q-096), where personal data is hosted, the lister asked at once on a report, signing during a report, the 24-hour wait for landlord money, the design's timing answers and the 3-hour viewing buffer, undecided mismatch alert, tour removed and removal of an agent or caretaker, failed and reversed payments, outages and the 7-day grace, service targets and check-in without signal, fraud strike behind a removed tour and the 24-hour limit for a late check-in, deletion clock after the grace and the support check of reversals, reopening requirements for this amendment |
 | Q-100 to Q-103 | answered (SRC-035, SRC-036) | readings R-32 (when the 24 hours for a late check-in start) and R-33 (who gets the strike for fraud behind a removed tour), both confirmed; option A for a late check-in after E5 or E7 (no money or strike moves until the 24 hours pass); the tour play speed target (9 of 10 plays within 5 seconds, about 5 megabits per second 4G); the home stays held during the 24-hour wait, and a late check-in showing both were there counts as a done viewing |
+| Q-104 to Q-108 | answered (design stage) | the design's timing answers for a late check-in and a fraud strike, the cap on viewings offered after the hold, the block on reserving again after a reversed payment (parked for a later release, Q-106, SRC-038, so not in these requirements), the evidence record for Q-106 (Q-107), and conditional design approval (Q-108); handled in the design |
+| Q-109 to Q-114 | answered (SRC-039) | a report during the 24-hour no-show wait checked after the no-show facts, only a provider that extends its holding time, support limits every day including weekends, keeping periods for unnamed data (lawyer to confirm (h) before real data), corners C24 to C26, and this second small amendment adding the support-decision holds |
 | Q-008, Q-010, Q-012, Q-013, Q-015, Q-026, Q-027 | open, non-blocking (Gate 2) | own house hunt, urgency, team and budget, AI role, specialist (also the "lawyer to confirm" points in Q-038, Q-039, Q-049, Q-053), reviews, feature details |
 | Q-030, Q-035, Q-036, Q-037 | open, non-blocking (Gate 3) | fee amounts, whether the landlord sees move-in photos, live viewings of occupied homes and neighbours, rewards |
-| Q-086, Q-094 | open, non-blocking (Gate 5) | app store account, team, weekend limits, night outages and cost ceiling |
+| Q-086, Q-094 | open, non-blocking (Gate 5) | app store account, team, night outages and cost ceiling; the weekend part of Q-094 is answered by Q-111 (every day, weekends included), for the lead to narrow |
 | Q-029, Q-043, Q-055, Q-080 | open in the register, settled in part or in full by later answers (for the lead to close or narrow) | weak signal (settled by Q-095); failed payments, outages and grace (settled by Q-093), the available-again feature still open; R-20 and a hold on a home whose tour is removed (settled by Q-092), readings R-15 to R-19, the tenancy end date and how a tenant withdraws permission still open; the design's timing corners (settled by Q-088, Q-089, Q-091) |
 
 PQ-62 and PQ-63 were recorded as Q-062 and Q-063 and answered by komy
@@ -428,7 +462,8 @@ strike points from review requirements-005 are set. PQ-80, PQ-81 and
 PQ-100 were recorded as Q-080, Q-081 and Q-100; Q-081 is answered. Q-100,
 Q-101 and Q-102 (PQ-102 recorded as Q-102) are answered by komy (SRC-035),
 and Q-103, raised by review finding F-049, is answered by komy (SRC-036).
-No new question is proposed.
+Q-109 to Q-114 are answered by komy (SRC-039) and applied in the second
+amendment. No new question is proposed.
 
 ## Research needs
 For the lead to dispatch to the researcher if komy agrees. Untrusted until

@@ -10,12 +10,12 @@
 Initiative: I-003
 Title: Rental home app with checked video tours (Kenya first, Qatar later)
 Created: 2026-12-18T08:27:53Z
-Status: requirements-rework
-Current-owner: business-analyst
+Status: requirements-review
+Current-owner: independent-challenger
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: gate 2 reopened by komy: Owner answers Q-109 to Q-114 add hold extensions (home held while support decides after the no-show wait, C24, C25) and related rules not in requirements v013; invalidated: requirements/v013 → next: business-analyst
+Latest-handoff: Second owner-approved amendment (Q-114) adding Q-109..Q-113 rules, requirements v014 frozen sha256:73d4572280e8a8012c2b45f730f973be39832dabb1de0a85402c7ad4c56902cd → next: independent-challenger
 
 ## Profile
 Profile: sensitive
@@ -75,6 +75,7 @@ Current-handoff: none
 | requirements/v013 | requirements | v013 | sha256:dfe1fc0720445ac79c088f43e23a09d73e357bcffd3bbbc3d395a4b164d03855 | invalidated |
 | design/v001 | design | v001 | sha256:e9e01e0dc15ad635dc88a0bfdc484628cd607a567dc1b95b96ebc1e04eb94592 | withdrawn |
 | design/v002 | design | v002 | sha256:b7daa27358ef1930d71d6d1d5971307785e451c27601366a680100e34f0de3cc | withdrawn |
+| requirements/v014 | requirements | v014 | sha256:73d4572280e8a8012c2b45f730f973be39832dabb1de0a85402c7ad4c56902cd | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -270,3 +271,4 @@ Coverage: requirements v013 sha256:dfe1fc0720445ac79c088f43e23a09d73e357bcffd3bb
 | 2026-12-24T16:21:57Z | designing | design-review | architecture-reviewer | design v002 frozen sha256:b7daa27358ef1930d71d6d1d5971307785e451c27601366a680100e34f0de3cc against requirements v013, DEC-001, DEC-003..DEC-009 decided |
 | 2026-12-24T16:28:31Z | design-review | design-rework | system-designer | reviews/design-001.md CHANGES_REQUESTED, F-001..F-016 |
 | 2026-12-24T18:05:13Z | design-rework | requirements-rework | business-analyst | gate 2 reopened by komy: Owner answers Q-109 to Q-114 add hold extensions (home held while support decides after the no-show wait, C24, C25) and related rules not in requirements v013; invalidated: requirements/v013 |
+| 2026-12-24T18:13:11Z | requirements-rework | requirements-review | independent-challenger | Second owner-approved amendment (Q-114) adding Q-109..Q-113 rules, requirements v014 frozen sha256:73d4572280e8a8012c2b45f730f973be39832dabb1de0a85402c7ad4c56902cd |

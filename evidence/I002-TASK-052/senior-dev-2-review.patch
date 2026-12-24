@@ -1,0 +1,1695 @@
+diff --git a/apps/planner/logs.py b/apps/planner/logs.py
+index aad6858..9204fce 100644
+--- a/apps/planner/logs.py
++++ b/apps/planner/logs.py
+@@ -4,8 +4,9 @@ No private link and no answer a farmer typed may reach a log line or an
+ error email. Three controls, all installed by the planner app's own start
+ (apps/planner/apps.py) because config/settings/base.py is not changed:
+ 
+-1. A redaction filter. Any token-shaped value (64 hexadecimal characters)
+-   and any path segment after /planner/<lang>/p/ is replaced in the
++1. A redaction filter. Any token-shaped value (64 hexadecimal characters),
++   any picture key (32 hexadecimal characters), any path segment after
++   /planner/<lang>/p/ and anything after /planner/pic/ is replaced in the
+    message of a log record. A filter on a logger does not see the records
+    its child loggers pass up (django.security.* are children), so the
+    filter is attached to the handlers that the records reach, as well as
+@@ -25,18 +26,22 @@ import re
+ 
+ TOKEN = re.compile(r"[0-9a-fA-F]{64}")
+ LINK_SEGMENT = re.compile(r"(/planner/[^/\s]*/p/)[^/\s?#'\"]*")
++PICTURE_KEY = re.compile(r"(?<![0-9a-fA-F])[0-9a-fA-F]{32}(?![0-9a-fA-F])")
++PICTURE_PATH = re.compile(r"(/planner/pic/)[^\s'\"]+")
+ ADDRESS = re.compile(
+     r"\b(?:\d{1,3}\.){3}\d{1,3}\b|\b(?:[0-9a-fA-F]{1,4}:){2,7}[0-9a-fA-F]{1,4}\b")
+ REDACTED = "[REDACTED]"
+ PLANNER_PREFIX = "/planner/"
+ AI_LOGGERS = ("anthropic", "httpx", "httpcore")
+-FILTERED_LOGGERS = ("django", "django.request", "django.security", "django.server")
++FILTERED_LOGGERS = ("django", "django.request", "django.security", "django.server", "gunicorn.error")
+ 
+ 
+ def redact(text):
+-    """The text with every token-shaped value and link segment replaced."""
+-    text = LINK_SEGMENT.sub(lambda match: match.group(1) + REDACTED, text)
+-    return TOKEN.sub(REDACTED, text)
++    """The text with every token-shaped value, picture key, link segment and
++    picture address replaced."""
++    for segment in (LINK_SEGMENT, PICTURE_PATH):
++        text = segment.sub(lambda match: match.group(1) + REDACTED, text)
++    return PICTURE_KEY.sub(REDACTED, TOKEN.sub(REDACTED, text))
+ 
+ 
+ def _planner_request(record):
+diff --git a/apps/planner/pictures.py b/apps/planner/pictures.py
+index 6cba563..1f8c157 100644
+--- a/apps/planner/pictures.py
++++ b/apps/planner/pictures.py
+@@ -6,6 +6,7 @@ platform database and hold a day, an outcome and a number.
+ """
+ import hashlib
+ import hmac
++import logging
+ 
+ from django.conf import settings
+ from django.db import transaction
+@@ -13,7 +14,9 @@ from django.db.models import F
+ 
+ from apps.core import alerts, clock, policy
+ from apps.planner import picture_money
+-from apps.planner.models import Picture, PictureCount, PictureEntry, Plan
++from apps.planner.models import Picture, PictureCount, PictureEntry, PictureLoop, Plan
++
++log = logging.getLogger(__name__)
+ 
+ NUMBERS = (1, 2, 3)
+ # The label language when none is known (a "wanted" write that was lost).
+@@ -27,7 +30,12 @@ MADE = "made"
+ OVERSIZE = "oversize"
+ ESTIMATED = "estimated"
+ CONTENT = "content"
+-NOT_REASONS = (REQUESTED, MADE, OVERSIZE, ESTIMATED)
++# NFR-002's picture measure (TASK-052, ADR-020 (6)): one for each first step 2
++# page after a Confirm press, sent with all pictures within the limit or not.
++PAGE_ALL = "page all"
++PAGE_MISS = "page miss"
++NOT_REASONS = (REQUESTED, MADE, OVERSIZE, ESTIMATED, PAGE_ALL, PAGE_MISS)
++PAGE_SECONDS = 120
+ 
+ ALERT_CONTENT = "picture_content_refusals"
+ 
+@@ -89,6 +97,64 @@ def want_missing(plan, lang=None, from_visit=True):
+             return again + _create_missing(row.pk, other, state=Picture.WANTED, from_visit=from_visit)
+ 
+ 
++def want_at_visit(plan, lang):
++    """A counted visit (TASK-052): want the plan's missing pictures once. A
++    plan with rows keeps its stored language; only a plan with none takes the
++    page's. A visit never fails because of this."""
++    try:
++        want_missing(plan, None if rows_of(plan.pk) else lang)
++    except Exception:  # noqa: BLE001 - the page is shown all the same
++        log.exception("a visit could not want the plan's missing pictures")
++
++
++def rows_of(plan_id):
++    """(number, state, id, attempt) of the plan's pictures, without their bytes."""
++    with policy.system_scope("planner: the states of a plan's pictures"):
++        return list(Picture.objects.filter(plan_id=plan_id).order_by("number")
++                    .values_list("number", "state", "pk", "attempt"))
++
++
++def waiting(plan_id):
++    """Is a picture of this plan still wanted or running?"""
++    return any(state in (Picture.WANTED, Picture.RUNNING) for _, state, _, _ in rows_of(plan_id))
++
++
++def _loop_row():
++    """The row of a picture loop that the job entry has started (its
++    generation is 1 or more), or None on a copy where none ever ran."""
++    return PictureLoop.objects.filter(id=1, generation__gt=0).first()
++
++
++def loop_alive():
++    """Has the picture loop beaten recently (its own replacement limit)? Only
++    then can a wanted picture arrive while a request waits."""
++    from apps.planner import picture_loop
++
++    row = _loop_row()
++    return row is not None and clock.now() - row.heartbeat_at < picture_loop.REPLACE_AFTER
++
++
++def count_first_showing(plan_id, all_made, seconds):
++    """NFR-002's picture measure for one first step 2 page after a Confirm
++    press: a day count only, no plan id. A "no pictures" plan is left out, and
++    so is a copy on which no picture loop has ever been started."""
++    with policy.system_scope("planner: is the plan marked no pictures"):
++        left_out = Plan.objects.filter(pk=plan_id, no_pictures=True).exists()
++    if left_out or _loop_row() is None:
++        return
++    count(PAGE_ALL if all_made and seconds <= PAGE_SECONDS else PAGE_MISS)
++
++
++def stored(key):
++    """(format, bytes) of the made picture this key names, or None."""
++    with policy.system_scope("planner: a picture is fetched by its key"):
++        found = Picture.objects.filter(key_hash=key_hash(key), state=Picture.MADE).values_list(
++            "image_format", "data").first()
++    if found is None or found[1] is None:
++        return None
++    return found[0], bytes(found[1])
++
++
+ def delete_for(plan_ids):
+     """The plans' pictures go with them (inside the transaction that deletes
+     the plan rows)."""
+@@ -138,8 +204,11 @@ def _count_text(found):
+     reasons = ", ".join(f"{found[name]} {name}" for name in sorted(found) if name not in NOT_REASONS)
+     not_made = sum(n for name, n in found.items() if name not in NOT_REASONS)
+     extra = f"; of the made, {found[OVERSIZE]} oversize" if found.get(OVERSIZE) else ""
++    all_made, missed = found.get(PAGE_ALL, 0), found.get(PAGE_MISS, 0)
++    pages = (f" Step 2 pages after Confirm: {all_made} with all pictures within {PAGE_SECONDS} seconds, "
++             f"{missed} missed." if all_made or missed else "")
+     return (f"{', '.join(made)}, {not_made} not made" + (f" ({reasons})" if reasons else "")
+-            + f"{extra}; {found.get(ESTIMATED, 0)} costs estimated.")
++            + f"{extra}; {found.get(ESTIMATED, 0)} costs estimated." + pages)
+ 
+ 
+ def count_lines(now):
+diff --git a/apps/planner/urls.py b/apps/planner/urls.py
+index 7ef3c80..7ca2c65 100644
+--- a/apps/planner/urls.py
++++ b/apps/planner/urls.py
+@@ -32,6 +32,12 @@ urlpatterns = [
+          name="planner-delete-confirm-sw"),
+     path("en/delete/confirm/", views.delete_confirmed, {"lang": "en"},
+          name="planner-delete-confirm-en"),
++    # TASK-052: "Show pictures", a fixed POST address with the token in the
++    # body (it shows the plan and counts as a visit, as "Open my plan" does),
++    # and the picture address: any text after pic/, always 200.
++    path("sw/show/", views.open_plan, {"lang": "sw"}, name="planner-show-sw"),
++    path("en/show/", views.open_plan, {"lang": "en"}, name="planner-show-en"),
++    re_path(r"^pic/(?P<key>[\s\S]*)$", views.picture, name="planner-picture"),
+     # Every other path under /planner/ (including /planner/ itself), any
+     # method, answers the same fixed page. Keep this entry last.
+     re_path(r"^.*$", views.unmatched, name="planner-unmatched"),
+diff --git a/apps/planner/views.py b/apps/planner/views.py
+index eaffa5b..8d492c7 100644
+--- a/apps/planner/views.py
++++ b/apps/planner/views.py
+@@ -32,8 +32,11 @@ plan and no request to the AI.
+ """
+ import logging
+ import os
++import re
+ import secrets
++import struct
+ import time
++import zlib
+ from decimal import Decimal
+ from fractions import Fraction
+ 
+@@ -45,11 +48,12 @@ from django.views.decorators.csrf import csrf_exempt
+ 
+ from apps.core import clock
+ from apps.planner import (
+-    check, claude_money, client, fields, house_view, limits, picture_status, plans, site_plan, step1, step2,
+-    step2_wording, tableerror, validate, wording,
++    check, claude_money, client, fields, house_view, limits, picture_request, picture_status, pictures, plans,
++    site_plan, step1, step2, step2_wording, tableerror, validate, wording,
+ )
+ from apps.planner import money_lines as lines
+ from apps.planner.fit_tables import TableSet
++from apps.planner.models import Picture
+ 
+ SW = "sw"
+ EN = "en"
+@@ -58,6 +62,12 @@ FORM_TEMPLATE = "planner/form.html"
+ PAGE_TEMPLATE = "planner/page.html"
+ PLAN_TEMPLATE = "planner/plan.html"
+ STEP2_TEMPLATE = "planner/step2.html"
++# TASK-052 (ADR-020 (5)): the Confirm request waits for its pictures until
++# this long after the press (under 110 seconds, leaving time to lay out the
++# page), reading their states this often.
++PICTURE_WAIT_SECONDS = 108
++PICTURE_READ_SECONDS = 2
++PICTURE_CACHE = "private, max-age=604800"
+ 
+ 
+ def public_on():
+@@ -769,6 +779,7 @@ def _shown(request, lang, helping):
+     if plan.state == plan.STATE_STEP2:
+         if not helping:
+             plans.count_step2(opened)  # a count a crash left unraised is raised once
++            pictures.want_at_visit(plan, lang)
+         return _step2_page(request, lang, plan, token, help_note=helping)
+     return _plan_page(request, lang, plan, token, help_note=helping)
+ 
+@@ -994,7 +1005,44 @@ def _drawing_block(lang, s2, top_lines=()):
+     }
+ 
+ 
+-def _step2_page(request, lang, plan, token, help_note=False):
++def _picture_block(lang, plan_id):
++    """The step 2 page's pictures (TASK-052, ADR-020 (5)): picture 1 when
++    made (above the drawing); below the drawing the other made pictures, the
++    fixed line in place of each failed one, and the "being made" notice while
++    any is wanted or running. A plan with no picture rows ("no pictures", a
++    late confirmer) has the fixed line once."""
++    width, height = picture_request.SIZE.split("x")
++    rows = pictures.rows_of(plan_id)
++    top, below, being_made, made = None, [], False, 0
++    for number, state, picture_id, attempt in rows:
++        if state == Picture.MADE:
++            made += 1
++            entry = {"src": f"/planner/pic/{pictures.key_for(picture_id, attempt)}/"}
++            if number == 1:
++                top = entry
++            else:
++                below.append(entry)
++        elif state == Picture.FAILED:
++            below.append({"src": None})
++        else:
++            being_made = True
++    return {
++        "top": top,
++        "below": below if rows else [{"src": None}],
++        "being_made": being_made,
++        "all_made": made == len(pictures.NUMBERS),
++        "width": width,
++        "height": height,
++        "band": wording.text("picture.band_not_your_size", lang) if top else "",
++        "illustration": wording.text("picture.illustration_only", lang),
++        "could_not": wording.text("picture.could_not_make", lang),
++        "notice": wording.text("picture.being_made", lang),
++        "button": wording.text("picture.show_button", lang),
++        "action": f"/planner/{lang}/show/",
++    }
++
++
++def _step2_page(request, lang, plan, token, help_note=False, block=None):
+     """Step 2: the full mini business plan of a confirmed plan. Every money
+     figure is laid out by the planner from step 2's stored outputs; Claude's
+     one section (what the money means) is the checked, slot-only text."""
+@@ -1058,11 +1106,46 @@ def _step2_page(request, lang, plan, token, help_note=False):
+             group["meaning"] = explain("roadmap_" + group["type"],
+                                        step2_wording.text("roadmap.standin", lang))
+     context["drawing"] = _drawing_block(lang, s2, context["top_lines"])
++    context["pictures"] = block or _picture_block(lang, plan.pk)
+     if help_note:
+         context["help_note"] = wording.text("help_note", lang)
+     return _respond(request, loader.render_to_string(STEP2_TEMPLATE, context))
+ 
+ 
++def _awaits_pictures(plan_id):
++    """Is there a picture to wait for and a loop to make it?"""
++    try:
++        return pictures.loop_alive() and pictures.waiting(plan_id)
++    except Exception:  # noqa: BLE001 - step 2 is never withheld for its pictures
++        logging.getLogger(__name__).exception("the pictures could not be read")
++        return False
++
++
++def _wait_for_pictures(plan_id, started):
++    """Re-read the picture states until all are made or failed, the loop
++    stops beating, or the time after the press is used up. No transaction or
++    row lock is held."""
++    deadline = started + PICTURE_WAIT_SECONDS
++    while _awaits_pictures(plan_id):
++        left = deadline - time.monotonic()
++        if left <= 0:
++            return
++        time.sleep(min(PICTURE_READ_SECONDS, left))
++
++
++def _settle_step2(admission, cost, shown):
++    try:
++        claude_money.settle_step2(admission, cost, shown=shown)
++    except Exception:
++        # Never release the draw unrecorded: the hold stays open so
++        # the pot keeps counting it, the set-aside is restored.
++        try:
++            claude_money.keep_draw_open(admission)
++        except Exception:  # noqa: BLE001 - the first error is the one to show
++            pass
++        raise
++
++
+ def _make_step2(request, lang, plan, token, started):
+     """Flow 4: Confirm on a step 1 plan. At most four calls at once across
+     the whole site (a fifth is turned away at once, with nothing started),
+@@ -1093,6 +1176,8 @@ def _make_step2(request, lang, plan, token, started):
+                 wording.text("message_not_planned", lang), link_to_form=True,
+             )
+         try:
++            # pictures left by an earlier attempt: this press is a counted visit
++            had_pictures = bool(pictures.rows_of(plan.pk))
+             attempt, verdict, admission = plans.begin_confirm_money(plan, lang)
+         except Exception:  # noqa: BLE001 - the money step or the plan write failed: nothing is kept
+             return _failed(request, lang)
+@@ -1107,6 +1192,8 @@ def _make_step2(request, lang, plan, token, started):
+             # another press holds the plan, or it is gone, or the money step
+             # cannot run (no rate, settings changed): this one starts nothing
+             return _busy(request, lang)
++        if had_pictures:
++            pictures.want_at_visit(plan, lang)
+         limits.count(limits.REQUESTED)
+         slots = step1.claude_outputs(outputs["base"])
+         layout = check.step2_layout(outputs["kinds"])
+@@ -1134,7 +1221,22 @@ def _make_step2(request, lang, plan, token, started):
+         shown = plans.lookup(token)
+         if shown is None or shown.state != shown.STATE_STEP2:
+             return _busy(request, lang)
+-        return _step2_page(request, lang, shown, token)
++        if _awaits_pictures(shown.pk):
++            # the text is settled before the wait, so nothing in the wait or
++            # the layout can lose it; the request keeps its slot
++            pending, admission = admission, None
++            _settle_step2(pending, cost, True)
++            _wait_for_pictures(shown.pk, started)
++            shown = plans.lookup(token)
++            if shown is None:
++                return _expired(request)
++        block = _picture_block(lang, shown.pk)
++        response = _step2_page(request, lang, shown, token, block=block)
++        try:
++            pictures.count_first_showing(shown.pk, block["all_made"], time.monotonic() - started)
++        except Exception:  # noqa: BLE001 - a count never withholds the page
++            logging.getLogger(__name__).exception("the picture measure could not be counted")
++        return response
+     finally:
+         try:
+             try:
+@@ -1145,16 +1247,7 @@ def _make_step2(request, lang, plan, token, started):
+         finally:
+             if admission is not None:
+                 cost, done = outcome or (None if asked else Decimal(0), False)
+-                try:
+-                    claude_money.settle_step2(admission, cost, shown=done)
+-                except Exception:
+-                    # Never release the draw unrecorded: the hold stays open so
+-                    # the pot keeps counting it, the set-aside is restored.
+-                    try:
+-                        claude_money.keep_draw_open(admission)
+-                    except Exception:  # noqa: BLE001 - the first error is the one to show
+-                        pass
+-                    raise
++                _settle_step2(admission, cost, done)
+ 
+ 
+ @csrf_exempt
+@@ -1181,6 +1274,7 @@ def confirm_plan(request, lang):
+         if plan is None:
+             return _expired(request)
+         plans.count_step2(counted)
++        pictures.want_at_visit(plan, lang)
+         return _step2_page(request, lang, plan, token)
+     if plan.state != plan.STATE_PRELIMINARY:
+         # writing, or a Confirm attempt running: busy, and a press clears
+@@ -1190,6 +1284,63 @@ def confirm_plan(request, lang):
+     return _make_step2(request, lang, plan, token, started)
+ 
+ 
++# ------------------------------------------------------ pictures (TASK-052)
++
++_KEY = re.compile(r"[0-9a-f]{32}")
++
++
++def _grey_png(width=3, height=2):
++    """The fixed placeholder: a plain grey PNG with no words."""
++    def chunk(kind, data):
++        return struct.pack(">I", len(data)) + kind + data + struct.pack(">I", zlib.crc32(kind + data))
++
++    rows = (b"\x00" + b"\xd0" * width) * height
++    return (b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", width, height, 8, 0, 0, 0, 0))
++            + chunk(b"IDAT", zlib.compress(rows)) + chunk(b"IEND", b""))
++
++
++PLACEHOLDER = _grey_png()
++
++
++class _PictureResponse(_PlannerResponse):
++    """A picture keeps its own caching header: the platform's "no-store" on
++    every page (apps/core/middleware.py) is dropped for it, as the cookie
++    headers are."""
++
++    def __setitem__(self, header, value):
++        if header.lower() in ("cache-control", "pragma") and self.has_header("Cache-Control"):
++            return
++        super().__setitem__(header, value)
++
++
++def _image(request, content, kind, cache):
++    request.session = _FrozenSession(request.session)
++    response = _PictureResponse(content, content_type=f"image/{kind}")
++    response["X-Content-Type-Options"] = "nosniff"
++    response["Cache-Control"] = cache
++    return response
++
++
++@csrf_exempt
++def picture(request, key):
++    """GET /planner/pic/<picture-key>/ (ADR-005): the stored picture, or the
++    fixed placeholder for any other text, always 200. It sets no cookie, moves
++    no visit, starts no request and takes no call slot. Nothing here logs the
++    key."""
++    if not public_on():
++        return _not_available(request)
++    try:
++        key = key.removesuffix("/")
++        found = pictures.stored(key) if _KEY.fullmatch(key) else None
++        if found is not None:
++            return _image(request, found[1], found[0], PICTURE_CACHE)
++    except Exception:  # noqa: BLE001 - a failure here answers the placeholder, 200
++        logging.getLogger("django.request").error(
++            "Error on a planner address", exc_info=True, extra={"request": request})
++    # not kept: a failure must not hide a picture for days
++    return _image(request, PLACEHOLDER, "png", "private, no-store")
++
++
+ # ------------------------------------------------------ delete now (TASK-030)
+ 
+ DELETE_TEMPLATE = "planner/delete.html"
+diff --git a/docs/evidence/TASK-052-evidence.md b/docs/evidence/TASK-052-evidence.md
+new file mode 100644
+index 0000000..69d1afe
+--- /dev/null
++++ b/docs/evidence/TASK-052-evidence.md
+@@ -0,0 +1,89 @@
++# TASK-052 evidence (I-002 SLICE-012): the farmer sees his pictures on step 2
++
++Base 01ad49d. Made-up data only, the picture and AI stand-ins only: no key, no outbound request.
++These are the implementer's own runs, not independent test evidence. CI has not run.
++
++## Full suite
++
++`python -m pytest --create-db` locally, one process, on the final code and tests (pass 2): 6616 passed, 6 skipped,
++0 failed, 0 errors in 2985 s (49:45). CI at the base: 6561 passed, 7 skipped. One skip fewer is expected here and
++all 6 skips are opt-in timed or gunicorn runs and the missing `logrotate` program. The one warning is the
++`SystemExit` that `tests/test_planner_task051_loop.py` raises on purpose in a thread. Run time before: about 50
++minutes (TASK-051's run at the base content); after: 49:45.
++
++Pass 1 was blocked (S1): `tests/test_log_limits_deploy.py` line 73 pins the sha256 of `apps/planner/logs.py`,
++which the picture-key redaction changes. komy allowed changing that line only (2026-12-24, see the table below).
++
++## Confirm wait timings (real loop, timed stand-ins)
++
++| Claude stand-in | Picture stand-in | Confirm page after | Pictures on it |
++| --- | --- | --- | --- |
++| 45 s | 35 s | 45.2 s | 3 |
++| 0 s | 35 s | 40.3 s | 3 |
++| 45 s | 150 s | 108.0 s | none; "being made" and "Show pictures"; counted as a miss |
++
++Tests: `tests/test_planner_task052_wait.py`.
++
++## Screenshots, placement, outside requests
++
++`docs/evidence/TASK-052/run_browser.py` (Chromium; output in `browser_result.txt`; 0 failed checks, 162
++requests, 0 outside the platform). Fixtures: 0 to 3 pictures made, plus picture 1 missing with another
++made, in English and Swahili, and step 1. Screenshots in `TASK-052/screenshots/`: `<made>-<lang>-360.jpg`,
++`-wide.jpg`, and `print-<lang>-07.jpg`, `-08.jpg` (A4, background graphics off; the band still prints dark).
++
++| Width | Content width | Picture 1 | Pictures 2 and 3 |
++| --- | --- | --- | --- |
++| 360 px | 328 px | 328 x 219 | 279 px wide, one under the other |
++| wide (1280 px) | 544 px | 544 x 363 | 264 px wide, side by side |
++
++## Weights
++
++- Step 2 page without its pictures: 38,713 bytes (en), 40,160 bytes (sw).
++- Each picture served: 1,337 bytes (the stand-in's made-up picture). Real pictures are not measured here:
++  a picture over 300 KB is stored, shown and counted "oversize" up to 2 MB (TASK-051).
++- Every `<img` carries width 1536 and height 1024 (the requested size).
++
++## Logs (AC6)
++
++- In process (CI): `tests/test_planner_task052_address.py`, switch on and off, forced error.
++- gunicorn: `TASK-052/gunicorn_log_run.py`; result `gunicorn_log_result.txt`, everything captured in
++  `gunicorn_log_captured.txt` (log level debug): 12 keys, markers and tokens searched, 0 found. The redaction
++  filter is now also on `gunicorn.error`, which at debug level writes each request's path.
++- AC4's 100,000 made-up keys are looked up by hash in batches (0 found); 500 of them are also fetched through
++  the address (placeholder each time).
++
++## Changed existing test lines
++
++| File, line at base | Change | Property | Now covered by | Allowance |
++| --- | --- | --- | --- | --- |
++| `tests/test_planner_task029.py` 286 (one line becomes two) | "no `<img`" becomes: every `<img` loads only from `/planner/pic/`; no `<script`, `<link`, `<iframe`, `@import`, `@font-face` or outside address | the page loads nothing from outside | the two lines; AC5 browser run | packet "Planner tests at the base", TASK-052 |
++| `tests/test_planner_task030.py` 244 (one line changed, one added after line 245) | `<img` leaves the step 2 ban (step 1 unchanged); the added line requires every step 2 `<img` to load from `/planner/pic/` | same | same | same |
++| `tests/test_log_limits_deploy.py` 73 (one line changed) | the pinned sha256 of `apps/planner/logs.py` goes from `9ae9148ef1f2fd02facc1f495256d78e3de39eecc5dde6ff635c7d4746ac75c3` to `608e8323b960a360a5ec14bbdef4b3c8704f4762fa5517fd2a16bce25929a553` | that file is byte for byte the reviewed one | the same test | komy, 2026-12-24, asked as S1: line 73 only, recomputed if `logs.py` changes in review |
++| `tests/test_planner_task034_band.py` 35 to 58 | two tests become one: the band line is on a step 2 page only when picture 1 is made, in the page's language; on no step 1 page | the band shows exactly where ADR-020 (5) places it | that test; `test_planner_task052_page.py` | same |
++
++Lines 1 to 33 of the band test are byte-identical (its `ROOT` and `Path` are now unused). At 01ad49d the
++`for` statement that is task030's marker assertion starts at line 244 and its `assert` is line 245, unchanged.
++
++## Choices and limits
++
++- **Limit, NFR-002 count (accepted by the lead, 2026-12-24):** the count is taken only on a copy on which the
++  picture loop has been started at least once; a copy whose loop never started counts nothing. Without this, kept
++  tests that compare all picture counts after a Confirm (`tests/test_planner_task051_money.py`, the `counted() ==`
++  lines 265, 386, 408, 503, 544) fail on the new count. A deployed copy starts the loop from its worker, and a
++  later stopped worker still counts misses.
++- A Confirm waits only while the loop has beaten within its 2-minute replacement limit; it stops at 108 seconds
++  after the press, leaving 2 seconds to lay out the page (limit 110).
++- A plan with no picture rows ("no pictures", late confirmer, a lost "wanted" write) shows the fixed line once;
++  each failed picture row shows its own line.
++- A picture wanted again at a visit shows "being made" until it is made or fails, also when the loop will
++  refuse it seconds later (gate closed, over budget); the next view shows the fixed line (lead's ruling 2).
++- A Confirm after an earlier failed step 2 attempt wants that attempt's failed pictures again, once.
++- The platform sets "no-store" on every response (`apps/core/middleware.py`, unchanged). The picture response
++  alone keeps its own `private, max-age=604800`. The placeholder is `private, no-store`, so a passing error
++  never hides a picture for days.
++- Print: picture 1 starts a page and the drawing's heading and notes follow on it; the first figure does not
++  fit under them and starts the next page, so the foot of picture 1's page is blank (lead's ruling 3).
++- Not run: Caddy (not installed here), so its own error output is not checked; the hosted front-door search is
++  TASK-054 AC2.
++- Carry-forwards, no change: a late Confirm under a closed gate appears in no late count on komy's page; a late
++  billed answer after the 150-second limit; the restore reconcile re-creates set-asides with no room check.
+diff --git a/docs/evidence/TASK-052/browser.js b/docs/evidence/TASK-052/browser.js
+new file mode 100644
+index 0000000..44aab92
+--- /dev/null
++++ b/docs/evidence/TASK-052/browser.js
+@@ -0,0 +1,111 @@
++// TASK-052 browser checks (run by run_browser.py; not a pytest test). Chromium through Playwright.
++// Usage: node browser.js baseURL list.json shotsDir pdfDir
++const { chromium } = require('playwright');
++const fs = require('fs'), path = require('path');
++const [, , base, listFile, shots, pdfDir] = process.argv;
++const items = JSON.parse(fs.readFileSync(listFile, 'utf8'));
++let failures = 0, outside = [], requested = 0;
++const check = (ok, what) => { if (!ok) { failures++; console.log('FAIL ' + what); } };
++
++async function load(page) {          // scroll everything into view so lazy pictures load, then wait for all
++  for (const img of await page.$$('img')) await img.scrollIntoViewIfNeeded();
++  await page.waitForFunction(() => [...document.images].every((i) => i.complete && i.naturalWidth > 0), null,
++    { timeout: 10000 });
++  await page.evaluate(() => window.scrollTo(0, 0));
++}
++
++async function measure(page) {
++  return page.evaluate(() => {
++    const box = (e) => e && e.getBoundingClientRect();
++    const main = document.querySelector('main'), cs = getComputedStyle(main);
++    const content = box(main).width - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
++    const top = document.querySelector('figure.pic.first'), drawing = document.querySelector('section.drawing');
++    const band = top && top.querySelector('.band'), h2 = document.querySelector('h2');
++    return {
++      content, scroll: document.documentElement.scrollWidth,
++      top: top && box(top.querySelector('img')).width,
++      topHeight: top && box(top.querySelector('img')).height,
++      gap: top && drawing && box(drawing).top - box(top).bottom,
++      next: !!(top && top.nextElementSibling === drawing),
++      topBeforeDrawing: document.querySelectorAll('section.drawing img').length === 0,
++      below: [...document.querySelectorAll('.pics img')].map((i) => ({ w: box(i).width, y: box(i).top,
++        lazy: i.loading, after: box(i).top >= box(drawing).bottom })),
++      band: band && { size: parseFloat(getComputedStyle(band).fontSize), h2: parseFloat(getComputedStyle(h2).fontSize),
++        weight: getComputedStyle(band).fontWeight, colour: getComputedStyle(band).color,
++        back: getComputedStyle(band).backgroundColor },
++      sources: [...document.images].map((i) => new URL(i.src).pathname),
++    };
++  });
++}
++
++(async () => {
++  const browser = await chromium.launch();
++  for (const item of items) {
++    for (const [width, label] of [[360, '360'], [1280, 'wide']]) {
++      const context = await browser.newContext({ viewport: { width, height: 800 } });
++      const page = await context.newPage();
++      page.on('request', (r) => { requested++; if (!r.url().startsWith(base + '/')) outside.push(r.url()); });
++      const where = `${item.name} ${label}`;
++      await page.goto(`${base}/planner/${item.lang}/`);                              // the form
++      await page.goto(`${base}/planner/${item.lang}/p/${item.token}/`);              // the link page
++      await Promise.all([page.waitForNavigation(),
++        page.click(`form[action="/planner/${item.lang}/help/"] button`)]);          // no visit, no change
++      await load(page);
++      if (!item.states) {
++        check(await page.$$eval('img', (l) => l.length) === 0, `${where}: step 1 has a picture`);
++        check(await page.$('.band') === null, `${where}: step 1 has the band`);
++        await context.close();
++        continue;
++      }
++      const made = item.states.filter((s) => s === 'made').length;
++      const m = await measure(page);
++      check(m.sources.length === made, `${where}: ${m.sources.length} pictures, ${made} made`);
++      check(m.sources.every((s) => s.startsWith('/planner/pic/')), `${where}: a picture from elsewhere`);
++      check(m.scroll <= width, `${where}: horizontal scroll ${m.scroll}`);
++      check(m.topBeforeDrawing, `${where}: a picture inside the drawing`);
++      if (item.states[0] === 'made') {
++        check(Math.abs(m.top - m.content) < 1, `${where}: picture 1 ${m.top} of content ${m.content}`);
++        check(m.next && m.gap >= 0 && m.gap < 40, `${where}: not directly above the drawing (${m.gap})`);
++        check(m.band.size >= m.band.h2 && m.band.weight === '700' && m.band.colour === 'rgb(255, 255, 255)'
++          && m.band.back === 'rgb(27, 27, 27)', `${where}: band ${JSON.stringify(m.band)}`);
++        check(m.below.every((b) => b.w < m.top), `${where}: a lower picture is not smaller`);
++      } else check(m.top === null, `${where}: something above the drawing`);
++      check(m.below.every((b) => b.lazy === 'lazy' && b.after), `${where}: lower pictures ${JSON.stringify(m.below)}`);
++      if (m.below.length === 2) check(width === 360 ? m.below[0].y < m.below[1].y : m.below[0].y === m.below[1].y,
++        `${where}: lower pictures side by side only when wide`);
++      console.log(`${where}: content ${Math.round(m.content)} px, picture 1 ${m.top ? Math.round(m.top) + 'x' +
++        Math.round(m.topHeight) : 'none'}, below ${m.below.map((b) => Math.round(b.w))}`);
++      // screenshots: from picture 1 (or the drawing) to the materials heading
++      const clip = await page.evaluate(() => {
++        const start = document.querySelector('figure.pic.first') || document.querySelector('section.drawing');
++        const end = document.querySelector('section.drawing ~ h2');
++        const y = start.getBoundingClientRect().top + window.scrollY - 8;
++        return { x: 0, y, width: window.innerWidth,
++          height: end.getBoundingClientRect().bottom + window.scrollY - y };
++      });
++      if (['3', '0', 'picture1-missing', '1'].includes(item.name.replace(/-(en|sw)$/, '')))
++        await page.screenshot({ path: path.join(shots, `${item.name}-${label}.jpg`), type: 'jpeg', quality: 45,
++          fullPage: true, clip });
++      for (const source of m.sources) await page.goto(base + source);              // each picture on its own
++      if (width === 1280) {                                                        // the printable form
++        await page.goto(`${base}/planner/${item.lang}/p/${item.token}/`);
++        await Promise.all([page.waitForNavigation(), page.click(`form[action="/planner/${item.lang}/help/"] button`)]);
++        await page.setViewportSize({ width: 718, height: 1000 });                  // A4 less 1 cm margins
++        await page.emulateMedia({ media: 'print' });
++        await load(page);
++        const p = await measure(page);
++        if (item.states[0] === 'made') {
++          check(Math.abs(p.top - p.content) < 1, `${where} print: picture 1 ${p.top} of content ${p.content}`);
++          check(p.next, `${where} print: something between picture 1 and the drawing`);
++        }
++        await page.pdf({ path: path.join(pdfDir, `${item.name}.pdf`), format: 'A4', printBackground: false,
++          margin: { top: '1cm', bottom: '1cm', left: '1cm', right: '1cm' } });
++      }
++      await context.close();
++    }
++  }
++  await browser.close();
++  console.log(`requests: ${requested}, outside the platform: ${outside.length} ${outside.slice(0, 5).join(' ')}`);
++  console.log(`failed checks: ${failures}`);
++  process.exit(failures || outside.length ? 1 : 0);
++})().catch((e) => { console.log(e.stack); process.exit(2); });
+diff --git a/docs/evidence/TASK-052/gunicorn_app.py b/docs/evidence/TASK-052/gunicorn_app.py
+new file mode 100644
+index 0000000..852f804
+--- /dev/null
++++ b/docs/evidence/TASK-052/gunicorn_app.py
+@@ -0,0 +1,19 @@
++"""The platform's WSGI application with one local fault for the log run: while the file named by
++TASK052_FAULT exists, looking a picture up raises an error that repeats made-up secrets."""
++import os
++from pathlib import Path
++
++from config.wsgi import application  # noqa: F401
++from apps.planner import pictures
++
++_real = pictures.stored
++
++
++def stored(key):
++    fault = Path(os.environ["TASK052_FAULT"])
++    if fault.exists():
++        raise RuntimeError(f"made-up failure repeating {key} {fault.read_text()}")
++    return _real(key)
++
++
++pictures.stored = stored
+diff --git a/docs/evidence/TASK-052/gunicorn_log_run.py b/docs/evidence/TASK-052/gunicorn_log_run.py
+new file mode 100644
+index 0000000..f8b4277
+--- /dev/null
++++ b/docs/evidence/TASK-052/gunicorn_log_run.py
+@@ -0,0 +1,70 @@
++"""TASK-052 AC6 (VER-201, gunicorn part): open, mistype and delete made-up picture addresses, force an error on
++them, with the switch on and off, and search everything gunicorn and Django wrote for the keys, the token and
++made-up markers. Writes gunicorn_log_result.txt. Run from the repository root:
++
++    NAKURU_ENV_FILE=... python docs/evidence/TASK-052/gunicorn_log_run.py"""
++import os
++import secrets
++import socket
++import tempfile
++import time
++from pathlib import Path
++from urllib.parse import urlsplit
++
++import run_common as run
++
++work = Path(tempfile.mkdtemp())
++os.environ["TASK052_FAULT"] = str(work / "fault")
++run.setup()
++
++from apps.planner import picture_loop  # noqa: E402
++
++lines, written, secrets_used = [], b"", []
++for switch in ("on", "off"):
++    os.environ["NAKURU_PLANNER_PUBLIC"] = "on"
++    server, base = run.serve(work / "on.log", "gunicorn_app:application")
++    picture_loop.ensure()
++    time.sleep(1)
++    token = run.make_plan(base, "en")
++    page = run.fetch(base, "/planner/en/confirm/", {"form_token": token})[2].decode()
++    addresses = run.pictures_in(page)
++    assert len(addresses) == 3, "the pictures were not made"
++    picture_loop.stop()
++    if switch == "off":
++        server.terminate()
++        server.wait(10)
++        written += (work / "on.log").read_bytes()
++        os.environ["NAKURU_PLANNER_PUBLIC"] = "off"
++        server, base = run.serve(work / "off.log", "gunicorn_app:application")
++    keys = [a.split("/")[3] for a in addresses]
++    markers = ["MADEUPMARK" + secrets.token_hex(16), secrets.token_hex(16)]
++    secrets_used += keys + markers + [token]
++    statuses = [run.fetch(base, path)[0] for path in addresses + [
++        f"/planner/pic/{markers[0]}/", f"/planner/pic/{markers[1]}/", f"/planner/pic/{keys[0]}x/{markers[0]}",
++        f"/planner/pics/{keys[1]}/{markers[0]}"]]
++    (work / "fault").write_text(f"{markers[0]} {token}")
++    statuses += [run.fetch(base, addresses[0])[0], run.fetch(base, f"/planner/pic/{markers[1]}/")[0]]
++    (work / "fault").unlink()
++    # a request line gunicorn itself refuses (too long), and one with a bad version
++    host, port = urlsplit(base).hostname, urlsplit(base).port
++    for line in (f"GET /planner/pic/{keys[2]}/{markers[0]}{'a' * 9000} HTTP/1.1",
++                 f"GET /planner/pic/{keys[2]}/{markers[0]} HTTQ/9"):
++        with socket.create_connection((host, port), timeout=10) as raw:
++            raw.sendall(f"{line}\r\nHost: localhost\r\n\r\n".encode())
++            lines.append(f"switch {switch}: refused request line answered {raw.recv(20)!r}")
++    run.fetch(base, "/planner/en/delete/confirm/", {"form_token": token})
++    statuses += [run.fetch(base, a)[0] for a in addresses]
++    lines.append(f"switch {switch}: {len(statuses)} picture requests, statuses {sorted(set(statuses))}")
++    time.sleep(1)
++    server.terminate()
++    server.wait(10)
++    written += (work / ("on.log" if switch == "on" else "off.log")).read_bytes()
++
++found = [s for s in secrets_used if s.encode() in written]
++lines.append(f"captured gunicorn and Django output: {len(written)} bytes, {len(written.splitlines())} lines")
++lines.append(f"forced-error records in it: {written.count(b'error class RuntimeError')}")
++lines.append(f"searched {len(secrets_used)} keys, markers and tokens: {len(found)} found")
++(run.HERE / "gunicorn_log_result.txt").write_text("\n".join(lines) + "\n")
++(run.HERE / "gunicorn_log_captured.txt").write_bytes(written.replace(str(run.ROOT).encode(), b"<repo>"))
++print("\n".join(lines))
++raise SystemExit(1 if found else 0)
+diff --git a/docs/evidence/TASK-052/run_browser.py b/docs/evidence/TASK-052/run_browser.py
+new file mode 100644
+index 0000000..e61b796
+--- /dev/null
++++ b/docs/evidence/TASK-052/run_browser.py
+@@ -0,0 +1,72 @@
++"""TASK-052 AC2, AC5 (VER-035, VER-036 browser part), AC6 weights: every planner page of made-up confirmed
++plans with 0 to 3 pictures, both languages, in Chromium: no request outside the platform, every picture from
++/planner/pic/, placement at 360 px, wide and print, screenshots and weights. Writes screenshots/ and
++browser_result.txt; exits 1 on a failed check. Run from the repository root:
++
++    NAKURU_ENV_FILE=... NODE_PATH=/opt/node22/lib/node_modules python docs/evidence/TASK-052/run_browser.py"""
++import json
++import subprocess
++import tempfile
++from pathlib import Path
++
++import run_common as run
++
++work = Path(tempfile.mkdtemp())
++run.setup()
++
++from apps.core import policy  # noqa: E402
++from apps.planner import picture_loop, plans  # noqa: E402
++from apps.planner.models import Picture, Plan  # noqa: E402
++
++server, base = run.serve(work / "server.log")
++FIXTURES = {"3": ("made", "made", "made"), "2": ("made", "made", "failed"), "1": ("made", "wanted", "running"),
++            "0": ("failed", "failed", "failed"), "picture1-missing": ("wanted", "made", "failed")}
++listing = []
++try:
++    picture_loop.ensure()
++    for lang in ("en", "sw"):
++        for name, states in FIXTURES.items():
++            token = run.make_plan(base, lang)
++            picture_loop.ensure()
++            page = run.fetch(base, f"/planner/{lang}/confirm/", {"form_token": token})[2].decode()
++            assert len(run.pictures_in(page)) == 3, "the pictures were not made"
++            listing.append({"name": f"{name}-{lang}", "lang": lang, "token": token, "states": states})
++    picture_loop.stop()
++    with policy.system_scope("planner evidence: made-up picture states"):
++        for item in listing:
++            plan = Plan.objects.get(token_hash=plans.token_hash(item["token"]))
++            for number, state in enumerate(item["states"], start=1):
++                Picture.objects.filter(plan_id=plan.pk, number=number).exclude(state=state).update(state=state)
++    step1 = [{"name": f"step1-{lang}", "lang": lang, "token": run.make_plan(base, lang), "states": None}
++             for lang in ("en", "sw")]
++    (work / "list.json").write_text(json.dumps(listing + step1))
++    (run.HERE / "screenshots").mkdir(exist_ok=True)
++    node = subprocess.run(["node", str(run.HERE / "browser.js"), base, str(work / "list.json"),
++                           str(run.HERE / "screenshots"), str(work)], capture_output=True, text=True, timeout=900)
++    print(node.stdout, node.stderr[-3000:])
++    result = node.stdout
++    weights = []
++    for item in listing[:1] + listing[5:6]:
++        page = run.fetch(base, f"/planner/{item['lang']}/help/", {"form_token": item["token"]})[2]
++        sizes = [len(run.fetch(base, a)[2]) for a in run.pictures_in(page.decode())]
++        weights.append(f"weights {item['name']}: step 2 page {len(page)} bytes without its pictures; "
++                       f"pictures {sizes} bytes")
++    # the printed page that carries picture 1, and the band's colour on it (background graphics off)
++    for lang in ("en", "sw"):
++        pdf = work / f"3-{lang}.pdf"
++        pages = subprocess.run(["pdftotext", "-layout", str(pdf), "-"], capture_output=True, text=True).stdout.split("\f")
++        from apps.planner import wording
++        start = wording.text("picture.band_not_your_size", lang)[:20]
++        number = next(i for i, text in enumerate(pages, start=1) if start in text)
++        out = run.HERE / "screenshots" / f"print-{lang}"
++        subprocess.run(["pdftoppm", "-r", "60", "-jpeg", "-f", str(number), "-l", str(number + 1), str(pdf), str(out)],
++                       check=True)
++        first = pages[number - 1].strip().splitlines()[0].strip()
++        weights.append(f"print {lang}: {len(pages) - 1} pages; picture 1's page is {number}, its first text: {first!r}")
++    (run.HERE / "browser_result.txt").write_text(result + "\n".join(weights) + "\n")
++    print("\n".join(weights))
++finally:
++    picture_loop.stop()
++    server.terminate()
++    server.wait(10)
++raise SystemExit(node.returncode)
+diff --git a/docs/evidence/TASK-052/run_common.py b/docs/evidence/TASK-052/run_common.py
+new file mode 100644
+index 0000000..30afaad
+--- /dev/null
++++ b/docs/evidence/TASK-052/run_common.py
+@@ -0,0 +1,96 @@
++"""Shared set-up of the two local TASK-052 runs (not pytest tests; CI has no Chromium): databases of their own,
++a gunicorn server with the planner switched on, and made-up plans made through the public addresses. Made-up
++data only (CON-004); the picture and AI stand-ins; no key and no outbound connection.
++
++Run from the repository root with NAKURU_ENV_FILE naming a local env file with synthetic credentials."""
++import os
++import re
++import socket
++import subprocess
++import sys
++import time
++import urllib.parse
++import urllib.request
++from decimal import Decimal
++from pathlib import Path
++
++ROOT = Path.cwd()
++HERE = Path(__file__).resolve().parent
++sys.path.insert(0, str(ROOT))
++os.environ["DJANGO_SETTINGS_MODULE"] = "config.settings.test"
++os.environ["NAKURU_DB_NAME"] = "nakuru_t052_run"
++os.environ["NAKURU_DB_PLANNER_NAME"] = "nakuru_t052_run_planner"
++os.environ["NAKURU_PLANNER_PUBLIC"] = "on"
++
++from config import envfile  # noqa: E402
++
++envfile.load()
++
++
++def _databases():
++    import psycopg
++
++    admin = psycopg.connect(
++        host=os.environ.get("NAKURU_DB_HOST", "localhost"), port=os.environ.get("NAKURU_DB_PORT", "5432"),
++        dbname="postgres", user=os.environ["NAKURU_DB_OWNER_USER"], password=os.environ["NAKURU_DB_OWNER_PASSWORD"],
++        autocommit=True)
++    for name in (os.environ["NAKURU_DB_NAME"], os.environ["NAKURU_DB_PLANNER_NAME"]):
++        admin.execute(f'DROP DATABASE IF EXISTS "{name}" WITH (FORCE)')
++        admin.execute(f'CREATE DATABASE "{name}"')
++    admin.close()
++
++
++def setup():
++    _databases()
++    import django
++
++    django.setup()
++    from django.core.management import call_command
++
++    from apps.core import clock
++    from apps.planner.models import ClaudeRate
++
++    call_command("migrate", database="default", verbosity=0)
++    call_command("migrate", database="planner", verbosity=0)
++    ClaudeRate.objects.create(kes_per_usd=Decimal("100"), set_at=clock.now())
++
++
++def serve(log_path, app="config.wsgi:application"):
++    with socket.socket() as found:
++        found.bind(("127.0.0.1", 0))
++        port = found.getsockname()[1]
++    env = {**os.environ, "PYTHONPATH": f"{ROOT}{os.pathsep}{HERE}"}
++    log = open(log_path, "wb")
++    server = subprocess.Popen(
++        [sys.executable, "-m", "gunicorn", app, "--bind", f"127.0.0.1:{port}", "--threads", "4",
++         "--timeout", "120", "--log-level", "debug"], cwd=ROOT, env=env, stdout=log, stderr=subprocess.STDOUT)
++    base = f"http://localhost:{port}"
++    for _ in range(100):
++        try:
++            urllib.request.urlopen(base + "/planner/en/", timeout=2)
++            return server, base
++        except OSError:
++            time.sleep(0.2)
++    raise SystemExit("gunicorn did not start")
++
++
++def fetch(base, path, data=None, headers=None):
++    """(status, headers, body)."""
++    body = urllib.parse.urlencode(data).encode() if data is not None else None
++    request = urllib.request.Request(base + path, data=body, headers=headers or {})
++    with urllib.request.urlopen(request, timeout=130) as answer:
++        return answer.status, dict(answer.headers), answer.read()
++
++
++def make_plan(base, lang):
++    """A made-up plan through the form and submit addresses: its token."""
++    from tests.planner_plan_fixtures import BASE
++
++    page = fetch(base, f"/planner/{lang}/")[2].decode()
++    token = re.search(r'name="form_token" value="([0-9a-f]{64})"', page).group(1)
++    fetch(base, f"/planner/{lang}/submit/", {**BASE, "form_token": token})
++    return token
++
++
++def pictures_in(page):
++    return re.findall(r'<img src="(/planner/pic/[0-9a-f]{32}/)"', page)
+diff --git a/templates/planner/step2.html b/templates/planner/step2.html
+index 3be77d1..df691f1 100644
+--- a/templates/planner/step2.html
++++ b/templates/planner/step2.html
+@@ -34,6 +34,14 @@ h4{margin:0.6rem 0 0.1rem;font-size:0.95rem}
+ .drawing .figs{margin:0 -1rem}
+ .drawing svg{display:block;width:100%;height:auto;margin:0 auto}
+ .drawing h3{margin:0.8rem 1rem 0.2rem}
++figure.pic{margin:0.8rem 0}
++figure.pic img{display:block;width:100%;height:auto}
++.pic .band{margin:0;padding:0.5rem;background:#1b1b1b;color:#fff;font-weight:bold;font-size:1.15rem;-webkit-print-color-adjust:exact;print-color-adjust:exact}
++.pic figcaption{font-size:0.9rem}
++.pics figure.pic{width:85%;margin-left:auto;margin-right:auto}
++@media (min-width:34rem){.pics{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;column-gap:1rem}
++.pics figure.pic{width:calc(50% - 0.5rem);margin-left:0;margin-right:0}
++.pics p{width:calc(50% - 0.5rem)}}
+ :root{color-scheme:light;--bg:#f4f6f2;--surface:#fff;--brand:#2e7d4f;--soft:#e3f1e8;--line:#cfd8cf;--ink:#18211b;--muted:#5c6860;--warn:#9a5b0b;--warn-soft:#fbefdc;--bad:#a8322a;--bad-soft:#fbe6e3}
+ body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+ main{background:var(--surface);padding:0 1rem 2rem;box-shadow:0 1px 2px rgba(20,40,25,.06),0 2px 8px rgba(20,40,25,.05);border-radius:0 0 14px 14px}
+@@ -54,6 +62,9 @@ h2{border-bottom:none}
+ .top{border-color:#000;border-radius:0}
+ .flag,p.note,.reason{border-color:#000;border-radius:0}
+ .drawing{break-before:page;break-after:page;break-inside:avoid}
++.pic{break-inside:avoid}
++.pic.first{break-before:page;margin:0}
++.pic.first+.drawing{break-before:auto;break-inside:auto}
+ .drawing .print-top{position:static;width:auto;height:auto;overflow:visible}
+ .drawing .figs{display:grid;grid-template-columns:1fr;row-gap:0.5cm;align-items:start;margin:0}
+ .drawing .figs>div{min-width:0;break-inside:avoid}
+@@ -139,7 +150,8 @@ h2{border-bottom:none}
+ <p>{{ group.meaning }}</p>
+ <ul class="steps">{% for step in group.steps %}<li>{{ step.number }}. {{ step.text }}</li>{% endfor %}</ul>
+ {% endfor %}{% endif %}
+-{% if drawing %}<section class="drawing">
++{% if pictures.top %}<figure class="pic first"><p class="band">{{ pictures.band }}</p><img src="{{ pictures.top.src }}" width="{{ pictures.width }}" height="{{ pictures.height }}" alt=""><figcaption>{{ pictures.illustration }}</figcaption></figure>
++{% endif %}{% if drawing %}<section class="drawing">
+ {% if drawing.top_lines %}<div class="top print-top" aria-hidden="true">{% for line in drawing.top_lines %}<p>{{ line }}</p>
+ {% endfor %}</div>
+ {% endif %}<h2>{{ drawing.heading }}</h2>
+@@ -153,7 +165,10 @@ h2{border-bottom:none}
+ {% if view.svg %}{{ view.svg }}{% else %}<p>{{ view.no_figure }}</p>{% endif %}</div>
+ {% endfor %}</div>
+ </section>{% endif %}
+-<h2>{{ materials_heading }}</h2>
++{% if pictures.below %}<div class="pics">{% for item in pictures.below %}{% if item.src %}<figure class="pic"><img src="{{ item.src }}" width="{{ pictures.width }}" height="{{ pictures.height }}" alt="" loading="lazy"><figcaption>{{ pictures.illustration }}</figcaption></figure>{% else %}<p class="reason">{{ pictures.could_not }}</p>{% endif %}{% endfor %}</div>
++{% endif %}{% if pictures.being_made %}<p class="note">{{ pictures.notice }}</p>
++<form class="screen" method="post" action="{{ pictures.action }}"><input type="hidden" name="form_token" value="{{ token }}"><button type="submit">{{ pictures.button }}</button></form>
++{% endif %}<h2>{{ materials_heading }}</h2>
+ <p class="note">{{ materials_label }}</p>
+ {% for group in materials %}<h3>{{ group.title }}</h3>
+ <ul>{% for item in group.items %}<li>{{ item.label }}: {% if item.no_figure %}{{ item.no_figure_text }}{% else %}{{ item.quantity }}{% endif %}</li>{% endfor %}</ul>
+diff --git a/tests/test_log_limits_deploy.py b/tests/test_log_limits_deploy.py
+index 184bd24..7852b2f 100644
+--- a/tests/test_log_limits_deploy.py
++++ b/tests/test_log_limits_deploy.py
+@@ -70,7 +70,7 @@ def test_the_web_command_line_is_the_one_from_the_base_commit():
+ BASE_SHA256 = {
+     "deploy/server/Caddyfile": "4d0e359a8601bbb719db6eaeca192f15275540e0a8f8c01f5e61a0814fb9d60d",
+     "Dockerfile": "4922b33e0bd0d79efcb380764012e78866034663c7607ea496029b9bd56965f7",
+-    "apps/planner/logs.py": "9ae9148ef1f2fd02facc1f495256d78e3de39eecc5dde6ff635c7d4746ac75c3",
++    "apps/planner/logs.py": "608e8323b960a360a5ec14bbdef4b3c8704f4762fa5517fd2a16bce25929a553",
+ }
+ BASE_LOGGING = {
+     "version": 1,
+diff --git a/tests/test_planner_task029.py b/tests/test_planner_task029.py
+index 8b869ef..ab37d71 100644
+--- a/tests/test_planner_task029.py
++++ b/tests/test_planner_task029.py
+@@ -283,7 +283,8 @@ def test_the_drawing_is_at_most_300_kb_the_page_without_it_at_most_100_kb_and_no
+         assert "<image" not in svg and "@import" not in svg and "@font-face" not in svg and "<script" not in svg
+         assert not re.search(r"(href|src)\s*=", svg) and "font-family" not in svg
+         assert re.findall(r"https?://[^\"' <>]+", svg) == ["http://www.w3.org/2000/svg"]
+-    assert "<script" not in page and not re.search(r"<link\b|<img\b|@import|@font-face", page)
++    assert all(a.startswith("/planner/pic/") for a in re.findall(r'<img\b[^>]*?\bsrc="([^"]*)"', page)) and len(re.findall(r"<img\b", page)) == len(re.findall(r'<img\b[^>]*?\bsrc="', page))
++    assert not re.search(r"<script|<link\b|<iframe|@import|@font-face|(?:src|href|action)=[\"'](?:[a-z]+:)?//", page)
+ 
+ 
+ # ---------------------------------------------------------------- AC1: no structural detail, no Ghana
+diff --git a/tests/test_planner_task030.py b/tests/test_planner_task030.py
+index ab649df..e426610 100644
+--- a/tests/test_planner_task030.py
++++ b/tests/test_planner_task030.py
+@@ -241,8 +241,9 @@ def test_ac1_the_section_adds_no_token_to_any_address_and_loads_nothing(kind):
+     token, page = _make(kind)
+     lowered = page.lower()
+     # (the step 2 drawing's own inline pattern is the one `url(` there, and the drawing is not the section)
+-    for marker in ("<script", "<img", "<iframe", "<link", "@import") + (("url(",) if kind == "step1" else ()):
++    for marker in ("<script", "<iframe", "<link", "@import") + (("<img", "url(",) if kind == "step1" else ()):
+         assert marker not in lowered, marker
++    assert len(re.findall(r"<img\b", page)) == len(re.findall(r'<img\b[^>]*?\bsrc="/planner/pic/', page))
+     assert len(page.encode()) < 100 * 1024 or kind == "step2"
+     addresses = re.findall(r'(?:action|href|src)="([^"]*)"', page)
+     assert addresses and all(a.startswith("/planner/") for a in addresses)
+diff --git a/tests/test_planner_task034_band.py b/tests/test_planner_task034_band.py
+index f6c4c9a..5e1bc37 100644
+--- a/tests/test_planner_task034_band.py
++++ b/tests/test_planner_task034_band.py
+@@ -32,27 +32,26 @@ def test_the_band_line_is_in_the_wording_list_in_both_languages_made_up_and_unap
+                                              "Build from the measured drawing below.")
+ 
+ 
++# TASK-052 (the packet's allowed change): the band line is on every step 2 page whose picture 1 is made,
++# in the page's language, and on no step 1 page and no step 2 page whose picture 1 is not made.
+ @pytest.mark.parametrize("lang", LANGS)
+-def test_no_step_1_or_step_2_page_holds_the_band_line(lang):
+-    lines = [re.sub(r"\s+", " ", wording.text(KEY, l)) for l in LANGS]
+-    pages = [Client().get(f"/planner/{lang}/").content.decode()]                     # the step 1 form
+-    token = _token(lang)
+-    pages.append(Client().post(f"/planner/{lang}/submit/", {**BASE, "form_token": token}).content.decode())   # the step 1 plan page
++def test_the_band_line_is_only_on_a_step_2_page_whose_picture_1_is_made(lang):
++    from apps.core import policy
++    from apps.planner.models import Picture
++    from tests.test_planner_task029 import _open, _row
++
++    lines = {l: re.sub(r"\s+", " ", wording.text(KEY, l)) for l in LANGS}
++    start = _token(lang)
++    pages = [Client().get(f"/planner/{lang}/").content.decode(),                        # the step 1 form
++             Client().post(f"/planner/{lang}/submit/", {**BASE, "form_token": start}).content.decode()]
+     for values in (t29.FITTING["three_types"], t29.LAND_SHORT["short_single_metres"]):
+-        _, page = _confirmed(lang, values)                                              # the step 2 page, with its drawing block
++        token, page = _confirmed(lang, values)                                           # step 2, picture 1 not made
+         assert "<svg" in page
+         pages.append(page)
+-    for page in pages:
+-        assert KEY not in page
+-        text = _plain(page)
+-        for line in lines:
+-            assert line not in text and line not in page
+-
+-
+-def test_no_template_or_module_names_the_band_line():
+-    hits = []
+-    for folder in ("apps", "templates", "config"):
+-        for path in (ROOT / folder).rglob("*"):
+-            if path.is_file() and path.suffix in (".py", ".html", ".txt") and KEY in path.read_text(encoding="utf-8", errors="ignore"):
+-                hits.append(str(path.relative_to(ROOT)))
+-    assert hits == []
++    assert all(line not in _plain(page) and line not in page and KEY not in page
++               for page in pages for line in lines.values())
++    with policy.system_scope("planner test: a made picture 1"):
++        assert Picture.objects.filter(plan_id=_row(token).pk, number=1).update(state=Picture.MADE, data=b"made up") == 1
++    page = _open(lang, token)
++    assert KEY not in page
++    assert [_plain(page).count(lines[other]) for other in LANGS] == [int(other == lang) for other in LANGS]
+diff --git a/tests/test_planner_task052_address.py b/tests/test_planner_task052_address.py
+new file mode 100644
+index 0000000..3387b85
+--- /dev/null
++++ b/tests/test_planner_task052_address.py
+@@ -0,0 +1,166 @@
++"""TASK-052 (I-002 SLICE-012, ADR-005, VER-218, VER-201): the picture address and its placeholder, deletion with
++the plan, the weights, and no picture key, token or answer in any log (AC4, AC6 in-process part; the gunicorn
++part is docs/evidence/TASK-052/gunicorn_log_run.py).
++
++Made-up data only (CON-004): the stand-in's made-up picture and made-up markers; no network, no key.
++"""
++import io
++import logging
++import re
++import secrets
++
++import pytest
++from django.test import Client
++
++from apps.core import clock, policy
++from apps.planner import logs, picture_loop, picture_standin, pictures, plans, views
++from apps.planner.models import Picture
++from tests.test_planner_task037 import confirm, row
++from tests.test_planner_task051_money import (  # noqa: F401 - `world` and `queue` are this module's fixtures too
++    confirmed, queue, rows, unconfirmed, work, world,
++)
++from tests.test_planner_task052_page import imgs, post
++
++pytestmark = pytest.mark.django_db(databases=["default", "audit", "planner"])
++
++
++def made_plan(queue):
++    """A made-up confirmed plan with its 3 pictures made: (token, addresses)."""
++    token = confirmed()
++    work(queue)
++    found = [re.search(r'src="([^"]*)"', img).group(1) for img in imgs(post("help", token))]
++    assert len(found) == 3
++    return token, found
++
++
++def get(address, client=None):
++    response = (client or Client()).get(address)
++    assert response.status_code == 200
++    return response
++
++
++def is_placeholder(response):
++    return (response.content == views.PLACEHOLDER and response["Content-Type"] == "image/png"
++            and response["X-Content-Type-Options"] == "nosniff" and "private" in response["Cache-Control"])
++
++
++def test_ac4_an_address_answers_its_own_picture_and_is_no_visit(queue):
++    token, addresses = made_plan(queue)
++    visit = row(token).last_visit
++    clock.advance(days=3)
++    for address in addresses:
++        client = Client()
++        response = get(address, client)
++        assert response.content == picture_standin.PICTURE and response["Content-Type"] == "image/jpeg"
++        assert response["X-Content-Type-Options"] == "nosniff"
++        assert response["Cache-Control"] == "private, max-age=604800"
++        assert not response.cookies and not client.cookies
++        assert len(response.content) <= 300 * 1024
++    assert row(token).last_visit == visit and len(picture_standin.requests()) == 3
++
++
++@pytest.mark.parametrize("tail", [
++    "", "/", "0" * 32 + "/", "0" * 31 + "/", "g" * 32, "A" * 32 + "/", "x/y/z", "%00", "%0A", "..%2F..", "0" * 5000,
++])
++def test_ac4_any_other_text_answers_the_placeholder(tail):
++    assert is_placeholder(get("/planner/pic/" + tail))
++    assert is_placeholder(Client().post("/planner/pic/" + tail))
++
++
++def test_ac4_the_placeholder_is_one_small_png_with_no_words():
++    assert views.PLACEHOLDER.startswith(b"\x89PNG") and len(views.PLACEHOLDER) < 200
++    assert b"tEXt" not in views.PLACEHOLDER and b"iTXt" not in views.PLACEHOLDER
++
++
++@pytest.mark.parametrize("how", ["delete now", "the 30-day sweep"])
++def test_ac4_pictures_go_with_the_plan(queue, how):
++    token, addresses = made_plan(queue)
++    if how == "delete now":
++        post("delete/confirm", token)
++    else:
++        clock.advance(days=31)
++        plans.delete_expired()
++    assert not Picture.objects.exists()
++    assert all(is_placeholder(get(address)) for address in addresses)
++
++
++def test_ac4_100000_made_up_keys_find_no_picture(queue):
++    made_plan(queue)
++    keys = [secrets.token_hex(16) for _ in range(100_000)]
++    hashes = [pictures.key_hash(key) for key in keys]
++    with policy.system_scope("planner test: made-up keys"):
++        for start in range(0, len(hashes), 5000):
++            assert not Picture.objects.filter(key_hash__in=hashes[start:start + 5000]).exists()
++    assert all(is_placeholder(get(f"/planner/pic/{key}/")) for key in keys[:500])
++
++
++def test_ac4_switched_off_the_address_is_the_not_available_page(queue, settings):
++    _, addresses = made_plan(queue)
++    settings.PLANNER_PUBLIC = False
++    assert get(addresses[0]).content == get("/planner/en/").content
++
++
++@pytest.fixture
++def captured():
++    """Everything the django, gunicorn and root handlers would write, through
++    the planner's own filter as installed."""
++    out = io.StringIO()
++    handler = logging.StreamHandler(out)
++    handler.setFormatter(logging.Formatter("%(name)s %(message)s %(request)s", defaults={"request": ""}))
++    handler.addFilter(logs.FILTER)
++    attached = [logging.getLogger(name) for name in ("", "django", "django.request", "django.security",
++                                                     "gunicorn.error")]
++    levels = [logger.level for logger in attached]
++    for logger in attached:
++        logger.addHandler(handler)
++        logger.setLevel(logging.DEBUG)
++    yield out
++    for logger, level in zip(attached, levels):
++        logger.removeHandler(handler)
++        logger.setLevel(level)
++
++
++@pytest.mark.parametrize("switch", [True, False])
++def test_ac6_no_picture_key_token_or_answer_reaches_a_log(queue, settings, monkeypatch, captured, switch):
++    token, addresses = made_plan(queue)
++    keys = [address.split("/")[3] for address in addresses]
++    settings.PLANNER_PUBLIC = switch
++    markers = [secrets.token_hex(16), "MADEUPMARK" + secrets.token_urlsafe(16)]
++    for address in addresses + [f"/planner/pic/{marker}/" for marker in markers] + [
++            f"/planner/pic/{keys[0]}extra/{markers[1]}?q={markers[1]}", f"/planner/pics/{keys[0]}/"]:
++        get(address)
++    post("delete/confirm", token)
++    for address in addresses:
++        get(address)
++
++    def broken(*args, **kwargs):
++        raise RuntimeError(f"made-up failure {keys[0]} {markers[1]} {token}")
++
++    monkeypatch.setattr(views.pictures, "stored", broken)
++    assert get(addresses[0]).content != picture_standin.PICTURE
++    for name in ("django.request", "django.server", "gunicorn.error", "apps.planner.views"):
++        logging.getLogger(name).error("Error handling request /planner/pic/%s/ of %s", keys[1], token)
++        logging.getLogger(name).error("a key on its own: %s", keys[2])
++    written = captured.getvalue()
++    assert "made-up failure" not in written
++    if switch:
++        assert "error class RuntimeError" in written
++    for secret in keys + markers + [token]:
++        assert secret not in written
++
++
++def test_ac6_the_filter_covers_picture_keys_and_addresses():
++    key = "0123456789abcdef" * 2
++    assert logs.redact(f"GET /planner/pic/{key}/ HTTP/1.1") == "GET /planner/pic/[REDACTED] HTTP/1.1"
++    assert logs.redact("/planner/pic/a-mistyped-key-made-up?x=1") == "/planner/pic/[REDACTED]"
++    assert key not in logs.redact(f"key {key}.")
++    assert logs.redact("id 12345678-1234-1234-1234-123456789012") == "id 12345678-1234-1234-1234-123456789012"
++    assert logging.getLogger("gunicorn.error").filters == [logs.FILTER]
++
++
++def test_ac6_the_page_without_its_pictures_stays_within_its_limit(queue):
++    token, _ = made_plan(queue)
++    page = post("help", token)
++    without_drawing = re.sub(r'<section class="drawing">.*?</section>', "", page, flags=re.S)
++    assert len(without_drawing.encode()) <= 100 * 1024
++    assert all('width="1536"' in img and 'height="1024"' in img for img in imgs(page))
+diff --git a/tests/test_planner_task052_page.py b/tests/test_planner_task052_page.py
+new file mode 100644
+index 0000000..fd02a2a
+--- /dev/null
++++ b/tests/test_planner_task052_page.py
+@@ -0,0 +1,243 @@
++"""TASK-052 (I-002 SLICE-012, FR-023, ADR-020 (5), (6)): what the step 2 page shows of a plan's pictures, the
++counted visits that want the missing ones again, and "Show pictures" (AC2, AC3).
++
++The loop's wake is run by the test and each call is made in the test's own thread (as in
++tests/test_planner_task051_money.py, whose world and helpers these tests use). The Confirm wait itself is in
++tests/test_planner_task052_wait.py. Made-up data only (CON-004); the stand-in; no network, no key.
++"""
++import re
++from decimal import Decimal
++
++import pytest
++from django.test import Client
++
++from apps.core import clock, policy
++from apps.planner import picture_money, picture_status, picture_standin, plans, views, wording
++from apps.planner.models import Picture, PictureCount, PictureLoop, PictureMonth, Plan
++from tests.test_planner_task029 import _plain
++from tests.test_planner_task037 import confirm, row
++from tests.test_planner_task051_money import (  # noqa: F401 - `world` and `queue` are this module's fixtures too
++    confirmed, counted, queue, rows, states, tick, unconfirmed, work, world,
++)
++
++pytestmark = pytest.mark.django_db(databases=["default", "audit", "planner"])
++
++LANGS = ("en", "sw")
++OTHER = {"en": "sw", "sw": "en"}
++
++
++def t(key, lang):
++    return wording.text(key, lang)
++
++
++def post(address, token, lang="en"):
++    response = Client().post(f"/planner/{lang}/{address}/", {"form_token": token})
++    assert response.status_code == 200
++    return response.content.decode()
++
++
++def set_states(token, *wanted):
++    """Force the three pictures' states (made-up bytes for a made one)."""
++    plan = row(token)
++    with policy.system_scope("planner test: made-up picture states"):
++        for number, state in enumerate(wanted, start=1):
++            found = Picture.objects.filter(plan_id=plan.pk, number=number)
++            found.update(state=state, data=b"\xff\xd8\xff made up" if state == Picture.MADE else None,
++                         image_format="jpeg" if state == Picture.MADE else "")
++
++
++def imgs(page):
++    return re.findall(r"<img\b[^>]*>", page)
++
++
++def plan_without_drawing_style(page):
++    return re.sub(r"<style.*?</style>", "", page, flags=re.S)
++
++
++def section(page):
++    return re.search(r'<section class="drawing">.*?</section>', page, flags=re.S)
++
++
++MADE, FAILED, WANTED, RUNNING = Picture.MADE, Picture.FAILED, Picture.WANTED, Picture.RUNNING
++
++
++@pytest.mark.parametrize("lang", LANGS)
++@pytest.mark.parametrize("made", [
++    (MADE, MADE, MADE), (MADE, FAILED, WANTED), (FAILED, MADE, MADE), (WANTED, MADE, FAILED),
++    (RUNNING, WANTED, WANTED), (FAILED, FAILED, FAILED), (MADE, WANTED, RUNNING),
++])
++def test_ac2_each_picture_is_where_it_belongs(made, lang):
++    token = confirmed()
++    plain_drawing = section(post("help", token, lang)).group(0)
++    set_states(token, *made)
++    page = post("help", token, lang)
++    body = plan_without_drawing_style(page)
++    drawing = section(body)
++    before, after = body[:drawing.start()], body[drawing.end():]
++    band, line = t("picture.band_not_your_size", lang), t("picture.illustration_only", lang)
++    assert section(page).group(0) == plain_drawing          # the drawing block is unchanged in content
++    assert len(imgs(page)) == made.count(MADE) <= 3
++    for img in imgs(page):
++        assert re.search(r'src="/planner/pic/[0-9a-f]{32}/"', img)
++        assert 'width="1536"' in img and 'height="1024"' in img and 'alt=""' in img
++    if made[0] == MADE:
++        # directly above the drawing: band, picture, line, then the drawing with nothing between
++        top = re.search(r'<figure class="pic first"><p class="band">([^<]*)</p>(<img[^>]*>)<figcaption>([^<]*)'
++                        r"</figcaption></figure>\s*$", before)
++        assert top and "lazy" not in top.group(2)
++        assert _plain(top.group(1)) == _plain(band) and _plain(top.group(3)) == _plain(line)
++        assert _plain(body).count(_plain(band)) == 1
++    else:
++        assert not imgs(before) and _plain(band) not in _plain(body)
++        assert _plain(t("picture.could_not_make", lang)) not in _plain(before)
++    lower = [s for s in made[1:] if s == MADE]
++    assert len(imgs(after)) == len(lower) and all('loading="lazy"' in img for img in imgs(after))
++    assert _plain(body).count(_plain(line)) == made.count(MADE)
++    assert _plain(body).count(_plain(t("picture.could_not_make", lang))) == made.count(FAILED)
++    pending = WANTED in made or RUNNING in made
++    assert _plain(body).count(_plain(t("picture.being_made", lang))) == int(pending)
++    assert _plain(after).count(_plain(t("picture.show_button", lang))) == int(pending)
++    button = f'<form class="screen" method="post" action="/planner/{lang}/show/">' \
++             f'<input type="hidden" name="form_token" value="{token}">'
++    assert (button in after) == pending
++    # the print rule: the only hidden element stays the link to the other language
++    assert [s.strip() for s in re.findall(r"([^{}]+)\{display:none\}", page)] == ["a.screen"]
++
++
++def test_ac2_no_step_1_page_holds_the_band_line():
++    token = unconfirmed()
++    for page in (post("open", token), post("help", token), Client().get("/planner/en/").content.decode()):
++        assert _plain(t("picture.band_not_your_size", "en")) not in _plain(page) and not imgs(page)
++
++
++def test_ac3_a_no_pictures_plan_shows_the_fixed_line_once_and_is_never_retried(queue):
++    token = unconfirmed()
++    plans.mark_no_pictures(row(token))
++    pages = [confirm(token), post("open", token), post("show", token), confirm(token)]
++    for page in pages:
++        assert _plain(page).count(_plain(t("picture.could_not_make", "en"))) == 1
++        assert _plain(t("picture.show_button", "en")) not in _plain(page) and not imgs(page)
++    work(queue)
++    assert rows(token) == [] and picture_standin.requests() == []
++    assert not PictureCount.objects.exists()
++
++
++def test_ac3_a_failed_picture_is_wanted_once_at_each_counted_visit_only(queue, monkeypatch):
++    token = confirmed()
++    set_states(token, FAILED, FAILED, FAILED)
++    attempts = lambda: [p.attempt for p in rows(token)]  # noqa: E731
++    visit = lambda: row(token).last_visit  # noqa: E731
++    before = visit()
++    clock.advance(days=1)
++    # "Open for help", the link and a picture fetch are no visits
++    post("help", token)
++    assert Client().get(f"/planner/en/p/{token}/").status_code == 200
++    Client().get("/planner/pic/" + "0" * 32 + "/")
++    assert states(token) == [("failed", "")] * 3 and visit() == before
++    for number, press in enumerate((lambda: post("open", token), lambda: post("show", token),
++                                    lambda: confirm(token)), start=2):
++        clock.advance(days=1)
++        page = press()
++        assert states(token) == [("wanted", "")] * 3 and attempts() == [number] * 3
++        assert visit() == clock.now()
++        assert _plain(t("picture.being_made", "en")) in _plain(page)
++        set_states(token, FAILED, FAILED, FAILED)
++    assert len(rows(token)) == 3
++
++
++@pytest.mark.parametrize("lang", LANGS)
++def test_ac3_a_visit_keeps_the_stored_language_and_gives_one_only_to_a_plan_without_rows(lang):
++    token = unconfirmed()
++    confirm(token, lang=lang)
++    set_states(token, FAILED, FAILED, FAILED)
++    post("open", token, OTHER[lang])
++    assert [p.lang for p in rows(token)] == [lang] * 3
++    Picture.objects.all().delete()                       # a lost "wanted" write
++    page = post("help", token, OTHER[lang])
++    assert rows(token) == [] and _plain(t("picture.could_not_make", OTHER[lang])) in _plain(page)
++    post("show", token, OTHER[lang])
++    assert [(p.lang, p.state) for p in rows(token)] == [(OTHER[lang], "wanted")] * 3
++
++
++def test_ac3_a_failure_wanting_pictures_never_fails_the_visit(monkeypatch):
++    token = confirmed()
++    set_states(token, FAILED, FAILED, FAILED)
++
++    def broken(*args, **kwargs):
++        raise RuntimeError("made up")
++
++    monkeypatch.setattr(views.pictures, "want_missing", broken)
++    for page in (post("open", token), post("show", token), confirm(token)):
++        assert _plain(page).count(_plain(t("picture.could_not_make", "en"))) == 3
++
++
++def test_ac3_over_budget_shows_the_fixed_line_and_a_visit_starts_no_request(queue):
++    token = unconfirmed()
++    PictureMonth.objects.update(budget_kes=Decimal("0"))  # the budget is passed
++    assert picture_money.free_room(clock.now()) < 0
++    confirm(token)
++    work(queue)
++    assert states(token) == [("failed", "over budget")] * 3
++    assert _plain(post("help", token)).count(_plain(t("picture.could_not_make", "en"))) == 3
++    post("open", token)
++    work(queue)
++    assert states(token) == [("failed", "over budget")] * 3 and picture_standin.requests() == []
++
++
++def test_ac3_a_stopped_picture_shows_the_fixed_line_without_the_button(monkeypatch, queue):
++    token = unconfirmed()
++    monkeypatch.setattr(picture_money, "gate_open", lambda gate: False)
++    page = confirm(token)
++    assert _plain(page).count(_plain(t("picture.could_not_make", "en"))) == 3
++    assert _plain(t("picture.show_button", "en")) not in _plain(page)
++    post("open", token)
++    work(queue)
++    assert picture_standin.requests() == [] and picture_status.gate()
++
++
++def test_ac3_show_pictures_has_the_guards_of_open_my_plan(settings):
++    assert Client().get("/planner/en/show/").status_code == 200
++    assert "expired" in _plain(post("show", "0" * 64)).lower()
++    token = unconfirmed()
++    assert post("show", token) == post("open", token)
++    settings.PLANNER_PUBLIC = False
++    assert post("show", token) == post("open", token)
++
++
++def test_ac1_a_repeated_confirm_is_counted_once_and_a_copy_with_no_loop_is_not_measured():
++    token = confirmed()
++    assert "page miss" not in counted()
++    PictureLoop.objects.create(id=1, heartbeat_at=clock.now(), generation=1)
++    confirm(token)                                        # already step 2: no first showing
++    assert "page miss" not in counted()
++
++
++def test_ac1_a_stale_heartbeat_means_no_wait_and_a_miss(monkeypatch, komy):
++    from tests.test_content_backoffice import komy_client
++
++    monkeypatch.setattr(views.time, "sleep", lambda seconds: pytest.fail("waited with no loop"))
++    PictureLoop.objects.create(id=1, heartbeat_at=clock.now(), generation=1)
++    clock.advance(minutes=2)
++    confirmed()
++    assert counted() == {"page miss": 1}
++    page = _plain(komy_client(Client(), komy).get("/komy/planner/").content.decode())
++    assert "Step 2 pages after Confirm: 0 with all pictures within 120 seconds, 1 missed." in page
++    assert "0 requested, 0 made, 0 not made" in page
++
++
++def test_ac3_a_confirm_after_a_failed_attempt_wants_the_earlier_failed_pictures_once(monkeypatch):
++    from apps.planner import standin
++
++    token = unconfirmed()
++    monkeypatch.setenv("NAKURU_PLANNER_STANDIN_MODE", "error")
++    standin.reset()
++    confirm(token)
++    monkeypatch.delenv("NAKURU_PLANNER_STANDIN_MODE")
++    assert row(token).state == Plan.STATE_PRELIMINARY
++    set_states(token, FAILED, FAILED, FAILED)
++    standin.reset()
++    standin.usage("0.03")
++    clock.advance(minutes=1)
++    confirm(token)
++    assert row(token).state == Plan.STATE_STEP2 and states(token) == [("wanted", "")] * 3
++    assert [p.attempt for p in rows(token)] == [2] * 3
+diff --git a/tests/test_planner_task052_wait.py b/tests/test_planner_task052_wait.py
+new file mode 100644
+index 0000000..35b29e3
+--- /dev/null
++++ b/tests/test_planner_task052_wait.py
+@@ -0,0 +1,179 @@
++"""TASK-052 (I-002 SLICE-012, ADR-020 (5), (6), VER-216 (7)): the Confirm request waits for its pictures at
++most 110 seconds after the press, with the real picture loop and timed stand-ins (AC1; AC3 timing).
++
++These tests take some minutes of real time: the Claude stand-in takes 45 seconds, the picture stand-in 35 or
++150. Threads read committed rows, so the database is not wrapped in a test transaction. Made-up data only;
++no network, no key.
++"""
++import threading
++import time
++from decimal import Decimal
++
++import pytest
++
++from apps.core import clock
++from apps.planner import picture_loop, picture_standin, plans, standin, views, wording
++from apps.planner.models import ClaudeRate, Picture, PictureLoop, PictureMonth
++from tests.test_planner_task029 import _plain
++from tests.test_planner_task037 import confirm, is_step2, row
++from tests.test_planner_task051_loop import Standin, job, made, until
++from tests.test_planner_task051_money import counted, rows, states, unconfirmed, world  # noqa: F401
++from tests.test_planner_task052_page import imgs, post
++
++pytestmark = pytest.mark.django_db(transaction=True, databases=["default", "audit", "planner"])
++
++
++class Slow(Standin):
++    """The picture stand-in, timed: each call waits on an event so a test can end it."""
++
++    def __init__(self):
++        super().__init__()
++        self.end = threading.Event()
++
++    def __call__(self, body):
++        self.end.wait(self.seconds)
++        seconds, self.seconds = self.seconds, 0
++        try:
++            return super().__call__(body)
++        finally:
++            self.seconds = seconds
++
++
++@pytest.fixture
++def pictures_standin(monkeypatch):
++    calls = Slow()
++    monkeypatch.setattr(picture_standin, "answer", calls)
++    yield calls
++    calls.end.set()
++    end = time.monotonic() + 30
++    picture_loop.stop()
++    # a call thread outlives its plan (a delete during the wait): none may still write while the tables are flushed
++    for thread in [t for t in threading.enumerate() if t.name == "picture-call"]:
++        thread.join(max(0.0, end - time.monotonic()))
++
++
++def live_loop():
++    """The real clock (the heartbeat is watched), a made-up rate and a running loop."""
++    clock.reset()
++    ClaudeRate.objects.create(kes_per_usd=Decimal("100"), set_at=clock.now())
++    token = unconfirmed()
++    assert job() == 1
++    until(lambda: PictureLoop.objects.get(id=1).beaten >= 1)
++    return token
++
++
++def timed_confirm(token):
++    began = time.monotonic()
++    page = confirm(token)
++    return page, time.monotonic() - began
++
++
++def text(key):
++    return _plain(wording.text(key, "en"))
++
++
++@pytest.mark.parametrize("claude_seconds", [45, 0])
++def test_ac1_all_pictures_arrive_with_the_confirm_page(pictures_standin, monkeypatch, claude_seconds):
++    pictures_standin.seconds = 35
++    token = live_loop()
++    monkeypatch.setenv("NAKURU_PLANNER_STANDIN_DELAY", str(claude_seconds))
++    standin.reset()
++    standin.usage("0.03")
++    page, seconds = timed_confirm(token)
++    print(f"TASK-052 timing: Claude {claude_seconds} s, pictures 35 s: page after {seconds:.1f} s")
++    assert is_step2(token) and len(imgs(page)) == 3 and 35 <= seconds <= 120
++    assert text("picture.being_made") not in _plain(page)
++    assert counted().get("page all") == 1 and "page miss" not in counted()
++
++
++def test_ac1_a_150_second_standin_is_not_waited_past_110_seconds(pictures_standin, monkeypatch):
++    pictures_standin.seconds = 150
++    token = live_loop()
++    monkeypatch.setenv("NAKURU_PLANNER_STANDIN_DELAY", "45")
++    standin.reset()
++    standin.usage("0.03")
++    page, seconds = timed_confirm(token)
++    print(f"TASK-052 timing: Claude 45 s, pictures 150 s: page after {seconds:.1f} s")
++    assert is_step2(token) and 100 <= seconds <= 110 and not imgs(page)
++    assert text("picture.being_made") in _plain(page) and text("picture.show_button") in _plain(page)
++    assert counted().get("page miss") == 1 and "page all" not in counted()
++    moved = row(token).last_visit
++    began = time.monotonic()
++    shown = post("show", token)
++    assert time.monotonic() - began < 5 and text("picture.being_made") in _plain(shown)
++    assert row(token).last_visit > moved
++    assert counted().get("page miss") == 1
++
++
++def test_ac1_the_wait_moves_the_last_visit_once_and_holds_no_lock(pictures_standin):
++    pictures_standin.seconds = 8
++    token = live_loop()
++    seen = []
++
++    def watch():                        # another connection takes the plan row's lock during the wait
++        from django.db import connections, transaction
++
++        from apps.core import policy
++        from apps.planner.models import Plan
++        try:
++            time.sleep(4)
++            with policy.system_scope("planner test: the row during the wait"):
++                with transaction.atomic(using="planner"):
++                    found = Plan.objects.select_for_update(nowait=True).get(token_hash=plans.token_hash(token))
++                    seen.append((found.state, found.last_visit))
++        finally:
++            connections.close_all()
++
++    watcher = threading.Thread(target=watch)
++    watcher.start()
++    page, seconds = timed_confirm(token)
++    watcher.join()
++    assert len(imgs(page)) == 3 and 8 <= seconds < 30
++    assert seen == [("step2", row(token).last_visit)]
++
++
++def test_ac1_a_plan_deleted_during_the_wait_answers_expired(pictures_standin):
++    pictures_standin.seconds = 20
++    token = live_loop()
++
++    def delete():
++        from django.db import connections
++        try:
++            time.sleep(4)
++            plans.delete_now(plans.lookup(token))
++        finally:
++            connections.close_all()
++
++    deleter = threading.Thread(target=delete)
++    deleter.start()
++    page, seconds = timed_confirm(token)
++    deleter.join()
++    assert "expired" in _plain(page).lower() and seconds < 20 and not Picture.objects.exists()
++
++
++def test_ac3_a_failing_standin_never_delays_step_2(pictures_standin, monkeypatch):
++    token = live_loop()
++    monkeypatch.setattr(picture_standin, "answer", lambda body: (503, None, b"{}"))
++    page, seconds = timed_confirm(token)
++    assert is_step2(token) and seconds < 20 and not imgs(page)
++    assert _plain(page).count(text("picture.could_not_make")) == 3
++    assert text("picture.show_button") not in _plain(page) and states(token) == [("failed", "short")] * 3
++    assert counted().get("page miss") == 1
++
++
++def test_ac3_over_budget_lays_the_page_out_without_waiting(pictures_standin):
++    token = live_loop()
++    PictureMonth.objects.update(budget_kes=Decimal("0"))
++    page, seconds = timed_confirm(token)
++    assert seconds < 20 and states(token) == [("failed", "over budget")] * 3
++    assert _plain(page).count(text("picture.could_not_make")) == 3 and pictures_standin.done == 0
++
++
++def test_ac1_a_silent_standin_still_gives_step_2_within_the_wait(pictures_standin, monkeypatch):
++    """The wait's end, with a shortened limit: the page comes with "being made"."""
++    monkeypatch.setattr(views, "PICTURE_WAIT_SECONDS", 6)
++    pictures_standin.seconds = 120
++    token = live_loop()
++    page, seconds = timed_confirm(token)
++    assert 6 <= seconds < 15 and text("picture.being_made") in _plain(page)
++    assert made() == 0 and len(rows(token)) == 3

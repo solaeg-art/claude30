@@ -10,12 +10,12 @@
 Initiative: I-003
 Title: Rental home app with checked video tours (Kenya first, Qatar later)
 Created: 2026-12-18T08:27:53Z
-Status: design-review
-Current-owner: architecture-reviewer
+Status: design-rework
+Current-owner: system-designer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: design v003 frozen sha256:8bad6b0d5a5a042fbaf4d9a5788fca41e53fe7a1438a37d88f6ad879bc9ffab5 against requirements v015, addresses design-001 F-001..F-016, DEC-010 and DEC-011 decided → next: architecture-reviewer
+Latest-handoff: reviews/design-002.md CHANGES_REQUESTED, F-017..F-020 → next: system-designer
 
 ## Profile
 Profile: sensitive
@@ -286,3 +286,4 @@ Coverage: requirements v015 sha256:e72e646e204bcc05a6f2181d30dfdcdb6b88a89d34056
 | 2026-12-24T18:26:46Z | requirements-approved | options-review | lead (coordinating decisions owned by human:komy (product-owner); human:komy (risk-owner)) | DEC-010 (supersedes DEC-004) and DEC-011 (supersedes DEC-006) proposed, conditional approval per Q-108, requirements v015 approved |
 | 2026-12-24T18:28:13Z | options-review | designing | system-designer | DEC-010 and DEC-011 decided by komy, superseding DEC-004 and DEC-006, requirements v015 approved |
 | 2026-12-24T18:44:24Z | designing | design-review | architecture-reviewer | design v003 frozen sha256:8bad6b0d5a5a042fbaf4d9a5788fca41e53fe7a1438a37d88f6ad879bc9ffab5 against requirements v015, addresses design-001 F-001..F-016, DEC-010 and DEC-011 decided |
+| 2026-12-24T18:48:11Z | design-review | design-rework | system-designer | reviews/design-002.md CHANGES_REQUESTED, F-017..F-020 |

@@ -10,12 +10,12 @@
 Initiative: I-003
 Title: Rental home app with checked video tours (Kenya first, Qatar later)
 Created: 2026-12-18T08:27:53Z
-Status: requirements-review
-Current-owner: independent-challenger
+Status: requirements-approval
+Current-owner: human:komy (product-owner)
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: Rework of requirements-011 findings F-051..F-053, requirements v015 frozen sha256:e72e646e204bcc05a6f2181d30dfdcdb6b88a89d340563cdab1b42ab8d937535 → next: independent-challenger
+Latest-handoff: reviews/requirements-012.md PASS on requirements v015 sha256:e72e646e204bcc05a6f2181d30dfdcdb6b88a89d340563cdab1b42ab8d937535 → next: human:komy (product-owner)
 
 ## Profile
 Profile: sensitive
@@ -275,3 +275,4 @@ Coverage: requirements v013 sha256:dfe1fc0720445ac79c088f43e23a09d73e357bcffd3bb
 | 2026-12-24T18:13:11Z | requirements-rework | requirements-review | independent-challenger | Second owner-approved amendment (Q-114) adding Q-109..Q-113 rules, requirements v014 frozen sha256:73d4572280e8a8012c2b45f730f973be39832dabb1de0a85402c7ad4c56902cd |
 | 2026-12-24T18:16:15Z | requirements-review | requirements-rework | business-analyst | reviews/requirements-011.md CHANGES_REQUESTED, F-051..F-053 |
 | 2026-12-24T18:18:05Z | requirements-rework | requirements-review | independent-challenger | Rework of requirements-011 findings F-051..F-053, requirements v015 frozen sha256:e72e646e204bcc05a6f2181d30dfdcdb6b88a89d340563cdab1b42ab8d937535 |
+| 2026-12-24T18:20:36Z | requirements-review | requirements-approval | human:komy (product-owner) | reviews/requirements-012.md PASS on requirements v015 sha256:e72e646e204bcc05a6f2181d30dfdcdb6b88a89d340563cdab1b42ab8d937535 |

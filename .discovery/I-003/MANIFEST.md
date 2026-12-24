@@ -10,12 +10,12 @@
 Initiative: I-003
 Title: Rental home app with checked video tours (Kenya first, Qatar later)
 Created: 2026-12-18T08:27:53Z
-Status: design-rework
-Current-owner: system-designer
+Status: design-review
+Current-owner: architecture-reviewer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: reviews/design-002.md CHANGES_REQUESTED, F-017..F-020 → next: system-designer
+Latest-handoff: design v004 frozen sha256:566004c5c6b14055828483ea62b410707a5776ac168aff4d80f9fe51e2309c97, rework of design-002 F-017..F-020 → next: architecture-reviewer
 
 ## Profile
 Profile: sensitive
@@ -77,7 +77,8 @@ Current-handoff: none
 | design/v002 | design | v002 | sha256:b7daa27358ef1930d71d6d1d5971307785e451c27601366a680100e34f0de3cc | withdrawn |
 | requirements/v014 | requirements | v014 | sha256:73d4572280e8a8012c2b45f730f973be39832dabb1de0a85402c7ad4c56902cd | withdrawn |
 | requirements/v015 | requirements | v015 | sha256:e72e646e204bcc05a6f2181d30dfdcdb6b88a89d340563cdab1b42ab8d937535 | approved |
-| design/v003 | design | v003 | sha256:8bad6b0d5a5a042fbaf4d9a5788fca41e53fe7a1438a37d88f6ad879bc9ffab5 | candidate |
+| design/v003 | design | v003 | sha256:8bad6b0d5a5a042fbaf4d9a5788fca41e53fe7a1438a37d88f6ad879bc9ffab5 | withdrawn |
+| design/v004 | design | v004 | sha256:566004c5c6b14055828483ea62b410707a5776ac168aff4d80f9fe51e2309c97 | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -205,6 +206,7 @@ Current-handoff: none
 | Q-114 | blocking | 4 | Requirements gap from design-001 rework: holding a home past the no-show wait while support decides, and corners C24 and C25, extend a hold but are not in the approved list of hold extensions (rule 3, NFR-001). Reopen the requirements for one more small amendment adding them, or drop those holds so a home is released when the wait ends? Recommended: one small amendment | komy | lead | before design freeze | answered | Approve all (one more small requirements amendment adding holding the home while support decides after the no-show wait, C24 and C25 to the hold extensions, plus Q-109 to Q-113 where they change a requirement) | komy; user-turn:2026-12-24/Approve all (six design recommendations) |
 | Q-115 | blocking | 3 | DEC-010 and DEC-011 readings: (1) no real home in the app means no real home listed in the service, rooms may still be measured in a trial, (2) Google Play closed-test testers use made-up identities, (3) the no-money pilot also waits for the payment provider's written reply (RQ-006) | komy | lead | before DEC-010 and DEC-011 are decided | answered | Approve all (readings confirmed: no real home listed in the service while rooms may be measured in a trial, Google Play closed-test testers use made-up identities, the no-money pilot also waits for the payment provider's written reply) | komy; user-turn:2026-12-24/Approve all (condition decisions and readings) |
 | Q-116 | non-blocking | 4 | If the measuring trial (SPIKE-001) fails, may real people and homes enter with hand measurement as the normal method? Recommended: decide it then, in a new decision record, so the pass mark is never quietly relaxed | komy | lead | when SPIKE-001 reports | answered | Approve all (decide the hand-measurement fallback in a new decision record when SPIKE-001 reports, the pass mark is never quietly relaxed) | komy; user-turn:2026-12-24/Approve all (condition decisions and readings) |
+| Q-117 | non-blocking | 4 | PQ-117 Keeping period for the ID and account details of someone refused or withdrawn before any listing goes live (not set in requirements v015, FR-025): recommended, keep them one year counted from the refusal or withdrawal, confirmed with the lawyer before any real data is collected | komy | lead | before real data is collected | open | — | none |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |
@@ -287,3 +289,4 @@ Coverage: requirements v015 sha256:e72e646e204bcc05a6f2181d30dfdcdb6b88a89d34056
 | 2026-12-24T18:28:13Z | options-review | designing | system-designer | DEC-010 and DEC-011 decided by komy, superseding DEC-004 and DEC-006, requirements v015 approved |
 | 2026-12-24T18:44:24Z | designing | design-review | architecture-reviewer | design v003 frozen sha256:8bad6b0d5a5a042fbaf4d9a5788fca41e53fe7a1438a37d88f6ad879bc9ffab5 against requirements v015, addresses design-001 F-001..F-016, DEC-010 and DEC-011 decided |
 | 2026-12-24T18:48:11Z | design-review | design-rework | system-designer | reviews/design-002.md CHANGES_REQUESTED, F-017..F-020 |
+| 2026-12-24T18:54:58Z | design-rework | design-review | architecture-reviewer | design v004 frozen sha256:566004c5c6b14055828483ea62b410707a5776ac168aff4d80f9fe51e2309c97, rework of design-002 F-017..F-020 |

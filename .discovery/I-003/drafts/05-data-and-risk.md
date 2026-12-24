@@ -13,13 +13,15 @@
 > named as RISK-119), and DEC-010 and DEC-011 Option A (superseding DEC-004
 > and DEC-006: no real person, home or fee until the Kenya trials pass and
 > the payment provider confirms in writing). komy's answers Q-108 to Q-116
-> (SRC-039 and the MANIFEST Questions register) are applied; the proposed
+> (SRC-039; Q-115 and Q-116 in SRC-040, carried by DEC-010 points 2 and 3,
+> DEC-011 point 2 and DEC-011's Option A cons) are applied; the proposed
 > questions PQ-108 to PQ-113 of the first rework are answered and removed.
 > Q-094 stays open and non-blocking until Gate 5, narrowed: Q-111 answered
 > its weekend part. How each requirement risk RISK-001 to RISK-020 is served
 > or deferred is traced in 04-system-design "Coverage of requirements v015"
-> (F-014); how each finding of reviews/design-001.md is addressed is in
-> 04-system-design "Rework of design-001".
+> (F-014); how each finding of reviews/design-001.md and
+> reviews/design-002.md is addressed is in 04-system-design "Rework of
+> design-001 and design-002".
 
 ## Data concepts and ownership
 Owning capacity for every concept: data-owner (komy), unless noted.
@@ -30,7 +32,7 @@ and video service) and vault documents (sensitive store, ADR-005).
 | --- | --- | --- | --- | --- |
 | Person account | account id (random) | has roles: renter, lister (landlord, agent, caretaker), landlord | active, awaiting approval, approved, refused, removed, deleted | phone number confirmed by code; payout number only on landlord accounts |
 | Consent and notice record | consent id | account or tenant permission, notice version, language | given, withdrawn | s.49 consent for listers' ID and property data kept abroad; notice shown to renters and tenants (DEC-008) |
-| Registration | registration id | account, documents in the vault, decision by approver or backup | submitted, approved, refused, withdrawn | age tracked in working days (NFR-008) |
+| Registration | registration id | account, documents in the vault, decision by approver or backup (decision, reason, who decided, when) | submitted, approved, refused, withdrawn | age tracked in working days (NFR-008); keeping period in the mapping table below (F-019) |
 | Identity document and proof | vault object id | registration | stored, viewed (logged), deleted | only approver and backup open it (NFR-003) |
 | Removed-person marker | keyed scramble of ID type + number | none (cannot be linked back) | kept, deleted after 5 years from removal | ADR-005 |
 | Home and listing | listing id | lister account, landlord account, tour, areas, contract version, check history | draft, awaiting landlord, live, in grace, under review, paused by country, hidden, rented, removed, deleted | a rented home needs a new tour to relist (FR-011); tour and listing cannot be removed by the lister while a hold runs |
@@ -40,7 +42,7 @@ and video service) and vault documents (sensitive store, ADR-005).
 | Contract version | contract version id + content hash | listing, reservation (version shown at payment) | draft, attached, superseded | FR-032 |
 | Tenant permission | permission id | listing, tenant phone | confirmed, withdrawn | how long kept: Q-055 (still open for that part) |
 | Reservation hold | hold id | renter, listing, landlord, flow version | the states of the hold state flow (04-system-design) | one outcome per hold |
-| Hold fact log | (hold id, sequence) | hold | append-only | every request, answer, check-in (online or offline), code, signature, report, decision, timer, outage shift, reversal |
+| Hold fact log | (hold id, sequence) | hold | append-only | every request, answer, check-in (online or offline), code, signature, report, decision, timer, outage shift, reversal; a check-in entry holds the check-in location record id, the distance from the home and the accuracy, never the precise location itself (F-019) |
 | Viewing code secret (one per party per viewing) | viewing id + party | hold, confirmed viewing | issued, expired when the 24 hours for records made without signal end (as moved by outages) | each phone holds only its own; the server holds both and alone checks a received code (F-002); deleted with its expiry |
 | Action receipt | action id | hold, party | issued, kept on the phone 72 hours | signed by the server; lets confirmed actions be replayed after a restore (F-008) |
 | Own health record | timestamp | request service | append-only, kept with outage windows | stands in for the uptime monitor when it cannot be read (F-007) |
@@ -56,7 +58,8 @@ and video service) and vault documents (sensitive store, ADR-005).
 | Strike | strike id | person account, hold or decision, row | pending (until W for E7), counting, expired after 12 months | removal at 3; an E24 fraud strike is dated the day the fraud is found and counts 12 months from then (C18, Q-104 (b)) |
 | Mismatch alert, report, disagreement, data request, reversal check | case id | hold or account | open, decided, defaulted by timer | support owns the decisions; a reversal check changes no fee or strike |
 | Reward points | ledger entry id | renter | credited, removed | amounts Q-037 |
-| Check-in and in-person code | fact ids in the hold log | hold | recorded with server time, code time if offline, arrival time, location, accuracy, mock-location flag | DEC-011, FR-029 |
+| Check-in and in-person code | fact ids in the hold log | hold | recorded with server time, code time if offline, arrival time, distance from the home, accuracy, mock-location flag, and the id of its check-in location record | DEC-011, FR-029 |
+| Check-in location record | location record id | one check-in fact of the hold log | precise, replaced (distance and accuracy only) | the only place the precise check-in location is stored; the log refers to it by id, so FR-025 (a) replaces it without editing the append-only log (F-019) |
 | Move-in photos | media id | renter, tenancy | kept until tenancy end + 1 year | tenancy end date: Q-055 |
 | Deletion log entry | entry id | kind, record id, rule, time | append-only | no deleted content |
 | Transfer register entry | provider id | provider, data kinds, location, safeguard terms, date checked | current, superseded | DEC-008 record of where personal data goes |
@@ -107,7 +110,7 @@ open). The nightly deletion job applies:
 | Payment, refund, reversal, dispute and deletion records | not deleted until the legal period is known (CON-005) | none yet |
 | Outage windows | with the payment and dispute records they affected (CON-005) | none yet |
 | Tenant permission record | open (Q-055); kept meanwhile | none yet |
-| Check-in records (online and offline) | kept as dispute records (CON-005); the precise location is replaced by the distance from the home and its accuracy 90 days after the hold's outcome is final, when no disagreement or complaint is open (FR-025 (a), Q-112) | log entry for each replacement |
+| Check-in records (online and offline) | kept as dispute records (CON-005); the precise location, held only in the check-in location record, is replaced there by the distance from the home and its accuracy 90 days after the hold's outcome is final, when no disagreement or complaint is open (FR-025 (a), Q-112); the hold fact log entry already carries only the record id, the distance and the accuracy, so it is never edited (F-019) | deletion log entry for each replacement |
 | Tape-measure photos and mismatch alert files | 2 years, like the mismatch records; the decision itself kept as a support decision (CON-005) (FR-025 (b)) | log entry |
 | Past-tenant reviews | kept and deleted with the listing; the reviewer's account link removed when their account is deleted (FR-025 (c); final rule with Q-026) | log entry |
 | Ask-the-home questions and answers; reward points | with the listing; reward points with the renter account (FR-025 (d)) | log entry |
@@ -124,14 +127,15 @@ FR-025 or CON-005 names, so no data has an unset period:
 
 | Data | FR-025 or CON-005 kind (v015) |
 | --- | --- |
-| Hold fact log: requests, answers, verdicts, signatures, timers, outage shifts, extensions | payment, refund and dispute records (CON-005): it is the evidence for who got the fee |
+| Hold fact log: requests, answers, verdicts, signatures, timers, outage shifts, extensions, and check-in entries without the precise location | payment, refund and dispute records (CON-005): it is the evidence for who got the fee; the precise check-in location is not in it (check-in location record, FR-025 (a)) |
+| Registration record (decision, reason, who decided, when) | a staff decision, recorded in the staff action log: support decisions (CON-005) and FR-025 (f), kept until the legal period is known; its link to the person's name and phone follows the lister account (FR-025 (e)), and its documents follow the IDs row above; a removal leaves only the removed-person marker (FR-031). For a person whose registration is refused or withdrawn before any listing goes live, FR-025 gives no start for the year in (e) and for the IDs: PQ-117 (F-019) |
 | Disagreement, report, reversal-check and data-request case files | dispute records (CON-005) |
 | Shortlists (FR-017) | the renter account |
 | Push device tokens | the account they belong to; also dropped at sign-out |
 | Payout number change records | payment records (CON-005) |
 | Contract versions attached to a listing, unsigned | the listing; the version shown at payment is kept with the hold's payment record (CON-005) |
 | Listing check history (dates and match counts) | the listing (public content) |
-| Action receipts on phones | 72 hours on the phone; the server copy is part of the hold fact log |
+| Action receipts on phones | 72 hours on the phone; the server copy is part of the hold fact log; receipts for sign-up, phone confirmation and sign-in are server copies kept with the account (F-020) |
 | Own health records | with the outage windows (CON-005) |
 | Viewing code secrets | as in the table above (no personal content) |
 | Provider holding deadlines and extensions | payment records (CON-005) |
@@ -215,10 +219,19 @@ SRC-031, low; each to be confirmed in the provider's terms, RQ-009):
 - Restore test: a full restore into the test copy every 3 months, timed
   against the 2-hour RTO, followed by the deletion-log replay and the
   provider reconciliation (VER-106).
-- Recovery from a lost period (F-008): the restore point can lose up to 5
-  minutes of confirmed actions. Phones keep every confirmed action with its
-  server-signed receipt for 72 hours, and after a restore the server asks
-  them to resend; each is applied once, at its signed server time, so
+- Recovery from a lost period (F-008, F-020): the restore point can lose
+  up to 5 minutes of confirmed actions, sign-ups and sessions. Phones keep
+  every confirmed action (sign-up, phone confirmation, sign-in and payment
+  start included) with its server-signed receipt for 72 hours. Replay
+  starts from the phone, because the restored database cannot know every
+  phone active in the lost window: each restore raises a restore number
+  that the server returns with every response and in a public status
+  answer, and an app that sees a changed number, or is told its session is
+  unknown, resends every receipt not yet acknowledged under the new number
+  through a replay connection that needs no session, before signing in
+  again (04-system-design "Restore and replay"); push and text messages to
+  known parties are a nudge only. Each receipt is applied once, at its
+  signed server time, so
   check-ins, answers and signatures the server had confirmed are not lost
   and cannot point a hold to E5 or E7 wrongly (04-system-design "Restore
   and replay"). Holds are then rebuilt from the replayed actions, the
@@ -227,9 +240,17 @@ SRC-031, low; each to be confirmed in the provider's terms, RQ-009):
   (E16 (c)). A hold whose facts still cannot be proved goes to Needs
   support: a disagreement is opened for it automatically, the support team
   decides within 48 hours, or E20 refunds the renter with no strike (corner
-  C25, Q-113, v015 rule 3 (iii) and rule 11); the home stays held and the
-  hold's own deadlines pause while that case is open. No hold waits on a
-  person without a limit.
+  C25, Q-113, v015 rule 3 (iii) and rule 11); the home stays held and only
+  the deadlines the accepted Review pause stops (hold end, 24-hour mark,
+  12-hour windows, second-offer window, signing deadline) pause while that
+  case is open. The no-show wait, the 24 hours for a record made without
+  signal, the support limits of other cases on the hold, the lister's 48
+  hours and the E5 and E13 money wait keep running, moved only by outages;
+  a limit reached while its facts are in doubt is not moved, and the row
+  the decided facts give takes effect at the later of the limit and the
+  decision (04-system-design "Restore case pause", F-017). A phone that
+  makes no contact within its 72 hours leaves its hold in Needs support,
+  bounded by C25. No hold waits on a person without a limit.
 - Who runs a restore: a person must (04-system-design "Operational
   ownership"); until an operator is named, RISK-122.
 
@@ -288,7 +309,7 @@ By trust boundary (04-system-design):
 | Phone app actions | tampering with times (phone clock) or locations | server time decides; offline records count only by the other party's time-based code; location with accuracy and mock flag; distance from SPIKE-003 (DEC-011, RISK-104, RISK-115) |
 | Offline record to server | replaying an old code, guessing a code, sending a record made elsewhere | codes tied to one viewing and a short time step; at most 3 code records per party per viewing; location still checked; delivery only within 24 hours (RISK-115) |
 | Offline record to server | a modified or rooted app on one side making the other side's code, to forge presence (avoid E7) or forge the other's absence | one code secret per party per viewing; each phone receives only its own; a received code is checked only by the server against the other party's secret; a record carrying a code made from the sender's own secret, or any other secret, is refused (F-002; VER-110, path P61) |
-| Action receipts | a phone forging a receipt to replay an action that never happened after a restore | receipts signed with a server key kept in the secret service; replay accepts only valid signatures, once per action id (F-008) |
+| Action receipts | a phone forging a receipt to replay an action that never happened after a restore; flooding the session-less replay connection (F-020) | receipts signed with a server key kept in the secret service; replay accepts only valid signatures, once per action id (F-008); the replay connection accepts nothing but signed receipts, gives no data back beyond an acknowledgement, and is rate-limited per phone and per address (value delegated) |
 | Uptime monitor and own health records | the service writing good health records while the outside cannot reach it | the external monitor's checks decide while it can be read; own records take over only when the monitor itself cannot be read (F-007, RISK-114) |
 | Staff website | a support member opens IDs; staff account takeover | IDs only for approver and backup; second factor; every view logged and reviewed by komy |
 | Vault | bulk theft of IDs; brute force of the ID marker | separate bucket and keys; view-only, no download; marker keyed with a secret held in the secret service (RISK-106) |
@@ -388,12 +409,33 @@ komy's proof (Q-057).
 
 ## Proposed questions
 For the lead to record and ask. Answer owner: komy, in the capacity named.
-None is proposed in this pass. Answered and removed: PQ-87 to PQ-93, PQ-95
+
+- **PQ-117 (non-blocking, Gate 4, before any real data is collected;
+  answer owner komy as data-owner; found while mapping the registration
+  record for F-019).** FR-025 keeps a lister's IDs, proofs and account
+  details "one year after their last listing ends" (FR-025 and (e)). A
+  person whose registration is refused, or who withdraws it, before any
+  listing goes live has no last listing, so v015 sets no period for their
+  IDs and account details. Options: (A) count the year from the refusal or
+  withdrawal, the same year as for listers (recommended: same length as
+  komy's rule, and the refusal decision itself is kept as a staff decision
+  under CON-005 either way); (B) delete the IDs and account details within
+  14 days of the refusal or withdrawal, keeping only the decision record
+  (less data kept, but a disputed refusal can no longer be checked against
+  the documents); (C) leave it to the Kenyan lawyer with FR-025 (h). Any
+  of them changes FR-025, so the answer needs a small requirements
+  amendment or a reading confirmed by komy; until then the design keeps
+  these records (no deletion it cannot ground) and no real data is
+  collected (Rollout step 5).
+
+None other is proposed in this pass. Answered and removed: PQ-87 to PQ-93, PQ-95
 to PQ-98, the requirements' PQ-100 to PQ-105 (Q-087 to Q-093, Q-095 to
 Q-105), and the first rework's PQ-108 to PQ-113 (Q-108 to Q-113, SRC-039;
 Q-108 recorded as DEC-010 and DEC-011; Q-109 to Q-113 written into
 requirements v015), with Q-114 to Q-116 applied (Q-114 in SRC-039; Q-115
-and Q-116 in the MANIFEST Questions register).
+and Q-116 in SRC-040, receipt user-turn:2026-12-24/Approve all (condition
+decisions and readings), carried by DEC-010 points 2 and 3 and DEC-011
+point 2).
 
 Still open, not re-proposed:
 - Q-094 (support team, registration approver and backup, who is told of
@@ -760,7 +802,7 @@ Evidence-owner: tester (building team)
 
 ## VER-106 - Restore drill with deletion replay
 Owning-gate: 4
-Method: drill: restore the database to an earlier point in the test copy, time it against 2 hours, replay the deletion log and check that no deleted record returns, record the restore as an outage window and check deadlines inside it moved, then run the provider reconciliation; with confirmed check-ins, answers and signatures made in the lost 5 minutes, check that the phones' signed receipts are replayed once each at their signed times and that no hold ends in E5 or E7 because of a lost check-in; check that a forged or unsigned receipt is refused; leave one hold unprovable and check it goes to Needs support with an automatic disagreement and ends in the decided row or E20 at 48 hours (F-008, C25, Q-113, path P77), and that the hold's other deadlines pause while that case is open (v015 rule 3 (iii)); the drill is run by the named operator before real money (RISK-122)
+Method: drill: restore the database to an earlier point in the test copy, time it against 2 hours, replay the deletion log and check that no deleted record returns, record the restore as an outage window and check deadlines inside it moved, then run the provider reconciliation; with confirmed check-ins, answers and signatures made in the lost 5 minutes, check that the phones' signed receipts are replayed once each at their signed times and that no hold ends in E5 or E7 because of a lost check-in; check that a forged or unsigned receipt is refused; leave one hold unprovable and check it goes to Needs support with an automatic disagreement and ends in the decided row or E20 at 48 hours (F-008, C25, Q-113, path P77); check that while that case is open only the hold end, the 24-hour mark, the 12-hour windows, the second-offer window and the signing deadline pause (v015 rule 3 (iii)), while the no-show wait, the 24 hours for a record made without signal (a record 1 minute late is refused), an open alert's 24 hours, a report's 3 days, the lister's 48 hours and the E13 money wait reach their limits moved only by the restore's outage window (F-017); with a test phone whose sign-up, sign-in and confirmed actions all fall in the lost window, and which the restored database does not know, check that at its next contact it sees the new restore number, resends its receipts without a session and its hold is rebuilt, and that a phone first contacting after 72 hours leaves its hold in Needs support (F-020); the drill is run by the named operator before real money (RISK-122)
 Environment: test copy with made-up data, every 3 months and before launch
 Evidence-owner: data-owner
 

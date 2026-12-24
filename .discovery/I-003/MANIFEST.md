@@ -10,12 +10,12 @@
 Initiative: I-003
 Title: Rental home app with checked video tours (Kenya first, Qatar later)
 Created: 2026-12-18T08:27:53Z
-Status: designing
-Current-owner: system-designer
+Status: design-review
+Current-owner: architecture-reviewer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: DEC-010 and DEC-011 decided by komy, superseding DEC-004 and DEC-006, requirements v015 approved → next: system-designer
+Latest-handoff: design v003 frozen sha256:8bad6b0d5a5a042fbaf4d9a5788fca41e53fe7a1438a37d88f6ad879bc9ffab5 against requirements v015, addresses design-001 F-001..F-016, DEC-010 and DEC-011 decided → next: architecture-reviewer
 
 ## Profile
 Profile: sensitive
@@ -77,6 +77,7 @@ Current-handoff: none
 | design/v002 | design | v002 | sha256:b7daa27358ef1930d71d6d1d5971307785e451c27601366a680100e34f0de3cc | withdrawn |
 | requirements/v014 | requirements | v014 | sha256:73d4572280e8a8012c2b45f730f973be39832dabb1de0a85402c7ad4c56902cd | withdrawn |
 | requirements/v015 | requirements | v015 | sha256:e72e646e204bcc05a6f2181d30dfdcdb6b88a89d340563cdab1b42ab8d937535 | approved |
+| design/v003 | design | v003 | sha256:8bad6b0d5a5a042fbaf4d9a5788fca41e53fe7a1438a37d88f6ad879bc9ffab5 | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -284,3 +285,4 @@ Coverage: requirements v015 sha256:e72e646e204bcc05a6f2181d30dfdcdb6b88a89d34056
 | 2026-12-24T18:23:09Z | requirements-approval | requirements-approved | system-designer | requirements v015 approved by komy (product-owner) against sha256:e72e646e204bcc05a6f2181d30dfdcdb6b88a89d340563cdab1b42ab8d937535 |
 | 2026-12-24T18:26:46Z | requirements-approved | options-review | lead (coordinating decisions owned by human:komy (product-owner); human:komy (risk-owner)) | DEC-010 (supersedes DEC-004) and DEC-011 (supersedes DEC-006) proposed, conditional approval per Q-108, requirements v015 approved |
 | 2026-12-24T18:28:13Z | options-review | designing | system-designer | DEC-010 and DEC-011 decided by komy, superseding DEC-004 and DEC-006, requirements v015 approved |
+| 2026-12-24T18:44:24Z | designing | design-review | architecture-reviewer | design v003 frozen sha256:8bad6b0d5a5a042fbaf4d9a5788fca41e53fe7a1438a37d88f6ad879bc9ffab5 against requirements v015, addresses design-001 F-001..F-016, DEC-010 and DEC-011 decided |

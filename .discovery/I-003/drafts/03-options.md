@@ -213,8 +213,12 @@ capacity named.
 Status at Gate 4 (2026-12-23): DEC-001, DEC-003, DEC-004, DEC-005, DEC-006
 decided (Option A, A, A, A, B); DEC-002 superseded by its identical
 replacement DEC-007, decided (Option A). DEC-008 (where personal data is
-hosted, data-owner, using SRC-029) is proposed with the Gate 4 design; see
-04-system-design and 05-data-and-risk.
+hosted, data-owner, using SRC-029) and DEC-009 are decided with the Gate 4
+design. DEC-004 is superseded by DEC-010 and DEC-006 by DEC-011 (both
+decided, Option A, Q-108): the same methods, with the trial results now
+due before anything real rather than before design approval; see
+04-system-design and 05-data-and-risk. The table below keeps the Gate 3
+records as written.
 
 | DEC | Choice | Owner | Recommendation (agent's, with confidence) |
 | --- | --- | --- | --- |
@@ -308,8 +312,11 @@ raise one.
   reviews/design-001.md): RQ-005 is done (SRC-029); PQ-85, Q-029 and Q-043
   are answered (Q-096, Q-095, Q-093); Q-012 lives on as Q-094 and PQ-86 is
   due before Gate 5. SPIKE-001 to SPIKE-003 and RQ-006 are not done: the
-  spikes need the test app in Kenya. 04-system-design ("Rollout", the
-  table of unmet conditions) states each unmet condition and its owner,
-  and PQ-108 asks komy whether design approval may be conditional on them
-  being met before any real person, home or payment enters the service.
-  Until komy answers, this list stands.
+  spikes need the test app in Kenya. komy chose conditional approval
+  (Q-108, SRC-039), recorded as DEC-010 (risk-owner, supersedes DEC-004)
+  and DEC-011 (product-owner, supersedes DEC-006): design approval may
+  proceed, and SPIKE-001 and SPIKE-003 must pass and the chosen provider
+  must confirm RQ-006's points in writing before any real person, home or
+  fee enters the service. 04-system-design ("Rollout", "Conditions before
+  anything real") states each condition, its owner and its status.
+  SPIKE-002 stays a DEC-009 check, not a condition of approval.

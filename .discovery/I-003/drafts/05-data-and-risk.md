@@ -6,17 +6,20 @@
 > accepts them, through `pex.sh risk accept`. None is accepted here. The
 > requirements' RISK-001 to RISK-020 stay as written; the design-time risks
 > below are new (RISK-101 onwards) and each names the requirement risks it
-> adds to. The baseline is requirements v013
-> (sha256:dfe1fc0720445ac79c088f43e23a09d73e357bcffd3bbbc3d395a4b164d03855);
-> every requirement id cited is a v013 node. DEC-008 is decided Option A and
-> DEC-009 Option A (direction kept, amendment carried into design, RQ-006
-> widened, lone offline renter case named as RISK-119). Q-094 is open and
-> non-blocking until Gate 5. How each requirement risk RISK-001 to RISK-020
-> is served or deferred is traced in 04-system-design "Coverage of
-> requirements v013" (F-014). This draft is the rework of
-> reviews/design-001.md: F-002, F-008, F-009, F-010, F-011, F-012, F-013 and
-> F-015 are answered here and in 04-system-design; the questions they raise
-> for komy are PQ-108 to PQ-113 below.
+> adds to. The baseline is requirements v015
+> (sha256:e72e646e204bcc05a6f2181d30dfdcdb6b88a89d340563cdab1b42ab8d937535);
+> every requirement id cited is a v015 node. DEC-008 is decided Option A,
+> DEC-009 Option A (direction kept, RQ-006 widened, lone offline renter case
+> named as RISK-119), and DEC-010 and DEC-011 Option A (superseding DEC-004
+> and DEC-006: no real person, home or fee until the Kenya trials pass and
+> the payment provider confirms in writing). komy's answers Q-108 to Q-116
+> (SRC-039 and the MANIFEST Questions register) are applied; the proposed
+> questions PQ-108 to PQ-113 of the first rework are answered and removed.
+> Q-094 stays open and non-blocking until Gate 5, narrowed: Q-111 answered
+> its weekend part. How each requirement risk RISK-001 to RISK-020 is served
+> or deferred is traced in 04-system-design "Coverage of requirements v015"
+> (F-014); how each finding of reviews/design-001.md is addressed is in
+> 04-system-design "Rework of design-001".
 
 ## Data concepts and ownership
 Owning capacity for every concept: data-owner (komy), unless noted.
@@ -44,14 +47,16 @@ and video service) and vault documents (sensitive store, ADR-005).
 | Payout number change | change id | landlord account | waiting 72 hours, active, frozen ("this was not me") | F-009; corner C26 |
 | Deadline | deadline id | hold | pending, fired, cancelled, shifted (pause or outage) | absolute server time |
 | Outage window | window id | source (our service, payment provider), start, end, length | recorded, applied | from monitor history and provider health checks; read-only after applied |
-| Outcome | hold id (one only) | hold, row (E1 to E24 "ends" rows of v013), strikes, money instruction | recorded, provisional (E5 and E7 until the no-show wait W ends; E13 money for 24 hours), final | never edited once final, except the E24 fraud strike added when fraud is found (rule 4) |
+| Outcome | hold id (one only) | hold, row (E1 to E24 "ends" rows of v015), strikes, money instruction | recorded, provisional (E5 and E7 until the no-show wait W ends; E13 money for 24 hours), final | never edited once final, except the E24 fraud strike added when fraud is found (rule 4) |
 | Money instruction | hold id + kind | outcome, provider transaction ids | queued, waiting (C12 window), sent, confirmed, failed, needs support | idempotency key |
+| Provider holding deadline and extension | hold id + extension number | money held for a hold, provider transaction id | current, extension sent, confirmed, refused or unconfirmed (alerted) | CON-004, Q-110; one row per extension |
+| Live-copy intake switch | change id | komy's staff account, evidence ids of the conditions met | off, on (sign-ups and listings), on (payments) | DEC-010, DEC-011; every change logged |
 | Payment event | provider event id | collect, late confirmation, reversal | received, re-queried, applied | late confirmations refunded (E16 (a)); reversals end a hold (E16 (b)) |
 | Subscription payment | payment id | lister account, month | pending, in grace (7 days), paid, lapsed | FR-003, BR-007 |
 | Strike | strike id | person account, hold or decision, row | pending (until W for E7), counting, expired after 12 months | removal at 3; an E24 fraud strike is dated the day the fraud is found and counts 12 months from then (C18, Q-104 (b)) |
 | Mismatch alert, report, disagreement, data request, reversal check | case id | hold or account | open, decided, defaulted by timer | support owns the decisions; a reversal check changes no fee or strike |
 | Reward points | ledger entry id | renter | credited, removed | amounts Q-037 |
-| Check-in and in-person code | fact ids in the hold log | hold | recorded with server time, code time if offline, arrival time, location, accuracy, mock-location flag | DEC-006, FR-029 |
+| Check-in and in-person code | fact ids in the hold log | hold | recorded with server time, code time if offline, arrival time, location, accuracy, mock-location flag | DEC-011, FR-029 |
 | Move-in photos | media id | renter, tenancy | kept until tenancy end + 1 year | tenancy end date: Q-055 |
 | Deletion log entry | entry id | kind, record id, rule, time | append-only | no deleted content |
 | Transfer register entry | provider id | provider, data kinds, location, safeguard terms, date checked | current, superseded | DEC-008 record of where personal data goes |
@@ -102,43 +107,42 @@ open). The nightly deletion job applies:
 | Payment, refund, reversal, dispute and deletion records | not deleted until the legal period is known (CON-005) | none yet |
 | Outage windows | with the payment and dispute records they affected (CON-005) | none yet |
 | Tenant permission record | open (Q-055); kept meanwhile | none yet |
+| Check-in records (online and offline) | kept as dispute records (CON-005); the precise location is replaced by the distance from the home and its accuracy 90 days after the hold's outcome is final, when no disagreement or complaint is open (FR-025 (a), Q-112) | log entry for each replacement |
+| Tape-measure photos and mismatch alert files | 2 years, like the mismatch records; the decision itself kept as a support decision (CON-005) (FR-025 (b)) | log entry |
+| Past-tenant reviews | kept and deleted with the listing; the reviewer's account link removed when their account is deleted (FR-025 (c); final rule with Q-026) | log entry |
+| Ask-the-home questions and answers; reward points | with the listing; reward points with the renter account (FR-025 (d)) | log entry |
+| Lister and landlord accounts (name, phone, payout number) | 1 year after their last listing ends, the same as their IDs; payment records stay under CON-005 (FR-025 (e)) | log entry |
+| Staff action log and ID viewer log | kept as CON-005 records until the legal period is known (FR-025 (f)) | none yet |
+| Signed contracts | until the tenancy ends plus 1 year, never before a tenancy end date is known (FR-025 (g), Q-055) | log entry |
+| A withdrawing lister's ID and proofs | 1 year after their last listing ends, for the Kenyan lawyer to confirm before any real data is collected (FR-025 (h), Q-015); if the lawyer says sooner, FR-025 needs an amendment (deletion within 14 days of the withdrawal) | vault delete confirmation and log entry |
 
-**Personal data that FR-025 does not name by kind (F-011).** Each concept
-of the data model is mapped below to an FR-025 or CON-005 kind. Where one
-clearly fits, the mapping is stated; where none fits, or where two kinds
-compete, the keeping period is the data-owner's choice and is asked in
-PQ-112, not decided here. Until PQ-112 is answered, nothing in this list is
-deleted (the safe default for CON-005), and no real data is collected
-(Rollout step 5 waits for PQ-112).
+**Every data concept mapped to an FR-025 or CON-005 kind (F-011).** komy
+approved the keeping periods (a) to (h) the first rework proposed (Q-112,
+SRC-039), and v015 FR-025 now states them; the table above applies them.
+The remaining concepts of the data model map as follows, each to a kind
+FR-025 or CON-005 names, so no data has an unset period:
 
-| Data | Fits FR-025 or CON-005 kind | Status |
-| --- | --- | --- |
-| Hold fact log: requests, answers, verdicts, signatures, timers, outage shifts | payment, refund and dispute records (CON-005): it is the evidence for who got the fee | mapping stated |
-| Check-in records (online and offline): location, accuracy, mock flag, codes | dispute records (CON-005) as evidence, but precise locations are more than the dispute needs once the outcome is final | PQ-112 (a) |
-| Tape-measure photos and mismatch alert case files | two kinds compete: "strike and mismatch records, 2 years" (FR-025) and "support decisions" (CON-005) | PQ-112 (b) |
-| Disagreement, report, reversal-check and data-request case files | dispute records (CON-005) | mapping stated |
-| Past-tenant reviews (FR-014) | none: not named; who may write them is open (Q-026) | PQ-112 (c) |
-| Ask-the-home questions and answers (FR-016) | the listing's content (deleted with the listing); the asker's account link removed when the renter account is deleted | PQ-112 (d), recommended mapping |
-| Reward points ledger | the renter account (1 year after last use) | PQ-112 (d), recommended mapping |
-| Shortlists (FR-017) | the renter account | mapping stated |
-| Push device tokens | the account they belong to; also dropped at sign-out | mapping stated |
-| Lister and landlord accounts: name, phone, payout number | none: FR-025 names renter accounts and lister IDs, not lister or landlord accounts | PQ-112 (e) |
-| Payout number change records | payment records (CON-005) | mapping stated |
-| Staff action log and ID viewer log | none clearly: they prove who saw IDs (NFR-003) and who decided (CON-005) | PQ-112 (f) |
-| Signed contracts and contract versions | none: not named in FR-025 | PQ-112 (g) |
-| Listing check history (dates and match counts) | the listing (public content) | mapping stated |
-| Action receipts on phones | 72 hours on the phone; the server copy is part of the hold fact log | mapping stated |
-| Own health records | with the outage windows (CON-005) | mapping stated |
-| Viewing code secrets | as in the table above (no personal content) | mapping stated |
+| Data | FR-025 or CON-005 kind (v015) |
+| --- | --- |
+| Hold fact log: requests, answers, verdicts, signatures, timers, outage shifts, extensions | payment, refund and dispute records (CON-005): it is the evidence for who got the fee |
+| Disagreement, report, reversal-check and data-request case files | dispute records (CON-005) |
+| Shortlists (FR-017) | the renter account |
+| Push device tokens | the account they belong to; also dropped at sign-out |
+| Payout number change records | payment records (CON-005) |
+| Contract versions attached to a listing, unsigned | the listing; the version shown at payment is kept with the hold's payment record (CON-005) |
+| Listing check history (dates and match counts) | the listing (public content) |
+| Action receipts on phones | 72 hours on the phone; the server copy is part of the hold fact log |
+| Own health records | with the outage windows (CON-005) |
+| Viewing code secrets | as in the table above (no personal content) |
+| Provider holding deadlines and extensions | payment records (CON-005) |
+| Live-copy intake switch log | staff action log (FR-025 (f)) |
 
-Withdrawal of hosting consent (s.49). Under FR-025 as approved, a lister
-who withdraws consent can no longer list, so their last listing ends then
-and their ID and proofs are deleted one year later. The v002 draft called
-this "the normal schedule". Whether s.49 allows keeping the documents
-abroad for that year after consent is withdrawn is a legal question for
-the data-owner and the Kenyan lawyer (Q-015), asked in PQ-112 (h). If the
-lawyer says they must go sooner, that is a change to FR-025 and needs a
-requirements amendment; the design does not shorten it on its own.
+Withdrawal of hosting consent (s.49). A lister who withdraws consent can
+no longer list, so their last listing ends then, and FR-025 (h) keeps their
+ID and proofs one year later, for the Kenyan lawyer to confirm before any
+real data is collected (Q-112, Q-015; Rollout step 5 waits for that
+answer). If the lawyer says they must go sooner, FR-025 needs the
+amendment it names; the design does not shorten it on its own.
 
 Backups: deleted data stays in database backups until they expire (35
 days, see below); the privacy notice says so, and a restore replays the
@@ -223,7 +227,9 @@ SRC-031, low; each to be confirmed in the provider's terms, RQ-009):
   (E16 (c)). A hold whose facts still cannot be proved goes to Needs
   support: a disagreement is opened for it automatically, the support team
   decides within 48 hours, or E20 refunds the renter with no strike (corner
-  C25, PQ-113). No hold waits on a person without a limit.
+  C25, Q-113, v015 rule 3 (iii) and rule 11); the home stays held and the
+  hold's own deadlines pause while that case is open. No hold waits on a
+  person without a limit.
 - Who runs a restore: a person must (04-system-design "Operational
   ownership"); until an operator is named, RISK-122.
 
@@ -279,7 +285,7 @@ By trust boundary (04-system-design):
 | --- | --- | --- |
 | Public pages | scraping listings to copy them elsewhere for scams; finding exact homes | rate limits; watermark with listing id on video frames; signed, time-limited playback links; no exact address or precise point (ADR-005) |
 | Phone app sign-in | account takeover by SIM swap or code theft, then redirecting a payout or approving a listing | device-bound sessions; code re-asked for sensitive actions; a payout number change waits 72 hours with no payout to the new number, a notice and a "this was not me" freeze go to the old number, and a name check runs where the provider offers one; no staff check, so the approver's role stays as FR-024 sets it (F-009, RISK-103) |
-| Phone app actions | tampering with times (phone clock) or locations | server time decides; offline records count only by the other party's time-based code; location with accuracy and mock flag (DEC-006, RISK-104, RISK-115) |
+| Phone app actions | tampering with times (phone clock) or locations | server time decides; offline records count only by the other party's time-based code; location with accuracy and mock flag; distance from SPIKE-003 (DEC-011, RISK-104, RISK-115) |
 | Offline record to server | replaying an old code, guessing a code, sending a record made elsewhere | codes tied to one viewing and a short time step; at most 3 code records per party per viewing; location still checked; delivery only within 24 hours (RISK-115) |
 | Offline record to server | a modified or rooted app on one side making the other side's code, to forge presence (avoid E7) or forge the other's absence | one code secret per party per viewing; each phone receives only its own; a received code is checked only by the server against the other party's secret; a record carrying a code made from the sender's own secret, or any other secret, is refused (F-002; VER-110, path P61) |
 | Action receipts | a phone forging a receipt to replay an action that never happened after a restore | receipts signed with a server key kept in the secret service; replay accepts only valid signatures, once per action id (F-008) |
@@ -304,10 +310,10 @@ By trust boundary (04-system-design):
 | A lister removing the tour during a hold to avoid a strike | listers cannot remove a tour or listing while a hold runs; only tenant withdrawal or staff removal ends a hold as E24 |
 | A tenant withdrawal staged by the lister to escape a hold | E24 refunds the renter; fraud found later gives 1 strike to whoever listed the home (R-33), and forged documents or fraud allow removal at once (FR-031) |
 | A renter at a home with signal claiming "no signal" to avoid a verdict | an online check-in is preferred whenever the phone has signal; a record made without signal counts only with the code the other party's phone showed, which the renter's phone cannot make (one secret per party, F-002), so a lone renter cannot use it; the support team sees signal state and arrival time in a disagreement |
-| A renter who missed a confirmed viewing (E5 provisional) making a report of renting elsewhere during the 24-hour wait, hoping the lister stays silent | depends on PQ-109: under option A the presence row stands and the report cannot turn E5 into a refund; under option B it can (RISK-019) |
+| A renter who missed a confirmed viewing (E5 provisional) making a report of renting elsewhere during the 24-hour wait, hoping the lister stays silent | settled by Q-109 (v015 rule 10, E5): the report is checked only after the no-show facts are settled, and a final E5 ends the hold with its own fee whatever the report says, so the report cannot turn E5 into a refund; the report is closed undecided and never counts as found false (RISK-019) |
 | A renter blocking a competitor's home with a hold or a false alert | the fee is at stake (E12, E2); false alerts lose points; repeat false reporters can be removed (R-29) |
 | A lister creating fake renters to collect check rewards or fake matches | rewards only for renters with a paid hold and a check-in near the home; one reward per hold; flags for the same device or payout number on both sides |
-| Faked check-in with a mock-location app | mock flag recorded (Android, all launch phones); in-person code; disagreement route (RISK-104) |
+| Faked check-in with a mock-location app | mock flag recorded (Android, all launch phones); in-person code; disagreement route; the at-the-home distance set from SPIKE-003 before any real hold (DEC-011, RISK-104) |
 | Holding back an offline record to see how things go, then sending it | the record counts by its code time, not its arrival, and only if it arrives within 24 hours of the check-in window closing (R-32); facts in between are applied in order; no money or strike moves before those 24 hours end (Q-101) |
 | Social engineering of support to open an ID or change a payout number | support cannot do either; IDs only through the approver's and backup's logged view; a payout number is changed only by the landlord in the app, with the code, the notice to the old number and the 72-hour wait |
 | Silent-lister trap: a renter's false report to force E9 (b) | the lister is asked automatically at the report moment by push and text (Q-088) and has 48 hours; a renter's report found false is E19 (RISK-019) |
@@ -334,9 +340,9 @@ By trust boundary (04-system-design):
   clock (NFR-010); see and correct through the app where possible; delete
   through the deletion job, except records the law requires to keep, which
   the answer names; withdrawing hosting consent means the person can no
-  longer list; how long their documents may then stay abroad is routed to
-  the data-owner and the lawyer (PQ-112 (h), Q-015), see "Retention,
-  residency and deletion".
+  longer list; their documents stay one year after their last listing
+  ends (FR-025 (h), Q-112), for the lawyer to confirm before any real data
+  (Q-015), see "Retention, residency and deletion".
 - Impact assessment: the designer recommends a data protection impact
   assessment before real data, done with a Kenyan data protection
   specialist (human specialist recommended; Q-015), because IDs, home
@@ -371,7 +377,7 @@ komy's proof (Q-057).
 | Provider and app disagree on money | daily reconciliation | money with the wrong party | support case; provider correction | komy |
 | Database lost or corrupted | health checks | outage; up to 5 minutes of confirmed actions lost | point-in-time restore (RPO 5 minutes, RTO 2 hours) by the named operator's runbook (manual), deletion replay, replay of phones' signed receipts, reconciliation, outage window; unprovable holds to Needs support with an automatic disagreement (C25) | operator, building team, komy (RISK-122 until an operator is named) |
 | Key service access lost | vault and marker errors | IDs unreadable, marker check fails | provider recovery with komy's break-glass account and the operator (manual); sign-ups paused until restored | komy, operator |
-| A hold still running near the provider's holding limit P | the hold's T0 + P minus 72 hours and minus 24 hours | the provider could settle, return or freeze the money outside any row | extension instruction if the provider offers it; otherwise the behaviour komy picks in PQ-110; real payments stay off until then | support, komy |
+| A provider holding extension refused or not confirmed | extension sent 72 hours before each holding deadline and re-queried; alert on refusal, and at 24 hours before the deadline if still unconfirmed | the provider could settle, return or freeze the money outside any row | retries within the ADR-003 limits; support and komy alerted at once to settle with the provider before the deadline; a provider that does not extend as it confirmed in writing breaks CON-004 (Q-110), so komy reviews the provider choice (DEC-003); real payments stay off until a provider confirms extension in writing (RISK-102) | support, komy |
 | Vault reached outside the server | data-access audit log on the vault and key | IDs seen by someone other than the approver or backup | alert at once; break-glass record; breach procedure if unexplained (NFR-004) | komy as data-owner, approver |
 | Text messages not delivered | delivery reports | listers miss requests | push and in-app copies; deadlines unchanged (owner rule) | support |
 | Measuring module wrong on a phone model | mismatch reports about size; spike results | wrong sizes shown | server switch to hand measurement for that model | building team |
@@ -382,271 +388,75 @@ komy's proof (Q-057).
 
 ## Proposed questions
 For the lead to record and ask. Answer owner: komy, in the capacity named.
-Answered and removed: PQ-87 to PQ-93, PQ-95 to PQ-98 and the requirements'
-PQ-100 to PQ-103, PQ-104 and PQ-105 (Q-087 to Q-093, Q-095 to Q-105;
-Q-104 and Q-105 in SRC-037, applied to corners C17, C18, C20 and C23 of
-04-system-design). Two parts remain, neither re-proposed as a question
-here: the value of the after-hold cap A waits on RQ-006 (1) and komy's
-approval before real payments; Q-105 (b) (no new reservation after a
-reversal until the support check closes) is parked for a later release by
-komy's answer Q-106 ("Later release", SRC-038), not designed or tested
-now; the lead carries it into the Gate 5 delivery map as a later-release
-item. Recorded and still open, not re-proposed: Q-094 (support team,
-approver and backup, who is told of night outages, monthly cost ceiling;
-design estimate about USD 90 to 430), non-blocking until Gate 5, except
-that its weekend part is now PQ-111, because a working-days clock would
-change owner time limits.
+None is proposed in this pass. Answered and removed: PQ-87 to PQ-93, PQ-95
+to PQ-98, the requirements' PQ-100 to PQ-105 (Q-087 to Q-093, Q-095 to
+Q-105), and the first rework's PQ-108 to PQ-113 (Q-108 to Q-113, SRC-039;
+Q-108 recorded as DEC-010 and DEC-011; Q-109 to Q-113 written into
+requirements v015), with Q-114 to Q-116 applied (Q-114 in SRC-039; Q-115
+and Q-116 in the MANIFEST Questions register).
 
-Proposed in this pass (rework of reviews/design-001.md). The designer
-decides none of them. "Money and strikes" says what each option does to
-who gets the fee and who gets strikes; "Gap" says when an option needs a
-rule requirements v013 does not hold.
+Still open, not re-proposed:
+- Q-094 (support team, registration approver and backup, who is told of
+  night outages, monthly cost ceiling; design estimate about USD 90 to
+  430), non-blocking until Gate 5. Narrowed: its weekend part is answered
+  by Q-111 (support limits count every day), so what remains is the names,
+  the night-outage contact and the ceiling.
+- The value of the after-hold cap A (Q-105 (a), A = P minus 411.5 hours,
+  04-system-design corner C23) waits on RQ-006 (1) and komy's approval
+  before real payments.
+- Q-105 (b) (no new reservation after a reversal until the support check
+  closes) is parked for a later release by komy's answer Q-106 ("Later
+  release", SRC-038), not designed or tested now; the lead carries it into
+  the Gate 5 delivery map as a later-release item.
+- Stated plainly, conditional on RQ-006: if every provider sets a total
+  limit on extensions, a hold that runs past that total has no row in v015
+  (Q-110 chose extension, not the fallback ending). That case goes to komy
+  as sponsor under DEC-003 before a provider is chosen; real payments stay
+  off meanwhile. The designer does not propose a rule for it now, because
+  RQ-006 may show it never arises.
 
-**PQ-108 (F-001) - May the design be approved before the Kenya field
-tests and the payment company's answers?** Class: blocking, before design
-approval. Answer owners: komy as risk-owner (DEC-004: the measuring method
-"is confirmed by the SPIKE-001 result before Gate 4 design approval"), as
-product-owner (DEC-006: the at-the-home distance "is set from SPIKE-003
-and reported to komy before design approval"), and as sponsor (RQ-006,
-listed in 03-options before Gate 4 approval; DEC-003 itself needs it only
-before a provider is chosen). Why: the field tests need a test app in
-Kenya and the person komy has there (Q-083), so they cannot run before the
-design is approved unless the throwaway test app is built first.
-- Option A, conditional approval (recommended). Approve the design with
-  the measuring default, the distance and the provider's holding limit P
-  as pending values, on these conditions: SPIKE-001, SPIKE-002 and
-  SPIKE-003 run and are recorded as evidence and reported to komy before
-  the first real lister or home enters the service (Rollout step 5); the
-  risk-owner accepts the measuring result and the product-owner the
-  distance at that point; the existing fallbacks apply (if SPIKE-001
-  fails, hand measurement becomes normal under Q-050; if SPIKE-003 finds
-  no distance that separates, DEC-006 returns to komy); RQ-006 is answered
-  before a provider is chosen and before real payments (Rollout step 6).
-  Because DEC-004 and DEC-006 cannot be edited, the lead records this as
-  superseding decisions (DEC-010 for DEC-004 and DEC-011 for DEC-006, the
-  same options with the new timing), which the designer drafts if komy
-  chooses A. Money and strikes: none moves on an unmeasured value, because
-  until the conditions are met no real fee is taken and no real hold
-  exists (test copies use a test distance); E5, E7 and E13 use the
-  measured distance from the first real hold. Cost and time: the build
-  can start at once; if the field results force a change (for example a
-  distance too wide to tell a home from its street), the check-in part is
-  reworked before the pilot. Gap: none.
-- Option B, wait. Keep the conditions as DEC-004 and DEC-006 wrote them:
-  build only the throwaway test app now (about 3 days), run the field days
-  when the person in Kenya is free, get RQ-006's written answers, then
-  approve. Money and strikes: as A. Cost and time: design approval and
-  the whole build wait for the test app, the field days and the
-  provider's replies, with no date known. Gap: none.
-- Option C, decide without the tests. Superseding decisions drop the
-  conditions: the camera method and a fixed distance are chosen now
-  without measurement. Money and strikes: E5, E7 and E13 (who gets the
-  fee, and E7's lister strikes) would rest on a number nobody has
-  measured. Not recommended. Gap: none, but it reverses what the
-  risk-owner and product-owner acknowledged.
-- Recommendation: A. Confidence: medium.
-
-**PQ-109 (F-003) - A report of renting elsewhere made during the 24-hour
-no-show wait: does the no-show row or the report decide?** Class: blocking,
-before design approval (CON-007: a path the table does not settle goes to
-komy). Answer owner: komy as product-owner. Why: v013 says a report
-pauses the home and the lister is asked at once (Q-088), and while a report
-is open only the report's rows can end the hold (rule 10, reading R-27
-(d)); it also says E5 and E7 become final when the 24-hour wait ends (Q-101).
-When a report is made during that wait, the owner rows do not say which
-wins, except that "whichever happened first" settles E9 against E7 (the
-lister's absence came first: E7's refund and strikes).
-- Option A, the no-show facts first (recommended). The report is accepted
-  and the lister asked at once, but E5 or E7 becomes final at the end of the
-  wait as the check-in records say (or as a counted late record changes
-  them); the report then closes with no further effect on this hold. If a
-  counted late record shows both were there, the report goes on under rule
-  10. Money and strikes: E5 (renter did not come): fee to the landlord, no
-  strike, whatever the report; E7 (lister absent): full refund and the E7
-  strikes (1 to the agent or caretaker who listed and 1 to the landlord,
-  or 1 to a landlord who listed), whatever the report. A renter who missed
-  the viewing cannot turn the landlord's fee into a refund by reporting,
-  and a renter's false report cannot cost an absent lister's renter the
-  refund. Gap: none; it refines the design input R-27 (d) by letting E5 and
-  E7 end a hold while such a report is open, which is why komy is asked.
-- Option B, the report first. Rule 10 as written: while the report is open,
-  only its own rows (and E15, E16 (b), E24, E20, E1) end the hold. Money and
-  strikes with E5 provisional: lister silent 48 hours: E9 (b), refund and
-  strikes; found true: E9 (c), refund and 1 landlord strike; admitted: E9
-  (d), refund, no strike; renter's report false: E19, fee to the landlord;
-  undecided at 3 days: E20, refund, no strike. With E7 provisional: true,
-  admitted or silent: refund and the E7 strikes (Q-074 point 1); renter's
-  report false: E19, fee to the landlord and no strike for the absent
-  lister; undecided at 3 days: E20, refund, no strike. The home stays held
-  up to 3 days after the report. Gap: none.
-- Recommendation: A, because the check-in facts happened first, which is
-  the principle komy set in Q-074 point 1, and it closes the route by which
-  a renter who did not come reports to get a refund (RISK-019). Confidence:
-  medium.
-
-**PQ-110 (F-005) - What happens if a hold is still running when the
-payment company's holding limit comes?** Class: blocking, before design
-approval. Answer owners: komy as sponsor (DEC-003, the provider) and as
-product-owner (the hold end states). Why: outages and repeated reviews (a
-second rejected alert, a second support-team report found false) have no
-cap in v013, so a hold can in rare cases outlast any provider's limit P,
-and no row says who gets the fee then (04-system-design "Longest hold").
-- Option A, providers that can extend (recommended first). Choose only a
-  provider that can extend a hold by an instruction from the server (RQ-006
-  (1)); the server extends 72 hours before the limit, as often as needed.
-  Money and strikes: no change to any row. Cost: fewer providers qualify;
-  RQ-001 found none yet confirmed even to hold (SRC-025), so possibly none.
-  Gap: none.
-- Option B, a new ending (recommended fallback if no provider can extend).
-  When a hold is still running 24 hours before the provider's limit and
-  cannot be extended, it ends with a full refund to the renter and no
-  strike, like E20. Money and strikes: the landlord loses a fee the hold
-  might still have given them (for example E13, E17 (b) or E19 not yet
-  reached); strikes the hold's facts pointed to but had not yet given (for
-  example a provisional E7) are not given; the renter is always refunded.
-  It should be rare (it needs repeated reviews or long outages). Gap: yes,
-  a new "ends" row that v013 does not hold, so a requirements amendment.
-- Option C, cap the stretching. Only the first rejected alert and the first
-  support-team report found false in a hold move its end; later ones are
-  still decided but do not move it. Money and strikes: the renter has less
-  time to view or sign after repeated reviews, so more holds end in rows
-  that pay the landlord (E12, E13, E17 (b)). It does not cap outages, so it
-  must be combined with A or B. Gap: yes, it changes E11 and rule 13 for
-  repeats, a requirements amendment.
-- Recommendation: A, with B as the fallback, decided now so the design has
-  an answer whichever provider RQ-006 finds. Confidence: medium.
-
-**PQ-111 (F-006, Q-094 weekend part) - May the support time limits ever
-run on working days only?** Class: non-blocking for design approval (the
-design builds elapsed time every day, as v013 says), due with Q-094 before
-slicing. Answer owners: komy as product-owner (NFR-007, NFR-009) and as
-sponsor (staff cost). Why: v013 states the 24 hours for alerts, 48 hours
-for other disagreements and 3 days for reports as elapsed time.
-- Option A, every day (recommended). Keep v013 as written; staff or a rota
-  covers weekends and nights. Money and strikes: any case not decided in
-  time ends in E20: the renter is refunded, the landlord loses a fee they
-  might have kept, and no strike is given from that case. Hold lengths do
-  not change. Cost: weekend cover. Gap: none.
-- Option B, working days only. Support limits count working days.
-  Money and strikes: fewer automatic refunds; renters wait longer for a
-  decision (a Friday-evening alert could wait until Monday evening), holds
-  last longer, the longest hold and the after-hold cap A must be
-  recalculated, and the payment company must hold longer. The lister's 48
-  hours to answer a report stay elapsed time. Gap: yes, it changes
-  NFR-007, NFR-009, rule 10 and E20, so a requirements amendment.
-- Recommendation: A. Confidence: medium.
-
-**PQ-112 (F-011) - Keeping periods for the personal data your rules do not
-name.** Class: non-blocking for design approval; due before any real data
-is collected (Rollout step 5). Answer owner: komy as data-owner; item (h)
-also needs the Kenyan lawyer (Q-015). Until answered, none of these is
-deleted (see "Retention, residency and deletion"). Recommended for each:
-- (a) Check-in records (location, accuracy, codes): kept as dispute records
-  (CON-005), but the precise location is replaced by "distance from the
-  home and accuracy" 90 days after the hold's outcome is final, when no
-  disagreement or complaint is open.
-- (b) Tape-measure photos and mismatch alert files: 2 years, like the
-  mismatch records of FR-025; the decision itself is kept as a support
-  decision (CON-005).
-- (c) Past-tenant reviews: kept with the listing and deleted with it; the
-  reviewer's account link removed when their account is deleted; final
-  rule with Q-026.
-- (d) Ask-the-home questions and answers with the listing; reward points
-  with the renter account.
-- (e) Lister and landlord accounts (name, phone, payout number): deleted 1
-  year after their last listing ends, the same as their IDs; payment
-  records stay under CON-005.
-- (f) Staff action log and ID viewer log: kept as CON-005 records until the
-  legal period is known, because they prove who opened IDs (NFR-003) and
-  who decided disputes.
-- (g) Signed contracts: kept until the tenancy ends plus 1 year, like the
-  move-in photos, never before a tenancy end date is known (Q-055).
-- (h) A lister who withdraws hosting consent: FR-025 keeps their ID and
-  proofs one year after their last listing ends. The lawyer confirms
-  whether s.49 allows that year abroad after withdrawal; if not, FR-025
-  needs an amendment (delete within 14 days of the withdrawal).
-Money and strikes: no fee changes. Evidence kept shorter than 12 months
-could weaken the record behind a strike, which counts for 12 months, so
-none of the periods recommended is shorter. Gap: (h) may need a
-requirements amendment; the others fill kinds FR-025 does not name.
-Confidence: medium.
-
-**PQ-113 (F-004, F-008, F-009) - Three timing answers of the design
-(corners C24, C25 and C26 of 04-system-design).** Class: blocking, before
-design approval (money moments). Answer owners: komy as product-owner (C24,
-C25; C26 for the payout moment of FR-021) and as risk-owner (C26, the
-security control of RISK-103).
-- (a) C24, after a disagreement is decided "both were there". Option A
-  (recommended): the hold runs to the later of its end and 3 hours after
-  the decision, so the renter can record a match or mismatch, as komy chose
-  for a late record (Q-104 (a)); the home stays held while the support
-  team decides. Money and strikes: the renter can still reach E1 (fee to
-  the landlord at signing), E10 (refund and strikes) or E13 (fee to the
-  landlord); the longest hold becomes about 16 days (384.5 hours) and the
-  after-hold cap A = P minus 363.5 hours. Gap: yes, stated plainly: rule
-  3 and NFR-001 list what may move the hold end, and this wait is not in
-  the list, so it needs komy and may need a requirements amendment.
-  Option B, inside v013: the hold ends when the 24-hour wait ends; the
-  decision names E5, E7, or E13 when both were there with no verdict.
-  Money and strikes: a renter wrongly recorded absent and then found
-  present has had no chance to give a verdict, and the fee goes to the
-  landlord (E13). Recommendation: A.
-- (b) C25, a hold whose facts are lost in a restore. Option A
-  (recommended): the server opens a disagreement for it at once; the
-  support team decides within 48 hours or E20 refunds the renter with no
-  strike. Money and strikes: the landlord may lose a fee the lost facts
-  would have given; no strikes. Gap: v013 names a disagreement as raised
-  by a party; holding the home while it is decided has the same gap as
-  (a). Option B: end every such hold at once with a full refund and no
-  strike. Money and strikes: the same for the landlord, but sooner and with
-  no chance to recover the facts. Gap: a new ending, a requirements
-  amendment. Recommendation: A.
-- (c) C26, a payout due while a landlord's payout number change waits 72
-  hours. Option A (recommended): pay the previous verified number at the
-  row's moment; only if that fails, pay the new number at the end of the
-  wait. Money and strikes: the landlord is paid on time in every normal
-  case and up to 72 hours late only when the old number no longer works; a
-  thief who changed the number gets nothing. Option B: hold every payout
-  during the wait. Money: up to 72 hours late whenever a change is
-  waiting, which moves the moment E1, E5, E13, E17 (b), E19, E2 and E3
-  name. Option C: no wait. Money: paid on time, but a stolen phone number
-  can redirect a fee (RISK-103). Gap: none for A or C; B changes the
-  payout moments of FR-021. Recommendation: A.
-- Confidence: medium.
-
-Research for the researcher, widened by DEC-009: **RQ-006** (DEC-003;
-timebox 2.5 hours, follow-up to RQ-001; replaces the wording in
+Research for the researcher, widened by DEC-009 and by Q-110: **RQ-006**
+(DEC-003; timebox 2.5 hours, follow-up to RQ-001; replaces the wording in
 03-options). From at least two providers listed in the Central Bank of
 Kenya's directory of authorised payment service providers (open the
 directory itself), get the provider's own written answer (documentation
 page opened in full, or a sales reply) to: (1) can a merchant keep a
-collected M-Pesa payment without it being settled to the merchant's own bank
-or M-Pesa account for at least 17 days (the flow's longest hold is about 16
-days, 384.5 hours, with one disagreement decided at its limit, one rejected
-alert and one support-team report found false, plus any outage time,
-04-system-design "Longest hold"), what is the provider's
-longest holding period, and can a hold be extended by an instruction sent by
-software; (2) can it then be paid to a third party's M-Pesa or bank account,
-or refunded to the payer, by an instruction sent by software, within 3 days;
-(3) where does the money sit meanwhile (provider's trust or client account,
-or the merchant's); (4) refund time for a standard M-Pesa payment; (5) can a
-monthly subscription be taken by M-Pesa; (6) does the provider confirm a
-collected payment, or report that it failed, within 10 minutes, by signed
-notice and by a status query (E16 (a)); (7) does the provider tell the
-merchant about a reversal of a collected payment, by signed notice and
-status query, and for how long after payment a reversal can happen (E16
-(b)); (8) does it offer a status page or health query the server can poll
-each minute to detect its own outages (E16 (c)); (9) what the provider does
-when its holding period ends with no instruction (settles to the merchant,
-returns to the payer, or freezes), and whether it warns beforehand
-(F-005, PQ-110); (10) can it check the registered name of an M-Pesa number
-before a payout (F-009). Generic queries only; any
-contact with a provider's sales team is made by komy or the lead, not with
-project or personal details in research tools. Stop: two authorised
-providers answer all ten points from their own material. The answer to
-(1) sets the after-hold cap A (Q-105 (a), A = P minus 363.5 hours,
-04-system-design corner C23); if no provider can hold 384.5 hours, DEC-003
-returns to komy (sponsor) before a provider is chosen.
+collected M-Pesa payment without it being settled to the merchant's own
+bank or M-Pesa account for at least 19 days (the flow's longest hold is
+about 18 days, 432.5 hours, with one presence disagreement decided at its
+limit followed by the 3 hours of rule 3 (ii), one rejected alert, one
+support-team report found false and one restore case decided at its limit,
+plus any outage time, 04-system-design "Longest hold"); what is the
+provider's single holding period P1 and its longest total holding P with
+extensions; (1a) written confirmation that it extends the holding time on
+an instruction sent by software (CON-004, Q-110, VER-048): how far ahead
+of the deadline the instruction must come, how long each extension lasts,
+how often it may be repeated, whether there is a total limit, its cost,
+whether the extension is confirmed by notice and by status query, and what
+happens when an extension instruction fails; (2) can it then be paid to a
+third party's M-Pesa or bank account, or refunded to the payer, by an
+instruction sent by software, within 3 days; (3) where does the money sit
+meanwhile (provider's trust or client account, or the merchant's); (4)
+refund time for a standard M-Pesa payment; (5) can a monthly subscription
+be taken by M-Pesa; (6) does the provider confirm a collected payment, or
+report that it failed, within 10 minutes, by signed notice and by a status
+query (E16 (a)); (7) does the provider tell the merchant about a reversal
+of a collected payment, by signed notice and status query, and for how
+long after payment a reversal can happen (E16 (b)); (8) does it offer a
+status page or health query the server can poll each minute to detect its
+own outages (E16 (c)); (9) what the provider does when a holding period
+ends with no instruction or a refused extension (settles to the merchant,
+returns to the payer, or freezes), and whether it warns beforehand (F-005);
+(10) can it check the registered name of an M-Pesa number before a payout
+(F-009). Generic queries only; any contact with a provider's sales team is
+made by komy or the lead, not with project or personal details in research
+tools. Stop: two authorised providers answer all points from their own
+material. The answers to (1) and (1a) set the after-hold cap A (Q-105 (a),
+A = P minus 411.5 hours, corner C23) and meet the provider condition of
+DEC-010 (1) (c) and DEC-011 (1) (c) when the chosen provider confirms in
+writing; if no authorised provider extends on instruction, or every one
+sets a total limit below what the flow can need, DEC-003 returns to komy
+(sponsor) before a provider is chosen.
 
 Research for the researcher: **RQ-009** (1 hour, with vendor pages allowed
 for fetching): (a) Cloud SQL for PostgreSQL in africa-south1 with
@@ -680,10 +490,10 @@ Residual: yes
 Owning-gate: 4
 Links: BR-008, FR-021, CON-004, RISK-004
 Verification: VER-102, VER-048
-Statement: A payout or refund instruction is lost, repeated, or applied differently by the provider, a late confirmation or reversal is missed, or the provider cannot hold funds as long as the flow's longest hold (about 16 days, 384.5 hours, plus outage time, longer after E14 (a) or after repeated reviews), cannot confirm within 10 minutes, or does not report reversals, so a renter or landlord is paid wrongly or late.
+Statement: A payout or refund instruction is lost, repeated, or applied differently by the provider, a late confirmation or reversal is missed, or the provider does not keep funds held as long as a hold runs (about 18 days, 432.5 hours, with one of each review and restore case, plus outage time, longer after E14 (a) or after repeated reviews), fails to extend its holding time as it confirmed in writing (Q-110), cannot confirm within 10 minutes, or does not report reversals, so a renter or landlord is paid wrongly or late.
 Likelihood: medium
 Impact: high
-Treatment: proposed reduce: outbox with idempotency keys, re-query before acting on webhooks, automatic refund of late confirmations, E16 (b) on reversal, daily reconciliation, 24-hour alert inside the 3-day refund limit, sandbox until the lawyer confirms; provider chosen only after written confirmation (DEC-003) of the ten points of the widened RQ-006, including the longest hold, extension by instruction, what happens at the end of its holding period, the 10-minute confirmation and reversal notices; E14 (a) bounded by the after-hold cap A = P minus 363.5 hours (Q-105 (a), corner C23); alerts at T0 + P minus 72 and minus 24 hours with an extension instruction where offered; the missing outcome for a hold that reaches P is not accepted away here but put to komy in PQ-110 before design approval, and real payments stay off until it is answered; what remains after PQ-110 (for example a provider that fails to extend as promised) is the residual; acceptance is the risk-owner's decision
+Treatment: proposed reduce: outbox with idempotency keys, re-query before acting on webhooks, automatic refund of late confirmations, E16 (b) on reversal, daily reconciliation, 24-hour alert inside the 3-day refund limit, sandbox until the lawyer confirms; provider chosen only after written confirmation (DEC-003, DEC-010, DEC-011) of the points of the widened RQ-006, including extension of the holding time on instruction (CON-004, Q-110, VER-048), what happens when a holding period ends or an extension fails, the 10-minute confirmation and reversal notices; the server extends 72 hours before each holding deadline with the key "hold id + extension number", confirms by re-query and alerts on refusal or no confirmation; E14 (a) bounded by the after-hold cap A = P minus 411.5 hours (Q-105 (a), corner C23); if every provider sets a total limit on extensions, the hold past it has no v015 row and goes to komy under DEC-003 before a provider is chosen, with real payments off meanwhile; what remains (a provider that fails to extend as it confirmed, or an outage longer than its margin) is the residual; acceptance is the risk-owner's decision
 Acceptance-owner: risk-owner
 Residual: yes
 
@@ -694,7 +504,7 @@ Verification: VER-103
 Statement: Someone takes over a landlord's phone number (for example by SIM swap) and changes the payout number or approves a listing made by a scammer.
 Likelihood: medium
 Impact: high
-Treatment: proposed reduce: device-bound sessions, code re-asked for sensitive actions, a payout number change held 72 hours with no payout to the new number, a notice and a "this was not me" freeze to the old number, a name check of the new number where the provider offers one (RQ-006 (10)); no staff check, so the approver's duties stay as FR-024 sets them; a payout due during the wait goes to the previous verified number at its row's moment (corner C26, PQ-113); remaining: a takeover that also controls the old number, or a landlord who does not see the notice for 72 hours; acceptance is the risk-owner's decision
+Treatment: proposed reduce: device-bound sessions, code re-asked for sensitive actions, a payout number change held 72 hours with no payout to the new number, a notice and a "this was not me" freeze to the old number, a name check of the new number where the provider offers one (RQ-006 (10)); no staff check, so the approver's duties stay as FR-024 sets them; a payout due during the wait goes to the previous verified number at its row's moment (corner C26, Q-113, FR-021); remaining: a takeover that also controls the old number, or a landlord who does not see the notice for 72 hours; acceptance is the risk-owner's decision
 Acceptance-owner: risk-owner
 Residual: yes
 
@@ -705,7 +515,7 @@ Verification: VER-104, VER-044
 Statement: A renter or lister taps check-in from elsewhere using a location-faking app, or the phone reports a wrong place, so E5, E7 or E13 moves the fee to the wrong party.
 Likelihood: medium
 Impact: medium
-Treatment: proposed reduce: location with accuracy and the Android mock flag recorded (all launch phones are Android, CON-008), distance from SPIKE-003 (DEC-006), in-person code as evidence, the 24-hour wait before money moves (Q-090) with the disagreement route; iPhones, added later, give no mock flag; acceptance is the risk-owner's decision
+Treatment: proposed reduce: location with accuracy and the Android mock flag recorded (all launch phones are Android, CON-008), distance from SPIKE-003, set before any real hold (DEC-011), in-person code as evidence, the 24-hour wait before money moves (Q-090) with the disagreement route; iPhones, added later, give no mock flag; acceptance is the risk-owner's decision
 Acceptance-owner: risk-owner
 Residual: yes
 
@@ -760,7 +570,7 @@ Verification: VER-107, VER-052
 Statement: With the support team, approver and backup unnamed (Q-094), alerts, reports and disagreements pass their limits, so renters are refunded automatically (E20) and landlords lose fees they would have kept, and registrations wait past 2 working days.
 Likelihood: high
 Impact: medium
-Treatment: proposed reduce: countdown screens and alerts at 50% and 75% of each limit, limits on elapsed time every day as v013 states them (a working-days clock would need a requirements amendment, PQ-111), komy alerted at 20 hours on alerts, the support team named before real data (Rollout step 5, VER-107), the pilot measures workload (VER-033); acceptance is the risk-owner's decision
+Treatment: proposed reduce: countdown screens and alerts at 50% and 75% of each limit, limits on elapsed time every day, weekends and nights included, as komy confirmed (Q-111) and v015 states, komy alerted at 20 hours on alerts, the support team named before real data (Rollout step 5, VER-107), the pilot measures workload (VER-033); acceptance is the risk-owner's decision
 Acceptance-owner: risk-owner
 Residual: yes
 
@@ -867,7 +677,7 @@ Residual: yes
 Owning-gate: 4
 Links: FR-029, BR-008, RISK-018, CON-003
 Verification: VER-044, VER-110, VER-109
-Statement: A check-in made without signal counts only with the other party's in-person code (FR-029). A renter who goes to a confirmed viewing where there is no phone signal, and whose lister does not come, has nobody to exchange a code with, so the check-in does not count and the records point to E5: the fee goes to the landlord unless the renter raises a disagreement and the support team decides for them, or does not decide within 48 hours (E20). The renter was there and the lister was not, which on the facts is E7 (refund and lister strike). This follows from the approved requirement, not from DEC-006 (DEC-009).
+Statement: A check-in made without signal counts only with the other party's in-person code (FR-029). A renter who goes to a confirmed viewing where there is no phone signal, and whose lister does not come, has nobody to exchange a code with, so the check-in does not count and the records point to E5: the fee goes to the landlord unless the renter raises a disagreement and the support team decides for them, or does not decide within 48 hours (E20). The renter was there and the lister was not, which on the facts is E7 (refund and lister strike). This follows from the approved requirement, not from the check-in decision, now DEC-011 (DEC-009).
 Likelihood: medium
 Impact: medium
 Treatment: proposed reduce: before every viewing both apps warn, in both languages, that with no signal the other person's code is needed and that a renter left alone should raise a disagreement (CON-003); E5 stays provisional for 24 hours with no money moving (Q-101); when the stored record reaches the server the app offers a one-tap disagreement with the stored location and time; the support team sees the record, signal state and the lister's silence; E20 refunds if the team does not decide in 48 hours; a viewing inside a recorded outage opens the disagreement automatically (C21); the pilot counts how often it happens (VER-033); acceptance is the risk-owner's decision
@@ -907,6 +717,17 @@ Treatment: proposed reduce: every recovery step that can be automatic is (04-sys
 Acceptance-owner: risk-owner
 Residual: yes
 
+## RISK-123 - A real person, home or fee enters the service before the DEC-010 and DEC-011 conditions hold
+Owning-gate: 4
+Links: BR-008, BR-010, FR-013, FR-029, CON-004, RISK-017, RISK-018
+Verification: VER-107
+Statement: The design is approved before the Kenya trials and the provider's written reply (Q-108, DEC-010, DEC-011), so a real lister, home or fee could reach the live copy while the measuring default, the at-the-home distance or the provider's holding and extension terms are still unmeasured, and E5, E7, E10 or E13 would then move a fee or give strikes on an untested number or an unconfirmed holding promise.
+Likelihood: low
+Impact: high
+Treatment: proposed reduce: the live copy starts with its intake switch off, so it refuses real sign-ups, listings and collects; only komy's staff account turns it on, and only after SPIKE-001 and SPIKE-003 have passed and the provider has confirmed in writing, each recorded as evidence and reported to the risk-owner and product-owner (VER-107); test copies use made-up people, homes and payments and a test distance (Q-115); a failed SPIKE-001 or SPIKE-003 goes to a new decision record (Q-116, DEC-011 (3)); every switch change is logged and alerted; remaining: a human error in recording a condition as met; acceptance is the risk-owner's decision
+Acceptance-owner: risk-owner
+Residual: yes
+
 ## VER-101 - Timer engine lateness, duplicates and flow versions
 Owning-gate: 4
 Method: automated test with a controlled clock: stop the worker for 30 minutes and restart, then check every outcome carries the flow's moment; run two workers on the same deadlines and check each fires once; start a hold on flow version 1, deploy version 2 and check it finishes on version 1; check the lateness alert at 2 minutes; make the uptime monitor unreadable while the service is up with a hold end due, at 2 minutes 59 seconds and 3 minutes 1 second, and check the own health records take over and the hold ends within 5 minutes of its flow moment (F-007, path P55)
@@ -939,14 +760,14 @@ Evidence-owner: tester (building team)
 
 ## VER-106 - Restore drill with deletion replay
 Owning-gate: 4
-Method: drill: restore the database to an earlier point in the test copy, time it against 2 hours, replay the deletion log and check that no deleted record returns, record the restore as an outage window and check deadlines inside it moved, then run the provider reconciliation; with confirmed check-ins, answers and signatures made in the lost 5 minutes, check that the phones' signed receipts are replayed once each at their signed times and that no hold ends in E5 or E7 because of a lost check-in; check that a forged or unsigned receipt is refused; leave one hold unprovable and check it goes to Needs support with an automatic disagreement and ends in the decided row or E20 at 48 hours (F-008, C25, path P77); the drill is run by the named operator before real money (RISK-122)
+Method: drill: restore the database to an earlier point in the test copy, time it against 2 hours, replay the deletion log and check that no deleted record returns, record the restore as an outage window and check deadlines inside it moved, then run the provider reconciliation; with confirmed check-ins, answers and signatures made in the lost 5 minutes, check that the phones' signed receipts are replayed once each at their signed times and that no hold ends in E5 or E7 because of a lost check-in; check that a forged or unsigned receipt is refused; leave one hold unprovable and check it goes to Needs support with an automatic disagreement and ends in the decided row or E20 at 48 hours (F-008, C25, Q-113, path P77), and that the hold's other deadlines pause while that case is open (v015 rule 3 (iii)); the drill is run by the named operator before real money (RISK-122)
 Environment: test copy with made-up data, every 3 months and before launch
 Evidence-owner: data-owner
 
-## VER-107 - Hosting, consent and staffing readiness before real data
+## VER-107 - Conditions, hosting, consent and staffing readiness before anything real
 Owning-gate: 4
-Method: inspection before the pilot (Rollout step 5, the first real person's data): consent and notice screens present in both languages, transfer register complete with each provider's terms, notice to the data protection office sent if required, lawyer's confirmation of the hosting route recorded (Q-015, DEC-008), support team, approver and backup named (Q-094) with the support limits on elapsed time (PQ-111), keeping periods set for the data kinds of PQ-112, field results recorded and accepted as PQ-108 says; and, before real money (Rollout step 6), a named operator who has passed VER-106 (RISK-122)
-Environment: before any real person's data is collected, and again before real money
+Method: inspection and test before the pilot (Rollout step 5, the first real person, home or fee): the evidence of SPIKE-001 passing (at least 19 of 20 areas within 5%, none worse than 10%) is recorded and reported to the risk-owner, and of SPIKE-003 passing (at least 95% of genuine check-ins accepted, a phone 500 metres away rejected, the smallest such distance set) to the product-owner, or a new decision record exists for a failure (DEC-010, DEC-011, Q-116); the chosen provider's written confirmation that it holds, pays out and refunds on instruction, extends the holding time on instruction, confirms within 10 minutes and reports reversals is recorded (RQ-006, CON-004, Q-110, VER-048); with the live-copy intake switch off, a real sign-up, listing and collect are each refused and alerted, and only komy's staff account can turn it on (RISK-123); consent and notice screens present in both languages, transfer register complete with each provider's terms, notice to the data protection office sent if required, lawyer's confirmation of the hosting route and of FR-025 (h) recorded (Q-015, Q-112, DEC-008); support team, approver and backup named (Q-094) with the support limits on elapsed time every day (Q-111); and, before real money (Rollout step 6), a named operator who has passed VER-106 (RISK-122) and the after-hold cap A approved by komy (Q-105 (a))
+Environment: before any real person, home or fee enters the live copy, and again before real money
 Evidence-owner: data-owner
 
 ## VER-108 - Release fallbacks
@@ -963,7 +784,7 @@ Evidence-owner: tester (building team)
 
 ## VER-110 - Outage shifts and offline check-ins
 Owning-gate: 4
-Method: automated tests P53 to P55, P59 to P64, P66, P67, P69 and P72 to P76 and P80 with a controlled clock, the monitor stand-in and the payment stand-in: deadlines inside each window move by its length, including the no-show wait and the 24-hour arrival limit, short windows are ignored, overlaps count once, the worker holds firing without a fresh good check, and the recorded windows feed the month's availability figure (VER-057); offline records count only with a valid code, location and arrival within 24 hours of the check-in window closing (23 hours 59 minutes counts, 24 hours 1 minute does not); no money or strike moves before then; no second renter can reserve during the wait; guessed and replayed codes are refused; each phone receives only its own code secret, and a record carrying a code made from the sending phone's own secret (a self-made counterpart code) or from another viewing's secret is refused (F-002, P61); a review during the wait never moves W; a lone record without a code does not count and offers the disagreement
+Method: automated tests P53 to P55, P59 to P64, P66, P67, P69, P72 to P78 and P80 to P83 with a controlled clock, the monitor stand-in and the payment stand-in: deadlines inside each window move by its length, including the no-show wait and the 24-hour arrival limit, short windows are ignored, overlaps count once, the worker holds firing without a fresh good check, and the recorded windows feed the month's availability figure (VER-057); offline records count only with a valid code, location and arrival within 24 hours of the check-in window closing (23 hours 59 minutes counts, 24 hours 1 minute does not); no money or strike moves before then; no second renter can reserve during the wait; guessed and replayed codes are refused; each phone receives only its own code secret, and a record carrying a code made from the sending phone's own secret (a self-made counterpart code) or from another viewing's secret is refused (F-002, P61); a review during the wait never moves W; a report made during the wait is held back until the no-show facts are settled, and a final E5 or E7 ends the hold whatever it says (Q-109, P72, P73, P81); a decision "both present" holds the hold to the later of its end and 3 hours after the decision, never restarting an ended hold (Q-113, C24, P82, P83); each provider holding deadline gets one extension per key, confirmed by re-query (Q-110, P78); a lone record without a code does not count and offers the disagreement
 Environment: test copy with made-up data
 Evidence-owner: tester (building team)
 

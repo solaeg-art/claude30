@@ -19,9 +19,9 @@
 > Q-094 stays open and non-blocking until Gate 5, narrowed: Q-111 answered
 > its weekend part. How each requirement risk RISK-001 to RISK-020 is served
 > or deferred is traced in 04-system-design "Coverage of requirements v015"
-> (F-014); how each finding of reviews/design-001.md and
-> reviews/design-002.md is addressed is in 04-system-design "Rework of
-> design-001 and design-002".
+> (F-014); how each finding of reviews/design-001.md to
+> reviews/design-004.md is addressed is in 04-system-design "Rework of
+> design-001 to design-004".
 
 ## Data concepts and ownership
 Owning capacity for every concept: data-owner (komy), unless noted.
@@ -46,6 +46,7 @@ and video service) and vault documents (sensitive store, ADR-005).
 | Viewing code secret (one per party per viewing) | viewing id + party | hold, confirmed viewing | issued, expired when the 24 hours for records made without signal end (as moved by outages) | each phone holds only its own; the server holds both and alone checks a received code (F-002); deleted with its expiry |
 | Action receipt | action id | hold, party | issued, kept on the phone 72 hours | signed by the server; lets confirmed actions be replayed after a restore (F-008) |
 | Own health record | timestamp | request service | append-only, kept with outage windows | stands in for the uptime monitor when it cannot be read (F-007) |
+| Request journal line | service instance + sequence number | action id, hold or case id, account id, app installation id or staff account, action kind, server time | written before each confirmed write's response, kept 7 days | outside the database, in the platform log service in africa-south1 (DEC-008); ids only, no content; shows which holds and phones had writes in a window a restore lost (F-023, F-024) |
 | Payout number change | change id | landlord account | waiting 72 hours, active, frozen ("this was not me") | F-009; corner C26 |
 | Deadline | deadline id | hold | pending, fired, cancelled, shifted (pause or outage) | absolute server time |
 | Outage window | window id | source (our service, payment provider), start, end, length | recorded, applied | from monitor history and provider health checks; read-only after applied |
@@ -82,6 +83,7 @@ decisions), **public** (published listing content).
 | Check-in locations, codes, viewing code secrets | personal | decide presence rows | the hold's two parties (own record), support in a case; secrets readable by no person, and each phone holds only its own |
 | Move-in photos | personal | the renter's record of condition | the renter (landlord access waits for Q-035) |
 | Holds, outcomes, money instructions, strikes, payment events | restricted business | run the hold, pay, refund, remove | the parties for their own holds; support; komy |
+| Request journal | personal (account and installation ids only) | find what a restore lost (F-023, F-024) | no person in normal running; the operator and support during a restore, logged |
 | Outage windows | restricted business, no personal data | shift deadlines (E16 (c)) and count availability (NFR-011) | komy, support, building team |
 | Guardrail figures | restricted business, no personal data | FR-034 | komy |
 | Listing content, general area, check history | public | browsing (FR-012) | anyone |
@@ -137,6 +139,7 @@ FR-025 or CON-005 names, so no data has an unset period:
 | Listing check history (dates and match counts) | the listing (public content) |
 | Action receipts on phones | 72 hours on the phone; the server copy is part of the hold fact log; receipts for sign-up, phone confirmation and sign-in are server copies kept with the account (F-020) |
 | Own health records | with the outage windows (CON-005) |
+| Request journal | 7 days, then deleted by the log service's retention setting (personal: account and installation ids only); lines a restore used are copied into that restore record, kept with the dispute records (CON-005) |
 | Viewing code secrets | as in the table above (no personal content) |
 | Provider holding deadlines and extensions | payment records (CON-005) |
 | Live-copy intake switch log | staff action log (FR-025 (f)) |
@@ -233,16 +236,24 @@ SRC-031, low; each to be confirmed in the provider's terms, RQ-009):
   known parties are a nudge only. Each receipt is applied once, at its
   signed server time, as each phone makes contact. Because that can be
   hours or days after reopening, "unprovable" is a test applied once at
-  reopening, before any deadline fires (F-021): every hold running at the
-  restore point, started in the lost window, or ended with landlord money
-  still waiting or unsent is a restore case; a hold ended and settled
-  before the restore point is not. Holds are rebuilt from the restored
+  reopening, before any deadline fires (F-021, F-023): a hold running at
+  the restore point or started in the lost window is a restore case only
+  if the request journal (kept outside the database) shows a confirmed
+  write for it in the lost window; an incomplete journal falls back to
+  every running hold. A hold whose outcome was recorded before the restore
+  point is never a restore case: its money moves as its row gives, a
+  payout only waiting to be confirmed sent is resent and reconciled, never
+  refunded, and a disagreement the journal shows raised in its E5 or E13
+  money wait is restored and handled as v015 rule 9 says. Holds are rebuilt from the restored
   fact log, the provider's records and the replayed actions as they
   arrive; the restore time is recorded as an outage window, so hold
   deadlines inside it move later (E16 (c)). Each restore case goes to
   Needs support: a disagreement is opened for it automatically at
-  reopening; its facts count as proved once every party has contacted
-  under the new restore number; the support team
+  reopening; its facts count as proved once every app installation the
+  journal lists for it in the lost window has replayed and every staff
+  decision it lists has been re-decided by support from the records and
+  the journal line, as a logged re-entry dated at the original time
+  (F-024); the support team
   decides within 48 hours, or E20 refunds the renter with no strike (corner
   C25, Q-113, v015 rule 3 (iii) and rule 11); the home stays held and only
   the deadlines the accepted Review pause stops (hold end, 24-hour mark,
@@ -253,11 +264,14 @@ SRC-031, low; each to be confirmed in the provider's terms, RQ-009):
   a limit reached while its facts are in doubt is not moved, and the row
   the decided facts give takes effect at the later of the limit and the
   decision (04-system-design "Restore case pause", F-017), and until the
-  parties have replayed every such limit is treated as in doubt, so no
+  case is proved every such limit, another case's E20 included, is
+  treated as in doubt (on a hold that is not a restore case, or one
+  already proved, it fires at its limit, F-025), so no
   row a lost action could change (for example E17 (a) instead of E1, E13
   instead of Signing, or a missed E2 or E3) fires on the restored facts.
-  Support decides only when every party has replayed or given an account,
-  otherwise E20 at 48 hours. A valid receipt that arrives after the case
+  Support decides once the case is proved or, for a listed phone that has
+  not replayed, on the journal lines and the parties' accounts, otherwise
+  E20 at 48 hours. A valid receipt that arrives after the case
   is decided is kept as evidence and changes no row (rule 4), except that
   during an E5 or E13 money wait it can ground a disagreement (rule 9).
   A phone that makes no contact within its 72 hours leaves its hold in
@@ -783,14 +797,14 @@ Treatment: proposed reduce: the live copy starts with its intake switch off, so 
 Acceptance-owner: risk-owner
 Residual: yes
 
-## RISK-124 - A restore case is decided, or refunded by E20, before every party has replayed
+## RISK-124 - A restore case is decided, or refunded by E20, before its lost actions are recovered
 Owning-gate: 4
 Links: BR-008, FR-020, FR-021, NFR-009, CON-007, RISK-020
 Verification: VER-106
-Statement: After a restore every running hold becomes a restore case (F-021), and its lost actions come back only when each party's phone next makes contact. If a party does not open the app within the case's 48 hours, E20 refunds the renter with no strike even where a lost action (for example the landlord's second signature) would have given E1 or a landlord payout; if support decides before every party has replayed, a receipt arriving later cannot change the row (rule 4). A restore at a busy time could also put many holds before support at once.
+Statement: After a restore, a running hold with a confirmed write in the lost window becomes a restore case (F-021, F-023), and its lost party actions come back only when the phone that made them next makes contact (F-024). If that phone does not contact within the case's 48 hours, E20 refunds the renter with no strike even where the lost action (for example the landlord's second signature) would have given E1 or a landlord payout; if support decides before that phone replays, a receipt arriving later cannot change the row (rule 4). If the request journal for the window is incomplete, the wider fallback makes every running hold a case, and a disagreement raised in an ended hold's money wait in the lost window can be missed, so the landlord may be paid where v015 would have let a disagreement change it. Ended holds are not exposed to E20 (F-023).
 Likelihood: low
 Impact: medium
-Treatment: proposed reduce: restores are rare (RPO 5 minutes, RTO 2 hours, VER-106); push and text messages ask every known party to open the app at reopening; the staff screen shows which parties have replayed and the decision guide asks support to decide only after every party has replayed or given an account; E20 is the bounded outcome komy chose for C25 (Q-113); remaining: a refund where a payout was due, or a decision on incomplete facts; acceptance is the risk-owner's decision
+Treatment: proposed reduce: restores are rare (RPO 5 minutes, RTO 2 hours, VER-106); only holds with a journal write in the lost window are cases; push and text messages ask every listed party to open the app; the staff screen shows which listed phones and staff decisions are recovered, and support decides on the journal lines and the parties' accounts when a phone does not replay; the journal's sequence numbers make a gap visible and alert the operator; E20 is the bounded outcome komy chose for C25 (Q-113); remaining: a refund where a payout was due, a decision on incomplete facts, and the journal-gap fallback; acceptance is the risk-owner's decision
 Acceptance-owner: risk-owner
 Residual: yes
 
@@ -826,7 +840,7 @@ Evidence-owner: tester (building team)
 
 ## VER-106 - Restore drill with deletion replay
 Owning-gate: 4
-Method: drill: restore the database to an earlier point in the test copy, time it against 2 hours, replay the deletion log and check that no deleted record returns, record the restore as an outage window and check deadlines inside it moved, then run the provider reconciliation; with confirmed check-ins, answers and signatures made in the lost 5 minutes, check that the phones' signed receipts are replayed once each at their signed times and that no hold ends in E5 or E7 because of a lost check-in; check that a forged or unsigned receipt is refused; leave one hold unprovable and check it goes to Needs support with an automatic disagreement and ends in the decided row or E20 at 48 hours (F-008, C25, Q-113, path P77); check that while that case is open only the hold end, the 24-hour mark, the 12-hour windows, the second-offer window and the signing deadline pause (v015 rule 3 (iii)), while the no-show wait, the 24 hours for a record made without signal (a record 1 minute late is refused), an open alert's 24 hours, a report's 3 days, the lister's 48 hours and the E13 money wait reach their limits moved only by the restore's outage window (F-017); with a test phone whose sign-up, sign-in and confirmed actions all fall in the lost window, and which the restored database does not know, check that at its next contact it sees the new restore number, resends its receipts without a session and its hold is rebuilt, and that a phone first contacting after 72 hours leaves its hold in Needs support (F-020); check that at reopening every hold running at the restore point, started in the lost window or ended with E13 money waiting becomes a restore case before the timer worker resumes, and a hold settled before the restore point does not; with the landlord's second signature lost and the landlord's phone silent past S, check that no E17 (a) fires and that a replay leads to support deciding E1, no replay to E20 at 48 hours; with the renter's match verdict lost and the hold end passing during the case, check that no E13 fires; check that a valid receipt arriving after the case is decided changes no row (F-021); the drill is run by the named operator before real money (RISK-122)
+Method: drill: restore the database to an earlier point in the test copy, time it against 2 hours, replay the deletion log and check that no deleted record returns, record the restore as an outage window and check deadlines inside it moved, then run the provider reconciliation; with confirmed check-ins, answers and signatures made in the lost 5 minutes, check that the phones' signed receipts are replayed once each at their signed times and that no hold ends in E5 or E7 because of a lost check-in; check that a forged or unsigned receipt is refused; leave one hold unprovable and check it goes to Needs support with an automatic disagreement and ends in the decided row or E20 at 48 hours (F-008, C25, Q-113, path P77); check that while that case is open only the hold end, the 24-hour mark, the 12-hour windows, the second-offer window and the signing deadline pause (v015 rule 3 (iii)), while the no-show wait, the 24 hours for a record made without signal (a record 1 minute late is refused), an open alert's 24 hours, a report's 3 days, the lister's 48 hours and the E13 money wait reach their limits moved only by the restore's outage window (F-017); with a test phone whose sign-up, sign-in and confirmed actions all fall in the lost window, and which the restored database does not know, check that at its next contact it sees the new restore number, resends its receipts without a session and its hold is rebuilt, and that a phone first contacting after 72 hours leaves its hold in Needs support (F-020); check that at reopening, before the timer worker resumes, a running hold with a request-journal write in the lost window becomes a restore case and one without does not, and that a journal with a sequence gap falls back to every running hold; check that an E5 hold recorded before the restore point with no write in the window is paid at the end of its money wait and never refunded by E20, that a disagreement the journal shows raised in that wait is restored and holds the money, and that an E1 payout only waiting to be confirmed sent is resent and reconciled, never refunded (F-023); check that a landlord who contacts from a second phone does not prove a case whose lost signature was made on the first phone, and that an alert rejection made in the lost window is re-entered by support from the journal line and logged, giving E11 rather than E20 (F-024, F-025); with the landlord's second signature lost and the landlord's phone silent past S, check that no E17 (a) fires and that a replay leads to support deciding E1, no replay to E20 at 48 hours; with the renter's match verdict lost and the hold end passing during the case, check that no E13 fires; check that a valid receipt arriving after the case is decided changes no row (F-021); the drill is run by the named operator before real money (RISK-122)
 Environment: test copy with made-up data, every 3 months and before launch
 Evidence-owner: data-owner
 

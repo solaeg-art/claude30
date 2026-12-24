@@ -10,12 +10,12 @@
 Initiative: I-003
 Title: Rental home app with checked video tours (Kenya first, Qatar later)
 Created: 2026-12-18T08:27:53Z
-Status: design-approval
-Current-owner: human:komy (architect)
+Status: design-approved
+Current-owner: delivery-slicer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: reviews/design-005.md PASS on design v006 sha256:ab07e895f168136c0dd7249d26422855a92ec7a25b36f2b95878acd657d0851f → next: human:komy (architect)
+Latest-handoff: design v006 approved by komy (architect,data-owner,risk-owner) against sha256:ab07e895f168136c0dd7249d26422855a92ec7a25b36f2b95878acd657d0851f → next: delivery-slicer
 
 ## Profile
 Profile: sensitive
@@ -54,7 +54,7 @@ Agent-toolkit-commit: 2db06e7f2ed25721f86de3aa95561f166d9c67c8
 
 ## Baselines
 Current-requirements: v015
-Current-design: none
+Current-design: v006
 Current-delivery: none
 Current-handoff: none
 
@@ -80,7 +80,7 @@ Current-handoff: none
 | design/v003 | design | v003 | sha256:8bad6b0d5a5a042fbaf4d9a5788fca41e53fe7a1438a37d88f6ad879bc9ffab5 | withdrawn |
 | design/v004 | design | v004 | sha256:566004c5c6b14055828483ea62b410707a5776ac168aff4d80f9fe51e2309c97 | withdrawn |
 | design/v005 | design | v005 | sha256:a4313f2b79b79317c8f3d9b88de328f6845aebcd028b2531f679faf6adcb92c4 | withdrawn |
-| design/v006 | design | v006 | sha256:ab07e895f168136c0dd7249d26422855a92ec7a25b36f2b95878acd657d0851f | candidate |
+| design/v006 | design | v006 | sha256:ab07e895f168136c0dd7249d26422855a92ec7a25b36f2b95878acd657d0851f | approved |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -88,6 +88,7 @@ Current-handoff: none
 | requirements/v008 | sha256:cecdf368f2512a59c90fccc81b0f3a488960f946b382772482a122eaa8046a78 | komy | product-owner | 2026-12-23T00:35:24Z | Approve version 8 | user-turn:2026-12-23/Approve version 8 | product-owner: approves requirements v008 as the baseline for design (85 requirements, money and strike outcomes per situation, timing detail moved to design under CON-007), accepts that later changes need re-approval, that two design timing corners that may affect money or strikes return to komy before design approval, and that Kenyan legal points, Qatar rules, 5% camera measurement and landlord supply remain open risks |
 | requirements/v013 | sha256:dfe1fc0720445ac79c088f43e23a09d73e357bcffd3bbbc3d395a4b164d03855 | komy | product-owner | 2026-12-24T00:52:41Z | Approve version 13 | user-turn:2026-12-24/Approve version 13 | product-owner: the amended requirements become the baseline for design, including the payment, outage, removed tour and agent, no-show wait, subscription grace and target rules |
 | requirements/v015 | sha256:e72e646e204bcc05a6f2181d30dfdcdb6b88a89d340563cdab1b42ab8d937535 | komy | product-owner | 2026-12-24T18:23:09Z | Approve version 15 | user-turn:2026-12-24/Approve version 15 | product-owner: the second amendment becomes the baseline for design, including the three new hold extensions, report order during the no-show wait, a provider that extends holding on instruction, support limits every day, keeping periods, payout to the old verified number, and the reading that the 3-hour rule never shortens a hold |
+| design/v006 | sha256:ab07e895f168136c0dd7249d26422855a92ec7a25b36f2b95878acd657d0851f | komy | architect,data-owner,risk-owner | 2026-12-24T19:14:04Z | Accept and approve | user-turn:2026-12-24/Accept and approve | architect: the system design, Google Cloud Johannesburg hosting with AWS Cape Town fallback, the bought parts and the 80 tested hold paths become fixed, ADRs stay reversible through later superseding records. data-owner: data hosted abroad with consent, safeguards and notice, ID vault separate, keeping periods as set, no real data before the lawyer check and Q-117. risk-owner: 23 design and 20 requirements residual risks accepted as worded, no real person, home or fee until the DEC-010 and DEC-011 conditions hold, real money off until a named operator passes the restore drill, a later design change invalidates this approval |
 
 ## Questions
 | ID | Class | Gate | Question | Answer-owner | Resolution-owner | Due | State | Answer | Receipt |
@@ -256,9 +257,29 @@ Current-handoff: none
 | RISK-122 | risk-owner | accepted | komy | Accept and approve | user-turn:2026-12-24/Accept and approve | sha256:f32582283c9cfd6d4f0ffd271ee40f79efc5866f8c79eb64342a7c64437a6a0d |
 | RISK-123 | risk-owner | accepted | komy | Accept and approve | user-turn:2026-12-24/Accept and approve | sha256:28bd0be3f80f361fd149c21fa4ccf080afc300faacd08222e2966e5c050776ab |
 | RISK-124 | risk-owner | accepted | komy | Accept and approve | user-turn:2026-12-24/Accept and approve | sha256:b51a7b3eec0fd5199ffe2677eef3c89b6f15204e71588d226d04b13acc148937 |
+| RISK-001 | risk-owner | accepted | komy | Accept all 20 | user-turn:2026-12-24/Accept all 20 | sha256:8a0ab8a95da2f5f14f7d7934103dee04bfd32994b6cf54720bd6a8d83c222484 |
+| RISK-002 | risk-owner | accepted | komy | Accept all 20 | user-turn:2026-12-24/Accept all 20 | sha256:c8f2c3d151089ce3b1f51ba7294fea748aad40ffdac720415faefa1d01be0fb3 |
+| RISK-003 | risk-owner | accepted | komy | Accept all 20 | user-turn:2026-12-24/Accept all 20 | sha256:02af45563b36eb7e1e41e5367a003a14b60b0f74f000641794591df94c1f6baf |
+| RISK-004 | risk-owner | accepted | komy | Accept all 20 | user-turn:2026-12-24/Accept all 20 | sha256:3c6e882672ee0411e0ad59bd436207913b32c24b53ab3263f131ccdc970537fa |
+| RISK-005 | risk-owner | accepted | komy | Accept all 20 | user-turn:2026-12-24/Accept all 20 | sha256:dfdf4d2448a6734097fb5062aa4c348f20f16718b88e274d5c9c73612069c8d1 |
+| RISK-006 | risk-owner | accepted | komy | Accept all 20 | user-turn:2026-12-24/Accept all 20 | sha256:38ade9250bc5ed95c9128dde8b9876081a429030c5d4a6f709c5a19653b8e512 |
+| RISK-007 | risk-owner | accepted | komy | Accept all 20 | user-turn:2026-12-24/Accept all 20 | sha256:790f70756b3810cd392c6c33d26e8389f5b81784c3f8c58fa8b51f8182b91f1c |
+| RISK-008 | risk-owner | accepted | komy | Accept all 20 | user-turn:2026-12-24/Accept all 20 | sha256:b06e3e458eb458790fd8165656c5959a6e8d772627b74ad02566b98ada9b7750 |
+| RISK-009 | risk-owner | accepted | komy | Accept all 20 | user-turn:2026-12-24/Accept all 20 | sha256:d37f13f7d4e0484631b183ede1c60aee9f725030780fa7577b871dfae8d7e568 |
+| RISK-010 | risk-owner | accepted | komy | Accept all 20 | user-turn:2026-12-24/Accept all 20 | sha256:89e00ebc0e9d7bc8318c4e2a2e49740608f052562244e4aac4dbbc7522740fb5 |
+| RISK-011 | risk-owner | accepted | komy | Accept all 20 | user-turn:2026-12-24/Accept all 20 | sha256:e3b54b0cbe73667932ae2080348ce4f09bab1d8dc039075c17168bd1f0b3cddc |
+| RISK-012 | risk-owner | accepted | komy | Accept all 20 | user-turn:2026-12-24/Accept all 20 | sha256:2cec5cf42213eeb39c7760fbcb8e979addacadea5f536f951089a7479a918bf3 |
+| RISK-013 | risk-owner | accepted | komy | Accept all 20 | user-turn:2026-12-24/Accept all 20 | sha256:e2a661900f8bb66a2ee3fc33c497ae977509155f925c68404079ad2c63d638c3 |
+| RISK-014 | risk-owner | accepted | komy | Accept all 20 | user-turn:2026-12-24/Accept all 20 | sha256:6e05de747d1ee5f6b9ca9ad31933de6ac31b8c173974d6fb6ab4756ee563c2f3 |
+| RISK-015 | risk-owner | accepted | komy | Accept all 20 | user-turn:2026-12-24/Accept all 20 | sha256:953ad7b53d9fe936533f5ac10dcf96b6c22184b2dc7e3e3c8c4e9b5dafe0b89b |
+| RISK-016 | risk-owner | accepted | komy | Accept all 20 | user-turn:2026-12-24/Accept all 20 | sha256:7f4fddb6bdc0eb3252a70fc502d762f2c5b7e9cadd0e84cf1999b5d0c801ca34 |
+| RISK-017 | risk-owner | accepted | komy | Accept all 20 | user-turn:2026-12-24/Accept all 20 | sha256:b08a392224e8117a976400bf59489fd4a5daf35d2fc3a5f28c168c8959a9959f |
+| RISK-018 | risk-owner | accepted | komy | Accept all 20 | user-turn:2026-12-24/Accept all 20 | sha256:c455e8711e56cd48ddb81e6b36267b47bc2b3659a3ad78dcdb6b1195620d28e2 |
+| RISK-019 | risk-owner | accepted | komy | Accept all 20 | user-turn:2026-12-24/Accept all 20 | sha256:d9adb4ae809a400a7158be5f2098214e41308c45274a0f3fc8d7be468601b1ce |
+| RISK-020 | risk-owner | accepted | komy | Accept all 20 | user-turn:2026-12-24/Accept all 20 | sha256:f588a36d56ca7b93b404a075066d074abccb93ea451fb9e7cd6dfa46b0a413be |
 
 ## Coverage
-Coverage: requirements v015 sha256:e72e646e204bcc05a6f2181d30dfdcdb6b88a89d340563cdab1b42ab8d937535: stage=requirements nodes=149 outcomes=1 requirements=89 verified=89 sliced=0 tasks=0
+Coverage: design v006 sha256:ab07e895f168136c0dd7249d26422855a92ec7a25b36f2b95878acd657d0851f: stage=design nodes=205 outcomes=1 requirements=113 verified=113 sliced=0 tasks=0
 
 ## Invalidations
 | When | From-gate | Impact | Invalidated | Reason | Human | Receipt |
@@ -321,3 +342,4 @@ Coverage: requirements v015 sha256:e72e646e204bcc05a6f2181d30dfdcdb6b88a89d34056
 | 2026-12-24T19:04:11Z | design-review | design-rework | system-designer | reviews/design-004.md CHANGES_REQUESTED, F-023..F-025 |
 | 2026-12-24T19:07:11Z | design-rework | design-review | architecture-reviewer | design v006 frozen sha256:ab07e895f168136c0dd7249d26422855a92ec7a25b36f2b95878acd657d0851f, rework of design-004 F-023..F-025 |
 | 2026-12-24T19:10:42Z | design-review | design-approval | human:komy (architect) | reviews/design-005.md PASS on design v006 sha256:ab07e895f168136c0dd7249d26422855a92ec7a25b36f2b95878acd657d0851f |
+| 2026-12-24T19:14:04Z | design-approval | design-approved | delivery-slicer | design v006 approved by komy (architect,data-owner,risk-owner) against sha256:ab07e895f168136c0dd7249d26422855a92ec7a25b36f2b95878acd657d0851f |

@@ -175,7 +175,9 @@ the amendment.
   by 24 hours when the renter turns down the first offered time, so the
   second offer and the viewing fit (Q-071); while a report of renting
   elsewhere is being checked (Q-072); and after a match, until both sign
-  or 5 days pass (Q-056); and any hold deadline that falls while the app or
+  or 5 days pass (Q-056); during the 24-hour wait before a missed viewing
+  is final, when the home stays held for the renter even past the 3 days
+  (Q-101, Q-103); and any hold deadline that falls while the app or
   the payment service is down moves later by the length of the outage
   (Q-093). Reports of renting elsewhere: a report names the
   reservation and says what happened (Q-070); it stops new reservations of

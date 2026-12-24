@@ -410,8 +410,14 @@ Rules for reading the table (each marked outcome, design input, or both):
 3. Outcome for the 3 days; design input for how extensions move and combine.
    The hold end time is 3 days (72 hours) after payment is confirmed, moved
    only by the "extends" rows E11, E14 (a), E16 (c), E21, E22 and E23 (Q-017,
-   Q-044, Q-056, Q-071, Q-072, Q-093). An "ends" row can end the hold earlier. How two or
-   more extensions combine in one hold is design input (CON-007, PQ-80).
+   Q-044, Q-056, Q-071, Q-072, Q-093) and by the 24-hour no-show wait of
+   rule 4: while E5 or E7 is not yet final, which is until 24 hours after
+   the 30-minute check-in window closes, the home stays held for the renter,
+   also past the 72-hour end (Q-101, Q-103, SRC-036; review finding F-050).
+   This wait counts as an extension for every "only" list of what moves the
+   hold end. An "ends" row can end the hold earlier. How two or
+   more extensions, this wait included, combine in one hold is design input
+   (CON-007, PQ-80).
 4. Outcome: each hold has one outcome, and one hold gives each person at most
    the strikes of one row (this is how E8 and E17 (a), which have the same
    outcome, never both give a strike, Q-066); no later fact changes the fee
@@ -1279,8 +1285,8 @@ Owning-gate: 2
 Links: BR-008, BR-012
 Verification: VER-019
 Applies-to: Kenya and Qatar (share and currency: Q-030; Kenya payment rules RISK-004; Qatar pending RN-05)
-Statement: A renter with an account pays the reservation fee, a set share of the home's monthly rent; the hold starts only when the payment provider confirms the payment within 10 minutes; a payment not confirmed in that time starts no hold, is shown as failed, and a later confirmation is refunded automatically (E16 (a), Q-093); a confirmed payment starts a 3-day hold during which no one else can reserve the home; the hold end time moves only as the "extends" rows of the "Hold end states" table say (E11, E14 (a), E16 (c), E21, E22, E23), and the hold ends earlier only when an "ends" row of that table ends it; how extensions combine and the exact end moment are set by the design's hold state flow (CON-007); renter and lister both see when the hold ends, updated after each change.
-Source: SRC-010 (Q-005, Q-017), SRC-012 (Q-021), SRC-014 (Q-044), SRC-016 (Q-056), SRC-020 (Q-070), SRC-021 (Q-071, Q-072), SRC-022 (Q-074, Q-075), SRC-024 (Q-078), SRC-032 (Q-093)
+Statement: A renter with an account pays the reservation fee, a set share of the home's monthly rent; the hold starts only when the payment provider confirms the payment within 10 minutes; a payment not confirmed in that time starts no hold, is shown as failed, and a later confirmation is refunded automatically (E16 (a), Q-093); a confirmed payment starts a 3-day hold during which no one else can reserve the home; the hold end time moves only as the "extends" rows of the "Hold end states" table say (E11, E14 (a), E16 (c), E21, E22, E23) and through the 24-hour no-show wait before E5 or E7 is final, during which the home stays held for the renter (rule 3, rule 4, Q-103), and the hold ends earlier only when an "ends" row of that table ends it; how extensions combine and the exact end moment are set by the design's hold state flow (CON-007); renter and lister both see when the hold ends, updated after each change.
+Source: SRC-010 (Q-005, Q-017), SRC-012 (Q-021), SRC-014 (Q-044), SRC-016 (Q-056), SRC-020 (Q-070), SRC-021 (Q-071, Q-072), SRC-022 (Q-074, Q-075), SRC-024 (Q-078), SRC-032 (Q-093), SRC-035 (Q-101), SRC-036 (Q-103)
 Rationale: Carries out BR-008.
 Owner: product-owner
 Priority: must
@@ -1535,11 +1541,11 @@ Links: FR-020
 Verification: VER-019, VER-056
 Applies-to: Kenya and Qatar
 Quality: correctness (timing)
-Source: SRC-010 (Q-017), SRC-014 (Q-044), SRC-016 (Q-056), SRC-020 (Q-070), SRC-021 (Q-071, Q-072), SRC-022 (Q-074, Q-075), SRC-024 (Q-078), SRC-032 (Q-093)
+Source: SRC-010 (Q-017), SRC-014 (Q-044), SRC-016 (Q-056), SRC-020 (Q-070), SRC-021 (Q-071, Q-072), SRC-022 (Q-074, Q-075), SRC-024 (Q-078), SRC-032 (Q-093), SRC-035 (Q-101), SRC-036 (Q-103)
 Owner: product-owner
 Priority: must
 Scenario: A renter (source) pays a reservation fee (stimulus) in the live service (environment) on a listing (artifact); the home is held and released automatically at the moment the design's hold state flow gives (CON-007), within the owner time limits of "Hold end states" (response).
-Measure: 100% of holds end within 5 minutes of the moment the hold state flow gives for the "ends" row that ended the hold; with no "extends" row and no earlier "ends" row, that moment is 72 hours after payment is confirmed; the end moves only through the "extends" rows E11, E14 (a), E16 (c), E21, E22 and E23 (rule 3), where E16 (c) moves every deadline that falls inside an outage of the app or the payment service later by exactly the outage's length (Q-093); 0 holds end at a moment the state flow does not give
+Measure: 100% of holds end within 5 minutes of the moment the hold state flow gives for the "ends" row that ended the hold; with no "extends" row, no 24-hour no-show wait running at 72 hours and no earlier "ends" row, that moment is 72 hours after payment is confirmed; the end moves only through the "extends" rows E11, E14 (a), E16 (c), E21, E22 and E23 and the 24-hour no-show wait before E5 or E7 is final, during which the home stays held for the renter, also past 72 hours (rule 3, rule 4, Q-103), where E16 (c) moves every deadline that falls inside an outage of the app or the payment service later by exactly the outage's length (Q-093); 0 holds end at a moment the state flow does not give
 Verification-method: automated test with a controlled clock
 
 ## NFR-002 - A tour lasts 3 to 8 minutes, or up to 12 for homes with more than 4 bedrooms
@@ -2019,7 +2025,7 @@ Owning-gate: 2
 Links: BR-008, FR-021, FR-031
 Verification: VER-056
 Applies-to: Kenya and Qatar
-Statement: The hold runs up to fourteen owner time limits and six kinds of extension at once (see CON-007). Five review passes (requirements-001 to requirements-005) each found new combinations the prose table did not settle, for example a viewing confirmed at or near the hold end (F-033), a late support request turning a strike into a plain refund (F-035), a late "ask again" (F-036) and a signature during an open report (F-037). Any combination left out of the design can end a hold with no rule for the fee, or with a fee or strike outcome nobody decided, which touches renters' money and listers' removal.
+Statement: The hold runs up to fourteen owner time limits and six kinds of extension, plus the 24-hour no-show wait that keeps the home held (Q-103), at once (see CON-007). Five review passes (requirements-001 to requirements-005) each found new combinations the prose table did not settle, for example a viewing confirmed at or near the hold end (F-033), a late support request turning a strike into a plain refund (F-035), a late "ask again" (F-036) and a signature during an open report (F-037). Any combination left out of the design can end a hold with no rule for the fee, or with a fee or strike outcome nobody decided, which touches renters' money and listers' removal.
 Likelihood: high
 Impact: high
 Treatment: proposed reduce: the design defines the hold as a state flow covering every combination of the timers, bound by komy's outcomes, with an automated test per path (CON-007, VER-056); the open corners from reviews 004 and 005 are listed in PQ-80 and each needs a stated answer in the flow; a path the outcomes do not settle goes to komy before design approval; acceptance is the risk-owner's decision
@@ -2136,7 +2142,7 @@ Evidence-owner: tester (building team)
 
 ## VER-019 - Reservation fee and 3-day hold
 Owning-gate: 2
-Method: automated test with a controlled clock, checking: (1) the fee equals the set share of rent; (2) a payment confirmed within 10 minutes starts the hold, one not confirmed in 10 minutes is shown as failed and starts none, and a second renter cannot reserve while a hold runs, including the signing days (E23) and an open report (E22); (3) with no "extends" row and no "ends" row before then, the hold ends 72 hours after payment is confirmed; (4) each "extends" row of "Hold end states" (E11, E14 (a), E16 (c), E21, E22, E23) moves the end as the design's hold state flow gives (CON-007), E21 only once per hold, and an outage over a deadline moves that deadline later by exactly the outage's length; (5) no other fact moves the end; (6) a hold ended early by an "ends" row frees the home at the moment the row names (for example E12 (a) at the 24-hour mark); (7) both parties see the end time update after each change
+Method: automated test with a controlled clock, checking: (1) the fee equals the set share of rent; (2) a payment confirmed within 10 minutes starts the hold, one not confirmed in 10 minutes is shown as failed and starts none, and a second renter cannot reserve while a hold runs, including the signing days (E23), an open report (E22) and the 24-hour no-show wait before E5 or E7 is final (rule 4, Q-103); (3) with no "extends" row, no 24-hour no-show wait running and no "ends" row before then, the hold ends 72 hours after payment is confirmed, and a 24-hour no-show wait running at 72 hours keeps the home held for the renter until the wait closes (rule 3, Q-103); (4) each "extends" row of "Hold end states" (E11, E14 (a), E16 (c), E21, E22, E23) moves the end as the design's hold state flow gives (CON-007), E21 only once per hold, and an outage over a deadline moves that deadline later by exactly the outage's length; (5) no other fact than these rows and the 24-hour no-show wait moves the end; (6) a hold ended early by an "ends" row frees the home at the moment the row names (for example E12 (a) at the 24-hour mark); (7) both parties see the end time update after each change
 Environment: test copy with made-up data and a payment stand-in
 Evidence-owner: tester (building team)
 
@@ -2420,7 +2426,8 @@ PQ-80 (non-blocking; Gates 3 and 4)
   signing (E1) can end a hold while a report is open, and what happens to a
   signed deal if the report is then found true or false (F-037, R-27 (d)).
   Corners from review requirements-004, settled in outcome but not in timing:
-  (6) how two or more extensions combine in one hold (E11, E14 (a), E21, E22)
+  (6) how two or more extensions combine in one hold (E11, E14 (a), E21, E22;
+  since Q-103 also the 24-hour no-show wait, rule 3)
   (F-026); (7) how "whichever happened first" is timed between a report and
   a missed viewing step (F-027, R-27 (a), (c)); (8) "ask again" when less
   than 24 hours of the hold remain (F-030). Raised in this rework: (9) the

@@ -10,12 +10,12 @@
 Initiative: I-003
 Title: Rental home app with checked video tours (Kenya first, Qatar later)
 Created: 2026-12-18T08:27:53Z
-Status: design-review
-Current-owner: architecture-reviewer
+Status: design-approval
+Current-owner: human:komy (architect)
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: design v006 frozen sha256:ab07e895f168136c0dd7249d26422855a92ec7a25b36f2b95878acd657d0851f, rework of design-004 F-023..F-025 → next: architecture-reviewer
+Latest-handoff: reviews/design-005.md PASS on design v006 sha256:ab07e895f168136c0dd7249d26422855a92ec7a25b36f2b95878acd657d0851f → next: human:komy (architect)
 
 ## Profile
 Profile: sensitive
@@ -297,3 +297,4 @@ Coverage: requirements v015 sha256:e72e646e204bcc05a6f2181d30dfdcdb6b88a89d34056
 | 2026-12-24T19:00:35Z | design-rework | design-review | architecture-reviewer | design v005 frozen sha256:a4313f2b79b79317c8f3d9b88de328f6845aebcd028b2531f679faf6adcb92c4, rework of design-003 F-021, F-022, framing kept (Q-118) |
 | 2026-12-24T19:04:11Z | design-review | design-rework | system-designer | reviews/design-004.md CHANGES_REQUESTED, F-023..F-025 |
 | 2026-12-24T19:07:11Z | design-rework | design-review | architecture-reviewer | design v006 frozen sha256:ab07e895f168136c0dd7249d26422855a92ec7a25b36f2b95878acd657d0851f, rework of design-004 F-023..F-025 |
+| 2026-12-24T19:10:42Z | design-review | design-approval | human:komy (architect) | reviews/design-005.md PASS on design v006 sha256:ab07e895f168136c0dd7249d26422855a92ec7a25b36f2b95878acd657d0851f |

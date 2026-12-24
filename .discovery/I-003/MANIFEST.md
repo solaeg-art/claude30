@@ -10,12 +10,12 @@
 Initiative: I-003
 Title: Rental home app with checked video tours (Kenya first, Qatar later)
 Created: 2026-12-18T08:27:53Z
-Status: requirements-review
-Current-owner: independent-challenger
+Status: requirements-rework
+Current-owner: business-analyst
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: Rework of requirements-007 findings and owner answers Q-100..Q-102, requirements v011 frozen sha256:bb88ff5b8f7f85e9e66fa49454325197ad52cc6a37eed85005bceea7de1649df → next: independent-challenger
+Latest-handoff: reviews/requirements-008.md CHANGES_REQUESTED, F-048, F-049 → next: business-analyst
 
 ## Profile
 Profile: sensitive
@@ -182,6 +182,7 @@ Current-handoff: none
 | Q-100 | non-blocking | 2 | PQ-100 Confirm R-32 (an offline check-in's 24 hours count from the close of the 30-minute check-in window) and R-33 (fraud behind a removed tour gives the strike only to whoever listed, so the landlord gets no strike when an agent or caretaker listed) | komy | lead | at requirements approval | answered | Approve all (R-32 confirmed: the 24 hours count from the close of the 30-minute check-in window, R-33 confirmed: fraud behind a removed tour gives the strike only to whoever listed it, so the landlord gets none when an agent or caretaker listed) | komy; user-turn:2026-12-24/Approve all (no-show wait, fraud strike, speed target) |
 | Q-101 | blocking | 2 | F-043: a check-in made without signal may arrive up to 24 hours late, after a no-show row (E5 or E7) was recorded. Recommended: E5 and E7 are not final, and no money moves, until that 24-hour window closes, so a late check-in can still change the row (renter refund or landlord payout up to 24 hours later)? | komy | lead | before requirements approval | answered | Approve all (lead recommendation approved, option A: E5 and E7 are not final, and no money or strike moves, until the 24-hour window for check-ins made without signal closes, so a late check-in can still change the row) | komy; user-turn:2026-12-24/Approve all (no-show wait, fraud strike, speed target) |
 | Q-102 | non-blocking | 2 | PQ-102 For NFR-012: what share of tour plays must start within 5 seconds, and what counts as typical 4G? Recommended: 9 of 10 plays, on a mid-range Android phone with a 4G connection of about 5 megabits per second | komy | lead | at requirements approval | answered | Approve all (lead recommendation approved: 9 of 10 tour plays start within 5 seconds on a mid-range Android phone with a 4G connection of about 5 megabits per second) | komy; user-turn:2026-12-24/Approve all (no-show wait, fraud strike, speed target) |
+| Q-103 | blocking | 2 | F-049: during the 24-hour wait before a no-show is final, does the home stay held for the renter, and if a late check-in shows both people were there, does the viewing count as done so the hold carries on as a normal viewed hold? Recommended: yes to both | komy | lead | before requirements approval | open | — | none |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |
@@ -240,3 +241,4 @@ Coverage: requirements v008 sha256:cecdf368f2512a59c90fccc81b0f3a488960f946b3827
 | 2026-12-23T02:32:06Z | requirements-rework | requirements-review | independent-challenger | Owner-approved amendment (Q-099) adding Q-092, Q-093, Q-095..Q-098 rules, requirements v010 frozen sha256:c0947400dd7a74e975d15e0f7f5343404b7705d47d509bccd0ba6460ed734608 |
 | 2026-12-23T02:36:59Z | requirements-review | requirements-rework | business-analyst | reviews/requirements-007.md CHANGES_REQUESTED, F-042..F-047 |
 | 2026-12-24T00:30:06Z | requirements-rework | requirements-review | independent-challenger | Rework of requirements-007 findings and owner answers Q-100..Q-102, requirements v011 frozen sha256:bb88ff5b8f7f85e9e66fa49454325197ad52cc6a37eed85005bceea7de1649df |
+| 2026-12-24T00:32:30Z | requirements-review | requirements-rework | business-analyst | reviews/requirements-008.md CHANGES_REQUESTED, F-048, F-049 |

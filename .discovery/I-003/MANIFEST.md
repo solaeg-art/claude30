@@ -33,8 +33,8 @@ Policy-receipt: komy | user-turn:2026-12-18/Yes. Both.
 Policy-config-digest: sha256:70a1e411db96cd0912988eca4ddba1a4a3ce7e0ae677c6eb0efdeec98b0e5c76
 
 ## Repository
-Execution-repository: none
-Base-sha: none
+Execution-repository: /home/user/kenya-rentals
+Base-sha: 3daa11d6b61ddcdbb0d0b2710a980313233c5462
 Agent-toolkit-version: v1.0.2
 Agent-toolkit-commit: 2db06e7f2ed25721f86de3aa95561f166d9c67c8
 

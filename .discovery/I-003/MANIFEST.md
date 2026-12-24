@@ -10,12 +10,12 @@
 Initiative: I-003
 Title: Rental home app with checked video tours (Kenya first, Qatar later)
 Created: 2026-12-18T08:27:53Z
-Status: design-approved
+Status: slicing
 Current-owner: delivery-slicer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: design v006 approved by komy (architect,data-owner,risk-owner) against sha256:ab07e895f168136c0dd7249d26422855a92ec7a25b36f2b95878acd657d0851f → next: delivery-slicer
+Latest-handoff: design v006 approved by komy, start stage 5 per user-turn:2026-12-24/Start stage 5 → next: delivery-slicer
 
 ## Profile
 Profile: sensitive
@@ -343,3 +343,4 @@ Coverage: design v006 sha256:ab07e895f168136c0dd7249d26422855a92ec7a25b36f2b9587
 | 2026-12-24T19:07:11Z | design-rework | design-review | architecture-reviewer | design v006 frozen sha256:ab07e895f168136c0dd7249d26422855a92ec7a25b36f2b95878acd657d0851f, rework of design-004 F-023..F-025 |
 | 2026-12-24T19:10:42Z | design-review | design-approval | human:komy (architect) | reviews/design-005.md PASS on design v006 sha256:ab07e895f168136c0dd7249d26422855a92ec7a25b36f2b95878acd657d0851f |
 | 2026-12-24T19:14:04Z | design-approval | design-approved | delivery-slicer | design v006 approved by komy (architect,data-owner,risk-owner) against sha256:ab07e895f168136c0dd7249d26422855a92ec7a25b36f2b95878acd657d0851f |
+| 2026-12-24T19:14:35Z | design-approved | slicing | delivery-slicer | design v006 approved by komy, start stage 5 per user-turn:2026-12-24/Start stage 5 |

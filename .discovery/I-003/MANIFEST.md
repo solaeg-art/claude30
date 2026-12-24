@@ -10,12 +10,12 @@
 Initiative: I-003
 Title: Rental home app with checked video tours (Kenya first, Qatar later)
 Created: 2026-12-18T08:27:53Z
-Status: requirements-review
-Current-owner: independent-challenger
+Status: requirements-rework
+Current-owner: business-analyst
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: Second owner-approved amendment (Q-114) adding Q-109..Q-113 rules, requirements v014 frozen sha256:73d4572280e8a8012c2b45f730f973be39832dabb1de0a85402c7ad4c56902cd → next: independent-challenger
+Latest-handoff: reviews/requirements-011.md CHANGES_REQUESTED, F-051..F-053 → next: business-analyst
 
 ## Profile
 Profile: sensitive
@@ -272,3 +272,4 @@ Coverage: requirements v013 sha256:dfe1fc0720445ac79c088f43e23a09d73e357bcffd3bb
 | 2026-12-24T16:28:31Z | design-review | design-rework | system-designer | reviews/design-001.md CHANGES_REQUESTED, F-001..F-016 |
 | 2026-12-24T18:05:13Z | design-rework | requirements-rework | business-analyst | gate 2 reopened by komy: Owner answers Q-109 to Q-114 add hold extensions (home held while support decides after the no-show wait, C24, C25) and related rules not in requirements v013; invalidated: requirements/v013 |
 | 2026-12-24T18:13:11Z | requirements-rework | requirements-review | independent-challenger | Second owner-approved amendment (Q-114) adding Q-109..Q-113 rules, requirements v014 frozen sha256:73d4572280e8a8012c2b45f730f973be39832dabb1de0a85402c7ad4c56902cd |
+| 2026-12-24T18:16:15Z | requirements-review | requirements-rework | business-analyst | reviews/requirements-011.md CHANGES_REQUESTED, F-051..F-053 |

@@ -10,12 +10,12 @@
 Initiative: I-003
 Title: Rental home app with checked video tours (Kenya first, Qatar later)
 Created: 2026-12-18T08:27:53Z
-Status: design-rework
-Current-owner: system-designer
+Status: design-review
+Current-owner: architecture-reviewer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: reviews/design-003.md CHANGES_REQUESTED, F-021, F-022 → next: system-designer
+Latest-handoff: design v005 frozen sha256:a4313f2b79b79317c8f3d9b88de328f6845aebcd028b2531f679faf6adcb92c4, rework of design-003 F-021, F-022, framing kept (Q-118) → next: architecture-reviewer
 
 ## Profile
 Profile: sensitive
@@ -78,7 +78,8 @@ Current-handoff: none
 | requirements/v014 | requirements | v014 | sha256:73d4572280e8a8012c2b45f730f973be39832dabb1de0a85402c7ad4c56902cd | withdrawn |
 | requirements/v015 | requirements | v015 | sha256:e72e646e204bcc05a6f2181d30dfdcdb6b88a89d340563cdab1b42ab8d937535 | approved |
 | design/v003 | design | v003 | sha256:8bad6b0d5a5a042fbaf4d9a5788fca41e53fe7a1438a37d88f6ad879bc9ffab5 | withdrawn |
-| design/v004 | design | v004 | sha256:566004c5c6b14055828483ea62b410707a5776ac168aff4d80f9fe51e2309c97 | candidate |
+| design/v004 | design | v004 | sha256:566004c5c6b14055828483ea62b410707a5776ac168aff4d80f9fe51e2309c97 | withdrawn |
+| design/v005 | design | v005 | sha256:a4313f2b79b79317c8f3d9b88de328f6845aebcd028b2531f679faf6adcb92c4 | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -292,3 +293,4 @@ Coverage: requirements v015 sha256:e72e646e204bcc05a6f2181d30dfdcdb6b88a89d34056
 | 2026-12-24T18:48:11Z | design-review | design-rework | system-designer | reviews/design-002.md CHANGES_REQUESTED, F-017..F-020 |
 | 2026-12-24T18:54:58Z | design-rework | design-review | architecture-reviewer | design v004 frozen sha256:566004c5c6b14055828483ea62b410707a5776ac168aff4d80f9fe51e2309c97, rework of design-002 F-017..F-020 |
 | 2026-12-24T18:57:46Z | design-review | design-rework | system-designer | reviews/design-003.md CHANGES_REQUESTED, F-021, F-022 |
+| 2026-12-24T19:00:35Z | design-rework | design-review | architecture-reviewer | design v005 frozen sha256:a4313f2b79b79317c8f3d9b88de328f6845aebcd028b2531f679faf6adcb92c4, rework of design-003 F-021, F-022, framing kept (Q-118) |

@@ -231,14 +231,18 @@ SRC-031, low; each to be confirmed in the provider's terms, RQ-009):
   through a replay connection that needs no session, before signing in
   again (04-system-design "Restore and replay"); push and text messages to
   known parties are a nudge only. Each receipt is applied once, at its
-  signed server time, so
-  check-ins, answers and signatures the server had confirmed are not lost
-  and cannot point a hold to E5 or E7 wrongly (04-system-design "Restore
-  and replay"). Holds are then rebuilt from the replayed actions, the
-  provider's records and the restored fact log; the restore time is
-  recorded as an outage window, so hold deadlines inside it move later
-  (E16 (c)). A hold whose facts still cannot be proved goes to Needs
-  support: a disagreement is opened for it automatically, the support team
+  signed server time, as each phone makes contact. Because that can be
+  hours or days after reopening, "unprovable" is a test applied once at
+  reopening, before any deadline fires (F-021): every hold running at the
+  restore point, started in the lost window, or ended with landlord money
+  still waiting or unsent is a restore case; a hold ended and settled
+  before the restore point is not. Holds are rebuilt from the restored
+  fact log, the provider's records and the replayed actions as they
+  arrive; the restore time is recorded as an outage window, so hold
+  deadlines inside it move later (E16 (c)). Each restore case goes to
+  Needs support: a disagreement is opened for it automatically at
+  reopening; its facts count as proved once every party has contacted
+  under the new restore number; the support team
   decides within 48 hours, or E20 refunds the renter with no strike (corner
   C25, Q-113, v015 rule 3 (iii) and rule 11); the home stays held and only
   the deadlines the accepted Review pause stops (hold end, 24-hour mark,
@@ -248,9 +252,16 @@ SRC-031, low; each to be confirmed in the provider's terms, RQ-009):
   hours and the E5 and E13 money wait keep running, moved only by outages;
   a limit reached while its facts are in doubt is not moved, and the row
   the decided facts give takes effect at the later of the limit and the
-  decision (04-system-design "Restore case pause", F-017). A phone that
-  makes no contact within its 72 hours leaves its hold in Needs support,
-  bounded by C25. No hold waits on a person without a limit.
+  decision (04-system-design "Restore case pause", F-017), and until the
+  parties have replayed every such limit is treated as in doubt, so no
+  row a lost action could change (for example E17 (a) instead of E1, E13
+  instead of Signing, or a missed E2 or E3) fires on the restored facts.
+  Support decides only when every party has replayed or given an account,
+  otherwise E20 at 48 hours. A valid receipt that arrives after the case
+  is decided is kept as evidence and changes no row (rule 4), except that
+  during an E5 or E13 money wait it can ground a disagreement (rule 9).
+  A phone that makes no contact within its 72 hours leaves its hold in
+  Needs support, bounded by C25 (RISK-124). No hold waits on a person without a limit.
 - Who runs a restore: a person must (04-system-design "Operational
   ownership"); until an operator is named, RISK-122.
 
@@ -410,7 +421,8 @@ komy's proof (Q-057).
 ## Proposed questions
 For the lead to record and ask. Answer owner: komy, in the capacity named.
 
-- **PQ-117 (non-blocking, Gate 4, before any real data is collected;
+- **PQ-117, recorded by the lead as Q-117 (non-blocking for design
+  approval, but a precondition of Rollout step 5 and VER-107, F-022; before any real data is collected;
   answer owner komy as data-owner; found while mapping the registration
   record for F-019).** FR-025 keeps a lister's IDs, proofs and account
   details "one year after their last listing ends" (FR-025 and (e)). A
@@ -425,8 +437,9 @@ For the lead to record and ask. Answer owner: komy, in the capacity named.
   the documents); (C) leave it to the Kenyan lawyer with FR-025 (h). Any
   of them changes FR-025, so the answer needs a small requirements
   amendment or a reading confirmed by komy; until then the design keeps
-  these records (no deletion it cannot ground) and no real data is
-  collected (Rollout step 5).
+  these records (no deletion it cannot ground), and no real data is
+  collected: the answer and the change it leads to, confirmed with the
+  lawyer, are listed in Rollout step 5 and checked in VER-107 (F-022).
 
 None other is proposed in this pass. Answered and removed: PQ-87 to PQ-93, PQ-95
 to PQ-98, the requirements' PQ-100 to PQ-105 (Q-087 to Q-093, Q-095 to
@@ -770,6 +783,17 @@ Treatment: proposed reduce: the live copy starts with its intake switch off, so 
 Acceptance-owner: risk-owner
 Residual: yes
 
+## RISK-124 - A restore case is decided, or refunded by E20, before every party has replayed
+Owning-gate: 4
+Links: BR-008, FR-020, FR-021, NFR-009, CON-007, RISK-020
+Verification: VER-106
+Statement: After a restore every running hold becomes a restore case (F-021), and its lost actions come back only when each party's phone next makes contact. If a party does not open the app within the case's 48 hours, E20 refunds the renter with no strike even where a lost action (for example the landlord's second signature) would have given E1 or a landlord payout; if support decides before every party has replayed, a receipt arriving later cannot change the row (rule 4). A restore at a busy time could also put many holds before support at once.
+Likelihood: low
+Impact: medium
+Treatment: proposed reduce: restores are rare (RPO 5 minutes, RTO 2 hours, VER-106); push and text messages ask every known party to open the app at reopening; the staff screen shows which parties have replayed and the decision guide asks support to decide only after every party has replayed or given an account; E20 is the bounded outcome komy chose for C25 (Q-113); remaining: a refund where a payout was due, or a decision on incomplete facts; acceptance is the risk-owner's decision
+Acceptance-owner: risk-owner
+Residual: yes
+
 ## VER-101 - Timer engine lateness, duplicates and flow versions
 Owning-gate: 4
 Method: automated test with a controlled clock: stop the worker for 30 minutes and restart, then check every outcome carries the flow's moment; run two workers on the same deadlines and check each fires once; start a hold on flow version 1, deploy version 2 and check it finishes on version 1; check the lateness alert at 2 minutes; make the uptime monitor unreadable while the service is up with a hold end due, at 2 minutes 59 seconds and 3 minutes 1 second, and check the own health records take over and the hold ends within 5 minutes of its flow moment (F-007, path P55)
@@ -802,13 +826,13 @@ Evidence-owner: tester (building team)
 
 ## VER-106 - Restore drill with deletion replay
 Owning-gate: 4
-Method: drill: restore the database to an earlier point in the test copy, time it against 2 hours, replay the deletion log and check that no deleted record returns, record the restore as an outage window and check deadlines inside it moved, then run the provider reconciliation; with confirmed check-ins, answers and signatures made in the lost 5 minutes, check that the phones' signed receipts are replayed once each at their signed times and that no hold ends in E5 or E7 because of a lost check-in; check that a forged or unsigned receipt is refused; leave one hold unprovable and check it goes to Needs support with an automatic disagreement and ends in the decided row or E20 at 48 hours (F-008, C25, Q-113, path P77); check that while that case is open only the hold end, the 24-hour mark, the 12-hour windows, the second-offer window and the signing deadline pause (v015 rule 3 (iii)), while the no-show wait, the 24 hours for a record made without signal (a record 1 minute late is refused), an open alert's 24 hours, a report's 3 days, the lister's 48 hours and the E13 money wait reach their limits moved only by the restore's outage window (F-017); with a test phone whose sign-up, sign-in and confirmed actions all fall in the lost window, and which the restored database does not know, check that at its next contact it sees the new restore number, resends its receipts without a session and its hold is rebuilt, and that a phone first contacting after 72 hours leaves its hold in Needs support (F-020); the drill is run by the named operator before real money (RISK-122)
+Method: drill: restore the database to an earlier point in the test copy, time it against 2 hours, replay the deletion log and check that no deleted record returns, record the restore as an outage window and check deadlines inside it moved, then run the provider reconciliation; with confirmed check-ins, answers and signatures made in the lost 5 minutes, check that the phones' signed receipts are replayed once each at their signed times and that no hold ends in E5 or E7 because of a lost check-in; check that a forged or unsigned receipt is refused; leave one hold unprovable and check it goes to Needs support with an automatic disagreement and ends in the decided row or E20 at 48 hours (F-008, C25, Q-113, path P77); check that while that case is open only the hold end, the 24-hour mark, the 12-hour windows, the second-offer window and the signing deadline pause (v015 rule 3 (iii)), while the no-show wait, the 24 hours for a record made without signal (a record 1 minute late is refused), an open alert's 24 hours, a report's 3 days, the lister's 48 hours and the E13 money wait reach their limits moved only by the restore's outage window (F-017); with a test phone whose sign-up, sign-in and confirmed actions all fall in the lost window, and which the restored database does not know, check that at its next contact it sees the new restore number, resends its receipts without a session and its hold is rebuilt, and that a phone first contacting after 72 hours leaves its hold in Needs support (F-020); check that at reopening every hold running at the restore point, started in the lost window or ended with E13 money waiting becomes a restore case before the timer worker resumes, and a hold settled before the restore point does not; with the landlord's second signature lost and the landlord's phone silent past S, check that no E17 (a) fires and that a replay leads to support deciding E1, no replay to E20 at 48 hours; with the renter's match verdict lost and the hold end passing during the case, check that no E13 fires; check that a valid receipt arriving after the case is decided changes no row (F-021); the drill is run by the named operator before real money (RISK-122)
 Environment: test copy with made-up data, every 3 months and before launch
 Evidence-owner: data-owner
 
 ## VER-107 - Conditions, hosting, consent and staffing readiness before anything real
 Owning-gate: 4
-Method: inspection and test before the pilot (Rollout step 5, the first real person, home or fee): the evidence of SPIKE-001 passing (at least 19 of 20 areas within 5%, none worse than 10%) is recorded and reported to the risk-owner, and of SPIKE-003 passing (at least 95% of genuine check-ins accepted, a phone 500 metres away rejected, the smallest such distance set) to the product-owner, or a new decision record exists for a failure (DEC-010, DEC-011, Q-116); the chosen provider's written confirmation that it holds, pays out and refunds on instruction, extends the holding time on instruction, confirms within 10 minutes and reports reversals is recorded (RQ-006, CON-004, Q-110, VER-048); with the live-copy intake switch off, a real sign-up, listing and collect are each refused and alerted, and only komy's staff account can turn it on (RISK-123); consent and notice screens present in both languages, transfer register complete with each provider's terms, notice to the data protection office sent if required, lawyer's confirmation of the hosting route and of FR-025 (h) recorded (Q-015, Q-112, DEC-008); support team, approver and backup named (Q-094) with the support limits on elapsed time every day (Q-111); and, before real money (Rollout step 6), a named operator who has passed VER-106 (RISK-122) and the after-hold cap A approved by komy (Q-105 (a))
+Method: inspection and test before the pilot (Rollout step 5, the first real person, home or fee): the evidence of SPIKE-001 passing (at least 19 of 20 areas within 5%, none worse than 10%) is recorded and reported to the risk-owner, and of SPIKE-003 passing (at least 95% of genuine check-ins accepted, a phone 500 metres away rejected, the smallest such distance set) to the product-owner, or a new decision record exists for a failure (DEC-010, DEC-011, Q-116); the chosen provider's written confirmation that it holds, pays out and refunds on instruction, extends the holding time on instruction, confirms within 10 minutes and reports reversals is recorded (RQ-006, CON-004, Q-110, VER-048); with the live-copy intake switch off, a real sign-up, listing and collect are each refused and alerted, and only komy's staff account can turn it on (RISK-123); consent and notice screens present in both languages, transfer register complete with each provider's terms, notice to the data protection office sent if required, lawyer's confirmation of the hosting route and of FR-025 (h) recorded (Q-015, Q-112, DEC-008); komy's answer to Q-117 (keeping period for refused or withdrawn applicants) recorded, with the requirements amendment or confirmed reading it leads to in place and confirmed with the lawyer (F-022); support team, approver and backup named (Q-094) with the support limits on elapsed time every day (Q-111); and, before real money (Rollout step 6), a named operator who has passed VER-106 (RISK-122) and the after-hold cap A approved by komy (Q-105 (a))
 Environment: before any real person, home or fee enters the live copy, and again before real money
 Evidence-owner: data-owner
 

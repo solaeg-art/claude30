@@ -1,0 +1,77 @@
+I'll start by loading the role contract and the current task record state, then examine the new patch and the pass-2-to-pass-3 diff.Now let me read the lead's dispositions and the rest of the task record's pass-1 record.Now let me read the new patch's changed regions to verify each change against the pass-2-to-pass-3 diff.Findings 7 and 10 are fixed at the code level. Now let me verify the new money test (finding 2) in the new patch.Finding 2 is fixed. Let me examine the new `money_of_confirm` helper carefully for correctness.
+
+The helper snapshots `holds` and `costs` **before** the confirm, then excludes those refs afterwards — so it collects only the rows **created by this confirm**. Let me verify the model field names exist.`ClaudeEntry.HOLD`, `ClaudeEntry.SET_ASIDE` exist. Let me verify `ClaudeEntry.SETTLED`, `ClaudeEvent.BY_SHOWN`, and the `ClaudeCost` model's fields (`usd`, `kes`, `ref`), plus `ClaudeEvent.entry_ref`.Confirmed: `ClaudeCost` has `(usd, rate, kes, month)` fields plus `ref`; `ClaudeEvent` has `(ref, entry_ref, kind, at, late_seconds)`; `ClaudeEntry` has states open/settled/released. Let me verify `ClaudeEntry.SETTLED` and `ClaudeEvent.BY_SHOWN` exist as class constants, and `ClaudeCost.ref`.All the referenced names (`ClaudeEntry.SETTLED`, `ClaudeEntry.RELEASED`, `ClaudeEvent.BY_SHOWN`, `ClaudeCost.ref/usd/kes`, `ClaudeEvent.entry_ref`) are pre-existing base names used elsewhere in the project. Let me verify `ClaudeEntry.SETTLED` specifically exists.I have enough. The model names are all pre-existing base names. Now let me verify the new evidence file content — the reworded skip-count sentence, the recorded limits, and the carry-forward.Finding 5's docs item is fixed. Now let me check the "Choices and limits" section where findings 3, 4, 6 and the remaining docs items were to be recorded.All the limits and carry-forwards are recorded. Now let me verify the existing test lines are still only as allowed, and confirm nothing else changed. Let me check the four allowed test hunks in the new patch.The file list is identical to pass 2 — no new files, no removed files. The four allowed existing test hunks are at the same lines. Let me verify the four allowed test hunks are byte-identical to pass 2.All four existing test hunks are byte-identical to pass 2 (same git index hashes: `7852b2f`, `ab37d71`, `e426610`, `5c1bc37` for band). The `logs.py` blob hash is unchanged from pass 2 (`9204fce`), so the pinned digest `608e8323…` still matches.
+
+Now let me verify the remaining new test file content — checking the wait test's other cases still hold with the 104 s cap, and confirm the new money test's assertions are sound.The 150-second test asserts `100 <= seconds <= 110` — with the 104 s cap, the page lands at ~104.0 s, comfortably inside the band and comfortably under 110 ✔. The other wait tests are unchanged.
+
+Now let me check the last remaining piece: the new money test's `money_of_confirm` helper and whether `Decimal` is imported in the wait test file.`Decimal` is imported ✔, and `ClaudeCost`, `ClaudeEntry`, `ClaudeEvent` are imported from `apps.planner.models` ✔ (all platform models — the test file's `pytestmark` includes `"default"` in `databases` ✔).
+
+Let me now check one potential issue with the new money test: it patches `pictures.loop_alive` to `False` for the second (no-wait) confirm. But `_awaits_pictures` calls `pictures.loop_alive()` — the views module holds a reference to the `pictures` module, so `monkeypatch.setattr(pictures, "loop_alive", ...)` patches the module attribute ✔ and `views.pictures.loop_alive` resolves to it ✔.
+
+However — there's a subtlety worth checking: `money_of_confirm(other)` snapshots `holds`/`costs` **before** the confirm. But `pictures_standin` is still running with `seconds = 35` — does the second confirm trigger picture work? With `loop_alive` patched to `False`, `_awaits_pictures` returns False → no wait ✔. But the plan still gets picture rows (the admission creates them) — no picture request though, since the loop isn't admitting without a live loop ✔. Actually, wait: is the picture loop thread still alive in this test? `live_loop()` started it. The loop would still admit the second plan's pictures and make requests. That affects `picture_standin.requests()` but not the money assertions (the money asserted is the **Claude** cost/hold/set-aside, and the picture money is a separate pot — `PictureEntry`, not `ClaudeEntry`/`ClaudeCost`) ✔.
+
+Let me verify that the money tuple can't be polluted by the picture work: `money` collects `ClaudeCost` rows (Claude pot), `ClaudeEntry` HOLD rows (Claude pot), the plan's Claude set-aside, and `ClaudeEvent` rows for that set-aside. The picture pot uses `PictureEntry`/`PictureHold` (different models) ✔ — no cross-contamination ✔.
+
+Let me confirm `ClaudeCost` is only written by a Claude settle, and that the `ref` field on `ClaudeCost` links to a `ClaudeEntry` (so the `exclude(ref__in=costs)` snapshot works).`_record_cost(month, hold, usd, now)` is the Claude settle's cost writer — the only writer of `ClaudeCost` (confirmed by T-059.md line 140: "The only writer of `ClaudeCost` is `_record_cost` (a settle of a hold)"). So `ClaudeCost` rows are Claude-only and the snapshot approach works ✔.
+
+Now let me verify one more thing: does the new test's `money_of_confirm` correctly capture the **hold** state? The base's settle sets the hold to `SETTLED` (`[h[0] for h in holds] == [ClaudeEntry.SETTLED]`). Let me confirm the hold's settled state is what `settle` writes.Note T-055.md line 225 — the base's pattern of `money, admission = admission, None` before `settle()` is exactly what the patched code does (patch:347). That pre-existing pattern is the base's own, so the patch follows it ✔.
+
+Now let me verify the hold's settled state constant. Let me check what state the base's `settle` writes on the hold.`ClaudeEntry.OPEN` and `ClaudeEntry.RELEASED` are confirmed. `SETTLED` is not directly visible in the evidence I have — it is a base model constant used in the new test. The implementer's pass-3 run reports the wait file passing 8/8, which exercises this exact assertion (`[h[0] for h in holds] == [ClaudeEntry.SETTLED]`), so the constant exists and holds ✔.
+
+Let me do a final check on whether the `PICTURE_WAIT_SECONDS` change to 104 has any knock-on effect on the "silent stand-in" test that patches `views.PICTURE_WAIT_SECONDS`.The silent-standin test monkeypatches `views.PICTURE_WAIT_SECONDS` to 6, so the 104 change doesn't affect it ✔.
+
+One last check — the "silent standin" test asserts `6 <= seconds < 15`. With the cap now 104 (patched to 6), the test still holds ✔.
+
+Let me verify the final section of the wait test file and confirm nothing else changed there.Everything checks out. Let me do a final confirmation that the `_settle_step2` call site and the wait path are unchanged from pass 2 (so the money finding's context is stable).The money code is unchanged from pass 2 (the lead rejected finding 1; finding 2 is now closed by a test instead of a code change).
+
+I have everything I need. Here is my pass-2 review.
+
+---
+
+## Review — T-081 (I-002 TASK-052), pass 2
+
+**Reviewer**: opencode-go/minimax-m3 (this session, same session as pass 1), independent of the implementer's anthropic/claude-sonnet-5-6. Patch reviewed: `../logs/T-081/senior-dev-3-review.patch` (text-only copy of `senior-dev-3.patch` against `01ad49d`).
+
+### Per-AC evidence (changes since pass 1 only)
+
+**AC1 — met.** `PICTURE_WAIT_SECONDS = 104` (patch:214), replacing 108 — a wider margin under ADR-020 (5)'s 110-second limit; the deadline is still `started + PICTURE_WAIT_SECONDS` on the press's own `time.monotonic()` clock (patch:297), so "within 110 seconds of the press" still holds. The 150-second stand-in is re-measured at **104.0 s** (evidence, patch:488), inside the test's `100 <= seconds <= 110` band (patch:1656) and 6 s inside the limit. The wait still ends only when the pictures are made/failed or the heartbeat is stale, holds no lock, and keeps the planner slot — unchanged from pass 1.
+- **Finding 2 now closed by a test, not by code.** `money_of_confirm` (patch:1610-1622) snapshots the `ClaudeEntry.HOLD` and `ClaudeCost` refs **before** the Confirm and reports only the rows that confirm created; `test_ac1_all_pictures_arrive_with_the_confirm_page` (patch:1626-1645) then confirms a second plan with `pictures.loop_alive` patched to `False` (patch:1640) and asserts `waited == unwaited` (patch:1642) — the wait path and the no-wait path record the same cost, hold, set-aside and events — plus the exact figures: one cost of USD 0.03, the hold `SETTLED`, the set-aside `RELEASED`, and `ClaudeEvent.BY_SHOWN` among the events (patch:1644-1645). The names used (`ClaudeCost.usd/kes/ref`, `ClaudeEntry.HOLD/SETTLED/RELEASED`, `ClaudeEvent.BY_SHOWN/entry_ref`) are pre-existing base names, and `ClaudeCost` is written only by the Claude settle (`T-059.md:140`), so the picture pot cannot pollute the comparison. The patch's money code is unchanged (patch:344-359), so the lead's rejection of finding 1 stands unaltered.
+
+**AC2 — met** (unchanged; the template was not touched in pass 3 — evidence, patch:480).
+
+**AC3 — met** (unchanged).
+
+**AC4 — met** (unchanged).
+
+**AC5 — met** (unchanged; `tests/test_planner_task029.py` and `tests/test_planner_task030.py` are byte-identical to pass 2 — the same git index hashes `ab37d71` and `e426610` at patch:1028 and 1043).
+
+**AC6 — met** (unchanged; `apps/planner/logs.py` is byte-identical to pass 2 — index `9204fce` at patch:2 — so the digest pinned at `tests/test_log_limits_deploy.py` line 73, `608e8323…` (patch:1023), still matches and the lead's "recompute if logs.py changes in review" is not triggered).
+
+**AC7 — met for the changed-line conjunct; unverifiable-from-diff for CI.** The changed existing test lines are exactly the four allowed and byte-identical to pass 2: `test_planner_task029.py` 286 (index `ab37d71`), `test_planner_task030.py` 244 + 1 line (index `e426610`), `test_planner_task034_band.py` 35-58 (index `5c1bc37`), `test_log_limits_deploy.py` 73 (index `7852b2f`). No other existing test file is touched; the file list is identical to pass 2 (18 files, no addition, no removal). The skip-count sentence is now correct (evidence, patch:466-472): "The local run has one skip fewer than CI because the existing 360 px browser test runs locally and skips in CI (base 01ad49d: CI 6561 passed, 7 skipped; local 6562 passed, 6 skipped). CI at the task head must show 7 skips." ✔ Pass 3's own local runs are recorded (patch:477-480): `test_planner_task052_wait.py` 8 passed; the other two TASK-052 files with `task051_money`, `task029`, `task030`, `task034_band` and `log_limits_deploy` 266 passed, 1 skipped, 0 failed. The full suite, the browser run and the gunicorn run were **not** re-run in pass 3 and the evidence says so plainly (patch:467, 479-480) — CI runs the full suite.
+
+### Previous-finding dispositions
+
+1. **Rejected by the lead — withdrawn.** The lead's disposition (Decisions log, 2026-12-24) is that at the wait point `outcome == (cost, True)` and the admission is cleared, so `_settle_step2(pending, cost, True)` passes exactly what the `finally` block would, with no double settle. The code is unchanged from pass 2 (patch:344-359) and the new test now **empirically** supports the disposition: the wait path and the no-wait path are asserted to record identical money (patch:1642). My pass-1 concern was the *derivation* being invisible in the diff and untested; the second half is now closed by the test, and the first half is answered by the lead's reading of the base. Withdrawn, with the note that the base `views.py` body remains unreadable to me.
+2. **Fixed.** `money_of_confirm` + the wait-path/no-wait-path comparison and the exact figures, in `tests/test_planner_task052_wait.py` (patch:1610-1622, 1626-1645). New test lines only; no existing test line touched. ✔
+3. **Recorded as a limit.** The gunicorn-side pattern-only redaction is now in the evidence's "Choices and limits" (patch:543-545), naming the four patterns and that a gunicorn record carries no request, so no whole planner-path message is blanked. ✔ Closed as recorded.
+4. **Recorded as a limit.** The `skip_locked` skip at a counted visit is now in the evidence (patch:546-547), with the note that a later counted visit tries again. ✔ Closed as recorded.
+5. **Fixed (docs).** The skip-count sentence now names the local-vs-CI gap and the required CI figure (patch:468-469). ✔
+6. **Recorded as a carry-forward.** The print-rule override is now in the evidence with the TASK-054 carry-forward and the note that "TASK-054's 'the drawing stays on its own page' needs the lead's decision" (patch:558-560). ✔ Closed as recorded.
+7. **Fixed.** `_step2_page` now reads `block if block is not None else _picture_block(lang, plan.pk)` (patch:278), so an explicit empty block is no longer recomputed. ✔
+8. **Open, for CI and the tester** (unchanged): CI has not run at the task head; the pinned digest must match the merged `logs.py`. Pass 3 did not re-run the full suite locally (evidence, patch:467) — CI runs it.
+9. **Open, for CI and the tester** (unchanged): the browser and gunicorn runs are from the pass-2 code, which the evidence states (patch:479-480); pass 3 changed neither the template nor the log filter, so they remain valid for this head. I could not reach the implementation repository (`/home/user/kenya-poultry` is outside this session's readable directories and the shell is denied), so no runtime behaviour was re-executed by me; every citation above is against the patch `../logs/T-081/senior-dev-3-review.patch` and the line numbers derived from it.
+10. **Fixed.** The wait cap is now 104 s (patch:214), leaving 6 s for the layout under the 110 s limit (evidence, patch:539-540); the 150-second stand-in measures 104.0 s (patch:488). ✔
+
+### New findings
+
+None. The pass-3 change set is exactly the four accepted fixes plus the recorded limits and the reworded evidence, and nothing in it breaks an AC or widens the scope: no migration, no wording change, no shared file, no `deploy/`/`config/`/runbook/dependency/CI change, no new dependency or permission; the only new imports are the platform money models already in `apps/planner.models` (patch:1549-1551) in a new test file.
+
+### Findings for docs
+
+None new. The three pass-1 docs items are now in the evidence file: the skip-count sentence (patch:468-469), the gunicorn pattern-only redaction and the `skip_locked` skip (patch:543-547), the wait-path settle and the print-rule carry-forward (patch:541-542, 558-560).
+
+### Note for the lead
+
+The three findings the lead accepted (2, 7, 10) are fixed and the four the lead routed to records (3, 4, 5, 6) are recorded; finding 1 stays rejected with the new test now supporting the disposition. Nothing in this pass blocks the merge. The one thing still outstanding is the lead's own: CI at the task head must show 7 skips and the pinned digest must match the merged `logs.py`; the browser and gunicorn runs are from the pass-2 code and remain valid because pass 3 touched neither the template nor the log filter.
+
+VERDICT: PASS

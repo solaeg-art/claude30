@@ -1,0 +1,97 @@
+# Reviewer pass 2 — T-080 (I-002 TASK-051)
+
+Reviewer opencode-go/minimax-m3, session `ses_d5a8f6fe1ffeJH4MIXNczDxZUj` (same session as pass 1). Patch: `../logs/T-080/senior-dev-3.patch` (cumulative against 4e60b0a). Citations are **patch line numbers** in that file.
+
+## Per-AC evidence
+
+**AC1 — met.**
+- "3 pictures wanted at the step 2 admission": `pictures.on_admission` unchanged (`senior-dev-3.patch:1102-1110`), called under the plan-row lock after the platform commit (`patch:1262-1270`); the gate answer reaches it via `Admission.picture_gate` (`patch:64`, `:73`).
+- "stored within 60 s / 85 s, never more than 3 calls at once, SMS job meanwhile": `tests/test_planner_task051_loop.py` `test_ac1_stored_in_time_with_a_35_second_standin` (`patch:1567-1581`) — the file is **byte-identical to pass 2** (git index `0af50b9` in both patches, `patch:1471` vs `senior-dev-2.patch:1380`). Timing bounds are the implementer's run → unverifiable-from-diff; route to tester.
+- "refused admission never marks pictures wanted": `patch:1980-1984` (now scoped with `monkeypatch.context()` — necessary, because the loop now calls `picture_status.admit()`, `patch:297`).
+- "gate other than allowed/stand-in → failed 'stopped' at once": `patch:1106-1110`; test `patch:1987-1994`.
+- New: "the first real sending time is written only when a request goes" — `picture_status.admit()` is now called **after** the hold is taken (`patch:297`), test `patch:2335-2356`.
+- New: "never more than 3 calls whatever the setting" — `call_slots()` caps at 3 (`patch:418-420`), test `patch:2359-2365`.
+
+**AC2 — met** (finding 1 now closed).
+- Restart within a minute / replacement generation / hung loop exits / "picture loop stalled" / leases freed on a worker restart: `patch:435-455`, `:458-471`, `:154-160`, `:448-450`; tests unchanged from pass 2 (`patch:1587-1671`).
+- Failed after 5 min, hold recorded as its cost, never paid twice: `stop_holds` now splits on `started` (`patch:532-544`): an **unstarted** hold is released at no cost (`patch:523-529`), a **started** one is charged at its own amount (`patch:542`). `settle_hold` refuses a second settlement (`patch:411-412`).
+- Lease expiry (`patch:544`), late result neither stored nor paid (`patch:408-409`, `:432`).
+
+**AC3 — met.** Unchanged from pass 2: heartbeat every wake (`patch:154-160`), no replacement during a 140 s call (`patch:452-455`, `:99-100` of the same file), the call's picture stored and settled once by any generation (`patch:389-409`, `:432`), the new generation does not re-take it (only `wanted` rows are admitted, `patch:264`). Tests byte-identical to pass 2.
+
+**AC4 — met.**
+- Excess from the rest then free room, "did not fit", rest released, retry from free room at a counted visit, not when free room is smaller than a hold: `picture_money.take_hold` unchanged (`patch:952-973`); tests `patch:2004-2032`.
+- Pass recorded with one "picture budget passed" alert; "over budget" with the rest kept; the minute check makes them after a release and after a month change: `patch:579-587`, `picture_money._add_cost` (TASK-049, unchanged); test `patch:2048-2070`.
+- Automatic attempt failure left for a visit; a released rest gets no automatic attempt: `patch:576-578`, `:585-587`; test `patch:2073-2084`.
+- Settle from `usage`; a usage below the hold returns the rest: `patch:416`, `:420-426`.
+- One "picture cost above most-cost" naming only cost/most-cost/model, none for a second that day: `patch:419-431`; test `patch:2087-2094`.
+- Picture with no `usage` stored at its hold as an estimate with one "picture usage missing" alert: `patch:389-396`, `:427-429`; test `patch:2096-2104`.
+- Billed failure settled as its real cost: `patch:389-396`; test `patch:2106-2115`.
+- Leftover of a free-room hold back to free room, of a rest hold to the rest: `patch:420-426` + `_record_locked` (`patch:935-946`).
+- Bad bytes / over 2 MB discarded and counted; 300 KB–2 MB stored and counted "oversize": `patch:343-348`, `:357-362`; test `patch:2128-2137`.
+- Exact arithmetic only (`Decimal`, `ROUND_UP` at `patch:416`); no float. Prices 5/8/30 (`patch:840-843`) match `evidence/I002-TASK-047/report.md:3`.
+- **New:** "a retry keeps the plan's own language" — `pictures.want_missing(plan, lang=None, ...)` (`patch:1113-1134`), test `patch:2315-2332`.
+
+**AC5 — met.**
+- Killed during a call: `patch:532-552`; test `patch:2178-2197`.
+- Killed between reply and settle: `settle_hold` closed-hold guard (`patch:411-412`); test `patch:2200-2216`.
+- Plan deleted while running: `patch:1245` + the store guard (`patch:437-443`); test `patch:2219-2231`.
+- Rest released when step 2 is shown with all pictures: `patch:1143-1153`, `patch:1278-1281`; test `patch:2242-2248`.
+- **New:** "a death between the two commits charges once" — `patch:2283-2309` (4 cases: before/after the running mark × next wake/hourly sweep).
+
+**AC6 — met.** Lost "wanted" write repaired at the minute check (`patch:1262-1270` → `patch:220-238`); test `patch:2254-2265`. Counts by day/month by reason, holding nothing of a farmer (`patch:1159-1201`, `PictureCount` fields day/outcome/count only, `patch:333-342`); test `patch:2268-2277`.
+
+**AC7 — met** (pass 1 said "not met"; the S14 conjunct is now met).
+- `apps/core/jobs.py` — one added line, byte-identical to pass 2 (index `a10dd75..a01438c` in both, `patch:1-12`). ✔
+- Migrations additive: `0019_pictures.py` is this task's own new file; the only change from pass 2 is one added column `started` on the new `PictureHold` (`patch:185`), matching the model (`patch:302`). No existing migration changed; no `AlterField`/`RemoveField`; the picture table is on the planner DB and the four new tables on the platform DB (`patch:1291-1296`, `patch:268-271`). ✔
+- "at every step of every test recorded picture cost plus open amounts is at most the budget except by a recorded pass": now checked **after every money step** — the `world` fixture wraps `set_aside`, `confirm`, `release_due`, `release_locked`, `take_hold`, `settle_hold`, `record_cost`, `record_restore_correction` (`patch:1773-1775`, `:1800-1816`, `:1819-1839`) and fails the test if the excess grows (`patch:1810-1811`). I verified the check is **non-vacuous**: on the over-budget fixture the excess is 0 before and after the settling step because the pass of 10 is recorded in the same step (`patch:935-946`), and the watcher subtracts the recorded passes (`patch:1795-1797`). ✔
+- Full suite / CI at the task head: **unverifiable-from-diff** (the implementer's own run, 6562 passed / 6 skipped / 0 failed, `patch:1339-1342`; CI has not run at the task head). Route to tester, with the 60 s/85 s bounds.
+
+## Finding 1 — the fix, judged
+
+The fix is a `started` mark on the hold (`patch:301-302`, `:185`), set **after** the hold and the picture's RUNNING mark exist and **before** the request is dispatched (`patch:304`), plus `settle_hold(..., unstarted_only=True)` which refuses a started hold (`patch:411-412`), `release_unstarted` (`patch:523-529`) and `stop_holds`' split (`patch:191-195`).
+
+Interleavings I traced:
+- **A paid call going unrecorded** — impossible. A call thread exists only for a Job, and a Job is returned only after the `started` update succeeded (`patch:304`, `:310`), so a hold with a live call is always started; `finish` settles it once (`patch:408`); if the process dies first, `stop_holds` records the hold amount as the estimate (`patch:542`) — the safe side, disclosed at `patch:1427-1429`.
+- **A picture paid twice** — impossible. An unstarted hold is closed at cost 0 and its KES returned to the rest (`patch:398-426`; `estimated=False`, `cost=0`, nothing recorded), so the retry takes a fresh hold and the plan pays the real cost once; the `unstarted_only` guard stops `release_unstarted` from touching a started hold (`patch:411-412`); a settled hold refuses a second settlement (`patch:411-412`).
+- **Two requests for one picture** — impossible. `_want_again` only re-opens a `running` row carrying that hold (`patch:171-173`); the `started` update failing (because another thread released the hold) aborts the dispatch (`patch:304-306`); the plan-row lock with `skip_locked` stops a second admission of the same plan (`patch:314-317`).
+- **The releasing thread stealing an in-flight hold** — intended and safe: `release_unstarted` runs at the top of an admission pass (`patch:261-263`) and, on the next wake, `stop_holds` runs before `stop_pictures` (`patch:158-160`, `patch:82`/`:91`), so a released picture is wanted again rather than failed.
+- **Residual, disclosed and harmless:** the first real sending time is written between the hold being taken and the request going (`patch:297`), so a death in that window leaves the time written although nothing was sent; the evidence states this correctly (`patch:1388-1392`).
+
+**Finding 1: fixed.**
+
+## Pass 1 findings — dispositions
+
+1. **[high] orphan hold charges the plan twice** — **fixed** (`started` mark, `release_unstarted`, `unstarted_only`); verified above; test `patch:2283-2309`; the erroneous evidence Limit is replaced (`patch:1427-1429`).
+2. **[medium] `want_missing` overwrote the stored language** — **fixed**: `lang=None` default keeps each row's stored language, a never-written row takes its siblings', and no language at all raises (`patch:1113-1134`); the minute check's lost-write repair passes English explicitly (`patch:231`); test `patch:2315-2332`.
+3. **[medium] first sending time written without a request** — **fixed**: the decision uses `picture_status.gate()` (`patch:289`) and `picture_status.admit()` is called only once a hold is taken (`patch:297`); test `patch:2335-2356`.
+4. **[medium] S14 checked only at the ends** — **fixed**: the watcher runs before and after every money step in every test of (M) and (L) (`patch:1773-1775`, `:1800-1816`, `:1839`); non-vacuous as shown above.
+5. **[low] `record_restore_correction` used `BY_LOCKED_STEP`** — **fixed**: now `ClaudeEvent.BY_JOB` (`patch:1022-1023`).
+6. **[low] `delete_now` outside a planner transaction** — **rejected by the lead** (lead's ruling: `delete_now` deletes pictures and plan inside one planner transaction, `apps/planner/plans.py:325-337`; `pictures.delete_for` opens none). **Withdrawn**: the diff corroborates it — this patch adds an explicit planner transaction to `delete_expired` (`patch:1233-1237`) but not to `delete_now` (`patch:1241-1247`), which is consistent with `delete_now` already having one. The diff's visible context does not show the enclosing block, so I accept the lead's checked answer rather than re-asserting my pass-1 claim.
+7. **[low] settings alert sent under the month lock** — **fixed**: `claude_money.settings_alert()` is now called after the locked step has ended (`patch:290-292`), outside both atomic blocks (`patch:660-707`).
+8. **[low] call slots had no ceiling** — **fixed**: `min(int(value), CALL_SLOTS)` (`patch:420`); test `patch:2359-2365`.
+9–12. **info** — no change required. Finding 9's rollout point is now stated correctly ("admits no picture at all", `patch:1414-1417`); 10 (CI) still to tester; 11 and 12 unchanged.
+
+**Docs findings 1–4 — all closed** in the evidence: the "safe side" Limit replaced by the `started` description (`patch:1379-1386`, `:1427-1429`); the label-language section now states the English fallback is only the lost-write repair (`patch:1324-1335`); the S14 line names the steps and says "in every test of (M) and of (L)" (`patch:1372-1377`); the rollout note says "admits no picture at all" (`patch:1414-1417`).
+
+## Regression check
+
+- **Scope**: only in-scope files changed; `apps/core/jobs.py`, `apps/planner/{apps,backoffice,claude_money,jobs,plans,routers,views}.py`, `tests/test_planner_migration_check.py`, `tests/test_planner_task023.py` and `tests/test_planner_task051_loop.py` are **byte-identical to pass 2** (same git index hashes in both patches: `a10dd75..a01438c`, `fbdc96a..19528c3`, `3d0f872..c976243`, `27f417b..df0fccd`, `9da134d..2e584d9`, `fb1f6ee..8d21b4d`, `10bc84..fba0d7a`, `e5f2c86..eaffa5b`, `252c230..c7ac09a`, `32470e1..dd5a611`, `0000000..0af50b9`). Only `models.py`, `picture_money.py`, `picture_loop.py`, `pictures.py`, migration 0019, the evidence file and the new money test differ. ✔
+- **Existing test lines**: still exactly `tests/test_planner_migration_check.py` line 108 and `tests/test_planner_task023.py` lines 208 and 283 — inside komy's 2026-12-23 allowance (`patch:1436-1463`). ✔
+- **S10**: the request is still built by TASK-050's builder unchanged (`patch:672` → `picture_request.for_plan(plan, picture.lang)`) and the connector unchanged (`patch:381` → `picture_client.send`); no new field, no `user`/`safety_identifier`. ✔
+- **S15**: no wording file touched; no instruction text changed. ✔
+- **S14**: the invariant is now asserted after every money step; the unstarted release returns the hold's KES to the rest and records nothing (`patch:398-426`), so the open amount returns to its pre-admission value. ✔
+- **No network, no key read, no wording change**: the only secret read is `settings.SECRET_KEY` for the picture HMAC (`patch:1086-1087`), as the lead's question-2 answer allows; the key is never stored (only the SHA-256 hash, `patch:262`, written at `patch:399`) and never logged. ✔
+- **Additive migration**: the `started` column is added inside this task's own unmerged `0019_pictures.py` (`patch:185`), matching the model (`patch:302`); no applied migration is rewritten. ✔
+- **Lock order** unchanged: plan row (`patch:314`) then month row (`patch:333`); every money step takes the one month-row lock. ✔
+- **Counts**: no new outcome; the extra counts are the released hold's "stopped" (`patch:302`) and the existing outcomes. ✔
+
+## New findings
+
+13. **[info] `apps/planner/pictures.py` (`patch:1128-1129`) — `pictures.want_missing` now raises `ValueError` when the plan has no picture rows and the caller gives no language.** Deliberate and tested (`patch:2329-2332`), and it matches the lead's ruling that only the lost-write repair falls back to English. **Handover item**: TASK-052's counted-visit call must pass the plan's language (or be guarded), because the plan may have no rows when the "wanted" write was lost and the minute check has not yet run. No AC covers this; not a defect in this task.
+
+14. **[info] `apps/planner/picture_loop.py` (`patch:297`) — the first real sending time is written between the hold being taken and the request going**, so a death in that window records a sending although nothing was sent. The evidence states the placement correctly (`patch:1388-1392`). The remaining window is one statement wide; no AC covers it.
+
+No other new findings: the refactor keeps the ACs' behaviour, and the new test file additions are within this task's own files.
+
+VERDICT: PASS

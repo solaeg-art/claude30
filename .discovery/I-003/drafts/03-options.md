@@ -302,6 +302,14 @@ raise one.
   PQ-83 asked at the same time, since the spike cannot run without them.
 - For the lead: whether DEC-001 needs a superseding record citing SRC-027
   (see "Research findings against DEC-001").
-- Before Gate 4 approval: SPIKE-001 to SPIKE-003 done and recorded as
-  evidence; RQ-005 and RQ-006 done; PQ-85, PQ-86, Q-012, Q-029 and Q-043
-  answered.
+- Before Gate 4 approval, as written at Gate 3: SPIKE-001 to SPIKE-003
+  done and recorded as evidence; RQ-005 and RQ-006 done; PQ-85, PQ-86,
+  Q-012, Q-029 and Q-043 answered. Status at the design rework (F-001 of
+  reviews/design-001.md): RQ-005 is done (SRC-029); PQ-85, Q-029 and Q-043
+  are answered (Q-096, Q-095, Q-093); Q-012 lives on as Q-094 and PQ-86 is
+  due before Gate 5. SPIKE-001 to SPIKE-003 and RQ-006 are not done: the
+  spikes need the test app in Kenya. 04-system-design ("Rollout", the
+  table of unmet conditions) states each unmet condition and its owner,
+  and PQ-108 asks komy whether design approval may be conditional on them
+  being met before any real person, home or payment enters the service.
+  Until komy answers, this list stands.

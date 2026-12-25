@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: readiness-review
-Current-owner: independent-challenger
+Status: readiness-rework
+Current-owner: delivery-slicer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: handoff v052: SLICE-012 remaining TASK-055, TASK-032, TASK-054 from 139123d → next: independent-challenger
+Latest-handoff: readiness-045 NOT READY: F-137 (komy answered Q-225: accept the deploy stretch, count and report matches), F-138, F-139 → next: delivery-slicer
 
 ## Profile
 Profile: sensitive
@@ -34,7 +34,7 @@ Policy-config-digest: sha256:70a1e411db96cd0912988eca4ddba1a4a3ce7e0ae677c6eb0ef
 
 ## Repository
 Execution-repository: https://github.com/solaeg-art/kenya-poultry
-Base-sha: e9ba68db22d30f3dc37f810c0cd66e1b08e8ebfc
+Base-sha: 139123d16b7a89650120e90c98e5e99a7d9d861d
 Agent-toolkit-version: v1.0.2
 Agent-toolkit-commit: 2db06e7f2ed25721f86de3aa95561f166d9c67c8
 
@@ -517,6 +517,7 @@ Current-handoff: v051
 | Q-222 | blocking | 2 | Q (F-117, F-118, generalising Q-218 and Q-221): one rule for every case: whenever a picture is to be (re)tried and the plan's leftover picture money cannot cover one hold, for any reason, the leftover is released to the month and the picture is paid from the month's spare (free) picture money if any; whatever is left of a hold after its picture (wherever the hold came from) goes back to the month's spare money once the plan has no picture left to make, else to the plan's set-aside; a failed picture request that OpenAI charges for is charged like any other | komy (sponsor) | lead | 2026-12-22 | answered | Yes, one rule. Text komy saw: whenever a picture needs to be made or retried and the plan's own leftover can't cover it, for any reason, the leftover goes back to the month and the picture is paid from the month's spare picture money, if any. Any unused money always ends up back in the month. Spending still stops at KES 10,000. (The charging of failed requests was not shown to komy and is not part of this answer.) | komy (sponsor); user-turn:2026-12-21/Yes, one rule (Recommended) |
 | Q-223 | blocking | 6 | F-127: komy's spike key is this cloud environment's network secret for api.openai.com, so any session in the environment gets it injected. (a) This environment counts as the closed spike copy: TASK-047 runs first, no building task (TASK-048 to TASK-053) starts until the run is done and komy has removed the network secret and deleted the key; (b) the key moves to a separate closed environment and the secret is removed here before building starts | komy (data-owner) | lead | 2026-12-22 | answered | (a) This environment counts as the closed trial copy; the trial (TASK-047) runs first; no building starts until it is done and komy has removed the key from the cloud settings and deleted it in OpenAI | komy (data-owner); user-turn:2026-12-21/Trial first, then remove (Recommended) |
 | Q-224 | non-blocking | 6 | Design v037 (T-084 front-door fix): may the packet allow (1) deploy/server/Caddyfile changed by exactly the three global-block lines of design pass 038, and (2) one line of I-001's tests/test_log_limits_deploy.py, the Caddyfile digest in BASE_SHA256, updated to the new file? Nothing else in deploy/ or that test. | sponsor | lead | before the packet | answered | Allow both (Recommended): only those two changes; anything else still stops and asks | komy; user-turn:2026-12-25/Allow both (Recommended) |
+| Q-225 | blocking | 6 | readiness-045 F-137: during sitting B's deploy the web process restarts while the front door may still run the old Caddyfile, so a real visitor's plan link could be logged (journal kept up to 5 days). Close the stretch by deploy order, or accept it as a named risk with matches counted and reported? | risk-owner | lead | before handoff authorization | answered | Accept the gap: komy accepts that brief deploy stretch as a risk; any such log lines are counted and reported to komy after the sitting | komy; user-turn:2026-12-25/Accept the gap |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |
@@ -1144,3 +1145,4 @@ Coverage: delivery v019 sha256:2536364e24c7705e9ceef9ea2e0dae9e6a8262592f433f9f1
 | 2026-12-25T06:08:14Z | slicing | delivery-approval | human:komy (product-owner) | delivery v019: TASK-055 front-door fix added to SLICE-012 before TASK-032 and TASK-054 |
 | 2026-12-25T06:08:20Z | delivery-approval | slicing | delivery-slicer | delivery v019 approved by komy (product-owner,delivery-rep) against sha256:2536364e24c7705e9ceef9ea2e0dae9e6a8262592f433f9f1c5e1df3a54a95cc; draft the Now-slice handoff packet |
 | 2026-12-25T06:08:57Z | slicing | readiness-review | independent-challenger | handoff v052: SLICE-012 remaining TASK-055, TASK-032, TASK-054 from 139123d |
+| 2026-12-25T06:15:51Z | readiness-review | readiness-rework | delivery-slicer | readiness-045 NOT READY: F-137 (komy answered Q-225: accept the deploy stretch, count and report matches), F-138, F-139 |

@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: readiness-rework
-Current-owner: delivery-slicer
+Status: readiness-review
+Current-owner: independent-challenger
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: readiness-045 NOT READY: F-137 (komy answered Q-225: accept the deploy stretch, count and report matches), F-138, F-139 → next: delivery-slicer
+Latest-handoff: handoff v053: readiness-045 F-137 to F-139 addressed → next: independent-challenger
 
 ## Profile
 Profile: sensitive
@@ -208,7 +208,8 @@ Current-handoff: v051
 | handoff/v051 | handoff | v051 | sha256:063d2fc0d941086006637a02358861a32e3fce37378b92ebc0c81a490d450aa5 | invalidated |
 | design/v037 | design | v037 | sha256:d41e9032e6714b585155cc176e5e38a55d20d5610bc94e8b98027f0eb66e210a | approved |
 | delivery/v019 | delivery | v019 | sha256:2536364e24c7705e9ceef9ea2e0dae9e6a8262592f433f9f1c5e1df3a54a95cc | approved |
-| handoff/v052 | handoff | v052 | sha256:ba765232453f573a2b4118c6758d50dabbe4ea97aff543de989ab219d886a3f4 | candidate |
+| handoff/v052 | handoff | v052 | sha256:ba765232453f573a2b4118c6758d50dabbe4ea97aff543de989ab219d886a3f4 | withdrawn |
+| handoff/v053 | handoff | v053 | sha256:353bc80cda80dba0b7ae35caee8c6382952e200288f5bbab52d6c919f1bb3f5e | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -1146,3 +1147,4 @@ Coverage: delivery v019 sha256:2536364e24c7705e9ceef9ea2e0dae9e6a8262592f433f9f1
 | 2026-12-25T06:08:20Z | delivery-approval | slicing | delivery-slicer | delivery v019 approved by komy (product-owner,delivery-rep) against sha256:2536364e24c7705e9ceef9ea2e0dae9e6a8262592f433f9f1c5e1df3a54a95cc; draft the Now-slice handoff packet |
 | 2026-12-25T06:08:57Z | slicing | readiness-review | independent-challenger | handoff v052: SLICE-012 remaining TASK-055, TASK-032, TASK-054 from 139123d |
 | 2026-12-25T06:15:51Z | readiness-review | readiness-rework | delivery-slicer | readiness-045 NOT READY: F-137 (komy answered Q-225: accept the deploy stretch, count and report matches), F-138, F-139 |
+| 2026-12-25T06:18:36Z | readiness-rework | readiness-review | independent-challenger | handoff v053: readiness-045 F-137 to F-139 addressed |

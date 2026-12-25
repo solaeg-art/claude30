@@ -10,12 +10,12 @@
 Initiative: I-003
 Title: Rental home app with checked video tours (Kenya first, Qatar later)
 Created: 2026-12-18T08:27:53Z
-Status: readiness-review
-Current-owner: independent-challenger
+Status: handoff-approval
+Current-owner: human:komy (product-owner)
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: handoff v005 frozen sha256:6e64d84718bb4456e483cdc7bb6cc878f482af97291df2be33920fd4a71395da, rework of readiness-004 F-020..F-022, Q-136..Q-138 → next: independent-challenger
+Latest-handoff: reviews/readiness-005.md READY on handoff v005 sha256:6e64d84718bb4456e483cdc7bb6cc878f482af97291df2be33920fd4a71395da → next: human:komy (product-owner)
 
 ## Profile
 Profile: sensitive
@@ -388,3 +388,4 @@ Coverage: handoff v002 sha256:e5e4ecd7fc460de41155d672f9450693a7a2e28a065f8cf30c
 | 2026-12-25T00:37:21Z | readiness-rework | readiness-review | independent-challenger | handoff v004 frozen sha256:a18bfbf99c54016a293186f6598c600a3a68b459258140033b2e043987614d30, rework of readiness-003 F-014..F-019, Q-134, Q-135 |
 | 2026-12-25T00:39:47Z | readiness-review | readiness-rework | delivery-slicer | reviews/readiness-004.md NOT READY, F-020..F-022 |
 | 2026-12-25T00:50:11Z | readiness-rework | readiness-review | independent-challenger | handoff v005 frozen sha256:6e64d84718bb4456e483cdc7bb6cc878f482af97291df2be33920fd4a71395da, rework of readiness-004 F-020..F-022, Q-136..Q-138 |
+| 2026-12-25T00:53:16Z | readiness-review | handoff-approval | human:komy (product-owner) | reviews/readiness-005.md READY on handoff v005 sha256:6e64d84718bb4456e483cdc7bb6cc878f482af97291df2be33920fd4a71395da |

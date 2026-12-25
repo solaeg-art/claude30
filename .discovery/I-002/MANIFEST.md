@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: design-rework
-Current-owner: system-designer
+Status: design-review
+Current-owner: architecture-reviewer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: gate 4 reopened by komy: Change-control return from execution T-084 (TASK-054): the Caddy front door logs full plan-link and picture addresses and the client address while the web process is down (deploy, restart). komy chose to fix it before sitting B: the design must add front-door log handling (deploy/server/Caddyfile) to ADR-005/RISK-201's treatment and VER-201, and the delivery map and packet must carry a building task for it before TASK-032 and TASK-054.; invalidated: design/v036 delivery/v018 handoff/v051 → next: system-designer
+Latest-handoff: designer pass 038: front-door log handling for T-084 (ADR-005, RISK-201, VER-201) → next: architecture-reviewer
 
 ## Profile
 Profile: sensitive
@@ -206,6 +206,7 @@ Current-handoff: v051
 | handoff/v049 | handoff | v049 | sha256:0898f922ccacd342d60134954769c76a8fa8641dbfad38a0f69fe010de274774 | withdrawn |
 | handoff/v050 | handoff | v050 | sha256:e145bffe403db33dc05d4086ef81bd29187ad8ab5f24e4bfa7ef19e6c71b8117 | withdrawn |
 | handoff/v051 | handoff | v051 | sha256:063d2fc0d941086006637a02358861a32e3fce37378b92ebc0c81a490d450aa5 | invalidated |
+| design/v037 | design | v037 | sha256:d41e9032e6714b585155cc176e5e38a55d20d5610bc94e8b98027f0eb66e210a | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -1130,3 +1131,4 @@ Coverage: handoff v051 sha256:063d2fc0d941086006637a02358861a32e3fce37378b92ebc0
 | 2026-12-21T17:38:56Z | handoff-approval | ready-with-accepted-risks | lead | handoff v051 approved by komy (product-owner,risk-owner) against sha256:063d2fc0d941086006637a02358861a32e3fce37378b92ebc0c81a490d450aa5 |
 | 2026-12-25T05:43:02Z | ready-with-accepted-risks | handoff-rejected | lead | execution rejected handoff/v051: T-084 (TASK-054) senior-dev, reproduced on a local copy of deploy/server at 139123d: while the web process is down (deploy, restart, the AC4 restarts) the Caddy front door logs each request it cannot pass on with the full URI (plan-link token, picture key address) and the client address in its container journal. ADR-005/RISK-201's treatment (addresses always answer 200) assumes the web process answers; VER-201 and TASK-054 AC2 (0 matches over the sitting) cannot pass, and visitors' links leak the same way at every restart. The fix needs deploy/server/Caddyfile, a prohibited path in handoff v051. (route design-rework) |
 | 2026-12-25T05:43:16Z | handoff-rejected | design-rework | system-designer | gate 4 reopened by komy: Change-control return from execution T-084 (TASK-054): the Caddy front door logs full plan-link and picture addresses and the client address while the web process is down (deploy, restart). komy chose to fix it before sitting B: the design must add front-door log handling (deploy/server/Caddyfile) to ADR-005/RISK-201's treatment and VER-201, and the delivery map and packet must carry a building task for it before TASK-032 and TASK-054.; invalidated: design/v036 delivery/v018 handoff/v051 |
+| 2026-12-25T05:49:10Z | design-rework | design-review | architecture-reviewer | designer pass 038: front-door log handling for T-084 (ADR-005, RISK-201, VER-201) |

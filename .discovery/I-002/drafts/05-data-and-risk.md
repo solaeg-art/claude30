@@ -1,6 +1,7 @@
 # Data and risk
 
-> Author: system designer. Gate 4 pass 036 (design-033 F-090 to F-092 and
+> Author: system designer. Gate 4 pass 038 (change-control T-084: in this
+> file only the Logs row, RISK-201, VER-201 and this line changed). Pass 036 (design-033 F-090 to F-092 and
 > the full picture-money sweep: in this file only the abuse rows on
 > confirming and retries, the failure-mode rows on refused admissions and
 > on rate or cost above the hold, the plain-language note, the month-row
@@ -137,7 +138,7 @@ plan refers to an account, party, session or address (FR-013).
 | Planner database backups, archive, snapshots | Nothing (DEC-003) | Off; `archive_mode` checked at startup | Kenya | VER-019, VER-204, SPIKE-006 |
 | Platform database, live | Counters, month rows, ledger, cost entries, rate, settings, pause, finding, arrangement, launch and first-sending times, call leases | Open ledger entries live as long as their plan plus the 2-hour tidy-up, and an unconfirmed plan's set-asides no longer than 1 hour past their release time; released entries deleted at the next hourly run; other planner records kept 3 years then deleted by the daily job (Q-083 a, as approved for design v005) | Kenya | VER-019, VER-206 |
 | Platform backups (30 days) | Copies of those rows | Unchanged; no answer, text, link, key or picture | Kenya | VER-019 |
-| Logs | No token, picture key, answer, text or picture | Journal 5 days; redaction filter; picture and plan addresses answer 200; the picture client logs class, status and code only | Kenya | VER-201 |
+| Logs | No token, picture key, answer, text or picture; visitor addresses at most 7 days | Journal 5 days; redaction filter; picture and plan addresses answer 200; the front door's default log excludes its error and handler lines, so a stopped web process leaves no request in it (ADR-005, T-084); the picture client logs class, status and code only | Kenya | VER-201 |
 | Phone cache | A picture the farmer viewed | Private caching up to 7 days; on the farmer's own device, not a platform copy | the farmer's phone | VER-218 |
 | Anthropic | Requests and replies | As "Anthropic's copy" (30 days standard; flagged up to 2 years; legal holds) | Outside Kenya | LP-P7, VER-020 |
 | Anthropic test workspace (VER-039, DEC-042) | Requests and replies built only from the made-up VER-002 and VER-005 fixtures; no farmer data | Anthropic's standard keeping (30 days); outside the platform's promise, harmless because nothing in it is real; the test key deleted after each run, its removal recorded | Outside Kenya | VER-205, VER-039 |
@@ -447,7 +448,7 @@ Verification: VER-019, VER-201
 Statement: An error line, a security warning or a library's request log writes a plan-link address, a picture address with its key, or an answer into a log, so a copy sits outside the planner database (logs are kept 5 days, within 31, but BR-005 says logs never keep the link or answers).
 Likelihood: medium
 Impact: low
-Treatment: reduce: plan-link and picture GET addresses always answer 200, also with the switch off; actions post the token in the body; the redaction filter covers planner tokens and picture keys on Django's request and security loggers in every switch state; the Claude and picture clients log only class, status and code; SPIKE-005 is repeated with picture addresses and VER-201 searches the logs
+Treatment: reduce: plan-link and picture GET addresses always answer 200, also with the switch off; actions post the token in the body; the redaction filter covers planner tokens and picture keys on Django's request and security loggers in every switch state; the Claude and picture clients log only class, status and code; the front door's default log excludes `http.log.error` and `http.handlers`, so requests it cannot pass on while the web process is stopped leave no URI or address (ADR-005 "Front door", pass 038, T-084); SPIKE-005 is repeated with picture addresses and stopped-web requests and VER-201 searches the logs. Remaining after treatment: a later `caddy:2` release (the tag is not pinned) that logs requests under another name, or a production front door other than this Caddyfile, until VER-201's repeat or SPIKE-006 finds it
 Acceptance-owner: risk-owner
 Residual: yes
 
@@ -718,8 +719,8 @@ Residual: yes
 ## VER-201 - No plan link, picture key or answer in any log we keep
 Owning-gate: 4
 Links: BR-005, FR-006, RISK-201
-Method: automated test: open, press, expire, mistype and delete made-up plan links; fetch made-up picture addresses (known, unknown, deleted); cause a server error on planner and picture addresses; search the captured Django, gunicorn and front-door output for the made-up tokens, keys and answers; repeat with the switch off; malformed planner paths answer 200; an error forced inside a public planner view sends no email holding a token, key or answer; inspection: SPIKE-005's log inventory with picture addresses, recorded as evidence
-Environment: test copy with made-up data
+Method: automated test: open, press, expire, mistype and delete made-up plan links; fetch made-up picture addresses (known, unknown, deleted); cause a server error on planner and picture addresses; search the captured Django, gunicorn and front-door output for the made-up tokens, keys and answers; repeat with the switch off; malformed planner paths answer 200; an error forced inside a public planner view sends no email holding a token, key or answer; front door (pass 038, T-084): on a local compose copy running the unchanged `caddy:2` image and the changed Caddyfile, with the web process stopped, a made-up plan link and picture address with markers get 502 and Caddy's output holds 0 markers, while the same run on the Base-sha Caddyfile finds them (the search can find), and `caddy adapt` shows the default log excluding `http.log.error` and `http.handlers`; inspection: SPIKE-005's log inventory with picture addresses and the stopped-web requests on the hosted test copy (0 matches; the running `caddy version` recorded), repeated on production's front door at SPIKE-006, recorded as evidence
+Environment: test copy with made-up data; local compose copy; hosted test copy; production front door at SPIKE-006
 Evidence-owner: tester (building team); inspection by data-owner
 
 ## VER-202 - The website stays responsive while plans wait for Claude

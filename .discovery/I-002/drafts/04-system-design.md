@@ -1,6 +1,12 @@
 # System design
 
-> Author: system designer. **Gate 4 for the reworked planner**, pass 037
+> Author: system designer. **Gate 4 for the reworked planner**, pass 038
+> (2026-12-25): the change-control return from execution T-084 (TASK-054;
+> gate 4 reopened by komy), changing only ADR-005 (front door), a new
+> "Front-door logs (T-084)" section, "Order of edits to shared files", the
+> SPIKE-005 and SPIKE-006 rows, a new "Change-control T-084" section and
+> this header, and in `05` the Logs row, RISK-201 and VER-201. Requirements
+> v041 unchanged. Pass 037
 > (2026-12-21): the rework of pass 036 after review design-034 (F-093),
 > changing only four picture-request rows of the failure table, "Review
 > design-034 findings" and this header. Pass 036
@@ -1499,7 +1505,75 @@ as added lines only:
 | Planner tests at the base | Removed or changed only as named in a packet with the sponsor's allowance (DEC-025, ADR-018); kept privacy tests stay byte-identical except the one `"<svg" in opened` assertion in `tests/test_planner_link.py` (readiness-030 F-097, VER-219) |
 | `docs/runbooks/restore.md` | The planner's restore steps of "Rollback", as one added block of I-002's own lines inside the runbook's "## Restore" list, after step 4 and before step 5 (which starts the worker and the web process), its first line turning the planner switch off or confirming it off (design-022 F-075), placed and ordered as "Rollback" states; no existing or I-001 line removed, changed or moved (Q-088 A, Q-175, ADR-018) |
 
-No template, style, URL or deploy file outside the planner changes.
+| `deploy/server/Caddyfile` (T-084, ADR-005 "Front door") | Exactly these added lines inside the global options block, directly after the `{$CADDY_GLOBAL}` line, with at most one added comment line above them: `log default {`, `exclude http.log.error http.handlers`, `}` (tab-indented as the file is). No other line added, changed, removed or moved; `git diff <Base-sha>` of the file shows added lines only |
+| `tests/test_log_limits_deploy.py` (I-001 TASK-011's test) | Only the `"deploy/server/Caddyfile": "<sha256>"` value in `BASE_SHA256` changes, to the digest of the changed Caddyfile; every other line, including `test_no_access_log_or_client_address_field_in_the_five_places`, stays byte-identical and still passes (the added text contains none of its banned words: `log default {` does not match its `log {` pattern). Needs the sponsor's allowance in the packet (CON-001) |
+
+No template, style, URL or deploy file outside the planner changes, except
+the Caddyfile lines above; `compose.yaml` (its `caddy:2` image tag
+included), `setup.sh`, `update.sh` and `host/` stay unchanged.
+
+## Front-door logs (T-084)
+**Finding (execution, T-084 open question 4; local reproduction in
+`evidence/I002-TASK-032/guide.md` K39 to K41, markers M12 and M13).** With
+the web process stopped (every deploy, restart and the TASK-054 AC4
+restarts), Caddy cannot pass a request on and writes one error line per
+request to its container journal holding the full request URI (plan-link
+token, picture key) and the client address. Kept 5 days in the journal, so
+the address is within BR-005's 7 days, but the link is not allowed at all
+(BR-005, RISK-201).
+
+**Source check (Caddy source from the Go module proxy, `caddy:2` resolving
+to v2.11.9 of 2026-11-04 at this pass; compared with v2.4.6; research
+content treated as untrusted, claims read from code).** `compose.yaml`
+pins only `caddy:2`, so the running 2.x on the copy is whatever was pulled
+at setup; it is read and recorded in the test. (1) A handler error
+(upstream dial refused or name not found) is logged by the logger
+`http.log.error` with a `request` object holding `remote_ip`,
+`client_ip`, `uri` and headers, at ERROR for status 500 or more when no
+`handle_errors` route exists (`modules/caddyhttp/server.go`,
+`ServeHTTP`; `marshalers.go`). (2) When a `handle_errors` route answers,
+v2.11.9 lowers that line to DEBUG (not written at the default INFO level),
+but v2.4.6 still writes it at ERROR: the effect depends on the version.
+(3) `reverse_proxy` writes a WARN line "aborting with incomplete
+response" with the same `request` object when the upstream dies
+mid-answer (`reverseproxy.go`), under `http.handlers.reverse_proxy`. (4)
+Every log call that carries the request object sits under `http.log.error`
+or `http.handlers.*` in v2.11.9. (5) The global `log [default] { exclude
+<namespaces> }` option exists in both versions; exclusion is by name
+prefix, so `http.handlers` covers every handler's logger; certificate
+lines (`tls.*`) and the server's own start lines stay. (6) No access log
+is written without a `log` directive in the site block (unchanged; I-001
+TASK-011's test bans one).
+
+**Alternatives compared (governing decision DEC-008, through ADR-005;
+drivers BR-005, NFR-004, CON-001, RISK-201, I-001's 7-day address rule).**
+
+| Option | Covers | Hosted copy and production | How a test proves it | Cons | Exit cost |
+| --- | --- | --- | --- | --- | --- |
+| A. Exclude `http.log.error` and `http.handlers` from the default log (recommended) | (1) and (3), every 2.x checked; address and URI both gone | Same Caddyfile on the copy; production's front door must meet the same rule (SPIKE-006) | Local compose run with the web stopped: marker requests, 0 matches in Caddy's output, and the same run without the block finds the markers; `caddy adapt` shows the exclusion; hosted K39 to K41 then expect 0 | The front door no longer records failed requests; an outage shows instead in `docker compose ps` and the web journal | Remove 3 lines; minutes |
+| B. Static answer (`handle_errors` with a fixed page) | (1) only, and only on versions that lower handled errors to DEBUG (not v2.4.6); not (3) | As A; visitors and platform pages see a fixed page instead of an empty 502 (a visible platform change) | As A, plus the version recorded | Version-dependent; mid-answer aborts still leak; new wording for both languages and the platform | Remove the block; minutes |
+| C. Filter encoder deleting `request>uri`, `request>remote_ip`, `request>client_ip` and headers | (1) and (3) while the field names hold | As A | As A | Needs the words `remote_ip` and `client_ip` in the Caddyfile, which I-001's test bans, so a second I-001 test line changes; must also re-choose the log format | Remove the block and restore the test line |
+| D. Drop all front-door output (`exclude http` or a discard writer) | Everything under `http` | As A | As A | Loses TLS handshake and server lines too; more than needed | Minutes |
+| Status quo with an accepted risk | Nothing | Links leak at every restart on the copy and in production | n/a | Breaks BR-005's "logs never keep the link", a requirement, which a risk acceptance cannot waive; komy already chose to fix (2026-12-25) | n/a |
+
+Recommendation: A (confidence high for v2.4.6 to v2.11.9; medium for
+later 2.x, which the test re-checks). A later `caddy:2` that adds a
+request-carrying line outside the two names is caught only by VER-201's
+repeats; that stays in RISK-201's residual. Pinning the image tag would
+narrow it but changes `compose.yaml`, which this small change leaves
+alone (reversible later).
+
+## Change-control T-084
+Addressed: execution finding T-084 open question 4 (AC2 of TASK-054 and
+VER-201 could not pass while the front door logged stopped-web requests).
+Changed: ADR-005 (front door), "Front-door logs (T-084)", "Order of edits
+to shared files" (two rows), SPIKE-005 and SPIKE-006 rows; in `05` the
+Logs row, RISK-201 treatment and VER-201. For the slicer: the delivery map
+and packet need one building task for the Caddyfile and test-line change,
+merged and deployed before TASK-032 and TASK-054's sitting, and
+`deploy/server/Caddyfile` plus the one test line become allowed shared
+paths with exactly the change above; the guide's K39 to K41 then expect 0
+matches.
 
 ## Rollback
 Code: redeploy the previous image; the switch off hides the planner at once
@@ -1692,8 +1766,8 @@ conversion re-approved as a new version.
 | SPIKE-012, sunburst comparison (Q-215, pass 032) | Beside the first flare picture, one gpt-image-2.6-sunburst picture from the same fixture and the same request, only the model differing: does it differ from the flare picture in labels, Ruling B (numbers, sizes, post or rafter rows), size, time or tokens and cost by `usage`? About USD 0.05, inside the USD 3 limit and the USD 2.60 stop; reported to komy separately and never counted in flare's measures | Before slice 4, in the same run | DEC-046 (comparison only) | Not a pass or fail: it informs komy; moving to sunburst needs komy's decision as architect, then a money-settings change and a SPIKE-012 rerun on sunburst |
 | SPIKE-012, added in pass 021 | Run with the pass-021 instructions (feeders, drinkers, birds, photo-like, wooden frame; ADR-022 (2)) and the Ruling B request (no sizes; no numbers, no regular post or rafter row; ADR-022 (6)): is each picture still at most 300 KB and how long does it take; in what share of pictures do a number, a size or a regular row of posts or rafters appear? Reported to the risk-owner | Before slice 4, at SLICE-012's start | ADR-022, ADR-020 (5) | Over 300 KB: as above; numbers or bays above the risk-owner's tolerance: back to the risk-owner (RISK-227) |
 | SPIKE-013 (first sample and re-sample done 2026-12-14) | First sample of the restyled exact drawing: about 14 KB a house view, shown to komy, "not appealing enough" (DEC-044); faces hidden by the `.ol{fill:none}` stylesheet rule. Re-sample, bigger and bolder with face fills visible, under a stand-in picture placed as ADR-020 (5) (`docs/previews/spike-013/5-page-sample-english.png`, `6-page-sample-swahili.png`; layers house view about 14.8 KB English, 15.3 KB Swahili): shown to komy, "Looks right" (2026-12-14), so the look condition of ADR-011 (6) is passed. Still to show: the measured conditions of ADR-011 (6) (each drawing at most 300 KB and no label overlap at 360 pixels on the full fixture set, the grey printout, checks (7) (viii) to (xiv)) | Look: passed. Measured conditions: before design approval | ADR-011 (6), (8) | Back to Gate 3 (for example illustrator artwork on the exact geometry) |
-| SPIKE-006 | Production host: snapshots off, planner database server, front door, tablet console (from v009) | When the host is chosen (LP-1) | ADR-002, ADR-013 | Another host |
-| SPIKE-005 | Log inventory, repeated with picture addresses (from v009) | Slice 4 on the hosted test copy | ADR-005, VER-201 | Add the missing redaction before slice 4 is accepted |
+| SPIKE-006 | Production host: snapshots off, planner database server, front door (including: with the web process stopped, the front door writes no request address, plan link or picture key; ADR-005 "Front door"), tablet console (from v009) | When the host is chosen (LP-1) | ADR-002, ADR-005, ADR-013 | Another host, or the same exclusion on its front door |
+| SPIKE-005 | Log inventory, repeated with picture addresses (from v009), including requests made while the web process is stopped (T-084) | Slice 4 on the hosted test copy | ADR-005, VER-201 | Add the missing redaction before slice 4 is accepted |
 
 ## Delegated to implementation
 Delegated by komy as architect through DEC-002, DEC-012, DEC-022, DEC-024,

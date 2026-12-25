@@ -719,6 +719,7 @@ Coverage: handoff v053 sha256:353bc80cda80dba0b7ae35caee8c6382952e200288f5bbab52
 | 2026-12-21T03:22:36Z | handoff/v048 | sha256:fbaccbc1f3e79deeb39c8e578cba1c765950162bb116c96d0fa7fda66e31769b | exported | commit=81ee6977f4399386d8407a57335c24527b0958f6 |
 | 2026-12-21T17:39:00Z | handoff/v051 | sha256:063d2fc0d941086006637a02358861a32e3fce37378b92ebc0c81a490d450aa5 | exported | commit=f080ed1443592e3dd054aa60a7f9163b23534461 |
 | 2026-12-25T05:43:02Z | handoff/v051 | sha256:063d2fc0d941086006637a02358861a32e3fce37378b92ebc0c81a490d450aa5 | rejected | route=design-rework; source=handoff v051 export commit f080ed1443592e3dd054aa60a7f9163b23534461; claude30 .agent-pipeline/tasks/T-084.md open question 4 (2026-12-25); reason=T-084 (TASK-054) senior-dev, reproduced on a local copy of deploy/server at 139123d: while the web process is down (deploy, restart, the AC4 restarts) the Caddy front door logs each request it cannot pass on with the full URI (plan-link token, picture key address) and the client address in its container journal. ADR-005/RISK-201's treatment (addresses always answer 200) assumes the web process answers; VER-201 and TASK-054 AC2 (0 matches over the sitting) cannot pass, and visitors' links leak the same way at every restart. The fix needs deploy/server/Caddyfile, a prohibited path in handoff v051. |
+| 2026-12-25T06:24:03Z | handoff/v053 | sha256:353bc80cda80dba0b7ae35caee8c6382952e200288f5bbab52d6c919f1bb3f5e | exported | commit=e3425104d3b1307242639b338741ac6ceabf22e1 |
 
 ## Transition log
 | When | From | To | Owner | Evidence |

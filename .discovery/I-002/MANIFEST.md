@@ -15,7 +15,7 @@ Current-owner: delivery-slicer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: design v037 approved → next: delivery-slicer
+Latest-handoff: delivery v019 approved by komy (product-owner,delivery-rep) against sha256:2536364e24c7705e9ceef9ea2e0dae9e6a8262592f433f9f1c5e1df3a54a95cc; draft the Now-slice handoff packet → next: delivery-slicer
 
 ## Profile
 Profile: sensitive
@@ -55,7 +55,7 @@ Agent-toolkit-commit: 2db06e7f2ed25721f86de3aa95561f166d9c67c8
 ## Baselines
 Current-requirements: v041
 Current-design: v037
-Current-delivery: v018
+Current-delivery: v019
 Current-handoff: v051
 
 | Key | Type | Version | Hash | State |
@@ -207,6 +207,7 @@ Current-handoff: v051
 | handoff/v050 | handoff | v050 | sha256:e145bffe403db33dc05d4086ef81bd29187ad8ab5f24e4bfa7ef19e6c71b8117 | withdrawn |
 | handoff/v051 | handoff | v051 | sha256:063d2fc0d941086006637a02358861a32e3fce37378b92ebc0c81a490d450aa5 | invalidated |
 | design/v037 | design | v037 | sha256:d41e9032e6714b585155cc176e5e38a55d20d5610bc94e8b98027f0eb66e210a | approved |
+| delivery/v019 | delivery | v019 | sha256:2536364e24c7705e9ceef9ea2e0dae9e6a8262592f433f9f1c5e1df3a54a95cc | approved |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -286,6 +287,7 @@ Current-handoff: v051
 | handoff/v051 | sha256:063d2fc0d941086006637a02358861a32e3fce37378b92ebc0c81a490d450aa5 | komy | product-owner,risk-owner | 2026-12-21T17:38:56Z | Authorise v051 (Recommended) | user-turn:2026-12-21/Authorise v051 (Recommended) | product-owner: the SLICE-012 packet becomes the execution contract; TASK-047 runs first on flare plus one sunburst picture under USD 2.60, then komy's K3, K4 and K9 answers, key removal, then building; a change needs a new readiness round. risk-owner: the residual risks named in readiness-044 stay as accepted; any new risk found in execution comes back to komy. |
 | design/v037 | sha256:d41e9032e6714b585155cc176e5e38a55d20d5610bc94e8b98027f0eb66e210a | komy | architect,data-owner | 2026-12-25T05:55:55Z | Approve v037 (Recommended) | user-turn:2026-12-25/Approve v037 (Recommended) | architect: the front-door rule (three Caddyfile lines excluding http.log.error and http.handlers from the default log) and VER-201 run with the web process stopped become fixed; undone by deleting the three lines. data-owner: plan links, picture keys and visitor addresses leave the front-door log; the front door no longer records failed requests for the platform. |
 | design/v037 | sha256:d41e9032e6714b585155cc176e5e38a55d20d5610bc94e8b98027f0eb66e210a | komy | risk-owner | 2026-12-25T05:56:03Z | Accept the risk (Recommended) | user-turn:2026-12-25/Accept the risk (Recommended) | risk-owner: RISK-201's residual risk in pass-038 wording (a later caddy:2 release or a different production front door logging requests under another name) is accepted, with VER-201's repeats and SPIKE-006 as the safeguard; RISK-217 and RISK-228 stay as accepted on 2026-12-21. |
+| delivery/v019 | sha256:2536364e24c7705e9ceef9ea2e0dae9e6a8262592f433f9f1c5e1df3a54a95cc | komy | product-owner,delivery-rep | 2026-12-25T06:08:20Z | Yes, standing approval (Recommended) | user-turn:2026-12-21/Yes, standing approval | product-owner: SLICE-012 stays Now; TASK-055 (front-door log fix, three Caddyfile lines and one I-001 test digest line, allowed by komy as Q-224) is built and merged before sitting B, which then runs TASK-032 and TASK-054. delivery-rep: one small building task; feasible from main 139123d. Recorded by the lead under komy's standing approval of 2026-12-21 to approve plans up to launch. |
 
 ## Questions
 | ID | Class | Gate | Question | Answer-owner | Resolution-owner | Due | State | Answer | Receipt |
@@ -626,7 +628,7 @@ Current-handoff: v051
 | RISK-228 | risk-owner | accepted | komy | Accept (Recommended): RISK-228 as written in design v036 | user-turn:2026-12-21/RISK-228 Accept (Recommended) | sha256:134082983664235ce6e3beac2ff61df5255c9ddd5646cbe977aabd151054c6c7 |
 
 ## Coverage
-Coverage: design v037 sha256:d41e9032e6714b585155cc176e5e38a55d20d5610bc94e8b98027f0eb66e210a: stage=design nodes=214 outcomes=1 requirements=100 verified=100 sliced=0 tasks=0
+Coverage: delivery v019 sha256:2536364e24c7705e9ceef9ea2e0dae9e6a8262592f433f9f1c5e1df3a54a95cc: stage=delivery nodes=223 outcomes=1 requirements=100 verified=100 sliced=100 tasks=0
 
 ## Invalidations
 | When | From-gate | Impact | Invalidated | Reason | Human | Receipt |
@@ -1138,3 +1140,5 @@ Coverage: design v037 sha256:d41e9032e6714b585155cc176e5e38a55d20d5610bc94e8b980
 | 2026-12-25T05:52:01Z | design-review | design-approval | human:komy (architect) | review design-036 PASS |
 | 2026-12-25T05:56:03Z | design-approval | design-approved | delivery-slicer | design v037 approved by komy (risk-owner) against sha256:d41e9032e6714b585155cc176e5e38a55d20d5610bc94e8b98027f0eb66e210a |
 | 2026-12-25T05:56:13Z | design-approved | slicing | delivery-slicer | design v037 approved |
+| 2026-12-25T06:08:14Z | slicing | delivery-approval | human:komy (product-owner) | delivery v019: TASK-055 front-door fix added to SLICE-012 before TASK-032 and TASK-054 |
+| 2026-12-25T06:08:20Z | delivery-approval | slicing | delivery-slicer | delivery v019 approved by komy (product-owner,delivery-rep) against sha256:2536364e24c7705e9ceef9ea2e0dae9e6a8262592f433f9f1c5e1df3a54a95cc; draft the Now-slice handoff packet |

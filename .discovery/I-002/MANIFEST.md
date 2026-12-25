@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: slicing
-Current-owner: delivery-slicer
+Status: readiness-review
+Current-owner: independent-challenger
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: delivery v019 approved by komy (product-owner,delivery-rep) against sha256:2536364e24c7705e9ceef9ea2e0dae9e6a8262592f433f9f1c5e1df3a54a95cc; draft the Now-slice handoff packet → next: delivery-slicer
+Latest-handoff: handoff v052: SLICE-012 remaining TASK-055, TASK-032, TASK-054 from 139123d → next: independent-challenger
 
 ## Profile
 Profile: sensitive
@@ -208,6 +208,7 @@ Current-handoff: v051
 | handoff/v051 | handoff | v051 | sha256:063d2fc0d941086006637a02358861a32e3fce37378b92ebc0c81a490d450aa5 | invalidated |
 | design/v037 | design | v037 | sha256:d41e9032e6714b585155cc176e5e38a55d20d5610bc94e8b98027f0eb66e210a | approved |
 | delivery/v019 | delivery | v019 | sha256:2536364e24c7705e9ceef9ea2e0dae9e6a8262592f433f9f1c5e1df3a54a95cc | approved |
+| handoff/v052 | handoff | v052 | sha256:ba765232453f573a2b4118c6758d50dabbe4ea97aff543de989ab219d886a3f4 | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -1142,3 +1143,4 @@ Coverage: delivery v019 sha256:2536364e24c7705e9ceef9ea2e0dae9e6a8262592f433f9f1
 | 2026-12-25T05:56:13Z | design-approved | slicing | delivery-slicer | design v037 approved |
 | 2026-12-25T06:08:14Z | slicing | delivery-approval | human:komy (product-owner) | delivery v019: TASK-055 front-door fix added to SLICE-012 before TASK-032 and TASK-054 |
 | 2026-12-25T06:08:20Z | delivery-approval | slicing | delivery-slicer | delivery v019 approved by komy (product-owner,delivery-rep) against sha256:2536364e24c7705e9ceef9ea2e0dae9e6a8262592f433f9f1c5e1df3a54a95cc; draft the Now-slice handoff packet |
+| 2026-12-25T06:08:57Z | slicing | readiness-review | independent-challenger | handoff v052: SLICE-012 remaining TASK-055, TASK-032, TASK-054 from 139123d |

@@ -6,12 +6,7 @@ temperature: 0.1
 permission:
   read: allow
   # Unlisted outside folders are refused (deny, not ask: an unanswered ask ends a run).
-  # T-025 only (owner-approved 2026-12-25, "Approve plan": same tester setup); remove at task close.
-  external_directory:
-    "*": deny
-    "/home/user/kenya-rentals/**": allow
-    "/home/user/kenya-rentals": allow
-    "/home/user/bin/kr-test": allow
+  external_directory: deny
   glob: allow
   grep: allow
   list: allow
@@ -20,14 +15,10 @@ permission:
     "*": deny
     "e2e/**": allow
     ".agent-pipeline/tasks/T-*.md": allow
-    # T-025 only; remove at task close.
-    ".agent-pipeline/logs/T-025/**": allow
   write:
     "*": deny
     "e2e/**": allow
     ".agent-pipeline/tasks/T-*.md": allow
-    # T-025 only; remove at task close.
-    ".agent-pipeline/logs/T-025/**": allow
   patch: deny
   question: deny
   todowrite: allow
@@ -53,14 +44,6 @@ permission:
     "ls *": allow
     "find *": allow
     "mkdir *": allow
-    # T-025 only (owner-approved 2026-12-25); remove at task close.
-    "/home/user/bin/kr-test*": allow
-    "git -C /home/user/kenya-rentals status*": allow
-    "git -C /home/user/kenya-rentals diff*": allow
-    "git -C /home/user/kenya-rentals log*": allow
-    "git -C /home/user/kenya-rentals show*": allow
-    "git -C /home/user/kenya-rentals ls-files*": allow
-    "git -C /home/user/kenya-rentals rev-parse*": allow
     "sudo *": deny
     "rm -rf /*": deny
 ---

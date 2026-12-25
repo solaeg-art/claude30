@@ -10,12 +10,12 @@
 Initiative: I-003
 Title: Rental home app with checked video tours (Kenya first, Qatar later)
 Created: 2026-12-18T08:27:53Z
-Status: readiness-review
-Current-owner: independent-challenger
+Status: readiness-rework
+Current-owner: delivery-slicer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: handoff v004 frozen sha256:a18bfbf99c54016a293186f6598c600a3a68b459258140033b2e043987614d30, rework of readiness-003 F-014..F-019, Q-134, Q-135 → next: independent-challenger
+Latest-handoff: reviews/readiness-004.md NOT READY, F-020..F-022 → next: delivery-slicer
 
 ## Profile
 Profile: sensitive
@@ -235,6 +235,9 @@ Current-handoff: v002
 | Q-133 | non-blocking | 6 | Test method without an emulator: the cloud session cannot run an Android emulator. Recommended: the computer runs ordinary tests of the app logic and screens with made-up input, and the checks that need a real phone move into the one-phone check in Kenya (TASK-004) | komy | lead | before handoff v003 is frozen | answered | Approved as recommended: computer-run tests of app logic and screens with made-up input, and the real-phone checks move into the one-phone check in Kenya (TASK-004) | komy; user-turn:2026-12-25/Yes, do both |
 | Q-134 | blocking | 6 | Data-owner, readiness-003 F-014: getting the trial app to the phones and the results back. Recommended: komy downloads each build from the private kenya-rentals repository with her own GitHub sign-in and sends the file to the Kenya person by WhatsApp or email, and the person sends the numbers-only export files back to komy the same way, who passes them to a session. No new account, nothing on the trial phones Google account. Also F-018: the person plain-text run record is the evidence for screen checks, no screenshots. F-019: before installing a new build the person exports and finishes every home | komy | lead | before handoff v004 is frozen | answered | Approved as recommended: komy downloads each build from private kenya-rentals with her own GitHub sign-in and sends it to the Kenya person by WhatsApp or email, the person sends numbers-only exports back the same way and komy passes them to a session, no new account and nothing on the trial phones Google account, the plain-text run record is the evidence for screen checks with no screenshots, and the person exports and finishes every home before installing a new build | komy; user-turn:2026-12-25/Approve and keep |
 | Q-135 | non-blocking | 6 | Framing check before the fourth readiness review: keep the current plan for the Kenya trial app (SLICE-001)? | komy | lead | before the fourth readiness review | answered | Keep the current plan for SLICE-001 | komy; user-turn:2026-12-25/Approve and keep |
+| Q-136 | blocking | 6 | Risk-owner and product-owner, readiness-004 F-020: which records count in the field reports. Recommended: records from the one-phone check never count toward the field verdicts, and each record counts once by its own id however many exports carry it | komy | lead | before handoff v005 is frozen | open | — | none |
+| Q-137 | blocking | 6 | Data-owner, readiness-004 F-021 and F-022: the report reaches komy as a file the building session sends her in the Claude app, and the handwritten run record leaves out names, places, addresses and phone numbers, with the session that receives it checking for them and removing any before use | komy | lead | before handoff v005 is frozen | open | — | none |
+| Q-138 | non-blocking | 6 | Framing check before the fifth readiness review: keep the current plan for SLICE-001? | komy | lead | before the fifth readiness review | open | — | none |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |
@@ -382,3 +385,4 @@ Coverage: handoff v002 sha256:e5e4ecd7fc460de41155d672f9450693a7a2e28a065f8cf30c
 | 2026-12-25T00:24:47Z | readiness-rework | readiness-review | independent-challenger | handoff v003 frozen sha256:adcb9fa898c0d96bf1fe522095b172d7464a573fc5c533747fffc457757b1799, rework of the execution rejection and readiness-002 F-010..F-013, Q-133 |
 | 2026-12-25T00:29:29Z | readiness-review | readiness-rework | delivery-slicer | reviews/readiness-003.md NOT READY, F-014..F-019 |
 | 2026-12-25T00:37:21Z | readiness-rework | readiness-review | independent-challenger | handoff v004 frozen sha256:a18bfbf99c54016a293186f6598c600a3a68b459258140033b2e043987614d30, rework of readiness-003 F-014..F-019, Q-134, Q-135 |
+| 2026-12-25T00:39:47Z | readiness-review | readiness-rework | delivery-slicer | reviews/readiness-004.md NOT READY, F-020..F-022 |

@@ -1,0 +1,49 @@
+I-002 TASK-053 AC2 timed run, 2026-12-25 04:45 EAT
+base commit: 0a7230204ba729e69e1b7b84da938d69eced0fd1; settings config.settings.test; databases nakuru_i002t053_run, nakuru_i002t053_run_planner; CPUs 4
+delays: picture stand-in 140 s, Claude stand-in 30 s
+web command: gunicorn config.wsgi --bind 127.0.0.1:47521 --workers 2
+web GUNICORN_CMD_ARGS='--threads 8 --timeout 120' NAKURU_PLANNER_PUBLIC=on; worker processes 2; worker type gthread
+worker command: python worker_launch.py -> manage.py worker (pid 18558, a process of its own)
+PASS  2 gunicorn workers, threaded
+
+PASS  part 1: 3 pictures were running throughout the 131 s measured
+part 1: page timings in seconds (limit 2)
+    GET / (front)              n= 94  max 0.003  statuses [200]
+    GET /orders/               n= 94  max 0.044  statuses [200]
+    GET /orders/<id>/          n= 94  max 0.050  statuses [200]
+    GET /signin/               n= 95  max 0.005  statuses [200]
+    GET /signin/code/          n=  1  max 0.021  statuses [200]
+    POST /signin/ (phone)      n=  1  max 0.040  statuses [302]
+    POST /signin/code/         n=  1  max 0.037  statuses [302]
+PASS  part 1: every sign-in and group-buying page within 2 s (slowest 0.050 s)
+part 1: made-up SMS queued one a minute, seconds until the worker sent each: 60.0, 59.4
+PASS  part 1: 2 of 2 queued SMS sent, each within a minute plus the worker's 20 s sleep
+part 1: sms_send job runs (slot -> started, ok): 04:46 -> 04:46:11 ok; 04:47 -> 04:47:11 ok; 04:48 -> 04:48:11 ok
+PASS  part 1: the SMS outbox job ran in every minute of the window (3 minutes, none missed)
+part 1: its own Confirm (one of 1 waiting) answered after 104.0 s
+PASS  part 1: that Confirm within 110 s
+
+PASS  part 2: 4 Confirm requests hold the 4 planner slots and wait for pictures
+part 2: the four were waiting 30.5 s after their press; pictures running 3, pictures wanted and waiting a call slot 9
+PASS  part 2: a fifth planner request, new plan (submit), got the busy message (status 200, 0.089 s)
+PASS  part 2: a fifth planner request, Confirm, got the busy message (status 200, 0.034 s)
+part 2: page timings in seconds (limit 2)
+    GET / (front)              n= 41  max 0.004  statuses [200]
+    GET /orders/               n= 41  max 0.040  statuses [200]
+    GET /orders/<id>/          n= 41  max 0.050  statuses [200]
+    GET /signin/               n= 42  max 0.003  statuses [200]
+    GET /signin/code/          n=  1  max 0.017  statuses [200]
+    POST /signin/ (phone)      n=  1  max 0.028  statuses [302]
+    POST /signin/code/         n=  1  max 0.033  statuses [302]
+PASS  part 2: every sign-in and group-buying page within 2 s (slowest 0.050 s)
+PASS  part 2: waiting Confirm 1 answered step 2 after 104.1 s from its press (status 200)
+PASS  part 2: waiting Confirm 2 answered step 2 after 104.1 s from its press (status 200)
+PASS  part 2: waiting Confirm 3 answered step 2 after 104.0 s from its press (status 200)
+PASS  part 2: waiting Confirm 4 answered step 2 after 104.0 s from its press (status 200)
+PASS  part 2: all planner slots free afterwards
+
+sign-ins before the pictures started, for comparison: GET /signin/ 0.532, GET /signin/code/ 0.687, POST /signin/ (phone) 0.046, POST /signin/code/ 0.038
+web and worker output searched: {'Traceback': 0, 'WORKER TIMEOUT': 0, 'SIGKILL': 0, 'FAILED': 0}
+PASS  no traceback, worker timeout, kill or failed job in the two processes' output
+picture requests that reached the stand-in: 6
+result: ALL CHECKS PASSED

@@ -1,0 +1,1118 @@
+I'll start by loading my role contract and the task records.Now let me read the deliverables and the packet.Shell is refused. I'll use read/glob/grep tools only.Now the sitting records and other evidence files.Now let me read the packet v053, the T-085/T-043 records, and the models from TASK-024.Now let me look at the T-043 review findings and the TASK-024 model files.Let me read the T-043 pass-1 findings in full (lines 220-260), and the pass-2/3 findings.Now let me examine the search program, lead program, and the pass-2 patches.Note the `bad` count includes WARNING: lines — that could produce "RESULT: MATCHES FOUND" for benign warnings. Let me check the lead program.Important: the guide says K35 uses `curl` with markers M12/M13 embedded in the URL on the server. That's fine (no address printed). But note the guide K35 uses curl rather than the lead program `stopped` mode — the lead program has a `stopped` mode that is now unused. Also `MARKERS` tuple in the lead program omits M12 and M13 (they are used only in stopped mode) — fine.
+
+Let me now read the pass-2 patches to see what changed, and check the search parts.Now let me check the T-084 patch and the T-085 record / TASK-055 evidence.Now let me look at the T-085 record (TASK-055) and its evidence file.The kenya-poultry repo reads appear refused. Let me verify.Reads of kenya-poultry are refused. I'll judge from the records. Let me read the T-085 task record and its evidence, plus readiness-046.Now readiness-046 (F-140, O-51) and the search parts.Let me check the remaining search parts and verify the joined sha256 matches. Since I can't compute sha256 without a shell, I'll verify by comparing the parts' content to the program text.Now let me carefully examine some key issues. First, the `bad` counter in the search program and the `WARNING:` count. Let me check what the guide's expected output for K42 says vs what the program prints.
+
+Also important: `found()` is called with `line` from `journal()` — the "journal (all)" report searches all containers' journals. Now let me check a subtle issue: `PATHS` regex matches `/planner/en/p/<anything>` — so a log line containing a plan link address (any real visitor's) would match "plan-link-address" and cause MATCHES FOUND. Let me verify the guide's claims about expected results and think about the key issues.
+
+Let me look more carefully at some specific concerns.Box inventory is complete (K1-K51, B1-B20, L1-L3). Now let me verify the counts and arithmetic in B18 / K46, and cross-check the AC3 count-only searches issue.
+
+Let me carefully count the plans made.Let me count the plans:
+- B2: F1 English, pre-deploy → 1 plan (confirmed at B4 → step 2)
+- B6: F1 English → 1 plan (confirmed) → deleted at B17
+- B8: F2 mixed Swahili → 1 plan (confirmed)
+- B10: F3 → 1 plan (confirmed)
+- B13: F4 English → 1 plan (confirmed)
+- B15: F4 Swahili → 1 plan (confirmed)
+- B16: F1 English (pretend value set) → 1 plan (confirmed)
+
+That's 7 komy plans. Plus the lead's plan (deleted). Plus 3 refusals from the lead (refused submits don't create plans... actually the guide says "Refused as not fitting up by 3 (the lead's)").
+
+Wait, K46 says K10 + 6. Komy's plans: B2, B8, B10, B13, B15, B16 = 6 remain (B6's F1 deleted). The lead's plan deleted. So 6 remains. Correct.
+
+Now B18: "Asked for up by 16 (8 new plans and 8 Confirms)". Hmm — 8 new plans? Komy made 7 plans + lead made 1 = 8 plans. Confirms: B4, B6, B8, B10, B13, B15, B16 = 7 komy confirms + lead's confirm = 8. So "Asked for" counts step-1 asks (8) plus confirms (8) = 16. Consistent.
+
+"Step 2 plans made up by 8" — 8 confirms → 8 step 2 plans. Consistent.
+
+"Pictures in: 24 requested, 24 made" — 8 plans × 3 pictures = 24. Consistent.
+
+Now the fallback line at 1029-1030: "If L3 did not run... B18 is Asked for 14, Refused 0, Step 2 plans 7, pictures 21." 14 = 7 plans + 7 confirms; 7 step 2; 21 pictures. Consistent.
+
+Now let me check K7's CADDY_GLOBAL box for the value-leak concern, and the marker lengths.K7's CADDY_GLOBAL box prints only "empty" or "holds a value; holds the word log: True/False" — never the value. Good.
+
+But wait — there's a subtlety. `docker compose config --format json` prints the *whole* config to stdout, which is piped into python. The pipe means the raw config (including all env values for all services, e.g. `SITE_ADDRESS`, and any password in `.env`) is not printed — it's consumed by python. However, if the python errors (e.g. KeyError), the traceback goes to stderr, but stdout of docker compose is still piped. Actually the shell pipe only forwards python's stdout; docker compose's stdout goes into the pipe. So the values aren't shown. But `docker compose config` also prints a warning to stderr like "WARN[0000] The 'version' field is obsolete" — harmless. And a KeyError traceback would go to stderr, showing only the key path. That seems acceptable.
+
+Hmm, but there's a real concern: `docker compose config` resolves `${...}` interpolation. If `.env` has any var, the JSON would contain the resolved values but they are piped, not printed. OK.
+
+Now let me examine a potentially important issue: the guide's K15 box uses `wget -qO- http://127.0.0.1:2019/config/logging`. Let me think about the Caddy admin API path. The admin API endpoint is `/config/` for the whole config; `/config/logging` is not a standard endpoint — Caddy's admin API has `/config/`, `/config/apps/`, `/config/apps/http`, and `/config/logging` exists as a config path since `logging` is a top-level config key in Caddy 2.6+. Actually yes, `logging` is a valid config path in Caddy's admin API (`GET /config/logging`). The response would be `{"logs": {"default": {"exclude": ["http.log.error", "http.handlers"]}}}`. Let me check: `c.get('logs',{}).get('default',{}).get('exclude',[])`. Hmm — Caddy's config for `log default { exclude ... }` serializes as `"logs": {"default": {"exclude": [...]}}`. Actually Caddy's `Logging` struct is `Logs map[string]*CustomLog` with json tag "logs". And `CustomLog` has `Exclude []string` with json tag "exclude". So `c['logs']['default']['exclude']` should be the list. That's right.
+
+But — one detail. Does Caddy's admin API `/config/logging` return the whole path including the parent key? The endpoint `GET /config/logging` returns the config at that path, i.e. `{"logs": {...}}`? Let me think. Caddy's admin API for `/config/<path>` returns the JSON of the config at that path, which for the "logging" key would be the `Logging` struct itself: `{"logs": {"default": {"exclude": [...]}}}`. Yes — Caddy's admin config path resolution uses the config adapter's path traversal, and "logging" is the field name of `Logging` in `caddy.Config`. So `c.get('logs')` is correct.
+
+But wait — T-085's own evidence recorded `caddy adapt` output: `{"logs": {"default": {"exclude": ["http.log.error", "http.handlers"]}}}` (patch:65-66). This confirms the shape. Good — consistent.
+
+However, there's a risk: `docker compose exec -T caddy wget ...` — does the caddy image have `wget`? The caddy official image is Alpine-based and includes `wget` (busybox). Reasonable.
+
+Now the deeper question: does the running Caddy config's `logging` actually reflect `exclude`? `caddy adapt` shows it. And the running config at `/config/logging` should show it too.
+
+Now, the key issue: **the guide's K15 expects `leaves out http.log.error: True`** — but that's from `c.get('logs',{}).get('default',{})`. If Caddy's admin API returns `{"logs": {"default": {"exclude": [...]}}}` this works.
+
+Let me now focus on the more substantive issues I need to verify:
+
+1. The `K16` deploy gate: `if docker compose --project-directory deploy/server exec -T caddy sha256sum /etc/caddy/Caddyfile | grep -q '^257fa5...'; then SKIP_PULL=1 bash deploy/server/update.sh; else echo 'STOP: ...'; fi`
+
+Question: `update.sh` in the repo — does it accept `SKIP_PULL`? From T-085's constraints, the update path was run with "including its `git pull --ff-only` (not `SKIP_PULL`)". And in T-043's guide, K12 used `SKIP_PULL=1 bash deploy/server/update.sh` after a separate git pull. Let me check the TASK-024 guide for the SKIP_PULL usage.
+
+Let me check.SKIP_PULL is an established update.sh variable. Good.
+
+Now, an important issue: **K16's `if` gate**. The command is:
+
+```
+cd /root/nakuru-poultry-platform && if docker compose --project-directory deploy/server exec -T caddy sha256sum /etc/caddy/Caddyfile | grep -q '^257fa5...'; then SKIP_PULL=1 bash deploy/server/update.sh; else echo 'STOP: the front door is not on the new file'; fi
+```
+
+This is one box with one paste. But note the guide's Rule 7 says the deploy boxes K13, K14, K16 are "never repeated without the lead". Fine.
+
+Now the key question the user asked: **the front-door order (caddy recreated before update.sh, "no stretch"; K14-K16) is sound and matches T-085's evidence and F-140's ruling; what happens if K16 refuses**.
+
+Let me consider: T-085's evidence proves `update.sh` alone does NOT make Caddy read the new file, and the recreate command works. The guide's order is: K13 fetch (git pull, so the on-disk Caddyfile is the new one) → K14 recreate caddy → K15 verify → K16 deploy (update.sh, which builds and stops web, and at the end does `docker compose up -d web worker caddy`).
+
+Critical issue: **T-085's evidence shows `update.sh` ends with `docker compose up -d web worker caddy`.** If the caddy service definition is unchanged, `docker compose up -d caddy` will NOT recreate the container (as T-085 proved: container id and start time unchanged). So the recreated caddy from K14 stays. Good — K20 expects "the same front door start time as at K15 (the deploy did not restart it a second time)". The senior-dev's local run confirmed "update.sh did not recreate caddy again". OK.
+
+But wait — there's a subtlety about the caddy *service definition*. The K14 recreate is `--force-recreate`, which recreates the container from the *current* compose file. The compose file's caddy service mounts the Caddyfile from the host path. After K13 (git pull), the on-disk Caddyfile is the new one, so the recreated caddy container mounts the new Caddyfile. K15 verifies sha256 == 257fa5... Good.
+
+Now: **does K14 recreate caddy while the web container is running, and does that cause a stretch?** The stretch is "the stretch in which the old configuration ran while the web process was stopped". K14 recreates caddy while web is still running (web has been up since before the sitting). During the caddy restart, the front door is briefly unavailable but web is up — no stretch, since the stretch requires the old configuration running while web was stopped. Good. And after K14, the new configuration runs. Then K16's update.sh stops web — but by then the new configuration is running. So "no stretch". Sound.
+
+Now — the important question: **what happens if K16 refuses?** The guide says at K16: "**Stop at the first of:** `STOP:`, a `Stopped:` line, a missing `OK` line, or ...". So if the front door is not on the new file, K16 prints `STOP: the front door is not on the new file` and does nothing. Then the guide's "If something goes wrong" section says: "**Before K13:** stop. Nothing important has changed." and "**If the front door does not start or the form does not answer at K14 or K15:** tell the lead. Only if the lead says so, put the old front door back". But there's no explicit recovery instruction for "K16 printed STOP:". The rule 2 in the guide says "If what you see is not what the box says, stop. A stop is a stop: do not try again, do not repair, say what you see and wait." That covers it. But the specific case "K16 refused" — what does komy do? It says stop and wait. The lead would then instruct. But the guide has no recovery box for a refused K16 beyond K14's recreate. Hmm. This is a gap worth noting: after the front door recreation at K14 succeeded but K16's re-check fails, the guide offers only "stop and wait" with no defined recovery path, and the "put the old front door back" recovery is scoped to K14/K15 only. Actually if K15 passed (it verified the sha256), K16's re-check should pass too. So a K16 STOP means the file changed between K15 and K16 — unlikely. Low severity.
+
+Now the more interesting issue. Let's check the K15 expectation: "`/nakuru-test-web-1 running=true since ...` with a time **before** this sitting started (the website was never stopped)". But wait — the sitting started at K9 (date +%s), which was taken *after* K8. K1–K8 happen before K9. So "before this sitting started" — the web container's StartedAt must be before K9's time. But the sitting might have started days before (Break A allows pausing overnight!). "If more than a day passes, the lead repeats L1 and K1." — but NOT K9. So the epoch from K9 could be from a previous day, and the web container started before that. That's fine — the web's StartedAt must be before the sitting's start, which is still true. But K42's search window uses K9's START epoch — if the sitting spans a break of more than a day, the search window starts at the original K9, which is still correct (covers everything).
+
+Hmm, but there IS a problem: after Break A, "the lead repeats L1 and K1" — but K9 (the sitting start epoch) is not repeated, and K10 (plan count before) is not repeated either. K46 expects "the K10 number plus 6". If a day passed, visitors may have added plans. The guide says "plus any visitors'". OK.
+
+Now, a more critical issue: **the AC3 search window**. `python3 /root/i002-t032-search.py START` uses START = K9's epoch. The `END` is `time.time()+1` at run time. Good.
+
+But the journal self-test: `control = "I002CONTROL%d" % END` then `systemd-cat -t i002-search echo control`, sleep 2, then `END = int(time.time())+1` and `seen = any(control in line for line in journal())`. The journal() call uses the module-level END — but END is reassigned at line 117 before journal() is called at line 118. However, `journal()` is defined to read the global START and END at call time. Since END is reassigned before the call, fine. But note: `report("journal (all)", journal())` at line 122 uses the *new* END. Fine.
+
+BUT: there's a bug risk — `journalctl --since @START --until @END` with END updated to time.time()+1 after the control line was written. The control line was written ~2 s before, so it falls inside the window. Fine.
+
+Now, a significant issue: **the control string "I002CONTROL<epoch>"** is written to the journal by `systemd-cat`. The search's `found()` function checks TERMS which includes "made-up-token" = sha256 of "I002-T032-valid", and the answer-length/width/budget. The control string "I002CONTROL1234567890" contains a 10-digit epoch — no 3-digit run check is applied to it, but the control is not a marker searched for. However, "I002CONTROL" contains "I002" — does it match any term? No.
+
+Hmm, but wait: the guide's marker hygiene rule is "markers of at least 16 random characters, no 3-digit run". The control string contains a 10-digit epoch number — a run of 10 digits. That's a self-generated control, not a marker, and it's never searched for. Not a violation, but worth noting it does add digits to the journal. Actually, hold on: could the control string's digits accidentally match `HEX32`? "I002CONTROL1734567890" — no, HEX32 requires 32 hex chars. Not an issue.
+
+Now, let's look at a real potential problem in the search program: **`report("journal (all)", journal())`** searches ALL journal lines in the window for `PATHS` patterns: `/planner/(en|sw)/p/<anything>` and `/planner/pic/<anything>`. This will match ANY line in the web/worker journal that contains a plan link. Does the web app log plan links? Probably not. But **the caddy access log**? The Caddyfile has no site-block log directive, so no access log. But wait — what about the Caddy's own `http.log` lines? Those don't contain URIs.
+
+However — there's an important issue: the search's `report("journal nakuru-test-web-1", ...)` etc. Now consider **the K35 stopped moment**: the guide's K35 makes requests to `/planner/en/p/wuojv7u7o32chg8ebs46/` and `/planner/pic/yfijf4a90kclhy1exhah/` while web is stopped. Caddy with the new config excludes `http.log.error` and `http.handlers`, so those requests should produce no log lines. Good — that's the point of the test.
+
+BUT: the **`curl` commands in K35 run on the host** — the host's own shell history / audit? No.
+
+Now the **critical question about AC3 and the count-only searches**. The senior-dev decided NOT to add count-only searches because "no stretch" means nothing is excused. The user asks: is this allowed by T-083's Files in scope and v053?
+
+T-083 Files in scope says: "`evidence/I002-TASK-032/i002_t032_search.py` and `search-part1.txt` to `search-part5.txt` | The server-side log search (journal, database log, front door, /var/log), counts and short hashes only, shared with T-084: **add the time-limited count-only searches of the front door**; parts regenerated to match."
+
+So Files in scope says to ADD the time-limited count-only searches. The senior-dev did NOT add them. The senior-dev's Decisions row says: "Count-only searches not added to the search program; i002_t032_search.py, its five parts and the lead program are byte-identical to pass 1 | With 'no stretch' nothing is excused and there are no times to limit a search to; unused excusing code could only weaken AC3. **Deviates from the Files-in-scope wording if the lead reads it as unconditional**."
+
+This is the key judgment call. Let's think about it against the packet v053.
+
+AC3 (v053): "Only exception: front-door lines whose time falls inside the deploy stretch recorded in AC1 (from its recorded start to its recorded end) are counted and do not fail; **the tester runs two count-only searches of the front door's output limited to those times**, one for the guide's markers and one for the planner's plan-link and picture address forms at the final head with any token or key value (real visitors' links), records only the two numbers and the times, never a line, address or token, and the lead reports them to komy after the sitting".
+
+Note: "**the tester runs**" — the tester, not komy. And the condition is "if AC1 recorded no stretch times, no line is excused" — AC3 says "if AC1 recorded no stretch times, no line is excused". So the count-only searches are conditional on there being a stretch.
+
+If the sitting achieves "no stretch" (front door recreated before the web is first stopped), then:
+- No front-door line is inside a stretch (there is no stretch).
+- The two count-only searches would have an empty window and return 0.
+- The lead reports "no stretch" and 0/0.
+
+Now, is "no stretch" actually achievable as written? Let me look very carefully at the guide's sequence.
+
+K13: git pull → on-disk Caddyfile is new.
+K14: `docker compose --project-directory deploy/server up -d --force-recreate --no-deps caddy` → caddy container recreated with the new Caddyfile mounted. Web is still running (never stopped).
+K15: verify sha256 == new, verify exclude config, verify web running since before sitting, verify caddy running since just now, verify form 200.
+K16: `update.sh` → this builds a new image and does `docker compose up -d web worker caddy`.
+
+**Critical question: does `update.sh` stop the web?** The packet says "update.sh first stops the web process" (T-083 Constraint line 91: "run it after the repository on the copy reaches 973f784 and before `update.sh` first stops the web process, so no stretch occurs"). So yes, update.sh stops the web. But by then the front door already runs the new config → the front door's error lines during the web stop are excluded → no lines reach the log at all. So no stretch.
+
+BUT: **is there a stretch at K14?** At K14, the front door is recreated while web is UP. During the recreation there's a brief outage, but no request is being logged with the old config while web is stopped. So no stretch. However — hold on. Is there a *second* stretch during update.sh? update.sh stops web → caddy (running new config) cannot pass requests → with the new config, `http.log.error` and `http.handlers` are excluded → no lines. So no.
+
+So "no stretch" is the right claim for the guide as written, PROVIDED K14's recreate actually works and update.sh doesn't recreate caddy.
+
+Now — a serious question. **Does `update.sh` itself recreate the caddy container?** T-085's evidence: "after `update.sh` alone the caddy container was unchanged, still read the Base-sha file and leaked both markers" — this was with the Base-sha Caddyfile on disk replaced by the new one. The container was unchanged. So update.sh's `docker compose up -d web worker caddy` did not recreate caddy. So after K14's explicit `--force-recreate`, update.sh leaves it. Confirmed by the senior-dev's local run ("update.sh did not recreate caddy again").
+
+Now, the deeper question about whether skipping the count-only searches is acceptable.
+
+Reading AC3 carefully: the AC mandates that the tester runs two count-only searches limited to the stretch times. If no stretch is recorded, AC3 says "if AC1 recorded no stretch times, no line is excused" — so no search is needed because there's nothing to excuse. But the AC text doesn't explicitly say "the two count-only searches are only run if there is a stretch". It says the tester runs them, "records only the two numbers and the times", and "the lead reports them to komy after the sitting".
+
+Also relevant: **Q-225 item (4)**: "the lead reports the stretch's times and both counts to komy after the sitting".
+
+And T-084's AC2 (v053): "only front-door lines inside the deploy stretch recorded in TASK-032 AC1 are excused, counted once there as TASK-032 AC3 states, and not counted again here; this task's stopped-web moment comes after TASK-032 AC1 has shown the front door on the final head's Caddyfile, so it is never inside that stretch".
+
+And T-084 Constraint: "AC2: stretch lines are counted once, under T-083 AC3, and not again here; only those are excused."
+
+Hmm. So the packet's design anticipates a possible stretch, but TASK-032 AC1 explicitly allows "no stretch" as a recorded outcome, and T-083's Constraint (line 92) says: "The stretch's start and end times are recorded, or 'no stretch' with what shows it (see question 4)". And the lead's Q4 ruling says: "'no stretch' if caddy is recreated before web first stops; unreadable time excuses nothing."
+
+So the lead has already ruled that "no stretch" is a legitimate recorded outcome. Given that, the count-only searches have no window.
+
+BUT — here's the crux. **The senior-dev's reordering (recreate BEFORE update.sh) is a decision that changes what the packet assumed.** The packet's Delegated-choices for TASK-032 explicitly allow this: "(v052) how the front door is brought to the deployed Caddyfile (for example recreating the caddy service once, after the repository reaches the final head and, where the guide can, before the web process is first stopped)". So the packet explicitly permits the recreate-before-update order. Good — that's within scope.
+
+Now, the risk: **what if the recreate-before-update order fails on the hosted copy?** E.g., if K14's recreate fails to pick up the new Caddyfile, or if update.sh *does* recreate caddy (e.g., a compose file change in the pull, or a different compose version), then a stretch occurs and the count-only searches would be needed — but they don't exist. The guide would then record "no stretch" incorrectly and AC3 would be unprovable. The K16 gate stops the deploy if the front door is not on the new file, but there is no gate for "update.sh recreated caddy again" — well, K20 checks "the same front door start time as at K15 (the deploy did not restart it a second time)". That's the check! If the start time differs, komy would see it. But the guide's K20 has no stop rule for that difference — it just lists it as "You should see". Hmm, and if caddy were recreated during update.sh, it would be recreated with the new on-disk Caddyfile anyway (since update.sh does `docker compose up -d caddy` after the file is on disk) — so the front door would still be on the new file. So no stretch even then. Good.
+
+Actually wait, careful: during update.sh, the sequence is typically: build image → stop web → run migrations → up -d web worker caddy. If the web is stopped and caddy is up (from K14) with the new config, then when caddy is (re)started later, it re-reads the same new file. So still no stretch.
+
+So the "no stretch" claim is robust. And the count-only searches would find nothing. I'm inclined to accept the senior-dev's decision as within the packet's allowed delegated choice, BUT the Files-in-scope wording in T-083 (line 112) explicitly says "add the time-limited count-only searches of the front door". The senior-dev flagged this deviation explicitly in the Decisions log. This is a **lead decision**: either (a) the lead accepts the deviation (and records it), or (b) the count-only searches must be added.
+
+Hmm — but is it a *defect*? Let me think about the failure mode: if there IS a stretch (K14 fails on the hosted copy, or something unexpected), the guide has no way to produce the two counts, and AC3 would then be unprovable → the sitting stops → S9. That's a "safe" failure (fail closed). The packet's Q-225 says the acceptance covers the stretch; but a stretch that occurs contrary to the plan and cannot be measured would fail AC3 rather than being excused. That's stricter than the packet requires, but it is not a data-leak risk and it does not produce a false PASS. Actually — wait. It could produce a false PASS in one specific way: if a stretch DID occur (old config ran while web stopped) and the front door logged visitor links, then AC3 says those lines are excused only if inside the recorded stretch; if the guide records "no stretch", then those lines are NOT excused and AC3 fails (match → stop). So it fails closed. Good.
+
+The real risk of not having the count-only searches: **the sitting record cannot report "both counts" to komy as Q-225 item (4) requires.** But with no stretch, the counts are 0 and there is no window; the record's field exists ("Count-only searches inside a deploy stretch (only if a stretch was recorded: times, marker count, address-form count; numbers only)"). So the record already says "only if a stretch was recorded". That's consistent.
+
+So: the decision is defensible. But it does deviate from the task's own "Files in scope" text, which the senior-dev flagged. Given my role: "Any new dependency, permission, or capability missing from the approved spec automatically requires CHANGES_REQUESTED." — but this is not a new dependency/permission/capability; it's *less* scope. The Files-in-scope wording is a "revise" instruction. The senior-dev's reasoning is recorded. Hmm.
+
+Let me now check the more serious thing: **is "no stretch" actually provable by the guide as written?** The lead's Q4 ruling: "the copy's own clock (Docker's recorded stop of the old web and start of the new caddy container), no margin beyond rounding outward to whole seconds; 'no stretch' if caddy is recreated before web first stops; unreadable time excuses nothing."
+
+The guide's K15 shows web's StartedAt (before the sitting) and cady's StartedAt (just now). Since the web was never stopped before K16, and the front door is on the new file at K15, then at the moment update.sh stops the web, the front door is already on the new file → no stretch. The K15 evidence (web running since before the sitting; front door on the new file; caddy started just now) is exactly what proves "no stretch". Good. And the sitting record has the field for it.
+
+Now — a **real problem**: the K15 expectation "with a time **before** this sitting started (the website was never stopped)". But **K15 runs AFTER K13 (git pull) and K14 (caddy recreate)**. Neither stops web. OK. But — what about `update.sh`'s own restart? No, that's K16.
+
+Hmm, but here's a subtle issue: does the **caddy recreate at K14** cause the web container to be recreated? No — `--no-deps` and only the caddy service.
+
+Another: at K14, the front door is down for a few seconds. Any visitor request during that window → Caddy isn't running → nothing logged (connection refused). Fine.
+
+Now let me look at a **serious potential defect**: K16's gate uses `docker compose --project-directory deploy/server exec -T caddy sha256sum /etc/caddy/Caddyfile`. Note that the sha256sum output format is `<hash>  /etc/caddy/Caddyfile`, so `grep -q '^257fa5...'` matches the start of the line. Good.
+
+Now: **the `if ... fi` construct on a DigitalOcean web console paste.** The guide's Rule 7 mentions the paste problem. A multi-line paste with `if/then/else/fi` into bash works. OK.
+
+Let me now consider the **K35 box** in detail, since it's the one with the most risk.
+
+```
+cd /root/nakuru-poultry-platform/deploy/server && SA=$(grep '^SITE_ADDRESS=' .env | cut -d= -f2) && A=$(date +%s) && docker compose stop web; curl ...; curl ...; docker compose start web; B=$(date +%s); echo "stopped from $A to $B"
+```
+
+Issue: the `;` separators mean the first `&&` chain ends at `docker compose stop web`, and then the rest runs regardless. If `cd` fails, `SA` would be empty and the curls would go to `https:///planner/en/p/...` → curl fails. Not catastrophic.
+
+**Bigger issue: `A=$(date +%s)` is captured BEFORE `docker compose stop web`**, and `B` after `docker compose start web`. The guide says "stopped from $A to $B" — the stop-start window. But actually A is before the stop and B is after the start, so the window includes the stop and start durations. That's the right conservative window (the web is stopped for a sub-interval of [A,B]). Fine.
+
+**A real issue: `docker compose stop web` — does it wait for the container to stop?** Yes, `stop` waits. Then the curls run. Then `docker compose start web`. Then `B`. Good.
+
+**Another real issue**: the guide says "**You should see:** web `Stopped`; `plan link 502`; `picture 502`". But if `docker compose stop web` takes longer than curl's `--max-time 10`, the curl could time out and print `000` instead of 502. Then the guide's expectation fails. Hmm — but with `--max-time 10` and caddy returning 502 immediately when the upstream is down, the response is fast. Caddy's reverse_proxy returns 502 as soon as it fails to connect. So 502 is expected. OK.
+
+But wait: **`docker compose stop web` stops the web container, but the web container is the upstream. Does Caddy return 502?** Caddy's reverse_proxy returns 502 Bad Gateway when the upstream dial fails. Yes.
+
+**Now the important check: is `nakuru-test-caddy-1` the right container name?** The guide uses `CONTAINER_NAME=nakuru-test-caddy-1` in K35 and K15 and K44. The compose project name is `nakuru-test` — from the T-085 constraints, `COMPOSE_PROJECT_NAME` in the untracked `.env`, and the search program uses `PROJECT = "label=com.docker.compose.project=nakuru-test"`. And the guide's K8 expects "four rows (caddy, db, web, worker)". The senior-dev's local run reproduced it with the real compose file. OK.
+
+Now let me examine **the biggest question: does the guide's search program actually detect M12/M13 in the front door's output if the fix fails?** The K35 box uses `journalctl ... CONTAINER_NAME=nakuru-test-caddy-1` and greps for `"request"|http\.log\.error|http\.handlers`. This is a **direct count** of request/error lines since the stop. Good, and the guide says stop (S16) if not 0.
+
+But there's a subtlety: the `grep -c -E '"request"|http\.log\.error|http\.handlers'` counts LINES containing any of those. With `-o cat` the journal output is the raw message. Caddy's error line has `"logger":"http.log.error"`. And `http.handlers` would appear in a handler line. And `"request"` appears in the JSON request object. Reasonable.
+
+However: the guide says "**You should see:** ... lines since the stop, usually `0`". Hmm — "usually 0". With the new Caddyfile, a request that fails produces no log line at all, so 0. But **certificate/renewal lines or other caddy lines could appear** in the window. So "usually 0" is a bit loose but the pass/fail criterion is the request/error count = 0. Fine.
+
+Now — **an important gap**: K35's front-door count uses `journalctl --since @$A CONTAINER_NAME=nakuru-test-caddy-1`. But **the container was recreated at K14**, and the journal is host-wide (journald), so `CONTAINER_NAME=` filtering works regardless. Good.
+
+Now let's check **whether the K42 search window covers the K35 stopped moment**. START = K9 epoch, END = now. Yes.
+
+Now — **the guide's Part 8 ordering vs the AC ordering.** T-083 AC3 requires the search after "made-up submits, Confirms, opens, mistyped links and a delete with markers". The guide's order: B17 (delete) comes before K35 (stopped moment) and K42 (search). Good — delete before search. And L3 (lead's marker run) comes before B17. Good.
+
+But: **T-083's Constraint line 90 says the sitting order is "(7) delete, log search, end state".** Guide: Part 7 = L3 + B17 (delete). Part 8 = K35 + search. Part 9 = end state. Matches.
+
+Now **T-084's AC2 requires the stopped moment to be after TASK-032 AC1 passed** — guide Part 5 says "Start only when the lead has said that Parts 2 and 3 (TASK-032 AC1 and AC2) passed." K35 is in Part 8, after Part 5/6/7. Good.
+
+Now let me carefully check **the 40 traceback question (K44)**.
+
+The user asks: "the 40 deploy-time worker tracebacks (`planner_picture` missing before the planner migrate) and K44's handling: is this an accepted, foreseen outcome under the packet or a defect that needs the lead (S9)?"
+
+Analysis:
+- The tracebacks are in the **worker** journal between K16 (update.sh starts the new code; the worker's every-minute picture loop job now queries `planner_picture`) and K17 (the planner database migration creates `planner_picture`).
+- The planner DB is migrated separately from the platform DB. update.sh migrates the platform DB; the planner DB migrate is a separate owner step (K17).
+- So this is a **foreseen, structural consequence** of the documented deploy route: the packet's TASK-032 Constraints say "Deploy and rollback use the existing route (pull `main`, the front-door step above, `deploy/server/update.sh`, then `migrate --database planner` as the owner)" (T-083:97). The packet itself mandates this order. So the window exists by design.
+- The senior-dev reproduced it locally: "40 traceback lines (8 errors, relation planner_picture does not exist) from the new worker between update.sh and the planner migration, all in that minute, 0 after".
+- K44 splits the count into "since the plan database was updated" (must be 0) and "in the whole sitting" (may be ~40, expected). The guide explains why. That's an accurate, non-alarming, foreseen outcome.
+
+Is it a defect needing S9? Let's check the packet's stops. S1/S9... let me look at what S9 is in the packet.
+
+Let me grep the packet for S9 and S12.
+
+Also important: the packet's AC3 for TASK-032 says the search "finds no marker, token or answer" — a traceback containing "planner_picture" is not a marker/token/answer. The search program's `found()` wouldn't match it (no marker, no plan-link path, no hex32/64). Actually — hmm! Could a traceback contain a 64-hex or 32-hex string? Unlikely.
+
+But — **would the traceback line contain a plan-link address?** No.
+
+However, there's a subtle problem: the search program's `bad` counter counts `ERROR:` and `WARNING:` lines in the **db container's** journal (`db_lines`). The tracebacks are in the **worker** container's journal, not db. But — the worker connects to the postgres db; does postgres log the failing statement to its own log? `log_min_error_statement=panic` means statements are NOT logged for errors (only for PANIC/FATAL). So the db log would show the ERROR line (log_min_messages=log) but not the STATEMENT. So the db journal WOULD contain `ERROR:  relation "planner_picture" does not exist` lines — 8 of them.
+
+**This is a genuine finding.** The search program counts `ERROR:` lines in the db journal and adds them to `bad`, and then `RESULT: MATCHES FOUND` is printed if `total or bad`. The guide's K42 expects `RESULT: ZERO MATCHES`. But if the db journal contains the 8 `ERROR: relation "planner_picture" does not exist` lines from the worker's failed picture loop between K16 and K17, then `bad` > 0 → **`RESULT: MATCHES FOUND`**, which the guide says is a stop ("If `MATCHES FOUND` or `STOP`: stop and paste the output").
+
+Wait — is that right? Let me double-check: `log_min_error_statement = panic` — "Controls the minimum SQL statement text that will be logged. A value of panic will log only statements which cause an error at the server level (e.g., internal server errors)." Actually the postgres doc says: "log_min_error_statement: Controls the minimum SQL statement text that will be logged. A value of panic will log only statements which cause an error at the server level (e.g., internal server errors). A value of ERROR will log all failed statements (those which generate errors). ... The default is ERROR." Hmm, let me get this right.
+
+PostgreSQL docs (log_min_error_statement): "Controls the minimum SQL statement text that will be logged. A value of panic will log only statements which cause an error at the server level (e.g., internal server errors). A value of ERROR will log all failed statements (those which generate errors). ... The default is ERROR."
+
+So `panic` means failed statements are NOT logged (their text). BUT the **ERROR message itself** (`ERROR:  relation "planner_picture" does not exist`) IS logged, because `log_min_messages = log` means all messages of severity >= log are logged. The "ERROR:" prefix is present in the message.
+
+So the db journal will contain lines like:
+```
+2026-12-25T... UTC [123] LOG:  connection received: ...
+2026-12-25T... UTC [123] ERROR:  relation "planner_picture" does not exist
+2026-12-25T... UTC [123] STATEMENT:  ...
+```
+Wait, the STATEMENT line only appears if log_min_error_statement is ERROR. With panic, the STATEMENT line is suppressed. But the ERROR line remains.
+
+The search program's `db_lines` is the journal for the db container, and it counts lines containing `"ERROR:"`. The postgres journal lines have the form `... ERROR:  relation "planner_picture" does not exist`. That contains "ERROR:". So `count` > 0 → `bad` > 0 → **`RESULT: MATCHES FOUND`**.
+
+**This would make AC3 fail spuriously** — a false alarm on a foreseen, structurally-required outcome — exactly the thing the senior-dev's K44 fix was meant to prevent. The senior-dev fixed K44 (the traceback-count box) but did NOT fix the search program's `bad` counter, which will independently trip MATCHES FOUND for the same 8 db errors.
+
+Hold on. Let me check whether the search program was byte-identical to pass 1 — yes: "i002_t032_search.py, its five parts and the lead program are byte-identical to pass 1". So this was present in pass 1 too, and pass 1's guide expected "RESULT: ZERO MATCHES" (the diff shows the pass-1 K38 expected `RESULT: ZERO MATCHES`). So this defect has been there from pass 1.
+
+Now, was it exercised? The senior-dev says: "Re-run at 973f784 on a throwaway local copy, guide boxes executed from the guide text: K1 to K50 boxes, search parts, lead program check and run (all PASS), search ZERO MATCHES...". So the local run reported ZERO MATCHES. Hmm! That contradicts my analysis. Let me think about why.
+
+Possibilities:
+(a) In the local run, the db container's journal did not contain the ERROR lines — e.g., because the local run used a different log_min_messages, or because the tracebacks happened in a container not the db, or because `db_lines` was empty.
+(b) The senior-dev's local run did include the 40 tracebacks and the db errors, but the search's `bad` counter didn't fire.
+
+Let's check: `db_lines` is assigned inside the loop over `names`:
+```python
+for name in sorted(names):
+    lines = journal("CONTAINER_NAME=" + name)
+    if "-db-" in name:
+        db_lines = lines
+    report("journal " + name, lines)
+```
+`names` comes from `docker ps -a --filter PROJECT --format {{.Names}}`. The db container name would be `nakuru-test-db-1`. `"-db-" in name` → True. So db_lines = the db container's journal lines.
+
+Now: **is the postgres server's log written to the container's stdout (captured by the journald driver)?** In the compose file, the db service presumably has `command: postgres ...` with logging to stdout → the container's stdout is captured by docker's json-file or journald driver, and `CONTAINER_NAME=nakuru-test-db-1` filters it. If the compose file's db service uses the journald driver (the search prints "log driver" per container from `HostConfig.LogConfig.Type`), the db container's stdout goes to journald with CONTAINER_NAME=nakuru-test-db-1.
+
+Hmm. But the T-085 local run needed `systemd-journald` running for the journald driver. In the senior-dev's local copy for T-083, they used "real postgres 16, caddy 2 and journald". So journald was running.
+
+So in the local run, the db container's journal WOULD contain the postgres ERROR lines for the 8 failed queries... unless the worker's failed queries are not "ERROR:"-prefixed in postgres's log format.
+
+Postgres log line format (default `log_line_prefix = '%m [%p] %q%u@%d '`): a server message is written as:
+```
+2026-12-25 12:00:00.000 UTC [123] ERROR:  relation "planner_picture" does not exist
+```
+Yes, "ERROR:" with two spaces after the colon. The search counts `kind in line` for kind="ERROR:" — so `"ERROR:" in line` → True.
+
+Hmm, so this should have fired in the local run. Unless...
+
+Wait. Let me re-read: maybe the worker's picture loop failures do NOT reach postgres as errors. The senior-dev says: "40 traceback lines (8 errors, relation planner_picture does not exist) from the new worker". 40 traceback lines / 8 errors. So there WERE 8 "relation planner_picture does not exist" errors raised in the worker.
+
+Now — how did the worker get "relation planner_picture does not exist"? If the worker's Django code queries `planner_picture` via the **planner database**, postgres logs `ERROR: relation "planner_picture" does not exist`. That message goes to postgres's stderr → the db container's stdout/stderr → journald with CONTAINER_NAME=nakuru-test-db-1.
+
+So the db journal should contain 8 "ERROR:" lines.
+
+Hmm, unless the db container's log driver is `json-file` (not journald), in which case `journalctl CONTAINER_NAME=...` returns nothing for it, and `db_lines` would be empty → bad = 0. That's plausible! The compose file may set the logging driver only for caddy, or use the default `json-file` for all services.
+
+Hmm, but T-085's constraints say "the compose file needs the journald driver" — "the compose file's journald driver". That suggests the compose file configures the journald driver for its services. Let me check T-085's evidence — the review said: "the compose file needs the journald driver; installed binary". So the compose file does use the journald driver (probably for all services, or via a default logging config).
+
+If all services use journald, then db_lines is non-empty and the ERROR lines would be counted.
+
+But the senior-dev reported "search ZERO MATCHES" locally. Hmm, maybe locally the db journal did contain ERROR lines but `bad` was... no, bad>0 → MATCHES FOUND.
+
+Let me reconsider: maybe the local run's tracebacks occurred but the db's own error logging was suppressed. `log_min_messages = log` logs ERROR. Hmm.
+
+OR: maybe the picture loop's errors are raised at the Django ORM level *before* reaching postgres, e.g. `ProgrammingError: relation "planner_picture" does not exist` — that error comes FROM postgres, so postgres logged it.
+
+Hmm, wait. Actually let me reconsider: is `planner_picture` in the **planner** database? Yes: K18 expects the planner DB tables `django_migrations`, `planner_picture`, `planner_picturelaunch`, `planner_plan`. And the platform DB has 25 tables with `planner%` names (K19).
+
+Hmm, K19: "SELECT count(*) FROM information_schema.tables WHERE table_name LIKE 'planner%'" on `nakuru` (platform) = 25. So the platform DB has 25 planner% tables. And the planner DB has 4.
+
+So the new worker (at 973f784) queries `planner_picture` on the **planner** database. The planner DB has no such table until K17's migrate. So the query fails → postgres (planner DB) logs `ERROR: relation "planner_picture" does not exist`.
+
+OK. So this is a genuine risk. But I need to be careful: I'm reasoning about a program I cannot run, and the senior-dev claims a local run gave ZERO MATCHES. Two possibilities:
+1. My analysis is wrong (e.g., db container logs don't reach journald, or `bad` isn't what I think).
+2. The senior-dev's local run's db journal did have those ERROR lines but the run reported ZERO MATCHES — impossible if bad>0.
+
+Let me look at the search program once more very carefully for the `bad` logic.
+
+```python
+bad = 0
+for kind in ("ERROR:", "WARNING:", "STATEMENT:", "DETAIL:"):
+    count = sum(1 for line in db_lines if kind in line)
+    bad += count
+    print("database log %s lines: %d" % (kind, count))
+```
+and
+```python
+if not (self_test and seen):
+    print("RESULT: STOP, a self-test failed")
+elif total or bad:
+    print("RESULT: MATCHES FOUND")
+else:
+    print("RESULT: ZERO MATCHES")
+```
+
+Yes. So `bad` must be 0 for ZERO MATCHES.
+
+Hmm, so if the local run gave ZERO MATCHES, then either db_lines was empty (db logs not in the journal under that container name), or there were no ERROR/WARNING/STATEMENT/DETAIL lines in the db journal during the window.
+
+Note `STATEMENT:` and `DETAIL:` — with log_min_error_statement=panic, STATEMENT lines are suppressed. `DETAIL:` lines (e.g. "DETAIL:  parameters: $1 = ...") are logged with the STATEMENT only... Actually DETAIL is attached to a message; with log_min_error_statement=panic the statement isn't logged, but DETAIL belongs to the ERROR message itself, so postgres WOULD log "DETAIL: ..." lines. Hmm, that also increases bad.
+
+Actually wait. If the db journal had ANY error at all during the sitting, then even a single unrelated WARNING would flip the result to MATCHES FOUND. This makes the whole K42 expectation extremely brittle. But that brittleness is what it is — and the senior-dev says the local run passed.
+
+Hmm, let me reconsider: maybe the db container is NOT named with "-db-" in a way that matches... `nakuru-test-db-1` contains "-db-". Yes.
+
+Alternatively: maybe `docker ps -a --filter label=com.docker.compose.project=nakuru-test` doesn't list the db container because the label differs. But the search prints "log driver" per name and the guide expects "ok journal nakuru-test-caddy-1" among the "ok" lines. So caddy is listed. db should be too.
+
+OK, so I can't resolve this from here without running it. But there IS a strong signal in the records: the **T-085 review** and the **T-083 senior-dev's own local run** both say the worker produced 8 errors "relation planner_picture does not exist" in the local run between update.sh and the planner migration. If the db's stderr reaches the db container's journal, then the db journal contains those 8 ERROR lines, and the search program must have reported MATCHES FOUND. The senior-dev reported ZERO MATCHES. Both cannot be true unless the db's log does not reach that journal filter.
+
+Actually — hold on! Maybe postgres's error messages do NOT go to the container's stdout because postgres logs to a **file** (its own `log_directory`/stderr). By default postgres logs to stderr, and the docker entrypoint runs postgres in the foreground with stderr → container logs. But the compose file might set `logging_collector` on (K43 checks `logging_collector` and `log_destination` settings — the search prints them). If `logging_collector` is on and `log_destination` is `csvlog` or `stderr,csvlog`, then postgres writes to files *inside the container* (`/var/log/postgresql/`), not to stderr. In that case the db container's journal would have NO postgres messages, and `db_lines` would be empty → bad=0. And the search's "files written inside" check would read those files via `docker diff`/`docker exec` and search them — and those files WOULD contain the ERROR lines, but `found()` wouldn't match them (no marker).
+
+That is consistent! K43 expects `log_min_messages= log`, `log_min_error_statement= panic`, `log_error_verbosity= terse` — and the search prints `logging_collector` and `log_destination`. The search's file-inside-container reading covers the postgres log files.
+
+Hmm, so then `bad` would be 0 because db_lines is empty (postgres logs to files, not stderr). And the ERROR lines inside the container files wouldn't be counted by `bad` (which only looks at db_lines) and wouldn't match `found()`. So ZERO MATCHES is consistent. 
+
+But wait — then `report("files inside nakuru-test-db-1", lines)` would search the postgres log files for markers. Those files would contain the 8 ERROR lines from the worker's failed queries — but no marker/token/answer. Fine.
+
+Hmm, but hold on: if `logging_collector` is on and postgres writes to a CSV file, would that file contain the failed statement text? With log_min_error_statement=panic, no. Good.
+
+OK so my initial concern is probably unfounded, BUT it depends on the db's log_destination. The search prints the actual values, and the guide's K42 expected output doesn't list them. The record (T-084 sitting.md line 27) lists "database log_destination and logging_collector" in the inventory. So the lead records them and can see. 
+
+However, there remains a real fragility: **if `logging_collector` is off and `log_destination` is stderr (the postgres default), then db_lines contains postgres ERROR lines and K42 reports MATCHES FOUND on a foreseen outcome.** This is exactly the class of problem the reviewer should flag: K42's expected output is conditional on an unstated property of the copy's db logging configuration, and the failure mode is a false stop on a foreseen outcome (the same 8 errors the senior-dev deliberately made K44 tolerate).
+
+This is worth a finding at medium: K42 must state that `database log ERROR: lines: 0` is expected and that a non-zero count of the *foreseen* `planner_picture` errors is not a marker match — or better, the guide must say what to do if `bad` > 0. Actually, the guide's K42 says "**You should see:** ... `--- totals: nothing found` and `RESULT: ZERO MATCHES`" and "If `MATCHES FOUND` or `STOP`: stop and paste the output; delete nothing." So a non-zero `database log ERROR: lines` would cause a stop with a confusing message (the output would show `--- totals: nothing found` and `RESULT: MATCHES FOUND`).
+
+Given the guide's own K44 text says "between K16 and K17 the new program looks for tables that K17 has not yet made" — the guide KNOWS this generates errors. And the search program counts db ERROR lines. These two facts collide. This is a genuine internal inconsistency worth flagging, at least at medium, and it is the kind of thing that would abort a sitting. Let me verify the K44 text and the search's `bad` semantics once more, then decide severity.
+
+Let me also check: does the search's `report("journal nakuru-test-db-1", lines)` also count those lines under `found()`? Only if they contain a marker. The postgres ERROR line `relation "planner_picture" does not exist` — does it match `HEX32`? No (needs 32 hex chars). Does it match PATHS? No. OK.
+
+So the risk is confined to `bad`.
+
+Now, let me weigh: is this a "blocking" finding? It depends on whether the db logs to stderr. I can check the compose file... but kenya-poultry is unreadable. However, K43 in the guide shows the expected `log_min_messages= log`, `log_min_error_statement= panic`, `log_error_verbosity= terse`. These are the *settings*. The search prints `logging_collector` and `log_destination`. The packet (T-030 AC1) says "the db container ids before and after... `current_setting` of every chosen parameter at the chosen value" and lists `log_min_messages`=log, `log_min_error_statement`=panic, `log_error_verbosity`=terse, `log_statement`=none. The postgres default for `logging_collector` is **off** and `log_destination` is **stderr**. If the copy's db uses the defaults, then postgres writes ERROR messages to stderr → the db container's stdout/stderr → journald (if the driver is journald) → `journalctl CONTAINER_NAME=nakuru-test-db-1` returns them → `bad` > 0 → MATCHES FOUND.
+
+Hmm, this makes me more worried. The default `log_destination=stderr`, `logging_collector=off`. The compose file likely just runs postgres with defaults plus the `log_min_*` settings for the app's DB roles.
+
+So with high likelihood, the db journal DOES contain the ERROR lines, and K42 would report MATCHES FOUND — a false alarm caused by the very foreseeability the senior-dev documented.
+
+But the senior-dev's local run reported ZERO MATCHES... Let me reconsider whether the local run would produce the db ERROR lines. In the local run, the worker errors happened between update.sh and the planner migrate — the same sequence. So the db would log the errors there too. Unless the local copy's compose sets `logging_collector` on.
+
+Hmm. Actually, wait! Important: **the local copy used `CADDY_GLOBAL=local_certs` and made-up domain** per T-085. And T-030's constraint mentions `logging_collector`. Let me search the claude30 repo for evidence of the db's logging configuration, e.g. any sitting.md from TASK-010 (the log inventory) or TASK-030 evidence.
+
+Let me grep for logging_collector in claude30.
+
+This is a key evidence question. Let me do it.This is an important lead. Let me check the database logging configuration evidence in the repo.Important: `log_destination` and `logging_collector` were explicitly OUT OF SCOPE for changes (i.e., they stay at their merged/default values). Postgres defaults: `log_destination=stderr`, `logging_collector=off`. So the db's error messages go to **stderr** → the db container's stdout/stderr → journald. Therefore the db journal WOULD contain `ERROR: relation "planner_picture" does not exist` lines during the window, and the search program's `bad` counter would be > 0 → **`RESULT: MATCHES FOUND`**.
+
+Let me check the TASK-010 log inventory evidence in claude30 to confirm the db's log destination and journald driver.**Confirmed**: all four containers (db, web, worker, caddy) use the **journald** log driver on the hosted copy (`I002-TASK-010/sitting.md:13`, `I001-TASK-014/evidence.md:125,137,286`). And `I002-TASK-010/sitting.md:42` confirms PostgreSQL's error logging writes to **the db container's log, which is kept in the journal**.
+
+And TASK-013 set `log_min_error_statement=panic` — but that only suppresses the STATEMENT text, not the ERROR line. Let me confirm that TASK-010's finding was based on `log_min_error_statement = error` (the old default), and check what TASK-013's merged values are.**Confirmed decisively.** From `evidence/I002-TASK-010/sitting.md:47`:
+
+> "komy chose 'Gentler: keep notes (Recommended)' (**log_min_messages=log**: **no ERROR or WARNING lines**, routine start-up, checkpoint and recovery LOG lines kept)"
+
+`log_min_messages=log` means **ERROR and WARNING messages ARE logged**. `log_min_error_statement=panic` only suppresses the *statement text*, not the ERROR message itself. The db container is on the journald driver, so those ERROR lines land in the db container's journal.
+
+So during the deploy window (K16 → K17), the worker's failed `planner_picture` queries will produce PostgreSQL `ERROR: relation "planner_picture" does not exist` lines in `nakuru-test-db-1`'s journal. The search program's `bad` counter counts exactly those (`"ERROR:" in line`), and `RESULT: MATCHES FOUND` is printed whenever `bad` is non-zero.
+
+Let me verify the TASK-010 note about "no ERROR or WARNING lines" more precisely, and check whether the local re-run's "ZERO MATCHES" could be consistent.**Decisive confirmation.** Line 47 reads:
+
+> "komy chose 'Gentler: keep notes (Recommended)' (**log_min_messages=log: no ERROR or WARNING lines**, routine start-up, checkpoint and recovery LOG lines kept)"
+
+The phrasing "no ERROR or WARNING lines" is ambiguous in isolation but line 56 and 57 clarify the design intent. Line 56 (GAPR): "other STATEMENT/DETAIL lines 59516 (the worker's job-slot duplicate-key noise under the old settings, about 2 per second; no planner line); search-term lines 0. **Reported, not a stop.**"
+
+So under the new settings, the worker's duplicate-key noise no longer produces STATEMENT/DETAIL lines. Let me look at what TASK-014 (T-030) actually did — it changed the db service start-up settings.This is now decisive and it reverses my earlier reading. `T-030.md:50`:
+
+> "komy ... chose 'Merge, then close gap': add one more start-up setting, `log_min_messages = log` ('Gentler: keep notes') ... **The server then writes no error or warning lines at all**, for the planner and platform databases alike ... Routine notes (start-up, checkpoints, crash recovery) and the serious FATAL and PANIC messages are still written."
+
+And `T-030.md:62` (AC2): "each carrying a made-up marker value, add no line to the database server's log output for that failure: **no ERROR, WARNING, STATEMENT, DETAIL** or other line".
+
+So `log_min_messages=log` in PostgreSQL means: log **all** messages of severity >= log — but wait. The task says it writes "no error or warning lines at all". Let me verify the PostgreSQL semantics precisely, because this is decisive for whether the 8 worker errors reach the db journal.
+
+PostgreSQL's `log_min_messages` controls which message classes are written to the server log. The severity order is: DEBUG5 < DEBUG4 < DEBUG3 < DEBUG2 < DEBUG1 < INFO < NOTICE < WARNING < ERROR < LOG < FATAL < PANIC.
+
+**`log_min_messages = log` means "log messages of severity LOG and above"**, i.e. LOG, FATAL, PANIC. ERROR is *below* LOG in that order, so **ERROR lines are NOT written**. That matches TASK-014's outcome exactly: no ERROR, no WARNING; LOG, FATAL, PANIC still written.
+
+So the db journal will contain **no ERROR lines** from the 8 failed `planner_picture` queries. The search program's `bad` counter counts `ERROR:`/`WARNING:` in db_lines → 0. `RESULT: ZERO MATCHES` holds.
+
+Good — my concern is resolved, and it confirms the design is coherent. But there is a **residual**: the PANIC class. `log_min_messages=log` includes PANIC. A PANIC writes the statement text with `log_min_error_statement=panic`... but that's a PANIC during a planner *save*, not this scenario. The 8 errors are plain ERRORs → not written. So `bad` = 0.
+
+Let me now verify the remaining question: does the **worker container's journal** contain the tracebacks, and does the search count those? The `found()` function only looks for markers/paths/hex — the traceback lines contain no marker. So no MATCH. And `bad` only looks at db_lines. Good.
+
+Now let me check the K44 count more carefully — the guide's K44 uses `journalctl --since @UPDATED CONTAINER_NAME=nakuru-test-web-1 CONTAINER_NAME=nakuru-test-worker-1`. Two `CONTAINER_NAME=` filters are ANDed by journalctl, so this matches **nothing** (a line cannot have two different CONTAINER_NAME values). Let me verify journalctl semantics.
+
+In journalctl, multiple matches of the same field are ORed within the same field, but different fields are ANDed. `CONTAINER_NAME=a CONTAINER_NAME=b` is the *same* field with two values → ORed. Actually, systemd's journalctl: "If the same field is matched more than once, the matches are ORed." So `CONTAINER_NAME=nakuru-test-web-1 CONTAINER_NAME=nakuru-test-worker-1` → lines from either container. That works.
+
+Let me verify this claim rather than assume.Web search is cancelled. Let me check the claude30 evidence for any existing use of two CONTAINER_NAME filters.The two-CONTAINER_NAME form is inherited verbatim from the T-043/TASK-024 guide (`evidence/I002-TASK-024/guide.md:578`), and that guide's sitting passed on the same copy (T-043 pass 3 = PASS, `evidence/I002-TASK-024/sitting.md` records K22's count). So the pattern is proven in practice on this host. Good — not a finding.
+
+Now, let me check the T-043 sitting record for the K22 count and confirm what the proven behaviour was.Confirmed: TASK-024's sitting recorded "db new-window ERROR/WARNING/STATEMENT/DETAIL lines: 0/0/0/0" on the same host with the same settings. So `bad` = 0 and the search's ZERO MATCHES expectation is sound.
+
+Now let me verify the remaining substantive checks. Let me look at the "If a lead box fails" fallback and the marker-length/digit-run hygiene, plus the address-leak surface.This fallback has an issue worth checking. The lead's `run()` mode (L3) does much more than the four URLs listed: it also makes 3 refused submits, the "open/help/show/delete with no plan" presses, and one made-up plan (submitted, opened, confirmed, pictures fetched, then deleted). The fallback list covers only 4 URLs: the two mistyped plan links, the unknown picture address, and the malformed picture address.
+
+But the fallback text says "The lead's forms, Confirm, delete and 'Show pictures' presses then cannot be done" — so those are excluded, which is consistent: the fallback provides the four address-typed requests that can be typed into a browser, not the form presses.
+
+However, the fallback list is missing the **M8/M9/M10/M14 "no plan" presses** (which are POST forms, so they genuinely can't be typed into a browser) — that's fine.
+
+**But**: the fallback says each "must show 'This link has expired' (first two) or a small grey square (the others)". The "unknown picture address" (`d09d1d34...`) — the lead program's `placeholder_check` expects `status == 200 and kind == "image/png" and len(body) < 500`. That's a placeholder image, and the guide says "a small grey square". Consistent with the guide's Part 5 text describing a "grey test picture"? Hmm — actually the "stand-in" picture is a **test picture**, and the lead program's placeholder check expects `image/png`. Are these the same thing? The stand-in returns a picture (the "test picture"). The guide's fallback says "a small grey square". Minor wording inconsistency at most (info).
+
+More importantly: the fallback changes the expected B18 numbers to "Asked for 14, Refused 0, Step 2 plans 7, pictures 21". Let me check: without L3, komy's plans are 7 (B2, B6, B8, B10, B13, B15, B16), of which B6's F1 is deleted → 6 stored (K46 +6 unchanged ✓). "Asked for" = 7 submits + 7 confirms = 14 ✓. Step 2 plans = 7 ✓. Pictures = 7 × 3 = 21 ✓. Refused 0 ✓ (the lead's 3 refusals are gone). Consistent.
+
+Now let me check the AC2 "no outbound connection" requirement more carefully. T-083 AC2 requires "A made-up Confirm makes no outbound connection to any AI service, as the copy's records show." The evidence: K22's `AI client LIVE: False`, `AI key set: False`, and the search's `ai-company-host` term (api.anthropic.com) and `picture-company-host` (api.openai.com) → 0 matches.
+
+Let me check the guide's Part 4 / Part 5 expected lines for the stand-in picture text and check that the guide's Part 5 covers AC4/AC5 of T-084.
+
+Let me also verify the marker hygiene (≥16 random characters, no 3-digit run) for all markers.Marker hygiene: all M1–M14 are 20 characters, alphanumeric, no three consecutive digits (checking each: `k5w5jubcttgp2b8x0r6e` — no 3-digit run; `rjgzz3a9to08oc5x25fn` — "3a9", "a9t", "t08", "08o", "8oc", "oc5", "c5x", "x25", "25f" — no; `wwk8lld2kuiof9fggyav` — "f9f", "9fg", "ggy" — no; `bkm9pywz4py75xg9opb7` — "9py","ywz","75x","xg9","g9o","opb" — no; `vaheaqat6l4diexmpbts` — "at6","6l4","l4d" — no; `vjuu85ntle53mmh9g91g` — "u85","85n","ntl","le5","e53","3mm","mmh","mh9","h9g","9g9","g91" — no 3-digit run; `o4gzn78p2z7l8sp7iyox` — "4gz","78p","p2z","z7l","l8s","8sp","sp7","7iy" — no; `l57zb7gsdvmjfieqvlko` — "57z","zb7","b7g","7gs" — no; `o9vwgsgcw2iy3dq2utd6` — "o9v","9vw","vws","wsg","sgc","gcw","cw2","w2i","2iy","iy3","y3d","3dq","dq2","q2u","2ut","utd","td6" — no; `llzxwf0j2m34s8jtd4x9` — "0j2","j2m","2m3","m34","34s","4s8","s8j","8jt","jtd","td4","d4x","4x9" — no; `g98n7l7ta9i5yvy3www3` — "98n","n7l","l7t","7ta","ta9","9i5","i5y","5yv","yv3","v3w","3ww","www" — no; `wuojv7u7o32chg8ebs46` — "7u7","u7o","7o3","o32","32c","2ch","chg","hg8","g8e","8eb","ebs","bs4","s46" — no; `yfijf4a90kclhy1exhah` — "4a9","a90","90k","kcl","clh","lhy","hy1","y1e","1ex","exh","xha" — no; `gv6qtx2jdcyrixp44hlb` — "44h","4hl" — no). 
+
+All ≥16 chars (20), no 3-digit run. The "Unknown picture" `d09d1d34e00e8a89b6c26f4eae9aa6f1` is 32 hex chars (shaped like a real picture key) — no 3-digit run either ("0e0","e00"→"e00e" hmm: `d09d1d34e00e8a89b6c26f4eae9aa6f1` — "e00" is e-0-0, only two digits; "d09" d-0-9; "1d3"; "d34"; "4e0"; "e00"; "00e"; "0e8"; "e8a"; "8a8"; "a89"; "89b"; "9b6"; "b6c"; "6c2"; "c26"; "26f"; "6f4"; "f4e"; "4ea"; "eae"; "ae9"; "e9a"; "9aa"; "aa6"; "a6f"; "6f1" — no 3-digit run). Good.
+
+Now let me check the **answer values** — `10.739162`, `6.418257`, `483271.649` — these contain digit runs. `483271.649` → "271","649" — no 3-digit run. `10.739162` → "739","162" — fine. These are the lead's answers, and they're also searched for. Good.
+
+Now let me carefully check the **address/secret-leak surface**. Let me list every command in the guide that could print something sensitive.K4's awk: `awk -F= '{print $1" -> "($2==""?"empty":"HAS A VALUE")}'` — note that for a line `NAME=value=more`, `$2` is only the second field. Fine.
+
+But there's a subtle issue in K4: the grep pattern `^[A-Za-z0-9_]*(anthropic|claude|openai|picture|image|api_?key|ai_credential)[A-Za-z0-9_]*=` — `grep -iE` with `^...=` requires the name to be at the start of a line. But `.env`/`app.env` lines are `NAME=value`. However, `cat .env app.env` concatenates them, so a line from app.env follows a line from .env. Fine.
+
+Note the pattern includes `picture` and `image` — per T-043 finding 8, the guide should say "a listed name is reported, not a failure, unless its name is an AI-credential name". The current guide says "**If a name is listed:** report only the name and `empty` or `HAS A VALUE`. A value: stop." So a non-credential name with a value → stop. Hmm, but the actual key names are `NAKURU_PLANNER_AI_CREDENTIAL` and `NAKURU_PLANNER_PICTURE_CREDENTIAL`. Wait — `NAKURU_PLANNER_PICTURE_CREDENTIAL` contains "PICTURE" so the grep WOULD match it. And `NAKURU_PLANNER_AI_CREDENTIAL` contains "AI_CREDENTIAL" → matches `ai_credential`.
+
+**This is a real problem.** K4's expected output is "no AI or picture key name", but the copy's app.env at 973f784 will contain `NAKURU_PLANNER_AI_CREDENTIAL=` and `NAKURU_PLANNER_PICTURE_CREDENTIAL=` (they are the settings the whole guide works with — K22 reads `settings.PLANNER_AI_CREDENTIAL` and `settings.PLANNER_PICTURE_CREDENTIAL`; K27/K29/K32 edit `NAKURU_PLANNER_PICTURE_CREDENTIAL` in app.env). So the grep WILL match those two names, and the output will be two lines like:
+
+```
+NAKURU_PLANNER_AI_CREDENTIAL -> empty
+NAKURU_PLANNER_PICTURE_CREDENTIAL -> empty
+```
+
+not "no AI or picture key name".
+
+Wait — but hold on. Are those settings present in `app.env` or only as Django settings with defaults? The guide's K27/K29/K32 do `sed -i '/^NAKURU_PLANNER_PICTURE_CREDENTIAL=/d' app.env` and `grep -c '^NAKURU_PLANNER_PICTURE_CREDENTIAL=' app.env` expecting `0` then `1`. So the line IS in app.env at the start (K27's grep after deletion expects 0 — which is 0 whether or not it was there; but K33 expects the app.env sha256 to be the SAME as at K3, which means K29's append and K32's deletion must restore the file exactly → the line WAS there before K29). Yes: K29 appends the line and K32 deletes it, and K33 requires the sha256 to equal K3's → the line was present before K29.
+
+Also `NAKURU_PLANNER_PUBLIC` is in app.env (the rollback deletes it) — doesn't match the grep pattern.
+
+So: **app.env contains `NAKURU_PLANNER_AI_CREDENTIAL=` and `NAKURU_PLANNER_PICTURE_CREDENTIAL=`.** K4's grep pattern matches both (`AI_CREDENTIAL` and `PICTURE`). So K4's expected output "no AI or picture key name" is **wrong**, and K21 (same box again) is wrong too.
+
+Hmm — unless the values are empty and... no, the pattern matches on the NAME, regardless of value. `awk` then prints "empty" or "HAS A VALUE". So the output would be two lines, not "no AI or picture key name".
+
+Wait, let me double check the grep pattern against `NAKURU_PLANNER_AI_CREDENTIAL=`:
+`^[A-Za-z0-9_]*(anthropic|claude|openai|picture|image|api_?key|ai_credential)[A-Za-z0-9_]*=`
+- Case-insensitive.
+- `[A-Za-z0-9_]*` matches `NAKURU_PLANNER_`
+- then `ai_credential` matches `AI_CREDENTIAL` (case-insensitively) ✓
+- then `[A-Za-z0-9_]*` matches `` (empty)
+- then `=` ✓
+Match.
+
+`NAKURU_PLANNER_PICTURE_CREDENTIAL=`:
+- `[A-Za-z0-9_]*` matches `NAKURU_PLANNER_`
+- `picture` matches `PICTURE` ✓
+- `[A-Za-z0-9_]*` matches `_CREDENTIAL`
+- `=` ✓
+Match.
+
+So K4 will print two lines. The guide says "**You should see:** `no AI or picture key name`. **Paste back:** that line." and "**If a name is listed:** report only the name and `empty` or `HAS A VALUE`. A value: stop."
+
+Hmm — so the guide's second sentence does cover it ("If a name is listed: report only the name and empty or HAS A VALUE"). But the primary expectation is wrong, and komy is told "Paste back: that line" (= "no AI or picture key name"). komy will see two lines and, per rule 2 ("If what you see is not what the box says, stop"), **komy would STOP** — a false stop on a correct result. This is a real defect: the guide's expected line for K4 and K21 is wrong.
+
+Hmm, but wait. Let me reconsider. Was this box written in T-043 and proven there? T-043's K4 was: "name-only AI-key check" and T-043 pass 1 finding 8 said: "K4/K24's name pattern includes `image` and `picture`. Any future setting whose name contains those words (the picture-address inventory is SLICE-012) makes the box stop on a legitimate name. **Required change:** state that a listed name is reported, not a failure, unless its name is an AI-credential name; the value is still never opened."
+
+And T-043's fix was applied. Let me look at the T-043 guide's K4 to see the proven wording and expected output.
+
+Let me check.This is a potentially significant finding. Let me check the proven T-043/TASK-024 K4 wording and expected output.This is exactly the T-043 finding-8 fix, and the proven wording is:
+
+> "**If a name is listed:** do not open it. Report the name and the word `empty` or `HAS A VALUE` only. A listed name that is **not** an AI-credential name (for example a setting about picture addresses added later) is **reported, not a failure**, as long as it is `empty` or the lead agrees. A name that is an AI credential holding a value is a stop (S9)."
+
+The T-083/T-084 guide's K4 **lost this wording** (T-083 guide.md:192-193):
+> "**If a name is listed:** report only the name and `empty` or `HAS A VALUE`. A value: stop."
+
+Two problems:
+1. The "reported, not a failure" rule for a **non**-AI-credential name is gone. `NAKURU_PLANNER_PICTURE_CREDENTIAL` matches the pattern (contains `PICTURE`) and is *not* an AI credential — but the guide now says "A value: stop", which would fire if it held a value (it doesn't at the start; it's empty until K29). Still, the guide's primary expectation ("no AI or picture key name") is wrong for the copy at 973f784.
+2. Critically: was this box ever run on a copy where those two settings existed in app.env? At TASK-024's time (5407f99), `NAKURU_PLANNER_PICTURE_CREDENTIAL` did not exist yet (SLICE-012 added it). And `NAKURU_PLANNER_AI_CREDENTIAL` — did it exist then? TASK-024's sitting recorded what K4 printed. Let me check.At TASK-024's time, `NAKURU_PLANNER_AI_CREDENTIAL` and `NAKURU_PLANNER_PICTURE_CREDENTIAL` were **not** in app.env — K4 printed "no AI or picture key name". Now, at 973f784, `NAKURU_PLANNER_PICTURE_CREDENTIAL` **must** be in app.env (the guide's own K27/K29/K32 edit it and K33 requires the sha256 to return to K3's value). And `NAKURU_PLANNER_AI_CREDENTIAL` — the guide's K22 reads `settings.PLANNER_AI_CREDENTIAL`; Django settings can have defaults without an env line.
+
+Let me verify the AI credential setting name in the codebase. I can't read kenya-poultry, but let me check the claude30 records for the env var names.Confirmed: `config/settings/base.py` has `PLANNER_PICTURE_CREDENTIAL = env("NAKURU_PLANNER_PICTURE_CREDENTIAL", "")` — the env var has a **default of ""**, so it may or may not be in app.env. But the guide's own K27/K29/K32 prove it IS in app.env (K33 requires the sha256 to return to K3's value after the append-and-delete cycle).
+
+Now the AI credential: `PLANNER_AI_CREDENTIAL = env("NAKURU_PLANNER_AI_CREDENTIAL", ...)` — let me check the pattern for the AI credential env var name.The AI credential env var name isn't clearly `NAKURU_PLANNER_AI_CREDENTIAL`. But the important point stands: the guide's own K4 command will match `NAKURU_PLANNER_PICTURE_CREDENTIAL` (via `picture`) — a name that **must** be in app.env at 973f784, as the guide's own K27/K29/K32/K33 prove.
+
+Let me verify this definitively by checking the guide's K3/K33 requirement once more, and check whether the senior-dev's local run recorded K4's output.The K4 wording is unchanged from pass 1. And the senior-dev's "guide boxes executed from the guide text: K1 to K50 boxes ... (all PASS)" — so the local run passed K4 with "no AI or picture key name". This means **in the senior-dev's local copy, `NAKURU_PLANNER_PICTURE_CREDENTIAL` was NOT in app.env**.
+
+But that contradicts the guide's own K33 requirement (app.env sha256 must equal K3's after the append-and-delete cycle). Let me think again:
+
+K27: `sed -i '/^NAKURU_PLANNER_PICTURE_CREDENTIAL=/d' app.env` → deletes the line if present.
+K29: `[ -z "$(tail -c1 app.env)" ] && echo 'NAKURU_PLANNER_PICTURE_CREDENTIAL=REHEARSAL-NOT-A-KEY' >> app.env` → appends.
+K32: `sed -i '/^NAKURU_PLANNER_PICTURE_CREDENTIAL=/d' app.env` → deletes it again.
+K33: "the line count and both codes **the same as at K3**".
+
+If the line was NOT originally in app.env, then after K27/K29/K32 the file content is byte-identical to the original → K33 holds. If the line WAS originally there, K27 removes it, K29 appends it (at the end, not the original position), K32 removes it → the file would differ from the original (the line is gone) → **K33 would FAIL**.
+
+So the guide's K27 is **destructive** if the line is present in app.env on the copy. Let me look very carefully at the deployed copy's app.env. The copy at 4aedfda — does its app.env have `NAKURU_PLANNER_PICTURE_CREDENTIAL=`? The setting was added in TASK-048 (SLICE-012), which is merged at 973f784 but **not** at 4aedfda.
+
+Let me verify: the copy runs 4aedfda. Its app.env is a **host file**, not a repo file — it was created at the copy's setup. TASK-048 changed `config/settings/base.py` to read the env var; the env var line in app.env is operator-created.
+
+Key question: does the hosted copy's app.env contain `NAKURU_PLANNER_PICTURE_CREDENTIAL=`? Let me check the I-001/I-002 records for the copy's app.env contents.**Decisive.** `evidence/I001-TASK-014/sitting.md:10` and `evidence/I002-TASK-016/sitting.md:9` record the hosted copy's app.env as **23 names, 25 lines**, and the names are enumerated: "the 21 of 2026-12-08 plus GUNICORN_CMD_ARGS and NAKURU_PLANNER_PUBLIC". So the copy's app.env contains **23 named settings** and does NOT include `NAKURU_PLANNER_PICTURE_CREDENTIAL` (which was added by TASK-048's SLICE-012, after the copy's setup).
+
+Let me confirm the copy's app.env name list to be certain.Confirmed: the hosted copy's app.env has exactly 23 named settings, and K4 (the same box) printed "no AI key name" (its predecessor). The 23 names do not include `NAKURU_PLANNER_PICTURE_CREDENTIAL` (added by TASK-048, after the copy's setup at 4aedfda era) nor `NAKURU_PLANNER_AI_CREDENTIAL`.
+
+So **K4's expectation "no AI or picture key name" is correct on the copy**, and the local run confirmed it. My earlier concern is withdrawn. And K27's `sed -i` deleting a non-existent line is a no-op, so K33's sha256 equality holds.
+
+However, this creates a **new, more serious issue**: **K29 appends `NAKURU_PLANNER_PICTURE_CREDENTIAL=REHEARSAL-NOT-A-KEY` to app.env, and K27/K32 delete it — but the line was never there.** So the file ends the same. Fine.
+
+But now the crucial question: **after the deploy to 973f784, does `config/settings/base.py` at 973f784 read `NAKURU_PLANNER_PICTURE_CREDENTIAL`?** Yes (TASK-048's change). With the env var absent, `env("NAKURU_PLANNER_PICTURE_CREDENTIAL", "")` → "". So the picture key setting holds no value → K22's "picture key setting holds a value: no" ✓ and K28/K30/K33 read correctly.
+
+Now the important thing for K29: after appending the line to app.env, does `docker compose up -d web worker` pick it up? The web service must have `env_file: app.env` or the env must be passed. If compose uses `env_file: app.env`, then `up -d` recreates the container with the new env. The guide's K29 expects "Recreated / Started". But the guide's senior-dev decision log says: "AC4: first clear uses `up -d --force-recreate web worker`, the other two the ruled `up -d web worker` | With the line already absent compose recreates nothing, so there would be no restart to read the state after; the other two recreated locally". Good, that's handled.
+
+But hold on — K29 uses `docker compose up -d web worker` (no --force-recreate). For compose to recreate the container when only the *contents* of an `env_file` changed, compose **does** detect env_file changes and recreates (compose v2 hashes the env file). Actually, docker compose v2 does recreate a service when its `env_file` content changes. The senior-dev reproduced it locally ("the other two recreated locally"). OK.
+
+Now, one more thing: the guide's K27 says "**You should see:** `0`, then web and worker `Started`." and K29 "**You should see:** `1`, then web and worker `Recreated` / `Started`." But K27 uses `--force-recreate`, so it shows "Recreated". Minor.
+
+Let me now focus on the **remaining substantive checks**: the "no stretch" claim vs F-140's clock ruling, and whether the guide's evidence for "no stretch" is what F-140 requires.
+
+Let me re-read the lead's Q4 ruling and the guide's K15 evidence.Now let me examine the K16 line against T-085's evidence and the constraint about "the front-door step, check and stretch handling".
+
+A key issue at K16: **`update.sh` stops the web and then runs `docker compose up -d web worker caddy`**. During that window the web is stopped. The front door is on the new config → no lines. But **what about the `update.sh` step "up -d db"?** TASK-014's compose change recreated the db service. Not relevant to caddy.
+
+Now, an important check: the guide's K16 expected output says "ten lines `Applying planner.00NN_... OK` from `0010` to `0019`". But **which database?** update.sh migrates the *platform* database. The guide says "ten lines Applying planner.0010... to 0019... OK" for K16, and K17 (planner database) says "the same ten ... lines".
+
+Per the T-083 Constraints: "Deploy and rollback use the existing route (pull `main`, the front-door step above, `deploy/server/update.sh`, then `migrate --database planner` as the owner)."
+
+Hmm — but do the planner migrations 0010-0019 apply to the **platform** database? Let me check. K19 expects, on the platform DB (`nakuru`), "25" tables matching `planner%` and last migration `0019_pictures`. So 0010-0019 ARE applied to the platform database by update.sh, AND K17 applies the same ten to the planner database.
+
+Wait — that can't be right for the same migration numbers on two databases with the same `django_migrations` table... Actually it can: Django records applied migrations per database. The planner migrations 0010-0019 create `planner_picture`, `planner_picturelaunch` etc. If the platform DB has 25 `planner%` tables and the planner DB has 4, the same migrations run on both but with different routers: some models go to the platform DB and some to the planner DB (per T-043's finding 1: "0008 and 0009 touch the platform database through `routers.py`").
+
+So: on the platform DB, migrations 0010-0019 apply (creating platform-side planner tables); on the planner DB, the same migrations apply (creating planner-side tables) — with the router sending each model to the right DB. Both produce ten "OK" lines. That's consistent with K16's and K17's expectations.
+
+Hmm, but one concern: does `update.sh` migrate the platform DB at all, or does it need a separate owner step? K16 says "ten lines Applying planner.00NN_... OK" during update.sh — so update.sh migrates the platform database. And K17 is the separate owner step for the planner database. That matches T-043's proven flow (K12/K14 in the TASK-024 guide) and T-083's Constraint.
+
+Let me now verify against the TASK-024 guide's proven deploy section to see the exact expectation format.The proven TASK-024 flow confirms: update.sh applies the platform DB changes (migrations), then a separate owner step migrates the planner database. The structure matches.
+
+Now a significant detail from the TASK-024 guide (line 445-453): the stop rule includes "the planner warning line above appears: **stop** (S9)". The T-083 guide's K16 keeps this ("have changes that are not yet reflected in a migration") ✓.
+
+But note the TASK-024 guide's K13 says "caddy `Running`" (not restarted), and K13's paste-back asks for "the last 5 lines". The T-083 guide's K16 asks "did `Updated.` appear; were all ten `OK` lines there; any `error` or `Traceback` (yes or no, do not paste such a line)". That's fine and arguably safer (no pasting of lines).
+
+Now let me check the **K13/K16 split** more carefully. The T-083 guide splits the proven single line into K13 (git pull) + K16 (update.sh with SKIP_PULL=1). This is needed to insert K14/K15 between. Sound.
+
+**However, there is a real problem with K13.** The K13 command is:
+
+```
+cd /root/nakuru-poultry-platform && GIT_SSH_COMMAND="ssh -i /root/.ssh/github_deploy -o StrictHostKeyChecking=accept-new" git pull --ff-only git@github.com:solaeg-art/kenya-poultry.git main && git rev-parse HEAD
+```
+
+This is a **second `git pull`** in the sitting, but K13's "You should see" says "Updating 4aedfda..973f784", "Fast-forward", "a list of file names". A `git pull --ff-only` output typically shows:
+```
+From github.com:solaeg-art/kenya-poultry
+ * branch            main       -> FETCH_HEAD
+Updating 4aedfda..973f784
+Fast-forward
+ deploy/server/Caddyfile | 3 +++
+ ...
+```
+✓ consistent.
+
+Now — **a genuinely important issue**: K13 pulls `main` from GitHub. The guide's L1 (drift check) verified main is 973f784. But `git pull` fetches from the **remote**, and the local repo's remote-tracking ref could differ. If main moved between L1 and K13, the pull would bring something else. K13's expected last line is `973f7843eff...` and the guide says "**Stop at:** `Permission denied (publickey)`, `Not possible to fast-forward`, or any other last line." ✓ Good — K13 verifies the fetched head.
+
+But note: **K13 stops at "Not possible to fast-forward"**. The copy is at 4aedfda and main is 973f784; is 4aedfda an ancestor of 973f784? The packet says "the copy still runs 4aedfda" and the deploy reaches the final head from 4aedfda via TASK-055's merge. TASK-055's branch was from 139123d, and the copy is at 4aedfda. **Is 4aedfda an ancestor of 139123d?** The packet's TASK-032 AC1 says "the copy still runs 4aedfda" and the deploy reaches the final head — so the packet assumes a fast-forward is possible. T-043's proven deploy fast-forwarded `8c5f960..1756d3c` and `1756d3c..5407f99`. And T-044-colours/sitting.md:8 records "commit 4aedfda..." on the copy, and the TASK-024 sitting deployed to 5407f99. So 4aedfda is on the main line. Let me verify 4aedfda is an ancestor of 139123d.
+
+Let me check the packet for 4aedfda.Confirmed: 4aedfda is on main's line (the copy was moved from 5407f99 to 4aedfda by a fast-forward PR). The packet says "Sitting B deploys this packet's final head, reached from 139123d only through TASK-055's merge". So the fast-forward 4aedfda → 973f784 is valid.
+
+**Now, the rollback.** The guide's rollback box (line 990):
+```
+cd /root/nakuru-poultry-platform && git reset --keep 4aedfda162c7060d8fceaf153cb6adaf61380595 && docker compose --project-directory deploy/server up -d --force-recreate --no-deps caddy
+```
+
+This is the "put the old front door back" box, scoped to "**If the front door does not start or the form does not answer at K14 or K15**". Note it does `git reset --keep 4aedfda` — which moves the working tree back to the old commit — and recreates caddy. The old Caddyfile has no `log default` block, so the old front-door logging comes back. The guide says so at line 1004-1006 ("It needs the same front door restart as K14, and it **brings back the old front door logging**").
+
+But: this rollback is only correct **if** the working tree at that point is at 973f784 and the caddy container mounts the file from the working tree. After `git reset --keep 4aedfda`, the Caddyfile on disk is the old one → the recreated caddy reads the old one. ✓
+
+However, **the "After K16" rollback path is different**: the guide says "the safest step is to switch the planner off" and "Going back to the old version (4aedfda) is the lead's and your decision, not a step here." But the packet's TASK-032 Rollback says: "switch the planner off at once (komy, guided); or redeploy 4aedfda, whose code ignores the added columns and tables" (packet line 601), and T-083's Constraint line 97: "Rollback: switch the planner off (`NAKURU_PLANNER_PUBLIC`), or redeploy 4aedfda, whose code ignores the added columns and tables; **a redeploy of 4aedfda needs the same caddy recreation and brings back the old front-door logging, which the guide says**."
+
+The guide does say that (line 1004-1006) ✓. But the guide's "After K16" section says going back to 4aedfda "is the lead's and your decision, **not a step here**" — i.e. it gives no command for it. That's consistent with the T-043 precedent (rollback is the lead's decision), and the guide does name the requirement. Acceptable.
+
+**But there is a real problem with the "After K16" rollback box:**
+
+```
+cd /root/nakuru-poultry-platform/deploy/server && sed -i '/^NAKURU_PLANNER_PUBLIC=/d' app.env && grep -c '^NAKURU_PLANNER_PUBLIC=' app.env; docker compose up -d --wait --force-recreate web worker
+```
+
+Two issues:
+1. **`sed -i '/^NAKURU_PLANNER_PUBLIC=/d'` DELETES the `NAKURU_PLANNER_PUBLIC=on` line from app.env.** The copy's app.env has `NAKURU_PLANNER_PUBLIC` (I001-TASK-014/sitting.md:10: "app.env 23 names ... incl. GUNICORN_CMD_ARGS and NAKURU_PLANNER_PUBLIC"). After the delete, the setting is gone → `public_on()` returns False → the planner is off. That works, BUT:
+2. **This is destructive and unrecoverable by the guide.** The guide's K49 "Settings unchanged" check requires app.env's sha256 to equal K3's. If the rollback path is taken, app.env is permanently changed (one line removed) and the planner is left off — but the guide's own end state requires "The planner is left on, checked by opening the form" (AC7) and K51 says "**Do not switch the planner off.**"
+
+However, the rollback is a **stop path**: after it, the sitting is over and the lead takes over. The guide says "only if the lead says so". So the destructive edit is acceptable in the abort path — but it should say so, and the guide does not. The TASK-024 guide had the same box (line 1295) with `sed -i '/^NAKURU_PLANNER_PUBLIC=on$/d'` (note: `=on$` — matching only the `=on` form). The T-083 guide dropped the `=on$` anchor, so it now deletes the line **whatever its value** (e.g. `NAKURU_PLANNER_PUBLIC=off` would also be deleted, restoring the default which may be *on*).
+
+Let me check: what is the default for `NAKURU_PLANNER_PUBLIC`? If the default is "on", then deleting a line that said `=off` would turn the planner ON — the opposite of the intended rollback. Let me check.
+
+Also — much more important: **is the rollback's `sed -i` on `app.env` at all the right way?** Let me look at the T-043/TASK-024 guide's proven rollback wording and compare.
+
+Let me check the TASK-016 guide's rollback (line 1295) and what it said.Confirmed: the **proven** rollback (TASK-016 guide:1295 and TASK-024 guide:1392) uses the anchored pattern `'/^NAKURU_PLANNER_PUBLIC=on$/d'`. The T-083 guide (line 998) dropped the `=on$` anchor: `'/^NAKURU_PLANNER_PUBLIC=/d'`.
+
+Is that a real defect? The copy's app.env has `NAKURU_PLANNER_PUBLIC=on` (it's on). Both patterns delete that line. The difference only matters if the value were something else. But the **anchor also protects against deleting a line with a different value** — e.g. `NAKURU_PLANNER_PUBLIC=off` would be deleted by the unanchored pattern and left by the anchored one. On this copy the value is `on`, so in practice they agree.
+
+However, there IS a meaningful difference: the anchored pattern only matches exactly `NAKURU_PLANNER_PUBLIC=on`. If the line were `NAKURU_PLANNER_PUBLIC=on # comment`, neither matches. Not relevant.
+
+The more significant issue with the T-083 rollback box is different: **the unanchored pattern could delete a line whose value is `off`**, which would turn the planner ON (the default). Let me verify the default of `NAKURU_PLANNER_PUBLIC`. Let me check the code records.
+
+Actually — more decisive: the guide's rollback box is scoped to "**After K16**", where the deploy has already happened. At that point the copy's app.env still has `NAKURU_PLANNER_PUBLIC=on`. So the practical behaviour is identical. I'll record this as **low** (a deviation from the proven rollback pattern with no expected behavioural difference on this copy, but it removes the anchor's guard).
+
+Now, a more serious question on the rollback: **`docker compose up -d --wait --force-recreate web worker`** — the `--wait` flag waits for health checks. The guide expects "web and worker `Started`/`Healthy` lines". Hmm, `docker compose up --wait` requires a healthcheck; if web has none, `--wait` waits for "running" state. Fine.
+
+Now let me check the **rollback for the front door** more carefully — the guide says at line 986-993:
+
+"- **If the front door does not start or the form does not answer at K14 or K15:** tell the lead. Only if the lead says so, put the old front door back:
+```
+cd /root/nakuru-poultry-platform && git reset --keep 4aedfda162c7060d8fceaf153cb6adaf61380595 && docker compose --project-directory deploy/server up -d --force-recreate --no-deps caddy
+```
+**You should see:** the front door `Started`. The copy is then as before K13."
+
+Issue: **`git reset --keep 4aedfda` at that point.** At K14, the repository IS at 973f784 (K13 pulled it). `git reset --keep 4aedfda` moves HEAD and the working tree back to 4aedfda. The old Caddyfile has no `log default` block → the recreated caddy reads the old file → the old front door. ✓ And "The copy is then as before K13" ✓ (the repo is back at 4aedfda, the app image is still the old one since update.sh hasn't run).
+
+But: `git reset --keep` fails if there are local modifications that would be overwritten. There are none (K1 proved a clean tree; K13's pull was clean). ✓
+
+Hmm — but there's a subtlety: `git reset --keep` requires that the changes between 4aedfda and 973f784 don't conflict with uncommitted changes. Fine.
+
+However, one thing: the guide says the copy is then "as before K13", but the **caddy container has been recreated** — its start time is new, and the old front-door logging is back. The guide's K15 expectation "the same front door start time as at K15" would no longer hold if the sitting resumed — but the sitting is stopped at that point. Fine.
+
+Now let me check the critical question the user raised: **"rollback to 4aedfda restores the old front door and the guide says so"**. ✓ The guide says so at 1004-1006. And the "put the old front door back" box at 990 does `git reset --keep 4aedfda` + recreate caddy. ✓
+
+But note: the guide's rollback box for the front door is scoped to K14/K15 only. If the failure happens **later** (say K17's planner migrate fails), the guide's "After K16" path only offers "switch the planner off" and says going back to 4aedfda "is the lead's and your decision, not a step here". So there's no step-by-step for a full rollback to 4aedfda after K16 — the guide says it "needs the same front door restart as K14" but gives no command. T-083's Constraint line 97 says "a redeploy of 4aedfda needs the same caddy recreation and brings back the old front-door logging, which the guide says". The guide says it in prose but gives no box. Hmm — is that acceptable? The packet's TASK-032 Rollback says "switch the planner off at once (komy, guided); or redeploy 4aedfda, whose code ignores the added columns and tables".
+
+I think this is a **low/medium** gap: the guide names the requirement but provides no executable box for the "redeploy 4aedfda" rollback after K16, and komy is non-technical on a tablet. But the guide explicitly routes it to the lead ("is the lead's and your decision, not a step here"), and the TASK-043 precedent did the same (the rollback was the lead's call). Also the guide's front-door rollback box (git reset --keep + caddy recreate) is exactly the same command the post-K16 rollback would need. So the material is in the guide. I'll record it as low/info.
+
+Now let me check the biggest remaining item: **the 40 tracebacks and K44's handling — accepted outcome or S9 defect?**
+
+Key evidence:
+- The packet's TASK-032 route: deploy `update.sh`, then `migrate --database planner` as the owner. So the window between the new code running and the planner DB having `planner_picture` is **by the packet's own design**.
+- The senior-dev reproduced it locally: 40 traceback lines, 8 errors, all in one minute between update.sh and the planner migrate, 0 after.
+- K44 splits the count: "since the plan database was updated" must be 0; the whole-sitting count may be ~40 and the guide explains why.
+- The guide's wording: "The whole-sitting number **may be above 0** (it can be 40 or so): between K16 and K17 the new program looks for tables that K17 has not yet made."
+
+Is this an S9 defect? Let me check what S9 is in the packet.
+
+Let me grep the packet for S9.**S9 is "the approved design does not say something a criterion needs, and no delegated choice covers it."** The 40 tracebacks are fully covered by the packet's own deploy route and the guide's K44 handles them with an explanation. This is **not** an S9.
+
+Let me now verify the 40-traceback claim's safety under the data rules. The traceback is the worker's picture-loop failing because `planner_picture` doesn't exist. Does the traceback contain any farmer data? No — it's a schema error. And does it write to the **database log**? The 8 errors are ERROR-level → suppressed by `log_min_messages=log`. Confirmed safe.
+
+But one thing needs checking: **the traceback could contain a plan link**. Let me think: the worker's picture loop queries `planner_picture` — the traceback would be `django.db.utils.ProgrammingError: relation "planner_picture" does not exist`. No URL, no token. ✓
+
+Now, a real question about K44: the guide says "You should see: `since the plan database was updated: 0`". The count uses `--since @UPDATED` where UPDATED is K17's epoch (`date +%s` printed after the migrate). But the migrate itself takes time — the tracebacks occur between K16 and K17, so they're before UPDATED. ✓ And "the whole sitting" count uses @START = K9's epoch. ✓
+
+**However**: there's an ordering problem. The guide says at Part 2: "Do K13 to K20 in one go. **Do not pause between K13 and K17.**" ✓ — that covers K16→K17 without a pause, minimising the window. Good. But the 2-minute `sleep 130` in K23 is after K17. ✓
+
+Now, another important check: the guide's K17 prints `date +%s` AFTER the migrate. ✓
+
+Now let me check the **`bad`/database-log interaction once more** — I established `log_min_messages=log` suppresses ERROR. Let me double-check by looking at T-030's evidence, which says "0 ERROR/WARNING/STATEMENT/DETAIL/HINT/QUERY/CONTEXT lines" at the final head. ✓ Confirmed.
+
+Now let me examine the remaining items the user asked about: the AC-by-AC provability, the reader-friendliness, and the "one action per box" rule. Let me re-read the guide's Part 4 (readings) and Part 6 (rehearsal) closely for multi-action boxes.Now a critical issue with **K29**: the command appends the placeholder to `app.env`. But is `app.env` actually the file the web/worker containers read?
+
+- The compose file must reference `app.env` via `env_file:`. The web service's `env_file: app.env` is standard for this project (T-030 mentions "the web command stays byte-identical").
+- K29's expected output: "`1`, then web and worker `Recreated` / `Started`". The senior-dev says "the other two recreated locally".
+
+But here's a problem: **`[ -z "$(tail -c1 app.env)" ]`** — this checks that the file ends with a newline. If app.env's last line has no trailing newline, the append would concatenate `NAKURU_PLANNER_PUBLIC=onNAKURU_PLANNER_PICTURE_CREDENTIAL=REHEARSAL-NOT-A-KEY` onto the existing line — corrupting the file! The guard is `[ -z ... ] && echo ... >> app.env` — so if the file does NOT end with a newline, the `&&` chain short-circuits and **nothing is appended**, then `grep -c` prints `0` and the guide says "**If `0` or `2`:** stop."
+
+So the guard converts a corruption into a safe stop. ✓ Good design.
+
+But: the copy's app.env has 25 lines / 23 names + 1 comment + 1 blank line. The last line is a **blank line** (per I001-TASK-014: "app.env 25 lines (23 entries, one comment line and one blank line)"). If the file ends with "...\n\n" then `tail -c1` returns "\n" → `[ -z "\n" ]` is FALSE (a newline is not the empty string) → the append is SKIPPED → grep prints 0 → **the guide says stop**!
+
+Wait, careful: `$(tail -c1 app.env)` — command substitution strips trailing newlines. So `$(tail -c1 app.env)` where the last byte is "\n" yields the empty string. So `[ -z "" ]` is TRUE → the append proceeds. ✓
+
+And if the file's last byte is "n" (no trailing newline), `$(tail -c1)` = "n" → `[ -z "n" ]` is FALSE → the append is skipped → grep prints 0 → stop. ✓ Safe.
+
+So K29 is correct: with the file ending in a blank line, the append produces `...\n\nNAKURU_PLANNER_PICTURE_CREDENTIAL=REHEARSAL-NOT-A-KEY\n`. Then K32's `sed -i '/^NAKURU_PLANNER_PICTURE_CREDENTIAL=/d'` removes that line → the file becomes "...\n\n" again? No — sed rewrites the file; removing the last line leaves "...\n\n" (the blank line before it, and the appended line's own newline is consumed). Hmm, let's be careful.
+
+Original app.env (25 lines): line 23 = `NAKURU_PLANNER_PUBLIC=on`? Actually 23 names + 1 comment + 1 blank = 25 lines. Let's say lines 1..23 are names (or 22 names + blank), line 24 = comment, line 25 = blank.
+
+Hmm, I001-TASK-014 says "app.env 23 names, each count 1: the 21 names recorded on 2026-12-08 plus GUNICORN_CMD_ARGS and NAKURU_PLANNER_PUBLIC", and "app.env 25 lines (23 entries, one comment line and one blank line)". So the file is: 23 entry lines + 1 comment line + 1 blank line = 25 lines.
+
+After K29's append: 26 lines, the last being `NAKURU_PLANNER_PICTURE_CREDENTIAL=REHEARSAL-NOT-A-KEY`.
+After K32's `sed -i '/^NAKURU_PLANNER_PICTURE_CREDENTIAL=/d'`: the line is removed → 25 lines again.
+
+But is the result **byte-identical** to the original? sed removes the line and its newline. The original ended with "...\n\n" (blank line 25 = "\n"). After append: "...\n\nNAKURU...=REHEARSAL-NOT-A-KEY\n". After sed: "...\n\n" — wait, sed reads the file as lines: [..., "", "NAKURU...=REHEARSAL-NOT-A-KEY\n"]. Hmm, if the original ends with "\n\n", the lines are: ..., "NAKURU_PLANNER_PUBLIC=on\n", "\n". Appending "NAKURU...=REHEARSAL-NOT-A-KEY\n" gives lines: ..., "\n", "NAKURU...=REHEARSAL-NOT-A-KEY\n". sed deletes the last line → output: ..., "\n". So the file content is identical to the original. ✓
+
+**BUT** — K33 requires the sha256 to equal K3's, and K3's count is "about 25" lines. After K27 (which deletes a non-existent line → no change) and K29/K32, the file returns to 25 lines and the same sha256. ✓ Consistent.
+
+Hmm, but there's an ordering subtlety: is the comment line before or after the blank line? Doesn't matter for the byte-identity conclusion, since sed only removes the appended line.
+
+Wait, actually there IS one thing: `sed -i` on Linux with GNU sed rewrites the file and preserves the rest byte-for-byte. ✓ And it creates a temp file; permissions are preserved by GNU sed (it preserves mode/ownership). ✓
+
+OK, K29/K32/K33 are sound.
+
+**Now the more important AC4 question**: T-084 AC4 requires "komy, on the tablet only, clears the picture key setting, sets it to a made-up placeholder that is not a key, and clears it again, with the processes restarted as the runbook says; **the gate stays *stand-in* throughout**, no outbound picture request is made, and **at the end the setting holds no value**".
+
+K30 checks the gate stays stand-in while the placeholder is set ✓, B16 makes a Confirm with the placeholder set ✓ (and "**If any other picture appears:** stop"), K32/K33 clear it ✓.
+
+Now — **a genuine issue**: AC4 requires "the processes restarted as the runbook says". T-084's Constraint line 83 says "the edit touches that one line only, never prints `app.env`, leaves no extra copy of it on the server, and proves the rest unchanged (names list and file fingerprint equal to the sitting's start after the last clear)". K33 does the names list (K2) + fingerprints (K3) ✓.
+
+Hmm — K33 says "Paste the **same box as K22**, then the **same box as K3**." But the Constraint requires the **names list** (K2) too. K2 is the names list; K3 is the fingerprints. K33 only re-runs K3 (fingerprints), not K2 (names). But the fingerprint equality implies the names are unchanged (same file → same names). So it's sufficient. ✓ (And the T-084 record's line 47 says "K33 app.env line count and both sha256 equal to K3" ✓.)
+
+Hmm, wait: K3 fingerprints `.env` AND `app.env`. K49 (the final check) runs K2 + K3. So the names list IS checked at the very end. ✓
+
+Now — **the placeholder value and the search.** The search program has `TERMS["key-placeholder"] = "REHEARSAL-NOT-A-KEY"`. So if the placeholder ever reached a log, the search would find it. ✓ Good. But note: the placeholder is in `app.env` on the server — and the search's "files written inside" check reads files inside containers, not app.env on the host. And `report("host /var/log (all files)")` covers /var/log. app.env is at /root/nakuru-poultry-platform/deploy/server/app.env — not in /var/log. So the placeholder in app.env is not searched. Fine (it's a made-up value, and it's removed at the end).
+
+Now, one more AC4 check: "no outbound picture request is made" — the guide's Part 6 doesn't include a check that no outbound request happened. The **search** at K42 covers `api.openai.com` (the `picture-company-host` term) over the whole sitting ✓, and T-084's record line 15 has "K42 search: `picture-company-host` found yes/no". ✓
+
+Now let me check the AC1/AC2 evidence for T-084: "A visitor-style made-up plan confirmed on the copy makes no request to the picture company, as the copy's outbound record or picture stand-in shows; komy reads by name that the picture key setting holds no value and the picture stand-in is on; komy's page shows the gate as *stand-in*".
+
+- "makes no request to the picture company": K22/K25's `picture sender: standin`, `picture gate: stand-in`, plus K42's `picture-company-host` = 0 matches ✓.
+- "komy reads by name that the picture key setting holds no value and the picture stand-in is on": K25 ✓.
+- "komy's page shows the gate as *stand-in*": B12 ✓.
+
+Now let me check the **B5 / B12 expected lines** and the guide's Part 3/Part 5 text for accuracy. And let me verify the B18 "Asked for up by 16" arithmetic once more against the lead program.
+
+Actually — let me now check something important I noticed: **the lead program's `run()` makes 3 refused submits.** The guide's B18 says "Refused as not fitting up by **3** (the lead's)". But the lead program posts with `VALID` answers where length=M1 ("10.739162" replaced by M1="k5w5jubcttgp2b8x0r6e"). A non-numeric length → the form refuses (the planner makes no plan). ✓ REFUSED text checked. ✓
+
+But — the guide's rule 5 says "Made-up data only. Type only what the fixtures table says." and the markers table says "they are typed by nobody unless the lead box fails". The lead's program types them. ✓ And the fallback lists only 4 of the markers (M5, M6, unknown-picture, M11) — but not M1-M4 (form values), M7-M10, M14 (POST presses). The fallback says "The lead's forms, Confirm, delete and 'Show pictures' presses then cannot be done; the lead records them as not done (S8)." ✓ consistent.
+
+Hmm, but M7 (`/planner/en/o4gzn78p2z7l8sp7iyox/`) — "a page that does not exist" — is a GET and could be typed in the browser, but it's not in the fallback list. That's an omission, but a minor one: the fallback says "You can still type these into the browser's address bar" and lists 4; M7's absence means one fewer marker is exercised. Since the lead's program covers it when it runs, and the fallback is a degraded mode, this is low/info.
+
+Now let me look at a **serious potential issue in the fallback**: the fallback URLs are typed into the browser's address bar. The **plan-link** ones (`/planner/en/p/vaheaqat6l4diexmpbts/`) are made-up markers, not real links, so no privacy issue. ✓ But the guide's rule 3 says "Never show or paste ... the copy's web address" — yet the fallback tells komy to type `COPY-ADDRESS/...` into the browser's address bar, which shows the address bar. That's a screenshot-rule tension: rule 4 says crop and "leave out the browser's address bar". If komy types COPY-ADDRESS into the address bar and screenshots, they'd need to crop the address bar. The fallback doesn't say to screenshot at all — it says the pages "must show" certain things, and "Paste back" is not even specified for the fallback! The fallback section has no "Paste back" line. Hmm, it says the lead "records them as not done (S8)". So no paste-back is needed. ✓ OK.
+
+Now let me check the guide's **"Rules for the whole sitting"** item 3 vs the boxes. Item 3: "**Never show or paste** a password, a key, a sign-in code, the console's login address, the copy's web address, a **private link** (the last line of a plan page) or a picture's address."
+
+But the guide's own K35 box **puts the picture address and the plan link into the console command line** (as `curl` URLs with markers M12/M13). Those are made-up markers, not real links, and the guide says "Nothing prints the copy's address" — true, because `SA` is a shell variable. But the **command line itself** is visible in the console. K35's "Paste back: all of it" — the paste-back would include the *output*, not the command. But the command contains the copy's address? No: `SA=$(grep '^SITE_ADDRESS=' .env | cut -d= -f2)` — the command line shows the variable, not the value. But the output of `docker compose stop web` etc. doesn't show it either. ✓
+
+Hmm — **but `curl -s -o /dev/null -w 'plan link %{http_code}\n'` — the URL with `$SA` expanded appears in the shell's process list and in `ps` output.** Not printed. ✓
+
+But here's a genuine issue: **K35's paste-back.** The guide says "**Paste back:** all of it." The output includes `stopped from <epoch> to <epoch>` and the counts. No address. ✓
+
+And the "console's paste problem" rule 7 and the "never show the console's login address" rule 3 + rule 4 (clear the screen first, crop below the last-login line) — K35's output has no login line. ✓
+
+Now, an important one: **the `curl` to `https://$SA/...` in K35 — the guide's rule 3 says never show the copy's web address.** The DigitalOcean console shows the typed command including `https://$SA/planner/en/p/wuojv7u7o32chg8ebs46/` — with `$SA` unexpanded in the terminal echo. ✓ Good.
+
+But **K15** also has `curl ... "https://$SA/planner/en/"` — same. ✓
+
+And **B1/B2/B3** use `COPY-ADDRESS/komy/planner/` — the guide tells komy to use "your own saved address where this guide says `COPY-ADDRESS`". So the address is substituted by komy. When komy pastes back the page text, no address appears. ✓
+
+Now let me check one more: **B2 tells komy to tap the private link at the bottom and keep the tab, and "Do not screenshot it."** ✓ And B6 similar. ✓ And B9/B11/B14/B15 "Do not send the PDF." ✓ because "its last page holds the private link". ✓
+
+Excellent — the privacy design is sound.
+
+Now let me check a **remaining significant issue**: the guide's **K35** and the **AC3 window**. T-084 AC2 says "the inventory of where the copy logs is recorded as SPIKE-005's repeat with picture addresses and the stopped-web requests (VER-201 inspection part)". The search prints the inventory ✓ and the record has the field ✓.
+
+Let me now check the **`caddy version`** recording. K20 reads `docker compose exec -T caddy caddy version` ✓ and the T-084 record line 23 has "caddy version on the copy (K20)" ✓. But **T-083's sitting record does not have a caddy-version field** — it's in the T-084 record. The packet says TASK-054 AC2 records it ✓. Fine.
+
+Hmm — but note K20's expected output says "a front door version line starting `v2.`". The Caddy version output is like `v2.11.9 h1:...`. ✓ The T-084 record captures it ✓.
+
+Now let me check the **T-084 guide's AC table** for accuracy against the renumbered boxes.
+
+The T-084 guide says:
+- AC1 → K25, B12, B13; no company host in K42 ✓
+- AC2 → L3, K35 to K45; Caddy version at K20 ✓
+- AC3 → B13, B14, B15 ✓
+- AC4 → Part 6: K26 to K34, B16 ✓
+- AC5 → K48, K50, B18, B19, K47 ✓
+
+Let me verify: AC5 needs "the planner is on (checked by opening the form)" → B19/K47 ✓; "komy's planner page shows the sitting's picture counts and the picture pot, with no plan listed" → B18 ✓; "the sitting record names the deployed head, image ids and the end time" → K48 (head + image ids) and K50 (end time) ✓.
+
+Now T-083's guide table for T-083's own ACs — there isn't one (T-083 has no pointer file). Let me check whether T-083 needs one. T-083's Files in scope doesn't list a `evidence/I002-TASK-032/guide.md` pointer for T-083 — it IS the guide. ✓
+
+Let me now verify the guide's own internal cross-references are all correct (no stale box numbers). Let me check every "K##" reference for a box that exists and points to the right thing.
+
+I've already listed the boxes. Let me spot-check the renumbering references:
+- line 50: "deploy boxes (K13, K14, K16) and the append box (K29)" ✓ (K13 fetch, K14 caddy recreate, K16 deploy, K29 append) ✓
+- line 87: "Pretend picture key ... | K29" ✓
+- line 130: "the front door is restarted with the new settings **before** the website is ever stopped (K14)" ✓
+- line 183: "They must be the same at K49." ✓ (K49 = Settings unchanged)
+- line 250: "you need it at K42 and K44" ✓
+- line 307: "the lead repeats L1 and K1" ✓
+- line 313: "Do K13 to K20 in one go. Do not pause between K13 and K17." ✓
+- line 387: "you need it at K44" ✓ (K17 → K44) ✓
+- line 414: "different from K8" ✓ (K8 = image ids before) ✓
+- line 415: "the same front door start time as at K15" ✓
+- line 725: "stop, then do K32 only" ✓ (K32 = clear the setting again) ✓
+- line 776: "same box as K23" ✓ (K23 = picture loop) ✓
+- line 790-799: B17 delete ✓
+- line 850: "Replace `START` with your number from K9" ✓
+- line 883: "START ... from K9 and `UPDATED` ... from K17" ✓
+- line 908: "same box as K10" ✓
+- line 910: "the K10 number plus 6" ✓
+- line 954: "the image ids of K20" ✓
+- line 958: "same box as K2, then the same box as K3" ✓
+- line 1007: "always finish with K32" ✓
+- line 1029: "K46 is unchanged (plus 6)" ✓
+
+All cross-references check out.
+
+Now — **the T-083 guide has no "Part 5" for the pointer**: T-084's guide points to the shared guide. ✓
+
+Now, let me look for the biggest remaining risk: **does the guide tell komy what to paste back for K15's six lines including a `docker inspect` line with a timestamp?** "Paste back: all six lines." The `docker inspect` line is `/nakuru-test-web-1 running=true since 2026-12-...Z`. No address. ✓
+
+Let me now examine the **B3 exchange rate** step and the "above 150" note, and check the K24 picture money settings box.
+
+Actually, let me now spend the remaining effort on the most important remaining checks:
+1. Is AC1's "the copy still runs 4aedfda" + "backup proved readable" provable? ✓ (K1, K11, K12)
+2. AC2's "no outbound connection to any AI service" — the guide's evidence is the gate/stand-in + the search's `ai-company-host` term. But wait — does the search actually include the AI company host for the *text* client? `TERMS["ai-company-host"] = "api.anthropic.com"`. ✓ And the "text client is not live" per the T-083 Decisions log. ✓
+
+3. **AC1's "a made-up step 1 plan recorded before the deploy is confirmed (as a late confirmation) and shows step 2"** — B2 makes the plan on 4aedfda (before the deploy), B4 confirms it after the deploy and shows step 2 ✓. And B5 shows "Late confirmations this month: 1 passed, 0 turned away." ✓
+
+Hmm — but **is B4's late confirmation actually "late"?** The plan was made before the deploy; the confirm is after. The late-confirmation logic (per TASK-049) applies when the Claude hold has been released (after 7 days) OR the confirm arrives after the release time. A plan made minutes before the deploy and confirmed minutes after is NOT a late confirmation in the TASK-049 sense — it's an ordinary confirm!
+
+Let me think. TASK-049: "a late confirmer is judged once" — the late check applies when the release time has passed. The plan's Claude release time is ~7 days after the set-aside. So a confirm a few minutes later is an **ordinary** confirm, not a late one.
+
+But the guide's B2 says the plan is made on **4aedfda** (the old code). At 4aedfda, does the planner even take a Claude set-aside? 4aedfda is before SLICE-010/011/017. Hmm.
+
+Hold on. The plan is made at 4aedfda — the OLD code. At 4aedfda the planner has step 1 and no step 2 (the guide says "The hosted test copy runs 4aedfda with step 1 only"). So the plan is a **draft** ("Your preliminary plan (draft)") with no Confirm button... but the guide's B2 says "**You should see:** 'Your preliminary plan (draft)'; ...; a **Confirm** button." and "**Do not press Confirm.**"
+
+Hmm! At 4aedfda, does the plan page have a Confirm button? TASK-032's Goal says the copy "runs 4aedfda with step 1 only". If step 2 doesn't exist at 4aedfda, there'd be no Confirm button and no "late confirmation" possible.
+
+Wait. Let me reconsider. The packet's TASK-032 AC1 says "a made-up step 1 plan recorded **before the deploy** is confirmed (as a late confirmation) and shows step 2". So the packet itself requires this: a plan made before the deploy is confirmed after the deploy and treated as a late confirmation. For that to work, 4aedfda must already support the confirm flow (making a plan + Confirm → step 1 → the plan holds a set-aside and a release time), and after the deploy the new code judges the confirm as late (because the release time was recorded by the old code and... hmm).
+
+Let me look at this more carefully. TASK-049 (SLICE-011) is "komy's picture month stays within KES 10,000..." and mentions the Claude pot and release. And TASK-048/049/050/051 are SLICE-012. The **Claude** set-aside with a 7-day release — which task added that? Let me check the packet for "Claude pot" / "release".
+
+Let me grep.Line 592 is decisive for the late-confirmation question:
+
+> "Blast-radius: the hosted test copy's web and worker processes and both databases (additive migrations only, planner 0010 to 0015 and this packet's own, and the platform database's money tables; **visitors' plans are kept and become confirmable as late confirmations**)."
+
+And line 601: "Rollback: switch the planner off at once (komy, guided); or redeploy 4aedfda, whose code ignores the added columns and tables."
+
+So the packet itself anticipates that **plans made before the deploy become late confirmations after the deploy**. This is because at 4aedfda, a plan is made and the **Claude set-aside is released** (the old code had no 7-day release, so the hold was released immediately), while the new code (TASK-049) treats a confirm after the release time as a **late confirmation**, judged once.
+
+So the guide's B2→B4 sequence (make at 4aedfda, confirm after the deploy) is exactly the packet's design, and the "late confirmation" expectation is right. ✓ And B5's "Late confirmations this month: 1 passed, 0 turned away." is the evidence.
+
+Now, one important check: **does the old code at 4aedfda even have a Confirm button and a release time?** The guide's B2 expects "a **Confirm** button" at 4aedfda. Per the packet, 4aedfda has "step 1 only" (T-083 Goal: "The hosted test copy runs 4aedfda with step 1 only"). Hmm — "step 1 only" means the copy shows step 1 (the form) and the draft plan, but NOT step 2 (the full plan with drawings). It doesn't mean there's no Confirm.
+
+Actually, looking at the guide's B2: "Your preliminary plan (draft)" — that's the step-1 result. At 4aedfda, is there a "Confirm" button? In TASK-024's sitting (at 5407f99, which is before 4aedfda but after the earlier SLICE work), the guide's boxes reference "Confirm". Let me check the TASK-024 guide for what the draft page shows.
+
+Actually, more decisive: the TASK-024 guide had an "old plan made before the deploy" and a "late confirmation" step. Let me look.TASK-024 had no late-confirmation step. So the guide's B2/B4 late-confirmation sequence is **new** in T-083. This is where the guide's expected lines must be carefully judged, and I cannot verify them from records.
+
+Let me check whether the copy at 4aedfda has a Confirm button by looking at the T-044-colours guide/sitting (the last sitting on the copy at 4aedfda).This is an important discovery. **The T-044 guide (the last sitting on the copy at 4aedfda) contains the copy's real address in cleartext**: `https://139-59-189-18.sslip.io/planner/en/`. The T-083 guide correctly avoids that (it uses `COPY-ADDRESS` and says "not written here"). Good — the constraint is honoured.
+
+Now, about the Confirm button at 4aedfda: the T-044 guide's C5 says "Make one plan if you like (any made-up farm)". No mention of Confirm. Let me check the packet's description of what 4aedfda's copy shows. T-083's Goal says "The hosted test copy runs 4aedfda with step 1 only."
+
+Let me look at the packet's TASK-032 Problem/Outcome and what "step 1 only" means, and check the packet's reference to "visitors' plans are kept and become confirmable as late confirmations" more carefully — line 592 already told us this. Let me read the full TASK-032 packet section.Line 586 is decisive on the late-confirmation mechanism:
+
+> "**step 1 plans made before the deploy can be confirmed**"
+
+and line 592: "visitors' plans are kept and **become confirmable as late confirmations**".
+
+So the packet requires exactly the guide's B2→B4 sequence, and the guide's expected lines for B2 (a "Confirm" button at 4aedfda) and B4 ("Your full plan (draft)" after confirming) are consistent with the packet's Outcome. ✓
+
+Now let me verify a remaining concern about **B2's expected setup-cost figures** ("KES 153,200 / 147,300 / 141,400"). These are for F1 (15×10, 400000, 100 layers) and are claimed to be reproduced. The senior-dev says the fixtures were reproduced on a local copy at 973f784. But **B2 is run at 4aedfda**, not at 973f784. The T-083 Constraint line 100 says: "the guide's fixtures ... are each reproduced by the implementer on a throwaway local copy at 973f784 with stand-ins (and **the pre-deploy plan on 4aedfda**)". ✓ So the pre-deploy plan was reproduced on 4aedfda. Good — the guide's B2 figures are covered.
+
+And the same figures reappear at B6 (F1 at 973f784) and B4 (the same plan confirmed). ✓ Consistent.
+
+Now let me check the remaining items: **S11, S7, backup readable, both databases migrated, the picture-money settings check, break points A-E, delete and end state.** Let me verify the break points cover the right states.
+
+Break A: after K12 (backup proved readable), copy still on 4aedfda ✓. T-083's AC1 "Before the deploy: ... a backup is taken and proved readable" ✓.
+Break B: after B5 (rate set, no-outbound checks done, late confirmation shown) ✓ — "the copy runs the new version, the planner is on and works".
+Break C: after B11 (all TASK-032 readings done) ✓.
+Break D: after B15 (all TASK-054 readings done, before Part 6) ✓.
+Break E: after K34 (picture key setting empty) ✓.
+
+The AC7 "at the end" is Part 9 (after the log search) ✓, matching T-083's Constraint line 90 "(7) delete, log search, end state" and "The log search (AC3 here, T-084 AC2) and AC7's 'at the end' come after T-084's boxes." ✓
+
+Now, **one thing I should check**: the constraint line 90 says the sitting order is "(1) checks (the `CADDY_GLOBAL` check of question 5, if ruled), pre-deploy made-up plan, backup; (2) deploy, the front door brought to the new Caddyfile and checked, then planner-database migrate straight away; (3) rate; (4) AC2 and the late confirmation; (5) TASK-032's readings; (6) T-084's boxes (only after AC1 and AC2 here have passed, AC1 including the front-door check); (7) delete, log search, end state."
+
+Guide order:
+(1) Part 1: L1, L2, K1-K10, B1, B2, K11, K12 ✓ (CADDY_GLOBAL at K7 ✓, pre-deploy plan at B2 ✓, backup at K11/K12 ✓)
+(2) Part 2: K13-K20 ✓ (deploy, front door at K14/K15, planner-database migrate at K17 straight away ✓)
+(3) Part 3: B3 rate ✓, then K21-K24, B4, B5 ✓
+(4) Part 4: B6-B11 readings ✓
+(5) Part 5: K25, B12, B13-B15 ✓ (T-084 boxes, after Parts 2 and 3 = AC1 and AC2) ✓
+(6) Part 6: K26-K34, B16 (rehearsal) ✓
+(7) Part 7: L3, B17 (delete) ✓
+(8) Part 8: K35 (stopped moment), search ✓
+(9) Part 9: end state ✓
+
+Wait — Part 5's header says "Start only when the lead has said that Parts 2 and 3 (TASK-032 AC1 and AC2) passed." ✓ But the constraint says T-084's boxes come after AC1 and AC2 "here" — and Part 5 is where T-084's AC1 boxes are (K25, B12, B13). ✓
+
+Hmm, but Part 4 (TASK-032's readings B6-B11) sits between Part 3 and Part 5. The constraint's order (5) TASK-032's readings then (6) T-084's boxes. ✓ Consistent.
+
+Now let me verify the **S11** check: "the copy runs 4aedfda with a clean tree, else stop". K1: `git rev-parse HEAD && git status --porcelain` → "**You should see:** `4aedfda...` and nothing after it. **Paste back:** the line, and 'clean' or the file names. **If not:** stop (S11)." ✓
+
+**S7 drift**: L1 with `pex.sh check-drift I-002` ✓, expects only PR 69 ✓.
+
+**Backup readable**: K11 + K12 ✓ ("the backup proved readable before the deploy" per T-043 lesson ✓, and Break A after it).
+
+**Both databases migrated**: K16 (platform) + K17 (planner) ✓, plus K18 (planner tables) and K19 (platform count + last migration) ✓.
+
+**Picture-money settings check**: K24 (`picture settings match: True`), "If False: stop. Do not run any re-sizing step." ✓ per T-083's Constraint line 98.
+
+Now let me examine two remaining risks in the guide that I want to nail down: (a) the guide's "no stretch" claim and F-140's clock; (b) the count-only searches question.
+
+For (a): F-140 asked to "Name the time source for the stretch... for example the host's container stop, start and recreate times." The lead's Q4 ruling: "the copy's own clock (Docker's recorded stop of the old web and start of the new caddy container), no margin beyond rounding outward to whole seconds; **'no stretch' if caddy is recreated before web first stops**; unreadable time excuses nothing."
+
+The guide's K15 gives: cady's StartedAt ("just now"), web's StartedAt ("before this sitting started"). Since the front door is on the new file from K15 onward and the web was never stopped before K15, there is no stretch. ✓ The evidence for "no stretch" is exactly the K15 pair of timestamps + the sha256 + the exclusion check. ✓
+
+But: is the K15 web StartedAt check sufficient to prove "the website was never stopped"? The web container's StartedAt being before the sitting means it has not been restarted during the sitting. Combined with "the front door was recreated at K14 and verified to hold the new file at K15", it proves that at no point during the sitting was the web stopped while the old config ran. ✓
+
+One subtlety: K15's expectation "with a time **before** this sitting started" — "this sitting started" = K9's epoch. But K15 runs after K13/K14, and the sitting "started" at K9 (before K13). So the web's StartedAt must be < K9's epoch. If komy paused at Break A overnight and the web was restarted overnight by an unrelated cause, the StartedAt would be after K9 → K15 would "differ" → stop. That's a false stop in an edge case, but the guide's Break A says "If more than a day passes, the lead repeats L1 and K1" — it doesn't repeat K9, so the epoch would be stale. Hmm, but the web wouldn't normally be restarted overnight. This is a low-probability edge. I'll note it as low.
+
+Now (b), the count-only searches. Let me make the final determination.
+
+The packet's AC3 (v053) states as an obligation: "the tester runs two count-only searches of the front door's output limited to those times, one for the guide's markers and one for the planner's plan-link and picture address forms at the final head with any token or key value (real visitors' links), records only the two numbers and the times, never a line, address or token".
+
+And "if AC1 recorded no stretch times, no line is excused."
+
+Reading these together: the count-only searches exist to *count* the lines that ARE excused. If no stretch is recorded, there is nothing to excuse, and the searches have no window.
+
+But the AC says "the tester runs two count-only searches ... limited to those times" — if there are no times, the tester cannot run them "limited to those times". So the natural reading is that the count-only searches are conditional on there being a recorded stretch.
+
+Additionally: T-083's own Constraint line 93 says: "AC3 and the stretch (Q-225, komy's acceptance; execution accepts nothing more): only front-door lines inside the recorded times are counted and not failed. The tester's two count-only searches, limited to those times, cover the guide's markers and the plan-link and picture address forms at 973f784 with any token or key value; **numbers and times only, never lines, addresses or tokens**. The lead reports the times and both counts to komy after the sitting. The lines are not cleared (they age out in 5 days). **No recorded times means nothing is excused.**"
+
+"No recorded times means nothing is excused" — this explicitly contemplates the no-times case and says the consequence is that nothing is excused (i.e. any front-door line fails AC3), not that two searches must still run. ✓
+
+And the sitting record has the field conditionalised: "Count-only searches inside a deploy stretch (**only if a stretch was recorded**: times, marker count, address-form count; numbers only)". ✓
+
+So the senior-dev's decision is **consistent with the packet and with T-083's Constraints**. The only deviation is the literal wording of T-083's "Files in scope" row, which says "add the time-limited count-only searches of the front door". The senior-dev flagged this explicitly in the Decisions log and gave a reason. Under my role contract, "Any new dependency, permission, or capability missing from the approved spec automatically requires CHANGES_REQUESTED" — this is not a new dependency/permission/capability; it's less code. But it IS a deviation from an explicit instruction in the approved spec's Files-in-scope row.
+
+Given the lead's Q4 ruling already established that "no stretch" is a legitimate recorded outcome, and the packet's own "No recorded times means nothing is excused", I judge the decision **acceptable**, but it is a **lead decision that must be recorded** (the lead's ruling on whether the Files-in-scope wording is unconditional). I'll record it as a finding at low severity requiring a lead ruling, not a blocker — BUT I need to weigh whether the sitting could end in a state where the searches ARE needed and cannot be produced.
+
+Failure mode: K14's recreate works, K15 passes → no stretch. Then all good. If K15 fails (front door not on the new file), komy stops at K15 → no deploy → no stretch, and the sitting is over (S9). If K16 refuses (front door file changed between K15 and K16) → stop; the stretch never happened because update.sh didn't run → no stretch. If update.sh runs and recreates caddy (unlikely), caddy would read the new on-disk file anyway → no stretch.
+
+**The one real gap**: if the deploy runs with the front door on the new file and the web is stopped, and *despite* the new file some request line reaches Caddy's output (i.e. TASK-055's fix doesn't work on the hosted copy, e.g. a Caddy version outside v2.4.6–v2.11.9), then:
+- K35's "request or error lines" count would be non-zero → stop (S16) ✓ — the guide catches it.
+- But K42's search would also find `plan-link-address` / `picture-address` matches → MATCHES FOUND → stop ✓.
+So the sitting stops and reports to the lead. AC3 fails, S16/S9. That is exactly the packet's intent ("a match, or a request line in Caddy's output for that moment, is a failure and stops the sitting (S9, S16)").
+
+**Conclusion on the count-only searches**: the omission is safe (fails closed) and consistent with the packet's conditional wording. It deviates from the literal Files-in-scope row. The correct action is a **lead ruling** recording the deviation, not an implementer change. I'll record it as a finding at low severity, routed to the lead.
+
+Now let me do a final check of a couple of things I flagged:
+1. K27's "You should see: `0`, then web and worker `Started`" — with `--force-recreate`, compose prints "Recreated" then "Started". The guide says "Started" for K27 but "Recreated / Started" for K29/K32. Minor inconsistency, and K27 uses `--force-recreate` so it WILL say "Recreated". Low.
+2. K20's expectation "db and caddy the same" (image ids) — but K14 recreated the caddy **container**; the image id is unchanged. ✓
+3. The guide says at line 9-12 "about 3 hours". Let me sanity check: 20 K-boxes with sleeps (K23 sleep 130, K31 sleep 130, K35 sleep 15, K15 sleep 5), plus B2 (up to 90 s), B4 (up to 2 min), B6-B15 (8 plans × confirm waits), 3 prints, 3 restarts. That is plausibly 3+ hours for a non-technical reader, but tight. Worth an info note? The guide says "with places to pause". I'll note it as low.
+
+Let me now check one last important item: **the T-083 sitting record vs the T-084 record overlap and the "count-only searches" field placement.** The T-083 record line 77 has the count-only field ✓; the T-084 record line 26 has "Deploy stretch (from TASK-032 AC1; counted there only)" ✓.
+
+Let me also verify the guide's K42 expected output mentions `ok journal nakuru-test-caddy-1` ✓ — but the search prints `ok journal <name>` for each container. ✓
+
+Finally, let me double-check one potential **blocking** issue I should verify: the guide's K15 uses `docker compose exec -T caddy wget -qO- http://127.0.0.1:2019/config/logging`. Two risks:
+(a) `wget` present in the caddy image — the caddy:2 image is Alpine-based; busybox wget is present. ✓ (T-085's local run used the same image and got the logging config.)
+(b) The admin API path `/config/logging`. T-085's evidence recorded `caddy adapt` output shape `{"logs": {"default": {"exclude": [...]}}}`. But `caddy adapt` shows the **adapted JSON config**, not the **running** config. The running config at `/config/logging` should have the same shape. ✓ And the guide's python handles a `null`/empty response gracefully (`json.load(...) or {}` → `{}` → `e=[]` → both False → "If any differs: stop"). ✓
+
+(c) **Is the admin API bound to 127.0.0.1:2019 inside the container?** The standard Caddy image exposes 2019 and the admin endpoint listens on localhost:2019 by default. ✓
+
+(d) One more: `docker compose exec -T caddy sha256sum /etc/caddy/Caddyfile` — is the Caddyfile at /etc/caddy/Caddyfile inside the container? That's the standard mount for the official image. T-085's evidence used the same path (`the file seen inside the container was still the Base-sha digest`), so ✓ — and T-085's guide command was exactly this. Let me confirm from T-085's evidence patch.
+
+Let me check the T-055 senior-dev-1.patch for the exact command used.This confirms the Caddyfile structure and that the compose file has the `{$CADDY_GLOBAL}` line with a comment "CADDY_GLOBAL stays empty on a real server; tests set it to local_certs." ✓ — matching the guide's K7 box and the senior-dev's local test of K7 with `local_certs`.
+
+Let me check the rest of the evidence for the update-path result (whether update.sh recreated caddy) and the caddy config endpoint used.Excellent — this is decisive and confirms the guide's K15 check design:
+
+- Line 112: "running logging configuration (**admin API**): `null`" — so T-085 did read the running configuration via the **admin API**, and the shape after the recreate is exactly `{"logs":{"default":{"exclude":["http.log.error","http.handlers"]}}}` (line 117). ✓ The guide's K15 python parser (`c.get('logs',{}).get('default',{}).get('exclude',[])`) matches this shape exactly. ✓
+- Line 110-111: after `update.sh` alone, the caddy container's id and start time were **unchanged** — confirming that `update.sh` does NOT recreate caddy, so the K14 recreate survives the deploy. ✓
+- Line 89: "After `update.sh` only" the stopped-web check still found both markers — confirming that if the guide had NOT recreated caddy before update.sh, there WOULD have been a stretch (the old config running while the web was stopped). This validates the whole recreate-before-update ordering. ✓
+
+Now let me verify one last thing: **the guide's K35 "request or error lines" grep pattern** against T-085's evidence. T-085 counted "`http.log.error` or `http.handlers.*` lines" and "Lines with a request object". The guide's grep is `-E '"request"|http\.log\.error|http\.handlers'`. T-085's evidence: the Base-sha run had 2 `http.log.error` error lines and 2 lines with a request object. So `"request"` would match the request-object lines and `http\.log\.error` the error lines. Either way, non-zero → stop ✓. And after the fix: 0 of everything ✓.
+
+One subtlety: the guide's K35 uses `journalctl ... -o cat` (the message only, no syslog prefix). T-085 counted "lines with a request object" — the request object is in the JSON message. ✓
+
+Let me now check the last item: the guide's Part 4 "Some English on Swahili pages is expected" text against T-083's Constraint line 101, and the "no reliable published figure" line.
+
+Let me also double-check the guide's K24 (picture money settings) and the T-080/T-082 carry-forward.
+
+I think I have enough. Let me do one final sweep of the guide for anything that prints a value or address that I may have missed.Every command prints names, counts, statuses, hashes or dates only. No box prints an env value, a password, a key, the copy's address, or a login/sending address. The `SITE_ADDRESS` is always read into a shell variable and never echoed. The `CADDY_GLOBAL` box prints only "empty"/"holds a value"+True/False.
+
+One remaining check on **K22's `picture key setting holds a value`**: it prints `'yes' if str(settings.PLANNER_PICTURE_CREDENTIAL).strip() else 'no'` — the value is never printed ✓. But **the placeholder `REHEARSAL-NOT-A-KEY` IS in app.env during Part 6**, and K22/K28/K30/K33 run then. K22 prints only 'yes'/'no' ✓.
+
+Now let me verify the final piece: whether the guide's **K44 "since the plan database was updated"** window can be fooled. `--since @UPDATED` where UPDATED is K17's epoch (printed *after* the migrate). The migrate takes some seconds; the tracebacks happen before it. But `date +%s` is taken AFTER the migrate completes, so the tracebacks (during the gap) are before UPDATED ✓. However, could a traceback occur *during* the migrate (e.g. the worker restarts and its loop fires once more before K17 finishes)? The worker was already running the new code since K16; its every-minute job would fire again during the migrate. If the migrate creates `planner_picture` partway, the query would succeed. If it fires after the table is created but before `date +%s`, no traceback. The last traceback would be at most ~1 minute before the migrate completes. So "since @UPDATED: 0" holds. ✓ (Small residual risk: the worker's minute tick landing between the table creation and the epoch capture would produce a *successful* query, not a traceback.) ✓
+
+Now I have a complete picture. Let me also verify the guide's claim about the search program printing "inventory: where the copy logs" — yes, `print("--- inventory: where the copy logs")` ✓, and the guide says "a list headed 'inventory: where the copy logs'" ✓.
+
+Let me do a final check on the T-084 guide.md file itself.Now let me check one gap in the T-084 AC table: **AC1 requires "the picture stand-in is on" and "the picture key setting holds no value" — "by name"**. K25 covers it ✓. But AC1 also requires "A visitor-style made-up plan confirmed on the copy makes no request to the picture company, as the copy's outbound record **or picture stand-in** shows". B13 shows "test picture" ✓ and K42 shows no `api.openai.com` ✓.
+
+AC2 also requires "the running `caddy version` on the copy is recorded" ✓ (K20, and the record field).
+
+AC3 requires "picture 1's stand-in 'test picture' sits big directly above the drawing under the bold band line, with the illustration-only line beneath, pictures 2 and 3 below the drawing" — B13 ✓, B14 (printed) ✓, B15 (Swahili) ✓.
+
+Let me do a final check on the search program's `PATHS` regex and a possible false-positive: could the search match on ordinary web/worker log lines containing a plan-link-shaped path?The proven TASK-024 sitting had **0 matches** for `journal (all)` on the same host with real traffic — so the `PATHS` regex does not produce false positives on ordinary web/worker journal lines. ✓
+
+I now have everything needed. Let me compile the review.
+
+Let me do a final verification of the two candidate blocking issues I want to be certain about, then write up.
+
+**Re-examination 1 — the count-only searches.** Decision: not a blocker (the packet makes them conditional; the omission fails closed; the lead's Q4 ruling already allows "no stretch"), but it IS a literal deviation from T-083's Files-in-scope row that needs a recorded lead ruling.
+
+**Re-examination 2 — K4's expected line.** I verified the copy's app.env has 23 names and does NOT include `NAKURU_PLANNER_PICTURE_CREDENTIAL` (which the guide's own K29/K32 prove is absent at the start, since K33's sha256 must match K3's). So K4 prints "no AI or picture key name" ✓. But the T-043 fix wording ("a listed name that is **not** an AI-credential name ... is reported, not a failure") was dropped. Is that a defect? At 973f784 the copy's app.env is unchanged (25 lines, 23 names), so no picture/AI name is present → the box prints the expected line. But the **AI credential** name: `NAKURU_PLANNER_AI_CREDENTIAL` — is it among the 23? The 23 names are "the 21 of 2026-12-08 plus GUNICORN_CMD_ARGS and NAKURU_PLANNER_PUBLIC". TASK-024's sitting at 5407f99 (which already had `PLANNER_AI_CREDENTIAL` in the code — the AI stand-in existed) recorded K4 = "no AI or picture key name" — so the AI credential env var is NOT in app.env either (it's read with a default). ✓ So K4/K21 are correct on this copy.
+
+But the **dropped T-043 finding-8 wording** is still a latent regression: the guide is at 973f784, where `NAKURU_PLANNER_PICTURE_CREDENTIAL` **becomes a live setting name in the code**, and any future copy whose app.env gains that line would make K4 print a name — and the guide's remaining instruction ("A value: stop") would then fire on a legitimate empty non-credential name. It is a *latent* issue for the hosted copy only if app.env changes. Low severity, worth restoring the proven wording.
+
+Let me verify one last thing about the guide's Part 6 K27 expectation vs. the actual compose behaviour, then write the review.**A significant issue with K27.** The guide's Part 6 header says "Each command below changes only one line of the settings file and never shows it." But K27's `sed -i '/^NAKURU_PLANNER_PICTURE_CREDENTIAL=/d' app.env` **deletes the line from app.env** if present — it does not change it to empty. On the hosted copy the line is absent, so K27 is a no-op on the file and the file's sha256 is unchanged. ✓
+
+But if the line **were** present (e.g. a future copy, or if a previous partial run left it), K27 would **delete** it, and K33's sha256 check would then FAIL (the file would differ from K3's). That's actually the correct fail-closed behaviour, and the guide's K33 says "**If a code differs:** stop." ✓ So it fails safely. Fine.
+
+However, there's a **more important problem**: **T-084's AC4 and Constraint line 83 say "The edit touches that one line only, never prints `app.env`, leaves no extra copy of it on the server, and proves the rest unchanged (names list and file fingerprint equal to the sitting's start after the last clear)."**
+
+The guide's K33 proves the fingerprint is equal to K3's ✓, but K33 re-runs **K3** (fingerprints) — **not K2 (the names list)**. The Constraint says "**names list** and file fingerprint". The T-084 sitting record line 47 says "K33 app.env line count and both sha256 equal to K3" — again, only the fingerprint.
+
+Is the names list required at K33? The constraint says "proves the rest unchanged (names list and file fingerprint equal to the sitting's start after the last clear)". Strictly, both. The fingerprint equality implies the names list is unchanged (same bytes → same names), but the constraint names both explicitly, and the T-043 precedent (finding 6, low) is exactly this shape: a baseline/close pair where one side is missing the instruction. This is a **low** finding: K33 should also re-run K2 (the names list) to satisfy the literal Constraint, or the record should say the fingerprint subsumes it.
+
+Note K49 (the end-of-sitting check) does run K2 + K3 ✓ — so the names list IS proved unchanged at the end of the sitting, just not at K33.
+
+I now have a complete and well-evidenced picture. Let me write the review.
+
+Let me do one last check on a detail: the guide's K29 says "If `0` or `2`: stop." — but K29's `grep -c` runs **after** the append, so it can only be 0 or 1 (2 would mean the line was already there, impossible since K27 deleted it). ✓ Fine.
+
+And one final check on the "one action per box" rule for the reader: K13 is one paste, K15 is one paste, K16 is one paste, K35 is one paste (with several commands chained). K35 is arguably "more than one action" — but it is a single paste into the console, which is the guide's model (the box is the paste). ✓
+
+Let me verify the guide has no box requiring a key/credential a tablet lacks. The only key reference is the SSH key `/root/.ssh/github_deploy` used by K13's `GIT_SSH_COMMAND` — that key is on the **server**, and the command runs on the server. komy does not need to hold any key ✓. The lead's program takes the address as an argument ✓ (the lead never holds the login).
+
+Now let me write the final review record.
+
+Let me quickly double check one more potential blocker I want to rule out: **the guide's Part 2 says "Do K13 to K20 in one go"** — but K14 (caddy recreate) is a step that could fail, and the guide's failure path for K14 is "say so at once (see 'If something goes wrong')". The "If something goes wrong" section's front-door rollback says "**If the front door does not start or the form does not answer at K14 or K15:** tell the lead. Only if the lead says so, put the old front door back". ✓ So K14's failure path is covered.
+
+And what if K14 succeeds but K15's `form 200` fails because the site is briefly unavailable? The guide's rule 2 applies (stop). Fine.
+
+One more: **K15's `sleep 5`** before checking the front door — that covers the caddy startup time. ✓
+
+I'm confident in the review now. Let me write it.
+
+Let me get exact line numbers for citations I'll use. Let me confirm a few.I have all the evidence I need. Here is my review.
+
+---
+
+VERDICT: CHANGES_REQUESTED
+
+Reviewer: opencode-go/minimax-m3 (minimax family), read-only. Review loop 0/2 → this is pass 1 for both T-083 and T-084.
+Reviewed: `.agent-pipeline/logs/T-083/senior-dev-2.patch` (current) and `.agent-pipeline/logs/T-084/senior-dev-2.patch` (current); the working files `evidence/I002-TASK-032/{guide.md,sitting.md,i002_t032_lead.py,i002_t032_search.py,search-part1..5.txt}` and `evidence/I002-TASK-054/{guide.md,sitting.md}`; the approved specs `.agent-pipeline/tasks/T-083.md` and `T-084.md` (including the whole Decisions log and the Open questions); packet v053 `07-execution-handoff.md` (TASK-032, TASK-054, TASK-055, Approvals Q-225, stops S1–S16, K6, Delegated-choices); `readiness-046.md` (F-140, O-51); `T-085.md` and `evidence/I002-TASK-055/senior-dev-1.patch`; `T-043.md` (passes 1–3) and `evidence/I002-TASK-024/`.
+
+**Unverifiable from this session, as recorded:** reads of `/home/user/kenya-poultry` are refused (external_directory) and no shell is available, so no sha256 was recomputed and no command was run. Every claim about the code at `973f784` is judged from the packet, the T-085 record/evidence and the earlier sittings, and is marked *unverifiable* where it cannot be settled. Shell access was refused for this session (`permission.rejected` on `shell`), so the guide's program hashes and the joined-parts hash are routed to the tester.
+
+## Per-AC evidence
+
+### T-083 (TASK-032)
+
+**AC1 — met, with one caveat at finding 3.**
+Boxes: `guide.md:137-142` (L1 drift, only PR 69 → stop S7), `:157-165` (K1, 4aedfda + clean tree → stop S11), `:284-303` (K11 backup, K12 proved readable, both before K13), `:315-324` (K13 fetch → 973f784), `:326-337` (K14 caddy recreate), `:339-357` (K15: sha256 `257fa5dd…0220`, both `leaves out … True`, web `since` before the sitting, caddy `since` just now, `form 200`, and the lead records "no stretch"), `:359-377` (K16 deploy, ten `Applying planner.00NN… OK`, stop rules), `:379-388` (K17 planner-DB migrate straight away, prints the epoch), `:390-417` (K18 planner tables, K19 platform count `25` / `0019_pictures`, K20 services + image ids + caddy version), `:425-433` (B3 rate 130), `:269-282` (B2 pre-deploy plan) and `:471-481` (B4 late confirmation showing step 2), `:492-499` (B5 late-confirmation lines).
+The "no stretch" claim is provable as written: K15 shows the front door already on the final head's file **and** the web container's `StartedAt` older than the sitting, so the old configuration never ran while the web was stopped. This is the evidence F-140 asked for (the host's own container clock, not the tablet's) and matches the lead's Q4 ruling (`T-083.md:149`).
+The packet's own wording supports the late-confirmation mechanics: `07-execution-handoff.md:586` ("step 1 plans made before the deploy can be confirmed") and `:592` ("visitors' plans are kept and become confirmable as late confirmations").
+
+**AC2 — met.**
+Boxes: `:185-193` (K4, name-only, prints `empty`/`HAS A VALUE`), `:195-203` (K5 `switch on: True`, `AI client LIVE: False`, `AI key set: False`), `:435-439` (K21 = K4 again after the deploy), `:441-461` (K22 eight lines, `AI client LIVE: False`, `picture gate: stand-in`), `:848-863` (K42, whose search carries `api.anthropic.com` and `api.openai.com` as terms, `i002_t032_search.py:35-36`). No box prints a value; the key check prints a name and a word only.
+
+**AC3 — met.**
+Boxes: `:774-789` (L3 lead marker run: refused submits, mistyped links, unknown/malformed/deleted picture addresses, "Show pictures"), `:791-799` (B17 delete), `:805-825` (K35 stopped moment, M12/M13, 502/502, `request or error lines` 0 → else stop S16), `:830-846` (K36–K40 paste the five parts, K41 sha256/line count), `:848-863` (K42, window from K9's epoch, `RESULT: ZERO MATCHES`, any match is a stop), `:881-892` (K44 crash counts), `:894-900` (K45 program removed).
+The search covers the journal of every container, the db log, `/var/log`, and files written inside containers (`i002_t032_search.py:121-176`), and self-tests that it can find a real picture key and read the journal (`:100-119`). Marker hygiene holds: M1–M14 are 20 characters, no run of three digits, and the "unknown picture" is 32 hex characters with no three-digit run (`guide.md:94-108`).
+
+**AC4 — met.**
+Boxes: `:522-538` (B6 F1 English: money items, profit 6,400/8,900/10,800, payback, restock, comparison, roadmap, warnings), `:540-547` (B7 the two Swahili "none" choices, both lists named, as T-043 B10 required), `:549-559` (B8 F2 mixed Swahili), `:513-520` (the expected English on Swahili pages, which the Constraint at `T-083.md:101` requires to be named).
+
+**AC5 — met.**
+Boxes: `:580-594` (B10 F3 on screen: "not enough" line first, money line heading the money part, houses past the land with the drawing line), `:596-603` (B11 F3 printed). The fixtures F1–F4 are fixed in the table (`:72-77`) and were reproduced at `973f784` and, for the pre-deploy plan, at `4aedfda` (`T-083.md:100`, `T-083.md:157`).
+
+**AC6 — met.**
+Boxes: `:561-578` (B9, print to PDF, black and white, questions (a)–(d) including "does it copy the reference pictures, the Ghanaian plan or your own example pictures"), `:596-603` (B11 printed), `:505-520` (the "use the measured drawing" line context).
+
+**AC7 — met.**
+Boxes: `:791-799` (B17 "Delete my plan now" → "Yes, delete my plan now" → link shows only the expired page), `:906-912` (K46 = K10 + 6), `:914-932` (B18 end-of-day counts, no plan listed), `:934-945` (B19/K47 the planner is still on), `:947-969` (K48 head + image ids, K49 settings unchanged, K50 end time), `:971-979` (B20 data-owner statement, K51 "Do not switch the planner off"). The arithmetic checks: 7 komy plans + 1 lead plan, 7+1 confirms → "Asked for +16", "Step 2 +8", "24 requested / 24 made / 0 not made" (`:920-924`); the L3-failed fallback at `:1029-1030` (+14, 0 refused, 7, 21) is arithmetically consistent.
+
+### T-084 (TASK-054)
+
+**AC1 — met.** `guide.md:617-623` (K25, name-only), `:625-630` (B12, gate says stand-in), `:632-646` (B13, the "test picture" above the drawing), `:848-863` (K42, `picture-company-host` 0 matches); `evidence/I002-TASK-054/sitting.md:12-16` holds the fields.
+
+**AC2 — met.** `:774-789` (L3: known, unknown, deleted and malformed picture addresses and "Show pictures"), `:805-825` (K35, the stopped moment, 502/502, `request or error lines` 0 → stop S16), `:830-863` (the paste, the program check, the search with the inventory), `:407-417` (K20, `caddy version`), `:135-147` (the inventory the program prints: log driver per container, `logging_collector`/`log_destination`, host `/var/log`, files written inside containers, `i002_t032_search.py:135-176`); the record's fields are `evidence/I002-TASK-054/sitting.md:18-28`.
+
+**AC3 — met.** `:632-671` (B13 band, big test picture directly above the drawing, the illustration-only line beneath, two pictures below; B14 printed, drawing follows picture 1; B15 the same in Swahili on a made-up F4).
+
+**AC4 — met.** `:677-758` (K26 start, K27 clear + restart, K28 read cleared, K29 set the pretend value, K30 read set, K31 wait, B16 a Confirm while the placeholder is set, K32 clear again, K33 read cleared + fingerprint, K34 end time). The placeholder is `REHEARSAL-NOT-A-KEY`, is not a key, and the guide never prints `app.env`.
+
+**AC5 — met.** `:914-932` (B18 picture counts and pot, no plan listed), `:934-945` (B19/K47 planner on), `:947-969` (K48 head and image ids, K50 end time); `evidence/I002-TASK-054/sitting.md:51-58` holds the fields.
+
+## Findings
+
+1. **[medium] `evidence/I002-TASK-032/guide.md:998` — the planner-off rollback dropped the anchor of the proven pattern.** The proven rollback (TASK-016 `guide.md:1295`, TASK-024 `guide.md:1392`, both run on this copy) is `sed -i '/^NAKURU_PLANNER_PUBLIC=on$/d' app.env`. This guide has `sed -i '/^NAKURU_PLANNER_PUBLIC=/d' app.env`, which deletes the line whatever its value. On this copy the value is `on`, so the two behave the same today; the anchor exists so that a line with any other value is left alone. The unanchored form would, on a copy where the setting read `off`, delete the line and **turn the planner back on** — the opposite of the rollback's purpose. This box also permanently edits the copy's `app.env`, which is why it must not be pasted twice (the guide's Rule 7 does not list it among the "never repeated" boxes, `:50-51`).
+   **Required change:** restore the anchored pattern `/^NAKURU_PLANNER_PUBLIC=on$/d`, and add this box to the "never repeated without the lead" list with a note that it edits `app.env` in place.
+
+2. **[medium] `evidence/I002-TASK-032/guide.md:192-193` (and the same box re-run at `:437-439`) — the T-043 finding-8 wording was dropped, so a listed name is now a stop rather than "reported, not a failure".** The proven wording is TASK-024 `guide.md:254-258`: "A listed name that is **not** an AI-credential name (for example a setting about picture addresses added later) is **reported, not a failure** … A name that is an AI credential holding a value is a stop (S9)." This guide now says only "**If a name is listed:** report only the name and `empty` or `HAS A VALUE`. **A value: stop.**" On today's copy the box is right — the copy's `app.env` holds 23 names and neither `NAKURU_PLANNER_PICTURE_CREDENTIAL` nor an AI-credential name (`I001-TASK-014/sitting.md:10`; `I002-TASK-016/sitting.md:9-10`), which the guide's own K33 also implies, so K4/K21 print `no AI or picture key name` as expected. But at `973f784` the code reads `NAKURU_PLANNER_PICTURE_CREDENTIAL` (`config/settings/base.py`, TASK-048's change), so any copy that gains that line makes K4 print a name, and the remaining instruction would then stop the sitting on a legitimate **empty, non-credential** name.
+   **Required change:** restore the TASK-024 wording (a listed non-AI-credential name is reported, not a failure; only an AI-credential name holding a value is a stop).
+
+3. **[medium] `evidence/I002-TASK-032/guide.md:751-758` — K33 proves the fingerprint but not the names list, which T-084's Constraint requires at that point.** `T-084.md:83` requires that the rehearsal "proves the rest unchanged (**names list** and file fingerprint equal to the sitting's start after the last clear)". K33 re-runs K3 (the fingerprints) but not K2 (the names list); `evidence/I002-TASK-054/sitting.md:47` likewise records only the count and the two sha256 values. K49 (`:956-961`) does re-run K2 + K3, so the names list is proved at the end of the sitting, but not at the point the Constraint names.
+   **Required change:** have K33 also re-run K2 (the names list), or have the record state that the fingerprint equality subsumes the names list and say so in the Constraint's terms.
+
+4. **[low] `evidence/I002-TASK-032/guide.md:359-377` — K16's refusal path has no named recovery.** If K16 prints `STOP: the front door is not on the new file`, nothing has been deployed, so there is no stretch and no harm; the guide's rule 2 (`:34-36`) correctly makes komy stop and wait, and the front-door rollback box (`:986-993`) is scoped to "K14 or K15" only. But the guide never says what "a refused K16" means, and komy is non-technical on a tablet. The lead's own row (`T-083.md:151`) allows exactly this order or TASK-055's proven order, so a refusal must be a defined, recoverable state rather than an unexplained one.
+   **Required change:** say in one line at K16 that a refusal means nothing was deployed, the copy still runs the old version, and the lead decides whether to re-run K14/K15 or stop the sitting; and cross-reference the front-door rollback box.
+
+5. **[low] `evidence/I002-TASK-032/guide.md:699-700` — K27's expected output says "Started" but the box uses `--force-recreate`, which prints "Recreated" then "Started".** K29 and K32 (`:715`, `:748`) correctly expect "Recreated / Started". A komy who sees "Recreated" where the box says "Started" is instructed by rule 2 to stop on a correct result.
+   **Required change:** make K27 expect "Recreated" / "Started" like K29 and K32.
+
+6. **[low] `evidence/I002-TASK-032/guide.md:9-12` — "about 3 hours" is tight for a non-technical reader.** Part 1 has 12 console boxes; Part 2 has eight boxes including a multi-minute build; Part 3 has two `sleep 130` waits (`:466`, `:727-731`) and a confirm that may take two minutes; Parts 4 and 5 make nine plans with confirms; Part 6 restarts web and worker three times; Part 8 stops the website. The guide does offer five break points (`:305`, `:501`, `:605`, `:673`, `:768`), but the time estimate should not be the thing that makes komy rush a stop rule.
+   **Required change:** state the estimate as "about 4 hours, or two sittings, using the break points", so a slow reader is not pressed to skip a check.
+
+7. **[low] `evidence/I002-TASK-032/guide.md:1024-1027` — the "lead box fails" fallback omits M7.** The fallback lists the two mistyped plan links, the unknown picture address and the malformed picture address, but not M7 (`/planner/en/o4gzn78p2z7l8sp7iyox/`, "a page that does not exist"), which is a GET and could be typed into the browser like the others. The fallback also has no "paste back" line, so the omitted exercise is silently dropped.
+   **Required change:** add the M7 address to the fallback list, and say what komy should report back (the page's shape only, no address).
+
+8. **[info] The decision not to add the count-only searches is acceptable, but it is a deviation from T-083's "Files in scope" and needs a recorded lead ruling.** T-083's Files-in-scope row (`T-083.md:112`) says the search program must "add the time-limited count-only searches of the front door"; the senior-dev did not (`T-083.md:153`, and the programs are byte-identical to pass 1). I judge the omission **allowed** by the packet: AC3 makes the exception conditional ("Only exception: front-door lines whose time falls inside the deploy stretch **recorded in AC1**"; "**if AC1 recorded no stretch times, no line is excused**", `07-execution-handoff.md:611`), T-083's own Constraint says "No recorded times means nothing is excused" (`T-083.md:93`), the lead's Q4 ruling already makes "no stretch" a legitimate recorded outcome (`T-083.md:149`), the record's field is already conditionalised (`evidence/I002-TASK-032/sitting.md:77`), and the packet's Delegated-choices (`07-execution-handoff.md:596`) let the guide choose how the front door is brought to the new file "before the web process is first stopped". The omission also fails **closed**: if the front door's fix does not hold on the copy, K35's `request or error lines` count and K42's search both stop the sitting (S16/S9), so a real leak can never be excused by the missing code. It is not, however, within the letter of the Files-in-scope row, so it needs the lead's ruling recorded rather than left as the implementer's note.
+
+9. **[info] The 40 deploy-time worker tracebacks are an accepted, foreseen outcome under the packet, not an S9 defect.** The route the packet mandates — deploy `update.sh`, then `migrate --database planner` as the owner (`T-083.md:97`, `07-execution-handoff.md:599`) — necessarily leaves a window in which the new worker queries `planner_picture` before the planner database has it. K44 (`:881-892`) handles this correctly and without alarm: it splits the count at K17's epoch, requires `since the plan database was updated: 0`, and states that the whole-sitting number "may be above 0 (it can be 40 or so)" with the reason. K44's window is sound: K17 prints its epoch **after** the migrate (`:382`), and the guide forbids a pause between K13 and K17 (`:313`). The eight `relation planner_picture does not exist` errors are PostgreSQL **ERROR**-class messages, and the copy's db runs with `log_min_messages=log`, under which ERROR and WARNING are not written (T-030 `task.md:50`: "The server then writes no error or warning lines at all"; `:62`: "no ERROR, WARNING, STATEMENT, DETAIL or other line"), so the db journal holds no ERROR line and the search program's `bad` counter stays 0. That is confirmed on this very copy: TASK-024's sitting recorded "db new-window ERROR/WARNING/STATEMENT/DETAIL lines: 0/0/0/0" (`evidence/I002-TASK-024/sitting.md:72-73`). **This is a foreseen outcome, correctly handled; no lead escalation is needed.** Note that the traceback lines carry no marker, token or address, so they cannot match AC3's search terms.
+
+10. **[info] The front-door order is sound and matches T-085's evidence.** T-085 proved that `update.sh` alone leaves the caddy container unchanged — same id, same start time, the file inside the container still the Base-sha digest, the running logging configuration still `null`, and both stopped-web markers still found (`evidence/I002-TASK-055/senior-dev-1.patch:106-117`, table at `:86-90`). The guide's order (K13 fetch → K14 recreate → K15 verify → K16 deploy) therefore does what the packet's Delegated-choices allow, and the "no stretch" claim rests on K15's evidence rather than on an assumption. The recreate command is byte-identical to the one T-085 proved and named (`patch:32`). If K16 refuses, nothing has been deployed (finding 4). Rollback to `4aedfda` is available in two places: the front-door box (`:990`) does `git reset --keep 4aedfda` plus the caddy recreate, and the guide states in words that a redeploy of `4aedfda` "needs the same front door restart as K14, and it **brings back the old front door logging**" (`:1003-1006`), as `T-083.md:97` requires. The old front door is therefore restored *and* the guide says its logging comes back — the honest statement, since it is the leak TASK-055 fixed.
+
+11. **[info] The reader-surface checks pass.** One action per box (each box is one paste or one browser step), plain words with a glossary (`:14-24`), an explicit "You should see / Paste back / If not" on every box, and rule 2 ("A stop is a stop: do not try again, do not repair, say what you see and wait", `:34-36`) applies even where "If not" is not written. No box needs a key a tablet lacks: the SSH key in K13 (`:318`) lives on the server, and the lead's program takes the copy's address as an argument (`i002_t032_lead.py:215-221`). Every command prints names, counts, statuses, hashes or dates only; `SITE_ADDRESS` is always read into a shell variable and never echoed (`:342`, `:812`, `:942`); the `CADDY_GLOBAL` box prints only "empty" or "holds a value; holds the word log: True/False" and never the value (`:217-230`, exactly what O-51 and the lead's Q5 asked for); K4/K22/K25/K28/K30/K33 print a name plus `empty`/`HAS A VALUE`/`yes`/`no` and never a value; the search program prints counts, names and store names only (`i002_t032_search.py:1-7`). No box prints or records the copy's address, a login address, a password, a key, a token value, an env value, the copy's or a visitor's sending address, or a plan link; the guide tells komy to keep the private-link tabs and not to send the PDFs (`:577-578`, `:658`, `:671`) and not to screenshot the sign-in (`:267`). The copy's real address, which is in the older T-044 guide (`evidence/T-044-colours/guide.md:50`), is correctly **not** carried over: the guide uses `COPY-ADDRESS` and says so (`:124`). Break points A–E (`:305`, `:501`, `:605`, `:673`, `:768`) fall in the right places, and the AC3 search and AC7's end state come after T-084's boxes and after the delete, as the sitting order requires (`T-083.md:90`).
+
+12. **[info] Unverifiable from this session; route to the tester.** The sha256 values printed in the guide for `i002_t032_lead.py` (`2be43471…`, 226 lines) and `i002_t032_search.py` (`2e67c2c0…`, 184 lines) (`guide.md:120-121`, repeated at K41 `:844`) and the joined five-parts hash could not be recomputed (no shell; the repository is unreadable). The five parts were read and match the program text line for line (`search-part1.txt`…`search-part5.txt` against `i002_t032_search.py`), so the K36–K41 paste is internally consistent. The Caddyfile digest `257fa5dd…fb0220` is the value T-085 recorded and the test pinned (`evidence/I002-TASK-055/senior-dev-1.patch:55-59`), and the guide's K16 grep on that exact digest is therefore consistent with the merged head. The fixture figures and the guide's expected page lines were reproduced by the implementer on a local copy (`T-083.md:157`) but not by me.
+
+## Findings for docs
+
+- [docs/end-of-step-reading-2026-12-12.md] The "redeploy 4aedfda" rollback needs the same front-door recreate as the deploy, and it brings back the old front-door logging; the guide says so in words but gives no box for the post-deploy case.
+- [evidence/I002-TASK-016/sitting.md] The name-only key check's proven wording ("a listed non-AI-credential name is reported, not a failure") was lost when the box was carried into T-083; keep the wording with the box, not only with the sitting.
+- [evidence/I002-TASK-024/sitting.md] The rollback's `sed` anchor (`=on$`) is deliberate: the unanchored form deletes a line whose value is not `on`, which on a copy that had the planner switched off would switch it back on. Carry the anchor with the box.
+- [evidence/I002-TASK-010/sitting.md] `log_min_messages=log` means no ERROR and no WARNING line reaches the db journal; that is why a worker's failed queries during a deploy produce tracebacks in the worker's journal but nothing in the db journal, and why the db-log counter in the log search stays 0.
+
+## Previous findings
+
+None (pass 1; no earlier review findings for T-083 or T-084).
+
+## Open questions
+
+- [planner] The count-only searches were left out of the search program against the letter of T-083's Files-in-scope row (`T-083.md:112`). I judge this allowed by the packet and fails closed (finding 8), but the lead should record a ruling that the row is conditional on a stretch being recorded.
+- [planner] If K16 refuses (finding 4), the guide needs one line saying the copy is unchanged and the lead decides; the lead should confirm that the front-door rollback box is the intended route if the sitting is abandoned at K16.
+
+VERDICT: CHANGES_REQUESTED

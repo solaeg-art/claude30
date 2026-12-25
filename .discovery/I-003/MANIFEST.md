@@ -10,12 +10,12 @@
 Initiative: I-003
 Title: Rental home app with checked video tours (Kenya first, Qatar later)
 Created: 2026-12-18T08:27:53Z
-Status: readiness-rework
-Current-owner: delivery-slicer
+Status: readiness-review
+Current-owner: independent-challenger
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: reviews/readiness-003.md NOT READY, F-014..F-019 → next: delivery-slicer
+Latest-handoff: handoff v004 frozen sha256:a18bfbf99c54016a293186f6598c600a3a68b459258140033b2e043987614d30, rework of readiness-003 F-014..F-019, Q-134, Q-135 → next: independent-challenger
 
 ## Profile
 Profile: sensitive
@@ -84,7 +84,8 @@ Current-handoff: v002
 | delivery/v001 | delivery | v001 | sha256:9efb59830faa45ff1c7047e466c0e5b4196f6118d4d3a3c4d7ed9b878ead2465 | approved |
 | handoff/v001 | handoff | v001 | sha256:b73e8afeb9f807b477151a5547c9204cfd6a35e4e9abfd11563fcdcf734a2958 | withdrawn |
 | handoff/v002 | handoff | v002 | sha256:e5e4ecd7fc460de41155d672f9450693a7a2e28a065f8cf30c95fe2426c479a0 | invalidated |
-| handoff/v003 | handoff | v003 | sha256:adcb9fa898c0d96bf1fe522095b172d7464a573fc5c533747fffc457757b1799 | candidate |
+| handoff/v003 | handoff | v003 | sha256:adcb9fa898c0d96bf1fe522095b172d7464a573fc5c533747fffc457757b1799 | withdrawn |
+| handoff/v004 | handoff | v004 | sha256:a18bfbf99c54016a293186f6598c600a3a68b459258140033b2e043987614d30 | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -380,3 +381,4 @@ Coverage: handoff v002 sha256:e5e4ecd7fc460de41155d672f9450693a7a2e28a065f8cf30c
 | 2026-12-25T00:20:09Z | handoff-rejected | readiness-rework | delivery-slicer | execution rejection of handoff v002 (no emulator in cloud session, T-024), komy user-turn:2026-12-25/Yes, do both |
 | 2026-12-25T00:24:47Z | readiness-rework | readiness-review | independent-challenger | handoff v003 frozen sha256:adcb9fa898c0d96bf1fe522095b172d7464a573fc5c533747fffc457757b1799, rework of the execution rejection and readiness-002 F-010..F-013, Q-133 |
 | 2026-12-25T00:29:29Z | readiness-review | readiness-rework | delivery-slicer | reviews/readiness-003.md NOT READY, F-014..F-019 |
+| 2026-12-25T00:37:21Z | readiness-rework | readiness-review | independent-challenger | handoff v004 frozen sha256:a18bfbf99c54016a293186f6598c600a3a68b459258140033b2e043987614d30, rework of readiness-003 F-014..F-019, Q-134, Q-135 |

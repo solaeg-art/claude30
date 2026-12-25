@@ -10,12 +10,12 @@
 Initiative: I-003
 Title: Rental home app with checked video tours (Kenya first, Qatar later)
 Created: 2026-12-18T08:27:53Z
-Status: readiness-rework
-Current-owner: delivery-slicer
+Status: readiness-review
+Current-owner: independent-challenger
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: execution rejection of handoff v002 (no emulator in cloud session, T-024), komy user-turn:2026-12-25/Yes, do both → next: delivery-slicer
+Latest-handoff: handoff v003 frozen sha256:adcb9fa898c0d96bf1fe522095b172d7464a573fc5c533747fffc457757b1799, rework of the execution rejection and readiness-002 F-010..F-013, Q-133 → next: independent-challenger
 
 ## Profile
 Profile: sensitive
@@ -84,6 +84,7 @@ Current-handoff: v002
 | delivery/v001 | delivery | v001 | sha256:9efb59830faa45ff1c7047e466c0e5b4196f6118d4d3a3c4d7ed9b878ead2465 | approved |
 | handoff/v001 | handoff | v001 | sha256:b73e8afeb9f807b477151a5547c9204cfd6a35e4e9abfd11563fcdcf734a2958 | withdrawn |
 | handoff/v002 | handoff | v002 | sha256:e5e4ecd7fc460de41155d672f9450693a7a2e28a065f8cf30c95fe2426c479a0 | invalidated |
+| handoff/v003 | handoff | v003 | sha256:adcb9fa898c0d96bf1fe522095b172d7464a573fc5c533747fffc457757b1799 | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -375,3 +376,4 @@ Coverage: handoff v002 sha256:e5e4ecd7fc460de41155d672f9450693a7a2e28a065f8cf30c
 | 2026-12-24T19:53:06Z | handoff-approval | ready | lead | handoff v002 approved by komy (product-owner) against sha256:e5e4ecd7fc460de41155d672f9450693a7a2e28a065f8cf30c95fe2426c479a0 |
 | 2026-12-25T00:20:05Z | ready | handoff-rejected | lead | execution rejected handoff/v002: Stop S5/S6: the building team's cloud session has no hardware virtualisation (no /dev/kvm), so the Android emulator that every automated criterion needs cannot run, readiness-002 F-010. komy chose to send the test method back to planning (route readiness-rework) |
 | 2026-12-25T00:20:09Z | handoff-rejected | readiness-rework | delivery-slicer | execution rejection of handoff v002 (no emulator in cloud session, T-024), komy user-turn:2026-12-25/Yes, do both |
+| 2026-12-25T00:24:47Z | readiness-rework | readiness-review | independent-challenger | handoff v003 frozen sha256:adcb9fa898c0d96bf1fe522095b172d7464a573fc5c533747fffc457757b1799, rework of the execution rejection and readiness-002 F-010..F-013, Q-133 |

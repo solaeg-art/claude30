@@ -9,18 +9,21 @@ web address is recorded here.
 
 ## Outbound picture requests (AC1)
 
-- K22 eight lines (key setting holds a value, stand-in, sender, gate):
+- K25 eight lines (key setting holds a value, stand-in, sender, gate):
 - B12 komy page gate line and first sending time:
 - B13 F4 confirm: "test picture" shown:
-- K38 search: `picture-company-host` found yes/no:
+- K42 search: `picture-company-host` found yes/no:
 - Outbound picture requests seen (count):
 
 ## Log search and inventory (AC2)
 
 - L3 known / unknown / malformed / deleted picture address and "Show pictures" lines:
-- K38 and K41 outputs (see TASK-032 record): result:
+- K42 output (see TASK-032 record): result:
 - Self-tests (real picture key found; journal read):
-- L4 stopped-web requests; matches (which store, which terms):
+- `caddy version` on the copy (K20):
+- K35 stopped moment: start and end (epoch); the two statuses (502); request or error lines in the front door's output (expect 0):
+- Matches for the stopped-web markers in K42 (expect none; which store, which terms if any):
+- Deploy stretch (from TASK-032 AC1; counted there only):
 - Inventory of where the copy logs (SPIKE-005 repeat with picture addresses): log driver per service; database log_destination and logging_collector; host /var/log files; files written inside each container:
 - data-owner inspection (komy):
 
@@ -35,15 +38,15 @@ web address is recorded here.
 
 | State | Restart | Setting holds a value | Gate | Sender |
 | --- | --- | --- | --- | --- |
-| 1 cleared (K24, K25) | | | | |
-| 2 pretend value (K26, K27) | | | | |
-| 3 cleared (K29, K30) | | | | |
+| 1 cleared (K27, K28) | | | | |
+| 2 pretend value (K29, K30) | | | | |
+| 3 cleared (K32, K33) | | | | |
 
-- K23 start; K31 end; time taken:
+- K26 start; K34 end; time taken:
 - B16 Confirm while the pretend value was set; picture shown:
-- K30 app.env line count and both sha256 equal to K3:
+- K33 app.env line count and both sha256 equal to K3:
 - Steps komy could not do:
-- No runbook at 139123d names this setting or its restart.
+- No runbook at 973f784 names this setting or its restart.
 
 ## End state (AC5)
 

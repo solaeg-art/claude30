@@ -6,7 +6,7 @@ key, token value, env value, link or address is recorded here.
 
 ## Part 1: before (AC1)
 
-- L1 drift (date, main, merges since e9ba68d):
+- L1 drift (date, main, merges since 139123d):
 - L2 lead reachability:
 - Big-flock question (T-084 question 1): answered 2026-12-25, "Yes, move it" (see T-084 Decisions log).
 - K1 commit and tree:
@@ -15,32 +15,38 @@ key, token value, env value, link or address is recorded here.
 - K4 key names:
 - K5 switch / AI client / key / admins:
 - K6 thread setting count:
-- K7 image ids before:
-- K8 sitting start (UTC, epoch):
-- K9 plan count before:
+- K7 front door extra setting (empty / holds a value; holds the word log):
+- K8 image ids before:
+- K9 sitting start (UTC, epoch):
+- K10 plan count before:
 - B1 komy page before (date; six numbers):
 - B2 pre-deploy plan made:
-- K10 safety copy (file, size, sha256, free space):
-- K11 safety copy readable (two numbers):
+- K11 safety copy (file, size, sha256, free space):
+- K12 safety copy readable (two numbers):
 - Break A (from / to):
 
-## Part 2: deploy (AC1)
+## Part 2: front door and deploy (AC1)
 
-- K12 `Updated.`; ten OK lines; errors:
-- K13 commit:
-- K14 planner database migrate:
-- K15 planner tables:
-- K16 main planner table count; last migration:
-- K17 services; image ids after:
+- K13 last line of the fetch (commit):
+- K14 front door restarted:
+- K15 Caddyfile sha256 the front door reads:
+- K15 default log leaves out http.log.error / http.handlers (True/False):
+- K15 web running since / front door running since; form status:
+- Deploy stretch: "no stretch" (front door on the final head's file before the website was first stopped, K15), or start and end:
+- K16 `Updated.`; ten OK lines; errors:
+- K17 planner database migrate; time finished (epoch):
+- K18 planner tables:
+- K19 main planner table count; last migration:
+- K20 services; image ids after; caddy version; front door running since (same as K15):
 
 ## Part 3: rate, no outbound AI connection (AC1, AC2)
 
 - B3 rate set (made-up 130); lines shown:
-- K18 key names:
-- K19 eight lines:
-- K20 picture loop:
+- K21 key names:
+- K22 eight lines:
+- K23 picture loop:
 - B4 pre-deploy plan confirmed, step 2 shown:
-- K21 picture settings match:
+- K24 picture settings match:
 - B5 late confirmation lines:
 - Break B:
 
@@ -59,26 +65,26 @@ key, token value, env value, link or address is recorded here.
 
 - B17 delete and link shows only expired page:
 
-## Log search (AC3)
+## Stopped moment and log search (AC3)
 
 - L3 lead run (output; start and end; marker hashes):
-- K37 program sha256 and lines:
-- K38 search 1 output (self-tests, stores, totals, RESULT):
-- K39 / L4 / K40 (times, output):
-- K41 search 2 output:
-- K42 database log settings:
-- K43 traceback count:
-- K44 program removed:
+- K35 stopped from / to (epoch); two statuses; form after; front door lines since the stop; request or error lines; whole-journal lines:
+- K41 program sha256 and lines:
+- K42 search output (self-tests, stores, totals, RESULT):
+- K43 database log settings:
+- K44 traceback counts (since K17; whole sitting):
+- K45 program removed:
+- Count-only searches inside a deploy stretch (only if a stretch was recorded: times, marker count, address-form count; numbers only):
 - Lead reading of AC3 (0 matches yes/no; which store, which term):
 
 ## End state (AC7)
 
-- K45 plan count after; expected K9 + 6; visitors apart:
+- K46 plan count after; expected K10 + 6; visitors apart:
 - B18 komy page (day row, difference from B1, step 2 count of the month, pictures line, no plan listed):
-- B19 / K46 form open:
-- K47 commit and image ids:
-- K48 settings unchanged:
-- K49 end time (UTC, epoch):
+- B19 / K47 form open:
+- K48 commit and image ids:
+- K49 settings unchanged:
+- K50 end time (UTC, epoch):
 - B20 data-owner statement:
 
 ## Stop events and deviations

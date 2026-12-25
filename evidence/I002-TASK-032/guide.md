@@ -1,7 +1,7 @@
 # Sitting B: the full plan and the pictures on the internet test copy — guide for komy
 
 This one sitting covers **TASK-032** (building task T-083) and **TASK-054**
-(T-084). You will take a safety copy, put the newest planner (`139123d`) on the
+(T-084). You will take a safety copy, put the newest planner (`973f784`) on the
 internet test copy (the DigitalOcean server), set a made-up exchange rate, look
 at the full plan and its drawing, practise clearing the picture key setting with
 a pretend value, and check the logs. The planner stays **on**.
@@ -14,6 +14,8 @@ tablet's "Save as PDF" is enough; no printer is needed).
 **Words used here**
 - **Console**: the black typing window on DigitalOcean.
 - **Deploy**: putting the new version of the program on the server.
+- **Front door**: the small program (Caddy) that receives every visit and passes
+  it to the website.
 - **Migrate**: the program updating its own database to fit the new version.
 - **Stand-in**: a pretend helper on the test copy. It answers instead of the real
   AI or picture company, so nothing is sent outside.
@@ -45,8 +47,8 @@ Boxes: **K** = you type in the console. **B** = you do in the browser.
 7. **The console's paste problem.** If you see `^[[200~`, or a `>` prompt that
    will not finish: press Enter once, press `Ctrl-C` once (the same key pair used
    in the last sitting), and tell the lead before pasting the box again from its
-   first line. The deploy box (K12) and the append box (K26) are **never**
-   repeated without the lead.
+   first line. The deploy boxes (K13, K14, K16) and the append box (K29)
+   are **never** repeated without the lead.
 
 ---
 
@@ -82,7 +84,7 @@ does not list, and leave that type's "how they start" on "Choose one".
 | Value | Used in |
 | --- | --- |
 | Exchange rate `130` (KES for one US dollar) | B3 |
-| Pretend picture key `REHEARSAL-NOT-A-KEY` (it is not a key) | K26 |
+| Pretend picture key `REHEARSAL-NOT-A-KEY` (it is not a key) | K29 |
 
 **Markers and tokens (the lead's program uses them; they are typed by nobody
 unless the lead box fails)**
@@ -114,19 +116,19 @@ unless the lead box fails)**
 | Item | Value |
 | --- | --- |
 | Commit now | `4aedfda162c7060d8fceaf153cb6adaf61380595` |
-| Commit after | `139123d16b7a89650120e90c98e5e99a7d9d861d` |
+| Commit after | `973f7843eff082a80e30431ab41e93c6dcf072bf` |
 | Lead program | `i002_t032_lead.py`, sha256 `2be434712a4b2dcf2da009b4eecb7ce2d0e0573e5440081241f01f41d5e0c9ae`, 226 lines |
 | Search program | `i002_t032_search.py`, sha256 `2e67c2c0d0448da1327b403f4b7df41a796ec79f9641aaadd416a824c02c3253`, 184 lines, pasted from `search-part1.txt` to `search-part5.txt` |
+| Front door settings file after | `deploy/server/Caddyfile`, sha256 `257fa5ddcd299c2833c6e324b3d72502d5e4b608cf4a500e32d6ddbf4bfb0220` |
 | Safety copy | `/root/backups/nakuru-before-task032.dump` |
 | Copy's address | **not written here.** You use your own saved address where this guide says `COPY-ADDRESS`. The lead gives it to their program at run time. |
 | Big-flock pictures (T-084 question 1) | answered by komy 2026-12-25: "Yes, move it": checked with the first real pictures before launch, still open; here the big flock is viewed with the test picture |
 
-**Read this before starting (known finding).** On a local practice copy the web
-front door wrote the address of a request into its log when the website behind
-it was stopped. That includes a plan link or picture address. So the check in
-K39 to K41 is **expected to find M12 and M13**. That is a real defect: it is
-recorded as a failure of that check, not passed. The lead decides before the
-sitting whether to run it now or fix it first.
+**About the front door.** The old front door wrote the address of a request into
+its log when the website behind it was stopped, private links included. The new
+version stops that. In this sitting the front door is restarted with the new
+settings **before** the website is ever stopped (K14), so no such moment is
+expected. The log checks must find **nothing**; anything found is a stop.
 
 ---
 
@@ -136,9 +138,8 @@ sitting whether to run it now or fix it first.
 
 Lead: `scripts/pex/pex.sh check-drift I-002` (or read `main` if no clone).
 
-**Expect:** main is `139123d`; since `e9ba68d` only pull requests 63 to 68
-(`501bff4`, `1ff3f9e`, `4e60b0a`, `01ad49d`, `0fec947`, `139123d`). Anything
-else: **stop** (S7).
+**Expect:** main is `973f784`; since the packet's base `139123d` only pull request
+69 (`29aa20b`, merge `973f784`: the front-door fix). Anything else: **stop** (S7).
 
 ## L2. Can the lead reach the copy? (Lead)
 
@@ -179,7 +180,7 @@ cd /root/nakuru-poultry-platform/deploy/server && wc -l < app.env && sha256sum .
 ```
 
 **You should see:** a line count (about 25) and two long codes. They must be the
-same at K48. **Paste back:** all three lines.
+same at K49. **Paste back:** all three lines.
 
 ## K4. No AI key and no picture key
 
@@ -213,7 +214,22 @@ cd /root/nakuru-poultry-platform/deploy/server && grep -cE '^GUNICORN_CMD_ARGS=.
 **You should see:** `1`. **Paste back:** the number.
 **If `0`:** stop. Do not deploy.
 
-## K7. Image ids before
+## K7. The front door's extra setting (never its value)
+
+The front door has a spare setting, `CADDY_GLOBAL`, which should be empty here. If
+it holds its own log instruction, the new front door might not start. This box
+prints only "empty" or "holds a value" and True or False, never the value.
+
+```
+cd /root/nakuru-poultry-platform/deploy/server && docker compose config --format json | python3 -c "import json,sys; v=json.load(sys.stdin)['services']['caddy']['environment'].get('CADDY_GLOBAL') or ''; print('CADDY_GLOBAL: empty' if not v.strip() else 'CADDY_GLOBAL: holds a value; holds the word log: %s' % ('log' in v.lower()))"
+```
+
+**You should see:** `CADDY_GLOBAL: empty`. **Paste back:** that line.
+**Also fine:** `holds a value; holds the word log: False` (tell the lead).
+**If it ends `holds the word log: True`, or anything else:** stop. Do not deploy.
+Do not show or change the value.
+
+## K8. Image ids before
 
 "Image" = the packaged program the server runs.
 
@@ -224,16 +240,16 @@ cd /root/nakuru-poultry-platform/deploy/server && docker compose images
 **You should see:** four rows (caddy, db, web, worker). **Paste back:** the names
 and ids.
 
-## K8. Sitting start time
+## K9. Sitting start time
 
 ```
 date -u +%FT%TZ; date +%s
 ```
 
 **You should see:** a time and a long number. **Write the number down**: you need
-it at K38. **Paste back:** both.
+it at K42 and K44. **Paste back:** both.
 
-## K9. How many plans are stored (a number only)
+## K10. How many plans are stored (a number only)
 
 ```
 cd /root/nakuru-poultry-platform/deploy/server && docker compose exec -T db psql -U postgres -d nakuru_planner -tAc "SELECT count(*) FROM planner_plan"
@@ -265,7 +281,7 @@ Do not screenshot it.
 
 **Paste back:** "plan made, tab P kept".
 
-## K10. Take the safety copy
+## K11. Take the safety copy
 
 It copies the main database into one file on the server and prints no data.
 
@@ -277,7 +293,7 @@ cd /root/nakuru-poultry-platform/deploy/server && mkdir -p /root/backups && dock
 line. **Paste back:** the file size, the code, the free space ("Avail").
 **If not:** stop. No deploy without it.
 
-## K11. Prove the safety copy can be read
+## K12. Prove the safety copy can be read
 
 ```
 cd /root/nakuru-poultry-platform/deploy/server && docker compose exec -T db pg_restore --list < /root/backups/nakuru-before-task032.dump | grep -c ' TABLE public ' && docker compose exec -T db pg_restore --list < /root/backups/nakuru-before-task032.dump | grep -c ' TABLE public planner_'
@@ -294,45 +310,84 @@ cd /root/nakuru-poultry-platform/deploy/server && docker compose exec -T db pg_r
 
 # Part 2 — the deploy
 
-Do K12 to K17 in one go. Do not pause between K12 and K14.
+Do K13 to K20 in one go. Do not pause between K13 and K17.
 
-## K12. Deploy (several minutes)
+## K13. Fetch the new version (the website keeps running the old one)
 
 ```
-cd /root/nakuru-poultry-platform && GIT_SSH_COMMAND="ssh -i /root/.ssh/github_deploy -o StrictHostKeyChecking=accept-new" git pull --ff-only git@github.com:solaeg-art/kenya-poultry.git main && SKIP_PULL=1 bash deploy/server/update.sh
+cd /root/nakuru-poultry-platform && GIT_SSH_COMMAND="ssh -i /root/.ssh/github_deploy -o StrictHostKeyChecking=accept-new" git pull --ff-only git@github.com:solaeg-art/kenya-poultry.git main && git rev-parse HEAD
 ```
 
-**You should see:** `4aedfda..139123d`; a build (a `WARN buildx` line is
-harmless); ten lines `Applying planner.00NN_... OK` from `0010` to `0019`; a
-`staticfiles.W004` warning is harmless; containers `Started`; finally
-`Updated.` No line says `Traceback` or `error`.
+**You should see:** `Updating 4aedfda..973f784`, `Fast-forward`, a list of file
+names, and as the last line `973f7843eff082a80e30431ab41e93c6dcf072bf`.
+**Paste back:** the last line. **Stop at:** `Permission denied (publickey)`, `Not
+possible to fast-forward`, or any other last line.
+
+## K14. Restart the front door only, with its new settings
+
+The website itself is not touched. Visitors may get no answer for a few seconds.
+
+```
+cd /root/nakuru-poultry-platform && docker compose --project-directory deploy/server up -d --force-recreate --no-deps caddy
+```
+
+**You should see:** one container, `nakuru-test-caddy-1`, `Recreate`/`Recreated`
+and then `Started`. No line names web, worker or db. **Paste back:** "front door
+started", or what you see. **If it does not start:** say so at once (see "If
+something goes wrong").
+
+## K15. Check the front door before going on
+
+```
+cd /root/nakuru-poultry-platform/deploy/server && sleep 5 && docker compose exec -T caddy sha256sum /etc/caddy/Caddyfile | cut -d' ' -f1 && docker compose exec -T caddy wget -qO- http://127.0.0.1:2019/config/logging | python3 -c "import sys,json; c=json.load(sys.stdin) or {}; e=c.get('logs',{}).get('default',{}).get('exclude',[]); print('leaves out http.log.error:', 'http.log.error' in e); print('leaves out http.handlers:', 'http.handlers' in e)" && docker inspect -f '{{.Name}} running={{.State.Running}} since {{.State.StartedAt}}' nakuru-test-web-1 nakuru-test-caddy-1 && SA=$(grep '^SITE_ADDRESS=' .env | cut -d= -f2) && curl -s -o /dev/null -w 'form %{http_code}\n' --max-time 15 "https://$SA/planner/en/"
+```
+
+**You should see, in order:**
+- `257fa5ddcd299c2833c6e324b3d72502d5e4b608cf4a500e32d6ddbf4bfb0220`
+- `leaves out http.log.error: True`
+- `leaves out http.handlers: True`
+- `/nakuru-test-web-1 running=true since ...` with a time **before** this sitting
+  started (the website was never stopped)
+- `/nakuru-test-caddy-1 running=true since ...` with a time just now
+- `form 200`
+
+**Paste back:** all six lines. **If any differs:** stop. Do not do K16.
+
+The lead records **"no stretch"**: the front door was on the new settings while the
+website had not yet been stopped.
+
+## K16. Deploy (several minutes)
+
+It first checks the front door again; if the front door is not on the new file it
+does nothing.
+
+```
+cd /root/nakuru-poultry-platform && if docker compose --project-directory deploy/server exec -T caddy sha256sum /etc/caddy/Caddyfile | grep -q '^257fa5ddcd299c2833c6e324b3d72502d5e4b608cf4a500e32d6ddbf4bfb0220'; then SKIP_PULL=1 bash deploy/server/update.sh; else echo 'STOP: the front door is not on the new file'; fi
+```
+
+**You should see:** a build (a `WARN buildx` line is harmless); ten lines
+`Applying planner.00NN_... OK` from `0010` to `0019`; a `staticfiles.W004` warning
+is harmless; containers `Started`; finally `Updated.` No line says `Traceback` or
+`error`.
 
 **Paste back:** did `Updated.` appear; were all ten `OK` lines there; any `error`
 or `Traceback` (yes or no, do not paste such a line).
 
-**Stop at the first of:** `Permission denied (publickey)`, `Not possible to
-fast-forward`, a `Stopped:` line, a missing `OK` line, or "have changes that are
-not yet reflected in a migration".
+**Stop at the first of:** `STOP:`, a `Stopped:` line, a missing `OK` line, or "have
+changes that are not yet reflected in a migration".
 
-## K13. The version now
-
-```
-cd /root/nakuru-poultry-platform && git rev-parse HEAD
-```
-
-**You should see:** `139123d16b7a89650120e90c98e5e99a7d9d861d`. **Paste back:** it.
-
-## K14. Update the plan database too (straight away)
+## K17. Update the plan database too (straight away)
 
 ```
-cd /root/nakuru-poultry-platform/deploy/server && docker compose run --rm -T -e NAKURU_PROCESS=owner web python manage.py migrate --database planner --noinput
+cd /root/nakuru-poultry-platform/deploy/server && docker compose run --rm -T -e NAKURU_PROCESS=owner web python manage.py migrate --database planner --noinput && date +%s
 ```
 
 **You should see:** the same ten `Applying planner.0010...` to `0019...` lines,
-each `OK`. **Paste back:** "ten OK" or what differs.
+each `OK`, and as the last line a long number. **Write it down**: you need it at
+K44. **Paste back:** "ten OK" or what differs, and the number.
 **If it says `No migrations to apply`, or an error:** stop.
 
-## K15. Tables in the plan database
+## K18. Tables in the plan database
 
 ```
 cd /root/nakuru-poultry-platform/deploy/server && docker compose exec -T db psql -U postgres -d nakuru_planner -c '\dt'
@@ -341,7 +396,7 @@ cd /root/nakuru-poultry-platform/deploy/server && docker compose exec -T db psql
 **You should see:** exactly four names: `django_migrations`, `planner_picture`,
 `planner_picturelaunch`, `planner_plan`. **Paste back:** the names.
 
-## K16. Tables in the main database (a number)
+## K19. Tables in the main database (a number)
 
 ```
 cd /root/nakuru-poultry-platform/deploy/server && docker compose exec -T db psql -U postgres -d nakuru -tAc "SELECT count(*) FROM information_schema.tables WHERE table_name LIKE 'planner%'" && docker compose exec -T db psql -U postgres -d nakuru -tAc "SELECT name FROM django_migrations WHERE app='planner' ORDER BY id DESC LIMIT 1"
@@ -349,15 +404,17 @@ cd /root/nakuru-poultry-platform/deploy/server && docker compose exec -T db psql
 
 **You should see:** `25`, then `0019_pictures`. **Paste back:** both lines.
 
-## K17. Services and image ids after
+## K20. Services, image ids and front door version
 
 ```
-cd /root/nakuru-poultry-platform/deploy/server && docker compose ps && docker compose images
+cd /root/nakuru-poultry-platform/deploy/server && docker compose ps && docker compose images && docker compose exec -T caddy caddy version && docker inspect -f '{{.Name}} since {{.State.StartedAt}}' nakuru-test-caddy-1
 ```
 
 **You should see:** db (healthy), web, worker, caddy all up; web and worker have
-a **new** image id (different from K7); db and caddy the same.
-**Paste back:** the names, states and image ids.
+a **new** image id (different from K8); db and caddy the same; a front door
+version line starting `v2.`; and the same front door start time as at K15 (the
+deploy did not restart it a second time).
+**Paste back:** the names, states, image ids, the version line and the time.
 
 ---
 
@@ -371,16 +428,17 @@ On `COPY-ADDRESS/komy/planner/`, reload. At **Set the exchange rate** type `130`
 and press the button.
 
 **You should see:** "The exchange rate is saved; every open amount is re-valued
-at it." and "Exchange rate now: 130". No warning about the picture hold.
+at it." and "Exchange rate now: 130.0000 KES for one US dollar (set ...)". (The label under
+the box mentions "above 150"; that is not a warning.)
 **Paste back:** those two lines.
 
-## K18. No key holds a value (after the deploy)
+## K21. No key holds a value (after the deploy)
 
 Paste the **same box as K4** again.
 
 **You should see:** `no AI or picture key name`. **Paste back:** that line.
 
-## K19. Both stand-ins are on
+## K22. Both stand-ins are on
 
 ```
 cd /root/nakuru-poultry-platform/deploy/server && docker compose exec -T web python manage.py shell -c "from django.conf import settings; from apps.planner import client, picture_status, picture_provider; from apps.planner.views import public_on; print('switch on:', public_on()); print('AI client LIVE:', client.LIVE); print('AI key set:', bool(getattr(settings, 'PLANNER_AI_CREDENTIAL', None))); print('picture key setting holds a value:', 'yes' if str(settings.PLANNER_PICTURE_CREDENTIAL).strip() else 'no'); print('picture stand-in on:', picture_status.standin_switch_on()); print('picture sender:', picture_provider.connector()); print('picture gate:', picture_status.gate()); print('admins:', len(settings.ADMINS))"
@@ -402,7 +460,7 @@ admins: 0
 **Paste back:** all eight. **If any differs:** stop. Something could be sent
 outside.
 
-## K20. Wait for the picture maker (about 2 minutes, type nothing)
+## K23. Wait for the picture maker (about 2 minutes, type nothing)
 
 ```
 cd /root/nakuru-poultry-platform/deploy/server && sleep 130 && docker compose exec -T web python manage.py shell -c "from apps.planner import pictures; print('picture loop running:', pictures.loop_alive())"
@@ -422,7 +480,7 @@ what you see.
 
 **If it says "The planner is busy" or a message that there is no room:** stop.
 
-## K21. The picture money settings match
+## K24. The picture money settings match
 
 ```
 cd /root/nakuru-poultry-platform/deploy/server && docker compose exec -T web python manage.py shell -c "from apps.planner import picture_money; print('picture settings match:', picture_money.settings_match())"
@@ -550,15 +608,15 @@ money part? **Do not send the PDF. Paste back:** your answers.
 
 # Part 5 — the pictures (TASK-054)
 
-Start only when the lead has said that Parts 2 to 4 passed.
+Start only when the lead has said that Parts 2 and 3 (TASK-032 AC1 and AC2) passed.
 
 The "test picture" is the **stand-in**. It is the same for every plan and does not
 depend on the number of houses, so it **cannot show how a real picture of a big
 flock would look**.
 
-## K22. Picture key and stand-in, by name
+## K25. Picture key and stand-in, by name
 
-Paste the **same box as K19** again.
+Paste the **same box as K22** again.
 
 **You should see:** the same eight lines, among them
 `picture key setting holds a value: no`, `picture stand-in on: True`,
@@ -624,7 +682,7 @@ website restarts three times; visitors may see an error for a few seconds.
 
 Each command below changes only one line of the settings file and never shows it.
 
-## K23. Start time
+## K26. Start time
 
 ```
 date -u +%FT%TZ
@@ -632,7 +690,7 @@ date -u +%FT%TZ
 
 **Paste back:** it.
 
-## K24. Clear the setting (first time) and restart
+## K27. Clear the setting (first time) and restart
 
 ```
 cd /root/nakuru-poultry-platform/deploy/server && sed -i '/^NAKURU_PLANNER_PICTURE_CREDENTIAL=/d' app.env; grep -c '^NAKURU_PLANNER_PICTURE_CREDENTIAL=' app.env; docker compose up -d --force-recreate web worker
@@ -641,14 +699,14 @@ cd /root/nakuru-poultry-platform/deploy/server && sed -i '/^NAKURU_PLANNER_PICTU
 **You should see:** `0`, then web and worker `Started`. **Paste back:** the number
 and "Started" or not.
 
-## K25. Read the state: cleared
+## K28. Read the state: cleared
 
-Paste the **same box as K19** again.
+Paste the **same box as K22** again.
 
 **You should see:** `picture key setting holds a value: no`, `picture gate:
 stand-in`, `picture sender: standin`. **Paste back:** those three lines.
 
-## K26. Set the pretend value and restart (run once only)
+## K29. Set the pretend value and restart (run once only)
 
 ```
 cd /root/nakuru-poultry-platform/deploy/server && [ -z "$(tail -c1 app.env)" ] && echo 'NAKURU_PLANNER_PICTURE_CREDENTIAL=REHEARSAL-NOT-A-KEY' >> app.env; grep -c '^NAKURU_PLANNER_PICTURE_CREDENTIAL=' app.env; docker compose up -d web worker
@@ -658,17 +716,17 @@ cd /root/nakuru-poultry-platform/deploy/server && [ -z "$(tail -c1 app.env)" ] &
 **Paste back:** the number and "Recreated" or not.
 **If `0` or `2`:** stop. Do not paste it again.
 
-## K27. Read the state: set
+## K30. Read the state: set
 
-Paste the **same box as K19** again.
+Paste the **same box as K22** again.
 
 **You should see:** `picture key setting holds a value: yes`, **and still**
 `picture gate: stand-in`, `picture sender: standin`. **Paste back:** those three
-lines. **If the gate or sender differs:** stop, then do K29 only.
+lines. **If the gate or sender differs:** stop, then do K32 only.
 
-## K28. Wait for the picture maker (about 2 minutes)
+## K31. Wait for the picture maker (about 2 minutes)
 
-Paste the **same box as K20** again.
+Paste the **same box as K23** again.
 
 **You should see:** `picture loop running: True`. **Paste back:** that line.
 
@@ -681,7 +739,7 @@ New form at `COPY-ADDRESS/planner/en/`, fill in **F1**, make the plan,
 **Paste back:** "test picture shown", or what you see.
 **If any other picture appears:** stop.
 
-## K29. Clear the setting again and restart
+## K32. Clear the setting again and restart
 
 ```
 cd /root/nakuru-poultry-platform/deploy/server && sed -i '/^NAKURU_PLANNER_PICTURE_CREDENTIAL=/d' app.env; grep -c '^NAKURU_PLANNER_PICTURE_CREDENTIAL=' app.env; docker compose up -d web worker
@@ -690,16 +748,16 @@ cd /root/nakuru-poultry-platform/deploy/server && sed -i '/^NAKURU_PLANNER_PICTU
 **You should see:** `0`, then web and worker `Recreated` / `Started`.
 **Paste back:** the number and "Recreated" or not.
 
-## K30. Read the state: cleared, and the file as at the start
+## K33. Read the state: cleared, and the file as at the start
 
-Paste the **same box as K19**, then the **same box as K3**.
+Paste the **same box as K22**, then the **same box as K3**.
 
 **You should see:** `picture key setting holds a value: no`, `picture gate:
 stand-in`; the line count and both codes **the same as at K3**.
 **Paste back:** those lines and the three K3 lines.
 **If a code differs:** stop.
 
-## K31. End time
+## K34. End time
 
 ```
 date -u +%FT%TZ
@@ -715,7 +773,7 @@ date -u +%FT%TZ
 
 ## L3. The lead's marker run (Lead)
 
-First komy pastes the **same box as K20** again and sees `picture loop running:
+First komy pastes the **same box as K23** again and sees `picture loop running:
 True` (the website was restarted in Part 6).
 
 ```
@@ -742,12 +800,34 @@ kimeisha muda".
 
 ---
 
-# Part 8 — searching the logs
+# Part 8 — the stopped moment, then searching the logs
+
+## K35. Stop the website for a few seconds, ask two made-up addresses, start it
+
+One box does it all, so the website is stopped only for a few seconds. Visitors
+see an error during that time. The two addresses are the made-up M12 and M13 from
+the table. Nothing prints the copy's address.
+
+```
+cd /root/nakuru-poultry-platform/deploy/server && SA=$(grep '^SITE_ADDRESS=' .env | cut -d= -f2) && A=$(date +%s) && docker compose stop web; curl -s -o /dev/null -w 'plan link %{http_code}\n' --max-time 10 "https://$SA/planner/en/p/wuojv7u7o32chg8ebs46/"; curl -s -o /dev/null -w 'picture %{http_code}\n' --max-time 10 "https://$SA/planner/pic/yfijf4a90kclhy1exhah/"; docker compose start web; B=$(date +%s); echo "stopped from $A to $B"
+sleep 15; curl -s -o /dev/null -w 'form %{http_code}\n' --max-time 15 "https://$SA/planner/en/"
+echo "front door lines since the stop: $(journalctl -q --no-pager -o cat --since @$A CONTAINER_NAME=nakuru-test-caddy-1 | wc -l)"
+echo "request or error lines among them: $(journalctl -q --no-pager -o cat --since @$A CONTAINER_NAME=nakuru-test-caddy-1 | grep -c -E '"request"|http\.log\.error|http\.handlers')"
+echo "front door lines in the whole journal: $(journalctl -q --no-pager -o cat CONTAINER_NAME=nakuru-test-caddy-1 | wc -l)"
+```
+
+**You should see:** web `Stopped`; `plan link 502`; `picture 502` (502 = "the
+website behind the front door is not answering"); web `Started`; `stopped from`
+two numbers; `form 200`; lines since the stop, usually `0`; **request or error
+lines `0`**; lines in the whole journal **above 0** (shows the journal is read).
+**Paste back:** all of it.
+**If request or error lines is not `0`:** stop (S16). Delete nothing.
+**If `form` is not `200`:** run `cd /root/nakuru-poultry-platform/deploy/server && docker compose start web` and say so.
 
 The search program reads the logs and prints only counts and names, never a log
 line. It is too long for one paste, so it goes in five parts.
 
-## K32 to K36. Paste the five parts
+## K36 to K40. Paste the five parts
 
 The lead sends you the contents of `search-part1.txt`, then `part2`, and so on up
 to `part5`. Paste each as **one block**, in order.
@@ -755,7 +835,7 @@ to `part5`. Paste each as **one block**, in order.
 **You should see:** after each part, just a new prompt (no words). A `>` that
 stays means the paste broke: rule 7. **Paste back:** "part N done".
 
-## K37. Check the program
+## K41. Check the program
 
 ```
 sha256sum /root/i002-t032-search.py; wc -l /root/i002-t032-search.py
@@ -765,66 +845,24 @@ sha256sum /root/i002-t032-search.py; wc -l /root/i002-t032-search.py
 lines. **If not:** stop; the lead has you paste again from part 1 (part 1 starts
 the file afresh).
 
-## K38. Search 1: the whole sitting
+## K42. Search the whole sitting, the stopped moment included
 
-Replace `START` with your number from K8.
+Replace `START` with your number from K9.
 
 ```
 python3 /root/i002-t032-search.py START
 ```
 
 **You should see:** `self-test, a real picture key is found: yes`, `self-test,
-the journal is read: yes`, lines starting `ok ... 0 matches`, a list headed
-"inventory: where the copy logs", `--- totals: nothing found` and
-`RESULT: ZERO MATCHES`.
+the journal is read: yes`, lines starting `ok ... 0 matches` (among them
+`ok journal nakuru-test-caddy-1`), a list headed "inventory: where the copy
+logs", `--- totals: nothing found` and `RESULT: ZERO MATCHES`.
 
 **Paste back:** the whole output.
-**If `MATCHES FOUND` or `STOP`:** stop and paste the output; delete nothing. (A
-match named `REAL-plan-token` or `plan-link-address` can come from a visitor
-during a restart; the lead still records it.)
+**If `MATCHES FOUND` or `STOP`:** stop and paste the output; delete nothing. Any
+match is a failed check, also one that may come from a visitor.
 
-## K39. Stop the website for a moment
-
-Visitors will see an error until K40. Tell the lead first; do K40 as soon as the
-lead says.
-
-```
-cd /root/nakuru-poultry-platform/deploy/server && docker compose stop web
-```
-
-**You should see:** web `Stopped`. **Paste back:** "stopped".
-
-## L4. Two made-up requests while stopped (Lead)
-
-```
-python3 -I /tmp/i002_t032_lead.py stopped https://COPY-ADDRESS
-```
-
-**Expect:** `plan link while stopped 502 PASS`, `picture address while stopped 502
-PASS`. (502 = "the website behind the front door is not answering".) Whatever the
-result, komy does K40 next.
-
-## K40. Start the website again
-
-```
-cd /root/nakuru-poultry-platform/deploy/server && docker compose start web
-```
-
-**You should see:** web `Started`. **Paste back:** "started". If it does not
-start, say so at once.
-
-## K41. Search 2: including the stopped moment
-
-Same command as K38 (same number).
-
-**You should see (expected, the known defect):** `MATCH journal (all)` and `MATCH
-journal nakuru-test-caddy-1`, naming `M12`, `M13`, `plan-link-address`,
-`picture-address`; every other store `ok`; `RESULT: MATCHES FOUND`.
-**Paste back:** the whole output.
-**If anything else is named** (another marker, another store, `REAL-...`, an
-answer, a company host): say so; the lead records each.
-
-## K42. The database log settings
+## K43. The database log settings
 
 ```
 cd /root/nakuru-poultry-platform/deploy/server && docker compose exec -T web python manage.py shell -c "from django.db import connections
@@ -840,18 +878,20 @@ for alias in ('default','planner'):
 `log_min_error_statement= panic`, `log_error_verbosity= terse`. **Paste back:**
 them.
 
-## K43. Crashes since the start (a number)
+## K44. Crashes (two numbers)
 
-Replace `START` with your number from K8.
+Replace `START` with your number from K9 and `UPDATED` with your number from K17.
 
 ```
-journalctl -q --no-pager -o cat --since @START CONTAINER_NAME=nakuru-test-web-1 CONTAINER_NAME=nakuru-test-worker-1 | grep -c -i traceback
+echo "since the plan database was updated: $(journalctl -q --no-pager -o cat --since @UPDATED CONTAINER_NAME=nakuru-test-web-1 CONTAINER_NAME=nakuru-test-worker-1 | grep -c -i traceback)"; echo "in the whole sitting: $(journalctl -q --no-pager -o cat --since @START CONTAINER_NAME=nakuru-test-web-1 CONTAINER_NAME=nakuru-test-worker-1 | grep -c -i traceback)"
 ```
 
-**You should see:** `0`. **Paste back:** the number. A number above 0 is told to
-the lead; paste no log line.
+**You should see:** `since the plan database was updated: 0`. The whole-sitting
+number **may be above 0** (it can be 40 or so): between K16 and K17 the new
+program looks for tables that K17 has not yet made. **Paste back:** both lines.
+**If the first number is above 0:** tell the lead; paste no log line.
 
-## K44. Remove the search program
+## K45. Remove the search program
 
 ```
 rm /root/i002-t032-search.py; ls /root/i002-t032-search.py
@@ -863,11 +903,11 @@ rm /root/i002-t032-search.py; ls /root/i002-t032-search.py
 
 # Part 9 — the end
 
-## K45. Plans stored now
+## K46. Plans stored now
 
-Paste the **same box as K9** again.
+Paste the **same box as K10** again.
 
-**You should see:** the K9 number **plus 6** (your plans from B2, B8, B10, B13,
+**You should see:** the K10 number **plus 6** (your plans from B2, B8, B10, B13,
 B15 and B16; F1 from B6 and the lead's plan are deleted), plus any visitors'.
 **Paste back:** the number.
 
@@ -891,12 +931,12 @@ Extra numbers come from visitors; a form you mistyped adds 1 refused.
 **Paste back:** the day's numbers, the month's "Step 2 plans made" number, the
 "Pictures in" line, the "Picture budget" line, the gate line.
 
-## B19 and K46. The planner is still on
+## B19 and K47. The planner is still on
 
 B19: open `COPY-ADDRESS/planner/en/`. **You should see** the form with its button,
 **not** "The farm planner is not available right now".
 
-K46:
+K47:
 
 ```
 cd /root/nakuru-poultry-platform/deploy/server && SA=$(grep '^SITE_ADDRESS=' .env | cut -d= -f2) && curl -s -o /dev/null -w 'form %{http_code}\n' --max-time 15 "https://$SA/planner/en/"
@@ -904,23 +944,23 @@ cd /root/nakuru-poultry-platform/deploy/server && SA=$(grep '^SITE_ADDRESS=' .en
 
 **You should see:** `form 200`. **Paste back:** "form opens" and `form 200`.
 
-## K47. The version and image ids at the end
+## K48. The version and image ids at the end
 
 ```
 cd /root/nakuru-poultry-platform && git rev-parse HEAD && cd deploy/server && docker compose images
 ```
 
-**You should see:** `139123d16b7a89650120e90c98e5e99a7d9d861d` and the image ids
-of K17. **Paste back:** both.
+**You should see:** `973f7843eff082a80e30431ab41e93c6dcf072bf` and the image ids
+of K20. **Paste back:** both.
 
-## K48. Settings unchanged
+## K49. Settings unchanged
 
 Paste the **same box as K2**, then the **same box as K3**.
 
 **You should see:** the same names and the same three lines as at the start.
 **Paste back:** "same" or what differs.
 
-## K49. End time
+## K50. End time
 
 ```
 date -u +%FT%TZ; date +%s
@@ -933,7 +973,7 @@ date -u +%FT%TZ; date +%s
 Say in your words: "Every value I typed came from the fixtures table, and I saw
 nothing that looks like real data." If you saw something else, say what.
 
-## K50. Done
+## K51. Done
 
 Send "Sitting done". The lead fills in the sitting record. You may delete the
 bookmarks and the saved PDFs. **Do not switch the planner off.**
@@ -942,8 +982,16 @@ bookmarks and the saved PDFs. **Do not switch the planner off.**
 
 # If something goes wrong
 
-- **Before K12:** stop. Nothing important has changed.
-- **After K12:** the safest step is to switch the planner off, only if the lead
+- **Before K13:** stop. Nothing important has changed.
+- **If the front door does not start or the form does not answer at K14 or K15:**
+  tell the lead. Only if the lead says so, put the old front door back:
+
+```
+cd /root/nakuru-poultry-platform && git reset --keep 4aedfda162c7060d8fceaf153cb6adaf61380595 && docker compose --project-directory deploy/server up -d --force-recreate --no-deps caddy
+```
+
+  **You should see:** the front door `Started`. The copy is then as before K13.
+- **After K16:** the safest step is to switch the planner off, only if the lead
   says so:
 
 ```
@@ -953,9 +1001,12 @@ cd /root/nakuru-poultry-platform/deploy/server && sed -i '/^NAKURU_PLANNER_PUBLI
   **You should see:** `0`, then web and worker `Started`/`Healthy` lines; the
   planner page then says "The farm planner is not available right now".
   Going back to the old version (`4aedfda`) is the lead's and your decision, not a
-  step here. Never delete the safety copy.
-- **In Part 6:** always finish with K29, so the setting ends empty.
-- **If the website is stopped (after K39):** run K40.
+  step here. It needs the same front door restart as K14, and it **brings back the
+  old front door logging** (private links can be written to the log while the
+  website is stopped). Never delete the safety copy.
+- **In Part 6:** always finish with K32, so the setting ends empty.
+- **If the website is stopped (K35 broke off):** run
+  `cd /root/nakuru-poultry-platform/deploy/server && docker compose start web`
 
 **Stops that apply:** S1 (a check fails), S4 (only these two tasks change the
 copy), S6 (real data seen), S7 (main has moved), S8 (you or the copy not
@@ -975,10 +1026,5 @@ a small grey square (the others):
 - `COPY-ADDRESS/planner/pic/d09d1d34e00e8a89b6c26f4eae9aa6f1/`
 - `COPY-ADDRESS/planner/pic/g98n7l7ta9i5yvy3www3/`
 
-In place of L4 (between K39 and K40), open these two; each shows an error page:
-
-- `COPY-ADDRESS/planner/en/p/wuojv7u7o32chg8ebs46/`
-- `COPY-ADDRESS/planner/pic/yfijf4a90kclhy1exhah/`
-
-If L3 did not run, the expected numbers change: K45 is unchanged (plus 6); B18 is
+If L3 did not run, the expected numbers change: K46 is unchanged (plus 6); B18 is
 Asked for 14, Refused 0, Step 2 plans 7, pictures 21.

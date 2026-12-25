@@ -10,12 +10,12 @@
 Initiative: I-003
 Title: Rental home app with checked video tours (Kenya first, Qatar later)
 Created: 2026-12-18T08:27:53Z
-Status: readiness-review
-Current-owner: independent-challenger
+Status: readiness-rework
+Current-owner: delivery-slicer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: handoff v003 frozen sha256:adcb9fa898c0d96bf1fe522095b172d7464a573fc5c533747fffc457757b1799, rework of the execution rejection and readiness-002 F-010..F-013, Q-133 → next: independent-challenger
+Latest-handoff: reviews/readiness-003.md NOT READY, F-014..F-019 → next: delivery-slicer
 
 ## Profile
 Profile: sensitive
@@ -232,6 +232,8 @@ Current-handoff: v002
 | Q-131 | blocking | 6 | Risk-owner: a lost trial phone may hold one unfinished home reference point for up to 24 hours before automatic deletion. Recommended: accept this as covered by RISK-013 (exact home locations exposed), with stop condition S7 (a lost phone is reported to komy at once) | komy | lead | before handoff v002 is frozen | answered | Approved as recommended: a lost trial phone holding one unfinished home reference point for up to 24 hours is accepted as covered by RISK-013, with stop condition S7 (reported the same day, lead tells komy) | komy; user-turn:2026-12-24/Approve both |
 | Q-132 | blocking | 6 | Product-owner: in Q-082 worse than 10 percent, does an area exactly 10.0 percent off count as not worse? Recommended: yes, exactly 10.0 percent is not worse, matching exactly 5.0 percent counting as within (Q-128) | komy | lead | before handoff v002 is frozen | answered | Approved as recommended: an area exactly 10.0 percent off is not worse than 10 percent | komy; user-turn:2026-12-24/Approve both |
 | Q-133 | non-blocking | 6 | Test method without an emulator: the cloud session cannot run an Android emulator. Recommended: the computer runs ordinary tests of the app logic and screens with made-up input, and the checks that need a real phone move into the one-phone check in Kenya (TASK-004) | komy | lead | before handoff v003 is frozen | answered | Approved as recommended: computer-run tests of app logic and screens with made-up input, and the real-phone checks move into the one-phone check in Kenya (TASK-004) | komy; user-turn:2026-12-25/Yes, do both |
+| Q-134 | blocking | 6 | Data-owner, readiness-003 F-014: getting the trial app to the phones and the results back. Recommended: komy downloads each build from the private kenya-rentals repository with her own GitHub sign-in and sends the file to the Kenya person by WhatsApp or email, and the person sends the numbers-only export files back to komy the same way, who passes them to a session. No new account, nothing on the trial phones Google account. Also F-018: the person plain-text run record is the evidence for screen checks, no screenshots. F-019: before installing a new build the person exports and finishes every home | komy | lead | before handoff v004 is frozen | open | — | none |
+| Q-135 | non-blocking | 6 | Framing check before the fourth readiness review: keep the current plan for the Kenya trial app (SLICE-001)? | komy | lead | before the fourth readiness review | open | — | none |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |
@@ -377,3 +379,4 @@ Coverage: handoff v002 sha256:e5e4ecd7fc460de41155d672f9450693a7a2e28a065f8cf30c
 | 2026-12-25T00:20:05Z | ready | handoff-rejected | lead | execution rejected handoff/v002: Stop S5/S6: the building team's cloud session has no hardware virtualisation (no /dev/kvm), so the Android emulator that every automated criterion needs cannot run, readiness-002 F-010. komy chose to send the test method back to planning (route readiness-rework) |
 | 2026-12-25T00:20:09Z | handoff-rejected | readiness-rework | delivery-slicer | execution rejection of handoff v002 (no emulator in cloud session, T-024), komy user-turn:2026-12-25/Yes, do both |
 | 2026-12-25T00:24:47Z | readiness-rework | readiness-review | independent-challenger | handoff v003 frozen sha256:adcb9fa898c0d96bf1fe522095b172d7464a573fc5c533747fffc457757b1799, rework of the execution rejection and readiness-002 F-010..F-013, Q-133 |
+| 2026-12-25T00:29:29Z | readiness-review | readiness-rework | delivery-slicer | reviews/readiness-003.md NOT READY, F-014..F-019 |

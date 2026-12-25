@@ -74,7 +74,7 @@ key, token value, env value, link or address is recorded here.
 - K43 database log settings:
 - K44 traceback counts (since K17; whole sitting):
 - K45 program removed:
-- Count-only searches inside a deploy stretch (only if a stretch was recorded: times, marker count, address-form count; numbers only):
+- Count-only searches: none when K15 records "no stretch" (nothing is excused, nothing to count):
 - Lead reading of AC3 (0 matches yes/no; which store, which term):
 
 ## End state (AC7)

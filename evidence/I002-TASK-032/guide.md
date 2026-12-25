@@ -7,9 +7,13 @@ at the full plan and its drawing, practise clearing the picture key setting with
 a pretend value, and check the logs. The planner stays **on**.
 
 You need: your tablet (charged, plugged in if you can), the DigitalOcean web
-console, the browser, your usual sign-in (phone code and authenticator), about
-**3 hours** (with places to pause), and a way to **print or save as PDF** (the
-tablet's "Save as PDF" is enough; no printer is needed).
+console, the browser, your usual sign-in (phone code and authenticator), **3 to 5
+hours** (an estimate, not timed with a person), and a way to **print or save as
+PDF** (the tablet's "Save as PDF" is enough; no printer is needed).
+
+**No step needs to be rushed.** There are five break points (A to E) so you can
+stop and go on later, the same day or the next. Finish within a few days: the
+server keeps its logs for only 5 days.
 
 **Words used here**
 - **Console**: the black typing window on DigitalOcean.
@@ -47,8 +51,9 @@ Boxes: **K** = you type in the console. **B** = you do in the browser.
 7. **The console's paste problem.** If you see `^[[200~`, or a `>` prompt that
    will not finish: press Enter once, press `Ctrl-C` once (the same key pair used
    in the last sitting), and tell the lead before pasting the box again from its
-   first line. The deploy boxes (K13, K14, K16) and the append box (K29)
-   are **never** repeated without the lead.
+   first line. The deploy boxes (K13, K14, K16), the append box (K29) and the
+   "switch the planner off" box (under "If something goes wrong"; it changes the
+   settings file) are **never** repeated without the lead.
 
 ---
 
@@ -189,8 +194,11 @@ cd /root/nakuru-poultry-platform/deploy/server && out=$(cat .env app.env | grep 
 ```
 
 **You should see:** `no AI or picture key name`. **Paste back:** that line.
-**If a name is listed:** report only the name and `empty` or `HAS A VALUE`. A
-value: stop.
+**If a name is listed:** do not open it. Report the name and the word `empty` or
+`HAS A VALUE` only. A listed name that is **not** an AI credential (a key for an
+AI or picture company), or one like `NAKURU_PLANNER_PICTURE_CREDENTIAL` that
+shows `empty`, is **reported, not a failure**, as long as it is `empty` or the
+lead agrees. A name that is an AI credential holding a value is a stop (S9).
 
 ## K5. The switch and the AI stand-in
 
@@ -373,6 +381,13 @@ is harmless; containers `Started`; finally `Updated.` No line says `Traceback` o
 **Paste back:** did `Updated.` appear; were all ten `OK` lines there; any `error`
 or `Traceback` (yes or no, do not paste such a line).
 
+**If it prints `STOP: the front door is not on the new file`:** the deploy was
+refused. **Nothing was deployed:** the copy still runs the old version
+(`4aedfda`), with the front door restarted at K14. **Paste back** that `STOP` line
+and stop. The lead decides what happens next. Do not deploy any other way: at this
+sitting there is no other order. If the lead says to put the old front door back,
+use the first box under "If something goes wrong".
+
 **Stop at the first of:** `STOP:`, a `Stopped:` line, a missing `OK` line, or "have
 changes that are not yet reflected in a migration".
 
@@ -437,6 +452,8 @@ the box mentions "above 150"; that is not a warning.)
 Paste the **same box as K4** again.
 
 **You should see:** `no AI or picture key name`. **Paste back:** that line.
+**If a name is listed:** the same rule as at K4 (an empty or non-AI name is
+reported, not a failure; an AI credential holding a value is a stop).
 
 ## K22. Both stand-ins are on
 
@@ -696,8 +713,8 @@ date -u +%FT%TZ
 cd /root/nakuru-poultry-platform/deploy/server && sed -i '/^NAKURU_PLANNER_PICTURE_CREDENTIAL=/d' app.env; grep -c '^NAKURU_PLANNER_PICTURE_CREDENTIAL=' app.env; docker compose up -d --force-recreate web worker
 ```
 
-**You should see:** `0`, then web and worker `Started`. **Paste back:** the number
-and "Started" or not.
+**You should see:** `0`, then web and worker `Recreated`, then `Started`.
+**Paste back:** the number and "Started" or not.
 
 ## K28. Read the state: cleared
 
@@ -750,12 +767,15 @@ cd /root/nakuru-poultry-platform/deploy/server && sed -i '/^NAKURU_PLANNER_PICTU
 
 ## K33. Read the state: cleared, and the file as at the start
 
-Paste the **same box as K22**, then the **same box as K3**.
+Paste the **same box as K22**, then the **same box as K3**, then the **same box
+as K2**.
 
 **You should see:** `picture key setting holds a value: no`, `picture gate:
-stand-in`; the line count and both codes **the same as at K3**.
-**Paste back:** those lines and the three K3 lines.
-**If a code differs:** stop.
+stand-in`; the line count and both codes **the same as at K3**; the list of names
+**the same as at K2**.
+**Paste back:** those two state lines, the three K3 lines, and "names same" or
+what differs.
+**If a code or a name differs:** stop.
 
 ## K34. End time
 
@@ -852,6 +872,11 @@ Replace `START` with your number from K9.
 ```
 python3 /root/i002-t032-search.py START
 ```
+
+**Why there is no second, time-limited count:** K15 proved there was no "deploy
+stretch" (a time when the old front door ran while the website was stopped). So
+no log line is excused and there is nothing to count separately. Any match is a
+failure.
 
 **You should see:** `self-test, a real picture key is found: yes`, `self-test,
 the journal is read: yes`, lines starting `ok ... 0 matches` (among them
@@ -983,7 +1008,8 @@ bookmarks and the saved PDFs. **Do not switch the planner off.**
 # If something goes wrong
 
 - **Before K13:** stop. Nothing important has changed.
-- **If the front door does not start or the form does not answer at K14 or K15:**
+- **If the front door does not start or the form does not answer at K14 or K15,
+  or K16 refuses:**
   tell the lead. Only if the lead says so, put the old front door back:
 
 ```
@@ -995,7 +1021,7 @@ cd /root/nakuru-poultry-platform && git reset --keep 4aedfda162c7060d8fceaf153cb
   says so:
 
 ```
-cd /root/nakuru-poultry-platform/deploy/server && sed -i '/^NAKURU_PLANNER_PUBLIC=/d' app.env && grep -c '^NAKURU_PLANNER_PUBLIC=' app.env; docker compose up -d --wait --force-recreate web worker
+cd /root/nakuru-poultry-platform/deploy/server && sed -i '/^NAKURU_PLANNER_PUBLIC=on$/d' app.env && grep -c '^NAKURU_PLANNER_PUBLIC=' app.env; docker compose up -d --wait --force-recreate web worker
 ```
 
   **You should see:** `0`, then web and worker `Started`/`Healthy` lines; the
@@ -1018,13 +1044,17 @@ sign of a key, or of a request going to the picture company).
 
 The lead's forms, Confirm, delete and "Show pictures" presses then cannot be
 done; the lead records them as not done (S8). You can still type these into the
-browser's address bar, and each must show "This link has expired" (first two) or
-a small grey square (the others):
+browser's address bar, and each must show "This link has expired" (first three)
+or a small grey square (the last two):
 
 - `COPY-ADDRESS/planner/en/p/vaheaqat6l4diexmpbts/`
 - `COPY-ADDRESS/planner/sw/p/vjuu85ntle53mmh9g91g/`
+- `COPY-ADDRESS/planner/en/o4gzn78p2z7l8sp7iyox/`
 - `COPY-ADDRESS/planner/pic/d09d1d34e00e8a89b6c26f4eae9aa6f1/`
 - `COPY-ADDRESS/planner/pic/g98n7l7ta9i5yvy3www3/`
+
+**Paste back:** one line for each, in order: "expired", "grey square", or what
+you see instead. Do not paste or screenshot any address.
 
 If L3 did not run, the expected numbers change: K46 is unchanged (plus 6); B18 is
 Asked for 14, Refused 0, Step 2 plans 7, pictures 21.

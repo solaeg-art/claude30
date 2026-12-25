@@ -45,6 +45,7 @@ web address is recorded here.
 - K26 start; K34 end; time taken:
 - B16 Confirm while the pretend value was set; picture shown:
 - K33 app.env line count and both sha256 equal to K3:
+- K33 names list (K2 again) the same as at the start:
 - Steps komy could not do:
 - No runbook at 973f784 names this setting or its restart.
 

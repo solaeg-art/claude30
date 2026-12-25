@@ -10,12 +10,12 @@
 Initiative: I-003
 Title: Rental home app with checked video tours (Kenya first, Qatar later)
 Created: 2026-12-18T08:27:53Z
-Status: ready
-Current-owner: lead
+Status: readiness-rework
+Current-owner: delivery-slicer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: handoff v002 approved by komy (product-owner) against sha256:e5e4ecd7fc460de41155d672f9450693a7a2e28a065f8cf30c95fe2426c479a0 → next: lead
+Latest-handoff: execution rejection of handoff v002 (no emulator in cloud session, T-024), komy user-turn:2026-12-25/Yes, do both → next: delivery-slicer
 
 ## Profile
 Profile: sensitive
@@ -83,7 +83,7 @@ Current-handoff: v002
 | design/v006 | design | v006 | sha256:ab07e895f168136c0dd7249d26422855a92ec7a25b36f2b95878acd657d0851f | approved |
 | delivery/v001 | delivery | v001 | sha256:9efb59830faa45ff1c7047e466c0e5b4196f6118d4d3a3c4d7ed9b878ead2465 | approved |
 | handoff/v001 | handoff | v001 | sha256:b73e8afeb9f807b477151a5547c9204cfd6a35e4e9abfd11563fcdcf734a2958 | withdrawn |
-| handoff/v002 | handoff | v002 | sha256:e5e4ecd7fc460de41155d672f9450693a7a2e28a065f8cf30c95fe2426c479a0 | approved |
+| handoff/v002 | handoff | v002 | sha256:e5e4ecd7fc460de41155d672f9450693a7a2e28a065f8cf30c95fe2426c479a0 | invalidated |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -230,6 +230,7 @@ Current-handoff: v002
 | Q-130 | blocking | 6 | Data-owner, readiness F-006: Google account on trial phones. Recommended: a Google account is allowed on the trial phones only to install Google AR services and the fake-location test app from the Play store, holding no project data, and the app shows and records each AR support state | komy | lead | before handoff v002 is frozen | answered | Approved as recommended: a Google account on trial phones only to install Google AR services and the fake-location test app from the Play store, holding no project data, and the app shows and records each AR support state | komy; user-turn:2026-12-24/Approve all |
 | Q-131 | blocking | 6 | Risk-owner: a lost trial phone may hold one unfinished home reference point for up to 24 hours before automatic deletion. Recommended: accept this as covered by RISK-013 (exact home locations exposed), with stop condition S7 (a lost phone is reported to komy at once) | komy | lead | before handoff v002 is frozen | answered | Approved as recommended: a lost trial phone holding one unfinished home reference point for up to 24 hours is accepted as covered by RISK-013, with stop condition S7 (reported the same day, lead tells komy) | komy; user-turn:2026-12-24/Approve both |
 | Q-132 | blocking | 6 | Product-owner: in Q-082 worse than 10 percent, does an area exactly 10.0 percent off count as not worse? Recommended: yes, exactly 10.0 percent is not worse, matching exactly 5.0 percent counting as within (Q-128) | komy | lead | before handoff v002 is frozen | answered | Approved as recommended: an area exactly 10.0 percent off is not worse than 10 percent | komy; user-turn:2026-12-24/Approve both |
+| Q-133 | non-blocking | 6 | Test method without an emulator: the cloud session cannot run an Android emulator. Recommended: the computer runs ordinary tests of the app logic and screens with made-up input, and the checks that need a real phone move into the one-phone check in Kenya (TASK-004) | komy | lead | before handoff v003 is frozen | answered | Approved as recommended: computer-run tests of app logic and screens with made-up input, and the real-phone checks move into the one-phone check in Kenya (TASK-004) | komy; user-turn:2026-12-25/Yes, do both |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |
@@ -310,6 +311,7 @@ Coverage: handoff v002 sha256:e5e4ecd7fc460de41155d672f9450693a7a2e28a065f8cf30c
 | When | Key | Hash | Event | Detail |
 | --- | --- | --- | --- | --- |
 | 2026-12-24T19:53:27Z | handoff/v002 | sha256:e5e4ecd7fc460de41155d672f9450693a7a2e28a065f8cf30c95fe2426c479a0 | exported | commit=2855e98d306b7066bfab24644bd1bec07e2dc31d |
+| 2026-12-25T00:20:05Z | handoff/v002 | sha256:e5e4ecd7fc460de41155d672f9450693a7a2e28a065f8cf30c95fe2426c479a0 | rejected | route=readiness-rework; source=export commit 2855e98, handoff sha256:e5e4ecd7fc460de41155d672f9450693a7a2e28a065f8cf30c95fe2426c479a0, execution task .agent-pipeline/tasks/T-024.md; reason=Stop S5/S6: the building team's cloud session has no hardware virtualisation (no /dev/kvm), so the Android emulator that every automated criterion needs cannot run, readiness-002 F-010. komy chose to send the test method back to planning |
 
 ## Transition log
 | When | From | To | Owner | Evidence |
@@ -371,3 +373,5 @@ Coverage: handoff v002 sha256:e5e4ecd7fc460de41155d672f9450693a7a2e28a065f8cf30c
 | 2026-12-24T19:49:35Z | readiness-rework | readiness-review | independent-challenger | handoff v002 frozen sha256:e5e4ecd7fc460de41155d672f9450693a7a2e28a065f8cf30c95fe2426c479a0, rework of readiness-001 F-001..F-009, Q-125..Q-132 |
 | 2026-12-24T19:52:33Z | readiness-review | handoff-approval | human:komy (product-owner) | reviews/readiness-002.md READY on handoff v002 sha256:e5e4ecd7fc460de41155d672f9450693a7a2e28a065f8cf30c95fe2426c479a0 |
 | 2026-12-24T19:53:06Z | handoff-approval | ready | lead | handoff v002 approved by komy (product-owner) against sha256:e5e4ecd7fc460de41155d672f9450693a7a2e28a065f8cf30c95fe2426c479a0 |
+| 2026-12-25T00:20:05Z | ready | handoff-rejected | lead | execution rejected handoff/v002: Stop S5/S6: the building team's cloud session has no hardware virtualisation (no /dev/kvm), so the Android emulator that every automated criterion needs cannot run, readiness-002 F-010. komy chose to send the test method back to planning (route readiness-rework) |
+| 2026-12-25T00:20:09Z | handoff-rejected | readiness-rework | delivery-slicer | execution rejection of handoff v002 (no emulator in cloud session, T-024), komy user-turn:2026-12-25/Yes, do both |

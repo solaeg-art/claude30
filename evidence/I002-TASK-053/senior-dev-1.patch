@@ -1,0 +1,1383 @@
+diff --git a/docs/evidence/I002-TASK-053-evidence.md b/docs/evidence/I002-TASK-053-evidence.md
+new file mode 100644
+index 0000000..ae622d1
+--- /dev/null
++++ b/docs/evidence/I002-TASK-053-evidence.md
+@@ -0,0 +1,195 @@
++# I-002 TASK-053 (SLICE-012): the picture slice proven end to end on a closed local copy
++
++Made-up data only (CON-004). Both AI stand-ins; no key, nothing sent outside localhost. Base of this task:
++0fec947 (= origin/main). Slice Base-sha: e9ba68db22d30f3dc37f810c0cd66e1b08e8ebfc. This file sits beside the
++earlier, unrelated `TASK-053-evidence.md` (printed boxes), which is unchanged.
++
++**No production code changed.** The run showed no fault. New: two test files, this file and
++`I002-TASK-053/`.
++
++## What was run
++
++| Criterion | Run by | Result |
++| --- | --- | --- |
++| AC1 (money, moved clock) | `tests/test_planner_slice012_money.py` (4 tests; CI) | passed |
++| AC2 (timed, closed copy) | `I002-TASK-053/run_timed.py` (local only; output `I002-TASK-053/run_timed_result.txt`) | all checks passed |
++| AC3 (whole journey) | `tests/test_planner_slice012_journey.py` (2 tests; CI) | passed |
++| AC4 (slice-wide) | `I002-TASK-053/ac4_diff.sh` (output `ac4_diff.txt`), full suite | diff within the allowed paths; suite 0 failed |
++
++## AC1: amounts at every step (KES: recorded, open, free; requests = sent to the picture stand-in so far)
++
++The tests assert each row exactly. They also check after every money step that recorded plus open is at most
++the month's budget plus its recorded passes. Run with `-s` to print the rows.
++
++### NFR-007 scenario (budget 150, per-plan limit 30, hold 10; a picture costs 8 unless said)
++
++| Date (2027, EAT) | Step | Recorded | Open | Free | Requests |
++| --- | --- | ---: | ---: | ---: | ---: |
++| 01-12 10:00 | a start that failed releases at once | 0 | 0 | 150 | 0 |
++| 01-12 10:00 | A to E start; F gets the pause message | 0 | 150 | 0 | 0 |
++| 01-13 10:00 | A confirms while paused, picture 2 fails (not billed) | 16 | 134 | 0 | 3 |
++| 01-13 10:00 | A opens: picture 2 made, rest 6 released | 24 | 120 | 6 | 4 |
++| 01-17 11:00 | C confirms, 3 pictures running (B opened 14 and 17 Jan) | 24 | 120 | 6 | 4 |
++| 01-17 11:00 | C picture 1 costs 14: the 4 above its hold comes from free room | 38 | 110 | 2 | 5 |
++| 01-17 11:00 | picture 2 costs 14: 2 from free room, **pass of 2** | 52 | 100 | -2 | 6 |
++| 01-17 11:00 | picture 3 costs 14: **pass of 4** | 66 | 90 | -6 | 7 |
++| 01-18 10:00 | new start paused; D confirms and opens: "could not be made now", no request | 66 | 90 | -6 | 7 |
++| 01-19 10:59 | B and E (unconfirmed) released by the hourly job | 66 | 30 | 54 | 7 |
++| 01-19 10:59 | D's pictures made with no visit | 90 | 0 | 60 | 10 |
++| 01-20 10:00 | B confirms late, check passes: 3 pictures | 114 | 0 | 36 | 13 |
++| 01-30 10:00 | G starts | 114 | 30 | 6 | 13 |
++| 01-30 10:00 | E confirms late, check fails: no request, then or at a later visit | 114 | 30 | 6 | 13 |
++| 02-01 00:00 | February: G's set-aside carried over | 0 | 30 | 120 | 13 |
++| 02-06 10:59 | G released | 0 | 0 | 150 | 13 |
++| 02-26 10:00 | H to M start | 0 | 150 | 0 | 13 |
++| 02-26 10:00 | H's 3 pictures cost 20 each: **passes of 10, 10, 10** | 60 | 120 | -30 | 16 |
++| 02-28 10:00 | new start paused; I confirms and opens: blocked, no request | 60 | 120 | -30 | 16 |
++| 03-01 00:00 | March: I, J, K, M carried over | 0 | 120 | 30 | 16 |
++| 03-01 00:00 | I's pictures made with no visit | 24 | 90 | 36 | 19 |
++| 03-05 10:59 | J, K, M released | 24 | 0 | 126 | 19 |
++
++Passes recorded: 5; budget-passed alerts: 5. In C's case the excess above holds is 12: 6 from free room, then
++6 as passes. In H's case there was no free room: 30 above holds, 30 passed. No plan has more than 3 pictures.
++Every unconfirmed set-aside is still open 1 second before its release time and released within the hour after.
++
++### VER-037 heavier-picture fixture (budget 1,000, set-aside 30, hold 10, call slots 1)
++
++| Step | Recorded | Open | Free | Requests |
++| --- | ---: | ---: | ---: | ---: |
++| Confirm: set-aside 30 | 0 | 30 | 970 | 0 |
++| picture 1 costs 14 (4 above its hold, from the rest) | 14 | 16 | 970 | 1 |
++| picture 2 costs 14 (rest 2) | 28 | 2 | 970 | 2 |
++| picture 3's hold does not fit: rest 2 released at once; "could not be made now" | 28 | 0 | 972 | 2 |
++| next counted visit, room ample: picture 3 from free room (hold 10, costs 8, 2 goes back) | 36 | 0 | 964 | 3 |
++| other case, free room 9.99 (under one hold): not requested | 28 | 0 | 9.99 | 2 |
++
++### VER-037 7-day fixture with real pictures (budget 300, limit 30, 180 recorded on 1 March)
++
++D confirms on 7 March outside a harm pause (the harm pause is SLICE-014), so D's pictures are made then.
++
++| Date (2027) | Step | Recorded | Open | Free | Requests |
++| --- | --- | ---: | ---: | ---: | ---: |
++| 03-02 10:00 | A to D start; a fifth at 11:00 paused | 180 | 120 | 0 | 0 |
++| 03-04 | A confirms, pictures 24; still paused | 204 | 90 | 6 | 3 |
++| 03-07 | D confirms, pictures 24 (B opened 5 and 8 March) | 228 | 60 | 12 | 6 |
++| 03-09 10:59 | B and C released | 228 | 0 | 72 | 6 |
++| 03-10 | F starts | 228 | 30 | 42 | 6 |
++| 03-11 | B confirms late: passes, pictures 24 | 252 | 30 | 18 | 9 |
++| 03-13 | C (confirmed 12, opened 13): no room, fixed line, no request | 252 | 30 | 18 | 9 |
++| 03-31 | F long past 7 days, released; a new plan starts | 252 | 30 | 18 | 9 |
++| 04-01 | April: set-aside carried over | 0 | 30 | 270 | 9 |
++
++### Where each VER-037 (v041) clause is proven
++
++Tests named `slice012` are new (in `test_planner_slice012_money.py`); the others existed at 0fec947.
++
++| Clause | Test |
++| --- | --- |
++| Start until new plans pause; budget holds after each request; pause message without "until next month" | task049_pot `test_ac1_plans_start_until_the_pot_pauses_...`; slice012 `test_ac1_the_nfr_007_scenario_...` |
++| Failed step 1 starts release at once | task049_pot `test_ac1_a_start_that_shows_nothing_and_delete_now_release_at_once`; scenario |
++| Confirm while paused: pictures from the set-aside | scenario (A) |
++| 7-day fixture | task049_pot `test_ac2_and_ac5_the_7_day_fixture_amount_by_amount_...`; slice012 `..._the_7_day_fixture_with_real_pictures` |
++| Unused amounts released when step 2 is shown with all pictures | task051_money `test_ac5_the_rest_goes_when_step_2_is_shown_with_all_pictures`; scenario |
++| Month change carry-over | task049_pot `test_ac1_the_month_change_also_brings_the_pot_back`; scenario |
++| No plan shows more than 3 pictures | scenario; task052_page `test_ac2_each_picture_is_where_it_belongs` |
++| Picture stop with the budget full: new plan starts, sets nothing aside, earlier set-asides kept | task049_pot `test_ac1_a_stopped_gate_starts_a_plan_with_no_pictures_...` |
++| Costs above holds pass the budget: recorded, alerted, nothing starts until back within or the month changes | task049_pot `test_ac1_a_pass_is_recorded_alerted_...`; task051_money `test_ac4_over_budget_fails_with_the_rest_kept_...`; scenario |
++| A blocked confirmed plan gets step 2 at once with the fixed line, pictures with no visit later | task052_wait `test_ac3_over_budget_lays_the_page_out_without_waiting`; scenario (D, I) |
++| Heavier-picture fixture, including the free room smaller than a hold | slice012 `test_ac1_ver_037_the_heavier_picture_fixture` |
++| A failed automatic attempt is retried at visits only; a released rest gets no automatic attempt | task051_money `test_ac4_a_failed_automatic_attempt_is_left_for_a_visit` |
++| Per-plan limit at least 3 holds (inspection: KES 20 >= 3 x 6) | task049_settings_restore `test_ac6_3_holds_over_the_limit_...`, `test_ac6_the_settings_in_force_hold_komys_k9_values` |
++| What is left of a hold goes back where it came from | heavier fixture (free room); task051_money `test_ac4_billed_and_unbilled_failures` (rest) |
++| A billed failed request is recorded and settled | task051_money `test_ac4_billed_and_unbilled_failures` |
++
++Excluded, as SLICE-014's (harm pause and remade step 2): the held-result and kept-then-noticed fixtures of
++VER-024, a press during a harm pause, and the remade step 2 cases (Q-217 remade, Q-221).
++
++## AC2: VER-202's picture clauses
++
++Full output in `I002-TASK-053/run_timed_result.txt`; run on 4 CPUs.
++
++- Layout: `gunicorn config.wsgi --bind 127.0.0.1:<port> --workers 2` with
++  `GUNICORN_CMD_ARGS="--threads 8 --timeout 120"` (2 threaded workers), planner on; a separate
++  `manage.py worker` process (`worker_launch.py`); two databases of the run's own; test settings (no HTTPS
++  front door, no Caddy, no Docker). Picture stand-in delayed 140 s, Claude stand-in 30 s.
++- 3 pictures running (131 s measured): slowest sign-in or group-buying page 0.070 s (limit 2 s). Two made-up
++  SMS queued a minute apart were sent after 59.8 s and 59.1 s; the outbox job ran in all 3 minute slots.
++- 4 Confirms waiting: a fifth request got the busy message (new plan 0.097 s, Confirm 0.032 s); slowest page
++  0.056 s; the four Confirms answered step 2 after 104.0, 104.1, 104.1 and 104.0 s (limit 110 s). Part 1's
++  Confirm answered after 104.0 s.
++- The pictures were slower than the wait on purpose, so these Confirms show the longest wait, not the picture
++  arrival. No traceback, worker timeout, kill or failed job in either process.
++
++To repeat (PostgreSQL running, the environment holding `requirements.txt`, `NAKURU_ENV_FILE` set):
++`python docs/evidence/I002-TASK-053/run_timed.py` (about 5 minutes).
++
++## AC3: the whole journey
++
++Two made-up farmers, one English and one Swahili, through the planner's addresses with the real picture loop:
++form, step 1, Confirm, step 2 with picture 1 under the band directly above the drawing and pictures 2 and 3
++below, "What we keep" naming the picture company, the picture addresses answering the stand-in's picture,
++delete-now removing the plan, its picture rows and its set-aside (the addresses then no longer answer the
++picture). One farmer's picture 2 fails: the fixed line shows, "Open for help" does not retry it, the next
++counted visit does. Run twice, so that each language is once the failing one.
++
++komy's page afterwards equals the run: "7 requested, 6 made, 1 not made (1 short); 0 costs estimated. Step 2
++pages after Confirm: 1 with all pictures within 120 seconds, 1 missed"; picture cost recorded KES 21.24 (6 x
++3.54); set-asides open KES 0; asked for 4 (2 step 1, 2 Confirm); step 2 plans made 2.
++
++## AC4: slice-wide checks against e9ba68d
++
++`I002-TASK-053/ac4_diff.txt`:
++
++- Shared files, added lines only: `apps/core/jobs.py` +1 -0, `apps/ops/inventory.py` +78 -0,
++  `config/settings/base.py` +8 -0.
++- Outside `apps/planner/`, `templates/planner/`, `tests/` and `docs/evidence/`: those three files only. No
++  `deploy/`, runbook, dependency or CI change.
++- Check, lists, Claude client, money count and the three kept templates unchanged; `wording.json` +84 -0;
++  migrations 0016 to 0019 added, none changed; no evidence file present at Base-sha changed.
++
++### Every changed existing test line since e9ba68d, with its allowance
++
++"Packet" = handoff v051 "Planner tests at the base", allowed by komy 2026-12-21 (K8, receipt
++user-turn:2026-12-21/Allow them). Line numbers are those the allowance names.
++
++| File and line(s) | Task | Allowance record |
++| --- | --- | --- |
++| `tests/test_planner_form.py` 411-413 | TASK-048 | Packet |
++| `tests/test_planner_migration_check.py` 107 (adds `planner_picturelaunch`, plus one comment line) | TASK-048 | komy, T-077 record (user-turn:2026-12-21/Allow it (Recommended)) |
++| `tests/test_planner_t073_refusal_reasons.py` 540 (adds `no_pictures`) | TASK-048 | komy, T-077 record (user-turn:2026-12-22/Allow both (Recommended)) |
++| `tests/test_planner_task023.py` 208 (newest migration) | TASK-048, 049, 051 | komy: T-077 record (2026-12-22 "Allow both"), T-078 record (user-turn:2026-12-22/Allow it (Recommended)), T-080 record (user-turn:2026-12-23/Allow it (Recommended)) |
++| `tests/test_planner_task023.py` 282-283 (table set) | TASK-048, 051 | komy: T-077 record (user-turn:2026-12-22/Allow it (Recommended)), T-080 record (user-turn:2026-12-23) |
++| `tests/test_planner_migration_check.py` 107-108 (adds `planner_picture`) | TASK-051 | komy, T-080 record (user-turn:2026-12-23/Allow it (Recommended)) |
++| `tests/test_planner_task029.py` 286 (one line became two) | TASK-052 | Packet |
++| `tests/test_planner_task030.py` 244 (and one added line) | TASK-052 | Packet |
++| `tests/test_planner_task034_band.py` 35-58 | TASK-052 | Packet |
++| `tests/test_log_limits_deploy.py` 73 (digest of `logs.py`) | TASK-052 | komy, T-081 record (2026-12-24, "Allow it (Recommended)") |
++
++No other existing test line is changed. TASK-053 changes none.
++
++## Full suite
++
++`python -m pytest --create-db -q -p no:randomly -rs --durations=0 --durations-min=1.0`, once, on 0fec947 plus
++this task's files: **6622 passed, 6 skipped, 0 failed** (exit 0). That is the CI base (6615 passed, 7 skipped) plus
++the 6 new tests, with one skip fewer locally (the browser test that skips in CI runs here). Expected in CI:
++6621 passed, 7 skipped. The 6 skips: the timed and opt-in local runs (5) and `logrotate` not installed (1).
++
++Run time: 51 minutes 5 seconds (wall clock) with the new tests. The new tests take about 20 seconds in the
++suite (the NFR-007 scenario 6.4 s, the two journeys 5.4 s and 5.3 s, the 7-day fixture 2.6 s), so without
++them about 50 minutes 45 seconds. That "before" figure is worked out, not measured by a second run.
++
++## Limits (recorded, no change)
++
++- A billed answer arriving after the 150-second call limit: the hold is recorded as an estimate and the real
++  bill could differ. "Real cost" in AC1 means the recorded cost.
++- A restore's reconcile re-creates set-asides with no room check.
++- A late Confirm under a closed gate appears in no late count on komy's page.
++- Token prices are in the picture money fingerprint: a copy with older recorded picture settings admits no
++  picture until the re-sizing step runs. For TASK-054: a copy with none recorded is accepted
++  (`settings_match`); whether the hosted copy has any is checked there.
++- The first-showing count (NFR-002) is taken only where the picture loop has started; the journey starts it
++  before the first Confirm.
++- AC2 is a local run with test settings on this environment, not the hosted copy (that is sitting B). CI does
++  not run it.
++- AC1's pictures are made by calling the loop's wake and the call from the test; the real loop and its
++  threads are exercised in AC2, AC3 and TASK-051's loop tests.
+diff --git a/docs/evidence/I002-TASK-053/ac4_diff.sh b/docs/evidence/I002-TASK-053/ac4_diff.sh
+new file mode 100644
+index 0000000..efe7102
+--- /dev/null
++++ b/docs/evidence/I002-TASK-053/ac4_diff.sh
+@@ -0,0 +1,18 @@
++#!/bin/sh
++# I-002 TASK-053 AC4: the slice-wide diff against the packet's Base-sha. Run from the repository root with
++# new files marked (`git add -N .`, then `git reset`), so that they appear in the lists.
++B=e9ba68db22d30f3dc37f810c0cd66e1b08e8ebfc
++run() { echo; echo "\$ $*"; "$@"; }
++echo "Base-sha $B; head $(git rev-parse HEAD) plus this task's uncommitted files"
++run git diff --numstat $B -- apps/core/jobs.py config/settings/base.py apps/ops/inventory.py
++echo; echo "Changed paths outside apps/planner/, templates/planner/, tests/ and docs/evidence/:"
++git diff --name-status $B -- . ':!apps/planner' ':!templates/planner' ':!tests' ':!docs/evidence'
++run git diff --name-status $B -- deploy .github requirements.txt pyproject.toml Dockerfile docs/runbooks
++run git diff --name-status $B -- apps/planner/check.py apps/planner/lists apps/planner/client.py apps/planner/money_count.py templates/planner/_front_link.html templates/planner/_marker.html templates/planner/_tab.html
++run git diff --numstat $B -- apps/planner/wording.json
++run git diff --name-status $B -- apps/planner/migrations
++echo; echo "Evidence files present at Base-sha that were changed or removed:"
++git diff --diff-filter=MDRT --name-status $B -- docs/evidence
++echo; echo "Existing test files changed or removed (added, removed lines):"
++git diff --diff-filter=MDRT --numstat $B -- tests
++run git diff --diff-filter=MDRT -U0 $B -- tests
+diff --git a/docs/evidence/I002-TASK-053/ac4_diff.txt b/docs/evidence/I002-TASK-053/ac4_diff.txt
+new file mode 100644
+index 0000000..684065c
+--- /dev/null
++++ b/docs/evidence/I002-TASK-053/ac4_diff.txt
+@@ -0,0 +1,145 @@
++Base-sha e9ba68db22d30f3dc37f810c0cd66e1b08e8ebfc; head 0fec9471e5c41f61a66b518b4ab5f98c06c9306e plus this task's uncommitted files
++
++$ git diff --numstat e9ba68db22d30f3dc37f810c0cd66e1b08e8ebfc -- apps/core/jobs.py config/settings/base.py apps/ops/inventory.py
++1	0	apps/core/jobs.py
++78	0	apps/ops/inventory.py
++8	0	config/settings/base.py
++
++Changed paths outside apps/planner/, templates/planner/, tests/ and docs/evidence/:
++M	apps/core/jobs.py
++M	apps/ops/inventory.py
++M	config/settings/base.py
++
++$ git diff --name-status e9ba68db22d30f3dc37f810c0cd66e1b08e8ebfc -- deploy .github requirements.txt pyproject.toml Dockerfile docs/runbooks
++
++$ git diff --name-status e9ba68db22d30f3dc37f810c0cd66e1b08e8ebfc -- apps/planner/check.py apps/planner/lists apps/planner/client.py apps/planner/money_count.py templates/planner/_front_link.html templates/planner/_marker.html templates/planner/_tab.html
++
++$ git diff --numstat e9ba68db22d30f3dc37f810c0cd66e1b08e8ebfc -- apps/planner/wording.json
++84	0	apps/planner/wording.json
++
++$ git diff --name-status e9ba68db22d30f3dc37f810c0cd66e1b08e8ebfc -- apps/planner/migrations
++A	apps/planner/migrations/0016_picture_company.py
++A	apps/planner/migrations/0017_plan_no_pictures.py
++A	apps/planner/migrations/0018_picture_pot.py
++A	apps/planner/migrations/0019_pictures.py
++
++Evidence files present at Base-sha that were changed or removed:
++
++Existing test files changed or removed (added, removed lines):
++1	1	tests/test_log_limits_deploy.py
++3	3	tests/test_planner_form.py
++2	1	tests/test_planner_migration_check.py
++1	1	tests/test_planner_t073_refusal_reasons.py
++2	2	tests/test_planner_task023.py
++2	1	tests/test_planner_task029.py
++2	1	tests/test_planner_task030.py
++19	20	tests/test_planner_task034_band.py
++
++$ git diff --diff-filter=MDRT -U0 e9ba68db22d30f3dc37f810c0cd66e1b08e8ebfc -- tests
++diff --git a/tests/test_log_limits_deploy.py b/tests/test_log_limits_deploy.py
++index 184bd24..7852b2f 100644
++--- a/tests/test_log_limits_deploy.py
+++++ b/tests/test_log_limits_deploy.py
++@@ -73 +73 @@ BASE_SHA256 = {
++-    "apps/planner/logs.py": "9ae9148ef1f2fd02facc1f495256d78e3de39eecc5dde6ff635c7d4746ac75c3",
+++    "apps/planner/logs.py": "608e8323b960a360a5ec14bbdef4b3c8704f4762fa5517fd2a16bce25929a553",
++diff --git a/tests/test_planner_form.py b/tests/test_planner_form.py
++index 0c01720..822bc81 100644
++--- a/tests/test_planner_form.py
+++++ b/tests/test_planner_form.py
++@@ -411,3 +411,3 @@ def test_ac3_the_notice_names_the_new_answers_and_no_budget_band(client, lang):
++-    # the picture-company line belongs to SLICE-012: the notice keeps its
++-    # Anthropic sentence only
++-    assert "picture" not in notice.lower() and "mchoro" not in notice.lower()
+++    # the notice holds exactly the picture-company line the status record allows (slot 7,
+++    # after the Anthropic sentence; SLICE-012, ADR-021 (5)), once, and still no budget band (line 410)
+++    assert notice.count(wording.notice(lang, Arrangement.STANDARD)[7]) == 1
++diff --git a/tests/test_planner_migration_check.py b/tests/test_planner_migration_check.py
++index c8c803f..c7ac09a 100644
++--- a/tests/test_planner_migration_check.py
+++++ b/tests/test_planner_migration_check.py
++@@ -107 +107,2 @@ def test_planner_database_holds_only_the_plan_table_and_the_record():
++-    assert tables == {Plan._meta.db_table, "django_migrations"}, tables
+++    # TASK-048 (ADR-021 (2), (8)): the one-row picture launch record is the only other table
+++    assert tables == {Plan._meta.db_table, "django_migrations", "planner_picturelaunch", "planner_picture"}, tables
++diff --git a/tests/test_planner_t073_refusal_reasons.py b/tests/test_planner_t073_refusal_reasons.py
++index 617ab66..6c57146 100644
++--- a/tests/test_planner_t073_refusal_reasons.py
+++++ b/tests/test_planner_t073_refusal_reasons.py
++@@ -540 +540 @@ def test_ac4_withheld_and_shown_replies_leave_no_reason_ordinal_word_or_reply_te
++-        "kept_at"]
+++        "kept_at", "no_pictures"]
++diff --git a/tests/test_planner_task023.py b/tests/test_planner_task023.py
++index 88b6db6..dd5a611 100644
++--- a/tests/test_planner_task023.py
+++++ b/tests/test_planner_task023.py
++@@ -208 +208 @@ OLD_RELEASE = "0006_limits_check_and_counts"   # the last planner migration at 1
++-FINAL = "0012_plan_set_aside_link_and_release_facts"
+++FINAL = "0019_pictures"
++@@ -283 +283 @@ def test_ac3_a_copy_upgraded_from_the_old_release_holds_no_old_shape_plan():
++-            Plan._meta.db_table, "django_migrations"}
+++            Plan._meta.db_table, "django_migrations", "planner_picturelaunch", "planner_picture"}
++diff --git a/tests/test_planner_task029.py b/tests/test_planner_task029.py
++index 8b869ef..ab37d71 100644
++--- a/tests/test_planner_task029.py
+++++ b/tests/test_planner_task029.py
++@@ -286 +286,2 @@ def test_the_drawing_is_at_most_300_kb_the_page_without_it_at_most_100_kb_and_no
++-    assert "<script" not in page and not re.search(r"<link\b|<img\b|@import|@font-face", page)
+++    assert all(a.startswith("/planner/pic/") for a in re.findall(r'<img\b[^>]*?\bsrc="([^"]*)"', page)) and len(re.findall(r"<img\b", page)) == len(re.findall(r'<img\b[^>]*?\bsrc="', page))
+++    assert not re.search(r"<script|<link\b|<iframe|@import|@font-face|(?:src|href|action)=[\"'](?:[a-z]+:)?//", page)
++diff --git a/tests/test_planner_task030.py b/tests/test_planner_task030.py
++index ab649df..e426610 100644
++--- a/tests/test_planner_task030.py
+++++ b/tests/test_planner_task030.py
++@@ -244 +244 @@ def test_ac1_the_section_adds_no_token_to_any_address_and_loads_nothing(kind):
++-    for marker in ("<script", "<img", "<iframe", "<link", "@import") + (("url(",) if kind == "step1" else ()):
+++    for marker in ("<script", "<iframe", "<link", "@import") + (("<img", "url(",) if kind == "step1" else ()):
++@@ -245,0 +246 @@ def test_ac1_the_section_adds_no_token_to_any_address_and_loads_nothing(kind):
+++    assert len(re.findall(r"<img\b", page)) == len(re.findall(r'<img\b[^>]*?\bsrc="/planner/pic/', page))
++diff --git a/tests/test_planner_task034_band.py b/tests/test_planner_task034_band.py
++index f6c4c9a..5e1bc37 100644
++--- a/tests/test_planner_task034_band.py
+++++ b/tests/test_planner_task034_band.py
++@@ -34,0 +35,2 @@ def test_the_band_line_is_in_the_wording_list_in_both_languages_made_up_and_unap
+++# TASK-052 (the packet's allowed change): the band line is on every step 2 page whose picture 1 is made,
+++# in the page's language, and on no step 1 page and no step 2 page whose picture 1 is not made.
++@@ -36,5 +38,9 @@ def test_the_band_line_is_in_the_wording_list_in_both_languages_made_up_and_unap
++-def test_no_step_1_or_step_2_page_holds_the_band_line(lang):
++-    lines = [re.sub(r"\s+", " ", wording.text(KEY, l)) for l in LANGS]
++-    pages = [Client().get(f"/planner/{lang}/").content.decode()]                     # the step 1 form
++-    token = _token(lang)
++-    pages.append(Client().post(f"/planner/{lang}/submit/", {**BASE, "form_token": token}).content.decode())   # the step 1 plan page
+++def test_the_band_line_is_only_on_a_step_2_page_whose_picture_1_is_made(lang):
+++    from apps.core import policy
+++    from apps.planner.models import Picture
+++    from tests.test_planner_task029 import _open, _row
+++
+++    lines = {l: re.sub(r"\s+", " ", wording.text(KEY, l)) for l in LANGS}
+++    start = _token(lang)
+++    pages = [Client().get(f"/planner/{lang}/").content.decode(),                        # the step 1 form
+++             Client().post(f"/planner/{lang}/submit/", {**BASE, "form_token": start}).content.decode()]
++@@ -42 +48 @@ def test_no_step_1_or_step_2_page_holds_the_band_line(lang):
++-        _, page = _confirmed(lang, values)                                              # the step 2 page, with its drawing block
+++        token, page = _confirmed(lang, values)                                           # step 2, picture 1 not made
++@@ -45,14 +51,7 @@ def test_no_step_1_or_step_2_page_holds_the_band_line(lang):
++-    for page in pages:
++-        assert KEY not in page
++-        text = _plain(page)
++-        for line in lines:
++-            assert line not in text and line not in page
++-
++-
++-def test_no_template_or_module_names_the_band_line():
++-    hits = []
++-    for folder in ("apps", "templates", "config"):
++-        for path in (ROOT / folder).rglob("*"):
++-            if path.is_file() and path.suffix in (".py", ".html", ".txt") and KEY in path.read_text(encoding="utf-8", errors="ignore"):
++-                hits.append(str(path.relative_to(ROOT)))
++-    assert hits == []
+++    assert all(line not in _plain(page) and line not in page and KEY not in page
+++               for page in pages for line in lines.values())
+++    with policy.system_scope("planner test: a made picture 1"):
+++        assert Picture.objects.filter(plan_id=_row(token).pk, number=1).update(state=Picture.MADE, data=b"made up") == 1
+++    page = _open(lang, token)
+++    assert KEY not in page
+++    assert [_plain(page).count(lines[other]) for other in LANGS] == [int(other == lang) for other in LANGS]
+diff --git a/docs/evidence/I002-TASK-053/run_timed.py b/docs/evidence/I002-TASK-053/run_timed.py
+new file mode 100644
+index 0000000..a854cf6
+--- /dev/null
++++ b/docs/evidence/I002-TASK-053/run_timed.py
+@@ -0,0 +1,396 @@
++"""I-002 TASK-053 AC2 (VER-202's picture clauses): a timed run on a closed local copy with the hosted copy's
++process layout. Local only (not a pytest test; CI does not run it).
++
++Web: `gunicorn config.wsgi --bind 127.0.0.1:<port> --workers 2` with GUNICORN_CMD_ARGS="--threads 8
++--timeout 120" and the planner on. Worker: a separate process running `manage.py worker` (worker_launch.py).
++Two databases of this run's own, made new each time; test settings; both AI stand-ins; made-up data only;
++nothing leaves localhost.
++
++Part 1: one confirmed plan whose 3 pictures run on the delayed stand-in: sign-in and group-buying pages are
++timed, and a made-up SMS queued each minute must be sent by the worker's outbox job.
++Part 2: 4 Confirm requests waiting for slow pictures: the same pages timed, a fifth planner request, and the
++seconds of each Confirm from its press.
++
++From the repository root, with the environment that holds requirements.txt and NAKURU_ENV_FILE naming a local
++env file of synthetic credentials:
++
++    python docs/evidence/I002-TASK-053/run_timed.py
++
++Writes run_timed_result.txt beside itself; exits 1 on a failed check."""
++import json
++import os
++import re
++import socket
++import subprocess
++import sys
++import tempfile
++import threading
++import time
++from decimal import Decimal
++from pathlib import Path
++
++ROOT = Path.cwd()
++HERE = Path(__file__).resolve().parent
++sys.path.insert(0, str(ROOT))
++os.environ["DJANGO_SETTINGS_MODULE"] = "config.settings.test"
++os.environ["NAKURU_DB_NAME"] = "nakuru_i002t053_run"
++os.environ["NAKURU_DB_PLANNER_NAME"] = "nakuru_i002t053_run_planner"
++os.environ["NAKURU_PLANNER_PUBLIC"] = "on"
++
++PICTURE_DELAY = 140          # seconds: longer than the Confirm wait, and across at least 2 job minutes
++CLAUDE_DELAY = 30            # seconds: the Claude stand-in's own delay in the web processes
++PAGE_LIMIT = 2.0
++CONFIRM_LIMIT = 110.0
++
++from config import envfile  # noqa: E402
++
++envfile.load()
++
++
++def databases():
++    import psycopg
++
++    admin = psycopg.connect(
++        host=os.environ.get("NAKURU_DB_HOST", "localhost"), port=os.environ.get("NAKURU_DB_PORT", "5432"),
++        dbname="postgres", user=os.environ["NAKURU_DB_OWNER_USER"], password=os.environ["NAKURU_DB_OWNER_PASSWORD"],
++        autocommit=True)
++    for name in (os.environ["NAKURU_DB_NAME"], os.environ["NAKURU_DB_PLANNER_NAME"]):
++        admin.execute(f'DROP DATABASE IF EXISTS "{name}" WITH (FORCE)')
++        admin.execute(f'CREATE DATABASE "{name}"')
++    admin.close()
++
++
++databases()
++
++import django  # noqa: E402
++
++django.setup()
++
++from django.conf import settings  # noqa: E402
++from django.core.management import call_command  # noqa: E402
++from django.db import connections  # noqa: E402
++
++from apps.core import clock, policy  # noqa: E402
++from apps.core.models import JobRun  # noqa: E402
++from apps.core.policy import Actor  # noqa: E402
++from apps.ledger import standin as ledger_standin  # noqa: E402
++from apps.orders.models import GroupOrder  # noqa: E402
++from apps.parties.models import Account  # noqa: E402
++from apps.planner import limits, wording  # noqa: E402
++from apps.planner.models import ClaudeRate, Picture, Plan  # noqa: E402
++from apps.sms import outbox  # noqa: E402
++from apps.sms.models import OutboxMessage  # noqa: E402
++from tests import factories  # noqa: E402
++from tests.planner_plan_fixtures import case_by_name  # noqa: E402
++from tests.test_planner_threads import CSRF, FORM_TOKEN, Browser, helper_phone  # noqa: E402
++
++VALUES = case_by_name("fr002_example")
++report, failures = [], []
++
++
++def say(line=""):
++    report.append(line)
++    print(line, flush=True)
++
++
++def check(good, line):
++    say(f"{'PASS' if good else 'FAIL'}  {line}")
++    if not good:
++        failures.append(line)
++
++
++def plain(page):
++    return re.sub(r"\s+", " ", re.sub(r"<[^>]*>", " ", page))
++
++
++def holds_text(page, key):
++    return plain(wording.text(key, "en")) in plain(page)
++
++
++# ------------------------------------------------------------ the made-up world
++
++call_command("migrate", database="default", verbosity=0)
++call_command("migrate", database="planner", verbosity=0)
++ledger_standin.reset_for_tests()
++account = Account.objects.create_account("+254799100000", is_komy=True)
++world = factories.build_world(Actor(account_id=str(account.id), role="komy"))
++factories.register_farmer(world)
++factories.open_order(world)
++with policy.system_scope("planner run: the made-up order"):
++    order_id = GroupOrder.objects.order_by("created_at").values_list("id", flat=True).first()
++    phone = helper_phone(world)
++factories.deliver_outbox()
++ClaudeRate.objects.create(kes_per_usd=Decimal("100"), set_at=clock.now())
++
++work = Path(tempfile.mkdtemp())
++sms_file = work / "sms.jsonl"
++sms_file.touch()
++
++
++def free_port():
++    with socket.socket() as probe:
++        probe.bind(("127.0.0.1", 0))
++        return probe.getsockname()[1]
++
++
++class Web:
++    port = free_port()
++
++
++web_env = {**os.environ, "NAKURU_PLANNER_STANDIN_DELAY": str(CLAUDE_DELAY),
++           "GUNICORN_CMD_ARGS": "--threads 8 --timeout 120"}
++worker_env = {**os.environ, "NAKURU_T053_PICTURE_DELAY": str(PICTURE_DELAY), "NAKURU_T053_SMS_FILE": str(sms_file),
++              "PYTHONUNBUFFERED": "1"}
++web_command = [str(Path(sys.executable).parent / "gunicorn"), "config.wsgi", "--bind", f"127.0.0.1:{Web.port}",
++               "--workers", "2"]
++worker_command = [sys.executable, str(HERE / "worker_launch.py")]
++web_log, worker_log = open(work / "web.log", "wb"), open(work / "worker.log", "wb")
++web = subprocess.Popen(web_command, cwd=ROOT, env=web_env, stdout=web_log, stderr=subprocess.STDOUT)
++worker = None
++
++timings = {}                       # (part, request) -> [seconds]
++statuses = {}
++
++
++def timed(part, name, browser, method, path, fields=None, expect=200):
++    began = time.monotonic()
++    status, page = browser.request(method, path, fields)
++    took = time.monotonic() - began
++    timings.setdefault((part, name), []).append(took)
++    statuses.setdefault((part, name), set()).add(status)
++    if status != expect:
++        failures.append(f"{part}: {name} answered {status}, expected {expect}")
++    return page
++
++
++def code_from_worker(after):
++    """The sign-in code in an SMS the worker sent after line `after`."""
++    end = time.monotonic() + 90
++    while time.monotonic() < end:
++        for line in sms_file.read_text().splitlines()[after:]:
++            message = json.loads(line)
++            found = re.search(r"(\d{6})", message["body"])
++            if message["to"] == phone and found:
++                return found.group(1)
++        time.sleep(0.5)
++    raise SystemExit("the worker sent no sign-in code")
++
++
++def signed_in(part):
++    """A whole helper sign-in, each request timed; the signed-in browser."""
++    browser = Browser(Web)
++    page = timed(part, "GET /signin/", browser, "GET", "/signin/")
++    sent = len(sms_file.read_text().splitlines())
++    timed(part, "POST /signin/ (phone)", browser, "POST", "/signin/",
++          {"phone": phone, "csrfmiddlewaretoken": CSRF.search(page).group(1)}, expect=302)
++    code = code_from_worker(sent)
++    page = timed(part, "GET /signin/code/", browser, "GET", "/signin/code/")
++    timed(part, "POST /signin/code/", browser, "POST", "/signin/code/",
++          {"code": code, "role": "helper", "csrfmiddlewaretoken": CSRF.search(page).group(1)}, expect=302)
++    return browser
++
++
++def pages(part, browser):
++    """One round of the sign-in and group-buying pages."""
++    timed(part, "GET /signin/", Browser(Web), "GET", "/signin/")
++    timed(part, "GET / (front)", Browser(Web), "GET", "/")
++    timed(part, "GET /orders/", browser, "GET", "/orders/")
++    timed(part, "GET /orders/<id>/", browser, "GET", f"/orders/{order_id}/")
++
++
++def page_report(part):
++    say(f"{part}: page timings in seconds (limit {PAGE_LIMIT:g})")
++    for (of, name), seconds in sorted(timings.items()):
++        if of == part:
++            say(f"    {name:26} n={len(seconds):3}  max {max(seconds):.3f}  statuses {sorted(statuses[(of, name)])}")
++    worst = max(s for (of, _), seconds in timings.items() if of == part for s in seconds)
++    check(worst <= PAGE_LIMIT, f"{part}: every sign-in and group-buying page within {PAGE_LIMIT:g} s "
++                               f"(slowest {worst:.3f} s)")
++
++
++def new_plan():
++    browser = Browser(Web)
++    token = FORM_TOKEN.search(browser.request("GET", "/planner/en/")[1]).group(1)
++    status, page = browser.request("POST", "/planner/en/submit/", {**VALUES, "form_token": token})
++    assert status == 200 and holds_text(page, "plan_title"), "a made-up plan was not made"
++    return token
++
++
++class Confirm(threading.Thread):
++    def __init__(self, token):
++        super().__init__(daemon=True)
++        self.token, self.seconds, self.status, self.page = token, None, None, ""
++
++    def run(self):
++        began = time.monotonic()
++        self.status, self.page = Browser(Web).request("POST", "/planner/en/confirm/", {"form_token": self.token})
++        self.seconds = time.monotonic() - began
++
++
++def running():
++    with policy.system_scope("planner run: pictures being made"):
++        return Picture.objects.filter(state=Picture.RUNNING).count()
++
++
++def until(condition, seconds, what):
++    end = time.monotonic() + seconds
++    while not condition():
++        if time.monotonic() > end:
++            raise SystemExit(f"did not happen in {seconds} s: {what}")
++        time.sleep(0.2)
++
++
++def process_line(pid):
++    command = Path(f"/proc/{pid}/cmdline").read_text().split("\0")[:-1]
++    environ = dict(item.split("=", 1) for item in Path(f"/proc/{pid}/environ").read_text().split("\0") if "=" in item)
++    return command, environ
++
++
++try:
++    worker = subprocess.Popen(worker_command, cwd=ROOT, env=worker_env, stdout=worker_log, stderr=subprocess.STDOUT)
++    until(lambda: socket.socket().connect_ex(("127.0.0.1", Web.port)) == 0, 40, "gunicorn listens")
++    until(lambda: JobRun.objects.filter(job="planner_pictures", ok=True).exists(), 60, "the picture loop starts")
++    say(f"I-002 TASK-053 AC2 timed run, {clock.now().astimezone(clock.EAT):%Y-%m-%d %H:%M} EAT")
++    say(f"base commit: {subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()}; "
++        f"settings {os.environ['DJANGO_SETTINGS_MODULE']}; databases {os.environ['NAKURU_DB_NAME']}, "
++        f"{os.environ['NAKURU_DB_PLANNER_NAME']}; CPUs {os.cpu_count()}")
++    say(f"delays: picture stand-in {PICTURE_DELAY} s, Claude stand-in {CLAUDE_DELAY} s")
++
++    command, environ = process_line(web.pid)
++    children = subprocess.run(["pgrep", "-P", str(web.pid)], capture_output=True, text=True).stdout.split()
++    log = (work / "web.log").read_text(errors="replace")
++    say("web command: " + " ".join(["gunicorn"] + command[command.index("config.wsgi"):]))
++    say(f"web GUNICORN_CMD_ARGS={environ['GUNICORN_CMD_ARGS']!r} NAKURU_PLANNER_PUBLIC="
++        f"{environ['NAKURU_PLANNER_PUBLIC']}; worker processes {len(children)}; worker type "
++        f"{(re.search(r'Using worker: (\w+)', log) or [None, None])[1]}")
++    worker_cmd, _ = process_line(worker.pid)
++    say(f"worker command: python {Path(worker_cmd[1]).name} -> manage.py worker (pid {worker.pid}, "
++        "a process of its own)")
++    check(len(children) == 2 and "Using worker: gthread" in log, "2 gunicorn workers, threaded")
++    say()
++
++    helper = signed_in("before")
++
++    # ---------------------------------------------------- part 1: 3 pictures running
++    token = new_plan()
++    first = Confirm(token)
++    first.start()
++    until(lambda: running() == 3, CLAUDE_DELAY + 30, "3 pictures running")
++    began, began_at = time.monotonic(), clock.now()
++    queued, in_part = [], signed_in("part 1")
++    next_sms = time.monotonic()
++    fewest = 3
++    while time.monotonic() - began < PICTURE_DELAY - 10:
++        if time.monotonic() >= next_sms:
++            with policy.system_scope("planner run: a made-up message is queued"):
++                queued.append(outbox.queue_raw(
++                    "+254799100001", f"Made-up run message {len(queued) + 1}", "ops.alert").id)
++            next_sms += 60
++        pages("part 1", in_part)
++        fewest = min(fewest, running())
++        time.sleep(1)
++    ended_at = clock.now()
++    check(fewest == 3, f"part 1: 3 pictures were running throughout the {time.monotonic() - began:.0f} s measured")
++    page_report("part 1")
++    first.join(60)
++    def still_queued():
++        with policy.system_scope("planner run: the made-up messages"):
++            return OutboxMessage.objects.filter(id__in=queued, status=OutboxMessage.QUEUED).exists()
++
++    until(lambda: not still_queued(), 90, "queued SMS sent")
++    with policy.system_scope("planner run: the made-up messages"):
++        sent = list(OutboxMessage.objects.filter(id__in=queued).order_by("created_at"))
++    waits = [(m.sent_at - m.created_at).total_seconds() for m in sent]
++    say("part 1: made-up SMS queued one a minute, seconds until the worker sent each: "
++        + ", ".join(f"{w:.1f}" for w in waits))
++    check(all(m.status == OutboxMessage.SENT for m in sent) and max(waits) <= 80,
++          f"part 1: {len(sent)} of {len(queued)} queued SMS sent, each within a minute plus the worker's 20 s sleep")
++    runs = list(JobRun.objects.filter(job="sms_send", scheduled_for__gte=began_at.replace(second=0, microsecond=0),
++                                      scheduled_for__lte=ended_at).order_by("scheduled_for"))
++    say("part 1: sms_send job runs (slot -> started, ok): " + "; ".join(
++        f"{r.scheduled_for.astimezone(clock.EAT):%H:%M} -> {r.started_at.astimezone(clock.EAT):%H:%M:%S} "
++        f"{'ok' if r.ok else 'FAILED'}" for r in runs))
++    gaps = [(b.scheduled_for - a.scheduled_for).total_seconds() for a, b in zip(runs, runs[1:])]
++    check(len(runs) >= 2 and all(g == 60 for g in gaps) and all(r.ok for r in runs),
++          f"part 1: the SMS outbox job ran in every minute of the window ({len(runs)} minutes, none missed)")
++    say(f"part 1: its own Confirm (one of 1 waiting) answered after {first.seconds:.1f} s")
++    check(first.status == 200 and first.seconds <= CONFIRM_LIMIT, "part 1: that Confirm within 110 s")
++    say()
++
++    # ---------------------------------------------------- part 2: 4 Confirms waiting
++    until(lambda: running() == 0, PICTURE_DELAY + 60, "part 1's pictures end")
++    made = []
++    builders = [threading.Thread(target=lambda: made.append(new_plan())) for _ in range(4)]
++    for builder in builders:
++        builder.start()
++    for builder in builders:
++        builder.join(CLAUDE_DELAY + 60)
++    assert len(made) == 4
++    fifth_browser = Browser(Web)
++    fifth_token = FORM_TOKEN.search(fifth_browser.request("GET", "/planner/en/")[1]).group(1)
++    fifth_step1 = new_plan()                 # a fifth plan at step 1, to press Confirm on while four wait
++    confirms = [Confirm(one) for one in made]
++    pressed = time.monotonic()
++    for confirm in confirms:
++        confirm.start()
++
++    def step2_count():
++        with policy.system_scope("planner run: plans at step 2"):
++            return Plan.objects.filter(state=Plan.STATE_STEP2).count()
++
++    until(lambda: step2_count() == 5, CLAUDE_DELAY + 30, "the four Confirms reach their picture wait")
++    until(lambda: running() == 3, 15, "3 of their pictures running")
++    check(limits.in_use() == 4 and all(c.seconds is None for c in confirms),
++          "part 2: 4 Confirm requests hold the 4 planner slots and wait for pictures")
++    say(f"part 2: the four were waiting {time.monotonic() - pressed:.1f} s after their press; "
++        f"pictures running {running()}, pictures wanted and waiting a call slot "
++        f"{Picture.objects.filter(state=Picture.WANTED).count()}")
++    for name, path, token in (("new plan (submit)", "/planner/en/submit/", fifth_token),
++                              ("Confirm", "/planner/en/confirm/", fifth_step1)):
++        began = time.monotonic()
++        fields = {"form_token": token, **(VALUES if "submit" in path else {})}
++        status, page = fifth_browser.request("POST", path, fields)
++        took = time.monotonic() - began
++        check(status == 200 and holds_text(page, "message_busy") and took <= PAGE_LIMIT,
++              f"part 2: a fifth planner request, {name}, got the busy message (status {status}, {took:.3f} s)")
++    in_part = signed_in("part 2")
++    while all(c.seconds is None for c in confirms):
++        pages("part 2", in_part)
++        time.sleep(1)
++    page_report("part 2")
++    for confirm in confirms:
++        confirm.join(130)
++    for number, confirm in enumerate(confirms, start=1):
++        check(confirm.status == 200 and confirm.seconds is not None and confirm.seconds <= CONFIRM_LIMIT
++              and holds_text(confirm.page, "step2.title"),
++              f"part 2: waiting Confirm {number} answered step 2 after {confirm.seconds:.1f} s from its press "
++              f"(status {confirm.status})")
++    check(limits.in_use() == 0, "part 2: all planner slots free afterwards")
++    say()
++    say("sign-ins before the pictures started, for comparison: " + ", ".join(
++        f"{name} {max(seconds):.3f}" for (of, name), seconds in sorted(timings.items()) if of == "before"))
++finally:
++    for process in (web, worker):
++        if process is not None:
++            process.terminate()
++    for process in (web, worker):
++        if process is not None:
++            try:
++                process.wait(timeout=20)
++            except subprocess.TimeoutExpired:
++                process.kill()
++    web_log.close()
++    worker_log.close()
++    connections.close_all()
++
++web_text = (work / "web.log").read_text(errors="replace")
++worker_text = (work / "worker.log").read_text(errors="replace")
++found = {term: len(re.findall(term, web_text + worker_text)) for term in
++         ("Traceback", "WORKER TIMEOUT", "SIGKILL", "FAILED")}
++say(f"web and worker output searched: {found}")
++check(not any(found.values()), "no traceback, worker timeout, kill or failed job in the two processes' output")
++say(f"picture requests that reached the stand-in: {worker_text.count('picture stand-in: a request arrived')}")
++say(f"result: {'ALL CHECKS PASSED' if not failures else f'{len(failures)} FAILED: {failures}'}")
++(HERE / "run_timed_result.txt").write_text("\n".join(report) + "\n")
++print(f"process logs: {work}")
++raise SystemExit(1 if failures else 0)
+diff --git a/docs/evidence/I002-TASK-053/run_timed_result.txt b/docs/evidence/I002-TASK-053/run_timed_result.txt
+new file mode 100644
+index 0000000..39603e2
+--- /dev/null
++++ b/docs/evidence/I002-TASK-053/run_timed_result.txt
+@@ -0,0 +1,49 @@
++I-002 TASK-053 AC2 timed run, 2026-12-25 03:29 EAT
++base commit: 0fec9471e5c41f61a66b518b4ab5f98c06c9306e; settings config.settings.test; databases nakuru_i002t053_run, nakuru_i002t053_run_planner; CPUs 4
++delays: picture stand-in 140 s, Claude stand-in 30 s
++web command: gunicorn config.wsgi --bind 127.0.0.1:39957 --workers 2
++web GUNICORN_CMD_ARGS='--threads 8 --timeout 120' NAKURU_PLANNER_PUBLIC=on; worker processes 2; worker type gthread
++worker command: python worker_launch.py -> manage.py worker (pid 3742, a process of its own)
++PASS  2 gunicorn workers, threaded
++
++PASS  part 1: 3 pictures were running throughout the 131 s measured
++part 1: page timings in seconds (limit 2)
++    GET / (front)              n= 96  max 0.004  statuses [200]
++    GET /orders/               n= 96  max 0.041  statuses [200]
++    GET /orders/<id>/          n= 96  max 0.070  statuses [200]
++    GET /signin/               n= 97  max 0.004  statuses [200]
++    GET /signin/code/          n=  1  max 0.019  statuses [200]
++    POST /signin/ (phone)      n=  1  max 0.028  statuses [302]
++    POST /signin/code/         n=  1  max 0.030  statuses [302]
++PASS  part 1: every sign-in and group-buying page within 2 s (slowest 0.070 s)
++part 1: made-up SMS queued one a minute, seconds until the worker sent each: 59.8, 59.1
++PASS  part 1: 2 of 2 queued SMS sent, each within a minute plus the worker's 20 s sleep
++part 1: sms_send job runs (slot -> started, ok): 03:30 -> 03:30:10 ok; 03:31 -> 03:31:10 ok; 03:32 -> 03:32:10 ok
++PASS  part 1: the SMS outbox job ran in every minute of the window (3 minutes, none missed)
++part 1: its own Confirm (one of 1 waiting) answered after 104.0 s
++PASS  part 1: that Confirm within 110 s
++
++PASS  part 2: 4 Confirm requests hold the 4 planner slots and wait for pictures
++part 2: the four were waiting 30.5 s after their press; pictures running 3, pictures wanted and waiting a call slot 9
++PASS  part 2: a fifth planner request, new plan (submit), got the busy message (status 200, 0.097 s)
++PASS  part 2: a fifth planner request, Confirm, got the busy message (status 200, 0.032 s)
++part 2: page timings in seconds (limit 2)
++    GET / (front)              n= 41  max 0.004  statuses [200]
++    GET /orders/               n= 41  max 0.042  statuses [200]
++    GET /orders/<id>/          n= 41  max 0.056  statuses [200]
++    GET /signin/               n= 42  max 0.004  statuses [200]
++    GET /signin/code/          n=  1  max 0.021  statuses [200]
++    POST /signin/ (phone)      n=  1  max 0.025  statuses [302]
++    POST /signin/code/         n=  1  max 0.037  statuses [302]
++PASS  part 2: every sign-in and group-buying page within 2 s (slowest 0.056 s)
++PASS  part 2: waiting Confirm 1 answered step 2 after 104.0 s from its press (status 200)
++PASS  part 2: waiting Confirm 2 answered step 2 after 104.1 s from its press (status 200)
++PASS  part 2: waiting Confirm 3 answered step 2 after 104.1 s from its press (status 200)
++PASS  part 2: waiting Confirm 4 answered step 2 after 104.0 s from its press (status 200)
++PASS  part 2: all planner slots free afterwards
++
++sign-ins before the pictures started, for comparison: GET /signin/ 0.556, GET /signin/code/ 0.531, POST /signin/ (phone) 0.053, POST /signin/code/ 0.052
++web and worker output searched: {'Traceback': 0, 'WORKER TIMEOUT': 0, 'SIGKILL': 0, 'FAILED': 0}
++PASS  no traceback, worker timeout, kill or failed job in the two processes' output
++picture requests that reached the stand-in: 6
++result: ALL CHECKS PASSED
+diff --git a/docs/evidence/I002-TASK-053/worker_launch.py b/docs/evidence/I002-TASK-053/worker_launch.py
+new file mode 100644
+index 0000000..27a66ad
+--- /dev/null
++++ b/docs/evidence/I002-TASK-053/worker_launch.py
+@@ -0,0 +1,41 @@
++"""The closed copy's worker process (I-002 TASK-053 AC2): `manage.py worker` unchanged, after two wraps that
++the stand-ins have no setting for outside the test runner: the picture stand-in's answer waits
++NAKURU_T053_PICTURE_DELAY seconds, and each SMS the stand-in "network" receives is appended to the file
++NAKURU_T053_SMS_FILE, so that the run can read a made-up sign-in code. Made-up data only; no network, no key."""
++import json
++import os
++import sys
++import time
++
++sys.path.insert(0, os.getcwd())
++os.environ.setdefault("DJANGO_SETTINGS_MODULE", "config.settings.test")
++
++import django  # noqa: E402
++
++django.setup()
++
++from django.core.management import execute_from_command_line  # noqa: E402
++
++from apps.planner import picture_standin  # noqa: E402
++from apps.sms import standin as sms_standin  # noqa: E402
++
++DELAY = float(os.environ["NAKURU_T053_PICTURE_DELAY"])
++real_answer, real_send = picture_standin.answer, sms_standin.StandInAdapter.send
++
++
++def answer(body):
++    print(f"picture stand-in: a request arrived, answering in {DELAY:.0f} s", flush=True)
++    time.sleep(DELAY)
++    return real_answer(body)
++
++
++def send(self, to, body, idempotency_key):
++    result = real_send(self, to, body, idempotency_key)
++    with open(os.environ["NAKURU_T053_SMS_FILE"], "a", encoding="utf-8") as out:
++        out.write(json.dumps({"to": to, "body": body}) + "\n")
++    return result
++
++
++picture_standin.answer = answer
++sms_standin.StandInAdapter.send = send
++execute_from_command_line(["manage.py", "worker"])
+diff --git a/tests/test_planner_slice012_journey.py b/tests/test_planner_slice012_journey.py
+new file mode 100644
+index 0000000..9a2d176
+--- /dev/null
++++ b/tests/test_planner_slice012_journey.py
+@@ -0,0 +1,153 @@
++"""I-002 TASK-053 (SLICE-012, VER-035): two made-up farmers, one in English and one in Swahili, each go the
++whole way through the planner's addresses with the real picture loop: form, step 1, Confirm, step 2 with the
++pictures, a failed picture tried again at the next counted visit, "What we keep", delete-now. komy's page
++then counts exactly that.
++
++The loop starts before the first Confirm (NFR-002's first showing is counted only where one has started; a
++copy with no loop counts none). Threads read committed rows, so the database is not wrapped in a test
++transaction. Made-up data only (CON-004); both stand-ins; no network, no key.
++"""
++import json
++import re
++import threading
++import time
++
++import pytest
++from django.test import Client
++
++from apps.core import policy
++from apps.planner import picture_loop, picture_request, picture_standin, picture_status, wording
++from apps.planner.models import Picture, PictureEntry, Plan
++from tests.test_content_backoffice import komy_client
++from tests.test_planner_task029 import _plain
++from tests.test_planner_task036 import VALUES, shown, token_from
++from tests.test_planner_task037 import confirm, exists, is_step2, row
++from tests.test_planner_task051_loop import until
++from tests.test_planner_task051_money import states, world  # noqa: F401 - `world` is this module's fixture too
++from tests.test_planner_task052_page import imgs, post, section
++
++pytestmark = pytest.mark.django_db(transaction=True, databases=["default", "audit", "planner"])
++
++
++class Failing:
++    """The stand-in, failing one named picture's request once."""
++
++    def __init__(self):
++        self.answer = picture_standin.answer
++        self.target = None                  # (token, language, picture number)
++
++    def __call__(self, body):
++        real = self.answer(body)
++        if self.target:
++            token, lang, number = self.target
++            if json.loads(body)["prompt"] == picture_request.for_plan(row(token), lang)[number - 1]["prompt"]:
++                self.target = None
++                return 503, None, b"{}"
++        return real
++
++
++@pytest.fixture
++def failing(world, monkeypatch):
++    stand_in = Failing()
++    monkeypatch.setattr(picture_standin, "answer", stand_in)
++    monkeypatch.setattr(picture_loop, "WAKE_SECONDS", 0.2)
++    yield stand_in
++    picture_loop.stop()
++    for thread in [t for t in threading.enumerate() if t.name == "picture-call"]:
++        thread.join(30)
++
++
++def addresses(page):
++    return [re.search(r'src="([^"]+)"', img).group(1) for img in imgs(page)]
++
++
++def bytes_at(address):
++    response = Client().get(address)
++    assert response.status_code == 200
++    return response.content
++
++
++def seen(page, key, lang):
++    return _plain(page).count(_plain(wording.text(key, lang)))
++
++
++def check_layout(page, lang, above, below):
++    """Picture 1 under the band above the drawing; the others below it."""
++    body = re.sub(r"<style.*?</style>", "", page, flags=re.S)
++    drawing = section(body)
++    before, after = body[:drawing.start()], body[drawing.end():]
++    assert len(imgs(before)) == above and len(imgs(after)) == below
++    assert seen(before, "picture.band_not_your_size", lang) == above
++    if above:
++        figure = re.search(r'<figure class="pic first"><p class="band">[^<]*</p><img[^>]*><figcaption>[^<]*'
++                           r"</figcaption></figure>\s*$", before)
++        assert figure, "picture 1 sits under the band, directly above the drawing"
++
++
++def check_keep(page, lang):
++    company = picture_status.load_record()["company"]
++    assert seen(page, "keep.heading", lang) >= 1
++    assert company and company in picture_status.notice_line(lang)
++    assert _plain(picture_status.notice_line(lang)) in _plain(page)
++
++
++def journey(lang, failing, fail):
++    visitor = Client()
++    token = token_from(visitor, lang)                         # the form
++    step1 = visitor.post(f"/planner/{lang}/submit/", {**VALUES, "form_token": token}).content.decode()
++    assert f'action="/planner/{lang}/confirm/"' in step1 and not imgs(step1)
++    assert lang != "en" or shown(step1)
++    check_keep(step1, lang)
++
++    if fail:
++        failing.target = (token, lang, 2)
++    page = confirm(token, lang)                               # waits for the pictures
++    assert is_step2(token)
++    plan_id = row(token).pk
++    check_keep(page, lang)
++    if fail:
++        assert states(token) == [("made", ""), ("failed", "short"), ("made", "")]
++        check_layout(page, lang, above=1, below=1)
++        assert seen(page, "picture.could_not_make", lang) == 1
++        post("help", token, lang)                             # no counted visit: not tried again
++        assert states(token)[1] == ("failed", "short")
++        post("open", token, lang)                             # the next counted visit
++        until(lambda: all(state == "made" for state, _ in states(token)))
++        page = post("show", token, lang)
++    assert states(token) == [("made", "")] * 3
++    check_layout(page, lang, above=1, below=2)
++    assert seen(page, "picture.could_not_make", lang) == 0
++
++    pictures = addresses(page)
++    assert len(pictures) == 3
++    assert all(bytes_at(address) == picture_standin.PICTURE for address in pictures)
++    until(lambda: not PictureEntry.objects.filter(state=PictureEntry.OPEN).exists())   # the rest is released
++
++    asked = post("delete", token, lang)                       # delete-now asks, then deletes
++    assert f'action="/planner/{lang}/delete/confirm/"' in asked and exists(token)
++    gone = post("delete/confirm", token, lang)
++    assert not imgs(gone) and not exists(token)
++    with policy.system_scope("planner test: nothing of the plan is left"):
++        assert not Picture.objects.filter(plan_id=plan_id).exists()
++    assert all(bytes_at(address) != picture_standin.PICTURE for address in pictures)
++
++
++@pytest.mark.parametrize("failed_language", ["en", "sw"])
++def test_ac3_two_farmers_go_the_whole_way_and_komys_page_counts_it(failing, komy, failed_language):
++    assert picture_loop.ensure()["started"] == 1
++    until(lambda: picture_loop.pictures.loop_alive())
++    began = time.monotonic()
++    for lang in ("en", "sw"):
++        journey(lang, failing, fail=lang == failed_language)
++    assert time.monotonic() - began < 90, "no Confirm sat out its whole wait"
++    with policy.system_scope("planner test: no plan is left"):
++        assert not Plan.objects.exists()
++
++    page = _plain(komy_client(Client(), komy).get("/komy/planner/").content.decode())
++    counts = ("7 requested, 6 made, 1 not made (1 short); 0 costs estimated. "
++              "Step 2 pages after Confirm: 1 with all pictures within 120 seconds, 1 missed.")
++    assert f"Pictures in 2027-01: {counts}" in page and f"Pictures on 2027-01-11: {counts}" in page
++    # 6 made pictures at KES 3.54; the failed one was not billed
++    assert "Picture cost recorded: KES 21.24. Picture set-asides open: KES 0." in page
++    # asked for: 2 step 1 and 2 step 2 requests; 2 step 2 plans made
++    assert "2027-01-11 4 0 0 0 0 0 2" in page
+diff --git a/tests/test_planner_slice012_money.py b/tests/test_planner_slice012_money.py
+new file mode 100644
+index 0000000..4ce9d42
+--- /dev/null
++++ b/tests/test_planner_slice012_money.py
+@@ -0,0 +1,338 @@
++"""I-002 TASK-053 (SLICE-012, NFR-007, VER-037): the picture slice's money limit proven end to end: the pot,
++the step 2 admissions, the picture loop, the planner's pages and the hourly tidy-up together, over a month
++change, with the made-up amounts asserted at every step.
++
++The loop's wake is run by the test and each call is made in the test's own thread, so every amount is exact
++(the helpers and the `world` fixture of tests/test_planner_task051_money.py, which also check after every
++money step that recorded plus open passes the month's budget only by a recorded pass). Made-up values only
++(CON-004): the rate of KES 100 for one US dollar (tests/conftest.py), an output price of USD 10 for 1M tokens
++so that 1,000 made-up output tokens cost exactly KES 1, the stand-ins. No network, no key. The harm pause is
++excluded (SLICE-014).
++"""
++import datetime as dt
++from decimal import Decimal
++
++import pytest
++
++from apps.core import clock
++from apps.planner import jobs, picture_loop, picture_money, picture_standin, standin, wording
++from apps.planner.models import Picture, PictureDay, PictureEntry, PictureHold, PictureMonth, PicturePass
++from tests.test_planner_task029 import _plain
++from tests.test_planner_task036 import paused, shown, submit
++from tests.test_planner_task037 import confirm, is_step2, row
++from tests.test_planner_task051_money import (  # noqa: F401 - `world` and `queue` are this module's fixtures too
++    alerts, answers, failed_with, queue, recorded, rest, states, tick, work, world,
++)
++from tests.test_planner_task052_page import imgs, post
++
++pytestmark = pytest.mark.django_db(databases=["default", "audit", "planner"])
++
++MADE = [("made", "")] * 3
++OVER = [("failed", "over budget")] * 3
++HOUR = dt.timedelta(hours=1)
++
++
++@pytest.fixture(autouse=True)
++def money(world, settings):
++    """A lowered made-up budget, per-plan limit and picture hold."""
++    settings.PLANNER_PICTURE_BUDGET_KES = "150"
++    settings.PLANNER_PICTURE_LIMIT_KES = "30"
++    settings.PLANNER_PICTURE_HOLD_KES = "10"
++    settings.PLANNER_PICTURE_PRICE_IMAGE_OUT_USD = "10"
++    costs(8)
++
++
++def costs(kes):
++    """Every later picture answer costs this many made-up KES."""
++    picture_standin.configure(usage={"input_tokens": 0, "output_tokens": int(kes * 1000)})
++
++
++def at(month, day, hour=10, minute=0, second=0):
++    clock.set(clock.eat(2027, month, day, hour, minute, second))
++
++
++def start():
++    token, html = submit()
++    assert shown(html)
++    return token
++
++
++def refused_start():
++    _, html = submit()
++    assert paused(html) and not shown(html)
++
++
++def confirm_now(token):
++    page = confirm(token)
++    assert is_step2(token)
++    return page
++
++
++def sent():
++    return len(picture_standin.requests())
++
++
++def amounts():
++    """(recorded, open, free) of the clock's month."""
++    now = clock.now()
++    month = now.astimezone(clock.EAT).date().replace(day=1)
++    return (recorded(month), picture_money.open_kes(now), picture_money.free_room(now))
++
++
++def passes(month):
++    return [p.kes for p in PicturePass.objects.filter(month=dt.date(2027, month, 1)).order_by("at")]
++
++
++def lines(page, key):
++    return _plain(page).count(_plain(wording.text(key, "en")))
++
++
++class Table:
++    """The amounts at every step, printed for the evidence record (run with -s)."""
++
++    def __init__(self):
++        self.rows = []
++
++    def step(self, what, recorded_kes, open_kes, free_kes):
++        got = amounts()
++        print(f"AMOUNTS {clock.now().astimezone(clock.EAT):%m-%d %H:%M} | {what} | recorded {got[0]:.2f}"
++              f" | open {got[1]:.2f} | free {got[2]:.2f} | requests {sent()}")
++        assert got == (recorded_kes, open_kes, free_kes), what
++
++
++def sweep_releases(tokens, release_at):
++    """The hourly tidy-up releases none of these a second before their release time and all of them within
++    the hour after it, whatever visits fell in their 7 days."""
++    refs = [row(token).set_aside_ref for token in tokens]
++    clock.set(release_at - dt.timedelta(seconds=1))
++    jobs.sweep()
++    assert PictureEntry.objects.filter(ref__in=refs, state=PictureEntry.OPEN).count() == len(refs)
++    clock.set(release_at + HOUR - dt.timedelta(minutes=1))
++    jobs.sweep()
++    closed = [PictureEntry.objects.get(ref=ref) for ref in refs]
++    assert all(e.state == PictureEntry.RELEASED and e.closed_at - release_at <= HOUR for e in closed)
++
++
++def test_ac1_the_nfr_007_scenario_across_two_month_changes(queue, monkeypatch):
++    table = Table()
++
++    # ---- January: a start that fails releases at once; then plans start until new ones pause
++    at(1, 12)
++    standin.behave("error")
++    _, html = submit()
++    assert not shown(html)
++    standin.reset()
++    standin.usage("0.03")
++    table.step("a start that failed", 0, 0, 150)
++    a, b, c, d, e = [start() for _ in range(5)]
++    table.step("A to E start", 0, 150, 0)
++    refused_start()
++
++    # ---- A confirms early while new plans are paused; one picture fails and is retried at a visit
++    at(1, 13)
++    answers(monkeypatch, lambda real: real, failed_with(503))
++    confirm_now(a)
++    work(queue)
++    assert states(a) == [("made", ""), ("failed", "short"), ("made", "")] and rest(a) == 14
++    table.step("A confirms, picture 2 fails", 16, 134, 0)
++    post("open", a)
++    work(queue)
++    assert states(a) == MADE and rest(a) is None
++    table.step("A opens, picture 2 made, rest released", 24, 120, 6)
++    refused_start()
++    at(1, 14)
++    post("open", b)
++    at(1, 17)
++    post("open", b)
++
++    # ---- C's three pictures are running when the free room runs out: each costs KES 4 above its hold
++    at(1, 17, 11)
++    costs(14)
++    confirm_now(c)
++    tick()
++    assert len(queue) == 3
++    table.step("C confirms, 3 pictures running", 24, 120, 6)
++    picture_loop.make(queue.pop(0))
++    assert passes(1) == []
++    table.step("C picture 1 costs 14: 4 above its hold, from the free room", 38, 110, 2)
++    picture_loop.make(queue.pop(0))
++    assert passes(1) == [2]
++    table.step("C picture 2 costs 14: 2 from the free room, 2 pass the budget", 52, 100, -2)
++    picture_loop.make(queue.pop(0))
++    assert passes(1) == [2, 4]
++    table.step("C picture 3 costs 14: 4 pass the budget", 66, 90, -6)
++    assert states(c) == MADE and len(alerts("picture_budget_passed")) == 2
++    costs(8)
++    work(queue)
++
++    # ---- after a pass no request starts: a new start, a confirmed plan's first pictures, a retry
++    asked = sent()
++    at(1, 18)
++    refused_start()
++    confirm_now(d)
++    work(queue)
++    assert states(d) == OVER and rest(d) == 30
++    page = post("help", d)
++    assert lines(page, "picture.could_not_make") == 3 and not imgs(page)
++    post("open", d)
++    work(queue)
++    assert states(d) == OVER and sent() == asked
++    table.step("D confirms and opens while the budget is passed", 66, 90, -6)
++
++    # ---- B (opened twice) and E are released after their 7 days: D's pictures are made with no visit
++    sweep_releases([b, e], clock.eat(2027, 1, 19, 10, 0))
++    table.step("B and E released by the hourly job", 66, 30, 54)
++    work(queue)
++    assert states(d) == MADE and rest(d) is None and sent() == asked + 3
++    table.step("D's pictures made with no visit", 90, 0, 60)
++
++    # ---- a late Confirm whose check passes (B), and one whose check fails (E)
++    at(1, 20)
++    confirm_now(b)
++    work(queue)
++    assert states(b) == MADE and not row(b).no_pictures
++    table.step("B confirms late: the check passes", 114, 0, 36)
++    at(1, 30)
++    g = start()
++    table.step("G starts", 114, 30, 6)
++    asked = sent()
++    page = confirm_now(e)
++    work(queue)
++    assert row(e).no_pictures and states(e) == [] and lines(page, "picture.could_not_make") == 1
++    table.step("E confirms late: the check fails", 114, 30, 6)
++
++    # ---- the month change carries the open amount; E still gets no request, now or at a visit
++    at(2, 1, 0, 0)
++    post("open", e)
++    work(queue)
++    assert sent() == asked and row(e).no_pictures
++    table.step("February begins, G's set-aside carried over", 0, 30, 120)
++    sweep_releases([g], clock.eat(2027, 2, 6, 10, 0))
++    table.step("G released", 0, 0, 150)
++
++    # ---- February: a second pass; a confirmed plan blocked by it is made at the month change
++    at(2, 26)
++    h, i, j, k, m = [start() for _ in range(5)]
++    table.step("H to M start", 0, 150, 0)
++    costs(20)
++    confirm_now(h)
++    work(queue)
++    assert states(h) == MADE and passes(2) == [10, 10, 10]
++    table.step("H's three pictures cost 20 each against holds of 10", 60, 120, -30)
++    costs(8)
++    asked = sent()
++    at(2, 27)
++    confirm_now(i)
++    work(queue)
++    post("open", i)
++    work(queue)
++    at(2, 28)
++    refused_start()
++    assert states(i) == OVER and rest(i) == 30 and sent() == asked
++    table.step("I confirms and opens while the budget is passed", 60, 120, -30)
++    at(3, 1, 0, 0)
++    table.step("March begins, four set-asides carried over", 0, 120, 30)
++    work(queue)
++    assert states(i) == MADE and rest(i) is None and sent() == asked + 3
++    table.step("I's pictures made with no visit", 24, 90, 36)
++    sweep_releases([j, k, m], clock.eat(2027, 3, 5, 10, 0))
++    table.step("J, K and M released", 24, 0, 126)
++
++    # ---- every pass recorded and alerted; no plan has more than 3 pictures; late checks counted once
++    assert PicturePass.objects.count() == 5 and len(alerts("picture_budget_passed")) == 5
++    plan_ids = list(Picture.objects.values_list("plan_id", flat=True))
++    assert plan_ids and max(plan_ids.count(one) for one in set(plan_ids)) == 3
++    assert sum(day.late_pictures for day in PictureDay.objects.all()) == 1
++    assert sum(day.late_no_room for day in PictureDay.objects.all()) == 1
++
++
++@pytest.mark.parametrize("room", [True, False])
++def test_ac1_ver_037_the_heavier_picture_fixture(queue, settings, room):
++    settings.PLANNER_PICTURE_BUDGET_KES = "1000"             # free room ample
++    settings.PLANNER_PICTURE_CALL_SLOTS = 1
++    at(1, 12)
++    token = start()
++    costs(14)
++    confirm_now(token)
++    table = Table()
++    table.step("set-aside 30", 0, 30, 970)
++    for cost_so_far, left in ((14, 16), (28, 2)):
++        tick()
++        picture_loop.make(queue.pop(0))
++        assert recorded() == cost_so_far and rest(token) == left
++        table.step(f"a picture costs 14, rest {left}", cost_so_far, left, 1000 - cost_so_far - left)
++    work(queue)                                              # picture 3's hold of 10 does not fit in 2
++    assert states(token) == [("made", ""), ("made", ""), ("failed", "did not fit")]
++    assert sent() == 2 and rest(token) is None and not PicturePass.objects.exists()
++    table.step("the rest of 2 released at once", 28, 0, 972)
++    page = post("help", token)
++    assert lines(page, "picture.could_not_make") == 1 and len(imgs(page)) == 2
++
++    costs(8)
++    if not room:
++        PictureMonth.objects.update(budget_kes=Decimal("37.99"))     # free room 9.99, under one hold
++    post("open", token)                                      # the next counted visit
++    work(queue)
++    if room:
++        assert states(token) == MADE and sent() == 3
++        third = PictureHold.objects.get(from_rest=False)
++        assert (third.kes, third.cost_kes) == (10, 8)        # what is left of the hold goes back to free room
++        table.step("picture 3 from the free room", 36, 0, 964)
++    else:
++        assert states(token)[2] == ("failed", "did not fit") and sent() == 2
++        table.step("free room under a hold: not requested", 28, 0, Decimal("9.99"))
++
++
++def test_ac1_ver_037_the_7_day_fixture_with_real_pictures(queue, settings):
++    """The 7-day fixture with the pictures made by the loop. The harm pause is left out (SLICE-014), so D
++    confirms on 7 March outside one and its pictures are made then."""
++    settings.PLANNER_PICTURE_BUDGET_KES = "300"
++    table = Table()
++    at(3, 1)
++    PictureMonth.objects.create(month=dt.date(2027, 3, 1), recorded_kes=180, budget_kes=300)
++    at(3, 2)
++    a, b, c, d = [start() for _ in range(4)]
++    table.step("A to D start", 180, 120, 0)
++    at(3, 2, 11)
++    refused_start()
++    at(3, 4)
++    confirm_now(a)
++    work(queue)
++    assert states(a) == MADE
++    table.step("A confirms, 3 pictures cost 24", 204, 90, 6)
++    refused_start()
++    at(3, 5)
++    post("open", b)
++    at(3, 7)
++    confirm_now(d)
++    work(queue)
++    assert states(d) == MADE
++    table.step("D confirms, 3 pictures cost 24", 228, 60, 12)
++    at(3, 8)
++    post("open", b)
++    sweep_releases([b, c], clock.eat(2027, 3, 9, 10, 0))
++    table.step("B and C released by 11:00 on 9 March", 228, 0, 72)
++    at(3, 10)
++    f = start()
++    table.step("F starts", 228, 30, 42)
++    at(3, 11)
++    confirm_now(b)
++    work(queue)
++    assert states(b) == MADE
++    table.step("B confirms late: room, 3 pictures", 252, 30, 18)
++    asked = sent()
++    at(3, 12)
++    page = confirm_now(c)
++    assert row(c).no_pictures and lines(page, "picture.could_not_make") == 1
++    at(3, 13)
++    post("open", c)
++    work(queue)
++    assert states(c) == [] and sent() == asked
++    table.step("C confirms late: no room, no request", 252, 30, 18)
++    assert rest(f) == 30 and not PicturePass.objects.exists()
++    at(3, 31)
++    start()                                                  # its own locked step releases F, long past 7 days
++    assert rest(f) is None
++    table.step("31 March: F released, a new plan starts", 252, 30, 18)
++    at(4, 1, 0, 0)
++    table.step("April begins", 0, 30, 270)

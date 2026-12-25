@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: design-review
-Current-owner: architecture-reviewer
+Status: slicing
+Current-owner: delivery-slicer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: designer pass 038: front-door log handling for T-084 (ADR-005, RISK-201, VER-201) → next: architecture-reviewer
+Latest-handoff: design v037 approved → next: delivery-slicer
 
 ## Profile
 Profile: sensitive
@@ -54,7 +54,7 @@ Agent-toolkit-commit: 2db06e7f2ed25721f86de3aa95561f166d9c67c8
 
 ## Baselines
 Current-requirements: v041
-Current-design: v036
+Current-design: v037
 Current-delivery: v018
 Current-handoff: v051
 
@@ -206,7 +206,7 @@ Current-handoff: v051
 | handoff/v049 | handoff | v049 | sha256:0898f922ccacd342d60134954769c76a8fa8641dbfad38a0f69fe010de274774 | withdrawn |
 | handoff/v050 | handoff | v050 | sha256:e145bffe403db33dc05d4086ef81bd29187ad8ab5f24e4bfa7ef19e6c71b8117 | withdrawn |
 | handoff/v051 | handoff | v051 | sha256:063d2fc0d941086006637a02358861a32e3fce37378b92ebc0c81a490d450aa5 | invalidated |
-| design/v037 | design | v037 | sha256:d41e9032e6714b585155cc176e5e38a55d20d5610bc94e8b98027f0eb66e210a | candidate |
+| design/v037 | design | v037 | sha256:d41e9032e6714b585155cc176e5e38a55d20d5610bc94e8b98027f0eb66e210a | approved |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -284,6 +284,8 @@ Current-handoff: v051
 | design/v036 | sha256:3f59b8495b28ead50af50093644ee3bef0bd5dd7fba05301056cde6fc5be9838 | komy | risk-owner | 2026-12-21T17:19:44Z | Approve (Recommended) | user-turn:2026-12-21/Risk approval Approve (Recommended) | risk-owner: the design's residual risks are fixed as accepted (including RISK-217 and RISK-228 in their v036 wording); a later design change that alters a risk needs a new acceptance; delivery and handoff are redone next. |
 | delivery/v018 | sha256:ab68cd1bf91dba799277e5462a53925b5471f6b1e93a373ef7f60b393f173e54 | komy | product-owner,delivery-rep | 2026-12-21T17:24:36Z | Approve v018 (Recommended) | user-turn:2026-12-21/Approve v018 (Recommended) | product-owner: SLICE-012 stays Now with TASK-032 in its hosted sitting; SPIKE-012 runs on flare plus one sunburst picture and komy confirms the hold and KES 20 in sitting A; reordering later redoes the map. delivery-rep: feasibility confirmed, not estimates; the execution team owns estimates; a later change invalidates the packet. |
 | handoff/v051 | sha256:063d2fc0d941086006637a02358861a32e3fce37378b92ebc0c81a490d450aa5 | komy | product-owner,risk-owner | 2026-12-21T17:38:56Z | Authorise v051 (Recommended) | user-turn:2026-12-21/Authorise v051 (Recommended) | product-owner: the SLICE-012 packet becomes the execution contract; TASK-047 runs first on flare plus one sunburst picture under USD 2.60, then komy's K3, K4 and K9 answers, key removal, then building; a change needs a new readiness round. risk-owner: the residual risks named in readiness-044 stay as accepted; any new risk found in execution comes back to komy. |
+| design/v037 | sha256:d41e9032e6714b585155cc176e5e38a55d20d5610bc94e8b98027f0eb66e210a | komy | architect,data-owner | 2026-12-25T05:55:55Z | Approve v037 (Recommended) | user-turn:2026-12-25/Approve v037 (Recommended) | architect: the front-door rule (three Caddyfile lines excluding http.log.error and http.handlers from the default log) and VER-201 run with the web process stopped become fixed; undone by deleting the three lines. data-owner: plan links, picture keys and visitor addresses leave the front-door log; the front door no longer records failed requests for the platform. |
+| design/v037 | sha256:d41e9032e6714b585155cc176e5e38a55d20d5610bc94e8b98027f0eb66e210a | komy | risk-owner | 2026-12-25T05:56:03Z | Accept the risk (Recommended) | user-turn:2026-12-25/Accept the risk (Recommended) | risk-owner: RISK-201's residual risk in pass-038 wording (a later caddy:2 release or a different production front door logging requests under another name) is accepted, with VER-201's repeats and SPIKE-006 as the safeguard; RISK-217 and RISK-228 stay as accepted on 2026-12-21. |
 
 ## Questions
 | ID | Class | Gate | Question | Answer-owner | Resolution-owner | Due | State | Answer | Receipt |
@@ -511,6 +513,7 @@ Current-handoff: v051
 | Q-221 | blocking | 2 | Q (F-115): when a remade step 2 page's new picture fails after the plan's leftover picture money was already released, (a) retry it from the month's free room if any; (b) never retry, and the page says plainly that this picture will not be made (no retry promise) | komy (sponsor) | lead | 2026-12-22 | answered | (a) Retry the failed remade-page picture from the month's spare (free) picture money, if any; the 'could not be made now' line stays true | komy (sponsor); user-turn:2026-12-21/Retry from spare (Recommended) |
 | Q-222 | blocking | 2 | Q (F-117, F-118, generalising Q-218 and Q-221): one rule for every case: whenever a picture is to be (re)tried and the plan's leftover picture money cannot cover one hold, for any reason, the leftover is released to the month and the picture is paid from the month's spare (free) picture money if any; whatever is left of a hold after its picture (wherever the hold came from) goes back to the month's spare money once the plan has no picture left to make, else to the plan's set-aside; a failed picture request that OpenAI charges for is charged like any other | komy (sponsor) | lead | 2026-12-22 | answered | Yes, one rule. Text komy saw: whenever a picture needs to be made or retried and the plan's own leftover can't cover it, for any reason, the leftover goes back to the month and the picture is paid from the month's spare picture money, if any. Any unused money always ends up back in the month. Spending still stops at KES 10,000. (The charging of failed requests was not shown to komy and is not part of this answer.) | komy (sponsor); user-turn:2026-12-21/Yes, one rule (Recommended) |
 | Q-223 | blocking | 6 | F-127: komy's spike key is this cloud environment's network secret for api.openai.com, so any session in the environment gets it injected. (a) This environment counts as the closed spike copy: TASK-047 runs first, no building task (TASK-048 to TASK-053) starts until the run is done and komy has removed the network secret and deleted the key; (b) the key moves to a separate closed environment and the secret is removed here before building starts | komy (data-owner) | lead | 2026-12-22 | answered | (a) This environment counts as the closed trial copy; the trial (TASK-047) runs first; no building starts until it is done and komy has removed the key from the cloud settings and deleted it in OpenAI | komy (data-owner); user-turn:2026-12-21/Trial first, then remove (Recommended) |
+| Q-224 | non-blocking | 6 | Design v037 (T-084 front-door fix): may the packet allow (1) deploy/server/Caddyfile changed by exactly the three global-block lines of design pass 038, and (2) one line of I-001's tests/test_log_limits_deploy.py, the Caddyfile digest in BASE_SHA256, updated to the new file? Nothing else in deploy/ or that test. | sponsor | lead | before the packet | answered | Allow both (Recommended): only those two changes; anything else still stops and asks | komy; user-turn:2026-12-25/Allow both (Recommended) |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |
@@ -587,7 +590,7 @@ Current-handoff: v051
 | RISK-010 | risk-owner | accepted | komy | Accept all (Recommended): RISK-001 to RISK-016 and RISK-018 to RISK-020 as written in requirements v022 | user-turn:2026-12-11/Risks: Accept all (Recommended) | sha256:3206af263efc5d467bce63b8cabe2f44945b87339f8ed4fb892056631ed00d96 |
 | RISK-014 | risk-owner | accepted | komy | Accept all (Recommended): RISK-001 to RISK-016 and RISK-018 to RISK-020 as written in requirements v022 | user-turn:2026-12-11/Risks: Accept all (Recommended) | sha256:236bbe651cc0c4cee9df762c3e1f5579e235a296b661f44d6fa8660531126bf9 |
 | RISK-015 | risk-owner | accepted | komy | Accept all (Recommended): RISK-001 to RISK-016 and RISK-018 to RISK-020 as written in requirements v022 | user-turn:2026-12-11/Risks: Accept all (Recommended) | sha256:1111439849341082926de6382fedd5f1d3096c47169e04d0fc48a8be196aea81 |
-| RISK-201 | risk-owner | accepted | komy | Accept all (Recommended): design risks RISK-201 to RISK-226 as written in design v014 plus RISK-016 and RISK-017 | user-turn:2026-12-11/Risks: Accept all (Recommended) design v014 | sha256:63f248c50ce2576d67f5fa921f67765f555c37542ab052fd7d417fe5fb0e7a63 |
+| RISK-201 | risk-owner | accepted | komy | Accept the risk (Recommended) | user-turn:2026-12-25/Accept the risk (Recommended) | sha256:76f7510bc0d64cfbdd5221e9c9a32b375ff73990e4175a27da0f6fb8603f0b2c |
 | RISK-206 | risk-owner | accepted | komy | Accept all (Recommended): design risks RISK-201 to RISK-226 as written in design v014 plus RISK-016 and RISK-017 | user-turn:2026-12-11/Risks: Accept all (Recommended) design v014 | sha256:19b57b5d768c272cf86a119e8eddf6964400b5a2ecd4d65002715fcf53cecd29 |
 | RISK-211 | risk-owner | accepted | komy | Accept all (Recommended): design risks RISK-201 to RISK-226 as written in design v014 plus RISK-016 and RISK-017 | user-turn:2026-12-11/Risks: Accept all (Recommended) design v014 | sha256:d98645e1582bc02fe50492cf7ae22e45995101549a32ca1a537319dd017f1018 |
 | RISK-006 | risk-owner | accepted | komy | Accept both (Recommended): RISK-006 and RISK-020 as written in requirements v025 | user-turn:2026-12-11/Risks: Accept both (Recommended) | sha256:35efefabd1b6e8d2892b2812c968dfcddcdffd9409ea40f44c58998519a344f9 |
@@ -623,7 +626,7 @@ Current-handoff: v051
 | RISK-228 | risk-owner | accepted | komy | Accept (Recommended): RISK-228 as written in design v036 | user-turn:2026-12-21/RISK-228 Accept (Recommended) | sha256:134082983664235ce6e3beac2ff61df5255c9ddd5646cbe977aabd151054c6c7 |
 
 ## Coverage
-Coverage: handoff v051 sha256:063d2fc0d941086006637a02358861a32e3fce37378b92ebc0c81a490d450aa5: stage=handoff nodes=232 outcomes=1 requirements=100 verified=100 sliced=100 tasks=9
+Coverage: design v037 sha256:d41e9032e6714b585155cc176e5e38a55d20d5610bc94e8b98027f0eb66e210a: stage=design nodes=214 outcomes=1 requirements=100 verified=100 sliced=0 tasks=0
 
 ## Invalidations
 | When | From-gate | Impact | Invalidated | Reason | Human | Receipt |
@@ -1132,3 +1135,6 @@ Coverage: handoff v051 sha256:063d2fc0d941086006637a02358861a32e3fce37378b92ebc0
 | 2026-12-25T05:43:02Z | ready-with-accepted-risks | handoff-rejected | lead | execution rejected handoff/v051: T-084 (TASK-054) senior-dev, reproduced on a local copy of deploy/server at 139123d: while the web process is down (deploy, restart, the AC4 restarts) the Caddy front door logs each request it cannot pass on with the full URI (plan-link token, picture key address) and the client address in its container journal. ADR-005/RISK-201's treatment (addresses always answer 200) assumes the web process answers; VER-201 and TASK-054 AC2 (0 matches over the sitting) cannot pass, and visitors' links leak the same way at every restart. The fix needs deploy/server/Caddyfile, a prohibited path in handoff v051. (route design-rework) |
 | 2026-12-25T05:43:16Z | handoff-rejected | design-rework | system-designer | gate 4 reopened by komy: Change-control return from execution T-084 (TASK-054): the Caddy front door logs full plan-link and picture addresses and the client address while the web process is down (deploy, restart). komy chose to fix it before sitting B: the design must add front-door log handling (deploy/server/Caddyfile) to ADR-005/RISK-201's treatment and VER-201, and the delivery map and packet must carry a building task for it before TASK-032 and TASK-054.; invalidated: design/v036 delivery/v018 handoff/v051 |
 | 2026-12-25T05:49:10Z | design-rework | design-review | architecture-reviewer | designer pass 038: front-door log handling for T-084 (ADR-005, RISK-201, VER-201) |
+| 2026-12-25T05:52:01Z | design-review | design-approval | human:komy (architect) | review design-036 PASS |
+| 2026-12-25T05:56:03Z | design-approval | design-approved | delivery-slicer | design v037 approved by komy (risk-owner) against sha256:d41e9032e6714b585155cc176e5e38a55d20d5610bc94e8b98027f0eb66e210a |
+| 2026-12-25T05:56:13Z | design-approved | slicing | delivery-slicer | design v037 approved |

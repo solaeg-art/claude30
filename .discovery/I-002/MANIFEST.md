@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: ready-with-accepted-risks
-Current-owner: lead
+Status: design-rework
+Current-owner: system-designer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: handoff v051 approved by komy (product-owner,risk-owner) against sha256:063d2fc0d941086006637a02358861a32e3fce37378b92ebc0c81a490d450aa5 → next: lead
+Latest-handoff: gate 4 reopened by komy: Change-control return from execution T-084 (TASK-054): the Caddy front door logs full plan-link and picture addresses and the client address while the web process is down (deploy, restart). komy chose to fix it before sitting B: the design must add front-door log handling (deploy/server/Caddyfile) to ADR-005/RISK-201's treatment and VER-201, and the delivery map and packet must carry a building task for it before TASK-032 and TASK-054.; invalidated: design/v036 delivery/v018 handoff/v051 → next: system-designer
 
 ## Profile
 Profile: sensitive
@@ -201,11 +201,11 @@ Current-handoff: v051
 | design/v033 | design | v033 | sha256:5643d9e15edc3d0ea3137ded45f6dd153414af53fa04934339bda43164f2efac | withdrawn |
 | design/v034 | design | v034 | sha256:14320eaf445f8d93f8e387d46a1f9c1994b04c3b39e7071495b27c427ed2cb8d | withdrawn |
 | design/v035 | design | v035 | sha256:d94dd79d829349f1b3e739674fe0d66f75345f0f0975e18150a5bcf1e4032038 | withdrawn |
-| design/v036 | design | v036 | sha256:3f59b8495b28ead50af50093644ee3bef0bd5dd7fba05301056cde6fc5be9838 | approved |
-| delivery/v018 | delivery | v018 | sha256:ab68cd1bf91dba799277e5462a53925b5471f6b1e93a373ef7f60b393f173e54 | approved |
+| design/v036 | design | v036 | sha256:3f59b8495b28ead50af50093644ee3bef0bd5dd7fba05301056cde6fc5be9838 | invalidated |
+| delivery/v018 | delivery | v018 | sha256:ab68cd1bf91dba799277e5462a53925b5471f6b1e93a373ef7f60b393f173e54 | invalidated |
 | handoff/v049 | handoff | v049 | sha256:0898f922ccacd342d60134954769c76a8fa8641dbfad38a0f69fe010de274774 | withdrawn |
 | handoff/v050 | handoff | v050 | sha256:e145bffe403db33dc05d4086ef81bd29187ad8ab5f24e4bfa7ef19e6c71b8117 | withdrawn |
-| handoff/v051 | handoff | v051 | sha256:063d2fc0d941086006637a02358861a32e3fce37378b92ebc0c81a490d450aa5 | approved |
+| handoff/v051 | handoff | v051 | sha256:063d2fc0d941086006637a02358861a32e3fce37378b92ebc0c81a490d450aa5 | invalidated |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -665,6 +665,7 @@ Coverage: handoff v051 sha256:063d2fc0d941086006637a02358861a32e3fce37378b92ebc0
 | 2026-12-21T16:14:28Z | 3 | DEC-035,ADR-022,SLICE-012,TASK-047,TASK-050,TASK-051,TASK-053 | design/v031 delivery/v017 handoff/v048 | Change-control return from execution T-076 (TASK-047 SPIKE-012, handoff v048 exported at 81ee697): OpenAI deprecated gpt-image-2 and gpt-image-2-2026-04-21 (announced 2026-11-10, shutdown 2027-02-10, replacements gpt-image-2.6-sunburst or gpt-image-2.6-flare; developers.openai.com/api/docs/deprecations read 2026-12-21). DEC-035 and ADR-022 pin gpt-image-2, which cannot serve launch. komy chose to pick a newer model before the spike; no paid request was made. | komy | user-turn:2026-12-21/Pick newer model first |
 | 2026-12-21T16:31:36Z | 2 | NFR-007,FR-025,VER-037,RISK-217,RISK-228 | requirements/v035 design/v031 delivery/v017 handoff/v048 | Small wording fix only (review design-031 F-085, Q-216): gpt-image-2.6-flare has no fixed per-picture cost, so pictures already running can pass the KES 10,000 picture budget by their excess over the hold; NFR-007 'never passes' cannot be guaranteed. komy (sponsor) chose to stop all pictures until back under budget (Q-216 A) and accepted that the requirement still needs a small wording fix. | komy | user-turn:2026-12-21/Change my answer |
 | 2026-12-21T17:00:35Z | 4 | ADR-022,RISK-217,RISK-228,VER-216 | design/v031 delivery/v017 handoff/v048 | Requirements v041 approved (Q-216 to Q-222); no gate-3 decision changed (designer assessment: DEC-041 and DEC-046 stand), so the design is reopened directly to carry v041 and review design-031 F-085, F-086 into the draft | komy | user-turn:2026-12-21/Yes, reopen design (Recommended) |
+| 2026-12-25T05:43:16Z | 4 | ADR-005,RISK-201,VER-201,SLICE-012,TASK-032,TASK-054 | design/v036 delivery/v018 handoff/v051 | Change-control return from execution T-084 (TASK-054): the Caddy front door logs full plan-link and picture addresses and the client address while the web process is down (deploy, restart). komy chose to fix it before sitting B: the design must add front-door log handling (deploy/server/Caddyfile) to ADR-005/RISK-201's treatment and VER-201, and the delivery map and packet must carry a building task for it before TASK-032 and TASK-054. | komy | user-turn:2026-12-25/Fix first, then sitting |
 
 ## Execution handoff receipts
 | When | Key | Hash | Event | Detail |
@@ -707,6 +708,7 @@ Coverage: handoff v051 sha256:063d2fc0d941086006637a02358861a32e3fce37378b92ebc0
 | 2026-12-18T14:18:45Z | handoff/v046 | sha256:ee285e1c02e2b05922bfcf36bf502e7745520af6a304ad70192ec07a26992f76 | exported | commit=b55aa177ea7f3f747a64b641eb3138c1cccd3351 |
 | 2026-12-21T03:22:36Z | handoff/v048 | sha256:fbaccbc1f3e79deeb39c8e578cba1c765950162bb116c96d0fa7fda66e31769b | exported | commit=81ee6977f4399386d8407a57335c24527b0958f6 |
 | 2026-12-21T17:39:00Z | handoff/v051 | sha256:063d2fc0d941086006637a02358861a32e3fce37378b92ebc0c81a490d450aa5 | exported | commit=f080ed1443592e3dd054aa60a7f9163b23534461 |
+| 2026-12-25T05:43:02Z | handoff/v051 | sha256:063d2fc0d941086006637a02358861a32e3fce37378b92ebc0c81a490d450aa5 | rejected | route=design-rework; source=handoff v051 export commit f080ed1443592e3dd054aa60a7f9163b23534461; claude30 .agent-pipeline/tasks/T-084.md open question 4 (2026-12-25); reason=T-084 (TASK-054) senior-dev, reproduced on a local copy of deploy/server at 139123d: while the web process is down (deploy, restart, the AC4 restarts) the Caddy front door logs each request it cannot pass on with the full URI (plan-link token, picture key address) and the client address in its container journal. ADR-005/RISK-201's treatment (addresses always answer 200) assumes the web process answers; VER-201 and TASK-054 AC2 (0 matches over the sitting) cannot pass, and visitors' links leak the same way at every restart. The fix needs deploy/server/Caddyfile, a prohibited path in handoff v051. |
 
 ## Transition log
 | When | From | To | Owner | Evidence |
@@ -1126,3 +1128,5 @@ Coverage: handoff v051 sha256:063d2fc0d941086006637a02358861a32e3fce37378b92ebc0
 | 2026-12-21T17:35:33Z | readiness-rework | readiness-review | independent-challenger | readiness-043 F-134, F-135 addressed; third pass agreed by komy (user-turn:2026-12-21/Yes, carry on) |
 | 2026-12-21T17:37:34Z | readiness-review | handoff-approval | human:komy (product-owner) | readiness-044 READY WITH ACCEPTED RISKS (F-136 low) |
 | 2026-12-21T17:38:56Z | handoff-approval | ready-with-accepted-risks | lead | handoff v051 approved by komy (product-owner,risk-owner) against sha256:063d2fc0d941086006637a02358861a32e3fce37378b92ebc0c81a490d450aa5 |
+| 2026-12-25T05:43:02Z | ready-with-accepted-risks | handoff-rejected | lead | execution rejected handoff/v051: T-084 (TASK-054) senior-dev, reproduced on a local copy of deploy/server at 139123d: while the web process is down (deploy, restart, the AC4 restarts) the Caddy front door logs each request it cannot pass on with the full URI (plan-link token, picture key address) and the client address in its container journal. ADR-005/RISK-201's treatment (addresses always answer 200) assumes the web process answers; VER-201 and TASK-054 AC2 (0 matches over the sitting) cannot pass, and visitors' links leak the same way at every restart. The fix needs deploy/server/Caddyfile, a prohibited path in handoff v051. (route design-rework) |
+| 2026-12-25T05:43:16Z | handoff-rejected | design-rework | system-designer | gate 4 reopened by komy: Change-control return from execution T-084 (TASK-054): the Caddy front door logs full plan-link and picture addresses and the client address while the web process is down (deploy, restart). komy chose to fix it before sitting B: the design must add front-door log handling (deploy/server/Caddyfile) to ADR-005/RISK-201's treatment and VER-201, and the delivery map and packet must carry a building task for it before TASK-032 and TASK-054.; invalidated: design/v036 delivery/v018 handoff/v051 |

@@ -1,0 +1,39 @@
+cat >> /root/i002-t032-search.py <<'PY'
+    if any(digest(h) in KEY_HASHES for h in HEX32.findall(line)):
+        hits.append("REAL-picture-key")
+    return hits
+
+
+total = {}
+
+
+def report(store, lines):
+    counts = {}
+    for line in lines:
+        for name in found(line):
+            counts[name] = counts.get(name, 0) + 1
+            total[name] = total.get(name, 0) + 1
+    if counts:
+        print("MATCH", store, counts)
+    else:
+        print("ok", store, "0 matches")
+
+
+print("window %d .. %d (%d minutes)" % (START, END, (END - START) // 60))
+TOKEN_HASHES = set(sql("SELECT token_hash FROM planner_plan"))
+KEY_HASHES = set(sql("SELECT key_hash FROM planner_picture WHERE key_hash <> ''"))
+print("stored plan tokens: %d, stored picture keys: %d" % (len(TOKEN_HASHES), len(KEY_HASHES)))
+
+# Self-test: a real picture key of a stored picture must be recognised.
+web = run(["docker", "ps", "-q", "--filter", PROJECT,
+           "--filter", "label=com.docker.compose.service=web"])[0]
+code = ("from apps.core import policy\n"
+        "from apps.planner import pictures\n"
+        "from apps.planner.models import Picture\n"
+        "with policy.system_scope('planner: log search self-test'):\n"
+        "    p = Picture.objects.filter(state=Picture.MADE).values_list('pk', 'attempt').first()\n"
+        "print('KEY=' + pictures.key_for(*p))\n")
+keys = [line[4:] for line in run(["docker", "exec", web, "python", "manage.py", "shell", "-c", code])
+        if line.startswith("KEY=")]
+self_test = bool(keys) and "REAL-picture-key" in found("x /planner/pic/%s/ x" % keys[0])
+PY

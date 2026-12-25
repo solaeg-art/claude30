@@ -1,0 +1,39 @@
+cat >> /root/i002-t032-search.py <<'PY'
+print("self-test, a real picture key is found:", "yes" if self_test else "NO")
+
+control = "I002CONTROL%d" % END
+subprocess.run(["systemd-cat", "-t", "i002-search", "echo", control])
+time.sleep(2)
+END = int(time.time()) + 1
+seen = any(control in line for line in journal())
+print("self-test, the journal is read:", "yes" if seen else "NO")
+
+db_lines = []
+report("journal (all)", journal())
+names = run(["docker", "ps", "-a", "--filter", PROJECT, "--format", "{{.Names}}"])
+for name in sorted(names):
+    lines = journal("CONTAINER_NAME=" + name)
+    if "-db-" in name:
+        db_lines = lines
+    report("journal " + name, lines)
+bad = 0
+for kind in ("ERROR:", "WARNING:", "STATEMENT:", "DETAIL:"):
+    count = sum(1 for line in db_lines if kind in line)
+    bad += count
+    print("database log %s lines: %d" % (kind, count))
+
+print("--- inventory: where the copy logs")
+for line in sorted(run(["docker", "inspect", "-f", "{{.Name}} {{.HostConfig.LogConfig.Type}}"]
+                       + names)):
+    print("log driver", line.lstrip("/"))
+for line in sql("SELECT name || '=' || setting FROM pg_settings WHERE name IN "
+                "('logging_collector','log_destination') ORDER BY 1"):
+    print("database", line)
+host_files = [path for path in glob.glob("/var/log/**", recursive=True)
+              if os.path.isfile(path) and not path.startswith("/var/log/journal/")]
+changed = [path for path in host_files if os.path.getmtime(path) >= START]
+print("host /var/log files: %d, changed in the window: %d" % (len(host_files), len(changed)))
+for path in sorted(changed):
+    print("  changed", path)
+
+PY

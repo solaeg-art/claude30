@@ -1,0 +1,38 @@
+cat >> /root/i002-t032-search.py <<'PY'
+
+def read(path):
+    opener = gzip.open if path.endswith(".gz") else open
+    try:
+        with opener(path, "rt", errors="replace") as handle:
+            return handle.readlines()
+    except Exception:
+        print("could not read", path)
+        return []
+
+
+report("host /var/log (all files)", (line for path in host_files for line in read(path)))
+# Files the containers wrote themselves (docker diff), and caddy's two volumes.
+for name in sorted(run(["docker", "ps", "--filter", PROJECT, "--format", "{{.Names}}"])):
+    paths = [line[2:] for line in run(["docker", "diff", name]) if line[:2] in ("A ", "C ")]
+    if "-caddy-" in name:
+        paths += run(["docker", "exec", name, "find", "/data", "/config", "-type", "f"])
+    files, lines = [], []
+    for path in paths:
+        text = run(["docker", "exec", "-u", "0", name, "sh", "-c",
+                    'if [ -f "$1" ]; then echo FILE; head -c 20000000 "$1"; fi', "sh", path])
+        if text[:1] == ["FILE"]:
+            files.append(path)
+            lines += text[1:]
+    print("files written inside %s: %d" % (name, len(files)))
+    for path in sorted(files)[:12]:
+        print("  file", path)
+    report("files inside " + name, lines)
+
+print("--- totals:", total if total else "nothing found")
+if not (self_test and seen):
+    print("RESULT: STOP, a self-test failed")
+elif total or bad:
+    print("RESULT: MATCHES FOUND")
+else:
+    print("RESULT: ZERO MATCHES")
+PY

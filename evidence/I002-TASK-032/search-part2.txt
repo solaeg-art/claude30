@@ -1,0 +1,39 @@
+cat >> /root/i002-t032-search.py <<'PY'
+         "picture-address": re.compile(r"/planner/pic/(?!\[REDACTED\])[^/\s\"']+")}
+HEX64 = re.compile(r"(?<![0-9a-f])[0-9a-f]{64}(?![0-9a-f])")
+HEX32 = re.compile(r"(?<![0-9a-f])[0-9a-f]{32}(?![0-9a-f])")
+
+
+def run(cmd, timeout=900):
+    try:
+        done = subprocess.run(cmd, capture_output=True, text=True, errors="replace",
+                              timeout=timeout)
+    except Exception:
+        print("STOP could not run", cmd[0], cmd[1])
+        sys.exit(1)
+    return done.stdout.splitlines()
+
+
+def digest(text):
+    return hashlib.sha256(text.encode()).hexdigest()
+
+
+def sql(query):
+    ids = run(["docker", "ps", "-q", "--filter", PROJECT,
+               "--filter", "label=com.docker.compose.service=db"])
+    return run(["docker", "exec", ids[0], "psql", "-U", "postgres", "-d", "nakuru_planner",
+                "-tAc", query])
+
+
+def journal(*extra):
+    return run(["journalctl", "-q", "--no-pager", "-o", "cat",
+                "--since", "@%d" % START, "--until", "@%d" % END] + list(extra))
+
+
+def found(line):
+    """The names of what one line holds."""
+    hits = [name for name, term in TERMS.items() if term in line]
+    hits += [name for name, pattern in PATHS.items() if pattern.search(line)]
+    if any(digest(h) in TOKEN_HASHES for h in HEX64.findall(line)):
+        hits.append("REAL-plan-token")
+PY

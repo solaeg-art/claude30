@@ -21,7 +21,7 @@ key, token value, env value, link or address is recorded here.
 - K10 plan count before: 13.
 - B1 komy page before (date; six numbers): 2026-12-26 (EAT): no row for today, so 0 0 0 0 0 0. Month 2026-12: 42 asked, 0 withheld, 0 not made, 5 turned away, 39 refused as not fitting, 0 table errors. Latest day row 2026-12-16.
 - B2 pre-deploy plan made: F1 made at 4aedfda; shown: 'Your preliminary plan (draft)', 'Your land holds the houses and the other places for the 100 birds you asked for.', setup KES 153,200 / 147,300 / 141,400, running 19,900 / 19,900 / 19,800, profit 6,400 / 8,900 / 10,800. **No Confirm button** (komy): guide error, 4aedfda has none (`apps/planner/views.py:492` at 4aedfda: 'no drawing, no picture and no Confirm'); lead ruled not a stop, recorded for the tester. komy's screenshot showed the private link line with the copy's address; not recorded here; komy asked to delete it and crop above that line. This plan is deleted at B17. Tab P kept (komy).
-- K11 safety copy (file, size, sha256, free space):
+- K11 safety copy (file, size, sha256, free space): /root/backups/nakuru-before-task032.dump, 4593905 bytes, sha256 `69862c466681109566233185d96644aaaf66a3b957338af112b483d455a289f5e`, Avail 17G (30% used). komy ran the box twice (07:17 and 07:18); the second run replaced the first file (first: 4593834 bytes, 2dbea92c…bbfe4a); the copy kept is the second.
 - K12 safety copy readable (two numbers):
 - Break A (from / to):
 

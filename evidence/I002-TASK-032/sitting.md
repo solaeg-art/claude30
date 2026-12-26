@@ -44,7 +44,7 @@ key, token value, env value, link or address is recorded here.
 - B3 rate set (made-up 130); lines shown: "The exchange rate is saved; …" and "Exchange rate now: 130.0000 …" (komy, typed).
 - K21 key names: `no AI or picture key name`.
 - K22 eight lines: switch on: True; AI client LIVE: False; AI key set: False; picture key setting holds a value: no; picture stand-in on: True; picture sender: standin; picture gate: stand-in; admins: 0 (all as expected).
-- K23 picture loop:
+- K23 picture loop: `picture loop running: True`.
 - B4 pre-deploy plan confirmed, step 2 shown:
 - K24 picture settings match:
 - B5 late confirmation lines:

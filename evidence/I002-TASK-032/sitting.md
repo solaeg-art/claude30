@@ -29,9 +29,9 @@ key, token value, env value, link or address is recorded here.
 
 - K13 last line of the fetch (commit): `Updating 4aedfda..973f784`, Fast-forward, `973f7843eff082a80e30431ab41e93c6dcf072bf`.
 - K14 front door restarted: one container, `nakuru-test-caddy-1 Started` (1.7s), `Running 1/1`; no web, worker or db line. (The final screen showed only `Started`, no separate `Recreated` line; K15 proves the recreate.) komy's screenshot showed the browser address bar; not recorded; komy asked to crop it.
-- K15 Caddyfile sha256 the front door reads:
-- K15 default log leaves out http.log.error / http.handlers (True/False):
-- K15 web running since / front door running since; form status:
+- K15 Caddyfile sha256 the front door reads: `257fa5ddcd299c2833c6e324b3d72502d5e4b608cf4a500e32d6ddbf4bfb0220` (matches).
+- K15 default log leaves out http.log.error / http.handlers (True/False): True / True.
+- K15 web running since / front door running since; form status: web since 2026-12-12T23:13:02.541818052Z (before the sitting; never stopped); caddy since 2026-12-26T07:24:28.496622423Z (just now); `form 200`. Lead records **no stretch**: the front door ran the new file (07:24:28Z) before web was first stopped (web unstopped since 2026-12-12).
 - Deploy stretch: "no stretch" (front door on the final head's file before the website was first stopped, K15), or start and end:
 - K16 `Updated.`; ten OK lines; errors:
 - K17 planner database migrate; time finished (epoch):

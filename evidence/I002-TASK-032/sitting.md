@@ -13,7 +13,7 @@ key, token value, env value, link or address is recorded here.
 - K2 setting names (.env / app.env, names only): `.env` (7): NAKURU_DB_OWNER_PASSWORD, NAKURU_DB_WEB_PASSWORD, NAKURU_DB_WORKER_PASSWORD, NAKURU_LEDGER_APP_PASSWORD, NAKURU_LEDGER_OWNER_PASSWORD, POSTGRES_PASSWORD, SITE_ADDRESS. `app.env` (23): DJANGO_SETTINGS_MODULE, GUNICORN_CMD_ARGS, NAKURU_ALLOWED_HOSTS, NAKURU_DB_HOST, NAKURU_DB_NAME, NAKURU_DB_OWNER_PASSWORD, NAKURU_DB_OWNER_USER, NAKURU_DB_PORT, NAKURU_DB_WEB_PASSWORD, NAKURU_DB_WEB_USER, NAKURU_DB_WORKER_PASSWORD, NAKURU_DB_WORKER_USER, NAKURU_ENV_FILE, NAKURU_LEDGER_APP_PASSWORD, NAKURU_LEDGER_APP_USER, NAKURU_LEDGER_OWNER_PASSWORD, NAKURU_LEDGER_OWNER_USER, NAKURU_PHONE_LOOKUP_KEY, NAKURU_PLANNER_PUBLIC, NAKURU_SECRET_KEY, NAKURU_SMS_WEBHOOK_TOKEN, NAKURU_TEST_PHONES_PASSWORD, NAKURU_UPTIME_TOKEN. Same 7 + 23 as TASK-024; no AI or picture name.
 - K3 app.env line count; sha256 .env; sha256 app.env: 25; `a3d5c3b5a7a0828f03d794174fd88b203e8df5a865ee1d4e8349f21e4f62ffe1`; `49d8a9a529a819d8b52fe0d1d06c431a91974b46e6a766fe17b674e3d9707606` (same as TASK-024 K3; komy ran the box twice, read-only, identical output).
 - K4 key names: `no AI or picture key name`.
-- K5 switch / AI client / key / admins:
+- K5 switch / AI client / key / admins: `switch on: True`, `AI client LIVE: False`, `AI key set: False`, `admins: 0`.
 - K6 thread setting count:
 - K7 front door extra setting (empty / holds a value; holds the word log):
 - K8 image ids before:

@@ -45,7 +45,7 @@ key, token value, env value, link or address is recorded here.
 - K21 key names: `no AI or picture key name`.
 - K22 eight lines: switch on: True; AI client LIVE: False; AI key set: False; picture key setting holds a value: no; picture stand-in on: True; picture sender: standin; picture gate: stand-in; admins: 0 (all as expected).
 - K23 picture loop: `picture loop running: True`.
-- B4 pre-deploy plan confirmed, step 2 shown:
+- B4 pre-deploy plan confirmed, step 2 shown: yes. komy had closed tab P and found it again in the browser history (not recorded). After Confirm: "Your full plan (draft)", setup KES 153,200 / 147,300 / 141,400 (same as B2); black band "Picture only…", grey "test picture", the drawing (screenshot cropped above the private link).
 - K24 picture settings match:
 - B5 late confirmation lines:
 - Break B:

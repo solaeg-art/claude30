@@ -28,7 +28,7 @@ key, token value, env value, link or address is recorded here.
 ## Part 2: front door and deploy (AC1)
 
 - K13 last line of the fetch (commit): `Updating 4aedfda..973f784`, Fast-forward, `973f7843eff082a80e30431ab41e93c6dcf072bf`.
-- K14 front door restarted:
+- K14 front door restarted: one container, `nakuru-test-caddy-1 Started` (1.7s), `Running 1/1`; no web, worker or db line. (The final screen showed only `Started`, no separate `Recreated` line; K15 proves the recreate.) komy's screenshot showed the browser address bar; not recorded; komy asked to crop it.
 - K15 Caddyfile sha256 the front door reads:
 - K15 default log leaves out http.log.error / http.handlers (True/False):
 - K15 web running since / front door running since; form status:

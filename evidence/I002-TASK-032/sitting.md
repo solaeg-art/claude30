@@ -19,7 +19,7 @@ key, token value, env value, link or address is recorded here.
 - K8 image ids before: caddy caddy:2 `4851e54a46b2` (4 weeks); db postgres:16 `3950ad7c3148` (4 weeks); web nakuru-platform:local `fb5755aef385` (13 days); worker nakuru-platform:local `fb5755aef385` (13 days).
 - K9 sitting start (UTC, epoch): 2026-12-26T06:57:57Z, 1798268277.
 - K10 plan count before: 13.
-- B1 komy page before (date; six numbers):
+- B1 komy page before (date; six numbers): 2026-12-26 (EAT): no row for today, so 0 0 0 0 0 0. Month 2026-12: 42 asked, 0 withheld, 0 not made, 5 turned away, 39 refused as not fitting, 0 table errors. Latest day row 2026-12-16.
 - B2 pre-deploy plan made:
 - K11 safety copy (file, size, sha256, free space):
 - K12 safety copy readable (two numbers):

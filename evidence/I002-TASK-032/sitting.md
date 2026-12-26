@@ -33,7 +33,7 @@ key, token value, env value, link or address is recorded here.
 - K15 default log leaves out http.log.error / http.handlers (True/False): True / True.
 - K15 web running since / front door running since; form status: web since 2026-12-12T23:13:02.541818052Z (before the sitting; never stopped); caddy since 2026-12-26T07:24:28.496622423Z (just now); `form 200`. Lead records **no stretch**: the front door ran the new file (07:24:28Z) before web was first stopped (web unstopped since 2026-12-12).
 - Deploy stretch: "no stretch" (front door on the final head's file before the website was first stopped, K15), or start and end:
-- K16 `Updated.`; ten OK lines; errors:
+- K16 `Updated.`; ten OK lines; errors: `Updated.` yes; planner.0010 to 0019 all `OK`; staticfiles.W004 only; db Healthy, worker Started, web Started, caddy `Running` (not recreated again); log clean-up removed 0 / 0, vacuumed 0B; no `error` or `Traceback` on the visible screen (K44 counts them). Browser address bar visible again in the screenshot; not recorded.
 - K17 planner database migrate; time finished (epoch):
 - K18 planner tables:
 - K19 main planner table count; last migration:

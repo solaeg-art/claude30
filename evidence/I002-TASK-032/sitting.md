@@ -27,7 +27,7 @@ key, token value, env value, link or address is recorded here.
 
 ## Part 2: front door and deploy (AC1)
 
-- K13 last line of the fetch (commit):
+- K13 last line of the fetch (commit): `Updating 4aedfda..973f784`, Fast-forward, `973f7843eff082a80e30431ab41e93c6dcf072bf`.
 - K14 front door restarted:
 - K15 Caddyfile sha256 the front door reads:
 - K15 default log leaves out http.log.error / http.handlers (True/False):

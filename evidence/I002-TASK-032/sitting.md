@@ -35,7 +35,7 @@ key, token value, env value, link or address is recorded here.
 - Deploy stretch: "no stretch" (front door on the final head's file before the website was first stopped, K15), or start and end:
 - K16 `Updated.`; ten OK lines; errors: `Updated.` yes; planner.0010 to 0019 all `OK`; staticfiles.W004 only; db Healthy, worker Started, web Started, caddy `Running` (not recreated again); log clean-up removed 0 / 0, vacuumed 0B; no `error` or `Traceback` on the visible screen (K44 counts them). Browser address bar visible again in the screenshot; not recorded.
 - K17 planner database migrate; time finished (epoch): planner.0010 to 0019 all `OK` on the planner database; finished 1798271202.
-- K18 planner tables:
+- K18 planner tables: django_migrations, planner_picture, planner_picturelaunch, planner_plan (4 rows, owner nakuru_owner).
 - K19 main planner table count; last migration:
 - K20 services; image ids after; caddy version; front door running since (same as K15):
 

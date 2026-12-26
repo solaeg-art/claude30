@@ -10,7 +10,7 @@ key, token value, env value, link or address is recorded here.
 - L2 lead reachability:
 - Big-flock question (T-084 question 1): answered 2026-12-25, "Yes, move it" (see T-084 Decisions log).
 - K1 commit and tree: `4aedfda162c7060d8fceaf153cb6adaf61380595`, clean (komy, 2026-12-26). S11 met. L1 (lead, 2026-12-26): main 973f784; since 139123d only PR 69 (29aa20b, merge 973f784); S7 met. L2: lead program sha256 2be43471…c9ae, 226 lines (matches); `form en 200 PASS`, `form sw 200 PASS`, `CHECK PASS`.
-- K2 setting names (.env / app.env, names only):
+- K2 setting names (.env / app.env, names only): `.env` (7): NAKURU_DB_OWNER_PASSWORD, NAKURU_DB_WEB_PASSWORD, NAKURU_DB_WORKER_PASSWORD, NAKURU_LEDGER_APP_PASSWORD, NAKURU_LEDGER_OWNER_PASSWORD, POSTGRES_PASSWORD, SITE_ADDRESS. `app.env` (23): DJANGO_SETTINGS_MODULE, GUNICORN_CMD_ARGS, NAKURU_ALLOWED_HOSTS, NAKURU_DB_HOST, NAKURU_DB_NAME, NAKURU_DB_OWNER_PASSWORD, NAKURU_DB_OWNER_USER, NAKURU_DB_PORT, NAKURU_DB_WEB_PASSWORD, NAKURU_DB_WEB_USER, NAKURU_DB_WORKER_PASSWORD, NAKURU_DB_WORKER_USER, NAKURU_ENV_FILE, NAKURU_LEDGER_APP_PASSWORD, NAKURU_LEDGER_APP_USER, NAKURU_LEDGER_OWNER_PASSWORD, NAKURU_LEDGER_OWNER_USER, NAKURU_PHONE_LOOKUP_KEY, NAKURU_PLANNER_PUBLIC, NAKURU_SECRET_KEY, NAKURU_SMS_WEBHOOK_TOKEN, NAKURU_TEST_PHONES_PASSWORD, NAKURU_UPTIME_TOKEN. Same 7 + 23 as TASK-024; no AI or picture name.
 - K3 app.env line count; sha256 .env; sha256 app.env:
 - K4 key names:
 - K5 switch / AI client / key / admins:

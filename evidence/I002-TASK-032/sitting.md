@@ -41,7 +41,7 @@ key, token value, env value, link or address is recorded here.
 
 ## Part 3: rate, no outbound AI connection (AC1, AC2)
 
-- B3 rate set (made-up 130); lines shown:
+- B3 rate set (made-up 130); lines shown: "The exchange rate is saved; …" and "Exchange rate now: 130.0000 …" (komy, typed).
 - K21 key names:
 - K22 eight lines:
 - K23 picture loop:

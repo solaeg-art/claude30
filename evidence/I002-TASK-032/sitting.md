@@ -15,7 +15,7 @@ key, token value, env value, link or address is recorded here.
 - K4 key names: `no AI or picture key name`.
 - K5 switch / AI client / key / admins: `switch on: True`, `AI client LIVE: False`, `AI key set: False`, `admins: 0`.
 - K6 thread setting count: `1` (komy ran the box twice, read-only; 1 both times).
-- K7 front door extra setting (empty / holds a value; holds the word log):
+- K7 front door extra setting (empty / holds a value; holds the word log): `CADDY_GLOBAL: empty` (O-51 met).
 - K8 image ids before:
 - K9 sitting start (UTC, epoch):
 - K10 plan count before:

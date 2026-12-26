@@ -16,7 +16,7 @@ key, token value, env value, link or address is recorded here.
 - K5 switch / AI client / key / admins: `switch on: True`, `AI client LIVE: False`, `AI key set: False`, `admins: 0`.
 - K6 thread setting count: `1` (komy ran the box twice, read-only; 1 both times).
 - K7 front door extra setting (empty / holds a value; holds the word log): `CADDY_GLOBAL: empty` (O-51 met).
-- K8 image ids before:
+- K8 image ids before: caddy caddy:2 `4851e54a46b2` (4 weeks); db postgres:16 `3950ad7c3148` (4 weeks); web nakuru-platform:local `fb5755aef385` (13 days); worker nakuru-platform:local `fb5755aef385` (13 days).
 - K9 sitting start (UTC, epoch):
 - K10 plan count before:
 - B1 komy page before (date; six numbers):

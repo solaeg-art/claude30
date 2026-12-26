@@ -37,7 +37,7 @@ key, token value, env value, link or address is recorded here.
 - K17 planner database migrate; time finished (epoch): planner.0010 to 0019 all `OK` on the planner database; finished 1798271202.
 - K18 planner tables: django_migrations, planner_picture, planner_picturelaunch, planner_plan (4 rows, owner nakuru_owner).
 - K19 main planner table count; last migration: 25; 0019_pictures.
-- K20 services; image ids after; caddy version; front door running since (same as K15):
+- K20 services; image ids after; caddy version; front door running since (same as K15): caddy Up 9 hours, db Up 2 weeks (healthy), web Up 9 hours, worker Up 9 hours. Images: caddy `4851e54a46b2` and db `3950ad7c3148` unchanged; web and worker `bd4a7a69b53d` (new; was `fb5755aef385`). `v2.11.9 h1:bhZtcRKQOq0fuLvEgCdPYvUxXyGn9kzjG4lh2332DTE=` (same as T-085's local image). Caddy since 2026-12-26T07:24:28.496622423Z, same as K15 (not restarted by the deploy). Note: K20 was run about 9 hours after K16 (komy paused between K19 and K20; the guide asks to go straight on to B3 because new plans cannot start until the rate is set).
 
 ## Part 3: rate, no outbound AI connection (AC1, AC2)
 

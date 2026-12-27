@@ -43,6 +43,7 @@ web address is recorded here.
 | 3 cleared (K32, K33) | | | | |
 
 - K26 start; K34 end; time taken: K26 2026-12-27T17:55:49Z;
+- K31 picture loop (pretend value set): `picture loop running: True`.
 - B16 Confirm while the pretend value was set; picture shown:
 - K33 app.env line count and both sha256 equal to K3:
 - K33 names list (K2 again) the same as at the start:

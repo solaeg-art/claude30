@@ -40,13 +40,13 @@ web address is recorded here.
 | --- | --- | --- | --- | --- |
 | 1 cleared (K27, K28) | K27: count 0; web, worker recreated, Started | no | stand-in | standin (K28; stand-in on True, AI LIVE False, admins 0) |
 | 2 pretend value (K29, K30) | K29: count 1; web, worker Recreated | yes | stand-in | standin (K30; stand-in on True, AI LIVE False, admins 0) |
-| 3 cleared (K32, K33) | K32: count 0; web, worker Recreated | | | |
+| 3 cleared (K32, K33) | K32: count 0; web, worker Recreated | no | stand-in | standin (K33; stand-in on True, AI LIVE False, admins 0) |
 
 - K26 start; K34 end; time taken: K26 2026-12-27T17:55:49Z;
 - K31 picture loop (pretend value set): `picture loop running: True`.
 - B16 Confirm while the pretend value was set; picture shown: F1 confirmed; "test picture shown" (komy).
-- K33 app.env line count and both sha256 equal to K3:
-- K33 names list (K2 again) the same as at the start:
+- K33 app.env line count and both sha256 equal to K3: 25; `a3d5c3b5…62ffe1`; `49d8a9a5…707606`: equal to K3.
+- K33 names list (K2 again) the same as at the start: yes, the same 7 + 23 names. (Screenshot showed the browser address bar; not recorded.)
 - Steps komy could not do:
 - No runbook at 973f784 names this setting or its restart.
 

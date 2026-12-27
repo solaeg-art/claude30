@@ -38,7 +38,7 @@ web address is recorded here.
 
 | State | Restart | Setting holds a value | Gate | Sender |
 | --- | --- | --- | --- | --- |
-| 1 cleared (K27, K28) | K27: count 0; web, worker recreated, Started | | | |
+| 1 cleared (K27, K28) | K27: count 0; web, worker recreated, Started | no | stand-in | standin (K28; stand-in on True, AI LIVE False, admins 0) |
 | 2 pretend value (K29, K30) | | | | |
 | 3 cleared (K32, K33) | | | | |
 

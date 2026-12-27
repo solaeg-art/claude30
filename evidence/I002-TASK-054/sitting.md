@@ -10,7 +10,7 @@ web address is recorded here.
 ## Outbound picture requests (AC1)
 
 - K25 eight lines (key setting holds a value, stand-in, sender, gate): switch on: True; AI client LIVE: False; AI key set: False; picture key setting holds a value: no; picture stand-in on: True; picture sender: standin; picture gate: stand-in; admins: 0 (same as K22). Lead confirmed TASK-032 AC1 and AC2 boxes passed before Part 5.
-- B12 komy page gate line and first sending time:
+- B12 komy page gate line and first sending time: "Picture company: gate says stand-in."; "Record fingerprint: fe8ed04a f963bd66 62a8aca0 f3a87240 4ac6163f 40fa6cef 9acc3888 ab052248."; "Launch time held: not set."; "First real sending time held: not set."
 - B13 F4 confirm: "test picture" shown:
 - K42 search: `picture-company-host` found yes/no:
 - Outbound picture requests seen (count):

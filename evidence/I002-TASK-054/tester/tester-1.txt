@@ -1,0 +1,52 @@
+T-084.md could not be written from this role session: `shell` was permission-rejected and no file-edit/write tool is exposed. The intended “Test results” section is below; no file was changed.
+
+### Run 1 — 2026-12-27
+
+- Command: record check of sitting B (no code run)
+- Result: PASS — 5/5 ACs met; 0 failed; no failures
+- **Tests authored by:** pre-existing (guide)
+- Acceptance-criteria coverage:
+
+  | AC | Covering record lines / boxes | Result |
+  | --- | --- | --- |
+  | AC1 | K22, K25, B4, B5, B12, B13, K28/K30/K33, B18, L3, K42 (`picture-company-host` 0) — T-032 sitting.md L46, L48, L50, L74, L86; T-054 sitting.md L12–L16 | Met |
+  | AC2 | L3, K20, K35, K36–K41, K42, K43, K44–K44c, B20 — T-032 sitting.md L40, L70–L81; T-054 sitting.md L20–L28 | Met |
+  | AC3 | B13, B14, B15, big-flock note — T-054 sitting.md L32–L35 | Met |
+  | AC4 | K26–K34, K31, B16, K33 (K2/K3 repeats), runbook note — T-054 sitting.md L39–L51; K22 in T-032 L46 | Met |
+  | AC5 | B18, B19/K47, K48, K49, K50 — T-032 sitting.md L86–L90; T-054 sitting.md L55–L60 | Met |
+
+  **ACs with no covering test:** none
+- Failures with reproduction steps: none
+
+#### Record and arithmetic checks
+
+- **Hashes/files:** guide sha256 in T-032 record matches the supplied guide hash; lead program is 226 lines and its recorded sha matches; search program is 184 lines and its recorded sha matches. Guide is 1060 lines; shared and T-054 pointers present.
+- **K10 → K46:** 13 + sitting remainder 6 (B2, B8, B10, B13, B15, B16; B6 F1 and L3 plan deleted) = 19 expected; actual K46 = 20, i.e. the recorded one extra full plan. Cross-checks: K42 “stored plan tokens 20”; B18 step-2 +1; stored picture keys 21 = 7 remaining step-2 plans × 3 (27 made − 6 with the two deleted plans).
+- **B1 → B18:** B1 month 42 asked / 0 withheld / 0 not made / 5 turned away / 39 refused / 0 table errors. B18 month 60 / 0 / 0 / 5 / 43 / 0: asked +18 (= sitting 16 + extra plan 2), refused +4 (= L3 3 + extra refused form 1), others unchanged. Day rows: 2026-12-26 asked 2, refused 0, step-2 1 (B2 plan + B4 confirm; B4 step-2); 2026-12-27 asked 16, refused 4, step-2 8 (sitting 14 asked / 3 refused / 7 step-2 plus visitor 2 / 1 / 1). Sums: +18 asked, +4 refused, +9 step-2. Correct.
+- **Pictures/pot:** sitting 8 step-2 pages × 3 = 24 requested / 24 made / 0 not made; visitor extra full plan adds 3 → month 27/27/0; day split 2026-12-26 3/3/0 (B4) + 2026-12-27 24/24/0 (7 sitting + 1 visitor page). Pot: 10000 − 124.254 = 9875.746, set-asides 0. Correct.
+- **Times:** K9 (1798268277 = 2026-12-26T06:57:57Z), K17 1798271202, K26 17:55:49Z → K34 18:12:19Z = 16 min 30 s, L3 18:16:15–18:16:35Z, K35 1798395955–1798395957 = 2 s, K42 end 1798396436 (2135 min), K50 2026-12-27T19:02:10Z (1798398130). K35 lies inside the K42 window; consistent.
+
+#### Deviations and verdict effect
+
+- **B2 no Confirm at 4aedfda:** guide error, ruled not a stop; the same plan is confirmed at B4 after deploy. No T-084 AC depends on a B2 Confirm. No effect.
+- **K44 580 vs “40 or so”:** guide requires the since-K17 number to be 0 (it is 0) and allows a nonzero whole-sitting count. Read-only K44b/K44c show 116 missing-table failures all before K17, 580 traceback lines = 5 × 116, no other error type; K42 remains zero matches. Corrected K44b value (233) is the one recorded. No effect.
+- **K46/B18 extras (+1 full plan, +1 refused form):** matches the guide’s allowance for visitors/extra forms; visitor activity recorded apart and arithmetic closes. No effect.
+- **B8 two extra English lines:** TASK-032 Swahili reading issue, not a T-084 AC; komy judged them fine. No effect on T-084.
+- **K15 no deploy stretch:** no lines excused, so count-only stretch searches are unnecessary; K42 searched the whole sitting including the stopped moment and restarts with zero matches. Consistent with lead finding 8. No effect.
+- **K34 “any step you could not do”:** not separately answered, but every K26–K34 box has its answer and the record states none was reported as not done. AC4’s record is present; noted, no effect.
+- **Non-guide read-only box before K24:** read-only, then the guide box was run; no effect.
+- **Screenshot/crop incidents (T-032 L23, L31, L36, L96, T-054 L49):** some screenshots transiently showed a private link, copy address or address bar; record states they were not copied into the record and were deleted/cropped. This is a recorded process deviation from guide rule 4 / AC2 wording, but no value is recorded and it does not alter the zero-match or AC results.
+
+#### Record hygiene / secret scan
+
+Checked both sitting records for URLs, `/planner/` links, picture address paths, raw markers M1–M14, unknown-picture key, `REHEARSAL-NOT-A-KEY`, lead token/answers, IP addresses, hostnames, `.com/.net/.org` addresses, and env values: none found. Only expected fingerprints/hashes (commit, image ids, file sha256, marker hash12, Caddy version hash, safety-copy sha256), env **names** without values, container/file names, and the non-secret page “Record fingerprint” at T-054 L13 are present. The guide’s markers and M12/M13 tokens remain in the guide only, as expected.
+
+Record-completeness note: `evidence/I002-TASK-054/sitting.md` has its own “Stop events and deviations” and “Result” placeholders left as “-”; the shared record carries the deviations and detailed readings. Not an AC gap.
+
+VERDICT: PASS
+
+- AC1 — met: K22/K25 read key setting no, stand-in on True, sender standin, gate stand-in; B12 page gate stand-in; B4/B13/L3/B16 show the test picture after confirmed made-up plans; K42 finds no picture-company host and zero matches; AC1’s one-plan/no-outbound requirement is met and deviations do not change it.
+- AC2 — met: L3 covers known, unknown, malformed, deleted picture addresses and “Show pictures” (all PASS, summary passed=all); K35 records the 2-second stopped web moment with 502 for M12/M13 and 0 front-door request/error lines; K42 self-tests pass (real picture key found, journal read) and reports ZERO MATCHES over journal/all containers, database log, host /var/log and container files, including the stopped moment; K20 records running Caddy v2.11.9; inventory recorded; no deploy stretch; no secret in either record.
+- AC3 — met: B13 English and B15 Swahili F4 big-flock plans show band, big test picture above drawing, illustration line, drawing and two pictures below; komy records band/lines read as intended and drawing as build-from; B14/B15 PDF print judged to read well with no odd breaks; stand-in independence from flock size recorded.
+- AC4 — met: K26–K34 record clear → placeholder set → clear, restarts of web/worker, gate/sender stand-in and setting yes/no in all three states, K31 loop running, B16 test picture while placeholder set, K33 K2/K3 names and hashes equal to start, times 17:55:49Z→18:12:19Z (16 min 30 s), none reported as not done, no runbook names the setting/restart, no outbound picture request.
+- AC5 — met: B19/K47 show planner on and form 200; B18 records picture counts and pot (sitting 24/24/0, month 27/27/0 with the visitor’s extra full plan accounted apart; 10000 − 124.254 = 9875.746) and no plan listed; K48 names deployed head 973f7843eff082a80e30431ab41e93c6dcf072bf and image ids (web/worker bd4a7a69b53d, db 3950ad7c3148, caddy 4851e54a46b2); K50 end time 2026-12-27T19:02:10Z recorded.

@@ -20,10 +20,10 @@ key, token value, env value, link or address is recorded here.
 - K9 sitting start (UTC, epoch): 2026-12-26T06:57:57Z, 1798268277.
 - K10 plan count before: 13.
 - B1 komy page before (date; six numbers): 2026-12-26 (EAT): no row for today, so 0 0 0 0 0 0. Month 2026-12: 42 asked, 0 withheld, 0 not made, 5 turned away, 39 refused as not fitting, 0 table errors. Latest day row 2026-12-16.
-- B2 pre-deploy plan made: F1 made at 4aedfda; shown: 'Your preliminary plan (draft)', 'Your land holds the houses and the other places for the 100 birds you asked for.', setup KES 153,200 / 147,300 / 141,400, running 19,900 / 19,900 / 19,800, profit 6,400 / 8,900 / 10,800. **No Confirm button** (komy): guide error, 4aedfda has none (`apps/planner/views.py:492` at 4aedfda: 'no drawing, no picture and no Confirm'); lead ruled not a stop, recorded for the tester. komy's screenshot showed the private link line with the copy's address; not recorded here; komy asked to delete it and crop above that line. This plan is deleted at B17. Tab P kept (komy).
+- B2 pre-deploy plan made: F1 made at 4aedfda; shown: 'Your preliminary plan (draft)', 'Your land holds the houses and the other places for the 100 birds you asked for.', setup KES 153,200 / 147,300 / 141,400, running 19,900 / 19,900 / 19,800, profit 6,400 / 8,900 / 10,800. **No Confirm button** (komy): guide error, 4aedfda has none (`apps/planner/views.py:492` at 4aedfda: 'no drawing, no picture and no Confirm'); lead ruled not a stop, recorded for the tester. komy's screenshot showed the private link line with the copy's address; not recorded here; komy asked to delete it and crop above that line. Tab P kept (komy). (Correction after the tester: this B2 plan was not deleted; B17 deleted the F1 plan made at B6, as the guide says.)
 - K11 safety copy (file, size, sha256, free space): /root/backups/nakuru-before-task032.dump, 4593905 bytes, sha256 `69862c466681109566233185d96644aaaf66a3b957338af112b483d455a289f5e`, Avail 17G (30% used). komy ran the box twice (07:17 and 07:18); the second run replaced the first file (first: 4593834 bytes, 2dbea92c…bbfe4a); the copy kept is the second.
 - K12 safety copy readable (two numbers): 72 tables, 5 planner_ tables.
-- Break A (from / to): the sitting ran over two days: 2026-12-26 (K1 to B2, K11 to K20) and 2026-12-27 (B3 onward); about 9 hours passed between K19 and K20, and an overnight pause after K20.
+- Break A (from / to): the sitting ran over two days: 2026-12-26 (K1 to B2, K11 to K20, and at least up to B4, whose Confirm B18 counts on 2026-12-26 East Africa Time) and 2026-12-27 (the rest; corrected after the tester); about 9 hours passed between K19 and K20, and an overnight pause after K20.
 
 ## Part 2: front door and deploy (AC1)
 
@@ -104,4 +104,5 @@ key, token value, env value, link or address is recorded here.
 ## Result
 
 - Every guide box K1 to K51, B1 to B20, L1 to L3 was done and its paste-back recorded (Part 5 and 6 answers in ../I002-TASK-054/sitting.md). Lead reading: all checks matched or were explained above. To be checked by the tester.
+- Tester pass 1 (2026-12-27): PASS, 7/7 ACs.
 - K51: komy "Sitting done", 2026-12-27; planner left on.

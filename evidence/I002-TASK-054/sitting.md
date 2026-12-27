@@ -61,8 +61,8 @@ web address is recorded here.
 
 ## Stop events and deviations
 
--
+- See the shared record ../I002-TASK-032/sitting.md, "Stop events and deviations". None of them is a stop for this task.
 
 ## Result
 
--
+- Every box for this task (K25, B12 to B16, K26 to K34, L3 picture lines, K35, K42, B18 picture lines, B19/K47, K48, K50) has its answer. Tester pass 1 (2026-12-27): PASS, 5/5 ACs.

@@ -31,7 +31,7 @@ web address is recorded here.
 
 - B13 F4 English shown (band, big picture above drawing, lines, pictures below, drawing is build-from): komy: "Reads as intended; band and lines match" (land holds the 4800 birds; band, picture above the drawing, illustration line, drawing, two pictures below, house lines). Drawing as build-from: yes (komy, with B14).
 - B14 F4 English printed or PDF (drawing follows picture 1; page breaks): saved as PDF; komy: "printed reads well, no odd breaks". PDF not sent.
-- B15 F4 Swahili shown and printed:
+- B15 F4 Swahili shown and printed: komy: "Reads as intended; build-from; printed reads well" (band and lines as expected in Swahili). PDF not sent. Break point D reached.
 - Note: the stand-in picture does not depend on the number of houses, so this does not show how a real picture of a big flock looks.
 
 ## Rehearsal (AC4)

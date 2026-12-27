@@ -1,13 +1,13 @@
 # TASK-032 sitting record (T-083)
 
 komy at the DigitalOcean console and tablet; the lead in the cloud session checks
-each paste-back. Guide: `guide.md` (sha256: ____). Made-up data only. No password,
+each paste-back. Guide: `guide.md` (sha256: 3514790286b6d001cc821b720a60c7f358823ac9997018e42db1806a3f1ae10a). Made-up data only. No password,
 key, token value, env value, link or address is recorded here.
 
 ## Part 1: before (AC1)
 
-- L1 drift (date, main, merges since 139123d):
-- L2 lead reachability:
+- L1 drift (date, main, merges since 139123d): 2026-12-26, main 973f784, only PR 69 since 139123d (details in the K1 line).
+- L2 lead reachability: CHECK PASS (details in the K1 line).
 - Big-flock question (T-084 question 1): answered 2026-12-25, "Yes, move it" (see T-084 Decisions log).
 - K1 commit and tree: `4aedfda162c7060d8fceaf153cb6adaf61380595`, clean (komy, 2026-12-26). S11 met. L1 (lead, 2026-12-26): main 973f784; since 139123d only PR 69 (29aa20b, merge 973f784); S7 met. L2: lead program sha256 2be43471…c9ae, 226 lines (matches); `form en 200 PASS`, `form sw 200 PASS`, `CHECK PASS`.
 - K2 setting names (.env / app.env, names only): `.env` (7): NAKURU_DB_OWNER_PASSWORD, NAKURU_DB_WEB_PASSWORD, NAKURU_DB_WORKER_PASSWORD, NAKURU_LEDGER_APP_PASSWORD, NAKURU_LEDGER_OWNER_PASSWORD, POSTGRES_PASSWORD, SITE_ADDRESS. `app.env` (23): DJANGO_SETTINGS_MODULE, GUNICORN_CMD_ARGS, NAKURU_ALLOWED_HOSTS, NAKURU_DB_HOST, NAKURU_DB_NAME, NAKURU_DB_OWNER_PASSWORD, NAKURU_DB_OWNER_USER, NAKURU_DB_PORT, NAKURU_DB_WEB_PASSWORD, NAKURU_DB_WEB_USER, NAKURU_DB_WORKER_PASSWORD, NAKURU_DB_WORKER_USER, NAKURU_ENV_FILE, NAKURU_LEDGER_APP_PASSWORD, NAKURU_LEDGER_APP_USER, NAKURU_LEDGER_OWNER_PASSWORD, NAKURU_LEDGER_OWNER_USER, NAKURU_PHONE_LOOKUP_KEY, NAKURU_PLANNER_PUBLIC, NAKURU_SECRET_KEY, NAKURU_SMS_WEBHOOK_TOKEN, NAKURU_TEST_PHONES_PASSWORD, NAKURU_UPTIME_TOKEN. Same 7 + 23 as TASK-024; no AI or picture name.
@@ -23,7 +23,7 @@ key, token value, env value, link or address is recorded here.
 - B2 pre-deploy plan made: F1 made at 4aedfda; shown: 'Your preliminary plan (draft)', 'Your land holds the houses and the other places for the 100 birds you asked for.', setup KES 153,200 / 147,300 / 141,400, running 19,900 / 19,900 / 19,800, profit 6,400 / 8,900 / 10,800. **No Confirm button** (komy): guide error, 4aedfda has none (`apps/planner/views.py:492` at 4aedfda: 'no drawing, no picture and no Confirm'); lead ruled not a stop, recorded for the tester. komy's screenshot showed the private link line with the copy's address; not recorded here; komy asked to delete it and crop above that line. This plan is deleted at B17. Tab P kept (komy).
 - K11 safety copy (file, size, sha256, free space): /root/backups/nakuru-before-task032.dump, 4593905 bytes, sha256 `69862c466681109566233185d96644aaaf66a3b957338af112b483d455a289f5e`, Avail 17G (30% used). komy ran the box twice (07:17 and 07:18); the second run replaced the first file (first: 4593834 bytes, 2dbea92c…bbfe4a); the copy kept is the second.
 - K12 safety copy readable (two numbers): 72 tables, 5 planner_ tables.
-- Break A (from / to):
+- Break A (from / to): the sitting ran over two days: 2026-12-26 (K1 to B2, K11 to K20) and 2026-12-27 (B3 onward); about 9 hours passed between K19 and K20, and an overnight pause after K20.
 
 ## Part 2: front door and deploy (AC1)
 
@@ -48,7 +48,7 @@ key, token value, env value, link or address is recorded here.
 - B4 pre-deploy plan confirmed, step 2 shown: yes. komy had closed tab P and found it again in the browser history (not recorded). After Confirm: "Your full plan (draft)", setup KES 153,200 / 147,300 / 141,400 (same as B2); black band "Picture only…", grey "test picture", the drawing (screenshot cropped above the private link).
 - K24 picture settings match: `picture settings match: True`. (The lead first sent a box not in the guide: a read-only import of `apps.picture_money` with a fallback to the guide's command; the first part failed silently and the fallback printed True. komy then ran the guide's own box: True. Both read-only.)
 - B5 late confirmation lines: "Late confirmations this month: 1 passed, 0 turned away"; "Late picture confirmations this month: 1 given pictures, 0 with no room, 0 turned away for Claude."; "Picture company: gate says stand-in." Break point B reached.
-- Break B:
+- Break B: reached after B5; no long pause recorded.
 
 ## Part 4: readings (AC4, AC5, AC6), komy's words
 
@@ -58,8 +58,8 @@ key, token value, env value, link or address is recorded here.
 - B9 drawing printed or PDF in grey: (a) build-from (b) sizes legible (c) roof/walls/dwarf wall/ground (d) copies nothing: saved as PDF, black and white (F2, Swahili); komy: (a) yes (b) yes (c) yes (d) no. PDF not sent.
 - B10 F3 shown (top line first; money line heads money; houses past land with drawing line): komy: "not enough" line first, yes; drawing runs past the land, yes; money line heads the money part, yes (komy, with B11).
 - B11 F3 printed: saved as PDF; "not enough" line first on page 1, yes; money line first in the money part, yes. PDF not sent. Break point C reached.
-- English seen on Swahili pages other than the expected lines:
-- Break C:
+- English seen on Swahili pages other than the expected lines: B8 (F2): two lines under the first-year figure ("Below zero because…", "first year: income less…"); komy: "English bits are fine". B7: none reported.
+- Break C: reached after B11; no long pause recorded.
 
 ## Delete (AC7)
 
@@ -78,7 +78,7 @@ key, token value, env value, link or address is recorded here.
 - K44c extra (lead, error-type names and counts only): same window, web and worker, final error-type names: 116 psycopg.errors.UndefinedTable, 116 django.db.utils.ProgrammingError, nothing else. Each failure is one UndefinedTable chained to one ProgrammingError (116 failures; 580 "traceback" lines = 5 per failure; 233 missing-table lines ≈ 2 per failure). Conclusion: every crash before K17 was the foreseen missing-table kind (finding 9); no other error type.
 - K45 program removed: "No such file or directory" (removed).
 - Count-only searches: none when K15 records "no stretch" (nothing is excused, nothing to count):
-- Lead reading of AC3 (0 matches yes/no; which store, which term):
+- Lead reading of AC3 (0 matches yes/no; which store, which term): yes, 0 matches in every store and term; both self-tests yes; database log ERROR/WARNING/STATEMENT/DETAIL 0; stopped moment (K35) inside the window, 0 request or error lines.
 
 ## End state (AC7)
 
@@ -92,8 +92,16 @@ key, token value, env value, link or address is recorded here.
 
 ## Stop events and deviations
 
-- (time, box, what, decision)
+- 2026-12-26, B2: guide expected a Confirm button at 4aedfda; that version has none (views.py:492). Guide error; lead ruled not a stop.
+- 2026-12-26, B2 and later: some komy screenshots showed a private link, the copy's address or the console address bar. Not recorded; komy asked to crop or delete.
+- 2026-12-26, K24: the lead first sent a box that was not in the guide (read-only). Recorded; then the guide box was run.
+- 2026-12-27, B8: two English lines under the first-year figure not in the guide's list ("Below zero because…", "first year: income less…"). komy: "English bits are fine". For the tester.
+- 2026-12-27, K44: whole-sitting traceback count 580 vs the guide's guess of "40 or so". Gate count (since K17) 0. Extra count-only boxes K44b/K44c (not in the guide, read-only): 116 failures, each UndefinedTable chained to ProgrammingError, all before K17 (finding 9). komy first typed "580 and 580" for K44b; the screenshot showed 233; record corrected. Not a stop.
+- 2026-12-27, K46/B18: one extra full plan and one extra refused form vs the guide (20 plans vs 19; asked +18 vs +16; refused +4 vs +3; step 2 +9 vs +8 counting B2 on 2026-12-26). Guide allows visitors or a mistyped form. Not a stop.
+- 2026-12-27, K42: the front door's certificate file names hold the copy's host name; not recorded.
+- No stop (S1 to S16) was hit.
 
 ## Result
 
--
+- Every guide box K1 to K51, B1 to B20, L1 to L3 was done and its paste-back recorded (Part 5 and 6 answers in ../I002-TASK-054/sitting.md). Lead reading: all checks matched or were explained above. To be checked by the tester.
+- K51: komy "Sitting done", 2026-12-27; planner left on.

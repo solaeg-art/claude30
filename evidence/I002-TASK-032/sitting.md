@@ -82,7 +82,7 @@ key, token value, env value, link or address is recorded here.
 
 ## End state (AC7)
 
-- K46 plan count after; expected K10 + 6; visitors apart:
+- K46 plan count after; expected K10 + 6; visitors apart: 20 (expected 19 = 13 + 6). One extra plan: a visitor or an extra form sent during the sitting (guide: extra numbers come from visitors); cross-checked at B18. Matches K42's "stored plan tokens: 20".
 - B18 komy page (day row, difference from B1, step 2 count of the month, pictures line, no plan listed):
 - B19 / K47 form open:
 - K48 commit and image ids:

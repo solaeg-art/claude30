@@ -63,7 +63,7 @@ key, token value, env value, link or address is recorded here.
 
 ## Delete (AC7)
 
-- B17 delete and link shows only expired page:
+- B17 delete and link shows only expired page: F1 (B6) deleted; the bookmark shows only the expired page (komy).
 
 ## Stopped moment and log search (AC3)
 

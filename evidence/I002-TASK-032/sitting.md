@@ -83,7 +83,7 @@ key, token value, env value, link or address is recorded here.
 ## End state (AC7)
 
 - K46 plan count after; expected K10 + 6; visitors apart: 20 (expected 19 = 13 + 6). One extra plan: a visitor or an extra form sent during the sitting (guide: extra numbers come from visitors); cross-checked at B18. Matches K42's "stored plan tokens: 20".
-- B18 komy page (day row, difference from B1, step 2 count of the month, pictures line, no plan listed):
+- B18 komy page (day row, difference from B1, step 2 count of the month, pictures line, no plan listed): day rows (EAT): 2026-12-27 asked 16, withheld 0, not made 0, turned away 0, refused 4, table errors 0, step 2 plans 8; 2026-12-26 asked 2, 0, 0, 0, refused 0, 0, step 2 plans 1 (B2, after B1). Month 2026-12: asked 60, withheld 0, not made 0, turned away 5, refused 43, table errors 0, step 2 plans 9. Difference from B1 (month): asked +18, refused +4, withheld/not made/turned away/table errors no change, step 2 plans 9. Lead reading: the guide expected asked +16, refused +3, step 2 +8; actual is one more full plan (asked +2, step 2 +1, matching K46 20 vs 19) and one more refused form (a visitor, or a form sent with a mistake; guide: extra numbers come from visitors, a mistyped form adds 1 refused). Not a stop. komy: "Asked for up by 16, step 2 up by 8" (for 2026-12-27). Picture lines and gate line: asked separately.
 - B19 / K47 form open:
 - K48 commit and image ids:
 - K49 settings unchanged:

@@ -88,7 +88,7 @@ key, token value, env value, link or address is recorded here.
 - K48 commit and image ids: 973f7843eff082a80e30431ab41e93c6dcf072bf; caddy 4851e54a46b2, db 3950ad7c3148, web bd4a7a69b53d, worker bd4a7a69b53d (same as K20).
 - K49 settings unchanged: names 7 + 23, the same as K2; app.env 25 lines; .env a3d5c3b5…62ffe1, app.env 49d8a9a5…707606, the same as K3. Same.
 - K50 end time (UTC, epoch): 2026-12-27T19:02:10Z, 1798398130.
-- B20 data-owner statement:
+- B20 data-owner statement: komy: "Every value came from the fixtures table; no real data seen."
 
 ## Stop events and deviations
 

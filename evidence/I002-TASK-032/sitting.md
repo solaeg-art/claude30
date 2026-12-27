@@ -52,7 +52,7 @@ key, token value, env value, link or address is recorded here.
 
 ## Part 4: readings (AC4, AC5, AC6), komy's words
 
-- B6 F1 English (money items, profit, payback, restock, comparison, roadmap, warnings):
+- B6 F1 English (money items, profit, payback, restock, comparison, roadmap, warnings): komy: "Reads as intended" (data-owner judgement). Tab F1 kept and bookmarked.
 - B7 Swahili water and power "none" read differently:
 - B8 F2 mixed Swahili:
 - B9 drawing printed or PDF in grey: (a) build-from (b) sizes legible (c) roof/walls/dwarf wall/ground (d) copies nothing:

@@ -56,8 +56,8 @@ key, token value, env value, link or address is recorded here.
 - B7 Swahili water and power "none" read differently: yes; "Hakuna chanzo cha maji" (water), "Hakuna umeme" (power).
 - B8 F2 mixed Swahili: shown (komy screenshots, cropped): "Mpango wako kamili (rasimu)"; "Eneo lako halitoshi mabanda na sehemu nyingine kwa ndege 600 uliowaomba"; "Tabaka: ndege 240 kati ya 300", "Broileri: ndege 240 kati ya 300"; "Bajeti yako ya KES 1,000,000 inatosha …"; setup KES 371,000 / 356,200 / 341,400 (all as expected). English seen: feed-bag lines, the notes under the profit rows, the payback sentences, the restock sentences (all expected per guide); also English not in the guide's list: the first-year figure's "Below zero because your setup money has not yet come back in the first year. See when it comes back below." and the note "first year: income less running costs and less the setup cost" (lead observation; part of the money count's own lines, reported for the tester). komy's judgement: "Reads as intended; English bits are fine."
 - B9 drawing printed or PDF in grey: (a) build-from (b) sizes legible (c) roof/walls/dwarf wall/ground (d) copies nothing: saved as PDF, black and white (F2, Swahili); komy: (a) yes (b) yes (c) yes (d) no. PDF not sent.
-- B10 F3 shown (top line first; money line heads money; houses past land with drawing line): komy: "not enough" line first, yes; drawing runs past the land, yes; money line: asked again with B11.
-- B11 F3 printed:
+- B10 F3 shown (top line first; money line heads money; houses past land with drawing line): komy: "not enough" line first, yes; drawing runs past the land, yes; money line heads the money part, yes (komy, with B11).
+- B11 F3 printed: saved as PDF; "not enough" line first on page 1, yes; money line first in the money part, yes. PDF not sent. Break point C reached.
 - English seen on Swahili pages other than the expected lines:
 - Break C:
 

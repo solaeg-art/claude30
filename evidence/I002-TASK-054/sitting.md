@@ -11,7 +11,7 @@ web address is recorded here.
 
 - K25 eight lines (key setting holds a value, stand-in, sender, gate): switch on: True; AI client LIVE: False; AI key set: False; picture key setting holds a value: no; picture stand-in on: True; picture sender: standin; picture gate: stand-in; admins: 0 (same as K22). Lead confirmed TASK-032 AC1 and AC2 boxes passed before Part 5.
 - B12 komy page gate line and first sending time: "Picture company: gate says stand-in."; "Record fingerprint: fe8ed04a f963bd66 62a8aca0 f3a87240 4ac6163f 40fa6cef 9acc3888 ab052248."; "Launch time held: not set."; "First real sending time held: not set."
-- B13 F4 confirm: "test picture" shown:
+- B13 F4 confirm: "test picture" shown: yes (see the F4 English line below).
 - K42 search: `picture-company-host` found yes/no:
 - Outbound picture requests seen (count):
 
@@ -29,7 +29,7 @@ web address is recorded here.
 
 ## Readings (AC3), komy's words
 
-- B13 F4 English shown (band, big picture above drawing, lines, pictures below, drawing is build-from):
+- B13 F4 English shown (band, big picture above drawing, lines, pictures below, drawing is build-from): komy: "Reads as intended; band and lines match" (land holds the 4800 birds; band, picture above the drawing, illustration line, drawing, two pictures below, house lines). Drawing as build-from: asked again with B14.
 - B14 F4 English printed or PDF (drawing follows picture 1; page breaks):
 - B15 F4 Swahili shown and printed:
 - Note: the stand-in picture does not depend on the number of houses, so this does not show how a real picture of a big flock looks.

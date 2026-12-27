@@ -9,7 +9,7 @@ web address is recorded here.
 
 ## Outbound picture requests (AC1)
 
-- K25 eight lines (key setting holds a value, stand-in, sender, gate):
+- K25 eight lines (key setting holds a value, stand-in, sender, gate): switch on: True; AI client LIVE: False; AI key set: False; picture key setting holds a value: no; picture stand-in on: True; picture sender: standin; picture gate: stand-in; admins: 0 (same as K22). Lead confirmed TASK-032 AC1 and AC2 boxes passed before Part 5.
 - B12 komy page gate line and first sending time:
 - B13 F4 confirm: "test picture" shown:
 - K42 search: `picture-company-host` found yes/no:

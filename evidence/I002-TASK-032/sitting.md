@@ -47,7 +47,7 @@ key, token value, env value, link or address is recorded here.
 - K23 picture loop: `picture loop running: True`.
 - B4 pre-deploy plan confirmed, step 2 shown: yes. komy had closed tab P and found it again in the browser history (not recorded). After Confirm: "Your full plan (draft)", setup KES 153,200 / 147,300 / 141,400 (same as B2); black band "Picture only…", grey "test picture", the drawing (screenshot cropped above the private link).
 - K24 picture settings match: `picture settings match: True`. (The lead first sent a box not in the guide: a read-only import of `apps.picture_money` with a fallback to the guide's command; the first part failed silently and the fallback printed True. komy then ran the guide's own box: True. Both read-only.)
-- B5 late confirmation lines:
+- B5 late confirmation lines: "Late confirmations this month: 1 passed, 0 turned away"; "Late picture confirmations this month: 1 given pictures, 0 with no room, 0 turned away for Claude."; "Picture company: gate says stand-in." Break point B reached.
 - Break B:
 
 ## Part 4: readings (AC4, AC5, AC6), komy's words

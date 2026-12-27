@@ -76,7 +76,7 @@ key, token value, env value, link or address is recorded here.
 - K44 traceback counts (since K17; whole sitting): since the plan database was updated: 0 (gate met); in the whole sitting: 580. Lead note: the guide guessed "40 or so"; 580 is higher. All 580 fall before K17 (the first count is 0), i.e. in the K16-K17 gap when the new program looked for tables not yet made (finding 9, foreseen). Not a stop under the guide; flagged for the tester. Extra count-only check asked (see next line).
 - K44b extra (lead, count only): window START..K17 (1798268277..1798271202), web and worker: crash (traceback) lines 580; missing-table lines (UndefinedTable or "does not exist") 233 (from komy's screenshot; komy first typed "580 and 580", corrected by the screenshot). 233 < 580, so these counts alone do not show every crash was the missing-table kind (a chained traceback may print "Traceback" more than once). Further count by error-type name asked (next line).
 - K44c extra (lead, error-type names and counts only): same window, web and worker, final error-type names: 116 psycopg.errors.UndefinedTable, 116 django.db.utils.ProgrammingError, nothing else. Each failure is one UndefinedTable chained to one ProgrammingError (116 failures; 580 "traceback" lines = 5 per failure; 233 missing-table lines ≈ 2 per failure). Conclusion: every crash before K17 was the foreseen missing-table kind (finding 9); no other error type.
-- K45 program removed:
+- K45 program removed: "No such file or directory" (removed).
 - Count-only searches: none when K15 records "no stretch" (nothing is excused, nothing to count):
 - Lead reading of AC3 (0 matches yes/no; which store, which term):
 

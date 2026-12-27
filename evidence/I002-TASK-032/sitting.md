@@ -54,7 +54,7 @@ key, token value, env value, link or address is recorded here.
 
 - B6 F1 English (money items, profit, payback, restock, comparison, roadmap, warnings): komy: "Reads as intended" (data-owner judgement). Figures confirmed by komy: setup 153,200 / 147,300 / 141,400; profit 6,400 / 8,900 / 10,800. Tab F1 kept and bookmarked.
 - B7 Swahili water and power "none" read differently: yes; "Hakuna chanzo cha maji" (water), "Hakuna umeme" (power).
-- B8 F2 mixed Swahili:
+- B8 F2 mixed Swahili: shown (komy screenshots, cropped): "Mpango wako kamili (rasimu)"; "Eneo lako halitoshi mabanda na sehemu nyingine kwa ndege 600 uliowaomba"; "Tabaka: ndege 240 kati ya 300", "Broileri: ndege 240 kati ya 300"; "Bajeti yako ya KES 1,000,000 inatosha …"; setup KES 371,000 / 356,200 / 341,400 (all as expected). English seen: feed-bag lines, the notes under the profit rows, the payback sentences, the restock sentences (all expected per guide); also English not in the guide's list: the first-year figure's "Below zero because your setup money has not yet come back in the first year. See when it comes back below." and the note "first year: income less running costs and less the setup cost" (lead observation; part of the money count's own lines, reported for the tester). komy's judgement: see next line.
 - B9 drawing printed or PDF in grey: (a) build-from (b) sizes legible (c) roof/walls/dwarf wall/ground (d) copies nothing:
 - B10 F3 shown (top line first; money line heads money; houses past land with drawing line):
 - B11 F3 printed:

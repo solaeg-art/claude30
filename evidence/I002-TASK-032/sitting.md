@@ -67,7 +67,7 @@ key, token value, env value, link or address is recorded here.
 
 ## Stopped moment and log search (AC3)
 
-- L3 lead run (output; start and end; marker hashes):
+- L3 lead run (output; start and end; marker hashes): K23 again first: `picture loop running: True`. Lead program sha256 2be43471…c9ae, 226 lines (matches). Window 2026-12-27T18:16:15Z (1798395375) to 18:16:35Z (1798395395). Marker hash12: M1 49792eeb4bf9, M2 b46e3ebfbb54, M3 dc20538a29e2, M4 790e03573d67, M5 a6dbb233d419, M6 e7fee9ea8144, M7 de541b9cd9ba, M8 3530ad3b6486, M9 1d8da41e3295, M10 58ee27efb6ad, M11 636defca5a0b, M14 6ff7ed6f4404, valid-token f3c159d0906b. 30 lines all `200 PASS` (refused forms 3, mistyped links 2, unmatched path, open/help/show pictures/delete with no plan, unknown and malformed picture addresses placeholder=True, made-up submit, link page, open, help view, confirm, three pictures count=3, show pictures press, known picture addresses, delete asked/confirmed, deleted links en/sw, open deleted, show pictures of deleted, 3 deleted picture addresses placeholder=True); `summary passed=all`. Output holds no address.
 - K35 stopped from / to (epoch); two statuses; form after; front door lines since the stop; request or error lines; whole-journal lines:
 - K41 program sha256 and lines:
 - K42 search output (self-tests, stores, totals, RESULT):

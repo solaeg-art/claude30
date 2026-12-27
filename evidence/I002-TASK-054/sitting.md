@@ -39,7 +39,7 @@ web address is recorded here.
 | State | Restart | Setting holds a value | Gate | Sender |
 | --- | --- | --- | --- | --- |
 | 1 cleared (K27, K28) | K27: count 0; web, worker recreated, Started | no | stand-in | standin (K28; stand-in on True, AI LIVE False, admins 0) |
-| 2 pretend value (K29, K30) | | | | |
+| 2 pretend value (K29, K30) | K29: count 1; web, worker Recreated | | | |
 | 3 cleared (K32, K33) | | | | |
 
 - K26 start; K34 end; time taken: K26 2026-12-27T17:55:49Z;

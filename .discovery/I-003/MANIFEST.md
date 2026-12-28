@@ -10,12 +10,12 @@
 Initiative: I-003
 Title: Rental home app with checked video tours (Kenya first, Qatar later)
 Created: 2026-12-18T08:27:53Z
-Status: requirements-review
-Current-owner: independent-challenger
+Status: requirements-approval
+Current-owner: human:komy (product-owner)
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: requirements v017 frozen, rework for requirements-013 F-055 to F-057 → next: independent-challenger
+Latest-handoff: reviews/requirements-014.md PASS on v017 (sha256:cf8935b3bf6b96300a27f0318e071dcc9250df93bef36fcac5de1ed8d30164c1), F-058 and F-059 low → next: human:komy (product-owner)
 
 ## Profile
 Profile: sensitive
@@ -412,3 +412,4 @@ Coverage: handoff v005 sha256:6e64d84718bb4456e483cdc7bb6cc878f482af97291df2be33
 | 2026-12-28T17:34:17Z | requirements-rework | requirements-review | independent-challenger | requirements v016 frozen (sha256:2bb1c31d6eb7186aab5df12a550e1c67056eb6d18bde986b66c0a3ec58210192), rework for Q-146 |
 | 2026-12-28T17:37:18Z | requirements-review | requirements-rework | business-analyst | reviews/requirements-013.md CHANGES_REQUESTED (F-055 medium, F-056 low, F-057 low) |
 | 2026-12-28T17:40:16Z | requirements-rework | requirements-review | independent-challenger | requirements v017 frozen, rework for requirements-013 F-055 to F-057 |
+| 2026-12-28T17:42:58Z | requirements-review | requirements-approval | human:komy (product-owner) | reviews/requirements-014.md PASS on v017 (sha256:cf8935b3bf6b96300a27f0318e071dcc9250df93bef36fcac5de1ed8d30164c1), F-058 and F-059 low |

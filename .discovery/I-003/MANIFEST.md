@@ -10,12 +10,12 @@
 Initiative: I-003
 Title: Rental home app with checked video tours (Kenya first, Qatar later)
 Created: 2026-12-18T08:27:53Z
-Status: requirements-approval
-Current-owner: human:komy (product-owner)
+Status: requirements-approved
+Current-owner: system-designer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: reviews/requirements-014.md PASS on v017 (sha256:cf8935b3bf6b96300a27f0318e071dcc9250df93bef36fcac5de1ed8d30164c1), F-058 and F-059 low → next: human:komy (product-owner)
+Latest-handoff: requirements v017 approved by komy (product-owner) against sha256:cf8935b3bf6b96300a27f0318e071dcc9250df93bef36fcac5de1ed8d30164c1 → next: system-designer
 
 ## Profile
 Profile: sensitive
@@ -53,7 +53,7 @@ Agent-toolkit-commit: 2db06e7f2ed25721f86de3aa95561f166d9c67c8
 | --- | --- | --- | --- |
 
 ## Baselines
-Current-requirements: v015
+Current-requirements: v017
 Current-design: v006
 Current-delivery: v001
 Current-handoff: v005
@@ -88,7 +88,7 @@ Current-handoff: v005
 | handoff/v004 | handoff | v004 | sha256:a18bfbf99c54016a293186f6598c600a3a68b459258140033b2e043987614d30 | withdrawn |
 | handoff/v005 | handoff | v005 | sha256:6e64d84718bb4456e483cdc7bb6cc878f482af97291df2be33920fd4a71395da | invalidated |
 | requirements/v016 | requirements | v016 | sha256:2bb1c31d6eb7186aab5df12a550e1c67056eb6d18bde986b66c0a3ec58210192 | withdrawn |
-| requirements/v017 | requirements | v017 | sha256:cf8935b3bf6b96300a27f0318e071dcc9250df93bef36fcac5de1ed8d30164c1 | candidate |
+| requirements/v017 | requirements | v017 | sha256:cf8935b3bf6b96300a27f0318e071dcc9250df93bef36fcac5de1ed8d30164c1 | approved |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -100,6 +100,7 @@ Current-handoff: v005
 | delivery/v001 | sha256:9efb59830faa45ff1c7047e466c0e5b4196f6118d4d3a3c4d7ed9b878ead2465 | komy | product-owner,delivery-rep | 2026-12-24T19:26:32Z | Approve all | user-turn:2026-12-24/Approve all | product-owner: the 12-slice Now/Next/Later map becomes fixed with SLICE-001 (Android field-trial app on test data) as the only Now slice, later slices stay reversible by a new delivery version, a later requirements or design change invalidates this map. delivery-rep: SLICE-001 is feasible for the agent team, a one-phone check in Kenya comes before the two field days, provider replies, support names, the lawyer and an operator remain outside dependencies that gate SLICE-007 and SLICE-008 |
 | handoff/v002 | sha256:e5e4ecd7fc460de41155d672f9450693a7a2e28a065f8cf30c95fe2426c479a0 | komy | product-owner | 2026-12-24T19:53:06Z | Approve handover | user-turn:2026-12-24/Approve handover | product-owner: the SLICE-001 execution packet with 4 tasks and 25 acceptance criteria becomes fixed for the building team on solaeg-art/kenya-rentals at 3daa11d, work pushed to main without pull requests after the building team's review and test, the 4 low readiness notes settled in task planning, a change to the packet or an approved baseline invalidates this authorization |
 | handoff/v005 | sha256:6e64d84718bb4456e483cdc7bb6cc878f482af97291df2be33920fd4a71395da | komy | product-owner | 2026-12-25T00:53:51Z | Approve and build | user-turn:2026-12-25/Approve and build | product-owner: the SLICE-001 execution packet v005 with 4 tasks (6, 7, 7, 7 criteria) becomes fixed for the building team on solaeg-art/kenya-rentals at 3daa11d, computer-run tests with no emulator and real-phone checks in the two-phone check in Kenya (Q-133), files moved by komy (Q-134), work pushed to main without pull requests after review and test (Q-125), readiness-005 F-023 and F-024 settled in task planning, a change to the packet or an approved baseline invalidates this authorization |
+| requirements/v017 | sha256:cf8935b3bf6b96300a27f0318e071dcc9250df93bef36fcac5de1ed8d30164c1 | komy | product-owner | 2026-12-28T17:44:00Z | Approve requirements (Recommended) | user-turn:2026-12-28/Approve requirements (Recommended) | product-owner: camera measuring dropped, room sizes typed in by hand and labelled measured by hand, the 5% rule kept (R-34, Q-149), only candidate feature 11 dropped (Q-147), RISK-017 stays open for the design stage, design, delivery and handoff to be redone |
 
 ## Questions
 | ID | Class | Gate | Question | Answer-owner | Resolution-owner | Due | State | Answer | Receipt |
@@ -250,9 +251,9 @@ Current-handoff: v005
 | Q-144 | non-blocking | 6 | T-028 plan: build 0.1.1 with the full ARCore notice (Google Terms of Service and Privacy Policy) on the start screen and in the field instructions, 0.1.0 kept unchanged, the note says send only 0.1.1, report warning in plain words, same builder and tester setup with task-only tester permissions. | komy | lead | before T-028 starts | answered | Approve plan | komy; user-turn:2026-12-26/Approve plan (T-028 build 0.1.1, same builder and tester setup) |
 | Q-145 | non-blocking | 6 | TASK-004 (T-027) field inputs for Q-119: is the person on the ground found, which trial phones (models), and how many empty homes for the one-phone check, the measuring day and the check-in day? | komy | lead | before T-027 starts | answered | Person found, reachable (no name given). Phones: Tecno Spark, Samsung Galaxy S23 Ultra, Samsung Galaxy A15, plus a spare Infinix. Homes: one empty room yes, 7 for measuring, 12 for check-in. Timing not given. | komy; user-turn:2026-12-26/1.Yes 2. techno spark, samsung galaxy ultra 23, plus a spare infinix, samsung galaxy A15 3. yes, 7 , 12 4. the person is found |
 | Q-146 | blocking | 3 | Camera measuring (SPIKE-001) seems too complicated. Drop camera measuring and keep room sizes typed in by hand with a tape measure (labelled measured by hand, the Q-050 fallback), or drop room sizes completely? | komy | lead | before TASK-004 field days | answered | Keep sizes by hand | komy; user-turn:2026-12-28/i think we can disregard this feature for camera measurement its a bit complicated and we can stick with the other 15 features. Then: Keep sizes by hand |
-| Q-147 | non-blocking | 2 | Q-146 follow-up (product-owner): komy said stick with the other 15 features. The requirements read it as dropping candidate feature 11 (room sizes from video, Q-018) while keeping the size of each area, typed in by hand. Is that right? | komy | lead | at requirements v016 approval | open | — | none |
+| Q-147 | non-blocking | 2 | Q-146 follow-up (product-owner): komy said stick with the other 15 features. The requirements read it as dropping candidate feature 11 (room sizes from video, Q-018) while keeping the size of each area, typed in by hand. Is that right? | komy | lead | at requirements v016 approval | answered | Yes, that's right (Recommended) | komy; user-turn:2026-12-28/Q-147: Yes, that's right (Recommended) |
 | Q-148 | non-blocking | 2 | Q-146 follow-up (risk-owner): with camera measuring dropped, RISK-017 (a phone camera may not measure within 5%) is restated as closed by owner decision. Do you agree it is closed? | komy | lead | at requirements v016 approval | open | — | none |
-| Q-149 | non-blocking | 2 | Reading R-34 (product-owner and risk-owner): the 5% rule applies to typed-in sizes, so a size more than 5% off the tape at a viewing is a mismatch with the same refund and strike outcomes as before. Is that right? | komy | lead | at requirements approval | open | — | none |
+| Q-149 | non-blocking | 2 | Reading R-34 (product-owner and risk-owner): the 5% rule applies to typed-in sizes, so a size more than 5% off the tape at a viewing is a mismatch with the same refund and strike outcomes as before. Is that right? | komy | lead | at requirements approval | answered | Yes, keep the 5% rule (Recommended) | komy; user-turn:2026-12-28/Q-149: Yes, keep the 5% rule (Recommended) |
 | Q-150 | non-blocking | 2 | After launch, a sample of listings is re-measured with a tape (NFR-005, VER-007). How many listings, how often, and who does it (risk-owner)? | komy | lead | before design approval | open | — | none |
 | Q-151 | non-blocking | 3 | Q-116 said the hand-measurement fallback is decided in a new decision record when the measuring test reports. That test will no longer run. Is Q-146 itself that decision, or is a decision record still wanted at Gate 3? | komy | lead | before design approval | open | — | none |
 
@@ -323,7 +324,7 @@ Current-handoff: v005
 | RISK-020 | risk-owner | accepted | komy | Accept all 20 | user-turn:2026-12-24/Accept all 20 | sha256:f588a36d56ca7b93b404a075066d074abccb93ea451fb9e7cd6dfa46b0a413be |
 
 ## Coverage
-Coverage: handoff v005 sha256:6e64d84718bb4456e483cdc7bb6cc878f482af97291df2be33920fd4a71395da: stage=handoff nodes=221 outcomes=1 requirements=113 verified=113 sliced=113 tasks=4
+Coverage: requirements v017 sha256:cf8935b3bf6b96300a27f0318e071dcc9250df93bef36fcac5de1ed8d30164c1: stage=requirements nodes=151 outcomes=1 requirements=89 verified=89 sliced=0 tasks=0
 
 ## Invalidations
 | When | From-gate | Impact | Invalidated | Reason | Human | Receipt |
@@ -413,3 +414,4 @@ Coverage: handoff v005 sha256:6e64d84718bb4456e483cdc7bb6cc878f482af97291df2be33
 | 2026-12-28T17:37:18Z | requirements-review | requirements-rework | business-analyst | reviews/requirements-013.md CHANGES_REQUESTED (F-055 medium, F-056 low, F-057 low) |
 | 2026-12-28T17:40:16Z | requirements-rework | requirements-review | independent-challenger | requirements v017 frozen, rework for requirements-013 F-055 to F-057 |
 | 2026-12-28T17:42:58Z | requirements-review | requirements-approval | human:komy (product-owner) | reviews/requirements-014.md PASS on v017 (sha256:cf8935b3bf6b96300a27f0318e071dcc9250df93bef36fcac5de1ed8d30164c1), F-058 and F-059 low |
+| 2026-12-28T17:44:00Z | requirements-approval | requirements-approved | system-designer | requirements v017 approved by komy (product-owner) against sha256:cf8935b3bf6b96300a27f0318e071dcc9250df93bef36fcac5de1ed8d30164c1 |

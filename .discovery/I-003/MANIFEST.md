@@ -10,12 +10,12 @@
 Initiative: I-003
 Title: Rental home app with checked video tours (Kenya first, Qatar later)
 Created: 2026-12-18T08:27:53Z
-Status: options-review
-Current-owner: lead (coordinating decisions owned by human:komy (product-owner); human:komy (risk-owner))
+Status: designing
+Current-owner: system-designer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: DEC-015 and DEC-016 proposed, re-filing DEC-012 and DEC-013 with semicolon-free headings → next: lead (coordinating decisions owned by human:komy (product-owner); human:komy (risk-owner))
+Latest-handoff: Gate 3 decisions decided: DEC-014, DEC-015, DEC-016 (Option A each), DEC-001, DEC-010, DEC-011, DEC-012, DEC-013 superseded → next: system-designer
 
 ## Profile
 Profile: sensitive
@@ -264,7 +264,7 @@ Current-handoff: v005
 ## Decisions
 | ID | Owning-gate | Owner | State | Proposal-hash | Superseded-by |
 | --- | --- | --- | --- | --- | --- |
-| DEC-001 | 3 | product-owner | decided | sha256:1752a271a76f2dc42403b39607f31be11508195efca57953eb107cd797d3be51 | none |
+| DEC-001 | 3 | product-owner | superseded | sha256:1752a271a76f2dc42403b39607f31be11508195efca57953eb107cd797d3be51 | DEC-014 |
 | DEC-005 | 3 | sponsor | decided | sha256:3f1d24aef2f53250a2f417850bf74b2b19b07228ba65959ded00c814ae316e74 | none |
 | DEC-006 | 3 | product-owner | superseded | sha256:e2f3d1298a5d4943217e43a7a5392032654bd2af3cc995a6009fef65fe4fff2f | DEC-011 |
 | DEC-002 | 3 | architect | superseded | sha256:5ca22bdaa81b0e58912a3bfbbc6ecca36d585615657fe6ddb8d21bc5f3a4f4b8 | DEC-007 |
@@ -273,13 +273,13 @@ Current-handoff: v005
 | DEC-007 | 3 | architect | decided | sha256:8ef99933234fe571901b4e68a1a4d7d987d810e7b2feba54775a6ecefb3a3527 | none |
 | DEC-008 | 4 | data-owner | decided | sha256:2dba063424b5af5f9414ec79d8c19d961a62c4f2d1f5d3552d533f4109d294f9 | none |
 | DEC-009 | 3 | product-owner | decided | sha256:ce70613772d2743411c2a409d6b6b0d45909ef7679ed3c00a1b2c3e9618e6f84 | none |
-| DEC-010 | 3 | risk-owner | decided | sha256:5640f34193f44aa09d6769925655b9f8210a84f23844615cf7113456382635ce | none |
-| DEC-011 | 3 | product-owner | decided | sha256:37a4435e76a6eb65c62ab25b60436bd8c88f1ef761e12396a553154819c526c6 | none |
-| DEC-012 | 3 | risk-owner | proposed | sha256:66344c9539166af2c19578284a82c0a3beeab5b8444ea10cc83801e8be6191af | none |
-| DEC-013 | 3 | product-owner | proposed | sha256:c8d0ce08bfef4cd2720879ad1f817e844966c26b2aab070860ba733bd1264b21 | none |
+| DEC-010 | 3 | risk-owner | superseded | sha256:5640f34193f44aa09d6769925655b9f8210a84f23844615cf7113456382635ce | DEC-012 |
+| DEC-011 | 3 | product-owner | superseded | sha256:37a4435e76a6eb65c62ab25b60436bd8c88f1ef761e12396a553154819c526c6 | DEC-013 |
+| DEC-012 | 3 | risk-owner | superseded | sha256:66344c9539166af2c19578284a82c0a3beeab5b8444ea10cc83801e8be6191af | DEC-015 |
+| DEC-013 | 3 | product-owner | superseded | sha256:c8d0ce08bfef4cd2720879ad1f817e844966c26b2aab070860ba733bd1264b21 | DEC-016 |
 | DEC-014 | 3 | product-owner | decided | sha256:32994befdd7a9022a2e3739a63c94b8a79d45d9805f3b9de86a6b49da2d30d54 | none |
-| DEC-015 | 3 | risk-owner | proposed | sha256:4d3ccd07e52133baabd8300cb6609dd1a1b7819688f70c1d9b8a6f8f727f8c27 | none |
-| DEC-016 | 3 | product-owner | proposed | sha256:1c8178e3ea409238679818a626a91d064e8651a39962f7f848e081fbdbe20d87 | none |
+| DEC-015 | 3 | risk-owner | decided | sha256:4d3ccd07e52133baabd8300cb6609dd1a1b7819688f70c1d9b8a6f8f727f8c27 | none |
+| DEC-016 | 3 | product-owner | decided | sha256:1c8178e3ea409238679818a626a91d064e8651a39962f7f848e081fbdbe20d87 | none |
 
 ## Risks
 | ID | Acceptance-owner | State | Human | Wording | Receipt | Risk-digest |
@@ -423,3 +423,4 @@ Coverage: requirements v017 sha256:cf8935b3bf6b96300a27f0318e071dcc9250df93bef36
 | 2026-12-28T17:50:43Z | requirements-approved | options-review | lead (coordinating decisions owned by human:komy (product-owner); human:komy (risk-owner)) | DEC-012, DEC-013, DEC-014 proposed (Q-146 follow-up, F-059) |
 | 2026-12-28T17:52:47Z | options-review | options-rework | system-designer | DEC-012 and DEC-013 option headings contain semicolons, which the pex guard refuses in commands. komy asked to re-file them with the same content and semicolon-free headings. — komy: "Re-file them" [user-turn:2026-12-28/Re-file them] |
 | 2026-12-28T17:54:52Z | options-rework | options-review | lead (coordinating decisions owned by human:komy (product-owner); human:komy (risk-owner)) | DEC-015 and DEC-016 proposed, re-filing DEC-012 and DEC-013 with semicolon-free headings |
+| 2026-12-28T17:56:11Z | options-review | designing | system-designer | Gate 3 decisions decided: DEC-014, DEC-015, DEC-016 (Option A each), DEC-001, DEC-010, DEC-011, DEC-012, DEC-013 superseded |

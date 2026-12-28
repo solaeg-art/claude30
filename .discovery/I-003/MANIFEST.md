@@ -10,12 +10,12 @@
 Initiative: I-003
 Title: Rental home app with checked video tours (Kenya first, Qatar later)
 Created: 2026-12-18T08:27:53Z
-Status: designing
-Current-owner: system-designer
+Status: design-review
+Current-owner: architecture-reviewer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: Gate 3 decisions decided: DEC-014, DEC-015, DEC-016 (Option A each), DEC-001, DEC-010, DEC-011, DEC-012, DEC-013 superseded → next: system-designer
+Latest-handoff: design v008 frozen, update after Q-146, RISK-017 referenced not redefined → next: architecture-reviewer
 
 ## Profile
 Profile: sensitive
@@ -89,6 +89,8 @@ Current-handoff: v005
 | handoff/v005 | handoff | v005 | sha256:6e64d84718bb4456e483cdc7bb6cc878f482af97291df2be33920fd4a71395da | invalidated |
 | requirements/v016 | requirements | v016 | sha256:2bb1c31d6eb7186aab5df12a550e1c67056eb6d18bde986b66c0a3ec58210192 | withdrawn |
 | requirements/v017 | requirements | v017 | sha256:cf8935b3bf6b96300a27f0318e071dcc9250df93bef36fcac5de1ed8d30164c1 | approved |
+| design/v007 | design | v007 | sha256:754561d4ce796b6227fc7a954ae4a6cde27fe563cf6d020fc719c6822ccd15cf | withdrawn |
+| design/v008 | design | v008 | sha256:55dd75519d477cd667145796c413f66eaf5b72f8e64350c4c09e1afc956d2575 | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -424,3 +426,4 @@ Coverage: requirements v017 sha256:cf8935b3bf6b96300a27f0318e071dcc9250df93bef36
 | 2026-12-28T17:52:47Z | options-review | options-rework | system-designer | DEC-012 and DEC-013 option headings contain semicolons, which the pex guard refuses in commands. komy asked to re-file them with the same content and semicolon-free headings. — komy: "Re-file them" [user-turn:2026-12-28/Re-file them] |
 | 2026-12-28T17:54:52Z | options-rework | options-review | lead (coordinating decisions owned by human:komy (product-owner); human:komy (risk-owner)) | DEC-015 and DEC-016 proposed, re-filing DEC-012 and DEC-013 with semicolon-free headings |
 | 2026-12-28T17:56:11Z | options-review | designing | system-designer | Gate 3 decisions decided: DEC-014, DEC-015, DEC-016 (Option A each), DEC-001, DEC-010, DEC-011, DEC-012, DEC-013 superseded |
+| 2026-12-28T18:03:10Z | designing | design-review | architecture-reviewer | design v008 frozen, update after Q-146, RISK-017 referenced not redefined |

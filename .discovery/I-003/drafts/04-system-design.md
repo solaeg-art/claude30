@@ -1,24 +1,33 @@
 # System design
 
 > Author: system designer. Gate 4 for I-003, Kenya build first, from the
-> approved requirements baseline v015
-> (sha256:e72e646e204bcc05a6f2181d30dfdcdb6b88a89d340563cdab1b42ab8d937535,
-> approved by komy as product-owner on 2026-12-24) and the decided records
-> DEC-001, DEC-003, DEC-005, DEC-007, DEC-008, DEC-009, DEC-010 and DEC-011.
-> DEC-002 is superseded by DEC-007, DEC-004 by DEC-010 and DEC-006 by
-> DEC-011; this design relies only on the superseding records. DEC-010
-> (risk-owner) keeps the phone augmented-reality measuring method and
-> DEC-011 (product-owner) keeps phone location plus the in-person code; both
-> are decided Option A: the design may be approved before the Kenya field
-> trials, and no real person, real home or real fee enters the service until
-> SPIKE-001 and SPIKE-003 have passed and the payment provider has confirmed
-> in writing (RQ-006), as komy answered Q-108 (SRC-039) and confirmed the
-> readings of Q-115 (no real home listed in the service, though rooms may
-> be measured in a trial; Google Play closed-test testers use made-up
-> identities; the no-money pilot also waits for the provider's written
-> reply; evidence/SRC-040.md, receipt user-turn:2026-12-24/Approve all
-> (condition decisions and readings), carried by DEC-010 points 2 and 3,
-> DEC-011 point 2 and DEC-011's Option A cons). DEC-008 is decided Option A: one region abroad with
+> approved requirements baseline v017
+> (sha256:cf8935b3bf6b96300a27f0318e071dcc9250df93bef36fcac5de1ed8d30164c1,
+> approved by komy as product-owner on 2026-12-28) and the decided records
+> DEC-003, DEC-005, DEC-007, DEC-008, DEC-009, DEC-014, DEC-015 and DEC-016.
+> Superseded and not relied on: DEC-002 (by DEC-007), DEC-004 and DEC-010
+> to DEC-013 (by DEC-015 and DEC-016), DEC-006 (by DEC-011, then DEC-016),
+> DEC-001 (by DEC-014).
+>
+> Update after Q-146 (2026-12-28). komy dropped camera measuring (Q-146,
+> SRC-041): every floor area is measured by tape, typed in during
+> registration and labelled "measured by hand"; the 5% rule applies to the
+> typed-in sizes (Q-149, reading R-34); SPIKE-001 is never run (VER-039).
+> DEC-014 Option A keeps the Android-first phone app plus public web pages
+> with no measuring code. DEC-015 Option A puts nothing in place of the
+> measuring trial; the size risk is RISK-017 (v017 wording, Residual: yes,
+> risk-owner). DEC-016 Option A keeps phone location plus the in-person
+> code, and no real person, real home or real fee enters the service until
+> SPIKE-003 has passed and the payment provider has confirmed in writing
+> (RQ-006). komy's Q-108 answer (SRC-039) and the Q-115 readings still
+> apply: no real home listed in the service, though empty homes may be used
+> in a trial; Google Play closed-test testers use made-up identities; the
+> no-money pilot also waits for the provider's written reply
+> (evidence/SRC-040.md, receipt user-turn:2026-12-24/Approve all (condition
+> decisions and readings), carried by DEC-016's shared conditions and
+> Option A). This update removes the measuring module, ARCore, the
+> measuring-default server switch and SPIKE-001, and reworks ADR-004 and
+> VER-108; everything else is unchanged from design v006. DEC-008 is decided Option A: one region abroad with
 > safeguards, consent and notice, a Kenyan lawyer confirming before any real
 > data. DEC-009 is decided Option A: the Gate 3 direction stands, with the
 > conditions listed under "Decided direction" below. The owner answers that
@@ -28,10 +37,11 @@
 > Q-104 and Q-105 (SRC-037) are applied to corners C18, C20 and C23; Q-105
 > (b) is parked for a later release by komy's answer Q-106 ("Later
 > release", SRC-038), not designed or tested now (corner C17). Q-116
-> (SRC-040, same receipt as Q-115; DEC-010 point 3) is applied in Rollout: if the measuring trial
-> fails, whether real people and homes may enter on hand measurement is
-> decided in a new decision record, so the pass mark is never quietly
-> relaxed. Q-094 stays open and
+> (SRC-040) is answered by DEC-015: real people and homes may enter with
+> hand measurement as the only method, decided openly in that record rather
+> than by quietly relaxing a pass mark. Q-150 (how many listings the
+> after-launch tape sample re-measures, how often and by whom) stays open;
+> this design sets no number for it. Q-094 stays open and
 > non-blocking until Gate 5, narrowed: its weekend part is answered by
 > Q-111 (support limits count every day), so what remains is who the
 > support team, approver and backup are, who is told of night outages, and
@@ -105,8 +115,10 @@
   lister may offer a viewing after the hold only up to a cap, whose number
   is set once the payment company says how long it can hold a fee (RQ-006).
   The design may be approved now, but no real person, home or fee enters
-  the service until the Kenya measuring and check-in trials pass and the
-  payment company confirms in writing (DEC-010, DEC-011). A report of
+  the service until the Kenya check-in trial passes and the payment
+  company confirms in writing (DEC-016). Room sizes are typed in from a
+  tape measure and shown as "measured by hand"; the app does not measure
+  with the camera (Q-146, DEC-015). A report of
   renting elsewhere made while a no-show waits to become final is checked
   only after the no-show is settled: a final E5 or E7 decides the fee and
   strikes, whatever the report says (Q-109). Only a payment company that
@@ -123,9 +135,12 @@
 - **What still needs you.** (1) The cap's number, once RQ-006 answers.
   (2) Your answer that a renter whose payment was reversed cannot reserve
   again until the support check closes is parked for a later release, as
-  you chose in Q-106 (SRC-038), not designed or tested now. (3) The trial
-  results and the provider's written reply, each reported to you before
-  anything real starts (DEC-010, DEC-011). (4) Q-094's remaining parts
+  you chose in Q-106 (SRC-038), not designed or tested now. (3) The
+  check-in trial result and the provider's written reply, each reported to
+  you before anything real starts (DEC-016). (3a) Q-150: how many listings
+  are re-measured with a tape after launch, how often and by whom; until
+  you answer, the sample has no number. (3b) Whether you accept the risk
+  that typed-in sizes are wrong or inflated (RISK-017). (4) Q-094's remaining parts
   before Gate 5: who the support team, approver and backup are, who is told
   of night outages, and your monthly cost ceiling. (5) Q-117: how long to
   keep the ID and details of a person whose registration is refused or
@@ -136,23 +151,26 @@
   so the records point to the fee going to the landlord unless the renter
   disputes it (RISK-119); the others are listed in 05-data-and-risk.
 
-## Decided direction (DEC-009, DEC-010, DEC-011)
+## Decided direction (DEC-009, DEC-014, DEC-015, DEC-016)
 DEC-009 Option A kept the Gate 3 direction (DEC-001, DEC-003, DEC-005,
-DEC-007, DEC-008, and the measuring and check-in choices that DEC-010 and
-DEC-011 now restate). DEC-010 and DEC-011 Option A keep those two choices
-and move their trials from "before design approval" to "before any real
-person, home or fee". Their conditions, and where this design meets them:
+DEC-007, DEC-008, and the measuring and check-in choices later restated).
+After Q-146, DEC-014 Option A restates DEC-001 without camera measuring,
+DEC-015 Option A replaces the measuring trial with nothing, and DEC-016
+Option A keeps the check-in method with its trial "before any real person,
+home or fee". Their conditions, and where this design meets them:
 
 | Condition | Set by | Where met |
 | --- | --- | --- |
-| The phone app launches on Android only, iPhone later (CON-008); DEC-001's "Android and iPhone" now reads "Android at launch" | DEC-009 | Containers, Deployment, Rollout step 7, ADR-004; VER-059 |
-| The in-person code makes a check-in made without signal count (FR-029), and a missing code still counts against no one who checked in online | DEC-009, DEC-011 | "Offline check-in" below, ADR-006; paths P49, P59 to P61 |
+| The phone app launches on Android only, iPhone later (CON-008); the install choice reads "Android at launch" | DEC-009, DEC-014 | Containers, Deployment, Rollout step 7, ADR-004; VER-059 |
+| No measuring code: sizes are typed in and labelled "measured by hand"; no registration step measures with the camera | DEC-014, DEC-015 (Q-146, FR-013) | Containers, Runtime flow 2, ADR-004; VER-012, VER-039, VER-108 |
+| The in-person code makes a check-in made without signal count (FR-029), and a missing code still counts against no one who checked in online | DEC-009, DEC-016 | "Offline check-in" below, ADR-006; paths P49, P59 to P61 |
 | RQ-006 asks the provider about confirming or failing a payment within 10 minutes, reversal notices, and the flow's longest hold plus outage time instead of "about 8 days" | DEC-009 | "Longest hold" below; RQ-006 in 05-data-and-risk; ADR-003 |
 | The lone offline renter case is named as a residual risk with its acceptance owner | DEC-009 | RISK-119 (risk-owner) in 05-data-and-risk; corner C22; path P69 |
-| DEC-001 is shown to komy again if SPIKE-002 (web pages on Android) passes | DEC-009 | Rollout step 3 |
-| No real person, real home or real fee in the service (the live copy, Rollout steps 5 and 6) until SPIKE-001 has passed komy's pass line (Q-082) and is reported to the risk-owner, SPIKE-003 has passed and the at-the-home distance is reported to the product-owner, and the provider has confirmed in writing that it holds a fee and pays out or refunds on instruction, extends the holding time on instruction, confirms or fails a payment within 10 minutes and reports reversals | DEC-010 (1), DEC-011 (1) | Rollout table "Conditions before anything real" and steps 3, 5 and 6; the live-copy intake switch (Deployment); VER-107; RISK-123 |
-| Before that, test copies only, with made-up people, homes and payments and a test distance; the trials run in real empty rooms and record numbers only; closed-test testers use made-up identities (Q-115, SRC-040) | DEC-010 (2), DEC-011 (2) | Rollout steps 1 to 4; 03-options D12 |
-| If SPIKE-001 fails, hand measurement becomes normal (Q-050) and whether real people and homes may then enter is a new record for the risk-owner (Q-116, SRC-040); if SPIKE-003 finds no distance that separates, the check-in choice returns to the product-owner as a new record | DEC-010 (3), DEC-011 (3) | Rollout step 3; ADR-004; ADR-006 |
+| The install choice (now DEC-014) is shown to komy again if SPIKE-002 (web pages on Android) passes | DEC-009, DEC-014 | Rollout step 3 |
+| No real person, real home or real fee in the service (the live copy, Rollout steps 5 and 6) until SPIKE-003 has passed and the at-the-home distance is reported to the product-owner, and the provider has confirmed in writing that it holds a fee and pays out or refunds on instruction, extends the holding time on instruction, confirms or fails a payment within 10 minutes and reports reversals; the measuring part of the condition is empty (DEC-015 Option A) | DEC-015, DEC-016 (Option A) | Rollout table "Conditions before anything real" and steps 3, 5 and 6; the live-copy intake switch (Deployment); VER-107; RISK-123 |
+| Before that, test copies only, with made-up people, homes and payments and a test distance; the check-in trial runs in real empty homes and records numbers only; closed-test testers use made-up identities (Q-115, SRC-040) | DEC-015, DEC-016 | Rollout steps 1 to 4; 03-options D12 |
+| If SPIKE-003 finds no distance that separates, the check-in choice returns to the product-owner as a new record and the condition is not met | DEC-016 | Rollout step 3; ADR-006 |
+| RISK-017 (typed-in sizes may be wrong or inflated) stays open, Residual: yes, for the risk-owner to accept on its v017 wording; the after-launch tape sample has no number until Q-150 is answered | DEC-015, requirements v017 | 05-data-and-risk RISK-017; VER-007; Rollout step 5 |
 
 ## System context
 Actors: renter (browses without an account, reserves with name and phone),
@@ -171,7 +189,7 @@ Apple's service when iPhone is added), video storage and playback
 maps and travel time (provider delegated), error and uptime monitoring
 (delegated, one-minute external checks required), Google Play (Android);
 the hosted iPhone build service and Apple's store only once iPhone starts
-(DEC-001, CON-008), and cloud hosting in Google Cloud africa-south1 (DEC-008,
+(DEC-014, CON-008), and cloud hosting in Google Cloud africa-south1 (DEC-008,
 ADR-008).
 
 The boundary: everything that decides an outcome (hold state, strikes,
@@ -222,10 +240,9 @@ flowchart LR
 ## Containers and boundaries
 | Unit | Responsibility | Owner (run) | Owner (code) |
 | --- | --- | --- | --- |
-| Phone app (one codebase, renter and lister roles; Android only at launch, CON-008) | Browse, reserve, request and answer viewings, check in with location and the in-person code (DEC-011), store a check-in made without signal and send it later (FR-029), record match or mismatch, sign, move-in photos; listers: guided listing, in-app-only filming, room measuring (DEC-010), contract attach, answer questions and reports | komy (store account) | building team |
-| Measuring module inside the phone app | Native code using ARCore on Android (ARKit added with iPhone later, SRC-027); returns a floor area or "cannot measure", never a guess (Q-082) | building team | building team |
+| Phone app (one codebase, renter and lister roles; Android only at launch, CON-008) | Browse, reserve, request and answer viewings, check in with location and the in-person code (DEC-016), store a check-in made without signal and send it later (FR-029), record match or mismatch, sign, move-in photos; listers: guided listing, in-app-only filming, room sizes typed in from a tape measure and labelled "measured by hand" (FR-013, DEC-015; no camera measuring, no native measuring code, DEC-014), contract attach, answer questions and reports | komy (store account) | building team |
 | Public pages | Server-rendered listing and search pages for visitors and shared links; never show an exact address or precise location (FR-026) | komy | building team |
-| Staff website | Support desk (alerts, reports, disagreements, data requests, needs-support holds), registration queue and ID viewer for the approver and backup only, guardrail report and pause control for komy, and the live-copy intake switch for komy (DEC-010, DEC-011) | komy | building team |
+| Staff website | Support desk (alerts, reports, disagreements, data requests, needs-support holds), registration queue and ID viewer for the approver and backup only, guardrail report and pause control for komy, and the live-copy intake switch for komy (DEC-016) | komy | building team |
 | Server program (modular monolith, ADR-001) | Modules: accounts and roles, listings and media records, registration, holds (state flow, ADR-002), viewings and check-in, strikes and removal, payments connection (ADR-003), notifications, deletion schedule, guardrail report, data requests, outage log, country settings (ADR-007) | komy (hosting) | building team |
 | Timer worker (same program, separate always-on process) | Every minute: loads due deadlines and feeds them to the hold flow as clock events, only while the service is confirmed up (see outages); sends reminders; runs the deletion schedule nightly | komy | building team |
 | Cloud SQL for PostgreSQL | Source of truth for every record except media bytes and vault documents | komy | building team |
@@ -275,7 +292,7 @@ provider touches one module (DEC-007 Option A).
   selected region). Condition: RQ-009 confirms Cloud SQL for PostgreSQL and
   in-region backups in africa-south1; otherwise the same shape is built on
   AWS Cape Town (ADR-008).
-- Live-copy intake switch (DEC-010, DEC-011). The live copy refuses every
+- Live-copy intake switch (DEC-016). The live copy refuses every
   real sign-up, listing publication and payment collect until a switch is
   turned on, and the switch is set by komy's staff account only after the
   conditions of Rollout "Conditions before anything real" are recorded as
@@ -349,8 +366,11 @@ Normal flows (each also has its failure flow in the next section):
    occupied homes with the hosting notice (FR-035); in-app filming with live
    camera only, 3 to 8 or up to 12 minutes, kept inside the app's private
    storage until uploaded, never offered from the gallery (FR-005, NFR-002);
-   resumable upload to the file store; measuring each area or "cannot
-   measure" then hand size (FR-013); contract attached (FR-032); landlord
+   resumable upload to the file store; the floor area of each area typed in
+   from a tape measure, in square metres, stored and shown with the label
+   "measured by hand", with an odd-shape note where the main rectangle was
+   measured; no step measures with the camera (FR-008, FR-013, Q-146);
+   contract attached (FR-032); landlord
    approval for agent or caretaker listings (FR-028); publish only with a
    subscription in good standing or inside its 7-day grace, and no country
    pause (FR-003, FR-034, Q-093).
@@ -679,7 +699,7 @@ running at the provider's holding time keeps its money and its row.
   phone and one for the lister's phone. Each phone receives only its own
   secret. At the viewing each app shows a short time-based code made from
   its own secret and the other party types that code in; this works with no
-  signal on either phone (DEC-011, made two-way). The code a phone shows
+  signal on either phone (DEC-016, made two-way). The code a phone shows
   proves that its owner was there; the code it receives can be checked only
   by the server, which holds both secrets. Neither phone holds, or can work
   out, the code the other phone would show, so a modified or rooted app on
@@ -704,7 +724,7 @@ running at the provider's holding time keeps its money and its row.
   moved by any outage. Without a valid code, or arriving later, it does not
   count and is kept as evidence only.
 - A missing code never counts against anyone who checked in online
-  (DEC-011); the code decides only whether a record made without signal
+  (DEC-016); the code decides only whether a record made without signal
   counts (DEC-009).
 - Before every viewing both apps say, in the build's two languages, that
   with no signal at the home the other person's code is needed, and that a
@@ -1013,7 +1033,7 @@ on Q-110) now carry the single answer komy gave. Every path that touches a phone
 | P46 | E21, then alert rejected, then support report false | shifts add as corner 6 |
 | P47 | E14 (a), then alert rejected | shift from the new anchor |
 | P48 | same-minute completions: E15 against each row; E16 (b) against E24, E1 and each row; E24 against E1, E20, E19 and E5; E1 against E20; E18 against E9; E6 against E2; E14 (b) against E2; E8 against E17 (a); E4 against E12 and E13 | the higher row by the precedence order |
-| P49 | missing in-person code with both online location check-ins | row unchanged (DEC-011) |
+| P49 | missing in-person code with both online location check-ins | row unchanged (DEC-016) |
 | P50 | collect unconfirmed at 10 min; confirmation at 11 min | shown failed, no hold, automatic refund (E16 (a)) |
 | P51 | payment reversed in each pre-outcome state, including Signing and a report pause | E16 (b), no payout, no strike, reconciliation entry |
 | P52 | reversal after a final outcome | outcome unchanged, reconciliation case opened |
@@ -1249,7 +1269,7 @@ on Q-110) now carry the single answer komy gave. Every path that touches a phone
 | Data requests by age | NFR-010 (14 days) | 10 days | support team |
 | Reconciliation differences, reversals | CON-004, FR-021 | any | komy, support |
 | Provider holding extensions | CON-004, FR-021, RISK-102 (F-005, Q-110) | any extension refused or not confirmed; any hold within 24 hours of its provider holding deadline without a confirmed extension | support, komy |
-| Live-copy intake switch | DEC-010, DEC-011, RISK-123 | any change of the switch; any real sign-up, publication or collect attempted while it is off | komy |
+| Live-copy intake switch | DEC-016, RISK-123 | any change of the switch; any real sign-up, publication or collect attempted while it is off | komy |
 | Uptime monitor unreadable | NFR-001, NFR-011 (F-007) | history not readable for 3 minutes (own health records take over) | komy, building team on-call |
 | Vault and vault key access by any identity other than the server's; any permission change on them | NFR-003, BR-014 (F-012) | any | komy as data-owner, registration approver |
 | Payout number changes and "this was not me" freezes | FR-028, RISK-103 (F-009) | any freeze | support, komy |
@@ -1269,7 +1289,7 @@ Until Q-094 names who is told at night, every alert above also goes to komy.
 | NFR-002 tour 3 to 8 minutes, or up to 12 for more than 4 bedrooms | the recorder enforces the minimum and the maximum for the home's bedroom count; the server re-checks the uploaded length | VER-024 |
 | NFR-003 IDs seen only by the approver and the named backup | sensitive store with its own keys; view-only release to those two sessions with a second factor; every view logged (ADR-005) | VER-025, VER-040 |
 | NFR-004 breach reported within 72 hours (Kenya) | written breach procedure; provider terms oblige quick notice to komy; logs and the ID viewer log show what was reached | VER-026 |
-| NFR-005 floor areas within 5% | measuring module returns an area or "cannot measure", never a guess; hand measurement labelled; server switch to hand measurement per phone model (ADR-004, DEC-010); no real listing before SPIKE-001 passes (DEC-010) | VER-007, VER-039 |
+| NFR-005 floor areas within 5% | every size typed in from a tape and labelled "measured by hand" (FR-013, DEC-015); renter match check, mismatch alert with tape photos, strikes; after-launch tape sample whose number is open (Q-150); nothing checks sizes before launch (RISK-017, residual) | VER-007, VER-012, VER-039 |
 | NFR-006 refunds within 3 days | refund instruction written with the outcome; outbox retries; alerts at 24 and 48 hours unconfirmed; for E7 the 3 days count from W (rule 4) | VER-020, VER-021, VER-102 |
 | NFR-007 alerts decided within 24 hours | case countdown; alerts to support at 12 and 20 hours and to komy at 20; E20 by timer at 24 hours | VER-021, P44 |
 | NFR-008 registrations within 2 working days | queue shows age in working days; alert at 1 working day to the approver and backup | VER-051 |
@@ -1278,7 +1298,7 @@ Until Q-094 names who is told at night, every alert above also goes to komy.
 | NFR-011 99.5% available each month | warm request instance on managed containers, managed PostgreSQL with point-in-time recovery, RTO 2 hours so one restore fits the month's budget; "down" = two consecutive failed one-minute external checks of a health address that also reads the database, planned maintenance counted as down; monthly figure from the monitor history; a two-zone database is the first step if a month is missed (RISK-120) | VER-057, VER-110 |
 | NFR-012 9 of 10 tours start within 5 seconds on about 5 megabits per second 4G | adaptive streaming from the video service's edge (ADR-009) with a low first quality step and short segments, the tour's playback link and first segment requested when the listing page opens, poster frame shown at once (designer background knowledge, unverified; settled by the field test); time to first frame reported by the app | VER-060, VER-109 |
 | NFR-013 uploads resume after a lost signal | resumable chunked upload with one ticket per media id; recording kept in the app's private storage until the server confirms; no refilming and no duplicate | VER-058, VER-109 |
-| CON-008 Android first | launch release Android only; ARCore measuring module; iPhone later with ARKit and the hosted build service, no server change | VER-059, ADR-004 |
+| CON-008 Android first | launch release Android only; iPhone later with the hosted build service, no server change | VER-059, ADR-004 |
 
 ## Capacity
 Designer estimates, to be replaced by pilot figures (VER-033):
@@ -1330,24 +1350,27 @@ text messages would cost about USD 65 to 420 a month (SRC-031 Q5, Q6).
 **Cost ceiling: pending Q-094.**
 
 ## Rollout
-**Conditions before anything real (F-001, DEC-010, DEC-011).** komy chose
-conditional design approval (Q-108, SRC-039), recorded as DEC-010
-(risk-owner) and DEC-011 (product-owner), which supersede DEC-004 and
-DEC-006. So the design may be approved with the measuring default, the
-at-the-home distance and the provider's holding period still pending; what
-was "before design approval" is now "before any real person, real home or
-real fee in the service". Stated plainly, so that approval does not quietly
-relax a condition an owner acknowledged:
+**Conditions before anything real (F-001, DEC-015, DEC-016).** komy chose
+conditional design approval (Q-108, SRC-039). After Q-146 the conditions
+are recorded in DEC-015 (risk-owner) and DEC-016 (product-owner), both
+decided Option A, which supersede DEC-010 and DEC-011 (themselves
+superseding DEC-004 and DEC-006). Camera measuring and its trial
+(SPIKE-001) are gone, and DEC-015 puts nothing in their place. So the
+design may be approved with the at-the-home distance and the provider's
+holding period still pending; what was "before design approval" is
+"before any real person, real home or real fee in the service". Stated
+plainly, so that approval does not quietly relax a condition an owner
+acknowledged:
 
 | Condition | Set by | Must hold before | Status | Reported to |
 | --- | --- | --- | --- | --- |
-| SPIKE-001 (VER-039) run in Kenya and passed: at least 19 of 20 test areas within 5% of the tape floor area, none worse than 10%, "cannot measure" shown instead of a wrong number (Q-082) | DEC-010 (1) (a) | Rollout step 5 (first real person, home or fee) | not yet run: needs the test app and the person komy has in Kenya (Q-083) | risk-owner |
-| If SPIKE-001 fails: hand measurement becomes normal (Q-050); whether real people and homes may then enter on it is a new decision record, so the pass mark is never quietly relaxed (Q-116, SRC-040) | DEC-010 (3) | step 5 | applies only on failure | risk-owner |
-| SPIKE-003 run in Kenya and passed: a distance accepting at least 95% of genuine check-ins at the test homes while rejecting a phone 500 metres away; the smallest such distance set as the at-the-home distance | DEC-011 (1) (b) | step 5 | not yet run: same field days | product-owner |
-| If SPIKE-003 finds no distance that separates: the check-in choice returns to the product-owner as a new record, and the condition is not met | DEC-011 (3) | step 5 | applies only on failure | product-owner |
-| The provider's written confirmation (RQ-006, DEC-003): it holds a fee and pays out or refunds on instruction, extends the holding time on instruction (Q-110, CON-004, VER-048), confirms or fails a payment within 10 minutes and reports reversals (DEC-009) | DEC-010 (1) (c), DEC-011 (1) (c) | step 5, so the no-money pilot also waits for it (Q-115, SRC-040; DEC-011 Option A cons) | not yet asked | sponsor (provider choice), risk-owner and product-owner (condition met) |
-| Before all three hold: test copies only, made-up people, homes and payments, a test distance; trials in real empty rooms recording numbers only; closed-test testers with made-up identities (Q-115, SRC-040) | DEC-010 (2), DEC-011 (2) | until step 5 | in force; enforced by the live-copy intake switch (Deployment) | komy |
-| SPIKE-002 (web pages on Android) run; if it passes, DEC-001 is shown to komy again | DEC-009 | not a condition of approval or of step 5 | not yet run (same real phones) | product-owner |
+| Measuring part of the condition: none. Sizes are typed in from a tape and labelled "measured by hand"; no measuring trial is run (Q-146, VER-039) | DEC-015 (Option A) | not applicable | decided | risk-owner |
+| SPIKE-003 run in Kenya and passed: a distance accepting at least 95% of genuine check-ins at the test homes while rejecting a phone 500 metres away; the smallest such distance set as the at-the-home distance | DEC-016 (a) | Rollout step 5 (first real person, home or fee) | not yet run: needs a location-only test app and a named person in Kenya (Q-083 no longer applies; field-day question proposed in 03-options) | product-owner |
+| If SPIKE-003 finds no distance that separates: the check-in choice returns to the product-owner as a new record, and the condition is not met | DEC-016 | step 5 | applies only on failure | product-owner |
+| The provider's written confirmation (RQ-006, DEC-003): it holds a fee and pays out or refunds on instruction, extends the holding time on instruction (Q-110, CON-004, VER-048), confirms or fails a payment within 10 minutes and reports reversals (DEC-009) | DEC-016 (c) | step 5, so the no-money pilot also waits for it (Q-115, SRC-040; DEC-016 Option A) | not yet asked | sponsor (provider choice), risk-owner and product-owner (condition met) |
+| Before both hold: test copies only, made-up people, homes and payments, a test distance; the trial in real empty homes recording numbers only; closed-test testers with made-up identities (Q-115, SRC-040) | DEC-015, DEC-016 | until step 5 | in force; enforced by the live-copy intake switch (Deployment) | komy |
+| RISK-017 (typed-in sizes may be wrong or inflated) accepted or not by the risk-owner on its v017 wording; the after-launch tape sample's number, frequency and doer are open (Q-150) | DEC-015, requirements v017 | design approval (acceptance is the risk-owner's step; it is not a condition of step 5) | open | risk-owner |
+| SPIKE-002 (web pages on Android) run; if it passes, the install choice (DEC-014) is shown to komy again | DEC-009, DEC-014 | not a condition of approval or of step 5 | not yet run (same real phones) | product-owner |
 | RQ-005 (Kenya's cross-border rules) | 03-options | done | met (SRC-029, low) | none |
 
 The live-copy intake switch is turned on only by komy's staff account, and
@@ -1360,25 +1383,26 @@ is brought in line with this table.
 2. RQ-009 checks done (database and backups in the region; vendor rates and
    locations; the vault permission and audit features, RQ-009 (e)) before
    the live copy is created; RQ-006 answered in writing before a payment
-   provider is chosen (DEC-003) and before step 5 (DEC-010, DEC-011).
-3. Field trials with a throwaway Android test app (SPIKE-001, SPIKE-002,
-   SPIKE-003) by the person komy has in Kenya (Q-083), in real empty rooms
-   recording numbers only, with no address, person or belonging (03-options
-   D12; Q-115, SRC-040: no real home is listed in the service, though rooms are
-   measured in a trial); results recorded as evidence and reported: the
-   measuring result to the risk-owner (DEC-010) and the at-the-home
-   distance to the product-owner (DEC-011). On failure, the new decision
-   records of the table above come before step 5. The same person runs the
-   tour start and upload checks on Kenyan 4G with mid-range Android phones
-   (VER-060, VER-058, field procedure VER-109). If SPIKE-002 passes, DEC-001
-   is shown to komy again (DEC-009).
+   provider is chosen (DEC-003) and before step 5 (DEC-016).
+3. Field trials with a throwaway location-only Android test app (SPIKE-003,
+   with SPIKE-002 on the same day) by a person komy names in Kenya (Q-083
+   no longer applies; field-day question proposed in 03-options), in real
+   empty homes recording numbers only, with no address, person or belonging
+   (03-options D12; Q-115, SRC-040: no real home is listed in the service,
+   though empty homes are used in a trial); results recorded as evidence and
+   the at-the-home distance reported to the product-owner (DEC-016). On
+   failure, the new decision record of the table above comes before step 5.
+   The same person runs the tour start and upload checks on Kenyan 4G with
+   mid-range Android phones (VER-060, VER-058, field procedure VER-109). If
+   SPIKE-002 passes, the install choice (DEC-014) is shown to komy again
+   (DEC-009).
 4. Android closed test in Google Play (12 testers, 14 days for a personal
    account, PQ-86) on the test copy, with made-up listings and identities
    (Q-115, SRC-040): no real IDs, no real homes, the text-message provider's sandbox
    or test numbers, and testers' own Google accounts held by Google only.
 5. Kenya pilot with a few real landlords and **real personal data but no
    real money (F-013)**, and only after all of these: every condition in
-   the table above holds and is reported (DEC-010, DEC-011), including the
+   the table above holds and is reported (DEC-015, DEC-016), including the
    provider's written reply (Q-115, SRC-040); the Kenyan lawyer has confirmed the
    hosting route (DEC-008: before any real data) and DEC-008's consent,
    notice and provider safeguard steps are done (VER-107); the lawyer has
@@ -1403,10 +1427,9 @@ is brought in line with this table.
    place for the recovery steps that need a person (see "Operational
    ownership", F-015). The country pause (FR-034) is a built-in control,
    not a flag.
-7. iPhone later, when komy says so (CON-008): the ARKit measuring module, the
-   Apple account and the hosted iPhone build service are added; the server
-   needs no change.
-- Flags: live-copy intake (off until the DEC-010 and DEC-011 conditions
+7. iPhone later, when komy says so (CON-008): the Apple account and the
+   hosted iPhone build service are added; the server needs no change.
+- Flags: live-copy intake (off until the DEC-015 and DEC-016 conditions
   hold); payment live or sandbox; live calls on or off; past-tenant
   reviews on or off (off until Q-026 is answered); each bought part can be
   switched to its stand-in in test copies only. There is no support clock
@@ -1422,9 +1445,9 @@ is brought in line with this table.
   changes a running hold's outcome (rule 4).
 - Phone app: store releases cannot be pulled back; the server supports the
   current and previous app versions, and can require an update when an old
-  version is unsafe. Measuring and filming changes ship behind a server
-  switch so a faulty measuring version can fall back to hand measurement
-  (Q-050) without a store release.
+  version is unsafe. Filming changes ship behind a server switch, as in
+  design v006. There is no measuring switch: sizes are always typed in
+  (Q-146), so no measuring version exists to fall back from.
 - Data: point-in-time restore of the database (see 05-data-and-risk); after
   a restore, the deletion log is replayed, the phones' signed receipts are
   replayed ("Restore and replay") and the provider reconciliation is
@@ -1472,30 +1495,31 @@ is brought in line with this table.
 ## Stack selection
 Drivers: CON-007, NFR-001 and FR-021 (a tested state flow with a controlled
 clock and exact money instructions); FR-005, FR-013 and NFR-005 (in-app
-filming and augmented-reality measuring, DEC-001 and DEC-010); FR-027 (right-
+filming, sizes typed in by hand with no camera measuring, DEC-014 and
+DEC-015); FR-027 (right-
 to-left Arabic later, DEC-005); NFR-003 and BR-014 (sensitive data under
 komy's control, DEC-007); DEC-008 Option A (one region abroad, safeguards,
 consent, notice); NFR-011 to NFR-013 (99.5% a month, 9 of 10 tours start
 within 5 seconds on about 5 megabits per second 4G, resumable uploads);
 CON-008 (Android first); CON-001 (two repositories); DEC-009 (direction
 kept after the v013 amendment, still standing for v015); CON-004 with Q-110
-(a provider that extends its holding time on instruction); DEC-010 and
-DEC-011 (nothing real before the trials and the provider's written reply,
-so the build starts on test copies); the
+(a provider that extends its holding time on instruction); DEC-015 and
+DEC-016 (nothing real before the check-in trial and the provider's written
+reply, so the build starts on test copies); the
 agent building team works in cloud Linux sessions; komy is solo and
 non-technical, so running work must be small; cost (ceiling pending Q-094).
 
 **Phone app.** Alternatives compared:
 
-| Criterion | React Native with Expo and native measuring modules (chosen) | Flutter with native measuring code | Two native apps (Kotlin and Swift) | Unity for the whole app |
+| Criterion | React Native with Expo (chosen) | Flutter | Two native apps (Kotlin and Swift) | Unity for the whole app |
 | --- | --- | --- | --- | --- |
-| Requirements fit | camera recording with a maximum length, location and push documented (SRC-027); measuring as a native module using ARCore, the official route (SRC-027, DEC-010); right-to-left documented (SRC-027) | camera and location by plugins; measuring needs native code too; right-to-left not retrieved (SRC-027) | best access to ARCore and ARKit | official cross-platform AR (SRC-027), poor for forms, lists, payments and two-language text |
+| Requirements fit | camera recording with a maximum length, location and push documented (SRC-027); no measuring module needed (DEC-014, Q-146); right-to-left documented (SRC-027) | camera and location by plugins; right-to-left not retrieved (SRC-027) | best access to camera and location | its main advantage, cross-platform augmented reality (SRC-027), is no longer needed; poor for forms, lists, payments and two-language text |
 | Agent team in cloud Linux | Android builds on Linux, which is all that launch needs (CON-008); iPhone later on the hosted build service (SRC-027); same language (TypeScript) as the server | iPhone target is macOS only (SRC-027) | Kotlin app fine on Linux; Swift later needs a Mac; two codebases | heavy editor, licence, hard to run headless |
 | Operability | over-the-air updates for screen fixes (designer background knowledge, unverified), store releases for native changes | store releases | store releases, twice once iPhone comes | store releases |
 | Support horizon | widely used, active (designer background knowledge, unverified) | widely used, active (same) | platform vendors | vendor-led |
 | Lock-in | the hosted build service is optional and not used at launch | low | none | Unity runtime and licence |
 | Cost | Google Play USD 25 once; Apple and the build service only when iPhone starts | similar | double build effort later | licence plus effort |
-| Exit cost | leaving React Native: rewrite of the screens, not of the server or the measuring module | rewrite of screens | none (it is the floor) | rewrite of the whole app |
+| Exit cost | leaving React Native: rewrite of the screens, not of the server | rewrite of screens | none (it is the floor) | rewrite of the whole app |
 
 **Server.** Alternatives compared:
 
@@ -1567,14 +1591,14 @@ planner at design approval, each within the stated constraint:
 | Video first quality step and segment length | NFR-012 pass line in VER-060 |
 | Provider extension lead time (72 hours before the holding deadline as designed) | the extension is confirmed before the deadline with room for retries within the ADR-003 limits (Q-110) |
 
-Not delegated (need komy): the at-the-home distance (DEC-011, set from
-SPIKE-003 and reported to the product-owner), the measuring result
-(DEC-010, SPIKE-001, reported to the risk-owner; a failure is a new
-record, Q-116, SRC-040), the payment provider (DEC-003, after RQ-006's written
+Not delegated (need komy): the at-the-home distance (DEC-016, set from
+SPIKE-003 and reported to the product-owner), the after-launch tape
+sample's number, frequency and doer (Q-150, open), acceptance of RISK-017
+(risk-owner), the payment provider (DEC-003, after RQ-006's written
 reply, meeting CON-004 and Q-110), the case of a provider whose
 extensions have a total limit (DEC-003, "Longest hold"), the cost ceiling
 (Q-094), the value of the after-hold cap A (Q-105 (a), after RQ-006),
-turning on the live-copy intake switch (DEC-010, DEC-011) and real
+turning on the live-copy intake switch (DEC-015, DEC-016) and real
 payments (Rollout step 6). Decided and applied, so no longer open: the
 report-during-wait order (Q-109), extension on instruction (Q-110), the
 every-day support clock (Q-111), the keeping periods (Q-112, with the
@@ -1586,20 +1610,24 @@ answer Q-106 (SRC-038), not designed or tested now (corner C17).
 ## Coverage of requirements v015 (F-014)
 Every node of requirements v015 (sha256:e72e646e...7535) and where this
 design serves it, or the human decision or open question that defers it.
+Update after Q-146: the baseline is now v017 (sha256:cf8935b3...64c1),
+which changes only the measuring nodes (BR-010, FR-004, FR-008, FR-013,
+NFR-005, RISK-017, VER-007, VER-012, VER-039); their rows below are
+restated against v017, and every other row stands as written.
 "Hold flow" means "Hold state flow" above; 05 means 05-data-and-risk.
 
 | Node | Design element | Deferral or open item |
 | --- | --- | --- |
 | BR-001 | in-app filming (Runtime flow 2, ADR-004); renter match check (FR-010 row); live calls (ADR-009) | none |
-| BR-002 | mismatch alert and E10 (Hold flow); guardrail (Runtime flow 9); labels (FR-033 row); measuring (ADR-004) | measuring default waits on SPIKE-001 before anything real (DEC-010) |
+| BR-002 | mismatch alert and E10 (Hold flow); guardrail (Runtime flow 9); labels (FR-033 row); sizes typed in and labelled "measured by hand" (ADR-004) | RISK-017 acceptance (risk-owner); Q-150 |
 | BR-003 | listing stays live until marked rented; relisting needs a new tour (FR-011 row) | none |
 | BR-004 | no buying, rent collection or property features in any unit (Containers) | none |
 | BR-005 | public pages without account; renter account name and phone only (Runtime flow 3, 05 Privacy) | none |
 | BR-006 | registration with ID and proof, approver queue (Runtime flow 1, ADR-005) | none |
 | BR-007 | subscription per lister account, 7 days' grace (Runtime flow 7, ADR-003) | amounts Q-030 |
-| BR-008 | Hold flow, including the rule 3 extensions of Q-113 and Q-114 and the Q-109 order; payment port with extension on instruction (ADR-002, ADR-003) | provider written reply RQ-006 (DEC-003, DEC-010, DEC-011) |
+| BR-008 | Hold flow, including the rule 3 extensions of Q-113 and Q-114 and the Q-109 order; payment port with extension on instruction (ADR-002, ADR-003) | provider written reply RQ-006 (DEC-003, DEC-016) |
 | BR-009 | tours, sizes, facts, clip, commute, reviews, questions, live calls (rows below) | reviews wait on Q-026 |
-| BR-010 | measuring module and hand fallback (ADR-004) | SPIKE-001 before anything real (DEC-010); a failure decided in a new record (Q-116, SRC-040) |
+| BR-010 | size step for every area, typed in from a tape, "measured by hand" label, odd-shape note (Runtime flow 2, ADR-004); 5% rule applied at mismatch (R-34, FR-022) | RISK-017 acceptance (risk-owner); after-launch sample Q-150; Q-055 |
 | BR-011 | one service for all of Kenya; Qatar copy (ADR-007) | Qatar RN-05 |
 | BR-012 | viewing records and viewings-per-rental figure (Runtime flow 9) | Q-027 (what "fewer wasted viewings" means) |
 | BR-013 | contract attach, in-app signing, move-in photos (Hold flow Signing; 05 Data concepts) | Q-035 |
@@ -1611,12 +1639,12 @@ design serves it, or the human decision or open question that defers it.
 | FR-005 | live-camera-only recording, stamp in the vault, resumable upload (ADR-004, Integrations) | none |
 | FR-006 | checklist step in the guided listing; submission blocked until each item is confirmed | contents Q-027 |
 | FR-007 | street clip filmed in the app, same capture path as the tour | neighbours in clips Q-036 |
-| FR-008 | one area record per room in square metres with "camera" or "measured by hand" label and odd-shape note (05 Data concepts) | none |
+| FR-008 | one area record per room in square metres with the "measured by hand" label and odd-shape note (05 Data concepts) | none |
 | FR-009 | living-facts step in the guided listing; covered by the match check | none |
 | FR-010 | match or mismatch recorded only by the renter with the hold after a counted check-in; reward ledger credits one reward per completed check per hold; a mismatch alert the support team marks false removes points (R-05); amounts are a country setting | amounts and who pays Q-037 |
 | FR-011 | marking rented closes the listing and removes it from search; the server refuses to republish with the old tour id, so relisting needs a new tour; who marked it and when is logged | none |
 | FR-012 | public pages and search, no account, general area only | none |
-| FR-013 | measuring module, "cannot measure", hand size (ADR-004) | SPIKE-001 (DEC-010) |
+| FR-013 | size typed in during registration, always labelled "measured by hand", no camera measuring step (ADR-004, DEC-015) | who measures for an agent or caretaker, Q-055 (reading R-15) |
 | FR-014 | review module built behind a switch kept off; reviews shown with dates; report and removal by support; kept and deleted with the listing (FR-025 (c)) | who may post and removal rules Q-026 (switch stays off until answered) |
 | FR-015 | travel time from the general-area point, rounded, rate-limited (ADR-005) | maps provider delegated |
 | FR-016 | question goes to the account that listed; answer shown on the listing; the asker's name and phone are never shown; kept with the listing (FR-025 (d)) | who answers in practice Q-027 |
@@ -1632,7 +1660,7 @@ design serves it, or the human decision or open question that defers it.
 | FR-026 | exact address released only to a renter with a paid hold (ADR-005) | none |
 | FR-027 | language files, both languages, right-to-left ready (ADR-004, ADR-007) | none |
 | FR-028 | landlord account approves each go-between listing; payee is the landlord's verified number (ADR-003) | none |
-| FR-029 | viewings, check-in, offline codes (Hold flow, ADR-006) | distance from SPIKE-003 before anything real (DEC-011) |
+| FR-029 | viewings, check-in, offline codes (Hold flow, ADR-006) | distance from SPIKE-003 before anything real (DEC-016) |
 | FR-031 | strikes from the row only, 12-month expiry, removal at 3, marker (ADR-002, ADR-005) | none |
 | FR-032 | contract version and hash stored with the hold; change detection; E3, E4 | none |
 | FR-033 | labels computed from the check history: "Not yet checked by a renter" until the first counted match; last check date and match count; "Re-filmed after a mismatch" with its date until the next match; no other wording says "checked" | none |
@@ -1663,8 +1691,8 @@ design serves it, or the human decision or open question that defers it.
 | RISK-014 | not a design matter: tax treatment needs research and a specialist | RN-06; stays as written (risk-owner) |
 | RISK-015 | not a design matter; a delivery step (talk to landlords) | Q-030, VER-036 |
 | RISK-016 | the generic contract is a template the landlord may amend; lawyer review before use | Q-015, VER-038 |
-| RISK-017 | measuring module and hand fallback; server switch per phone model; no real listing before SPIKE-001 passes | DEC-010; RISK-111, RISK-123 |
-| RISK-018 | location with accuracy and mock flag, two-way codes, disagreement route; no real hold before SPIKE-003 passes | DEC-011 (distance); RISK-104, RISK-115, RISK-119, RISK-123 |
+| RISK-017 | "measured by hand" label, 5% rule on typed-in sizes (R-34), renter match check, mismatch alert with tape photos, strikes, after-launch tape sample (VER-007); nothing checks sizes before launch | v017 wording, Residual: yes, acceptance by the risk-owner; Q-150 open (DEC-015); RISK-111 withdrawn (05) |
+| RISK-018 | location with accuracy and mock flag, two-way codes, disagreement route; no real hold before SPIKE-003 passes | DEC-016 (distance); RISK-104, RISK-115, RISK-119, RISK-123 |
 | RISK-019 | lister asked at once (Q-088), E19, repeat false reporters; a report during the no-show wait cannot turn E5 into a refund (Q-109) | stays as written |
 | RISK-020 | Hold flow and path tests P01 to P83 | RISK-101 |
 
@@ -1688,7 +1716,7 @@ is disputed. Owner answers cited are in SRC-038, SRC-039 and SRC-040
 | F-010 (medium) Q-105 (b) set aside without a receipt | Q-106 ("Later release") is recorded as SRC-038 and cited; RISK-116 states the widened exposure the risk-owner is asked about; the lead carries the parked rule into the Gate 5 delivery map | C17; abuse cases (05); RISK-116 |
 | F-011 (medium) retention gaps for several personal-data kinds | komy's Q-112, now v015 FR-025 (a) to (h): each kind mapped and kept as approved; (h), a year abroad after consent is withdrawn, is for the lawyer to confirm before any real data | 05 "Retention, residency and deletion"; Rollout step 5; VER-041; VER-107 |
 | F-012 (medium) cloud-administrator access to the vault outside NFR-003 | Vault permission model, deny rule, audit logs in a locked bucket, alerts, break-glass account (first rework, kept); remaining exposure named | "Vault permissions"; ADR-005; VER-112; RISK-121 |
-| F-013 (medium) pilot uses real landlords but promised no real personal data | The pilot handles real personal data in the live copy with no real money, and only after the DEC-010 and DEC-011 conditions (including the provider's written reply, Q-115), the lawyer's hosting check and FR-025 (h); VER-033 is met with real registrations | Rollout step 5; VER-107 |
+| F-013 (medium) pilot uses real landlords but promised no real personal data | The pilot handles real personal data in the live copy with no real money, and only after the DEC-015 and DEC-016 conditions (including the provider's written reply, Q-115), the lawyer's hosting check and FR-025 (h); VER-033 is met with real registrations | Rollout step 5; VER-107 |
 | F-014 (medium) no coverage map | Coverage table for every v015 BR, FR, NFR, CON and RISK node, with deferrals tied to a decision or question id | "Coverage of requirements v015" |
 | F-015 (medium) nobody named for operations | Automatic recovery steps listed; manual steps need a named operator before real money (VER-106, VER-107); residual RISK-122 until then | "Operational ownership"; RISK-122 |
 | F-016 (low) implementation details in prose without an ADR | Each detail marked contractual (with its ADR) or as an example within a delegated limit (first rework, kept; the provider extension lead time added) | "Containers and boundaries"; "Failure, retry, idempotency and consistency"; "Delegated to implementation" |
@@ -1701,3 +1729,19 @@ is disputed. Owner answers cited are in SRC-038, SRC-039 and SRC-040
 | F-023 (medium) restore-case test (c) puts ended holds under C25, where E20 could refund a settled fee | Part (c) is removed: a hold whose outcome was recorded before the restore point is never a restore case and never reopened (rule 4). A payout or refund only waiting to be confirmed sent is resent under its idempotency key and reconciled, never refunded. A new request journal outside the database (ids and action kinds only, 7 days, same region) shows which holds had a confirmed write in the lost window; only running holds with such a write become restore cases. A disagreement the journal shows raised during an E5 or E13 money wait is restored from its journal line and holds the money exactly as v015 rule 9 does. No new money rule, no later payout moment, so no question for komy | "Restore and replay" (request journal; restore-case test); Needs support; C25; P77 (E5 and E1 cases); VER-106, data concepts, retention and RISK-124 (05); ADR-002 (9) |
 | F-024 (low) "every party has contacted" does not prove every lost action came back | Proof now counts per app installation: every installation the journal lists for the hold in the lost window must replay, so a second or reinstalled phone does not prove the case. Staff decisions in the lost window are re-decided by support from the records and the journal line, entered as a logged re-entry dated at the original time, and the case stays unproved until then | "Restore and replay" ("When a restore case is proved", "Lost staff decisions"); "Owner limits the restore case never moves"; P77; VER-106 (second-phone case) |
 | F-025 (low) whether another case's E20 waits for replay was stated two ways | One rule: on a hold that is not a restore case, or a restore case already proved, another case's E20 fires at its limit; on an unproved restore case it takes effect at the later of its limit and proof or decision, with recovered facts applied first (a re-entered alert rejection gives E11). P77 states the proof status of every sub-case | "Limits during an unproved restore case"; "Owner limits the restore case never moves"; P77 |
+
+## Update after Q-146 (no review finding)
+Requirements v017 and the decided records DEC-014, DEC-015 and DEC-016
+change the design in these places only; every other part is design v006
+as approved. The rows above for F-001 and F-018 describe the v006 rework
+and are kept as history; their DEC-010 and DEC-011 clauses are now carried
+by DEC-015 and DEC-016.
+
+| Change | Governing record | Where |
+| --- | --- | --- |
+| Camera measuring, the ARCore measuring module, the later ARKit module and the measuring-default server switch removed; sizes typed in from a tape and labelled "measured by hand" | DEC-014, DEC-015, Q-146, FR-013 | Containers; Runtime flow 2; Rollback; Stack selection; ADR-004; Quality targets (NFR-005, CON-008); coverage BR-010, FR-008, FR-013 |
+| SPIKE-001 and its pass line (Q-082, Q-083, Q-124) removed; the measuring trial has no replacement | DEC-015, VER-039 | Decided direction; Rollout table and step 3; "Delegated to implementation" |
+| "Conditions before anything real" restated: SPIKE-003 passed and the provider's written reply, nothing for measuring | DEC-016 Option A, DEC-015 Option A | Rollout; Deployment (intake switch); ADR-003; ADR-006 |
+| SPIKE-003 runs on its own field day with a location-only test app, by a person to be named (Q-083 no longer applies) | DEC-016 | Rollout step 3 |
+| RISK-017 in its v017 wording, Residual: yes, risk-owner; Q-150 open with no number | requirements v017, DEC-015 | 05 RISK-017 and "Proposed questions"; "What still needs you" |
+| VER-108 no longer tests a measuring switch | DEC-015 | 05 VER-108 |

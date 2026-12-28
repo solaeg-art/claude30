@@ -10,12 +10,12 @@
 Initiative: I-003
 Title: Rental home app with checked video tours (Kenya first, Qatar later)
 Created: 2026-12-18T08:27:53Z
-Status: design-rework
-Current-owner: system-designer
+Status: design-review
+Current-owner: architecture-reviewer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: komy (architect) sends design v008 back to fix design-006 findings F-030 to F-034 before approval — komy: "Send back to fix (Recommended)" [user-turn:2026-12-28/Send back to fix (Recommended)] → next: system-designer
+Latest-handoff: design v010 frozen, rework for design-006 F-030 to F-034, VER-113 linked → next: architecture-reviewer
 
 ## Profile
 Profile: sensitive
@@ -90,7 +90,9 @@ Current-handoff: v005
 | requirements/v016 | requirements | v016 | sha256:2bb1c31d6eb7186aab5df12a550e1c67056eb6d18bde986b66c0a3ec58210192 | withdrawn |
 | requirements/v017 | requirements | v017 | sha256:cf8935b3bf6b96300a27f0318e071dcc9250df93bef36fcac5de1ed8d30164c1 | approved |
 | design/v007 | design | v007 | sha256:754561d4ce796b6227fc7a954ae4a6cde27fe563cf6d020fc719c6822ccd15cf | withdrawn |
-| design/v008 | design | v008 | sha256:55dd75519d477cd667145796c413f66eaf5b72f8e64350c4c09e1afc956d2575 | candidate |
+| design/v008 | design | v008 | sha256:55dd75519d477cd667145796c413f66eaf5b72f8e64350c4c09e1afc956d2575 | withdrawn |
+| design/v009 | design | v009 | sha256:e3ea99d22bc5164329a313c9fbb956f23aeba938f4d08fb6fdf5497ff80cce62 | withdrawn |
+| design/v010 | design | v010 | sha256:282f7ff85998e71533a3432b28e5e3578857c66b0132593ea8dd5b3915abcec9 | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -429,3 +431,4 @@ Coverage: requirements v017 sha256:cf8935b3bf6b96300a27f0318e071dcc9250df93bef36
 | 2026-12-28T18:03:10Z | designing | design-review | architecture-reviewer | design v008 frozen, update after Q-146, RISK-017 referenced not redefined |
 | 2026-12-28T18:08:30Z | design-review | design-approval | human:komy (architect) | reviews/design-006.md PASS on v008 (sha256:55dd75519d477cd667145796c413f66eaf5b72f8e64350c4c09e1afc956d2575), low findings F-030 to F-034 |
 | 2026-12-28T18:09:59Z | design-approval | design-rework | system-designer | komy (architect) sends design v008 back to fix design-006 findings F-030 to F-034 before approval — komy: "Send back to fix (Recommended)" [user-turn:2026-12-28/Send back to fix (Recommended)] |
+| 2026-12-28T18:16:57Z | design-rework | design-review | architecture-reviewer | design v010 frozen, rework for design-006 F-030 to F-034, VER-113 linked |

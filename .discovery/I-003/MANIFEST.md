@@ -10,12 +10,12 @@
 Initiative: I-003
 Title: Rental home app with checked video tours (Kenya first, Qatar later)
 Created: 2026-12-18T08:27:53Z
-Status: handoff-approval
-Current-owner: human:komy (product-owner)
+Status: ready
+Current-owner: lead
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: reviews/readiness-006.md READY on handoff v006 (sha256:bec5fc7eaf31a76d63de07d32d771b0bf4d5d4edba691c396761ca9c9e7ae77f), low findings F-025 to F-027 → next: human:komy (product-owner)
+Latest-handoff: handoff v006 approved by komy (product-owner) against sha256:bec5fc7eaf31a76d63de07d32d771b0bf4d5d4edba691c396761ca9c9e7ae77f → next: lead
 
 ## Profile
 Profile: sensitive
@@ -56,7 +56,7 @@ Agent-toolkit-commit: 2db06e7f2ed25721f86de3aa95561f166d9c67c8
 Current-requirements: v017
 Current-design: v011
 Current-delivery: v002
-Current-handoff: v005
+Current-handoff: v006
 
 | Key | Type | Version | Hash | State |
 | --- | --- | --- | --- | --- |
@@ -95,7 +95,7 @@ Current-handoff: v005
 | design/v010 | design | v010 | sha256:282f7ff85998e71533a3432b28e5e3578857c66b0132593ea8dd5b3915abcec9 | withdrawn |
 | design/v011 | design | v011 | sha256:47ea5c1f26a05cd702e294f3c3645c1d436dafa7d29ed801d6124fe05b18ffbc | approved |
 | delivery/v002 | delivery | v002 | sha256:cb7947481dfde3ffdc213d78504083849ed61596d34b19198b68327a65d86ce8 | approved |
-| handoff/v006 | handoff | v006 | sha256:bec5fc7eaf31a76d63de07d32d771b0bf4d5d4edba691c396761ca9c9e7ae77f | candidate |
+| handoff/v006 | handoff | v006 | sha256:bec5fc7eaf31a76d63de07d32d771b0bf4d5d4edba691c396761ca9c9e7ae77f | approved |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -113,6 +113,7 @@ Current-handoff: v005
 | design/v011 | sha256:47ea5c1f26a05cd702e294f3c3645c1d436dafa7d29ed801d6124fe05b18ffbc | komy | data-owner | 2026-12-28T18:34:52Z | Approve design (Recommended) | user-turn:2026-12-28/Approve design (Recommended) | data-owner: tape-sample records and photos kept 2 years (Q-153), request journal kept 7 days (Q-154), other data handling unchanged |
 | delivery/v002 | sha256:cb7947481dfde3ffdc213d78504083849ed61596d34b19198b68327a65d86ce8 | komy | product-owner | 2026-12-28T18:44:03Z | Approve plan (Recommended) | user-turn:2026-12-28/Approve plan (Recommended) | product-owner: SLICE-001 is the check-in trial only, later slices keep their order with typed-in sizes, the monthly tape sample from the free pilot and the size-when-paid rule |
 | delivery/v002 | sha256:cb7947481dfde3ffdc213d78504083849ed61596d34b19198b68327a65d86ce8 | komy | delivery-rep | 2026-12-28T18:44:03Z | Approve plan (Recommended) | user-turn:2026-12-28/Approve plan (Recommended) | delivery-rep: the check-in trial is doable with the named person, phones and 12 homes, a new check-in-only build first (Q-159), lister phone chosen in Kenya (Q-160) |
+| handoff/v006 | sha256:bec5fc7eaf31a76d63de07d32d771b0bf4d5d4edba691c396761ca9c9e7ae77f | komy | product-owner | 2026-12-28T18:52:51Z | Approve packet (Recommended) | user-turn:2026-12-28/Approve packet (Recommended) | product-owner: SLICE-001 is built as TASK-005 (check-in-only build) then TASK-006 (Kenya field run), only new-build records count (Q-161), all four phones take part (Q-162), fixtures and expected values from Base-sha a1048ee (readiness F-026) |
 
 ## Questions
 | ID | Class | Gate | Question | Answer-owner | Resolution-owner | Due | State | Answer | Receipt |
@@ -277,8 +278,8 @@ Current-handoff: v005
 | Q-158 | non-blocking | 4 | F-039: does the monthly tape sample of 5 listings start in the no-money pilot (Rollout step 5) or only once real fees start (step 6)? | komy | lead | before the first tape-sample visit | answered | From the free pilot (Recommended): the monthly tape sample starts at Rollout step 5 | komy; user-turn:2026-12-28/Q-158: From the free pilot (Recommended) |
 | Q-159 | non-blocking | 5 | PQ-159: does the check-in-only trial need a new build? (A) use 0.1.1 as it is and skip measuring steps, (B) keep 0.1.1 and rewrite the instructions and report for check-in only, (C) a new check-in-only build without measuring, AR or camera, reinstalled on each phone. | komy | lead | before the Gate 6 packet | answered | New check-in-only version (Recommended): option C | komy; user-turn:2026-12-28/Q-159: New check-in-only version (Recommended) |
 | Q-160 | non-blocking | 5 | PQ-161: which phone records the reference points (the lister phone) in the check-in trial, and which week is the field run? | komy | lead | before the field run | answered | Let Kenya choose: the person in Kenya picks the lister phone, the same phone for every home. Week not given. | komy; user-turn:2026-12-28/Q-160: Let Kenya choose |
-| Q-161 | non-blocking | 6 | Reading R-A: only check-in records made by the new check-in-only build count toward the verdict. Records from 0.1.0 or 0.1.1 are shown apart and not counted, like K test records. Agree? Declining it means a new handoff version. | komy | lead | at handoff v006 approval | open | — | none |
-| Q-162 | non-blocking | 6 | F-027: do all four Q-145 phones take part in the check-in field day (one lister, three checking in, including the spare Infinix), and is a phone that cannot finish an S10 case brought to komy? | komy | lead | before the field day | open | — | none |
+| Q-161 | non-blocking | 6 | Reading R-A: only check-in records made by the new check-in-only build count toward the verdict. Records from 0.1.0 or 0.1.1 are shown apart and not counted, like K test records. Agree? Declining it means a new handoff version. | komy | lead | at handoff v006 approval | answered | Agree (Recommended) | komy; user-turn:2026-12-28/Q-161: Agree (Recommended) |
+| Q-162 | non-blocking | 6 | F-027: do all four Q-145 phones take part in the check-in field day (one lister, three checking in, including the spare Infinix), and is a phone that cannot finish an S10 case brought to komy? | komy | lead | before the field day | answered | All four, ask me if one fails (Recommended): one lister and three checking-in phones including the spare Infinix, a phone that cannot finish is an S10 case for komy | komy; user-turn:2026-12-28/Q-162: All four, ask me if one fails (Recommended) |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |
@@ -352,7 +353,7 @@ Current-handoff: v005
 | RISK-020 | risk-owner | accepted | komy | Accept all 20 | user-turn:2026-12-24/Accept all 20 | sha256:f588a36d56ca7b93b404a075066d074abccb93ea451fb9e7cd6dfa46b0a413be |
 
 ## Coverage
-Coverage: delivery v002 sha256:cb7947481dfde3ffdc213d78504083849ed61596d34b19198b68327a65d86ce8: stage=delivery nodes=222 outcomes=1 requirements=112 verified=112 sliced=112 tasks=0
+Coverage: handoff v006 sha256:bec5fc7eaf31a76d63de07d32d771b0bf4d5d4edba691c396761ca9c9e7ae77f: stage=handoff nodes=224 outcomes=1 requirements=112 verified=112 sliced=112 tasks=2
 
 ## Invalidations
 | When | From-gate | Impact | Invalidated | Reason | Human | Receipt |
@@ -461,3 +462,4 @@ Coverage: delivery v002 sha256:cb7947481dfde3ffdc213d78504083849ed61596d34b19198
 | 2026-12-28T18:44:03Z | delivery-approval | slicing | delivery-slicer | delivery v002 approved by komy (delivery-rep) against sha256:cb7947481dfde3ffdc213d78504083849ed61596d34b19198b68327a65d86ce8; draft the Now-slice handoff packet |
 | 2026-12-28T18:48:42Z | slicing | readiness-review | independent-challenger | handoff v006 frozen (sha256:bec5fc7eaf31a76d63de07d32d771b0bf4d5d4edba691c396761ca9c9e7ae77f), SLICE-001 check-in only, TASK-005 and TASK-006 |
 | 2026-12-28T18:52:02Z | readiness-review | handoff-approval | human:komy (product-owner) | reviews/readiness-006.md READY on handoff v006 (sha256:bec5fc7eaf31a76d63de07d32d771b0bf4d5d4edba691c396761ca9c9e7ae77f), low findings F-025 to F-027 |
+| 2026-12-28T18:52:51Z | handoff-approval | ready | lead | handoff v006 approved by komy (product-owner) against sha256:bec5fc7eaf31a76d63de07d32d771b0bf4d5d4edba691c396761ca9c9e7ae77f |

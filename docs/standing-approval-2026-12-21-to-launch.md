@@ -39,3 +39,10 @@ The lead recorded these from komy's own answers in chat on 2026-12-21.
 - 2026-12-24: TASK-051 (T-080) merged as kenya-poultry PR 66, merge 01ad49d, approved under komy's standing approval of 2026-12-21 after review Pass 2 PASS, tester Run 1 PASS and CI green (6561 passed, 7 skipped). komy allowed three existing test-line changes (2026-12-23) and added OpenCode balance.
 - 2026-12-24: TASK-052 (T-081) merged as kenya-poultry PR 67, merge 0fec947, approved under komy's standing approval of 2026-12-21 after review Pass 2 PASS, tester Run 1 PASS and CI green (6615 passed, 7 skipped). komy allowed changing tests/test_log_limits_deploy.py line 73 (2026-12-24).
 - 2026-12-25: TASK-053 (T-082) merged as kenya-poultry PR 68, merge 139123d, approved under komy's standing approval of 2026-12-21 after review Pass 1 PASS, tester Run 1 PASS, the lead's AC2 re-run at the head and CI green (6621 passed, 7 skipped). Tests and evidence only; no existing test line changed.
+
+## SLICE-013 — 2026-12-27 to 2026-12-28
+
+- 2026-12-27: komy chose "Plan SLICE-013" (user-turn:2026-12-27/Plan SLICE-013). Gate 5 reopened; delivery v020 (SLICE-013 Now) approved under this standing approval.
+- 2026-12-28: Q-226, the placement of SLICE-013's hosted step: komy "Own short sitting (Recommended)" (user-turn:2026-12-28/Own short sitting (Recommended)).
+- 2026-12-28: handoff v054 (SLICE-013, TASK-056 to TASK-060) authorized under this standing approval; readiness-047 READY WITH ACCEPTED RISKS, findings F-141 to F-144 carried into the task specs; no new risk accepted.
+- 2026-12-28: K2, the sponsor's allowance for existing test lines (handoff v054 "Planner tests at the base"): komy "Allow them (Recommended)" (user-turn:2026-12-28/Allow them (Recommended)). It allows exactly two kinds of change: (1) added lines in `tests/conftest.py` that empty the per-address map before each test; (2) outside VER-219's kept privacy tests, only the internet address a kept test's client sends, where one test starts more than 5 shown plans from one address, or more than 60 in one EAT day. Anything else still stops and asks.

@@ -26,7 +26,7 @@ and confirmed the framing (SRC-011).
 Recorded answers that shape this initiative (SRC-009, SRC-010, SRC-012,
 SRC-013, SRC-014, SRC-015, SRC-016, SRC-017, SRC-018, SRC-019, SRC-020,
 SRC-021, SRC-022, SRC-023, SRC-024, SRC-032, SRC-034, SRC-035, SRC-036,
-SRC-039):
+SRC-039, SRC-041):
 
 Amendment (Q-099, SRC-034): komy approved requirements version 8, then
 reopened them for "a small amendment adding the Q-092, Q-093 and Q-097
@@ -49,11 +49,18 @@ periods for data the rules did not name (Q-112), and a payout due while the
 landlord's payout number is being changed (Q-113). No money or strike
 outcome komy set before is changed.
 
+Owner change (Q-146, SRC-041): komy dropped camera measuring as "a bit
+complicated" and chose "Keep sizes by hand". Every room size is measured by
+tape, typed in and labelled "measured by hand"; the Gate 3 measuring test is
+no longer run. The 5% rule, the tape photos at a mismatch and the in-app
+camera for filming tours are unchanged. No money or strike outcome changes.
+
 - Scope: renting only, plus reserving a home with a fee, to finish the deal
   later after seeing the place (Q-001).
 - Renters: anyone, anywhere in Kenya (Q-002), and anyone in Qatar (Q-022).
 - Countries: plan both Kenya and Qatar, and build them as two different
-  repositories (Q-004). Qatar gets the same 16 features and fee rules (Q-022).
+  repositories (Q-004). Qatar gets the same features and fee rules (Q-022;
+  16 features, 15 since Q-146).
   Languages: English and Swahili in Kenya, English and Arabic in Qatar (Q-028).
 - Who lists: landlords, and agents and caretakers acting for the landlord
   (Q-006). Every lister signs up with phone and ID; a person in komy's team
@@ -117,16 +124,16 @@ outcome komy set before is changed.
   within 48 hours, and one not decided in time refunds the renter (Q-045).
   These support time limits count every day, weekends and nights included
   (Q-111).
-- Measurements: the app camera measures the floor area of every room, the
-  bathrooms and the balcony, in square metres, while the home is registered;
-  each shown floor area must be within 5% of the real one, the 5% taken of
-  the size measured by tape (Q-018, Q-023, Q-048, Q-060). Areas the home does not have are not listed; odd-shaped rooms are
+- Measurements: the floor area of every room, the bathrooms and the
+  balcony, in square metres, is measured by tape and typed in while the home
+  is registered, and labelled "measured by hand"; komy dropped camera
+  measuring as too complicated, so the earlier fallback is now the normal
+  method (Q-050, Q-146). Each shown floor area must be within 5% of the real
+  one, the 5% taken of the size measured by tape (Q-018, Q-023, Q-048,
+  Q-060). Areas the home does not have are not listed; odd-shaped rooms are
   measured on their main rectangle, with a note; a breach is shown by photos
-  of a tape measure along the length and width (Q-048). Where a phone cannot
-  measure, the size is measured by tape and labelled "measured by hand"; if
-  the design-stage test shows phones cannot reach 5%, hand measurement
-  becomes the normal method (Q-050, Q-051). Whether a phone camera can reach
-  5% is a Gate 3 question (RISK-017).
+  of a tape measure along the length and width (Q-048). The camera
+  measuring risk is closed (RISK-017).
 - Money: each lister account pays one monthly subscription to list, also an
   agent with many homes (Q-005, Q-021, Q-034). Renters pay a reservation fee,
   a share of the monthly rent, that holds the home for 3 days; the money is
@@ -286,8 +293,9 @@ outcome komy set before is changed.
   viewings that month; below 20, each mismatch is reviewed one by one
   (Q-047, Q-060). In-person viewings per rental are also tracked, aim
   under 2, blocking nothing (Q-047).
-- Features: all 16 candidate features are kept, plus measurements for each
-  area (Q-018).
+- Features: all 16 candidate features were kept, plus measurements for each
+  area (Q-018); komy then dropped camera measuring, item 11 "room sizes from
+  video", and kept the other 15, with every size measured by hand (Q-146).
 - Service targets and phones (Q-095, Q-096): the app is up at least 99.5%
   of each month, at most about 3 and a half hours down in a 30-day month
   (NFR-011); 9 of 10 tour plays start within 5 seconds on a mid-range
@@ -365,8 +373,9 @@ in `01-stakeholders.md`.
 - Renters in Kenya: anyone, anywhere in Kenya (Q-002). None consulted. They
   also do the match check at viewings (Q-019).
 - Renters in Qatar: anyone in Qatar (Q-022). None consulted.
-- Landlords: sign up with phone and ID, pay a monthly subscription, film and
-  measure the home in the app (Q-005, Q-007, Q-021, Q-023). None consulted.
+- Landlords: sign up with phone and ID, pay a monthly subscription, film the
+  home in the app and measure it by tape (Q-005, Q-007, Q-021, Q-023,
+  Q-146). None consulted.
 - Agents and caretakers acting for landlords: may list (Q-006). None
   consulted.
 - komy's team: the registration approver (approves new listers within 2
@@ -446,6 +455,7 @@ komy; resolution owner is the lead.
 | Q-100 to Q-103 | answered (SRC-035, SRC-036) | readings R-32 (when the 24 hours for a late check-in start) and R-33 (who gets the strike for fraud behind a removed tour), both confirmed; option A for a late check-in after E5 or E7 (no money or strike moves until the 24 hours pass); the tour play speed target (9 of 10 plays within 5 seconds, about 5 megabits per second 4G); the home stays held during the 24-hour wait, and a late check-in showing both were there counts as a done viewing |
 | Q-104 to Q-108 | answered (design stage) | the design's timing answers for a late check-in and a fraud strike, the cap on viewings offered after the hold, the block on reserving again after a reversed payment (parked for a later release, Q-106, SRC-038, so not in these requirements), the evidence record for Q-106 (Q-107), and conditional design approval (Q-108); handled in the design |
 | Q-109 to Q-114 | answered (SRC-039) | a report during the 24-hour no-show wait checked after the no-show facts, only a provider that extends its holding time, support limits every day including weekends, keeping periods for unnamed data (lawyer to confirm (h) before real data), corners C24 to C26, and this second small amendment adding the support-decision holds |
+| Q-146 | answered (SRC-041) | camera measuring dropped; every size measured by tape, typed in and labelled "measured by hand" |
 | Q-008, Q-010, Q-012, Q-013, Q-015, Q-026, Q-027 | open, non-blocking (Gate 2) | own house hunt, urgency, team and budget, AI role, specialist (also the "lawyer to confirm" points in Q-038, Q-039, Q-049, Q-053), reviews, feature details |
 | Q-030, Q-035, Q-036, Q-037 | open, non-blocking (Gate 3) | fee amounts, whether the landlord sees move-in photos, live viewings of occupied homes and neighbours, rewards |
 | Q-086, Q-094 | open, non-blocking (Gate 5) | app store account, team, night outages and cost ceiling; the weekend part of Q-094 is answered by Q-111 (every day, weekends included), for the lead to narrow |

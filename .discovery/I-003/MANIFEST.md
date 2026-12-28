@@ -10,12 +10,12 @@
 Initiative: I-003
 Title: Rental home app with checked video tours (Kenya first, Qatar later)
 Created: 2026-12-18T08:27:53Z
-Status: requirements-rework
-Current-owner: business-analyst
+Status: requirements-review
+Current-owner: independent-challenger
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: gate 2 reopened by komy: Owner change Q-146: drop camera measuring. Room sizes are always measured by tape and typed in, labelled measured by hand (the Q-050 fallback becomes the normal method). SPIKE-001 is no longer run. Check-in (SPIKE-003) is unchanged.; invalidated: requirements/v015 design/v006 delivery/v001 handoff/v005 → next: business-analyst
+Latest-handoff: requirements v016 frozen (sha256:2bb1c31d6eb7186aab5df12a550e1c67056eb6d18bde986b66c0a3ec58210192), rework for Q-146 → next: independent-challenger
 
 ## Profile
 Profile: sensitive
@@ -87,6 +87,7 @@ Current-handoff: v005
 | handoff/v003 | handoff | v003 | sha256:adcb9fa898c0d96bf1fe522095b172d7464a573fc5c533747fffc457757b1799 | withdrawn |
 | handoff/v004 | handoff | v004 | sha256:a18bfbf99c54016a293186f6598c600a3a68b459258140033b2e043987614d30 | withdrawn |
 | handoff/v005 | handoff | v005 | sha256:6e64d84718bb4456e483cdc7bb6cc878f482af97291df2be33920fd4a71395da | invalidated |
+| requirements/v016 | requirements | v016 | sha256:2bb1c31d6eb7186aab5df12a550e1c67056eb6d18bde986b66c0a3ec58210192 | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -248,6 +249,8 @@ Current-handoff: v005
 | Q-144 | non-blocking | 6 | T-028 plan: build 0.1.1 with the full ARCore notice (Google Terms of Service and Privacy Policy) on the start screen and in the field instructions, 0.1.0 kept unchanged, the note says send only 0.1.1, report warning in plain words, same builder and tester setup with task-only tester permissions. | komy | lead | before T-028 starts | answered | Approve plan | komy; user-turn:2026-12-26/Approve plan (T-028 build 0.1.1, same builder and tester setup) |
 | Q-145 | non-blocking | 6 | TASK-004 (T-027) field inputs for Q-119: is the person on the ground found, which trial phones (models), and how many empty homes for the one-phone check, the measuring day and the check-in day? | komy | lead | before T-027 starts | answered | Person found, reachable (no name given). Phones: Tecno Spark, Samsung Galaxy S23 Ultra, Samsung Galaxy A15, plus a spare Infinix. Homes: one empty room yes, 7 for measuring, 12 for check-in. Timing not given. | komy; user-turn:2026-12-26/1.Yes 2. techno spark, samsung galaxy ultra 23, plus a spare infinix, samsung galaxy A15 3. yes, 7 , 12 4. the person is found |
 | Q-146 | blocking | 3 | Camera measuring (SPIKE-001) seems too complicated. Drop camera measuring and keep room sizes typed in by hand with a tape measure (labelled measured by hand, the Q-050 fallback), or drop room sizes completely? | komy | lead | before TASK-004 field days | answered | Keep sizes by hand | komy; user-turn:2026-12-28/i think we can disregard this feature for camera measurement its a bit complicated and we can stick with the other 15 features. Then: Keep sizes by hand |
+| Q-147 | non-blocking | 2 | Q-146 follow-up (product-owner): komy said stick with the other 15 features. The requirements read it as dropping candidate feature 11 (room sizes from video, Q-018) while keeping the size of each area, typed in by hand. Is that right? | komy | lead | at requirements v016 approval | open | — | none |
+| Q-148 | non-blocking | 2 | Q-146 follow-up (risk-owner): with camera measuring dropped, RISK-017 (a phone camera may not measure within 5%) is restated as closed by owner decision. Do you agree it is closed? | komy | lead | at requirements v016 approval | open | — | none |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |
@@ -402,3 +405,4 @@ Coverage: handoff v005 sha256:6e64d84718bb4456e483cdc7bb6cc878f482af97291df2be33
 | 2026-12-25T00:53:16Z | readiness-review | handoff-approval | human:komy (product-owner) | reviews/readiness-005.md READY on handoff v005 sha256:6e64d84718bb4456e483cdc7bb6cc878f482af97291df2be33920fd4a71395da |
 | 2026-12-25T00:53:51Z | handoff-approval | ready | lead | handoff v005 approved by komy (product-owner) against sha256:6e64d84718bb4456e483cdc7bb6cc878f482af97291df2be33920fd4a71395da |
 | 2026-12-28T17:27:14Z | ready | requirements-rework | business-analyst | gate 2 reopened by komy: Owner change Q-146: drop camera measuring. Room sizes are always measured by tape and typed in, labelled measured by hand (the Q-050 fallback becomes the normal method). SPIKE-001 is no longer run. Check-in (SPIKE-003) is unchanged.; invalidated: requirements/v015 design/v006 delivery/v001 handoff/v005 |
+| 2026-12-28T17:34:17Z | requirements-rework | requirements-review | independent-challenger | requirements v016 frozen (sha256:2bb1c31d6eb7186aab5df12a550e1c67056eb6d18bde986b66c0a3ec58210192), rework for Q-146 |

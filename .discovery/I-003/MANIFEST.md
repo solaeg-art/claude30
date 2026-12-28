@@ -10,12 +10,12 @@
 Initiative: I-003
 Title: Rental home app with checked video tours (Kenya first, Qatar later)
 Created: 2026-12-18T08:27:53Z
-Status: requirements-rework
-Current-owner: business-analyst
+Status: requirements-review
+Current-owner: independent-challenger
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: reviews/requirements-013.md CHANGES_REQUESTED (F-055 medium, F-056 low, F-057 low) → next: business-analyst
+Latest-handoff: requirements v017 frozen, rework for requirements-013 F-055 to F-057 → next: independent-challenger
 
 ## Profile
 Profile: sensitive
@@ -87,7 +87,8 @@ Current-handoff: v005
 | handoff/v003 | handoff | v003 | sha256:adcb9fa898c0d96bf1fe522095b172d7464a573fc5c533747fffc457757b1799 | withdrawn |
 | handoff/v004 | handoff | v004 | sha256:a18bfbf99c54016a293186f6598c600a3a68b459258140033b2e043987614d30 | withdrawn |
 | handoff/v005 | handoff | v005 | sha256:6e64d84718bb4456e483cdc7bb6cc878f482af97291df2be33920fd4a71395da | invalidated |
-| requirements/v016 | requirements | v016 | sha256:2bb1c31d6eb7186aab5df12a550e1c67056eb6d18bde986b66c0a3ec58210192 | candidate |
+| requirements/v016 | requirements | v016 | sha256:2bb1c31d6eb7186aab5df12a550e1c67056eb6d18bde986b66c0a3ec58210192 | withdrawn |
+| requirements/v017 | requirements | v017 | sha256:cf8935b3bf6b96300a27f0318e071dcc9250df93bef36fcac5de1ed8d30164c1 | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -251,6 +252,9 @@ Current-handoff: v005
 | Q-146 | blocking | 3 | Camera measuring (SPIKE-001) seems too complicated. Drop camera measuring and keep room sizes typed in by hand with a tape measure (labelled measured by hand, the Q-050 fallback), or drop room sizes completely? | komy | lead | before TASK-004 field days | answered | Keep sizes by hand | komy; user-turn:2026-12-28/i think we can disregard this feature for camera measurement its a bit complicated and we can stick with the other 15 features. Then: Keep sizes by hand |
 | Q-147 | non-blocking | 2 | Q-146 follow-up (product-owner): komy said stick with the other 15 features. The requirements read it as dropping candidate feature 11 (room sizes from video, Q-018) while keeping the size of each area, typed in by hand. Is that right? | komy | lead | at requirements v016 approval | open | — | none |
 | Q-148 | non-blocking | 2 | Q-146 follow-up (risk-owner): with camera measuring dropped, RISK-017 (a phone camera may not measure within 5%) is restated as closed by owner decision. Do you agree it is closed? | komy | lead | at requirements v016 approval | open | — | none |
+| Q-149 | non-blocking | 2 | Reading R-34 (product-owner and risk-owner): the 5% rule applies to typed-in sizes, so a size more than 5% off the tape at a viewing is a mismatch with the same refund and strike outcomes as before. Is that right? | komy | lead | at requirements approval | open | — | none |
+| Q-150 | non-blocking | 2 | After launch, a sample of listings is re-measured with a tape (NFR-005, VER-007). How many listings, how often, and who does it (risk-owner)? | komy | lead | before design approval | open | — | none |
+| Q-151 | non-blocking | 3 | Q-116 said the hand-measurement fallback is decided in a new decision record when the measuring test reports. That test will no longer run. Is Q-146 itself that decision, or is a decision record still wanted at Gate 3? | komy | lead | before design approval | open | — | none |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |
@@ -407,3 +411,4 @@ Coverage: handoff v005 sha256:6e64d84718bb4456e483cdc7bb6cc878f482af97291df2be33
 | 2026-12-28T17:27:14Z | ready | requirements-rework | business-analyst | gate 2 reopened by komy: Owner change Q-146: drop camera measuring. Room sizes are always measured by tape and typed in, labelled measured by hand (the Q-050 fallback becomes the normal method). SPIKE-001 is no longer run. Check-in (SPIKE-003) is unchanged.; invalidated: requirements/v015 design/v006 delivery/v001 handoff/v005 |
 | 2026-12-28T17:34:17Z | requirements-rework | requirements-review | independent-challenger | requirements v016 frozen (sha256:2bb1c31d6eb7186aab5df12a550e1c67056eb6d18bde986b66c0a3ec58210192), rework for Q-146 |
 | 2026-12-28T17:37:18Z | requirements-review | requirements-rework | business-analyst | reviews/requirements-013.md CHANGES_REQUESTED (F-055 medium, F-056 low, F-057 low) |
+| 2026-12-28T17:40:16Z | requirements-rework | requirements-review | independent-challenger | requirements v017 frozen, rework for requirements-013 F-055 to F-057 |

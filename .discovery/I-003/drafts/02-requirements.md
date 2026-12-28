@@ -44,12 +44,27 @@
 > labelled "measured by hand"; komy's Q-050 fallback becomes the normal
 > method, and the Gate 3 measuring test (SPIKE-001, VER-039) is no longer
 > run. Q-018 item 11 (room sizes from video) is dropped; the measurement of
-> each area that komy added in Q-018 stays. The 5% rule, the tape photos at
-> a mismatch (NFR-005) and the in-app camera for filming tours (FR-005) are
-> unchanged. Changed: feature coverage, country applicability, target
-> process step 5, the exceptions rows on measuring, R-08 (later answers
-> column only), R-15, BR-010, FR-004, FR-008, FR-013, NFR-005, RISK-017
-> (closed by the owner decision), VER-012 and VER-039. Nothing is removed.
+> each area that komy added in Q-018 stays. The tape photos at a mismatch
+> (NFR-005) and the in-app camera for filming tours (FR-005) are unchanged.
+> That the 5% rule still applies to the typed-in sizes is reading R-34 (Q-050
+> said so only for a failed camera test; Q-146 does not say), proposed in
+> PQ-147. Q-146 replaces the measuring-test answers Q-082 (pass line), Q-083
+> (who runs it) and Q-124 (how the pass line counts), and the trigger of
+> Q-116 (a decision record when SPIKE-001 reports) will never come; whether
+> komy still wants a decision record is PQ-150. Changed: feature coverage,
+> country applicability, target process step 5, the exceptions rows on
+> measuring, R-08 (later answers column only), R-15, new reading R-34,
+> BR-010, FR-004, FR-008, FR-013, NFR-005, RISK-017 (restated: the camera
+> part is gone, the risk of typed-in sizes stays open), VER-012 and VER-039.
+> Nothing is removed.
+> Rework pass for review requirements-013 (F-055 to F-057): RISK-017 stays
+> open with "Residual: yes" for the risk-owner (F-055); BR-010, FR-013 and
+> NFR-005 name the assumptions they rely on (listers measure honestly and
+> correctly; a renter brings a tape measure to check), and the after-launch
+> sample re-measurement is open (PQ-148); the 5% rule on typed-in sizes is
+> reading R-34 (F-056, PQ-147); the replaced measuring-test answers are
+> named here and in the brief, and SRC-040 is added to the source register
+> (F-057).
 > Amendment after the owner-approved reopening Q-099 (SRC-034): komy's
 > design-stage answers Q-088 to Q-090, Q-092, Q-093 and Q-095 (SRC-032) and
 > Q-097 and Q-098 (SRC-034) are applied where they set or change a money,
@@ -339,7 +354,7 @@ back on portals, social media, agents and in-person viewings (SRC-007).
 | Home cannot be covered in a tour of at most 8 minutes | a home with more than 4 bedrooms may use a tour of up to 12 minutes (NFR-002, Q-050) | none |
 | An area's size is missing when the lister submits | the app does not measure with the camera (Q-146); every size is measured by tape and typed in, labelled "measured by hand" (FR-013, Q-050, Q-146); submit is refused, naming the area whose size is missing (FR-004) | whether an agent or caretaker who registers the home types it in (reading R-15, Q-055) |
 | Lister's phone cannot film in the app, or upload fails on a weak signal | in-app-only filming kept (Q-018 item 1); such a lister cannot finish the listing; an upload cut by a lost signal resumes when signal returns (NFR-013, Q-095) | none |
-| Camera measuring (the Gate 3 measurement spike) | no longer applies: komy dropped camera measuring, so the spike is not run, hand measurement is the normal method and the 5% rule applies to the stated sizes (Q-050, Q-146, RISK-017 closed) | none |
+| Camera measuring (the Gate 3 measurement spike) | no longer applies: komy dropped camera measuring, so the spike is not run, hand measurement is the normal method (Q-050, Q-146); by reading R-34 the 5% rule applies to the typed-in sizes; the measuring-test answers Q-082, Q-083 and Q-124 are replaced and Q-116's trigger will never come | R-34 (PQ-147); whether a decision record is still wanted for Q-116 (PQ-150); typed-in sizes may be wrong or inflated (RISK-017, open) |
 | Renter's payment fails or is reversed | not confirmed within 10 minutes: shown as failed, no hold starts, and a confirmation that arrives later is refunded automatically (E16 (a)); reversed during a hold: the hold ends with no strike and the support team checks the reversal (E16 (b), Q-093, Q-098) | none |
 | Payment provider or the app is down during a hold | every hold deadline that falls inside the outage moves later by the outage's length (E16 (c), Q-093) | none |
 | A floor area is more than 5% off the real size (the 5% is a share of the tape-measured floor area, Q-060) | counts as a mismatch; shown with photos of a tape measure along the length and width; odd-shaped rooms are measured on their main rectangle, with a note (NFR-005, Q-023, Q-048) | none |
@@ -795,6 +810,15 @@ adds a fee or strike outcome.
 | R-32 | The 24 hours in which a check-in made without signal must arrive count from the close of the 30-minute check-in window, the same 24 hours landlord money waits (Q-090). Separate from this reading, E5 and E7 are not final, and no money or strike moves, until these 24 hours end (Q-101, option A, SRC-035; rule 4); during them the home stays held for the renter, and a late record showing both were there makes the viewing count as done (Q-103, SRC-036; receipt user-turn:2026-12-24/Approve all (no-show wait answers, keep approach)) | rule 9, owner time limits, E5, E7, E13, BR-008 | Q-097 "an offline check-in counts only if it arrives within 24 hours"; the design's question PQ-97 (05-data-and-risk) worded it "within 24 hours after the check-in window closes"; confirmed by Q-100 "R-32 confirmed: the 24 hours count from the close of the 30-minute check-in window" (SRC-035) |
 | R-33 | "One strike to whoever listed it" means only the person who listed the home gets the E24 fraud strike: the landlord when the landlord listed it; the agent or caretaker, and not also the landlord, when they listed it | E24, rule 4, FR-031, VER-045 | Q-097 "fraud found behind a removed tour gives one strike to whoever listed it"; the design's draft PQ-97 had proposed 1 to the landlord and 1 to the agent or caretaker, which differs; confirmed by Q-100 "R-33 confirmed: fraud behind a removed tour gives the strike only to whoever listed it, so the landlord gets none when an agent or caretaker listed" (SRC-035) |
 
+R-34 applies komy's answer to Q-146 (SRC-041) and is proposed for
+confirmation in PQ-147 (non-blocking). It carries a Q-050 rule into a case
+Q-050 did not name. It sets no new fee or strike outcome, but a size more
+than 5% off counts as a mismatch, which ends a hold in E10.
+
+| Id | Reading | Used in | Recorded words |
+| --- | --- | --- | --- |
+| R-34 | The 5% rule applies to the sizes listers type in from a tape measurement, now that hand measurement is the normal method | BR-010, FR-013, NFR-005, RISK-017, E10 | Q-050 "If the design-stage test shows phone cameras cannot reach 5%, hand measurement becomes the normal method and the 5% rule applies to stated sizes"; that test is no longer run (Q-146); SRC-041, on whether the 5% rule still applies to hand-typed sizes: "the owner did not address it" |
+
 ## BR-001 - Every listing has a tour filmed in the app by its lister, and renters check it against the real home
 Owning-gate: 2
 Links: OUTCOME-001
@@ -945,7 +969,7 @@ Open-questions: Q-013, Q-027
 Owning-gate: 2
 Links: OUTCOME-001
 Applies-to: Kenya and Qatar
-Statement: Every listing shows the floor area, in square metres, of each area of the home: every room, including the hall, kitchen and living room, every bathroom and every balcony that the home has; an area the home does not have is simply not listed. Each floor area is measured by tape, typed in while the lister registers the home and labelled "measured by hand"; the app does not measure with the camera (Q-146). Each shown floor area is within 5% of the real floor area, the 5% being a share of the real floor area worked out from the tape measure (Q-060). An odd-shaped room is measured on its main rectangle, with a note saying so. A breach is shown by photos of a tape measure along the length and width. The 5% rule applies to the stated sizes.
+Statement: Every listing shows the floor area, in square metres, of each area of the home: every room, including the hall, kitchen and living room, every bathroom and every balcony that the home has; an area the home does not have is simply not listed. Each floor area is measured by tape, typed in while the lister registers the home and labelled "measured by hand"; the app does not measure with the camera (Q-146). Each shown floor area is within 5% of the real floor area, the 5% being a share of the real floor area worked out from the tape measure (Q-060). An odd-shaped room is measured on its main rectangle, with a note saying so. A breach is shown by photos of a tape measure along the length and width. The 5% rule applies to the typed-in sizes (reading R-34).
 Source: SRC-010 (Q-018), SRC-012 (Q-023), SRC-014 (Q-048, Q-050, Q-051), SRC-016 (Q-060), SRC-041 (Q-146)
 Rationale: Size is hard to judge from a video; komy added it explicitly and set the unit, tolerance and how a breach is shown, and set the method to hand measurement by dropping camera measuring (Q-146).
 Owner: product-owner
@@ -953,9 +977,9 @@ Priority: must
 Consequence-of-omission: Renters cannot tell from the tour whether their furniture or family fits, and travel to check.
 Example: Given a two-bedroom flat with a hall, a kitchen, a living room, one bathroom and a balcony, when it is listed, then the listing shows a floor area in square metres for bedroom 1, bedroom 2, the hall, the kitchen, the living room, the bathroom and the balcony; a flat with no balcony shows no balcony entry. Given a bedroom whose tape photos show 4.0 m by 3.0 m (real floor area 12.0 square metres, so the limit is 0.6 square metres either way), when the listing shows 12.6 square metres (5.0% above) or 11.4 square metres (5.0% below), then it is within the limit; when it shows 12.7 square metres (5.8% above) or 11.3 square metres (5.8% below), then it is a breach.
 Acceptance-oracle: (1) No listing is published with any area the lister recorded for the home (each room including hall, kitchen and living room, each bathroom, each balcony) missing its floor area. (2) Every floor area is shown in square metres. (3) Every floor area is recorded as "measured by hand", and the label is shown to renters. (4) Every measured area appears in the tour. (5) A shown floor area more than 5% above or below the floor area worked out from tape photos along its length and width (main rectangle for odd-shaped rooms), the 5% taken of that tape floor area, counts as a mismatch; exactly 5% does not.
-Assumptions: none (whether a phone camera could measure within 5% no longer matters: komy dropped camera measuring, Q-146, RISK-017 closed)
+Assumptions: (a) Listers measure each area honestly and correctly with a tape, since every size is typed in by the lister (Q-146) and nothing checks it before a renter's viewing. (b) A renter brings a tape measure to the viewing when they check the home, since a 5% difference cannot be seen by eye. Neither is stated by komy; both are carried as RISK-017. (c) Reading R-34: the 5% rule applies to the typed-in sizes (PQ-147).
 Dependencies: FR-008, FR-013, NFR-005
-Open-questions: Q-055
+Open-questions: Q-055, PQ-147, PQ-148
 
 ## BR-011 - Who can use each country's build
 Owning-gate: 2
@@ -1164,17 +1188,17 @@ Owning-gate: 2
 Links: BR-010, BR-009
 Verification: VER-012
 Applies-to: Kenya and Qatar
-Statement: The floor area of each area is measured by tape and typed in while the home is registered in the app, and every such size is labelled "measured by hand". The app does not measure floor areas with the camera (Q-146). The 5% rule (NFR-005) applies to the stated sizes.
+Statement: The floor area of each area is measured by tape and typed in while the home is registered in the app, and every such size is labelled "measured by hand". The app does not measure floor areas with the camera (Q-146). By reading R-34, the 5% rule (NFR-005) applies to the typed-in sizes.
 Source: SRC-010 (Q-018), SRC-012 (Q-023), SRC-014 (Q-050, Q-051), SRC-041 (Q-146)
 Rationale: komy first chose the app camera, with hand measurement as the fallback (Q-023, Q-050); komy then dropped camera measuring as too complicated and made the fallback the normal method (Q-146).
 Owner: product-owner
 Priority: must
-Consequence-of-omission: Renters could not tell that a size is the lister's own tape measurement, and listings could be published without sizes.
+Consequence-of-omission: Renters could not tell that a size is the lister's own tape measurement, and listings could be published without sizes. Even with this requirement, a typed-in size can be wrong or inflated and is found only when a renter measures with a tape (RISK-017).
 Example: Given a lister registering a home with a balcony, when they type in 4.5 square metres measured by tape for the balcony, then the listing shows "4.5 square metres, measured by hand".
 Acceptance-oracle: (1) Every shown floor area is recorded as a size typed in during registration and labelled "measured by hand". (2) A typed-in size is never shown without its label. (3) No registration step measures a floor area with the camera.
-Assumptions: Reading R-15: when an agent or caretaker registers the home, they measure and type in the size (Q-050 and Q-051 say "landlord"; Q-146 does not say who); komy to confirm (Q-055).
+Assumptions: Reading R-15: when an agent or caretaker registers the home, they measure and type in the size (Q-050 and Q-051 say "landlord"; Q-146 does not say who); komy to confirm (Q-055). Listers measure honestly and correctly (not stated by komy; RISK-017). Reading R-34 (PQ-147).
 Dependencies: FR-004
-Open-questions: Q-055
+Open-questions: Q-055, PQ-147
 
 ## FR-009 - Living facts
 Owning-gate: 2
@@ -1664,7 +1688,8 @@ Owner: risk-owner
 Priority: must
 Scenario: A tester, or a renter at a viewing (source), measures the length and width of an area of a listed home with a tape and photographs the tape (stimulus) during a test, a sample re-measurement or a mismatch report (environment) for its listing (artifact); the floor area shown on the listing, measured by hand (Q-146), is close to the floor area worked out from the tape (response).
 Measure: every shown floor area, in square metres, is within 5% above or below the floor area worked out from tape length times tape width (main rectangle for odd-shaped rooms), the 5% taken of that tape floor area (Q-060); for a tape area of 12.0 square metres, 11.4 to 12.6 passes and 11.3 or 12.7 fails; 0 confirmed listings outside 5%
-Verification-method: sample re-measurement after launch and review of mismatch reports with tape photos (the Gate 3 camera spike is no longer run, Q-146)
+Verification-method: sample re-measurement after launch and review of mismatch reports with tape photos; how many listings the sample re-measures, how often and who does it is open (PQ-148); with the Gate 3 camera spike no longer run (Q-146), nothing checks sizes before launch
+Assumptions: (a) Listers measure honestly and correctly. (b) A renter brings a tape measure to the viewing, since a 5% difference cannot be seen by eye. Neither is stated by komy; both are carried as RISK-017. (c) Reading R-34: the 5% rule applies to the typed-in sizes (PQ-147).
 
 ## NFR-006 - Refunds paid within 3 days
 Owning-gate: 2
@@ -2050,17 +2075,17 @@ Treatment: proposed reduce: have a lawyer in each country review the template be
 Acceptance-owner: risk-owner
 Residual: yes
 
-## RISK-017 - A phone camera may not measure rooms within 5% (closed by owner decision Q-146)
+## RISK-017 - Room sizes may be wrong or inflated (camera measuring dropped, sizes typed in by the lister)
 Owning-gate: 2
 Links: BR-010, FR-013, NFR-005
-Verification: VER-039
+Verification: VER-007, VER-039
 Applies-to: Kenya and Qatar
-Statement: Closed. komy first wanted the app camera to measure every room, bathroom and balcony within 5% (Q-023), and whether phones could do that was a Gate 3 question. komy then dropped camera measuring (Q-146): every size is measured by tape, typed in and labelled "measured by hand", so no listing depends on a phone camera's accuracy. The id is kept so that earlier records citing it still resolve.
-Likelihood: low
+Statement: komy first wanted the app camera to measure every room, bathroom and balcony within 5% (Q-023). komy then dropped camera measuring (Q-146), so that part of this risk is gone, and with it the measuring test (SPIKE-001) and the answers that set it up (Q-082 pass line, Q-083 who runs it, Q-124 how the pass line counts; Q-116's trigger, SPIKE-001 reporting, will never come, PQ-150). What remains: every floor area on every listing is now a number the lister types in. It can be wrong, from a careless measurement, or inflated on purpose. Nothing checks it before launch or before a renter's viewing, and a gap of 5% cannot be seen by eye, so it is found only when a renter measures with a tape at the viewing, or in an after-launch sample whose size, frequency and owner are open (PQ-148). The 5% rule on these sizes is itself reading R-34 (PQ-147). Under komy's guardrail (Q-011) size is the part of "never looks better than reality" this change weakens most.
+Likelihood: medium
 Impact: high
-Treatment: avoided by owner decision (Q-146): camera measuring is dropped and the measuring test (SPIKE-001) is not run; hand-measured sizes may still be wrong or inflated, which the 5% rule (NFR-005), the renter's match check (FR-010), the mismatch alert with tape photos (FR-022) and the strike rule (FR-031) address, as before; whether this closure is recorded as accepted is the risk-owner's decision
+Treatment: proposed reduce, with the controls the requirements already have: the "measured by hand" label (FR-013), the 5% rule (NFR-005, reading R-34), the renter's match check (FR-010), the mismatch alert with tape photos (FR-022) and the strike rule (FR-031), plus the after-launch sample re-measurement (VER-007, PQ-148). These rest on two assumptions komy has not stated: listers measure honestly and correctly, and renters bring a tape measure to check. Whether to add any control (for example asking renters to bring a tape) is komy's choice; acceptance of the remaining risk is the risk-owner's decision
 Acceptance-owner: risk-owner
-Residual: no
+Residual: yes
 
 ## RISK-018 - Viewing check-in by phone location can fail or be faked
 Owning-gate: 2
@@ -2136,7 +2161,7 @@ Evidence-owner: tester (building team)
 
 ## VER-007 - Area measurements complete and within 5%
 Owning-gate: 2
-Method: automated test that every recorded area (each room including hall, kitchen and living room, each bathroom, each balcony) has a floor area in square metres, that hand-measured areas carry the "measured by hand" label and odd-shaped rooms their note; after launch, sample re-measurement of listed homes by tape length times width (main rectangle for odd shapes) against the 5% limit on floor area, and review of size mismatch reports with tape photos; boundary cases against a tape area of 4.0 m by 3.0 m (12.0 square metres): shown 12.6 and 11.4 pass, shown 12.7 and 11.3 count as a mismatch
+Method: automated test that every recorded area (each room including hall, kitchen and living room, each bathroom, each balcony) has a floor area in square metres, that hand-measured areas carry the "measured by hand" label and odd-shaped rooms their note; after launch, sample re-measurement of listed homes (how many listings, how often and by whom is open, PQ-148) by tape length times width (main rectangle for odd shapes) against the 5% limit on floor area, and review of size mismatch reports with tape photos; boundary cases against a tape area of 4.0 m by 3.0 m (12.0 square metres): shown 12.6 and 11.4 pass, shown 12.7 and 11.3 count as a mismatch
 Environment: test copy with made-up data; live sample after launch
 Evidence-owner: tester (building team); live sample by product-owner
 
@@ -2314,9 +2339,9 @@ Method: review of the Claude-drafted generic contract by a lawyer in each countr
 Environment: before the generic contract is offered to any user
 Evidence-owner: risk-owner
 
-## VER-039 - Closure of RISK-017: no camera measuring in the design (was the phone-camera measurement spike)
+## VER-039 - No camera measuring in the design (was the phone-camera measurement spike)
 Owning-gate: 2
-Method: the Gate 3 phone-camera measurement spike (SPIKE-001) is no longer run (Q-146); instead, review of the Gate 3 design confirming it has no camera measuring and takes every floor area as a typed tape measurement labelled "measured by hand"
+Method: the Gate 3 phone-camera measurement spike (SPIKE-001) is no longer run (Q-146), so its pass line and test arrangements (Q-082, Q-083, Q-124) no longer apply; this checks only the camera part of RISK-017, and the remaining risk of typed-in sizes is checked by VER-007; review of the Gate 3 design confirming it has no camera measuring and takes every floor area as a typed tape measurement labelled "measured by hand"
 Environment: Gate 3 design review, before design approval
 Evidence-owner: architect
 
@@ -2592,12 +2617,58 @@ part of Q-094, for the lead to narrow; the rest of Q-094 stays open. Q-112
 is due before any real data is collected (Q-015). No money or strike
 outcome is left undecided, so no new question is proposed.
 
-Owner change Q-146 (SRC-041): camera measuring is dropped and every size is
-measured by hand (BR-010, FR-004, FR-008, FR-013, NFR-005, RISK-017 closed,
-VER-012, VER-039). No money or strike outcome changes. Who measures and
-types in the sizes when an agent or caretaker registers the home stays
-reading R-15, in Q-055. Proposed for the lead's reply to komy, both
-non-blocking: confirm that "the other 15 features" means Q-018 item 11
-(room sizes from video) is dropped while the measurement of each area komy
-added stays; and the risk-owner's confirmation that RISK-017 is closed.
+Owner change Q-146 (SRC-041), with the rework of review requirements-013
+(F-055 to F-057): camera measuring is dropped and every size is measured by
+hand (BR-010, FR-004, FR-008, FR-013, NFR-005, RISK-017 open with the risk
+of typed-in sizes, VER-007, VER-012, VER-039). No money or strike outcome
+changes if komy confirms R-34 (PQ-147). Who measures and types in the sizes
+when an agent or caretaker registers the home stays reading R-15, in Q-055.
+Whether the risk-owner accepts RISK-017 as restated is a risk acceptance,
+not a question. Four non-blocking questions are proposed, ranked by
+decision impact:
+
+PQ-147 (non-blocking; Gate 2)
+- Question: Now that every room size is typed in from a tape measure, does
+  the 5% rule still apply to those sizes, so that a size more than 5% off
+  the renter's tape measurement counts as a mismatch (reading R-34)?
+- Why it matters: A mismatch ends the hold in E10, with a refund and
+  strikes. Q-050 said the 5% rule applies to stated sizes only for the case
+  where the camera test failed; that test is no longer run.
+- Example answers: "Yes, R-34 as written"; "Yes, but allow 10% for typed-in
+  sizes"; "No, sizes are a guide only and never count as a mismatch".
+- Answer owner: komy (product-owner; risk-owner for the guardrail).
+- Due: at requirements approval.
+
+PQ-148 (non-blocking; Gate 2, may be settled by Gate 4)
+- Question: After launch, how many listings should be re-measured with a
+  tape to check the typed-in sizes, how often, and who does it?
+- Why it matters: With the camera test gone, this sample is the only check
+  of sizes apart from renters' own tape measurements at viewings (NFR-005,
+  VER-007, RISK-017). Without numbers the check cannot say pass or fail.
+- Example answers: "5 listings a month in each country, by my person in
+  Kenya"; "every new agent's first listing"; "none, rely on renters'
+  mismatch reports"; "let the designer propose and I approve it".
+- Answer owner: komy (risk-owner; product-owner for who does it).
+- Due: before design approval.
+
+PQ-150 (non-blocking; Gate 3)
+- Question: In Q-116 you chose to decide hand measurement as the normal
+  method "in a new decision record when SPIKE-001 reports". SPIKE-001 is
+  now never run. Is your Q-146 answer that decision, or do you still want a
+  decision record at Gate 3?
+- Why it matters: A designer could otherwise wait for a decision record
+  before hand measurement may be used, reopening what Q-146 decided.
+- Example answers: "Q-146 is the decision, no record needed"; "Record it in
+  a decision record at Gate 3".
+- Answer owner: komy (architect; product-owner).
+- Due: before design approval.
+
+PQ-149 (non-blocking; Gate 2)
+- Question: You said "stick with the other 15 features". Does that mean
+  feature 11, room sizes from video, is dropped, while the size of each
+  room that you added, measured by hand, stays?
+- Why it matters: It decides the feature coverage table and the brief.
+- Example answers: "Yes"; "No, I meant a different feature".
+- Answer owner: komy (product-owner).
+- Due: at requirements approval.
 

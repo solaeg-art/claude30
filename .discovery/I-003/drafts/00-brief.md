@@ -52,8 +52,15 @@ outcome komy set before is changed.
 Owner change (Q-146, SRC-041): komy dropped camera measuring as "a bit
 complicated" and chose "Keep sizes by hand". Every room size is measured by
 tape, typed in and labelled "measured by hand"; the Gate 3 measuring test is
-no longer run. The 5% rule, the tape photos at a mismatch and the in-app
-camera for filming tours are unchanged. No money or strike outcome changes.
+no longer run. The tape photos at a mismatch and the in-app camera for
+filming tours are unchanged. No money or strike outcome changes if komy
+confirms reading R-34, that the 5% rule applies to the typed-in sizes
+(PQ-147). Q-146 replaces the measuring-test answers Q-082 (pass line),
+Q-083 (who runs the test) and Q-124 (how the pass line counts), which no
+longer apply. Q-116 said hand measurement as the normal method would be
+decided in a new decision record when SPIKE-001 reports; SPIKE-001 is no
+longer run, so that trigger never comes, and whether komy still wants a
+decision record is PQ-150.
 
 - Scope: renting only, plus reserving a home with a fee, to finish the deal
   later after seeing the place (Q-001).
@@ -132,8 +139,11 @@ camera for filming tours are unchanged. No money or strike outcome changes.
   one, the 5% taken of the size measured by tape (Q-018, Q-023, Q-048,
   Q-060). Areas the home does not have are not listed; odd-shaped rooms are
   measured on their main rectangle, with a note; a breach is shown by photos
-  of a tape measure along the length and width (Q-048). The camera
-  measuring risk is closed (RISK-017).
+  of a tape measure along the length and width (Q-048). That the 5% rule
+  still applies to typed-in sizes is reading R-34, for komy to confirm
+  (PQ-147). A typed-in size can be wrong or inflated, and is found only when
+  a renter measures with a tape or in an after-launch sample whose size is
+  open (PQ-148); this stays an open risk for komy as risk-owner (RISK-017).
 - Money: each lister account pays one monthly subscription to list, also an
   agent with many homes (Q-005, Q-021, Q-034). Renters pay a reservation fee,
   a share of the monthly rent, that holds the home for 3 days; the money is
@@ -451,11 +461,11 @@ komy; resolution owner is the lead.
 | Id | State | Bears on |
 | --- | --- | --- |
 | Q-001 to Q-007, Q-009, Q-011, Q-014, Q-016 to Q-025, Q-028, Q-031 to Q-034, Q-038 to Q-042, Q-044 to Q-054, Q-056 to Q-079 | answered | scope, users, tours, countries, money, accounts, who lists, occupied homes, checking, refunds, fees, Qatar, measurements, data, contract, languages, badge, caretaker proof, change of mind, subscription per lister, keeping data, hold end states, payee and landlord approval, contract before paying, mismatch alerts, time limits and backup approver, check display, guardrail, 5% rule, privacy and consent, fallbacks, readings R-01 to R-14, strikes, keeping periods, hold during the signing days, viewing check-in, re-registration marker, go-between duties, the 5% reference point and the guardrail minimum, third review, readings R-21 to R-24, strike for a landlord listing their own home and its count, viewing timing in the hold, renting elsewhere during the signing days, lapsed subscription during a hold, fourth review, a different viewing time offered, when a change-of-mind hold ends, report of renting elsewhere, an offered time left unanswered, one 24-hour hold extension, checking a report of renting elsewhere, outcomes of a report of renting elsewhere, which rule wins when two apply, the hold and fee rules as one ordered table, the last outcomes of reports of renting elsewhere, readings R-25 to R-29, hold timing moved to the design stage, renter cancel and refuse-contract before a match only, false-report cost only for the renter's own reports, caretaker report duty |
-| Q-081 to Q-085, Q-087 to Q-093, Q-095 to Q-099 | answered | approval of version 8 with readings R-30 and R-31, phone-measuring test pass line and who runs it, legal risk kept open, Android first (Q-085 and Q-096), where personal data is hosted, the lister asked at once on a report, signing during a report, the 24-hour wait for landlord money, the design's timing answers and the 3-hour viewing buffer, undecided mismatch alert, tour removed and removal of an agent or caretaker, failed and reversed payments, outages and the 7-day grace, service targets and check-in without signal, fraud strike behind a removed tour and the 24-hour limit for a late check-in, deletion clock after the grace and the support check of reversals, reopening requirements for this amendment |
+| Q-081 to Q-085, Q-087 to Q-093, Q-095 to Q-099 | answered | approval of version 8 with readings R-30 and R-31, phone-measuring test pass line and who runs it (replaced by Q-146, no longer apply), legal risk kept open, Android first (Q-085 and Q-096), where personal data is hosted, the lister asked at once on a report, signing during a report, the 24-hour wait for landlord money, the design's timing answers and the 3-hour viewing buffer, undecided mismatch alert, tour removed and removal of an agent or caretaker, failed and reversed payments, outages and the 7-day grace, service targets and check-in without signal, fraud strike behind a removed tour and the 24-hour limit for a late check-in, deletion clock after the grace and the support check of reversals, reopening requirements for this amendment |
 | Q-100 to Q-103 | answered (SRC-035, SRC-036) | readings R-32 (when the 24 hours for a late check-in start) and R-33 (who gets the strike for fraud behind a removed tour), both confirmed; option A for a late check-in after E5 or E7 (no money or strike moves until the 24 hours pass); the tour play speed target (9 of 10 plays within 5 seconds, about 5 megabits per second 4G); the home stays held during the 24-hour wait, and a late check-in showing both were there counts as a done viewing |
 | Q-104 to Q-108 | answered (design stage) | the design's timing answers for a late check-in and a fraud strike, the cap on viewings offered after the hold, the block on reserving again after a reversed payment (parked for a later release, Q-106, SRC-038, so not in these requirements), the evidence record for Q-106 (Q-107), and conditional design approval (Q-108); handled in the design |
 | Q-109 to Q-114 | answered (SRC-039) | a report during the 24-hour no-show wait checked after the no-show facts, only a provider that extends its holding time, support limits every day including weekends, keeping periods for unnamed data (lawyer to confirm (h) before real data), corners C24 to C26, and this second small amendment adding the support-decision holds |
-| Q-146 | answered (SRC-041) | camera measuring dropped; every size measured by tape, typed in and labelled "measured by hand" |
+| Q-146 | answered (SRC-041) | camera measuring dropped; every size measured by tape, typed in and labelled "measured by hand"; replaces Q-082, Q-083 and Q-124 (the measuring-test pass line, who runs the test, how the pass line counts), which no longer apply; Q-116's trigger never comes (PQ-150); follow-ups PQ-147 to PQ-150 |
 | Q-008, Q-010, Q-012, Q-013, Q-015, Q-026, Q-027 | open, non-blocking (Gate 2) | own house hunt, urgency, team and budget, AI role, specialist (also the "lawyer to confirm" points in Q-038, Q-039, Q-049, Q-053), reviews, feature details |
 | Q-030, Q-035, Q-036, Q-037 | open, non-blocking (Gate 3) | fee amounts, whether the landlord sees move-in photos, live viewings of occupied homes and neighbours, rewards |
 | Q-086, Q-094 | open, non-blocking (Gate 5) | app store account, team, night outages and cost ceiling; the weekend part of Q-094 is answered by Q-111 (every day, weekends included), for the lead to narrow |
@@ -475,7 +485,8 @@ PQ-100 were recorded as Q-080, Q-081 and Q-100; Q-081 is answered. Q-100,
 Q-101 and Q-102 (PQ-102 recorded as Q-102) are answered by komy (SRC-035),
 and Q-103, raised by review finding F-049, is answered by komy (SRC-036).
 Q-109 to Q-114 are answered by komy (SRC-039) and applied in the second
-amendment. No new question is proposed.
+amendment. Q-146 is answered by komy (SRC-041); four non-blocking
+follow-up questions, PQ-147 to PQ-150, are proposed in `02-requirements.md`.
 
 ## Research needs
 For the lead to dispatch to the researcher if komy agrees. Untrusted until

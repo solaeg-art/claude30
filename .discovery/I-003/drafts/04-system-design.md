@@ -31,32 +31,36 @@
 > safeguards, consent and notice, a Kenyan lawyer confirming before any real
 > data. DEC-009 is decided Option A: the Gate 3 direction stands, with the
 > conditions listed under "Decided direction" below. The owner answers that
-> v015 takes in (Q-088 to Q-093, Q-095 to Q-103, Q-109 to Q-114; SRC-032,
+> v017 takes in (Q-088 to Q-093, Q-095 to Q-103, Q-109 to Q-114; SRC-032,
 > SRC-034 to SRC-036, SRC-039) are applied through the requirements, and
-> every requirement id cited here is a node of v015. komy's design answers
+> every requirement id cited here is a node of v017. komy's design answers
 > Q-104 and Q-105 (SRC-037) are applied to corners C18, C20 and C23; Q-105
 > (b) is parked for a later release by komy's answer Q-106 ("Later
 > release", SRC-038), not designed or tested now (corner C17). Q-116
 > (SRC-040) is answered by DEC-015: real people and homes may enter with
 > hand measurement as the only method, decided openly in that record rather
-> than by quietly relaxing a pass mark. Q-150 (how many listings the
-> after-launch tape sample re-measures, how often and by whom) stays open;
-> this design sets no number for it. Q-094 stays open and
+> than by quietly relaxing a pass mark. Q-150 is answered by komy as
+> risk-owner: "5 listings a month (Recommended): the person in Kenya
+> re-measures 5 randomly chosen live listings each month, with the
+> landlord's agreement to the visit"; it is applied in "After-launch size
+> sample" below and in 05-data-and-risk. Where older rework rows say
+> "v015", the rule cited is unchanged in v017 (F-034). Q-094 stays open and
 > non-blocking until Gate 5, narrowed: its weekend part is answered by
 > Q-111 (support limits count every day), so what remains is who the
 > support team, approver and backup are, who is told of night outages, and
 > the monthly cost ceiling, which is marked pending. No human decision is
 > filled here.
 >
-> Rework of reviews/design-001.md (F-001 to F-016), now against v015. Every
+> Rework of reviews/design-001.md (F-001 to F-016), now against v017. Every
 > finding is listed with how it is addressed in "Rework of design-001 to design-004"
 > at the end of this file. The questions the first rework proposed (PQ-108
 > to PQ-113) are answered by komy (Q-108 to Q-113) and removed; their
 > answers are applied here, in 05-data-and-risk and in the ADRs.
-> "Coverage of requirements v015" below traces every BR, FR, NFR, CON and
+> "Coverage of requirements v017" below traces every BR, FR, NFR, CON and
 > RISK node (F-014).
 > Rework of reviews/design-002.md (F-017 to F-020), design-003.md
-> (F-021, F-022) and design-004.md (F-023 to F-025) is listed in the same
+> (F-021, F-022), design-004.md (F-023 to F-025), design-005.md (F-026 to
+> F-029) and design-006.md (F-030 to F-034) is listed in the same
 > table.
 > Diagrams are mermaid (`.discovery/pex.config` diagram_format). ADRs are in
 > `adr/` next to this file (`drafts/adr/` while drafting, `artifacts/adr/`
@@ -92,7 +96,7 @@
   430 a month for hosting and bought parts at launch-to-target volumes, plus
   one-time fees of about USD 125 to 160; payment fees, maps and people are
   extra. Your monthly ceiling is still open (Q-094).
-- **The hold.** Your end states and time limits (requirements v015, "Hold
+- **The hold.** Your end states and time limits (requirements v017, "Hold
   end states") are one step-by-step flow ("Hold state flow" below) with one
   automated test per path. Applied: the lister is asked automatically the
   moment a report is made; both signing during a report completes the deal;
@@ -137,9 +141,12 @@
   again until the support check closes is parked for a later release, as
   you chose in Q-106 (SRC-038), not designed or tested now. (3) The
   check-in trial result and the provider's written reply, each reported to
-  you before anything real starts (DEC-016). (3a) Q-150: how many listings
-  are re-measured with a tape after launch, how often and by whom; until
-  you answer, the sample has no number. (3b) Whether you accept the risk
+  you before anything real starts (DEC-016). (3a) Your Q-150 answer is
+  applied: each month 5 randomly chosen live listings are re-measured with
+  a tape by the person in Kenya, with the landlord's agreement. Two small
+  points it leaves open are asked below: what happens to a listing the
+  sample finds more than 5% off, and how long the sample's tape photos are
+  kept. (3b) Whether you accept the risk
   that typed-in sizes are wrong or inflated (RISK-017). (4) Q-094's remaining parts
   before Gate 5: who the support team, approver and backup are, who is told
   of night outages, and your monthly cost ceiling. (5) Q-117: how long to
@@ -170,7 +177,7 @@ home or fee". Their conditions, and where this design meets them:
 | No real person, real home or real fee in the service (the live copy, Rollout steps 5 and 6) until SPIKE-003 has passed and the at-the-home distance is reported to the product-owner, and the provider has confirmed in writing that it holds a fee and pays out or refunds on instruction, extends the holding time on instruction, confirms or fails a payment within 10 minutes and reports reversals; the measuring part of the condition is empty (DEC-015 Option A) | DEC-015, DEC-016 (Option A) | Rollout table "Conditions before anything real" and steps 3, 5 and 6; the live-copy intake switch (Deployment); VER-107; RISK-123 |
 | Before that, test copies only, with made-up people, homes and payments and a test distance; the check-in trial runs in real empty homes and records numbers only; closed-test testers use made-up identities (Q-115, SRC-040) | DEC-015, DEC-016 | Rollout steps 1 to 4; 03-options D12 |
 | If SPIKE-003 finds no distance that separates, the check-in choice returns to the product-owner as a new record and the condition is not met | DEC-016 | Rollout step 3; ADR-006 |
-| RISK-017 (typed-in sizes may be wrong or inflated) stays open, Residual: yes, for the risk-owner to accept on its v017 wording; the after-launch tape sample has no number until Q-150 is answered | DEC-015, requirements v017 | 05-data-and-risk RISK-017; VER-007; Rollout step 5 |
+| RISK-017 (typed-in sizes may be wrong or inflated) stays open, Residual: yes, for the risk-owner to accept on its v017 wording; the after-launch tape sample is set by Q-150 (5 randomly chosen live listings a month, re-measured by the person in Kenya with the landlord's agreement) | DEC-015, Q-150, requirements v017 | "After-launch size sample"; VER-007; Rollout step 5 |
 
 ## System context
 Actors: renter (browses without an account, reserves with name and phone),
@@ -400,11 +407,11 @@ Normal flows (each also has its failure flow in the next section):
    not by a person (NFR-007, NFR-009). Every reversed payment opens a
    support check case (E16 (b)), see corner C17. The support limits count
    elapsed time every day, weekends and nights included, as komy answered
-   (Q-111) and v015 states ("Owner time limits", rule 11, NFR-007, NFR-009,
+   (Q-111) and v017 states ("Owner time limits", rule 11, NFR-007, NFR-009,
    E20); a missed limit ends in E20. No working-days support clock exists
    or is configurable. The lister's 48 hours to answer a report also run on
    elapsed time. Only the registration limit of NFR-008 counts working
-   days, as v015 says. A hold whose facts cannot be proved after a restore
+   days, as v017 says. A hold whose facts cannot be proved after a restore
    gets a disagreement opened by the app itself, with the same 48 hours
    (rule 11, corner C25).
 7. **Subscription.** Monthly charge per lister account; unpaid at the due
@@ -424,8 +431,8 @@ Normal flows (each also has its failure flow in the next section):
 
 ## Hold state flow (CON-007)
 This section is the design answer to CON-007, NFR-001, VER-055, VER-056 and
-Q-080, against "Hold end states" in requirements v015. It settles timing and
-precedence only; every fee, refund and strike outcome is the v015 row (E1 to
+Q-080, against "Hold end states" in requirements v017. It settles timing and
+precedence only; every fee, refund and strike outcome is the v017 row (E1 to
 E24, including E15 for a removed agent or caretaker, E16 (a), (b) and (c),
 E20 for an undecided alert or disagreement, including the one the app opens
 after a restore, and E24 for a tour removed during a hold), every owner
@@ -461,7 +468,7 @@ after a restore (C25). The requirements note that the design called E24
 - **After-hold cap A (Q-105 (a), corner C23).** A time offered "after the
   hold" (E14) must start no later than the base hold end T0 + 72 hours plus
   A. A is a country setting derived from P: after an after-hold viewing at
-  tv the flow can still run 339.5 hours, using one of each v015 extension
+  tv the flow can still run 339.5 hours, using one of each v017 extension
   that can follow a viewing: check-in window 0.5, no-show wait W 24, a
   disagreement about E7 raised at the end of W and decided at its 48-hour
   limit (rule 3 (i)) 48, then "both present", so the hold ends 3 hours
@@ -470,7 +477,7 @@ after a restore (C25). The requirements note that the design called E24
   facts could not be proved, held while the app's own disagreement is
   decided at its 48-hour limit (rule 3 (iii), C25) 48. So A = P minus
   411.5 hours (72 + 339.5), rounded down to a whole hour. This replaces the
-  first rework's P minus 363.5 hours, which left out the C25 wait (v015
+  first rework's P minus 363.5 hours, which left out the C25 wait (v017
   rule 3 (iii)); the v002 figure of P minus 315.5 hours also left out the
   rule 3 (i) and (ii) wait (F-004). If the provider states no total limit,
   the formula sets no bound and A is the value komy approves. The value is
@@ -519,7 +526,7 @@ after a restore (C25). The requirements note that the design called E24
   - the support limits of any other case open on the same hold: a mismatch
     alert's 24 hours (NFR-007), a report's 3 days from the report (rule 10)
     and another disagreement's 48 hours (NFR-009, rule 11), each ending in
-    E20 as v015 says when missed;
+    E20 as v017 says when missed;
   - the lister's 48 hours to answer a report (rule 10);
   - the 24-hour wait for landlord money in E5 and E13 (Q-090);
   - the check-in window, which counts from a confirmed viewing time, and
@@ -581,10 +588,10 @@ after a restore (C25). The requirements note that the design called E24
   and outage shift after the match replaces H.
 
 ### Longest hold (for RQ-006 and DEC-003)
-DEC-003's acknowledged figure was "about 8 days". With v015 the longest hold
+DEC-003's acknowledged figure was "about 8 days". With v017 the longest hold
 the flow allows with one of each extension rule 3 lists, measured from T0
 to the last moment the provider must still hold the fee, is (designer
-arithmetic from the owner time limits; F-004, redone for v015):
+arithmetic from the owner time limits; F-004, redone for v017):
 
 | Step | Hours from T0 |
 | --- | --- |
@@ -620,7 +627,7 @@ viewing time after the hold, at most to the after-hold cap A, which komy
 decided to set from the provider's holding period (Q-105 (a), corner C23);
 and further rejected alerts, support-team reports found false or restore
 cases add their open time. No owner rule caps those repeats or outages, so
-a hold has no upper length in v015. komy's answer Q-110, now in CON-004,
+a hold has no upper length in v017. komy's answer Q-110, now in CON-004,
 settles how the money stays held: only a provider that extends the
 holding time on the app's instruction may be chosen, so a hold still
 running at the provider's holding time keeps its money and its row.
@@ -644,7 +651,7 @@ running at the provider's holding time keeps its money and its row.
   before a provider is chosen (DEC-003).
 - What CON-004 does not settle, stated plainly: if every provider that
   answers RQ-006 sets a total limit on extensions, a hold that repeats
-  reviews or outages past that total has no row in v015 that says who gets
+  reviews or outages past that total has no row in v017 that says who gets
   the fee; komy's fallback in Q-110 (a new refund-with-no-strike row) was
   not chosen and would need a requirements change. The design does not
   invent one. That case returns to komy as sponsor under DEC-003 when
@@ -654,7 +661,7 @@ running at the provider's holding time keeps its money and its row.
 
 - **Support clock (F-006, Q-111).** The support limits count elapsed time
   every day, weekends and nights included, as komy answered (Q-111) and
-  v015 states; a missed limit ends in E20. No "working days only" setting
+  v017 states; a missed limit ends in E20. No "working days only" setting
   exists. The lister's 48 hours to answer a report also run on elapsed
   time, so corner 3 (the 48 hours end 24 hours before the 3-day limit)
   holds as designed.
@@ -789,7 +796,7 @@ The v002 sentence "facts that arrive during Presence provisional are kept
 in the log and applied only if the provisional row is replaced" is
 withdrawn: it would have kept a report from pausing the home and asking the
 lister at once (Q-088, E22). Every fact is applied when it arrives, and
-komy's answer Q-109 (v015 rule 10, E5, E7, E22) settles which row wins:
+komy's answer Q-109 (v017 rule 10, E5, E7, E22) settles which row wins:
 - **Report of renting elsewhere made during W, or while a disagreement
   about E5 or E7 holds the home (rule 3 (i)).** It is accepted at once:
   the home already takes no new reservations; the lister is asked
@@ -819,7 +826,7 @@ komy's answer Q-109 (v015 rule 10, E5, E7, E22) settles which row wins:
   Edge: when a "both present" decision and the report's 3-day limit fall at
   the same minute, the presence decision is applied first (Q-109: the
   no-show facts are settled first), then the report's E20.
-  This needs no rule v015 does not hold; it is the timing of rule 10 as
+  This needs no rule v017 does not hold; it is the timing of rule 10 as
   Q-109 sets it.
 - **Mismatch alert during W.** Allowed only with E7 provisional (the renter
   checked in, corner C16); not with E5 provisional (the renter did not
@@ -916,11 +923,11 @@ the hold: it is the "no hold" path before T0.
 ### Precedence when facts complete together
 The evaluator runs on every event and every due timer. It collects every
 ends row whose trigger facts are complete and that is allowed in the
-current state, and records the highest in the v015 draft order: E15 first
+current state, and records the highest in the v017 draft order: E15 first
 (fixed by Q-044 (f)); then E16 (b) (the money is no longer held, so no row
 can pay it); then E24; then E1; then E20 and the rest of the table from E10
 downward. E16 (b) and E24 above E1 follow R-26 (rows that give the renter
-the fee back sit above rows that pay the landlord) and the v015 draft
+the fee back sit above rows that pay the landlord) and the v017 draft
 order; this replaces the earlier draft's "E1 above TR". Orders fixed by
 owner answers are kept: E20 above the row in dispute; E18 against E9, and
 E9 against E6 and E7, by which happened first; E6 and E14 (b) above E2.
@@ -938,7 +945,7 @@ report row due at the same minute: the presence decision first (Q-109).
 Corners 1 to 10 are those of Q-080 (PQ-80 in the requirements). C11 to C26
 are corners the design found; C18, C20 and C22 were revised for v013, C17,
 C18, C20 and C23 carry komy's answers Q-104 and Q-105 (SRC-037), and C24 to
-C26 carry komy's answer Q-113 (SRC-039), which v015 takes into rule 3,
+C26 carry komy's answer Q-113 (SRC-039), which v017 takes into rule 3,
 rule 11 and FR-021. The last column records komy's answer or says what is
 still to confirm.
 
@@ -955,21 +962,21 @@ still to confirm.
 | 9 Hold end after a support-team report is found false | Review pause: deadlines shifted by the open time; a viewing confirmed for a time inside the paused period is cancelled without fault, and the renter may ask again if the shifted mark has not passed | Accepted (Q-091) |
 | 10 Ending before the 5 signing days once the landlord signed and the renter refused | No early end: the home stays held until S, then E17 (b) | Accepted (Q-091) |
 | C11 An offered time passes with no answer | The offer lapses; the hold ends at H in E12 (c) | Accepted (Q-091) |
-| C12 When money moves for rows decided from check-in records (E5, E7, E13) | E5 and E7: recorded at tv + 30 minutes, not final until W (24 hours later): no payout, refund or strike, the home stays held for the renter, a counted late record or a disagreement can change the row; final at W, then the E5 payout goes and the E7 refund goes within 3 days of that moment (rule 4). E13: recorded at the hold end, landlord money 24 hours later. A disagreement raised in those 24 hours waits for the support decision (48 hours) or E20. Rows decided by request and answer records (E2, E3, E4, E6, E9 (a), E12, E14 (b), E17, E18) and by a support decision or a signature pay at once | Decided (Q-090, Q-101, Q-103; v015 rules 4 and 9) |
-| C13 Mismatch alert not decided within 24 hours | E20: refund, no strike; escalated to komy at 20 hours | Decided (Q-092, v015 E20) |
+| C12 When money moves for rows decided from check-in records (E5, E7, E13) | E5 and E7: recorded at tv + 30 minutes, not final until W (24 hours later): no payout, refund or strike, the home stays held for the renter, a counted late record or a disagreement can change the row; final at W, then the E5 payout goes and the E7 refund goes within 3 days of that moment (rule 4). E13: recorded at the hold end, landlord money 24 hours later. A disagreement raised in those 24 hours waits for the support decision (48 hours) or E20. Rows decided by request and answer records (E2, E3, E4, E6, E9 (a), E12, E14 (b), E17, E18) and by a support decision or a signature pay at once | Decided (Q-090, Q-101, Q-103; v017 rules 4 and 9) |
+| C13 Mismatch alert not decided within 24 hours | E20: refund, no strike; escalated to komy at 20 hours | Decided (Q-092, v017 E20) |
 | C14 Landlord changes the contract and the renter gives no answer | Silence until H or S counts as not accepting: E4, refund | Accepted (Q-091) |
 | C15 Lister wants to move a confirmed viewing | Not offered; absence is E7 or E5 | Accepted (Q-091) |
 | C16 When a mismatch alert can be raised | Only after the renter checked in for this hold, and during the signing days | Accepted (Q-091) |
-| C17 Payment unconfirmed, failed, reversed, or a service down (E16) | (a) unconfirmed in 10 minutes: shown failed, no hold, a late confirmation refunded automatically; (b) reversed during a hold: E16 (b), the hold ends, no payout, no strike. The support check (Q-098, design input of E16 (b)) opens a case at once, covers whether the provider confirms the reversal, whether the exact address had been released, and the renter account's earlier reversals, and is closed within 48 hours; it changes neither fee nor strikes. komy answered that the renter cannot reserve again until the check closes (Q-105 (b), SRC-037); that restricts who may reserve, which v015 does not provide for (BR-005 and BR-011: anyone with an account may reserve; E16 (b): the check changes neither fee nor strikes), so it is parked for a later release by komy's answer Q-106 (SRC-038), not designed or tested now; (c) our service or the payment provider down: deadlines inside the outage move later by the outage time (see Outages); a reversal after a final outcome is a reconciliation case for the support team and the provider | Decided (Q-093, Q-098); the 48-hour check target is a design answer; the Q-105 (b) reserve block is parked for a later release (Q-106, SRC-038), tracked for the lead to carry into the Gate 5 delivery map as a later-release item; meanwhile RISK-116 states the wider exposure |
+| C17 Payment unconfirmed, failed, reversed, or a service down (E16) | (a) unconfirmed in 10 minutes: shown failed, no hold, a late confirmation refunded automatically; (b) reversed during a hold: E16 (b), the hold ends, no payout, no strike. The support check (Q-098, design input of E16 (b)) opens a case at once, covers whether the provider confirms the reversal, whether the exact address had been released, and the renter account's earlier reversals, and is closed within 48 hours; it changes neither fee nor strikes. komy answered that the renter cannot reserve again until the check closes (Q-105 (b), SRC-037); that restricts who may reserve, which v017 does not provide for (BR-005 and BR-011: anyone with an account may reserve; E16 (b): the check changes neither fee nor strikes), so it is parked for a later release by komy's answer Q-106 (SRC-038), not designed or tested now; (c) our service or the payment provider down: deadlines inside the outage move later by the outage time (see Outages); a reversal after a final outcome is a reconciliation case for the support team and the provider | Decided (Q-093, Q-098); the 48-hour check target is a design answer; the Q-105 (b) reserve block is parked for a later release (Q-106, SRC-038), tracked for the lead to carry into the Gate 5 delivery map as a later-release item; meanwhile RISK-116 states the wider exposure |
 | C18 The tour is removed during a hold | E24: refund at the removal, no strike; listers cannot remove a tour while a hold runs. Fraud found later (design input "by when fraud must be found"): no deadline while the hold's records are kept (CON-005); the strike goes only to whoever listed (R-33), is added and dated on the day the fraud is found, and counts 12 months from then | Decided (Q-092, Q-097, Q-100; dating decided Q-104 (b), SRC-037) |
 | C19 The agent or caretaker who listed is removed during a hold | E15: refund at the removal | Decided (Q-092) |
 | C20 A counted late record shows both were present (Q-103) | E5 and E7 do not apply; the hold returns to Visited as a normal viewed hold. Design input of rule 4 (how long it carries on for the renter's verdict): it runs to the later of H and V, where V is 3 hours after the late record reaches the server (the same 3 hours as buffer B); at that end with no verdict, E13. The home is never held for two renters: it stayed held throughout W. The app tells a renter whose record waited for signal to record the verdict now. V adds at most 27 hours after the check-in window closes | Decided (Q-104 (a), SRC-037) |
 | C21 Viewing time inside our outage, lister absent | The renter's stored check-in without a code does not count, so the records give E5; because it falls in a recorded outage it opens a disagreement automatically; support decides within 48 hours or E20 refunds | No change to the rule (FR-029 needs the code); the automatic disagreement is a design control |
 | C22 Lone offline renter: no signal at the home, lister absent, no outage | The renter's check-in without a code does not count; the records give E5 (fee to the landlord), provisional until W. When the stored record reaches the server, the app offers the renter a one-tap disagreement with the stored location and time attached; the support team decides within 48 hours or E20 refunds. Raised before W ends, it holds the home while it is decided (rule 3 (i)); the app shows the time left to raise it. No automatic disagreement outside an outage, because raising one is the renter's choice (FR-029) | Follows from the approved requirement (DEC-009); residual RISK-119, acceptance owner risk-owner |
-| C23 How far after the hold a lister may offer a viewing (E14 (a); design input of rules 8 and 9) | The "time after the hold" choice on the lister's screen, and the server, accept only a time no later than T0 + 72 hours + A, the after-hold cap (see "Clock and values"); A = P minus 411.5 hours, where P is the provider's longest total holding period, extensions included, from RQ-006, so an after-hold hold still fits P with one presence disagreement decided at its limit, the 3 hours after it (C24), one rejected alert, one support-team report found false and one restore case decided at its limit (C25) (F-004; v015 rule 3); outages and repeated reviews are carried by the provider's extension on instruction (Q-110, CON-004). A lister who wants a later time can only confirm, offer inside the hold, or leave the request unanswered, which the existing rows (E6, E12, E14 (b)) settle; no new outcome | Decided in principle (Q-105 (a), SRC-037); the value of A waits on RQ-006 and komy's approval before real payments |
-| C24 A disagreement during Presence provisional is decided "both present" (rule 11; F-004) | E5 and E7 do not apply (as Q-103 for a late record); the hold returns to Visited and runs to the later of H and 3 hours after the decision (the same 3 hours as C20 and buffer B); at that end with no verdict, E13. A decision that E5 or E7 is true makes that row final at the later of the decision and W. The home is held for this renter throughout (rule 3 (i)). A hold that has already ended is never restarted: a "both present" decision made after the hold ended (for example in the 24-hour wait for E13 money) starts no new hold, and rule 11 with that wait settles its money | Decided (Q-113, SRC-039; v015 rule 3 (i) and (ii), the owner time limits row for C24, NFR-001); the v013 requirement gap the first rework named is closed by the Q-114 amendment |
-| C25 A hold whose facts cannot be proved after a restore (Needs support; F-008, F-021) | A hold running at the restore point or started in the lost window, with a confirmed write in the lost window by the request journal, is a restore case; an ended hold never is (test in "Restore and replay", F-023); proof counts per listed phone and re-entered staff decision (F-024). The app opens a disagreement for the hold automatically at reopening, before any deadline fires, with the restore record and any replayed actions as evidence; the support team decides within 48 hours, on elapsed time every day, which row's facts are true, or E20 refunds the renter with no strike at 48 hours; the home stays held and only the deadlines the accepted Review pause stops are paused meanwhile (hold end, 24-hour mark, 12-hour windows, second-offer window, signing deadline); W, the 24 hours for records made without signal, the support limits of other cases on the hold, the lister's 48 hours and the E5 and E13 money wait keep running, moved only by outages; a limit reached while facts are in doubt is not moved, and the row the decided facts give takes effect at the later of the limit and the decision ("Restore case pause", F-017); the restore time is an outage window (E16 (c)). No hold waits on a person without a limit | Decided (Q-113, SRC-039; v015 rule 3 (iii), rule 11, E20, NFR-009, VER-052); which deadlines pause is the design's answer to how this extension combines with the others (rule 3, design input), using the Review pause list komy accepted (corners 6 and 9, Q-091); for komy's confirmation with the other corners under Q-080 at design approval |
-| C26 A payout falls due while a landlord's payout number change is waiting (F-009) | The payout goes at the row's moment to the landlord's previous verified number, which is still the landlord's own account (rule 1). Only if that payout fails (for example the old number is closed) is it retried and then sent to the new number at the end of the 72-hour wait; this is the one case where a landlord payout can arrive up to 72 hours after the moment its row names | Decided (Q-113, SRC-039; v015 FR-021); the 72-hour wait itself is the design's security control, residual RISK-103 (risk-owner) |
+| C23 How far after the hold a lister may offer a viewing (E14 (a); design input of rules 8 and 9) | The "time after the hold" choice on the lister's screen, and the server, accept only a time no later than T0 + 72 hours + A, the after-hold cap (see "Clock and values"); A = P minus 411.5 hours, where P is the provider's longest total holding period, extensions included, from RQ-006, so an after-hold hold still fits P with one presence disagreement decided at its limit, the 3 hours after it (C24), one rejected alert, one support-team report found false and one restore case decided at its limit (C25) (F-004; v017 rule 3); outages and repeated reviews are carried by the provider's extension on instruction (Q-110, CON-004). A lister who wants a later time can only confirm, offer inside the hold, or leave the request unanswered, which the existing rows (E6, E12, E14 (b)) settle; no new outcome | Decided in principle (Q-105 (a), SRC-037); the value of A waits on RQ-006 and komy's approval before real payments |
+| C24 A disagreement during Presence provisional is decided "both present" (rule 11; F-004) | E5 and E7 do not apply (as Q-103 for a late record); the hold returns to Visited and runs to the later of H and 3 hours after the decision (the same 3 hours as C20 and buffer B); at that end with no verdict, E13. A decision that E5 or E7 is true makes that row final at the later of the decision and W. The home is held for this renter throughout (rule 3 (i)). A hold that has already ended is never restarted: a "both present" decision made after the hold ended (for example in the 24-hour wait for E13 money) starts no new hold, and rule 11 with that wait settles its money | Decided (Q-113, SRC-039; v017 rule 3 (i) and (ii), the owner time limits row for C24, NFR-001); the v013 requirement gap the first rework named is closed by the Q-114 amendment |
+| C25 A hold whose facts cannot be proved after a restore (Needs support; F-008, F-021) | A hold running at the restore point or started in the lost window, with a confirmed write in the lost window by the request journal, is a restore case; an ended hold never is (test in "Restore and replay", F-023); proof counts per listed phone and re-entered staff decision (F-024). The app opens a disagreement for the hold automatically at reopening, before any deadline fires, with the restore record and any replayed actions as evidence; the support team decides within 48 hours, on elapsed time every day, which row's facts are true, or E20 refunds the renter with no strike at 48 hours; the home stays held and only the deadlines the accepted Review pause stops are paused meanwhile (hold end, 24-hour mark, 12-hour windows, second-offer window, signing deadline); W, the 24 hours for records made without signal, the support limits of other cases on the hold, the lister's 48 hours and the E5 and E13 money wait keep running, moved only by outages; a limit reached while facts are in doubt is not moved, and the row the decided facts give takes effect at the later of the limit and the decision ("Restore case pause", F-017); the restore time is an outage window (E16 (c)). No hold waits on a person without a limit | Decided (Q-113, SRC-039; v017 rule 3 (iii), rule 11, E20, NFR-009, VER-052); which deadlines pause is the design's answer to how this extension combines with the others (rule 3, design input), using the Review pause list komy accepted (corners 6 and 9, Q-091); for komy's confirmation with the other corners under Q-080 at design approval |
+| C26 A payout falls due while a landlord's payout number change is waiting (F-009) | The payout goes at the row's moment to the landlord's previous verified number, which is still the landlord's own account (rule 1). Only if that payout fails (for example the old number is closed) is it retried and then sent to the new number at the end of the 72-hour wait; this is the one case where a landlord payout can arrive up to 72 hours after the moment its row names | Decided (Q-113, SRC-039; v017 FR-021); the 72-hour wait itself is the design's security control, residual RISK-103 (risk-owner) |
 
 ### Path catalogue (one automated test each)
 Every path runs with a controlled clock and the payment stand-in, on a home
@@ -1502,7 +1509,7 @@ komy's control, DEC-007); DEC-008 Option A (one region abroad, safeguards,
 consent, notice); NFR-011 to NFR-013 (99.5% a month, 9 of 10 tours start
 within 5 seconds on about 5 megabits per second 4G, resumable uploads);
 CON-008 (Android first); CON-001 (two repositories); DEC-009 (direction
-kept after the v013 amendment, still standing for v015); CON-004 with Q-110
+kept after the v013 amendment, still standing for v017); CON-004 with Q-110
 (a provider that extends its holding time on instruction); DEC-015 and
 DEC-016 (nothing real before the check-in trial and the provider's written
 reply, so the build starts on test copies); the
@@ -1607,13 +1614,13 @@ the verdict time C20 and fraud-strike dating (Q-104). The reserve block
 after a reversal (Q-105 (b)) is parked for a later release by komy's
 answer Q-106 (SRC-038), not designed or tested now (corner C17).
 
-## Coverage of requirements v015 (F-014)
-Every node of requirements v015 (sha256:e72e646e...7535) and where this
+## Coverage of requirements v017 (F-014)
+Every node of requirements v017 (sha256:cf8935b3...64c1) and where this
 design serves it, or the human decision or open question that defers it.
-Update after Q-146: the baseline is now v017 (sha256:cf8935b3...64c1),
-which changes only the measuring nodes (BR-010, FR-004, FR-008, FR-013,
-NFR-005, RISK-017, VER-007, VER-012, VER-039); their rows below are
-restated against v017, and every other row stands as written.
+v017 has the same BR, FR, NFR, CON and RISK ids as v015 and changes only
+the measuring nodes (BR-010, FR-004, FR-008, FR-013, NFR-005, RISK-017,
+VER-007, VER-012, VER-039); their rows below are restated for Q-146, and
+every other row is unchanged from the v015 table (F-034).
 "Hold flow" means "Hold state flow" above; 05 means 05-data-and-risk.
 
 | Node | Design element | Deferral or open item |
@@ -1698,7 +1705,7 @@ restated against v017, and every other row stands as written.
 
 ## Rework of design-001 to design-004
 Every finding of reviews/design-001.md, design-002.md, design-003.md and design-004.md, how this draft addresses it
-against requirements v015 and the decided records, and where. No finding
+against requirements v017 and the decided records, and where. No finding
 is disputed. Owner answers cited are in SRC-038, SRC-039 and SRC-040
 (Q-115, Q-116).
 
@@ -1706,27 +1713,27 @@ is disputed. Owner answers cited are in SRC-038, SRC-039 and SRC-040
 | --- | --- | --- |
 | F-001 (high) DEC preconditions for Gate 4 approval not met or re-routed | Re-routed by a human decision: komy chose conditional approval (Q-108), recorded as DEC-010 (risk-owner, supersedes DEC-004) and DEC-011 (product-owner, supersedes DEC-006); the spikes and RQ-006 now bind before any real person, home or fee, not before design approval. The design states each condition, its owner and its status, enforces it with a live-copy intake switch, and cites only DEC-010 and DEC-011. 03-options "Readiness for options review" is brought in line | "Decided direction"; Rollout "Conditions before anything real" and steps 3, 5, 6; Deployment; VER-107; RISK-123; 03-options |
 | F-002 (high) one shared secret lets either phone make the other's code | One code secret per party per viewing; each phone holds only its own; the server alone checks a received code; a self-made counterpart code is refused (first rework, kept) | "Offline check-in"; ADR-006; threat table; P61; VER-110 |
-| F-003 (high) report or alert during Presence provisional, effect on W undefined | komy's Q-109, now v015 rule 10, E5, E7 and E22: a report made during the no-show wait is checked after the no-show facts are settled; a final E5 or E7 ends the hold with its own fee and strikes whatever the report says; with both present the report goes on under rule 10. W never pauses; a re-read E7 stays provisional until W; alerts during W as before. The two-option paths are now single-answer paths | "Reviews during Presence provisional"; States; diagram; Precedence; P72, P73, P74, P75, P80, P81 |
-| F-004 (high) no continuation after "both present", wait left out of longest hold and cap A | komy's Q-113 and Q-114, now v015 rule 3 (i) and (ii): the home is held while support decides, and a hold still running ends 3 hours after a "both present" decision, never earlier than its normal end, never restarting an ended hold. Longest hold redone with every v015 extension, including C25 (rule 3 (iii)): 432.5 hours (about 18 days) with one of each; A = P minus 411.5 hours | "Clock and values"; "Longest hold"; C24; P70, P71, P76, P82, P83; RQ-006 (05) |
-| F-005 (high) no outcome for a hold outlasting the provider's holding period | komy's Q-110, now CON-004 and VER-048: only a provider that extends the holding time on instruction may be chosen, so a running hold keeps its money and its row. The server sends the extension 72 hours before each holding deadline, confirms it and alerts on failure. Stated plainly: if every provider sets a total limit on extensions, v015 holds no row for a hold past that total; that case goes to komy as sponsor under DEC-003 before a provider is chosen | "Longest hold"; ADR-003; P78; RQ-006 (1) and (9); RISK-102 |
-| F-006 (medium) "working days only" support clock would change owner limits | komy's Q-111, now v015 owner time limits and rule 11: support limits count every day, weekends and nights included; no working-days setting exists; the lister's 48 hours are elapsed time | Runtime flow 6; "Support clock"; ADR-007; P62; Q-094 narrowed |
+| F-003 (high) report or alert during Presence provisional, effect on W undefined | komy's Q-109, now v017 rule 10, E5, E7 and E22: a report made during the no-show wait is checked after the no-show facts are settled; a final E5 or E7 ends the hold with its own fee and strikes whatever the report says; with both present the report goes on under rule 10. W never pauses; a re-read E7 stays provisional until W; alerts during W as before. The two-option paths are now single-answer paths | "Reviews during Presence provisional"; States; diagram; Precedence; P72, P73, P74, P75, P80, P81 |
+| F-004 (high) no continuation after "both present", wait left out of longest hold and cap A | komy's Q-113 and Q-114, now v017 rule 3 (i) and (ii): the home is held while support decides, and a hold still running ends 3 hours after a "both present" decision, never earlier than its normal end, never restarting an ended hold. Longest hold redone with every v017 extension, including C25 (rule 3 (iii)): 432.5 hours (about 18 days) with one of each; A = P minus 411.5 hours | "Clock and values"; "Longest hold"; C24; P70, P71, P76, P82, P83; RQ-006 (05) |
+| F-005 (high) no outcome for a hold outlasting the provider's holding period | komy's Q-110, now CON-004 and VER-048: only a provider that extends the holding time on instruction may be chosen, so a running hold keeps its money and its row. The server sends the extension 72 hours before each holding deadline, confirms it and alerts on failure. Stated plainly: if every provider sets a total limit on extensions, v017 holds no row for a hold past that total; that case goes to komy as sponsor under DEC-003 before a provider is chosen | "Longest hold"; ADR-003; P78; RQ-006 (1) and (9); RISK-102 |
+| F-006 (medium) "working days only" support clock would change owner limits | komy's Q-111, now v017 owner time limits and rule 11: support limits count every day, weekends and nights included; no working-days setting exists; the lister's 48 hours are elapsed time | Runtime flow 6; "Support clock"; ADR-007; P62; Q-094 narrowed |
 | F-007 (medium) monitor-unreadable fallback can break NFR-001 | The service's own health records take over after 3 minutes, so a hold still ends within 5 minutes (first rework, kept) | "Outages"; P55; VER-101; RISK-114 |
-| F-008 (medium) Needs support has no limit; lost online check-ins can flip rows | Signed receipts replayed after a restore (first rework, kept); komy's Q-113 (C25), now v015 rule 3 (iii), rule 11 and E20: the app opens a disagreement, the home is held, support decides in 48 hours or E20 refunds with no strike; the hold's deadlines pause meanwhile (narrowed to the Review pause list in the design-002 rework, F-017 below) | "Restore and replay"; "Restore case pause"; Needs support; C25; P77; VER-106 |
-| F-009 (medium) 72-hour payout-number wait can move payout moments; approver duty | komy's Q-113 (C26), now v015 FR-021: a payout due during the wait goes on time to the previous verified number; only a failed one goes to the new number at the end of the wait. No staff check, so FR-024's approver role is unchanged | "Payout number change"; C26; P79; VER-103; RISK-103 |
+| F-008 (medium) Needs support has no limit; lost online check-ins can flip rows | Signed receipts replayed after a restore (first rework, kept); komy's Q-113 (C25), now v017 rule 3 (iii), rule 11 and E20: the app opens a disagreement, the home is held, support decides in 48 hours or E20 refunds with no strike; the hold's deadlines pause meanwhile (narrowed to the Review pause list in the design-002 rework, F-017 below) | "Restore and replay"; "Restore case pause"; Needs support; C25; P77; VER-106 |
+| F-009 (medium) 72-hour payout-number wait can move payout moments; approver duty | komy's Q-113 (C26), now v017 FR-021: a payout due during the wait goes on time to the previous verified number; only a failed one goes to the new number at the end of the wait. No staff check, so FR-024's approver role is unchanged | "Payout number change"; C26; P79; VER-103; RISK-103 |
 | F-010 (medium) Q-105 (b) set aside without a receipt | Q-106 ("Later release") is recorded as SRC-038 and cited; RISK-116 states the widened exposure the risk-owner is asked about; the lead carries the parked rule into the Gate 5 delivery map | C17; abuse cases (05); RISK-116 |
-| F-011 (medium) retention gaps for several personal-data kinds | komy's Q-112, now v015 FR-025 (a) to (h): each kind mapped and kept as approved; (h), a year abroad after consent is withdrawn, is for the lawyer to confirm before any real data | 05 "Retention, residency and deletion"; Rollout step 5; VER-041; VER-107 |
+| F-011 (medium) retention gaps for several personal-data kinds | komy's Q-112, now v017 FR-025 (a) to (h): each kind mapped and kept as approved; (h), a year abroad after consent is withdrawn, is for the lawyer to confirm before any real data | 05 "Retention, residency and deletion"; Rollout step 5; VER-041; VER-107 |
 | F-012 (medium) cloud-administrator access to the vault outside NFR-003 | Vault permission model, deny rule, audit logs in a locked bucket, alerts, break-glass account (first rework, kept); remaining exposure named | "Vault permissions"; ADR-005; VER-112; RISK-121 |
 | F-013 (medium) pilot uses real landlords but promised no real personal data | The pilot handles real personal data in the live copy with no real money, and only after the DEC-015 and DEC-016 conditions (including the provider's written reply, Q-115), the lawyer's hosting check and FR-025 (h); VER-033 is met with real registrations | Rollout step 5; VER-107 |
-| F-014 (medium) no coverage map | Coverage table for every v015 BR, FR, NFR, CON and RISK node, with deferrals tied to a decision or question id | "Coverage of requirements v015" |
+| F-014 (medium) no coverage map | Coverage table for every v017 BR, FR, NFR, CON and RISK node, with deferrals tied to a decision or question id | "Coverage of requirements v017" |
 | F-015 (medium) nobody named for operations | Automatic recovery steps listed; manual steps need a named operator before real money (VER-106, VER-107); residual RISK-122 until then | "Operational ownership"; RISK-122 |
 | F-016 (low) implementation details in prose without an ADR | Each detail marked contractual (with its ADR) or as an example within a delegated limit (first rework, kept; the provider extension lead time added) | "Containers and boundaries"; "Failure, retry, idempotency and consistency"; "Delegated to implementation" |
-| F-017 (medium) the restore case pause stops owner time limits that v015 lets only an outage move | Narrowed within v015 rule 3 (iii) and CON-007, with no new rule: while the restore case is open the home stays held and only the deadlines of the accepted Review pause stop (hold end, 24-hour mark, 12-hour windows, second-offer window, signing deadline), shifted by the open time if the hold runs on. Stated for each owner limit: W and the 24 hours for a record made without signal, the support limits of other cases on the hold (alert 24 hours, report 3 days, other disagreement 48 hours), the lister's 48 hours, the E5 and E13 24-hour money wait and the check-in window keep running, moved only by outages, the restore's own window included. A record arriving after its limit never counts; a limit reached while facts are in doubt is not moved, and the row the decided facts give takes effect at the later of the limit and the decision (the rule 3 (i) pattern). The pause list is the design's answer to how extension (iii) combines (rule 3, design input), for komy's confirmation with the other corners under Q-080 | "Restore case pause"; "Owner limits the restore case never moves"; Needs support; "Longest hold" (unchanged, 432.5 h); C25; P77; VER-106 and "Backup, restore and recovery" (05); ADR-002 (5) |
+| F-017 (medium) the restore case pause stops owner time limits that v017 lets only an outage move | Narrowed within v017 rule 3 (iii) and CON-007, with no new rule: while the restore case is open the home stays held and only the deadlines of the accepted Review pause stop (hold end, 24-hour mark, 12-hour windows, second-offer window, signing deadline), shifted by the open time if the hold runs on. Stated for each owner limit: W and the 24 hours for a record made without signal, the support limits of other cases on the hold (alert 24 hours, report 3 days, other disagreement 48 hours), the lister's 48 hours, the E5 and E13 24-hour money wait and the check-in window keep running, moved only by outages, the restore's own window included. A record arriving after its limit never counts; a limit reached while facts are in doubt is not moved, and the row the decided facts give takes effect at the later of the limit and the decision (the rule 3 (i) pattern). The pause list is the design's answer to how extension (iii) combines (rule 3, design input), for komy's confirmation with the other corners under Q-080 | "Restore case pause"; "Owner limits the restore case never moves"; Needs support; "Longest hold" (unchanged, 432.5 h); C25; P77; VER-106 and "Backup, restore and recovery" (05); ADR-002 (5) |
 | F-018 (low) Q-115 and Q-116 cited to the MANIFEST Questions register | Cited to evidence/SRC-040.md (Q-115, Q-116, receipt user-turn:2026-12-24/Approve all (condition decisions and readings)), together with the DEC-010 and DEC-011 clauses that carry them: DEC-010 points 2 and 3, DEC-011 point 2 and DEC-011's Option A cons | header; "Decided direction" rows 7 and 8; Rollout table and steps 3 to 5; "Delegated to implementation"; coverage BR-010; 05 header and "Proposed questions"; ADR-004; ADR-006 |
 | F-019 (low) append-only fact log against FR-025 (a)'s 90-day location replacement; registration record unmapped; ADR location note | The precise check-in location is not in the fact log: it lives in a separate check-in location record that the log entry references by id, and the nightly deletion job replaces it with the distance from the home and its accuracy after 90 days (FR-025 (a)), leaving the log untouched. The registration record is mapped: its decision as a staff decision (CON-005, FR-025 (f)), its personal link with the lister account (FR-025 (e)); a person refused or withdrawn before any listing went live has no FR-025 start date, raised as PQ-117 (data-owner) rather than assumed. The ADR note now names `adr/` next to the design files, `artifacts/adr/` when frozen | 05 "Data concepts and ownership", "Retention, residency and deletion", mapping table and "Proposed questions" (PQ-117); ADR-002 (1); header note |
 | F-020 (low) the replay request may not reach phones the restored database does not know | Replay now starts from the phone: every restore raises a restore number returned with every response and in a public status answer; an app that sees a changed number, or an unknown session, resends every unacknowledged receipt through a replay connection needing no session, before signing in again. Sign-up, phone confirmation, sign-in and payment start also return receipts. Push and text messages are only a nudge. A phone silent past its 72 hours leaves its hold in Needs support, bounded by C25 | "Restore and replay"; P77; VER-106 and "Backup, restore and recovery" (05); ADR-002 (9) |
 | F-021 (medium) with phone-started replay, nothing defines when a hold is unprovable or what a late valid receipt does | A restore case is defined by a test applied once at reopening, before any deadline fires: every hold running at the restore point, started in the lost window, or ended with landlord money still waiting or unsent. Each gets the C25 disagreement at once, so rule 3 (iii) holds its home; no extension is added. Facts count as proved when every party has contacted under the new restore number; support decides within 48 hours, guided to decide only after every party has replayed or given an account, otherwise E20. While the case is open, limits that run on take effect only at the later of the limit and the decision, so no row a lost action could change fires on restored facts. A valid receipt after a decided case is evidence only (rule 4), or grounds for a rule 9 disagreement during an E5 or E13 money wait. No new money or strike rule. Remaining exposure named as RISK-124 (risk-owner) | "Restore and replay"; Needs support; C25; P77 (E17 and E13 examples); VER-106, "Backup, restore and recovery" and RISK-124 (05); ADR-002 (9) and Consequences |
 | F-022 (low) PQ-117 gates real data in its text only | Q-117's answer, and the amendment or confirmed reading it leads to, confirmed with the lawyer, is now a step 5 precondition and part of VER-107 | Rollout step 5; "What still needs you" (5); VER-107 and "Proposed questions" (05) |
-| F-023 (medium) restore-case test (c) puts ended holds under C25, where E20 could refund a settled fee | Part (c) is removed: a hold whose outcome was recorded before the restore point is never a restore case and never reopened (rule 4). A payout or refund only waiting to be confirmed sent is resent under its idempotency key and reconciled, never refunded. A new request journal outside the database (ids and action kinds only, 7 days, same region) shows which holds had a confirmed write in the lost window; only running holds with such a write become restore cases. A disagreement the journal shows raised during an E5 or E13 money wait is restored from its journal line and holds the money exactly as v015 rule 9 does. No new money rule, no later payout moment, so no question for komy | "Restore and replay" (request journal; restore-case test); Needs support; C25; P77 (E5 and E1 cases); VER-106, data concepts, retention and RISK-124 (05); ADR-002 (9) |
+| F-023 (medium) restore-case test (c) puts ended holds under C25, where E20 could refund a settled fee | Part (c) is removed: a hold whose outcome was recorded before the restore point is never a restore case and never reopened (rule 4). A payout or refund only waiting to be confirmed sent is resent under its idempotency key and reconciled, never refunded. A new request journal outside the database (ids and action kinds only, 7 days, same region) shows which holds had a confirmed write in the lost window; only running holds with such a write become restore cases. A disagreement the journal shows raised during an E5 or E13 money wait is restored from its journal line and holds the money exactly as v017 rule 9 does. No new money rule, no later payout moment, so no question for komy | "Restore and replay" (request journal; restore-case test); Needs support; C25; P77 (E5 and E1 cases); VER-106, data concepts, retention and RISK-124 (05); ADR-002 (9) |
 | F-024 (low) "every party has contacted" does not prove every lost action came back | Proof now counts per app installation: every installation the journal lists for the hold in the lost window must replay, so a second or reinstalled phone does not prove the case. Staff decisions in the lost window are re-decided by support from the records and the journal line, entered as a logged re-entry dated at the original time, and the case stays unproved until then | "Restore and replay" ("When a restore case is proved", "Lost staff decisions"); "Owner limits the restore case never moves"; P77; VER-106 (second-phone case) |
 | F-025 (low) whether another case's E20 waits for replay was stated two ways | One rule: on a hold that is not a restore case, or a restore case already proved, another case's E20 fires at its limit; on an unproved restore case it takes effect at the later of its limit and proof or decision, with recovered facts applied first (a re-entered alert rejection gives E11). P77 states the proof status of every sub-case | "Limits during an unproved restore case"; "Owner limits the restore case never moves"; P77 |
 

@@ -10,12 +10,12 @@
 Initiative: I-003
 Title: Rental home app with checked video tours (Kenya first, Qatar later)
 Created: 2026-12-18T08:27:53Z
-Status: design-approval
-Current-owner: human:komy (architect)
+Status: design-rework
+Current-owner: system-designer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: reviews/design-006.md PASS on v008 (sha256:55dd75519d477cd667145796c413f66eaf5b72f8e64350c4c09e1afc956d2575), low findings F-030 to F-034 → next: human:komy (architect)
+Latest-handoff: komy (architect) sends design v008 back to fix design-006 findings F-030 to F-034 before approval — komy: "Send back to fix (Recommended)" [user-turn:2026-12-28/Send back to fix (Recommended)] → next: system-designer
 
 ## Profile
 Profile: sensitive
@@ -428,3 +428,4 @@ Coverage: requirements v017 sha256:cf8935b3bf6b96300a27f0318e071dcc9250df93bef36
 | 2026-12-28T17:56:11Z | options-review | designing | system-designer | Gate 3 decisions decided: DEC-014, DEC-015, DEC-016 (Option A each), DEC-001, DEC-010, DEC-011, DEC-012, DEC-013 superseded |
 | 2026-12-28T18:03:10Z | designing | design-review | architecture-reviewer | design v008 frozen, update after Q-146, RISK-017 referenced not redefined |
 | 2026-12-28T18:08:30Z | design-review | design-approval | human:komy (architect) | reviews/design-006.md PASS on v008 (sha256:55dd75519d477cd667145796c413f66eaf5b72f8e64350c4c09e1afc956d2575), low findings F-030 to F-034 |
+| 2026-12-28T18:09:59Z | design-approval | design-rework | system-designer | komy (architect) sends design v008 back to fix design-006 findings F-030 to F-034 before approval — komy: "Send back to fix (Recommended)" [user-turn:2026-12-28/Send back to fix (Recommended)] |

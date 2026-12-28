@@ -1,0 +1,923 @@
+diff --git a/apps/planner/backoffice.py b/apps/planner/backoffice.py
+index c976243..8a881c7 100644
+--- a/apps/planner/backoffice.py
++++ b/apps/planner/backoffice.py
+@@ -5,7 +5,8 @@ It reads only counters in the platform database: `OutcomeCount` (asked for,
+ withheld, not made, turned away because four were already running; one row a
+ day), `InvalidInputCount` (refused as not fitting; one row a day) and
+ `TableErrorCount` (a table gap, or cases out of order at run time; one row a
+-day). The days are East Africa Time days, as the counters keep them, so a
++day). Submits turned away by the day's overall limit (`DailyLimitCount`,
++TASK-056) are shown as text lines. The days are East Africa Time days, as the counters keep them, so a
+ month is the calendar month in East Africa Time. The page shows no plan, id,
+ token, answer, text, link or list of plans, and no plan-time histogram. The
+ counts of the retired limits list check are no longer shown (their models go
+@@ -16,7 +17,7 @@ authenticator step) and stays available when the planner switch is off
+ from decimal import ROUND_DOWN, Decimal
+ 
+ from apps.core import clock
+-from apps.planner import claude_money, picture_money, picture_status, pictures, wording
++from apps.planner import claude_money, limits, picture_money, picture_status, pictures, wording
+ from apps.planner.models import ClaudeDay, ClaudeEvent, InvalidInputCount, OutcomeCount, Step2Count, TableErrorCount
+ from apps.web import backoffice as bo
+ from apps.web.decorators import komy_required
+@@ -51,6 +52,24 @@ def monthly(days):
+     return months
+ 
+ 
++def _daily_limit_lines():
++    """Submits turned away by the overall limit of new plans a day, per month
++    and per day in East Africa Time (TASK-056, FR-018). Text only, so the two
++    tables keep their columns: counts, no plan, answer or address."""
++    days = limits.daily_limit_turn_aways()
++    if not days:
++        return ["No new plan has been turned away by the daily limit across Kenya."]
++    months = {}
++    for day, number in days.items():
++        month = day.strftime("%Y-%m")
++        months[month] = months.get(month, 0) + number
++    lines = ["Turned away by the daily limit across Kenya (East Africa Time).", "Each month:"]
++    lines += [f"  {month}: {months[month]}" for month in sorted(months, reverse=True)]
++    lines.append("Each day:")
++    lines += [f"  {day.isoformat()}: {days[day]}" for day in sorted(days, reverse=True)]
++    return ["\n".join(lines)]
++
++
+ def _rate_lines():
+     """The exchange rate now and its history, as plain lines (TASK-036)."""
+     rows = claude_money.history()
+@@ -195,7 +214,7 @@ def counts(request):
+     months = monthly(days)
+     month_rows = [[month] + [months[month][f] for f in FIELDS] for month in sorted(months, reverse=True)]
+     day_rows = [[day.isoformat()] + [days[day][f] for f in FIELDS] for day in sorted(days, reverse=True)]
+-    return bo.page(request, wording.text("komy_title", "en"), text=_rate_lines() + _money_lines() + _pot_lines() + _picture_lines(), tables=[
++    return bo.page(request, wording.text("komy_title", "en"), text=_rate_lines() + _money_lines() + _pot_lines() + _picture_lines() + _daily_limit_lines(), tables=[
+         bo.table("Each month (East Africa Time)", ["Month"] + HEADERS, month_rows),
+         bo.table("Each day (East Africa Time)", ["Day"] + HEADERS, day_rows),
+     ], forms=[
+diff --git a/apps/planner/claude_money.py b/apps/planner/claude_money.py
+index df0fccd..d1826ba 100644
+--- a/apps/planner/claude_money.py
++++ b/apps/planner/claude_money.py
+@@ -39,6 +39,10 @@ TASK-040 adds the restore (design "Rollback" steps (2) and (3), Claude pot
+ only): `reconcile` rebuilds the set-asides from what each plan row holds, and
+ `record_restore_correction` enters komy's "restore correction" cost.
+ 
++TASK-056 adds the day's overall limit of new plans (ADR-013): the locked step
++for a new step 1 checks it before both pots and raises the day's count only
++when it lets the start through.
++
+ TASK-049 adds the picture pot (`picture_money`), which shares this module's
+ month lock: its set-aside is written, kept and released in the same
+ transactions as the Claude one, under the same reference.
+@@ -53,7 +57,7 @@ from django.db import transaction
+ from django.db.models import F, Q, Sum
+ 
+ from apps.core import alerts, audit, clock
+-from apps.planner import client, picture_money, picture_status
++from apps.planner import client, limits, picture_money, picture_status
+ from apps.planner.models import (
+     ClaudeCost, ClaudeDay, ClaudeDrawLink, ClaudeEntry, ClaudeEvent, ClaudeMonth, ClaudeRate,
+     ClaudeSettings,
+@@ -69,6 +73,7 @@ NO_RATE = "no_rate"      # komy has not set a rate: the busy message
+ SETTINGS_CHANGED = "settings_changed"  # the running money settings differ from the recorded ones
+ LATE = "late"            # a Confirm with no room for step 2 (the late-confirmer message)
+ PICTURES_FULL = "pictures_full"  # inside `admit` only: given out as PAUSED
++DAY_FULL = "day_full"    # a new step 1 past the day's overall limit: the daily-limit message
+ 
+ # The money settings (made-up design figures on test copies; the cap is
+ # BR-006's). A copy may override them in its settings for tests.
+@@ -332,9 +337,10 @@ def admit():
+ def _admit(gate):
+     """The locked step for a new step 1 (ADR-007 (1)): in one transaction on
+     the current month row, (0) release every open set-aside whose release
+-    time has passed, (1) check the money-settings fingerprint, (4) check
++    time has passed, (1) check the money-settings fingerprint and that the
++    day's count of new starts is below the overall limit (TASK-056), (4) check
+     that recorded cost plus open amounts plus the new hold and set-aside fit
+-    the cap, then write the two entries. When the picture gate is open the
++    the cap, then write the two entries and raise the day's count. When the picture gate is open the
+     picture pot is checked too and its set-aside written with them (TASK-049).
+     Returns (verdict, Admission); the Admission is None unless the verdict is
+     OK."""
+@@ -353,6 +359,9 @@ def _admit(gate):
+         verdict = _decide(month.recorded_kes, _open_usd(now, include_due=True), rate, settings_ok)
+         # (`include_due` only matters before `_release_due`: it has just closed
+         # every set-aside due at `now`, and a closed entry is never counted.)
++        day = now.astimezone(clock.EAT).date()
++        if verdict in (OK, PAUSED) and limits.day_full(day):
++            return DAY_FULL, None
+         if verdict != OK:
+             return verdict, None
+         pictures = picture_money.gate_open(gate)
+@@ -365,6 +374,7 @@ def _admit(gate):
+             release_at=now + RELEASE_AFTER)
+         if pictures:
+             picture_money.set_aside(aside.ref, now, release_at=aside.release_at)
++        limits.count_start(day)
+     return OK, Admission(hold.ref, aside.ref, now, picture_gate=gate)
+ 
+ 
+diff --git a/apps/planner/limits.py b/apps/planner/limits.py
+index 3a98b0e..9e2fe7c 100644
+--- a/apps/planner/limits.py
++++ b/apps/planner/limits.py
+@@ -1,5 +1,6 @@
+ """At most four calls at once across the whole site, the outcome counts and
+-the plan-time histogram (ADR-006, TASK-007).
++the plan-time histogram (ADR-006, TASK-007), and the day's overall limit of new
++plans (ADR-013, TASK-056).
+ 
+ The limit is held in the platform database as PostgreSQL session-level
+ advisory locks: four numbered slots, each taken with a non-waiting try
+@@ -13,14 +14,24 @@ The counts (requested, withheld, not made, turned away by concurrency) are
+ one row a day and the plan-time histogram is one row per whole second,
+ both in the platform database and holding nothing about any farmer or
+ plan.
++
++The day's overall limit (TASK-056) has its own row a day, `DailyLimitCount`:
++`starts` is the number of new step 1 starts the locked money step has let
++through to Claude on one East Africa Time day. Only that step raises it
++(`claude_money.admit`, under its month-row lock), so it never passes the
++limit across processes; the submit also reads it early, without a lock, to
++turn a submit away, and counts that submit in `turned_away`. The "requested"
++outcome count is apart: it counts Confirm attempts too.
+ """
+ from django.db import connections
+ from django.db.models import F
+ 
+ from apps.core import clock
+-from apps.planner.models import OutcomeCount, PlanTimeBucket
++from apps.planner.models import DailyLimitCount, OutcomeCount, PlanTimeBucket
+ 
+ MAX_CALLS = 4
++# New step 1 starts that may reach Claude in one East Africa Time day (FR-018).
++DAILY_STARTS = 60
+ # The first number of every slot's two-number advisory lock key.
+ LOCK_SPACE = 1886217582
+ 
+@@ -69,6 +80,35 @@ def count(kind):
+     OutcomeCount.objects.filter(day=day).update(**{kind: F(kind) + 1})
+ 
+ 
++def day_full(day=None):
++    """Whether the day's (today's) overall limit of new starts is reached."""
++    return DailyLimitCount.objects.filter(
++        day=day or clock.today_eat(), starts__gte=DAILY_STARTS).exists()
++
++
++def _raise_daily_limit(day, field):
++    DailyLimitCount.objects.get_or_create(day=day)
++    DailyLimitCount.objects.filter(day=day).update(**{field: F(field) + 1})
++
++
++def count_start(day):
++    """Add one new start to the day's overall count. Only the locked money
++    step calls this, in its own transaction."""
++    _raise_daily_limit(day, "starts")
++
++
++def count_daily_limit():
++    """Add one to today's count of submits turned away by the day's overall
++    limit."""
++    _raise_daily_limit(clock.today_eat(), "turned_away")
++
++
++def daily_limit_turn_aways():
++    """{day: submits turned away by the day's overall limit}, for the days
++    that had any."""
++    return dict(DailyLimitCount.objects.filter(turned_away__gt=0).values_list("day", "turned_away"))
++
++
+ def record_time(seconds):
+     """Add one plan to the plan-time histogram: one bucket per whole
+     second, no plan id."""
+diff --git a/apps/planner/migrations/0020_daily_limit_count.py b/apps/planner/migrations/0020_daily_limit_count.py
+new file mode 100644
+index 0000000..3bfd136
+--- /dev/null
++++ b/apps/planner/migrations/0020_daily_limit_count.py
+@@ -0,0 +1,21 @@
++# Generated by Django 5.2.19 on 2026-12-28 01:34
++
++from django.db import migrations, models
++
++
++class Migration(migrations.Migration):
++
++    dependencies = [
++        ("planner", "0019_pictures"),
++    ]
++
++    operations = [
++        migrations.CreateModel(
++            name="DailyLimitCount",
++            fields=[
++                ("day", models.DateField(primary_key=True, serialize=False)),
++                ("starts", models.PositiveIntegerField(default=0)),
++                ("turned_away", models.PositiveIntegerField(default=0)),
++            ],
++        ),
++    ]
+diff --git a/apps/planner/models.py b/apps/planner/models.py
+index 5439dce..5e497d4 100644
+--- a/apps/planner/models.py
++++ b/apps/planner/models.py
+@@ -171,6 +171,18 @@ class OutcomeCount(models.Model):
+     turned_away = models.PositiveIntegerField(default=0)
+ 
+ 
++class DailyLimitCount(models.Model):
++    """The day's overall limit of new plans (TASK-056, FR-018, ADR-013), one
++    row per East Africa Time day: how many new step 1 starts the locked money
++    step let through to Claude (`starts`, never a Confirm) and how many new
++    submits were turned away because the limit was reached. Platform database;
++    a day and two numbers, nothing about any farmer, plan or address."""
++
++    day = models.DateField(primary_key=True)
++    starts = models.PositiveIntegerField(default=0)
++    turned_away = models.PositiveIntegerField(default=0)
++
++
+ class Step2Count(models.Model):
+     """How many plans a day first became step 2 (TASK-027, FR-010): raised
+     once for each plan when its Confirm attempt ends in step 2, never again
+diff --git a/apps/planner/routers.py b/apps/planner/routers.py
+index fba0d7a..6875e9e 100644
+--- a/apps/planner/routers.py
++++ b/apps/planner/routers.py
+@@ -29,7 +29,9 @@ class PlannerRouter:
+         # TASK-049: the picture pot (month, set-asides, budget passes, days, settings).
+         "picturemonth", "pictureentry", "picturepass", "pictureday", "picturesettings",
+         # TASK-051: picture holds, call leases, the loop's heartbeat and the counts.
+-        "picturehold", "picturelease", "pictureloop", "picturecount"})
++        "picturehold", "picturelease", "pictureloop", "picturecount",
++        # TASK-056: the day's overall count of new starts and the submits it turned away.
++        "dailylimitcount"})
+ 
+     def _db(self, model):
+         if model._meta.app_label != "planner":
+diff --git a/apps/planner/views.py b/apps/planner/views.py
+index 67839f0..b34abe0 100644
+--- a/apps/planner/views.py
++++ b/apps/planner/views.py
+@@ -273,6 +273,11 @@ def submit(request, lang):
+         )
+     inputs = step1.allowed_inputs(values, answers)
+     plan = _make_plan(token, inputs, lang, outputs, started)
++    if plan is DAY_FULL:
++        return _message_page(
++            request, lang, wording.text("page_title", lang),
++            wording.text("message_day_limit", lang), link_to_form=True,
++        )
+     if plan is PAUSED:
+         return _message_page(
+             request, lang, wording.text("page_title", lang),
+@@ -291,6 +296,9 @@ def submit(request, lang):
+ # What _make_plan returns when the Claude month has no room for a new start:
+ # the submit shows the shared pause message (a plan, or None for busy, otherwise).
+ PAUSED = object()
++# The same, when the day's overall limit of new plans is reached: the submit
++# shows the daily-limit message.
++DAY_FULL = object()
+ 
+ 
+ def _make_plan(token, values, lang, outputs, started):
+@@ -300,14 +308,26 @@ def _make_plan(token, values, lang, outputs, started):
+     and only a checked text becomes a plan. Every other end leaves no row
+     and counts once as withheld (failed check) or not made (no answer,
+     error, refusal). Returns the plan to show, PAUSED for the shared pause
+-    message, or None for the busy message. The slot is freed on every exit
++    message, DAY_FULL for the daily-limit message, or None for the busy
++    message. The slot is freed on every exit
+     (ADR-006).
+ 
+     TASK-036 (FR-008, ADR-007): before the AI is asked, the locked step
+     holds the most this step 1 can cost and sets aside the most its step 2
+     can cost; a start that does not fit makes no request and leaves no row
+     and no entry. The request is settled on every exit, and a start that
+-    shows nothing gives back its set-aside at once."""
++    shows nothing gives back its set-aside at once.
++
++    TASK-056 (FR-018, ADR-013): at most 60 new starts a day reach the AI. The
++    day's count is read here first, before the pots and the four-call limit,
++    and checked again and raised inside the locked step."""
++    if limits.day_full():
++        # A repeat of a token whose plan exists makes no request of its own.
++        existing = plans.find(token)
++        if existing is not None:
++            return existing
++        limits.count_daily_limit()
++        return DAY_FULL
+     verdict = claude_money.fast_verdict()
+     if verdict != claude_money.OK:
+         # A repeat of a token whose plan exists makes no request of its own.
+@@ -339,6 +359,9 @@ def _make_plan(token, values, lang, outputs, started):
+             return plan
+         claimed = plan
+         verdict, admission = claude_money.admit()
++        if verdict == claude_money.DAY_FULL:
++            limits.count_daily_limit()
++            return DAY_FULL
+         if verdict != claude_money.OK:
+             return PAUSED if verdict == claude_money.PAUSED else None
+         # TASK-048 (ADR-021 (4)): the picture gate is asked at every new step 1
+diff --git a/apps/planner/wording.json b/apps/planner/wording.json
+index 813c206..5f0cf8f 100644
+--- a/apps/planner/wording.json
++++ b/apps/planner/wording.json
+@@ -216,6 +216,10 @@
+       "en": "New plans are paused for now, so the planner cannot make yours just yet. Please try again later.",
+       "sw": "Mipango mipya imesimamishwa kwa sasa, kwa hiyo mpangaji hawezi kutengeneza wako sasa hivi. Tafadhali jaribu tena baadaye."
+     },
++    "message_day_limit": {
++      "en": "No new plan can start today, because the planner has reached its limit of new plans for the day. Please try again tomorrow.",
++      "sw": "Hakuna mpango mpya unaoweza kuanzishwa leo, kwa sababu mpangaji amefikia kikomo cha mipango mipya kwa siku. Tafadhali jaribu tena kesho."
++    },
+     "message_late": {
+       "en": "Your full plan cannot be made just now. Please press Confirm again in a few days; if it still cannot be made, press it again early next month.",
+       "sw": "Mpango wako kamili hauwezi kutengenezwa kwa sasa. Tafadhali bonyeza Thibitisha tena baada ya siku chache; kama bado hauwezi kutengenezwa, ubonyeze tena mapema mwezi ujao."
+diff --git a/docs/evidence/TASK-056-evidence.md b/docs/evidence/TASK-056-evidence.md
+new file mode 100644
+index 0000000..ac8ad5c
+--- /dev/null
++++ b/docs/evidence/TASK-056-evidence.md
+@@ -0,0 +1,99 @@
++# TASK-056 evidence: the daily limit of 60 new plans
++
++Base-sha 973f7843eff082a80e30431ab41e93c6dcf072bf. Run on 2026-12-28 on the implementer's cloud machine:
++made-up data only, the AI stand-in, no key, nothing on the hosted copy. These are the implementer's own
++runs; the tester's are recorded in the task record.
++
++## main's green run at Base-sha
++
++CI run 51760626831, attempt 1 (job 160014755416): success, 6621 passed, 7 skipped.
++
++## What holds the count
++
++A new platform-database table, `DailyLimitCount`, one row per Kenya day: `starts` (new step 1 starts the
++locked money step let through to Claude) and `turned_away` (submits refused by the limit). The migration
++`0020_daily_limit_count` only creates that table, in the platform database (`apps/planner/routers.py` names it
++among the platform models). `starts` is read early as a fast turn-away and checked
++again and raised inside the locked step, under the same month-row lock as both pots. "Asked for" on komy's
++page is unchanged: it still counts Confirm attempts too, so it can be higher than 60.
++
++## Count at each step (`tests/test_planner_task056.py`, printed with `-s`)
++
++One process, moved clock (AC1). The day of the limit is 2027-01-12; one earlier plan was made on 01-11.
++
++| Step | starts | turned away |
++| --- | --- | --- |
++| start of the day | 0 | 0 |
++| an invalid answer | 0 | 0 |
++| the four-call busy message | 0 | 0 |
++| the money pause at the locked step | 0 | 0 |
++| starts 1 to 40, shown (the count equals the start's number) | 1 to 40 | 0 |
++| a second tap with the same token, after start 1 | 1 | 0 |
++| starts 41 to 48, the stand-in errs (busy message) | 41 to 48 | 0 |
++| starts 49 to 54, the stand-in stays silent (busy message) | 49 to 54 | 0 |
++| starts 55 to 60, reply withheld by the check (busy message) | 55 to 60 | 0 |
++| the 61st submit at 15:00 EAT: daily-limit message, no request, no plan row, no ledger entry | 60 | 1 |
++| after the earlier plan's Confirm, step 2, "Open my plan" and "Show pictures" | 60 | 1 |
++| first submit after 00:00 EAT on 01-13: step 1 shown | 1 (new day) | 0 |
++
++Refused starts (AC3), each at the fast turn-away and at the locked step, with both pots open, the Claude pot
++full and the picture pot full: starts 60 before and after, turned away 0 to 1, no entry and no amount of
++either pot changed. At 59 with a full Claude pot or a full picture pot: money pause, starts stay 59, turned
++away 0. The locked step called directly at 59 lets one through (60) and then refuses (60).
++
++The message in both languages (AC4): fast turn-away at 60, then a locked-step refusal where the count went
++from 59 to 60 between the two checks: starts 60, turned away 2, the two pages identical in each language.
++
++komy's page (AC5): 2 turn-aways on 2026-12-30, 3 on 2027-01-12: month lines 2026-12: 2 and 2027-01: 3.
++
++## Two web processes and the worker (AC2)
++
++Two separate single-worker web servers (the compose web command with `--workers 1`) and `manage.py worker`
++against one platform database.
++
++| Step | starts | turned away |
++| --- | --- | --- |
++| set before the run | 59 | 0 |
++| one submit to each process while the test holds the month row: both pass the fast check | 59 | 0 |
++| row released: exactly one plan shown, one daily-limit message, one hold | 60 | 1 |
++| one more submit to each process (fast turn-away; same page as the locked refusal) | 60 | 3 |
++| both web processes stopped and started again, one submit to each | 60 | 5 |
++
++## The message entry (`apps/planner/wording.json`, key `message_day_limit`, made up, unapproved)
++
++- English: "No new plan can start today, because the planner has reached its limit of new plans for the day. Please try again tomorrow."
++- Swahili: "Hakuna mpango mpya unaoweza kuanzishwa leo, kwa sababu mpangaji amefikia kikomo cha mipango mipya kwa siku. Tafadhali jaribu tena kesho."
++
++`git diff 973f784 -- apps/planner/wording.json` shows 4 added lines and no other change. komy's reading of
++the Swahili line (K1) is not yet recorded; it is needed before the merge.
++
++## Full suite
++
++Last run, with `--create-db`, on 2026-12-28, 16:05 to 16:43 UTC: **6639 passed, 0 failed, 6 skipped** (6645
++tests: the 6628 of the base run plus 17 new ones; one fewer skip locally than on CI is normal). The flake test
++did not fail, so nothing was rerun. CI at the task head is still to run.
++
++An earlier run the same day, before the three changes below, gave 6636 passed, 3 failed, 6 skipped. The three
++failures were those three tests: two sent 74 new plans on one day, and one migrated forward only to
++`0019_pictures`, so the new table was missing.
++
++No prohibited path changed: the diff holds only `apps/planner/` (one new migration), three kept tests, the new
++test file and this file. `check.py`, the lists, the instruction texts and the picture modules are unchanged.
++
++## Changed existing test lines
++
++komy's permission: "Allow them (Recommended)" (user-turn:2026-12-28), recorded under SLICE-013 in the standing
++approval record. It is separate from K2 and covers exactly these lines.
++
++| File | Change | Property it keeps |
++| --- | --- | --- |
++| `tests/test_planner_client.py`, `test_ac4_every_recorded_request_holds_only_the_allowed_fields` | 2 lines added at the top of the language loop: the second language's 37 made-up plans are sent on the next day (moved clock) | every recorded request holds only the allowed fields; all 74 requests still checked |
++| `tests/test_planner_task021.py`, `test_ac4_every_recorded_request_holds_only_the_allowed_fields_the_table_numbers_and_the_slot_list` | the same 2 lines | the same, with the table numbers and the slot list |
++| `tests/test_planner_task023.py` | `FINAL = "0019_pictures"` becomes `FINAL = "0020_daily_limit_count"` | a copy upgraded from the old release holds no old-shape plan |
++
++The added lines, in both AC4 tests:
++
++```
++        from apps.core import clock
++        clock.set(clock.eat(2027, 1, 11 if lang == LANGS[0] else 12, 9, 0))
++```
+diff --git a/tests/test_planner_client.py b/tests/test_planner_client.py
+index e94a4bf..80ef9e9 100644
+--- a/tests/test_planner_client.py
++++ b/tests/test_planner_client.py
+@@ -98,6 +98,8 @@ def _allowed_for(values):
+ def test_ac4_every_recorded_request_holds_only_the_allowed_fields():
+     tokens = []
+     for lang in LANGS:
++        from apps.core import clock
++        clock.set(clock.eat(2027, 1, 11 if lang == LANGS[0] else 12, 9, 0))
+         for case in ALL_FIXTURES:
+             response, token = _post(lang, case["values"])
+             assert response.status_code == 200
+diff --git a/tests/test_planner_task021.py b/tests/test_planner_task021.py
+index 274eed2..a91d985 100644
+--- a/tests/test_planner_task021.py
++++ b/tests/test_planner_task021.py
+@@ -418,6 +418,8 @@ def _strings(value):
+ def test_ac4_every_recorded_request_holds_only_the_allowed_fields_the_table_numbers_and_the_slot_list():
+     typed = []
+     for lang in LANGS:
++        from apps.core import clock
++        clock.set(clock.eat(2027, 1, 11 if lang == LANGS[0] else 12, 9, 0))
+         for case in ALL_FIXTURES:
+             values = case_by_name(case["name"])
+             token = _token()
+diff --git a/tests/test_planner_task023.py b/tests/test_planner_task023.py
+index dd5a611..3a79f03 100644
+--- a/tests/test_planner_task023.py
++++ b/tests/test_planner_task023.py
+@@ -205,7 +205,7 @@ def test_ac1_the_planner_wording_is_not_read_for_any_removed_key():
+ # ------------------------------------------------- AC3: the upgrade run
+ 
+ OLD_RELEASE = "0006_limits_check_and_counts"   # the last planner migration at 1756d3c
+-FINAL = "0019_pictures"
++FINAL = "0020_daily_limit_count"
+ 
+ 
+ def _executor(alias):
+diff --git a/tests/test_planner_task056.py b/tests/test_planner_task056.py
+new file mode 100644
+index 0000000..ab1e457
+--- /dev/null
++++ b/tests/test_planner_task056.py
+@@ -0,0 +1,434 @@
++"""TASK-056 (I-002 SLICE-013, FR-018, ADR-013, VER-030, VER-207): at most 60
++new step 1 plans reach Claude in one East Africa Time day; the next new submit
++gets the daily-limit message, with no request, plan or money entry; Confirm,
++step 2, opening and pictures carry on; komy's page counts the turn-aways.
++
++AC1 one process and a moved clock; AC2 two web processes and the worker on one
++platform database; AC3 nothing written for a refused start; AC4 the message;
++AC5 komy's page. Made-up data only (CON-004); the stand-in; no network, no key.
++The count at each step of the fixtures is printed (run with -s).
++"""
++import datetime as dt
++import subprocess
++import sys
++import threading
++import time
++from decimal import Decimal
++
++import pytest
++from django.db import connections, transaction
++from django.test import Client
++
++from apps.core import clock
++from apps.planner import claude_money, limits, standin, wording
++from apps.planner.models import (
++    ClaudeCost, ClaudeEntry, ClaudeMonth, DailyLimitCount, OutcomeCount, PictureEntry,
++    PictureMonth,
++)
++from tests.test_content_backoffice import komy_client
++from tests.test_planner_concurrency import ROOT, Holders, _compose_command
++from tests.test_planner_task036 import (
++    VALUES, TwoWorkers, _plain, _wipe, busy, paused, plan_rows, shown, state, submit, token_from,
++)
++from tests.test_planner_task037 import confirm, is_step2, open_plan
++
++pytestmark = pytest.mark.django_db(databases=["default", "audit", "planner"])
++
++LANGS = ("en", "sw")
++# The fixture's days: the earlier plan's, then the full day, then the next.
++EARLIER = (2027, 1, 11)
++FULL = (2027, 1, 12)
++WITHHELD_REPLY = "[space]\nThe house holds 999 birds.\n[money]\nFeed."
++
++
++def _clean():
++    _wipe()
++    for model in (OutcomeCount, DailyLimitCount, PictureEntry, PictureMonth):
++        model.objects.all().delete()
++
++
++@pytest.fixture(autouse=True)
++def planner_world(settings, monkeypatch):
++    monkeypatch.delenv("NAKURU_PLANNER_PUBLIC", raising=False)
++    monkeypatch.delenv("NAKURU_PLANNER_STANDIN_DELAY", raising=False)
++    monkeypatch.delenv("NAKURU_PLANNER_STANDIN_MODE", raising=False)
++    settings.PLANNER_PUBLIC = True
++    standin.reset()
++    _clean()
++    yield
++    standin.reset()
++    _clean()
++
++
++def day_message(html, lang="en"):
++    return wording.text("message_day_limit", lang) in _plain(html)
++
++
++def day(parts=FULL):
++    return dt.date(*parts)
++
++
++def asked(parts=FULL):
++    """The day's count of new starts, the number held to 60."""
++    row = DailyLimitCount.objects.filter(day=day(parts)).first()
++    return 0 if row is None else row.starts
++
++
++def turned(parts=FULL):
++    row = DailyLimitCount.objects.filter(day=day(parts)).first()
++    return 0 if row is None else row.turned_away
++
++
++def set_count(number, date=None):
++    DailyLimitCount.objects.update_or_create(day=date or clock.today_eat(), defaults={"starts": number})
++
++
++def money():
++    """Every row and amount of both pots."""
++    return tuple(list(model.objects.order_by("pk").values()) for model in
++                 (ClaudeEntry, ClaudeCost, ClaudeMonth, PictureEntry, PictureMonth))
++
++
++def fill_claude_pot():
++    state(claude_money.cap_kes(), month=clock.today_eat().replace(day=1))
++
++
++def pass_fast_check(monkeypatch):
++    """The fast check sees room, so the locked step is the one to refuse."""
++    monkeypatch.setattr(claude_money, "fast_verdict", lambda: claude_money.OK)
++
++
++def step(label):
++    print(f"count at {label}: started {asked()}, turned away {turned()}")
++
++
++# ------------------------------------------------------------------ AC1, AC5
++
++def test_ac1_sixty_starts_then_the_61st_gets_the_message_and_the_count_starts_again(
++        settings, monkeypatch, komy):
++    clock.set(clock.eat(*EARLIER, 9, 0))
++    earlier, html = submit()
++    assert shown(html) and asked(EARLIER) == 1
++
++    clock.set(clock.eat(*FULL, 8, 0))
++    step("the start of the day")
++    assert asked() == 0
++
++    # turned away before any request: none of these moves the count
++    _, html = submit(values={**VALUES, "length": ""})
++    assert not shown(html) and asked() == 0
++    step("an invalid answer")
++    with Holders(limits.MAX_CALLS):
++        _, html = submit()
++    assert busy(html) and asked() == 0
++    step("the four-call busy message")
++    with monkeypatch.context() as patch:
++        settings.PLANNER_CLAUDE_CAP_KES = "1"
++        pass_fast_check(patch)
++        _, html = submit()
++        settings.PLANNER_CLAUDE_CAP_KES = None
++    assert paused(html) and asked() == 0
++    step("the money pause at the locked step")
++    assert standin.count() == 1                       # the earlier plan's only
++
++    # sixty starts that reach the stand-in: shown, erring, silent and withheld
++    modes = ["good"] * 40 + ["error"] * 8 + ["silent"] * 6 + ["withheld"] * 6
++    for number, mode in enumerate(modes, start=1):
++        if mode == "withheld":
++            standin.script(WITHHELD_REPLY)
++        else:
++            standin.behave(mode)
++        settings.PLANNER_BUDGET_SECONDS = 0.2 if mode == "silent" else 90
++        token, html = submit()
++        assert shown(html) if mode == "good" else busy(html), (number, mode)
++        assert asked() == number
++        step(f"start {number} ({mode})")
++        if number == 1:
++            _, again = submit(token=token)            # a second tap, same token
++            assert shown(again) and asked() == 1
++            step("a second tap with the same token")
++    standin.behave("good")
++    assert asked() == 60 and standin.count() == 61
++    assert (OutcomeCount.objects.get(day=day()).withheld,
++            OutcomeCount.objects.get(day=day()).not_made) == (6, 14)
++
++    clock.set(clock.eat(*FULL, 15, 0))
++    before, rows = money(), plan_rows()
++    outcomes = list(OutcomeCount.objects.order_by("day").values())
++    _, html = submit()
++    assert day_message(html) and not shown(html) and not paused(html) and not busy(html)
++    assert standin.count() == 61, "no request for the 61st"
++    assert plan_rows() == rows and money() == before
++    assert list(OutcomeCount.objects.order_by("day").values()) == outcomes, "counted as nothing else"
++    assert (asked(), turned()) == (60, 1)
++    step("the 61st submit")
++
++    # a second tap of an earlier day's plan is shown, not turned away
++    _, html = submit(token=earlier)
++    assert shown(html) and (asked(), turned()) == (60, 1)
++
++    # an earlier plan carries on
++    confirmed = confirm(earlier)
++    assert is_step2(earlier)
++    opened = open_plan(earlier)
++    pictures = Client().post("/planner/en/show/", {"form_token": earlier}).content.decode()
++    for html in (confirmed, opened, pictures):
++        assert not day_message(html) and not paused(html) and not busy(html)
++    assert "<h1>" in opened and "<h1>" in pictures
++    assert (asked(), turned()) == (60, 1)
++    # "Asked for" counts the Confirm too, as before; the day's limit does not
++    assert OutcomeCount.objects.get(day=day()).requested == 61
++    step("after Confirm, step 2, open and show pictures")
++
++    # AC5: komy's page equals the fixture and counts the turn-away as nothing else
++    page = komy_client(Client(), komy).get("/komy/planner/").content.decode()
++    assert "Turned away by the daily limit across Kenya" in page
++    assert "  2027-01: 1\n" in page and "  2027-01-12: 1" in page
++    assert "<td>2027-01-12</td><td>61</td><td>6</td><td>14</td><td>1</td>" in page.replace("\n", "")
++
++    clock.set(clock.eat(2027, 1, 13, 0, 0))
++    new_day = (2027, 1, 13)
++    assert asked(new_day) == 0
++    _, html = submit()
++    assert shown(html) and asked(new_day) == 1 and asked() == 60 and turned(new_day) == 0
++    print(f"count at 00:00 EAT the next day, after one submit: started {asked(new_day)}")
++
++
++def test_the_count_changes_at_midnight_east_africa_time_not_utc():
++    clock.set(clock.eat(*FULL, 23, 59, 59))
++    set_count(60)
++    assert day_message(submit()[1])
++    clock.set(clock.eat(2027, 1, 13, 0, 0))           # 21:00 UTC on the 12th
++    assert shown(submit()[1])
++
++
++def test_with_the_switch_off_nothing_is_counted(settings):
++    set_count(60)
++    settings.PLANNER_PUBLIC = False
++    Client().post("/planner/en/submit/", {**VALUES, "form_token": "0" * 64})
++    assert (asked((2027, 1, 11)), turned((2027, 1, 11))) == (60, 0)
++
++
++# ------------------------------------------------------------------ AC3
++
++@pytest.mark.parametrize("path", ["fast", "locked"])
++@pytest.mark.parametrize("full", ["neither", "claude", "pictures"])
++def test_ac3_a_start_refused_for_the_sixty_writes_nothing_in_either_pot(monkeypatch, settings, path, full):
++    assert shown(submit()[1])                         # so both pots hold rows
++    set_count(60)
++    if full == "claude":
++        fill_claude_pot()
++    elif full == "pictures":
++        settings.PLANNER_PICTURE_BUDGET_KES = "1"
++        PictureMonth.objects.all().delete()
++    if path == "locked":
++        monkeypatch.setattr(limits, "day_full", _full_only_inside(monkeypatch))
++    before, rows = money(), plan_rows()
++    _, html = submit()
++    assert day_message(html) and standin.count() == 1
++    assert money() == before and plan_rows() == rows
++    assert asked((2027, 1, 11)) == 60 and turned((2027, 1, 11)) == 1
++    assert limits.in_use() == 0
++
++
++def _full_only_inside(monkeypatch):
++    """The limit read sees room on the submit's first look only, so the locked
++    step's own read is the one that refuses (both pots are checked there)."""
++    pass_fast_check(monkeypatch)
++    real, calls = limits.day_full, []
++
++    def day_full(date=None):
++        calls.append(date)
++        return False if len(calls) == 1 else real(date)
++
++    return day_full
++
++
++@pytest.mark.parametrize("pot", ["claude", "pictures"])
++def test_ac3_a_start_refused_for_money_at_the_locked_step_does_not_raise_the_count(
++        monkeypatch, settings, pot):
++    set_count(59)
++    if pot == "claude":
++        fill_claude_pot()
++    else:
++        settings.PLANNER_PICTURE_BUDGET_KES = "1"
++    pass_fast_check(monkeypatch)
++    _, html = submit()
++    assert paused(html) and standin.count() == 0
++    assert (asked((2027, 1, 11)), turned((2027, 1, 11))) == (59, 0)
++    assert not ClaudeEntry.objects.filter(kind=ClaudeEntry.HOLD).exists()
++
++
++def test_ac3_the_locked_step_itself_refuses_at_sixty_and_raises_the_count_only_when_it_lets_through():
++    set_count(59)
++    assert claude_money.admit()[0] == claude_money.OK and asked((2027, 1, 11)) == 60
++    before = money()
++    assert claude_money.admit() == (claude_money.DAY_FULL, None)
++    assert money() == before and asked((2027, 1, 11)) == 60
++
++
++def test_ac3_the_count_is_raised_in_the_locked_steps_own_transaction_on_the_platform_database(monkeypatch):
++    """A failure right after the raise takes the raise back with the hold and
++    the set-aside: they are one transaction."""
++    table = DailyLimitCount._meta.db_table
++    assert table in connections["default"].introspection.table_names()
++    assert table not in connections["planner"].introspection.table_names()
++    set_count(7)
++    real = limits.count_start
++
++    def raise_after(date):
++        real(date)
++        raise RuntimeError("made-up failure after the raise")
++
++    monkeypatch.setattr(limits, "count_start", raise_after)
++    with pytest.raises(RuntimeError):
++        claude_money.admit()
++    assert asked((2027, 1, 11)) == 7
++    assert not ClaudeEntry.objects.exists() and not PictureEntry.objects.exists()
++
++
++# ------------------------------------------------------------------ AC4
++
++@pytest.mark.parametrize("lang", LANGS)
++def test_ac4_the_same_message_from_both_places_holds_nothing_typed(monkeypatch, lang):
++    typed = {**VALUES, "budget": "987654", "length": "43.21"}
++    entry = wording.ENTRIES["message_day_limit"]
++    assert set(entry) == {"en", "sw"} and "{" not in entry["en"] + entry["sw"]
++    assert wording.DATA["approval"]["status"] == "unapproved"
++    clock.set(clock.eat(*FULL, 15, 0))
++    set_count(60)
++    _, fast = submit(lang=lang, values=typed)
++    set_count(59)
++    with monkeypatch.context() as patch:
++        # another start takes the last place between the two checks
++        real = claude_money.fast_verdict
++
++        def someone_else_starts():
++            set_count(60)
++            return real()
++
++        patch.setattr(claude_money, "fast_verdict", someone_else_starts)
++        _, locked = submit(lang=lang, values=typed)
++    for html in (fast, locked):
++        assert day_message(html, lang) and f'<html lang="{lang}"' in html
++        assert "987654" not in html and "987,654" not in html and "43.21" not in html
++        assert f'href="/planner/{lang}/"' in html
++    assert fast == locked
++    assert (asked(), turned()) == (60, 2) and standin.count() == 0 and plan_rows() == 0
++
++
++# ------------------------------------------------------------------ AC5
++
++def test_ac5_komys_page_shows_the_turn_aways_per_day_and_month(komy):
++    set_count(60, dt.date(2026, 12, 30))
++    for moment, times in (((2026, 12, 30), 2), (EARLIER, 0), (FULL, 3)):
++        clock.set(clock.eat(*moment, 9, 0))
++        for _ in range(times):
++            set_count(60)
++            assert day_message(submit()[1])
++    client = komy_client(Client(), komy)
++    page = client.get("/komy/planner/").content.decode()
++    assert ("Turned away by the daily limit across Kenya (East Africa Time).\n"
++            "Each month:\n  2027-01: 3\n  2026-12: 2\n"
++            "Each day:\n  2027-01-12: 3\n  2026-12-30: 2") in page
++    assert "/planner/" not in page.split("Turned away by the daily limit", 1)[1].split("</p>")[0]
++    DailyLimitCount.objects.all().delete()
++    page = client.get("/komy/planner/").content.decode()
++    assert "No new plan has been turned away by the daily limit across Kenya." in page
++
++
++# ------------------------------------------------------------------ AC2
++
++class OneWorker(TwoWorkers):
++    """One web process: the compose web command with a single worker, so two
++    of these are two web processes against one platform database."""
++
++    def __enter__(self):
++        import http.client
++
++        self.http = http.client
++        command = _compose_command(self.port)
++        command[command.index("--workers") + 1] = "1"
++        self.process = subprocess.Popen(
++            command, cwd=ROOT, env=self.env, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
++        deadline = time.monotonic() + 40
++        while time.monotonic() < deadline:
++            try:
++                if self.request("GET", "/planner/en/")[0] == 200:
++                    return self
++            except OSError:
++                pass
++            time.sleep(0.5)
++        self.__exit__()
++        raise AssertionError(f"the server did not start: {self.errors[-1500:]}")
++
++
++def _waiting_for_a_lock():
++    with connections["default"].cursor() as cursor:
++        cursor.execute("SELECT count(*) FROM pg_locks WHERE NOT granted")
++        return cursor.fetchone()[0]
++
++
++@pytest.mark.django_db(databases=["default", "audit", "planner"], transaction=True)
++def test_ac2_two_web_processes_and_the_worker_start_exactly_one_at_59_and_the_count_outlives_restarts():
++    clock.reset()                        # the servers read the real clock
++    today = clock.today_eat()
++    month = today.replace(day=1)
++    state(0, month=month)
++    set_count(59, today)
++
++    def count():
++        return DailyLimitCount.objects.get(day=today).starts
++
++    first, second = OneWorker(), OneWorker()
++    worker = subprocess.Popen(
++        [sys.executable, "manage.py", "worker", "--sleep", "1"], cwd=ROOT, env=first.env,
++        stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
++    results = {}
++
++    def go(name, server):
++        results[name] = server.submit()
++
++    try:
++        with first, second:
++            threads = [threading.Thread(target=go, args=item)
++                       for item in (("first", first), ("second", second))]
++            # hold the month row: both submits pass the fast check at 59 and
++            # meet at the locked step, one in each web process
++            with transaction.atomic(using="default"):
++                ClaudeMonth.objects.select_for_update().get(month=month)
++                for thread in threads:
++                    thread.start()
++                deadline = time.monotonic() + 30
++                while _waiting_for_a_lock() < 2 and time.monotonic() < deadline:
++                    time.sleep(0.1)
++                assert _waiting_for_a_lock() == 2 and count() == 59
++            for thread in threads:
++                thread.join(60)
++            plain = {name: _plain(html) for name, html in results.items()}
++            started = [name for name, text in plain.items() if wording.text("plan_title", "en") in text]
++            refused = [name for name, html in results.items() if day_message(html)]
++            assert len(started) == 1 and len(refused) == 1 and started != refused, plain
++            assert count() == 60 and plan_rows() == 1
++            assert ClaudeEntry.objects.filter(kind=ClaudeEntry.HOLD).count() == 1
++            locked_page = results[refused[0]]
++            fast_page = first.submit()
++            assert day_message(fast_page) and fast_page == locked_page
++            assert day_message(second.submit())
++            print(f"two processes: 59, then two at once: 1 started, 1 refused, count {count()}")
++        assert "Traceback" not in first.errors and "Traceback" not in second.errors
++
++        with OneWorker() as again_first, OneWorker() as again_second:
++            assert day_message(again_first.submit()) and day_message(again_second.submit())
++        assert "Traceback" not in again_first.errors and "Traceback" not in again_second.errors
++        assert worker.poll() is None, "the worker ran throughout"
++    finally:
++        worker.terminate()
++        worker.wait(timeout=20)
++        errors = worker.stderr.read().decode(errors="replace")
++        worker.stderr.close()
++    assert "Traceback" not in errors
++    assert count() == 60 and plan_rows() == 1
++    assert DailyLimitCount.objects.get(day=today).turned_away == 5
++    assert ClaudeEntry.objects.filter(kind=ClaudeEntry.HOLD).count() == 1
++    print(f"after both web processes restarted: count {count()}, turned away 5")

@@ -10,12 +10,12 @@
 Initiative: I-003
 Title: Rental home app with checked video tours (Kenya first, Qatar later)
 Created: 2026-12-18T08:27:53Z
-Status: requirements-review
-Current-owner: independent-challenger
+Status: requirements-rework
+Current-owner: business-analyst
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: requirements v016 frozen (sha256:2bb1c31d6eb7186aab5df12a550e1c67056eb6d18bde986b66c0a3ec58210192), rework for Q-146 → next: independent-challenger
+Latest-handoff: reviews/requirements-013.md CHANGES_REQUESTED (F-055 medium, F-056 low, F-057 low) → next: business-analyst
 
 ## Profile
 Profile: sensitive
@@ -406,3 +406,4 @@ Coverage: handoff v005 sha256:6e64d84718bb4456e483cdc7bb6cc878f482af97291df2be33
 | 2026-12-25T00:53:51Z | handoff-approval | ready | lead | handoff v005 approved by komy (product-owner) against sha256:6e64d84718bb4456e483cdc7bb6cc878f482af97291df2be33920fd4a71395da |
 | 2026-12-28T17:27:14Z | ready | requirements-rework | business-analyst | gate 2 reopened by komy: Owner change Q-146: drop camera measuring. Room sizes are always measured by tape and typed in, labelled measured by hand (the Q-050 fallback becomes the normal method). SPIKE-001 is no longer run. Check-in (SPIKE-003) is unchanged.; invalidated: requirements/v015 design/v006 delivery/v001 handoff/v005 |
 | 2026-12-28T17:34:17Z | requirements-rework | requirements-review | independent-challenger | requirements v016 frozen (sha256:2bb1c31d6eb7186aab5df12a550e1c67056eb6d18bde986b66c0a3ec58210192), rework for Q-146 |
+| 2026-12-28T17:37:18Z | requirements-review | requirements-rework | business-analyst | reviews/requirements-013.md CHANGES_REQUESTED (F-055 medium, F-056 low, F-057 low) |

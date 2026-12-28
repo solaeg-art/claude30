@@ -10,12 +10,12 @@
 Initiative: I-003
 Title: Rental home app with checked video tours (Kenya first, Qatar later)
 Created: 2026-12-18T08:27:53Z
-Status: design-review
-Current-owner: architecture-reviewer
+Status: design-approval
+Current-owner: human:komy (architect)
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: design v010 frozen, rework for design-006 F-030 to F-034, VER-113 linked → next: architecture-reviewer
+Latest-handoff: reviews/design-007.md PASS on v010 (sha256:282f7ff85998e71533a3432b28e5e3578857c66b0132593ea8dd5b3915abcec9), low findings F-035 to F-038 → next: human:komy (architect)
 
 ## Profile
 Profile: sensitive
@@ -260,6 +260,10 @@ Current-handoff: v005
 | Q-149 | non-blocking | 2 | Reading R-34 (product-owner and risk-owner): the 5% rule applies to typed-in sizes, so a size more than 5% off the tape at a viewing is a mismatch with the same refund and strike outcomes as before. Is that right? | komy | lead | at requirements approval | answered | Yes, keep the 5% rule (Recommended) | komy; user-turn:2026-12-28/Q-149: Yes, keep the 5% rule (Recommended) |
 | Q-150 | non-blocking | 2 | After launch, a sample of listings is re-measured with a tape (NFR-005, VER-007). How many listings, how often, and who does it (risk-owner)? | komy | lead | before design approval | answered | 5 listings a month (Recommended): the person in Kenya re-measures 5 randomly chosen live listings each month, with the landlord's agreement to the visit | komy; user-turn:2026-12-28/Q-150: 5 listings a month (Recommended) |
 | Q-151 | non-blocking | 3 | Q-116 said the hand-measurement fallback is decided in a new decision record when the measuring test reports. That test will no longer run. Is Q-146 itself that decision, or is a decision record still wanted at Gate 3? | komy | lead | before design approval | open | — | none |
+| Q-152 | non-blocking | 4 | PQ-153: when the monthly tape sample finds a size more than 5% off, what happens, and is another listing drawn when a landlord refuses the visit? | komy | lead | before the first tape-sample visit | open | — | none |
+| Q-153 | non-blocking | 4 | PQ-154 (data-owner): how long are tape-sample records and their tape photos from real homes kept? | komy | lead | before the first tape-sample visit | open | — | none |
+| Q-154 | non-blocking | 4 | PQ-155 (data-owner): how long is the server's request journal (the technical record used to recover payment holds after a restore) kept? | komy | lead | before Rollout step 5 | open | — | none |
+| Q-155 | non-blocking | 4 | PQ-156: if the landlord was already paid in the minutes a server restore lost, and support has not re-entered the record within 48 hours, does the payment prove the outcome (option B), or does the case stay open for komy with no automatic refund to the renter (option A)? | komy | lead | before real money (Rollout step 6) | open | — | none |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |
@@ -432,3 +436,4 @@ Coverage: requirements v017 sha256:cf8935b3bf6b96300a27f0318e071dcc9250df93bef36
 | 2026-12-28T18:08:30Z | design-review | design-approval | human:komy (architect) | reviews/design-006.md PASS on v008 (sha256:55dd75519d477cd667145796c413f66eaf5b72f8e64350c4c09e1afc956d2575), low findings F-030 to F-034 |
 | 2026-12-28T18:09:59Z | design-approval | design-rework | system-designer | komy (architect) sends design v008 back to fix design-006 findings F-030 to F-034 before approval — komy: "Send back to fix (Recommended)" [user-turn:2026-12-28/Send back to fix (Recommended)] |
 | 2026-12-28T18:16:57Z | design-rework | design-review | architecture-reviewer | design v010 frozen, rework for design-006 F-030 to F-034, VER-113 linked |
+| 2026-12-28T18:21:04Z | design-review | design-approval | human:komy (architect) | reviews/design-007.md PASS on v010 (sha256:282f7ff85998e71533a3432b28e5e3578857c66b0132593ea8dd5b3915abcec9), low findings F-035 to F-038 |

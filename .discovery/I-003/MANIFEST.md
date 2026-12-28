@@ -10,12 +10,12 @@
 Initiative: I-003
 Title: Rental home app with checked video tours (Kenya first, Qatar later)
 Created: 2026-12-18T08:27:53Z
-Status: slicing
-Current-owner: delivery-slicer
+Status: readiness-review
+Current-owner: independent-challenger
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: delivery v002 approved by komy (delivery-rep) against sha256:cb7947481dfde3ffdc213d78504083849ed61596d34b19198b68327a65d86ce8; draft the Now-slice handoff packet → next: delivery-slicer
+Latest-handoff: handoff v006 frozen (sha256:bec5fc7eaf31a76d63de07d32d771b0bf4d5d4edba691c396761ca9c9e7ae77f), SLICE-001 check-in only, TASK-005 and TASK-006 → next: independent-challenger
 
 ## Profile
 Profile: sensitive
@@ -95,6 +95,7 @@ Current-handoff: v005
 | design/v010 | design | v010 | sha256:282f7ff85998e71533a3432b28e5e3578857c66b0132593ea8dd5b3915abcec9 | withdrawn |
 | design/v011 | design | v011 | sha256:47ea5c1f26a05cd702e294f3c3645c1d436dafa7d29ed801d6124fe05b18ffbc | approved |
 | delivery/v002 | delivery | v002 | sha256:cb7947481dfde3ffdc213d78504083849ed61596d34b19198b68327a65d86ce8 | approved |
+| handoff/v006 | handoff | v006 | sha256:bec5fc7eaf31a76d63de07d32d771b0bf4d5d4edba691c396761ca9c9e7ae77f | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -456,3 +457,4 @@ Coverage: delivery v002 sha256:cb7947481dfde3ffdc213d78504083849ed61596d34b19198
 | 2026-12-28T18:35:11Z | design-approved | slicing | delivery-slicer | design v011 approved |
 | 2026-12-28T18:43:04Z | slicing | delivery-approval | human:komy (product-owner) | delivery v002 frozen (sha256:cb7947481dfde3ffdc213d78504083849ed61596d34b19198b68327a65d86ce8), SLICE-001 now check-in trial only |
 | 2026-12-28T18:44:03Z | delivery-approval | slicing | delivery-slicer | delivery v002 approved by komy (delivery-rep) against sha256:cb7947481dfde3ffdc213d78504083849ed61596d34b19198b68327a65d86ce8; draft the Now-slice handoff packet |
+| 2026-12-28T18:48:42Z | slicing | readiness-review | independent-challenger | handoff v006 frozen (sha256:bec5fc7eaf31a76d63de07d32d771b0bf4d5d4edba691c396761ca9c9e7ae77f), SLICE-001 check-in only, TASK-005 and TASK-006 |

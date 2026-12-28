@@ -10,12 +10,12 @@
 Initiative: I-003
 Title: Rental home app with checked video tours (Kenya first, Qatar later)
 Created: 2026-12-18T08:27:53Z
-Status: design-approved
-Current-owner: delivery-slicer
+Status: delivery-approval
+Current-owner: human:komy (product-owner)
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: design v011 approved by komy (data-owner) against sha256:47ea5c1f26a05cd702e294f3c3645c1d436dafa7d29ed801d6124fe05b18ffbc → next: delivery-slicer
+Latest-handoff: delivery v002 frozen (sha256:cb7947481dfde3ffdc213d78504083849ed61596d34b19198b68327a65d86ce8), SLICE-001 now check-in trial only → next: human:komy (product-owner)
 
 ## Profile
 Profile: sensitive
@@ -94,6 +94,7 @@ Current-handoff: v005
 | design/v009 | design | v009 | sha256:e3ea99d22bc5164329a313c9fbb956f23aeba938f4d08fb6fdf5497ff80cce62 | withdrawn |
 | design/v010 | design | v010 | sha256:282f7ff85998e71533a3432b28e5e3578857c66b0132593ea8dd5b3915abcec9 | withdrawn |
 | design/v011 | design | v011 | sha256:47ea5c1f26a05cd702e294f3c3645c1d436dafa7d29ed801d6124fe05b18ffbc | approved |
+| delivery/v002 | delivery | v002 | sha256:cb7947481dfde3ffdc213d78504083849ed61596d34b19198b68327a65d86ce8 | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -271,6 +272,8 @@ Current-handoff: v005
 | Q-156 | non-blocking | 4 | PQ-157: how long may a listing stay under review after the tape sample finds a size more than 5% off, before the lister corrects it? (A) no time limit, it stays paused until corrected, or (B) a time limit komy names, after which it is taken down until corrected, with no refund or strike. | komy | lead | before the first tape-sample visit | answered | No limit, paused until fixed (Recommended): option A | komy; user-turn:2026-12-28/Q-156: No limit, paused until fixed (Recommended) |
 | Q-157 | non-blocking | 4 | F-040: when a lister corrects a size while a renter's hold is running, which size does that renter's mismatch check compare against: the size shown when the renter paid, or the corrected one? | komy | lead | before the first tape-sample visit | answered | Size when they paid (Recommended): the renter's mismatch check uses the size shown when the renter paid | komy; user-turn:2026-12-28/Q-157: Size when they paid (Recommended) |
 | Q-158 | non-blocking | 4 | F-039: does the monthly tape sample of 5 listings start in the no-money pilot (Rollout step 5) or only once real fees start (step 6)? | komy | lead | before the first tape-sample visit | answered | From the free pilot (Recommended): the monthly tape sample starts at Rollout step 5 | komy; user-turn:2026-12-28/Q-158: From the free pilot (Recommended) |
+| Q-159 | non-blocking | 5 | PQ-159: does the check-in-only trial need a new build? (A) use 0.1.1 as it is and skip measuring steps, (B) keep 0.1.1 and rewrite the instructions and report for check-in only, (C) a new check-in-only build without measuring, AR or camera, reinstalled on each phone. | komy | lead | before the Gate 6 packet | open | — | none |
+| Q-160 | non-blocking | 5 | PQ-161: which phone records the reference points (the lister phone) in the check-in trial, and which week is the field run? | komy | lead | before the field run | open | — | none |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |
@@ -448,3 +451,5 @@ Coverage: design v011 sha256:47ea5c1f26a05cd702e294f3c3645c1d436dafa7d29ed801d61
 | 2026-12-28T18:26:39Z | design-rework | design-review | architecture-reviewer | design v011 frozen, applies Q-152 to Q-155 and design-007 F-035 to F-038 |
 | 2026-12-28T18:30:26Z | design-review | design-approval | human:komy (architect) | reviews/design-008.md PASS on v011 (sha256:47ea5c1f26a05cd702e294f3c3645c1d436dafa7d29ed801d6124fe05b18ffbc), low findings F-039 to F-041 |
 | 2026-12-28T18:34:53Z | design-approval | design-approved | delivery-slicer | design v011 approved by komy (data-owner) against sha256:47ea5c1f26a05cd702e294f3c3645c1d436dafa7d29ed801d6124fe05b18ffbc |
+| 2026-12-28T18:35:11Z | design-approved | slicing | delivery-slicer | design v011 approved |
+| 2026-12-28T18:43:04Z | slicing | delivery-approval | human:komy (product-owner) | delivery v002 frozen (sha256:cb7947481dfde3ffdc213d78504083849ed61596d34b19198b68327a65d86ce8), SLICE-001 now check-in trial only |

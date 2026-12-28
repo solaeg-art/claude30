@@ -10,12 +10,12 @@
 Initiative: I-003
 Title: Rental home app with checked video tours (Kenya first, Qatar later)
 Created: 2026-12-18T08:27:53Z
-Status: design-approval
-Current-owner: human:komy (architect)
+Status: design-approved
+Current-owner: delivery-slicer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: reviews/design-008.md PASS on v011 (sha256:47ea5c1f26a05cd702e294f3c3645c1d436dafa7d29ed801d6124fe05b18ffbc), low findings F-039 to F-041 → next: human:komy (architect)
+Latest-handoff: design v011 approved by komy (data-owner) against sha256:47ea5c1f26a05cd702e294f3c3645c1d436dafa7d29ed801d6124fe05b18ffbc → next: delivery-slicer
 
 ## Profile
 Profile: sensitive
@@ -54,7 +54,7 @@ Agent-toolkit-commit: 2db06e7f2ed25721f86de3aa95561f166d9c67c8
 
 ## Baselines
 Current-requirements: v017
-Current-design: v006
+Current-design: v011
 Current-delivery: v001
 Current-handoff: v005
 
@@ -93,7 +93,7 @@ Current-handoff: v005
 | design/v008 | design | v008 | sha256:55dd75519d477cd667145796c413f66eaf5b72f8e64350c4c09e1afc956d2575 | withdrawn |
 | design/v009 | design | v009 | sha256:e3ea99d22bc5164329a313c9fbb956f23aeba938f4d08fb6fdf5497ff80cce62 | withdrawn |
 | design/v010 | design | v010 | sha256:282f7ff85998e71533a3432b28e5e3578857c66b0132593ea8dd5b3915abcec9 | withdrawn |
-| design/v011 | design | v011 | sha256:47ea5c1f26a05cd702e294f3c3645c1d436dafa7d29ed801d6124fe05b18ffbc | candidate |
+| design/v011 | design | v011 | sha256:47ea5c1f26a05cd702e294f3c3645c1d436dafa7d29ed801d6124fe05b18ffbc | approved |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -106,6 +106,9 @@ Current-handoff: v005
 | handoff/v002 | sha256:e5e4ecd7fc460de41155d672f9450693a7a2e28a065f8cf30c95fe2426c479a0 | komy | product-owner | 2026-12-24T19:53:06Z | Approve handover | user-turn:2026-12-24/Approve handover | product-owner: the SLICE-001 execution packet with 4 tasks and 25 acceptance criteria becomes fixed for the building team on solaeg-art/kenya-rentals at 3daa11d, work pushed to main without pull requests after the building team's review and test, the 4 low readiness notes settled in task planning, a change to the packet or an approved baseline invalidates this authorization |
 | handoff/v005 | sha256:6e64d84718bb4456e483cdc7bb6cc878f482af97291df2be33920fd4a71395da | komy | product-owner | 2026-12-25T00:53:51Z | Approve and build | user-turn:2026-12-25/Approve and build | product-owner: the SLICE-001 execution packet v005 with 4 tasks (6, 7, 7, 7 criteria) becomes fixed for the building team on solaeg-art/kenya-rentals at 3daa11d, computer-run tests with no emulator and real-phone checks in the two-phone check in Kenya (Q-133), files moved by komy (Q-134), work pushed to main without pull requests after review and test (Q-125), readiness-005 F-023 and F-024 settled in task planning, a change to the packet or an approved baseline invalidates this authorization |
 | requirements/v017 | sha256:cf8935b3bf6b96300a27f0318e071dcc9250df93bef36fcac5de1ed8d30164c1 | komy | product-owner | 2026-12-28T17:44:00Z | Approve requirements (Recommended) | user-turn:2026-12-28/Approve requirements (Recommended) | product-owner: camera measuring dropped, room sizes typed in by hand and labelled measured by hand, the 5% rule kept (R-34, Q-149), only candidate feature 11 dropped (Q-147), RISK-017 stays open for the design stage, design, delivery and handoff to be redone |
+| design/v011 | sha256:47ea5c1f26a05cd702e294f3c3645c1d436dafa7d29ed801d6124fe05b18ffbc | komy | architect | 2026-12-28T18:34:33Z | Approve design (Recommended) | user-turn:2026-12-28/Approve design (Recommended) | architect: no camera measuring, sizes typed in and linked to the tour, Android-first app plus web (DEC-014), Q-156 to Q-158 carried into delivery |
+| design/v011 | sha256:47ea5c1f26a05cd702e294f3c3645c1d436dafa7d29ed801d6124fe05b18ffbc | komy | risk-owner | 2026-12-28T18:34:51Z | Approve design (Recommended) | user-turn:2026-12-28/Approve design (Recommended) | risk-owner: RISK-017, RISK-102, RISK-104, RISK-108, RISK-109, RISK-110, RISK-119, RISK-123, RISK-124 accepted on their v011 or v017 wording, other residual risks unchanged |
+| design/v011 | sha256:47ea5c1f26a05cd702e294f3c3645c1d436dafa7d29ed801d6124fe05b18ffbc | komy | data-owner | 2026-12-28T18:34:52Z | Approve design (Recommended) | user-turn:2026-12-28/Approve design (Recommended) | data-owner: tape-sample records and photos kept 2 years (Q-153), request journal kept 7 days (Q-154), other data handling unchanged |
 
 ## Questions
 | ID | Class | Gate | Question | Answer-owner | Resolution-owner | Due | State | Answer | Receipt |
@@ -265,9 +268,9 @@ Current-handoff: v005
 | Q-153 | non-blocking | 4 | PQ-154 (data-owner): how long are tape-sample records and their tape photos from real homes kept? | komy | lead | before the first tape-sample visit | answered | 2 years (Recommended) | komy; user-turn:2026-12-28/Q-153: 2 years (Recommended) |
 | Q-154 | non-blocking | 4 | PQ-155 (data-owner): how long is the server's request journal (the technical record used to recover payment holds after a restore) kept? | komy | lead | before Rollout step 5 | answered | 7 days (Recommended) | komy; user-turn:2026-12-28/Q-154: 7 days (Recommended) |
 | Q-155 | non-blocking | 4 | PQ-156: if the landlord was already paid in the minutes a server restore lost, and support has not re-entered the record within 48 hours, does the payment prove the outcome (option B), or does the case stay open for komy with no automatic refund to the renter (option A)? | komy | lead | before real money (Rollout step 6) | answered | The payment stands (Recommended): the payment actually made counts as the outcome and the case closes (option B) | komy; user-turn:2026-12-28/Q-155: The payment stands (Recommended) |
-| Q-156 | non-blocking | 4 | PQ-157: how long may a listing stay under review after the tape sample finds a size more than 5% off, before the lister corrects it? (A) no time limit, it stays paused until corrected, or (B) a time limit komy names, after which it is taken down until corrected, with no refund or strike. | komy | lead | before the first tape-sample visit | open | — | none |
-| Q-157 | non-blocking | 4 | F-040: when a lister corrects a size while a renter's hold is running, which size does that renter's mismatch check compare against: the size shown when the renter paid, or the corrected one? | komy | lead | before the first tape-sample visit | open | — | none |
-| Q-158 | non-blocking | 4 | F-039: does the monthly tape sample of 5 listings start in the no-money pilot (Rollout step 5) or only once real fees start (step 6)? | komy | lead | before the first tape-sample visit | open | — | none |
+| Q-156 | non-blocking | 4 | PQ-157: how long may a listing stay under review after the tape sample finds a size more than 5% off, before the lister corrects it? (A) no time limit, it stays paused until corrected, or (B) a time limit komy names, after which it is taken down until corrected, with no refund or strike. | komy | lead | before the first tape-sample visit | answered | No limit, paused until fixed (Recommended): option A | komy; user-turn:2026-12-28/Q-156: No limit, paused until fixed (Recommended) |
+| Q-157 | non-blocking | 4 | F-040: when a lister corrects a size while a renter's hold is running, which size does that renter's mismatch check compare against: the size shown when the renter paid, or the corrected one? | komy | lead | before the first tape-sample visit | answered | Size when they paid (Recommended): the renter's mismatch check uses the size shown when the renter paid | komy; user-turn:2026-12-28/Q-157: Size when they paid (Recommended) |
+| Q-158 | non-blocking | 4 | F-039: does the monthly tape sample of 5 listings start in the no-money pilot (Rollout step 5) or only once real fees start (step 6)? | komy | lead | before the first tape-sample visit | answered | From the free pilot (Recommended): the monthly tape sample starts at Rollout step 5 | komy; user-turn:2026-12-28/Q-158: From the free pilot (Recommended) |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |
@@ -297,15 +300,15 @@ Current-handoff: v005
 | ID | Acceptance-owner | State | Human | Wording | Receipt | Risk-digest |
 | --- | --- | --- | --- | --- | --- | --- |
 | RISK-101 | risk-owner | accepted | komy | Accept and approve | user-turn:2026-12-24/Accept and approve | sha256:40eded09d8c96ae68f1ba2ee9683cb489626e7628d9b6cf26a44ac3801071991 |
-| RISK-102 | risk-owner | accepted | komy | Accept and approve | user-turn:2026-12-24/Accept and approve | sha256:481b2b6d8b6e9689f679d800568cd16d167d57daafdfea1850034970f33abcd2 |
+| RISK-102 | risk-owner | accepted | komy | Accept all five (Recommended) | user-turn:2026-12-28/Re-accept: Accept all five (Recommended) | sha256:733a8958768524d46e4ebda88e4a48e2f26fcdfcb7644f7e0f31521c3e47a29d |
 | RISK-103 | risk-owner | accepted | komy | Accept and approve | user-turn:2026-12-24/Accept and approve | sha256:f74f9ea57064db1b7ad563f01fa857a8eb4a0e0471ef6c48c7a610c6618e838a |
-| RISK-104 | risk-owner | accepted | komy | Accept and approve | user-turn:2026-12-24/Accept and approve | sha256:44aaabf4dd3c7e2ed9986f0316f1e31b1424aeb34be7963c3ad0bdd3a43c8e01 |
+| RISK-104 | risk-owner | accepted | komy | Accept all five (Recommended) | user-turn:2026-12-28/Re-accept: Accept all five (Recommended) | sha256:1814ee908fa5a46db9d76b608f9b209036ce13f4214ae63dc0b7aa53ec165779 |
 | RISK-105 | risk-owner | accepted | komy | Accept and approve | user-turn:2026-12-24/Accept and approve | sha256:a4b0e9d10ec351f4540c62112f80db64a866aa358d51065670ea1d90754ea7c0 |
 | RISK-106 | risk-owner | accepted | komy | Accept and approve | user-turn:2026-12-24/Accept and approve | sha256:db44dc351cefe1f945d8a63eee7ea248ecc17a9a367426582c59dfd6cecffbdc |
 | RISK-107 | risk-owner | accepted | komy | Accept and approve | user-turn:2026-12-24/Accept and approve | sha256:a7465a8b4437845401bde61342bcd112a08d637424fb53a82f52776b980d7be9 |
-| RISK-108 | risk-owner | accepted | komy | Accept and approve | user-turn:2026-12-24/Accept and approve | sha256:efc0008f09248dad5abc618c30989a4b147a9bff8cf3f1f6ab954f1f482f2dd6 |
-| RISK-109 | risk-owner | accepted | komy | Accept and approve | user-turn:2026-12-24/Accept and approve | sha256:42370957b03d39305ae29a5da7224dfa37b8bcbe40f96d5392ebc1df29ea5dc1 |
-| RISK-110 | risk-owner | accepted | komy | Accept and approve | user-turn:2026-12-24/Accept and approve | sha256:daaaffb03aae130a8a4def30fdef1627370278e3f2c0609430a1dfc3a61b0cc1 |
+| RISK-108 | risk-owner | accepted | komy | Accept both (Recommended): phone app fixes depend on Google Play review, and a faulty filming or size screen stays on phones until the next release | user-turn:2026-12-28/Two risks: Accept both (Recommended) | sha256:b7b264fd5bddff788159ba196c4cd9ea28871f037cfea327dc1d1253d3492ce0 |
+| RISK-109 | risk-owner | accepted | komy | Accept all five (Recommended) | user-turn:2026-12-28/Re-accept: Accept all five (Recommended) | sha256:5d88e4d66c9f09aba71de92217a0cf00236657add55669026f957c01f2ffad05 |
+| RISK-110 | risk-owner | accepted | komy | Accept all five (Recommended) | user-turn:2026-12-28/Re-accept: Accept all five (Recommended) | sha256:daaaffb03aae130a8a4def30fdef1627370278e3f2c0609430a1dfc3a61b0cc1 |
 | RISK-111 | risk-owner | accepted | komy | Accept and approve | user-turn:2026-12-24/Accept and approve | sha256:77f93dcaa07cd6e79600ca96b770fc4fe2bd3fc86181b42d1c0951e029b82e55 |
 | RISK-113 | risk-owner | accepted | komy | Accept and approve | user-turn:2026-12-24/Accept and approve | sha256:e0364f34d41124ad56c6c37b7c5c343dc9c8687fae222a7e4bd64c3527e11d3d |
 | RISK-114 | risk-owner | accepted | komy | Accept and approve | user-turn:2026-12-24/Accept and approve | sha256:257841a968829c3369ed6cb511e2e9137f22d23142c3ba5add510151b425ebef |
@@ -313,12 +316,12 @@ Current-handoff: v005
 | RISK-116 | risk-owner | accepted | komy | Accept and approve | user-turn:2026-12-24/Accept and approve | sha256:e7742ae825fb100c95d2a1eedeb9c7538f75e638c65e927fa5227f6a1ee97472 |
 | RISK-117 | sponsor | accepted | komy | Accept and approve | user-turn:2026-12-24/Accept and approve | sha256:77b055fddc53ab82d8c2db4d8c56fdce3e1a6a2b1cb044f3fc79826e9724c590 |
 | RISK-118 | risk-owner | accepted | komy | Accept and approve | user-turn:2026-12-24/Accept and approve | sha256:2103f0807458b9a047b96d02d349338b5526d2a35f3f6d1069a0ca488c4c0841 |
-| RISK-119 | risk-owner | accepted | komy | Accept and approve | user-turn:2026-12-24/Accept and approve | sha256:fc5af5a42750c0ae75733579d27a04f0e4a5fcc332ccf11df7b35085bb4beed6 |
+| RISK-119 | risk-owner | accepted | komy | Accept all five (Recommended) | user-turn:2026-12-28/Re-accept: Accept all five (Recommended) | sha256:8c14597a5fe4ea1ef530c2dd9665f1eca3b20c6edf4db736c2e3f9b5264b2723 |
 | RISK-120 | risk-owner | accepted | komy | Accept and approve | user-turn:2026-12-24/Accept and approve | sha256:463c966363e24b010d0550c6e97f6c894d3b30224b1719c4041ec4eed523c8d5 |
 | RISK-121 | risk-owner | accepted | komy | Accept and approve | user-turn:2026-12-24/Accept and approve | sha256:9130017dcb43da056ee13ad16a1f56fa167d2dbf90df39bb3c98307bfbbf3ffa |
 | RISK-122 | risk-owner | accepted | komy | Accept and approve | user-turn:2026-12-24/Accept and approve | sha256:f32582283c9cfd6d4f0ffd271ee40f79efc5866f8c79eb64342a7c64437a6a0d |
-| RISK-123 | risk-owner | accepted | komy | Accept and approve | user-turn:2026-12-24/Accept and approve | sha256:28bd0be3f80f361fd149c21fa4ccf080afc300faacd08222e2966e5c050776ab |
-| RISK-124 | risk-owner | accepted | komy | Accept and approve | user-turn:2026-12-24/Accept and approve | sha256:b51a7b3eec0fd5199ffe2677eef3c89b6f15204e71588d226d04b13acc148937 |
+| RISK-123 | risk-owner | accepted | komy | Accept both (Recommended): a real person, home or fee could reach the live app before the check-in test and the payment provider's reply, if the launch rule were broken | user-turn:2026-12-28/Two risks: Accept both (Recommended) | sha256:0c86105485a3330316242a2c0a794623cdfcec50df1da5eb5dde2538bb66ed85 |
+| RISK-124 | risk-owner | accepted | komy | Accept both (Recommended): in rare cases after a server restore, a renter may get no refund where the landlord was already paid, and some cases are decided by support on incomplete facts | user-turn:2026-12-28/Risks: Accept both (Recommended) | sha256:94bcb8f80d2d9dbdedc53c77382743997254fcfd669c1ec7b6650ddedc157d33 |
 | RISK-001 | risk-owner | accepted | komy | Accept all 20 | user-turn:2026-12-24/Accept all 20 | sha256:8a0ab8a95da2f5f14f7d7934103dee04bfd32994b6cf54720bd6a8d83c222484 |
 | RISK-002 | risk-owner | accepted | komy | Accept all 20 | user-turn:2026-12-24/Accept all 20 | sha256:c8f2c3d151089ce3b1f51ba7294fea748aad40ffdac720415faefa1d01be0fb3 |
 | RISK-003 | risk-owner | accepted | komy | Accept all 20 | user-turn:2026-12-24/Accept all 20 | sha256:02af45563b36eb7e1e41e5367a003a14b60b0f74f000641794591df94c1f6baf |
@@ -335,13 +338,13 @@ Current-handoff: v005
 | RISK-014 | risk-owner | accepted | komy | Accept all 20 | user-turn:2026-12-24/Accept all 20 | sha256:6e05de747d1ee5f6b9ca9ad31933de6ac31b8c173974d6fb6ab4756ee563c2f3 |
 | RISK-015 | risk-owner | accepted | komy | Accept all 20 | user-turn:2026-12-24/Accept all 20 | sha256:953ad7b53d9fe936533f5ac10dcf96b6c22184b2dc7e3e3c8c4e9b5dafe0b89b |
 | RISK-016 | risk-owner | accepted | komy | Accept all 20 | user-turn:2026-12-24/Accept all 20 | sha256:7f4fddb6bdc0eb3252a70fc502d762f2c5b7e9cadd0e84cf1999b5d0c801ca34 |
-| RISK-017 | risk-owner | accepted | komy | Accept all 20 | user-turn:2026-12-24/Accept all 20 | sha256:b08a392224e8117a976400bf59489fd4a5daf35d2fc3a5f28c168c8959a9959f |
+| RISK-017 | risk-owner | accepted | komy | Accept both (Recommended): typed-in sizes may be wrong or inflated, and are caught only by a renter's tape at a viewing or the monthly check | user-turn:2026-12-28/Risks: Accept both (Recommended) | sha256:b50de84834ab3083c241f806d9c6224706ada62812ad63fe0317e43ebe82b408 |
 | RISK-018 | risk-owner | accepted | komy | Accept all 20 | user-turn:2026-12-24/Accept all 20 | sha256:c455e8711e56cd48ddb81e6b36267b47bc2b3659a3ad78dcdb6b1195620d28e2 |
 | RISK-019 | risk-owner | accepted | komy | Accept all 20 | user-turn:2026-12-24/Accept all 20 | sha256:d9adb4ae809a400a7158be5f2098214e41308c45274a0f3fc8d7be468601b1ce |
 | RISK-020 | risk-owner | accepted | komy | Accept all 20 | user-turn:2026-12-24/Accept all 20 | sha256:f588a36d56ca7b93b404a075066d074abccb93ea451fb9e7cd6dfa46b0a413be |
 
 ## Coverage
-Coverage: requirements v017 sha256:cf8935b3bf6b96300a27f0318e071dcc9250df93bef36fcac5de1ed8d30164c1: stage=requirements nodes=151 outcomes=1 requirements=89 verified=89 sliced=0 tasks=0
+Coverage: design v011 sha256:47ea5c1f26a05cd702e294f3c3645c1d436dafa7d29ed801d6124fe05b18ffbc: stage=design nodes=210 outcomes=1 requirements=112 verified=112 sliced=0 tasks=0
 
 ## Invalidations
 | When | From-gate | Impact | Invalidated | Reason | Human | Receipt |
@@ -444,3 +447,4 @@ Coverage: requirements v017 sha256:cf8935b3bf6b96300a27f0318e071dcc9250df93bef36
 | 2026-12-28T18:22:05Z | design-approval | design-rework | system-designer | komy (architect) sends design v010 back to apply Q-152 to Q-155 and design-007 findings F-035 to F-038 — komy: "Send back to fix (Recommended)" [user-turn:2026-12-28/Send back to fix (Recommended), apply Q-152 to Q-155] |
 | 2026-12-28T18:26:39Z | design-rework | design-review | architecture-reviewer | design v011 frozen, applies Q-152 to Q-155 and design-007 F-035 to F-038 |
 | 2026-12-28T18:30:26Z | design-review | design-approval | human:komy (architect) | reviews/design-008.md PASS on v011 (sha256:47ea5c1f26a05cd702e294f3c3645c1d436dafa7d29ed801d6124fe05b18ffbc), low findings F-039 to F-041 |
+| 2026-12-28T18:34:53Z | design-approval | design-approved | delivery-slicer | design v011 approved by komy (data-owner) against sha256:47ea5c1f26a05cd702e294f3c3645c1d436dafa7d29ed801d6124fe05b18ffbc |

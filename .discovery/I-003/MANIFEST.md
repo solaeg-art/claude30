@@ -10,12 +10,12 @@
 Initiative: I-003
 Title: Rental home app with checked video tours (Kenya first, Qatar later)
 Created: 2026-12-18T08:27:53Z
-Status: delivery-approval
-Current-owner: human:komy (product-owner)
+Status: slicing
+Current-owner: delivery-slicer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: delivery v002 frozen (sha256:cb7947481dfde3ffdc213d78504083849ed61596d34b19198b68327a65d86ce8), SLICE-001 now check-in trial only → next: human:komy (product-owner)
+Latest-handoff: delivery v002 approved by komy (delivery-rep) against sha256:cb7947481dfde3ffdc213d78504083849ed61596d34b19198b68327a65d86ce8; draft the Now-slice handoff packet → next: delivery-slicer
 
 ## Profile
 Profile: sensitive
@@ -55,7 +55,7 @@ Agent-toolkit-commit: 2db06e7f2ed25721f86de3aa95561f166d9c67c8
 ## Baselines
 Current-requirements: v017
 Current-design: v011
-Current-delivery: v001
+Current-delivery: v002
 Current-handoff: v005
 
 | Key | Type | Version | Hash | State |
@@ -94,7 +94,7 @@ Current-handoff: v005
 | design/v009 | design | v009 | sha256:e3ea99d22bc5164329a313c9fbb956f23aeba938f4d08fb6fdf5497ff80cce62 | withdrawn |
 | design/v010 | design | v010 | sha256:282f7ff85998e71533a3432b28e5e3578857c66b0132593ea8dd5b3915abcec9 | withdrawn |
 | design/v011 | design | v011 | sha256:47ea5c1f26a05cd702e294f3c3645c1d436dafa7d29ed801d6124fe05b18ffbc | approved |
-| delivery/v002 | delivery | v002 | sha256:cb7947481dfde3ffdc213d78504083849ed61596d34b19198b68327a65d86ce8 | candidate |
+| delivery/v002 | delivery | v002 | sha256:cb7947481dfde3ffdc213d78504083849ed61596d34b19198b68327a65d86ce8 | approved |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -110,6 +110,8 @@ Current-handoff: v005
 | design/v011 | sha256:47ea5c1f26a05cd702e294f3c3645c1d436dafa7d29ed801d6124fe05b18ffbc | komy | architect | 2026-12-28T18:34:33Z | Approve design (Recommended) | user-turn:2026-12-28/Approve design (Recommended) | architect: no camera measuring, sizes typed in and linked to the tour, Android-first app plus web (DEC-014), Q-156 to Q-158 carried into delivery |
 | design/v011 | sha256:47ea5c1f26a05cd702e294f3c3645c1d436dafa7d29ed801d6124fe05b18ffbc | komy | risk-owner | 2026-12-28T18:34:51Z | Approve design (Recommended) | user-turn:2026-12-28/Approve design (Recommended) | risk-owner: RISK-017, RISK-102, RISK-104, RISK-108, RISK-109, RISK-110, RISK-119, RISK-123, RISK-124 accepted on their v011 or v017 wording, other residual risks unchanged |
 | design/v011 | sha256:47ea5c1f26a05cd702e294f3c3645c1d436dafa7d29ed801d6124fe05b18ffbc | komy | data-owner | 2026-12-28T18:34:52Z | Approve design (Recommended) | user-turn:2026-12-28/Approve design (Recommended) | data-owner: tape-sample records and photos kept 2 years (Q-153), request journal kept 7 days (Q-154), other data handling unchanged |
+| delivery/v002 | sha256:cb7947481dfde3ffdc213d78504083849ed61596d34b19198b68327a65d86ce8 | komy | product-owner | 2026-12-28T18:44:03Z | Approve plan (Recommended) | user-turn:2026-12-28/Approve plan (Recommended) | product-owner: SLICE-001 is the check-in trial only, later slices keep their order with typed-in sizes, the monthly tape sample from the free pilot and the size-when-paid rule |
+| delivery/v002 | sha256:cb7947481dfde3ffdc213d78504083849ed61596d34b19198b68327a65d86ce8 | komy | delivery-rep | 2026-12-28T18:44:03Z | Approve plan (Recommended) | user-turn:2026-12-28/Approve plan (Recommended) | delivery-rep: the check-in trial is doable with the named person, phones and 12 homes, a new check-in-only build first (Q-159), lister phone chosen in Kenya (Q-160) |
 
 ## Questions
 | ID | Class | Gate | Question | Answer-owner | Resolution-owner | Due | State | Answer | Receipt |
@@ -272,8 +274,8 @@ Current-handoff: v005
 | Q-156 | non-blocking | 4 | PQ-157: how long may a listing stay under review after the tape sample finds a size more than 5% off, before the lister corrects it? (A) no time limit, it stays paused until corrected, or (B) a time limit komy names, after which it is taken down until corrected, with no refund or strike. | komy | lead | before the first tape-sample visit | answered | No limit, paused until fixed (Recommended): option A | komy; user-turn:2026-12-28/Q-156: No limit, paused until fixed (Recommended) |
 | Q-157 | non-blocking | 4 | F-040: when a lister corrects a size while a renter's hold is running, which size does that renter's mismatch check compare against: the size shown when the renter paid, or the corrected one? | komy | lead | before the first tape-sample visit | answered | Size when they paid (Recommended): the renter's mismatch check uses the size shown when the renter paid | komy; user-turn:2026-12-28/Q-157: Size when they paid (Recommended) |
 | Q-158 | non-blocking | 4 | F-039: does the monthly tape sample of 5 listings start in the no-money pilot (Rollout step 5) or only once real fees start (step 6)? | komy | lead | before the first tape-sample visit | answered | From the free pilot (Recommended): the monthly tape sample starts at Rollout step 5 | komy; user-turn:2026-12-28/Q-158: From the free pilot (Recommended) |
-| Q-159 | non-blocking | 5 | PQ-159: does the check-in-only trial need a new build? (A) use 0.1.1 as it is and skip measuring steps, (B) keep 0.1.1 and rewrite the instructions and report for check-in only, (C) a new check-in-only build without measuring, AR or camera, reinstalled on each phone. | komy | lead | before the Gate 6 packet | open | — | none |
-| Q-160 | non-blocking | 5 | PQ-161: which phone records the reference points (the lister phone) in the check-in trial, and which week is the field run? | komy | lead | before the field run | open | — | none |
+| Q-159 | non-blocking | 5 | PQ-159: does the check-in-only trial need a new build? (A) use 0.1.1 as it is and skip measuring steps, (B) keep 0.1.1 and rewrite the instructions and report for check-in only, (C) a new check-in-only build without measuring, AR or camera, reinstalled on each phone. | komy | lead | before the Gate 6 packet | answered | New check-in-only version (Recommended): option C | komy; user-turn:2026-12-28/Q-159: New check-in-only version (Recommended) |
+| Q-160 | non-blocking | 5 | PQ-161: which phone records the reference points (the lister phone) in the check-in trial, and which week is the field run? | komy | lead | before the field run | answered | Let Kenya choose: the person in Kenya picks the lister phone, the same phone for every home. Week not given. | komy; user-turn:2026-12-28/Q-160: Let Kenya choose |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |
@@ -347,7 +349,7 @@ Current-handoff: v005
 | RISK-020 | risk-owner | accepted | komy | Accept all 20 | user-turn:2026-12-24/Accept all 20 | sha256:f588a36d56ca7b93b404a075066d074abccb93ea451fb9e7cd6dfa46b0a413be |
 
 ## Coverage
-Coverage: design v011 sha256:47ea5c1f26a05cd702e294f3c3645c1d436dafa7d29ed801d6124fe05b18ffbc: stage=design nodes=210 outcomes=1 requirements=112 verified=112 sliced=0 tasks=0
+Coverage: delivery v002 sha256:cb7947481dfde3ffdc213d78504083849ed61596d34b19198b68327a65d86ce8: stage=delivery nodes=222 outcomes=1 requirements=112 verified=112 sliced=112 tasks=0
 
 ## Invalidations
 | When | From-gate | Impact | Invalidated | Reason | Human | Receipt |
@@ -453,3 +455,4 @@ Coverage: design v011 sha256:47ea5c1f26a05cd702e294f3c3645c1d436dafa7d29ed801d61
 | 2026-12-28T18:34:53Z | design-approval | design-approved | delivery-slicer | design v011 approved by komy (data-owner) against sha256:47ea5c1f26a05cd702e294f3c3645c1d436dafa7d29ed801d6124fe05b18ffbc |
 | 2026-12-28T18:35:11Z | design-approved | slicing | delivery-slicer | design v011 approved |
 | 2026-12-28T18:43:04Z | slicing | delivery-approval | human:komy (product-owner) | delivery v002 frozen (sha256:cb7947481dfde3ffdc213d78504083849ed61596d34b19198b68327a65d86ce8), SLICE-001 now check-in trial only |
+| 2026-12-28T18:44:03Z | delivery-approval | slicing | delivery-slicer | delivery v002 approved by komy (delivery-rep) against sha256:cb7947481dfde3ffdc213d78504083849ed61596d34b19198b68327a65d86ce8; draft the Now-slice handoff packet |

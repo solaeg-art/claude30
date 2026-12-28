@@ -15,7 +15,7 @@ Current-owner: lead (coordinating decisions owned by human:komy (product-owner);
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: DEC-012, DEC-013, DEC-014 proposed (Q-146 follow-up, F-059) → next: lead (coordinating decisions owned by human:komy (product-owner); human:komy (risk-owner))
+Latest-handoff: DEC-015 and DEC-016 proposed, re-filing DEC-012 and DEC-013 with semicolon-free headings → next: lead (coordinating decisions owned by human:komy (product-owner); human:komy (risk-owner))
 
 ## Profile
 Profile: sensitive
@@ -278,6 +278,8 @@ Current-handoff: v005
 | DEC-012 | 3 | risk-owner | proposed | sha256:66344c9539166af2c19578284a82c0a3beeab5b8444ea10cc83801e8be6191af | none |
 | DEC-013 | 3 | product-owner | proposed | sha256:c8d0ce08bfef4cd2720879ad1f817e844966c26b2aab070860ba733bd1264b21 | none |
 | DEC-014 | 3 | product-owner | decided | sha256:32994befdd7a9022a2e3739a63c94b8a79d45d9805f3b9de86a6b49da2d30d54 | none |
+| DEC-015 | 3 | risk-owner | proposed | sha256:4d3ccd07e52133baabd8300cb6609dd1a1b7819688f70c1d9b8a6f8f727f8c27 | none |
+| DEC-016 | 3 | product-owner | proposed | sha256:1c8178e3ea409238679818a626a91d064e8651a39962f7f848e081fbdbe20d87 | none |
 
 ## Risks
 | ID | Acceptance-owner | State | Human | Wording | Receipt | Risk-digest |
@@ -419,3 +421,5 @@ Coverage: requirements v017 sha256:cf8935b3bf6b96300a27f0318e071dcc9250df93bef36
 | 2026-12-28T17:42:58Z | requirements-review | requirements-approval | human:komy (product-owner) | reviews/requirements-014.md PASS on v017 (sha256:cf8935b3bf6b96300a27f0318e071dcc9250df93bef36fcac5de1ed8d30164c1), F-058 and F-059 low |
 | 2026-12-28T17:44:00Z | requirements-approval | requirements-approved | system-designer | requirements v017 approved by komy (product-owner) against sha256:cf8935b3bf6b96300a27f0318e071dcc9250df93bef36fcac5de1ed8d30164c1 |
 | 2026-12-28T17:50:43Z | requirements-approved | options-review | lead (coordinating decisions owned by human:komy (product-owner); human:komy (risk-owner)) | DEC-012, DEC-013, DEC-014 proposed (Q-146 follow-up, F-059) |
+| 2026-12-28T17:52:47Z | options-review | options-rework | system-designer | DEC-012 and DEC-013 option headings contain semicolons, which the pex guard refuses in commands. komy asked to re-file them with the same content and semicolon-free headings. — komy: "Re-file them" [user-turn:2026-12-28/Re-file them] |
+| 2026-12-28T17:54:52Z | options-rework | options-review | lead (coordinating decisions owned by human:komy (product-owner); human:komy (risk-owner)) | DEC-015 and DEC-016 proposed, re-filing DEC-012 and DEC-013 with semicolon-free headings |

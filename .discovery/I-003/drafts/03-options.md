@@ -36,11 +36,14 @@
 > a condition before anything real, so the live service could never open.
 > Three new records are proposed so that no decided record depends on
 > SPIKE-001 or camera measuring:
-> - DEC-012 (risk-owner) supersedes DEC-010: what replaces the measuring
->   trial in the "nothing real until" condition; also the record Q-116 asked
->   for (Q-151).
-> - DEC-013 (product-owner) supersedes DEC-011: the same check-in method,
->   with the condition restated without SPIKE-001.
+> - DEC-015 (risk-owner) supersedes DEC-012, which superseded DEC-010: what
+>   replaces the measuring trial in the "nothing real until" condition; also
+>   the record Q-116 asked for (Q-151).
+> - DEC-016 (product-owner) supersedes DEC-013, which superseded DEC-011:
+>   the same check-in method, with the condition restated without SPIKE-001.
+> - DEC-015 and DEC-016 re-file DEC-012 and DEC-013 with the same content
+>   and options, at komy's request ("Re-file them"), because their option
+>   headings contained semicolons and could not be decided.
 > - DEC-014 (product-owner) supersedes DEC-001: the phone app restated
 >   without camera measuring as a reason and without native measuring code.
 > DEC-003, DEC-005, DEC-007, DEC-008 and DEC-009 are not affected (DEC-009
@@ -52,7 +55,7 @@
 ## Now, after Q-146, in plain words, for komy
 Three choices need your decision again, because the measuring test is gone:
 
-1. **What replaces the measuring test before anything real (DEC-012,
+1. **What replaces the measuring test before anything real (DEC-015,
    risk-owner).** Recommended: nothing. Sizes are typed in by hand as you
    chose, guarded by the label, the 5% rule, the renter's check at the
    viewing and strikes. Nothing checks sizes before launch, so the risk that
@@ -60,7 +63,7 @@ Three choices need your decision again, because the measuring test is gone:
    after-launch tape sample (Q-150) still needs numbers. Alternatives: a
    short hand-measuring check on the check-in test day, or a tape check of
    pilot listings before real fees.
-2. **The check-in rule and the "nothing real until" list (DEC-013,
+2. **The check-in rule and the "nothing real until" list (DEC-016,
    product-owner).** Recommended: the same check-in method; nothing real
    until the check-in test passes and the payment company confirms in
    writing. Alternative: let the no-money pilot start before the payment
@@ -119,7 +122,7 @@ direction still stands is put to komy in DEC-009.
 | # | Driver | From | Why it decides between paths |
 | --- | --- | --- | --- |
 | D1 | Tours and street clips are filmed only inside the app, never added from a stored file, each with filming date and location; 3 to 8 minutes, up to 12 for homes with more than 4 bedrooms | BR-001, FR-005, FR-007, NFR-002, VER-005, VER-006, VER-024 | Needs firm control of the camera and of where a video comes from; separates a phone app from a web page (DEC-001) |
-| D2 | Since v017 (Q-146): floor area of every room, bathroom and balcony measured by tape, typed in during registration and labelled "measured by hand"; no camera measuring; each shown size within 5% of the tape floor area (R-34, Q-149); nothing checks sizes before launch, only renters' tape checks at viewings, mismatch alerts and an after-launch sample whose size is open (Q-150); RISK-017 open, Residual: yes. (Until v015: camera measuring with a hand fallback.) | BR-010, FR-008, FR-013, NFR-005, RISK-017, VER-007, VER-012, VER-039 (Q-050, Q-060, Q-146, Q-149) | No longer decides a measuring technology or which phones are supported; decides what, if anything, checks sizes before anything real (DEC-012), and removes measuring as a reason for a phone app (DEC-014) |
+| D2 | Since v017 (Q-146): floor area of every room, bathroom and balcony measured by tape, typed in during registration and labelled "measured by hand"; no camera measuring; each shown size within 5% of the tape floor area (R-34, Q-149); nothing checks sizes before launch, only renters' tape checks at viewings, mismatch alerts and an after-launch sample whose size is open (Q-150); RISK-017 open, Residual: yes. (Until v015: camera measuring with a hand fallback.) | BR-010, FR-008, FR-013, NFR-005, RISK-017, VER-007, VER-012, VER-039 (Q-050, Q-060, Q-146, Q-149) | No longer decides a measuring technology or which phones are supported; decides what, if anything, checks sizes before anything real (DEC-015), and removes measuring as a reason for a phone app (DEC-014) |
 | D3 | The hold is a step-by-step state flow covering every timer combination, bound by komy's outcomes, with an automated test with a controlled clock for every path; one row per hold; precedence kept | BR-008, FR-020, FR-021, FR-029, FR-031, NFR-001, CON-007, RISK-020, VER-055, VER-056 | The core logic is particular to this product; ready-made marketplace software would have to bend to it, or it to the software (DEC-002) |
 | D4 | Reservation fees held by a licensed payment provider, not the app, then paid only to the landlord's own account or refunded within 3 days on the app's instruction; one monthly subscription per lister with 7 days' grace; since v013: a payment not confirmed by the provider in 10 minutes starts no hold and a later confirmation is refunded automatically (E16 (a)), a reversal during a hold ends it (E16 (b)), landlord money in E5 and E13 waits 24 hours, and the longest hold grows by the 24-hour no-show wait and any outage time | BR-007, BR-008, CON-004, FR-003, FR-021, FR-028, NFR-006, RISK-004, RISK-008, RISK-014, VER-043, VER-048 (Q-090, Q-093, Q-098, Q-103) | Decides the payment route and whether komy's business ever holds renters' money (DEC-003); the provider must confirm or fail a payment in 10 minutes, report reversals, and hold a fee for the flow's longest hold (DEC-009) |
 | D5 | Timed duties: lister answers in 12 hours, check-in within 30 minutes, 5 signing days, support decisions in 24 hours, 48 hours or 3 days; since v013 also 10 minutes for payment confirmation, 24 hours for landlord money in E5 and E13, 24 hours for a check-in made without signal, and every hold deadline inside an outage moves later by the outage's length (E16 (c)); holds end within 5 minutes of the flow's moment | NFR-001, NFR-007, NFR-008, NFR-009, NFR-011, FR-021, FR-029, CON-007 (Q-090, Q-093, Q-101) | People must be told promptly on their phones, and the server's clock, not the phone's, must decide; outages must be recorded so deadlines can move (DEC-001, DEC-007) |
@@ -129,7 +132,7 @@ direction still stands is put to komy in DEC-009.
 | D9 | Renters browse without an account, share homes, and need only name and phone to reserve; renters distrust paying before viewing; 50 reservations a month by end of 2027 | BR-005, FR-012, FR-017, FR-019, OUTCOME-001, RISK-001, RISK-015, VER-011, VER-016 | Low effort for renters favours something that opens from a shared link without installing (DEC-001) |
 | D10 | komy is solo, non-technical and works from an Android tablet; the building team is agent-based; who runs support and the budget are open | brief "Requester and context", CLAUDE.md, SRC-003, Q-012 | Penalises options that need many consoles, manual daily steps, or skills only a human developer has; whatever is built must be buildable and testable by agents in cloud sessions (all DECs) |
 | D11 | Tours are long videos (3 to 12 minutes) uploaded from phones; since v013 (Q-095, Q-102, answering Q-029): uploads cut by a lost signal resume without refilming, 9 of 10 tours start within 5 seconds on a mid-range Android phone with about 5 megabits per second 4G, and the app is available 99.5% of each month | NFR-002, NFR-011, NFR-012, NFR-013, FR-005 | Favours resumable uploads, bought video storage and streaming, and a phone app over web pages; affects DEC-001 and DEC-007 |
-| D12 | Data policy: no personal data in model context or artifacts; tests use made-up data; field trials (now the check-in trial, and any hand-measuring check under DEC-012 Option B) use real empty rooms with no people or personal belongings | MANIFEST data handling policy, SRC-004, VER-044 | Sets how the spikes are run and recorded (Spikes below) |
+| D12 | Data policy: no personal data in model context or artifacts; tests use made-up data; field trials (now the check-in trial, and any hand-measuring check under DEC-015 Option B) use real empty rooms with no people or personal belongings | MANIFEST data handling policy, SRC-004, VER-044 | Sets how the spikes are run and recorded (Spikes below) |
 | D13 | Fee amounts and running budget are not set | Q-030, Q-012 | Cost can only be compared in kind (one-off, per month, per transaction), not in shillings; any bought service's prices must come from research |
 | D14 | Android phones first at launch, iPhone later when komy decides (Q-096, answering PQ-85) | CON-008, VER-059 | Removes the iPhone build service and Apple membership from launch; meets DEC-001's pre-stated condition for showing that record again, so only a passing SPIKE-002 remains (DEC-001, DEC-009) |
 
@@ -137,11 +140,11 @@ direction still stands is put to komy in DEC-009.
 | Path | Considered? | Summary | Decision record |
 | --- | --- | --- | --- |
 | Do nothing | yes, and out | No app; renters keep using portals, social media and paid viewings with copied listings and pay-to-secure scams (SRC-007). Fails GOAL-001 and OUTCOME-001. Kept as each DEC's defer consequence | n/a (each DEC's Defer/status quo) |
-| Process change | yes, in | Since Q-146, hand measurement by tape is the normal and only method (FR-013); whether a process check of sizes is added before anything real is DEC-012 (Options B and C). Earlier: komy's own fallback and possible normal method (Q-050, DEC-004 Option C). The support team's manual decisions (alerts, reports, disagreements) are already part of the requirements. A Kenyan specialist review before the payment route is fixed (Q-015, DEC-003) is a process step, not software. A manual "landlord pays renter back" route is out: CON-004 and FR-021 put the money with a licensed provider | DEC-003, DEC-004 |
+| Process change | yes, in | Since Q-146, hand measurement by tape is the normal and only method (FR-013); whether a process check of sizes is added before anything real is DEC-015 (Options B and C). Earlier: komy's own fallback and possible normal method (Q-050, DEC-004 Option C). The support team's manual decisions (alerts, reports, disagreements) are already part of the requirements. A Kenyan specialist review before the payment route is fixed (Q-015, DEC-003) is a process step, not software. A manual "landlord pays renter back" route is out: CON-004 and FR-021 put the money with a licensed provider | DEC-003, DEC-004 |
 | Reuse existing | yes, limited | No system exists for this product (greenfield, brief "Brownfield baseline"). komy's earlier Kenyan projects (I-001, I-002) offer working patterns, not code to share: a two-language catalogue with Swahili (I-001 DEC-008) and the habit of a separate deletion ledger. Their repository is for a different product and CON-001 asks for separate repositories, so it is not a starting point. Within I-003, the Qatar repository can reuse the Kenya one (DEC-005) | DEC-005 |
 | Buy | yes, in for commodity parts | Payment collection, holding and payout (DEC-003); text-message codes for sign-up and tenant permission (FR-001, FR-019, FR-035); video storage and streaming for tours (D11); live video calls (FR-018); maps and travel time for the commute check (FR-015). Buying a whole rental-listing product is compared in DEC-002 and is out for the core because of D3 and D7. Buying 3D-tour capture (SRC-007 Q15 shows a vendor service at 48 to 72 hours per tour) is out: FR-005 requires the lister to film in the app | DEC-002, DEC-003 |
 | Configure | yes, compared | A hosted marketplace builder configured for rentals, with custom code added for the hold flow, is DEC-002 Option B. Configuration of bought services (payment provider's marketplace settings, store listings for the app) is in under every option | DEC-002 |
-| Build | yes, in for the core | The core: lister registration and approval queue, listings, guided filming and size entry by hand in the app (camera measuring dropped, Q-146), holds as a tested state flow (CON-007), strikes, support desk, data deletion schedule, guardrail report. Built by the agent-based building team | DEC-014 (was DEC-001), DEC-007, DEC-012, DEC-013 |
+| Build | yes, in for the core | The core: lister registration and approval queue, listings, guided filming and size entry by hand in the app (camera measuring dropped, Q-146), holds as a tested state flow (CON-007), strikes, support desk, data deletion schedule, guardrail report. Built by the agent-based building team | DEC-014 (was DEC-001), DEC-007, DEC-015, DEC-016 |
 
 Also considered and out, with the reason:
 - A team check of every home before the first renter: komy chose renter
@@ -232,14 +235,14 @@ Status after Q-146 (2026-12-28):
 - SPIKE-001 is withdrawn and will never run (Q-146, VER-039); RQ-002's
   measuring findings (SRC-026) no longer bear on any open choice. Q-082,
   Q-083 and Q-124 no longer apply.
-- SPIKE-003 stays, with the same question and pass rule (DEC-013). It no
+- SPIKE-003 stays, with the same question and pass rule (DEC-016). It no
   longer runs inside SPIKE-001's field days: timebox about 1 day for a
   throwaway location-only Android test app plus half to one field day
   (designer estimate, unverified). Who runs it must be named again, since
   Q-083 no longer applies (proposed question below).
 - SPIKE-002 is unchanged and can share SPIKE-003's field day; if it passes,
   the install choice (now DEC-014) is shown again (DEC-009).
-- Only under DEC-012 Option B: a hand-measuring check on the same field
+- Only under DEC-015 Option B: a hand-measuring check on the same field
   day (about half a day; at least 19 of 20 areas within 5% of a second tape
   measurement and none worse than 10%, pass line for the risk-owner to set).
 
@@ -260,9 +263,9 @@ ids):
 
 | Id | Question | Class | Answer owner | Why it matters |
 | --- | --- | --- | --- | --- |
-| PQ-152 (proposed) | Q-083 (who runs the field test in Kenya) no longer applies now the measuring test is gone. Will the person you have in Kenya still run the check-in test (SPIKE-003) and the web-page test (SPIKE-002) on one field day, with which Android phones, in which empty homes, and in which week? | blocking for SPIKE-003, so before the first real person, home or fee (DEC-013); non-blocking for design approval | delivery-rep | SPIKE-003 is in the "nothing real until" condition and needs a person holding phones in real empty homes; without one, the live service still cannot open |
-| Q-151 (recorded, open; designer proposal) | Proposed handling: deciding DEC-012 answers Q-151. If komy says Q-146 was itself the Q-116 decision, DEC-012 is still needed, because DEC-010's launch condition must be replaced by a decided record (F-059); DEC-012 then records it. Ask Q-151 together with DEC-012, or close it as answered by DEC-012 | non-blocking (before design approval) | risk-owner (Q-116 was DEC-010's, risk-owner) | Avoids a second, separate answer that could contradict DEC-012 |
-| Q-150 (recorded, open) | After-launch tape sample: how many listings, how often, who | non-blocking under DEC-012 Options A and B; blocking before design approval under Option C (the sample becomes the fee gate) | risk-owner; product-owner for who does it | With SPIKE-001 gone it is the only planned check of sizes apart from renters' tapes (NFR-005, VER-007, RISK-017) |
+| PQ-152 (proposed) | Q-083 (who runs the field test in Kenya) no longer applies now the measuring test is gone. Will the person you have in Kenya still run the check-in test (SPIKE-003) and the web-page test (SPIKE-002) on one field day, with which Android phones, in which empty homes, and in which week? | blocking for SPIKE-003, so before the first real person, home or fee (DEC-016); non-blocking for design approval | delivery-rep | SPIKE-003 is in the "nothing real until" condition and needs a person holding phones in real empty homes; without one, the live service still cannot open |
+| Q-151 (recorded, open; designer proposal) | Proposed handling: deciding DEC-015 answers Q-151. If komy says Q-146 was itself the Q-116 decision, DEC-015 is still needed, because DEC-010's launch condition must be replaced by a decided record (F-059); DEC-015 then records it. Ask Q-151 together with DEC-015, or close it as answered by DEC-015 | non-blocking (before design approval) | risk-owner (Q-116 was DEC-010's, risk-owner) | Avoids a second, separate answer that could contradict DEC-015 |
+| Q-150 (recorded, open) | After-launch tape sample: how many listings, how often, who | non-blocking under DEC-015 Options A and B; blocking before design approval under Option C (the sample becomes the fee gate) | risk-owner; product-owner for who does it | With SPIKE-001 gone it is the only planned check of sizes apart from renters' tapes (NFR-005, VER-007, RISK-017) |
 | Q-148 (recorded, open; for the lead) | Asks komy to agree RISK-017 is closed, which contradicts v017 (RISK-017 open, Residual: yes); per F-058 it should be closed as replaced, and RISK-017 put to the risk-owner for acceptance on its v017 wording | not a question for komy as worded | lead | Prevents komy being asked to close a risk the approved requirements keep open |
 
 The table below keeps the Gate 3 questions as first written; PQ-82 and
@@ -297,8 +300,8 @@ Status after Q-146 (2026-12-28), records written and not yet proposed:
 
 | DEC | Choice | Owner | Supersedes | Recommendation (agent's, with confidence) |
 | --- | --- | --- | --- | --- |
-| DEC-012 | What replaces the measuring trial in the "nothing real until" condition, now sizes are typed in by hand | risk-owner | DEC-010 | Option A: nothing replaces it; sizes rest on the requirements' controls; RISK-017 stays residual for acceptance and Q-150 is still answered before design approval. Alternatives: B, a hand-measuring check on the check-in field day; C, a tape sample of pilot listings before real fees (medium) |
-| DEC-013 | How a viewing check-in is confirmed, with the condition restated without SPIKE-001 | product-owner | DEC-011 | Option A: same method; nothing real until SPIKE-003 passes, the provider confirms in writing, and the measuring part is met as DEC-012 decides. Alternative B: the no-money pilot need not wait for the provider (reverses Q-115 reading 3) (medium) |
+| DEC-015 | What replaces the measuring trial in the "nothing real until" condition, now sizes are typed in by hand | risk-owner | DEC-012 (re-filed, which superseded DEC-010) | Option A: nothing replaces it; sizes rest on the requirements' controls; RISK-017 stays residual for acceptance and Q-150 is still answered before design approval. Alternatives: B, a hand-measuring check on the check-in field day; C, a tape sample of pilot listings before real fees (medium) |
+| DEC-016 | How a viewing check-in is confirmed, with the condition restated without SPIKE-001 | product-owner | DEC-013 (re-filed, which superseded DEC-011) | Option A: same method; nothing real until SPIKE-003 passes, the provider confirms in writing, and the measuring part is met as DEC-015 decides. Alternative B: the no-money pilot need not wait for the provider (reverses Q-115 reading 3) (medium) |
 | DEC-014 | What people install, without camera measuring as a reason | product-owner | DEC-001 | Option A: one Android-first phone app plus public web pages, with no measuring code. Alternative B: a web app for everyone, only after SPIKE-002 passes (medium) |
 
 When the three are decided, no decided record depends on SPIKE-001 or
@@ -319,7 +322,7 @@ not mention measuring.
 
 How the recommendations fit together after Q-146: DEC-014 Option A keeps
 the phone app for live-only filming, stored check-ins, resumable uploads
-and alerts, with no measuring code. DEC-012 Option A and DEC-013 Option A
+and alerts, with no measuring code. DEC-015 Option A and DEC-016 Option A
 together leave two items before anything real: SPIKE-003 passed and the
 provider's written confirmation (RQ-006). The size risk is carried openly
 as RISK-017 for the risk-owner. If SPIKE-002 passes, DEC-014 is shown again
@@ -416,9 +419,9 @@ raise one.
   fee enters the service. 04-system-design ("Rollout", "Conditions before
   anything real") states each condition, its owner and its status.
   SPIKE-002 stays a DEC-009 check, not a condition of approval.
-- After Q-146 (2026-12-28): ready to propose DEC-012, DEC-013 and DEC-014
-  together, for options review and then each owner's decision; DEC-012 is
-  best presented with Q-151 (handled by it) and Q-150, and DEC-013 with the
+- After Q-146 (2026-12-28): ready to propose DEC-015, DEC-016 and DEC-014
+  together, for options review and then each owner's decision; DEC-015 is
+  best presented with Q-151 (handled by it) and Q-150, and DEC-016 with the
   proposed field-day question (PQ-152). RISK-017's acceptance on its v017
   wording is a separate risk-owner step. Gate 4 drafts are redone only
   after the three are decided.

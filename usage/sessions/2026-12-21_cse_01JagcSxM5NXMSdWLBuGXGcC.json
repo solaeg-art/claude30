@@ -1,7 +1,7 @@
 {
   "session": "cse_01JagcSxM5NXMSdWLBuGXGcC",
   "branch": "claude/lucid-curie-wz63i0",
-  "savedAt": "2026-12-28T16:02:43.976Z",
+  "savedAt": "2026-12-28T17:06:48.736Z",
   "source": "ccusage daily --json (cost = estimate at pay-per-use API prices)",
   "daily": [
     {
@@ -375,50 +375,61 @@
     },
     {
       "agent": "all",
-      "cacheCreationTokens": 3299576,
-      "cacheReadTokens": 32664613,
-      "inputTokens": 384,
+      "cacheCreationTokens": 3996405,
+      "cacheReadTokens": 36384619,
+      "inputTokens": 54516,
       "metadata": {
         "agents": [
-          "claude"
+          "claude",
+          "opencode"
         ]
       },
       "modelBreakdowns": [
         {
-          "cacheCreation1hTokens": 719860,
-          "cacheCreationTokens": 1117235,
-          "cacheReadTokens": 24424691,
-          "cost": 15.179441200000008,
-          "inputTokens": 232,
+          "cacheCreation1hTokens": 728296,
+          "cacheCreationTokens": 1125671,
+          "cacheReadTokens": 26286848,
+          "cost": 15.687772600000008,
+          "inputTokens": 255,
           "modelName": "claude-opus-5-5",
-          "outputTokens": 127391
+          "outputTokens": 130807
         },
         {
           "cacheCreation1hTokens": 0,
-          "cacheCreationTokens": 2182341,
-          "cacheReadTokens": 8239922,
-          "cost": 7.0875587,
-          "inputTokens": 152,
+          "cacheCreationTokens": 2870734,
+          "cacheReadTokens": 9595435,
+          "cost": 9.001682499999996,
+          "inputTokens": 172,
           "modelName": "claude-sonnet-5-6",
-          "outputTokens": 80741
+          "outputTokens": 86496
+        },
+        {
+          "cacheCreationTokens": 0,
+          "cacheReadTokens": 502336,
+          "cost": 0.04841526,
+          "inputTokens": 54089,
+          "modelName": "minimax-m3",
+          "outputTokens": 1707,
+          "storedCost": 0.04841526
         }
       ],
       "modelsUsed": [
         "claude-opus-5-5",
-        "claude-sonnet-5-6"
+        "claude-sonnet-5-6",
+        "minimax-m3"
       ],
-      "outputTokens": 208132,
+      "outputTokens": 219010,
       "period": "2026-12-28",
-      "totalCost": 22.266999900000005,
-      "totalTokens": 36172705
+      "totalCost": 24.737870360000006,
+      "totalTokens": 40654550
     }
   ],
   "totals": {
-    "cacheCreationTokens": 32422687,
-    "cacheReadTokens": 665490393,
-    "inputTokens": 4369084,
-    "outputTokens": 3175447,
-    "totalCost": 276.8945231360001,
-    "totalTokens": 705725241
+    "cacheCreationTokens": 33119516,
+    "cacheReadTokens": 669210399,
+    "inputTokens": 4423216,
+    "outputTokens": 3186325,
+    "totalCost": 279.3653935960001,
+    "totalTokens": 710207086
   }
 }

@@ -10,12 +10,12 @@
 Initiative: I-003
 Title: Rental home app with checked video tours (Kenya first, Qatar later)
 Created: 2026-12-18T08:27:53Z
-Status: requirements-approved
-Current-owner: system-designer
+Status: options-review
+Current-owner: lead (coordinating decisions owned by human:komy (product-owner); human:komy (risk-owner))
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: requirements v017 approved by komy (product-owner) against sha256:cf8935b3bf6b96300a27f0318e071dcc9250df93bef36fcac5de1ed8d30164c1 → next: system-designer
+Latest-handoff: DEC-012, DEC-013, DEC-014 proposed (Q-146 follow-up, F-059) → next: lead (coordinating decisions owned by human:komy (product-owner); human:komy (risk-owner))
 
 ## Profile
 Profile: sensitive
@@ -275,6 +275,9 @@ Current-handoff: v005
 | DEC-009 | 3 | product-owner | decided | sha256:ce70613772d2743411c2a409d6b6b0d45909ef7679ed3c00a1b2c3e9618e6f84 | none |
 | DEC-010 | 3 | risk-owner | decided | sha256:5640f34193f44aa09d6769925655b9f8210a84f23844615cf7113456382635ce | none |
 | DEC-011 | 3 | product-owner | decided | sha256:37a4435e76a6eb65c62ab25b60436bd8c88f1ef761e12396a553154819c526c6 | none |
+| DEC-012 | 3 | risk-owner | proposed | sha256:66344c9539166af2c19578284a82c0a3beeab5b8444ea10cc83801e8be6191af | none |
+| DEC-013 | 3 | product-owner | proposed | sha256:c8d0ce08bfef4cd2720879ad1f817e844966c26b2aab070860ba733bd1264b21 | none |
+| DEC-014 | 3 | product-owner | proposed | sha256:32994befdd7a9022a2e3739a63c94b8a79d45d9805f3b9de86a6b49da2d30d54 | none |
 
 ## Risks
 | ID | Acceptance-owner | State | Human | Wording | Receipt | Risk-digest |
@@ -415,3 +418,4 @@ Coverage: requirements v017 sha256:cf8935b3bf6b96300a27f0318e071dcc9250df93bef36
 | 2026-12-28T17:40:16Z | requirements-rework | requirements-review | independent-challenger | requirements v017 frozen, rework for requirements-013 F-055 to F-057 |
 | 2026-12-28T17:42:58Z | requirements-review | requirements-approval | human:komy (product-owner) | reviews/requirements-014.md PASS on v017 (sha256:cf8935b3bf6b96300a27f0318e071dcc9250df93bef36fcac5de1ed8d30164c1), F-058 and F-059 low |
 | 2026-12-28T17:44:00Z | requirements-approval | requirements-approved | system-designer | requirements v017 approved by komy (product-owner) against sha256:cf8935b3bf6b96300a27f0318e071dcc9250df93bef36fcac5de1ed8d30164c1 |
+| 2026-12-28T17:50:43Z | requirements-approved | options-review | lead (coordinating decisions owned by human:komy (product-owner); human:komy (risk-owner)) | DEC-012, DEC-013, DEC-014 proposed (Q-146 follow-up, F-059) |

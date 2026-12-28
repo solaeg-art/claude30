@@ -368,6 +368,7 @@ Coverage: handoff v006 sha256:bec5fc7eaf31a76d63de07d32d771b0bf4d5d4edba691c3967
 | 2026-12-24T19:53:27Z | handoff/v002 | sha256:e5e4ecd7fc460de41155d672f9450693a7a2e28a065f8cf30c95fe2426c479a0 | exported | commit=2855e98d306b7066bfab24644bd1bec07e2dc31d |
 | 2026-12-25T00:20:05Z | handoff/v002 | sha256:e5e4ecd7fc460de41155d672f9450693a7a2e28a065f8cf30c95fe2426c479a0 | rejected | route=readiness-rework; source=export commit 2855e98, handoff sha256:e5e4ecd7fc460de41155d672f9450693a7a2e28a065f8cf30c95fe2426c479a0, execution task .agent-pipeline/tasks/T-024.md; reason=Stop S5/S6: the building team's cloud session has no hardware virtualisation (no /dev/kvm), so the Android emulator that every automated criterion needs cannot run, readiness-002 F-010. komy chose to send the test method back to planning |
 | 2026-12-25T00:54:01Z | handoff/v005 | sha256:6e64d84718bb4456e483cdc7bb6cc878f482af97291df2be33920fd4a71395da | exported | commit=30a6647d0787fbab7ea9ab9f1bee36de1ada3f3d |
+| 2026-12-28T18:53:03Z | handoff/v006 | sha256:bec5fc7eaf31a76d63de07d32d771b0bf4d5d4edba691c396761ca9c9e7ae77f | exported | commit=3b947bfeb612409721a0bb4844d193876b6b3b86 |
 
 ## Transition log
 | When | From | To | Owner | Evidence |

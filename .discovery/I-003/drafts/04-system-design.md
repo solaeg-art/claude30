@@ -144,10 +144,13 @@
   check-in trial result and the provider's written reply, each reported to
   you before anything real starts (DEC-016). (3a) Your Q-150 answer is
   applied: each month 5 randomly chosen live listings are re-measured with
-  a tape by the person in Kenya, with the landlord's agreement. Two small
-  points it leaves open are asked below: what happens to a listing the
-  sample finds more than 5% off, and how long the sample's tape photos are
-  kept. (3b) Whether you accept the risk
+  a tape by the person in Kenya, with the landlord's agreement; a size more
+  than 5% off puts the listing "under review" until the lister corrects
+  it, with no refund or strike, and a refusal draws another listing
+  (Q-152); sample records are kept 2 years (Q-153). One small point is
+  asked below: how long a listing may stay "under review" before the size
+  is corrected. Your answers Q-154 (request journal kept 7 days) and Q-155
+  (a payout made in the minutes a restore lost stands) are applied. (3b) Whether you accept the risk
   that typed-in sizes are wrong or inflated (RISK-017). (4) Q-094's remaining parts
   before Gate 5: who the support team, approver and backup are, who is told
   of night outages, and your monthly cost ceiling. (5) Q-117: how long to
@@ -453,13 +456,20 @@ Normal flows (each also has its failure flow in the next section):
     the tape floor area, compares the shown size against 5% of it (NFR-005,
     R-34) and stores one sample record per listing. The month's results
     (visits done, areas within and outside 5%, refusals) go to komy as
-    risk-owner and product-owner each month as VER-007 evidence. What a
-    sample finding outside 5% does to the listing, and what happens to the
-    month's count when a landlord refuses, are not set by Q-150 and are
-    asked (05 "Proposed questions"); until answered, a finding outside 5%
-    is recorded and reported with no automatic refund, strike, pause or
-    removal, and a refusal is recorded and the month shows fewer visits.
-    Qatar's sample is not designed (RISK-010). VER-113 (05) carries out
+    risk-owner and product-owner each month as VER-007 evidence. komy's
+    answer Q-152 ("Fix it, no penalty (Recommended)") sets what follows: a
+    shown size more than 5% off the sample's tape marks the listing "under
+    review", shown as such to renters with new reservations paused as for
+    any listing under review, and the lister is asked to correct the size;
+    the corrected size is typed in, labelled "measured by hand", and the
+    listing leaves "under review" once it is within 5% of the sample's
+    tape area. No refund, strike or removal follows, and a hold already
+    running is not changed. When a landlord refuses the visit, the refusal
+    is recorded and another live listing is drawn at random in its place,
+    so that 5 are measured, or until no live listing is left to draw. Sample records and their tape photos are kept 2
+    years (Q-153, 05 "Retention"). How long a listing may stay "under
+    review" before the lister corrects it is not set (05 "Proposed
+    questions"). Qatar's sample is not designed (RISK-010). VER-113 (05) carries out
     VER-007's live sample on this flow.
 
 ## Hold state flow (CON-007)
@@ -1101,7 +1111,7 @@ on Q-110) now carry the single answer komy gave. Every path that touches a phone
 | P74 | E7 provisional, then a mismatch alert: confirmed before W; rejected before W; undecided at 24 hours before W; still open at W; and an alert attempt with E5 provisional | E10; back to Presence provisional with the hold end moved and W unchanged; E20; E7 final at W and the alert closed for the hold; refused (C16) |
 | P75 | renter's counted late record arrives (renter in, lister not), then the lister's counted late record arrives before W; and without the lister's | Visited (C20); E7 provisional until W, then final (F-003) |
 | P76 | disagreement raised during Presence provisional and decided: both present after H; both present before H; E5 true; E7 true; undecided at 48 h | Visited to the later of H and decision + 3 h, then E13 or the E1 path (rule 3 (ii), C24, Q-113); E5 or E7 final at the later of the decision and W; E20; a second renter refused throughout (rule 3 (i)) |
-| P77 | restore of the database to a point 5 minutes earlier with confirmed actions lost: phones replay signed receipts; one hold still unprovable, decided at 47 h in each pre-outcome state, and undecided at 48 h across a weekend | replayed actions applied by their receipt time, once each; the unprovable hold goes to Needs support with an automatic disagreement; only the Review pause list is paused (hold end, 24-hour mark, 12-hour windows, second-offer window, signing deadline); decided: the hold resumes in the state its facts give with those deadlines shifted by the open time; undecided: E20, refund, no strike. While the case is open, each of these reaches its limit unmoved except by the restore's outage window: W with E7 records; a record made without signal arriving 1 minute after its 24 hours (does not count) and 1 minute before (counts); a replayed receipt for a check-in (counts at its signed time); a mismatch alert undecided at 24 h: with the case already proved, E20 at 24 h; with the case unproved at 24 h, E20 at the later of 24 h and proof or decision; with the staff rejection of that alert lost and re-entered after 24 h, E11, no E20 (F-025); a report with the lister silent at 48 h, case proved (E9 (b) at 48 h) and with the lister's answer lost and unreplayed (row at the later of 48 h and proof or decision); a report undecided at 3 days on a hold that is not a restore case (E20 at 3 days) and on an unproved restore case (E20 at the later of 3 days and proof or decision) (F-025). Phone-started replay: a phone whose sign-up, session and confirmed actions all fall in the lost window resends its receipts at its next contact once it sees the new restore number, and its hold is rebuilt; the same phone first contacting after 72 h finds its receipts expired and the hold in Needs support. Restore-case test (F-021, F-023): at reopening, before the timer worker resumes, a running hold with a journal write in the lost window becomes a case; a running hold with none does not, and its deadlines fire as normal; an incomplete journal falls back to every running hold. E5 ended case: E5 recorded before the restore point, no write in the window, nobody opens the app: not a case, landlord paid at the end of the 24-hour wait (moved by the outage), never E20. E5 with a disagreement raised in the window: restored from the journal line, money waits for it, decided or E20 at 48 h from its journal time. E1 ended case: both signed before the restore point, payout only waiting to be confirmed sent: resent under its key and reconciled, never refunded. Per-phone proof (F-024): the landlord, whose second signature was made on phone 1, contacts from phone 2: the case stays unproved; phone 1 replays: proved. Lost staff decision: an alert rejection in the lost window is re-entered from the journal line and the records, dated at its journal time, logged. E17 example: the landlord's second signature lost, the landlord's phone silent past S: no E17 (a) fires at S; the phone replays at 30 h: support decides E1; never replays: E20 at 48 h. E13 example: the renter's match verdict lost, the hold end passing during the case: no E13; replay: Signing from the verdict's signed time. A valid receipt arriving after the case was decided: kept as evidence, row unchanged; arriving in an E13 money wait: a disagreement can be raised (rule 9). Fallback case (F-026): journal with a sequence gap, a running hold whose lost write fell in the gap: the case lists nothing, is not proved at reopening, no limit fires on its restored facts, and it ends only on support's decision or its E20 at 48 h. Money already moved (F-027): an E1 payout the reconciliation finds carried out in the lost window: no E20 refund is instructed; support re-enters E1 within 48 h; not re-entered by 48 h: the case stays open as a reconciliation case for komy, no automatic refund; a refund found carried out: a later E20 refund under the same key is refused as a duplicate. Lost decision on an ended hold (F-028): an E5 disagreement decided in the lost window: no E20 at its 48 h until the decision is re-entered; the row takes effect at the later of 48 h and the re-entry, landlord money waiting meanwhile (rule 3 (iii), C25, Q-111, Q-113, F-017, F-020, F-021, F-023 to F-028, VER-106) |
+| P77 | restore of the database to a point 5 minutes earlier with confirmed actions lost: phones replay signed receipts; one hold still unprovable, decided at 47 h in each pre-outcome state, and undecided at 48 h across a weekend | replayed actions applied by their receipt time, once each; the unprovable hold goes to Needs support with an automatic disagreement; only the Review pause list is paused (hold end, 24-hour mark, 12-hour windows, second-offer window, signing deadline); decided: the hold resumes in the state its facts give with those deadlines shifted by the open time; undecided: E20, refund, no strike. While the case is open, each of these reaches its limit unmoved except by the restore's outage window: W with E7 records; a record made without signal arriving 1 minute after its 24 hours (does not count) and 1 minute before (counts); a replayed receipt for a check-in (counts at its signed time); a mismatch alert undecided at 24 h: with the case already proved, E20 at 24 h; with the case unproved at 24 h, E20 at the later of 24 h and proof or decision; with the staff rejection of that alert lost and re-entered after 24 h, E11, no E20 (F-025); a report with the lister silent at 48 h, case proved (E9 (b) at 48 h) and with the lister's answer lost and unreplayed (row at the later of 48 h and proof or decision); a report undecided at 3 days on a hold that is not a restore case (E20 at 3 days) and on an unproved restore case (E20 at the later of 3 days and proof or decision) (F-025). Phone-started replay: a phone whose sign-up, session and confirmed actions all fall in the lost window resends its receipts at its next contact once it sees the new restore number, and its hold is rebuilt; the same phone first contacting after 72 h finds its receipts expired and the hold in Needs support. Restore-case test (F-021, F-023): at reopening, before the timer worker resumes, a running hold with a journal write in the lost window becomes a case; a running hold with none does not, and its deadlines fire as normal; an incomplete journal falls back to every running hold. E5 ended case: E5 recorded before the restore point, no write in the window, nobody opens the app: not a case, landlord paid at the end of the 24-hour wait (moved by the outage), never E20. E5 with a disagreement raised in the window: restored from the journal line, money waits for it, decided or E20 at 48 h from its journal time. E1 ended case: both signed before the restore point, payout only waiting to be confirmed sent: resent under its key and reconciled, never refunded. Per-phone proof (F-024): the landlord, whose second signature was made on phone 1, contacts from phone 2: the case stays unproved; phone 1 replays: proved. Lost staff decision: an alert rejection in the lost window is re-entered from the journal line and the records, dated at its journal time, logged. E17 example: the landlord's second signature lost, the landlord's phone silent past S: no E17 (a) fires at S; the phone replays at 30 h: support decides E1; never replays: E20 at 48 h. E13 example: the renter's match verdict lost, the hold end passing during the case: no E13; replay: Signing from the verdict's signed time. A valid receipt arriving after the case was decided: kept as evidence, row unchanged; arriving in an E13 money wait: a disagreement can be raised (rule 9). Fallback case (F-026): journal with a sequence gap, a running hold whose lost write fell in the gap: the case lists nothing, is not proved at reopening, no limit fires on its restored facts, and it ends only on support's decision or its E20 at 48 h. Money already moved (F-027, F-036, Q-155): an E1 payout the reconciliation finds carried out in the lost window is recorded against the hold's instruction before reopening; the case closes on the payout, no refund is ever instructed, and support records E1 and decides its strikes; a refund found carried out is recorded likewise, and a later E20 sends no second refund (the server checks its own record first; the provider key is a second guard). Lost decision on an ended hold (F-028): an E5 disagreement decided in the lost window: no E20 at its 48 h until the decision is re-entered; the row takes effect at the later of 48 h and the re-entry, landlord money waiting meanwhile (rule 3 (iii), C25, Q-111, Q-113, F-017, F-020, F-021, F-023 to F-028, VER-106) |
 | P78 | a hold still running 72 h before the provider's holding deadline (by repeated alerts and an outage), with the stand-in extending, refusing, and not confirming the extension; two extensions in one hold; a repeated extension instruction | extension sent 72 h before each deadline and confirmed by re-query; the hold ends by its own row with no outcome changed; on refusal or no confirmation: retries, alert to support and komy at once and again 24 h before the deadline, the hold goes on under its rows; a repeat instruction is applied once (Q-110, CON-004, RISK-102) |
 | P79 | payout due (E1, E5 after its wait, E13 after its wait, E17 (b), E19, E2, E3) during a payout number change wait; old number works; old number fails | paid to the old verified number at the row's moment; on failure, retried and sent to the new number at the end of the 72 hours (C26) |
 | P80 | E7 provisional with W ending inside an outage, and a report and an alert open | W moves by the outage only, not by the reviews; outcomes as P72 and P74 |
@@ -1212,9 +1222,7 @@ on Q-110) now carry the single answer komy gave. Every path that touches a phone
   instance; no names, numbers, locations or other content. The journal is
   kept in the platform's log service in the same region (DEC-008) for 7
   days, outside the database, so a database restore does not lose it. The
-  7 days is the designer's proposal, not a kind FR-025 or CON-005 names, so
-  it is put to the data-owner (05 "Proposed questions", F-029); no real
-  data is collected until it is answered (Rollout step 5, VER-107).
+  7 days is komy's data-owner answer Q-154 ("7 days (Recommended)", F-029).
   After a restore, the lost window (restore point to failure) is read from
   it, and its sequence numbers show whether it is complete.
   **Which holds are restore cases, and when (F-021, narrowed for F-023).**
@@ -1307,17 +1315,22 @@ on Q-110) now carry the single answer komy gave. Every path that touches a phone
   outcome and its money instruction in one transaction (ADR-003), and the
   instruction's idempotency key names the hold and the kind, so a payout or
   refund the reconciliation finds carried out in the lost window proves
-  that the hold reached an outcome with that money direction. For its
-  restore case, or its ended-hold disagreement: a refund found carried out
-  settles the money, and a later E20 refund goes under the same key, so the
-  provider refuses it as a duplicate; a payout found carried out means no
-  E20 refund is ever instructed against it, because the fee has left the
-  held account. The support team re-enters the row from the payout record,
-  the journal and the parties' receipts within the 48 hours. If it has not
-  by then, the case does not end in E20: it stays open as a reconciliation
-  case for komy, and a refund the renter might be due is not automatic.
-  That outcome is not a v017 row, so it is named in RISK-124 and asked in
-  05 "Proposed questions".
+  that the hold reached an outcome with that money direction. Before
+  reopening, the server records each payout or refund the reconciliation
+  finds against the hold's money instruction, as carried out, and from then
+  on never instructs a second money movement for that hold's fee: no
+  second refund after a refund, and no refund after a payout (F-036). The
+  provider's idempotency key ("hold id + kind", ADR-003) stays as a second
+  guard only. For its restore case, or its ended-hold disagreement:
+  - a refund found carried out settles the money; the case's E20 at 48
+    hours, if it comes, records E20 against the refund already made and
+    sends nothing;
+  - a payout found carried out proves the outcome, as komy chose in Q-155
+    (option B, "The payment stands"): the payment actually made counts as
+    the hold's outcome and the case closes, with no refund to the renter.
+    The support team records which row paid the landlord, and decides any
+    strike that row carries, from the payout record, the journal and the
+    parties' receipts (Q-155, FR-031).
 - **Reconciliation.** Daily, the server compares its money instructions,
   late-confirmation refunds and reversals with the provider's transaction
   list; any difference opens a support case and alerts komy (see
@@ -1480,9 +1493,7 @@ is brought in line with this table.
    withdrawn (Q-112); komy has answered Q-117 (keeping period for the ID
    and details of someone refused or withdrawn before any listing goes
    live), and the requirements amendment or confirmed reading it leads to
-   is in place, confirmed with the lawyer (F-022); the data-owner has
-   answered the request journal's keeping period (F-029, 05 "Proposed
-   questions"); the support team,
+   is in place, confirmed with the lawyer (F-022); the support team,
    approver and backup are named (Q-094). Then komy turns on the live-copy intake switch for sign-ups and
    listings only; payments run on the provider's sandbox, so no real fee is
    taken. The pilot handles real names, phone numbers, IDs and proofs,
@@ -1664,9 +1675,9 @@ planner at design approval, each within the stated constraint:
 | Provider extension lead time (72 hours before the holding deadline as designed) | the extension is confirmed before the deadline with room for retries within the ADR-003 limits (Q-110) |
 
 Not delegated (need komy): the at-the-home distance (DEC-016, set from
-SPIKE-003 and reported to the product-owner), what a size-sample
-finding outside 5% does and what a landlord's refusal does to the month's
-count (proposed questions in 05), acceptance of RISK-017
+SPIKE-003 and reported to the product-owner), how long a listing may stay
+"under review" after a size-sample finding (proposed question in 05;
+Q-152 to Q-155 are answered and applied), acceptance of RISK-017
 (risk-owner), the payment provider (DEC-003, after RQ-006's written
 reply, meeting CON-004 and Q-110), the case of a provider whose
 extensions have a total limit (DEC-003, "Longest hold"), the cost ceiling
@@ -1692,7 +1703,7 @@ every other row is unchanged from the v015 table (F-034).
 | Node | Design element | Deferral or open item |
 | --- | --- | --- |
 | BR-001 | in-app filming (Runtime flow 2, ADR-004); renter match check (FR-010 row); live calls (ADR-009) | none |
-| BR-002 | mismatch alert and E10 (Hold flow); guardrail (Runtime flow 9); labels (FR-033 row); sizes typed in and labelled "measured by hand" (ADR-004) | RISK-017 acceptance (risk-owner); sample outcome question (05) |
+| BR-002 | mismatch alert and E10 (Hold flow); guardrail (Runtime flow 9); labels (FR-033 row); sizes typed in and labelled "measured by hand" (ADR-004) | RISK-017 acceptance (risk-owner); sample findings per Q-152 (Runtime flow 11); "under review" time limit question (05) |
 | BR-003 | listing stays live until marked rented; relisting needs a new tour (FR-011 row) | none |
 | BR-004 | no buying, rent collection or property features in any unit (Containers) | none |
 | BR-005 | public pages without account; renter account name and phone only (Runtime flow 3, 05 Privacy) | none |
@@ -1700,7 +1711,7 @@ every other row is unchanged from the v015 table (F-034).
 | BR-007 | subscription per lister account, 7 days' grace (Runtime flow 7, ADR-003) | amounts Q-030 |
 | BR-008 | Hold flow, including the rule 3 extensions of Q-113 and Q-114 and the Q-109 order; payment port with extension on instruction (ADR-002, ADR-003) | provider written reply RQ-006 (DEC-003, DEC-016) |
 | BR-009 | tours, sizes, facts, clip, commute, reviews, questions, live calls (rows below) | reviews wait on Q-026 |
-| BR-010 | size step for every area, typed in from a tape, "measured by hand" label, odd-shape note (Runtime flow 2, ADR-004); 5% rule applied at mismatch (R-34, FR-022) | RISK-017 acceptance (risk-owner); after-launch sample per Q-150 (Runtime flow 11), its outcome and keeping questions (05); Q-055 |
+| BR-010 | size step for every area, typed in from a tape, "measured by hand" label, odd-shape note (Runtime flow 2, ADR-004); 5% rule applied at mismatch (R-34, FR-022) | RISK-017 acceptance (risk-owner); after-launch sample per Q-150, Q-152 and Q-153 (Runtime flow 11); "under review" time limit question (05); Q-055 |
 | BR-011 | one service for all of Kenya; Qatar copy (ADR-007) | Qatar RN-05 |
 | BR-012 | viewing records and viewings-per-rental figure (Runtime flow 9) | Q-027 (what "fewer wasted viewings" means) |
 | BR-013 | contract attach, in-app signing, move-in photos (Hold flow Signing; 05 Data concepts) | Q-035 |
@@ -1764,7 +1775,7 @@ every other row is unchanged from the v015 table (F-034).
 | RISK-014 | not a design matter: tax treatment needs research and a specialist | RN-06; stays as written (risk-owner) |
 | RISK-015 | not a design matter; a delivery step (talk to landlords) | Q-030, VER-036 |
 | RISK-016 | the generic contract is a template the landlord may amend; lawyer review before use | Q-015, VER-038 |
-| RISK-017 | "measured by hand" label, 5% rule on typed-in sizes (R-34), renter match check, mismatch alert with tape photos, strikes, after-launch tape sample of 5 live listings a month (VER-007, Q-150, Runtime flow 11); nothing checks sizes before launch | v017 wording, Residual: yes, acceptance by the risk-owner (DEC-015); sample outcome and keeping questions (05); RISK-111 withdrawn (05) |
+| RISK-017 | "measured by hand" label, 5% rule on typed-in sizes (R-34), renter match check, mismatch alert with tape photos, strikes, after-launch tape sample of 5 live listings a month (VER-007, Q-150, Runtime flow 11); nothing checks sizes before launch | v017 wording, Residual: yes, acceptance by the risk-owner (DEC-015); sample findings and keeping per Q-152 and Q-153; RISK-111 withdrawn (05) |
 | RISK-018 | location with accuracy and mock flag, two-way codes, disagreement route; no real hold before SPIKE-003 passes | DEC-016 (distance); RISK-104, RISK-115, RISK-119, RISK-123 |
 | RISK-019 | lister asked at once (Q-088), E19, repeat false reporters; a report during the no-show wait cannot turn E5 into a refund (Q-109) | stays as written |
 | RISK-020 | Hold flow and path tests P01 to P83 | RISK-101 |
@@ -1803,14 +1814,19 @@ is disputed. Owner answers cited are in SRC-038, SRC-039 and SRC-040
 | F-024 (low) "every party has contacted" does not prove every lost action came back | Proof now counts per app installation: every installation the journal lists for the hold in the lost window must replay, so a second or reinstalled phone does not prove the case. Staff decisions in the lost window are re-decided by support from the records and the journal line, entered as a logged re-entry dated at the original time, and the case stays unproved until then | "Restore and replay" ("When a restore case is proved", "Lost staff decisions"); "Owner limits the restore case never moves"; P77; VER-106 (second-phone case) |
 | F-025 (low) whether another case's E20 waits for replay was stated two ways | One rule: on a hold that is not a restore case, or a restore case already proved, another case's E20 fires at its limit; on an unproved restore case it takes effect at the later of its limit and proof or decision, with recovered facts applied first (a re-entered alert rejection gives E11). P77 states the proof status of every sub-case | "Limits during an unproved restore case"; "Owner limits the restore case never moves"; P77 |
 | F-026 (low, design-005; carried by design-006 F-030) a fallback case has nothing to count and can count as proved at once | A fallback case is never proved by the journal: it stays unproved until support decides it or its E20 at 48 hours, and every limit on it takes effect as for an unproved case | "Restore and replay" (fallback); P77; VER-106; RISK-124 |
-| F-027 (low, design-005; F-030) a payout or refund already carried out in the lost window can still meet E20 | An executed instruction found by the reconciliation proves the outcome's money direction; a carried-out refund makes a later E20 refund a refused duplicate; no E20 refund is instructed against a carried-out payout; if support has not re-entered the row in 48 hours, the case stays open as a reconciliation case for komy with no automatic refund. Not a v017 row, so it is named in RISK-124 and asked as a proposed question (05) | "Money already moved in the lost window"; P77; VER-106; RISK-124; 05 "Proposed questions" |
+| F-027 (low, design-005; F-030) a payout or refund already carried out in the lost window can still meet E20 | An executed instruction found by the reconciliation proves the outcome's money direction; a carried-out refund makes a later E20 refund a refused duplicate; no E20 refund is instructed against a carried-out payout; if support has not re-entered the row in 48 hours, the case stays open as a reconciliation case for komy with no automatic refund. Not a v017 row, so it is named in RISK-124 and asked as a proposed question (05). Since replaced: komy chose option B (Q-155), so the payout closes the case, and the server never sends a second refund (F-035, F-036) | "Money already moved in the lost window"; P77; VER-106; RISK-124; 05 "Proposed questions" |
 | F-028 (low, design-005; F-030) a staff decision lost in the window on an ended hold's disagreement is not protected from E20 | That disagreement does not take E20 at its limit until the listed decision is re-entered; its row takes effect at the later of the limit and the re-entry, money waiting. RISK-124's sentence "Ended holds are not exposed to E20" is corrected | "Lost decisions on an ended hold's disagreement"; P77; VER-106; RISK-124 |
-| F-029 (low, design-005; F-030) the request journal's 7 days is not an FR-025 or CON-005 kind | The 7 days is put to the data-owner as a proposed question; no real data is collected until it is answered | "Request journal"; 05 mapping table and "Proposed questions"; Rollout step 5; VER-107 |
+| F-029 (low, design-005; F-030) the request journal's 7 days is not an FR-025 or CON-005 kind | Since answered: komy set 7 days as data-owner (Q-154). Earlier: the 7 days is put to the data-owner as a proposed question; no real data is collected until it is answered | "Request journal"; 05 mapping table and "Proposed questions"; Rollout step 5; VER-107 |
 | F-030 (low) design-005's F-026 to F-029 still open, RISK-124 sentence about ended holds | Closed by the four rows above | as above |
-| F-031 (low) Q-150 blocking class, and no data mapping for the sample record | Q-150 answered by komy (5 randomly chosen live listings a month, by the person in Kenya, with the landlord's agreement) and applied; the sample record is a data concept with its keeping period read from FR-025 (b), for the data-owner to confirm; what a finding outside 5% does and what a refusal does to the month's count are proposed questions, not assumed; 03-options' Q-150 class now matches DEC-015 | Runtime flow 11; Rollout table; 05 data concepts, mapping table, "Proposed questions"; VER-113 (carries out VER-007's live sample); 03-options |
+| F-031 (low) Q-150 blocking class, and no data mapping for the sample record | Q-150 answered by komy (5 randomly chosen live listings a month, by the person in Kenya, with the landlord's agreement) and applied; the sample record is a data concept with its keeping period read from FR-025 (b), for the data-owner to confirm; what a finding outside 5% does and what a refusal does to the month's count are proposed questions, not assumed; 03-options' Q-150 class now matches DEC-015. Since answered: Q-152 (findings and refusals) and Q-153 (2 years) | Runtime flow 11; Rollout table; 05 data concepts, mapping table, "Proposed questions"; VER-113 (carries out VER-007's live sample); 03-options |
 | F-032 (low) wrong DEC-016 letters | SPIKE-003 cited as DEC-016 (b); the measuring row as DEC-015, which is DEC-016 (a); the provider row stays DEC-016 (c) | Rollout "Conditions before anything real" |
 | F-033 (low) FR-008 (2) link from each area to its place in the tour | In the size step the lister marks each area's moment in the tour; the area record keeps the tour media id and time; the size shows next to it and plays the tour from there; publishing refused while an area has none; a new tour clears the points | Runtime flow 2; coverage FR-008; 05 "Area measurement"; ADR-004 |
 | F-034 (low) stale v015 references | Restated against v017; the coverage section states that v017 has the same ids and changes only the measuring nodes | header; "Coverage of requirements v017"; Hold state flow; Runtime flow 6 |
+| F-035 (low, design-007) PQ-156 gated before real money only in its own text | komy has answered it (Q-155, option B, "The payment stands"), and the design now builds B: a payout made in the lost window proves the outcome and the case closes, so no default replaces an owner-decided refund and no step 6 gate is needed | "Money already moved in the lost window"; P77; VER-106; RISK-124 |
+| F-036 (low, design-007) blocking a second refund relied on the provider's key days later | The server records each payout or refund the reconciliation finds against the hold's money instruction before reopening and never instructs a second money movement for that fee; the provider key is a second guard only | "Money already moved in the lost window"; ADR-003; P77; VER-106; RISK-124 |
+| F-037 (low, design-007) size sample record had no classification or access row, and the keeping answer was not enforced | Classification row added (personal; readers: the size sample account, support and komy); the keeping period is komy's answer Q-153 (2 years), so no draw waits on an open answer | 05 "Classification, purpose and access", retention and mapping tables; Runtime flow 11; VER-113 |
+| F-038 (low, design-007) ADRs cite v015 and an open Q-150 | ADR-003, ADR-004 and ADR-007 now cite v017; ADR-004 cites Q-150 as answered (5 listings a month, VER-113) and Q-152 | ADR-003; ADR-004; ADR-007 |
+| komy's answers Q-152 to Q-155 (no finding) | Q-152: a sample finding more than 5% off marks the listing "under review" until the lister corrects it, no refund or strike, a refused visit draws another listing; Q-153: sample records kept 2 years; Q-154: request journal kept 7 days; Q-155: option B as above | Runtime flow 11; "Request journal"; "Money already moved"; 05 retention, mapping, RISK-124, VER-106, VER-107, VER-113 |
 
 ## Update after Q-146 (no review finding)
 Requirements v017 and the decided records DEC-014, DEC-015 and DEC-016

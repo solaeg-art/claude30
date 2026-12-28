@@ -10,12 +10,12 @@
 Initiative: I-003
 Title: Rental home app with checked video tours (Kenya first, Qatar later)
 Created: 2026-12-18T08:27:53Z
-Status: design-approval
-Current-owner: human:komy (architect)
+Status: design-review
+Current-owner: architecture-reviewer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: reviews/design-007.md PASS on v010 (sha256:282f7ff85998e71533a3432b28e5e3578857c66b0132593ea8dd5b3915abcec9), low findings F-035 to F-038 → next: human:komy (architect)
+Latest-handoff: design v011 frozen, applies Q-152 to Q-155 and design-007 F-035 to F-038 → next: architecture-reviewer
 
 ## Profile
 Profile: sensitive
@@ -92,7 +92,8 @@ Current-handoff: v005
 | design/v007 | design | v007 | sha256:754561d4ce796b6227fc7a954ae4a6cde27fe563cf6d020fc719c6822ccd15cf | withdrawn |
 | design/v008 | design | v008 | sha256:55dd75519d477cd667145796c413f66eaf5b72f8e64350c4c09e1afc956d2575 | withdrawn |
 | design/v009 | design | v009 | sha256:e3ea99d22bc5164329a313c9fbb956f23aeba938f4d08fb6fdf5497ff80cce62 | withdrawn |
-| design/v010 | design | v010 | sha256:282f7ff85998e71533a3432b28e5e3578857c66b0132593ea8dd5b3915abcec9 | candidate |
+| design/v010 | design | v010 | sha256:282f7ff85998e71533a3432b28e5e3578857c66b0132593ea8dd5b3915abcec9 | withdrawn |
+| design/v011 | design | v011 | sha256:47ea5c1f26a05cd702e294f3c3645c1d436dafa7d29ed801d6124fe05b18ffbc | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -264,6 +265,7 @@ Current-handoff: v005
 | Q-153 | non-blocking | 4 | PQ-154 (data-owner): how long are tape-sample records and their tape photos from real homes kept? | komy | lead | before the first tape-sample visit | answered | 2 years (Recommended) | komy; user-turn:2026-12-28/Q-153: 2 years (Recommended) |
 | Q-154 | non-blocking | 4 | PQ-155 (data-owner): how long is the server's request journal (the technical record used to recover payment holds after a restore) kept? | komy | lead | before Rollout step 5 | answered | 7 days (Recommended) | komy; user-turn:2026-12-28/Q-154: 7 days (Recommended) |
 | Q-155 | non-blocking | 4 | PQ-156: if the landlord was already paid in the minutes a server restore lost, and support has not re-entered the record within 48 hours, does the payment prove the outcome (option B), or does the case stay open for komy with no automatic refund to the renter (option A)? | komy | lead | before real money (Rollout step 6) | answered | The payment stands (Recommended): the payment actually made counts as the outcome and the case closes (option B) | komy; user-turn:2026-12-28/Q-155: The payment stands (Recommended) |
+| Q-156 | non-blocking | 4 | PQ-157: how long may a listing stay under review after the tape sample finds a size more than 5% off, before the lister corrects it? (A) no time limit, it stays paused until corrected, or (B) a time limit komy names, after which it is taken down until corrected, with no refund or strike. | komy | lead | before the first tape-sample visit | open | — | none |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |
@@ -437,3 +439,5 @@ Coverage: requirements v017 sha256:cf8935b3bf6b96300a27f0318e071dcc9250df93bef36
 | 2026-12-28T18:09:59Z | design-approval | design-rework | system-designer | komy (architect) sends design v008 back to fix design-006 findings F-030 to F-034 before approval — komy: "Send back to fix (Recommended)" [user-turn:2026-12-28/Send back to fix (Recommended)] |
 | 2026-12-28T18:16:57Z | design-rework | design-review | architecture-reviewer | design v010 frozen, rework for design-006 F-030 to F-034, VER-113 linked |
 | 2026-12-28T18:21:04Z | design-review | design-approval | human:komy (architect) | reviews/design-007.md PASS on v010 (sha256:282f7ff85998e71533a3432b28e5e3578857c66b0132593ea8dd5b3915abcec9), low findings F-035 to F-038 |
+| 2026-12-28T18:22:05Z | design-approval | design-rework | system-designer | komy (architect) sends design v010 back to apply Q-152 to Q-155 and design-007 findings F-035 to F-038 — komy: "Send back to fix (Recommended)" [user-turn:2026-12-28/Send back to fix (Recommended), apply Q-152 to Q-155] |
+| 2026-12-28T18:26:39Z | design-rework | design-review | architecture-reviewer | design v011 frozen, applies Q-152 to Q-155 and design-007 F-035 to F-038 |

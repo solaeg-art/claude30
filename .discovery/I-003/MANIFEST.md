@@ -277,7 +277,7 @@ Current-handoff: v005
 | DEC-011 | 3 | product-owner | decided | sha256:37a4435e76a6eb65c62ab25b60436bd8c88f1ef761e12396a553154819c526c6 | none |
 | DEC-012 | 3 | risk-owner | proposed | sha256:66344c9539166af2c19578284a82c0a3beeab5b8444ea10cc83801e8be6191af | none |
 | DEC-013 | 3 | product-owner | proposed | sha256:c8d0ce08bfef4cd2720879ad1f817e844966c26b2aab070860ba733bd1264b21 | none |
-| DEC-014 | 3 | product-owner | proposed | sha256:32994befdd7a9022a2e3739a63c94b8a79d45d9805f3b9de86a6b49da2d30d54 | none |
+| DEC-014 | 3 | product-owner | decided | sha256:32994befdd7a9022a2e3739a63c94b8a79d45d9805f3b9de86a6b49da2d30d54 | none |
 
 ## Risks
 | ID | Acceptance-owner | State | Human | Wording | Receipt | Risk-digest |

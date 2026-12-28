@@ -10,12 +10,12 @@
 Initiative: I-003
 Title: Rental home app with checked video tours (Kenya first, Qatar later)
 Created: 2026-12-18T08:27:53Z
-Status: design-review
-Current-owner: architecture-reviewer
+Status: design-approval
+Current-owner: human:komy (architect)
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: design v011 frozen, applies Q-152 to Q-155 and design-007 F-035 to F-038 → next: architecture-reviewer
+Latest-handoff: reviews/design-008.md PASS on v011 (sha256:47ea5c1f26a05cd702e294f3c3645c1d436dafa7d29ed801d6124fe05b18ffbc), low findings F-039 to F-041 → next: human:komy (architect)
 
 ## Profile
 Profile: sensitive
@@ -266,6 +266,8 @@ Current-handoff: v005
 | Q-154 | non-blocking | 4 | PQ-155 (data-owner): how long is the server's request journal (the technical record used to recover payment holds after a restore) kept? | komy | lead | before Rollout step 5 | answered | 7 days (Recommended) | komy; user-turn:2026-12-28/Q-154: 7 days (Recommended) |
 | Q-155 | non-blocking | 4 | PQ-156: if the landlord was already paid in the minutes a server restore lost, and support has not re-entered the record within 48 hours, does the payment prove the outcome (option B), or does the case stay open for komy with no automatic refund to the renter (option A)? | komy | lead | before real money (Rollout step 6) | answered | The payment stands (Recommended): the payment actually made counts as the outcome and the case closes (option B) | komy; user-turn:2026-12-28/Q-155: The payment stands (Recommended) |
 | Q-156 | non-blocking | 4 | PQ-157: how long may a listing stay under review after the tape sample finds a size more than 5% off, before the lister corrects it? (A) no time limit, it stays paused until corrected, or (B) a time limit komy names, after which it is taken down until corrected, with no refund or strike. | komy | lead | before the first tape-sample visit | open | — | none |
+| Q-157 | non-blocking | 4 | F-040: when a lister corrects a size while a renter's hold is running, which size does that renter's mismatch check compare against: the size shown when the renter paid, or the corrected one? | komy | lead | before the first tape-sample visit | open | — | none |
+| Q-158 | non-blocking | 4 | F-039: does the monthly tape sample of 5 listings start in the no-money pilot (Rollout step 5) or only once real fees start (step 6)? | komy | lead | before the first tape-sample visit | open | — | none |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |
@@ -441,3 +443,4 @@ Coverage: requirements v017 sha256:cf8935b3bf6b96300a27f0318e071dcc9250df93bef36
 | 2026-12-28T18:21:04Z | design-review | design-approval | human:komy (architect) | reviews/design-007.md PASS on v010 (sha256:282f7ff85998e71533a3432b28e5e3578857c66b0132593ea8dd5b3915abcec9), low findings F-035 to F-038 |
 | 2026-12-28T18:22:05Z | design-approval | design-rework | system-designer | komy (architect) sends design v010 back to apply Q-152 to Q-155 and design-007 findings F-035 to F-038 — komy: "Send back to fix (Recommended)" [user-turn:2026-12-28/Send back to fix (Recommended), apply Q-152 to Q-155] |
 | 2026-12-28T18:26:39Z | design-rework | design-review | architecture-reviewer | design v011 frozen, applies Q-152 to Q-155 and design-007 F-035 to F-038 |
+| 2026-12-28T18:30:26Z | design-review | design-approval | human:komy (architect) | reviews/design-008.md PASS on v011 (sha256:47ea5c1f26a05cd702e294f3c3645c1d436dafa7d29ed801d6124fe05b18ffbc), low findings F-039 to F-041 |

@@ -10,12 +10,12 @@
 Initiative: I-003
 Title: Rental home app with checked video tours (Kenya first, Qatar later)
 Created: 2026-12-18T08:27:53Z
-Status: ready
-Current-owner: lead
+Status: requirements-rework
+Current-owner: business-analyst
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: handoff v005 approved by komy (product-owner) against sha256:6e64d84718bb4456e483cdc7bb6cc878f482af97291df2be33920fd4a71395da → next: lead
+Latest-handoff: gate 2 reopened by komy: Owner change Q-146: drop camera measuring. Room sizes are always measured by tape and typed in, labelled measured by hand (the Q-050 fallback becomes the normal method). SPIKE-001 is no longer run. Check-in (SPIKE-003) is unchanged.; invalidated: requirements/v015 design/v006 delivery/v001 handoff/v005 → next: business-analyst
 
 ## Profile
 Profile: sensitive
@@ -76,17 +76,17 @@ Current-handoff: v005
 | design/v001 | design | v001 | sha256:e9e01e0dc15ad635dc88a0bfdc484628cd607a567dc1b95b96ebc1e04eb94592 | withdrawn |
 | design/v002 | design | v002 | sha256:b7daa27358ef1930d71d6d1d5971307785e451c27601366a680100e34f0de3cc | withdrawn |
 | requirements/v014 | requirements | v014 | sha256:73d4572280e8a8012c2b45f730f973be39832dabb1de0a85402c7ad4c56902cd | withdrawn |
-| requirements/v015 | requirements | v015 | sha256:e72e646e204bcc05a6f2181d30dfdcdb6b88a89d340563cdab1b42ab8d937535 | approved |
+| requirements/v015 | requirements | v015 | sha256:e72e646e204bcc05a6f2181d30dfdcdb6b88a89d340563cdab1b42ab8d937535 | invalidated |
 | design/v003 | design | v003 | sha256:8bad6b0d5a5a042fbaf4d9a5788fca41e53fe7a1438a37d88f6ad879bc9ffab5 | withdrawn |
 | design/v004 | design | v004 | sha256:566004c5c6b14055828483ea62b410707a5776ac168aff4d80f9fe51e2309c97 | withdrawn |
 | design/v005 | design | v005 | sha256:a4313f2b79b79317c8f3d9b88de328f6845aebcd028b2531f679faf6adcb92c4 | withdrawn |
-| design/v006 | design | v006 | sha256:ab07e895f168136c0dd7249d26422855a92ec7a25b36f2b95878acd657d0851f | approved |
-| delivery/v001 | delivery | v001 | sha256:9efb59830faa45ff1c7047e466c0e5b4196f6118d4d3a3c4d7ed9b878ead2465 | approved |
+| design/v006 | design | v006 | sha256:ab07e895f168136c0dd7249d26422855a92ec7a25b36f2b95878acd657d0851f | invalidated |
+| delivery/v001 | delivery | v001 | sha256:9efb59830faa45ff1c7047e466c0e5b4196f6118d4d3a3c4d7ed9b878ead2465 | invalidated |
 | handoff/v001 | handoff | v001 | sha256:b73e8afeb9f807b477151a5547c9204cfd6a35e4e9abfd11563fcdcf734a2958 | withdrawn |
 | handoff/v002 | handoff | v002 | sha256:e5e4ecd7fc460de41155d672f9450693a7a2e28a065f8cf30c95fe2426c479a0 | invalidated |
 | handoff/v003 | handoff | v003 | sha256:adcb9fa898c0d96bf1fe522095b172d7464a573fc5c533747fffc457757b1799 | withdrawn |
 | handoff/v004 | handoff | v004 | sha256:a18bfbf99c54016a293186f6598c600a3a68b459258140033b2e043987614d30 | withdrawn |
-| handoff/v005 | handoff | v005 | sha256:6e64d84718bb4456e483cdc7bb6cc878f482af97291df2be33920fd4a71395da | approved |
+| handoff/v005 | handoff | v005 | sha256:6e64d84718bb4456e483cdc7bb6cc878f482af97291df2be33920fd4a71395da | invalidated |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -247,6 +247,7 @@ Current-handoff: v005
 | Q-143 | non-blocking | 6 | TASK-004 (T-027) plan: keep evidence in the private kenya-rentals repository (the planning repository claude30 is public), komy records AC5's evidence as architect, K01 and K02 may be reused if a check is repeated since check records never count, the ARCore terms page is checked before the build is sent, and a crash on a phone without ARCore stops the task until a fixed build exists (lead's call, as S9). | komy | lead | before T-027 starts | answered | Approve plan | komy; user-turn:2026-12-26/Approve plan (T-027 spec with the lead's recommendations: evidence in private kenya-rentals, komy as AC5 architect, K01 and K02 reusable, ARCore terms checked before sending, crash on a non-ARCore phone stops until a fixed build) |
 | Q-144 | non-blocking | 6 | T-028 plan: build 0.1.1 with the full ARCore notice (Google Terms of Service and Privacy Policy) on the start screen and in the field instructions, 0.1.0 kept unchanged, the note says send only 0.1.1, report warning in plain words, same builder and tester setup with task-only tester permissions. | komy | lead | before T-028 starts | answered | Approve plan | komy; user-turn:2026-12-26/Approve plan (T-028 build 0.1.1, same builder and tester setup) |
 | Q-145 | non-blocking | 6 | TASK-004 (T-027) field inputs for Q-119: is the person on the ground found, which trial phones (models), and how many empty homes for the one-phone check, the measuring day and the check-in day? | komy | lead | before T-027 starts | answered | Person found, reachable (no name given). Phones: Tecno Spark, Samsung Galaxy S23 Ultra, Samsung Galaxy A15, plus a spare Infinix. Homes: one empty room yes, 7 for measuring, 12 for check-in. Timing not given. | komy; user-turn:2026-12-26/1.Yes 2. techno spark, samsung galaxy ultra 23, plus a spare infinix, samsung galaxy A15 3. yes, 7 , 12 4. the person is found |
+| Q-146 | blocking | 3 | Camera measuring (SPIKE-001) seems too complicated. Drop camera measuring and keep room sizes typed in by hand with a tape measure (labelled measured by hand, the Q-050 fallback), or drop room sizes completely? | komy | lead | before TASK-004 field days | answered | Keep sizes by hand | komy; user-turn:2026-12-28/i think we can disregard this feature for camera measurement its a bit complicated and we can stick with the other 15 features. Then: Keep sizes by hand |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |
@@ -322,6 +323,7 @@ Coverage: handoff v005 sha256:6e64d84718bb4456e483cdc7bb6cc878f482af97291df2be33
 | --- | --- | --- | --- | --- | --- | --- |
 | 2026-12-23T02:20:32Z | 2 | NFR-001,BR-001,BR-008,FR-021,FR-031 | requirements/v008 | Owner answers Q-092, Q-093, Q-097 add hold rows (outage time shift, reversed payment, tour removed, agent or caretaker removal, offline check-in limit) not in requirements v008 | komy | user-turn:2026-12-23/Approve all (amendment and Q-097, Q-098) |
 | 2026-12-24T18:05:13Z | 2 | NFR-001,FR-020,FR-025,VER-019 | requirements/v013 | Owner answers Q-109 to Q-114 add hold extensions (home held while support decides after the no-show wait, C24, C25) and related rules not in requirements v013 | komy | user-turn:2026-12-24/Approve all (six design recommendations) |
+| 2026-12-28T17:27:14Z | 2 | FR-008,FR-013,RISK-017,VER-012,VER-039,VER-108,DEC-010,ADR-004,SLICE-001,SLICE-002,TASK-001,TASK-003,TASK-004 | requirements/v015 design/v006 delivery/v001 handoff/v005 | Owner change Q-146: drop camera measuring. Room sizes are always measured by tape and typed in, labelled measured by hand (the Q-050 fallback becomes the normal method). SPIKE-001 is no longer run. Check-in (SPIKE-003) is unchanged. | komy | user-turn:2026-12-28/Keep sizes by hand |
 
 ## Execution handoff receipts
 | When | Key | Hash | Event | Detail |
@@ -399,3 +401,4 @@ Coverage: handoff v005 sha256:6e64d84718bb4456e483cdc7bb6cc878f482af97291df2be33
 | 2026-12-25T00:50:11Z | readiness-rework | readiness-review | independent-challenger | handoff v005 frozen sha256:6e64d84718bb4456e483cdc7bb6cc878f482af97291df2be33920fd4a71395da, rework of readiness-004 F-020..F-022, Q-136..Q-138 |
 | 2026-12-25T00:53:16Z | readiness-review | handoff-approval | human:komy (product-owner) | reviews/readiness-005.md READY on handoff v005 sha256:6e64d84718bb4456e483cdc7bb6cc878f482af97291df2be33920fd4a71395da |
 | 2026-12-25T00:53:51Z | handoff-approval | ready | lead | handoff v005 approved by komy (product-owner) against sha256:6e64d84718bb4456e483cdc7bb6cc878f482af97291df2be33920fd4a71395da |
+| 2026-12-28T17:27:14Z | ready | requirements-rework | business-analyst | gate 2 reopened by komy: Owner change Q-146: drop camera measuring. Room sizes are always measured by tape and typed in, labelled measured by hand (the Q-050 fallback becomes the normal method). SPIKE-001 is no longer run. Check-in (SPIKE-003) is unchanged.; invalidated: requirements/v015 design/v006 delivery/v001 handoff/v005 |

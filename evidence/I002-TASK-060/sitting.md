@@ -102,13 +102,13 @@ Lead: met subject to the tester. Form button seen by komy and counted 1 by K34; 
 
 
 ## komy's own words
-- B3 (English message):
-- B4 (Swahili message):
-- B9 (data-owner statement):
+- B3 (English message): "tes", then "yes"
+- B4 (Swahili message): "yes"
+- B9 (data-owner statement): "yes" (to the lead's wording)
 
 ## Stop events and deviations
 
-(none recorded yet)
+No stop. Deviations: (1) read-only boxes joined into single pastes by the lead (see Status); (2) at K14 komy also pasted the expected-output block, which ran nothing; (3) B1's exchange-rate line was asked for three times and not sent back (the B7 page view later showed the page in use; the rate is not part of any AC); (4) B7's crop left out the "across Kenya" line; (5) K29 showed one unrelated alert, sms_no_delivery_report; (6) komy's screenshots at K2-K4 showed the browser's address bar (console page only); nothing from it was recorded. Lead recomputed the guide's sha256 after the sitting: 2edda63d0622c91db36830531cd0ee039881762f046c6d8435ffc7aeb8bd517d, as on line 4.
 
 ## Not rehearsed (from the senior-dev rehearsal of 2026-12-29)
 

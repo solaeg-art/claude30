@@ -1,0 +1,981 @@
+diff --git a/apps/planner/claude_alerts.py b/apps/planner/claude_alerts.py
+new file mode 100644
+index 0000000..aacda25
+--- /dev/null
++++ b/apps/planner/claude_alerts.py
+@@ -0,0 +1,84 @@
++"""komy's three alerts about Claude (TASK-058, FR-012, ADR-006, RISK-205).
++
++(c) at once on the first HTTP error answer of each lasting form; (a) and (b)
++once an East Africa Time day has ended, when more than 1 in 4 of its
++requested plans were withheld, or were not made. A message holds only the
++form's status, type and code, or a day and its counts: nothing about any
++farmer, plan or answer. Nothing here raises: an alert that cannot be raised
++is logged, and never changes what a farmer reads or stops the hourly job.
++"""
++import datetime as dt
++import logging
++
++from django.db import connection, transaction
++
++from apps.core import alerts, clock
++from apps.planner.models import OutcomeCount
++
++log = logging.getLogger(__name__)
++
++KIND_REFUSAL = "planner_claude_refusal"
++KIND_WITHHELD = "planner_withheld_share"
++KIND_NOT_MADE = "planner_not_made_share"
++# A form already alerted is not alerted again inside this window.
++REFUSAL_WINDOW_HOURS = 24
++# A day is judged only during the day after it, so any window of a day or
++# more gives at most one alert per kind per day.
++SHARE_WINDOW_HOURS = 48
++
++# The short forms that do not depend on `retry-after`: (status, type).
++SHORT_FORMS = frozenset({
++    (500, "api_error"), (504, "timeout_error"),
++    (529, "overloaded_error"), (503, "overloaded_error"),
++})
++
++
++def is_short(form):
++    """A short failure passes by itself; every other HTTP error answer is
++    lasting, listed or not. No message text is read."""
++    if form.status == 429 and form.retry_after:
++        return True
++    return (form.status, form.type) in SHORT_FORMS
++
++
++def _send(kind, message, key, hours):
++    """alerts.send, whole or not at all: if the email or SMS cannot be
++    queued, no alert record is left to hold back the next try. Of two calls
++    for the same alert at once, one sends and the other does nothing."""
++    try:
++        with transaction.atomic():
++            with connection.cursor() as cursor:
++                cursor.execute("SELECT pg_try_advisory_xact_lock(hashtextextended(%s, 0))",
++                               [f"{kind} {key}"])
++                if not cursor.fetchone()[0]:
++                    return
++            alerts.send(kind, message, dedupe_key=key, dedupe_hours=hours)
++    except Exception:  # noqa: BLE001 - an alert never breaks a page or the job
++        log.exception("the %s alert could not be raised", kind)
++
++
++def refusal(form):
++    """Alert (c): called for every failed request with its Form, or None
++    when there was no HTTP error answer (that counts as not made only)."""
++    if form is None or is_short(form):
++        return
++    retry_after = "present" if form.retry_after else "absent"
++    _send(KIND_REFUSAL,
++          f"Claude gave a lasting refusal: HTTP {form.status}, type {form.type or 'none'}, "
++          f"code {form.code or 'none'}, retry-after {retry_after}.",
++          f"{form.status} {form.type} {form.code} {retry_after}", REFUSAL_WINDOW_HOURS)
++
++
++def judge_ended_day():
++    """Alerts (a) and (b) for the East Africa Time day before today."""
++    day = clock.today_eat() - dt.timedelta(days=1)
++    row = OutcomeCount.objects.filter(day=day).first()
++    if row is None:
++        return
++    for kind, number, words in ((KIND_WITHHELD, row.withheld, "withheld"),
++                                (KIND_NOT_MADE, row.not_made, "not made")):
++        # strictly more than 1 in 4; a day with nothing requested has no share
++        if row.requested and number * 4 > row.requested:
++            _send(kind, f"On {day.isoformat()}, {number} of {row.requested} requested plans "
++                        f"were {words}: more than 1 in 4.",
++                  day.isoformat(), SHARE_WINDOW_HOURS)
+diff --git a/apps/planner/client.py b/apps/planner/client.py
+index 93524b7..f9546ff 100644
+--- a/apps/planner/client.py
++++ b/apps/planner/client.py
+@@ -17,10 +17,14 @@ reached.
+ Every call is held to the budget counted from the submit (ADR-006): the
+ call runs in its own thread and the client stops waiting at the
+ deadline. Every refusal, error, silence or overrun ends as a Failure and
+-is never retried.
++is never retried. A Failure that came from an HTTP error answer also
++carries its form (TASK-058, FR-012): status, type, code and whether
++`retry-after` was present; never the message text.
+ """
++import re
+ import threading
+ import time
++from typing import NamedTuple
+ 
+ from django.conf import settings
+ 
+@@ -149,13 +153,42 @@ ERROR = "error"
+ REFUSAL = "refusal"
+ 
+ 
++# An error type or code is a short identifier; anything else an answer puts
++# there is replaced, so free text can never reach an alert.
++_IDENTIFIER = re.compile(r"[A-Za-z0-9_.-]{1,40}")
++UNREADABLE = "unreadable"
++
++
++class Form(NamedTuple):
++    """One HTTP error answer, by the four things it is classed by."""
++
++    status: int
++    type: str | None
++    code: str | None
++    retry_after: bool
++
++
++def _identifier(value):
++    if value is None:
++        return None
++    if isinstance(value, str) and _IDENTIFIER.fullmatch(value):
++        return value
++    return UNREADABLE
++
++
++def _form(status, type_, code, retry_after):
++    return Form(int(status), _identifier(type_), _identifier(code), bool(retry_after))
++
++
+ class Failure(Exception):
+     """No usable answer: kind is NO_ANSWER (silence or the budget), ERROR
+-    or REFUSAL. All three end in the busy message and count as not made."""
++    or REFUSAL. All three end in the busy message and count as not made.
++    `form` is the Form of an HTTP error answer, or None when there was none."""
+ 
+-    def __init__(self, kind):
++    def __init__(self, kind, form=None):
+         super().__init__(kind)
+         self.kind = kind
++        self.form = form
+ 
+ 
+ def budget_seconds():
+@@ -214,7 +247,11 @@ def _real_answer(request, timeout, layout="step1"):
+     import anthropic
+ 
+     client = anthropic.Anthropic(api_key=api_key, timeout=timeout, **REAL_CLIENT_OPTIONS)
+-    message = client.messages.create(**_real_messages_kwargs(request, layout))
++    try:
++        message = client.messages.create(**_real_messages_kwargs(request, layout))
++    except anthropic.APIStatusError as error:
++        raise Failure(ERROR, _form(error.status_code, error.type, error.error_code,
++                                   "retry-after" in error.response.headers)) from None
+     return "".join(block.text for block in message.content if block.type == "text")
+ 
+ 
+@@ -242,7 +279,10 @@ def ask(inputs, lang, rules, started, layout="step1", kinds=None):
+         except standin.Refused:
+             box["failure"] = REFUSAL
+         except Failure as failure:
+-            box["failure"] = failure.kind
++            box["failure"], box["form"] = failure.kind, failure.form
++        except standin.Answered as answered:
++            box["failure"] = ERROR
++            box["form"] = _form(answered.status, answered.type, answered.code, answered.retry_after)
+         except Exception:  # noqa: BLE001 - every error ends the same way
+             box["failure"] = ERROR
+ 
+@@ -252,7 +292,7 @@ def ask(inputs, lang, rules, started, layout="step1", kinds=None):
+     if thread.is_alive():
+         raise Failure(NO_ANSWER)
+     if "failure" in box:
+-        raise Failure(box["failure"])
++        raise Failure(box["failure"], box.get("form"))
+     reply = box.get("reply")
+     if not isinstance(reply, str) or not reply.strip():
+         raise Failure(NO_ANSWER)
+diff --git a/apps/planner/jobs.py b/apps/planner/jobs.py
+index 2e584d9..29dd815 100644
+--- a/apps/planner/jobs.py
++++ b/apps/planner/jobs.py
+@@ -9,15 +9,16 @@ on the call slots and never waits for a running request.
+ 
+ The sweep runs no other check (TASK-023 removed the daily limits list
+ check, ADR-016 (5)) except the daily alert while no exchange rate is set
+-(TASK-036), the hourly release of due Claude set-asides (TASK-037) and, on the 1st, komy's monthly
+-summary (TASK-039); its run record holds only the two numbers.
++(TASK-036), the hourly release of due Claude set-asides (TASK-037), on the 1st, komy's monthly
++summary (TASK-039) and, over the day just ended, the withheld and not-made
++shares (TASK-058); its run record holds only the two numbers.
+ """
+ import logging
+ 
+ from django.db import Error as DatabaseFailure
+ from django.db import connections
+ 
+-from apps.planner import claude_money, picture_loop, picture_status, plans
++from apps.planner import claude_alerts, claude_money, picture_loop, picture_status, plans
+ from apps.planner.models import ClaudeTidyRun
+ 
+ log = logging.getLogger(__name__)
+@@ -53,6 +54,15 @@ def _picture_alerts():
+         log.exception("the picture alerts could not be checked")
+ 
+ 
++def _share_alerts():
++    """komy's alerts about the day just ended (TASK-058). Its failure is
++    logged, not raised, so it can never stop the hourly money steps."""
++    try:
++        claude_alerts.judge_ended_day()
++    except Exception:  # noqa: BLE001 - the hourly money steps must not depend on the alerts
++        log.exception("the day's shares could not be judged")
++
++
+ def pictures():
+     """The body of the `planner_pictures` job: keep the picture loop alive and
+     return at once (TASK-051, ADR-020 (1))."""
+@@ -82,6 +92,7 @@ def sweep():
+         picture_loop.stop_holds()
+         _monthly_summary()
+         _picture_alerts()
++        _share_alerts()
+         try:
+             cleared = plans.clear_stale_attempts()
+             deleted = plans.delete_expired()
+diff --git a/apps/planner/standin.py b/apps/planner/standin.py
+index 135a1f3..4a574b0 100644
+--- a/apps/planner/standin.py
++++ b/apps/planner/standin.py
+@@ -4,7 +4,9 @@ The fake AI that replaces Claude on every copy. It records every request
+ it receives (so a request under way is already counted), answers with a
+ made-up slot-only reply in the fixed layout (ADR-004), and can be told,
+ for tests and staging drills, to answer with scripted text, to be slow,
+-to stay silent, to refuse or to fail. It never contacts a network and
++to stay silent, to refuse or to fail, or (TASK-058) to give one HTTP
++error answer by its status, type, code and `retry-after` presence. It never
++contacts a network and
+ holds no key (VER-205, CON-004): requests are kept in memory only.
+ 
+ Delay by configuration: the environment variable
+@@ -27,6 +29,8 @@ SILENT = "silent"
+ REFUSE = "refuse"
+ ERROR = "error"
+ MODES = (GOOD, TEXT, SILENT, REFUSE, ERROR)
++# Set by answer() only, never by behave() or the environment.
++_ANSWERED = "answered"
+ 
+ # TASK-036: the made-up cost, in US dollars, the stand-in reports for every
+ # reply (a test copy has no bill); a test sets another with usage().
+@@ -51,12 +55,24 @@ class Failed(Exception):
+     """The stand-in broke or stayed silent."""
+ 
+ 
++class Answered(Failed):
++    """The stand-in gave an HTTP error answer (TASK-058)."""
++
++    def __init__(self, status, type, code, retry_after):  # noqa: A002 - the API's own field name
++        super().__init__("answered")
++        self.status = status
++        self.type = type
++        self.code = code
++        self.retry_after = retry_after
++
++
+ _LOCK = threading.Lock()
+ _requests = []
+ _delays = []
+ _delay_seconds = 0.0
+ _mode = GOOD
+ _scripted = None
++_answer = None
+ _stop = threading.Event()
+ _rng = None
+ _usage_usd = DEFAULT_USAGE_USD
+@@ -118,6 +134,14 @@ def behave(mode):
+         _mode = mode
+ 
+ 
++def answer(status, type, code=None, retry_after=False):  # noqa: A002 - the API's own field name
++    """Answer every later request with this HTTP error answer."""
++    global _mode, _answer
++    with _LOCK:
++        _mode = _ANSWERED
++        _answer = (status, type, code, retry_after)
++
++
+ def _kinds_of(inputs):
+     """The bird types a request holds (the form's own type flags), in the
+     plan's order."""
+@@ -179,6 +203,7 @@ def record(inputs, lang, rules=None, layout="step1", kinds=None):
+         delay = _delay_seconds + env_delay
+         mode = _mode
+         scripted = _scripted
++        error_answer = _answer
+         stop = _stop
+         usd = _usage_usd
+         _delays.append(delay)
+@@ -193,6 +218,8 @@ def record(inputs, lang, rules=None, layout="step1", kinds=None):
+         raise Refused("refused")
+     if mode == ERROR:
+         raise Failed("error")
++    if mode == _ANSWERED:
++        raise Answered(*error_answer)
+     if mode == TEXT:
+         return _reply(scripted(request) if callable(scripted) else scripted, usd)
+     return _reply(text(lang, layout, kinds if kinds else _kinds_of(inputs)), usd)
+diff --git a/apps/planner/views.py b/apps/planner/views.py
+index ae4918e..156318e 100644
+--- a/apps/planner/views.py
++++ b/apps/planner/views.py
+@@ -48,7 +48,7 @@ from django.views.decorators.csrf import csrf_exempt
+ 
+ from apps.core import clock
+ from apps.planner import (
+-    address_limit, check, claude_money, client, fields, house_view, limits, picture_request, picture_status, pictures, plans,
++    address_limit, check, claude_alerts, claude_money, client, fields, house_view, limits, picture_request, picture_status, pictures, plans,
+     site_plan, step1, step2, step2_wording, tableerror, validate, wording,
+ )
+ from apps.planner import money_lines as lines
+@@ -400,9 +400,10 @@ def _make_plan(token, values, lang, outputs, started, start):
+         try:
+             asked = True
+             reply = client.ask(values, lang, slots, started)
+-        except client.Failure:
++        except client.Failure as failure:
+             limits.count(limits.NOT_MADE)
+             outcome = (None, False)
++            claude_alerts.refusal(failure.form)
+             return None
+         cost = getattr(reply, "usd", None)
+         try:
+@@ -1245,9 +1246,10 @@ def _make_step2(request, lang, plan, token, started):
+             asked = True
+             reply = client.ask(plan.inputs, lang, slots, started, layout="step2",
+                                kinds=outputs["kinds"])
+-        except client.Failure:
++        except client.Failure as failure:
+             limits.count(limits.NOT_MADE)
+             outcome = (None, False)
++            claude_alerts.refusal(failure.form)
+             return _busy(request, lang)
+         cost = getattr(reply, "usd", None)
+         try:
+diff --git a/docs/evidence/TASK-058-evidence.md b/docs/evidence/TASK-058-evidence.md
+new file mode 100644
+index 0000000..b881660
+--- /dev/null
++++ b/docs/evidence/TASK-058-evidence.md
+@@ -0,0 +1,110 @@
++# TASK-058 evidence: komy's three alerts about Claude
++
++Base of this task's diff: 973a4ee. Run on 2026-12-29 on the implementer's cloud machine: made-up data, the AI
++stand-in or the real path with its answers made inside the test process (`httpx2.MockTransport`, pinned
++`anthropic==2.17.0`), no network, no key, nothing on the hosted copy. These are the implementer's own runs; the
++tester's are recorded in the task record.
++
++## How it works
++
++- `apps/planner/client.py`: a failure that came from an HTTP error answer carries its form (status, type, code,
++  whether `retry-after` was present). No message text is read. A type or code that is not a short plain
++  identifier (up to 40 letters, digits, `_ . -`) is replaced by `unreadable`.
++- `apps/planner/claude_alerts.py`: the class, alert (c), and alerts (a) and (b). All through `alerts.send`.
++- Short: no answer or timeout; 429 with `retry-after`; 500 `api_error`; 504 `timeout_error`; 529 or 503
++  `overloaded_error`. Every other HTTP error answer is lasting.
++- Repeat window of alert (c): **24 hours** for each form.
++- Alerts (a) and (b): the hourly sweep judges yesterday's (East Africa Time) counts; the day is the
++  de-duplication key, so each fires at most once per kind per day. "More than 1 in 4" is strict.
++- An alert is kept whole or not at all: if the email or the text message cannot be queued, no alert record is
++  left, so the next refusal or the next hourly run tries again. Two calls for the same alert at the same moment
++  send one.
++- No migration, no new table, setting, job or dependency.
++
++## Form table (AC1, AC2), each from the stand-in and from the real path
++
++| Fixture | Status | Type | Code | `retry-after` | Class | Alert (c) |
++| --- | --- | --- | --- | --- | --- | --- |
++| spend limit | 400 | invalid_request_error | none | absent | lasting | yes |
++| enforced spend limit | 429 | rate_limit_error | enforced_spend_limit_reached | absent | lasting | yes |
++| billing | 402 | billing_error | none | absent | lasting | yes |
++| used-up credit (same form as billing) | 402 | billing_error | none | absent | lasting | yes |
++| credit balance (same form as spend limit) | 400 | invalid_request_error | none | absent | lasting | yes |
++| authentication | 401 | authentication_error | none | absent | lasting | yes |
++| permission | 403 | permission_error | none | absent | lasting | yes |
++| disabled organization (same form as spend limit) | 400 | invalid_request_error | none | absent | lasting | yes |
++| organization on hold | 400 | invalid_request_error | organization_on_hold | absent | lasting | yes |
++| unlisted | 404 | not_found_error | none | absent | lasting | yes |
++| no answer (connection failure) | none | none | none | none | short | no |
++| timeout | none | none | none | none | short | no |
++| rate limit | 429 | rate_limit_error | none | present | short | no |
++| server error | 500 | api_error | none | absent | short | no |
++| gateway timeout | 504 | timeout_error | none | absent | short | no |
++| overloaded | 529 | overloaded_error | none | absent | short | no |
++| overloaded | 503 | overloaded_error | none | absent | short | no |
++
++Each lasting fixture in its own window: 1 alert, 0 for a repeat 23 hours later, 1 again after 25 hours. All ten
++in one window: 7 alerts (7 distinct forms). Each request reached the service once (no retry). The stand-in's
++form-less `error` and `refuse` modes raise no alert (c). The Confirm press raises it too.
++
++## Day-share fixtures (AC3, AC4)
++
++Day 2027-01-12; the job runs at 23:00 that day (no alert), then at 00:00, 01:30, 02:30 and 23:30 the next day and
++00:30 the day after. s = shown, w = withheld, n = not made.
++
++| Orders | Requested | Withheld | Not made | Alerts |
++| --- | --- | --- | --- | --- |
++| wwwsssss, ssssswww, wsswssws (3 orders) | 8 | 3 | 0 | one (a) |
++| nnnsssss, sssssnnn, nssnssns (3 orders) | 8 | 0 | 3 | one (b) |
++| wwssssss, ssssssww, wssswsss | 8 | 2 | 0 | none |
++| nnssssss, ssssssnn | 8 | 0 | 2 | none |
++| wwnnssss | 8 | 2 | 2 | none |
++| wwwnnnss | 8 | 3 | 3 | one (a), one (b) |
++| nothing requested, 9 turned away | 0 | 0 | 0 | none |
++| 8 requested (2 of them a plan and its Confirm, whose 3 pictures are refused), 3 invalid inputs, 3 four-call busy, 3 daily-limit turn-aways, 2 not made | 8 | 0 | 2 | none |
++| the same with 3 not made | 8 | 0 | 3 | one (b), "3 of 8" |
++
++FR-012's 2 June example: the first request of the day gets the spend-limit refusal, the busy message shows, the
++plan counts as not made and alert (c) is raised at that moment.
++
++## Sample alert texts
++
++- `planner_claude_refusal`: "Claude gave a lasting refusal: HTTP 429, type rate_limit_error, code
++  enforced_spend_limit_reached, retry-after absent."
++- `planner_withheld_share`: "On 2027-01-12, 3 of 8 requested plans were withheld: more than 1 in 4."
++- `planner_not_made_share`: "On 2027-01-12, 3 of 8 requested plans were not made: more than 1 in 4."
++
++## komy's page and the search for farmer data (AC5)
++
++Three days over two months with lasting and short failures from the stand-in and the real path: the "not made"
++numbers on komy's page, per day and per month, equal the failures made. Markers in error messages, the request-id
++header, the withheld replies and the made-up key, with the plan tokens, plan ids, set-aside ids and client
++addresses, searched in alert records, emails, queued texts, outcome counts, logs and captured output:
++**0 matches**.
++
++## Scored NFR-006 run (AC6)
++
++Run at 973a4ee (a copy of the tree) and at the task head: identical output.
++
++| Language | Bad withheld | Good withheld |
++| --- | --- | --- |
++| en | 185 of 185 | 0 of 137 |
++| sw | 172 of 172 | 0 of 123 |
++
++Allow-list fingerprint `d66584cc2e8b6ad8437b4ff590d31d0d38d596f559623bfd60b7bbb9d55c2c7d` at both.
++
++## Byte-identical and prohibited paths (AC6)
++
++- `git diff 973a4ee --stat` over `check.py`, `lists/`, `money_count.py`, the picture modules and record,
++  `logs.py`, the three page parts, `wording.json`, migrations, `config/`, `apps/core/`, `apps/ops/`, `apps/web/`,
++  `deploy/`, `Dockerfile`, dependency and CI files and the existing evidence: empty.
++- Against 973f784 the only differences in those paths are the files TASK-056 and TASK-057 added or changed.
++- `AI_INSTRUCTIONS`, `STEP2_INSTRUCTIONS`, `build_request`, `allowed_names`, `_real_messages_kwargs`,
++  `REAL_CLIENT_OPTIONS` and `LIVE` in `client.py`: the same source text at 973f784, 973a4ee and the task head.
++- No existing test line changed.
++
++## Full suite
++
++`python -m pytest --create-db` on 2026-12-29: **6744 passed, 0 failed, 6 skipped** (6750 tests: the 6682 of
++main's green run at 973a4ee, 6675 passed and 7 skipped, plus 68 new ones; one fewer skip locally than on CI is
++normal). The flake test did not fail. One run. CI at the task head is still to run.
+diff --git a/tests/test_planner_task058.py b/tests/test_planner_task058.py
+new file mode 100644
+index 0000000..f635940
+--- /dev/null
++++ b/tests/test_planner_task058.py
+@@ -0,0 +1,504 @@
++"""TASK-058 (I-002 SLICE-013, FR-012, ADR-006, RISK-012, RISK-205, VER-021):
++komy is alerted at once on the first lasting refusal from Claude in each
++form, and after an East Africa Time day has ended if more than 1 in 4 of its
++requested plans were withheld, or were not made.
++
++AC1 each lasting form, from the stand-in and from the real path; AC2 each
++short form; AC3 alert (a); AC4 alert (b); AC5 komy's page and the search for
++farmer data. The stand-in, or the real path with its answers made inside this
++process (httpx2 MockTransport): made-up data, no network, no key.
++"""
++import datetime as dt
++import itertools
++import logging
++import re
++import threading
++
++import anthropic
++import httpx2
++import pytest
++from django.core import mail
++from django.test import Client
++
++from apps.core import clock, jobs as core_jobs, policy
++from apps.core.models import Alert
++from apps.planner import backoffice, claude_alerts, client, limits, picture_standin, standin
++from apps.planner.models import (
++    AddressTurnAwayCount, ClaudeEntry, DailyLimitCount, InvalidInputCount, OutcomeCount, Plan,
++)
++from apps.sms import outbox
++from apps.sms.models import OutboxMessage
++from tests.test_content_backoffice import komy_client
++from tests.test_planner_concurrency import Holders
++from tests.test_planner_task036 import VALUES, busy, shown, submit, token_from
++from tests.test_planner_task037 import confirm, is_step2
++from tests.test_planner_task051_money import (  # noqa: F401 - `world` and `queue` are this module's fixtures too
++    answers, queue, states, work, world,
++)
++
++pytestmark = pytest.mark.django_db(databases=["default", "audit", "planner"])
++
++# made up, built when the test runs
++MARKER = "-".join(("zz", "marker", "7q1"))
++MADE_UP_KEY = "made-up-not-a-real-key"
++DAY = dt.date(2027, 1, 12)
++WITHHELD_REPLY = f"[space]\nThe house holds 999 birds {MARKER}.\n[money]\nFeed."
++SHARE_KINDS = (claude_alerts.KIND_WITHHELD, claude_alerts.KIND_NOT_MADE)
++
++# name: (status, type, code, retry_after, message)
++LASTING = {
++    "400-spend-limit": (400, "invalid_request_error", None, False,
++                        "You have reached your specified API usage limits."),
++    "429-enforced-spend-limit": (429, "rate_limit_error", "enforced_spend_limit_reached", False,
++                                 "Your organization has reached its spend limit."),
++    "402-billing": (402, "billing_error", None, False, "There is an issue with billing."),
++    "402-used-up-credit": (402, "billing_error", None, False, "Your credit balance is used up."),
++    "400-credit-balance": (400, "invalid_request_error", None, False,
++                           "Your credit balance is too low to access the API."),
++    "401-authentication": (401, "authentication_error", None, False, "invalid x-api-key"),
++    "403-permission": (403, "permission_error", None, False, "Not allowed."),
++    "400-disabled-organization": (400, "invalid_request_error", None, False,
++                                  "This organization has been disabled."),
++    "400-organization-on-hold": (400, "invalid_request_error", "organization_on_hold", False,
++                                 "This organization is on hold."),
++    "404-unlisted": (404, "not_found_error", None, False, "model: not found"),
++}
++# name: (status, type, code, retry_after); None: no answer at all
++SHORT = {
++    "no-answer": None,
++    "timeout": None,
++    "429-retry-after": (429, "rate_limit_error", None, True),
++    "500-api-error": (500, "api_error", None, False),
++    "504-timeout": (504, "timeout_error", None, False),
++    "529-overloaded": (529, "overloaded_error", None, False),
++    "503-overloaded": (503, "overloaded_error", None, False),
++}
++PATHS = ("standin", "real")
++
++_addresses = itertools.count(1)
++
++
++def _clean():
++    for model in (OutcomeCount, DailyLimitCount, AddressTurnAwayCount, InvalidInputCount, Alert):
++        model.objects.all().delete()
++    mail.outbox.clear()
++
++
++@pytest.fixture(autouse=True)
++def alert_world(world):
++    clock.set(clock.eat(DAY.year, DAY.month, DAY.day, 9, 0))
++    _clean()
++    yield
++    _clean()
++
++
++def visitor():
++    """Each submit from its own documentation-range address."""
++    return Client(REMOTE_ADDR=f"203.0.113.{next(_addresses) % 250 + 1}")
++
++
++def plan_request():
++    return submit(visitor())
++
++
++def outcomes(day=None):
++    row = OutcomeCount.objects.filter(day=day or clock.today_eat()).first()
++    return (0, 0, 0) if row is None else (row.requested, row.withheld, row.not_made)
++
++
++def alerts(*kinds):
++    return list(Alert.objects.filter(kind__in=kinds or (claude_alerts.KIND_REFUSAL,)).order_by("at"))
++
++
++def open_money():
++    return ClaudeEntry.objects.filter(state=ClaudeEntry.OPEN).count()
++
++
++def real_path(monkeypatch, settings, made):
++    """Turn the real path on, its transport inside this process. Returns the
++    list of requests that reached it."""
++    posted = []
++
++    def handle(request):
++        posted.append(request)
++        if made == "no-answer":
++            raise httpx2.ConnectError(f"made-up connection failure {MARKER}", request=request)
++        if made == "timeout":
++            raise httpx2.ReadTimeout("made-up timeout", request=request)
++        status, type_, code, retry_after, message = made
++        error = {"type": type_, "message": f"{message} {MARKER}"}
++        if code:
++            error["details"] = {"error_code": code}
++        headers = {"request-id": f"req_{MARKER}"}
++        if retry_after:
++            headers["retry-after"] = "30"
++        return httpx2.Response(status, headers=headers, json={"type": "error", "error": error})
++
++    library = anthropic.Anthropic
++
++    def inside(**kwargs):
++        return library(**kwargs, http_client=httpx2.Client(transport=httpx2.MockTransport(handle)))
++
++    monkeypatch.setattr(anthropic, "Anthropic", inside)
++    monkeypatch.setattr(client, "LIVE", True)
++    settings.PLANNER_AI_CREDENTIAL = MADE_UP_KEY
++    settings.PLANNER_MODEL = "made-up-model-name"
++    return posted
++
++
++def answer_with(path, form, monkeypatch, settings):
++    """Every later request gets this (status, type, code, retry_after[, message])."""
++    if path == "standin":
++        standin.answer(*form[:4])
++        return None
++    return real_path(monkeypatch, settings, form if len(form) == 5 else (*form, "made up"))
++
++
++# ------------------------------------------------------------------ AC1
++
++@pytest.mark.parametrize("path", PATHS)
++@pytest.mark.parametrize("name", LASTING)
++def test_ac1_a_lasting_form_alerts_at_once_and_once_in_the_window(name, path, monkeypatch, settings):
++    status, type_, code, _, _ = LASTING[name]
++    posted = answer_with(path, LASTING[name], monkeypatch, settings)
++    _, html = plan_request()
++    assert busy(html) and outcomes() == (1, 0, 1)
++    alert, = alerts()
++    assert alert.message == (f"Claude gave a lasting refusal: HTTP {status}, type {type_}, "
++                             f"code {code or 'none'}, retry-after absent.")
++    assert len(mail.outbox) == 1 and alert.sms_outbox_id
++    assert open_money() == 0 and limits.in_use() == 0 and not _plans()
++
++    clock.advance(hours=23)
++    assert busy(plan_request()[1])
++    assert len(alerts()) == 1 and len(mail.outbox) == 1
++    if posted is not None:
++        assert len(posted) == 2, "one request a submit: no retry"
++    clock.advance(hours=2)                                  # past the window
++    assert busy(plan_request()[1])
++    assert len(alerts()) == 2
++
++
++def _plans():
++    with policy.system_scope("planner test: counting rows"):
++        return Plan.objects.count()
++
++
++@pytest.mark.parametrize("path", PATHS)
++def test_ac1_one_alert_for_each_form_and_message_only_variants_are_one_form(path, monkeypatch, settings):
++    for name in LASTING:
++        answer_with(path, LASTING[name], monkeypatch, settings)
++        assert busy(plan_request()[1]), name
++        monkeypatch.undo()
++    forms = {made[:4] for made in LASTING.values()}
++    assert len(forms) == 7 and len(alerts()) == 7
++    assert outcomes() == (10, 0, 10)
++
++
++def test_ac1_the_refusal_of_the_confirm_press_alerts_too():
++    token, html = plan_request()
++    assert shown(html)
++    standin.answer(402, "billing_error")
++    assert busy(confirm(token))
++    assert not is_step2(token) and len(alerts()) == 1
++    assert outcomes() == (2, 0, 1) and limits.in_use() == 0
++
++
++@pytest.mark.parametrize("status,type_,code,retry_after,short", [
++    (429, "rate_limit_error", "enforced_spend_limit_reached", True, True),
++    (429, "rate_limit_error", None, False, False),
++    (500, None, None, False, False),
++    (502, None, None, False, False),
++    (503, "api_error", None, False, False),
++    (408, "timeout_error", None, False, False),
++    (500, "api_error", None, True, True),
++])
++def test_the_class_reads_status_type_and_retry_after_only(status, type_, code, retry_after, short):
++    assert claude_alerts.is_short(client.Form(status, type_, code, retry_after)) is short
++
++
++def test_an_answer_without_a_type_is_lasting_and_free_text_never_enters_an_alert(monkeypatch, settings):
++    real_path(monkeypatch, settings, (502, f"a sentence {MARKER}", f"another {MARKER}", False, "x"))
++    assert busy(plan_request()[1])
++    alert, = alerts()
++    assert "HTTP 502, type unreadable, code unreadable" in alert.message
++    assert MARKER not in alert.message + alert.dedupe_key
++
++
++def test_the_same_form_at_the_same_moment_is_sent_once(monkeypatch):
++    """The second caller, on its own connection, finds the first one sending."""
++    from django.db import connections
++
++    sent = []
++    form = client.Form(401, "authentication_error", None, False)
++
++    def send(*args, **kwargs):
++        sent.append(args)
++        if len(sent) == 1:
++            def other():
++                try:
++                    claude_alerts.refusal(form)
++                finally:
++                    connections.close_all()
++
++            thread = threading.Thread(target=other)
++            thread.start()
++            thread.join(30)
++
++    monkeypatch.setattr(claude_alerts.alerts, "send", send)
++    claude_alerts.refusal(form)
++    assert len(sent) == 1
++
++
++@pytest.mark.parametrize("broken", ["send", "sms"])
++def test_an_alert_that_cannot_be_raised_changes_nothing_and_is_tried_again(broken, monkeypatch, caplog):
++    def fail(*args, **kwargs):
++        raise OSError("made-up failure")
++
++    standin.answer(401, "authentication_error")
++    with monkeypatch.context() as patch:
++        if broken == "send":
++            patch.setattr(claude_alerts.alerts, "send", fail)
++        else:
++            patch.setattr(outbox, "queue_raw", fail)        # after the record and the email
++        _, html = plan_request()
++    assert busy(html) and outcomes() == (1, 0, 1)
++    assert open_money() == 0 and limits.in_use() == 0 and not _plans()
++    assert not alerts(), "no record holds back the next try"
++    assert "could not be raised" in caplog.text
++    plan_request()
++    assert len(alerts()) == 1
++
++
++def test_a_share_alert_that_cannot_be_raised_never_stops_the_sweep(monkeypatch):
++    def fail(*args, **kwargs):
++        raise OSError("made-up failure")
++
++    standin.behave("error")
++    plan_request()
++    next_day(0, 30)
++    with monkeypatch.context() as patch:
++        patch.setattr(claude_alerts, "judge_ended_day", fail)
++        assert sweep() == {"deleted": 0, "cleared": 0}
++    with monkeypatch.context() as patch:
++        patch.setattr(claude_alerts.alerts, "send", fail)
++        assert sweep() == {"deleted": 0, "cleared": 0}
++    assert not alerts(*SHARE_KINDS)
++    sweep()
++    assert len(alerts(*SHARE_KINDS)) == 1
++
++
++# ------------------------------------------------------------------ AC2
++
++@pytest.mark.parametrize("path", PATHS)
++@pytest.mark.parametrize("name", SHORT)
++def test_ac2_a_short_form_alerts_nothing_and_is_not_retried(name, path, monkeypatch, settings):
++    posted = None
++    if path == "real":
++        made = name if SHORT[name] is None else (*SHORT[name], "made up")
++        posted = real_path(monkeypatch, settings, made)
++    elif name == "no-answer":
++        standin.behave("error")
++    elif name == "timeout":
++        settings.PLANNER_BUDGET_SECONDS = 1.0
++        standin.behave("silent")
++    else:
++        standin.answer(*SHORT[name])
++    _, html = plan_request()
++    assert busy(html) and outcomes() == (1, 0, 1)
++    assert not Alert.objects.exists() and not mail.outbox
++    assert len(posted if posted is not None else standin.requests()) == 1
++    assert open_money() == 0 and limits.in_use() == 0
++
++
++@pytest.mark.parametrize("mode", ["error", "refuse"])
++def test_ac2_a_failure_with_no_error_answer_alerts_nothing_at_once(mode):
++    standin.behave(mode)
++    assert busy(plan_request()[1])
++    assert outcomes() == (1, 0, 1) and not Alert.objects.exists()
++
++
++# ------------------------------------------------------------- AC3, AC4
++
++def next_day(hour=0, minute=0, day=DAY):
++    after = day + dt.timedelta(days=1)
++    clock.set(clock.eat(after.year, after.month, after.day, hour, minute))
++
++
++def sweep():
++    from apps.planner import jobs
++
++    return jobs.sweep()
++
++
++def run_sweep_job():
++    assert core_jobs.run_due(only=["planner_sweep"]) == {"planner_sweep": True}
++
++
++def day_of(sequence):
++    """One request per letter: s shown, w withheld, n not made."""
++    for letter in sequence:
++        if letter == "w":
++            standin.script(WITHHELD_REPLY)
++        else:
++            standin.behave("error" if letter == "n" else "good")
++        _, html = plan_request()
++        assert shown(html) if letter == "s" else busy(html), letter
++        clock.advance(minutes=1)
++    standin.behave("good")
++
++
++def judge_day():
++    """No alert while the day runs; then the job's runs of the next day."""
++    clock.set(clock.eat(DAY.year, DAY.month, DAY.day, 23, 0))
++    run_sweep_job()
++    assert not alerts(*SHARE_KINDS)
++    next_day(0, 0)
++    run_sweep_job()
++    first = alerts(*SHARE_KINDS)
++    for hour in (1, 2, 23):
++        next_day(hour, 30)
++        run_sweep_job()
++    next_day(0, 30, day=DAY + dt.timedelta(days=1))
++    run_sweep_job()
++    assert [a.pk for a in alerts(*SHARE_KINDS)] == [a.pk for a in first], "no day is alerted twice"
++    return first
++
++
++ORDERS = ["{bad}{bad}{bad}sssss", "sssss{bad}{bad}{bad}", "{bad}ss{bad}ss{bad}s"]
++
++
++@pytest.mark.parametrize("order", ORDERS)
++@pytest.mark.parametrize("letter,kind,words", [
++    ("w", claude_alerts.KIND_WITHHELD, "withheld"), ("n", claude_alerts.KIND_NOT_MADE, "not made")])
++def test_ac3_ac4_three_of_eight_alerts_the_day_once(order, letter, kind, words):
++    day_of(order.format(bad=letter))
++    assert outcomes(DAY)[0] == 8
++    alert, = judge_day()
++    assert alert.kind == kind and alert.dedupe_key == "2027-01-12"
++    assert alert.message == f"On 2027-01-12, 3 of 8 requested plans were {words}: more than 1 in 4."
++
++
++@pytest.mark.parametrize("sequence", [
++    "wwssssss", "ssssssww", "wssswsss", "nnssssss", "ssssssnn", "wwnnssss"])
++def test_ac3_ac4_two_of_eight_alerts_nothing_whatever_the_order(sequence):
++    day_of(sequence)
++    assert judge_day() == []
++
++
++def test_ac3_ac4_both_shares_alert_separately_and_an_empty_day_neither():
++    day_of("wwwnnnss")
++    assert sorted(a.kind for a in judge_day()) == sorted(SHARE_KINDS)
++    Alert.objects.all().delete()
++    OutcomeCount.objects.all().delete()
++    OutcomeCount.objects.create(day=DAY, turned_away=9)     # nothing requested
++    next_day(0, 30)
++    sweep()
++    assert not Alert.objects.exists()
++
++
++def refused_picture(real):
++    return 400, None, b'{"error": {"code": "moderation_blocked", "message": "made-up"}}'
++
++
++@pytest.mark.parametrize("bad,number", [("nn", 0), ("nnn", 1)])
++def test_ac4_what_is_not_a_requested_plan_enters_neither_count(bad, number, monkeypatch, queue):
++    token, html = plan_request()
++    confirm(token)                                          # 2 of the 8 requested
++    answers(monkeypatch, refused_picture, refused_picture, refused_picture)
++    work(queue)
++    assert picture_standin.requests() and all(state == "failed" for state, _ in states(token))
++    day_of(bad + "s" * (6 - len(bad)))
++    for _ in range(3):                                      # invalid inputs
++        submit(visitor(), values={**VALUES, "county": ""})
++    with Holders(limits.MAX_CALLS):                         # the four-call busy message
++        for _ in range(3):
++            assert busy(plan_request()[1])
++    DailyLimitCount.objects.update(starts=limits.DAILY_STARTS)
++    for _ in range(3):                                      # daily-limit turn-aways
++        plan_request()
++    assert InvalidInputCount.objects.get().count == 3 and DailyLimitCount.objects.get().turned_away == 3
++    assert OutcomeCount.objects.get(day=DAY).turned_away == 3
++    assert outcomes(DAY) == (8, 0, len(bad))
++    raised = judge_day()
++    assert [a.message for a in raised] == [
++        "On 2027-01-12, 3 of 8 requested plans were not made: more than 1 in 4."][:number]
++
++
++def test_ac4_the_fr012_example_of_2_june():
++    clock.set(clock.eat(2027, 6, 2, 6, 0))
++    standin.answer(400, "invalid_request_error")
++    token = token_from(visitor())
++    _, html = submit(visitor(), token=token)
++    assert busy(html)
++    alert, = alerts()
++    assert alert.at == clock.eat(2027, 6, 2, 6, 0) and "HTTP 400" in alert.message
++    assert outcomes() == (1, 0, 1)
++
++
++# ------------------------------------------------------------------ AC5
++
++def test_ac5_komys_page_holds_the_failures_and_nothing_about_a_farmer_is_kept(
++        monkeypatch, settings, caplog, capfd, komy):
++    failures, tokens, refs = {}, [], []
++
++    def ask(mode):
++        address = f"198.51.100.{77 + len(tokens)}"
++        token, html = submit(Client(REMOTE_ADDR=address))
++        tokens.extend([token, address])
++        if mode != "good":
++            day = clock.today_eat()
++            failures[day] = failures.get(day, 0) + 1
++            assert busy(html)
++        return token
++
++    days = (dt.date(2027, 1, 30), dt.date(2027, 1, 31), dt.date(2027, 2, 1))
++    with caplog.at_level(logging.DEBUG):
++        for number, day in enumerate(days):
++            clock.set(clock.eat(day.year, day.month, day.day, 8, 0))
++            token = ask("good")
++            with policy.system_scope("planner test: the row's own ids"):
++                refs.extend(str(v) for row in Plan.objects.values_list("pk", "set_aside_ref") for v in row)
++            for name in list(LASTING)[number::3]:
++                standin.answer(*LASTING[name][:4])
++                ask(name)
++            for form in list(SHORT.values())[number::3]:
++                standin.behave("error") if form is None else standin.answer(*form)
++                ask("short")
++            standin.script(WITHHELD_REPLY)
++            _, html = submit(visitor())
++            assert busy(html)
++            with monkeypatch.context() as patch:            # the real path, with markers in its answers
++                real_path(patch, settings, LASTING["403-permission"])
++                ask("real")
++            standin.behave("good")
++        for day in days:
++            next_day(0, 30, day=day)
++            sweep()
++
++    daily = backoffice.daily()
++    assert {day: entry["not_made"] for day, entry in daily.items()} == failures
++    months = backoffice.monthly(daily)
++    assert {month: entry["not_made"] for month, entry in months.items()} == {
++        "2027-01": failures[days[0]] + failures[days[1]], "2027-02": failures[days[2]]}
++    assert sum(failures.values()) == len(standin.requests()) - 6 + 3   # less shown and withheld; plus real
++    page = komy_client(Client(), komy).get("/komy/planner/").content.decode()
++    for label, entry in [(str(d), e) for d, e in daily.items()] + list(months.items()):
++        cells = re.search(rf"<tr>\s*<td[^>]*>{label}</td>(.*?)</tr>", page, re.S)
++        assert cells, label
++        assert re.findall(r"<td[^>]*>\s*(\d+)\s*</td>", cells.group(1))[2] == str(entry["not_made"])
++
++    assert alerts(claude_alerts.KIND_REFUSAL) and alerts(claude_alerts.KIND_NOT_MADE)
++    with policy.system_scope("planner test: reading the queued texts"):
++        texts = [m.body for m in OutboxMessage.objects.filter(template_id="ops.alert")]
++    captured = capfd.readouterr()
++    kept = "\n".join(
++        [f"{a.kind} {a.message} {a.dedupe_key}" for a in Alert.objects.all()]
++        + [m.subject + m.body for m in mail.outbox] + texts
++        + [str(row) for row in OutcomeCount.objects.values()]
++        + [r.getMessage() for r in caplog.records] + [captured.out, captured.err])
++    secrets_ = [MARKER, MADE_UP_KEY, *tokens, *[ref for ref in refs if ref != "None"]]
++    found = [value for value in secrets_ if value in kept]
++    print(f"searched alerts, messages, counts and captured output for {len(secrets_)} markers: "
++          f"{len(found)} matches")
++    assert not found

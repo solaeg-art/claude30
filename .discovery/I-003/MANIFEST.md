@@ -10,12 +10,12 @@
 Initiative: I-003
 Title: Rental home app with checked video tours (Kenya first, Qatar later)
 Created: 2026-12-18T08:27:53Z
-Status: delivery-approval
-Current-owner: human:komy (product-owner)
+Status: slicing
+Current-owner: delivery-slicer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: delivery v003 frozen (sha256:5cb4aaf8ee61548677c836375bdc943a191035ce2dce6ab80afaf197b153b18a), SLICE-002 Now, SLICE-001 Next order 2 (Q-164) → next: human:komy (product-owner)
+Latest-handoff: delivery v003 approved by komy (delivery-rep) against sha256:5cb4aaf8ee61548677c836375bdc943a191035ce2dce6ab80afaf197b153b18a; draft the Now-slice handoff packet → next: delivery-slicer
 
 ## Profile
 Profile: sensitive
@@ -55,7 +55,7 @@ Agent-toolkit-commit: 2db06e7f2ed25721f86de3aa95561f166d9c67c8
 ## Baselines
 Current-requirements: v017
 Current-design: v011
-Current-delivery: v002
+Current-delivery: v003
 Current-handoff: v006
 
 | Key | Type | Version | Hash | State |
@@ -96,7 +96,7 @@ Current-handoff: v006
 | design/v011 | design | v011 | sha256:47ea5c1f26a05cd702e294f3c3645c1d436dafa7d29ed801d6124fe05b18ffbc | approved |
 | delivery/v002 | delivery | v002 | sha256:cb7947481dfde3ffdc213d78504083849ed61596d34b19198b68327a65d86ce8 | invalidated |
 | handoff/v006 | handoff | v006 | sha256:bec5fc7eaf31a76d63de07d32d771b0bf4d5d4edba691c396761ca9c9e7ae77f | invalidated |
-| delivery/v003 | delivery | v003 | sha256:5cb4aaf8ee61548677c836375bdc943a191035ce2dce6ab80afaf197b153b18a | candidate |
+| delivery/v003 | delivery | v003 | sha256:5cb4aaf8ee61548677c836375bdc943a191035ce2dce6ab80afaf197b153b18a | approved |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -115,6 +115,8 @@ Current-handoff: v006
 | delivery/v002 | sha256:cb7947481dfde3ffdc213d78504083849ed61596d34b19198b68327a65d86ce8 | komy | product-owner | 2026-12-28T18:44:03Z | Approve plan (Recommended) | user-turn:2026-12-28/Approve plan (Recommended) | product-owner: SLICE-001 is the check-in trial only, later slices keep their order with typed-in sizes, the monthly tape sample from the free pilot and the size-when-paid rule |
 | delivery/v002 | sha256:cb7947481dfde3ffdc213d78504083849ed61596d34b19198b68327a65d86ce8 | komy | delivery-rep | 2026-12-28T18:44:03Z | Approve plan (Recommended) | user-turn:2026-12-28/Approve plan (Recommended) | delivery-rep: the check-in trial is doable with the named person, phones and 12 homes, a new check-in-only build first (Q-159), lister phone chosen in Kenya (Q-160) |
 | handoff/v006 | sha256:bec5fc7eaf31a76d63de07d32d771b0bf4d5d4edba691c396761ca9c9e7ae77f | komy | product-owner | 2026-12-28T18:52:51Z | Approve packet (Recommended) | user-turn:2026-12-28/Approve packet (Recommended) | product-owner: SLICE-001 is built as TASK-005 (check-in-only build) then TASK-006 (Kenya field run), only new-build records count (Q-161), all four phones take part (Q-162), fixtures and expected values from Base-sha a1048ee (readiness F-026) |
+| delivery/v003 | sha256:5cb4aaf8ee61548677c836375bdc943a191035ce2dce6ab80afaf197b153b18a | komy | product-owner | 2026-12-29T17:40:43Z | Approve plan (Recommended) | user-turn:2026-12-29/Approve plan (Recommended) | product-owner: SLICE-002 (lister lists a home on the test copy) is the Now slice, the Kenya field run is next in line unchanged, all other slices keep their order |
+| delivery/v003 | sha256:5cb4aaf8ee61548677c836375bdc943a191035ce2dce6ab80afaf197b153b18a | komy | delivery-rep | 2026-12-29T17:40:44Z | Approve plan (Recommended) | user-turn:2026-12-29/Approve plan (Recommended) | delivery-rep: SLICE-002 is built on the test copy with made-up identities only, TASK-006 waits for a field week, released trial builds stay unchanged |
 
 ## Questions
 | ID | Class | Gate | Question | Answer-owner | Resolution-owner | Due | State | Answer | Receipt |
@@ -356,7 +358,7 @@ Current-handoff: v006
 | RISK-020 | risk-owner | accepted | komy | Accept all 20 | user-turn:2026-12-24/Accept all 20 | sha256:f588a36d56ca7b93b404a075066d074abccb93ea451fb9e7cd6dfa46b0a413be |
 
 ## Coverage
-Coverage: handoff v006 sha256:bec5fc7eaf31a76d63de07d32d771b0bf4d5d4edba691c396761ca9c9e7ae77f: stage=handoff nodes=224 outcomes=1 requirements=112 verified=112 sliced=112 tasks=2
+Coverage: delivery v003 sha256:5cb4aaf8ee61548677c836375bdc943a191035ce2dce6ab80afaf197b153b18a: stage=delivery nodes=222 outcomes=1 requirements=112 verified=112 sliced=112 tasks=0
 
 ## Invalidations
 | When | From-gate | Impact | Invalidated | Reason | Human | Receipt |
@@ -470,3 +472,4 @@ Coverage: handoff v006 sha256:bec5fc7eaf31a76d63de07d32d771b0bf4d5d4edba691c3967
 | 2026-12-28T18:52:51Z | handoff-approval | ready | lead | handoff v006 approved by komy (product-owner) against sha256:bec5fc7eaf31a76d63de07d32d771b0bf4d5d4edba691c396761ca9c9e7ae77f |
 | 2026-12-29T17:34:21Z | ready | slicing | delivery-slicer | gate 5 reopened by komy: komy cannot run the Kenya field test now. Re-slice so SLICE-002 (lister lists a home on the test copy) joins the Now slices and is planned, while SLICE-001 keeps TASK-006 (field run) unchanged and waiting. TASK-005 is done (T-029, kenya-rentals main 0365907).; invalidated: delivery/v002 handoff/v006 |
 | 2026-12-29T17:38:15Z | slicing | delivery-approval | human:komy (product-owner) | delivery v003 frozen (sha256:5cb4aaf8ee61548677c836375bdc943a191035ce2dce6ab80afaf197b153b18a), SLICE-002 Now, SLICE-001 Next order 2 (Q-164) |
+| 2026-12-29T17:40:44Z | delivery-approval | slicing | delivery-slicer | delivery v003 approved by komy (delivery-rep) against sha256:5cb4aaf8ee61548677c836375bdc943a191035ce2dce6ab80afaf197b153b18a; draft the Now-slice handoff packet |

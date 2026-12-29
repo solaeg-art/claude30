@@ -18,11 +18,11 @@ Status: **in progress** (started 2026-12-29, about 20:40 Kenya time; komy chose 
 - K2 start time (UTC, epoch): Tue Dec 29 17:45:58 UTC 2026, 1798566358 (K2 run three times, 17:44:39, 17:45:01 and 17:45:58; the last value stands in the start file). K2 to K4 were pasted as one combined read-only box
 - K3 setting names (names only): .env: NAKURU_DB_OWNER_PASSWORD, NAKURU_DB_WEB_PASSWORD, NAKURU_DB_WORKER_PASSWORD, NAKURU_LEDGER_APP_PASSWORD, NAKURU_LEDGER_OWNER_PASSWORD, POSTGRES_PASSWORD, SITE_ADDRESS; app.env: DJANGO_SETTINGS_MODULE, GUNICORN_CMD_ARGS, NAKURU_ALLOWED_HOSTS, NAKURU_DB_HOST, NAKURU_DB_NAME, NAKURU_DB_OWNER_PASSWORD, NAKURU_DB_OWNER_USER, NAKURU_DB_PORT, NAKURU_DB_WEB_PASSWORD, NAKURU_DB_WEB_USER, NAKURU_DB_WORKER_PASSWORD, NAKURU_DB_WORKER_USER, NAKURU_ENV_FILE, NAKURU_LEDGER_APP_PASSWORD, NAKURU_LEDGER_APP_USER, NAKURU_LEDGER_OWNER_PASSWORD, NAKURU_LEDGER_OWNER_USER, NAKURU_PHONE_LOOKUP_KEY, NAKURU_PLANNER_PUBLIC, NAKURU_SECRET_KEY, NAKURU_SMS_WEBHOOK_TOKEN, NAKURU_TEST_PHONES_PASSWORD, NAKURU_UPTIME_TOKEN. No NAKURU_PLANNER_FRONT_DOOR
 - K4 app.env line count; two file fingerprints: 25; .env a3d5c3b5a7a0828f03d794174fd88b203e8df5a865ee1d4e8349f21e4f62ffe1; app.env 49d8a9a529a819d8b52fe0d1d06c431a91974b46e6a766fe17b674e3d9707606
-- K5 AI and picture key names:
-- K6 seven stand-in lines:
-- K7 IPv4 record / IPv6 record (yes or no):
+- K5 AI and picture key names: no AI or picture key name (K5 to K8 pasted as one combined read-only box; K7 as a one-line form of the same program)
+- K6 seven stand-in lines: switch on: True; AI client LIVE: False; AI key set: False; picture key setting holds a value: no; picture stand-in on: True; picture sender: standin; picture gate: stand-in
+- K7 IPv4 record / IPv6 record (yes or no): IPv4 record: yes; IPv6 record: no
 - B1 form button; exchange rate line:
-- K8 image ids before:
+- K8 image ids before: caddy 4851e54a46b2 (caddy:2), db 3950ad7c3148 (postgres:16), web bd4a7a69b53d, worker bd4a7a69b53d
 - K9 forged program part 1:
 - K10 forged program part 2:
 - K11 search program part 1:

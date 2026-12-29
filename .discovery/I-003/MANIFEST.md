@@ -10,12 +10,12 @@
 Initiative: I-003
 Title: Rental home app with checked video tours (Kenya first, Qatar later)
 Created: 2026-12-18T08:27:53Z
-Status: handoff-approval
-Current-owner: human:komy (product-owner)
+Status: ready
+Current-owner: lead
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: reviews/readiness-008.md READY on handoff v008 (sha256:588568886cd9365b765332246c8808bdebab5f74ef1d63d9616ccbd7e22731fd), low findings F-034 to F-036 → next: human:komy (product-owner)
+Latest-handoff: handoff v008 approved by komy (product-owner) against sha256:588568886cd9365b765332246c8808bdebab5f74ef1d63d9616ccbd7e22731fd → next: lead
 
 ## Profile
 Profile: sensitive
@@ -56,7 +56,7 @@ Agent-toolkit-commit: 2db06e7f2ed25721f86de3aa95561f166d9c67c8
 Current-requirements: v017
 Current-design: v011
 Current-delivery: v004
-Current-handoff: v006
+Current-handoff: v008
 
 | Key | Type | Version | Hash | State |
 | --- | --- | --- | --- | --- |
@@ -99,7 +99,7 @@ Current-handoff: v006
 | delivery/v003 | delivery | v003 | sha256:5cb4aaf8ee61548677c836375bdc943a191035ce2dce6ab80afaf197b153b18a | invalidated |
 | delivery/v004 | delivery | v004 | sha256:b952e8655dbd82e822c53a23566174699196bff28f5d238b3917bf4c79f8ea67 | approved |
 | handoff/v007 | handoff | v007 | sha256:8af0fc40424e3e9909b06ffb291a7f4582ccd5de4c643d42327ff64f79dce625 | withdrawn |
-| handoff/v008 | handoff | v008 | sha256:588568886cd9365b765332246c8808bdebab5f74ef1d63d9616ccbd7e22731fd | candidate |
+| handoff/v008 | handoff | v008 | sha256:588568886cd9365b765332246c8808bdebab5f74ef1d63d9616ccbd7e22731fd | approved |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -122,6 +122,7 @@ Current-handoff: v006
 | delivery/v003 | sha256:5cb4aaf8ee61548677c836375bdc943a191035ce2dce6ab80afaf197b153b18a | komy | delivery-rep | 2026-12-29T17:40:44Z | Approve plan (Recommended) | user-turn:2026-12-29/Approve plan (Recommended) | delivery-rep: SLICE-002 is built on the test copy with made-up identities only, TASK-006 waits for a field week, released trial builds stay unchanged |
 | delivery/v004 | sha256:b952e8655dbd82e822c53a23566174699196bff28f5d238b3917bf4c79f8ea67 | komy | product-owner | 2026-12-29T17:49:33Z | Approve plan (Recommended) | user-turn:2026-12-29/Approve plan (Recommended), delivery v004 | product-owner: SLICE-013 (sign-up and approval, local copy) is Now, SLICE-014 then SLICE-015 next, then the Kenya field run and the rest in the same order |
 | delivery/v004 | sha256:b952e8655dbd82e822c53a23566174699196bff28f5d238b3917bf4c79f8ea67 | komy | delivery-rep | 2026-12-29T17:49:34Z | Approve plan (Recommended) | user-turn:2026-12-29/Approve plan (Recommended), delivery v004 | delivery-rep: SLICE-013 and SLICE-014 need no account, cost, phone or person, SLICE-015 needs the cloud account (Q-166) before it starts |
+| handoff/v008 | sha256:588568886cd9365b765332246c8808bdebab5f74ef1d63d9616ccbd7e22731fd | komy | product-owner | 2026-12-29T18:19:04Z | Approve packet (Recommended) | user-turn:2026-12-29/Approve packet (Recommended), handoff v008 | product-owner: SLICE-013 is built as TASK-007 (sign-up), TASK-008 (ID and proof into the vault) and TASK-009 (staff website, one decision per registration), on the local copy with made-up people, working days per R-B and R-C |
 
 ## Questions
 | ID | Class | Gate | Question | Answer-owner | Resolution-owner | Due | State | Answer | Receipt |
@@ -293,11 +294,11 @@ Current-handoff: v006
 | Q-165 | non-blocking | 5 | SLICE-002 is too big for one packet (about 9 large tasks, and a hosted test copy that needs a cloud account). Split it into SLICE-002a (lister signs up and the approver decides, local copy), SLICE-002b (lister builds and publishes a listing, local copy) and SLICE-002c (the same on a hosted test copy, checked on one real phone)? | komy | lead | before delivery v004 | answered | Split into three (Recommended) | komy; user-turn:2026-12-29/Split into three (Recommended) |
 | Q-166 | blocking | 6 | PQ-166: open or name a Google Cloud account with billing in Johannesburg for the hosted test copy, give the building team time-limited access, and keep it within USD 100 a month (Q-121). | komy | lead | before SLICE-015 starts | answered | Before part 3 (Recommended): komy will open or name the Google Cloud account before SLICE-015 starts, and the lead asks again then | komy; user-turn:2026-12-29/Cloud account: Before part 3 (Recommended) |
 | Q-167 | non-blocking | 6 | PQ-167: which real Android phone is used for the real-phone checks of SLICE-015? komy answered decide later. | komy | lead | before SLICE-015 starts | answered | Decide later: choose before SLICE-015 starts | komy; user-turn:2026-12-29/Real phone: Decide later |
-| Q-168 | non-blocking | 6 | Reading R-B: a working day is Monday to Friday in Kenya time, minus public holidays from a list that is empty on test copies and that komy names before real registrations. Agree? | komy | lead | at handoff approval for SLICE-013 | open | — | none |
+| Q-168 | non-blocking | 6 | Reading R-B: a working day is Monday to Friday in Kenya time, minus public holidays from a list that is empty on test copies and that komy names before real registrations. Agree? | komy | lead | at handoff approval for SLICE-013 | answered | Agree (Recommended) | komy; user-turn:2026-12-29/Q-168: Agree (Recommended) |
 | Q-169 | non-blocking | 6 | PQ-169: which ID documents may a Kenyan lister upload (FR-001 leaves the accepted kinds open)? The local copy uses one made-up kind until then. | komy | lead | before SLICE-007 | open | — | none |
 | Q-170 | blocking | 6 | F-028: when an agent or caretaker registers, do they name a landlord at registration (and wait for that landlord's ID check), or is the landlord's ID checked per listing when the agent lists a home for them (FR-024, FR-028, BR-007)? | komy | lead | before handoff v008 freeze | answered | Per listing (Recommended): the agent or caretaker registers with their own ID and proof, and each listed home's landlord gets their own account with their ID checked when the listing is made | komy; user-turn:2026-12-29/Q-170: Per listing (Recommended) |
 | Q-171 | blocking | 6 | F-029: does the approver decide each registration as a whole (approve or refuse the full document set), or accept and refuse each document on its own, and what does a partly accepted set become? | komy | lead | before handoff v008 freeze | answered | Whole registration: the approver approves or refuses the full document set in one decision with a reason, and a refused person uploads again | komy; user-turn:2026-12-29/Whole registration |
-| Q-172 | non-blocking | 6 | Reading R-C: registration ages count only time on working days, in whole days rounded down, and a submission made on a weekend or holiday starts counting at 00:00 Kenya time on the next working day. Agree? | komy | lead | at handoff approval for SLICE-013 | open | — | none |
+| Q-172 | non-blocking | 6 | Reading R-C: registration ages count only time on working days, in whole days rounded down, and a submission made on a weekend or holiday starts counting at 00:00 Kenya time on the next working day. Agree? | komy | lead | at handoff approval for SLICE-013 | answered | Agree (Recommended) | komy; user-turn:2026-12-29/Q-172: Agree (Recommended) |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |
@@ -373,7 +374,7 @@ Current-handoff: v006
 | RISK-020 | risk-owner | accepted | komy | Accept all 20 | user-turn:2026-12-24/Accept all 20 | sha256:f588a36d56ca7b93b404a075066d074abccb93ea451fb9e7cd6dfa46b0a413be |
 
 ## Coverage
-Coverage: delivery v004 sha256:b952e8655dbd82e822c53a23566174699196bff28f5d238b3917bf4c79f8ea67: stage=delivery nodes=224 outcomes=1 requirements=112 verified=112 sliced=112 tasks=0
+Coverage: handoff v008 sha256:588568886cd9365b765332246c8808bdebab5f74ef1d63d9616ccbd7e22731fd: stage=handoff nodes=227 outcomes=1 requirements=112 verified=112 sliced=112 tasks=3
 
 ## Invalidations
 | When | From-gate | Impact | Invalidated | Reason | Human | Receipt |
@@ -496,3 +497,4 @@ Coverage: delivery v004 sha256:b952e8655dbd82e822c53a23566174699196bff28f5d238b3
 | 2026-12-29T17:58:08Z | readiness-review | readiness-rework | delivery-slicer | reviews/readiness-007.md NOT READY (F-028, F-029 medium, F-030 to F-033 low) |
 | 2026-12-29T18:09:38Z | readiness-rework | readiness-review | independent-challenger | handoff v008 frozen, rework for readiness-007 F-028 to F-033 with Q-170 and Q-171 |
 | 2026-12-29T18:12:47Z | readiness-review | handoff-approval | human:komy (product-owner) | reviews/readiness-008.md READY on handoff v008 (sha256:588568886cd9365b765332246c8808bdebab5f74ef1d63d9616ccbd7e22731fd), low findings F-034 to F-036 |
+| 2026-12-29T18:19:04Z | handoff-approval | ready | lead | handoff v008 approved by komy (product-owner) against sha256:588568886cd9365b765332246c8808bdebab5f74ef1d63d9616ccbd7e22731fd |

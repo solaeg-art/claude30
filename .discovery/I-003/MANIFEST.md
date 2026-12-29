@@ -10,12 +10,12 @@
 Initiative: I-003
 Title: Rental home app with checked video tours (Kenya first, Qatar later)
 Created: 2026-12-18T08:27:53Z
-Status: readiness-review
-Current-owner: independent-challenger
+Status: handoff-approval
+Current-owner: human:komy (product-owner)
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: handoff v008 frozen, rework for readiness-007 F-028 to F-033 with Q-170 and Q-171 → next: independent-challenger
+Latest-handoff: reviews/readiness-008.md READY on handoff v008 (sha256:588568886cd9365b765332246c8808bdebab5f74ef1d63d9616ccbd7e22731fd), low findings F-034 to F-036 → next: human:komy (product-owner)
 
 ## Profile
 Profile: sensitive
@@ -303,6 +303,7 @@ Current-handoff: v006
 | ID | Assumption | Validation-owner | State |
 | --- | --- | --- | --- |
 | A-001 | Carry-forward from handoff v008 (readiness-007 F-033): the SLICE-004 packet includes the renter-role run of VER-025, and the SLICE-014 packet includes the landlord-ID part of VER-040 and the check that the landlord account pays no subscription. | lead | open |
+| A-002 | Carry-forward from readiness-008 F-034: the next delivery version fixes SLICE-014 to carry the per-listing landlord ID check (FR-024 (5), NFR-008, VER-040, RISK-106 applicable, no longer not applicable) and the landlord no-subscription check. F-035 and F-036 (low) are passed to the building planner of SLICE-013. | lead | open |
 
 ## Decisions
 | ID | Owning-gate | Owner | State | Proposal-hash | Superseded-by |
@@ -494,3 +495,4 @@ Coverage: delivery v004 sha256:b952e8655dbd82e822c53a23566174699196bff28f5d238b3
 | 2026-12-29T17:53:51Z | slicing | readiness-review | independent-challenger | handoff v007 frozen, SLICE-013 sign-up and approval on the local copy, TASK-007 to TASK-009 |
 | 2026-12-29T17:58:08Z | readiness-review | readiness-rework | delivery-slicer | reviews/readiness-007.md NOT READY (F-028, F-029 medium, F-030 to F-033 low) |
 | 2026-12-29T18:09:38Z | readiness-rework | readiness-review | independent-challenger | handoff v008 frozen, rework for readiness-007 F-028 to F-033 with Q-170 and Q-171 |
+| 2026-12-29T18:12:47Z | readiness-review | handoff-approval | human:komy (product-owner) | reviews/readiness-008.md READY on handoff v008 (sha256:588568886cd9365b765332246c8808bdebab5f74ef1d63d9616ccbd7e22731fd), low findings F-034 to F-036 |

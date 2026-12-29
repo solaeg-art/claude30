@@ -37,9 +37,9 @@ Status: **in progress** (started 2026-12-29, about 20:40 Kenya time; komy chose 
 
 - K17 fetched commit: c95909a534d5fa3d8cbb4cff21cab62c41db4977
 - K18 setting line added; counts: added; 1; 1; 26 (K4 25 + 1)
-- K19 Updated.; two OK lines; errors yes/no:
-- K20 plan database migrate; time (epoch):
-- K21 head; services; image ids; web and front door start times; 0020 and 0021:
+- K19 Updated.; two OK lines; errors yes/no: Updated. yes; both OK lines yes; error or Traceback: no
+- K20 plan database migrate; time (epoch): Applying planner.0020_daily_limit_count... OK; Applying planner.0021_address_turn_away_count... OK (staticfiles.W004 warning only); 1798567196 (K20 and K21 pasted as one chained box)
+- K21 head; services; image ids; web and front door start times; 0020 and 0021: c95909a534d5fa3d8cbb4cff21cab62c41db4977, clean; caddy running, db running healthy, web running, worker running; images caddy 4851e54a46b2 and db 3950ad7c3148 unchanged, web and worker e828b47a1a8c (new; was bd4a7a69b53d); web since 2026-12-29T17:58:56.397781956Z; caddy since 2026-12-26T07:24:28.496622423Z (not restarted); 0020_daily_limit_count, 0021_address_turn_away_count
 - K22 keys and stand-ins after:
 - K23 setting is the expected name / front door found:
 - K24 alert kinds and log line counts:

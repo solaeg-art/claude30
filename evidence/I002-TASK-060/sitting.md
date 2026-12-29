@@ -5,16 +5,16 @@ each paste-back. Guide: `guide.md` (sha256: 2edda63d0622c91db36830531cd0ee039881
 key, token value, setting value, login, host name, link or internet address is
 recorded here (AC6).
 
-Status: **not yet run**.
+Status: **in progress** (started 2026-12-29, about 20:40 Kenya time; komy chose to try tonight despite the 22:00 limit-check cut-off).
 
 ## Before the sitting
 - Which two connections komy will use (by kind only, for example "Wi-Fi" and "mobile data"):
-- Date of the sitting:
+- Date of the sitting: 2026-12-29
 
 ## Part 1: before anything changes (AC1, AC2)
 
-- L1 drift: date, main, merges since 973f784:
-- K1 commit and tree:
+- L1 drift: date, main, merges since 973f784: 2026-12-29; main c95909a534d5fa3d8cbb4cff21cab62c41db4977; merges PR 70 (c8a6964), 71 (973a4ee), 72 (a396163), 73 (c95909a) only; check-drift lists only those tasks' paths
+- K1 commit and tree: 973f7843eff082a80e30431ab41e93c6dcf072bf, clean
 - K2 start time (UTC, epoch):
 - K3 setting names (names only):
 - K4 app.env line count; two file fingerprints:

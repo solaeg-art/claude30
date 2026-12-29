@@ -5,7 +5,7 @@ each paste-back. Guide: `guide.md` (sha256: 2edda63d0622c91db36830531cd0ee039881
 key, token value, setting value, login, host name, link or internet address is
 recorded here (AC6).
 
-Status: **in progress** (started 2026-12-29, about 20:40 Kenya time; komy chose to try tonight despite the 22:00 limit-check cut-off).
+Status: **run** on 2026-12-29, about 20:44 to 21:42 Kenya time, in one go with no break (komy chose to try tonight; K26 passed at 21:06). The planner is left on. Lead's note: to save time the lead joined several read-only boxes into one paste each (K2-K4, K5-K8, K15-K16, K20-K21, K22-K25, K28-K31, K32-K36, K37-K38); each box's command is unchanged except K2's first date format and K7 as a one-line form of the same program.
 
 ## Before the sitting
 - Which two connections komy will use (by kind only, for example "Wi-Fi" and "mobile data"): Wi-Fi first, then mobile data
@@ -66,22 +66,40 @@ Status: **in progress** (started 2026-12-29, about 20:40 Kenya time; komy chose 
 
 - K32 window minutes; self-test; matches by store; RESULT (VER-205): window 53 minutes; self-test yes; ok journal (all) 0 in 443 lines; journal caddy 0 in 0, db 0 in 20, web 0 in 12, worker 0 in 58; host log files 59 searched, 0 in 295020 lines; files inside caddy 8 (0 in 121 lines), db 1 (0 in 5), web 0 (0 in 0), worker 1 (0 in 11); unreadable 0; totals nothing found; RESULT: ZERO MATCHES (K32 to K36 pasted as one block)
 - K33 tracebacks since the database update: 0
-- B8 form opens:
+- B8 form opens: komy first answered "not sure"; on a second look: the form shows its button ("get the preliminary plan", komy's words for Get my preliminary plan)
 - K34 form button count: 1
 - K35 head and image ids at the end: c95909a534d5fa3d8cbb4cff21cab62c41db4977; caddy 4851e54a46b2, db 3950ad7c3148, web e828b47a1a8c, worker e828b47a1a8c (same as K21)
 - K36 names and fingerprints: only the one new setting: names: the K3 names plus app.env:NAKURU_PLANNER_FRONT_DOOR only; .env a3d5c3b5a7a0828f03d794174fd88b203e8df5a865ee1d4e8349f21e4f62ffe1 (= K4); app.env without the new line 49d8a9a529a819d8b52fe0d1d06c431a91974b46e6a766fe17b674e3d9707606 (= K4)
 - K37 programs and time files removed: ls: cannot access '/root/i002-t060-*': No such file or directory (safety copy kept)
-- K38 end time; boxes not done: 2026-12-29T18:41:54Z (K37 and K38 pasted as one block)
-- B9 komy's data-owner statement:
+- K38 end time; boxes not done: 2026-12-29T18:41:54Z (K37 and K38 pasted as one block); komy: "yes" to having done every box
+- B9 komy's data-owner statement: komy answered "yes" to the statement as the lead worded it: "Every value I typed came from the answers table, and I saw nothing that looks like real data."
 
 ## Results by acceptance criterion (filled by the lead; boxes that show it)
 
 ### AC1 — backup, deploy, the setting, a plan shows step 1 (L1, K1, K15 to K21, K23, B2)
+
+Lead: met. Drift only PRs 70-73; copy at 973f784 clean; backup 5142604 bytes read whole (92 / 25 tables); pulled to c95909a; one setting line added (26 lines); both migrations OK on both databases; front-door setting True / found True; plan 1 shown at step 1 on Wi-Fi.
+
 ### AC2 — no key holds a value, stand-ins on, no AI request (K5, K6, K22, K30, K32)
+
+Lead: met. No AI or picture key name, three times; stand-ins on and gate stand-in, three times; log search zero matches for both AI company hosts.
+
 ### AC3 — limit after 5 to 10 plans; second connection plans; Confirm while limited (B2 to B6)
+
+Lead: met. Wi-Fi limited after 5 shown plans; mobile data still showed a plan; plan 1 confirmed to the full plan while Wi-Fi was limited. No address written down.
+
 ### AC4 — forged headers counted under the real connection; no alert; turn-aways as a count (K24, K27, K29, K31, B7, K32)
+
+Lead: met. Server as third connection, 6 different forged documentation-range addresses: SSSSSL, PASS; front-door alerts and log lines 0 before and after; web not restarted (K31); komy's page: 3 turn-aways for 2026-12-29, a count only. One unrelated alert of another kind (sms_no_delivery_report, see K29).
+
 ### AC5 — the message in English and Swahili (B3, B4)
+
+Lead: met. komy: "yes" for both languages (reads as intended, says plainly no new plan can start today). Not the launch approval.
+
 ### AC6 — planner on, head, image ids, end time; no address (B8, K34 to K38)
+
+Lead: met subject to the tester. Form button seen by komy and counted 1 by K34; head c95909a; web and worker e828b47a1a8c; end 18:41:54Z; no address, host name, login or setting value in this record (the guide names `caddy` as ruled).
+
 
 ## komy's own words
 - B3 (English message):

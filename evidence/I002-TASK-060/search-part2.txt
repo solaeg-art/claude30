@@ -1,0 +1,45 @@
+cat >> /root/i002-t060-search.py <<'PY'
+
+total = {}
+
+
+def report(store, lines):
+    lines = list(lines)
+    counts = {}
+    for line in lines:
+        hits = [name for name, term in TERMS.items() if term in line]
+        hits += [name for name, pattern in PATTERNS.items() if pattern.search(line)]
+        for name in hits:
+            counts[name] = counts.get(name, 0) + 1
+            total[name] = total.get(name, 0) + 1
+    if counts:
+        print("MATCH", store, counts)
+    else:
+        print("ok", store, "0 matches in %d lines" % len(lines))
+
+
+def read(path):
+    global unread
+    opener = gzip.open if path.endswith(".gz") else open
+    try:
+        with opener(path, "rt", errors="replace") as handle:
+            return handle.readlines()
+    except Exception:  # noqa: BLE001
+        unread += 1
+        return []
+
+
+def main():
+    global START, END, unread
+    unread = 0
+    with open(START_FILE) as handle:
+        START = int(handle.read().split()[0])
+    control = "I002CONTROL%d" % int(time.time())
+    subprocess.run(["systemd-cat", "-t", "i002-search", "echo", control], check=True)
+    time.sleep(3)
+    END = int(time.time()) + 1
+    print("window: %d minutes" % ((END - START) // 60))
+    seen = any(control in line for line in journal())
+    print("self-test, the journal is read:", "yes" if seen else "NO")
+
+PY

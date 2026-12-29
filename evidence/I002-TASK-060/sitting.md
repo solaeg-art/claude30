@@ -1,0 +1,123 @@
+# TASK-060 sitting record (T-090)
+
+komy at the DigitalOcean console and tablet; the lead in the cloud session checks
+each paste-back. Guide: `guide.md` (sha256: d55b4ea2208c36536aaf204429d619b31998035406cd22359c3d9d039d9a0b0d). Made-up data only. No password,
+key, token value, setting value, login, host name, link or internet address is
+recorded here (AC6).
+
+Status: **not yet run**.
+
+## Before the sitting
+- Which two connections komy will use (by kind only, for example "Wi-Fi" and "mobile data"):
+- Date of the sitting:
+
+## Part 1: before anything changes (AC1, AC2)
+
+- L1 drift: date, main, merges since 973f784:
+- K1 commit and tree:
+- K2 start time (UTC, epoch):
+- K3 setting names (names only):
+- K4 app.env line count; two file fingerprints:
+- K5 AI and picture key names:
+- K6 seven stand-in lines:
+- K7 IPv4 record / IPv6 record (yes or no):
+- B1 form button; exchange rate line:
+- K8 image ids before:
+- K9 forged program part 1:
+- K10 forged program part 2:
+- K11 search program part 1:
+- K12 search program part 2:
+- K13 search program part 3:
+- K14 program fingerprints and line counts:
+- K15 safety copy: size, sha256, free space:
+- K16 safety copy read: yes; two table numbers:
+- Break A from / to:
+
+## Part 2: the new version (AC1, AC2)
+
+- K17 fetched commit:
+- K18 setting line added; counts:
+- K19 Updated.; two OK lines; errors yes/no:
+- K20 plan database migrate; time (epoch):
+- K21 head; services; image ids; web and front door start times; 0020 and 0021:
+- K22 keys and stand-ins after:
+- K23 setting is the expected name / front door found:
+- K24 alert kinds and log line counts:
+- K25 picture loop running:
+- Break B from / to:
+
+## Part 3: the daily limits (AC3, AC4, AC5)
+
+- K26 plans started today; Kenya time:
+- B2 plan 1 on the first connection; tab P kept:
+- B3 shown plans before the first message (5 to 10):
+- B4 Swahili message; messages seen in B3 and B4; plans shown in all (at most 10):
+- B5 plan 1 confirmed to the full plan while limited (VER-030):
+- B6 second connection: plan shown (VER-203):
+- K27 order, counts, RESULT:
+- B7 komy's page turn-away lines (counts):
+- K28 plans started today:
+- K29 alerts and log line counts:
+- K30 stand-ins:
+- K31 web start time and restarts:
+- Break C from / to:
+
+## Part 4: log search and end (AC2, AC4, AC6)
+
+- K32 window minutes; self-test; matches by store; RESULT (VER-205):
+- K33 tracebacks since the database update:
+- B8 form opens:
+- K34 form button count:
+- K35 head and image ids at the end:
+- K36 names and fingerprints: only the one new setting:
+- K37 programs and time files removed:
+- K38 end time; boxes not done:
+- B9 komy's data-owner statement:
+
+## Results by acceptance criterion (filled by the lead; boxes that show it)
+
+### AC1 — backup, deploy, the setting, a plan shows step 1 (L1, K1, K15 to K21, K23, B2)
+### AC2 — no key holds a value, stand-ins on, no AI request (K5, K6, K22, K30, K32)
+### AC3 — limit after 5 to 10 plans; second connection plans; Confirm while limited (B2 to B6)
+### AC4 — forged headers counted under the real connection; no alert; turn-aways as a count (K24, K27, K29, K31, B7, K32)
+### AC5 — the message in English and Swahili (B3, B4)
+### AC6 — planner on, head, image ids, end time; no address (B8, K34 to K38)
+
+## komy's own words
+- B3 (English message):
+- B4 (Swahili message):
+- B9 (data-owner statement):
+
+## Stop events and deviations
+
+(none recorded yet)
+
+## Not rehearsed (from the senior-dev rehearsal of 2026-12-29)
+
+The boxes and both programs were run on a throwaway local copy with made-up data
+(973f784, then c95909a). These could not be run there:
+
+- L1, and every browser box on the tablet itself (B1 to B9). The plans, the two
+  messages and the Confirm of B2 to B6 were driven by a small script from two
+  local containers standing in for komy's two connections. komy's page (B7) was
+  not opened in a browser; its text lines were printed from the program.
+- Real Wi-Fi and mobile connections, and switching between them.
+- K17 over SSH with the deploy key (a local pull was used instead).
+- The image build inside K19 and the host log step (both skipped; the images were
+  made from an earlier local image with the new files copied in).
+- The server's own site name, certificate, DNS records and the path from the
+  server to its public address (a made-up local name and certificate were used).
+- The local copy used another project name, so container names in the boxes and
+  the search program's project label were changed for the rehearsal only.
+- Pasting into the DigitalOcean web console (the paste parts were run by the shell).
+
+Rehearsal numbers, not expectations for the copy: B3 showed 6 plans before the
+message (7 in B3 and B4 together); K27 showed 10, the top of the 5 to 10 range.
+
+## Carried, no sitting step
+
+- T-086 restore step: after a database restore the day's overall count is set to 60. Not built; carried to the next planning step after SLICE-013 (lead, Gate 5).
+- T-088: a mail-send timeout, and a launch check for a missing Claude key or model setting (SLICE-016).
+- T-089 review findings 1, 3, 4, 5 and tester note 6c. T-087 findings 11 and 12, and the opt-in timed runs that fail at the limit. T-088 findings 1, 3, 8. T-086 low findings 2 and 3.
+- `tests/test_planner_task057.py::test_ac5...` fails if run on 2027-01-12 East Africa Time (not a sitting matter; record only).
+- The `evidence/T-044-colours/guide.md` cleartext address (known carry).

@@ -1,0 +1,53 @@
+cat >> /root/i002-t060-forged.py <<'PY'
+
+def main():
+    opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), NoRedirect)
+    base = "https://" + site() + "/planner/en/"
+
+    def fetch(url, data=None, headers={}):
+        request = urllib.request.Request(url, data=data, headers=headers)
+        try:
+            with opener.open(request, timeout=150) as answer:
+                return answer.read().decode("utf-8", "replace")
+        except urllib.error.HTTPError as error:
+            stop("the site answered with status %d" % error.code)
+        except (OSError, http.client.HTTPException) as error:
+            stop("the request did not get through (%s)" % type(error).__name__)
+
+    order, shown, limited = "", 0, False
+    for forged in FORGED:
+        form = fetch(base)
+        token = re.search(r'name="form_token" value="([0-9a-f]+)"', form)
+        if not token or 'type="submit"' not in form:
+            stop("the form does not offer to make a plan (switched off or paused)")
+        data = urllib.parse.urlencode(dict(ANSWERS, form_token=token.group(1))).encode()
+        page = fetch(base + "submit/", data, {"X-Forwarded-For": forged})
+        if SHOWN in page:
+            order, shown = order + "S", shown + 1
+            if shown >= MOST_SHOWN:
+                break
+        elif LIMITED in page:
+            order, limited = order + "L", True
+            break
+        else:
+            print("order so far:", order or "(none)")
+            stop("unexpected answer: %s" % ("busy" if BUSY in page else
+                                            "paused" if PAUSED in page else "another page"))
+    print("submit order (S = plan shown, L = daily-limit message):", order)
+    print("plans shown before the daily-limit message:", shown)
+    print("daily-limit messages:", int(limited))
+    print("different forged addresses sent:", len(order))
+    if limited and 5 <= shown <= 10:
+        print("RESULT: PASS (the message came after 5 to 10 shown plans)")
+    else:
+        print("RESULT: FAIL")
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except SystemExit:
+        raise
+    except Exception as error:  # noqa: BLE001 - an error text can hold the site name
+        stop("the program failed (%s)" % type(error).__name__)
+PY

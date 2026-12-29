@@ -1,0 +1,47 @@
+cat >> /root/i002-t060-search.py <<'PY'
+    report("journal (all)", journal())
+    names = sorted(run(["docker", "ps", "-a", "--filter", PROJECT, "--format", "{{.Names}}"]))
+    web_lines = 0
+    for name in names:
+        lines = journal("CONTAINER_NAME=" + name)
+        if name.endswith("-web-1"):
+            web_lines = len(lines)
+        report("journal " + name, lines)
+
+    host_files = [path for path in glob.glob("/var/log/**", recursive=True)
+                  if os.path.isfile(path) and not path.startswith("/var/log/journal/")]
+    print("host log files searched:", len(host_files))
+    report("host log files", (line for path in host_files for line in read(path)))
+    # Files the containers wrote themselves (docker diff), and caddy's two volumes.
+    for name in sorted(run(["docker", "ps", "--filter", PROJECT, "--format", "{{.Names}}"])):
+        paths = [line[2:] for line in run(["docker", "diff", name]) if line[:2] in ("A ", "C ")]
+        if "-caddy-" in name:
+            paths += run(["docker", "exec", name, "find", "/data", "/config", "-type", "f"])
+        files, lines = 0, []
+        for path in paths:
+            text = run(["docker", "exec", "-u", "0", name, "sh", "-c",
+                        'if [ -f "$1" ]; then echo FILE; head -c 20000000 "$1"; fi', "sh", path])
+            if text[:1] == ["FILE"]:
+                files += 1
+                lines += text[1:]
+        print("files written inside %s: %d" % (name, files))
+        report("files inside " + name, lines)
+
+    print("log files that could not be read:", unread)
+    print("--- totals:", total if total else "nothing found")
+    if not seen or not web_lines or len(names) < 4:
+        print("RESULT: STOP, a self-test failed")
+    elif total:
+        print("RESULT: MATCHES FOUND")
+    else:
+        print("RESULT: ZERO MATCHES")
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except SystemExit:
+        raise
+    except Exception as error:  # noqa: BLE001 - an error text can hold a path or a name
+        print("STOP the search failed (%s)" % type(error).__name__)
+PY

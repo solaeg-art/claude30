@@ -1,0 +1,49 @@
+cat > /root/i002-t060-search.py <<'PY'
+"""I-002 TASK-060 log search (AC2, AC4), adapted from sitting B. Read-only.
+
+On the hosted copy:  python3 /root/i002-t060-search.py
+The window starts at the second written in /root/i002-t060-start and ends now.
+Prints counts and container names only: never a log line, a file path, a
+submitted value or an address.
+"""
+import glob
+import gzip
+import os
+import re
+import subprocess
+import sys
+import time
+
+START_FILE = "/root/i002-t060-start"
+PROJECT = "label=com.docker.compose.project=nakuru-test"
+FORGED = ("192.0.2.11 198.51.100.23 203.0.113.37 192.0.2.41 198.51.100.53 "
+          "203.0.113.67 192.0.2.71 198.51.100.83 203.0.113.97 192.0.2.101 "
+          "198.51.100.113 203.0.113.127").split()
+TERMS = {"ai-company-host": "api.anthropic.com", "picture-company-host": "api.openai.com",
+         "made-up-marker": "t060q7xk2mvd9rhw4pzs", "made-up-budget": "483271.649137"}
+PATTERNS = {
+    "forged-address": re.compile(r"(?<![\d.])(?:%s)(?![\d.])" % "|".join(map(re.escape, FORGED))),
+    "plan-link-address": re.compile(r"/planner/(?:en|sw)/p/(?!\[REDACTED\])[^/\s\"']+"),
+    "picture-address": re.compile(r"/planner/pic/(?!\[REDACTED\])[^/\s\"']+"),
+}
+
+
+def run(cmd):
+    try:
+        done = subprocess.run(cmd, capture_output=True, text=True, errors="replace", timeout=900)
+    except Exception:  # noqa: BLE001
+        done = None
+    if done is None or done.returncode != 0:
+        print("STOP could not run", cmd[0], cmd[1])
+        sys.exit(1)
+    return done.stdout.splitlines()
+
+
+def journal(*extra):
+    # journalctl -q ends with status 1 when nothing matches: that is not a failure.
+    done = subprocess.run(["journalctl", "-q", "--no-pager", "-o", "cat", "--since", "@%d" % START,
+                           "--until", "@%d" % END] + list(extra),
+                          capture_output=True, text=True, errors="replace", timeout=900)
+    return done.stdout.splitlines()
+
+PY

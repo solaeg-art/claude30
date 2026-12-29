@@ -21,14 +21,14 @@ Status: **in progress** (started 2026-12-29, about 20:40 Kenya time; komy chose 
 - K5 AI and picture key names: no AI or picture key name (K5 to K8 pasted as one combined read-only box; K7 as a one-line form of the same program)
 - K6 seven stand-in lines: switch on: True; AI client LIVE: False; AI key set: False; picture key setting holds a value: no; picture stand-in on: True; picture sender: standin; picture gate: stand-in
 - K7 IPv4 record / IPv6 record (yes or no): IPv4 record: yes; IPv6 record: no
-- B1 form button; exchange rate line:
+- B1 form button; exchange rate line: form has its button (exchange rate line asked for, not yet sent)
 - K8 image ids before: caddy 4851e54a46b2 (caddy:2), db 3950ad7c3148 (postgres:16), web bd4a7a69b53d, worker bd4a7a69b53d
-- K9 forged program part 1:
-- K10 forged program part 2:
-- K11 search program part 1:
-- K12 search program part 2:
-- K13 search program part 3:
-- K14 program fingerprints and line counts:
+- K9 forged program part 1: part 1 done
+- K10 forged program part 2: part 2 done
+- K11 search program part 1: part 1 done
+- K12 search program part 2: part 2 done
+- K13 search program part 3: part 3 done
+- K14 program fingerprints and line counts: 3889ba6386c57896ca88ee74ee01abfa0f4facfb1d9620c0c764ab044a99748c forged, d87753ddf78087e89db2e36715df45773f877db45e3f75177eeb986019bf75fa search; 106, 135, 241 total (match). komy also pasted the guide's expected-output block by mistake; the shell answered "command not found" for each line, nothing ran
 - K15 safety copy: size, sha256, free space:
 - K16 safety copy read: yes; two table numbers:
 - Break A from / to:

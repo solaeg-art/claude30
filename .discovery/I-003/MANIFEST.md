@@ -10,12 +10,12 @@
 Initiative: I-003
 Title: Rental home app with checked video tours (Kenya first, Qatar later)
 Created: 2026-12-18T08:27:53Z
-Status: readiness-rework
-Current-owner: delivery-slicer
+Status: readiness-review
+Current-owner: independent-challenger
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: reviews/readiness-007.md NOT READY (F-028, F-029 medium, F-030 to F-033 low) → next: delivery-slicer
+Latest-handoff: handoff v008 frozen, rework for readiness-007 F-028 to F-033 with Q-170 and Q-171 → next: independent-challenger
 
 ## Profile
 Profile: sensitive
@@ -98,7 +98,8 @@ Current-handoff: v006
 | handoff/v006 | handoff | v006 | sha256:bec5fc7eaf31a76d63de07d32d771b0bf4d5d4edba691c396761ca9c9e7ae77f | invalidated |
 | delivery/v003 | delivery | v003 | sha256:5cb4aaf8ee61548677c836375bdc943a191035ce2dce6ab80afaf197b153b18a | invalidated |
 | delivery/v004 | delivery | v004 | sha256:b952e8655dbd82e822c53a23566174699196bff28f5d238b3917bf4c79f8ea67 | approved |
-| handoff/v007 | handoff | v007 | sha256:8af0fc40424e3e9909b06ffb291a7f4582ccd5de4c643d42327ff64f79dce625 | candidate |
+| handoff/v007 | handoff | v007 | sha256:8af0fc40424e3e9909b06ffb291a7f4582ccd5de4c643d42327ff64f79dce625 | withdrawn |
+| handoff/v008 | handoff | v008 | sha256:588568886cd9365b765332246c8808bdebab5f74ef1d63d9616ccbd7e22731fd | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -296,10 +297,12 @@ Current-handoff: v006
 | Q-169 | non-blocking | 6 | PQ-169: which ID documents may a Kenyan lister upload (FR-001 leaves the accepted kinds open)? The local copy uses one made-up kind until then. | komy | lead | before SLICE-007 | open | — | none |
 | Q-170 | blocking | 6 | F-028: when an agent or caretaker registers, do they name a landlord at registration (and wait for that landlord's ID check), or is the landlord's ID checked per listing when the agent lists a home for them (FR-024, FR-028, BR-007)? | komy | lead | before handoff v008 freeze | answered | Per listing (Recommended): the agent or caretaker registers with their own ID and proof, and each listed home's landlord gets their own account with their ID checked when the listing is made | komy; user-turn:2026-12-29/Q-170: Per listing (Recommended) |
 | Q-171 | blocking | 6 | F-029: does the approver decide each registration as a whole (approve or refuse the full document set), or accept and refuse each document on its own, and what does a partly accepted set become? | komy | lead | before handoff v008 freeze | answered | Whole registration: the approver approves or refuses the full document set in one decision with a reason, and a refused person uploads again | komy; user-turn:2026-12-29/Whole registration |
+| Q-172 | non-blocking | 6 | Reading R-C: registration ages count only time on working days, in whole days rounded down, and a submission made on a weekend or holiday starts counting at 00:00 Kenya time on the next working day. Agree? | komy | lead | at handoff approval for SLICE-013 | open | — | none |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |
 | --- | --- | --- | --- |
+| A-001 | Carry-forward from handoff v008 (readiness-007 F-033): the SLICE-004 packet includes the renter-role run of VER-025, and the SLICE-014 packet includes the landlord-ID part of VER-040 and the check that the landlord account pays no subscription. | lead | open |
 
 ## Decisions
 | ID | Owning-gate | Owner | State | Proposal-hash | Superseded-by |
@@ -490,3 +493,4 @@ Coverage: delivery v004 sha256:b952e8655dbd82e822c53a23566174699196bff28f5d238b3
 | 2026-12-29T17:49:34Z | delivery-approval | slicing | delivery-slicer | delivery v004 approved by komy (delivery-rep) against sha256:b952e8655dbd82e822c53a23566174699196bff28f5d238b3917bf4c79f8ea67; draft the Now-slice handoff packet |
 | 2026-12-29T17:53:51Z | slicing | readiness-review | independent-challenger | handoff v007 frozen, SLICE-013 sign-up and approval on the local copy, TASK-007 to TASK-009 |
 | 2026-12-29T17:58:08Z | readiness-review | readiness-rework | delivery-slicer | reviews/readiness-007.md NOT READY (F-028, F-029 medium, F-030 to F-033 low) |
+| 2026-12-29T18:09:38Z | readiness-rework | readiness-review | independent-challenger | handoff v008 frozen, rework for readiness-007 F-028 to F-033 with Q-170 and Q-171 |

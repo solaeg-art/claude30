@@ -15,7 +15,7 @@ Current-owner: delivery-slicer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: delivery v003 approved by komy (delivery-rep) against sha256:5cb4aaf8ee61548677c836375bdc943a191035ce2dce6ab80afaf197b153b18a; draft the Now-slice handoff packet → next: delivery-slicer
+Latest-handoff: gate 5 reopened by komy: komy split SLICE-002 into SLICE-002a (sign-up and approval, local copy, Now), SLICE-002b (listing, local copy, Next 1) and SLICE-002c (hosted test copy and one real phone, Next 2), Q-165; invalidated: delivery/v003 handoff/v006 → next: delivery-slicer
 
 ## Profile
 Profile: sensitive
@@ -96,7 +96,7 @@ Current-handoff: v006
 | design/v011 | design | v011 | sha256:47ea5c1f26a05cd702e294f3c3645c1d436dafa7d29ed801d6124fe05b18ffbc | approved |
 | delivery/v002 | delivery | v002 | sha256:cb7947481dfde3ffdc213d78504083849ed61596d34b19198b68327a65d86ce8 | invalidated |
 | handoff/v006 | handoff | v006 | sha256:bec5fc7eaf31a76d63de07d32d771b0bf4d5d4edba691c396761ca9c9e7ae77f | invalidated |
-| delivery/v003 | delivery | v003 | sha256:5cb4aaf8ee61548677c836375bdc943a191035ce2dce6ab80afaf197b153b18a | approved |
+| delivery/v003 | delivery | v003 | sha256:5cb4aaf8ee61548677c836375bdc943a191035ce2dce6ab80afaf197b153b18a | invalidated |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -285,6 +285,7 @@ Current-handoff: v006
 | Q-162 | non-blocking | 6 | F-027: do all four Q-145 phones take part in the check-in field day (one lister, three checking in, including the spare Infinix), and is a phone that cannot finish an S10 case brought to komy? | komy | lead | before the field day | answered | All four, ask me if one fails (Recommended): one lister and three checking-in phones including the spare Infinix, a phone that cannot finish is an S10 case for komy | komy; user-turn:2026-12-28/Q-162: All four, ask me if one fails (Recommended) |
 | Q-163 | non-blocking | 6 | T-029 (TASK-005) plan: approve the check-in-only build spec, with the pinned C fixtures keeping every input and expected result and only their app version field changed to the new build's version (R-A, Q-161)? | komy | lead | before T-029 starts | answered | Approve plan | komy; user-turn:2026-12-28/Approve plan (T-029 with the recommended fixture version-label fix) |
 | Q-164 | non-blocking | 5 | With one Now slice allowed (wip_active_slices=1), how does SLICE-002 go ahead while the Kenya field run waits, and does the rest of the slice order stay as in v002? | komy | lead | before delivery v003 freeze | answered | Use the swap: SLICE-002 becomes the only Now slice, SLICE-001 (TASK-006 field run, unchanged) moves to Next order 1. Keep the order (Recommended) for everything else. | komy; user-turn:2026-12-29/Use the swap, and Keep the order (Recommended) |
+| Q-165 | non-blocking | 5 | SLICE-002 is too big for one packet (about 9 large tasks, and a hosted test copy that needs a cloud account). Split it into SLICE-002a (lister signs up and the approver decides, local copy), SLICE-002b (lister builds and publishes a listing, local copy) and SLICE-002c (the same on a hosted test copy, checked on one real phone)? | komy | lead | before delivery v004 | answered | Split into three (Recommended) | komy; user-turn:2026-12-29/Split into three (Recommended) |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |
@@ -367,6 +368,7 @@ Coverage: delivery v003 sha256:5cb4aaf8ee61548677c836375bdc943a191035ce2dce6ab80
 | 2026-12-24T18:05:13Z | 2 | NFR-001,FR-020,FR-025,VER-019 | requirements/v013 | Owner answers Q-109 to Q-114 add hold extensions (home held while support decides after the no-show wait, C24, C25) and related rules not in requirements v013 | komy | user-turn:2026-12-24/Approve all (six design recommendations) |
 | 2026-12-28T17:27:14Z | 2 | FR-008,FR-013,RISK-017,VER-012,VER-039,VER-108,DEC-010,ADR-004,SLICE-001,SLICE-002,TASK-001,TASK-003,TASK-004 | requirements/v015 design/v006 delivery/v001 handoff/v005 | Owner change Q-146: drop camera measuring. Room sizes are always measured by tape and typed in, labelled measured by hand (the Q-050 fallback becomes the normal method). SPIKE-001 is no longer run. Check-in (SPIKE-003) is unchanged. | komy | user-turn:2026-12-28/Keep sizes by hand |
 | 2026-12-29T17:34:21Z | 5 | SLICE-001,SLICE-002,TASK-006 | delivery/v002 handoff/v006 | komy cannot run the Kenya field test now. Re-slice so SLICE-002 (lister lists a home on the test copy) joins the Now slices and is planned, while SLICE-001 keeps TASK-006 (field run) unchanged and waiting. TASK-005 is done (T-029, kenya-rentals main 0365907). | komy | user-turn:2026-12-29/Plan the next part |
+| 2026-12-29T17:43:03Z | 5 | SLICE-002 | delivery/v003 handoff/v006 | komy split SLICE-002 into SLICE-002a (sign-up and approval, local copy, Now), SLICE-002b (listing, local copy, Next 1) and SLICE-002c (hosted test copy and one real phone, Next 2), Q-165 | komy | user-turn:2026-12-29/Split into three (Recommended) |
 
 ## Execution handoff receipts
 | When | Key | Hash | Event | Detail |
@@ -473,3 +475,4 @@ Coverage: delivery v003 sha256:5cb4aaf8ee61548677c836375bdc943a191035ce2dce6ab80
 | 2026-12-29T17:34:21Z | ready | slicing | delivery-slicer | gate 5 reopened by komy: komy cannot run the Kenya field test now. Re-slice so SLICE-002 (lister lists a home on the test copy) joins the Now slices and is planned, while SLICE-001 keeps TASK-006 (field run) unchanged and waiting. TASK-005 is done (T-029, kenya-rentals main 0365907).; invalidated: delivery/v002 handoff/v006 |
 | 2026-12-29T17:38:15Z | slicing | delivery-approval | human:komy (product-owner) | delivery v003 frozen (sha256:5cb4aaf8ee61548677c836375bdc943a191035ce2dce6ab80afaf197b153b18a), SLICE-002 Now, SLICE-001 Next order 2 (Q-164) |
 | 2026-12-29T17:40:44Z | delivery-approval | slicing | delivery-slicer | delivery v003 approved by komy (delivery-rep) against sha256:5cb4aaf8ee61548677c836375bdc943a191035ce2dce6ab80afaf197b153b18a; draft the Now-slice handoff packet |
+| 2026-12-29T17:43:03Z | slicing | slicing | delivery-slicer | gate 5 reopened by komy: komy split SLICE-002 into SLICE-002a (sign-up and approval, local copy, Now), SLICE-002b (listing, local copy, Next 1) and SLICE-002c (hosted test copy and one real phone, Next 2), Q-165; invalidated: delivery/v003 handoff/v006 |

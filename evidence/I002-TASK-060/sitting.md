@@ -48,9 +48,9 @@ Status: **in progress** (started 2026-12-29, about 20:40 Kenya time; komy chose 
 
 ## Part 3: the daily limits (AC3, AC4, AC5)
 
-- K26 plans started today; Kenya time:
-- B2 plan 1 on the first connection; tab P kept:
-- B3 shown plans before the first message (5 to 10):
+- K26 plans started today; Kenya time: 0; 21:06 (tablet on Wi-Fi, VPN off)
+- B2 plan 1 on the first connection; tab P kept: plan 1 made, tab P kept
+- B3 shown plans before the first message (5 to 10): 5 (including plan 1); komy on the English message: "yes", it reads as intended and says plainly that no new plan can start today (komy first typed "tes"; the lead read it as yes and komy confirmed "yes")
 - B4 Swahili message; messages seen in B3 and B4; plans shown in all (at most 10):
 - B5 plan 1 confirmed to the full plan while limited (VER-030):
 - B6 second connection: plan shown (VER-203):

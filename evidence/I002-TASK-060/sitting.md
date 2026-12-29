@@ -8,16 +8,16 @@ recorded here (AC6).
 Status: **in progress** (started 2026-12-29, about 20:40 Kenya time; komy chose to try tonight despite the 22:00 limit-check cut-off).
 
 ## Before the sitting
-- Which two connections komy will use (by kind only, for example "Wi-Fi" and "mobile data"):
+- Which two connections komy will use (by kind only, for example "Wi-Fi" and "mobile data"): Wi-Fi first, then mobile data
 - Date of the sitting: 2026-12-29
 
 ## Part 1: before anything changes (AC1, AC2)
 
 - L1 drift: date, main, merges since 973f784: 2026-12-29; main c95909a534d5fa3d8cbb4cff21cab62c41db4977; merges PR 70 (c8a6964), 71 (973a4ee), 72 (a396163), 73 (c95909a) only; check-drift lists only those tasks' paths
 - K1 commit and tree: 973f7843eff082a80e30431ab41e93c6dcf072bf, clean
-- K2 start time (UTC, epoch):
-- K3 setting names (names only):
-- K4 app.env line count; two file fingerprints:
+- K2 start time (UTC, epoch): Tue Dec 29 17:45:58 UTC 2026, 1798566358 (K2 run three times, 17:44:39, 17:45:01 and 17:45:58; the last value stands in the start file). K2 to K4 were pasted as one combined read-only box
+- K3 setting names (names only): .env: NAKURU_DB_OWNER_PASSWORD, NAKURU_DB_WEB_PASSWORD, NAKURU_DB_WORKER_PASSWORD, NAKURU_LEDGER_APP_PASSWORD, NAKURU_LEDGER_OWNER_PASSWORD, POSTGRES_PASSWORD, SITE_ADDRESS; app.env: DJANGO_SETTINGS_MODULE, GUNICORN_CMD_ARGS, NAKURU_ALLOWED_HOSTS, NAKURU_DB_HOST, NAKURU_DB_NAME, NAKURU_DB_OWNER_PASSWORD, NAKURU_DB_OWNER_USER, NAKURU_DB_PORT, NAKURU_DB_WEB_PASSWORD, NAKURU_DB_WEB_USER, NAKURU_DB_WORKER_PASSWORD, NAKURU_DB_WORKER_USER, NAKURU_ENV_FILE, NAKURU_LEDGER_APP_PASSWORD, NAKURU_LEDGER_APP_USER, NAKURU_LEDGER_OWNER_PASSWORD, NAKURU_LEDGER_OWNER_USER, NAKURU_PHONE_LOOKUP_KEY, NAKURU_PLANNER_PUBLIC, NAKURU_SECRET_KEY, NAKURU_SMS_WEBHOOK_TOKEN, NAKURU_TEST_PHONES_PASSWORD, NAKURU_UPTIME_TOKEN. No NAKURU_PLANNER_FRONT_DOOR
+- K4 app.env line count; two file fingerprints: 25; .env a3d5c3b5a7a0828f03d794174fd88b203e8df5a865ee1d4e8349f21e4f62ffe1; app.env 49d8a9a529a819d8b52fe0d1d06c431a91974b46e6a766fe17b674e3d9707606
 - K5 AI and picture key names:
 - K6 seven stand-in lines:
 - K7 IPv4 record / IPv6 record (yes or no):

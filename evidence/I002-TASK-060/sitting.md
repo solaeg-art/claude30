@@ -54,7 +54,7 @@ Status: **in progress** (started 2026-12-29, about 20:40 Kenya time; komy chose 
 - B4 Swahili message; messages seen in B3 and B4; plans shown in all (at most 10): komy on the Swahili message: "yes" (reads as intended, says plainly no new plan can start today); 2 daily-limit messages in B3 and B4; 5 plans shown in all
 - B5 plan 1 confirmed to the full plan while limited (VER-030): plan 1 became the full plan while limited (on Wi-Fi)
 - B6 second connection: plan shown (VER-203): second connection (mobile data, VPN off): plan shown
-- K27 order, counts, RESULT:
+- K27 order, counts, RESULT: SSSSSL; 5 shown before the message; daily-limit messages 1; different forged addresses sent 6; RESULT: PASS
 - B7 komy's page turn-away lines (counts):
 - K28 plans started today:
 - K29 alerts and log line counts:

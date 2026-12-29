@@ -10,12 +10,12 @@
 Initiative: I-003
 Title: Rental home app with checked video tours (Kenya first, Qatar later)
 Created: 2026-12-18T08:27:53Z
-Status: slicing
-Current-owner: delivery-slicer
+Status: delivery-approval
+Current-owner: human:komy (product-owner)
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: gate 5 reopened by komy: komy cannot run the Kenya field test now. Re-slice so SLICE-002 (lister lists a home on the test copy) joins the Now slices and is planned, while SLICE-001 keeps TASK-006 (field run) unchanged and waiting. TASK-005 is done (T-029, kenya-rentals main 0365907).; invalidated: delivery/v002 handoff/v006 → next: delivery-slicer
+Latest-handoff: delivery v003 frozen (sha256:5cb4aaf8ee61548677c836375bdc943a191035ce2dce6ab80afaf197b153b18a), SLICE-002 Now, SLICE-001 Next order 2 (Q-164) → next: human:komy (product-owner)
 
 ## Profile
 Profile: sensitive
@@ -96,6 +96,7 @@ Current-handoff: v006
 | design/v011 | design | v011 | sha256:47ea5c1f26a05cd702e294f3c3645c1d436dafa7d29ed801d6124fe05b18ffbc | approved |
 | delivery/v002 | delivery | v002 | sha256:cb7947481dfde3ffdc213d78504083849ed61596d34b19198b68327a65d86ce8 | invalidated |
 | handoff/v006 | handoff | v006 | sha256:bec5fc7eaf31a76d63de07d32d771b0bf4d5d4edba691c396761ca9c9e7ae77f | invalidated |
+| delivery/v003 | delivery | v003 | sha256:5cb4aaf8ee61548677c836375bdc943a191035ce2dce6ab80afaf197b153b18a | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -281,6 +282,7 @@ Current-handoff: v006
 | Q-161 | non-blocking | 6 | Reading R-A: only check-in records made by the new check-in-only build count toward the verdict. Records from 0.1.0 or 0.1.1 are shown apart and not counted, like K test records. Agree? Declining it means a new handoff version. | komy | lead | at handoff v006 approval | answered | Agree (Recommended) | komy; user-turn:2026-12-28/Q-161: Agree (Recommended) |
 | Q-162 | non-blocking | 6 | F-027: do all four Q-145 phones take part in the check-in field day (one lister, three checking in, including the spare Infinix), and is a phone that cannot finish an S10 case brought to komy? | komy | lead | before the field day | answered | All four, ask me if one fails (Recommended): one lister and three checking-in phones including the spare Infinix, a phone that cannot finish is an S10 case for komy | komy; user-turn:2026-12-28/Q-162: All four, ask me if one fails (Recommended) |
 | Q-163 | non-blocking | 6 | T-029 (TASK-005) plan: approve the check-in-only build spec, with the pinned C fixtures keeping every input and expected result and only their app version field changed to the new build's version (R-A, Q-161)? | komy | lead | before T-029 starts | answered | Approve plan | komy; user-turn:2026-12-28/Approve plan (T-029 with the recommended fixture version-label fix) |
+| Q-164 | non-blocking | 5 | With one Now slice allowed (wip_active_slices=1), how does SLICE-002 go ahead while the Kenya field run waits, and does the rest of the slice order stay as in v002? | komy | lead | before delivery v003 freeze | answered | Use the swap: SLICE-002 becomes the only Now slice, SLICE-001 (TASK-006 field run, unchanged) moves to Next order 1. Keep the order (Recommended) for everything else. | komy; user-turn:2026-12-29/Use the swap, and Keep the order (Recommended) |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |
@@ -467,3 +469,4 @@ Coverage: handoff v006 sha256:bec5fc7eaf31a76d63de07d32d771b0bf4d5d4edba691c3967
 | 2026-12-28T18:52:02Z | readiness-review | handoff-approval | human:komy (product-owner) | reviews/readiness-006.md READY on handoff v006 (sha256:bec5fc7eaf31a76d63de07d32d771b0bf4d5d4edba691c396761ca9c9e7ae77f), low findings F-025 to F-027 |
 | 2026-12-28T18:52:51Z | handoff-approval | ready | lead | handoff v006 approved by komy (product-owner) against sha256:bec5fc7eaf31a76d63de07d32d771b0bf4d5d4edba691c396761ca9c9e7ae77f |
 | 2026-12-29T17:34:21Z | ready | slicing | delivery-slicer | gate 5 reopened by komy: komy cannot run the Kenya field test now. Re-slice so SLICE-002 (lister lists a home on the test copy) joins the Now slices and is planned, while SLICE-001 keeps TASK-006 (field run) unchanged and waiting. TASK-005 is done (T-029, kenya-rentals main 0365907).; invalidated: delivery/v002 handoff/v006 |
+| 2026-12-29T17:38:15Z | slicing | delivery-approval | human:komy (product-owner) | delivery v003 frozen (sha256:5cb4aaf8ee61548677c836375bdc943a191035ce2dce6ab80afaf197b153b18a), SLICE-002 Now, SLICE-001 Next order 2 (Q-164) |

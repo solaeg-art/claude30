@@ -35,6 +35,23 @@
 >   means typed-in sizes may be wrong or inflated, and it moves to the slices
 >   that enter, check and sample sizes.
 >
+> Delivery v003 (2026-12-29, gate 5 reopened by komy, "Plan the next
+> part"). komy cannot run the Kenya field test now. komy answered Q-164
+> with "Use the swap" (option 2) and "Keep the order", so the WIP limit
+> stays at 1. Only these things change from v002:
+> - SLICE-002 is the only Now slice (Order 1).
+> - SLICE-001 moves to Next, first in line (Order 2). Its TASK-005 is done:
+>   T-029, merged to kenya-rentals main as 0365907, build 0.2.0 with SHA-256
+>   e079552b944eccd2a8fcbb88f3ec7508ce8b8b6251cb91caa580b62c7a5a505e.
+>   TASK-006, the field run, is parked unchanged until komy names a field
+>   week. T-029's review findings 1 to 4 stay carried to it.
+> - SLICE-003 to SLICE-006 follow in Next in the same order as before.
+>   Later is unchanged.
+> - New decoupling: the released trial build files (0.1.0, 0.1.1, 0.2.0,
+>   each with the text beside it) and the trial app stay unchanged while
+>   SLICE-002 is built in the same repository. TASK-006 therefore still uses
+>   0.2.0 exactly as reviewed.
+>
 > Approved conditions every slice keeps (none is reopened here):
 > - No real person, real home or real fee in the service until the DEC-015
 >   and DEC-016 conditions hold. Those are: SPIKE-003 passed and the
@@ -79,25 +96,22 @@
 > difference.
 
 ## Now
-SLICE-001, the Kenya check-in trial. It stays first because it is the only
-work on the critical path to anything real that the building team can do on
-its own. SPIKE-003 is a condition of DEC-016, so the live service cannot open
-until it passes. It is also nearly built: the check-in distances (TASK-002),
-the signed test build, export, report and field instructions (TASK-003) and
-build 0.1.1 (T-028) are merged on main of solaeg-art/kenya-rentals at
-a1048ee. The person, phones and homes are named (Q-145). With measuring gone,
-what is left is a check-in-only field run plus its report. The open choice is
-whether that run needs a new build (PQ-159 below). The rest of the build
-(SLICE-002 onward) can go ahead on test copies while the field day is
-arranged.
+SLICE-002: a lister lists a home end to end, and komy's approver approves
+it, on the test copy with made-up identities only. It becomes the only Now
+slice because the building work left in SLICE-001 is done: build 0.2.0 is
+merged. What remains there is the field run, and komy cannot run it now. The
+WIP limit stays at 1 (Q-164, "Use the swap"). SLICE-002 is the first step of
+the actor's path (list, judge, reserve, settle, readiness) and depends on
+nothing in SLICE-001 (see "Dependencies and decoupling").
 
 ## Next
 Ordered at outcome level. All run on test copies with made-up data, the
 payment stand-in or provider sandbox, and a test check-in distance until
 SLICE-001 reports.
-1. SLICE-002 - A lister lists a home end to end, and komy's approver
-   approves it (sign-up, vault, guided listing, in-app tour, typed-in sizes
-   linked to the tour, publish).
+1. SLICE-001 - The person in Kenya runs the check-in trial with build 0.2.0,
+   and komy receives SPIKE-003 pass or fail and the at-the-home distance.
+   TASK-005 is done. TASK-006, the field run, is parked unchanged until komy
+   names a field week. It comes back as Now through a later delivery version.
 2. SLICE-003 - A renter judges a home without travelling (public browsing,
    tour playback, sizes "measured by hand", facts, commute, questions,
    shortlist, live call, honest check labels).
@@ -136,8 +150,8 @@ Outcomes and hypotheses only.
 ## Dependencies and decoupling
 | Slice | Depends on | How to decouple |
 | --- | --- | --- |
-| SLICE-001 | the person in Kenya, phones and empty homes (named in Q-145); the field week (not yet given); komy's build choice (PQ-159) | none needed for building. Only the field day waits. The one-phone check runs before the field day so the field day is not wasted |
-| SLICE-002 | test copy hosting (RQ-009 checks come before a live copy, not before a test copy) | no SLICE-001 dependency is left: sizes are always typed in (Q-146), so no trial result sets a default |
+| SLICE-001 | the person in Kenya, phones and empty homes (named in Q-145); a field week (not yet given) | building is done (build 0.2.0, Q-159). Only TASK-006 waits for the field week. The one-phone check runs before the field day so the field day is not wasted |
+| SLICE-002 | test copy hosting (RQ-009 checks come before a live copy, not before a test copy); the kenya-rentals repository, shared with the trial app | nothing in SLICE-001 is needed: sizes are always typed in (Q-146), so no trial result sets a default, and the check-in distance is first used in SLICE-004, where a test distance stands in for it. The shared repository is decoupled by leaving the released trial build files (0.1.0, 0.1.1, 0.2.0 and the text beside each) and the trial app unchanged, so TASK-006 still uses 0.2.0 exactly as reviewed |
 | SLICE-003 | listings from SLICE-002 | seed made-up listings in the test copy |
 | SLICE-004 | listings and renter accounts from SLICE-002 and SLICE-003; the at-the-home distance from SLICE-001; the payment provider sandbox (RQ-006) | payment stand-in (design "Integrations"), a configurable test distance (DEC-016, Q-115), seeded listings |
 | SLICE-005 | holds from SLICE-004; live listings from SLICE-002 for the tape sample draw | seed holds in each state and seeded live listings, with a controlled clock |
@@ -150,47 +164,35 @@ Outcomes and hypotheses only.
 | SLICE-012 | a tagged Kenya release; RN-05 research; Qatar payment route | the country settings module (ADR-007) keeps Kenya work unaffected |
 
 ## Delivery feasibility (for komy as delivery representative)
-- Now slice, what exists: build 0.1.1 already does the check-in trial. One
-  phone records each home's reference point and hands it to the other phones
-  by a typed code. The other phones take inside, entrance and 500-metre-away
-  readings. Readings flagged as fake are shown apart. Each home's reference
-  is deleted when the home is finished, or 24 hours after its last reading.
-  The export holds numbers only, and the report gives a SPIKE-003 pass or
-  fail and the at-the-home distance. The app installs on phones without AR
-  support, because AR is optional in its settings. So the check-in part
-  works with or without the measuring screens.
-- Now slice, what does not fit any more: 0.1.1 is still titled "Room
-  measuring trial". Its start screen shows the Google AR notice and the
-  phone's AR support, and it offers "Start area". The field instructions
-  open with AR support and measuring (sections 3 and 4), the one-phone check
-  begins with measuring an area, and section 7 plans a measuring day. The
-  report always prints a SPIKE-001 line, which would read "no verdict: no
-  field areas". The approved design describes the trial app as a
-  "throwaway location-only Android test app" (Rollout step 3, 03-options).
-- Does the Now slice need a new build? Three options, set out in PQ-159
-  below. The recommendation is C, a check-in-only build. It matches the
-  design's "location-only" wording with no reading needed. It gives the
-  person in Kenya only the screens they will use. It drops the Google AR
-  services setup. It gives komy one answer, not two. It costs one small
-  building task, plus one uninstall and reinstall on each phone (build 0.1.1
-  cannot be updated in place, Q-141 (2)). A and B save that building task,
-  but leave measuring screens in front of the person, and they need komy as
-  architect to confirm that 0.1.1 counts as "location-only".
-- Field run, with the Q-145 inputs: the one empty room is enough for the
+- Now slice (SLICE-002): buildable by the agent team in cloud Linux
+  sessions on the test copy, with made-up identities only and no Kenya
+  person, phone or home. Android builds run on Linux (ADR-004). Like the
+  trial, the session cannot run an emulator (Q-133), so the execution
+  planner works out how the phone screens are tested. Real-phone checks of
+  upload resume come in SLICE-003's field run (VER-109). The test copy needs
+  cloud hosting within the USD 100 a month building ceiling (Q-121), and the
+  RQ-009 checks gate only a live copy. Removing camera measuring made this
+  slice smaller.
+- SLICE-001, parked: build 0.2.0, the check-in-only test app, is done (T-029,
+  0365907, Q-159). TASK-006, the field run, waits unchanged for a field week,
+  and T-029's review findings 1 to 4 stay carried to it. The live service
+  still cannot open until SPIKE-003 passes (DEC-016). So parking it delays
+  Rollout step 5, not the building.
+- Field run, when it happens, with the Q-145 inputs: the one empty room is enough for the
   one-phone check (two phones). Its check-in steps take more than 25 hours
   end to end, because the expiry step waits for the 24-hour deletion. The
   12 check-in homes are more than the 10 the trial plan needs, so 2 homes
   can be lost without a rerun. With four phones, one is the lister phone
   (its own readings never count) and three check in. Each checking-in phone
-  must pass on its own (Q-128). The 7 measuring homes are no longer needed.
-  The field week is not yet given (PQ-161).
+  must pass on its own (Q-128). The person in Kenya chooses the lister phone,
+  the same for every home (Q-160). The field week is not yet given.
 - Next slices: large, but within one team. SLICE-004 is the biggest because
   it carries the 83 tested hold paths (P01 to P83). Bought parts are reached
   through stand-ins, so building needs no vendor contract. Removing camera
   measuring makes SLICE-002 smaller. The tape sample adds a staff screen and
   a monthly draw to SLICE-005.
-- What only komy can unblock, and when: the field week and the build choice
-  (before SLICE-001 can report); 12 testers with made-up identities (before
+- What only komy can unblock, and when: a field week (before SLICE-001 can
+  report and return to Now); 12 testers with made-up identities (before
   SLICE-006); the payment providers' written answers (RQ-006, which Q-122
   says komy sends; this gates SLICE-007 and replies may take weeks); support
   names and the night contact (Q-094, Q-121, before SLICE-007); Q-117 and the
@@ -204,35 +206,33 @@ Outcomes and hypotheses only.
   RISK-122).
 
 ## Proposed questions
-None blocks approval of this map. PQ-159 must be answered before the Gate 6
-packet for SLICE-001 is written. The others gate named later steps. Answer
-owner: komy. The ids are local proposals. The lead assigns register ids
-(the register's next free id is Q-159).
+None is proposed in this version. Answered since v002:
+- Q-159 (option C, a check-in-only build): done as build 0.2.0.
+- Q-160 (the person in Kenya picks the lister phone).
+- Q-164 ("Use the swap" and "Keep the order"): SLICE-002 is the only Now
+  slice, SLICE-001 is first in Next, and nothing else moves.
 
-| Id | Question | Options | Recommendation | Class | Gates |
-| --- | --- | --- | --- | --- | --- |
-| PQ-159 (product-owner and delivery-rep; architect only under A or B) | Camera measuring is dropped. What should the person in Kenya use for the check-in trial? | (A) Keep build 0.1.1 as it is. komy or the lead tells the person to skip the AR and measuring steps. No building work. The report still shows an empty SPIKE-001 line, and komy as architect confirms that 0.1.1 counts as the design's "location-only" test app. (B) Keep build 0.1.1 on the phones. The building team rewrites the field instructions, the note for komy and the report for check-in only, with no new app file. Same architect confirmation as A. (C) A new check-in-only build. It has no measuring screen, no AR support check, no Google AR notice or component and no camera permission. The report, field instructions and note cover check-in only. Each phone exports anything it holds, uninstalls 0.1.1 and installs the new build. The merged measuring work (TASK-001) is no longer offered to the person. Whether it is removed or switched off is the building team's choice | (C). It needs no reading of the approved design. The person in Kenya sees only what they will use, so no measuring work is done by mistake. The phones no longer need Google AR services. komy gets one answer. The cost is one small building task and one reinstall. Choose (B) if the field day must happen sooner than that task allows | non-blocking for this map; blocking for the Gate 6 packet | SLICE-001 packet |
-| PQ-160 (product-owner) | Slice order after Q-146: keep SLICE-001 (check-in trial) as the only Now slice, then SLICE-002 to SLICE-006 in the same order as delivery v001? SLICE-005 now also builds the monthly tape sample, and SLICE-007 runs it for real (Q-158) | (a) keep the order (b) another order | (a). The trial is the only Now work on the critical path to anything real, and the Next order follows the actor's path: list, judge, reserve, settle, readiness | non-blocking | slicing approval |
-| PQ-161 (delivery-rep) | Which week can the person in Kenya do the one-phone check (just over one day, in the empty room) and then the check-in field day (12 homes, each finished on every phone within 24 hours)? Which phone records the reference points? | (a) name the week and lister phone now (b) name them when the build is ready | (a), with the spare Infinix as the lister phone, so that the Tecno Spark, Samsung Galaxy A15 and Galaxy S23 Ultra are the three checking-in phones, from three price bands | non-blocking | SLICE-001 reporting |
+Still open and owned by komy: a field week for SLICE-001. It gates SLICE-001
+returning to Now, not this map.
 
 ## SLICE-001 - The person in Kenya runs the check-in trial with an Android test app, and komy receives pass or fail and the at-the-home distance
 Owning-gate: 5
 Links: OUTCOME-001, FR-029, CON-008, RISK-013, RISK-018, RISK-104, RISK-123, ADR-006, DEC-015, DEC-016
-Horizon: now
-Order: 1
+Horizon: next
+Order: 2
 Actor-outcome: The person in Kenya installs the Android test app on each trial phone. At each empty test home, one phone records a reference point, and each other phone checks in against it at the entrance, inside, and about 500 metres away. komy then reads, on her tablet, a plain SPIKE-003 result against the approved pass rule (DEC-016): the smallest distance that accepts at least 95% of genuine check-ins while rejecting a phone 500 metres away, each checking-in phone passing on its own (Q-128). If the trial passes, the report gives that distance as the at-the-home distance for the product-owner. There is no measuring trial and no SPIKE-001 verdict (Q-146, DEC-015, VER-039).
-Includes: data: the trial records numbers only (distances, location accuracy, mock-location flag, phone model, app version). It never records an address, a person, a belonging or a photo. A reading's position is deleted once its distance is worked out. A home's reference point is deleted when the home is finished, or 24 hours after its last reading, and exports leave out unfinished and expired homes (Q-129, Q-140). No real person, home or fee enters any service copy (DEC-015, DEC-016, RISK-123). Security: test build only, with no sign-in, no payment and no vault code. The reference code is typed from phone to phone and never written down or sent. A Google account on a trial phone is used only to install the location-faking test app (Q-130, narrowed now that no AR services are needed). A lost phone is reported the same day (Q-131, RISK-013). Observability: each record carries its time, phone model and app version, and the report states which records it counted. Rollout: komy sends the build file and receives the export files and the run record by WhatsApp or email. The run record leaves out names, places, addresses and phone numbers, and the building session returns the report to komy as a file (Q-134, Q-137). Before a new build is installed, each phone exports and finishes every home (Q-134, Q-141 (2)). The build is either 0.1.1 or a new check-in-only build, as komy chooses in PQ-159. Field: a one-phone check with two phones in the one empty room comes before the field day. It covers the offline reference handover, inside and entrance readings, the fake-location flag and the 24-hour expiry. Its records never count (Q-136). Then one check-in field day across the 12 named homes, with the Tecno Spark, Samsung Galaxy A15, Samsung Galaxy S23 Ultra and the spare Infinix (Q-145). Verification: SPIKE-003 as DEC-016 states it, VER-059 (runs on Android), and the real-phone part of VER-104 (fake-location flag). The result is recorded as evidence and reported to the product-owner. It is the SPIKE-003 evidence that VER-107 later checks. A failure goes to a new decision record (DEC-016). Reused merged work: TASK-002 and TASK-003 at a1048ee. Not used: the TASK-001 camera measuring.
-Dependencies: none for building. The field run needs the field week (PQ-161) and komy's build choice (PQ-159).
+Includes: data: the trial records numbers only (distances, location accuracy, mock-location flag, phone model, app version). It never records an address, a person, a belonging or a photo. A reading's position is deleted once its distance is worked out. A home's reference point is deleted when the home is finished, or 24 hours after its last reading, and exports leave out unfinished and expired homes (Q-129, Q-140). No real person, home or fee enters any service copy (DEC-015, DEC-016, RISK-123). Security: test build only, with no sign-in, no payment and no vault code. The reference code is typed from phone to phone and never written down or sent. A Google account on a trial phone is used only to install the location-faking test app (Q-130, narrowed now that no AR services are needed). A lost phone is reported the same day (Q-131, RISK-013). Observability: each record carries its time, phone model and app version, and the report states which records it counted. Rollout: komy sends the build file and receives the export files and the run record by WhatsApp or email. The run record leaves out names, places, addresses and phone numbers, and the building session returns the report to komy as a file (Q-134, Q-137). Before a new build is installed, each phone exports and finishes every home (Q-134, Q-141 (2)). The build is 0.2.0, the check-in-only build of TASK-005 (Q-159; T-029, 0365907, SHA-256 e079552b944eccd2a8fcbb88f3ec7508ce8b8b6251cb91caa580b62c7a5a505e). It replaces 0.1.1 on each phone. Field: a one-phone check with two phones in the one empty room comes before the field day. It covers the offline reference handover, inside and entrance readings, the fake-location flag and the 24-hour expiry. Its records never count (Q-136). Then one check-in field day across the 12 named homes, with the Tecno Spark, Samsung Galaxy A15, Samsung Galaxy S23 Ultra and the spare Infinix (Q-145). Verification: SPIKE-003 as DEC-016 states it, VER-059 (runs on Android), and the real-phone part of VER-104 (fake-location flag). The result is recorded as evidence and reported to the product-owner. It is the SPIKE-003 evidence that VER-107 later checks. A failure goes to a new decision record (DEC-016). Status: TASK-005 is done (T-029, merged as 0365907, build 0.2.0). TASK-006, the field run, is parked unchanged until komy names a field week, and T-029's review findings 1 to 4 stay carried to it. While it is parked, the released trial build files (0.1.0, 0.1.1, 0.2.0 and the text beside each) and the trial app stay unchanged.
+Dependencies: none for building, which is done. The field run needs a field week (not yet given), with the lister phone chosen in Kenya (Q-160).
 Not-applicable: ADR-002 - the hold state flow is not touched, because the trial only measures a distance and decides no hold outcome; ADR-004 - it governs the React Native product app, while this is a throwaway native Android test app, and no product screen is built in this slice; RISK-115 - no offline check-in or code counts toward any hold in this slice; RISK-119 - no hold or fee exists, so no renter can lose one; NFR-009 - no disagreement is raised or decided; CON-003 - no claim about a home is shown to any renter; CON-007 - no hold exists in this slice; RISK-108 - the test build is installed by direct download, not as a store release; ADR-009 - no bought part (text messages, video, live calls, push) is used; NFR-011 - the test app is not the public service, and availability is measured from SLICE-006; CON-001 - Kenya trial only, nothing is built for the Qatar repository; RISK-001 - no fee is paid; RISK-015 - landlord supply is not involved, it is tested in the pilot SLICE-007; RISK-117 - nothing runs beyond what the trial needs, and the cost ceiling is tracked from SLICE-002; RISK-017 - no size is entered or shown, and sizes are SLICE-002, SLICE-005 and SLICE-007; BR-008 - no hold or fee exists, the trial only supplies the distance that SLICE-004 configures; RISK-105 - no listing, travel time or video exists, and the reference point never leaves the trial phones except as a typed code between them; RISK-116 - no payment exists; ADR-005 - no service stores an ID, proof or exact address, and the reference point stays on the trial phone until it is deleted (Q-129)
 
 ## SLICE-002 - A lister lists a home end to end and komy's approver approves it, on the test copy
 Owning-gate: 5
 Links: OUTCOME-001, BR-001, BR-003, BR-004, BR-006, BR-007, BR-010, BR-011, BR-014, FR-001, FR-002, FR-003, FR-004, FR-005, FR-006, FR-007, FR-008, FR-009, FR-011, FR-013, FR-024, FR-027, FR-028, FR-035, NFR-002, NFR-003, NFR-005, NFR-008, NFR-013, CON-001, CON-002, CON-006, CON-008, RISK-002, RISK-003, RISK-006, RISK-007, RISK-013, RISK-017, RISK-103, RISK-106, RISK-108, RISK-113, RISK-117, RISK-118, RISK-121, RISK-123, ADR-001, ADR-003, ADR-004, ADR-005, ADR-007, ADR-008, ADR-009, DEC-014, DEC-015
-Horizon: next
-Order: 2
+Horizon: now
+Order: 1
 Actor-outcome: A made-up landlord, agent or caretaker signs up with a phone code, an ID and the proof for their role. The registration approver (or the backup) decides the registration in the staff website. The lister films the tour and street clip only from the live camera. For each area they type the floor area measured with a tape (with an odd-shape note where the main rectangle was measured) and mark that area's moment in the tour, and every size is labelled "measured by hand". They fill in the living facts and the checklist, and get the tenant's permission code where needed and the landlord's approval for a listing made by a go-between. They pay the subscription on the sandbox and publish a listing with the verified badge. Publishing is refused while an area has no tour point. Marking the home rented closes the listing, and relisting needs a new tour.
 Includes: vault for IDs and proofs, readable only by the approver and backup; scrambled marker check at sign-up; resumable uploads; both languages on every screen; no measuring module, no camera measuring step and no measuring switch (DEC-014, DEC-015, ADR-004); a new tour clears the tour points; test copy only, with made-up identities; verifications VER-001 to VER-008 (VER-007 for completeness and the 5% boundary on test data), VER-010, VER-012, VER-024, VER-025, VER-028, VER-031, VER-037, VER-040, VER-042, VER-043, VER-050, VER-051, VER-058, VER-059, VER-108, VER-111, VER-112.
-Dependencies: none on SLICE-001 any more; test copy hosting only.
+Dependencies: nothing in SLICE-001; test copy hosting only. It shares the kenya-rentals repository with the trial app, and is decoupled by leaving the released trial build files (0.1.0, 0.1.1, 0.2.0 and the text beside each) and the trial app unchanged.
 Not-applicable: RISK-105 - no exact address or travel time is shown to anyone in this slice, that is SLICE-003 and SLICE-004; RISK-107 - the test copy holds only made-up data, and the lawyer's hosting check is a SLICE-007 condition; RISK-109 - support staffing is named before SLICE-007, and the approver here is a made-up staff account; RISK-110 - deletion and restore are SLICE-006; RISK-116 - no reservation payment exists; ADR-002 - no hold exists, and the effect of a withdrawn tenant permission on a hold (E24) is tested in SLICE-004; ADR-006 - no check-in happens; NFR-004 - the breach drill is SLICE-006; NFR-010 - data requests are handled in SLICE-005; NFR-011 - availability is measured in SLICE-006; CON-005 - only made-up records exist on the test copy, and keeping real records is SLICE-006; RISK-001 - no reservation fee is paid; RISK-004 - the subscription runs only on the payment sandbox, and payment authorisation is a SLICE-008 condition; RISK-005 - estate-agent status is a legal question for before SLICE-007; RISK-009 - the legal re-check is before SLICE-008; RISK-010 - Qatar is SLICE-012; RISK-011 - renter checks are in SLICE-004; RISK-014 - tax treatment is before SLICE-008; RISK-015 - landlord supply is tested in the pilot SLICE-007
 
 ## SLICE-003 - A renter judges a home without travelling, without an account

@@ -10,12 +10,12 @@
 Initiative: I-003
 Title: Rental home app with checked video tours (Kenya first, Qatar later)
 Created: 2026-12-18T08:27:53Z
-Status: readiness-review
-Current-owner: independent-challenger
+Status: readiness-rework
+Current-owner: delivery-slicer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: handoff v007 frozen, SLICE-013 sign-up and approval on the local copy, TASK-007 to TASK-009 → next: independent-challenger
+Latest-handoff: reviews/readiness-007.md NOT READY (F-028, F-029 medium, F-030 to F-033 low) → next: delivery-slicer
 
 ## Profile
 Profile: sensitive
@@ -34,7 +34,7 @@ Policy-config-digest: sha256:70a1e411db96cd0912988eca4ddba1a4a3ce7e0ae677c6eb0ef
 
 ## Repository
 Execution-repository: /home/user/kenya-rentals
-Base-sha: 3daa11d6b61ddcdbb0d0b2710a980313233c5462
+Base-sha: 0365907da9036805ca1fa4417b7d715d52ae65fe
 Agent-toolkit-version: v1.0.2
 Agent-toolkit-commit: 2db06e7f2ed25721f86de3aa95561f166d9c67c8
 
@@ -294,6 +294,8 @@ Current-handoff: v006
 | Q-167 | non-blocking | 6 | PQ-167: which real Android phone is used for the real-phone checks of SLICE-015? komy answered decide later. | komy | lead | before SLICE-015 starts | answered | Decide later: choose before SLICE-015 starts | komy; user-turn:2026-12-29/Real phone: Decide later |
 | Q-168 | non-blocking | 6 | Reading R-B: a working day is Monday to Friday in Kenya time, minus public holidays from a list that is empty on test copies and that komy names before real registrations. Agree? | komy | lead | at handoff approval for SLICE-013 | open | — | none |
 | Q-169 | non-blocking | 6 | PQ-169: which ID documents may a Kenyan lister upload (FR-001 leaves the accepted kinds open)? The local copy uses one made-up kind until then. | komy | lead | before SLICE-007 | open | — | none |
+| Q-170 | blocking | 6 | F-028: when an agent or caretaker registers, do they name a landlord at registration (and wait for that landlord's ID check), or is the landlord's ID checked per listing when the agent lists a home for them (FR-024, FR-028, BR-007)? | komy | lead | before handoff v008 freeze | open | — | none |
+| Q-171 | blocking | 6 | F-029: does the approver decide each registration as a whole (approve or refuse the full document set), or accept and refuse each document on its own, and what does a partly accepted set become? | komy | lead | before handoff v008 freeze | open | — | none |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |
@@ -487,3 +489,4 @@ Coverage: delivery v004 sha256:b952e8655dbd82e822c53a23566174699196bff28f5d238b3
 | 2026-12-29T17:46:49Z | slicing | delivery-approval | human:komy (product-owner) | delivery v004 frozen, SLICE-002 split into SLICE-013 (Now), SLICE-014, SLICE-015 (Q-165) |
 | 2026-12-29T17:49:34Z | delivery-approval | slicing | delivery-slicer | delivery v004 approved by komy (delivery-rep) against sha256:b952e8655dbd82e822c53a23566174699196bff28f5d238b3917bf4c79f8ea67; draft the Now-slice handoff packet |
 | 2026-12-29T17:53:51Z | slicing | readiness-review | independent-challenger | handoff v007 frozen, SLICE-013 sign-up and approval on the local copy, TASK-007 to TASK-009 |
+| 2026-12-29T17:58:08Z | readiness-review | readiness-rework | delivery-slicer | reviews/readiness-007.md NOT READY (F-028, F-029 medium, F-030 to F-033 low) |

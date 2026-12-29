@@ -70,8 +70,8 @@ Status: **in progress** (started 2026-12-29, about 20:40 Kenya time; komy chose 
 - K34 form button count: 1
 - K35 head and image ids at the end: c95909a534d5fa3d8cbb4cff21cab62c41db4977; caddy 4851e54a46b2, db 3950ad7c3148, web e828b47a1a8c, worker e828b47a1a8c (same as K21)
 - K36 names and fingerprints: only the one new setting: names: the K3 names plus app.env:NAKURU_PLANNER_FRONT_DOOR only; .env a3d5c3b5a7a0828f03d794174fd88b203e8df5a865ee1d4e8349f21e4f62ffe1 (= K4); app.env without the new line 49d8a9a529a819d8b52fe0d1d06c431a91974b46e6a766fe17b674e3d9707606 (= K4)
-- K37 programs and time files removed:
-- K38 end time; boxes not done:
+- K37 programs and time files removed: ls: cannot access '/root/i002-t060-*': No such file or directory (safety copy kept)
+- K38 end time; boxes not done: 2026-12-29T18:41:54Z (K37 and K38 pasted as one block)
 - B9 komy's data-owner statement:
 
 ## Results by acceptance criterion (filled by the lead; boxes that show it)

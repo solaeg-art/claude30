@@ -10,12 +10,12 @@
 Initiative: I-003
 Title: Rental home app with checked video tours (Kenya first, Qatar later)
 Created: 2026-12-18T08:27:53Z
-Status: delivery-approval
-Current-owner: human:komy (product-owner)
+Status: slicing
+Current-owner: delivery-slicer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: delivery v004 frozen, SLICE-002 split into SLICE-013 (Now), SLICE-014, SLICE-015 (Q-165) → next: human:komy (product-owner)
+Latest-handoff: delivery v004 approved by komy (delivery-rep) against sha256:b952e8655dbd82e822c53a23566174699196bff28f5d238b3917bf4c79f8ea67; draft the Now-slice handoff packet → next: delivery-slicer
 
 ## Profile
 Profile: sensitive
@@ -55,7 +55,7 @@ Agent-toolkit-commit: 2db06e7f2ed25721f86de3aa95561f166d9c67c8
 ## Baselines
 Current-requirements: v017
 Current-design: v011
-Current-delivery: v003
+Current-delivery: v004
 Current-handoff: v006
 
 | Key | Type | Version | Hash | State |
@@ -97,7 +97,7 @@ Current-handoff: v006
 | delivery/v002 | delivery | v002 | sha256:cb7947481dfde3ffdc213d78504083849ed61596d34b19198b68327a65d86ce8 | invalidated |
 | handoff/v006 | handoff | v006 | sha256:bec5fc7eaf31a76d63de07d32d771b0bf4d5d4edba691c396761ca9c9e7ae77f | invalidated |
 | delivery/v003 | delivery | v003 | sha256:5cb4aaf8ee61548677c836375bdc943a191035ce2dce6ab80afaf197b153b18a | invalidated |
-| delivery/v004 | delivery | v004 | sha256:b952e8655dbd82e822c53a23566174699196bff28f5d238b3917bf4c79f8ea67 | candidate |
+| delivery/v004 | delivery | v004 | sha256:b952e8655dbd82e822c53a23566174699196bff28f5d238b3917bf4c79f8ea67 | approved |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -118,6 +118,8 @@ Current-handoff: v006
 | handoff/v006 | sha256:bec5fc7eaf31a76d63de07d32d771b0bf4d5d4edba691c396761ca9c9e7ae77f | komy | product-owner | 2026-12-28T18:52:51Z | Approve packet (Recommended) | user-turn:2026-12-28/Approve packet (Recommended) | product-owner: SLICE-001 is built as TASK-005 (check-in-only build) then TASK-006 (Kenya field run), only new-build records count (Q-161), all four phones take part (Q-162), fixtures and expected values from Base-sha a1048ee (readiness F-026) |
 | delivery/v003 | sha256:5cb4aaf8ee61548677c836375bdc943a191035ce2dce6ab80afaf197b153b18a | komy | product-owner | 2026-12-29T17:40:43Z | Approve plan (Recommended) | user-turn:2026-12-29/Approve plan (Recommended) | product-owner: SLICE-002 (lister lists a home on the test copy) is the Now slice, the Kenya field run is next in line unchanged, all other slices keep their order |
 | delivery/v003 | sha256:5cb4aaf8ee61548677c836375bdc943a191035ce2dce6ab80afaf197b153b18a | komy | delivery-rep | 2026-12-29T17:40:44Z | Approve plan (Recommended) | user-turn:2026-12-29/Approve plan (Recommended) | delivery-rep: SLICE-002 is built on the test copy with made-up identities only, TASK-006 waits for a field week, released trial builds stay unchanged |
+| delivery/v004 | sha256:b952e8655dbd82e822c53a23566174699196bff28f5d238b3917bf4c79f8ea67 | komy | product-owner | 2026-12-29T17:49:33Z | Approve plan (Recommended) | user-turn:2026-12-29/Approve plan (Recommended), delivery v004 | product-owner: SLICE-013 (sign-up and approval, local copy) is Now, SLICE-014 then SLICE-015 next, then the Kenya field run and the rest in the same order |
+| delivery/v004 | sha256:b952e8655dbd82e822c53a23566174699196bff28f5d238b3917bf4c79f8ea67 | komy | delivery-rep | 2026-12-29T17:49:34Z | Approve plan (Recommended) | user-turn:2026-12-29/Approve plan (Recommended), delivery v004 | delivery-rep: SLICE-013 and SLICE-014 need no account, cost, phone or person, SLICE-015 needs the cloud account (Q-166) before it starts |
 
 ## Questions
 | ID | Class | Gate | Question | Answer-owner | Resolution-owner | Due | State | Answer | Receipt |
@@ -287,7 +289,8 @@ Current-handoff: v006
 | Q-163 | non-blocking | 6 | T-029 (TASK-005) plan: approve the check-in-only build spec, with the pinned C fixtures keeping every input and expected result and only their app version field changed to the new build's version (R-A, Q-161)? | komy | lead | before T-029 starts | answered | Approve plan | komy; user-turn:2026-12-28/Approve plan (T-029 with the recommended fixture version-label fix) |
 | Q-164 | non-blocking | 5 | With one Now slice allowed (wip_active_slices=1), how does SLICE-002 go ahead while the Kenya field run waits, and does the rest of the slice order stay as in v002? | komy | lead | before delivery v003 freeze | answered | Use the swap: SLICE-002 becomes the only Now slice, SLICE-001 (TASK-006 field run, unchanged) moves to Next order 1. Keep the order (Recommended) for everything else. | komy; user-turn:2026-12-29/Use the swap, and Keep the order (Recommended) |
 | Q-165 | non-blocking | 5 | SLICE-002 is too big for one packet (about 9 large tasks, and a hosted test copy that needs a cloud account). Split it into SLICE-002a (lister signs up and the approver decides, local copy), SLICE-002b (lister builds and publishes a listing, local copy) and SLICE-002c (the same on a hosted test copy, checked on one real phone)? | komy | lead | before delivery v004 | answered | Split into three (Recommended) | komy; user-turn:2026-12-29/Split into three (Recommended) |
-| Q-166 | blocking | 6 | PQ-166: open or name a Google Cloud account with billing in Johannesburg for the hosted test copy, give the building team time-limited access, and keep it within USD 100 a month (Q-121). | komy | lead | before SLICE-015 starts | open | — | none |
+| Q-166 | blocking | 6 | PQ-166: open or name a Google Cloud account with billing in Johannesburg for the hosted test copy, give the building team time-limited access, and keep it within USD 100 a month (Q-121). | komy | lead | before SLICE-015 starts | answered | Before part 3 (Recommended): komy will open or name the Google Cloud account before SLICE-015 starts, and the lead asks again then | komy; user-turn:2026-12-29/Cloud account: Before part 3 (Recommended) |
+| Q-167 | non-blocking | 6 | PQ-167: which real Android phone is used for the real-phone checks of SLICE-015? komy answered decide later. | komy | lead | before SLICE-015 starts | answered | Decide later: choose before SLICE-015 starts | komy; user-turn:2026-12-29/Real phone: Decide later |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |
@@ -361,7 +364,7 @@ Current-handoff: v006
 | RISK-020 | risk-owner | accepted | komy | Accept all 20 | user-turn:2026-12-24/Accept all 20 | sha256:f588a36d56ca7b93b404a075066d074abccb93ea451fb9e7cd6dfa46b0a413be |
 
 ## Coverage
-Coverage: delivery v003 sha256:5cb4aaf8ee61548677c836375bdc943a191035ce2dce6ab80afaf197b153b18a: stage=delivery nodes=222 outcomes=1 requirements=112 verified=112 sliced=112 tasks=0
+Coverage: delivery v004 sha256:b952e8655dbd82e822c53a23566174699196bff28f5d238b3917bf4c79f8ea67: stage=delivery nodes=224 outcomes=1 requirements=112 verified=112 sliced=112 tasks=0
 
 ## Invalidations
 | When | From-gate | Impact | Invalidated | Reason | Human | Receipt |
@@ -479,3 +482,4 @@ Coverage: delivery v003 sha256:5cb4aaf8ee61548677c836375bdc943a191035ce2dce6ab80
 | 2026-12-29T17:40:44Z | delivery-approval | slicing | delivery-slicer | delivery v003 approved by komy (delivery-rep) against sha256:5cb4aaf8ee61548677c836375bdc943a191035ce2dce6ab80afaf197b153b18a; draft the Now-slice handoff packet |
 | 2026-12-29T17:43:03Z | slicing | slicing | delivery-slicer | gate 5 reopened by komy: komy split SLICE-002 into SLICE-002a (sign-up and approval, local copy, Now), SLICE-002b (listing, local copy, Next 1) and SLICE-002c (hosted test copy and one real phone, Next 2), Q-165; invalidated: delivery/v003 handoff/v006 |
 | 2026-12-29T17:46:49Z | slicing | delivery-approval | human:komy (product-owner) | delivery v004 frozen, SLICE-002 split into SLICE-013 (Now), SLICE-014, SLICE-015 (Q-165) |
+| 2026-12-29T17:49:34Z | delivery-approval | slicing | delivery-slicer | delivery v004 approved by komy (delivery-rep) against sha256:b952e8655dbd82e822c53a23566174699196bff28f5d238b3917bf4c79f8ea67; draft the Now-slice handoff packet |

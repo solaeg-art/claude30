@@ -56,10 +56,10 @@ Status: **in progress** (started 2026-12-29, about 20:40 Kenya time; komy chose 
 - B6 second connection: plan shown (VER-203): second connection (mobile data, VPN off): plan shown
 - K27 order, counts, RESULT: SSSSSL; 5 shown before the message; daily-limit messages 1; different forged addresses sent 6; RESULT: PASS
 - B7 komy's page turn-away lines (counts):
-- K28 plans started today:
-- K29 alerts and log line counts:
-- K30 stand-ins:
-- K31 web start time and restarts:
+- K28 plans started today: 11 (= K26 0 + 5 in B2-B4 + 1 in B6 + 5 by the program; no visitor plan); Kenya time 21:32 (K28 to K31 pasted as one block)
+- K29 alerts and log line counts: the five kinds 0; alerts of any other kind 1; both log-line counts 0. The other alert, read by kind and time only: sms_no_delivery_report at 18:21 UTC. Lead: not a stop: raised by apps/sms/outbox.py check_health (unchanged since PR 6) when a sent text message has had no delivery report for over an hour; the test copy's pretend phones send none. Unrelated to SLICE-013 and the front door
+- K30 stand-ins: the same seven lines as K6
+- K31 web start time and restarts: /nakuru-test-web-1 since 2026-12-29T17:58:56.397781956Z (same as K21), restarts 0
 - Break C from / to:
 
 ## Part 4: log search and end (AC2, AC4, AC6)

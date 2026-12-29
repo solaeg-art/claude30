@@ -1,271 +1,236 @@
 # Execution handoff packet
 
-> Author: delivery slicer. This packet covers the Now slice only: SLICE-001,
-> the Kenya check-in trial (SPIKE-003). It runs on test data only, the app is
-> installed directly from a build file, and no real person, home or fee enters
-> any service copy.
+> Author: delivery slicer. This packet covers the Now slice only: SLICE-013,
+> where a made-up lister signs up and komy's approver decides, on the local
+> copy. It is part 1 of the three parts SLICE-002 was split into (Q-165).
+>
+> Everything runs in the design's "local" environment (04-system-design
+> "Deployment"): the server and PostgreSQL in the building session, every
+> bought part on its stand-in, and a controlled clock. Identities and
+> documents are made up. No account, cost, phone or person is needed from
+> komy.
 >
 > The packet is a contract. It fixes outcomes, constraints, interfaces and
 > accepted decisions. It never prescribes source files, classes, algorithms or
 > estimates; the execution planner owns file scope and estimates. Each task
-> has 1 to 7 acceptance criteria.
+> has 1 to 7 acceptance criteria. Tasks are numbered after TASK-006, which
+> stays parked with SLICE-001.
 >
 > Sensitive profile (MANIFEST.md "Profile"): this packet can be written,
 > frozen and reviewed. Whether it can be authorized for the building team
 > follows the project's sensitive-work setting, which the lead checks.
->
-> Why this version exists. komy dropped camera measuring (Q-146). This
-> invalidated handoff v005, whose tasks were:
-> - TASK-001 (camera measuring), merged as 68c903b;
-> - TASK-002 (check-in distances), merged as 82acb32;
-> - TASK-003 (signed build, export, report, instructions), merged as ce75b1f,
->   plus T-028 build 0.1.1, merged as a1048ee;
-> - TASK-004 (field run), not started.
->
-> This packet replaces all four. TASK-005 makes a new check-in-only build from
-> the merged work, as komy chose in Q-159 (option C). TASK-006 runs the
-> check-in parts of the one-phone check and the check-in field day. The old
-> TASK-001 to TASK-004 are closed by this packet and are not to be reopened.
-> RISK-111 is withdrawn in design v011 and is linked nowhere here.
 
 ## Packet
 Initiative: I-003
 Requirements-baseline: v017 sha256:cf8935b3bf6b96300a27f0318e071dcc9250df93bef36fcac5de1ed8d30164c1
 Design-baseline: v011 sha256:47ea5c1f26a05cd702e294f3c3645c1d436dafa7d29ed801d6124fe05b18ffbc
-Delivery-baseline: v002 sha256:cb7947481dfde3ffdc213d78504083849ed61596d34b19198b68327a65d86ce8
-Slice: SLICE-001
+Delivery-baseline: v004 sha256:b952e8655dbd82e822c53a23566174699196bff28f5d238b3917bf4c79f8ea67
+Slice: SLICE-013
 Repository: /home/user/kenya-rentals
 Target-branch: main
-Base-sha: a1048ee22c45f8b44c8e89f1406275e53667a2df
-Clean-tree-policy: Execution starts from a clean working tree in the clone at Repository, checked out on main at Base-sha. Local main, HEAD and origin refs/heads/main must all be equal (see "Repository and base"). By komy's answer Q-125 (receipt user-turn:2026-12-24/It's new, so push to its default branch, with no pull request.), work lands directly on the default branch main with no pull request. The building team's own review and test still pass before each push. For the toolkit's drift check to pass, the clone must have HEAD at Base-sha when the packet enters readiness review and when it is exported. If main has moved by then, the slicer assesses the changed paths, and no SHA is substituted silently.
-Prohibited-paths: In the planning repository (claude30): `.discovery/`, `scripts/pex/`, `.claude/`, `CLAUDE.md`, `AGENTS.md`, `HOW-TO-USE.md`, `BUILD-STEPS.md`; execution writes no planning artifact, manifest or baseline. In the Kenya repository: the released files of builds 0.1.0 and 0.1.1 and the text beside each stay unchanged (Q-142, Q-144); `README.md` may be changed but not deleted.
+Base-sha: 0365907da9036805ca1fa4417b7d715d52ae65fe
+Clean-tree-policy: Execution starts from a clean working tree in the clone at Repository, checked out on main at Base-sha. Local main, HEAD and origin refs/heads/main must all be equal (see "Repository and base"). By komy's answer Q-125 (receipt user-turn:2026-12-24/It's new, so push to its default branch, with no pull request.), work lands directly on main with no pull request, after the building team's own review and test. If main has moved when the packet enters readiness review or is exported, the slicer assesses the changed paths, and no SHA is substituted silently.
+Prohibited-paths: In the planning repository (claude30): `.discovery/`, `scripts/pex/`, `.claude/`, `CLAUDE.md`, `AGENTS.md`, `HOW-TO-USE.md`, `BUILD-STEPS.md`; execution writes no planning artifact, manifest or baseline. In the Kenya repository, everything that makes up the check-in trial at Base-sha stays byte-for-byte unchanged: `app/`, `build.gradle.kts`, `settings.gradle.kts`, `gradle.properties`, `gradle/`, `gradlew`, `gradlew.bat`, `release/`, `report/`, `docs/field-instructions.md` and `docs/note-for-komy.md` (delivery v004 decoupling; TASK-006 still uses build 0.2.0 exactly as reviewed). `README.md` and `.gitignore` may be extended but not have trial content removed. The product code is added beside the trial, not inside it.
 Agent-toolkit-version: v1.0.2
 Agent-toolkit-commit: 2db06e7f2ed25721f86de3aa95561f166d9c67c8
-Build-test-constraints: (1) Android only (CON-008). (2) The test app is built in the agent team's cloud Linux sessions. The Android SDK and build tools come from dl.google.com, which the session allows. (3) The session has no hardware virtualisation, so no Android emulator runs there. By komy's answer Q-133 (receipt user-turn:2026-12-25/Yes, do both), every automated criterion is computer-run, with no device and no emulator: unit and screen tests fed with made-up input at the module boundary (location fixes with accuracy and mock-location flag, the reference passed between phones, a controlled clock, the app's own storage). (4) Behaviour that only a real phone shows is verified only in the field, in TASK-006's one-phone check: installing the build file, permission prompts, the mock flag from a location-faking app, reference passing between two phones with networks off, the 24-hour deletion with the app stopped or the phone restarted, and the report opening on komy's tablet. A criterion that could only be met with an emulator, a hosted device farm or a phone in the building session is stop S8, not a reason to weaken the method. (5) The new build contains no camera measuring, no AR support check, no ARCore component or notice, and asks for no camera permission (Q-159, DEC-014, DEC-015). (6) The built app's data is excluded from Android cloud backup and device-to-device transfer (Q-129, Q-130). (7) File routes, by komy's answer Q-134 (receipt user-turn:2026-12-25/Approve and keep): each build is put in the private kenya-rentals repository. komy downloads it with her own GitHub sign-in and sends the file to the person in Kenya by WhatsApp or email. The person sends the numbers-only export files and the plain-text run records back to komy the same way, and komy passes them to a building session. The building session sends each report file to komy in the Claude app (Q-137). No new account is made, and nothing goes through the trial phones' Google account. (8) The build is never distributed through Google Play: no store listing and no closed test (Q-120 applies from SLICE-006). (9) A Google account is allowed on the trial phones only to install the location-faking test app from the Play store, and it holds no project data (Q-130, narrowed: no AR services are needed now). (10) No real names, phone numbers, email addresses, addresses, photos, screenshots or videos may appear anywhere: code, tests, fixtures, evidence or results. No coordinates are kept beyond the deletion rules of Q-129 (MANIFEST.md data handling policy, 03-options D12, Q-115, Q-129, Q-134). The Kenya person's name and any contact detail, including the WhatsApp number or email address the files travel with, never appear in evidence or model context and are written [REDACTED:personal-data]. (11) Any running cost stays within komy's building-phase limit of USD 100 a month (Q-121); this slice is expected to need no paid service.
+Build-test-constraints: (1) Local environment only (04-system-design "Deployment"): the server program and PostgreSQL run in the agent team's cloud Linux session; every bought part is reached through its adapter and runs on its stand-in (the text-message stand-in records messages; file and vault stores are local object stores); time comes from a controlled clock in tests. No cloud account, hosted service, provider sandbox or paid dependency is used. (2) The session has no hardware virtualisation, so no Android emulator runs. By komy's answer Q-133 (receipt user-turn:2026-12-25/Yes, do both), every automated criterion is computer-run with no device and no emulator: unit, interface and screen tests, fed with made-up input. Real-phone checks belong to SLICE-015. A criterion that could only be met with an emulator, device farm or phone is stop S5. (3) The phone app is React Native with Expo, in TypeScript, Android only (ADR-004, CON-008, DEC-014), and the server is one TypeScript modular monolith on PostgreSQL (ADR-001). Packages and the Android SDK come from their public registries and dl.google.com, which the session allows. (4) Made-up data only (Q-115, DEC-016, RISK-123): made-up names and phone numbers in a range that cannot reach a real phone, and generated ID, licence, ownership-proof and letter images that show no real person, document, face or address. No real document, photo or personal detail appears in code, tests, fixtures, logs or evidence (MANIFEST.md data handling policy). (5) Secrets for the local copy (the marker secret, the vault key, the session signing key) are made in the session, kept out of the repository and never printed in logs or evidence. (6) Any running cost stays within komy's building-phase limit of USD 100 a month (Q-121); this slice is expected to cost nothing.
 Handoff-consumption: git-reference
 
 ## Repository and base
-Read on 2026-12-28 with read-only commands.
+Read on 2026-12-29 with read-only commands.
 
 | Ref | Commit | Relation to Base-sha |
 | --- | --- | --- |
-| Clone HEAD (`git rev-parse HEAD`; `git status --branch`: main tracking origin/main, working tree clean) | a1048ee22c45f8b44c8e89f1406275e53667a2df | Equal |
-| Remote main (`git ls-remote origin`, refs/heads/main) | a1048ee22c45f8b44c8e89f1406275e53667a2df | Equal: no drift on the target branch |
-| Remote HEAD (same call) | a1048ee22c45f8b44c8e89f1406275e53667a2df | Equal |
-| Remote refs (same call) | HEAD and refs/heads/main only | No other branch on the remote |
-| History (`git log` in the clone) | a1048ee T-028 build 0.1.1; ce75b1f TASK-003; 82acb32 TASK-002; 68c903b TASK-001; 3daa11d initial commit | The clone is shallow (`git rev-parse --is-shallow-repository` is true), so this is what the clone holds. Base-sha rests on the refs above |
+| Clone HEAD (`git rev-parse HEAD`; `git status --branch`: main tracking origin/main, working tree clean) | 0365907da9036805ca1fa4417b7d715d52ae65fe | Equal |
+| Remote main (`git ls-remote origin`, refs/heads/main) | 0365907da9036805ca1fa4417b7d715d52ae65fe | Equal: no drift on the target branch |
+| Remote HEAD (same call) | 0365907da9036805ca1fa4417b7d715d52ae65fe | Equal |
+| Remote refs (same call) | HEAD and refs/heads/main only | No other branch |
+| History (`git log` in the clone) | 0365907 T-029 build 0.2.0; a1048ee T-028; ce75b1f TASK-003; 82acb32 TASK-002; 68c903b TASK-001; 3daa11d initial commit | The clone is shallow, so Base-sha rests on the refs above |
 
-What exists at Base-sha, as observed from Git and named only so the outcomes
-below can be checked. File scope stays the execution planner's.
-- One native Android trial app, version 0.1.1 (versionCode 2). Its manifest
-  asks for camera, fine-location and approximate-location permissions,
-  declares ARCore as optional, and includes a measuring screen next to the
-  check-in screens.
-- Unit and screen tests for measuring, check-in, export, storage and upgrade.
-- A package-inspection check.
-- The two signed builds 0.1.0 and 0.1.1, each with its version and SHA-256
-  beside it.
-- The report program with its fixtures (measuring M-*, check-in C-*,
-  selection R-*).
-- The field instructions and the note for komy.
-
-Build 0.1.1 has been sent to Kenya. Whether any phone holds records from it
-is not known here. TASK-006 AC1 deals with that.
+At Base-sha the repository holds only the native Android check-in trial and
+its report. Its top-level entries are `.gitignore`, `README.md`, `app`,
+`build.gradle.kts`, `docs`, `gradle.properties`, `gradle`, `gradlew`,
+`gradlew.bat`, `release`, `report` and `settings.gradle.kts`. There is no
+product app, server or staff website yet. They are listed here only so the
+prohibited paths can be checked; file scope stays the execution planner's.
 
 ## Blocking questions
 none
 
 ## Accepted non-blocking uncertainties
-- Q-160 (answered; receipt user-turn:2026-12-28/Q-160: Let Kenya choose): the person in Kenya picks the lister phone. It must be the same phone for every home. The week of the field run is not given. Building (TASK-005) does not wait for it; TASK-006's field steps do.
-- Q-123 (answered): SPIKE-002 (web-page camera trial) stays out of the Now slice. Design v011 Rollout step 3 says it can share the field day, but it is not a condition of anything.
-- Q-117 (open): keeping period for refused or withdrawn applicants. It does not apply here: no applicant, account or ID exists in this slice.
-- Q-148 and Q-151 (open, for the lead): neither bears on this slice. RISK-017 is not linked, and the measuring condition is settled by DEC-015.
-- Q-120 and Q-086 (answered): a personal Google Play account later, for SLICE-006. Not used here.
-- Q-121 (answered): building-phase cost limit of USD 100 a month.
-- Q-122 (answered): written questions to the payment providers (RQ-006) gate SLICE-007, not this slice.
+- Reading R-B (for komy as product-owner to confirm at handoff approval; no new business rule): a "working day" for NFR-008 and VER-051 is Monday to Friday in Kenya time (East Africa Time). Public holidays come from a list held in the country settings (ADR-007). That list is empty on the local copy and is named by komy before real registrations (SLICE-007). It is raised as PQ-168.
+- Accepted ID kinds for Kenya (FR-001 "Applies-to": set later): the kinds of ID document a lister may upload are a country setting (ADR-007). The local copy uses one made-up kind. komy names the real list before real registrations (PQ-169, needed by SLICE-007, not this slice).
+- Consent and notice wording (DEC-008): the screen shown before an ID upload carries draft text in both languages, marked as draft. The Kenyan lawyer confirms it before any real data (VER-107, SLICE-006 and SLICE-007).
+- Q-094 (support team, approver, backup): not needed here. Made-up staff accounts stand in for the approver and the one named backup. The real names come before SLICE-007.
+- Q-166 (answered: "Before part 3"): the Google Cloud account is needed only before SLICE-015. Q-167 (answered: "Decide later"): the real phone is chosen before SLICE-015.
+- Q-117 (open): keeping period for refused or withdrawn applicants. It does not bind here: no real data exists, and no deletion schedule is built in this slice (SLICE-006).
+- "Delegated to implementation" (04-system-design): the framework, test tools, database access library, migration tool, screen design, language files and right-to-left method are left to the execution planner within the constraints that section states. The design was approved by komy as architect with that section in it.
 
-### Owner answers that still hold for this slice
-- Q-115: no real home is listed in any service; trial records are numbers only; trials use real empty homes.
-- Q-125: push to main with no pull request, after the building team's review and test.
-- Q-127: one trial phone, the lister phone, records each home's reference point, and the other phones check in against it. Q-160 adds that the person in Kenya chooses which phone.
-- Q-128: readings flagged fake are left out and shown apart. Poor-accuracy readings are kept. Away readings under 500 m are left out and redone. Each phone passes on its own. Unrounded values are compared. "At least 95%" is the share. The measuring parts of Q-128 (5.0% within, 19 of 20) no longer apply.
-- Q-129: each reading's position is deleted once its distance is worked out. A home's reference point is deleted at "finish home", or automatically 24 hours after its last reading. Exports leave out unfinished homes.
-- Q-130, narrowed: the Google account on the trial phones is used only to install the location-faking test app from the Play store and holds no project data. Its AR services part no longer applies.
-- Q-131: the lost-phone exposure is covered by RISK-013, with stop S7.
-- Q-133: computer-run tests with made-up input, and real-phone checks in the one-phone check.
-- Q-134: file routes; the plain-text run record is the evidence for screen checks, with no screenshots; before a new build is installed, each phone exports and finishes every home.
-- Q-136: records of the one-phone check (K labels) never count toward the field verdict. Each record counts once, by its own id, however many exports carry it.
-- Q-137: the report reaches komy as a file in the Claude app. The run record leaves out names, places, addresses and phone numbers, and the session that receives it checks for them and removes any before use.
-- Q-139: approximate location is allowed as the required companion of fine location, used only while the app is open. The backup criterion is checked on the signed build.
-- Q-140: expiry runs when the app is next opened, so a phone never reopened keeps one home's reference past 24 hours. This is accepted under RISK-013, and the field instructions say so.
-- Q-141 (2): a new signing key per build, made in the building session and discarded. So a new build needs: export, finish every home, uninstall, reinstall. A label that was already exported is never recorded again.
-- Q-142: identical copies of a record under two phone tags count once; the `--same-phone` explanation; send each export before making the next; how komy opens the report. 0.1.0 is kept unchanged.
-- Q-143, the parts that still apply: evidence is kept in the private kenya-rentals repository (the planning repository is public), and K01 and K02 may be reused if a check is repeated, since check records never count.
-- Q-144, the part that still applies: 0.1.0 and 0.1.1 stay unchanged in the repository. The note for komy now says to send only the new check-in-only build.
-- Q-145: the person is found. Phones: Tecno Spark, Samsung Galaxy A15, Samsung Galaxy S23 Ultra, and a spare Infinix. Homes: one empty room for the one-phone check, and 12 homes for check-in.
-- Q-159 (answered; receipt user-turn:2026-12-28/Q-159: New check-in-only version (Recommended)): option C, a new check-in-only build with no measuring screens, AR check, Google AR notice or component, or camera permission. The report shows only SPIKE-003. Each phone exports, then uninstalls 0.1.1 and reinstalls.
-
-### Owner answers that no longer apply (Q-146, DEC-015)
-- Q-082, Q-124 and Q-132 (measuring pass line and boundaries).
-- Q-083 (replaced by Q-145).
-- Q-116 (answered by DEC-015).
-- Q-119 (answered by Q-145).
-- Q-126 (camera test data).
-- The AR-state part of Q-130.
-- Q-141 (1) (the ARCore disclosure) and Q-141 (3) (areas always exported).
-- The ARCore-terms check and the non-ARCore-crash stop of Q-143. Q-143's architect role for the measuring verdict also goes.
-- The ARCore notice of Q-144.
-- The 7 measuring homes of Q-145.
-
-### Which records feed the verdict (Q-136)
-- Every reading carries its own record id. It is made on the phone when the reading is made, never changes, and every export repeats it unchanged.
-- Labels follow one fixed pattern: field homes H01 to H99, and one-phone-check homes K01 to K09. No other label is accepted.
-- Only readings of finished field homes (H labels) count toward SPIKE-003. Readings of K homes never count; the report shows them apart as "one-phone check, not counted".
-- A record that appears in more than one export counts once, by its record id. If two copies of the same record id differ in any field, the report gives no verdict and names the id (stop S6).
-- Reading R-A, within Q-136 and Q-159, for komy to confirm at handoff approval (no new business rule): the field verdict uses only records made by the check-in-only build of TASK-005. Any record from 0.1.0 or 0.1.1 that reaches the report is shown apart as "earlier build, not counted", the same way K records are. Without this, records made under the old instructions could mix into the verdict.
-
-### Counting rules for SPIKE-003 (DEC-016 (b), Q-127, Q-128, Q-129)
-These are unchanged from handoff v005. Only the deciding record changes, from
-DEC-011 (1) (b) to DEC-016 (b).
-- Readings counted: finished field-home readings only, each record id once.
-- The reference point of each home is recorded by the one lister phone. Genuine readings are the inside and entrance readings of the other phones against it. Readings taken by the lister phone are never counted.
-- Readings flagged fake (mock-location flag "true") are left out of every count and shown apart.
-- Readings with a poor reported accuracy are kept, and their accuracy is shown.
-- Away readings with a distance under 500 m are left out, shown apart and redone.
-- Homes that expired before being finished are never exported, so none of their readings count.
-- For each checking-in phone, D(phone) is the smallest distance that accepts at least 95% of that phone's counted genuine readings. That is the k-th smallest, where k is 95% of the count rounded up. Distances are compared unrounded.
-- A phone passes when its unrounded D(phone) is below 500 m and below every one of its counted away readings (F-011 reading).
-- The at-the-home distance is the largest D(phone). It is shown rounded up to a whole metre; the unrounded value is the one compared.
-- SPIKE-003 passes only when every checking-in phone passes and the unrounded at-the-home distance is below 500 m and below every counted away reading of every phone. Otherwise the verdict is "no distance separates" (stop S2).
-
-Readings carried from handoff v005 (no new business rule):
-- F-012, within Q-129: "24 hours after its last reading" is counted on each phone from that phone's own last reading on that home. If that phone took no reading there, it is counted from when the reference was recorded.
-- F-013, within Q-127: the one-phone check uses two trial phones, because passing a reference needs two.
+### Owner answers that hold for this slice
+- Q-006, Q-031, Q-032: landlords, agents and caretakers list. Agents show an estate-agent licence, and private landlords proof of owning the building. A caretaker shows a signed letter from the landlord plus the landlord's proof of owning the building. Every lister must show one; there are no ID-only listers.
+- Q-007, Q-024: listers sign up with phone and ID. Only the registration approver (and the backup) may open IDs.
+- Q-028: English and Swahili in Kenya.
+- Q-040, Q-049, Q-059: when an agent or caretaker lists, the landlord has their own account with phone and ID, and the approver also checks the landlord's own ID. The listing approval itself is SLICE-014.
+- Q-045: registrations are approved or refused within 2 working days, and one named backup may approve and open IDs when the approver is away.
+- Q-051 (R-07): a landlord account used only to approve pays no subscription.
+- Q-058, Q-063: a removed person is kept only as a scrambled marker of their ID number, enough to refuse a new sign-up, not readable back as the number. The 5 years count from removal (FR-025). Removal itself is SLICE-005; here, a seeded made-up marker is used to show the refusal.
+- Q-087 (DEC-008 Option A): data hosted abroad with consent, safeguards and notice, so the consent screen comes before the ID upload (Runtime flow 1).
+- Q-111: support limits count every day. This does not apply to registrations, whose limit counts working days (NFR-008, Runtime flow 6).
+- Q-115: test copies hold made-up people only.
+- Q-121: building-phase cost limit of USD 100 a month.
+- Q-125: push to main with no pull request.
+- Q-133: computer-run tests, no emulator.
+- Q-164, Q-165: SLICE-002 was swapped to Now and split into three, of which this is part 1.
 
 ## Approvals and residual-risk acceptance
 - requirements/v017 sha256:cf8935b3bf6b96300a27f0318e071dcc9250df93bef36fcac5de1ed8d30164c1: approved by komy (product-owner) on 2026-12-28T17:44:00Z, wording "Approve requirements (Recommended)".
 - design/v011 sha256:47ea5c1f26a05cd702e294f3c3645c1d436dafa7d29ed801d6124fe05b18ffbc: approved by komy as architect (2026-12-28T18:34:33Z), risk-owner (18:34:51Z) and data-owner (18:34:52Z), wording "Approve design (Recommended)".
-- delivery/v002 sha256:cb7947481dfde3ffdc213d78504083849ed61596d34b19198b68327a65d86ce8: approved by komy (product-owner, delivery-rep) on 2026-12-28T18:44:03Z, wording "Approve plan (Recommended)". SLICE-001 is the check-in trial only; a new check-in-only build comes first (Q-159); the lister phone is chosen in Kenya (Q-160).
-- Decisions in force for this slice: DEC-016 (product-owner, decided 2026-12-28T17:55:54Z: the check-in method, SPIKE-003's pass rule, and a failure going to a new decision record) and DEC-015 (risk-owner, decided 2026-12-28T17:55:53Z: the measuring part of the condition is empty). DEC-014 (no measuring code) bounds TASK-005.
+- delivery/v004 sha256:b952e8655dbd82e822c53a23566174699196bff28f5d238b3917bf4c79f8ea67: approved by komy (product-owner, delivery-rep) on 2026-12-29T17:49:33Z and 17:49:34Z, wording "Approve plan (Recommended)". SLICE-013 is Now; SLICE-013 and SLICE-014 need no account, cost, phone or person; SLICE-015 needs the cloud account first.
+- Decisions in force for this slice: DEC-007 (bought parts behind adapters), DEC-008 (hosting abroad with consent, safeguards and notice), DEC-014 (Android-first phone app plus web, no measuring code), DEC-016 (no real person, home or fee until its conditions hold).
 
-Residual risks linked to this slice (MANIFEST.md "Risks"), all with
-acceptance owner risk-owner:
-- RISK-013 and RISK-018: "Accept all 20", 2026-12-24.
-- RISK-104: re-accepted 2026-12-28, "Accept all five (Recommended)".
-- RISK-123: 2026-12-28, "Accept both (Recommended)".
+Residual risks linked to this slice (MANIFEST.md "Risks"):
+- RISK-002, RISK-006 and RISK-007 (risk-owner): "Accept all 20", 2026-12-24.
+- RISK-103, RISK-106 and RISK-121 (risk-owner) and RISK-117 (sponsor): "Accept and approve", 2026-12-24.
+- RISK-123 (risk-owner): "Accept both (Recommended)", 2026-12-28.
 
-RISK-017 is not linked, because no size is entered here. RISK-111 is withdrawn.
-
-Remaining exposure, named against an existing risk: a trial phone holds the
-reference point of an unfinished home for up to 24 hours after that home's
-last reading. A phone that is never reopened holds it longer (Q-140). komy, as
-risk-owner, accepted this as covered by RISK-013 with stop S7 (Q-131, Q-140).
 Execution never accepts a risk.
 
 ## Change control
 Material requirement or design changes found during execution return to the owning gate through the pre-execution lead (`pex.sh reject` / `pex.sh invalidate`). Execution never absorbs them silently.
 
 ### Stop-and-return conditions
-Execution stops the affected task and reports to the pre-execution lead, with the evidence, without working around it, when any of these occurs. S1 and S4 belonged to camera measuring and are withdrawn (Q-146). Their numbers are not reused.
+Execution stops the affected task and reports to the pre-execution lead, with the evidence, without working around it, when any of these occurs:
 
-- S2 (DEC-016): no distance separates genuine check-ins from the away readings. Nothing is retuned to make it pass: no reading is removed and no counting rule is changed. The result goes to the lead for a new decision record for the product-owner.
-- S3 (D12, Q-115, Q-129, Q-134, data handling policy): any step would store or send a photo, screenshot, video, address, person's name, number or email address, or a coordinate beyond the Q-129 deletion rules, or the trial would need a sign-in with a real identity.
-- S5: something beyond what each task's Permissions-and-dependencies lists is needed: a new outside service, a server, an account, a paid dependency, or an Android permission other than fine and approximate location. These are allowed and are not S5:
-  - a Google account on the trial phones used only to install the location-faking test app, holding no project data (Q-130);
-  - the Android SDK and build tools from dl.google.com;
-  - the Q-134 file routes and the Q-137 report route.
-- S6: the design does not say something a criterion needs and no delegated choice covers it, or two copies of one record id differ (Q-136). Ask through the lead; do not guess.
-- S7: a trial phone is lost, stolen or wiped while it holds an unfinished home's reference point. The person tells the building team the same day, and the lead tells komy as risk-owner (RISK-013, Q-131).
-- S8 (Q-133): a computer-run criterion cannot be run without a device or emulator, or the Android SDK cannot be obtained in the session. Execution does not move the criterion to the field, change its fixture or drop it on its own; the lead decides.
-- S9: a field-only check of the one-phone check (TASK-006 AC1 to AC5) fails. The field day does not start. The building team fixes the build, the person exports and finishes every home before installing the fix (Q-134), and the check is repeated with the new version.
-- S10: a phone named in Q-145 cannot install or run the new build, so the field day would run with fewer phones than named. The lead asks komy before the field day. Execution does not swap phones or change the sample on its own.
+- S1: any step would store, log or send a real person's name, phone number, ID, photo or document, or a real address, or would need a real identity to sign in (data handling policy, Q-115).
+- S2: something beyond the local environment is needed: a cloud account, hosted service, provider sandbox, new outside account or paid dependency. Public package registries and dl.google.com are allowed.
+- S3: a change would touch a prohibited path of the trial, or the trial's own tests or build would change result.
+- S4: the design does not say something a criterion needs and no delegated choice covers it. Ask through the lead; do not guess.
+- S5 (Q-133): a computer-run criterion cannot be run without a device or emulator. Execution does not move the criterion, change its fixture or drop it on its own; the lead decides.
+- S6: anyone other than the approver or backup session could reach an ID or proof in any test, or the vault is readable by an identity other than the server's. This is a stop even if the criterion would otherwise pass (NFR-003, ADR-005).
 
 ### Task order
-TASK-005 needs no phone, no emulator and no person in Kenya. Its criteria are
-computer-run with made-up input (Q-133).
+TASK-007 comes first: it sets up the local environment, the server, the
+database, the phone app and sign-up. TASK-008 needs TASK-007's accounts.
+TASK-009 needs TASK-008's submitted registrations. None needs a phone,
+emulator, account or person.
 
-TASK-006 starts only when TASK-005 has passed review and test, and the
-new build is in the repository. Its steps run in this order:
-1. Each phone exports and finishes anything it holds from 0.1.1, and 0.1.1 is
-   uninstalled.
-2. The new build is installed.
-3. The one-phone check runs with two phones in the empty room. This is the
-   first time real-phone behaviour is verified.
-4. The check-in field day runs across the 12 named homes.
+The slice's result is something komy can be shown on the local copy: a
+made-up lister and a made-up landlord signing up, and the approver or backup
+deciding in the staff website. It is shown through the test reports and a
+plain-English walk-through written by the tester.
 
-The slice's result is one plain answer for komy as product-owner: SPIKE-003
-pass or fail, with the at-the-home distance when it passes.
-
-## TASK-005 - Make a check-in-only test build with its export, report, field instructions and note for komy
+## TASK-007 - A made-up lister signs up in the Android app with a confirmed phone number and a role, in English or Swahili, on the local copy
 Owning-gate: 6
-Links: SLICE-001, FR-029, CON-008, RISK-013, RISK-018, RISK-104, RISK-123, ADR-006, DEC-015, DEC-016
-Verification: VER-044, VER-059
-Problem: Build 0.1.1 was made for two trials. It still offers camera measuring, checks AR support, shows the Google ARCore notice, asks for the camera, and its report always prints a SPIKE-001 line. Camera measuring is dropped (Q-146, DEC-015), and the design describes the trial app as location-only (Rollout step 3). komy chose a new check-in-only build (Q-159), so the person in Kenya sees only what they will use, and komy gets one answer.
-Actor: the person in Kenya, who installs the build and runs the check-in trial; komy, who downloads each build, passes files on and reads the report on her Android tablet
-Outcome: A new signed test build with a version number higher than 0.1.1. It offers only the check-in trial: lister reference, readings, finish home, check homes, export. It has no measuring screen, AR support check, ARCore component or notice, and it asks for no camera permission. It is put in the private kenya-rentals repository with its version and SHA-256 beside it. The check-in behaviour merged in TASK-002 and TASK-003 still works as before, including the Q-129 deletions and the backup exclusion. The export holds numbers only. The report tells komy in plain English the SPIKE-003 verdict per phone and overall, with the at-the-home distance, and has no SPIKE-001 line. The field instructions and the note for komy cover the check-in trial only.
-Business-value: gives the person in Kenya a simpler app and instructions for the one trial DEC-016 still waits for, and gives komy the single answer that, with the provider's written reply, opens Rollout step 5 (OUTCOME-001, FR-029)
+Links: SLICE-013, FR-001, FR-027, BR-006, BR-011, CON-001, CON-008, RISK-123, ADR-001, ADR-004, ADR-007, ADR-009, DEC-014
+Verification: VER-001, VER-028, VER-042
+Problem: Nothing of the product exists yet. Every later part (documents, approval, listing, reserving) needs a lister account tied to a confirmed phone number, and FR-001 says the account cannot be used until the number is confirmed.
+Actor: a made-up landlord, agent or caretaker using the Android app on the local copy
+Outcome: The person enters a phone number, receives a one-time code (through the text-message stand-in), types it in, and only then has a usable account. They choose whether they are the landlord, an agent or a caretaker, and the account shows "documents needed". They can switch between English and Swahili on every screen of this flow at any time. The server, database, app shell and staff website start together in the local environment with one documented command, and a controlled clock can be set in tests.
+Business-value: gives every later step its identified lister (BR-006, FR-001) and sets up the local copy that SLICE-013 and SLICE-014 are built on, with no cost or account (OUTCOME-001)
 Risk-class: sensitive
-Risk-class-rationale: the change edits the package that briefly holds where real homes are. A regression in the reading-position deletion, the reference expiry or the backup exclusion would leave address-like data on a phone or in a backup, so those behaviours are re-proven on the new build
-Smallest-viable-slice: the merged check-in trial with measuring, AR and camera taken out, a new version, and the report, instructions and note narrowed to check-in
-Why-not-smaller: keeping 0.1.1 was options A and B, which komy did not choose (Q-159). Without the report and instructions narrowed, the person and komy would still meet measuring steps and an empty SPIKE-001 line
-Blast-radius: the trial app, its report and its documents in kenya-rentals. No server or service copy. The released 0.1.0 and 0.1.1 files stay as they are. A fault is caught by the computer-run tests or the one-phone check before the field day (S9)
-In-scope: removing or disabling camera measuring and everything it alone needed (the AR support check and states, the ARCore component and notice, the camera permission and the measuring screen), so none of it is reachable or declared in the built package; the app name and start screen describing the check-in trial; a new version number; keeping every check-in behaviour of the merged TASK-002 (lister reference passed by typed code with no network, inside, entrance and away readings, distance with accuracy and mock flag, reading-position deletion, finish home, 24-hour expiry checked on open, check homes screen, under-500 m redo, backup and transfer exclusion); the export of finished homes only, with no area records; the report narrowed to SPIKE-003 under this packet's counting rules and reading R-A; the signed build with version and SHA-256 beside it; rewriting the field instructions and the note for komy for check-in only
-Out-of-scope: any change to the 0.1.0 and 0.1.1 released files; Google Play distribution; any server, account or file-hosting service; viewings, holds, in-person codes and offline check-in rules (SLICE-004, ADR-002); real-phone checks, which are TASK-006 (Q-133); SPIKE-002 (Q-123)
-Fixed-decisions: Q-159 (option C: no measuring screens, AR check, Google AR notice or part, or camera permission; the report shows only SPIKE-003; reinstall on each phone); DEC-014 and DEC-015 (no camera measuring, no measuring trial); DEC-016 (check-in method and SPIKE-003 pass rule); ADR-006 (location, reported accuracy and the Android mock-location flag recorded; distance from the lister's recorded place); Q-127 and Q-160 (one lister phone, the same for every home, chosen in Kenya); Q-128 and Q-129 (counting and deletion rules, with the F-012 reading); Q-133 (computer-run tests); Q-134 and Q-137 (file and report routes); Q-136 and reading R-A (which records count); Q-139 (approximate location as the required companion); Q-140 (expiry on next open, stated in the instructions); Q-141 (2) (new signing key per build); Q-142 (report and documents fixes kept)
-Delegated-choices: whether the measuring code is deleted or left unreachable, provided the built package declares and exposes none of it (TASK-005 AC2, AC3); the version number, provided it is higher than 0.1.1 and shown on the start screen; whether the export schema keeps an empty areas list or drops it, provided the schema, the export and the report agree, and an export holds no area record; how the report treats an older file that holds area records, provided no area produces any verdict line and the file's records follow reading R-A; whether the measuring tests and fixtures are removed or kept as unused history; the app's display name and wording, in plain English; test runners and tools
-Constraints: data handling policy and 03-options D12 (distances and fixed labels only, no address); Q-129; Q-130; Q-115; CON-008; RISK-104 (mock flag recorded); RISK-013 (S7, Q-131, Q-140); RISK-123 (no service copy receives anything); Q-134 (the WhatsApp number or email address a file travels with never enters the repository, evidence or model context); Q-121 (no paid service)
-Permissions-and-dependencies: Android permissions: fine location and approximate location while the app is open (Q-139), and nothing else, so the camera permission is removed. No background location. The private kenya-rentals repository holds the builds. The Android SDK and build tools come from dl.google.com in the building session. No other permission, service, account or paid dependency. The ARCore dependency is removed
-Migration: a new signing key, so the new build cannot install over 0.1.1 (Q-141 (2)). The field instructions state the order: export and send, finish every home, export again and send, then uninstall 0.1.1 and install the new build. No record from 0.1.1 is carried over
-Rollout: komy downloads the new build and sends it to the person in Kenya only. The note for komy says to send only this build, not 0.1.0 or 0.1.1. A fix after S9 gets a new version number, and records carry it
-Rollback: uninstall from the phones and remove the new build from the repository. 0.1.0 and 0.1.1 stay as they were
-Observability: every reading carries the phone models, reported accuracy, mock flag, app version and timestamp. The report names the app version and the SHA-256 of each export file it was made from
-Documentation: plain-English field instructions for the person in Kenya, covering (1) installing from the file komy sends; (2) removing 0.1.1 first in the stated order; (3) the Google account rule (Q-130, location-faking app only); (4) the run record: fixed labels, times and screen text only, never a name, place, address, phone number or email address, and no screenshots (Q-134, Q-137); (5) choosing one lister phone and using it for every home (Q-160); (6) passing the reference by typed code, taking inside, entrance and away readings, walking to at least 500 m and redoing a short away reading; (7) finishing each home on every phone within 24 hours, what "expired: left out" means, and that an unopened phone keeps a reference until it is next opened (Q-140); (8) the one-phone check with two phones on K01 and K02, whose records never count (Q-136); (9) the check-in field day on the 12 homes; (10) exporting and sending each file before making the next (Q-142); (11) what to do if a phone is lost (S7); (12) never recording again a label already exported (Q-141 (2)). Also a one-paragraph note for komy on downloading the new build only, passing files on, receiving the report in the Claude app, and reading its SPIKE-003 answer
+Risk-class-rationale: it creates the account, session and phone-number handling that guard every later ID and payout step (RISK-103), even though the data is made up
+Smallest-viable-slice: phone code sign-up, role choice and the language switch, end to end from the app through the server to the database, plus the local environment that runs them
+Why-not-smaller: without a confirmed phone the account may not be used (FR-001 (4)); without the role, the documents asked next cannot be chosen; without the local environment nothing can be tested
+Blast-radius: the new product code only; the trial app and its builds are untouched (S3); no real person or service is reached
+In-scope: the local environment (server, PostgreSQL, stand-ins, controlled clock) and its start command; the phone app's sign-up screens; the one-time code sent through the text-message adapter's stand-in, with a limited number of tries and an expiry; the device-bound session after confirmation (04-system-design "Trust boundaries"); the role choice; account states "phone not confirmed" and "documents needed"; English and Swahili text for every screen and message of this flow and a language switch; the country settings unit holding Kenya's values (ADR-007); one versioned app interface serving the app (04-system-design "Containers and boundaries"); a short README section on starting the local copy
+Out-of-scope: document upload and the vault (TASK-008); the staff website's decisions (TASK-009); listing, subscription and publishing (SLICE-014); a hosted copy, a real text-message provider or a real phone (SLICE-015); Qatar (CON-001, SLICE-012)
+Fixed-decisions: ADR-001 (one TypeScript modular monolith on PostgreSQL); ADR-004 and DEC-014 (React Native with Expo, Android only at launch, no measuring code); ADR-007 (country-specific values in one country settings unit); ADR-009 and DEC-007 (text messages behind one adapter, Africa's Talking later, a stand-in now); Q-028 (English and Swahili); Q-133 (computer-run tests)
+Delegated-choices: framework, test tools, database access library and migration tool (04-system-design "Delegated to implementation"); code length, expiry and number of tries, within ordinary practice for one-time codes; session method, provided it is tied to the install and the code is asked again for sensitive actions later; the interface version marker; where the product code sits beside the trial; screen design and language-file method; the Swahili wording, provided every string has a Swahili text and the missing-text check passes
+Constraints: data handling policy and Q-115 (made-up names and numbers only); RISK-123 (no real person enters any copy); CON-008; CON-001 (Kenya only in this repository); Q-121; the prohibited paths (S3)
+Permissions-and-dependencies: no outside account or service. Public package registries and the Android SDK from dl.google.com in the building session. The phone app asks for no Android permission in this task
+Migration: none. A new database starts empty, with its schema made by the chosen migration tool
+Rollout: local copy only; no store, no hosted copy
+Rollback: revert the task's commits; the trial is untouched
+Observability: the server logs each sign-up step with a request id and no phone number in clear (a masked form at most); the text-message stand-in records what it was asked to send, readable by tests
+Documentation: README section: what the local copy is, how to start it, how to run the tests, that it holds made-up data only, and that the trial app is separate and unchanged
 Open-questions: none
 
 ### Acceptance criteria
 | AC | Criterion | Verification | Environment | Fixtures | Tolerance | Method | Evidence owner |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| AC1 | The release build made in the Linux session is a signed Android package whose signature verifies with the SDK's own tool. Its version name is higher than 0.1.1 and its version code higher than 2. The start screen shows that version in a screen test. The text placed beside it in kenya-rentals gives that version and a SHA-256 equal to the file's. The 0.1.0 and 0.1.1 files and their text are byte-for-byte unchanged from Base-sha | VER-059 | building session with the Android SDK; computer-run screen test, no device or emulator | the new signed build; the 0.1.0 and 0.1.1 files at Base-sha | signature valid; version and code higher; SHA-256 equal; zero changed bytes in the old builds | automated build check, screen test and git comparison | tester (building team) |
-| AC2 | Inspecting the built package's merged manifest and contents shows: requested permissions exactly fine location and approximate location; no camera permission; no ARCore library, no `com.google.ar.core` metadata and no AR feature declaration; no measuring screen declared; all app data excluded from Android cloud backup and from device-to-device transfer, for every Android version the build supports | VER-044 | computer-run inspection of the built package with the Android SDK's tools, no device or emulator | the AC1 build | exactly two permissions; zero camera, ARCore or measuring entries; zero app data included in backup or transfer | automated package inspection | tester (building team) |
-| AC3 | Screen tests of every screen reachable from the start screen show no "Start area", no measuring step, no AR support line and no ARCore or Google AR notice. The start screen names the check-in trial, shows the app version, and offers check-in distances, check homes and export results | VER-044 | computer-run screen tests, no device or emulator | the app as built for AC1 | zero measuring, AR or camera items on any reachable screen; listed entries present | automated screen test and inspection | tester (building team) |
-| AC4 | The check-in behaviour of merged TASK-002 holds on the new build, against the same made-up inputs as handoff v005 TASK-002 AC1 to AC6. (a) A reference passed in transfer form with network access blocked; readings at 12 m, 4 m and 520 m stored with record id, label, unrounded distance, accuracy, mock flag ("true" and "false" each stored as given), both phone models and a timestamp. (b) Each reading's position gone once its distance is stored, also after a stop between fix and save. (c) After "finish home", no coordinate on either side and the check screen shows "reference held: no" and "finished". (d) With a controlled clock: the lister side holds the reference at T+23 h 59 min but not at T+24 h 1 min; the checking-in side, last reading at T+3 h, holds it at T+26 h 59 min but not at T+27 h 1 min; the reference is gone before any screen shows on first open; the home shows "expired: left out" and "finish home" is refused. (e) An away reading at 480 m is marked "under 500 m: walk further and take it again" and left out, and one at 510 m is counted | VER-044 | computer-run unit and screen tests with a controlled clock and network access blocked, no device or emulator | made-up coordinates far from any Kenyan home, used only inside the tests; made-up phone models | distances within 1 m; exact flags, texts, presence and absence at the stated times; zero network requests; zero coordinates after finish | automated test and storage inspection | tester (building team) |
-| AC5 | "Export results" over storage holding one finished, one unfinished and one expired home produces one file handed to the share action. The file passes the fixed schema, holds every reading of the finished home exactly once, holds nothing of the other two homes, and holds no area record, coordinate, free text, photo or video. The screen tells the person which homes were left out and why | VER-044 | computer-run unit and screen tests, no device or emulator | readings from AC4, three homes as stated | every included record exactly once; zero records of the other two homes; zero area records; zero schema errors; zero coordinates | automated export and schema check | tester (building team) |
-| AC6 | The report applies "Counting rules for SPIKE-003" and "Which records feed the verdict", and gives the handoff v005 results on the check-in fixtures: C-PASS gives each phone PASS, D as each phone's 19th smallest, the at-the-home distance rounded up, and "SPIKE-003: PASS"; C-FAIL gives "SPIKE-003: FAIL: no distance separates"; C-EDGE-500 gives FAIL (D 505.0 m); C-EDGE-ROUND gives PASS (499.6 m); C-RULES leaves out fake-flagged, under-500 m and lister readings and keeps the 80 m-accuracy reading. A selection fixture with readings repeated across two exports counts each record id once, shows K readings apart as "one-phone check, not counted" and states how many readings were seen more than once. A conflict fixture gives no verdict and names the id (S6). A fixture with readings from version 0.1.1 shows them apart as "earlier build, not counted" (reading R-A). No output contains "SPIKE-001" or any measuring line | VER-044 | computer-run test of the report on fixture files, no device or emulator | made-up export files C-PASS, C-FAIL, C-EDGE-500, C-EDGE-ROUND, C-RULES, plus check-in selection, conflict and earlier-build fixtures | D exact to the metre as shown; comparisons unrounded; exact verdicts, exclusions and counts; zero SPIKE-001 or measuring text | automated test | tester (building team) |
-| AC7 | The report is one self-contained file with no outside link, script or font fetched. It is in plain English and shows the app version, the SHA-256 of each export used, the SPIKE-003 verdict per phone and overall, the at-the-home distance, the counts behind them, readings and homes left out with the reason for each, K and earlier-build records shown apart, and the count of records seen more than once. The field instructions and the note for komy cover every item listed in Documentation, and contain no measuring, AR, ARCore, tape or camera step | VER-044 | computer-run check of the report file; inspection of the two documents | the AC6 fixtures; the field instructions and note at the task's last commit | all listed items present; zero outside references; zero measuring, AR or camera steps in the documents | automated content check and inspection | tester (building team) |
+| AC1 | From a clean clone at the task's last commit, the documented start command brings up the server, database and stand-ins in the building session. A health request answers OK. The test suite runs with a controlled clock and passes | VER-001 | building session, local environment | none beyond the repository | health OK; zero failing tests | automated run of the start command and the suite | tester (building team) |
+| AC2 | A made-up person signs up with a made-up number. The stand-in records exactly one code message to that number. Typing the right code confirms the number and the account shows "documents needed". Before confirmation, every account action other than confirming is refused. A wrong code is refused, the tries run out after the chosen limit, and an expired code is refused | VER-001 | computer-run interface and screen tests, no device or emulator | made-up number; controlled clock past the code expiry | exact states and refusals; one message per code | automated test | tester (building team) |
+| AC3 | During sign-up the person chooses landlord, agent or caretaker, and the account stores that role. The sign-up cannot finish without a role (FR-001 (2)). An account whose phone is not confirmed has no role screen | VER-001 | computer-run interface and screen tests, no device or emulator | three made-up people, one per role | exact role stored; refusal without a role | automated test | tester (building team) |
+| AC4 | Every screen and message of this task's flow shows in English and in Swahili. Switching language on any screen changes it at once. An automated check finds no string without a Swahili text and none without an English text | VER-042 | computer-run screen test and string check, no device or emulator | the app's language files | zero missing strings in either language | automated check and screen test | tester (building team) |
+| AC5 | Inspection of the repository at the task's last commit: the files of every prohibited trial path are byte-for-byte equal to Base-sha. The trial's own tests and build give the same result as at Base-sha. The repository holds no Qatar code and no sales, rent-collection or property-management feature | VER-028 | building session; git comparison against Base-sha | Base-sha 0365907 | zero changed bytes in trial paths; same trial test result | automated git comparison, trial test run and inspection | delivery-rep |
+| AC6 | Searching the repository, the server logs of the AC2 and AC3 runs, and the stand-in records finds no phone number in clear outside the stand-in's own test records, and no secret (code secret, session key) in the repository | VER-001 | building session | the AC2 and AC3 runs | zero numbers in clear in logs; zero secrets in the repository | automated search and inspection | tester (building team) |
 
-## TASK-006 - Run the one-phone check-in check and the check-in field day in Kenya, and report SPIKE-003 to komy
+## TASK-008 - The lister submits an ID and the proof for their role into the vault, after the consent screen, and a removed person's ID is refused
 Owning-gate: 6
-Links: SLICE-001, FR-029, CON-008, RISK-013, RISK-018, RISK-104, RISK-123, ADR-006, DEC-016
-Verification: VER-044, VER-059, VER-104
-Problem: The building team cannot hold a phone, and its session cannot run an emulator, so real-phone behaviour is first seen in Kenya (Q-133). Only a field run in real empty Kenyan homes gives the SPIKE-003 answer that DEC-016 waits for. Delivery v002 asks for a one-phone check before the field day, so the field day is not wasted.
-Actor: the person in Kenya, guided by the field instructions, who chooses the lister phone (Q-160) and writes the plain-text run record; komy, who sends the build, passes files on (Q-134), opens the report on her tablet and receives the answer as product-owner; the building team's tester, who checks each run record for names, places, addresses and phone numbers and removes any before use (Q-137), and who makes the report and sends it to komy in the Claude app
-Outcome: Every trial phone has 0.1.1 removed and the new build installed. A one-phone check with two phones passes, in which every real-phone behaviour the computer could not test is seen working and written in the run record. Then the check-in field day runs on the 12 named homes. Its SPIKE-003 verdict, and the at-the-home distance if it passes, are recorded as evidence and reported to komy as product-owner
-Business-value: meets, or shows unmet, the SPIKE-003 part of the DEC-016 condition before anything real (OUTCOME-001, RISK-123); the distance is the one SLICE-004 configures in place of the test distance
+Links: SLICE-013, FR-001, FR-028, BR-006, BR-014, NFR-003, CON-002, CON-006, RISK-002, RISK-006, RISK-007, RISK-106, RISK-121, RISK-123, ADR-005, DEC-008
+Verification: VER-001, VER-025
+Problem: The registration approver can only decide on a lister whose ID and role proof are on file. Those documents are the most sensitive data in the service (NFR-003, RISK-106), and DEC-008 needs consent and notice before they are kept abroad. FR-001 says a registration cannot be submitted with an ID alone. FR-025 says a removed person's ID number must be refused at sign-up.
+Actor: the made-up lister from TASK-007; for an agent's or caretaker's registration, the made-up landlord whose home it is
+Outcome: After the consent and notice screen, the lister uploads an ID and the proof their role needs: an agent's estate-agent licence; a private landlord's proof of owning the building; a caretaker's signed letter from the landlord plus the landlord's proof of owning the building. Submission is refused while any of these is missing, and with an ID alone. An agent or caretaker names the landlord, who opens their own account with a confirmed phone and their own ID. Every document goes straight to the vault, never to the ordinary file store or database, and the account shows "awaiting approval". An ID number matching a removed person's scrambled marker is refused before any document is uploaded.
+Business-value: puts every lister's identity and right to list on file for the approver (BR-006, FR-001, FR-028), with consent first (DEC-008) and the vault rule in place from the start (NFR-003)
 Risk-class: sensitive
-Risk-class-rationale: real phones in real homes and a real person in Kenya; the evidence must stay numbers only and the person unnamed
-Smallest-viable-slice: two phones, one home's readings and one home left unfinished for more than 24 hours, for the check; then one check-in day on at least 10 finished homes, with every other named phone checking in against the one lister phone
-Why-not-smaller: passing a reference needs two phones (Q-127, F-013); the 24-hour deletion can only be seen by waiting; the pass rule is only meaningful on the approved sample of at least 10 homes (03-options SPIKE-003)
-Blast-radius: the trial phones and the evidence; no service copy or other actor; a lost phone is handled by S7 (RISK-013, Q-131)
-In-scope: (1) removing 0.1.1 from every trial phone in the stated order, and installing the new build from the file komy sent; (2) the one-phone check with two phones in the empty room, on homes K01 and K02, whose records never count (Q-136), each item marked "verified only in the field" (Q-133): install, location-only permission prompt, reference passing with networks off, inside and entrance readings, the real mock flag, finish home, the 24-hour deletion on both phones, export, and the report opening on komy's tablet; (3) the check-in field day with one lister phone, chosen by the person and the same for every home (Q-160); (4) the person's plain-text run record, which is the evidence for what the screens showed (Q-134); (5) the receiving session's check of each run record (Q-137); (6) collecting the export files through komy, the report, recording the evidence, and reporting to komy through the lead
-Out-of-scope: any measuring (Q-146); the tour start, upload resume and offline check-in field runs of VER-109 (SLICE-003, SLICE-004); SPIKE-002 (Q-123); deciding on a fail (S2); screenshots or photos of any screen (Q-134)
-Fixed-decisions: DEC-016 (pass rule; a failure goes to a new decision record); Q-127 and Q-160 (one lister phone, the same for every home, chosen in Kenya); Q-128, Q-129, Q-136 and reading R-A (counting and deletion); Q-130 (Google account use, narrowed); Q-133 (real-phone checks here); Q-134 (file routes, run record as evidence, export and finish every home before a new build); Q-137 (report route; run record content and its check); Q-145 (the person, phones and homes)
-Delegated-choices: which phone is the lister phone, provided it is the same one for every home (Q-160); which two phones run the one-phone check; the order of homes on the field day; the layout of the run record, provided it is plain text with only fixed labels, the time and the exact screen text for each step
-Constraints: data handling policy and D12 (evidence holds only export files, reports and run records; no address, photo, screenshot, coordinate or name; the person in Kenya and any number or email address the files travel with are written [REDACTED:personal-data]); Q-115; Q-129; Q-130; Q-134; RISK-013 and S7 (Q-131, Q-140); RISK-123; S10 (no phone swap or sample change without komy)
-Permissions-and-dependencies: a Google account on one trial phone, used only to install the location-faking test app from the Play store, holding no project data, with the app removed after the check (Q-130); builds reach the person from komy, and export files and run records reach komy from the person, by WhatsApp or email on accounts they already have, never through the trial phones' Google account; komy passes them to a building session (Q-134); the building session sends each report file to komy in the Claude app (Q-137); the trial phones allow installing apps from outside the store for the app the file is opened from; no other
-Migration: before the new build is installed on each phone, anything held by 0.1.1 is exported and sent, every home is finished, it is exported again and sent, and 0.1.1 is uninstalled (Q-134, Q-141 (2))
-Rollout: first remove 0.1.1 and install the new build on each phone; then the one-phone check (at least 25 hours on each phone, for the deletion check); then the field day, only after every item of the check passes (S9)
-Rollback: uninstall the test app and the location-faking app from the trial phones after the field day
-Observability: the report's app version and file checksums; the check screen's per-home states, as written in the run record
-Documentation: the evidence record of each run, in plain English, for the lead to file in the private kenya-rentals repository (Q-143), built from the person's run record and the export files, with each one-phone check item marked passed or failed and "verified only in the field"
-Open-questions: Reading R-A (the field verdict counts only records from the check-in-only build) is put to komy at handoff approval. It is non-blocking, because the instructions already have the person record field homes only with the new build
+Risk-class-rationale: it builds the ID store and its access rule. A slip would expose ID documents, even though the documents here are made up
+Smallest-viable-slice: the consent screen, the per-role document set, the landlord account for go-between registrations, the vault with server-only access, and the marker check
+Why-not-smaller: without the per-role set, an ID-only registration could be submitted; without the landlord's own account, FR-028 and FR-024 (5) have nothing to check; without the marker, a removed person could sign up again (FR-025)
+Blast-radius: the new product code and the local vault; no real document or person; the trial is untouched
+In-scope: the consent and notice screen before any upload, in both languages, with draft wording marked as draft; the per-role document set and its submission check; document upload into the vault, a separate store with its own key, readable and decryptable only by the server's own identity (ADR-005; 04-system-design "Vault permissions", as far as a local copy can show it); a refusal of any ID or proof request from the app, the public pages or any role, so documents are released only through TASK-009's approver and backup viewer; the agent or caretaker naming the landlord, and the landlord's account with confirmed phone, ID upload and no subscription (Q-051, R-07); the ID number taken in a form the marker can be made from; the removed-person marker made with a secret held outside the database, compared at sign-up, never readable back as the number (Q-058); account state "awaiting approval"; English and Swahili for every new screen and message
+Out-of-scope: the approver's decision and the ID viewer (TASK-009); removing a person and making real markers (SLICE-005); deletion schedules (SLICE-006); listing approval by the landlord (SLICE-014); the cloud vault set-up, deny rules and audit logs (SLICE-015, VER-112); the lawyer's wording (SLICE-006, SLICE-007)
+Fixed-decisions: ADR-005 (a separate sensitive store with its own keys, view-only release to two named people, a keyed marker for removed people); DEC-008 Option A (consent and notice before keeping ID and property data abroad); Q-031 and Q-032 (documents per role, no ID-only listers); Q-040, Q-049 and Q-059 (the landlord's own account and ID); Q-058 (marker only, not readable back); Q-051 (landlord account pays no subscription)
+Delegated-choices: how the vault is realised on the local copy, provided it is a store apart from the ordinary file store and database, with its own key, and only the server's identity can read it; the marker method, provided it uses a secret kept outside the database and the number cannot be recovered from the marker without that secret; the accepted ID kind on the local copy (one made-up kind, as a country setting, PQ-169); upload limits for file size and type; how the landlord is invited (for example a code sent by the text-message stand-in); screen design; the Swahili wording
+Constraints: data handling policy (generated document images only, showing no real person, document, face or address); NFR-003 (no role other than the approver and backup reaches a document); RISK-106 and RISK-121 (the vault and marker secret are the most sensitive parts); RISK-123; CON-002 and CON-006 (the consent screen's wording is draft until the lawyer confirms it); the prohibited paths (S3)
+Permissions-and-dependencies: the phone app may ask Android for permission to pick a file or take a photo of a document, only at the moment of upload; no other permission. No outside account or service
+Migration: additive database change only
+Rollout: local copy only
+Rollback: revert the task's commits, which removes the local vault store with its made-up documents
+Observability: each document action is logged with a request id, the account and the kind of document, never the document or the ID number; a refused marker match is logged as "refused: removed person" with no number
+Documentation: README note on what the vault is on the local copy, that it holds generated images only, and where the local secrets live (outside the repository)
+Open-questions: none
 
 ### Acceptance criteria
 | AC | Criterion | Verification | Environment | Fixtures | Tolerance | Method | Evidence owner |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| AC1 | Verified only in the field. On each phone named in Q-145 that takes part: the run record states that anything held by 0.1.1 was exported and sent, every home finished, 0.1.1 uninstalled, and the new build installed from the file komy sent. The run record gives the phone letter, model and the version the start screen shows, equal to the version beside the build in kenya-rentals. It states that the only permission asked was location, that no camera permission was asked, and that no measuring or AR screen appears. A phone that cannot install or run the build is reported (S10) | VER-059 | real Android trial phones in Kenya | the TASK-005 build, sent by komy (Q-134) | every taking-part phone's items written as stated; version equal; zero camera prompts | manual field procedure; run record inspection | tester (building team) |
-| AC2 | Verified only in the field, one-phone check part 1, on two phones. Phone A, as lister, records the reference of home K01. It is passed to phone B with mobile data and wifi off on both phones. B takes an inside and an entrance reading, each showing a distance. The app is force-stopped and reopened on B, and the readings are still listed. "Finish home" is run on both phones. The run record gives both check screens' text for K01: "reference held: no" and "finished". B's export holds the distances and no coordinate | VER-044 | two real Android trial phones in Kenya, the one empty room | the TASK-005 build | exact check-screen text in the run record; readings present after reopen; zero coordinates in the export | manual field procedure; run record and export inspection | tester (building team) |
-| AC3 | Verified only in the field, one-phone check part 2. On B, with the location-faking test app chosen in developer settings, one reading is stored with mock flag "true". With it off, one reading is stored with "false". B's export holds both flags as stated. The run record states that the location-faking app was removed afterwards | VER-104 | phone B of AC2 in Kenya | the TASK-005 build; the location-faking test app | exact flag values in the export; removal written in the run record | manual field procedure; run record and export inspection | tester (building team) |
-| AC4 | Verified only in the field, one-phone check part 3. Home K02 is left unfinished: A records the reference at time TA, and B takes one reading at its own time TB. At about TA+23 h (A) and TB+23 h (B), each check screen shows K02 "reference held: yes". B is force-stopped and A is restarted. After more than TA+25 h (A) and TB+25 h (B), on reopening, each shows K02 "reference held: no" and "expired: left out", and "finish home" is refused. The run record gives each time and screen text. Each phone's export holds nothing of K02 | VER-044 | two real Android trial phones in Kenya | the TASK-005 build | each phone's checks at about 23 h and after 25 h from its own start; exact screen text in the run record; zero K02 records in the exports | manual field procedure; run record and export inspection | tester (building team) |
-| AC5 | Verified only in the field, one-phone check part 4. The export files of A and B reach komy by WhatsApp or email, then a building session, and pass the schema. The building session sends komy the report made from them in the Claude app. komy opens it on her Android tablet and tells the lead that she sees the SPIKE-003 line, the K01 readings shown apart as "one-phone check, not counted", and no SPIKE-001 line | VER-044 | the export files of AC2 to AC4; komy's tablet | the TASK-005 report | zero schema errors; komy's confirmation recorded by the lead; zero SPIKE-001 lines | manual procedure; file inspection; komy's confirmation | tester (building team) |
-| AC6 | Check-in field run, only after AC1 to AC5 pass. In at least 10 of the 12 named empty homes, each finished on every phone within 24 hours, the one lister phone chosen in Kenya records each home's reference. Each other taking-part phone takes an inside reading, an entrance reading and one counted away reading at least 500 m from the home. An away reading under 500 m is redone, and an expired home does not count. The report gives D per phone, the at-the-home distance and the SPIKE-003 verdict per phone and overall. These are recorded as evidence and reported to komy as product-owner. A FAIL goes to the lead under S2 | VER-044 | real empty homes in Kenya, the trial phones of AC1 | the export files of the field day, received through komy | at least 10 finished field homes (H), each record id once (Q-136), new-build records only (reading R-A); D exact to the metre as shown; verdict per the counting rules | manual field procedure, then the TASK-005 report | tester (building team) |
-| AC7 | Before any run record is used, the building session that receives it from komy checks it for names, places (street, estate or building names, directions), addresses, phone numbers and email addresses. It replaces each one found with [REDACTED:personal-data] and notes how many it replaced, without repeating them (Q-137). Afterwards the evidence holds only the export files, their SHA-256 values, the reports and the checked run records. Inspection finds no address, coordinate, photo, screenshot, video, person's name, place, phone number or email address, and no unfinished or expired home | VER-044 | the receiving building session; the evidence record | every run record and the evidence of AC1 to AC6 | zero such items left after the check; the replacement count recorded | check of each run record before use, then inspection | data-owner |
+| AC1 | No document can be uploaded before the consent and notice screen has been accepted on that account. The screen shows in both languages, and its acceptance is stored with its date and text version | VER-001 | computer-run interface and screen tests, no device or emulator | a made-up confirmed account; controlled clock | zero uploads before acceptance; acceptance stored with date and version | automated test | tester (building team) |
+| AC2 | Submission is allowed only with the full set for the role. Landlord: ID plus proof of owning the building. Agent: ID plus estate-agent licence. Caretaker: ID plus signed landlord letter plus the landlord's proof of owning the building, plus a named landlord account. With an ID alone, or any part missing, submission is refused with the missing item named. A complete set gives "awaiting approval" | VER-001 | computer-run interface and screen tests, no device or emulator | generated document images for each role; one set per role with each part missing in turn | exact allow and refuse per set; exact missing item named | automated test | tester (building team) |
+| AC3 | For an agent's and a caretaker's registration, the named landlord opens their own account with a confirmed phone and uploads their own ID. That account pays no subscription. The registration stays "awaiting approval" and shows the landlord's ID as "to be checked" | VER-001 | computer-run interface tests, no device or emulator | one made-up agent and one caretaker, each with a made-up landlord | exact states; zero subscription charges to the landlord account | automated test | tester (building team) |
+| AC4 | After the AC2 and AC3 uploads, every document is found in the vault store and none in the ordinary file store or database (the database holds references only). The vault's contents are encrypted with its own key, and only the server's own identity is configured to read and decrypt them | VER-025 | building session, local copy | the AC2 and AC3 documents | zero documents outside the vault; one key for the vault only | automated storage inspection plus configuration inspection | tester (building team) |
+| AC5 | Every app interface route, every public page and every staff route other than TASK-009's viewer is tried as anonymous, the lister who uploaded, another lister, a landlord, and a support-team account. None returns a document or a link that opens one | VER-025 | computer-run interface tests, no device or emulator | the AC2 and AC3 documents; one made-up account per role | zero documents or document links returned | automated access test across every route | tester (building team) |
+| AC6 | With a seeded made-up removed-person marker for ID number N, a sign-up giving N is refused with "this ID cannot be registered" before any document is uploaded, and one giving another number is not refused. The marker table holds no form of N from which N can be read back without the secret, and the secret is not in the database or the repository | VER-001 | computer-run interface tests and inspection, no device or emulator | a seeded marker for a made-up number N; a second made-up number | exact refusal and acceptance; zero readable numbers in the marker data; secret absent from database and repository | automated test plus inspection | tester (building team) |
+| AC7 | Searching the logs of AC1 to AC6, the database and the repository finds no document content and no ID number in clear | VER-025 | building session | the AC1 to AC6 runs | zero document contents and zero ID numbers in clear | automated search and inspection | data-owner |
+
+## TASK-009 - The approver or the named backup decides each registration in the staff website, and the lister sees the result
+Owning-gate: 6
+Links: SLICE-013, FR-002, FR-024, FR-027, FR-028, BR-006, NFR-003, NFR-008, RISK-002, RISK-103, RISK-106, RISK-117, RISK-121, RISK-123, ADR-001, ADR-005, ADR-007
+Verification: VER-002, VER-025, VER-040, VER-051
+Problem: A registration is only useful once the registration approver, or the one named backup, has looked at the ID and proof and decided. FR-024 needs the decision, its date, who decided and any reason recorded and shown to the lister, within 2 working days (NFR-008). Only those two people may open IDs (NFR-003). The badge depends on that approval (FR-002).
+Actor: the made-up registration approver and the made-up named backup in the staff website; the made-up lister who sees the result
+Outcome: The approver and the backup sign in to the staff website with a password and a second factor. They see the queue of registrations awaiting approval, each with its age in working days (reading R-B), and are alerted when one reaches 1 working day. They open the ID and proof view-only, with every view logged, and record that they checked the landlord's own ID for an agent's or caretaker's registration. They approve, or refuse with a reason. A registration with an ID alone is refused. The lister sees the result in the app and by a text message through the stand-in. An approved lister is recorded as eligible for the verified badge, with the approval date, according to their role's proof. No other staff role, and no other account, can decide or open a document.
+Business-value: makes a lister trusted (BR-006, FR-024) and gives the badge its basis (FR-002), with the access rule for IDs proven (NFR-003), so SLICE-014 can let an approved lister publish
+Risk-class: sensitive
+Risk-class-rationale: it releases ID documents to people. The view-only, two-person, logged rule is the main control on RISK-106 and RISK-121
+Smallest-viable-slice: staff sign-in with a second factor, the queue with working-day age, the view-only logged viewer, the decision with reason, the lister's result, and badge eligibility
+Why-not-smaller: without the second factor and the two-person rule, NFR-003 is not met; without the age, NFR-008 cannot be watched; without the recorded decision and the lister's result, FR-024 (1) and (3) fail
+Blast-radius: the staff website, the decision records and the ID viewer, on the local copy; no real person
+In-scope: the staff website's sign-in with password and second factor and short sessions (04-system-design "Trust boundaries"); exactly one approver and one backup account, seeded on the local copy, plus a made-up support-team account and komy's made-up owner account for the access tests; the registration queue with age in working days and the 1-working-day alert to the approver and backup; the view-only ID and proof viewer, releasing documents only to an approver or backup session, with each view logged (who, when, which document), and no download or copy action offered; the landlord ID check record; approve, and refuse with a reason; the rule that a registration with an ID alone is refused; the lister's result in the app and by a text message through the stand-in, in their language; badge eligibility with approval date by role (FR-002 (1), (2), (4)); every staff action logged with who and when; a holiday list in the country settings (ADR-007), empty on the local copy
+Out-of-scope: showing the badge on listings (SLICE-014, SLICE-003); withdrawing an approval and removing the badge (FR-031, SLICE-005); the monthly decision-time report after launch (VER-051's live part, SLICE-007); naming real staff (Q-094); a hosted staff website (SLICE-015)
+Fixed-decisions: FR-024 and Q-045 (approver or one named backup; decided within 2 working days; a reason when refused; ID alone refused); NFR-003 and ADR-005 (documents only to those two, view-only, every view logged); Q-049 (the approver checks the landlord's own ID); FR-002 (badge only with the approved ID plus the role's proof, with the approval date); reading R-B (working days, to be confirmed by komy); ADR-007 (holiday list as a country setting)
+Delegated-choices: second-factor method, provided it needs no outside account or paid service on the local copy and tests can produce valid and invalid factors; session length, provided sessions are short and end on sign-out; how the alert reaches the approver and backup (a staff website notice, plus a stand-in message if chosen); queue layout and wording; how "view-only" is achieved, provided the viewer offers no download or copy action and the document is not stored on the staff device by the service; the Swahili wording of lister-facing messages
+Constraints: data handling policy; NFR-003 and S6; RISK-121 (no person's account, komy's made-up owner account included, opens a document outside the approver and backup viewer); RISK-123; Q-094 (made-up staff only); Q-121; the prohibited paths (S3)
+Permissions-and-dependencies: no outside account or service; the second factor works on the local copy without one
+Migration: additive database change only
+Rollout: local copy only
+Rollback: revert the task's commits
+Observability: the staff action log and the ID viewer log, each with who, when, what and no document content; the queue's age for each registration
+Documentation: a plain-English walk-through for komy, written by the tester from a run on the local copy: a made-up landlord and a made-up caretaker sign up, the approver approves one and refuses one with a reason, the backup decides another, and the lister sees each result. It holds no screenshots of documents
+Open-questions: Reading R-B (working days) is put to komy at handoff approval (PQ-168). It is non-blocking, because the holiday list is configurable and empty on the local copy
+
+### Acceptance criteria
+| AC | Criterion | Verification | Environment | Fixtures | Tolerance | Method | Evidence owner |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| AC1 | The staff website refuses sign-in without the second factor, and with a wrong one. The approver and the backup can open the registration queue; the support-team account and komy's made-up owner account can sign in but cannot open the queue's decision actions or the ID viewer. Sessions end on sign-out | VER-040 | computer-run interface and screen tests, no device or emulator | seeded approver, backup, support and owner accounts | exact allow and refuse per account | automated test | tester (building team) |
+| AC2 | With a controlled clock: a registration submitted on a Monday at 10:00 Kenya time shows age 0 working days that day, 1 on Tuesday at 10:00, and 2 on Wednesday at 10:00. One submitted on a Friday at 10:00 shows 1 on the next Monday at 10:00 and 2 on Tuesday at 10:00, so the weekend is not counted. A day placed in the holiday list is not counted. At 1 working day, the approver and the backup are alerted, once each | VER-051 | computer-run tests with a controlled clock, no device or emulator | registrations from TASK-008; one made-up holiday date in the list | exact ages at each time; exactly one alert per person | automated test with controlled clock | tester (building team) |
+| AC3 | The approver opens a registration's ID and proof in the viewer. Each opening is logged with who, when and which document. The viewer offers no download or copy action. The same request made with any other account's session, including the support and owner accounts, and with no session, returns no document | VER-025 | computer-run interface and screen tests, no device or emulator | registrations from TASK-008; every seeded account | every view logged; zero documents to other sessions; zero download or copy actions | automated access test plus log inspection | tester (building team) |
+| AC4 | The approver approves one registration, and the backup approves another. Each decision stores the decision, the date, who decided (approver or backup) and is shown to the lister in the app and by one stand-in message in the lister's language. A refusal needs a reason, which is stored and shown to the lister. A registration whose only approved document would be the ID is refused. Decision attempts from the support, owner, lister and landlord accounts are refused | VER-040 | computer-run interface and screen tests, no device or emulator | registrations from TASK-008; every seeded account | exact stored fields; one message per decision; refusals as listed | automated test | tester (building team) |
+| AC5 | For an agent's and a caretaker's registration, approval cannot be recorded until the approver or backup has recorded the landlord's own ID check. Both records are stored with who and when | VER-040 | computer-run interface tests, no device or emulator | the agent and caretaker registrations of TASK-008 AC3 | exact refusal before the check; both records stored | automated test | tester (building team) |
+| AC6 | Badge eligibility follows the role. An approved landlord with approved ownership proof, an approved agent with an approved licence, and an approved caretaker with both the landlord letter and the landlord's ownership proof approved are each eligible, showing their approval date. A lister whose proof is not approved, and a caretaker with only one of the two approved, are not eligible | VER-002 | computer-run interface tests, no device or emulator | one made-up lister per case | exact eligibility and date per case | automated test | tester (building team) |
+| AC7 | Searching the staff action log, the ID viewer log, the server logs and the stand-in records of AC1 to AC6 finds no document content and no ID number in clear. The tester's walk-through for komy exists, follows the Documentation item and holds no image of a document | VER-025 | building session | the AC1 to AC6 runs; the walk-through | zero document contents or ID numbers in clear; walk-through present as described | automated search and inspection | data-owner |
+
+## Proposed questions (non-blocking, for the lead to record)
+| Id | Question | Recommendation | Class | Needed by |
+| --- | --- | --- | --- | --- |
+| PQ-168 (product-owner) | Reading R-B: for "2 working days" (NFR-008), is a working day Monday to Friday in Kenya time, with Kenyan public holidays from a list you name before real registrations? | Yes. The list stays empty on the local and test copies | non-blocking | handoff approval (reading); the holiday list before SLICE-007 |
+| PQ-169 (product-owner) | Which ID documents may a Kenyan lister upload (for example national ID card, passport, alien ID card)? | Name them before real registrations; the local copy uses one made-up kind | non-blocking | before SLICE-007 |

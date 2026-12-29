@@ -10,12 +10,12 @@
 Initiative: I-003
 Title: Rental home app with checked video tours (Kenya first, Qatar later)
 Created: 2026-12-18T08:27:53Z
-Status: slicing
-Current-owner: delivery-slicer
+Status: readiness-review
+Current-owner: independent-challenger
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: delivery v004 approved by komy (delivery-rep) against sha256:b952e8655dbd82e822c53a23566174699196bff28f5d238b3917bf4c79f8ea67; draft the Now-slice handoff packet → next: delivery-slicer
+Latest-handoff: handoff v007 frozen, SLICE-013 sign-up and approval on the local copy, TASK-007 to TASK-009 → next: independent-challenger
 
 ## Profile
 Profile: sensitive
@@ -98,6 +98,7 @@ Current-handoff: v006
 | handoff/v006 | handoff | v006 | sha256:bec5fc7eaf31a76d63de07d32d771b0bf4d5d4edba691c396761ca9c9e7ae77f | invalidated |
 | delivery/v003 | delivery | v003 | sha256:5cb4aaf8ee61548677c836375bdc943a191035ce2dce6ab80afaf197b153b18a | invalidated |
 | delivery/v004 | delivery | v004 | sha256:b952e8655dbd82e822c53a23566174699196bff28f5d238b3917bf4c79f8ea67 | approved |
+| handoff/v007 | handoff | v007 | sha256:8af0fc40424e3e9909b06ffb291a7f4582ccd5de4c643d42327ff64f79dce625 | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -291,6 +292,8 @@ Current-handoff: v006
 | Q-165 | non-blocking | 5 | SLICE-002 is too big for one packet (about 9 large tasks, and a hosted test copy that needs a cloud account). Split it into SLICE-002a (lister signs up and the approver decides, local copy), SLICE-002b (lister builds and publishes a listing, local copy) and SLICE-002c (the same on a hosted test copy, checked on one real phone)? | komy | lead | before delivery v004 | answered | Split into three (Recommended) | komy; user-turn:2026-12-29/Split into three (Recommended) |
 | Q-166 | blocking | 6 | PQ-166: open or name a Google Cloud account with billing in Johannesburg for the hosted test copy, give the building team time-limited access, and keep it within USD 100 a month (Q-121). | komy | lead | before SLICE-015 starts | answered | Before part 3 (Recommended): komy will open or name the Google Cloud account before SLICE-015 starts, and the lead asks again then | komy; user-turn:2026-12-29/Cloud account: Before part 3 (Recommended) |
 | Q-167 | non-blocking | 6 | PQ-167: which real Android phone is used for the real-phone checks of SLICE-015? komy answered decide later. | komy | lead | before SLICE-015 starts | answered | Decide later: choose before SLICE-015 starts | komy; user-turn:2026-12-29/Real phone: Decide later |
+| Q-168 | non-blocking | 6 | Reading R-B: a working day is Monday to Friday in Kenya time, minus public holidays from a list that is empty on test copies and that komy names before real registrations. Agree? | komy | lead | at handoff approval for SLICE-013 | open | — | none |
+| Q-169 | non-blocking | 6 | PQ-169: which ID documents may a Kenyan lister upload (FR-001 leaves the accepted kinds open)? The local copy uses one made-up kind until then. | komy | lead | before SLICE-007 | open | — | none |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |
@@ -483,3 +486,4 @@ Coverage: delivery v004 sha256:b952e8655dbd82e822c53a23566174699196bff28f5d238b3
 | 2026-12-29T17:43:03Z | slicing | slicing | delivery-slicer | gate 5 reopened by komy: komy split SLICE-002 into SLICE-002a (sign-up and approval, local copy, Now), SLICE-002b (listing, local copy, Next 1) and SLICE-002c (hosted test copy and one real phone, Next 2), Q-165; invalidated: delivery/v003 handoff/v006 |
 | 2026-12-29T17:46:49Z | slicing | delivery-approval | human:komy (product-owner) | delivery v004 frozen, SLICE-002 split into SLICE-013 (Now), SLICE-014, SLICE-015 (Q-165) |
 | 2026-12-29T17:49:34Z | delivery-approval | slicing | delivery-slicer | delivery v004 approved by komy (delivery-rep) against sha256:b952e8655dbd82e822c53a23566174699196bff28f5d238b3917bf4c79f8ea67; draft the Now-slice handoff packet |
+| 2026-12-29T17:53:51Z | slicing | readiness-review | independent-challenger | handoff v007 frozen, SLICE-013 sign-up and approval on the local copy, TASK-007 to TASK-009 |

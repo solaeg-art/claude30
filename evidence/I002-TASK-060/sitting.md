@@ -29,8 +29,8 @@ Status: **in progress** (started 2026-12-29, about 20:40 Kenya time; komy chose 
 - K12 search program part 2: part 2 done
 - K13 search program part 3: part 3 done
 - K14 program fingerprints and line counts: 3889ba6386c57896ca88ee74ee01abfa0f4facfb1d9620c0c764ab044a99748c forged, d87753ddf78087e89db2e36715df45773f877db45e3f75177eeb986019bf75fa search; 106, 135, 241 total (match). komy also pasted the guide's expected-output block by mistake; the shell answered "command not found" for each line, nothing ran
-- K15 safety copy: size, sha256, free space:
-- K16 safety copy read: yes; two table numbers:
+- K15 safety copy: size, sha256, free space: 5142604 bytes (Dec 29 17:53 UTC); 071e9a22ed405f33745a0f64c895b28f9ca792f7b9b614289d5c211428ac67b0; 16G free of 24G (33% used)
+- K16 safety copy read: yes; two table numbers: whole file read: yes; 92 tables; 25 planner_ tables (as expected)
 - Break A from / to:
 
 ## Part 2: the new version (AC1, AC2)

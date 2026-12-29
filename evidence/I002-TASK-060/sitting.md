@@ -31,12 +31,12 @@ Status: **in progress** (started 2026-12-29, about 20:40 Kenya time; komy chose 
 - K14 program fingerprints and line counts: 3889ba6386c57896ca88ee74ee01abfa0f4facfb1d9620c0c764ab044a99748c forged, d87753ddf78087e89db2e36715df45773f877db45e3f75177eeb986019bf75fa search; 106, 135, 241 total (match). komy also pasted the guide's expected-output block by mistake; the shell answered "command not found" for each line, nothing ran
 - K15 safety copy: size, sha256, free space: 5142604 bytes (Dec 29 17:53 UTC); 071e9a22ed405f33745a0f64c895b28f9ca792f7b9b614289d5c211428ac67b0; 16G free of 24G (33% used)
 - K16 safety copy read: yes; two table numbers: whole file read: yes; 92 tables; 25 planner_ tables (as expected)
-- Break A from / to:
+- Break A from / to: no break
 
 ## Part 2: the new version (AC1, AC2)
 
-- K17 fetched commit:
-- K18 setting line added; counts:
+- K17 fetched commit: c95909a534d5fa3d8cbb4cff21cab62c41db4977
+- K18 setting line added; counts: added; 1; 1; 26 (K4 25 + 1)
 - K19 Updated.; two OK lines; errors yes/no:
 - K20 plan database migrate; time (epoch):
 - K21 head; services; image ids; web and front door start times; 0020 and 0021:

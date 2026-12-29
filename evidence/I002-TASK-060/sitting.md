@@ -1,7 +1,7 @@
 # TASK-060 sitting record (T-090)
 
 komy at the DigitalOcean console and tablet; the lead in the cloud session checks
-each paste-back. Guide: `guide.md` (sha256: d55b4ea2208c36536aaf204429d619b31998035406cd22359c3d9d039d9a0b0d). Made-up data only. No password,
+each paste-back. Guide: `guide.md` (sha256: 2edda63d0622c91db36830531cd0ee039881762f046c6d8435ffc7aeb8bd517d). Made-up data only. No password,
 key, token value, setting value, login, host name, link or internet address is
 recorded here (AC6).
 
@@ -110,6 +110,14 @@ The boxes and both programs were run on a throwaway local copy with made-up data
 - The local copy used another project name, so container names in the boxes and
   the search program's project label were changed for the rehearsal only.
 - Pasting into the DigitalOcean web console (the paste parts were run by the shell).
+
+Pass 2 (2026-12-29), on a second throwaway local copy: the page lines of B1
+(973f784), B2, B3, B4, B5 and B7 (c95909a) were compared with what the pages
+served (plain requests, not a browser), and the changed forged-header program was
+run (PASS; a certificate error and a made-up redirect each stopped with 0 plans
+sent). The K34 count was checked by the same test in Python, not with `curl`.
+K16's `25` was reproduced on a fresh 973f784 database. The search program was
+not changed or run again.
 
 Rehearsal numbers, not expectations for the copy: B3 showed 6 plans before the
 message (7 in B3 and B4 together); K27 showed 10, the top of the 5 to 10 range.

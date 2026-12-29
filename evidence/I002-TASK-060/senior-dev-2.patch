@@ -1,0 +1,266 @@
+diff --git a/.agent-pipeline/tasks/T-090.md b/.agent-pipeline/tasks/T-090.md
+index f6f1087..bc85a1b 100644
+--- a/.agent-pipeline/tasks/T-090.md
++++ b/.agent-pipeline/tasks/T-090.md
+@@ -7,8 +7,8 @@
+ > changes-requested, done=lead; in-progress, in-review=implementer;
+ > testing=tester; blocked states=reporting role/lead. Only lead records outcomes.
+ 
+-**Status:** changes-requested
+-**Owner right now:** implementer (senior-dev)
++**Status:** in-review
++**Owner right now:** lead (review pass 2)
+ **Task class:** sensitive
+ **Class decided by:** agent
+ **Claude review approved:** off
+@@ -17,7 +17,7 @@
+ **Test-fix loops:** 0 / 2
+ **Spec bounces:** 0 / 1
+ **Blocked since:** —
+-**Latest handoff:** reviewer pass 1 CHANGES_REQUESTED (findings 1-6 fix; 7, 9, 10 close; 8 ruled) → senior-dev pass 2
++**Latest handoff:** senior-dev pass 2 done: findings 3-6, 7, 9, 10 fixed; 2 fixed, partly disputed; 1 disputed (25 is right); 8 ruled → reviewer pass 2
+ 
+ ## Role assignments
+ 
+@@ -43,7 +43,8 @@
+ | Role / attempt | Prompt | Transcript | Patch / current for review? |
+ | --- | --- | --- | --- |
+ | planner 1 | ../prompts/T-090/planner-1.md | | |
+-| senior-dev 1 | ../prompts/T-090/senior-dev-1.md | | ../logs/T-090/senior-dev-1.patch (current) |
++| senior-dev 1 | ../prompts/T-090/senior-dev-1.md | | ../logs/T-090/senior-dev-1.patch |
++| senior-dev 2 | ../prompts/T-090/senior-dev-2.md | | ../logs/T-090/senior-dev-2.patch (current) |
+ 
+ ## Goal
+ 
+@@ -156,7 +157,7 @@ The daily-limit message view is not a carry: it is AC5, and it is not the launch
+ | 2026-12-29 | lead | Spec approved under komy's standing approval of 2026-12-21; class sensitive; implementer native Claude senior-dev; reviewer opencode-go/minimax-m3; tester opencode-go/deepseek-v4.1-flash. The sitting itself is komy-only (K3) and is scheduled with komy; the standing approval does not cover it | user-turn:2026-12-21/Yes, standing approval |
+ | 2026-12-29 | lead | Planner's read-only reachability check (public forms answer 200; address held in a shell variable only, never printed or written) accepted. The guide must not depend on lead-side requests | Planner pass 1 report |
+ | 2026-12-29 | lead | IPv6 shared-count risk: the guide checks it yes/no before the limit checks; a yes stops the sitting (S9) and is brought to komy as a new risk question, not accepted by the lead | Planner pass 1; standing approval excludes new risk acceptances |
+-| 2026-12-29 | senior-dev | The IPv6 record check (K7) is in Part 1, before anything changes, not just before the limit checks | A yes stops the sitting with the copy untouched; it still meets the lead's 'before the limit checks'. It prints yes, no or 'only inside this server'; the last two words stop too |
++| 2026-12-29 | senior-dev | The IPv6 record check (K7) is in Part 1, before anything changes, not just before the limit checks | A yes stops the sitting with the copy untouched; it still meets the lead's 'before the limit checks'. For the IPv6 record the box prints yes, no or 'only inside this server': 'no' is the expected answer; only 'yes' or 'only inside this server' stops (row corrected in pass 2, finding 6) |
+ | 2026-12-29 | senior-dev | The setting line is appended before update.sh, so the web service is recreated once, by update.sh | Rehearsed: update.sh recreated web and worker, not the front door; the old code ignores the line |
+ | 2026-12-29 | senior-dev | komy's two connections plus the server console are the three connections; the AC1 plan is plan 1 of the first connection and is the one confirmed | Fewer plans; every plan counts toward AC3 |
+ | 2026-12-29 | senior-dev | Browser fixture is broilers only (no 'how they start' question); an empty form is got by tapping the language link twice, never Back or reload | Back or reload resends the same token, which shows the old plan and counts nothing |
+@@ -165,6 +166,16 @@ The daily-limit message view is not a carry: it is AC5, and it is not the launch
+ | 2026-12-29 | senior-dev | Rollback to 973f784 is git reset --keep plus update.sh | Rehearsed: 'No migrations to apply', Updated, form opens |
+ | 2026-12-29 | senior-dev | Status went straight from spec-approved to in-review; in-progress was not written at the start | senior-dev slip, recorded |
+ | 2026-12-29 | senior-dev | Outside this task, for the lead: kenya-poultry docs/runbooks/droplet-deploy.md (around line 174) appears to hold a server address in cleartext (not copied anywhere; runbooks are not to be edited here, S16/S18) | Seen while reading the deploy route |
++| 2026-12-29 | senior-dev (pass 2) | Finding 1 disputed; K16 keeps `25`. The copy at 973f784 has 25 planner_ tables: evidence/I002-TASK-032/sitting.md line K19 ('main planner table count; last migration: 25; 0019_pictures', read on the copy after it went to 973f784). The '5 planner_ tables' (K12, line 25) was taken before that deploy, at 4aedfda. Reproduced: a fresh 973f784 migrate, then K16's pg_restore list commands, gives 91 and 25 | Changing it to 5 would stop the sitting on a good safety copy |
++| 2026-12-29 | senior-dev (pass 2) | Finding 2 fixed, partly disputed: B7 now shows the header, 'Each month:', 'Each day:' and date-plus-number lines (backoffice.py:74-89 at c95909a; seen on the local page). The 'across Kenya' sentence is kept: it is real (backoffice.py:56-61) and shows while the overall turn-away count is zero | Expect what the page shows |
++| 2026-12-29 | senior-dev (pass 2) | Finding 3 fixed: K34 counts 'type="submit"' as the program does and says what 0 means (guide K34) | A stricter test could give a false alarm |
++| 2026-12-29 | senior-dev (pass 2) | Finding 4 fixed: S4 and S17 in the stop list (guide 'Stops that apply') | |
++| 2026-12-29 | senior-dev (pass 2) | Finding 5 fixed: K36 note for the switch-off | |
++| 2026-12-29 | senior-dev (pass 2) | Finding 6 fixed: the IPv6 row above reworded; only 'yes' or 'only inside this server' stops, 'no' is expected | |
++| 2026-12-29 | senior-dev (pass 2) | Finding 7 closed: B1 lines checked at 973f784 and B2, B3, B4, B5, B7 at c95909a on a local made-up copy, all as written except B7 (finding 2). The program's budget 483271.649137 stays: it is the log search's made-up term; K27 now says why it differs from 500000 | |
++| 2026-12-29 | senior-dev (pass 2) | Finding 9 fixed: the program prints 'plans sent before this stop: N' on every STOP; K27 allows one guided rerun only for a not-through or 3xx STOP with 0 sent. New sha256 3889ba63..., 106 lines; guide K14 and table updated; parts rejoined byte-identical; rerun PASS | Without the count a stop before and after a submit looked the same |
++| 2026-12-29 | senior-dev (pass 2) | Finding 10 fixed: sitting.md holds guide.md sha256 2edda63d0622c91db36830531cd0ee039881762f046c6d8435ffc7aeb8bd517d. Finding 8: lead's ruling, no change | |
++| 2026-12-29 | senior-dev (pass 2) | in-progress was written after the checks had begun, not at the start | slip, recorded |
+ 
+ ## Review verdicts
+ 
+diff --git a/evidence/I002-TASK-060/forged-part1.txt b/evidence/I002-TASK-060/forged-part1.txt
+index f51efe1..c742429 100644
+--- a/evidence/I002-TASK-060/forged-part1.txt
++++ b/evidence/I002-TASK-060/forged-part1.txt
+@@ -30,10 +30,12 @@ LIMITED = "No new plan can start today"
+ BUSY = "The planner is busy"
+ PAUSED = "New plans are paused"
+ MOST_SHOWN = 11
++SENT = []  # one entry for each plan submitted, so a STOP says how many went
+ 
+ 
+ def stop(words):
+     print("STOP", words)
++    print("plans sent before this stop:", len(SENT))
+     sys.exit(1)
+ 
+ 
+diff --git a/evidence/I002-TASK-060/forged-part2.txt b/evidence/I002-TASK-060/forged-part2.txt
+index 08cdbbf..be52b86 100644
+--- a/evidence/I002-TASK-060/forged-part2.txt
++++ b/evidence/I002-TASK-060/forged-part2.txt
+@@ -21,6 +21,7 @@ def main():
+         if not token or 'type="submit"' not in form:
+             stop("the form does not offer to make a plan (switched off or paused)")
+         data = urllib.parse.urlencode(dict(ANSWERS, form_token=token.group(1))).encode()
++        SENT.append(1)
+         page = fetch(base + "submit/", data, {"X-Forwarded-For": forged})
+         if SHOWN in page:
+             order, shown = order + "S", shown + 1
+diff --git a/evidence/I002-TASK-060/guide.md b/evidence/I002-TASK-060/guide.md
+index 09ab71f..fe1eba5 100644
+--- a/evidence/I002-TASK-060/guide.md
++++ b/evidence/I002-TASK-060/guide.md
+@@ -113,7 +113,7 @@ again and counts nothing.
+ | --- | --- |
+ | Version now | `973f7843eff082a80e30431ab41e93c6dcf072bf` |
+ | Version after | `c95909a534d5fa3d8cbb4cff21cab62c41db4977` |
+-| Forged-header program | `i002_t060_forged.py`, sha256 `edb70e3da471f22ea38d43d919fa504e8dad0281861d345002008f5c19ba53e6`, 103 lines, pasted from `forged-part1.txt` and `forged-part2.txt` |
++| Forged-header program | `i002_t060_forged.py`, sha256 `3889ba6386c57896ca88ee74ee01abfa0f4facfb1d9620c0c764ab044a99748c`, 106 lines, pasted from `forged-part1.txt` and `forged-part2.txt` |
+ | Search program | `i002_t060_search.py`, sha256 `d87753ddf78087e89db2e36715df45773f877db45e3f75177eeb986019bf75fa`, 135 lines, pasted from `search-part1.txt` to `search-part3.txt` |
+ | Safety copy | `/root/backups/nakuru-before-task060.dump` |
+ 
+@@ -291,11 +291,11 @@ sha256sum /root/i002-t060-forged.py /root/i002-t060-search.py; wc -l /root/i002-
+ **What you should see:**
+ 
+ ```
+-edb70e3da471f22ea38d43d919fa504e8dad0281861d345002008f5c19ba53e6  /root/i002-t060-forged.py
++3889ba6386c57896ca88ee74ee01abfa0f4facfb1d9620c0c764ab044a99748c  /root/i002-t060-forged.py
+ d87753ddf78087e89db2e36715df45773f877db45e3f75177eeb986019bf75fa  /root/i002-t060-search.py
+-  103 /root/i002-t060-forged.py
++  106 /root/i002-t060-forged.py
+   135 /root/i002-t060-search.py
+-  238 total
++  241 total
+ ```
+ 
+ **Paste back:** all five lines.
+@@ -559,7 +559,9 @@ two connections are counted as one.
+ 
+ The server's own console is the third connection. The program makes made-up plans
+ through the front door, each claiming a different made-up address, and stops at
+-the first "no new plan" message. You can stay on either connection.
++the first "no new plan" message. You can stay on either connection. Its plans use
++their own made-up budget (483271.649137, not the table's 500000): it is an unusual
++number, so K32 can search the logs for it.
+ 
+ ```
+ python3 /root/i002-t060-forged.py
+@@ -570,17 +572,34 @@ python3 /root/i002-t060-forged.py
+ 10**; `daily-limit messages: 1`; `different forged addresses sent:` that number
+ plus 1; `RESULT: PASS (...)`.
+ **Paste back:** all of it.
+-**If not:** `RESULT: FAIL` or a `STOP` line is a stop. Do not run it again.
++**If not:** `RESULT: FAIL` or a `STOP` line is a stop. Do not run it again, with
++**one exception**: if it shows `STOP the request did not get through (...)` (for
++example a name or certificate problem) or `STOP the site answered with status`
++and a number starting with 3 (the site pointed elsewhere, a "redirect"), **and**
++the next line is `plans sent before this stop: 0`, nothing was submitted. Paste
++it; after checking, the lead may have you run the box **once more**. A second
++`STOP` is a stop.
+ 
+ ## B7. Your page shows the turn-aways as a count
+ 
+ Open your planner use page (either connection).
+ 
+-**What you should see:** "Turned away by the daily limit for one internet address
+-(East Africa Time)." with today's date and a number: the messages you saw in B3
+-and B4 **plus 1** (the program's). It is a count only, with no address. Also "No
+-new plan has been turned away by the daily limit across Kenya." and "Exchange rate
+-now: 130.0000 ...".
++**What you should see:** near the top, `Exchange rate now: 130.0000 ...`. Lower
++down, above the tables, these lines:
++
++```
++No new plan has been turned away by the daily limit across Kenya.
++Turned away by the daily limit for one internet address (East Africa Time).
++Each month:
++  YEAR-MONTH: N
++Each day:
++  YEAR-MONTH-DAY: N
++```
++
++The dates are this month and today. **N** (the same on both) is the number of
++messages you saw in B3 and B4 **plus 1** (the program's). It is a count only, with
++no address. The first line is about the limit for everyone together, which nobody
++should have reached.
+ **Paste back:** those lines.
+ **If not:** tell the lead. A number higher than expected can be a visitor; an
+ address anywhere on the page is a stop.
+@@ -664,12 +683,14 @@ B8: open the English form. **What you should see:** the form with its button, no
+ K34:
+ 
+ ```
+-cd /root/nakuru-poultry-platform/deploy/server && SA=$(grep '^SITE_ADDRESS=' .env | cut -d= -f2) && curl -s --max-time 15 "https://$SA/planner/en/" | grep -c '<button type="submit">'
++cd /root/nakuru-poultry-platform/deploy/server && SA=$(grep '^SITE_ADDRESS=' .env | cut -d= -f2) && curl -s --max-time 15 "https://$SA/planner/en/" | grep -c 'type="submit"'
+ ```
+ 
+ **What you should see:** `1`.
+ **Paste back:** "form has its button" and the number.
+-**If not:** tell the lead. Do not switch anything.
++**If not:** tell the lead. Do not switch anything. `0` means this box got no page
++with a button to make a plan: the planner is off or new plans are paused, or the
++site did not answer.
+ 
+ ## K35. Version and image ids at the end
+ 
+@@ -692,7 +713,9 @@ cd /root/nakuru-poultry-platform/deploy/server && grep -oE '^[A-Za-z_][A-Za-z0-9
+ the `.env` code of K4; and a code ending `-` that equals the `app.env` code of K4.
+ **Paste back:** "names: only the one new name" (or what differs), and the two
+ codes.
+-**If not:** tell the lead.
++**If not:** tell the lead. If you used the switch-off under "If something goes
++wrong", `app.env:NAKURU_PLANNER_PUBLIC` is missing from the names and the
++`app.env` code differs from K4 on purpose.
+ 
+ ## K37. Remove the two programs and the time files
+ 
+@@ -754,9 +777,12 @@ cd /root/nakuru-poultry-platform && git reset --keep 973f7843eff082a80e30431ab41
+   **What you should see:** `Updated.` and then, with K1's box, the old version.
+   Never delete the safety copy.
+ 
+-**Stops that apply:** S1 (a check fails), S6 (real data seen), S7 (main has
+-moved), S8 (you, a second connection or room in today's limit not available:
++**Stops that apply:** S1 (a check fails), S4 (any task other than this one would
++put a new version on the test copy or change one of its settings), S6 (real data
++seen), S7 (main has moved), S8 (you, a second connection or room in today's limit not available:
+ reported, not a failure), S9 (something the design does not cover, or a defect:
+ not fixed here), S11 (the copy was changed by someone else), S12 (any sign of a
+ key, or of a request going to an AI or picture company), S16 and S18 (no change to
+-the front door or the runbooks here).
++the front door or the runbooks here), S17 (a visitor's internet address, or a
++count for one address, would be written to a table, file, log, alert, counter,
++evidence record or your planner page).
+diff --git a/evidence/I002-TASK-060/i002_t060_forged.py b/evidence/I002-TASK-060/i002_t060_forged.py
+index 5d5da98..cda79d5 100644
+--- a/evidence/I002-TASK-060/i002_t060_forged.py
++++ b/evidence/I002-TASK-060/i002_t060_forged.py
+@@ -29,10 +29,12 @@ LIMITED = "No new plan can start today"
+ BUSY = "The planner is busy"
+ PAUSED = "New plans are paused"
+ MOST_SHOWN = 11
++SENT = []  # one entry for each plan submitted, so a STOP says how many went
+ 
+ 
+ def stop(words):
+     print("STOP", words)
++    print("plans sent before this stop:", len(SENT))
+     sys.exit(1)
+ 
+ 
+@@ -72,6 +74,7 @@ def main():
+         if not token or 'type="submit"' not in form:
+             stop("the form does not offer to make a plan (switched off or paused)")
+         data = urllib.parse.urlencode(dict(ANSWERS, form_token=token.group(1))).encode()
++        SENT.append(1)
+         page = fetch(base + "submit/", data, {"X-Forwarded-For": forged})
+         if SHOWN in page:
+             order, shown = order + "S", shown + 1
+diff --git a/evidence/I002-TASK-060/sitting.md b/evidence/I002-TASK-060/sitting.md
+index 0b84b08..e99dc6d 100644
+--- a/evidence/I002-TASK-060/sitting.md
++++ b/evidence/I002-TASK-060/sitting.md
+@@ -1,7 +1,7 @@
+ # TASK-060 sitting record (T-090)
+ 
+ komy at the DigitalOcean console and tablet; the lead in the cloud session checks
+-each paste-back. Guide: `guide.md` (sha256: d55b4ea2208c36536aaf204429d619b31998035406cd22359c3d9d039d9a0b0d). Made-up data only. No password,
++each paste-back. Guide: `guide.md` (sha256: 2edda63d0622c91db36830531cd0ee039881762f046c6d8435ffc7aeb8bd517d). Made-up data only. No password,
+ key, token value, setting value, login, host name, link or internet address is
+ recorded here (AC6).
+ 
+@@ -111,6 +111,14 @@ The boxes and both programs were run on a throwaway local copy with made-up data
+   the search program's project label were changed for the rehearsal only.
+ - Pasting into the DigitalOcean web console (the paste parts were run by the shell).
+ 
++Pass 2 (2026-12-29), on a second throwaway local copy: the page lines of B1
++(973f784), B2, B3, B4, B5 and B7 (c95909a) were compared with what the pages
++served (plain requests, not a browser), and the changed forged-header program was
++run (PASS; a certificate error and a made-up redirect each stopped with 0 plans
++sent). The K34 count was checked by the same test in Python, not with `curl`.
++K16's `25` was reproduced on a fresh 973f784 database. The search program was
++not changed or run again.
++
+ Rehearsal numbers, not expectations for the copy: B3 showed 6 plans before the
+ message (7 in B3 and B4 together); K27 showed 10, the top of the 5 to 10 range.
+ 

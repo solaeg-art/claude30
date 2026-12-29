@@ -21,6 +21,7 @@ def main():
         if not token or 'type="submit"' not in form:
             stop("the form does not offer to make a plan (switched off or paused)")
         data = urllib.parse.urlencode(dict(ANSWERS, form_token=token.group(1))).encode()
+        SENT.append(1)
         page = fetch(base + "submit/", data, {"X-Forwarded-For": forged})
         if SHOWN in page:
             order, shown = order + "S", shown + 1

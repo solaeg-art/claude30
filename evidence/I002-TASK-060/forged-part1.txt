@@ -30,10 +30,12 @@ LIMITED = "No new plan can start today"
 BUSY = "The planner is busy"
 PAUSED = "New plans are paused"
 MOST_SHOWN = 11
+SENT = []  # one entry for each plan submitted, so a STOP says how many went
 
 
 def stop(words):
     print("STOP", words)
+    print("plans sent before this stop:", len(SENT))
     sys.exit(1)
 
 

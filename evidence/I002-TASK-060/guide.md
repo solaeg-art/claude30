@@ -113,7 +113,7 @@ again and counts nothing.
 | --- | --- |
 | Version now | `973f7843eff082a80e30431ab41e93c6dcf072bf` |
 | Version after | `c95909a534d5fa3d8cbb4cff21cab62c41db4977` |
-| Forged-header program | `i002_t060_forged.py`, sha256 `edb70e3da471f22ea38d43d919fa504e8dad0281861d345002008f5c19ba53e6`, 103 lines, pasted from `forged-part1.txt` and `forged-part2.txt` |
+| Forged-header program | `i002_t060_forged.py`, sha256 `3889ba6386c57896ca88ee74ee01abfa0f4facfb1d9620c0c764ab044a99748c`, 106 lines, pasted from `forged-part1.txt` and `forged-part2.txt` |
 | Search program | `i002_t060_search.py`, sha256 `d87753ddf78087e89db2e36715df45773f877db45e3f75177eeb986019bf75fa`, 135 lines, pasted from `search-part1.txt` to `search-part3.txt` |
 | Safety copy | `/root/backups/nakuru-before-task060.dump` |
 
@@ -291,11 +291,11 @@ sha256sum /root/i002-t060-forged.py /root/i002-t060-search.py; wc -l /root/i002-
 **What you should see:**
 
 ```
-edb70e3da471f22ea38d43d919fa504e8dad0281861d345002008f5c19ba53e6  /root/i002-t060-forged.py
+3889ba6386c57896ca88ee74ee01abfa0f4facfb1d9620c0c764ab044a99748c  /root/i002-t060-forged.py
 d87753ddf78087e89db2e36715df45773f877db45e3f75177eeb986019bf75fa  /root/i002-t060-search.py
-  103 /root/i002-t060-forged.py
+  106 /root/i002-t060-forged.py
   135 /root/i002-t060-search.py
-  238 total
+  241 total
 ```
 
 **Paste back:** all five lines.
@@ -559,7 +559,9 @@ two connections are counted as one.
 
 The server's own console is the third connection. The program makes made-up plans
 through the front door, each claiming a different made-up address, and stops at
-the first "no new plan" message. You can stay on either connection.
+the first "no new plan" message. You can stay on either connection. Its plans use
+their own made-up budget (483271.649137, not the table's 500000): it is an unusual
+number, so K32 can search the logs for it.
 
 ```
 python3 /root/i002-t060-forged.py
@@ -570,17 +572,34 @@ python3 /root/i002-t060-forged.py
 10**; `daily-limit messages: 1`; `different forged addresses sent:` that number
 plus 1; `RESULT: PASS (...)`.
 **Paste back:** all of it.
-**If not:** `RESULT: FAIL` or a `STOP` line is a stop. Do not run it again.
+**If not:** `RESULT: FAIL` or a `STOP` line is a stop. Do not run it again, with
+**one exception**: if it shows `STOP the request did not get through (...)` (for
+example a name or certificate problem) or `STOP the site answered with status`
+and a number starting with 3 (the site pointed elsewhere, a "redirect"), **and**
+the next line is `plans sent before this stop: 0`, nothing was submitted. Paste
+it; after checking, the lead may have you run the box **once more**. A second
+`STOP` is a stop.
 
 ## B7. Your page shows the turn-aways as a count
 
 Open your planner use page (either connection).
 
-**What you should see:** "Turned away by the daily limit for one internet address
-(East Africa Time)." with today's date and a number: the messages you saw in B3
-and B4 **plus 1** (the program's). It is a count only, with no address. Also "No
-new plan has been turned away by the daily limit across Kenya." and "Exchange rate
-now: 130.0000 ...".
+**What you should see:** near the top, `Exchange rate now: 130.0000 ...`. Lower
+down, above the tables, these lines:
+
+```
+No new plan has been turned away by the daily limit across Kenya.
+Turned away by the daily limit for one internet address (East Africa Time).
+Each month:
+  YEAR-MONTH: N
+Each day:
+  YEAR-MONTH-DAY: N
+```
+
+The dates are this month and today. **N** (the same on both) is the number of
+messages you saw in B3 and B4 **plus 1** (the program's). It is a count only, with
+no address. The first line is about the limit for everyone together, which nobody
+should have reached.
 **Paste back:** those lines.
 **If not:** tell the lead. A number higher than expected can be a visitor; an
 address anywhere on the page is a stop.
@@ -664,12 +683,14 @@ B8: open the English form. **What you should see:** the form with its button, no
 K34:
 
 ```
-cd /root/nakuru-poultry-platform/deploy/server && SA=$(grep '^SITE_ADDRESS=' .env | cut -d= -f2) && curl -s --max-time 15 "https://$SA/planner/en/" | grep -c '<button type="submit">'
+cd /root/nakuru-poultry-platform/deploy/server && SA=$(grep '^SITE_ADDRESS=' .env | cut -d= -f2) && curl -s --max-time 15 "https://$SA/planner/en/" | grep -c 'type="submit"'
 ```
 
 **What you should see:** `1`.
 **Paste back:** "form has its button" and the number.
-**If not:** tell the lead. Do not switch anything.
+**If not:** tell the lead. Do not switch anything. `0` means this box got no page
+with a button to make a plan: the planner is off or new plans are paused, or the
+site did not answer.
 
 ## K35. Version and image ids at the end
 
@@ -692,7 +713,9 @@ cd /root/nakuru-poultry-platform/deploy/server && grep -oE '^[A-Za-z_][A-Za-z0-9
 the `.env` code of K4; and a code ending `-` that equals the `app.env` code of K4.
 **Paste back:** "names: only the one new name" (or what differs), and the two
 codes.
-**If not:** tell the lead.
+**If not:** tell the lead. If you used the switch-off under "If something goes
+wrong", `app.env:NAKURU_PLANNER_PUBLIC` is missing from the names and the
+`app.env` code differs from K4 on purpose.
 
 ## K37. Remove the two programs and the time files
 
@@ -754,9 +777,12 @@ cd /root/nakuru-poultry-platform && git reset --keep 973f7843eff082a80e30431ab41
   **What you should see:** `Updated.` and then, with K1's box, the old version.
   Never delete the safety copy.
 
-**Stops that apply:** S1 (a check fails), S6 (real data seen), S7 (main has
-moved), S8 (you, a second connection or room in today's limit not available:
+**Stops that apply:** S1 (a check fails), S4 (any task other than this one would
+put a new version on the test copy or change one of its settings), S6 (real data
+seen), S7 (main has moved), S8 (you, a second connection or room in today's limit not available:
 reported, not a failure), S9 (something the design does not cover, or a defect:
 not fixed here), S11 (the copy was changed by someone else), S12 (any sign of a
 key, or of a request going to an AI or picture company), S16 and S18 (no change to
-the front door or the runbooks here).
+the front door or the runbooks here), S17 (a visitor's internet address, or a
+count for one address, would be written to a table, file, log, alert, counter,
+evidence record or your planner page).

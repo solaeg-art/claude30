@@ -29,10 +29,12 @@ LIMITED = "No new plan can start today"
 BUSY = "The planner is busy"
 PAUSED = "New plans are paused"
 MOST_SHOWN = 11
+SENT = []  # one entry for each plan submitted, so a STOP says how many went
 
 
 def stop(words):
     print("STOP", words)
+    print("plans sent before this stop:", len(SENT))
     sys.exit(1)
 
 
@@ -72,6 +74,7 @@ def main():
         if not token or 'type="submit"' not in form:
             stop("the form does not offer to make a plan (switched off or paused)")
         data = urllib.parse.urlencode(dict(ANSWERS, form_token=token.group(1))).encode()
+        SENT.append(1)
         page = fetch(base + "submit/", data, {"X-Forwarded-For": forged})
         if SHOWN in page:
             order, shown = order + "S", shown + 1

@@ -40,11 +40,11 @@ Status: **in progress** (started 2026-12-29, about 20:40 Kenya time; komy chose 
 - K19 Updated.; two OK lines; errors yes/no: Updated. yes; both OK lines yes; error or Traceback: no
 - K20 plan database migrate; time (epoch): Applying planner.0020_daily_limit_count... OK; Applying planner.0021_address_turn_away_count... OK (staticfiles.W004 warning only); 1798567196 (K20 and K21 pasted as one chained box)
 - K21 head; services; image ids; web and front door start times; 0020 and 0021: c95909a534d5fa3d8cbb4cff21cab62c41db4977, clean; caddy running, db running healthy, web running, worker running; images caddy 4851e54a46b2 and db 3950ad7c3148 unchanged, web and worker e828b47a1a8c (new; was bd4a7a69b53d); web since 2026-12-29T17:58:56.397781956Z; caddy since 2026-12-26T07:24:28.496622423Z (not restarted); 0020_daily_limit_count, 0021_address_turn_away_count
-- K22 keys and stand-ins after:
-- K23 setting is the expected name / front door found:
-- K24 alert kinds and log line counts:
-- K25 picture loop running:
-- Break B from / to:
+- K22 keys and stand-ins after: no AI or picture key name; the same seven lines as K6 (K22 to K25 pasted as one block)
+- K23 setting is the expected name / front door found: True / True
+- K24 alert kinds and log line counts: front-door address missing 0; front-door not found 0; planner_claude_refusal 0; planner_not_made_share 0; planner_withheld_share 0; alerts of any other kind 0; missing-address log lines 0; front-door-not-found log lines 0
+- K25 picture loop running: True
+- Break B from / to: no break
 
 ## Part 3: the daily limits (AC3, AC4, AC5)
 

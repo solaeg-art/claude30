@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: design-approval
-Current-owner: human:komy (architect)
+Status: design-approved
+Current-owner: delivery-slicer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: review design-039 PASS against v040 → next: human:komy (architect)
+Latest-handoff: design v040 approved by komy (data-owner) against sha256:420cef7607e03aeb587cc4a80e5f46e9f4fee25e90a01def48d186c4c182d63a → next: delivery-slicer
 
 ## Profile
 Profile: sensitive
@@ -54,7 +54,7 @@ Agent-toolkit-commit: 2db06e7f2ed25721f86de3aa95561f166d9c67c8
 
 ## Baselines
 Current-requirements: v041
-Current-design: v037
+Current-design: v040
 Current-delivery: v020
 Current-handoff: v054
 
@@ -214,7 +214,7 @@ Current-handoff: v054
 | handoff/v054 | handoff | v054 | sha256:a667d5610e9479a484a5eb9de3eecfaf7ba87652731d31368c3cb46de2510bf7 | invalidated |
 | design/v038 | design | v038 | sha256:7b9e1eb10b58eceeb698c4c29c2512dd57c68b19f8a8ff60e96fd628df37888d | withdrawn |
 | design/v039 | design | v039 | sha256:811a338214b0968146255b89507bcb34ef6d44fb58ed124b01664426c099c8a5 | withdrawn |
-| design/v040 | design | v040 | sha256:420cef7607e03aeb587cc4a80e5f46e9f4fee25e90a01def48d186c4c182d63a | candidate |
+| design/v040 | design | v040 | sha256:420cef7607e03aeb587cc4a80e5f46e9f4fee25e90a01def48d186c4c182d63a | approved |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -300,6 +300,7 @@ Current-handoff: v054
 | handoff/v054 | sha256:a667d5610e9479a484a5eb9de3eecfaf7ba87652731d31368c3cb46de2510bf7 | komy | product-owner,risk-owner | 2026-12-28T00:24:45Z | Yes, standing approval (Recommended) | user-turn:2026-12-21/Yes, standing approval | product-owner: the SLICE-013 packet v054 becomes the execution contract from 973f784: TASK-056 to TASK-059 built and merged as each passes review, tester and CI, then TASK-060, komy's own short hosted sitting (Q-226); readiness-047 findings F-141 to F-144 are carried into the task specs as lead rulings; K1 (Swahili reading) and K2 (test-line allowance) stay komy's. risk-owner: every residual risk listed in v054 (RISK-006, RISK-012, RISK-201, RISK-203, RISK-204, RISK-205, RISK-207, RISK-208) is one komy already accepted; no new acceptance is made here. Recorded by the lead under komy's standing approval of 2026-12-21 to approve plans up to launch. |
 | design/v040 | sha256:420cef7607e03aeb587cc4a80e5f46e9f4fee25e90a01def48d186c4c182d63a | komy | architect | 2026-12-30T07:50:39Z | Approve design (Recommended) | user-turn:2026-12-30/Approve design (Recommended) | architect: ADR-014's three new production refusals (Claude key, Claude model, front-door setting missing) and ADR-025's mail time limit (EMAIL_TIMEOUT = 10 in config/settings/base.py, one request-path send of each kind at a time per worker, 15-minute hold after a failed send) become fixed, with the 10-second and 15-minute values; delivery and handoff are redone next |
 | design/v040 | sha256:420cef7607e03aeb587cc4a80e5f46e9f4fee25e90a01def48d186c4c182d63a | komy | risk-owner | 2026-12-30T07:50:43Z | Accept the risks (Recommended) | user-turn:2026-12-30/Accept the risks (Recommended) | risk-owner: RISK-229 (pass-041 wording) and RISK-230 accepted as residual; RISK-201, RISK-217, RISK-228 and the other accepted risks stay as accepted, unchanged in wording |
+| design/v040 | sha256:420cef7607e03aeb587cc4a80e5f46e9f4fee25e90a01def48d186c4c182d63a | komy | data-owner | 2026-12-30T07:51:49Z | Approve (Recommended) | user-turn:2026-12-30/Data Approve (Recommended) | data-owner: the new refusals and the launch inspection record only setting names, the mail sender's name and EMAIL_TIMEOUT, never a key, password, host or address |
 
 ## Questions
 | ID | Class | Gate | Question | Answer-owner | Resolution-owner | Due | State | Answer | Receipt |
@@ -648,7 +649,7 @@ Current-handoff: v054
 | RISK-230 | risk-owner | accepted | komy | Accept the risks (Recommended) | user-turn:2026-12-30/Accept the risks (Recommended) | sha256:9d56795ca69a2b9d591425f0cf137ef31495c4692a73b5d8f6014fddaacde3c8 |
 
 ## Coverage
-Coverage: handoff v054 sha256:a667d5610e9479a484a5eb9de3eecfaf7ba87652731d31368c3cb46de2510bf7: stage=handoff nodes=228 outcomes=1 requirements=100 verified=100 sliced=100 tasks=5
+Coverage: design v040 sha256:420cef7607e03aeb587cc4a80e5f46e9f4fee25e90a01def48d186c4c182d63a: stage=design nodes=218 outcomes=1 requirements=102 verified=102 sliced=0 tasks=0
 
 ## Invalidations
 | When | From-gate | Impact | Invalidated | Reason | Human | Receipt |
@@ -1182,3 +1183,4 @@ Coverage: handoff v054 sha256:a667d5610e9479a484a5eb9de3eecfaf7ba87652731d31368c
 | 2026-12-30T00:04:45Z | slicing | design-rework | system-designer | gate 4 reopened by komy: komy answered Q-228 (a): the design adds, before SLICE-015, a time limit on sending alert mail and startup refusals for a missing Claude key, a missing model setting and a missing front-door setting (delivery draft v021 question 2; T-088 mail-send timeout carry; production front-door note). Q-227 (a), Q-229 (a), Q-230 (b) answered for the slicer; invalidated: design/v037 delivery/v020 handoff/v054 |
 | 2026-12-30T07:50:34Z | design-rework | design-review | architecture-reviewer | designer passes 039 to 041 for Q-228 (ADR-014 refusals, ADR-025 mail time limit); reviews design-037 and design-038 CHANGES_REQUESTED, findings fixed |
 | 2026-12-30T07:50:35Z | design-review | design-approval | human:komy (architect) | review design-039 PASS against v040 |
+| 2026-12-30T07:51:49Z | design-approval | design-approved | delivery-slicer | design v040 approved by komy (data-owner) against sha256:420cef7607e03aeb587cc4a80e5f46e9f4fee25e90a01def48d186c4c182d63a |

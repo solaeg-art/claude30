@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: design-approved
+Status: slicing
 Current-owner: delivery-slicer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: design v040 approved by komy (data-owner) against sha256:420cef7607e03aeb587cc4a80e5f46e9f4fee25e90a01def48d186c4c182d63a → next: delivery-slicer
+Latest-handoff: design v040 approved; delivery draft v021 revised against it (SLICE-014 Now, Q-228 work in SLICE-015) → next: delivery-slicer
 
 ## Profile
 Profile: sensitive
@@ -215,6 +215,7 @@ Current-handoff: v054
 | design/v038 | design | v038 | sha256:7b9e1eb10b58eceeb698c4c29c2512dd57c68b19f8a8ff60e96fd628df37888d | withdrawn |
 | design/v039 | design | v039 | sha256:811a338214b0968146255b89507bcb34ef6d44fb58ed124b01664426c099c8a5 | withdrawn |
 | design/v040 | design | v040 | sha256:420cef7607e03aeb587cc4a80e5f46e9f4fee25e90a01def48d186c4c182d63a | approved |
+| delivery/v021 | delivery | v021 | sha256:f0115c12f5a8afb209e791c79110500ae1a2fc7842c4f91fb3c8a50f49fad3cb | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -535,6 +536,7 @@ Current-handoff: v054
 | Q-228 | non-blocking | 5 | Add to the design an alert mail-send time limit and startup refusals for a missing Claude key, model setting or front-door setting before SLICE-015 (a), or keep them as guided SLICE-016 launch checks (b)? (delivery v021 question 2) | architect | lead | before the SLICE-014 packet | answered | Build them in now | komy; user-turn:2026-12-30/Build them in now |
 | Q-229 | non-blocking | 5 | Leave the runbook lines that say 'ask the lead' (a), or have the design allow updating them to name the commands (b)? (delivery v021 question 3) | architect | lead | before the SLICE-014 packet | answered | Leave as is (Recommended) | komy; user-turn:2026-12-30/Leave as is (Recommended) |
 | Q-230 | non-blocking | 5 | End SLICE-014 with a short hosted sitting where komy practises pause and resume (a), or no sitting (b)? (delivery v021 question 4) | product-owner | lead | before the SLICE-014 packet | answered | No session (Recommended) | komy; user-turn:2026-12-30/No session (Recommended) |
+| Q-231 | non-blocking | 4 | Should a later change to GUNICORN_CMD_ARGS or NAKURU_EMAIL_BACKEND on production re-run VER-221's launch inspection (a, a small design addition), or not (b)? (delivery v021 question 5, from design-039 observation 1) | architect | lead | before the SLICE-016 packet | open | — | none |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |
@@ -1184,3 +1186,4 @@ Coverage: design v040 sha256:420cef7607e03aeb587cc4a80e5f46e9f4fee25e90a01def48d
 | 2026-12-30T07:50:34Z | design-rework | design-review | architecture-reviewer | designer passes 039 to 041 for Q-228 (ADR-014 refusals, ADR-025 mail time limit); reviews design-037 and design-038 CHANGES_REQUESTED, findings fixed |
 | 2026-12-30T07:50:35Z | design-review | design-approval | human:komy (architect) | review design-039 PASS against v040 |
 | 2026-12-30T07:51:49Z | design-approval | design-approved | delivery-slicer | design v040 approved by komy (data-owner) against sha256:420cef7607e03aeb587cc4a80e5f46e9f4fee25e90a01def48d186c4c182d63a |
+| 2026-12-30T07:59:35Z | design-approved | slicing | delivery-slicer | design v040 approved; delivery draft v021 revised against it (SLICE-014 Now, Q-228 work in SLICE-015) |

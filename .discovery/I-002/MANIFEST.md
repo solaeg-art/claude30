@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: slicing
-Current-owner: delivery-slicer
+Status: ready-with-accepted-risks
+Current-owner: lead
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: delivery v021 approved by komy (product-owner,delivery-rep) against sha256:f0115c12f5a8afb209e791c79110500ae1a2fc7842c4f91fb3c8a50f49fad3cb; draft the Now-slice handoff packet → next: delivery-slicer
+Latest-handoff: handoff v055 approved by komy (product-owner,risk-owner) against sha256:c81a53f7128477d33d8b30cdcf63f71b9b33dfed6bbd21a4dc5ea4403d2d3bc1 → next: lead
 
 ## Profile
 Profile: sensitive
@@ -56,7 +56,7 @@ Agent-toolkit-commit: 2db06e7f2ed25721f86de3aa95561f166d9c67c8
 Current-requirements: v041
 Current-design: v040
 Current-delivery: v021
-Current-handoff: v054
+Current-handoff: v055
 
 | Key | Type | Version | Hash | State |
 | --- | --- | --- | --- | --- |
@@ -216,7 +216,7 @@ Current-handoff: v054
 | design/v039 | design | v039 | sha256:811a338214b0968146255b89507bcb34ef6d44fb58ed124b01664426c099c8a5 | withdrawn |
 | design/v040 | design | v040 | sha256:420cef7607e03aeb587cc4a80e5f46e9f4fee25e90a01def48d186c4c182d63a | approved |
 | delivery/v021 | delivery | v021 | sha256:f0115c12f5a8afb209e791c79110500ae1a2fc7842c4f91fb3c8a50f49fad3cb | approved |
-| handoff/v055 | handoff | v055 | sha256:c81a53f7128477d33d8b30cdcf63f71b9b33dfed6bbd21a4dc5ea4403d2d3bc1 | candidate |
+| handoff/v055 | handoff | v055 | sha256:c81a53f7128477d33d8b30cdcf63f71b9b33dfed6bbd21a4dc5ea4403d2d3bc1 | approved |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -304,6 +304,7 @@ Current-handoff: v054
 | design/v040 | sha256:420cef7607e03aeb587cc4a80e5f46e9f4fee25e90a01def48d186c4c182d63a | komy | risk-owner | 2026-12-30T07:50:43Z | Accept the risks (Recommended) | user-turn:2026-12-30/Accept the risks (Recommended) | risk-owner: RISK-229 (pass-041 wording) and RISK-230 accepted as residual; RISK-201, RISK-217, RISK-228 and the other accepted risks stay as accepted, unchanged in wording |
 | design/v040 | sha256:420cef7607e03aeb587cc4a80e5f46e9f4fee25e90a01def48d186c4c182d63a | komy | data-owner | 2026-12-30T07:51:49Z | Approve (Recommended) | user-turn:2026-12-30/Data Approve (Recommended) | data-owner: the new refusals and the launch inspection record only setting names, the mail sender's name and EMAIL_TIMEOUT, never a key, password, host or address |
 | delivery/v021 | sha256:f0115c12f5a8afb209e791c79110500ae1a2fc7842c4f91fb3c8a50f49fad3cb | komy | product-owner,delivery-rep | 2026-12-30T08:00:50Z | Approve map (Recommended) | user-turn:2026-12-30/Approve map (Recommended) | product-owner: SLICE-013 is done; SLICE-014 (harm pause) is the Now slice with one small-fixes task (Q-227) and no hosted sitting (Q-230); Q-228's refusals and mail time limit are SLICE-015's first building work; SLICE-016 Later; delivery-rep: the SLICE-014 packet is planned next; Q-231 (a) answered: the small design addition for re-inspection goes to the designer before the SLICE-016 packet |
+| handoff/v055 | sha256:c81a53f7128477d33d8b30cdcf63f71b9b33dfed6bbd21a4dc5ea4403d2d3bc1 | komy | product-owner,risk-owner | 2026-12-30T08:22:03Z | Yes, standing approval (Recommended) | user-turn:2026-12-21/Yes, standing approval | product-owner: the SLICE-014 packet v055 becomes the execution contract from c95909a: TASK-061 to TASK-068 built and merged as each passes review, tester and CI, approved under komy's standing approval of 2026-12-21; K2 test-line allowance for TASK-061 given by komy 2026-12-30; risk-owner: no new risk accepted; the 13 residual risks stay as accepted |
 
 ## Questions
 | ID | Class | Gate | Question | Answer-owner | Resolution-owner | Due | State | Answer | Receipt |
@@ -653,7 +654,7 @@ Current-handoff: v054
 | RISK-230 | risk-owner | accepted | komy | Accept the risks (Recommended) | user-turn:2026-12-30/Accept the risks (Recommended) | sha256:9d56795ca69a2b9d591425f0cf137ef31495c4692a73b5d8f6014fddaacde3c8 |
 
 ## Coverage
-Coverage: delivery v021 sha256:f0115c12f5a8afb209e791c79110500ae1a2fc7842c4f91fb3c8a50f49fad3cb: stage=delivery nodes=227 outcomes=1 requirements=102 verified=102 sliced=102 tasks=0
+Coverage: handoff v055 sha256:c81a53f7128477d33d8b30cdcf63f71b9b33dfed6bbd21a4dc5ea4403d2d3bc1: stage=handoff nodes=235 outcomes=1 requirements=102 verified=102 sliced=102 tasks=8
 
 ## Invalidations
 | When | From-gate | Impact | Invalidated | Reason | Human | Receipt |
@@ -1191,3 +1192,6 @@ Coverage: delivery v021 sha256:f0115c12f5a8afb209e791c79110500ae1a2fc7842c4f91fb
 | 2026-12-30T07:59:35Z | design-approved | slicing | delivery-slicer | design v040 approved; delivery draft v021 revised against it (SLICE-014 Now, Q-228 work in SLICE-015) |
 | 2026-12-30T08:00:49Z | slicing | delivery-approval | human:komy (product-owner) | delivery v021 frozen, verify-handoff --delivery ok against requirements v041 and design v040 |
 | 2026-12-30T08:00:50Z | delivery-approval | slicing | delivery-slicer | delivery v021 approved by komy (product-owner,delivery-rep) against sha256:f0115c12f5a8afb209e791c79110500ae1a2fc7842c4f91fb3c8a50f49fad3cb; draft the Now-slice handoff packet |
+| 2026-12-30T08:21:59Z | slicing | readiness-review | independent-challenger | handoff v055 frozen sha256:c81a53f7128477d33d8b30cdcf63f71b9b33dfed6bbd21a4dc5ea4403d2d3bc1: SLICE-014 harm pause, TASK-061 to TASK-068, base c95909a |
+| 2026-12-30T08:22:00Z | readiness-review | handoff-approval | human:komy (product-owner) | reviews/readiness-048.md READY WITH ACCEPTED RISKS on handoff v055 (sha256:c81a53f7128477d33d8b30cdcf63f71b9b33dfed6bbd21a4dc5ea4403d2d3bc1): F-145 medium and F-146, F-147 low carried into the task specs as lead rulings (F-145: TASK-067 extends the pot reconcile to kept, held and withdrawn states with its own criterion; F-146: 'unchanged' is measured against Base-sha plus TASK-061's allowed lines once merged; F-147: TASK-061 merges before TASK-068); no new risk accepted |
+| 2026-12-30T08:22:03Z | handoff-approval | ready-with-accepted-risks | lead | handoff v055 approved by komy (product-owner,risk-owner) against sha256:c81a53f7128477d33d8b30cdcf63f71b9b33dfed6bbd21a4dc5ea4403d2d3bc1 |

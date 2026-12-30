@@ -8,6 +8,42 @@
 > The product owner orders slices; the delivery representative confirms
 > feasibility. This team does not dictate estimates.
 >
+> Candidate v021 (2026-12-29), from delivery v020 (approved by komy
+> 2026-12-27T19:25:26Z as product owner and delivery representative under
+> komy's standing approval of 2026-12-21,
+> sha256:fb3d376722c2f1f7381aa0050d92d5fe9edc2c6ff016de37435d83fd6ca1e930),
+> against the same approved requirements v041 and approved design v037
+> (see "Inputs (v021)"). Delivery v020 and handoff v054 were invalidated
+> only because SLICE-013 is finished (MANIFEST.md Gate 5 reopen of
+> 2026-12-29T18:52:29Z, receipt user-turn:2026-12-29/Plan next stage):
+> TASK-056 to TASK-059 merged as pull requests 70 to 73, main
+> c95909a534d5fa3d8cbb4cff21cab62c41db4977; TASK-060, komy's own short
+> hosted sitting (Q-226), ran on 2026-12-29 and passed its tester; the
+> hosted test copy runs c95909a with the planner on, its trusted
+> front-door setting (`NAKURU_PLANNER_FRONT_DOOR`) set and both stand-ins
+> on. komy chose to plan the next stage. This is the smallest change that
+> carries that; what changes from v020, and nothing else:
+> 1. **SLICE-013 done.** Recorded under "Done" with its evidence; its
+>    record reads `Horizon: later` with a `Done: yes` line. Its open items
+>    from `docs/handover-2026-12-29-slice013.md` and the task records
+>    T-086 to T-090 are placed under "SLICE-013 carry-overs".
+> 2. **SLICE-014 (the harm pause) is the one Now slice** (WIP limit 1).
+>    Its outcome and order are v020's. It takes three carried items: the
+>    way to set the day's overall count to 60 after a restore (design v037
+>    "Rollback" step (4), which SLICE-013's packet could not build), the
+>    test of the turn-away order at the limit of 60 (T-086 review finding
+>    2), and, on komy's answer to question 1, one small task fixing the
+>    weaknesses SLICE-013 left in its alerts and tests. So its links add
+>    ADR-013 (it touches the overall count and the turn-away order) and,
+>    with that small task, FR-012 and RISK-205.
+> 3. **Next and Later unchanged.** SLICE-015 stays Next and SLICE-016
+>    Later; nothing in requirements v041 or design v037 forces another
+>    order (SLICE-014's dependencies, SLICE-010 to SLICE-012, are met, and
+>    SLICE-015 depends on SLICE-014). SLICE-016 carries four launch checks
+>    left from SLICE-013 (see "SLICE-013 carry-overs").
+> 4. **Repository.** Main moved from 973f784 to c95909a by the four merges
+>    of handoff v054's own tasks (packet-only drift; see "Repository").
+>
 > Candidate v020 (2026-12-27), from delivery v019 (approved by komy
 > 2026-12-25T06:08:20Z as product owner and delivery representative under
 > komy's standing approval of 2026-12-21,
@@ -384,6 +420,20 @@
 > SLICE-008, which described the old planner. Ids that lapsed with the
 > rework (the old separate-validator risk and check, and every superseded
 > decision record) are not cited.
+>
+> Inputs (v021): the same approved requirements v041
+> (sha256:4119337e62644ed68bbf6437a966c22ec7a245d32afb5422f15408232780dafe)
+> and approved design v037
+> (sha256:d41e9032e6714b585155cc176e5e38a55d20d5610bc94e8b98027f0eb66e210a),
+> both unchanged since v019; every requirement, design, decision and risk
+> reference holds as in v020. Readings 59 (b), 59 (d) and 64 (a) to (f),
+> which SLICE-014's record asks komy to confirm before its packet, were
+> confirmed on 2026-12-15 (Q-195 "Confirm all six (Recommended)", Q-196
+> "Confirm both (Recommended)"). Open and non-blocking: Q-187, Q-194, as in
+> v020. WIP limit: 1 Now slice. Execution repository:
+> solaeg-art/kenya-poultry, `main` at
+> c95909a534d5fa3d8cbb4cff21cab62c41db4977 (see "Repository"). The
+> paragraphs below are v020's and earlier, kept for the record.
 >
 > Inputs (v020): the same approved requirements v041
 > (sha256:4119337e62644ed68bbf6437a966c22ec7a245d32afb5422f15408232780dafe)
@@ -764,6 +814,40 @@ when TASK-054 passes):
   and deviations" (B2, K44, one extra plan and refused form, B8).
 - **Still open:** placed under "SLICE-012 carry-overs" below.
 
+**SLICE-013 (order 13), daily limits and Claude alerts, done 2026-12-29**
+(v021) under handoff v054 (approved by komy 2026-12-28T00:24:45Z as product
+owner and risk-owner under komy's standing approval of 2026-12-21;
+invalidated by the 2026-12-29 reopen only because its slice is finished):
+- **Merged.** TASK-056 (pull request 70, record T-086, merge c8a6964, the
+  overall 60 in its own day table inside the one locked step), TASK-057
+  (71, T-087, 973a4ee, the per-address 5 in memory with the trusted front
+  door read from the planner's own process setting
+  `NAKURU_PLANNER_FRONT_DOOR`, and the "front-door address missing" and
+  "front-door not found" alerts), TASK-058 (72, T-088, a396163, FR-012's
+  refusal classes and alerts (a) to (c)) and TASK-059 (73, T-089,
+  c95909a, the end-to-end proof on a closed copy), each after its review,
+  tester and CI, under komy's standing approval of 2026-12-21; main
+  c95909a534d5fa3d8cbb4cff21cab62c41db4977. Evidence
+  `docs/evidence/TASK-056-evidence.md` to `TASK-059-evidence.md` in the
+  execution repository and `evidence/I002-TASK-056/` to `-TASK-060/` in
+  claude30. komy read the one new Swahili line (`message_day_limit`,
+  "Reads well", K1) and allowed the existing test lines the limits
+  touched (K2 and the 2026-12-28 and 2026-12-29 allowances, recorded in
+  `docs/standing-approval-2026-12-21-to-launch.md` "SLICE-013").
+- **TASK-060, komy's short hosted sitting, 2026-12-29** (Q-226 "Own short
+  sitting"; record T-090, `evidence/I002-TASK-060/sitting.md`): a safety
+  copy taken and read whole, the hosted test copy moved from 973f784 to
+  c95909a with one added setting line (the trusted front door), both new
+  migrations applied, the planner left on, both stand-ins on, no AI key.
+  One connection was turned away after 5 shown plans while a second still
+  got a plan and a confirmed plan went on to step 2; forged forwarded
+  addresses from a third connection were counted under the real one
+  (turned away after 5); no front-door alert; komy read the daily-limit
+  message in English and Swahili as intended; the log search found 0
+  matches. Tester PASS on all 6 criteria. No stop; the deviations are in
+  the record's "Stop events and deviations".
+- **Still open:** placed under "SLICE-013 carry-overs" below.
+
 **Built outside the packet, 2026-12-16 to 2026-12-18.** Owner-approved
 tasks merged to main on komy's own word, each sensitive, offline, made-up
 text only, no key on any copy; none is a packet task, and the drift they
@@ -825,6 +909,46 @@ design choice, and none is accepted here.
 | komy moved the big-flock picture check to the first real pictures, before launch (T-084 AC3, user-turn:2026-12-25/Yes, move it) | SLICE-016 (first real pictures) | Viewed with the first real pictures under LP-P8, before farmers see real pictures; the stand-in cannot show it |
 | The TASK-027 timing flake (`test_planner_task027.py`, T-085: one CI attempt failed, the rerun passed) | SLICE-013 (packet-watch) | The packet keeps v053's flake rule (a rerun of the same head, recorded); a fix that changes the test is a planner test change at the base, named with the sponsor's allowance (ADR-018, VER-219) |
 | Token prices are in the picture money fingerprint: a copy whose recorded picture settings predate it admits no picture until the re-sizing step runs (T-080, T-082) | SLICE-016 (rollout) | The release that makes the first real sending runs the re-sizing step with komy's confirmed hold and limit (design v036 "Money rules", unchanged in v037) |
+
+(v021) Status of the rows above after SLICE-013: the two mentions with
+SLICE-013's packet (TASK-022's low note, the late Confirm under a closed
+picture gate) were made in handoff v054 "Lead mentions with this packet"
+and change nothing; any change stays komy's choice. The TASK-027 flake rule
+was carried in v054 and is carried again (see SLICE-014's Packet-watch).
+B2, B8, K44 and K42 were for "whichever guide the hosted VER-203 step
+uses"; TASK-060's guide printed no file path (K42, T-090 Decisions log).
+Every other row stands where it is placed.
+
+### SLICE-013 carry-overs
+(v021) Each item is from `docs/handover-2026-12-29-slice013.md` "Carried
+to the next planning step" and the Decisions logs, review verdicts and
+test results of `.agent-pipeline/tasks/T-086.md` to `T-090.md`. "Placed"
+names the slice or owner that carries it; nothing here changes a
+requirement, decision or design choice, and none is accepted here. No
+address, host name or setting value is copied into this map.
+
+| Item | Placed | How |
+| --- | --- | --- |
+| The restore step "set the day's overall count to 60 when the restore point is today" (design v037 "Rollback" step (4); T-086, T-089 Decisions logs). The runbook block on main since TASK-040 already holds the step, saying a later task builds the way to do it and, until then, to ask the lead for the exact line; SLICE-013's packet prohibited runbooks and built no way to do it | SLICE-014 (Now) | A planner-only way to set today's overall count (the `starts` column of TASK-056's day table) to 60, rehearsed on a test copy with VER-206's restore run, its runbook steps run in order. The runbook line stays as it is (it already names the step and the fallback; design v037 "Order of edits to shared files" allows no change to an existing line), so the packet changes no runbook; the lead gives the exact line until the design lets the runbook name it (see "Questions for komy", question 3). SLICE-014 is the natural place: it links RISK-213, and restore step (5), re-recording harm reports and findings, needs the harm pause this slice builds |
+| T-086 review low finding 2: the fast turn-away at 60 stands before the input-validity check and `fast_verdict`, and no test covers an invalid form submitted at 60 | SLICE-014 (Now) | SLICE-014 adds the harm-pause turn-away at the head of the same fast-check order (design v037 flow 2 (d): harm pause, 60, 5, four calls); its packet proves the whole order with new tests, an invalid form at 60 and at a pause included, and changes no kept test |
+| T-086 review low finding 3: TASK-056's AC1 test sets the per-plan cap to none rather than restoring it | Question 1 (SLICE-014's small fixes task, or none) | A change to a test merged with SLICE-013 is a kept-test change and needs the sponsor's allowance (ADR-018, VER-219) |
+| T-087: the opt-in 100-submit timed run in `tests/test_planner_task023.py` now fails at the per-address 5 (allowed by TASK-057's spec; the mixed run passes) | None (recorded) | No slice in Next or Later re-runs the opt-in timed runs (NFR-002 is not linked by SLICE-014 to SLICE-016). A packet that does so names the address change per submit as a kept-test change with the sponsor's allowance |
+| T-087 tester note: `tests/test_planner_task057.py::test_ac5...` fails if run on 2027-01-12 East Africa Time (its made-up day equals that day) | SLICE-014 (Packet-watch); question 1 | SLICE-014 is likely building on that day. Its packet carries the rule the lead set in T-087: if a run on that day fails only there, rerun it the next day, unchanged, both runs recorded. A fix is a kept-test change, offered with question 1 |
+| T-087 review findings 11 and 12 (information): a front-door name lookup that times out leaves its thread running, so a hanging name service could pile up threads in a web process; the lookup's 5-second memory is keyed by the name only | SLICE-016 (production host) | Production's front door and name service are chosen with the host (SPIKE-006); the launch release's VER-203 front-door re-check also confirms the lookup answers at once there. Finding 12 is harmless: no action |
+| T-088 review finding 1 (medium): two lasting refusal forms that differ only in a type or code that is not a plain identifier share one key, so the second is held back as a repeat for 24 hours (F-142 keys on the raw values) | Question 1 (SLICE-014's small fixes task, or SLICE-016's launch checks) | A planner-only fix in the alert code with new tests (FR-012, RISK-205). Real Claude answers carry plain identifiers, so it matters only for an unusual answer; real answers are first seen in SLICE-015's VER-039 run |
+| T-088 review finding 3 (low): alerts (a) and (b) judge only yesterday, so a day whose next day's sweeps never ran is never judged | None (named limit) | A sweep that stops is already alerted by the platform's job heartbeat; the limit is recorded with TASK-058's evidence. No rule changes |
+| T-088 review finding 8 (information): the alert code's exception log writes the exception's own text; today only the kind is written, but a future exception holding a farmer's text would reach a log | Question 1 (SLICE-014's small fixes task, or none) | A planner-only change so the line names the kind only (RISK-201, BR-005); a packet that touches this code must keep the log free of farmer text anyway |
+| T-088 lead carry: a sending of an alert by mail or SMS that hangs holds the farmer's request, because no send timeout is set (TASK-057's front-door alerts too) | SLICE-016 (launch check); a design addition first (question 2) | The fix needs a shared file (`config/` or the platform's alert function `apps/core/alerts.py`) that design v037 "Order of edits to shared files" does not list, so no slice can build it until Gate 4 adds it (CON-001, ADR-015). Until then it is a named limit; production stays closed until SLICE-016 |
+| T-088 lead carry: a missing Claude key or model setting on the real path ends every plan as "no answer", with no alert (c) and no startup refusal (lead's reading of FR-012, 2026-12-29) | SLICE-016 (launch check) | A guided check in the launch steps, on the production host, that the key and model settings hold values (names only, never the value), before komy turns the switch on. Making it a startup refusal would add a condition ADR-014 does not list, so it would need a Gate 4 addition first (question 2). Alert (b) still reports the day's not-made share after the day ends |
+| Production needs the trusted front-door setting too: with it unset the forwarded address is never read, so every visitor would share the front door's own count of 5 (TASK-057 delegated choice, TASK-060's setting line) | SLICE-016 (rollout; VER-203 front-door re-check) | The release that opens production sets the planner's front-door setting for production's own front door and proves it with VER-203's production re-check; ADR-014 does not list it, so a startup refusal for it would need Gate 4 (question 2) |
+| T-089 review findings 1, 3, 4, 5 and tester note 6c: TASK-059's test takes its expected set-aside amounts from the shipped constants (1); scans the worker's whole log for tracebacks, which an unrelated worker error would fail (3); can leave a stopped process and port if the run is killed outright (4); evidence omits three prohibited paths and the "test that now covers it" column (5); does not pin that the settings value of the front door is unset (6c) | Question 1 (SLICE-014's small fixes task) for 3, 4 and 6c; none for 1 and 5 | 3, 4 and 6c can make a later full-suite run fail for reasons that are not the code's, so SLICE-014's packet treats such a failure under its stop rules (S1), and a fix is a kept-test change with the sponsor's allowance. 1 and 5 are evidence wording only, closed by recording them |
+| T-090: `sms_no_delivery_report` fires on the hosted test copy (its made-up phones send no receipts) | None (recorded) | Harmless on the test copy; the next hosted sitting's guide expects it |
+| T-090: B1's exchange-rate line was not read back (deviation 3; no criterion needed it) | Execution (the next hosted sitting's guide) | The next sitting on the hosted copy reads komy's exchange-rate line from komy's page first |
+| T-090 rehearsal note: whether the hosted copy's site name has an IPv6 record was checked yes or no before the limits (K7); production's front door may differ | SLICE-016 (production host) | Checked again on the production host with VER-203's re-check |
+| The cleartext address in `evidence/T-044-colours/guide.md` (claude30) | The lead (data handling policy; komy as data-owner) | Outside this map and the slicer's write paths: the lead redacts it under the redaction rule. Removing it from the file does not remove it from git history; whether that matters is komy's as data-owner |
+| A server address in cleartext in the execution repository's `docs/runbooks/droplet-deploy.md` (around line 174; T-090 senior-dev note) | The lead, as an owner-approved repository change outside any packet (komy as data-owner and sponsor) | It is a platform runbook, not one of I-002's shared files (design v037 lists only `docs/runbooks/restore.md`), so no I-002 packet can edit it; an owner-approved task, as T-053 and T-061 were, or I-001's owner, can. The same git-history point applies |
+| Older items from earlier handovers (guide findings, late billed answer, restore reconcile room, late Confirm under a closed gate, TASK-022 low note, TASK-027 flake, token prices in the picture money fingerprint) | As placed under "SLICE-009 carry-overs" and "SLICE-012 carry-overs" | Unchanged; see the status note under "SLICE-012 carry-overs" |
+| "ADR-006 retry" (listed among the older items of the 2026-12-29 handover) | The lead (to name its source) | Not found in the records this map read (T-086 to T-090, the 2026-12-21 and 2026-12-27 handovers, delivery v020); ADR-006 says a failed Claude call is never retried. The lead names the record it comes from, and it is placed then; no slice changes ADR-006 |
 
 ### The hosted step: TASK-032 (v017: folded into SLICE-012's one hosted sitting)
 **v017.** The I-001 condition is gone (komy cancelled the 8-day test on
@@ -1063,6 +1187,80 @@ holds a full plan. The packet splits it into several trace-linked tasks,
 SPIKE-010's task first.
 
 ## Now
+**SLICE-014 - When a plan may have harmed someone, komy pauses the planner,
+records what was found, and only corrected tables reach farmers after the
+resume, with the Confirm-during-a-pause and held-result money rules.**
+
+Why now (v021): it is next in the order komy approved (v009 to v020) and
+komy chose to plan the next stage on 2026-12-29
+(user-turn:2026-12-29/Plan next stage). Its dependencies, SLICE-010 to
+SLICE-012, are met (step 2, the Claude pot and the picture pot are on main
+since 973f784), and SLICE-013 is done, so the one Now place is free. It
+needs no account, no key and no money: every check runs on test copies with
+made-up data and both stand-ins (CON-004, VER-205). Nothing in requirements
+v041 or design v037 forces another order: SLICE-015 depends on SLICE-014,
+whose table-approval and pause items its startup checks complete.
+
+**What the slice holds** (its record below; requirements v041 FR-014 and
+FR-017, design v037 ADR-012, ADR-007 (3), (3a), (4), ADR-019 and flows 3
+and 9; nothing here is new to the approved design):
+- komy's wrong-plan and harm reports recorded as counts on komy's page;
+  from a harm report no Claude or picture request starts for a new plan, a
+  step 2 or a remake, while farmers can still open their plans; the
+  harm-pause turn-away first in the fast-check order (flow 2 (d)), counted
+  toward neither daily limit (ADR-013);
+- a running result held, the finding step, the three-step resume with
+  "Finish resume" and its hourly retry, a table version found wrong
+  blocking the resume until a corrected version is approved and released
+  (ADR-012, FR-017);
+- the notices and remakes, with pictures, at the farmer's next counted
+  visit; remakes never limited by the daily limits (ADR-013 Context);
+- the pause press and held-result money rules on both pots, the withdrawn
+  Confirm of Q-174, and the design-014 finding-step scope and VER-220 (4)
+  variant already carried in the record;
+- komy's actions under the platform's form protection (VER-209);
+- (v021, carried from SLICE-013) the way to set today's overall count to
+  60 after a restore (design v037 "Rollback" step (4)), rehearsed with the
+  runbook's steps in order on a test copy (VER-206, restore part), and the
+  whole fast-check order proven with new tests, an invalid form at 60
+  included (T-086 finding 2);
+- (v021, on komy's answer to question 1) one small task fixing what
+  SLICE-013 left in its alert code and tests (see "SLICE-013
+  carry-overs").
+
+**Verification.** VER-024, VER-029 (automated part), VER-206 (restore
+part: steps (4) and (5)), VER-207 (harm pause; with the daily count, the
+pause and remakes in one order), VER-208, VER-209, VER-220 (4), VER-013;
+with question 1's task, VER-030 (alert (c) forms) as well.
+
+**What komy does in SLICE-014, and only this** (everything else is
+lead-approvable under the standing approval of 2026-12-21, which does not
+cover money, keys, sittings, new risks or new Swahili lines):
+1. **One reading** of the slice's new Swahili lines (the pause message,
+   the "figure since corrected" and "made under corrected figures"
+   notices, any new line on komy's page), in one batch in chat, before
+   they join main (Q-090, Q-177 practice).
+2. **The sponsor's allowance** for any existing test line the slice must
+   change (ADR-018, VER-219), named in the packet, and for question 1's
+   test fixes if komy chooses them.
+3. **Answers to questions 1 and 4** (see "Questions for komy"), which
+   decide whether the packet holds the small fixes task and a sitting
+   task. Questions 2 and 3 are architect choices that do not hold up
+   SLICE-014.
+
+**Decoupling inside the slice.** Every building task proves its part on
+local and CI copies and merges to main as it passes. No verification of
+the slice needs the hosted test copy; whether its merges reach the hosted
+copy in a sitting of their own is question 4.
+
+### SLICE-014's tasks (for Gate 6; outline only, no task detail)
+Gate 6 splits the slice into trace-linked tasks of 1 to 7 criteria each,
+from requirements v041, design v037 and this map, with the base read then
+(main c95909a at this map). The packet carries v054's start rule and flake
+rule (TASK-027) and the 2027-01-12 rerun rule (see "SLICE-013
+carry-overs").
+
+### SLICE-013 as Now in v020 (kept for the record)
 **SLICE-013 - Misuse is limited (60 new plans a day across Kenya, 5 from
 one internet address), and komy is told at once when Claude refuses for a
 lasting reason or too many plans fail.**
@@ -1377,6 +1575,15 @@ here is new):
   its result, the design's estimated most-costs are used.
 
 ## Next
+(v021:) SLICE-013 is done and SLICE-014 is Now (see "Now"); SLICE-015
+stays Next, SLICE-016 Later. komy's own steps named in v017 below still
+stand for SLICE-015 and SLICE-016. SLICE-013's hosted VER-203 step ran as
+its own short sitting (Q-226, TASK-060), so nothing of SLICE-013 waits for
+SLICE-015's VER-039 key sitting. If question 2 brings a design addition
+(the mail-send timeout, or startup checks for the key, model and
+front-door settings), its building lands in SLICE-015 or SLICE-016 as that
+addition places it.
+
 (v020:) SLICE-012 is done and SLICE-013 is Now (see "Now"); SLICE-014
 and SLICE-015 stay Next in that order, SLICE-016 Later. komy's own steps
 named in v017 below still stand for SLICE-014 to SLICE-016; SLICE-013's
@@ -1415,12 +1622,10 @@ packet decides, with the lead):
 
 12. SLICE-012 is done (v020; see "Done"). Kept here for the order's
     record.
-13. SLICE-013 is Now (v020; see "Now"). Kept here for the order's
+13. SLICE-013 is done (v021; see "Done"). Kept here for the order's
     record.
-14. SLICE-014 - When a plan may have harmed someone, komy pauses the
-    planner, records what was found, and only corrected tables reach
-    farmers after the resume, with the Confirm-during-a-pause and
-    held-result money rules.
+14. SLICE-014 is Now (v021; see "Now"). Kept here for the order's
+    record.
 15. SLICE-015 - Production refuses to open the planner while any launch
     condition the code can see is broken, and the real tables, wordings,
     test set and read-through material are ready for the launch records;
@@ -1447,7 +1652,14 @@ packet decides, with the lead):
     first real pictures (see "SLICE-012 carry-overs"): the big-flock
     picture check komy moved there, the re-sizing step for the picture
     money fingerprint, and the first bill comparison that reads any late
-    billed answer.
+    billed answer. (v021) It also carries four launch checks left from
+    SLICE-013 (see "SLICE-013 carry-overs"): the planner's trusted
+    front-door setting set for production's own front door and proven by
+    VER-203's re-check, with the name lookup answering at once there and
+    the IPv6 question checked again; the Claude key and model settings
+    shown to hold values (names only) before the switch-on; and the
+    mail-send timeout, a named limit until a design addition lets a slice
+    build it (question 2).
 
 ## Dependencies and decoupling
 | Dependent slice | Depends on | Why | How to decouple |
@@ -1473,9 +1685,11 @@ packet decides, with the lead):
 | SLICE-012 hosted parts | The hosted test copy and komy's one guided sitting at the slice's end (v017: no I-001 window; TASK-032 runs in the same sitting) | SPIKE-005's log inventory repeated with picture addresses, VER-038's outbound check, VER-213's picture switch-off | Local parts do not wait; every building task merges before the sitting. Met 2026-12-27 (v020): sitting B ran on 973f784, TASK-032 and TASK-054 passed |
 | SLICE-012 hosted log checks (TASK-054 AC2, VER-201's hosted search, TASK-032 AC3) (v019) | TASK-055, the front-door log change, merged to main and deployed to the hosted copy by TASK-032's one deploy in sitting B; komy's sponsor allowance Q-224 (met 2026-12-25) | While the web process is stopped Caddy logs each request it cannot pass on with its full address and the visitor's address (T-084); the search over the sitting, restarts included, can only find 0 matches once the three Caddyfile lines are running (design v037 "Front-door logs (T-084)") | None that keeps BR-005: running the sitting first and recording AC2 as not met was T-084's option (a), which komy did not choose; the status quo with an accepted risk cannot waive a requirement (design v037). TASK-055 needs no sitting and no account, so it adds one building task, not a sitting. Met (v020): merged as pull request 69 (973f784), deployed in sitting B; the search found 0 matches (K42) |
 | SLICE-012 SPIKE-012 sitting | komy's OpenAI organization with prepaid credit (under USD 3) and a spike key, created and deleted by komy (Q-175 "Accounts: just before needed") | The spike needs a real picture call; test copies never hold a key (CON-004) | Building tasks use the picture stand-in and do not wait; only the format, compression and label-language values, the go-on decision on RISK-227 and (v018) komy's confirmed hold and limit wait for the report. (v018) Met in part per T-076: the spike project and key exist as the environment's network secret, credit and spend limit each under USD 3; komy deletes the key and removes the secret after the run |
-| SLICE-013 | SLICE-011 | The overall 60 is counted inside the one locked step | Met: SLICE-011 done, its locked step on main since e9ba68d (v020). The per-address 5 and the alerts (a) to (c) need no locked step |
-| SLICE-013 hosted VER-203 part (v020) | The hosted test copy running a main that holds SLICE-013's merged tasks (it runs 973f784), and komy at the console and tablet for a guided step | Two real addresses and a forged header can only be tried through the real front door (ADR-013, VER-203) | Building and the automated VER-203 part do not wait. The hosted part sits either at the slice's end, as a short sitting of its own, or in the next sitting komy has (SLICE-015's VER-039 key sitting), carried with its id as TASK-032 once was; komy's choice (question 1). Until it runs, VER-203's hosted part is open and the slice is not done |
-| SLICE-014 | SLICE-010 to SLICE-012 | The harm pause stops step 2, pictures and remakes, and its money rules (Confirm during a pause, held result) act on both pots | None: the pause is defined over step 2, money and pictures |
+| SLICE-013 (done) | SLICE-011 | The overall 60 is counted inside the one locked step | Met: SLICE-011 done, its locked step on main since e9ba68d (v020). The per-address 5 and the alerts (a) to (c) need no locked step. (v021) SLICE-013 merged as pull requests 70 to 73, main c95909a |
+| SLICE-013 hosted VER-203 part (v020) | The hosted test copy running a main that holds SLICE-013's merged tasks (it runs 973f784), and komy at the console and tablet for a guided step | Two real addresses and a forged header can only be tried through the real front door (ADR-013, VER-203) | Building and the automated VER-203 part do not wait. The hosted part sits either at the slice's end, as a short sitting of its own, or in the next sitting komy has (SLICE-015's VER-039 key sitting), carried with its id as TASK-032 once was; komy's choice (question 1). Until it runs, VER-203's hosted part is open and the slice is not done. Met (v021): komy chose its own short sitting (Q-226); TASK-060 ran on 2026-12-29 on c95909a and passed |
+| SLICE-014 | SLICE-010 to SLICE-012 | The harm pause stops step 2, pictures and remakes, and its money rules (Confirm during a pause, held result) act on both pots | None: the pause is defined over step 2, money and pictures. Met (v021): all three are on main (973f784 and since) |
+| SLICE-014 restore count and turn-away order (v021) | SLICE-013's overall count on main (TASK-056's day table, c8a6964) and its fast-check order | Restore step (4) sets that count; the harm-pause turn-away stands before the 60 in the same order and counts toward neither limit | Met: SLICE-013 done, main c95909a. If the count's storage changes later, the restore way changes with it in the same packet |
+| SLICE-014 small fixes task (v021, question 1) | komy's answer and, for test lines, the sponsor's allowance | The fixes change code and tests merged with SLICE-013 | Decoupled: the harm-pause tasks do not wait for it; with answer (b) it is not built and its items stay named limits |
 | SLICE-015 | SLICE-009 to SLICE-014 and SLICE-017 | Startup checks cover every table, wording, setting and record the earlier slices add; the VER-039 run measures SLICE-017's check | A check can ship with the slice that adds its item; SLICE-015 then completes the set |
 | SLICE-016 | SLICE-015; LP-P3 to LP-P10; the production host (platform LP-1, SPIKE-006) | VER-028 needs every record; VER-019 and VER-203 need the real host | None: launch is the integration point by definition |
 
@@ -1546,8 +1760,9 @@ Not-applicable: RISK-005 - (v019, applies through BR-005) who receives a plan li
 ## SLICE-013 - Misuse is limited, and komy is told at once when Claude refuses or too many plans fail
 Owning-gate: 5
 Links: OUTCOME-001, BR-006, FR-012, FR-018, CON-001, CON-002, RISK-006, RISK-012, RISK-204, RISK-205, ADR-002, ADR-006, ADR-007, ADR-013, ADR-023
-Horizon: now
+Horizon: later
 Order: 13
+Done: yes - (v021) TASK-056 to TASK-059 merged as pull requests 70 to 73 (records T-086 to T-089) under handoff v054, main c95909a534d5fa3d8cbb4cff21cab62c41db4977; TASK-060 (T-090), komy's own short sitting on 2026-12-29 (Q-226), put c95909a on the hosted test copy with the trusted front-door setting and passed VER-203's hosted part, tester PASS (`evidence/I002-TASK-060/sitting.md`). Horizon reads later only because the toolkit has no done value; no packet will be written for this slice. Its open items are under "SLICE-013 carry-overs". The text below is the v020 record, kept unchanged as the description of what was built
 Actor-outcome: a farmer who starts a 6th new plan from the same internet address in an EAT day, or the 61st of the day across Kenya, sees the polite daily-limit message and no request is made, while Confirm, step 2 and earlier plans keep working; komy gets the existing alert at once on the first of each lasting refusal from Claude, and when withheld or not-made plans pass 1 in 4 of a day.
 Includes: the overall 60 inside the one locked step; the per-address 5 in web-process memory keyed by the rightmost forwarded address from the trusted front door only (DEC-015, ADR-013), never stored or logged; FR-012's refusal classes and alerts (a) to (c). Verification: VER-021, VER-030, VER-203 (automated and hosted-test-copy parts), VER-207 (daily count), VER-013. The production front-door re-check of VER-203 is SLICE-016. (v020, design v037 as approved, nothing new:) the overall count read early only as a fast turn-away and re-checked and raised inside the locked step before both pots (ADR-013, ADR-007, ADR-019 unchanged); a second tap with the same form token never reaching that step (ADR-002); running starts counted until they end, a running start becoming a shown start only when it produces a shown or held plan, the map cleared at 00:00 EAT; a missing forwarded address from the front door logged without any address and alerted (ADR-013, design "Integrations and public contracts", Alerts row, "front-door address missing"); the daily-limit message from the wording list, made up and unapproved on test copies, with any new Swahili line read by komy before it joins main (Q-090, Q-177 practice). Rollout: local and CI first; each task merged to main as it passes, under komy's standing approval of 2026-12-21; the hosted test copy only through a guided step with a backup and a deploy of main (its placement is komy's, "Questions for komy" question 1), the planner left on; production receives it with the switch off (DEC-016). Rollback: the switch off hides the planner at once; the overall count is a column of the day's counter row (ADR-013) and the per-address map lives in memory only, so a release reverts them and no farmer data is lost.
 Carries: TASK-022 reviewer low note (SLICE-009, confirmed on komy's end list 2026-12-12): an unexpected error while a plan is built, not a table gap, also shows the neutral "not planned" message and is counted and alerted as a table error. The lead mentions it to komy with this slice's packet, where FR-012's refusal classes and the "too many plans fail" alert are built; any change is komy's choice then. (v020, from "SLICE-012 carry-overs":) a late Confirm under a closed picture gate appears in no late count; the lead mentions it with the packet in the same way, and any change the design does not hold returns to planning. The sitting-guide findings B2, B8, K44 and K42 go to whichever guide the hosted VER-203 step uses (execution's).
@@ -1557,14 +1772,15 @@ Not-applicable: CON-006 - limits and alerts add no payment path; RISK-203 - no n
 
 ## SLICE-014 - When a plan may have harmed someone, komy pauses the planner and only corrected tables reach farmers after the resume
 Owning-gate: 5
-Links: OUTCOME-001, BR-002, BR-004, FR-014, FR-017, CON-001, CON-002, RISK-002, RISK-003, RISK-008, RISK-210, RISK-212, RISK-213, RISK-220, RISK-224, RISK-226, ADR-002, ADR-003, ADR-004, ADR-006, ADR-007, ADR-012, ADR-019, ADR-020, ADR-023, ADR-024
-Horizon: next
+Links: OUTCOME-001, BR-002, BR-004, FR-012, FR-014, FR-017, CON-001, CON-002, RISK-002, RISK-003, RISK-008, RISK-205, RISK-210, RISK-212, RISK-213, RISK-220, RISK-224, RISK-226, ADR-002, ADR-003, ADR-004, ADR-006, ADR-007, ADR-012, ADR-013, ADR-018, ADR-019, ADR-020, ADR-023, ADR-024
+Horizon: now
 Order: 14
 Actor-outcome: komy records wrong-plan reports and harm reports as counts; from a harm report no Claude or picture request starts for a new plan, a step 2 or a remake, while farmers can still open their plans; a running result is held; komy records the finding; a table version found wrong blocks the resume until a corrected version is approved and released; on "Resume" every held result that must never be shown is removed before the pause ends; shown plans that used a corrected version carry the notice and are remade at the farmer's next counted visit; a Confirm pressed during a pause counts when pressed; a held step 1 keeps both set-asides until 7 days after the resume; a Confirm kept during a pause whose step 1 a finding names is withdrawn, the step 1 remade first and the farmer confirms again (Q-174).
-Includes: harm pause, finding step, three-step resume with "Finish resume" and the hourly retry (ADR-012), held results, notices and remakes with pictures, the pause press and held-result money rules on both pots (ADR-007 (3), (3a), (4), ADR-019), komy's actions under the platform's form protection (VER-209). Verification: VER-024, VER-029 (automated part), VER-207 (harm pause), VER-208, VER-209, VER-220 (4), VER-013.
-Carries: review design-014 observation (reviewer's suggestion): the finding step's scope is built as "every plan whose Confirm was kept during a harm pause (this one or an earlier one), whose step 2 has not been made and which is not already withdrawn by a finding", which design v017's own definitions (unchanged from v015) already imply (the finding step marks kept entries, a withdrawn plan's entries already carry a date, flow 3 and the state diagram say "kept and not withdrawn"), and the packet adds a VER-220 (4) variant: farmer R withdrawn in pause 1, a second finding in pause 2 before his date, his date unchanged (reading 64 (d), ADR-007 (4)). This adds no rule. If the builder finds the design cannot hold it as written, building stops and returns to planning. Readings 59 (b), 59 (d) and 64 (a) to (f) are confirmed by komy before this slice's packet (design "Questions for komy").
-Dependencies: SLICE-010, SLICE-011, SLICE-012
-Not-applicable: RISK-203 - remakes share the four-call limit, unchanged; RISK-207 - no shared file is edited; RISK-223 - the base's planner tests named for removal are removed in SLICE-009, and this slice removes none; ADR-001 - no identity is read, and the module boundary is unchanged; ADR-005 - no new public address, remakes start at the farmer's own press on the addresses built in SLICE-009 and SLICE-010; ADR-010 - the inventory exception is SLICE-012; ADR-013 - daily limits are unchanged since SLICE-013; ADR-014 - the production refusal of an unapproved table version is SLICE-015; ADR-015 - no shared file is edited; ADR-017 - the money count is unchanged, and a corrected table passes the case-order test built in SLICE-009; ADR-018 - the base's planner tests named for removal are removed in SLICE-009, and this slice removes none
+Includes: harm pause, finding step, three-step resume with "Finish resume" and the hourly retry (ADR-012), held results, notices and remakes with pictures, the pause press and held-result money rules on both pots (ADR-007 (3), (3a), (4), ADR-019), komy's actions under the platform's form protection (VER-209). Verification: VER-024, VER-029 (automated part), VER-207 (harm pause), VER-208, VER-209, VER-220 (4), VER-013. (v021, design v037 as approved, nothing new:) the harm-pause turn-away first in the fast-check order of flow 2 (d) (harm pause, 60, 5, four calls), counted toward neither daily limit, and remakes never passing through or raising the daily limits (ADR-013 Context, FR-018); new Swahili lines (the pause message, the notices, any line on komy's page) from the wording list, made up and unapproved on test copies, read by komy before they join main (Q-090, Q-177 practice). **Carried from SLICE-013 ("SLICE-013 carry-overs"):** (1) a planner-only way to set today's overall count of new plans (the `starts` column of TASK-056's day table) to 60, for restore step (4) of design v037 "Rollback", which prints counts only and changes nothing else, rehearsed with the runbook's planner steps in order after a made-up platform restore on a test copy (VER-206, restore part, with step (5)'s re-recording of a harm report and finding on komy's page); the runbook is not changed (its step (4) line already names the step, and "Order of edits to shared files" allows no change to an existing line); (2) the whole fast-check order proven by new tests at the limits, an invalid form submitted at 60 and during a pause included (T-086 finding 2), with every kept test of TASK-056 and TASK-057 unchanged; (3) on komy's answer (a) to question 1, one small task: alert (c)'s repeat key built from the raw form values with the message kept clean (T-088 finding 1, F-142, VER-030), the alert code's exception line naming the kind only (T-088 finding 8, RISK-201), and the test weaknesses of T-086 finding 3, T-089 findings 3, 4 and note 6c and the 2027-01-12 date clash of `tests/test_planner_task057.py`, each changed test line named with the property it checks, the test that now covers it and komy's allowance (ADR-018, VER-219). Rollout: local and CI first; each task merged to main as it passes, under komy's standing approval of 2026-12-21; the hosted test copy only through a guided sitting (question 4), the planner left on; production receives it with the switch off (DEC-016). Rollback: the switch off hides the planner at once; the mechanism is internal to the planner (ADR-012 Reversibility: medium), its tables are added by additive migrations, and a release reverts the code; whether a revert may run while a pause is in force is the packet's to state.
+Carries: review design-014 observation (reviewer's suggestion): the finding step's scope is built as "every plan whose Confirm was kept during a harm pause (this one or an earlier one), whose step 2 has not been made and which is not already withdrawn by a finding", which design v017's own definitions (unchanged from v015) already imply (the finding step marks kept entries, a withdrawn plan's entries already carry a date, flow 3 and the state diagram say "kept and not withdrawn"), and the packet adds a VER-220 (4) variant: farmer R withdrawn in pause 1, a second finding in pause 2 before his date, his date unchanged (reading 64 (d), ADR-007 (4)). This adds no rule. If the builder finds the design cannot hold it as written, building stops and returns to planning. Readings 59 (b), 59 (d) and 64 (a) to (f) are confirmed by komy before this slice's packet (design "Questions for komy"). (v021) Met: confirmed 2026-12-15 (Q-195, Q-196). The restore count step, the turn-away order tests and question 1's small task are carried from SLICE-013 (see "Includes" and "SLICE-013 carry-overs").
+Packet-watch: (v021) No shared file changes: design v037 "Order of edits to shared files" lists none for this slice, so `config/`, `apps/core/` (the alert function and job list included), `apps/ops/`, `apps/web/`, `templates/web/`, `deploy/` and every runbook stay byte-identical; a need to change one stops building and returns to planning (CON-001, ADR-015), as does any change to `apps/planner/logs.py` (pinned in I-001's `tests/test_log_limits_deploy.py`). The restore count way is planner code only. komy's pause, finding and resume actions use the platform's form protection and komy check (VER-209), and nothing a farmer typed reaches a log or an alert. Every kept test stays byte-identical except as the packet names with the sponsor's allowance (ADR-018, VER-219). The packet keeps v054's start rule and the TASK-027 flake rule, and adds the lead's T-087 rule: a run on 2027-01-12 East Africa Time whose only failure is `tests/test_planner_task057.py::test_ac5...` is rerun the next day, unchanged, both runs recorded. A failure of `tests/test_planner_task059.py` from an unrelated worker log line or a leaked process (T-089 findings 3, 4) is S1 unless question 1's task has fixed it. If the design cannot hold the finding-step scope or the held-result rules as written, building stops and returns to planning. Main moved from MANIFEST.md's Base-sha 973f784 to c95909a by handoff v054's own merges only; Gate 6 records the base it reads then.
+Dependencies: SLICE-010, SLICE-011, SLICE-012 (all met, v021); SLICE-013's overall count and fast-check order on main (met, c95909a); for question 1's task, komy's answer and the sponsor's allowance for its test lines
+Not-applicable: RISK-203 - remakes share the four-call limit, unchanged; RISK-207 - no shared file is edited; RISK-223 - the base's planner tests named for removal are removed in SLICE-009, and this slice removes none; (v021) kept test lines change only as the packet names with the sponsor's allowance (ADR-018, now linked); ADR-001 - no identity is read, and the module boundary is unchanged; ADR-005 - no new public address, remakes start at the farmer's own press on the addresses built in SLICE-009 and SLICE-010; ADR-010 - the inventory exception is SLICE-012; ADR-014 - the production refusal of an unapproved table version is SLICE-015; ADR-015 - no shared file is edited; ADR-017 - the money count is unchanged, and a corrected table passes the case-order test built in SLICE-009
 
 ## SLICE-015 - Production refuses to open the planner while any launch condition the code can see is broken
 Owning-gate: 5
@@ -1585,10 +1801,52 @@ Horizon: later
 Order: 16
 Actor-outcome: on the day komy turns the production switch on, farmers in Kenya reach the planner from the live front page and get plans built only from approved tables in the translator's and lawyer's approved words, under Anthropic terms komy accepted, from a planner database on a Kenyan host with no backup, archive or snapshot; pictures go to the picture company only as LP-P8 allows; komy can judge the target of 20 step 2 plans a month.
 Includes: outcome and hypotheses only (see "Later"). Records LP-P3 to LP-P10 (VER-028), SPIKE-006 on the chosen host, VER-019, VER-203's front-door re-check, VER-213 repeated on the production host, the launch-time release within 7 days, LC-1 and LC-2 within 3 months after launch.
+Carries: (v020) the three SLICE-012 items for the first real pictures (see "SLICE-012 carry-overs"). (v021, "SLICE-013 carry-overs", outcome level only): production's trusted front-door setting set and proven by VER-203's re-check, the front door's name lookup answering at once and the IPv6 question checked again on the production host; the Claude key and model settings shown to hold values, by name only, before the switch-on; the mail-send timeout, a named limit until a design addition lets a slice build it (question 2).
 Dependencies: SLICE-015; LP-P3 to LP-P10; the production host
 Not-applicable: RISK-203 - the production process layout is the same as on the hosted test copy where VER-202 passed; RISK-207 - launch changes only the production switch setting, no shared file; RISK-223 - no planner test is removed at launch; ADR-001 - the module boundary is unchanged since SLICE-009; ADR-004 - the check is unchanged since SLICE-015's test set; ADR-005 - link handling is unchanged since SLICE-012; ADR-009 - the rights section is unchanged since SLICE-012; ADR-015 - launch changes only the production switch setting, no shared file; ADR-018 - no planner test is removed at launch
 
 ## Repository
+**v021 (read-only, 2026-12-29).** In `/home/user/kenya-poultry`, `git
+rev-parse HEAD` is **c95909a534d5fa3d8cbb4cff21cab62c41db4977** with a
+clean tree (local branch `claude/lucid-curie-wz63i0`), and `git
+ls-remote origin refs/heads/main` returns the same value. From 973f784
+(MANIFEST.md "Base-sha") main has four first-parent merges and no direct
+commit, all handoff v054's own tasks, each merged after its review, tester
+and CI under komy's standing approval of 2026-12-21: pull request 70
+(c8a6964, TASK-056, T-086), 71 (973a4ee, TASK-057, T-087), 72 (a396163,
+TASK-058, T-088) and 73 (c95909a, TASK-059, T-089). `git diff --name-only
+973f784 c95909a` changes 32 paths:
+- `apps/planner/` only for code: new `address_limit.py` and
+  `claude_alerts.py`; changed `backoffice.py`, `claude_money.py` (the
+  Claude-pot locked step, lead ruling F-141), `client.py` (the error-answer
+  form only; both instruction texts and the request builder untouched),
+  the planner's own `jobs.py`, `limits.py`, `models.py`, `routers.py` (one
+  name, T-086), `standin.py` and `views.py`; migrations 0020 and 0021
+  added (21 and 16 lines, none changed); `wording.json` 4 lines added
+  (`message_day_limit`, read by komy, K1), none changed;
+- `tests/`: four new task test files and two new closed-copy helpers;
+  `tests/conftest.py` 10 lines added (K2 (1)); kept planner tests changed
+  only in `test_planner_client.py`, `test_planner_task021.py`,
+  `test_planner_task023.py`, `test_planner_task028.py`,
+  `test_planner_task029.py`, `test_planner_task031.py` and
+  `test_planner_task049_confirm.py`, each under komy's recorded
+  allowances (K2 (2), the 2026-12-28 S1 allowance and the 2026-12-29
+  helper pass-through; T-086, T-087, T-089 Decisions logs);
+- `docs/evidence/TASK-056-evidence.md` to `TASK-059-evidence.md` (new).
+`git diff --name-only` over the packet's protected paths (`check.py`,
+`lists/`, `logs.py`, `money_count.py`, every picture module, `config/`,
+`apps/core/`, `apps/ops/`, `apps/web/`, `apps/ledger/`, `apps/numreader/`,
+`templates/`, `deploy/`, `Dockerfile`, `docs/runbooks/`, the dependency
+files and `.github/`) is empty. So the drift is **packet-only**: every
+change is handoff v054's approved work inside its allowed paths, and no
+approved outcome, constraint or interface is affected. The trusted
+front-door setting is read by the planner's own code from the process
+environment (no new name in `config/settings/base.py`), as v054 ruled;
+on the hosted test copy it is one line in the copy's settings file, set by
+komy in TASK-060, and production has none yet (SLICE-016). The hosted test
+copy runs c95909a since TASK-060. Gate 6 reads the base again when it
+writes SLICE-014's packet.
+
 **v020 (read-only, 2026-12-27).** In `/home/user/kenya-poultry`, `git
 rev-parse HEAD` is **973f7843eff082a80e30431ab41e93c6dcf072bf** with a
 clean tree (local branch `claude/lucid-curie-wz63i0`), and `git
@@ -1745,6 +2003,89 @@ states the shared files as at 1756d3c, and none of them changed by
 built are placed in SLICE-010.
 
 ## Questions for komy
+**v021.** No question blocks approving this map. Questions 1 and 4 are
+for komy as product owner (question 1's test lines also as sponsor),
+questions 2 and 3 as architect; SLICE-014's packet (Gate 6) needs
+answers to 1 and 4, because they decide whether it holds a fixes task and
+a sitting task. The map is drafted on answer (a) of question 1 and holds
+both answers of question 4; the other answers remove one task each and
+change nothing else. A sitting is not covered by komy's standing approval
+of 2026-12-21, and neither are test-line allowances, so the lead cannot
+answer 1 or 4 on komy's behalf.
+
+1. **Small fixes left from SLICE-013** (product owner; the test lines
+   also need komy's allowance as sponsor). After SLICE-013 the reviewers
+   and testers left a few weaknesses, none of which a farmer sees today:
+   one alert can be held back for a day when Claude sends an unusual
+   error (T-088 finding 1); one error line could one day write more than
+   it should (T-088 finding 8); and four test weaknesses can make a later
+   test run fail for reasons that are not the code's (the 2027-01-12 date
+   clash, the closed-copy test's worker-log check and process clean-up,
+   the front-door setting not pinned, a test that does not restore a
+   setting).
+   - (a) Fix them in SLICE-014 as one small extra task, with komy's
+     allowance for the changed test lines. One more task in the packet;
+     the harm-pause tasks do not wait for it.
+   - (b) Leave them as named limits. The alert item then becomes a launch
+     check in SLICE-016; the test items stay with the rerun rules in
+     SLICE-014's Packet-watch.
+2. **Two launch safeguards the design does not yet hold** (architect;
+   any answer but "leave them" is a Gate 4 return). (i) A mail or SMS
+   alert that hangs holds the farmer's page until it ends, because no
+   send time limit is set; the fix needs a platform file the design does
+   not let I-002 change (it touches RISK-203, waiting requests). (ii)
+   Production would open the planner even with no Claude key, no model
+   setting or no trusted front-door setting; with no front-door setting
+   every visitor would share one daily limit of 5.
+   - (a) Have the designer add them before SLICE-015's packet, so
+     SLICE-015's startup checks refuse a missing key, model or front-door
+     setting and a send time limit is built there.
+   - (b) Keep them as guided checks in SLICE-016's launch steps (names
+     only, no new rule) and the send time limit as a named limit. This
+     map is drafted on (b), which needs no design change.
+3. **Runbook lines that say "ask the lead"** (architect). The restore
+   runbook's planner block says, for the picture pot's two steps and for
+   step (4), that the way to do it "is built later; until then ask the
+   lead". The picture-pot commands exist since SLICE-012, and step (4)'s
+   way arrives with SLICE-014. The design lets no existing runbook line
+   change, so the lines stay as they are unless the design allows it.
+   - (a) Leave them: in a restore the lead gives the exact lines, as the
+     runbook says.
+   - (b) Have the designer allow a small runbook update naming the
+     commands, built in SLICE-014 or SLICE-015 (a Gate 4 return).
+4. **Whether SLICE-014 ends with a hosted sitting** (product owner). No
+   check of the slice needs the hosted test copy; every one runs on test
+   copies with made-up data.
+   - (a) A short guided sitting at the end of SLICE-014: a backup, a
+     deploy of main, and komy trying a pause, a finding and a resume on
+     the hosted copy from the tablet. komy practises the steps they would
+     use in production; one more sitting.
+   - (b) No sitting: the hosted copy stays on c95909a until the next
+     sitting komy has (none is planned before launch, since SLICE-015's
+     VER-039 run never uses the hosted copy). Fewest sittings.
+
+For the lead, not questions for this map:
+- **Approval.** Under komy's standing approval of 2026-12-21 the lead may
+  approve this map as product owner and delivery representative, as for
+  v017 to v020; whether `pex.sh` accepts that receipt is the lead's to
+  settle. `delivery_feasibility=required`: feasible from main c95909a,
+  with no account, key or money.
+- **Outside this map** (see "SLICE-013 carry-overs"): the cleartext
+  address in `evidence/T-044-colours/guide.md` (claude30) and the server
+  address in `docs/runbooks/droplet-deploy.md` (execution repository,
+  around line 174), both for the lead under the data handling policy,
+  with komy as data-owner; removing them from the files leaves them in
+  git history. The source of "ADR-006 retry" in the 2026-12-29 handover,
+  which the slicer could not trace. The restore reconcile with no room
+  check stays RISK-213's residual, komy as risk-owner.
+Residual risks named, not accepted here: RISK-204 (farmers sharing an
+address share its limit; now also: with production's front-door setting
+missing, all visitors would share one), RISK-006 (retries in an Anthropic
+outage can use up the day's 60), RISK-203 (a hanging alert send holds a
+request; question 2), and SLICE-014's own RISK-210, RISK-212 and
+RISK-226 in their accepted wording; owner komy as risk-owner.
+Non-blocking, unchanged: Q-187, Q-194, VER-213 (1) and (3).
+
 **v020.** One choice for komy as product owner affects the Now slice. It
 does not block approving this map, which records both answers, but
 SLICE-013's packet (Gate 6) needs it, because it decides whether the
@@ -2081,6 +2422,22 @@ For the lead, not questions for this map:
   `pex.sh`, covers it.
 
 ## Readiness
+**v021.** v020 against the same requirements v041 and design v037.
+SLICE-013 is recorded done (`Horizon: later`, `Done: yes`) with its
+evidence, and its open items are placed under "SLICE-013 carry-overs".
+SLICE-014 is the one Now slice (WIP limit 1), its outcome and order
+unchanged; its record names the design's own parts it already implied
+(the harm-pause place in the fast-check order, remakes outside the daily
+limits), carries restore step (4)'s way, the turn-away order tests and,
+on question 1 (a), one small fixes task, and so links ADR-013 and
+ADR-018 and, with that task, FR-012 and RISK-205; it gains its rollout,
+rollback and packet-watch. SLICE-015 stays Next and SLICE-016 Later; no
+baseline forces another order. SLICE-016 carries four launch checks.
+Three dependency rows are marked met and two added. No slice reopens a
+requirement, decision or design choice; questions 2 and 3 would be Gate
+4 returns only if komy chooses them. Ready to freeze for approval as
+product owner and delivery representative.
+
 **v020.** v019 against the same requirements v041 and design v037.
 SLICE-012 is recorded done (`Horizon: later`, `Done: yes`) with its
 evidence, and its open limits are placed under "SLICE-012 carry-overs".

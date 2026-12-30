@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: ready-with-accepted-risks
-Current-owner: lead
+Status: slicing
+Current-owner: delivery-slicer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: handoff v054 approved by komy (product-owner,risk-owner) against sha256:a667d5610e9479a484a5eb9de3eecfaf7ba87652731d31368c3cb46de2510bf7 → next: lead
+Latest-handoff: gate 5 reopened by komy: SLICE-013 finished: TASK-056 to TASK-059 merged (PRs 70 to 73, main c95909a); TASK-060 hosted sitting run by komy 2026-12-29, tester PASS, hosted copy on c95909a with the planner on. komy chose to plan the next stage. Re-slice so SLICE-014 (harm pause) becomes the Now slice and plan its packet; place the carried items from docs/handover-2026-12-29-slice013.md (restore step, mail-send timeout, cleartext addresses); invalidated: delivery/v020 handoff/v054 → next: delivery-slicer
 
 ## Profile
 Profile: sensitive
@@ -210,8 +210,8 @@ Current-handoff: v054
 | delivery/v019 | delivery | v019 | sha256:2536364e24c7705e9ceef9ea2e0dae9e6a8262592f433f9f1c5e1df3a54a95cc | invalidated |
 | handoff/v052 | handoff | v052 | sha256:ba765232453f573a2b4118c6758d50dabbe4ea97aff543de989ab219d886a3f4 | withdrawn |
 | handoff/v053 | handoff | v053 | sha256:353bc80cda80dba0b7ae35caee8c6382952e200288f5bbab52d6c919f1bb3f5e | invalidated |
-| delivery/v020 | delivery | v020 | sha256:fb3d376722c2f1f7381aa0050d92d5fe9edc2c6ff016de37435d83fd6ca1e930 | approved |
-| handoff/v054 | handoff | v054 | sha256:a667d5610e9479a484a5eb9de3eecfaf7ba87652731d31368c3cb46de2510bf7 | approved |
+| delivery/v020 | delivery | v020 | sha256:fb3d376722c2f1f7381aa0050d92d5fe9edc2c6ff016de37435d83fd6ca1e930 | invalidated |
+| handoff/v054 | handoff | v054 | sha256:a667d5610e9479a484a5eb9de3eecfaf7ba87652731d31368c3cb46de2510bf7 | invalidated |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -682,6 +682,7 @@ Coverage: handoff v054 sha256:a667d5610e9479a484a5eb9de3eecfaf7ba87652731d31368c
 | 2026-12-21T17:00:35Z | 4 | ADR-022,RISK-217,RISK-228,VER-216 | design/v031 delivery/v017 handoff/v048 | Requirements v041 approved (Q-216 to Q-222); no gate-3 decision changed (designer assessment: DEC-041 and DEC-046 stand), so the design is reopened directly to carry v041 and review design-031 F-085, F-086 into the draft | komy | user-turn:2026-12-21/Yes, reopen design (Recommended) |
 | 2026-12-25T05:43:16Z | 4 | ADR-005,RISK-201,VER-201,SLICE-012,TASK-032,TASK-054 | design/v036 delivery/v018 handoff/v051 | Change-control return from execution T-084 (TASK-054): the Caddy front door logs full plan-link and picture addresses and the client address while the web process is down (deploy, restart). komy chose to fix it before sitting B: the design must add front-door log handling (deploy/server/Caddyfile) to ADR-005/RISK-201's treatment and VER-201, and the delivery map and packet must carry a building task for it before TASK-032 and TASK-054. | komy | user-turn:2026-12-25/Fix first, then sitting |
 | 2026-12-27T19:19:54Z | 5 | SLICE-012,SLICE-013,TASK-032,TASK-054 | delivery/v019 handoff/v053 | SLICE-012 finished: TASK-055 merged as 973f784 (PR 69); sitting B done 2026-12-26 to 2026-12-27, TASK-032 (T-083) and TASK-054 (T-084) tester PASS, hosted copy on 973f784 with the planner on. komy chose to plan SLICE-013 next. Re-slice so SLICE-013 becomes the Now slice and plan its packet. Reopened by the lead under komy's standing approval of 2026-12-21 to approve plans up to launch | komy | user-turn:2026-12-27/Plan SLICE-013 |
+| 2026-12-29T18:52:29Z | 5 | SLICE-013,SLICE-014,TASK-060 | delivery/v020 handoff/v054 | SLICE-013 finished: TASK-056 to TASK-059 merged (PRs 70 to 73, main c95909a); TASK-060 hosted sitting run by komy 2026-12-29, tester PASS, hosted copy on c95909a with the planner on. komy chose to plan the next stage. Re-slice so SLICE-014 (harm pause) becomes the Now slice and plan its packet; place the carried items from docs/handover-2026-12-29-slice013.md (restore step, mail-send timeout, cleartext addresses) | komy | user-turn:2026-12-29/Plan next stage |
 
 ## Execution handoff receipts
 | When | Key | Hash | Event | Detail |
@@ -1165,3 +1166,4 @@ Coverage: handoff v054 sha256:a667d5610e9479a484a5eb9de3eecfaf7ba87652731d31368c
 | 2026-12-28T00:19:31Z | slicing | readiness-review | independent-challenger | handoff v054 frozen sha256:a667d5610e9479a484a5eb9de3eecfaf7ba87652731d31368c3cb46de2510bf7: SLICE-013, TASK-056 to TASK-060 (TASK-060 komy's hosted sitting last per Q-226), base 973f784 |
 | 2026-12-28T00:24:25Z | readiness-review | handoff-approval | human:komy (product-owner) | reviews/readiness-047.md READY WITH ACCEPTED RISKS on handoff v054 (sha256:a667d5610e9479a484a5eb9de3eecfaf7ba87652731d31368c3cb46de2510bf7): F-141 and F-142 medium, F-143 and F-144 low open, none blocking; carried into the task specs |
 | 2026-12-28T00:24:46Z | handoff-approval | ready-with-accepted-risks | lead | handoff v054 approved by komy (product-owner,risk-owner) against sha256:a667d5610e9479a484a5eb9de3eecfaf7ba87652731d31368c3cb46de2510bf7 |
+| 2026-12-29T18:52:29Z | ready-with-accepted-risks | slicing | delivery-slicer | gate 5 reopened by komy: SLICE-013 finished: TASK-056 to TASK-059 merged (PRs 70 to 73, main c95909a); TASK-060 hosted sitting run by komy 2026-12-29, tester PASS, hosted copy on c95909a with the planner on. komy chose to plan the next stage. Re-slice so SLICE-014 (harm pause) becomes the Now slice and plan its packet; place the carried items from docs/handover-2026-12-29-slice013.md (restore step, mail-send timeout, cleartext addresses); invalidated: delivery/v020 handoff/v054 |

@@ -34,7 +34,7 @@ Policy-config-digest: sha256:70a1e411db96cd0912988eca4ddba1a4a3ce7e0ae677c6eb0ef
 
 ## Repository
 Execution-repository: /home/user/kenya-poultry
-Base-sha: 973f7843eff082a80e30431ab41e93c6dcf072bf
+Base-sha: c95909a534d5fa3d8cbb4cff21cab62c41db4977
 Agent-toolkit-version: v1.0.2
 Agent-toolkit-commit: 2db06e7f2ed25721f86de3aa95561f166d9c67c8
 

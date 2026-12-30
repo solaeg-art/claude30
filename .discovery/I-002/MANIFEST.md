@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: design-rework
-Current-owner: system-designer
+Status: design-approval
+Current-owner: human:komy (architect)
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: gate 4 reopened by komy: komy answered Q-228 (a): the design adds, before SLICE-015, a time limit on sending alert mail and startup refusals for a missing Claude key, a missing model setting and a missing front-door setting (delivery draft v021 question 2; T-088 mail-send timeout carry; production front-door note). Q-227 (a), Q-229 (a), Q-230 (b) answered for the slicer; invalidated: design/v037 delivery/v020 handoff/v054 → next: system-designer
+Latest-handoff: review design-039 PASS against v040 → next: human:komy (architect)
 
 ## Profile
 Profile: sensitive
@@ -298,6 +298,8 @@ Current-handoff: v054
 | handoff/v053 | sha256:353bc80cda80dba0b7ae35caee8c6382952e200288f5bbab52d6c919f1bb3f5e | komy | product-owner,risk-owner | 2026-12-25T06:23:53Z | Yes, standing approval (Recommended) | user-turn:2026-12-21/Yes, standing approval | product-owner: the SLICE-012 packet v053 becomes the execution contract from 139123d: TASK-055 (front-door log fix, Q-224 allowance) first, then sitting B (TASK-032, TASK-054), a sitting komy is asked for. risk-owner: every residual risk in v053 is one komy already accepted, including RISK-201 (pass 038, 2026-12-25) and the deploy stretch (Q-225, 2026-12-25); F-140 (stretch time source) is carried to the guide. Recorded by the lead under komy's standing approval of 2026-12-21. |
 | delivery/v020 | sha256:fb3d376722c2f1f7381aa0050d92d5fe9edc2c6ff016de37435d83fd6ca1e930 | komy | product-owner,delivery-rep | 2026-12-27T19:25:26Z | Yes, standing approval (Recommended) | user-turn:2026-12-21/Yes, standing approval | product-owner: SLICE-012 is done (sitting B PASS 2026-12-27); SLICE-013 (60 plans a day across Kenya, 5 per address, alerts) is the Now slice; SLICE-014 and SLICE-015 stay Next, SLICE-016 Later; where SLICE-013's hosted VER-203 step sits stays komy's question. delivery-rep: building tasks on local and CI copies from main 973f784, merged as each passes; feasible. Recorded by the lead under komy's standing approval of 2026-12-21 to approve plans up to launch, on komy's 2026-12-27 choice Plan SLICE-013. |
 | handoff/v054 | sha256:a667d5610e9479a484a5eb9de3eecfaf7ba87652731d31368c3cb46de2510bf7 | komy | product-owner,risk-owner | 2026-12-28T00:24:45Z | Yes, standing approval (Recommended) | user-turn:2026-12-21/Yes, standing approval | product-owner: the SLICE-013 packet v054 becomes the execution contract from 973f784: TASK-056 to TASK-059 built and merged as each passes review, tester and CI, then TASK-060, komy's own short hosted sitting (Q-226); readiness-047 findings F-141 to F-144 are carried into the task specs as lead rulings; K1 (Swahili reading) and K2 (test-line allowance) stay komy's. risk-owner: every residual risk listed in v054 (RISK-006, RISK-012, RISK-201, RISK-203, RISK-204, RISK-205, RISK-207, RISK-208) is one komy already accepted; no new acceptance is made here. Recorded by the lead under komy's standing approval of 2026-12-21 to approve plans up to launch. |
+| design/v040 | sha256:420cef7607e03aeb587cc4a80e5f46e9f4fee25e90a01def48d186c4c182d63a | komy | architect | 2026-12-30T07:50:39Z | Approve design (Recommended) | user-turn:2026-12-30/Approve design (Recommended) | architect: ADR-014's three new production refusals (Claude key, Claude model, front-door setting missing) and ADR-025's mail time limit (EMAIL_TIMEOUT = 10 in config/settings/base.py, one request-path send of each kind at a time per worker, 15-minute hold after a failed send) become fixed, with the 10-second and 15-minute values; delivery and handoff are redone next |
+| design/v040 | sha256:420cef7607e03aeb587cc4a80e5f46e9f4fee25e90a01def48d186c4c182d63a | komy | risk-owner | 2026-12-30T07:50:43Z | Accept the risks (Recommended) | user-turn:2026-12-30/Accept the risks (Recommended) | risk-owner: RISK-229 (pass-041 wording) and RISK-230 accepted as residual; RISK-201, RISK-217, RISK-228 and the other accepted risks stay as accepted, unchanged in wording |
 
 ## Questions
 | ID | Class | Gate | Question | Answer-owner | Resolution-owner | Due | State | Answer | Receipt |
@@ -642,6 +644,8 @@ Current-handoff: v054
 | RISK-227 | risk-owner | accepted | komy | Accept all three (Recommended) | user-turn:2026-12-14/Accept all three (Recommended) | sha256:1c2fa7afd57a2909b06e012f3015977e45f0d69323fc31a819bd4a397170c677 |
 | RISK-207 | risk-owner | accepted | komy | Accept (Recommended) | user-turn:2026-12-15/RISK-207: Accept (Recommended) | sha256:3647837b207662f595d575c0e9f5f03a5ce26f80ad144188cec69376f00bc043 |
 | RISK-228 | risk-owner | accepted | komy | Accept (Recommended): RISK-228 as written in design v036 | user-turn:2026-12-21/RISK-228 Accept (Recommended) | sha256:134082983664235ce6e3beac2ff61df5255c9ddd5646cbe977aabd151054c6c7 |
+| RISK-229 | risk-owner | accepted | komy | Accept the risks (Recommended) | user-turn:2026-12-30/Accept the risks (Recommended) | sha256:5095fa868024dd4e972d956a6d8030e1f3bdcd0a1b71a4f105066a5fe80bed16 |
+| RISK-230 | risk-owner | accepted | komy | Accept the risks (Recommended) | user-turn:2026-12-30/Accept the risks (Recommended) | sha256:9d56795ca69a2b9d591425f0cf137ef31495c4692a73b5d8f6014fddaacde3c8 |
 
 ## Coverage
 Coverage: handoff v054 sha256:a667d5610e9479a484a5eb9de3eecfaf7ba87652731d31368c3cb46de2510bf7: stage=handoff nodes=228 outcomes=1 requirements=100 verified=100 sliced=100 tasks=5
@@ -1176,3 +1180,5 @@ Coverage: handoff v054 sha256:a667d5610e9479a484a5eb9de3eecfaf7ba87652731d31368c
 | 2026-12-28T00:24:46Z | handoff-approval | ready-with-accepted-risks | lead | handoff v054 approved by komy (product-owner,risk-owner) against sha256:a667d5610e9479a484a5eb9de3eecfaf7ba87652731d31368c3cb46de2510bf7 |
 | 2026-12-29T18:52:29Z | ready-with-accepted-risks | slicing | delivery-slicer | gate 5 reopened by komy: SLICE-013 finished: TASK-056 to TASK-059 merged (PRs 70 to 73, main c95909a); TASK-060 hosted sitting run by komy 2026-12-29, tester PASS, hosted copy on c95909a with the planner on. komy chose to plan the next stage. Re-slice so SLICE-014 (harm pause) becomes the Now slice and plan its packet; place the carried items from docs/handover-2026-12-29-slice013.md (restore step, mail-send timeout, cleartext addresses); invalidated: delivery/v020 handoff/v054 |
 | 2026-12-30T00:04:45Z | slicing | design-rework | system-designer | gate 4 reopened by komy: komy answered Q-228 (a): the design adds, before SLICE-015, a time limit on sending alert mail and startup refusals for a missing Claude key, a missing model setting and a missing front-door setting (delivery draft v021 question 2; T-088 mail-send timeout carry; production front-door note). Q-227 (a), Q-229 (a), Q-230 (b) answered for the slicer; invalidated: design/v037 delivery/v020 handoff/v054 |
+| 2026-12-30T07:50:34Z | design-rework | design-review | architecture-reviewer | designer passes 039 to 041 for Q-228 (ADR-014 refusals, ADR-025 mail time limit); reviews design-037 and design-038 CHANGES_REQUESTED, findings fixed |
+| 2026-12-30T07:50:35Z | design-review | design-approval | human:komy (architect) | review design-039 PASS against v040 |

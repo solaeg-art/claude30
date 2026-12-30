@@ -1,6 +1,9 @@
 # Data and risk
 
-> Author: system designer. Gate 4 pass 038 (change-control T-084: in this
+> Author: system designer. Gate 4 pass 039 (komy's Q-228 answer: in this
+> file only two failure-mode rows, the new RISK-229 and RISK-230, VER-204,
+> the new VER-221, one sentence of "Requirement risks after design" and
+> this line changed). Pass 038 (change-control T-084: in this
 > file only the Logs row, RISK-201, VER-201 and this line changed). Pass 036 (design-033 F-090 to F-092 and
 > the full picture-money sweep: in this file only the abuse rows on
 > confirming and retries, the failure-mode rows on refused admissions and
@@ -378,10 +381,14 @@ adds no legal judgement of its own.
 | Harm report | Recorded by komy | New plans, step 2, pictures pause | Finding, table release, resume | komy |
 | Unapproved table version or malformed status record in production | Startup | Planner closed | Approve or fix, release | Building team; komy |
 | Host snapshot of the planner database | VER-019 | Copies may outlive 31 days | Turn off and delete | komy as data-owner |
+| Alert mail server silent (pass 039) | The send gives up after 10 silent seconds (ADR-025); error logged as today | That alert's email and text message are not sent; the farmer's page and the job are as without the alert | Planner request-path alerts are sent again at the next occurrence; a job's alert at its next run (RISK-229) | komy, by the next alert or the job heartbeat |
+| Claude key, model or front-door setting missing in production (pass 039) | Startup | Planner closed; the rest of the platform and deletion run | Set the value, restart the web process (ADR-014; RISK-230) | komy's page names the refusal |
 
 ## Requirement risks after design
 Each stays owned by the risk-owner (komy); the design adds treatments and
-accepts nothing. Rows whose wording changed in pass 012 (requirements v026
+accepts nothing. Pass 039 (Q-228) adds two design-stage risks, RISK-229
+and RISK-230, both `Residual: yes`, for komy's decision; no existing
+risk's wording changes, so earlier acceptances stand. Rows whose wording changed in pass 012 (requirements v026
 and review design-011): RISK-006 and RISK-020 (their requirement
 statements changed in v026, so komy's earlier acceptance does not carry
 over, v026 "Approval preconditions" point 5; F-063). Design-stage risks
@@ -716,6 +723,28 @@ Treatment: reduce: the money settings hold the alias exactly as DEC-046 names it
 Acceptance-owner: risk-owner
 Residual: yes
 
+## RISK-229 - An alert email cut off by the mail time limit, or a slow mail server, still delays or loses an alert
+Owning-gate: 4
+Links: FR-012, FR-018, NFR-002, CON-001, RISK-203, RISK-205
+Verification: VER-221, VER-202
+Statement: With ADR-025's 10-second limit, a silent mail server no longer holds a farmer's request or the worker without end, but (1) the alert whose email is cut off is not sent by text message either, because the platform's alert function sends the email first and queues the text message after it; a planner alert sent from a job is then held back for its de-duplication window if it has one, and one that happens only once is lost; (2) the limit bounds each wait on the mail server, not the whole send, so a server that answers every step just inside 10 seconds can hold a request longer, up to the web process's 120-second timeout; (3) the same limit applies to I-001's mails, so a mail that used to arrive after a long wait now fails; (4) a production mail sender other than Django's SMTP sender ignores the setting.
+Likelihood: low
+Impact: medium
+Treatment: reduce: the 10-second limit for every SMTP send (ADR-025 (1)); the planner's request-path alerts whole or nothing, so the next occurrence sends them again (ADR-025 (2)); the platform's job runner and every planner request-path caller already catch the error, so the page and the job go on; the job heartbeat alerts a stalled worker; a launch check of any non-SMTP mail sender's own time limit (ADR-025 (4)); VER-221 proves the limit and the whole-or-nothing rule on a test copy. Not treated: queuing the text message before the email, which needs existing lines of `apps/core/alerts.py` changed (ADR-015)
+Acceptance-owner: risk-owner
+Residual: yes
+
+## RISK-230 - Production opens the planner with a Claude key, model or front-door setting that is present but wrong
+Owning-gate: 4
+Links: BR-009, FR-012, FR-018, RISK-204, RISK-205
+Verification: VER-204, VER-203, VER-021
+Statement: ADR-014's pass-039 refusals check that the three settings hold a value, not that it is right: a wrong or revoked key or a mistyped model name passes startup, and every plan then ends as not made until komy acts; a front-door value that names the wrong host, or one that does not resolve, passes startup, and every visitor is then counted under the front door's own address, sharing one count of 5.
+Likelihood: low
+Impact: medium
+Treatment: reduce: a missing value refuses the switch and is named on komy's page (ADR-014, VER-204); a wrong key or model gives a lasting refusal at the first request, which alerts komy at once (alert (c), FR-012, VER-021); a front-door name that does not resolve raises "front-door not found" and a front door sending no forwarded address raises "front-door address missing" (ADR-013); VER-203's re-check on the production front door proves the value before the switch is turned on (SLICE-016); komy's page shows the turned-away count
+Acceptance-owner: risk-owner
+Residual: yes
+
 ## VER-201 - No plan link, picture key or answer in any log we keep
 Owning-gate: 4
 Links: BR-005, FR-006, RISK-201
@@ -739,8 +768,8 @@ Evidence-owner: tester (building team)
 
 ## VER-204 - Production refuses to run the planner when a launch condition is broken
 Owning-gate: 4
-Links: BR-009, FR-017, BR-012, RISK-202, RISK-206
-Method: automated test with production settings: startup refuses with a table version whose fingerprint has no approval record, a value without a source record, a loaded set failing the case-order test, a price older than 6 months when the switch is first turned on, an unapproved wording list, an arrangement mismatch, a Covered Model, `archive_mode` on, a malformed status record (including a launch time not in whole seconds UTC), a keeping-terms reference without an approved keeping line, or a gate provider other than the real one (ADR-021 (9)); production refuses planner requests while the money-settings fingerprint differs; with the switch off every planner and picture address answers the same 200 page and the sweep still deletes aged made-up plans with their pictures
+Links: BR-009, FR-017, BR-012, FR-018, RISK-202, RISK-206, RISK-230
+Method: automated test with production settings: startup refuses with a table version whose fingerprint has no approval record, a value without a source record, a loaded set failing the case-order test, a price older than 6 months when the switch is first turned on, an unapproved wording list, an arrangement mismatch, a Covered Model, `archive_mode` on, a malformed status record (including a launch time not in whole seconds UTC), a keeping-terms reference without an approved keeping line, or a gate provider other than the real one (ADR-021 (9)), or (pass 039) a Claude key, a Claude model setting or a trusted front-door setting that is unset, empty or spaces only, each case on its own with every other check passing, giving exactly its refusal name ("Claude key missing", "Claude model missing", "front-door setting missing") on komy's page with the switch set on and set off, the planner's addresses answering the same 200 "not available" page, a platform page answering as usual, and no value, made-up key or part of one on the page or in the captured log; with all three set to made-up values and every other check passing, the switch turns on; with test settings and none of the three set, no refusal applies; production refuses planner requests while the money-settings fingerprint differs; with the switch off every planner and picture address answers the same 200 page and the sweep still deletes aged made-up plans with their pictures
 Environment: test environment with production settings and made-up data
 Evidence-owner: tester (building team)
 
@@ -848,3 +877,10 @@ Links: CON-001, FR-009, BR-005, RISK-223
 Method: `git diff <Base-sha>` and a test inventory: the validator, limits gate, drift check, refusal composer, answer-limits copy, budget bands and their counters are removed, with each removed test named in a packet with the sponsor's allowance and the test now covering its property; the tests of deletion, log redaction, the link, cookies, identity, the router and grants and the four-call limit are byte-identical and pass, with **one named exception** (komy's choice after readiness-030 F-097): in `tests/test_planner_link.py` the single assertion `"<svg" in opened` (line 200 at base 1756d3c) may change, and only it; the diff shows no other changed line in that file or in any other kept privacy test; its packet names what it checked (a drawing was shown on the reopened plan page), the new step 1 assertion that the reopened step 1 page shows no drawing, and the SLICE-010 test that covers the drawing on step 2; the daily sweep no longer runs a limits check
 Environment: build
 Evidence-owner: tester (building team); inspection by architect
+
+## VER-221 - An alert email gives up after 10 silent seconds, and a planner alert cut off that way is sent again next time
+Owning-gate: 4
+Links: FR-012, FR-018, NFR-002, CON-001, RISK-203, RISK-229
+Method: automated test (pass 039, ADR-025): with production settings the mail time limit is 10 seconds and the mail sender is Django's SMTP sender; `git diff <Base-sha>` of `config/settings/base.py` shows only added lines at the file's end (at most one comment line and the one setting) and the kept tests `test_planner_task048_inventory.py::test_ac6_the_two_shared_files_only_add_lines_to_their_base` and `test_log_limits_deploy.py` pass unchanged; against a made-up local mail server on loopback that accepts the connection and never answers, `alerts.send` raises within 10 seconds plus a 5-second margin and queues no text message; a submit from the trusted front door with no forwarded address, and separately a made-up lasting refusal (alert (c)), each against that silent server, give the farmer the same page as with a working server, within the 120-second web timeout, leave no alert record, write no address or farmer text to the log, and a second such submit or refusal after the server answers again sends the alert once; a job whose alert meets the silent server ends within the same bound (its error caught by the job or recorded as a failed job, as today) and the worker's next job runs at its slot; the full suite passes (VER-013)
+Environment: test copy with made-up data, loopback only
+Evidence-owner: tester (building team)

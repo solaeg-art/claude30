@@ -1,6 +1,18 @@
 # System design
 
-> Author: system designer. **Gate 4 for the reworked planner**, pass 038
+> Author: system designer. **Gate 4 for the reworked planner**, pass 039
+> (2026-12-30): komy's answer to Q-228 ("Build them in now", gate 4
+> reopened by komy), changing only ADR-014 (three new production
+> refusals), the new ADR-025 (a time limit on sending alert mail), the
+> alerts row of "Integrations and public contracts", "Startup checks in
+> production" in "Deployment", two rows of the failure table, "Order of
+> edits to shared files" (one new row), one "Delegated to implementation"
+> line, a new "Change-control Q-228" section, "In plain words",
+> "Questions for komy", the readiness text and this header, and in `05`
+> two failure-mode rows, the new RISK-229 and RISK-230, VER-204 and the
+> new VER-221. Q-229 (a): runbook lines that say "ask the lead" stay as
+> they are; nothing here changes a runbook. Requirements v041 unchanged.
+> Pass 038
 > (2026-12-25): the change-control return from execution T-084 (TASK-054;
 > gate 4 reopened by komy), changing only ADR-005 (front door), a new
 > "Front-door logs (T-084)" section, "Order of edits to shared files", the
@@ -385,6 +397,28 @@ reading (below). The pictures still never appear on
 test copies, and in production only after your RISK-017 acceptance and
 the lawyer's written view, so at launch farmers may see only the drawing.
 
+**What pass 039 changes (your answer to Q-228, "Build them in now").**
+Two launch safeguards become part of the design, so a slice can build them
+before SLICE-015's packet and nothing is left to a hand check on launch
+day. First, sending you an alert email now has a time limit of 10
+seconds: if the mail server does not answer, the website gives up on that
+email instead of making the farmer's page (or the background jobs) wait
+with it. This is one added line in a shared settings file, so it applies
+to every email the website sends you, the group-buying ones too; nothing
+else in group-buying changes. Second, the live website will not open the
+planner if the Claude key, the Claude model setting or the front-door
+setting is missing; your planner page then names which one ("Claude key
+missing", "Claude model missing", "front-door setting missing"), never
+its value, and the rest of the website runs as usual. Without the
+front-door setting every visitor would share one count of 5 plans a day.
+What is left for you: accept two new small risks (RISK-229, RISK-230): when
+the time limit cuts an email off, that alert's text message is not sent
+either (the website's alert sender sends the email first), and the
+planner's alerts are tried again the next time the same problem happens;
+and a setting that is present but wrong is not caught at start, only by
+the alerts you already get. Your answer to Q-229 stands: the restore
+guide's "ask the lead" lines stay as they are.
+
 ## How the decisions and observations land
 | Input | Where it lands |
 | --- | --- |
@@ -564,7 +598,7 @@ imports no group-buying, farmer, party, order, SMS-content or rights module.
 | Fixed tables and records (DEC-037) | CSV table files, each with name and version; beside each version a source record (per value: source id, confidence, full page or excerpt, seller or not, month last checked; feed bag size; for density, warmth and air the sources set aside and komy's reason where a seller or excerpt is the only source) and komy's dated approval naming the version's fingerprint; later checker re-checks added to the same record (ADR-003) | product-owner approves; building team files | Every change is a new version and a new approval |
 | Status record (DEC-038) | A code-held record: company, RISK-017 acceptance reference, lawyer's written view reference, komy's rule (1 month after the start), and the three step references with the lawyer's finding; the launch time and first real sending time, copied in by the first release after each happens; the start is the earliest launch time held in the record or either database (ADR-021 (2)) | data-owner records through the planning team | A change is a release; the launch time is written by production itself and can never move later |
 | Wording list (Q-070) | Every fixed farmer-facing line other than the translator and lawyer texts: FR-009 lines, busy and pause messages, loss and setup lines, top line and the two "not enough" lines, restock, dip and payback templates with named slots, labels, the illustration-only and failed-picture lines, the borrowed-from-layers line, the no-figure line and the old-range flag; the shared pause message and the late-confirmer message (no end date, ADR-023 (6)); the drawing's label for a house part with no source, `drawing.part_not_to_scale` (Q-192, ADR-011 (3a)); the drawing's texture line `drawing.textures_material_only` and symbol line `drawing.symbol_not_to_scale` (pass 021, ADR-011 (8b), (8f)); the feeders, drinkers and bird names per type for the picture request (ADR-022 (2)); the band line `picture.band_not_your_size` (Q-193 Ruling B, ADR-022 (6) (B3)); fingerprint with komy's approval (ADR-023) | product-owner approves | Changed entry, new fingerprint, new approval; the build's pinned fixture lines (VER-214) stop an entry that would change a rule |
-| Alerts | `alerts.send(kind, message)`, counts only: (a), (b), (c), harm pause, resume refused or unfinished, rate unset, front-door address missing, job heartbeat, picture loop stalled, picture lasting refusal, picture model version changed, picture cost above most-cost, picture usage missing (ADR-022 (4)), picture budget passed (Q-216), picture hold below cost at this rate (design-032 F-089), table approval missing, case-order failure, status deadline in 7 days and stop in force, launch time not yet in the status record (daily) | Building team; komy receives | Existing function |
+| Alerts | `alerts.send(kind, message)`, counts only: (a), (b), (c), harm pause, resume refused or unfinished, rate unset, front-door address missing, job heartbeat, picture loop stalled, picture lasting refusal, picture model version changed, picture cost above most-cost, picture usage missing (ADR-022 (4)), picture budget passed (Q-216), picture hold below cost at this rate (design-032 F-089), table approval missing, case-order failure, status deadline in 7 days and stop in force, launch time not yet in the status record (daily) | Building team; komy receives | Existing function, unchanged; from pass 039 every email it sends gives up after ADR-025's 10-second mail time limit, and a planner alert sent inside a farmer's request (alert (c), front-door address missing, front-door not found) is whole or nothing, as TASK-058's alert (c) already is: a send that fails or passes the limit leaves no alert record that would hold back the next try (ADR-025) |
 | Visitor address | Rightmost `X-Forwarded-For` from the trusted front door only (ADR-013) | Building team | Re-checked on the production front door (SPIKE-006) |
 | Money settings | Claude model, prices and step limits; picture model alias and the version SPIKE-012 recorded, `complexity`, size, quality and per-picture price, the picture hold in KES (Q-219) and the per-plan picture limit in KES (Q-220), checked as 3 holds at most the limit (the 7-day release is a requirement rule in code, not a setting); fingerprint recorded in the platform database; a change runs the re-sizing step (flow 17) | Building team; sponsor | A change is a release with the step |
 
@@ -679,8 +713,16 @@ the schema owner (existing step).
   well-formed (ADR-021) and, when it holds a launch time, no database holds
   a different one, and its launch time is in whole seconds UTC (ADR-014,
   design-011 F-068); the picture stand-in is off; the real gate provider
-  is in place, not the test seam (ADR-021 (9)). A failed check keeps the
+  is in place, not the test seam (ADR-021 (9)); and (pass 039, Q-228)
+  the Claude key, the Claude model setting and the trusted front-door
+  setting each hold a value ("Claude key missing", "Claude model
+  missing", "front-door setting missing", ADR-014). A failed check keeps the
   planner closed and names itself on komy's page.
+- **Mail time limit (pass 039, ADR-025).** Every email the platform
+  sends, alerts to komy included, gives up after 10 seconds of silence
+  from the mail server at any step, on every copy that uses the SMTP
+  mail sender; the alert's text message is only queued in the request and
+  sent by the worker, as at the base.
 
 ```mermaid
 flowchart TB
@@ -1298,6 +1340,8 @@ details, or the picture loop's minute check (a lost "wanted" write, and
 | Planner database | Lost | Recreated empty the same day; set-asides of lost plans released within about 3 hours after recreation; pictures lost with their plans |
 | Month row | First request of a month races | Unique key; the loser re-reads |
 | Exchange rate | Unset | No plan starts; busy; daily alert |
+| Alert email (pass 039) | Mail server silent at a step, or refusing | The send gives up after 10 seconds of silence at that step (ADR-025) and raises an error the caller already handles: the farmer's page is the one it would be without the alert, a job is recorded failed and retried at its next slot; the alert's text message is not queued, because the alert function sends the email first; a planner alert sent inside a farmer's request leaves no alert record, so the next occurrence sends it again (RISK-229) |
+| Production start (pass 039) | Claude key, Claude model setting or trusted front-door setting empty or unset | Startup refuses the switch: the planner stays closed, the rest of the platform and the planner's deletion keep running, and komy's page names the refusal and the setting's name, never a value (ADR-014); recovery is setting the value and restarting, no release needed (RISK-230) |
 
 Consistency model: two databases, no cross-database transaction. Money,
 the harm pause, the day count and both pots are decided in the platform
@@ -1506,6 +1550,7 @@ as added lines only:
 | `docs/runbooks/restore.md` | The planner's restore steps of "Rollback", as one added block of I-002's own lines inside the runbook's "## Restore" list, after step 4 and before step 5 (which starts the worker and the web process), its first line turning the planner switch off or confirming it off (design-022 F-075), placed and ordered as "Rollback" states; no existing or I-001 line removed, changed or moved (Q-088 A, Q-175, ADR-018) |
 
 | `deploy/server/Caddyfile` (T-084, ADR-005 "Front door") | Exactly these added lines inside the global options block, directly after the `{$CADDY_GLOBAL}` line, with at most one added comment line above them: `log default {`, `exclude http.log.error http.handlers`, `}` (tab-indented as the file is). No other line added, changed, removed or moved; `git diff <Base-sha>` of the file shows added lines only |
+| `config/settings/base.py` (pass 039, ADR-025, Q-228) | One added settings line giving Django's SMTP mail sender a time limit of 10 seconds (`EMAIL_TIMEOUT`), with at most one added comment line, placed at the end of the file after every existing line, so the kept test `tests/test_planner_task048_inventory.py::test_ac6_the_two_shared_files_only_add_lines_to_their_base` (the file must start with its Base-sha text) and `tests/test_log_limits_deploy.py` (it reads `LOGGING` from this file) pass unchanged. Why this file: the hang is in the platform's alert function `apps/core/alerts.py`, which calls Django's `send_mail` with no time limit (read at c95909a), and the only places to bound it are this setting or a change to existing lines of that function; the setting is an added line in a file I-002 already changes, while `apps/core/alerts.py` would need existing lines changed, which ADR-015 does not allow, so `apps/core/alerts.py` stays unchanged. It changes I-001's mail too (the daily refused-attempt list, the weekly digest and every platform alert give up after 10 silent seconds instead of waiting without end), so the packet names the sponsor's allowance (CON-001 "unless a later packet explicitly allows"). No other `config/` file changes: `production.py`, `hosted_staging.py` and the test settings inherit or override it as they do today, and the three new refusals of ADR-014 need no shared file: the checks read the Claude key and model exactly where the real Claude path reads them, in the planner's own code, with no line in any settings file (the kept test `tests/test_planner_client.py::test_ac4_no_covered_model_is_configured_in_any_settings_module` forbids `PLANNER_MODEL` there) |
 | `tests/test_log_limits_deploy.py` (I-001 TASK-011's test) | Only the `"deploy/server/Caddyfile": "<sha256>"` value in `BASE_SHA256` changes, to the digest of the changed Caddyfile; every other line, including `test_no_access_log_or_client_address_field_in_the_five_places`, stays byte-identical and still passes (the added text contains none of its banned words: `log default {` does not match its `log {` pattern). Needs the sponsor's allowance in the packet (CON-001) |
 
 No template, style, URL or deploy file outside the planner changes, except
@@ -1574,6 +1619,56 @@ merged and deployed before TASK-032 and TASK-054's sitting, and
 `deploy/server/Caddyfile` plus the one test line become allowed shared
 paths with exactly the change above; the guide's K39 to K41 then expect 0
 matches.
+
+## Change-control Q-228
+Addressed: komy's answer to Q-228 (delivery draft v021 question 2;
+MANIFEST.md gate 4 reopen of 2026-12-30T00:04:45Z, receipt
+user-turn:2026-12-30/Build them in now), carrying T-088's lead carry (an
+alert email that hangs holds the farmer's request; TASK-057's front-door
+alerts too), T-088's lead reading of FR-012 (a missing key or model on
+the real path ends every plan as "no answer" with no alert (c)) and
+T-087's production front-door note (unset, every visitor shares the front
+door's own count of 5).
+Changed: ADR-014 (three production refusals), new ADR-025 (mail time
+limit, request-path planner alerts whole or nothing), the alerts row,
+"Startup checks in production" and "Mail time limit" in "Deployment",
+two failure rows, one "Order of edits to shared files" row, one
+delegated line; in `05` two failure-mode rows, RISK-229, RISK-230,
+VER-204 and VER-221.
+Read at c95909a (read-only): `apps/core/alerts.py` records the alert,
+calls Django's `send_mail` with no time limit, then only queues the text
+message (the worker sends it), so only the email can hold a request; no
+`config/settings/*.py` sets `EMAIL_TIMEOUT`, and production's mail
+sender defaults to SMTP; `apps/planner/claude_alerts.py` already sends
+alert (c) whole or nothing, `apps/planner/address_limit.py` sends the two
+front-door alerts outside a transaction (a failed send leaves a record
+that holds the next try back 24 hours); `PLANNER_AI_CREDENTIAL` and
+`PLANNER_MODEL` are read by `apps/planner/client.py` and set in no
+settings file; the front-door setting is `NAKURU_PLANNER_FRONT_DOOR`
+(settings name `PLANNER_FRONT_DOOR`); the platform's job runner and every
+planner request-path caller already catch an error from the alert
+function.
+Why 10 seconds: the Claude budget is 90 seconds inside the web process's
+120-second timeout (DEC-012), so a request whose Claude call used its
+whole budget and then meets a silent mail server still ends by about 100
+seconds; a working mail server answers each step in well under a second.
+The limit bounds each wait, not the whole send: a server that answers
+every step just inside 10 seconds could hold a request longer (named in
+RISK-229).
+Shared files: `config/settings/base.py` only, one added line at the end
+(why not `apps/core/alerts.py`: see "Order of edits to shared files");
+no other `config/` file, no `deploy/` file, no runbook. The ADR-014
+refusals and the whole-or-nothing rule are planner-only code.
+For the slicer: SLICE-015 (or an earlier slice) builds ADR-025 and the
+three refusals with VER-204's added cases and VER-221; its packet names
+`config/settings/base.py` with exactly the line above as an allowed
+shared path with the sponsor's allowance (CON-001, ADR-015), so SLICE-015's
+"no shared file is edited" lines for ADR-015, RISK-207 and RISK-203 change;
+SLICE-016's guided checks of the key and model settings and the mail
+timeout's named limit are then covered by these (the slicer's to record), while VER-203's production
+front-door re-check (the value right, not only present) stays in
+SLICE-016. The production environment must hold the front-door value
+before the switch can turn on (TASK-060 set it on the hosted test copy).
 
 ## Rollback
 Code: redeploy the previous image; the switch off hides the planner at once
@@ -1809,9 +1904,22 @@ ADRs:
   word gap is left.
 - Table column layout and the record file format within ADR-003's content.
 - Alert de-duplication windows within "Observability".
+- (pass 039) Where the three new startup refusals of ADR-014 sit in the
+  planner's own code and how production supplies the Claude key and model
+  values, as long as the checks read exactly the values the real Claude
+  path and the address rule use, no settings file holds `PLANNER_MODEL`
+  (kept test `test_ac4_no_covered_model_is_configured_in_any_settings_module`),
+  and komy's page shows the refusal and the setting's name, never a value;
+  how the request-path planner alerts are made whole or nothing (ADR-025).
 - Back-office labels; farmer-facing words come from the wording list.
 
 ## Questions for komy
+**Pass 039.** No new question. Q-228 is answered ("Build them in now",
+user-turn:2026-12-30/Build them in now) and built into ADR-014 and
+ADR-025; Q-229 is answered (a), so no runbook line changes. The 10-second
+mail time limit is the designer's value ("Change-control Q-228"), approved
+or changed with the design.
+
 **Pass 034.** No new question. Q-216 below is answered: komy chose (A)
 "Stop all pictures" (user-turn:2026-12-21/Change my answer), and
 requirements v041 carries it with his answers Q-217 (A) (pictures made
@@ -2538,6 +2646,10 @@ resolves design-032 F-087 to F-089 ("Review design-032 findings"); RISK-217
 is reworded again, so komy's risk-owner decision is on its pass-035
 wording. Pass 036 resolves design-033 F-090 to F-092 and sweeps every
 design file ("Review design-033 findings"); RISK-217 and RISK-228 are
-unchanged in this pass. Ready to
+unchanged in this pass. Pass 039 builds komy's Q-228 answer (ADR-014's
+three refusals, ADR-025) against approved requirements v041 unchanged;
+before design approval komy, as risk-owner, decides on the new RISK-229
+and RISK-230 (Residual: yes), and, as sponsor, the packet's allowance for
+the one `config/settings/base.py` line follows CON-001. Ready to
 freeze for architecture review once
 the lead's structural check passes.

@@ -301,6 +301,7 @@ Current-handoff: v008
 | Q-172 | non-blocking | 6 | Reading R-C: registration ages count only time on working days, in whole days rounded down, and a submission made on a weekend or holiday starts counting at 00:00 Kenya time on the next working day. Agree? | komy | lead | at handoff approval for SLICE-013 | answered | Agree (Recommended) | komy; user-turn:2026-12-29/Q-172: Agree (Recommended) |
 | Q-173 | non-blocking | 6 | T-030 (TASK-007) plan: approve the sign-up spec with the same builder and tester setup (task-only tester permissions)? | komy | lead | before T-030 starts | answered | Approve plan | komy; user-turn:2026-12-29/Approve plan (T-030) |
 | Q-174 | non-blocking | 6 | T-030 review pass 1 PASS with four low findings: phone format help, the missing-text check, the jest version, and the non-JSON error read. Fix them before merge or merge now? | komy | lead | before T-030 merge | answered | Fix them first | komy; user-turn:2026-12-29/Fix them first |
+| Q-175 | non-blocking | 6 | T-031 (TASK-008): what does the landlord-only account show after uploading its ID, and is the plan approved with the same builder and tester setup? | komy | lead | before T-031 starts | answered | Awaiting approval (Recommended), with a line that the ID is checked when a home is listed, kept out of the queue. Approve plan (Recommended). | komy; user-turn:2026-12-30/Awaiting approval (Recommended), Approve plan (Recommended) |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |

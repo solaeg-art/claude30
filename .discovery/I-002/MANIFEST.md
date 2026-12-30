@@ -15,7 +15,7 @@ Current-owner: delivery-slicer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: design v040 approved; delivery draft v021 revised against it (SLICE-014 Now, Q-228 work in SLICE-015) → next: delivery-slicer
+Latest-handoff: delivery v021 approved by komy (product-owner,delivery-rep) against sha256:f0115c12f5a8afb209e791c79110500ae1a2fc7842c4f91fb3c8a50f49fad3cb; draft the Now-slice handoff packet → next: delivery-slicer
 
 ## Profile
 Profile: sensitive
@@ -55,7 +55,7 @@ Agent-toolkit-commit: 2db06e7f2ed25721f86de3aa95561f166d9c67c8
 ## Baselines
 Current-requirements: v041
 Current-design: v040
-Current-delivery: v020
+Current-delivery: v021
 Current-handoff: v054
 
 | Key | Type | Version | Hash | State |
@@ -215,7 +215,7 @@ Current-handoff: v054
 | design/v038 | design | v038 | sha256:7b9e1eb10b58eceeb698c4c29c2512dd57c68b19f8a8ff60e96fd628df37888d | withdrawn |
 | design/v039 | design | v039 | sha256:811a338214b0968146255b89507bcb34ef6d44fb58ed124b01664426c099c8a5 | withdrawn |
 | design/v040 | design | v040 | sha256:420cef7607e03aeb587cc4a80e5f46e9f4fee25e90a01def48d186c4c182d63a | approved |
-| delivery/v021 | delivery | v021 | sha256:f0115c12f5a8afb209e791c79110500ae1a2fc7842c4f91fb3c8a50f49fad3cb | candidate |
+| delivery/v021 | delivery | v021 | sha256:f0115c12f5a8afb209e791c79110500ae1a2fc7842c4f91fb3c8a50f49fad3cb | approved |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -302,6 +302,7 @@ Current-handoff: v054
 | design/v040 | sha256:420cef7607e03aeb587cc4a80e5f46e9f4fee25e90a01def48d186c4c182d63a | komy | architect | 2026-12-30T07:50:39Z | Approve design (Recommended) | user-turn:2026-12-30/Approve design (Recommended) | architect: ADR-014's three new production refusals (Claude key, Claude model, front-door setting missing) and ADR-025's mail time limit (EMAIL_TIMEOUT = 10 in config/settings/base.py, one request-path send of each kind at a time per worker, 15-minute hold after a failed send) become fixed, with the 10-second and 15-minute values; delivery and handoff are redone next |
 | design/v040 | sha256:420cef7607e03aeb587cc4a80e5f46e9f4fee25e90a01def48d186c4c182d63a | komy | risk-owner | 2026-12-30T07:50:43Z | Accept the risks (Recommended) | user-turn:2026-12-30/Accept the risks (Recommended) | risk-owner: RISK-229 (pass-041 wording) and RISK-230 accepted as residual; RISK-201, RISK-217, RISK-228 and the other accepted risks stay as accepted, unchanged in wording |
 | design/v040 | sha256:420cef7607e03aeb587cc4a80e5f46e9f4fee25e90a01def48d186c4c182d63a | komy | data-owner | 2026-12-30T07:51:49Z | Approve (Recommended) | user-turn:2026-12-30/Data Approve (Recommended) | data-owner: the new refusals and the launch inspection record only setting names, the mail sender's name and EMAIL_TIMEOUT, never a key, password, host or address |
+| delivery/v021 | sha256:f0115c12f5a8afb209e791c79110500ae1a2fc7842c4f91fb3c8a50f49fad3cb | komy | product-owner,delivery-rep | 2026-12-30T08:00:50Z | Approve map (Recommended) | user-turn:2026-12-30/Approve map (Recommended) | product-owner: SLICE-013 is done; SLICE-014 (harm pause) is the Now slice with one small-fixes task (Q-227) and no hosted sitting (Q-230); Q-228's refusals and mail time limit are SLICE-015's first building work; SLICE-016 Later; delivery-rep: the SLICE-014 packet is planned next; Q-231 (a) answered: the small design addition for re-inspection goes to the designer before the SLICE-016 packet |
 
 ## Questions
 | ID | Class | Gate | Question | Answer-owner | Resolution-owner | Due | State | Answer | Receipt |
@@ -536,7 +537,7 @@ Current-handoff: v054
 | Q-228 | non-blocking | 5 | Add to the design an alert mail-send time limit and startup refusals for a missing Claude key, model setting or front-door setting before SLICE-015 (a), or keep them as guided SLICE-016 launch checks (b)? (delivery v021 question 2) | architect | lead | before the SLICE-014 packet | answered | Build them in now | komy; user-turn:2026-12-30/Build them in now |
 | Q-229 | non-blocking | 5 | Leave the runbook lines that say 'ask the lead' (a), or have the design allow updating them to name the commands (b)? (delivery v021 question 3) | architect | lead | before the SLICE-014 packet | answered | Leave as is (Recommended) | komy; user-turn:2026-12-30/Leave as is (Recommended) |
 | Q-230 | non-blocking | 5 | End SLICE-014 with a short hosted sitting where komy practises pause and resume (a), or no sitting (b)? (delivery v021 question 4) | product-owner | lead | before the SLICE-014 packet | answered | No session (Recommended) | komy; user-turn:2026-12-30/No session (Recommended) |
-| Q-231 | non-blocking | 4 | Should a later change to GUNICORN_CMD_ARGS or NAKURU_EMAIL_BACKEND on production re-run VER-221's launch inspection (a, a small design addition), or not (b)? (delivery v021 question 5, from design-039 observation 1) | architect | lead | before the SLICE-016 packet | open | — | none |
+| Q-231 | non-blocking | 4 | Should a later change to GUNICORN_CMD_ARGS or NAKURU_EMAIL_BACKEND on production re-run VER-221's launch inspection (a, a small design addition), or not (b)? (delivery v021 question 5, from design-039 observation 1) | architect | lead | before the SLICE-016 packet | answered | Yes, re-check (Recommended) | komy; user-turn:2026-12-30/Yes, re-check (Recommended) |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |
@@ -651,7 +652,7 @@ Current-handoff: v054
 | RISK-230 | risk-owner | accepted | komy | Accept the risks (Recommended) | user-turn:2026-12-30/Accept the risks (Recommended) | sha256:9d56795ca69a2b9d591425f0cf137ef31495c4692a73b5d8f6014fddaacde3c8 |
 
 ## Coverage
-Coverage: design v040 sha256:420cef7607e03aeb587cc4a80e5f46e9f4fee25e90a01def48d186c4c182d63a: stage=design nodes=218 outcomes=1 requirements=102 verified=102 sliced=0 tasks=0
+Coverage: delivery v021 sha256:f0115c12f5a8afb209e791c79110500ae1a2fc7842c4f91fb3c8a50f49fad3cb: stage=delivery nodes=227 outcomes=1 requirements=102 verified=102 sliced=102 tasks=0
 
 ## Invalidations
 | When | From-gate | Impact | Invalidated | Reason | Human | Receipt |
@@ -1187,3 +1188,5 @@ Coverage: design v040 sha256:420cef7607e03aeb587cc4a80e5f46e9f4fee25e90a01def48d
 | 2026-12-30T07:50:35Z | design-review | design-approval | human:komy (architect) | review design-039 PASS against v040 |
 | 2026-12-30T07:51:49Z | design-approval | design-approved | delivery-slicer | design v040 approved by komy (data-owner) against sha256:420cef7607e03aeb587cc4a80e5f46e9f4fee25e90a01def48d186c4c182d63a |
 | 2026-12-30T07:59:35Z | design-approved | slicing | delivery-slicer | design v040 approved; delivery draft v021 revised against it (SLICE-014 Now, Q-228 work in SLICE-015) |
+| 2026-12-30T08:00:49Z | slicing | delivery-approval | human:komy (product-owner) | delivery v021 frozen, verify-handoff --delivery ok against requirements v041 and design v040 |
+| 2026-12-30T08:00:50Z | delivery-approval | slicing | delivery-slicer | delivery v021 approved by komy (product-owner,delivery-rep) against sha256:f0115c12f5a8afb209e791c79110500ae1a2fc7842c4f91fb3c8a50f49fad3cb; draft the Now-slice handoff packet |

@@ -1,6 +1,14 @@
 # System design
 
-> Author: system designer. **Gate 4 for the reworked planner**, pass 040
+> Author: system designer. **Gate 4 for the reworked planner**, pass 041
+> (2026-12-30): the rework of pass 040 after review design-038 (F-097),
+> changing only ADR-025 ((2a), Consequences), the alerts row, the NFR-002
+> trace row, "Web process" and "Mail time limit" in "Deployment", the
+> "Alert email" failure row, "Change-control Q-228", one "Delegated to
+> implementation" line, the F-094 row of "Review design-037 findings", a
+> new "Review design-038 findings", "Questions for komy", the readiness
+> text and this header, and in `05` one failure-mode row, RISK-229 and
+> VER-221. Requirements v041 unchanged. Pass 040
 > (2026-12-30): the rework of pass 039 after review design-037 (F-094 to
 > F-096 and two observations), changing only ADR-025 ((2a) new, (4),
 > Context, Consequences), the alerts row, "Mail time limit" in
@@ -531,7 +539,7 @@ design-stage checks in `05-data-and-risk.md`.
 | FR-025 picture budget pause | Picture pot; 7-day release, pause press and held result as for the Claude pot; late confirmation judged once; shared pause message; pot state and refilling signalled on komy's page; KES picture hold confirmed with the per-plan limit; excess, pass, stop-all and one rule ("Money rules", Q-216 to Q-222) | ADR-019, ADR-007, ADR-020 | VER-037, VER-216, VER-220 |
 | FR-026 hosted test copy sends nothing real | Test copies hold no picture key; stand-in only off production, never in production | ADR-022, ADR-021 | VER-038, VER-217 |
 | NFR-001 light pages | Server pages without script; drawing as inline SVG; pictures compressed; the big first picture is the same file, at most 300 KB; pictures 2 and 3 lazy-loaded (pass 021) | ADR-011, ADR-020 | VER-010 |
-| NFR-002 result time | 90-second Claude budget; pictures in parallel in the worker; the Confirm request waits up to 110 seconds after the press for its pictures; measured as pages sent with all pictures; step 1 timing includes cut-plan submits (Q-182); (pass 039, 040) an alert email waits at most 10 silent seconds a step, and at most once per alert kind per web process in 15 minutes, so a silent mail server neither holds every submit nor stalls other pages | ADR-006, ADR-020, ADR-025 | VER-011, VER-216, VER-202, VER-221 |
+| NFR-002 result time | 90-second Claude budget; pictures in parallel in the worker; the Confirm request waits up to 110 seconds after the press for its pictures; measured as pages sent with all pictures; step 1 timing includes cut-plan submits (Q-182); (pass 039, 040) an alert email waits at most 10 silent seconds a step, and at most once per alert kind per web worker in 15 minutes (twice site-wide with 2 workers; pass 041), so a silent mail server neither holds every submit nor stalls other pages, with 8 threads per worker (ADR-025 (2a)) | ADR-006, ADR-020, ADR-025 | VER-011, VER-216, VER-202, VER-221 |
 | NFR-003 deletion on time | Hourly sweep in every switch state | ADR-002, ADR-014 | VER-006 |
 | NFR-004 links not guessable | 256-bit token, hash stored; picture keys 128-bit, hash stored | ADR-005 | VER-012 |
 | NFR-005 Claude spend within the cap | Claude pot with the 7-day release | ADR-007 | VER-008, VER-220 |
@@ -616,7 +624,7 @@ imports no group-buying, farmer, party, order, SMS-content or rights module.
 | Fixed tables and records (DEC-037) | CSV table files, each with name and version; beside each version a source record (per value: source id, confidence, full page or excerpt, seller or not, month last checked; feed bag size; for density, warmth and air the sources set aside and komy's reason where a seller or excerpt is the only source) and komy's dated approval naming the version's fingerprint; later checker re-checks added to the same record (ADR-003) | product-owner approves; building team files | Every change is a new version and a new approval |
 | Status record (DEC-038) | A code-held record: company, RISK-017 acceptance reference, lawyer's written view reference, komy's rule (1 month after the start), and the three step references with the lawyer's finding; the launch time and first real sending time, copied in by the first release after each happens; the start is the earliest launch time held in the record or either database (ADR-021 (2)) | data-owner records through the planning team | A change is a release; the launch time is written by production itself and can never move later |
 | Wording list (Q-070) | Every fixed farmer-facing line other than the translator and lawyer texts: FR-009 lines, busy and pause messages, loss and setup lines, top line and the two "not enough" lines, restock, dip and payback templates with named slots, labels, the illustration-only and failed-picture lines, the borrowed-from-layers line, the no-figure line and the old-range flag; the shared pause message and the late-confirmer message (no end date, ADR-023 (6)); the drawing's label for a house part with no source, `drawing.part_not_to_scale` (Q-192, ADR-011 (3a)); the drawing's texture line `drawing.textures_material_only` and symbol line `drawing.symbol_not_to_scale` (pass 021, ADR-011 (8b), (8f)); the feeders, drinkers and bird names per type for the picture request (ADR-022 (2)); the band line `picture.band_not_your_size` (Q-193 Ruling B, ADR-022 (6) (B3)); fingerprint with komy's approval (ADR-023) | product-owner approves | Changed entry, new fingerprint, new approval; the build's pinned fixture lines (VER-214) stop an entry that would change a rule |
-| Alerts | `alerts.send(kind, message)`, counts only: (a), (b), (c), harm pause, resume refused or unfinished, rate unset, front-door address missing, job heartbeat, picture loop stalled, picture lasting refusal, picture model version changed, picture cost above most-cost, picture usage missing (ADR-022 (4)), picture budget passed (Q-216), picture hold below cost at this rate (design-032 F-089), table approval missing, case-order failure, status deadline in 7 days and stop in force, launch time not yet in the status record (daily) | Building team; komy receives | Existing function, unchanged; from pass 039 every email it sends gives up after ADR-025's 10-second mail time limit, and a planner alert sent inside a farmer's request (alert (c), front-door address missing, front-door not found) is whole or nothing, as TASK-058's alert (c) already is: a send that fails or passes the limit leaves no alert record that would hold back the next try, and each web process then holds that kind back for 15 minutes and never runs two sends of one kind at once, so a lasting fault cannot make every submit wait on mail (ADR-025 (2), (2a)) |
+| Alerts | `alerts.send(kind, message)`, counts only: (a), (b), (c), harm pause, resume refused or unfinished, rate unset, front-door address missing, job heartbeat, picture loop stalled, picture lasting refusal, picture model version changed, picture cost above most-cost, picture usage missing (ADR-022 (4)), picture budget passed (Q-216), picture hold below cost at this rate (design-032 F-089), table approval missing, case-order failure, status deadline in 7 days and stop in force, launch time not yet in the status record (daily) | Building team; komy receives | Existing function, unchanged; from pass 039 every email it sends gives up after ADR-025's 10-second mail time limit, and a planner alert sent inside a farmer's request (alert (c), front-door address missing, front-door not found) is whole or nothing, as TASK-058's alert (c) already is: a send that fails or passes the limit leaves no alert record that would hold back the next try, and each web worker then holds that kind back for 15 minutes and never runs two sends of one kind at once (per worker, so twice site-wide with 2 workers; pass 041), so a lasting fault cannot make every submit wait on mail (ADR-025 (2), (2a)) |
 | Visitor address | Rightmost `X-Forwarded-For` from the trusted front door only (ADR-013) | Building team | Re-checked on the production front door (SPIKE-006) |
 | Money settings | Claude model, prices and step limits; picture model alias and the version SPIKE-012 recorded, `complexity`, size, quality and per-picture price, the picture hold in KES (Q-219) and the per-plan picture limit in KES (Q-220), checked as 3 holds at most the limit (the 7-day release is a requirement rule in code, not a setting); fingerprint recorded in the platform database; a change runs the re-sizing step (flow 17) | Building team; sponsor | A change is a release with the step |
 
@@ -629,7 +637,18 @@ the schema owner (existing step).
   copies: a second database in the existing database container. Pictures
   are rows in it (ADR-020).
 - **Web process.** 2 workers with threads and a 120-second timeout from the
-  environment (DEC-012); SPIKE-004 passed in SLICE-001.
+  environment (DEC-012); SPIKE-004 passed in SLICE-001. (Pass 041,
+  design-038 F-097, read at c95909a.) Each worker is a separate gunicorn
+  process with its own memory. The command `gunicorn config.wsgi --bind
+  0.0.0.0:8000 --workers 2` (`deploy/server/compose.yaml`, the
+  `Dockerfile`, the hosted runbook) sets only the worker count, and a kept
+  test forbids `--threads`, `--timeout` and `GUNICORN_CMD_ARGS` in the
+  compose file; the thread and timeout values come from the environment's
+  `GUNICORN_CMD_ARGS`, which no deploy file in the repository sets. The
+  repository's value is `--threads 8 --timeout 120` (`ENV_VALUES` in
+  `tests/test_planner_threads.py`, the value SPIKE-004's and the timed
+  runs' servers use): 8 threads per worker, 16 web threads site-wide.
+  VER-221's launch inspection records production's values.
 - **Worker process.** Unchanged command and service. One new entry in the
   job list keeps the planner picture loop running inside the worker
   process (ADR-020); the hourly planner sweep stays.
@@ -744,8 +763,10 @@ the schema owner (existing step).
   from its environment (`NAKURU_EMAIL_BACKEND`, SMTP when unset); VER-221's
   launch inspection checks that value on production before the switch is
   first turned on (ADR-025 (4)). A request-path planner alert whose send
-  fails is held back 15 minutes in that web process, with at most one
-  send of a kind at a time (ADR-025 (2a)).
+  fails is held back 15 minutes in that web worker, with at most one
+  send of a kind at a time in it (ADR-025 (2a)); the 2 workers keep
+  their own holds, so site-wide each kind is tried at most twice in 15
+  minutes (pass 041).
 
 ```mermaid
 flowchart TB
@@ -1363,7 +1384,7 @@ details, or the picture loop's minute check (a lost "wanted" write, and
 | Planner database | Lost | Recreated empty the same day; set-asides of lost plans released within about 3 hours after recreation; pictures lost with their plans |
 | Month row | First request of a month races | Unique key; the loser re-reads |
 | Exchange rate | Unset | No plan starts; busy; daily alert |
-| Alert email (pass 039) | Mail server silent at a step, or refusing | The send gives up after 10 seconds of silence at that step (ADR-025) and raises an error the caller already handles: the farmer's page is the one it would be without the alert, a job is recorded failed and retried at its next slot; the alert's text message is not queued, because the alert function sends the email first; a planner alert sent inside a farmer's request leaves no alert record, and its web process skips that kind for 15 minutes and while one send of it is running, so the first occurrence after the hold sends it again and repeated submits do not each wait (ADR-025 (2a), RISK-229) |
+| Alert email (pass 039) | Mail server silent at a step, or refusing | The send gives up after 10 seconds of silence at that step (ADR-025) and raises an error the caller already handles: the farmer's page is the one it would be without the alert, a job is recorded failed and retried at its next slot; the alert's text message is not queued, because the alert function sends the email first; a planner alert sent inside a farmer's request leaves no alert record, and its web worker skips that kind for 15 minutes and while one send of it is running in that worker (twice site-wide per 15 minutes with 2 workers; pass 041), so the first occurrence after the hold sends it again and repeated submits do not each wait (ADR-025 (2a), RISK-229) |
 | Production start (pass 039) | Claude key, Claude model setting or trusted front-door setting empty or unset | Startup refuses the switch: the planner stays closed, the rest of the platform and the planner's deletion keep running, and komy's page names the refusal and the setting's name, never a value (ADR-014); recovery is setting the value and restarting, no release needed (RISK-230) |
 
 Consistency model: two databases, no cross-database transaction. Money,
@@ -1685,16 +1706,28 @@ let a lasting trigger (a front door that stops forwarding the address, or
 whose name does not resolve, which can pass startup, RISK-230; or a lasting
 Claude refusal) send the alert on every submit while mail is silent, each
 submit waiting at least 10 seconds, and the front-door ones outside the
-admission limit. ADR-025 (2a) bounds this in each web process: one send
-of a kind at a time (others skip it at once) and a 15-minute hold of that
-kind after a failed send. While mail is silent, each web process then has
-at most 2 threads outside admission waiting on mail at any moment, each
-front-door kind at most once in 15 minutes, and alert (c) holds at most
-one planner slot once in 15 minutes. Why 15 minutes: short enough that an
-alert reaches komy soon after the mail server recovers, long enough that
-a whole web process's waits on a silent server are a few per hour, not
-one per submit. VER-221 sends repeated submits against the silent server
-and measures platform pages with VER-202's 2-second bound.
+admission limit. ADR-025 (2a) bounds this in each web worker (each of
+the 2 gunicorn workers has its own memory, so the rules are per worker;
+pass 041, design-038 F-097): one send of a kind at a time (others skip
+it at once) and a 15-minute hold of that kind after a failed send. While
+mail is silent, each worker then has at most 2 threads outside admission
+waiting on mail at any moment and each front-door kind at most once in
+15 minutes; site-wide that is at most 4 threads outside admission and
+each front-door kind at most twice in 15 minutes. Alert (c) runs one at
+a time across the site (its site-wide try-lock) and is tried at most
+twice in 15 minutes site-wide, each try holding one of the 4 planner
+slots. With 8 threads per worker (`GUNICORN_CMD_ARGS="--threads 8
+--timeout 120"`, see "Web process" in "Deployment"), the worst case is
+the 4 planner slots and 2 mail waits in one worker, 6 of its 8 threads,
+so both workers keep threads for other pages; site-wide at most 8 of 16
+threads wait. The claim rests on that thread count. Why 15 minutes:
+short enough that an alert reaches komy soon after the mail server
+recovers, long enough that the site's waits on a silent server are a few
+per hour, not one per submit. VER-221 sends repeated submits against the
+silent server on a server with production's 2 workers and 8 threads,
+also while VER-202's 4 planner requests are held, and measures platform
+pages with VER-202's 2-second bound; its launch inspection records
+production's worker and thread values.
 Shared files: `config/settings/base.py` only, one added line at the end
 (why not `apps/core/alerts.py`: see "Order of edits to shared files");
 no other `config/` file, no `deploy/` file, no runbook. The ADR-014
@@ -1710,7 +1743,9 @@ except one step that stays in SLICE-016 (pass 040, design-037 F-096):
 VER-221's launch inspection that production's environment leaves
 `NAKURU_EMAIL_BACKEND` unset or set to Django's SMTP sender (or, if not,
 shows the named sender's own limit of at most 10 seconds), done by the
-tester with komy as architect before the switch is first turned on;
+tester with komy as architect before the switch is first turned on, and
+in the same step (pass 041, design-038 F-097) the record of production's
+web worker count and `GUNICORN_CMD_ARGS` thread and timeout numbers;
 VER-203's production front-door re-check (the value right, not only
 present) also stays in SLICE-016. The production environment must hold the front-door value
 before the switch can turn on (TASK-060 set it on the hosted test copy).
@@ -1956,13 +1991,17 @@ ADRs:
   (kept test `test_ac4_no_covered_model_is_configured_in_any_settings_module`),
   and komy's page shows the refusal and the setting's name, never a value;
   how the request-path planner alerts are made whole or nothing (ADR-025);
-  (pass 040) how the per-process, per-kind "one send at a time" and the
+  (pass 040) how the per-worker, per-kind "one send at a time" and the
   15-minute hold of ADR-025 (2a) are kept in memory and how a test moves
   their clock, as long as they hold no farmer data or address and a skip
   never waits.
 - Back-office labels; farmer-facing words come from the wording list.
 
 ## Questions for komy
+**Pass 041.** No new question. The per-worker unit and the site-wide
+numbers follow from production's 2 workers; the 8 threads per worker
+are the value already set through the environment (DEC-012, SPIKE-004).
+
 **Pass 040.** No new question. The 15-minute hold of ADR-025 (2a) is the
 designer's value, approved or changed with the design, like the
 10-second limit.
@@ -2367,10 +2406,15 @@ it is resolved in pass 020. No finding is disputed.
 | F-074 (low) the no-source eave placeholder ignored the stored ridge, door and dwarf-wall heights | Every height placeholder is its default moved into [L + m, U − m] between its nearest drawn neighbours in the order dwarf wall, door top, eave, ridge (m = 0.05 W), the eave worked first from stored values only; widths cannot be contradicted; a version leaving no room, or with stored heights out of order, fails the build and is refused at startup, so the builder never chooses; fixtures at a type's narrowest (3 m) and widest (9 m) widths with a no-source eave, and a no-room variant | ADR-011 (3a), (7); ADR-003 (9) |
 | Observations | 04 header reworded so the pass-018 line reads as history; a materials figure needing a no-source part shows the no-figure line, with a slicer note for a joint fixture; Q-191 and Q-192 cited with their receipts | 04 header; ADR-003 (9); ADR-011 Context |
 
+## Review design-038 findings
+| Finding | Resolution (pass 041) |
+| --- | --- |
+| F-097 (low) the mail-wait bound was stated per "web process" while web runs as 2 gunicorn workers; threads per worker not stated; VER-221's repeated-fault step not run with production's web settings or with the 4 planner slots full | ADR-025 (2a) now says the in-memory rules and their bounds are per web worker and gives the site-wide numbers for 2 workers: at most 4 threads outside admission waiting on mail, each front-door kind at most twice and alert (c) at most twice per 15 minutes (one at a time site-wide by its try-lock). The thread setting is stated from c95909a: 8 threads per worker through `GUNICORN_CMD_ARGS="--threads 8 --timeout 120"`, 16 site-wide, set in the environment and in no deploy file; the claim that other pages keep threads (worst case 6 of 8 in one worker) rests on it. VER-221's repeated-fault step now runs on a gunicorn server with the unchanged `--workers 2` command and that value, as VER-202 does, including cases with VER-202's 4 planner requests held, and its launch inspection records production's worker, thread and timeout values (switch stays off if they differ until the checks pass with them or the value is changed) | ADR-025 (2a), Consequences; alerts row; NFR-002 trace row; "Web process" and "Mail time limit" in "Deployment"; "Alert email" failure row; "Change-control Q-228"; "Delegated to implementation"; 05 failure-mode row, RISK-229 (5), VER-221 |
+
 ## Review design-037 findings
 | Finding | Resolution (pass 040) |
 | --- | --- |
-| F-094 (medium) whole-or-nothing request-path alerts remove the one-per-day bound on mail waits | ADR-025 (2a): in each web process, per alert kind, one send at a time (others skip at once, no wait, no record) and a 15-minute hold after a failed send, in memory only. Placement stated from c95909a: the two front-door alerts are sent before the 4-slot admission (the submit view reads the address before `_make_plan`), alert (c) inside it; they stay there and the hold bounds them (at most 2 threads outside admission per web process waiting on mail, each kind once in 15 minutes). RISK-229 (5) names the residual waits and the up-to-15-minute delay; VER-221 adds repeated and simultaneous submits against the silent server, with platform pages within VER-202's 2 seconds | ADR-025; alerts row; "Mail time limit"; "Alert email" failure row; "Change-control Q-228"; "Delegated to implementation"; 05 failure-mode row, RISK-229, VER-221 |
+| F-094 (medium) whole-or-nothing request-path alerts remove the one-per-day bound on mail waits | ADR-025 (2a): in each web process (each web worker, with site-wide numbers, from pass 041: see "Review design-038 findings"), per alert kind, one send at a time (others skip at once, no wait, no record) and a 15-minute hold after a failed send, in memory only. Placement stated from c95909a: the two front-door alerts are sent before the 4-slot admission (the submit view reads the address before `_make_plan`), alert (c) inside it; they stay there and the hold bounds them (at most 2 threads outside admission per web process waiting on mail, each kind once in 15 minutes). RISK-229 (5) names the residual waits and the up-to-15-minute delay; VER-221 adds repeated and simultaneous submits against the silent server, with platform pages within VER-202's 2 seconds | ADR-025; alerts row; "Mail time limit"; "Alert email" failure row; "Change-control Q-228"; "Delegated to implementation"; 05 failure-mode row, RISK-229, VER-221 |
 | F-095 (low) trace rows did not carry the pass-039 additions | FR-012, FR-018, NFR-002 and CON-001 rows now name ADR-014 and ADR-025 where they apply, and VER-204, VER-221 and VER-202; the header lists the trace rows | requirement trace table; header |
 | F-096 (low) the non-SMTP mail-sender launch check had no verification where it applies | ADR-025 (4) states that production's sender comes from `NAKURU_EMAIL_BACKEND` (SMTP when unset, c95909a) and makes VER-221's launch inspection on production's own environment the check, evidence owner the tester, inspected by komy as architect, before the switch is first turned on and in any release changing the sender; "Change-control Q-228" keeps that one step in SLICE-016 | ADR-025 (4); "Mail time limit"; "Change-control Q-228"; 05 RISK-229, VER-221 |
 | Observation: split table and duplicate `config/settings/base.py` rows | The blank line removed so the whole table renders; the two rows made one with parts (1) and (2); "at the end" now says after I-002's own picture-key lines too | "Order of edits to shared files" |
@@ -2717,6 +2761,9 @@ the one `config/settings/base.py` line follows CON-001. Pass 040 resolves
 design-037 F-094 to F-096 and two observations ("Review design-037
 findings") against requirements v041 unchanged; RISK-229 is reworded, so
 komy's risk-owner decision is on its pass-040 wording, with RISK-230
-unchanged. Ready to
+unchanged. Pass 041 resolves design-038 F-097 ("Review design-038
+findings") against requirements v041 unchanged; RISK-229 (5) is reworded
+with the per-worker and site-wide numbers, so komy's risk-owner decision
+is on its pass-041 wording, with RISK-230 unchanged. Ready to
 freeze for architecture review once
 the lead's structural check passes.

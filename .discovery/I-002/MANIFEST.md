@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: slicing
-Current-owner: delivery-slicer
+Status: design-rework
+Current-owner: system-designer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: gate 5 reopened by komy: SLICE-013 finished: TASK-056 to TASK-059 merged (PRs 70 to 73, main c95909a); TASK-060 hosted sitting run by komy 2026-12-29, tester PASS, hosted copy on c95909a with the planner on. komy chose to plan the next stage. Re-slice so SLICE-014 (harm pause) becomes the Now slice and plan its packet; place the carried items from docs/handover-2026-12-29-slice013.md (restore step, mail-send timeout, cleartext addresses); invalidated: delivery/v020 handoff/v054 → next: delivery-slicer
+Latest-handoff: gate 4 reopened by komy: komy answered Q-228 (a): the design adds, before SLICE-015, a time limit on sending alert mail and startup refusals for a missing Claude key, a missing model setting and a missing front-door setting (delivery draft v021 question 2; T-088 mail-send timeout carry; production front-door note). Q-227 (a), Q-229 (a), Q-230 (b) answered for the slicer; invalidated: design/v037 delivery/v020 handoff/v054 → next: system-designer
 
 ## Profile
 Profile: sensitive
@@ -206,7 +206,7 @@ Current-handoff: v054
 | handoff/v049 | handoff | v049 | sha256:0898f922ccacd342d60134954769c76a8fa8641dbfad38a0f69fe010de274774 | withdrawn |
 | handoff/v050 | handoff | v050 | sha256:e145bffe403db33dc05d4086ef81bd29187ad8ab5f24e4bfa7ef19e6c71b8117 | withdrawn |
 | handoff/v051 | handoff | v051 | sha256:063d2fc0d941086006637a02358861a32e3fce37378b92ebc0c81a490d450aa5 | invalidated |
-| design/v037 | design | v037 | sha256:d41e9032e6714b585155cc176e5e38a55d20d5610bc94e8b98027f0eb66e210a | approved |
+| design/v037 | design | v037 | sha256:d41e9032e6714b585155cc176e5e38a55d20d5610bc94e8b98027f0eb66e210a | invalidated |
 | delivery/v019 | delivery | v019 | sha256:2536364e24c7705e9ceef9ea2e0dae9e6a8262592f433f9f1c5e1df3a54a95cc | invalidated |
 | handoff/v052 | handoff | v052 | sha256:ba765232453f573a2b4118c6758d50dabbe4ea97aff543de989ab219d886a3f4 | withdrawn |
 | handoff/v053 | handoff | v053 | sha256:353bc80cda80dba0b7ae35caee8c6382952e200288f5bbab52d6c919f1bb3f5e | invalidated |
@@ -525,6 +525,10 @@ Current-handoff: v054
 | Q-224 | non-blocking | 6 | Design v037 (T-084 front-door fix): may the packet allow (1) deploy/server/Caddyfile changed by exactly the three global-block lines of design pass 038, and (2) one line of I-001's tests/test_log_limits_deploy.py, the Caddyfile digest in BASE_SHA256, updated to the new file? Nothing else in deploy/ or that test. | sponsor | lead | before the packet | answered | Allow both (Recommended): only those two changes; anything else still stops and asks | komy; user-turn:2026-12-25/Allow both (Recommended) |
 | Q-225 | blocking | 6 | readiness-045 F-137: during sitting B's deploy the web process restarts while the front door may still run the old Caddyfile, so a real visitor's plan link could be logged (journal kept up to 5 days). Close the stretch by deploy order, or accept it as a named risk with matches counted and reported? | risk-owner | lead | before handoff authorization | answered | Accept the gap: komy accepts that brief deploy stretch as a risk; any such log lines are counted and reported to komy after the sitting | komy; user-turn:2026-12-25/Accept the gap |
 | Q-226 | blocking | 6 | SLICE-013's hosted VER-203 step (two real addresses count separately; a forged header counts under the real address) needs a guided sitting on the hosted test copy with a deploy of main: run it as its own short sitting at the end of SLICE-013, or fold it into SLICE-015's VER-039 key sitting (delivery v020 question 1) | product-owner | lead | before the SLICE-013 packet is frozen | answered | Own short sitting (Recommended): at the end of SLICE-013, about 1 to 2 hours, the limits proven live before moving on and the copy updated sooner | komy; user-turn:2026-12-28/Own short sitting (Recommended) |
+| Q-227 | non-blocking | 5 | Fix SLICE-013's small leftovers (T-086 finding 3, the 2027-01-12 test date clash, T-088 findings 1 and 8, T-089 findings 3, 4 and note 6c) as one extra SLICE-014 task (a), or leave them as named limits (b)? (delivery v021 question 1) | product-owner | lead | before the SLICE-014 packet | answered | Fix them (Recommended) | komy; user-turn:2026-12-30/Fix them (Recommended) |
+| Q-228 | non-blocking | 5 | Add to the design an alert mail-send time limit and startup refusals for a missing Claude key, model setting or front-door setting before SLICE-015 (a), or keep them as guided SLICE-016 launch checks (b)? (delivery v021 question 2) | architect | lead | before the SLICE-014 packet | answered | Build them in now | komy; user-turn:2026-12-30/Build them in now |
+| Q-229 | non-blocking | 5 | Leave the runbook lines that say 'ask the lead' (a), or have the design allow updating them to name the commands (b)? (delivery v021 question 3) | architect | lead | before the SLICE-014 packet | answered | Leave as is (Recommended) | komy; user-turn:2026-12-30/Leave as is (Recommended) |
+| Q-230 | non-blocking | 5 | End SLICE-014 with a short hosted sitting where komy practises pause and resume (a), or no sitting (b)? (delivery v021 question 4) | product-owner | lead | before the SLICE-014 packet | answered | No session (Recommended) | komy; user-turn:2026-12-30/No session (Recommended) |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |
@@ -683,6 +687,7 @@ Coverage: handoff v054 sha256:a667d5610e9479a484a5eb9de3eecfaf7ba87652731d31368c
 | 2026-12-25T05:43:16Z | 4 | ADR-005,RISK-201,VER-201,SLICE-012,TASK-032,TASK-054 | design/v036 delivery/v018 handoff/v051 | Change-control return from execution T-084 (TASK-054): the Caddy front door logs full plan-link and picture addresses and the client address while the web process is down (deploy, restart). komy chose to fix it before sitting B: the design must add front-door log handling (deploy/server/Caddyfile) to ADR-005/RISK-201's treatment and VER-201, and the delivery map and packet must carry a building task for it before TASK-032 and TASK-054. | komy | user-turn:2026-12-25/Fix first, then sitting |
 | 2026-12-27T19:19:54Z | 5 | SLICE-012,SLICE-013,TASK-032,TASK-054 | delivery/v019 handoff/v053 | SLICE-012 finished: TASK-055 merged as 973f784 (PR 69); sitting B done 2026-12-26 to 2026-12-27, TASK-032 (T-083) and TASK-054 (T-084) tester PASS, hosted copy on 973f784 with the planner on. komy chose to plan SLICE-013 next. Re-slice so SLICE-013 becomes the Now slice and plan its packet. Reopened by the lead under komy's standing approval of 2026-12-21 to approve plans up to launch | komy | user-turn:2026-12-27/Plan SLICE-013 |
 | 2026-12-29T18:52:29Z | 5 | SLICE-013,SLICE-014,TASK-060 | delivery/v020 handoff/v054 | SLICE-013 finished: TASK-056 to TASK-059 merged (PRs 70 to 73, main c95909a); TASK-060 hosted sitting run by komy 2026-12-29, tester PASS, hosted copy on c95909a with the planner on. komy chose to plan the next stage. Re-slice so SLICE-014 (harm pause) becomes the Now slice and plan its packet; place the carried items from docs/handover-2026-12-29-slice013.md (restore step, mail-send timeout, cleartext addresses) | komy | user-turn:2026-12-29/Plan next stage |
+| 2026-12-30T00:04:45Z | 4 | ADR-014,SLICE-014,SLICE-015,SLICE-016 | design/v037 delivery/v020 handoff/v054 | komy answered Q-228 (a): the design adds, before SLICE-015, a time limit on sending alert mail and startup refusals for a missing Claude key, a missing model setting and a missing front-door setting (delivery draft v021 question 2; T-088 mail-send timeout carry; production front-door note). Q-227 (a), Q-229 (a), Q-230 (b) answered for the slicer | komy | user-turn:2026-12-30/Build them in now |
 
 ## Execution handoff receipts
 | When | Key | Hash | Event | Detail |
@@ -1167,3 +1172,4 @@ Coverage: handoff v054 sha256:a667d5610e9479a484a5eb9de3eecfaf7ba87652731d31368c
 | 2026-12-28T00:24:25Z | readiness-review | handoff-approval | human:komy (product-owner) | reviews/readiness-047.md READY WITH ACCEPTED RISKS on handoff v054 (sha256:a667d5610e9479a484a5eb9de3eecfaf7ba87652731d31368c3cb46de2510bf7): F-141 and F-142 medium, F-143 and F-144 low open, none blocking; carried into the task specs |
 | 2026-12-28T00:24:46Z | handoff-approval | ready-with-accepted-risks | lead | handoff v054 approved by komy (product-owner,risk-owner) against sha256:a667d5610e9479a484a5eb9de3eecfaf7ba87652731d31368c3cb46de2510bf7 |
 | 2026-12-29T18:52:29Z | ready-with-accepted-risks | slicing | delivery-slicer | gate 5 reopened by komy: SLICE-013 finished: TASK-056 to TASK-059 merged (PRs 70 to 73, main c95909a); TASK-060 hosted sitting run by komy 2026-12-29, tester PASS, hosted copy on c95909a with the planner on. komy chose to plan the next stage. Re-slice so SLICE-014 (harm pause) becomes the Now slice and plan its packet; place the carried items from docs/handover-2026-12-29-slice013.md (restore step, mail-send timeout, cleartext addresses); invalidated: delivery/v020 handoff/v054 |
+| 2026-12-30T00:04:45Z | slicing | design-rework | system-designer | gate 4 reopened by komy: komy answered Q-228 (a): the design adds, before SLICE-015, a time limit on sending alert mail and startup refusals for a missing Claude key, a missing model setting and a missing front-door setting (delivery draft v021 question 2; T-088 mail-send timeout carry; production front-door note). Q-227 (a), Q-229 (a), Q-230 (b) answered for the slicer; invalidated: design/v037 delivery/v020 handoff/v054 |

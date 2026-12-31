@@ -10,12 +10,12 @@
 Initiative: I-003
 Title: Rental home app with checked video tours (Kenya first, Qatar later)
 Created: 2026-12-18T08:27:53Z
-Status: slicing
-Current-owner: delivery-slicer
+Status: readiness-review
+Current-owner: independent-challenger
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: delivery v005 approved by komy (delivery-rep) against sha256:c11fcdeb8ffafc36b6de39831e23c1b860b501886f4a6956242cf204addc35e5; draft the Now-slice handoff packet → next: delivery-slicer
+Latest-handoff: handoff v009 frozen, SLICE-014 listing on the local copy, TASK-010 to TASK-013 → next: independent-challenger
 
 ## Profile
 Profile: sensitive
@@ -34,7 +34,7 @@ Policy-config-digest: sha256:70a1e411db96cd0912988eca4ddba1a4a3ce7e0ae677c6eb0ef
 
 ## Repository
 Execution-repository: /home/user/kenya-rentals
-Base-sha: 0365907da9036805ca1fa4417b7d715d52ae65fe
+Base-sha: 691d7e8afd3b2992402e4d9589a1808015a65d92
 Agent-toolkit-version: v1.0.2
 Agent-toolkit-commit: 2db06e7f2ed25721f86de3aa95561f166d9c67c8
 
@@ -101,6 +101,7 @@ Current-handoff: v008
 | handoff/v007 | handoff | v007 | sha256:8af0fc40424e3e9909b06ffb291a7f4582ccd5de4c643d42327ff64f79dce625 | withdrawn |
 | handoff/v008 | handoff | v008 | sha256:588568886cd9365b765332246c8808bdebab5f74ef1d63d9616ccbd7e22731fd | invalidated |
 | delivery/v005 | delivery | v005 | sha256:c11fcdeb8ffafc36b6de39831e23c1b860b501886f4a6956242cf204addc35e5 | approved |
+| handoff/v009 | handoff | v009 | sha256:7e79e2d9c69ca75eb425c8e780266ba132c9e8f4d5d2c4256cefed2762f71b3e | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -311,12 +312,15 @@ Current-handoff: v008
 | Q-179 | non-blocking | 6 | T-032 review pass 1: approve the free runtime package pdfjs-dist (Mozilla pdf.js) for the view-only PDF viewer, or remove it and accept images only? | komy | lead | before T-032 pass 2 | answered | Allow pdf.js, fix the rest (Recommended) | komy; user-turn:2026-12-31/Allow pdf.js, fix the rest (Recommended) |
 | Q-180 | non-blocking | 6 | T-032: as data-owner, sign off AC7 (no document content or ID number in clear in staff, viewer, server or stand-in logs, walk-through holds no document image), and put task 9 on main? | komy | lead | before T-032 merge | answered | Sign off (Recommended). Put it on main (Recommended). | komy; user-turn:2026-12-31/Sign off (Recommended), Put it on main (Recommended) |
 | Q-181 | blocking | 6 | PQ-181, per-listing landlord ID check: (a) is an approved landlord ID check reused for that landlord's later listings, each listing recording which check it relies on? (b) after a refusal, does the landlord upload a new ID that starts a new check while the listing waits? (c) does the 2-working-day clock start once the listing names the landlord account and its ID is uploaded? | komy | lead | before the SLICE-014 packet is frozen | answered | (a) Reuse it (Recommended): checked once per landlord, each listing records which check it relies on. (b) Upload again, listing waits (Recommended). (c) Once the ID is uploaded (Recommended): the clock starts when the listing names the landlord account and its ID is uploaded. | komy; user-turn:2026-12-31/Reuse it, Upload again listing waits, Once the ID is uploaded (all Recommended) |
+| Q-182 | non-blocking | 6 | PQ-182 readings: R-D, the contract step stays in SLICE-004, so a listing here is published with no contract and takes no reservation. R-E, (i) a pending landlord ID check also serves a second listing for that landlord, (ii) a relisted agent listing needs the landlord's approval again, reusing the approved check, (iii) only a landlord-only account can be named in this slice. Agree? | komy | lead | at SLICE-014 handoff approval | open | — | none |
+| Q-183 | non-blocking | 6 | PQ-183: may an agent name a landlord who is an approved lister in their own right, and does that registration approval count as the landlord ID check? | komy | lead | before SLICE-007 | open | — | none |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |
 | --- | --- | --- | --- |
 | A-001 | Carry-forward from handoff v008 (readiness-007 F-033): the SLICE-004 packet includes the renter-role run of VER-025, and the SLICE-014 packet includes the landlord-ID part of VER-040 and the check that the landlord account pays no subscription. | lead | open |
 | A-002 | Carry-forward from readiness-008 F-034: the next delivery version fixes SLICE-014 to carry the per-listing landlord ID check (FR-024 (5), NFR-008, VER-040, RISK-106 applicable, no longer not applicable) and the landlord no-subscription check. F-035 and F-036 (low) are passed to the building planner of SLICE-013. | lead | open |
+| A-003 | Carry-forward from handoff v009: the next delivery version adds the real-phone parts of VER-005, VER-012, VER-024 and VER-108 to SLICE-015. | lead | open |
 
 ## Decisions
 | ID | Owning-gate | Owner | State | Proposal-hash | Superseded-by |
@@ -515,3 +519,4 @@ Coverage: delivery v005 sha256:c11fcdeb8ffafc36b6de39831e23c1b860b501886f4a69562
 | 2026-12-31T08:17:30Z | ready | slicing | delivery-slicer | gate 5 reopened by komy: SLICE-013 done (TASK-007 to TASK-009, kenya-rentals main 691d7e8). Re-slice so SLICE-014 (lister builds and publishes a listing, local copy) becomes the Now slice, carrying A-001 and A-002 (per-listing landlord ID check, FR-024 (5), NFR-008, VER-040, RISK-106 applicable, landlord no-subscription check).; invalidated: delivery/v004 handoff/v008 |
 | 2026-12-31T08:22:56Z | slicing | delivery-approval | human:komy (product-owner) | delivery v005 frozen, SLICE-013 done, SLICE-014 Now with A-001 and A-002 |
 | 2026-12-31T08:30:49Z | delivery-approval | slicing | delivery-slicer | delivery v005 approved by komy (delivery-rep) against sha256:c11fcdeb8ffafc36b6de39831e23c1b860b501886f4a6956242cf204addc35e5; draft the Now-slice handoff packet |
+| 2026-12-31T08:41:22Z | slicing | readiness-review | independent-challenger | handoff v009 frozen, SLICE-014 listing on the local copy, TASK-010 to TASK-013 |

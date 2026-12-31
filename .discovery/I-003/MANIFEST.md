@@ -10,12 +10,12 @@
 Initiative: I-003
 Title: Rental home app with checked video tours (Kenya first, Qatar later)
 Created: 2026-12-18T08:27:53Z
-Status: readiness-review
-Current-owner: independent-challenger
+Status: handoff-approval
+Current-owner: human:komy (product-owner)
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: handoff v009 frozen, SLICE-014 listing on the local copy, TASK-010 to TASK-013 → next: independent-challenger
+Latest-handoff: reviews/readiness-009.md READY on handoff v009 (sha256:7e79e2d9c69ca75eb425c8e780266ba132c9e8f4d5d2c4256cefed2762f71b3e), low findings F-037 to F-042 → next: human:komy (product-owner)
 
 ## Profile
 Profile: sensitive
@@ -321,6 +321,7 @@ Current-handoff: v008
 | A-001 | Carry-forward from handoff v008 (readiness-007 F-033): the SLICE-004 packet includes the renter-role run of VER-025, and the SLICE-014 packet includes the landlord-ID part of VER-040 and the check that the landlord account pays no subscription. | lead | open |
 | A-002 | Carry-forward from readiness-008 F-034: the next delivery version fixes SLICE-014 to carry the per-listing landlord ID check (FR-024 (5), NFR-008, VER-040, RISK-106 applicable, no longer not applicable) and the landlord no-subscription check. F-035 and F-036 (low) are passed to the building planner of SLICE-013. | lead | open |
 | A-003 | Carry-forward from handoff v009: the next delivery version adds the real-phone parts of VER-005, VER-012, VER-024 and VER-108 to SLICE-015. | lead | open |
+| A-004 | readiness-009 low findings F-037 to F-042 are passed to the building planners of TASK-010 to TASK-013, who resolve them as planner or human questions: F-041 (landlord-only account still approves, refuses and marks rented), F-042 (state for a refused listing), F-038 (holiday day), F-039 (grace end time and zone), F-040 (tenant phone storage), F-037 (re-filming only when empty). | lead | open |
 
 ## Decisions
 | ID | Owning-gate | Owner | State | Proposal-hash | Superseded-by |
@@ -520,3 +521,4 @@ Coverage: delivery v005 sha256:c11fcdeb8ffafc36b6de39831e23c1b860b501886f4a69562
 | 2026-12-31T08:22:56Z | slicing | delivery-approval | human:komy (product-owner) | delivery v005 frozen, SLICE-013 done, SLICE-014 Now with A-001 and A-002 |
 | 2026-12-31T08:30:49Z | delivery-approval | slicing | delivery-slicer | delivery v005 approved by komy (delivery-rep) against sha256:c11fcdeb8ffafc36b6de39831e23c1b860b501886f4a6956242cf204addc35e5; draft the Now-slice handoff packet |
 | 2026-12-31T08:41:22Z | slicing | readiness-review | independent-challenger | handoff v009 frozen, SLICE-014 listing on the local copy, TASK-010 to TASK-013 |
+| 2026-12-31T08:45:12Z | readiness-review | handoff-approval | human:komy (product-owner) | reviews/readiness-009.md READY on handoff v009 (sha256:7e79e2d9c69ca75eb425c8e780266ba132c9e8f4d5d2c4256cefed2762f71b3e), low findings F-037 to F-042 |

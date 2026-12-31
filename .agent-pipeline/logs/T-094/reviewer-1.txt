@@ -1,0 +1,1313 @@
+I'll start by loading my role contract and the task record.Now let me read the packet section and the patch.Shell is denied. Let me use the read/grep/glob tools instead.Now let me look at the working tree files to verify the patch matches, and check key source files.External directory access is denied for read. Let me try grep/glob on the working tree and read files within the workspace.The entire `/home/user/kenya-poultry` tree is outside my allowed directories. I must review from the patch file only. Let me check the workspace for any related context (project guidance, CLAUDE.md, prior findings).The logs dir seems to be outside `claude30/.agent-pipeline` accessible listing? Let me check the logs dir directly and look for prior TASK-063 reviewer findings for context on the held-mark semantics.T-093 is TASK-063 (the prior task). Let me read its reviewer verdicts for context on `ResultMark.HELD` semantics and known limits carried forward.Now I have good context. Let me carefully review the patch against each AC. Key focus areas per the task instructions:
+
+1. The finding step scope and ordering
+2. The withdraw logic: `withdraw()` in claude_money.py
+3. `_in_scope` / `run_step` / `finished`
+4. The `withdraw_confirm` two-database ordering
+5. AC4's "not marked again in pause 2 and keeps his date"
+
+Let me examine critical logic paths closely.Important observation on `withdraw()`: the docstring says "the kept set-asides of **both pots** are marked" — but `_hold(set_aside_ref, now)` and `_mark(...)` operate on one `set_aside_ref`. Let me check whether the ref is shared between pots (the test asserts `pair(token)` gives 2 entries with the same ref).
+
+Let me check `_hold` and how picture entries relate. Also key: `_hold` clears release time — does it cover the picture entry?
+
+Let me look at the T-093 patch to understand `_hold` and `marks_of`.Good — `_hold` handles both pots (calls `picture_money.keep(set_aside_ref)`). So `withdraw()` marking the pair "both pots" is correct.
+
+Now let me check a critical issue: in `withdraw()`, `_hold` is called only `if ResultMark.WITHDRAWN not in marks`. But `_hold` also writes `ResultMark.HELD`. Note `withdraw()` requires `KEPT_IN_PAUSE` in marks. After the resume (TASK-065), `HELD` is cleared but `KEPT_IN_PAUSE` and `WITHDRAWN` remain. Now if a second finding occurs (AC4 case: withdrawn in pause 1, second finding in pause 2), the plan row already has `WITHDRAWN` key so `withdrawal_candidates` excludes it (`.exclude(outputs__has_key=WITHDRAWN)`). Good — that satisfies "not marked again".
+
+But wait: in `withdraw()`, if `WITHDRAWN` is already in marks, `_hold` is skipped — meaning the HELD mark is not re-written and `release_at` is not cleared. That's the intent ("A pair already withdrawn is left as it is, so a retry never marks it again after the resume"). Good.
+
+Now, a critical ordering issue in `plans.withdraw_confirm`:Now I have the critical picture. Let me analyze the key logic concerns:
+
+**Concern A — `withdraw_confirm` deadlock/ordering.** The docstring says "Under the plan-row lock, then the month-row lock". It takes `transaction.atomic(using="planner")` then calls `claude_money.withdraw` which takes `transaction.atomic(using="default")` and `_lock_month`. So plan-row lock (planner DB) is taken first, then month lock (platform DB). This is the documented order for ADR-007 (6) write order (platform first, then plan row) for *writes*, but for *locks* the plan row lock comes first. This is consistent with TASK-063's noted concern (decisions log line 194: "Holding the month lock across the plan-row write can deadlock with a delete across the two databases"). Here the plan-row lock is held while the month lock is taken — same deadlock shape as the plan-row write under the month lock. Worth noting but it's the same ordering TASK-063 uses? Let me check.
+
+**Concern B — the "held" mark and the step-1 result.** `withdraw()` calls `_hold(set_aside_ref, now)` which marks `HELD`. But `HELD` on a plan means "result held until resume" → hides the result. The spec (task line 110) explicitly says: "a withdrawn pair must do neither [hide the result nor label the money 'a result kept back']". The patch handles this with `_result_held_back(marks)` = `HELD in marks and WITHDRAWN not in marks`. So `result_held()` returns False for a withdrawn pair. Good.
+
+But `held_refs()` still returns refs with the HELD mark, including withdrawn ones. The docstring says held_refs = "held step 1 results and withdrawn Confirms". Let me check where `held_refs()` is used to see if the withdrawn pair is treated as hidden anywhere else.
+
+**Concern C — `_in_scope` uses `kept_in_pause_refs()` which requires the entry to be OPEN.** After the resume sets a release time and clears the HELD mark, the entry is still OPEN with a release time. The `KEPT_IN_PAUSE` mark persists. So `kept_in_pause_refs()` still returns it. But `withdrawal_candidates` excludes rows with `outputs__has_key=WITHDRAWN`. Good.
+
+**Concern D — AC4: "a plan whose step 2 was made is not in scope".** `withdrawal_candidates` filters `state__in=states` where states = `STATE_PRELIMINARY` for run_step. A plan whose step 2 was made has state step2, so excluded. Also `.exclude(outputs__has_key=HELD_STEP2)` for held step 2. Good.
+
+**Concern E — AC4: "a Confirm let through outside any pause whose step 2 then failed is not withdrawn and its entries stay kept."** A confirm let through outside a pause does NOT get the `KEPT_IN_PAUSE` mark — it gets `KEPT` (a ClaudeEvent) rather than a ResultMark. So `kept_in_pause_refs()` (which filters on `ResultMark.KEPT_IN_PAUSE`) excludes it. Good. The test asserts `marks(failed) == set()`.
+
+**Concern F — `_confirm_admit` / `_confirm_in_pause` order.** In `_confirm_admit`, the NOTICED check is placed BEFORE `harm.paused()`. Good — a noticed plan keeps nothing regardless.
+
+Now let me check the critical **fast-check bypass in views.py `confirm_plan`** and the "a notice at a Confirm press that shows the plan" requirement, and the `_noticed_page` visit counting.
+
+Let me also check the `plans.record_visit` behavior and whether `_noticed_page` is reached in the `confirm_plan` path *before* the plan-row lock / slot.
+
+Let me look at views.py more closely in the patch.Now let me examine some specific risk areas in more depth.
+
+**Risk 1: `_notice_context` for a held step 2 / shown step 2.** The `_step2_page` gets the notice. But TASK-063's constraint (task line 125) says: "A held plan stays held until TASK-065, so it shows the held page, not the notice." The test `test_ac2_a_held_result_stays_the_held_page` covers a held step 1. Good.
+
+But what about a held **step 2** (HELD_STEP2)? Its plan row state is back to PRELIMINARY with step 1's outputs; `plan.tables_used` is step 1's versions. So `_plan_page` would show the notice. The evidence table says "Step 2 held ... no" for withdrawn. But the notice on a held step 2 — a held step 2 shows the held page (`_held_page`), not `_plan_page`. OK.
+
+**Risk 2: `plans.recorded_versions()` and `Plan.tables_used` for the plan-row `outputs['held_step2']` nested `tables_used`.**
+
+**Risk 3: The `known_versions()` check in `findings.record`.** `record()` validates `set(versions) - set(known_versions())`. The known versions come from `_loaded_versions()` and `plans.recorded_versions()`. The test writes L1 onto `Plan.tables_used`. But `plans.recorded_versions()` reads `Plan.objects.values_list("tables_used", flat=True)`. The L1 dict written by the test includes a `"checked": False` key. `_key(version)` extracts table/version/fingerprint only. Good.
+
+**Risk 4 — the fingerprint format.** The form field name uses `_grouped(fingerprint)` = groups of 8 separated by spaces. On POST, `_record_finding` splits on "|" then `parts[2].replace(" ", "")`. So the fingerprint is normalized. But `known_versions()` returns raw fingerprints (64 hex, ungrouped). `record()` compares `set(versions)` (normalized) vs `set(known_versions())` (raw) — the posted value is stripped of spaces so it matches the raw fingerprint. Good.
+
+**Risk 5 — `findings.noticed()` matching.** `noticed(tables_used)` compares `_key(version) in wrong` where `wrong` = `{_key(v) for versions in rows for version in versions}` — so table, version, fingerprint all three. Matches ADR-003 (6).
+
+Now a **serious issue**: `named()` reads `HarmFinding.objects.values_list("versions", flat=True)` — ALL findings, all versions. `noticed()` returns True if ANY version in ANY finding matches. That matches "A version once named stays found wrong". Good.
+
+**Risk 6 — the 32-hex-char rule on komy's page.** `_grouped(fingerprint)` produces groups of 8 hex chars separated by spaces: "abcd1234 ef567890 ...". A run of 32 or more hex characters would need 4+ consecutive groups with no space — spaces break runs. So max run is 8. Good. But the test asserts `not re.search(r"[0-9a-f]{32}", html)`. Hmm, but the table/version names could contain hex... the L1 fingerprint is sha256 → 64 hex chars. Grouped → fine.
+
+Wait — but there's a subtlety: `_version_text` shows "fingerprint {grouped}". The `found:` field name in the form has the grouped fingerprint. HTML attribute values with spaces are fine.
+
+**Risk 7 — the `known_versions()` list on komy's page includes ALL loaded table versions**, each with a grouped fingerprint. The page would contain many grouped fingerprints. Each group is 8 hex chars → no run of 32. OK.
+
+But hold on — `test_planner_task039.py` "refuses any run of 32 or more hex characters inside komy's page `<main>`". The `found:` field names in the form... are inside `<main>`? The forms are rendered in the page. Grouped fingerprints → 8-char runs. Fine.
+
+**Risk 8 — AC5: "the finding action needs the form token, komy's role and the second factor".** The patch routes through `bo._post(request, ..., "komy-planner")`. Let me verify `bo._post` does all three checks. Let me look at the backoffice `bo` module.
+
+**Risk 9 — `_finding_forms()` returns `[]` when not paused, but `_record_finding` refuses when not paused with ValueError. Does `bo._post` handle a ValueError gracefully (show a message, not a 500)?** The test `test_a_finding_with_no_harm_pause_is_refused` asserts a 302 and the message "only while a harm pause is open" appears on the page. So `bo._post` must catch ValueError and show it. Let me check the `bo` module.
+
+Let me find the backoffice helper module.The `bo` module (apps/planner/... backoffice helper) is not in the patch — it's pre-existing. `bo._post` is used for the existing report action, so it presumably handles ValueError and the three checks. Let me verify by checking the T-062 patch (TASK-062 added the harm report action) to see the `_post` semantics.T-092 is TASK-062 (the harm report). The `bo` module (`apps/planner/backoffice.py` imports `bo` from somewhere) — let me find where `bo` comes from. The patch's `backoffice.py` uses `bo.field`, `bo.form`, `bo.page`, `bo._post`, `bo.table`. Let me search the T-092 patch for the import of `bo`.`bo` is `apps.web.backoffice` — which is in a **prohibited path** (`apps/web/` must be byte-identical). The patch does not modify it, so that's fine. `bo._post` already handles ValueError (the report action raises ValueError("Unknown report.")). Let me verify the `_post` implementation from the T-092 patch context if available, and check the `bo.field` signature for `kind="checkbox"` and `kind="hidden"`.`bo.field(name, label, kind="hidden", value=...)` exists. The task's traps note says "the existing page template supports select and checkbox fields" — so `kind="checkbox"` is supported. Good.
+
+Now let me focus on the **most important remaining risks** and verify the AC4 "keeps his date" requirement and the money-limit requirement.
+
+**Critical check: AC4 — "a farmer withdrawn in pause 1 is not marked again in pause 2 and keeps his date".**
+
+Test `test_ac4_a_pair_withdrawn_in_pause_1_keeps_its_date_at_a_second_finding`:
+- `pause_then_resume_stand_in(p)` sets release_at = until (pause end + 7 days) on both entries, deletes the HELD mark, ends the pause.
+- Then a second pause, second finding naming L1.
+- `jobs.sweep()` → `findings.run_step()`.
+- Asserts `snapshot(p) == before` and `marks(p) == DATED` (KEPT_IN_PAUSE + WITHDRAWN, no HELD).
+
+Path: `_in_scope` → `kept_in_pause_refs()`. The ClaudeEntry is still OPEN (state open) with `release_at = until`. The KEPT_IN_PAUSE mark is still present. So `kept_in_pause_refs()` returns the ref. Then `withdrawal_candidates(refs, [PRELIMINARY])` — the plan row's `outputs` has `WITHDRAWN` key → excluded. So `_in_scope` returns []. `run_step()` returns 0. Good — nothing marked again.
+
+But `finished()` → `_in_scope` returns [] → finished = True. Good.
+
+Then `clock.set(until + 1h); jobs.sweep()` → the release sweep releases the entries (state "released"). The test asserts `["released"] * 2`. Good.
+
+**But wait** — a subtle issue. `kept_in_pause_refs()` requires the entry to be `state=ClaudeEntry.OPEN`. After the resume, the entry is still OPEN with a release time. So the ref stays in scope. That means for a plan withdrawn in pause 1 whose plan row has the WITHDRAWN key — excluded. But what if the plan row's write failed (the fault case)? Then the plan row has no WITHDRAWN key but the ledger has the WITHDRAWN mark. In that case `_in_scope` would include it, and `withdraw_confirm` would call `claude_money.withdraw(ref)`:
+- marks contain KEPT_IN_PAUSE and WITHDRAWN, no HELD_STEP2 → passes the first check.
+- aside is OPEN → passes.
+- `if ResultMark.WITHDRAWN not in marks:` → WITHDRAWN IS in marks → skip `_hold` and `_mark(WITHDRAWN)`.
+- Returns True.
+- Then `_write_withdrawal(row)` writes the plan row. Good — the retry completes the row write.
+
+**This is the crucial idempotence path** and it works: the ledger's WITHDRAWN mark prevents re-holding (which would clear the resume's date) while `withdraw_confirm` still completes the plan row.
+
+Now, **`withdraw()` returns True** even when it did nothing. But in `withdraw_confirm`, `if not claude_money.withdraw(...)` → returns False. If `withdraw` returns False (e.g. the entry is not OPEN anymore — released), then `withdraw_confirm` returns False and the plan row is never written. That leaves the plan row with `outputs["confirm"]` still present and no WITHDRAWN key → the plan would be counted as kept. But that only happens if the entry was already released, which can't happen for a kept-in-pause pair (held has no release time). Acceptable.
+
+Now let me check **the money-limit requirement** ("every pot's recorded cost plus open amounts stays within its limit when entries move to held/withdrawn").
+
+The `_hold` path clears the release time on the Claude entry and calls `picture_money.keep(ref)`. Marking an entry "held" keeps the money reserved (the amount still counts as open). So the total doesn't change — money isn't released, so limits stay. But the T-093 review finding 1 was about `resize()`: held set-asides being re-sized. Let me check whether `resize()` still includes `held_refs()` — in T-093 pass 2, finding 1 was fixed by dropping the `held_refs()` term from `resize()`. Now `held_refs()` in T-094 is redefined to include withdrawn pairs, and `resize()` no longer uses `held_refs()`. Let me verify by checking whether the T-094 patch touches `resize`.
+
+The T-094 patch touches claude_money.py in: result_held, _result_held_back, kept_in_pause_refs, withdraw, restore_withdrawn, confirm_admit, _confirm_admit, confirm_in_pause, _confirm_in_pause, release_refs, withdrawn_refs, held_refs, report, reconcile. No `resize`. Good.
+
+But wait — `report()` now computes `withdrawn = [row.usd for row in no_time if row.ref in held_marks & withdrawn_marks]`. The `held` list excludes withdrawn. The "Kept" list is `no_time` minus `held_marks` — so a withdrawn pair is excluded from kept (because it's in held_marks). Good — matches the evidence claim.
+
+Hmm, but hold on. Let's check `report()` more carefully:
+
+```
+held_marks = held_refs()
+no_time = [row for row in rows if row.kind == ClaudeEntry.SET_ASIDE and row.release_at is None]
+kept = [row.usd for row in no_time if row.ref not in held_marks]
+withdrawn_marks = withdrawn_refs()
+held = [row.usd for row in no_time if row.ref in held_marks - withdrawn_marks]
+withdrawn = [row.usd for row in no_time if row.ref in held_marks & withdrawn_marks]
+```
+
+Wait — `open_usd = sum((row.usd for row in rows), Decimal(0))` — that's all rows, so the total is unchanged. Good.
+
+But there's a **question about `open_usd` vs the pot limit**: the requirement is "each pot's recorded cost plus open amounts is within its limit". Since a withdrawal does not release money (release_at stays None, state stays OPEN), the open amount is unchanged. Good.
+
+However — **the picture pot**. `picture_money.report`:
+```
+kept = [row.kes for row in rows if row.release_at is None and row.shown_at is None and row.ref not in held_marks]
+```
+With `held_marks` now including withdrawn refs, the withdrawn pair is excluded from "kept". Good.
+
+Now **`claude_money.release_refs` / the day-7 release sweep**: `held_refs()` includes withdrawn refs. Where is `held_refs()` used in release logic? In T-093, the held mark clears the release time so the sweep can't release it. Let me check if `held_refs()` is used in a `release_at__isnull` filter or a `Q(ref__in=held_refs())` exclusion. Let me grep the T-093 patch.Let me look at the base `release_due` (line 550 in T-093 patch) and `resize` to verify the held/withdrawn entries are protected from the day-7 release sweep.`resize` is in `claude_money.py` but was removed from `resize()` in T-093 pass 2 (finding 1 fixed) — the T-093-2 patch has no `def resize` hunk, meaning it already existed and the hunk removes the `held_refs()` term. Let me confirm by checking T-093's pass-1 patch for the `resize` hunk and pass-2 for the removal.Interesting — T-093 pass-1 added `Q(ref__in=held_refs())` to something (line 389). Let me look at that context: is it in `resize()` or in `release_due`?Confirmed: T-093 pass-2 removed the `Q(ref__in=held_refs())` term from `resize()` (the hunk at line 364 shows `held_refs()` re-added at a new location without the resize change). So `resize()` no longer resizes held entries. **And a withdrawn pair carries the HELD mark — so it also is not resized.** Good; a withdrawn pair's money is sized like a kept one. Consistent with T-093's fixed rule.
+
+Now let me verify the **"held" mark on a withdrawn pair doesn't hide the plan's result** in the *views* path, not just `result_held()`. TASK-063's `_held` check reads `claude_money.any_marks()` / `result_held()`. Let me check T-093's views `_held` implementation.`_held(plan)` → `claude_money.result_held(ref, ...)`. The T-094 patch changes `result_held` to use `_result_held_back(marks)` which excludes withdrawn. So a withdrawn pair is **not** hidden. ✓ (matches spec: "its step 1 is still shown, with the notice").
+
+But note: `result_held` also checks `ResultMark.HELD_STEP2 in marks`. A withdrawn pair doesn't have HELD_STEP2 (withdraw refuses when HELD_STEP2 present). ✓
+
+**However — an important gap.** The T-093 `step1_held(set_aside_ref)` function returns `ResultMark.HELD in marks_of(...)` — the T-094 patch does NOT change `step1_held`. Where is `step1_held` used? In `_copy_held` (copying the held mark to the plan row after a step 1 settle) and possibly in the confirm path. Let me check the confirm path usage.
+
+In the T-094 patch, `_confirm_in_pause`:
+```
+if set_aside_ref is not None:
+    marks = marks_of(set_aside_ref)
+    if _result_held_back(marks) or ResultMark.PENDING in marks:
+        return HELD, None
+```
+This was changed from `marks_of(...) & {HELD, PENDING}`. ✓ correctly excludes withdrawn.
+
+But what about `plans.confirm_in_pause` (plans.py line 619-627)? It calls `claude_money.confirm_in_pause(row.set_aside_ref, row.no_pictures, row.tables_used)` and handles `verdict == claude_money.HELD` → return verdict. The new NOTICED verdict isn't handled in `plans.confirm_in_pause`! Let me check the patch: at line 624-627,
+
+```
+             verdict, admission = claude_money.confirm_in_pause(
+                 row.set_aside_ref, row.no_pictures, row.tables_used)
+             if verdict == claude_money.HELD:
+                 return verdict
+             if verdict != claude_money.OK:
+```
+
+So `NOTICED` would fall to `if verdict != claude_money.OK: return verdict` — returning NOTICED. Let me check what `plans.confirm_in_pause` returns and how the caller handles a non-OK verdict. Let me look at the whole function in the T-093 patch.Let me examine `plans.confirm_in_pause` and `plans.begin_confirm_money` in the T-093 patch to see how verdicts propagate, since the T-094 patch changes `plans.confirm_in_pause` to pass `tables_used` but does NOT add a NOTICED branch to it.**Key finding.** In `plans.confirm_in_pause` (T-093 lines 686-711), the non-OK verdict path does:
+
+```
+if verdict != claude_money.OK:
+    Plan.objects.filter(pk=row.pk).update(last_visit=moment)
+    return verdict
+```
+
+So for NOTICED it writes `last_visit` and returns NOTICED. Then in `views._confirm_paused`:
+```
+if verdict == claude_money.HELD: return _held_page(...)
+if verdict == claude_money.NOTICED: return _noticed_page(request, lang, token)
+```
+✓ Handled. `_noticed_page` calls `plans.record_visit(plan)` again — a double visit write, but `record_visit` likely just sets `last_visit`. Both set `last_visit=moment`. Not a data problem.
+
+**But wait — there is a real ordering issue here.** In `plans.confirm_in_pause`, `claude_money.confirm_in_pause` is called with the plan-row lock held (planner DB transaction) and it takes the month lock. That's the TASK-063 pattern, so no new deadlock.
+
+Now the more serious issue: in `_confirm_in_pause`, the **NOTICED check happens after the HELD check but before `_release_due`**. Let me re-read:
+
+```
+with transaction.atomic(using="default"):
+    month = _lock_month(now)
+    if not harm.paused():
+        return NOT_PAUSED, None
+    if set_aside_ref is not None:
+        marks = marks_of(set_aside_ref)
+        if _result_held_back(marks) or ResultMark.PENDING in marks:
+            return HELD, None
+    if findings.noticed(tables_used):
+        return NOTICED, None
+    _release_due(now, ClaudeEvent.BY_LOCKED_STEP)
+```
+
+Hmm — but a noticed step 1 whose Confirm is pressed during a pause: the HELD check comes first. If the plan is withdrawn (has HELD+WITHDRAWN), `_result_held_back` is False → falls to the NOTICED check → returns NOTICED. ✓ Good.
+
+Now let me check the **most important remaining risk: the `_confirm_admit` NOTICED check placement**.
+
+```
+with transaction.atomic(using="default"):
+    month = _lock_month(now)
+    if findings.noticed(tables_used):
+        return NOTICED, None
+    if harm.paused():
+        return HARM_PAUSED, None
+    _release_due(now, ClaudeEvent.BY_LOCKED_STEP)
+```
+
+This is the "outside a pause" path. But there's a subtlety: `confirm_admit` is called from `plans.begin_confirm_money`, which is the step-2 money step. **The NOTICED check happens BEFORE the room check and before the step-2 request.** ✓
+
+But — critically — **a plan whose step 2 was already made** (state STEP2) would not be in the confirm path at all. ✓
+
+**Now, the biggest remaining question: `views.confirm_plan`'s fast check placement.** Let me look at the full context around line 1445 in the patch to confirm the noticed check happens before a slot is taken and before any money step.
+
+The patch shows:
+```
+             plans.clear_if_stale(plan)
+             return _busy(request, lang)
++    if findings.noticed(plan.tables_used):   # no slot, no money step, no request
++        return _noticed_page(request, lang, token)
+     if harm.paused():       # before a slot is asked for: not the busy message
+         return _confirm_paused(request, lang, plan, token)
+     return _make_step2(request, lang, plan, token, started)
+```
+
+This is after the busy/stale check. Good — the noticed check precedes the pause check and `_make_step2` (which takes the slot). ✓
+
+But note: `findings.noticed(plan.tables_used)` is a **read of the platform DB on the hot path of every Confirm press**, plus `_notice_context` does the same on every plan opening. The `named()` read hits the platform DB every time. That's a performance concern (info), and also a **freshness/ordering** concern: the fast check reads `named()` outside the month lock, so a finding recorded between the fast check and the locked step is caught by the locked step (which re-reads `findings.noticed(tables_used)` inside the lock). ✓ That's exactly what the spec requires ("The locked money steps must refuse it too, not only the page: a finding can be recorded between the fast check and the locked step"). ✓
+
+Now — **`views.confirm_plan`'s noticed check is placed *after* the "already has a step 2" / confirm-button logic?** Let me look at the wider context to make sure a noticed step 1 that already confirmed (kept in pause) doesn't break. Let me view the patch hunk header context for views.py confirm_plan.
+
+Let me now check a critical potential defect: **`_noticed_page` calls `plans.record_visit(plan)` and then `_plan_page`.** But `_plan_page` calls `_keep_context(lang, plan, token)` — the "keep" section which shows the money lines. For a noticed plan whose Confirm was withdrawn, the keep section would show... Let me check `_keep_context` and whether the withdrawn money is shown as "kept".
+
+Let me look at `_keep_context` in the base.`_keep_context` is pre-existing (base). I can't read the kenya-poultry tree. Let me check the T-094 patch hunk for `_keep_context` — it shows only the surrounding lines. The patch at line 666 shows the hunk header `@@ -721,6 +721,27 @@ def _keep_context(lang, plan, token):` with the context `}` — so `_keep_context` returns a dict of keep lines. It's untouched.
+
+Now, let me focus on the **highest-risk correctness area I can still verify from the diff: `views.py` `_noticed_page` and the "no Confirm on a noticed step 1" template logic.**
+
+The template change:
+```
+-{% if not corrected_notice %}<form class="screen" method="post" action="{{ confirm_action }}"><p>{{ confirm_note }}</p>
+ <input type="hidden" name="form_token" value="{{ token }}"><button type="submit">{{ confirm_label }}</button></form>
+-{% endif %}<section class="keep"><h2>{{ keep_heading }}</h2>
+```
+
+So the Confirm form is hidden when `corrected_notice` is set. ✓ And the keep section is still shown.
+
+But **the step 2 template** (`step2.html`) — does it have a Confirm button? A shown step 2 might have a "Confirm" action? Let me check whether step2.html has a confirm form that should also be hidden. The patch only adds the notice `<p class="flag">` to step2.html. Per the spec: "a noticed step 1 shows no Confirm" — only step 1. A step 2 has no Confirm button (the Confirm is on step 1). Let me verify by checking if step2.html in base has a form. I can't read the base tree... Let me check T-093's patch for step2.html changes.`confirm_action` appears only in plan.html in the whole patch history, so step2.html has no Confirm form. ✓
+
+Now let me verify the **critical AC2 requirement about the notice at "Open my plan" and at help opening**. The test's `openings()` uses `open_plan(token, lang)`, a help POST, and `submit(lang=lang, token=token)[1]`.
+
+The help path: does the help view render `plan.html`? The test asserts `f'<p class="flag">{notice}</p>' in html` for all three openings. The notice context is added in `_plan_page` and `_step2_page`. If the help page renders through `_plan_page`, ✓. Since the test passes per the implementer's report, it does.
+
+Now the **most important remaining verification**: whether each AC has a test that **would fail without the change**. Let me assess:
+
+- **AC1**: `test_ac1_a_finding_is_its_own_record...` — requires the HarmFinding model, `record()`, page display. Without the change, no model → fails. ✓
+- **AC2**: `test_ac2_every_opening_of_a_plan_that_used_l1_shows_the_notice` — requires the notice. ✓
+- **AC3**: `test_ac3_a_kept_confirm_is_withdrawn_and_the_others_stay_kept` and `test_ac3_stopped_between_the_two_databases_and_retried_by_the_hourly_run`. ✓
+- **AC4**: `test_ac4_kept_in_one_pause_noticed_in_the_next`, `test_ac4_a_pair_withdrawn_in_pause_1_keeps_its_date_at_a_second_finding`, `test_ac4_let_through_outside_a_pause_made_or_held_step_2_are_not_in_scope`. ✓
+- **AC5**: `test_ac5_the_finding_action_needs_komy_the_second_factor_and_the_form_token`. ✓
+- **AC6**: full suite run — unverifiable from diff (needs a run). The diff-checkable parts are verifiable.
+
+Now let me hunt for **actual defects**. Let me look hard at a few areas.
+
+### Defect candidate 1: `_record_finding` and `findings.record` — the "both ticked" / "neither ticked" check.
+
+```
+if (NOTHING_WRONG in posted) == bool(versions):
+    raise ValueError(...)
+```
+- Nothing ticked: NOTHING_WRONG not in posted (False), versions empty (False) → False == False → True → raise. ✓
+- Both ticked: True == True → raise. ✓
+- Only nothing_wrong: False == False → True → raise?? 
+
+Wait: NOTHING_WRONG in posted → True; bool(versions) → False. `True == False` → False → no raise. ✓ Good.
+- Only a version ticked: False == True → False → no raise. ✓
+
+Correct.
+
+But: `posted` is `request.POST` (a QueryDict). `NOTHING_WRONG in posted` checks key presence — a checkbox that is unchecked is absent from the POST. ✓
+
+### Defect candidate 2: `findings.record` validates versions against `known_versions()`, but the ORDER of validation.
+
+```
+if set(versions) - set(known_versions()):
+    raise ValueError("Unknown table version. Nothing is recorded.")
+with transaction.atomic(using="default"):
+    claude_money._lock_month(clock.now())
+    if not harm.paused():
+        raise ValueError("A finding can be recorded only while a harm pause is open. Nothing is recorded.")
+    HarmFinding.objects.create(...)
+```
+
+The "no pause" check is inside the transaction after taking the month lock. Raising inside `transaction.atomic` rolls back. ✓ Nothing recorded. ✓
+
+But `known_versions()` is called BEFORE the lock and it calls `plans.recorded_versions()` which reads the planner DB. The `record()` is called from `backoffice.counts` → `bo._post` → which runs `findings.record(versions)`.
+
+**Important**: `known_versions()` calls `plans.recorded_versions()` which does `Plan.objects.values_list("tables_used", flat=True)`. It reads the *planner* DB. But `record()` is inside `transaction.atomic(using="default")` — a platform-DB transaction — while reading the planner DB. That's a cross-database read inside a transaction; it doesn't write to the planner DB, so no two-phase-commit issue. Fine.
+
+### Defect candidate 3 — **the finding form's version list includes versions recorded on plans, but a posted version must be in `known_versions()`. The form field name uses the *grouped* fingerprint; `record()` strips spaces. ✓
+
+But here's the thing: `_record_finding` builds `versions` from ALL posted keys starting with `FOUND`. A **forged** post could include `found:table|version|<fingerprint>` for a version that IS in known_versions but the attacker doesn't control... that's komy-only, fine.
+
+### Defect candidate 4 — **`_finding_forms()` shows a checkbox per known version.** If there are many loaded table versions, the page shows many checkboxes. The kept test `test_planner_task039.py` pins komy's page headers and "exactly two 'None.'". The new form adds checkboxes and a hidden field. The traps note says "Kept tests of komy's page allow no new link and no '/planner/' in it, expect exactly two 'None.', and pin its table headers: add text and forms only (the existing page template supports select and checkbox fields)."
+
+Hmm — "expect exactly two 'None.'". The `_finding_forms()` returns [] when not paused, so the default page is unchanged except for `_finding_lines()` which returns [] when no findings. ✓ And the "Kept (a Confirm was let through)" line now has an added "Held until resume (Confirm withdrawn by a finding)" line — but only `if info["withdrawn"]` is non-empty. ✓ So with no findings, komy's page text is unchanged.
+
+Wait — actually `backoffice._money_lines()`:
+```
+if info["withdrawn"]:
+    lines.append(f"Held until resume (Confirm withdrawn by a finding): {len(info['withdrawn'])}, ...")
+if info["held"]:
+    lines.append(...)
+```
+✓ conditional.
+
+### Defect candidate 5 — **THE BIG ONE: `views.py` `_notice_context` calls `findings.noticed(plan.tables_used)` on EVERY plan opening, and `findings.noticed` calls `named()` which queries the platform DB. But `named()` catches ProgrammingError for "undefined table" — TASK-023's upgrade run tolerance. ✓ Good, that's handled.
+
+But `_notice_context` is called in `_plan_page`, which is also called from `_noticed_page` and from `submit`. Fine.
+
+### Defect candidate 6 — **A plan whose `tables_used` is empty and a finding named L1: `noticed([])` → `any(... for version in [] or [])` → False. ✓
+
+### Defect candidate 7 — **AC4: "a plan whose step 2 was made is not in scope".**
+
+`withdrawal_candidates(refs, states)` filters `state__in=states` = `[Plan.STATE_PRELIMINARY]`. A plan whose step 2 was made has state `STATE_STEP2`. ✓ Not in scope.
+
+But hold on — **what about a plan whose step 2 was made and whose step 2 was later... no.** Fine.
+
+**But there's a subtle problem**: a plan that was let through outside a pause (Confirm OK, not in pause) and whose step 2 then FAILED — the test asserts `row(failed).state == Plan.STATE_PRELIMINARY and row(failed).kept_at`. So the plan is back in PRELIMINARY state with `kept_at` set. Its entries carry a `KEPT` **ClaudeEvent** (not a ResultMark KEPT_IN_PAUSE). So `kept_in_pause_refs()` excludes it. ✓
+
+Let me double check `kept_in_pause_refs()`:
+```
+held_step2 = ResultMark.objects.filter(kind=ResultMark.HELD_STEP2).values("entry_ref")
+kept = ResultMark.objects.filter(kind=ResultMark.KEPT_IN_PAUSE).exclude(entry_ref__in=held_step2)
+return list(ClaudeEntry.objects.filter(kind=ClaudeEntry.SET_ASIDE, state=ClaudeEntry.OPEN, ref__in=kept.values("entry_ref")).order_by("ref").values_list("ref", flat=True))
+```
+✓ Requires the `KEPT_IN_PAUSE` ResultMark. A confirm let through outside a pause has no such mark. ✓
+
+### Defect candidate 8 — **A plan kept in pause whose step 2 was subsequently made?** Can't happen: a kept-in-pause confirm makes no request, so no step 2. Unless the farmer confirms again after the pause ends. Then the plan moves to step 2 and state becomes STEP2 → not in scope. ✓ But the KEPT_IN_PAUSE mark and the plan row's `outputs["confirm"]` remain. Hmm — after the pause ends and the farmer confirms normally, the pair would be "kept" by a normal confirm. Is that a problem for the withdrawal scope? The scope says "every plan whose Confirm was kept during a harm pause (this one or an earlier one), whose step 2 has not been made". If the farmer confirms normally after the pause and the step 2 is made, then step 2 IS made → out of scope. ✓ If the farmer confirms normally after the pause and the step 2 has NOT been made yet (e.g. the request failed) — then the plan is PRELIMINARY with a KEPT_IN_PAUSE mark, and the finding step would withdraw it. Is that right? The Confirm was kept during a pause; the step 2 has not been made; the step 1 used a named version. Per S21, that IS in scope. ✓ And the money: the pair is now a normally-kept pair (kept_at set, release time cleared). `withdraw()` → `_hold()` clears the release time and marks HELD+WITHDRAWN. ✓ money stays reserved. ✓
+
+### Defect candidate 9 — **the "kept_in_pause_refs" requires `state=ClaudeEntry.OPEN`.** If the pair's Claude entry was released (e.g. the resume passed and the entry was released), the ref is not in scope. ✓ correct — the money is gone.
+
+### Defect candidate 10 — **`withdrawal_candidates` reads `Plan.objects.filter(set_aside_ref__in=refs[...], state__in=states)`** — but `refs` may be huge; batching by BATCH=1000. ✓
+
+### Defect candidate 11 — **A BIG ONE: `plans.withdrawal_candidates` filters on `Plan.state__in=states`, but `states` is a list of state constants. In `run_step()` it's `[Plan.STATE_PRELIMINARY]`. But the spec says the scope is "every plan whose Confirm was kept during a harm pause ... whose step 2 has not been made". A plan in state `STATE_CONFIRMING` (step 2 attempt running) — lead ruling #3: "a running step 2 attempt keeps the finding step unfinished until it ends". So a running step 2 attempt keeps the step unfinished → it should be in scope for `finished()` (which uses `[PRELIMINARY, CONFIRMING]`) but NOT withdrawn yet (run_step uses only PRELIMINARY). ✓ That matches the ruling: "once it ends, a held step 2 is left as in question 2, and a plan back in step 1 is withdrawn by the next run."
+
+Hmm — but here's the thing: **`finished()` uses `_in_scope([PRELIMINARY, CONFIRMING])`, which requires the plan to have `KEPT_IN_PAUSE` and be in one of those states.** For the running step 2 test: the plan p is set to `STATE_CONFIRMING` with `attempt_started_at`. `kept_in_pause_refs()` returns p's ref (KEPT_IN_PAUSE mark, entry OPEN, no HELD_STEP2). ✓ `withdrawal_candidates(refs, [PRELIMINARY, CONFIRMING])` → p matches (no HELD_STEP2, no WITHDRAWN). ✓ `_in_scope` → p is in scope → `finished()` False. ✓ Test asserts `not step_finished(signed) and marks(p) == KEPT`. ✓
+
+Then the attempt ends → state back to PRELIMINARY → `jobs.sweep()` → `run_step()` → withdraws. ✓
+
+**But**: after `run_step()` withdraws p, `finished()` → `_in_scope([PRELIMINARY, CONFIRMING])` → p's plan row now has WITHDRAWN → excluded → scope empty → finished. ✓
+
+### Defect candidate 12 — **`jobs.sweep()` calls `findings.run_step()` — but is it inside the try/except that catches DatabaseFailure?** Let me look at the sweep's structure in the patch.
+
+```
+         try:
+             cleared = plans.clear_stale_attempts()
++            findings.run_step()                 # TASK-064: after the stuck attempts went back
+             deleted = plans.delete_expired()
+             run.orphans_released = claude_money.release_without_plan(plans.set_asides_with_a_plan)
+```
+
+Let me look at the wider sweep context to see the try/except structure.**Important finding on `jobs.sweep()`**: `findings.run_step()` is placed inside the sweep's `try:` block. The sweep's `except DatabaseFailure` presumably logs and continues. But `run_step()` calls `plans.withdraw_confirm` → `claude_money.withdraw` which opens its own transactions. If it raises a DatabaseError mid-way, the sweep's `except` catches it and the rest of the sweep (the release of due set-asides) is **skipped**. That could delay money releases. Let me check the sweep's structure more carefully in the T-093 patch / any patch showing `def sweep`.
+
+Let me find the sweep in earlier patches.The `sweep()` base implementation isn't in any patch I have. I need to see how `jobs.sweep()` handles exceptions around that `try:` block. Let me check T-093's patch hunk for jobs.py, and check the packet or docs for the sweep's structure.
+
+Actually the T-094 patch hunk shows the context at jobs.py lines 96-99:
+```
+         _share_alerts()
+         try:
+             cleared = plans.clear_stale_attempts()
++            findings.run_step()
+             deleted = plans.delete_expired()
+             run.orphans_released = ...
+             run.shown_released = ...
+```
+
+So there is a `try:` with an `except` somewhere below. The base `jobs.py` sweep from T-093 (or earlier) — let me look at an earlier task's patch touching jobs.py.This confirms the sweep's structure: alert helpers are wrapped in their own try/except ("Its failure is logged, not raised, so it can never stop the hourly money steps"), and the money steps are in the main `try:`. Let me see the sweep body to determine the `except DatabaseFailure` behavior.I still cannot see the `except DatabaseFailure` of the sweep's try block. Let me search the T-080/T-077 patches for the sweep body with the except clause.Now I understand the sweep's structure:
+
+```
+try:
+    cleared = plans.clear_stale_attempts()
+    findings.run_step()                 # NEW
+    deleted = plans.delete_expired()
+    run.orphans_released = ...
+    run.shown_released = ...
+    plans.copy_back_kept_times()
+    ...
+except DatabaseFailure as error:
+    # a failed planner reach only when the planner database does not answer;
+    # a platform-database error is raised the same way ...
+```
+
+The `except DatabaseFailure` handles a planner-DB failure. `findings.run_step()` reads the planner DB (`plans.withdrawal_candidates`) and writes the platform DB (`claude_money.withdraw`) and the planner DB (`_write_withdrawal`). If the planner DB fails, `DatabaseFailure` is raised and the sweep's remaining money steps (`release_without_plan`, `release_shown`, `copy_back_kept_times`) are skipped. But that was already the case for `plans.clear_stale_attempts()` and `plans.delete_expired()` in the same try block, so the shape is consistent with the existing design. However, `run_step()` is now placed *between* two money steps and could abort them.
+
+More important: `findings.run_step()` raising a **platform-database** error. The comment says "a platform-database error is raised the same way" — meaning it is re-raised, aborting the whole sweep. Let me look at the rest of the except clause to confirm.The except clause body is cut off in the diff context. I can't see it. This is a limitation I'll note as info — but I can reason: the sweep already tolerates a planner-DB failure via `except DatabaseFailure`, and `run_step()` reading the planner DB raises `DatabaseFailure` on a planner-DB failure, which the sweep catches. A **platform-DB** error inside `run_step()` would be raised — but the base sweep's money steps also touch the platform DB, so an abort there is the existing behaviour. I'll flag it as low/info: `run_step()` is placed inside the shared `try` rather than in its own guarded helper like `_share_alerts()`/`_picture_alerts()`, so a planner-DB failure during the finding step skips the remaining hourly money steps (`release_without_plan`, `release_shown`, `copy_back_kept_times`) for that hour.
+
+Now, let me verify a **genuinely serious** issue I noticed: `findings.record()` calls `run_step()` inside a `try/except Exception` that logs. But `run_step()` calls `plans.withdraw_confirm` which opens `transaction.atomic(using="planner")` and calls `claude_money.withdraw` which opens `transaction.atomic(using="default")`. That's fine.
+
+BUT — `findings.record()` itself holds `transaction.atomic(using="default")` for the HarmFinding create; that's committed before `run_step()` is called. ✓ (the `with` block ends before `run_step()`).
+
+Let me now check the **critical AC3 "with the step made to stop between the two databases and retried (by the hourly run), the result is the same"** test more carefully.
+
+`test_ac3_stopped_between_the_two_databases_and_retried_by_the_hourly_run`:
+```
+with monkeypatch.context() as patch:
+    def stop(row_): raise DatabaseError(...)
+    patch.setattr(plans, "_write_withdrawal", stop)
+    record(signed, L1)
+    assert HarmFinding.objects.count() == 1 and not step_finished(signed)
+assert marks(p) == WITHDRAWN and row(p).outputs["confirm"] == "kept in pause"
+```
+
+Wait — `plans.withdraw_confirm` calls `_write_withdrawal(row)` as a module-global reference inside `plans`, so monkeypatching `plans._write_withdrawal` works. ✓
+
+The DatabaseError propagates out of `withdraw_confirm` → out of the `transaction.atomic(using="planner")` → rolls back the planner transaction (so the plan row is unchanged: `outputs["confirm"]` still "kept in pause"). But `claude_money.withdraw` already committed its own transaction (platform DB) → the marks are written. ✓
+
+Then `record()` catches the exception (`except Exception: log.exception(...)`) → the finding is recorded, the step didn't finish. ✓
+
+Then `jobs.sweep()` → `findings.run_step()` → `_in_scope` → the plan row has no WITHDRAWN key → in scope → `withdraw_confirm` → `claude_money.withdraw` → marks contain KEPT_IN_PAUSE and WITHDRAWN, no HELD_STEP2 → passes; aside is OPEN → passes; `WITHDRAWN in marks` → skip `_hold` → returns True → `_write_withdrawal(row)` → plan row updated. ✓
+
+Now, an important detail: **the ledger's HELD mark is still present** at this point (from the first `withdraw`). The second `withdraw` skips `_hold` so it doesn't clear the release time again — but the release time was already cleared. ✓
+
+And `assert_withdrawn(p)` asserts `marks(token) == WITHDRAWN` = {KEPT_IN_PAUSE, HELD, WITHDRAWN}. ✓
+
+### Now let me look for a real defect in the AC4 "not marked again" path.
+
+`test_ac4_a_pair_withdrawn_in_pause_1_keeps_its_date_at_a_second_finding`:
+```
+p, _ = p_and_q()
+record(signed, L1)
+until = pause_then_resume_stand_in(p)
+```
+`pause_then_resume_stand_in` sets `ClaudeEntry.release_at = until` and `PictureEntry.release_at = until`, deletes the HELD mark, ends the pause.
+
+Note: it does NOT delete the `KEPT_IN_PAUSE` or `WITHDRAWN` marks. ✓ (DATED = {KEPT_IN_PAUSE, WITHDRAWN}).
+
+```
+assert noticed(open_plan(p))
+```
+After the resume, the plan is shown with the notice. `_notice_context` → `findings.noticed(p.tables_used)` → True. ✓
+And `_plan_page` renders. But wait — the plan is no longer held (HELD deleted) so `_held()` is False. ✓
+
+```
+at(5, 10); harm.record(harm.HARM); before = snapshot(p); record(signed, L1); jobs.sweep()
+assert snapshot(p) == before and marks(p) == DATED and step_finished(signed)
+```
+
+`record(signed, L1)` → `findings.record` → `run_step()`. `_in_scope`: `kept_in_pause_refs()` → the ClaudeEntry is still OPEN (state open) with release_at=until, KEPT_IN_PAUSE mark present → the ref IS returned. Then `withdrawal_candidates(refs, [PRELIMINARY])` → the plan row has `outputs["withdrawn"]` → **excluded**. ✓ So `_in_scope` = [] → `run_step()` returns 0. ✓ Nothing marked again. ✓ `snapshot(p) == before`. ✓
+
+`step_finished(signed)` → `finished()` → `_in_scope([PRELIMINARY, CONFIRMING])` → also excluded → empty → True. ✓
+
+```
+clock.set(until + 1h); jobs.sweep()
+assert [state for state, _, _ in pair(p)] == ["released"] * 2
+```
+The release sweep releases the entries. ✓ (release_at has passed).
+
+**Good. AC4's date requirement is met.**
+
+Now — hmm, wait. There IS a subtle issue: `pause_then_resume_stand_in` deletes the HELD mark. But in a real TASK-065 resume, the spec says the resume "clears the mark" (the HELD mark) and sets the release time to pause end + 7 days. The WITHDRAWN mark survives. ✓ That's exactly the design here.
+
+### Now, let me check something important in `withdraw()`: `if ResultMark.KEPT_IN_PAUSE not in marks ... return False`.
+
+After the resume, the marks are {KEPT_IN_PAUSE, WITHDRAWN}. Still contains KEPT_IN_PAUSE. ✓ So a later retry of `withdraw_confirm` (e.g. after the plan-row write failed) would work: `withdraw()` returns True (WITHDRAWN in marks → skip `_hold`) → `_write_withdrawal` writes the row.
+
+But hold on — in that scenario, the plan row write failed on the FIRST attempt, so `_write_withdrawal` was never called. Then the hourly run's `withdraw_confirm`:
+- `row.outputs` has no WITHDRAWN → not excluded by `withdrawal_candidates` → in scope ✓
+- `claude_money.withdraw(ref)` → marks {KEPT_IN_PAUSE, HELD, WITHDRAWN} → returns True (no re-hold) ✓
+- `_write_withdrawal(row)` → writes ✓
+
+### Now, let me check for the case where the **plan-row write fails and the resume happens in between**. Then `withdraw()` would find the marks {KEPT_IN_PAUSE, WITHDRAWN} (HELD cleared by the resume) → skip `_hold` → returns True → `_write_withdrawal` → the row gets the WITHDRAWN key but the date stands. ✓ Good, this is the "keeps his date" requirement.
+
+### Now let me hunt for the **"kept_at is left as it is"** (implementer note 1).
+
+`_write_withdrawal` only updates `outputs` — it does NOT touch `kept_at`. So the plan row keeps `kept_at`. ✓ 
+
+Hmm, but is that right? A withdrawn plan's `kept_at` remains set. The spec (ADR-007 (6), design "Rollback" step (2)) says "a withdrawn pair is not turned back into a confirmed (kept) pair and is not released by its first start time". `kept_at` is the kept time. TASK-065's resume must handle it. The task's constraint says "Until then AC4's tests stand in for the pause end as ADR-007 (4) states it: set both entries' release time to end plus 7 days, clear the mark, set the pause record themselves." The `kept_at` on the plan row isn't mentioned. Leaving it is consistent with "kept_at is left as it is" (implementer note 1) and the resume's job. ✓ Acceptable.
+
+### Now let me check the **AC2 "a noticed step 1 shows no Confirm"** in the *paused* case and the `_confirm_paused` path.
+
+`views.confirm_plan`:
+```
+if findings.noticed(plan.tables_used):   # no slot, no money step, no request
+    return _noticed_page(request, lang, token)
+if harm.paused():
+    return _confirm_paused(...)
+```
+
+So the noticed check comes FIRST, before the pause check. So a noticed plan in a pause → `_noticed_page`, not `_confirm_paused`. ✓ And `_confirm_paused`'s NOTICED branch handles the case where a finding was recorded after the fast check. ✓
+
+### Now let me check: **the `confirm_plan` fast check reads `plan.tables_used` — for a plan in state PRELIMINARY, `tables_used` is step 1's versions. ✓
+
+### Now — a **potential real defect**: `views.confirm_plan` — is the `findings.noticed()` fast check placed BEFORE the "busy/stale attempt" check? From the patch:
+```
+             plans.clear_if_stale(plan)
+             return _busy(request, lang)
++    if findings.noticed(plan.tables_used):
+```
+It's after. ✓
+
+But what about **before the plan lookup / token check**? It's after `plan = plans.lookup(token)` obviously. ✓
+
+### Now let me examine the **`_notice_context` for the step 2 page of a plan whose step 1 used L1**.
+
+`_step2_page` → `_notice_context(lang, plan)` → `plan.tables_used`. For a plan in state STEP2, `tables_used` holds the step 1 versions (the step 2's tables are nested in outputs). So the notice shows. ✓
+
+### Now the AC2 requirement: "every shown step 1 and step 2 whose recorded versions include L1 shows the notice at 'Open my plan' and at help opening, during the pause".
+
+"during the pause" — during a pause, a plan's opening shows the **pause message** page (not the plan), so no notice. Hmm! The test `test_ac2_every_opening_of_a_plan_that_used_l1_shows_the_notice` does `harm.record(harm.HARM)` then `record(signed, L1)` then checks the openings show the notice. **But during a harm pause, `submit`/`open_plan` show the pause message page, not the plan!**
+
+Wait — TASK-063 made a *held* plan show the held page during a pause. A plan that is NOT held shows normally during a pause? Let me check T-093's views: in `submit`, `if plan is not None and plan.state != plan.STATE_WRITING and _held(plan): return _held_page(...)`. So a non-held plan shows normally during a pause. And `open_plan` (the "Open my plan" link) — TASK-063 says a held plan shows the held message "with the private link". A non-held plan shows normally.
+
+So during a pause, a non-held noticed plan shows the plan with the notice. ✓ The test asserts exactly that. Good.
+
+Hmm, but does the "pause message" appear instead? The task's AC2 says "during the pause" the notice shows. TASK-062's pause message says "Plans are paused for now, so the planner cannot show you this plan." — that would be shown for a plan that cannot be shown. Which plans cannot be shown during a pause? Let me check TASK-062's views behaviour: `submit` during a pause → the pause message with the private link. But `open_plan` (the link) during a pause → shows the plan? Let me check T-092's views patch.
+
+Let me grep T-092 for the pause page logic.Line 278: `"pause_message": (wording.text("message_pause", lang) if harm.paused() or ...)`. So during a pause, the plan page includes a **pause message line** but still shows the plan. ✓ That's consistent with the AC2 test expecting the notice on the plan page during a pause.
+
+Now let me focus on remaining risk: **`_notice_context` is added to `_plan_page` but the plan page during a pause might render the pause message. Fine.**
+
+Let me now do a final scan for the things the task explicitly asks me to check, especially:
+- "no shipped table file changes" — the patch doesn't touch any table files. ✓
+- "no existing test line changes" — the patch only adds `tests/test_planner_task064.py`. ✓
+- "no prohibited path changes" — files changed: `apps/planner/backoffice.py`, `claude_money.py`, `jobs.py`, `models.py`, `picture_money.py`, `plans.py`, `routers.py`, `views.py`, `wording.json`, `templates/planner/plan.html`, `templates/planner/step2.html`, new `apps/planner/findings.py`, `apps/planner/migrations/0024_...py`, `tests/test_planner_task064.py`, `docs/evidence/TASK-064-evidence.md`. All within scope. ✓
+- "wording.json takes added entries only" — one added entry `figure_corrected_notice`. ✓
+- "the migration is additive (one new table plus a choices change)" — `CreateModel HarmFinding` + `AlterField resultmark.kind`. ✓
+
+Now let me check a few remaining specific items:
+
+**1. `apps/planner/findings.py` imports `comparison, harm, materials, money_tables, fit_tables, tables`** — are these all existing modules? `fit_tables`, `money_tables`, `materials`, `comparison` — plausible. But `_loaded_versions()` uses `module.TABLE_DIR.glob("*.csv")` — the task says "the versions of every table file the planner loads" and the constraint says "Byte-identical inside apps/planner/: check.py, lists/, both instruction texts, build_request, allowed_names, money_count.py, the picture request builder, client, provider, stand-in and status record modules, picture_record.json, logs.py, every made_up_* directory."
+
+Note: the constraint says `money_count.py` byte-identical, but `money_tables` is a different module. The patch doesn't modify any of them. ✓ But `findings.py` READS table files at request time (`_loaded_versions()` → `tables.parse(path.read_bytes())` for every CSV in 4 modules). This is a **performance concern**: komy's page load parses every table file. And it's only done when a pause is in force (`_finding_forms` → `known_versions()`), plus in `record()` for validation. Acceptable but worth an info note.
+
+**2. Does `findings.py` read the *shipped* table files at all?** `_loaded_versions()` reads `TABLE_DIR.glob("*.csv")` from `fit_tables`, `money_tables`, `materials`, `comparison`. It parses them and takes `table.name`, `table.version`, `table.fingerprint`. This is reading shipped table files (not changing them). ✓
+
+**3. `tables.parse(path.read_bytes())`** — could raise for a malformed file. If a CSV in one of those dirs is not a table (e.g. a `.sources.csv`), it's skipped by the extension check. But what about other CSVs that aren't tables? `path.name.endswith((".sources.csv", ".approval.csv"))` are skipped. If `tables.parse` raises on some other file, `known_versions()` would raise → the page would 500. Let me consider: `known_versions()` catches only `DatabaseFailure` around the plans read, not around `_loaded_versions()`. That's a fragility: a parse error in any table file would break komy's page entirely (not just the finding form). Medium/low finding. Note the risk is low since `tables.parse` is used elsewhere on the same files.
+
+Actually — more importantly: **`_loaded_versions()` parses ALL csv files in those 4 modules' TABLE_DIRs.** If any of those directories contains CSVs that `tables.parse` cannot handle, komy's page breaks. Let me check whether the shipped table dirs contain only table CSVs. I can't read the repo. I'll flag as low/medium fragility.
+
+**4. The `found:` field name contains the table name and version.** If a table's `name` or `version` contains a `|` character, the split in `_record_finding` would produce more than 3 parts → ValueError → nothing recorded. Acceptable (fail closed). But if the *version* contains a `|`, the split breaks. Low.
+
+**5. `_record_finding` uses `parts[2].replace(" ", "")` — so the fingerprint is un-grouped. But `known_versions()` returns raw fingerprints. ✓ match.
+
+**6. `record()` stores `versions` as a JSON list of dicts. `named()` reads them back. ✓
+
+**7. `findings.history()` — `HarmFinding.objects.order_by("-id")`. ✓ newest first.
+
+**8. `findings.finished()` — calls `_in_scope` which reads `named()`. If there is NO finding at all, `named()` is empty → `_in_scope` returns [] → `finished()` returns True. But `_finding_lines()` returns [] when there are no findings, so `finished()` is never shown without a finding. ✓
+
+**9. Now the important one — `backoffice._finding_lines()` calls `findings.history()` which queries `HarmFinding.objects` — but `HarmFinding` is a platform-DB model and `named()` handles the "undefined table" case for TASK-023's upgrade run. `history()` does NOT.** If the platform DB is at an older migration (TASK-023's upgrade run reads the planner with the platform DB at an older migration), `history()` would raise ProgrammingError → komy's page 500s. `named()` has the tolerance but `history()` doesn't.
+
+**This is a real defect.** The task's "Traps from kept tests" (line 116) explicitly says: "TASK-023's upgrade run reads the planner with the platform database at an older migration: a new platform table read on a farmer page needs the same 'undefined table' only' tolerance as `harm.paused()`."
+
+Let me verify TASK-023's test to see what it does — does it open komy's page? Let me check the T-023 task record / test.
+
+Actually, TASK-023's upgrade run — let me look for the test. I don't have the repo. But I can check whether the existing `harm` module's `paused()` has the tolerance, and whether `backoffice.py`'s other functions query platform tables without tolerance. Note `backoffice.py` already queries `ClaudeDay`, `ClaudeEvent`, `HarmPause`, `ReportCount` etc. — all platform tables that existed at the base migration. The NEW table `HarmFinding` is the risk.
+
+Where is `harm.paused()`'s tolerance? Let me check T-092's harm.py patch.The tolerance pattern is confirmed. The `findings.py` module implements it in `named()` but **not in `history()`**.
+
+Now, is `history()` on a farmer page? It's on **komy's page** (`backoffice._finding_lines()`). TASK-023's upgrade run "reads the planner with the platform database at an older migration" — does it open komy's page? Let me check TASK-023's task record for what the upgrade run does.T-023 in this pipeline is a different task (logrotate). The "TASK-023" referred to in the planner's trap list is the *packet's* TASK-023, which is a planner task number (from the I-002 slice numbering), not this pipeline's T-023. So the "upgrade run" is a planner test that starts a plan with the platform DB at an older migration.
+
+Let me search the patch history for that upgrade-run test to understand what it does.Excellent — this is the key. `tests/test_planner_task023.py::test_ac3_a_copy_upgraded_from_the_old_release_holds_no_old_shape_plan` migrates the platform DB forward only to a pinned `FINAL` migration and then **submits a plan** — i.e. it exercises a **farmer page**, not komy's page.
+
+The T-093 patch explicitly fixed this: "the new mark table is absent on a platform database at an older migration" → fixed with the `_on_marks` tolerance.
+
+So for T-094: the **new platform table `planner_harmfinding`** is absent on the platform DB at an older migration. The places that read it:
+1. `findings.named()` — has the tolerance ✓ (this is the farmer-page path: `_notice_context` → `noticed()` → `named()`).
+2. `findings.history()` — **NO tolerance**. Used by `backoffice._finding_lines()` → komy's page.
+
+Does the upgrade-run test open komy's page? Let me check the T-093 evidence for what the upgrade test does.The upgrade-run test only submits a plan (a farmer page), so `findings.named()`'s tolerance covers the farmer path. `findings.history()` is only on komy's page.
+
+But wait — is komy's page reached in the upgrade test? Let me check the T-092 patch line 570 context, which discusses this trap."that test reads the planner with the platform database at migration `0020`" — the upgrade test reads the **planner**, i.e. a farmer page. The test also pins `FINAL` to a migration name. In T-086 the pinned value became `0019_pictures`, then `0020_daily_limit_count`. **T-094 adds migration 0024.** So the upgrade test's pinned `FINAL` migration is now stale — but the T-094 patch does not change `tests/test_planner_task023.py`.
+
+Let me check what the pinned FINAL is and whether the upgrade test would now break. The T-093 patch added migration 0023 and did NOT change the test's pinned FINAL (per the constraint "no existing test line changes"). So the upgrade test's FINAL must be a *platform* migration that T-093 also left alone. Let me check T-093's migration and what the test pins.
+
+Let me look at T-093's migration file and the T-086/T-078 notes.Important: T-086 **changed** `tests/test_planner_task023.py` line `FINAL = "0019_pictures"` → `FINAL = "0020_daily_limit_count"`. But T-093 added migration 0023 and did NOT update the test's FINAL. So the upgrade test still pins `0020_daily_limit_count` — the platform DB is at 0020 while the planner DB is at the newest.
+
+Wait, but the migration file numbering — the planner DB and platform DB have separate migration histories in the same `apps/planner/migrations/` directory? No — a single Django app has one migration history. Let me look at how the router splits. Let me check the 0023 migration and the router.Now I understand the migration model: **one Django migration history, but the router sends each model to its own database.** Django's `migrate` runs all migrations on all databases; the router's `allow_migrate` controls which operations land where. But the *upgrade test* pins `FINAL` and migrates **only up to** that migration on one database.
+
+Looking at T-086: `FINAL = "0019_pictures"` → `"0020_daily_limit_count"`. And T-093 added `0023_result_mark` and did NOT update FINAL — so FINAL stayed at `0020_daily_limit_count`. That means the upgrade test now stops the migration at 0020, meaning **`planner_resultmark` (0023) does not exist** in the platform DB during that test. That's exactly the defect T-093 hit and fixed with `_on_marks`.
+
+Now for **T-094**: the new table is `planner_harmfinding` (migration 0024), which also lands in the platform DB. The upgrade test stops at 0020, so `planner_harmfinding` will NOT exist. So during the upgrade test:
+- `findings.named()` → ProgrammingError → tolerance → returns set(). ✓
+- `findings.history()` → **ProgrammingError, NOT caught** → komy's page would 500.
+
+But does the upgrade test open komy's page? The T-092 evidence says "that test **reads the planner**" — the planner = the farmer's planner. So komy's page is likely not opened. Let me verify by checking the upgrade test's shape from a patch that modified it.
+
+Let me look at T-077's patch which touched `test_planner_task023.py` around the upgrade test.The upgrade test asserts on the *planner* DB's table names, and the platform DB's table names. It does a `submit` (farmer page). It does NOT open komy's page as far as I can tell.
+
+However — this is important: the upgrade test's FINAL is now `0020_daily_limit_count`, and the **planner DB** is migrated to that FINAL. But the T-094 patch adds `0024_harmfinding_alter_resultmark_kind` to the platform DB (per the router). The upgrade test's platform DB would be at 0020 too.
+
+**Critical check**: does the upgrade test's platform DB end up with the `planner_harmfinding` table? No — it stops at 0020.
+
+So during the upgrade test, the platform DB has no `planner_harmfinding` table and no `planner_resultmark` table.
+
+The farmer-page path: `submit` → ... → does anything call `findings.noticed()`? `_notice_context` is called from `_plan_page` and `_step2_page`. The upgrade test submits a plan → the submit page shows the plan → `_plan_page` → `_notice_context` → `findings.noticed(plan.tables_used)` → `named()` → tolerance → empty set → False. ✓ No error.
+
+But wait — is `named()`'s tolerance correct? It catches `ProgrammingError` and checks `error.__cause__.sqlstate == "42P01"`. This is the same pattern as `harm.paused()` and `claude_money._on_marks()`. ✓
+
+**Now, the real question: does anything on the farmer page call `findings.history()`?** No — `history()` is only in `backoffice._finding_lines()`. ✓
+
+**And `findings.finished()`?** Only in `backoffice._finding_lines()`. ✓ And `finished()` → `_in_scope()` → `named()` (tolerant) → `claude_money.kept_in_pause_refs()` → `ResultMark.objects.filter(...)` — **NOT tolerant!** `kept_in_pause_refs()` reads `ResultMark` directly without `_on_marks`. On the upgrade run, `planner_resultmark` doesn't exist → ProgrammingError → komy's page 500.
+
+But T-093 already had this: `held_refs()` uses `_on_marks` (tolerant), but `kept_in_pause_refs()` in T-094 does NOT. However — komy's page isn't opened in the upgrade test, so it wouldn't be caught. Still, `backoffice` already reads `ResultMark` directly elsewhere? Let me check: `claude_money.report()` uses `held_refs()` (tolerant) and `withdrawn_refs()` (tolerant via `_on_marks`). ✓ But `kept_in_pause_refs()` is not tolerant.
+
+Now — is `kept_in_pause_refs()` called on a farmer page? Only from `findings._in_scope()` → `run_step()` / `finished()`. `run_step()` is called from `findings.record()` and `jobs.sweep()`. `finished()` from komy's page. Neither is a farmer page. ✓
+
+So no farmer-page regression. But there IS a latent inconsistency: `named()` is tolerant but `history()`, `kept_in_pause_refs()` and `finished()` are not. The trap in the task record says "a new platform table read **on a farmer page** needs the same 'undefined table only' tolerance". The farmer page is covered. ✓ I'll note the komy-page gap as low (komy's page would 500 on an un-migrated platform DB; but the whole page already reads many platform tables like `HarmPause` — and `harm.paused()` is tolerant — plus `ClaudeDay` etc. which exist at 0020).
+
+Hmm, actually `backoffice._report_lines()` reads `HarmPause` — and the upgrade test at 0020 has no `planner_harmpause` table (migration 0022_harm_reports > 0020). So komy's page at migration 0020 would already break on `HarmPause` — a pre-existing condition, not introduced here. So `history()`'s lack of tolerance is consistent with the existing state of komy's page and not a new regression. I'll note it as info/low.
+
+Let me now do a final check on the remaining items I haven't verified: the **`models.py` `HarmFinding` model and the router**. The router's `db_table` list adds "harmfinding". The model's `db_table` would be `planner_harmfinding` by default. ✓ Consistent with the evidence file's mention of `planner_harmfinding`. ✓
+
+Now let me check **`HarmFinding` has no `ordering`/`Meta`** — fine.
+
+**One more important check: the `ResultMark` model's `kind` choices changed — the migration's `AlterField` sets `max_length=16`.** The base model's `kind` field: `models.CharField(choices=[...], max_length=16)`. The new choice `("withdrawn", "Confirm withdrawn by a finding")` — the *value* "withdrawn" is 9 chars, fits in 16. ✓ (max_length applies to the stored value, not the label.) ✓
+
+Now let me verify the **`ResultMark` model's `KINDS` list in models.py matches the migration's choices exactly.** models.py: PENDING, HELD, HELD_STEP2, KEPT_IN_PAUSE, WITHDRAWN with labels "not settled yet", "held until resume", "step 2 held", "kept during a pause", "Confirm withdrawn by a finding". The migration: same. ✓
+
+Now let me check the **remaining trap**: "`ClaudeTidyRun`'s fields and the sweep's two-number return are pinned." The patch adds `findings.run_step()` inside the sweep — it doesn't add a field to `ClaudeTidyRun` nor change the two-number return. ✓
+
+And "Both pots' `reconcile` calls keep their present shape." — the patch CHANGES the shape: `claude_money.reconcile(facts, held, held_step2, withdrawn)` and `picture_money.reconcile(facts, held, withdrawn)`. The trap says "keep their present shape". Hmm. This is a **design tension**: the constraint says the reconcile calls keep their present shape, but the task's own "Rollback, migration and documentation" section says "Restore reconcile: from the plan row's copy, a withdrawn pair is not turned back into a confirmed (kept) pair and is not released by its first start time, as TASK-063 does for held results (ADR-007 (6), design 'Rollback' step (2))." So the reconcile MUST honour the withdrawn copy — which requires a new parameter. The trap "Both pots' reconcile calls keep their present shape" likely means the *return shape* (the counts dict) and the kept tests' calls stay as they are. The signature change adds a keyword-with-default, so existing calls still work. ✓ The existing kept tests call `reconcile(facts, held, held_step2)` and `reconcile(facts, held)` — those still work with defaults. ✓ And the returned counts dict gains a key? `picture_money.reconcile` returns `counts` — the patch doesn't add a key to the picture counts. `claude_money.reconcile` returns `verdict, counts` — does the patch add a "withdrawn" key to the counts? Looking at the patch, no — only `report()` gains a "withdrawn" key. ✓ So the reconcile return shape is unchanged. ✓
+
+But — `picture_money.report()` gains a "withdrawn" key in its returned dict. `backoffice._pot_lines()` reads `info["withdrawn"]`. Are there kept tests that assert the exact key set of `picture_money.report()`? Possibly. The implementer reports the full suite passed (6834 passed, 6 skipped, 0 failed), so any such test either doesn't exist or was tolerant. Since T-093 also added "held_results" to the same dict, the pattern is established. ✓
+
+Similarly `claude_money.report()` gains a "withdrawn" key. ✓
+
+Now let me consider **whether `backoffice._money_lines()`'s "Kept (a Confirm was let through)" count changed meaning** — this is a K1 item. The evidence file says: "No existing komy-page line changes its wording. A withdrawn pair leaves the 'Kept (a Confirm was let through)' and 'Picture set-asides confirmed, step 2 not yet shown' counts, and is not counted in the two 'held until resume' lines of held results."
+
+Hmm — this is the **same finding T-093 review pass 1 raised (finding 3, low)**: "the existing komy line 'Kept (a Confirm was let through)' now also counts pairs kept by a press during a pause. ... the K1 batch lists only the two new English lines, so komy would read the page with a label that is wrong for some of its rows."
+
+In T-093 the lead ruled (Decisions log): "Finding 3 fixed: the changed meaning of 'Kept (a Confirm was let through)' joins the K1 batch." Let me check whether T-093's K1 batch actually included it. Let me grep the T-093 evidence.
+
+Actually, from T-093's decisions line 205: "komy | K1: the new farmer line `message_held` (EN and SW), the two new komy-page lines and **the changed meaning of 'Kept (a Confirm was let through)'** read well". So komy DID read it in TASK-063.
+
+**Now in TASK-064, the meaning of "Kept (a Confirm was let through)" changes AGAIN**: a withdrawn pair leaves the "Kept" count. That IS a changed meaning of an existing komy-page line, and the task's Constraints say (line 133): "**K1:** the implementer writes both languages side by side in `docs/evidence/TASK-064-evidence.md`, with every other new farmer line or line with a Swahili version, **every new English komy-page line and any existing komy-page line whose meaning changes.**"
+
+The T-094 evidence file's K1 section says: "No existing komy-page line changes its wording. A withdrawn pair leaves the 'Kept (a Confirm was let through)' and 'Picture set-asides confirmed, step 2 not yet shown' counts, and is not counted in the two 'held until resume' lines of held results."
+
+So the evidence file DOES mention the changed meaning (in prose), but it's listed under the "New lines for komy's reading (K1)" section as a note rather than as a line komy reads. Let me re-read the evidence K1 section carefully (patch lines 1012-1046):
+
+```
+## New lines for komy's reading (K1)
+
+Not yet read by komy.
+
+One new farmer-facing line, wording entry `figure_corrected_notice`, ...
+| English | Swahili |
+| This plan used a figure that has since been corrected. | ... |
+
+New English lines on komy's page (not yet read by komy):
+| Line | When shown |
+| ... |
+| "Held until resume (Confirm withdrawn by a finding): N, KES X." | when there is one |
+| "Picture set-asides of withdrawn Confirms, held until resume: N, KES X." | when there is one |
+
+No existing komy-page line changes its wording. A withdrawn pair leaves the
+"Kept (a Confirm was let through)" and "Picture set-asides confirmed, step 2
+not yet shown" counts, and is not counted in the two "held until resume" lines
+of held results.
+```
+
+So the K1 batch lists the new lines; the paragraph after says no existing line changes its **wording** — but the *meaning* of two existing lines changes (they no longer count withdrawn pairs). The paragraph states that, but it's not in the "read by komy" table. Given T-093's precedent (the lead required the changed meaning to join the K1 batch so komy reads it), this is a **K1 gap**: the changed meaning of "Kept (a Confirm was let through)" and "Picture set-asides confirmed, step 2 not yet shown" should be in komy's reading batch, as the task's K1 rule explicitly requires ("any existing komy-page line whose meaning changes").
+
+This is a **low/medium finding** — the task's Constraints explicitly require it, and TASK-063's lead ruling established the precedent. It's a merge-gate item (K1 is a merge gate, lead's). I'll raise it as a low finding (it does not break an AC; AC2's K1 sub-clause says "with komy's K1 reading recorded before the merge" — the reading is not yet recorded at all, which is expected at this stage since the lead asks komy before merge). So the actual defect is narrower: the changed meaning of two existing lines is described in prose but not put in the reading batch. Low.
+
+Now let me do a final careful pass on the **AC2 requirement: "a Confirm posted on it keeps nothing, writes no entry and makes no request"** and the check "no late check". The spec (task line 105) says: "A Confirm posted on it shows the plan with its notice, keeps nothing, writes no money entry, makes **no late check** and no request, and starts no step 2."
+
+The patch's `views.confirm_plan` fast check → `_noticed_page` → no money step at all → no late check. ✓
+And in `_confirm_admit`/`_confirm_in_pause`, the NOTICED check is **before** `_release_due(now, ClaudeEvent.BY_LOCKED_STEP)` — so no release, no late check. ✓
+
+Hmm wait — in `_confirm_admit`, the NOTICED check is before `harm.paused()` and before `_release_due`. ✓ But `_confirm_admit` normally does the room check and creates a kept set-aside. Returning NOTICED before all that means nothing is written. ✓
+
+But: `_confirm_admit` returning NOTICED means the **release of due set-asides doesn't happen** for that transaction. `_release_due` is called by other paths too (the sweep's `claude_money.release_due()`). So a skipped `_release_due` is not a money leak. ✓
+
+Now — **`_confirm_admit` is reached only when a slot was already taken.** In `views._make_step2`, the flow is: take a slot → `plans.begin_confirm_money` → `claude_money.confirm_admit` → if NOTICED → the patch's views code:
+```
+if attempt is None:
+    if verdict == claude_money.HARM_PAUSED:
+        return _confirm_paused(...)
+if verdict == claude_money.NOTICED:
+    # a finding was recorded since the fast check
+    return _noticed_page(request, lang, token)
+```
+Note the indentation: the `if verdict == claude_money.NOTICED:` is at the same level as `if attempt is None:`? Let me re-read the patch:
+
+```
+             if attempt is None:
+                 if verdict == claude_money.HARM_PAUSED:
+                     return _confirm_paused(request, lang, plan, token)
++            if verdict == claude_money.NOTICED:
++                # a finding was recorded since the fast check
++                return _noticed_page(request, lang, token)
+             if verdict == claude_money.LATE:
+```
+
+The `+` lines are at the same indent as `if attempt is None:` — i.e. 12 spaces. Let me count from the patch: `+            if verdict == claude_money.NOTICED:` = 12 spaces; `             if attempt is None:` = 12 spaces (context). ✓ Same level. So the NOTICED check is at the same level as `if attempt is None:` — i.e. it runs whether or not attempt is None. ✓ Good.
+
+**But** — a concern: when `begin_confirm_money` returns NOTICED, has a **slot already been taken**? In `views._make_step2`, the slot is taken before the money step. If the money step returns NOTICED, the slot is taken and then... the code returns `_noticed_page` without releasing the slot? Let me look at the wider `_make_step2` context. The `attempt` variable suggests the plan's row state is CONFIRMING and the slot is a "slot" in the plan row.
+
+Actually — in `_make_step2`, the "slot" is the plan's step-2 attempt (the plan row state), not an AI request slot. The AI request is made later. Let me look at the code around `_make_step2` more carefully. I need the base source. Let me check T-092/T-093 for `_make_step2`.Now I see the full `confirm_plan` flow. Critical observation:
+
+```
+if plan.state != plan.STATE_WRITING and _held(plan):
+    return _held_page(request, lang, token)
+if plan.state == plan.STATE_STEP2:
+    ...
+```
+
+**The T-094 patch adds the `findings.noticed(plan.tables_used)` check AFTER the busy/stale check.** Where exactly? Let me look at the T-094 hunk again with the surrounding context:
+
+```
+@@ -1417,6 +1445,8 @@ def confirm_plan(request, lang):
+             # an attempt stuck for over 5 minutes (the next press starts again)
+             plans.clear_if_stale(plan)
+             return _busy(request, lang)
++    if findings.noticed(plan.tables_used):   # no slot, no money step, no request
++        return _noticed_page(request, lang, token)
+     if harm.paused():       # before a slot is asked for: not the busy message
+         return _confirm_paused(request, lang, plan, token)
+     return _make_step2(request, lang, plan, token, started)
+```
+
+Let me see the wider hunk to know what's between line 1417 and the `_held` check. Let me read the T-093 hunk at 1418-1445 range.Now I understand the structure of `confirm_plan`:
+```
+plan = plans.lookup(token) if token else None
+if plan is None: return _expired(request)
+if plan.state != plan.STATE_WRITING and _held(plan):    # T-063
+    return _held_page(...)
+if plan.state == plan.STATE_STEP2:
+    ... record_visit ... return the step 2 page
+...
+<busy/stale check>
+if harm.paused(): return _confirm_paused(...)
+return _make_step2(...)
+```
+
+**IMPORTANT DEFECT CANDIDATE**: The T-094 `findings.noticed(plan.tables_used)` check is placed at line ~1445, AFTER:
+1. the `_held(plan)` check (T-063),
+2. the `plan.state == plan.STATE_STEP2` branch,
+3. the busy/stale check.
+
+For a **noticed step 1** (state PRELIMINARY), none of those trigger, so the noticed check fires. ✓
+
+But consider: **a noticed step 1 that was withdrawn** (state PRELIMINARY, marks HELD+WITHDRAWN). `_held(plan)` → `result_held(ref)` → `_result_held_back(marks)` is False (WITHDRAWN present) and `HELD_STEP2` not present, and `PENDING` not present → `result_held` returns False. ✓ So `_held` is False and the noticed check fires → `_noticed_page`. ✓ 
+
+Wait — careful: `result_held(set_aside_ref, unsettled_too=True)`:
+```
+marks = marks_of(set_aside_ref)
+if _result_held_back(marks) or ResultMark.HELD_STEP2 in marks:
+    return True
+return unsettled_too and ResultMark.PENDING in marks and harm.paused()
+```
+For a withdrawn pair: marks = {KEPT_IN_PAUSE, HELD, WITHDRAWN}. `_result_held_back` → HELD in marks AND WITHDRAWN not in marks → False. HELD_STEP2 not in marks. PENDING not in marks → False. So `result_held` → False. ✓ The plan is shown. ✓ Matches the spec.
+
+**Now — a real issue.** `views._held(plan)` also handles the `STATE_WRITING` case. Fine.
+
+**Another real issue to check: the `_held(plan)` check comes BEFORE the noticed check.** For a plan that is **held** (a held step 1 result, HELD without WITHDRAWN) AND noticed, the held page is shown (not the notice). That's TASK-063's rule ("A held plan stays held until TASK-065, so it shows the held page, not the notice") and the test `test_ac2_a_held_result_stays_the_held_page` pins it. ✓ Consistent with the task's named limits.
+
+Now let me look at one more potential defect: **`_noticed_page` calls `plans.record_visit(plan)` — but does `record_visit` count toward the address's 5 shown plans?** The spec says a Confirm press on a noticed step 1 "counts as a visit" (implementer note 4). `record_visit` records `last_visit`. The address's 5 limit counts *shown* plans (`start.shown()`), not visits. The spec says "the press is a visit whatever it ends as, except on a held plan" (T-063's `plans.confirm_in_pause` docstring). ✓ Consistent.
+
+Now let me verify the **AC2 "no request"** requirement — the noticed path never reaches `client.ask`. ✓ (`_noticed_page` → `_plan_page` only.)
+
+Let me now examine one more thing carefully — the **`_notice_context` in `_plan_page` uses `plan.tables_used`, but `_plan_page` is also used for a plan whose state is PRELIMINARY and whose step 1 hasn't run yet** (state WRITING?). `_notice_context` on a WRITING plan — `plan.tables_used` would be empty. ✓
+
+Now let me look for the **AC1 requirement "no record or page line names any plan or farmer"**. The test asserts the token, token_hash, pk, set_aside_ref and county are not in the komy page html and not in the finding record's `__dict__`. ✓
+
+But note: `findings.history()` displays `row.at` and the versions. No plan data. ✓
+
+And the `HarmFinding` model has only `at` and `versions`. ✓ No plan id. ✓
+
+**And the log lines**: `findings.record` → `log.exception("the finding step could not finish")` — the traceback could include local variables? No, Python tracebacks don't include locals by default. ✓ But `log.warning("the versions recorded on plans could not be read")` — no data. ✓
+
+**`findings.py`'s module docstring says "Nothing here names a plan or a farmer in a record, a page or a log line."** ✓
+
+Now let me think about **whether the notice text is right on a step 1 with no Confirm button.** The wording: "This plan used a figure that has since been corrected." The spec says it "names no table, number, cause or date and promises no remake time." The test asserts no digits in the text. ✓
+
+Now — **the wording entry's `sw` translation**: "Mpango huu ulitumia takwimu ambayo baadaye imesahihishwa." The K1 gate is for komy to read. Not my call. But note the evidence file says "Not yet read by komy" — correct, and it's a merge gate for the lead. ✓
+
+Let me now check the **`wording.json` "added entries only"** — the diff shows only an addition. ✓
+
+Now let me check for **one more potential high-severity issue: the `findings.noticed()` call inside `_notice_context` reads the platform DB on EVERY plan page render.** The `_held(plan)` path also reads the platform DB (`any_marks()`), and `named()` reads `HarmFinding` (all rows). If a table grows large this is slow but correct. Info-level.
+
+Let me now re-check a **correctness question that could be high: does `findings.noticed()` correctly handle a plan whose `tables_used` contains a version dict with different key names?** `tables_used` entries are dicts with "table", "version", "fingerprint", "checked". `_key()` uses `.get()`. ✓
+
+Now — **the fingerprint in `tables_used`**: is the fingerprint stored on the plan the same value as the table file's fingerprint? The test writes `hashlib.sha256(b"made-up layer table L1").hexdigest()` — a made-up value. And `_loaded_versions()` computes the fingerprint from the parsed table. For a real table, `Plan.tables_used` records the fingerprint as computed at step 1. So a real match works. The test's L1 is made-up and written directly onto the plan — implementer note 7 says: "'L1' is a made-up version the tests write onto plans' tables_used, not a real table file." ✓ Acceptable — the criterion says "the made-up layer table version L1" and "made-up fixture table versions". ✓
+
+**But** — here's a subtle issue. `known_versions()` includes versions *recorded on plans* — so L1 appears in the form because the test wrote it onto a plan. ✓ And `record()` validates against `known_versions()`. ✓
+
+Now — **a REAL potential defect**: `known_versions()` is computed at form-render time. `record()` re-validates against `known_versions()` at POST time. If a version was recorded on a plan that has since been deleted, the POST would be refused. Fine (fail closed).
+
+Let me now also double check the **`_finding_forms()` — "offers every loaded table version plus those recorded on plans"** (implementer note 5). ✓ `_loaded_versions()` + `plans.recorded_versions()`.
+
+But **`plans.recorded_versions()` reads `Plan.objects.values_list("tables_used", flat=True).distinct()`** — for a table with many plans this is a big read. And `held_step2` plans' nested versions. OK.
+
+**One more**: `recorded_versions()` does `lists += [held.get("tables_used") for held in Plan.objects.filter(outputs__has_key=HELD_STEP2).values_list("outputs__held_step2", flat=True)]`. `held.get(...)` — `outputs__held_step2` is a JSON dict. `.get("tables_used")` → the list. ✓ But `held` could be a non-dict → `.get` would fail. It's always a dict written by `plans.hold_step2`. ✓
+
+Now let me spend the remaining effort on the **most consequential remaining question: is there any way a farmer's money is released or wrongly kept?**
+
+**Scenario: a plan kept in pause, noticed, and the finding step withdraws it. Then TASK-065's resume runs.** The resume (not in scope) must include the withdrawn pair. The spec says "Until then AC4's tests stand in for the pause end as ADR-007 (4) states it". The task's Behaviour section says: "'Pause end plus 7 days' is set by TASK-065, which must include these entries."
+
+The T-094 patch leaves `kept_at` on the plan row set. And the HELD mark is on the ledger. TASK-065 will need to find these. The evidence file's "Named limits" says: "Until TASK-065 adds the resume, a withdrawn pair stays held." and "For TASK-066: a remade step 1 that a farmer confirms again should clear the 'withdrawn' mark and the plan row's `withdrawn` key; while they stand, a later finding treats the pair as already withdrawn."
+
+Implementer note 2 says this is "carried, not built here". ✓ Acceptable — TASK-066's scope.
+
+**Now the key risk: `plans.withdrawn_copies()`** reads the plan rows' `withdrawn` key for the restore reconcile. ✓ And `claude_money.reconcile(..., withdrawn=...)`:
+```
+if ref in withdrawn:
+    if not restore_withdrawn(ref, now):
+        continue
+    kept, holding = False, True
+```
+`restore_withdrawn(ref, now)`:
+```
+if ResultMark.WITHDRAWN not in marks_of(ref):
+    _mark(ref, ResultMark.HELD, now)
+    _mark(ref, ResultMark.WITHDRAWN, now)
+return ResultMark.HELD in marks_of(ref)
+```
+So:
+- If the restore point lost the marks → re-mark HELD + WITHDRAWN → returns True → `kept=False, holding=True` → the entry is not released by its first start time. ✓
+- If the marks exist (WITHDRAWN present) → skip re-marking → return `HELD in marks`. If the resume has cleared HELD (so marks = {KEPT_IN_PAUSE, WITHDRAWN}) → returns **False** → `continue` → the entry is left as it is (its release time stands). ✓ "once the resume has dated it the date stands." ✓
+
+Test `test_the_restore_reconcile_leaves_a_date_the_resume_gave` asserts `pair(p) == dated` and `marks(p) == DATED`. ✓
+
+And `test_the_restore_reconcile_does_not_keep_a_withdrawn_pair_again`:
+- `ResultMark.objects.filter(entry_ref=ref).delete()` — removes ALL marks (KEPT_IN_PAUSE, HELD, WITHDRAWN).
+- `ClaudeEvent.objects.filter(entry_ref=ref).delete()` — removes the KEPT event.
+- Then `call_command("reconcile_claude_pot")` → `plans.reconcile_claude_pot()` → `held, held_step2 = held_copies()`; `claude_money.reconcile(release_facts(), held, held_step2, withdrawn_copies())`.
+  - `withdrawn_copies()` → the plan row has the `withdrawn` key → the ref is in `withdrawn`. ✓
+  - `held_copies()` → the plan row's outputs — does it have the `held` key? The plan row's `outputs` for a withdrawn plan has `withdrawn` but NOT `held` (the ledger's HELD mark was written by `_hold`, and the plan row's copy of `held` is only written by `plans.record_held` in the settle path — which didn't run here). So `held_copies()` doesn't include the ref. ✓
+  - In `claude_money.reconcile`: `kept` comes from the facts (kept_at). The plan row's `kept_at` — was it set? The plan was kept in pause → `_write_pause_confirm` set `kept_at=admission.kept_at`. ✓ So `kept=True` initially? Let me look at the reconcile logic more carefully.
+
+The patch:
+```
+             holding = ref in held and not kept
+             if holding:
+                 _mark(ref, ResultMark.HELD, now)
++            if ref in withdrawn:
++                if not restore_withdrawn(ref, now):
++                    continue
++                kept, holding = False, True
+             if not kept and not holding and release_at <= now:
+```
+So `kept` (from facts) is True initially; then the `withdrawn` branch sets `kept=False, holding=True` → the entry is not released and not counted as kept. ✓
+
+But `restore_withdrawn` → `marks_of(ref)` is empty (marks deleted) → `WITHDRAWN not in marks` → `_mark(HELD)`, `_mark(WITHDRAWN)` → then `return ResultMark.HELD in marks_of(ref)` → True. ✓ So `kept=False, holding=True`. ✓
+
+Then the entry: since `holding` is True, the release is skipped. ✓ The test asserts the state stays ("open", None). ✓ And `marks(p) == {HELD, WITHDRAWN}`. ✓ And no KEPT event. ✓
+
+The second `call_command` run: the marks now exist (HELD, WITHDRAWN) → `restore_withdrawn` → WITHDRAWN in marks → skip → `return HELD in marks` → True → `kept=False, holding=True`. ✓ Idempotent. ✓
+
+**Now the picture pot**: `picture_money.reconcile(facts, held, withdrawn)`:
+```
+holding = ref in held and kept_at is None
+if holding: claude_money.mark_held(ref, now)
+if ref in withdrawn:
+    if not claude_money.restore_withdrawn(ref, now): continue
+    holding = True
+kept = kept_at is not None or holding
+```
+Note: `held` here is `held_copies()[0]` — the plan rows' `held` key — which doesn't include the withdrawn plan. So `holding` starts False. Then the withdrawn branch → `restore_withdrawn` → the marks were deleted → re-mark → True → `holding=True`. ✓ `kept = kept_at is not None or holding` → True. ✓ So the picture entry is not released. ✓
+
+**BUT — a subtle bug**: `picture_money.reconcile` has `if not claude_money.restore_withdrawn(ref, now): continue`. If the resume already dated the pair (HELD cleared), `restore_withdrawn` returns False → `continue` → the picture entry is left as it is (with its release time). ✓ Consistent with the Claude pot. ✓
+
+OK. Now let me consider **whether `claude_money.reconcile`'s `withdrawn` parameter name shadows anything** — the patch uses `withdrawn=()` as a keyword. `plans.reconcile_claude_pot` calls `claude_money.reconcile(release_facts(), held, held_step2, withdrawn_copies())` — positional. ✓
+
+Alright. Let me now check **the one remaining unexamined area: `apps/planner/backoffice.py`'s `_money_lines()` and `_pot_lines()`** for the "Kept" count semantics and the K1 concern. Already done.
+
+Let me now check whether there is a **`finding` key collision** in `request.POST`. The `bo._post` helper: does it check `"report" in request.POST` first? The patch:
+```
+    if request.method == "POST" and "report" in request.POST:
+        return bo._post(request, lambda: harm.record(request.POST["report"]), "The report is recorded.", "komy-planner")
+    if request.method == "POST" and "finding" in request.POST:
+        return bo._post(request, lambda: _record_finding(request.POST), "The finding is recorded.", "komy-planner")
+    if request.method == "POST":
+        # The rate action rides on this page
+```
+✓ The finding branch is between the report branch and the rate branch. ✓
+
+**Does `bo._post` handle the three checks (form token / komy role / second factor)?** The test `test_ac5_the_finding_action_needs_komy_the_second_factor_and_the_form_token` asserts 403 for a missing/wrong CSRF token, 302/403 for other roles, a 302 to `/komy/otp/` for half-signed-in, and 0 records and no `run_step`. Since the report action uses the same `bo._post`, and TASK-062's test proved the same three checks for the report, this holds. ✓ (The test asserts it.)
+
+Now — **one thing the test does NOT check**: that the finding action is refused when posted by another role *and* that the finding form isn't shown to them. The test asserts the POST is refused (302/403) and 0 records. ✓ Adequate.
+
+**And**: "its finding step does not run" — the test monkeypatches `findings.run_step` and asserts `ran == []`. ✓
+
+Now let me do the **final verification of the AC6 diff-checkable parts**:
+- migrations additive: ✓ (CreateModel + AlterField choices).
+- no shipped table file changes: the patch touches no CSV/table file. ✓
+- no prohibited path changes: the changed files are all in `apps/planner/`, `templates/planner/`, `tests/` (new file), `docs/evidence/` (new file). ✓
+- no existing test line changes: the only test file is new. ✓
+- The full-suite run: **unverifiable from diff** (no shell, no repo access). The implementer records 6834 passed / 6 skipped / 0 failed locally. Main's base run 53003440692 recorded as green with 6809/7/0. The task says the base for "skips as main's green run at Base-sha" is the *start rule* run's counts (6809 passed, 7 skipped). The local run reports 6 skipped — one fewer than main's base. The evidence file explains: "Main skipped 7 and the local run 6: the 360 px browser check of `tests/test_planner_house_view.py` runs here and skips on main." That's a plausible explanation and it's consistent with T-093's evidence (main 7 / local 6). ✓ But AC6 says "skips as main's green run at Base-sha" — a 6 vs 7 difference needs to be justified; the evidence does. I'll record AC6's run part as unverifiable-from-diff and note the skip delta is explained consistently with TASK-063's precedent.
+
+Hmm, actually let me double check: T-093's evidence said "Main's run at the base skipped 7; the local runs skipped 6." ✓ Same pattern. ✓
+
+Also: the test count. Evidence says "6840 tests collected: main's 6816 and 24 new". Main's green run at ba1735e: 6809 passed + 7 skipped = 6816. ✓ 6816 + 24 = 6840. ✓ And 6834 passed + 6 skipped = 6840. ✓ Consistent.
+
+Let me count the new tests in the patch to check "24 new":
+1. `test_ac1_a_finding_is_its_own_record_the_pause_stays_open_and_no_plan_is_named` × 2 params = 2
+2. `test_ac1_a_finding_that_does_not_read_records_nothing` × 4 params = 4
+3. `test_a_finding_with_no_harm_pause_is_refused` = 1
+4. `test_ac2_every_opening_of_a_plan_that_used_l1_shows_the_notice` × 2 langs = 2
+5. `test_ac2_a_confirm_posted_on_a_noticed_step_1_keeps_nothing` × 2 = 2
+6. `test_ac2_the_locked_confirm_steps_refuse_a_finding_recorded_after_the_fast_check` × 2 = 2
+7. `test_ac2_a_held_result_stays_the_held_page` = 1
+8. `test_ac3_a_kept_confirm_is_withdrawn_and_the_others_stay_kept` = 1
+9. `test_ac3_stopped_between_the_two_databases_and_retried_by_the_hourly_run` = 1
+10. `test_ac3_a_running_step_2_keeps_the_step_unfinished_and_an_unread_database_too` = 1
+11. `test_the_restore_reconcile_does_not_keep_a_withdrawn_pair_again` × 2 = 2
+12. `test_the_restore_reconcile_leaves_a_date_the_resume_gave` = 1
+13. `test_ac4_kept_in_one_pause_noticed_in_the_next` = 1
+14. `test_ac4_a_pair_withdrawn_in_pause_1_keeps_its_date_at_a_second_finding` = 1
+15. `test_ac4_let_through_outside_a_pause_made_or_held_step_2_are_not_in_scope` = 1
+16. `test_ac5_the_finding_action_needs_komy_the_second_factor_and_the_form_token` = 1
+
+Total: 2+4+1+2+2+2+1+1+1+1+2+1+1+1+1+1 = 24. ✓ Exactly 24. ✓ The count matches.
+
+Now let me verify **AC3's "marks P's two entries 'held until resume'"** — the test asserts `marks(token) == WITHDRAWN` = {KEPT_IN_PAUSE, HELD, WITHDRAWN}. But the marks are per *set-aside ref*, and both pots share the same ref. So "both entries" marked = the one HELD mark covers both pots (the `_hold` call clears both entries' release times and `picture_money.keep`). ✓ The test `assert_withdrawn` asserts `[(state, release) for state, _, release in pair(token)] == [("open", None)] * 2` — both entries open with no release time. ✓
+
+**AC3's "then clears P's confirm choice and records the withdrawal"** — `"confirm" not in plan.outputs and plan.outputs["withdrawn"] == "confirm withdrawn by finding"`. ✓
+
+**AC3's "Q's stay kept"** — `marks(q) == KEPT` and `row(q).outputs["confirm"] == "kept in pause"`. ✓
+
+**AC3's "a Confirm pressed during the pause after the finding on a P-like plan keeps nothing"** — `assert noticed(confirm(another))` and `(money(), requests()) == (before, asked)` and `marks(another) == set()`. ✓
+
+Now let me finally check the **`test_ac3_a_kept_confirm_is_withdrawn_and_the_others_stay_kept`'s komy page assertions**:
+- "Held until resume (Confirm withdrawn by a finding): 1, KES 6." ✓
+- "Kept (a Confirm was let through): 1, KES 6." ✓
+- "Picture set-asides of withdrawn Confirms, held until resume: 1, KES 30." ✓
+- "Picture set-asides confirmed, step 2 not yet shown: 1, KES 30." ✓
+- "a result kept back" not in text ✓ (the withdrawn pair is not in the held-results line)
+
+Wait — the "Kept (a Confirm was let through): 1" line. Q is kept (in pause) and P is withdrawn. Q's entries: KEPT_IN_PAUSE mark, no release time → `no_time` includes it; `held_marks` = {P's ref} (P has HELD); `kept` = no_time refs not in held_marks → Q's ref → 1. ✓ And the label says "a Confirm was let through" — but Q's Confirm was kept *during a pause*, not let through. **This is exactly T-093 review pass-1 finding 3's point**: the label is wrong for pause-kept pairs. That was ruled in TASK-063 (komy read it). Now in TASK-064 the label also excludes withdrawn pairs. The evidence file's K1 section does not put the changed meaning in the reading table. → my low finding.
+
+Let me now also verify: **"Picture set-asides confirmed, step 2 not yet shown: 1, KES 30."** — the picture `kept` list = rows with release_at None, shown_at None, ref not in held_marks → Q's picture entry (P's is in held_marks). ✓
+
+Good. Now let me consider the **"no farmer free text recorded"** check: `HarmFinding` holds only `at` and `versions` (table/version/fingerprint). ✓ The page holds only versions. ✓
+
+**"no run of 32 or more hex characters on komy's page"**: `_grouped` → 8-char groups. But what about the **table name or version string**? If a shipped table's version is a hex string of 32+ chars, it would appear raw. Let me think: `table.version` — what do shipped tables use? Looking at the test's L1: `("made_up_layer_table", "made-up-L1", sha256hex)`. Shipped tables likely use a date or a short name. The constraint "`test_planner_task039.py` refuses any run of 32 or more hex characters inside komy's page `<main>`: show or post fingerprints grouped or shortened, never raw" — the fingerprints are the risk, and they're grouped. But the *version* field is shown raw. If a shipped table's version were a 32+ hex string, the page would break the kept test. The implementer's full suite passed, so no shipped table has such a version. ✓ (And the test `test_ac1_...` asserts `not re.search(r"[0-9a-f]{32}", html)` — but that test's page has the loaded versions too, so it covers the real table versions. ✓ Good, that's a real guard.)
+
+Hmm, but wait: the `test_ac1_...` regex `[0-9a-f]{32}` is case-sensitive lowercase. A version in uppercase hex would pass. Minor.
+
+Now, let me consolidate my findings. Let me re-read the specific items the task asked me to check one final time, and see if there's anything I've missed that's high severity.
+
+**"the finding action needs the form token, komy's role and the second factor"** ✓ (AC5 test).
+
+**"every pot's recorded cost plus open amounts stays within its limit when entries move to held/withdrawn"** — Let me verify this more carefully for the **picture pot**. The picture pot's limit is the budget. `picture_money.report` computes `open_kes = total_open` (all open entries) and `free_kes = budget - recorded - total_open - held`. Adding a "withdrawn" list doesn't change `total_open`. ✓ The withdrawal doesn't create new money. ✓
+
+For the Claude pot: `open_usd = sum(all rows)` — unchanged. ✓
+
+But hold on — **the picture pot's `held` line**. In `picture_money.report`:
+```
+held_results = [row.kes for row in rows if row.release_at is None and row.ref in held_marks - withdrawn_marks]
+withdrawn = [row.kes for row in rows if row.release_at is None and row.ref in held_marks & withdrawn_marks]
+```
+and the base has a `held` variable = `held_kes`? Let me check: the base had `"held_kes": held` in the return (T-093 patch line 597: `"held_kes": held, "free_kes": budget - recorded - total_open - held`). So `held` there is a different variable (the money held by holds, not the held results). ✓ Unchanged.
+
+So the picture pot's `free_kes` is unchanged by the withdrawal. ✓ Limits stay within. ✓
+
+**Is there a test that asserts the pot limits at every step during a withdrawal?** The task asks "every pot's recorded cost plus open amounts stays within its limit when entries move to held/withdrawn". The T-094 tests assert `money()` unchanged before/after the withdrawal and that the entries stay open. There's no explicit "within limit" assertion in the new test file, but the withdrawal by construction doesn't add money (it only marks). The entries' amounts don't change. The evidence file's scope table shows the amounts. I'd say met by construction; I'll note the absence of an explicit limit assertion as info.
+
+Hmm, actually let me check `money()` from test_planner_task063 — it likely returns (recorded_kes, open_kes, ...) and the task063 tests assert the limits. The new test asserts `money() == before`. So "no money moved" is asserted. ✓ That's the substance.
+
+**"the finding step is idempotent and safe to stop between the two databases and retry hourly"** ✓ (AC3 test + `jobs.sweep()`).
+
+**"a noticed step 1 shows no Confirm and a posted Confirm keeps nothing, writes no entry and makes no request"** ✓.
+
+**"a finding with no pause open is refused and records nothing"** ✓ (`test_a_finding_with_no_harm_pause_is_refused`).
+
+**"findings and komy's page name no plan or farmer"** ✓ (AC1 test).
+
+**"the migration is additive"** ✓.
+
+**"no shipped table file changes"** ✓.
+
+**"no existing test line changes"** ✓.
+
+**"no prohibited path changes"** ✓.
+
+**"no farmer free text recorded"** ✓.
+
+Now — the **implementer notes**. Let me judge each:
+
+1. "A withdrawn pair carries both the existing 'held' mark and a new 'withdrawn' mark; the resume clears 'held', 'withdrawn' stays; the plan row drops outputs['confirm'] and gains outputs['withdrawn']; kept_at is left as it is." — **Acceptable.** Consistent with ADR-007 (4) (the resume clears the mark that turns into a release time) and reading 64 (d). The `kept_at` staying is the resume's business (TASK-065), and the restore reconcile honours the withdrawn copy so it isn't turned back into a kept pair. ✓
+
+2. "For TASK-066: a remade step 1 confirmed again should clear the 'withdrawn' mark and row key (carried, not built here)." — **Acceptable** as a named limit; it is recorded in the evidence file's "Named limits". ✓ Though it is a silent rule that TASK-066 will inherit — the same pattern as T-093's pass-1 finding 2, which the lead resolved by requiring it to be recorded as a TASK-066 precondition. It IS recorded. ✓
+
+3. "A paused press creating a new set-aside whose plan-row write is not yet committed when the finding is recorded is missed by that run; the next hourly run takes it; komy's page reads the state live." — **Acceptable** — recorded as a named limit. It fails towards "not withdrawn yet", and the hourly run takes it. Note: it means a farmer's money is held a bit longer, and the step 2 could start in between? No — a noticed plan's Confirm is refused at the fast check and at the locked step. But this note is about a *paused* press that created a NEW set-aside (a late confirmer) whose plan-row write hasn't committed. That new set-aside would be a second pair (the original was released). Hmm. Then the finding step's scope reads `kept_in_pause_refs()` — the new pair's ref would differ from the plan row's `set_aside_ref`? Actually the plan row's `set_aside_ref` is updated by `_write_pause_confirm` to `admission.set_aside`. If the plan-row write hasn't committed, the plan row still names the OLD ref → the scope misses the new pair. ✓ matches the note. Acceptable, but let me think about whether the *old* pair is then wrongly withdrawn... The old pair was released (the farmer was a late confirmer), so its entry is not OPEN → not in `kept_in_pause_refs()` → not in scope. And the plan row still names the old ref → `withdrawal_candidates` finds nothing. ✓ Consistent. Acceptable.
+
+   Hmm, but there's a subtlety: after the plan-row write commits, the plan row names the NEW ref. The new ref's entries are OPEN with KEPT_IN_PAUSE. Then the next hourly run finds it. ✓
+
+4. "A Confirm posted on a noticed step 1 shows the plan and counts as a visit." — **Acceptable.** Matches the spec ("shows the plan with its notice") and TASK-063's "the press is a visit whatever it ends as". ✓
+
+5. "The finding form shows only while a pause is in force and offers every loaded table version plus those recorded on plans." — **Acceptable**, matching the lead's open-question-1 ruling ("refused with a message, nothing recorded, no step run") and "among those loaded or recorded on plans". ✓
+
+6. "Step progress is not stored; 'finished' is worked out each time from the ledger marks and the plan rows." — **Acceptable** (a delegated choice: "how the finding step records its progress within ADR-012 (3b)"). It satisfies "komy's page says whether it has finished for the latest finding; it has not while any plan in scope is unhandled or the planner database cannot be read". ✓ Note: `finished()` returns False on a DatabaseFailure. ✓
+
+7. "'L1' is a made-up version the tests write onto plans' tables_used, not a real table file." — **Acceptable.** AC1's fixture is "made-up fixture table versions". ✓
+
+Now let me settle the **verdict**. Let me weigh the findings.
+
+Findings I have:
+- **Finding 1 (medium?)**: `findings.history()` and `findings.finished()`/`kept_in_pause_refs()` read the new platform table without the "undefined table only" tolerance that `named()` has. On a platform DB at an older migration, komy's page would raise ProgrammingError. But komy's page ALREADY reads `HarmPause` (migration 0022) directly in `_report_lines()` without tolerance, so the page is already broken on an old platform DB. → Not a new regression of the farmer path (the trap is about farmer pages). → **low / info**.
+
+  Hmm, but wait. Let me double check `_report_lines()`. In T-092's backoffice patch, `_report_lines()` reads `HarmPause.objects...`. At platform migration 0020 (the upgrade test's FINAL), `planner_harmpause` doesn't exist → ProgrammingError → komy's page breaks. But the upgrade test doesn't open komy's page. So this is pre-existing. → **info**: the new module is inconsistent with itself (named() tolerant, history() not). Low.
+
+- **Finding 2 (low)**: K1 batch — the changed meaning of the two existing komy-page lines ("Kept (a Confirm was let through)" and "Picture set-asides confirmed, step 2 not yet shown") is described in prose but not put in the reading table the task's K1 rule requires ("any existing komy-page line whose meaning changes"). TASK-063's lead ruling set the precedent. → **low**.
+
+- **Finding 3 (low/medium)**: `findings.run_step()` is called inside the sweep's shared `try:` block, so a planner-DB failure during the finding step skips the rest of that hour's money steps (`release_without_plan`, `release_shown`, `copy_back_kept_times`). The existing pattern for non-money work is a separately guarded helper (`_share_alerts`, `_picture_alerts`: "Its failure is logged, not raised, so it can never stop the hourly money steps"). → **low/medium**. The finding step is money work (it moves money to a new state), so it arguably belongs with the money steps — but it should not be able to abort them. Medium-ish. I'll say **low** since a planner-DB outage already breaks `clear_stale_attempts`/`delete_expired` in the same block, so the exposure is the same as today; but the finding step adds a *new* platform-DB write path that could fail with a platform error. Actually a platform error would already abort the sweep today (the money steps are platform writes). So the incremental risk is small. → **low**.
+
+- **Finding 4 (info)**: `_loaded_versions()` parses every shipped table CSV on each komy-page load while a pause is in force, and `tables.parse` failures are not caught (only the plans read is guarded). A malformed/extra CSV in those four table directories would break komy's page entirely. → **info/low**.
+
+- **Finding 5 (info)**: `views` reads the platform DB (`findings.named()`) on every plan page open and every Confirm press (hot path), on top of TASK-063's `any_marks()` read. → **info**.
+
+- **Finding 6 (info)**: `findings.record()` calls `known_versions()` before taking the month lock, which parses all table files and reads all plan rows — inside komy's POST. Performance, not correctness. → **info**.
+
+- **Finding 7 (info)**: the AC6 full-suite run, komy's K1 receipt and the diff against Base-sha are unverifiable from the diff by me (no shell; the repository is outside my readable directories). → **info** (route to tester).
+
+Now — is there anything that should be **high** (breaks an AC)? Let me think hard once more.
+
+**Potential issue: AC2 says "a noticed step 1 shows no Confirm".** The template hides the Confirm form when `corrected_notice` is set. But `_notice_context` returns `{}` when not noticed → `corrected_notice` is undefined in the template → `{% if not corrected_notice %}` → True → the form shows. ✓ And when noticed, the form is hidden. ✓ The test `assert not has_confirm(open_plan(with_l1[0], lang))` checks `"/confirm/" not in html`. ✓
+
+**Potential issue: the notice must show "at 'Open my plan' and at help opening".** ✓ tested.
+
+**Potential issue: AC2's "the notice entries come from the wording list in English and Swahili, added lines only, with komy's K1 reading recorded before the merge".** The K1 reading is NOT yet recorded — but that's a merge gate for the lead, and the evidence file correctly says "Not yet read by komy". So AC2 is not fully met yet at this point — but it's a lead/merge gate, not an implementer defect. I'll mark AC2 as met on the implementable parts and note the K1 gate as pending (lead's).
+
+**Potential issue: AC1 "each is a record of its own"** — two separate findings create two separate HarmFinding rows. The test's parametrised cases are separate runs, each creating one. And `history()` lists them newest first. ✓ "a record of its own" = each recording is its own record. ✓
+
+Hmm — but AC1 says "in another run a finding naming the made-up layer table version L1". "in another run" — the test parametrizes over two separate test runs, each with one finding. Is there a test that records TWO findings and checks there are two records? `test_ac4_kept_in_one_pause_noticed_in_the_next` records twice (pause 1 "nothing wrong" then pause 2 naming L1) — and `test_ac4_a_pair_withdrawn_in_pause_1_keeps_its_date_at_a_second_finding` records twice. But no test asserts `HarmFinding.objects.count() == 2` after two recordings. Minor gap; the behaviour is exercised. I'll note it as info at most. Actually `test_ac3_stopped_between_the_two_databases...` asserts `HarmFinding.objects.count() == 1` after one recording. ✓ And the AC4 tests record twice but only assert the money effects. Low-value gap; I'll mention it as info.
+
+**Potential issue: "the pause stays open after it"** — `assert HarmPause.objects.get().state == HarmPause.OPEN`. ✓
+
+**Potential issue with `harm.paused()` counting "open" and "resuming"** — the finding can be recorded while resuming. Lead ruling: "a finding with no pause open **or resuming** is refused". So while resuming, a finding IS allowed. `findings.record` uses `harm.paused()` which counts open and resuming. ✓ And `_finding_forms()` uses `harm.paused()` too → the form shows while resuming. ✓ Consistent.
+
+Hmm, but hold on — is the form shown while resuming the right thing? The lead's ruling says a finding with no pause open **or resuming** is refused — i.e. it's refused only when neither is in force. So during "resuming" a finding is allowed. ✓ Consistent.
+
+**Now let me check one thing that might be high: `findings.record()` raises ValueError inside `transaction.atomic(using="default")` after `_lock_month`.** Raising inside an atomic block rolls it back. But `_lock_month` uses `select_for_update` on the month row — rolled back too. ✓ And the ValueError propagates to `bo._post`, which must catch it and show a message. The report action does the same (`raise ValueError("Unknown report.")`). ✓ And the test asserts the message appears on the page after a 302. ✓
+
+**One more: `_record_finding` raises ValueError("Unknown table version. Nothing is recorded.") for a malformed name — but this happens BEFORE `findings.record`, so no record. ✓ And `findings.record` raises ValueError for a version not in `known_versions()`. ✓ The test's "unknown-version" case posts `found:made_up_layer_table|other|<64 zeros>` → the parts split gives 3 parts → `versions` = [("made_up_layer_table", "other", "0"*64)] → not in known_versions → ValueError → 0 records. ✓
+
+And the "malformed" case `found:nonsense` → parts = ["nonsense"] → len != 3 → ValueError. ✓
+
+**Now, the "both" case**: `{"nothing_wrong": "yes", field(L1): "yes"}` → `(True) == (True)` → ValueError. ✓
+
+**The "neither" case**: `{}` plus "finding": "yes" → NOTHING_WRONG not in posted, versions empty → `(False) == (False)` → True → ValueError. ✓
+
+Good.
+
+Let me do one final check on something I want to be sure about: **the `NOTICED` verdict from `plans.confirm_in_pause` sets `last_visit` on the plan row and returns NOTICED; `views._confirm_paused` → `_noticed_page` → `plans.record_visit(plan)`.** `record_visit` — does it have a limit/return? `plans.record_visit(plan)` returns True/False. If it returns False (e.g. the plan was deleted), `_noticed_page` returns `_expired`. ✓
+
+But: `_noticed_page` is called from `views.confirm_plan`'s fast check — which happens BEFORE any money step. In that path, `plans.confirm_in_pause` was NOT called, so `last_visit` is set only by `record_visit`. ✓
+
+And in the `_confirm_paused` path, `plans.confirm_in_pause` already set `last_visit` and then `record_visit` sets it again. Both are "now". ✓ (idempotent-ish)
+
+OK, one more important scenario to check for **AC2: "a Confirm posted on it keeps nothing, writes no entry and makes no request"** — in the **paused** case. The flow: `confirm_plan` → `findings.noticed(plan.tables_used)` → True → `_noticed_page`. The `harm.paused()` branch is never reached. ✓ So `plans.confirm_in_pause` is not called → no money step at all. ✓
+
+And the test `test_ac2_the_locked_confirm_steps_refuse_a_finding_recorded_after_the_fast_check` with step="confirm_in_pause", paused=True: it monkeypatches `claude_money.confirm_in_pause` so that a finding is recorded *before* the real call. Then `confirm(token)` → `confirm_plan` fast check: at that moment no finding exists → not noticed → `harm.paused()` → `_confirm_paused` → `plans.confirm_in_pause` → `claude_money.confirm_in_pause` (the patched one) → records the finding → then the real `_confirm_in_pause` → `findings.noticed(tables_used)` → True → returns NOTICED. ✓ Then `plans.confirm_in_pause` → verdict != OK → updates last_visit → returns NOTICED → `views._confirm_paused` → `_noticed_page`. ✓ And `money()` and `requests()` unchanged. ✓
+
+**Wait — there's a bug risk here.** `claude_money.confirm_in_pause` (the public wrapper) does:
+```
+verdict, admission = _confirm_in_pause(set_aside_ref, gate, no_pictures, tables_used)
+if verdict == OK:
+    picture_money.note_late(...)
+    if admission.created: ...
+```
+With NOTICED, `admission` is None and the verdict is not OK → no `note_late`. ✓
+
+And `confirm_admit`:
+```
+verdict, admission = _confirm_admit(...)
+if verdict == OK: picture_money.note_late(...)
+if verdict == SETTINGS_CHANGED: ...
+```
+✓
+
+Now `plans.begin_confirm_money`:
+```
+verdict, admission = claude_money.confirm_admit(row.set_aside_ref, row.no_pictures, row.tables_used)
+if verdict != claude_money.OK:
+    return None, verdict, None
+```
+✓ Returns NOTICED.
+
+Then `views._make_step2` → the patch's `if verdict == claude_money.NOTICED: return _noticed_page(...)`. But — **before that, did `_make_step2` already take a slot / start an attempt?** Let me look at the wider `_make_step2` flow from the T-093 hunk (line 909-934):
+
+```
+def _make_step2(request, lang, plan, token, started):
+@@ -1253,7 +1304,7 @@
+             return _failed(request, lang)
+     if attempt is None:
+         if verdict == claude_money.HARM_PAUSED:
+-            return _confirm_paused(request, lang, plan)
++            return _confirm_paused(request, lang, plan, token)
+         if verdict == claude_money.LATE:
+             ...
+@@ -1287,6 +1338,15 @@
+             return _busy(request, lang)
+     result = check.result_text(filled, layout)
+     ...
+```
+
+So the structure is roughly:
+```
+attempt = plans.start_attempt(...)   # or similar
+if attempt is None:
+    ... busy
+verdict = plans.begin_confirm_money(...)  # somewhere
+if attempt is None:
+    if verdict == HARM_PAUSED: ...
+    if verdict == LATE: ...
+    ...
+```
+
+Hmm, the exact structure matters: **if the money step returns NOTICED, is the attempt (the step-2 slot) still open?** The patch's NOTICED branch returns `_noticed_page` without clearing the attempt. If the attempt was recorded on the plan row (state CONFIRMING with `attempt_started_at`), the plan would be left in the CONFIRMING state — and the next press would show the **busy** message until the stale attempt is cleared (5 minutes).
+
+Let me look at the T-093/T-092 patch for `_make_step2` in full to see the order of "take the attempt" vs "the money step".
+
+The T-092 patch at line 328-344 shows `_make_step2`. Let me read it.Now I can see `_make_step2`'s structure. The key: `verdict` comes from the money step (`begin_confirm_money`) and `attempt` is the plan-row attempt. The HARM_PAUSED branch is `if attempt is None: if verdict == HARM_PAUSED: return _confirm_paused(...)`.
+
+So `attempt` is the step-2 *attempt* taken on the plan row; the money step's verdict is checked **when attempt is None** (i.e. the money step refused, so no attempt was taken). The T-094 patch puts the NOTICED check **outside** the `if attempt is None:` block — i.e. it fires whether or not an attempt was taken.
+
+**Is that a problem?** If the money step returned NOTICED, no attempt was taken (the money step refused before the attempt). So `attempt is None` and the NOTICED branch fires correctly. But if `attempt is not None` (the attempt was taken and the money step succeeded with OK), then `verdict == OK`, not NOTICED — so the NOTICED branch doesn't fire. ✓
+
+However, there IS a scenario: the money step succeeded (OK, attempt taken), and THEN a finding was recorded, and then... no, the verdict is fixed at that point.
+
+Hmm, but wait: the order in `_make_step2` per the T-093 hunk is:
+```
+try:
+    verdict = plans.begin_confirm_money(...)
+except Exception:
+    return _failed(...)
+if attempt is None:
+    if verdict == HARM_PAUSED: ...
+    if verdict == LATE: ...
+```
+So `attempt` is set BEFORE the money step (the attempt is taken first, then the money step). Let me re-read the T-093 hunk at line 909-921:
+
+```
+def _make_step2(request, lang, plan, token, started):
+@@ -1253,7 +1304,7 @@ def _make_step2(request, lang, plan, token, started):
+             return _failed(request, lang)
+     if attempt is None:
+         if verdict == claude_money.HARM_PAUSED:
+-            return _confirm_paused(request, lang, plan)
++            return _confirm_paused(request, lang, plan, token)
+```
+
+The hunk context before `if attempt is None:` is `return _failed(request, lang)` (the except branch). So:
+```
+try:
+    ... (something)
+    verdict = ...
+except Exception:
+    return _failed(request, lang)
+if attempt is None:
+    if verdict == HARM_PAUSED:
+```
+
+I need the actual base `_make_step2`. Let me look at the T-077 patch (TASK-038?) or find a patch that shows more of `_make_step2`.
+
+Actually — this matters for one specific reason: **does the NOTICED verdict leave a step-2 attempt open on the plan row?** If `plans.begin_confirm_money` returns NOTICED *after* the attempt was taken, the plan would be stuck in CONFIRMING for 5 minutes. Let me look at `plans.begin_confirm_money` in the T-093 patch or earlier.Now I see: `begin_confirm_money` takes the plan-row lock, calls `claude_money.confirm_admit` and, if the verdict isn't OK, returns `(None, verdict, None)` — the row is NOT updated to CONFIRMING. So the plan-row attempt is set by a *separate* call (`plans.begin_confirm` / `set_aside_ref` update at line 1290-1295 above, which is a different function that writes `state=STATE_CONFIRMING`).
+
+Let me determine the order in `_make_step2`: is the plan row put into CONFIRMING *before* or *after* `begin_confirm_money`? The function at line 1290 (writing `state=Plan.STATE_CONFIRMING`) is a different one (it also writes `set_aside_ref=admission.set_aside, kept_at=admission.kept_at`), so it runs *after* a successful money step.
+
+Let me confirm by looking at the base `_make_step2` body once more — searching for the sequence in T-078's patch which touched views.py.Now clear: `begin_confirm_money` returns `(attempt, claude_money.OK, admission)` on success, and `(None, verdict, None)` on a non-OK verdict. So the **attempt** returned by `begin_confirm_money` is the plan's attempt counter, and the plan-row CONFIRMING state is written by a *separate* function (the one at line 1290 in the T-078 patch) that runs only after a successful money step.
+
+Therefore, on a NOTICED verdict, `attempt` is `None` and the plan row is never put into CONFIRMING. The T-094 patch's NOTICED branch (placed outside `if attempt is None:`) fires correctly and no attempt is left open. ✓
+
+Wait — but if `attempt is not None` (money OK) then `verdict == OK` ≠ NOTICED, so the NOTICED branch never fires wrongly. ✓ Confirmed safe.
+
+Now let me do a final check on one thing that has been nagging me: **`_confirm_admit` returning NOTICED means the money step refuses — but the `gate` (the picture check) was already computed** (`picture_status.gate()`), which is just a read. ✓ No picture check performed. Actually the spec says "makes no late check and no request" — the picture gate is a read, not a check against money. ✓
+
+Alright, I'm now reasonably confident about the implementation. Let me do a last scan of the patch for anything I've overlooked — particularly the `backoffice.py` `_finding_lines()` and whether `findings.finished()` can raise a non-DatabaseFailure.
+
+`finished()`:
+```
+try:
+    return not _in_scope([Plan.STATE_PRELIMINARY, Plan.STATE_CONFIRMING])
+except DatabaseFailure:
+    return False
+```
+`_in_scope` → `named()` (tolerant), `claude_money.kept_in_pause_refs()` (NOT tolerant → ProgrammingError, which IS a subclass of `django.db.Error` = DatabaseFailure ✓), `plans.withdrawal_candidates` (DatabaseFailure ✓).
+
+So `finished()` catches the ProgrammingError. ✓ Good — `finished()` is safe.
+
+But `history()` is NOT protected → komy's page would 500 on an un-migrated platform DB. As established, komy's page already breaks on `HarmPause` at an old migration. → info.
+
+Hmm, wait. Let me reconsider: is that true? `backoffice._report_lines()` reads `HarmPause`. Let me verify from T-092's backoffice patch.Confirmed: `_report_lines()` reads `HarmPause.objects.order_by(...)` and `ReportCount.objects` directly — no "undefined table" tolerance. So komy's page already requires a current platform DB. `findings.history()`'s lack of tolerance is consistent with the existing state of komy's page → **info**, not a defect.
+
+I'm now ready to write the review. Let me do a final check on one remaining question: whether the patch touches `apps/planner/harm.py` (a file "if needed" in scope) — it doesn't. `harm.paused()` already covers open+resuming. ✓ No new pause state. ✓ (Trap from T-092 finding 3 satisfied.)
+
+And one last: **the `models.py` `HarmFinding` model has no `Meta` with `db_table`** — the default would be `planner_harmfinding`. ✓ Matches the router's list entry "harmfinding" (the router maps the model's `db_table` name). Let me verify the router pattern: the router's list contains "resultmark", "harmpause", etc. — these are the *table* names without the "planner_" prefix? Let me check the router code in the patch.The router uses table-name fragments ("resultmark", "harmpause") — consistent with `db_table` `planner_resultmark`/`planner_harmpause`. "harmfinding" → `planner_harmfinding`. ✓ Consistent with the evidence file.
+
+**One more thing to verify: `apps/planner/findings.py` imports `comparison, harm, materials, money_tables, fit_tables, tables` at module top.** Does `apps/planner/comparison.py` exist? Let me check other patches for those module names to be sure they exist (a wrong import name would break the whole app).
+
+Also `from apps.planner.models import HarmFinding` at the top — fine.
+
+And `plans.py` imports `findings` at the top, while `findings.py` imports `plans` lazily inside functions ("plans reads claude_money, which reads this module"). But `plans.py` has `from apps.planner import claude_money, findings, limits, picture_money, pictures` at the top — and `claude_money.py` has `from apps.planner import client, findings, harm, limits, picture_money, picture_status` at the top. And `findings.py` imports `from apps.planner import comparison, harm, materials, money_tables, fit_tables, tables` at the top — `harm` imports `claude_money` lazily. Is there a circular import?
+
+Chain: `plans` → `claude_money` → `findings` → (comparison, harm, materials, money_tables, fit_tables, tables). Does any of those import `claude_money` or `plans` at the top? `harm` imports `claude_money` lazily inside `record()` (per T-092: "claude_money reads `paused`, so it is imported here, not at the top"). ✓ `materials`, `money_tables`, `fit_tables`, `comparison`, `tables` are data modules — they shouldn't import the money modules. Let me verify quickly.These modules exist in the base (not modified by any patch). Their names appear in the packet's design. Since the implementer's full suite passed (6834 tests, 0 failed), the imports resolve. ✓
+
+Let me do one final verification of a potential subtle issue: **`findings.py` imports `harm` at the top, and `harm.py` imports... let me check if `harm` imports `findings`.** No — the patch doesn't touch harm.py. ✓
+
+But: `findings.py` top-level `from apps.planner import ... harm ...` and `harm.py` has `from apps.planner import ...`? T-092's harm.py imports `logging`, `django.db`, `apps.core.clock`, `apps.planner.models`. ✓ No cycle.
+
+And `findings.py` → `models` → no cycle. ✓
+
+**Circular import check for `plans.py` → `findings.py` → (top-level) `harm`, `comparison`, `materials`, `money_tables`, `fit_tables`, `tables`.** `findings.py` imports `plans` lazily inside `known_versions()`, `_in_scope()`, `run_step()`, `finished()`. ✓ No top-level cycle. ✓
+
+But `plans.py` imports `findings` at the top AND `claude_money` at the top; `claude_money` imports `findings` at the top. If `findings` is imported first (say by `views`), `findings` imports `harm` → fine. If `plans` is imported first: `plans` → `claude_money` → `findings` → (harm etc.) → back to `claude_money`'s `findings` (partially initialised? No — `findings` completes because it doesn't import `plans` or `claude_money` at the top). ✓ Fine.
+
+`views.py` imports `findings` in the alphabetical list after `claude_money` — fine.
+
+OK. One more: `backoffice.py` imports `findings` — and `findings.known_versions()` lazily imports `plans` → `plans` imports `claude_money` → `claude_money` imports `findings` (already in sys.modules, fully initialised by then). ✓
+
+Alright. Let me now also sanity check the **`_finding_lines()` output when `findings.history()` raises** — not protected. Covered above as info.
+
+Let me now check the **`apps/planner/findings.py` `_loaded_versions()` — the `tables.parse()` signature**. `table.name`, `table.version`, `table.fingerprint` — are these the attribute names? The `Plan.tables_used` entries use "table", "version", "fingerprint" keys, so the parsed table object must have `.name`, `.version`, `.fingerprint`. Let me verify from a patch that touches `tables.py` or reads table versions.
+
+Let me grep for "fingerprint" in the patches.Very useful — `picture_status.fingerprint_groups()` is the **existing, established** pattern: "the fingerprint as komy's page shows it: the whole SHA-256 in groups of 8 characters". The T-094 patch reimplements this pattern locally in `backoffice._grouped()` instead of reusing `picture_status.fingerprint_groups()`.
+
+That's a **low style finding**: the patch duplicates an existing helper (`picture_status.fingerprint_groups()`) rather than reusing it. The task's T-093 style precedent (review pass-1 finding 5) was exactly "make the helper public" — the lead preferred one shared helper. Worth a low finding.
+
+Let me confirm `fingerprint_groups` is a public function in `picture_status`: from the patch, `def fingerprint_groups(path=None):` — yes, public. ✓
+
+Also let me verify the "groups of 8" matches: T-077's `fingerprint_groups` — "the whole SHA-256 in groups of 8 characters". The T-094 `_grouped` uses groups of 8. ✓ Consistent.
+
+Let me do one final check: is `picture_status` imported in `backoffice.py`? Yes — line 20: `from apps.planner import (address_limit, claude_money, findings, harm, limits, picture_money, picture_status, pictures, wording,)`. ✓ So `picture_status.fingerprint_groups()` is directly available.
+
+Now let me write the final review. Let me also double-check the `fingerprint_groups` implementation to confirm it produces groups of 8 with spaces.Confirmed — `picture_status.fingerprint_groups()` is byte-for-byte the same algorithm as the patch's new `backoffice._grouped()`, but `fingerprint_groups` is hard-wired to `picture_status.RECORD_FILE` (it takes a `path` argument, defaulting to the picture record file), so it isn't directly reusable for arbitrary fingerprints. The duplication is therefore justified — the patch's `_grouped` takes the fingerprint string. So this is **not** a defect; I'll drop that finding or reduce it to a very low style note.
+
+Now I have everything I need. Let me write the final review.
+
+Summary of my assessment:
+
+**Per-AC:**
+- AC1: met — `apps/planner/findings.py` `record()`/`history()`, `backoffice._finding_lines()`/`_record_finding()`, `models.HarmFinding`; tests `test_ac1_a_finding_is_its_own_record...` (×2), `test_ac1_a_finding_that_does_not_read_records_nothing` (×4), `test_a_finding_with_no_harm_pause_is_refused`.
+- AC2: met (implementable part) — `views._notice_context()`/`_noticed_page()`, `templates/planner/plan.html` (no Confirm when noticed), `step2.html` (notice), `claude_money._confirm_admit`/`_confirm_in_pause` NOTICED, `wording.json` one added entry; tests `test_ac2_every_opening_of_a_plan_that_used_l1_shows_the_notice` (×2 langs), `test_ac2_a_confirm_posted_on_a_noticed_step_1_keeps_nothing` (×2), `test_ac2_the_locked_confirm_steps_refuse_a_finding_recorded_after_the_fast_check` (×2), `test_ac2_a_held_result_stays_the_held_page`. K1 reading still pending (lead's merge gate).
+- AC3: met — `claude_money.withdraw()`, `plans.withdraw_confirm()`/`_write_withdrawal()`, `findings.run_step()`; tests `test_ac3_a_kept_confirm_is_withdrawn_and_the_others_stay_kept`, `test_ac3_stopped_between_the_two_databases_and_retried_by_the_hourly_run`, `test_ac3_a_running_step_2_keeps_the_step_unfinished_and_an_unread_database_too`.
+- AC4: met — `plans.withdrawal_candidates()`, `claude_money.kept_in_pause_refs()`; tests `test_ac4_kept_in_one_pause_noticed_in_the_next`, `test_ac4_a_pair_withdrawn_in_pause_1_keeps_its_date_at_a_second_finding`, `test_ac4_let_through_outside_a_pause_made_or_held_step_2_are_not_in_scope`.
+- AC5: met — `backoffice.counts()` routes through `bo._post(...)`; test `test_ac5_the_finding_action_needs_komy_the_second_factor_and_the_form_token`.
+- AC6: diff-checkable parts met; the run itself unverifiable from diff.
+
+**Findings:**
+1. [low] K1 batch missing the changed meaning of two existing komy-page lines.
+2. [low] `findings.run_step()` inside the sweep's shared try.
+3. [info] `findings.history()` lacks the "undefined table" tolerance `named()` has.
+4. [info] `_loaded_versions()` parses every shipped table CSV on each komy page load while a pause is in force; a parse failure would break the page.
+5. [info] platform-DB read on every plan opening / Confirm press.
+6. [info] AC6 run + diff unverifiable from diff (no shell, repo outside my readable dirs).
+
+None are blockers. → **VERDICT: PASS**.
+
+Wait — let me reconsider finding 1 once more. Is it a *defect* of the implementer or a lead/merge gate? The task's Constraints say the implementer must write in the evidence file "every other new farmer line or line with a Swahili version, every new English komy-page line and any existing komy-page line whose meaning changes." The evidence file DOES describe the changed meaning, in prose, right after the table — but as a statement ("No existing komy-page line changes its wording. A withdrawn pair leaves the ... counts") rather than as a line komy reads. TASK-063's lead ruling required the changed meaning to be in the reading batch so komy reads it. So this is a real, if minor, gap against the task's own K1 rule. **low** — it's a merge-gate item the lead can close by asking komy about it, and the substance is present in the file.
+
+Let me also reconsider whether finding 2 deserves medium. The finding step moves money to a new state; a planner-DB failure during it aborts the rest of that hour's money steps. But `plans.clear_stale_attempts()` and `plans.delete_expired()` are already in the same try block, so a planner outage already aborts them. The *new* exposure is: a platform-DB error inside `run_step()` would abort the sweep — but the sweep's money steps are platform-DB writes that would fail the same way. So the incremental risk is genuinely small. **low**.
+
+And one more potential finding I should record: **`_confirm_admit` returning NOTICED skips `_release_due(now, ClaudeEvent.BY_LOCKED_STEP)`** — i.e. the due-release of other farmers' set-asides is not done in that transaction. But the hourly sweep does `claude_money.release_due()` independently, so no release is delayed. **info**, not worth a finding. I'll fold it into an info note.
+
+Let me also record one genuinely useful **info** finding: the AC1 criterion says "in another run a finding naming L1 ... each is a record of its own" — no test asserts that two findings make two records (`HarmFinding.objects.count() == 2`); the two-record case is only exercised indirectly by the AC4 tests, which assert the money effects but not the record count. Low-value gap. I'll note it as info.
+
+Let me write it up now. I need to check whether the runtime permits task-state writes. The role contract says: "If the runtime explicitly permits task-state writes, append full record under Review verdicts at the assigned Pass N..." — there's no explicit permission in my instructions; the task says "Default is read-only: return full findings for the lead to persist unchanged." So I return the full record.
+
+Also the output format: "Start exactly `VERDICT: PASS` or `VERDICT: CHANGES_REQUESTED`."
+
+Let me write the review.I have completed my analysis. Here is the review.
+
+---
+
+VERDICT: PASS
+
+# Reviewer pass 1 — T-094 (TASK-064)
+
+Patch reviewed: `.agent-pipeline/logs/T-094/senior-dev-1.patch` (against `ba1735e`). Reviewer has **no shell** and `/home/user/kenya-poultry` is outside my readable directories, so the review is from the patch plus the task record, the packet (`.discovery/I-002/baselines/handoff/v055/artifacts/07-execution-handoff.md` §TASK-064) and the TASK-063 patches in `.agent-pipeline/logs/T-093/` (for the `ResultMark` / reconcile / sweep semantics this patch builds on).
+
+## Per-AC evidence
+
+**AC1 — met.** `apps/planner/findings.py` `record()` (patch:883–903) writes one `HarmFinding` row per posting and never ends a pause; `history()` (patch:906–909); `models.py` `HarmFinding` (patch:445–454) holds only `at` + `versions`; `backoffice._finding_lines()` (patch:40–55) shows versions only, `backoffice._record_finding()` (patch:76–89) refuses neither/both/unknown/malformed. Tests: `test_ac1_a_finding_is_its_own_record_the_pause_stays_open_and_no_plan_is_named` (patch:1253–1276, ×2) asserts the record, the pause still `OPEN`, the page text, and that the token, `token_hash`, `pk`, `set_aside_ref` and county appear in neither the page nor the record, plus no `[0-9a-f]{32}` and no `/planner/`; `test_ac1_a_finding_that_does_not_read_records_nothing` (patch:1279–1288, ×4) — each body records nothing; `test_a_finding_with_no_harm_pause_is_refused` (patch:1291–1298) — no form, POST refused, 0 records. `known_versions()` (patch:868–880) draws only on loaded table files and versions recorded on plans, so no plan is named. **Met.**
+
+**AC2 — met (implementable part; komy's K1 reading is a merge gate, not yet done).** `views._notice_context()` (patch:670–676) on every step-1 and step-2 showing; `templates/planner/plan.html` (patch:762–775) hides the Confirm form when `corrected_notice`; `templates/planner/step2.html` (patch:788–789) shows the notice; `claude_money._confirm_admit` / `_confirm_in_pause` return `NOTICED` **before** `_release_due` (patch:264–265, 308–309), so no entry, no late check, no request; `views.confirm_plan` fast check (patch:733–734) precedes the slot and the money step, and `_make_step2`'s `NOTICED` branch (patch:723–725) catches a finding recorded after the fast check — the plan row is never put into `CONFIRMING` on that path (`plans.begin_confirm_money` returns `(None, verdict, None)` for a non-OK verdict), so no attempt is stranded. `wording.json` gains exactly one entry, `figure_corrected_notice`, EN + SW (patch:746–749), added only. Tests: `test_ac2_every_opening_of_a_plan_that_used_l1_shows_the_notice` (patch:1303–1334, ×2 languages) checks the notice at "Open my plan", at help and at the submit page, exact placement between `<h1>` and `<h2>`, that a plan with no named version shows none, that help writes nothing, and that a noticed step 1 has no Confirm; `test_ac2_a_confirm_posted_on_a_noticed_step_1_keeps_nothing` (patch:1337–1352, ×2 in/outside pause) asserts money, requests and marks unchanged, the row still `PRELIMINARY`, `kept_at is None`, no `outputs["confirm"]`; `test_ac2_the_locked_confirm_steps_refuse_a_finding_recorded_after_the_fast_check` (patch:1355–1374, ×2) pins the locked steps, not only the page; `test_ac2_a_held_result_stays_the_held_page` (patch:1377–1384) keeps TASK-063's held page. **Met** (K1 receipt pending with the lead).
+
+**AC3 — met.** `claude_money.withdraw()` (patch:198–217) marks both pots "held until resume" + "withdrawn" in one transaction under the month-row lock (`_hold()` clears the Claude release time and calls `picture_money.keep()`, so both entries lose their release time); `plans.withdraw_confirm()` (patch:592–606) takes the plan-row lock, commits the ledger first, then `_write_withdrawal()` (patch:609–613) drops `outputs["confirm"]` and adds `outputs["withdrawn"]`; `findings.run_step()` (patch:926–931) is idempotent because `withdraw()` re-marks nothing when `WITHDRAWN` already stands, while `withdraw_confirm()` still completes the plan row. Tests: `test_ac3_a_kept_confirm_is_withdrawn_and_the_others_stay_kept` (patch:1409–1432) — P withdrawn, Q still kept, both pots' komy lines, money unchanged, a paused press on a P-like plan keeps nothing, a second sweep changes nothing; `test_ac3_stopped_between_the_two_databases_and_retried_by_the_hourly_run` (patch:1435–1451) — the plan-row write made to fail after the platform commit leaves the ledger marked, the row not written, the step not finished, and the hourly run ends the same; `test_ac3_a_running_step_2_keeps_the_step_unfinished_and_an_unread_database_too` (patch:1454–1470) — a running step 2 keeps the step unfinished and an unreadable planner database does too (`finished()` catches `DatabaseFailure`, patch:934–942). **Met.**
+
+**AC4 — met.** Scope read: `claude_money.kept_in_pause_refs()` (patch:188–195) needs the `KEPT_IN_PAUSE` mark and an open set-aside and excludes held step 2s; `plans.withdrawal_candidates()` (patch:580–589) takes only `STATE_PRELIMINARY` rows with no held step 2 and no recorded withdrawal. Consequences: a pair withdrawn in pause 1 is excluded by `outputs__has_key=WITHDRAWN`, so pause 2's finding does not mark it again and its date stands; a Confirm let through outside any pause carries no `KEPT_IN_PAUSE` mark, so it is out of scope and its entries stay kept; a made step 2 is not `STATE_PRELIMINARY`; a held step 2 is excluded by the `HELD_STEP2` mark and by `outputs__has_key=HELD_STEP2`. Tests: `test_ac4_kept_in_one_pause_noticed_in_the_next` (patch:1507–1515), `test_ac4_a_pair_withdrawn_in_pause_1_keeps_its_date_at_a_second_finding` (patch:1518–1532 — the date stands and the pair releases at pause end + 7 days + 1 h), `test_ac4_let_through_outside_a_pause_made_or_held_step_2_are_not_in_scope` (patch:1535–1551). **Met.**
+
+**AC5 — met.** `backoffice.counts()` routes the finding through the same `bo._post(request, ..., "komy-planner")` as the report and rate actions (patch:118–121), so the form token, the komy role and the second factor all apply, and the refusal happens before `findings.record()`. Test `test_ac5_the_finding_action_needs_komy_the_second_factor_and_the_form_token` (patch:1556–1578): 403 with no/wrong CSRF token, other roles refused, a half-signed-in komy redirected to `/komy/otp/`, an anonymous POST refused, 0 records and `run_step` not called; the right token then records and runs the step. **Met.**
+
+**AC6 — met for the diff-checkable parts; the run itself is unverifiable from the diff.** Migration `0024_harmfinding_alter_resultmark_kind.py` is one `CreateModel` + one `AlterField` on `resultmark.kind` — nothing dropped, renamed or narrowed (patch:944–986), and the model's `KINDS` in `models.py` (patch:429–437) matches the migration's choices exactly. No new column on `Plan`, `ClaudeEntry` or `ClaudeEvent`; the plan-row copies live in the existing `outputs` JSON. No shipped table file and no file under `apps/planner/` listed as byte-identical is touched. `wording.json` gains one entry and changes nothing else. The only test file is new (`tests/test_planner_task064.py`); no existing test line changes. Every changed path is inside `apps/planner/`, `templates/planner/`, a new test file and a new `docs/evidence/` file — no prohibited path. The new tests number exactly 24 (I counted them), which matches the evidence's "6840 collected: main's 6816 and 24 new" and the recorded base run 6809 passed + 7 skipped = 6816; the 6-vs-7 skip difference is explained the same way TASK-063 explained it (the 360 px browser check runs locally and skips on main). **The full-suite run, the CI run and the diff against `c95909a` are unverifiable by me** — see finding 6.
+
+## Findings
+
+1. **[low] `docs/evidence/TASK-064-evidence.md` (K1 section, patch:1023–1045) — the changed meaning of two existing komy-page lines is described in prose but not put in komy's reading batch.** The task's K1 rule (task record line 133) asks for "every new English komy-page line **and any existing komy-page line whose meaning changes**". Two existing lines change meaning: "Kept (a Confirm was let through)" and "Picture set-asides confirmed, step 2 not yet shown" no longer count a withdrawn pair. The file says so in a closing paragraph ("A withdrawn pair leaves the ... counts") but the reading table holds only the new lines, and the file asserts "No existing komy-page line changes its wording" — which is true of wording and silent on meaning. TASK-063's lead ruling set the precedent (T-093 Decisions log, finding 3: the changed meaning of "Kept (a Confirm was let through)" joins the K1 batch). Fix: put both lines and their changed meaning in the table komy reads.
+
+2. **[low] `apps/planner/jobs.py` `sweep()` (patch:410) — `findings.run_step()` runs inside the sweep's shared `try:` block.** A planner-database failure while the finding step runs aborts the rest of that hour's money steps (`release_without_plan`, `release_shown`, `copy_back_kept_times`), because the block's `except DatabaseFailure` covers the whole group. The existing pattern for work that must never stop the money steps is a separately guarded helper (`_share_alerts`, `_picture_alerts`: "Its failure is logged, not raised, so it can never stop the hourly money steps", T-088 patch:218–224). The incremental exposure is small (the block already holds `clear_stale_attempts()` and `delete_expired()`), but the finding step now writes money to a new state, so its failure should not decide whether other farmers' set-asides are released that hour. Fix: call the finding step through its own guarded helper, or move it after the money steps.
+
+3. **[info] `apps/planner/findings.py` `history()` (patch:906–909) has no "undefined table only" tolerance, while `named()` (patch:834–847) has one.** A platform database still at an older migration has no `planner_harmfinding` table; `named()` reads that as "nothing named" (the farmer-page path, which is what the task's trap at task record line 116 asks for) but `history()` would raise `ProgrammingError` on komy's page. This is not a farmer-page regression and komy's page already reads `HarmPause` and `ReportCount` without tolerance, so it is consistent with the page's present state — but the new module should be internally consistent, and a test that opens komy's page against an old platform database would catch it.
+
+4. **[info] `apps/planner/findings.py` `_loaded_versions()` (patch:856–865) parses every shipped table CSV in four modules on each komy-page load while a pause is in force, and only the plans read is guarded (patch:876–879).** A parse failure or an unexpected CSV in any of those four directories would break komy's page entirely rather than only the finding form. Consider reading the table files' headers only, or catching a parse error around `_loaded_versions()`.
+
+5. **[info] `apps/planner/views.py` `_notice_context()` (patch:670–676) reads the platform database on every opening of a plan and every Confirm press, on top of TASK-063's `any_marks()` read.** `named()` reads all finding rows each time. Correct, but on the farmer's hot path.
+
+6. **[info] Unverifiable by me, for the tester/human:** the full-suite run at the task head (the implementer records 6834 passed, 6 skipped, 0 failed, 24 new tests), the CI run, the `git diff c95909a` check against the prohibited paths, and komy's K1 receipt. My sandbox has no shell and the execution repository is outside my readable directories, so I could not run or re-derive any of them.
+
+7. **[info] Test coverage gap, low value:** AC1 asks that each finding be "a record of its own"; no test asserts `HarmFinding.objects.count() == 2` after two recordings. The two-record case is only exercised indirectly by the AC4 tests, which assert the money effects but not the record count.
+
+## Implementer notes, judged
+
+1. **Acceptable.** Both marks stand; the resume clears `held` and `withdrawn` stays, which is what reading 64 (d) and ADR-007 (4) ask (the resume's clearing mark is the one that turns into a release time). The plan row drops `outputs["confirm"]` and gains `outputs["withdrawn"]`; `kept_at` stays, and the restore reconcile honours the withdrawn copy so the pair is not turned back into a kept pair nor released by its first start time (`claude_money.reconcile`, patch:1309–1313; `picture_money.reconcile`, patch:489–492). `restore_withdrawn()` (patch:220–227) returns False once the resume has dated the pair, so the date stands — pinned by `test_the_restore_reconcile_leaves_a_date_the_resume_gave` (patch:1495–1502).
+2. **Acceptable.** Recorded as a TASK-066 precondition in the evidence file's named limits (patch:1077–1080), the same way TASK-063's pass-1 finding 2 was carried.
+3. **Acceptable.** Recorded as a named limit (patch:1072–1076). It fails towards "not withdrawn yet"; the next hourly run takes the pair, and komy's page reads the state live, so the farmer is not shown a wrong state.
+4. **Acceptable.** Matches the spec ("shows the plan with its notice") and TASK-063's rule that a press is a visit whatever it ends as.
+5. **Acceptable.** Matches the lead's ruling on open question 1 (a finding with no pause open or resuming is refused with a message, nothing recorded, no step run) and "among those loaded or recorded on plans".
+6. **Acceptable.** A delegated choice ("how the finding step records its progress within ADR-012 (3b)"). `finished()` is worked out live from the ledger marks and the plan rows and is False while any plan in scope is unhandled or the planner database cannot be read.
+7. **Acceptable.** AC1's fixture is "made-up fixture table versions"; L1 is written onto the plans' `tables_used`, and the match is by table, version and fingerprint (ADR-003 (6)).
+
+## Previous findings
+
+None — this is pass 1 of T-094.
+
+## Findings for docs
+
+- [docs/evidence/TASK-064-evidence.md] The K1 reading batch lists the new lines but describes the changed meaning of "Kept (a Confirm was let through)" and "Picture set-asides confirmed, step 2 not yet shown" in a closing paragraph; a changed meaning is itself something komy reads (TASK-063's precedent).
+- [docs/evidence/TASK-064-evidence.md] The evidence states "No existing komy-page line changes its wording" and leaves the changed *meaning* of the two existing count lines in prose; saying both things plainly (wording unchanged, meaning changed) would keep komy's reading batch honest.

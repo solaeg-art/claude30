@@ -10,12 +10,12 @@
 Initiative: I-003
 Title: Rental home app with checked video tours (Kenya first, Qatar later)
 Created: 2026-12-18T08:27:53Z
-Status: ready
-Current-owner: lead
+Status: slicing
+Current-owner: delivery-slicer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: handoff v008 approved by komy (product-owner) against sha256:588568886cd9365b765332246c8808bdebab5f74ef1d63d9616ccbd7e22731fd → next: lead
+Latest-handoff: gate 5 reopened by komy: SLICE-013 done (TASK-007 to TASK-009, kenya-rentals main 691d7e8). Re-slice so SLICE-014 (lister builds and publishes a listing, local copy) becomes the Now slice, carrying A-001 and A-002 (per-listing landlord ID check, FR-024 (5), NFR-008, VER-040, RISK-106 applicable, landlord no-subscription check).; invalidated: delivery/v004 handoff/v008 → next: delivery-slicer
 
 ## Profile
 Profile: sensitive
@@ -97,9 +97,9 @@ Current-handoff: v008
 | delivery/v002 | delivery | v002 | sha256:cb7947481dfde3ffdc213d78504083849ed61596d34b19198b68327a65d86ce8 | invalidated |
 | handoff/v006 | handoff | v006 | sha256:bec5fc7eaf31a76d63de07d32d771b0bf4d5d4edba691c396761ca9c9e7ae77f | invalidated |
 | delivery/v003 | delivery | v003 | sha256:5cb4aaf8ee61548677c836375bdc943a191035ce2dce6ab80afaf197b153b18a | invalidated |
-| delivery/v004 | delivery | v004 | sha256:b952e8655dbd82e822c53a23566174699196bff28f5d238b3917bf4c79f8ea67 | approved |
+| delivery/v004 | delivery | v004 | sha256:b952e8655dbd82e822c53a23566174699196bff28f5d238b3917bf4c79f8ea67 | invalidated |
 | handoff/v007 | handoff | v007 | sha256:8af0fc40424e3e9909b06ffb291a7f4582ccd5de4c643d42327ff64f79dce625 | withdrawn |
-| handoff/v008 | handoff | v008 | sha256:588568886cd9365b765332246c8808bdebab5f74ef1d63d9616ccbd7e22731fd | approved |
+| handoff/v008 | handoff | v008 | sha256:588568886cd9365b765332246c8808bdebab5f74ef1d63d9616ccbd7e22731fd | invalidated |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -392,6 +392,7 @@ Coverage: handoff v008 sha256:588568886cd9365b765332246c8808bdebab5f74ef1d63d961
 | 2026-12-28T17:27:14Z | 2 | FR-008,FR-013,RISK-017,VER-012,VER-039,VER-108,DEC-010,ADR-004,SLICE-001,SLICE-002,TASK-001,TASK-003,TASK-004 | requirements/v015 design/v006 delivery/v001 handoff/v005 | Owner change Q-146: drop camera measuring. Room sizes are always measured by tape and typed in, labelled measured by hand (the Q-050 fallback becomes the normal method). SPIKE-001 is no longer run. Check-in (SPIKE-003) is unchanged. | komy | user-turn:2026-12-28/Keep sizes by hand |
 | 2026-12-29T17:34:21Z | 5 | SLICE-001,SLICE-002,TASK-006 | delivery/v002 handoff/v006 | komy cannot run the Kenya field test now. Re-slice so SLICE-002 (lister lists a home on the test copy) joins the Now slices and is planned, while SLICE-001 keeps TASK-006 (field run) unchanged and waiting. TASK-005 is done (T-029, kenya-rentals main 0365907). | komy | user-turn:2026-12-29/Plan the next part |
 | 2026-12-29T17:43:03Z | 5 | SLICE-002 | delivery/v003 handoff/v006 | komy split SLICE-002 into SLICE-002a (sign-up and approval, local copy, Now), SLICE-002b (listing, local copy, Next 1) and SLICE-002c (hosted test copy and one real phone, Next 2), Q-165 | komy | user-turn:2026-12-29/Split into three (Recommended) |
+| 2026-12-31T08:17:30Z | 5 | SLICE-013,SLICE-014 | delivery/v004 handoff/v008 | SLICE-013 done (TASK-007 to TASK-009, kenya-rentals main 691d7e8). Re-slice so SLICE-014 (lister builds and publishes a listing, local copy) becomes the Now slice, carrying A-001 and A-002 (per-listing landlord ID check, FR-024 (5), NFR-008, VER-040, RISK-106 applicable, landlord no-subscription check). | komy | user-turn:2026-12-31/Plan part 2 |
 
 ## Execution handoff receipts
 | When | Key | Hash | Event | Detail |
@@ -507,3 +508,4 @@ Coverage: handoff v008 sha256:588568886cd9365b765332246c8808bdebab5f74ef1d63d961
 | 2026-12-29T18:09:38Z | readiness-rework | readiness-review | independent-challenger | handoff v008 frozen, rework for readiness-007 F-028 to F-033 with Q-170 and Q-171 |
 | 2026-12-29T18:12:47Z | readiness-review | handoff-approval | human:komy (product-owner) | reviews/readiness-008.md READY on handoff v008 (sha256:588568886cd9365b765332246c8808bdebab5f74ef1d63d9616ccbd7e22731fd), low findings F-034 to F-036 |
 | 2026-12-29T18:19:04Z | handoff-approval | ready | lead | handoff v008 approved by komy (product-owner) against sha256:588568886cd9365b765332246c8808bdebab5f74ef1d63d9616ccbd7e22731fd |
+| 2026-12-31T08:17:30Z | ready | slicing | delivery-slicer | gate 5 reopened by komy: SLICE-013 done (TASK-007 to TASK-009, kenya-rentals main 691d7e8). Re-slice so SLICE-014 (lister builds and publishes a listing, local copy) becomes the Now slice, carrying A-001 and A-002 (per-listing landlord ID check, FR-024 (5), NFR-008, VER-040, RISK-106 applicable, landlord no-subscription check).; invalidated: delivery/v004 handoff/v008 |

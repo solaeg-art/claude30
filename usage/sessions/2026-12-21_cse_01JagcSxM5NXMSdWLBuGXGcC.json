@@ -1,7 +1,7 @@
 {
   "session": "cse_01JagcSxM5NXMSdWLBuGXGcC",
   "branch": "claude/lucid-curie-wz63i0",
-  "savedAt": "2026-12-30T20:42:52.482Z",
+  "savedAt": "2026-12-31T06:18:37.469Z",
   "source": "ccusage daily --json (cost = estimate at pay-per-use API prices)",
   "daily": [
     {
@@ -495,9 +495,9 @@
     },
     {
       "agent": "all",
-      "cacheCreationTokens": 3329234,
-      "cacheReadTokens": 57021174,
-      "inputTokens": 154769,
+      "cacheCreationTokens": 3331004,
+      "cacheReadTokens": 57522654,
+      "inputTokens": 154777,
       "metadata": {
         "agents": [
           "claude",
@@ -506,13 +506,13 @@
       },
       "modelBreakdowns": [
         {
-          "cacheCreation1hTokens": 991604,
-          "cacheCreationTokens": 2300495,
-          "cacheReadTokens": 48310586,
-          "cost": 30.53521619999997,
-          "inputTokens": 833,
+          "cacheCreation1hTokens": 993374,
+          "cacheCreationTokens": 2302265,
+          "cacheReadTokens": 48812066,
+          "cost": 30.661124199999968,
+          "inputTokens": 841,
           "modelName": "claude-opus-5-5",
-          "outputTokens": 319624
+          "outputTokens": 320195
         },
         {
           "cacheCreation1hTokens": 0,
@@ -538,18 +538,58 @@
         "claude-sonnet-5-6",
         "minimax-m3"
       ],
-      "outputTokens": 424041,
+      "outputTokens": 424612,
       "period": "2026-12-30",
-      "totalCost": 34.51725949999995,
-      "totalTokens": 60929218
+      "totalCost": 34.64316749999996,
+      "totalTokens": 61433047
+    },
+    {
+      "agent": "all",
+      "cacheCreationTokens": 186886,
+      "cacheReadTokens": 4052368,
+      "inputTokens": 167444,
+      "metadata": {
+        "agents": [
+          "claude",
+          "opencode"
+        ]
+      },
+      "modelBreakdowns": [
+        {
+          "cacheCreation1hTokens": 186886,
+          "cacheCreationTokens": 186886,
+          "cacheReadTokens": 4052240,
+          "cost": 2.4791320000000003,
+          "inputTokens": 49,
+          "modelName": "claude-opus-5-5",
+          "outputTokens": 8670
+        },
+        {
+          "cacheCreationTokens": 0,
+          "cacheReadTokens": 128,
+          "cost": 0.053890980000000005,
+          "inputTokens": 167395,
+          "modelName": "minimax-m3",
+          "outputTokens": 3054,
+          "storedCost": 0.053890980000000005
+        }
+      ],
+      "modelsUsed": [
+        "claude-opus-5-5",
+        "minimax-m3"
+      ],
+      "outputTokens": 11724,
+      "period": "2026-12-31",
+      "totalCost": 2.53302298,
+      "totalTokens": 4418422
     }
   ],
   "totals": {
-    "cacheCreationTokens": 44464547,
-    "cacheReadTokens": 858604990,
-    "inputTokens": 5866917,
-    "outputTokens": 4449373,
-    "totalCost": 368.65258846399996,
-    "totalTokens": 913754457
+    "cacheCreationTokens": 44653203,
+    "cacheReadTokens": 863158838,
+    "inputTokens": 6034369,
+    "outputTokens": 4461668,
+    "totalCost": 371.311519444,
+    "totalTokens": 918676708
   }
 }

@@ -10,12 +10,12 @@
 Initiative: I-003
 Title: Rental home app with checked video tours (Kenya first, Qatar later)
 Created: 2026-12-18T08:27:53Z
-Status: delivery-approval
-Current-owner: human:komy (product-owner)
+Status: slicing
+Current-owner: delivery-slicer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: delivery v005 frozen, SLICE-013 done, SLICE-014 Now with A-001 and A-002 → next: human:komy (product-owner)
+Latest-handoff: delivery v005 approved by komy (delivery-rep) against sha256:c11fcdeb8ffafc36b6de39831e23c1b860b501886f4a6956242cf204addc35e5; draft the Now-slice handoff packet → next: delivery-slicer
 
 ## Profile
 Profile: sensitive
@@ -55,7 +55,7 @@ Agent-toolkit-commit: 2db06e7f2ed25721f86de3aa95561f166d9c67c8
 ## Baselines
 Current-requirements: v017
 Current-design: v011
-Current-delivery: v004
+Current-delivery: v005
 Current-handoff: v008
 
 | Key | Type | Version | Hash | State |
@@ -100,7 +100,7 @@ Current-handoff: v008
 | delivery/v004 | delivery | v004 | sha256:b952e8655dbd82e822c53a23566174699196bff28f5d238b3917bf4c79f8ea67 | invalidated |
 | handoff/v007 | handoff | v007 | sha256:8af0fc40424e3e9909b06ffb291a7f4582ccd5de4c643d42327ff64f79dce625 | withdrawn |
 | handoff/v008 | handoff | v008 | sha256:588568886cd9365b765332246c8808bdebab5f74ef1d63d9616ccbd7e22731fd | invalidated |
-| delivery/v005 | delivery | v005 | sha256:c11fcdeb8ffafc36b6de39831e23c1b860b501886f4a6956242cf204addc35e5 | candidate |
+| delivery/v005 | delivery | v005 | sha256:c11fcdeb8ffafc36b6de39831e23c1b860b501886f4a6956242cf204addc35e5 | approved |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -124,6 +124,8 @@ Current-handoff: v008
 | delivery/v004 | sha256:b952e8655dbd82e822c53a23566174699196bff28f5d238b3917bf4c79f8ea67 | komy | product-owner | 2026-12-29T17:49:33Z | Approve plan (Recommended) | user-turn:2026-12-29/Approve plan (Recommended), delivery v004 | product-owner: SLICE-013 (sign-up and approval, local copy) is Now, SLICE-014 then SLICE-015 next, then the Kenya field run and the rest in the same order |
 | delivery/v004 | sha256:b952e8655dbd82e822c53a23566174699196bff28f5d238b3917bf4c79f8ea67 | komy | delivery-rep | 2026-12-29T17:49:34Z | Approve plan (Recommended) | user-turn:2026-12-29/Approve plan (Recommended), delivery v004 | delivery-rep: SLICE-013 and SLICE-014 need no account, cost, phone or person, SLICE-015 needs the cloud account (Q-166) before it starts |
 | handoff/v008 | sha256:588568886cd9365b765332246c8808bdebab5f74ef1d63d9616ccbd7e22731fd | komy | product-owner | 2026-12-29T18:19:04Z | Approve packet (Recommended) | user-turn:2026-12-29/Approve packet (Recommended), handoff v008 | product-owner: SLICE-013 is built as TASK-007 (sign-up), TASK-008 (ID and proof into the vault) and TASK-009 (staff website, one decision per registration), on the local copy with made-up people, working days per R-B and R-C |
+| delivery/v005 | sha256:c11fcdeb8ffafc36b6de39831e23c1b860b501886f4a6956242cf204addc35e5 | komy | product-owner | 2026-12-31T08:30:48Z | Approve plan (Recommended) | user-turn:2026-12-31/Approve plan (Recommended), delivery v005 | product-owner: SLICE-013 done, SLICE-014 (lister builds and publishes a listing, local copy) is Now with the per-listing landlord ID check (Q-181) and no subscription for the landlord account, the rest keeps its order |
+| delivery/v005 | sha256:c11fcdeb8ffafc36b6de39831e23c1b860b501886f4a6956242cf204addc35e5 | komy | delivery-rep | 2026-12-31T08:30:49Z | Approve plan (Recommended) | user-turn:2026-12-31/Approve plan (Recommended), delivery v005 | delivery-rep: SLICE-014 runs on the local copy with stand-ins and needs no account, cost, phone or person |
 
 ## Questions
 | ID | Class | Gate | Question | Answer-owner | Resolution-owner | Due | State | Answer | Receipt |
@@ -308,7 +310,7 @@ Current-handoff: v008
 | Q-178 | non-blocking | 6 | T-032 (TASK-009): show the approver the typed ID number, and is the staff website plan approved with the same builder and tester setup? | komy | lead | before T-032 starts | answered | Don't show it (Recommended). Approve plan (Recommended). | komy; user-turn:2026-12-31/Don't show it (Recommended), Approve plan (Recommended) |
 | Q-179 | non-blocking | 6 | T-032 review pass 1: approve the free runtime package pdfjs-dist (Mozilla pdf.js) for the view-only PDF viewer, or remove it and accept images only? | komy | lead | before T-032 pass 2 | answered | Allow pdf.js, fix the rest (Recommended) | komy; user-turn:2026-12-31/Allow pdf.js, fix the rest (Recommended) |
 | Q-180 | non-blocking | 6 | T-032: as data-owner, sign off AC7 (no document content or ID number in clear in staff, viewer, server or stand-in logs, walk-through holds no document image), and put task 9 on main? | komy | lead | before T-032 merge | answered | Sign off (Recommended). Put it on main (Recommended). | komy; user-turn:2026-12-31/Sign off (Recommended), Put it on main (Recommended) |
-| Q-181 | blocking | 6 | PQ-181, per-listing landlord ID check: (a) is an approved landlord ID check reused for that landlord's later listings, each listing recording which check it relies on? (b) after a refusal, does the landlord upload a new ID that starts a new check while the listing waits? (c) does the 2-working-day clock start once the listing names the landlord account and its ID is uploaded? | komy | lead | before the SLICE-014 packet is frozen | open | — | none |
+| Q-181 | blocking | 6 | PQ-181, per-listing landlord ID check: (a) is an approved landlord ID check reused for that landlord's later listings, each listing recording which check it relies on? (b) after a refusal, does the landlord upload a new ID that starts a new check while the listing waits? (c) does the 2-working-day clock start once the listing names the landlord account and its ID is uploaded? | komy | lead | before the SLICE-014 packet is frozen | answered | (a) Reuse it (Recommended): checked once per landlord, each listing records which check it relies on. (b) Upload again, listing waits (Recommended). (c) Once the ID is uploaded (Recommended): the clock starts when the listing names the landlord account and its ID is uploaded. | komy; user-turn:2026-12-31/Reuse it, Upload again listing waits, Once the ID is uploaded (all Recommended) |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |
@@ -384,7 +386,7 @@ Current-handoff: v008
 | RISK-020 | risk-owner | accepted | komy | Accept all 20 | user-turn:2026-12-24/Accept all 20 | sha256:f588a36d56ca7b93b404a075066d074abccb93ea451fb9e7cd6dfa46b0a413be |
 
 ## Coverage
-Coverage: handoff v008 sha256:588568886cd9365b765332246c8808bdebab5f74ef1d63d9616ccbd7e22731fd: stage=handoff nodes=227 outcomes=1 requirements=112 verified=112 sliced=112 tasks=3
+Coverage: delivery v005 sha256:c11fcdeb8ffafc36b6de39831e23c1b860b501886f4a6956242cf204addc35e5: stage=delivery nodes=224 outcomes=1 requirements=112 verified=112 sliced=112 tasks=0
 
 ## Invalidations
 | When | From-gate | Impact | Invalidated | Reason | Human | Receipt |
@@ -512,3 +514,4 @@ Coverage: handoff v008 sha256:588568886cd9365b765332246c8808bdebab5f74ef1d63d961
 | 2026-12-29T18:19:04Z | handoff-approval | ready | lead | handoff v008 approved by komy (product-owner) against sha256:588568886cd9365b765332246c8808bdebab5f74ef1d63d9616ccbd7e22731fd |
 | 2026-12-31T08:17:30Z | ready | slicing | delivery-slicer | gate 5 reopened by komy: SLICE-013 done (TASK-007 to TASK-009, kenya-rentals main 691d7e8). Re-slice so SLICE-014 (lister builds and publishes a listing, local copy) becomes the Now slice, carrying A-001 and A-002 (per-listing landlord ID check, FR-024 (5), NFR-008, VER-040, RISK-106 applicable, landlord no-subscription check).; invalidated: delivery/v004 handoff/v008 |
 | 2026-12-31T08:22:56Z | slicing | delivery-approval | human:komy (product-owner) | delivery v005 frozen, SLICE-013 done, SLICE-014 Now with A-001 and A-002 |
+| 2026-12-31T08:30:49Z | delivery-approval | slicing | delivery-slicer | delivery v005 approved by komy (delivery-rep) against sha256:c11fcdeb8ffafc36b6de39831e23c1b860b501886f4a6956242cf204addc35e5; draft the Now-slice handoff packet |

@@ -1,0 +1,1097 @@
+diff --git a/apps/planner/backoffice.py b/apps/planner/backoffice.py
+index 2cc1422..48efcb9 100644
+--- a/apps/planner/backoffice.py
++++ b/apps/planner/backoffice.py
+@@ -6,7 +6,9 @@ withheld, not made, turned away because four were already running; one row a
+ day), `InvalidInputCount` (refused as not fitting; one row a day) and
+ `TableErrorCount` (a table gap, or cases out of order at run time; one row a
+ day). Submits turned away by the day's overall limit (`DailyLimitCount`,
+-TASK-056) are shown as text lines. The days are East Africa Time days, as the counters keep them, so a
++TASK-056) are shown as text lines, as are komy's own wrong-plan and harm
++reports, the harm pause and the submits it turned away (TASK-062); two
++actions record a report. The days are East Africa Time days, as the counters keep them, so a
+ month is the calendar month in East Africa Time. The page shows no plan, id,
+ token, answer, text, link or list of plans, and no plan-time histogram. The
+ counts of the retired limits list check are no longer shown (their models go
+@@ -17,8 +19,10 @@ authenticator step) and stays available when the planner switch is off
+ from decimal import ROUND_DOWN, Decimal
+ 
+ from apps.core import clock
+-from apps.planner import address_limit, claude_money, limits, picture_money, picture_status, pictures, wording
+-from apps.planner.models import ClaudeDay, ClaudeEvent, InvalidInputCount, OutcomeCount, Step2Count, TableErrorCount
++from apps.planner import address_limit, claude_money, harm, limits, picture_money, picture_status, pictures, wording
++from apps.planner.models import (
++    ClaudeDay, ClaudeEvent, HarmPause, InvalidInputCount, OutcomeCount, ReportCount, Step2Count, TableErrorCount,
++)
+ from apps.web import backoffice as bo
+ from apps.web.decorators import komy_required
+ 
+@@ -88,6 +92,50 @@ def _address_limit_lines():
+     return ["\n".join(lines)]
+ 
+ 
++def _report_lines():
++    """The harm pause now and the wrong-plan and harm reports of each month
++    (TASK-062, FR-013, FR-014). Text only: counts and the pause's start."""
++    pause = HarmPause.objects.first()
++    if pause is None:
++        lines = ["No harm pause is open."]
++    else:
++        lines = [f"Harm pause: {pause.state} since {_when(pause.opened_at)}. "
++                 "No new plan, step 2 or picture starts; every link still opens."]
++    rows = ReportCount.objects.order_by("-month")
++    if not rows:
++        lines.append("No wrong-plan or harm report has been recorded.")
++    else:
++        number = lambda n, what: f"{n} {what} report{'' if n == 1 else 's'}"  # noqa: E731
++        lines.append("\n".join(
++            ["Wrong-plan and harm reports, by month (East Africa Time). Counts only."]
++            + [f"  {row.month:%Y-%m}: {number(row.wrong_plan, 'wrong-plan')}, {number(row.harm, 'harm')}"
++               for row in rows]))
++    return lines
++
++
++def _harm_turn_away_lines():
++    """Submits turned away by the harm pause, per month and per day."""
++    days = harm.turn_aways()
++    if not days:
++        return ["No new plan has been turned away by the harm pause."]
++    months = {}
++    for day, number in days.items():
++        month = day.strftime("%Y-%m")
++        months[month] = months.get(month, 0) + number
++    lines = ["Turned away by the harm pause (East Africa Time).", "Each month:"]
++    lines += [f"  {month}: {months[month]}" for month in sorted(months, reverse=True)]
++    lines.append("Each day:")
++    lines += [f"  {day.isoformat()}: {days[day]}" for day in sorted(days, reverse=True)]
++    return ["\n".join(lines)]
++
++
++def _report_forms():
++    """komy's two report actions, told apart by the hidden `report` field."""
++    return [bo.form("", button, [bo.field("report", "", kind="hidden", value=kind)])
++            for kind, button in ((harm.WRONG_PLAN, "Record a wrong-plan report"),
++                                 (harm.HARM, "Record a harm report (pauses new plans)"))]
++
++
+ def _rate_lines():
+     """The exchange rate now and its history, as plain lines (TASK-036)."""
+     rows = claude_money.history()
+@@ -222,6 +270,10 @@ def _picture_lines():
+ 
+ @komy_required
+ def counts(request):
++    if request.method == "POST" and "report" in request.POST:
++        # TASK-062: a report, under the same three checks as the rate action.
++        return bo._post(
++            request, lambda: harm.record(request.POST["report"]), "The report is recorded.", "komy-planner")
+     if request.method == "POST":
+         # The rate action rides on this page (TASK-036): the platform's form
+         # protection, the komy role and the second factor all apply.
+@@ -232,11 +284,11 @@ def counts(request):
+     months = monthly(days)
+     month_rows = [[month] + [months[month][f] for f in FIELDS] for month in sorted(months, reverse=True)]
+     day_rows = [[day.isoformat()] + [days[day][f] for f in FIELDS] for day in sorted(days, reverse=True)]
+-    return bo.page(request, wording.text("komy_title", "en"), text=_rate_lines() + _money_lines() + _pot_lines() + _picture_lines() + _daily_limit_lines() + _address_limit_lines(), tables=[
++    return bo.page(request, wording.text("komy_title", "en"), text=_report_lines() + _rate_lines() + _money_lines() + _pot_lines() + _picture_lines() + _daily_limit_lines() + _address_limit_lines() + _harm_turn_away_lines(), tables=[
+         bo.table("Each month (East Africa Time)", ["Month"] + HEADERS, month_rows),
+         bo.table("Each day (East Africa Time)", ["Day"] + HEADERS, day_rows),
+     ], forms=[
+         # An empty action posts back to this page; the page's own address is
+         # not repeated here.
+         bo.form("", "Set the exchange rate", [bo.field("rate", _rate_label(), kind="text")]),
+-    ])
++    ] + _report_forms())
+diff --git a/apps/planner/claude_money.py b/apps/planner/claude_money.py
+index d1826ba..b47c6ab 100644
+--- a/apps/planner/claude_money.py
++++ b/apps/planner/claude_money.py
+@@ -57,7 +57,7 @@ from django.db import transaction
+ from django.db.models import F, Q, Sum
+ 
+ from apps.core import alerts, audit, clock
+-from apps.planner import client, limits, picture_money, picture_status
++from apps.planner import client, harm, limits, picture_money, picture_status
+ from apps.planner.models import (
+     ClaudeCost, ClaudeDay, ClaudeDrawLink, ClaudeEntry, ClaudeEvent, ClaudeMonth, ClaudeRate,
+     ClaudeSettings,
+@@ -74,6 +74,7 @@ SETTINGS_CHANGED = "settings_changed"  # the running money settings differ from
+ LATE = "late"            # a Confirm with no room for step 2 (the late-confirmer message)
+ PICTURES_FULL = "pictures_full"  # inside `admit` only: given out as PAUSED
+ DAY_FULL = "day_full"    # a new step 1 past the day's overall limit: the daily-limit message
++HARM_PAUSED = "harm_paused"  # TASK-062: a harm pause is in force: nothing is written
+ 
+ # The money settings (made-up design figures on test copies; the cap is
+ # BR-006's). A copy may override them in its settings for tests.
+@@ -347,6 +348,8 @@ def _admit(gate):
+     now = clock.now()
+     with transaction.atomic(using="default"):
+         month = _lock_month(now)
++        if harm.paused():
++            return HARM_PAUSED, None
+         _release_due(now, ClaudeEvent.BY_LOCKED_STEP)
+         rate = current_rate()
+         recorded = ClaudeSettings.objects.filter(id=1).first()
+@@ -476,6 +479,8 @@ def _confirm_admit(set_aside_ref, gate, no_pictures):
+     now = clock.now()
+     with transaction.atomic(using="default"):
+         month = _lock_month(now)
++        if harm.paused():
++            return HARM_PAUSED, None
+         _release_due(now, ClaudeEvent.BY_LOCKED_STEP)
+         rate = current_rate()
+         recorded = ClaudeSettings.objects.filter(id=1).first()
+diff --git a/apps/planner/models.py b/apps/planner/models.py
+index e545d10..f9c34dc 100644
+--- a/apps/planner/models.py
++++ b/apps/planner/models.py
+@@ -193,6 +193,38 @@ class AddressTurnAwayCount(models.Model):
+     turned_away = models.PositiveIntegerField(default=0)
+ 
+ 
++class ReportCount(models.Model):
++    """komy's wrong-plan and harm reports (TASK-062, FR-013, FR-014), one row
++    per East Africa Time month. Platform database; a month and two numbers,
++    nothing about any farmer, plan or address."""
++
++    month = models.DateField(primary_key=True)
++    wrong_plan = models.PositiveIntegerField(default=0)
++    harm = models.PositiveIntegerField(default=0)
++
++
++class HarmPause(models.Model):
++    """The harm pause (TASK-062, ADR-012): one row, made by the first harm
++    report, with the time it opened. Open or resuming, no new plan, step 2 or
++    picture starts. Platform database; a state and a time, no plan data."""
++
++    OPEN = "open"
++    RESUMING = "resuming"
++    STATES = [(OPEN, "open"), (RESUMING, "resuming")]
++
++    id = models.PositiveSmallIntegerField(primary_key=True, default=1, editable=False)
++    state = models.CharField(max_length=10, choices=STATES)
++    opened_at = models.DateTimeField()
++
++
++class HarmTurnAwayCount(models.Model):
++    """New submits turned away by the harm pause (TASK-062), one row per East
++    Africa Time day. Platform database; a day and a number."""
++
++    day = models.DateField(primary_key=True)
++    turned_away = models.PositiveIntegerField(default=0)
++
++
+ class Step2Count(models.Model):
+     """How many plans a day first became step 2 (TASK-027, FR-010): raised
+     once for each plan when its Confirm attempt ends in step 2, never again
+diff --git a/apps/planner/picture_loop.py b/apps/planner/picture_loop.py
+index 180b0ce..2e826ee 100644
+--- a/apps/planner/picture_loop.py
++++ b/apps/planner/picture_loop.py
+@@ -23,7 +23,7 @@ from django.db import close_old_connections, connections, transaction
+ 
+ from apps.core import alerts, clock, policy
+ from apps.planner import (
+-    claude_money, picture_client, picture_money, picture_request, picture_status, pictures,
++    claude_money, harm, picture_client, picture_money, picture_request, picture_status, pictures,
+ )
+ from apps.planner.models import (
+     Picture, PictureEntry, PictureHold, PictureLease, PictureLoop, Plan,
+@@ -333,6 +333,9 @@ def _take(generation, picture_id, plan_id, gate):
+                 loop = PictureLoop.objects.get(id=1)
+                 if loop.generation != generation:
+                     return False, None
++                if harm.paused():       # TASK-062: no hold, no lease, no request
++                    _fail(picture, pictures.PAUSED)
++                    return True, None
+                 if claude_money.current_rate() is None or not picture_money.settings_match():
+                     return SETTINGS
+                 PictureLease.objects.filter(expires_at__lte=now).delete()
+diff --git a/apps/planner/pictures.py b/apps/planner/pictures.py
+index 1f8c157..581c354 100644
+--- a/apps/planner/pictures.py
++++ b/apps/planner/pictures.py
+@@ -13,7 +13,7 @@ from django.db import transaction
+ from django.db.models import F
+ 
+ from apps.core import alerts, clock, policy
+-from apps.planner import picture_money
++from apps.planner import harm, picture_money
+ from apps.planner.models import Picture, PictureCount, PictureEntry, PictureLoop, Plan
+ 
+ log = logging.getLogger(__name__)
+@@ -23,6 +23,8 @@ NUMBERS = (1, 2, 3)
+ DEFAULT_LANG = "en"
+ 
+ STOPPED = "stopped"
++# TASK-062: refused at admission by the harm pause.
++PAUSED = "paused"
+ # Outcomes counted. Every one but requested, made, oversize and estimated is a
+ # reason a picture was not made.
+ REQUESTED = "requested"
+@@ -100,8 +102,11 @@ def want_missing(plan, lang=None, from_visit=True):
+ def want_at_visit(plan, lang):
+     """A counted visit (TASK-052): want the plan's missing pictures once. A
+     plan with rows keeps its stored language; only a plan with none takes the
+-    page's. A visit never fails because of this."""
++    page's. A visit never fails because of this. During a harm pause nothing
++    is wanted again (TASK-062)."""
+     try:
++        if harm.paused():
++            return
+         want_missing(plan, None if rows_of(plan.pk) else lang)
+     except Exception:  # noqa: BLE001 - the page is shown all the same
+         log.exception("a visit could not want the plan's missing pictures")
+diff --git a/apps/planner/routers.py b/apps/planner/routers.py
+index 0fe9035..67bc797 100644
+--- a/apps/planner/routers.py
++++ b/apps/planner/routers.py
+@@ -33,7 +33,9 @@ class PlannerRouter:
+         # TASK-056: the day's overall count of new starts and the submits it turned away.
+         "dailylimitcount",
+         # TASK-057: submits turned away by the per-address limit (a day and a number).
+-        "addressturnawaycount"})
++        "addressturnawaycount",
++        # TASK-062: komy's report counts, the harm pause and the submits it turned away.
++        "reportcount", "harmpause", "harmturnawaycount"})
+ 
+     def _db(self, model):
+         if model._meta.app_label != "planner":
+diff --git a/apps/planner/views.py b/apps/planner/views.py
+index 156318e..fd1b505 100644
+--- a/apps/planner/views.py
++++ b/apps/planner/views.py
+@@ -48,7 +48,7 @@ from django.views.decorators.csrf import csrf_exempt
+ 
+ from apps.core import clock
+ from apps.planner import (
+-    address_limit, check, claude_alerts, claude_money, client, fields, house_view, limits, picture_request, picture_status, pictures, plans,
++    address_limit, check, claude_alerts, claude_money, client, fields, harm, house_view, limits, picture_request, picture_status, pictures, plans,
+     site_plan, step1, step2, step2_wording, tableerror, validate, wording,
+ )
+ from apps.planner import money_lines as lines
+@@ -199,8 +199,9 @@ def _form_context(lang, token):
+         "action": f"/planner/{lang}/submit/",
+         # TASK-036: while the Claude pot is full the shared pause message
+         # takes the place of the submit button (the same check as the submit's).
++        # TASK-062: so it does during a harm pause, which is read first.
+         "pause_message": (wording.text("message_pause", lang)
+-                          if claude_money.fast_verdict() == claude_money.PAUSED else ""),
++                          if harm.paused() or claude_money.fast_verdict() == claude_money.PAUSED else ""),
+     }
+ 
+ 
+@@ -331,7 +332,17 @@ def _make_plan(token, values, lang, outputs, started, start):
+     TASK-057 (FR-018, DEC-015): at most 5 a day from one address, shown and
+     running. `start` is read after the overall limit and the money check (a
+     paused month says so to every address) and before the four-call limit, and taken only once a slot is held and the token is claimed, so a
+-    submit turned away or a repeated tap never counts."""
++    submit turned away or a repeated tap never counts.
++
++    TASK-062 (ADR-013): a harm pause is read before all of these, and again
++    inside the locked step; either way the submit gets the pause message and
++    is counted as turned away by the harm pause."""
++    if harm.paused():
++        existing = plans.find(token)
++        if existing is not None:
++            return existing
++        harm.count_turn_away()
++        return PAUSED
+     if limits.day_full():
+         # A repeat of a token whose plan exists makes no request of its own.
+         existing = plans.find(token)
+@@ -380,6 +391,9 @@ def _make_plan(token, values, lang, outputs, started, start):
+             address_limit.count_turn_away()
+             return DAY_FULL
+         verdict, admission = claude_money.admit()
++        if verdict == claude_money.HARM_PAUSED:
++            harm.count_turn_away()
++            return PAUSED
+         if verdict == claude_money.DAY_FULL:
+             limits.count_daily_limit()
+             return DAY_FULL
+@@ -1191,6 +1205,17 @@ def _settle_step2(admission, cost, shown):
+         raise
+ 
+ 
++def _confirm_paused(request, lang, plan):
++    """Confirm on a step 1 plan during a harm pause (TASK-062): the press
++    counts as a visit; nothing else is written and nothing starts."""
++    if not plans.record_visit(plan):
++        return _expired(request)
++    return _message_page(
++        request, lang, wording.text("page_title", lang),
++        wording.text("message_pause_confirm", lang),
++    )
++
++
+ def _make_step2(request, lang, plan, token, started):
+     """Flow 4: Confirm on a step 1 plan. At most four calls at once across
+     the whole site (a fifth is turned away at once, with nothing started),
+@@ -1227,6 +1252,8 @@ def _make_step2(request, lang, plan, token, started):
+         except Exception:  # noqa: BLE001 - the money step or the plan write failed: nothing is kept
+             return _failed(request, lang)
+         if attempt is None:
++            if verdict == claude_money.HARM_PAUSED:
++                return _confirm_paused(request, lang, plan)
+             if verdict == claude_money.LATE:
+                 # no room for step 2 at this press: nothing written, the plan
+                 # stays step 1 with its link; a later press is a new check
+@@ -1327,6 +1354,8 @@ def confirm_plan(request, lang):
+         # an attempt stuck for over 5 minutes (the next press starts again)
+         plans.clear_if_stale(plan)
+         return _busy(request, lang)
++    if harm.paused():       # before a slot is asked for: not the busy message
++        return _confirm_paused(request, lang, plan)
+     return _make_step2(request, lang, plan, token, started)
+ 
+ 
+diff --git a/apps/planner/wording.json b/apps/planner/wording.json
+index 5f0cf8f..a4b94cf 100644
+--- a/apps/planner/wording.json
++++ b/apps/planner/wording.json
+@@ -220,6 +220,10 @@
+       "en": "No new plan can start today, because the planner has reached its limit of new plans for the day. Please try again tomorrow.",
+       "sw": "Hakuna mpango mpya unaoweza kuanzishwa leo, kwa sababu mpangaji amefikia kikomo cha mipango mipya kwa siku. Tafadhali jaribu tena kesho."
+     },
++    "message_pause_confirm": {
++      "en": "Full plans are paused for now, so the planner cannot make your full plan.",
++      "sw": "Mipango kamili imesimamishwa kwa sasa, kwa hiyo mpangaji hawezi kutengeneza mpango wako kamili."
++    },
+     "message_late": {
+       "en": "Your full plan cannot be made just now. Please press Confirm again in a few days; if it still cannot be made, press it again early next month.",
+       "sw": "Mpango wako kamili hauwezi kutengenezwa kwa sasa. Tafadhali bonyeza Thibitisha tena baada ya siku chache; kama bado hauwezi kutengenezwa, ubonyeze tena mapema mwezi ujao."
+diff --git a/apps/planner/harm.py b/apps/planner/harm.py
+new file mode 100644
+index 0000000..7d9bfec
+--- /dev/null
++++ b/apps/planner/harm.py
+@@ -0,0 +1,66 @@
++"""komy's wrong-plan and harm reports and the harm pause (TASK-062, FR-013,
++FR-014, ADR-012, ADR-013).
++
++Reports are monthly counts and the pause is one row, both in the platform
++database: nothing here names a plan, a farmer or an address. A harm report
++opens the pause; while it is open (or resuming) no new plan, step 2 or picture
++starts. A report is written under the money month-row lock, which every locked
++admission also takes before it reads the pause, so a report and an admission
++never pass each other. Nothing here ends a pause.
++"""
++from django.db import ProgrammingError, transaction
++from django.db.models import F
++
++from apps.core import clock
++from apps.planner.models import HarmPause, HarmTurnAwayCount, ReportCount
++
++WRONG_PLAN = "wrong_plan"
++HARM = "harm"
++# PostgreSQL's "undefined table".
++_NO_TABLE = "42P01"
++
++
++def paused():
++    """Is a harm pause in force (open or resuming)?
++
++    A platform database still at an older migration has no pause table, so no
++    report was ever recorded there and nothing is paused (the planner is read
++    at older migrations by TASK-023's upgrade run). Only that one error is
++    read so; any other failure is raised, never read as "not paused"."""
++    try:
++        with transaction.atomic(using="default"):     # a failed read leaves the caller's transaction usable
++            return HarmPause.objects.filter(state__in=(HarmPause.OPEN, HarmPause.RESUMING)).exists()
++    except ProgrammingError as error:
++        if getattr(error.__cause__, "sqlstate", None) != _NO_TABLE:
++            raise
++        return False
++
++
++def record(kind):
++    """Count one report in the month it is recorded in (East Africa Time). A
++    harm report also opens the pause; one already in force keeps its start."""
++    # claude_money reads `paused`, so it is imported here, not at the top
++    from apps.planner import claude_money
++
++    if kind not in (WRONG_PLAN, HARM):
++        raise ValueError("Unknown report.")
++    with transaction.atomic(using="default"):
++        claude_money._lock_month(clock.now())     # makes the month row if there is none
++        now = clock.now()                         # the report's time: once it holds the lock
++        month = now.astimezone(clock.EAT).date().replace(day=1)
++        ReportCount.objects.get_or_create(month=month)
++        ReportCount.objects.filter(month=month).update(**{kind: F(kind) + 1})
++        if kind == HARM:
++            HarmPause.objects.get_or_create(id=1, defaults={"state": HarmPause.OPEN, "opened_at": now})
++
++
++def count_turn_away():
++    """Add one to today's count of submits turned away by the harm pause."""
++    day = clock.today_eat()
++    HarmTurnAwayCount.objects.get_or_create(day=day)
++    HarmTurnAwayCount.objects.filter(day=day).update(turned_away=F("turned_away") + 1)
++
++
++def turn_aways():
++    """{day: submits turned away by the harm pause}."""
++    return dict(HarmTurnAwayCount.objects.filter(turned_away__gt=0).values_list("day", "turned_away"))
+diff --git a/apps/planner/migrations/0022_harm_reports.py b/apps/planner/migrations/0022_harm_reports.py
+new file mode 100644
+index 0000000..f158a5d
+--- /dev/null
++++ b/apps/planner/migrations/0022_harm_reports.py
+@@ -0,0 +1,32 @@
++from django.db import migrations, models
++
++
++class Migration(migrations.Migration):
++
++    dependencies = [("planner", "0021_address_turn_away_count")]
++
++    operations = [
++        migrations.CreateModel(
++            name="ReportCount",
++            fields=[
++                ("month", models.DateField(primary_key=True, serialize=False)),
++                ("wrong_plan", models.PositiveIntegerField(default=0)),
++                ("harm", models.PositiveIntegerField(default=0)),
++            ],
++        ),
++        migrations.CreateModel(
++            name="HarmPause",
++            fields=[
++                ("id", models.PositiveSmallIntegerField(default=1, editable=False, primary_key=True, serialize=False)),
++                ("state", models.CharField(choices=[("open", "open"), ("resuming", "resuming")], max_length=10)),
++                ("opened_at", models.DateTimeField()),
++            ],
++        ),
++        migrations.CreateModel(
++            name="HarmTurnAwayCount",
++            fields=[
++                ("day", models.DateField(primary_key=True, serialize=False)),
++                ("turned_away", models.PositiveIntegerField(default=0)),
++            ],
++        ),
++    ]
+diff --git a/docs/evidence/TASK-062-evidence.md b/docs/evidence/TASK-062-evidence.md
+new file mode 100644
+index 0000000..ca16488
+--- /dev/null
++++ b/docs/evidence/TASK-062-evidence.md
+@@ -0,0 +1,97 @@
++# TASK-062 evidence: wrong-plan and harm reports, and the harm pause
++
++I-002 SLICE-014. Made-up data only; both AI stand-ins on; no AI key and no
++request to an AI company. Tests: `tests/test_planner_task062.py` (27 tests).
++
++## Main's run at the base
++
++Push run 52920483364 on `main` at `4370515`, attempt 1: completed, success,
++6761 passed, 7 skipped, 0 failed (read before any code change).
++
++## Order table (AC4)
++
++A new submit, in each limit state. "Counts moved" lists the turn-away counts
++and the invalid-input count. In every row no request, plan row or money entry
++was made and the day's count of new starts did not move.
++
++| State | Submit | Message shown | Counts moved |
++| --- | --- | --- | --- |
++| pause, day at 60, address at 5 | valid | pause | harm pause +1 |
++| no pause, day at 60 | valid | daily limit | day limit +1 |
++| no pause, day at 60, address at 5 | valid | daily limit | day limit +1 |
++| no pause, address at 5 | valid | daily limit | address limit +1 |
++| no pause, day at 60 | invalid form | FR-009 heading and lines | invalid input +1 |
++| pause | invalid form | FR-009 heading and lines | invalid input +1 |
++| pause, four calls running | valid | pause | harm pause +1 |
++| pause, money pot full | valid | pause | harm pause +1 (no pot-full pause day) |
++
++A second tap with the same form token during a pause shows its plan and counts
++nothing.
++
++## A report landing mid-way, and two processes (AC3)
++
++| Run | Result |
++| --- | --- |
++| Report just before step 1's locked step | pause message; 0 requests, 0 plan rows, 0 entries, day count unchanged; same page as the fast turn-away |
++| Report just before a Confirm's locked step | pause confirm message; 0 requests, 0 entries; plan stays step 1; visit recorded |
++| Report between a wanted picture and its admission | picture failed "paused"; no hold, no request |
++| Two web processes: report posted through one while a submit in the other waits at the locked step | submit gets the pause message; 0 plan rows, 0 entries; both processes then show the same page |
++| Then the worker is started with 3 pictures wanted | all 3 failed "paused"; 0 holds |
++
++## The pause (AC2)
++
++With 3 pictures running and 3 wanted at the report: the 3 running ones
++finished, were stored and were settled; the 3 wanted ones were failed "paused"
++with no hold. Stand-in requests (Claude, picture): (6, 3) at the report and
++still (6, 3) on 1 July.
++
++## Farmer wording (AC6) and komy's K1 reading
++
++The pause message is the existing entry `message_pause` (not new). One new
++entry, `message_pause_confirm`:
++
++| English | Swahili |
++| --- | --- |
++| Full plans are paused for now, so the planner cannot make your full plan. | Mipango kamili imesimamishwa kwa sasa, kwa hiyo mpangaji hawezi kutengeneza mpango wako kamili. |
++
++Both wording files: added lines only.
++
++**komy's K1 reading: not yet recorded.** Receipt: pending.
++
++### New lines on komy's page (English, written in code)
++
++- "No harm pause is open."
++- "Harm pause: open since <date and time>. No new plan, step 2 or picture starts; every link still opens." ("resuming" in place of "open" once a later task sets it)
++- "No wrong-plan or harm report has been recorded."
++- "Wrong-plan and harm reports, by month (East Africa Time). Counts only."
++- "<month>: <n> wrong-plan report(s), <n> harm report(s)"
++- "No new plan has been turned away by the harm pause."
++- "Turned away by the harm pause (East Africa Time)." with "Each month:" and "Each day:"
++- Buttons: "Record a wrong-plan report" and "Record a harm report (pauses new plans)"
++- After a report: "The report is recorded." (an unknown report: "Unknown report.")
++- In the existing picture count lines, a new reason word: "paused"
++
++## Rollback
++
++The migration `0022_harm_reports` only adds three tables in the platform
++database. Revert the merge only on a copy whose planner switch is off, or with
++no harm pause open or resuming: the older code knows no pause and would let
++requests start. With the switch off a revert may run during a pause; the added
++records stay and bring the pause back at roll-forward.
++
++## Full suite at the task head
++
++Local run of the whole suite with a fresh test database: 6789 passed,
++6 skipped, 0 failed, 1 warning (also in main's run). This is 27 new tests more
++than main (6795 against 6768). Main skips 7: the one more there is the
++360-pixel drawing check in `tests/test_planner_house_view.py`, which needs a
++browser that this machine has and CI lacks. The other 6 skips are the same.
++
++An earlier run at an unfinished state failed
++`tests/test_planner_task023.py::test_ac3_a_copy_upgraded_from_the_old_release_holds_no_old_shape_plan`:
++that test reads the planner with the platform database at migration `0020`,
++where the pause table does not exist. The pause read now takes exactly that
++"no such table" error as "not paused" (no report can have been recorded without
++the table) and raises every other error. The test is unchanged and passes.
++
++No existing test, fixture or prohibited path changed.
+diff --git a/tests/test_planner_task062.py b/tests/test_planner_task062.py
+new file mode 100644
+index 0000000..3d42a16
+--- /dev/null
++++ b/tests/test_planner_task062.py
+@@ -0,0 +1,515 @@
++"""TASK-062 (I-002 SLICE-014, FR-013, FR-014, FR-018, ADR-012, ADR-013,
++VER-024, VER-030, VER-207, VER-209): komy records wrong-plan and harm reports
++as monthly counts; a harm report opens a harm pause in which no new plan, step
++2 or picture starts while every link still opens.
++
++AC1 the records and komy's page; AC2 the pause; AC3 a report landing between
++the fast checks and the locked step, and two web processes with the worker on
++one platform database; AC4 the fast-check order (printed as a table; run with
++-s); AC5 the report actions; AC6 the two messages. Made-up data only
++(CON-004); both stand-ins; no network, no key.
++"""
++import datetime as dt
++import re
++import subprocess
++import sys
++import threading
++import time
++import urllib.parse
++
++import pytest
++from django.db import connections, transaction
++from django.test import Client
++
++from apps.core import clock, policy
++from apps.parties.models import Account
++from apps.planner import (
++    claude_money, harm, limits, picture_loop, picture_standin, picture_status, plans, standin, wording,
++)
++from apps.planner.models import (
++    AddressTurnAwayCount, ClaudeDay, ClaudeEntry, ClaudeMonth, DailyLimitCount, HarmPause,
++    HarmTurnAwayCount, InvalidInputCount, OutcomeCount, Picture, PictureDay, PictureEntry,
++    PictureHold, PictureLoop, PictureMonth, Plan, ReportCount,
++)
++from tests.test_content_backoffice import komy_client
++from tests.test_content_reader_cookies import komy_signed_in_client
++from tests.test_planner_concurrency import ROOT, Holders
++from tests.test_planner_task036 import (
++    VALUES, _plain, _wipe, busy, plan_rows, shown, state, submit,
++)
++from tests.test_planner_task037 import confirm, is_step2, open_plan, row
++from tests.test_planner_task051_money import CHEAP, confirmed, rows, states, tick, wipe
++from tests.test_planner_task056 import OneWorker
++from tests.test_task001_access import signed_in_client
++
++pytestmark = pytest.mark.django_db(databases=["default", "audit", "planner"])
++
++LANGS = ("en", "sw")
++JUNE = (2027, 6)
++PAGE = "/komy/planner/"
++REAL_ANSWER = picture_standin.answer
++
++
++def _clean():
++    wipe()
++    for model in (OutcomeCount, DailyLimitCount, AddressTurnAwayCount, InvalidInputCount,
++                  ReportCount, HarmPause, HarmTurnAwayCount, ClaudeDay):
++        model.objects.all().delete()
++
++
++@pytest.fixture(autouse=True)
++def planner_world(settings, monkeypatch):
++    for name in ("NAKURU_PLANNER_PUBLIC", "NAKURU_PLANNER_STANDIN_DELAY", "NAKURU_PLANNER_STANDIN_MODE",
++                 "NAKURU_PLANNER_FRONT_DOOR"):
++        monkeypatch.delenv(name, raising=False)
++    settings.PLANNER_PUBLIC = True
++    settings.PLANNER_CLAUDE_CAP_KES = "100000"
++    clock.set(clock.eat(*JUNE, 1, 9, 0))
++    picture_loop.stop()
++    standin.reset()
++    standin.usage("0.03")
++    picture_standin.reset()
++    picture_standin.configure(usage=CHEAP)
++    _clean()
++    yield
++    picture_loop.stop()
++    standin.reset()
++    picture_standin.reset()
++    _clean()
++
++
++def pause_shown(html, lang="en"):
++    return wording.text("message_pause", lang) in _plain(html)
++
++
++def confirm_paused(html, lang="en"):
++    return wording.text("message_pause_confirm", lang) in _plain(html)
++
++
++def money():
++    """Every row and amount of both pots."""
++    return tuple(list(model.objects.order_by("pk").values()) for model in
++                 (ClaudeEntry, PictureEntry, PictureHold, PictureMonth, ClaudeDay, PictureDay))
++
++
++def days():
++    return list(DailyLimitCount.objects.order_by("day").values())
++
++
++def harm_turned():
++    return sum(HarmTurnAwayCount.objects.values_list("turned_away", flat=True))
++
++
++def requests():
++    return standin.count(), len(picture_standin.requests())
++
++
++def komy_page(komy):
++    return komy_client(Client(), komy).get(PAGE).content.decode()
++
++
++# ------------------------------------------------------------------ AC1
++
++def test_ac1_two_wrong_plan_reports_and_a_harm_report_in_june(komy):
++    token, _ = submit()
++    for day, kind in ((5, "wrong_plan"), (12, "wrong_plan"), (20, "harm")):
++        clock.set(clock.eat(*JUNE, day, 14, 0))
++        client = komy_client(Client(), komy)      # his sign-in lasts 12 hours
++        assert client.post(PAGE, {"report": kind}).status_code == 302
++    page = client.get(PAGE).content.decode()
++    assert "  2027-06: 2 wrong-plan reports, 1 harm report" in page
++    assert "Harm pause: open since 2027-06-20 14:00" in page
++    assert list(ReportCount.objects.values()) == [{"month": dt.date(2027, 6, 1), "wrong_plan": 2, "harm": 1}]
++    assert list(HarmPause.objects.values()) == [
++        {"id": 1, "state": "open", "opened_at": clock.eat(*JUNE, 20, 14, 0)}]
++    # nothing about any plan or farmer: the columns are all there is
++    columns = {m: sorted(f.name for f in m._meta.fields) for m in (ReportCount, HarmPause, HarmTurnAwayCount)}
++    assert columns == {ReportCount: ["harm", "month", "wrong_plan"], HarmPause: ["id", "opened_at", "state"],
++                       HarmTurnAwayCount: ["day", "turned_away"]}
++    plan = row(token)
++    main = re.search(r"<main>(.*?)</main>", page, re.S).group(1)
++    for marker in (str(plan.id), plan.token_hash, token, str(plan.set_aside_ref), VALUES["county"],
++                   "form_token", "/planner/"):
++        assert marker not in main, marker
++
++
++def test_ac1_an_empty_page_says_so_and_a_further_harm_report_keeps_the_start(komy):
++    page = komy_page(komy)
++    for line in ("No wrong-plan or harm report has been recorded.", "No harm pause is open.",
++                 "No new plan has been turned away by the harm pause."):
++        assert line in page
++    assert page.count("None.") == 2
++    harm.record(harm.HARM)
++    started = HarmPause.objects.get().opened_at
++    clock.set(clock.eat(2027, 7, 1, 8, 0))
++    harm.record(harm.HARM)
++    assert HarmPause.objects.get().opened_at == started and harm.paused()
++    assert sorted(ReportCount.objects.values_list("month", "wrong_plan", "harm")) == [
++        (dt.date(2027, 6, 1), 0, 1), (dt.date(2027, 7, 1), 0, 1)]
++
++
++def test_ac1_a_wrong_plan_report_only_counts():
++    harm.record(harm.WRONG_PLAN)
++    assert not harm.paused() and shown(submit()[1])
++
++
++def test_ac2_a_resuming_pause_still_counts_as_paused():
++    harm.record(harm.HARM)
++    HarmPause.objects.update(state=HarmPause.RESUMING)
++    assert harm.paused() and pause_shown(submit()[1])
++
++
++def test_the_report_takes_the_month_lock_with_no_month_row_yet():
++    assert not ClaudeMonth.objects.exists()
++    harm.record(harm.HARM)
++    assert list(ClaudeMonth.objects.values_list("month", flat=True)) == [dt.date(2027, 6, 1)]
++
++
++# ------------------------------------------------------------------ AC2
++
++class Delayed:
++    """The picture stand-in, held until released; counts the requests."""
++
++    def __init__(self):
++        self.gate = threading.Event()
++        self.calls = 0
++        self.lock = threading.Lock()
++
++    def __call__(self, body):
++        with self.lock:
++            self.calls += 1
++        self.gate.wait(60)
++        return REAL_ANSWER(body)
++
++
++def _until(condition, seconds=30):
++    end = time.monotonic() + seconds
++    while not condition():
++        assert time.monotonic() < end, "did not happen in time"
++        time.sleep(0.05)
++
++
++@pytest.mark.django_db(databases=["default", "audit", "planner"], transaction=True)
++def test_ac2_the_pause_stops_every_start_and_leaves_every_link_open(monkeypatch):
++    delayed = Delayed()
++    monkeypatch.setattr(picture_standin, "answer", delayed)
++    clock.set(clock.eat(*JUNE, 20, 14, 0))
++    earlier, _ = submit()                       # an earlier plan in step 1
++    other, _ = submit(lang="sw")
++    running = confirmed()                       # step 2: its pictures will be running
++    PictureLoop.objects.get_or_create(id=1, defaults={"heartbeat_at": clock.now()})
++    try:
++        tick()
++        _until(lambda: delayed.calls == 3)
++        waiting = confirmed()                   # step 2: its pictures are wanted
++        assert states(running) == [(Picture.RUNNING, "")] * 3 and states(waiting) == [(Picture.WANTED, "")] * 3
++        harm.record(harm.HARM)
++        asked = (standin.count(), delayed.calls)
++
++        before, counted, plans_before = money(), days(), plan_rows()
++        _, html = submit()
++        assert pause_shown(html) and not shown(html) and not busy(html)
++        assert (money(), days(), plan_rows()) == (before, counted, plans_before)
++        for lang in LANGS:
++            page = Client().get(f"/planner/{lang}/").content.decode()
++            assert pause_shown(page, lang) and 'type="submit"' not in page
++        for token, lang in ((earlier, "en"), (other, "sw")):
++            visited = row(token).last_visit
++            clock.advance(minutes=1)
++            html = confirm(token, lang)
++            assert confirm_paused(html, lang) and not busy(html, lang)
++            assert wording.text("message_late", lang) not in _plain(html)
++            assert row(token).state == Plan.STATE_PRELIMINARY and row(token).last_visit > visited
++        assert (money(), days()) == (before, counted)
++
++        visited = row(earlier).last_visit
++        clock.advance(minutes=1)
++        assert Client().get(f"/planner/en/p/{earlier}/").status_code == 200
++        assert row(earlier).last_visit == visited, "the link page records nothing"
++        assert shown(open_plan(earlier)) and row(earlier).last_visit > visited
++
++        tick()                                  # the wanted pictures are refused
++        assert states(waiting) == [(Picture.FAILED, "paused")] * 3
++        assert not PictureHold.objects.filter(
++            pk__in=[p.attempt_ref for p in rows(waiting) if p.attempt_ref]).exists()
++        assert PictureHold.objects.count() == 3
++
++        delayed.gate.set()                      # the running ones finish, stored and settled
++        _until(lambda: states(running) == [(Picture.MADE, "")] * 3)
++        assert not PictureHold.objects.filter(state=PictureHold.OPEN).exists()
++        assert all(h.cost_kes is not None for h in PictureHold.objects.all())
++
++        # a visit queues nothing again; a step 2 plan still shows step 2
++        for html in (open_plan(waiting), confirm(waiting)):
++            assert wording.text("step2.title", "en") in _plain(html) and not confirm_paused(html)
++        tick()
++        assert states(waiting) == [(Picture.FAILED, "paused")] * 3
++
++        clock.set(clock.eat(2027, 7, 1, 9, 0))
++        assert harm.paused() and pause_shown(submit()[1]) and confirm_paused(confirm(earlier))
++        assert (standin.count(), delayed.calls) == asked, "0 requests after the report"
++        print(f"requests (Claude stand-in, picture stand-in) at the report {asked}, on 1 July "
++              f"{(standin.count(), delayed.calls)}")
++    finally:
++        delayed.gate.set()
++
++
++def test_ac2_help_changes_nothing_during_the_pause():
++    token, _ = submit()
++    harm.record(harm.HARM)
++    before = row(token).last_visit
++    clock.advance(minutes=1)
++    response = Client().post("/planner/en/help/", {"form_token": token})
++    assert shown(response.content.decode()) and row(token).last_visit == before
++
++
++# ------------------------------------------------------------------ AC3
++
++def _report_before(monkeypatch, module, name):
++    """A harm report lands just before this locked step."""
++    real = getattr(module, name)
++
++    def step(*args, **kwargs):
++        harm.record(harm.HARM)
++        return real(*args, **kwargs)
++
++    monkeypatch.setattr(module, name, step)
++
++
++def test_ac3_a_report_between_the_fast_checks_and_step_1s_locked_step(monkeypatch):
++    submit()
++    _report_before(monkeypatch, claude_money, "admit")
++    before, counted, plans_before, asked = money(), days(), plan_rows(), requests()
++    _, locked = submit()
++    assert pause_shown(locked)
++    assert (money(), days(), plan_rows(), requests()) == (before, counted, plans_before, asked)
++    assert harm_turned() == 1
++    _, fast = submit()
++    assert fast == locked and harm_turned() == 2, "the same message"
++    assert limits.in_use() == 0
++
++
++def test_ac3_a_report_between_the_fast_checks_and_a_confirms_locked_step(monkeypatch):
++    token, _ = submit()
++    _report_before(monkeypatch, claude_money, "confirm_admit")
++    before, counted, asked, visited = money(), days(), requests(), row(token).last_visit
++    clock.advance(minutes=1)
++    locked = confirm(token)
++    assert confirm_paused(locked)
++    assert (money(), days(), requests()) == (before, counted, asked)
++    assert row(token).state == Plan.STATE_PRELIMINARY and row(token).last_visit > visited
++    assert confirm(token) == locked, "the same message"
++    assert harm_turned() == 0, "only submits are counted"
++    assert limits.in_use() == 0
++
++
++def test_ac3_a_report_between_a_wanted_picture_and_its_admission(monkeypatch):
++    held = []
++    monkeypatch.setattr(picture_loop, "_dispatch", held.append)
++    token = confirmed()
++    _report_before(monkeypatch, picture_status, "gate")
++    before, asked = money(), requests()
++    tick()
++    assert states(token) == [(Picture.FAILED, "paused")] * 3 and not held
++    assert (money(), requests()) == (before, asked)
++
++
++@pytest.mark.django_db(databases=["default", "audit", "planner"], transaction=True)
++def test_ac3_two_web_processes_and_the_worker_a_report_in_one_stops_the_other(komy):
++    clock.reset()                               # the servers read the real clock
++    month = clock.today_eat().replace(day=1)
++    state(0, month=month)
++    waiting = confirmed()                       # its pictures are wanted: no loop yet
++    earlier, _ = submit()
++    assert states(waiting) == [(Picture.WANTED, "")] * 3
++
++    signed = komy_client(Client(), komy)
++    cookies = "; ".join(f"{name}={morsel.value}" for name, morsel in signed.cookies.items())
++    first, second = OneWorker(), OneWorker()
++    results = {}
++
++    def ask(server, method, path, body=None, headers=None):
++        connection = server.http.HTTPConnection("127.0.0.1", server.port, timeout=130)
++        try:
++            connection.request(method, path, body=body,
++                               headers={"Host": "localhost", "Connection": "close", **(headers or {})})
++            response = connection.getresponse()
++            return response.status, response.read().decode(), response.headers.get_all("Set-Cookie") or []
++        finally:
++            connection.close()
++
++    def report():
++        _, page, set_cookies = ask(first, "GET", PAGE, headers={"Cookie": cookies})
++        token = re.search(r'name="csrfmiddlewaretoken" value="([^"]+)"', page).group(1)
++        jar = dict(part.split("=", 1) for part in cookies.split("; "))
++        jar.update(dict(line.split(";", 1)[0].split("=", 1) for line in set_cookies))
++        results["report"] = ask(
++            first, "POST", PAGE, urllib.parse.urlencode({"report": "harm", "csrfmiddlewaretoken": token}),
++            {"Content-Type": "application/x-www-form-urlencoded",
++             "Cookie": "; ".join(f"{k}={v}" for k, v in jar.items())})[0]
++
++    def waiting_locks():
++        with connections["default"].cursor() as cursor:
++            cursor.execute("SELECT count(*) FROM pg_locks WHERE NOT granted")
++            return cursor.fetchone()[0]
++
++    worker = None
++    try:
++        with first, second:
++            before, counted, plans_before = money(), days(), plan_rows()
++            # hold the month row: the report waits for it in one process, then a
++            # submit that passed the fast checks in the other waits behind it
++            reporter = threading.Thread(target=report)
++            submitter = threading.Thread(target=lambda: results.update(locked=second.submit()))
++            with transaction.atomic(using="default"):
++                ClaudeMonth.objects.select_for_update().get(month=month)
++                reporter.start()
++                _until(lambda: waiting_locks() == 1)
++                submitter.start()
++                _until(lambda: waiting_locks() == 2)
++                assert not HarmPause.objects.exists()
++            reporter.join(60)
++            submitter.join(60)
++            assert results["report"] == 302 and harm.paused()
++            assert pause_shown(results["locked"]) and not shown(results["locked"])
++            assert (money(), days(), plan_rows()) == (before, counted, plans_before)
++            # at once in both processes, the same page from the fast check
++            assert first.submit() == results["locked"] and second.submit() == results["locked"]
++            body = urllib.parse.urlencode({"form_token": earlier})
++            status, html = second.request("POST", "/planner/en/confirm/", body)
++            assert status == 200 and confirm_paused(html)
++
++            worker = subprocess.Popen(
++                [sys.executable, "manage.py", "worker", "--sleep", "1"], cwd=ROOT, env=first.env,
++                stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
++            _until(lambda: states(waiting) == [(Picture.FAILED, "paused")] * 3, 60)
++        assert "Traceback" not in first.errors and "Traceback" not in second.errors
++    finally:
++        if worker is not None:
++            worker.terminate()
++            worker.wait(timeout=20)
++            errors = worker.stderr.read().decode(errors="replace")
++            worker.stderr.close()
++            assert "Traceback" not in errors
++    assert (money(), days(), plan_rows()) == (before, counted, plans_before)
++    assert not PictureHold.objects.exists() and harm_turned() == 3
++    print("two processes and the worker: report in one, 0 starts and 0 entries in the other")
++
++
++# ------------------------------------------------------------------ AC4
++
++ROWS = [
++    # state, paused, day count, address at 5, form, message, turned away (harm, day, address), invalid
++    ("pause, day 60, address 5", True, 60, True, "good", "message_pause", (1, 0, 0), 0),
++    ("no pause, day 60", False, 60, False, "good", "message_day_limit", (0, 1, 0), 0),
++    ("no pause, day 60, address 5", False, 60, True, "good", "message_day_limit", (0, 1, 0), 0),
++    ("no pause, address 5", False, 0, True, "good", "message_day_limit", (0, 0, 1), 0),
++    ("day 60, invalid form", False, 60, False, "invalid", "fr009", (0, 0, 0), 1),
++    ("pause, invalid form", True, 0, False, "invalid", "fr009", (0, 0, 0), 1),
++    ("pause, four calls running", True, 0, False, "slots", "message_pause", (1, 0, 0), 0),
++    ("pause, money pot full", True, 0, False, "full", "message_pause", (1, 0, 0), 0),
++]
++
++
++@pytest.mark.parametrize("name,paused,count,five,form,message,turned,invalid", ROWS,
++                         ids=[r[0] for r in ROWS])
++def test_ac4_the_order_of_the_fast_checks(name, paused, count, five, form, message, turned, invalid):
++    visitor = Client(REMOTE_ADDR="192.0.2.77")
++    if five:
++        for _ in range(5):
++            assert shown(submit(visitor)[1])
++    DailyLimitCount.objects.update_or_create(day=clock.today_eat(), defaults={"starts": count})
++    if paused:
++        harm.record(harm.HARM)
++    if form == "full":
++        state(claude_money.cap_kes(), month=clock.today_eat().replace(day=1))
++    values = {**VALUES, "length": ""} if form == "invalid" else VALUES
++    before, plans_before, asked = money(), plan_rows(), requests()
++    if form == "slots":
++        with Holders(limits.MAX_CALLS):
++            _, html = submit(visitor, values=values)
++    else:
++        _, html = submit(visitor, values=values)
++    if message == "fr009":
++        assert wording.refusal_text("fr009_heading", "en") in _plain(html)
++        assert not pause_shown(html)
++    else:
++        assert wording.text(message, "en") in _plain(html)
++    day = DailyLimitCount.objects.get(day=clock.today_eat())
++    got = (harm_turned(), day.turned_away, sum(AddressTurnAwayCount.objects.values_list("turned_away", flat=True)))
++    got_invalid = sum(InvalidInputCount.objects.values_list("count", flat=True))
++    assert got == turned and got_invalid == invalid and day.starts == count
++    assert (money(), plan_rows(), requests()) == (before, plans_before, asked)
++    assert not sum(OutcomeCount.objects.values_list("turned_away", flat=True))
++    print(f"| {name} | {message} | harm {got[0]}, day {got[1]}, address {got[2]}, invalid {got_invalid} |")
++
++
++def test_ac4_a_second_tap_during_a_pause_shows_its_plan_and_komys_page_counts_the_turn_aways(komy):
++    token, _ = submit()
++    harm.record(harm.HARM)
++    _, again = submit(token=token)
++    assert shown(again) and harm_turned() == 0 and requests() == (1, 0)
++    submit()
++    submit()
++    page = komy_page(komy)
++    assert ("Turned away by the harm pause (East Africa Time).\nEach month:\n  2027-06: 2\n"
++            "Each day:\n  2027-06-01: 2") in page
++
++
++# ------------------------------------------------------------------ AC5
++
++@pytest.mark.parametrize("kind", ["wrong_plan", "harm"])
++def test_ac5_the_report_actions_need_komy_the_second_factor_and_the_form_token(world, kind):
++    signed = komy_client(Client(), world.komy)
++    strict = Client(enforce_csrf_checks=True)
++    strict.cookies = signed.cookies
++    page = strict.get(PAGE).content.decode()
++    assert f'<input type="hidden" name="report" value="{kind}">' in page
++    for body in ({"report": kind}, {"report": kind, "csrfmiddlewaretoken": "wrong"}):
++        assert strict.post(PAGE, body).status_code == 403
++    for role, party in (("helper", world.helper), ("supplier", world.supplier1), ("pickup", world.agrovet1)):
++        response = signed_in_client(Client(), party, role).post(PAGE, {"report": kind})
++        assert response.status_code in (302, 403), role
++    half = komy_signed_in_client(Client(), Account.objects.get(id=world.komy.account_id))
++    response = half.post(PAGE, {"report": kind})
++    assert response.status_code == 302 and response.headers["Location"] == "/komy/otp/"
++    assert Client().post(PAGE, {"report": kind}).status_code == 302
++    assert not ReportCount.objects.exists() and not HarmPause.objects.exists()
++    token = re.search(r'name="csrfmiddlewaretoken" value="([^"]+)"', page).group(1)
++    assert strict.post(PAGE, {"report": kind, "csrfmiddlewaretoken": token}).status_code == 302
++    counts = ReportCount.objects.get()
++    assert (counts.wrong_plan, counts.harm) == ((1, 0) if kind == "wrong_plan" else (0, 1))
++    assert HarmPause.objects.exists() == (kind == "harm")
++
++
++@pytest.mark.parametrize("raw", ["", "other"])
++def test_ac5_an_unknown_report_records_nothing(komy, raw):
++    assert komy_client(Client(), komy).post(PAGE, {"report": raw, "rate": "999"}).status_code == 302
++    assert not ReportCount.objects.exists() and not HarmPause.objects.exists()
++    assert claude_money.current_rate() != 999
++
++
++def test_ac5_the_form_protection_exemption_stays_on_the_public_planner_posts_only():
++    from apps.planner import backoffice
++
++    assert not getattr(backoffice.counts, "csrf_exempt", False)
++
++
++# ------------------------------------------------------------------ AC6
++
++@pytest.mark.parametrize("lang", LANGS)
++def test_ac6_both_messages_come_from_the_wording_entries_in_the_pages_language(lang):
++    token, _ = submit(lang=lang)
++    harm.record(harm.HARM)
++    marked = {**VALUES, "budget": "876543"}
++    submitted = submit(lang=lang, values=marked)[1]
++    pressed = confirm(token, lang)
++    other = "sw" if lang == "en" else "en"
++    for html, key in ((submitted, "message_pause"), (pressed, "message_pause_confirm")):
++        entry = wording.ENTRIES[key]
++        assert entry[lang] in _plain(html) and entry[other] not in _plain(html)
++        assert f'<html lang="{lang}">' in html
++        assert "876543" not in html and "876,543" not in html and VALUES["county"] not in html
++    for key in ("message_pause", "message_pause_confirm"):
++        for text in wording.ENTRIES[key].values():
++            assert text.strip() and not any(c.isdigit() for c in text)

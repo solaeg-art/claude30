@@ -318,6 +318,7 @@ Current-handoff: v009
 | Q-184 | non-blocking | 6 | T-033 (TASK-010) plan: approve the filming spec, with camera and location asked only while filming, and the same builder and tester setup? | komy | lead | before T-033 starts | answered | Approve plan | komy; user-turn:2026-12-31/Approve plan (T-033) |
 | Q-185 | non-blocking | 6 | T-033 review pass 1: fix finding 1 (lister may type their own number as the tenant's) and findings 3-6 (permission prompt order, abandoned recording, late upload, abandoned upload file) before testing? | komy | lead | before T-033 testing | answered | OK fix it before the test | komy; user-turn:2026-12-31/OK fix it before the test |
 | Q-186 | non-blocking | 6 | T-033 review pass 2: how long may a recording wait before it must be filmed again (finding 11, implementer chose 7 days, also used for abandoned uploads), and fix low 12 (the phone keeps the filming place of a never-sendable recording) with one more round? | komy | lead | before T-033 merge | answered | 7 days (Recommended). Fix it first (Recommended). | komy; user-turn:2026-12-31/7 days (Recommended), Fix it first (Recommended) |
+| Q-187 | non-blocking | 6 | T-033: as data-owner, sign off AC7 (no address, point, filming place, tenant number or secret outside the vault), and put task 10 on main? | komy | lead | before T-033 merge | answered | Sign off (Recommended). Put it on main (Recommended). | komy; user-turn:2026-12-31/Sign off (Recommended), Put it on main (Recommended), T-033 |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |

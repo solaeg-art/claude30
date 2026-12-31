@@ -325,6 +325,7 @@ Current-handoff: v009
 | A-002 | Carry-forward from readiness-008 F-034: the next delivery version fixes SLICE-014 to carry the per-listing landlord ID check (FR-024 (5), NFR-008, VER-040, RISK-106 applicable, no longer not applicable) and the landlord no-subscription check. F-035 and F-036 (low) are passed to the building planner of SLICE-013. | lead | open |
 | A-003 | Carry-forward from handoff v009: the next delivery version adds the real-phone parts of VER-005, VER-012, VER-024 and VER-108 to SLICE-015. | lead | open |
 | A-004 | readiness-009 low findings F-037 to F-042 are passed to the building planners of TASK-010 to TASK-013, who resolve them as planner or human questions: F-041 (landlord-only account still approves, refuses and marks rented), F-042 (state for a refused listing), F-038 (holiday day), F-039 (grace end time and zone), F-040 (tenant phone storage), F-037 (re-filming only when empty). | lead | open |
+| A-005 | Carry-forward from T-033 pass 2 (Q-185 finding 1): TASK-012 refuses a tenant number equal to the phone of the landlord account named on the listing, since no listing names a landlord account before TASK-012. | lead | open |
 
 ## Decisions
 | ID | Owning-gate | Owner | State | Proposal-hash | Superseded-by |

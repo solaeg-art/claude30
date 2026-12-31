@@ -305,6 +305,7 @@ Current-handoff: v008
 | Q-176 | non-blocking | 6 | T-031 review pass 1: fix finding 1 (no limit on the removed-ID check) and finding 2 (no way to correct a stored ID number) now, before testing? | komy | lead | before T-031 testing | answered | Fix them now | komy; user-turn:2026-12-30/Fix them now |
 | Q-177 | non-blocking | 6 | T-031: as data-owner, sign off AC7 (no document content or ID number in clear in logs, database or repository), and fix review pass 2 finding 9 (ID-check counter rows outlive the account) and info 10 (first sign-up uses 2 of 5 tries) before merge? | komy | lead | before T-031 merge | answered | Sign off (Recommended) for AC7 as data-owner. Fix them first (Recommended) for findings 9 and 10. | komy; user-turn:2026-12-30/Sign off (Recommended), Fix them first (Recommended) |
 | Q-178 | non-blocking | 6 | T-032 (TASK-009): show the approver the typed ID number, and is the staff website plan approved with the same builder and tester setup? | komy | lead | before T-032 starts | answered | Don't show it (Recommended). Approve plan (Recommended). | komy; user-turn:2026-12-31/Don't show it (Recommended), Approve plan (Recommended) |
+| Q-179 | non-blocking | 6 | T-032 review pass 1: approve the free runtime package pdfjs-dist (Mozilla pdf.js) for the view-only PDF viewer, or remove it and accept images only? | komy | lead | before T-032 pass 2 | answered | Allow pdf.js, fix the rest (Recommended) | komy; user-turn:2026-12-31/Allow pdf.js, fix the rest (Recommended) |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |

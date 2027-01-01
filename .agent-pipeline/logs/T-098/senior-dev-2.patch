@@ -1,0 +1,136 @@
+diff --git a/docs/evidence/TASK-068-evidence.md b/docs/evidence/TASK-068-evidence.md
+index 3b4fc5b..20433b1 100644
+--- a/docs/evidence/TASK-068-evidence.md
++++ b/docs/evidence/TASK-068-evidence.md
+@@ -55,7 +55,16 @@ new plans on both web processes after each resume, steps 12 and 15.
+ In step 14 the four were held in one web process and the worker while komy's
+ report was made in the other: no stand-in request, no hold and no new
+ set-aside; the submit left no plan, the Confirm was kept, the remake left step 1
+-with its notice, the three pictures were failed as paused.
++with its notice, the three pictures were failed as paused. Every column of
++every money row (Claude entries, picture set-asides, picture holds) was the
++same as just before the report, except that the kept Confirm's two set-asides
++have no release time.
++
++Where each of the four was held: the submit, the Confirm and the remake before
++their locked steps, after their fast checks. The "picture" gate holds the
++worker before `picture_loop._take`. `_admit` calls `_take` with no pause check
++before it, so the picture has no separate fast check for the pause; the only
++check behind this gate is `harm.paused()` inside `_take`, the locked step.
+ 
+ In step 13 both sides were held before their locked steps and released
+ together. Which one gets the room differs between runs (both outcomes were seen
+@@ -143,10 +152,23 @@ File numbers stand for `tests/test_planner_task0<number>.py` (`51_money` is
+ | no step 2 shown that used the version found wrong | `66::test_ac4_the_kept_then_noticed_fixture`<br>`65::test_ac2_changed_results_are_removed_before_the_pause_ends_and_the_others_shown` |
+ | kept in one pause, noticed in the next (also opened every day) | `64::test_ac4_kept_in_one_pause_noticed_in_the_next`<br>`66::test_ac5_r_is_remade_and_released_7_days_after_pause_2`<br>`68::test_kept_in_one_pause_noticed_in_the_next_and_opened_every_day` |
+ | let through outside a pause, step 2 failed, then a finding: not withdrawn, remade first, draws on the kept amounts | `64::test_ac4_let_through_outside_a_pause_made_or_held_step_2_are_not_in_scope`<br>`66::test_ac5_a_plan_confirmed_outside_a_pause_is_remade_first_and_then_draws_on_the_kept_amounts` |
+-| a picture rest that cannot cover a hold | `51_money::test_ac4_not_from_free_room_smaller_than_a_hold`<br>`51_money::test_ac4_a_raised_rate_takes_the_excess_from_the_rest_then_one_rule` |
++| a picture rest that cannot cover a hold (the slice has no test of its own for it; the two TASK-051 tests cover it) | `51_money::test_ac4_not_from_free_room_smaller_than_a_hold`<br>`51_money::test_ac4_a_raised_rate_takes_the_excess_from_the_rest_then_one_rule` |
++
++No item is unmapped. `pytest --collect-only -q` on the 46 listed names (by
++file and test name) collects 76 tests, the parametrized ones counted each:
+ 
+-No item is unmapped. All listed names (46) are collected by pytest at this
+-head.
++```
++tests/test_planner_task051_money.py: 2
++tests/test_planner_task062.py: 3
++tests/test_planner_task063.py: 11
++tests/test_planner_task064.py: 8
++tests/test_planner_task065.py: 27
++tests/test_planner_task066.py: 23
++tests/test_planner_task068.py: 2
++```
++
++The same run listed by test id shows each of the 46 names at least once, none
++missing.
+ 
+ ## Slice-wide diff (AC4)
+ 
+@@ -160,11 +182,13 @@ head.
+   `docs/runbooks/`, `.github/`, or to `Dockerfile`, `requirements.txt`,
+   `pyproject.toml`.
+ - Byte-identical: `apps/planner/logs.py`, `check.py`, `lists/`,
+-  `money_count.py`, the picture request builder, client, provider, stand-in and
+-  status modules, `picture_record.json`, every `made_up_*` table directory,
+-  `_front_link.html`, `_marker.html`, `_tab.html`. In `client.py` the changed
+-  lines are TASK-061's refusal-form lines; the instruction texts,
+-  `build_request` and `allowed_names` are unchanged.
++  `money_count.py`, `picture_request.py`, `picture_client.py`,
++  `picture_provider.py`, `picture_standin.py`, `picture_status.py`,
++  `picture_record.json`, every `made_up_*` table directory,
++  `_front_link.html`, `_marker.html`, `_tab.html`.
++- `apps/planner/client.py` is not byte-identical: it differs from `c95909a`
++  only by TASK-061's K2-allowed refusal-form lines. `build_request`,
++  `allowed_names` and both instruction texts are unchanged.
+ - Wording: `wording.json` has 8 added entries, none changed or removed; the two
+   other wording files are unchanged.
+ - Migrations: new tables, added columns and added choices only; nothing
+@@ -223,3 +247,8 @@ local run 6, as in TASK-065 to TASK-067 (the 360 px browser check runs here).
+ The 6 local skips are the opt-in timed and server runs and one test that needs
+ `logrotate`. No test was re-run under the flake rules. This is not CI's run at
+ the task head.
++
++That run was before the fixes of review pass 1, which changed this task's test
++file (money rows compared column by column) and this evidence file. After them
++only `tests/test_planner_task068.py` was run again: 2 passed, 0 failed, 0
++errors, 0 skipped.
+diff --git a/tests/test_planner_task068.py b/tests/test_planner_task068.py
+index fe0ee59..55e8dc3 100644
+--- a/tests/test_planner_task068.py
++++ b/tests/test_planner_task068.py
+@@ -400,12 +400,20 @@ class Run:
+         return book
+ 
+ 
+-def refs(model):
+-    return set(model.objects.values_list("pk", flat=True))
++def money_rows():
++    """Every column of every money row, by model and reference, so that a row
++    changed in place differs too, not only a row added or removed."""
++    return {model: {values["ref"]: values for values in model.objects.values()}
++            for model in (ClaudeEntry, PictureEntry, PictureHold)}
+ 
+ 
+-def money_rows():
+-    return refs(ClaudeEntry), refs(PictureEntry), refs(PictureHold)
++def confirms_kept(rows, *tokens):
++    """`rows` with the one change a Confirm kept in a pause makes: its plan's
++    two set-asides have no release time."""
++    kept = {row(token).set_aside_ref for token in tokens}
++    return {model: {ref: {**values, "release_at": None} if ref in kept else values
++                    for ref, values in of_model.items()}
++            for model, of_model in rows.items()}
+ 
+ 
+ def pair(token):
+@@ -530,9 +538,9 @@ def _run(copy, komy):
+     ref = row(token).set_aside_ref
+     assert plans_with(token) == 1 and copy.asked()[0] == asked + 1
+     assert DailyLimitCount.objects.get(day=day(5)).starts == count + 1
+-    new = ClaudeEntry.objects.filter(pk__in=after[0] - before[0])
++    new = ClaudeEntry.objects.filter(pk__in=after[ClaudeEntry].keys() - before[ClaudeEntry].keys())
+     assert sorted(e.kind for e in new) == [ClaudeEntry.HOLD, ClaudeEntry.SET_ASIDE]
+-    assert after[1] - before[1] == {ref} and [e.state for e in new if e.kind == ClaudeEntry.HOLD] == ["settled"]
++    assert after[PictureEntry].keys() - before[PictureEntry].keys() == {ref} and [e.state for e in new if e.kind == ClaudeEntry.HOLD] == ["settled"]
+     run.step("two submits with one form token, one in each web process", "1 plan, 1 hold, 1 set-aside a pot")
+ 
+     # ---------------- AC1 (3): a text request waiting when the report comes
+@@ -613,7 +621,7 @@ def _run(copy, komy):
+     confirming_x()
+     run.quiet()
+     assert copy.asked() == asked, "no stand-in request"
+-    assert money_rows() == before, "no hold and no new set-aside"
++    assert money_rows() == confirms_kept(before, c), "no hold, no new set-aside, no other row changed"
+     assert {name: message(page) for name, page in pages.items()} == {
+         "submit": "paused", "Confirm": "Confirm kept", "remake": "step 1 (notice)"}
+     assert plans_with(s) == 0
+@@ -627,7 +635,7 @@ def _run(copy, komy):
+     assert message(page) == "Confirm kept" and main_text(page) == main_text(pages["Confirm"])
+     page = copy.send("open", m, p1)
+     assert message(page) == "step 1 (notice)" and main_text(page) == main_text(pages["remake"])
+-    assert copy.asked() == asked and money_rows() == before
++    assert copy.asked() == asked and money_rows() == confirms_kept(before, c, c2)
+     run.step("harm report while a submit, a Confirm, a remake and a picture admission are held",
+              "none started; locked step and fast check the same")
+     assert "The harm pause has ended." in komy.press(p1, {"resume": backoffice.RESUME})

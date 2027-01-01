@@ -34,7 +34,7 @@ Policy-config-digest: sha256:70a1e411db96cd0912988eca4ddba1a4a3ce7e0ae677c6eb0ef
 
 ## Repository
 Execution-repository: /home/user/kenya-rentals
-Base-sha: 691d7e8afd3b2992402e4d9589a1808015a65d92
+Base-sha: cdf6afd259cfb909b34b2b52c471e6f5f662de5d
 Agent-toolkit-version: v1.0.2
 Agent-toolkit-commit: 2db06e7f2ed25721f86de3aa95561f166d9c67c8
 
@@ -333,6 +333,10 @@ Current-handoff: v009
 | Q-196 | blocking | 6 | SLICE-015 now due (Q-166 follow-up): komy opens or names a Google Cloud account with billing in africa-south1 (Johannesburg), gives the building team time-limited, logged access, and keeps it within USD 100 a month (Q-121). | komy | lead | before the SLICE-015 packet is frozen | open | — | none |
 | Q-197 | blocking | 6 | SLICE-015 now due (Q-167 follow-up): which real Android phone is used for the real-phone checks? It needs a camera and must allow installing an app from a file, and the test build is removed afterwards. | komy | lead | before the SLICE-015 packet is frozen | answered | Another phone: an Honor X9c (model only, no number) | komy; user-turn:2027-01-01/honor x9c |
 | Q-198 | blocking | 6 | PQ-196 (data-owner): on a real phone the tour and clip show a real room stamped with the real filming place. Options: (a) film only a plain wall or floor, with no people, documents, windows or street, and delete the videos and places when the slice ends, (b) also use a fake-location app, which needs a Google account on the phone, (c) film somewhere other than a home. | komy | lead | before the SLICE-015 packet is frozen | answered | Plain wall, delete after (Recommended): option (a), film only a plain wall or floor with no people, documents, windows or street, and delete the videos and filming places when the slice ends | komy; user-turn:2027-01-01/Plain wall, delete after (Recommended) |
+| Q-199 | blocking | 6 | PQ-199 (risk-owner): the building-team key does not expire by itself and has no second factor, while delivery v006 says time-limited and the design names Google accounts with second factor, and Editor can act as the server's identity. (a) accept the risk, key deleted at slice end or by a latest end date of 30 days, (b) narrower roles with an end time, (c) reopen the wording. | komy | lead | before the SLICE-015 packet is frozen | open | — | none |
+| Q-200 | blocking | 6 | PQ-200: Editor cannot change permissions, so granting the server its vault access, turning on data-access audit logs and setting the deny rule must be komy's own steps, done from written steps and checked by the building team afterwards. Agree? | komy | lead | before the SLICE-015 packet is frozen | open | — | none |
+| Q-201 | non-blocking | 6 | PQ-201: after SLICE-015, pause the test copy (recommended) or keep it running? | komy | lead | before TASK-018 | open | — | none |
+| Q-202 | non-blocking | 6 | PQ-202 readings: R-F, only the test-copy parts of VER-111 and VER-112 are checked now, and the break-glass account, the exit procedure and the RQ-009 results wait for the live copy. R-G, no numbers in komy's record means no identifying numbers, so times, counts and versions are allowed. Agree? | komy | lead | at SLICE-015 handoff approval | open | — | none |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |

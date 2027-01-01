@@ -10,12 +10,12 @@
 Initiative: I-003
 Title: Rental home app with checked video tours (Kenya first, Qatar later)
 Created: 2026-12-18T08:27:53Z
-Status: readiness-review
-Current-owner: independent-challenger
+Status: handoff-approval
+Current-owner: human:komy (product-owner)
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: handoff v016 frozen against delivery v010, no deny rule on the test copy (Q-206), RISK-125 to RISK-127 accepted → next: independent-challenger
+Latest-handoff: reviews/readiness-013.md READY WITH ACCEPTED RISKS on handoff v016 (sha256:9a921bf4a37b2c62f4c23b2a8eee16626c726b14a36a77558551baf2eee73588), low findings F-050 to F-053 → next: human:komy (product-owner)
 
 ## Profile
 Profile: sensitive
@@ -369,6 +369,7 @@ Current-handoff: v015
 | A-005 | Carry-forward from T-033 pass 2 (Q-185 finding 1): TASK-012 refuses a tenant number equal to the phone of the landlord account named on the listing, since no listing names a landlord account before TASK-012. | lead | open |
 | A-006 | readiness-011 low findings F-046 (secret service must use a key other than the vault key, and the server's write and encrypt grants belong in komy's steps), F-047 (AC3 read as effective access, since Owner and Editor allow project-wide reads that only the deny rule removes) and F-048 (check the file store data-access logs are on and kept) are passed to the building planner of TASK-014 and TASK-018. | lead | open |
 | A-007 | readiness-012 F-049 (low, stale passages on Q-202, Q-203 and 'no new delivery version' in handoff v015) and the TASK-018 AC5 note (confirm key refusal by signing in again with the deleted key, not a saved token) are passed to the building planners of TASK-014 to TASK-018. | lead | open |
+| A-008 | readiness-013 lows passed to the T-037 to T-041 planners: F-050 (no service-account keys may be made for the server identity or the default compute account, and TASK-018 checks none exist at slice end), F-051 (risk receipts and RISK-125 deny-rule wording in the packet are stale, record only), F-052 (T-037 re-planned against handoff v016, clone tree confirmed clean), F-053 (TASK-018 AC5 confirms refusal by a fresh sign-in, per A-007). | lead | open |
 
 ## Decisions
 | ID | Owning-gate | Owner | State | Proposal-hash | Superseded-by |
@@ -598,3 +599,4 @@ Coverage: delivery v010 sha256:09d5475604c98ec5c8c40383b981953a8600c927541e12c7a
 | 2027-01-01T19:09:54Z | slicing | delivery-approval | human:komy (product-owner) | delivery v010 frozen, v009 plus RISK-127 (no deny rule on the test copy, Q-206) |
 | 2027-01-01T19:11:21Z | delivery-approval | slicing | delivery-slicer | delivery v010 approved by komy (delivery-rep) against sha256:09d5475604c98ec5c8c40383b981953a8600c927541e12c7a317b94a9c266878; draft the Now-slice handoff packet |
 | 2027-01-01T19:12:32Z | slicing | readiness-review | independent-challenger | handoff v016 frozen against delivery v010, no deny rule on the test copy (Q-206), RISK-125 to RISK-127 accepted |
+| 2027-01-01T19:16:17Z | readiness-review | handoff-approval | human:komy (product-owner) | reviews/readiness-013.md READY WITH ACCEPTED RISKS on handoff v016 (sha256:9a921bf4a37b2c62f4c23b2a8eee16626c726b14a36a77558551baf2eee73588), low findings F-050 to F-053 |

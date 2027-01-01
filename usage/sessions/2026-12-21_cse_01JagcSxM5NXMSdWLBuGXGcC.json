@@ -1,7 +1,7 @@
 {
   "session": "cse_01JagcSxM5NXMSdWLBuGXGcC",
   "branch": "claude/lucid-curie-wz63i0",
-  "savedAt": "2027-01-01T20:10:05.667Z",
+  "savedAt": "2027-01-01T20:15:30.592Z",
   "source": "ccusage daily --json (cost = estimate at pay-per-use API prices)",
   "daily": [
     {
@@ -605,9 +605,9 @@
     },
     {
       "agent": "all",
-      "cacheCreationTokens": 8616730,
-      "cacheReadTokens": 118678678,
-      "inputTokens": 1046231,
+      "cacheCreationTokens": 8672265,
+      "cacheReadTokens": 128381028,
+      "inputTokens": 1257591,
       "metadata": {
         "agents": [
           "claude",
@@ -617,39 +617,39 @@
       "modelBreakdowns": [
         {
           "cacheCreation1hTokens": 0,
-          "cacheCreationTokens": 7479660,
-          "cacheReadTokens": 35791826,
-          "cost": 26.338910600000016,
-          "inputTokens": 494,
+          "cacheCreationTokens": 7519114,
+          "cacheReadTokens": 36122639,
+          "cost": 26.554844900000017,
+          "inputTokens": 508,
           "modelName": "claude-sonnet-5-6",
-          "outputTokens": 405959
+          "outputTokens": 414378
         },
         {
-          "cacheCreation1hTokens": 1137070,
-          "cacheCreationTokens": 1137070,
-          "cacheReadTokens": 51507129,
-          "cost": 21.56603379999999,
-          "inputTokens": 577,
+          "cacheCreation1hTokens": 1153151,
+          "cacheCreationTokens": 1153151,
+          "cacheReadTokens": 54211402,
+          "cost": 22.344092399999994,
+          "inputTokens": 601,
           "modelName": "claude-opus-5-5",
-          "outputTokens": 108287
+          "outputTokens": 113710
         },
         {
           "cacheCreationTokens": 0,
-          "cacheReadTokens": 29567755,
-          "cost": 2.3508308999999987,
-          "inputTokens": 829760,
+          "cacheReadTokens": 35004939,
+          "cost": 2.735166539999996,
+          "inputTokens": 952826,
           "modelName": "minimax-m3",
-          "outputTokens": 273198,
-          "storedCost": 2.3508308999999987
+          "outputTokens": 290852,
+          "storedCost": 2.735166539999996
         },
         {
           "cacheCreationTokens": 0,
-          "cacheReadTokens": 1811968,
-          "cost": 0.06145970400000001,
-          "inputTokens": 215400,
+          "cacheReadTokens": 3042048,
+          "cost": 0.09518234400000002,
+          "inputTokens": 303656,
           "modelName": "deepseek-v4.1-flash",
-          "outputTokens": 11555,
-          "storedCost": 0.06145970400000001
+          "outputTokens": 16575,
+          "storedCost": 0.09518234400000002
         }
       ],
       "modelsUsed": [
@@ -658,18 +658,18 @@
         "deepseek-v4.1-flash",
         "minimax-m3"
       ],
-      "outputTokens": 798999,
+      "outputTokens": 835515,
       "period": "2027-01-01",
-      "totalCost": 50.31723500399998,
-      "totalTokens": 129168606
+      "totalCost": 51.729286183999974,
+      "totalTokens": 139197337
     }
   ],
   "totals": {
-    "cacheCreationTokens": 61247801,
-    "cacheReadTokens": 1079803634,
-    "inputTokens": 8153268,
-    "outputTokens": 5964232,
-    "totalCost": 466.158199976,
-    "totalTokens": 1155613288
+    "cacheCreationTokens": 61303336,
+    "cacheReadTokens": 1089505984,
+    "inputTokens": 8364628,
+    "outputTokens": 6000748,
+    "totalCost": 467.57025115600004,
+    "totalTokens": 1165642019
   }
 }

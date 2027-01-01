@@ -10,12 +10,12 @@
 Initiative: I-003
 Title: Rental home app with checked video tours (Kenya first, Qatar later)
 Created: 2026-12-18T08:27:53Z
-Status: delivery-approval
-Current-owner: human:komy (product-owner)
+Status: slicing
+Current-owner: delivery-slicer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: delivery v009 frozen, v006 plus RISK-125 and RISK-126 defined in the map and linked from SLICE-015 → next: human:komy (product-owner)
+Latest-handoff: delivery v009 approved by komy (delivery-rep) against sha256:dec4db279071a0e6221d3bdb0100579cdb44e455292c04403a6a48cc2b5a6584; draft the Now-slice handoff packet → next: delivery-slicer
 
 ## Profile
 Profile: sensitive
@@ -55,7 +55,7 @@ Agent-toolkit-commit: 2db06e7f2ed25721f86de3aa95561f166d9c67c8
 ## Baselines
 Current-requirements: v017
 Current-design: v011
-Current-delivery: v006
+Current-delivery: v009
 Current-handoff: v009
 
 | Key | Type | Version | Hash | State |
@@ -109,7 +109,7 @@ Current-handoff: v009
 | handoff/v013 | handoff | v013 | sha256:e2e97bc903d990b8a331f1c462c50eafdcc03a528e847375423f886c121f88c7 | withdrawn |
 | delivery/v007 | delivery | v007 | sha256:dbff1810528d0a7c460679d06ec9601bb2c4df8597f8a0f10003a864676e95b4 | withdrawn |
 | delivery/v008 | delivery | v008 | sha256:2ed039f71e9d36e10960f3ac4a91ead578a8010941479154b1858934d079fe81 | withdrawn |
-| delivery/v009 | delivery | v009 | sha256:dec4db279071a0e6221d3bdb0100579cdb44e455292c04403a6a48cc2b5a6584 | candidate |
+| delivery/v009 | delivery | v009 | sha256:dec4db279071a0e6221d3bdb0100579cdb44e455292c04403a6a48cc2b5a6584 | approved |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -138,6 +138,8 @@ Current-handoff: v009
 | handoff/v009 | sha256:7e79e2d9c69ca75eb425c8e780266ba132c9e8f4d5d2c4256cefed2762f71b3e | komy | product-owner | 2026-12-31T08:45:40Z | Approve packet (Recommended) | user-turn:2026-12-31/Approve packet (Recommended), handoff v009 | product-owner: SLICE-014 is built as TASK-010 (filming), TASK-011 (guided steps), TASK-012 (landlord ID check per listing) and TASK-013 (subscription, publishing, relisting) on the local copy, with no contract or reservation until SLICE-004 (R-D) and the R-E rules |
 | delivery/v006 | sha256:67ae06555f4e375d7e05ae37567f992d7456058bc832531decf158d1c6838abb | komy | product-owner | 2027-01-01T11:09:27Z | Approve plan (Recommended) | user-turn:2027-01-01/Approve plan (Recommended), delivery v006 | product-owner: SLICE-014 done, SLICE-015 (hosted test copy in africa-south1, one real Android phone checked by hand) is Now with A-003 and the carried device checks, the rest keeps its order |
 | delivery/v006 | sha256:67ae06555f4e375d7e05ae37567f992d7456058bc832531decf158d1c6838abb | komy | delivery-rep | 2027-01-01T11:09:27Z | Approve plan (Recommended) | user-turn:2027-01-01/Approve plan (Recommended), delivery v006 | delivery-rep: SLICE-015 needs komy's cloud account (Q-196), the real phone (Q-197) and the filming rule (Q-198) before its packet is frozen |
+| delivery/v009 | sha256:dec4db279071a0e6221d3bdb0100579cdb44e455292c04403a6a48cc2b5a6584 | komy | product-owner | 2027-01-01T18:31:07Z | Approve plan (Recommended) | user-turn:2027-01-01/Plan v9: Approve plan (Recommended) | product-owner: delivery v006 content plus RISK-125 and RISK-126 linked from SLICE-015, SLICE-015 is Now |
+| delivery/v009 | sha256:dec4db279071a0e6221d3bdb0100579cdb44e455292c04403a6a48cc2b5a6584 | komy | delivery-rep | 2027-01-01T18:31:07Z | Approve plan (Recommended) | user-turn:2027-01-01/Plan v9: Approve plan (Recommended) | delivery-rep: SLICE-015 runs on komy's Google Cloud project with the Honor X9c, inputs Q-196 to Q-198 answered |
 
 ## Questions
 | ID | Class | Gate | Question | Answer-owner | Resolution-owner | Due | State | Answer | Receipt |
@@ -422,9 +424,11 @@ Current-handoff: v009
 | RISK-018 | risk-owner | accepted | komy | Accept all 20 | user-turn:2026-12-24/Accept all 20 | sha256:c455e8711e56cd48ddb81e6b36267b47bc2b3659a3ad78dcdb6b1195620d28e2 |
 | RISK-019 | risk-owner | accepted | komy | Accept all 20 | user-turn:2026-12-24/Accept all 20 | sha256:d9adb4ae809a400a7158be5f2098214e41308c45274a0f3fc8d7be468601b1ce |
 | RISK-020 | risk-owner | accepted | komy | Accept all 20 | user-turn:2026-12-24/Accept all 20 | sha256:f588a36d56ca7b93b404a075066d074abccb93ea451fb9e7cd6dfa46b0a413be |
+| RISK-125 | risk-owner | accepted | komy | Accept (Recommended): the building-team key does not expire by itself, has no second factor and can act as the server, deleted at slice end or by 2027-01-31 | user-turn:2027-01-01/Key risk: Accept (Recommended) | sha256:952b9075f7735010aaf5be912aa004f02387af26b04b44686dc9aefe7b13de60 |
+| RISK-126 | sponsor | accepted | komy | Accept (Recommended): a leaked key or wrong size could spend past USD 100 a month before anyone notices | user-turn:2027-01-01/Cost risk: Accept (Recommended) | sha256:c95512913eb94c7c495dbf06540009048d5f3974872d354e2cedff1f6c4659e4 |
 
 ## Coverage
-Coverage: delivery v006 sha256:67ae06555f4e375d7e05ae37567f992d7456058bc832531decf158d1c6838abb: stage=delivery nodes=224 outcomes=1 requirements=112 verified=112 sliced=112 tasks=0
+Coverage: delivery v009 sha256:dec4db279071a0e6221d3bdb0100579cdb44e455292c04403a6a48cc2b5a6584: stage=delivery nodes=226 outcomes=1 requirements=114 verified=114 sliced=114 tasks=0
 
 ## Invalidations
 | When | From-gate | Impact | Invalidated | Reason | Human | Receipt |
@@ -569,3 +573,4 @@ Coverage: delivery v006 sha256:67ae06555f4e375d7e05ae37567f992d7456058bc832531de
 | 2027-01-01T18:14:17Z | handoff-approval | readiness-rework | delivery-slicer | handoff approval refused because readiness-011 names two residual risks with no RISK id. komy sends the packet back so they become numbered risks that komy can accept — komy: "Yes, fix it (Recommended)" [user-turn:2027-01-01/Yes, fix it (Recommended)] |
 | 2027-01-01T18:15:59Z | readiness-rework | slicing | delivery-slicer | gate 5 reopened by komy: Record komy's accepted residual risks RISK-125 (Q-199 key exposure) and RISK-126 (Q-203 cost exposure) in the delivery map so pex can record their acceptance. Content unchanged.; invalidated: delivery/v006 handoff/v009 |
 | 2027-01-01T18:21:41Z | slicing | delivery-approval | human:komy (product-owner) | delivery v009 frozen, v006 plus RISK-125 and RISK-126 defined in the map and linked from SLICE-015 |
+| 2027-01-01T18:31:07Z | delivery-approval | slicing | delivery-slicer | delivery v009 approved by komy (delivery-rep) against sha256:dec4db279071a0e6221d3bdb0100579cdb44e455292c04403a6a48cc2b5a6584; draft the Now-slice handoff packet |

@@ -10,12 +10,12 @@
 Initiative: I-003
 Title: Rental home app with checked video tours (Kenya first, Qatar later)
 Created: 2026-12-18T08:27:53Z
-Status: ready
-Current-owner: lead
+Status: slicing
+Current-owner: delivery-slicer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: handoff v009 approved by komy (product-owner) against sha256:7e79e2d9c69ca75eb425c8e780266ba132c9e8f4d5d2c4256cefed2762f71b3e → next: lead
+Latest-handoff: gate 5 reopened by komy: SLICE-014 done (TASK-010 to TASK-013, kenya-rentals main cdf6afd). Re-slice so SLICE-015 (the same flows on a hosted test copy, checked on one real Android phone) becomes the Now slice, carrying A-003 (real-phone parts of VER-005, VER-012, VER-024, VER-108) and the device checks carried from T-030 to T-036.; invalidated: delivery/v005 handoff/v009 → next: delivery-slicer
 
 ## Profile
 Profile: sensitive
@@ -100,8 +100,8 @@ Current-handoff: v009
 | delivery/v004 | delivery | v004 | sha256:b952e8655dbd82e822c53a23566174699196bff28f5d238b3917bf4c79f8ea67 | invalidated |
 | handoff/v007 | handoff | v007 | sha256:8af0fc40424e3e9909b06ffb291a7f4582ccd5de4c643d42327ff64f79dce625 | withdrawn |
 | handoff/v008 | handoff | v008 | sha256:588568886cd9365b765332246c8808bdebab5f74ef1d63d9616ccbd7e22731fd | invalidated |
-| delivery/v005 | delivery | v005 | sha256:c11fcdeb8ffafc36b6de39831e23c1b860b501886f4a6956242cf204addc35e5 | approved |
-| handoff/v009 | handoff | v009 | sha256:7e79e2d9c69ca75eb425c8e780266ba132c9e8f4d5d2c4256cefed2762f71b3e | approved |
+| delivery/v005 | delivery | v005 | sha256:c11fcdeb8ffafc36b6de39831e23c1b860b501886f4a6956242cf204addc35e5 | invalidated |
+| handoff/v009 | handoff | v009 | sha256:7e79e2d9c69ca75eb425c8e780266ba132c9e8f4d5d2c4256cefed2762f71b3e | invalidated |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -416,6 +416,7 @@ Coverage: handoff v009 sha256:7e79e2d9c69ca75eb425c8e780266ba132c9e8f4d5d2c4256c
 | 2026-12-29T17:34:21Z | 5 | SLICE-001,SLICE-002,TASK-006 | delivery/v002 handoff/v006 | komy cannot run the Kenya field test now. Re-slice so SLICE-002 (lister lists a home on the test copy) joins the Now slices and is planned, while SLICE-001 keeps TASK-006 (field run) unchanged and waiting. TASK-005 is done (T-029, kenya-rentals main 0365907). | komy | user-turn:2026-12-29/Plan the next part |
 | 2026-12-29T17:43:03Z | 5 | SLICE-002 | delivery/v003 handoff/v006 | komy split SLICE-002 into SLICE-002a (sign-up and approval, local copy, Now), SLICE-002b (listing, local copy, Next 1) and SLICE-002c (hosted test copy and one real phone, Next 2), Q-165 | komy | user-turn:2026-12-29/Split into three (Recommended) |
 | 2026-12-31T08:17:30Z | 5 | SLICE-013,SLICE-014 | delivery/v004 handoff/v008 | SLICE-013 done (TASK-007 to TASK-009, kenya-rentals main 691d7e8). Re-slice so SLICE-014 (lister builds and publishes a listing, local copy) becomes the Now slice, carrying A-001 and A-002 (per-listing landlord ID check, FR-024 (5), NFR-008, VER-040, RISK-106 applicable, landlord no-subscription check). | komy | user-turn:2026-12-31/Plan part 2 |
+| 2027-01-01T08:27:28Z | 5 | SLICE-014,SLICE-015 | delivery/v005 handoff/v009 | SLICE-014 done (TASK-010 to TASK-013, kenya-rentals main cdf6afd). Re-slice so SLICE-015 (the same flows on a hosted test copy, checked on one real Android phone) becomes the Now slice, carrying A-003 (real-phone parts of VER-005, VER-012, VER-024, VER-108) and the device checks carried from T-030 to T-036. | komy | user-turn:2027-01-01/Start (plan part 3) |
 
 ## Execution handoff receipts
 | When | Key | Hash | Event | Detail |
@@ -538,3 +539,4 @@ Coverage: handoff v009 sha256:7e79e2d9c69ca75eb425c8e780266ba132c9e8f4d5d2c4256c
 | 2026-12-31T08:41:22Z | slicing | readiness-review | independent-challenger | handoff v009 frozen, SLICE-014 listing on the local copy, TASK-010 to TASK-013 |
 | 2026-12-31T08:45:12Z | readiness-review | handoff-approval | human:komy (product-owner) | reviews/readiness-009.md READY on handoff v009 (sha256:7e79e2d9c69ca75eb425c8e780266ba132c9e8f4d5d2c4256cefed2762f71b3e), low findings F-037 to F-042 |
 | 2026-12-31T08:45:40Z | handoff-approval | ready | lead | handoff v009 approved by komy (product-owner) against sha256:7e79e2d9c69ca75eb425c8e780266ba132c9e8f4d5d2c4256cefed2762f71b3e |
+| 2027-01-01T08:27:28Z | ready | slicing | delivery-slicer | gate 5 reopened by komy: SLICE-014 done (TASK-010 to TASK-013, kenya-rentals main cdf6afd). Re-slice so SLICE-015 (the same flows on a hosted test copy, checked on one real Android phone) becomes the Now slice, carrying A-003 (real-phone parts of VER-005, VER-012, VER-024, VER-108) and the device checks carried from T-030 to T-036.; invalidated: delivery/v005 handoff/v009 |

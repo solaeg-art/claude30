@@ -10,12 +10,12 @@
 Initiative: I-003
 Title: Rental home app with checked video tours (Kenya first, Qatar later)
 Created: 2026-12-18T08:27:53Z
-Status: handoff-approval
-Current-owner: human:komy (product-owner)
+Status: readiness-rework
+Current-owner: delivery-slicer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: reviews/readiness-011.md READY WITH ACCEPTED RISKS on handoff v012 (sha256:ecb6f42c5bc96795f48c02fa4f8bcc8e8bad0c9e9507431a710f2d1795c85c8f), low findings F-046 to F-048 → next: human:komy (product-owner)
+Latest-handoff: handoff approval refused because readiness-011 names two residual risks with no RISK id. komy sends the packet back so they become numbered risks that komy can accept — komy: "Yes, fix it (Recommended)" [user-turn:2027-01-01/Yes, fix it (Recommended)] → next: delivery-slicer
 
 ## Profile
 Profile: sensitive
@@ -561,3 +561,4 @@ Coverage: delivery v006 sha256:67ae06555f4e375d7e05ae37567f992d7456058bc832531de
 | 2027-01-01T18:07:43Z | readiness-review | readiness-rework | delivery-slicer | reviews/readiness-010.md NOT READY (F-043, F-044 medium, F-045 low) |
 | 2027-01-01T18:09:38Z | readiness-rework | readiness-review | independent-challenger | handoff v012 frozen, rework for readiness-010 F-043 to F-045 |
 | 2027-01-01T18:12:39Z | readiness-review | handoff-approval | human:komy (product-owner) | reviews/readiness-011.md READY WITH ACCEPTED RISKS on handoff v012 (sha256:ecb6f42c5bc96795f48c02fa4f8bcc8e8bad0c9e9507431a710f2d1795c85c8f), low findings F-046 to F-048 |
+| 2027-01-01T18:14:17Z | handoff-approval | readiness-rework | delivery-slicer | handoff approval refused because readiness-011 names two residual risks with no RISK id. komy sends the packet back so they become numbered risks that komy can accept — komy: "Yes, fix it (Recommended)" [user-turn:2027-01-01/Yes, fix it (Recommended)] |

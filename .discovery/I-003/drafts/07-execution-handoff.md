@@ -7,9 +7,11 @@
 > part 3 of the three parts SLICE-002 was split into (Q-165).
 >
 > Status: NOT READY TO FREEZE. Q-196 (komy's Google Cloud account) is still
-> open, and two new questions about that account, PQ-199 and PQ-200, must be
-> answered before the packet can be frozen. See "Blocking questions". Nothing
-> in this packet may start before they are answered.
+> open and is the only blocking question. komy has answered Q-199 (accept the
+> key risk, delete the key within 30 days), Q-200 (she does the three
+> permission steps) and Q-201 (keep the test copy running). Q-202 is answered
+> at handoff approval. Nothing in this packet may start before Q-196 is
+> answered.
 >
 > People, homes, IDs and payments stay made up. The only real things are the
 > phone, the plain wall or floor it films and the place it records while
@@ -66,105 +68,77 @@ it was. The top-level entries at Base-sha are `.gitignore`, `README.md`,
 listed only so the prohibited paths can be checked. File scope stays with the
 execution planner.
 
-Note for the lead: MANIFEST.md "Repository" still reads Base-sha 691d7e8.
-This packet's Base-sha is cdf6afd, the commit delivery v006 names as
-SLICE-014's result. Only `pex.sh` changes the manifest.
+MANIFEST.md "Repository" reads Base-sha cdf6afd, equal to this packet's
+Base-sha.
 
 ## Blocking questions
-The packet cannot be frozen while these are open. Answer owner: komy. PQ ids
-are local proposals; the lead assigns register ids.
+The packet cannot be frozen while this is open. Answer owner: komy.
 
 - Q-196 (open, sponsor and data-owner): komy's Google Cloud account. komy is
   setting it up from written steps: the project `kenya-rentals-test` with
   billing and a USD 100 budget alert; a service account `building-team` with
   the Editor role on that project only; its JSON key saved as the cloud
   environment variable `GCP_SERVICE_ACCOUNT_KEY`, used by a new building
-  session; access ended by deleting the key when the slice ends. The packet
-  is written against exactly that set-up. The answer is needed as: done,
-  with the project and the service account named, and the key saved.
-- PQ-199 (risk-owner; architect and product-owner if a baseline text must
-  change): the access in Q-196 differs from the approved texts, as below.
-  Which way?
-- PQ-200 (sponsor and data-owner): the Editor role cannot change who has
-  access to what, so some vault set-up steps must be done by komy. Agree?
+  session; access ended by deleting the key as Q-199 says. The packet is
+  written against exactly that set-up. The answer is needed as: done, with
+  the project and the service account named, the key saved, and the date the
+  key was made (it starts Q-199's 30 days).
 
-### PQ-199 - The building team's access does not expire by itself
-What the approved texts say:
-- Delivery v006, SLICE-015 Includes: "with the building team's access
-  time-limited and logged". Q-196 says the same ("time-limited, logged
-  access").
-- Design v011, "Trust boundaries", Cloud console row: console access is by
-  "Google accounts with second factor". The building team works in the test
-  copy. Live access "is granted by komy for a stated time, expires by
-  itself, and is logged". The expiry wording is written for the live copy,
-  but delivery v006 applies "time-limited" to this test copy.
+### Answered: Q-199 - The building team's access does not expire by itself
+komy's answer (risk-owner), "Accept, delete within 30 days (Recommended)",
+receipt user-turn:2027-01-01/Accept, delete within 30 days (Recommended):
+option (a). She accepts the risk. The key is deleted when the slice ends, or
+30 days after it is made, whichever comes first.
 
-What Q-196 sets up instead:
-- A service-account key does not expire by itself. A personal account has no
-  organisation, and the setting that makes keys expire needs one. Access ends
-  only when komy deletes the key.
-- A key has no second factor. Anyone who gets the key's text can act as the
-  building team on the project until the key is deleted. That includes
-  starting paid services. The USD 100 budget alert warns komy but does not
-  stop spending.
-- Editor is broad. It can run code as the server's own identity, so the vault
-  deny rule does not stop the building team's identity reaching the vault by
-  that route. On this test copy the vault holds made-up IDs and the real
-  filming places of plain-wall videos only.
-- "Logged" still holds: Google records every change the key makes in the
-  project's admin activity log, which is always on.
+What she accepted, against the approved texts:
+- Delivery v006, SLICE-015 Includes, says "with the building team's access
+  time-limited and logged". Design v011, "Trust boundaries", Cloud console
+  row, says console access is by "Google accounts with second factor"; its
+  "expires by itself" wording is for live access.
+- The key does not expire by itself. A personal account has no organisation,
+  and the setting that makes keys expire needs one. The 30-day latest date is
+  kept by komy deleting the key (TASK-018 AC5).
+- The key has no second factor. Anyone who gets its text can act as the
+  building team on the project, including starting paid services, until it is
+  deleted. The budget alert warns and does not stop spending.
+- Editor can run code as the server's own identity, so the vault deny rule
+  does not separate the building team's identity from the test copy's vault
+  by that route. The vault holds made-up IDs and the real filming places of
+  plain-wall videos only.
+- "Logged" holds: the project's admin activity log records every change the
+  key makes.
 
-Options:
-- (a) Accept the difference as a residual risk (risk-owner). komy deletes the
-  key when the slice ends, or on a latest end date she names, whichever comes
-  first (recommended: 30 days after the key is made). The packet keeps the
-  constraints on the key's text (Build-test-constraints (2)). The lead decides
-  whether this is recorded as a risk acceptance with the handoff approval, or
-  needs a new delivery version for the word "time-limited".
-- (b) Make the access expire by itself. Instead of Editor, komy gives the
-  service account a set of narrower roles, each with an end time. Google does
-  not allow an end time on the Editor role. This means more set-up steps for
-  komy, and the building team may find a role missing part-way through.
-- (c) Reopen the design and delivery wording (architect, product-owner), for
-  example to say the test copy's access ends by deletion. Only needed if
-  komy prefers the approved texts to match exactly.
+How it is recorded: with the handoff approval, as a residual-risk acceptance
+listed in "Approvals and residual-risk acceptance". No new delivery version.
+The charter forbids reopening an approved requirement, decision or design
+silently. This difference is stated openly and accepted by its owner, and
+the slice still gives access that is limited in time (by deletion) and
+logged, so it is not a silent reopen. Note for the designer, not acted on
+here: the Cloud console row could say in a later design version how
+test-copy access is ended, as delivery v006 did for design-008 F-041.
 
-Recommendation: (a), with a latest end date. The test copy holds made-up data
-only, admin activity is logged, and the end date limits how long a leaked key
-would work. It also keeps komy's set-up steps as they are.
-
-### PQ-200 - Who makes the vault's permission settings
-VER-112 needs the following on the test copy: only the server's identity may
-read the vault bucket and decrypt with the vault key; a deny rule refuses both
-to every other identity; and data-access audit logs are on for the vault and
-its key. Google describes the Editor role as unable to manage roles and
-permissions. So the building team's identity cannot grant the server's
-identity its vault access, cannot switch on data-access audit logs, and
-cannot set the deny rule. It also cannot see the billing budget.
-
-Options:
-- (a) komy does these owner-only steps herself, from written steps the
-  building team writes (TASK-014), and the building team then checks the
-  result. The steps are: grant the server's identity its two vault
-  permissions; switch on data-access audit logs for Cloud Storage and Cloud
-  KMS; add the deny rule; and, if Google requires it, give her own account
-  the role that may set deny rules.
-- (b) komy gives the building-team identity an extra role that may change
-  permissions. Fewer steps for komy, but then the building team could also
-  grant itself vault access, which is what the deny rule is for (RISK-121).
-
-Recommendation: (a). It keeps permission changes with komy, and each change
-she makes also tests the alert in TASK-014 AC4.
+### Answered: Q-200 - Who makes the vault's permission settings
+komy's answer (sponsor and data-owner), "Yes, I'll do them (Recommended)",
+receipt user-turn:2027-01-01/Yes, I'll do them (Recommended): option (a).
+Google describes the Editor role as unable to manage roles and permissions,
+so komy does these steps herself from written steps the building team writes
+(TASK-014): grant the server's identity read on the vault bucket and decrypt
+on the vault key; switch on data-access audit logs for Cloud Storage and
+Cloud KMS; add the deny rule, and, if Google requires it, first give her own
+account the role that may set deny rules. The building team checks the
+result afterwards (TASK-014 AC3 to AC5). Each permission change she makes
+also tests the alert (TASK-014 AC4). The building team's identity gets no
+wider role (stop S10).
 
 Whether a deny rule can be set at all on a project with no organisation is
 not confirmed. RQ-009 (e) was to check it before the live copy. If it cannot
 be set, stop S9 applies.
 
 ## Accepted non-blocking uncertainties
-Readings and open points komy is asked to confirm at handoff approval
-(PQ-201 and PQ-202, below). None adds a business rule. If komy declines
-reading R-F or R-G, the packet is redone as a new handoff version. Neither the
-execution planner nor the builder settles them.
+Readings komy is asked to confirm at handoff approval (Q-202, below). None
+adds a business rule. If komy declines reading R-F or R-G, the packet is
+redone as a new handoff version. Neither the execution planner nor the
+builder settles them.
 
 - Reading R-F, the test-copy parts of VER-111 and VER-112. Both are written
   for the live copy "before any data". On this test copy the packet checks:
@@ -184,10 +158,20 @@ execution planner nor the builder settles them.
   and the phone's model and Android version are allowed, because the checks
   need them. The receiving building session checks each record and removes
   anything not allowed before use (Q-137).
-- PQ-201 (sponsor): what happens to the test copy after the slice. Later
-  slices also use a test copy. After the key is deleted the building team
-  cannot stop anything, so TASK-018 acts on komy's answer before the key is
-  deleted. It is needed before TASK-018, not before freezing.
+- Q-201 (answered, sponsor, "Keep it running", receipt
+  user-turn:2027-01-01/Keep it running): the test copy stays up after the
+  slice, with its made-up data, for later slices. Its cost stays within USD
+  100 a month (Q-121). Expected running cost, a low-confidence estimate from
+  the design's price evidence (SRC-030, Tier 2 rates about USD 0.0000216 per
+  vCPU-second after the free 200,000): about USD 40 to 60 a month at the
+  smallest sizes. The largest parts are the always-on timer worker (about USD
+  20 to 50, depending on its CPU share) and the smallest Cloud SQL instance
+  with its storage and backups (about USD 15 to 25). The request service
+  scaling to zero, the buckets, keys, secrets and logs add a few dollars.
+  TASK-014 AC6 replaces this estimate with a forecast from the chosen sizes,
+  and TASK-018 AC4 records the month's forecast for the state left running.
+  Once the key is deleted only komy can act on the test copy, so her written
+  steps include how to pause it herself if a budget alert arrives.
 - Bought parts stay on stand-ins on the test copy (Build-test-constraints
   (3)). The real text-message, video and push providers are first used in a
   later slice. So RISK-113 (provider data locations) is not yet reduced here.
@@ -208,6 +192,16 @@ execution planner nor the builder settles them.
 ### Owner answers that hold for this slice
 - Q-196 (open): the cloud account set-up, as listed under "Blocking
   questions". It replaces Q-166's earlier "Before part 3".
+- Q-199 ("Accept, delete within 30 days (Recommended)", receipt
+  user-turn:2027-01-01/Accept, delete within 30 days (Recommended)): komy
+  accepts, as risk-owner, a key that does not expire by itself. It is deleted
+  when the slice ends or 30 days after it is made, whichever comes first.
+- Q-200 ("Yes, I'll do them (Recommended)", receipt
+  user-turn:2027-01-01/Yes, I'll do them (Recommended)): komy grants the
+  server's vault access, switches on data-access audit logs and sets the deny
+  rule from written steps. The building team checks them afterwards.
+- Q-201 ("Keep it running", receipt user-turn:2027-01-01/Keep it running):
+  the test copy stays up after the slice, within USD 100 a month (Q-121).
 - Q-197 ("Another phone: an Honor X9c (model only, no number)", receipt
   user-turn:2027-01-01/honor x9c): the one real phone is an Honor X9c. It
   needs a camera and must allow installing an app from a file. The test build
@@ -263,15 +257,21 @@ Residual risks linked to this slice (MANIFEST.md "Risks"):
 - RISK-108 (risk-owner): "Accept both (Recommended)", 2026-12-28.
 - RISK-123 (risk-owner): "Accept both (Recommended)", 2026-12-28.
 
-Residual exposures this slice adds, for their owners to decide (not accepted
-here):
-- The building team's key does not expire by itself and has no second factor
-  (PQ-199, risk-owner).
+Residual exposure accepted by its owner for this slice, to be recorded with
+the handoff approval (not as a new delivery version):
+- Q-199 (risk-owner), komy, "Accept, delete within 30 days (Recommended)",
+  receipt user-turn:2027-01-01/Accept, delete within 30 days (Recommended):
+  the building team's key does not expire by itself and has no second factor,
+  and its Editor role can run code as the server's identity, so the vault
+  deny rule does not fully separate the building team from the test copy's
+  vault (made-up IDs only). The key is deleted when the slice ends or 30 days
+  after it is made, whichever comes first. The lead records this acceptance
+  when the handoff is approved.
+
+Residual exposure named, not accepted here (owner: sponsor):
 - The budget alert warns but does not stop spending. A leaked key or a wrong
-  size could cost more than USD 100 before anyone acts (RISK-117, sponsor).
-- Editor can run code as the server's identity, so the vault deny rule does
-  not fully separate the building team from the test copy's vault
-  (RISK-121, risk-owner). Made-up IDs only.
+  size could cost more than USD 100 before anyone acts. After the slice the
+  test copy keeps running (Q-201) and only komy can act on it (RISK-117).
 
 Execution never accepts a risk.
 
@@ -306,13 +306,14 @@ problem.
 - S8: cost. The month's forecast for the test copy goes over USD 80 (80% of
   the Q-121 limit, the design's alert level), or komy receives a budget alert.
   The building team scales the test copy down to its smallest state and
-  reports. komy decides what happens next.
+  reports. komy decides what happens next. After the key is deleted, komy
+  pauses the test copy herself from her written steps and tells the lead.
 - S9: a needed Google Cloud feature is missing in africa-south1 or on a
   project with no organisation: Cloud SQL for PostgreSQL, in-region backups,
   a regional key, the deny rule, data-access audit logs or a locked log
   bucket. This is a design matter (ADR-005, ADR-008, RISK-118).
 - S10: the Editor role is refused an action that TASK-014 or TASK-015 needs
-  and that is not one of komy's PQ-200 steps. The building team writes the
+  and that is not one of komy's Q-200 steps. The building team writes the
   step for komy or reports. It does not ask for a wider role.
 - S11: a phone check records something Q-198 forbids (a person, document,
   window or street in view), or the phone is lost while it holds the test
@@ -320,13 +321,14 @@ problem.
   at once.
 
 ### Task order
-TASK-014 comes first, once Q-196, PQ-199 and PQ-200 are answered. It sets up
+TASK-014 comes first, once Q-196 is answered. It sets up
 the test copy and its vault permissions. TASK-015 needs the test copy: it puts
 the SLICE-013 and SLICE-014 flows on it, makes the phone build and writes
 komy's steps. TASK-016 and TASK-017 are komy's hand checks on the phone, in
 that order, on the same test copy. TASK-018 comes last. It needs every
-record from TASK-016 and TASK-017 and komy's answer to PQ-201, and the key is
-deleted only at its end.
+record from TASK-016 and TASK-017. The test copy keeps running (Q-201), and
+the key is deleted at its end, and in any case by 30 days after the key was
+made (Q-199), even if earlier tasks are not finished.
 
 What komy sees at the end: on her own phone, a made-up landlord signs up,
 picks a made-up ID from the phone's files, is approved by her in the staff
@@ -341,7 +343,7 @@ Owning-gate: 6
 Links: SLICE-015, BR-014, NFR-003, CON-002, RISK-113, RISK-117, RISK-118, RISK-121, RISK-123, ADR-001, ADR-005, ADR-008
 Verification: VER-111, VER-112
 Problem: The flows of SLICE-013 and SLICE-014 run only on the local copy. There, the vault key, the staff second-factor sealing key and the marker secret sit beside the data they protect (T-031 review info 8, T-032 review info 8). The design needs them in the cloud key and secret services, and needs a vault that only the server's identity can read, with a deny rule, audit logs and alerts (ADR-005, VER-112). The region must have the managed services the design assumes (RISK-118). The test copy must stay within USD 100 a month (Q-121).
-Actor: the building team, using the building-team service account; komy, doing her owner-only steps from written steps (PQ-200)
+Actor: the building team, using the building-team service account; komy, doing her owner-only steps from written steps (Q-200)
 Outcome: A test copy exists in project `kenya-rentals-test`, with every part in africa-south1: the request service and the timer worker on Cloud Run, Cloud SQL for PostgreSQL with point-in-time recovery and backups kept in the region, a file store bucket, and a vault bucket encrypted with its own key. Every secret of the server is held in the secret service, encrypted by the key service. Only the server's identity may read the vault and decrypt its key. A deny rule refuses that to every other identity, and a refused attempt shows in the data-access audit log and raises an alert to komy. The month's forecast is at most USD 80.
 Business-value: gives the slice, and later slices, a hosted copy shaped like the live one (ADR-008), and checks early the vault controls that keep IDs from anyone but the approver and backup (NFR-003, RISK-121), with made-up data only
 Risk-class: sensitive
@@ -349,7 +351,7 @@ Risk-class-rationale: it sets who can reach the vault and the keys, and it spend
 Smallest-viable-slice: the region's services at their smallest useful size, the two buckets and their keys, the secrets, the server's identity and the vault permissions with audit and alert, the cost forecast, and komy's written owner steps
 Why-not-smaller: without the vault permissions and audit, VER-112's test-copy part has nothing to check; without the secrets in the cloud services, the local copy's weakness (keys beside the data) carries into the hosted copy; without the forecast, Q-121 cannot be kept
 Blast-radius: komy's project `kenya-rentals-test` only, its bill, and the made-up data in it; no other project, no live copy; nothing in the repository's trial paths
-In-scope: the services listed in the Outcome, as 04-system-design "Deployment" describes, in africa-south1; backups pinned to africa-south1; the server's own workload identity, separate from the building-team identity; the vault bucket with its own key, separate from the file store's; the key's protection against deletion as the key service offers it; the marker secret, the vault key use, the staff second-factor sealing key, session keys and upload-ticket signing held in the secret service or key service, never in the repository, the container image or an environment file; the database and the buckets accepting connections only from the server's identity; data-access audit logs for the vault bucket and the vault key (switched on by komy, PQ-200), kept in a log bucket in africa-south1 with a retention lock; an alert to komy on any access to the vault or its key by an identity other than the server's, and on any permission change to either; written owner steps for komy in plain English, one action per line with what she should see; a cost forecast for the month from the sizes chosen and Google's published prices for africa-south1, recorded with its date
+In-scope: the services listed in the Outcome, as 04-system-design "Deployment" describes, in africa-south1; backups pinned to africa-south1; the server's own workload identity, separate from the building-team identity; the vault bucket with its own key, separate from the file store's; the key's protection against deletion as the key service offers it; the marker secret, the vault key use, the staff second-factor sealing key, session keys and upload-ticket signing held in the secret service or key service, never in the repository, the container image or an environment file; the database and the buckets accepting connections only from the server's identity; data-access audit logs for the vault bucket and the vault key (switched on by komy, Q-200), kept in a log bucket in africa-south1 with a retention lock; an alert to komy on any access to the vault or its key by an identity other than the server's, and on any permission change to either; written owner steps for komy in plain English, one action per line with what she should see; a cost forecast for the month from the sizes chosen and Google's published prices for africa-south1, recorded with its date
 Out-of-scope: a live copy and its intake switch; the exit procedure and the RQ-009 provider results (reading R-F, SLICE-006); the break-glass account (reading R-F); any real provider account; a custom domain; a second zone for the database; backups and restore drills (VER-106, SLICE-006)
 Fixed-decisions: ADR-008 and DEC-008 (Google Cloud africa-south1; AWS Cape Town only as a design fallback, not started here); ADR-005 (separate vault and key, server identity only, deny rule, audit, alert); ADR-001 (one program as two services from one image); Q-121 (USD 100 a month); Q-196 (the project, the building-team identity and its key, as set up by komy)
 Delegated-choices: machine sizes, instance counts and whether the request service keeps an instance warm on the test copy, provided the forecast is at most USD 80 and exactly one timer worker runs while the test copy is up; the retention period of the locked log bucket, provided it is at least as long as the slice; how the alert reaches komy (for example email), provided her address is kept in the cloud set-up only and never in the repository or evidence; names of the buckets, keys, secrets and the server's identity; how the building team builds and stores the container image inside the project
@@ -368,7 +370,7 @@ Open-questions: none
 | AC1 | Listing the project's resources shows the Cloud Run request service and timer worker, the Cloud SQL for PostgreSQL instance, both buckets, the keys and the secrets, each located in africa-south1. The database has point-in-time recovery on, and its backup location is africa-south1, not a multi-region. The product's migrations ran once, in order | VER-111 | test copy; building session with the building-team identity | the resources of this task | zero resources outside africa-south1; point-in-time recovery on; backup location africa-south1 | inspection of the resource settings, recorded | data-owner |
 | AC2 | The vault bucket is encrypted with its own key, not the file store's. The key is protected against deletion as far as the key service allows. The marker secret, the staff second-factor sealing key, the session keys and the upload-ticket signing key are read by the server from the secret service. A search of the repository, the container image, the service settings and the server logs finds none of them and no key text | VER-111 | test copy; building session | the running test copy; the built image | zero secrets outside the secret and key services; separate vault key | inspection and automated search | data-owner |
 | AC3 | Only the server's identity holds read on the vault bucket and decrypt on the vault key. A deny rule refuses both to every other identity. A read of a made-up vault object and a decrypt attempted with the building-team identity are both refused, and both appear in the data-access audit log with that identity and the time | VER-112 | test copy; building session | one made-up vault object written through the product's own upload flow | exactly one identity with each permission; both attempts refused and logged | automated attempt plus log and permission inspection | data-owner |
-| AC4 | Following her written steps, komy opens the vault bucket in the cloud console with her own daily account and is refused. The refusal appears in the data-access audit log. The alert reaches komy within 15 minutes of the building team's refused read in AC3 and within 15 minutes of her own permission change in her PQ-200 steps. komy's record says what she saw, with times only | VER-112 | test copy; komy's tablet browser by hand, from written steps | komy's owner steps; the AC3 attempt | refusal shown; each alert within 15 minutes | hand check by komy with a plain-text record (reading R-G), plus audit log inspection | data-owner |
+| AC4 | Following her written steps, komy opens the vault bucket in the cloud console with her own daily account and is refused. The refusal appears in the data-access audit log. The alert reaches komy within 15 minutes of the building team's refused read in AC3 and within 15 minutes of her own permission change in her Q-200 steps. komy's record says what she saw, with times only | VER-112 | test copy; komy's tablet browser by hand, from written steps | komy's owner steps; the AC3 attempt | refusal shown; each alert within 15 minutes | hand check by komy with a plain-text record (reading R-G), plus audit log inspection | data-owner |
 | AC5 | The audit logs of the vault and its key go to a log bucket in africa-south1 that has a retention lock. Trying to shorten its retention or delete it before the period ends is refused | VER-112 | test copy; building session | the log bucket | lock present; change refused | inspection and attempted change | data-owner |
 | AC6 | The recorded forecast for a month of the test copy, at the sizes chosen and Google's published africa-south1 prices, is at most USD 80, with its sources and date. Following her steps, komy confirms in billing that the budget for `kenya-rentals-test` is USD 100 and sends alerts to her | VER-111 | test copy; komy's billing page by hand | the chosen sizes; Google's price pages | forecast at most USD 80; budget at USD 100 with alerts on | calculation recorded, plus hand check by komy with a plain-text record | data-owner |
 | AC7 | The building-team identity holds the Editor role on `kenya-rentals-test` and no role on any other project the building session can see. Every set-up action appears in the admin activity log under that identity. A search of the repository, evidence and the session's saved output finds no trace of the key's text. The files of every prohibited trial path are byte-for-byte equal to Base-sha | VER-112 | test copy; building session; git comparison against Base-sha | the task's actions and commits | zero roles elsewhere; zero key text found; zero changed bytes in trial paths | inspection, automated search and git comparison | data-owner |
@@ -487,26 +489,26 @@ Open-questions: none
 Owning-gate: 6
 Links: SLICE-015, BR-014, NFR-003, RISK-013, RISK-117, RISK-121, RISK-123, ADR-005
 Verification: VER-005, VER-112
-Problem: The phone filmed a real room and recorded a real place. Q-198 requires the videos and places deleted when the slice ends. The test build and the generated files must leave the phone (Q-197). The building team's key does not expire by itself, so it must be deleted (Q-196, PQ-199). After that the building team can no longer act on the test copy, so the test copy must first be left as komy wants it (PQ-201).
+Problem: The phone filmed a real room and recorded a real place. Q-198 requires the videos and places deleted when the slice ends. The test build and the generated files must leave the phone (Q-197). The building team's key does not expire by itself, so komy deletes it when the slice ends or 30 days after it is made, whichever comes first (Q-196, Q-199). The test copy keeps running after the slice for later slices (Q-201), within USD 100 a month (Q-121). After the key is deleted only komy can act on it, so it must first be left at sizes whose month fits that limit, and komy must have steps to pause it herself.
 Actor: the building team; komy, following her written steps
-Outcome: Every video and clip filmed on the phone, and every filming place it recorded, is gone from the test copy, with nothing left that can be restored. Nothing else ever held them. The evidence records follow reading R-G. The test build, its data and the generated files are off the phone. The test copy is left as komy answered PQ-201. komy deletes the building team's key, and a call made with it is refused.
-Business-value: keeps komy's promise on the real filming place (Q-198, RISK-013) and closes the building team's access (PQ-199), so the slice leaves no real data and no open credential behind
+Outcome: Every video and clip filmed on the phone, and every filming place it recorded, is gone from the test copy, with nothing left that can be restored. Nothing else ever held them. The evidence records follow reading R-G. The test build, its data and the generated files are off the phone. The test copy is left running at sizes whose month's forecast is within USD 100, and komy has written steps to pause it herself. komy deletes the building team's key, and a call made with it is refused.
+Business-value: keeps komy's promise on the real filming place (Q-198, RISK-013) and closes the building team's access (Q-199), so the slice leaves no real data and no open credential behind
 Risk-class: sensitive
 Risk-class-rationale: it deletes the only real data of the slice and ends a credential; a missed copy or a key left in place would breach Q-198 or leave access open
 Smallest-viable-slice: the deletion from the test copy with its check, the clean-up on the phone, the test copy's end state, and the key's deletion with its check
 Why-not-smaller: each part is a direct owner instruction (Q-196, Q-197, Q-198)
 Blast-radius: the test copy's file store, vault and video stand-in copies; the phone; the building-team key; made-up listings made on the phone
-In-scope: permanent deletion of every recording made on the phone, its file store object, the video stand-in's copy and its filming place in the vault, including any soft-deleted copy or older version, or waiting until such copies can no longer be restored before the slice is called closed; the listings made on the phone taken down; a search of the database, logs and evidence showing no filming place; the check of komy's records under reading R-G before they are kept; komy uninstalling the test build and deleting the build files and generated documents she downloaded; the test copy left as PQ-201 says, with its month's cost forecast in that state recorded; komy's deletion of the building-team key and removal of the cloud environment variable, from written steps; a call made with the deleted key being refused
-Out-of-scope: deleting the made-up data of the test copy (it stays for later slices unless PQ-201 says otherwise); deleting the project; any live-copy deletion schedule (SLICE-006)
-Fixed-decisions: Q-198 (delete the videos and filming places when the slice ends); Q-197 (the test build is removed afterwards); Q-196 (access ended by deleting the key); PQ-199 and PQ-201 as answered
+In-scope: permanent deletion of every recording made on the phone, its file store object, the video stand-in's copy and its filming place in the vault, including any soft-deleted copy or older version, or waiting until such copies can no longer be restored before the slice is called closed; the listings made on the phone taken down; a search of the database, logs and evidence showing no filming place; the check of komy's records under reading R-G before they are kept; komy uninstalling the test build and deleting the build files and generated documents she downloaded; the test copy left running (Q-201) at its smallest useful sizes, with the month's forecast recorded and stated to komy in plain words; komy's written steps for pausing it herself if a budget alert arrives; komy's deletion of the building-team key and removal of the cloud environment variable, from written steps; a call made with the deleted key being refused
+Out-of-scope: deleting the made-up data of the test copy (it stays for later slices, Q-201); deleting the project; any live-copy deletion schedule (SLICE-006)
+Fixed-decisions: Q-198 (delete the videos and filming places when the slice ends); Q-197 (the test build is removed afterwards); Q-196 (access ended by deleting the key); Q-199 (key deleted at slice end or 30 days after it is made, whichever first) and Q-201 (test copy keeps running within USD 100 a month)
 Delegated-choices: how the deletion is done and checked, provided the check searches every store this slice used; the order of the deletion steps, provided the key is deleted last
-Constraints: S7 (no key text anywhere, including in the deletion steps); reading R-G; RISK-013; the made-up data of other tasks is not deleted unless PQ-201 says so
+Constraints: S7 (no key text anywhere, including in the deletion steps); reading R-G; RISK-013; the made-up data of other tasks is not deleted (Q-201)
 Permissions-and-dependencies: none (komy uses her own cloud account for the key; no new permission)
 Migration: none
 Rollout: not applicable; this task removes things
 Rollback: none for the deletions, which are final by intent
 Observability: each deletion is logged on the test copy with the media id and time, never the place; the key's deletion shows in the admin activity log
-Documentation: the tester's closing note in plain English for komy, in the private repository: what was deleted, what remains on the test copy, its cost in that state, and that the key is gone
+Documentation: the tester's closing note in plain English for komy, in the private repository: what was deleted, what remains on the test copy, its expected cost a month while it keeps running, how to pause it, and that the key is gone
 Open-questions: none
 
 ### Acceptance criteria
@@ -515,15 +517,16 @@ Open-questions: none
 | AC1 | Every recording made on the phone is gone from the file store and the video stand-in, and every filming place it recorded is gone from the vault, with no soft-deleted copy or older version that can still be restored. The listings made on the phone are no longer published. A search of the database, the server logs and the backups' contents finds no filming place | VER-005 | test copy; building session | the media ids recorded in TASK-016 and TASK-017 | zero recordings or places left, restorable or not | automated search and inspection of every store the slice used | data-owner |
 | AC2 | Every plain-text record from TASK-014, TASK-016 and TASK-017 is checked by the receiving session before it is kept in the private repository. The kept records hold nothing reading R-G forbids, and no screenshot | VER-005 | private kenya-rentals repository | komy's records | zero forbidden items kept | inspection by the receiving session | data-owner |
 | AC3 | Following her steps, komy uninstalls the test build, deletes the build files and the generated ID and proof files she downloaded, and turns off installing from a file for the app she used. The phone's Files and Gallery apps then show none of them | VER-005 | Honor X9c, by hand | the files listed in the steps | zero test files or builds left | hand check by komy with a plain-text record | data-owner |
-| AC4 | The test copy is in the state komy chose in PQ-201, and the recorded forecast for a month in that state is within USD 100 | VER-112 | test copy; building session | komy's PQ-201 answer | state as answered; forecast within USD 100 | inspection and recorded calculation | data-owner |
-| AC5 | Last, komy deletes the building-team key and removes `GCP_SERVICE_ACCOUNT_KEY` from the cloud environment, following her steps. Her console shows no key left for that service account. A call made with the deleted key is refused. This happens when the slice ends, or on the latest end date from PQ-199 if that comes first | VER-112 | komy's cloud console by hand; a building session still holding the old sign-in | the deleted key | zero keys listed; call refused | hand check by komy with a plain-text record, plus one refused call | data-owner |
+| AC4 | The test copy is still running with its made-up data (Q-201). The recorded forecast for a month in that state, from its sizes and Google's published africa-south1 prices, is at most USD 80 and is stated to komy in the closing note. komy's written steps say how to pause it herself | VER-112 | test copy; building session | komy's Q-201 answer; the sizes left running | still running; forecast at most USD 80; pause steps present | inspection and recorded calculation | data-owner |
+| AC5 | Last, komy deletes the building-team key and removes `GCP_SERVICE_ACCOUNT_KEY` from the cloud environment, following her steps. Her console shows no key left for that service account. A call made with the deleted key is refused. This happens when the slice ends, or 30 days after the key was made if that comes first (Q-199) | VER-112 | komy's cloud console by hand; a building session still holding the old sign-in | the deleted key | zero keys listed; call refused | hand check by komy with a plain-text record, plus one refused call | data-owner |
 
-## Proposed questions (for the lead to record)
-| Id | Question | Recommendation | Class | Needed by |
+## Questions register (ids assigned by the lead)
+| Id | Question | State | Class | Needed by |
 | --- | --- | --- | --- | --- |
-| PQ-199 (risk-owner; architect and product-owner if wording changes) | The building team's key does not expire by itself and has no second factor, while delivery v006 says "time-limited" and the design's console row says "Google accounts with second factor". (a) accept as residual risk, with the key deleted at slice end or on a latest end date, whichever first; (b) narrower roles with an end time instead of Editor; (c) reopen the wording. Details under "Blocking questions" | (a), with a latest end date 30 days after the key is made | blocking | before the packet is frozen |
-| PQ-200 (sponsor, data-owner) | Editor cannot change permissions. Will komy do the owner-only vault steps (grant the server's identity, switch on data-access audit logs, set the deny rule) from written steps, with the building team checking after? | Yes, komy does them (option (a)) | blocking | before the packet is frozen |
-| PQ-201 (sponsor) | When SLICE-015 ends, should the test copy (a) be paused, keeping its made-up data but stopping the paid parts, so it costs close to nothing until the next slice, or (b) keep running for later slices? | (a), paused. The next slice gets new access anyway | non-blocking | before TASK-018 |
-| PQ-202 (product-owner, data-owner) | Readings R-F (which parts of VER-111 and VER-112 are checked on this test copy, and which wait for the live copy) and R-G (the evidence record may hold times, durations, counts, app versions and the phone's model and Android version, but no names, places, phone or ID numbers, or screenshots). Agree? Declining either means a new handoff version | Agree to both | non-blocking | at handoff approval |
+| Q-196 (sponsor, data-owner) | komy's Google Cloud account for the test copy, set up as listed under "Blocking questions" | open | blocking | before the packet is frozen |
+| Q-199 (risk-owner) | The building team's key does not expire by itself and has no second factor | answered: accept, key deleted at slice end or 30 days after it is made, whichever first; recorded with the handoff approval | was blocking | done |
+| Q-200 (sponsor, data-owner) | Who makes the vault's permission settings | answered: komy does the three steps from written steps, the building team checks after | was blocking | done |
+| Q-201 (sponsor) | What happens to the test copy after the slice | answered: keep it running, within USD 100 a month (expected about USD 40 to 60, confirmed by TASK-014 AC6 and TASK-018 AC4) | non-blocking | done |
+| Q-202 (product-owner, data-owner) | Readings R-F (which parts of VER-111 and VER-112 are checked on this test copy) and R-G (what komy's record may hold). Declining either means a new handoff version | open | non-blocking | at handoff approval |
 
-Q-196 stays open and blocking, as listed under "Blocking questions".
+Q-196 stays open and the only blocking question, as listed under "Blocking questions".

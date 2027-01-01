@@ -10,12 +10,12 @@
 Initiative: I-003
 Title: Rental home app with checked video tours (Kenya first, Qatar later)
 Created: 2026-12-18T08:27:53Z
-Status: readiness-review
-Current-owner: independent-challenger
+Status: readiness-rework
+Current-owner: delivery-slicer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: handoff v011 frozen, SLICE-015 hosted test copy in inspiring-lens-519517-r6, TASK-014 to TASK-018 → next: independent-challenger
+Latest-handoff: reviews/readiness-010.md NOT READY (F-043, F-044 medium, F-045 low) → next: delivery-slicer
 
 ## Profile
 Profile: sensitive
@@ -555,3 +555,4 @@ Coverage: delivery v006 sha256:67ae06555f4e375d7e05ae37567f992d7456058bc832531de
 | 2027-01-01T08:33:12Z | slicing | delivery-approval | human:komy (product-owner) | delivery v006 frozen, SLICE-014 done, SLICE-015 Now with A-003 and the carried device checks |
 | 2027-01-01T11:09:27Z | delivery-approval | slicing | delivery-slicer | delivery v006 approved by komy (delivery-rep) against sha256:67ae06555f4e375d7e05ae37567f992d7456058bc832531decf158d1c6838abb; draft the Now-slice handoff packet |
 | 2027-01-01T18:03:16Z | slicing | readiness-review | independent-challenger | handoff v011 frozen, SLICE-015 hosted test copy in inspiring-lens-519517-r6, TASK-014 to TASK-018 |
+| 2027-01-01T18:07:43Z | readiness-review | readiness-rework | delivery-slicer | reviews/readiness-010.md NOT READY (F-043, F-044 medium, F-045 low) |

@@ -9,9 +9,11 @@
 > Status: ready to freeze. No blocking question is open. komy has answered
 > Q-196 (her Google Cloud project `inspiring-lens-519517-r6` and the
 > `building-team` service account, key saved), Q-199 (accept the key risk,
-> delete the key within 30 days), Q-200 (she does the three permission
-> steps) and Q-201 (keep the test copy running). Q-202 is answered at
-> handoff approval.
+> delete the key within 30 days), Q-200 (she does the permission steps),
+> Q-201 (keep the test copy running), Q-202 (readings R-F and R-G agreed),
+> Q-203 (accept the cost risk) and Q-206 (go on without a deny rule). The
+> remaining exposure of Q-206 is RISK-127, which needs komy's acceptance as
+> risk-owner.
 >
 > People, homes, IDs and payments stay made up. The only real things are the
 > phone, the plain wall or floor it films and the place it records while
@@ -113,9 +115,10 @@ What she accepted, against the approved texts:
 - "Logged" holds: the project's admin activity log records every change the
   key makes.
 
-How it is recorded: with the handoff approval, as a residual-risk acceptance
-listed in "Approvals and residual-risk acceptance". No new delivery version.
-The charter forbids reopening an approved requirement, decision or design
+How it is recorded: as RISK-125, defined in delivery v009's "Slice risks"
+and accepted by komy as risk-owner (see "Approvals and residual-risk
+acceptance"). Delivery v009 was made for this, so that the risk could be
+recorded as a numbered node. The charter forbids reopening an approved requirement, decision or design
 silently. This difference is stated openly and accepted by its owner, and
 the slice still gives access that is limited in time (by deletion) and
 logged, so it is not a silent reopen. Note for the designer, not acted on
@@ -127,30 +130,55 @@ komy's answer (sponsor and data-owner), "Yes, I'll do them (Recommended)",
 receipt user-turn:2027-01-01/Yes, I'll do them (Recommended): option (a).
 Google describes the Editor role as unable to manage roles and permissions,
 so komy does these steps herself from written steps the building team writes
-(TASK-014): grant the server's identity read on the vault bucket and decrypt
-on the vault key; switch on data-access audit logs for Cloud Storage and
-Cloud KMS; add the deny rule, and, if Google requires it, first give her own
-account the role that may set deny rules. The building team checks the
-result afterwards (TASK-014 AC3 to AC5). Each permission change she makes
-also tests the alert (TASK-014 AC4). The building team's identity gets no
-wider role (stop S10).
+(TASK-014): grant the server's dedicated identity use of the vault key
+(encrypt and decrypt), and switch on data-access audit logs for Cloud Storage
+and Cloud KMS. The building team checks the result afterwards (TASK-014 AC3
+to AC5). Her key grant is a permission change, so it also tests the alert
+(TASK-014 AC4). The building team's identity gets no wider role (stop S10).
 
-Whether a deny rule can be set at all on a project with no organisation is
-not confirmed. RQ-009 (e) was to check it before the live copy. If it cannot
-be set, stop S9 applies.
+The deny rule was the third step. It is dropped for the test copy by Q-206
+(below).
+
+### Answered: Q-206 - No deny rule on the test copy
+T-037 stopped at S9: a deny policy needs a Google organisation, and the role
+that may set one cannot be granted on a project without one. komy's project
+has none. komy's answer (risk-owner), "Go on without it (Recommended)",
+receipt user-turn:2027-01-01/Block rule: Go on without it (Recommended):
+- There is no deny rule on the test copy.
+- The vault is guarded by encryption: the server encrypts each vault object
+  with the vault key (TASK-014 AC2), and only the server's dedicated
+  identity is granted use of that key. Google's Editor and Owner basic roles
+  do not include Cloud KMS encrypt or decrypt. So the building-team identity
+  and the default compute service account, which both hold Editor, can read
+  a vault object's stored bytes but cannot decrypt them.
+- Owner can grant itself key use: an Owner may change the key's permissions
+  (Editor may not), so komy's own account, or anyone who takes it over, could
+  give itself decrypt and then read vault objects. This shows in the admin
+  activity log and raises the permission-change alert, but is not prevented
+  (RISK-121, RISK-127). Editor can also act as the server's identity
+  (RISK-125).
+- The server runs as its own dedicated identity, never the default compute
+  service account.
+- The test copy holds only made-up data and plain-wall filming (Q-115,
+  Q-198).
+- The deny rule is required before the live copy holds any data: VER-112
+  (live copy before any data) and RQ-009 (e) keep it, so the live copy needs
+  a Google organisation or another way that meets VER-112. This packet
+  changes nothing there.
+- The remaining exposure is RISK-127 (risk-owner), defined in the delivery
+  map's "Slice risks".
 
 ## Accepted non-blocking uncertainties
-Readings komy is asked to confirm at handoff approval (Q-202, below). None
-adds a business rule. If komy declines reading R-F or R-G, the packet is
-redone as a new handoff version. Neither the execution planner nor the
-builder settles them.
+Readings komy confirmed (Q-202, "Agree (Recommended)", receipt
+user-turn:2027-01-01/Rules: Agree (Recommended)). None adds a business rule.
+Neither the execution planner nor the builder changes them.
 
 - Reading R-F, the test-copy parts of VER-111 and VER-112. Both are written
   for the live copy "before any data". On this test copy the packet checks:
   for VER-111, the region, Cloud SQL for PostgreSQL with point-in-time
   recovery, backups in the region, the vault's own key, protection against
   key deletion, the marker secret in the secret service, and the cost signal;
-  for VER-112, the server-only read and decrypt, the deny rule, a refused read
+  for VER-112, the server-only decrypt (the deny rule is dropped for the test copy by Q-206 and stays required before the live copy), a logged read
   by komy's daily account and by the building team's identity appearing in
   the audit log, the alert on access or a permission change, and the log
   bucket's retention lock. Left for the live copy (SLICE-006 and SLICE-007):
@@ -204,8 +232,14 @@ builder settles them.
   when the slice ends or 30 days after it is made, whichever comes first.
 - Q-200 ("Yes, I'll do them (Recommended)", receipt
   user-turn:2027-01-01/Yes, I'll do them (Recommended)): komy grants the
-  server's vault access, switches on data-access audit logs and sets the deny
-  rule from written steps. The building team checks them afterwards.
+  server's dedicated identity use of the vault key and switches on
+  data-access audit logs from written steps. The building team checks them
+  afterwards. The deny rule step is dropped by Q-206.
+- Q-206 ("Go on without it (Recommended)", receipt
+  user-turn:2027-01-01/Block rule: Go on without it (Recommended)): no deny
+  rule on the test copy; the vault is guarded by server-side encryption with
+  a key only the server's identity may use; made-up data and plain-wall
+  filming only; the deny rule is required before the live copy.
 - Q-201 ("Keep it running", receipt user-turn:2027-01-01/Keep it running):
   the test copy stays up after the slice, within USD 100 a month (Q-121).
 - Q-197 ("Another phone: an Honor X9c (model only, no number)", receipt
@@ -280,6 +314,11 @@ Residual risks this slice adds, both accepted (MANIFEST.md "Risks"):
   not spending started with a leaked credential, so komy decided it as
   sponsor on its own. Limits in the packet:
   the key's latest date (Q-199), S7, S8 and komy's pause steps.
+- RISK-127 (risk-owner), defined in the delivery map's "Slice risks": with no
+  deny rule on the test copy (Q-206), anyone with Owner, or anyone able to
+  grant use of the vault key, could read vault objects. komy's Q-206 answer
+  chose this way on; the numbered risk still needs her acceptance as
+  risk-owner before the handoff is approved.
 
 Execution never accepts a risk.
 
@@ -304,9 +343,9 @@ problem.
 - S5: a criterion that is not a hand check cannot run without a device or
   emulator.
 - S6: in any test, someone other than an approver or backup session reaches
-  an ID, ownership proof or landlord letter, or the vault is readable by an
-  identity other than the server's by any route other than running as the
-  server. This is a stop even if the criterion would otherwise pass (NFR-003,
+  an ID, ownership proof or landlord letter, or vault content can be decrypted
+  by an identity other than the server's by any route other than running as
+  the server or an Owner granting itself key use (RISK-125, RISK-127). This is a stop even if the criterion would otherwise pass (NFR-003,
   ADR-005).
 - S7: the key's text appears in any output, log, file in the repository,
   evidence or message. The building team stops, tells the lead, and komy
@@ -320,8 +359,10 @@ problem.
   pauses the test copy herself from her written steps and tells the lead.
 - S9: a needed Google Cloud feature is missing in africa-south1 or on a
   project with no organisation: Cloud SQL for PostgreSQL, in-region backups,
-  a regional key, the deny rule, data-access audit logs or a locked log
-  bucket. This is a design matter (ADR-005, ADR-008, RISK-118).
+  a regional key, data-access audit logs or a locked log bucket. This is a
+  design matter (ADR-005, ADR-008, RISK-118). Resolved once: the deny rule
+  needs an organisation; T-037 stopped here and komy decided "Go on without
+  it" (Q-206).
 - S10: the Editor role is refused an action that TASK-014 or TASK-015 needs
   and that is not one of komy's Q-200 steps. The building team writes the
   step for komy or reports. It does not ask for a wider role.
@@ -336,18 +377,20 @@ check reads a filming place's value, an ID document or a phone-made video's
 content, and no check goes around the vault alert.
 
 - Vault: encrypted by the server, per object, with the vault key (TASK-014
-  In-scope). The building team's identity never reads or decrypts it, apart
-  from the one deliberate refused attempt in TASK-014 AC3. Checks go through
+  In-scope). With no deny rule (Q-206), the building team's Editor role can
+  read a vault object's stored bytes but cannot decrypt them. The building
+  team does not read vault objects, apart from the one deliberate, logged read
+  and refused decrypt in TASK-014 AC3. Checks go through
   the store check: a test-copy-only server route behind staff sign-in with
   the second factor, logged with who and when, absent from the live-copy
   settings (TASK-015 AC3). The server, acting as its own identity as it
   normally does, answers only yes or no for a given media id, counts by kind,
   ids and times. It never returns a value. Because the server's identity is
-  the one allowed reader, this raises no alert and releases no ID, so ADR-005
+  the one allowed user of the vault key, this raises no alert and releases no
+  ID, so ADR-005
   ("approver or backup only" for ID documents) holds.
-- File store: the Editor role can read file store objects. Q-200 gives komy
-  a deny rule for the vault only, so the file store is not denied to the
-  building team. That access is limited like this: the file store holds only
+- File store: the Editor role can read file store objects, and there is no
+  deny rule on the test copy (Q-206). That access is limited like this: the file store holds only
   made-up data and the plain-wall videos Q-198 allows; the building team does
   not download or open phone-made objects, and checks them only through the
   store check (for example whether a stored original carries a location tag)
@@ -389,33 +432,32 @@ be used, before AC1 is done, komy deletes the phone-made objects herself from
 her written steps in her own console: the file store and video stand-in
 objects, and the vault objects, listed by their opaque ids, which the
 building team records as ids only in the private repository as each recording
-is made. Deleting needs no read or decrypt, so the deny rule does not stop
-her. The lead is told the same day, and no new key is made for this.
+is made. Deleting needs no read or decrypt, and Owner may delete objects. The lead is told the same day, and no new key is made for this.
 
 What komy sees at the end: on her own phone, a made-up landlord signs up,
 picks a made-up ID from the phone's files, is approved by her in the staff
 website, films a plain wall with the live camera, types in sizes, pays on the
 stand-in and publishes. An upload cut by turning data off carries on where it
-stopped, and the tour plays back. The test copy's vault refuses her own
-cloud account. Then the videos, filming places and test build are deleted,
+stopped, and the tour plays back. Her own cloud account sees only
+unreadable encrypted bytes in the test copy's vault. Then the videos, filming places and test build are deleted,
 and the building team's key is gone.
 
 ## TASK-014 - The hosted test copy is set up in africa-south1, with the vault readable only by the server, its keys and secrets in the cloud services, and its cost within the limit
 Owning-gate: 6
-Links: SLICE-015, BR-014, NFR-003, CON-002, RISK-113, RISK-117, RISK-118, RISK-121, RISK-123, RISK-125, RISK-126, ADR-001, ADR-005, ADR-008
+Links: SLICE-015, BR-014, NFR-003, CON-002, RISK-113, RISK-117, RISK-118, RISK-121, RISK-123, RISK-125, RISK-126, RISK-127, ADR-001, ADR-005, ADR-008
 Verification: VER-111, VER-112
-Problem: The flows of SLICE-013 and SLICE-014 run only on the local copy. There, the vault key, the staff second-factor sealing key and the marker secret sit beside the data they protect (T-031 review info 8, T-032 review info 8). The design needs them in the cloud key and secret services, and needs a vault that only the server's identity can read, with a deny rule, audit logs and alerts (ADR-005, VER-112). The region must have the managed services the design assumes (RISK-118). The test copy must stay within USD 100 a month (Q-121).
+Problem: The flows of SLICE-013 and SLICE-014 run only on the local copy. There, the vault key, the staff second-factor sealing key and the marker secret sit beside the data they protect (T-031 review info 8, T-032 review info 8). The design needs them in the cloud key and secret services, and needs a vault that only the server's identity can read, with a deny rule, audit logs and alerts (ADR-005, VER-112). The deny rule cannot be made on komy's project (Q-206), so the test copy relies on server-side encryption with a key only the server may use. The region must have the managed services the design assumes (RISK-118). The test copy must stay within USD 100 a month (Q-121).
 Actor: the building team, using the building-team service account; komy, doing her owner-only steps from written steps (Q-200)
-Outcome: A test copy exists in project `inspiring-lens-519517-r6`, with every part in africa-south1: the request service and the timer worker on Cloud Run, Cloud SQL for PostgreSQL with point-in-time recovery and backups kept in the region, a file store bucket, and a vault bucket whose objects the server encrypts itself with the vault key before storing them. Every secret of the server is held in the secret service, encrypted by a key of the key service other than the vault key. Only the server's identity may read the vault and decrypt its key. A deny rule refuses that to every other identity, and a refused attempt shows in the data-access audit log and raises an alert to komy. The month's forecast is at most USD 80.
+Outcome: A test copy exists in project `inspiring-lens-519517-r6`, with every part in africa-south1: the request service and the timer worker on Cloud Run, Cloud SQL for PostgreSQL with point-in-time recovery and backups kept in the region, a file store bucket, and a vault bucket whose objects the server encrypts itself with the vault key before storing them. Every secret of the server is held in the secret service, encrypted by a key of the key service other than the vault key. Only the server's dedicated identity may use the vault key, so only it can turn vault objects back into readable content. There is no deny rule (Q-206). Any read of a vault object or use of the vault key by another identity shows in the data-access audit log and raises an alert to komy. The month's forecast is at most USD 80.
 Business-value: gives the slice, and later slices, a hosted copy shaped like the live one (ADR-008), and checks early the vault controls that keep IDs from anyone but the approver and backup (NFR-003, RISK-121), with made-up data only
 Risk-class: sensitive
 Risk-class-rationale: it sets who can reach the vault and the keys, and it spends komy's money; a wrong permission or a large size would expose the vault or exceed the limit
 Smallest-viable-slice: the region's services at their smallest useful size, the two buckets and their keys, the secrets, the server's identity and the vault permissions with audit and alert, the cost forecast, and komy's written owner steps
 Why-not-smaller: without the vault permissions and audit, VER-112's test-copy part has nothing to check; without the secrets in the cloud services, the local copy's weakness (keys beside the data) carries into the hosted copy; without the forecast, Q-121 cannot be kept
 Blast-radius: komy's project `inspiring-lens-519517-r6` only, its bill, and the made-up data in it; no other project, no live copy; nothing in the repository's trial paths
-In-scope: the services listed in the Outcome, as 04-system-design "Deployment" describes, in africa-south1; backups pinned to africa-south1; the server's own workload identity, separate from the building-team identity; the vault's encryption fixed as server-side per object: the server encrypts each vault object with the vault key through the key service before it is stored and decrypts it after reading, and the vault bucket has no default key from the key service (it uses Google's ordinary storage encryption underneath), so Google's storage service identity needs no right on the vault key and the deny rule has no exception other than the server's identity; the file store uses Google's ordinary storage encryption and never the vault key; the key's protection against deletion as the key service offers it; the marker secret, the vault key use, the staff second-factor sealing key, session keys and upload-ticket signing held in the secret service or key service, never in the repository, the container image or an environment file; the database with no public address, used only by the server; the vault readable only by the server's identity; the file store not public, with the Editor role's read of it limited as "How the building team checks the stores" says; the deny rule covering only the vault bucket and the vault key, never the secret service's key or the file store; the server's write on the vault bucket and encrypt on the vault key, if Google's allow policy does not already give them, added as owner steps the building team writes for komy under S10, with no wider role for the building team; data-access audit logs for Cloud Storage (the vault bucket and the file store) and for the vault key (switched on by komy, Q-200), switched on and checked before TASK-016 starts, and routed to a log bucket in africa-south1 with a retention lock long enough to keep them until TASK-018 ends; an alert to komy on any access to the vault or its key by an identity other than the server's, and on any permission change to either; written owner steps for komy in plain English, one action per line with what she should see, naming the real project `inspiring-lens-519517-r6` and the service account `building-team@inspiring-lens-519517-r6.iam.gserviceaccount.com` wherever she must pick them in the console; a cost forecast for the month from the sizes chosen and Google's published prices for africa-south1, recorded with its date
+In-scope: the services listed in the Outcome, as 04-system-design "Deployment" describes, in africa-south1; backups pinned to africa-south1; the server's own dedicated workload identity, separate from the building-team identity and from the default compute service account, which holds Editor and runs nothing of the server; the vault's encryption fixed as server-side per object: the server encrypts each vault object with the vault key through the key service before it is stored and decrypts it after reading, and the vault bucket has no default key from the key service (it uses Google's ordinary storage encryption underneath), so Google's storage service identity needs no right on the vault key, and only the server's identity is granted its use; the file store uses Google's ordinary storage encryption and never the vault key; the key's protection against deletion as the key service offers it; the marker secret, the vault key use, the staff second-factor sealing key, session keys and upload-ticket signing held in the secret service or key service, never in the repository, the container image or an environment file; the database with no public address, used only by the server; vault content decryptable only by the server's identity, since no deny rule exists (Q-206); the file store not public, with the Editor role's read of it limited as "How the building team checks the stores" says; no deny rule (Q-206); the secret service using a key other than the vault key; the server's write on the vault bucket, if Google's allow policy does not already give it, added as an owner step the building team writes for komy under S10, with no wider role for the building team; data-access audit logs for Cloud Storage (the vault bucket and the file store) and for the vault key (switched on by komy, Q-200), switched on and checked before TASK-016 starts, and routed to a log bucket in africa-south1 with a retention lock long enough to keep them until TASK-018 ends; an alert to komy on any access to the vault or its key by an identity other than the server's, and on any permission change to either; written owner steps for komy in plain English, one action per line with what she should see, naming the real project `inspiring-lens-519517-r6` and the service account `building-team@inspiring-lens-519517-r6.iam.gserviceaccount.com` wherever she must pick them in the console; a cost forecast for the month from the sizes chosen and Google's published prices for africa-south1, recorded with its date
 Out-of-scope: a live copy and its intake switch; the exit procedure and the RQ-009 provider results (reading R-F, SLICE-006); the break-glass account (reading R-F); any real provider account; a custom domain; a second zone for the database; backups and restore drills (VER-106, SLICE-006)
-Fixed-decisions: ADR-008 and DEC-008 (Google Cloud africa-south1; AWS Cape Town only as a design fallback, not started here); ADR-005 (separate vault and key, server identity only, deny rule, audit, alert); ADR-001 (one program as two services from one image); Q-121 (USD 100 a month); Q-196 (the project, the building-team identity and its key, as set up by komy)
+Fixed-decisions: ADR-008 and DEC-008 (Google Cloud africa-south1; AWS Cape Town only as a design fallback, not started here); ADR-005 (separate vault and key, server identity only, audit, alert; its deny rule dropped for the test copy by Q-206 and required before the live copy); ADR-001 (one program as two services from one image); Q-121 (USD 100 a month); Q-196 (the project, the building-team identity and its key, as set up by komy)
 Delegated-choices: machine sizes, instance counts and whether the request service keeps an instance warm on the test copy, provided the forecast is at most USD 80 and exactly one timer worker runs while the test copy is up; the retention period of the locked log bucket, provided it is at least as long as the slice; how the alert reaches komy (for example email), provided her address is kept in the cloud set-up only and never in the repository or evidence; names of the buckets, keys, secrets and the server's identity; how the building team builds and stores the container image inside the project
 Constraints: Build-test-constraints (2) and S7 on the key's text; data handling policy (no personal data in the cloud set-up except komy's own alert address, kept outside the repository); NFR-003 and S6; RISK-118 and S9; RISK-117 and S8; S10 (no wider role is asked for)
 Permissions-and-dependencies: uses komy's Google Cloud project and the building-team service account from Q-196, the only outside account in this slice. No new Android permission. No paid outside service beyond Google Cloud itself.
@@ -431,15 +473,15 @@ Open-questions: none
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | AC1 | Listing the project's resources shows the Cloud Run request service and timer worker, the Cloud SQL for PostgreSQL instance, both buckets, the keys and the secrets, each located in africa-south1. The database has point-in-time recovery on, and its backup location is africa-south1, not a multi-region. The product's migrations ran once, in order | VER-111 | test copy; building session with the building-team identity | the resources of this task | zero resources outside africa-south1; point-in-time recovery on; backup location africa-south1 | inspection of the resource settings, recorded | data-owner |
 | AC2 | Every vault object is encrypted by the server with the vault key before it is stored, and the vault bucket has no default key from the key service. The file store never uses the vault key. The key is protected against deletion as far as the key service allows. The marker secret, the staff second-factor sealing key, the session keys and the upload-ticket signing key are read by the server from the secret service. A search of the repository, the container image, the service settings and the server logs finds none of them and no key text | VER-111 | test copy; building session | the running test copy; the built image | zero secrets outside the secret and key services; zero vault objects stored unencrypted by the server; no vault-key default on any bucket | inspection and automated search | data-owner |
-| AC3 | Counting effective access (allowed and not denied), only the server's identity can read the vault bucket and decrypt with the vault key. komy's Owner role and the building team's Editor role allow such reads project-wide, and only the deny rule removes them. A deny rule refuses both to every other identity, with the server's identity as its only exception (no storage service identity is needed, because the server encrypts, AC2). A read of a made-up vault object and a decrypt attempted with the building-team identity are both refused, and both appear in the data-access audit log with that identity and the time | VER-112 | test copy; building session | one made-up vault object written through the product's own upload flow | exactly one identity with effective access to each; exactly one exception in the deny rule; both attempts refused and logged | automated attempt plus inspection of the deny rule's exception list and the log | data-owner |
-| AC4 | Following her written steps, komy opens the vault bucket in the cloud console with her own daily account and is refused. The refusal appears in the data-access audit log. The alert reaches komy within 15 minutes of the building team's refused read in AC3 and within 15 minutes of her own permission change in her Q-200 steps. komy's record says what she saw, with times only | VER-112 | test copy; komy's tablet browser by hand, from written steps | komy's owner steps; the AC3 attempt | refusal shown; each alert within 15 minutes | hand check by komy with a plain-text record (reading R-G), plus audit log inspection | data-owner |
+| AC3 | Counting effective access, only the server's dedicated identity can use the vault key to decrypt (and encrypt). No other identity holds a grant on the key, and the Editor and Owner basic roles include no Cloud KMS encrypt or decrypt. The Cloud Run services run as the server's dedicated identity, not the default compute service account. With the building-team identity, a read of a made-up vault object returns only encrypted bytes, and a decrypt with the vault key is refused. Both appear in the data-access audit log with that identity and the time | VER-112 | test copy; building session | one made-up vault object written through the product's own upload flow | exactly one identity with effective key use; zero services running as the default compute service account; zero readable content from the read; decrypt refused; both logged | automated attempt plus inspection of the key's permissions, the services' identities and the log | data-owner |
+| AC4 | Following her written steps, komy opens a made-up vault object in the cloud console with her own daily account and sees only unreadable encrypted bytes. Her read appears in the data-access audit log. The alert reaches komy within 15 minutes of the building team's read in AC3 and within 15 minutes of her own permission change in her Q-200 steps. komy's record says what she saw, with times only | VER-112 | test copy; komy's tablet browser by hand, from written steps | komy's owner steps; the AC3 attempt | zero readable content shown; each alert within 15 minutes | hand check by komy with a plain-text record (reading R-G), plus audit log inspection | data-owner |
 | AC5 | The audit logs of the vault and its key, and the Cloud Storage data-access logs of the file store, go to a log bucket in africa-south1 that has a retention lock lasting until at least TASK-018 ends. Before TASK-016 starts, one read of a made-up file store object by the building-team identity appears in that bucket. Trying to shorten its retention or delete it before the period ends is refused | VER-112 | test copy; building session | the log bucket; one made-up file store object | lock present until at least TASK-018 ends; the test read logged; change refused | inspection and attempted change | data-owner |
 | AC6 | The recorded forecast for a month of the test copy, at the sizes chosen and Google's published africa-south1 prices, is at most USD 80, with its sources and date. Following her steps, komy confirms in billing that the budget for `inspiring-lens-519517-r6` is USD 100 and sends alerts to her | VER-111 | test copy; komy's billing page by hand | the chosen sizes; Google's price pages | forecast at most USD 80; budget at USD 100 with alerts on | calculation recorded, plus hand check by komy with a plain-text record | data-owner |
 | AC7 | The building-team identity holds the Editor role on `inspiring-lens-519517-r6` and no role on any other project the building session can see. Every set-up action appears in the admin activity log under that identity. A search of the repository, evidence and the session's saved output finds no trace of the key's text. The files of every prohibited trial path are byte-for-byte equal to Base-sha | VER-112 | test copy; building session; git comparison against Base-sha | the task's actions and commits | zero roles elsewhere; zero key text found; zero changed bytes in trial paths | inspection, automated search and git comparison | data-owner |
 
 ## TASK-015 - The SLICE-013 and SLICE-014 flows run on the test copy over HTTPS, the phone test build is made, and komy's written steps are ready
 Owning-gate: 6
-Links: SLICE-015, FR-001, FR-005, NFR-003, CON-008, RISK-108, RISK-121, RISK-123, RISK-125, RISK-126, ADR-001, ADR-004, ADR-005, ADR-009
+Links: SLICE-015, FR-001, FR-005, NFR-003, CON-008, RISK-108, RISK-121, RISK-123, RISK-125, RISK-126, RISK-127, ADR-001, ADR-004, ADR-005, ADR-009
 Verification: VER-059, VER-108, VER-112
 Problem: The product only ran on the local copy, over plain HTTP on 127.0.0.1 (T-030 review info 9, T-034). Its test-only entries for tenant withdrawal and the payment stand-in carry no sign-in (T-036 review info 6 and 23), so they cannot be exposed on a hosted copy as they are. The limit on code requests counts only by phone number (T-030 review notes). No product Android build has been made or checked for its final permission list (T-034, T-036). The staff website was tested only in a simulated browser (T-032 review info 13 and low 12, T-035 and T-036 not-checked lists). komy needs written steps to check the phone by hand.
 Actor: the building team; the made-up approver and backup in the staff website; komy, who reads the written steps
@@ -549,7 +591,7 @@ Open-questions: none
 
 ## TASK-018 - The slice closes: the real videos and filming places are deleted, the test build leaves the phone, the test copy is left as komy chose, and the building team's key is deleted
 Owning-gate: 6
-Links: SLICE-015, BR-014, NFR-003, RISK-013, RISK-117, RISK-121, RISK-123, RISK-125, RISK-126, ADR-005
+Links: SLICE-015, BR-014, NFR-003, RISK-013, RISK-117, RISK-121, RISK-123, RISK-125, RISK-126, RISK-127, ADR-005
 Verification: VER-005, VER-112
 Problem: The phone filmed a real room and recorded a real place. Q-198 requires the videos and places deleted when the slice ends. The test build and the generated files must leave the phone (Q-197). The building team's key does not expire by itself, so komy deletes it when the slice ends or 30 days after it is made, whichever comes first (Q-196, Q-199). The test copy keeps running after the slice for later slices (Q-201), within USD 100 a month (Q-121). After the key is deleted only komy can act on it, so it must first be left at sizes whose month fits that limit, and komy must have steps to pause it herself.
 Actor: the building team; komy, following her written steps
@@ -591,9 +633,11 @@ sponsor), as MANIFEST.md "Risks" records.
 | Id | Question | State | Class | Needed by |
 | --- | --- | --- | --- | --- |
 | Q-196 (sponsor, data-owner) | komy's Google Cloud account for the test copy | answered: project `inspiring-lens-519517-r6`, service account `building-team@inspiring-lens-519517-r6.iam.gserviceaccount.com`, private key in `GCP_PRIVATE_KEY` | was blocking | done |
-| Q-199 (risk-owner) | The building team's key does not expire by itself and has no second factor | answered: accept, key deleted at slice end or 30 days after it is made, whichever first; recorded with the handoff approval | was blocking | done |
-| Q-200 (sponsor, data-owner) | Who makes the vault's permission settings | answered: komy does the three steps from written steps, the building team checks after | was blocking | done |
+| Q-199 (risk-owner) | The building team's key does not expire by itself and has no second factor | answered: accept, key deleted at slice end or 30 days after it is made, whichever first; recorded as RISK-125 in delivery v009 and accepted | was blocking | done |
+| Q-200 (sponsor, data-owner) | Who makes the vault's permission settings | answered: komy does the steps from written steps, the building team checks after; the deny rule step dropped by Q-206 | was blocking | done |
 | Q-201 (sponsor) | What happens to the test copy after the slice | answered: keep it running, within USD 100 a month (expected about USD 40 to 60, confirmed by TASK-014 AC6 and TASK-018 AC4) | non-blocking | done |
-| Q-202 (product-owner, data-owner) | Readings R-F (which parts of VER-111 and VER-112 are checked on this test copy) and R-G (what komy's record may hold). Declining either means a new handoff version | open | non-blocking | at handoff approval |
+| Q-202 (product-owner, data-owner) | Readings R-F (which parts of VER-111 and VER-112 are checked on this test copy) and R-G (what komy's record may hold) | answered: "Agree (Recommended)", both hold | non-blocking | done |
+| Q-203 (sponsor) | A leaked key or a wrongly sized service could spend past USD 100 a month before anyone acts | answered: "Accept (Recommended)"; recorded as RISK-126 in delivery v009 and accepted | non-blocking | done |
+| Q-206 (risk-owner) | Stop S9: no deny rule is possible on a project without an organisation | answered: "Go on without it (Recommended)"; remaining exposure RISK-127 | was blocking | done |
 
 No blocking question is open. Q-196 is answered.

@@ -10,12 +10,12 @@
 Initiative: I-003
 Title: Rental home app with checked video tours (Kenya first, Qatar later)
 Created: 2026-12-18T08:27:53Z
-Status: readiness-review
-Current-owner: independent-challenger
+Status: handoff-approval
+Current-owner: human:komy (product-owner)
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: handoff v012 frozen, rework for readiness-010 F-043 to F-045 → next: independent-challenger
+Latest-handoff: reviews/readiness-011.md READY WITH ACCEPTED RISKS on handoff v012 (sha256:ecb6f42c5bc96795f48c02fa4f8bcc8e8bad0c9e9507431a710f2d1795c85c8f), low findings F-046 to F-048 → next: human:komy (product-owner)
 
 ## Profile
 Profile: sensitive
@@ -340,6 +340,7 @@ Current-handoff: v009
 | Q-200 | blocking | 6 | PQ-200: Editor cannot change permissions, so granting the server its vault access, turning on data-access audit logs and setting the deny rule must be komy's own steps, done from written steps and checked by the building team afterwards. Agree? | komy | lead | before the SLICE-015 packet is frozen | answered | Yes, I'll do them (Recommended): komy grants the server vault access, turns on data-access audit logs and sets the deny rule from written steps, and the building team checks them afterwards | komy; user-turn:2027-01-01/Yes, I'll do them (Recommended) |
 | Q-201 | non-blocking | 6 | PQ-201: after SLICE-015, pause the test copy (recommended) or keep it running? | komy | lead | before TASK-018 | answered | Keep it running: the test copy stays up after SLICE-015 | komy; user-turn:2027-01-01/Keep it running |
 | Q-202 | non-blocking | 6 | PQ-202 readings: R-F, only the test-copy parts of VER-111 and VER-112 are checked now, and the break-glass account, the exit procedure and the RQ-009 results wait for the live copy. R-G, no numbers in komy's record means no identifying numbers, so times, counts and versions are allowed. Agree? | komy | lead | at SLICE-015 handoff approval | open | — | none |
+| Q-203 | non-blocking | 6 | Sponsor residual risk for SLICE-015: a leaked building-team key or a wrongly sized service could spend past USD 100 a month before anyone acts, because the budget alert warns and does not stop spending. Accept? | komy | lead | at SLICE-015 handoff approval | open | — | none |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |
@@ -349,6 +350,7 @@ Current-handoff: v009
 | A-003 | Carry-forward from handoff v009: the next delivery version adds the real-phone parts of VER-005, VER-012, VER-024 and VER-108 to SLICE-015. | lead | open |
 | A-004 | readiness-009 low findings F-037 to F-042 are passed to the building planners of TASK-010 to TASK-013, who resolve them as planner or human questions: F-041 (landlord-only account still approves, refuses and marks rented), F-042 (state for a refused listing), F-038 (holiday day), F-039 (grace end time and zone), F-040 (tenant phone storage), F-037 (re-filming only when empty). | lead | open |
 | A-005 | Carry-forward from T-033 pass 2 (Q-185 finding 1): TASK-012 refuses a tenant number equal to the phone of the landlord account named on the listing, since no listing names a landlord account before TASK-012. | lead | open |
+| A-006 | readiness-011 low findings F-046 (secret service must use a key other than the vault key, and the server's write and encrypt grants belong in komy's steps), F-047 (AC3 read as effective access, since Owner and Editor allow project-wide reads that only the deny rule removes) and F-048 (check the file store data-access logs are on and kept) are passed to the building planner of TASK-014 and TASK-018. | lead | open |
 
 ## Decisions
 | ID | Owning-gate | Owner | State | Proposal-hash | Superseded-by |
@@ -558,3 +560,4 @@ Coverage: delivery v006 sha256:67ae06555f4e375d7e05ae37567f992d7456058bc832531de
 | 2027-01-01T18:03:16Z | slicing | readiness-review | independent-challenger | handoff v011 frozen, SLICE-015 hosted test copy in inspiring-lens-519517-r6, TASK-014 to TASK-018 |
 | 2027-01-01T18:07:43Z | readiness-review | readiness-rework | delivery-slicer | reviews/readiness-010.md NOT READY (F-043, F-044 medium, F-045 low) |
 | 2027-01-01T18:09:38Z | readiness-rework | readiness-review | independent-challenger | handoff v012 frozen, rework for readiness-010 F-043 to F-045 |
+| 2027-01-01T18:12:39Z | readiness-review | handoff-approval | human:komy (product-owner) | reviews/readiness-011.md READY WITH ACCEPTED RISKS on handoff v012 (sha256:ecb6f42c5bc96795f48c02fa4f8bcc8e8bad0c9e9507431a710f2d1795c85c8f), low findings F-046 to F-048 |

@@ -10,12 +10,12 @@
 Initiative: I-003
 Title: Rental home app with checked video tours (Kenya first, Qatar later)
 Created: 2026-12-18T08:27:53Z
-Status: ready-with-accepted-risks
-Current-owner: lead
+Status: readiness-rework
+Current-owner: delivery-slicer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: handoff v015 approved by komy (risk-owner) against sha256:ec0de79b97de0feafe2bee2b7f06b9c83a2ef738da3bed4c49f0bffc90b444a3 → next: lead
+Latest-handoff: gate 6 reopened by komy: Stop S9 in T-037: a deny policy needs a Google organisation and cannot be made on komy's personal project. komy chose (Q-206) to go on without it on the test copy, with vault objects encrypted by a key only the server identity may use, and the deny rule required before the live copy.; invalidated: handoff/v015 → next: delivery-slicer
 
 ## Profile
 Profile: sensitive
@@ -111,7 +111,7 @@ Current-handoff: v015
 | delivery/v008 | delivery | v008 | sha256:2ed039f71e9d36e10960f3ac4a91ead578a8010941479154b1858934d079fe81 | withdrawn |
 | delivery/v009 | delivery | v009 | sha256:dec4db279071a0e6221d3bdb0100579cdb44e455292c04403a6a48cc2b5a6584 | approved |
 | handoff/v014 | handoff | v014 | sha256:8671304bcc83bedf120fa7ee9cd112fb0e414332bfb9b828c971fd54d2bd2eb7 | withdrawn |
-| handoff/v015 | handoff | v015 | sha256:ec0de79b97de0feafe2bee2b7f06b9c83a2ef738da3bed4c49f0bffc90b444a3 | approved |
+| handoff/v015 | handoff | v015 | sha256:ec0de79b97de0feafe2bee2b7f06b9c83a2ef738da3bed4c49f0bffc90b444a3 | invalidated |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -353,6 +353,7 @@ Current-handoff: v015
 | Q-203 | non-blocking | 6 | Sponsor residual risk for SLICE-015: a leaked building-team key or a wrongly sized service could spend past USD 100 a month before anyone acts, because the budget alert warns and does not stop spending. Accept? | komy | lead | at SLICE-015 handoff approval | answered | Accept (Recommended): komy accepts as sponsor that a leaked key or a wrong size could spend past USD 100 a month before anyone acts | komy; user-turn:2027-01-01/Cost risk: Accept (Recommended) |
 | Q-204 | non-blocking | 6 | T-037 (TASK-014): close AC3 and its first alert after TASK-015's sign-up code readout exists, and approve the test copy setup plan? | komy | lead | before T-037 starts | answered | After task 15 (Recommended): AC3 and its first alert close after TASK-015's readout exists. Approve plan (Recommended). | komy; user-turn:2027-01-01/After task 15, Approve plan (both Recommended) |
 | Q-205 | non-blocking | 6 | T-037 step A: grant the Editor role to the building-team service account on the test project. | komy | lead | before T-037 continues | answered | done, building-team now shows as editor (the first attempt went to komy's own account, which already had Owner) | komy; user-turn:2027-01-01/done, building-team now shows as editor |
+| Q-206 | blocking | 6 | Stop S9: a deny policy needs a Google organisation and cannot be made on komy's personal project. Go on without it (vault objects encrypted with a key only the server identity may use, which Editor cannot use, made-up data and plain-wall filming only, deny rule required before the live copy), set up an organisation, or pause SLICE-015? | komy | lead | before T-037 continues | answered | Go on without it (Recommended): no deny rule on the test copy, vault objects encrypted with a key only the server identity may use, made-up data and plain-wall filming only, deny rule required before the live copy | komy; user-turn:2027-01-01/Block rule: Go on without it (Recommended) |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |
@@ -448,6 +449,7 @@ Coverage: handoff v015 sha256:ec0de79b97de0feafe2bee2b7f06b9c83a2ef738da3bed4c49
 | 2026-12-31T08:17:30Z | 5 | SLICE-013,SLICE-014 | delivery/v004 handoff/v008 | SLICE-013 done (TASK-007 to TASK-009, kenya-rentals main 691d7e8). Re-slice so SLICE-014 (lister builds and publishes a listing, local copy) becomes the Now slice, carrying A-001 and A-002 (per-listing landlord ID check, FR-024 (5), NFR-008, VER-040, RISK-106 applicable, landlord no-subscription check). | komy | user-turn:2026-12-31/Plan part 2 |
 | 2027-01-01T08:27:28Z | 5 | SLICE-014,SLICE-015 | delivery/v005 handoff/v009 | SLICE-014 done (TASK-010 to TASK-013, kenya-rentals main cdf6afd). Re-slice so SLICE-015 (the same flows on a hosted test copy, checked on one real Android phone) becomes the Now slice, carrying A-003 (real-phone parts of VER-005, VER-012, VER-024, VER-108) and the device checks carried from T-030 to T-036. | komy | user-turn:2027-01-01/Start (plan part 3) |
 | 2027-01-01T18:15:59Z | 5 | SLICE-015 | delivery/v006 handoff/v009 | Record komy's accepted residual risks RISK-125 (Q-199 key exposure) and RISK-126 (Q-203 cost exposure) in the delivery map so pex can record their acceptance. Content unchanged. | komy | user-turn:2027-01-01/Yes, add them (Recommended) |
+| 2027-01-01T19:07:17Z | 6 | TASK-014,TASK-015,TASK-018 | handoff/v015 | Stop S9 in T-037: a deny policy needs a Google organisation and cannot be made on komy's personal project. komy chose (Q-206) to go on without it on the test copy, with vault objects encrypted by a key only the server identity may use, and the deny rule required before the live copy. | komy | user-turn:2027-01-01/Block rule: Go on without it (Recommended) |
 
 ## Execution handoff receipts
 | When | Key | Hash | Event | Detail |
@@ -585,3 +587,4 @@ Coverage: handoff v015 sha256:ec0de79b97de0feafe2bee2b7f06b9c83a2ef738da3bed4c49
 | 2027-01-01T18:32:58Z | slicing | readiness-review | independent-challenger | handoff v015 frozen against delivery v009, RISK-125 and RISK-126 accepted |
 | 2027-01-01T18:34:47Z | readiness-review | handoff-approval | human:komy (product-owner) | reviews/readiness-012.md READY WITH ACCEPTED RISKS on handoff v015 (sha256:ec0de79b97de0feafe2bee2b7f06b9c83a2ef738da3bed4c49f0bffc90b444a3), low F-049 |
 | 2027-01-01T18:35:48Z | handoff-approval | ready-with-accepted-risks | lead | handoff v015 approved by komy (risk-owner) against sha256:ec0de79b97de0feafe2bee2b7f06b9c83a2ef738da3bed4c49f0bffc90b444a3 |
+| 2027-01-01T19:07:17Z | ready-with-accepted-risks | readiness-rework | delivery-slicer | gate 6 reopened by komy: Stop S9 in T-037: a deny policy needs a Google organisation and cannot be made on komy's personal project. komy chose (Q-206) to go on without it on the test copy, with vault objects encrypted by a key only the server identity may use, and the deny rule required before the live copy.; invalidated: handoff/v015 |

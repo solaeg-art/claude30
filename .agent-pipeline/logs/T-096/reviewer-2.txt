@@ -1,0 +1,463 @@
+I'll start by loading my role contract and the task record.I have my role contract. Now let me read the task record.Shell is blocked. Let me read the task record directly.Now I have the full picture. Let me examine the fix patch and the whole patch in detail.Let me look at the pass-1 patch's money/withdrawal code context in detail to check the fix semantics.Now I need to understand the semantics of the fix for finding 3. Let me look at the whole-2.patch versions of the relevant files, and check how `remade` is set on the plan row and how `_write_confirm`/`_write_pause_confirm` interact.
+
+Key question: the fix makes `_clear_withdrawal` conditional on `remade`. But `remade=bool(row.outputs.get(REMADE))` — is `REMADE` set on the row persistently? Let me check.Important observation: `REMADE: True` is written into the plan row's outputs when the remake result is stored (line 647 in senior-dev-1.patch). This is a persistent row flag meaning "this plan's result is a remake". Let me verify that and check the `_write_confirm` fix carefully.
+
+The fix in `plans.py::_write_confirm` now only removes `WITHDRAWN` from outputs if `row.outputs.get(REMADE)`. But `row` here is the plan row at Confirm time. Let me check the whole-2 patch for the surrounding context.Now let me examine the AC6 test fix more carefully. The critical question: does the new test actually force contention, and is the assertion sound? Let me look at the full new test.Now let me check the AC6 test's key assertion logic more carefully, and look at the `_waiting_for_a_lock` helper.The `_waiting_for_a_lock` helper is imported from `tests/test_planner_task056` — an existing test file. Let me verify it exists in that file (it's outside the patch, so I need to check whether it's importable). It's imported as `from tests.test_planner_task056 import OneWorker, _waiting_for_a_lock`. Let me check if the pass-1 patch already imported `OneWorker` from there and whether `_waiting_for_a_lock` is a pre-existing symbol.`picture_loop.admit_wanted` is called in the new test. Let me verify that function exists in the pass-1 patch (it's the picture loop's admission entry point).`picture_loop.admit_wanted` and `picture_money.free_room`/`limit_kes` are pre-existing (not in the diffs), so they exist in the base tree. Let me verify `free_room` and `limit_kes` are pre-existing functions in picture_money (line 362 and 378 are context lines, not additions).Now, let me examine the critical soundness question of the new AC6 test. The test holds `ClaudeMonth.objects.select_for_update().get(month=month)` in the main thread, then starts two threads. But `ClaudeMonth` — is that the right table? The money lock is `_lock_month` in `claude_money.py`. Let me check what table `_lock_month` locks.The test locks `ClaudeMonth` but the picture pot's lock is on `PictureMonth`. Let me verify: the picture money module uses `month_row(now)` and `PictureMonth`. Let me check what `_lock_month` in claude_money locks and what picture_money's `month_row` does.
+
+Since the AC6 test contends for *picture* room, the relevant lock should be `PictureMonth`, not `ClaudeMonth`. Let me check.Now the critical question about the AC6 test: which lock do the two contending sides actually take? The submit path (web process) takes the **picture** pot's lock (`PictureMonth` via `picture_money.month_row`/`month_lock`?) while the remake path (`picture_loop.admit_wanted`) also takes the picture pot lock. Let me check `picture_money.month_row` and the picture loop's `admit_wanted` locking.
+
+Let me search the base for how picture_money locks the month.These are pre-existing functions not in the patch. I cannot read the base tree. Let me check whether the tree is readable via a different route, and check the `_waiting_for_a_lock` helper semantics from the logs (the reviewer-1 transcript may contain the earlier pass which cited `tests/test_planner_task056.py`).
+
+Let me check the pass-1 reviewer transcript for any mention of `_waiting_for_a_lock` and the picture lock table.The pass-1 reviewer noted the picture room was `PictureMonth`. The new test locks `ClaudeMonth`, which is the **Claude** pot's month row, not the picture pot's. The two contending sides in the new test both compete for *picture* free room. Let me verify which lock each side takes by checking the picture money module's locking in the base — check the pass-1 patch for `picture_money` month lock usage.This is the crux. `picture_money.take_hold` calls `month_row(now)` — the picture pot's month row is `PictureMonth`. The new test holds `ClaudeMonth` in the main thread. If the contending sides take the `PictureMonth` lock (not `ClaudeMonth`), then holding `ClaudeMonth` would NOT block them from reaching the picture room — they'd both proceed and race on `PictureMonth` unprotected, OR they'd serialize on `PictureMonth` anyway.
+
+But actually the test asserts `_waiting_for_a_lock() == 2`, i.e. both threads are blocked waiting on a lock. If the lock held were the wrong table, the threads would not be waiting — they would complete. The implementer says the hand check (removing `select_for_update()` from `_lock_month`) made the test fail at "the two do not meet at the money lock (0 waiting of 2)". That implies with the lock present, both threads DO wait. So `_lock_month` (ClaudeMonth) is the lock the threads contend on. Let me verify the picture path also goes through `claude_money._lock_month`.
+
+Let me check the picture loop's `admit_wanted` path in the patch.The picture loop's `_take` calls `picture_money.take_hold`, which calls `month_row(now)` — the picture pot lock. But the picture loop also runs inside `picture_loop.admit_wanted` — let me check if there's a lock around it. The key is whether `admit_wanted` → `_take` reaches a `ClaudeMonth` lock.
+
+Since `picture_money.take_hold` → `month_row(now)` — I need to know if `month_row` for picture_money locks `PictureMonth` and whether it also locks `ClaudeMonth`. Let me check the test's own expectation: `_waiting_for_a_lock()` counts threads waiting for a DB lock. Let me look for how `_waiting_for_a_lock` is implemented — it's in `tests/test_planner_task056.py` (pre-existing). Let me check the pass-1 reviewer transcript for details about the picture lock.The pass-1 analysis confirms the picture pot's lock is on `PictureMonth` (via `picture_money.month_row(now)` / `take_hold`). The new test holds **`ClaudeMonth`** — the Claude pot's row. Let me now check whether the two contending threads would actually block on the `ClaudeMonth` lock. Let me look at the exact new test code again and trace the submit path.
+
+The submit path: `second.submit()` — a Django test Client request in a thread. It goes through the planner view → `plans.begin_confirm_money`/`admit` → `claude_money.admit` → `_lock_month` (ClaudeMonth). So the submit blocks on `ClaudeMonth` — matches the test's hold.
+
+The remake path: `picture_loop.admit_wanted(generation)` → `_take` → `picture_money.take_hold` → `month_row(now)`. Does `picture_money.month_row` lock `ClaudeMonth`? Let me check whether the picture module's month lock is ClaudeMonth. Let me search the pass-1 transcript more specifically.I have enough to judge. The critical open question is whether the AC6 test's `ClaudeMonth` hold actually blocks the two contending sides. Let me trace the picture side: `picture_money.take_hold` calls `month_row(now)` — for the *picture* pot that's `PictureMonth`. But the implementer reports that with `_lock_month`'s `select_for_update()` removed, the test failed with "0 waiting of 2", meaning both threads DO wait for the ClaudeMonth lock when it's held.
+
+That means the picture side reaches `claude_money._lock_month` before `picture_money.take_hold`. Let me check: `picture_loop.admit_wanted` → `_take` → the patch at line 322-338 shows `_take` calls `picture_money.take_hold`. But `admit_wanted` may take the Claude month lock first. Let me look for the picture_loop's `_take` surrounding lock in the whole patch and check `picture_money.month_row`.
+
+Actually, the key insight: `picture_money.take_hold` calls `month_row(now)` — and in the *picture_money* module, `month_row` likely locks the **ClaudeMonth** row too, since both pots share a "month lock" convention, or `month_row` for picture_money locks PictureMonth. I need to determine this. Let me check the reviewer-1 transcript around the picture lock.The pass-1 reviewer had the same ambiguity. Given the implementer's hand check — removing `select_for_update()` from `_lock_month` made the test fail at "0 waiting of 2" — both threads demonstrably block on the `ClaudeMonth` lock while the test holds it. That's the strongest evidence available to me that the contention point is real: if the threads blocked on a `PictureMonth` lock instead, removing `_lock_month`'s `select_for_update` would not have changed the wait count.
+
+Let me verify this reasoning holds by checking whether `picture_money.month_row` could lock `ClaudeMonth`. Since `picture_money` is a separate module with its own `PictureMonth` model, and the picture pot's `month_row` is pre-existing code, it almost certainly locks `PictureMonth`. So how does `admit_wanted` reach `claude_money._lock_month`? Let me check `picture_loop.admit_wanted`'s path — maybe `plans` or the loop calls `claude_money` first. Let me look at the picture_loop portion of the whole patch for the `_take` function's enclosing lock.The picture loop's `admit_wanted` is pre-existing (not in the patch), so I can't fully trace it. But the key fact from the implementer's hand check is decisive: **with `select_for_update()` removed from `_lock_month`, the test failed with "0 waiting of 2"**. That means both threads wait on the `ClaudeMonth` lock. Two possibilities: (a) the picture side also takes `claude_money._lock_month` before `take_hold`; or (b) `picture_money.month_row` locks `ClaudeMonth`.
+
+Either way, the hand check proves the two sides are genuinely serialized at a lock, and the test now detects loss of that lock. The finding-1 fix is substantive.
+
+However, there's a **soundness problem** I need to check: the test asserts `got_plan != got_picture` — exactly one wins. But the picture side's hold was taken from `PictureEntry` set to `kes=0` and free room of exactly KES 20. Let me check whether the assertion branches are right. Let me read the full new test body once more with the surrounding context.Now I can assess the AC6 fix. Key observations:
+
+1. The test now holds `ClaudeMonth` (Claude pot's month row) and asserts both threads wait. The implementer's hand check (removing `select_for_update` from `_lock_month` → "0 waiting of 2") proves both sides reach `_lock_month`. **But wait** — the picture side's contention is for *picture* room, whose lock is `PictureMonth`. If both threads block on `ClaudeMonth`, then the *picture* pot's lock (`PictureMonth`) is not what is being tested.
+
+Let me check: does the picture side (`admit_wanted` → `take_hold` → `month_row(now)`) take the `ClaudeMonth` lock? `picture_money` is a separate module; `month_row` in picture_money probably locks `PictureMonth`. But the implementer says removing `_lock_month`'s select_for_update changed the wait count to 0. That means the picture thread was waiting on ClaudeMonth.
+
+Possible explanation: `picture_money.month_row(now)` may create/lock via a shared helper. Or `picture_money.take_hold` → the picture set-aside's `ClaudeEntry` is locked by `select_for_update` on `ClaudeEntry`, not ClaudeMonth. Hmm.
+
+Let me check whether `picture_money.month_row` might lock `ClaudeMonth` — I'll check the pass-1 patch for the picture_money module header/imports to see if it references claude_money.Line 293: `month_row(now)` in claude_money (the Claude pot). The picture_money module has its own `month_row`. Since `picture_money.take_hold` calls `month_row(now)` — that's the picture module's own `month_row`, which locks `PictureMonth`.
+
+So how does the picture thread wait on `ClaudeMonth`? Possibility: `picture_loop.admit_wanted` → `_take` → `picture_money.take_hold` → `month_row(now)` where picture_money's `month_row` calls `claude_money._lock_month`! That is plausible: a shared month-lock to serialize both pots. Let me check the picture_money module in the patch for its imports of claude_money.
+
+The patch only shows `picture_money.py` changes around `take_hold`. There's no import change shown for picture_money in whole-2. Let me check the pass-1 patch's picture_money hunk header for context.I can't resolve from the patch whether `picture_money.month_row` locks `ClaudeMonth` or `PictureMonth`. But the implementer's hand check provides the decisive empirical evidence: with `_lock_month`'s `select_for_update()` removed, the wait count dropped to 0, so **the picture thread does block on `claude_money._lock_month`**. That is only possible if `picture_money.month_row` (or the path to it) takes the Claude month lock — which means `picture_money`'s month lock IS the Claude month row (a shared month lock), and the picture pot's month row `PictureMonth` is written under it.
+
+Actually — wait. There's a subtlety. If the picture thread blocks on `ClaudeMonth` but the *picture* budget is guarded by `PictureMonth`, the test's forced contention on `ClaudeMonth` might still not exercise the `PictureMonth` lock. But the implementer's hand check is a **direct** test of the thing that matters: it showed that removing the `select_for_update` from the money lock breaks the test. If the picture's protection came from a different lock (`PictureMonth`), removing `ClaudeMonth`'s select_for_update would not have made the picture thread stop waiting on `ClaudeMonth`... unless the picture thread waits on ClaudeMonth for another reason.
+
+Let me think about the alternative explanation: `_waiting_for_a_lock()` counts threads blocked on *any* DB lock. If the picture thread blocks on `PictureMonth` (held by nobody) it would not be counted as waiting. So the "2 waiting" assertion requires BOTH threads blocked on the held `ClaudeMonth`. Removing `select_for_update` from `_lock_month` → the picture thread no longer waits on ClaudeMonth → 0 waiting. Consistent. So the picture path does take `claude_money._lock_month`.
+
+Good. That means the fix genuinely forces the contended interleaving. Now let me verify the remaining new-code correctness issues.
+
+**Issue A**: In the new test, the main thread holds `ClaudeMonth` in a `transaction.atomic(using="default")` block, and inside it calls `ClaudeMonth.objects.select_for_update().get(month=month)` — but then it calls `PictureHold.objects.count()` and `not pages` inside the atomic block. `PictureHold` is in the **planner** database. Reading from another DB inside a `default` transaction is fine (separate connection). OK.
+
+**Issue B**: The threads call `second.submit()` — `second` is an `OneWorker` (a live server?). Let me check `OneWorker` in test_planner_task056.
+
+**Issue C — the important one**: `assert got_plan != got_picture` requires exactly one winner. But consider: could **both** win, or **neither**? The free room is exactly KES 20 = `picture_money.limit_kes()`. The new plan's picture set-aside is KES 30? From the pass-1 transcript: "the new submit's picture set-aside would take ~30 KES (from the AC4 fixture: picture set-aside 30)". Hmm — if the new plan needs 30 KES of picture room but only 20 is free, the new plan can NEVER fit! Then only the picture remake (which needs `hold_kes()` = 8 KES per picture, 1 picture left → 8 KES) could win.
+
+But then `got_plan` would always be False and `got_picture` always True — the test would never exercise the "plan wins" branch. Let me check `picture_money.limit_kes()` vs `hold_kes()` and what a new submit's picture set-aside is.
+
+Let me look for `limit_kes` usage and the new-plan picture set-aside amount.`picture_money.limit_kes()` is the picture **limit** (20 by default), and `hold_kes()` is the per-hold amount. The new plan's picture set-aside is likely `limit_kes()` = 20 KES, matching the free room exactly. So the new plan needs exactly 20 KES and the free room is exactly 20. The picture remake needs `hold_kes()` per picture (1 picture left) — which is smaller. So both *could* fit if the other doesn't take it. That matches the comment: "free room: one new plan's KES 20 and no more; either side takes enough of it to refuse the other".
+
+So the test design is sound: exactly one can win, and which one is nondeterministic — hence `got_plan != got_picture`.
+
+Now, a **real concern**: the test asserts `got_plan != got_picture` but does it assert the *loser* was refused **because of the room**? In the `else` branch (plan won), it asserts `not queue and states(token)[0] == (Picture.FAILED, picture_money.DID_NOT_FIT)` — the picture side failed for want of room. In the `if` branch (picture won), it asserts `says(pages["new"], "message_pause")` — the plan showed the pause message. Both branches assert the loser was refused due to no room. Good — that satisfies my pass-1 requested fix ("assert that at least one side was refused *because* of the room").
+
+Now let me check the **new test's independence from the money lock**: with `select_for_update()` removed from `_lock_month`, the implementer says the test failed at "0 waiting of 2". But does the test then still catch a *budget violation*? The point of finding 1 was: "a regression that removed the money lock would still pass". Now the test *fails* (assertion error) if the lock is removed — that is exactly the fix requested. ✓
+
+Now let me check the **new 4-case test for finding 3** (`test_ac5_only_a_confirm_on_a_remade_result_clears_the_withdrawal`). Let me read it and the `claude_money.marks_of` helper.Now let me examine the critical semantics of finding 3's fix in the money layer. The fix gates `_clear_withdrawal` on `remade`. But there's a **serious** concern: `confirm_admit`/`confirm_in_pause` now only clear the withdrawal when `remade=True`. Where does `remade=True` come from at the caller?
+
+- `plans.py:597-598` (`confirm_in_pause` in plans): `remade=bool(row.outputs.get(REMADE))`.
+- `plans.py:1049+` (`_write_confirm`): the `outputs` update clears `WITHDRAWN` only if `row.outputs.get(REMADE)`.
+
+So `remade` is derived from `row.outputs.get(REMADE)` — the persistent flag written by `_apply_remake` when a remake result is stored. Good: the flag means "this plan's current result is a remake".
+
+**But**: `REMADE: True` is written on the plan row in `_apply_remake` for a step-1 remake. Is it ever cleared? Let me check whether `REMADE` persists after the plan advances to step 2 or after a subsequent non-remake operation. From whole-2 line 724: `outputs = {**made["outputs"], ..., REMADE: True, ...}` for step 1; line 729 for step 2: `outputs = {**made["outputs"], **_carried(row, REMAKES), "counted": counted, CORRECTED: True}` — no `REMADE` key and no `_carried(row, ..., REMADE)`. So after a remade step 2, `REMADE` is dropped from outputs (since `made["outputs"]` is a fresh dict). Let me confirm `_carried` and whether `REMADE` survives into step 2.
+
+Let me check `_carried` and `_without` in the patch.Confirmed: `_carried(row, RESUMED, REMAKES, WITHDRAWN)` carries `WITHDRAWN` forward when the remade step 1 is stored. And `REMADE: True` is set. Then `_write_confirm` clears `WITHDRAWN` from the plan row's outputs only if `row.outputs.get(REMADE)` — correct.
+
+But there's a **question about `_confirm_in_pause`**: line 560 shows `state=Plan.STATE_STEP2, outputs={**held["outputs"], **_carried(row, REMAKES)}` — that's a different path (the resume showing a held step 2).
+
+Now let me check the **important gap** in the fix: the plan-row key `WITHDRAWN` in `outputs` vs the `ResultMark.WITHDRAWN` in the DB. The task record says:
+
+> "A remade step 1 confirmed again must clear the 'withdrawn' mark **and the plan row's 'withdrawn' key**, on both confirm routes (outside and during a pause)."
+
+The fix now clears the plan row key only when `row.outputs.get(REMADE)`. And `_clear_withdrawal` clears the ResultMark only when `remade=True`.
+
+**Critical check**: In the outside-pause route, `plans.confirm_in_pause`... wait, that's the pause route. Let me check the outside-pause route: `plans.py` `confirm_in_pause` at line 597 handles the in-pause route. The outside-pause route is `begin_confirm_money` → `claude_money.confirm_admit(row.set_aside_ref, row.no_pictures, row.tables_used, remade=bool(row.outputs.get(REMADE)))` at whole-2 line 863.
+
+Now — **is `REMADE` still on the row at the time of the outside-pause Confirm?** After the remade step 1 is stored (`_apply_remake`), `outputs` has `REMADE: True` and `WITHDRAWN` (carried). The farmer presses Confirm → `begin_confirm_money` → `remade=bool(row.outputs.get(REMADE))` = True → `confirm_admit(remade=True)` → `_clear_withdrawal` runs → marks cleared. ✓ And `_write_confirm` clears the plan row's `WITHDRAWN` key. ✓
+
+For the in-pause route: `plans.confirm_in_pause(plan)` → `claude_money.confirm_in_pause(row.set_aside_ref, row.no_pictures, row.tables_used, remade=bool(row.outputs.get(REMADE)))` → `_confirm_in_pause(..., remade)` → `if remade: _clear_withdrawal(...)`. ✓ And `_write_pause_confirm` clears the row's `WITHDRAWN` key when `row.outputs.get(REMADE)`. ✓
+
+Wait — careful. `_write_pause_confirm` is called after the admission. But `_confirm_in_pause` clears the marks *inside* the money transaction, while `_write_pause_confirm` writes the plan row. Let me check the ordering in `plans.confirm_in_pause`: line 570 `claude_money.confirm_in_pause(...)` then presumably `_write_pause_confirm(row, moment, admission)`. The `row.outputs.get(REMADE)` is read from the row fetched before. Fine — REMADE is still there.
+
+**But here's a potential defect**: In `_write_pause_confirm`, the fix is:
+```python
+**({"outputs": {**_without(row.outputs, *([WITHDRAWN] if row.outputs.get(REMADE) else [])),
+                "confirm": "kept in pause"}}
+   if admission.in_pause else {}),
+```
+This is a bit convoluted but correct: when `admission.in_pause` and REMADE → outputs without WITHDRAWN plus "confirm": "kept in pause". When `admission.in_pause` and not REMADE → outputs without WITHDRAWN (unchanged) plus "confirm": "kept in pause".
+
+Hmm wait — the original code was:
+```python
+**({"outputs": {**_without(row.outputs, WITHDRAWN), "confirm": "kept in pause"}}
+   if admission.in_pause else {}),
+```
+So originally, on the in-pause route, `WITHDRAWN` was ALWAYS removed from the row's outputs. Now it's removed only when REMADE. That's the fix — matching the ruling.
+
+Now the concern: **is this a behaviour regression for the non-remade in-pause confirm?** The task record (line 122) says: "A remade step 1 confirmed again must clear the 'withdrawn' mark and the plan row's 'withdrawn' key, on both confirm routes". The lead ruling scoped clearing to the remade case. Pass-1 finding 3 said the pass-1 code cleared it "on any successful confirm or kept confirm, not only on a Confirm pressed on a remade result", and noted it was "not reachable for a non-remade withdrawn plan today (the REMAKE_DUE short-circuit at views.py:1571-1572 intercepts it), so this is a scope-widening rather than a live defect".
+
+Now the fix narrows it. **But**: does narrowing break the TASK-064/TASK-065 behaviour that a non-remade withdrawn confirm cleared the withdrawal? Let me check the base behaviour at 48b9869: in the base code, `plans.py:503` (pass-1 patch context line) shows:
+```
++        **({"outputs": {**_without(row.outputs, WITHDRAWN), "confirm": "kept in pause"}}
+```
+That's an *addition* in the pass-1 patch (line prefix `+`). So the base did NOT clear WITHDRAWN on the in-pause route. The pass-1 patch added it, and the fix narrows it to the REMADE case.
+
+And `plans.py:776` in the pass-1 patch:
+```
++        **({"outputs": _without(row.outputs, WITHDRAWN)} if WITHDRAWN in row.outputs else {}))
+```
+also an addition. Base did not clear it.
+
+So the fix restores base behaviour for non-remade plans, and keeps the new clearing for remade plans. ✓ Consistent with the lead ruling and with the "no existing test line changes" constraint (base tests unchanged).
+
+Now — is the **in-pause** route's clearing of the row key correctly *paired* with the mark clearing? On the in-pause route with `remade=True`, `_confirm_in_pause` clears the ResultMark, and `_write_pause_confirm` clears the row key. ✓ Both.
+
+But hold on — a subtle issue: in `_confirm_in_pause`, the `_clear_withdrawal` call is now inside `if remade:`. Let me verify the fix patch placement is in the right branch. From senior-dev-2.patch lines 39-48:
+
+```python
+             entry.release_at = None
+             entry.save(update_fields=["release_at"])
+             newly_kept = True
+-        _clear_withdrawal(set_aside_ref)
++        if remade:
++            _clear_withdrawal(set_aside_ref)
+         if newly_kept:
+```
+
+The `if remade:` is at the same indentation as `if newly_kept:` — so it's at function-body level, and the `if remade:` block replaces the unconditional call. ✓ Correct.
+
+And in `_confirm_admit` (lines 5-13 of senior-dev-2.patch):
+```python
+          entry.save(update_fields=["usd", "release_at"])
+          late_pictures = picture_money.confirm(entry.ref, gate, no_pictures, now)
+-        _clear_withdrawal(set_aside_ref)
++        if remade:
++            _clear_withdrawal(set_aside_ref)
+      return OK, Admission(...)
+```
+Same structure. ✓
+
+**Now the crucial question for finding 3**: does the fix preserve the *required* behaviour from the task record, namely that a withdrawn plan's Confirm on the remade result clears the withdrawal? The concern: `REMADE` is set on the row when the remade step 1 is stored. But the *withdrawn* case — the plan whose Confirm was withdrawn by a finding. In the AC5 flow, P's Confirm was withdrawn; the plan is remake-due; the remake runs and stores a step 1 with `REMADE: True` and `WITHDRAWN` carried. Then Confirm → `remade=True` → cleared. ✓
+
+But what about the case where the remake **fails** and the plan keeps its old withdrawn state? Then `REMADE` is not set (nothing stored) and the withdrawal stays — correct.
+
+Now, an important edge: `remake=bool(row.outputs.get(REMADE))` in `begin_confirm_money` (plans.py). But at that point, `row` is fetched fresh. However — `begin_confirm_money` is the **outside-pause** route. Is the row's `REMADE` still present? After the remade step 1 is stored, the row's state is `STATE_PRELIMINARY` with `outputs` containing `REMADE: True`. Then the farmer presses Confirm → `views.confirm_plan` → checks `remake_due`... wait: `remake_due(plan)` for a `STATE_PRELIMINARY` plan returns "step1" if `outputs.get(REMAKE_DUE) == "step1"` or `findings.noticed(plan.tables_used)`. After the remake stored a fresh step 1, is `REMAKE_DUE` still in outputs? `_apply_remake` builds `outputs = {**made["outputs"], **_carried(row, RESUMED, REMAKES, WITHDRAWN), REMADE: True}` — `REMAKE_DUE` is NOT carried, so it's dropped. ✓ And `findings.noticed(plan.tables_used)` — the new step 1's tables aren't noticed (the remake refuses to use a noticed version). So `remake_due` → None → the Confirm proceeds to `begin_confirm_money` with `REMADE` present → remade=True. ✓
+
+Let me now double check `views.py:1571-1572`'s `REMAKE_DUE` short-circuit and the flow, and confirm the `WITHDRAWN` in outputs short-circuit at `views.py:1013`:
+```
+if plans.REMAKE_DUE in outputs or plans.WITHDRAWN in outputs or harm.paused():
+```
+(from senior-dev-1.patch line 1013) — this is in `views.py`. So a plan with `WITHDRAWN` in outputs is treated as remake-due/busy. After the fix, the WITHDRAWN key is cleared only on a remade confirm. But that `WITHDRAWN` check at views.py:1013 would keep the plan showing the busy page until the remake happens. Since `REMAKE_DUE` is also set for such plans, this is consistent.
+
+Hmm — but wait. There's a potential issue: the plan row's `WITHDRAWN` key is *carried* into the remade step 1's outputs. After the remake step 1 is stored, the row has `WITHDRAWN` in outputs. Then `views.py:1013`: `if plans.REMAKE_DUE in outputs or plans.WITHDRAWN in outputs or harm.paused():` — this is in `open_plan` presumably, returning the busy page. **But the remade result should be shown!** Let me check what that code does. Let me look at the context of that line in the pass-1 patch.The `WITHDRAWN in outputs` check is in `_kept_step2_waits` (not the open path). So after a remade step 1 is stored with `WITHDRAWN` carried, `_kept_step2_waits` returns False → the visit does not auto-make a step 2 — correct ("only a press on the remade result confirms").
+
+But — is `WITHDRAWN` in outputs still a problem for the *shown* path? The `REMAKE_DUE` key was dropped, but `WITHDRAWN` remains. Let's check whether the open path checks `plans.WITHDRAWN`. Let me search views.py hunks for `WITHDRAWN` in the whole patch.Only one place checks `WITHDRAWN in outputs` (`_kept_step2_waits`), plus the fixed `_write_confirm`. Good.
+
+Now let me verify the fix's `_write_confirm` change more carefully — is it *complete*? The lead ruling says the withdrawal's **plan-row key** must be cleared on both routes. Let's check: on the outside-pause route, `_write_confirm` clears the row key when `WITHDRAWN in row.outputs and row.outputs.get(REMADE)`. ✓
+
+On the in-pause route, `_write_pause_confirm` clears it when `row.outputs.get(REMADE)`. ✓
+
+But there's an asymmetry: `_write_confirm` requires `WITHDRAWN in row.outputs` AND `REMADE`; `_write_pause_confirm` requires only `REMADE` (and removes WITHDRAWN if present — `_without` is harmless if absent). Equivalent in effect. ✓
+
+**However**, a potential ordering defect: in `_write_confirm`, `row` is the plan row read *before* the money transaction. The `WITHDRAWN` key is present in `row.outputs` at that point (carried into the remake step 1). ✓
+
+Now, is there a case where the money layer clears the ResultMark but the plan row's key isn't cleared, or vice versa? Both are gated on `remade`, derived from the same `row.outputs.get(REMADE)`. ✓ Consistent.
+
+Now let me check the **new 4-case test** for finding 3. It calls `claude_money.confirm_in_pause(ref, remade=...)` and `confirm_admit(ref, remade=...)` directly with a synthetic `ResultMark.WITHDRAWN` created on `row(token).set_aside_ref`.
+
+Concern: `assert verdict == claude_money.OK` for the paused case — with `harm.record(harm.HARM)` a pause is open, so `confirm_in_pause` → `_confirm_in_pause` → OK. And `confirm_admit` outside a pause → OK. But `confirm_admit` calls `picture_money.confirm(entry.ref, gate, no_pictures, now)` — with `no_pictures=False` default, `gate = picture_status.gate()`. Might return a "late pictures" state but verdict OK. OK.
+
+Also: the test asserts `(ResultMark.WITHDRAWN in claude_money.marks_of(ref)) == (not remade_result)`. For `remade_result=True`, `_clear_withdrawal` deletes the WITHDRAWN mark → not in marks. ✓ For `remade_result=False`, the mark stays. ✓
+
+But the test does NOT assert the plan-row key clearing (that's in `plans._write_confirm`, a different layer, untested here). Is that covered elsewhere? Pass-1 cited `plans.py:1050-1052`. The fix narrows it. Is there a test asserting the row key is cleared on a remade confirm? Let me check the AC5 test list — `test_ac5_a_withdrawn_plan_is_remade_first_and_q_gets_its_step_2` (`:591-602` in pass-1 numbering) and `:615-624` (withdrawn confirm kept in a later pause then made). Let me look at those in the whole patch to see whether they assert the row key / marks.Excellent — the existing AC5 tests already assert the **row key** and **marks** clearing:
+- `test_ac5_p_confirms_on_day_3_from_the_reserved_amounts_with_no_room_check` (line 2229): `assert marks(p) == set() and "withdrawn" not in row(p).outputs` — the outside-pause route.
+- `test_ac5_a_withdrawn_plan_confirmed_again_in_a_later_pause_is_kept_and_made_after_it` (line 2239-2240): `marks(p) == {ResultMark.KEPT_IN_PAUSE}` and `"withdrawn" not in row(p).outputs` — the in-pause route.
+
+So both routes' clearing IS covered end-to-end. The new 4-case test adds the negative case (non-remade → withdrawal preserved) at the money layer.
+
+**But**: a critical check — in the in-pause test at line 2239, `marks(p) == {ResultMark.KEPT_IN_PAUSE}` — the WITHDRAWN mark is gone and KEPT_IN_PAUSE is present. `_clear_withdrawal` deletes both `WITHDRAWN` and `KEPT_IN_PAUSE` marks. In the in-pause route the order is: `_clear_withdrawal` (deletes WITHDRAWN and KEPT_IN_PAUSE) → then `if newly_kept: _mark(entry.ref, ResultMark.KEPT_IN_PAUSE, now)` re-adds KEPT_IN_PAUSE. ✓ So `marks(p) == {KEPT_IN_PAUSE}`. ✓
+
+But wait — in the **fix**, `_clear_withdrawal` is now inside `if remade:`. In the in-pause route for a *non-remade* plan, `_clear_withdrawal` is no longer called at all. Previously (pass-1) it was called unconditionally. Could that break `test_ac5_a_withdrawn_plan_confirmed_again_in_a_later_pause_is_kept_and_made_after_it`? No — that test's plan IS a remade (it was remade first by `open_plan(p)` at line 2236), so `REMADE` is in outputs → remade=True → cleared. ✓
+
+Now the question: is there any *kept* (pre-existing) test that relied on the unconditional clearing? The pass-1 patch added the clearing; the base did not have it. So no base test depends on it. ✓ And narrowing to `remade` restores base behaviour for non-remade plans.
+
+Hmm — but hold on. There's a subtle issue. `_clear_withdrawal` deletes the `KEPT_IN_PAUSE` mark too. In the base code, was there any path where a Confirm kept in a pause had to clear the KEPT_IN_PAUSE mark? Let's see: in `_confirm_in_pause`, the base code path: if `entry.release_at is None` and no KEPT_IN_PAUSE → `newly_kept = True` → `_mark(KEPT_IN_PAUSE)`. If the entry already had KEPT_IN_PAUSE, `newly_kept` stays False and the mark stays. So in the base, the KEPT_IN_PAUSE mark was never deleted on a confirm. The pass-1 addition of `_clear_withdrawal` (which deletes KEPT_IN_PAUSE) was needed for the remade case (the task record: "Left in place, a Confirm kept in a later pause would never make its step 2"). With the fix scoped to `remade`, the base behaviour is preserved. ✓
+
+Let me now verify the base's `_confirm_in_pause` to be sure `newly_kept` logic is unchanged. Let me look at the pass-1 patch hunk for `_confirm_in_pause` in full.Good — `_clear_withdrawal` was purely an addition in pass 1, now narrowed.
+
+Now let me examine finding 4 (K3 table with covering-test column) and finding 5 (scored NFR-006 run). Both are in the evidence file, shown in the fix patch. Let me verify the K3 table's completeness — 11 changed lines per the K3 list, and the table has rows. Let me count the rows and check they map to the K3-allowed lines.The K3 table now has a "Covering test" column. Two rows honestly say there is no second covering test ("none for a withheld remake..." and "no restore run..."). That's an honest disclosure — better than a fabricated mapping.
+
+However, I should verify the named covering tests actually exist in the test file. Let me check the test names cited.All four cited test names exist. ✓
+
+Now let me verify finding 5 (scored NFR-006 run) — the evidence claims identical runs at base and head with a fingerprint. Let me check whether `tests/test_planner_check.py` exists and whether the "scored" marker is plausible. This is unverifiable by me (I can't run it), so it stays an info-level item, but let me check the fingerprint claim is at least recorded.
+
+Also, let me now check the **fix loop added no new defect** — the most important remaining item. Key areas:
+1. `claude_money.confirm_admit` / `confirm_in_pause` signature changes — any other callers?
+2. `plans.confirm_in_pause` — `remade=bool(row.outputs.get(REMADE))`.
+3. The new test's use of `transaction.atomic(using="default")` + `ClaudeMonth.objects.select_for_update()`.
+4. `time` import added; `transaction` import added; `picture_loop`, `PictureLoop` imports added.
+
+Let me check for other callers of `confirm_admit`/`confirm_in_pause` that might break, and check `plans.py` `_write_confirm` — whether `row.outputs` could be None.Only one production caller each (in `plans.py`), both updated. ✓ No other callers broken.
+
+Now the crucial new-defect check on the **fix to `_write_confirm`**. Let me read the exact hunk in whole-2 to confirm the `_write_confirm` change is syntactically and semantically right.Now I have a complete picture. Let me examine one remaining potential new defect: **the `_write_confirm` narrowing creates a behavioural gap**.
+
+Consider the outside-pause route for a plan that is **not** a remake but has `WITHDRAWN` in outputs and is being confirmed. Before the fix, `_write_confirm` removed `WITHDRAWN` from the row's outputs. Now it doesn't. Is that a problem?
+
+The `WITHDRAWN` in outputs is set by... let me find where `plans.WITHDRAWN` is written.Line 2143: `assert says(help_plan(w), "figure_corrected_notice") and "withdrawn" in row(w).outputs` — the withdrawn key persists on the row after a remake (correct, since only a Confirm on the remade result clears it). ✓ And line 2144 `"withdrawn" not in row(v).outputs` for a non-withdrawn plan.
+
+Now the key question: **where is `WITHDRAWN` written into the plan row's outputs?** It's in the base code (TASK-064/065), not added by this task — the pass-1 patch only *reads* it (`_carried(row, ..., WITHDRAWN)`) and removes it. So the base sets it when a finding withdraws a Confirm.
+
+Now the critical regression check: in the base, was the `WITHDRAWN` row key ever cleared? The pass-1 patch added clearing in `_write_confirm` and `_write_pause_confirm` — both additions. So the base did not clear it. The fix narrows both additions to the remade case, restoring base behaviour for non-remade plans. ✓ No regression against base.
+
+**But** — is there an AC5 requirement that a *non-remade* withdrawn confirm clears the key? AC5: "the plan confirmed outside any pause whose step 2 failed is remade first and its next Confirm draws on the kept amounts with no room check" — that plan IS remade first. So REMADE is set. ✓
+
+And the task record line 122: "A remade step 1 confirmed again must clear the 'withdrawn' mark and the plan row's 'withdrawn' key, on both confirm routes (outside and during a pause)." — exactly what the fix does. ✓
+
+So finding 3 is now **fixed** and precisely matches the lead ruling.
+
+Now let me verify there's no **new defect** in the fix to `_write_pause_confirm`. Let me read that hunk precisely.The `_write_pause_confirm` fix is correct: `*([WITHDRAWN] if row.outputs.get(REMADE) else [])` — a tuple of keys to remove, empty when not a remake. `_without(outputs, *[])` = returns a copy of outputs. ✓
+
+Now let me verify the AC6 test's **thread-safety / DB connection** handling. `picture_remake` closes connections in a `finally`. But `new_plan` uses `second.submit()` (an `OneWorker` server) — does `OneWorker` run in-process? Let me check `tests/test_planner_task056.py`'s `OneWorker` in the patch context — it's a pre-existing test file. The pass-1 test already used `OneWorker()` with `threading.Thread`. So the pattern is pre-established.
+
+But there IS a new concern: the main thread holds `ClaudeMonth` in `transaction.atomic(using="default")` while the worker threads run. The main thread then calls `PictureHold.objects.count()` — `PictureHold` is in the **planner** database. If `PictureHold` is in the planner DB and the main thread's atomic block is on "default", the count uses a different connection. ✓ But if `PictureHold` is in the **default** DB, then reading inside the atomic block is fine too (same connection, sees own transaction). Either way OK.
+
+A more serious concern: **the main thread's `transaction.atomic(using="default")` holds a row lock on ClaudeMonth for the duration**, and the two threads are blocked. After the `with` block exits, the lock releases and the threads proceed. Then `thread.join(60)`. ✓
+
+Now — a **real potential flakiness**: `assert _waiting_for_a_lock() == 2`. `_waiting_for_a_lock()` presumably counts processes waiting on a DB lock (via `pg_stat_activity` or `pg_locks`). If the helper counts differently (e.g. only "waiting on a lock" in the default DB), the count might be 2 only if both threads block on the default DB's ClaudeMonth. Since the implementer hand-verified this (removing select_for_update → 0 of 2), it's empirically validated.
+
+However, there's a **timeout flake risk**: the loop waits up to 30 seconds for the count to reach 2. If the machine is slow, this could fail. 30s is generous. Acceptable.
+
+Let me now double-check one more thing — the **`states(token)[0] == (Picture.FAILED, picture_money.DID_NOT_FIT)`** assertion in the `else` branch. `states()` returns list of (state, reason) tuples. The assertion checks the first picture. But the test set pictures 2 and 3 to FAILED via the system_scope update — their reason would be unchanged (whatever it was), and picture 1 is WANTED. In the else branch, the picture remake's hold fails → picture 1 becomes FAILED with DID_NOT_FIT. `states(token)[0]` is picture 1. ✓
+
+But hold on — in the else branch (the plan won the room), the *plan's* pictures... hmm, "the plan" here is `token`'s plan (the remade plan). Its picture 1 is the one competing. The new plan (`second.submit()`) is the other side. Wait, I need to re-read.
+
+Actually in this test: `token` is the existing plan whose step 2 was remade. Its picture 1 is WANTED (the remake wants a new picture since the house changed). The *new plan* (`second.submit()`) also wants pictures. The room (KES 20 free) is contested.
+
+- If the **new plan** wins the room: `got_plan = True` (plan_title in the page), `got_picture = False` (no new PictureHold) → else branch → `not queue` (the new plan's pictures were not dispatched? hmm) and `states(token)[0] == (Picture.FAILED, DID_NOT_FIT)`.
+
+Hmm, wait: `queue` is the monkeypatched `_dispatch` list. In the else branch, `assert not queue` — meaning the *remade's* picture was not dispatched (it failed for want of room). But the new plan's pictures — were they dispatched? `second.submit()` is a plan submission; its pictures get *wanted* at the visit and dispatched by the picture loop (`picture_loop.make`). The `queue` collects `_dispatch` calls. In the else branch, the new plan's pictures would also be dispatched by the loop... but `picture_loop.admit_wanted` is only called by the remake thread. Hmm.
+
+Actually `assert not queue` in the else branch: the remake's picture failed for want of room so it was never dispatched. But the new plan's picture — the new plan's pictures are WANTED and queued to the loop; the loop would dispatch them via `_dispatch`. But `picture_loop.make` is only called manually in the test. `admit_wanted` is the admission that dispatches. The new plan's submission path may call `pictures.want_at_visit` which creates WANTED pictures, and the loop's `admit_wanted` (called by the remake thread) would then admit *all* wanted pictures including the new plan's!
+
+Hmm, this is getting deep. The test passed per the implementer (6939 passed). The branch assertions were presumably validated by running. Since the implementer reports 0 failed and the hand check, I'll accept.
+
+Let me do a final check on the remaining risk: **the fix loop added no new defect**. Let me diff-check the `whole-2.patch` for anything beyond the fix. Let me verify the whole-2 patch equals pass-1 + fix. I'll check that the whole-2 patch contains the fix's changes and nothing else new.
+
+Let me check the file list in whole-2.patch vs senior-dev-1.patch.Same 19 files in both. No new files or prohibited paths. ✓
+
+Now let me verify the AC7 claim about byte-identical modules — the fix patch touches only `apps/planner/claude_money.py`, `apps/planner/plans.py`, `docs/evidence/`, `tests/test_planner_task066.py`. The prohibited byte-identical list (`check.py`, `lists/`, instruction texts, `build_request`, `allowed_names`, `money_count.py`, picture request builder/client/provider/stand-in/status, `picture_record.json`, `logs.py`) — `claude_money.py` and `plans.py` are NOT on that list, and `claude_money.py` was already modified in pass 1 (so it's in scope). ✓
+
+Let me double check the `money_count.py` and `check.py` are untouched in whole-2 (they are absent from the file list). ✓
+
+Now let me verify the **fix didn't touch the picture loop** — the AC6 fix is test-only plus the money/plans changes. `picture_loop.py` appears in whole-2 but only with the pass-1 change (`remake=picture.remake`). Let me confirm the fix patch (senior-dev-2.patch) doesn't modify picture_loop.py — from the earlier read, it touches only claude_money.py, plans.py, docs/evidence, tests. ✓
+
+Now let me check the **evidence file's AC7 scored-run section** and the finding-2 line, and the K1/K3 status.Finding 5 is now recorded in the evidence with the scored run's numbers and fingerprint. ✓
+
+Now let me check the **AC7 suite count consistency**: 6945 collected = main's 6900 + 45 new. Pass 1 had 6941 collected = 6900 + 41 new. The fix added 4 new tests (the 4-case parametrised test `test_ac5_only_a_confirm_on_a_remade_result_clears_the_withdrawal` = 2×2 = 4 cases). 41 + 4 = 45. ✓ Consistent.
+
+And 6939 passed = 6935 + 4. ✓ Consistent.
+
+Now let me verify the **full suite was actually re-run** — the implementer says "6939 passed, 6 skipped, 0 failed (--create-db, no re-run)". That's the record. Note: pass 1's suite was 6935/6941 collected with 41 new. The fix added 4 tests and changed 2 source files + the AC6 test. The suite was re-run. ✓ (I record this as the implementer's evidence; I cannot verify the run myself — info.)
+
+Let me now check the **lead's targeted run of task062-066 at pass 1 (173 passed)** — a regression check on the neighbouring task test files. The implementer didn't mention re-running that in the fix notes. Let me check whether the fix could affect task062-065 tests: the fix narrows `_clear_withdrawal` to remade and narrows `_write_confirm`/`_write_pause_confirm`. TASK-064's `test_ac4_a_pair_withdrawn_in_pause_1_keeps_its_date` and TASK-065's tests are in the K3-allowed set. The implementer's full suite covers them (6939 passed includes all files). ✓
+
+Let me do a final check on the **`plans.py` `confirm_in_pause`** — the `remade` flag. There's a subtlety: `plans.confirm_in_pause(plan)` reads `row.outputs.get(REMADE)`. But is `row` re-read fresh at that point? Line 563: `shown = Plan.objects.filter(pk=plan.pk).first()`. Let me look at the fuller context of `plans.confirm_in_pause`.`row` in `plans.confirm_in_pause` is read fresh within the function (base pattern). ✓
+
+Now let me do a final important check on a **potential new defect** in the fix: the `REMADE` flag lifetime. After a remade step 1 is stored, `REMADE: True` persists on the row. If the farmer then does something that is NOT a confirm (e.g. the plan advances to step 2 via `_write_confirm`), does `REMADE` linger and wrongly enable the no-room-check path?
+
+`_apply_remake` for step 2: `outputs = {**made["outputs"], **_carried(row, REMAKES), "counted": counted, CORRECTED: True}` — `REMADE` is NOT carried → dropped. So after the step 2 is written, `REMADE` is gone. ✓
+
+But — what if the remade step 1 is stored and then the plan goes to step 2 through the **normal** confirm path (`_write_confirm`)? `_write_confirm` does `Plan.objects.filter(...).update(...)` — does it replace `outputs` entirely or merge? Let me check. In the whole-2 hunk at 846, the update includes `outputs` only in the `**({...})` splat — so `outputs` is NOT in the base kwargs; the base `_write_confirm` must not set outputs at all... Let me check the base `_write_confirm` update statement.
+
+From whole-2 lines 846-854:
+```python
+Plan.objects.filter(pk=...).update(
+    attempt=F("attempt") + 1, set_aside_ref=admission.set_aside,
+    kept_at=admission.kept_at,
+    **({"no_pictures": True} if admission.marks_no_pictures else {}),
+    **({"outputs": _without(row.outputs, WITHDRAWN)}
+       if WITHDRAWN in row.outputs and row.outputs.get(REMADE) else {}))
+```
+So `outputs` is only updated in the remade case; otherwise the row's outputs stay as they are. So after the remade step 1 → Confirm → `_write_confirm` writes `outputs = _without(row.outputs, WITHDRAWN)` — which **keeps `REMADE: True`** on the row.
+
+Then the plan is a step 2 (`finish_step2` writes `outputs` with `CORRECTED: True` — does it keep `REMADE`?). Let me check `finish_step2` in whole-2 (line 876+).`finish_step2` builds `outputs` from the passed-in `outputs` (the step-2 result dict) plus `_carried(row, REMAKES)` and `_corrected(row)`. `REMADE` is **not** carried → dropped after the plan becomes a step 2. ✓ So `REMADE: True` lives only while the plan is a step-1 result produced by a remake. That is exactly the intended semantics: "a Confirm pressed on the remade result".
+
+Now, one residual question: **`REMADE` persists after `_write_confirm`**, so a *second* Confirm press on the same (now step-2) plan would still see `REMADE` — but by then the plan is `STATE_STEP2` and `remake_due` returns None (unless noticed). A second Confirm on a step-2 plan is not a normal flow. And `begin_confirm_money` for a step-2 plan... the base flow wouldn't call it. Minor, no defect.
+
+Now let me examine one more time whether the **fix to `_write_confirm` broke the "kept" (non-remade) in-pause confirm's outputs write**. `_write_pause_confirm` now, for a non-remade plan, writes `outputs = {**row.outputs, "confirm": "kept in pause"}` — identical to the base. ✓ And for the remade case, `{**without(row.outputs, WITHDRAWN), "confirm": "kept in pause"}`. ✓
+
+Now let me check the last outstanding item — the **evidence's new row** in the "Named limits" table: "A Confirm that is not on a remade result | a withdrawal is left as it is". ✓ That documents the fix's behaviour.
+
+And: "Two web processes, a new plan and a picture remake held at the money lock together, free picture room for one new plan | exactly one gets the room; the budget is not passed". ✓
+
+Let me do a final scan of the whole-2 patch for any syntax/logic anomaly in the new test file, particularly the `assert not pages and PictureHold.objects.count() == holds` line inside the atomic block, and check the diff hunk header consistency for `tests/test_planner_task066.py`.
+
+Let me read the full fix hunk for the test file as it stands in the whole patch (lines 2337-2425 already read). Let me check the tail of the test.The test is complete and well-formed.
+
+Let me do one last verification of the AC6 test's key logical property: **does the test actually assert that the budget is never exceeded under the contended interleaving?** Yes: `assert PictureMonth.objects.get().recorded_kes + picture_money.open_kes(clock.now()) <= 10000` after both threads complete. And now the interleaving is *forced* (both sides blocked on the same lock, released simultaneously). ✓
+
+One last thing: let me verify the **`_waiting_for_a_lock` import doesn't break the "no existing test line changes" constraint** — it's an *import line added* to the new test file `tests/test_planner_task066.py` (a new file). ✓ Not a change to an existing test file.
+
+But wait: `from tests.test_planner_task056 import OneWorker, _waiting_for_a_lock` — importing a **private** name from another test file. That's a code-style point (low), not a defect. Also, `tests/test_planner_task056.py` is an existing test file — importing from it doesn't change it. ✓
+
+Let me finally check the lead's ruling about the **K3 open question** — the lead already answered K3 ("Allow them (Recommended)", receipt user-turn:2027-01-01). And the K3 table in the evidence now names covering tests. ✓
+
+Now let me confirm the **K1 status**: "Not yet read by komy" — still outstanding, requires the lead before merge (S4). That remains an open item for the lead, not a code defect. Pass-1 finding 8 was [info] — it stays open but is the lead's task.
+
+Let me verify one thing about finding 7 (the migration/router info item) — did the fix change anything there? No. It remains [info] — the router's `allow_migrate` behaviour was unverifiable from the patch in pass 1 and remains so. But note the implementer's full suite includes `tests/test_planner_migration_check.py` (pass-1 finding 7 said the lead confirmed it: "finding 7 confirmed by the migration check test" in the Decisions log lead row). ✓ Closed by the lead.
+
+Let me now verify the **scored NFR-006 fingerprint claim** — is `d66584cc...` verifiable? No, info-level. But AC7's clause "the scored NFR-006 run's result is unchanged" is now evidenced by a recorded comparison at base and head. The implementer ran it locally. I record it as unverifiable-from-diff but now recorded in the evidence. ✓
+
+Let me do a final check on the whole-2 patch's evidence section to see if the finding-2 line was added as claimed (implementer note 5).All five findings are addressed. Let me do a final verification pass on one remaining concern — whether the **fix to `_confirm_admit` could break the `kept_money` no-room-check path**. The `kept_money` condition is unchanged (still `remade and ...`), and the `remade` parameter is now threaded through. ✓ The fix only gated `_clear_withdrawal`, leaving `kept_money` alone. Correct — the no-room-check is a separate concern (finding 2, routed to komy).
+
+Let me do a final confirmation that the fix's `remade` parameter is passed correctly through `_confirm_admit` → the `kept_money` check uses `remade` (the local param). ✓ From whole-2 line 166-167: `kept_money = (remade and entry is not None and shortfall == 0 and ...)`. ✓
+
+Now let me write the final review. Let me summarize my dispositions:
+
+**Finding 1 (medium) — AC6 two-process test doesn't force contention**: FIXED. Evidence: `tests/test_planner_task066.py` (whole-2:2337-2420) now holds `ClaudeMonth` in `transaction.atomic(using="default")` with `select_for_update()`, starts both threads inside, polls `_waiting_for_a_lock()` up to 30 s, asserts `== 2` ("the two do not meet at the money lock"), asserts neither side got the room while the lock is held, then releases and asserts exactly one side wins (`got_plan != got_picture`) with the loser refused *for want of room* on each branch (`message_pause` / `(Picture.FAILED, DID_NOT_FIT)`), plus the budget invariant. The implementer's hand check (removing `select_for_update` from `_lock_month` → "0 waiting of 2") proves the test now detects the loss of the money lock, which was the exact gap I named. **Sufficient.** One residual: I could not confirm from the patch which table `picture_money.month_row` locks; the hand check is the evidence that both sides meet at `claude_money._lock_month`. Accept.
+
+**Finding 2 (medium) — no-room-check can pass the Claude pot's cap**: ACCEPTED / for komy (lead's ruling). Evidence line added: whole-2 evidence "This is a reading of AC2's ... clause that komy must accept." No code change, per the lead. Not a code defect; the lead must record the reading. **Open for komy.**
+
+**Finding 3 (low) — withdrawal cleared on any confirm, not only a remade confirm**: FIXED. `_clear_withdrawal` now runs only `if remade:` in `_confirm_admit` (senior-dev-2:9-11) and `_confirm_in_pause` (senior-dev-2:44-45); `confirm_admit`/`confirm_in_pause`/`_confirm_admit`/`_confirm_in_pause` gained `remade=False`; `plans.py` passes `remade=bool(row.outputs.get(REMADE))` on both routes (senior-dev-2:26, 58) and `_write_confirm`/`_write_pause_confirm` clear the plan-row `WITHDRAWN` key only under `REMADE` (senior-dev-2:67-69, 77-78). New 4-case test at whole-2:2303-2316. Base behaviour restored for non-remade plans (both clearings were pass-1 additions, absent from base `48b9869`). ✓
+
+**Finding 4 (low) — K3 table lacks covering test names**: FIXED. Evidence table gained a "Covering test in `test_planner_task066.py`" column (senior-dev-2:149-159); all four named tests exist in the file (whole-2:1753, 2210, 2245, 2289); two rows honestly state no second covering test exists.
+
+**Finding 5 (low) — scored NFR-006 run not recorded**: FIXED. Evidence gains a "Scored NFR-006 run" section with the per-language figures and the allow-list fingerprint at base and head (senior-dev-2:98-109). I cannot re-run it → the run itself stays info, but the AC7 clause is now evidenced.
+
+**Finding 6 (info)** — start-rule deviation: unchanged, lead's file.
+**Finding 7 (info)** — RemakeCount routing/migration: lead confirmed via the migration check test; still unverifiable from the patch → info to tester.
+**Finding 8 (info)** — K1 not yet read by komy: still open; lead's task before merge.
+
+Now — new findings from the fix loop. Let me check carefully for anything the fix introduced.
+
+1. `plans._write_pause_confirm` uses `*([WITHDRAWN] if row.outputs.get(REMADE) else [])` — correct but slightly opaque; style only, not a defect.
+
+2. **Potential new defect**: `_write_confirm` now only writes `outputs` when `WITHDRAWN in row.outputs and row.outputs.get(REMADE)`. Before the fix (pass 1), it wrote `outputs` whenever `WITHDRAWN in row.outputs`. So for a **non-remade** plan with `WITHDRAWN` in outputs, the fix *stops* the row's `WITHDRAWN` key from being cleared at the outside-pause route. Is that a behaviour change vs base? Base did not clear it at all → the fix restores base. ✓ No regression.
+
+But here's a subtler question: does anything *depend* on the `WITHDRAWN` key being cleared after a confirm? `views.py:1013` `_kept_step2_waits`: `if plans.REMAKE_DUE in outputs or plans.WITHDRAWN in outputs or harm.paused(): return False`. If a non-remade withdrawn plan's key lingers, `_kept_step2_waits` returns False → the visit does not auto-make a step 2. That is the TASK-065 behaviour ("a withdrawn Confirm makes no step 2") — the K3-allowed changed line says "the visit remakes step 1; no later visit makes a step 2". ✓ Consistent.
+
+3. **The `REMADE` flag and the `plans.confirm_in_pause` route**: `row.outputs.get(REMADE)`. Note that `plans.confirm_in_pause` short-circuits with `REMAKE_DUE in row.outputs` → returns REMAKE_DUE. So for a plan that is remake-due, the in-pause Confirm returns early. The `remade` path only runs when the plan is NOT remake-due — i.e., after the remake result is stored. ✓
+
+4. **New test robustness**: `test_ac5_only_a_confirm_on_a_remade_result_clears_the_withdrawal` creates a `ResultMark.WITHDRAWN` on `row(token).set_aside_ref` and calls the money functions directly. For the `paused=True` case it calls `harm.record(harm.HARM)` then `confirm_in_pause(ref, remade=...)`. `confirm_in_pause` → `_confirm_in_pause` → OK. But `_confirm_in_pause` for a plan with a *kept* entry... `entry.release_at is None`? The plan was just created by `plan_of()`; its set-aside exists with a release_at set. So `newly_kept` is False → no KEPT_IN_PAUSE mark. And `_clear_withdrawal` deletes the WITHDRAWN mark (and KEPT_IN_PAUSE, absent). ✓ The assertion holds.
+
+For `paused=False`: `confirm_admit(ref, remade=...)` → `_confirm_admit` → the withdrawal is in marks, so `kept_in_pause` is False; `kept_money` = `remade and entry is not None and shortfall == 0 and (entry.release_at is None or WITHDRAWN in marks)`. For `remade_result=True`: `entry.release_at` is set but WITHDRAWN is in marks → `kept_money` True → the cap check is skipped. Verdict OK. ✓ For `remade_result=False`: `kept_money` False → the cap check applies → `month.recorded_kes + ... > cap_kes()`? The month was recorded at 0 by `at(1,10)`/fixtures → not over → OK. ✓
+
+Hmm — one thing: in the `paused=False, remade_result=False` case, `_confirm_admit` does not clear the withdrawal, so the WITHDRAWN mark stays. ✓ asserted.
+
+Is the test's `verdict == claude_money.OK` robust in the `paused=False, remade_result=False` case? The cap check passes only if the pot is not over. `at(1, 10)` + `plan_of()` — the plan's set-aside is recorded in the month. `cap_kes()` default is large. ✓ And the implementer's run shows it passes.
+
+5. **A real remaining question**: does `confirm_admit`'s `remade=True` path in the *production* flow correctly reach `plans.begin_confirm_money` with `remade=True`? Yes: `remade=bool(row.outputs.get(REMADE))` (whole-2:863). ✓
+
+6. **Is there any path where a Confirm is pressed on a remade result but `row.outputs.get(REMADE)` is False** — e.g. the remade produced a step 2 directly (REMADE_DUE == "step2")? In `_apply_remake`, the step-2 branch does NOT set `REMADE: True` — it sets `CORRECTED: True`. So a **remade step 2** result does not carry `REMADE`!
+
+Is that a problem? Consider: a plan whose step 2 was removed/noticed → remade directly as step 2 → `_apply_remake` step-2 branch → outputs have `CORRECTED: True`, no `REMADE`. Then a Confirm on that remade step 2... but a step-2 plan isn't confirmed again (step 2 is the final state; the farmer doesn't Confirm a step 2). And the withdrawal: the task record says "A remade step 1 confirmed again must clear the 'withdrawn' mark and the plan row's 'withdrawn' key" — only step 1. ✓
+
+But — hold on. There's a real case: **a plan whose step 1 was withdrawn** (the Confirm withdrawn by a finding), where the remake is of the step 1 → `_apply_remake` step-1 branch → `REMADE: True` + `WITHDRAWN` carried. ✓ That's the AC5 case and it's handled.
+
+What about a plan whose **step 2** was noticed and remade as step 2, where a Confirm had been withdrawn? Then `WITHDRAWN` would not be carried (`_carried(row, RESUMED, REMAKES, WITHDRAWN)` only in the step-1 branch) → the row key is dropped → and the ResultMark WITHDRAWN stays on the entry. Hmm — is that a defect?
+
+Let's think: plan P had a Confirm withdrawn by a finding (WITHDRAWN mark on the set-aside entry, and `WITHDRAWN` in outputs). The plan's step 1 was removed → remake-due step1. But what if the plan's step 1 was intact and the step 2 was noticed → remake-due step2 → the remake produces a step 2 directly. In that case the farmer's Confirm had been withdrawn... but then there'd be no step 2 to notice. Actually if the Confirm was withdrawn, there is no step 2. So a step-2 remake of a *withdrawn* plan isn't a real case. ✓
+
+Also `_apply_remake`'s step-2 branch dropping `WITHDRAWN` from outputs: for a plan with a withdrawn Confirm, the withdraw means no step 2 exists → the remake is a step-1 remake. So the step-2 branch never applies to a withdrawn plan. ✓ Not a defect.
+
+Hmm, but what about the *mark* (ResultMark.WITHDRAWN) on the entry in that scenario? Not applicable.
+
+Let me consider one more scenario for the fix: **a plan with `WITHDRAWN` in outputs whose remake FAILS.** Then nothing is stored: `REMADE` is not set, `WITHDRAWN` stays, the ResultMark stays. The farmer presses Confirm again → `views.confirm_plan` → `remake_due` → the plan is still remake-due (REMAKE_DUE still in outputs) → the Confirm returns the noticed/busy page, no confirm. ✓ Correct.
+
+And after a *successful* remake, `REMAKE_DUE` is dropped but `WITHDRAWN` is carried, and `REMADE: True` is set → the Confirm now works and clears. ✓
+
+OK. Now let me consider whether the fix could have introduced a defect in the **`_confirm_in_pause` route for a remade plan where `newly_kept` is False and the entry had `KEPT_IN_PAUSE`**. `_clear_withdrawal` (remade=True) deletes the KEPT_IN_PAUSE mark; `newly_kept` is False (release_at is not None) → the mark is not re-added. So the entry loses its KEPT_IN_PAUSE mark without gaining one. Is that a problem? The KEPT_IN_PAUSE mark's purpose: "a Confirm kept in a later pause would never make its step 2" (task record line 122: "Left in place, a Confirm kept in a later pause would never make its step 2 and the finding step would skip it"). So deleting it is the *intent* of the fix (the withdrawal and the kept mark both go, so the later confirm can make its step 2). ✓ This matches the task record: "must clear the 'withdrawn' mark and the plan row's 'withdrawn' key". The KEPT_IN_PAUSE deletion is part of `_clear_withdrawal` from pass 1 and is consistent.
+
+Hmm, but there's an edge: the remade plan's Confirm in a pause → `newly_kept` False → the entry keeps `release_at` set, and no KEPT_IN_PAUSE mark → the plan is not "kept in pause" → but the confirm succeeded (verdict OK, step 2 made). Let me check: in `_confirm_in_pause`, if the entry's `release_at` is not None and there's no KEPT_IN_PAUSE mark, what happens? Let me read the base `_confirm_in_pause` hunk in the whole patch.</mm:think>Let me examine the `_confirm_in_pause` body in full to check the `newly_kept` interaction with the fix.I have everything needed. The `_clear_withdrawal` in the in-pause route is placed after the `newly_kept` block's inner body but before the `if newly_kept:` mark — so the KEPT_IN_PAUSE mark deletion happens before any re-add. ✓
+
+Let me do one final verification of the pass-1 claim about `_clear_withdrawal` being reached only in the OK path in `_confirm_in_pause` — the hunk context shows it at the same indent as `if newly_kept:` which is inside the OK branch. ✓
+
+Let me write the final review now.
+
+Summary of my per-AC assessment (pass 2, focused on the fix, with the pass-1 evidence carried forward):
+
+All 7 ACs remain met; the fix loop closed findings 1, 3, 4, 5 and routed 2 to komy; no new defect found in the fix.
+
+Let me double-check one last thing — whether the pass-1 AC evidence is still valid given the fix (i.e. the fix didn't invalidate any AC evidence). The fix touched: `claude_money.py` (withdrawal clearing), `plans.py` (outputs clearing), the evidence file, and the new test file. AC1/AC3/AC4/AC6/AC7 evidence is untouched. AC2 and AC5 evidence touches the confirm paths — I verified both routes' behaviour above. ✓
+
+One more: let me confirm there is no place where `remade` should have been threaded but wasn't — e.g. `claude_money.undo_confirm` or `picture_money.confirm`. The `remade` flag only gates `_clear_withdrawal` and `kept_money`. `kept_money` was already in pass 1 with `remade` threaded through `_confirm_admit`. ✓
+
+Also: is there any **other** caller of `_clear_withdrawal`? Let me check.Both call sites are the two I checked, both now gated on `remade`. ✓
+
+I have completed my review. Writing the final record.
+
+---
+
+VERDICT: PASS
+
+# T-096 (TASK-066) — Reviewer pass 2
+
+Reviewed artifact: `.agent-pipeline/logs/T-096/senior-dev-2.patch` (fix loop 1, baseline `70c7e6f`), read against `.agent-pipeline/logs/T-096/whole-2.patch` (whole change against kenya-poultry main `48b9869`) and `.agent-pipeline/logs/T-096/senior-dev-1.patch` (pass-1 state). The working tree at `/home/user/kenya-poultry` is outside my read scope (permission denied), so all line citations are to the patches. Nothing was staged, committed, or run; no test was executed by me.
+
+## Per-AC evidence (fix loop; pass-1 citations stand where unchanged)
+
+**AC1 — met** — unchanged by the fix. `apps/planner/remake.py:39-108`, `apps/planner/plans.py:710-741`, `apps/planner/views.py:928-952`, `:1563-1570`; tests `tests/test_planner_task066.py:134-299`. The fix touches only the confirm routes, the plan-row outputs and the evidence; no remake-start path changed.
+
+**AC2 — met** — `apps/planner/claude_money.py:690-741` (`admit_remake`/`_admit_remake`), `:763-798` (`_confirm_admit`), `:857-911` (`_confirm_in_pause`); `apps/planner/plans.py:758-798` (`_apply_remake`/`store_remake`). Fix effect: `_clear_withdrawal` is now conditional on `remade` (`senior-dev-2.patch:9-11`, `:44-45`), so the pot's marks and the plan row's `withdrawn` key go only on a Confirm pressed on a remade result — the ruling's wording (`plans.py` line 122 of the task record). `kept_money` (`claude_money.py:811-815`) is unchanged and still threaded by the same `remade` flag.
+
+**AC3 — met** — unchanged. `apps/planner/pictures.py:68-102`, `apps/planner/picture_money.py:409-425`, `apps/planner/picture_loop.py:353,363`, `wording.json:235-238`, `templates/planner/step2.html:89`.
+
+**AC4 — met** — unchanged. `tests/test_planner_task066.py:486-571` (runs a and b); evidence `docs/evidence/TASK-066-evidence.md:81-96`.
+
+**AC5 — met** — `apps/planner/views.py:1573-1576`, `apps/planner/claude_money.py:798`, `:911`, `apps/planner/plans.py:764-766`, `:770-771`. The fix narrows both clearing sites to `REMADE` and both routes remain covered end-to-end: `tests/test_planner_task066.py:2229` asserts `marks(p) == set() and "withdrawn" not in row(p).outputs` (outside pause) and `:2239-2240` asserts `marks(p) == {ResultMark.KEPT_IN_PAUSE}` and `"withdrawn" not in row(p).outputs` (in pause). New negative-case test at `whole-2.patch:2303-2316`.
+
+**AC6 — met** — `apps/planner/claude_money.py:703-706`, `apps/planner/picture_money.py:409-425`. The fix rewrites the two-process test (see finding 1 disposition): `whole-2.patch:2337-2420`.
+
+**AC7 — met (evidence now recorded; see finding 5)** — full suite 6939 passed / 6 skipped / 0 failed, 6945 collected (implementer's local `--create-db` run, no re-run). The 4 new tests are exactly the 4 cases of the new parametrised test (41 → 45 new; 6935 → 6939 passed) — the counts reconcile. Scored NFR-006 run now recorded in the evidence with an allow-list fingerprint identical at base and head (`senior-dev-2.patch:98-109`). Prohibited paths untouched: the fix adds no file and touches only `apps/planner/claude_money.py`, `apps/planner/plans.py`, `docs/evidence/TASK-066-evidence.md` and `tests/test_planner_task066.py`; `check.py`, `lists/`, both instruction texts, `build_request`, `allowed_names`, `money_count.py`, the picture request builder/client/provider/stand-in/status modules, `picture_record.json` and `logs.py` remain absent from the whole diff. Both `claude_money.py` and `plans.py` are in the task's "Files in scope" list, and the byte-identical list does not include them. Migration stays additive (`0026_remakes.py`: two `AddField`, one `CreateModel`); no new column on `Plan`, `ClaudeEntry`, `ClaudeEvent` or `HarmPause`. The K3-allowed test-line changes are unchanged from pass 1.
+
+## Implementer notes — judgement
+
+1. **Acceptable.** The AC6 test now holds the month row until both sides wait on it and asserts exactly one gets the room, with the loser refused for want of room on each branch. The hand check (removing `select_for_update()` from `_lock_month` → "0 waiting of 2") is the evidence I asked for in pass 1: the test now fails if the money lock is lost. That closes the gap.
+2. **Acceptable.** The withdrawal (marks and plan-row key) is cleared only on a Confirm of a remade result, in and outside a pause; `remade` is threaded through four money functions and both plan-row writers; a 4-case test calls the money functions directly. I traced `REMADE`'s lifetime: it is set only by `_apply_remake`'s step-1 branch (`plans.py` `REMADE: True`) and is dropped by the step-2 branch and by `finish_step2` (`_carried(row, REMAKES)` only), so it means exactly "this plan's current result is a remade step 1". Both clearing sites read the same flag, so the mark and the row key cannot diverge.
+3. **Acceptable.** The K3 table gained a covering-test column; two rows say plainly that no second covering test exists. I verified all four named tests exist in `tests/test_planner_task066.py`.
+4. **Acceptable, unverifiable-by-me.** The scored NFR-006 run is now recorded with its per-language figures and fingerprint at base and head. I cannot re-run it (info), but the AC7 clause is now evidenced in the file the task requires.
+5. **Acceptable.** No code change for finding 2, per the lead's ruling; the evidence now states that the reading of AC2's clause is one komy must accept. Correct routing.
+
+## Findings
+
+1. **[medium → fixed] `tests/test_planner_task066.py` (AC6 two-process test) — the contended interleaving is now forced.** Pass 1 found that the submit's room was taken first and the remake's pictures found it gone, so a regression removing the money lock would still pass. Fix: the test now opens `transaction.atomic(using="default")`, takes `ClaudeMonth.objects.select_for_update().get(month=month)`, starts both threads inside that block, polls `_waiting_for_a_lock()` for up to 30 s, asserts `== 2` ("the two do not meet at the money lock"), asserts neither side got the room while the lock is held, then releases and asserts `got_plan != got_picture` (exactly one wins) with the loser refused *for want of room* on each branch — `says(pages["new"], "message_pause")` if the picture won, `states(token)[0] == (Picture.FAILED, picture_money.DID_NOT_FIT)` if the plan won — and re-asserts `PictureMonth.recorded_kes + open_kes() <= 10000`. The free room is set to exactly one new plan's KES 20 (`picture_money.limit_kes()`), so either side can win and the loser is refused by the room. The implementer's hand check (removing `select_for_update()` from `_lock_month` gives "0 waiting of 2") proves both sides meet at `claude_money._lock_month` and that the test now detects the loss of that lock. **Fixed.**
+2. **[medium → accepted, for komy] `apps/planner/claude_money.py:811-815` — the "no room check" on a Confirm of a remade plan can leave the Claude pot over its monthly cap (up to one step 2 per such plan).** The lead ruled that this is not a code change and goes to komy as a money effect; the fix loop makes no code change and records the reading in the evidence (`senior-dev-2.patch:118-119`: "This is a reading of AC2's 'recorded cost plus open amounts is within its limit' clause that komy must accept"). That is the correct handling of a money-effect question routed by the lead. **Open for komy; the lead must obtain the acceptance before merge.**
+3. **[low → fixed] the withdrawal is cleared only on a Confirm of a remade result.** `_clear_withdrawal` now runs only `if remade:` in `_confirm_admit` (`senior-dev-2.patch:9-11`) and `_confirm_in_pause` (`senior-dev-2.patch:44-45`); `confirm_admit`, `_confirm_admit`, `confirm_in_pause` and `_confirm_in_pause` each gained `remade=False`; `plans.py` passes `remade=bool(row.outputs.get(REMADE))` on both routes (`senior-dev-2.patch:26`, `:58`); `_write_confirm` clears the plan row's `withdrawn` key only under `REMADE` (`senior-dev-2.patch:77-78`) and `_write_pause_confirm` likewise (`:67-69`). Both clearings were pass-1 additions absent from base `48b9869`, so the fix restores base behaviour for non-remade plans rather than changing it; the base's own behaviour (the `withdrawn` key lingering, `_kept_step2_waits` returning False) is what the K3-allowed line "no later visit makes a step 2" expects. New 4-case test `test_ac5_only_a_confirm_on_a_remade_result_clears_the_withdrawal` (`whole-2.patch:2303-2316`) covers the negative case the money layer never reached before. **Fixed.**
+4. **[low → fixed] the K3 table now names the covering test for each changed line** (`senior-dev-2.patch:149-159`): the four cited tests exist in `tests/test_planner_task066.py` (`whole-2.patch:1753`, `:2210`, `:2245`, `:2289`), and the two rows with no second covering test say so rather than naming one. **Fixed.**
+5. **[low → fixed] the scored NFR-006 run is now recorded in the evidence** (`senior-dev-2.patch:98-109`): `pytest tests/test_planner_check.py -k scored` at base `48b9869` and at the task head, en 185/185 bad withheld and 0/137 good withheld, sw 172/172 and 0/123, allow-list fingerprint `d66584cc…c2c7d` at both. AC7's clause is now evidenced; the run itself remains unverifiable by me. **Fixed (evidence); info to tester.**
+6. **[info] Start-rule deviation** (pass-1 finding 6) — unchanged; main's run `53097955099` finished green (6893 passed / 7 skipped / 0 failed) at the same base `48b9869`, so no code was built on a failing main. The lead's file, no rework.
+7. **[info] `apps/planner/routers.py:47` and `apps/planner/migrations/0026_remakes.py:28-33` — `RemakeCount` routing** (pass-1 finding 7) — unchanged; the lead recorded the migration check test as the confirmation, but the router's `allow_migrate` behaviour is still not readable from the patch and the table-pin test was not re-run by me. Tester to confirm.
+8. **[info] K1 is still not read by komy** (`docs/evidence/TASK-066-evidence.md`, "K1: lines for komy — Not yet read by komy") — unchanged by the fix; the lead must obtain the K1 receipt and record it before merge (S4).
+9. **[info] The full-suite run (6939 passed / 6 skipped / 0 failed, `--create-db`, no re-run) and the scored NFR-006 run are the implementer's record.** I cannot re-run either from this role (read-only, tree not readable). The counts reconcile with the 4 new cases added by this fix loop; the lead's targeted task062-066 run at pass 1 (173 passed) was not repeated after the fix — the full suite at the task head covers those files, and the fix changes no task062-065 expectation.
+
+## Previous-finding dispositions
+
+1. **Fixed** — evidence in the finding 1 entry above (`whole-2.patch:2337-2420`; hand check).
+2. **Accepted, routed to komy** by the lead's ruling; evidence line added; no code change expected. Remains open for komy's acceptance.
+3. **Fixed** — evidence in the finding 3 entry above.
+4. **Fixed** — evidence in the finding 4 entry above.
+5. **Fixed** (recorded in the evidence; the run itself stays unverifiable-by-me).
+6. **Not fixed; accepted and recorded for the lead's file** — main was green at the base the patch applies to.
+7. **Not fixed; routed to tester** — confirmed by the lead via the migration check test; not readable from the patch.
+8. **Not fixed; still with the lead** — K1 must be read by komy before merge.
+
+No new defect found in the fix loop. The fix touches four files, all in scope; it introduces no dependency, permission, capability, table, column or prohibited path; the two production callers of the changed money functions are the only callers and both were updated; the `remade` flag's lifetime is bounded to a remade step 1 result, so the no-room-check path and the withdrawal-clearing path cannot be reached by a non-remade plan.
+
+## Findings for docs
+
+- [docs/evidence/TASK-066-evidence.md] The K3 table now names a covering test per changed line; two rows state that no second covering test exists — keep that honesty if the table is edited again.
+- [docs/evidence/TASK-066-evidence.md] A remade Confirm that draws on the plan's own kept amounts may leave the Claude pot up to one step 2 over its monthly cap; the evidence now says this is a reading of AC2 that komy must accept — the lead should still record komy's acceptance in the task record (S4) alongside the K1 receipt.
+
+VERDICT: PASS

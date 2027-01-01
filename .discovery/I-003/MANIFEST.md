@@ -10,12 +10,12 @@
 Initiative: I-003
 Title: Rental home app with checked video tours (Kenya first, Qatar later)
 Created: 2026-12-18T08:27:53Z
-Status: slicing
-Current-owner: delivery-slicer
+Status: delivery-approval
+Current-owner: human:komy (product-owner)
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: gate 5 reopened by komy: Record komy's accepted residual risks RISK-125 (Q-199 key exposure) and RISK-126 (Q-203 cost exposure) in the delivery map so pex can record their acceptance. Content unchanged.; invalidated: delivery/v006 handoff/v009 → next: delivery-slicer
+Latest-handoff: delivery v009 frozen, v006 plus RISK-125 and RISK-126 defined in the map and linked from SLICE-015 → next: human:komy (product-owner)
 
 ## Profile
 Profile: sensitive
@@ -108,7 +108,8 @@ Current-handoff: v009
 | handoff/v012 | handoff | v012 | sha256:ecb6f42c5bc96795f48c02fa4f8bcc8e8bad0c9e9507431a710f2d1795c85c8f | withdrawn |
 | handoff/v013 | handoff | v013 | sha256:e2e97bc903d990b8a331f1c462c50eafdcc03a528e847375423f886c121f88c7 | withdrawn |
 | delivery/v007 | delivery | v007 | sha256:dbff1810528d0a7c460679d06ec9601bb2c4df8597f8a0f10003a864676e95b4 | withdrawn |
-| delivery/v008 | delivery | v008 | sha256:2ed039f71e9d36e10960f3ac4a91ead578a8010941479154b1858934d079fe81 | candidate |
+| delivery/v008 | delivery | v008 | sha256:2ed039f71e9d36e10960f3ac4a91ead578a8010941479154b1858934d079fe81 | withdrawn |
+| delivery/v009 | delivery | v009 | sha256:dec4db279071a0e6221d3bdb0100579cdb44e455292c04403a6a48cc2b5a6584 | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -567,3 +568,4 @@ Coverage: delivery v006 sha256:67ae06555f4e375d7e05ae37567f992d7456058bc832531de
 | 2027-01-01T18:12:39Z | readiness-review | handoff-approval | human:komy (product-owner) | reviews/readiness-011.md READY WITH ACCEPTED RISKS on handoff v012 (sha256:ecb6f42c5bc96795f48c02fa4f8bcc8e8bad0c9e9507431a710f2d1795c85c8f), low findings F-046 to F-048 |
 | 2027-01-01T18:14:17Z | handoff-approval | readiness-rework | delivery-slicer | handoff approval refused because readiness-011 names two residual risks with no RISK id. komy sends the packet back so they become numbered risks that komy can accept — komy: "Yes, fix it (Recommended)" [user-turn:2027-01-01/Yes, fix it (Recommended)] |
 | 2027-01-01T18:15:59Z | readiness-rework | slicing | delivery-slicer | gate 5 reopened by komy: Record komy's accepted residual risks RISK-125 (Q-199 key exposure) and RISK-126 (Q-203 cost exposure) in the delivery map so pex can record their acceptance. Content unchanged.; invalidated: delivery/v006 handoff/v009 |
+| 2027-01-01T18:21:41Z | slicing | delivery-approval | human:komy (product-owner) | delivery v009 frozen, v006 plus RISK-125 and RISK-126 defined in the map and linked from SLICE-015 |

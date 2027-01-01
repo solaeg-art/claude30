@@ -521,7 +521,7 @@ lead records each acceptance with the SLICE-015 handoff approval.
 
 ## RISK-125 - The building team's cloud key does not expire by itself, has no second factor, and its Editor role can act as the server
 Owning-gate: 6
-Links: SLICE-015, TASK-014, TASK-015, TASK-018, BR-014, NFR-003, RISK-121, ADR-005
+Links: SLICE-015, BR-014, NFR-003, RISK-121, ADR-005
 Verification: VER-112
 Statement: The key of `building-team@inspiring-lens-519517-r6.iam.gserviceaccount.com` does not expire by itself, because a personal account has no organisation and the setting that makes keys expire needs one; it has no second factor, so anyone who gets its text can act as the building team on project `inspiring-lens-519517-r6`, including starting paid services, until it is deleted; and its Editor role can run code as the server's own identity, so the vault deny rule does not separate the building team from the test copy's vault by that route. Delivery v006 says "time-limited", and the design's Cloud console row says "Google accounts with second factor".
 Likelihood: low
@@ -532,7 +532,7 @@ Residual: yes
 
 ## RISK-126 - A leaked key or a wrongly sized service could spend past USD 100 a month before anyone acts
 Owning-gate: 6
-Links: SLICE-015, TASK-014, TASK-015, TASK-018, BR-007, RISK-117, RISK-125
+Links: SLICE-015, BR-007, RISK-117, RISK-125
 Verification: VER-111
 Statement: komy's budget alert on project `inspiring-lens-519517-r6` warns at USD 100 but does not stop spending, so a leaked building-team key or a wrongly sized service could spend past the USD 100 a month building-phase limit (Q-121) before anyone acts; after the slice the test copy keeps running (Q-201) and only komy can act on it. RISK-117 covers an uncertain estimate, not spending started with a leaked credential.
 Likelihood: low

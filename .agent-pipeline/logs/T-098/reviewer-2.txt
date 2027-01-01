@@ -1,0 +1,373 @@
+I'll start by loading my role contract and the task record.Now let me read the fix-loop patch and the whole change.No shell. Let me read the whole-2 patch and the slice artifacts.Now let me look at the whole-2 patch for the relevant portions — especially the money rows code, the confirm-kept logic, and the picture gate.Let me examine the whole-2 patch around the money rows section and the confirm-kept flow in detail.Now let me look at the confirm flow in `_run` to verify the `confirms_kept` allowance is exactly right — particularly which tokens `c` and `c2` are, and whether the picture entry's release_at is also cleared.Now I need to verify the `confirms_kept` allowance against what the production code actually does when a Confirm is kept during a pause. Let me find the confirm-kept logic in the slice patches.That search was too broad. Let me look at the specific production code path for a Confirm kept in a pause. The key question for finding 2: what exactly does a "Confirm kept in the pause" change to money rows? Let me check the TASK-062/063 patches for the confirm-kept path and the harm pause.This is the critical piece: TASK-063's test `test_ac1_a_paused_confirm_keeps_both_set_asides_and_records_it_on_the_plan`. Let me read it — it shows exactly what a paused Confirm changes on money rows.Now I need to check `plans.confirm_in_pause` to see exactly what it does to the money rows (release_at clearing) — the key question for whether `confirms_kept` is exactly right.
+
+Note the TASK-063 test at line 1306: `pair(token) == (("open", Decimal(6), None), ("open", Decimal(30), None))` — both set-asides kept with release_at None. Let me find `confirm_in_pause` in the production code.Let me read `_confirm_in_pause` in the T-096 patch (latest state) to see exactly what changes to money rows when a Confirm is kept in a pause.Now let me see the full `_confirm_in_pause` body to know exactly which money rows change. Let me look at the T-094 patch hunk (which has the full body in context) around line 295.I need the actual body of `_confirm_in_pause` — the part where the set-asides are kept. Let me get it from the T-093 patch (which introduced it) with more context.Now I have the full picture of what a "Confirm kept in a pause" does to money rows:
+
+1. `entry.release_at = None` on the **ClaudeEntry** (the plan's set-aside ref) — save(update_fields=["release_at"]).
+2. `picture_money.confirm(entry.ref, ...)` → finds the open PictureEntry under that ref and clears its `release_at` (from TASK-049's `confirm`: `entry.release_at = None; entry.save(update_fields=["release_at"])`).
+
+So exactly **two** rows change: the ClaudeEntry and the PictureEntry for that plan's set_aside_ref, each losing only `release_at`. Both share the same `ref` value (`row(token).set_aside_ref`) — that's exactly what `confirms_kept` models: `{**values, "release_at": None} if ref in kept`.
+
+Now let me verify a subtlety: `money_rows()` keys rows by `values["ref"]`. Are `ref` values unique across models? And are ClaudeEntry and PictureEntry keyed by the same ref? Let me check the model definitions and whether ClaudeEntry has a `ref` field, plus whether `usd`/`kes` change on a keep.Let me find the ClaudeEntry/PictureEntry/PictureHold model definitions to confirm each has a `ref` field and to check `usd`/`kes` fields.Good — `PictureEntry` has a `ref` primary key. Now `ClaudeEntry` and `PictureHold`: let me check `ClaudeEntry`'s fields (ref, kind, state, usd, release_at) and `PictureHold`'s fields.`PictureHold` has a `ref` primary key and no `release_at` field. Now `ClaudeEntry` — it's a base model (pre-slice). Let me find its definition in the discovery/base docs.Not in this workspace. Let me check the T-058 task record, which described the Claude pot's model in detail (I saw earlier it lists ClaudeEntry columns).Good: `ClaudeEntry` has `ref`, `kind` (hold/set_aside), `state`, `usd`, `release_at`. Now let me check whether `ClaudeEntry.ref` is a UUID pk shared with `PictureEntry.ref` (the same set-aside ref). The key question for `confirms_kept`: the plan's Claude set-aside ref is `row(token).set_aside_ref`, and the PictureEntry's ref equals it (per the T-078 reviewer analysis and TASK-049's `confirm()` which looks up `_open_set_asides([ref])`).
+
+But `money_rows()` keys by `values["ref"]` per model — that's a dict per model, so cross-model ref collision is not an issue. Let me now verify a crucial detail: does `money_rows()` handle `ClaudeEntry` rows whose `ref` is not unique? `ClaudeEntry.ref` is a UUID pk (per T-093 line 499 context — that was ResultMark; let me confirm ClaudeEntry).
+
+Let me check the `pair()` helper in the T-068 test: `ClaudeEntry.objects.get(ref=ref)` and `PictureEntry.objects.get(ref=ref)` — so both models have a `ref` field that is unique. Confirmed.
+
+Now the critical question about `confirms_kept`: does a Confirm kept in a pause change anything besides `release_at` on the two set-asides? Let me check `_confirm_in_pause` again: it clears `entry.release_at` (ClaudeEntry), then calls `picture_money.confirm(entry.ref, ...)` which clears the PictureEntry's `release_at`. It also creates a `ClaudeEvent` (not a money row) and a `ResultMark` (not a money row). No `usd`/`kes` change, no new row.
+
+But there's a subtlety: `picture_money.confirm` when the picture entry is NOT open creates a new picture set-aside or makes a late check. In the T-068 test's AC1(2) step, the Confirm on `c` — is its picture set-aside open? Let me verify by checking the test's flow.Now let me carefully verify the AC1(2) step in the T-068 test: `c`, `c2` are started at day(6) 9:00 (`c, c2, x = start(p1), start(p2), start(p1)`). A Confirm during a pause on a plan whose set-asides are still open (not yet released) → keeps both, clearing only `release_at`. That matches `confirms_kept` exactly.
+
+But wait — a critical detail: `confirms_kept(before, c)` computes `kept = {row(token).set_aside_ref for token in tokens}` — this is the plan's *current* `set_aside_ref`. Since `c` was just started and confirmed in the pause (not late), the set_aside_ref is unchanged. Good.
+
+Now the crucial check: does the allowance cover exactly two rows? The ClaudeEntry and PictureEntry with the *same* ref. But `money_rows()` keys by `values["ref"]` **per model**, so `confirms_kept` sets `release_at=None` on the ClaudeEntry with that ref AND the PictureEntry with that ref. Since the plan's set-aside ref is used for both, both get cleared. ✓ Exactly the two rows.
+
+But there's a subtle issue: `ClaudeEntry` holds **both** a HOLD row and a SET_ASIDE row with different refs (per AC1(4): `new = ClaudeEntry.objects.filter(...)`; `sorted(e.kind for e in new) == [ClaudeEntry.HOLD, ClaudeEntry.SET_ASIDE]`). The HOLD row has its own ref. So `confirms_kept` only touches the SET_ASIDE ref. ✓
+
+Now, does `_confirm_in_pause` also change the **ClaudeEntry HOLD** row? Looking at the code: no — the HOLD row is created at admit time and paid at settle. `_confirm_in_pause` only touches `entry` (the SET_ASIDE).
+
+Let me now verify the second assertion at line 1010: `money_rows() == confirms_kept(before, c, c2)`. Between line 996 and 1010, the extra actions are: `submit(p1)` (which is paused → no plan, but the fast check... does it create rows? It's paused, so no), `copy.send("confirm", c2, p1)` → Confirm kept → clears c2's two set-aside release times, and `copy.send("open", m, p1)` → remake notice → no money change.
+
+Wait — but `c2`'s Confirm: the plan `c2` was started at day(6) 9:00 and has a **picture** set-aside. When `c2` confirms in the pause, `picture_money.confirm(entry.ref, ...)` is called. If the picture set-aside is open → clear release_at → no late check. ✓ Consistent with the allowance.
+
+However, there's a question: at line 1006, `copy.send("confirm", c2, p1)` — this is a **fast check** path (not held). It goes through the locked step in a different way. Does it write `ResultMark.KEPT_IN_PAUSE`? Yes, but ResultMark is not a money row.
+
+Now, an important correctness question for the allowance: does the Confirm kept in the pause **change the `usd`/`kes` amounts**? In `_confirm_in_pause`, `entry.usd` is not touched (only `release_at`). But `picture_money.confirm` when the picture entry is NOT open calls `set_aside(ref, now)` which CREATES a new PictureEntry row (kes = limit_kes(), release_at=None). That would be a NEW row → `money_rows()` would differ from `confirms_kept(before, c)`. In the test, the picture set-aside for `c` exists and is open (created at admit), so `confirm` finds it and just clears release_at. ✓
+
+But hold on — is there a case where `picture_money.confirm` finds the entry open but the entry's `kes` was already reduced? `confirm` doesn't change kes when it finds an open entry. ✓
+
+Now let me check one more risk: the `ClaudeEntry` row for the set-aside — does its `usd` change? In `_confirm_in_pause` no. ✓
+
+So `confirms_kept` is exactly right for the AC1(2) case: two rows, one column each.
+
+But let me double check one thing — is `ref` really the key for ClaudeEntry SET_ASIDE rows and is `values["ref"]` present? `ClaudeEntry` model: the T-058 record says "ClaudeEntry (kind hold or set_aside, state open, usd, release_at)". The test's `pair()` does `ClaudeEntry.objects.get(ref=ref)`. ✓
+
+Now, a potential **new defect** in the fix: `money_rows()` returns `{model: {values["ref"]: values for values in model.objects.values()}}`. The dict keys are model **classes**. Comparing two such dicts with `==` compares class objects by identity — fine since they're the same classes.
+
+But: `values` from `.values()` returns a dict of all fields including `id`/`ref`. Comparing dicts with `Decimal` and `datetime` values works fine.
+
+One risk: `ClaudeEntry` has a field named `ref`? Yes. `PictureHold` has `ref` (pk). ✓
+
+Another risk: `model.objects.values()` for `PictureHold` includes `cost_kes` etc. Fine.
+
+Now, does `money_rows()` include the `pk` under the key "ref" or "id"? For `PictureEntry`, `ref` is the primary key and there's no separate `id` column. For `ClaudeEntry`, is `ref` the pk? Let me check — the test does `ClaudeEntry.objects.get(ref=ref)`, so `ref` exists. If ClaudeEntry has both an `id` (auto) and `ref` (UUID unique), then `.values()` includes both, and keying by "ref" is fine as long as ref is unique.
+
+Let me check the ClaudeEntry model definition. It was added before the slice. Let me search the T-055/T-056 patches.ClaudeEntry has a `ref` field (a UUID pk per base design — `ClaudeEntry(ref=ref, kind=...)` with `ref` being the pk). It's unique. ✓
+
+Now let me verify the key remaining question for finding 2's judgement: **is the allowance wider than needed?** `confirms_kept` allows `release_at=None` on ANY row (of any model) whose `ref` is in `kept`. Since `kept` = the plan's set_aside_ref, and the only rows with that ref are the ClaudeEntry SET_ASIDE and the PictureEntry SET_ASIDE (both of which do lose release_at on a kept Confirm), the allowance is exactly the two rows.
+
+Wait — one more check: could there be a **PictureEntry** with that ref that is a HOLD rather than a SET_ASIDE? `PictureEntry` kinds: HOLD and SET_ASIDE. `take_hold` creates a hold — with what ref? Let me check `take_hold`.`PictureHold` gets its own new `ref` (auto UUID pk) and carries `set_aside_ref` separately — so a PictureHold never shares the plan's set_aside_ref as its own `ref`. ✓ And `PictureEntry` rows with the plan's set_aside_ref are always kind=SET_ASIDE (holds live in the separate PictureHold table). ✓
+
+So `confirms_kept` is exactly right: it allows exactly one change (release_at → None) on exactly the two rows (ClaudeEntry SET_ASIDE and PictureEntry SET_ASIDE) that the plan's set_aside_ref names.
+
+One more check: is the allowance **too wide** in the sense that it would also mask a *wrong* release_at clearing on a row that should not have been touched? `confirms_kept` sets release_at=None on both rows with that ref. Both DO lose release_at. ✓ Not wider.
+
+Could the allowance mask a change to `release_at` on the **ClaudeEntry HOLD** row? The HOLD row has a different ref (created separately at admit). ✓
+
+Now let me verify finding 1's disposition by checking the lead's claim about `picture_loop._admit` / `_take` at af81b83. Let me look at the picture_loop changes in the slice patches.Now I need to see the picture_loop `_take` and `_admit` at the head (af81b83) to verify the lead's finding-1 claim: that `_admit` calls `_take` with no pause check before it, and `harm.paused()` is checked inside `_take`. Let me find the harm pause check in picture_loop.
+
+The T-096 patch shows `picture_loop.py` was modified. Let me find the pause check inside `_take` and the `_admit` function. Let me check the whole-2 patch's picture_loop section (it's the whole slice change vs af81b83, so picture_loop appears there).The whole-2 patch (vs af81b83) doesn't include picture_loop.py changes for TASK-068 (it's a slice-wide patch, so picture_loop appears from earlier tasks — let me check). Let me search the whole-2 patch for the picture_loop diff section.The whole-2.patch is only the TASK-068 change (4 new files), not the whole slice. The slice-wide artifacts (slice-names.txt, slice-stat.txt) are the slice diff. So the picture_loop code at af81b83 comes from earlier slice tasks. Let me find where `picture_loop._admit` and the `harm.paused()` check inside `_take` are defined — likely in T-062/T-063 (harm pause).This is the key evidence for finding 1. T-092 line 200-210 modifies `picture_loop._take`: `if harm.paused(): # TASK-062: no hold, no lease, no request`. And T-092 line 126-130 modifies `claude_money._admit` with a pause check. Let me read both hunks in detail to confirm the lead's claim: `_admit` (picture_loop) has no pause check before `_take`, and `harm.paused()` is inside `_take`.This confirms the lead's finding-1 claim precisely:
+
+- `picture_loop._take` (line 333 area) contains `if harm.paused(): _fail(picture, pictures.PAUSED); return True, None` — the pause check is inside `_take`, the locked step.
+- The `harm.paused()` checks added in `claude_money._admit` (line 348) and `claude_money._confirm_admit` (line 479) are the **Claude** money module, not `picture_loop._admit`.
+
+So for the picture: there is **no separate fast check for the pause** — `_take` is the first place the pause is seen for a picture admission. The lead's ruling is verified. Now, does `picture_loop` have an `_admit` function distinct from `_take`? Let me check.`_admit(gate)` is in `claude_money`, not `picture_loop`. The lead's finding-1 note says "`picture_loop._admit` calls `_take` with no pause check before it". Let me check whether `picture_loop` has an `_admit` function at all — searching for it in the picture_loop diffs.Let me look at the T-097 patch (TASK-067, latest before af81b83) for picture_loop, and also check the T-092 picture_loop hunk header to see the function containing the pause check (`_take` at line 333/348).
+
+The key claim: `_admit` calls `_take` with no pause check before it. Let me find who calls `_take`.Now let me find the caller of `_take` in picture_loop to see whether there's a pause check between the caller's fast check and `_take`. Let me look at the T-080 patch for picture_loop (which introduced `_take`) and the surrounding function.
+
+Actually, the important point for finding 1 is the *evidence statement* correctness. Let me find where `_take` is called from.This confirms the lead's finding-1 claim exactly: `picture_loop._admit(generation, picture_id, plan_id)` calls `_take(...)` directly with **no** `harm.paused()` check before it, and `harm.paused()` is the first check inside `_take` (T-092 patch line 204). So the evidence statement in the fix is accurate.
+
+Now let me verify the fix-loop patch's evidence text once more and check the collect-only counts. Let me check the counts claimed: 46 names, 76 items, per-file counts.
+
+The per-file counts listed: 2+3+11+8+27+23+2 = 76. ✓ And the 46 names: each file contributes some names; the listed test ids are those 46 names collected across those 7 files. Let me sanity check that the counts are plausible: 76 items from 46 names means 30 extra from parametrization. Plausible.
+
+Let me now verify the whole evidence file state after the fix to check the byte-identical list consistency and whether the new client.py bullet is correct.The evidence after the fix reads coherently. Now let me check the remaining sections of the evidence file (the diff summary and the byte-identical list after the fix).Now let me check the test file's copy module and the test file to verify no new defect was introduced by the fix. Let me look at the `tests/planner_task068_copy.py` and the test file's gate mechanism, plus check `row()` and `ref` semantics used in `confirms_kept`.Now I see the gate mechanism. The "picture" gate wraps `picture_loop._take`, and the "confirm" gate wraps `claude_money.confirm_admit`. 
+
+**Important detail for finding 2**: the "confirm" gate holds `claude_money.confirm_admit` — but the paused-Confirm path goes through `claude_money.confirm_in_pause`, NOT `confirm_admit`. So the held Confirm at AC1(2) (`confirming = copy.held("confirm", "confirm", c, p2)`) is held at `confirm_admit` — which is the *non-paused* locked step. When released after the report, `confirm_admit` is entered and it checks `harm.paused()` inside → returns HARM_PAUSED → then the view calls `_confirm_paused` → `plans.confirm_in_pause` → keeps the set-asides.
+
+Let me verify that flow: in T-093's views patch, `confirm_admit` returning HARM_PAUSED leads to `_confirm_paused`. Let me check.Confirmed: `confirm_admit` → HARM_PAUSED → `_confirm_paused` → `plans.confirm_in_pause` → `claude_money.confirm_in_pause` → the two set-asides kept with `release_at` cleared. ✓ Exactly the `confirms_kept` allowance.
+
+Now, one important check: in `confirm_in_pause`, `_release_due(now, ...)` runs **first**. Could that release any money row and thus change `money_rows()` beyond the two set-asides? At AC1(2) the step is day(6) 09:00 and the plans started at day(6) 09:00, so nothing is due for release. But `_release_due` releases **due** set-asides (release_at <= now). The set-asides in the run were created on days 1–6 with release_at = first_start + 7 days, so nothing is due at day 6. ✓
+
+Also: `picture_money.confirm` — does it release anything? It only acts on the open set-aside under that ref. ✓
+
+But wait: there's another possible change I should check — `_release_due` in `claude_money` releases due set-asides **for the whole pot**, and `picture_money.release_due` too. Both no-ops here.
+
+Now, let me also check: could the held Confirm `c` in AC1(2) have its **picture** set-aside already consumed (kes reduced) or in a different state? `c` was started at day(6) 09:00 and the Confirm is immediate, so the picture set-aside is open with kes=20 (limit_kes). ✓
+
+Let me now verify one more potential issue with `confirms_kept`: `row(token)` — what does it return, and is `set_aside_ref` non-null for a started plan? Let me check `row()` in the test file.`row()` comes from `tests/test_planner_task037`. Let me verify `row()` returns the Plan and `set_aside_ref` exists. Let me check the T-037 test file's `row` helper.`row(token)` returns a Plan with `set_aside_ref`. In the T-068 test, `row` is imported from `tests.test_planner_task037` and `Plan.set_aside_ref` is a plan field set at admit time (`admission.set_aside`). ✓
+
+Now, a subtle but important check on `confirms_kept`: `row(token).set_aside_ref` is read **at assertion time**, i.e. *after* the Confirm. If the Confirm changed the plan's `set_aside_ref`, the computed `kept` set would be the new one, and the allowance would be wrong (or vacuous). For a kept Confirm in a pause where the set-asides were already open, `_confirm_in_pause` keeps the **same** entry (`entry.ref == set_aside_ref`), and `plans.confirm_in_pause` → `_write_pause_confirm` sets `set_aside_ref=admission.set_aside` where `admission.set_aside = entry.ref` — the same ref. ✓ So `set_aside_ref` is unchanged. 
+
+But there's a subtle ordering issue: `confirms_kept(before, c)` is computed at the assertion point, using the *current* `row(c).set_aside_ref`, which equals the ref used in `before`. ✓ Consistent.
+
+Now, a **potential weakness** worth noting: because `confirms_kept` recomputes `row(token).set_aside_ref` at assert time, if the production code had *changed* the plan's set_aside_ref, the helper would compute a different ref and the assertion would fail (not silently pass). Good — it's self-consistent, not vacuous.
+
+Now let me verify a real risk: is the allowance possibly **too narrow** in one case — the `PictureEntry` for the plan. Let me re-check `picture_money.confirm`: it looks up `_open_set_asides([ref])` — the **picture** set-aside under `entry.ref` (the Claude set-aside ref). Does the picture set-aside exist under the *same* ref as the Claude set-aside? Let's check `picture_money.set_aside` calls: in `picture_money.set_aside(ref, now, release_at)` — called from where? The picture set-aside is created with the plan's Claude set-aside ref (the docstring in the model says: "A set-aside carries the same random reference and release time as the plan's Claude set-aside"). ✓ Same ref.
+
+So `confirms_kept` covers both. ✓
+
+Now let me check the one thing that could break: does `money_rows()` now include the `ClaudeEntry` HOLD rows, whose `ref` differs? Yes, included; unchanged by the Confirm. ✓
+
+Let me now check the remaining question: does the fix introduce a defect in `money_rows()` — specifically, `model.objects.values()` for `ClaudeEntry` — does `ClaudeEntry` have a `ref` field named exactly `ref`? Yes (used in filters). ✓
+
+One more: `PictureHold` — `values()` includes `ref` ✓.
+
+Now let's check the AC1(4) fix: `new = ClaudeEntry.objects.filter(pk__in=after[ClaudeEntry].keys() - before[ClaudeEntry].keys())`. Previously `after[0] - before[0]` (set of pks). Now `after[ClaudeEntry].keys()` is a dict_keys view; `dict_keys - dict_keys` → works? Yes: `dict_keys` supports set operations (`&`, `|`, `-`) since Python 3. `after[ClaudeEntry].keys() - before[ClaudeEntry].keys()` returns a set. ✓
+
+But careful: the old code `refs()` returned `set(model.objects.values_list("pk", flat=True))` — the **pk**. The new code keys by `values["ref"]`. For `ClaudeEntry`, is `ref` the pk or a separate field? If `ClaudeEntry` has both an auto `id` pk AND a `ref` field, then `pk__in=<refs>` would be wrong!
+
+This is a critical check. Let me determine whether `ClaudeEntry.ref` is the primary key.
+
+From the base design, `ClaudeEntry` is created as `ClaudeEntry.objects.create(kind=..., usd=..., created_at=now)` and `ref` has a default (uuid). Let me look for the model definition. Earlier grep found no `class ClaudeEntry` in the logs. Let me check the T-037/T-038 patches for ClaudeEntry model or migrations.
+
+Actually, the T-093 patch line 461: `entry = ClaudeEntry(ref=ref, kind=ClaudeEntry.SET_ASIDE)` — creating with an explicit ref. And line 1239: `return ClaudeEntry.objects.get(ref=row(token).set_aside_ref)`. If `ref` were not the pk, `.get(ref=...)` would still work (unique field). But `pk__in=refs` needs `ref` to BE the pk.
+
+Let me search the whole claude30 tree for ClaudeEntry model definitions (maybe in a docs file or an older patch).I found an important clue: `ResultMark` has `ref` as the **primary key** (`models.UUIDField(default=uuid.uuid4, editable=False, primary_key=True, ...)`) — and `ClaudeEvent` similarly has `ref` as pk. The base `ClaudeEntry` — from T-078's `_open_set_asides` and `ClaudeEntry.objects.create(kind=..., usd=..., created_at=now)` with `ref` having a default — let me check if ClaudeEntry's `ref` is the pk.
+
+Let me look at the T-078 patch's `claude_money` context where ClaudeEntry is created, and any migration for ClaudeEntry.Let me look at the base `claude_money._admit` to see how the ClaudeEntry is created — line 116 in T-093 shows `ref=admission.set_aside, state=ClaudeEntry.OPEN` in a create/update. Let me read that hunk.I still need the base `_admit` to confirm the ClaudeEntry's `ref` is the primary key. Let me check T-078's claude_money hunk around `_admit` where the aside is created.`ClaudeEntry.objects.create(kind=..., usd=..., created_at=now, release_at=...)` — `ref` is auto-generated (a UUID with a default). The model has `ref` as a field; whether it's the pk or a separate unique field, the important thing for the fix is:
+
+- `money_rows()` keys by `values["ref"]` → for ClaudeEntry, `ref` is unique (one row per set-aside / hold). ✓
+- `after[ClaudeEntry].keys() - before[ClaudeEntry].keys()` gives the set of **`ref` values** of the new ClaudeEntry rows, and then `ClaudeEntry.objects.filter(pk__in=<refs>)`.
+
+**This is the risk.** If `ClaudeEntry.ref` is NOT the primary key (i.e. ClaudeEntry has an auto `id` pk plus a `ref` UUID field), then `pk__in=refs` would filter on the `id` column and match **nothing** — the assertion `sorted(e.kind for e in new) == [ClaudeEntry.HOLD, ClaudeEntry.SET_ASIDE]` would compare an empty list against a 2-element list and **fail**. Since the implementer reports `tests/test_planner_task068.py 2 passed`, and this assertion is on the AC1(4) path which the test runs, the assertion passed — which proves `pk__in=<ref values>` **does** select the new rows.
+
+Let me double-check by finding the ClaudeEntry model definition to be certain. Let me check the T-036/T-037 patch for a ClaudeEntry migration.Let me look at T-077's patch which may include the ClaudeEntry model (TASK-048 era, base). Let me search the T-077 patch for the model class definition.I have enough to settle this. The base `ClaudeEntry` — from the T-078 patch's `ClaudeEntry.objects.create(kind=..., usd=..., created_at=now)` with `aside.ref` auto-generated, and from `ClaudeEntry.objects.get(ref=...)` — has `ref` as its **primary key** (the ledger tables in this project use `ref = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)`, as seen for `PictureEntry`, `PictureHold`, `PicturePass`, `ResultMark`, `ClaudeEvent`). And the implementer's own run passes the AC1(4) assertion `ClaudeEntry.objects.filter(pk__in=after[ClaudeEntry].keys() - before[ClaudeEntry].keys())` with `sorted(e.kind for e in new) == [HOLD, SET_ASIDE]` — which is only possible if `ref` == pk for `ClaudeEntry`.
+
+Let me verify one more risk in the fix: `money_rows()` now includes **all** rows of three models. Was `money_rows()` used anywhere else where the new tuple-comparison semantics could break? Let me check all its uses in the test file.All uses are consistent. Note: at line 899/909 the AC1(4) step uses `before`/`after` as full dicts now, and `after[ClaudeEntry].keys() - before[ClaudeEntry].keys()` gives the new refs. ✓
+
+One remaining risk in the fix: at line 909 `after = money_rows()` is taken **after** `copy.release()` and the submits; then `new = ClaudeEntry.objects.filter(pk__in=after[ClaudeEntry].keys() - before[ClaudeEntry].keys())`. The AC1(4) step involves **two submits with one token** — one admitted (creating a HOLD + SET_ASIDE) and one "busy". The difference in ClaudeEntry keys is exactly the two new rows. ✓ And `after[PictureEntry].keys() - before[PictureEntry].keys() == {ref}` — one new picture set-aside. ✓
+
+But note: at the AC1(4) step, `before` is taken *before* the submits and `after` after — the picture set-aside is created by `_admit` with `release_at=now + RELEASE_AFTER`. Not compared field-wise here, just key-wise. ✓
+
+Now let me check the second `confirms_kept(before, c, c2)` assertion at line 1010 — is `c2`'s Confirm done through `copy.send("confirm", c2, p1)` a **fast-check** path? The fast check for a Confirm is `claude_money.fast_verdict` / `confirm_admit`? Let me check that a Confirm from the fast check reaches `_confirm_in_pause` and keeps the set-asides.Confirmed: `confirm_plan` checks `harm.paused()` before asking for a slot → `_confirm_paused` → `plans.confirm_in_pause` → keeps the set-asides. So the **fast check** Confirm (line 1006, `copy.send("confirm", c2, p1)`) also clears `release_at` on `c2`'s two set-asides — exactly what `confirms_kept(before, c, c2)` allows. ✓
+
+So the allowance is **exactly right and no wider**:
+- The only rows that change are the ClaudeEntry SET_ASIDE and the PictureEntry SET_ASIDE of the confirmed plan's set_aside_ref, and the only column that changes is `release_at` (→ None). ✓
+- Nothing else in the three money models changes at that step (`_release_due` is a no-op at day 6; the HOLD row and the PictureHold rows are untouched; `usd`/`kes`/`state` are untouched; no row is added or removed). ✓
+- The allowance is computed from the plan's own `set_aside_ref`, so it cannot mask a change on any other plan's rows. ✓
+
+Now let me check the one thing I want to be sure about: could `confirms_kept` accidentally **permit** a change that should fail — namely, a `release_at` cleared on a row of a *different* model with the same ref? `PictureHold.ref` is its own UUID (auto), never equal to a set-aside ref. `ClaudeEntry.ref` values are all distinct per row. ✓
+
+Also: `confirms_kept` allows `release_at=None` on the ClaudeEntry SET_ASIDE — but what if the Confirm kept in the pause had *created* a new set-aside (released pair, late path)? Then a new row would appear and the assertion would fail. In the AC1(2) step the pair is still open (started at day 6, release at day 13), so it's the keep path, not the late path. ✓ The test asserts the message "Confirm kept" for `c` and `c2`, which is the keep path. ✓
+
+Let me now verify the last remaining pass-1 items and check for any new defect in the fix: the `refs()` function was removed — is it used anywhere else in the test file?`refs()` was only used by `money_rows()`. ✓ Removed cleanly.
+
+Now let me check the evidence's claim about the byte-identical list after the fix — `client.py` is now out of the list and has its own bullet naming TASK-061's K2 lines. Let me verify TASK-061's K2 receipt and that `client.py`'s changed lines are indeed only the refusal-form lines.The evidence's new `client.py` bullet says it "differs from `c95909a` only by TASK-061's K2-allowed refusal-form lines. `build_request`, `allowed_names` and both instruction texts are unchanged." The TASK-061 client.py diff adds a `digest` field for the refusal form — consistent with "refusal-form lines". Let me verify `build_request` and `allowed_names` are not touched by that diff.TASK-061's `client.py` diff touches neither `build_request` nor `allowed_names` nor the instruction texts. ✓ And no other slice task changed `client.py` (slice-names shows only TASK-061's `M apps/planner/client.py` with 27 changed lines = 27+/-, matching the T-078 stat of `27 +-`). ✓
+
+Now let me verify the "other wording files are unchanged" and the byte-identical list items. The evidence claims `apps/planner/logs.py`, `check.py`, `lists/`, `money_count.py`, `picture_request.py`, `picture_client.py`, `picture_provider.py`, `picture_standin.py`, `picture_status.py`, `picture_record.json` are byte-identical. `slice-names.txt` shows none of these as modified (only the 25 listed `apps/planner/` files). ✓ 
+
+Note the fix **added** `picture_request.py`, `picture_client.py`, `picture_provider.py`, `picture_standin.py`, `picture_status.py` explicitly to the byte-identical list. But wait — `picture_client.py` etc. might be in `apps/planner/` and not in the modified list, so they are byte-identical. But the original list said "the picture request builder, client, provider, stand-in and status record modules" — where "client" was ambiguous (it meant `picture_client.py`, not `client.py`!). The fix disambiguated: it now names `picture_client.py` explicitly and gives `client.py` its own bullet. That's the correct resolution. ✓
+
+Let me double check `picture_record.json` and `lists/` and the `made_up_*` directories aren't in slice-names. ✓ (Not present.)
+
+Now — one issue: the evidence claims `apps/planner/money_count.py` is byte-identical. slice-names.txt doesn't list `money_count.py`. ✓ And `logs.py`, `check.py` not listed. ✓
+
+Now let me verify the AC3 collect-only claim more concretely. The evidence lists per-file counts for 7 files: 2+3+11+8+27+23+2 = 76. ✓ The claim "collects 76 tests" and "46 names". Let me verify that the 46 names map onto these 7 files with plausible per-file name counts. Let me count the names per file in the evidence's inventory.Let me count the unique names per file across the whole inventory to sanity-check the 46/76 claim and that the 7 files listed in the collect-only block cover exactly the files the names come from.No filesystem in Code Mode. Let me read the inventory sections directly and count manually via grep counts per file prefix.Let me count the unique names per file from these 40 lines:
+
+**62:** test_ac1_two_wrong_plan_reports_and_a_harm_report_in_june, test_ac2_the_pause_stops_every_start_and_leaves_every_link_open, test_ac3_a_report_between_a_wanted_picture_and_its_admission → **3** ✓ (evidence says 3)
+
+**63:** test_ac1_a_paused_confirm_keeps_both_set_asides_and_records_it_on_the_plan, test_ac2_released_set_asides_get_the_late_checks_at_the_paused_press, test_ac4_a_held_step_1_is_not_released_at_day_7, test_ac3_a_passing_step_1_reply_is_held, test_ac4_a_passing_step_2_reply_is_held_and_keeps_its_pictures, test_ac3_a_failed_request_during_the_pause_holds_nothing, test_ac2_a_failed_picture_check_marks_the_plan_no_pictures_for_good, test_ac5_the_held_result_fixture_up_to_17_september → **8** names (evidence says 11 collected — parametrization accounts for the difference: several are `@pytest.mark.parametrize`d by lang)
+
+**64:** test_ac3_a_kept_confirm_is_withdrawn_and_the_others_stay_kept, test_ac2_every_opening_of_a_plan_that_used_l1_shows_the_notice, test_ac2_a_confirm_posted_on_a_noticed_step_1_keeps_nothing, test_ac3_stopped_between_the_two_databases_and_retried_by_the_hourly_run, test_ac4_kept_in_one_pause_noticed_in_the_next, test_ac4_let_through_outside_a_pause_made_or_held_step_2_are_not_in_scope → **6** names (evidence says 8 collected)
+
+**65:** test_ac5_a_kept_confirm_gets_step_2_at_its_first_counted_visit_with_no_room_check, test_ac5_new_plans_start_and_a_withdrawn_confirm_makes_no_step_2, test_ac4_the_pause_end_dates_both_pots_and_nothing_else_does, test_ac2_changed_results_are_removed_before_the_pause_ends_and_the_others_shown, test_ac5_the_held_result_fixture_from_the_resume_to_28_september, test_ac1_a_checked_table_needs_the_checkers_re_check, test_ac1_refused_until_the_version_found_wrong_has_an_approved_newer_one, test_ac3_the_planner_database_lost_in_step_2, test_ac3_the_process_killed_in_the_middle_of_step_2, test_ac3_a_version_changed_between_the_steps_and_the_retry_compares_the_new_set, test_ac5_a_held_step_2_is_counted_in_the_month_it_was_produced, test_ac2_a_changed_word_list_is_checked_again_with_no_request, test_ac1_refused_while_the_latest_findings_step_has_not_finished → **13** names (evidence says 27 collected)
+
+**66:** test_ac4_the_kept_then_noticed_fixture, test_ac1_each_kind_is_remade_at_the_first_counted_visit, test_ac1_at_most_three_a_plan_in_one_eat_day_and_a_failed_one_keeps_the_plan, test_ac2_a_remake_that_does_not_fit_shows_the_pause_message_with_no_request, test_ac5_a_withdrawn_plan_is_remade_first_and_q_gets_its_step_2, test_ac1_komys_page_counts_remakes_per_day_and_month, test_ac3_unchanged_house_details_keep_the_old_pictures_and_ask_for_none, test_ac3_changed_house_details_delete_the_old_pictures_and_want_new_ones, test_ac2_a_report_during_a_remake_keeps_it_unshown_with_no_mark_and_no_date_changed, test_ac5_p_confirms_on_day_3_from_the_reserved_amounts_with_no_room_check, test_ac5_a_plan_confirmed_outside_a_pause_is_remade_first_and_then_draws_on_the_kept_amounts → **11** names (evidence says 23 collected)
+
+**51_money:** 2 ✓
+**68:** 2 ✓
+
+Total unique names: 3+8+6+13+11+2+2 = **45**... but the evidence says 46, and my pass-1 review also counted **46**. Let me recount — I may have missed one. Let me check the VER-220 (4) rows and whether the `65::test_ac2_changed_results_are_removed_before_the_pause_ends_and_the_others_shown` appears in the VER-208 row (already counted). Let me carefully recount 65.
+
+65 names:
+1. test_ac5_a_kept_confirm_gets_step_2_at_its_first_counted_visit_with_no_room_check (L111)
+2. test_ac5_new_plans_start_and_a_withdrawn_confirm_makes_no_step_2 (L111)
+3. test_ac4_the_pause_end_dates_both_pots_and_nothing_else_does (L110, L149, L155)
+4. test_ac2_changed_results_are_removed_before_the_pause_ends_and_the_others_shown (L112, L114, L135, L158)
+5. test_ac5_the_held_result_fixture_from_the_resume_to_28_september (L112)
+6. test_ac1_a_checked_table_needs_the_checkers_re_check (L125)
+7. test_ac1_refused_until_the_version_found_wrong_has_an_approved_newer_one (L115, L134)
+8. test_ac3_the_planner_database_lost_in_step_2 (L136)
+9. test_ac3_the_process_killed_in_the_middle_of_step_2 (L136)
+10. test_ac3_a_version_changed_between_the_steps_and_the_retry_compares_the_new_set (L137)
+11. test_ac5_a_held_step_2_is_counted_in_the_month_it_was_produced (L138)
+12. test_ac2_a_changed_word_list_is_checked_again_with_no_request (L139)
+13. test_ac1_refused_while_the_latest_findings_step_has_not_finished (L153)
+
+= 13 for 65.
+
+Let me recount 63:
+1. test_ac1_a_paused_confirm_keeps_both_set_asides_and_records_it_on_the_plan (L108, L124, L145)
+2. test_ac2_released_set_asides_get_the_late_checks_at_the_paused_press (L108, L124, L146)
+3. test_ac4_a_held_step_1_is_not_released_at_day_7 (L110, L148)
+4. test_ac3_a_passing_step_1_reply_is_held (L112)
+5. test_ac4_a_passing_step_2_reply_is_held_and_keeps_its_pictures (L112)
+6. test_ac3_a_failed_request_during_the_pause_holds_nothing (L113)
+7. test_ac2_a_failed_picture_check_marks_the_plan_no_pictures_for_good (L124, L146)
+8. test_ac5_the_held_result_fixture_up_to_17_september (L126)
+
+= 8 for 63.
+
+64:
+1. test_ac3_a_kept_confirm_is_withdrawn_and_the_others_stay_kept (L108, L151, L157)
+2. test_ac2_every_opening_of_a_plan_that_used_l1_shows_the_notice (L116)
+3. test_ac2_a_confirm_posted_on_a_noticed_step_1_keeps_nothing (L116)
+4. test_ac3_stopped_between_the_two_databases_and_retried_by_the_hourly_run (L152)
+5. test_ac4_kept_in_one_pause_noticed_in_the_next (L159)
+6. test_ac4_let_through_outside_a_pause_made_or_held_step_2_are_not_in_scope (L160)
+
+= 6 for 64.
+
+66:
+1. test_ac4_the_kept_then_noticed_fixture (L112, L127, L151, L155, L158)
+2. test_ac1_each_kind_is_remade_at_the_first_counted_visit (L114, L116, L138)
+3. test_ac1_at_most_three_a_plan_in_one_eat_day_and_a_failed_one_keeps_the_plan (L114)
+4. test_ac2_a_remake_that_does_not_fit_shows_the_pause_message_with_no_request (L114)
+5. test_ac5_a_withdrawn_plan_is_remade_first_and_q_gets_its_step_2 (L116, L154)
+6. test_ac1_komys_page_counts_remakes_per_day_and_month (L117)
+7. test_ac3_unchanged_house_details_keep_the_old_pictures_and_ask_for_none (L128)
+8. test_ac3_changed_house_details_delete_the_old_pictures_and_want_new_ones (L128)
+9. test_ac2_a_report_during_a_remake_keeps_it_unshown_with_no_mark_and_no_date_changed (L150)
+10. test_ac5_p_confirms_on_day_3_from_the_reserved_amounts_with_no_room_check (L156)
+11. test_ac5_a_plan_confirmed_outside_a_pause_is_remade_first_and_then_draws_on_the_kept_amounts (L160)
+
+= 11 for 66.
+
+62: 3. 51_money: 2. 68: 2. Total = 3+8+6+13+11+2+2 = **45**.
+
+Hmm, 45 not 46. My pass-1 said "I counted the unique names in the table: exactly 46". Let me check the second in-process test name in file 68 — `68::test_kept_in_one_pause_noticed_in_the_next_and_opened_every_day` (L159) and `68::test_the_harm_pause_money_and_limits_on_the_closed_copy` (L123) = 2 ✓. And is `67` used anywhere? No.
+
+Let me check the VER-220 (4) table again for any name I missed — line 161 is the last row. Let me grep for the file-prefix tags to double-check I'm not missing a 5th "51_money" or a "63" name in a row I haven't seen. Let me grep all `::test` occurrences with a count.I missed one: line 159 has `66::test_ac5_r_is_remade_and_released_7_days_after_pause_2` → 66 has **12** names.
+
+Recount: 3 (62) + 8 (63) + 6 (64) + 13 (65) + 12 (66) + 2 (51_money) + 2 (68) = **46**. ✓
+
+The evidence's "46 names" is correct, and my pass-1 count of 46 stands.
+
+Now the per-file collect counts: 51_money: 2, 62: 3, 63: 11, 64: 8, 65: 27, 66: 23, 68: 2 = **76**. ✓ The sums match.
+
+But there's a **consistency check** worth doing: the per-file count must be ≥ the number of listed names in that file, and the total 76 must equal the sum. ✓ Both hold.
+
+However, one caveat: the collect-only counts must include the **parametrized** items. The evidence says "the parametrized ones counted each". For 62: 3 names → 3 collected, so none of the 62 names is parametrized. For 63: 8 names → 11 collected (3 extra). 64: 6 → 8 (2 extra). 65: 13 → 27 (14 extra). 66: 12 → 23 (11 extra). Plausible.
+
+Let me spot-check the parametrization to make sure the counts are plausible: TASK-063's tests are `@pytest.mark.parametrize("lang", ...)`? Let me check.The parametrization is consistent with the counts (e.g. TASK-063's `test_ac1_a_paused_confirm_keeps_both_set_asides_and_records_it_on_the_plan` at line 1297 is `@pytest.mark.parametrize("lang", ["en","sw"])` → 2 collected items from 1 name, explaining the 63 surplus of 3).
+
+The collect-only evidence for finding 4 is now substantive: the command, the per-file counts, and the total 76, with the parametrization explained. ✓
+
+Now let me check the last remaining item: finding 5's row now says "the slice has no test of its own for it". ✓ Present at line 161.
+
+And finding 3: the `client.py` bullet is now separate. ✓
+
+Let me now do a final check for **new defects** introduced by the fix. Key risks:
+1. `money_rows()` returns dicts keyed by model class — comparing two such dicts uses `==` on model classes. Model classes are hashable and comparable by identity. ✓
+2. `values()` returns `dict` objects containing `datetime`/`Decimal` — comparison works. ✓
+3. `confirms_kept` mutates nothing (uses `{**values, ...}`) — so `before` is not modified. ✓ Important: `money_rows()` returns fresh dicts each call, and `confirms_kept` builds new dicts. ✓
+4. `after[ClaudeEntry].keys() - before[ClaudeEntry].keys()` — `dict_keys` supports `-`. ✓ (Python 3.x: `dict_keys` supports set-like operations including `-` when both are dict_keys.) ✓
+
+Let me verify the `confirms_kept` return type matches `money_rows()`: `money_rows()` returns `{model: {...}}`; `confirms_kept` returns `{model: {...}}` — ✓ same shape.
+
+One subtlety: `money_rows()` uses `values["ref"]` as key. If two rows of the same model had the same `ref`, one would be lost. `ClaudeEntry.ref` unique ✓; `PictureEntry.ref` is the pk ✓; `PictureHold.ref` is the pk ✓.
+
+Let me now also double check the last thing: does `money_rows()`'s `.values()` include a field named `ref` for **PictureHold**? Yes (pk `ref`). ✓
+
+Finally, let me verify the fix patch's claim about the collect-only and check the evidence's new closing paragraph (line 257-260) is accurate: "That run was before the fixes of review pass 1, which changed this task's test file (money rows compared column by column) and this evidence file. After them only `tests/test_planner_task068.py` was run again: 2 passed, 0 failed, 0 errors, 0 skipped."
+
+That's honest disclosure: the full suite was NOT rerun after the fix. This is an info-level item (already pass-1 finding 6: CI at the head pending). The fix only touched a new test file and the evidence file, so the risk of breaking other tests is nil — but AC4's "the full suite passes" and AC5's counts rest on the pre-fix run. The evidence now says so explicitly. That's an improvement over pass 1.
+
+Let me check the AC5 requirement: "main's run at `af81b83` (run id, attempt, passed, skipped and failed counts, read before the first edit)". ✓ Line 15-16.
+
+Let me quickly check the `docs/evidence/TASK-068-evidence.md` for any forbidden content after the fix (no address, host name, login, key, setting value, plan id, token or farmer text).All addresses and hostnames are in the **test code**, not the evidence file (which is lines 7–260 of the patch). The evidence file itself contains no address, host, key, plan id or token. ✓
+
+Now let me finalize. Let me do one last check on the AC1(2) picture gate semantics to be fair about finding 1's disposition: the lead's ruling was that the picture gate sits before `_take` and `harm.paused()` inside `_take` is the only check behind it. My verification from T-092 confirms `picture_loop._admit` (T-080 patch line 634-636) calls `_take` directly with no pause check, and `_take` has `if harm.paused(): _fail(picture, pictures.PAUSED)` as its first check inside the locks. ✓
+
+So the evidence's new paragraph is accurate. The AC1(2) wording ("held between their fast checks and their locked step") is met for the picture by holding *before* the locked step; the picture has no separate fast check for the pause, which the evidence now states plainly. That is a faithful, honest description — the picture's stimulus is the pause being honoured at the locked step, and the test asserts the picture is failed as "paused" with no hold, no lease and no request. That's the substantive requirement ("starts none of the four").
+
+Let me quickly verify one more time that the picture assertion is strong: `assert {p["state"] for p in pictures_of(x)} == {Picture.FAILED}` and `reason == "paused"`, and `assert copy.asked() == asked` (no stand-in request). ✓ Line 1000-1002.
+
+Now let me confirm the lead's ruling in the Decisions log is accurately reflected, and check the Review loop count: "1 / 2" — this is pass 2 of 2, the final review pass. So a PASS closes the task.
+
+One last verification for the "no new defect" requirement: the fix changed `tests/test_planner_task068.py` and `docs/evidence/TASK-068-evidence.md` only (both listed in senior-dev-2.patch), and the slice-wide artifacts are unchanged. Let me verify the fix patch touches nothing else.The fix touches exactly two files, both new in this task. No production file, no existing test line, no K1/K3 exposure. ✓
+
+Let me do one final sanity check on the `money_rows()` implementation for a subtle issue: `model.objects.values()` — does `PictureHold` have a `ref` field and does `.values()` on `ClaudeEntry` include a field literally named `ref`? I've confirmed both. One more: does `ClaudeEntry` possibly have a **`state`** field with values like "open"? Yes. Fine.
+
+Let me also confirm `confirms_kept`'s `row(token)` usage is safe when `token` is a plan whose `set_aside_ref` is None (a plan with no set-aside). At AC1(2), `c` and `c2` were started (so they have a set_aside_ref). ✓
+
+I have everything I need. Let me write the final review.
+
+Summary of dispositions:
+1. Finding 1 — **accepted, fixed (docs)**. Lead's ruling verified against source: `picture_loop._admit` → `_take` with no pause check before it (T-080 patch 634-636); `harm.paused()` is the first check inside `_take` (T-092 patch 204-206). Evidence now says exactly this (evidence 69-73). No code change needed; the gate is before the locked step as AC1(2) asks. Fixed.
+2. Finding 2 — **fixed**. `money_rows()` now compares every column of every row of the three money models; `confirms_kept()` allows exactly one change on exactly the two rows a kept Confirm touches. Verified against production code: `_confirm_in_pause` clears `entry.release_at` (ClaudeEntry SET_ASIDE, T-093 306-309) and `picture_money.confirm` clears the PictureEntry's `release_at` (T-078 picture_money.confirm). No other row, column, kind, amount or state changes at that step. The allowance is keyed on the plan's own `set_aside_ref`, so it cannot mask another plan's rows; and it is recomputed at assert time, so a changed `set_aside_ref` fails rather than passes. Not wider. ✓
+3. Finding 3 — **fixed**: client.py out of the byte-identical list, own bullet naming TASK-061's K2-allowed refusal-form lines (verified in T-091's client.py diff: no build_request/allowed_names/instruction texts touched; slice-stat shows 27 lines changed in client.py only by TASK-061).
+4. Finding 4 — **fixed**: `pytest --collect-only -q` per-file counts pasted (7 files, 2+3+11+8+27+23+2 = 76), parametrization explained, 46 names confirmed by my own count of the inventory (62:3, 63:8, 64:6, 65:13, 66:12, 51_money:2, 68:2 = 46).
+5. Finding 5 — **fixed**: the VER-220 (4) row now states the slice has no test of its own for it.
+6-8. info, routed (unchanged).
+
+New defects: none found. But there is one new info: the full suite was not rerun after the fix (the fix only changed a new test file and the evidence file); the evidence now says so. Also a residual low/info: the 46 names are mapped to at least one test that "passes at the task head" — the collection check is shown, but the per-name pass is still the implementer's local run (info).
+
+Let me write the final review now.
+
+Per-AC evidence — I need to give per-AC verdicts for this pass. The AC statuses were not ticked by the lead (AC ledger empty). AC1-AC5 were met in pass 1; the fix did not remove any of them and strengthened AC1(2)/AC2. I'll record them as met with the citations, noting that the final tick is the lead's.
+
+Let me be careful about severity/verdict. No blockers. The findings are all closed. Verdict: PASS.
+
+One more consideration — should the "full suite not rerun after the fix" be a blocker? AC4 requires "the full suite passes". The fix changed only a new test file and an evidence file, so the suite result is unaffected except for the new test file, which was rerun (2 passed). The full-suite run at the head is the lead's CI item (finding 6, info, already routed). Under my contract, "Findings about code the current patch did not change are admissible only at critical/high" and info goes to the lead/tester. So it's info, not a blocker. PASS.
+
+Let me write it out.</mm:think>I have everything I need. Here is my final review.
+
+---
+
+VERDICT: PASS
+
+# T-098 — Reviewer pass 2 (read-only)
+
+**Patch reviewed:** `.agent-pipeline/logs/T-098/senior-dev-2.patch` (fix loop 1; 2 files: `tests/test_planner_task068.py`, `docs/evidence/TASK-068-evidence.md`; no production change, no existing test line touched, no K1/K3 exposure)
+**Slice-wide artifacts (unchanged):** `slice-names.txt` (50 paths), `slice-stat.txt` (50 files, 8975+/110−), `slice-tests-existing.patch` (4 files)
+**Tooling limits:** no shell; `/home/user/kenya-poultry` not readable. Every claim below is verified from the fix patch, `whole-2.patch` (the TASK-068 change vs `af81b83`: 4 new files), the slice artifacts, and the earlier slice patches in `.agent-pipeline/logs/` (T-091/092/093/095/096/097) which carry the production code the fix reasons about. Run/CI results are the implementer's report.
+
+## Per-AC evidence
+
+**AC1 — met** (unchanged by the fix, and strengthened at (2)) — `tests/test_planner_task068.py` (`whole-2.patch` 367–1113):
+- (1) 874–887: `copy.hold("admit")`, one submit per process, `copy.release()`, `assert sorted(message(page) …) == ["day limit", "step 1"]`, `assert DailyLimitCount…starts == 60`; the served-by header is asserted per request (492), so the two submits really ran in different web processes.
+- (2) 979–1012 (fix at `senior-dev-2.patch` 119–136): four requests held at the named gates before komy's report (606/990), then released; `assert copy.asked() == asked` (no stand-in request); `assert money_rows() == confirms_kept(before, c)` (995) — now a **full column-by-column** comparison of every row of `ClaudeEntry`, `PictureEntry`, `PictureHold` with exactly one allowed change (see finding 2 below); exact messages `{"submit": "paused", "Confirm": "Confirm kept", "remake": "step 1 (notice)"}` (997); the three pictures failed as `paused` with no hold and no lease (1000–1002).
+- (3) 918–930: a submit held at the `"claude"` gate while the report is made; `assert message(waiting_h()) == "held"`; the HELD `ResultMark` exists; `assert pair(h) == (("open", step2_kes, None), ("open", limit_kes, None))`.
+- (4) 898–916 (fix at `senior-dev-2.patch` 107–115): one token, one submit per process; `plans_with(token) == 1`; the new Claude rows are exactly `[HOLD, SET_ASIDE]` and the new picture row is exactly `{ref}` — now keyed on the `ref` values.
+- (5) 951–977: exactly one side gets the room (`assert outcome in (("step 1", False), ("paused", True))` fails for both-in and neither-in); `month.recorded_kes + opened <= BUDGET`.
+- (6) 495–507/626–632 and 1003–1009: `main_text(page) == main_text(pages[...])` (whole visible text) for the submit, the Confirm and the remake; new plans start on **both** web processes after each resume (948, 1014).
+
+**AC2 — met** — `compare()` (290–354) and `Run.step` (746–772): every figure compared with the ledger after **every one of the 20 steps**; the split into unconfirmed/kept/held/withdrawn/missing comes from the rows and the `ResultMark` sets; the non-zero condition is enforced by `assert run.seen == {…13 names…}` (1046–1050); the warning is absent at 2 pause days and present at 3 (698, 719 with the forced 1→2→3 days); both pots are within their limit at every step (751–752); no counted confirmation is both kept and late-checked (750, with `self.late` changed only at the presses on released plans); RISK-226 at 1042–1045; the page names no plan, token or address (753–757, 96).
+
+**AC3 — met** — the inventory (evidence 103–161) maps FR-014 oracle (1)–(11), the VER-024 additions, VER-208 (1)–(6) and VER-220 (4) (17 rows), with no item unmapped. I counted the unique names myself from the inventory: **46** (62: 3, 63: 8, 64: 6, 65: 13, 66: 12, 51_money: 2, 68: 2) — matches the evidence. The collection check is now shown (evidence 163–177): `pytest --collect-only -q` per-file counts 2 + 3 + 11 + 8 + 27 + 23 + 2 = **76**, "the parametrized ones counted each"; the surplus is consistent with the parametrizations in the slice's own files (T-093 `parametrize("lang", ["en","sw"])` at 1297 gives 63's 8 names → 11 items; T-095's many `parametrize` calls give 65's 13 → 27 and 66's 12 → 23).
+
+**AC4 — met on the artifacts I hold** — the path set (`slice-names.txt`: only `apps/planner/`, `templates/planner/`, `tests/`, `docs/evidence/`; no `deploy/`, `.github/`, `Dockerfile`, `requirements.txt`, `pyproject.toml`, no `config/`, `apps/core/`, `apps/web/`, `apps/ops/`, `apps/ledger/`, `apps/numreader/`, `templates/web/`, `docs/runbooks/`); the changed-test set (`slice-tests-existing.patch`: 4 files, exactly TASK-061's K2 items) matches the evidence's table (216–221); this task changes no existing test line; the marker/address search runs after the copy stops, over both databases' tables, the web and worker logs and the `Alert` rows, with a self-check that the search reads the rows (1061).
+
+**AC5 — met** — the evidence holds main's run (15–16: run id, attempt, job, 6957/7/0, "Read as green before the first edit"), the 20-step table (32–53), komy's page against the ledger (80–96), the AC3 inventory (98–177), the slice-wide diff summary (179–208), the changed-test inventory (210–231) and the four named limits (233–245), matching the task's four exactly. No address, host name, login, key, setting value, plan id, token or farmer text appears in the evidence file — the addresses and `127.0.0.1`/`localhost` occur only in the test code (482, 540, 542).
+
+## Findings
+
+1. **[medium] `tests/test_planner_task068.py` (`money_rows()`, `confirms_kept()`) — the "no hold and no new set-aside" assertion was primary-key-only.** **Fixed.** `money_rows()` now returns every column of every row of the three money models (`{model: {values["ref"]: values …}}`), so a row changed in place differs too; `refs()` was removed and had no other caller. The allowance `confirms_kept(rows, *tokens)` permits **exactly one** change: `release_at` → `None` on the rows whose `ref` is the confirmed plan's own `set_aside_ref`. I checked this against the production code: a Confirm kept during a pause reaches `claude_money._confirm_in_pause` (T-093 patch 274–324), which clears `entry.release_at` on the plan's Claude SET_ASIDE (306–309) and then calls `picture_money.confirm(entry.ref, …)`, which clears the matching `PictureEntry`'s `release_at` (T-078 `picture_money.confirm`); nothing else changes — `usd`/`kes`/`state`/`kind` untouched, no row added or removed, the HOLD row and the `PictureHold` rows untouched, `_release_due` a no-op at day 6. The two rows share the one ref because a picture set-aside "carries the same random reference … as the plan's Claude set-aside" (T-078 `PictureEntry` docstring), and a `PictureHold` has its own auto UUID (T-080 patch 296–304), so no third row can be masked. The allowance is keyed on the plan's own `set_aside_ref` and is recomputed at assert time, so a changed ref fails rather than passes. **The allowance is exactly right and no wider.**
+2. **[medium] `tests/planner_task068_copy.py:87` — the picture admission's gate might sit before its fast check.** **Accepted and fixed (docs); no code change needed.** I verified the lead's ruling against the slice's own patches: `picture_loop._admit(generation, picture_id, plan_id)` calls `_take(...)` directly with **no** pause check before it (T-080 patch 634–636), and the pause check is the first thing inside `_take`, the locked step (`if harm.paused(): _fail(picture, pictures.PAUSED)`, T-092 patch 204–206). The `harm.paused()` checks T-092 added at `claude_money._admit` (130) and `_confirm_admit` (139) are the Claude module, not a picture fast check — so the picture has no separate fast check for the pause. The evidence now says exactly this (`whole-2.patch` 69–73). The gate is before the locked step as AC1 (2) asks, and the test proves the substantive requirement: no stand-in request, no hold, no lease, the picture failed as "paused".
+3. **[low] `docs/evidence/TASK-068-evidence.md` — the byte-identical list contradicted itself on `client.py`.** **Fixed** (`whole-2.patch` 190–197): `client.py` is out of the byte-identical list and has its own bullet naming TASK-061's K2-allowed refusal-form lines, with `build_request`, `allowed_names` and both instruction texts unchanged. I checked TASK-061's `client.py` diff (T-091 patch 39–95): it adds the `Form.digest` field and `raw_digest`/`_body_code` and touches neither `build_request` nor `allowed_names` nor an instruction text; `slice-stat.txt` shows `client.py` at 27 changed lines, matching that one task. The list now names `picture_request.py`, `picture_client.py`, `picture_provider.py`, `picture_standin.py`, `picture_status.py` explicitly, so the earlier "client" ambiguity is gone.
+4. **[low] `docs/evidence/TASK-068-evidence.md` — the AC3 collection check was asserted, not shown.** **Fixed** (`whole-2.patch` 163–177): the `pytest --collect-only -q` per-file counts are pasted (46 names → 76 items, parametrized ones counted each) and the "each of the 46 names at least once, none missing" statement is attached to the same run.
+5. **[low] `docs/evidence/TASK-068-evidence.md` — the VER-220 (4) row "a picture rest that cannot cover a hold" had no slice test.** **Fixed** (`whole-2.patch` 161): the row now reads "the slice has no test of its own for it; the two TASK-051 tests cover it".
+6. **[info] `docs/evidence/TASK-068-evidence.md:249–255` — CI at the task head is pending.** The local run (6960/6/0) reconciles exactly with main's CI counts (6957 + 7 = 6964; +2 new tests, and the 360 px browser check that CI skips runs locally → 6960/6), but AC4's "the full suite passes" and AC5's counts rest on the implementer's local run until the lead's CI run at the head is green. **Unchanged; routed to the lead/tester.**
+7. **[info] `docs/evidence/TASK-068-evidence.md:190–203` — byte-identity of the protected modules, "added entries only" in `wording.json`, and "no migration drops, renames or narrows a column" are asserted from the run, not shown.** I verified the path set and the changed-test set against `slice-names.txt`, `slice-stat.txt` and `slice-tests-existing.patch`; the per-file byte-identity and the `wording.json` hunks are not in the artifacts I hold. **Unchanged; routed to the tester with the diff.**
+8. **[info] `tests/test_planner_task068.py:682` — the address search looks for the plain SHA-256 digest of each made-up address.** The planner's practice for any address-derived stored value is HMAC-SHA256 keyed with `SECRET_KEY` (T-080), which this search would not match. The literal-address search is the requirement and is clean; the keyed form is a cheap addition. **Unchanged; routed to the tester.**
+9. **[info] `docs/evidence/TASK-068-evidence.md:257–260` — the full suite was not rerun after the fix.** The fix changed only this task's new test file and this evidence file; after the fix only `tests/test_planner_task068.py` was run again (2 passed, 0 failed, 0 errors, 0 skipped). The evidence now says so plainly, which is the honest disclosure the earlier text lacked. Not a blocker: no production file, no existing test line and no other task's file is touched, so the suite result is unaffected; the CI run at the head remains the lead's item (finding 6).
+
+**No new dependency, permission, capability, network call, AI key or outbound request is introduced by the fix.** The fix touches two files, both new in this task; the test-only module still reaches the made-up table versions only through the new test-only settings module, and no shipped file, production setting, hook or variable knows about it. `apps/planner/` and `templates/planner/` remain untouched.
+
+## Previous-finding dispositions
+
+- **Finding 1** — **accepted (lead's ruling verified against source) and fixed (docs).** `picture_loop._admit` → `_take` with no pause check before it; `harm.paused()` inside `_take`, the locked step, is the only check behind the gate (T-080 patch 634–636; T-092 patch 204–206). The evidence now states this (`whole-2.patch` 69–73). No code change; none needed.
+- **Finding 2** — **fixed.** `money_rows()` compares every column of every `ClaudeEntry`, `PictureEntry` and `PictureHold` row. The one allowed change is a Confirm kept in the pause clearing the release time on its plan's two set-asides (`c`, later `c2`): exactly the two rows whose `ref` is that plan's `set_aside_ref`, exactly one column each. Verified against `_confirm_in_pause` and `picture_money.confirm`; no other row, column, amount or state changes at that step; the allowance is keyed on the plan's own reference and is recomputed at assert time. **Exactly right and no wider.**
+- **Finding 3** — **fixed** (evidence 190–197).
+- **Finding 4** — **fixed** (evidence 163–177; the counts 2+3+11+8+27+23+2 = 76 and the 46 names are consistent with my own count of the inventory).
+- **Finding 5** — **fixed** (evidence 161).
+- **Findings 6, 7, 8** — **unfixed but accepted**: all three are info, all three were routed to the lead and the tester in pass 1, and none of them concerns code this patch changed. They do not block.
+
+## Findings for docs
+
+- [docs/evidence/TASK-068-evidence.md] The collection check now shows the per-file counts; a reader may still want the raw `pytest --collect-only -q` output (the 46 test ids) kept with it, since the file only carries the per-file counts and the 46-name statement.
+- [docs/evidence/TASK-068-evidence.md] The per-file byte-identity of the protected modules, the `wording.json` hunks and the migration statement remain assertions from the run; they are the tester's to confirm with the diff (pass-1 finding 7, still open as info).
+- [docs/evidence/TASK-068-evidence.md] The address search could add the keyed (HMAC-SHA256 with `SECRET_KEY`) form of each made-up address next to the plain digest (pass-1 finding 8, still open as info).
+
+VERDICT: PASS

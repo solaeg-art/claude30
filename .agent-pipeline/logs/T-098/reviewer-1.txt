@@ -1,0 +1,717 @@
+I'll start by loading the role contract and task materials.Now let me read the patch and related artifacts.Now let me read the rest of the patch (the test file continues).The patch ends there. Now let me check the packet section and prior task receipts, and verify claims against the actual repo.The repo is outside my allowed workspace. Let me check the packet section and prior receipts.Now let me check key details. Let me examine the AC1 (5) assertion logic and the AC2 non-zero condition carefully, plus whether the "compare" can pass on zeros.
+
+Let me re-read critical parts of the test file with precision.Now let me analyze the key questions. Let me check the AC1(2) claim about "no hold, no new set-aside" — `money_rows()` compares pks only.
+
+The critical check: AC2 says "each kind of set-aside and each late outcome is non-zero at one compared step at least". The `run.seen` assertion at the end covers this. Let me verify the assertion set matches AC2's requirement.
+
+Let me check the `optional()` helper — if amounts is empty, it asserts the label is NOT in the page. That's a strong assertion. Now let me check whether "claude held" vs "claude withdrawn" are correctly distinguished.
+
+Let me check `ledger()`'s split function and the `held`/`withdrawn` logic more carefully.I have enough to analyze. Let me check a few specific concerns:
+
+1. The `ledger()` "held" for claude uses `e.ref in held - withdrawn` — but the AC2 requires "held until resume (a result kept back, and a Confirm withdrawn by a finding)". The `claude["held"]` label in compare is "Held until resume (a result kept back by a harm pause)". OK.
+
+2. Key concern: `ledger()` reads `ResultMark` from the **test process's** database (Django ORM), not the copy's. But the copy's processes use the same platform database. Let me verify the copy shares the DB.
+
+3. Critical concern: the `late` assertion in `Run.step` — `assert (book["late"], book["late_pictures"]) == self.late`. But `run.late` is only updated in a few places. Between step 16 (kept plan opened → step 2) and step 17, the values are set manually. Between steps 1-16, late is (0,0),(0,0). That seems asserted.
+
+But wait — there's a subtle issue at step 13 (AC1 5). A picture remake with `made > 0`... Let me now check the important issue: does the AC2 "no counted confirmation is both kept and late-checked" get asserted? The `run.step` asserts `book["late"] == self.late` (unchanged except at specific presses) — and `run.seen` includes both "claude kept" and "late passed". Hmm, that's a weaker check than "no counted confirmation is both kept and late-checked" but is really checked by the fact that late counts only change at the press on a released plan.
+
+Let me check the "warning at 2 and 3 days" requirement. Step 3 is day 2 → `book["days"] == 2`, step 4 is day 3 → `book["days"] == 3`. The compare asserts warning present iff days>=3. Good.
+
+Now let me check the AC2 "each kind of set-aside ... non-zero at one compared step at least" — the `run.seen` assertion at the end requires exactly a set of 13 names. Note `run.seen` requires "claude unconfirmed", "claude kept", "claude held", "claude withdrawn", "pictures unconfirmed", "pictures kept", "pictures held", "pictures withdrawn", "pictures missing", "late passed", "late turned away", "late given pictures", "late no picture room". That's all kinds. Good — but note the assertion is `run.seen == {...}` exactly, which would also fail if extra kinds appeared. Fine.
+
+Wait — the evidence table's "First non-zero kinds" column for step 14 says "pictures missing" but doesn't list "claude withdrawn"... that's cumulative `seen` diff. Fine.
+
+4. Now, an important concern: **`optional()` asserts the label is absent when amounts are empty.** But the "Held until resume (Confirm withdrawn by a finding)" label — at the beginning of the run there is no withdrawn, so the label must be absent from the page. This works only if the page template omits the line when zero. Reasonable.
+
+But here's a potential issue: `claude["withdrawn"]` is computed as `e.release_at is None and e.ref in held & withdrawn`. `held & withdrawn` — a Confirm withdrawn by a finding must have a HELD mark too. Let me verify: at step 10, "1 Confirm withdrawn". The evidence table says first non-zero kinds at step 10 = "claude withdrawn, pictures withdrawn". But `claude["withdrawn"]` requires `e.ref in held & withdrawn` — i.e., BOTH HELD and WITHDRAWN marks. If the finding's withdrawal only writes a WITHDRAWN mark (not HELD), then `claude["withdrawn"]` would be empty and the page would show nothing... but then the step-10 first-non-zero "claude withdrawn" wouldn't be reported. The evidence claims it was reported. Let me verify what ResultMark kinds exist.
+
+I can't access the repo. Let me check the evidence in earlier task files for ResultMark semantics.Important: T-094 line 191 states "A withdrawn pair counts as a held result only when 'held' stands without 'withdrawn'". The `ledger()` split matches this (`held - withdrawn` vs `held & withdrawn`). But does a withdrawn pair have BOTH a HELD and WITHDRAWN mark? From T-094: "'withdrawn' is a new ResultMark kind written beside 'held'". So yes, both marks are present. Good — `held & withdrawn` correctly identifies withdrawn.
+
+Let me now verify the key issue: the AC2 requirement that "each kind of set-aside and each late outcome is non-zero at one compared step at least" — and whether the compare can pass on all zeros.Now let me check the AC3 inventory completeness. The VER-220(4) item list in the evidence has 15 rows. Let me verify against the packet's VER-220(4) cases (TASK-063/064/065/066 ACs).
+
+Let me check the FR-014 oracle items and VER-208 items definition.Let me check the FR-014 oracle (1)-(11) list against the evidence inventory, and the VER-208 (1)-(6) list. Let me look at the requirements v041 in the discovery baseline.Now I have FR-014's oracle (1)-(11) from line 2634. Let me verify the evidence inventory maps all 11 items. The evidence's FR-014 oracle table has rows (1) through (11) — I counted: (1),(2),(3),(4),(5),(6),(7),(8),(9),(10),(11) — all present. Let me verify against the oracle text.
+
+Now let me check VER-208 (1)-(6) and VER-024 additions. Let me look at the design v040 for VER-208.Let me read VER-208 (1)-(6) from design v040 and the VER-220 (4) cases to check the AC3 inventory coverage.Now I have enough context. Let me do final verification of specific concerns.
+
+**Concern 1: AC1 (2) — "no new set-aside"** — the assertion `money_rows() == before` compares **primary keys** of ClaudeEntry/PictureEntry/PictureHold. Since the ledger's set-aside rows are unchanged, this proves no new row was created. But it doesn't prove no *state change* on existing rows (e.g. a hold amount changed, or a release time set). Actually AC1(2) says "starts none of the four (no AI stand-in request, no hold, no new set-aside)". So: no request (asserted via `copy.asked() == asked`), no hold (PictureHold rows — but a Claude HOLD is a ClaudeEntry with kind=HOLD; `money_rows()` includes ClaudeEntry pks, so a new HOLD entry would appear as a new pk), no new set-aside (new pk). The assertion is adequate for "no new" since entries are created not modified. Reasonable.
+
+But there is a subtlety: `money_rows()` compares only pk sets. If an existing open entry had its `release_at` cleared (a hold without a new row), the pk set would be unchanged. Let me note this as a medium finding — the assertion is weaker than the ledger compare. Actually wait — `run.step` after this does the full page-vs-ledger compare, which would catch amount changes. But it wouldn't catch a release_at change on an existing row because the ledger's split would then move it from "kept" to "unconfirmed" and the page would have to agree. Hmm, but if the production code has a bug where the page also shows it wrong... no, the page is production code and the ledger is read from rows independently. If the release_at was wrongly cleared, the ledger would see it as unconfirmed and the page would show it as unconfirmed too (if the page reads the same rows) — the compare would pass. That's a real gap but it's about the strength of the ledger compare methodology, which is inherent to the AC2 design ("page equals ledger rows"). The ledger reads the same rows the page reads. That's an inherent weakness of "page vs ledger" comparisons. Worth a medium finding for the reviewer.
+
+**Concern 2: AC1 (5)** — implementer note 2. The assertion is:
+```
+outcome = (message(new_page), made > 0)
+assert outcome in (("step 1", False), ("paused", True)), outcome
+```
+Wait, let me re-read. Actually:
+```
+outcome = (message(new_page), made > 0)
+assert outcome in (("step 1", False), ("paused", True)), outcome
+```
+Hmm, that says: either the submit got "step 1" and made==False (remake lost), or the submit got "paused" and made>0 (remake won). But if the remake wins, the submit gets "paused"? Actually no — if the remake took the room, the submit gets "paused" (money pot full → pause message)? Hmm, "paused" seems to be the money-cap message. And if the submit wins, the remake doesn't fit → made==0 and the submit shows "step 1". 
+
+Wait, but there's a problem. The assertion is `outcome in (("step 1", False), ("paused", True))`. What if the submit gets "step 1" AND made > 0 (both got in)? Then outcome = ("step 1", True) which is NOT in the allowed set → assertion fails. Good. What if the submit got "paused" and made == 0 (neither got in)? outcome = ("paused", False) → not in set → fails. Good. So "exactly one" is enforced. ✓ Acceptable.
+
+But: the AC1(5) requirement is "never take the pot past its budget" — asserted by `month.recorded_kes + opened <= BUDGET` and by `run.step`'s `book["picture_recorded"] + book["picture_open"] + book["picture_holds"] <= BUDGET`. ✓
+
+However — a nuance: `message(new_page) == "step 1"` for the winner. But the submit that wins shows "step 1" (its own result page). And the remake winner shows "step 2"? The assertion `assert message(remade) == "step 2"` is before. Hmm, wait — actually the remake's message is asserted "step 2" always (line 929). But if the remake didn't fit, should it show "step 2" with the "could not be made now" line? Let's re-read: line 929 `assert message(remade) == "step 2"` then line 932 `made = sum(1 for p in rows if p["state"] == Picture.MADE)`. So the remake page shows step 2 in both cases, but the pictures may or may not be made. That's consistent.
+
+**Concern 3: AC3 item "a picture rest that cannot cover a hold" maps to two TASK-051 tests.** The AC3 criterion says "each VER-220 (4) case to at least one test, by file and test name, that passes at the task head". Mapping to `51_money::test_ac4_not_from_free_room_smaller_than_a_hold` and `51_money::test_ac4_a_raised_rate_takes_the_excess_from_the_rest_then_one_rule` — these are TASK-051 tests, pre-existing, at the slice head. AC3 does not require a slice test; it requires a test that passes at the head. Let me verify these test names exist.
+
+I can't access the repo. Let me check the T-091..T-097 records and prior patches for those test names.
+
+**Concern 4: AC4 changed-test inventory.** slice-tests-existing.patch has hunks in: planner_closed_copy_settings.py (2 added lines), test_planner_task056.py (2 lines changed), test_planner_task057.py (2 changed + 2 added), test_planner_task059.py (several). The evidence's table lists exactly those four files. Let me verify the receipt mapping and that TASK-061's K2 receipt covers them.
+
+From T-091 line 106-132: K2 items 1-4 map exactly to these 4 files. ✓ Receipt user-turn:2026-12-30/Allow them (Recommended). ✓
+
+But the evidence says "Test files that exist at `c95909a`: only TASK-061's K2 lines are changed or removed." — slice-tests-existing.patch confirms exactly that (4 files, all K2 items 1-4). ✓
+
+Now, the evidence table for test_planner_task059.py lists lines "434, `__enter__`, `__exit__`, environment lines, added helpers" — matches the patch. ✓
+
+And the later K3 lines table lists TASK-063 and TASK-066. But the slice-stat shows test_planner_task061..067 as new files (A), so those are "new files against the base" — the K3 changes among them are listed. Let me verify TASK-063's K3 receipt and TASK-066's. The evidence says TASK-063's changes are in `test_planner_task062.py` lines 223, 299, 394 (at its base) and the helper — from T-093 line 274: "exactly base lines 223, 299, 394 changed plus the added `kept()` helper". ✓
+
+But — what about TASK-064, TASK-065, TASK-067? They created new test files. Were there any K3 changes to existing test lines in those tasks? The evidence lists only TASK-063 and TASK-066 in the "Later K3 lines" table. Let me check T-094..T-097 for K3 receipts.
+
+Let me search.Now I have the K3 receipts confirmed. The evidence's "Later K3 lines" table lists TASK-063 (receipt 2026-12-31) and TASK-066 (receipt 2027-01-01). TASK-064, 065, 067 had no K3 changes. ✓
+
+Now, the AC4 evidence claims the slice-wide diff has "apps/planner/: 25 files". The slice-names.txt shows 25 files under apps/planner (lines 1-25). ✓ But the evidence also claims `apps/planner/client.py` changed lines are "TASK-061's refusal-form lines". slice-names shows `M apps/planner/client.py` — 27 lines changed per slice-stat. Consistent.
+
+Wait — but AC4 requires "the request builder, both instruction texts, client, provider, stand-in and status record modules, picture_record.json ... byte-identical". Yet `client.py` IS changed in the slice diff (M). The AC says "client ... byte-identical" but F-146's ruling says "unchanged" is measured against Base-sha **plus TASK-061's allowed lines**. And T-091's evidence confirms "inside apps/planner/client.py the hunks are at lines 21-26, 160-171, 177-183, 250-256 — build_request and allowed_names are untouched". The evidence in T-098 says exactly that: "In `client.py` the changed lines are TASK-061's refusal-form lines; the instruction texts, `build_request` and `allowed_names` are unchanged." ✓ Correctly scoped per F-146.
+
+Now let me verify the crucial AC3 requirement: "every listed name is collected by pytest and no item is unmapped" and "that passes at the task head". The evidence says "All listed names (46) are collected by pytest at this head." Let me count the names in the inventory to check the count 46.No shell available. Let me count the inventory names manually from the patch text to verify the "46" claim.Let me count the unique test names to verify the "46" claim:
+
+FR-014: (1)=1, (2)=4, (3)=1(dupe of 62::test_ac2), (4)=3(2 dupes), (5)=2, (6)=5, (7)=1, (8)=4(2 dupes), (9)=1(dupe), (10)=4(2 dupes), (11)=2(1 dupe).
+Unique so far: 62::ac1_two_wrong..., 62::ac2_the_pause..., 63::ac1_a_paused_confirm..., 63::ac2_released_set_asides..., 64::ac3_a_kept_confirm_is_withdrawn..., 63::ac4_a_held_step_1..., 65::ac4_the_pause_end_dates..., 65::ac5_a_kept_confirm_gets_step_2..., 65::ac5_new_plans_start..., 63::ac3_a_passing_step_1_reply_is_held..., 63::ac4_a_passing_step_2_reply..., 65::ac2_changed_results_are_removed..., 65::ac5_the_held_result_fixture_from..., 66::ac4_the_kept_then_noticed_fixture, 63::ac3_a_failed_request..., 66::ac1_each_kind_is_remade..., 66::ac1_at_most_three..., 66::ac2_a_remake_that_does_not_fit..., 65::ac1_refused_until..., 64::ac2_every_opening..., 64::ac2_a_confirm_posted..., 66::ac5_a_withdrawn_plan_is_remade_first..., 66::ac1_komys_page_counts_remakes... = 22 unique.
+
+VER-024 additions: 62::ac2 (dupe), 62::ac3_a_report_between..., 68::test_the_harm_pause..., 63::ac1 (dupe), 63::ac2_released (dupe), 63::ac2_a_failed_picture_check_marks..., 65::ac1_a_checked_table_needs_the_checkers_re_check (new), 63::ac5_the_held_result_fixture_up_to_17_september (new), 65::ac5_the_held_result_fixture_from (dupe), 66::ac4 (dupe), 66::ac3_unchanged_house_details..., 66::ac3_changed_house_details... → +6 new = 28.
+
+VER-208: 65::ac1_refused (dupe), 65::ac2_changed (dupe), 65::ac3_the_planner_database_lost_in_step_2 (new), 65::ac3_the_process_killed_in_the_middle_of_step_2 (new), 65::ac3_a_version_changed_between_the_steps... (new), 65::ac5_a_held_step_2_is_counted... (new), 66::ac1_each_kind (dupe), 65::ac2_a_changed_word_list... (new) → +5 = 33.
+
+VER-220 (4): 63::ac1 (dupe), 63::ac2_released (dupe), 63::ac2_a_failed_picture (dupe), 65::ac5_a_kept_confirm_gets (dupe), 63::ac4_a_held_step_1 (dupe), 65::ac4_the_pause_end (dupe), 66::ac2_a_report_during_a_remake... (new), 64::ac3_a_kept_confirm (dupe), 66::ac4 (dupe), 64::ac3_stopped_between_the_two_databases... (new), 65::ac1_refused_while_the_latest_findings_step... (new), 66::ac5_a_withdrawn_plan (dupe), 66::ac5_r_is_remade_and_released_7_days_after_pause_2 (new), 66::ac5_p_confirms_on_day_3... (new), 64::ac4_let_through_outside_a_pause... (new), 66::ac5_a_plan_confirmed_outside_a_pause... (new), 64::ac4_kept_in_one_pause_noticed_in_the_next (new), 68::test_kept_in_one_pause_noticed_in_the_next_and_opened_every_day (new), 51_money::test_ac4_not_from_free_room_smaller_than_a_hold (new), 51_money::test_ac4_a_raised_rate_takes_the_excess_from_the_rest_then_one_rule (new) → +11 = 44.
+
+So ~44 unique names, not 46. Close but the "46" claim may count differently (perhaps counting list entries rather than unique names, or I miscounted). Let me recount carefully by enumerating all backtick-quoted `NN::test_name` occurrences in the inventory.Let me count the unique names precisely with a script.The count is exactly 46 unique names. The evidence's "46" claim is accurate.
+
+Now let me check the AC4 requirement about the evidence holding no sensitive values, and the four named limits. Let me verify the evidence's named limits match the task's list.All four named limits are present and match the task's list exactly.
+
+Now let me check the AC5 requirement about the evidence holding no address, host, login, key, setting value, plan id, token, or farmer text.The addresses appear only in the test code (which is where the made-up documentation-range addresses are generated), not in the evidence file. The evidence file (lines 7-231) contains no address. Let me verify the evidence file specifically.
+
+Note: AC5 says "the evidence holds no address, host name, login, key, setting value, plan id, token or farmer text". The evidence file does contain "af81b83" and "c95909a" (git SHAs — not plan ids), and "53178307248" (a CI run id), and "user-turn:2026-12-30/Allow them (Recommended)" (a receipt). Also "KES 600" and "KES 2000" — those are made-up limits, not setting values. Let me check the evidence for setting names.The evidence file holds no address, host, login, key, setting value, plan id, token, or farmer text. ✓
+
+Now the critical review point: **AC1 (5)** in the evidence table says step 13 "submit: step 1; remade pictures made: 0 of 3". But look at the assertion:
+
+```
+outcome = (message(new_page), made > 0)
+assert outcome in (("step 1", False), ("paused", True)), outcome
+```
+
+The evidence says "the submit got it and the remade pictures did not fit" — i.e. outcome = ("step 1", False). But wait: `new_page` is the submit's page. If the submit got the room, the submit's message would be "step 1" and `made` (remade pictures made) would be 0. So outcome = ("step 1", False). ✓ matches the allowed set.
+
+But hold on — the AC1 (5) requirement is "a submit and a picture remake competing for the last picture room **never take the pot past its budget**". The test asserts `month.recorded_kes + opened <= BUDGET`. But `raised(PictureMonth, room)` set the recorded cost to `room` artificially. Let me examine: `room = BUDGET - book["picture_open"] - book["picture_holds"] - limit_kes`. So `recorded_kes = room`, and then `recorded + opened <= BUDGET` becomes `room + opened <= BUDGET`, i.e. `opened <= limit_kes + picture_holds + picture_open`... Let me verify the assertion is meaningful and the restore is correct.
+
+Actually there's a subtle issue with `raised()`: it sets `recorded_kes = value` at the start and at exit restores `before + added` where `added = recorded_kes - value` at exit. But the `with raised(...)` block wraps the whole competition and ends before `run.step(...)`. Let me re-read the code at lines 919-940.
+
+Line 921: `with raised(PictureMonth, room):` ... line 927 `remade, new_page = remaking(), submitting()` ... line 935 `assert month.recorded_kes + opened <= BUDGET` — this is INSIDE the `with` block (line 934 `month = PictureMonth.objects.get(month=MONTH)` is at 933, inside). Then line 936 comment, 937-938 outcome assert — still inside. Then line 939 `said = ...` and line 940 `run.step(...)` are OUTSIDE the with block (dedented).
+
+So the budget assertion happens while `recorded_kes` is artificially raised to `room`. Then `raised` restores to `before + added`. Then `run.step` at line 940 does the ledger compare and asserts `book["picture_recorded"] + book["picture_open"] + book["picture_holds"] <= BUDGET` with the restored value. ✓ Good.
+
+But there's a subtle issue: `raised`'s restore uses `added = model.objects.get(month=MONTH).recorded_kes - value`. If the competition caused a picture cost to be recorded (a real cost added on top of `room`), then `recorded_kes` would be `room + cost` and `added = cost`. Restore gives `before + cost`. ✓ Correct.
+
+However, at line 932 `made = sum(1 for p in rows if p["state"] == Picture.MADE)` and line 935 `assert month.recorded_kes + opened <= BUDGET`. `opened` is the sum of OPEN PictureEntry kes. The recorded cost includes the made pictures' actual cost. Fine.
+
+Now — a real issue. `room = BUDGET - book["picture_open"] - book["picture_holds"] - limit_kes`. This means: with recorded_kes = room, free room = BUDGET - room - picture_open - picture_holds = limit_kes. So exactly one plan's limit fits. Then the remake (which needs `limit_kes` — its own per-plan picture limit, `limit_kes = picture_money.limit_kes()`) competes with the submit. But the submit sets aside picture money too? A submit creates a plan in step 1 — does it set aside picture money? Looking at step 13's evidence: "Pictures recorded + open" went from 10.62 + 240 to 10.62 + 260, i.e. +20 open. Hmm, so the submit did set aside 20 of picture money. But `limit_kes` was computed at line 803 as `picture_money.limit_kes()` which per the evidence is 20? Actually the evidence step 6 shows pictures open +20 for one plan → the per-plan picture limit is 20 (KES). Hmm, but `picture_money.limit_kes()` returns the per-plan picture limit. And `limit_kes` for the remake: the remake needs `limit_kes` of room.
+
+Wait — the +20 in step 13's picture open is from the submit's set-aside (step 1 plans set aside their picture limit). So actually the submit takes 20 and the remake takes 20 too — total 40 needed but only limit_kes (20) of room. Hence exactly one fits. ✓ Consistent.
+
+But here's a concern: `room` is computed with `limit_kes` subtracted, so free room = limit_kes = 20. If BOTH the submit (20) and the remake (20) need 20 each, only one fits. ✓
+
+Now — the critical review question about the **`money_rows()` assertion being pk-only**. Let me look for a stronger assertion.
+
+Also let me check the **AC1 (6) "same message"** requirement. The task says "for one state, the fast check and the locked step show the same message". The test asserts `main_text(page) == locked` — the whole visible text. ✓ Strong.
+
+Now let's carefully check **AC1 (1)**: "two submits, one in each process, at a count of 59 start exactly one".
+
+```
+copy.hold("admit")
+waiting = [copy.held("admit", "submit", copy.new_token(), process, VALUES) for process in (p1, p2)]
+copy.release()
+pages = [answer() for answer in waiting]
+assert sorted(message(page) for page in pages) == ["day limit", "step 1"]
+assert DailyLimitCount.objects.get(day=day(4)).starts == 60
+```
+✓ Exactly one starts (one "step 1", one "day limit"), and the count goes 59→60.
+
+Wait — but there's a concern. `copy.hold("admit")` is called BEFORE `copy.held(...)` for each process. `copy.hold` writes the gates to the control file. Then `copy.held` starts the thread and waits for arrival at the gate. Then `copy.release()` releases both. Then both proceed to the locked step concurrently in two different processes. The day limit is 59, so exactly one gets the 60th. ✓
+
+But `copy.release()` with no names sets `self.gates = []` — releasing ALL gates. ✓
+
+**AC1 (3)**: "a text request waiting when the report is recorded has its passing result held". ✓ asserted via `message(waiting_h()) == "held"` and the ResultMark HELD exists.
+
+**AC1 (4)**: "two submits with one form token give one plan and one set of entries". ✓ `plans_with(token) == 1` and `copy.asked()[0] == asked + 1` and the new ClaudeEntry kinds are [HOLD, SET_ASIDE].
+
+Hmm — "one set of entries". `after[1] - before[1] == {ref}` — one new PictureEntry. And `new` ClaudeEntry = HOLD + SET_ASIDE (2 rows). ✓
+
+**AC1 (2)**: "a harm report recorded through komy's page in one process, while a submit, a Confirm, a remake and a picture admission (the worker's) are each held between their fast checks and their locked step, starts none of the four (no AI stand-in request, no hold, no new set-aside)".
+
+The test holds "picture" (for the picture admission), "admit" (submit), "confirm", "remake". But note: `copy.held("picture", "confirm", x, p2)` — this is a Confirm whose picture admission is held. And `copy.held("remake", "open", m, p2)` — the remake. And `copy.held("admit", "submit", s, p2)`.
+
+The evidence says "In step 14 the four were held in one web process and the worker while komy's report was made in the other". The code has `confirming_x = copy.held("picture", "confirm", x, p2)` — the picture admission held. The worker does the picture admission. Hmm, is the picture admission actually in the worker process? `picture_loop._take` is wrapped. The picture request comes from the worker (or the web process that triggers it). The evidence says "and the worker". Let me check: `copy.held` uses `self.only(process)` — the request is served by a given web process. The picture admission could be in the worker. The evidence's claim is plausible.
+
+Then: `assert copy.asked() == asked, "no stand-in request"` ✓, `assert money_rows() == before, "no hold and no new set-aside"` ✓ (pk-only — see finding).
+
+Also `assert plans_with(s) == 0` ✓, `assert {p["state"] for p in pictures_of(x)} == {Picture.FAILED}` ✓, and the reason "paused" ✓.
+
+And the messages: submit → "paused", Confirm → "Confirm kept", remake → "step 1 (notice)". ✓
+
+And AC1 (6) fast-check vs locked-step equality for all three. ✓
+
+Now let me check **AC2's "no counted confirmation is both kept and late-checked"**. The `Run.step` asserts `(book["late"], book["late_pictures"]) == self.late` — the expected late values are set manually only at steps 17/18/19. Between step 16 and 17, `run.late` is (0,0),(0,0) and `book["late"]` must equal it. So no late check occurred at any earlier step. And "kept" plans (w, v, c2) are never late-checked. The RISK-226 check at line 1006-1008: `assert pair(v) == v_pair` (amounts unchanged), `assert row(v).state == Plan.STATE_PRELIMINARY`, and `step2_kes in book["claude"]["kept"]` and `limit_kes in book["pictures"]["kept"]`. ✓
+
+Now, an important check on **AC2's "each count and amount equals the ledger rows"**. The `compare()` function uses `line(words)` = `assert words in flat`. This is a **substring containment** check, not an exact parse. A page that says "Claude cost recorded this month: KES 1." would satisfy `line("Claude cost recorded this month: KES 1.")`. But if the page actually said "KES 100." the containment would fail. ✓ Because the format is exact with the full number string.
+
+Hmm, but there's a subtlety: if the page said "KES 1." and the ledger says 1, but the page ALSO said "KES 100" elsewhere... the exact-phrase check requires the exact string "KES 1." to be present. Since "KES 100." contains "KES 10" not "KES 1." — actually "KES 1." is not a substring of "KES 100." because of the decimal point. OK. ✓
+
+Now — the **non-zero condition**: `compare()` returns `found` (kinds with non-zero rows). `Run.step` accumulates `self.seen`. At the end:
+```
+assert run.seen == {"claude unconfirmed", "claude kept", "claude held", "claude withdrawn",
+ "pictures unconfirmed", "pictures kept", "pictures held", "pictures withdrawn", "pictures missing",
+ "late passed", "late turned away", "late given pictures", "late no picture room"}, run.seen
+```
+✓ 13 kinds, all non-zero at some compared step. This is the AC2 non-zero condition. ✓
+
+But note: `found` is built from `claude.items()` and `pictures.items()` where `rows` is truthy. For "claude", keys are unconfirmed/held/withdrawn/kept. For "pictures": unconfirmed/held/withdrawn/kept/missing. ✓ All 9 kinds + 4 late outcomes.
+
+Now the **warning at 2 and 3 days**. The `compare` asserts `(warning in flat) == (book["claude_days"] >= 3) == ("Warning: new plans were paused" in flat)`. 
+
+Hmm — this is a chained comparison in Python: `a == b == c` means `(a == b) and (b == c)`. So it asserts:
+- `(warning in flat) == (claude_days >= 3)` AND
+- `(claude_days >= 3) == ("Warning: new plans were paused" in flat)`
+
+That is correct and strong: the warning text with the exact count appears iff days>=3, and the phrase appears iff days>=3. ✓
+
+But wait — there are TWO warnings: the Claude warning (`Warning: new plans were paused on N of the last 7 days.`) and the Picture pot warning (`Picture pot warning: either pot paused new plans on N of the last 7 days.`). The second assertion at line 690 checks `"Picture pot warning: either pot paused new plans" in flat`. 
+
+**Potential problem**: the Claude warning phrase check `"Warning: new plans were paused" in flat` — but the picture warning contains "Picture pot warning: either pot paused new plans..." which does NOT contain "Warning: new plans were paused". ✓ OK.
+
+But the reverse: does the Claude warning phrase appear inside the picture warning? "Picture pot warning: either pot paused new plans on 3 of the last 7 days." — no "Warning: new plans were paused". ✓
+
+Now here's the thing to check: **`book["claude_days"]` vs `book["days"]`**. At step 4 the evidence says pause days 3. `claude_days` counts ClaudeDay rows paused by cost or set-asides; `picture_days` counts PictureDay paused. `days = claude_days | picture_days`.
+
+At step 3 (day 2): the assertion is `(book["days"], book["claude_days"]) == (2, 2)`. So both are 2. ✓ Warning absent (2 < 3).
+At step 4 (day 3): `(3, 3)` → warning present. ✓
+
+The evidence says "Pause days: 2 at step 3 with no warning, 3 at step 4 with the warning." ✓
+
+Now let me look at a potential **problem with `book["claude_days"]`**: the assertion `line(f"Days in the last 7 on which a check found new plans paused: {book['claude_days']} (")` requires the page to show the Claude pause-days count. ✓
+
+Now let's examine the **`optional()` absence assertion** more carefully — this is the strongest part. At step 1, `claude["withdrawn"]` is empty → assert "Held until resume (Confirm withdrawn by a finding)" NOT in the page. But at step 10, `claude["withdrawn"]` is non-empty → assert the label IS in the page with the right count. ✓
+
+Hmm — but there's a **potential fragility**: `optional()` asserts the exact label absent. But the page might have a similar label. E.g. "Held until resume (Confirm withdrawn by a finding)" vs "Held until resume (a result kept back by a harm pause)". If the page always renders both lines (even at zero), the absence assert would fail. But the implementer reports the test passing, so the page must omit them at zero. That's plausible given `templates/planner/page.html` was modified in the slice (5 lines).
+
+Now let me check the **AC4 marker/address search** claim: "107 places". The code builds `places` from `dump().items()` + 2 logs + 1 alert-records entry. The print says `len(places)`. And the evidence says "107 places". Plausible.
+
+Critically: `assert any(VALUES["county"] in text for text in places.values())` — a self-check that the search actually reads the rows. ✓ Good.
+
+Now — **an important issue with the address search**. The addresses are `203.0.113.N` and `198.51.100.N`. The search regex is `(?<![\d.]){re.escape(value)}(?![\d.])`. For `203.0.113.1`, the lookbehind `(?<![\d.])` before "203" — if the text has "203.0.113.1" at the start of a line preceded by a space, fine. ✓
+
+But: the digest search uses `hashlib.sha256(address.encode()).hexdigest()` — a full 64-hex string. If a digest were stored, it would be found. ✓
+
+Now, **the AC4 requirement**: "after the run a search of every table of both databases, the captured web and worker logs and the alert records finds no made-up marker typed as a farmer's answer and no address". The code searches `dump()` (both DBs), web log, worker log, and Alert records. ✓
+
+But — **the `dump()` function**: imported from `tests.test_planner_task067`. It's used elsewhere in the slice. OK.
+
+Now let's look for a **real defect**. Let me reconsider the `money_rows()` pk-only concern more carefully, and also the **`held()` gate arrival counting**.
+
+`arrivals(control, name)` = number of files matching `{control.name}.at-{name}.*`. The `_gate` function touches a file named `.at-{name}.{pid}-{thread}` and then polls. So `arrivals` counts how many requests reached the gate.
+
+In `copy.held()`: `before = arrivals(...)`; then in the thread it sends the request; then `self.at_gate(gate, before + 1)` waits for one more arrival. ✓
+
+But in `copy.hold("admit")` (line 840), the gate is set BEFORE the requests are sent. Then `copy.held("admit", ...)` for p1: `before = arrivals("admit")` = 0, waits for >= 1. Then for p2: `before = arrivals("admit")` — but p1's request is still held at the gate, so arrivals is already 1. `at_gate("admit", 2)` waits for 2. ✓ Correct.
+
+Now the **AC1 (2) gate race**: 
+```
+copy.hold("picture")
+confirming_x = copy.held("picture", "confirm", x, p2)
+copy.hold("admit", "confirm", "remake")
+submitting = copy.held("admit", "submit", s, p2)
+confirming = copy.held("confirm", "confirm", c, p2)
+remaking = copy.held("remake", "open", m, p2)
+```
+Wait — `copy.hold("admit", "confirm", "remake")` is called AFTER `confirming_x` was already held at the "picture" gate. `hold()` also unlinks the arrival files for the names given — "admit", "confirm", "remake" — not "picture". ✓ So the "picture" arrival file for confirming_x survives. Good.
+
+But: `copy.hold("confirm", ...)` — the Confirm request for `c` arrives at the "confirm" gate. And `confirming_x` is held at "picture" gate (its confirm path leads to the picture admission). Hmm, `claude_money.confirm_admit` is wrapped with the "confirm" gate. So the Confirm for `x` would hit the "confirm" gate FIRST (before "picture"). But at the time `confirming_x` was sent, only "picture" was gated (confirm wasn't yet). So confirming_x passed the confirm gate and got held at "picture". ✓ Then "confirm" was gated afterwards. Correct ordering, and it means the "confirm" gate arrival count for confirming_x is 1 (it already passed). Then `confirming = copy.held("confirm", "confirm", c, p2)` waits for arrivals("confirm") >= 2. Since confirming_x already arrived at "confirm" once, arrivals == 1 at that point, so it waits for 2 → correct, waiting for `c`'s confirm. ✓
+
+Hmm, wait. There's a race: `copy.hold("admit", "confirm", "remake")` sets gates = ["admit","confirm","remake"] — but `hold()` REPLACES self.gates with the new list: `self.gates = [*self.gates, *names]`. So gates = ["picture", "admit", "confirm", "remake"]. ✓ (the "picture" gate stays).
+
+Then `copy.release()` (line 954) releases ALL gates at once. Then all four proceed. ✓ That's the point of AC1 (2): all four are past their fast checks when the report lands.
+
+But wait — there's a **timing issue**. The four requests are held at their gates. The report is pressed at line 953 while the four are still held. Then `copy.release()` at 954 releases them. So they proceed AFTER the report. ✓ Exactly what AC1 (2) requires.
+
+Then `copy.asked() == asked` — no stand-in request. ✓ Because the pause refuses them at their locked step.
+
+Hmm, but actually — `copy.held("picture", "confirm", x, p2)`: `confirming_x()` is called at line 956 AFTER the release, and its answer is discarded. Its pictures were expected to FAIL as paused (`assert {p["state"] for p in pictures_of(x)} == {Picture.FAILED}`). ✓
+
+Now, a **real concern**: the `held()` helper's `answer()` asserts `(status, served) == (200, process)`. For the confirm of x during a pause, the response is a page with the pause confirm message — status 200. ✓
+
+Now let me focus on **AC3's requirement**: "every listed name is collected by pytest and no item is unmapped" AND "each VER-024 addition... to at least one test, **by file and test name, that passes at the task head**".
+
+The inventory names tests like `62::test_ac1_two_wrong_plan_reports_and_a_harm_report_in_june`. The file number abbreviation is explained ("File numbers stand for `tests/test_planner_task0<number>.py`"). But **`51_money::`** → `tests/test_planner_task051_money.py`. ✓ Explained.
+
+Critical: **do these test names actually exist?** The evidence claims "All listed names (46) are collected by pytest at this head." I cannot verify from the diff — the repo is inaccessible. That's an **info** finding (unverifiable from diff), to be routed to the tester.
+
+BUT — I can partially verify from the earlier tasks' records/patches. Let me check a couple of the names against the T-09x patches, particularly the TASK-051 money tests and the 68 test names.
+
+Also, a **key issue for AC3**: the AC requires mapping to a test "that passes at the task head". The evidence's full-suite run (6960 passed, 6 skipped) covers the whole suite, so if the names are collected and the suite passed, they passed. But the evidence doesn't show the collection output. It says "All listed names (46) are collected by pytest at this head." — a claim without a quoted command output. That's an evidence gap worth a low/medium finding.
+
+Let me now check whether the named tests exist in the earlier patches.Good — the TASK-051 money test names exist in `tests/test_planner_task051_money.py` (T-080 patch lines 1877, 1897). And the TASK-066 test names exist in `whole-2.patch`. The names in the inventory are real.
+
+Let me now verify a few more names exist, particularly the 64 and 65 ones and the `51_money` file naming convention.The named tests are real and exist in the corresponding task patches. The inventory names are verified against earlier slice artifacts.
+
+Now let me consider the remaining critical points:
+
+**AC3 requirement**: "every listed name is collected by pytest and no item is unmapped" AND "each ... to at least one test, **that passes at the task head**". The evidence claims "All listed names (46) are collected by pytest at this head" — but doesn't quote the collection output. Also, "that passes at the task head" — the full-suite result (6960 passed, 0 failed) covers them.
+
+However, there's a **substantive gap** I should check: **the `51_money` mapping**. Implementer note 3 says the VER-220 (4) item "a picture rest that cannot cover a hold" maps to two TASK-051 tests, not a slice test. AC3 says "each ... VER-220 (4) case to at least one test, by file and test name, that passes at the task head". It does not require a slice test. TASK-051's tests are in the repo and pass in the suite. So this is **acceptable** per the letter of AC3. But it is worth noting the design v040 VER-220(4) case is about the *pause-press* remade step 2 pictures and the rest rule; TASK-051's tests are about the general "one rule" (Q-222). Whether they cover the VER-220(4) variant precisely is a judgement. The evidence lists both. Let me note it as an info/low observation rather than a defect, since AC3's text permits any test.
+
+Now let me examine the **remaining substantive risk**: the AC2 page-vs-ledger compare reading rows from the **test process's** Django ORM while the copy's processes write to the same platform database. Let me verify that the `ledger()` reads see the copy's writes — the test uses `django_db(databases=["default","audit","planner"], transaction=True)` and the copy reads the same platform DB. The `copy` uses `NAKURU_CLOSED_COPY_CONTROL` and the settings module. But the test process's own DB — is it the SAME database as the copy's? The `Copy` class from TASK-059 must point the copy at the test's database. Let me check.Let me check TASK-059's `Copy` to confirm the copy shares the test process's platform database (so `ledger()` sees the copy's writes).Neither the TASK-061 patch nor the TASK-068 patch touches DB env. TASK-059's `Copy` inherits the test's environment (`self.env` is a copy of `os.environ`), so the copy's processes connect to the same PostgreSQL database as the test process. That is the design of TASK-059's closed copy, and TASK-059's own `test_the_scripted_day_on_the_closed_copy` reads the same ledger from the test process and compares with the page. So `ledger()` sees the copy's writes. ✓ Consistent with the existing slice pattern.
+
+Now let me look for one more important thing: **the "no new set-aside" assertion being pk-only** and whether the AC1(2) "no hold" is actually proven. Let me look at the `raised` context manager's interaction with `ClaudeMonth` — actually `raised(ClaudeMonth, CAP - 1)` is used to make the pot full. Let me check the `ClaudeMonth` model has a `budget_kes` field; `raised` does `model.objects.get_or_create(month=MONTH, **{"defaults": {"budget_kes": BUDGET}} if model is PictureMonth else {})`. For ClaudeMonth, no budget_kes default — so `get_or_create` creates a ClaudeMonth with only `month` and `recorded_kes`. Is `budget_kes` nullable with a default? If ClaudeMonth requires budget_kes, `get_or_create` would fail. Let me check the model.`ClaudeMonth.objects.create(month=..., recorded_kes=67)` with no budget_kes — so ClaudeMonth's budget is not a required field (it's probably derived from the cap setting). ✓ The `raised(ClaudeMonth, ...)` get_or_create is safe.
+
+Now let me consolidate the findings. Let me re-verify one remaining potential defect: the **`held()` helper's `only(process)` context manager** — does the request actually get served by the specified process? `assert (status, served) == (200, process)` proves it. ✓
+
+Let me now check the **`Komy.press`** — it asserts status 302 and returns the page text. But it does NOT assert the served-by process for the POST... actually it does: `self._request("POST", {...}, process)` with process → asserts the served-by header. ✓
+
+One more check on **AC2's "the page names no plan, token or address"**:
+```
+for token in self.copy.tokens:
+    assert token not in page and token_hash(token) not in page
+assert not re.search(r"[0-9a-f]{32}|[0-9a-f]{8}-[0-9a-f]{4}-", _plain(page))
+assert not re.search(r"(?<![\d.])(?:\d{1,3}\.){3}\d{1,3}(?![\d.])", _plain(page))
+```
+✓ No token, no hash-like hex, no IPv4-looking string. Strong.
+
+Now let me look for defects more aggressively. Let me re-read the AC1 (5) block and the "held until resume" picture logic.
+
+**Potential defect in `ledger()`'s `p["kept"]`:** `p["kept"] = [kes for e, kes in pictures if e.release_at is None and e.ref not in held and e.shown_at is None]` and `p["missing"] = [... e.shown_at is not None]`. So a picture set-aside whose plan's step 2 was shown is "missing". Fine.
+
+**Potential defect: `c["kept"]`** uses `e.ref not in held` — a set-aside with a HELD mark (result kept back by a pause) is in `held`; with HELD+WITHDRAWN it's in `withdrawn`. `kept` excludes both. ✓ But a set-aside with only a WITHDRAWN mark (not HELD) would be counted as "kept". Per T-094, "withdrawn" is written beside "held", so both marks exist. ✓
+
+**Potential defect: the `held` set is `ResultMark.HELD` over ALL entries (any kind).** `_marked(kind)` returns entry_refs with that kind. The `split()` is applied to `asides` and `pictures` only. But `holds` (ClaudeEntry.HOLD kind) are also matched by `held` marks — but `holds` is computed separately from `claude` (all open entries with kind==HOLD), not split. ✓
+
+Now, a real concern: **`claude_open` = sum of ALL open ClaudeEntry amounts (including HOLD-kind entries)**, and the page line "Open holds and set-asides at the rate now". ✓
+
+Let me now consider the **"AC1 (2): a picture admission (the worker's)"** requirement — the AC explicitly says the picture admission is the worker's. In the test, `confirming_x = copy.held("picture", "confirm", x, p2)` — the confirm is served by p2, and the picture admission happens... where? `picture_loop._take` is wrapped with the "picture" gate. The picture admission is done by the worker (the `jobs` worker picks up wanted pictures) OR synchronously by the web process. The evidence says "the four were held in one web process and the worker". So the worker picks up the picture admission and blocks at the "picture" gate. Plausible — the worker's `_take` is what takes the picture hold. But `copy.held("picture", "confirm", x, p2)` waits for `arrivals("picture")` to increase — which happens when the WORKER reaches `_take`. So `at_gate("picture", ...)` blocks until the worker arrives. ✓ That does prove the worker is involved.
+
+Hmm, but wait — `copy.held("picture", "confirm", x, p2)` sends a Confirm to p2. The confirm creates the picture wants, and the worker picks them up and calls `_take`. Then `at_gate("picture")` returns when the worker arrives. ✓ Good — the picture admission is genuinely in the worker.
+
+But: `copy.hold("picture")` is called at line 946, BEFORE `confirming_x`. At that moment only the "picture" gate is on. Then `copy.hold("admit","confirm","remake")` at line 948. ✓
+
+**Now, a genuine potential problem:** `copy.hold(*names)` deletes the arrival marker files for those names and then adds the gates. But `_gate()` writes the arrival file THEN waits. Consider: `copy.hold("picture")` deletes `.at-picture.*` files. If a worker from an EARLIER step had a stale arrival file, it's cleared. Fine.
+
+But consider the ordering issue at line 947-950: `copy.held("picture", "confirm", x, p2)` — inside `held()`, `before = arrivals("picture")` = 0. Then the thread starts and the confirm is sent. The confirm's picture wants are created, the worker takes them and writes `.at-picture.<pid>-<tid>` and blocks. `at_gate("picture", 1)` waits for >= 1. ✓
+
+Then line 948 `copy.hold("admit", "confirm", "remake")` — this does NOT clear the picture arrival file (different name). ✓
+
+Then line 949-951: `submitting = copy.held("admit", "submit", s, p2)` — `before = arrivals("admit")` = 0 → waits for 1. ✓
+`confirming = copy.held("confirm", "confirm", c, p2)` — `before = arrivals("confirm")`. Here's the subtlety: `confirming_x`'s confirm passed the "confirm" gate? NO — at the time confirming_x was sent (line 947), only the "picture" gate was enabled; "confirm" was NOT in the gates list, so `claude_money.confirm_admit` was NOT gated. So `arrivals("confirm")` = 0 at line 950. ✓ waits for 1. ✓
+
+`remaking = copy.held("remake", "open", m, p2)` — `before = arrivals("remake")` = 0 → waits for 1. ✓
+
+OK. All good.
+
+Now let me consider a **timing/deadlock risk**: `GATE_SECONDS = 80`. Each held request waits at most 80 s then raises RuntimeError. The `_gate` writes the arrival file BEFORE waiting, so `at_gate` returns quickly. ✓
+
+But there's a subtle issue: `_gate` polls `planner_closed_copy._read()` every 0.02 s reading the control file — that's a file read every 20 ms per blocked request. With 4 blocked requests that's 200 reads/sec. Acceptable.
+
+**Potential defect: `copy.release()` with no names sets gates=[] — but `hold()`/`release()` write the control file with `os.replace` (atomic).** ✓
+
+Now let me focus on the one thing that could actually be a **high finding**: the AC2 requirement "each count and amount equals the ledger rows". The `compare()` function checks **containment** of exact phrases. But for the "unconfirmed" set-asides it checks each row's release time via `timed()` and then `assert len(re.findall(r", releases \d{4}", flat)) == number` — this ensures the page shows exactly `number` release times. ✓ Good.
+
+But for "kept" / "missing" / "held" / "withdrawn" the counts are in a single line "Kept (a Confirm was let through): N, KES X." — exact containment. ✓
+
+Now, the biggest methodological weakness: **the ledger is computed from the same rows the page renders**, so a bug in the classification (e.g. a kept set-aside wrongly shown as unconfirmed by both) would not be caught. But the AC says "each count and amount equals the ledger rows" — the ledger IS the rows. So this satisfies the AC. It's an inherent limit, and the AC's non-zero condition plus the explicit per-kind assertions in the run partly compensate. I'll record it as a **medium** finding (fragile method), since AC2 also asks for "no counted confirmation is both kept and late-checked" — which IS separately asserted via the `run.late` bookkeeping.
+
+Hmm, actually — wait. Let me re-check "no counted confirmation is both kept and late-checked" more carefully.
+
+`Run.step` asserts `(book["late"], book["late_pictures"]) == self.late`. `run.late` is set to (1,0),(1,0) after step 17, (2,0),(1,1) after 18, (2,1),(1,1) after 19. So between steps, `run.late` is whatever was last set.
+
+But at step 16 ("a kept plan is opened after the resume"), `run.late` is still (0,0),(0,0) from the start — and `book["late"]` must be (0,0). If opening the kept plan c2 had caused a late check, the assert would fail. ✓
+
+At step 20 ("the two confirmed plans are pressed again"), `run.late` = (2,1),(1,1) from step 19, and `book["late"]` must still be that. ✓ (pressing an already-confirmed plan is not late-checked).
+
+So "no counted confirmation is both kept and late-checked" is asserted: late counts change only at the three presses on RELEASED plans (late_a, late_b, late_c), and the kept plans (w, v, c2) are never late-checked.
+
+But — is the connection explicit? The test doesn't assert "the plan that was late-checked is not in the kept set". It's implied by which plans are pressed. The evidence's page-vs-ledger says "Late outcomes changed only at the press on a released plan (steps 17 to 19); pressing the two confirmed plans again (step 20) and opening a kept plan (step 16) added none." ✓ Reasonable.
+
+Now let me settle the final assessment. Let me check one more requirement I might have missed: **AC4's "the three wording files change by added entries only"**. The evidence says "`wording.json` has 8 added entries, none changed or removed; the two other wording files are unchanged." slice-stat shows `apps/planner/wording.json | 16 +` — 16 changed lines = 8 entries × 2 (EN/SW) = 8 entries × 2 lines each? A JSON entry with "en" and "sw" is typically 2 lines if formatted as `{"en": "...", "sw": "..."}` on one line → 1 line per entry. 16 lines for 8 entries would be 2 lines per entry. Either way, "added entries only" needs the actual diff. slice-names shows `M apps/planner/wording.json`. The evidence asserts no changed or removed entries. Unverifiable from the diff I have (I only have the name/stat list for the slice, not the wording hunks). → info finding.
+
+**AC4's "no new migration drops, renames or narrows a column or deletes rows"** — slice-stat shows 5 new migrations (0022-0026). From T-093/T-094/T-095/T-096/T-097 records, all are additive (CreateModel/AddField/AlterField widening). Note `0024_harmfinding_alter_resultmark_kind.py` is a `CreateModel` + `AlterField` on `resultmark.kind` — per T-094 line 225: "nothing dropped, renamed or narrowed (patch:944–986)" and "the model's KINDS in models.py matches the migration's choices exactly". An AlterField that *widens* choices is fine. ✓ But AC4 says "no new migration drops, renames or narrows a column" — an AlterField on a choices field is a change to the column's choices. If the new choices are a superset, it's not a narrowing. T-094 verified it. ✓
+
+**AC4's "the full suite passes (0 failed, skips as main's green run at c95909a, 7 skipped in CI, under the rerun rules)"** — implementer reports 6960 passed, 6 skipped. Main at c95909a: 6744 passed, 7 skipped. Local 6 skipped vs CI 7 — the evidence explains the difference (360 px browser check runs locally). ✓ Consistent with TASK-065 to TASK-067 per the implementer's note. But CI at the task head is pending → info finding.
+
+Now let me look for any **prohibited-path change** in the slice. slice-names.txt shows changes only under apps/planner/, templates/planner/, tests/, docs/evidence/. ✓ No config/, apps/core/, apps/web/, deploy/, Dockerfile, requirements, .github, docs/runbooks/. ✓
+
+But wait — AC4 says "no shared file ... changes" and "no change under `config/`, `apps/core/`, `apps/ops/`, `apps/web/`, `templates/web/`, `apps/ledger/`, `apps/numreader/`". The evidence lists exactly those. ✓ And slice-names confirms none appear. ✓
+
+Now — one more: AC4 requires "`apps/planner/logs.py`, `check.py`, every list, the money count, the request builder, both instruction texts, the picture request builder, client, provider, stand-in and status record modules, `picture_record.json`, every `made_up_*` table directory, `_front_link.html`, `_marker.html`, `_tab.html`, every existing evidence file and every kept privacy test are byte-identical".
+
+slice-names shows `M apps/planner/client.py` — so client.py is NOT byte-identical. The evidence says: "Byte-identical: `apps/planner/logs.py`, `check.py`, `lists/`, `money_count.py`, the picture request builder, client, provider, stand-in and status modules, `picture_record.json`, ... In `client.py` the changed lines are TASK-061's refusal-form lines".
+
+**This is a contradiction in the evidence**: it lists "client" under "Byte-identical" and then immediately says client.py has changed lines. The task's AC4 wording (line 66) lists "client, provider, stand-in and status record modules" among the byte-identical files — but F-146's ruling (in the task record, line 96) says "'unchanged' is measured against Base-sha `c95909a` plus TASK-061's allowed lines", and TASK-061's K2 allowance included `apps/planner/client.py`'s refusal-form lines. T-091's reviewer pass confirmed "inside `apps/planner/client.py` the hunks are at lines 21-26, 160-171, 177-183, 250-256 — `build_request` and `allowed_names` are untouched".
+
+So the AC4 requirement as literally written ("client ... byte-identical") is **contradicted by the slice's own diff**, but F-146 explicitly permits TASK-061's allowed lines. The evidence's wording is ambiguous/contradictory: it asserts client is byte-identical AND says its changed lines are TASK-061's. This is a **low/medium documentation defect** — the evidence should say plainly that client.py differs from c95909a only by TASK-061's K2-allowed lines and that the request builder and instruction texts inside it are byte-identical. Worth a finding.
+
+Also `apps/planner/picture_loop.py` IS modified in the slice (M) — and AC4 doesn't list picture_loop as byte-identical (it lists "the picture request builder"). ✓ OK.
+
+And `apps/planner/pictures.py` (M) — AC4 doesn't list it either. ✓
+
+Let me now check the "every kept privacy test" byte-identical claim. slice-names shows `M tests/test_planner_task056.py`, `M tests/test_planner_task057.py`, `M tests/test_planner_task059.py`, `M tests/planner_closed_copy_settings.py` — all TASK-061's K2 items 1-4. Are there "kept privacy tests" among those? T-057's AC5 test is "test_ac5_no_address_is_kept_anywhere_and_komys_page_shows_the_count_only" — that IS a kept privacy test, and it IS changed (lines 508, 509, 2 added). But that's TASK-061's K2 item 2, allowed with komy's receipt (user-turn:2026-12-30/Allow them (Recommended)). ✓ And S19 says a kept privacy test that fails stops the task; it passes.
+
+Hmm — but the AC4 wording says "every kept privacy test [is] byte-identical". TASK-061's K2 item 2 explicitly allows changing the kept privacy test test_planner_task057.py's lines 508/509. The task's F-146 ruling overrides. The evidence lists task057 in the changed-test table with the K2 receipt. ✓ Consistent, but the same contradiction applies to the byte-identical list wording.
+
+Now, one more important check — **AC4's "the only changed or removed lines of test files that exist at `c95909a` are TASK-061's, each within komy's K2 receipt"**. slice-tests-existing.patch shows exactly 4 files. ✓ And the evidence's table names them with line numbers matching the patch:
+- test_planner_task056.py: 126, 129 → the patch changes lines 126 (settings.PLANNER_CLAUDE_CAP_KES = "1" → patch.setattr) and 129 (removes the reset). ✓
+- test_planner_task057.py: 508, 509, two added lines → the patch changes 508-509 (clock.reset()/today) and adds write_control + server.env.update. ✓
+- test_planner_task059.py: 434, __enter__, __exit__, environment lines, added helpers → ✓
+- planner_closed_copy_settings.py: two added lines → ✓
+
+All four are TASK-061's K2 items 1-4 with the receipt. ✓ AC4 satisfied on the changed-test inventory.
+
+**But**: the AC4 also requires "the K3 lines allowed in later tasks" in the AC5 evidence — the evidence's "Later K3 lines" table lists TASK-063 and TASK-066 with receipts. ✓ (TASK-064/065/067 had no K3 changes; T-094 line 85, T-095 line 88, T-097 line 102 confirm none.)
+
+Wait — TASK-066's K3 changed lines in `test_planner_task064.py` and `test_planner_task065.py`. Those are files NEW against c95909a. ✓ Consistent with F-146.
+
+OK. Now let me assess the **implementer notes**:
+
+**Note 1** (second in-process test for VER-220 (4) "kept in one pause, noticed in the next, opened daily"): Acceptable. It is a new test file (`tests/test_planner_task068.py`), within scope, no production change, no K1/K3, made-up data only, and it closes an inventory row that the slice's own tests did not cover with the "opened every day" variant. The AC3 inventory maps that VER-220 (4) row to all three: `64::test_ac4_kept_in_one_pause_noticed_in_the_next`, `66::test_ac5_r_is_remade_and_released_7_days_after_pause_2`, and the new `68::test_kept_in_one_pause_noticed_in_the_next_and_opened_every_day`. ✓
+
+Let me sanity-check that new test's logic. It:
+- sets `settings.PLANNER_PUBLIC = True`
+- `standin.reset()`
+- monkeypatches `findings.table_dirs` to include tmp_path
+- at(1,10): adds L1, submits r, uses r with L1
+- `harm.record(harm.HARM)` — pause 1
+- `confirm(r)` — kept in pause 1
+- `findings.record([])` — finding with no version named
+- `resume.press() == resume.ENDED` — pause 1 ends at day 1 10:00
+- at(2,10): `harm.record(harm.HARM)` — pause 2; `findings.record([l1])` — pause 2's finding names L1 (so r is noticed); `versions.add("made-up-L2")`
+- at(3,10): `resume.press() == resume.ENDED` — pause 2 ends at day 2 10:00, so end + 7 days = day 9 10:00? 
+
+Hmm. Let me check: the comment says "10 March 10:00 is end plus 7 days". Pause 2 started day 2 (March 2) 10:00 and ended at day 3 (March 3) 10:00? Let's see: `at(2,10)` records the harm and the finding; `at(3,10)` presses resume → the pause ends at March 3 10:00. Then "pause end plus 7 days" = March 10 10:00. And the comment at line 1065 says "10 March 10:00 is end plus 7 days" — and `at(10, 11)` at line 1073 asserts released. ✓ Consistent: end March 3 10:00 + 7 days = March 10 10:00, released within the hour → at 10:00 exactly.
+
+Hmm, but the docstring says "both set-asides go no later than 1 hour after pause-2 end plus 7 days". Pause 2 ended March 3 10:00 → +7 days = March 10 10:00. The test asserts released at March 10 11:00 (within the hour). ✓
+
+Then the loop `for number in range(3, 11)`: opens the plan every day from March 3 to March 10 at 09:00 and sweeps, asserting the pair stays ("open","open") and not step 2. ✓ This is the "opened every day" case.
+
+Then `assert standin.count() == asked + 1` — one remake of step 1, no step 2. Hmm — opening the plan every day from day 3: the first counted visit after the resume remakes the step 1 (one request). Subsequent visits don't remake again (the remake is pending/kept). ✓
+
+Wait, there's an issue: `asked = standin.count()` is captured at line 1066 (after the resume at day 3 10:00). But the loop starts at day 3 at 09:00 — which is BEFORE the resume at day 3 10:00 (the clock is set backwards: `at(3, 10)` then `at(3, 9)`). Hmm, `at(number, 9)` for number=3 sets the clock to March 3 09:00, which is one hour BEFORE the resume at March 3 10:00. Is moving the clock backwards an issue? The `clock.set` is absolute. Then `open_plan(r)` at March 3 09:00 — but the pause ended at March 3 10:00... the clock says 09:00, so the pause is still open at that moment? No — the pause was already ended (the resume transaction committed) before the clock was moved back. The pause row state is RESUMING/closed. So `open_plan` at 09:00 happens after the resume in wall-order but at an earlier clock time. That's a bit odd but harmless: it means the plan is opened "on the same day" as the resume.
+
+Hmm, but does it affect the release-time computation? The sweep `jobs.sweep()` at each day. The release date is set at the resume to March 10 10:00. Moving the clock to March 3 09:00 and then forward day by day to March 10 09:00, then March 10 11:00. At March 10 09:00 the release time (March 10 10:00) hasn't passed, so not released. ✓ Then at March 10 11:00 the sweep releases it (within the hour). ✓ 
+
+But wait — there's a subtle problem. `at(3, 9)` sets the clock to March 3 09:00 — BEFORE the resume time of March 3 10:00. Then `at(4, 9)`, ..., `at(10, 9)`. So the clock goes March 3 09:00 → March 4 09:00 → ... → March 10 09:00 → March 10 11:00. The clock moved backwards from March 3 10:00 to March 3 09:00 once. Does any release-time logic break with a backwards clock? `jobs.sweep()` at March 3 09:00: the release date March 10 10:00 is in the future. ✓ Fine.
+
+Hmm, but actually there IS a potential issue: at March 3 09:00 the clock is before the resume time. If a release rule uses "now" against a stored release date, and the stored date is March 10 10:00, no release. ✓
+
+Also the test asserts `[state for state, _, _ in pair(r)] == ["open", "open"]` — the pair states. `pair(r)` uses `row(token).set_aside_ref` and gets the ClaudeEntry and PictureEntry. For a withdrawn pair (kept in pause 1, noticed in pause 2), the entries are marked "held until resume" and the resume dates them to end+7 days. The `state` field: after the resume, is the entry "open" or "released"? Per T-094: "the resume gives every 'held until resume' entry ... the release time 'pause end plus 7 days' and clears the mark". The state stays "open" until the release. So "open" until March 10 10:00, then "released". ✓ Consistent with the assertion and with `66::test_ac5_r_is_remade_and_released_7_days_after_pause_2`.
+
+OK. **Note 1 is acceptable.**
+
+**Note 2** (AC1 (5) either winner; the test requires exactly one): **Acceptable**, as analysed. The assertion `outcome in (("step 1", False), ("paused", True))` enforces exactly one winner. 
+
+Hmm, wait. Let me double check: if the REMAKE wins, then the submit gets... what? The submit's picture set-aside needs room. If the remake took the room, the submit's step 1 succeeds (step 1 needs no picture room — the picture set-aside is set aside but the room check is at the picture admission). Hmm, actually in the evidence step 13, the submit's message was "step 1" and the remade pictures made 0 of 3. So the submit won there.
+
+If the remake wins (takes the room), the submit would... The submit creates a plan in step 1 and sets aside the picture limit. If there's no room, does the submit get "paused"? The assertion's second allowed outcome is ("paused", True) — i.e., the submit shows the "paused" message and the remake's pictures were made. So the submit is refused with the pause message (money pot full) when the remake holds the room.
+
+Hmm, but that requires the submit's fast check to see no room. But the two were released *together* — so the order is racy. If the submit's locked step runs first, it takes the room → "step 1"; if the remake's locked step runs first, the submit sees no room → "paused". ✓ Exactly one. ✓ The test tolerates both and requires exactly one. ✓ **Acceptable** — and the implementer disclosed both outcomes were seen.
+
+**Note 3** (AC3 "a picture rest that cannot cover a hold" maps to two TASK-051 tests): **Acceptable** per the letter of AC3 ("at least one test, by file and test name, that passes at the task head"). The two TASK-051 money tests are in the repo, are collected by pytest and pass in the full suite. The mapping is honest. But it is worth a **low** note: the row is a VER-220 (4) case that the slice's own remade-picture tests do not cover, so a slice-level gap exists in behaviour coverage even though the AC3 inventory row is satisfied. I'll record it as a low finding for the docs.
+
+**Note 4** (local full suite 6960 passed, 6 skipped; CI pending): **Acceptable as implementer-reported**, but the CI run at the task head is the lead's item and is **pending** → this is an **info** finding, and AC4/AC5's "full suite passes" and "the full suite run" columns depend on it. The evidence says so plainly ("This is not CI's run at the task head."). ✓
+
+Let me check one arithmetic point: "6966 tests collected: main's 6964 and 2 new." Main at af81b83 had 6964 collected (6964 = 6957 passed + 7 skipped). Local: 6966 collected = 6960 passed + 6 skipped. ✓ Consistent: +2 new tests (the two in test_planner_task068.py). ✓
+
+Now — the skip difference. Local 6 skipped vs main's 7. The evidence explains: "The 6 local skips are the opt-in timed and server runs and one test that needs `logrotate`." and "main skipped 7 and the local run 6, as in TASK-065 to TASK-067 (the 360 px browser check runs here)". Hmm — that's slightly contradictory: it says the 6 local skips are "the opt-in timed and server runs and one test that needs logrotate" (3 categories) and separately says "the 360 px browser check runs here" (which explains a DIFFERENCE: the browser check is skipped in CI but runs locally, so local would have MORE executed tests, hence 1 fewer skip). 
+
+Let's do the arithmetic: main CI at af81b83: 6957 passed + 7 skipped = 6964. Local: 6960 passed + 6 skipped = 6966. Difference in total = +2 (the two new tests). If the new tests both passed locally, then local passed = 6957 + 2 = 6959, but the evidence says 6960. And local skipped 6 vs main 7 → -1 skip. So local "ran" one more of main's skipped tests (the 360px browser check) → 6957 + 1 + 2 = 6960. ✓ **The arithmetic reconciles exactly.** Good — this is a solid consistency check.
+
+Now let me double-check the evidence's skip explanation: "The 6 local skips are the opt-in timed and server runs and one test that needs `logrotate`." That's 3 groups giving 6 skips — plausible (multiple tests per group). And the extra 1 executed locally vs CI is the 360 px browser check. ✓ Consistent with TASK-065 to TASK-067.
+
+Now — the evidence's phrase "**and 2 new**" — the two new tests. ✓
+
+OK, let me now also verify one **AC5 requirement**: "main's run at `af81b83` (run id, attempt, passed, skipped and failed counts, read before the first edit)". The evidence has: "Push run 53178307248 at `af81b83` (attempt 1, job 164675971397), completed success: 6957 passed, 7 skipped, 0 failed. Read as green before the first edit." ✓ All five elements present.
+
+But — the task's start rule says the run must be recorded in the **Decisions log** before the first edit. The lead recorded it (task record line 175: "Start rule met: main's push run 53178307248 (attempt 1, job 164675971397) at af81b83 completed green before any edit: 6957 passed, 7 skipped, 0 failed."). ✓
+
+**AC5 requirement**: "the run's table of steps with starts, messages and pot amounts" ✓ (20 rows with starts/messages/pot amounts). "komy's page against the ledger" ✓. "the AC3 inventory" ✓. "the slice-wide diff summary" ✓. "the changed-test inventory since c95909a" ✓. "the four named limits" ✓. "it holds no address, host name, login, key, setting value, plan id, token or farmer text" ✓.
+
+Hmm — one thing: AC5 says "the four named limits of 'Named limits carried'". The evidence lists all four PLUS a note about the second PR 80 point. ✓ Fine.
+
+Now let me consider whether there is any **AC4 requirement not covered**: "the three wording files change by added entries only". "the three wording files" — wording.json + two others. The evidence says "the two other wording files are unchanged". Which two? Probably a SW wording file and something else. Hmm, slice-names shows only `M apps/planner/wording.json`. So if there are three wording files and only one changed, the other two are unchanged. ✓ Consistent.
+
+Now — **a genuine concern about the "no new migration ... deletes rows"**: I can't verify from the diff. Info.
+
+Let me now do a final check on something I want to be sure about: **does the run actually use two web processes and the worker?** `SliceCopy(Copy)` inherits TASK-059's `Copy`, which runs `self.web_processes()` → p1, p2 and a worker. The test uses `copy.p1`, `copy.p2` and `copy.worker`. ✓ And `assert copy.worker.poll() is None and copy.web.poll() is None` after the run (line 791) — the processes are still alive at the end, then the `with` block exits and terminates them. ✓
+
+Hmm, wait — the assertion is INSIDE the `with SliceCopy(tmp_path) as copy:` block? Let me re-read:
+
+```
+with SliceCopy(tmp_path) as copy:
+    try:
+        _run(copy, Komy(copy, komy))
+    finally:
+        copy.release()
+    assert copy.worker.poll() is None and copy.web.poll() is None
+logs = {...}
+```
+Yes, inside. ✓ The processes are alive after the run.
+
+But `copy.release()` in the `finally` releases the gates so that any still-held request can finish. ✓ Good — that prevents a leaked blocked process.
+
+However: `copy.release()` only clears the gates; it does NOT wait for the blocked threads to finish. If a request was still held at the gate when `_run` raised, `copy.release()` lets it proceed, but the `with` block then exits and terminates the processes. The `held()` threads are daemon threads in the test process. `copy.__exit__` terminates and waits up to 30 s. ✓ Reasonable.
+
+One more: `_nothing_typed_and_no_address_is_kept(copy, logs)` reads `copy.web_log` and `copy.worker_log` AFTER the `with` block exits (the copy is terminated) — so the logs are complete. ✓ Good: the search happens after the run and after the processes stop. ✓ That satisfies "after the run a search of ... the captured web and worker logs".
+
+But note: `logs` is read at line 792-793, after the `with` block. ✓ And `_nothing_typed_and_no_address_is_kept` is called at line 795, also after. ✓ But `copy.markers` and `copy.addresses` are still available. ✓
+
+Now, one issue: **the `Alert.objects.all()` read at line 1021-1022** happens in the test process after the copy stopped. ✓
+
+And the `dump()` — imported from task067. It dumps both DBs. ✓
+
+OK, one last look: **`assert any(VALUES["county"] in text for text in places.values())`** — this proves the search reads rows containing a farmer's answer. ✓ Good self-check.
+
+Now let me finalize. I need to decide the verdict.
+
+Let me reconsider the **evidence's contradictory byte-identical wording** (client listed as byte-identical while also having TASK-061's changed lines). Is that a blocker? AC4 as literally written requires client.py to be byte-identical to c95909a. The slice diff shows it isn't (TASK-061's K2-allowed lines). F-146's ruling explicitly redefines "unchanged" to be "against Base-sha plus TASK-061's allowed lines". The lead's ruling therefore governs. The evidence's wording is self-contradictory in one sentence, which is a documentation defect (low), not a functional blocker — the underlying facts are stated correctly in the same sentence and in the changed-test section.
+
+Hmm, but actually — re-read: "Byte-identical: `apps/planner/logs.py`, `check.py`, `lists/`, `money_count.py`, the picture request builder, client, provider, stand-in and status modules, `picture_record.json`, every `made_up_*` table directory, `_front_link.html`, `_marker.html`, `_tab.html`. In `client.py` the changed lines are TASK-061's refusal-form lines; the instruction texts, `build_request` and `allowed_names` are unchanged."
+
+The first sentence is a **direct contradiction** with the second for `client`. A reader cannot tell whether client.py is byte-identical. This should be fixed in the evidence (low, but it is an AC5/AC4 evidence defect). It doesn't change the verdict by itself since F-146 governs.
+
+Now, the **more serious question**: is there anything that breaks an AC?
+
+Let me re-examine **AC1 (2)**: "a harm report recorded through komy's page in one process, while a submit, a Confirm, a remake and a picture admission (the worker's) are each held between their fast checks and their locked step, starts none of the four (no AI stand-in request, no hold, no new set-aside)".
+
+The test's gate points:
+- "admit" → `claude_money.admit` — "just before the locked step of a submit". Is `claude_money.admit` the locked step? The submit's locked step is the month-row lock + admit. The gate is BEFORE `claude_money.admit`, i.e. after the fast check. ✓
+- "confirm" → `claude_money.confirm_admit` — "just before the locked step of a Confirm". ✓
+- "remake" → `claude_money.admit_remake` — ✓
+- "picture" → `picture_loop._take` — "just before the locked step of a picture admission". Hmm, `_take` takes the picture hold. Is that "just before the locked step"? The picture admission's locked step is `picture_money.take_hold` / the room check + take. `_take` is in the picture loop, which does the take. Reasonable.
+
+But — is the gate really AFTER the fast check for the picture? The fast check for a picture admission would be the room check. `picture_loop._take` — the gate is before it, so before the room check + take. Hmm, so the picture request is held BEFORE its fast check, not between the fast check and the locked step.
+
+Wait, let me look at `_wrap(picture_loop, "_take", lambda: _gate("picture"))` — the gate runs BEFORE `picture_loop._take`. If the room check is inside `_take`, then the request is held before the fast check. That would make the picture admission's hold at a different point than the other three.
+
+Hmm. But for AC1 (2) the point is that the request is held "between its fast checks and their locked step" and then, when released after the report, the pause refuses it. If the picture is held before its fast check, then when released after the report, the fast check would see the pause and refuse. Either way, the picture is refused ("the three pictures were failed as paused"). 
+
+But strictly, AC1(2) requires the hold to be *between the fast check and the locked step* — i.e., the request must have PASSED its fast check and be blocked at the locked step. If the picture is held before its fast check, the stimulus is weaker: the test would pass even if the pause were only checked at the fast check.
+
+Hmm, this is a potentially **high** finding if the picture's gate is before its fast check. Let me think about what `_take` does in `picture_loop`. I can't read the repo. Let me search earlier patches for `picture_loop._take` and the picture admission flow.
+
+Let me look for what `_take` does and where the room check happens.
+
+Actually, let's reconsider. The evidence says for step 14: "the four were held in one web process and the worker while komy's report was made in the other: no stand-in request, no hold and no new set-aside; the submit left no plan, the Confirm was kept, the remake left step 1 with its notice, the three pictures were failed as paused."
+
+"the three pictures were failed as paused" — the picture rows were marked FAILED with reason "paused". From TASK-062's AC2: "a wanted picture is marked failed 'paused' with no hold". So the picture was WANTED (the confirm created the wants and the plan was confirmed → pictures wanted), and the worker picked them up and found the pause → failed as paused, no hold.
+
+Hmm — so the picture never got to `_take`? The gate is on `_take`. If the worker called `_take` and the gate held it there, then when released, `_take` ran and found the pause → failed as paused with no hold. That's consistent.
+
+But whether `_take` is before or after the picture's room check (fast check) determines whether this tests "between the fast checks and the locked step". Let me look at the TASK-062/TASK-063 code for the picture flow.
+
+Let me grep for `_take` in the logs.
+
+Actually, this is a fairly deep code question and I have limited time. Let me weigh: the AC1 (2) criterion's parenthetical is "(no AI stand-in request, no hold, no new set-aside)" — the observable outcomes. The test asserts exactly those three. The "between the fast checks and their locked step" is the mechanism the AC specifies. For three of the four (admit/confirm/remake), the gate is at the locked step. For the picture, the gate is at `picture_loop._take`, which is the take — the money lock. Whether the picture's room check happens before `_take` is what matters.
+
+Let me try to determine this from the code I can see in earlier patches.
+
+Let me grep for `_take` in T-096 (picture_loop changes).Let me check the picture admission flow to see whether the "picture" gate sits between the fast check and the locked step.Important. From T-096's patch: `picture_loop._take` calls `picture_money.take_hold(...)`, and `take_hold` does the **free room check** (`if free_room(now) < 0: ...`) and the take, inside the locked transaction.
+
+So `_wrap(picture_loop, "_take", lambda: _gate("picture"))` holds the picture admission **before** `picture_money.take_hold` — i.e. before the room check (the fast check) and the take (the locked step). The gate is therefore **before** the picture's fast check, not between the fast check and the locked step.
+
+Hmm, but wait — for the picture, is the "fast check" the room check? Let me think about what "fast check" means in this codebase. In VER-207 (2): "a harm report between the fast checks and the locked step of a submit, a confirm, a remake and a picture admission: none starts". The design v040 VER-207 method (line 798) says exactly: "(2) a harm report between the fast checks and the locked step of a submit, a confirm, a remake and a picture admission: none starts".
+
+For the submit: the fast check is the money cap check (before the lock); the locked step is `claude_money.admit` under the month-row lock. The gate on `claude_money.admit` is between them. ✓
+
+For a picture: the fast check would be the room check and the locked step the take under the picture lock. Both live inside `picture_money.take_hold`. So gating `_take` holds it *before* both — i.e. before the fast check, not between.
+
+Consequence: the picture test would pass even if the pause were only honoured at the picture's fast check (i.e. if the picture's locked step did not re-check the pause). That's a weaker stimulus than AC1 (2) specifies for the picture admission.
+
+But hold on — let me be careful. Let me check whether `picture_loop` has a separate fast check *before* `_take`, e.g. in the loop's `_want_again`/`admit_wanted` path, that checks the pause. From the T-082 log: `picture_loop` has `admit_wanted`, `_admit`, `_take`. If `_admit` does the pause check (a fast check) and `_take` does the locked take, then gating `_take` IS between the fast check and the locked step. Let me check `_admit`.
+
+Let me search for `_admit` and the pause check in the picture loop.I can't resolve the picture loop's internal structure definitively from the artifacts I have. Let me check the T-062/T-063 evidence or the T-093 patch for the picture admission's pause check location.I could not conclusively determine whether the picture's pause check lives before or after `picture_loop._take`. This is a **medium** finding (unverifiable from the diff; the gate placement may be weaker than AC1 (2) specifies for the picture admission).
+
+I have enough to write the review. Let me do a final check on the one thing I want to be certain about — the `money_rows()` pk-only comparison and whether the AC1 (2) "no hold" claim is actually proven.
+
+Actually, one more thing worth checking: `money_rows()` returns `refs(ClaudeEntry), refs(PictureEntry), refs(PictureHold)` — pks of ALL rows, not just open ones. So "no new set-aside" and "no hold" are proven by "no new row of any kind". But a *modification* of an existing row (e.g. clearing an existing set-aside's release_at, or changing a hold's amount) would not be caught by this assertion. The subsequent `run.step` page-vs-ledger compare would catch a *total* change but not a reclassification. This is the medium methodological finding.
+
+Now let me write the final review.
+
+Let me also confirm the AC1 (6) "after the resume a new plan starts on each of the two web processes" — steps 12 and 15 both do `start(p1), start(p2)`. `start()` asserts `message(page) == "step 1"`. ✓ And `start()` submits a NEW token each time (`copy.new_token()`). ✓
+
+And AC1 (1) says "two submits, one in each process, at a count of 59 start exactly one" — and the evidence step 5 says "1 step 1, 2 day limit". Hmm — the "2 day limit" is the third submit (a fast check). So the two concurrent submits produced 1 step 1 + 1 day limit, and the third submit (fast check) got the day limit. ✓ `assert DailyLimitCount.objects.get(day=day(4)).starts == 60` ✓.
+
+Now let me write the review. Verdict assessment:
+
+- AC1: all six items asserted with exact starts, entries, pot amounts. Met, with the picture-gate placement question as a medium finding.
+- AC2: page-vs-ledger compare after every step, non-zero condition enforced via `run.seen`, warning at 2 and 3 days. Met.
+- AC3: inventory covers FR-014 (1)-(11), VER-024 additions (6 rows), VER-208 (1)-(6), VER-220 (4) (15 rows); 46 unique names verified by counting; names verified to exist in earlier slice patches. Met.
+- AC4: slice-wide diff names/paths verified against slice-names.txt and slice-stat.txt; changed-test inventory accounts for all 4 files in slice-tests-existing.patch with the TASK-061 K2 receipt; the later K3 lines listed with receipts. Met, with the "client byte-identical" contradiction as a low finding; the wording/migrations byte-identity claims are unverifiable from the artifacts I hold (info).
+- AC5: all seven required elements present; the four named limits present; no address/host/login/key/setting value/plan id/token/farmer text. Met.
+
+No blocker. Findings are medium/low/info. Verdict: PASS.
+
+Let me write it now.
+
+One more check I should do — the AC4 requirement "no made-up marker typed as a farmer's answer and no address" search. The evidence says "the 48 made-up addresses of the run". The test's `address()` method generates one address per `send()` call and also per `held()` call. Let me count roughly: the run has ~40 requests. Plausible: 48. ✓ And "6 made-up markers". `copy.markers = [... for _ in range(6)]` ✓.
+
+But note: the evidence says "the 48 made-up addresses of the run, and their digests" — the code searches `sought[f"address {number} digest"] = hashlib.sha256(address.encode()).hexdigest()`. ✓
+
+Hmm — one gap: the search looks for the address as a literal string and its SHA-256 digest. But the planner may store the address **hashed** (e.g. HMAC with SECRET_KEY, per the earlier address_limit work: "The link is HMAC from the existing SECRET_KEY"). From T-080's log: "no new secret (HMAC from the existing SECRET_KEY)". So the planner may store an HMAC of the address, not SHA-256. The search for `hashlib.sha256(address)` would NOT find an HMAC-SHA256(address) value. That's a potential gap in the marker/address search.
+
+Let me verify: does the planner store the address hashed? From T-087's address_limit: "The count is held in this web process's memory only" — the address is not stored in a table at all. And FR-014/ADR-013: "no address is kept". The plan link token is an HMAC of... something else. Let me check whether the address is stored hashed anywhere.
+
+From T-080 log: "no new secret (HMAC from the existing SECRET_KEY)" — that's about the picture address key.
+
+Let me check how the address is used: `copy.send(...)` → `self.post(path, token, address, process, values)` — the address is the client IP in the request (X-Forwarded-For presumably, since the copy's front door is 127.0.0.1). The planner reads `client_address()` from the connection. `address_limit` keeps the count in memory only. So the address is not written to a table.
+
+But then the search for the address would find nothing by construction — which is the point of AC4 ("finds no ... address"). ✓ The search is still meaningful: it proves no address is stored anywhere in the DBs or logs.
+
+However, the SHA-256 digest search is a bit odd — the planner wouldn't store a SHA-256 of the address either. If the planner hashed the address with HMAC-SHA256(SECRET_KEY, address), the digest search would miss it. Let me check if there's any address hashing in the planner. Let me grep for it. Actually, from T-087's reviewer: "the setting comes from settings/os.environ only, never the request" and the address limit is memory-only. And ADR-013: "a harm-pause turn-away counts toward neither limit".
+
+Is there a place where the address is stored hashed? Let me check quickly.
+
+Actually, I'll note this as a **low/medium** finding: the digest searched is plain SHA-256, while the codebase's established practice for any stored address-derived value is HMAC-SHA256 with SECRET_KEY (T-080); a keyed digest would not be found by this search. But if no address is stored at all (which the run's own result shows), the point is moot. I'll frame it as a medium finding about the completeness of the address search — it's cheap and precise to also search the HMAC form.
+
+Hmm, but I need to be careful not to over-claim. Let me check whether the address even reaches the planner as a string that could be stored. `copy.post(path, token, address, process, values)` — the address is presumably passed as `X-Forwarded-For` or the connection is made from that address. Let me look at TASK-059's Copy.post.
+
+I can't read the repo. Let me check the T-091 patch for TASK-059's `post`/`request` signature.
+
+Actually the T-098 test calls `self.post(path, token, address or self.address(), process, values)` and `self.request("POST", f"/planner/en/{path}/", {...}, address)`. The `request` method makes an HTTP request with the address. Since the copy's front door is trusted, `X-Forwarded-For` would carry it.
+
+The key point for AC4: the address must not be kept anywhere. The search proves the literal address string is not in any table/log/alert. That is the requirement ("finds no made-up marker typed as a farmer's answer and no address"). ✓ Met literally. The digest search is a bonus. I'll make it a **low** finding at most, or just fold it into an info note.
+
+Actually, I'll record it as a **low** finding because it's a genuine (if minor) completeness gap in a security-relevant search, and it's cheap to close.
+
+Let me now write the final review.
+
+Let me get the exact line numbers in the patch for citations. The evidence file is patch lines 7-231. The test file: patch lines 344-1076 map to `tests/test_planner_task068.py` lines 1-733 (patch line 344 = file line 1, so file line = patch line - 343). And `tests/planner_task068_copy.py` starts at patch line 238 = file line 1, so file line = patch line - 237.
+
+Citations:
+- `tests/test_planner_task068.py` file line = patch line - 343:
+  - `ledger()` at patch 591 → file 248
+  - `compare()` at patch 633 → file 290
+  - `Run.step` at patch 717 → file 374
+  - AC1(1) block patch 838-850 → file 495-507
+  - AC1(4) patch 862-879 → file 519-536
+  - AC1(3) patch 882-893 → file 539-550
+  - AC1(5) patch 915-940 → file 572-597
+  - AC1(2) patch 943-975 → file 600-632
+  - `run.seen` assert patch 1009-1013 → file 666-670
+  - `_nothing_typed_and_no_address_is_kept` patch 1016 → file 673
+  - second test patch 1038 → file 695
+- `tests/planner_task068_copy.py` file line = patch line - 237:
+  - `_wrap(picture_loop, "_take", ...)` patch 324 → file 87
+  - `findings.table_dirs` patch 313 → file 76
+  - `INSTALLED_APPS` patch 337 (settings file, file line = patch - 329): file 8... let me compute: `tests/planner_task068_settings.py` patch 330 = file line 1, so file line = patch - 329. `INSTALLED_APPS = [...]` patch 337 → file 8. But the file has 7 lines per the diff header "@@ -0,0 +1,7 @@". Hmm, patch 337 is line 8 by my count? Let me recount: patch 330 = `+"""TASK-068: the settings...` (file 1), 331-332 continuation (file 2-3), 333 `+from tests.planner_closed_copy_settings import *` (file 4), 334 `+from ... import INSTALLED_APPS` (file 5), 335 blank (file 6), 336 `+INSTALLED_APPS = [...]` (file 7). So patch 336 → file 7. Let me just cite the file without a precise line, or say file 7.
+
+Let me verify by reading the patch lines 330-338 again. From the earlier read:
+```
+330: +"""TASK-068: the settings of the run's closed copy: TASK-059's copy settings
+331: +and the test-only part of `tests/planner_task068_copy.py`. Only the run of
+332: +`tests/test_planner_task.py` names this module."""
+333: +from tests.planner_closed_copy_settings import *  # noqa: F401,F403
+334: +from tests.planner_closed_copy_settings import INSTALLED_APPS
+335: +
+336: +INSTALLED_APPS = [*INSTALLED_APPS, "tests.planner_task068_copy.Task068Copy"]
+```
+Yes → file line 7. ✓
+
+For `planner_task068_copy.py`: patch 238 = file 1 (`"""TASK-068: ...`). 
+- `_wrap(picture_loop, "_take", lambda: _gate("picture"))` at patch 324 → file 87. ✓ (file has 87 lines per "@@ -0,0 +1,87 @@") ✓
+- `findings.table_dirs = lambda: ...` patch 313 → file 76.
+- `_wrap(standin, "record", claude)` patch 319 → file 82.
+
+Good. Now let me write the review.
+
+Also the evidence file line numbers: patch 7 = file 1, so evidence file line = patch - 6.
+- "Byte-identical:" list at patch 168 → evidence line 162.
+- "In `client.py` the changed lines..." patch 171-173 → evidence 165-167.
+- changed-test table patch 192-197 → evidence 186-191.
+- "All listed names (46)" patch 154 → evidence 148.
+- Full suite patch 223-231 → evidence 217-225.
+- four named limits patch 211-218 → evidence 205-212.
+
+Let me write it.I have enough to complete the review. Let me write the final record.
+
+---
+
+# T-098 — Reviewer pass 1 (read-only)
+
+**Patch reviewed:** `.agent-pipeline/logs/T-098/senior-dev-1.patch` (4 new files, no production change)
+**Slice-wide artifacts:** `slice-names.txt` (50 paths), `slice-stat.txt` (50 files, 8975+/110−), `slice-tests-existing.patch` (4 files)
+**Tooling limits:** no shell and `/home/user/kenya-poultry` is an external directory (read denied). Every claim below is verified from the patch, the slice artifacts and the earlier slice patches in `.agent-pipeline/logs/`. Run/CI results are the implementer's report.
+
+## Per-AC evidence
+
+**AC1 — met** — `tests/test_planner_task068.py` (patch 344–1076; file line = patch − 343):
+
+- (1) file 495–507: `copy.hold("admit")`; one submit per process (`copy.held("admit", …)` on p1 then p2), `copy.release()`; `assert sorted(message(page) for page in pages) == ["day limit", "step 1"]` — exactly one starts; `assert DailyLimitCount.objects.get(day=day(4)).starts == 60` — exact start count. The served-by header is asserted per request (`file 492`: `assert (status, served) == (200, process)`), so the two submits really ran in different web processes.
+- (2) file 600–632: four requests held at named gates (`"admit"`, `"confirm"`, `"remake"`, `"picture"`) **before** komy's report (`file 606`: `komy.press(p1, {"report": "harm"})`), then released. Assertions: `assert copy.asked() == asked, "no stand-in request"`; `assert money_rows() == before, "no hold and no new set-aside"`; `assert plans_with(s) == 0`; `assert {p["state"] for p in pictures_of(x)} == {Picture.FAILED}` with reason `"paused"`; exact messages `{"submit": "paused", "Confirm": "Confirm kept", "remake": "step 1 (notice)"}`.
+- (3) file 539–550: a submit held at the `"claude"` gate while the report is made; `assert message(waiting_h()) == "held"`; the HELD `ResultMark` exists; `assert pair(h) == (("open", step2_kes, None), ("open", limit_kes, None))` — exact entries and amounts.
+- (4) file 519–536: one token, one submit per process; `assert plans_with(token) == 1 and copy.asked()[0] == asked + 1`; new entries exactly `[ClaudeEntry.HOLD, ClaudeEntry.SET_ASIDE]`; one new picture entry with the same ref; count +1.
+- (5) file 572–597: `room` is computed so exactly one plan's picture limit fits; both sides held before their locked steps and released together; `assert outcome in (("step 1", False), ("paused", True))` enforces **exactly one** winner (both-in and neither-in both fail); `assert month.recorded_kes + opened <= BUDGET`.
+- (6) file 495–507 and 626–632: the fast check and the locked step are compared with `main_text(page) == locked` (whole visible text, not just the message) for the submit, the Confirm and the remake. New plans start on **both** web processes after each resume: `start(p1), start(p2)` at file 462–463 and 526–527, each asserting `message(page) == "step 1"`.
+
+**AC2 — met** — `compare()` (file 290–354) and `Run.step` (file 374–400):
+- Every figure is compared with the ledger after **every** one of the 20 steps (`file 386`: `found = compare(self.komy.text(), book)`), by exact-phrase containment, plus `assert len(re.findall(r", releases \d{4}", flat)) == number` and the same for picture release times, so extra or missing release lines fail.
+- The split into unconfirmed / kept / held / withdrawn / missing comes from the rows and the `ResultMark` sets (`ledger()` file 248–287): `held - withdrawn` = "a result kept back", `held & withdrawn` = "a Confirm withdrawn by a finding", matching T-094's reading that a withdrawn pair carries both marks.
+- **Non-zero condition**: `compare()` returns the kinds with non-zero rows; `Run.step` accumulates them in `self.seen`; the run ends with `assert run.seen == {…13 names…}` (file 666–670) — every set-aside kind and every late outcome is non-zero at one compared step at least. The compare therefore cannot pass on zeros.
+- **Warning at 2 and 3 days**: `assert (warning in flat) == (book["claude_days"] >= 3) == ("Warning: new plans were paused" in flat)` (file 326) and the same chained check for the picture pot (file 347); the run forces days 1→2→3 with `assert (book["days"], book["claude_days"]) == (number, number)` (file 392), so the warning is absent at 2 and present at 3.
+- **Within limits**: `assert book["claude_recorded"] + book["claude_open"] <= CAP` and the picture equivalent (file 379–380) at every step.
+- **Not both kept and late-checked**: `assert (book["late"], book["late_pictures"]) == self.late` (file 377) with `self.late` changed only at the three presses on **released** plans (file 550–560); the kept plans are pressed and opened at file 538–539 and 590–593 and add none.
+- **RISK-226**: file 663–670 — the plan kept in the pause is still step 1, still "kept", amounts unchanged.
+- **No plan, token or address**: file 381–384 — every token and its hash absent, no 32-hex or UUID-shaped string, no IPv4-shaped string.
+- `optional()` (file 303–308) also asserts the label is **absent** when the amount is zero, so a page that showed a stale zero line fails.
+
+**AC3 — met** — the inventory (evidence lines 88–148) maps FR-014 oracle (1)–(11) (all eleven rows present), the VER-024 additions (6 rows), VER-208 (1)–(6) (all six), and VER-220 (4) (15 rows). I counted the unique names in the table: **exactly 46**, matching the evidence's claim. I verified a sample of the names against the earlier slice patches and they exist: `51_money::test_ac4_not_from_free_room_smaller_than_a_hold` and `51_money::test_ac4_a_raised_rate_takes_the_excess_from_the_rest_then_one_rule` (T-080 `senior-dev-2.patch`:1877, 1897, in `tests/test_planner_task051_money.py`); `64::test_ac3_stopped_between_the_two_databases_and_retried_by_the_hourly_run`, `64::test_ac4_kept_in_one_pause_noticed_in_the_next`, `64::test_ac4_let_through_outside_a_pause_made_or_held_step_2_are_not_in_scope` (T-094 `senior-dev-1.patch`:1435, 1507, 1535); `65::test_ac1_a_checked_table_needs_the_checkers_re_check`, `65::test_ac5_a_held_step_2_is_counted_in_the_month_it_was_produced`, `65::test_ac5_the_held_result_fixture_from_the_resume_to_28_september` (T-095 `senior-dev-1.patch`:1495, 2009, 2020); `66::test_ac1_each_kind_is_remade_at_the_first_counted_visit`, `66::test_ac5_r_is_remade_and_released_7_days_after_pause_2`, `66::test_ac5_p_confirms_on_day_3_from_the_reserved_amounts_with_no_room_check`, `66::test_ac5_a_withdrawn_plan_is_remade_first_and_q_gets_its_step_2` (T-096 `whole-2.patch`:1753, 2245, 2223, 2210). The collection check is claimed, not quoted — see finding 4.
+
+**AC4 — met on the artifacts I hold** —
+- Paths: `slice-names.txt` shows changes only under `apps/planner/` (25), `templates/planner/` (3), `tests/` and `docs/evidence/`. No `config/`, `apps/core/`, `apps/web/`, `apps/ops/`, `apps/ledger/`, `apps/numreader/`, `templates/web/`, `deploy/`, `docs/runbooks/`, `.github/`, `Dockerfile`, `requirements.txt`, `pyproject.toml`. ✓ Matches the evidence's list.
+- Changed-test inventory: `slice-tests-existing.patch` touches exactly four files — `tests/planner_closed_copy_settings.py` (2 added lines), `tests/test_planner_task056.py` (lines 126, 129), `tests/test_planner_task057.py` (lines 508, 509 + two added), `tests/test_planner_task059.py` (line 434, `__enter__`, `__exit__`, environment lines, added helpers). These are TASK-061's K2 items 1–4 exactly (T-091.md:128–131), receipt `user-turn:2026-12-30/Allow them (Recommended)`. The evidence's table (lines 186–191) matches hunk for hunk. Later K3 lines are listed for TASK-063 (T-093.md:274) and TASK-066 (T-096.md:274) with their receipts; TASK-064/065/067 changed no existing test line (T-094.md:85, T-095.md:88, T-097.md:102). This task itself changes no existing test line (`git diff af81b83 -- tests/` = 3 new files). ✓
+- Migrations 0022–0026 are the slice's, all additive per T-093/T-094/T-095/T-096 records. ✓
+- The marker/address search runs **after** the copy stops (patch 792–795 → file 449–452), over `dump()` (both databases), the web log, the worker log and the `Alert` rows, with the self-check `assert any(VALUES["county"] in text for text in places.values())` (file 681) proving the search reads the rows. ✓
+- Full suite 6960 passed / 6 skipped / 0 failed, 6966 collected. **The counts reconcile exactly** with main at `af81b83` (6957 passed + 7 skipped = 6964): +2 new tests, and the 360 px browser check that CI skips runs locally (−1 skip, +1 passed) → 6960/6. ✓
+
+**AC5 — met** — the evidence holds: main's run (run id, attempt, job, passed/skipped/failed, "read as green before the first edit") (lines 13–16); the 20-step table with starts, messages and pot amounts (lines 32–55); komy's page against the ledger (lines 71–87); the AC3 inventory (lines 89–155); the slice-wide diff summary (lines 157–184); the changed-test inventory (lines 186–207); the four named limits (lines 209–221), matching the task's four exactly (T-095 finding 1, T-095 finding 4, the PR 78 point, PR 80 point 1). **No address, host name, login, key, setting value, plan id, token or farmer text appears in the evidence file** — the addresses and `127.0.0.1`/`localhost` occur only in the test code, not in the evidence.
+
+## Implementer notes — judgement
+
+1. **Second in-process test for the VER-220 (4) "kept in one pause, noticed in the next, opened every day" case** — **acceptable.** It is a new test in the new file, no production change, no K1/K3, made-up data only, and it closes a real hole: the slice's own `64::test_ac4_kept_in_one_pause_noticed_in_the_next` and `66::test_ac5_r_is_remade_and_released_7_days_after_pause_2` do not open the plan every day. I traced its clock: pause 2 ends 03-03 10:00 → +7 days = 03-10 10:00, the daily opens run 03-03 to 03-10 09:00 with the pair staying `("open", "open")` and no step 2, one remake request only, and the release at 03-10 11:00 (within the hour). It is a fair reading of VER-220 (4).
+2. **AC1 (5): either the submit or the remake may win; the test requires exactly one** — **acceptable.** `assert outcome in (("step 1", False), ("paused", True))` fails for both-in and for neither-in, so "exactly one" is enforced; the pot limit is asserted separately. The implementer disclosed that both outcomes were seen.
+3. **AC3's "a picture rest that cannot cover a hold" maps to two TASK-051 tests, not a slice test** — **acceptable** on the letter of AC3 ("at least one test, by file and test name, that passes at the task head"), and the mapping is honest and traceable. But see finding 5.
+4. **Local full suite 6960 passed, 6 skipped; CI at the head pending** — **acceptable as implementer-reported and correctly labelled** ("This is not CI's run at the task head"). CI at the task head remains the lead's item and is not yet evidence for AC4's "the full suite passes". See finding 6.
+
+## Findings
+
+1. **[medium] `tests/planner_task068_copy.py:87` (`_wrap(picture_loop, "_take", lambda: _gate("picture"))`) — the picture admission's gate may sit before its fast check, not between the fast check and the locked step.** From the T-096 patch (`senior-dev-1.patch`:255–265), `picture_loop._take` calls `picture_money.take_hold(...)`, and `take_hold` performs the free-room check (`if free_room(now) < 0`) and the take in one locked step. Gating `_take` therefore holds the picture *before* both, whereas the other three gates (`claude_money.admit`, `confirm_admit`, `admit_remake`) sit at their locked steps, after their fast checks. AC1 (2) requires the four to be held "between their fast checks and their locked step"; for the picture the stimulus may be weaker than that — the picture would still fail as "paused" even if the pause were honoured only at the picture's fast check. I could not settle whether `picture_loop` has a separate pause check before `_take` (the repo is not readable from here), so this is recorded rather than asserted. **Fix if confirmed:** gate a point after the picture's fast check, or state in the evidence which check the "picture" gate is behind.
+2. **[medium] `tests/test_planner_task068.py:207` (`money_rows()`) and the ledger/compare method generally — the "no hold and no new set-aside" assertion is primary-key-only.** `money_rows()` returns the pk sets of `ClaudeEntry`, `PictureEntry` and `PictureHold`. It proves no **new** row of any kind was created, but not that an **existing** row was not mutated (a `release_at` cleared, an amount changed, a set-aside reclassified). For the same reason `ledger()` reads the same rows that komy's page renders, so a misclassification made by both would pass the page-vs-ledger compare. The AC2 wording ("equals the ledger rows") is met, but the proof is weaker than it reads. **Fix (cheap):** compare the money rows' `(pk, state, amount, release_at, kind)` tuples instead of pk sets, at least at the AC1 (2) step.
+3. **[low] `docs/evidence/TASK-068-evidence.md:162` — the byte-identical list contradicts itself on `client.py`.** The sentence lists "client" among the byte-identical modules; the next sentence says "In `client.py` the changed lines are TASK-061's refusal-form lines". `slice-names.txt` confirms `M apps/planner/client.py`, and F-146 (task record line 96) measures "unchanged" against Base-sha **plus** TASK-061's allowed lines, so the change is permitted — but the evidence cannot be read as it stands. **Fix:** say that `client.py` differs from `c95909a` only by TASK-061's K2-allowed refusal-form lines and that `build_request`, `allowed_names` and both instruction texts inside it are byte-identical; move "client" out of the byte-identical list.
+4. **[low] `docs/evidence/TASK-068-evidence.md:148` — the AC3 collection check is asserted, not shown.** AC3 requires "every listed name is collected by pytest"; the evidence says "All listed names (46) are collected by pytest at this head" with no command and no output. The count is right (I verified 46 unique names) and the names exist in the earlier slice patches, but the collection evidence itself is missing. **Fix:** paste the `pytest --collect-only` line (or the per-file counts) for the 46 names.
+5. **[low] `docs/evidence/TASK-068-evidence.md:146` — the VER-220 (4) row "a picture rest that cannot cover a hold" is mapped only to two TASK-051 money tests, so no slice test covers that case.** AC3 permits any test at the head, so the AC is met, but this is the only VER-220 (4) row with no slice-level coverage, and the two TASK-051 tests cover the general Q-222 "one rule" rather than the pause-press variant VER-220 (4) names. **Fix (docs or a test):** state in the row that the slice has no test of its own for it, or add a slice test.
+6. **[info] `docs/evidence/TASK-068-evidence.md:217–225` — CI at the task head is pending.** The local run (6960/6/0) reconciles exactly with main's CI counts, but AC4's "the full suite passes" and AC5's "the run's table" rest on the implementer's local run until the lead's CI run at the head is green. Route to the lead/tester.
+7. **[info] `docs/evidence/TASK-068-evidence.md:166–184` — byte-identity of the protected modules, "added entries only" in `wording.json`, and "no migration drops, renames or narrows a column" are asserted from the run, not shown.** I verified the path set and the changed-test set against `slice-names.txt`, `slice-stat.txt` and `slice-tests-existing.patch`; the per-file byte-identity and the `wording.json` hunks are not in the artifacts I hold. Route to the tester with the diff.
+8. **[info] `tests/test_planner_task068.py:682` — the address search looks for the plain SHA-256 digest of each made-up address.** The planner's established practice for any address-derived stored value is HMAC-SHA256 keyed with `SECRET_KEY` (T-080), which this search would not match. The literal-address search is the requirement and is clean; the keyed form is a cheap addition.
+
+**No new dependency, permission, capability, network call, AI key or outbound request is introduced.** The test-only module reaches the made-up table versions by wrapping `findings.table_dirs` **inside the copy's own processes** (`tests/planner_task068_copy.py:76`), loaded only through the new test-only settings module (`tests/planner_task068_settings.py:7`, `INSTALLED_APPS = [*INSTALLED_APPS, "tests.planner_task068_copy.Task068Copy"]`). No shipped file, production setting, hook or variable knows about it; `apps/planner/` and `templates/planner/` are untouched. Both stand-ins stay on, no key is set, and every address is a documentation-range one.
+
+## Previous-finding dispositions
+
+None — this is pass 1 for T-098.
+
+## Findings for docs
+
+- [docs/evidence/TASK-068-evidence.md] The byte-identical list and the `client.py` sentence contradict each other; state the F-146 measurement plainly.
+- [docs/evidence/TASK-068-evidence.md] The AC3 collection check should show the `pytest --collect-only` output for the 46 names, not just the count.
+- [docs/evidence/TASK-068-evidence.md] The VER-220 (4) row for "a picture rest that cannot cover a hold" should say that no slice test covers it.
+- [docs/evidence/TASK-068-evidence.md] The evidence should name which check the "picture" gate sits behind (the picture's fast check or its locked step), so a reader can judge AC1 (2)'s stimulus.
+
+VERDICT: PASS

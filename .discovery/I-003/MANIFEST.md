@@ -10,12 +10,12 @@
 Initiative: I-003
 Title: Rental home app with checked video tours (Kenya first, Qatar later)
 Created: 2026-12-18T08:27:53Z
-Status: slicing
-Current-owner: delivery-slicer
+Status: readiness-review
+Current-owner: independent-challenger
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: delivery v006 approved by komy (delivery-rep) against sha256:67ae06555f4e375d7e05ae37567f992d7456058bc832531decf158d1c6838abb; draft the Now-slice handoff packet → next: delivery-slicer
+Latest-handoff: handoff v011 frozen, SLICE-015 hosted test copy in inspiring-lens-519517-r6, TASK-014 to TASK-018 → next: independent-challenger
 
 ## Profile
 Profile: sensitive
@@ -103,7 +103,8 @@ Current-handoff: v009
 | delivery/v005 | delivery | v005 | sha256:c11fcdeb8ffafc36b6de39831e23c1b860b501886f4a6956242cf204addc35e5 | invalidated |
 | handoff/v009 | handoff | v009 | sha256:7e79e2d9c69ca75eb425c8e780266ba132c9e8f4d5d2c4256cefed2762f71b3e | invalidated |
 | delivery/v006 | delivery | v006 | sha256:67ae06555f4e375d7e05ae37567f992d7456058bc832531decf158d1c6838abb | approved |
-| handoff/v010 | handoff | v010 | sha256:0d43ee85a6d086e0c4ff56089597a384b8dec2979e4338f82b985137d335a40b | candidate |
+| handoff/v010 | handoff | v010 | sha256:0d43ee85a6d086e0c4ff56089597a384b8dec2979e4338f82b985137d335a40b | withdrawn |
+| handoff/v011 | handoff | v011 | sha256:b578e9f7aac1fccffbe5022f14a5ad8d20d96c8af916c25a15cbb44640acb7c6 | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -553,3 +554,4 @@ Coverage: delivery v006 sha256:67ae06555f4e375d7e05ae37567f992d7456058bc832531de
 | 2027-01-01T08:27:28Z | ready | slicing | delivery-slicer | gate 5 reopened by komy: SLICE-014 done (TASK-010 to TASK-013, kenya-rentals main cdf6afd). Re-slice so SLICE-015 (the same flows on a hosted test copy, checked on one real Android phone) becomes the Now slice, carrying A-003 (real-phone parts of VER-005, VER-012, VER-024, VER-108) and the device checks carried from T-030 to T-036.; invalidated: delivery/v005 handoff/v009 |
 | 2027-01-01T08:33:12Z | slicing | delivery-approval | human:komy (product-owner) | delivery v006 frozen, SLICE-014 done, SLICE-015 Now with A-003 and the carried device checks |
 | 2027-01-01T11:09:27Z | delivery-approval | slicing | delivery-slicer | delivery v006 approved by komy (delivery-rep) against sha256:67ae06555f4e375d7e05ae37567f992d7456058bc832531decf158d1c6838abb; draft the Now-slice handoff packet |
+| 2027-01-01T18:03:16Z | slicing | readiness-review | independent-challenger | handoff v011 frozen, SLICE-015 hosted test copy in inspiring-lens-519517-r6, TASK-014 to TASK-018 |

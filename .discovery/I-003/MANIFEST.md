@@ -10,12 +10,12 @@
 Initiative: I-003
 Title: Rental home app with checked video tours (Kenya first, Qatar later)
 Created: 2026-12-18T08:27:53Z
-Status: readiness-review
-Current-owner: independent-challenger
+Status: handoff-approval
+Current-owner: human:komy (product-owner)
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: handoff v015 frozen against delivery v009, RISK-125 and RISK-126 accepted → next: independent-challenger
+Latest-handoff: reviews/readiness-012.md READY WITH ACCEPTED RISKS on handoff v015 (sha256:ec0de79b97de0feafe2bee2b7f06b9c83a2ef738da3bed4c49f0bffc90b444a3), low F-049 → next: human:komy (product-owner)
 
 ## Profile
 Profile: sensitive
@@ -359,6 +359,7 @@ Current-handoff: v009
 | A-004 | readiness-009 low findings F-037 to F-042 are passed to the building planners of TASK-010 to TASK-013, who resolve them as planner or human questions: F-041 (landlord-only account still approves, refuses and marks rented), F-042 (state for a refused listing), F-038 (holiday day), F-039 (grace end time and zone), F-040 (tenant phone storage), F-037 (re-filming only when empty). | lead | open |
 | A-005 | Carry-forward from T-033 pass 2 (Q-185 finding 1): TASK-012 refuses a tenant number equal to the phone of the landlord account named on the listing, since no listing names a landlord account before TASK-012. | lead | open |
 | A-006 | readiness-011 low findings F-046 (secret service must use a key other than the vault key, and the server's write and encrypt grants belong in komy's steps), F-047 (AC3 read as effective access, since Owner and Editor allow project-wide reads that only the deny rule removes) and F-048 (check the file store data-access logs are on and kept) are passed to the building planner of TASK-014 and TASK-018. | lead | open |
+| A-007 | readiness-012 F-049 (low, stale passages on Q-202, Q-203 and 'no new delivery version' in handoff v015) and the TASK-018 AC5 note (confirm key refusal by signing in again with the deleted key, not a saved token) are passed to the building planners of TASK-014 to TASK-018. | lead | open |
 
 ## Decisions
 | ID | Owning-gate | Owner | State | Proposal-hash | Superseded-by |
@@ -577,3 +578,4 @@ Coverage: delivery v009 sha256:dec4db279071a0e6221d3bdb0100579cdb44e455292c04403
 | 2027-01-01T18:21:41Z | slicing | delivery-approval | human:komy (product-owner) | delivery v009 frozen, v006 plus RISK-125 and RISK-126 defined in the map and linked from SLICE-015 |
 | 2027-01-01T18:31:07Z | delivery-approval | slicing | delivery-slicer | delivery v009 approved by komy (delivery-rep) against sha256:dec4db279071a0e6221d3bdb0100579cdb44e455292c04403a6a48cc2b5a6584; draft the Now-slice handoff packet |
 | 2027-01-01T18:32:58Z | slicing | readiness-review | independent-challenger | handoff v015 frozen against delivery v009, RISK-125 and RISK-126 accepted |
+| 2027-01-01T18:34:47Z | readiness-review | handoff-approval | human:komy (product-owner) | reviews/readiness-012.md READY WITH ACCEPTED RISKS on handoff v015 (sha256:ec0de79b97de0feafe2bee2b7f06b9c83a2ef738da3bed4c49f0bffc90b444a3), low F-049 |

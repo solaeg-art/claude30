@@ -6,12 +6,12 @@
 > checks them by hand on one real Android phone, an Honor X9c (Q-197). It is
 > part 3 of the three parts SLICE-002 was split into (Q-165).
 >
-> Status: NOT READY TO FREEZE. Q-196 (komy's Google Cloud account) is still
-> open and is the only blocking question. komy has answered Q-199 (accept the
-> key risk, delete the key within 30 days), Q-200 (she does the three
-> permission steps) and Q-201 (keep the test copy running). Q-202 is answered
-> at handoff approval. Nothing in this packet may start before Q-196 is
-> answered.
+> Status: ready to freeze. No blocking question is open. komy has answered
+> Q-196 (her Google Cloud project `inspiring-lens-519517-r6` and the
+> `building-team` service account, key saved), Q-199 (accept the key risk,
+> delete the key within 30 days), Q-200 (she does the three permission
+> steps) and Q-201 (keep the test copy running). Q-202 is answered at
+> handoff approval.
 >
 > People, homes, IDs and payments stay made up. The only real things are the
 > phone, the plain wall or floor it films and the place it records while
@@ -45,7 +45,7 @@ Clean-tree-policy: Execution starts from a clean working tree in the clone at Re
 Prohibited-paths: In the planning repository (claude30): `.discovery/`, `scripts/pex/`, `.claude/`, `CLAUDE.md`, `AGENTS.md`, `HOW-TO-USE.md`, `BUILD-STEPS.md`. Execution writes no planning artifact, manifest or baseline, and no evidence of this slice goes into claude30, which is public (Q-143). In the Kenya repository, every file of the check-in trial at Base-sha must stay byte-for-byte unchanged: `app/`, `build.gradle.kts`, `settings.gradle.kts`, `gradle.properties`, `gradle/`, `gradlew`, `gradlew.bat`, `release/`, `report/`, `docs/field-instructions.md` and `docs/note-for-komy.md`. The released trial builds 0.1.0, 0.1.1 and 0.2.0, with the text beside each, stay unchanged, so TASK-006 still uses 0.2.0 exactly as reviewed. The product test builds of this slice are never placed in `release/`. `README.md` and `.gitignore` may be extended, but no trial content may be removed from them. The SLICE-013 and SLICE-014 product code may be extended. Its applied database migrations are not edited, so changes are additive.
 Agent-toolkit-version: v1.0.2
 Agent-toolkit-commit: 2db06e7f2ed25721f86de3aa95561f166d9c67c8
-Build-test-constraints: (1) Environments: the design's "local" environment stays as it is for computer-run tests, and this slice adds the design's "test copy" (04-system-design "Deployment"): Cloud Run, Cloud SQL for PostgreSQL, a file store bucket and a vault bucket, the key service and the secret service, all in africa-south1, in komy's Google Cloud project `kenya-rentals-test` (Q-196, open). No live copy is made. (2) Cloud access: only the building-team service account komy makes (Q-196), reached through the cloud environment variable `GCP_SERVICE_ACCOUNT_KEY` in a new building session. The key's text is never printed, logged, committed, copied into any file in the repository or any evidence, or sent anywhere except to Google's own sign-in. No other cloud account, provider sandbox or paid outside service is used. (3) Bought parts on the test copy stay on their stand-ins: payment, text messages, video and push (settled by this packet, as delivery v006 allows). So no real phone number receives a code, no real money moves and no video leaves komy's project. The test copy's text-message stand-in records messages, and a code is read through the guarded readout in TASK-015. (4) The session has no hardware virtualisation, so no Android emulator runs (Q-133). Automated criteria run on the computer or against the test copy from the building session. Every check that needs the phone is done by hand by komy on the Honor X9c from written steps (Q-197), with a plain-text record as the evidence (Q-134, Q-137 precedent). (5) The phone app stays React Native with Expo, in TypeScript, Android only (ADR-004, CON-008, DEC-014), with no measuring code. The server stays one TypeScript modular monolith on PostgreSQL (ADR-001). Packages and the Android SDK come from their public registries and dl.google.com. Google Cloud's own command-line tool and client libraries are allowed. (6) Made-up data only (Q-115, DEC-016, RISK-123). Names and phone numbers are made up, in a range that cannot reach a real phone. ID and ownership-proof images and PDFs are generated and show no real person, document, face or address. Addresses are made up within real Kenyan county names. Only the phone's videos and filming places are real, and they follow Q-198. (7) Cost: the test copy stays within komy's building-phase limit of USD 100 a month (Q-121). komy's budget alert only warns and does not stop spending (see RISK-117 below). (8) Test states are reached only through the product's own flows, never by hand-setting database rows.
+Build-test-constraints: (1) Environments: the design's "local" environment stays as it is for computer-run tests, and this slice adds the design's "test copy" (04-system-design "Deployment"): Cloud Run, Cloud SQL for PostgreSQL, a file store bucket and a vault bucket, the key service and the secret service, all in africa-south1, in komy's Google Cloud project `inspiring-lens-519517-r6` (Q-196, answered). No live copy is made. (2) Cloud access: only the service account `building-team@inspiring-lens-519517-r6.iam.gserviceaccount.com` that komy made (Q-196), with the Editor role on project `inspiring-lens-519517-r6` only. One-variable key handover: an environment variable holds one line, so the key is not stored as a JSON file. Only the key's private key is saved, as the cloud environment variable `GCP_PRIVATE_KEY`, with literal `\n` marks for its line breaks. The project ID and the client email are not secret and are written here. A new building session rebuilds the credential inside the session from `GCP_PRIVATE_KEY`, the project ID and the client email. If Google's tool needs the credential as a file, it is a private temporary file outside the repository, readable only by the session's user and deleted right after sign-in. The key's value never appears in the repository, any evidence, any log or command output, or chat, and is sent nowhere except to Google's own sign-in. No other cloud account, provider sandbox or paid outside service is used. (3) Bought parts on the test copy stay on their stand-ins: payment, text messages, video and push (settled by this packet, as delivery v006 allows). So no real phone number receives a code, no real money moves and no video leaves komy's project. The test copy's text-message stand-in records messages, and a code is read through the guarded readout in TASK-015. (4) The session has no hardware virtualisation, so no Android emulator runs (Q-133). Automated criteria run on the computer or against the test copy from the building session. Every check that needs the phone is done by hand by komy on the Honor X9c from written steps (Q-197), with a plain-text record as the evidence (Q-134, Q-137 precedent). (5) The phone app stays React Native with Expo, in TypeScript, Android only (ADR-004, CON-008, DEC-014), with no measuring code. The server stays one TypeScript modular monolith on PostgreSQL (ADR-001). Packages and the Android SDK come from their public registries and dl.google.com. Google Cloud's own command-line tool and client libraries are allowed. (6) Made-up data only (Q-115, DEC-016, RISK-123). Names and phone numbers are made up, in a range that cannot reach a real phone. ID and ownership-proof images and PDFs are generated and show no real person, document, face or address. Addresses are made up within real Kenyan county names. Only the phone's videos and filming places are real, and they follow Q-198. (7) Cost: the test copy stays within komy's building-phase limit of USD 100 a month (Q-121). komy's budget alert only warns and does not stop spending (see RISK-117 below). (8) Test states are reached only through the product's own flows, never by hand-setting database rows.
 Handoff-consumption: git-reference
 
 ## Repository and base
@@ -72,17 +72,22 @@ MANIFEST.md "Repository" reads Base-sha cdf6afd, equal to this packet's
 Base-sha.
 
 ## Blocking questions
-The packet cannot be frozen while this is open. Answer owner: komy.
+none
 
-- Q-196 (open, sponsor and data-owner): komy's Google Cloud account. komy is
-  setting it up from written steps: the project `kenya-rentals-test` with
-  billing and a USD 100 budget alert; a service account `building-team` with
-  the Editor role on that project only; its JSON key saved as the cloud
-  environment variable `GCP_SERVICE_ACCOUNT_KEY`, used by a new building
-  session; access ended by deleting the key as Q-199 says. The packet is
-  written against exactly that set-up. The answer is needed as: done, with
-  the project and the service account named, the key saved, and the date the
-  key was made (it starts Q-199's 30 days).
+## Answered questions
+
+### Answered: Q-196 - komy's Google Cloud account
+- Q-196 (answered, sponsor and data-owner, "saved it", receipt
+  user-turn:2027-01-01/saved it (project inspiring-lens-519517-r6)): komy's
+  Google Cloud project is `inspiring-lens-519517-r6`, with billing and a USD
+  100 budget alert. The service account is
+  `building-team@inspiring-lens-519517-r6.iam.gserviceaccount.com`, with the
+  Editor role on that project only. Its private key is saved as the cloud
+  environment variable `GCP_PRIVATE_KEY`, as Build-test-constraints (2)
+  describes. Access ends by deleting the key as Q-199 says. The key was made
+  on or before 2027-01-01 (the answer's date), so it is deleted by
+  2027-01-31 at the latest, unless komy's console shows an earlier making
+  date, which then counts.
 
 ### Answered: Q-199 - The building team's access does not expire by itself
 komy's answer (risk-owner), "Accept, delete within 30 days (Recommended)",
@@ -190,8 +195,9 @@ builder settles them.
   within the limits stated there.
 
 ### Owner answers that hold for this slice
-- Q-196 (open): the cloud account set-up, as listed under "Blocking
-  questions". It replaces Q-166's earlier "Before part 3".
+- Q-196 ("saved it"): project `inspiring-lens-519517-r6`, service account
+  `building-team@inspiring-lens-519517-r6.iam.gserviceaccount.com`, private
+  key in `GCP_PRIVATE_KEY`, as listed under "Answered: Q-196". It replaces Q-166's earlier "Before part 3".
 - Q-199 ("Accept, delete within 30 days (Recommended)", receipt
   user-turn:2027-01-01/Accept, delete within 30 days (Recommended)): komy
   accepts, as risk-owner, a key that does not expire by itself. It is deleted
@@ -286,7 +292,7 @@ problem.
 - S1: a step would store, log or send a real person's name, phone number, ID,
   photo or document, or a real address, or would need a real identity to sign
   in. The only real items allowed are those Q-198 allows.
-- S2: something beyond the test copy in `kenya-rentals-test` is needed: another
+- S2: something beyond the test copy in `inspiring-lens-519517-r6` is needed: another
   cloud project or account, a provider sandbox, a purchased domain or a paid
   outside service.
 - S3: a change would touch a prohibited trial path, or would change the result
@@ -321,7 +327,7 @@ problem.
   at once.
 
 ### Task order
-TASK-014 comes first, once Q-196 is answered. It sets up
+TASK-014 comes first. It sets up
 the test copy and its vault permissions. TASK-015 needs the test copy: it puts
 the SLICE-013 and SLICE-014 flows on it, makes the phone build and writes
 komy's steps. TASK-016 and TASK-017 are komy's hand checks on the phone, in
@@ -344,14 +350,14 @@ Links: SLICE-015, BR-014, NFR-003, CON-002, RISK-113, RISK-117, RISK-118, RISK-1
 Verification: VER-111, VER-112
 Problem: The flows of SLICE-013 and SLICE-014 run only on the local copy. There, the vault key, the staff second-factor sealing key and the marker secret sit beside the data they protect (T-031 review info 8, T-032 review info 8). The design needs them in the cloud key and secret services, and needs a vault that only the server's identity can read, with a deny rule, audit logs and alerts (ADR-005, VER-112). The region must have the managed services the design assumes (RISK-118). The test copy must stay within USD 100 a month (Q-121).
 Actor: the building team, using the building-team service account; komy, doing her owner-only steps from written steps (Q-200)
-Outcome: A test copy exists in project `kenya-rentals-test`, with every part in africa-south1: the request service and the timer worker on Cloud Run, Cloud SQL for PostgreSQL with point-in-time recovery and backups kept in the region, a file store bucket, and a vault bucket encrypted with its own key. Every secret of the server is held in the secret service, encrypted by the key service. Only the server's identity may read the vault and decrypt its key. A deny rule refuses that to every other identity, and a refused attempt shows in the data-access audit log and raises an alert to komy. The month's forecast is at most USD 80.
+Outcome: A test copy exists in project `inspiring-lens-519517-r6`, with every part in africa-south1: the request service and the timer worker on Cloud Run, Cloud SQL for PostgreSQL with point-in-time recovery and backups kept in the region, a file store bucket, and a vault bucket encrypted with its own key. Every secret of the server is held in the secret service, encrypted by the key service. Only the server's identity may read the vault and decrypt its key. A deny rule refuses that to every other identity, and a refused attempt shows in the data-access audit log and raises an alert to komy. The month's forecast is at most USD 80.
 Business-value: gives the slice, and later slices, a hosted copy shaped like the live one (ADR-008), and checks early the vault controls that keep IDs from anyone but the approver and backup (NFR-003, RISK-121), with made-up data only
 Risk-class: sensitive
 Risk-class-rationale: it sets who can reach the vault and the keys, and it spends komy's money; a wrong permission or a large size would expose the vault or exceed the limit
 Smallest-viable-slice: the region's services at their smallest useful size, the two buckets and their keys, the secrets, the server's identity and the vault permissions with audit and alert, the cost forecast, and komy's written owner steps
 Why-not-smaller: without the vault permissions and audit, VER-112's test-copy part has nothing to check; without the secrets in the cloud services, the local copy's weakness (keys beside the data) carries into the hosted copy; without the forecast, Q-121 cannot be kept
-Blast-radius: komy's project `kenya-rentals-test` only, its bill, and the made-up data in it; no other project, no live copy; nothing in the repository's trial paths
-In-scope: the services listed in the Outcome, as 04-system-design "Deployment" describes, in africa-south1; backups pinned to africa-south1; the server's own workload identity, separate from the building-team identity; the vault bucket with its own key, separate from the file store's; the key's protection against deletion as the key service offers it; the marker secret, the vault key use, the staff second-factor sealing key, session keys and upload-ticket signing held in the secret service or key service, never in the repository, the container image or an environment file; the database and the buckets accepting connections only from the server's identity; data-access audit logs for the vault bucket and the vault key (switched on by komy, Q-200), kept in a log bucket in africa-south1 with a retention lock; an alert to komy on any access to the vault or its key by an identity other than the server's, and on any permission change to either; written owner steps for komy in plain English, one action per line with what she should see; a cost forecast for the month from the sizes chosen and Google's published prices for africa-south1, recorded with its date
+Blast-radius: komy's project `inspiring-lens-519517-r6` only, its bill, and the made-up data in it; no other project, no live copy; nothing in the repository's trial paths
+In-scope: the services listed in the Outcome, as 04-system-design "Deployment" describes, in africa-south1; backups pinned to africa-south1; the server's own workload identity, separate from the building-team identity; the vault bucket with its own key, separate from the file store's; the key's protection against deletion as the key service offers it; the marker secret, the vault key use, the staff second-factor sealing key, session keys and upload-ticket signing held in the secret service or key service, never in the repository, the container image or an environment file; the database and the buckets accepting connections only from the server's identity; data-access audit logs for the vault bucket and the vault key (switched on by komy, Q-200), kept in a log bucket in africa-south1 with a retention lock; an alert to komy on any access to the vault or its key by an identity other than the server's, and on any permission change to either; written owner steps for komy in plain English, one action per line with what she should see, naming the real project `inspiring-lens-519517-r6` and the service account `building-team@inspiring-lens-519517-r6.iam.gserviceaccount.com` wherever she must pick them in the console; a cost forecast for the month from the sizes chosen and Google's published prices for africa-south1, recorded with its date
 Out-of-scope: a live copy and its intake switch; the exit procedure and the RQ-009 provider results (reading R-F, SLICE-006); the break-glass account (reading R-F); any real provider account; a custom domain; a second zone for the database; backups and restore drills (VER-106, SLICE-006)
 Fixed-decisions: ADR-008 and DEC-008 (Google Cloud africa-south1; AWS Cape Town only as a design fallback, not started here); ADR-005 (separate vault and key, server identity only, deny rule, audit, alert); ADR-001 (one program as two services from one image); Q-121 (USD 100 a month); Q-196 (the project, the building-team identity and its key, as set up by komy)
 Delegated-choices: machine sizes, instance counts and whether the request service keeps an instance warm on the test copy, provided the forecast is at most USD 80 and exactly one timer worker runs while the test copy is up; the retention period of the locked log bucket, provided it is at least as long as the slice; how the alert reaches komy (for example email), provided her address is kept in the cloud set-up only and never in the repository or evidence; names of the buckets, keys, secrets and the server's identity; how the building team builds and stores the container image inside the project
@@ -359,7 +365,7 @@ Constraints: Build-test-constraints (2) and S7 on the key's text; data handling 
 Permissions-and-dependencies: uses komy's Google Cloud project and the building-team service account from Q-196, the only outside account in this slice. No new Android permission. No paid outside service beyond Google Cloud itself.
 Migration: the product's existing database migrations run once on the new Cloud SQL database, in order, unedited
 Rollout: test copy only; nothing reaches a store or a live copy
-Rollback: scale the test copy down or remove the resources this task made in `kenya-rentals-test`; the repository keeps only additive changes, which can be reverted
+Rollback: scale the test copy down or remove the resources this task made in `inspiring-lens-519517-r6`; the repository keeps only additive changes, which can be reverted
 Observability: every set-up action appears in the project's admin activity log under the building-team identity; the vault's data-access log and the alert are checked in AC3 and AC4; the cost forecast is recorded
 Documentation: a README section on the test copy (what runs where, how it is started and scaled down, and that it holds made-up data only), holding no key, secret or personal detail; komy's written owner steps, kept in the private repository
 Open-questions: none
@@ -372,8 +378,8 @@ Open-questions: none
 | AC3 | Only the server's identity holds read on the vault bucket and decrypt on the vault key. A deny rule refuses both to every other identity. A read of a made-up vault object and a decrypt attempted with the building-team identity are both refused, and both appear in the data-access audit log with that identity and the time | VER-112 | test copy; building session | one made-up vault object written through the product's own upload flow | exactly one identity with each permission; both attempts refused and logged | automated attempt plus log and permission inspection | data-owner |
 | AC4 | Following her written steps, komy opens the vault bucket in the cloud console with her own daily account and is refused. The refusal appears in the data-access audit log. The alert reaches komy within 15 minutes of the building team's refused read in AC3 and within 15 minutes of her own permission change in her Q-200 steps. komy's record says what she saw, with times only | VER-112 | test copy; komy's tablet browser by hand, from written steps | komy's owner steps; the AC3 attempt | refusal shown; each alert within 15 minutes | hand check by komy with a plain-text record (reading R-G), plus audit log inspection | data-owner |
 | AC5 | The audit logs of the vault and its key go to a log bucket in africa-south1 that has a retention lock. Trying to shorten its retention or delete it before the period ends is refused | VER-112 | test copy; building session | the log bucket | lock present; change refused | inspection and attempted change | data-owner |
-| AC6 | The recorded forecast for a month of the test copy, at the sizes chosen and Google's published africa-south1 prices, is at most USD 80, with its sources and date. Following her steps, komy confirms in billing that the budget for `kenya-rentals-test` is USD 100 and sends alerts to her | VER-111 | test copy; komy's billing page by hand | the chosen sizes; Google's price pages | forecast at most USD 80; budget at USD 100 with alerts on | calculation recorded, plus hand check by komy with a plain-text record | data-owner |
-| AC7 | The building-team identity holds the Editor role on `kenya-rentals-test` and no role on any other project the building session can see. Every set-up action appears in the admin activity log under that identity. A search of the repository, evidence and the session's saved output finds no trace of the key's text. The files of every prohibited trial path are byte-for-byte equal to Base-sha | VER-112 | test copy; building session; git comparison against Base-sha | the task's actions and commits | zero roles elsewhere; zero key text found; zero changed bytes in trial paths | inspection, automated search and git comparison | data-owner |
+| AC6 | The recorded forecast for a month of the test copy, at the sizes chosen and Google's published africa-south1 prices, is at most USD 80, with its sources and date. Following her steps, komy confirms in billing that the budget for `inspiring-lens-519517-r6` is USD 100 and sends alerts to her | VER-111 | test copy; komy's billing page by hand | the chosen sizes; Google's price pages | forecast at most USD 80; budget at USD 100 with alerts on | calculation recorded, plus hand check by komy with a plain-text record | data-owner |
+| AC7 | The building-team identity holds the Editor role on `inspiring-lens-519517-r6` and no role on any other project the building session can see. Every set-up action appears in the admin activity log under that identity. A search of the repository, evidence and the session's saved output finds no trace of the key's text. The files of every prohibited trial path are byte-for-byte equal to Base-sha | VER-112 | test copy; building session; git comparison against Base-sha | the task's actions and commits | zero roles elsewhere; zero key text found; zero changed bytes in trial paths | inspection, automated search and git comparison | data-owner |
 
 ## TASK-015 - The SLICE-013 and SLICE-014 flows run on the test copy over HTTPS, the phone test build is made, and komy's written steps are ready
 Owning-gate: 6
@@ -518,15 +524,15 @@ Open-questions: none
 | AC2 | Every plain-text record from TASK-014, TASK-016 and TASK-017 is checked by the receiving session before it is kept in the private repository. The kept records hold nothing reading R-G forbids, and no screenshot | VER-005 | private kenya-rentals repository | komy's records | zero forbidden items kept | inspection by the receiving session | data-owner |
 | AC3 | Following her steps, komy uninstalls the test build, deletes the build files and the generated ID and proof files she downloaded, and turns off installing from a file for the app she used. The phone's Files and Gallery apps then show none of them | VER-005 | Honor X9c, by hand | the files listed in the steps | zero test files or builds left | hand check by komy with a plain-text record | data-owner |
 | AC4 | The test copy is still running with its made-up data (Q-201). The recorded forecast for a month in that state, from its sizes and Google's published africa-south1 prices, is at most USD 80 and is stated to komy in the closing note. komy's written steps say how to pause it herself | VER-112 | test copy; building session | komy's Q-201 answer; the sizes left running | still running; forecast at most USD 80; pause steps present | inspection and recorded calculation | data-owner |
-| AC5 | Last, komy deletes the building-team key and removes `GCP_SERVICE_ACCOUNT_KEY` from the cloud environment, following her steps. Her console shows no key left for that service account. A call made with the deleted key is refused. This happens when the slice ends, or 30 days after the key was made if that comes first (Q-199) | VER-112 | komy's cloud console by hand; a building session still holding the old sign-in | the deleted key | zero keys listed; call refused | hand check by komy with a plain-text record, plus one refused call | data-owner |
+| AC5 | Last, komy deletes the building-team key and removes `GCP_PRIVATE_KEY` from the cloud environment, following her steps. Her console shows no key left for that service account. A call made with the deleted key is refused. This happens when the slice ends, or 30 days after the key was made if that comes first (Q-199) | VER-112 | komy's cloud console by hand; a building session still holding the old sign-in | the deleted key | zero keys listed; call refused | hand check by komy with a plain-text record, plus one refused call | data-owner |
 
 ## Questions register (ids assigned by the lead)
 | Id | Question | State | Class | Needed by |
 | --- | --- | --- | --- | --- |
-| Q-196 (sponsor, data-owner) | komy's Google Cloud account for the test copy, set up as listed under "Blocking questions" | open | blocking | before the packet is frozen |
+| Q-196 (sponsor, data-owner) | komy's Google Cloud account for the test copy | answered: project `inspiring-lens-519517-r6`, service account `building-team@inspiring-lens-519517-r6.iam.gserviceaccount.com`, private key in `GCP_PRIVATE_KEY` | was blocking | done |
 | Q-199 (risk-owner) | The building team's key does not expire by itself and has no second factor | answered: accept, key deleted at slice end or 30 days after it is made, whichever first; recorded with the handoff approval | was blocking | done |
 | Q-200 (sponsor, data-owner) | Who makes the vault's permission settings | answered: komy does the three steps from written steps, the building team checks after | was blocking | done |
 | Q-201 (sponsor) | What happens to the test copy after the slice | answered: keep it running, within USD 100 a month (expected about USD 40 to 60, confirmed by TASK-014 AC6 and TASK-018 AC4) | non-blocking | done |
 | Q-202 (product-owner, data-owner) | Readings R-F (which parts of VER-111 and VER-112 are checked on this test copy) and R-G (what komy's record may hold). Declining either means a new handoff version | open | non-blocking | at handoff approval |
 
-Q-196 stays open and the only blocking question, as listed under "Blocking questions".
+No blocking question is open. Q-196 is answered.

@@ -103,6 +103,7 @@ Current-handoff: v009
 | delivery/v005 | delivery | v005 | sha256:c11fcdeb8ffafc36b6de39831e23c1b860b501886f4a6956242cf204addc35e5 | invalidated |
 | handoff/v009 | handoff | v009 | sha256:7e79e2d9c69ca75eb425c8e780266ba132c9e8f4d5d2c4256cefed2762f71b3e | invalidated |
 | delivery/v006 | delivery | v006 | sha256:67ae06555f4e375d7e05ae37567f992d7456058bc832531decf158d1c6838abb | approved |
+| handoff/v010 | handoff | v010 | sha256:0d43ee85a6d086e0c4ff56089597a384b8dec2979e4338f82b985137d335a40b | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |

@@ -10,12 +10,12 @@
 Initiative: I-003
 Title: Rental home app with checked video tours (Kenya first, Qatar later)
 Created: 2026-12-18T08:27:53Z
-Status: handoff-approval
-Current-owner: human:komy (product-owner)
+Status: ready-with-accepted-risks
+Current-owner: lead
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: reviews/readiness-013.md READY WITH ACCEPTED RISKS on handoff v016 (sha256:9a921bf4a37b2c62f4c23b2a8eee16626c726b14a36a77558551baf2eee73588), low findings F-050 to F-053 → next: human:komy (product-owner)
+Latest-handoff: handoff v016 approved by komy (risk-owner) against sha256:9a921bf4a37b2c62f4c23b2a8eee16626c726b14a36a77558551baf2eee73588 → next: lead
 
 ## Profile
 Profile: sensitive
@@ -56,7 +56,7 @@ Agent-toolkit-commit: 2db06e7f2ed25721f86de3aa95561f166d9c67c8
 Current-requirements: v017
 Current-design: v011
 Current-delivery: v010
-Current-handoff: v015
+Current-handoff: v016
 
 | Key | Type | Version | Hash | State |
 | --- | --- | --- | --- | --- |
@@ -113,7 +113,7 @@ Current-handoff: v015
 | handoff/v014 | handoff | v014 | sha256:8671304bcc83bedf120fa7ee9cd112fb0e414332bfb9b828c971fd54d2bd2eb7 | withdrawn |
 | handoff/v015 | handoff | v015 | sha256:ec0de79b97de0feafe2bee2b7f06b9c83a2ef738da3bed4c49f0bffc90b444a3 | invalidated |
 | delivery/v010 | delivery | v010 | sha256:09d5475604c98ec5c8c40383b981953a8600c927541e12c7a317b94a9c266878 | approved |
-| handoff/v016 | handoff | v016 | sha256:9a921bf4a37b2c62f4c23b2a8eee16626c726b14a36a77558551baf2eee73588 | candidate |
+| handoff/v016 | handoff | v016 | sha256:9a921bf4a37b2c62f4c23b2a8eee16626c726b14a36a77558551baf2eee73588 | approved |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -148,6 +148,8 @@ Current-handoff: v015
 | handoff/v015 | sha256:ec0de79b97de0feafe2bee2b7f06b9c83a2ef738da3bed4c49f0bffc90b444a3 | komy | risk-owner | 2027-01-01T18:35:48Z | Accept both (Recommended) | user-turn:2027-01-01/Re-accept: Accept both (Recommended) | risk-owner: residual risks RISK-013, RISK-108, RISK-113, RISK-117, RISK-118, RISK-121, RISK-123, RISK-125 and RISK-126 stand accepted for SLICE-015 |
 | delivery/v010 | sha256:09d5475604c98ec5c8c40383b981953a8600c927541e12c7a317b94a9c266878 | komy | product-owner | 2027-01-01T19:11:21Z | Approve plan (Recommended) | user-turn:2027-01-01/Plan v10: Approve plan (Recommended) | product-owner: delivery v009 content plus RISK-127 for SLICE-015 (no deny rule on the test copy, Q-206) |
 | delivery/v010 | sha256:09d5475604c98ec5c8c40383b981953a8600c927541e12c7a317b94a9c266878 | komy | delivery-rep | 2027-01-01T19:11:21Z | Approve plan (Recommended) | user-turn:2027-01-01/Plan v10: Approve plan (Recommended) | delivery-rep: SLICE-015 goes on without a deny rule on the test copy, the vault guarded by server-only key use |
+| handoff/v016 | sha256:9a921bf4a37b2c62f4c23b2a8eee16626c726b14a36a77558551baf2eee73588 | komy | product-owner | 2027-01-01T19:16:30Z | Approve packet (Recommended) | user-turn:2027-01-01/Approve packet (Recommended), handoff v016 | product-owner: SLICE-015 is built as TASK-014 to TASK-018 on the hosted test copy in project inspiring-lens-519517-r6 without a deny rule (Q-206), the vault guarded by server-only key use, checked by hand on an Honor X9c, key deleted by 2027-01-31 |
+| handoff/v016 | sha256:9a921bf4a37b2c62f4c23b2a8eee16626c726b14a36a77558551baf2eee73588 | komy | risk-owner | 2027-01-01T19:16:54Z | Confirm (Recommended) | user-turn:2027-01-01/Risk-owner: Confirm (Recommended) | risk-owner: SLICE-015 goes ahead with RISK-013, RISK-108, RISK-113, RISK-117, RISK-118, RISK-121, RISK-123, RISK-125, RISK-126 and RISK-127 accepted |
 
 ## Questions
 | ID | Class | Gate | Question | Answer-owner | Resolution-owner | Due | State | Answer | Receipt |
@@ -442,7 +444,7 @@ Current-handoff: v015
 | RISK-127 | risk-owner | accepted | komy | Accept (Recommended): no deny rule on the test copy, so an Owner or anyone able to grant vault key use could read vault objects, logged and alerted but not prevented | user-turn:2027-01-01/Vault risk: Accept (Recommended) | sha256:21669c74619b81adab090c662eefa2578735b355907cacc27e6fae2337503640 |
 
 ## Coverage
-Coverage: delivery v010 sha256:09d5475604c98ec5c8c40383b981953a8600c927541e12c7a317b94a9c266878: stage=delivery nodes=227 outcomes=1 requirements=115 verified=115 sliced=115 tasks=0
+Coverage: handoff v016 sha256:9a921bf4a37b2c62f4c23b2a8eee16626c726b14a36a77558551baf2eee73588: stage=handoff nodes=232 outcomes=1 requirements=115 verified=115 sliced=115 tasks=5
 
 ## Invalidations
 | When | From-gate | Impact | Invalidated | Reason | Human | Receipt |
@@ -600,3 +602,4 @@ Coverage: delivery v010 sha256:09d5475604c98ec5c8c40383b981953a8600c927541e12c7a
 | 2027-01-01T19:11:21Z | delivery-approval | slicing | delivery-slicer | delivery v010 approved by komy (delivery-rep) against sha256:09d5475604c98ec5c8c40383b981953a8600c927541e12c7a317b94a9c266878; draft the Now-slice handoff packet |
 | 2027-01-01T19:12:32Z | slicing | readiness-review | independent-challenger | handoff v016 frozen against delivery v010, no deny rule on the test copy (Q-206), RISK-125 to RISK-127 accepted |
 | 2027-01-01T19:16:17Z | readiness-review | handoff-approval | human:komy (product-owner) | reviews/readiness-013.md READY WITH ACCEPTED RISKS on handoff v016 (sha256:9a921bf4a37b2c62f4c23b2a8eee16626c726b14a36a77558551baf2eee73588), low findings F-050 to F-053 |
+| 2027-01-01T19:16:54Z | handoff-approval | ready-with-accepted-risks | lead | handoff v016 approved by komy (risk-owner) against sha256:9a921bf4a37b2c62f4c23b2a8eee16626c726b14a36a77558551baf2eee73588 |

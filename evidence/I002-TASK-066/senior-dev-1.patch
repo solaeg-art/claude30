@@ -1,0 +1,2327 @@
+diff --git a/apps/planner/backoffice.py b/apps/planner/backoffice.py
+index 0a04efe..8a685a7 100644
+--- a/apps/planner/backoffice.py
++++ b/apps/planner/backoffice.py
+@@ -27,7 +27,8 @@ from apps.planner import (
+     wording,
+ )
+ from apps.planner.models import (
+-    ClaudeDay, ClaudeEvent, HarmPause, InvalidInputCount, OutcomeCount, ReportCount, Step2Count, TableErrorCount,
++    ClaudeDay, ClaudeEvent, HarmPause, InvalidInputCount, OutcomeCount, RemakeCount, ReportCount, Step2Count,
++    TableErrorCount,
+ )
+ from apps.web import backoffice as bo
+ from apps.web.decorators import komy_required
+@@ -376,6 +377,21 @@ def _pot_lines():
+     return ["\n".join(lines)]
+ 
+ 
++def _remake_lines(now):
++    """komy's page (TASK-066, FR-012): the remake attempts of each month and of
++    each day of this month. Counts only."""
++    months, days = {}, {}
++    this_month = now.astimezone(clock.EAT).date().replace(day=1)
++    for day, number in RemakeCount.objects.values_list("day", "count"):
++        label = day.strftime("%Y-%m")
++        months[label] = months.get(label, 0) + number
++        if day >= this_month:
++            days[day.isoformat()] = number
++    lines = ([f"Plan remakes in {label}: {months[label]} requested." for label in sorted(months, reverse=True)]
++             + [f"Plan remakes on {label}: {days[label]} requested." for label in sorted(days, reverse=True)])
++    return ["\n".join(lines)] if lines else []
++
++
+ def _rate_label():
+     """The rate field's label, with the rate above which the picture hold is
+     below its dollar figure, so komy reads it before saving."""
+@@ -421,7 +437,7 @@ def counts(request):
+     months = monthly(days)
+     month_rows = [[month] + [months[month][f] for f in FIELDS] for month in sorted(months, reverse=True)]
+     day_rows = [[day.isoformat()] + [days[day][f] for f in FIELDS] for day in sorted(days, reverse=True)]
+-    return bo.page(request, wording.text("komy_title", "en"), text=_report_lines() + _finding_lines() + _resume_lines() + _rate_lines() + _money_lines() + _pot_lines() + _picture_lines() + _daily_limit_lines() + _address_limit_lines() + _harm_turn_away_lines(), tables=[
++    return bo.page(request, wording.text("komy_title", "en"), text=_report_lines() + _remake_lines(clock.now()) + _finding_lines() + _resume_lines() + _rate_lines() + _money_lines() + _pot_lines() + _picture_lines() + _daily_limit_lines() + _address_limit_lines() + _harm_turn_away_lines(), tables=[
+         bo.table("Each month (East Africa Time)", ["Month"] + HEADERS, month_rows),
+         bo.table("Each day (East Africa Time)", ["Day"] + HEADERS, day_rows),
+     ], forms=[
+diff --git a/apps/planner/claude_money.py b/apps/planner/claude_money.py
+index 23c6ebf..48f1701 100644
+--- a/apps/planner/claude_money.py
++++ b/apps/planner/claude_money.py
+@@ -64,6 +64,12 @@ that ends the pause dates every set-aside marked "held until resume" (pause
+ end plus 7 days) and clears the marks (`date_held`); a Confirm kept during a
+ pause then makes its step 2 from the kept amounts with no room check.
+ 
++TASK-066 (ADR-012 (3c), ADR-007 (3a), (4), (5)) adds the locked step of a
++remake (`admit_remake`): a hold only for step 1; for step 2 the set-aside's
++rest plus free room. A remake sets no mark and moves no release time. A
++Confirm on a remade plan draws on the plan's own kept amounts with no room
++check when they cover it, and clears a withdrawal's marks.
++
+ TASK-049 adds the picture pot (`picture_money`), which shares this module's
+ month lock: its set-aside is written, kept and released in the same
+ transactions as the Claude one, under the same reference.
+@@ -680,11 +686,72 @@ def _kept_time(entry_ref):
+     return None if row is None else row.at
+ 
+ 
+-def confirm_admit(set_aside_ref, no_pictures=False, tables_used=()):
++def admit_remake(set_aside_ref, step):
++    """The locked step for a remake (TASK-066): refused during a harm pause;
++    then (0) every due set-aside is released, (1) the settings are checked and
++    the money must fit. A remade step 1 takes only a hold and sets nothing
++    aside. A remade step 2 draws on the set-aside's rest plus free room. No day
++    count, no picture set-aside, no mark and no release time changes. The
++    attempt is settled by `settle_step2`. Returns (verdict, Admission or None)."""
++    verdict, admission = _admit_remake(set_aside_ref, step)
++    if verdict == SETTINGS_CHANGED:
++        settings_alert()
++    return verdict, admission
++
++
++def _admit_remake(set_aside_ref, step):
++    now = clock.now()
++    with transaction.atomic(using="default"):
++        month = _lock_month(now)
++        if harm.paused():
++            return HARM_PAUSED, None
++        _release_due(now, ClaudeEvent.BY_LOCKED_STEP)
++        rate = current_rate()
++        recorded = ClaudeSettings.objects.filter(id=1).first()
++        if recorded is None and rate is not None:
++            recorded = ClaudeSettings.objects.create(fingerprint=fingerprint(), recorded_at=now)
++        if rate is None:
++            return NO_RATE, None
++        picture_money.record_settings(now)
++        if ((recorded is not None and recorded.fingerprint != fingerprint())
++                or not picture_money.settings_match()):
++            return SETTINGS_CHANGED, None
++        entry = None
++        if step == 2 and set_aside_ref is not None:
++            entry = ClaudeEntry.objects.select_for_update().filter(
++                ref=set_aside_ref, kind=ClaudeEntry.SET_ASIDE, state=ClaudeEntry.OPEN).first()
++        most = step1_most_usd() if step == 1 else step2_most_usd()
++        drew = Decimal(0) if entry is None else min(entry.usd, most)
++        if month.recorded_kes + (_open_usd(now, include_due=True) + most - drew) * rate > cap_kes():
++            return PAUSED, None
++        hold = ClaudeEntry.objects.create(kind=ClaudeEntry.HOLD, usd=most, created_at=now)
++        if entry is not None:
++            entry.usd = entry.usd - drew
++            entry.save(update_fields=["usd"])
++    return OK, Admission(hold.ref, None if entry is None else entry.ref, now, drew=drew)
++
++
++def paused_now(admitted_at):
++    """Is a harm pause in force, read under the month locks a report takes
++    (TASK-066: a remake that ran when the report came is not shown)."""
++    with transaction.atomic(using="default"):
++        _lock_month(admitted_at)
++        return _paused_under_lock(clock.now())
++
++
++def _clear_withdrawal(set_aside_ref):
++    """A withdrawn Confirm pressed again on the remade step 1 (TASK-066): the
++    withdrawal's marks and the old press's mark go. Inside the month lock."""
++    if set_aside_ref is not None and ResultMark.WITHDRAWN in marks_of(set_aside_ref):
++        ResultMark.objects.filter(entry_ref=set_aside_ref, kind__in=(
++            ResultMark.WITHDRAWN, ResultMark.KEPT_IN_PAUSE)).delete()
++
++
++def confirm_admit(set_aside_ref, no_pictures=False, tables_used=(), remade=False):
+     """The locked step for a Confirm (see `_confirm_admit`); a settings
+     mismatch also alerts komy, after the locked step has ended."""
+     gate = None if no_pictures else picture_status.gate()
+-    verdict, admission = _confirm_admit(set_aside_ref, gate, no_pictures, tables_used)
++    verdict, admission = _confirm_admit(set_aside_ref, gate, no_pictures, tables_used, remade)
+     if verdict == OK:
+         picture_money.note_late(admission.late_pictures)
+     if verdict == SETTINGS_CHANGED:
+@@ -696,7 +763,7 @@ def confirm_admit(set_aside_ref, no_pictures=False, tables_used=()):
+     return verdict, admission
+ 
+ 
+-def _confirm_admit(set_aside_ref, gate, no_pictures, tables_used=()):
++def _confirm_admit(set_aside_ref, gate, no_pictures, tables_used=(), remade=False):
+     """The locked step for a Confirm (ADR-007 (2), (3), design "The 7-day
+     release"): in one transaction on the current month row, a step 1 that
+     carries the notice is refused with nothing written (TASK-064), then (0) release
+@@ -709,8 +776,9 @@ def _confirm_admit(set_aside_ref, gate, no_pictures, tables_used=()):
+     room: any shortfall must fit the cap (recorded plus open plus the
+     shortfall), or nothing is written and the verdict is LATE. A Confirm kept
+     during a harm pause and not withdrawn makes its step 2 from the kept
+-    amounts with no room check (TASK-065). A Confirm is
+-    never turned away for a pause of new plans. A Confirm let through then
++    amounts with no room check (TASK-065). So does a Confirm on a remade plan
++    whose kept or withdrawn set-aside covers the whole attempt (TASK-066). A
++    Confirm is never turned away for a pause of new plans. A Confirm let through then
+     keeps the picture set-aside or makes the one picture check
+     (`picture_money.confirm`). Returns (verdict, Admission); the Admission is
+     None unless the verdict is OK."""
+@@ -743,7 +811,11 @@ def _confirm_admit(set_aside_ref, gate, no_pictures, tables_used=()):
+         kept_in_pause = (entry is not None and entry.release_at is None
+                          and ResultMark.KEPT_IN_PAUSE in marks_of(entry.ref)
+                          and ResultMark.WITHDRAWN not in marks_of(entry.ref))
+-        if not kept_in_pause and month.recorded_kes + (open_usd + shortfall) * rate > cap_kes():
++        # TASK-066: a remade plan confirmed before (outside a pause, or in one
++        # and then withdrawn) and wholly covered by its own set-aside
++        kept_money = (remade and entry is not None and shortfall == 0
++                      and (entry.release_at is None or ResultMark.WITHDRAWN in marks_of(entry.ref)))
++        if not (kept_in_pause or kept_money) and month.recorded_kes + (open_usd + shortfall) * rate > cap_kes():
+             return LATE, None
+         created = entry is None
+         kept_at = None
+@@ -766,6 +838,7 @@ def _confirm_admit(set_aside_ref, gate, no_pictures, tables_used=()):
+         entry.usd = have - drew
+         entry.save(update_fields=["usd", "release_at"])
+         late_pictures = picture_money.confirm(entry.ref, gate, no_pictures, now)
++        _clear_withdrawal(set_aside_ref)
+     return OK, Admission(hold.ref, entry.ref, now, kept_at=kept_at, created=created, drew=drew,
+                          late_pictures=late_pictures, picture_gate=gate)
+ 
+@@ -835,6 +908,7 @@ def _confirm_in_pause(set_aside_ref, gate, no_pictures, tables_used=()):
+             entry.release_at = None
+             entry.save(update_fields=["release_at"])
+             newly_kept = True
++        _clear_withdrawal(set_aside_ref)
+         if newly_kept:
+             ClaudeEvent.objects.create(entry_ref=entry.ref, kind=ClaudeEvent.KEPT, at=now)
+             _mark(entry.ref, ResultMark.KEPT_IN_PAUSE, now)
+diff --git a/apps/planner/jobs.py b/apps/planner/jobs.py
+index 20ba1f6..75efc8f 100644
+--- a/apps/planner/jobs.py
++++ b/apps/planner/jobs.py
+@@ -1,6 +1,7 @@
+ """The planner's hourly job (TASK-008, ADR-015): plans are deleted 30 days
+-after the last visit, and attempts stuck in "writing" for more than 5
+-minutes are cleared and counted once as not made.
++after the last visit, and attempts stuck in "writing" or "confirming", and
++stopped remakes (TASK-066), for more than 5 minutes are cleared and counted
++once as not made.
+ 
+ The job runs on every copy in every switch state and never reads the
+ switch (ADR-014): old plans must go whether or not the public form is on.
+@@ -92,7 +93,9 @@ def pictures():
+ 
+ 
+ def sweep():
+-    """The body of the job; the numbers go into the run row.
++    """The body of the job; the numbers go into the run row. Besides the money
++    and plan steps named below it retries komy's finding step (TASK-064) and
++    then finishes an unfinished resume (TASK-065).
+ 
+     TASK-038: the steps that need no planner read run first and always (due
+     set-asides, holds past their budget plus 10 minutes, released entries,
+diff --git a/apps/planner/models.py b/apps/planner/models.py
+index e3792e7..d54313c 100644
+--- a/apps/planner/models.py
++++ b/apps/planner/models.py
+@@ -129,6 +129,10 @@ class Picture(models.Model):
+     size = models.PositiveIntegerField(default=0)
+     data = models.BinaryField(null=True)
+     model = models.CharField(max_length=100, blank=True, default="")
++    # TASK-066: the hash of the house details sent for this picture, and whether
++    # it is a remade step 2's new picture (paid under ADR-019's remake rule)
++    details = models.CharField(max_length=64, blank=True, default="")
++    remake = models.BooleanField(default=False)
+ 
+     class Meta:
+         app_label = "planner"
+@@ -555,6 +559,9 @@ class PictureHold(models.Model):
+     ref = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+     set_aside_ref = models.UUIDField(null=True)
+     from_rest = models.BooleanField(default=False)
++    # TASK-066: the part of a remake's hold taken from the rest, the other part
++    # from free room; empty for every other hold (all rest or all free room)
++    rest_kes = models.DecimalField(max_digits=18, decimal_places=6, null=True)
+     state = models.CharField(max_length=8, choices=STATES, default=OPEN)
+     # set just before the request goes: an open hold without it paid for nothing
+     started = models.BooleanField(default=False)
+@@ -598,3 +605,12 @@ class PictureCount(models.Model):
+ 
+     class Meta:
+         constraints = [models.UniqueConstraint(fields=["day", "outcome"], name="planner_picturecount_day")]
++
++
++class RemakeCount(models.Model):
++    """Remake attempts a day that reached the AI (TASK-066, FR-012), one row
++    per East Africa Time day. Platform database; a day and a number, nothing
++    about any farmer or plan."""
++
++    day = models.DateField(primary_key=True)
++    count = models.PositiveIntegerField(default=0)
+diff --git a/apps/planner/picture_loop.py b/apps/planner/picture_loop.py
+index 2e826ee..9971374 100644
+--- a/apps/planner/picture_loop.py
++++ b/apps/planner/picture_loop.py
+@@ -348,7 +348,8 @@ def _take(generation, picture_id, plan_id, gate):
+                 elif loop.lasting_until is not None and loop.lasting_until > now:
+                     reason = REASONS[picture_client.LASTING]
+                 else:
+-                    hold, reason = picture_money.take_hold(plan.set_aside_ref, picture.from_visit, now)
++                    hold, reason = picture_money.take_hold(
++                        plan.set_aside_ref, picture.from_visit, now, remake=picture.remake)
+                 if hold is not None:
+                     PictureLease.objects.create(
+                         hold_ref=hold.ref, worker=WORKER, generation=generation, started_at=now,
+@@ -358,7 +359,8 @@ def _take(generation, picture_id, plan_id, gate):
+                 return True, None
+             picture.state, picture.attempt_ref = Picture.RUNNING, hold.ref
+             picture.started_at, picture.generation = now, generation
+-            picture.save(update_fields=["state", "attempt_ref", "started_at", "generation"])
++            picture.details = pictures.details_of(request)      # TASK-066: the house details sent
++            picture.save(update_fields=["state", "attempt_ref", "started_at", "generation", "details"])
+     return True, Job(picture.pk, plan.pk, hold.ref, request)
+ 
+ 
+diff --git a/apps/planner/picture_money.py b/apps/planner/picture_money.py
+index 1f939ce..66dfff6 100644
+--- a/apps/planner/picture_money.py
++++ b/apps/planner/picture_money.py
+@@ -379,18 +379,21 @@ def _record_locked(ref, kes, at, now):
+ # ------------------------------------------------- admission holds and settle
+ 
+ 
+-def take_hold(ref, from_visit, now):
++def take_hold(ref, from_visit, now, remake=False):
+     """The pot rule of one picture admission (ADR-019 (5), (6), Q-216, Q-222),
+     inside the month lock after the due releases. Returns (hold, None) or
+     (None, OVER_BUDGET or DID_NOT_FIT). The hold comes from the plan's
+     set-aside rest; a rest that cannot cover it is released at once. A plan
+     with no rest is paid from free room only when its picture was wanted
+-    again at a counted visit."""
++    again at a counted visit. A remade step 2's new picture (`remake`,
++    TASK-066) is paid from the rest plus free room, the rest first."""
+     month_row(now)
+     amount = hold_kes()
+     if free_room(now) < 0:
+         return None, OVER_BUDGET
+     entry = None if ref is None else _open_set_asides([ref]).select_for_update().first()
++    if remake:
++        return _take_remake_hold(ref, entry, amount, now)
+     if entry is not None:
+         if entry.kes < amount:
+             release_locked([ref], now)
+@@ -403,6 +406,22 @@ def take_hold(ref, from_visit, now):
+         set_aside_ref=ref, from_rest=entry is not None, kes=amount, created_at=now), None
+ 
+ 
++def _take_remake_hold(ref, entry, amount, now):
++    """ADR-019 (5)'s remake rule; a rest that cannot cover a hold even with the
++    free room is released (the one rule). Inside the month lock."""
++    rest = Decimal(0) if entry is None else entry.kes
++    if rest + max(Decimal(0), free_room(now)) < amount:
++        if entry is not None:
++            release_locked([ref], now)
++        return None, DID_NOT_FIT
++    from_rest = min(rest, amount)
++    if entry is not None:
++        entry.kes = entry.kes - from_rest
++        entry.save(update_fields=["kes"])
++    return PictureHold.objects.create(
++        set_aside_ref=ref, from_rest=from_rest > 0, rest_kes=from_rest, kes=amount, created_at=now), None
++
++
+ def settle_hold(hold_ref, usd, unstarted_only=False):
+     """End one attempt's hold, once: what is left goes back where it came from
+     and the real cost is recorded (`usd` None: the hold itself, marked
+@@ -434,7 +453,7 @@ def settle_hold(hold_ref, usd, unstarted_only=False):
+             entry = _open_set_asides([hold.set_aside_ref]).select_for_update().filter(
+                 created_at__lte=hold.created_at).first()
+             if entry is not None:
+-                entry.kes = entry.kes + hold.kes
++                entry.kes = entry.kes + (hold.kes if hold.rest_kes is None else hold.rest_kes)
+                 entry.save(update_fields=["kes"])
+         if cost > 0:
+             over = _record_locked(hold.set_aside_ref, cost, hold.created_at, now)
+diff --git a/apps/planner/pictures.py b/apps/planner/pictures.py
+index 581c354..dabd376 100644
+--- a/apps/planner/pictures.py
++++ b/apps/planner/pictures.py
+@@ -13,7 +13,7 @@ from django.db import transaction
+ from django.db.models import F
+ 
+ from apps.core import alerts, clock, policy
+-from apps.planner import harm, picture_money
++from apps.planner import harm, picture_money, picture_request
+ from apps.planner.models import Picture, PictureCount, PictureEntry, PictureLoop, Plan
+ 
+ log = logging.getLogger(__name__)
+@@ -64,12 +64,50 @@ def _create_missing(plan_id, lang, **fields):
+     return len(made)
+ 
+ 
+-def on_admission(plan, gate, lang):
++def details_of(request):
++    """The house details one picture request sends (its prompt: bird types and
++    numbers, houses, part names, county), as a hash (TASK-066)."""
++    return hashlib.sha256(request["prompt"].encode("utf-8")).hexdigest()
++
++
++def _drop_if_changed(plan):
++    """TASK-066 (FR-023): delete the plan's pictures when the house details of
++    its current outputs differ from those sent for them. A made picture with no
++    record of what was sent counts as changed. Returns the language of the
++    deleted rows, or None when nothing was deleted."""
++    rows = list(Picture.objects.filter(plan_id=plan.pk).order_by("number")
++                .values_list("number", "lang", "state", "details"))
++    if not rows:
++        return None
++    requests = picture_request.for_plan(plan, rows[0][1])
++    if not any((sent or state == Picture.MADE) and sent != details_of(requests[number - 1])
++               for number, _, state, sent in rows):
++        return None
++    Picture.objects.filter(plan_id=plan.pk).delete()
++    return rows[0][1]
++
++
++def on_remade(plan, lang):
++    """A remade step 2 was stored, under the plan-row lock: unchanged house
++    details keep the old pictures and ask for nothing; changed ones delete them
++    and want new ones under the remake rule (ADR-019). A "no pictures" plan
++    gets none."""
++    if plan.no_pictures:
++        return
++    had = Picture.objects.filter(plan_id=plan.pk).exists()
++    dropped = _drop_if_changed(plan)
++    if dropped or not had:
++        _create_missing(plan.pk, dropped or lang, state=Picture.WANTED, remake=True)
++
++
++def on_admission(plan, gate, lang, remade=False):
+     """At a step 2 admission, under the plan-row lock: the plan's missing
+     picture rows are written wanted, or failed "stopped" when the gate's
+-    answer allows no picture. Rows already there are left as they are."""
++    answer allows no picture. Rows already there are left as they are, except
++    on a remade plan whose house details have changed (TASK-066)."""
++    changed = {"remake": True} if remade and _drop_if_changed(plan) else {}
+     if picture_money.gate_open(gate):
+-        _create_missing(plan.pk, lang, state=Picture.WANTED)
++        _create_missing(plan.pk, lang, state=Picture.WANTED, **changed)
+         return
+     count(STOPPED, _create_missing(plan.pk, lang, state=Picture.FAILED, reason=STOPPED,
+                                    ended_at=clock.now()))
+@@ -95,7 +133,7 @@ def want_missing(plan, lang=None, from_visit=True):
+             changes = {"lang": lang} if lang else {}
+             again = Picture.objects.filter(plan_id=row.pk, state=Picture.FAILED).update(
+                 state=Picture.WANTED, reason="", attempt=F("attempt") + 1, from_visit=from_visit,
+-                attempt_ref=None, wanted_at=clock.now(), ended_at=None, **changes)
++                attempt_ref=None, wanted_at=clock.now(), ended_at=None, remake=False, **changes)
+             return again + _create_missing(row.pk, other, state=Picture.WANTED, from_visit=from_visit)
+ 
+ 
+diff --git a/apps/planner/plans.py b/apps/planner/plans.py
+index becef37..4661c58 100644
+--- a/apps/planner/plans.py
++++ b/apps/planner/plans.py
+@@ -23,8 +23,8 @@ from django.db import IntegrityError, transaction
+ from django.db.models import F
+ 
+ from apps.core import clock, policy
+-from apps.planner import claude_money, findings, limits, picture_money, pictures
+-from apps.planner.models import Arrangement, ClaudeEvent, InvalidInputCount, Plan, Step2Count
++from apps.planner import claude_money, findings, harm, limits, picture_money, pictures
++from apps.planner.models import Arrangement, ClaudeEvent, InvalidInputCount, Plan, RemakeCount, Step2Count
+ 
+ 
+ log = logging.getLogger(__name__)
+@@ -48,6 +48,22 @@ WITHDRAWN_TEXT = "confirm withdrawn by finding"
+ REMAKE_DUE = "remake_due"
+ HELD_REPLY = "held_reply"
+ RESUMED = "resumed"
++# TASK-066. The keys of `outputs` for: a remake attempt running now (its id and
++# start); the day's admitted attempts; a remade result a harm pause keeps back;
++# a step 1 that has been remade; a step 2 made under corrected figures; and a
++# plan whose step 2 is already counted although `outputs` holds its step 1.
++REMAKING = "remaking"
++REMAKES = "remakes"
++REMADE_HELD = "remade_held"
++REMADE = "remade"
++CORRECTED = "corrected"
++STEP2_COUNTED = "step2_counted"
++# Remake attempts of one plan in one East Africa Time day.
++REMAKES_A_DAY = 3
++# What `begin_remake` can answer besides the money step's verdicts.
++NOT_DUE = "not_due"
++RUNNING = "running"
++DAY_SPENT = "day_spent"
+ # Plans deleted per statement by the hourly job (the job repeats until none
+ # is left, so a large backlog never holds one long statement).
+ BATCH = 1000
+@@ -223,7 +239,7 @@ def clear_stale_attempts():
+         stale = list(Plan.objects.filter(
+             state__in=(Plan.STATE_WRITING, Plan.STATE_CONFIRMING),
+             attempt_started_at__lt=cutoff))
+-    return sum(1 for plan in stale if clear_if_stale(plan))
++    return sum(1 for plan in stale if clear_if_stale(plan)) + clear_remakes(cutoff)
+ 
+ 
+ def clear_every_running_attempt():
+@@ -252,7 +268,7 @@ def clear_every_running_attempt():
+             if removed:
+                 limits.count(limits.NOT_MADE)
+                 cleared += 1
+-    return cleared
++    return cleared + clear_remakes()
+ 
+ 
+ def release_facts(pictures=False):
+@@ -337,6 +353,8 @@ def recorded_versions():
+         lists = list(Plan.objects.values_list("tables_used", flat=True).distinct())
+         lists += [held.get("tables_used") for held in Plan.objects.filter(
+             outputs__has_key=HELD_STEP2).values_list("outputs__held_step2", flat=True)]
++        lists += [held.get("tables_used") for held in Plan.objects.filter(
++            outputs__has_key=REMADE_HELD).values_list("outputs__remade_held", flat=True)]
+     return [version for used in lists for version in used or []]
+ 
+ 
+@@ -423,8 +441,9 @@ def hold_step2(plan, attempt, outputs, result, reply=None):
+                 pk=plan.pk, state=Plan.STATE_CONFIRMING, attempt=attempt).first()
+             if row is None:
+                 return False
+-            _add_step2_count()
+-            held = {"outputs": {**outputs, "counted": True}, "result": result,
++            if not row.outputs.get(STEP2_COUNTED):
++                _add_step2_count()
++            held = {"outputs": {**outputs, "counted": True, **_corrected(row)}, "result": result,
+                     "tables_used": outputs.get("tables_used", [])}
+             if reply is not None:
+                 held["reply"] = reply               # TASK-065: what the resume checks again
+@@ -548,7 +567,8 @@ def show_held_step2(plan):
+             held = None if row is None else resumed_step2(row)
+             if held:
+                 Plan.objects.filter(pk=row.pk).update(
+-                    state=Plan.STATE_STEP2, outputs=held["outputs"], result=held["result"],
++                    state=Plan.STATE_STEP2, outputs={**held["outputs"], **_carried(row, REMAKES)},
++                    result=held["result"],
+                     tables_used=held["tables_used"], updated_at=clock.now())
+         shown = Plan.objects.filter(pk=plan.pk).first()
+     if held:
+@@ -597,10 +617,269 @@ def _write_pause_confirm(row, moment, admission):
+     (platform commit first) can be tested with a failure here."""
+     Plan.objects.filter(pk=row.pk).update(
+         last_visit=moment, set_aside_ref=admission.set_aside, kept_at=admission.kept_at,
+-        **({"outputs": {**row.outputs, "confirm": "kept in pause"}} if admission.in_pause else {}),
++        **({"outputs": {**_without(row.outputs, WITHDRAWN), "confirm": "kept in pause"}}
++           if admission.in_pause else {}),
+         **({"no_pictures": True} if admission.marks_no_pictures else {}))
+ 
+ 
++# ------------------------------------------------------- remakes (TASK-066)
++# A remake's running, failed or killed state is kept on the plan row's
++# `outputs` and never changes the row's state, so nothing that clears a stuck
++# attempt can delete or move the plan.
++
++def _carried(row, *keys):
++    return {key: row.outputs[key] for key in keys if key in row.outputs}
++
++
++def _without(outputs, *keys):
++    return {key: value for key, value in outputs.items() if key not in keys}
++
++
++def _corrected(row):
++    """A step 2 made from a remade step 1 says so (FR-014)."""
++    return {CORRECTED: True} if row.outputs.get(REMADE) else {}
++
++
++def remake_due(plan):
++    """"step1" or "step2" when this plan's remake is due now, else None. Due
++    only outside a harm pause: the resume removed a result, or a shown result
++    carries the notice. A noticed or removed step 1 comes before a step 2."""
++    if plan.state not in (Plan.STATE_PRELIMINARY, Plan.STATE_STEP2) or harm.paused():
++        return None
++    outputs = plan.outputs or {}
++    if plan.state == Plan.STATE_STEP2:
++        return "step2" if findings.noticed(plan.tables_used) else None
++    if outputs.get(REMAKE_DUE) == "step1" or findings.noticed(plan.tables_used):
++        return "step1"
++    held = resumed_step2(plan)
++    if outputs.get(REMAKE_DUE) == "step2" or (held and findings.noticed(held["tables_used"])):
++        return "step2"
++    return None
++
++
++def _marked(plan):
++    return (plan.outputs or {}).get(REMAKING)
++
++
++def remake_running(plan):
++    mark = _marked(plan)
++    return bool(mark) and dt.datetime.fromisoformat(mark["at"]) >= clock.now() - STALE_AFTER
++
++
++def remake_wanted(plan):
++    """Has a counted visit remake work here: a kept remade result to show, or
++    a remake due? Never during a harm pause."""
++    if plan.state not in (Plan.STATE_PRELIMINARY, Plan.STATE_STEP2):
++        return False
++    return remake_due(plan) is not None or (REMADE_HELD in (plan.outputs or {}) and not harm.paused())
++
++
++def clear_remakes_of(plan):
++    """A counted visit clears its plan's stopped remake (over 5 minutes)."""
++    mark = _marked(plan)
++    if mark and not remake_running(plan):
++        with policy.system_scope("planner: a stopped remake is cleared"):
++            with transaction.atomic(using="planner"):
++                row = Plan.objects.select_for_update().filter(pk=plan.pk).first()
++                if row is None or (_marked(row) or {}).get("id") != mark["id"]:
++                    return
++                Plan.objects.filter(pk=row.pk).update(outputs=_without(row.outputs, REMAKING))
++        limits.count(limits.NOT_MADE)
++
++
++def clear_remakes(cutoff=None):
++    """A stopped remake stops counting as running and is counted once as not
++    made (its hold is recorded by the hourly money step). With no `cutoff`,
++    every running mark goes (a restore). Returns how many were cleared."""
++    cleared = 0
++    with policy.system_scope("planner: stopped remakes are cleared"):
++        for pk in list(Plan.objects.filter(outputs__has_key=REMAKING).values_list("pk", flat=True)):
++            with transaction.atomic(using="planner"):
++                row = Plan.objects.select_for_update().filter(pk=pk).first()
++                mark = None if row is None else _marked(row)
++                if mark is None or (cutoff is not None and dt.datetime.fromisoformat(mark["at"]) >= cutoff):
++                    continue
++                Plan.objects.filter(pk=pk).update(outputs=_without(row.outputs, REMAKING))
++            limits.count(limits.NOT_MADE)
++            cleared += 1
++    return cleared
++
++
++def begin_remake(plan, step, mark):
++    """Under the plan-row lock, then the month-row lock: at most one remake of a
++    plan runs and at most 3 are admitted in a day; only an admitted one counts.
++    Returns (verdict, admission): `claude_money`'s verdict, or NOT_DUE, RUNNING
++    or DAY_SPENT with nothing written."""
++    with policy.system_scope("planner: a remake starts"):
++        with transaction.atomic(using="planner"):
++            row = Plan.objects.select_for_update().filter(pk=plan.pk).first()
++            if row is None or remake_due(row) != step:
++                return NOT_DUE, None
++            if remake_running(row):
++                return RUNNING, None
++            day = clock.today_eat().isoformat()
++            made = row.outputs.get(REMAKES) or {}
++            made = made.get("count", 0) if made.get("day") == day else 0
++            if made >= REMAKES_A_DAY:
++                return DAY_SPENT, None
++            verdict, admission = claude_money.admit_remake(row.set_aside_ref, 1 if step == "step1" else 2)
++            if verdict != claude_money.OK:
++                return verdict, None
++            try:
++                stopped = _marked(row) is not None
++                Plan.objects.filter(pk=row.pk).update(outputs={
++                    **row.outputs, REMAKING: {"id": mark, "at": clock.now().isoformat()},
++                    REMAKES: {"day": day, "count": made + 1}})
++            except Exception:
++                claude_money.undo_confirm(admission)
++                raise
++    if stopped:
++        limits.count(limits.NOT_MADE)
++    return verdict, admission
++
++
++def count_remake():
++    day = clock.today_eat()
++    RemakeCount.objects.get_or_create(day=day)
++    RemakeCount.objects.filter(day=day).update(count=F("count") + 1)
++
++
++def abandon_remake(plan, mark):
++    """The attempt ended with nothing stored: the plan stays as it was."""
++    with policy.system_scope("planner: a failed remake leaves the plan"):
++        with transaction.atomic(using="planner"):
++            row = Plan.objects.select_for_update().filter(pk=plan.pk).first()
++            if row is not None and (_marked(row) or {}).get("id") == mark:
++                Plan.objects.filter(pk=row.pk).update(outputs=_without(row.outputs, REMAKING))
++
++
++def _apply_remake(row, made, lang):
++    """Write a remade result on its locked row. A remade step 1 clears any
++    confirm choice; a withdrawal's record stays until Confirm is pressed on the
++    remade result. A remade step 2 is never counted again and its pictures
++    follow the house details."""
++    if made["step"] == 1:
++        counted = (row.outputs.get(STEP2_COUNTED) or HELD_STEP2 in row.outputs
++                   or row.outputs.get(REMAKE_DUE) == "step2")
++        outputs = {**made["outputs"], **_carried(row, RESUMED, REMAKES, WITHDRAWN), REMADE: True,
++                   **({STEP2_COUNTED: True} if counted else {})}
++        state = Plan.STATE_PRELIMINARY
++    else:
++        counted = row.outputs.get("counted", True) if row.state == Plan.STATE_STEP2 else True
++        outputs = {**made["outputs"], **_carried(row, REMAKES), "counted": counted, CORRECTED: True}
++        state = Plan.STATE_STEP2
++    Plan.objects.filter(pk=row.pk).update(
++        state=state, outputs=outputs, result=made["result"], tables_used=made["tables_used"],
++        updated_at=clock.now())
++    if state == Plan.STATE_STEP2:
++        row.state, row.outputs, row.tables_used = state, outputs, made["tables_used"]
++        pictures.on_remade(row, lang)
++
++
++def store_remake(plan, mark, admitted_at, made, lang):
++    """The checked remade result `made` (step, outputs, result, tables_used,
++    reply). Only while this attempt's mark is on the row, and never one that
++    used a version found wrong. A harm report that came while it ran: kept, not
++    shown, with no money mark and no date changed, for the resume to judge.
++    Returns "stored", "held" or None."""
++    with policy.system_scope("planner: a remade result is stored"):
++        with transaction.atomic(using="planner"):
++            row = Plan.objects.select_for_update().filter(pk=plan.pk).first()
++            if row is None or (_marked(row) or {}).get("id") != mark \
++                    or findings.noticed(made["tables_used"]):
++                return None
++            row.outputs = _without(row.outputs, REMAKING, REMADE_HELD)
++            if claude_money.paused_now(admitted_at):
++                Plan.objects.filter(pk=row.pk).update(
++                    outputs={**row.outputs, REMADE_HELD: {**made, "lang": lang}}, updated_at=clock.now())
++                return "held"
++            made = {key: value for key, value in made.items() if key != "reply"}
++            _apply_remake(row, made, lang)
++    return "stored"
++
++
++def _release_shown(set_aside_ref, pk):
++    try:
++        claude_money.release_refs([set_aside_ref], ClaudeEvent.BY_SHOWN, pictures=False)
++        pictures.release_if_complete(pk)
++    except Exception:  # noqa: BLE001 - step 2 stands; the hourly job releases the rest
++        log.exception("the set-asides of a remade step 2 could not be released")
++
++
++def _showable(held):
++    """A kept remade result the resume has judged, still using no version found
++    wrong."""
++    return bool(held.get(RESUMED)) and not findings.noticed(held["tables_used"])
++
++
++def take_remade(plan):
++    """A counted visit: a remade result a harm pause kept back, once the resume
++    has kept it, is shown as written; any other is dropped and the remake stays
++    due. Returns True when this visit stored it."""
++    if REMADE_HELD not in (plan.outputs or {}) or harm.paused():
++        return False
++    with policy.system_scope("planner: a remade result is shown after the resume"):
++        with transaction.atomic(using="planner"):
++            row = Plan.objects.select_for_update().filter(pk=plan.pk).first()
++            held = None if row is None else row.outputs.get(REMADE_HELD)
++            if held is None or remake_running(row):
++                return False
++            row.outputs = _without(row.outputs, REMADE_HELD)
++            if not _showable(held):
++                Plan.objects.filter(pk=row.pk).update(outputs=row.outputs)
++                return False
++            _apply_remake(row, held, held["lang"])
++            ref = row.set_aside_ref
++    if held["step"] == 2:
++        _release_shown(ref, plan.pk)
++    return True
++
++
++def as_remade(plan):
++    """The plan as a kept remade result shows it, in memory only: a help
++    opening writes nothing."""
++    held = (plan.outputs or {}).get(REMADE_HELD)
++    if held is None or harm.paused() or not _showable(held):
++        return plan
++    plan.state = Plan.STATE_PRELIMINARY if held["step"] == 1 else Plan.STATE_STEP2
++    plan.outputs = held["outputs"] if held["step"] == 1 else {**held["outputs"], CORRECTED: True}
++    plan.result, plan.tables_used = held["result"], held["tables_used"]
++    return plan
++
++
++def remakes_to_judge():
++    """The plans holding a remade result the resume has still to judge."""
++    with policy.system_scope("planner: the resume judges a held result"):
++        return list(Plan.objects.filter(outputs__remade_held__has_key="reply").values_list("pk", flat=True))
++
++
++def judge_remade(pk, stale):
++    """Step 2 of the resume for a kept remade result: where `stale(plan, held)`
++    it is deleted and the remake is due again."""
++    with policy.system_scope("planner: the resume judges a held result"):
++        with transaction.atomic(using="planner"):
++            row = Plan.objects.select_for_update().filter(pk=pk).first()
++            held = None if row is None else row.outputs.get(REMADE_HELD)
++            if held is not None and stale(row, held):
++                Plan.objects.filter(pk=pk).update(
++                    outputs=_without(row.outputs, REMADE_HELD), updated_at=clock.now())
++
++
++def record_remade_judged(pks, ended=False):
++    """The kept remade results the resume judged and kept: marked before the
++    pause ends (it counts only once no pause is in force); `ended` drops the
++    reply kept for the check."""
++    with policy.system_scope("planner: the resume judges a held result"):
++        for pk in pks:
++            with transaction.atomic(using="planner"):
++                row = Plan.objects.select_for_update().filter(pk=pk).first()
++                held = None if row is None else row.outputs.get(REMADE_HELD)
++                if held is None:
++                    continue
++                held = _without(held, "reply") if ended else {**held, RESUMED: True}
++                Plan.objects.filter(pk=pk).update(outputs={**row.outputs, REMADE_HELD: held})
++
++
+ def set_asides_with_a_plan(refs):
+     """Of these set-aside references, the ones a plan row names (the
+     hourly tidy-up, TASK-038). Raises when the planner database cannot be
+@@ -767,7 +1046,9 @@ def _write_confirm(row, moment, admission):
+         attempt=F("attempt") + 1, set_aside_ref=admission.set_aside,
+         kept_at=admission.kept_at,
+         # TASK-049: a failed late picture check marks the plan for good
+-        **({"no_pictures": True} if admission.marks_no_pictures else {}))
++        **({"no_pictures": True} if admission.marks_no_pictures else {}),
++        # TASK-066: pressed again on the remade step 1
++        **({"outputs": _without(row.outputs, WITHDRAWN)} if WITHDRAWN in row.outputs else {}))
+ 
+ 
+ def begin_confirm_money(plan, lang=pictures.DEFAULT_LANG):
+@@ -790,7 +1071,7 @@ def begin_confirm_money(plan, lang=pictures.DEFAULT_LANG):
+             if REMAKE_DUE in row.outputs:           # TASK-065: keeps nothing, asks nothing
+                 return None, claude_money.REMAKE_DUE, None
+             verdict, admission = claude_money.confirm_admit(
+-                row.set_aside_ref, row.no_pictures, row.tables_used)
++                row.set_aside_ref, row.no_pictures, row.tables_used, remade=bool(row.outputs.get(REMADE)))
+             if verdict != claude_money.OK:
+                 return None, verdict, None
+             try:
+@@ -805,7 +1086,7 @@ def begin_confirm_money(plan, lang=pictures.DEFAULT_LANG):
+             if not (row.no_pictures or admission.marks_no_pictures):
+                 try:
+                     with transaction.atomic(using="planner"):
+-                        pictures.on_admission(row, admission.picture_gate, lang)
++                        pictures.on_admission(row, admission.picture_gate, lang, bool(row.outputs.get(REMADE)))
+                 except Exception:  # noqa: BLE001 - the Confirm goes on
+                     log.exception("the plan's pictures could not be marked wanted")
+             attempt = Plan.objects.filter(pk=plan.pk).values_list("attempt", flat=True).first()
+@@ -837,14 +1118,17 @@ def finish_step2(plan, attempt, outputs, result):
+     deleted plan, a cleared attempt or a newer press changes nothing). The
+     step 2 count is raised once for the plan. Returns True when the row is
+     now step 2."""
+-    outputs = {**outputs, "counted": False}
+     with policy.system_scope("planner: a plan became step 2"):
+-        changed = Plan.objects.filter(
+-            pk=plan.pk, state=Plan.STATE_CONFIRMING, attempt=attempt,
+-        ).update(state=Plan.STATE_STEP2, outputs=outputs, result=result,
+-                 tables_used=outputs.get("tables_used", []), updated_at=clock.now())
+-    if changed != 1:
+-        return False
++        with transaction.atomic(using="planner"):
++            row = Plan.objects.select_for_update().filter(
++                pk=plan.pk, state=Plan.STATE_CONFIRMING, attempt=attempt).first()
++            if row is None:
++                return False
++            outputs = {**outputs, "counted": bool(row.outputs.get(STEP2_COUNTED)),
++                       **_carried(row, REMAKES), **_corrected(row)}
++            Plan.objects.filter(pk=row.pk).update(
++                state=Plan.STATE_STEP2, outputs=outputs, result=result,
++                tables_used=outputs.get("tables_used", []), updated_at=clock.now())
+     plan.state, plan.outputs = Plan.STATE_STEP2, outputs
+     count_step2(plan)
+     try:
+diff --git a/apps/planner/resume.py b/apps/planner/resume.py
+index 1684db1..53a4a9c 100644
+--- a/apps/planner/resume.py
++++ b/apps/planner/resume.py
+@@ -191,6 +191,18 @@ def _remove(versions):
+             held.get("reply"), plan.inputs, step1.claude_outputs(outputs["base"]),
+             check.step2_layout(outputs["kinds"]))
+ 
++    def stale_remake(plan, held):
++        outputs = held["outputs"]
++        step1_outputs = outputs if held["step"] == 1 else outputs["base"]
++        layout = check.SECTIONS if held["step"] == 1 else check.step2_layout(outputs["kinds"])
++        return changed(held["tables_used"]) or not _passes(
++            held.get("reply"), plan.inputs, step1.claude_outputs(step1_outputs), layout)
++
++    # TASK-066: a remade result kept back carries no money mark
++    remade = plans.remakes_to_judge()
++    for pk in remade:
++        plans.judge_remade(pk, stale_remake)
++
+     step1_done, step2_done = set(), set()
+     first, second = claude_money.results_to_judge()
+     for ref in first:
+@@ -199,7 +211,7 @@ def _remove(versions):
+     for ref in second:
+         if plans.judge_held_step2(ref, stale_step2):
+             step2_done.add(ref)
+-    return step1_done, step2_done
++    return step1_done, step2_done, set(remade)
+ 
+ 
+ def _end(seen, versions, judged):
+@@ -207,13 +219,14 @@ def _end(seen, versions, judged):
+     rows get their copy of the date first; then one platform transaction under
+     the month-row lock dates what is held, clears the marks and ends the pause.
+     Returns False with the pause still in force."""
+-    step1_done, step2_done = judged
++    step1_done, step2_done, remade = judged
+     if refusal():
+         return False
+     ended = clock.now()
+     until = ended + claude_money.RELEASE_AFTER
+     dated = claude_money.held_refs()
+     plans.record_resumed(dated, step2_done, until)
++    plans.record_remade_judged(remade)
+     with transaction.atomic(using="default"):
+         claude_money._lock_month(ended)
+         if not HarmPause.objects.select_for_update().filter(state=HarmPause.RESUMING).exists():
+@@ -221,13 +234,15 @@ def _end(seen, versions, judged):
+         if _seen() != seen or _loaded() != versions:
+             return False
+         first, second = claude_money.results_to_judge(unsettled=False)
+-        if set(first) - step1_done or set(second) - step2_done or claude_money.held_refs() - dated:
++        if set(first) - step1_done or set(second) - step2_done or claude_money.held_refs() - dated \
++                or set(plans.remakes_to_judge()) - remade:
+             return False
+         claude_money.date_held(until, step1_done | step2_done)
+         HarmPause.objects.all().delete()
+         ResumeRun.objects.filter(id=1).update(ended_at=ended)
+     try:
+         plans.clear_judged(step1_done, step2_done)
++        plans.record_remade_judged(remade, ended=True)
+     except Exception:  # noqa: BLE001 - the pause has ended; a copy left over is never read again
+         log.exception("the copies of the judged results could not be cleared")
+     return True
+diff --git a/apps/planner/routers.py b/apps/planner/routers.py
+index 891d651..6a5c79e 100644
+--- a/apps/planner/routers.py
++++ b/apps/planner/routers.py
+@@ -41,7 +41,9 @@ class PlannerRouter:
+         # TASK-064: komy's findings.
+         "harmfinding",
+         # TASK-065: the resume's progress and loaded versions.
+-        "resumerun"})
++        "resumerun",
++        # TASK-066: the remake attempts of a day.
++        "remakecount"})
+ 
+     def _db(self, model):
+         if model._meta.app_label != "planner":
+diff --git a/apps/planner/views.py b/apps/planner/views.py
+index 4e5b2a4..78501b1 100644
+--- a/apps/planner/views.py
++++ b/apps/planner/views.py
+@@ -49,7 +49,7 @@ from django.views.decorators.csrf import csrf_exempt
+ from apps.core import clock
+ from apps.planner import (
+     address_limit, check, claude_alerts, claude_money, client, fields, findings, harm, house_view, limits, picture_request, picture_status, pictures, plans,
+-    site_plan, step1, step2, step2_wording, tableerror, validate, wording,
++    remake, site_plan, step1, step2, step2_wording, tableerror, validate, wording,
+ )
+ from apps.planner import money_lines as lines
+ from apps.planner.fit_tables import TableSet
+@@ -520,17 +520,17 @@ def _removed(plan):
+ 
+ 
+ def _remake_page(request, lang, token):
+-    """A result the resume removed whose remake is due (TASK-065; no visit
+-    remakes it yet): the busy message and the private link; no part of any
+-    result."""
++    """A result the resume removed, shown when a visit brings no remade one
++    (TASK-065, TASK-066), and a visit while a remake runs: the busy message and
++    the private link; no part of any result."""
+     return _message_page(
+         request, lang, wording.text("page_title", lang),
+         wording.text("message_busy", lang), private=_private_link(request, lang, token))
+ 
+ 
+ def _remake_confirm(request, lang, token):
+-    """A Confirm posted where a remake is due: counted as a visit; nothing is
+-    kept, checked, asked or started."""
++    """A Confirm posted where a remake is due and none may start (a harm
++    pause): counted as a visit; nothing is kept, checked, asked or started."""
+     plan = plans.lookup(token)
+     if plan is None or not plans.record_visit(plan):
+         return _expired(request)
+@@ -763,10 +763,14 @@ def _keep_context(lang, plan, token):
+ def _notice_context(lang, plan):
+     """The "figure since corrected" notice (TASK-064, FR-014, design flow 13),
+     on every showing of a step 1 or step 2 that used a version a finding named.
+-    Page context only; a noticed step 1 shows no Confirm button."""
+-    if not findings.noticed(plan.tables_used):
+-        return {}
+-    return {"corrected_notice": wording.text("figure_corrected_notice", lang)}
++    Page context only; a noticed step 1 shows no Confirm button. A step 2 made
++    under corrected figures says so (TASK-066)."""
++    context = {}
++    if plan.state == plan.STATE_STEP2 and (plan.outputs or {}).get(plans.CORRECTED):
++        context["made_corrected_notice"] = wording.text("made_corrected_notice", lang)
++    if findings.noticed(plan.tables_used):
++        context["corrected_notice"] = wording.text("figure_corrected_notice", lang)
++    return context
+ 
+ 
+ def _noticed_page(request, lang, token):
+@@ -910,6 +914,52 @@ def link_page(request, lang, token):
+     return _respond(request, html)
+ 
+ 
++def _show_remade(request, lang, token):
++    """The page of a result just remade; None when the plan is gone."""
++    plan = plans.lookup(token)
++    if plan is None:
++        return _expired(request)
++    if plan.state == plan.STATE_STEP2:
++        plans.count_step2(plan)          # counted already: raises nothing
++        return _step2_page(request, lang, plan, token)
++    return _plan_page(request, lang, plan, token)
++
++
++def _remake_first(request, lang, plan, token, started):
++    """A counted visit starts what the plan's remake needs before anything else
++    (TASK-066, ADR-012 (3c)). Returns (the page, or None to go on as the plan
++    stands; whether a due remake brought nothing new)."""
++    if plans.take_remade(plan):
++        return _show_remade(request, lang, token), False
++    plan = plans.lookup(token)
++    if plan is None:
++        return _expired(request), False
++    plans.clear_remakes_of(plan)
++    step = plans.remake_due(plan)
++    if step is None:
++        return None, False
++    outcome = remake.run(plan, step, lang, started, _settle_step2,
++                         lambda made: _wait_for_remade_pictures(made, started))
++    if outcome == remake.DONE:
++        return _show_remade(request, lang, token), False
++    if outcome == remake.PAUSE:
++        return _message_page(
++            request, lang, wording.text("page_title", lang),
++            wording.text("message_pause", lang), private=_private_link(request, lang, token)), False
++    if outcome == remake.BUSY:
++        return _remake_page(request, lang, token), False
++    return None, True
++
++
++def _wait_for_remade_pictures(plan, started):
++    try:
++        pictures.release_if_complete(plan.pk)
++    except Exception:  # noqa: BLE001 - step 2 stands; the hourly job releases the rest
++        logging.getLogger(__name__).exception("the picture rest could not be released")
++    if _awaits_pictures(plan.pk):
++        _wait_for_pictures(plan.pk, started)
++
++
+ def _kept_step2_waits(plan):
+     """A Confirm kept during a harm pause, not withdrawn, on a step 1 that needs
+     no remake and carries no notice: after the resume this counted visit makes
+@@ -917,6 +967,8 @@ def _kept_step2_waits(plan):
+     outputs = plan.outputs or {}
+     if plans.REMAKE_DUE in outputs or plans.WITHDRAWN in outputs or harm.paused():
+         return False
++    if plans.REMADE in outputs and "confirm" not in outputs:
++        return False        # TASK-066: only a press on the remade result confirms
+     return (claude_money.any_marks()
+             and claude_money.kept_confirm_waits(plans.set_aside_of(plan))
+             and not findings.noticed(plan.tables_used))
+@@ -926,8 +978,9 @@ def _shown(request, lang, helping):
+     """The plan behind a POSTed token, for "Open my plan" (moves the last
+     visit) or "Open for help" (writes nothing at all): step 1 until the
+     farmer has confirmed, step 2 after. After a resume (TASK-065) a kept held
+-    step 2 shows as written, a removed step 1 shows the busy message, and a
+-    counted visit makes the step 2 of a Confirm kept during the pause."""
++    step 2 shows as written, and a counted visit makes the step 2 of a Confirm
++    kept during the pause. Before that, a counted visit remakes what is due
++    (TASK-066); a removed step 1 it could not remake shows the busy message."""
+     started = time.monotonic()
+     if not public_on():
+         return _not_available(request)
+@@ -956,6 +1009,16 @@ def _shown(request, lang, helping):
+         plan = plans.lookup(token)      # read again: the page shows the moved visit
+         if plan is None:
+             return _expired(request)
++    unmade = False
++    if helping:
++        plan = plans.as_remade(plan)
++    else:
++        answer, unmade = _remake_first(request, lang, plan, token, started)
++        if answer is not None:
++            return answer
++        plan = plans.lookup(token)
++        if plan is None:
++            return _expired(request)
+     if _removed(plan):
+         return _remake_page(request, lang, token)
+     if plans.resumed_step2(plan):
+@@ -967,7 +1030,8 @@ def _shown(request, lang, helping):
+     if plan.state == plan.STATE_STEP2:
+         if not helping:
+             plans.count_step2(opened)  # a count a crash left unraised is raised once
+-            pictures.want_at_visit(plan, lang)
++            if not unmade:             # no picture is asked again from a wrong figure
++                pictures.want_at_visit(plan, lang)
+         return _step2_page(request, lang, plan, token, help_note=helping)
+     return _plan_page(request, lang, plan, token, help_note=helping)
+ 
+@@ -1496,8 +1560,21 @@ def confirm_plan(request, lang):
+     if plan.state != plan.STATE_WRITING and _held(plan):
+         # a held plan has no Confirm button: a posted one records nothing
+         return _held_page(request, lang, token)
++    unmade = False
++    if plans.remake_wanted(plan):
++        # TASK-066: the press starts the remake; it is not a confirmation
++        if not plans.record_visit(plan):
++            return _expired(request)
++        answer, unmade = _remake_first(request, lang, plan, token, started)
++        if answer is not None:
++            return answer
++        plan = plans.lookup(token)
++        if plan is None:
++            return _expired(request)
+     if plan.state == plan.STATE_PRELIMINARY and plans.REMAKE_DUE in plan.outputs:
+         return _remake_confirm(request, lang, token)
++    if unmade and plan.state == plan.STATE_PRELIMINARY and not plans.resumed_step2(plan):
++        return _noticed_page(request, lang, token)     # the press that found a remake due confirms nothing
+     if plans.resumed_step2(plan):
+         plan = plans.show_held_step2(plan)
+         if plan is None:
+@@ -1510,7 +1587,8 @@ def confirm_plan(request, lang):
+         if plan is None:
+             return _expired(request)
+         plans.count_step2(counted)
+-        pictures.want_at_visit(plan, lang)
++        if not unmade:
++            pictures.want_at_visit(plan, lang)
+         return _step2_page(request, lang, plan, token)
+     if plan.state != plan.STATE_PRELIMINARY:
+         # writing, or a Confirm attempt running: busy, and a press clears
+diff --git a/apps/planner/wording.json b/apps/planner/wording.json
+index b2a6751..34ee1b5 100644
+--- a/apps/planner/wording.json
++++ b/apps/planner/wording.json
+@@ -232,6 +232,10 @@
+       "en": "This plan used a figure that has since been corrected.",
+       "sw": "Mpango huu ulitumia takwimu ambayo baadaye imesahihishwa."
+     },
++    "made_corrected_notice": {
++      "en": "This plan was made under corrected figures.",
++      "sw": "Mpango huu umetengenezwa kwa takwimu zilizosahihishwa."
++    },
+     "message_late": {
+       "en": "Your full plan cannot be made just now. Please press Confirm again in a few days; if it still cannot be made, press it again early next month.",
+       "sw": "Mpango wako kamili hauwezi kutengenezwa kwa sasa. Tafadhali bonyeza Thibitisha tena baada ya siku chache; kama bado hauwezi kutengenezwa, ubonyeze tena mapema mwezi ujao."
+diff --git a/templates/planner/step2.html b/templates/planner/step2.html
+index 3754ea6..d0f4ff6 100644
+--- a/templates/planner/step2.html
++++ b/templates/planner/step2.html
+@@ -86,6 +86,7 @@ h2{border-bottom:none}
+ <h1>{{ heading }}</h1>
+ {% if help_note %}<p class="note">{{ help_note }}</p>{% endif %}
+ {% if corrected_notice %}<p class="flag">{{ corrected_notice }}</p>
++{% endif %}{% if made_corrected_notice %}<p class="flag">{{ made_corrected_notice }}</p>
+ {% endif %}<p class="note">{{ warning }}</p>
+ <h2>{{ space_heading }}</h2>
+ {% for line in space %}<p>{{ line }}</p>
+diff --git a/tests/test_planner_task064.py b/tests/test_planner_task064.py
+index a372fbd..9b925aa 100644
+--- a/tests/test_planner_task064.py
++++ b/tests/test_planner_task064.py
+@@ -251,8 +251,12 @@ def test_ac2_a_confirm_posted_on_a_noticed_step_1_keeps_nothing(signed, paused):
+     at(3, 10)
+     before, asked = money(), requests()
+     html = confirm(token)
+-    assert noticed(html) and not has_confirm(html)
+-    assert (money(), requests()) == (before, asked) and not ResultMark.objects.exists()
++    if paused:
++        assert noticed(html) and not has_confirm(html)
++        assert (money(), requests()) == (before, asked) and not ResultMark.objects.exists()
++    else:                       # TASK-066: the press remakes step 1 and confirms nothing
++        assert not noticed(html) and has_confirm(html)
++        assert requests()[0] == asked[0] + 1 and not ResultMark.objects.exists()
+     plan = row(token)
+     assert plan.state == plan.STATE_PRELIMINARY and plan.kept_at is None
+     assert "confirm" not in plan.outputs and plan.last_visit == clock.now()
+@@ -425,7 +429,9 @@ def test_ac4_a_pair_withdrawn_in_pause_1_keeps_its_date_at_a_second_finding(sign
+     p, _ = p_and_q()
+     record(signed, L1)
+     until = pause_then_resume_stand_in(p)
+-    assert noticed(open_plan(p))
++    html = open_plan(p)                                 # TASK-066: the visit remakes step 1
++    assert not noticed(html) and has_confirm(html)
++    use_l1(p)                                           # the second finding names a version it used
+     at(5, 10)
+     harm.record(harm.HARM)
+     before = snapshot(p)
+diff --git a/tests/test_planner_task065.py b/tests/test_planner_task065.py
+index bba8aa8..869a052 100644
+--- a/tests/test_planner_task065.py
++++ b/tests/test_planner_task065.py
+@@ -370,14 +370,19 @@ def test_ac2_changed_results_are_removed_before_the_pause_ends_and_the_others_sh
+ 
+     # a removed step 1: no part of it by any route
+     before = money()
+-    for html in (help_plan(gone1, lang), open_plan(gone1, lang), confirm(gone1, lang),
+-                 submit(token=gone1, lang=lang)[1]):
++    for html in (help_plan(gone1, lang), submit(token=gone1, lang=lang)[1]):
+         assert remake_page(html, gone1, lang)
+     assert (money(), requests()) == (before, asked)
++    html = (open_plan if lang == "en" else confirm)(gone1, lang)    # TASK-066: a counted visit remakes it
++    assert wording.text("plan_title", lang) in _plain(html) and requests()[0] == asked[0] + 1
++    assert row(gone1).state == Plan.STATE_PRELIMINARY and "remake_due" not in row(gone1).outputs
+     # a removed step 2: the plan is step 1 again; a Confirm keeps and asks nothing
+-    html = open_plan(gone2, lang)
+-    assert wording.text("plan_title", lang) in _plain(html) and row(gone2).state == Plan.STATE_PRELIMINARY
+-    assert remake_page(confirm(gone2, lang), gone2, lang) and (money(), requests()) == (before, asked)
++    html = help_plan(gone2, lang)
++    assert wording.text("plan_title", lang) in _plain(html) and requests()[0] == asked[0] + 1
++    html = (confirm if lang == "en" else open_plan)(gone2, lang)    # TASK-066: remade as step 2
++    assert wording.text("step2.title", lang) in _plain(html) and row(gone2).state == Plan.STATE_STEP2
++    assert requests()[0] == asked[0] + 2 and Step2Count.objects.get().count == step2_count
++    asked = requests()
+ 
+     # a kept step 1 is shown as written
+     html = open_plan(kept1, lang)
+@@ -433,11 +438,12 @@ def test_ac2_a_changed_word_list_is_checked_again_with_no_request(monkeypatch, s
+     asked = requests()
+     assert resume.press() == resume.ENDED and requests() == asked and checked == [lang]
+     html = open_plan(token, lang)
+-    assert requests()[0] == asked[0]
++    assert requests()[0] == asked[0] + fails            # TASK-066: a removed result is remade at the visit
+     if not fails:
+         assert wording.text("plan_title" if step == 1 else "step2.title", lang) in _plain(html)
+-    elif step == 1:
+-        assert_removed_step1(token, lang)
++    elif step == 1:                                     # the remade reply is withheld too: still due
++        assert row(token).result == "" and row(token).outputs["remake_due"] == "step1"
++        assert set(row(token).outputs) <= {"remake_due", "held", "resumed", "remakes"}
+         assert remake_page(html, token, lang) and releases(token)[0] == clock.now() + dt.timedelta(days=7)
+     else:
+         assert row(token).state == Plan.STATE_PRELIMINARY and row(token).outputs["remake_due"] == "step2"
+@@ -577,8 +583,10 @@ def test_ac2_an_unsettled_step_1_is_judged_like_a_held_one_and_gets_no_date(monk
+     assert held_page(open_plan(token), token) and resume.press() == resume.ENDED
+     assert not ResultMark.objects.exists()
+     assert ClaudeEntry.objects.get(ref=row(token).set_aside_ref).release_at == release
++    asked = requests()[0]
+     html = open_plan(token)
+-    assert remake_page(html, token) if changed else shown_plan(html)
++    assert shown_plan(html) and requests()[0] == asked + changed     # TASK-066: a removed one is remade
++    assert "remake_due" not in row(token).outputs
+ 
+ 
+ # ------------------------------------------------------------------ AC3
+@@ -607,7 +615,10 @@ def assert_still_paused(*tokens):
+ def assert_done(gone, kept):
+     assert state() is None and releases(gone) == releases(kept) == [clock.now() + dt.timedelta(days=7)] * 2
+     assert_removed_step1(gone)
+-    assert remake_page(open_plan(gone), gone) and shown_plan(open_plan(kept))
++    asked = requests()[0]
++    assert shown_plan(open_plan(gone)) and shown_plan(open_plan(kept))   # TASK-066: the removed one is remade
++    assert requests()[0] == asked + 1 and "remake_due" not in row(gone).outputs
++    assert all(v["table"] != TABLE for v in row(gone).tables_used)
+     before = snapshot(gone, kept)
+     jobs.sweep()
+     assert resume.finish() is None and snapshot(gone, kept) == before
+@@ -820,8 +831,10 @@ def test_the_restore_reconcile_does_not_hold_a_step_2_again(monkeypatch, version
+     call_command("reconcile_claude_pot")
+     call_command("reconcile_picture_pot")
+     assert not marks(token) & {ResultMark.HELD, ResultMark.HELD_STEP2}
++    asked = requests()[0]
+     html = open_plan(token)
+-    assert wording.text("plan_title" if then == "removed" else "step2.title", "en") in _plain(html)
++    assert wording.text("step2.title", "en") in _plain(html)     # TASK-066: a removed one is remade
++    assert requests()[0] == asked + (then == "removed")
+ 
+ 
+ # ------------------------------------------------------------------ AC5
+@@ -911,11 +924,12 @@ def test_ac5_new_plans_start_and_a_withdrawn_confirm_makes_no_step_2(monkeypatch
+     assert says(submit()[1], "message_pause")
+     assert resume.press() == resume.ENDED
+     asked = requests()
+-    html = open_plan(withdrawn)
+-    assert says(html, "figure_corrected_notice") and "/confirm/" not in html
+-    confirm(withdrawn)
+-    assert requests() == asked and row(withdrawn).state == Plan.STATE_PRELIMINARY
++    html = open_plan(withdrawn)                         # TASK-066: the visit remakes step 1
++    assert not says(html, "figure_corrected_notice") and "/confirm/" in html
++    open_plan(withdrawn)                                # and no later visit makes a step 2 by itself
++    assert requests()[0] == asked[0] + 1 and row(withdrawn).state == Plan.STATE_PRELIMINARY
+     assert states(withdrawn) == []
++    asked = requests()
+     assert shown_plan(submit()[1]) and requests()[0] == asked[0] + 1
+ 
+ 
+diff --git a/apps/planner/migrations/0026_remakes.py b/apps/planner/migrations/0026_remakes.py
+new file mode 100644
+index 0000000..048cf37
+--- /dev/null
++++ b/apps/planner/migrations/0026_remakes.py
+@@ -0,0 +1,35 @@
++"""TASK-066: the remakes. Additive only: two picture columns (planner
++database: the house details sent and the remake rule mark), the remake part of
++a picture hold and the day's remake count (platform database). Nothing is
++dropped, renamed or narrowed."""
++from django.db import migrations, models
++
++
++class Migration(migrations.Migration):
++
++    dependencies = [("planner", "0025_resume_run")]
++
++    operations = [
++        migrations.AddField(
++            model_name="picture",
++            name="details",
++            field=models.CharField(blank=True, default="", max_length=64),
++        ),
++        migrations.AddField(
++            model_name="picture",
++            name="remake",
++            field=models.BooleanField(default=False),
++        ),
++        migrations.AddField(
++            model_name="picturehold",
++            name="rest_kes",
++            field=models.DecimalField(decimal_places=6, max_digits=18, null=True),
++        ),
++        migrations.CreateModel(
++            name="RemakeCount",
++            fields=[
++                ("day", models.DateField(primary_key=True, serialize=False)),
++                ("count", models.PositiveIntegerField(default=0)),
++            ],
++        ),
++    ]
+diff --git a/apps/planner/remake.py b/apps/planner/remake.py
+new file mode 100644
+index 0000000..7307303
+--- /dev/null
++++ b/apps/planner/remake.py
+@@ -0,0 +1,108 @@
++"""The remake of a plan after a harm pause (TASK-066, FR-014, FR-023, ADR-012
++(3c), (5), (6), design flow 14).
++
++Due for a result the resume removed and for a shown result that carries the
++"figure since corrected" notice. It runs only inside a farmer's counted visit
++("Open my plan" or "Confirm"), before anything else that visit does: through the
++same computation, AI client, check and four-call limit as a first result, and
++through its own locked money step. It touches neither daily limit and no
++plan-time measure. The plan-row side is in `plans`; nothing here logs a plan.
++"""
++import uuid
++from decimal import Decimal
++
++from apps.planner import (
++    check, claude_alerts, claude_money, client, findings, limits, plans, step1, step2, tableerror, validate,
++)
++from apps.planner.fit_tables import TableSet
++
++# What a remake attempt ends as, for the page the visit shows.
++DONE = "done"            # stored: show the remade result
++PAUSE = "pause"          # no room, or a harm report came while it ran
++BUSY = "busy"            # another attempt runs
++NOTHING = "nothing"      # no new result: the visit shows the plan as it stands
++
++
++def _compute(inputs, step):
++    """The rule outputs under the tables loaded now; raises for stored answers
++    that no longer read or a gap in a table."""
++    if step == 2:
++        return step2.build(inputs)
++    tables = TableSet()
++    low, high = step1.bird_range(tables)
++    answers, failing = validate.read(inputs, low, high)
++    if failing:
++        raise step2.Unreadable(",".join(failing))
++    return step1.build(answers)
++
++
++def run(plan, step, lang, started, settle, wait):
++    """One attempt for the due `step` ("step1" or "step2"). `settle(admission,
++    cost, shown)` ends the money; `wait(plan)` waits for a remade step 2's
++    pictures while the attempt keeps its call slot."""
++    if plans.remake_running(plan):
++        return BUSY
++    number = 1 if step == "step1" else 2
++    try:
++        outputs = _compute(plan.inputs, number)
++    except Exception:  # noqa: BLE001 - a gap in the shipped tables is not the farmer's input
++        tableerror.record(tableerror.GAP)
++        return NOTHING
++    if findings.noticed(outputs["tables_used"]):
++        return NOTHING          # the corrected version is not loaded: nothing to ask for
++    slot = limits.try_acquire()
++    if slot is None:
++        limits.count(limits.TURNED_AWAY)
++        return NOTHING
++    mark = uuid.uuid4().hex
++    admission = stored = None
++    asked = False
++    cost = None
++    try:
++        try:
++            verdict, admission = plans.begin_remake(plan, step, mark)
++            if verdict != claude_money.OK:
++                return {claude_money.PAUSED: PAUSE, plans.RUNNING: BUSY}.get(verdict, NOTHING)
++            limits.count(limits.REQUESTED)
++            plans.count_remake()
++            if number == 1:
++                if outputs.get("case_order_failed"):
++                    tableerror.record(tableerror.ORDER)
++                slots, layout, extra = step1.claude_outputs(outputs), check.SECTIONS, {}
++            else:
++                slots = step1.claude_outputs(outputs["base"])
++                layout = check.step2_layout(outputs["kinds"])
++                extra = {"layout": "step2", "kinds": outputs["kinds"]}
++            try:
++                asked = True
++                reply = client.ask(plan.inputs, lang, slots, started, **extra)
++            except client.Failure as failure:
++                limits.count(limits.NOT_MADE)
++                claude_alerts.refusal(failure.form)
++                return NOTHING
++            cost = getattr(reply, "usd", None)
++            try:
++                filled = check.check_reply(reply, plan.inputs, slots, lang, layout)
++            except (check.Unparsed, check.Withheld):
++                limits.count(limits.WITHHELD)
++                return NOTHING
++            stored = plans.store_remake(plan, mark, admission.at, {
++                "step": number, "outputs": outputs, "result": check.result_text(filled, layout),
++                "tables_used": outputs.get("tables_used", []),
++                "reply": plans.kept_reply(reply, lang)}, lang)
++        finally:
++            if admission is not None:
++                try:
++                    if stored is None:
++                        plans.abandon_remake(plan, mark)
++                finally:
++                    settle(admission, cost if asked else Decimal(0), number == 2 and stored == "stored")
++        if stored == "held":
++            return PAUSE
++        if stored is None:
++            return NOTHING
++        if number == 2:
++            wait(plan)
++        return DONE
++    finally:
++        limits.release(slot)
+diff --git a/docs/evidence/TASK-066-evidence.md b/docs/evidence/TASK-066-evidence.md
+new file mode 100644
+index 0000000..2a85b03
+--- /dev/null
++++ b/docs/evidence/TASK-066-evidence.md
+@@ -0,0 +1,153 @@
++# TASK-066 evidence: remakes after the resume
++
++I-002 SLICE-014. Made-up data only; both AI stand-ins on; no AI key and no
++request to an AI company. Tests: `tests/test_planner_task066.py`. The made-up
++table versions L1 and L2 are files the tests write into a temporary directory;
++no shipped table changes.
++
++## Main's run at the base
++
++Push run 53097955099 on `main` at `48b9869`, attempt 1 (job 164424123093):
++completed, success, 6893 passed, 7 skipped, 0 failed. It was still in progress when
++code changes began here (a departure from the start rule, recorded in the task
++record); it was read as green before the task was handed over.
++
++## The full suite at the task head
++
++The building team's local run (PostgreSQL 16, `--create-db`): 6935 passed,
++6 skipped, 0 failed, 0 errors (3110 s; counts from the JUnit file). 6941 tests
++collected: main's 6900 and 41 new. Main skipped 7 and the local run 6, as in
++TASK-065. No test was re-run under the flake rules.
++
++## K1: lines for komy
++
++**Not yet read by komy.**
++
++### New farmer line
++
++Shown on a step 2 that was remade, and on a step 2 made from a remade step 1.
++
++- English: "This plan was made under corrected figures."
++- Swahili: "Mpango huu umetengenezwa kwa takwimu zilizosahihishwa."
++
++It also shows on a plan that was remade only because the word list changed (no
++figure was wrong there).
++
++### Existing farmer lines now shown in new cases (words unchanged)
++
++The pause message, with the private link, when a remake does not fit the money
++limit, or when a harm report arrives while a remake runs:
++
++- English: "New plans are paused for now, so the planner cannot make yours just yet. Please try again later."
++- Swahili: "Mipango mipya imesimamishwa kwa sasa, kwa hiyo mpangaji hawezi kutengeneza wako sasa hivi. Tafadhali jaribu tena baadaye."
++
++The busy message, with the private link, on a second press while a remake of
++the plan runs (also for a plan that shows step 2):
++
++- English: "The planner is busy, please try again later"
++- Swahili: "Mpangaji ana shughuli, tafadhali jaribu tena baadaye"
++
++The "figure since corrected" notice is unchanged. It stays on a shown plan
++whose remake brought nothing (failed, fourth of the day, no free call slot, no
++exchange rate).
++
++### New lines on komy's page
++
++- "Plan remakes in 2027-09: 1 requested." (one line for each month)
++- "Plan remakes on 2027-09-01: 1 requested." (one line for each day of this month)
++
++### Lines on komy's page that now cover more
++
++- "Asked for" includes remakes; "Withheld" and "Not made" include failed and
++  stopped remakes; "Turned away (four already running)" includes a remake that
++  found no free slot; "Table errors" includes a gap met by a remake.
++- The picture counts include the new pictures of remade plans.
++- "once step 2 was shown" set-aside releases include a remade step 2.
++
++## For komy: money
++
++- A remake is paid inside your Claude monthly limit. It is not held back by the
++  limit of 60 new plans a day or 5 from one address. One plan can be remade at
++  most 3 times a day, and each attempt can cost money.
++- A Confirm on a remade plan whose own set-aside money still covers all of
++  step 2 goes ahead with no check against the monthly limit. If the exchange
++  rate or other spending has since filled the month, the spending can pass the
++  limit by up to one step 2 for each such plan. If part of that money was
++  already used (a failed attempt that was billed), the limit is checked.
++- A remade step 2 that had already been shown is paid from free room. Its new
++  pictures, made only when the house details changed, are paid from what is
++  left of the plan's picture money and then from free picture room.
++
++## The kept-then-noticed fixture (VER-024)
++
++Claude KES recorded / set aside / free room, then pictures recorded / set aside
++/ free room. Every figure is asserted by
++`test_ac4_the_kept_then_noticed_fixture` (both runs).
++
++| Step | Claude | Claude aside | Claude room | Pictures | Picture aside | Picture room |
++| --- | --- | --- | --- | --- | --- | --- |
++| 2 Oct 10:00, W starts | 63 | 6 | 31 | 150 | 30 | 120 |
++| 2 Oct 10:30, V starts | 66 | 12 | 22 | 150 | 60 | 90 |
++| 9 Oct 11:00, W not released | 66 | 12 | 22 | 150 | 60 | 90 |
++| 12 Oct 09:00, resumed, V made | 71 | 6 | 23 | 174 | 30 | 96 |
++| 14 Oct, W's step 1 remade | 74 | 6 | 20 | 174 | 30 | 96 |
++| (a) 16 Oct, W confirms | 79 | 0 | 21 | 198 | 0 | 102 |
++| (b) 19 Oct 10:00, W released | 74 | 0 | 26 | 174 | 0 | 126 |
++| (b) 20 Oct, W's late press | 79 | 0 | 21 | 198 | 0 | 102 |
++
++## Bound and order runs
++
++| Case | Result |
++| --- | --- |
++| First "Open my plan", and separately first Confirm, on a held or noticed step 1 or step 2 | remade first; one request |
++| Help opening, link preview, repeated submit | none starts |
++| A press while one runs | busy message; one request in all |
++| Four presses in one day with the AI failing | 3 requests; the fourth starts none; the next day one starts |
++| A later harm pause | none starts |
++| Day count at 60, address at 5 | the remake runs; neither count moves |
++| Four calls already running | none starts; counted as turned away |
++| A harm report between the checks and the locked step | no request, no hold |
++| A remake process killed | not running after 5 minutes; hold recorded; counted once as not made |
++| Two web processes and the picture worker, one picture place left | picture budget not passed |
++
++## Remade step 2 pictures
++
++| Case | Old pictures | New requests |
++| --- | --- | --- |
++| House details unchanged (English and Swahili) | kept | none |
++| House details changed | deleted | 3 |
++| No record of what was sent (pictures made before this task) | deleted | 3 |
++| "No pictures" plan | none | none |
++| Confirm on a remade step 1 with pictures of another house | deleted | 3 |
++
++"House details" are compared as the words of the picture request (bird types
++and numbers, number of houses, part names, county, language).
++
++## Existing test lines changed (komy's K3 allowance)
++
++Each is also covered by the new tests named above.
++
++| Test (`tests/`) | Property it served | Now |
++| --- | --- | --- |
++| `test_planner_task065.py`, `test_ac2_changed_results_are_removed...` (removed step 1) | nothing of the old result by any route | help and repeated submit ask nothing; the counted visit remakes, one request |
++| same test (removed step 2) | old step 2 never shown; nothing asked | help shows step 1; the counted visit shows a remade step 2, not counted again |
++| same file, `test_ac2_a_changed_word_list_is_checked_again...` (now-withheld) | a withheld reply is never shown | the visit asks once; a withheld remake leaves step 1 or step 2 still due |
++| same file, `test_ac2_an_unsettled_step_1...` [changed] | the removed result is not shown | the visit remakes it, one request |
++| same file, `assert_done` (four AC3 tests) | removed result not shown after any retry | remade once at the opening, without the found-wrong version |
++| same file, `test_the_restore_reconcile_does_not_hold_a_step_2_again` [removed] | no result held again after a restore | the opening remakes step 2, one request |
++| same file, `test_ac5_new_plans_start_and_a_withdrawn_confirm_makes_no_step_2` | a withdrawn Confirm makes no step 2 | the visit remakes step 1; no later visit makes a step 2 |
++| `test_planner_task064.py`, `test_ac2_a_confirm_posted_on_a_noticed_step_1_keeps_nothing` [outside-pause] | the press is not a confirmation | the press remakes; still nothing kept |
++| same file, `test_ac4_a_pair_withdrawn_in_pause_1_keeps_its_date...` | the date does not move at a second finding | the opening remakes; the remade plan is then given L1 so the second finding names it |
++
++## Named limits
++
++- A held reply copy left on a never-held row by a process killed between settle
++  and the reply drop stays (TASK-065 review pass 2, finding 1).
++- The picture pot's dated release writes no event (same review, finding 4).
++- A request admitted before a harm report and still running when the resume
++  ends is not held (PR 78).
++- A remake kept back by a harm pause is shown at the next counted visit after
++  the resume; until then the plan shows as it did before. If a later finding
++  names its version first, it is dropped and made again.
++- Pictures are compared by what the request said; a release that changed the
++  request's fixed words would count as a changed house.
+diff --git a/tests/test_planner_task066.py b/tests/test_planner_task066.py
+new file mode 100644
+index 0000000..24ab103
+--- /dev/null
++++ b/tests/test_planner_task066.py
+@@ -0,0 +1,762 @@
++"""TASK-066 (I-002 SLICE-014, FR-008, FR-010, FR-012, FR-014, FR-023, FR-025,
++ADR-007, ADR-012, ADR-013, ADR-019, VER-024, VER-207, VER-220): after the
++resume a removed or noticed result is remade at the farmer's next visit.
++
++AC1 when a remake starts, its bounds and counts; AC2 the money; AC3 a remade
++step 2's pictures and notice; AC4 VER-024's kept-then-noticed fixture; AC5 the
++withdrawn and variant plans; AC6 a report between the checks, and two web
++processes for the last picture room. Made-up data only (CON-004): made-up table
++versions, both stand-ins; no network, no key.
++"""
++import datetime as dt
++import threading
++from contextlib import contextmanager
++from decimal import Decimal
++
++import pytest
++from django.db import connections
++from django.test import Client
++
++from apps.core import clock, policy
++from apps.planner import (
++    check, claude_money, client, findings, harm, jobs, limits, picture_money, picture_standin, plans, resume,
++    standin, wording,
++)
++from apps.planner.models import (
++    ClaudeEntry, ClaudeMonth, DailyLimitCount, HarmFinding, HarmPause, OutcomeCount, Picture, PictureEntry,
++    PictureHold, PictureMonth, Plan, RemakeCount, ResultMark, ResumeRun, Step2Count,
++)
++from tests.planner_plan_fixtures import case_by_name
++from tests.test_planner_task036 import _plain, open_kes, state as set_recorded, submit
++from tests.test_planner_task037 import confirm, is_step2, open_plan, row
++from tests.test_planner_task051_money import states, tick
++from tests.test_planner_task056 import OneWorker
++from tests.test_planner_task063 import (
++    at, figures, marks, money, pair, planner_world, report_during_request, requests, says,
++)
++from tests.test_planner_task065 import (
++    TABLE, Pictures, help_plan, held_step1, held_step2, made_up_word_list, plan_of, signed, use, versions,
++)
++
++__all__ = ["planner_world", "signed", "versions"]
++
++pytestmark = pytest.mark.django_db(databases=["default", "audit", "planner"])
++
++BROILERS = case_by_name("broilers_only")
++NOTICE = "made_corrected_notice"
++
++
++@pytest.fixture(autouse=True)
++def clean(settings):
++    settings.PLANNER_CLAUDE_CAP_KES = "1000"
++    settings.PLANNER_PICTURE_BUDGET_KES = "3000"
++    for model in (HarmFinding, ResumeRun, RemakeCount, DailyLimitCount):
++        model.objects.all().delete()
++    yield
++    for model in (HarmFinding, ResumeRun, RemakeCount, DailyLimitCount):
++        model.objects.all().delete()
++
++
++# ------------------------------------------------------------------ helpers
++
++def find_and_resume(versions, *tokens, held=()):
++    """A harm pause, the finding that L1 (used by `tokens`) is wrong, L2
++    approved, and the resume."""
++    l1 = versions.add("made-up-L1")
++    for token in tokens:
++        use(token, l1)
++    harm.record(harm.HARM)
++    findings.record([l1])
++    versions.add("made-up-L2")
++    assert resume.press() == resume.ENDED
++
++
++def set_outputs(token, **changes):
++    with policy.system_scope("planner test: the plan row's outputs"):
++        Plan.objects.filter(pk=row(token).pk).update(outputs={**row(token).outputs, **changes})
++
++
++def change_inputs(token, **changes):
++    """Made-up: the stored answers now give another house."""
++    with policy.system_scope("planner test: other answers"):
++        Plan.objects.filter(pk=row(token).pk).update(inputs={**row(token).inputs, **changes})
++
++
++def pictures_of(token):
++    with policy.system_scope("planner test: a plan's picture rows"):
++        return list(Picture.objects.filter(plan_id=row(token).pk).order_by("number").values(
++            "pk", "state", "details", "remake"))
++
++
++def current(token):
++    """No recorded version is one found wrong."""
++    return not findings.noticed(row(token).tables_used) and all(v["table"] != TABLE for v in row(token).tables_used)
++
++
++def remade(html, token, lang="en", step=1):
++    title = "plan_title" if step == 1 else "step2.title"
++    return (wording.text(title, lang) in _plain(html) and not says(html, "figure_corrected_notice", lang)
++            and current(token) and row(token).state == (Plan.STATE_PRELIMINARY if step == 1 else Plan.STATE_STEP2))
++
++
++def asked():
++    return requests()[0]
++
++
++def outcomes(field):
++    return sum(getattr(o, field) for o in OutcomeCount.objects.all())
++
++
++def remakes():
++    return sum(r.count for r in RemakeCount.objects.all())
++
++
++def within_caps(cap=100, budget=300):
++    recorded = sum((m.recorded_kes for m in ClaudeMonth.objects.all()), Decimal(0))
++    assert recorded + open_kes() <= cap
++    pictures = sum((m.recorded_kes for m in PictureMonth.objects.all()), Decimal(0))
++    opened = sum((e.kes for e in PictureEntry.objects.filter(state="open")), Decimal(0))
++    held = sum((h.kes for h in PictureHold.objects.filter(state="open")), Decimal(0))
++    assert pictures + opened + held <= budget
++
++
++def made_step2(monkeypatch, token, lang="en"):
++    confirm(token, lang)
++    assert is_step2(token)
++    Pictures(monkeypatch).make()
++    assert [s for s, _ in states(token)] == [Picture.MADE] * 3
++
++
++# ------------------------------------------------------------------ AC1
++
++@pytest.mark.parametrize("press", [open_plan, confirm], ids=["open", "confirm"])
++@pytest.mark.parametrize("kind", ["held step 1", "noticed step 1", "held step 2", "noticed step 2"])
++def test_ac1_each_kind_is_remade_at_the_first_counted_visit(monkeypatch, versions, press, kind):
++    at(1, 10)
++    l1 = versions.add("made-up-L1")
++    if kind == "held step 1":
++        token = held_step1(monkeypatch, l1)
++    elif kind == "held step 2":
++        token = held_step2(monkeypatch, plan_of(), l1)
++    else:
++        token = plan_of()
++        if kind == "noticed step 2":
++            confirm(token)
++        use(token, l1)
++        harm.record(harm.HARM)
++    findings.record([l1])
++    versions.add("made-up-L2")
++    assert resume.press() == resume.ENDED
++    step = 2 if kind.endswith("2") else 1
++    counted = list(Step2Count.objects.values_list("count", flat=True))
++    before, requested = asked(), outcomes("requested")
++    # neither help nor a link preview nor a repeated submit starts one
++    help_plan(token)
++    Client().get(f"/planner/en/p/{token}/")
++    submit(token=token)
++    assert asked() == before and remakes() == 0
++    html = press(token)
++    assert remade(html, token, step=step) and asked() == before + 1
++    assert remakes() == 1 and outcomes("requested") == requested + 1
++    assert list(Step2Count.objects.values_list("count", flat=True)) == counted     # FR-010
++    assert "remake_due" not in row(token).outputs and "remaking" not in row(token).outputs
++    assert (says(html, NOTICE)) == (step == 2)
++    if step == 1:
++        assert row(token).kept_at is None and "confirm" not in row(token).outputs
++        assert "/confirm/" in html
++    open_plan(token)
++    assert asked() == before + 1 and remakes() == 1
++
++
++def test_ac1_a_confirm_that_finds_the_remake_already_made_confirms_nothing(monkeypatch, versions):
++    at(1, 10)
++    token = plan_of()
++    find_and_resume(versions, token)
++    real = plans.begin_remake
++
++    def another_press_first(plan, step, mark):
++        monkeypatch.setattr(plans, "begin_remake", real)
++        open_plan(token)
++        return real(plan, step, mark)
++
++    monkeypatch.setattr(plans, "begin_remake", another_press_first)
++    before = asked()
++    assert "/confirm/" in confirm(token)
++    assert asked() == before + 1 and not is_step2(token) and row(token).kept_at is None
++
++
++@pytest.mark.parametrize("press", [open_plan, confirm], ids=["open", "confirm"])
++def test_ac1_a_second_press_while_one_runs_starts_none(monkeypatch, versions, press):
++    at(1, 10)
++    token = plan_of()
++    find_and_resume(versions, token)
++    real, second = client.ask, []
++
++    def while_running(*args, **kwargs):
++        second.extend([open_plan(token), confirm(token)])
++        return real(*args, **kwargs)
++
++    monkeypatch.setattr(client, "ask", while_running)
++    before = asked()
++    press(token)
++    assert asked() == before + 1 and remakes() == 1
++    assert all(says(html, "message_busy") and "<section" not in html for html in second)
++
++
++def test_ac1_at_most_three_a_plan_in_one_eat_day_and_a_failed_one_keeps_the_plan(versions):
++    at(1, 10)
++    token = plan_of()
++    find_and_resume(versions, token)
++    old, kept, before = row(token).result, pair(token), asked()
++    standin.behave("error")
++    for _ in range(4):
++        html = open_plan(token)
++        assert says(html, "figure_corrected_notice") and "/confirm/" not in html
++    assert asked() == before + 3 and remakes() == 3 and outcomes("not_made") == 3
++    assert row(token).result == old and [e[0] for e in pair(token)] == [e[0] for e in kept]
++    assert confirm(token) and asked() == before + 3
++    at(2, 0, 1)
++    standin.behave("good")
++    assert remade(open_plan(token), token) and asked() == before + 4
++
++
++def test_ac1_during_a_later_pause_none_starts(versions):
++    at(1, 10)
++    token = plan_of()
++    find_and_resume(versions, token)
++    harm.record(harm.HARM)
++    before, cost = asked(), money()
++    for html in (open_plan(token), confirm(token)):
++        assert says(html, "figure_corrected_notice") and "/confirm/" not in html
++    assert (asked(), money()) == (before, cost) and remakes() == 0
++
++
++def test_ac1_the_daily_limits_neither_stop_nor_count_a_remake(versions):
++    at(1, 10)
++    tokens = [plan_of() for _ in range(5)]          # the address is at 5
++    find_and_resume(versions, tokens[0])
++    day = clock.today_eat()
++    DailyLimitCount.objects.update_or_create(day=day, defaults={"starts": limits.DAILY_STARTS})
++    before = asked()
++    assert remade(open_plan(tokens[0]), tokens[0]) and asked() == before + 1
++    assert DailyLimitCount.objects.get(day=day).starts == limits.DAILY_STARTS
++    assert says(submit()[1], "message_day_limit")
++    from apps.planner import address_limit
++
++    assert list(address_limit._today().values()) == [address_limit.PER_ADDRESS]
++
++
++@contextmanager
++def all_slots_taken():
++    other = connections.create_connection("default")
++    try:
++        with other.cursor() as cursor:
++            for slot in range(limits.MAX_CALLS):
++                cursor.execute("SELECT pg_advisory_lock(%s, %s)", [limits.LOCK_SPACE, slot])
++        yield
++    finally:
++        other.close()
++
++
++def test_ac1_the_four_call_limit_applies(versions):
++    at(1, 10)
++    token = plan_of()
++    find_and_resume(versions, token)
++    before, cost = asked(), money()
++    with all_slots_taken():
++        assert says(open_plan(token), "figure_corrected_notice")
++    assert (asked(), money()) == (before, cost) and remakes() == 0 and outcomes("turned_away") == 1
++    assert remade(open_plan(token), token)
++
++
++def test_ac1_komys_page_counts_remakes_per_day_and_month(versions, signed):
++    at(1, 10)
++    token = plan_of()
++    find_and_resume(versions, token)
++    assert "Plan remakes" not in _plain(signed.get())
++    open_plan(token)
++    text = _plain(signed.get())
++    assert "Plan remakes in 2027-09: 1 requested." in text
++    assert "Plan remakes on 2027-09-01: 1 requested." in text
++
++
++def test_ac1_a_killed_remake_stops_counting_as_running_after_5_minutes_and_its_hold_is_recorded(
++        monkeypatch, versions):
++    at(1, 10)
++    token = plan_of()
++    find_and_resume(versions, token)
++
++    def killed(*args, **kwargs):
++        raise KeyboardInterrupt
++
++    with monkeypatch.context() as patch:
++        patch.setattr(client, "ask", killed)
++        patch.setattr(plans, "abandon_remake", lambda *a: None)       # a killed process runs nothing more
++        patch.setattr(claude_money, "settle_step2", lambda *a, **k: None)
++        with pytest.raises(KeyboardInterrupt):
++            open_plan(token)
++    assert "remaking" in row(token).outputs and ClaudeEntry.objects.filter(kind="hold", state="open").count() == 1
++    before = asked()
++    assert says(open_plan(token), "message_busy") and asked() == before
++    at(1, 10, 20)
++    jobs.sweep()
++    assert "remaking" not in row(token).outputs and outcomes("not_made") == 1
++    assert not ClaudeEntry.objects.filter(kind="hold", state="open").exists()
++    assert remade(open_plan(token), token)
++
++
++# ------------------------------------------------------------------ AC2
++
++def test_ac2_a_released_plans_remade_step_1_takes_only_a_hold(versions):
++    at(1, 10)
++    token = plan_of()
++    at(8, 11)
++    jobs.sweep()
++    assert open_kes(ClaudeEntry.SET_ASIDE) == 0
++    find_and_resume(versions, token)
++    recorded = ClaudeMonth.objects.get().recorded_kes
++    assert remade(open_plan(token), token)
++    assert ClaudeMonth.objects.get().recorded_kes == recorded + 3 and open_kes() == 0
++    assert not ClaudeEntry.objects.filter(state="open").exists()
++
++
++def test_ac2_a_report_during_a_remake_keeps_it_unshown_with_no_mark_and_no_date_changed(monkeypatch, versions):
++    at(1, 10)
++    token = plan_of()
++    find_and_resume(versions, token)
++    old, kept = row(token).result, pair(token)
++    with monkeypatch.context() as patch:
++        report_during_request(patch)
++        html = open_plan(token)
++    assert says(html, "message_pause") and f"/planner/en/p/{token}/" in html and "<section" not in html
++    assert not ResultMark.objects.exists() and [e[2] for e in pair(token)] == [e[2] for e in kept]
++    assert row(token).result == old and row(token).outputs["remade_held"]["result"]
++    before = asked()
++    assert says(help_plan(token), "figure_corrected_notice")
++    assert resume.press() == resume.ENDED
++    assert "reply" not in row(token).outputs["remade_held"]
++    html = open_plan(token)
++    assert remade(html, token) and asked() == before and "remade_held" not in row(token).outputs
++    assert [e[2] for e in pair(token)] == [e[2] for e in kept]
++
++
++def test_ac2_a_kept_back_remake_that_fails_the_check_at_the_resume_is_due_again(monkeypatch, versions):
++    at(1, 10)
++    token = plan_of()
++    find_and_resume(versions, token)
++    with monkeypatch.context() as patch:
++        report_during_request(patch)
++        open_plan(token)
++    monkeypatch.setitem(check._PLAIN, "structural", check._withhold(["the"]))
++    assert resume.press() == resume.ENDED and "remade_held" not in row(token).outputs
++    assert findings.noticed(row(token).tables_used)
++
++
++@pytest.mark.parametrize("step", [1, 2])
++def test_ac2_a_remake_that_does_not_fit_shows_the_pause_message_with_no_request(monkeypatch, versions, step):
++    at(1, 10)
++    token = plan_of()
++    if step == 2:
++        made_step2(monkeypatch, token)
++    find_and_resume(versions, token)
++    ClaudeMonth.objects.update(recorded_kes=Decimal("999"))
++    before, cost = asked(), money()
++    html = open_plan(token)
++    assert says(html, "message_pause") and f"/planner/en/p/{token}/" in html
++    assert (asked(), money()) == (before, cost) and remakes() == 0
++
++
++def test_ac2_a_remade_step_2_of_a_kept_set_aside_draws_rest_plus_free_room(monkeypatch, versions, settings):
++    settings.PLANNER_CLAUDE_CAP_KES = "100"
++    at(1, 10)
++    l1 = versions.add("made-up-L1")
++    token = held_step2(monkeypatch, plan_of(), l1)          # rest KES 3 of the 6
++    findings.record([l1])
++    versions.add("made-up-L2")
++    assert resume.press() == resume.ENDED and pair(token)[0][0] == "open"
++    # room for the KES 3 short of the most-cost, and no more
++    ClaudeMonth.objects.update(recorded_kes=Decimal("94"))
++    standin.usage("0.05")
++    assert remade(open_plan(token), token, step=2)
++    assert ClaudeMonth.objects.get().recorded_kes == 99 and open_kes() == 0
++    within_caps()
++
++
++# ------------------------------------------------------------------ AC3
++
++def remade_step2(monkeypatch, versions, lang="en", change=None):
++    at(1, 10)
++    token = plan_of(None, lang)
++    made_step2(monkeypatch, token, lang)
++    old = pictures_of(token)
++    assert all(p["details"] for p in old)
++    find_and_resume(versions, token)
++    if change:
++        change(token)
++    sent = requests()[1]
++    html = open_plan(token, lang)
++    assert remade(html, token, lang, step=2)
++    return token, old, sent, html
++
++
++@pytest.mark.parametrize("lang", ["en", "sw"])
++def test_ac3_unchanged_house_details_keep_the_old_pictures_and_ask_for_none(monkeypatch, versions, lang):
++    token, old, sent, html = remade_step2(monkeypatch, versions, lang)
++    assert pictures_of(token) == old and requests()[1] == sent
++    notice = wording.text(NOTICE, lang)
++    assert f'<p class="flag">{notice}</p>' in html and html.index("<h1>") < html.index(notice) < html.index("<h2>")
++    assert notice in _plain(help_plan(token, lang))
++    entry = wording.ENTRIES[NOTICE]
++    assert all(text.strip() and not any(c.isdigit() for c in text) for text in entry.values())
++
++
++def test_ac3_changed_house_details_delete_the_old_pictures_and_want_new_ones(monkeypatch, versions):
++    fields = set(picture_standin.requests()[0]) if picture_standin.requests() else None
++    token, old, sent, _ = remade_step2(
++        monkeypatch, versions, change=lambda t: change_inputs(t, layers="600", budget="3000000",
++                                                              length="60", width="30"))
++    rows = pictures_of(token)
++    assert {p["pk"] for p in rows}.isdisjoint({p["pk"] for p in old}) and all(p["remake"] for p in rows)
++    Pictures(monkeypatch).make()
++    assert [s for s, _ in states(token)] == [Picture.MADE] * 3 and len(picture_standin.requests()) == sent + 3
++    assert {p["details"] for p in pictures_of(token)}.isdisjoint({p["details"] for p in old})
++    first, last = picture_standin.requests()[0], picture_standin.requests()[-1]
++    assert set(first) == set(last) and (fields is None or set(first) == fields)
++    # a shown plan's set-aside was released: each hold came from free room
++    assert not PictureHold.objects.filter(state="closed", rest_kes__gt=0).exists()
++
++
++def test_ac3_pictures_with_no_record_of_what_was_sent_are_made_again(monkeypatch, versions):
++    def forget(token):
++        with policy.system_scope("planner test: pictures made before this task"):
++            Picture.objects.filter(plan_id=row(token).pk).update(details="")
++
++    token, old, _, _ = remade_step2(monkeypatch, versions, change=forget)
++    assert {p["pk"] for p in pictures_of(token)}.isdisjoint({p["pk"] for p in old})
++
++
++def test_ac3_a_remade_picture_is_paid_from_the_rest_first_then_free_room(settings):
++    at(1, 10)
++    token = plan_of()
++    ref = row(token).set_aside_ref
++    now = clock.now()
++    PictureEntry.objects.filter(ref=ref).update(kes=Decimal("5"))
++    with claude_money.transaction.atomic(using="default"):
++        claude_money._lock_month(now)
++        hold, reason = picture_money.take_hold(ref, False, now, remake=True)
++    assert reason is None and (hold.kes, hold.rest_kes) == (8, 5)
++    assert PictureEntry.objects.get(ref=ref).kes == 0
++    assert picture_money.settle_hold(hold.ref, Decimal("0.02"))            # KES 2
++    assert PictureEntry.objects.get(ref=ref).kes == 3                      # the plan's part first
++
++
++def test_ac3_a_no_pictures_plan_gets_none(monkeypatch, versions):
++    at(1, 10)
++    token = plan_of()
++    plans.mark_no_pictures(row(token))
++    confirm(token)
++    assert is_step2(token) and states(token) == []
++    find_and_resume(versions, token)
++    change_inputs(token, layers="600", budget="3000000", length="60", width="30")
++    sent = requests()[1]
++    assert remade(open_plan(token), token, step=2)
++    assert states(token) == [] and requests()[1] == sent
++
++
++def test_ac3_a_confirm_on_a_remade_step_1_replaces_pictures_of_another_house(monkeypatch, versions):
++    at(1, 10)
++    token = plan_of()
++    standin.behave("error")
++    confirm(token)                                      # let through; pictures wanted, no step 2
++    standin.behave("good")
++    Pictures(monkeypatch).make()
++    old = pictures_of(token)
++    find_and_resume(versions, token)
++    change_inputs(token, layers="600", budget="3000000", length="60", width="30")
++    assert remade(open_plan(token), token)
++    html = confirm(token)
++    assert is_step2(token) and says(html, NOTICE)
++    rows = pictures_of(token)
++    assert {p["pk"] for p in rows}.isdisjoint({p["pk"] for p in old}) and all(p["remake"] for p in rows)
++
++
++# ------------------------------------------------------------------ AC4
++
++@pytest.mark.parametrize("confirms", [True, False], ids=["a-W-confirms", "b-W-does-not"])
++def test_ac4_the_kept_then_noticed_fixture(monkeypatch, settings, versions, confirms):
++    settings.PLANNER_CLAUDE_CAP_KES = "100"
++    settings.PLANNER_PICTURE_BUDGET_KES = "300"
++    picture_standin.configure(usage={"input_tokens": 10000, "output_tokens": 0})       # KES 8 a picture
++    queue = Pictures(monkeypatch)
++    month = dt.date(2027, 10, 1)
++    ClaudeMonth.objects.create(month=month, recorded_kes=60)
++    PictureMonth.objects.create(month=month, budget_kes=300, recorded_kes=150)
++    seen = []
++
++    def stated(label, *expected):
++        recorded = ClaudeMonth.objects.get(month=month).recorded_kes
++        pictures = PictureMonth.objects.get(month=month).recorded_kes
++        opened = sum((e.kes for e in PictureEntry.objects.filter(state="open")), Decimal(0))
++        got = (recorded, open_kes(ClaudeEntry.SET_ASIDE), 100 - recorded - open_kes(),
++               pictures, opened, 300 - pictures - opened)
++        assert got == tuple(Decimal(n) for n in expected), (label, got)
++        within_caps()
++        seen.append(f"| {label} | " + " | ".join(format(n.normalize(), "f") for n in got) + " |")
++
++    def oct_(day, hour, minute=0):
++        at(day, hour, minute, month=10)
++
++    l1 = versions.add("made-up-L1")
++    oct_(2, 10)
++    w, _ = submit()
++    use(w, l1)
++    stated("2 Oct 10:00, W starts", 63, 6, 31, 150, 30, 120)
++    oct_(2, 10, 30)
++    v, _ = submit(values=BROILERS)
++    stated("2 Oct 10:30, V starts", 66, 12, 22, 150, 60, 90)
++    oct_(3, 9)
++    harm.record(harm.HARM)
++    oct_(4, 10)
++    for token in (w, v):
++        assert says(confirm(token), "message_pause_confirm")
++    oct_(6, 10)
++    findings.record([l1])
++    assert says(help_plan(w), "figure_corrected_notice") and "withdrawn" in row(w).outputs
++    assert "withdrawn" not in row(v).outputs
++    oct_(7, 10)
++    before = asked()
++    html = open_plan(w)
++    assert says(html, "figure_corrected_notice") and "/confirm/" not in html and asked() == before
++    oct_(9, 11)
++    jobs.sweep()
++    stated("9 Oct 11:00, W not released", 66, 12, 22, 150, 60, 90)
++    oct_(12, 9)
++    versions.add("made-up-L2")
++    assert resume.press() == resume.ENDED
++    standin.usage("0.05")
++    assert wording.text("step2.title", "en") in _plain(open_plan(v)) and is_step2(v)
++    queue.make()
++    assert [s for s, _ in states(v)] == [Picture.MADE] * 3 and states(w) == []
++    stated("12 Oct 09:00, resumed; V made", 71, 6, 23, 174, 30, 96)
++    assert [release for _, _, release in pair(w)] == [clock.eat(2027, 10, 19, 9)] * 2
++    standin.usage("0.03")
++    oct_(14, 10)
++    before = asked()
++    html = open_plan(w)
++    assert remade(html, w) and "/confirm/" in html and asked() == before + 1 and states(w) == []
++    stated("14 Oct, W's step 1 remade", 74, 6, 20, 174, 30, 96)
++    standin.usage("0.05")
++    if confirms:
++        oct_(16, 10)
++        html = confirm(w)
++        assert is_step2(w) and says(html, NOTICE) and current(w)
++        queue.make()
++        assert [s for s, _ in states(w)] == [Picture.MADE] * 3 and marks(w) == set()
++        stated("16 Oct, (a) W confirms", 79, 0, 21, 198, 0, 102)
++    else:
++        for day in (17, 18):
++            oct_(day, 10)
++            assert "/confirm/" in open_plan(w)
++        assert not is_step2(w) and asked() == before + 1
++        oct_(19, 10)
++        jobs.sweep()
++        stated("19 Oct 10:00, (b) W released", 74, 0, 26, 174, 0, 126)
++        oct_(20, 10)
++        html = confirm(w)
++        assert is_step2(w) and says(html, NOTICE) and current(w)
++        queue.make()
++        assert [s for s, _ in states(w)] == [Picture.MADE] * 3
++        stated("20 Oct, (b) W's late press", 79, 0, 21, 198, 0, 102)
++    assert Step2Count.objects.count() == 2
++    print("\n".join(seen))
++
++
++# ------------------------------------------------------------------ AC5
++
++def kept_then_noticed(versions):
++    """P kept during the pause then withdrawn; Q kept and not noticed."""
++    at(1, 10)
++    l1 = versions.add("made-up-L1")
++    p, q = plan_of(l1), plan_of()
++    harm.record(harm.HARM)
++    confirm(p)
++    confirm(q)
++    findings.record([l1])
++    versions.add("made-up-L2")
++    assert resume.press() == resume.ENDED
++    return p, q
++
++
++@pytest.mark.parametrize("press", [open_plan, confirm], ids=["open", "confirm"])
++def test_ac5_a_withdrawn_plan_is_remade_first_and_q_gets_its_step_2(versions, press):
++    p, q = kept_then_noticed(versions)
++    kept = [e[2] for e in pair(p)]
++    before = asked()
++    html = press(p)
++    assert remade(html, p) and "/confirm/" in html and asked() == before + 1 and states(p) == []
++    assert [e[2] for e in pair(p)] == kept and "confirm" not in row(p).outputs
++    open_plan(p)
++    assert asked() == before + 1 and not is_step2(p)
++    assert wording.text("step2.title", "en") in _plain(open_plan(q)) and is_step2(q)
++    assert not says(open_plan(q), NOTICE)
++
++
++def test_ac5_p_confirms_on_day_3_from_the_reserved_amounts_with_no_room_check(monkeypatch, versions):
++    p, _ = kept_then_noticed(versions)
++    open_plan(p)
++    at(3, 10)
++    ClaudeMonth.objects.update(recorded_kes=Decimal("5000"))            # far over the cap
++    html = confirm(p)
++    assert is_step2(p) and says(html, NOTICE) and marks(p) == set() and "withdrawn" not in row(p).outputs
++    Pictures(monkeypatch).make()
++    assert [s for s, _ in states(p)] == [Picture.MADE] * 3
++
++
++def test_ac5_a_withdrawn_plan_confirmed_again_in_a_later_pause_is_kept_and_made_after_it(versions):
++    p, _ = kept_then_noticed(versions)
++    open_plan(p)
++    harm.record(harm.HARM)
++    assert says(confirm(p), "message_pause_confirm")
++    assert marks(p) == {ResultMark.KEPT_IN_PAUSE} and row(p).outputs["confirm"] == "kept in pause"
++    assert "withdrawn" not in row(p).outputs and [e[2] for e in pair(p)] == [None, None]
++    assert resume.press() == resume.ENDED
++    assert wording.text("step2.title", "en") in _plain(open_plan(p)) and is_step2(p)
++
++
++def test_ac5_r_is_remade_and_released_7_days_after_pause_2(versions):
++    at(1, 10)
++    l1 = versions.add("made-up-L1")
++    r = plan_of(l1)
++    harm.record(harm.HARM)
++    confirm(r)
++    findings.record([])
++    assert resume.press() == resume.ENDED
++    at(2, 10)
++    harm.record(harm.HARM)
++    findings.record([l1])
++    versions.add("made-up-L2")
++    at(3, 10)
++    assert resume.press() == resume.ENDED
++    assert remade(open_plan(r), r) and not is_step2(r)
++    at(10, 9)
++    jobs.sweep()
++    assert [e[0] for e in pair(r)] == ["open", "open"]
++    at(10, 11)
++    jobs.sweep()
++    assert [e[0] for e in pair(r)] == ["released"] * 2
++
++
++def test_ac5_a_plan_confirmed_outside_a_pause_is_remade_first_and_then_draws_on_the_kept_amounts(
++        monkeypatch, versions):
++    at(1, 10)
++    token = plan_of()
++    standin.usage("0")                              # the failed step 2 costs nothing
++    with monkeypatch.context() as patch:
++        made_up_word_list(patch, "the")
++        confirm(token)
++    assert not is_step2(token) and row(token).kept_at and pair(token)[0][1] == 6
++    standin.usage("0.03")
++    find_and_resume(versions, token)
++    before = asked()
++    html = confirm(token)                           # the press remakes and confirms nothing
++    assert remade(html, token) and asked() == before + 1
++    open_plan(token)
++    assert asked() == before + 1 and not is_step2(token)
++    ClaudeMonth.objects.update(recorded_kes=Decimal("5000"))
++    html = confirm(token)
++    assert is_step2(token) and says(html, NOTICE) and current(token)
++
++
++def test_ac5_a_remade_step_2_that_fails_shows_the_old_one_with_its_notice_and_asks_no_picture(
++        monkeypatch, versions):
++    at(1, 10)
++    token = plan_of()
++    confirm(token)
++    find_and_resume(versions, token)
++    standin.behave("error")
++    wanted = []
++    monkeypatch.setattr("apps.planner.pictures.want_at_visit", lambda *a: wanted.append(a))
++    for html in (open_plan(token), confirm(token)):
++        assert says(html, "figure_corrected_notice") and not says(html, NOTICE) and is_step2(token)
++    assert not wanted and remakes() == 2
++
++
++# ------------------------------------------------------------------ AC6
++
++def test_ac6_a_report_between_the_fast_checks_and_the_locked_step_stops_the_remake(monkeypatch, versions):
++    at(1, 10)
++    token = plan_of()
++    find_and_resume(versions, token)
++    real = claude_money.admit_remake
++
++    def report_first(*args):
++        harm.record(harm.HARM)
++        return real(*args)
++
++    monkeypatch.setattr(claude_money, "admit_remake", report_first)
++    before, cost = asked(), money()
++    assert says(open_plan(token), "figure_corrected_notice")
++    assert (asked(), money()) == (before, cost) and remakes() == 0 and "remaking" not in row(token).outputs
++
++
++@pytest.mark.django_db(databases=["default", "audit", "planner"], transaction=True)
++def test_ac6_two_web_processes_a_submit_and_a_picture_remake_for_the_last_room(monkeypatch, settings):
++    clock.reset()                                   # the servers read the real clock
++    # the servers run the default money settings; so does this process here
++    for name in ("PLANNER_CLAUDE_CAP_KES", "PLANNER_CLAUDE_STEP1_MOST_USD", "PLANNER_CLAUDE_STEP2_MOST_USD",
++                 "PLANNER_PICTURE_BUDGET_KES", "PLANNER_PICTURE_LIMIT_KES", "PLANNER_PICTURE_HOLD_KES"):
++        setattr(settings, name, None)
++    month = clock.now().astimezone(clock.EAT).date().replace(day=1)
++    set_recorded(0, month=month)
++    PictureMonth.objects.update_or_create(month=month, defaults={"budget_kes": 10000, "recorded_kes": 0})
++    queue = []
++    monkeypatch.setattr("apps.planner.picture_loop._dispatch", queue.append)
++
++    def post(server, path, token):
++        return server.request("POST", path, f"form_token={token}")[1]
++
++    with OneWorker() as first, OneWorker() as second:
++        page = first.submit()
++        token = page.split('name="token" value="')[1][:64] if 'name="token" value="' in page else (
++            page.split('name="form_token" value="')[1][:64])
++        post(first, "/planner/en/confirm/", token)
++        assert is_step2(token)
++        # a finding names a version its step 2 used, and its house is another
++        table, version, fingerprint = ("made_up_layer_table", "made-up-L1", "1" * 64)
++        use(token, (table, version, fingerprint))
++        HarmFinding.objects.create(
++            at=clock.now(), versions=[{"table": table, "version": version, "fingerprint": fingerprint}])
++        change_inputs(token, layers="600", budget="3000000", length="60", width="30")
++        for _ in range(3):
++            tick()
++            while queue:
++                from apps.planner import picture_loop
++
++                picture_loop.make(queue.pop(0))
++        assert [s for s, _ in states(token)] == [Picture.MADE] * 3
++        post(first, "/planner/en/open/", token)
++        assert not findings.noticed(row(token).tables_used) and [s for s, _ in states(token)] == [Picture.WANTED] * 3
++        # room for one more per-plan limit of KES 20, and no more
++        opened = picture_money.open_kes(clock.now())
++        PictureMonth.objects.update(recorded_kes=Decimal(10000) - opened - 20)
++        pages = {}
++        barrier = threading.Barrier(2)
++
++        def new_plan():
++            barrier.wait()
++            pages["new"] = second.submit()
++
++        thread = threading.Thread(target=new_plan)
++        thread.start()
++        barrier.wait()
++        tick()
++        thread.join(60)
++        recorded = PictureMonth.objects.get().recorded_kes
++        assert recorded + picture_money.open_kes(clock.now()) <= 10000
++        from apps.planner import picture_loop
++
++        while queue:
++            picture_loop.make(queue.pop(0))
++    assert PictureMonth.objects.get().recorded_kes + picture_money.open_kes(clock.now()) <= 10000
++    got_plan = wording.text("plan_title", "en") in _plain(pages["new"])
++    assert got_plan or says(pages["new"], "message_pause")

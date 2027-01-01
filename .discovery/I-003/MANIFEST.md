@@ -10,12 +10,12 @@
 Initiative: I-003
 Title: Rental home app with checked video tours (Kenya first, Qatar later)
 Created: 2026-12-18T08:27:53Z
-Status: slicing
-Current-owner: delivery-slicer
+Status: readiness-review
+Current-owner: independent-challenger
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: delivery v010 approved by komy (delivery-rep) against sha256:09d5475604c98ec5c8c40383b981953a8600c927541e12c7a317b94a9c266878; draft the Now-slice handoff packet → next: delivery-slicer
+Latest-handoff: handoff v016 frozen against delivery v010, no deny rule on the test copy (Q-206), RISK-125 to RISK-127 accepted → next: independent-challenger
 
 ## Profile
 Profile: sensitive
@@ -113,6 +113,7 @@ Current-handoff: v015
 | handoff/v014 | handoff | v014 | sha256:8671304bcc83bedf120fa7ee9cd112fb0e414332bfb9b828c971fd54d2bd2eb7 | withdrawn |
 | handoff/v015 | handoff | v015 | sha256:ec0de79b97de0feafe2bee2b7f06b9c83a2ef738da3bed4c49f0bffc90b444a3 | invalidated |
 | delivery/v010 | delivery | v010 | sha256:09d5475604c98ec5c8c40383b981953a8600c927541e12c7a317b94a9c266878 | approved |
+| handoff/v016 | handoff | v016 | sha256:9a921bf4a37b2c62f4c23b2a8eee16626c726b14a36a77558551baf2eee73588 | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -596,3 +597,4 @@ Coverage: delivery v010 sha256:09d5475604c98ec5c8c40383b981953a8600c927541e12c7a
 | 2027-01-01T19:09:53Z | readiness-rework | slicing | delivery-slicer | gate 5 reopened by komy: Q-206 (no deny rule on the test copy) adds residual risk RISK-127 to the delivery map, so delivery v010 is needed.; invalidated: delivery/v009 handoff/v015 |
 | 2027-01-01T19:09:54Z | slicing | delivery-approval | human:komy (product-owner) | delivery v010 frozen, v009 plus RISK-127 (no deny rule on the test copy, Q-206) |
 | 2027-01-01T19:11:21Z | delivery-approval | slicing | delivery-slicer | delivery v010 approved by komy (delivery-rep) against sha256:09d5475604c98ec5c8c40383b981953a8600c927541e12c7a317b94a9c266878; draft the Now-slice handoff packet |
+| 2027-01-01T19:12:32Z | slicing | readiness-review | independent-challenger | handoff v016 frozen against delivery v010, no deny rule on the test copy (Q-206), RISK-125 to RISK-127 accepted |

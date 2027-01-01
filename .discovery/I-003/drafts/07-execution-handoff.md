@@ -12,7 +12,7 @@
 > delete the key within 30 days), Q-200 (she does the permission steps),
 > Q-201 (keep the test copy running), Q-202 (readings R-F and R-G agreed),
 > Q-203 (accept the cost risk) and Q-206 (go on without a deny rule). The
-> remaining exposure of Q-206 is RISK-127, which needs komy's acceptance as
+> remaining exposure of Q-206 is RISK-127, which komy accepted as
 > risk-owner.
 >
 > People, homes, IDs and payments stay made up. The only real things are the
@@ -38,7 +38,7 @@
 Initiative: I-003
 Requirements-baseline: v017 sha256:cf8935b3bf6b96300a27f0318e071dcc9250df93bef36fcac5de1ed8d30164c1
 Design-baseline: v011 sha256:47ea5c1f26a05cd702e294f3c3645c1d436dafa7d29ed801d6124fe05b18ffbc
-Delivery-baseline: v009 sha256:dec4db279071a0e6221d3bdb0100579cdb44e455292c04403a6a48cc2b5a6584
+Delivery-baseline: v010 sha256:09d5475604c98ec5c8c40383b981953a8600c927541e12c7a317b94a9c266878
 Slice: SLICE-015
 Repository: /home/user/kenya-rentals
 Target-branch: main
@@ -47,7 +47,7 @@ Clean-tree-policy: Execution starts from a clean working tree in the clone at Re
 Prohibited-paths: In the planning repository (claude30): `.discovery/`, `scripts/pex/`, `.claude/`, `CLAUDE.md`, `AGENTS.md`, `HOW-TO-USE.md`, `BUILD-STEPS.md`. Execution writes no planning artifact, manifest or baseline, and no evidence of this slice goes into claude30, which is public (Q-143). In the Kenya repository, every file of the check-in trial at Base-sha must stay byte-for-byte unchanged: `app/`, `build.gradle.kts`, `settings.gradle.kts`, `gradle.properties`, `gradle/`, `gradlew`, `gradlew.bat`, `release/`, `report/`, `docs/field-instructions.md` and `docs/note-for-komy.md`. The released trial builds 0.1.0, 0.1.1 and 0.2.0, with the text beside each, stay unchanged, so TASK-006 still uses 0.2.0 exactly as reviewed. The product test builds of this slice are never placed in `release/`. `README.md` and `.gitignore` may be extended, but no trial content may be removed from them. The SLICE-013 and SLICE-014 product code may be extended. Its applied database migrations are not edited, so changes are additive.
 Agent-toolkit-version: v1.0.2
 Agent-toolkit-commit: 2db06e7f2ed25721f86de3aa95561f166d9c67c8
-Build-test-constraints: (1) Environments: the design's "local" environment stays as it is for computer-run tests, and this slice adds the design's "test copy" (04-system-design "Deployment"): Cloud Run, Cloud SQL for PostgreSQL, a file store bucket and a vault bucket, the key service and the secret service, all in africa-south1, in komy's Google Cloud project `inspiring-lens-519517-r6` (Q-196, answered). No live copy is made. (2) Cloud access: only the service account `building-team@inspiring-lens-519517-r6.iam.gserviceaccount.com` that komy made (Q-196), with the Editor role on project `inspiring-lens-519517-r6` only. One-variable key handover: an environment variable holds one line, so the key is not stored as a JSON file. Only the key's private key is saved, as the cloud environment variable `GCP_PRIVATE_KEY`, with literal `\n` marks for its line breaks. The project ID and the client email are not secret and are written here. A new building session rebuilds the credential inside the session from `GCP_PRIVATE_KEY`, the project ID and the client email. If Google's tool needs the credential as a file, it is a private temporary file outside the repository, readable only by the session's user and deleted right after sign-in. The key's value never appears in the repository, any evidence, any log or command output, or chat, and is sent nowhere except to Google's own sign-in. No other cloud account, provider sandbox or paid outside service is used. (3) Bought parts on the test copy stay on their stand-ins: payment, text messages, video and push (settled by this packet, as delivery v009 allows). So no real phone number receives a code, no real money moves and no video leaves komy's project. The test copy's text-message stand-in records messages, and a code is read through the guarded readout in TASK-015. (4) The session has no hardware virtualisation, so no Android emulator runs (Q-133). Automated criteria run on the computer or against the test copy from the building session. Every check that needs the phone is done by hand by komy on the Honor X9c from written steps (Q-197), with a plain-text record as the evidence (Q-134, Q-137 precedent). (5) The phone app stays React Native with Expo, in TypeScript, Android only (ADR-004, CON-008, DEC-014), with no measuring code. The server stays one TypeScript modular monolith on PostgreSQL (ADR-001). Packages and the Android SDK come from their public registries and dl.google.com. Google Cloud's own command-line tool and client libraries are allowed. (6) Made-up data only (Q-115, DEC-016, RISK-123). Names and phone numbers are made up, in a range that cannot reach a real phone. ID and ownership-proof images and PDFs are generated and show no real person, document, face or address. Addresses are made up within real Kenyan county names. Only the phone's videos and filming places are real, and they follow Q-198. (7) Cost: the test copy stays within komy's building-phase limit of USD 100 a month (Q-121). komy's budget alert only warns and does not stop spending (see RISK-117 below). (8) Test states are reached only through the product's own flows, never by hand-setting database rows.
+Build-test-constraints: (1) Environments: the design's "local" environment stays as it is for computer-run tests, and this slice adds the design's "test copy" (04-system-design "Deployment"): Cloud Run, Cloud SQL for PostgreSQL, a file store bucket and a vault bucket, the key service and the secret service, all in africa-south1, in komy's Google Cloud project `inspiring-lens-519517-r6` (Q-196, answered). No live copy is made. (2) Cloud access: only the service account `building-team@inspiring-lens-519517-r6.iam.gserviceaccount.com` that komy made (Q-196), with the Editor role on project `inspiring-lens-519517-r6` only. One-variable key handover: an environment variable holds one line, so the key is not stored as a JSON file. Only the key's private key is saved, as the cloud environment variable `GCP_PRIVATE_KEY`, with literal `\n` marks for its line breaks. The project ID and the client email are not secret and are written here. A new building session rebuilds the credential inside the session from `GCP_PRIVATE_KEY`, the project ID and the client email. If Google's tool needs the credential as a file, it is a private temporary file outside the repository, readable only by the session's user and deleted right after sign-in. The key's value never appears in the repository, any evidence, any log or command output, or chat, and is sent nowhere except to Google's own sign-in. No other cloud account, provider sandbox or paid outside service is used. (3) Bought parts on the test copy stay on their stand-ins: payment, text messages, video and push (settled by this packet, as delivery v010 allows). So no real phone number receives a code, no real money moves and no video leaves komy's project. The test copy's text-message stand-in records messages, and a code is read through the guarded readout in TASK-015. (4) The session has no hardware virtualisation, so no Android emulator runs (Q-133). Automated criteria run on the computer or against the test copy from the building session. Every check that needs the phone is done by hand by komy on the Honor X9c from written steps (Q-197), with a plain-text record as the evidence (Q-134, Q-137 precedent). (5) The phone app stays React Native with Expo, in TypeScript, Android only (ADR-004, CON-008, DEC-014), with no measuring code. The server stays one TypeScript modular monolith on PostgreSQL (ADR-001). Packages and the Android SDK come from their public registries and dl.google.com. Google Cloud's own command-line tool and client libraries are allowed. (6) Made-up data only (Q-115, DEC-016, RISK-123). Names and phone numbers are made up, in a range that cannot reach a real phone. ID and ownership-proof images and PDFs are generated and show no real person, document, face or address. Addresses are made up within real Kenyan county names. Only the phone's videos and filming places are real, and they follow Q-198. (7) Cost: the test copy stays within komy's building-phase limit of USD 100 a month (Q-121). komy's budget alert only warns and does not stop spending (see RISK-117 below). (8) Test states are reached only through the product's own flows, never by hand-setting database rows.
 Handoff-consumption: git-reference
 
 ## Repository and base
@@ -60,7 +60,7 @@ Read on 2027-01-01 with read-only commands.
 | Remote HEAD (same call) | cdf6afd259cfb909b34b2b52c471e6f5f662de5d | Equal |
 | Remote refs/heads/t-032-staff-site (same call) | 838194cde74123b6a35a72bee61878cad5048fe1 | Not on main, not used |
 | Remote refs/heads/t-035-landlord-check (same call) | 24e4873d3148a9461f3534d2d863aa3bbbdda396 | Not on main, not used |
-| History (`git log` in the clone) | cdf6afd TASK-013 (T-036); 6e83319 TASK-012 (T-035); 68a4b5e TASK-011 (T-034); 7c25a13 TASK-010 (T-033); 691d7e8 TASK-009 (T-032); 4a59bf6; 103a56d; 0365907 build 0.2.0; earlier trial commits | The four SLICE-014 commits are the ones delivery v009 names |
+| History (`git log` in the clone) | cdf6afd TASK-013 (T-036); 6e83319 TASK-012 (T-035); 68a4b5e TASK-011 (T-034); 7c25a13 TASK-010 (T-033); 691d7e8 TASK-009 (T-032); 4a59bf6; 103a56d; 0365907 build 0.2.0; earlier trial commits | The four SLICE-014 commits are the ones delivery v010 names |
 
 Changed paths from 691d7e8 to cdf6afd outside `product/` (`git diff
 --name-only`): only `README.md`. So every prohibited trial path is still as
@@ -98,7 +98,7 @@ option (a). She accepts the risk. The key is deleted when the slice ends, or
 30 days after it is made, whichever comes first.
 
 What she accepted, against the approved texts:
-- Delivery v009 (unchanged from v006), SLICE-015 Includes, says "with the building team's access
+- Delivery v010 (unchanged from v006), SLICE-015 Includes, says "with the building team's access
   time-limited and logged". Design v011, "Trust boundaries", Cloud console
   row, says console access is by "Google accounts with second factor"; its
   "expires by itself" wording is for live access.
@@ -213,7 +213,7 @@ Neither the execution planner nor the builder changes them.
   The test copy keeps SLICE-014's made-up ID kind, draft checklist and
   made-up amount. No tenant withdrawal is made on the phone.
 - RQ-009 (provider checks): they gate the live copy, not a test copy
-  (delivery v009). If Cloud SQL for PostgreSQL, in-region backups or a
+  (delivery v010). If Cloud SQL for PostgreSQL, in-region backups or a
   needed key feature is missing in africa-south1, stop S9 applies. The design's
   fallback (AWS Cape Town, ADR-008) would need a different account, so it is
   not started here.
@@ -288,7 +288,7 @@ Neither the execution planner nor the builder changes them.
 ## Approvals and residual-risk acceptance
 - requirements/v017 sha256:cf8935b3bf6b96300a27f0318e071dcc9250df93bef36fcac5de1ed8d30164c1: approved by komy (product-owner) on 2026-12-28T17:44:00Z, wording "Approve requirements (Recommended)".
 - design/v011 sha256:47ea5c1f26a05cd702e294f3c3645c1d436dafa7d29ed801d6124fe05b18ffbc: approved by komy as architect (2026-12-28T18:34:33Z), risk-owner (18:34:51Z) and data-owner (18:34:52Z), wording "Approve design (Recommended)".
-- delivery/v009 sha256:dec4db279071a0e6221d3bdb0100579cdb44e455292c04403a6a48cc2b5a6584: approved by komy as product-owner and delivery-rep (2027-01-01T18:31:07Z), wording "Approve plan (Recommended)". It is delivery v006's content plus RISK-125 and RISK-126 linked from SLICE-015, with SLICE-015 Now. SLICE-015 runs on komy's Google Cloud project with the Honor X9c, with inputs Q-196 to Q-198 answered.
+- delivery/v010 sha256:09d5475604c98ec5c8c40383b981953a8600c927541e12c7a317b94a9c266878: approved by komy as product-owner and delivery-rep (2027-01-01T19:11:21Z), wording "Approve plan (Recommended)". It is delivery v009's content (delivery v006 plus RISK-125 and RISK-126) plus RISK-127 for SLICE-015 (no deny rule on the test copy, Q-206). SLICE-015 goes on without a deny rule on the test copy, the vault guarded by server-only key use.
 - Decisions in force for this slice: DEC-007 (bought parts behind adapters), DEC-008 (hosting abroad with consent, safeguards and notice), DEC-014 (Android-first phone app plus web, no measuring code), DEC-015 (no camera measuring), DEC-016 (no real person, home or fee until its conditions hold).
 
 Residual risks linked to this slice (MANIFEST.md "Risks"):
@@ -297,7 +297,7 @@ Residual risks linked to this slice (MANIFEST.md "Risks"):
 - RISK-108 (risk-owner): "Accept both (Recommended)", 2026-12-28.
 - RISK-123 (risk-owner): "Accept both (Recommended)", 2026-12-28.
 
-Residual risks this slice adds, both accepted (MANIFEST.md "Risks"):
+Residual risks this slice adds, all accepted (MANIFEST.md "Risks"):
 - RISK-125 (risk-owner), defined in the delivery map's "Slice risks", accepted through Q-199: komy, "Accept, delete within 30 days (Recommended)",
   receipt user-turn:2027-01-01/Accept, delete within 30 days (Recommended):
   the building team's key does not expire by itself and has no second factor,
@@ -317,8 +317,9 @@ Residual risks this slice adds, both accepted (MANIFEST.md "Risks"):
 - RISK-127 (risk-owner), defined in the delivery map's "Slice risks": with no
   deny rule on the test copy (Q-206), anyone with Owner, or anyone able to
   grant use of the vault key, could read vault objects. komy's Q-206 answer
-  chose this way on; the numbered risk still needs her acceptance as
-  risk-owner before the handoff is approved.
+  chose this way on. Accepted by komy as risk-owner, "Accept (Recommended)",
+  receipt user-turn:2027-01-01/Vault risk: Accept (Recommended); state
+  accepted in MANIFEST.md.
 
 Execution never accepts a risk.
 
@@ -625,8 +626,8 @@ Open-questions: none
 | AC5 | Last, komy deletes the building-team key and removes `GCP_PRIVATE_KEY` from the cloud environment, following her steps. Her console shows no key left for that service account. A call made with the deleted key is refused. This happens after AC1, when the slice ends, or 30 days after the first key was made if that comes first (Q-199). A replacement key made under S7 has the same latest date | VER-112 | komy's cloud console by hand; a building session still holding the old sign-in | the deleted key | zero keys listed; call refused | hand check by komy with a plain-text record, plus one refused call | data-owner |
 
 ## Slice risks
-RISK-125 and RISK-126 are defined in the delivery map, section "Slice risks"
-(delivery v009). komy accepted both (RISK-125 as risk-owner, RISK-126 as
+RISK-125, RISK-126 and RISK-127 are defined in the delivery map, section "Slice risks"
+(delivery v010). komy accepted them (RISK-125 and RISK-127 as risk-owner, RISK-126 as
 sponsor), as MANIFEST.md "Risks" records.
 
 ## Questions register (ids assigned by the lead)

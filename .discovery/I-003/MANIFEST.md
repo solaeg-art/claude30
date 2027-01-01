@@ -10,12 +10,12 @@
 Initiative: I-003
 Title: Rental home app with checked video tours (Kenya first, Qatar later)
 Created: 2026-12-18T08:27:53Z
-Status: slicing
-Current-owner: delivery-slicer
+Status: readiness-review
+Current-owner: independent-challenger
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: delivery v009 approved by komy (delivery-rep) against sha256:dec4db279071a0e6221d3bdb0100579cdb44e455292c04403a6a48cc2b5a6584; draft the Now-slice handoff packet → next: delivery-slicer
+Latest-handoff: handoff v015 frozen against delivery v009, RISK-125 and RISK-126 accepted → next: independent-challenger
 
 ## Profile
 Profile: sensitive
@@ -110,7 +110,8 @@ Current-handoff: v009
 | delivery/v007 | delivery | v007 | sha256:dbff1810528d0a7c460679d06ec9601bb2c4df8597f8a0f10003a864676e95b4 | withdrawn |
 | delivery/v008 | delivery | v008 | sha256:2ed039f71e9d36e10960f3ac4a91ead578a8010941479154b1858934d079fe81 | withdrawn |
 | delivery/v009 | delivery | v009 | sha256:dec4db279071a0e6221d3bdb0100579cdb44e455292c04403a6a48cc2b5a6584 | approved |
-| handoff/v014 | handoff | v014 | sha256:8671304bcc83bedf120fa7ee9cd112fb0e414332bfb9b828c971fd54d2bd2eb7 | candidate |
+| handoff/v014 | handoff | v014 | sha256:8671304bcc83bedf120fa7ee9cd112fb0e414332bfb9b828c971fd54d2bd2eb7 | withdrawn |
+| handoff/v015 | handoff | v015 | sha256:ec0de79b97de0feafe2bee2b7f06b9c83a2ef738da3bed4c49f0bffc90b444a3 | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -575,3 +576,4 @@ Coverage: delivery v009 sha256:dec4db279071a0e6221d3bdb0100579cdb44e455292c04403
 | 2027-01-01T18:15:59Z | readiness-rework | slicing | delivery-slicer | gate 5 reopened by komy: Record komy's accepted residual risks RISK-125 (Q-199 key exposure) and RISK-126 (Q-203 cost exposure) in the delivery map so pex can record their acceptance. Content unchanged.; invalidated: delivery/v006 handoff/v009 |
 | 2027-01-01T18:21:41Z | slicing | delivery-approval | human:komy (product-owner) | delivery v009 frozen, v006 plus RISK-125 and RISK-126 defined in the map and linked from SLICE-015 |
 | 2027-01-01T18:31:07Z | delivery-approval | slicing | delivery-slicer | delivery v009 approved by komy (delivery-rep) against sha256:dec4db279071a0e6221d3bdb0100579cdb44e455292c04403a6a48cc2b5a6584; draft the Now-slice handoff packet |
+| 2027-01-01T18:32:58Z | slicing | readiness-review | independent-challenger | handoff v015 frozen against delivery v009, RISK-125 and RISK-126 accepted |

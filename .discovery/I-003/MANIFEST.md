@@ -10,12 +10,12 @@
 Initiative: I-003
 Title: Rental home app with checked video tours (Kenya first, Qatar later)
 Created: 2026-12-18T08:27:53Z
-Status: delivery-approval
-Current-owner: human:komy (product-owner)
+Status: slicing
+Current-owner: delivery-slicer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: delivery v010 frozen, v009 plus RISK-127 (no deny rule on the test copy, Q-206) → next: human:komy (product-owner)
+Latest-handoff: delivery v010 approved by komy (delivery-rep) against sha256:09d5475604c98ec5c8c40383b981953a8600c927541e12c7a317b94a9c266878; draft the Now-slice handoff packet → next: delivery-slicer
 
 ## Profile
 Profile: sensitive
@@ -55,7 +55,7 @@ Agent-toolkit-commit: 2db06e7f2ed25721f86de3aa95561f166d9c67c8
 ## Baselines
 Current-requirements: v017
 Current-design: v011
-Current-delivery: v009
+Current-delivery: v010
 Current-handoff: v015
 
 | Key | Type | Version | Hash | State |
@@ -112,7 +112,7 @@ Current-handoff: v015
 | delivery/v009 | delivery | v009 | sha256:dec4db279071a0e6221d3bdb0100579cdb44e455292c04403a6a48cc2b5a6584 | invalidated |
 | handoff/v014 | handoff | v014 | sha256:8671304bcc83bedf120fa7ee9cd112fb0e414332bfb9b828c971fd54d2bd2eb7 | withdrawn |
 | handoff/v015 | handoff | v015 | sha256:ec0de79b97de0feafe2bee2b7f06b9c83a2ef738da3bed4c49f0bffc90b444a3 | invalidated |
-| delivery/v010 | delivery | v010 | sha256:09d5475604c98ec5c8c40383b981953a8600c927541e12c7a317b94a9c266878 | candidate |
+| delivery/v010 | delivery | v010 | sha256:09d5475604c98ec5c8c40383b981953a8600c927541e12c7a317b94a9c266878 | approved |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -145,6 +145,8 @@ Current-handoff: v015
 | delivery/v009 | sha256:dec4db279071a0e6221d3bdb0100579cdb44e455292c04403a6a48cc2b5a6584 | komy | delivery-rep | 2027-01-01T18:31:07Z | Approve plan (Recommended) | user-turn:2027-01-01/Plan v9: Approve plan (Recommended) | delivery-rep: SLICE-015 runs on komy's Google Cloud project with the Honor X9c, inputs Q-196 to Q-198 answered |
 | handoff/v015 | sha256:ec0de79b97de0feafe2bee2b7f06b9c83a2ef738da3bed4c49f0bffc90b444a3 | komy | product-owner | 2027-01-01T18:35:35Z | Approve packet (Recommended) | user-turn:2027-01-01/Approve packet (Recommended), handoff v015 | product-owner: SLICE-015 is built as TASK-014 to TASK-018 on the hosted test copy in project inspiring-lens-519517-r6 and checked by hand on an Honor X9c, with RISK-125 and RISK-126 accepted, readings R-F and R-G, and the key deleted by 2027-01-31 at the latest |
 | handoff/v015 | sha256:ec0de79b97de0feafe2bee2b7f06b9c83a2ef738da3bed4c49f0bffc90b444a3 | komy | risk-owner | 2027-01-01T18:35:48Z | Accept both (Recommended) | user-turn:2027-01-01/Re-accept: Accept both (Recommended) | risk-owner: residual risks RISK-013, RISK-108, RISK-113, RISK-117, RISK-118, RISK-121, RISK-123, RISK-125 and RISK-126 stand accepted for SLICE-015 |
+| delivery/v010 | sha256:09d5475604c98ec5c8c40383b981953a8600c927541e12c7a317b94a9c266878 | komy | product-owner | 2027-01-01T19:11:21Z | Approve plan (Recommended) | user-turn:2027-01-01/Plan v10: Approve plan (Recommended) | product-owner: delivery v009 content plus RISK-127 for SLICE-015 (no deny rule on the test copy, Q-206) |
+| delivery/v010 | sha256:09d5475604c98ec5c8c40383b981953a8600c927541e12c7a317b94a9c266878 | komy | delivery-rep | 2027-01-01T19:11:21Z | Approve plan (Recommended) | user-turn:2027-01-01/Plan v10: Approve plan (Recommended) | delivery-rep: SLICE-015 goes on without a deny rule on the test copy, the vault guarded by server-only key use |
 
 ## Questions
 | ID | Class | Gate | Question | Answer-owner | Resolution-owner | Due | State | Answer | Receipt |
@@ -435,9 +437,10 @@ Current-handoff: v015
 | RISK-020 | risk-owner | accepted | komy | Accept all 20 | user-turn:2026-12-24/Accept all 20 | sha256:f588a36d56ca7b93b404a075066d074abccb93ea451fb9e7cd6dfa46b0a413be |
 | RISK-125 | risk-owner | accepted | komy | Accept both (Recommended) | user-turn:2027-01-01/Re-accept: Accept both (Recommended) | sha256:3bb3205d5e2f0bd2167a81e812e0bdf0dde6a522d24ee76e1cc4485cb761b715 |
 | RISK-126 | sponsor | accepted | komy | Accept both (Recommended) | user-turn:2027-01-01/Re-accept: Accept both (Recommended) | sha256:952715d2a7580b19a0ab97f22f54351e250bee85d6fcbc7687a4b5d5aae93d1c |
+| RISK-127 | risk-owner | accepted | komy | Accept (Recommended): no deny rule on the test copy, so an Owner or anyone able to grant vault key use could read vault objects, logged and alerted but not prevented | user-turn:2027-01-01/Vault risk: Accept (Recommended) | sha256:21669c74619b81adab090c662eefa2578735b355907cacc27e6fae2337503640 |
 
 ## Coverage
-Coverage: handoff v015 sha256:ec0de79b97de0feafe2bee2b7f06b9c83a2ef738da3bed4c49f0bffc90b444a3: stage=handoff nodes=231 outcomes=1 requirements=114 verified=114 sliced=114 tasks=5
+Coverage: delivery v010 sha256:09d5475604c98ec5c8c40383b981953a8600c927541e12c7a317b94a9c266878: stage=delivery nodes=227 outcomes=1 requirements=115 verified=115 sliced=115 tasks=0
 
 ## Invalidations
 | When | From-gate | Impact | Invalidated | Reason | Human | Receipt |
@@ -592,3 +595,4 @@ Coverage: handoff v015 sha256:ec0de79b97de0feafe2bee2b7f06b9c83a2ef738da3bed4c49
 | 2027-01-01T19:07:17Z | ready-with-accepted-risks | readiness-rework | delivery-slicer | gate 6 reopened by komy: Stop S9 in T-037: a deny policy needs a Google organisation and cannot be made on komy's personal project. komy chose (Q-206) to go on without it on the test copy, with vault objects encrypted by a key only the server identity may use, and the deny rule required before the live copy.; invalidated: handoff/v015 |
 | 2027-01-01T19:09:53Z | readiness-rework | slicing | delivery-slicer | gate 5 reopened by komy: Q-206 (no deny rule on the test copy) adds residual risk RISK-127 to the delivery map, so delivery v010 is needed.; invalidated: delivery/v009 handoff/v015 |
 | 2027-01-01T19:09:54Z | slicing | delivery-approval | human:komy (product-owner) | delivery v010 frozen, v009 plus RISK-127 (no deny rule on the test copy, Q-206) |
+| 2027-01-01T19:11:21Z | delivery-approval | slicing | delivery-slicer | delivery v010 approved by komy (delivery-rep) against sha256:09d5475604c98ec5c8c40383b981953a8600c927541e12c7a317b94a9c266878; draft the Now-slice handoff packet |

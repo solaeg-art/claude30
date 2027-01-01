@@ -93,6 +93,30 @@
 > - SLICE-015 and every other slice keep their order and their text. No
 >   Order number changes. SLICE-014 keeps Order 2.
 >
+> Delivery v006 (2027-01-01, gate 5 reopened by komy, "Start", meaning plan
+> part 3). Made from approved delivery v005
+> (sha256:c11fcdeb8ffafc36b6de39831e23c1b860b501886f4a6956242cf204addc35e5);
+> requirements v017 and design v011 are unchanged. Only these things change:
+> - SLICE-014 is done. TASK-010 to TASK-013 were built as T-033 (7c25a13),
+>   T-034 (68a4b5e), T-035 (6e83319) and T-036 (cdf6afd), all on
+>   kenya-rentals main at cdf6afd. Its section stays so its links and
+>   verifications keep their trace. It is listed under "Done" and nothing
+>   more is planned in it.
+> - SLICE-015 becomes the only Now slice. The WIP limit stays at 1. SLICE-001
+>   and the slices after it keep their order in Next and Later. No Order
+>   number changes. SLICE-015 keeps Order 3.
+> - SLICE-015 now carries MANIFEST assumption A-003 (from handoff v009): the
+>   real-phone parts of VER-005, VER-012, VER-024 and VER-108. FR-013,
+>   NFR-002, RISK-108 and RISK-013 are now linked. NFR-002, RISK-108 and
+>   RISK-013 come out of its Not-applicable list, and RISK-017 and NFR-005
+>   are added to it. RISK-013 applies because a real phone records a real
+>   filming place (PQ-196).
+> - SLICE-015 also takes the device and hosted-copy items carried from T-030
+>   to T-036 (listed in its Includes).
+> - Q-166 (the Google Cloud account) and Q-167 (the real phone) are now due.
+>   They are the inputs SLICE-015 needs. One new question, PQ-196, asks what
+>   the real phone may film. See "Proposed questions".
+>
 > Approved conditions every slice keeps (none is reopened here):
 > - No real person, real home or real fee in the service until the DEC-015
 >   and DEC-016 conditions hold. Those are: SPIKE-003 passed and the
@@ -137,38 +161,37 @@
 > difference.
 
 ## Now
-SLICE-014: the approved lister builds and publishes a listing, on the local
-copy. It is the second of the three parts SLICE-002 was split into (Q-165).
-It is the only Now slice, and the WIP limit stays at 1 (Q-164). It runs in
-the design's "local" environment, as SLICE-013 did: the server and database
-in the building session, every bought part on its stand-in, and a controlled
-clock (04-system-design "Deployment"). So it needs no account, cost, phone
-or person from komy. It builds on what SLICE-013 put on kenya-rentals main
-at 691d7e8 and depends on nothing in SLICE-001 (see "Dependencies and
-decoupling"). For a go-between's listing it also adds the approver's check
-of the landlord's own ID (Q-170, A-001, A-002).
+SLICE-015: the lister and approver flows of SLICE-013 and SLICE-014 run on a
+hosted test copy in Google Cloud Johannesburg (africa-south1), and are
+checked on one real Android phone. It is the third of the three parts
+SLICE-002 was split into (Q-165). It is the only Now slice, and the WIP
+limit stays at 1 (Q-164). It builds on what SLICE-013 and SLICE-014 put on
+kenya-rentals main at cdf6afd, with made-up people and homes only, and
+depends on nothing in SLICE-001 (see "Dependencies and decoupling"). It is
+the first slice that needs things only komy can give: her Google Cloud
+account with time-limited access for the building team (Q-166), and the
+real phone (Q-167). It carries A-003 (the real-phone parts of VER-005,
+VER-012, VER-024 and VER-108) and the device checks that the computer-run
+tests of T-030 to T-036 could not make.
 
 ## Next
 Ordered at outcome level. All run on local or test copies with made-up
 data, the payment stand-in or provider sandbox, and a test check-in distance
 until SLICE-001 reports.
-1. SLICE-015 - The same lister and approver flows on a hosted test copy in
-   Google Cloud Johannesburg, checked on one real Android phone. It needs
-   komy's cloud account first (Q-166, blocking before this slice only).
-2. SLICE-001 - The person in Kenya runs the check-in trial with build 0.2.0,
+1. SLICE-001 - The person in Kenya runs the check-in trial with build 0.2.0,
    and komy receives SPIKE-003 pass or fail and the at-the-home distance.
    TASK-005 is done. TASK-006, the field run, is parked unchanged until komy
    names a field week. It comes back as Now through a later delivery version.
-3. SLICE-003 - A renter judges a home without travelling (public browsing,
+2. SLICE-003 - A renter judges a home without travelling (public browsing,
    tour playback, sizes "measured by hand", facts, commute, questions,
    shortlist, live call, honest check labels).
-4. SLICE-004 - A renter reserves a home and the hold runs to its outcome
+3. SLICE-004 - A renter reserves a home and the hold runs to its outcome
    (fee on the sandbox, viewing, check-in, match against the size shown at
    payment, signing, payout or refund), with every hold path tested.
-5. SLICE-005 - The support team settles what goes wrong (mismatch alerts,
+4. SLICE-005 - The support team settles what goes wrong (mismatch alerts,
    disagreements, reports of renting elsewhere, strikes and removal,
    guardrail pause, data requests, and the monthly tape sample).
-6. SLICE-006 - komy can see the service is ready for anything real (closed
+5. SLICE-006 - komy can see the service is ready for anything real (closed
    test, deletion, backups and restore drill, breach drill, monitoring,
    readiness checklist VER-107).
 
@@ -179,6 +202,12 @@ until SLICE-001 reports.
   no pull request (Q-125). Its section below keeps `Horizon: later` only
   because the map's Horizon field has no "done" value. Nothing more is
   planned in it.
+- SLICE-014 - The approved lister builds and publishes a listing, on the
+  local copy. Built as TASK-010 (T-033, 7c25a13), TASK-011 (T-034, 68a4b5e),
+  TASK-012 (T-035, 6e83319) and TASK-013 (T-036, cdf6afd), all on
+  kenya-rentals main at cdf6afd with no pull request (Q-125). Its section
+  below keeps `Horizon: later` only because the map's Horizon field has no
+  "done" value. Nothing more is planned in it.
 
 ## Later
 Outcomes and hypotheses only.
@@ -207,8 +236,8 @@ Outcomes and hypotheses only.
 | --- | --- | --- |
 | SLICE-001 | the person in Kenya, phones and empty homes (named in Q-145); a field week (not yet given) | building is done (build 0.2.0, Q-159). Only TASK-006 waits for the field week. The one-phone check runs before the field day so the field day is not wasted |
 | SLICE-013 | the local environment only (server, database and stand-ins in the building session); the kenya-rentals repository, shared with the trial app | nothing in SLICE-001 is needed: the check-in distance is first used in SLICE-004, where a test distance stands in for it. The shared repository is decoupled by leaving the released trial build files (0.1.0, 0.1.1, 0.2.0 and the text beside each) and the trial app unchanged, so TASK-006 still uses 0.2.0 exactly as reviewed |
-| SLICE-014 | SLICE-013, which is done: approved lister accounts, landlord-only accounts awaiting their ID check (Q-175), the vault, the staff website with the logged view-only viewer, and the working-day age and alert, all on kenya-rentals main at 691d7e8; the same repository | the dependency is met. Tests seed approved made-up listers and landlord-only accounts through the SLICE-013 flows, with no hand-set states. Nothing in SLICE-001 is needed: sizes are always typed in (Q-146), so no trial result sets a default. The trial files and app stay unchanged, as for SLICE-013 |
-| SLICE-015 | SLICE-013 and SLICE-014 on the local copy; komy's Google Cloud account with billing and time-limited access for the building team (Q-166, blocking before this slice); one real Android phone (Q-167) | the flows are built and tested locally first, so only the hosted set-up and real-phone checks wait. RQ-009 checks come before a live copy, not before a test copy |
+| SLICE-014 | SLICE-013, which is done (kenya-rentals main 691d7e8) | done: built on kenya-rentals main at cdf6afd. Its tests reached every state through the SLICE-013 flows, with no hand-set states, and the trial files and app stayed unchanged |
+| SLICE-015 | SLICE-013 and SLICE-014, both done (kenya-rentals main cdf6afd); komy's Google Cloud account with billing and time-limited access for the building team (Q-166, now due, blocking before this slice starts); one real Android phone (Q-167, now due); what that phone may film (PQ-196) | the flows already pass on the local copy, so only the hosted set-up and the real-phone checks wait. If the account comes first and the phone later, the hosted set-up and its checks can run first, and the real-phone checks follow on the same test copy. Bought parts stay on their stand-ins unless the packet settles a sandbox, so no provider contract is needed. RQ-009 checks come before a live copy, not before a test copy. Nothing in SLICE-001 is needed. The trial files and app stay unchanged |
 | SLICE-003 | listings from SLICE-014 | seed made-up listings in the test copy |
 | SLICE-004 | listings and renter accounts from SLICE-014 and SLICE-003; the at-the-home distance from SLICE-001; the payment provider sandbox (RQ-006) | payment stand-in (design "Integrations"), a configurable test distance (DEC-016, Q-115), seeded listings |
 | SLICE-005 | holds from SLICE-004; live listings from SLICE-014 for the tape sample draw | seed holds in each state and seeded live listings, with a controlled clock |
@@ -229,18 +258,21 @@ Outcomes and hypotheses only.
 - SLICE-013 (done): built by the agent team in cloud Linux sessions on the
   local copy, with made-up identities only and no account, cost, phone or
   person. It is on kenya-rentals main at 691d7e8.
-- Now slice (SLICE-014): local, with the same method. No account, cost,
-  phone or person is needed. As before, the session cannot run an emulator
-  (Q-133), so screens are tested by computer-run tests. Upload resume is
-  tested with a cut connection on the computer here, and on a real phone in
-  SLICE-015. It is larger than SLICE-013, because it now also holds the
-  landlord's ID check per listing. The packet will split it into several
-  trace-linked tasks of at most 7 criteria each. The planner owns the task
-  sizes.
-- SLICE-015: needs komy's Google Cloud account with billing and
+- SLICE-014 (done): built the same way on the local copy, with no account,
+  cost, phone or person. It is on kenya-rentals main at cdf6afd. Every check
+  that needs a real phone, a real browser or a hosted copy was left for
+  SLICE-015 and is listed there.
+- Now slice (SLICE-015): needs komy's Google Cloud account with billing and
   time-limited access for the building team (Q-166). The test copy must
   stay within the USD 100 a month building ceiling (Q-121). It also needs one
-  real Android phone (Q-167). The RQ-009 checks gate only a live copy.
+  real Android phone (Q-167), and an answer on what that phone may film
+  (PQ-196). The cloud session still cannot run an emulator (Q-133), so the
+  real-phone checks are done by hand on that phone, by komy or whoever holds
+  it, following written steps, with a plain-text record as the evidence (as
+  Q-134 set for the trial). The building team can set up the hosted copy
+  and run its checks before the phone checks. The packet will split the
+  slice into trace-linked tasks of at most 7 criteria each. The planner owns
+  the task sizes. The RQ-009 checks gate only a live copy.
 - SLICE-001, parked: build 0.2.0, the check-in-only test app, is done (T-029,
   0365907, Q-159). TASK-006, the field run, waits unchanged for a field week,
   and T-029's review findings 1 to 4 stay carried to it. The live service
@@ -259,8 +291,8 @@ Outcomes and hypotheses only.
   through stand-ins, so building needs no vendor contract. Removing camera
   measuring made the listing part (SLICE-014) smaller. The tape sample adds a staff screen and
   a monthly draw to SLICE-005.
-- What only komy can unblock, and when: the Google Cloud account and one
-  real Android phone (before SLICE-015); a field week (before SLICE-001 can
+- What only komy can unblock, and when: the Google Cloud account, one real
+  Android phone and what it may film (now, before SLICE-015 starts); a field week (before SLICE-001 can
   report and return to Now); 12 testers with made-up identities (before
   SLICE-006); the payment providers' written answers (RQ-006, which Q-122
   says komy sends; this gates SLICE-007 and replies may take weeks); support
@@ -278,34 +310,42 @@ Outcomes and hypotheses only.
 No question blocks approval of this map. Answer owner: komy. The ids are
 local proposals; the lead assigns register ids.
 
-PQ-181 (product-owner), new in v005, must be answered before the SLICE-014
-execution packet is frozen. It settles three points of the landlord's ID
-check per listing (Q-170) that FR-024 (5), FR-028 (5) and NFR-008 leave open:
-- (a) Reuse. A landlord whose ID check was approved for one listing gets a
-  second listing, from the same or another agent or caretaker. Options:
-  (i) the approved check is reused, and each listing records which check it
-  relies on; (ii) every listing needs a new check. Recommendation: (i). The
-  approver then opens the ID only when it has not yet been checked, which
-  is the smaller release, and FR-028 (5) still holds for each listing.
-- (b) Refusal. The check is refused with a reason. Options: (i) the
-  landlord uploads a new ID, which is a new check, and the listing stays
-  unpublished until a check is approved; (ii) the listing is closed.
-  Recommendation: (i), the same pattern as Q-171 for registrations.
-- (c) The clock. When do the 2 working days of NFR-008 start for this
-  check? Options: (i) when the go-between's listing names the landlord
-  account and that account has its ID uploaded; (ii) when the listing is
-  submitted for publishing. Recommendation: (i), so the check can run while
-  the go-between is still filming.
-
-Class: non-blocking for this map; blocking before the SLICE-014 packet is
-frozen. Gates: SLICE-014 (TASK detail at gate 6).
-
-Carried from v004:
+Inputs SLICE-015 needs, now due. komy deferred both on 2026-12-29 until
+SLICE-015 starts. Her Q-166 answer ("Before part 3") said the lead asks again
+then, and that time is now. The lead asks both again before the SLICE-015
+packet is frozen, because the packet has to name the account and the phone
+and may have no blocking question left open.
 
 | Id | Question | Options | Recommendation | Class | Gates |
 | --- | --- | --- | --- | --- | --- |
-| Q-166 (sponsor and data-owner) | For the hosted test copy (SLICE-015): will you open, or name, a Google Cloud account with billing in Johannesburg (africa-south1), give the building team time-limited access to it, and keep it within the USD 100 a month building limit? It holds made-up data only | (a) yes, before SLICE-015 starts (b) not yet, and SLICE-015 waits | (a) when SLICE-014 is nearly done. The account is yours, and access for the building team expires by itself and is logged (design "Trust boundaries") | blocking before SLICE-015 only | SLICE-015 |
-| Q-167 (delivery-rep) | Which one real Android phone is used for the SLICE-015 checks? | (a) your own Android tablet (b) a trial phone in Kenya | (a), so the check needs no field trip. It installs the test build from a file, as in the trial | non-blocking | SLICE-015 reporting |
+| Q-166 (sponsor and data-owner), now due | For the hosted test copy: will you open, or name, a Google Cloud account with billing in Johannesburg (africa-south1), give the building team time-limited access to it, and keep it within the USD 100 a month building limit? It holds made-up data only | (a) yes, now; (b) not yet, and SLICE-015 waits | (a). The account is yours. Access for the building team expires by itself and is logged (design "Trust boundaries"), and a monthly cost alert warns you before USD 100 | blocking before SLICE-015 starts, and before its packet is frozen | SLICE-015 |
+| Q-167 (delivery-rep), now due | Which one real Android phone is used for the real-phone checks? | (a) your own Android tablet; (b) a trial phone in Kenya, used by the person there | (a), so the checks need no field trip and no one else. It installs the test build from a file, as in the trial, and the build is removed afterwards. It must have a camera and let you install an app from a file | blocking before its packet is frozen | SLICE-015 |
+
+PQ-196 (data-owner), new in v006. What may the real phone film? VER-005
+and VER-024 need a real tour and street clip filmed with the live camera,
+and FR-005 stamps each with the place it was filmed. On the test copy that
+place goes into the vault. If the phone is komy's tablet, the place is where
+she is, which is real personal data, and the video shows a real room. Until
+now the rule has been made-up people and homes only (DEC-015, DEC-016; for
+the trial, no camera video of any real place, Q-126).
+- Options: (a) film only a plain wall or floor, with no person, face,
+  document, window or street in view, and delete every test video and its
+  filming place from the test copy when SLICE-015 ends; (b) also hide the
+  real place by using a fake-location test app on the phone (it needs a
+  Google account on the phone, as Q-130 allowed for the trial phones);
+  (c) film somewhere other than a home, under (a).
+- Recommendation: (a). It keeps the test small, keeps faces and belongings
+  out, and the filming place lives only in the vault, where only the
+  server's identity can read it, until it is deleted.
+- Class: non-blocking for this map; blocking before the SLICE-015 packet is
+  frozen. Gates: SLICE-015.
+
+Answered since v005:
+- PQ-181 became Q-181: reuse the landlord's approved check, upload again
+  while the listing waits, and the clock starts once the ID is uploaded.
+- Q-182 and Q-184 to Q-195, komy's choices for and while SLICE-014 was
+  built. Q-183 (an agent naming a landlord who is an approved lister) stays
+  open, before SLICE-007.
 
 Answered since v002:
 - Q-159 (option C, a check-in-only build): done as build 0.2.0.
@@ -314,7 +354,7 @@ Answered since v002:
 - Q-165 ("Split into three (Recommended)").
 - Q-166 ("Before part 3": komy opens or names the cloud account before
   SLICE-015 starts, and the lead asks again then) and Q-167 ("Decide
-  later", before SLICE-015). The table rows above are kept for reference.
+  later", before SLICE-015). Both are now due and asked again above.
 - Q-170 ("Per listing") and Q-171 ("Whole registration"), which shape the
   landlord's ID check in SLICE-014.
 
@@ -344,22 +384,22 @@ Not-applicable: RISK-105 - no listing, address or travel time exists yet; RISK-1
 ## SLICE-014 - The approved lister builds and publishes a listing, on the local copy (SLICE-002 part 2)
 Owning-gate: 5
 Links: OUTCOME-001, BR-001, BR-003, BR-004, BR-007, BR-010, BR-011, BR-014, FR-003, FR-004, FR-005, FR-006, FR-007, FR-008, FR-009, FR-011, FR-013, FR-024, FR-027, FR-028, FR-035, NFR-002, NFR-003, NFR-005, NFR-008, NFR-013, CON-001, CON-002, CON-006, CON-008, RISK-002, RISK-003, RISK-007, RISK-013, RISK-017, RISK-103, RISK-106, RISK-108, RISK-117, RISK-121, RISK-123, ADR-001, ADR-003, ADR-004, ADR-005, ADR-007, ADR-009, DEC-014, DEC-015
-Horizon: now
+Horizon: later
 Order: 2
 Actor-outcome: The made-up lister approved in SLICE-013 follows the guided listing steps in the app. They film the tour (3 to 8 minutes, or up to 12 for homes with more than 4 bedrooms) and the street clip only from the live camera, and both upload resumably. For each area they type the floor area measured with a tape (with an odd-shape note where the main rectangle was measured) and mark that area's moment in the tour, and every size is labelled "measured by hand". They fill in the living facts and the checklist, and get the tenant's permission code where the home is occupied. When an agent or caretaker lists, the listing names the landlord's own account (opened with phone and ID in SLICE-013 and shown "awaiting approval", Q-175). The approver or the named backup then checks that landlord's ID in the staff website, view-only with each view logged, and approves or refuses the check with a reason in one decision (Q-170; Q-171 by analogy). The check's age counts in working days with the same alert, within 2 working days (NFR-008, R-B, R-C), and the result is recorded with date and decider (FR-024 (5), FR-028 (5)). The landlord's own account approves the listing, which also covers the ownership proof uploaded for it (FR-028 (6)), and pays no subscription (FR-028, BR-007, Q-051). The lister pays the subscription on the payment stand-in and publishes a listing with the verified badge. A go-between's listing cannot go live until the landlord's ID check is approved and the landlord has approved the listing. Publishing is refused while a step is incomplete or an area has no tour point. Marking the home rented closes the listing, and relisting needs a new tour, which clears the tour points.
-Includes: the local environment, stand-ins (payment, text messages, local object store for media) and a controlled clock, as in SLICE-013; no measuring module, no camera measuring step and no measuring switch (DEC-014, DEC-015, ADR-004); the filming location stamp kept in the vault (FR-005); subscription grace of 7 days before listings stop (Q-093); upload resume tested with a cut connection on the computer, and on a real phone in SLICE-015; made-up homes only; verifications VER-001 (publishing part), VER-003 to VER-008 (VER-007 for completeness and the 5% boundary on test data), VER-010, VER-012, VER-024, VER-025 (landlord-ID part: the landlord's ID reached by no account other than an approver or backup session, the listing agent or caretaker included), VER-031, VER-037, VER-040 (landlord-ID part: the check recorded by the approver or backup only, with decision, date, decider and any reason), VER-042 (this slice's screens), VER-043 (with the check that the landlord's own account is never charged a subscription), VER-050, VER-051 (the landlord ID check's age in working days and its alert), VER-058 (computer-run part), VER-108. Carried assumptions A-001 and A-002 (readiness-007 F-033, readiness-008 F-034): these landlord-ID and no-subscription items. Carried from T-030 to T-032 (SLICE-013 build): every listing action is refused by the server for an account that is not an approved lister of the right role, not only by the app (T-030 review info 10); the landlord-only account reaches the approver only as a per-listing check and never through its account state or the registration queue (T-031 review finding 4, Q-175); the landlord's ID is released only while its check awaits a decision (T-032 lead resolution, least release); the typed ID number is not shown to the approver (Q-178); the existing logged view-only viewer with pdf.js is reused (Q-179); the result message goes in the language recorded when the landlord's ID was submitted (T-032 lead resolution); the removed-person check already runs on landlord-only sign-ups (readiness-008 F-035, T-031); one made-up ID kind until Q-169 is answered (before SLICE-007). PQ-181 settles reuse, refusal and the clock of the landlord ID check before this slice's packet is frozen.
+Includes: the local environment, stand-ins (payment, text messages, local object store for media) and a controlled clock, as in SLICE-013; no measuring module, no camera measuring step and no measuring switch (DEC-014, DEC-015, ADR-004); the filming location stamp kept in the vault (FR-005); subscription grace of 7 days before listings stop (Q-093); upload resume tested with a cut connection on the computer, and on a real phone in SLICE-015; made-up homes only; verifications VER-001 (publishing part), VER-003 to VER-008 (VER-007 for completeness and the 5% boundary on test data), VER-010, VER-012, VER-024, VER-025 (landlord-ID part: the landlord's ID reached by no account other than an approver or backup session, the listing agent or caretaker included), VER-031, VER-037, VER-040 (landlord-ID part: the check recorded by the approver or backup only, with decision, date, decider and any reason), VER-042 (this slice's screens), VER-043 (with the check that the landlord's own account is never charged a subscription), VER-050, VER-051 (the landlord ID check's age in working days and its alert), VER-058 (computer-run part), VER-108. Carried assumptions A-001 and A-002 (readiness-007 F-033, readiness-008 F-034): these landlord-ID and no-subscription items. Carried from T-030 to T-032 (SLICE-013 build): every listing action is refused by the server for an account that is not an approved lister of the right role, not only by the app (T-030 review info 10); the landlord-only account reaches the approver only as a per-listing check and never through its account state or the registration queue (T-031 review finding 4, Q-175); the landlord's ID is released only while its check awaits a decision (T-032 lead resolution, least release); the typed ID number is not shown to the approver (Q-178); the existing logged view-only viewer with pdf.js is reused (Q-179); the result message goes in the language recorded when the landlord's ID was submitted (T-032 lead resolution); the removed-person check already runs on landlord-only sign-ups (readiness-008 F-035, T-031); one made-up ID kind until Q-169 is answered (before SLICE-007). PQ-181 settles reuse, refusal and the clock of the landlord ID check before this slice's packet is frozen. Status (v006): done. TASK-010 is T-033 (7c25a13), TASK-011 is T-034 (68a4b5e), TASK-012 is T-035 (6e83319) and TASK-013 is T-036 (cdf6afd), all on kenya-rentals main at cdf6afd, each passed by the building team's review and test, with komy's data-owner sign-off on the no-leak checks (Q-187, Q-191, Q-192, Q-195). Owner choices made for and while building: Q-181, Q-182 and Q-184 to Q-195 (Q-183 stays open, before SLICE-007), including the 7-day limit before a recording must be filmed again (Q-186), one size per bedroom and expo-video for tour points (Q-188), the landlord approving again after a change and seeing the exact address (Q-190), asking again about a tenant at relisting (Q-193), and the reversed-payment cases (Q-194, Q-195). Carried to SLICE-015: A-003 and the device and hosted-copy checks of T-033 to T-036 (listed in SLICE-015). A-005 was built in TASK-012 (T-035).
 Dependencies: SLICE-013, which is done (kenya-rentals main 691d7e8): approved listers, landlord-only accounts awaiting their ID check, the vault, the staff website and its viewer, and the working-day age and alert exist. Tests reach every state through those flows, with no hand-set states. Nothing in SLICE-001 is needed: sizes are always typed in (Q-146). The trial files and app stay unchanged, as for SLICE-013.
 Not-applicable: RISK-105 - no exact address or travel time is shown to anyone in this slice, that is SLICE-003 and SLICE-004; RISK-107 - made-up data only, and the lawyer's hosting check is a SLICE-007 condition; RISK-109 - support staffing is named before SLICE-007; RISK-110 - deletion and restore are SLICE-006; RISK-116 - no reservation payment exists; ADR-002 - no hold exists, and the effect of a withdrawn tenant permission on a hold (E24) is tested in SLICE-004; ADR-006 - no check-in happens; ADR-008 - nothing is hosted, and the hosted test copy is SLICE-015; NFR-004 - the breach drill is SLICE-006; NFR-010 - data requests are handled in SLICE-005; NFR-011 - availability is measured in SLICE-006; CON-005 - only made-up records exist, and keeping real records is SLICE-006; RISK-001 - no reservation fee is paid; RISK-004 - the subscription runs only on the payment stand-in, and payment authorisation is a SLICE-008 condition; RISK-005 - estate-agent status is a legal question for before SLICE-007; RISK-009 - the legal re-check is before SLICE-008; RISK-010 - Qatar is SLICE-012; RISK-011 - renter checks are in SLICE-004, and whether one approver and a backup keep to 2 working days at real volume is a staffing matter for before SLICE-007 (Q-094), while this slice only tracks and tests each made-up check's age; RISK-014 - tax treatment is before SLICE-008; RISK-015 - landlord supply is tested in the pilot SLICE-007; RISK-113 - every bought part is a stand-in here, and real providers are first used in SLICE-015; RISK-118 - nothing is hosted, and the region is set up in SLICE-015; RISK-006 - data-protection registration duties are checked before SLICE-007
 
 ## SLICE-015 - The lister and approver flows run on a hosted test copy and a real Android phone (SLICE-002 part 3)
 Owning-gate: 5
-Links: OUTCOME-001, BR-014, FR-001, FR-005, NFR-003, NFR-013, CON-002, CON-008, RISK-113, RISK-117, RISK-118, RISK-121, RISK-123, ADR-001, ADR-004, ADR-005, ADR-008, ADR-009
-Horizon: next
+Links: OUTCOME-001, BR-014, FR-001, FR-005, FR-013, NFR-002, NFR-003, NFR-013, CON-002, CON-008, RISK-013, RISK-108, RISK-113, RISK-117, RISK-118, RISK-121, RISK-123, ADR-001, ADR-004, ADR-005, ADR-008, ADR-009
+Horizon: now
 Order: 3
-Actor-outcome: komy sees the flows of SLICE-013 and SLICE-014 working on a hosted test copy in Google Cloud Johannesburg (africa-south1), with made-up identities and homes only. A made-up lister on one real Android phone signs up, is approved in the staff website, and films, uploads and publishes a listing. An upload interrupted by turning data off resumes with no refilming and no duplicate. The vault on the test copy can be read only by the server's identity.
-Includes: the test copy set up as the design's "Deployment" describes (Cloud Run, Cloud SQL for PostgreSQL, file store and vault buckets, keys and secrets in the region), with the building team's access time-limited and logged; made-up data only, with no live-copy intake switch on a test copy; the test build installed from a file on the real phone, with no store release; the text-message and video providers used through their sandboxes or kept on stand-ins, as the packet settles; the monthly cost kept within USD 100 (Q-121); verifications VER-058 (real phone), VER-059, VER-111 (test copy set-up part), VER-112 (test copy).
-Dependencies: SLICE-013 and SLICE-014 working on the local copy; komy's Google Cloud account with billing and time-limited access for the building team (Q-166, blocking before this slice); one real Android phone (Q-167). The trial files and app stay unchanged.
-Not-applicable: RISK-107 - the test copy holds only made-up data, and the lawyer's hosting check is a SLICE-007 condition; RISK-110 - deletion and restore are SLICE-006; RISK-116 - no reservation payment exists; NFR-004 - the breach drill is SLICE-006; NFR-011 - availability is measured in SLICE-006; CON-005 - only made-up records exist; RISK-001 - no reservation fee is paid; RISK-015 - landlord supply is tested in the pilot SLICE-007; RISK-108 - the test build is installed from a file, not a store release; ADR-002 - no hold exists; ADR-006 - no check-in happens; NFR-002 - tour length is built and tested in SLICE-014, and this slice only reruns the flow; NFR-010 - data requests are handled in SLICE-005; CON-001 - Kenya build only; CON-006 - only made-up data is held, and notices and consent screens are checked for real data in SLICE-006; RISK-003 - only made-up homes are filmed, and the occupied-home rule is built in SLICE-014; RISK-006 - data-protection registration duties are checked before SLICE-007; RISK-007 - the test copy holds only made-up IDs, accounts and videos, and the vault set-up is checked under RISK-121; RISK-009 - the legal re-check is before SLICE-008; RISK-010 - Qatar is SLICE-012; RISK-013 - only made-up homes are listed, so no real home location exists; RISK-105 - no exact address or travel time is shown, that is SLICE-003 and SLICE-004; RISK-106 - only made-up IDs exist, and the vault set-up is checked under RISK-121
+Actor-outcome: komy sees the flows of SLICE-013 and SLICE-014 working on a hosted test copy in Google Cloud Johannesburg (africa-south1), with made-up identities and homes only. A made-up lister on one real Android phone signs up, picks a made-up ID from the phone's files, is approved in the staff website, and films the tour and street clip with the live camera, types in the sizes and marks their tour moments, and publishes a listing. The phone refuses a stored video, and no step measures a size with the camera. An upload interrupted by turning data off resumes with no refilming and no duplicate. The tour plays back on the phone. The vault on the test copy can be read only by the server's identity, and the staff website works in a current browser.
+Includes: the test copy set up as the design's "Deployment" describes (Cloud Run, Cloud SQL for PostgreSQL, file store and vault buckets, keys and secrets in the region), with the building team's access time-limited and logged; made-up data only, with no live-copy intake switch on a test copy; the app and the staff website reach the test copy over HTTPS, replacing the local copy's plain HTTP on 127.0.0.1 (T-030 review info 9, T-034); the test-only stand-in entries (tenant withdrawal, payment stand-in) are absent from the test copy's settings unless the packet names a guarded way to keep them, since they carry no sign-in (T-036 review info 6 and 23); the limit on code requests also counts by source address (T-030 review notes); the vault key, the staff second-factor key and the marker secret sit in the cloud key and secret services with the deny rules and audit logs, not beside the data as on the local copy (T-031 review info 8, T-032 review info 8, VER-112); the test build installed from a file on the real phone, with no store release, and removed afterwards; the text-message and video providers used through their sandboxes or kept on stand-ins, as the packet settles, so no real phone number receives a code; the payment stand-in for the subscription; the monthly cost kept within USD 100 (Q-121). Carried assumption A-003 (handoff v009): the real-phone parts of VER-005 (trying to add a stored video from the phone is refused, and each tour carries its date and filming place), VER-012 (no step on the phone measures a size with the camera, and every size shows "measured by hand"), VER-024 (tours filmed on the phone just under and over the length limits are refused or accepted as the rule says) and VER-108 (on the phone: no measuring switch, a filming setting changed on the server takes effect without a new build, the previous app build works against the current server, and the forced-update screen shows; the iPhone part stays with SLICE-011). Device checks carried from T-030 to T-036, which the computer-run tests could not make: the document picker on the phone, including that no copy of a document stays on the phone (T-031 review info 6); the camera and recording on the phone, with the permission prompts, real location, private phone storage, stopping the recording when the screen is left, and the gallery refused (T-033 review info 17, T-033 and T-036 not-checked lists); the phone clock only as a fallback to the server clock (T-033 review low 19); a real network cut during upload; video playback, scrubbing to a moment and playing from a stored point with WAKE_LOCK and ACCESS_NETWORK_STATE blocked (T-034 review info 4); the merged Android manifest of the built app, checked for the allowed permissions only (T-034, T-036); Swahili shown correctly on the phone; PDFs that need the JBIG2 or QCMS (colour-profile) paths in the staff viewer (T-032 review info 13); and the staff website in a real current browser, with the note that staff need a current browser, because a request without Fetch Metadata is refused the document (T-032 review low 12, T-035 and T-036 not-checked lists). Evidence: the building team checks the test copy; the real-phone checks are made by hand on the phone from written steps, with a plain-text record that leaves out names, places, addresses and phone numbers, and no screenshot of a document (as Q-134 and Q-137 set for the trial). What the phone films follows PQ-196: the listings stay made-up, but the filming place the phone records is real, so it is kept only in the vault and deleted with the test videos when the slice ends (RISK-013). Verifications: VER-005 (real phone), VER-012 (real phone), VER-024 (real phone), VER-058 (real phone), VER-059, VER-108 (real phone), VER-111 (test copy set-up part), VER-112 (test copy).
+Dependencies: SLICE-013 and SLICE-014, both done (kenya-rentals main cdf6afd); komy's Google Cloud account with billing and time-limited access for the building team (Q-166, now due, blocking before this slice starts); one real Android phone (Q-167, now due); what that phone may film (PQ-196). The trial files and app stay unchanged.
+Not-applicable: RISK-017 - this slice checks only that sizes are typed in and labelled on a real phone, and whether they are right is checked by tape in SLICE-004, SLICE-005 and SLICE-007; NFR-005 - the same reason; RISK-107 - the test copy holds only made-up data, and the lawyer's hosting check is a SLICE-007 condition; RISK-110 - deletion and restore are SLICE-006; RISK-116 - no reservation payment exists; NFR-004 - the breach drill is SLICE-006; NFR-011 - availability is measured in SLICE-006; CON-005 - only made-up records exist; RISK-001 - no reservation fee is paid; RISK-015 - landlord supply is tested in the pilot SLICE-007; ADR-002 - no hold exists; ADR-006 - no check-in happens; NFR-010 - data requests are handled in SLICE-005; CON-001 - Kenya build only; CON-006 - only made-up data is held, and notices and consent screens are checked for real data in SLICE-006; RISK-003 - only made-up homes are filmed, and the occupied-home rule is built in SLICE-014; RISK-006 - data-protection registration duties are checked before SLICE-007; RISK-007 - the test copy holds only made-up IDs, accounts and videos, and the vault set-up is checked under RISK-121; RISK-009 - the legal re-check is before SLICE-008; RISK-010 - Qatar is SLICE-012; RISK-105 - no exact address or travel time is shown, that is SLICE-003 and SLICE-004; RISK-106 - only made-up IDs exist, and the vault set-up is checked under RISK-121
 
 ## SLICE-003 - A renter judges a home without travelling, without an account
 Owning-gate: 5

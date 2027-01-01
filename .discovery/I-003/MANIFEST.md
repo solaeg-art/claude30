@@ -10,12 +10,12 @@
 Initiative: I-003
 Title: Rental home app with checked video tours (Kenya first, Qatar later)
 Created: 2026-12-18T08:27:53Z
-Status: slicing
-Current-owner: delivery-slicer
+Status: delivery-approval
+Current-owner: human:komy (product-owner)
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: gate 5 reopened by komy: SLICE-014 done (TASK-010 to TASK-013, kenya-rentals main cdf6afd). Re-slice so SLICE-015 (the same flows on a hosted test copy, checked on one real Android phone) becomes the Now slice, carrying A-003 (real-phone parts of VER-005, VER-012, VER-024, VER-108) and the device checks carried from T-030 to T-036.; invalidated: delivery/v005 handoff/v009 → next: delivery-slicer
+Latest-handoff: delivery v006 frozen, SLICE-014 done, SLICE-015 Now with A-003 and the carried device checks → next: human:komy (product-owner)
 
 ## Profile
 Profile: sensitive
@@ -102,6 +102,7 @@ Current-handoff: v009
 | handoff/v008 | handoff | v008 | sha256:588568886cd9365b765332246c8808bdebab5f74ef1d63d9616ccbd7e22731fd | invalidated |
 | delivery/v005 | delivery | v005 | sha256:c11fcdeb8ffafc36b6de39831e23c1b860b501886f4a6956242cf204addc35e5 | invalidated |
 | handoff/v009 | handoff | v009 | sha256:7e79e2d9c69ca75eb425c8e780266ba132c9e8f4d5d2c4256cefed2762f71b3e | invalidated |
+| delivery/v006 | delivery | v006 | sha256:67ae06555f4e375d7e05ae37567f992d7456058bc832531decf158d1c6838abb | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -327,6 +328,9 @@ Current-handoff: v009
 | Q-193 | non-blocking | 6 | T-036 (TASK-013): at relisting, is the lister asked again whether a tenant lives there (new tenant code needed), and is the subscription and publishing plan approved (grace ends 00:00 Kenya time at the start of day 8)? | komy | lead | before T-036 starts | answered | Yes, ask again (Recommended). Approve plan (Recommended). | komy; user-turn:2027-01-01/Yes ask again, Approve plan (both Recommended) |
 | Q-194 | non-blocking | 6 | T-036: when a landlord's first subscription payment is reversed after the listing went live, does the listing get the 7-day grace or is it hidden at once (treated as never paid)? | komy | lead | before T-036 review pass 2 | answered | No grace, hide at once (Recommended): a reversed first payment is treated as never paid | komy; user-turn:2027-01-01/No grace, hide at once (Recommended) |
 | Q-195 | non-blocking | 6 | T-036: when an earlier month is reversed while a later month is already paid, is the listing hidden after the grace until the missing month is paid (review pass 2 info 27)? Also sign off AC7 as data-owner and put task 13 on main? | komy | lead | before T-036 merge | answered | Hide after grace (Recommended): the missing month counts as unpaid and the listing is hidden after the grace until it is paid. Sign off (Recommended). Put it on main (Recommended). | komy; user-turn:2027-01-01/Hide after grace, Sign off, Put it on main (all Recommended), T-036 |
+| Q-196 | blocking | 6 | SLICE-015 now due (Q-166 follow-up): komy opens or names a Google Cloud account with billing in africa-south1 (Johannesburg), gives the building team time-limited, logged access, and keeps it within USD 100 a month (Q-121). | komy | lead | before the SLICE-015 packet is frozen | open | — | none |
+| Q-197 | blocking | 6 | SLICE-015 now due (Q-167 follow-up): which real Android phone is used for the real-phone checks? It needs a camera and must allow installing an app from a file, and the test build is removed afterwards. | komy | lead | before the SLICE-015 packet is frozen | open | — | none |
+| Q-198 | blocking | 6 | PQ-196 (data-owner): on a real phone the tour and clip show a real room stamped with the real filming place. Options: (a) film only a plain wall or floor, with no people, documents, windows or street, and delete the videos and places when the slice ends, (b) also use a fake-location app, which needs a Google account on the phone, (c) film somewhere other than a home. | komy | lead | before the SLICE-015 packet is frozen | open | — | none |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |
@@ -540,3 +544,4 @@ Coverage: handoff v009 sha256:7e79e2d9c69ca75eb425c8e780266ba132c9e8f4d5d2c4256c
 | 2026-12-31T08:45:12Z | readiness-review | handoff-approval | human:komy (product-owner) | reviews/readiness-009.md READY on handoff v009 (sha256:7e79e2d9c69ca75eb425c8e780266ba132c9e8f4d5d2c4256cefed2762f71b3e), low findings F-037 to F-042 |
 | 2026-12-31T08:45:40Z | handoff-approval | ready | lead | handoff v009 approved by komy (product-owner) against sha256:7e79e2d9c69ca75eb425c8e780266ba132c9e8f4d5d2c4256cefed2762f71b3e |
 | 2027-01-01T08:27:28Z | ready | slicing | delivery-slicer | gate 5 reopened by komy: SLICE-014 done (TASK-010 to TASK-013, kenya-rentals main cdf6afd). Re-slice so SLICE-015 (the same flows on a hosted test copy, checked on one real Android phone) becomes the Now slice, carrying A-003 (real-phone parts of VER-005, VER-012, VER-024, VER-108) and the device checks carried from T-030 to T-036.; invalidated: delivery/v005 handoff/v009 |
+| 2027-01-01T08:33:12Z | slicing | delivery-approval | human:komy (product-owner) | delivery v006 frozen, SLICE-014 done, SLICE-015 Now with A-003 and the carried device checks |

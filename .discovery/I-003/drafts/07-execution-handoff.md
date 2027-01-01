@@ -265,7 +265,7 @@ Residual risks linked to this slice (MANIFEST.md "Risks"):
 
 Residual exposure accepted by its owner for this slice, to be recorded with
 the handoff approval (not as a new delivery version):
-- RISK-125 (risk-owner), defined under "Slice risks", accepted through Q-199: komy, "Accept, delete within 30 days (Recommended)",
+- RISK-125 (risk-owner), defined in the delivery map's "Slice risks", accepted through Q-199: komy, "Accept, delete within 30 days (Recommended)",
   receipt user-turn:2027-01-01/Accept, delete within 30 days (Recommended):
   the building team's key does not expire by itself and has no second factor,
   and its Editor role can run code as the server's identity, so the vault
@@ -276,7 +276,7 @@ the handoff approval (not as a new delivery version):
 
 Residual exposure needing the sponsor's acceptance at handoff approval,
 together with the Q-199 acceptance (not accepted here):
-- RISK-126 (sponsor), defined under "Slice risks", accepted through Q-203 ("Accept (Recommended)", receipt user-turn:2027-01-01/Cost risk: Accept (Recommended)), to be recorded with the handoff approval: the budget alert warns but does not stop spending. A leaked
+- RISK-126 (sponsor), defined in the delivery map's "Slice risks", accepted through Q-203 ("Accept (Recommended)", receipt user-turn:2027-01-01/Cost risk: Accept (Recommended)), to be recorded with the handoff approval: the budget alert warns but does not stop spending. A leaked
   key or a wrong size could spend past USD 100 a month before anyone acts.
   After the slice the test copy keeps running (Q-201) and only komy can act
   on it. RISK-117, as accepted on 2026-12-24, covers an uncertain estimate,
@@ -586,30 +586,9 @@ Open-questions: none
 | AC5 | Last, komy deletes the building-team key and removes `GCP_PRIVATE_KEY` from the cloud environment, following her steps. Her console shows no key left for that service account. A call made with the deleted key is refused. This happens after AC1, when the slice ends, or 30 days after the first key was made if that comes first (Q-199). A replacement key made under S7 has the same latest date | VER-112 | komy's cloud console by hand; a building session still holding the old sign-in | the deleted key | zero keys listed; call refused | hand check by komy with a plain-text record, plus one refused call | data-owner |
 
 ## Slice risks
-Two residual risks this slice adds. komy accepted both (Q-199, Q-203). The
-lead records each acceptance with the handoff approval.
-
-## RISK-125 - The building team's cloud key does not expire by itself, has no second factor, and its Editor role can act as the server
-Owning-gate: 6
-Links: SLICE-015, TASK-014, TASK-015, TASK-018, NFR-003, RISK-121, ADR-005
-Verification: VER-112
-Statement: The key of `building-team@inspiring-lens-519517-r6.iam.gserviceaccount.com` does not expire by itself, because a personal account has no organisation and the setting that makes keys expire needs one; it has no second factor, so anyone who gets its text can act as the building team on project `inspiring-lens-519517-r6`, including starting paid services, until it is deleted; and its Editor role can run code as the server's own identity, so the vault deny rule does not separate the building team from the test copy's vault by that route. Delivery v006 says "time-limited", and the design's Cloud console row says "Google accounts with second factor".
-Likelihood: low
-Impact: medium
-Treatment: accept, as komy chose in Q-199: the key is deleted when the slice ends or 30 days after the first key is made, whichever comes first (by 2027-01-31 at the latest), and a replacement key made under S7 keeps that date; the key's value never appears in the repository, evidence, logs, command output or chat (Build-test-constraints (2), S7); the project's admin activity log records every change the key makes; the test copy holds made-up data and the plain-wall videos Q-198 allows only; acceptance is the risk-owner's decision
-Acceptance-owner: risk-owner
-Residual: yes
-
-## RISK-126 - A leaked key or a wrongly sized service could spend past USD 100 a month before anyone acts
-Owning-gate: 6
-Links: SLICE-015, TASK-014, TASK-015, TASK-018, RISK-117, RISK-125
-Verification: VER-111
-Statement: komy's budget alert on project `inspiring-lens-519517-r6` warns at USD 100 but does not stop spending, so a leaked building-team key or a wrongly sized service could spend past the USD 100 a month building-phase limit (Q-121) before anyone acts; after the slice the test copy keeps running (Q-201) and only komy can act on it. RISK-117 covers an uncertain estimate, not spending started with a leaked credential.
-Likelihood: low
-Impact: medium
-Treatment: accept, as komy chose in Q-203 as sponsor; limits in the packet: the key's latest date (Q-199, RISK-125), S7, the USD 80 forecast limit and scale-down in S8, the forecasts in TASK-014 AC6 and TASK-018 AC4, and komy's written steps for pausing the test copy herself; acceptance is the sponsor's decision
-Acceptance-owner: sponsor
-Residual: yes
+RISK-125 and RISK-126 are defined in the delivery map, section "Slice risks"
+(delivery v007). komy accepted both (Q-199, Q-203). The lead records each
+acceptance with the handoff approval.
 
 ## Questions register (ids assigned by the lead)
 | Id | Question | State | Class | Needed by |

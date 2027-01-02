@@ -68,3 +68,4 @@ The lead recorded these from komy's own answers in chat on 2026-12-21.
 - 2027-01-02: TASK-070 (T-100) merged as kenya-poultry PR 83 (0f63a72) under this approval, after one review pass, the tester and CI passed (7029 passed, 7 skipped, no re-run); komy's K1 receipt for the three page lines recorded in the task file.
 - 2027-01-02: K4 (TASK-071's one EMAIL_TIMEOUT line in config/settings/base.py) answered by komy: "Allow it (Recommended)" (receipt user-turn:2027-01-02/Allow it (Recommended)); told that I-001's own mails also give up after 10 silent seconds.
 - 2027-01-02: TASK-071 K3 answered by komy: "Allow it (Recommended)" for one added line in each of two kept tests (task058 and task061, 3 cases) moving the test clock 16 minutes on; T-101 spec approved under this approval.
+- 2027-01-02 — T-101 (TASK-071) PR 84: CI job failed outside the flake rule; komy chose one unchanged re-run (user-turn:2027-01-02/Re-run once (Recommended)).

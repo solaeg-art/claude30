@@ -1,0 +1,2 @@
+oc.sh: agent=reviewer model=opencode-go/minimax-m3 ceiling=2400s idle=600s server=http://localhost:4096 session=new auto=0
+oc.sh: session=ses_d29a6c2bdffeMD1bTQ5fJv1ahJ

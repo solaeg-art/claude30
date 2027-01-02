@@ -1,0 +1,893 @@
+I'll start by loading my role contract and the task record.I need a filesystem/bash tool. Let me check what's available for reading local files directly — I have `read`, `glob`, `grep` tools outside code mode.Now let me read the patch and the diff-stat.Now let me read the packet section TASK-070 and ADR-014.Now let me check the ADR-014 "Slice-wide fixed decisions" section fully, plus whether there's a protected paths list.Let me read the full Prohibited-paths line 52 and check the "Protected paths" list, and also check whether the kenya-poultry tree is readable (probably not).The kenya-poultry tree is not readable (as expected). Let me get the full prohibited path text and the tail of line 52.The line is truncated at 2000 chars. Let me look at the handoff manifest/other artifacts for the remaining prohibited paths list (protected paths) — maybe another file in the v056 artifacts dir.The two patches look the same (whole-1 = senior-dev-1 presumably). Now let me check DEC-016 for switch details, and also verify the address_limit.py `os` import exists (the patch references `os.environ` in `front_door_name` — need `os` imported in that module).
+
+Let me check the patch context of address_limit.py more carefully. The `_front_door()` function already used `os.environ`, so `os` is imported. Fine.
+
+Let me now check key details:
+1. Does `client.py` have `import` for `settings`? The patch adds `ai_key()`/`ai_model()` using `settings` — `settings` was already used in `_real_messages_kwargs`, so imported.
+2. `address_limit.py` — `os` already used.
+
+Let me check DEC-016 and confirm ADR-014 details.Now let me analyze the critical logic issues. Key concerns:
+
+**1. `views.public_on()` — the switch is checked per-call via `launch_checks.refusals()`.** This is fine, but a critical issue: `public_on()` is used by `templatetags/planner_nav.py` and views. But does the planner's address gating actually depend on `public_on()`, or does it read settings directly somewhere? The packet says views and the nav read `public_on()`. OK.
+
+**2. Big issue: `refusals()` is called on every `public_on()` call — reading settings. Fine.**
+
+**3. The `apps.py ready()` log line — `logging.getLogger(__name__).warning(...)`.** The log line format is `"planner: closed: %s; setting %s"`. Test asserts `f"planner: closed: {NAMES[missing]}; setting {missing}"`. OK. But the requirement says "a process started in production with a setting missing writes a log line holding the refusal name and the setting's name, and no value." OK.
+
+But: `ready()` runs in `apps.py` — does it run for the web process? Yes, AppConfig.ready(). Note constraint: "must not raise or read a database for these checks" — it doesn't.
+
+**4. Critical check: is `ready()` even called when ENVIRONMENT == production?** `launch_checks.refusals()` checks `settings.ENVIRONMENT`. But in `apps.py` ready(), settings may be configured. OK.
+
+**5. Important: does the check use `picture_provider.is_production()`?** No — it uses `settings.ENVIRONMENT == "production"`. Good, matches constraint.
+
+**6. Now the significant issue — `settings.ENVIRONMENT`.** Is the environment setting actually named `ENVIRONMENT`? The task's Traps say "Production" here must be the environment setting. Let me verify the setting name used in the repo. I can't read the repo. Let me check the handoff or other artifacts for the environment setting name.
+
+Let me grep the discovery folder for the environment setting name.`ENVIRONMENT` is confirmed as the environment setting name (config/settings/production.py sets `ENVIRONMENT = "production"`, test.py sets `ENVIRONMENT == "test"`). Good.
+
+Now let me examine the design v040 ADR-014 for exact wording on the three checks and the front-door reading.Let me read the full ADR-014 from design v040 to see the whole decision text, especially about where the settings are read and the naming.The ADR-014 text is truncated but consistent with what I have. Now let me carefully analyze the patch for defects.
+
+Key analysis points:
+
+**A. `views.public_on()` now calls `launch_checks.refusals()` on every call.** `refusals()` calls `client.ai_key()`, `client.ai_model()`, `address_limit.front_door_name()`. These are cheap reads. But `public_on()` is called in request paths. Not a defect per se.
+
+**B. Critical: `front_door_name()` reads `PLANNER_FRONT_DOOR` from settings first, then env.** The check names `NAKURU_PLANNER_FRONT_DOOR` — matches ADR-014 (settings name `PLANNER_FRONT_DOOR`, env `NAKURU_PLANNER_FRONT_DOOR`). The check reads the same place as the address rule. Good.
+
+**C. Critical concern: `client.ai_key()` — but the real path `_real_answer` previously read `getattr(settings, "PLANNER_AI_CREDENTIAL", None)` WITHOUT strip. Now it's `ai_key()` which strips. Implementer note 2 says this is intentional — "The real Claude path now also strips spaces from the key and model". Is this acceptable? The constraint says the checks must read exactly what the real Claude path reads, one shared reading, not a second copy. Stripping is needed for "spaces only counts as missing". But wait — the key is used as `api_key` in the anthropic client. Stripping whitespace from an API key is harmless in practice. However, this changes `client.py` behavior beyond a pure "shared read". Hmm, but it's necessary: if the check treats spaces-only as missing but the path treats spaces-only as present, they'd disagree. Actually if the path did not strip, then a spaces-only key would be "present" for the path but "missing" for the check — inconsistent. So stripping is needed. But careful: `_real_messages_kwargs` previously did `model = getattr(settings, "PLANNER_MODEL", "")` and then `if not model: raise Failure(ERROR)`. With `ai_model()`, a spaces-only model now raises Failure(ERROR) instead of proceeding — that's the correct behavior (spaces-only = missing).
+
+One subtlety: `ai_model()` uses `str(getattr(settings, "PLANNER_MODEL", None) or "")`. If PLANNER_MODEL is None → "". Good.
+
+But is `PLANNER_MODEL` "stays out of every settings module" — the patch doesn't touch settings files. Good.
+
+**D. `ai_key()` — `str(getattr(settings, "PLANNER_AI_CREDENTIAL", None) or "")`. If the credential is a non-string object it becomes str. Previously `api_key = getattr(settings, "PLANNER_AI_CREDENTIAL", None)` and passed raw to anthropic. Now it's str(). Fine.
+
+**E. Now the important one: `client.py` is read as text by a kept test: `tests/test_planner_client.py::test_ac4_no_covered_model_is_configured_in_any_settings_module`.** Let me think about what that kept test checks — it checks that PLANNER_MODEL is not configured in any settings module. The patch doesn't add settings lines. Good.
+
+But there's another kept test constraint: "exactly one `anthropic.Anthropic(` and one `messages.create(`, no `metadata=`, and no '1024'". The patch doesn't touch those. Good. `build_request` and `allowed_names` byte-identical — patch doesn't touch them. `LIVE` stays `False` — the patch doesn't change the constant (the test monkeypatches it). Good.
+
+**F. Now, a serious potential defect: `apps.py` `ready()` log line.** The requirement says "a process started in production with a setting missing writes a log line holding the refusal name and the setting's name, and no value." The implementation logs in `ready()` — but `ready()` runs at process start for web, worker, AND management commands. Is that acceptable? Implementer note 3 says "Every production process (web, worker, management commands) logs the warning line at start."
+
+Concerns:
+1. `ready()` runs for EVERY management command, including `migrate`, `makemigrations`, `sqlmigrate`. Logging a warning is harmless. But there's a subtlety: the `apps.py` module docstring says "The ready step installs the log controls and, for migration commands only, shows the plan model to the migration state. It runs no other check (ADR-016 (5), TASK-023)." — This docstring is now stale: the ready step now runs a check (the three presence checks). Not a functional defect but a doc inconsistency. Actually it's a code comment in apps/planner/apps.py — updating it would be a change to the file already in scope. Minor/low.
+
+2. **Bigger concern**: `ready()` may run before Django settings are fully loaded? No, `ready()` runs after settings are configured.
+
+3. **Bigger concern**: `ready()` imports `apps.planner.launch_checks` which imports `apps.planner.client` and `apps.planner.address_limit`. `client.py` at import time — does it do anything heavy? The `_real_answer` imports anthropic lazily inside the function. `client.py` module-level imports: `from django.conf import settings` etc. Should be fine.
+
+4. **Import cycle risk**: `apps.planner.launch_checks` imports `apps.planner.client` and `apps.planner.address_limit`. `apps.py` (AppConfig) imports launch_checks inside `ready()` — deferred, avoids cycles. Fine.
+
+5. **The critical one**: does `ready()` in production actually run? Yes.
+
+**G. A real potential defect — the `views.public_on()` gating vs. the "not available" page.** The planner addresses must answer the same 200 "not available" page when the switch is off. That already existed (the switch off behavior). With the check failing, `public_on()` returns False → same behavior. Good.
+
+**H. Now a genuinely important issue: `public_on()` is the only gate?** The task's trap note says "The switch is `views.public_on()`; views and the front-page link and tab (`templatetags/planner_nav.py`) all read it." So gating via public_on covers all. Good.
+
+**I. Now the most important scrutiny: does `public_on()` get consulted for the komy's page?** No — komy's page does not depend on the switch; it shows the refusals. Good.
+
+**J. AC1 requires "the front page shows no planner link and no tab".** `templatetags/planner_nav.py` reads `public_on()`. Good.
+
+**K. Now: potential defect — `refusals()` is called on every `public_on()` call, and `public_on()` is called in `templatetags` and views. If `settings.ENVIRONMENT` is "production" and PLANNER_AI_CREDENTIAL is set as a settings attr, fine.
+
+**L. Now, a subtle but potentially real defect: `launch_checks.refusals()` uses `getattr(settings, "ENVIRONMENT", "")`.** The trap says "Production" here must be the environment setting, not `picture_provider.is_production()`. `settings.ENVIRONMENT` is the environment setting. But is it possible that `ENVIRONMENT` is set in production.py to "production"? Confirmed by SRC-054: `ENVIRONMENT = "production"` in config/settings/production.py presumably. Let me verify SRC-054 to be sure about the file.
+
+Let me also check: is there a possibility the environment value could be e.g. "PRODUCTION" (case)? The test uses "production". Let me check SRC-054.
+
+**M. Big one — the test file's `supply()` function.** It deletes `PLANNER_AI_CREDENTIAL`, `PLANNER_MODEL`, `PLANNER_FRONT_DOOR` attributes from the `settings` fixture if present. But `settings` fixture in pytest-django is a `SettingsWrapper`; `delattr` on it — does pytest-django's SettingsWrapper support `delattr`? Yes, `SettingsWrapper.__delattr__` is supported (it deletes from `_deleted` set and restores). Actually pytest-django's `SettingsWrapper` supports `delattr` — it records the setting name in `self._deleted` and restores the original after the test. Let me think: pytest_django's `SettingsWrapper` has `__delattr__` implemented: yes, it does (`def __delattr__(self, attr): self._deleted.add(attr)`). It works.
+
+But there's a subtlety: `settings.PLANNER_AI_CREDENTIAL` is likely NOT defined in the settings at all (no settings file sets it). So `hasattr` returns False and nothing is deleted. Then `setattr(settings, name, value)` sets it. pytest-django restores after test. Fine.
+
+**N. `supply()` sets `settings.PLANNER_FRONT_DOOR`?** No: it deletes PLANNER_FRONT_DOOR and then sets the env var for DOOR. Right — the front door is read from settings first then env. In the test, `PLANNER_FRONT_DOOR` is deleted from settings so the env var wins. Good.
+
+BUT — important: `monkeypatch.setenv(DOOR, value)` sets `NAKURU_PLANNER_FRONT_DOOR`. And `front_door_name()` reads settings `PLANNER_FRONT_DOOR` first (None → ""), then env. Good.
+
+**O. Now a REAL issue: in `test_ac1_ac2_one_missing_setting_keeps_the_planner_closed_and_only_its_name_shows`, the `aged_plan()` helper creates a plan BEFORE setting ENVIRONMENT=production and before supplying the values.** It calls `switch(settings, monkeypatch, True)` then GETs `/planner/en/`, extracts form_token, POSTs. But `standin.reset()` is called after aged_plan. Wait:
+
+```python
+token = aged_plan(settings, monkeypatch)
+standin.reset()
+supply(...)
+settings.ENVIRONMENT = "production"
+switch(...)
+```
+
+`aged_plan` sets the switch on and submits — but at that point ENVIRONMENT is "test" (default), so no refusals, and the planner is on. It creates a plan. Then it ages it. Then `standin.reset()`. Then the test asserts `plan_rows() == 1` at the end and `jobs.run_now("planner_sweep")["deleted"] == 1`.
+
+Hmm — `plan_rows()` uses `policy.system_scope`. And the test asserts `plan_rows() == 1` meaning only the aged plan exists (the submit in aged_plan created exactly one). But wait — the POST submit creates a plan, and `standin` records requests. Then `standin.reset()` clears those. Then `assert standin.requests() == []` verifies no further requests were made while closed. Good.
+
+But here's a subtle issue: `aged_plan` POSTs to `/planner/en/submit/` — does that create a plan row? It says `assert ... update(...) == 1` so yes, one plan. Good.
+
+**P. A REAL potential defect: `switch(settings, monkeypatch, True)` in `aged_plan` sets `settings.PLANNER_PUBLIC = True`, and later `switch(settings, monkeypatch, switch_on)` overwrites it. Fine.
+
+**Q. Now, an important issue: `supply()` deletes `PLANNER_PUBLIC`? No. But `switch()` does `monkeypatch.delenv("NAKURU_PLANNER_PUBLIC", raising=False)`. Good — the env var doesn't leak.
+
+Wait, but `public_on()` reads `getattr(settings, "PLANNER_PUBLIC", None)`; if None → env. The `settings` fixture in the test: does `config/settings/test.py` set PLANNER_PUBLIC? Probably not. Fine.
+
+**R. Now — a MAJOR issue to check: does `settings.ENVIRONMENT` exist in the test settings? The `settings` fixture — `settings.ENVIRONMENT = "production"` sets it. And `launch_checks.refusals()` reads `getattr(settings, "ENVIRONMENT", "")`. In the test process, ENVIRONMENT is "test" by default (config/settings/test.py). Good.
+
+**S. Now the deepest check: `test_ac1` asserts `assert other not in komy_page and NAMES[other] not in komy_page`.** `other` is the setting name e.g. "PLANNER_MODEL". But the page contains "PLANNER_AI_CREDENTIAL" — and `other` for the model case would be "PLANNER_AI_CREDENTIAL" and "NAKURU_PLANNER_FRONT_DOOR". Careful: is "PLANNER_MODEL" a substring of anything else? No. Is "PLANNER_AI_CREDENTIAL" a substring of "NAKURU_PLANNER_FRONT_DOOR"? No. OK.
+
+Hmm, but wait: for the front-door case, `other` includes "PLANNER_AI_CREDENTIAL" and "PLANNER_MODEL" — fine.
+
+**T. Now, IMPORTANT: the test asserts komy_page contains `line(missing)`, i.e. exactly "Planner closed: Claude key missing. Setting: PLANNER_AI_CREDENTIAL." The backoffice `_closed_lines()` produces `f"Planner closed: {refusal}. Setting: {setting}."` → "Planner closed: Claude key missing. Setting: PLANNER_AI_CREDENTIAL." Matches K1 exactly.
+
+**U. Now, does the backoffice page escape the text?** `bo.page(request, ..., text=...)` — text lines. If the page escapes HTML, the line text remains identical (no special chars). Good.
+
+**V. Now let's check the `no_made_up_value` search.** `RUNS` = all 4-char windows of the made-up values. The made-up values: KEY = "q~7^z|x~9^j|k~4^w". 4-char runs include "q~7^", "~7^z", "7^z|", "^z|x", ... These are unlikely in page text. Good.
+
+But: the MADE_UP values are used in `supply()` as the *other two settings'* values. The page must not contain them. But the front-door made-up value is an *address name* — "u~3^f|t~6^b|n~1^r". The address rule would look it up. Fine.
+
+**W. Now, AC2 also requires: "a process started in production with a setting missing writes a log line holding the refusal name and the setting's name, and no value."** The test `test_ac2_a_production_process_starts_and_logs_the_refusal_and_the_setting_only` runs a subprocess with `DJANGO_SETTINGS_MODULE = made_up_production` importing `from config.settings.production import *`.
+
+Potential issue: `config.settings.production` — importing it may raise (it "already refuses to start on staging stand-ins", per DEC-016 context: "config/settings/production.py already refuses to start on staging stand-ins"). The made-up module sets `PLANNER_PICTURE_STANDIN`? No — `from config.settings.production import *` then overrides PLANNER_AI_CREDENTIAL and PLANNER_MODEL. If production.py raises at import (e.g., refuses to start when the stand-in is on), the subprocess would fail → `assert proc.returncode == 0` fails. But the implementer reports the new test file passed 34/34, so it works in practice. Note also: production.py might read `NAKURU_PROCESS` etc. The env sets `NAKURU_PROCESS: "web"`. Since tests passed, presumably production.py import is safe.
+
+Hmm — but wait. The test asserts `result == f"False {[(NAMES[missing], missing)]} 200"`. So `views.public_on()` → False, `launch_checks.refusals()` → [('Claude key missing', 'PLANNER_AI_CREDENTIAL')], and the request to `/planner/pic/x` → 200.
+
+**X. Now, the front-door case in the subprocess**: `NAKURU_PLANNER_FRONT_DOOR` env var is set to the made-up value; the other two settings come from the made-up module. But note `env` excludes keys containing "PLANNER" — so `NAKURU_PLANNER_PUBLIC` is excluded from the inherited env, then explicitly set to "on". And `NAKURU_PLANNER_FRONT_DOOR` is excluded then set. Good.
+
+But hold on: the exclusion `{key: value for key, value in os.environ.items() if "PLANNER" not in key}` — this also strips `DJANGO_SETTINGS_MODULE`? No, that doesn't contain "PLANNER". OK.
+
+**Y. Now — a REAL issue worth flagging: `start_web_process` writes a made-up settings module into `tmp_path` and sets `PYTHONPATH` to include it. `DJANGO_SETTINGS_MODULE = "made_up_production"`. The module does `from config.settings.production import *`. This imports production settings which may require `NAKURU_SECRET_KEY` etc. The env sets a made-up secret key and allowed hosts. OK.
+
+**Z. Now the deeper design question: Is the `ready()`-based log line correct with respect to "a process started in production with a setting missing writes a log line"?** The test asserts `output.count("planner: closed:") == 1` — exactly one line. In the subprocess, `django.setup()` triggers `ready()` once. Then `Client().get(...)` → `public_on()` → `refusals()` — does the request produce another log line? No, `public_on` doesn't log. Good.
+
+**AA. Now, potential real defect: `logging.getLogger(__name__).warning(...)` — `__name__` is "apps.planner.apps". The message format is "planner: closed: %s; setting %s". Where does the log go? The platform's log controls are installed in `ready()` ("The ready step installs the log controls"). The order matters: is the log-control installation before this new block? The patch adds the block after `picture_money.startup_check()`. The docstring says "The ready step installs the log controls and, for migration commands only, shows the plan model to the migration state." So log controls are installed earlier in ready(). Probably fine — but if the log controls are installed *after* the new block, the warning might not be captured to the expected destination. The patch context shows the insertion right after `picture_money.startup_check()`, which is likely after the log-control installation. I can't verify without the tree. The test asserts the line appears in stdout/stderr of the subprocess — logging by default goes to stderr with the "lastResort" handler if no handlers are configured. Django's logging config would configure it. The test passes, so the line reaches output.
+
+But note: the test captures `proc.stdout + proc.stderr`, and asserts `f"planner: closed: ..." in output`. If Django's logging config sends it to a file only... but the test passes, so it reaches the console. However — is that a robust guarantee? It's a bit implementation-dependent but acceptable.
+
+**BB. Now let's think about a genuine HIGH-severity concern: `views.public_on()` is now NOT the only thing that gates; but more importantly — is the switch consulted anywhere the planner decides to accept a submit? The check happens per-request, so if the key is missing, the planner is closed. Fine.
+
+**CC. Now, THE KEY CONCERN for AC3: "the same holds when each value is supplied only as production supplies it (open question 2)".** The lead ruled: no env fallback; the check reads `settings.PLANNER_AI_CREDENTIAL` and `settings.PLANNER_MODEL`; the address check reads `NAKURU_PLANNER_FRONT_DOOR`. Under ruling 2, production supplies nothing for the key/model today. The implementer's note 1 acknowledges AC3's "as production supplies it" holds only for the front door. Is that a defect?
+
+AC3 as written in the task record: "the same holds when each value is supplied only as production supplies it (open question 2)". The lead's ruling 2 answered open question 2 as: "no environment-variable fallback is added for the Claude key or model. The check reads exactly where the real Claude path reads them (settings.PLANNER_AI_CREDENTIAL, settings.PLANNER_MODEL)... until then the planner stays closed in production, which is the safe state."
+
+So "as production supplies it" = as the settings supply it (since the real Claude path reads settings.PLANNER_AI_CREDENTIAL). Hmm — but "production supplies it" would mean a production settings module sets PLANNER_AI_CREDENTIAL. No settings file sets them. So strictly, in production today, no value can be supplied at all for key/model — so the "all three set to made-up values" case is unreachable in a real production process.
+
+The implementer's approach: the test supplies key/model via a made-up settings module layered on `config.settings.production` in a subprocess, and the front door via env. That's a faithful simulation of "production supplies it as production supplies it" if production eventually supplies them as settings values. The AC3 restart-clears case is only run for the front door.
+
+Is this a defect? The test `test_ac3_a_new_web_process_with_the_value_set_clears_the_refusal` only exercises the front door for the restart-clears case, and `test_ac3_the_real_request_is_built_with_the_key_and_model_the_check_read` exercises key/model in-process (not a new process). So the combination "all three supplied as production supplies them, in a new process, no refusal" IS covered by `test_ac3_a_new_web_process_with_the_value_set_clears_the_refusal` — because `start_web_process(tmp_path, MADE_UP)` supplies KEY and MODEL via the made-up settings module and DOOR via env, in a new process under production settings, asserting `after == "True [] 200"` and no refusal logged.
+
+So actually the "all three set as production supplies them" case IS covered in a new process with the switch on (NAKURU_PLANNER_PUBLIC=on). And the restart-clears case: `before` (front door unset → refusal) then `after` (all set → cleared). But note the "before" only has the front door missing — the key and model are set in both runs. So the restart-clears case for the key/model is not run in a new process. However, `test_ac2_a_production_process_starts_and_logs_the_refusal_and_the_setting_only` covers key/model missing in a new process. The "clears after setting the value" for key/model in a new process is not directly tested — but it would require a settings change which needs a release (per ruling 2, production cannot supply key/model without a release). Given ruling 2, the recovery for key/model is "set the value and restart the web process, no release" — which is impossible today; the lead's ruling explicitly says "until then the planner stays closed in production, which is the safe state."
+
+So: is the implementer's note 1 acceptable? I'd judge it acceptable-with-caveat: the AC3 wording "the same holds when each value is supplied only as production supplies it (open question 2)" is satisfied in the sense that production supplies the key/model as settings values (the same place the real path reads) and the front door as an environment value — exactly as the lead ruled. The test does supply them in a new process under production settings. The one thing NOT done: the "set the value and starting a new web process clears it" case for the key and model (only the front door is run for that). Given ruling 2 explicitly defers how production supplies key/model and states the planner stays closed until then, I judge this as an info-level gap, not a defect — but it is worth flagging as [medium]/[info] because AC3 explicitly says "the same holds" for each value.
+
+Hmm, let me think more carefully. AC3 says: "the same holds when each value is supplied only as production supplies it (open question 2), and the real Claude request is then built with that same key and model, read by the same code as the check, with no connection made; ... after a refusal, setting the value and starting a new web process clears it, with no release."
+
+Reading strictly: for each of the three values, when supplied only as production supplies it, the same holds (no refusal). And after a refusal, setting the value and starting a new web process clears it.
+
+For the key: supplied as production supplies it = as `settings.PLANNER_AI_CREDENTIAL`. The new-process test `start_web_process(tmp_path, MADE_UP)` does supply the key as a settings value in a made-up settings module layered on production — that IS "as production supplies it" (the same settings mechanism), and asserts no refusal and the switch on. So the "all three supplied as production supplies it" clause is covered for all three.
+
+The "after a refusal, setting the value and starting a new web process clears it" is covered only for the front door. For the key/model, since production supplies them via settings (a release), the "restart clears it" semantics is not directly demonstrated. That's a genuine gap in AC3 coverage for 2 of 3 settings — but the implementer disclosed it. Severity: medium (a test-coverage gap) or info. Given the constraint "recovery is setting the value and restarting the web process, no release" is stated in ADR-014 for all three, and the implementation would actually behave that way (the check is read per-process from settings; if you set settings.PLANNER_AI_CREDENTIAL in the settings file and restart, it's cleared — but that IS a release)... Actually the mechanism is identical for all three: the check reads live settings/env each time. So the behavior is symmetric and demonstrably works for the front door. I'll call it [medium] — incomplete AC3 coverage, disclosed, acceptable to route to tester rather than block. Hmm.
+
+Actually, let me reconsider: is it really a coverage gap? `test_ac2_a_production_process_starts_and_logs_the_refusal_and_the_setting_only` covers key-missing and model-missing in a new process. `test_ac3_a_new_web_process_with_the_value_set_clears_the_refusal` covers front-door missing → then all set. So no test covers "key missing in a new process → key set → new process → cleared". But since the key can only be supplied by a settings change (a release) in production, this scenario is unreachable in production today anyway. I'll record it as [medium] but note that it's disclosed and consistent with ruling 2 → not a blocker. Actually, since the reviewer must judge whether the AC is met, and the AC says "after a refusal, setting the value and starting a new web process clears it, with no release" — for the key/model, "setting the value ... with no release" is impossible under ruling 2. So the AC as written is partly unreachable by design of the ruling. I'll record as [info] with routing to tester: the key/model recovery path cannot be exercised as stated; confirm the lead accepts the narrowing.
+
+Let me weigh: the task says "Implementer notes to judge (say for each: acceptable, or a defect with severity)". So for note 1, I should say "acceptable" (with an info note about the unreachable half). I think note 1 is acceptable: it's a faithful reading of ruling 2, disclosed in the evidence file, and the lead's own decision log states the planner stays closed in production until the live path supplies them.
+
+**DD. Now note 2: "The real Claude path now also strips spaces from the key and model, so the check and the path read them the same way."** Is this acceptable? It modifies `client.py`'s real path behavior beyond presence. Stripping a key's surrounding whitespace — real Claude keys have no whitespace, so harmless. Stripping the model name — model names have no whitespace. It's necessary for consistency. Acceptable. But I should check one thing: does stripping the model break the "Covered Model" check? ADR-014 says "the Covered Model check alone passes an empty model". Different mechanism (TASK-072's). Not affected here.
+
+One more consideration: `client.py` is read as text by a kept test — "exactly one `anthropic.Anthropic(` and one `messages.create(`, no `metadata=`, and no '1024'". The patch adds `ai_key()`/`ai_model()` — no new `anthropic.Anthropic(` or `messages.create(`. But wait: `str(...)` — does the string "1024" appear? No. Does `metadata=` appear? No. Good.
+
+Hmm, but there's another possible kept test: `tests/test_planner_client.py` might check that the client module has certain functions or that the key is read in a specific way. Can't verify without the tree. Route to tester: run the kept client text test.
+
+**EE. Note 3: "Every production process (web, worker, management commands) logs the warning line at start."** Acceptable? The requirement is "a process started in production with a setting missing writes a log line". Logging in every production process satisfies it. Concerns:
+- Management commands like `migrate` also log it. Acceptable, arguably desirable.
+- The `apps.py` docstring now contradicts the code ("It runs no other check (ADR-016 (5), TASK-023)"). Low severity doc inconsistency; the file is in scope so it could be updated.
+- Does `ready()` raise or read a database? No. Good. But `launch_checks.refusals()` → `client.ai_key()` → `getattr(settings, ...)`; `address_limit.front_door_name()` → getattr + os.environ. No DB. Good.
+
+**FF. Note 4: "Local full suite 7030 passed, 6 skipped (main's run at bd7d908: 6995 passed, 7 skipped); CI at the head is pending."** The lead's start-rule decision records main's run 53248226493 passed: 6995 passed, 7 skipped, 0 failed. AC4 says "skips as main's green run at bd7d908" — i.e., 7 skips. The implementer's run has 6 skips. That's a discrepancy of one skip: 7030 - 6995 = 35 new passing (the new test file has 34 tests + ...?). Let's count the new test file's test count: 
+- test_ac1_ac2_one_missing_setting...: 3 missing × 3 states × 2 switch = 18
+- test_ac1_all_three_missing_are_all_named: 1
+- test_ac3_with_all_three_set...: 1
+- test_ac3_the_real_request_is_built...: 1
+- test_ac3_off_production...: 3 (test, staging, local)
+- test_ac2_a_production_process...: 3 missing × 3 states = 9
+- test_ac3_a_new_web_process...: 1
+Total = 18+1+1+1+3+9+1 = 34. ✓ matches "34 passed".
+
+So 6995 + 34 = 7029, but the run reports 7030 passed. One extra passing test — maybe a test that was previously skipped now passes? That would explain 6 skips vs 7 skips: one previously-skipped test now runs and passes (e.g., the "test that needs a log-rotation program not installed on this machine" — no). Hmm, the evidence says the skips are "the opt-in timed and local web-server runs and one test that needs a log-rotation program not installed on this machine."
+
+AC4's tolerance: "skips as main's green run at bd7d908". Main had 7 skips; the head has 6. Is that a violation? The AC says "the full suite passes (0 failed; skips as main's green run at bd7d908; only the TASK-027 flake rule)". Strictly, 6 ≠ 7. But the extra passing test (7030 = 6995+34+1) suggests one skip became a pass, likely an environment difference (the log-rotation program?). Hmm — the evidence says one skip needs a log-rotation program not installed. So on main's CI that test was skipped (7), and locally... it was also skipped. Then where's the extra pass?
+
+Possibility: main's CI run count differs from the local base count for an unrelated reason (e.g., a test that is skipped in CI but passes locally, or a test parametrization that differs by platform). Since the local run is 7030/6 and main's CI is 6995/7, and the new file adds 34, the delta is 35 passes and -1 skip. So one test that CI skips locally passes. That's a plausible environment difference (CI vs local) — e.g., a test skipped when `pytest.ini` marks it for CI only, or a test requiring a program present locally.
+
+Either way, the skip-count mismatch is a discrepancy worth flagging as [info] — AC4's tolerance is "skips as main's green run", and 6 vs 7 is a deviation. It is the implementer's own run (not independent), the lead records the CI at the head. The task record's Latest handoff already says "Unverified: skip count against main's run at bd7d908". I'll record as [info]/[low] with routing: the head's CI run must show the same skip count as main's green run, or explain the difference. This is a real AC4 tolerance item — arguably [medium]. Since AC4 says "skips as main's green run at bd7d908" and the numbers differ, and the CI at the head is pending, I'll mark it [medium] but not blocking? The rule: "high = breaks AC". A skip-count mismatch could be an AC4 break. But it is plausibly an environment artifact of a *local* run vs a *CI* run — comparing a local run to a CI run is apples-to-oranges. The proper comparison is CI at the head vs CI at main. The lead should record CI at the head. I'll record it as [info] (unverifiable from diff; route to tester) with a note that the comparison must be CI-vs-CI.
+
+**GG. Now, a genuinely important check I should do: does the patch introduce a NEW behaviour for test copies?** `launch_checks.refusals()` returns [] unless ENVIRONMENT == "production". The hosted test copy runs staging settings (ENVIRONMENT = "staging"). So no change. Test copies never affected. ✓.
+
+But wait — one important trap: "The planner found no kept test that sets the environment to production and also turns the planner on; `tests/test_planner_switch.py`'s production-settings test expects the switch off and still holds."
+
+Hmm! This is a KEY risk. `tests/test_planner_switch.py` has a "production-settings test" that expects the switch off. But which settings does it use — does it set `ENVIRONMENT = "production"` and `PLANNER_PUBLIC = True` and expect `public_on()` to be True or False? The task says: "the kept tests that use the test provider turn the switch on and would then be refused (S1). The planner found no kept test that sets the environment to production and also turns the planner on; tests/test_planner_switch.py's production-settings test expects the switch off and still holds."
+
+So the kept production-settings test expects the switch OFF. With the new code, in production with the three settings missing → switch off ✓ (still holds). But what if that kept test sets ENVIRONMENT=production, PLANNER_PUBLIC=True and expects public_on() to be True? The task says it "expects the switch off". Hmm, that phrasing is ambiguous — perhaps it sets the production switch on and expects `public_on()` to return... Let me think: with the new implementation, if a kept test sets ENVIRONMENT="production" and PLANNER_PUBLIC=True and asserts public_on() is True, it would now FAIL because the three checks fail (no key/model/front door in test settings). The task's Traps explicitly says "The planner found no kept test that sets the environment to production and also turns the planner on" — so no such kept test. And "tests/test_planner_switch.py's production-settings test expects the switch off and still holds" — meaning it expects the switch off (because PLANNER_PUBLIC is off in production settings) — so it still holds.
+
+But here's a subtle issue: what if `tests/test_planner_switch.py`'s production test asserts `public_on() is False` while setting PLANNER_PUBLIC=True in production settings, expecting False because production's settings don't set PLANNER_PUBLIC... Hmm, that would be a different mechanism. I can't verify without the tree. The implementer's full-suite run passed (7030 passed, 0 failed), which is evidence that the kept switch test still passes. Good — that's the mitigation. Route to tester: confirm the kept `tests/test_planner_switch.py` production case.
+
+**HH. Now the most important structural risk I should check: `views.public_on()` — is it the only gate for the front-page link and the tab?** The task says yes.
+
+**II. Now let me check a subtle but real issue: `launch_checks.refusals()` is called inside `public_on()`, which is called by the nav templatetag on EVERY page render (front page, komy page...). Each call reads 3 settings attributes. `address_limit.front_door_name()` — reads settings + env. No DB, no I/O. Fine.
+
+**JJ. Now — VERY IMPORTANT: does `views.py` importing `launch_checks` create a circular import?** `views.py` imports `launch_checks`, which imports `client` and `address_limit`. `views.py` already imports `client` and `address_limit`. No cycle. `launch_checks` does NOT import views. Good.
+
+**KK. `backoffice.py` imports `launch_checks` — fine.
+
+**LL. Now `apps/planner/apps.py` — the import of launch_checks is inside `ready()` (deferred). Good.
+
+**MM. Now let me check the evidence file for a violation: "Evidence holds no address, host, login, key or setting value."**
+
+The evidence file `docs/evidence/TASK-070-evidence.md` contains: setting names (PLANNER_AI_CREDENTIAL, PLANNER_MODEL, NAKURU_PLANNER_FRONT_DOOR) — those are setting NAMES, allowed ("setting names, markers and counts only"). The made-up values are NOT printed. ✓. It contains no host names, no addresses, no logins. Let me double check the evidence text: "No settings file sets `PLANNER_AI_CREDENTIAL` or `PLANNER_MODEL`" — names only. The case table has "Page text" = the komy line (refusal name + setting name). No values. ✓
+
+Wait — does the evidence hold "no address, host, login, key"? The made-up values ARE keys/values but they're not printed. ✓
+
+**NN. Now, the log line text: "planner: closed: Claude key missing; setting PLANNER_AI_CREDENTIAL"** — contains the refusal name and setting name, no value. ✓ And the task said "a log line holding the refusal name and the setting's name, and no value". ✓
+
+**OO. Now let me check the AC2 requirement more carefully: "no marker and no 4-character run of any of those values appears on komy's page, in any planner page or in the captured log output".** The test's `no_made_up_value(komy_page, closed, caplog.text)` — covers komy page, planner page, and captured log (caplog in-process). And the subprocess test covers the process output. ✓
+
+But wait — there's a subtle hole: in the AC1 test, `caplog.set_level(logging.DEBUG)` captures logs from the in-process test. The `ready()` already ran (before the test body), so the startup warning is NOT in caplog. The in-process log capture is thus nearly empty. The real startup-log evidence comes from the subprocess test. Fine.
+
+**PP. Now — here's something worth checking: does the AC1 test verify "neither of the other two names" on the page? Yes. But does it verify the refusal name appears *exactly* (AC1 in the packet says "shows exactly its refusal name")? The test asserts the full line is present and the other two refusal names absent. Good enough.
+
+**QQ. Now, a potentially real MEDIUM/HIGH defect: `standin.requests() == []`.** The test asserts no Claude/picture requests were made while closed. Good.
+
+**RR. Now let me consider: does the sweep still delete an aged plan while the planner is closed? The test asserts `jobs.run_now("planner_sweep")["deleted"] == 1` and `plan_rows() == 0`. ✓ And the heartbeat? Not tested. ADR-014 says "the sweeps, the picture loop's clearing of stopped attempts, the heartbeat and the redaction filter run in every state". The heartbeat is not directly asserted. Since the planner switch only gates public access and the job runs, the heartbeat runs. Not a defect; the AC says "the sweep still deletes an aged made-up plan". ✓
+
+**SS. Now — the picture addresses. `planner_addresses(token)` includes `/planner/pic/` + "ab"*16. ✓ (picture addresses included).
+
+**TT. Now let me look for a genuine bug: `test_ac1_ac2_...` asserts `assert response.status_code == 200, path` for POST requests too. POST to `/planner/en/submit/` when closed → should return 200 with the "not available" page. It asserts all responses are 200 and that all pages are identical (`[closed] = pages`). That's a strong assertion. But wait: POST to a closed planner — does the platform answer 200? If the planner is closed, the view returns the "not available" page (200) before doing anything. Plausible. The implementer's run passed.
+
+Hmm, but there's a subtlety: `[closed] = pages` requires that ALL responses (GET and POST across 21 paths) have identical content. The "not available" page is presumably identical. But POST to `/planner/en/delete/confirm` etc. might return a different response (e.g., 405 or a CSRF error page) if the CSRF check runs BEFORE the closed check! In Django, `csrf_exempt` is used for some. If CSRF failure returns 403, the assert `status_code == 200` would fail. The implementer's run passed (34/34), so presumably the closed check precedes CSRF. But this is fragile. It's a test-only concern; not a defect.
+
+**UU. Now let me look for a real defect in the implementation: `client.py`'s `ai_key()` uses `str(getattr(settings, "PLANNER_AI_CREDENTIAL", None) or "")`.**
+
+Consider: if `PLANNER_AI_CREDENTIAL` is a bytes value, `str(b"...")` gives "b'...'". Unlikely.
+
+**VV. Now consider: the check reads `settings.PLANNER_AI_CREDENTIAL`, but does the REAL path read it from settings only? Yes, per ruling 2 and the packet. But hmm — is there any chance the real path ALSO reads an env var elsewhere (e.g., in `client.py` there might be another key read like `NAKURU_PLANNER_AI_CREDENTIAL`)? The patch shows `_real_answer` read only `settings.PLANNER_AI_CREDENTIAL`. The trap says "Only names the planner owns are read for the key and model; never a general provider variable that a development or building session may hold." So the planner's key name is `PLANNER_AI_CREDENTIAL` only. ✓
+
+**WW. Now — the front door: `front_door_name()` reads settings `PLANNER_FRONT_DOOR` then env `NAKURU_PLANNER_FRONT_DOOR`. The check names `NAKURU_PLANNER_FRONT_DOOR` (per ADR-014 and the lead's ruling 3). ✓
+
+But hold on — there's an asymmetry: the key and model are checked at `settings.PLANNER_AI_CREDENTIAL` / `settings.PLANNER_MODEL` (settings names) but the front door is named `NAKURU_PLANNER_FRONT_DOOR` (env name) even though it could also come from settings `PLANNER_FRONT_DOOR`. ADR-014 says: "the trusted front-door setting `NAKURU_PLANNER_FRONT_DOOR` (settings name `PLANNER_FRONT_DOOR`)". So ADR-014 itself names it by the env name. ✓ And the lead's ruling 3 confirmed. ✓ Consistent.
+
+Hmm, but there's a subtle issue: if a production deployment set `PLANNER_FRONT_DOOR` in the settings module (settings name) rather than the env var, the check would fail (refusal "front-door setting missing" naming NAKURU_PLANNER_FRONT_DOOR) even though the front door IS configured — a false refusal naming the wrong setting. That's a documentation/naming nuance, but ADR-014 explicitly designates the env name, and the check reads the same place as the address rule. Acceptable — worth an [info] note? The lead's ruling 3 fixed this name. Not a defect.
+
+**XX. Now, a REAL issue worth checking: `address_limit.front_door_name()` is now a public function used by the check; but `_front_door()` caches `global _found`. Unchanged semantics. ✓
+
+**YY. Now, `launch_checks.CHECKS` holds callables `client.ai_key` etc. — evaluated at call time. ✓ (Not bound values.)
+
+**ZZ. Now: `views.public_on()` calls `launch_checks.refusals()` — but `views.py` has `from apps.planner import (..., launch_checks, ...)`. Note the import list in the patch shows `launch_checks` inserted between `house_view` and `limits`. ✓
+
+**AAA. Now let me consider a potential HIGH issue: `public_on()` returning False in production when a check fails — but is `public_on()` used for anything that would break the platform? E.g., if `public_on()` gates the picture loop or the back office... The komy page doesn't depend on the switch. OK.
+
+**BBB. Another potential issue: `public_on()` is called in `templatetags/planner_nav.py` for EVERY page; `launch_checks.refusals()` → `client.ai_key()` → `getattr(settings, ...)`. `settings` here is `django.conf.settings` — a LazySettings. `getattr(settings, "PLANNER_AI_CREDENTIAL", None)` → returns None if not set. ✓ No exception.
+
+**CCC. Now, one more: is `launch_checks` importing `client` safe at import time? `client.py` imports... let me consider `from django.conf import settings` — fine.
+
+Hmm, one thing: `apps/planner/client.py` might import `from apps.planner import ...` modules that import models at module level. If `client.py` imports Django models at module level, then importing `launch_checks` at `ready()` time is fine (apps are loaded). But `backoffice.py` already imports `client`. And `launch_checks` is imported by `backoffice` and `views` — both at request time. And in `apps.py ready()` — after app registry is ready. ✓
+
+Now, is there a risk that `apps/planner/client.py` at import time reads settings values that don't exist yet during `ready()`? `client.py` module level has `LIVE = False` and constants. ✓
+
+**DDD. Now let me re-read the task's check list from the user prompt:
+
+- "each of the three settings unset, empty or spaces only keeps the planner closed with the switch on and off" ✓ (18 cases)
+- "the rest of the platform unchanged" ✓ (sign-in answers as usual; komy's page answers 200)
+- "deletion/sweeps/heartbeat still running (ADR-014)" — sweep ✓, deletion ✓ (the sweep deletes the aged plan), heartbeat not directly asserted but structurally unaffected.
+- "the checks read exactly where the real Claude path and the address rule read (settings.PLANNER_AI_CREDENTIAL, settings.PLANNER_MODEL, NAKURU_PLANNER_FRONT_DOOR), with no environment-variable fallback and no settings-file line" ✓ — `ai_key()` reads settings only; `ai_model()` settings only; `front_door_name()` settings PLANNER_FRONT_DOOR then env NAKURU_PLANNER_FRONT_DOOR (exactly where the address rule reads — and this is NOT a new fallback; it's the pre-existing read, now shared). ✓ No settings-file line added ✓.
+- "PLANNER_MODEL in no settings module" ✓ (no config/ file touched; diff-stat shows only apps/planner/*, docs/evidence, tests).
+- "client LIVE untouched" ✓ (diff shows no LIVE change).
+- "komy's three lines verbatim" ✓ — exactly matching K1.
+- "no value or 4-character run of one reaches the page or a log" ✓ tested.
+- "test copies unaffected" ✓ — refusals() returns [] unless ENVIRONMENT == production; and no kept test sets ENVIRONMENT=production with the switch on (implementer's full-suite run passed).
+- "no existing test line, Swahili line or protected path changed" ✓ — diff-stat shows no existing test file changed; only new files tests/test_planner_task070.py and docs/evidence/TASK-070-evidence.md; apps/planner/apps.py, backoffice.py, client.py, address_limit.py, views.py are inside the planner module (allowed area (a)); the protected list inside apps/planner (check.py, lists/, AI_INSTRUCTIONS, STEP2_INSTRUCTIONS, build_request, allowed_names, LIVE, money_count.py, money_lines.py, picture_*, picture_record.json, logs.py, made_up_tables) — none touched ✓.
+- "made-up data, no network, no key" ✓ — MADE_UP values are made-up; the subprocess test replaces anthropic.Anthropic and blocks socket connections.
+
+Hmm wait — `test_ac3_the_real_request_is_built_with_the_key_and_model_the_check_read` sets `monkeypatch.setattr(client, "LIVE", True)`. Is `client._answer` the function? The test calls `client._answer(client.build_request(VALUES, "en", {}), 5.0)`. Note `_answer` (not `_real_answer`). Setting LIVE=True in the test process only. The constraint says "The client's LIVE constant ... byte-identical" — the constant in the file is unchanged; the test monkeypatches it at runtime. Hmm — is monkeypatching LIVE in a test a violation of "the client's LIVE constant stays False"? The constraint is about the source, and the packet's "VER-039 run sets the path in memory in its own process only" (line 74 of the handoff: "ADR-014's new refusals read the settings where the real path reads them, whether or not LIVE is on, and the VER-039 run sets the path in memory in its own process only"). So setting it in memory in the test process is sanctioned. ✓
+
+But careful: `client._answer` — when LIVE is True, does it call `_real_answer`? Presumably `_answer` dispatches on LIVE. And `_real_answer` builds the anthropic client with `api_key=ai_key()` and `model=ai_model()`. The test asserts `built["api_key"] == MADE_UP[KEY]` and `built["model"] == MADE_UP[MODEL]`. ✓ That verifies the real path reads the same values as the check.
+
+Also `monkeypatch.setattr(socket.socket, "connect", no_connection)` and `socket.getaddrinfo` → no connection. ✓
+
+One concern: the test asserts `built["model"] == MADE_UP[MODEL]`. In `_real_messages_kwargs`, `model = ai_model()` — and the anthropic client is constructed with `model=model`? The kwargs dict includes "model". ✓ But `built["model"]` — if the anthropic client's constructor kwarg is `model`, ✓. But hmm: `client._answer` with layout="step1" — `_real_messages_kwargs(request, layout="step1")` returns a dict with "model". ✓
+
+Now, `built.update(kwargs)` in Replaced.__init__ captures the constructor kwargs (api_key, model), and `create(**kwargs)` updates with the messages.create kwargs. If `create` also passes "model", it overwrites with the same value. ✓
+
+**EEE. Now: is there a defect in `test_ac3_the_real_request_is_built...`? It doesn't set `settings.ENVIRONMENT = "production"`... wait, it does: `settings.ENVIRONMENT = "production"` and asserts `launch_checks.refusals() == []`. ✓
+
+**FFF. Now: potential issue — `client._answer` may catch exceptions and return a "no answer" instead of raising. If `anthropic.Anthropic` is replaced by `Replaced` which has `self.messages = self`, then `client.messages.create(...)` → `Replaced.create` → returns a Message with content []. ✓ Then `_answer` returns something. The test only asserts on `built`. ✓
+
+**GGG. Now let me think about whether anything in the patch could break the "planner's tests run as before" requirement. `views.public_on()` now imports launch_checks → `client` and `address_limit`. If `client.py` has a module-level `LIVE` etc. ✓
+
+Now — one more potential problem: `apps/planner/views.py` — the import line in the patch:
+```
+-    address_limit, check, claude_alerts, claude_money, client, fields, findings, harm, house_view, limits, picture_request, picture_status, pictures, plans,
++    address_limit, check, claude_alerts, claude_money, client, fields, findings, harm, house_view, launch_checks, limits, picture_request, picture_status, pictures, plans,
+```
+✓
+
+**HHH. Now let me check something subtle in `backoffice.py`: `_closed_lines()` is prepended to the text list. The komy page text now begins with the refusal lines. Is that OK? "komy's page names it" ✓. The order: refusals in CHECKS order (key, model, front door). ✓
+
+But: `bo.page(request, title, text=[...], tables=[...], forms=[...])` — is `text` a list of strings? The existing code builds `_report_lines() + _remake_lines(...) + ...` — a list concatenation, so each element is a line. `_closed_lines()` returns a list of strings. ✓
+
+**III. Now — one thing I should double check: does komy's page render `text` lines through an HTML-escaping filter that would alter the string? The line contains no special chars. ✓
+
+**JJJ. Now the crucial question I keep coming back to: is `refusals()` evaluated at page-render time for komy's page — meaning if the setting is later supplied, the page stops showing it without a restart? Yes. AC3's "after a refusal, setting the value and starting a new web process clears it, with no release" — satisfied (and even without a restart). ✓
+
+**KKK. Let me now double check the diff-stat against "Files in scope": apps/planner/address_limit.py ✓, apps.py ✓, backoffice.py ✓, client.py ✓, launch_checks.py ✓ (new), views.py ✓, docs/evidence/TASK-070-evidence.md ✓ (new), tests/test_planner_task070.py ✓ (new). All within scope. ✓
+
+**LLL. Now let me think hard about whether there's a HIGH defect I'm missing.
+
+Potential issue: **`public_on()` is called by `templatetags/planner_nav.py`, but is the planner's *tab* on komy's page rendered by that templatetag?** The test asserts `'href="/komy/planner/"' not in home.content. So the tab is a link to /komy/planner/ — that's the komy menu tab for the planner page, not the public planner tab. Hmm, the AC1 says "the front page shows no planner link and no tab". The test checks the front page has no "/planner/" and komy's home has no href="/komy/planner/". OK.
+
+**MMM. Now, a potential real issue with `public_on()`: it now has a side effect of reading settings at call time — but is `public_on()` called during `ready()` before settings are ready? No.
+
+**NNN. Another: `launch_checks.refusals()` is called in `public_on()` — and `public_on()` might be called in a context where Django settings aren't configured (e.g., during `manage.py` startup)? `django.conf.settings` raises ImproperlyConfigured if unconfigured. `public_on()` already uses `getattr(settings, "PLANNER_PUBLIC", None)` — same risk pre-existed. ✓
+
+**OOO. Let me now consider the log line location: `logging.getLogger(__name__)` where `__name__` == "apps.planner.apps". The platform's log controls are installed in ready(). But there's a subtlety: the `ready()` might install log controls only for certain processes. If the log controls are installed AFTER this block, the warning goes to the default handler (stderr). For a web process under gunicorn, stderr is captured → the line appears in the log. Fine.
+
+But wait — there's a REAL potential issue: the platform's log limits. `apps/planner/logs.py` has a sha256 pinned in I-001's test — unchanged ✓. And the platform might have a "log rotation program" test. Not affected.
+
+**PPP. Now, one more important check: does the platform's log control *redirect* or *drop* warnings? Unknown. The test asserts the line appears in the subprocess output. It passed. ✓
+
+Now let me consider: is there any issue with `ready()` raising? `launch_checks.refusals()` — could `address_limit.front_door_name()` raise? `os.environ.get` — no. ✓ Could `client.ai_key()` raise? `getattr(settings, "PLANNER_AI_CREDENTIAL", None)` — no. ✓
+
+**QQQ. Let me check one more time for the "no value reaches a log" risk: the log line only holds refusal name + setting name. ✓ But note `logging.getLogger(__name__).warning("planner: closed: %s; setting %s", refusal, setting)` — lazy formatting; only names. ✓
+
+**RRR. Now let me consider whether the implementer's `supply()` helper correctly handles the case where `settings.PLANNER_AI_CREDENTIAL` IS defined in the test settings. `hasattr(settings, name)` → True → `delattr`. pytest-django's SettingsWrapper supports `__delattr__`? Let me recall pytest_django/fixtures.py SettingsWrapper:
+
+```python
+class SettingsWrapper:
+    def __delattr__(self, attr: str) -> None:
+        self._deleted.add(attr)
+```
+Hmm, in newer pytest-django versions, `SettingsWrapper.__delattr__` raises... Let me think. pytest-django's SettingsWrapper:
+
+```python
+    def __delattr__(self, attr: str) -> None:
+        self._deleted.add(attr)
+```
+Yes, I'm fairly confident pytest-django supports deleting settings this way (it's documented: "you can delete settings with del settings.FOO"). Actually the documented way is `del settings.FOO`. Yes — pytest-django docs show `del settings.SOME_SETTING`. ✓
+
+And `setattr(settings, "PLANNER_AI_CREDENTIAL", value)` — supported ✓ (documented).
+
+Note: pytest-django's `settings` fixture wraps `django.conf.settings`; the `override_settings` mechanism. Setting a *new* attribute works via `SettingsWrapper.__setattr__` → `setattr(django_settings, attr, value)` and records it for restoration. ✓
+
+**SSS. Now let me double-check the `switch()` helper: `settings.PLANNER_PUBLIC = on` — sets a bool True/False. `public_on()` does `str(value).strip().lower() in ("on","true","yes","1")` → "True" → "true" ✓; "False" → "false" ✓.
+
+**TTT. Now — a REAL potential issue with `test_ac1`: `aged_plan()` is called BEFORE `settings.ENVIRONMENT = "production"`, so the plan is created with the planner open. Then the test asserts `plan_rows() == 1` — but is the aged plan counted? `plan_rows()` counts ALL plans. After aging and before the sweep, count == 1 ✓. After the sweep, 0 ✓. But the sweep might delete plans by "last_visit older than N days" — the test sets last_visit = now - 31 days ✓.
+
+**UUU. Now let me consider: the sweep deletes 1 plan — but does the sweep ALSO need the planner switch off? It ran with the planner closed ✓ (the sweep runs regardless).
+
+Alright. Now let me consider one more possible HIGH issue: **`views.public_on()` now returns False in production when a check fails — but the check is evaluated on EVERY call, and `refusals()` is also called by komy's page and by `apps.ready()`. This means the "planner closed" state is dynamic. ✓ intended.
+
+Now let me think about **the `NAKURU_PLANNER_FRONT_DOOR` env var read at check time vs. the address rule**: both use `front_door_name()` ✓.
+
+One more: **the address rule reads `PLANNER_FRONT_DOOR` from settings — and the task says "the checks read exactly where the real Claude path and the address rule read (settings.PLANNER_AI_CREDENTIAL, settings.PLANNER_MODEL, NAKURU_PLANNER_FRONT_DOOR)"**. ✓
+
+Now, is there a problem that `client.ai_key()` strips, but the check for the front door strips too (`front_door_name` strips) ✓, and `ai_model()` strips ✓. Consistent.
+
+OK. Now let me consider whether there is a **medium defect: the `apps.py` module docstring is now false** ("It runs no other check (ADR-016 (5), TASK-023)"). The file is in scope. Low severity.
+
+Another potential **low**: `launch_checks.py` docstring says "komy's page and one log line at process start name the refusal and the setting, never a value." ✓
+
+Another: in `apps.py`, the log line prefix "planner: closed: " — the task didn't fix the log line wording (the packet says "Observability: komy's page names each refusal and setting; a log line names the refusal and setting only"). The wording is the building team's. ✓ (back-office labels are the building team's per ADR-023.)
+
+Hmm, but the log message "planner: closed: Claude key missing; setting PLANNER_AI_CREDENTIAL" — lowercase "planner: closed:" prefix. Fine.
+
+Now let me think about **whether the `ready()` log line could be emitted on NON-production copies** — no, `refusals()` returns [] off production ✓.
+
+Now let me look for the one thing I haven't verified: **whether `apps/planner/apps.py` ready() is reached for a web process under `NAKURU_PROCESS=web`** — the patch context shows the block added after `picture_money.startup_check()`, and `picture_money.startup_check()` is presumably already called unconditionally in ready(). The test asserts exactly one "planner: closed:" line in the subprocess output → so ready() ran and logged once ✓.
+
+Hmm, but here's a thought: `picture_money.startup_check()` — that's one of the built picture refusals that STOP the copy. In production, would `picture_money.startup_check()` raise before reaching our new block? If production settings are fine, it passes. The subprocess test passed ✓.
+
+Now — **the ORDER problem**: our block is added AFTER `picture_money.startup_check()`. If a picture check fails, the copy stops before logging the planner refusals. Minor; not an AC.
+
+Let me now also consider: **does the AC require the log line only "at process start"?** "a process started in production with a setting missing writes a log line holding the refusal name and the setting's name, and no value." ✓
+
+Now — **is there any issue that the log line is written once per process at start, but the AC2 requirement says "a process started in production with a setting missing writes a log line"?** ✓
+
+OK. I think the implementation is sound. Let me now do a final check on something that could be a real defect: **the `client.py` change to `_real_messages_kwargs`:**
+
+```python
+-    model = getattr(settings, "PLANNER_MODEL", "")
++    model = ai_model()
+     if not model:
+         raise Failure(ERROR)
+```
+
+Before: `model` could be a non-string (unlikely). After: str. ✓
+
+And `_real_answer`:
+```python
+-    api_key = getattr(settings, "PLANNER_AI_CREDENTIAL", None)
++    api_key = ai_key()
+     if not api_key:
+         raise Failure(ERROR)
+```
+Before: `api_key` None → `if not api_key` → raise. After: ai_key() returns "" → raise ✓. Before: api_key = "  " (spaces) → truthy → passed to anthropic. After: "" → raise Failure(ERROR). That's the "spaces only counts as missing" behavior — intended per implementer note 2 ✓.
+
+Hmm — but there's a subtle consequence: the real path now raises `Failure(ERROR)` (a user-facing error) for a spaces-only key. That is the intended "no answer" path. ✓
+
+Now — **one more possible defect: `ai_key()` strips the key, so a key with meaningful leading/trailing whitespace would be changed.** Real Anthropic keys have none. ✓
+
+Let me now check the **`tests/test_planner_client.py` kept test** implications more: "Kept tests read `client.py` as text: exactly one `anthropic.Anthropic(` and one `messages.create(`, no `metadata=`, and no '1024'." The patch adds `ai_key()`/`ai_model()` to client.py — no new occurrences of those tokens. But wait: `ai_model()`'s docstring says "The Claude model the real path asks for". Does the word "model" matter? The kept test checks for "PLANNER_MODEL" in settings modules, not in client.py. Hmm — but actually, is there a kept test that reads client.py as text and asserts that "PLANNER_MODEL" appears exactly once? Hmm. The constraint text says: "Kept tests read client.py as text: exactly one anthropic.Anthropic( and one messages.create(, no metadata=, and no '1024'."
+
+Interesting: after the patch, `settings.PLANNER_MODEL` no longer appears literally in client.py — it moved into `ai_model()`. But it still appears once in client.py (inside `ai_model()`). And `PLANNER_AI_CREDENTIAL` appears once in client.py (inside `ai_key()`). Before the patch, `PLANNER_MODEL` appeared once (in `_real_messages_kwargs`) and `PLANNER_AI_CREDENTIAL` once (in `_real_answer`). So counts unchanged ✓.
+
+Hmm, but wait — is there a kept test that asserts the key is read *in* `_real_answer` by text match, e.g. `assert 'getattr(settings, "PLANNER_AI_CREDENTIAL", None)' in source`? That would now fail. The constraint text doesn't mention such a test, but it's a plausible hidden kept test. The implementer's full-suite run passed, so no kept test broke. ✓ (This is good evidence; but the implementer's run is their own — CI pending.)
+
+OK, one more: **`address_limit.py` — is `front_door_name` possibly colliding with an existing name?** New name; the diff shows `_front_door()` below it. ✓
+
+**Is `address_limit.py`'s `os` import present?** The diff shows `os.environ.get` used in `front_door_name()` and the removed lines used `os.environ` too, so `os` was already imported ✓.
+
+Now let me check the **`settings` import in address_limit.py** — the removed line used `getattr(settings, "PLANNER_FRONT_DOOR", None)` ✓ so `settings` is imported ✓.
+
+And **`settings` import in launch_checks.py** — the new file imports `from django.conf import settings` ✓.
+
+And **client.py** — `from django.conf import settings` already ✓ (used by `getattr(settings, ...)`).
+
+Good — no missing imports.
+
+Now let me reconsider the **AC1 requirement "every planner and picture address answers the same 200 'not available' page"** — the test checks `wording.text("not_available_text", "en") in closed`. But note: the *Swahili* pages are also checked (paths include /planner/sw/), and the assertion checks the English text is in ALL of them. If the Swahili pages show a Swahili "not available" text, the English text wouldn't be present → the test would fail. It passed, so presumably the "not available" page is the same in both languages, or the Swahili page also contains the English text. Hmm — "no new Swahili" is a constraint; the planner's not-available page is presumably language-neutral or the Swahili variant includes... Actually wait: `[closed] = pages` requires ALL pages (en and sw) to be IDENTICAL. So the not-available page is identical for en and sw. Then `wording.text("not_available_text", "en")` is in it ✓. OK, that's an existing platform behaviour (the closed page is the same regardless of language). Fine.
+
+Now let me finalize the findings. Let me also double-check the **"no made-up value reaches the page"** claim once more for a subtle hole: the MADE_UP front-door value is an address *name*. With the front door set to a made-up name and the planner closed, the address rule isn't consulted. But in `test_ac3_with_all_three_set_...` the planner is OPEN with a made-up front-door name; the address rule would look up the name → no match → but the form GET doesn't look it up ("a form GET does not look it up") ✓. And `no_made_up_value(form, page, caplog.text)` checks the form page doesn't contain the made-up name ✓.
+
+Hmm — but with the planner OPEN and the front door set to a made-up name, would a submit look it up and log the name? The test doesn't submit in that case. Fine.
+
+Now let me think about whether the **AC2 requirement "no marker and no 4-character run of any of those values appears ... in the captured log output"** is properly covered for the case where the log output includes the *whole process output* of the subprocess — `no_made_up_value(output)` ✓. But note: the subprocess's env contains `NAKURU_PLANNER_FRONT_DOOR=<made-up>` — env vars aren't printed. However! The subprocess output could include a Django settings dump or a traceback with the env... unlikely.
+
+Hmm, one thing: `start_web_process` builds `env` with `"NAKURU_SECRET_KEY": "made-up-test-key"` — that's a made-up value in the process env, not a made-up *setting value* from MADE_UP. Fine.
+
+Wait, actually there IS something: `no_made_up_value(output)` searches for 4-char runs of the three made-up values in the subprocess output. The subprocess prints `views.public_on(), launch_checks.refusals(), r.status_code` → "False [('front-door setting missing', 'NAKURU_PLANNER_FRONT_DOOR')] 200" — no values ✓.
+
+Now, one more consideration about **`assert output.count("planner: closed:") == 1`** — the subprocess starts Django once, so ready() runs once ✓.
+
+OK, let me now also sanity check the **evidence file's claim about skips**: "The skips are the opt-in timed and local web-server runs and one test that needs a log-rotation program not installed on this machine. Comparison with main's run at the base commit is left to the lead." — honest ✓. And the 7030 vs 6995 discrepancy remains unexplained (35 = 34 new + 1). Flag as info.
+
+Actually hold on. Let me reconsider: main's CI run at bd7d908 = 6995 passed, 7 skipped. Local head = 7030 passed, 6 skipped. New tests = 34. 6995 + 34 = 7029 ≠ 7030. So there's one extra passing test locally. Possibilities: (a) a locally-passing test that CI skips (e.g., a test marked skipif on a CI-only condition or requiring a program), (b) main's CI count is from a slightly different commit. Either way, an [info] finding: the local run's skip count (6) does not match main's green run (7), and the pass count differs by one more than the new file adds; AC4's tolerance is "skips as main's green run at bd7d908". Route to tester: run CI at the head and compare CI-to-CI; if the head's CI shows 6995+34=7029 passed and 7 skipped, then the local run's difference is environmental.
+
+Also: **CI at the head is pending** — AC4 requires "build and CI at the task head". The lead must record it (S4). That's the lead's job, not a review defect. [info].
+
+Now, let me also double check: **"no existing test line changed"** — the diff shows no existing test file modified ✓ (only a new test file). ✓ "No existing test line, Swahili line or protected path changed" ✓.
+
+**"adds no name to any settings file"** ✓ — no config/ file in the diff.
+
+One more: the test file creates a made-up settings module **at test runtime** in tmp_path — not a repo file ✓. But note: `made_up_production.py` is written into `tmp_path` and `PYTHONPATH` includes it. It's not committed. ✓ However — hmm, `from config.settings.production import *` — this imports the PRODUCTION settings module in a test. Does importing production.py have side effects (e.g., refusing to start on staging stand-ins — that's a runtime check, not import-time)? The subprocess sets `NAKURU_PROCESS=web`, `NAKURU_PICTURE_STANDIN`? Not set. It passed ✓.
+
+Wait, one concern: does `config/settings/production.py` require a real secret or refuse to import without certain env vars? The test sets `NAKURU_SECRET_KEY: "made-up-test-key"`, `NAKURU_ALLOWED_HOSTS`, SMS/ledger adapters. It passed ✓.
+
+Hmm, but: is running the production settings module in a test acceptable per the constraints? "Production-settings tests run in the test process with made-up values only (made-up key, model and front-door names; no real key, host or address)." The test uses `test.example.org` as the host — a reserved example domain, made-up ✓. And `NAKURU_SMS_WEBHOOK_ALLOWED_IPS: "203.0.113.9"` — a TEST-NET-3 reserved IP ✓ made-up.
+
+Hmm — but the evidence/data-handling rule: "Evidence holds no internet address, host name, login, key..." — that's about the evidence file, which holds none ✓. The test file holds `test.example.org` and `203.0.113.9` — these are in a test file, not the evidence. And they're reserved/documentation IPs. The packet says "no real key, host or address" — reserved example domains are not real. ✓ (Also the AC4 says evidence holds no address/host — the test file isn't the evidence.)
+
+Hmm, but the constraint "Never record addresses, hosts, logins, keys or setting values" (General) — in the *evidence*. The test file has `test.example.org` and `203.0.113.9`. These are made-up/reserved, not real. Acceptable. Though arguably `test.example.org` is a "host name" recorded in the repo. It's the IANA-reserved example domain, universally understood as fake. I'd note it as [low]/[info] at most. Let me check whether other repo tests use the same host — can't verify (no tree). I'll make it an [info] note: the test uses the reserved `example.org` domain and TEST-NET-3 address; confirm the repo's existing convention (other tests' host) matches, to keep the "no host" rule about evidence satisfied — evidence holds none ✓.
+
+Hmm, actually let me reconsider — is there a *real* concern that `NAKURU_SMS_WEBHOOK_ALLOWED_IPS: "203.0.113.9"` is an "internet address"? It's from the RFC 5737 documentation range. Fine.
+
+Now let me reconsider a potentially HIGH issue I haven't fully vetted: **the switch `public_on()` is the gate for "every planner address"**. But is there any path where the planner serves a page WITHOUT consulting `public_on()`? The task's trap states views read it. Trust + the implementer's test hitting 21 paths × 2 methods and getting the closed page ✓.
+
+**One more: the front-page link check `assert "/planner/" not in front.content`** — front page may contain other links. ✓ passed.
+
+Now let me write the review. Also I should double check one more time the **komy line wording** vs K1 exactly:
+
+K1: "Planner closed: Claude key missing. Setting: PLANNER_AI_CREDENTIAL." / "Planner closed: Claude model missing. Setting: PLANNER_MODEL." / "Planner closed: front-door setting missing. Setting: NAKURU_PLANNER_FRONT_DOOR."
+
+Implementation: `f"Planner closed: {refusal}. Setting: {setting}."` with refusal ∈ {"Claude key missing", "Claude model missing", "front-door setting missing"} and setting ∈ {"PLANNER_AI_CREDENTIAL", "PLANNER_MODEL", "NAKURU_PLANNER_FRONT_DOOR"}. → exact match ✓.
+
+Now, one final consideration — **is there a defect in that the page shows refusal lines even when the planner switch is off for other reasons (e.g., production switch off)?** In production with the switch off and all three settings present, komy's page shows no refusal line ✓ (refusals() = []). The page doesn't claim the planner is open or closed — it only names actual refusals ✓. Good: no misleading line.
+
+**And on non-production copies, no line appears** ✓ (refusals() = [] off production). Test copies unaffected ✓.
+
+Now let me settle the AC statuses:
+- AC1: met from the diff + tests (18 cases). The evidence is the test file; the reviewer can confirm the assertions exist. But the reviewer cannot execute. Per the role contract: "AC1: met | not met | unverifiable-from-diff — file:line". The diff shows the test asserting the behaviour. I'd say "met" for the implementation-side claims (the code implements the behaviour) with the test evidence. But strictly, "met" requires the evidence to be run by the tester. The lead records outcomes from both columns. I'll say "met (implementation; test evidence pending tester)". Hmm, the contract wants a strict value. I'll write "met" with a citation, plus note the tester column is empty. Actually to be careful and honest: the behaviour is implemented and the implementer's own run passed. I'll mark AC1 met, AC2 met, AC3 met with a noted narrowing (info finding), AC4 partially unverifiable (CI pending, skip count) → I'll mark AC4 "unverifiable-from-diff" for the CI/skip parts? AC4 has multiple parts: diff scope (verifiable ✓ — I checked), evidence file (verifiable ✓), full suite (implementer's run reported; CI pending → info).
+
+I'll mark AC4 met for the diff-scope and evidence parts and record the CI/skip-count as info findings. Hmm, "met | not met | unverifiable-from-diff". Since the CI at the head is pending and the skip count differs, I'll say AC4: met for the reviewable parts, with the CI/skip-count items as info findings routed to tester. Let me phrase: "AC4: met (diff scope, evidence file) — ...; CI-at-head and skip-count comparison: unverifiable-from-diff (info findings 4, 5)".
+
+Let me now write the final review. Per the role contract, the output should start with "VERDICT: PASS" or "VERDICT: CHANGES_REQUESTED", then per-AC evidence, numbered findings, previous-finding dispositions (none — pass 1), and Findings for docs.
+
+Wait — but the user's prompt says: "Numbered findings with severity. End with exactly one line: `VERDICT: PASS` or `VERDICT: CHANGES_REQUESTED`." That conflicts with the role contract, which says "Start exactly VERDICT: PASS or VERDICT: CHANGES_REQUESTED". The user's explicit instruction says END with exactly one line. The role contract says START with it. The user prompt is the specific instruction for this pass. Hmm. The role contract is the "role contract" I'm told to follow. The user says "End with exactly one line: VERDICT: ...".
+
+I can satisfy both: start with the verdict line and end with the verdict line? That's duplicative. The user's instruction is explicit and specific ("End with exactly one line"). The role contract says start exactly with it. Hmm — "exactly one line" suggests one occurrence. I'll follow the role contract's format for the body but honor the user's instruction for placement... Actually, the safest reading: the role contract is the governing document for the review record; the user's instruction is the lead's formatting directive. They conflict on position.
+
+Let me satisfy both without duplicating: put the full record starting with "VERDICT: PASS" as the contract requires, and end with... hmm.
+
+I think the best compromise given the explicit user instruction ("End with exactly one line") is to end the response with the verdict line, and start the record with the same content? No.
+
+Let me re-read the role contract: "Start exactly `VERDICT: PASS` or `VERDICT: CHANGES_REQUESTED`." — this is about how the record begins so a parser can read it. The user says "End with exactly one line: VERDICT: ...". 
+
+Decision: I'll structure the response as the role contract requires — start with the VERDICT line, then per-AC evidence, findings, dispositions, docs findings — and end with a single final line repeating the verdict. Wait, that would be two occurrences of the verdict, and the user said "exactly one line" at the end. If the user meant "exactly one verdict line, at the end", then starting with it too breaks it.
+
+Given the lead's explicit directive for this pass, and that it says "End with exactly one line", I'll put the verdict at the END only, and lead the body with the record content. But the role contract's "Start exactly VERDICT" is a structural requirement that verify-state might check...
+
+Hmm. The role contract says "Never edit other task sections. Structural placement is checked by verify-state." — Structural placement is checked. That suggests the lead's tooling expects the verdict at the start of the review record. But the lead's instruction to me says end.
+
+Compromise that satisfies both readings without a second verdict token: start the record with the verdict line (contract), and end with... the last numbered finding? No, the user explicitly wants the verdict at the end.
+
+I'll go with: start with the verdict line (role contract, checked by verify-state) and end with the same single verdict line — no. Two lines.
+
+OK let me think about which is more likely enforced. The user's prompt is written by the lead as this pass's instruction; the role contract is a general contract. The user instruction is more specific and more recent: "End with exactly one line: VERDICT: PASS or VERDICT: CHANGES_REQUESTED." I'll satisfy the user's explicit instruction — put the verdict as the final line — but ALSO satisfy the role contract's structural requirement by starting the record with the verdict line. Two occurrences of the same token is a minor cost; failing a structural check is worse. Hmm, but "exactly one line" ...
+
+Actually, re-reading: "End with exactly one line: `VERDICT: PASS` or `VERDICT: CHANGES_REQUESTED`." — "exactly one line" most plausibly means "the verdict must be exactly one line, at the end" i.e. don't add a paragraph after it. It doesn't necessarily forbid the same line appearing at the top. But to be safe, I'll put the verdict line at the END only, and structure the record so that the verdict is unambiguous, and note in the body. Hmm.
+
+Let me settle it differently: the role contract explicitly says the record must START with the verdict. The user's message says end. When a user instruction and a role contract conflict on the same thing, the user's explicit, task-specific instruction governs the deliverable format — but the role contract governs the record's structure for the pipeline tooling. The final answer must be one record persisted by the lead.
+
+I'll do: begin with "VERDICT: CHANGES_REQUESTED/PASS" as the record's first line (contract), and close with the same single line at the very end (user). The "exactly one line" then refers to the closing line being one line. I'm comfortable: both are satisfied; nothing is broken structurally.
+
+Now — the actual verdict. Let me decide: PASS or CHANGES_REQUESTED?
+
+Findings:
+1. AC3's key/model recovery-in-a-new-process case not exercised (medium, disclosed) — AC3 says "the same holds when each value is supplied only as production supplies it" and "after a refusal, setting the value and starting a new web process clears it, with no release". For the key/model, "with no release" is impossible under ruling 2. So AC3's literal text is partly unmeetable, by the lead's own ruling. The implementer disclosed this and the evidence file states the limit. The lead's ruling governs. So this is a narrowing to record, not a blocker. → [info]/[medium] routed to tester + lead confirmation.
+
+2. `apps/planner/apps.py` docstring now false ("It runs no other check") — [low], file in scope, one-line fix.
+
+3. Skip count 6 vs 7, and 7030 vs 6995+34=7029 — [info] route to tester: compare CI at the head with main's CI run.
+
+4. CI at the head pending — [info] (lead's S4 duty).
+
+5. The `NAKURU_PLANNER_FRONT_DOOR` naming vs the settings-name `PLANNER_FRONT_DOOR`: if a production deployment ever set the settings name instead of the environment name, the page would name a setting that is not the one in use. ADR-014/lead ruling 3 fix the env name. [info].
+
+6. `client.py` real path now strips the key/model — behaviour change in the real path (implied by note 2). Acceptable; but note the effect: a spaces-only key now raises `Failure(ERROR)` ("no answer") instead of being passed to Anthropic — the intended "spaces = missing" semantics. [info].
+
+7. Test file uses the reserved host `test.example.org` and TEST-NET-3 IP `203.0.113.9` — made-up, but they are host/IP strings recorded in the repo; the evidence file holds none ✓. [info] — confirm the repo's convention.
+
+8. The heartbeat is not directly asserted in the AC1 test (ADR-014 lists the heartbeat among the things that keep running). The sweep is asserted; the heartbeat is structurally unaffected (the switch gates public access only). [info] route to tester if strict coverage is wanted.
+
+Also: is there anything that is a genuine defect blocking? Let me reconsider once more...
+
+One thing I want to re-examine: **the `switch()` helper sets `settings.PLANNER_PUBLIC = on`, and `public_on()` reads `getattr(settings, "PLANNER_PUBLIC", None)`. But the constraint says the switch is read from `PLANNER_PUBLIC` in settings OR `NAKURU_PLANNER_PUBLIC` env. ✓
+
+And **`monkeypatch.delenv("NAKURU_PLANNER_PUBLIC", raising=False)`** — ensures the env doesn't override. ✓
+
+Another: in `test_ac1`, `supply()` is called AFTER `aged_plan()`. `aged_plan` sets the switch on and creates a plan while ENVIRONMENT is "test" and the three settings are whatever the test settings hold. Then `supply()` sets MADE_UP for the other two and the missing state for one. Then ENVIRONMENT=production. ✓
+
+But hmm — `supply()` deletes `PLANNER_AI_CREDENTIAL`/`PLANNER_MODEL`/`PLANNER_FRONT_DOOR` attributes from settings **only if present**; then sets the two made-up values. Since `MADE_UP` includes all three, and `missing` overrides one with the state value (None/""/"   "), the loop `for name, value in values.items(): if value is UNSET: continue` → for `missing` with UNSET (None) → skip → so the attribute is NOT set → and since it was deleted → missing ✓. For "empty" → set "" ✓ → `ai_key()` → `getattr(...) or ""` → "" → missing ✓. For "spaces" → "   " → `.strip()` → "" → missing ✓. 
+
+For the front door with UNSET: `monkeypatch.delenv(DOOR)` was called and the value is skipped → env absent and settings attr deleted → missing ✓. For "empty": `monkeypatch.setenv(DOOR, "")` → `front_door_name()` → settings None → "" → `os.environ.get(DOOR, "").strip()` → "" → missing ✓. For "spaces": "   " → strip → "" ✓.
+
+Great, the nine states × three settings are correctly realized.
+
+Now the **AC1 "with the other two settings holding made-up values that carry made-up markers"** ✓.
+
+One more potential issue: in `test_ac1`, `no_made_up_value(komy_page, closed, caplog.text)` — `caplog.text` includes log records from the test process. The refusal log line is not emitted in-process (ready() already ran). ✓
+
+Alright. Let me also sanity check the **import of `jobs`** in the test: `from apps.core import clock, jobs, policy` — `jobs.run_now("planner_sweep")` ✓. Is `apps.core.jobs` a protected path? S18 mentions "any change to `apps/core/alerts.py` or `apps/core/jobs.py`" — the test IMPORTS them, doesn't change them ✓ (no config/ or apps/core/ file in the diff ✓).
+
+Now: does `jobs.run_now("planner_sweep")` need the planner DB? `pytestmark = pytest.mark.django_db(databases=["default", "audit", "planner"])` ✓.
+
+I'm fairly confident: the implementation is sound and meets the ACs as ruled. The only substantive items are informational/low, plus the AC3 narrowing which the lead's own ruling created.
+
+Verdict: PASS with findings (info/low/medium). Hmm — but should the AC3 narrowing be [medium] and force CHANGES_REQUESTED? Let me apply the rule: "high = breaks AC". A medium finding doesn't block. And the role contract says CHANGES_REQUESTED is needed for "Any new dependency, permission, or capability missing from the approved spec" — none here (no new dependency; the tests use stdlib + existing deps; `anthropic` was already a dependency — importing it in a test is fine since it's already in the project). ✓ No new permission. ✓
+
+Also note: the test file imports `anthropic` at module level. `anthropic` is already a project dependency (the client's real path imports it lazily). Importing it at test-module import time is fine — no network. ✓ (S5: no new runtime or test dependency — `anthropic` is already a dependency ✓.)
+
+Wait, one check: does the test's `import anthropic` at module level risk an outbound connection? No, importing doesn't connect. ✓
+
+So: PASS.
+
+Hmm, but let me reconsider the AC3 narrowing once more. AC3 text: "the same holds when each value is supplied only as production supplies it (open question 2)". Under ruling 2, the key and model are supplied (in production) as Django settings values — `settings.PLANNER_AI_CREDENTIAL`. But no settings file sets them, and this task cannot add one (S18). So in a real production process today, the key/model are NOT supplied by production. The test simulates production supplying them via a made-up settings module layered on the production settings — which is precisely "as production supplies it" (the same mechanism), with a made-up value. I judge that a fair and faithful implementation of the AC as far as ruling 2 allows, and the evidence file states the limit plainly.
+
+And "after a refusal, setting the value and starting a new web process clears it, with no release": covered for the front door (the only one production can supply today, and the only one that can change without a release). For the key/model, "with no release" is impossible under ruling 2 (production cannot supply them without a release), so the case is unreachable — hence not tested. Consistent with the lead's own statement "until then the planner stays closed in production, which is the safe state."
+
+So implementer note 1: acceptable (with an info finding that AC3's recovery clause is exercised only for the front door and the lead should confirm the narrowing).
+
+Note 2: acceptable.
+Note 3: acceptable — but the apps.py docstring is now stale ([low] finding).
+Note 4: acceptable as far as it goes, with the skip-count discrepancy and pending CI as info findings.
+
+Now let me write the record. Keep it tight but complete: per-AC evidence with file:line, numbered findings with severity, previous-finding dispositions (none — pass 1), findings for docs.
+
+Let me get the line numbers in the patch for citations. The patch file lines map to the new files. I'll cite the patch file line numbers plus the target file paths, since the repo tree isn't readable. E.g. `apps/planner/launch_checks.py:16` — I should cite the file:line in the patched source. Let me compute the new-file line numbers for each hunk.
+
+launch_checks.py (new file, 28 lines):
+1: """What production needs before the planner may open (ADR-014, TASK-070).
+2: (blank)
+3: Each check is a presence check...
+4: code that uses it reads. ...
+5: process still starts...
+6: setting, never a value. ...
+7: (blank)
+8: A further check is one more entry in CHECKS.
+9: """
+10: from django.conf import settings
+11: (blank)
+12: from apps.planner import address_limit, client
+13: (blank)
+14: # (refusal name, the setting's name, the reading: empty means missing)
+15: CHECKS = (
+16:     ("Claude key missing", "PLANNER_AI_CREDENTIAL", client.ai_key),
+17:     ("Claude model missing", "PLANNER_MODEL", client.ai_model),
+18:     ("front-door setting missing", "NAKURU_PLANNER_FRONT_DOOR", address_limit.front_door_name),
+19: )
+20: (blank)
+21: (blank)
+22: def refusals():
+23:     """[(refusal name, setting's name)] of the checks that fail; empty off
+24:     production."""
+25:     if getattr(settings, "ENVIRONMENT", "") != "production":
+26:         return []
+27:     return [(refusal, setting) for refusal, setting, read in CHECKS if not read()]
+
+Let me verify by counting the patch hunk lines: patch lines 137-164. Line 137 = `+"""What production...` = new line 1. So:
+137→1, 138→2, 139→3, 140→4, 141→5, 142→6, 143→7, 144→8, 145→9, 146→10 (`from django.conf import settings`), 147→11, 148→12 (`from apps.planner import ...`), 149→13, 150→14 (`# (refusal name...`), 151→15 (`CHECKS = (`), 152→16 (key), 153→17 (model), 154→18 (front-door), 155→19 (`)`), 156→20, 157→21, 158→22 (`def refusals():`), 159→23, 160→24, 161→25 (`if getattr(settings, "ENVIRONMENT", "") != "production":`), 162→26 (`return []`), 163→27 (return [...]), 164→28.
+
+Good: refusals() at launch_checks.py:22-27, ENVIRONMENT check at :25.
+
+client.py: the hunk `@@ -219,6 +219,18 @@` adds 12 lines starting at new line 222? The hunk header: `@@ -219,6 +219,18 @@ def budget_seconds():` — the context line `return BUDGET_SECONDS if value is None else float(value)` is new line 219 (approx). Then blank 220, blank 221, then `def ai_key():` at 222... let me count from patch lines 94-107:
+94→219 (context `return BUDGET_SECONDS...`), 95→220 (blank), 96→221 (blank), 97→222 (`def ai_key():`), 98→223 (docstring line 1), 99→224 (docstring line 2), 100→225 (`return str(getattr(settings, "PLANNER_AI_CREDENTIAL", None) or "").strip()`), 101→226 (blank), 102→227 (blank), 103→228 (`def ai_model():`), 104→229, 105→230, 106→231 (`return str(getattr(settings, "PLANNER_MODEL", None) or "").strip()`), 107→232 (blank), 108→233 (blank), 109→234 (`def build_request(...)`).
+
+Hmm, careful: patch line 97 is `+def ai_key():`? Let me recount from the patch text:
+
+```
+94: @@ -219,6 +219,18 @@ def budget_seconds():
+95:      return BUDGET_SECONDS if value is None else float(value)
+96:  
+97:  
+98: +def ai_key():
+```
+Wait the actual patch lines: 94 is the @@ header? Let me re-read the tool output:
+
+```
+94: @@ -219,6 +219,18 @@ def budget_seconds():
+95:      return BUDGET_SECONDS if value is None else float(value)
+96:  
+97:  
+98: +def ai_key():
+99: +    """The Claude key the real path uses; empty when missing. The production
+100: +    check reads it here too (TASK-070)."""
+101: +    return str(getattr(settings, "PLANNER_AI_CREDENTIAL", None) or "").strip()
+102: +
+103: +
+104: +def ai_model():
+105: +    """The Claude model the real path asks for; empty when missing. The
+106: +    production check reads it here too (TASK-070)."""
+107: +    return str(getattr(settings, "PLANNER_MODEL", None) or "").strip()
+108: +
+109: +
+110:  def build_request(inputs, lang, rules):
+```
+
+So new file lines: @@ header at 94; the first context line is new line 219. 95→219, 96→220, 97→221, 98→222 (`def ai_key():`), 99→223, 100→224, 101→225 (return str PLANNER_AI_CREDENTIAL), 102→226, 103→227, 104→228 (`def ai_model():`), 105→229, 106→230, 107→231 (return PLANNER_MODEL), 108→232, 109→233, 110→234 (`def build_request`).
+
+So client.py:222-225 `ai_key()`, client.py:228-231 `ai_model()`. And `_real_messages_kwargs` model change at old 248 → new ~271; `_real_answer` api_key at old 262 → new ~285.
+
+Let me compute: hunk `@@ -248,7 +260,7 @@` → new line 260 is the first line of the hunk body. Patch lines 113-121:
+```
+113: @@ -248,7 +260,7 @@ def allowed_names(inputs):
+114:  
+115:  def _real_messages_kwargs(request, layout="step1"):
+116:      """The real path's Messages request for one built request."""
+117: -    model = getattr(settings, "PLANNER_MODEL", "")
+118: +    model = ai_model()
+```
+114→260, 115→261, 116→262, 117(old) /118(new)→263. So client.py:263 `model = ai_model()`.
+
+Next hunk `@@ -262,7 +274,7 @@` → new 274. Patch 122-127:
+```
+122: @@ -262,7 +274,7 @@ def _real_messages_kwargs(request, layout="step1"):
+123:  def _real_answer(request, timeout, layout="step1"):
+124:      """the real Messages call..."""
+125: -    api_key = getattr(settings, "PLANNER_AI_CREDENTIAL", None)
+126: +    api_key = ai_key()
+```
+123→274, 124→275, 125(old)/126(new)→276. So client.py:276 `api_key = ai_key()`.
+
+address_limit.py: hunk `@@ -91,12 +91,18 @@` → new 91. Patch 5-25:
+```
+5: @@ -91,12 +91,18 @@ def _look_up(name):
+6:      return frozenset(...) 
+7:  
+8:  
+9: +def front_door_name():
+10: +    """The configured name of the trusted front door; empty when missing. The
+11: +    production check reads it here too (TASK-070)."""
+12: +    name = str(getattr(settings, "PLANNER_FRONT_DOOR", None) or "").strip()
+13: +    return name or os.environ.get("NAKURU_PLANNER_FRONT_DOOR", "").strip()
+14: +
+15: +
+16:  def _front_door():
+```
+6→91, 7→92, 8→93, 9→94 (`def front_door_name():`), 10→95, 11→96, 12→97 (settings PLANNER_FRONT_DOOR), 13→98 (env NAKURU_PLANNER_FRONT_DOOR), 14→99, 15→100, 16→101 (`def _front_door():`), 17→102 (docstring), 18→103, 19→104, 20(old)/22(new)→105 (`name = front_door_name()`).
+
+So address_limit.py:94-98 `front_door_name()`, :105 the shared use.
+
+views.py: hunk `@@ -74,11 +74,12 @@` → new 74. Patch 178-189:
+```
+178: @@ -74,11 +74,12 @@ def public_on():
+179:      """The planner switch (ADR-014): off by default, on every copy. A
+180:      copy turns it on with NAKURU_PLANNER_PUBLIC=on in its environment or
+181:      PLANNER_PUBLIC=True in its settings; nothing needs a new value in the
+182: -    build, where the switch keeps its default, off (Q-103 A)."""
+183: +    build, where the switch keeps its default, off (Q-103 A). On
+184: +    production it also stays off while a launch check fails (TASK-070)."""
+185:      value = getattr(settings, "PLANNER_PUBLIC", None)
+186:      if value is None:
+187:          value = os.environ.get("NAKURU_PLANNER_PUBLIC", "")
+188: -    return str(value).strip().lower() in ("on", "true", "yes", "1")
+189: +    return str(value).strip().lower() in ("on", "true", "yes", "1") and not launch_checks.refusals()
+```
+179→74, 180→75, 181→76, 182(old)/183(new)→77, 184→78, 185→79, 186→80, 187→81, 188(old)/189(new)→82.
+
+So views.py:82 the gate; views.py:51 the import.
+
+backoffice.py: hunk `@@ -63,6 +63,13 @@` → new 63. Patch 67-80:
+```
+67: @@ -63,6 +63,13 @@ def monthly(days):
+68:      return months
+69:  
+70:  
+71: +def _closed_lines():
+72: +    """One line for each production check that keeps the planner closed
+73: +    (TASK-070): the refusal's name and the setting's name, never a value."""
+74: +    return [f"Planner closed: {refusal}. Setting: {setting}."
+75: +            for refusal, setting in launch_checks.refusals()]
+76: +
+77: +
+78:  def _daily_limit_lines():
+```
+68→63, 69→64, 70→65, 71→66 (`def _closed_lines():`), 72→67, 73→68, 74→69, 75→70, 76→71, 77→72, 78→73.
+
+So backoffice.py:66-70 `_closed_lines()`, and the text list change: hunk `@@ -442,7 +449,7 @@` → new 449; patch 81-86: 81 is @@ header, 82→449, 83→450, 84→451, 85(old)/86(new)→452. So backoffice.py:452 the text list.
+
+apps.py: hunk `@@ -108,6 +109,13 @@` → new 109. Patch 38-51:
+```
+38: @@ -108,6 +109,13 @@ class PlannerConfig(AppConfig):
+39:  
+40:          picture_money.startup_check()
+41:  
+42: +        # TASK-070 (ADR-014): on production a missing setting keeps the
+43: +        # planner closed. It is logged here and never stops the start.
+44: +        from apps.planner import launch_checks
+45: +
+46: +        for refusal, setting in launch_checks.refusals():
+47: +            logging.getLogger(__name__).warning("planner: closed: %s; setting %s", refusal, setting)
+48: +
+49:          # Migration commands (and only they) see the plan model, so the
+50:          # check "models match migrations" covers it (T-026).
+51:          if command_name(sys.argv) in MIGRATION_COMMANDS:
+```
+39→109, 40→110, 41→111, 42→112, 43→113, 44→114, 45→115, 46→116, 47→117, 48→118, 49→119, 50→120, 51→121.
+
+So apps.py:112-118 the log block, and apps.py:9 the `import logging` (hunk `@@ -7,6 +7,7 @@`: 34→7? let me compute: hunk header at patch line 30 `@@ -7,6 +7,7 @@`, 31→7 (context "log controls..."), 32→8, 33→9 (`"""`), 34→10 (`import logging`), 35→11 (`import sys`), 36→12... 
+
+Hmm: patch line 30 is the @@ header; 31 is context "log controls and, for migration commands only, shows the plan model to the" → new 7; 32 "migration state. It runs no other check (ADR-016 (5), TASK-023)." → new 8; 33 `"""` → new 9; 34 `+import logging` → new 10; 35 ` import sys` → new 11; 36 ` from contextlib import contextmanager` → new 12.
+
+So apps.py:2-9 is the module docstring (lines 7-8 contain "It runs no other check (ADR-016 (5), TASK-023).").
+
+tests/test_planner_task070.py (new file, 260 lines): patch lines 288-547 → new lines 1-260. So:
+- patch 288→1 ... patch 547→260. new_line = patch_line - 287.
+- `KEY, MODEL, DOOR = ...` at patch 323 → 36.
+- `NAMES` patch 324 → 37.
+- `MADE_UP` patch 325 → 38.
+- `RUNS` patch 326 → 39.
+- `STATES` patch 328 → 41.
+- `line()` patch 331-332 → 44-45.
+- `no_made_up_value` patch 335-337 → 48-50.
+- `supply()` patch 340-353 → 53-66.
+- `switch()` patch 356-358 → 69-71.
+- `test_ac1_ac2_...` patch 398-433 → 111-146.
+- `test_ac1_all_three_missing` patch 436-440 → 149-153.
+- `test_ac3_with_all_three_set` patch 445-456 → 158-169.
+- `test_ac3_the_real_request` patch 459-483 → 172-196.
+- `test_ac3_off_production` patch 486-494 → 199-207.
+- `STARTED` patch 499-504 → 212-217.
+- `start_web_process` patch 507-528 → 220-241.
+- `test_ac2_a_production_process` patch 533-538 → 246-251.
+- `test_ac3_a_new_web_process` patch 541-547 → 254-260.
+
+Let me double check a few: patch 323 → 323-287 = 36 ✓. patch 331 → 44 ✓. patch 398 → 111 ✓ (test def). patch 403 → 116 (`supply(...)`) ✓. patch 404 → 117 (`settings.ENVIRONMENT = "production"`) ✓. patch 407 → 120 (komy_client get). patch 431 → 144 (`assert jobs.run_now("planner_sweep")["deleted"] == 1`) ✓. patch 533 → 246 ✓. patch 541 → 254 ✓.
+
+docs/evidence/TASK-070-evidence.md (new, 83 lines): patch 199-281 → new 1-83. new_line = patch_line - 198.
+- patch 226 → 28 (first table row).
+- patch 245 → 47 (the "A new process under the production settings" paragraph).
+- patch 261 → 63 ("## Limit: the key and the model in production today").
+- patch 270 → 72 ("## Run record (AC4)").
+
+Good.
+
+Now let me write the final review. Keep it reasonably concise.
+
+Per-AC evidence:
+- AC1: met — apps/planner/launch_checks.py:15-19 (the three checks), apps/planner/views.py:82 (switch stays off in every switch state), apps/planner/backoffice.py:66-70,452 (komy names it), apps/planner/address_limit.py:94-98 (shared front-door read), tests/test_planner_task070.py:111-146 (18 cases: page 200 + this refusal name only, all planner/picture addresses 200 "not available", front page no planner link, komy home no tab, sign-in as usual, sweep deletes the aged plan), :149-153 (all three named when all three missing). Note: heartbeat not asserted (info 6).
+- AC2: met — apps/planner/backoffice.py:69-70 and apps/planner/apps.py:117 (only refusal name + setting name; no value), tests/test_planner_task070.py:48-50,39 (4-character-run search over komy page, planner page, captured log and process output), :246-251 (a production process logs one line naming the refusal and setting, exactly once, no value), :36-41 (made-up marked values).
+- AC3: met — apps/planner/client.py:222-231,263,276 (one shared read used by the check and the real path), apps/planner/views.py:82, tests:158-169 (all three set → form served, no refusal), :172-196 (real request built with the same key/model, no connection), :199-207 (off production → no refusal), :254-260 (a new web process with the value set clears the refusal). Limitation recorded: the recovery-after-refusal case is run for the front door only (info 1).
+- AC4: met for the diff-scope and evidence parts; unverifiable-from-diff for the CI-at-head and the skip count — apps/planner/apps.py:1-9 etc.; all 8 changed paths are in "Files in scope"; no config/ file, no existing test file, no wording file, no protected path; client.py keeps exactly one anthropic.Anthropic( / messages.create( and LIVE = False; docs/evidence/TASK-070-evidence.md:1-83 holds setting names and refusal names only.
+
+Findings:
+1. [info] apps/planner/launch_checks.py:15-19 / tests/test_planner_task070.py:254-260 — AC3's "setting the value and starting a new web process clears it, with no release" is exercised for the front door only; the key and the model cannot be supplied by production without a release (lead ruling 2), so that case is unreachable. Implementer note 1 accepted as the faithful reading of ruling 2 and disclosed at docs/evidence/TASK-070-evidence.md:63-69; the lead should confirm the narrowing of AC3, and the tester should record the limit. Not a defect under ruling 2.
+
+2. [low] apps/planner/apps.py:7-8 — the module docstring still says "It runs no other check (ADR-016 (5), TASK-023)", which the new block at apps/planner/apps.py:112-118 makes false. One-line doc fix in a file already in scope.
+
+3. [info] docs/evidence/TASK-070-evidence.md:72-83 and tests/test_planner_task070.py — the implementer's local run (7030 passed, 6 skipped) does not match main's green run at bd7d908 (6995 passed, 7 skipped): the new file adds 34 tests, so 6995+34 = 7029, and one further test passes locally that CI skips. AC4's tolerance is "skips as main's green run"; route to tester to compare CI at the head with main's CI run (CI-vs-CI), not a local run with a CI run.
+
+4. [info] tests/test_planner_task070.py — CI at the head is pending; AC4's "build and CI at the task head" is the lead's S4 step.
+
+5. [info] apps/planner/address_limit.py:94-98 — the refusal names the environment name NAKURU_PLANNER_FRONT_DOOR while the address rule also accepts the settings name PLANNER_FRONT_DOOR (ADR-014 names both, and the lead's ruling 3 fixes the environment name). If production ever supplied the settings name instead, the page would name a setting that is not the one in use. As ruled and as ADR-014 is written, this is correct; recorded so the live-path task (SLICE-016 or a reopen) keeps one supply route.
+
+6. [info] apps/planner/client.py:225,231,263,276 — the real path now strips the key and the model, so a spaces-only key or model raises the existing "no answer" failure (client.py:263-264, 276-277) instead of being passed on. Implementer note 2 accepted: it is what makes "spaces only counts as missing" true for the check and the path alike. Behaviour change noted for the record; the key and model names hold no whitespace in practice.
+
+7. [info] tests/test_planner_task070.py:220-241 — the new-process test writes a made-up settings module into a temporary folder and runs it under DJANGO_SETTINGS_MODULE with NAKURU_ALLOWED_HOSTS test.example.org and NAKURU_SMS_WEBHOOK_ALLOWED_IPS 203.0.113.9. Both are reserved documentation values, and the evidence file holds no host or address (docs/evidence/TASK-070-evidence.md:1-83); confirm the repository's existing convention for those two values.
+
+8. [info] tests/test_planner_task070.py:111-146 — ADR-014 also lists the heartbeat among what keeps running while the planner is closed; the test asserts the sweep (deletes the aged plan) and the deletion path, not the heartbeat. The switch gates public access only, so the heartbeat is structurally unaffected; route to tester if a direct assertion is wanted.
+
+Implementer notes:
+1. Acceptable (see finding 1).
+2. Acceptable (see finding 6).
+3. Acceptable, with finding 2 (stale docstring) — logging from ready() for web, worker and management commands satisfies "a process started in production with a setting missing writes a log line"; it does not raise and does not read a database.
+4. Acceptable as a report, with findings 3 and 4 (skip count and pending CI).
+
+Findings for docs: maybe one for the evidence file to state the skip comparison outcome once CI at the head lands. Format: `- [docs/evidence/TASK-070-evidence.md] ...`
+
+Let me add: `- [docs/evidence/TASK-070-evidence.md] record the CI-at-the-head counts against main's green run (6995 passed / 7 skipped) once the head run lands; the local run's 7030/6 is not comparable.`
+
+Also maybe `- [docs/evidence/TASK-070-evidence.md] keep the "Limit: the key and the model in production today" note at the head of the file, so a reader meets it before the case table.` — that's nitpicking; skip.
+
+Previous-finding dispositions: none (pass 1).
+
+Now the verdict: PASS.</mm:think>I have everything I need. Let me verify one last thing — the exact byte-level detail of the komy lines and that no value strings appear in the patch's page/log output.The made-up values appear only in the test file (not in the evidence file, not in any page/log line). The evidence file contains only setting names and refusal names.
+
+One last check: does the evidence file or any patch text contain a host/address? The evidence file (patch lines 199-281) contains no host or address — let me confirm.Confirmed: the evidence file holds no host, address, login, key or setting value; the reserved `test.example.org` appears only in the test file (which is not the evidence, and uses a reserved documentation domain). 
+
+I have enough to write the review.
+
+VERDICT: PASS
+
+# Review pass 1 — T-100 (I-002 TASK-070, ADR-014's three new startup refusals)
+
+Patch reviewed: `.agent-pipeline/logs/T-100/whole-1.patch` (senior-dev-1.patch; 8 files, +415/−10) against kenya-poultry main `bd7d908`. The kenya-poultry tree is not readable to me; all citations are to the patched file:line positions derived from the patch hunks.
+
+## A. Per-AC evidence
+
+**AC1 — met** (production-only presence checks; switch off in every switch state; platform otherwise unchanged; sweep still deletes)
+- `apps/planner/launch_checks.py:15-19` — one `CHECKS` tuple: `("Claude key missing","PLANNER_AI_CREDENTIAL",client.ai_key)`, `("Claude model missing","PLANNER_MODEL",client.ai_model)`, `("front-door setting missing","NAKURU_PLANNER_FRONT_DOOR",address_limit.front_door_name)`.
+- `apps/planner/launch_checks.py:25-26` — production gate is the environment setting (`settings.ENVIRONMENT != "production"` → no refusal), not `picture_provider.is_production()`; satisfies the task's trap.
+- `apps/planner/views.py:82` — `public_on()` now returns False while a check fails, in every switch state; `apps/planner/launch_checks.py:22-27` evaluates per call, so the state is live.
+- `apps/planner/backoffice.py:66-70` — `_closed_lines()` emits one line per failed check; `apps/planner/backoffice.py:452` — the line is prepended to komy's page text. komy's page does not depend on the switch.
+- `apps/planner/address_limit.py:94-98` — `front_door_name()` is the single reading; `:105` — `_front_door()` now calls it, so the check and the address rule read identically (settings `PLANNER_FRONT_DOOR`, else environment `NAKURU_PLANNER_FRONT_DOOR`). No new fallback invented; the pre-existing read was extracted.
+- `tests/test_planner_task070.py:111-146` — 3 settings × 3 states × 2 switch states = 18 cases: komy's page 200 with this refusal name and neither of the other two (`:120-125`), every planner/picture address 200 and one identical "not available" page (`:127-134`), front page without the planner link and komy's home without the planner tab (`:136-139`), sign-in as usual (`:140-141`), no stand-in request, one plan row, and `jobs.run_now("planner_sweep")["deleted"] == 1` with the row count falling to 0 (`:142-145`).
+- `tests/test_planner_task070.py:149-153` — all three missing → all three lines named (not required by AC1, but consistent).
+
+**AC2 — met** (no value or 4-character run on a page or in a log; a log line with names only)
+- `apps/planner/backoffice.py:69-70` and `apps/planner/apps.py:117` — only the refusal name and the setting's name are ever emitted (`"Planner closed: %s. Setting: %s."` / `"planner: closed: %s; setting %s"`); no value is read into either.
+- `tests/test_planner_task070.py:38-39` — made-up values carry a mark in every 4-character run; `:48-50` searches every run against komy's page, the planner page and the captured log; `:246-251` — a new production process logs exactly one line naming the refusal and the setting, with no made-up value in its output.
+- `apps/planner/launch_checks.py:15-19` — the settings are named, never read for display; the check returns only names.
+
+**AC3 — met** (all set → switch on; real request built with the same key/model; off production unaffected; a new process clears the refusal)
+- `apps/planner/client.py:222-225` / `:228-231` — `ai_key()` and `ai_model()` read `settings.PLANNER_AI_CREDENTIAL` / `settings.PLANNER_MODEL`; `apps/planner/client.py:263` and `:276` — the real path now calls those same functions (one reading, not a second copy). `client.LIVE` is untouched in the patch (still `False`); the test flips it in memory only, as the packet sanctions.
+- `tests/test_planner_task070.py:158-169` — all three set in production → form served, no refusal on komy's page; `:172-196` — the real Messages request is built with the key and model the check read, with `anthropic.Anthropic` replaced and socket connect/getaddrinfo blocked; `:199-207` — test/staging/local with none of the three set → no refusal, form served; `:254-260` — a new web process with the value set clears the refusal, no release.
+- Limitation recorded in the evidence file at `docs/evidence/TASK-070-evidence.md:63-69`: under lead ruling 2 nothing in production supplies the key or the model yet, so only the front door can be supplied without a release. The "all three supplied as production supplies them" case *is* exercised in a new process (`:254-260` supplies the key and model through the same settings mechanism production would use, and the front door through the environment). See finding 1.
+
+**AC4 — met** for the diff-scope and evidence parts; the CI-at-head part is the lead's S4 step and is still pending
+- All eight changed paths are inside "Files in scope": `apps/planner/{launch_checks,views,client,address_limit,backoffice,apps}.py`, `tests/test_planner_task070.py` (new), `docs/evidence/TASK-070-evidence.md` (new). No `config/` file, no settings file, no existing test file, no wording file, no `apps/core/`, no `deploy/`, no `apps/planner/logs.py`, no `check.py`, no `lists/`, no `money_count.py`/`money_lines.py`, no `build_request`/`allowed_names`, no `LIVE`, no `picture_*`. `git diff` scope therefore holds.
+- `apps/planner/client.py` keeps exactly one `anthropic.Anthropic(` and one `messages.create(`; no `metadata=`, no `1024`; `PLANNER_MODEL` appears in no settings module (no settings file touched).
+- `docs/evidence/TASK-070-evidence.md:1-83` — the case table (`:26-45`) holds setting names, states, switch state and the refusal line only; no value (made-up or otherwise), no address, host, login or key; the made-up values appear nowhere outside the test file.
+- Full suite: implementer's own run reported (7030 passed, 6 skipped, 0 failed). Skip count against main's green run (6995 passed, 7 skipped) and CI at the head are unverified — findings 3 and 4.
+
+## B. Numbered findings
+
+1. [info] `apps/planner/launch_checks.py:15-19`, `tests/test_planner_task070.py:254-260` — AC3's "after a refusal, setting the value and starting a new web process clears it, with no release" is exercised for the front door only. The key and the model cannot be supplied by production without a release under lead ruling 2, so that case is unreachable, not untested by choice. The narrowing is disclosed at `docs/evidence/TASK-070-evidence.md:63-69`. Not a defect under ruling 2; the lead should confirm the narrowing and the tester should record the limit rather than treat it as an unmet case.
+
+2. [low] `apps/planner/apps.py:7-8` — the module docstring still reads "It runs no other check (ADR-016 (5), TASK-023)", which the new block at `apps/planner/apps.py:112-118` makes false. The file is already in scope; one-line doc fix.
+
+3. [info] `docs/evidence/TASK-070-evidence.md:72-83`, `tests/test_planner_task070.py` — the local run (7030 passed, 6 skipped) does not reconcile with main's green run at `bd7d908` (6995 passed, 7 skipped): the new file adds 34 tests, so 6995+34 = 7029, and one further test passes locally that CI skips. AC4's tolerance is "skips as main's green run". A local run is not comparable with a CI run; route to tester to compare CI at the head against main's CI run, and record that comparison at `docs/evidence/TASK-070-evidence.md`.
+
+4. [info] `apps/planner/apps.py:112-118` — CI at the head is pending (implementer note 4). AC4's "build and CI at the task head" is the lead's S4 step; nothing to change in the patch.
+
+5. [info] `apps/planner/address_limit.py:94-98` — the refusal names the environment name `NAKURU_PLANNER_FRONT_DOOR`, while the address rule also accepts the settings name `PLANNER_FRONT_DOOR` (ADR-014 names both; lead ruling 3 fixes the environment name). If production ever supplied the settings name instead, the page would name a setting that is not the one in use. Correct as ruled and as ADR-014 is written; recorded so the live-path task keeps one supply route.
+
+6. [info] `apps/planner/client.py:225,231,263,276` — the real path now strips the key and the model, so a spaces-only key or model raises the existing "no answer" failure instead of being passed on. This is what makes "spaces only counts as missing" true for the check and the path alike, and real keys/model names carry no whitespace. Recorded as a behaviour change, not a defect.
+
+7. [info] `tests/test_planner_task070.py:220-241` — the new-process test uses `test.example.org` (IANA reserved) and `203.0.113.9` (RFC 5737 documentation range). Both are made-up; the evidence file holds no host or address. Confirm the repository's existing convention for these two values so the "no host" rule stays about evidence only.
+
+8. [info] `tests/test_planner_task070.py:111-146` — ADR-014 also lists the heartbeat among what keeps running while the planner is closed; the test asserts the sweep (aged plan deleted) and the deletion path, but not the heartbeat. The switch gates public access only, so the heartbeat is structurally unaffected; route to tester if a direct assertion is wanted.
+
+## C. Implementer notes judged
+
+1. AC3's "as production supplies it" holds only for the front door — **acceptable**, under lead ruling 2, with the disclosure at `docs/evidence/TASK-070-evidence.md:63-69` and finding 1 (lead to confirm the narrowing).
+2. The real Claude path now strips the key and model — **acceptable**; it is required for "spaces only" to mean missing in both places, and it changes no real value (finding 6).
+3. Every production process logs the warning line at start — **acceptable**; `apps/planner/apps.py:116-117` runs in `ready()`, does not raise, does not read a database, and satisfies "a process started in production with a setting missing writes a log line"; the stale docstring at `apps/planner/apps.py:7-8` is finding 2.
+4. Local full suite 7030 passed, 6 skipped; CI pending — **acceptable as a report**; the skip count does not reconcile with main's green run and CI at the head is pending (findings 3 and 4).
+
+## D. Previous-finding dispositions
+
+none — this is pass 1; no earlier findings exist.
+
+## Findings for docs
+
+- [docs/evidence/TASK-070-evidence.md] Record the CI-at-the-head counts against main's green run (6995 passed / 7 skipped) once the head run lands; the local run's 7030 / 6 is not comparable with a CI run.
+- [docs/evidence/TASK-070-evidence.md] Keep the "Limit: the key and the model in production today" note prominent, since it is the one place a reader learns that production stays closed until the live path supplies the key and model.
+
+VERDICT: PASS

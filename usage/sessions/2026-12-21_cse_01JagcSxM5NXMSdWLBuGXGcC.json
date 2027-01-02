@@ -1,7 +1,7 @@
 {
   "session": "cse_01JagcSxM5NXMSdWLBuGXGcC",
   "branch": "claude/lucid-curie-wz63i0",
-  "savedAt": "2027-01-02T05:30:32.008Z",
+  "savedAt": "2027-01-02T05:36:37.250Z",
   "source": "ccusage daily --json (cost = estimate at pay-per-use API prices)",
   "daily": [
     {
@@ -665,9 +665,9 @@
     },
     {
       "agent": "all",
-      "cacheCreationTokens": 3320935,
-      "cacheReadTokens": 61197693,
-      "inputTokens": 348670,
+      "cacheCreationTokens": 3340003,
+      "cacheReadTokens": 66855254,
+      "inputTokens": 416848,
       "metadata": {
         "agents": [
           "claude",
@@ -676,13 +676,13 @@
       },
       "modelBreakdowns": [
         {
-          "cacheCreation1hTokens": 482523,
-          "cacheCreationTokens": 1164327,
-          "cacheReadTokens": 48784892,
-          "cost": 20.911314399999977,
-          "inputTokens": 573,
+          "cacheCreation1hTokens": 501591,
+          "cacheCreationTokens": 1183395,
+          "cacheReadTokens": 53667413,
+          "cost": 22.13748659999998,
+          "inputTokens": 619,
           "modelName": "claude-opus-5-5",
-          "outputTokens": 194142
+          "outputTokens": 198989
         },
         {
           "cacheCreation1hTokens": 0,
@@ -695,12 +695,12 @@
         },
         {
           "cacheCreationTokens": 0,
-          "cacheReadTokens": 5703040,
-          "cost": 0.5811830999999997,
-          "inputTokens": 307493,
+          "cacheReadTokens": 6478080,
+          "cost": 0.6859011,
+          "inputTokens": 375625,
           "modelName": "minimax-m3",
-          "outputTokens": 122294,
-          "storedCost": 0.5811830999999997
+          "outputTokens": 153774,
+          "storedCost": 0.6859011
         },
         {
           "cacheCreationTokens": 0,
@@ -718,18 +718,18 @@
         "deepseek-v4.1-flash",
         "minimax-m3"
       ],
-      "outputTokens": 439514,
+      "outputTokens": 475841,
       "period": "2027-01-02",
-      "totalCost": 28.76403754399996,
-      "totalTokens": 65313476
+      "totalCost": 30.094927743999968,
+      "totalTokens": 71094610
     }
   ],
   "totals": {
-    "cacheCreationTokens": 64665734,
-    "cacheReadTokens": 1162048314,
-    "inputTokens": 8714271,
-    "outputTokens": 6458559,
-    "totalCost": 499.16132242,
-    "totalTokens": 1242360865
+    "cacheCreationTokens": 64684802,
+    "cacheReadTokens": 1167705875,
+    "inputTokens": 8782449,
+    "outputTokens": 6494886,
+    "totalCost": 500.49221262,
+    "totalTokens": 1248141999
   }
 }

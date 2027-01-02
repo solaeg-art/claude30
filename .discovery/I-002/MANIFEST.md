@@ -15,7 +15,7 @@ Current-owner: delivery-slicer
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: gate 5 reopened by komy: SLICE-014 finished: TASK-061 to TASK-068 merged (PRs 74 to 81, main ec2f71a), no hosted sitting (Q-230 (b)). komy chose to plan the next stage. Re-slice so SLICE-015 becomes the Now slice and plan its packet; place the carried items from docs/handover-2027-01-01-slice014.md. Q-228 (a) and Q-231 (a) already answered. Reopened by the lead under komy's standing approval of 2026-12-21 to approve plans up to launch.; invalidated: delivery/v021 handoff/v055 → next: delivery-slicer
+Latest-handoff: delivery v022 approved by komy (product-owner,delivery-rep) against sha256:b7645649dddb23bc802ef55ba7f4bfab017313313115ec6c0a4761bcd9090d69; draft the Now-slice handoff packet → next: delivery-slicer
 
 ## Profile
 Profile: sensitive
@@ -55,7 +55,7 @@ Agent-toolkit-commit: 2db06e7f2ed25721f86de3aa95561f166d9c67c8
 ## Baselines
 Current-requirements: v041
 Current-design: v040
-Current-delivery: v021
+Current-delivery: v022
 Current-handoff: v055
 
 | Key | Type | Version | Hash | State |
@@ -217,6 +217,7 @@ Current-handoff: v055
 | design/v040 | design | v040 | sha256:420cef7607e03aeb587cc4a80e5f46e9f4fee25e90a01def48d186c4c182d63a | approved |
 | delivery/v021 | delivery | v021 | sha256:f0115c12f5a8afb209e791c79110500ae1a2fc7842c4f91fb3c8a50f49fad3cb | invalidated |
 | handoff/v055 | handoff | v055 | sha256:c81a53f7128477d33d8b30cdcf63f71b9b33dfed6bbd21a4dc5ea4403d2d3bc1 | invalidated |
+| delivery/v022 | delivery | v022 | sha256:b7645649dddb23bc802ef55ba7f4bfab017313313115ec6c0a4761bcd9090d69 | approved |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -305,6 +306,7 @@ Current-handoff: v055
 | design/v040 | sha256:420cef7607e03aeb587cc4a80e5f46e9f4fee25e90a01def48d186c4c182d63a | komy | data-owner | 2026-12-30T07:51:49Z | Approve (Recommended) | user-turn:2026-12-30/Data Approve (Recommended) | data-owner: the new refusals and the launch inspection record only setting names, the mail sender's name and EMAIL_TIMEOUT, never a key, password, host or address |
 | delivery/v021 | sha256:f0115c12f5a8afb209e791c79110500ae1a2fc7842c4f91fb3c8a50f49fad3cb | komy | product-owner,delivery-rep | 2026-12-30T08:00:50Z | Approve map (Recommended) | user-turn:2026-12-30/Approve map (Recommended) | product-owner: SLICE-013 is done; SLICE-014 (harm pause) is the Now slice with one small-fixes task (Q-227) and no hosted sitting (Q-230); Q-228's refusals and mail time limit are SLICE-015's first building work; SLICE-016 Later; delivery-rep: the SLICE-014 packet is planned next; Q-231 (a) answered: the small design addition for re-inspection goes to the designer before the SLICE-016 packet |
 | handoff/v055 | sha256:c81a53f7128477d33d8b30cdcf63f71b9b33dfed6bbd21a4dc5ea4403d2d3bc1 | komy | product-owner,risk-owner | 2026-12-30T08:22:03Z | Yes, standing approval (Recommended) | user-turn:2026-12-21/Yes, standing approval | product-owner: the SLICE-014 packet v055 becomes the execution contract from c95909a: TASK-061 to TASK-068 built and merged as each passes review, tester and CI, approved under komy's standing approval of 2026-12-21; K2 test-line allowance for TASK-061 given by komy 2026-12-30; risk-owner: no new risk accepted; the 13 residual risks stay as accepted |
+| delivery/v022 | sha256:b7645649dddb23bc802ef55ba7f4bfab017313313115ec6c0a4761bcd9090d69 | komy | product-owner,delivery-rep | 2027-01-02T01:13:24Z | Yes, standing approval (Recommended) | user-turn:2026-12-21/Yes, standing approval | product-owner: SLICE-014 is done; SLICE-015 (launch refusals, mail time limit, VER-039 key step) is the Now slice, starting with one small-fixes task (Q-232 (a)) and moving the hosted test copy to the launch release in the key-step sitting (Q-233 (a)); SLICE-016 Later; delivery-rep: the SLICE-015 packet is planned next from ec2f71a (drift packet-only) |
 
 ## Questions
 | ID | Class | Gate | Question | Answer-owner | Resolution-owner | Due | State | Answer | Receipt |
@@ -540,6 +542,8 @@ Current-handoff: v055
 | Q-229 | non-blocking | 5 | Leave the runbook lines that say 'ask the lead' (a), or have the design allow updating them to name the commands (b)? (delivery v021 question 3) | architect | lead | before the SLICE-014 packet | answered | Leave as is (Recommended) | komy; user-turn:2026-12-30/Leave as is (Recommended) |
 | Q-230 | non-blocking | 5 | End SLICE-014 with a short hosted sitting where komy practises pause and resume (a), or no sitting (b)? (delivery v021 question 4) | product-owner | lead | before the SLICE-014 packet | answered | No session (Recommended) | komy; user-turn:2026-12-30/No session (Recommended) |
 | Q-231 | non-blocking | 4 | Should a later change to GUNICORN_CMD_ARGS or NAKURU_EMAIL_BACKEND on production re-run VER-221's launch inspection (a, a small design addition), or not (b)? (delivery v021 question 5, from design-039 observation 1) | architect | lead | before the SLICE-016 packet | answered | Yes, re-check (Recommended) | komy; user-turn:2026-12-30/Yes, re-check (Recommended) |
+| Q-232 | non-blocking | 6 | Fix SLICE-014's leftovers (two slow-machine tests, a test helper, a stale docstring, a keyed address search, two guards on komy's page) in one small task at the start of SLICE-015 (a), or leave them as named limits with re-run-once rules (b)? (delivery v022 question 6) | product-owner | lead | before the SLICE-015 packet | answered | Fix them first (Recommended) | komy; user-turn:2027-01-02/Fix them first (Recommended) |
+| Q-233 | non-blocking | 6 | Move the hosted test copy to the launch release in the same sitting as SLICE-015's VER-039 key step, backup first (a), or leave it on c95909a until SLICE-016 (b)? (delivery v022 question 7) | product-owner | lead | before the SLICE-015 packet | answered | Update it (Recommended) | komy; user-turn:2027-01-02/Update it (Recommended) |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |
@@ -654,7 +658,7 @@ Current-handoff: v055
 | RISK-230 | risk-owner | accepted | komy | Accept the risks (Recommended) | user-turn:2026-12-30/Accept the risks (Recommended) | sha256:9d56795ca69a2b9d591425f0cf137ef31495c4692a73b5d8f6014fddaacde3c8 |
 
 ## Coverage
-Coverage: handoff v055 sha256:c81a53f7128477d33d8b30cdcf63f71b9b33dfed6bbd21a4dc5ea4403d2d3bc1: stage=handoff nodes=235 outcomes=1 requirements=102 verified=102 sliced=102 tasks=8
+Coverage: delivery v022 sha256:b7645649dddb23bc802ef55ba7f4bfab017313313115ec6c0a4761bcd9090d69: stage=delivery nodes=227 outcomes=1 requirements=102 verified=102 sliced=102 tasks=0
 
 ## Invalidations
 | When | From-gate | Impact | Invalidated | Reason | Human | Receipt |
@@ -1198,3 +1202,5 @@ Coverage: handoff v055 sha256:c81a53f7128477d33d8b30cdcf63f71b9b33dfed6bbd21a4dc
 | 2026-12-30T08:22:00Z | readiness-review | handoff-approval | human:komy (product-owner) | reviews/readiness-048.md READY WITH ACCEPTED RISKS on handoff v055 (sha256:c81a53f7128477d33d8b30cdcf63f71b9b33dfed6bbd21a4dc5ea4403d2d3bc1): F-145 medium and F-146, F-147 low carried into the task specs as lead rulings (F-145: TASK-067 extends the pot reconcile to kept, held and withdrawn states with its own criterion; F-146: 'unchanged' is measured against Base-sha plus TASK-061's allowed lines once merged; F-147: TASK-061 merges before TASK-068); no new risk accepted |
 | 2026-12-30T08:22:03Z | handoff-approval | ready-with-accepted-risks | lead | handoff v055 approved by komy (product-owner,risk-owner) against sha256:c81a53f7128477d33d8b30cdcf63f71b9b33dfed6bbd21a4dc5ea4403d2d3bc1 |
 | 2027-01-02T01:06:14Z | ready-with-accepted-risks | slicing | delivery-slicer | gate 5 reopened by komy: SLICE-014 finished: TASK-061 to TASK-068 merged (PRs 74 to 81, main ec2f71a), no hosted sitting (Q-230 (b)). komy chose to plan the next stage. Re-slice so SLICE-015 becomes the Now slice and plan its packet; place the carried items from docs/handover-2027-01-01-slice014.md. Q-228 (a) and Q-231 (a) already answered. Reopened by the lead under komy's standing approval of 2026-12-21 to approve plans up to launch.; invalidated: delivery/v021 handoff/v055 |
+| 2027-01-02T01:13:24Z | slicing | delivery-approval | human:komy (product-owner) | delivery v022 frozen sha256:b7645649dddb23bc802ef55ba7f4bfab017313313115ec6c0a4761bcd9090d69: SLICE-014 Done with carry-overs placed, SLICE-015 Now (TASK-069 small fixes on Q-232 (a), TASK-076 hosted copy step on Q-233 (a)), SLICE-016 Later |
+| 2027-01-02T01:13:25Z | delivery-approval | slicing | delivery-slicer | delivery v022 approved by komy (product-owner,delivery-rep) against sha256:b7645649dddb23bc802ef55ba7f4bfab017313313115ec6c0a4761bcd9090d69; draft the Now-slice handoff packet |

@@ -10,12 +10,12 @@
 Initiative: I-002
 Title: Farm planner for Kenyan poultry farmers (split from I-001)
 Created: 2026-11-27T18:55:14Z
-Status: slicing
-Current-owner: delivery-slicer
+Status: readiness-review
+Current-owner: independent-challenger
 Blocked-from-status: none
 Blocked-from-owner: none
 Blocked-on: none
-Latest-handoff: delivery v022 approved by komy (product-owner,delivery-rep) against sha256:b7645649dddb23bc802ef55ba7f4bfab017313313115ec6c0a4761bcd9090d69; draft the Now-slice handoff packet → next: delivery-slicer
+Latest-handoff: handoff v056 frozen sha256:83561fe1b1e848d3bea63e9d2d63a23e92b8522a311288dae66d5e5b350d3610: SLICE-015 launch refusals, mail time limit, VER-039 key step, TASK-069 to TASK-076, base ec2f71a → next: independent-challenger
 
 ## Profile
 Profile: sensitive
@@ -34,7 +34,7 @@ Policy-config-digest: sha256:70a1e411db96cd0912988eca4ddba1a4a3ce7e0ae677c6eb0ef
 
 ## Repository
 Execution-repository: /home/user/kenya-poultry
-Base-sha: c95909a534d5fa3d8cbb4cff21cab62c41db4977
+Base-sha: ec2f71a34e60d6b53f329cad3441b1d515cdcd55
 Agent-toolkit-version: v1.0.2
 Agent-toolkit-commit: 2db06e7f2ed25721f86de3aa95561f166d9c67c8
 
@@ -218,6 +218,7 @@ Current-handoff: v055
 | delivery/v021 | delivery | v021 | sha256:f0115c12f5a8afb209e791c79110500ae1a2fc7842c4f91fb3c8a50f49fad3cb | invalidated |
 | handoff/v055 | handoff | v055 | sha256:c81a53f7128477d33d8b30cdcf63f71b9b33dfed6bbd21a4dc5ea4403d2d3bc1 | invalidated |
 | delivery/v022 | delivery | v022 | sha256:b7645649dddb23bc802ef55ba7f4bfab017313313115ec6c0a4761bcd9090d69 | approved |
+| handoff/v056 | handoff | v056 | sha256:83561fe1b1e848d3bea63e9d2d63a23e92b8522a311288dae66d5e5b350d3610 | candidate |
 
 ## Approvals
 | Key | Hash | Human | Capacities | Date | Wording | Receipt | Consequences |
@@ -1204,3 +1205,4 @@ Coverage: delivery v022 sha256:b7645649dddb23bc802ef55ba7f4bfab017313313115ec6c0
 | 2027-01-02T01:06:14Z | ready-with-accepted-risks | slicing | delivery-slicer | gate 5 reopened by komy: SLICE-014 finished: TASK-061 to TASK-068 merged (PRs 74 to 81, main ec2f71a), no hosted sitting (Q-230 (b)). komy chose to plan the next stage. Re-slice so SLICE-015 becomes the Now slice and plan its packet; place the carried items from docs/handover-2027-01-01-slice014.md. Q-228 (a) and Q-231 (a) already answered. Reopened by the lead under komy's standing approval of 2026-12-21 to approve plans up to launch.; invalidated: delivery/v021 handoff/v055 |
 | 2027-01-02T01:13:24Z | slicing | delivery-approval | human:komy (product-owner) | delivery v022 frozen sha256:b7645649dddb23bc802ef55ba7f4bfab017313313115ec6c0a4761bcd9090d69: SLICE-014 Done with carry-overs placed, SLICE-015 Now (TASK-069 small fixes on Q-232 (a), TASK-076 hosted copy step on Q-233 (a)), SLICE-016 Later |
 | 2027-01-02T01:13:25Z | delivery-approval | slicing | delivery-slicer | delivery v022 approved by komy (product-owner,delivery-rep) against sha256:b7645649dddb23bc802ef55ba7f4bfab017313313115ec6c0a4761bcd9090d69; draft the Now-slice handoff packet |
+| 2027-01-02T01:26:36Z | slicing | readiness-review | independent-challenger | handoff v056 frozen sha256:83561fe1b1e848d3bea63e9d2d63a23e92b8522a311288dae66d5e5b350d3610: SLICE-015 launch refusals, mail time limit, VER-039 key step, TASK-069 to TASK-076, base ec2f71a |

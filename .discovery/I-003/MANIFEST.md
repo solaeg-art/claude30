@@ -369,6 +369,7 @@ Current-handoff: v016
 | Q-213 | non-blocking | 6 | T-038 review pass 2 found a deleted plain-HTTP and host-separation test (high 23) and three lows, with the two-loop cap reached. Allow one extra round? | komy | lead | before T-038 continues | answered | No, stop here: no extra round, task 15 stays unfinished and is not put on main | komy; user-turn:2027-01-02/No, stop here |
 | Q-214 | non-blocking | 6 | After stopping T-038 (Q-213), does komy want to finish it after all, with one extra build, review and test round beyond the two-loop cap? | komy | lead | before T-038 continues | answered | Finish task 15 | komy; user-turn:2027-01-02/Finish task 15 |
 | Q-215 | non-blocking | 6 | T-038 passed review (extra pass, Q-214) and local testing (no cloud access). Put task 15 on kenya-rentals main? | komy | lead | before T-038 merge | answered | Put it on main (Recommended) | komy; user-turn:2027-01-02/Put it on main (Recommended), T-038 |
+| Q-216 | non-blocking | 6 | T-039 (TASK-016): fix the filming date to the server date before the phone checks, count the chat step-by-step walkthrough as TASK-015 AC7 clear steps, and approve the phone-check plan? | komy | lead | before T-039 starts | answered | Fix it first (Recommended). Yes, chat steps count (Recommended). Approve plan (Recommended). | komy; user-turn:2027-01-02/Fix it first, Yes chat steps count, Approve plan (all Recommended) |
 
 ## Assumptions
 | ID | Assumption | Validation-owner | State |

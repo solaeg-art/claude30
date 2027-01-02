@@ -1,0 +1,2 @@
+oc.sh: agent=tester model=opencode-go/deepseek-v4.1-flash ceiling=2400s idle=600s server=http://localhost:4096 session=new auto=0
+oc.sh: session=ses_d2b19ad55ffeM0wK49vhAXfAQf

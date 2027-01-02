@@ -1,0 +1,9 @@
+ apps/planner/address_limit.py      |  10 +-
+ apps/planner/apps.py               |   8 ++
+ apps/planner/backoffice.py         |  13 +-
+ apps/planner/client.py             |  16 ++-
+ apps/planner/launch_checks.py      |  28 ++++
+ apps/planner/views.py              |   7 +-
+ docs/evidence/TASK-070-evidence.md |  83 ++++++++++++
+ tests/test_planner_task070.py      | 260 +++++++++++++++++++++++++++++++++++++
+ 8 files changed, 415 insertions(+), 10 deletions(-)

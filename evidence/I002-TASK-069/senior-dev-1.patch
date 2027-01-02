@@ -1,0 +1,658 @@
+diff --git a/apps/planner/backoffice.py b/apps/planner/backoffice.py
+index 8a685a7..78ebed9 100644
+--- a/apps/planner/backoffice.py
++++ b/apps/planner/backoffice.py
+@@ -205,6 +205,8 @@ def _record_finding(posted):
+ 
+ 
+ def _refusal_text(reason, table, version, fingerprint):
++    if reason == resume.UNREADABLE:
++        return f"Table file that cannot be read: table {table}, version {version or 'not known'}."
+     if reason == resume.NOT_REPLACED:
+         return (f"Found wrong and still loaded with no newer approved version: "
+                 f"{_version_text(table, version, fingerprint)}.")
+@@ -215,13 +217,16 @@ def _refusal_text(reason, table, version, fingerprint):
+ 
+ 
+ def _resume_lines():
+-    """Why a resume would be refused now (TASK-065). Table versions only."""
++    """Why a resume would be refused now (TASK-065), after each table file that
++    cannot be read. Table versions only."""
+     if not harm.paused():
+         return []
+-    reasons = resume.refusal()
+-    if not reasons:
+-        return []
+-    return ["\n".join(["A resume is refused now:"] + [f"  {_refusal_text(*reason)}" for reason in reasons])]
++    files, unreadable = findings.readable_files()
++    lines = [_refusal_text(resume.UNREADABLE, name, version, None) for name, version in unreadable]
++    reasons = resume.refusal(files)
++    if reasons:
++        lines.append("\n".join(["A resume is refused now:"] + [f"  {_refusal_text(*reason)}" for reason in reasons]))
++    return lines
+ 
+ 
+ RESUME = "start"
+@@ -382,7 +387,7 @@ def _remake_lines(now):
+     each day of this month. Counts only."""
+     months, days = {}, {}
+     this_month = now.astimezone(clock.EAT).date().replace(day=1)
+-    for day, number in RemakeCount.objects.values_list("day", "count"):
++    for day, number in findings.rows_if_table(RemakeCount.objects.values_list("day", "count")):
+         label = day.strftime("%Y-%m")
+         months[label] = months.get(label, 0) + number
+         if day >= this_month:
+diff --git a/apps/planner/findings.py b/apps/planner/findings.py
+index d08d3d1..c8fe956 100644
+--- a/apps/planner/findings.py
++++ b/apps/planner/findings.py
+@@ -14,6 +14,7 @@ confirm choice. It can be run any number of times; it runs when a finding is
+ recorded and in the planner's hourly job. Nothing here names a plan or a farmer
+ in a record, a page or a log line.
+ """
++import csv
+ import logging
+ 
+ from django.db import Error as DatabaseFailure
+@@ -60,17 +61,48 @@ def table_dirs():
+     return [module.TABLE_DIR for module in (fit_tables, money_tables, materials, comparison)]
+ 
+ 
+-def loaded_files():
+-    """(path, parsed table) of every table file the planner loads."""
++def _table_paths():
+     for directory in table_dirs():
+         for path in sorted(directory.glob("*.csv")):
+             if not path.name.endswith((".sources.csv", ".approval.csv")):
+-                yield path, tables.parse(path.read_bytes())
++                yield path
++
++
++def loaded_files():
++    """(path, parsed table) of every table file the planner loads. A file that
++    cannot be read or parsed raises, so no resume step ever passes over it."""
++    for path in _table_paths():
++        yield path, tables.parse(path.read_bytes())
++
++
++def _version_line(path):
++    """The version a file's version line gives, or None if that cannot be read."""
++    try:
++        text = path.read_bytes().decode("utf-8", errors="replace")
++        lines = [line for line in text.splitlines() if line.strip() and not line.lstrip().startswith("#")]
++        meta, values = list(csv.reader(lines[:2]))
++        version = values[1] if meta == ["table", "version", "checked"] else ""
++    except Exception:  # noqa: BLE001 - any file that does not read so has no known version
++        return None
++    return None if "\ufffd" in version else version or None
++
++
++def readable_files():
++    """For komy's page and a press: (`loaded_files` of the files that can be
++    read and parsed, [(table name by the file's name, version or None)] of those
++    that cannot). Never what a resume step works from."""
++    readable, unreadable = [], []
++    for path in _table_paths():
++        try:
++            readable.append((path, tables.parse(path.read_bytes())))
++        except Exception:  # noqa: BLE001 - whatever stops the read or the parse
++            unreadable.append((path.stem, _version_line(path)))
++    return readable, unreadable
+ 
+ 
+ def _loaded_versions():
+-    """The versions of every table file the planner loads."""
+-    return [(table.name, table.version, table.fingerprint) for _, table in loaded_files()]
++    """The versions of every table file that can be read."""
++    return [(table.name, table.version, table.fingerprint) for _, table in readable_files()[0]]
+ 
+ 
+ def known_versions():
+@@ -111,10 +143,22 @@ def record(versions):
+         log.exception("the finding step could not finish")
+ 
+ 
++def rows_if_table(queryset):
++    """The rows, or none for a platform database still at an older migration
++    that has no such table yet: only that one error is read so."""
++    try:
++        with transaction.atomic(using="default"):     # a failed read leaves the caller's transaction usable
++            return list(queryset)
++    except ProgrammingError as error:
++        if getattr(error.__cause__, "sqlstate", None) != _NO_TABLE:
++            raise
++        return []
++
++
+ def history():
+     """Every finding, newest first: (time, [(table, version, fingerprint)])."""
+     return [(row.at, [_key(version) for version in row.versions])
+-            for row in HarmFinding.objects.order_by("-id")]
++            for row in rows_if_table(HarmFinding.objects.order_by("-id"))]
+ 
+ 
+ def _in_scope(states):
+diff --git a/apps/planner/resume.py b/apps/planner/resume.py
+index 53a4a9c..243990f 100644
+--- a/apps/planner/resume.py
++++ b/apps/planner/resume.py
+@@ -37,6 +37,7 @@ UNFINISHED = "unfinished"
+ NOT_REPLACED = "not replaced"
+ NOT_RECHECKED = "not rechecked"
+ STEP_NOT_FINISHED = ("finding step not finished", None, None, None)
++UNREADABLE = "unreadable"          # (reason, table, version or None, None)
+ 
+ # An approval-record row whose status starts so is a checker's re-check of the
+ # changed values, not komy's approval (made-up record shape, ADR-003 (2), (5)).
+@@ -74,10 +75,11 @@ def _checked_on_plans():
+         return set()        # an unread planner database also leaves the finding step unfinished
+ 
+ 
+-def refusal():
+-    """Every reason a resume is refused now, or an empty list."""
++def refusal(files=None):
++    """Every reason a resume is refused now, or an empty list. komy's page gives
++    the `files` that can be read; a resume step reads them all or raises."""
+     named = findings.named()
+-    files = list(findings.loaded_files())
++    files = list(findings.loaded_files()) if files is None else files
+     loaded = {_key(table): table for _, table in files}
+     wrong = sorted(named & set(loaded))
+     reasons = []
+@@ -115,7 +117,8 @@ def press():
+ 
+ 
+ def _refuse():
+-    reasons = refusal()
++    # a file that cannot be read refuses a press: nothing can be judged without it
++    reasons = [(UNREADABLE, name, version, None) for name, version in findings.readable_files()[1]] or refusal()
+     if reasons:
+         raise Refused(reasons)
+ 
+diff --git a/docs/evidence/TASK-069-evidence.md b/docs/evidence/TASK-069-evidence.md
+new file mode 100644
+index 0000000..b43daf4
+--- /dev/null
++++ b/docs/evidence/TASK-069-evidence.md
+@@ -0,0 +1,69 @@
++# TASK-069 evidence: SLICE-014's small leftovers
++
++Base commit `ec2f71a34e60d6b53f329cad3441b1d515cdcd55` (PR 81). Made-up data only, both AI stand-ins,
++no network and no key. Implementer's runs on a cloud machine with a local PostgreSQL; they are
++informational, not the tester's evidence.
++
++## Start run
++
++Main's push run 53206839494 (attempt 1, job 164766398025) at `ec2f71a`: 6959 passed, 7 skipped,
++0 failed (1 warning). It is the base for "skips as at Base-sha".
++
++## Existing test lines changed
++
++Receipts: K2 is komy's answer to Q-232 (a), `user-turn:2027-01-02/Fix them first (Recommended)`.
++K3 is `user-turn:2027-01-02/Allow it (Recommended)`. Line numbers are those at the base commit.
++
++| Line(s) at base | Change | Property kept | Covering test | Receipt |
++| --- | --- | --- | --- | --- |
++| `tests/test_planner_task061.py` 208 to 210, plus the added helper `port_is_free` | The single port probe becomes a wait, at most 10 seconds, until the port can be bound | An interrupted run leaves no process and frees its port; a port still listened on fails | the same test; `test_planner_task069.py::test_ac1_...` | K2 item 1 |
++| `tests/test_planner_task059.py` 79, plus added imports and two functions | The copy's port is taken from below the system's outgoing-connection range and skipped if anything listens on it | The copy's port is free | `test_planner_task069.py::test_ac1_...` | K2 item 1 |
++| `tests/test_planner_client.py` 249 | The short budget is kept for `silent` only; the other modes get a long one. Lines 250 to 266 unchanged | No outbound connection in any mode or language | the same test; `test_planner_task069.py::test_ac2_...` | K2 item 2 |
++| `tests/test_planner_task067.py`, 4 lines added in `reconciled` | The pot's over-limit warning line, exactly as built, is removed before the exact comparison | The reconcile output is the line built | `test_planner_task069.py::test_ac3_the_helper_...` | K2 item 3 |
++| `tests/planner_closed_copy_settings.py` 1 to 4 | Docstring wording: names every test run that uses the module | The note is true; no behaviour change | inspection | K2 item 4 |
++| `tests/test_planner_task068.py`, 3 lines added after 693 | The search also looks for the full and the 32-character HMAC-SHA256 of each made-up address under the secret key the copy runs with, read at run time | No address kept in any form | `test_planner_task069.py::test_ac3_the_address_search_...` | K2 item 5 |
++| `tests/test_planner_task056.py` 140 | The silent starts' budget raised from 0.2 to 2 seconds | Every assertion unchanged | the same test | K3 |
++
++The added helper and functions serve only these fixes. The old probe line
++`probe.bind(...)` moved into `port_is_free`; no assertion was removed.
++
++## Task056 AC1 weakness (open question 1)
++
++At the base commit the silent starts had a 0.2-second budget; under load the work before the
++stand-in call could use it up, so a start was counted and never sent and the request count read one
++short (first recorded 2026-12-31). komy allowed changing that one line (K3 above). No other line of
++that file changed.
++
++## Why the interrupt test failed on the slow machine
++
++Recorded failures were "address already in use" at the final port probe. The cause was not
++reproduced. Two possible causes are closed: a killed process can read as ended while its other
++threads still hold its sockets (hence the wait), and the port came from the range the system also
++uses for outgoing connections (hence the new choice).
++
++## komy's page (no harm-pause, finding or resume rule changed)
++
++- Older platform migration (`0023_result_mark`): finding history and remake counts read as empty.
++  Only "table does not exist" is read so; any other database error is raised and leaves the caller's
++  transaction usable. Recording a finding on a database with no finding table is not made to work.
++- Unreadable table file, during a harm pause only: one line per file (komy's approved wording), the
++  other versions stay in the finding form, and "Resume" and "Finish resume" are refused with komy's
++  approved wording (`user-turn:2027-01-02/Reads well (Recommended)`). The resume steps still read
++  every file or fail, so a file that breaks during a run leaves the pause resuming.
++- While a file is unreadable the hourly job logs its usual "the resume is refused" warning for a
++  resuming pause, where before it logged the read error with its traceback.
++- Startup, case-order and farmer-page checks are unchanged. No wording-list file changed.
++
++## Runs
++
++| Run | Result |
++| --- | --- |
++| `test_planner_task061.py::test_ac4_an_interrupted_run_...`, all five cases, 20 consecutive runs | 100 of 100 case runs passed |
++| Held-port run (`test_planner_task069.py::test_ac1_...`, five cases) | passed; the copy took another port and the port check failed while the listener held the first |
++| No-outbound test with a made-up 1-second stand-in delay (`test_ac2_...`, 12 cases) | 12 passed, 0 outbound attempts; `silent` ended within its short budget |
++| New file and the touched and harm-pause test files (TASK-056, 057, 059, 061 to 069 and the client tests) | 322 passed, 0 failed, 0 skipped |
++| Full suite at the working tree on the base commit, once | 6990 passed, 6 skipped, 0 failed (6996 tests; no re-run) |
++
++The full suite has 30 tests more than at the base, all in the new file. This machine skips 6 where
++main's run skips 7: the browser check of `tests/test_planner_house_view.py` runs here, where
++Playwright is installed. CI at the task head is still to be run.
+diff --git a/tests/planner_closed_copy_settings.py b/tests/planner_closed_copy_settings.py
+index 3bc988b..587fe50 100644
+--- a/tests/planner_closed_copy_settings.py
++++ b/tests/planner_closed_copy_settings.py
+@@ -1,7 +1,9 @@
+ """TASK-059: the settings of the closed copy's web processes and worker: the
+ test settings, the made-up budgets, the clock read from the control file and
+-the test-only part of `tests/planner_closed_copy.py`. Only the run of
+-`tests/test_planner_task059.py` names this module."""
++the test-only part of `tests/planner_closed_copy.py`. Used by the runs of
++`tests/test_planner_task057.py`, `tests/test_planner_task059.py`,
++`tests/test_planner_task061.py`, `tests/test_planner_task069.py` and, through
++`tests/planner_task068_settings.py`, `tests/test_planner_task068.py`."""
+ from apps.core import clock
+ from config.settings.test import *  # noqa: F401,F403
+ from config.settings.test import INSTALLED_APPS, MIDDLEWARE
+diff --git a/tests/test_planner_client.py b/tests/test_planner_client.py
+index 2512275..0d1f9b0 100644
+--- a/tests/test_planner_client.py
++++ b/tests/test_planner_client.py
+@@ -246,7 +246,7 @@ def blocked_network(monkeypatch):
+ @pytest.mark.parametrize("mode", ["good", "silent", "error", "refuse", "bad_text", "key_set"])
+ def test_ac5_the_full_flow_makes_no_outbound_connection(
+         settings, monkeypatch, blocked_network, lang, mode):
+-    settings.PLANNER_BUDGET_SECONDS = 0.3
++    settings.PLANNER_BUDGET_SECONDS = 0.3 if mode == "silent" else 30
+     if mode == "silent":
+         standin.behave("silent")
+     elif mode == "error":
+diff --git a/tests/test_planner_task056.py b/tests/test_planner_task056.py
+index 74a8620..1df244e 100644
+--- a/tests/test_planner_task056.py
++++ b/tests/test_planner_task056.py
+@@ -137,7 +137,7 @@ def test_ac1_sixty_starts_then_the_61st_gets_the_message_and_the_count_starts_ag
+             standin.script(WITHHELD_REPLY)
+         else:
+             standin.behave(mode)
+-        settings.PLANNER_BUDGET_SECONDS = 0.2 if mode == "silent" else 90
++        settings.PLANNER_BUDGET_SECONDS = 2 if mode == "silent" else 90
+         token, html = submit(Client(REMOTE_ADDR=f"192.0.2.{number}"))
+         assert shown(html) if mode == "good" else busy(html), (number, mode)
+         assert asked() == number
+diff --git a/tests/test_planner_task059.py b/tests/test_planner_task059.py
+index 42ef9da..757311a 100644
+--- a/tests/test_planner_task059.py
++++ b/tests/test_planner_task059.py
+@@ -19,8 +19,10 @@ import datetime as dt
+ import http.client
+ import itertools
+ import os
++import random
+ import re
+ import signal
++import socket
+ import subprocess
+ import sys
+ import threading
+@@ -69,6 +71,26 @@ SHARE_KINDS = (claude_alerts.KIND_WITHHELD, claude_alerts.KIND_NOT_MADE)
+ ADDRESSES = {"A": "192.0.2.10", "B": "198.51.100.10", "C": "203.0.113.10", "E": "192.0.2.200"}
+ 
+ 
++def _port_choices():
++    """Ports below the range the system gives to outgoing connections, so no
++    such connection takes the copy's port while it runs or once it stops."""
++    low = int(Path("/proc/sys/net/ipv4/ip_local_port_range").read_text().split()[0])
++    return random.sample(range(max(1024, low - 10000), low), 50)
++
++
++def _copy_port():
++    """The first choice nothing listens on, on any local address."""
++    for port in _port_choices():
++        with socket.socket() as probe:
++            probe.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
++            try:
++                probe.bind(("0.0.0.0", port))
++            except OSError:
++                continue
++        return port
++    raise AssertionError("no free port for the closed copy")
++
++
+ class Copy:
+     """The closed copy: its control file, the web command and the worker."""
+ 
+@@ -76,7 +98,7 @@ class Copy:
+         self.control = folder / "control.json"
+         self.web_log = folder / "web.log"
+         self.worker_log = folder / "worker.log"
+-        self.port = _free_port()
++        self.port = _copy_port()
+         self.env = {
+             **os.environ,
+             "DJANGO_SETTINGS_MODULE": "tests.planner_closed_copy_settings",
+diff --git a/tests/test_planner_task061.py b/tests/test_planner_task061.py
+index 3981bd2..dea0059 100644
+--- a/tests/test_planner_task061.py
++++ b/tests/test_planner_task061.py
+@@ -175,6 +175,16 @@ def alive(pid):
+         return False
+ 
+ 
++def port_is_free(port):
++    with socket.socket() as probe:
++        probe.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
++        try:
++            probe.bind(("0.0.0.0", port))           # fails while anything listens there
++        except OSError:
++            return False
++    return True
++
++
+ @pytest.mark.django_db(databases=["default", "audit", "planner"], transaction=True)
+ @pytest.mark.parametrize("how", ["keyboard", "SIGTERM", "SIGHUP", "SIGALRM", "twice"])
+ def test_ac4_an_interrupted_run_leaves_no_process_and_frees_the_port(how, monkeypatch, tmp_path, komy):
+@@ -205,9 +215,8 @@ def test_ac4_an_interrupted_run_leaves_no_process_and_frees_the_port(how, monkey
+         scripted_day(monkeypatch, tmp_path, komy, interrupted)
+     assert len(started["pids"]) == 4
+     closed._until(lambda: not any(alive(pid) for pid in started["pids"]), "the copy's processes to end", 10)
+-    with socket.socket() as probe:
+-        probe.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+-        probe.bind(("0.0.0.0", started["port"]))    # fails while anything listens there
++    # a killed process reads as ended while its other threads still close its sockets
++    closed._until(lambda: port_is_free(started["port"]), "the copy's port to be free", 10)
+     assert {number: signal.getsignal(number) for number in closed.INTERRUPTS} == handlers
+ 
+ 
+diff --git a/tests/test_planner_task067.py b/tests/test_planner_task067.py
+index d9d721d..d40048c 100644
+--- a/tests/test_planner_task067.py
++++ b/tests/test_planner_task067.py
+@@ -82,6 +82,10 @@ def reconciled(pot):
+     """(re-created, kept again, released, cleared) as the command printed them;
+     the line is the one built before this task."""
+     text = run(f"reconcile_{pot}_pot")
++    over = {"claude": "recorded cost plus open amounts is over the cap",
++            "picture": "recorded picture cost plus open amounts is over the budget"}[pot]
++    text = text.removesuffix(
++        f"\nWarning: {over}. New plans stay paused until room returns; no confirmed plan was dropped.")
+     first = "Picture set-asides" if pot == "picture" else "Set-asides"
+     numbers = tuple(int(part.split(": ")[1]) for part in text.rstrip(".").split(". "))
+     assert text == (f"{first} re-created: {numbers[0]}. Set-asides kept again: {numbers[1]}. "
+diff --git a/tests/test_planner_task068.py b/tests/test_planner_task068.py
+index 55e8dc3..ba18ce7 100644
+--- a/tests/test_planner_task068.py
++++ b/tests/test_planner_task068.py
+@@ -691,6 +691,9 @@ def _nothing_typed_and_no_address_is_kept(copy, logs):
+     for number, address in enumerate(copy.addresses):
+         sought[f"address {number}"] = address
+         sought[f"address {number} digest"] = hashlib.sha256(address.encode()).hexdigest()
++        import hmac; from django.conf import settings as live  # noqa: E401, E702 - the key the copy runs with
++        keyed = hmac.new(live.SECRET_KEY.encode(), address.encode(), hashlib.sha256).hexdigest()
++        sought[f"address {number} keyed"], sought[f"address {number} keyed short"] = keyed, keyed[:32]
+     found = sorted((name, place) for name, value in sought.items() for place, text in places.items()
+                    if re.search(rf"(?<![\d.]){re.escape(value)}(?![\d.])", text))
+     print(f"searched {len(places)} places (tables of both databases, web and worker logs, alert records) "
+diff --git a/tests/test_planner_task069.py b/tests/test_planner_task069.py
+new file mode 100644
+index 0000000..8088bd6
+--- /dev/null
++++ b/tests/test_planner_task069.py
+@@ -0,0 +1,251 @@
++"""TASK-069 (I-002 SLICE-015): SLICE-014's small leftovers.
++
++AC1 the closed copy skips a held port; AC2 the no-outbound flow with a slowed
++stand-in; AC3 the reconcile helper and the address search's keyed forms; AC4
++komy's page at an older platform migration; AC5 komy's page and the resume
++while a table file cannot be read. Made-up data and documentation-range
++addresses only; both stand-ins; no network, no key.
++"""
++import hashlib
++import hmac
++import socket
++import time
++from decimal import Decimal
++from types import SimpleNamespace
++
++import pytest
++from django.conf import settings as live_settings
++from django.core.management import call_command
++from django.db import ProgrammingError
++from django.test import Client
++
++from apps.core import clock
++from apps.core.models import Alert
++from apps.planner import backoffice, findings, harm, jobs, resume, standin
++from apps.planner.models import (
++    ClaudeMonth, HarmFinding, HarmPause, PictureMonth, RemakeCount, ResumeRun,
++)
++from tests import test_planner_client as client_flow
++from tests import test_planner_task059 as closed
++from tests import test_planner_task061 as interrupted_runs
++from tests import test_planner_task067 as restore
++from tests import test_planner_task068 as slice_run
++from tests.test_content_backoffice import komy_client
++from tests.test_planner_task036 import VALUES, _plain
++from tests.test_planner_task063 import at, planner_world
++from tests.test_planner_task065 import ENDED, PAGE, plan_of, signed, snapshot, versions
++
++__all__ = ["planner_world", "signed", "versions"]
++
++pytestmark = pytest.mark.django_db(databases=["default", "audit", "planner"])
++
++blocked_network = client_flow.blocked_network
++
++
++@pytest.fixture(autouse=True)
++def clean(settings):
++    settings.PLANNER_PUBLIC = True
++    settings.PLANNER_CLAUDE_CAP_KES = "1000"
++    settings.PLANNER_PICTURE_BUDGET_KES = "3000"
++    standin.reset()
++    for model in (HarmFinding, ResumeRun, RemakeCount):
++        model.objects.all().delete()
++    yield
++    standin.reset()
++
++
++# ------------------------------------------------------------------ AC1
++
++@pytest.mark.django_db(databases=["default", "audit", "planner"], transaction=True)
++@pytest.mark.parametrize("how", ["keyboard", "SIGTERM", "SIGHUP", "SIGALRM", "twice"])
++def test_ac1_an_interrupted_run_passes_when_the_first_port_choice_is_held(how, monkeypatch, tmp_path, komy):
++    with socket.socket() as listener:
++        held = closed._copy_port()
++        listener.bind(("0.0.0.0", held))
++        listener.listen()
++        others = [port for port in closed._port_choices() if port != held]
++        monkeypatch.setattr(closed, "_port_choices", lambda: [held, *others])
++        chosen, choose = [], closed._copy_port
++
++        def noted():
++            chosen.append(choose())
++            return chosen[-1]
++
++        monkeypatch.setattr(closed, "_copy_port", noted)
++        interrupted_runs.test_ac4_an_interrupted_run_leaves_no_process_and_frees_the_port(
++            how, monkeypatch, tmp_path, komy)
++        assert chosen and held not in chosen
++        assert not interrupted_runs.port_is_free(held), "the port check fails while anything listens"
++    assert interrupted_runs.port_is_free(chosen[-1])
++
++
++# ------------------------------------------------------------------ AC2
++
++@pytest.mark.parametrize("lang", client_flow.LANGS)
++@pytest.mark.parametrize("mode", ["good", "silent", "error", "refuse", "bad_text", "key_set"])
++def test_ac2_the_flow_passes_with_a_slowed_stand_in(settings, monkeypatch, blocked_network, lang, mode):
++    standin.slow(1)                                     # a made-up delay
++    began = time.monotonic()
++    client_flow.test_ac5_the_full_flow_makes_no_outbound_connection(
++        settings, monkeypatch, blocked_network, lang, mode)
++    assert standin.delays() == [1.0] and blocked_network == []
++    if mode == "silent":
++        assert settings.PLANNER_BUDGET_SECONDS == 0.3 and time.monotonic() - began < 10
++
++
++# ------------------------------------------------------------------ AC3
++
++OVER = "plans stay paused until room returns"
++
++
++@pytest.mark.parametrize("pot", ["claude", "picture"])
++def test_ac3_the_helper_reads_the_over_limit_line_and_fails_on_any_other(pot, settings, monkeypatch):
++    at(1, 10)
++    plan_of()
++    for month in (ClaudeMonth, PictureMonth):           # made up: a pot far over its limit
++        month.objects.update(recorded_kes=Decimal("100000"))
++    text = restore.run(f"reconcile_{pot}_pot")
++    assert OVER in text.lower()
++    numbers = restore.reconciled(pot)
++    assert len(numbers) == 4
++    real = restore.run
++    for extra in (f"{text}\nA made-up unexpected line.", text.splitlines()[0] + "\nA made-up unexpected line.",
++                  text.replace("no confirmed plan", "one made-up plan")):
++        monkeypatch.setattr(restore, "run", lambda name, said=extra: said)
++        with pytest.raises((AssertionError, ValueError)):
++            restore.reconciled(pot)
++    monkeypatch.setattr(restore, "run", real)
++
++
++def _search(address):
++    copy = SimpleNamespace(markers=[], addresses=[address])
++    slice_run._nothing_typed_and_no_address_is_kept(copy, {"web log": VALUES["county"]})
++
++
++@pytest.mark.parametrize("length, named", [(64, "keyed"), (32, "keyed short")])
++def test_ac3_the_address_search_finds_a_planted_keyed_form(length, named):
++    address = "203.0.113.77"
++    _search(address)                                    # nothing planted: 0 matches
++    keyed = hmac.new(live_settings.SECRET_KEY.encode(), address.encode(), hashlib.sha256).hexdigest()
++    Alert.objects.create(kind="made_up_control", message=f"made up {keyed[:length]} end",
++                         dedupe_key="made-up-control", at=clock.now())
++    with pytest.raises(AssertionError, match=f"'address 0 {named}'"):
++        _search(address)
++
++
++# ------------------------------------------------------------------ AC4
++
++OLDER = "0023_result_mark"
++
++
++@pytest.mark.django_db(databases=["default", "audit", "planner"], transaction=True)
++def test_ac4_komys_page_opens_and_pauses_at_the_older_migration(komy):
++    browser = komy_client(Client(), komy)
++    try:
++        call_command("migrate", "planner", OLDER, database="default", verbosity=0, interactive=False)
++        response = browser.get(PAGE)
++        assert response.status_code == 200
++        text = _plain(response.content.decode())
++        assert "Findings (East Africa Time)" not in text and "Plan remakes" not in text
++        assert browser.post(PAGE, {"report": harm.HARM}).status_code == 302
++        assert HarmPause.objects.get().state == HarmPause.OPEN
++        response = browser.get(PAGE)                    # the page of a pause, too
++        assert response.status_code == 200
++        text = _plain(response.content.decode())
++        assert "Harm pause: open" in text and "1 harm report" in text
++        assert "Findings (East Africa Time)" not in text and "Plan remakes" not in text
++    finally:
++        call_command("migrate", "planner", database="default", verbosity=0, interactive=False)
++    findings.record([])
++    RemakeCount.objects.create(day=clock.today_eat(), count=2)
++    text = _plain(browser.get(PAGE).content.decode())
++    assert "Findings (East Africa Time)" in text and "no table value found wrong" in text
++    assert f"Plan remakes in {clock.today_eat():%Y-%m}: 2 requested." in text
++
++
++def test_ac4_any_other_database_error_is_raised_and_the_transaction_stays_usable():
++    with pytest.raises(ProgrammingError):
++        findings.rows_if_table(HarmFinding.objects.extra(where=["made_up_column = 1"]))
++    assert findings.rows_if_table(HarmFinding.objects.all()) == []
++
++
++# ------------------------------------------------------------------ AC5
++
++LINE = "Table file that cannot be read: table made_up_broken, version {}."
++BROKEN = {
++    "short version line": (b"table,version,checked\nmade_up_broken,made-up-B1\n", "made-up-B1"),
++    "no header": (b"table,version,checked\nmade_up_broken,made-up-B1,no\n", "made-up-B1"),
++    "wrong first line": (b"made up, not a table\n", "not known"),
++    "empty": (b"", "not known"),
++    "not text": (b"\xff\xfe made up", "not known"),
++}
++
++
++def _break(versions, how="short version line"):
++    raw, version = BROKEN[how]
++    (versions.directory / "made_up_broken.csv").write_bytes(raw)
++    return LINE.format(version)
++
++
++def _mend(versions):
++    (versions.directory / "made_up_broken.csv").unlink()
++
++
++@pytest.mark.parametrize("how", list(BROKEN))
++def test_ac5_the_page_names_the_unreadable_file_and_no_press_ends_the_pause(how, versions, signed):
++    at(1, 10)
++    l1 = versions.add("made-up-L1")
++    token = plan_of(l1)
++    line = _break(versions, how)
++    assert "cannot be read" not in _plain(signed.get()), "only during a harm pause"
++    harm.record(harm.HARM)
++    html = signed.get()
++    text = _plain(html)
++    assert line in text and "A resume is refused now" not in text
++    assert "found:made_up_layer_table|made-up-L1|" in html and "found:made_up_broken" not in html
++    before = snapshot(token)
++    refused = f"Resume refused. {line} Nothing is changed."
++    assert refused in signed.press()
++    assert snapshot(token) == before and not ResumeRun.objects.exists()
++
++    HarmPause.objects.update(state=HarmPause.RESUMING)  # a resume that stopped halfway
++    assert refused in signed.press("finish")
++    with pytest.raises(resume.Refused):
++        resume.finish()
++    jobs.sweep()
++    assert HarmPause.objects.get().state == HarmPause.RESUMING
++
++    _mend(versions)
++    assert "cannot be read" not in _plain(signed.get())
++    assert ENDED in signed.press("finish") and not HarmPause.objects.exists()
++
++
++def test_ac5_a_finding_is_recorded_and_its_refusal_shown_as_built(versions, signed):
++    at(1, 10)
++    l1 = versions.add("made-up-L1")
++    plan_of(l1)
++    harm.record(harm.HARM)
++    line = _break(versions)
++    box = f"found:{l1[0]}|{l1[1]}|{backoffice._grouped(l1[2])}"
++    assert signed.browser().post(PAGE, {"finding": "yes", box: "on"}).status_code == 302
++    assert HarmFinding.objects.count() == 1
++    text = _plain(signed.get())
++    assert line in text and "A resume is refused now" in text
++    assert "Found wrong and still loaded with no newer approved version" in text
++    assert "Resume refused." in signed.press() and HarmPause.objects.get().state == HarmPause.OPEN
++    _mend(versions)
++    assert "Found wrong and still loaded" in signed.press(), "the refusal as built"
++
++
++def test_ac5_a_file_that_breaks_while_the_resume_runs_leaves_it_resuming(versions, monkeypatch):
++    at(1, 10)
++    harm.record(harm.HARM)
++    seen = resume._seen
++
++    def then_broken():
++        _break(versions)
++        return seen()
++
++    monkeypatch.setattr(resume, "_seen", then_broken)
++    assert resume.press() == resume.UNFINISHED
++    assert HarmPause.objects.get().state == HarmPause.RESUMING

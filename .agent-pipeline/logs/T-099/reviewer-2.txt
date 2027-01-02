@@ -1,0 +1,993 @@
+I'll start by loading my role contract and the task materials.Now let me read the patches.Now let me read the full patch and the existing-tests patch.Now let me read the existing-tests patch to check which existing test lines changed.Now let me check the project guidance (CLAUDE.md) and any relevant docs about S21, and check the base commit for `findings.py` to verify the `known_versions()`/`record()` call chain.The kenya-poultry tree is not readable (as warned). Let me read CLAUDE.md and check the base state of `findings.py` via the full patch context.Let me examine the pass-1 patch to check the base-state of `findings.py` and understand the `_loaded_versions` call chain, and look for S21 rules docs.I have enough. Let me now analyze the key fix-loop items carefully.
+
+**Key analysis of Finding 1 (the `_loaded_versions()` question):**
+
+The base `findings.py` had:
+```python
+def _loaded_versions():
+    """The versions of every table file the planner loads."""
+    return [(table.name, table.version, table.fingerprint) for _, table in loaded_files()]
+```
+
+The fix-loop changed only the docstring (senior-dev-2.patch:9-12). The body change (`loaded_files()` → `readable_files()[0]`) happened in **pass 1** (senior-dev-1.patch), and remains in the full patch (senior-dev-2-full.patch:103-108). So Finding 1's *code* is unchanged by the fix loop; only the docstring and evidence line were changed.
+
+Wait — this is important. Pass 1's finding 1 was about `_loaded_versions()` skipping unreadable files. The fix loop did NOT revert that body change. Instead the implementer argues the reachability argument: `_loaded_versions()` is reached only via `known_versions()`, which is used by the finding form (backoffice.py:184) and by `record()`'s check (findings.py:132) — and no resume step calls `known_versions()`.
+
+Let me verify this from the patch. The evidence (senior-dev-2-full.patch:256-260) states exactly that. But I need to check whether `findings.py` line 132 is inside `record()` and whether `record()` is on the resume path.
+
+Let me look at the base `findings.py` hunk around line 111-132 more carefully.Now I understand the structure. Note that `findings.py` line 132 in the *new* file is inside `record()` (the hunk header `@@ -111,10 +143,22 @@ def record(versions):` means base line 111 is inside `record()`). The evidence says "the check of what a finding names (`findings.py` line 132)". In the new file, line 132 is within `record(versions)` — specifically the `named = ...` check.
+
+Let me examine the key question for Finding 1: whether `record()` is on the resume path and what it does with an unreadable file.The `record()` function body is not visible in the patches. Let me check whether there's any other source of the `findings.py` / `resume.py` source — e.g. in the discovery artifacts, which might contain the base source of these modules.
+
+Let me check the reviewer-1.txt (pass 1 reviewer's raw reasoning) for what it found, and also check if any discovery artifacts have resume.py content.T-094 has patch line references for `findings.py` `known_versions()` and `record()`. Let me find T-094's patch to see the base source of these functions — this is the base at an earlier commit, but the functions likely haven't changed.T-094's patch isn't in the logs folder (glob found nothing), so I can't read the base `findings.py` source. But T-094's reviewer record gives useful facts about `findings.py`:
+
+- `known_versions()` (patch:868–880) draws only on loaded table files and versions recorded on plans.
+- `_loaded_versions()` (patch:856–865) parses every shipped table CSV.
+- `named()` (patch:834–847) has an "undefined table only" tolerance.
+
+Let me try to find T-094's patch elsewhere, and also look for T-093/T-096 logs which may carry `resume.py` source.Glob isn't finding nested paths. Let me list the logs dir directly.T-094's patch exists. Let me grep it for `known_versions`, `_loaded_versions`, and `record()` — this gives the base source of `findings.py`.This is the critical evidence. Now I can resolve Finding 1 definitively:
+
+**Base `findings.py` source (T-094 patch, added by T-094 at ba1735e):**
+- `known_versions()` (line 868–880): `found = set(_loaded_versions())` + `plans.recorded_versions()`. It is **the only** caller of `_loaded_versions()`.
+- `record(versions)` (line 883–903): `if set(versions) - set(known_versions()): raise ValueError("Unknown table version...")`. So `record()` calls `known_versions()` — but **only to validate the posted versions**, and `record()` **takes `versions` as an argument**; it never derives the loaded set from `_loaded_versions()`.
+- `run_step()` → `_in_scope()` → `named()` + `plans.withdrawal_candidates(...)` — **no** call to `known_versions()` or `_loaded_versions()`.
+
+Now the key question: is `findings.record()` on the resume path? Let me check `resume.py`'s source. T-094 or T-096 might have `resume.py`. Let me look for it.
+
+Actually the implementer says resume.py line 82 (`refusal()`), line 164 (`_loaded()`). Let me find resume.py's source in any patch.Let me search for `resume.py` source directly across the T-09x patches to find `_loaded()` and the resume's step path — this is the crux of Finding 1.T-095 has `def _loaded():` — that's `resume.py`. Let me read it to see the resume's step path, and also `findings.record(versions)` at line 26 of the same patch.This is the decisive evidence. T-095 added `resume.py`. Let me read the resume module source (lines 800-980).**This is the decisive evidence for Finding 1.** Now I can definitively resolve the resume's step path.
+
+The base `resume.py` (T-095, the TASK-065 task that added it):
+
+```python
+def press():
+    ...
+    reasons = refusal()          # refusal() -> list(findings.loaded_files())  → RAISES on unreadable
+    if reasons: raise Refused(reasons)
+    ... HarmPause OPEN→RESUMING
+    return finish()
+
+def finish():
+    ...
+    reasons = refusal()          # ← RAISES on unreadable (outside the try!)
+    if reasons: raise Refused(reasons)
+    try:
+        seen = _seen()
+        versions = _admit()      # _admit() → _loaded() → findings.loaded_files()  → RAISES
+        ended = _end(seen, versions, _remove(versions))
+    except Exception:
+        log.exception("the resume could not finish")
+        return UNFINISHED
+    return ENDED if ended else UNFINISHED
+
+def _loaded():
+    return {_key(table) for _, table in findings.loaded_files()}
+
+def _end(seen, versions, judged):
+    step1_done, step2_done = judged
+    if refusal(): return False    # ← RAISES on unreadable → caught by finish()'s try → UNFINISHED
+    ...
+    if _seen() != seen or _loaded() != versions: return False   # ← _loaded() RAISES → caught → UNFINISHED
+```
+
+**Crucially: `findings.record()` and `findings.known_versions()` are NOT called anywhere in `resume.py`.** The resume's version source is `_loaded()` → `findings.loaded_files()` — which still raises. The resume's finding-related calls are `findings.named()` (a DB read, not a file read) and `findings.finished()` (a DB check).
+
+So the implementer's claim is verified: `_loaded_versions()` → `known_versions()` → callers are `backoffice` (the finding form, backoffice.py:184) and `findings.record()` (findings.py:132 — the validation `set(versions) - set(known_versions())`). **Neither is on the resume's step path.** `resume.py` calls `findings.named()`, `findings.finished()`, `findings.loaded_files()` — never `known_versions()`.
+
+Let me verify backoffice.py:184 and check that `backoffice` isn't on the resume path. Let me also confirm T-095's `findings.py` `loaded_files` and the `findings.record` line 26 in T-095.**Finding 1 is now definitively resolved.** The base `resume.py` (from T-095) proves:
+
+- `resume.py` calls only `findings.named()`, `findings.finished()`, and `findings.loaded_files()` — **never** `findings.known_versions()` and **never** `findings.record()`.
+- `_loaded()` (line 164 in the current tree, per the implementer's citation) → `findings.loaded_files()` → **raises** on an unreadable file. This is the resume's step-1 version source.
+- `refusal()` → `findings.loaded_files()` → raises.
+- `_end()` → `refusal()` and `_loaded()` → raises, caught by `finish()`'s `except Exception` → `UNFINISHED`, pause stays RESUMING.
+
+`_loaded_versions()`'s only caller is `known_versions()`, whose callers are `backoffice.py` (the finding form) and `findings.record()`'s validation — neither on the resume path. `findings.record()` is called by `backoffice._record_finding()` (the page's POST handler) and by the page's form, not by resume.
+
+Now let me verify the "acceptable under S21" question. The key S21 question: does skipping an unreadable file in `_loaded_versions()` let a resume end wrongly?
+
+The resume's step 1 (`_admit()`) records `_loaded()` = `loaded_files()` keys. The resume's step 3 (`_end()`) compares `_loaded() != versions` — both use `loaded_files()`. The finding form's `known_versions()` is used to validate what komy posts. `findings.record(versions)` raises "Unknown table version" if the posted versions are not in `known_versions()`.
+
+**Potential gap**: if a table file becomes unreadable, `known_versions()` (via `readable_files()[0]`) omits that file's version. So a posted finding naming that version would be rejected as "Unknown table version" — the finding cannot be recorded naming the unreadable file's version. But the version can still be named via `plans.recorded_versions()` (versions recorded on plans), which `known_versions()` also includes. The constraint says "Versions recorded on plans are still offered in the finding form as built." ✓ That is preserved.
+
+And critically: `_end()`'s "nothing changed" check compares `_loaded()` (loaded_files, raising) — so a file that breaks mid-run makes `_end()` raise → caught → UNFINISHED → pause stays RESUMING. ✓
+
+Now let me check the fix-loop's own new code for defects. Let me examine the `_refuse()` change carefully.Now let me analyze the new `_refuse()` code carefully for defects:
+
+```python
+def _refuse():
+    # a file that cannot be read refuses a press: nothing can be judged without it
+    unreadable = findings.readable_files()[1]
+    if not unreadable:
+        try:
+            reasons = refusal()
+        except Exception:
+            unreadable = findings.readable_files()[1]       # a file may have broken since the look above
+            if not unreadable:
+                raise
+    if unreadable:
+        reasons = [(UNREADABLE, name, version, None) for name, version in unreadable]
+    if reasons:
+        raise Refused(reasons)
+```
+
+**Analysis of the new `_refuse()` (bot finding (a) fix):**
+
+1. `unreadable = findings.readable_files()[1]` — first read.
+2. If nothing unreadable → `reasons = refusal()`. `refusal()` (with no `files` arg) calls `findings.loaded_files()` which raises on an unreadable file. Caught by `except Exception`.
+3. On exception → re-read `readable_files()[1]`. If a file is now unreadable → `unreadable` is set → the refusal becomes the UNREADABLE refusal. If still nothing unreadable → `raise` (re-raise the original).
+4. `if unreadable: reasons = [...]` — overrides any `reasons` from `refusal()`.
+
+**Potential defect 1: `reasons` may be unbound.** If `unreadable` is truthy on the first read, the `if not unreadable:` block is skipped, so `reasons` is never assigned there — but then `if unreadable: reasons = [...]` assigns it. OK. If `unreadable` is falsy and `refusal()` succeeds → `reasons` assigned. OK. If `unreadable` is falsy and `refusal()` raises and the re-read finds nothing unreadable → `raise` re-raises before `reasons` is used. OK. So `reasons` is always bound when used. ✓ No UnboundLocalError.
+
+**Potential defect 2: `except Exception` is too broad — it swallows database errors.** `refusal()` calls `findings.named()` (a DB read) and `findings.finished()` (a DB read). If a DB error occurs (e.g. `DatabaseFailure`), the new code catches it, re-reads `readable_files()`, finds nothing unreadable, and re-raises. So the DB error still propagates. ✓ Fail-closed.
+
+But wait — there's a subtle ordering issue. Consider: `readable_files()` finds a file unreadable → `unreadable` truthy → `refusal()` is **never called**. So `findings.named()` (the DB read) is skipped, and the reasons are only the UNREADABLE ones. At base (before this task), `refusal()` would have raised on the unreadable file, so no DB read either. This is consistent with the pre-task behaviour of failing on the unreadable file. ✓
+
+**Potential defect 3 (the important one): the re-read `readable_files()` after the exception.** `readable_files()` catches **all** exceptions per file and reports them as unreadable. So if `refusal()` raised because of an unreadable file, the re-read will find that file unreadable → UNREADABLE refusal. ✓
+
+But what if `refusal()` raised for a *different* reason — e.g. a DB error — and *also* a file happens to be unreadable at that moment? Then the code converts a DB error into an UNREADABLE refusal, hiding the DB error. But `refusal()` is called *after* `readable_files()` already found nothing unreadable, so for a file to become unreadable in the window, the file must have broken in between. Then the UNREADABLE refusal is the right answer. ✓
+
+**Potential defect 4: the `except Exception` catches `Refused`?** No — `refusal()` doesn't raise `Refused`; `refusal()` returns a list of reasons. `_refuse()` raises `Refused`. So no.
+
+**Potential defect 5 — an important one: `refusal()` is called with no `files` argument.** That means `refusal()` → `list(findings.loaded_files())` → raises on an unreadable file. Good, this is the fail-closed path. ✓
+
+**Potential defect 6: the press path with `finish()`.** `finish()` calls `refusal()` directly (base `finish()` line 857: `reasons = refusal()`), which raises on an unreadable file — NOT caught by `finish()`'s try (the try starts after the refusal check). So `finish()` with an unreadable file raises the raw exception, not `Refused`.
+
+Wait — let me check. In the base `finish()`:
+```python
+def finish():
+    if not HarmPause.objects.filter(state=HarmPause.RESUMING).exists():
+        return None
+    reasons = refusal()
+    if reasons:
+        raise Refused(reasons)
+    try:
+        seen = _seen()
+        ...
+    except Exception:
+        log.exception("the resume could not finish")
+        return UNFINISHED
+```
+
+So `refusal()` at line 857 is **outside** the try. If a file is unreadable, `refusal()` → `loaded_files()` raises → the exception escapes `finish()`.
+
+Now, the fix loop's new test `test_ac5_a_file_that_breaks_between_the_two_reads_is_refused` asserts that `finish()` raises `resume.Refused` when a file breaks between the two reads. Let me check whether the fix actually routes `finish()` through `_refuse()`.
+
+The fix patch only shows a change to `_refuse()` (at `@@ -118,7 +118,16 @@ def press():`). The hunk header says `def press():` — meaning `_refuse` is nested inside `press()` (it's an inner function). So `_refuse()` is a closure inside `press()`.
+
+Hmm, that's important. Let me check the base `press()`:
+```python
+def press():
+    """komy's "Resume": refused with nothing changed, or the pause reads
+    "resuming" and the steps run. Returns ENDED or UNFINISHED."""
+    if not HarmPause.objects.exists():
+        raise ValueError("No harm pause is open. Nothing is changed.")
+    reasons = refusal()
+    if reasons:
+        raise Refused(reasons)
+    ...
+```
+
+Hmm, but T-095's `press()` doesn't have a nested `_refuse()`. So `_refuse()` was added later — in T-097 or T-098 perhaps. The T-099 patch's hunk header `@@ -118,7 +118,16 @@ def press():` with context showing `def _refuse():` nested means the current `press()` has a nested `_refuse()`.
+
+So `press()` calls `_refuse()` (a nested helper), and `finish()` — where does it get its refusal? Let me find the T-097/T-098 patch which likely introduced `_refuse()`.
+
+Let me search for `_refuse` in the T-09x patches.**Excellent — this is the decisive structure.** The T-095 fix loop restructured `resume.py` so that `_refuse()` is a **module-level** function called by **both** `press()` and `finish()`:
+
+```python
+def press():
+    ...
+    _refuse()
+    with transaction.atomic(using="default"):
+        claude_money._lock_month(clock.now())
+        _refuse()
+        HarmPause.objects.filter(state=HarmPause.OPEN).update(state=HarmPause.RESUMING)
+    return _run()
+
+def _refuse():
+    reasons = refusal()
+    if reasons:
+        raise Refused(reasons)
+
+def finish():
+    if not HarmPause.objects.filter(state=HarmPause.RESUMING).exists():
+        return None
+    _refuse()
+    return _run()
+
+def _run():
+    try:
+        seen = _seen()
+        versions = _admit()
+        ended = _end(seen, versions, _remove(versions))
+    except Exception:
+        log.exception("the resume could not finish")
+        return UNFINISHED
+    return ENDED if ended else UNFINISHED
+```
+
+But the T-099 patch hunk header says `@@ -118,7 +118,16 @@ def press():` — which means in the **current** base (ec2f71a), `_refuse()` is nested inside `press()`, not module-level. Let me verify by checking the T-099 pass-1 patch's resume.py hunk context and the base line numbers.
+
+Wait — the hunk header `@@ -118,7 +118,16 @@ def press():` names `press()` as the enclosing context. But that could just be because git picked `press()` as the nearest preceding function *definition* in the file at that point. If `_refuse` were module-level, the hunk header would say `def _refuse():`. So in the current tree, `_refuse` IS nested inside `press()`.
+
+Hmm, but wait: if `_refuse()` is nested inside `press()`, how does `finish()` get the refusal? Let me look at the T-098 or T-097 patches, which may have restructured resume.py again. Let me check.The `def press():` hunk header in the T-099 patch (line 162 of senior-dev-1.patch: `@@ -115,7 +117,8 @@ def press():`) confirms that in the **current** base, the code at line ~117-118 is inside `press()`. Let me look at the T-099 pass-1 patch's resume.py hunk in full to see the exact context.Now I can confirm the current base's `resume.py` structure precisely. The T-099 pass-1 patch shows the base at ec2f71a:
+
+```
+@@ -115,7 +117,8 @@ def press():
+ 
+ 
+  def _refuse():
+-    reasons = refusal()
++    ...
+     if reasons:
+         raise Refused(reasons)
+```
+
+The hunk header `@@ -115,7 +117,8 @@ def press():` means the *nearest preceding top-level-ish definition* that git found for the hunk start is `press()`. But the hunk content shows `def _refuse():` at 4-space indentation (indented by 2 spaces actually — look at the leading space in the patch: ` def _refuse():` — one leading space = 4-space indent in a diff context line, since diff context lines start with a space).
+
+So `_refuse()` is **indented** (nested). Let me count the indentation in the patch lines:
+
+Line 165: `  def _refuse():` — the diff prefix space + 3 spaces? Let me verify precisely with a raw read.Confirmed. Line 165 shows `  def _refuse():` — the diff prefix is one space, then the content is ` def _refuse():` → the content itself is ` def _refuse():` with **1 leading space**... hmm, that's unusual. Let me count precisely using a code-mode script with the read output.
+
+Actually the read tool output shows `165:  def _refuse():` — that's the line number prefix `165: ` then the content ` def _refuse():`. So the content is one space + `def _refuse():`. And line 166 `-    reasons = refusal()` → content is `-    reasons = refusal()`, i.e. a removed line whose source text is `    reasons = refusal()` (4 spaces). And line 169 `     if reasons:` → content `     if reasons:` = diff prefix space + 4 spaces + `if reasons:`. So the body is at 4-space indent.
+
+So `def _refuse():` at 1-space indent and its body at 4-space indent — inconsistent with normal Python (body should be def_indent + 4). Unless... the read tool's line prefix is `165: ` (with a space) and the actual file content is ` def _refuse():` where the first space is diff context prefix. So the source line is ` def _refuse():` with ONE space of indent? That's not valid Python for a module-level def, but could be a nested def inside `press()` if `press()`'s body is at 4-space indent... no, then the nested def would be at 4 spaces too.
+
+Hmm, let me re-derive. Diff context lines begin with a single space. Line 163 content = ` ` (one space) → an empty source line. Line 164 content = ` ` → empty source line. Line 165 content = ` def _refuse():` → source line is `def _refuse():` with **zero** indent!
+
+Wait: read output is `165:  def _refuse():`. The prefix is `165: ` (5 chars: "165:", space). Then the rest is ` def _refuse():`. So the source content after the diff prefix space is `def _refuse():` — **module level**.
+
+And line 166: read output `166: -    reasons = refusal()` → prefix `166: `, rest = `-    reasons = refusal()`. The `-` is the diff marker, source = `    reasons = refusal()` (4 spaces). ✓ module-level function with 4-space body.
+
+And line 169: `169:      if reasons:` → prefix `169: `, rest = `     if reasons:` = diff context space + `    if reasons:` (4 spaces). ✓
+
+So `_refuse()` IS module-level in the current base. And the hunk header `@@ -115,7 +117,8 @@ def press():` names `press()` because git's hunk-header function context is the last line matching the "function" regex before the hunk — for a hunk starting at base line 115, the preceding `def` line is `def press():` at ~line 112-114? Hmm, but `_refuse` at line ~118 would be *after* line 115.
+
+Let me reason: base hunk starts at line 115. The context shown is: blank, blank, `def _refuse():`, `reasons = refusal()`, `if reasons:`, `raise Refused(reasons)`, blank. That's 7 lines: base 115, 116, 117, 118, 119, 120, 121. So `def _refuse():` is at base line 117, and `_refuse()` is module-level (zero indent) but located at line 117 — AFTER `press()`. Git's hunk header shows the function context = the last `def` line seen *before* the hunk start (line 115), which is `press()`. Since `_refuse` is defined after `press()` in the file, that's consistent. ✓
+
+So the current base `resume.py` structure is:
+
+```python
+def press():          # ~line 112
+    ...
+    _refuse()
+    with transaction.atomic(...):
+        claude_money._lock_month(clock.now())
+        _refuse()
+        HarmPause...update(state=RESUMING)
+    return _run()
+
+def _refuse():        # ~line 117
+    reasons = refusal()
+    if reasons:
+        raise Refused(reasons)
+
+def finish():         # ...
+    if not HarmPause.objects.filter(state=RESUMING).exists():
+        return None
+    _refuse()
+    return _run()
+```
+
+This matches the implementer's evidence: "the press's unreadable check (`resume.py` lines 121 and 126)" — two `_refuse()` call sites inside `press()` (the pre-check and the in-transaction re-check), plus one in `finish()`.
+
+Wait, the evidence says "the press's unreadable check (`resume.py` lines 121 and 126)". Two call sites in `press()`. And `finish()` also calls `_refuse()` — but the evidence's list of `readable_files()` users says "the press's unreadable check (`resume.py` lines 121 and 126)". If `finish()` also called `_refuse()` and `_refuse()` calls `readable_files()`, then `finish()` also uses the skipping reader indirectly. The evidence omits that — but `_refuse()` is shared, so listing it once for "the press" and once via the test ("press and finish") is fine. This is a minor evidence-completeness point, not a defect.
+
+Now: the fix-loop's new test `test_ac5_a_file_that_breaks_between_the_two_reads_is_refused` parametrizes over `["press", "finish"]` and asserts `resume.Refused` is raised. Since `_refuse()` is shared by both `press()` and `finish()`, the fix covers both. ✓
+
+**Now let me check the new `_refuse()` for the specific bot (a) scenario more carefully.**
+
+The bot's scenario: a file is readable during `readable_files()` but becomes unreadable before `refusal()` calls `loaded_files()`. Then `loaded_files()` raises → escapes `_refuse()` → the back-office handler gets an unexpected exception.
+
+The fix:
+```python
+unreadable = findings.readable_files()[1]     # read 1
+if not unreadable:
+    try:
+        reasons = refusal()                   # may raise (file broke in between)
+    except Exception:
+        unreadable = findings.readable_files()[1]   # read 2
+        if not unreadable:
+            raise                             # not the file's fault → re-raise
+if unreadable:
+    reasons = [(UNREADABLE, name, version, None) for name, version in unreadable]
+if reasons:
+    raise Refused(reasons)
+```
+
+**This fixes bot (a).** ✓
+
+**Now a genuine concern: the `except Exception` catches DB errors from `refusal()`.** `refusal()` calls `findings.named()` (DB) and `findings.finished()` (DB). If the DB read raises `DatabaseFailure`:
+- `readable_files()` read 1 → nothing unreadable.
+- `refusal()` raises the DB error.
+- Caught. `readable_files()` read 2 → nothing unreadable → `raise` re-raises the DB error. ✓ Fail-closed, error preserved.
+
+**Another concern: `readable_files()` itself could raise.** `readable_files()` calls `_table_paths()` → `directory.glob("*.csv")`. If a directory doesn't exist, `glob` returns empty (no raise). `tables.parse` and `path.read_bytes()` are wrapped in try/except. `_version_line` is wrapped. So `readable_files()` should not raise. But if `table_dirs()` raises (e.g. an import error in one of the table modules), `readable_files()` raises → the exception escapes `_refuse()` → the press errors out. At base, `refusal()` → `loaded_files()` would raise the same. ✓ Equivalent.
+
+**Concern: the double read of all table files.** `readable_files()` reads and parses every table file; then `refusal()` reads and parses them all again via `loaded_files()`. This is a performance cost on every press. Pre-existing? At base, `press()` called `refusal()` once. Now it calls `readable_files()` (full parse) + `refusal()` (full parse) = 2× per press, and `press()` calls `_refuse()` twice (pre-check + in-transaction re-check) → 4× full table parses per press. Plus `backoffice._resume_lines()` does `readable_files()` + `refusal(files)` = 2×.
+
+Is this a defect? It's a performance regression on a low-frequency admin page. The tables are small CSVs. The `tables.parse` cost is trivial. This is at most a `low`/`info` note, not a blocker. Also, the pre-check `_refuse()` outside the transaction already did `refusal()`; the new code adds `readable_files()` before it. So the extra cost is 1 extra parse per `_refuse()` call. Acceptable.
+
+**Now the crucial correctness question for the fix:** in the case where the file is unreadable at read 1 (the normal AC5 case), `refusal()` is **never called**. So `findings.named()` (DB) and `findings.finished()` (DB) are never read, and the refusal reasons are ONLY the UNREADABLE ones. At base, `refusal()` would have raised the file error. So the behaviour changed from "raise" to "Refused([UNREADABLE...])" — that's the intended AC5 behaviour, and it was already in the pass-1 patch (not a fix-loop change). ✓
+
+**Potential new defect: `if unreadable: reasons = [...]` overrides `refusal()`'s reasons.**
+
+Consider this sequence in the fix-loop code:
+1. read 1: `unreadable` is empty → enter try.
+2. `refusal()` succeeds and returns reasons (e.g. `[STEP_NOT_FINISHED]`).
+3. `unreadable` is still empty (falsy) → skip the `if unreadable:` block.
+4. `reasons` = refusal's reasons → `raise Refused(reasons)`. ✓ Correct.
+
+Alternative sequence:
+1. read 1: `unreadable` empty → try.
+2. `refusal()` raises (file broke).
+3. read 2: `unreadable` = [(name, version)] → non-empty → skip `raise`.
+4. `if unreadable:` → `reasons` = UNREADABLE reasons → `raise Refused(reasons)`. ✓
+
+Alternative sequence:
+1. read 1: `unreadable` = [(name, version)] → skip the try entirely.
+2. `if unreadable:` → reasons = UNREADABLE → `raise Refused(reasons)`. ✓
+
+Alternative sequence:
+1. read 1: empty → try.
+2. `refusal()` raises (DB error).
+3. read 2: empty → `raise` (re-raise DB error). ✓
+
+All paths bind `reasons` before use. ✓
+
+**One more: `except Exception` also catches `Refused`?** `refusal()` doesn't raise `Refused`. ✓
+
+**Now the `finish()` path.** `finish()` calls `_refuse()` then `_run()`. `_run()` catches Exception → UNFINISHED. So:
+- File unreadable at read 1 → `_refuse()` raises `Refused` → escapes `finish()` (not caught by `_run()` since `_refuse()` is called before `_run()`). The caller (`jobs.sweep()` or the back-office handler) catches it. Per the evidence, the hourly job logs "the resume is refused" warning. ✓ AC5: "a 'Resume' or 'Finish resume' press while the file is unreadable never ends the pause." ✓ (the exception propagates, the pause state is unchanged).
+
+Hmm — but AC5 also says the hourly job "leaves it resuming". In `finish()`, `_refuse()` raises before `_run()`, so no state change. ✓
+
+**Now let me check the new test's correctness:** `test_ac5_a_file_that_breaks_between_the_two_reads_is_refused`:
+
+```python
+read, looks = findings.readable_files, []
+
+def then_broken():
+    found = read()
+    if not looks:
+        _break(versions)
+    looks.append(found)
+    return found
+
+monkeypatch.setattr(findings, "readable_files", then_broken)
+with pytest.raises(resume.Refused) as refused:
+    getattr(resume, button)()
+assert refused.value.reasons == [(resume.UNREADABLE, "made_up_broken", "made-up-B1", None)]
+assert HarmPause.objects.get().state == state and not ResumeRun.objects.exists()
+```
+
+**Analysis:** `readable_files` is monkeypatched so the FIRST call returns the readable set and *then* breaks the file; the SECOND call returns the set with the file now unreadable.
+
+But wait — `readable_files()` is patched at the module level `findings.readable_files`. `_refuse()` calls `findings.readable_files()[1]` → the patched one. ✓ And `refusal()` (no files) → `findings.loaded_files()` — NOT patched → raises on the broken file. ✓
+
+Sequence for "press":
+1. `_refuse()` call 1 (pre-check): `readable_files()` patched → call 1: `found = read()` (all readable), `looks` is empty → `_break(versions)` breaks the file, `looks=[found]` → returns `found` (which has NO unreadable, because the file was still readable when `read()` was called). So `unreadable` = [].
+2. `not unreadable` → try `refusal()` → `loaded_files()` → raises (file broken). Caught.
+3. `readable_files()` patched → call 2: `found = read()` → now the file IS unreadable → `readable` excludes it, `unreadable` = [("made_up_broken", "made-up-B1")]. `looks` is non-empty → no further break. Returns.
+4. `unreadable` non-empty → skip `raise`. → `reasons` = UNREADABLE → `raise Refused`. ✓
+
+The test asserts `refused.value.reasons == [(resume.UNREADABLE, "made_up_broken", "made-up-B1", None)]`.
+
+**Potential issue**: `_break(versions)` writes `BROKEN["short version line"]` = `b"table,version,checked\nmade_up_broken,made-up-B1\n"`. `_version_line` gives "made-up-B1". ✓
+
+**But**: is `_version_line` reached? `readable_files()` catches the parse exception and appends `(path.stem, _version_line(path))`. `path.stem` for `made_up_broken.csv` is `made_up_broken`. ✓
+
+**Now — the "finish" case.** For `button == "finish"`, `resume.finish()`:
+1. `if not HarmPause.objects.filter(state=RESUMING).exists(): return None` — the test sets `HarmPause.objects.update(state=HarmPause.RESUMING)` for "finish". ✓
+2. `_refuse()` → same as above → raises `Refused`. ✓
+3. The test asserts `HarmPause.objects.get().state == state` (RESUMING) and `not ResumeRun.objects.exists()`. ✓ (`_run()` never reached, so no ResumeRun.)
+
+**For "press":**
+1. `press()` → `HarmPause.objects.exists()` — the test does `harm.record(harm.HARM)` which opens the pause. ✓
+2. `_refuse()` → raises `Refused` before the transaction. ✓
+3. `HarmPause` state unchanged (OPEN). ✓
+
+Good. The test is sound and fails without the fix (at base, `refusal()` would raise the raw parse error, not `Refused`).
+
+Hmm, wait — at base (pass-1 state), `_refuse()` was:
+```python
+reasons = [(UNREADABLE, name, version, None) for name, version in findings.readable_files()[1]] or refusal()
+```
+read 1 → `unreadable` = [] (file not yet broken) → `or refusal()` → `refusal()` raises → escapes `_refuse()` as a raw exception → the test's `pytest.raises(resume.Refused)` would NOT match → the test fails. ✓ So the test fails without the fix, as claimed.
+
+**Now let me check for a NEW defect introduced by the fix in `press()`.**
+
+In `press()`, `_refuse()` is called twice: once before the transaction, once inside it. With the fix, each `_refuse()` call does `readable_files()` (read 1) + possibly `refusal()` (which re-reads all files) + possibly `readable_files()` (read 2).
+
+Consider the case where the file is unreadable at read 1 in the FIRST `_refuse()` call → `Refused` raised → press aborted. ✓
+
+Consider: file readable at read 1, `refusal()` succeeds with reasons → `Refused(reasons)` raised. ✓
+
+Consider: file readable at read 1, `refusal()` succeeds with NO reasons (no refusal) → `reasons` = [] → `if reasons:` false → `_refuse()` returns without raising. Then the transaction's `_refuse()` runs again: read 1 → if the file broke between, `unreadable` non-empty → `Refused` raised inside the transaction → the transaction rolls back → the pause state unchanged. ✓ Good.
+
+Now: **a subtle new risk** — in the second `_refuse()` inside the transaction, if `readable_files()` read 1 finds an unreadable file, `refusal()` is skipped, so `findings.finished()` (the finding-step check) is not consulted. The refusal reasons are then only UNREADABLE. That is intended (the file blocks everything).
+
+**Another subtle risk:** `readable_files()` catches **all** exceptions per file, including a `KeyboardInterrupt`? No — `except Exception` does not catch `KeyboardInterrupt`/`SystemExit` (those derive from `BaseException`). ✓
+
+**A genuine concern: `readable_files()` swallows a `MemoryError`/`OSError` per file and reports it as "unreadable",** which then makes the press refused with the UNREADABLE line naming that file. At base the press would raise. Now it's a refusal. That's the AC5 intent. ✓
+
+Now let me check Finding 2's fix.
+
+**Finding 2 (port chooser):**
+```python
+def _port_choices():
+    try:
+        low = int(Path("/proc/sys/net/ipv4/ip_local_port_range").read_text().split()[0])
+    except (OSError, ValueError, IndexError):
+        low = 32768
+    if low < 1024 + 50:
+        low = 32768
+    return random.sample(range(max(1024, low - 10000), low), 50)
+```
+
+- `low = 1024` (hardened range `1024 65535`): `1024 < 1074` → `low = 32768` → `range(max(1024, 22768), 32768)` = `range(22768, 32768)` → 10000 ports → `random.sample(..., 50)` works. ✓
+- `low = 1060`: `1060 < 1074` → `low = 32768`. ✓
+- `low = 32768` (usual): `32768 >= 1074` → `range(max(1024, 22768), 32768)` = 10000 ports. ✓
+- `low = 15000`: `15000 >= 1074` → `range(5000, 15000)` = 10000 ports. ✓
+- `low = 1024` but where `low - 10000 < 1024`: e.g. `low = 2000` → `2000 >= 1074` → `range(max(1024, -8000), 2000)` = `range(1024, 2000)` = 976 ports → sample 50 works. ✓
+- What if `low` is huge, e.g. 65535? Then `range(55535, 65535)` = 10000. ✓ But then the ports are ABOVE 32768, and the test asserts `all(1024 <= port < 32768)` — but that's the *test's* monkeypatched scenario, not the real system. In the real system `low` is the start of the ephemeral range, typically 32768 or 1024. If `low` were 65535 there'd be no room below. Edge case, not a defect.
+
+**Wait — there's a real issue.** The clamp is `if low < 1024 + 50: low = 32768`. This handles the "too few ports below" case by jumping to 32768. But the original concern in Finding 2 was `random.sample(range(max(1024, low - 10000), low), 50)` raising `ValueError: Sample larger than population` when `low - 10000 < 1024`, i.e. when `low < 11024`. The clamp handles `low < 1074` but NOT `low` in [1074, 11023]!
+
+Let's check: `low = 1074` → `max(1024, 1074-10000) = max(1024, -8926) = 1024` → `range(1024, 1074)` = 50 ports → `sample(50 from 50)` works. ✓
+`low = 1073` → clamp → 32768. ✓ (but 1073 would have given range(1024,1073)=49 ports → ValueError, so the clamp is right at 1074)
+`low = 2000` → `range(1024, 2000)` = 976 → sample 50 works. ✓
+`low = 1074` → exactly 50 → `random.sample` with k == population works (it returns a permutation). ✓
+
+So the population is `min(low, ...) - 1024` where the range is `[max(1024, low-10000), low)`. The size is `low - max(1024, low-10000)`. When `low >= 11024`: size = 10000. When `1024 <= low < 11024`: size = low - 1024, which is < 10000 but ≥ 0. The clamp ensures `low >= 1074` (after the clamp, low is either the original or 32768). So the minimum size is `1074 - 1024 = 50` → exactly 50. ✓ **No ValueError possible.**
+
+But hold on — the clamp condition is `low < 1024 + 50` = `low < 1074`. So after the clamp, `low >= 1074` OR `low == 32768`. If the original `low` was, say, 500 (below 1024), the clamp gives 32768. If original low was 2000, no clamp, size = 976 ≥ 50. ✓
+
+**Edge: what if `low` is negative or 0?** `int("0\t65535")` → low = 0 → `0 < 1074` → low = 32768. ✓
+
+**Edge: `read_text()` returns "" → `.split()[0]` → IndexError → caught → low = 32768.** ✓
+**Edge: `read_text()` returns "abc" → `int("abc")` → ValueError → caught.** ✓
+**Edge: file missing → OSError → caught.** ✓
+
+**Finding 2 is fixed.** ✓ And the new test `test_ac1_ports_are_chosen_whatever_the_system_range_says` covers 4 cases: "1024\t65535", "1060\t65535", "" and unreadable. ✓
+
+Hmm, but the test's assertion `all(1024 <= port < 32768)`: for the "starts at 1024" case, low becomes 32768 → range(22768, 32768) → all < 32768. ✓ For "too few below" (1060) → clamp → 32768 → same. ✓ For "" → 32768. ✓ For unreadable → 32768. ✓
+
+But note: the test monkeypatches `closed.Path` with `lambda name: SimpleNamespace(read_text=read)`. This replaces the `Path` symbol in the task059 module for ALL uses in `_port_choices`. Since `_port_choices` only uses `Path(...)` once, fine. ✓ And the monkeypatch is undone after the test. ✓
+
+**One concern:** the test patches `closed.Path` — but `closed` is `tests.test_planner_task059`. Does `test_planner_task059` use `Path` elsewhere at import time or in other module-level code? `monkeypatch.setattr` is scoped to the test. If another test in the same module runs concurrently... pytest is sequential. ✓
+
+**Finding 3 (the keyed control):**
+```python
+def _keyed_by_the_copy(address, folder):
+    copy = slice_run.SliceCopy(folder)
+    code = ("import hashlib, hmac, sys; from django.conf import settings; "
+            "print(hmac.new(settings.SECRET_KEY.encode(), sys.argv[1].encode(), hashlib.sha256).hexdigest())")
+    return subprocess.run([sys.executable, "-c", code, address], cwd=closed.ROOT, env=copy.env,
+                          capture_output=True, text=True, check=True, timeout=60).stdout.strip()
+```
+
+This runs a subprocess with `copy.env` (which sets `DJANGO_SETTINGS_MODULE=tests.planner_closed_copy_settings`) and `cwd=closed.ROOT`. The subprocess imports `django.conf.settings` — but `django.conf.settings` is **lazy**: `from django.conf import settings` does NOT read `DJANGO_SETTINGS_MODULE` and populate settings unless `settings.configure()` or `django.setup()` is called. Accessing `settings.SECRET_KEY` triggers the lazy setup, which reads `DJANGO_SETTINGS_MODULE` from `os.environ`. Since `copy.env` includes it, `settings.SECRET_KEY` would come from `tests/planner_closed_copy_settings` → `from config.settings.test import *`. ✓
+
+Hmm — but does `django.conf.settings` lazily configure from `DJANGO_SETTINGS_MODULE` without `django.setup()`? Yes: `django.conf.LazySettings._setup()` reads `os.environ['DJANGO_SETTINGS_MODULE']` and imports it. `settings.SECRET_KEY` triggers `_setup(name)`. ✓ So the subprocess gets the copy's key.
+
+**But — is `SECRET_KEY` the same in `config.settings.test` and in the pytest process?** The test process uses `config.settings.test` too (Django test settings). If `SECRET_KEY` is the same constant in both, then the test process's `live.SECRET_KEY` == the copy's key, and the original finding 3 concern ("the test proves the mechanism but not that the searched key is the key the copy ran with") is somewhat theoretical. But the fix makes the control *provably* made with the copy's key, which is the right proof.
+
+**However — the important gap:** the *search* in `test_planner_task068.py` uses `live.SECRET_KEY` (the pytest process's key), while the *control* is now made with the *copy's* key. If the two differ, the search would find 0 matches → the test's `pytest.raises(AssertionError, match="'address 0 keyed'")` would FAIL (no AssertionError raised). So the test does fail if the keys differ — exactly as the implementer claims. ✓ That's the proof.
+
+Wait, but does the search's `live.SECRET_KEY` come from `config.settings.test`? The pytest process runs with `DJANGO_SETTINGS_MODULE=config.settings.test` presumably. And `tests.planner_closed_copy_settings` does `from config.settings.test import *` → so `SECRET_KEY` is the same unless `planner_closed_copy_settings` overrides it. Looking at the diff of `planner_closed_copy_settings.py`: it imports `from config.settings.test import *` and then `from config.settings.test import INSTALLED_APPS, MIDDLEWARE` — no SECRET_KEY override. So the keys ARE the same in practice. The fix is therefore a *robustness* improvement (the test now proves the equality rather than assuming it). ✓
+
+**But there is a real issue with the new test:** `copy = slice_run.SliceCopy(folder)` where `folder = tmp_path`. `SliceCopy.__init__` — does it start processes? Let me check. If `SliceCopy` starts the closed copy's web/worker processes, this test would spawn servers. Let me look at T-099's new file imports: `from tests import test_planner_task068 as slice_run`. And `slice_run.SliceCopy(folder)`.
+
+In T-096/T-098 patches, `SliceCopy` is in `test_planner_task068.py`. Let me check whether `SliceCopy.__init__` starts anything.
+
+Also `closed.ROOT` — is `ROOT` defined in `test_planner_task059`? The full patch doesn't show `ROOT` being added. Let me check T-098/T-096 for `ROOT` in test_planner_task059.
+
+Let me grep.`ROOT` exists in `test_planner_task059` (T-081 added `ROOT = Path.cwd()` to some file). Let me check whether `ROOT` is in task059 and inspect `SliceCopy.__init__` in T-098.**Important finding here.** `SliceCopy.__init__` calls `super().__init__(folder)` = `Copy.__init__`, which does `self.port = _copy_port()` (the changed line) and builds `self.env`. It does **not** start processes (those are started by a separate `start()` method presumably). But `SliceCopy.__init__` sets:
+
+```python
+self.env["DJANGO_SETTINGS_MODULE"] = "tests.planner_task068_settings"
+```
+
+**So `copy.env` uses `tests.planner_task068_settings`, NOT `tests.planner_closed_copy_settings`.** The implementer's docstring says "the key of TASK-068's closed copy" — that's correct: `planner_task068_settings`.
+
+Now the key question for Finding 3: **does `tests/planner_task068_settings.py` use the same `SECRET_KEY` as the pytest process's `config.settings.test`?**
+
+The evidence says the row now reads: "the search also looks for the full and the 32-character HMAC-SHA256 of each made-up address under the test process's secret key, read at run time; **it is the key the copy runs with**".
+
+Let me find `tests/planner_task068_settings.py`.**Confirmed.** `tests/planner_task068_settings.py` does `from tests.planner_closed_copy_settings import *` → `from config.settings.test import *`. So the copy's `SECRET_KEY` == `config.settings.test.SECRET_KEY` == the pytest process's `SECRET_KEY` (assuming pytest uses `config.settings.test`).
+
+So the key equality holds in fact, and the fix's subprocess proof now *demonstrates* it rather than assuming it. The search in `test_planner_task068.py` uses the pytest process's `live.SECRET_KEY`, and the control is made with the copy's key — if they differed, the search would find 0 and the test would fail. **Finding 3 is fixed.** ✓
+
+Now let me check the remaining items: Finding 7 (imports inside loop) and Finding 8 (unused `_free_port`), and then examine whether the fix loop introduced any new defect in the changed test files.
+
+**Finding 7:** The implementer says "left, the imports are inside K2 item 5's three added lines and moving them needs another line."
+
+Let me verify: K2 item 5 says "added lines only, at most three, directly after line 693". The current added lines are 3:
+1. `import hmac; from django.conf import settings as live  # noqa: E401, E702 - the key the copy runs with`
+2. `keyed = hmac.new(live.SECRET_KEY.encode(), address.encode(), hashlib.sha256).hexdigest()`
+3. `sought[f"address {number} keyed"], sought[f"address {number} keyed short"] = keyed, keyed[:32]`
+
+Moving the imports to the top of the module would require (a) 2 new lines at the top of the file and (b) deleting the import line from inside the loop — a deletion of an existing line. Both are outside K2 item 5's "added lines only, at most three, directly after line 693". So the implementer's answer is **correct**: it is genuinely outside K2, requiring K3. Leaving it is the right call within the K2 envelope. ✓ It's a `low` style finding; acceptable to leave and record.
+
+**Finding 8:** `_free_port` at task059 line 48 is now unused. Let me verify `_free_port` is still imported and now unused, and that `socket`/`random` are used.
+
+From the full patch: `import random` and `import socket` added to the stdlib group. `socket` is used in `_copy_port` (`socket.socket()`, `socket.SOL_SOCKET`, `socket.SO_REUSEADDR`). `random` is used in `_port_choices` (`random.sample`). ✓ Both used.
+
+`_free_port` — the import at line 48 is unchanged (outside K2 item 1, which allows only "tests/test_planner_task059.py line 79 only (self.port = _free_port())" plus "added lines in the two files serving only this fix"). Removing the import would change an existing line outside K2 → needs K3. Leaving it: an unused import. The implementer states it's left and recorded in the evidence. ✓ Correct within K2.
+
+**Is the unused `_free_port` import a real defect?** It's a `low`/style issue. But note: `_free_port` is imported from `tests.test_planner_concurrency` — and the task's constraints say `tests/test_planner_concurrency.py` is byte-identical (it is — not in the diff). The import itself doesn't break anything. CI doesn't lint (no flake8 in the diff-stat, and the evidence says the CI runs pytest). So leaving it is acceptable, but it should be recorded in the evidence — which it now is. ✓
+
+Now, the important question: **did the fix loop introduce any new defect?**
+
+Let me re-scan the fix-loop diff hunks carefully:
+
+### 1. `apps/planner/findings.py` — docstring only
+```python
+ def _loaded_versions():
+-    """The versions of every table file that can be read."""
++    """The versions of every table file that can be read: what the finding
++    form offers and a finding may name. No resume step reads this."""
+     return [(table.name, table.version, table.fingerprint) for _, table in readable_files()[0]]
+```
+Docstring only. ✓ No behaviour change. The claim "No resume step reads this" is now **verified true** by the base `resume.py` source (T-095 patch): resume.py calls `findings.named()`, `findings.finished()`, `findings.loaded_files()` — never `known_versions()`.
+
+### 2. `apps/planner/resume.py` — `_refuse()`
+Analyzed above. Let me check one more time for a subtle issue.
+
+```python
+unreadable = findings.readable_files()[1]
+if not unreadable:
+    try:
+        reasons = refusal()
+    except Exception:
+        unreadable = findings.readable_files()[1]
+        if not unreadable:
+            raise
+if unreadable:
+    reasons = [(UNREADABLE, name, version, None) for name, version in unreadable]
+if reasons:
+    raise Refused(reasons)
+```
+
+**Potential issue: the `except Exception` now also catches exceptions that `refusal()` raised for reasons unrelated to a broken file, and the re-read `readable_files()` could *mask* them.** Specifically: if `refusal()` raises a `DatabaseFailure` (DB down), the code re-reads `readable_files()`. If a file happens to be broken at that moment (very unlikely, and it was readable a moment ago), the DB error is masked by an UNREADABLE refusal. Extremely narrow, and the outcome (refusal, pause stays) is still fail-closed. Acceptable — not a defect.
+
+**Potential issue: `readable_files()` is now called twice in the failure path, i.e. the table files are parsed up to 4× per press.** Performance only, low.
+
+**Potential issue (REAL): `reasons` may be referenced before assignment if `unreadable` is truthy AND ... no.** Already checked. ✓
+
+**Potential issue (REAL, worth noting):** In the first branch, `unreadable` is truthy → `refusal()` is **not** called → `findings.named()` and `findings.finished()` are not read. But look at the pass-1 code: `reasons = [...] or refusal()` — same skip. So no change from pass 1 here. Not a fix-loop regression.
+
+Hmm, but wait. There IS a behavioural difference between pass-1 and fix-loop code that I should check: in pass 1, `reasons = [(UNREADABLE, ...)] or refusal()`. If `unreadable` was truthy, `reasons` = the UNREADABLE list. If falsy, `reasons = refusal()`. Same as fix-loop except the fix-loop adds the try/except around `refusal()` and the second read. ✓
+
+**One more: the fix-loop's `except Exception` catches `Refused`?** No.
+
+**Another: `except Exception` catches `SystemExit`?** No (BaseException).
+
+### 3. `docs/evidence/TASK-069-evidence.md`
+Now includes the port-clamp note, the residual-window note, the `_loaded_versions` reachability note, the K2-item-5 key note, the unused-import note, and the reconcile-helper note. Also updates the runs table: "328 passed, 0 failed, 0 skipped" for the touched files and clarifies the full-suite run was **before** the review fixes. ✓ Honest.
+
+**Evidence check for AC6:** "docs/evidence/TASK-069-evidence.md names each with its property, the test that now covers it and the receipt, records the task056 AC1 weakness with the answer to open question 1, and holds no address, host name, login, key, setting value, plan id, token or farmer text."
+
+The evidence holds:
+- Base commit SHA `ec2f71a34e60d6b53f329cad3441b1d515cdcd55` — a commit SHA, not a "plan id" or a "setting value". The task's own "Start rule" requires recording the base SHA. ✓
+- Run IDs `53206839494`, `164766398025` — CI run ids. Not secrets. ✓
+- `user-turn:2027-01-02/...` receipts — not secrets. ✓
+- No addresses, host names, logins, keys, tokens, farmer text. ✓
+- The test file names, line numbers, the file paths. ✓
+- "made-up" data descriptions. ✓
+- `DJANGO_SETTINGS_MODULE` is *not* printed; the evidence says "the secret key the copy runs with, read at run time" — no key value. ✓
+- `config.settings.test` / `tests.planner_closed_copy_settings` — module names, not setting values. ✓
+- Port numbers `32768`, `1024`, `10000`, `50` — these are *test constants*, not "setting values" in the sensitive sense (the constraint is about secrets/settings values like SECRET_KEY). Hmm — "setting value" could arguably cover `PLANNER_BUDGET_SECONDS = 0.3`. But the evidence doesn't state budget values... let me check. The evidence says "The short budget is kept for `silent` only; the other modes get a long one." — it doesn't state 0.3 or 30. ✓ Good.
+- Actually, the evidence does say "the choice is made below 32768" — a port threshold, not a secret. ✓
+
+### 4. `tests/test_planner_task059.py` — `_port_choices` clamp
+Analyzed. ✓ No new defect.
+
+**But wait — one new concern with the clamp.** The condition `if low < 1024 + 50: low = 32768`. This means on a system where the ephemeral range starts at, say, 1024 (hardened), the copy's port is chosen from [22768, 32768). But 32768 is itself the *usual* start of the ephemeral range. If the system's range is `1024 65535`, then ports in [22768, 32768) ARE in the ephemeral range → the outgoing-connection concern returns. That's a *design* choice under a hardened kernel; the original purpose of the change was "ports below the range the system gives to outgoing connections". On a hardened `1024 65535` system there is no such range below, so any choice is in-range. The fallback of 32768 is documented in the evidence ("Where that range leaves too few ports below it, or cannot be read, the choice is made below 32768"). Acceptable — documented.
+
+### 5. `tests/test_planner_task069.py` — new tests
+Let me check the imports change:
+```python
+-import hashlib
+-import hmac
+ import socket
++import subprocess
++import sys
+ import time
+...
+-import live_settings
+```
+`hashlib` and `hmac` are no longer used in the file? Let me check the full file for `hashlib`/`hmac` usage.
+
+From the full patch file content, the new test file's code:
+- `_keyed_by_the_copy` uses a **string** `code` containing "import hashlib, hmac, sys" — that's inside a string, not a real import. So `hashlib`/`hmac` are indeed no longer needed at module level in the test file. ✓ The removal is correct.
+- `live_settings` removed — was used for `live_settings.SECRET_KEY`; now the subprocess does it. ✓
+- `socket` still used in `test_ac1_an_interrupted_run_passes_when_the_first_port_choice_is_held`. ✓
+- `subprocess`, `sys` now used. ✓
+- `time` used in `test_ac2...` (`time.monotonic()`). ✓
+- `Decimal` used in `test_ac3_the_helper...`. ✓
+- `SimpleNamespace` used in `test_ac1_ports_are_chosen...`. ✓
+- `call_command` used in AC4 test. ✓
+- `ProgrammingError` used in `test_ac4_any_other_database_error...`. ✓
+- `Client` used. ✓
+- `clock`, `Alert`, models used. ✓
+
+**Now, a NEW concern with the new test `test_ac1_ports_are_chosen_whatever_the_system_range_says`:**
+```python
+monkeypatch.setattr(closed, "Path", lambda name: SimpleNamespace(read_text=read))
+```
+This patches `Path` in `test_planner_task059`. But `closed` is imported as `from tests import test_planner_task059 as closed`. Patching `closed.Path` affects the module globally for the test duration. `_port_choices()` uses `Path(...)` → the patched lambda. ✓
+
+But **the test also asserts `len(set(ports)) == 50`** — `random.sample` returns 50 distinct values. ✓
+
+And `all(1024 <= port < 32768)`. For the "too few below" case (`1060\t65535`), low=1060 → `1060 < 1074` → low=32768 → range(22768, 32768). ✓
+
+**Wait — there's a potential issue with the "starts at 1024" case.** `low = 1024` → `1024 < 1074` → low = 32768 → range(22768,32768). ✓
+
+**What about a case the test does NOT cover: `low` between 1074 and 11023?** e.g. `low = 1080` → `range(max(1024, 1080-10000), 1080)` = `range(1024, 1080)` = 56 ports → `sample(50 from 56)` works. ✓ No ValueError. Good — the clamp at 1074 is exactly the right boundary.
+
+**Now the crucial `test_ac3_the_address_search_finds_a_planted_keyed_form` with `tmp_path`:**
+
+```python
+def _keyed_by_the_copy(address, folder):
+    copy = slice_run.SliceCopy(folder)
+    ...
+    return subprocess.run([sys.executable, "-c", code, address], cwd=closed.ROOT, env=copy.env, ...)
+```
+
+`SliceCopy(folder)` where `folder = tmp_path`:
+- `Copy.__init__(folder)`: sets `self.control = folder / "control.json"`, `self.port = _copy_port()`, `self.env = {...}`, and possibly `folder.mkdir()`. Let me check `Copy.__init__` from T-098/T-089 to see if it creates the folder and whether `SliceCopy.__init__` does `self.tables_folder.mkdir()` — YES: `self.tables_folder = folder / "tables"; self.tables_folder.mkdir()`. So `folder` must exist. `tmp_path` exists. ✓
+- `self.tables = Tables(self.tables_folder)` — creates the made-up tables. This may create table files. Fine.
+- `self.env["DJANGO_SETTINGS_MODULE"] = "tests.planner_task068_settings"` ✓
+- `self.env[planner_task068_copy.TABLES] = str(self.tables_folder)` — the TABLES env var pointing at the copy's tables.
+
+**Concern: does the subprocess need the TABLES env var?** No — it only computes an HMAC from `settings.SECRET_KEY`. But `tests.planner_task068_settings` imports `tests.planner_closed_copy_settings` → `from config.settings.test import *` → and `config.settings.test` may import things that need the TABLES var... Let me think. `planner_task068_copy.Task068Copy` is added to `INSTALLED_APPS` — Django will import that app module at settings-access time? Actually `INSTALLED_APPS` is read when `django.setup()` runs, but `settings.SECRET_KEY` access only triggers `LazySettings._setup()`, which imports the settings module — not the apps. Importing `tests.planner_task068_settings` imports `tests.planner_closed_copy_settings` → `from config.settings.test import *` → `from apps.core import clock` etc. Does importing `config.settings.test` require the TABLES env var? Probably not (it just sets DATABASES etc.).
+
+Hmm, but `tests.planner_task068_settings` also does `INSTALLED_APPS = [*INSTALLED_APPS, "tests.planner_task068_copy.Task068Copy"]` — importing the settings module doesn't import the app class. ✓
+
+But there's a subtlety: `config.settings.test` may read `os.environ` for the database. The subprocess inherits `copy.env` = `{**os.environ, "DJANGO_SETTINGS_MODULE": ...}` — so DATABASE settings from env are inherited. ✓ Good — the subprocess doesn't connect to the DB anyway (only reads SECRET_KEY).
+
+**Concern: `closed.ROOT`** — is `ROOT` in `test_planner_task059`? T-081 added `ROOT = Path.cwd()` to `docs/evidence/TASK-052/run_common.py` (line 1398 is in that file), not to test_planner_task059. Let me verify that `ROOT` exists in `tests/test_planner_task059.py`. This is important — if `closed.ROOT` doesn't exist, the new test raises `AttributeError` and fails.
+
+Let me search the patches for `test_planner_task059.py` and `ROOT`.
+
+Also `cwd=closed.ROOT` — the subprocess needs to import `tests.planner_task068_settings`, so `cwd` must be the repo root (so `tests` is importable). `ROOT = Path.cwd()` would be the repo root when pytest runs from the repo root. Let me verify.
+
+Let me grep T-099's pass-1 patch for test_planner_task059's content, and search for `ROOT` in that file.T-098's `slice-tests-existing.patch` touches `tests/test_planner_task059.py` — let me look at it to see the file's content around the imports and whether `ROOT` exists.This doesn't show the imports region. Let me search for `ROOT` in `test_planner_task059` more specifically, and check the T-089 patch which created `test_planner_task059.py`.**Confirmed.** T-089's patch line 372: `from tests.test_planner_concurrency import ROOT, Holders, _compose_command, _free_port` — this is `tests/test_planner_task059.py`'s import line. So:
+
+- `ROOT` **is** imported into `test_planner_task059` from `tests.test_planner_concurrency`. ✓ So `closed.ROOT` exists.
+- `_free_port` **is** imported at that same line (line 48 in the current file) and is now unused. ✓ Finding 8 confirmed.
+
+And `ROOT` in `test_planner_concurrency.py` is `ROOT = Path(settings.BASE_DIR)` (T-077 line 1607) — the Django `BASE_DIR`, i.e. the repo root. ✓ So `cwd=closed.ROOT` makes `tests` importable in the subprocess. ✓
+
+Let me verify T-077's `ROOT = Path(settings.BASE_DIR)` is in `test_planner_concurrency.py`.This is `tests/test_planner_task048_gate.py`, not `test_planner_concurrency.py`. Let me find where `ROOT` is defined in `test_planner_concurrency.py`.`test_planner_concurrency.py` isn't in the patches (it predates). But the T-089 patch line 372 confirms `from tests.test_planner_concurrency import ROOT, Holders, _compose_command, _free_port` is in `test_planner_task059.py`. And T-086/T-087/T-091/T-092 import `ROOT` from the same module, so `ROOT` is definitely an exported name there.
+
+Let me confirm what `ROOT` is in `test_planner_concurrency.py` by checking how it's used in the patches.`ROOT` is used as `ROOT / "deploy" / ...` and `cwd=ROOT` for `subprocess.run([sys.executable, "manage.py", ...])` — the repo root. ✓ So `cwd=closed.ROOT` in the new test is the repo root, making `tests.planner_task068_settings` importable. ✓
+
+Also this confirms the pattern `subprocess.run([sys.executable, ...], cwd=ROOT, ...)` is already used in the project (T-077), so the new subprocess is idiomatic. ✓
+
+Now let me check one more potential issue with the new subprocess: **the `SECRET_KEY` could be printed to stdout in the subprocess.** The code prints the HMAC hexdigest — not the key. ✓ And `capture_output=True` so it isn't shown unless it fails. But `check=True` means a non-zero exit raises `CalledProcessError` whose `str` includes the command but not stdout. ✓ No key leak.
+
+But hold on: **`subprocess.run(..., capture_output=True, check=True)`** — if the subprocess fails (e.g. `ModuleNotFoundError`), `CalledProcessError` is raised and pytest shows `stderr`? `CalledProcessError.__str__` doesn't include stderr by default, but pytest's traceback for the exception shows `stderr` attribute? pytest's `CalledProcessError` repr includes `stderr` in the "longrepr"? Actually `CalledProcessError.__str__` = "Command '...' returned non-zero exit status N." — no stderr. But pytest may show the `stderr` attribute in the exception's `__dict__`... it doesn't by default. However, the traceback would show `e.stderr` only if accessed. Fine — and there's no key in stderr anyway.
+
+Now, **a more serious potential issue: does the subprocess have a working Django setup for `settings.SECRET_KEY`?** `from django.conf import settings` then `settings.SECRET_KEY` → `LazySettings._setup()` → reads `DJANGO_SETTINGS_MODULE` from env → imports `tests.planner_task068_settings`. That module does `from tests.planner_closed_copy_settings import *` → `from config.settings.test import *` → `from apps.core import clock` and `from config.settings.test import INSTALLED_APPS, MIDDLEWARE`.
+
+**Potential problem:** `config.settings.test` may reference `django.setup()`-dependent things, or it may define `DATABASES` requiring `psqcopg2`. Importing the settings module only requires the DB driver to be importable (not connecting). `django.db.backends.postgresql` is imported lazily by Django, not at settings import. ✓
+
+**Another potential problem:** `config.settings.test` might read `os.environ` for a required variable (e.g. `DATABASE_URL`) and raise if missing. The subprocess inherits `os.environ` via `copy.env`. ✓
+
+**Another:** `config.settings.test` might call `django.setup()` or access `settings.X` at import time (circular). Unlikely; the project already runs `manage.py` subprocesses in the same way (T-077). ✓
+
+I'm reasonably confident. Note this is a new test that the implementer reports passing (328 passed). The implementer's claim "checked: a different key there fails the test" indicates they validated it.
+
+Now let me do a final careful check on the **`_refuse()` `except Exception` interaction with `Refused` raised by `refusal()`**. `refusal()` returns a list; it doesn't raise `Refused`. ✓
+
+And one more: **could `readable_files()` itself raise `DatabaseFailure`?** No, it only touches files. ✓
+
+Let me now check the **remaining unclosed pass-1 findings: 4, 5, 6** (all info). Per my role contract, "Later passes close every previous finding by number". The implementer's fix-loop row answered R1, R2, R3, R7, R8 and the three bot findings — but did NOT mention findings 4, 5, 6 (info findings). Per the contract: "A finding neither mentioned nor closed is treated as withdrawn." But these were info findings routed to tester. Let me check their status:
+
+- Finding 4 (info): `rows_if_table` uses `ProgrammingError`, `transaction`, `_NO_TABLE` but the patch adds no import. **Now I can resolve this definitively!** From T-094's patch, `findings.py` already has `from django.db import Error as DatabaseFailure` and the base `named()` uses `transaction.atomic(using="default")` and `ProgrammingError` and `_NO_TABLE = "42P01"`. So all three names already exist in the module. ✓ **Finding 4 is resolved (no defect).** The patch adds only `import csv`.
+
+Let me verify the `findings.py` imports at base from T-094's patch.
+
+- Finding 5 (info): the hourly job's "resume is refused" warning is not asserted. Still unasserted (no `jobs.py` change, no test on the log). Route to tester. Still open but info.
+
+- Finding 6 (info): AC2's silent budget bound `< 10` is loose. Still open (the fix loop didn't change it). Info.
+
+Let me verify the findings.py imports to close finding 4.**Finding 4 is definitively resolved.** `apps/planner/findings.py` already imports `ProgrammingError, transaction` (T-094 patch line 818) and defines `_NO_TABLE = "42P01"` (line 827). The T-099 patch adds only `import csv`. So `rows_if_table` uses names that already exist — **no missing import, no defect**. ✓
+
+Now let me do a final scan of the fix loop for any new defect I may have missed, particularly around the `press()` path and `_refuse()` being called twice.
+
+Let me re-read the full `_refuse` in context and think about the `press()` double-call interaction with the fix.I now have a complete picture. Let me do a final targeted check: the **`refusal(files=None)` change interaction with the page**.
+
+`backoffice._resume_lines()`:
+```python
+files, unreadable = findings.readable_files()
+lines = [_refusal_text(resume.UNREADABLE, name, version, None) for name, version in unreadable]
+reasons = resume.refusal(files)
+```
+
+**Important:** the page passes the *readable* files to `refusal(files)`. So on the page, `refusal()` does NOT raise on an unreadable file — it judges only the readable ones. This is the intended design (the page shows the unreadable line AND the other refusal reasons). ✓
+
+But note: `refusal(files)` still calls `findings.named()` and `findings.finished()` — the DB reads. ✓ No DB error swallowed.
+
+Now, a question: **does the page's `refusal(files)` produce a `NOT_REPLACED`/`NOT_RECHECKED` reason for a version that is only in the unreadable file?** No — `loaded` only holds the readable files' tables. So a version from an unreadable file cannot be judged → no reason for it. The page shows the UNREADABLE line instead. ✓ And the constraint "Versions recorded on plans are still offered in the finding form as built" is about the finding form (`known_versions()` includes `plans.recorded_versions()`), preserved. ✓
+
+**One more thing to check:** `backoffice._record_finding(posted)` calls `findings.record(versions)` which validates against `known_versions()`. With `known_versions()` now from `readable_files()[0]` + `plans.recorded_versions()`, a version from an *unreadable* file that is also recorded on a plan can still be named. A version only in an unreadable file (not on a plan) cannot be named. The evidence says exactly this: "A version known only from an unreadable file cannot be named until the file is mended; the pause stays on meanwhile."
+
+**Is that acceptable under S21?** Let me reason carefully:
+
+S21 (per the task Constraints): "No harm-pause, finding or resume rule changes (ADR-012). If a guard needs one, stop." And: "Never skip an unreadable file in a way the resume can act on. The resume check and the resume steps load the same files as the page. At Base-sha an unreadable file makes the press fail and the pause stays on. It must still stay on: dropping the file from the loaded set could hide a found-wrong version and let the pause end."
+
+The key phrase: "could hide a found-wrong version and let the pause end". The concern is that a resume could end while a file that is **found wrong** is unreadable.
+
+Does the resume still fail closed? **Yes, verified from the base `resume.py` source:**
+- `refusal()` (called by `_refuse()` in `press()` and `finish()`) → `list(findings.loaded_files())` → **raises** on an unreadable file → the press fails, the pause stays.
+- `_admit()` → `_loaded()` → `findings.loaded_files()` → **raises** → caught by `_run()`'s `except Exception` → UNFINISHED, pause stays RESUMING.
+- `_end()` → `refusal()` and `_loaded()` → **raises** → caught → UNFINISHED.
+
+So a found-wrong version in an unreadable file **cannot** let the pause end. ✓ The resume does not use `_loaded_versions()`/`known_versions()` at all.
+
+**And the "a version known only from an unreadable file cannot be named in a finding until the file is mended"** — this is a *narrowing* of the finding form's options in the unreadable case, not a loosening of any resume or finding rule. The pause cannot end while the file is unreadable, so nothing is acted on. The AC5 requirement "lists the other versions in the finding form" is met (the *other* versions are listed). And "records a finding" — the test `test_ac5_a_finding_is_recorded_and_its_refusal_shown_as_built` records a finding (with `[]`/with `l1`) while a file is unreadable, and shows the refusal "as built". ✓
+
+**Is the narrowing a "finding rule change" under S21?** The base behaviour: `known_versions()` → `loaded_files()` → **raises** if any file is unreadable → so at Base-sha, the finding form would **crash** (500) with an unreadable file, and `findings.record()` would raise. The change makes the form *work* (listing the readable versions) instead of crashing. That's strictly a repair, not a rule change: no version is *wrongly* allowed, and no pause rule changed. The constraint text explicitly frames the guard's purpose as "Never skip an unreadable file in a way the resume can act on" — which is honoured. ✓
+
+So **Finding 1 is answerable and acceptable**: the claim is true from the patches (and now verified from the base `resume.py` source in T-095's patch), and the outcome is fail-closed on the resume.
+
+Now let me finish by checking the last remaining question — whether the fix loop's change to `_refuse()` introduces any issue with the **hourly job**. `jobs.sweep()` calls `resume.finish()`. `finish()` → `_refuse()` → if the file is unreadable at read 1 → `Refused` raised. The job catches `Refused` (per the base code, `jobs.sweep()` catches it — evidenced by the existing TASK-065 behaviour "the resume is refused" warning). ✓ If the file breaks between the two reads → `Refused` raised too (the fix) → the job logs the warning instead of a traceback. ✓ Consistent with the evidence.
+
+But — one edge: with the fix, if the file breaks between the reads, `finish()` raises `Refused` — the job catches it and logs "the resume is refused". At pass-1 state, the raw exception would escape `finish()` → the job's generic `except Exception` → traceback. So the fix improves the hourly-job log as the evidence claims. ✓
+
+I'm now confident. Let me also confirm there are no **new** dependencies/permissions: the diff adds `import csv` (stdlib), `import subprocess`, `import sys`, `import random`, `import socket` — all stdlib. No new pip dependency, no new permission, no migration. ✓
+
+Let me quickly double-check the `docs/evidence` diff-stat scope: 12 files, all within "Files in scope" (backoffice.py, findings.py, resume.py, evidence md, planner_closed_copy_settings.py, test_planner_client.py, test_planner_task056.py, test_planner_task059.py, test_planner_task061.py, test_planner_task067.py, test_planner_task068.py, test_planner_task069.py). ✓ No `config/`, `apps/core/`, `deploy/`, runbook, CI, or dependency file. ✓ No wording-list file. ✓
+
+Now let me write the final review. Let me note the AC verdicts and findings.
+
+One last check — AC1's "20 consecutive local runs" and AC2's "12 of 12" and the full suite: all implementer-reported, unverifiable from the diff → route to tester. The implementer's post-fix run: "task06* plus task056, 057, 059 and client tests 328 passed, 0 failed" — the **full suite was NOT re-run after the fixes** (the evidence says "Full suite on the first build, before the review fixes, once"). That's an honest disclosure. ✓ AC6 requires the full suite at the task head — that must be run by the tester (or the implementer) after the fix. This is a genuine open item for the tester, not a reviewer blocker per se, but AC6 is "partly met" — the CI/full-suite at the head is outstanding.
+
+Let me write the review now.
+
+Severity assignment for the remaining items:
+- Finding 7 (low, style): left as-is, needs a K3. Accepted (documented).
+- Finding 8 (low, style): unused `_free_port` import. Accepted (documented; outside K2; CI doesn't lint).
+- Finding 5 (info): hourly-job warning line not asserted → route to tester.
+- Finding 6 (info): AC2's silent budget bound loose → route to tester.
+
+New findings in the fix loop? Let me consider one candidate:
+
+**Candidate: `_refuse()`'s `except Exception` can mask a database error as an UNREADABLE refusal.** Narrow, fail-closed outcome. Not worth a finding — at most an info note.
+
+**Candidate: the page's `readable_files()` + `refusal(files)` means `refusal()`'s `loaded` set on the page differs from the resume's.** That's intended (the page lists the unreadable file separately). But there IS a subtle consequence worth an info note: **on the page, a version that is found wrong and lives in an unreadable file is not listed among the "Found wrong and still loaded" reasons** — it appears only as the UNREADABLE line. The page therefore shows the refusal but not the specific "found wrong" reason for that file. This is consistent with AC5 ("names that file as unreadable by table name and version only"). ✓ Not a defect.
+
+**Candidate: performance — `readable_files()` parses every table file on every press, and `press()` calls `_refuse()` twice → up to 4 full parses plus `refusal()`'s own parse.** Let me count precisely per press:
+- `_refuse()` #1: `readable_files()` (1 parse pass) + `refusal()` → `loaded_files()` (1 parse pass) = 2 passes.
+- `_refuse()` #2 (in transaction): same = 2 passes.
+- `_run()` → `_admit()` → `_loaded()` (1 pass) + `_end()` → `refusal()` (1 pass) + `_loaded()` (1 pass) = 3 passes.
+Total ≈ 7 full parses of the shipped table CSVs per press. At base it was ~3-4. The tables are small CSVs (a few KB each) and the press is rare (komy clicking Resume). This is a `low`/info performance note, not a defect. I'll note it as info.
+
+Actually, let me reconsider — is it worth a numbered finding? It's a genuine change in cost on the komy page path (the page also does 2 passes). The page is loaded on every komy visit. `_resume_lines()` is only called when a pause is in force (`if not harm.paused(): return []`), so the page cost only applies during a pause. Low. I'll record it as info.
+
+Let me also double check one thing in `_resume_lines()`: 
+```python
+files, unreadable = findings.readable_files()
+lines = [...]
+reasons = resume.refusal(files)
+```
+`refusal(files)` is called with the readable files. But `refusal()` also calls `findings.finished()` — the finding-step check. ✓ Fine.
+
+Hmm, but there's one thing: `backoffice._resume_lines()` previously called `resume.refusal()` with no args → `loaded_files()` → would **raise** on an unreadable file → the page would 500. Now it passes `files` → the page works. ✓ That's the AC5 requirement ("komy's page answers 200").
+
+OK. One more: the AC5 requirement "names that file as unreadable by table name and version only (the line of open question 2)". The line is `f"Table file that cannot be read: table {table}, version {version or 'not known'}."` where `table` = `path.stem`. ✓ And "only" — no path, no file content. ✓ Note `path.stem` is the file's name without extension, not the table's name (which is what the readable path uses: `table.name`). The approved wording says "The name is taken from the file's name and the version from its version line if readable." ✓
+
+Now writing the review.
+
+Let me get the exact line numbers for citations in the current tree.
+
+`apps/planner/resume.py`:
+- `UNREADABLE = "unreadable"` — new line ~40
+- `refusal(files=None)` ~78
+- `refusal` body: `files = list(findings.loaded_files()) if files is None else files` ~81
+- `_refuse()` ~117-130
+
+From the full patch hunks:
+- `@@ -37,6 +37,7 @@` → `UNREADABLE` added at new line 40.
+- `@@ -74,10 +75,11 @@ def _checked_on_plans():` → `refusal` def at new line ~78; `files = ...` at new line ~81. The evidence says "line 82 (`refusal()` with no files, called at lines 124 and 235)". So `refusal` def is ~78, and `files = list(...)` at 82.
+- `@@ -115,7 +117,17 @@ def press():` → `_refuse()` body lines 117-130. The evidence says "the press's unreadable check (`resume.py` lines 121 and 126)". So `unreadable = findings.readable_files()[1]` is at 121, and the second `unreadable = findings.readable_files()[1]` at 126.
+
+Let me verify: the hunk is `@@ -115,7 +117,17 @@`. New file starts at 117. Lines:
+117: (blank)
+118: (blank)
+119: `def _refuse():`
+120: `    # a file that cannot be read refuses a press: ...`
+121: `    unreadable = findings.readable_files()[1]`
+122: `    if not unreadable:`
+123: `        try:`
+124: `            reasons = refusal()`
+125: `        except Exception:`
+126: `            unreadable = findings.readable_files()[1]`
+127: `            if not unreadable:`
+128: `                raise`
+129: `    if unreadable:`
+130: `        reasons = [(UNREADABLE, ...)]`
+131: `    if reasons:`
+132: `        raise Refused(reasons)`
+
+✓ Matches the evidence's "lines 121 and 126" exactly. 
+
+`apps/planner/findings.py`:
+- `@@ -101,7 +101,8 @@ def readable_files():` → `_loaded_versions` def at 101... hmm, the hunk header names `readable_files()` as the enclosing function, so `_loaded_versions` is at ~103. The new docstring lines 104-105.
+- `@@ -111,10 +144,22 @@ def record(versions):` → `rows_if_table` at 144+.
+
+`apps/planner/backoffice.py`:
+- `_refusal_text` UNREADABLE branch ~208
+- `_resume_lines` ~220-229 (evidence says backoffice.py line 224 for `readable_files()`)
+- `_remake_lines` ~390
+
+`tests/test_planner_task059.py`:
+- `_port_choices` ~74-84 (new)
+- `_copy_port` ~87-97 (new)
+- line 79 → 103 (`self.port = _copy_port()`)
+
+`tests/test_planner_task069.py` (new file):
+- `test_ac1_ports_are_chosen_whatever_the_system_range_says` ~81-89
+- `_keyed_by_the_copy` ~137-146
+- `test_ac3_the_address_search_finds_a_planted_keyed_form` ~148-158
+- `test_ac5_a_file_that_breaks_between_the_two_reads_is_refused` ~274-296
+
+`tests/test_planner_task068.py` line 693-695 (the 3 added lines).
+
+OK, writing the review now.I have all the evidence I need. Let me verify the exact new-file line numbers for the citations.The new test file has 296 lines. Now I have everything needed. Let me write the final review.
+
+**Summary of my assessment:**
+
+**Pass 1 findings:**
+1. **Finding 1 (high)** — `_loaded_versions()` skipping unreadable files. **Now resolvable and acceptable**: verified from the base `resume.py` source (T-095 patch) that the resume never calls `known_versions()`/`_loaded_versions()`. The resume reads `findings.loaded_files()` via `refusal()`, `_loaded()` (used by `_admit()` and `_end()`), all of which raise → fail closed. The narrowing of the finding form is a repair (at Base the form would 500), not a rule change; the pause cannot end. The docstring now states the reachability. **Fixed (documentation + verified claim), acceptable under S21.**
+2. **Finding 2 (medium)** — port chooser `ValueError`. **Fixed** with the clamp + fallback, and 4 new test cases.
+3. **Finding 3 (medium)** — keyed control key. **Fixed** with the subprocess under the copy's settings/env.
+4. **Finding 4 (info)** — missing imports. **Not a defect** — verified `ProgrammingError`, `transaction`, `_NO_TABLE` already in `findings.py`.
+5. **Finding 5 (info)** — hourly warning not asserted. **Still open**, route to tester.
+6. **Finding 6 (info)** — AC2 silent budget bound loose. **Still open**, route to tester.
+7. **Finding 7 (low)** — imports inside loop. **Left**, genuinely outside K2 → K3.
+8. **Finding 8 (low)** — unused `_free_port`. **Left**, genuinely outside K2.
+
+**Bots:** (a) fixed with press+finish tests; (b) not a defect; (c) residual window stated.
+
+One thing I need to double check: the fix loop's `_refuse()` — is there a subtle issue where `refusal()` inside the try could raise for a reason OTHER than an unreadable file (e.g. a DB error), and then the re-read finds nothing unreadable, so `raise` re-raises — that's correct. But if `refusal()` raises a DB error AND a file happens to be unreadable at the re-read, the DB error is swallowed and replaced by the UNREADABLE refusal. That's a fail-closed direction (refusal instead of error), which is acceptable and arguably better than a 500. Worth an info note.
+
+Also: `except Exception` catches `Refused`? No — `refusal()` returns a list, doesn't raise `Refused`. And it doesn't catch `KeyboardInterrupt`/`SystemExit` (those are `BaseException`). Good.
+
+One more subtle point: in the new `_refuse()`, when `unreadable` is truthy on the FIRST read, `refusal()` is never called — so `findings.named()` (DB read) is skipped. That means the UNREADABLE-only reason set is used, discarding any other refusal reasons (e.g. STEP_NOT_FINISHED). But at Base, `refusal()` would have raised anyway. And the pass-1 code had the same `or refusal()` short-circuit. So this is pre-existing from pass 1, not new. Fine.
+
+Let me verify one more potential new defect: in the fix, when `unreadable` is empty and `refusal()` succeeds but returns reasons — `reasons` is set, `unreadable` is empty, so `if unreadable:` is skipped, and `if reasons: raise Refused(reasons)`. ✓ Correct.
+
+When `unreadable` is empty and `refusal()` returns empty list: `reasons = []`, `unreadable` empty → no raise. ✓ Correct.
+
+When the first read finds unreadable: `reasons` is NEVER assigned in the `if not unreadable:` branch (skipped), but then `if unreadable: reasons = [...]` assigns it. ✓ Bound.
+
+Now let me write the final review.
+
+Let me also double-check the evidence file for the "no address, host name, login, key, setting value, plan id, token or farmer text" requirement (AC6). The evidence contains: base commit SHA `ec2f71a34e60d6b53f329cad3441b1d515cdcd55` (a commit SHA, not a secret), run ids `53206839494`, `164766398025`, job ids, `user-turn:2027-01-02/...` receipts, file paths, line numbers, `DJANGO_SETTINGS_MODULE` values? Let me check — the evidence says "the test process's secret key, read at run time" — the key VALUE is not printed. It mentions `tests.planner_closed_copy_settings` and `tests/planner_task068_settings` — module names, not setting values. It mentions "the 32-character HMAC-SHA256" and "10000", "50", "32768", "1024" — numbers, not secrets. No addresses, host names, logins, keys, tokens, farmer text, plan ids. ✓
+
+Wait — is a base commit SHA a "setting value"? No. Is "the secret key the copy runs with" a setting value? The constraint says the evidence "holds no address, host name, login, key, setting value, plan id, token or farmer text". The evidence names the *module* whose key is used but not the key itself. The wording "under the test process's secret key, read at run time" names the concept, not the value. ✓ Acceptable.
+
+One more AC6 item: "`docs/evidence/TASK-069-evidence.md` names each with its property, the test that now covers it and the receipt". The table has columns: Line(s) at base | Change | Property kept | Covering test | Receipt. ✓
+
+And "records the task056 AC1 weakness with the answer to open question 1" — the evidence has "## Task056 AC1 weakness (open question 1)" section. ✓
+
+Now, about AC1's "in 20 consecutive local runs" and AC2's "12 of 12" — implementer-reported, unverifiable from the diff.
+
+And AC6's "the full suite passes (0 failed, 7 skipped in CI as main's run 53206839494)". The evidence now says the full suite was run **before** the review fixes (6990 passed, 6 skipped, 0 failed) and after the fixes only the touched files were run (328 passed). So **the full suite has NOT been run at the current head**. That's a real gap for AC6 — it must be run at the head. This is a tester step, but worth noting explicitly: the evidence honestly says so. The lead should ensure the full suite runs at the head before merge. Not a reviewer blocker (the implementer is not required to have run it at review time per my role, and AC6 names tester as the owner of the run), but I should note it.
+
+Let me write the final review now.
+
+Actually, let me reconsider whether the "full suite not re-run after the fixes" is a blocker for my verdict. AC6 says "At the task head the full suite passes". The tester owns that verification. The evidence is honest about the state. My role: "CI at the head is unverifiable from the diff — route to tester." Same for the full suite at the head. So it's an info finding routed to tester, not a CHANGES_REQUESTED blocker.
+
+Is there anything that *should* be CHANGES_REQUESTED? Let me weigh:
+
+- All high/medium pass-1 findings are addressed or accepted with reason.
+- The two `low` findings are left with a correct K2-envelope justification (both need K3 = a lead→komy question; the packet says "Any other existing test line that must change is K3: stop and ask the lead"). Leaving them is the correct behaviour within the current authority. Both are now recorded in the evidence.
+- No new defect introduced by the fix loop that I can find.
+- Bot (a) properly fixed with a test that fails without the fix.
+- Bot (c) residual window stated in the evidence — accepted (it pre-existed and closing it is outside K2).
+
+One thing I want to double-check for a possible new defect: the new test `test_ac1_ports_are_chosen_whatever_the_system_range_says` monkeypatches `closed.Path` with `lambda name: SimpleNamespace(read_text=read)`. `closed` is `test_planner_task059`. Patching `closed.Path` replaces the module-level `Path` name in task059 for the duration. But `test_planner_task059` uses `Path` elsewhere (e.g. `ROOT` is imported from test_planner_concurrency, but `Path` is used in `Copy.__init__` for `folder / "control.json"` — that's `folder` which is a Path already). Within `_port_choices` only `Path("/proc/...")` is used. But other code in task059 that calls `Path(...)` during the monkeypatched window would get the fake. The monkeypatch is scoped to the single test function, and `_port_choices()` is the only thing called. ✓
+
+But wait — the lambda takes `name` and ignores it, so `Path(anything)` returns the fake. If any teardown or fixture in task059 used `Path(...)`, it'd break. The test only calls `closed._port_choices()`. And `monkeypatch` undoes at teardown. ✓
+
+Another: the test asserts `all(1024 <= port < 32768 for port in ports)`. For the "starts at 1024" case: `low=1024` → `1024 < 1074` → `low = 32768` → `range(max(1024, 22768), 32768)` = range(22768, 32768) → 10000 elements, all in [22768, 32768) ⊂ [1024, 32768). ✓
+For "too few below" (`1060`): `1060 < 1074` → `low=32768` → same. ✓
+For "empty" (`""`): `.split()[0]` → IndexError → caught → low=32768. ✓
+For "unreadable": OSError → caught → low=32768. ✓
+`len(set(ports)) == 50` — `random.sample` returns 50 distinct. ✓
+
+Hmm — but one case is NOT covered: `low` between 1074 and 11024, e.g. `low = 1080`. Then `low >= 1074` → no clamp → `range(max(1024, 1080-10000), 1080)` = range(1024, 1080) = 56 elements → sample of 50 from 56 → works. ✓ Good, no ValueError. The clamp boundary `1024 + 50` is exactly right: the minimum population is `low - max(1024, low-10000)`; when `low < 11024`, population = `low - 1024`; requiring ≥ 50 gives `low ≥ 1074`. ✓ **Finding 2 correctly fixed.**
+
+Now, the "starts at 1024" case is the hardened-kernel case the finding named, and it's now handled by falling back to 32768. ✓
+
+One last thing: `_copy_port()` uses `socket.SO_REUSEADDR` on the probe. A probe with `SO_REUSEADDR` can bind a port that another socket is *listening* on? No — `SO_REUSEADDR` allows binding to a port in TIME_WAIT, but it does NOT allow binding to a port with an active listener (that needs `SO_REUSEPORT`). So `probe.bind(("0.0.0.0", port))` fails with EADDRINUSE if something is listening. ✓ That's what the held-port test asserts. ✓
+
+But careful: the probe binds `0.0.0.0` while the listener may bind a specific address (e.g. `127.0.0.1:port`). Binding `0.0.0.0:port` when `127.0.0.1:port` is listening → EADDRINUSE. ✓ (unless SO_REUSEADDR on both... the listener in the test doesn't set SO_REUSEADDR). ✓
+
+Alright. I'm confident. Let me write the review.
+
+One more consideration for the verdict: the task record's "Latest handoff" says the full suite was not re-run after the fixes. Per my role contract, AC6 evidence is partly tester-owned. I don't block on that.
+
+Let me now decide the final verdict. The fix loop:
+- closed finding 1 (verified, with the underlying reachability proven from base source)
+- fixed finding 2 (with 4 test cases)
+- fixed finding 3 (with a subprocess proof)
+- left 7 and 8 with a correct K2-envelope reason, now recorded in the evidence
+- info findings 5 and 6 remain, routed to tester
+- finding 4: not a defect (resolved)
+- bot (a) fixed with a test that fails without the fix
+- bot (b) not a defect
+- bot (c) residual window stated
+
+No new defect found. All ACs met from the diff except the parts that are tester-owned (the full suite at the head, CI at the head, the 20×/100-of-100 and 12-of-12 counts).
+
+Verdict: PASS.
+
+Let me write it out now. I need to be careful with the exact output format: start exactly `VERDICT: PASS` or `VERDICT: CHANGES_REQUESTED`, then per-AC evidence, numbered findings, previous-finding dispositions, findings for docs, and end with exactly one line `VERDICT: PASS`.
+
+Note the role contract says "Start exactly `VERDICT: PASS` or `VERDICT: CHANGES_REQUESTED`" AND "End with exactly one line: `VERDICT: PASS` or `VERDICT: CHANGES_REQUESTED`." The user also says "End with exactly one line". So I start with the verdict line and end with the verdict line. Let me do both (start and end), as the pass-1 record did (it had the verdict at the end). Actually pass 1's record ended with "VERDICT: CHANGES_REQUESTED" only at the end (the "Start exactly" is satisfied because the first line of the review body... hmm, in pass 1's persisted record the verdict line was at the end). To be safe I'll put the verdict line first and also at the end — the user explicitly says "End with exactly one line: VERDICT: PASS". And the contract says start with it. I'll do both.
+
+Hmm, "End with exactly one line" — if I have it at the start AND the end, the "exactly one line" refers to the ending. I'll include both to satisfy the contract's "Start exactly" and the user's "End with".
+
+Let me write it.I have all the evidence needed. Let me write the final review.
+
+---
+
+VERDICT: PASS
+
+# Reviewer pass 2 — T-099 (TASK-069, I-002 SLICE-015)
+
+**Patches reviewed:** `senior-dev-2.patch` (fix loop 1, against 8b61a77), `senior-dev-2-full.patch` (against ec2f71a), `existing-tests-2.patch`. Prior state: `senior-dev-1.patch` (pass 1). Base sources for the resume/findings modules were recovered from `.agent-pipeline/logs/T-094/senior-dev-1.patch` (findings.py at ba1735e) and `.agent-pipeline/logs/T-095/senior-dev-1.patch` + `senior-dev-2.patch` (resume.py at TASK-065) because `/home/user/kenya-poultry` is not readable to me. Bot findings from `graphify-review-1.md`.
+
+## Per-AC evidence
+
+**AC1: met** — `senior-dev-2-full.patch:320-375` (task059: `import random`, `import socket` added at :328/:331; `_port_choices()` at :339-348; `_copy_port()` at :351-361; `self.port = _copy_port()` at :372, replacing base line 79 — K2 item 1). `senior-dev-2.patch:113-124` adds the fix-loop clamp: `try/except (OSError, ValueError, IndexError) → low = 32768`, then `if low < 1024 + 50: low = 32768`. The population of `range(max(1024, low-10000), low)` is now always ≥ 50 (`low ≥ 1074` ⟹ `low-1024 ≥ 50`; for `low ≥ 11024` it is 10000), so `random.sample(..., 50)` cannot raise `ValueError`. Four new cases at `senior-dev-2-full.patch:524-534` (range starts at 1024 / too few below / empty / unreadable) assert 50 distinct ports in `[1024, 32768)`. The port check still fails while a listener holds the port: `port_is_free` binds `0.0.0.0` with `SO_REUSEADDR` (which does not defeat an active listener) at `:384-391`; the held-port test asserts `not interrupted_runs.port_is_free(held)` at `:520`. The "20 consecutive runs / 100 of 100" count is implementer-reported and unverifiable from the diff.
+
+**AC2: met** — `senior-dev-2-full.patch:298-303`: only base line 249 changes to `0.3 if mode == "silent" else 30`; `silent` keeps the short 0.3 s, lines 250-266 and `blocked_network == []` unchanged. New test `:539-548` slows the stand-in 1 s and asserts `blocked_network == []`. "12 of 12" is implementer-reported.
+
+**AC3: met** — the reconcile helper (`:409-423`) strips only the exact built over-limit line per pot and leaves the final `assert text == (...)` untouched, so any other text still fails; the over-limit case itself asserts the warning (`:556-572`, `assert OVER in text.lower()`) plus three made-up unexpected texts that must raise. The keyed-form control is now made by a process with the copy's own settings and environment (`:580-587`: `slice_run.SliceCopy(folder)`, `env=copy.env`, `cwd=closed.ROOT`, `DJANGO_SETTINGS_MODULE=tests.planner_task068_settings`). `tests/planner_task068_settings.py` does `from tests.planner_closed_copy_settings import *` → `from config.settings.test import *` (T-098 patch:331-337), and `tests/test_planner_task059.py` imports `ROOT` from `tests.test_planner_concurrency` (T-089 patch:372), so `closed.ROOT` is the repo root and the subprocess resolves `tests.*`. The search itself uses the pytest process's `live.SECRET_KEY` (`existing-tests-2.patch:155-157`, exactly the 3 lines K2 item 5 allows, directly after base line 693), so if the two keys differed the search would find 0 and the test at `:590-598` would fail — the equality is now demonstrated, not assumed. The docstring (`existing-tests-2.patch:5-13`) names task057, task059, task061, task069 and task068 (through `tests/planner_task068_settings.py`).
+
+**AC4: met** — `findings.rows_if_table` (`:116-125`) wraps the read in `transaction.atomic(using="default")` and re-raises anything but the missing-table sqlstate, so a failed read leaves the caller's transaction usable; `history()` (`:128-132`) and `backoffice._remake_lines` (`:36-44`) both use it. Test `:606-628`: 200 at `0023_result_mark`, no findings and no remake counts, the harm report recorded and the pause `OPEN`, then the head shows both again; `:631-634` proves any other database error is raised and the transaction stays usable. `ProgrammingError`, `transaction` and `_NO_TABLE` already exist in `findings.py` (T-094 patch:818, :827) — the patch adds only `import csv` (`:53`). Finding 4 from pass 1 is **not a defect**.
+
+**AC5: met** — the two approved lines are produced verbatim (`senior-dev-2-full.patch:9-13` → "Table file that cannot be read: table NAME, version VERSION." / "not known"; the press handler's pre-existing "Resume refused. " and "Nothing is changed." wrappers compose to the approved second line at `:28-31`); only name and version appear, no path or file content. `backoffice._resume_lines` (`:17-32`) passes the readable files to `resume.refusal(files)` so the page answers 200 while a file is unreadable and lists the other versions in the finding form. The resume still fails closed: `refusal()` with no files calls `list(findings.loaded_files())` (`:157-159`), and `_loaded()` → `findings.loaded_files()` is the resume's step-1/step-3 version source (T-095 patch:876-885, :930-947) — both raise on an unreadable file, so `finish()`'s `_run()` catches it and returns `UNFINISHED` with the pause RESUMING (T-095 patch:931-940). A press or a "Finish resume" while a file is unreadable raises `Refused` and never ends the pause (`:659-685`, and the new `:719-739`).
+
+**AC6: partly met (the rest is tester-owned)** — `git diff ec2f71a` touches exactly the 12 files under "Files in scope" (`diff-stat.txt:1-13`); no `config/`, `apps/core/`, deploy, runbook, CI, dependency or wording-list file. The allowed-line rule holds: the only changed existing lines are task059:79 (K2 item 1), task061:208-210 → the wait (K2 item 1), client:249 (K2 item 2), task067's four added lines inside `reconciled` (K2 item 3), the settings docstring (K2 item 4), task068's three added lines after 693 (K2 item 5) and task056:140 (K3, lead receipt in the Decisions log) — `existing-tests-2.patch:1-160`. The evidence names each changed line with property, covering test and receipt (`senior-dev-2-full.patch:204-212`), records the task056 AC1 weakness with the answer to open question 1 (`:225-230`), and holds no address, host name, login, key value, setting value, plan id, token or farmer text (only the base SHA, run/job ids, module names and receipts). The full suite at the head and CI at the head are **not** run yet — the evidence says so plainly (`senior-dev-2-full.patch:273`, "Full suite on the first build, before the review fixes, once"; `:272` gives the post-fix touched-file run of 328 passed). Route to tester.
+
+## Previous-finding dispositions
+
+1. **Finding 1 (high) — `_loaded_versions()` skipping an unreadable file: fixed and acceptable under S21.** The fix loop changed only the docstring (`senior-dev-2.patch:8-12`), and the implementer's reachability claim is now **verified against the base source**, not merely asserted: `_loaded_versions()`'s only caller is `known_versions()` (T-094 patch:875), whose only callers are `backoffice`'s finding form and `findings.record()`'s validation `set(versions) - set(known_versions())` (T-094 patch:891). The base `resume.py` calls only `findings.named()`, `findings.finished()` and `findings.loaded_files()` — never `known_versions()` and never `findings.record()` (T-095 patch:812-954); the resume's version source is `_loaded()` → `loaded_files()` (T-095 patch:876-877), which raises. The resume therefore still fails closed on an unreadable file, exactly as S21 requires, and `_end()`'s "nothing changed" check compares two `loaded_files()` reads (T-095 patch:946). "A version known only from an unreadable file cannot be named in a finding until the file is mended, with the pause on" is acceptable under S21: at Base-sha the finding form would have raised (a 500) on an unreadable file, so the change is a repair that narrows the form to the readable versions plus the recorded-on-plans versions ("Versions recorded on plans are still offered in the finding form as built" — `known_versions()` still unions `plans.recorded_versions()`), while no harm-pause, finding or resume rule changes and no pause can end. The evidence now states the reachability with call sites (`senior-dev-2-full.patch:252-260`).
+2. **Finding 2 (medium) — port chooser `ValueError`: fixed.** `senior-dev-2.patch:113-124`; four new cases at `senior-dev-2-full.patch:524-534`; the clamp boundary `1024 + 50` is exactly the smallest safe population (see AC1).
+3. **Finding 3 (medium) — keyed control used the wrong key: fixed.** `senior-dev-2-full.patch:580-587` and the reworked test `:590-598`; the control is made by a subprocess under `copy.env` and `cwd=closed.ROOT`, so the test fails if the two keys differ. The evidence row was corrected to state the mechanism (`senior-dev-2.patch:45-46`).
+4. **Finding 4 (info) — missing imports in `findings.py`: not a defect.** `ProgrammingError`, `transaction` and `_NO_TABLE` are already in the module (T-094 patch:818, :827); the patch adds only `import csv` (`:53`). No action needed.
+5. **Finding 5 (info) — the hourly job's "resume is refused" warning is not asserted: still open, routed to tester.** `apps/planner/jobs.py` is unchanged and no test asserts the log line; only the pause state is asserted (`senior-dev-2-full.patch:678-681`). The fix loop makes the claim *more* likely (a file breaking between the two reads now yields `Refused`, which the job logs as its usual warning, instead of a traceback), but the log text remains implementer-reported. Tester to confirm.
+6. **Finding 6 (info) — AC2's silent-budget bound is loose: still open, routed to tester.** The assertion is still `time.monotonic() - began < 10` against a 0.3 s budget (`senior-dev-2-full.patch:548`), and `standin.slow(1)` delays every mode, not only the "error and refuse" paths AC2 names. Unchanged by the fix loop; tester to tighten or record.
+7. **Finding 7 (low) — imports inside the per-address loop in `tests/test_planner_task068.py`: accepted, left.** The implementer's reason is correct against the packet: K2 item 5 allows "added lines only, at most three, directly after line 693", so moving `import hmac` / `from django.conf import settings as live` to the top of the module would need a line outside the allowed envelope (K3, i.e. a lead→komy question) and a deletion of an existing line. The style wart is now recorded in the evidence (`senior-dev-2.patch:52-54`). Acceptable as left.
+8. **Finding 8 (low) — `_free_port` import at `tests/test_planner_task059.py` line 48 now unused: accepted, left.** Confirmed unused: the only call site was `self.port = _free_port()` (base line 79, K2 item 1), replaced by `_copy_port()` (`senior-dev-2-full.patch:372`). The import line is outside K2 item 1's "line 79 only", so removing it is K3. `socket` and `random` are both used (`_copy_port`, `_port_choices`). The evidence records it (`senior-dev-2.patch:52-54`). Acceptable as left.
+
+**Graphify bot findings, judged against the fix:**
+- **(a) second read in `resume._refuse` — fixed.** `senior-dev-2.patch:19-35`: `_refuse()` now reads `readable_files()` first, calls `refusal()` inside a `try`, and on any exception re-reads `readable_files()`; if a file is now unreadable the press becomes the `UNREADABLE` refusal, and if nothing is unreadable the original exception is re-raised (so a database error is not swallowed). `reasons` is bound on every path that reaches `if reasons:`. New test `senior-dev-2-full.patch:719-739` covers **press and finish** and fails without the fix (at the pass-1 state the raw parse error escapes `_refuse()` instead of `Refused`). No pause rule changed: the `Refused` leaves the pause state exactly as it was (`:219` asserts the state is unchanged and no `ResumeRun` was created).
+- **(b) the reconcile helper does not assert the warning — not a defect, accepted.** The helper also serves cases that must print no warning, and the warning itself is asserted in the over-limit case (`senior-dev-2-full.patch:556-572`); the bot's own evidence concedes the changed-wording case already failed. Recorded in the evidence (`senior-dev-2.patch:56-58`).
+- **(c) probe-then-bind port window — not changed; residual window stated.** Closing it would need the copy's start command (outside K2); the window is pre-existing and is now stated plainly in the evidence (`senior-dev-2-full.patch:240-242`). Accepted as a named limit.
+
+## Findings
+
+1. [info] `docs/evidence/TASK-069-evidence.md` — the full suite at the task head and CI at the head have not been run after the fix loop (the evidence's full-suite line is explicitly "before the review fixes"). AC6's run evidence and the "20 consecutive local runs / 100 of 100 case runs" and "12 of 12" counts are implementer-reported only. Route to tester.
+2. [info] `apps/planner/jobs.py` — the hourly job's "the resume is refused" warning for a resuming pause with an unreadable file is still not asserted by any test; only the pause state is. Route to tester.
+3. [info] `tests/test_planner_task069.py:541-548` — AC2's silent-budget bound is `time.monotonic() - began < 10` against a 0.3 s budget, and `standin.slow(1)` delays every mode rather than only the "error and refuse" paths AC2 names. Route to tester.
+4. [low] `apps/planner/resume.py:117-132` — `_refuse()` now parses every shipped table CSV up to twice per call, and `press()` calls `_refuse()` twice, so a press parses the table set roughly seven times (base: about three). The tables are small CSVs and the path is komy's rare action, so this is a cost note, not a defect; a later slice could pass the already-parsed files down.
+
+## Findings for docs
+
+- [docs/evidence/TASK-069-evidence.md] The "komy's page" section now names the resume's `loaded_files()` call sites and the `known_versions()` reachability; keep it in step with any later change to `_loaded_versions()` or `refusal()`.
+- [docs/evidence/TASK-069-evidence.md] The residual probe-then-bind port window and the two K2-exhausted style leftovers (the in-loop imports and the unused `_free_port` import) are recorded; a future task should carry them as K3 items rather than leave them implicit.
+
+## Files in scope / permissions
+
+No new dependency, permission, migration or capability: the only added imports are `csv` (findings.py), `random` and `socket` (task059) and `subprocess` and `sys` (the new test file) — all standard library. `apps/core/`, `config/`, `deploy/`, runbooks, CI, dependency files and every wording-list file are untouched; `tests/test_planner_concurrency.py`, `tests/test_planner_task058.py` and every `made_up_*` table directory are unchanged. No network and no AI key in the new tests; the subprocess runs locally with the copy's made-up environment; all data is made up (documentation-range addresses only). The only existing test line changed outside K2 is `tests/test_planner_task056.py:140`, covered by the lead's K3 receipt in the Decisions log.
+
+VERDICT: PASS

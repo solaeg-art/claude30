@@ -1,0 +1,1237 @@
+diff --git a/apps/planner/address_limit.py b/apps/planner/address_limit.py
+index 6bf9a64..617e08c 100644
+--- a/apps/planner/address_limit.py
++++ b/apps/planner/address_limit.py
+@@ -30,6 +30,7 @@ from django.conf import settings
+ from django.db.models import F
+ 
+ from apps.core import alerts, clock
++from apps.planner import alert_hold
+ from apps.planner.models import AddressTurnAwayCount
+ 
+ log = logging.getLogger(__name__)
+@@ -68,9 +69,9 @@ def _report(line, kind, text):
+     """One fixed log line and one alert a day, neither holding any address."""
+     log.warning(line)
+     try:
+-        alerts.send(kind, text, dedupe_key="planner", dedupe_hours=ALERT_HOURS)
++        alert_hold.send(kind, lambda: alerts.send(kind, text, dedupe_key="planner", dedupe_hours=ALERT_HOURS))
+     except Exception:  # noqa: BLE001 - an alert that cannot be sent never stops a farmer's plan
+-        log.error("planner: the front-door alert could not be sent")
++        log.error("planner: the %s alert could not be sent", kind)
+ 
+ 
+ def _look_up(name):
+@@ -139,9 +140,11 @@ def _today():
+ 
+ 
+ def reset():
+-    """Empty the counts and forget the last lookup (the tests)."""
++    """Empty the counts and the alert holds, and forget the last lookup (the
++    tests)."""
+     global _found
+     _found = None
++    alert_hold.reset()
+     with _lock:
+         _starts.clear()
+ 
+diff --git a/apps/planner/alert_hold.py b/apps/planner/alert_hold.py
+new file mode 100644
+index 0000000..24141ba
+--- /dev/null
++++ b/apps/planner/alert_hold.py
+@@ -0,0 +1,60 @@
++"""The planner's alerts sent inside a farmer's request (ADR-025, TASK-071).
++
++Each one is sent whole or not at all: a send that fails or is cut off leaves
++no alert record to hold back the next try. In each web process only one
++alert of a kind is sent at a time, and a kind whose send failed is held back
++for 15 minutes; meanwhile the other requests skip it at once, so a mail
++server that has stopped answering does not make every farmer wait.
++
++The hold lives in this process's memory only, as a kind and a time: a new
++process starts with none. Alerts sent by jobs do not come through here.
++"""
++import datetime as dt
++import logging
++import threading
++
++from django.db import transaction
++
++from apps.core import clock
++
++log = logging.getLogger(__name__)
++
++HOLD = dt.timedelta(minutes=15)
++
++_lock = threading.Lock()
++_running = set()    # kinds being sent now
++_held = {}          # kind: the time its send failed
++
++
++def send(kind, call):
++    """Run `call`, which sends one alert of this kind, unless one is being
++    sent or the kind is held. What `call` raises is raised here, after its
++    writes are undone and the hold has started."""
++    with _lock:
++        since = _held.get(kind)
++        # a held time later than now (the clock stepped back) holds nothing
++        running = kind in _running
++        skip = running or (since is not None and dt.timedelta(0) <= clock.now() - since < HOLD)
++        if not skip:
++            _running.add(kind)
++            _held.pop(kind, None)
++    if skip:
++        log.warning("planner: the %s alert is %s", kind, "already being sent" if running else "held")
++        return
++    sent = False
++    try:
++        with transaction.atomic():
++            call()
++        sent = True
++    finally:
++        with _lock:
++            _running.discard(kind)
++            if not sent:
++                _held[kind] = clock.now()
++
++
++def reset():
++    """Forget every hold (the tests). A send that is running stays marked; it
++    unmarks itself when it ends."""
++    with _lock:
++        _held.clear()
+diff --git a/apps/planner/claude_alerts.py b/apps/planner/claude_alerts.py
+index 7a211d8..e11305a 100644
+--- a/apps/planner/claude_alerts.py
++++ b/apps/planner/claude_alerts.py
+@@ -13,7 +13,7 @@ import logging
+ from django.db import connection, transaction
+ 
+ from apps.core import alerts, clock
+-from apps.planner import client
++from apps.planner import alert_hold, client
+ from apps.planner.models import OutcomeCount
+ 
+ log = logging.getLogger(__name__)
+@@ -42,11 +42,12 @@ def is_short(form):
+     return (form.status, form.type) in SHORT_FORMS
+ 
+ 
+-def _send(kind, message, key, hours):
++def _send(kind, message, key, hours, *, in_request=False):
+     """alerts.send, whole or not at all: if the email or SMS cannot be
+     queued, no alert record is left to hold back the next try. Of two calls
+-    for the same alert at once, one sends and the other does nothing."""
+-    try:
++    for the same alert at once, one sends and the other does nothing. Inside
++    a farmer's request it also goes through the process's hold."""
++    def attempt():
+         with transaction.atomic():
+             with connection.cursor() as cursor:
+                 cursor.execute("SELECT pg_try_advisory_xact_lock(hashtextextended(%s, 0))",
+@@ -54,6 +55,12 @@ def _send(kind, message, key, hours):
+                 if not cursor.fetchone()[0]:
+                     return
+             alerts.send(kind, message, dedupe_key=key, dedupe_hours=hours)
++
++    try:
++        if in_request:
++            alert_hold.send(kind, attempt)
++        else:
++            attempt()
+     except Exception as error:  # noqa: BLE001 - an alert never breaks a page or the job
+         # the class only: an exception's own text could hold anything
+         log.error("the %s alert could not be raised: %s", kind, type(error).__name__)
+@@ -70,7 +77,7 @@ def refusal(form):
+     _send(KIND_REFUSAL,
+           f"Claude gave a lasting refusal: HTTP {form.status}, type {form.type or 'none'}, "
+           f"code {form.code or 'none'}, retry-after {retry_after}.",
+-          f"{form.status} {digest} {retry_after}", REFUSAL_WINDOW_HOURS)
++          f"{form.status} {digest} {retry_after}", REFUSAL_WINDOW_HOURS, in_request=True)
+ 
+ 
+ def judge_ended_day():
+diff --git a/apps/planner/claude_money.py b/apps/planner/claude_money.py
+index 60d72ff..9416e46 100644
+--- a/apps/planner/claude_money.py
++++ b/apps/planner/claude_money.py
+@@ -84,7 +84,7 @@ from django.db import ProgrammingError, transaction
+ from django.db.models import F, Q, Sum
+ 
+ from apps.core import alerts, audit, clock
+-from apps.planner import client, findings, harm, limits, picture_money, picture_status
++from apps.planner import alert_hold, client, findings, harm, limits, picture_money, picture_status
+ from apps.planner.models import (
+     ClaudeCost, ClaudeDay, ClaudeDrawLink, ClaudeEntry, ClaudeEvent, ClaudeMonth, ClaudeRate,
+     ClaudeSettings, ResultMark,
+@@ -203,7 +203,7 @@ def fast_verdict():
+     settings_ok = settings_ok and picture_money.settings_match()
+     verdict = _decide(recorded, _open_usd(now), rate, settings_ok)
+     if verdict == SETTINGS_CHANGED:
+-        settings_alert()
++        settings_alert(in_request=True)
+     elif verdict == PAUSED:
+         note_pause(recorded, rate, now)
+     elif (verdict == OK and not picture_money.has_room(now)
+@@ -332,11 +332,13 @@ def release_due():
+         return _release_due(now, ClaudeEvent.BY_JOB)
+ 
+ 
+-def settings_alert():
++def settings_alert(*, in_request=False):
+     """The running copy's money settings differ from the recorded ones: komy
+     gets one alert a day for each pot that differs. The text holds no count
+     and no plan data, and a failure to send never changes the farmer's answer
+-    (the busy message)."""
++    (the busy message). Inside a farmer's request (`in_request`) each alert is
++    sent whole or not at all, through the process's hold; the picture job
++    calls it without."""
+     try:
+         recorded = ClaudeSettings.objects.filter(id=1).first()
+         differing = []
+@@ -345,14 +347,24 @@ def settings_alert():
+         if not picture_money.settings_match():
+             differing.append(("picture", "planner-picture-settings-changed"))
+         for pot, key in differing:
+-            alerts.send(
+-                "planner_settings_changed",
+-                f"A running copy of the planner has {pot} money settings that differ from the "
+-                "recorded ones, so it starts nothing new. Run the re-sizing step, or restart "
+-                "that copy with the recorded settings.",
+-                dedupe_key=key, dedupe_hours=24)
+-    except Exception:  # noqa: BLE001 - the busy message stands whatever the alert does
+-        log.exception("the settings alert could not be sent")
++            def send():
++                alerts.send(
++                    "planner_settings_changed",
++                    f"A running copy of the planner has {pot} money settings that differ from the "
++                    "recorded ones, so it starts nothing new. Run the re-sizing step, or restart "
++                    "that copy with the recorded settings.",
++                    dedupe_key=key, dedupe_hours=24)
++
++            if in_request:
++                alert_hold.send("planner_settings_changed", send)
++            else:
++                send()
++    except Exception as error:  # noqa: BLE001 - the busy message stands whatever the alert does
++        if in_request:  # the class only: an error's own text could name the mail server
++            log.error("planner: the planner_settings_changed alert could not be sent: %s",
++                      type(error).__name__)
++        else:
++            log.exception("the settings alert could not be sent")
+ 
+ 
+ def admit():
+@@ -361,7 +373,7 @@ def admit():
+     gate = picture_status.gate()
+     verdict, admission = _admit(gate)
+     if verdict == SETTINGS_CHANGED:
+-        settings_alert()
++        settings_alert(in_request=True)
+     elif verdict == PAUSED:
+         note_pause(_month_recorded(), current_rate(), clock.now())
+     elif verdict == PICTURES_FULL:
+@@ -695,7 +707,7 @@ def admit_remake(set_aside_ref, step):
+     attempt is settled by `settle_step2`. Returns (verdict, Admission or None)."""
+     verdict, admission = _admit_remake(set_aside_ref, step)
+     if verdict == SETTINGS_CHANGED:
+-        settings_alert()
++        settings_alert(in_request=True)
+     return verdict, admission
+ 
+ 
+@@ -755,7 +767,7 @@ def confirm_admit(set_aside_ref, no_pictures=False, tables_used=(), remade=False
+     if verdict == OK:
+         picture_money.note_late(admission.late_pictures)
+     if verdict == SETTINGS_CHANGED:
+-        settings_alert()
++        settings_alert(in_request=True)
+     elif verdict == LATE:
+         note_late(passed=False)
+     elif verdict == OK and admission.created:
+@@ -865,7 +877,7 @@ def confirm_in_pause(set_aside_ref, no_pictures=False, tables_used=(), remade=Fa
+     elif verdict == LATE:
+         note_late(passed=False)
+     elif verdict == SETTINGS_CHANGED:
+-        settings_alert()
++        settings_alert(in_request=True)
+     return verdict, admission
+ 
+ 
+diff --git a/apps/planner/tableerror.py b/apps/planner/tableerror.py
+index d68492f..d3056b3 100644
+--- a/apps/planner/tableerror.py
++++ b/apps/planner/tableerror.py
+@@ -17,6 +17,7 @@ import logging
+ from django.db.models import F
+ 
+ from apps.core import alerts, clock
++from apps.planner import alert_hold
+ from apps.planner.models import TableErrorCount
+ 
+ GAP = "gap"
+@@ -50,6 +51,7 @@ def record(kind):
+         log.error("planner table error count could not be written")
+         today = "unknown"
+     try:
+-        alerts.send("planner_table_error", _MESSAGE[kind].format(today=today))
++        message = _MESSAGE[kind].format(today=today)
++        alert_hold.send("planner_table_error", lambda: alerts.send("planner_table_error", message))
+     except Exception:  # noqa: BLE001 - the answer to the farmer does not depend on the alert
+         log.error("planner table error alert could not be sent")
+diff --git a/config/settings/base.py b/config/settings/base.py
+index e8334d0..a74681c 100644
+--- a/config/settings/base.py
++++ b/config/settings/base.py
+@@ -207,3 +207,5 @@ ALLOWED_HOSTS = []
+ # production startup refuses it set on.
+ PLANNER_PICTURE_CREDENTIAL = env("NAKURU_PLANNER_PICTURE_CREDENTIAL", "")
+ PLANNER_PICTURE_STANDIN = env("NAKURU_PLANNER_PICTURE_STANDIN")
++# Every SMTP send gives up after 10 silent seconds (ADR-025, TASK-071).
++EMAIL_TIMEOUT = 10
+diff --git a/docs/evidence/TASK-071-evidence.md b/docs/evidence/TASK-071-evidence.md
+new file mode 100644
+index 0000000..2808a75
+--- /dev/null
++++ b/docs/evidence/TASK-071-evidence.md
+@@ -0,0 +1,126 @@
++# TASK-071 evidence: mail gives up after 10 silent seconds (ADR-025)
++
++Base `0f63a72`. Made-up data only; made-up mail servers on loopback; both AI
++stand-ins; no key and no outbound connection. The figures below are the
++builder's own runs, not independent test evidence.
++
++## Sponsor receipts
++
++- K4, the one added settings line: komy allowed it, told that I-001's own
++  mails also give up after 10 silent seconds. Receipt
++  user-turn:2027-01-02/Allow it (Recommended).
++- K3, one added line in each of two kept tests (3 cases), moving the made-up
++  clock 16 minutes on before the retry: komy allowed it. Receipt
++  user-turn:2027-01-02/Allow it (Recommended).
++
++## Settings diff (`git diff 0f63a72 -- config/settings/base.py`)
++
++```
+++# Every SMTP send gives up after 10 silent seconds (ADR-025, TASK-071).
+++EMAIL_TIMEOUT = 10
++```
++
++Both lines are at the file's end.
++
++## Silent server and job (AC2)
++
++| Run | Ended after | Result |
++| --- | --- | --- |
++| a direct alert send | 10.0 s | raised; no text message queued |
++| a job whose alert error is not caught | 10.0 s | recorded as a failed job |
++| a job whose alert error is caught | 10.1 s | completed |
++| the next job | 0.0 s | ran at its slot |
++
++## Each request-path alert against the silent server (AC3)
++
++The farmer's page came after 10.0 to 10.2 s for each of the five kinds (the
++Claude refusal, front-door address missing, front-door not found, table
++error, money settings changed). No alert record or text message was left.
++After the clock moved 16 minutes on, with an answering server, the same page
++came and the alert went once.
++
++## Repeated fault on the server (AC5)
++
++Command for AC5 and AC6 (opt-in variable `NAKURU_PLANNER_ALERT_RUNS`), with
++PostgreSQL running. The test settings (the `NAKURU_DB_*`, `NAKURU_LEDGER_*`
++and key variables) were exported into the shell from a local settings file
++first; the server processes inherit them. Giving the same file as
++`NAKURU_ENV_FILE=<settings file>` is the other way the test file shows.
++
++```
++set -a; . <settings file>; set +a
++NAKURU_PLANNER_ALERT_RUNS=1 python -m pytest tests/test_planner_task071.py -k server_run -s -rs --create-db -p no:cacheprovider
++```
++
++Read back from each running server: 2 workers, worker type gthread,
++`--threads 8 --timeout 120`. 20 submits over 118 s, 8 of them at once,
++served by both workers.
++
++| Trigger | Connections (most open at once) | Submits that waited on mail | Slowest other submit | Sign-in and group-buying requests, slowest |
++| --- | --- | --- | --- | --- |
++| front-door address missing | 2 (2) | 2, 10.2 s | 0.34 s | 678, 0.09 s |
++| front-door not found | 2 (2) | 2, 10.2 s | 0.55 s | 669, 0.13 s |
++| lasting Claude refusal | 2 (1) | 2, 10.1 and 10.3 s | 0.44 s | 675, 0.13 s |
++
++No alert record, address or farmer text was left.
++
++## With 4 requests held (AC6)
++
++Same server setup and read-back; the AI stand-in delayed 60 s. The 20 further
++submits were all sent while the 4 were still held: 8 at once, then 12 spread
++over 24 s (not over 2 minutes, which is longer than the hold of the 4). Every
++further submit got the busy message.
++
++| Trigger | 4 held requests ended after | Connections (most open at once) | Further submits that waited on mail | Slowest other | Sign-in and group-buying requests, slowest |
++| --- | --- | --- | --- | --- | --- |
++| front-door address missing | 60.3 to 60.5 s | 2 (2) | 2 | 0.23 s | 354, 0.17 s |
++| front-door not found | 60.2, 60.2, 70.2, 70.4 s | 2 (2) | 0 | 0.30 s | 409, 0.12 s |
++| lasting Claude refusal | 60.2, 60.3, 60.3, 70.2 s | 1 (1) | none sent | none sent | 403, 0.15 s |
++
++For "address missing" the 4 held requests carried a forwarded address, so
++that the further submits were the ones to meet the alert. For "not found"
++the held requests met it first.
++
++## Full suite at the task tree (AC7)
++
++Local run (pass 1): 7043 passed, 12 skipped, 0 failed, 1 warning (51 min 37 s).
++Six of the skips are the new opt-in server cases (three AC5, three AC6). The
++other six are five of the suite's own opt-in runs (two in
++`test_planner_concurrency.py` and one each in `test_planner_logs.py`,
++`test_planner_task023.py` and `test_planner_threads.py`) and the logrotate
++test in `test_log_limits_deploy.py` (no logrotate here).
++
++Main's green run at `0f63a72` skipped 7, one more than those six. The one
++that did not skip locally is taken to be the browser test in
++`test_planner_house_view.py`: it skips where Playwright or its browser is not
++installed, the CI workflow installs neither, and this machine has both. This
++is read from the tests and the workflow, not from a list of main's skip names.
++On that reading CI at the task head skips 7 + 6 = 13. The CI run at the task
++head has not been run yet.
++
++## Fix pass 2 (on `a3aae43`)
++
++- A skip because a send of that kind is running now logs
++  `planner: the <kind> alert is already being sent`; the 15-minute hold still
++  logs `... is held`.
++- The settings alert's failure line inside a request adds the error's class
++  name only.
++- `alert_hold.reset()` forgets holds only, not a send that is running.
++
++Builder's runs: task071 (without the opt-in variable), task058, task061 and
++`test_build_checks.py`: 120 passed, 6 skipped (the opt-in server cases), 0
++failed. The three tests for the three changes fail without them. No full suite
++and no server run in this pass.
++
++Lead's own run at `a3aae43` (the lead's, not tester evidence): the task071,
++task058, task061, `048_inventory` and `log_limits_deploy` test files with
++`NAKURU_PLANNER_ALERT_RUNS=1`: 142 passed, 1 skipped (no logrotate), 12 min
++6 s. AC5, each kind: 2 connections (refusal at most 1 open), the submits that
++waited about 10.2 s, other submits at most 0.37 s, pages at most 0.11 s. AC6:
++at most 2 connections (refusal 1), held requests about 60 to 70 s, other
++further submits at most 0.29 s.
++
++## Not covered here
++
++Production's own environment, mail server, front door and worker, thread and
++timeout values were not run or read. That launch inspection is SLICE-016's.
+diff --git a/tests/planner_task071_mail.py b/tests/planner_task071_mail.py
+new file mode 100644
+index 0000000..135d0a7
+--- /dev/null
++++ b/tests/planner_task071_mail.py
+@@ -0,0 +1,103 @@
++"""TASK-071: two made-up mail servers on loopback.
++
++`SilentServer` accepts a connection and never answers. `AnsweringServer`
++speaks just enough SMTP to take a message, and keeps what it was sent. Both
++count connections and the most that were open at one time. Nothing leaves
++this machine.
++"""
++import socket
++import threading
++
++HOST = "127.0.0.1"
++
++
++class _Server:
++    def __init__(self):
++        self.connections = 0
++        self.open = 0
++        self.most_open = 0
++        self._lock = threading.Lock()
++        self._sockets = []
++
++    def __enter__(self):
++        self._listener = socket.socket()
++        self._listener.bind((HOST, 0))
++        self._listener.listen(64)
++        self.port = self._listener.getsockname()[1]
++        self._thread = threading.Thread(target=self._accept, daemon=True)
++        self._thread.start()
++        return self
++
++    def __exit__(self, *exc):
++        for found in [self._listener, *self._sockets]:
++            try:
++                found.shutdown(socket.SHUT_RDWR)
++            except OSError:
++                pass
++            found.close()
++        self._thread.join(5)
++
++    def _accept(self):
++        while True:
++            try:
++                found, _ = self._listener.accept()
++            except OSError:
++                return
++            with self._lock:
++                self.connections += 1
++                self.open += 1
++                self.most_open = max(self.most_open, self.open)
++                self._sockets.append(found)
++            threading.Thread(target=self._serve, args=(found,), daemon=True).start()
++
++    def _serve(self, found):
++        try:
++            self.talk(found)
++        except OSError:
++            pass
++        finally:
++            with self._lock:
++                self.open -= 1
++            found.close()
++
++
++class SilentServer(_Server):
++    def talk(self, found):
++        while found.recv(1024):  # until the sender gives up and closes
++            pass
++
++
++class AnsweringServer(_Server):
++    def __init__(self):
++        super().__init__()
++        self.messages = []
++
++    def talk(self, found):
++        with found.makefile("rb") as lines:
++            found.sendall(b"220 made-up ready\r\n")
++            for line in lines:
++                word = line[:4].upper()
++                if word == b"DATA":
++                    found.sendall(b"354 go on\r\n")
++                    body = []
++                    for part in lines:
++                        if part == b".\r\n":
++                            break
++                        body.append(part)
++                    self.messages.append(b"".join(body).decode(errors="replace"))
++                    found.sendall(b"250 taken\r\n")
++                elif word == b"QUIT":
++                    found.sendall(b"221 bye\r\n")
++                    return
++                else:
++                    found.sendall(b"250 fine\r\n")
++
++
++def point_at(settings, server, timeout=None):
++    """This process's mail goes by SMTP to the made-up server."""
++    settings.EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
++    settings.EMAIL_HOST, settings.EMAIL_PORT = HOST, server.port
++    settings.EMAIL_HOST_USER = settings.EMAIL_HOST_PASSWORD = ""
++    settings.EMAIL_USE_TLS = settings.EMAIL_USE_SSL = False
++    if timeout is not None:
++        settings.EMAIL_TIMEOUT = timeout
+diff --git a/tests/planner_task071_server.py b/tests/planner_task071_server.py
+new file mode 100644
+index 0000000..0ce477b
+--- /dev/null
++++ b/tests/planner_task071_server.py
+@@ -0,0 +1,38 @@
++"""TASK-071: the test-only part inside the web processes of the server runs.
++Only `tests/planner_task071_settings.py` loads it.
++
++The made-up front-door name below cannot be looked up, with no request to any
++name server. With NAKURU_TASK071_REFUSAL set, every request to the AI
++stand-in ends in a made-up lasting refusal, after the stand-in's own delay.
++"""
++import os
++import socket
++
++from django.apps import AppConfig
++
++UNKNOWN_DOOR = "front-door.invalid"
++REFUSAL = "NAKURU_TASK071_REFUSAL"
++
++
++class Task071Server(AppConfig):
++    name = "tests.planner_task071_server"
++
++    def ready(self):
++        from apps.planner import standin
++
++        look = socket.getaddrinfo
++
++        def looked(host, *args, **kwargs):
++            if host == UNKNOWN_DOOR:
++                raise socket.gaierror("made-up: no such name")
++            return look(host, *args, **kwargs)
++
++        socket.getaddrinfo = looked
++        if os.environ.get(REFUSAL):
++            record = standin.record
++
++            def refused(*args, **kwargs):
++                standin.answer(401, "authentication_error")
++                return record(*args, **kwargs)
++
++            standin.record = refused
+diff --git a/tests/planner_task071_settings.py b/tests/planner_task071_settings.py
+new file mode 100644
+index 0000000..221b698
+--- /dev/null
++++ b/tests/planner_task071_settings.py
+@@ -0,0 +1,17 @@
++"""TASK-071: the settings of the web processes of the server runs: the test
++settings, mail by SMTP to the made-up loopback server, and the test-only
++part of `tests/planner_task071_server.py`. Only those runs name this module."""
++import os
++
++from config.settings.test import *  # noqa: F401,F403
++from config.settings.test import INSTALLED_APPS, MIDDLEWARE
++
++EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
++EMAIL_HOST = "127.0.0.1"
++EMAIL_PORT = int(os.environ["NAKURU_TASK071_MAIL_PORT"])
++EMAIL_HOST_USER = EMAIL_HOST_PASSWORD = ""
++EMAIL_USE_TLS = EMAIL_USE_SSL = False
++INSTALLED_APPS = [*INSTALLED_APPS, "tests.planner_task071_server.Task071Server"]
++MIDDLEWARE = [*MIDDLEWARE, "tests.planner_closed_copy.served_by"]
++# no settings value of the front door: the server's own environment value counts
++PLANNER_FRONT_DOOR = None
+diff --git a/tests/test_planner_task058.py b/tests/test_planner_task058.py
+index f635940..755285d 100644
+--- a/tests/test_planner_task058.py
++++ b/tests/test_planner_task058.py
+@@ -266,6 +266,7 @@ def test_an_alert_that_cannot_be_raised_changes_nothing_and_is_tried_again(broke
+     assert open_money() == 0 and limits.in_use() == 0 and not _plans()
+     assert not alerts(), "no record holds back the next try"
+     assert "could not be raised" in caplog.text
++    clock.set(clock.now() + dt.timedelta(minutes=16))
+     plan_request()
+     assert len(alerts()) == 1
+ 
+diff --git a/tests/test_planner_task061.py b/tests/test_planner_task061.py
+index dea0059..0ef1ad8 100644
+--- a/tests/test_planner_task061.py
++++ b/tests/test_planner_task061.py
+@@ -135,6 +135,7 @@ def test_ac2_the_error_line_names_the_kind_and_the_class_only(monkeypatch, caplo
+     assert line.exc_info is None and line.exc_text is None and line.stack_info is None
+     assert MARKER not in caplog.text and "Traceback" not in caplog.text
+     assert not alerts(), "no record holds back the next try"
++    closed.clock.set(closed.clock.now() + closed.dt.timedelta(minutes=16))
+     plan_request()
+     assert len(alerts()) == 1
+ 
+diff --git a/tests/test_planner_task071.py b/tests/test_planner_task071.py
+new file mode 100644
+index 0000000..d067c32
+--- /dev/null
++++ b/tests/test_planner_task071.py
+@@ -0,0 +1,607 @@
++"""TASK-071 (I-002 SLICE-015, ADR-025, VER-221, VER-202, F-149): every SMTP
++send gives up after 10 silent seconds; a planner alert sent inside a farmer's
++request is whole or nothing; each web process sends one alert of a kind at a
++time and holds a failed kind back for 15 minutes.
++
++Made-up data only, made-up mail servers on loopback, both AI stand-ins, no
++key and no network. AC1 to AC4 run in the build. The two timed server runs
++(AC5 and AC6, about 12 minutes) run only when asked:
++
++    NAKURU_PLANNER_ALERT_RUNS=1 NAKURU_ENV_FILE=... python -m pytest \\
++        tests/test_planner_task071.py -k server_run -s --create-db
++"""
++import datetime as dt
++import http.client
++import importlib
++import logging
++import os
++import re
++import socket
++import subprocess
++import sys
++import threading
++import time
++import urllib.parse
++
++import pytest
++from django.apps import apps
++from django.db import connections
++
++from apps.core import alerts as core_alerts, clock, jobs, policy
++from apps.core.models import Alert, JobRun
++from apps.planner import (
++    address_limit, alert_hold, claude_alerts, claude_money, client, limits, standin, step1, tableerror,
++)
++from apps.planner.models import (
++    AddressTurnAwayCount, ClaudeSettings, DailyLimitCount, OutcomeCount, TableErrorCount,
++)
++from apps.sms.models import OutboxMessage
++from tests import factories
++from tests.planner_task071_mail import HOST, AnsweringServer, SilentServer, point_at
++from tests.planner_task071_server import REFUSAL, UNKNOWN_DOOR
++from tests.test_planner_concurrency import ROOT
++from tests.test_planner_logs import LoggedServer
++from tests.test_planner_task036 import VALUES, _wipe, busy, submit
++from tests.test_planner_task057 import DOOR, FIRST, visitor
++from tests.test_planner_threads import (
++    ENV_VALUES, Browser, helper_phone, server_process_report, sign_in,
++)
++
++pytestmark = pytest.mark.django_db(databases=["default", "audit", "planner"], transaction=True)
++
++RUN = os.environ.get("NAKURU_PLANNER_ALERT_RUNS") == "1"
++FRONT_DOOR_KINDS = (address_limit.MISSING_KIND, address_limit.UNKNOWN_KIND)
++REQUEST_KINDS = (claude_alerts.KIND_REFUSAL, *FRONT_DOOR_KINDS, "planner_table_error",
++                 "planner_settings_changed")
++MINUTES_16 = dt.timedelta(minutes=16)
++
++
++def _clean():
++    _wipe()
++    for model in (OutcomeCount, DailyLimitCount, AddressTurnAwayCount, TableErrorCount, ClaudeSettings, Alert):
++        model.objects.all().delete()
++    with policy.system_scope("planner test cleanup"):
++        OutboxMessage.objects.filter(template_id="ops.alert").delete()
++
++
++@pytest.fixture(autouse=True)
++def planner_world(settings, monkeypatch):
++    for name in ("NAKURU_PLANNER_PUBLIC", "NAKURU_PLANNER_STANDIN_DELAY", "NAKURU_PLANNER_STANDIN_MODE",
++                 "NAKURU_PLANNER_FRONT_DOOR"):
++        monkeypatch.delenv(name, raising=False)
++    settings.PLANNER_PUBLIC = True
++    standin.reset()
++    _clean()
++    yield
++    standin.reset()
++    _clean()
++
++
++def sms_count():
++    with policy.system_scope("planner test: counting the alert's text messages"):
++        return OutboxMessage.objects.filter(template_id="ops.alert").count()
++
++
++def refusal_form():
++    return client._form(418, "made_up_error", None, False)
++
++
++def in_thread(function):
++    def run():
++        try:
++            function()
++        finally:
++            connections.close_all()
++
++    thread = threading.Thread(target=run)
++    thread.start()
++    return thread
++
++
++def wait_for(condition, seconds=10):
++    deadline = time.monotonic() + seconds
++    while not condition() and time.monotonic() < deadline:
++        time.sleep(0.02)
++    assert condition()
++
++
++def timed(function):
++    began = time.monotonic()
++    result = function()
++    return time.monotonic() - began, result
++
++
++# ------------------------------------------------------------------ AC1
++
++def test_ac1_production_sends_by_smtp_and_gives_up_after_10_seconds():
++    env = {**os.environ, "DJANGO_SETTINGS_MODULE": "config.settings.production",
++           "NAKURU_SECRET_KEY": "made-up-not-a-real-key", "NAKURU_ALLOWED_HOSTS": "made-up.invalid",
++           "NAKURU_SMS_ADAPTER": "made.up.Sms", "NAKURU_LEDGER_ADAPTER": "made.up.Ledger",
++           "NAKURU_SMS_WEBHOOK_ALLOWED_IPS": "192.0.2.1"}
++    env.pop("NAKURU_EMAIL_BACKEND", None)
++    program = ("from django.conf import settings; "
++               "print(settings.ENVIRONMENT, settings.EMAIL_TIMEOUT, settings.EMAIL_BACKEND)")
++    done = subprocess.run([sys.executable, "-c", program], cwd=ROOT, env=env, capture_output=True,
++                          text=True, timeout=60)
++    assert done.stdout.split() == ["production", "10", "django.core.mail.backends.smtp.EmailBackend"], done.stderr
++    lines = (ROOT / "config/settings/base.py").read_text(encoding="utf-8").splitlines()
++    assert lines[-1] == "EMAIL_TIMEOUT = 10"
++    assert sum(line.startswith("EMAIL_TIMEOUT") for line in lines) == 1
++
++
++# ------------------------------------------------------------------ AC2
++
++def test_ac2_a_send_to_a_silent_server_raises_within_15_seconds_and_queues_no_text(settings):
++    with SilentServer() as silent:
++        point_at(settings, silent)          # the time limit is the shipped one
++        assert settings.EMAIL_TIMEOUT == 10
++
++        def send():
++            with pytest.raises(OSError):
++                core_alerts.send("made_up_kind", "made-up message")
++
++        took, _ = timed(send)
++        assert silent.connections == 1
++    print(f"\nAC2: alerts.send against the silent server raised after {took:.1f}s")
++    assert 9 <= took < 15
++    assert sms_count() == 0
++
++
++def test_ac2_a_job_ends_within_the_bound_and_the_next_job_runs_at_its_slot(settings, monkeypatch):
++    class Ledger:
++        def sequence_check(self):
++            return ["made-up problem"]
++
++    monkeypatch.setattr("apps.ledger.adapter.get_ledger", lambda: Ledger())
++    OutcomeCount.objects.create(day=clock.today_eat() - dt.timedelta(days=1), requested=4, withheld=4)
++    now = clock.now()
++    with SilentServer() as silent:
++        point_at(settings, silent)
++        # one job whose alert's error is recorded, one whose alert catches it, and the next
++        for name in ("ledger_sequence_check", "planner_sweep", "heartbeats"):
++            took, results = timed(lambda: jobs.run_due(now, only={name}))
++            run = JobRun.objects.get(job=name)
++            print(f"\nAC2: job {name} ended after {took:.1f}s, ok={run.ok}")
++            assert took < 15 and results == {name: name != "ledger_sequence_check"}
++            interval, offset, _ = jobs.JOBS[name]
++            assert run.scheduled_for == jobs._slot(now, interval, offset) and run.finished_at
++        assert silent.connections == 2
++    assert sms_count() == 0
++
++
++# ------------------------------------------------------------------ AC3
++
++def _trigger(kind, settings, monkeypatch):
++    """Set up what makes a farmer's submit meet this kind of alert."""
++    if kind == address_limit.MISSING_KIND:
++        settings.PLANNER_FRONT_DOOR = DOOR
++        return lambda: submit(visitor(DOOR))[1]
++    if kind == address_limit.UNKNOWN_KIND:
++        settings.PLANNER_FRONT_DOOR = UNKNOWN_DOOR
++        real = socket.getaddrinfo
++
++        def look(host, *args, **kwargs):
++            if host == UNKNOWN_DOOR:
++                raise socket.gaierror("made-up: no such name")
++            return real(host, *args, **kwargs)
++
++        monkeypatch.setattr(socket, "getaddrinfo", look)
++        monkeypatch.setattr(address_limit, "CACHE_SECONDS", 0)
++    elif kind == claude_alerts.KIND_REFUSAL:
++        standin.answer(401, "authentication_error")
++    elif kind == "planner_table_error":
++        def gap(*args, **kwargs):
++            raise KeyError("made-up gap")
++
++        monkeypatch.setattr(step1, "build", gap)
++    else:
++        ClaudeSettings.objects.create(fingerprint="made-up-other-settings", recorded_at=clock.now())
++    return lambda: submit(visitor(FIRST))[1]
++
++
++def _same(html):
++    return re.sub(r"[0-9A-Za-z]{64}|[0-9a-f]{32}", "#", html)
++
++
++LINES = {kind: f"planner: the {kind} alert could not be sent" for kind in (*FRONT_DOOR_KINDS,
++                                                                           "planner_settings_changed")}
++LINES["planner_table_error"] = "planner table error alert could not be sent"
++LINES[claude_alerts.KIND_REFUSAL] = f"the {claude_alerts.KIND_REFUSAL} alert could not be raised: "
++
++
++@pytest.mark.parametrize("kind", REQUEST_KINDS)
++def test_ac3_a_silent_server_changes_no_page_leaves_no_record_and_the_alert_goes_once_later(
++        settings, monkeypatch, caplog, kind):
++    press = _trigger(kind, settings, monkeypatch)
++    start = clock.now()
++    with SilentServer() as silent:
++        point_at(settings, silent)
++        with caplog.at_level(logging.DEBUG):
++            took, unsent = timed(press)
++        assert silent.connections == 1
++    print(f"\nAC3: {kind}: the farmer's page came after {took:.1f}s against the silent server")
++    assert 9 <= took < 120
++    assert not Alert.objects.exists() and sms_count() == 0
++    assert any(record.getMessage().startswith(LINES[kind]) for record in caplog.records)
++    written = "\n".join(f"{record.getMessage()} {record.exc_text or ''}" for record in caplog.records)
++    assert not any(record.exc_info for record in caplog.records)
++    for secret in (DOOR, FIRST, HOST, UNKNOWN_DOOR, "example.invalid", *VALUES.values()):
++        assert len(secret) < 4 or secret not in written, secret
++
++    clock.set(start + MINUTES_16)
++    with AnsweringServer() as answering:
++        point_at(settings, answering)
++        sent = press()
++        assert _same(sent) == _same(unsent), "the same page as with a working server"
++        assert Alert.objects.filter(kind=kind).count() == 1 == Alert.objects.count()
++        assert len(answering.messages) == 1 and sms_count() == 1
++        press()
++        # the de-duplication window holds the next one back as today; the
++        # table-error alert has none
++        again = 2 if kind == "planner_table_error" else 1
++        assert Alert.objects.count() == again and len(answering.messages) == again == sms_count()
++
++
++# ------------------------------------------------------------------ AC4
++
++def test_ac4_while_one_send_runs_the_same_kind_skips_at_once_and_other_kinds_are_tried(settings, caplog):
++    with SilentServer() as silent:
++        point_at(settings, silent, timeout=3)
++        running = in_thread(lambda: claude_alerts.refusal(refusal_form()))
++        wait_for(lambda: silent.connections == 1)
++        with caplog.at_level(logging.INFO):
++            took, _ = timed(lambda: claude_alerts.refusal(refusal_form()))
++        assert took < 1 and silent.connections == 1 and not Alert.objects.exists()
++        assert f"planner: the {claude_alerts.KIND_REFUSAL} alert is already being sent" in caplog.text
++        assert "alert is held" not in caplog.text
++        other = in_thread(lambda: tableerror.record(tableerror.GAP))
++        wait_for(lambda: silent.connections == 2)
++        running.join(20)
++        other.join(20)
++    assert set(alert_hold._held) == {claude_alerts.KIND_REFUSAL, "planner_table_error"}
++
++
++def test_ac4_a_failed_kind_is_held_15_minutes_as_a_kind_and_a_time_only(settings):
++    start = clock.now()
++    with SilentServer() as silent:
++        point_at(settings, silent, timeout=1)
++        claude_alerts.refusal(refusal_form())
++        assert alert_hold._held == {claude_alerts.KIND_REFUSAL: start} and not alert_hold._running
++        for later in (dt.timedelta(0), dt.timedelta(minutes=14, seconds=59)):
++            clock.set(start + later)
++            took, _ = timed(lambda: claude_alerts.refusal(refusal_form()))
++            assert took < 0.5 and silent.connections == 1
++        tableerror.record(tableerror.GAP)
++        assert silent.connections == 2, "another kind is still tried"
++        clock.set(start + dt.timedelta(minutes=15))
++        claude_alerts.refusal(refusal_form())
++        assert silent.connections == 3
++        clock.set(start - dt.timedelta(hours=1))        # a held time later than now holds nothing
++        claude_alerts.refusal(refusal_form())
++        assert silent.connections == 4
++    assert not Alert.objects.exists()
++
++
++def test_ac4_a_held_kind_is_logged_as_held(caplog):
++    alert_hold._held["made_up_kind"] = clock.now()
++    calls = []
++    alert_hold.send("made_up_kind", lambda: calls.append(1))
++    assert not calls
++    assert [record.getMessage() for record in caplog.records] == ["planner: the made_up_kind alert is held"]
++
++
++def test_ac4_a_reset_while_a_send_runs_forgets_holds_but_not_the_running_send():
++    calls = []
++
++    def call():
++        alert_hold._held["made_up_other_kind"] = clock.now()
++        alert_hold.reset()
++        assert not alert_hold._held
++        alert_hold.send("made_up_kind", lambda: calls.append("second"))
++        calls.append("first")
++
++    alert_hold.send("made_up_kind", call)
++    assert calls == ["first"] and not alert_hold._running
++
++
++def test_ac3_a_failed_settings_alert_in_a_request_logs_the_error_class_and_no_text(monkeypatch, caplog):
++    def fail(*args, **kwargs):
++        raise ConnectionRefusedError("made-up mail server text")
++
++    monkeypatch.setattr(core_alerts, "send", fail)
++    ClaudeSettings.objects.create(fingerprint="made-up-other-settings", recorded_at=clock.now())
++    claude_money.settings_alert(in_request=True)
++    assert [record.getMessage() for record in caplog.records] == [
++        "planner: the planner_settings_changed alert could not be sent: ConnectionRefusedError"]
++    assert not any(record.exc_info for record in caplog.records)
++    assert "made-up mail server text" not in caplog.text
++
++
++def test_ac4_a_call_that_sends_nothing_starts_no_hold(settings):
++    with AnsweringServer() as answering:
++        point_at(settings, answering)
++        for _ in range(2):          # the second meets the de-duplication window
++            claude_alerts.refusal(refusal_form())
++        assert len(answering.messages) == 1 and not alert_hold._held and not alert_hold._running
++
++
++def test_ac4_a_new_process_starts_with_an_empty_hold():
++    program = ("import django; django.setup(); from apps.planner import alert_hold; "
++               "print(len(alert_hold._held), len(alert_hold._running))")
++    env = {**os.environ, "DJANGO_SETTINGS_MODULE": "config.settings.test"}
++    alert_hold._held["made-up kind"] = clock.now()
++    done = subprocess.run([sys.executable, "-c", program], cwd=ROOT, env=env, capture_output=True,
++                          text=True, timeout=60)
++    assert done.stdout.split() == ["0", "0"], done.stderr
++
++
++def test_ac4_the_alerts_of_jobs_are_neither_held_nor_skipped(settings):
++    OutcomeCount.objects.create(day=clock.today_eat() - dt.timedelta(days=1), requested=4,
++                                withheld=4, not_made=4)
++    ClaudeSettings.objects.create(fingerprint="made-up-other-settings", recorded_at=clock.now())
++    alert_hold._held.update({kind: clock.now() for kind in (
++        claude_alerts.KIND_WITHHELD, claude_alerts.KIND_NOT_MADE, "planner_settings_changed")})
++    held = dict(alert_hold._held)
++    with SilentServer() as silent:
++        point_at(settings, silent, timeout=1)
++        for _ in range(2):
++            claude_alerts.judge_ended_day()          # alerts (a) and (b)
++            claude_money.settings_alert()            # the picture job's call
++        # (a) and (b) try twice each; the picture job's call keeps today's
++        # form, whose record holds its own second try back
++        assert silent.connections == 5
++    assert alert_hold._held == held
++    assert [alert.kind for alert in Alert.objects.all()] == ["planner_settings_changed"]
++
++
++# ------------------------------------------------- AC5 and AC6: server runs
++
++class AlertServer(LoggedServer):
++    """The unchanged compose web command with ADR-006's thread and timeout
++    values, its mail going to the made-up silent server."""
++
++    def __init__(self, directory, mail_port, **extra):
++        super().__init__(directory)
++        self.env.update({"DJANGO_SETTINGS_MODULE": "tests.planner_task071_settings",
++                         "NAKURU_TASK071_MAIL_PORT": str(mail_port), **extra})
++
++
++def call(server, method, path, fields=None, forwarded=None, cookies=None):
++    """One request: (status, text, headers, seconds)."""
++    connection = http.client.HTTPConnection("127.0.0.1", server.port, timeout=130)
++    try:
++        headers = {"Host": "localhost", "Connection": "close"}
++        if forwarded:
++            headers["X-Forwarded-For"] = forwarded
++        if cookies:
++            headers["Cookie"] = "; ".join(f"{k}={v}" for k, v in cookies.items())
++        body = None
++        if fields is not None:
++            body = urllib.parse.urlencode(fields)
++            headers["Content-Type"] = "application/x-www-form-urlencoded"
++        began = time.monotonic()
++        connection.request(method, path, body=body, headers=headers)
++        response = connection.getresponse()
++        text = response.read().decode(errors="replace")
++        return response.status, text, response, time.monotonic() - began
++    finally:
++        connection.close()
++
++
++class Member(Browser):
++    """A browser that also keeps each request's time and serving process."""
++
++    def __init__(self, server, seen):
++        super().__init__(server)
++        self.seen = seen
++
++    def request(self, method, path, fields=None):
++        status, text, response, took = call(self.server, method, path, fields, cookies=self.cookies)
++        for name, value in response.getheaders():
++            if name.lower() == "set-cookie":
++                key, _, content = value.split(";")[0].partition("=")
++                self.cookies[key] = content
++        self.seen.append((path, status, took, response.getheader("X-Closed-Copy-Process")))
++        return status, text
++
++
++class Pages:
++    """Asks for the sign-in and group-buying pages over and over, until told
++    to stop and both web processes have answered."""
++
++    def __init__(self, server, phone, order_path):
++        self.server, self.phone, self.order_path = server, phone, order_path
++        self.seen, self.failure = [], None
++        self.stop = threading.Event()
++
++    def __enter__(self):
++        self.member = Member(self.server, self.seen)
++        sign_in(self.member, self.phone, lambda *a: None)
++        self.thread = in_thread(self._run)
++        return self
++
++    def _run(self):
++        try:
++            rounds = 0
++            while not (self.stop.is_set() and len(self.served()) == 2):
++                if rounds % 10 == 0:            # a whole sign-in, phone step and code step
++                    sign_in(Member(self.server, self.seen), self.phone, lambda *a: None)
++                for path in ("/signin/", "/orders/", self.order_path):
++                    self.member.request("GET", path)
++                rounds += 1
++                time.sleep(0.5)
++        except Exception as error:  # noqa: BLE001 - shown by the test
++            self.failure = error
++
++    def __exit__(self, *exc):
++        self.stop.set()
++        self.thread.join(60)
++
++    def served(self):
++        return {who for _, _, _, who in self.seen}
++
++    def check(self):
++        assert self.failure is None and len(self.served()) == 2, self.failure
++        assert {status for _, status, _, _ in self.seen} <= {200, 302}
++        paths = {path for path, _, _, _ in self.seen}
++        assert {"/signin/", "/signin/code/", "/orders/", self.order_path} <= paths
++        slowest = max(took for _, _, took, _ in self.seen)
++        assert slowest < 2, slowest
++        return len(self.seen), slowest
++
++
++def press(server, results, forwarded=None):
++    """One submit: (seconds, page text, serving process)."""
++    page = call(server, "GET", "/planner/en/")[1]
++    token = re.search(r'name="form_token" value="([0-9a-f]{64})"', page).group(1)
++    status, text, response, took = call(server, "POST", "/planner/en/submit/",
++                                        {**VALUES, "form_token": token}, forwarded)
++    assert status == 200
++    results.append((took, text, response.getheader("X-Closed-Copy-Process")))
++
++
++def twenty(server, over):
++    """20 submits: 8 at once, then 12 spread over `over` seconds; more, one
++    at a time, only if one web process has not yet served any."""
++    results = []
++    gate = threading.Barrier(8)
++
++    def at_once():
++        gate.wait(30)
++        press(server, results)
++
++    threads = [in_thread(at_once) for _ in range(8)]
++    for _ in range(12):
++        time.sleep(over / 12)
++        threads.append(in_thread(lambda: press(server, results)))
++    for thread in threads:
++        thread.join(200)
++    assert len(results) == 20
++    extra = 0
++    while len({who for _, _, who in results}) < 2 and extra < 20:
++        press(server, results)
++        extra += 1
++    assert len({who for _, _, who in results}) == 2
++    return results
++
++
++def read_back(server):
++    report = server_process_report(server)
++    command = report["command"]
++    assert report["worker_type"] == "gthread" and report["GUNICORN_CMD_ARGS"] == ENV_VALUES
++    assert report["workers_running"] == 2 == report["booted"]
++    assert command[command.index("--workers") + 1] == "2"
++    return (f"workers {report['workers_running']}, worker type {report['worker_type']}, "
++            f"GUNICORN_CMD_ARGS {report['GUNICORN_CMD_ARGS']!r}")
++
++
++def nothing_left(server):
++    assert not Alert.objects.exists() and sms_count() == 0
++    log = server.captured()
++    assert "Traceback" not in log and "WORKER TIMEOUT" not in log
++    for secret in ("example.invalid", UNKNOWN_DOOR, *VALUES.values()):
++        assert len(secret) < 4 or secret not in log, secret
++    for line in log.splitlines():
++        if " apps." in line:
++            assert not re.search(r"\b(?:\d{1,3}\.){3}\d{1,3}\b", line), line
++
++
++TRIGGERS = {
++    address_limit.MISSING_KIND: {"NAKURU_PLANNER_FRONT_DOOR": "127.0.0.1"},
++    address_limit.UNKNOWN_KIND: {"NAKURU_PLANNER_FRONT_DOOR": UNKNOWN_DOOR},
++    claude_alerts.KIND_REFUSAL: {REFUSAL: "1"},
++}
++
++
++@pytest.fixture
++def seeded(db):
++    """The rows the migrations filled; an earlier transactional test empties them."""
++    importlib.import_module("apps.core.migrations.0002_protections_and_release1").seed(apps, None)
++    importlib.import_module("apps.farmers.migrations.0006_notice_platform_wording").publish(apps, None)
++
++
++@pytest.fixture
++def site(seeded, world):
++    """A made-up helper and open order, on real time as the servers are."""
++    clock.reset()
++    factories.register_farmer(world)
++    factories.open_order(world)
++    from apps.orders.models import GroupOrder
++
++    with policy.system_scope("planner test: finding the made-up order"):
++        order_id = GroupOrder.objects.order_by("created_at").values_list("id", flat=True).first()
++    return helper_phone(world), f"/orders/{order_id}/"
++
++
++opt_in = pytest.mark.skipif(not RUN, reason="opt-in: set NAKURU_PLANNER_ALERT_RUNS=1 (local gunicorn runs)")
++
++
++@opt_in
++@pytest.mark.parametrize("kind", list(TRIGGERS))
++def test_ac5_server_run_a_silent_server_costs_at_most_one_wait_per_process(tmp_path, site, kind):
++    phone, order_path = site
++    with SilentServer() as silent, AlertServer(tmp_path / "ac5", silent.port, **TRIGGERS[kind]) as server:
++        report = read_back(server)
++        with Pages(server, phone, order_path) as pages:
++            began = time.monotonic()
++            results = twenty(server, over=118)
++            lasted = time.monotonic() - began
++        wait_for(lambda: silent.open == 0, 30)
++        connected, most_open = silent.connections, silent.most_open
++        asked, slowest_page = pages.check()
++        nothing_left(server)
++    times = sorted(took for took, _, _ in results)
++    waited = [took for took in times if took >= 9]
++    others = times[:len(times) - len(waited)]
++    print(f"\nAC5 {kind}: {report}; {len(results)} submits over {lasted:.0f}s from 2 processes; "
++          f"connections {connected} (most open at once {most_open}); submits that waited on mail "
++          f"{len(waited)} ({', '.join(f'{t:.1f}s' for t in waited)}); slowest other submit "
++          f"{max(others):.2f}s; {asked} sign-in and group-buying requests, slowest {slowest_page:.2f}s")
++    assert 1 <= connected <= 2 and len(waited) <= connected
++    assert max(others) < 10 and max(times) < 20 and lasted >= 118
++    if kind == claude_alerts.KIND_REFUSAL:
++        assert most_open == 1
++
++
++@opt_in
++@pytest.mark.parametrize("kind", list(TRIGGERS))
++def test_ac6_server_run_with_4_requests_held_the_site_still_answers(tmp_path, site, kind):
++    phone, order_path = site
++    refusal = kind == claude_alerts.KIND_REFUSAL
++    extra = {**TRIGGERS[kind], "NAKURU_PLANNER_STANDIN_DELAY": "60"}
++    held = []
++    with SilentServer() as silent, AlertServer(tmp_path / "ac6", silent.port, **extra) as server:
++        report = read_back(server)
++        with Pages(server, phone, order_path) as pages:
++            # with the door trusted, a forwarded address keeps the 4 held
++            # requests from meeting the "address missing" alert themselves
++            holders = [in_thread(lambda n=n: press(
++                server, held, f"192.0.2.{n + 20}" if kind == address_limit.MISSING_KIND else None))
++                for n in range(4)]
++            wait_for(lambda: limits.in_use() == 4, 40)
++            results = []
++            if not refusal:
++                results = twenty(server, over=24)
++                assert limits.in_use() == 4, "all 20 came while the 4 were held"
++            for thread in holders:
++                thread.join(120)
++        wait_for(lambda: silent.open == 0, 30)
++        connected, most_open = silent.connections, silent.most_open
++        asked, slowest_page = pages.check()
++        nothing_left(server)
++    assert len(held) == 4
++    waited = sorted(took for took, _, _ in results if took >= 9)
++    held_times = sorted(took for took, _, _ in held)
++    print(f"\nAC6 {kind}: {report}; 4 held requests ended after "
++          f"{', '.join(f'{t:.1f}s' for t in held_times)}; {len(results)} further submits; connections "
++          f"{connected} (most open at once {most_open}); further submits that waited on mail "
++          f"{len(waited)}; slowest other further submit "
++          f"{max([t for t, _, _ in results if t < 9], default=0):.2f}s; {asked} sign-in and "
++          f"group-buying requests, slowest {slowest_page:.2f}s")
++    assert 1 <= connected <= 2 and len(waited) <= connected
++    assert all(busy(text) for _, text, _ in results), "every further submit gets the busy message"
++    if refusal:
++        assert most_open == 1
++        assert all(busy(text) for _, text, _ in held)
++        assert sum(took >= 68 for took in held_times) <= connected and held_times[-1] < 90
++        assert all(took >= 59 for took in held_times)

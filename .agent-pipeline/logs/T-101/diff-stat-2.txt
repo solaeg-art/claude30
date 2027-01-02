@@ -1,0 +1,14 @@
+ apps/planner/address_limit.py      |   9 +-
+ apps/planner/alert_hold.py         |  60 ++++
+ apps/planner/claude_alerts.py      |  17 +-
+ apps/planner/claude_money.py       |  44 ++-
+ apps/planner/tableerror.py         |   4 +-
+ config/settings/base.py            |   2 +
+ docs/evidence/TASK-071-evidence.md | 126 ++++++++
+ tests/planner_task071_mail.py      | 103 +++++++
+ tests/planner_task071_server.py    |  38 +++
+ tests/planner_task071_settings.py  |  17 ++
+ tests/test_planner_task058.py      |   1 +
+ tests/test_planner_task061.py      |   1 +
+ tests/test_planner_task071.py      | 607 +++++++++++++++++++++++++++++++++++++
+ 13 files changed, 1004 insertions(+), 25 deletions(-)

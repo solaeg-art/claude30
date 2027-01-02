@@ -70,3 +70,4 @@ The lead recorded these from komy's own answers in chat on 2026-12-21.
 - 2027-01-02: TASK-071 K3 answered by komy: "Allow it (Recommended)" for one added line in each of two kept tests (task058 and task061, 3 cases) moving the test clock 16 minutes on; T-101 spec approved under this approval.
 - 2027-01-02 — T-101 (TASK-071) PR 84: CI job failed outside the flake rule; komy chose one unchanged re-run (user-turn:2027-01-02/Re-run once (Recommended)).
 - 2027-01-02 — T-101 (TASK-071) PR 84 merged as 3168c58 under the standing approval (review pass 1 and 2 PASS, tester PASS, CI green at d34c1e2 after komy's one re-run).
+- 2027-01-02: TASK-072 K3 answered by komy: "Allow it (Recommended)" (added lines only in tests/test_planner_task070.py); K1 answered: "Reads well (Recommended)" for the 22 komy-page lines; T-102 spec approved under the standing approval.
